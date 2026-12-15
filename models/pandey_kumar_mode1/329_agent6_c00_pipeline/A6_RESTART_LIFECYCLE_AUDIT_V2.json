@@ -1,0 +1,143 @@
+{
+  "record": "A6_RESTART_LIFECYCLE_AUDIT_V2",
+  "supersedes": "A6_C07_RESTART_FEASIBILITY_EVIDENCE.json sections uel_structure.uexternaldb_events, svars_initialization and findings A6R-01/A6R-02/A6R-04",
+  "operation_id": "A6_CASE3_HOLD_GATE_AND_RESTART_VARIANT_COMPARISON_V1",
+  "executor_agent": "AGENT_06",
+  "review_consumed": {
+    "handoff_id": "HND-C22R-ORCH43-20261215-001",
+    "file": "project_coordination/bridge_thesis_review/HND-C22R-ORCH43-20261215-001.validated-response.json",
+    "findings_addressed": ["ORCH43-A6-01", "ORCH43-A6-02", "ORCH43-A6-03", "ORCH43-A6-04", "ORCH43-A6-05", "ORCH43-A6-06", "ORCH43-A6-07", "ORCH43-A6-08", "ORCH43-A6-09", "ORCH43-A6-10"]
+  },
+  "pbs_consumed": 0,
+  "solver_runs": 0,
+
+  "subject_uel": {
+    "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+    "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "bytes": 29722,
+    "lines": 907,
+    "modified": false,
+    "line_numbers_referenced_are_1_based": true
+  },
+
+  "abaqus_uexternaldb_contract": {
+    "signature": "SUBROUTINE UEXTERNALDB(LOP,LRESTART,TIME,DTIME,KSTEP,KINC)",
+    "evidence_class": "SOURCE_OF_KNOWLEDGE_REMOTE_DOCUMENTATION_NOT_LOCAL",
+    "local_abaqus_install": {
+      "present": true,
+      "path": "C:\\SIMULIA\\Commands\\abq2024.bat",
+      "version": "2024",
+      "html_or_pdf_documentation_installed_locally": false,
+      "local_header_found": "C:\\SIMULIA\\EstProducts\\2024\\SMAUsubs\\PublicInterfaces\\SMAuexternaldb.h",
+      "local_header_comment_lrestart": "const int& lrestart,  // whether restart file is being written in this increment"
+    },
+    "documentation_used": [
+      "Abaqus User Subroutine Reference Guide, UEXTERNALDB (SIMCAESUBRefMap/simasub-c-uexternaldb.htm), read from the public mirror of the 2025 English documentation; the LOP/LRESTART wording that matters here is unchanged since 6.9 (cross-checked against the archived v6.9 and v2016 copies of the same page)",
+      "Abaqus Analysis User's Guide, 'Restarting an Analysis' (SIMACAEANLRefMap/simaanl-c-restart.htm) and the *RESTART keyword reference (SIMACAEKEYRefMap/simakey-r-restart.htm)"
+    ],
+    "LOP_values": {
+      "0": "start of the analysis",
+      "1": "start of the current analysis increment; the reference states the subroutine 'can be called multiple times at the beginning of an analysis increment if the increment fails to converge and a smaller time increment is required'",
+      "2": "end of the current analysis increment; 'all information that you need to restart the analysis should be written to external files'",
+      "3": "end of the analysis",
+      "4": "beginning of a RESTART analysis; 'all necessary external files should be opened and properly positioned and all information required for the restart should be read from the external files'",
+      "5": "start of a step (KSTEP = current step number)",
+      "6": "end of a step (KSTEP = current step number)"
+    },
+    "LRESTART_values": {
+      "0": "an analysis restart file is NOT being written for this increment",
+      "1": "an analysis restart file IS being written for this increment",
+      "2": "an analysis restart file is being written for this increment AND only one increment is retained per step (the *RESTART, WRITE, OVERLAY semantics)",
+      "correct_interpretation": "LRESTART describes restart-file WRITING in the current increment. It is NOT a 'this job is a restart analysis' flag.",
+      "consequence": "LRESTART=1 is delivered in a completely normal (non-restart) analysis that requests *RESTART, WRITE. The hold-only deck prepared by this operation is such a job (see hold_only_deck/A6_HOLD_ONLY_DECK_DERIVATION_V1.json -> restart_write_keyword_semantics.side_effect_on_LRESTART). Any branch of the form 'IF (LRESTART .EQ. 1) ...' would therefore fire in a fresh hold job, not only in a restart job.",
+      "restart_analysis_indicator": "the documented restart-specific event is LOP=4 (with KSTEP=0 and KINC=0, per 'For LOP=0 or LOP=4, KSTEP is 0 / KINC is 0')."
+    },
+    "kstep_kinc_at_lop_0_and_4": "0 (documented)",
+    "ordering_relative_to_UEL": {
+      "LOP=0": "before any UEL call of the analysis (start of analysis). DIRECTLY_DOCUMENTED_BY_DEFINITION",
+      "LOP=4": "at the beginning of the restart analysis, i.e. before any UEL call of the restart run. DOCUMENTED_AS_BEGINNING_OF_RESTART_ANALYSIS",
+      "LOP=1": "at the start of each increment, before that increment's element evaluations; re-delivered after a failed increment/retry/cutback. DOCUMENTED",
+      "LOP=2": "at the end of each accepted increment, i.e. after that increment's last element evaluation and before the next increment's LOP=1. DOCUMENTED_AS_END_OF_INCREMENT",
+      "LOP=5": "at the start of a step, before that step's first increment. DOCUMENTED",
+      "LOP=6": "at the end of a step, after that step's last accepted increment. DOCUMENTED",
+      "NOT_DOCUMENTED": "the relative order of LOP=0 and LOP=4 when a restart analysis is launched, i.e. whether a *RESTART, READ job receives LOP=0 at all before LOP=4, and whether LOP=6 is delivered for a single-step job. Both are recorded as OPEN QUESTION and are the first item of the proposed qualification experiment."
+    },
+    "datacheck_question": "the documentation does not state whether UEXTERNALDB is invoked during a datacheck run. OPEN QUESTION; the experimental variant aborts fail-closed if the UEL is entered before a deterministic lifecycle exists, so a datacheck that skips UEXTERNALDB would abort. This is a deliberate fail-closed property and a first-item qualification check."
+  },
+
+  "frozen_uel_observations": {
+    "uexternaldb_branches": {
+      "LOP=0 (lines 88-110)": "zeroes every COMMON /CB_STATE_TRANS/ array, then opens unit 105 = <jobdir>/uel_energy_balance.csv with STATUS='UNKNOWN', ACTION='WRITE' and writes the header",
+      "LOP=1 (lines 112-119)": "SV_*_TRIAL = SV_*_COMMITTED for all N_CAPACITY slots",
+      "LOP=2 (lines 121-150)": "SV_*_COMMITTED = SV_*_TRIAL, then sums SV_E_ELAS / SV_E_FRAC over 1..N_CAPACITY and appends one CSV row",
+      "LOP=3 (lines 152-156)": "closes unit 105",
+      "LOP=4 / 5 / 6": "NOT HANDLED - no branch exists, so a restart analysis start, a step start and a step end are all silently ignored",
+      "LRESTART": "declared in the dummy argument list (line 63, 81) and never referenced anywhere in the file"
+    },
+    "uel_svars_load_gate": "lines 248-262: IF (JTYPE .EQ. 1 .OR. JTYPE .EQ. 3) THEN / IF (KSTEP .EQ. 1 .AND. KINC .LE. 1) THEN - the only path in the whole file that copies SVARS into COMMON history. JTYPE 1 reads SVARS(8+kpt)=SVARS(9..12); JTYPE 3 reads SVARS(6+kpt)=SVARS(7..9); JTYPE 2/4 never read SVARS.",
+    "no_restoration_path": "The frozen file contains NO code that reconstructs the committed history field from any restart artefact. There is no LOP=4 branch, no external state file, no snapshot. This is the invariant, sequence-independent statement that replaces the previous mechanism claim."
+  },
+
+  "corrections": [
+    {
+      "id": "C-01",
+      "review_finding": "ORCH43-A6-02",
+      "withdrawn_statement": "a *RESTART, READ job starts with LOP=0 and therefore re-zeroes the entire COMMON state",
+      "evidence_status_of_withdrawn_statement": "INFERRED_NOT_ESTABLISHED - the Abaqus reference documents LOP=4 as the restart-specific event and does not document whether LOP=0 is also delivered in a restart analysis",
+      "corrected_statement": "The frozen CE8D5EDC UEL exhibits no restoration behaviour under either possible callback sequence. If the restart job receives LOP=0 the arrays are zeroed; if it receives only LOP=4 the IF (LOP .EQ. 0) branch does not execute at all and the COMMON arrays retain whatever the freshly created process memory happens to contain (undefined; a zero-filled mapping is common but not guaranteed). Neither outcome reconstructs the accepted hold history from an authenticated source, and the KSTEP==1 SVARS reload gate cannot fire in a restart (see C-05).",
+      "impact_on_verdict": "NONE - the feasibility verdict (a forward *RESTART, READ job is not admissible under frozen CE8D5EDC) is unchanged; only the mechanism statement was wrong and is now sequence-independent.",
+      "impact_on_design": "A correct variant must be invariant to the LOP=0 / LOP=4 sequence: it must zero deterministically on both events and restore explicitly. The A6 restart variant does exactly this and the offline test T43-03 exercises both orders."
+    },
+    {
+      "id": "C-02",
+      "review_finding": "ORCH43-A6-03",
+      "withdrawn_proposal": "in UEXTERNALDB, do not zero the COMMON arrays when LRESTART .EQ. 1",
+      "why_wrong": [
+        "skipping initialisation does not recover the state of a terminated process; it exposes undefined memory",
+        "worse, LRESTART=1 means 'a restart file is being written in this increment', so the branch would also be taken in a fresh job that requests *RESTART, WRITE (the hold-only deck of this operation is exactly such a job), leaving the arrays uninitialised in a normal analysis"
+      ],
+      "replacement": "deterministic initialisation on every lifecycle event followed by explicit authenticated restoration (A6 restart variant: IZERO + IRESTORE_STATE at LOP=4, and a fail-closed XIT at the first UEL call if the lifecycle is not established)."
+    },
+    {
+      "id": "C-03",
+      "review_finding": "ORCH43-A6-04",
+      "withdrawn_proposal": "a COMMON LOGICAL restart_first_increment flag set at LOP=0 and cleared at the first LOP=2 commit, so the SVARS reload happens exactly once per element",
+      "why_wrong": [
+        "the flag is global, not per element, so it does not express 'once per element'",
+        "Abaqus documents that LOP=1 may be delivered several times for the same increment (failed increment / cutback), and an element is re-evaluated many times per increment during Newton iterations; a flag cleared only at the first LOP=2 commit spans all of that",
+        "restoring once per element on the first UEL call of a still-active flag would overwrite trial history accumulated in earlier iterations"
+      ],
+      "replacement": "a two-level lifecycle: (a) whole-array restoration at the analysis-level event LOP=4, once per process, before any UEL call; (b) a per-physical-element ledger RL_SEEN(PHYSIDX) that performs an idempotent one-time validation and trial seeding, never a value reload after the element has been evaluated once. Offline tests T43-03 (sequence invariance) and T43-07 (repeated calls, cutback, accepted commit) exercise this."
+    },
+    {
+      "id": "C-04",
+      "review_finding": "ORCH43-A6-02 (callback contract)",
+      "new_information": "LOP=5 (start of step, KSTEP = current step) and LOP=6 (end of step, KSTEP = current step) are part of the documented contract and are not handled by the frozen UEL. They are the natural boundaries for: writing the accepted terminal hold snapshot (LOP=6, KSTEP=1) and evaluating an in-process hold gate (LOP=6, KSTEP=1 or LOP=5, KSTEP>=2)."
+    },
+    {
+      "id": "C-05",
+      "review_finding": "ORCH43-A6-02 (step numbering)",
+      "statement": "A *RESTART, READ, STEP=1 continuation defines the next *STEP as Step 2 (documented example: 'HEADING / *RESTART, READ, STEP=1 / ** This defines Step 2 / *STEP ...'). The frozen KSTEP==1 AND KINC<=1 SVARS load gate therefore cannot fire in the forward restart job, independent of LOP semantics.",
+      "evidence_status": "DIRECTLY_DOCUMENTED (Abaqus Analysis User's Guide, Restarting an Analysis, example input)"
+    }
+  ],
+
+  "not_established": [
+    "Whether an Abaqus 2024 *RESTART, READ job also delivers LOP=0 before LOP=4 (documentation silent; needs one datacheck-class job).",
+    "Whether UEXTERNALDB is invoked at all during a datacheck run.",
+    "Whether LOP=6 is delivered for a one-step job (the variant has a LOP=3 fallback).",
+    "Whether Abaqus restores the UEL SVARS vector across a restart for this UEL (documented class of behaviour, not measured here).",
+    "Whether the sequential-unformatted snapshot record layout written by an Abaqus Intel Fortran build is byte-compatible with the gfortran build used for the offline tests (both use 4-byte record markers; not measured).",
+    "No solver, datacheck, or PBS job was run: pbs_consumed = 0."
+  ],
+
+  "verdict": {
+    "frozen_CE8D5EDC_restart_feasible": "NO",
+    "mechanism": "no restoration path exists in the source; whether LOP=0 is additionally delivered in a restart is undocumented, and under either sequence the committed history is not reconstructed",
+    "hold_only_phase_feasible": true,
+    "forward_restart_phase_feasible_under_frozen_uel": false,
+    "requires_new_uel_identity": true,
+    "candidate_supplied": "restart_variant/f42_mixed_uel_restart_aware_v1.for (offline preparation only, not staged, not executed)",
+    "blocker_id": "BLK-A6-01-PRESERVED"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "record": "A6_HOLD_GATE_OBSERVABLE_AVAILABILITY_V1",
+  "operation_id": "A6_CASE3_HOLD_GATE_AND_RESTART_VARIANT_COMPARISON_V1",
+  "executor_agent": "AGENT_06",
+  "reviews_addressed": ["ORCH43-A6-09", "ORCH43-A6-10"],
+  "question": "Can the accepted terminal Step-1 hold increment be authenticated and evaluated against ALL registered hold observables at a UEXTERNALDB callback boundary, and can Step-2 mechanical advancement be fail-closed prevented in the same process?",
+  "answer": "NO - NOT FOR ALL OBSERVABLES. The state-based part of the registered gate is available in-process; the force-continuity criterion and the residual criterion are NOT available at any in-process callback boundary, and there is no admissible workaround.",
+  "pbs_consumed": 0,
+  "solver_runs": 0,
+
+  "registered_hold_observables": [
+    {"id": "C1", "name": "finite state values", "available_in_process": true},
+    {"id": "C2", "name": "bounds (0<=d_avg<=1, H>=0)", "available_in_process": true},
+    {"id": "C3", "name": "history irreversibility vs the transferred state", "available_in_process": true},
+    {"id": "C4", "name": "damage irreversibility / no healing vs the transferred state", "available_in_process": true},
+    {"id": "C5", "name": "energy continuity", "available_in_process": "PARTIAL - UEL-internal elastic+fracture energy only"},
+    {"id": "C6", "name": "force continuity +-5% on RF2 at N_RP", "available_in_process": false},
+    {"id": "C7", "name": "residual / Newton convergence measure", "available_in_process": false}
+  ],
+
+  "availability_table": {
+    "UEXTERNALDB": {
+      "arguments": "LOP, LRESTART, TIME(2), DTIME, KSTEP, KINC - and nothing else (documented signature)",
+      "accessible_data": "COMMON blocks shared with the UEL/UMAT of the same process, files in GETOUTDIR()",
+      "C1": {"available": true, "provenance": "COMMON SV_H_COMMITTED / SV_PHASE_COMMITTED / SV_E_* (committed by the frozen LOP=2 handler)"},
+      "C2": {"available": true, "provenance": "same arrays"},
+      "C3": {"available": true, "provenance": "compare SV_H_COMMITTED at the gate point with HG_HINIT captured inside the UEL from the incoming SVARS of the phase layer at KSTEP=1/KINC=1 (the transferred state)"},
+      "C4": {"available": true, "provenance": "compare SV_PHASE_COMMITTED with HG_DINIT captured the same way (SVARS(13) = transferred d_avg, quad and tri)"},
+      "C5": {"available": "PARTIAL", "provenance": "sum over elements of SV_E_ELAS + SV_E_FRAC; this is the UEL's own elastic + fracture energy, NOT Abaqus ALLSE/ALLWK external work and NOT the recovered element energy printed in the .odb. The registered tolerance for the energy criterion has not been fixed by Agent 1 in any artefact available to this operation."},
+      "C6": {"available": false, "reason": "see force_criterion_source_analysis"},
+      "C7": {"available": false, "reason": "see residual_criterion_source_analysis"}
+    },
+    "UEL": {
+      "arguments": "RHS, AMATRX, SVARS, ENERGY, NDOFEL, NRHS, NSVARS, PROPS, NPROPS, COORDS, MCRD, NNODE, U, DU, V, A, JTYPE, TIME, DTIME, KSTEP, KINC, JELEM, PARAMS, NDLOAD, JDLTYP, ADLMAG, PREDEF, NPREDF, LFLAGS, MLVARX, DDLMAG, MDLOAD, PNEWDT, JPROPS, NJPROP, PERIOD",
+      "extra_data_relative_to_UEXTERNALDB": "nodal DOFs of the element (U), coordinates, PROPS, SVARS, and the element residual/Jacobian contribution of THIS element only",
+      "C1..C4": {"available": "as above", "additional": "the phase layer can additionally bound the NODAL d (U(1..NNODE)) per call"},
+      "C6": {"available": false, "reason": "the element sees only its own internal force vector F_INT and has no node numbers, no connectivity and no MPC multipliers"},
+      "C7": {"available": false, "reason": "element-level residual contribution is not the global equilibrium measure"}
+    }
+  },
+
+  "force_criterion_source_analysis": {
+    "criterion": "RF2 at NSET N_RP within +-5% of the authenticated donor value (registered donor RF2 = 0.4573776125907898 kN, i.e. window [0.4345087322112503, 0.4802464932203293] per results/validation/case3_orchestration/agent2_factorial/comparison_analysis.py L68-71)",
+    "deck_facts": {
+      "N_RP_contents": "{999999} only (C07 deck line 65403-65404)",
+      "EQUATION_constraints": "16 *EQUATION entries (lines 114426-114473): nodes 812..827 DOF 2 tied to node 999999 DOF 2 with coefficients +1.0 / -1.0",
+      "BOUNDARY": "*BOUNDARY, AMPLITUDE=CONST_HOLD / N_RP, 2, 2, 0.1100 (lines 114483-114484)"
+    },
+    "why_it_is_unavailable_in_process": [
+      "RF2 at node 999999 is the boundary reaction plus the sum of the 16 *EQUATION Lagrange multipliers. Lagrange multipliers are solver-internal unknowns; they are exposed to no user subroutine.",
+      "The UEL signature contains no node numbers and no connectivity (only COORDS(MCRD,NNODE)); a global reaction assembly is therefore impossible from a UEL - the element cannot know which of its nodes belong to N_UPPER_HOLE / N_RP.",
+      "UEXTERNALDB receives no force, residual or solution data at all; only LOP, LRESTART, TIME, DTIME, KSTEP, KINC.",
+      "The registered donor RF2 is an externally authenticated constant. Embedding it in the UEL source would put a registered numerical acceptance tolerance inside a user subroutine, which the review prohibits ('no changes to ... numerical tolerances')."
+    ],
+    "rejected_workarounds": [
+      {"idea": "parse the *NODE PRINT U2,RF2 block out of the .dat from inside UEXTERNALDB", "why_rejected": "the ordering of the .dat output write relative to the LOP=2 / LOP=6 callback is not documented; it would introduce non-deterministic file I/O and a position-dependent parser into the solver process; and it would still require the donor constant in source"},
+      {"idea": "compute a total internal-force resultant in the UEL", "why_rejected": "no node identifiers are available, the resultant is not the registered observable, and it would be a new un-registered diagnostic"},
+      {"idea": "use PNEWDT to force a cutback on gate failure", "why_rejected": "PNEWDT is a time-increment suggestion, not a fail-closed termination; the job could keep retrying and then continue"}
+    ]
+  },
+
+  "residual_criterion_source_analysis": {
+    "criterion": "global equilibrium residual / Newton convergence measure of the accepted hold increment",
+    "why_unavailable": [
+      "no user subroutine argument of UEXTERNALDB or UEL carries a residual norm, a force residual, an average force, a time-increment summary or the convergence status of the increment",
+      "the residual norm is reported in the .msg file only; reading it from inside the solver is the same undocumented, position-dependent I/O that is rejected for C6",
+      "the per-element RHS returned by the UEL is an element-level internal-force vector, not a global residual"
+    ]
+  },
+
+  "authentic_accepted_state_in_process": {
+    "question": "is the accepted terminal Step-1 hold state authenticatable in-process?",
+    "answer": "YES for the state arrays, and this is the one genuine advantage of the in-process architecture.",
+    "argument": "the frozen LOP=2 handler commits SV_*_TRIAL into SV_*_COMMITTED at the end of every accepted increment, and the frozen LOP=1 handler re-seeds trial from committed at the start of the next increment (including after a cutback). At the LOP=6 (end of step) boundary of Step 1 the COMMON SV_*_COMMITTED arrays therefore hold exactly the accepted terminal hold state of that process, with no serialisation or provenance ambiguity.",
+    "caveat": "this is an in-process argument only. It says nothing about the frozen UEL's cross-process behaviour, and it is exactly what the restart architecture must reconstruct from a file."
+  },
+
+  "fail_closed_termination_semantics": {
+    "abort_primitive": "CALL XIT from the UEL",
+    "constraint": "the Abaqus User Subroutine Reference Guide states that UEXTERNALDB must NOT include calls to utility routine XIT. The gate decision is therefore computed in UEXTERNALDB and executed by the UEL: HG_ARMED != 0 -> CALL XIT at the first UEL call after the decision.",
+    "ordering": "the gate is evaluated at LOP=6 with KSTEP=1 (end of the hold step) and, as a fallback if that event is not delivered, at LOP=5 with KSTEP>=2 (start of the step after the hold step). Both precede every Step-2 UEL evaluation. If neither has been delivered when a Step-2 UEL call arrives, the UEL aborts fail-closed (offline case gate_not_evaluated).",
+    "no_silent_continuation": "there is no path in which a failed or unevaluated gate allows a Step-2 element evaluation; the offline matrix exercises seven independent blocking cases (see A6_OFFLINE_TEST_RESULTS_V1.json -> T43-10).",
+    "limitation": "XIT terminates the job with an error status. Any Step-2 increment that was already accepted before the abort would persist in the .odb; the mechanism prevents Step-2 ADVANCEMENT from being accepted, it does not retroactively erase partial Step-2 output."
+  },
+
+  "verdict": {
+    "in_process_gate_complete": false,
+    "criteria_available": "C1..C4 fully, C5 partially",
+    "criteria_unavailable": ["C6 force continuity on RF2 at N_RP", "C7 residual"],
+    "consequence": "the preferred candidate A6_CASE3_INPROCESS_HOLD_GATE_FEASIBILITY_V1 can be built and is fail-closed (demonstrated), but with a strict fail-closed policy it can never release Step 2 - it degenerates into a hold-only job. It is therefore NOT the smallest admissible route to a complete hold gate.",
+    "evidence_record": "hold_gate_candidate/ + A6_OFFLINE_TEST_RESULTS_V1.json (T43-10)",
+    "note_for_agents_1_and_5": "if the registered gate is ever re-registered so that the force criterion is evaluated post-hoc on the completed hold job (which is what the accepted C06->C07 no-healing audit already does), the in-process state gate can be retained as a SUPPLEMENTARY pre-advancement guard, not as the acceptance authority."
+  }
+}

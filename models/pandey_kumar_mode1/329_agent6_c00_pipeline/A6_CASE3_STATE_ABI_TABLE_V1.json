@@ -1,0 +1,206 @@
+{
+  "record": "A6_CASE3_STATE_ABI_TABLE_V1",
+  "operation_id": "A6_CASE3_HOLD_GATE_AND_RESTART_VARIANT_COMPARISON_V1",
+  "executor_agent": "AGENT_06",
+  "review_finding": "ORCH43-A6-05 (state ABI table for JTYPE 1,2,3,4) and ORCH43-A6-06 (TRIAL_PROXY provenance)",
+  "produced_for_joint_use_with": "AGENT_05 (A5_CASE3_STATE_ABI_AND_GATE_BACKEND_INTEGRATION_V4)",
+  "subject_uel": {
+    "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+    "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "modified": false
+  },
+  "deck_abi": {
+    "deck": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+    "deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+    "user_elements": [
+      {"type": "U1", "jt": 1, "nodes": 4, "properties": 6, "coordinates": 2, "variables": 18, "line": 16376},
+      {"type": "U3", "jt": 3, "nodes": 3, "properties": 6, "coordinates": 2, "variables": 18, "line": 32317},
+      {"type": "U2", "jt": 2, "nodes": 4, "properties": 6, "coordinates": 2, "variables": 18, "line": 32717},
+      {"type": "U4", "jt": 4, "nodes": 3, "properties": 6, "coordinates": 2, "variables": 18, "line": 48658}
+    ],
+    "NSVARS": 18,
+    "depvar": {"keyword": "*DEPVAR", "line": 65418, "value": 20, "note": "20 is the UMAT companion state variable count, not the UEL SVARS count (18)"},
+    "N_PHYS": 16335,
+    "uel_property": "0.2850, 0.002280, 210.0, 0.30, 1.0e-07, 16335.0 -> PROPS(1..6) = (L0, Gc, E, nu, k_res, N_PHYS)",
+    "physical_element_index": "PHYSIDX = JELEM for JTYPE 1/3 (phase layer) ; PHYSIDX = JELEM - N_PHYS for JTYPE 2/4 (mechanical layer)",
+    "mesh_layers": {"PHASE_QUAD": "1..15938 (JTYPE 1)", "PHASE_TRI": "15939..16335 (JTYPE 3)", "mechanical layers": "same physical indices offset by N_PHYS"},
+    "initial_conditions": {
+      "keyword": "*INITIAL CONDITIONS, TYPE=SOLUTION",
+      "line": 65420,
+      "records": 16335,
+      "values_per_record": 18,
+      "values_written_per_record": "18 across 3 deck lines",
+      "payload_lines": 49005,
+      "coverage": "PHASE layer elements 1..16335 only; the JTYPE 2/4 mechanical layers have NO *INITIAL CONDITIONS record and start with SVARS = 0",
+      "observed_quad_record_1": "[d x4, H_gp1..4, H_gp1..4, d_avg, d_avg, g(d), H_pt1, 0, 0] with d=8.9388208e-04, H_gp=5.1486913e-06 .. 5.7074147e-06",
+      "observed_tri_record_15939": "[d x3, 0, H1 x5 (cols 5..9), 0 x3, d_avg, d_avg, g(d), H1, 0, 0] with H1=1.1472446e-05",
+      "consistency": "matches the frozen KSTEP==1 init read (quad 9..12, tri 7..9); does NOT match the frozen terminal WRITE layout for triangles"
+    }
+  },
+
+  "jt1_quad_phase": {
+    "ABI_version": "A6-ABI-1",
+    "element": "4-node quad phase element, DOF 3, NDOFEL=4, NODES=4",
+    "fresh_init_slots": {
+      "gate": "IF (KSTEP .EQ. 1 .AND. KINC .LE. 1) at UEL lines 248-262",
+      "H_from_SVARS": {"slots": ["SVARS(9)", "SVARS(10)", "SVARS(11)", "SVARS(12)"], "means": "H at GP 1..4", "code": "SVARS(8+KPT), KPT=1..4"},
+      "d_from_SVARS": "NOT READ - the phase d is rebuilt from the nodal phase DOF (U) every call (D_AVG = 0.25*(U1+U2+U3+U4), line 281)",
+      "mechanical_state": "not in this element"
+    },
+    "runtime_state_slots": {
+      "container": "COMMON /CB_STATE_TRANS/ (process memory only)",
+      "written_by_this_element": ["SV_H_COMMITTED(PHYSIDX,1..4) and SV_H_TRIAL(PHYSIDX,1..4) only at init (lines 250-254)", "SV_PHASE_TRIAL(PHYSIDX)=D_AVG every call (line 282)", "SV_E_FRAC(PHYSIDX) (line 373)", "SV_PSI_F(PHYSIDX) (line 375/377)"],
+      "read_by_this_element": ["SV_H_TRIAL(PHYSIDX,KPT) (line 335)"]
+    },
+    "terminal_extraction_slots": {
+      "written_at_end_of_every_call": {
+        "SVARS(1..4)": "Gauss-point phase d (D_PT at GP 1..4, lines 362)",
+        "SVARS(5..8)": "H at GP 1..4 as read at the start of that call (line 363) - call-time value, NOT the final committed H",
+        "SVARS(9..12)": "SV_H_TRIAL(PHYSIDX,1..4) after the GP loop (lines 380-383) - call-time trial H",
+        "SVARS(13..14)": "D_AVG (lines 384-385)",
+        "SVARS(15)": "g(D_AVG) = (1-D_AVG)^2 + k (line 386)",
+        "SVARS(16)": "SV_H_TRIAL(PHYSIDX,1) (line 387)",
+        "SVARS(17)": "E_FRAC element (line 388, if NSVARS>=17)",
+        "SVARS(18)": "PSI_F element (line 389, if NSVARS>=18)"
+      },
+      "classification": "TRIAL_PROXY (ORCH43-A6-06). SVARS(9..12) is the trial history at the moment of the last phase-element evaluation, which is NOT provably the committed history at the end of the accepted increment (the mechanical layer may raise SV_H_TRIAL afterwards). Reproduced offline: in the A6 synthetic harness the phase element writes SVARS(9..12)=1.1e-05..1.4e-05 while the committed H of the same element is 9.8559e-04 / 3.1741e-04 / 2.8424e-04 / 9.2549e-04.",
+      "authoritative_source": "COMMON SV_H_COMMITTED / SV_PHASE_COMMITTED (in-process) or the accepted-increment snapshot of the A6 restart variant"
+    },
+    "restart_restoration_slots": {
+      "frozen_CE8D5EDC": "NONE (no restoration path)",
+      "A6_restart_variant": "SLOT-INDEPENDENT: restored from <jobdir>/cb_committed_state_v1.bin record 2 (H) and record 3 (d_avg), never from SVARS",
+      "if_some_future_implementation_insists_on_SVARS": {"H": "SVARS(9..12) (the write layout)", "d_avg": "SVARS(13)", "warning": "do not use the fresh-init convention blindly; see jt3 asymmetry"}
+    },
+    "visualization_umat_slots": {
+      "mechanism": "companion *USER MATERIAL element in ELSET umatelem; UMAT lines 839-907 read the COMMON arrays",
+      "STATEV(1)": "SV_PHASE_TRIAL(PHYSIDX) = trial d_avg",
+      "STATEV(2)": "SV_H_TRIAL(PHYSIDX,KPT) = trial H",
+      "STATEV(14)": "SV_PHASE_TRIAL(PHYSIDX)",
+      "STATEV(15)": "(1-SV_PHASE_TRIAL)^2 + 1.0e-7 (hard-coded k, not PROPS(5))",
+      "STATEV(16)": "SV_H_TRIAL(PHYSIDX,KPT)",
+      "STATEV(17)": "SV_E_FRAC",
+      "STATEV(18)": "SV_E_ELAS",
+      "STATEV(19)": "SV_PSI_F",
+      "STATEV(20)": "SV_PSI_E",
+      "classification": "TRIAL_PROXY (reads the *_TRIAL arrays)"
+    }
+  },
+
+  "jt2_quad_mech": {
+    "ABI_version": "A6-ABI-1",
+    "element": "4-node quad mechanical element, DOFs 1,2, NDOFEL=8, NODES=4",
+    "fresh_init_slots": {
+      "SVARS": "NOT READ - JTYPE 2 never reads SVARS anywhere",
+      "phase_coupling": "D_VAL = SV_PHASE_TRIAL(PHYSIDX) (line 408) - i.e. the phase layer must have run first, or the previous increment's value is used",
+      "note": "there is no *INITIAL CONDITIONS record for this layer in C07; SVARS starts at 0"
+    },
+    "runtime_state_slots": {
+      "written_by_this_element": ["SV_H_TRIAL(PHYSIDX,1..4) via the irreversibility max rule HIST = max(HIST, POS_M) (lines 527-531)", "SV_E_ELAS(PHYSIDX) (line 549)", "SV_PSI_E(PHYSIDX) (line 551/553)"],
+      "read_by_this_element": ["SV_H_TRIAL(PHYSIDX,KPT) (line 527)", "SV_PHASE_TRIAL(PHYSIDX) (line 408)"],
+      "irreversibility": "enforced inside the element only: H can never decrease between calls of the same increment; LOP=1 resets trial=committed at each increment start"
+    },
+    "terminal_extraction_slots": {
+      "SVARS(1..4)": "strain eps11 at GP 1..4 (line 540)",
+      "SVARS(5..8)": "stress sig11 at GP 1..4 (line 541)",
+      "SVARS(9)": "D_VAL (phase d_avg) (line 556)",
+      "SVARS(10)": "DEG = g(d) (line 557)",
+      "SVARS(11..12)": "copies of SVARS(1), SVARS(5) (lines 558-559)",
+      "SVARS(13)": "SV_H_TRIAL(PHYSIDX,1) (line 560)",
+      "SVARS(14..15)": "D_VAL, DEG (lines 561-562)",
+      "SVARS(16)": "SV_H_TRIAL(PHYSIDX,1) (line 563)",
+      "SVARS(17)": "E_ELAS element (line 564)",
+      "SVARS(18)": "PSI_E element (line 565)",
+      "classification": "TRIAL_PROXY for the H slots"
+    },
+    "restart_restoration_slots": {
+      "frozen_CE8D5EDC": "NONE",
+      "A6_restart_variant": "SLOT-INDEPENDENT (snapshot); the mechanical layer never reads SVARS",
+      "decisive_point": "the mechanical layer's D_VAL comes from SV_PHASE_TRIAL, so a restart must restore SV_PHASE_* before the FIRST mechanical evaluation of any element - handled by restoring at LOP=4 before any UEL call (offline T43-08)"
+    },
+    "visualization_umat_slots": "same UMAT contract as JTYPE 1 (the companion UMAT is keyed on NOEL-2*NPHYS, not on JTYPE)"
+  },
+
+  "jt3_tri_phase": {
+    "ABI_version": "A6-ABI-1",
+    "element": "3-node triangle phase element, DOF 3, NDOFEL=3, NODES=3",
+    "fresh_init_slots": {
+      "gate": "IF (KSTEP .EQ. 1 .AND. KINC .LE. 1)",
+      "H_from_SVARS": {"slots": ["SVARS(7)", "SVARS(8)", "SVARS(9)"], "means": "H at 'GP 1..3' per the legacy convention", "code": "SVARS(6+KPT), KPT=1..3", "actually_used": "only KPT=1 -> SV_H_TRIAL(PHYSIDX,1) is functional (line 623); KPT=2,3 are loaded but never used"},
+      "d_from_SVARS": "NOT READ - D_AVG = (U1+U2+U3)/3 (line 575)"
+    },
+    "runtime_state_slots": {
+      "written_by_this_element": ["SV_H_COMMITTED/TRIAL(PHYSIDX,1..3) at init", "SV_PHASE_TRIAL(PHYSIDX)=D_AVG (line 576)", "SV_E_FRAC(PHYSIDX) (line 659)", "SV_PSI_F(PHYSIDX) (line 660)"],
+      "read_by_this_element": ["SV_H_TRIAL(PHYSIDX,1) (line 623)"]
+    },
+    "terminal_extraction_slots": {
+      "SVARS(1)": "D_AVG (line 637)",
+      "SVARS(2)": "HIST (call-time trial H) (line 638)",
+      "SVARS(7)": "D_AVG (line 662)  <-- OVERWRITES the slot that the fresh-init path reads as H",
+      "SVARS(8)": "HIST (line 663)",
+      "SVARS(9)": "HIST (line 664)",
+      "SVARS(13..14)": "D_AVG (lines 665-666)",
+      "SVARS(15)": "g(D_AVG) (line 667)",
+      "SVARS(16)": "HIST (line 668)",
+      "SVARS(17)": "E_FRAC element (line 669)",
+      "SVARS(18)": "PSI_F element (line 670)",
+      "ASYMMETRY": "fresh-init reads H from SVARS(7..9); the terminal write stores d_avg in SVARS(7) and H in SVARS(8),(9),(16). After one call SVARS(7) is d_avg, NOT H. Reproduced offline: the harness shows SVARS(7)=9.5635e-01 (=d_avg) while SVARS(8)=SVARS(9)=SVARS(16)=5.736223e-05 (=call-time H), and the committed H of that element is 6.4918e-04.",
+      "classification": "TRIAL_PROXY for the H slots; SVARS(7) is additionally TYPE-AMBIGUOUS between the two conventions"
+    },
+    "restart_restoration_slots": {
+      "frozen_CE8D5EDC": "NONE",
+      "A6_restart_variant": "SLOT-INDEPENDENT (snapshot records 2 and 3). The A6 variant never copies a terminal SVARS vector into the history arrays, so the asymmetry cannot inject d_avg as H. Offline test T43-05 uses a sentinel with transferred d=0.9375 and transferred H=1.1472446e-05 and confirms H is restored, not d.",
+      "if_some_future_implementation_insists_on_SVARS": {"H": ["SVARS(8)", "SVARS(9)", "SVARS(16)"], "d_avg": "SVARS(13)", "FORBIDDEN": "SVARS(7) must never be read as H from a terminal state"}
+    },
+    "visualization_umat_slots": "same UMAT contract as JTYPE 1"
+  },
+
+  "jt4_tri_mech": {
+    "ABI_version": "A6-ABI-1",
+    "element": "3-node triangle mechanical element, DOFs 1,2, NDOFEL=6, NODES=3",
+    "fresh_init_slots": {
+      "SVARS": "NOT READ",
+      "phase_coupling": "D_VAL = SV_PHASE_TRIAL(PHYSIDX) (line 680)"
+    },
+    "runtime_state_slots": {
+      "written_by_this_element": ["SV_H_TRIAL(PHYSIDX,1) via max rule (lines 798-802)", "SV_E_ELAS(PHYSIDX) (line 816)", "SV_PSI_E(PHYSIDX) (line 817)"],
+      "read_by_this_element": ["SV_H_TRIAL(PHYSIDX,1) (line 798)", "SV_PHASE_TRIAL(PHYSIDX) (line 680)"]
+    },
+    "terminal_extraction_slots": {
+      "SVARS(1)": "strain eps11 (line 819)",
+      "SVARS(4)": "stress sig11 (line 820)",
+      "SVARS(9)": "D_VAL (line 821)",
+      "SVARS(10)": "DEG (line 822)",
+      "SVARS(11..12)": "copies of SVARS(1), SVARS(4) (lines 823-824)",
+      "SVARS(13)": "SV_H_TRIAL(PHYSIDX,1) (line 825)",
+      "SVARS(14..15)": "D_VAL, DEG (lines 826-827)",
+      "SVARS(16)": "SV_H_TRIAL(PHYSIDX,1) (line 828)",
+      "SVARS(17)": "E_ELAS (line 829)",
+      "SVARS(18)": "PSI_E (line 830)",
+      "classification": "TRIAL_PROXY for the H slots"
+    },
+    "restart_restoration_slots": {
+      "frozen_CE8D5EDC": "NONE",
+      "A6_restart_variant": "SLOT-INDEPENDENT (snapshot)"
+    },
+    "visualization_umat_slots": "same UMAT contract as JTYPE 1"
+  },
+
+  "cross_type_summary": {
+    "legacy_init_convention": {"quad": "H <- SVARS(9..12)", "tri": "H <- SVARS(7..9)"},
+    "terminal_write_convention": {"quad": "H -> 9..12 and 5..8(self-consistent)", "tri": "H -> 8,9,16 ; d_avg -> 7,13,14"},
+    "asymmetry_only_on": "JTYPE 3 (triangle phase) - SVARS(7) is H in the init convention and d_avg in the terminal convention",
+    "single_authoritative_state_source": "COMMON SV_*_COMMITTED (in-process) ; for a restart, the accepted-increment snapshot file of the A6 restart variant",
+    "provenance_rule": "Every SVARS-derived history value must be labelled TRIAL_PROXY until committed-history provenance is independently demonstrated; it is NOT demonstrated for any slot of the frozen UEL.",
+    "agent5_action_items": [
+      "carry this per-JTYPE map in the state extractor and the transfer injector",
+      "never map a terminal ODB SDV7 of a triangle into H",
+      "keep TRIAL_PROXY labels on SVARS-derived H in every receipt",
+      "if a future route restores from SVARS, use the WRITE layout (quad 9..12, tri 8/9/16, d_avg 13), not the init layout"
+    ]
+  },
+
+  "verification": {
+    "source_level": "all slot statements derived by direct reading of the frozen file (sha256 CE8D5EDC) and are reproduced numerically in A6_OFFLINE_TEST_RESULTS_V1.json (synthetic harness dumps of SVARS/HTRIAL/HCOMM for all 12 elements)",
+    "deck_level": "C07 *INITIAL CONDITIONS payload verified byte-identical in the hold-only derivative (see hold_only_deck/A6_HOLD_ONLY_DECK_DERIVATION_V1.json)"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "record": "A6_CASE3_ARCHITECTURE_DECISION_AND_MINIMUM_QUALIFICATION_V1",
+  "operation_id": "A6_CASE3_HOLD_GATE_AND_RESTART_VARIANT_COMPARISON_V1",
+  "executor_agent": "AGENT_06",
+  "review_consumed": "HND-C22R-ORCH43-20261215-001",
+  "pbs_consumed": 0,
+  "recommendation": "SEPARATE_HOLD_JOB_THEN_AUTHENTICATED_RESTART (the review's fallback_candidate), STAGED as a 2-launch frozen-UEL hold gate followed by a 2-launch restart continuation, because the preferred in-process gate cannot observe the force-continuity and residual criteria.",
+
+  "architecture_comparison": {
+    "candidate_A": {
+      "operation_id": "A6_CASE3_INPROCESS_HOLD_GATE_FEASIBILITY_V1",
+      "scope": "combined hold+forward job, in-process COMMON history retained, gate evaluated at a UEXTERNALDB boundary",
+      "implemented": "hold_gate_candidate/f42_mixed_uel_hold_gate_v1.for (sha256 EC8A4B032CE46F0FAEEDF1CC32BB6B52913D3EA66A69B9A59C7B02B1528B9DD6)",
+      "numerical_admissibility": {
+        "state_criteria_C1_C5": "ENFORCEABLE in-process (demonstrated, offline cases gate_clean/…/criteria_C1..C5)",
+        "force_criterion_C6": "NOT OBSERVABLE (A6_HOLD_GATE_OBSERVABLE_AVAILABILITY_V1.json -> force_criterion_source_analysis)",
+        "residual_criterion_C7": "NOT OBSERVABLE",
+        "verdict": "DOES NOT SATISFY THE REGISTERED HOLD GATE"
+      },
+      "state_authenticity": "best available: the in-process COMMON SV_*_COMMITTED arrays at LOP=2/LOP=6 are exactly the accepted state; no serialisation risk",
+      "fail_closed": "works (UEL-side XIT, seven independent offline blocking cases)",
+      "implementation_complexity": "low: one experimental .for, no deck change, no cross-job controller chain",
+      "launch_count_per_cycle": "2 (datacheck + combined solve) if it could release; realistically 1 hold-only solve because it cannot",
+      "blocking_defect": "with a strict fail-closed policy the gate never releases Step 2 (HG_POLICY=1, HG_NAVAIL=2) -> the candidate degenerates into a hold-only job and the cycle still needs a second launch that cannot be a restart",
+      "status": "BUILT_AS_ISOLATED_EXPERIMENT_AND_REJECTED_AS_THE_GOVERNING_GATE"
+    },
+    "candidate_B": {
+      "operation_id": "A6_CASE3_RESTART_AWARE_UEL_VARIANT_V1",
+      "scope": "hold-only job -> post-hoc gate on the completed hold job (all registered observables available from the .dat/.odb) -> authenticated restart continuation with a new restart-aware UEL variant",
+      "implemented": [
+        "hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp (sha256 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E)",
+        "restart_variant/f42_mixed_uel_restart_aware_v1.for (sha256 C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D)"
+      ],
+      "numerical_admissibility": {
+        "all_seven_criteria": "EVALUABLE, on the completed hold job: RF2 from *NODE PRINT U2,RF2 at N_RP; SDV/EVOL from the field output; energy from EVOL and the UEXTERNALDB CSV; irreversibility vs the transferred state as already practised by Agent 1",
+        "verdict": "ADMISSIBLE - this is the only route that can enforce the complete registered gate"
+      },
+      "state_authenticity": "accepted-increment snapshot written by the predecessor process at LOP=6 of the hold step (SV_*_COMMITTED, not SVARS, not trial), restored at LOP=4 with identity/type/completeness/digest checks",
+      "fail_closed": "any missing/corrupt/mismatched snapshot aborts the restart job at the first UEL call (8 offline rejection cases)",
+      "implementation_complexity": "medium: one new UEL identity (needs its own review + re-freeze), one derived hold-only deck, a 4-launch controller chain per cycle",
+      "launch_count_per_cycle": "4 (hold DC, hold SOLVE, forward-restart DC, forward-restart SOLVE)",
+      "status": "SELECTED; OFFLINE_PREPARATION_ONLY"
+    },
+    "decision_rule_applied": "ORCH43 architecture_selection_rule: 'Prefer the smallest approach that genuinely enforces hold acceptance and preserves authenticated state.' Candidate A is smaller but does not genuinely enforce hold acceptance, so it cannot be selected on the basis of fewer submissions."
+  },
+
+  "blocking_evidence_for_candidate_A": [
+    "UEXTERNALDB signature (LOP,LRESTART,TIME,DTIME,KSTEP,KINC) carries no force and no residual data",
+    "N_RP = {999999} with 16 *EQUATION constraints (deck lines 114426-114473) -> RF2 is a Lagrange multiplier; the UEL has no node numbers and cannot assemble it",
+    "the registered donor RF2 window [0.4345087322112503, 0.4802464932203293] is an externally authenticated constant; it cannot live inside the UEL",
+    "the global residual norm is never passed to any user subroutine"
+  ],
+
+  "minimum_subsequent_numerical_qualification_experiment": {
+    "name": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+    "design_rule": "smallest executable sequence that (i) resolves the documented open questions about the callback contract, (ii) evaluates the COMPLETE registered hold gate on an authentic accepted hold state, and (iii) proves the restart continuation only if the gate passes",
+    "stages": [
+      {
+        "stage": 1,
+        "job_name": "c3_c07q_hold_dc",
+        "kind": "DATACHECK",
+        "input_identity": {
+          "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+          "sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+          "lines": 114497
+        },
+        "uel_identity": {
+          "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+          "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+        },
+        "launch_form": "abaqus job=c3_c07q_hold_dc input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp user=f42_mixed_uel.for cpus=1 datacheck interactive",
+        "expected_result": "datacheck completes with no error; the previously recorded C07 datacheck warnings are reproduced (element 39443 distortion warning, 'DEGREE OF FREEDOM 1 IS NOT ACTIVE ON NODE 999999', '*ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS', NLGEOM/RIKS warning is absent because Step 2 is gone); no new error",
+        "purpose": "the derived input is a NEW input file and therefore needs its own datacheck before any solve",
+        "stop_condition": "any error, or a different warning set than the registered C07 datacheck -> stop and re-audit the derivative",
+        "new_pbs_authorized_by_this_record": false
+      },
+      {
+        "stage": 1,
+        "job_name": "c3_c07q_hold_solve",
+        "kind": "SOLVE",
+        "input_identity": "same as stage 1",
+        "uel_identity": "same frozen CE8D5EDC",
+        "launch_form": "abaqus job=c3_c07q_hold_solve input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp user=f42_mixed_uel.for cpus=1 interactive",
+        "expected_result": [
+          "Step-1-Hold converges and terminates at the end of step 1 (max 100 increments)",
+          "N_RP RF2 at the terminal accepted increment lies inside the registered +-5% window [0.4345087322112503, 0.4802464932203293] (donor 0.4573776125907898)",
+          "no-healing: no element-mean d or GP H below the transferred state (tolerance 1e-7 as registered by Agent 1)",
+          "bounds: 0 <= SDV d <= 1, SDV H >= 0 at every frame",
+          "energy continuity: EVOL and the UEXTERNALDB uel_energy_balance.csv rows finite, non-negative, and the terminal totals consistent with the per-increment history",
+          "a restart file set is present: c3_c07q_hold_solve.res / .mdl / .stt / .prt (this also resolve the *RESTART, WRITE, FREQUENCY=1 semantics question empirically)"
+        ],
+        "purpose": "produce the authentic accepted terminal hold state and evaluate the COMPLETE registered hold gate with the frozen UEL",
+        "stop_condition": "any failed registered criterion, or a non-convergent hold, or a missing restart file set -> STOP; do NOT proceed to stage 2; the cycle is not accepted",
+        "new_pbs_authorized_by_this_record": false
+      },
+      {
+        "stage": 2,
+        "precondition": "stage 1 gate PASS receipt, authenticated and bound to the hold job id and to the exact forward input hash, plus a separate review and re-freeze of the restart-aware UEL variant",
+        "job_name": "c3_c07q_fwd_dc",
+        "kind": "DATACHECK with oldjob",
+        "input_identity": {
+          "constructed_from": "the C07 Step-2-Advance block verbatim with MISESERI/MISESAVG removed, preceded by '*HEADING ... / *RESTART, READ, STEP=1'",
+          "note": "the forward-restart input was only specified in A6_HOLD_FORWARD_DECOMPOSITION_PROPOSAL_V1 forward_restart_deck_spec; it is deliberately NOT materialised by this operation because it must not exist before the variant is reviewed and the hold gate passes"
+        },
+        "uel_identity": {
+          "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant/f42_mixed_uel_restart_aware_v1.for",
+          "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+          "status": "EXPERIMENTAL - requires its own review before any staging"
+        },
+        "launch_form": "abaqus job=c3_c07q_fwd_dc input=<fwd>.inp oldjob=c3_c07q_hold_solve user=f42_mixed_uel_restart_aware_v1.for cpus=1 datacheck interactive",
+        "expected_result": [
+          "the restart-input datacheck succeeds",
+          "the job .msg / stdout contains the variant's own contract evidence: 'A6-RESTORE: accepted committed snapshot authenticated, records= 16335 step= 1 inc=<hold terminal inc> t=<hold terminal total time> digest=<hex>'",
+          "no line 'A6-FATAL:'",
+          "OPEN QUESTION ANSWERED HERE: whether UEXTERNALDB receives LOP=4 only, or LOP=0 followed by LOP=4, and whether it is called at all in a datacheck"
+        ],
+        "stop_condition": "any A6-FATAL line, XIT, wrong record count (must equal 16335), wrong mesh digest, or a missing LOP=4 delivery -> STOP; the variant is not qualifiable",
+        "new_pbs_authorized_by_this_record": false
+      },
+      {
+        "stage": 2,
+        "job_name": "c3_c07q_fwd_solve",
+        "kind": "SOLVE with oldjob",
+        "uel_identity": "same experimental variant",
+        "launch_form": "abaqus job=c3_c07q_fwd_solve input=<fwd>.inp oldjob=c3_c07q_hold_solve user=f42_mixed_uel_restart_aware_v1.for cpus=1 interactive",
+        "expected_result": [
+          "Step-2-Advance (RIKS) starts from the accepted hold state",
+          "the restored H field equals the hold terminal committed H at every physical element and GP (this is the whole point of the variant)",
+          "no healing event relative to the transferred state, no non-finite value",
+          "the uel_energy_balance_restart.csv first data row reproduces the restored totals"
+        ],
+        "stop_condition": "any A6-FATAL, any A6-RESTORE failure, a first Step-2 increment whose H field does not match the hold terminal committed H, or a non-finite state -> STOP",
+        "new_pbs_authorized_by_this_record": false
+      }
+    ],
+    "proposed_finite_pbs_envelope": {
+      "total_submissions": 4,
+      "breakdown": {"datacheck": 2, "solve": 2},
+      "per_job_request": {"nodes": 1, "ncpus": 1, "mpi": false, "serial_only_reason": "the UEL keeps its history in Fortran COMMON and the frozen/variant sources are serial-only"},
+      "walltime_proposal": {"datacheck": "00:30:00", "hold_solve": "04:00:00", "forward_solve": "06:00:00"},
+      "budget_provenance_note": "these are PROPOSED limits only; they must be bounded against the recorded walltime of the previous C07 datacheck (job 1428732) and the C06 solve (job 1428721) before submission. ORCH43-A6-11 requires separate accounting of initialization / hold datacheck / hold solve / forward datacheck / forward solve and forbids deriving an 18- or 36-launch campaign envelope by inference.",
+      "generalised_campaign_note": "with this architecture an adaptive cycle costs 4 launches (2 datacheck + 2 solve); NO campaign envelope is claimed as qualified until this single-cycle experiment passes.",
+      "new_pbs_authorized_by_this_record": false,
+      "requested_action": "submit this 4-launch single-cycle qualification as the next guarded review request; do not request a campaign allowance"
+    },
+    "immutable_identities": {
+      "hold_only_deck": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+      "frozen_uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "experimental_restart_uel": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+      "experimental_hold_gate_uel": "EC8A4B032CE46F0FAEEDF1CC32BB6B52913D3EA66A69B9A59C7B02B1528B9DD6",
+      "source_c07_deck": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366"
+    },
+    "not_authorized_by_this_record": [
+      "any PBS submission (0 requested, 0 consumed)",
+      "staging the experimental variants as production UELs",
+      "substitution into C07 / B45K / F11 manifests",
+      "any modification of the frozen CE8D5EDC bytes"
+    ]
+  },
+
+  "completion_checklist": {
+    "1_corrected_restart_lifecycle_audit": {
+      "file": ["A6_RESTART_LIFECYCLE_AUDIT_V2.json", "A6_RESTART_LIFECYCLE_AUDIT_V2.md"],
+      "status": "DONE",
+      "note": "LOP=0/LOP=4/LOP=5/LOP=6 and LRESTART 0/1/2 semantics corrected; O(1) and O(4) ordering to UEL calls stated; the withdrawn mechanism claim replaced by a sequence-independent statement; open questions listed. Abaqus 2024 HTML docs are NOT installed locally - source of knowledge labelled, plus the local SMAuexternaldb.h header."
+    },
+    "2_hold_only_deck": {
+      "file": ["hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp", "hold_only_deck/A6_HOLD_ONLY_DECK_DERIVATION_V1.json"],
+      "status": "DONE",
+      "note": "sha256 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E, 114497 lines, 1 hunk / 1 added / 17 removed lines, model data lines 1..114475 byte-identical, *INITIAL CONDITIONS payload identical, FREQUENCY=0 claim corrected to FREQUENCY=1 with the documented semantics recorded."
+    },
+    "3_inprocess_gate_source_or_infeasibility_reason": {
+      "file": ["hold_gate_candidate/f42_mixed_uel_hold_gate_v1.for", "A6_HOLD_GATE_OBSERVABLE_AVAILABILITY_V1.json", "A6_OFFLINE_TEST_RESULTS_V1.json (T43-10)"],
+      "status": "DONE - BUILT AND ASSESSED INFEAISIBLE_AS_THE_GOVERNING_GATE",
+      "note": "the candidate is a real, compiling, fail-closed implementation; the exact observability limit (RF2 at the *EQUATION-tied RP and the global residual are unavailable) is documented at source level."
+    },
+    "4_state_abi": {
+      "file": ["A6_CASE3_STATE_ABI_TABLE_V1.json"],
+      "status": "DONE",
+      "note": "JTYPE 1/2/3/4 x {fresh-init, runtime, terminal extraction, restart restoration, visualization UMAT} slots, with the triangle SVARS(7) asymmetry explicitly flagged and colour-coded as forbidden in the restart mapping."
+    },
+    "5_offline_test_results": {
+      "file": ["A6_OFFLINE_TEST_RESULTS_V1.json", "offline_tests/run_t43_matrix.py", "offline_tests/A6_T43_DRIVER.F90", "offline_tests/A6_HARNESS_STUBS.F90", "offline_tests/A6_HARNESS_STUB_IWRITE.F90", "offline_tests/ABA_PARAM.INC"],
+      "status": "DONE - 10 PASS, 0 FAIL, T43-11 DECLARED SYNTHETIC",
+      "note": "synthetic boundaries declared; no solver run."
+    },
+    "6_architecture_decision": {
+      "file": "this record (+ A6_ARCHITECTURE_DECISION_AND_QUALIFICATION_V1.md)",
+      "status": "DONE"
+    },
+    "7_minimum_qualification_experiment": {
+      "status": "DONE - defined above; 4 launches; nothing submitted"
+    },
+    "8_no_campaign_allowance_requested": {
+      "status": "DONE - explicitly withheld"
+    }
+  },
+
+  "files_created_by_this_operation": [
+    "A6_RESTART_LIFECYCLE_AUDIT_V2.json",
+    "A6_RESTART_LIFECYCLE_AUDIT_V2.md",
+    "A6_CASE3_STATE_ABI_TABLE_V1.json",
+    "A6_HOLD_GATE_OBSERVABLE_AVAILABILITY_V1.json",
+    "A6_ARCHITECTURE_DECISION_AND_QUALIFICATION_V1.json",
+    "A6_ARCHITECTURE_DECISION_AND_QUALIFICATION_V1.md",
+    "A6_OFFLINE_TEST_RESULTS_V1.json",
+    "hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+    "hold_only_deck/A6_HOLD_ONLY_DECK_DERIVATION_V1.json",
+    "restart_variant/f42_mixed_uel_restart_aware_v1.for",
+    "hold_gate_candidate/f42_mixed_uel_hold_gate_v1.for",
+    "build/A6_BUILD_HOLD_ONLY_DECK.py",
+    "build/A6_BUILD_VARIANTS.py",
+    "build/A6_VARIANT_SOURCE_MANIFEST_V1.json",
+    "offline_tests/ABA_PARAM.INC",
+    "offline_tests/A6_HARNESS_STUBS.F90",
+    "offline_tests/A6_HARNESS_STUB_IWRITE.F90",
+    "offline_tests/A6_T43_DRIVER.F90",
+    "offline_tests/run_t43_matrix.py"
+  ],
+  "files_not_modified": [
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for (CE8D5EDC)",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp (68489522)",
+    "A6_C07_RESTART_FEASIBILITY_EVIDENCE.json, A6_HOLD_FORWARD_DECOMPOSITION_PROPOSAL.json, A6_HOLD_FORWARD_DECOMPOSITION_REPORT.md, C00_AUTHENTICATION.json, EXECUTION_REQUIREMENTS.md, GEOMETRY_VERIFICATION.json (previous A6 records left untouched as the audit trail)",
+    "any file of Agent 1..5"
+  ],
+  "pbs_authorized": 0,
+  "pbs_consumed": 0
+}
