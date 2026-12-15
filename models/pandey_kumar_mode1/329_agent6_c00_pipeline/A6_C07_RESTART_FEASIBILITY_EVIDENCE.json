@@ -1,0 +1,141 @@
+{
+  "record": "A6_C07_RESTART_FEASIBILITY_EVIDENCE_V1",
+  "operation_id": "A6_CASE3_C00_NUMERICAL_PIPELINE_INTEGRATION_V1",
+  "review_consumed": {
+    "handoff_id": "HND-C22R-C07RECON-20261215-001",
+    "file": "project_coordination/bridge_thesis_review/HND-C22R-C07RECON-20261215-001.validated-response.json",
+    "sha256": "7AE57F6142734509148D4E1245BB7B1C870434EC0AB4F545DF19DC896F2F293C",
+    "requirement": "clarification_2.important_requirement: before proposing HPC execution, establish that the exact frozen CE8D5EDC UEL and its state initialization support the intended restart semantics; do not assume restart files alone preserve history/irreversibility"
+  },
+  "subject_uel": {
+    "role": "frozen production UEL for Method C Case 3 (C00 / C07)",
+    "paths": [
+      "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+      "method_c_all_benchmarks_pc/uel/f42_mixed_uel.for"
+    ],
+    "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "bytes": 29722,
+    "lines": 785,
+    "identity_verified_by_direct_hash": true,
+    "modified_by_this_operation": false
+  },
+  "uel_structure": {
+    "routines": ["UEXTERNALDB (lines 63-159)", "UEL (lines 164-834)", "UMAT companion visualizer (lines 839-907)"],
+    "persistent_state_container": {
+      "block": "COMMON /CB_STATE_TRANS/",
+      "declared_at_lines": "76-79 (UEXTERNALDB), 189-192 (UEL), 860-863 (UMAT)",
+      "members": ["SV_PHASE_COMMITTED", "SV_PHASE_TRIAL", "SV_H_COMMITTED(N,4)", "SV_H_TRIAL(N,4)", "SV_E_FRAC", "SV_E_ELAS", "SV_PSI_F", "SV_PSI_E"],
+      "capacity": "N_CAPACITY = 150000 (line 65/171/845)",
+      "note": "all history / irreversibility state (H committed+trial, phase d committed+trial) lives in this Fortran COMMON block, i.e. in process memory only, not in any Abaqus-restartable data structure of the subroutine"
+    },
+    "uexternaldb_events": {
+      "LOP=0 (lines 88-110)": "start of analysis: zeroes every COMMON array (SV_PHASE_COMMITTED/TRIAL, SV_H_COMMITTED/TRIAL, energies) and opens uel_energy_balance.csv (unit 105, STATUS='UNKNOWN', ACTION='WRITE') in GETOUTDIR()",
+      "LOP=1 (lines 112-119)": "start of increment / retry / cutback: SV_*_TRIAL = SV_*_COMMITTED",
+      "LOP=2 (lines 121-150)": "end of accepted increment: SV_*_COMMITTED = SV_*_TRIAL, write CSV row",
+      "LOP=3 (lines 152-156)": "end of analysis: close unit 105",
+      "LRESTART_argument": "passed in but NEVER referenced anywhere in the file (grep over the whole file: LRESTART occurs only in the SUBROUTINE statement, lines 63 and 81)",
+      "consequence": "a *RESTART, READ job starts with LOP=0 and therefore re-zeroes the entire COMMON state; there is no restart-aware branch"
+    },
+    "svars_initialization": {
+      "location": "UEL lines 248-262",
+      "condition": "IF (JTYPE .EQ. 1 .OR. JTYPE .EQ. 3) THEN IF (KSTEP .EQ. 1 .AND. KINC .LE. 1) THEN ...",
+      "quad_read": "JTYPE=1: SV_H_COMMITTED/TRIAL(PHYSIDX, KPT=1..4) = SVARS(8+KPT)  -> SVARS(9..12)",
+      "tri_read": "JTYPE=3: SV_H_COMMITTED/TRIAL(PHYSIDX, KPT=1..3) = SVARS(6+KPT)  -> SVARS(7..9) (only KPT=1 is used by the triangle code, line 623)",
+      "phase_d_read": "none: SV_PHASE_COMMITTED/TRIAL is never read from SVARS; d is rebuilt from the nodal phase DOF (U) each call (lines 281-282, 575-576)",
+      "mechanical_elements": "JTYPE 2/4 never read SVARS at all; they read D_VAL = SV_PHASE_TRIAL(PHYSIDX) (lines 408, 680) and update H by the max rule HIST = max(HIST, POS_M) (lines 527-531, 798-802)",
+      "critical_consequence": "state restoration from SVARS is gated exclusively on KSTEP==1 AND KINC<=1. In an Abaqus *RESTART, READ continuation the new step is Step 2 (KSTEP=2, documented Abaqus restart step-numbering continuation), so the gate is FALSE for every increment of the restart job and the SVARS values are never loaded into the COMMON history arrays"
+    },
+    "svars_write_layout_end_of_call": {
+      "JTYPE=1": "SVARS(1..4)=d at GP; SVARS(5..8)=H at GP; SVARS(9..12)=SV_H_TRIAL(GP1..4); SVARS(13,14)=d_avg; 15=g(d); 16=H_pt1; 17=E_frac; 18=psi_f (lines 362-389)",
+      "JTYPE=3": "SVARS(1)=d_avg, SVARS(2)=H, SVARS(7)=D_AVG, SVARS(8)=H, SVARS(9)=H, SVARS(13,14)=d_avg, 15=g(d), 16=H, 17=E_frac, 18=psi_f (lines 637-670)",
+      "JTYPE=2": "SVARS(1..4)=eps11, SVARS(5..8)=sig11, 9=d, 10=g, 11=eps11, 12=sig11, 13=H, 14=d, 15=g, 16=H, 17=E_elas, 18=psi_e (lines 540-565)",
+      "JTYPE=4": "SVARS(1)=eps11, 4=sig11, 9=d, 10=g, 11,12, 13=H, 14=d, 15=g, 16=H, 17=E_elas, 18=psi_e (lines 819-830)",
+      "tri_layout_asymmetry": "for JTYPE=3 the INITIALIZATION read expects H in SVARS(7..9) while the WRITE path overwrites SVARS(7) with d_avg and puts H in SVARS(8), SVARS(9), SVARS(16). After the first C07 call, SDV7 of every triangle is d_avg, not H. Any restart-reload patch or any downstream transfer that reuses the (SVARS 7..9) init convention from a C07 terminal state would inject d_avg as H for triangles"
+    },
+    "c07_initial_condition_mapping_observed_in_deck": {
+      "deck": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+      "deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+      "block": "*DEPVAR 20 (line 65418-65419, companion visualizer UMAT) + *INITIAL CONDITIONS, TYPE=SOLUTION (line 65420..114425), 16335 entries x 18 values = the four UEL layers' SDV block for elements 1..16335 (PHASE_QUAD 1-15938, PHASE_TRI 15939-16335); no entry for DISP_* or umatelem layers",
+      "observed_quad_entry_1": "cols 1-4 d=8.9388208e-04; cols 5-8 H(GP1..4); cols 9-12 H(GP1..4) identical; 13-14 d_avg; 15 g(d); 16 H_pt1; 17-18 zero",
+      "observed_tri_entry_15939": "cols 5-9 all equal H=1.1472446e-05 (so the frozen UEL's SVARS(7),(8),(9) read yields H for KPT=1,2,3)",
+      "verdict": "the transferred SDV convention is CONSISTENT with the frozen UEL's KSTEP==1 initialization read (quad H from 9..12, tri H from 7..9); it is NOT consistent with the tri WRITE layout (asymmetry above)"
+    },
+    "abaqus_restart_restorability": {
+      "nodal_dofs": "displacement and phase DOF solutions ARE restored by Abaqus from the restart database (they are solver unknowns, not UEL-private)",
+      "svars": "Abaqus writes/restores the UEL solution-dependent state variables across restart; this is why the frozen UEL's own KSTEP gate is the sole obstacle - but that restoration is NOT exercised by the frozen UEL and has NOT been empirically demonstrated for CE8D5EDC (no solver launch in this operation)",
+      "common_block": "Fortran COMMON is process memory; it is never serialized by Abaqus restart",
+      "energy_csv": "unit 105 is re-opened with ACTION='WRITE' at LOP=0 in the new job directory -> the restart job starts a fresh uel_energy_balance.csv with zeroed running energies"
+    }
+  },
+  "findings": [
+    {
+      "id": "A6R-01",
+      "statement": "UEXTERNALDB zeroes the whole COMMON state at LOP=0 and contains no LRESTART branch (LRESTART unused in the entire source).",
+      "evidence": "f42_mixed_uel.for lines 88-101; LRESTART only in lines 63/81; hash CE8D5EDC"
+    },
+    {
+      "id": "A6R-02",
+      "statement": "State restoration from SVARS is gated on KSTEP==1 AND KINC<=1 (UEL lines 248-262). An Abaqus *RESTART, READ continuation runs its first new step as Step 2 (KSTEP=2), so the gate is always false and H is never restored.",
+      "evidence": "f42_mixed_uel.for lines 248-262; Abaqus restart step-numbering rule"
+    },
+    {
+      "id": "A6R-03",
+      "statement": "Consequence of A6R-01 + A6R-02: in a restart forward job, SV_H_COMMITTED/SV_H_TRIAL are identically zero at job start. With H=0 the phase-field equation (lines 341-346, 629-634) loses the crack-driving source term and the mechanical update only re-establishes H = max(0, POS_M(u_restored)) at the restored hold displacement. Any point where the path-maximum H (transferred or accumulated during the hold) exceeds POS_M at the accepted state loses that excess -> irreversible-history loss / local healing is permitted at the hold->forward boundary.",
+      "evidence": "f42_mixed_uel.for lines 335-346, 527-531, 623-634, 798-802"
+    },
+    {
+      "id": "A6R-04",
+      "statement": "The frozen UEL has NO code path that makes an Abaqus restart carry the committed history field. A forward *RESTART, READ job under frozen CE8D5EDC is therefore NOT restart-compatible with the registered hold-gate requirement 'nodal damage irreversibility and relevant history admissibility' unless one adds an explicitly justified assumption that at the accepted hold state H == POS_M pointwise (not established; must not be assumed).",
+      "evidence": "A6R-01..A6R-03"
+    },
+    {
+      "id": "A6R-05",
+      "statement": "The hold-only phase itself (standalone fresh job, Step-1 only) is fully supported by the frozen UEL: it is the same KSTEP=1 problem the combined deck already solves, with the frozen KSTEP==1 initialization from *INITIAL CONDITIONS active.",
+      "evidence": "f42_mixed_uel.for lines 248-262; C07 deck lines 114476-114496"
+    },
+    {
+      "id": "A6R-06",
+      "statement": "Triangle SDV layout asymmetry (init reads H from SVARS 7..9, write stores d_avg in SVARS 7) makes a naive 'read SVARS at restart' patch or a re-transfer from a C07 terminal ODB WRONG for the 397 triangles unless the layout is handled explicitly.",
+      "evidence": "f42_mixed_uel.for lines 255-259 vs 662-670; C07 IC tri entry 15939"
+    }
+  ],
+  "corroborating_prior_evidence": [
+    {
+      "path": "docs/validation/F1752_CASE2_CONTINUATION_PREFLIGHT_REPORT.md",
+      "sha256": "694553EEC0DC0A6D0237EC81AD7B4B969B57F32168278AB83D51B2CC85483E5F",
+      "finding": "Section 2 (F1752-R02) performs the identical source audit on the same bitwise-frozen CE8D5EDC UEL and concludes 'Step 2 restart is structurally impossible with the frozen subroutine; full rerun is the sole valid route' (LOP=0 zeroing, KSTEP==1 gate). This operation's source reading independently reproduces and confirms that conclusion."
+    },
+    {
+      "path": "method_c_all_benchmarks_pc/run_all_benchmarks.py",
+      "sha256": "3784AA75FA8F5697403EA1C1AFF5D7A92C264568984A6AAB1FE91E5AE7DBD338",
+      "finding": "This portable PC driver DOES implement a hold-only deck (with '*RESTART, WRITE, FREQUENCY=1' inserted before '*END STEP') followed by an advance job '*HEADING / *RESTART, READ, STEP=1' using the same CE8D5EDC UEL (method_c_all_benchmarks_pc/uel/f42_mixed_uel.for, sha CE8D5EDC), and states 'Abaqus native restart carries the accepted hold equilibrium and full state'. On this operation's reading that statement is only true for the nodal solution (u, d); it is NOT true for the UEL-private H history. The pattern is therefore reusable for the deck mechanics only, not as evidence of history preservation."
+    },
+    {
+      "path": "models/generated/adaptive_online/cycle_000/f44_mixed_uel_restart_stateinit.for",
+      "sha256": "62E35F74BBECCD3F5B1AC67312B79211F4CCB75648AE20DBB8985CB577FE1AAB",
+      "finding": "The only restart-aware UEL variant in this repository (Mode II / online pilot, different formulation) does NOT use Abaqus restart state restoration either: it re-imports the committed state from an explicit local binary snapshot (STAGE_D_COMMITTED_STATE.bin) at LOP=0. Precedent confirms that in this project cross-job history transfer is performed by explicit state files, not by Abaqus restart semantics."
+    },
+    {
+      "path": "models/generated/adaptive_online/cycle_000/f44_mixed_uel_restart_stateinit.for (datacheck precedent, .agents bridge history HND-05d5253ff6e0_AUTO_payload.md)",
+      "finding": "datacheck of a *_RESTART.inp input is an established operation in this repository (e.g. 'abaqus job=..._DATACHECK input=..._RESTART.inp user=... datacheck double=both interactive'), so a datacheck for a forward restart input is feasible in principle and must be budgeted."
+    }
+  ],
+  "verdict": {
+    "restart_feasibility_frozen_CE8D5EDC": "NO",
+    "meaning": "A hold-only job followed by an Abaqus *RESTART, READ forward job using the frozen CE8D5EDC UEL is NOT admissible as an authentic continuation: the UEL re-zeroes its COMMON history arrays at job start (LOP=0) and only ever reloads SVARS when KSTEP==1 & KINC<=1, which never holds in the Step-2 restart job. Nodal u and d are carried by the restart database; the committed history field H is not.",
+    "hold_only_phase_feasible": true,
+    "forward_restart_phase_feasible_under_frozen_uel": false,
+    "requires_uel_code_change": true,
+    "blocker_id": "BLK-A6-01",
+    "remedy_if_authorised": "minimal restart-awareness patch (NOT applied; frozen UEL untouched): (a) in UEXTERNALDB, do not zero the COMMON arrays when LRESTART==1 (and open the CSV with POSITION='APPEND' or a distinct filename); (b) in UEL, add a restart-load branch that reads SVARS on the first call of the first restart increment, using the WRITE layout: quad SVARS(9..12) for GP1..4 and tri SVARS(8) (or 9/16) for GP1 - NOT the existing SVARS(7..9) tri convention; (c) keep the KSTEP==1 branch unchanged for fresh jobs. Needs its own review, hash re-freeze and datacheck; it would supersede CE8D5EDC for this route only.",
+    "alternative_route_if_uel_frozen": "No mechanism was found that enforces hold acceptance before Step-2 advancement inside a single combined job with the frozen UEL (no hook, no in-job gate). A fresh second job that re-injects the hold terminal SDVs (C06->C07 style transfer) is only a re-run of the hold, not a continuation, and does not remove the gate requirement. Therefore, with CE8D5EDC frozen, the C07_SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1 phase 4 is BLOCKED."
+  },
+  "not_established": [
+    "No solver/datacheck launch was performed; the claim that Abaqus restores UEL SVARS into SVARS(1..18) on a *RESTART, READ job is documented behaviour and is not empirically verified here (it would require a 1-job datacheck-class experiment, not authorised).",
+    "The pointwise H-vs-POS_M gap at the C07 accepted hold state was not measured (Agent 1 scope / needs a solved hold state).",
+    "The exact Abaqus 2024 restart file set for this job is not verified from a live run."
+  ],
+  "pbs_consumed": 0,
+  "production_files_modified": [],
+  "frozen_uel_modified": false
+}

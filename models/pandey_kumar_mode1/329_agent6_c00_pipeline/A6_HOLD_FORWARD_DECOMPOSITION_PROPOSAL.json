@@ -1,0 +1,196 @@
+{
+  "record": "A6_HOLD_FORWARD_DECOMPOSITION_PROPOSAL_V1",
+  "operation_id": "A6_CASE3_C00_NUMERICAL_PIPELINE_INTEGRATION_V1",
+  "status": "PROPOSAL_ONLY_NOT_AUTHORIZED (offline, 0 PBS, no PBS requested by this record)",
+  "route": "C07_SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1",
+  "review_basis": {
+    "handoff_id": "HND-C22R-C07RECON-20261215-001",
+    "sha256": "7AE57F6142734509148D4E1245BB7B1C870434EC0AB4F545DF19DC896F2F293C",
+    "clauses": [
+      "clarification_2.recommended_route_if_no_existing_enforcement (phase_1..phase_4)",
+      "clarification_2.important_requirement (establish UEL restart semantics before proposing HPC execution)",
+      "clarification_2.job_accounting",
+      "ORCH42-04",
+      "ORCH42-09"
+    ]
+  },
+  "source_artifacts": {
+    "uel": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "bytes": 29722,
+      "modified": false
+    },
+    "c07_combined_deck": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+      "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+      "bytes": 7163492,
+      "lines": 114513,
+      "line_ending": "CRLF (bytes 13 10) on every line, file ends with CRLF",
+      "structure": {
+        "model_data": "lines 1-114475 (*HEADING, *NODE, 4x *USER ELEMENT, 6x *ELEMENT, ELSET/NSET, 4x *UEL PROPERTY, *SOLID SECTION, *MATERIAL/*USER MATERIAL, *DEPVAR 20, *INITIAL CONDITIONS TYPE=SOLUTION (16335 records x 18 values), 16x *EQUATION, *AMPLITUDE CONST_HOLD)",
+        "step_1_hold": "lines 114476-114496 (*STEP NAME=Step-1-Hold NLGEOM=NO INC=100; *STATIC 1.0,1.0,1.0E-08,1.0; boundaries; *OUTPUT FIELD FREQ=1; *NODE PRINT; *END STEP)",
+        "step_2_advance": "lines 114497-114513 (*STEP NAME=Step-2-Advance NLGEOM=NO INC=5000; *STATIC, RIKS 0.002,1.0,1.0E-14,0.05,1.0; *BOUNDARY OP=MOD N_RP,2,2,0.1200; *OUTPUT FIELD FREQ=5; *NODE PRINT; *END STEP)",
+        "no_restart_keyword_present": true
+      }
+    }
+  },
+  "blockers": [
+    {
+      "id": "BLK-A6-01",
+      "severity": "HARD_BLOCKER_FOR_FORWARD_RESTART",
+      "title": "Frozen CE8D5EDC UEL does not preserve its committed history field across an Abaqus restart",
+      "evidence_record": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_C07_RESTART_FEASIBILITY_EVIDENCE.json",
+      "summary": "UEXTERNALDB(LOP=0) zeroes COMMON /CB_STATE_TRANS/ at the start of every analysis (LRESTART unused, lines 63/81/88-101) and the UEL only ever reloads SVARS under IF (KSTEP .EQ. 1 .AND. KINC .LE. 1) (lines 248-262). A *RESTART, READ continuation executes its first new step as Step 2, so H stays zero and the phase-field history is lost/healing is permitted.",
+      "effect": "Phase 4 of the recommended route (forward RIKS continuation from the authentic hold restart state) is not admissible with the frozen UEL. Phase 1 (hold-only deck preparation) and phase 2 (hold-only solve) are unaffected. Hold-only solve alone does not remove the C07 forward blocker because the forward step is exactly the blocked restart.",
+      "options": [
+        {
+          "option": "A",
+          "description": "Governance-approved minimal restart-awareness patch to a NEW UEL revision (e.g. f42_mixed_uel_restart_v3.for) derived from CE8D5EDC; CE8D5EDC itself preserved bitwise for all other paths.",
+          "patch_spec": [
+            "UEXTERNALDB: replace 'IF (LOP .EQ. 0) THEN zero all COMMON arrays' with a branch on LRESTART: zero only when LRESTART .EQ. 0; when LRESTART .EQ. 1 zero nothing (and open unit 105 with POSITION='APPEND' or a '_restart' suffixed file name).",
+            "UEL: broaden the reload gate from (KSTEP .EQ. 1 .AND. KINC .LE. 1) to ((KSTEP .EQ. 1 .AND. KINC .LE. 1) .OR. (restart_first_increment)) where restart_first_increment is a COMMON LOGICAL set in UEXTERNALDB(LOP=0,LRESTART=1) and cleared on the first LOP=2 commit, so the reload happens exactly once per element per restart job.",
+            "Reload mapping at restart MUST use the WRITE layout, not the init layout: JTYPE=1 -> SVARS(9..12) for GP1..4; JTYPE=3 -> SVARS(8) (or 9, or 16) for the single GP. Do NOT reuse SVARS(7..9) for triangles (SVARS(7) is d_avg after the first call, lines 662-670).",
+            "Optionally also restore SV_PHASE_COMMITTED/TRIAL from SVARS(13) (d_avg) for belt-and-braces order independence."
+          ],
+          "cost": "new UEL hash, new datacheck evidence for the patched UEL on the hold-only and forward-restart inputs, new review; 0 PBS in the current authorisation envelope."
+        },
+        {
+          "option": "B",
+          "description": "Keep CE8D5EDC frozen and do NOT use Abaqus restart. Re-inject the accepted hold terminal state into a fresh job (C06->C07 style SDV transfer), i.e. treat the hold job as a new donor.",
+          "assessment": "NOT an authentic continuation and does not satisfy the hold-gate requirement: the fresh job would itself have to run a Step-1 hold before Step-2 advance, which reintroduces the same pre-advancement acceptance problem. Also the fresh job loses the converged displacement field (Abaqus cannot initialise non-zero UEL displacements; see docs/reports/MODE1_METHOD_C1_STATE_INITIALIZATION_AND_CONTINUATION_ARCHITECTURE.md L23). NOT RECOMMENDED."
+        },
+        {
+          "option": "C",
+          "description": "Claim that at the accepted fixed-load hold state H == POS_M pointwise, so a zeroed-H restart is equivalent.",
+          "assessment": "Would be an extra scientific assumption, expressly excluded by the review ('do not assume restart files alone preserve history or irreversibility'); it is also unverified and unverifiable without the hold state. NOT ADMISSIBLE as written; if Agent 1 ever measures the pointwise gap max(H - POS_M) at the accepted hold state to be within a registered tolerance it would be a separate bounded argument, not a silent default."
+        }
+      ]
+    },
+    {
+      "id": "BLK-A6-02",
+      "severity": "SHARED_BLOCKER (Agent 3)",
+      "title": "No qualified controller route for a two-job hold-solve -> restart-solve transaction",
+      "summary": "The controller currently has (a) specialized Case 3 two-job adapters that require a DATACHECK_BOOTSTRAP job first and (b) generic v2 standalone SOLVE that does not deploy the Case 3 cryptographic binding (ORCH42-03). The hold/restart decomposition needs, per cycle, a hold DC -> hold SOLVE -> (gate PASS receipt) -> forward-restart DC -> forward-restart SOLVE chain with oldjob linkage.",
+      "required_agent3_interface": {
+        "job_kinds_needed": ["DATACHECK (hold-only input)", "SOLVE (hold-only input)", "DATACHECK (forward-restart input, oldjob=hold)", "SOLVE (forward-restart input, oldjob=hold)"],
+        "manifest_fields_needed": [
+          "input_sha256 of BOTH derived decks",
+          "uel_sha256 (CE8D5EDC or the approved patched revision, pinned per job)",
+          "oldjob / restart predecessor job id + predecessor receipt hash for the forward-restart jobs",
+          "hold_gate_receipt hash as a mandatory predecessor evidence object for the forward-restart SOLVE job",
+          "max_submissions 1 per named job, no automatic retry"
+        ],
+        "enforcement_point": "forward-restart SOLVE must be rejected unless the accepted hold-gate receipt (Agent 5/Agent 1 evaluation of the hold SOLVE) is present, authenticated and bound to the exact hold job id and the exact forward input hash",
+        "note": "This is a contract description, not a claim that the current manifest schema supports it; Agent 3 must extend the canonical schema and the PowerShell binding deployment consistently."
+      }
+    },
+    {
+      "id": "BLK-A6-03",
+      "severity": "INTERFACE_DEFECT (Agent 5 / extraction code)",
+      "title": "Triangle SDV layout asymmetry",
+      "summary": "Frozen UEL reads tri H from SVARS(7..9) at initialisation but writes SVARS(7)=d_avg, SVARS(8)=H, SVARS(9)=H, SVARS(16)=H. Any future transfer built by reading a C07/C0x terminal ODB SDVs and writing them back in the C06->C07 convention must special-case JTYPE=3 (H source = SDV8/9/16, target slot for the frozen init = SDV7) or the 397 triangles will receive d_avg as H.",
+      "action": "Agent 5's state extractor / transfer injector must carry an explicit per-type SDV map validated against this record."
+    }
+  ],
+  "hold_only_deck_spec": {
+    "name_suggestion": "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+    "derived_from": "PK_METHOD_C_CASE3_CYCLE7.inp (sha 684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366)",
+    "phase": "phase_1 of the recommended route",
+    "operations": [
+      {"op": "KEEP", "source_lines": "1-114495", "note": "verbatim, CRLF preserved; includes the full *INITIAL CONDITIONS block, all 4 *USER ELEMENT/*UEL PROPERTY blocks and Step-1 entirely"},
+      {"op": "INSERT_AFTER_LINE", "source_line": 114495, "new_line": "*RESTART, WRITE, FREQUENCY=0", "note": "history option placed inside Step-1 immediately before *END STEP (same convention as method_c_all_benchmarks_pc/run_all_benchmarks.py L149). FREQUENCY=0 writes the restart record only at end of step (recommended; the hold step has INC=100 and can cut back). FREQUENCY=1 is an equivalent alternative only if the hold converges in a single increment."},
+      {"op": "KEEP", "source_lines": "114496", "note": "'*END STEP' of Step-1"},
+      {"op": "DELETE", "source_lines": "114497-114513", "note": "entire Step-2-Advance block including its *END STEP (17 lines)"}
+    ],
+    "resulting_line_count": 114497,
+    "preview": {
+      "generated_offline_in": "session scratchpad only (PREVIEW_C07_HOLD_ONLY.inp), NOT written into the repository",
+      "sha256": "7CB9E80DDBAE1BB0D732D0AACD7E0825E5E91F02386A2E1EC08EA664986F7C12",
+      "bytes": 7163153,
+      "deterministic_regeneration_check": "C07[1..114495] + '*RESTART, WRITE, FREQUENCY=0' + C07[114496], CRLF, single trailing CRLF"
+    },
+    "unchanged_by_design": ["mesh", "*INITIAL CONDITIONS / transferred state", "frozen UEL CE8D5EDC", "Step-1 loading (u2=0.1100 with CONST_HOLD)", "Step-1 output requests (RP U/RF, N_LOWER_HOLE RF, all-node U, umatelem S/MISESERI/MISESAVG/EVOL/SDV, *NODE PRINT U2/RF2)"],
+    "step_1_outputs_needed_for_hold_gate": ["*NODE PRINT U2,RF2 on N_RP (already present, lines 114494-114495)", "umatelem SDV (already present, line 114493) for pointwise d and H", "EVOL (already present, line 114493) for energy continuity", "uel_energy_balance.csv written by UEXTERNALDB unit 105 in the job directory"],
+    "note_on_miseseri": "Step-1 keeps MISESERI/MISESAVG (valid in a non-restart job). A restart input must NOT request recovered-stress error indicators; see forward_restart_deck_spec."
+  },
+  "forward_restart_deck_spec": {
+    "name_suggestion": "PK_METHOD_C_CASE3_CYCLE7_FORWARD_RESTART.inp",
+    "phase": "phase_4 of the recommended route -- CURRENTLY BLOCKED by BLK-A6-01",
+    "prepared_only_to_make_the_blocker_concrete_and_to_be_ready_if_option_A_is_approved": true,
+    "content_lines": [
+      "*HEADING",
+      "PK_METHOD_C_CASE3_CYCLE7_FORWARD_RESTART (C07 forward restart continuation from accepted hold state)",
+      "*RESTART, READ, STEP=1",
+      "*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=5000",
+      "*STATIC, RIKS",
+      "0.002, 1.0, 1.0E-14, 0.05, 1.0",
+      "*BOUNDARY, OP=MOD",
+      "N_RP, 2, 2, 0.1200",
+      "*OUTPUT, FIELD, FREQUENCY=5",
+      "*NODE OUTPUT, NSET=N_RP",
+      "U, RF",
+      "*NODE OUTPUT, NSET=N_LOWER_HOLE",
+      "RF",
+      "*NODE OUTPUT",
+      "U",
+      "*ELEMENT OUTPUT, ELSET=umatelem",
+      "S, EVOL, SDV",
+      "*NODE PRINT, FREQ=1, NSET=N_RP",
+      "U2, RF2",
+      "*END STEP"
+    ],
+    "diff_vs_c07_step2": [
+      {"op": "PREPEND", "lines": ["*HEADING + title + '*RESTART, READ, STEP=1'"], "note": "*RESTART, READ must be the first option after *HEADING; no model data, mesh, material, *INITIAL CONDITIONS or *AMPLITUDE may appear in a restart input"},
+      {"op": "MODIFY", "source_line": 114510, "from": "S, MISESERI, MISESAVG, EVOL, SDV", "to": "S, EVOL, SDV", "reason": "Abaqus 2024 forbids recovered-stress error indicators in restart analyses (same reason as method_c_all_benchmarks_pc/run_all_benchmarks.py L174-176)"},
+      {"op": "KEEP", "source_lines": "114497-114509 and 114511-114513", "note": "Step-2 definition verbatim"}
+    ],
+    "optional_addition": {"line_before_end_step": "*RESTART, WRITE, FREQUENCY=0", "purpose": "only if a later *RESTART, READ, END STEP extraction or a further continuation of the forward job is wanted"},
+    "preview": {
+      "sha256": "36E368EB27D68DDEB47BF33EE010DB0A43B12F0F8D598112F957A6AF6004CC21",
+      "bytes": 485,
+      "lines": 20
+    },
+    "launch_form": "abaqus job=<fwd_job> input=<fwd>.inp oldjob=<hold_job> user=f42_mixed_uel.for cpus=1 interactive   (single rank: frozen UEL is serial)",
+    "note": "Old-job linkage (oldjob=) is mandatory; the .res/.mdl/.stt/.prt files of the hold job must sit in the same working directory."
+  },
+  "files_to_retain_from_hold_job": {
+    "mandatory_for_restart_read": ["<hold>.res", "<hold>.mdl", "<hold>.stt", "<hold>.prt"],
+    "required_for_evidence_and_gate": ["<hold>.inp (the hold-only input)", "<hold>.odb", "<hold>.dat", "<hold>.sta", "<hold>.msg", "uel_energy_balance.csv (UEXTERNALDB unit 105)", "f42_mixed_uel.for (hash-pinned) and the compiled object/library actually used"],
+    "optional": ["<hold>.fil", "<hold>.com", "<hold>.lck (not needed after completion)"],
+    "authentication": "sha256 every retained file into the hold receipt; the forward submission must re-verify the hold .res/.mdl/.stt/.prt hashes and the UEL hash before launch",
+    "caveat": "the exact mandatory restart file set is version dependent and has not been verified from a live run in this offline operation; confirm from the first hold job's file listing before locking the manifest"
+  },
+  "job_accounting": {
+    "c07_single_cycle": {
+      "frozen_uel_no_change": {"hold_DC": 1, "hold_SOLVE": 1, "forward_DC": 0, "forward_SOLVE": 0, "numerical_solves": 1, "note": "phase 2 only; the forward phase does not exist -> C07 remains unresolved, no progress beyond a standalone hold"},
+      "if_BLK-A6-01_is_resolved_by_option_A": {"hold_DC": 1, "hold_SOLVE": 1, "forward_DC": 1, "forward_SOLVE": 1, "numerical_solves": 2, "total_launches": 4, "note": "each modified input (hold-only deck and forward-restart deck) requires its own datacheck; the forward datacheck depends on the completed hold job. This is a lower bound derived from the executable workflow; the review authorises none of these jobs."}
+    },
+    "generalised_c00_cycle": {
+      "current_published_model": "2 launches per adaptive cycle (DC + combined SOLVE with in-solve Step-1 hold + Step-2 advance); 8 cycles = 16 launches + C00 init 2 = 18 (models/pandey_kumar_mode1/329_agent6_c00_pipeline/EXECUTION_REQUIREMENTS.md)",
+      "not_a_qualified_envelope": "ORCH42-09: the 18-launch figure assumes no pre-advancement hold-gate enforcement",
+      "split_model_if_enforcement_required": "4 launches per cycle (hold DC, hold SOLVE, forward DC, forward SOLVE) = 2 numerical solves per cycle; 8 cycles = 32 launches + C00 init 4 = 36 launches",
+      "caveat": "ORCH42-09 requires Agents 5 and 6 to derive the campaign budget from the demonstrated admissible hold-and-forward architecture. With BLK-A6-01 unresolved the split architecture is NOT admissible under frozen CE8D5EDC, so NO reliable campaign envelope can be quoted yet. 18 or 36 must not be presented as a qualified envelope."
+    }
+  },
+  "interfaces": {
+    "to_agent1": [
+      "Hold-gate evaluation criteria from the hold job terminal state (force continuity, energy continuity, pointwise no-healing, bounds).",
+      "If option C is ever considered, measure max(H - POS_M) pointwise at the accepted hold state; no such measurement exists today."
+    ],
+    "to_agent3": [
+      "Two-job (or four-launch) manifest chain: hold DC -> hold SOLVE -> authenticated hold-acceptance receipt -> forward-restart DC -> forward-restart SOLVE with oldjob linkage.",
+      "Pin BOTH input hashes, the UEL hash, the oldjob identity and the hold receipt hash; max_submissions 1 per job; no automatic retry.",
+      "Forward-restart SOLVE must fail closed unless the hold-acceptance receipt is present and bound to the exact hold job and forward input."
+    ],
+    "to_agent5": [
+      "Replace any 'in-solve Step-1 hold' assumption with an explicit phase machine: HOLD_PREP -> HOLD_DC -> HOLD_SOLVE -> HOLD_GATE -> (receipt) -> FWD_DC -> FWD_SOLVE.",
+      "Persist the hold job artifacts listed above (restart file set + evidence) and hash them into the checkpoint.",
+      "Do not record a cycle as ACCEPTED unless the hold gate PASS receipt exists before the forward submission; a post-run inspection of a combined job must not count as acceptance.",
+      "Carry the triangle SDV layout map (BLK-A6-03) in the state extractor/transfer injector."
+    ]
+  },
+  "recommended_next_step": "Coordinator decision on BLK-A6-01: authorise an offline preparation of a minimally restart-aware UEL revision (option A patch spec above) with its own independent review, hash freeze and datacheck plan; until then keep the C07 combined allowance conditional and unconsumed (as the review requires) and do not submit any hold-only or forward-restart job under the current authorisation.",
+  "pbs_consumed": 0,
+  "files_modified_by_this_record": []
+}
