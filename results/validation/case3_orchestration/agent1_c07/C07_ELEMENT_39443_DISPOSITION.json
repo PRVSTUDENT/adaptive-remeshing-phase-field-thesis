@@ -1,0 +1,207 @@
+{
+  "record": "C07_ELEMENT_39443_DISPOSITION",
+  "operation_id": "C07_CURRENT_TRANSFER_AND_HOLD_GATE_CLOSURE_V2",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "source_dat": {
+    "path": "results/validation/case3_orchestration/agent1_c07/dc_evidence_1428732/C3_PROSP_C07_DC.dat",
+    "sha256": "45F1D8ACBC6538EE4990F76242497BF7C024AAC47DE0B467AF388640761D6052",
+    "reported_line": "39443          44.9683       NO",
+    "reported_min_max_angle_deg": 44.9683,
+    "adjusted_nodes": "NO"
+  },
+  "identification": {
+    "datacheck_element_id": 39443,
+    "deck_set_membership": {
+      "UMATELEM_QUAD": {
+        "connectivity": [
+          793,
+          792,
+          12231,
+          9920
+        ],
+        "deck_line": 55831
+      }
+    },
+    "layer_identification": "companion_cpe4",
+    "physical_element_id": 6773,
+    "physical_element_type": "quad",
+    "deck_element_type": "CPE4",
+    "layer_offset_rule": "companion CPE id = physical id + 2*N_phys; N_phys=16335",
+    "shared_connectivity_with_layers": {
+      "PHASE_QUAD_same_conn": true,
+      "DISP_QUAD_same_conn": true,
+      "UMATELEM_QUAD_same_conn": true
+    },
+    "connectivity": [
+      793,
+      792,
+      12231,
+      9920
+    ],
+    "node_coords": {
+      "793": [
+        30.3789406,
+        58.9077568
+      ],
+      "792": [
+        32.0960579,
+        59.9780464
+      ],
+      "12231": [
+        30.5752983,
+        60.2171326
+      ],
+      "9920": [
+        29.633213,
+        59.2705498
+      ]
+    },
+    "centroid_xy": [
+      30.67087745,
+      59.593371399999995
+    ]
+  },
+  "geometry_and_quality": {
+    "metrics_definition": {
+      "corner_interior_angles_deg": "standard interior angle at each vertex between the two adjacent straight edges",
+      "abaqus_isoparametric_angle": "angle between the two Jacobian columns (xi and eta isoparametric coordinate directions) evaluated at the 2x2 Gauss points, folded to the acute angle min(theta, 180-theta). Independently verified to reproduce the Abaqus DAT 'Min/max angle' values to 4 decimals for all four known flagged elements (C07 39443->44.9683; C06 31916->40.6063, 36971->42.7055, 41626->40.1918).",
+      "tri_quality_measure": "triangle area / area of equilateral triangle with the same circumradius (Abaqus advisory criterion: > 0.01, min interior angle > 10 deg, max < 160 deg)."
+    },
+    "physical_element_metrics": {
+      "corner_interior_angles_deg": [
+        122.12175765032363,
+        40.87015998589172,
+        125.92893820270008,
+        71.07914416108457
+      ],
+      "corner_min_deg": 40.87015998589172,
+      "corner_max_deg": 125.92893820270008,
+      "edges": [
+        2.0233664151179918,
+        1.5394388497184925,
+        1.3354938074479905,
+        0.8292939251259202
+      ],
+      "min_edge": 0.8292939251259202,
+      "max_edge": 2.0233664151179918,
+      "aspect_ratio_max_over_min_edge": 2.4398664379589703,
+      "area": 1.542933553039802,
+      "detJ_center": 0.38573338825994885,
+      "detJ_at_corners": [
+        0.355275657832962,
+        0.5095480585478538,
+        0.4161911186869357,
+        0.261918717972044
+      ],
+      "isoparametric_gp_angles_deg_full": [
+        125.77933619664915,
+        135.03174666413045,
+        127.6057042099073,
+        118.353293742426
+      ],
+      "isoparametric_gp_acute_angles_deg": [
+        54.220663803350845,
+        44.96825333586955,
+        52.3942957900927,
+        61.646706257573996
+      ],
+      "abaqus_min_isoparametric_angle_deg": 44.96825333586955,
+      "abaqus_max_isoparametric_angle_deg": 135.03174666413045
+    },
+    "abaqus_reported_angle_reproduced": true,
+    "mesh_wide_isoparametric_check": {
+      "quads_checked": 15938,
+      "min_acute_isoparametric_angle_deg": 44.96825333586955,
+      "min_element_physical_id": 6773,
+      "n_quads_below_45_deg": 1,
+      "elements_below_45_deg": [
+        {
+          "physical_eid": 6773,
+          "companion_deck_eid": 39443,
+          "min_acute_isoparametric_angle_deg": 44.96825333586955
+        }
+      ],
+      "tris_checked": 397,
+      "tri_min_quality_measure": 0.23251857074511625,
+      "tri_min_interior_angle_deg": 23.822676991182963,
+      "tri_max_interior_angle_deg": 127.8947632054172,
+      "tri_failures_quality_lt_0p01": 0,
+      "tri_failures_min_angle_lt_10": 0,
+      "tri_failures_max_angle_gt_160": 0
+    }
+  },
+  "evaluation_against_existing_registered_criteria": {
+    "registered_mesh_audit_C07_L02": {
+      "source": "results/validation/case3_orchestration/agent1_c07/C07_L02_MESH_QUALITY_AUDIT.json (sha256 B20CF6DB8ECA2205295F018D21879ECA293CD5E05F4D25CC32DBA52F2CA63B52)",
+      "global_quad_min_center_detJ": 0.0008916763734764686,
+      "global_quad_min_corner_detJ": 0.0029647663669003423,
+      "n_negative_center_detJ": 0,
+      "n_negative_corner_detJ": 0,
+      "n_negative_tri_detJ": 0,
+      "n_zero_area": 0,
+      "quad_max_aspect_ratio": 3.7264640350268166,
+      "quad_min_angle_deg_as_defined_in_L02": 13.795610876270208,
+      "note_on_L02_angle_definition": "C07_L02's angle_at(coords[i], coords[(i+1)%4], coords[(i+2)%4]) measures the angle between an edge and the diagonal, not the corner interior angle; it is reported here only as the registered artefact value and is not comparable to the Abaqus isoparametric metric.",
+      "element_6773_center_detJ": 0.38573338825994885,
+      "element_6773_corner_detJ_min": 0.261918717972044,
+      "element_6773_aspect_ratio": 2.4398664379589703,
+      "element_6773_corner_min_deg": 40.87015998589172,
+      "hard_failures_under_mesh_audit": 0
+    },
+    "registered_abaqus_advisory_criteria_from_dat": {
+      "quad_isoparametric_angle_limits_deg": [
+        45.0,
+        135.0
+      ],
+      "tri_quality_limits": {
+        "quality_gt": 0.01,
+        "min_angle_gt_deg": 10.0,
+        "max_angle_lt_deg": 160.0
+      },
+      "element_6773_status": "UNIQUE marginal violation of the Abaqus advisory isoparametric-angle lower limit: min acute isoparametric angle 44.9683 deg < 45 deg by 0.0317 deg (0.0704% of 45 deg); all 15937 other quads >= 45 deg; no triangular failure.",
+      "no_hard_quality_criterion_violated": true,
+      "new_threshold_introduced": false
+    }
+  },
+  "inactive_dof_and_other_warning_disposition": {
+    "warning_counts_from_dat": {
+      "distorted_element_warning": 1,
+      "element_output_unsupported_uel": 8,
+      "nlgeom_riks_warning": 1,
+      "inactive_dof1_rp_warning": 2,
+      "total_warning_lines": 12
+    },
+    "inactive_dof_warning": {
+      "text": "DEGREE OF FREEDOM 1 IS NOT ACTIVE ON NODE 999999 - THIS BOUNDARY CONDITION IS IGNORED; node set WarnNodeBCInactiveDof",
+      "lines_in_dat": [
+        256,
+        262
+      ],
+      "cause": "Node 999999 is the reference point N_RP. It is not attached to any element; it is coupled to N_UPPER_HOLE nodes only through *EQUATION on DOF 2. Step-1 *BOUNDARY applies N_RP,1,1,0.0 (DOF 1), which is inactive, so Abaqus ignores it. The intended active constraint N_RP,2,2,0.1100 (AMPLITUDE=CONST_HOLD) is applied and is active.",
+      "appears_twice_because": "The Step-1 boundary block is echoed once in the input-processing listing and once in the step-processing listing (dat lines 256/262).",
+      "solution_impact": "NONE on the applied loading or constraints: DOF1 is inactive and its zero boundary value is not part of the active equation system; Abaqus records WarnNodeBCInactiveDof.",
+      "disposition": "BENIGN_INACTIVE_DOF_BOUNDARY_IGNORED; no fix applied because deck is immutable and the ignored BC is not needed."
+    },
+    "other_warnings": {
+      "nlgeom_riks": "Advisory: Step-2-Advance is *STATIC, RIKS with NLGEOM=NO. Abaqus warns that geometric nonlinearity is ignored. This is an accepted deck configuration consistent with prior cycles (small-strain Method C formulation); recorded, not changed (immutable deck).",
+      "element_output_for_user_elements": "Advisory (4 occurrences per step): *ELEMENT OUTPUT for ELSET=umatelem includes the user-element phase/displacement layers; Abaqus ignores output for user elements and writes field output only for the companion CPE elements. This is the documented extraction route (extract_state_from_odb reads companion SDV1/SDV2 mapped by (eid-1)%N_phys+1).",
+      "distorted_element": "See evaluation above: unique marginal advisory violation on companion CPE4 element 39443 (physical quad 6773)."
+    }
+  },
+  "disposition": {
+    "identity_resolved": true,
+    "physical_element": {
+      "id": 6773,
+      "type": "quad",
+      "layer_owner": "companion_cpe4",
+      "location_xy": [
+        30.67087745,
+        59.593371399999995
+      ]
+    },
+    "classification": "QUANTIFIED_ADVISORY_WARNING_ONLY_NO_REGISTERED_HARD_CRITERION_VIOLATED",
+    "statement": "Datacheck element 39443 = layer-3 companion CPE4 element of physical quadrilateral 6773 (shared connectivity with phase U1 and disp U2 layers). Its geometry is valid: positive Jacobian at centre and all four corners, positive area, aspect ratio 2.440 (<= registered mesh max 3.726), interior angles 40.87..125.93 deg. Under the Abaqus advisory isoparametric-angle criterion it is the unique element below 45 deg (44.9683 deg, deficit 0.0317 deg); no hard registered mesh-quality criterion (negative/zero Jacobian, zero area, triangular quality/angle limits) is violated and no new threshold is introduced. No mesh modification is proposed (mesh immutable; 0 new PBS). Reviewer must record acceptance of this disclosed advisory warning.",
+    "reviewer_action_required": "Accept or reject the documented advisory warning; no physical/mesh change is possible without regenerating the immutable receiver mesh (prohibited here)."
+  }
+}

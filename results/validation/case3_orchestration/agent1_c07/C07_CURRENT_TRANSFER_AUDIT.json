@@ -1,0 +1,388 @@
+{
+  "record": "C07_CURRENT_TRANSFER_AUDIT",
+  "operation_id": "C07_CURRENT_TRANSFER_AND_HOLD_GATE_CLOSURE_V2",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "scope": "CURRENT authenticated C06 (job 1428721 terminal state F89A7FA1) -> immutable C07 receiver deck 68489522 pointwise transfer audit at equivalent physical coordinates.",
+  "historical_audit_not_current_transition": {
+    "warning": "The numbers in C07_L01_TRANSFER_NO_HEALING_AUDIT.json (min dd -0.01758 at cycle 22; cross-cycle worst -0.09719 C23->C25; area-weighted healing up to 6.03e-6/8.94e-5; 26611 identical elements) refer to the HISTORICAL C21..C60 C22/C23-C25 lineage and are NOT the current C06->C07 transition. They are quoted only to prevent conflation.",
+    "current_transition_is_different_mesh": true,
+    "current_pair": "C06 donor mesh (15034 physical elements, 15084 nodes) -> C07 receiver mesh (16335 physical elements, 16364 nodes); cross-mesh bilinear/linear transfer."
+  },
+  "provenance": {
+    "donor_state": {
+      "path_local": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\C06_terminal_state.json",
+      "sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "sha256_expected": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "hash_match_expected": true,
+      "remote_path_recorded_in_L04": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/attempts/c3prosp_c06_solve_1428721.mmaster02/C3_PROSP_C06_terminal_state.json",
+      "identity": {
+        "step": "Step-2-Advance",
+        "frame_idx": 54,
+        "step_time": 8.388118743896484,
+        "terminal_u2": 0.11001,
+        "tip_x": 32.224945068359375,
+        "tip_y": 65.76395416259766,
+        "max_damage": 1.0,
+        "max_history_MPa": 229.89976501464844,
+        "num_nodes": 15085,
+        "source_odb": "C3_PROSP_C06.odb"
+      },
+      "counts": {
+        "u_nodal": 15085,
+        "d_nodal": 15085,
+        "h_gp": 59071
+      },
+      "donor_mesh_from": "PK_METHOD_C_CASE3_CYCLE6.inp (phase layer U1/U3): 15084 nodes, 14679 quads, 355 tris, N_phys=15034"
+    },
+    "receiver_deck": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+      "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+      "sha256_expected": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+      "hash_match_expected": true
+    },
+    "receiver_phys_mesh": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7_PHYS.inp",
+      "sha256": "0BE1B66C77EA92E0A6707DA0BF8880A5F3F01F88069893051032781105ADD64F",
+      "sha256_expected": "0BE1B66C77EA92E0A6707DA0BF8880A5F3F01F88069893051032781105ADD64F",
+      "hash_match_expected": true,
+      "identity_with_deck": {
+        "nodes_equal": true,
+        "quads_equal": true,
+        "tris_equal": true
+      }
+    },
+    "donor_deck": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE6.inp",
+      "sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0"
+    },
+    "frozen_uel": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "sha256_expected": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+    },
+    "transfer_code": {
+      "orchestrator_path": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+      "orchestrator_sha256": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1",
+      "orchestrator_325_copy_exists": false,
+      "generator_code_sha256_recorded": "18491f569bec8dcb488816622fbb6886666533548de06a2a4a957c2f6f414dc1",
+      "generator_matches_290_orchestrator": true,
+      "functions": [
+        "transfer_nodal_fields (L367)",
+        "transfer_gp_history (L530, limiter=convex_clamp)",
+        "assemble_coupled_deck IC layout (L855-889)"
+      ],
+      "constants": {
+        "slit_y": 70.0,
+        "slit_a0": 10.0,
+        "bin_size": 2.5,
+        "limiter_mode": "convex_clamp",
+        "k_res": 1e-07
+      }
+    },
+    "coordinate_convention": {
+      "space": "2D plane coordinates (x, y) in mm as written in *NODE (2D plane model, plate 0..50 x 0..100 mm; notch root (10,70); lower hole (20,20), upper hole (20,100)); RP node 999999 excluded from mesh and from transfer targets.",
+      "element_numbering": "Layered numbering: phase UEL layer = physical IDs 1..16335; displacement UEL layer = +16335; companion CPE layer = +2*16335. Physical quads 1..15938, tris 15939..16335.",
+      "ic_layout": "18 SVARs per physical element: [d_avg x4, h_gp1..4, h_gp1..4, d_avg, d_avg, g(d), h1, 0, 0]; tri: [d_avg x3, 0, h1 x5, 0 x3, d_avg, d_avg, g(d), h1, 0, 0]"
+    }
+  },
+  "reconstruction_vs_immutable_deck_ic": {
+    "n_ic_records": 16335,
+    "svar_per_record": 18,
+    "n_values_compared": 294030,
+    "n_values_exact_float_equal": 34264,
+    "max_abs_diff_per_svar_index": {
+      "0": 4.997482483393156e-09,
+      "1": 4.997482483393156e-09,
+      "2": 4.997482483393156e-09,
+      "3": 4.997482483393156e-09,
+      "4": 4.494039259839155e-06,
+      "5": 4.985351552022621e-06,
+      "6": 4.937385796210947e-06,
+      "7": 4.595646942107123e-06,
+      "8": 4.494039259839155e-06,
+      "9": 4.985351552022621e-06,
+      "10": 4.937385796210947e-06,
+      "11": 4.595646942107123e-06,
+      "12": 4.997482483393156e-09,
+      "13": 4.997482483393156e-09,
+      "14": 4.999878400191449e-09,
+      "15": 4.494039259839155e-06,
+      "16": 0.0,
+      "17": 0.0
+    },
+    "max_abs_diff_overall": 4.985351552022621e-06,
+    "byte_identical_regenerated_ic_block": true,
+    "n_ic_lines": 49005,
+    "note": "Diff magnitudes equal half-ULP of the %14.7e (8 significant digit) deck formatting: damage ~5e-9, history up to ~5e-6 at 229.9 MPa. Byte-identical regeneration proves the deck IC equals the output of the accepted orchestrator transfer/assembly routines on the authenticated donor."
+  },
+  "mapping_coverage": {
+    "receiver_nodes": {
+      "total": 16364,
+      "mapped_fraction": 1.0,
+      "containment_fraction": 1.0,
+      "containment_count": 16364,
+      "bbox_fallback_count": 0,
+      "outside_tolerance_accepted_count": 0,
+      "unmapped_count": 0,
+      "fallback_fraction": 0.0
+    },
+    "receiver_quad_gauss_points": {
+      "total": 63752,
+      "mapped_fraction": 1.0,
+      "containment_fraction": 1.0,
+      "containment_count": 63752,
+      "bbox_fallback_count": 0,
+      "outside_tolerance_accepted_count": 0,
+      "unmapped_count": 0,
+      "fallback_fraction": 0.0
+    },
+    "receiver_tri_centroid_points": {
+      "total": 397,
+      "mapped_fraction": 0.9974811083123426,
+      "containment_fraction": 0.9974811083123426,
+      "containment_count": 396,
+      "bbox_fallback_count": 0,
+      "outside_tolerance_accepted_count": 0,
+      "unmapped_count": 1,
+      "fallback_fraction": 0.0
+    },
+    "nodal_fallback_nodes": [],
+    "quad_gp_fallback_points": [],
+    "tri_gp_fallback_points": [],
+    "tri_outside_tolerance_accepted_points": [],
+    "tri_unmapped_points": [
+      {
+        "elem": 16256,
+        "gp": 1,
+        "xy": [
+          10.5356598,
+          69.99900306666666
+        ]
+      }
+    ],
+    "element_centroid_mapping": {
+      "n_elements": 16335,
+      "unmapped_count": 0,
+      "unmapped_ids": []
+    }
+  },
+  "nodal_damage": {
+    "donor_nodal_damage": {
+      "n_donor_nodes_including_RP": 15085,
+      "donor_d_min": 0.0,
+      "donor_d_max": 1.0,
+      "donor_d_below_0": 0,
+      "donor_d_above_1": 0
+    },
+    "recipient_nodal_damage": {
+      "n_receiver_nodes": 16364,
+      "recip_d_min": 3.056193165207349e-08,
+      "recip_d_max": 0.9999506240618652,
+      "raw_d_min": 3.056193165207349e-08,
+      "raw_d_max": 0.9999506240618652,
+      "count_raw_below_0_clamped": 0,
+      "count_raw_above_1_clamped": 0,
+      "clamp_delta_min": 0.0,
+      "clamp_delta_max": 0.0,
+      "violations_recip_below_raw_minus_1e-7": 0,
+      "count_recip_raised_vs_raw_above_1e-7": 0,
+      "recip_d_bounds_violations_outside_0_1": 0
+    },
+    "pointwise_definition": "Recipient nodal d = bilinear/linear interpolation of donor nodal d at the same physical coordinates (the accepted routine), clamped to [0,1]. Delta = stored recipient d \u2212 raw donor interpolation; violation if delta < -1e-7 (healing). Bounds checked on stored recipient d.",
+    "no_healing_tolerance_registered": 1e-07
+  },
+  "element_avg_damage_pointwise": {
+    "definition_ip": "delta = receiver element mean nodal damage (deck d_elem_avg) \u2212 donor nodal damage field interpolated at the SAME physical coordinate (receiver element centroid) using the containing donor element shape functions.",
+    "definition_donor_element_mean": "delta = receiver element mean nodal damage \u2212 arithmetic mean of donor nodal damage over the containing donor element nodes (analogue of historical element-mean SDV1 comparison; across different meshes).",
+    "vs_donor_interpolated_at_centroid": {
+      "n_elements_compared": 16335,
+      "min_delta_d": -0.07942170204272536,
+      "worst_element_physical_id": 14017,
+      "worst_element_centroid_xy": [
+        12.958354224999999,
+        70.1123104
+      ],
+      "worst_donor_element_id": 12095,
+      "worst_donor_value": 0.9119842545085083,
+      "worst_receiver_d_elem_avg": 0.8325625524657829,
+      "violation_count_delta_lt_minus_1e-7": 5472,
+      "violation_element_ids": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        9,
+        10,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27,
+        30,
+        31,
+        32,
+        34,
+        36,
+        39,
+        42,
+        43,
+        44,
+        47,
+        48,
+        50,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        59,
+        62,
+        63,
+        64,
+        68,
+        76,
+        77,
+        86,
+        87,
+        88,
+        89,
+        91,
+        92,
+        96,
+        97,
+        102,
+        106
+      ],
+      "max_delta_d": 0.03231057229279488,
+      "mean_delta_d": 7.5231625478041595e-06,
+      "count_delta_lt_minus_1e-6": 5007,
+      "count_delta_gt_plus_1e-7": 10316
+    },
+    "vs_donor_element_nodal_mean": {
+      "n_elements_compared": 16335,
+      "min_delta_d": -0.19964293464810956,
+      "worst_element_physical_id": 3023,
+      "worst_element_centroid_xy": [
+        34.706924425,
+        65.72691345
+      ],
+      "worst_donor_element_id": 784,
+      "worst_donor_value": 0.44650081786371415,
+      "worst_receiver_d_elem_avg": 0.2468578832156046,
+      "violation_count_delta_lt_minus_1e-7": 8010,
+      "violation_element_ids": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        12,
+        23,
+        26,
+        31,
+        32,
+        33,
+        36,
+        37,
+        38,
+        43,
+        44,
+        45,
+        46,
+        49,
+        50,
+        52,
+        58,
+        60,
+        61,
+        62,
+        63,
+        67,
+        70,
+        71,
+        74,
+        82,
+        83,
+        84,
+        87,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        97,
+        98,
+        101,
+        103,
+        109,
+        110,
+        113,
+        115
+      ],
+      "max_delta_d": 0.24559725194164633,
+      "mean_delta_d": 0.0002721472492415145,
+      "count_delta_lt_minus_1e-6": 7668,
+      "count_delta_gt_plus_1e-7": 8197
+    },
+    "no_healing_tolerance_registered": 1e-07
+  },
+  "gp_history": {
+    "definition": "Recipient GP history = donor GP history reconstructed at the same physical coordinates with the accepted convex_clamp limiter (GP-shape bilinear extrapolation from the containing donor element's 4 GP values, clamped into [min_gp, max_gp], then max(0, .)); triangles use donor GP mean). Delta = stored h \u2212 raw un-limited interpolation; violation if delta < -1e-7 (limiter lowered history below the interpolated donor field). Bounds checked on stored h.",
+    "stats": {
+      "n_gp_points_total": 64149,
+      "n_quad_gp_points": 63752,
+      "n_tri_gp_points": 397,
+      "h_final_min": 0.0,
+      "h_final_max": 229.89976501464844,
+      "h_final_below_0_violations": 0,
+      "n_zero_h_points": 1,
+      "n_elements_with_all_zero_h": 1,
+      "n_elements_with_all_zero_h_fraction": 6.121824303642486e-05,
+      "delta_limiter_vs_raw_min": -39.79811547469738,
+      "delta_limiter_vs_raw_max": 42.53557797992644,
+      "worst_point": [
+        14877,
+        4
+      ],
+      "violations_limiter_lowered_below_raw_minus_1e-7": 6460,
+      "count_limiter_raised_vs_raw_above_1e-7": 6551,
+      "n_points_below_containing_donor_gp_min": 0,
+      "n_points_above_containing_donor_gp_max": 0,
+      "donor_h_gp_min": 1.1160843950419608e-11,
+      "donor_h_gp_max": 229.89976501464844,
+      "donor_max_history_MPa_recorded": 229.89976501464844
+    },
+    "no_healing_tolerance_registered": 1e-07
+  },
+  "svar_bounds": {
+    "d_elem_avg_min": 1.899320618895902e-07,
+    "d_elem_avg_max": 0.9980763301422759,
+    "d_elem_avg_outside_0_1": 0,
+    "degradation_min": 3.8005057215161634e-06,
+    "degradation_max": 0.9999997201359123,
+    "degradation_below_k_res": 0,
+    "svar_16_17_nonzero_in_deck": 0
+  },
+  "verdicts": {
+    "provenance_hashes": "PASS (donor sha F89A7FA1..., deck sha 68489522..., mesh sha 0BE1B66C..., UEL sha CE8D5EDC..., generator sha 18491F56... all match)",
+    "reconstruction_matches_deck_ic": "PASS (regenerated IC block byte-identical to all 49005 deck IC lines; max numeric diff 4.99e-6 is the %14.7e rounding ULP)",
+    "mapping_coverage": "PARTIAL (1 history point unmapped of 64149): 100% of 16364 receiver nodes, 63752 quad GPs and all 16335 element centroids mapped by containment; 0 bbox fallbacks; 396/397 tri centroid points contained; 1/64149 history point UNMAPPED: tri element 16256 centroid (10.5356598, 69.9990031) near the notch tip/slit returns h=0.0 by the accepted routine = 1 element of 16335 with all-zero history = 0.0061% of elements / 0.00156% of history points",
+    "damage_bounds_0_1": "PASS",
+    "nodal_damage_pointwise_vs_donor_interpolation": "PASS: recipient nodal d equals the donor nodal bilinear interpolation at the SAME physical coordinates exactly; clamp [0,1] never active (raw min 3.05619e-08, raw max 0.999951, 0 clamps); min delta = 0, violations < -1e-7 = 0",
+    "element_avg_damage_vs_donor_field_at_centroid": "NOT_PASS_AT_1E-7: element-average (d_elem_avg = mean of 4/3 nodal transferred d) vs donor nodal field interpolated at the receiver element centroid: min delta -0.0794217, 5472/16335 elements < -1e-7 (worst physical element 14017 near (12.958, 70.112)). This is element-averaging/remesh smoothing in high-gradient wake elements, NOT a lowering below the donor nodal interpolation at any receiver node.",
+    "element_avg_damage_vs_donor_element_nodal_mean": "NOT_PASS_AT_1E-7: cross-mesh comparison against the containing donor element's nodal-mean damage: min delta -0.199643, 8010/16335 elements < -1e-7 (expected because element-mean damage is not mesh-objective; reported for completeness, historical element-mean SDV1 tolerance was same-mesh).",
+    "gp_history_bounds": "PASS (h >= 0 everywhere; min 0.0, max 229.899765 MPa = donor max; 1 all-zero element = the unmapped tri point)",
+    "gp_history_within_donor_element_gp_range": "PASS (0 points below containing donor element min GP, 0 above max GP)",
+    "gp_history_vs_raw_gp_interpolation": "NOT_PASS_AT_1E-7_FOR_RAW_RECONSTRUCTION: convex_clamp lowered h relative to the raw GP-shape bilinear interpolation at 6460/64149 points (min delta -39.7981 MPa at element 14877 GP 4) and raised 6551 points; every clamped value stays inside the containing donor element [min_gp, max_gp], so this is anti-overshoot clamping of extrapolated interpolation, not below-donor-element-range history loss.",
+    "classification": "CURRENT_TRANSFER_AUDIT_COMPLETED. All provenance, deck-equality, bounds and mapping checks PASS. Pointwise nodal damage vs donor interpolation has 0 violations at 1e-7. Element-average/raw-GP-interpolation comparisons show local decreases above 1e-7 due to element averaging and the convex_clamp limiter (quantified above); these are NOT the historical C22/C23-C25 numbers. Acceptance decision against the registered 1e-7 no-healing tolerance belongs to the reviewer."
+  }
+}

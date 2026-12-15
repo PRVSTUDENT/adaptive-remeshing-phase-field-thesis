@@ -1,0 +1,64 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH45-20261215-001",
+ "evidence_summary": {
+  "agent2_f10f11": "P1_F10_F11_MINIMAL_MATCHED_CONTRAST_PROPOSAL.json (sha 44E1D6FCE1051F45DB297964BAB04591A121285C05EA111A68924B2CA155753D) + report: F10 deck 5BDD4AF7... and F11 deck 13750172... verified; only h slots differ inside the INITIAL CONDITIONS block (identical HEAD/TAIL, geometry, loading, UEL, solver); F11 status = F11_DATACHECK_PASSED_SOLVE_NOT_RUN (only 1428701 DC; no F11 solve exists); minimum remaining matched-pair = 3 launches (P1_F11_SOLVE with fresh Decision A + P1_F10_DC + P1_F10_SOLVE; estimate only, NOT authorized); F00->F01 preserved as confounded/noncausal.",
+  "agent3_limitations": "B45K contract NOT pinned yet (Agent 4 must supply exact B45K predecessor receipt/job/reservation/allowance identity; the pin registry currently contains only C07). Real SSH/scheduler/compute-node execution not contacted (0 PBS). No real C07 SOLVE scientific review evidence exists (qualification used a labelled synthetic fixture, manifest 73F1A1B3...; physical copies of deck/UEL/receipt bytes match real repo artifacts). Proposed job id C3_PROSP_C07_SOLVE; proposed allowance C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001. Real C07 final manifest and dependency_review_path must be bound and preflighted after deployment.",
+  "agent3_mechanism": "Adds CASE3_STANDALONE_SOLVE_CONTRACT + exact-pinned CASE3_STANDALONE_SOLVE_PINS['C07'] (fail-closed explicit opt-in; arbitrary generic v2 manifests get (None,None)); Decision-A record verification (verify_decision_a_record); standalone manifest validation; standalone preflight branch (EXTERNAL_PREDECESSOR_ACCEPTED); verify_standalone_external_predecessor() hooked into dependency_error() BEFORE the depends_on=[] early exit; allowance consumption recorded in reserve(); Submit-Mode1Batch mirrors the opt-in predicate, deploys scientific review evidence and a unique M1_MC_C3_SOLVE_BINDING.json (job_id, solve_reservation_id, manifest/deck/UEL pins, predecessor PBS/reservation/receipt pins, expected_scientific_review_sha256, authorization_correlation_id, allowance_id) before qsub; PBS-side verifier rejects missing/stale/unrelated/modified binding, manifest, deck, UEL, receipt, review or allowance. Positive chain order: review deploy -> binding deploy -> qsub -> solver; reservation RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE.",
+  "agent3_qualification": "CASE3_STANDALONE_SOLVE_QUALIFICATION_RESULT.json (sha A3A83FFF42D2CC49B7A289BF8AA8911D26D473D4C2CFEB9E001A6BB96A73E16A): 223/223 checks pass across 42 executed cases (positive chain + 17 pre-submission negatives qsub=0 + 20 post-submission launch negatives qsub=1 solver=0 + static contract checks). Deliverables: DEPLOYMENT.diff (sha 5341C9AD8EF54533CD93CB79F41A98A04F83F96EADCCBFA3E0F28D3E4AC14B04), QUALIFICATION_REPORT.md, DEPLOYMENT_PROPOSAL.md. Proposed byte-level replacements (NOT deployed; production scripts/hpc and ledgers byte-identical before/after): mode1_execution_gate.py 68EF15DE..., preflight_package49_authorization.py A0375072..., Submit-Mode1Batch.ps1 AB83B009..., NEW case3_standalone_solve_binding.py EB53EE40... (PBS-side fail-closed verifier exit 89).",
+  "agent4_v2": "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V2.json (sha 3AABBEF3675A9CBB00984ECC7DD3DABD5C5357164E5B50623B9422B56D260A0C) supersedes V1 8870D452... (preserved): binds the completed attempt-local raw-hash closure B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json 4D204188... (dat f45e42bb, msg d4ee1b7d, stdout 8ec02e44, exec 3e106536, energy 378271bb), updates external_predecessor_compliance_classification to TECHNICAL_DATACHECK_PASS_ATTEMPT_LOCAL_IDENTITY_CONSISTENT_ARTIFACT_HASH_CLOSURE_COMPLETE_BOUND_V2, records 10 predecessor evidence hashes and 4 review transactions, recomputed command_sha256 0ec7a04e... (unchanged). validate_manifest read-only PASS (key 3aabbef3...). Reservation reconciliation: compute RES-C3B45K-RIKS-DC-B3E249 vs controller RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC distinct namespaces; SOLVE controller reservation would be RES-M1C3-N2-3AABBEF3675A-C3_B45K_RIKS_SOLVE; allowance UNCONSUMED (1/0/1). Postprocessing v2 module extract_forward_solve_v2.py (F693CDAEA71FA0BA...) + 17 pytest passed; real ODB never executed.",
+  "hashes": {
+   "a2_f10f11_proposal": "44E1D6FCE1051F45DB297964BAB04591A121285C05EA111A68924B2CA155753D",
+   "a2_f10f11_report": "60CEC3118E81CFBD6BC774988C8163C2B8A5C87323D9B5C72FF731920355FBDD",
+   "a3_deployable_files": "E23A3E5514F58E28984A8EBA76547510F831CD709383C870695713A9BEA9604C",
+   "a3_deployable_gate": "68EF15DE3AA826315E616581E54362AE06C5176CB05A6ACE076B5B57397C126B",
+   "a3_deployable_preflight": "A037507231792B2CBB6E329017E75396D84C475CCABAC7580ECA91CAFA573E1E",
+   "a3_deployable_submit": "AB83B009969560E407795DB35CA534AF826B4F5CE955F54CE807CF9B26A070D5",
+   "a3_deployable_verifier": "EB53EE401EA659962DF4A1B61CAD1AE370B79C5CA9B7F55581BFFD7A883483E4",
+   "a3_deployment_diff": "5341C9AD8EF54533CD93CB79F41A98A04F83F96EADCCBFA3E0F28D3E4AC14B04",
+   "a3_deployment_proposal": "CB673BB24499A9F347E3E79F13E14B36AA511C06185EA0F588BD463631924053",
+   "a3_raw_cases": "50A668BFF903B467C1514A582EB5E0606898E86740B060710432918F454BAEEA",
+   "a3_report": "BD22589249C390DE5A651C76F78533714169737B71EF1EB209DADEBD18FDC1D4",
+   "a3_result": "A3A83FFF42D2CC49B7A289BF8AA8911D26D473D4C2CFEB9E001A6BB96A73E16A",
+   "a4_v2_binding_record": "F8C04482C0EF5F88D7FC3C23A119A47C45C9EFBEA475B6A0DCE458D349EC7164",
+   "a4_v2_extract": "F693CDAEA71FA0BA5202412F102438313D16D4D9A61F02E23C7BED935156D885",
+   "a4_v2_manifest": "3AABBEF3675A9CBB00984ECC7DD3DABD5C5357164E5B50623B9422B56D260A0C",
+   "a4_v2_reconciliation": "71EF57F52B13CAE6B4E60A7D939E6E0FC448DA0DFCD91B717FF5A5F598A25EF6",
+   "a4_v2_tooling": "A3A70CE078475A0DFB2E728791A3442BC7B25BB32ACBFF08101942C191D856B2"
+  },
+  "pending": "Agent 1 (C07 current transfer + hold gate), Agent 6 (hold gate vs restart variant), Agent 5 (state ABI + backend v5) still running.",
+  "pinned_base": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/e45b06e613d5c3ecbfa3010e36654243f7fc9968/"
+ },
+ "execution_accounting": {
+  "automatic_retries": 0,
+  "b45k_forward_allowance_consumed": 0,
+  "c07_forward_allowance_consumed": 0,
+  "new_pbs_consumed_this_handoff": 0
+ },
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "iteration": 45,
+ "operation_id": "independent_review",
+ "preserved_constraints": {
+  "H15": "UNCHANGED",
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED"
+ },
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Decision B on the Agent 3 standalone SOLVE external-predecessor binding qualification and decision on whether to APPROVE deployment of the exact 4 corrected files (mode1_execution_gate.py 68EF15DE..., preflight_package49_authorization.py A0375072..., Submit-Mode1Batch.ps1 AB83B009..., new case3_standalone_solve_binding.py EB53EE40...) to scripts/hpc; Decision B on Agent 4 B45K V2 manifest (3AABBEF3...). If deployment is approved, the coordinator will byte-copy + re-hash and then submit B45K V2 via Invoke-Mode1Execution.ps1 (existing single conditional allowance, 1 CPU / 16 GB / 8 h / 0 retries). No new PBS requested here; master goal OPEN.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Decision B on the Agent 3 standalone SOLVE qualification and decision on deploying the exact 4 corrected files (gate/preflight/Submit-Mode1Batch + new PBS verifier), then archive the deployment receipt so B45K (V2 manifest 3AABBEF3) and then C07 can be submitted through Invoke-Mode1Execution.ps1.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "Agent 3's standalone SOLVE external-predecessor binding correction is qualified offline only (223/223 checks, real PowerShell path with mocked external boundaries; no SSH/PBS/Abaqus; no production deployment). Agent 4 V2 manifest is structurally valid but the production controller does not yet enforce the external-predecessor contract and no real C07 SOLVE scientific review evidence exists yet.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "AGENT3_STANDALONE_SOLVE_DEPLOYMENT_PROPOSAL_PLUS_AGENT4_B45K_V2",
+ "reviewed_commit": "e45b06e613d5c3ecbfa3010e36654243f7fc9968",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1"
+}

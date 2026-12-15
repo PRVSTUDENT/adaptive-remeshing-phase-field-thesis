@@ -1,0 +1,164 @@
+{
+  "record": "C07_SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1_PROPOSAL",
+  "operation_id": "C07_SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1",
+  "status": "PROPOSAL_ONLY__NO_PBS_AUTHORIZED__NO_DECK_MODIFIED",
+  "pbs_this_operation": 0,
+  "pbs_requested_by_this_proposal": {
+    "minimal_phase1_hold": {
+      "datachecks": 1,
+      "solves": 1
+    },
+    "phase2_continuation_if_phase1_accepted": {
+      "datachecks": 1,
+      "solves": 1
+    },
+    "total_if_both_phases_authorized": {
+      "datachecks": 2,
+      "solves": 2,
+      "pbs_total": 4
+    },
+    "note": "Derived from the existing execution gate requirement that each modified/new input needs datacheck qualification before its SOLVE. No PBS is authorized by this document; the existing combined-deck C07 conditional forward allowance cannot be used for the combined deck if ORCH42-04 remains unmet and must be replaced by a bounded new authorization proposal."
+  },
+  "phase_1_hold_only_derivative": {
+    "immutable_source_deck": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+      "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+      "total_lines": 114513
+    },
+    "derivative_not_materialized": {
+      "proposal_only": true,
+      "would_be_sha256_if_bytes_1_to_114496_of_immutable_deck_are_taken": "94A16EE6F7B60A6B5EE0B0AEBD8E7BC15EB88BEC80A0404FF08D222BAD783A95",
+      "bytes": 7163123,
+      "lines": 114496,
+      "note": "Proposal JSON only; the derivative deck is NOT written into the repository (operation instruction: proposal JSON + summary only). The immutable deck is untouched."
+    },
+    "exact_line_changes": {
+      "retained": "lines 1-114496 inclusive (everything through the Step-1-Hold *END STEP at line 114496): *HEADING, *NODE, all three element layers, elsets/nsets, *UEL PROPERTY (all 4), *SOLID SECTION, *MATERIAL, *USER MATERIAL, *DEPVAR, complete *INITIAL CONDITIONS TYPE=SOLUTION block (lines 65420-114425), *EQUATION block, *AMPLITUDE CONST_HOLD, and the complete Step-1-Hold block (lines 114476-114496).",
+      "removed": "lines 114497-114513 inclusive (17 lines): the complete Step-2-Advance block (*STEP, NAME=Step-2-Advance ... *END STEP).",
+      "added": "0 lines (no *RESTART card added, no parameter changed).",
+      "retained_state_initialization": "unchanged *INITIAL CONDITIONS TYPE=SOLUTION (18 SVARs per element, donor C06->C07 transferred state, sha-bound by the deck itself)",
+      "retained_loading": "unchanged Step-1-Hold: *STATIC 1.0,1.0,1e-8,1.0; *BOUNDARY N_LOWER_HOLE/UPPER_HOLE/RP; *BOUNDARY AMPLITUDE=CONST_HOLD N_RP,2,2,0.1100; unchanged outputs",
+      "retained_mesh_and_uel": "unchanged nodes/elements (16364 nodes + RP, 16335 physical elements, 49005 layered elements) and unchanged frozen UEL CE8D5EDC."
+    },
+    "why_this_is_minimal": "Deleting only the Step-2 block removes forward advancement while retaining the exact mesh, state initialization, boundary conditions, amplitudes, output requests and frozen UEL of the immutable C07 deck.",
+    "required_hold_outputs_already_present_in_Step-1": [
+      "*OUTPUT, FIELD, FREQUENCY=1 (final increment frame written)",
+      "*NODE OUTPUT (all nodes) U -> nodal U1,U2 and U3 (phase damage DOF) available for extract_state_from_odb d_nodal",
+      "*NODE OUTPUT, NSET=N_RP U, RF -> terminal u2 and RF2",
+      "*NODE OUTPUT, NSET=N_LOWER_HOLE RF",
+      "*ELEMENT OUTPUT, ELSET=umatelem S, MISESERI, MISESAVG, EVOL, SDV -> companion CPE SDV1 (d) and SDV2 (history H) at GPs; Abaqus ignores user-element output (advisory warning)",
+      "*NODE PRINT, FREQ=1, NSET=N_RP U2, RF2 -> DAT matched-load force history"
+    ],
+    "additional_restart_output_required_for_abaqus_restart": "NOT REQUESTED and NOT added: frozen UEL does not support Abaqus *RESTART (see uel_restart_semantics). Adding *RESTART, WRITE would only produce a restart database that the frozen UEL cannot consume without resetting COMMON history."
+  },
+  "uel_restart_semantics": {
+    "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "uel_sha256_expected": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "kstep_kinc_ic_load_condition": {
+      "lines": "f42_mixed_uel.for L248-262",
+      "quad_typ1_reads": "SVARS(9..12) -> SV_H_COMMITTED/SV_H_TRIAL",
+      "tri_typ3_reads": "SVARS(7..9) -> SV_H_COMMITTED/SV_H_TRIAL",
+      "guard": "IF (KSTEP .EQ. 1 .AND. KINC .LE. 1)",
+      "implication": "H is initialised from *INITIAL CONDITIONS SVARS only on a COLD START at Step 1, increment 1. A step added via Abaqus *RESTART is numbered KSTEP=2 (new step after Step-1-Hold) so this reload is SKIPPED."
+    },
+    "state_lives_in_fortran_common": {
+      "lines": "f42_mixed_uel.for L67-79 (COMMON /CB_STATE_TRANS/)",
+      "arrays": [
+        "SV_PHASE_COMMITTED/TRIAL",
+        "SV_H_COMMITTED/TRIAL",
+        "SV_E_FRAC",
+        "SV_E_ELAS",
+        "SV_PSI_F",
+        "SV_PSI_E"
+      ],
+      "implication": "COMMON block memory is process-local and is NOT part of the Abaqus restart database; it is re-created zeroed in the restart process by UEXTERNALDB LOP=0."
+    },
+    "uexternaldb_lop0_zeroes": {
+      "lines": "f42_mixed_uel.for L88-110",
+      "implication": "At start of every analysis (including a restart job) LOP=0 zeroes all state arrays and opens uel_energy_balance.csv with STATUS='UNKNOWN', ACTION='WRITE' (overwrite). On a restart job, energy CSV continuity would also be lost."
+    },
+    "uexternaldb_lop1_lop2": {
+      "lines": "f42_mixed_uel.for L112-150",
+      "implication": "Trial restored from committed at each increment (LOP=1) and committed from trial at accepted increments (LOP=2); these operate only on the in-memory COMMON block."
+    },
+    "no_restart_keyword": "*RESTART is not referenced anywhere in f42_mixed_uel.for; the immutable C07 deck also contains no *RESTART, WRITE/READ card.",
+    "phase_d_initialisation": "Phase-field DOF (U3) starts from 0 at a cold start; D_AVG=0.25*(U1+U2+U3+U4) (L281-282) so d is re-derived by the phase equilibrium solve from H. SVARS(1..4) d IC values are overwritten at the first UEL call; only SVARS(9..12) (H) is consumed at cold start.",
+    "verdict": "FROZEN_UEL_DOES_NOT_SUPPORT_ABAQUS_RESTART_SEMANTICS_FOR_HISTORY_STATE: authentic *RESTART, READ continuation would run KSTEP=2 with H_COMMITTED/TRIAL=0 (LOP=0 zeroing; KSTEP=1 guard skipped) -> history H lost -> irreversible-healing violation and loss of energy CSV continuity. Frozen UEL supports COLD-START state re-initialisation through *INITIAL CONDITIONS, TYPE=SOLUTION only.",
+    "consequence_for_proposal": "A true Abaqus restart continuation cannot be proposed under frozen CE8D5EDC without modifying the frozen UEL (out of scope; would change UEL hash and require full requalification). The viable minimal proposal is a two-standalone-job architecture: (1) hold-only job (immutable mesh/state-init/loading/UEL) -> authenticated state extraction; (2) continuation job with the SAME frozen UEL, same mesh, same BC/steps structure, where the *INITIAL CONDITIONS TYPE=SOLUTION block is replaced by the hold-terminal state (H and d) re-generated by the accepted assembler. The continuation job necessarily repeats the fixed-load hold step to re-establish the phase/mechanical equilibrium from zero nodal DOFs (Abaqus cold start has no initial-displacement mechanism); because phase equilibrium is a unique function of H and mechanics is linear in d at fixed load, the repeated hold is idempotent to solver tolerance and must be verified field-wise against the accepted hold terminal state."
+  },
+  "phase_2_continuation_job": {
+    "mechanism": "AUTHENTICATED_STATE_REINITIALISATION_CONTINUATION (cold-start with hold-terminal SVARS), NOT Abaqus *RESTART",
+    "deck_derivative_rule": {
+      "base": "immutable PK_METHOD_C_CASE3_CYCLE7.inp (sha 68489522)",
+      "changed_region": "only the *INITIAL CONDITIONS, TYPE=SOLUTION block: header line 65420 and its 16335 records x 3 lines (lines 65421-114425 inclusive)",
+      "unchanged_region": "*NODE, all elements/sets, UEL properties, material, equations, amplitude, both step blocks (Step-1-Hold then Step-2-Advance) and output requests identical to the immutable C07 deck",
+      "new_IC_source": "hold-terminal state extracted from the accepted hold-only ODB: d_nodal from nodal U3, h_gp from companion SDV2 (mapped phys_id=(eid-1)%N_phys+1) -> same assembler layout: quads [d_avg x4, h1..h4, h1..h4, d_avg, d_avg, (1-d_avg)^2+k_res, h1, 0, 0], tris as in assemble_coupled_deck",
+      "identity_transfer_property": "Because the receiver mesh is identical to the continuation mesh, the accepted transfer routines map each node/GP to its own element with bilinear weights equal to 1 at its own nodes/GP and 0 elsewhere: self-transfer is an exact identity (no interpolation error, no clamping effect) for both nodal d and GP h. This can be verified by a self-transfer audit before assembly.",
+      "why_step1_hold_is_repeated_in_job2": "Abaqus/Standard cold start has no initial-displacement state; with the frozen UEL the phase/mechanical equilibrium at u2=0.1100 must be re-established. Given H = accepted hold-terminal H, the phase equation is linear SPD in d (unique solution = accepted hold d) and the mechanics is linear elastic in u at fixed d and load (unique solution = accepted hold u). The repeated Step-1-Hold is therefore an idempotence re-equilibration; the accepted hold state remains the gate reference and the job's own Step-1 terminal state must be compared field-wise against the accepted hold terminal state before considering Step-2 meaningful."
+    },
+    "residual_limitation_disclosed": "Within job 2 the Abaqus step sequence Step-1->Step-2 is still internal and not externally gated. The genuine enforcement achieved is: job 2 (and its IC block) is only assembled/authorized after the separately executed hold-only job has been accepted against the registered hold gates; a failing hold produces no accepted receipt and therefore no continuation deck/authorization. Full in-job step gating would require UEL restart support (modify frozen UEL, out of scope)."
+  },
+  "hold_acceptance_gate_criteria_to_evaluate_after_phase1": {
+    "registered_force_continuity": {
+      "reference_values_from_existing_evidence": {
+        "C06_hold_terminal_RF2_kN": 1.8783151,
+        "C06_terminal_DAT_RF2_kN": 1.7557352,
+        "C05_terminal_RF2_kN": 1.9194119,
+        "C06_matched_load_deviation_pct": -2.1411,
+        "existing_tolerance": "nominal +/-5%"
+      },
+      "gate": "C07 hold-terminal RF2 at u2=0.1100 compared with donor C06 matched-load RF2 within the existing nominal +/-5% tolerance; report both C06 hold and C06 terminal references."
+    },
+    "registered_energy_continuity": {
+      "source": "results/validation/case3_orchestration/agent1_c07/C06_ENERGY_CONTINUITY_1428721.json",
+      "definition": "delta_pct = (receiver_step1_hold_E - donor_terminal_E)/donor_terminal_E*100 for E_elastic, E_fracture, E_total; existing nominal +/-5% gate.",
+      "donor_C06_terminal_reference": {
+        "E_elastic": 0.09657447,
+        "E_fracture": 0.12359148,
+        "E_total": 0.22016595
+      },
+      "hold_csv_note": "uel_energy_balance.csv written by frozen UEL in the hold-only attempt dir supplies the hold Step-1 energies; because it is a cold start, CSV row for step 1 inc 1 is the hold convergence history."
+    },
+    "damage_irreversibility_and_history_admissibility": "Compare hold-terminal state to the hold initial transferred state on the same mesh using the registered 1e-7 no-healing tolerance: nodal/element d and GP H must not decrease beyond 1e-7; H must be non-decreasing (POS_M max); check bounds d in [0,1], H >= 0, degradation >= k_res.",
+    "residual_and_completion": "STA must show THE ANALYSIS HAS COMPLETED SUCCESSFULLY with all increments converged; DAT/MSG no errors; report increments/cutbacks.",
+    "mapping_identity": "Self-transfer identity (same mesh, same coordinates): mapping fraction 1.0, fallbacks 0.",
+    "authenticated_failing_hold_blocks_advance": "Enforced by job boundary + governance: continuation deck IC bytes and manifest must reference the accepted hold receipt sha and hold state extract sha; without acceptance the controller refuses Phase-2 authorization/submission."
+  },
+  "job_accounting": {
+    "phase1_hold_only": {
+      "jobs": [
+        {
+          "job": "C3_PROSP_C07_HOLD",
+          "kind": "DATACHECK",
+          "pbs": 1
+        },
+        {
+          "job": "C3_PROSP_C07_HOLD",
+          "kind": "SOLVE",
+          "pbs": 1
+        }
+      ],
+      "note": "Datacheck of the modified (hold-only) input is required before SOLVE under the existing execution gate; exact resources follow the existing C07 package (1 CPU / 16 GB / 1 h for DC; solve walltime to be proposed)."
+    },
+    "phase2_continuation": {
+      "jobs": [
+        {
+          "job": "C3_PROSP_C07_ADV",
+          "kind": "DATACHECK",
+          "pbs": 1
+        },
+        {
+          "job": "C3_PROSP_C07_ADV",
+          "kind": "SOLVE",
+          "pbs": 1
+        }
+      ],
+      "note": "New input (new IC block) requires its own datacheck; its IC is only available after Phase 1 acceptance."
+    },
+    "total_proposed_pbs_if_authorized": 4,
+    "pbs_consumed_by_this_operation": 0,
+    "existing_consumed_job": "1428732.mmaster02 (C07 DC) remains consumed and must not be repeated."
+  },
+  "immutable_artifacts_untouched": true,
+  "verdict": "PROPOSAL_PREPARED; ORCH42-04 enforcement absent; frozen UEL not Abaqus-restart-capable; minimal two-standalone-job hold + authenticated state-reinitialisation continuation defined with exact line-level derivatives and 4-PBS accounting (not authorized)."
+}
