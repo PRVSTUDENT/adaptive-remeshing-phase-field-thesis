@@ -1,0 +1,95 @@
+{
+  "record": "C07_DC_1428732_HARVEST",
+  "executor_model": "deepseek/deepseek-v4-flash (Case 3 Execution session)",
+  "discovery": "Found on guarded READ-ONLY SSH: attempt dir c3prosp_c07_dc_1428732.mmaster02 existed (mtime 2026-12-15 01:19) but no project record referenced job 1428732; harvested to close the evidence gap.",
+  "pbs_job_id": "1428732.mmaster02",
+  "job_name": "C3_PROSP_C07_DC",
+  "submit_time_server": "Mon Dec 14 21:58:19 2026 (PBS etime)",
+  "start_time": "Tue Dec 15 01:19:05 2026",
+  "end_time": "Tue Dec 15 01:19:30 2026",
+  "job_state": "F",
+  "exit_status": 0,
+  "resources_used": {
+    "cpupercent": 58,
+    "cput": "00:00:12",
+    "mem": "630820kb",
+    "ncpus": 1,
+    "walltime": "00:00:21"
+  },
+  "requested": {
+    "ncpus": 1,
+    "mem": "16gb",
+    "walltime": "01:00:00",
+    "queue": "entry_imfdfkmq"
+  },
+  "verdict": "PASS",
+  "verdict_basis": {
+    "abaqus_datacheck_banner": "ANALYSIS DATACHECK COMPLETE WITH 12 WARNING MESSAGES ON THE DAT FILE",
+    "error_lines": 0,
+    "warnings": 12,
+    "stdout_tail": "Abaqus JOB C3_PROSP_C07_DC COMPLETED",
+    "unique_accepted_increments_observed": 0,
+    "exec_record_returncode": 0,
+    "exec_record_wall_s": 18.00820016860962
+  },
+  "warning_inventory": [
+    "***WARNING: 1 elements are distorted. Either the isoparametric angles are out",
+    "***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS",
+    "***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS",
+    "***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS",
+    "***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS",
+    "***WARNING: THE NLGEOM FLAG SHOULD BE ACTIVATED FOR THE RIKS STEP. OTHERWISE,",
+    "***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS",
+    "***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS",
+    "***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS",
+    "***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS",
+    "***WARNING: DEGREE OF FREEDOM 1 IS NOT ACTIVE ON NODE 999999 - THIS BOUNDARY",
+    "***WARNING: DEGREE OF FREEDOM 1 IS NOT ACTIVE ON NODE 999999 - THIS BOUNDARY"
+  ],
+  "executed_copy_hashes": {
+    "deck": {
+      "path": "attempts/c3prosp_c07_dc_1428732.mmaster02/PK_METHOD_C_CASE3_CYCLE7.inp",
+      "sha256": "684895229605eb17337f9329d958a01e7e627509b47a8e8d67fd2e978191c366"
+    },
+    "uel": {
+      "path": "attempts/c3prosp_c07_dc_1428732.mmaster02/f42_mixed_uel.for",
+      "sha256": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6"
+    },
+    "exec_record": {
+      "sha256": "f1636aa4dde78f5470ab2da15f05299258927b89c6eb7d66bb714bee6131ee98"
+    },
+    "stdout": {
+      "sha256": "2fbeefdfbf1d9d1ef9eb7dd2dfcc3ed5fd2f5cc8c92c00fd0ce8440a433ab31c"
+    }
+  },
+  "harvested_files": {
+    "C3_PROSP_C07_DC.dat": {
+      "sha256": "45f1d8acbc6538ee4990f76242497bf7c024aac47de0b467af388640761d6052",
+      "bytes": 15567
+    },
+    "C3_PROSP_C07_DC.msg": {
+      "sha256": "e6cbbbacee2adc486a9001d80ad638a3a71ebd40d07d5d3666cde3fe477a9c15",
+      "bytes": 1423
+    },
+    "C3_PROSP_C07_DC_stdout.log": {
+      "sha256": "2fbeefdfbf1d9d1ef9eb7dd2dfcc3ed5fd2f5cc8c92c00fd0ce8440a433ab31c",
+      "bytes": 2703
+    },
+    "C3_PROSP_C07_DC_exec_record.json": {
+      "sha256": "f1636aa4dde78f5470ab2da15f05299258927b89c6eb7d66bb714bee6131ee98",
+      "bytes": 642
+    }
+  },
+  "remote_attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/attempts/c3prosp_c07_dc_1428732.mmaster02/",
+  "submission_identity_discrepancies": [
+    "Executed PBS staged at /scratchtemp/pr21vyci/runs/mode1_325_prosp/submit_C3_PROSP_C07_DC.pbs has sha256 cefbf832e197687d627d0b53014fee82b8e51621b9296b584b80065e9fcdcf23 (pre-R2 version, hardcoded reservation RES-C3PROSP-C07-DC-325); the corrected R2 PBS (b333914c..., binding-consuming) was authored later (2026-12-15 06:50) and was NOT the executed artifact.",
+    "Executed manifest staged at RUN_DIR/C3_PROSP_C07_AUTHORIZATION.json has sha256 c0aab3f73293472af58837f0db59bc65a2d5473f2899c3c2858b064488731d0d; the superseding R2 manifest 9f765cfd... was never staged on the cluster.",
+    "Job 1428732.mmaster02 is absent from HPC_JOB_LEDGER.csv and MODE1_EXECUTION_LEDGER.json (accounting gap: the DC consumed 1 PBS but is not ledgered; prior C02-C06 DC jobs were also submitted outside the SOLVE ledger rows)."
+  ],
+  "accounting": {
+    "pbs_consumed_by_this_datacheck": 1,
+    "retries": 0,
+    "solve": 0
+  },
+  "master_goal_status": "OPEN"
+}

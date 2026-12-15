@@ -1,0 +1,60 @@
+{
+  "record": "C06_ENERGY_CONTINUITY_FROM_UEL_ENERGY_BALANCE",
+  "purpose": "Close ORCH40-A1-B04 (C06 energy continuity 'MISSING'): the C06/C05 attempt dirs DO contain uel_energy_balance.csv written by the frozen UEL; numbers recovered read-only from the existing attempt bundles (no new PBS).",
+  "sources": {
+    "C05": {
+      "remote": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/attempts/c3prosp_c05_solve_1428697.mmaster02/uel_energy_balance.csv",
+      "sha256": "9465f904a22d5446501b931dd762d2aa7aaa5aeb5e04366d15cf27c317c07755",
+      "rows": 187
+    },
+    "C06": {
+      "remote": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/attempts/c3prosp_c06_solve_1428721.mmaster02/uel_energy_balance.csv",
+      "sha256": "f083f97c4eb367161763f09382b07e54f8a9d74e44925bae21fa09e02bd0a423",
+      "rows": 270
+    }
+  },
+  "definition": "delta_pct = (receiver_step1_hold_E - donor_terminal_E) / donor_terminal_E * 100 (historical Case 3 energy gate form).",
+  "donor_C05_terminal": {
+    "step": 2,
+    "inc": 186,
+    "total_time": 6.7851063,
+    "step_time": 5.7851063,
+    "E_elastic": 0.096008981,
+    "E_fracture": 0.11082009,
+    "E_total": 0.20682907
+  },
+  "receiver_C06_step1_hold": {
+    "step": 1,
+    "inc": 1,
+    "total_time": 1.0,
+    "step_time": 1.0,
+    "E_elastic": 0.093915756,
+    "E_fracture": 0.11198247,
+    "E_total": 0.20589822
+  },
+  "deltas_pct": {
+    "E_elastic_pct": -2.180238742456803,
+    "E_fracture_pct": 1.0488892402090673,
+    "E_total_pct": -0.4500576248783649
+  },
+  "nominal_pm5_gate": {
+    "E_fracture_within_5pct": true,
+    "E_total_within_5pct": true,
+    "E_elastic_within_5pct": true
+  },
+  "c06_terminal_reference_for_c07": {
+    "step": 2,
+    "inc": 269,
+    "total_time": 9.3881185,
+    "step_time": 8.3881185,
+    "E_elastic": 0.09657447,
+    "E_fracture": 0.12359148,
+    "E_total": 0.22016595
+  },
+  "notes": [
+    "Matched-load definition follows the recorded force gate: donor C05 terminal state (u2=0.10004 mm) vs receiver C06 Step-1-Hold terminal at the SAME prescribed hold u2=0.1000 mm; the small u2 difference (0.04 um) is the same as used for the accepted force continuity (-2.1411%).",
+    "E values are the UEL's own reported energy decomposition (E_elastic_kNmm, E_fracture_kNmm, E_total_kNmm)."
+  ],
+  "verdict": "ENERGY_CONTINUITY_RECOVERED_AND_PASSES_NOMINAL_PM5",
+  "pbs_consumed": 0
+}
