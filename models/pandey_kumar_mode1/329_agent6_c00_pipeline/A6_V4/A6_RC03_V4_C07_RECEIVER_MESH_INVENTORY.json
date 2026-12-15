@@ -1,0 +1,47 @@
+{
+ "canonical_inventory_bytes": 1030612,
+ "canonical_inventory_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+ "coverage": "PHASE layer 1..16335; the JTYPE 2/4 mechanical layers share the same physical indices (PHYSIDX = JELEM - N_PHYS)",
+ "deck": {
+  "bytes": 7163492,
+  "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+  "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366"
+ },
+ "deck_sha256_expected": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+ "duplicate_element_ids_across_layers": 0,
+ "executor_agent": "AGENT_06",
+ "first_records": [
+  "1;1;1,1744,754,755,1745|2;16336,1744,754,755,1745",
+  "2;1;2,1657,748,749,1656|2;16337,1657,748,749,1656",
+  "3;1;3,1653,725,726,1723|2;16338,1653,725,726,1723"
+ ],
+ "last_records": [
+  "16333;3;16333,16242,13809,15472|4;32668,16242,13809,15472",
+  "16334;3;16334,16345,15864,16321|4;32669,16345,15864,16321",
+  "16335;3;16335,16363,15397,15442|4;32670,16363,15397,15442"
+ ],
+ "layer_element_counts": {
+  "CPE3": 397,
+  "CPE4": 15938,
+  "U1": 15938,
+  "U2": 15938,
+  "U3": 397,
+  "U4": 397
+ },
+ "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+ "physical_elements_expected": 16335,
+ "physical_elements_inventoried": 16335,
+ "prepared_utc_date": "2026-12-15",
+ "record": "A6_RC03_V4_C07_RECEIVER_MESH_INVENTORY",
+ "record_rule": "per physical index i in 1..16335: phase layer record (JTYPE, element id, nodes...) then the mechanical layer record at element id i + N_PHYS",
+ "review_consumed": "HND-C22R-ORCH51-20261215-001",
+ "type_mask_expectation": {
+  "12": "tri phase (JTYPE 3) + tri mech (JTYPE 4)",
+  "3": "quad phase (JTYPE 1) + quad mech (JTYPE 2)"
+ },
+ "type_mask_histogram": {
+  "12": 397,
+  "3": 15938
+ },
+ "unexplained_missing_or_duplicate_records": []
+}

@@ -1,0 +1,1127 @@
+--- rc03_v3/f42_mixed_uel_restart_aware_rc03_v3.for
++++ rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for
+@@ -125,6 +125,40 @@
+ C   defines it as "whether restart file is being written in this
+ C   increment").
+ C ======================================================================
++C ======================================================================
++C A6 V4 -- RC03 V4 CALLBACK / PUBLICATION / CONTROLLER-BINDING CLOSURE
++C   NOT PRODUCTION.  NOT AUTHORISED FOR ANY SOLVER RUN (0 PBS).
++C   supersedes: restart_variant_rc03/
++C               f42_mixed_uel_restart_aware_rc03_v3.for
++C               sha256 735722C8238E6904D14685A68C498A4C37AC5279734D9536
++C                      DC92D161E84B03B1 (preserved unchanged)
++C   operation :
++C     A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4
++C   review    : HND-C22R-ORCH51-20261215-001
++C               ORCH51-A6-03, -05, -06, -07, -11
++C   V4 changes (lifecycle and publication ONLY; NO constitutive change,
++C   NO PROPS change, NO SVARS layout change, NO UMAT contract change,
++C   NO threshold change):
++C   RC03-V4-1 the LOP=0 initialisation callback is a FIRST PRODUCT of
++C     process.  A duplicate LOP=0 sets RL_FAIL=56 and arms the abort and
++C     does NOT call IZERO_STATE, does NOT reset RL_STAGE / RL_NREC /
++C     RL_MAXIDX / RL_WSTEP / RL_WINC / RL_SNAPDONE, does not re-open the
++C     energy CSV and does not re-authenticate the mode.
++C   RC03-V4-2 the four energy arrays have a committed image
++C     (SV_E_FRAC_C, SV_E_ELAS_C, SV_PSI_F_C, SV_PSI_E_C).  LOP=1 resets
++C     the trial image from the committed image, LOP=2 commits it, and
++C     the terminal snapshot writes the committed image only, so no
++C     rejected increment can reach the published checkpoint.
++C   RC03-V4-3 the execution-mode descriptor is v3
++C     (cb_exec_mode_v3.txt + cb_exec_mode_v3.sha256) with the mandatory
++C     controller bindings, cross-checked field by field against the
++C     attempt-local authorisation cb_attempt_auth_v1.txt (+ .sha256),
++C     and the snapshot and receipt are bound by full-file SHA-256.
++C   RC03-V4-4 the receipt is written to cb_hold_receipt_v2.manifest.tmp,
++C     authenticated, copied to the final name and authenticated again;
++C     publication refuses if a receipt is already present.
++C   RC03-V4-5 the unsigned 64-bit digests are printed with Z16.16.
++C ======================================================================
+       SUBROUTINE UEXTERNALDB(LOP,LRESTART,TIME,DTIME,KSTEP,KINC)
+       INCLUDE 'ABA_PARAM.INC'
+       PARAMETER(N_CAPACITY=150000)
+@@ -164,6 +198,13 @@
+       CHARACTER*64 RL_JOB, RL_PRED
+       CHARACTER*512 RL_PREDDIR
+       COMMON /CB_RLC_C/ RL_JOB, RL_PRED, RL_PREDDIR
++C ---- A6 V4 committed energy image ------------------------------------
++      DOUBLE PRECISION SV_E_FRAC_C(N_CAPACITY)
++      DOUBLE PRECISION SV_E_ELAS_C(N_CAPACITY)
++      DOUBLE PRECISION SV_PSI_F_C(N_CAPACITY)
++      DOUBLE PRECISION SV_PSI_E_C(N_CAPACITY)
++      COMMON /CB_STATE_COMMIT/ SV_E_FRAC_C, SV_E_ELAS_C,
++     1                        SV_PSI_F_C, SV_PSI_E_C
+ 
+ C ======================================================================
+ C A6 RC-03 LIFECYCLE DISPATCH (replaces the frozen LOP=0/1/2/3 dispatch)
+@@ -174,6 +215,21 @@
+ C stage 10 = RESTART declared, awaiting a completed restoration
+ C ======================================================================
+       IF (LOP .EQ. 0) THEN
++C     V4-RC03-V4-1: the initialisation callback is a FIRST PRODUCT of
++C     the process.  RL_MODEOK is set (to 1 or -1) by the first
++C     IAUTH_MODE call, which only LOP=0 and LOP=4 can reach.  A second
++C     LOP=0 in the same process is contradictory: it must not zero the
++C     committed or trial state, must not reset the lifecycle counters
++C     and the write bookkeeping, must not re-open the energy CSV and
++C     must not re-authenticate the mode.
++        IF (RL_MODEOK .NE. 0) THEN
++          IF (RL_FAIL .EQ. 0) RL_FAIL = 56
++          RL_ARMED = 1
++          WRITE(7,*) 'A6-FATAL: duplicate initialisation callback ',
++     1      'LOP=0 in an already initialised process, fail=', RL_FAIL,
++     2      ' stage=', RL_STAGE
++          RETURN
++        ENDIF
+         CALL IZERO_STATE
+         RL_STAGE    = 0
+         RL_NREC     = 0
+@@ -284,6 +340,13 @@
+             DO KPT=1, 4
+               SV_H_TRIAL(I, KPT) = SV_H_COMMITTED(I, KPT)
+             ENDDO
++C           V4-RC03-V4-2: the trial energy image is reset from the
++C           accepted committed image at the start of every increment, so
++C           a rejected increment can never leave a value behind.
++            SV_E_FRAC(I) = SV_E_FRAC_C(I)
++            SV_E_ELAS(I) = SV_E_ELAS_C(I)
++            SV_PSI_F(I)  = SV_PSI_F_C(I)
++            SV_PSI_E(I)  = SV_PSI_E_C(I)
+           ENDDO
+         ELSE
+           RL_FAIL  = 71
+@@ -308,6 +371,12 @@
+             DO KPT=1, 4
+               SV_H_COMMITTED(I, KPT) = SV_H_TRIAL(I, KPT)
+             ENDDO
++C           V4-RC03-V4-2: the energy image is committed at exactly the
++C           same accepted-increment boundary.
++            SV_E_FRAC_C(I) = SV_E_FRAC(I)
++            SV_E_ELAS_C(I) = SV_E_ELAS(I)
++            SV_PSI_F_C(I)  = SV_PSI_F(I)
++            SV_PSI_E_C(I)  = SV_PSI_E(I)
+           ENDDO
+           RL_WSTEP = KSTEP
+           RL_WINC  = KINC
+@@ -540,6 +609,15 @@
+         WRITE(7,*) 'A6-FATAL: FRESH-declared job first evaluated at ',
+      1    'KSTEP=', KSTEP, ' JELEM=', JELEM
+         CALL XIT
++      ENDIF
++C     V4-RC03-V4-3: the mesh element count carried by the model
++C     definition must equal the count bound in the descriptor.
++      IF (RL_NPHYSD .GT. 0) THEN
++        IF (N_PHYS .NE. RL_NPHYSD) THEN
++          WRITE(7,*) 'A6-FATAL: physical element count mismatch ',
++     1      'PROPS(6)=', N_PHYS, ' descriptor nphys=', RL_NPHYSD
++          CALL XIT
++        ENDIF
+       ENDIF
+       IF (PHYSIDX .GT. RL_MAXIDX) RL_MAXIDX = PHYSIDX
+       IF (RL_SEEN(PHYSIDX) .EQ. 0) THEN
+@@ -1307,6 +1385,12 @@
+      1                        SV_H_COMMITTED, SV_H_TRIAL,
+      2                        SV_E_FRAC, SV_E_ELAS,
+      3                        SV_PSI_F, SV_PSI_E
++      DOUBLE PRECISION SV_E_FRAC_C(N_CAPACITY)
++      DOUBLE PRECISION SV_E_ELAS_C(N_CAPACITY)
++      DOUBLE PRECISION SV_PSI_F_C(N_CAPACITY)
++      DOUBLE PRECISION SV_PSI_E_C(N_CAPACITY)
++      COMMON /CB_STATE_COMMIT/ SV_E_FRAC_C, SV_E_ELAS_C,
++     1                        SV_PSI_F_C, SV_PSI_E_C
+       INTEGER RL_SEEN(N_CAPACITY), RL_ETYPE(N_CAPACITY)
+       COMMON /CB_RLC_I4/ RL_SEEN, RL_ETYPE
+       INTEGER*8 RL_CDIG(N_CAPACITY), RL_CDIG_R(N_CAPACITY)
+@@ -1319,6 +1403,10 @@
+         SV_E_ELAS(I)          = 0.D0
+         SV_PSI_F(I)           = 0.D0
+         SV_PSI_E(I)           = 0.D0
++        SV_E_FRAC_C(I)        = 0.D0
++        SV_E_ELAS_C(I)        = 0.D0
++        SV_PSI_F_C(I)         = 0.D0
++        SV_PSI_E_C(I)         = 0.D0
+         DO KPT=1, 4
+           SV_H_COMMITTED(I, KPT) = 0.D0
+           SV_H_TRIAL(I, KPT)     = 0.D0
+@@ -1395,15 +1483,39 @@
+       END
+ 
+       SUBROUTINE IAUTH_MODE
+-C     RC03-A: authenticate the declared execution mode (FRESH /
+-C     RESTART).
+-C     Positional ASCII descriptor cb_exec_mode_v2.txt in GETOUTDIR:
+-C       1  A6EXECMODE v2
+-C       2  mode=FRESH | RESTART
+-C       3  job=<job name>
+-C       4  pred=<predecessor job name> | NONE
+-C       5  nphys=<physical element count>
+-C       6  pred_dir=SAME | NONE | <absolute predecessor directory>
++C     RC03-A / RC03-V4-3: authenticate the declared execution mode AND
++C     every mandatory controller binding of the attempt.
++C     Positional ASCII descriptor cb_exec_mode_v3.txt in GETOUTDIR,
++C     bound to its own full-file digest file cb_exec_mode_v3.sha256:
++C      1  A6EXECMODE v3
++C      2  mode=FRESH | RESTART
++C      3  job=<job name>
++C      4  pred=<predecessor job name> | NONE
++C      5  nphys=<physical element count>
++C      6  pred_dir=SAME | NONE | <absolute predecessor directory>
++C      7  campaign=<campaign identity>
++C      8  operation=<operation identity>
++C      9  uel_sha256=<64 upper-case hex>
++C     10  uel_anchor_sha256=<64 upper-case hex>
++C     11  deck_sha256=<64 upper-case hex>
++C     12  mesh_sha256=<64 upper-case hex>
++C     13  pred_reservation=<reservation id> | NONE
++C     14  hold_step=<int>
++C     15  hold_inc=<int>
++C     16  snapshot_sha256=<64 upper-case hex> | NONE
++C     17  receipt_sha256=<64 upper-case hex> | NONE
++C     18  schema=A6CBSTATE_v2
++C     19  marker_bytes=<int>
++C     20  attempt=<attempt identity>
++C     21  auth_sha256=<64 upper-case hex>
++C     22  auth_digest_file=cb_attempt_auth_v1.sha256
++C     Then the attempt-local authorisation cb_attempt_auth_v1.txt and
++C     its own digest cb_attempt_auth_v1.sha256.
++C     Failure codes: 51 missing/malformed/contradictory descriptor,
++C     58 record-marker probe failed, 64 descriptor digest mismatch,
++C     65 the descriptor does not name this UEL build, 66 marker_bytes
++C     binding mismatch, 67 schema mismatch, 68 authorisation digest
++C     mismatch, 69 authorisation binding mismatch.
+       INCLUDE 'ABA_PARAM.INC'
+       PARAMETER (N_CAPACITY=150000)
+       INTEGER RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD, RL_MRKB,
+@@ -1417,14 +1529,47 @@
+       CHARACTER*64 RL_JOB, RL_PRED
+       CHARACTER*512 RL_PREDDIR
+       COMMON /CB_RLC_C/ RL_JOB, RL_PRED, RL_PREDDIR
+-      INTEGER IOS, L_OUTDIR
+-      CHARACTER*512 OUTDIR_STR, FNAME, LINE
+-      CHARACTER*64 MV
++C     ---- descriptor bindings -------------------------------------
++      CHARACTER*64 D_CAMP, D_OPER, D_UEL, D_ANCH, D_DECK, D_MESH
++      CHARACTER*64 D_RSV, D_SNAP, D_RCPT, D_SCHE, D_ATT, D_AUTH
++      CHARACTER*64 D_ADIG
++      COMMON /CB_RLCD/ D_CAMP, D_OPER, D_UEL, D_ANCH, D_DECK,
++     1                 D_MESH, D_RSV, D_SNAP, D_RCPT, D_SCHE,
++     2                 D_ATT, D_AUTH, D_ADIG
++      INTEGER D_HSTEP, D_HINC, D_MRKB, D_BINDOK
++      COMMON /CB_RLCD_I/ D_HSTEP, D_HINC, D_MRKB, D_BINDOK
++C     V4-RC03-V4-3: the anchor is the SHA-256 of THIS source file with
++C     the 64 hex digits assigned to A6_UEL_ANCHOR below replaced by 64
++C     zeros.  It is therefore a content hash of the compiled source
++C     and cannot be satisfied by any other build.
++      CHARACTER*64 A6_UEL_ANCHOR
++      INTEGER IOS, L_OUTDIR, IERR, ICHECK_HEX
++      CHARACTER*512 OUTDIR_STR, FNAME, SNAME, LINE
++      CHARACTER*64 MV, HEX
++      A6_UEL_ANCHOR = '05301E727930B63A9026B1E1B4DCCBB8'//
++     1                '7C08BAFE7E884270BA065835512E15BA'
+       IF (RL_MODEOK .NE. 0) RETURN
+       RL_MODEOK = -1
++      D_BINDOK = 0
++      D_CAMP = ' '
++      D_OPER = ' '
++      D_UEL  = ' '
++      D_ANCH = ' '
++      D_DECK = ' '
++      D_MESH = ' '
++      D_RSV  = ' '
++      D_SNAP = ' '
++      D_RCPT = ' '
++      D_SCHE = ' '
++      D_ATT  = ' '
++      D_AUTH = ' '
++      D_ADIG = ' '
++      D_HSTEP = 0
++      D_HINC  = 0
++      D_MRKB  = 0
+       CALL PROBE_MARKER
+       CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)
+-      FNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) // '/cb_exec_mode_v2.txt'
++      FNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) // '/cb_exec_mode_v3.txt'
+       OPEN(UNIT=94, FILE=TRIM(FNAME), STATUS='OLD', ACTION='READ',
+      1     IOSTAT=IOS)
+       IF (IOS .NE. 0) THEN
+@@ -1437,7 +1582,7 @@
+       ENDIF
+       READ(94,'(A)',IOSTAT=IOS) LINE
+       IF (IOS .NE. 0) GO TO 800
+-      IF (TRIM(LINE) .NE. 'A6EXECMODE v2') GO TO 800
++      IF (TRIM(LINE) .NE. 'A6EXECMODE v3') GO TO 800
+       READ(94,'(A)',IOSTAT=IOS) LINE
+       IF (IOS .NE. 0) GO TO 800
+       IF (LINE(1:5) .NE. 'mode=') GO TO 800
+@@ -1468,15 +1613,110 @@
+       IF (IOS .NE. 0) GO TO 800
+       IF (LINE(1:9) .NE. 'pred_dir=') GO TO 800
+       RL_PREDDIR = TRIM(ADJUSTL(LINE(10:512)))
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:9) .NE. 'campaign=') GO TO 800
++      D_CAMP = TRIM(ADJUSTL(LINE(10:512)))
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:10) .NE. 'operation=') GO TO 800
++      D_OPER = TRIM(ADJUSTL(LINE(11:512)))
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:11) .NE. 'uel_sha256=') GO TO 800
++      D_UEL = TRIM(ADJUSTL(LINE(12:512)))
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:18) .NE. 'uel_anchor_sha256=') GO TO 800
++      D_ANCH = TRIM(ADJUSTL(LINE(19:512)))
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:12) .NE. 'deck_sha256=') GO TO 800
++      D_DECK = TRIM(ADJUSTL(LINE(13:512)))
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:12) .NE. 'mesh_sha256=') GO TO 800
++      D_MESH = TRIM(ADJUSTL(LINE(13:512)))
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:17) .NE. 'pred_reservation=') GO TO 800
++      D_RSV = TRIM(ADJUSTL(LINE(18:512)))
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:10) .NE. 'hold_step=') GO TO 800
++      READ(LINE(11:512), *, IOSTAT=IOS) D_HSTEP
++      IF (IOS .NE. 0) GO TO 800
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:9) .NE. 'hold_inc=') GO TO 800
++      READ(LINE(10:512), *, IOSTAT=IOS) D_HINC
++      IF (IOS .NE. 0) GO TO 800
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:16) .NE. 'snapshot_sha256=') GO TO 800
++      D_SNAP = TRIM(ADJUSTL(LINE(17:512)))
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:15) .NE. 'receipt_sha256=') GO TO 800
++      D_RCPT = TRIM(ADJUSTL(LINE(16:512)))
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:7) .NE. 'schema=') GO TO 800
++      D_SCHE = TRIM(ADJUSTL(LINE(8:512)))
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:13) .NE. 'marker_bytes=') GO TO 800
++      READ(LINE(14:512), *, IOSTAT=IOS) D_MRKB
++      IF (IOS .NE. 0) GO TO 800
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:8) .NE. 'attempt=') GO TO 800
++      D_ATT = TRIM(ADJUSTL(LINE(9:512)))
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:12) .NE. 'auth_sha256=') GO TO 800
++      D_AUTH = TRIM(ADJUSTL(LINE(13:512)))
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 800
++      IF (LINE(1:17) .NE. 'auth_digest_file=') GO TO 800
++      D_ADIG = TRIM(ADJUSTL(LINE(18:512)))
+       CLOSE(94)
++C     ---- structural and cross-field consistency ------------------
++      IF (LEN(TRIM(D_CAMP)) .LT. 1) GO TO 800
++      IF (LEN(TRIM(D_OPER)) .LT. 1) GO TO 800
++      IF (LEN(TRIM(D_ATT))  .LT. 1) GO TO 800
++      IF (ICHECK_HEX(D_UEL)  .NE. 1) GO TO 800
++      IF (ICHECK_HEX(D_ANCH) .NE. 1) GO TO 800
++      IF (ICHECK_HEX(D_DECK) .NE. 1) GO TO 800
++      IF (ICHECK_HEX(D_MESH) .NE. 1) GO TO 800
++      IF (ICHECK_HEX(D_AUTH) .NE. 1) GO TO 800
++      IF (D_ADIG .NE. 'cb_attempt_auth_v1.sha256') GO TO 800
+       IF (RL_MODE .EQ. 1) THEN
+         IF (RL_PRED .NE. 'NONE') GO TO 800
+         IF (RL_PREDDIR .NE. 'NONE') GO TO 800
++        IF (D_RSV .NE. 'NONE') GO TO 800
++        IF (D_HSTEP .NE. 0 .OR. D_HINC .NE. 0) GO TO 800
++        IF (D_SNAP .NE. 'NONE') GO TO 800
++        IF (D_RCPT .NE. 'NONE') GO TO 800
+       ELSE
+         IF (RL_PRED .EQ. 'NONE') GO TO 800
+         IF (LEN(TRIM(RL_PRED)) .LT. 1) GO TO 800
+         IF (LEN(TRIM(RL_PREDDIR)) .LT. 1) GO TO 800
+-      ENDIF
++        IF (D_RSV .EQ. 'NONE') GO TO 800
++        IF (D_HSTEP .LT. 1 .OR. D_HINC .LT. 1) GO TO 800
++        IF (ICHECK_HEX(D_SNAP) .NE. 1) GO TO 800
++        IF (ICHECK_HEX(D_RCPT) .NE. 1) GO TO 800
++      ENDIF
++C     ---- snapshot schema identity --------------------------------
++      IF (D_SCHE .NE. 'A6CBSTATE_v2') THEN
++        RL_MODE  = 3
++        RL_FAIL  = 67
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-MODE: snapshot schema identity not supported:',
++     1             TRIM(D_SCHE)
++        RETURN
++      ENDIF
++C     ---- compiler record-marker format ---------------------------
+       IF (RL_MRKB .NE. 4 .AND. RL_MRKB .NE. 8) THEN
+         RL_MODE  = 3
+         RL_FAIL  = 58
+@@ -1485,11 +1725,97 @@
+      1             'failed; the build format is not usable'
+         RETURN
+       ENDIF
++      IF (D_MRKB .NE. RL_MRKB) THEN
++        RL_MODE  = 3
++        RL_FAIL  = 66
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-MODE: marker_bytes binding mismatch, declared=',
++     1             D_MRKB, ' measured=', RL_MRKB
++        RETURN
++      ENDIF
++C     ---- the descriptor must name THIS build ---------------------
++      IF (D_ANCH .NE. A6_UEL_ANCHOR) THEN
++        RL_MODE  = 3
++        RL_FAIL  = 65
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-MODE: descriptor does not name this UEL build'
++        RETURN
++      ENDIF
++C     ---- descriptor full-file digest -----------------------------
++      CALL ISHA256_FILE(TRIM(FNAME), HEX, IERR)
++      IF (IERR .NE. 0) THEN
++        RL_MODE  = 3
++        RL_FAIL  = 64
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-MODE: descriptor could not be hashed, IERR=',
++     1             IERR
++        RETURN
++      ENDIF
++      SNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) // '/cb_exec_mode_v3.sha256'
++      CALL IREAD_HEXFILE(TRIM(SNAME), MV, IERR)
++      IF (IERR .NE. 0) THEN
++        RL_MODE  = 3
++        RL_FAIL  = 64
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-MODE: descriptor digest file unusable, IERR=',
++     1             IERR, ' path=', TRIM(SNAME)
++        RETURN
++      ENDIF
++      IF (MV .NE. HEX) THEN
++        RL_MODE  = 3
++        RL_FAIL  = 64
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-MODE: descriptor digest mismatch, declared=',
++     1             TRIM(MV), ' actual=', TRIM(HEX)
++        RETURN
++      ENDIF
++C     ---- attempt-local controller authorisation -------------------
++      SNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) // '/cb_attempt_auth_v1.txt'
++      CALL ISHA256_FILE(TRIM(SNAME), HEX, IERR)
++      IF (IERR .NE. 0) THEN
++        RL_MODE  = 3
++        RL_FAIL  = 68
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-MODE: attempt authorisation missing, IERR=',
++     1             IERR
++        RETURN
++      ENDIF
++      IF (HEX .NE. D_AUTH) THEN
++        RL_MODE  = 3
++        RL_FAIL  = 68
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-MODE: attempt authorisation digest mismatch'
++        RETURN
++      ENDIF
++      SNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) //
++     1        '/cb_attempt_auth_v1.sha256'
++      CALL IREAD_HEXFILE(TRIM(SNAME), MV, IERR)
++      IF (IERR .NE. 0 .OR. MV .NE. HEX) THEN
++        RL_MODE  = 3
++        RL_FAIL  = 68
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-MODE: attempt authorisation digest file ',
++     1             'unusable, IERR=', IERR
++        RETURN
++      ENDIF
++C     ---- authorisation bindings must agree with the descriptor ---
++      CALL IAUTH_SCAN(OUTDIR_STR, L_OUTDIR, IERR)
++      IF (IERR .NE. 0) THEN
++        RL_MODE  = 3
++        RL_FAIL  = 69
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-MODE: attempt authorisation does not bind the ',
++     1             'declared descriptor, IERR=', IERR
++        RETURN
++      ENDIF
++      D_BINDOK = 1
+       RL_MODEOK = 1
+       WRITE(7,*) 'A6-MODE: authenticated mode=', RL_MODE,
+      1           ' job=', TRIM(RL_JOB), ' pred=', TRIM(RL_PRED),
+      2           ' nphys=', RL_NPHYSD, ' mrk=', RL_MRKB
+-      WRITE(7,*) 'A6-MODE: pred_dir=', TRIM(RL_PREDDIR)
++      WRITE(7,*) 'A6-MODE: uel=', TRIM(D_UEL), ' anchor=', TRIM(D_ANCH)
++      WRITE(7,*) 'A6-MODE: campaign=', TRIM(D_CAMP), ' attempt=',
++     1           TRIM(D_ATT)
+       WRITE(7,*) 'A6-MODE: resolved descriptor path=', TRIM(FNAME)
+       RETURN
+   800 CONTINUE
+@@ -1499,6 +1825,226 @@
+       RL_ARMED = 1
+       WRITE(7,*) 'A6-MODE: descriptor malformed or contradictory'
+       WRITE(7,*) 'A6-MODE: resolved descriptor path=', TRIM(FNAME)
++      RETURN
++      END
++
++      SUBROUTINE IAUTH_SCAN(OUTDIR_STR, L_OUTDIR, IERR)
++C     RC03-V4-3: cross-check the attempt-local controller authorisation
++C     cb_attempt_auth_v1.txt against the declared descriptor bindings.
++C     Every line must match the descriptor field it binds.
++      INCLUDE 'ABA_PARAM.INC'
++      CHARACTER*512 OUTDIR_STR
++      INTEGER L_OUTDIR, IERR
++      INTEGER RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
++     1        RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
++      COMMON /CB_RLC/ RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
++     1       RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
++      CHARACTER*64 RL_JOB, RL_PRED
++      CHARACTER*512 RL_PREDDIR
++      COMMON /CB_RLC_C/ RL_JOB, RL_PRED, RL_PREDDIR
++      CHARACTER*64 D_CAMP, D_OPER, D_UEL, D_ANCH, D_DECK, D_MESH
++      CHARACTER*64 D_RSV, D_SNAP, D_RCPT, D_SCHE, D_ATT, D_AUTH
++      CHARACTER*64 D_ADIG
++      COMMON /CB_RLCD/ D_CAMP, D_OPER, D_UEL, D_ANCH, D_DECK,
++     1                 D_MESH, D_RSV, D_SNAP, D_RCPT, D_SCHE,
++     2                 D_ATT, D_AUTH, D_ADIG
++      INTEGER D_HSTEP, D_HINC, D_MRKB, D_BINDOK
++      COMMON /CB_RLCD_I/ D_HSTEP, D_HINC, D_MRKB, D_BINDOK
++      INTEGER RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD, RL_MRKB,
++     1        RL_NEVAL, RL_LASTK, RL_SBYTES
++      COMMON /CB_RLC2/ RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD,
++     1        RL_MRKB, RL_NEVAL, RL_LASTK, RL_SBYTES
++      CHARACTER*512 FNAME, LINE
++      CHARACTER*64 IT
++      INTEGER IOS, ICHECK_HEX
++      IERR = 0
++      FNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) // '/cb_attempt_auth_v1.txt'
++      OPEN(UNIT=94, FILE=TRIM(FNAME), STATUS='OLD', ACTION='READ',
++     1     IOSTAT=IOS)
++      IF (IOS .NE. 0) THEN
++        IERR = 1
++        RETURN
++      ENDIF
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(LINE) .NE. 'A6ATTEMPTAUTH v1') GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (LINE(1:8) .NE. 'auth_id=') GO TO 890
++      IF (LEN(TRIM(LINE(9:512))) .LT. 1) GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'attempt='//TRIM(D_ATT)) GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'campaign='//TRIM(D_CAMP)) GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'operation='//TRIM(D_OPER)) GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'job='//TRIM(RL_JOB)) GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'pred='//TRIM(RL_PRED)) GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'pred_reservation='//TRIM(D_RSV))
++     1  GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'uel_sha256='//TRIM(D_UEL))
++     1  GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE.
++     1    'uel_anchor_sha256='//TRIM(D_ANCH)) GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'deck_sha256='//TRIM(D_DECK))
++     1  GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'mesh_sha256='//TRIM(D_MESH))
++     1  GO TO 890
++      CALL IFMTINT(D_HSTEP, IT)
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'hold_step='//TRIM(IT)) GO TO 890
++      CALL IFMTINT(D_HINC, IT)
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'hold_inc='//TRIM(IT)) GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'snapshot_sha256='//TRIM(D_SNAP))
++     1  GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'receipt_sha256='//TRIM(D_RCPT))
++     1  GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(ADJUSTL(LINE)) .NE. 'schema='//TRIM(D_SCHE))
++     1  GO TO 890
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (RL_MODE .EQ. 1) THEN
++        IF (TRIM(ADJUSTL(LINE)) .NE. 'mode=FRESH') GO TO 890
++      ELSE
++        IF (TRIM(ADJUSTL(LINE)) .NE. 'mode=RESTART') GO TO 890
++      ENDIF
++      READ(94,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .NE. 0) GO TO 890
++      IF (TRIM(LINE) .NE. 'ENDOFAUTH') GO TO 890
++      CLOSE(94)
++      IERR = 0
++      RETURN
++  890 CONTINUE
++      CLOSE(94)
++      IERR = 2
++      RETURN
++      END
++
++      SUBROUTINE IFMTINT(N, S)
++      INTEGER N
++      CHARACTER*(*) S
++      CHARACTER*24 T
++      WRITE(T,'(I24)') N
++      S = TRIM(ADJUSTL(T))
++      RETURN
++      END
++
++      SUBROUTINE IUPPER(S)
++      CHARACTER*(*) S
++      INTEGER I, IC
++      DO I=1,LEN(S)
++        IC = ICHAR(S(I:I))
++        IF (IC .GE. 97 .AND. IC .LE. 122) S(I:I) = CHAR(IC-32)
++      ENDDO
++      RETURN
++      END
++
++      INTEGER FUNCTION ICHECK_HEX(S)
++      CHARACTER*(*) S
++      INTEGER I, N, IC
++      ICHECK_HEX = 0
++      N = LEN(TRIM(S))
++      IF (N .NE. 64) RETURN
++      DO I=1,N
++        IC = ICHAR(S(I:I))
++        IF (IC .GE. 48 .AND. IC .LE. 57) GO TO 10
++        IF (IC .GE. 65 .AND. IC .LE. 70) GO TO 10
++        RETURN
++   10   CONTINUE
++      ENDDO
++      ICHECK_HEX = 1
++      RETURN
++      END
++
++      SUBROUTINE IREAD_HEXFILE(F, HEX, IERR)
++      CHARACTER*(*) F
++      CHARACTER*64 HEX
++      INTEGER IERR
++      CHARACTER*512 LINE
++      INTEGER IOS
++      HEX = ' '
++      IERR = 0
++      OPEN(UNIT=97, FILE=TRIM(F), STATUS='OLD', ACTION='READ',
++     1     IOSTAT=IOS)
++      IF (IOS .NE. 0) THEN
++        IERR = 1
++        RETURN
++      ENDIF
++      READ(97,'(A)',IOSTAT=IOS) LINE
++      CLOSE(97)
++      IF (IOS .NE. 0) THEN
++        IERR = 2
++        RETURN
++      ENDIF
++      IF (LEN(TRIM(ADJUSTL(LINE))) .NE. 64) THEN
++        IERR = 3
++        RETURN
++      ENDIF
++      HEX = TRIM(ADJUSTL(LINE))
++      CALL IUPPER(HEX)
++      RETURN
++      END
++
++      SUBROUTINE ICOPY_TEXT(SRC, DST, IERR)
++C     RC03-V4-4: line-by-line ASCII copy used to move a fully validated
++C     temporary receipt to its final publication name.  The source is
++C     deleted on success.
++      INCLUDE 'ABA_PARAM.INC'
++      CHARACTER*(*) SRC, DST
++      INTEGER IERR
++      CHARACTER*512 LINE
++      INTEGER IOS, IV
++      IERR = 0
++      OPEN(UNIT=97, FILE=TRIM(SRC), STATUS='OLD', ACTION='READ',
++     1     IOSTAT=IOS)
++      IF (IOS .NE. 0) THEN
++        IERR = 1
++        RETURN
++      ENDIF
++      OPEN(UNIT=98, FILE=TRIM(DST), STATUS='REPLACE', ACTION='WRITE',
++     1     IOSTAT=IOS)
++      IF (IOS .NE. 0) THEN
++        IERR = 2
++        CLOSE(97)
++        RETURN
++      ENDIF
++   10 CONTINUE
++      READ(97,'(A)',IOSTAT=IOS) LINE
++      IF (IOS .EQ. 0) THEN
++        WRITE(98,'(A)') TRIM(LINE)
++        GO TO 10
++      ENDIF
++      CLOSE(97)
++      CLOSE(98)
++      OPEN(UNIT=97, FILE=TRIM(SRC), STATUS='OLD', ACTION='READ',
++     1     IOSTAT=IV)
++      IF (IV .EQ. 0) CLOSE(97, STATUS='DELETE')
+       RETURN
+       END
+ 
+@@ -1571,12 +2117,18 @@
+       COMMON /CB_RLC_C/ RL_JOB, RL_PRED, RL_PREDDIR
+       INTEGER*8 RL_SDIG
+       COMMON /CB_RLC_I8B/ RL_SDIG
++      DOUBLE PRECISION SV_E_FRAC_C(N_CAPACITY)
++      DOUBLE PRECISION SV_E_ELAS_C(N_CAPACITY)
++      DOUBLE PRECISION SV_PSI_F_C(N_CAPACITY)
++      DOUBLE PRECISION SV_PSI_E_C(N_CAPACITY)
++      COMMON /CB_STATE_COMMIT/ SV_E_FRAC_C, SV_E_ELAS_C,
++     1                        SV_PSI_F_C, SV_PSI_E_C
+       INTEGER I, KPT, MAXI, IOS, L_OUTDIR, NSZ, NEVAL, NEXP, IERR
+       INTEGER*8 IH, IMIX8, IB
+       DOUBLE PRECISION DV
+       EQUIVALENCE (DV, IB)
+       CHARACTER*16 MAGIC, MAGIC2
+-      CHARACTER*512 OUTDIR_STR, FNAME, SNAPF, RECF
++      CHARACTER*512 OUTDIR_STR, FNAME, SNAPF, RECF, RECT
+ 
+       IF (RL_STAGE .NE. 1) RETURN
+       IF (RL_MODE .NE. 1) THEN
+@@ -1585,6 +2137,16 @@
+       ENDIF
+       IF (RL_SNAPDONE .NE. 0) THEN
+         WRITE(7,*) 'A6-SNAPSHOT: already published; refusing rewrite'
++        RETURN
++      ENDIF
++C     V4-RC03-V4-4: the receipt manifest is the publication token.  A
++C     receipt already present in this directory means the terminal
++C     checkpoint of this directory is already owned: refuse.
++      IF (IRCPT_PRESENT(0) .EQ. 1) THEN
++        RL_FAIL  = 57
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-SNAPSHOT: a receipt manifest is already ',
++     1    'present; refusing to overwrite the publication token'
+         RETURN
+       ENDIF
+       IF (RL_WSTEP .LT. 1 .OR. RL_WINC .LT. 1) THEN
+@@ -1645,13 +2207,13 @@
+         IH = IMIX8(IH, IB)
+       ENDDO
+       DO I=1, MAXI
+-        DV = SV_E_FRAC(I)
++        DV = SV_E_FRAC_C(I)
+         IH = IMIX8(IH, IB)
+-        DV = SV_E_ELAS(I)
++        DV = SV_E_ELAS_C(I)
+         IH = IMIX8(IH, IB)
+-        DV = SV_PSI_F(I)
++        DV = SV_PSI_F_C(I)
+         IH = IMIX8(IH, IB)
+-        DV = SV_PSI_E(I)
++        DV = SV_PSI_E_C(I)
+         IH = IMIX8(IH, IB)
+       ENDDO
+       DO I=1, MAXI
+@@ -1678,10 +2240,10 @@
+      1          RL_NPHYSD, RL_WT1, RL_WT2, RL_JOB
+       WRITE(93) ((SV_H_COMMITTED(I,KPT), I=1,MAXI), KPT=1,4)
+       WRITE(93) (SV_PHASE_COMMITTED(I), I=1,MAXI)
+-      WRITE(93) (SV_E_FRAC(I), I=1,MAXI)
+-      WRITE(93) (SV_E_ELAS(I), I=1,MAXI)
+-      WRITE(93) (SV_PSI_F(I), I=1,MAXI)
+-      WRITE(93) (SV_PSI_E(I), I=1,MAXI)
++      WRITE(93) (SV_E_FRAC_C(I), I=1,MAXI)
++      WRITE(93) (SV_E_ELAS_C(I), I=1,MAXI)
++      WRITE(93) (SV_PSI_F_C(I), I=1,MAXI)
++      WRITE(93) (SV_PSI_E_C(I), I=1,MAXI)
+       WRITE(93) (I, I=1,MAXI)
+       WRITE(93) (RL_ETYPE(I), I=1,MAXI)
+       WRITE(93) (RL_CDIG(I), I=1,MAXI)
+@@ -1704,8 +2266,37 @@
+       ENDIF
+       RECF = TRIM(OUTDIR_STR(1:L_OUTDIR)) //
+      1       '/cb_hold_receipt_v2.manifest'
+-      CALL IWRITE_RECEIPT(RECF, IH, MAXI, NSZ)
++      RECT = TRIM(RECF) // '.tmp'
++C     V4-RC03-V4-4: the receipt is published through a temporary name.
++C     The token only reaches its final name after it has been written,
++C     closed and re-authenticated, and it is re-authenticated again at
++C     the final name before RL_SNAPDONE is latched.
++      CALL IWRITE_RECEIPT(RECT, IH, MAXI, NSZ)
+       IF (RL_FAIL .NE. 0) RETURN
++      CALL IREAD_RECEIPT(RECT, IERR)
++      IF (IERR .NE. 0) THEN
++        RL_FAIL  = 62
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-SNAPSHOT: temporary receipt failed ',
++     1    'self-authentication, code=', IERR
++        RETURN
++      ENDIF
++      CALL ICOPY_TEXT(RECT, RECF, IERR)
++      IF (IERR .NE. 0) THEN
++        RL_FAIL  = 63
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-SNAPSHOT: receipt publication copy failed, ',
++     1    'code=', IERR
++        RETURN
++      ENDIF
++      CALL IREAD_RECEIPT(RECF, IERR)
++      IF (IERR .NE. 0) THEN
++        RL_FAIL  = 63
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-SNAPSHOT: final receipt failed ',
++     1    're-authentication, code=', IERR
++        RETURN
++      ENDIF
+       RL_SNAPDONE = 1
+       RL_NWRITE   = RL_NWRITE + 1
+       RL_SDIG     = IH
+@@ -1713,7 +2304,7 @@
+       RL_NEVAL    = NEVAL
+       WRITE(7, 90) MAXI, RL_WSTEP, RL_WINC, IH
+    90 FORMAT('A6-SNAPSHOT: wrote accepted committed state records=',I8,
+-     1       ' step=',I4,' inc=',I6,' digest=',Z16)
++     1       ' step=',I4,' inc=',I6,' digest=',Z16.16)
+       WRITE(7, 91) NSZ, RL_MRKB
+    91 FORMAT('A6-SNAPSHOT: published bytes=',I12,' marker_bytes=',I4)
+       RETURN
+@@ -1992,6 +2583,12 @@
+       COMMON /CB_RLC_I8/ RL_CDIG, RL_CDIG_R
+       INTEGER*8 RL_SDIG
+       COMMON /CB_RLC_I8B/ RL_SDIG
++      DOUBLE PRECISION SV_E_FRAC_C(N_CAPACITY)
++      DOUBLE PRECISION SV_E_ELAS_C(N_CAPACITY)
++      DOUBLE PRECISION SV_PSI_F_C(N_CAPACITY)
++      DOUBLE PRECISION SV_PSI_E_C(N_CAPACITY)
++      COMMON /CB_STATE_COMMIT/ SV_E_FRAC_C, SV_E_ELAS_C,
++     1                        SV_PSI_F_C, SV_PSI_E_C
+       CHARACTER*512 FNAME
+       INTEGER IERR
+       INTEGER IEID(N_CAPACITY)
+@@ -2052,10 +2649,10 @@
+         IERR = 16
+         GO TO 900
+       ENDIF
+-      READ(93, IOSTAT=IOS) (SV_E_FRAC(I), I=1,NREC)
+-      READ(93, IOSTAT=IOS) (SV_E_ELAS(I), I=1,NREC)
+-      READ(93, IOSTAT=IOS) (SV_PSI_F(I), I=1,NREC)
+-      READ(93, IOSTAT=IOS) (SV_PSI_E(I), I=1,NREC)
++      READ(93, IOSTAT=IOS) (SV_E_FRAC_C(I), I=1,NREC)
++      READ(93, IOSTAT=IOS) (SV_E_ELAS_C(I), I=1,NREC)
++      READ(93, IOSTAT=IOS) (SV_PSI_F_C(I), I=1,NREC)
++      READ(93, IOSTAT=IOS) (SV_PSI_E_C(I), I=1,NREC)
+       IF (IOS .NE. 0) THEN
+         IERR = 16
+         GO TO 900
+@@ -2114,13 +2711,13 @@
+         IH = IMIX8(IH, IB)
+       ENDDO
+       DO I=1, NREC
+-        DV = SV_E_FRAC(I)
++        DV = SV_E_FRAC_C(I)
+         IH = IMIX8(IH, IB)
+-        DV = SV_E_ELAS(I)
++        DV = SV_E_ELAS_C(I)
+         IH = IMIX8(IH, IB)
+-        DV = SV_PSI_F(I)
++        DV = SV_PSI_F_C(I)
+         IH = IMIX8(IH, IB)
+-        DV = SV_PSI_E(I)
++        DV = SV_PSI_E_C(I)
+         IH = IMIX8(IH, IB)
+       ENDDO
+       DO I=1, NREC
+@@ -2201,6 +2798,14 @@
+         IERR = 26
+         RETURN
+       ENDIF
++C     V4-RC03-V4-2: a validated restore seeds the trial energy image
++C     from the accepted committed image.
++      DO I=1, NREC
++        SV_E_FRAC(I) = SV_E_FRAC_C(I)
++        SV_E_ELAS(I) = SV_E_ELAS_C(I)
++        SV_PSI_F(I)  = SV_PSI_F_C(I)
++        SV_PSI_E(I)  = SV_PSI_E_C(I)
++      ENDDO
+       RL_NREC   = NREC
+       RL_WSTEP  = STEPW
+       RL_WINC   = INCW
+@@ -2334,8 +2939,17 @@
+       COMMON /CB_RLC_C/ RL_JOB, RL_PRED, RL_PREDDIR
+       INTEGER*8 RL_SDIG
+       COMMON /CB_RLC_I8B/ RL_SDIG
++      CHARACTER*64 D_CAMP, D_OPER, D_UEL, D_ANCH, D_DECK, D_MESH
++      CHARACTER*64 D_RSV, D_SNAP, D_RCPT, D_SCHE, D_ATT, D_AUTH
++      CHARACTER*64 D_ADIG
++      COMMON /CB_RLCD/ D_CAMP, D_OPER, D_UEL, D_ANCH, D_DECK,
++     1                 D_MESH, D_RSV, D_SNAP, D_RCPT, D_SCHE,
++     2                 D_ATT, D_AUTH, D_ADIG
++      INTEGER D_HSTEP, D_HINC, D_MRKB, D_BINDOK
++      COMMON /CB_RLCD_I/ D_HSTEP, D_HINC, D_MRKB, D_BINDOK
+       INTEGER IERR, L_OUTDIR
+       CHARACTER*512 OUTDIR_STR, RSTDIR, RECF, SNAPF
++      CHARACTER*64 HEXS, HEXR
+ 
+       CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)
+       IF (TRIM(RL_PREDDIR) .EQ. 'SAME') THEN
+@@ -2373,13 +2987,234 @@
+      1             'code=', IERR
+         RETURN
+       ENDIF
++C     V4-RC03-V4-3: full-file byte hashes and the terminal accepted
++C     hold step / increment are bound by the controller descriptor.
++      CALL ISHA256_FILE(TRIM(SNAPF), HEXS, IERR)
++      IF (IERR .NE. 0) THEN
++        RL_FAIL  = 70
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-RESTORE: snapshot could not be hashed, IERR=',
++     1             IERR
++        RETURN
++      ENDIF
++      CALL IUPPER(HEXS)
++      IF (HEXS .NE. TRIM(D_SNAP)) THEN
++        RL_FAIL  = 70
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-RESTORE: snapshot byte hash differs from the ',
++     1             'descriptor binding, actual=', TRIM(HEXS),
++     2             ' declared=', TRIM(D_SNAP)
++        RETURN
++      ENDIF
++      CALL ISHA256_FILE(TRIM(RECF), HEXR, IERR)
++      IF (IERR .NE. 0) THEN
++        RL_FAIL  = 70
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-RESTORE: receipt could not be hashed, IERR=',
++     1             IERR
++        RETURN
++      ENDIF
++      CALL IUPPER(HEXR)
++      IF (HEXR .NE. TRIM(D_RCPT)) THEN
++        RL_FAIL  = 70
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-RESTORE: receipt byte hash differs from the ',
++     1             'descriptor binding, actual=', TRIM(HEXR),
++     2             ' declared=', TRIM(D_RCPT)
++        RETURN
++      ENDIF
++      IF (D_HSTEP .NE. RL_WSTEP .OR. D_HINC .NE. RL_WINC) THEN
++        RL_FAIL  = 70
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-RESTORE: hold step/increment mismatch,',
++     1    ' declared=', D_HSTEP, D_HINC, ' snapshot=', RL_WSTEP,
++     2    RL_WINC
++        RETURN
++      ENDIF
++      IF (D_BINDOK .NE. 1) THEN
++        RL_FAIL  = 70
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-RESTORE: attempt bindings not authenticated'
++        RETURN
++      ENDIF
+       RL_STAGE = 2
+       RL_ARMED = 0
+       WRITE(7, 91) RL_NREC, RL_WSTEP, RL_WINC, RL_WT2, RL_SDIG
+    91 FORMAT('A6-RESTORE: accepted committed snapshot authenticated, ',
+      1       'records=',I8,' step=',I4,' inc=',I6,' t=',E16.8,
+-     2       ' digest=',Z16)
++     2       ' digest=',Z16.16)
+       WRITE(7,*) 'A6-RESTORE: bound hold_job=', TRIM(RL_PRED),
+      1           ' receipt=', TRIM(RECF)
+       RETURN
+       END
++      INTEGER*8 FUNCTION IROTR32(V, N)
++C     Rotate the low 32 bits of V right by N (1..31).
++      INTEGER*8 V, MK
++      INTEGER N
++      MK = ISHFT(1_8, 32) - 1_8
++      IROTR32 = IAND(IOR(ISHFT(V, -N), ISHFT(V, 32 - N)), MK)
++      RETURN
++      END
++      INTEGER*8 FUNCTION ISHR32(V, N)
++      INTEGER*8 V, MK
++      INTEGER N
++      MK = ISHFT(1_8, 32) - 1_8
++      ISHR32 = IAND(ISHFT(V, -N), MK)
++      RETURN
++      END
++      SUBROUTINE ISHA256_COMP(BUF, NWB, HH)
++C     Compress NWB (64 or 128) bytes of BUF into the 8 state words HH.
++      INTEGER*8 HH(8)
++      INTEGER*1 BUF(*)
++      INTEGER NWB
++      INTEGER*8 A,B,C,D,E,F,G,HC,T1,T2
++      INTEGER*8 S0,S1,CH,MJ,IV,MK,W(64),K(64)
++      INTEGER*8 IROTR32, ISHR32
++      INTEGER I, J, K0
++      DATA K /
++     1 1116352408_8, 1899447441_8, 3049323471_8, 3921009573_8,
++     2 961987163_8, 1508970993_8, 2453635748_8, 2870763221_8,
++     3 3624381080_8, 310598401_8, 607225278_8, 1426881987_8,
++     4 1925078388_8, 2162078206_8, 2614888103_8, 3248222580_8,
++     5 3835390401_8, 4022224774_8, 264347078_8, 604807628_8,
++     6 770255983_8, 1249150122_8, 1555081692_8, 1996064986_8,
++     7 2554220882_8, 2821834349_8, 2952996808_8, 3210313671_8,
++     8 3336571891_8, 3584528711_8, 113926993_8, 338241895_8,
++     9 666307205_8, 773529912_8, 1294757372_8, 1396182291_8,
++     A 1695183700_8, 1986661051_8, 2177026350_8, 2456956037_8,
++     B 2730485921_8, 2820302411_8, 3259730800_8, 3345764771_8,
++     C 3516065817_8, 3600352804_8, 4094571909_8, 275423344_8,
++     D 430227734_8, 506948616_8, 659060556_8, 883997877_8,
++     E 958139571_8, 1322822218_8, 1537002063_8, 1747873779_8,
++     F 1955562222_8, 2024104815_8, 2227730452_8, 2361852424_8,
++     G 2428436474_8, 2756734187_8, 3204031479_8, 3329325298_8 /
++      MK = ISHFT(1_8, 32) - 1_8
++      DO K0=1,NWB,64
++        DO I=1,16
++          IV = 0
++          DO J=1,4
++            IV = IV * 256 + MOD(INT(BUF(K0-1+(I-1)*4+J), 8) + 256, 256)
++          ENDDO
++          W(I) = IV
++        ENDDO
++        DO I=17,64
++          S0 = IEOR(IEOR(IROTR32(W(I-15),7), IROTR32(W(I-15),18)),
++     1              ISHR32(W(I-15),3))
++          S1 = IEOR(IEOR(IROTR32(W(I-2),17), IROTR32(W(I-2),19)),
++     1              ISHR32(W(I-2),10))
++          W(I) = IAND(W(I-16) + S0 + W(I-7) + S1, MK)
++        ENDDO
++        A = HH(1)
++        B = HH(2)
++        C = HH(3)
++        D = HH(4)
++        E = HH(5)
++        F = HH(6)
++        G = HH(7)
++        HC = HH(8)
++        DO I=1,64
++          S1 = IEOR(IEOR(IROTR32(E,6), IROTR32(E,11)), IROTR32(E,25))
++          CH = IAND(IEOR(IAND(E,F), IAND(IEOR(E,MK), G)), MK)
++          T1 = IAND(HC + S1 + CH + K(I) + W(I), MK)
++          S0 = IEOR(IEOR(IROTR32(A,2), IROTR32(A,13)), IROTR32(A,22))
++          MJ = IAND(IEOR(IEOR(IAND(A,B), IAND(A,C)), IAND(B,C)), MK)
++          T2 = IAND(S0 + MJ, MK)
++          HC = G
++          G = F
++          F = E
++          E = IAND(D + T1, MK)
++          D = C
++          C = B
++          B = A
++          A = IAND(T1 + T2, MK)
++        ENDDO
++        HH(1) = IAND(HH(1) + A, MK)
++        HH(2) = IAND(HH(2) + B, MK)
++        HH(3) = IAND(HH(3) + C, MK)
++        HH(4) = IAND(HH(4) + D, MK)
++        HH(5) = IAND(HH(5) + E, MK)
++        HH(6) = IAND(HH(6) + F, MK)
++        HH(7) = IAND(HH(7) + G, MK)
++        HH(8) = IAND(HH(8) + HC, MK)
++      ENDDO
++      RETURN
++      END
++      SUBROUTINE ISHA256_FILE(FNAME, HEX, IERR)
++C     SHA-256 over the EXACT bytes of FNAME.  HEX = 64 upper-case hex.
++      INCLUDE 'ABA_PARAM.INC'
++      CHARACTER*(*) FNAME
++      CHARACTER*64 HEX
++      INTEGER IERR
++      INTEGER*8 HH(8), BITLEN
++      INTEGER*1 BUF(128)
++      INTEGER*1 B1
++      INTEGER NSZ, IOS, NB, I, J, NW
++      HEX = ' '
++      IERR = 0
++      INQUIRE(FILE=FNAME, SIZE=NSZ, IOSTAT=IOS)
++      IF (IOS .NE. 0 .OR. NSZ .LT. 0) THEN
++        IERR = 1
++        RETURN
++      ENDIF
++      OPEN(UNIT=96, FILE=FNAME, ACCESS='STREAM', FORM='UNFORMATTED',
++     1     STATUS='OLD', ACTION='READ', IOSTAT=IOS)
++      IF (IOS .NE. 0) THEN
++        IERR = 2
++        RETURN
++      ENDIF
++      HH(1) = 1779033703_8
++      HH(2) = 3144134277_8
++      HH(3) = 1013904242_8
++      HH(4) = 2773480762_8
++      HH(5) = 1359893119_8
++      HH(6) = 2600822924_8
++      HH(7) = 528734635_8
++      HH(8) = 1541459225_8
++      NB = NSZ
++   10 CONTINUE
++      IF (NB .GE. 64) THEN
++        READ(96, IOSTAT=IOS) (BUF(I), I=1,64)
++        IF (IOS .NE. 0) THEN
++          IERR = 3
++          CLOSE(96)
++          RETURN
++        ENDIF
++        CALL ISHA256_COMP(BUF, 64, HH)
++        NB = NB - 64
++        GO TO 10
++      ENDIF
++      DO I=1,128
++        BUF(I) = 0
++      ENDDO
++      DO I=1,NB
++        READ(96, IOSTAT=IOS) B1
++        BUF(I) = B1
++      ENDDO
++      BUF(NB+1) = -128
++      NW = 64
++      IF (NB .GE. 56) NW = 128
++      BITLEN = INT(NSZ, 8) * 8_8
++      DO I=1,8
++        BUF(NW-8+I) = INT(IAND(ISHFT(BITLEN, -8*(8-I)), 255_8), 1)
++      ENDDO
++      CALL ISHA256_COMP(BUF, NW, HH)
++      CLOSE(96)
++      DO I=1,8
++        CALL IHEX32(HH(I), HEX(8*(I-1)+1:8*I))
++      ENDDO
++      RETURN
++      END
++      SUBROUTINE IHEX32(V, HX)
++      INTEGER*8 V
++      CHARACTER*8 HX
++      INTEGER I, J, IV
++      CHARACTER*1 DIG(16)
++      DATA DIG / '0','1','2','3','4','5','6','7','8','9',
++     1           'A','B','C','D','E','F' /
++      DO I=1,8
++        J = 9 - I
++        IV = INT(IAND(ISHFT(V, -4*(I-1)), 15_8), 4)
++        HX(J:J) = DIG(IV+1)
++      ENDDO
++      RETURN
++      END

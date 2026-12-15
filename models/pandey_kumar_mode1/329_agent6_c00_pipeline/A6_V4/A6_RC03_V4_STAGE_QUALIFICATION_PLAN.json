@@ -1,0 +1,66 @@
+{
+ "authorization_note": "each stage needs a new finite once-only authorization bound to that stage manifest sha256; no launch is authorized by this file",
+ "automatic_retries": 0,
+ "deployment": false,
+ "executor_agent": "AGENT_06",
+ "finding": "ORCH51-A6-11",
+ "multicore": false,
+ "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+ "pbs_submissions_authorized": 0,
+ "prepared_utc_date": "2026-12-15",
+ "production_uel_replacement": false,
+ "record": "A6_RC03_V4_STAGE_QUALIFICATION_PLAN",
+ "resource_bounds": {
+  "cpus_abaqus_arg": 1,
+  "memory_gb_max": 16,
+  "mpi": false,
+  "ncpus": 1,
+  "nodes": 1,
+  "walltimes": {
+   "stage1": "00:30:00",
+   "stage2": "04:00:00",
+   "stage3": "00:30:00",
+   "stage4": "06:00:00"
+  }
+ },
+ "review_consumed": "HND-C22R-ORCH51-20261215-001",
+ "stage_acceptance_criteria": "per stage manifest (acceptance_criteria)",
+ "stages": [
+  {
+   "job_name": "c3_c07q_a1_s1_hold_dc",
+   "kind": "HOLD_DATACHECK",
+   "manifest": "A6_QUAL_V1_STAGE_MANIFESTS_V4_ALT_A1/STAGE1_HOLD_DATACHECK_MANIFEST.json",
+   "purpose": "authenticate the V4 mode contract, confirm the V4 source compiles and runs in the native build, and answer whether UEXTERNALDB is invoked in a datacheck",
+   "stage": 1,
+   "walltime": "00:30:00"
+  },
+  {
+   "job_name": "c3_c07q_a1_s2_hold_solve",
+   "kind": "HOLD_SOLVE",
+   "manifest": "A6_QUAL_V1_STAGE_MANIFESTS_V4_ALT_A1/STAGE2_HOLD_SOLVE_MANIFEST.json",
+   "purpose": "produce the accepted terminal committed-state snapshot and the finalised receipt at C07 scale",
+   "stage": 2,
+   "walltime": "04:00:00"
+  },
+  {
+   "job_name": "c3_c07q_a1_s3_fwd_dc",
+   "kind": "FORWARD_RESTART_DATACHECK",
+   "manifest": "A6_QUAL_V1_STAGE_MANIFESTS_V4_ALT_A1/STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json",
+   "purpose": "authenticate the restart contract, bind the predecessor pair by full-file SHA-256 and answer the LOP-sequence question",
+   "stage": 3,
+   "walltime": "00:30:00"
+  },
+  {
+   "job_name": "c3_c07q_a1_s4_fwd_solve",
+   "kind": "FORWARD_RESTART_SOLVE",
+   "manifest": "A6_QUAL_V1_STAGE_MANIFESTS_V4_ALT_A1/STAGE4_FORWARD_RESTART_SOLVE_MANIFEST.json",
+   "purpose": "execute the first accepted forward increment from the authenticated hold state and record the RIKS observables",
+   "stage": 4,
+   "walltime": "06:00:00"
+  }
+ ],
+ "staging": false,
+ "status": "PROPOSAL_ONLY__NOT_AUTHORIZED__NOT_STAGED",
+ "stop_conditions": "per stage manifest (stop_conditions); any failure terminates the package with no retry",
+ "storage": "5 GB per attempt is an UNQUALIFIED proposal pending the measured stage-2 sizes"
+}

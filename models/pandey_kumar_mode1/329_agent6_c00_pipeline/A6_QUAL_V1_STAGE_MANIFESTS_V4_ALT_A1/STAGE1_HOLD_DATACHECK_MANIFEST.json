@@ -1,0 +1,226 @@
+{
+ "acceptance_criteria": [
+  "AC1-1: datacheck completes; .dat/.msg contain no error and no 'A6-FATAL' line.",
+  "AC1-2: the log records 'A6-MODE: authenticated mode= 1 job= c3_c07q_a1_s1_hold_dc pred= NONE nphys= 16335 mrk= <n>' and the resolved descriptor path inside GETOUTDIR.",
+  "AC1-3: the log records whether UEXTERNALDB was invoked at all (LOP=0 / LOP=1 / LOP=3); this is the empirical answer to the datacheck-invocation question.",
+  "AC1-4: NO snapshot and NO receipt are produced by a datacheck (the writer requires an accepted increment).",
+  "AC1-5: the controller records the sha256 of all five contract files and the Abaqus/compiler environment in the stage receipt."
+ ],
+ "authorization": {
+  "automatic_retries_authorized": 0,
+  "deployment_authorized": false,
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "existing_allowances_modified": false,
+  "new_pbs_launches_authorized": 0,
+  "pbs_authorized_by_this_manifest": 0,
+  "pbs_consumed_by_this_operation": 0,
+  "production_uel_replacement_authorized": false,
+  "staging_authorized": false,
+  "submission_authorized": false
+ },
+ "c07_receiver_mesh": {
+  "canonical_inventory_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+  "changed_mesh_rule": "NREC = RL_MAXIDX = 16335 applies to this receiver mesh only; a changed mesh requires a regenerated inventory and regenerated manifests before any launch.",
+  "deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+  "inventory_record": "A6_V4/A6_RC03_V4_C07_RECEIVER_MESH_INVENTORY.json",
+  "physical_element_count": 16335
+ },
+ "execution_mode_contract": {
+  "descriptor_content_fresh": [
+   "A6EXECMODE v3",
+   "mode=FRESH",
+   "job=c3_c07q_a1_s1_hold_dc",
+   "pred=NONE",
+   "nphys=16335",
+   "pred_dir=NONE",
+   "campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1",
+   "operation=A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+   "uel_sha256=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "uel_anchor_sha256=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "deck_sha256=684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+   "mesh_sha256=<canonical mesh inventory sha256>",
+   "pred_reservation=NONE",
+   "hold_step=0",
+   "hold_inc=0",
+   "snapshot_sha256=NONE",
+   "receipt_sha256=NONE",
+   "schema=A6CBSTATE_v2",
+   "marker_bytes=<measured 4 or 8>",
+   "attempt=<attempt id>",
+   "auth_sha256=<sha of the auth file>",
+   "auth_digest_file=cb_attempt_auth_v1.sha256"
+  ],
+  "descriptor_content_restart": [
+   "A6EXECMODE v3",
+   "mode=RESTART",
+   "job=c3_c07q_a1_s1_hold_dc",
+   "pred=<stage-2 hold job name>",
+   "nphys=16335",
+   "pred_dir=SAME | <absolute predecessor directory>",
+   "campaign=...",
+   "operation=A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+   "uel_sha256=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "uel_anchor_sha256=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "deck_sha256=684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+   "mesh_sha256=<canonical mesh inventory sha256>",
+   "pred_reservation=<the authentic stage-2 reservation id>",
+   "hold_step=1",
+   "hold_inc=<stage-2 terminal accepted inc>",
+   "snapshot_sha256=<sha256 of cb_committed_state_v2.bin>",
+   "receipt_sha256=<sha256 of cb_hold_receipt_v2.manifest>",
+   "schema=A6CBSTATE_v2",
+   "marker_bytes=<measured 4 or 8>",
+   "attempt=<attempt id>",
+   "auth_sha256=<sha of the auth file>",
+   "auth_digest_file=cb_attempt_auth_v1.sha256"
+  ],
+  "descriptor_file": "cb_exec_mode_v3.txt (written by the controller into GETOUTDIR before launch)",
+  "required_files": [
+   "cb_exec_mode_v3.txt",
+   "cb_exec_mode_v3.sha256  (64 upper-case hex of the descriptor bytes)",
+   "cb_attempt_auth_v1.txt",
+   "cb_attempt_auth_v1.sha256  (64 upper-case hex of the authorisation bytes)"
+  ],
+  "why_required": "V4 authenticated execution mode and controller binding; see A6_V4/A6_RC03_V4_DESCRIPTOR_AUTHENTICATION_AND_CONTROLLER_BINDING.json"
+ },
+ "executor_agent": "AGENT_06",
+ "experimental_identity": {
+  "anchor_rule": "SHA-256 of the V4 source bytes with the 64 hex digits assigned to A6_UEL_ANCHOR replaced by 64 '0' characters",
+  "built_from": {
+   "builder": "build/A6_BUILD_RC03_V4_SOURCE.py",
+   "builder_sha256": "178E3E69949C1B8BD3D5FD3CA40DC0E2736440B647140A02250C93F4923A0F87",
+   "frozen_baseline": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+   "frozen_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "bytes": 115132,
+  "identity_role": "RC03_V4_EXPERIMENTAL_IDENTITY__SINGLE_IDENTITY_FOR_ALL_FOUR_STAGES",
+  "lines": 3220,
+  "offline_evidence": "A6_V4/A6_OFFLINE_TEST_RESULTS_V4_RC03.json",
+  "path": "restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for",
+  "record": "A6_RC03_V4_EXPERIMENTAL_IDENTITY",
+  "sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+  "source_diff_from_frozen": {
+   "bytes": 93955,
+   "lines": 2481,
+   "path": "A6_V4/A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_RC03_V4_V1.diff",
+   "sha256": "0C184A36FE0936BD7B5B6F669A7B9E0C4B6C57B454964FAA8686321DF24C5900"
+  },
+  "source_diff_from_v3": {
+   "bytes": 42218,
+   "lines": 1127,
+   "path": "A6_V4/A6_UELL_SOURCE_DIFF_RC03_V3_TO_RC03_V4_V1.diff",
+   "sha256": "C06BA1424A4BED51DC843CB66A80A859FBEB826DA6ABACEA03727CCA5E35491B"
+  },
+  "status": "EXPERIMENTAL_CANDIDATE__OFFLINE_TESTED__NOT_QUALIFIED_FOR_EXECUTION",
+  "superseded_history": {
+   "path": "restart_variant/f42_mixed_uel_restart_aware_v1.for",
+   "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+   "status": "SUPERSEDED_HISTORY__BYTE_PRESERVED__MUST_NOT_RUN"
+  },
+  "supersedes": {
+   "path": "restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+   "sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "status": "ACCEPTED_OFFLINE_PREDECESSOR__BYTE_PRESERVED__MUST_NOT_RUN_AS_V4"
+  },
+  "uel_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA"
+ },
+ "input_identity": {
+  "hold_only_deck": {
+   "bytes": 7163153,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+   "sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E"
+  },
+  "hold_uel": {
+   "anchor_rule": "SHA-256 of the V4 source bytes with the 64 hex digits assigned to A6_UEL_ANCHOR replaced by 64 '0' characters",
+   "built_from": {
+    "builder": "build/A6_BUILD_RC03_V4_SOURCE.py",
+    "builder_sha256": "178E3E69949C1B8BD3D5FD3CA40DC0E2736440B647140A02250C93F4923A0F87",
+    "frozen_baseline": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+    "frozen_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+   },
+   "bytes": 115132,
+   "identity_role": "RC03_V4_EXPERIMENTAL_IDENTITY__SINGLE_IDENTITY_FOR_ALL_FOUR_STAGES",
+   "lines": 3220,
+   "offline_evidence": "A6_V4/A6_OFFLINE_TEST_RESULTS_V4_RC03.json",
+   "path": "restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for",
+   "record": "A6_RC03_V4_EXPERIMENTAL_IDENTITY",
+   "sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "source_diff_from_frozen": {
+    "bytes": 93955,
+    "lines": 2481,
+    "path": "A6_V4/A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_RC03_V4_V1.diff",
+    "sha256": "0C184A36FE0936BD7B5B6F669A7B9E0C4B6C57B454964FAA8686321DF24C5900"
+   },
+   "source_diff_from_v3": {
+    "bytes": 42218,
+    "lines": 1127,
+    "path": "A6_V4/A6_UELL_SOURCE_DIFF_RC03_V3_TO_RC03_V4_V1.diff",
+    "sha256": "C06BA1424A4BED51DC843CB66A80A859FBEB826DA6ABACEA03727CCA5E35491B"
+   },
+   "status": "EXPERIMENTAL_CANDIDATE__OFFLINE_TESTED__NOT_QUALIFIED_FOR_EXECUTION",
+   "superseded_history": {
+    "path": "restart_variant/f42_mixed_uel_restart_aware_v1.for",
+    "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+    "status": "SUPERSEDED_HISTORY__BYTE_PRESERVED__MUST_NOT_RUN"
+   },
+   "supersedes": {
+    "path": "restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+    "sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+    "status": "ACCEPTED_OFFLINE_PREDECESSOR__BYTE_PRESERVED__MUST_NOT_RUN_AS_V4"
+   },
+   "uel_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA"
+  }
+ },
+ "job_name": "c3_c07q_a1_s1_hold_dc",
+ "launch_form_proposal_only": "abaqus job=c3_c07q_a1_s1_hold_dc input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp user=f42_mixed_uel_restart_aware_rc03_v4.for cpus=1 memory='16 gb' interactive",
+ "next_stage_gate": "Stage 2 may be released only with an authentic stage-1 PASS receipt AND the exact pinned sha256 values AND a new finite once-only authorization.",
+ "operation_id": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+ "package_id": "A6_QUAL_V1_STAGE_MANIFESTS_V4_ALT_A1",
+ "pbs_script_status": "NOT_WRITTEN__NOT_STAGED",
+ "prepared_by_operation": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+ "prepared_utc_date": "2026-12-15",
+ "prohibitions": [
+  "NOT AUTHORIZED / NOT STAGED: this manifest authorises no PBS submission, no staging, no solver launch, no datacheck and no deployment.",
+  "Do not substitute the frozen production UEL CE8D5EDC, the accepted V3 identity 735722C8 or the superseded C1364CE1 into any stage; all four stages run the SAME V4 experimental identity (sha 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F).",
+  "Do not modify the frozen CE8D5EDC bytes (29722 B), the hold-only deck bytes (64450983), the source C07 deck bytes (68489522), the V4 experimental bytes, the accepted V3 bytes or the source diffs.",
+  "Zero automatic retries, zero manual retries, zero resubmission under the same authorization. Any failure terminates the package.",
+  "Fail-closed controller: a missing, stale, replayed, failed, synthetic, ambiguous or mismatched contract file, receipt, hash or binding must refuse launch. No silent downgrade to TRIAL_PROXY.",
+  "Do not reconstruct cb_committed_state_v2.bin post hoc from SVARS, SDV, ODB, DAT or CSV outputs; TRIAL_PROXY data is not committed state.",
+  "Do not change the registered acceptance thresholds: force window [0.4345087322112503, 0.4802464932203293] (donor 0.4573776125907898), damage no-healing tolerance 1e-7, bounds 0<=d<=1, H>=0, and the registered Agent 1 energy-continuity definition.",
+  "Do not bypass the registered execution entrypoint (scripts/hpc/Invoke-Mode1Execution.ps1); direct qsub is prohibited.",
+  "Do not run the forward stage under a different Abaqus release, precision or user-subroutine compiler environment than the hold stage.",
+  "Do not edit, repair or hand-write cb_hold_receipt_v2.manifest, cb_exec_mode_v3.txt, cb_exec_mode_v3.sha256, cb_attempt_auth_v1.txt or cb_attempt_auth_v1.sha256.",
+  "V4 CONTROLLER CONTRACT: the controller MUST write the five contract files listed in execution_mode_contract into GETOUTDIR before launch. The descriptor is bound to its own digest file, to the attempt authorisation and to the attempt authorisation digest file; the UEL refuses every constitutive evaluation without a fully authenticated bundle."
+ ],
+ "record": "A6_ALT_A1_V4_STAGE1_HOLD_DATACHECK_MANIFEST",
+ "record_version": "V4",
+ "registration_note": "Separately bound stage manifest; each stage is independently hashed and independently released. No stage may be launched from this file.",
+ "resources": {
+  "cpus_abaqus_arg": 1,
+  "memory_gb_max": 16,
+  "mpi": false,
+  "ncpus": 1,
+  "nodes": 1,
+  "resource_basis": "1 CPU serial only (the UEL keeps history in Fortran COMMON and the source is serial-only); walltimes are the V3 proposals unchanged (S1 00:30, S2 04:00, S3 00:30, S4 06:00) and remain planning bounds until measured stage-2 sizes exist.",
+  "storage_gb_max_proposal": 5,
+  "storage_status": "UNQUALIFIED_PROPOSAL",
+  "walltime": "00:30:00"
+ },
+ "review_consumed": "HND-C22R-ORCH51-20261215-001",
+ "stage": 1,
+ "stage_kind": "HOLD_DATACHECK",
+ "status": "PROPOSAL_ONLY__NOT_AUTHORIZED__NOT_STAGED",
+ "stop_conditions": [
+  "STOP-1: any acceptance criterion failure, missing or malformed contract file, snapshot or receipt, NREC != 16335, non-completion, gate criterion failure, or ambiguous receipt.",
+  "STOP-2: absence of the snapshot OR of the finalised receipt is a failed stage-2 qualification.",
+  "STOP-3: no retry; the package terminates.",
+  "STOP-4: any 'A6-FATAL' line, any XIT, any second restoration or any publication in a restored lifecycle terminates the package."
+ ],
+ "zero_retries": {
+  "automatic_retries": 0,
+  "manual_retries": 0,
+  "on_failure": "STOP_PACKAGE_NO_RETRY",
+  "resubmission_under_same_authorization": false
+ }
+}

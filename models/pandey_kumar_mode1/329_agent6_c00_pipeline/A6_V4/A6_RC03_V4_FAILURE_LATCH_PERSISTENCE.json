@@ -1,0 +1,184 @@
+{
+ "conclusions": [
+  "no tested entry path can clear or overwrite a recorded failure",
+  "IZERO_STATE never assigns RL_FAIL, RL_ARMED, RL_LOP4 or RL_MODEOK",
+  "IAUTH_MODE cannot be re-run: a failed authentication leaves RL_MODEOK=-1 for the rest of the process",
+  "the UEL guard is the single termination point for every latched failure (CALL XIT before any constitutive evaluation)"
+ ],
+ "entry_paths_covered": [
+  "LOP=0 first (fresh / restart)",
+  "LOP=4 first (restart)",
+  "LOP=1 first",
+  "LOP=2 first",
+  "LOP=5 first",
+  "missing descriptor",
+  "descriptor digest mismatch",
+  "anchor mismatch",
+  "authorisation digest mismatch",
+  "corrupt predecessor receipt",
+  "restore failure then LOP=0",
+  "repeated LOP=0"
+ ],
+ "executor_agent": "AGENT_06",
+ "finding": "ORCH51-A6-03 (failure-latch part)",
+ "latch_variables": [
+  "RL_FAIL",
+  "RL_ARMED",
+  "RL_LOP4",
+  "RL_MODEOK"
+ ],
+ "mechanism": "RL_FAIL holds the FIRST recorded failure code; every later lifecycle callback either refuses to overwrite it (IF (RL_FAIL .EQ. 0) RL_FAIL = nn) or returns before assigning it (IAUTH_MODE returns immediately when RL_MODEOK .NE. 0). RL_ARMED is monotone: once set, the UEL guard refuses every constitutive evaluation with CALL XIT. RL_LOP4 is set once at the first LOP=4 and makes a second restoration impossible. RL_MODEOK is both the 'already initialised' marker and the mode-authentication latch.",
+ "n_failed": 0,
+ "n_subcases": 10,
+ "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+ "prepared_utc_date": "2026-12-15",
+ "record": "A6_RC03_V4_FAILURE_LATCH_PERSISTENCE",
+ "restart_callback_before_fresh_init": {
+  "covered": true,
+  "result": "LOP=4 as the very first callback restores successfully (stage 2, fail 0, RL_LOP4=1) because IAUTH_MODE parses the descriptor itself and PROBE_MARKER measures the record format itself.",
+  "subcase": "T06 s2_lop4_without_lop0"
+ },
+ "review_consumed": "HND-C22R-ORCH51-20261215-001",
+ "static_audit": {
+  "IAUTH_MODE_assigns_fail_armed_only_in_fail_branches": {
+   "RL_ARMED_assignments": 13,
+   "RL_FAIL_assignments": 13,
+   "prior_guard": true
+  },
+  "IZERO_STATE_assigns": {
+   "RL_ARMED": false,
+   "RL_FAIL": false,
+   "RL_LOP4": false,
+   "RL_MODEOK": false
+  },
+  "common_blocks_never_reinitialised": true,
+  "latch_variables": [
+   "RL_FAIL",
+   "RL_ARMED",
+   "RL_LOP4",
+   "RL_MODEOK"
+  ]
+ },
+ "subcases": {
+  "anchor_mismatch": {
+   "exit_code": 42,
+   "expect_code": 65,
+   "first_code": 65,
+   "ok": true,
+   "unit7_tail": [
+    " A6-MODE: descriptor does not name this UEL build",
+    " A6-FATAL: RC-03 execution mode not authenticated",
+    " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          65  stage=           0  JELEM=           1"
+   ]
+  },
+  "auth_digest_mismatch": {
+   "exit_code": 42,
+   "expect_code": 68,
+   "first_code": 68,
+   "ok": true,
+   "unit7_tail": [
+    " A6-MODE: attempt authorisation digest file unusable, IERR=           0",
+    " A6-FATAL: RC-03 execution mode not authenticated",
+    " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          68  stage=           0  JELEM=           1"
+   ]
+  },
+  "descriptor_digest_mismatch": {
+   "exit_code": 42,
+   "expect_code": 64,
+   "first_code": 64,
+   "ok": true,
+   "unit7_tail": [
+    " A6-MODE: descriptor digest mismatch, declared=1111111111111111111111111111111111111111111111111111111111111111 actual=0FF41EA64BC6293E29E7B52D7787D62116A09BB84E83E4D40C479B76A11CE57B",
+    " A6-FATAL: RC-03 execution mode not authenticated",
+    " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          64  stage=           0  JELEM=           1"
+   ]
+  },
+  "lop1_first": {
+   "exit_code": 42,
+   "expect_code": 71,
+   "first_code": 71,
+   "ok": true,
+   "unit7_tail": [
+    " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           0",
+    " A6-FATAL: LOP=4 after a recorded lifecycle failure, code=          71",
+    " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           0",
+    " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          71  stage=           0  JELEM=           1"
+   ]
+  },
+  "lop2_first": {
+   "exit_code": 42,
+   "expect_code": 72,
+   "first_code": 72,
+   "ok": true,
+   "unit7_tail": [
+    " A6-FATAL: LOP=2 outside a valid lifecycle, stage=           0",
+    " A6-FATAL: LOP=4 after a recorded lifecycle failure, code=          72",
+    " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           0",
+    " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          72  stage=           0  JELEM=           1"
+   ]
+  },
+  "lop4_only_bad_pair": {
+   "exit_code": 42,
+   "expect_code": 32,
+   "first_code": 32,
+   "ok": true,
+   "unit7_tail": [
+    " A6-RESTORE: resolved snapshot=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t07_lop4_only_bad_pair/cb_committed_state_v2.bin",
+    " A6-RESTORE: receipt authentication failed, code=          32",
+    " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+    " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          32  stage=           3  JELEM=           1"
+   ]
+  },
+  "lop5_first": {
+   "exit_code": 42,
+   "expect_code": 74,
+   "first_code": 74,
+   "ok": true,
+   "unit7_tail": [
+    " A6-FATAL: LOP=4 after a recorded lifecycle failure, code=          74",
+    " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           0",
+    " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          74  stage=           0  JELEM=           1"
+   ]
+  },
+  "missing_descriptor": {
+   "exit_code": 42,
+   "expect_code": 51,
+   "first_code": 51,
+   "ok": true,
+   "unit7_tail": [
+    " A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t07_missing_descriptor/cb_exec_mode_v3.txt",
+    " A6-FATAL: RC-03 execution mode not authenticated",
+    " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1"
+   ]
+  },
+  "restart_after_failure": {
+   "exit_code": 42,
+   "expect_code": 56,
+   "first_code": 56,
+   "ok": true,
+   "unit7_tail": [
+    " A6-FATAL: duplicate initialisation callback LOP=0 in an already initialised process, fail=          56  stage=          10",
+    " A6-FATAL: LOP=4 after a recorded lifecycle failure, code=          56",
+    " A6-FATAL: LOP=1 with an unusable lifecycle, stage=          10  mode=           2",
+    " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          56  stage=          10  JELEM=           1"
+   ]
+  },
+  "restore_failure_latched": {
+   "exit_code": 42,
+   "expect_code": 32,
+   "first_code": 32,
+   "ok": true,
+   "unit7_tail": [
+    " A6-RESTORE: receipt authentication failed, code=          32",
+    " A6-FATAL: duplicate initialisation callback LOP=0 in an already initialised process, fail=          32  stage=           3",
+    " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+    " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          32  stage=           3  JELEM=           1"
+   ]
+  }
+ },
+ "verdict": "PASS"
+}

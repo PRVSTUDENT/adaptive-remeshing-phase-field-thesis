@@ -1,0 +1,192 @@
+{
+ "creation_sequence_verified": [
+  "1 IWRITE_SNAPSHOT refuses unless stage 1, mode FRESH, RL_SNAPDONE=0 and no receipt manifest is present (code 57)",
+  "2 payload written to cb_committed_state_v2.bin (sequential unformatted, STATUS='REPLACE'), records 1..11, CLOSE",
+  "3 INQUIRE(SIZE) compared with 156 + 88*NREC + 22*marker",
+  "4 payload reopened and fully re-validated by IREAD_SNAPSHOT (header, trailer, digest, identities, type masks, mesh digests, finiteness, byte accounting, no trailing data)",
+  "5 receipt written to cb_hold_receipt_v2.manifest.tmp, CLOSE",
+  "6 the temporary receipt is re-authenticated by IREAD_RECEIPT (code 62 on failure)",
+  "7 the validated receipt is copied line-by-line to cb_hold_receipt_v2.manifest (ICOPY_TEXT, code 63), the temporary file is deleted",
+  "8 the final receipt is re-authenticated again (code 63)",
+  "9 only then RL_SNAPDONE=1 and RL_NWRITE+1"
+ ],
+ "executor_agent": "AGENT_06",
+ "finding": "ORCH51-A6-06",
+ "known_limitation": "Fortran 77 offers no portable atomic rename; publication is token-based (the finalised receipt is the token) with a validated temporary copy. The controller must record and re-verify the external sha256 of both files.",
+ "n_failed": 0,
+ "n_subcases": 12,
+ "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+ "prepared_utc_date": "2026-12-15",
+ "record": "A6_RC03_V4_SNAPSHOT_RECEIPT_PUBLICATION_TESTS",
+ "review_consumed": "HND-C22R-ORCH51-20261215-001",
+ "stale_file_handling": [
+  "a FRESH job refuses to start when a receipt manifest is already present in GETOUTDIR (code 52)",
+  "a restored lifecycle never publishes (IWRITE_SNAPSHOT refuses, stage/mode guards and RL_SNAPDONE=1)",
+  "a payload without a receipt is not a publication token (code 31)",
+  "a receipt without a valid payload is refused (codes 11-27)",
+  "a leftover .tmp receipt is not a publication token (code 31 when no final receipt exists)"
+ ],
+ "subcases": {
+  "pair_mismatch_different_hold": {
+   "accept_codes": [
+    37
+   ],
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_pair_mismatch_different_hold/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_pair_mismatch_different_hold"
+   ],
+   "exit_code": 42,
+   "observed_code": 37,
+   "ok": true
+  },
+  "payload_missing_receipt_only": {
+   "accept_codes": [
+    11
+   ],
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_payload_missing_receipt_only/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_payload_missing_receipt_only"
+   ],
+   "exit_code": 42,
+   "observed_code": 11,
+   "ok": true
+  },
+  "payload_truncated_half": {
+   "accept_codes": [
+    12,
+    15,
+    16,
+    17,
+    18,
+    21,
+    26
+   ],
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_payload_truncated_half/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_payload_truncated_half"
+   ],
+   "exit_code": 42,
+   "observed_code": 16,
+   "ok": true
+  },
+  "payload_truncated_last_byte": {
+   "accept_codes": [
+    12,
+    18,
+    26,
+    27
+   ],
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_payload_truncated_last_byte/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_payload_truncated_last_byte"
+   ],
+   "exit_code": 42,
+   "observed_code": 26,
+   "ok": true
+  },
+  "publication_sha_pair": {
+   "receipt_sha256": "13F4DF0B4034C3DA1BC1FA92922C6C9D0B9C6778D8BA25B06A50D8CB64939C8E",
+   "snapshot_sha256": "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742",
+   "tmp_receipt_left": false
+  },
+  "receipt_digest_tamper": {
+   "accept_codes": [
+    40
+   ],
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_receipt_digest_tamper/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_receipt_digest_tamper"
+   ],
+   "exit_code": 42,
+   "observed_code": 40,
+   "ok": true
+  },
+  "receipt_present_at_publication_time": {
+   "code": 57,
+   "note": "a FRESH job refuses at LOP=0 (code 52) before it can reach the writer, so IWRITE_SNAPSHOT code 57 is a defence-in-depth check against a concurrent writer; covered by static audit only (DECLARED, not a passed test)",
+   "reachable_dynamically": false
+  },
+  "receipt_stale_other_job": {
+   "accept_codes": [
+    35
+   ],
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_receipt_stale_other_job/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_receipt_stale_other_job"
+   ],
+   "exit_code": 42,
+   "observed_code": 35,
+   "ok": true
+  },
+  "receipt_torn_no_end": {
+   "accept_codes": [
+    34
+   ],
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_receipt_torn_no_end/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_receipt_torn_no_end"
+   ],
+   "exit_code": 42,
+   "observed_code": 34,
+   "ok": true
+  },
+  "receipt_truncated_half": {
+   "accept_codes": [
+    32
+   ],
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_receipt_truncated_half/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_receipt_truncated_half"
+   ],
+   "exit_code": 42,
+   "observed_code": 32,
+   "ok": true
+  },
+  "snapshot_missing_receipt_only": {
+   "accept_codes": [
+    31
+   ],
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_snapshot_missing_receipt_only/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t09_snapshot_missing_receipt_only"
+   ],
+   "exit_code": 42,
+   "observed_code": 31,
+   "ok": true
+  },
+  "tmp_receipt_is_not_a_token": {
+   "exit_code": 42,
+   "expect_code": 31,
+   "observed_code": 31,
+   "ok": true
+  }
+ },
+ "verdict": "PASS"
+}

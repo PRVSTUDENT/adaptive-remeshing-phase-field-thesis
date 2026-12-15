@@ -1,0 +1,43 @@
+{
+ "agent1_blockers_that_still_gate_release": [
+  {
+   "id": "ORCH48-C07-01",
+   "status": "BLOCKING_INDEPENDENT_GATE",
+   "summary": "common-coordinate damage irreversibility, serialized-state accuracy, triangle 16256 history assignment and donor-history provenance are unresolved. RC-01 is closed at architectural level only."
+  },
+  {
+   "id": "damage_history_energy_gates",
+   "status": "OPEN",
+   "summary": "the C07 transfer candidate must pass the original damage irreversibility (no healing > 1e-7), history and energy continuation gates before any executable package is bound to it."
+  }
+ ],
+ "bindable_only_after": [
+  "ORCH48-C07-01 closure with independent evidence",
+  "a stage-2 PASS receipt with a complete 16335-record snapshot and a finalised receipt",
+  "a stage-4 PASS receipt with exactly one authenticated restoration"
+ ],
+ "executor_agent": "AGENT_06",
+ "explicit_statement": "This operation authorizes no release, no submission, no staging and no deployment. The physical release of any C07 executable package remains blocked by Agent 1's C07 transfer gate and by the absence of a new authorization.",
+ "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+ "prepared_utc_date": "2026-12-15",
+ "principle": "no final executable package may be bound to a C07 deck that has not passed the original damage / history / energy gates. Software qualification (this package) is necessary but not sufficient.",
+ "record": "A6_RC03_V4_PHYSICAL_RELEASE_CHECKLIST",
+ "release_preconditions": [
+  "P1: an independent review has accepted the V4 identity (sha 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F) and the V4 offline matrix",
+  "P2: the C07 transfer candidate has PASSED the original damage / history / energy gates (Agent 1) - NOT SATISFIED TODAY",
+  "P3: a new finite once-only authorization exists for each stage, bound to that stage manifest sha256",
+  "P4: the controller has fixed the receiver mesh identity (canonical inventory sha A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97) and its deck sha256 (684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366) in the descriptor",
+  "P5: the controller has written the five contract files and recorded their sha256 in the authenticated execution receipt",
+  "P6: the production UEL CE8D5EDC is still byte-identical and has NOT been replaced",
+  "P7: stages 1-2 completed with PASS receipts and the measured snapshot/receipt sha256 values are pinned for stages 3-4"
+ ],
+ "review_consumed": "HND-C22R-ORCH51-20261215-001",
+ "status": "NOT_RELEASABLE__AGENT_1_GATE_OPEN",
+ "what_must_never_be_done": [
+  "do not bind this V4 executable package to a C07 deck that has not passed the damage/history/energy gates",
+  "do not substitute CE8D5EDC or 735722C8 or C1364CE1 into any stage",
+  "do not hand-edit the contract files, the snapshot or the receipt",
+  "do not retry a failed stage under the same authorization",
+  "do not run the V4 identity on more than 1 CPU"
+ ]
+}

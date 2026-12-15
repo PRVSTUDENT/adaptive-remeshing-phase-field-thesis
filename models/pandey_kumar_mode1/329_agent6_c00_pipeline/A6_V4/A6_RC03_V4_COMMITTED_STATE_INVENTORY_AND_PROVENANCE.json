@@ -1,0 +1,175 @@
+{
+ "c07_receiver_mesh": {
+  "changed_mesh_rule": "NREC = RL_MAXIDX = 16335 is a property of the present C07 receiver mesh only; a changed mesh requires a regenerated inventory record and regenerated stage manifests before any launch",
+  "inventory": {
+   "canonical_inventory_bytes": 1030612,
+   "canonical_inventory_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "coverage": "PHASE layer 1..16335; the JTYPE 2/4 mechanical layers share the same physical indices (PHYSIDX = JELEM - N_PHYS)",
+   "deck": {
+    "bytes": 7163492,
+    "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+    "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366"
+   },
+   "deck_sha256_expected": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+   "duplicate_element_ids_across_layers": 0,
+   "first_records": [
+    "1;1;1,1744,754,755,1745|2;16336,1744,754,755,1745",
+    "2;1;2,1657,748,749,1656|2;16337,1657,748,749,1656",
+    "3;1;3,1653,725,726,1723|2;16338,1653,725,726,1723"
+   ],
+   "last_records": [
+    "16333;3;16333,16242,13809,15472|4;32668,16242,13809,15472",
+    "16334;3;16334,16345,15864,16321|4;32669,16345,15864,16321",
+    "16335;3;16335,16363,15397,15442|4;32670,16363,15397,15442"
+   ],
+   "layer_element_counts": {
+    "CPE3": 397,
+    "CPE4": 15938,
+    "U1": 15938,
+    "U2": 15938,
+    "U3": 397,
+    "U4": 397
+   },
+   "physical_elements_expected": 16335,
+   "physical_elements_inventoried": 16335,
+   "record_rule": "per physical index i in 1..16335: phase layer record (JTYPE, element id, nodes...) then the mechanical layer record at element id i + N_PHYS",
+   "type_mask_expectation": {
+    "12": "tri phase (JTYPE 3) + tri mech (JTYPE 4)",
+    "3": "quad phase (JTYPE 1) + quad mech (JTYPE 2)"
+   },
+   "type_mask_histogram": {
+    "12": 397,
+    "3": 15938
+   },
+   "unexplained_missing_or_duplicate_records": []
+  },
+  "note": "NREC = RL_MAXIDX = 16335 applies to the present C07 receiver mesh (PHASE_QUAD 1..15938 / PHASE_TRI 15939..16335). A changed mesh requires a regenerated inventory and regenerated manifests; see A6_RC03_V4_COMMITTED_STATE_INVENTORY_AND_PROVENANCE.json",
+  "nphys_expected": 16335,
+  "offline_model_nphys": 6
+ },
+ "coverage_rules": [
+  "every physical index 1..NREC must carry an explicit element-identity record (1..NREC, no duplicate, no gap) - code 22",
+  "every element type mask must be in {1,2,3,4,8,12} and must be globally consistent with the JTYPE that produced it - code 23 and XIT on quad/tri mismatch",
+  "every physical element must have been actually evaluated (non-zero mesh digest) - code 24",
+  "NREC must equal MAXIDX and the declared nphys - codes 45, 25",
+  "every value must be finite and admissible (H >= 0, d in [0,1] up to the formulation bound, energies >= 0) - code 20"
+ ],
+ "executor_agent": "AGENT_06",
+ "finding": "ORCH51-A6-07",
+ "offline_snapshot_audit": {
+  "H_nonnegative": true,
+  "all_finite": true,
+  "bytes": 772,
+  "bytes_expected": 772,
+  "d_bounds": true,
+  "digest_self_consistent": true,
+  "energy_nonnegative": true,
+  "hold_job": "HOLDV4",
+  "identity_record_exact_1_to_n": true,
+  "inc": 2,
+  "magic": "A6CBSTATE_v2    ",
+  "marker_bytes": 4,
+  "maxidx": 6,
+  "mesh_digests_all_nonzero": true,
+  "nphys_declared": 6,
+  "nrec": 6,
+  "step": 1,
+  "t_step": 0.2,
+  "t_total": 0.2,
+  "type_mask_consistent": true,
+  "type_masks": [
+   3,
+   12
+  ],
+  "version": 2
+ },
+ "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+ "prepared_utc_date": "2026-12-15",
+ "publication": {
+  "receipt_present": true,
+  "receipt_sha256": "13F4DF0B4034C3DA1BC1FA92922C6C9D0B9C6778D8BA25B06A50D8CB64939C8E",
+  "snapshot_sha256": "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742"
+ },
+ "quantity_table": [
+  {
+   "committed_at": "LOP=2 accepted increment",
+   "quantity": "SV_H_COMMITTED(1..NREC,1..4)",
+   "rejected_increment_isolated": true,
+   "role": "history field H per Gauss point",
+   "used_by_first_restarted_residual_tangent": true,
+   "written_by": "UEL (SV_H_TRIAL) then LOP=2 commit"
+  },
+  {
+   "committed_at": "LOP=2",
+   "quantity": "SV_PHASE_COMMITTED(1..NREC)",
+   "rejected_increment_isolated": true,
+   "role": "phase field d",
+   "used_by_first_restarted_residual_tangent": true,
+   "written_by": "UEL (SV_PHASE_TRIAL) then LOP=2"
+  },
+  {
+   "committed_at": "LOP=2",
+   "note": "V3 had no committed image for these four arrays; V4 adds one (defect V4-DEFECT-02)",
+   "quantity": "SV_E_FRAC / SV_E_ELAS / SV_PSI_F / SV_PSI_E",
+   "rejected_increment_isolated": true,
+   "role": "element energy and energy density (ENERGY(2)/ENERGY(7), CSV totals, UMAT STATEV(17)-(20))",
+   "used_by": "observation only (CSV, UMAT, snapshot digest)",
+   "used_by_first_restarted_residual_tangent": false,
+   "written_by": "UEL (trial image) then LOP=2 commit into SV_*_C (NEW in V4)"
+  },
+  {
+   "committed_at": "accumulated during the step; carried in the snapshot",
+   "quantity": "RL_ETYPE(1..NREC)",
+   "role": "element-type bitmask per physical element",
+   "used_by": "type consistency gate (codes 23, XIT on quad/tri mismatch)",
+   "used_by_first_restarted_residual_tangent": false,
+   "written_by": "UEL, ORed after the restored-record validation"
+  },
+  {
+   "committed_at": "snapshot",
+   "quantity": "RL_CDIG(1..NREC) / RL_CDIG_R(1..NREC)",
+   "role": "per-element coordinate/node digest",
+   "used_by": "mesh identity gate at the first restored evaluation",
+   "used_by_first_restarted_residual_tangent": false,
+   "written_by": "UEL once per element (RL_SEEN latch); the restored copy comes from the snapshot"
+  },
+  {
+   "committed_at": "LOP=2",
+   "quantity": "RL_WSTEP / RL_WINC / RL_WT1 / RL_WT2",
+   "role": "terminal accepted step, increment and times",
+   "used_by": "snapshot header, receipt, restore binding (code 40/70)",
+   "used_by_first_restarted_residual_tangent": false,
+   "written_by": "LOP=2"
+  },
+  {
+   "committed_at": "continuous",
+   "quantity": "RL_MAXIDX",
+   "role": "highest evaluated physical index",
+   "used_by": "coverage gate NREC = MAXIDX = nphys (code 45)",
+   "used_by_first_restarted_residual_tangent": false,
+   "written_by": "UEL"
+  }
+ ],
+ "record": "A6_RC03_V4_COMMITTED_STATE_INVENTORY_AND_PROVENANCE",
+ "rejected_increment_energy_commit": {
+  "accepted_inc1_committed_E_FRAC_phys6": 0.001829496201640625,
+  "rejected_inc2_E_FRAC_phys6": 0.0018302613616406253,
+  "scenario": "inc1 accepted (all elements) -> inc2 evaluated with ascale=3 and REJECTED (no LOP=2) -> inc2 retried with ascale=2 and ACCEPTED while element 12 (physical 6) is not re-evaluated -> LOP=6 publishes",
+  "v3_published_E_FRAC_phys6": 0.0018302613616406253,
+  "v3_published_is_rejected_value": true,
+  "v4_published_E_FRAC_phys6": 0.001829496201640625,
+  "v4_published_matches_accepted_not_rejected": true
+ },
+ "review_consumed": "HND-C22R-ORCH51-20261215-001",
+ "terminal_snapshot_writer": "IWRITE_SNAPSHOT writes only the committed image (SV_*_COMMITTED and SV_*_C); no trial value and no SVARS",
+ "trial_state_initialisation": {
+  "LOP=1": "copies the committed image into the trial image for d, H and the four energy arrays at the start of every increment, retry and cutback",
+  "fresh_SVARS_transfer": "the frozen KSTEP==1,KINC<=1 SVARS load path is unchanged",
+  "restored_lifecycle": "the per-element RL_SEEN block also seeds the trial H and d from the restored committed values once"
+ },
+ "trial_state_reset_at_lop1": {
+  "evidence": "rejected increment then accepted retry: the published committed energy of the non-re-evaluated element equals the last accepted commit, not the rejected value",
+  "mechanism": "LOP=1 copies the committed image into the trial image for d, H and the four energy arrays; LOP=2 commits."
+ },
+ "verdict": "PASS"
+}

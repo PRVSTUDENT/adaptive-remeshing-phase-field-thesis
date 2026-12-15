@@ -1,0 +1,241 @@
+{
+ "acceptance_criterion": "every supported native callback sequence preserves exactly one authenticated restoration; every unsupported or contradictory sequence terminates before constitutive evaluation; no callback erases a previously recorded failure or silently restores fresh zero state.",
+ "declared_native_residual": [
+  "the sequence delivered natively by Abaqus for this UEL is not observable offline: whether a *RESTART, READ job delivers LOP=4 only, LOP=0 only, or LOP=0 then LOP=4, and whether LOP=0 is ever delivered more than once per process",
+  "a native LOP=0 delivered twice would now terminate the job with code 56 (fail-closed); stage 3/4 must record the exact LOP sequence delivered (AC3-4)"
+ ],
+ "executor_agent": "AGENT_06",
+ "finding": "ORCH51-A6-03",
+ "n_failed": 0,
+ "n_subcases": 8,
+ "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+ "prepared_utc_date": "2026-12-15",
+ "record": "A6_RC03_V4_CALLBACK_SEQUENCE_MATRIX",
+ "review_consumed": "HND-C22R-ORCH51-20261215-001",
+ "source_inspection": {
+  "IAUTH_MODE": "first call only (IF (RL_MODEOK .NE. 0) RETURN); sets RL_MODEOK=-1 before parsing and 1 only after every binding is authenticated, so a failure can never be re-attempted or cleared.",
+  "IZERO_STATE": "zeroes SV_PHASE_COMMITTED/TRIAL, SV_H_COMMITTED/TRIAL, SV_E_FRAC, SV_E_ELAS, SV_PSI_F, SV_PSI_E and the new committed energy image, RL_SEEN, RL_ETYPE, RL_CDIG, RL_CDIG_R. It touches no lifecycle latch (static audit in T07).",
+  "lifecycle_common_initialisation": "no BLOCK DATA and no DATA initialisation: every lifecycle COMMON variable starts at 0 in a fresh process (static audit T07).",
+  "lop0_branch": "V4-C2 makes LOP=0 a first-product event. If RL_MODEOK is already set the branch records code 56, arms the abort and returns without touching state, counters, CSV or mode.",
+  "lop4_success_path": "LOP=4 -> RL_FAIL/RL_ARMED zero -> RL_LOP4 zero -> latch RL_LOP4=1 -> IZERO_STATE -> stage 3 -> IAUTH_MODE (returns immediately if already authenticated) -> mode must be RESTART -> IRESTORE_STATE: receipt authentication, snapshot validation, receipt/snapshot cross-binding, full-file SHA-256 of both files, hold step/increment binding, attempt binding -> stage 2, RL_ARMED=0. Exactly one restoration is possible because RL_LOP4 is latched."
+ },
+ "subcases": {
+  "s1_lop0_then_lop4": {
+   "after_lop0": {
+    "armed": 0,
+    "fail": 0,
+    "lop4": 0,
+    "maxidx": 0,
+    "nrec": 0,
+    "nwrite": 0,
+    "snapdone": 0,
+    "stage": 10,
+    "winc": 0,
+    "wstep": 0
+   },
+   "after_lop4": {
+    "armed": 0,
+    "fail": 0,
+    "lop4": 1,
+    "maxidx": 0,
+    "nrec": 6,
+    "nwrite": 0,
+    "snapdone": 1,
+    "stage": 2,
+    "winc": 2,
+    "wstep": 1
+   },
+   "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t06_s1_lop0_then_lop4",
+   "exit_code": 0,
+   "fail_code": null,
+   "note": "LOP=0 in RESTART mode initialises nothing and sets stage 10; the UEL guard would refuse any evaluation before LOP=4; exactly one authenticated restoration at LOP=4 (RL_LOP4=1).",
+   "ok": true
+  },
+  "s2_lop4_without_lop0": {
+   "after_lop4": {
+    "armed": 0,
+    "fail": 0,
+    "lop4": 1,
+    "maxidx": 0,
+    "nrec": 6,
+    "nwrite": 0,
+    "snapdone": 1,
+    "stage": 2,
+    "winc": 2,
+    "wstep": 1
+   },
+   "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t06_s2_lop4_without_lop0",
+   "exit_code": 0,
+   "fail_code": null,
+   "ok": true
+  },
+  "s3_lop4_then_lop0": {
+   "after_lop4": {
+    "armed": 0,
+    "fail": 0,
+    "lop4": 1,
+    "maxidx": 0,
+    "nrec": 6,
+    "nwrite": 0,
+    "snapdone": 1,
+    "stage": 2,
+    "winc": 2,
+    "wstep": 1
+   },
+   "after_lop4_lop0": {
+    "armed": 1,
+    "fail": 56,
+    "lop4": 1,
+    "maxidx": 0,
+    "nrec": 6,
+    "nwrite": 0,
+    "snapdone": 1,
+    "stage": 2,
+    "winc": 2,
+    "wstep": 1
+   },
+   "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t06_s3_lop4_then_lop0",
+   "exit_code": 42,
+   "fail_code": 56,
+   "note": "the second initialisation callback is refused with code 56, the restored state is NOT zeroed, and the first constitutive evaluation is refused by the UEL guard.",
+   "ok": true
+  },
+  "s4_repeated_lop0_restart": {
+   "after_lop0x2": {
+    "armed": 1,
+    "fail": 56,
+    "lop4": 0,
+    "maxidx": 0,
+    "nrec": 0,
+    "nwrite": 0,
+    "snapdone": 0,
+    "stage": 10,
+    "winc": 0,
+    "wstep": 0
+   },
+   "after_lop4": {
+    "armed": 1,
+    "fail": 56,
+    "lop4": 0,
+    "maxidx": 0,
+    "nrec": 0,
+    "nwrite": 0,
+    "snapdone": 0,
+    "stage": 10,
+    "winc": 0,
+    "wstep": 0
+   },
+   "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t06_s4_repeated_lop0_restart",
+   "exit_code": 42,
+   "fail_code": 56,
+   "note": "a repeated LOP=0 latches code 56; the following LOP=4 cannot restore because a failure is already recorded.",
+   "ok": true
+  },
+  "s5_duplicate_lop4": {
+   "after_dup4": {
+    "armed": 1,
+    "fail": 55,
+    "lop4": 1,
+    "maxidx": 0,
+    "nrec": 6,
+    "nwrite": 0,
+    "snapdone": 1,
+    "stage": 2,
+    "winc": 2,
+    "wstep": 1
+   },
+   "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t06_s5_duplicate_lop4",
+   "exit_code": 42,
+   "fail_code": 55,
+   "ok": true
+  },
+  "s6_lop1_before_restoration": {
+   "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t06_s6_lop1_before_restoration",
+   "exit_code": 42,
+   "fail_code": 71,
+   "note": "LOP=1 before any initialisation is refused with code 71.",
+   "ok": true
+  },
+  "s7_failure_then_lop0": {
+   "after_fail_lop0": {
+    "armed": 1,
+    "fail": 32,
+    "lop4": 1,
+    "maxidx": 0,
+    "nrec": 0,
+    "nwrite": 0,
+    "snapdone": 1,
+    "stage": 3,
+    "winc": 0,
+    "wstep": 0
+   },
+   "after_lop4": {
+    "armed": 1,
+    "fail": 32,
+    "lop4": 1,
+    "maxidx": 0,
+    "nrec": 0,
+    "nwrite": 0,
+    "snapdone": 1,
+    "stage": 3,
+    "winc": 0,
+    "wstep": 0
+   },
+   "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t06_s7_failure_then_lop0",
+   "exit_code": 42,
+   "fail_code": 32,
+   "note": "the first failure code (32, torn receipt) survives a further initialisation callback and the UEL refuses to evaluate.",
+   "ok": true
+  },
+  "s8_repeated_lop0_fresh": {
+   "committed_H_after": 0.0009855871327324065,
+   "committed_H_before": 0.0009855871327324065,
+   "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t06_s8_repeated_lop0_fresh",
+   "exit_code": 42,
+   "fail_code": 56,
+   "note": "the second LOP=0 does not zero the committed state and does not reset the write-step / increment bookkeeping.",
+   "ok": true,
+   "post_dup0": {
+    "armed": 1,
+    "fail": 56,
+    "lop4": 0,
+    "maxidx": 6,
+    "nrec": 0,
+    "nwrite": 0,
+    "snapdone": 0,
+    "stage": 1,
+    "winc": 1,
+    "wstep": 1
+   },
+   "pre_dup0": {
+    "armed": 0,
+    "fail": 0,
+    "lop4": 0,
+    "maxidx": 6,
+    "nrec": 0,
+    "nwrite": 0,
+    "snapdone": 0,
+    "stage": 1,
+    "winc": 1,
+    "wstep": 1
+   }
+  }
+ },
+ "superseded_v3_behaviour_on_the_same_sequences": {
+  "s3_lop4_then_lop0": {
+   "v3_evaluates": false,
+   "v3_rc": 42,
+   "v3_silently_accepts_sequence": true
+  },
+  "s4_repeated_lop0_restart": {
+   "v3_evaluates": false,
+   "v3_rc": 0,
+   "v3_silently_accepts_sequence": true
+  },
+  "s8_repeated_lop0_fresh": {
+   "v3_evaluates_after_duplicate_init": true,
+   "v3_rc": 0
+  }
+ },
+ "verdict": "PASS"
+}

@@ -1,0 +1,59 @@
+{
+ "criterion": "registered equivalence criterion: BIT-IDENTICAL element response (SVARS(1..18), RHS, AMATRIX, ENERGY as exact IEEE-754 bit patterns, Z16) plus identical committed state and identical published terminal snapshot against the frozen CE8D5EDC reference and against the accepted V3 publication.",
+ "executor_agent": "AGENT_06",
+ "model": "4 quad phase + 2 tri phase + 4 quad mech + 2 tri mech (6 physical elements): quad and tri, nonzero transferred SVARS, evolving history, accepted increments and a rejected-increment cutback",
+ "note": "this establishes source-level numerical identity of the constitutive response on synthetic inputs. It does not establish native Abaqus equivalence of a restarted analysis.",
+ "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+ "prepared_utc_date": "2026-12-15",
+ "record": "A6_RC03_V4_FOCUSED_EQUIVALENCE_AND_ROLLBACK_REGRESSION",
+ "review_consumed": "HND-C22R-ORCH51-20261215-001",
+ "subcases": {
+  "fresh1": {
+   "committed_lines_compared": 12,
+   "committed_state_identical": true,
+   "eq_lines_frozen": 144,
+   "eq_lines_v4": 144,
+   "frozen_exit": 0,
+   "identical": true,
+   "v4_exit": 0
+  },
+  "fresh2": {
+   "committed_lines_compared": 12,
+   "committed_state_identical": true,
+   "eq_lines_frozen": 144,
+   "eq_lines_v4": 144,
+   "frozen_exit": 0,
+   "identical": true,
+   "v4_exit": 0
+  },
+  "fresh2cb": {
+   "committed_lines_compared": 12,
+   "committed_state_identical": true,
+   "eq_lines_frozen": 144,
+   "eq_lines_v4": 144,
+   "frozen_exit": 0,
+   "identical": true,
+   "v4_exit": 0
+  },
+  "published_snapshot_v4_equals_v3": {
+   "identical": true,
+   "v3_rc": 0,
+   "v3_snapshot_sha256": "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742",
+   "v4_rc": 0,
+   "v4_snapshot_sha256": "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742"
+  },
+  "rejected_increment_rollback": {
+   "committed_at_inc1_equals_committed_at_rejected": true,
+   "committed_changed_after_accepted_inc2": true,
+   "note": "LOP=2 is the only commit event; the rejected increment never calls LOP=2 so the committed image is unchanged"
+  },
+  "snapshot_uses_committed_not_trial": {
+   "caveat": "the clean reference is the fresh2 publication of T04 (same driver sequence)",
+   "clean_snapshot_sha256": "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742",
+   "exit": 0,
+   "identical_to_clean": true,
+   "poisoned_snapshot_sha256": "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742"
+  }
+ },
+ "verdict": "PASS"
+}

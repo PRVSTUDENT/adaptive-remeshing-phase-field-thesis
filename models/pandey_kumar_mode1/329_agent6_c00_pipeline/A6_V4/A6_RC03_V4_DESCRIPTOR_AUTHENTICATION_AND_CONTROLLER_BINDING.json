@@ -1,0 +1,514 @@
+{
+ "descriptor_vs_controller_authentication": {
+  "descriptor": "a declaration of the attempt, written into GETOUTDIR by the controller; it is NOT a credential",
+  "residual": "a fully self-consistent forged bundle (descriptor + sha256 + authorisation + sha256 + a genuine predecessor pair) satisfies every UEL check. The UEL has no secret and cannot distinguish it. Mitigation: filesystem control of the scratch directory, the controller's once-only launch accounting and the sha256 of all five contract files recorded in the authenticated execution receipt.",
+  "what_only_the_controller_enforces": "that the campaign, operation, deck sha256, mesh sha256, pred_reservation and attempt authorization were genuinely granted once, and that the descriptor and authorisation bytes are the ones recorded in the authenticated execution receipt",
+  "what_the_uel_enforces": "structural validity, self-digest against cb_exec_mode_v3.sha256, the compiled source anchor, the measured record marker, the schema, the attempt-authorisation digest and field-by-field agreement, and the full-file SHA-256 of the snapshot and receipt it actually reads"
+ },
+ "executor_agent": "AGENT_06",
+ "finding": "ORCH51-A6-05",
+ "mandatory_bindings": [
+  {
+   "binding": "campaign/operation identity",
+   "descriptor_field": "campaign= , operation=",
+   "enforced_by": "UEL cross-check against the attempt authorisation (code 69); controller authenticity is a controller property"
+  },
+  {
+   "binding": "exact experimental UEL SHA256",
+   "descriptor_field": "uel_sha256= , uel_anchor_sha256=",
+   "enforced_by": "UEL: uel_anchor_sha256 must equal the content-hash anchor compiled into the source (code 65). Controller: uel_sha256 is the exact .for sha256 recorded in the authenticated execution receipt."
+  },
+  {
+   "binding": "exact receiver deck identity",
+   "descriptor_field": "deck_sha256=",
+   "enforced_by": "UEL cross-check descriptor<->authorisation (code 69); the deck sha256 itself is controller-enforced"
+  },
+  {
+   "binding": "exact receiver mesh identity",
+   "descriptor_field": "mesh_sha256=",
+   "enforced_by": "UEL cross-check descriptor<->authorisation (code 69) plus the per-element mesh digest check at the first restored evaluation (code XIT on mismatch) and the nphys binding (PROPS(6) vs descriptor, XIT)"
+  },
+  {
+   "binding": "authentic predecessor job ID / reservation",
+   "descriptor_field": "pred= , pred_reservation=",
+   "enforced_by": "UEL: receipt hold_job must equal pred= (code 35). pred_reservation is cross-checked descriptor<->authorisation (code 69); its authenticity is controller-enforced."
+  },
+  {
+   "binding": "terminal accepted hold step / increment",
+   "descriptor_field": "hold_step= , hold_inc=",
+   "enforced_by": "UEL: must equal the snapshot header values (code 70) which in turn equal the receipt (code 40) and require step == 1"
+  },
+  {
+   "binding": "snapshot path + full byte hash",
+   "descriptor_field": "pred_dir= (path) , snapshot_sha256=",
+   "enforced_by": "UEL: resolved path must equal the receipt's declared dir and snapshot_path (code 39); ISHA256_FILE over the exact snapshot bytes must equal snapshot_sha256 (code 70)"
+  },
+  {
+   "binding": "snapshot schema / compiler-format identity",
+   "descriptor_field": "schema= , marker_bytes=",
+   "enforced_by": "UEL: schema must be A6CBSTATE_v2 (code 67); marker_bytes must equal the measured sequential-unformatted record marker of the active build (code 66)"
+  },
+  {
+   "binding": "authenticated hold acceptance receipt",
+   "descriptor_field": "receipt_sha256=",
+   "enforced_by": "UEL: ISHA256_FILE over the exact receipt bytes must equal receipt_sha256 (code 70) and the receipt must pass its own authentication (codes 31-34, 61)"
+  },
+  {
+   "binding": "attempt-local controller authorization",
+   "descriptor_field": "attempt= , auth_sha256= , auth_digest_file=",
+   "enforced_by": "UEL: cb_attempt_auth_v1.txt must exist, its full-file SHA-256 must equal auth_sha256 and the value in cb_attempt_auth_v1.sha256 (code 68); every mapped field of the authorisation must equal the descriptor (code 69)"
+  }
+ ],
+ "n_failed": 0,
+ "n_subcases": 32,
+ "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+ "prepared_utc_date": "2026-12-15",
+ "record": "A6_RC03_V4_DESCRIPTOR_AUTHENTICATION_AND_CONTROLLER_BINDING",
+ "review_consumed": "HND-C22R-ORCH51-20261215-001",
+ "subcases": {
+  "accept_fresh_full_contract": {
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           1  job=FRESHJ pred=NONE nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_accept_fresh/cb_exec_mode_v3.txt"
+   ],
+   "exit_code": 0,
+   "ok": true,
+   "snapshot_published": true
+  },
+  "accept_restart_full_contract": {
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_accept_restart/cb_exec_mode_v3.txt"
+   ],
+   "exit_code": 0,
+   "ok": true,
+   "rlc_after_lop4": {
+    "armed": 0,
+    "fail": 0,
+    "lop4": 1,
+    "maxidx": 0,
+    "nrec": 6,
+    "nwrite": 0,
+    "snapdone": 1,
+    "stage": 2,
+    "winc": 2,
+    "wstep": 1
+   }
+  },
+  "auth_binding_attempt_mismatch": {
+   "diagnostics": [
+    "A6-MODE: attempt authorisation does not bind the declared descriptor, IERR=           2",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          69  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 69,
+   "observed_code": 69,
+   "ok": true
+  },
+  "auth_binding_job_mismatch": {
+   "diagnostics": [
+    "A6-MODE: attempt authorisation does not bind the declared descriptor, IERR=           2",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          69  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 69,
+   "observed_code": 69,
+   "ok": true
+  },
+  "auth_binding_mode_mismatch": {
+   "diagnostics": [
+    "A6-MODE: attempt authorisation does not bind the declared descriptor, IERR=           2",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          69  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 69,
+   "observed_code": 69,
+   "ok": true
+  },
+  "auth_edited_after_digest": {
+   "diagnostics": [
+    "A6-MODE: attempt authorisation digest mismatch",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          68  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 68,
+   "observed_code": 68,
+   "ok": true
+  },
+  "auth_missing": {
+   "diagnostics": [
+    "A6-MODE: attempt authorisation missing, IERR=           1",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          68  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 68,
+   "observed_code": 68,
+   "ok": true
+  },
+  "auth_no_end_sentinel": {
+   "diagnostics": [
+    "A6-MODE: attempt authorisation does not bind the declared descriptor, IERR=           2",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          69  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 69,
+   "observed_code": 69,
+   "ok": true
+  },
+  "auth_sha_file_missing": {
+   "diagnostics": [
+    "A6-MODE: attempt authorisation digest file unusable, IERR=           1",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          68  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 68,
+   "observed_code": 68,
+   "ok": true
+  },
+  "auth_sha_file_wrong": {
+   "diagnostics": [
+    "A6-MODE: attempt authorisation digest file unusable, IERR=           0",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          68  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 68,
+   "observed_code": 68,
+   "ok": true
+  },
+  "desc_anchor_wrong": {
+   "diagnostics": [
+    "A6-MODE: descriptor does not name this UEL build",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          65  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 65,
+   "observed_code": 65,
+   "ok": true
+  },
+  "desc_edited_after_digest": {
+   "diagnostics": [
+    "A6-MODE: descriptor digest mismatch, declared=C47E73594F37291395D107C61DC7B6B10AAD66660CFE4F0BC684B8B86DE308E8 actual=BCD9991D0C6D1E6D71CF3A9C4CC82BB0E6B8185D4CC93F88D779560B93715151",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          64  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 64,
+   "observed_code": 64,
+   "ok": true
+  },
+  "desc_fresh_with_hold_step": {
+   "diagnostics": [
+    "A6-MODE: descriptor malformed or contradictory",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_desc_fresh_with_hold_step/cb_exec_mode_v3.txt",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 51,
+   "observed_code": 51,
+   "ok": true
+  },
+  "desc_fresh_with_pred": {
+   "diagnostics": [
+    "A6-MODE: descriptor malformed or contradictory",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_desc_fresh_with_pred/cb_exec_mode_v3.txt",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 51,
+   "observed_code": 51,
+   "ok": true
+  },
+  "desc_fresh_with_snapshot_sha": {
+   "diagnostics": [
+    "A6-MODE: descriptor malformed or contradictory",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_desc_fresh_with_snapshot_sha/cb_exec_mode_v3.txt",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 51,
+   "observed_code": 51,
+   "ok": true
+  },
+  "desc_hex_malformed": {
+   "diagnostics": [
+    "A6-MODE: descriptor malformed or contradictory",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_desc_hex_malformed/cb_exec_mode_v3.txt",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 51,
+   "observed_code": 51,
+   "ok": true
+  },
+  "desc_magic_v2_only": {
+   "diagnostics": [
+    "A6-MODE: descriptor malformed or contradictory",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_desc_magic_v2_only/cb_exec_mode_v3.txt",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 51,
+   "observed_code": 51,
+   "ok": true
+  },
+  "desc_marker_bytes_8": {
+   "diagnostics": [
+    "A6-MODE: marker_bytes binding mismatch, declared=           8  measured=           4",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          66  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 66,
+   "observed_code": 66,
+   "ok": true
+  },
+  "desc_missing": {
+   "diagnostics": [
+    "A6-MODE: descriptor missing, IOSTAT=           2",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_desc_missing/cb_exec_mode_v3.txt",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 51,
+   "observed_code": 51,
+   "ok": true
+  },
+  "desc_restart_hold_step_zero": {
+   "diagnostics": [
+    "A6-MODE: descriptor malformed or contradictory",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_desc_restart_hold_step_zero/cb_exec_mode_v3.txt",
+    "A6-FATAL: RC-03 execution mode not authenticated at LOP=4",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           3  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 51,
+   "observed_code": 51,
+   "ok": true
+  },
+  "desc_restart_reservation_none": {
+   "diagnostics": [
+    "A6-MODE: descriptor malformed or contradictory",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_desc_restart_reservation_none/cb_exec_mode_v3.txt",
+    "A6-FATAL: RC-03 execution mode not authenticated at LOP=4",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           3  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 51,
+   "observed_code": 51,
+   "ok": true
+  },
+  "desc_restart_without_pred": {
+   "diagnostics": [
+    "A6-MODE: descriptor malformed or contradictory",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_desc_restart_without_pred/cb_exec_mode_v3.txt",
+    "A6-FATAL: RC-03 execution mode not authenticated at LOP=4",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           3  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 51,
+   "observed_code": 51,
+   "ok": true
+  },
+  "desc_schema_v3": {
+   "diagnostics": [
+    "A6-MODE: snapshot schema identity not supported:A6CBSTATE_v3",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          67  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 67,
+   "observed_code": 67,
+   "ok": true
+  },
+  "desc_sha_file_missing": {
+   "diagnostics": [
+    "A6-MODE: descriptor digest file unusable, IERR=           1  path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_desc_sha_file_missing/cb_exec_mode_v3.sha256",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          64  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 64,
+   "observed_code": 64,
+   "ok": true
+  },
+  "desc_sha_file_wrong": {
+   "diagnostics": [
+    "A6-MODE: descriptor digest mismatch, declared=BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB actual=C47E73594F37291395D107C61DC7B6B10AAD66660CFE4F0BC684B8B86DE308E8",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          64  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 64,
+   "observed_code": 64,
+   "ok": true
+  },
+  "desc_truncated": {
+   "diagnostics": [
+    "A6-MODE: descriptor malformed or contradictory",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_desc_truncated/cb_exec_mode_v3.txt",
+    "A6-FATAL: RC-03 execution mode not authenticated",
+    "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+    "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+    "A6-HARNESS: XIT_CALLED"
+   ],
+   "exit_code": 42,
+   "expect_code": 51,
+   "observed_code": 51,
+   "ok": true
+  },
+  "restart_hold_inc_mismatch": {
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_hold_inc_mismatch/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_hold_inc_mismatch",
+    "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_hold_inc_mismatch"
+   ],
+   "exit_code": 42,
+   "expect_code": 70,
+   "observed_code": 70,
+   "ok": true
+  },
+  "restart_hold_step_mismatch": {
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_hold_step_mismatch/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_hold_step_mismatch",
+    "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_hold_step_mismatch"
+   ],
+   "exit_code": 42,
+   "expect_code": 70,
+   "observed_code": 70,
+   "ok": true
+  },
+  "restart_pair_missing": {
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_pair_missing/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_pair_missing",
+    "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_pair_missing"
+   ],
+   "exit_code": 42,
+   "expect_code": 31,
+   "observed_code": 31,
+   "ok": true
+  },
+  "restart_receipt_hash_mismatch": {
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_receipt_hash_mismatch/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_receipt_hash_mismatch",
+    "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_receipt_hash_mismatch"
+   ],
+   "exit_code": 42,
+   "expect_code": 70,
+   "observed_code": 70,
+   "ok": true
+  },
+  "restart_snapshot_corrupt": {
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_snapshot_corrupt/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_snapshot_corrupt",
+    "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_snapshot_corrupt"
+   ],
+   "exit_code": 42,
+   "expect_code": 19,
+   "observed_code": 19,
+   "ok": true
+  },
+  "restart_snapshot_hash_mismatch": {
+   "diagnostics": [
+    "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+    "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+    "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_snapshot_hash_mismatch/cb_exec_mode_v3.txt",
+    "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_snapshot_hash_mismatch",
+    "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4_u47chi7s\\t05_restart_snapshot_hash_mismatch"
+   ],
+   "exit_code": 42,
+   "expect_code": 70,
+   "observed_code": 70,
+   "ok": true
+  }
+ },
+ "uel_sha256_enforcement": {
+  "uel_anchor_sha256": "UEL-ENFORCED (content hash of the compiled source, code 65)",
+  "uel_sha256": "CONTROLLER-ENFORCED: the UEL cannot read its own source file, so the exact .for sha256 is recorded by the controller in the authenticated execution receipt and cross-checked by the manifests; see T13 declared boundary"
+ },
+ "verdict": "PASS"
+}

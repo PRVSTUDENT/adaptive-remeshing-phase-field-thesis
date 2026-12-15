@@ -1,0 +1,79 @@
+{
+ "boundary": "every entry below is unanswerable offline. Each is tied to an observable and to the stage acceptance criterion that would resolve it.",
+ "executor_agent": "AGENT_06",
+ "finding": "ORCH51-A6-11",
+ "n_questions": 11,
+ "no_offline_defect_relabelled_native_only": true,
+ "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+ "prepared_utc_date": "2026-12-15",
+ "questions": [
+  {
+   "id": "Q1",
+   "observable": "the A6-MODE / A6-RESTORE lines and the sequence of lifecycle dispatches recorded in .msg/.log/unit 7",
+   "question": "Which lifecycle events does Abaqus deliver to UEXTERNALDB for this model, and in which order, for a *RESTART, READ job (LOP=4 only, LOP=0 only, or LOP=0 then LOP=4)? Does LOP=0 ever arrive more than once in one process?",
+   "stage_criterion": "AC3-4 and AC3-5 (stage 3 datacheck): exactly one LOP=4, no A6-FATAL, exactly one A6-RESTORE success line; a repeated LOP=0 would produce code 56 and fail the stage"
+  },
+  {
+   "id": "Q2",
+   "observable": "presence or absence of the A6-MODE line in the stage 1 and stage 3 logs",
+   "question": "Is UEXTERNALDB invoked at all during a datacheck (stage 1 / stage 3)?",
+   "stage_criterion": "AC1-3 and AC3-2: the stage receipt must record UEXTERNALDB_NOT_INVOKED_IN_DATACHECK if the line is absent; the stage still passes only if no A6-FATAL line appears"
+  },
+  {
+   "id": "Q3",
+   "observable": "the first restored committed state (A6-RESTORE digest) vs the stage-2 published digest",
+   "question": "Does Abaqus restore the UEL SVARS vector across restart for this element set, and does it overwrite the KSTEP==1/KINC<=1 SVARS load path?",
+   "stage_criterion": "AC4-3: the restore digest must equal the stage-2 published digest; a mismatch fails the stage"
+  },
+  {
+   "id": "Q4",
+   "observable": "the 'marker_bytes=' field in the A6-SNAPSHOT line and a clean compile of ISHA256_FILE at stage 1",
+   "question": "Is the sequential-unformatted snapshot written by the Abaqus Intel Fortran build byte-compatible with the record-marker size measured at run time, and is ACCESS='STREAM' supported by that compiler for the SHA-256 helper?",
+   "stage_criterion": "AC1-2 (the A6-MODE line reports mrk= 4 or 8) and AC2-8 (the published bytes equal 156 + 88*16335 + 22*marker); a compile failure of the helper is a stage-1 STOP"
+  },
+  {
+   "id": "Q5",
+   "observable": "the 'A6-MODE: resolved descriptor path=' line and the A6-RESTORE resolved paths",
+   "question": "Does GETOUTDIR equal the directory in which the controller stages the five contract files?",
+   "stage_criterion": "AC1-2/AC2-7/AC3-2: the resolved descriptor path must be inside the controller's directory; otherwise the controller must set pred_dir to the absolute predecessor directory"
+  },
+  {
+   "id": "Q6",
+   "observable": ".dat/.msg preprocessor and solver messages",
+   "question": "Does the Abaqus solver accept the *RESTART, READ continuation with NLGEOM=NO, RIKS and the removed MISESERI/MISESAVG indicators?",
+   "stage_criterion": "AC3-1 and AC4-1: clean datacheck and clean solve with no A6-FATAL line"
+  },
+  {
+   "id": "Q7",
+   "observable": "the A6-SNAPSHOT lines, the snapshot header and the receipt fields",
+   "question": "Does the stage-2 hold reach MAXIDX = 16335 and publish a complete snapshot and receipt at C07 scale?",
+   "stage_criterion": "AC2-8 and AC2-9: NREC = MAXIDX = nphys_decl = 16335, step = 1, inc = n_hold, ENDOFRECEIPT present, file_bytes equal to the on-disk size"
+  },
+  {
+   "id": "Q8",
+   "observable": ".sta/.msg LPF and RF2 values, the first forward increment's accepted state",
+   "question": "What are the RIKS restart initial equilibrium, the N_RP RF2 continuity, the LPF trace (as distinct from the cumulative arc length), the displacement scaling, the retained BC set and the first accepted forward increment?",
+   "stage_criterion": "AC4-4 and AC4-5: LPF trace recorded, lambda=0 at the restarted equilibrium, N_RP RF2 inside [0.4345087322112503, 0.4802464932203293]"
+  },
+  {
+   "id": "Q9",
+   "observable": "the measured .res/.mdl/.stt/.prt sizes and the advisory wall time",
+   "question": "What are the measured stage-2 restart-file and snapshot sizes, and therefore are the 5 GB storage proposal and the 04:00:00 / 06:00:00 walltime proposals adequate?",
+   "stage_criterion": "AC2-6 and AC2-12: sizes recorded in the stage-2 receipt; the stage-3/4 manifests may only be released after those values are bound"
+  },
+  {
+   "id": "Q10",
+   "observable": "compiler messages and the stage-4 equivalence against the frozen response",
+   "question": "Does the native build accept the 132-column fixed-form source and the INTEGER*8 SHA-256 helper without warnings that change the constitutive numerics?",
+   "stage_criterion": "AC1-1 (clean compile) and T10 offline bit-identity; a compiler-induced numeric change fails stage 4"
+  },
+  {
+   "id": "Q11",
+   "observable": "NONE - no observable claimed; no physical result is produced by this operation",
+   "question": "Any physical or numerical Case 3 result of any kind.",
+   "stage_criterion": "NOT CLAIMED. No physical result is produced by this operation; the C07 physical gates remain Agent 1 blockers (ORCH48-C07-01)."
+  }
+ ],
+ "record": "A6_RC03_V4_NATIVE_ABAQUS_OPEN_QUESTIONS",
+ "review_consumed": "HND-C22R-ORCH51-20261215-001"
+}

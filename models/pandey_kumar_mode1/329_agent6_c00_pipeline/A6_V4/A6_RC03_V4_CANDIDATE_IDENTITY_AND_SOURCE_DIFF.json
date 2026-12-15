@@ -1,0 +1,110 @@
+{
+ "boundary": "OFFLINE_ONLY: 0 PBS, 0 solver runs, 0 SSH, no staging, no deployment, no production UEL replacement, no production controller change, no automatic retries, no multicore UEL execution, no threshold change.",
+ "executor_agent": "AGENT_06",
+ "immutable_artifact_identities": {
+  "anchor_rule": "SHA-256 of the V4 source bytes with the 64 hex digits assigned to A6_UEL_ANCHOR replaced by 64 '0' characters",
+  "built_from": {
+   "builder": "build/A6_BUILD_RC03_V4_SOURCE.py",
+   "builder_sha256": "178E3E69949C1B8BD3D5FD3CA40DC0E2736440B647140A02250C93F4923A0F87",
+   "frozen_baseline": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+   "frozen_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "bytes": 115132,
+  "identity_role": "RC03_V4_EXPERIMENTAL_IDENTITY__SINGLE_IDENTITY_FOR_ALL_FOUR_STAGES",
+  "lines": 3220,
+  "offline_evidence": "A6_V4/A6_OFFLINE_TEST_RESULTS_V4_RC03.json",
+  "path": "restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for",
+  "record": "A6_RC03_V4_EXPERIMENTAL_IDENTITY",
+  "sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+  "source_diff_from_frozen": {
+   "bytes": 93955,
+   "lines": 2481,
+   "path": "A6_V4/A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_RC03_V4_V1.diff",
+   "sha256": "0C184A36FE0936BD7B5B6F669A7B9E0C4B6C57B454964FAA8686321DF24C5900"
+  },
+  "source_diff_from_v3": {
+   "bytes": 42218,
+   "lines": 1127,
+   "path": "A6_V4/A6_UELL_SOURCE_DIFF_RC03_V3_TO_RC03_V4_V1.diff",
+   "sha256": "C06BA1424A4BED51DC843CB66A80A859FBEB826DA6ABACEA03727CCA5E35491B"
+  },
+  "status": "EXPERIMENTAL_CANDIDATE__OFFLINE_TESTED__NOT_QUALIFIED_FOR_EXECUTION",
+  "superseded_history": {
+   "path": "restart_variant/f42_mixed_uel_restart_aware_v1.for",
+   "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+   "status": "SUPERSEDED_HISTORY__BYTE_PRESERVED__MUST_NOT_RUN"
+  },
+  "supersedes": {
+   "path": "restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+   "sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "status": "ACCEPTED_OFFLINE_PREDECESSOR__BYTE_PRESERVED__MUST_NOT_RUN_AS_V4"
+  },
+  "uel_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA"
+ },
+ "independent_reverification": {
+  "accepted_v3_sha256_expected": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+  "accepted_v3_sha256_recomputed": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+  "frozen_preserved": true,
+  "frozen_production_uel_sha256_expected": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "frozen_production_uel_sha256_recomputed": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "hold_only_deck_expected": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+  "hold_only_deck_preserved": true,
+  "hold_only_deck_sha256_recomputed": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+  "new_v4_identity_created": true,
+  "v1_preserved": true,
+  "v1_superseded_sha256_recomputed": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+  "v3_diff_sha256": "BB0295815E9AF2297F8093945DB6B5B7451DE3B49B598BBFCE30287499F16CC3",
+  "v3_file_not_overwritten": true,
+  "v3_preserved": true
+ },
+ "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+ "prepared_utc_date": "2026-12-15",
+ "preserved_unchanged": [
+  "frozen production UEL CE8D5EDC and all its copies",
+  "restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for (735722C8)",
+  "restart_variant/f42_mixed_uel_restart_aware_v1.for (C1364CE1, must-not-run)",
+  "every V1/V2/V3 record, manifest, diff, test script and result file",
+  "offline_tests/run_c07_rc03_matrix_v3.py, A6_C07RC03_DRIVER.F90, run_t43_matrix.py, A6_T43_DRIVER.F90, A6_HARNESS_STUBS.F90, ABA_PARAM.INC",
+  "hold_only_deck, hold_gate_candidate, all files of Agents 1-5"
+ ],
+ "record": "A6_RC03_V4_CANDIDATE_IDENTITY_AND_SOURCE_DIFF",
+ "regenerated_manifests": {
+  "index": "A6_QUAL_V1_STAGE_MANIFESTS_V4_ALT_A1/ALT_A1_V4_MANIFEST_INDEX.json",
+  "package": "A6_QUAL_V1_STAGE_MANIFESTS_V4_ALT_A1"
+ },
+ "review_consumed": "HND-C22R-ORCH51-20261215-001",
+ "source_change_decision": {
+  "decision": "NEW_IDENTITY_REQUIRED",
+  "defects": [
+   {
+    "evidence": "T06 s8: the accepted V3 executable evaluates the next increment after a duplicate initialisation callback and accepts the sequence (rc 0); the V4 executable records code 56, keeps the committed image and refuses the UEL.",
+    "finding": "ORCH51-A6-03",
+    "fix": "V4-C2",
+    "id": "V4-DEFECT-01",
+    "summary": "the LOP=0 branch unconditionally called IZERO_STATE and reset RL_STAGE/RL_NREC/RL_MAXIDX/RL_WSTEP/RL_WINC/RL_SNAPDONE and re-opened the energy CSV. A second LOP=0 in an already initialised process therefore erased the committed image and the write bookkeeping and silently restored a fresh zero state."
+   },
+   {
+    "evidence": "T08: the V3 executable publishes E_FRAC(phys6)=0.0018302613616406253 (the rejected value) while the V4 executable publishes 0.001829496201640625 (the accepted committed value).",
+    "finding": "ORCH51-A6-07",
+    "fix": "V4-C3/C4/C6/C9/C10/C14/C15/C16",
+    "id": "V4-DEFECT-02",
+    "summary": "the four energy arrays had no accepted-increment commit, so a value produced by a rejected increment could reach the published terminal checkpoint when that element is not re-evaluated in the accepted increment."
+   },
+   {
+    "evidence": "T05: 30 rejection subcases, each with a distinct fail-closed code.",
+    "finding": "ORCH51-A6-05",
+    "fix": "V4-C20 (descriptor v3 + attempt authorisation + full-file SHA-256 bindings)",
+    "id": "V4-DEFECT-03",
+    "summary": "the v2 execution-mode descriptor carried no controller binding at all: a copied, edited or self-consistent but unauthorised descriptor permitted restart."
+   },
+   {
+    "evidence": "T09 + T04 (no .tmp left; code 57 is defence in depth).",
+    "finding": "ORCH51-A6-06",
+    "fix": "V4-C8/C11/C12 (temporary receipt, re-authentication, copy, re-authentication)",
+    "id": "V4-DEFECT-04",
+    "summary": "the receipt was published directly to its final name with no pre-publication self-authentication and no guard against a receipt already existing at publication time."
+   }
+  ],
+  "reason": "four offline defects were found in the accepted 735722C8 source and are fixed only in the new identity"
+ }
+}
