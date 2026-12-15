@@ -1,0 +1,460 @@
+{
+ "architecture_feasibility_gate": {
+  "agent6_reference": {
+   "blocker": "BLK-A6-01",
+   "findings": [
+    "A6R-01",
+    "A6R-02",
+    "A6R-03",
+    "A6R-04",
+    "A6R-05",
+    "A6R-06"
+   ],
+   "interface_defect": "BLK-A6-03",
+   "record": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_C07_RESTART_FEASIBILITY_EVIDENCE.json"
+  },
+  "envelope_architecture": "SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1",
+  "forward_phase_prepare_result": {
+   "issues": [
+    {
+     "category": "ARCHITECTURE_NOT_ADMISSIBLE_UNDER_FROZEN_UEL",
+     "detail": "Phase FORWARD is NOT admissible under frozen CE8D5EDC: Agent 6 BLK-A6-01 / A6R-01..A6R-04 - UEXTERNALDB(LOP=0) zeroes COMMON /CB_STATE_TRANS/ and the only SVARS reload is gated KSTEP==1 & KINC<=1 (false in a Step-2 *RESTART, READ). A post-run inspection is not hold enforcement."
+    }
+   ],
+   "ok": false
+  },
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "full_cycle_prepare_result": {
+   "ok": false,
+   "reason": "SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1 is NOT admissible under frozen CE8D5EDC: BLK-A6-01 (Agent 6 models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_C07_RESTART_FEASIBILITY_EVIDENCE.json, findings A6R-01..A6R-04). UEXTERNALDB(LOP=0) zeroes COMMON /CB_STATE_TRANS/ and the only SVARS reload is gated KSTEP==1 & KINC<=1, so a Step-2 *RESTART, READ forward continuation loses the committed history field H. The hold-only phase is feasible (A6R-05) but the forward phase is blocked; do not treat the derived phase plan for this architecture as an executable campaign."
+  },
+  "gate_category": "ARCHITECTURE_NOT_ADMISSIBLE_UNDER_FROZEN_UEL",
+  "gate_detail": "SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1 is NOT admissible under frozen CE8D5EDC: BLK-A6-01 (Agent 6 models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_C07_RESTART_FEASIBILITY_EVIDENCE.json, findings A6R-01..A6R-04). UEXTERNALDB(LOP=0) zeroes COMMON /CB_STATE_TRANS/ and the only SVARS reload is gated KSTEP==1 & KINC<=1, so a Step-2 *RESTART, READ forward continuation loses the committed history field H. The hold-only phase is feasible (A6R-05) but the forward phase is blocked; do not treat the derived phase plan for this architecture as an executable campaign."
+ },
+ "authorization_label": {
+  "classification": "SYNTHETIC_OFFLINE_TEST_IDENTITY_NOT_A_DECISION_A_GRANT",
+  "identity": "F7E0D1B377D4D893FB3A9B72836D3C0CCF2C5E4BDDD0961C45264CAFAF7C0370",
+  "manifest_datacheck_authorized": false,
+  "manifest_solve_authorized": false,
+  "manifest_submission_authorized": false,
+  "pbs_consumed": 0
+ },
+ "bounded_offline_boundaries": {
+  "boundary_call_log": {
+   "harvester_calls": [
+    "OFFLINE-BOUNDED-MOCK-PBS-0001"
+   ],
+   "poller_calls": [
+    "OFFLINE-BOUNDED-MOCK-PBS-0001"
+   ],
+   "runner_calls": [
+    [
+     "powershell",
+     "-NoProfile",
+     "-ExecutionPolicy",
+     "Bypass",
+     "-File",
+     "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a5v5_trace_repo\\scripts\\hpc\\Invoke-Mode1Execution.ps1",
+     "-ManifestPath",
+     "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a5v5_trace_repo\\models\\pandey_kumar_mode1\\328_agent5_case3_e2e_campaign\\bounded_campaign\\prepared\\cycle_07\\manifest_HOLD_DC\\A5_V5_C3_A5_V5_OFFLINE_BOUNDED_C07_HOLD_DC_MANIFEST.json"
+    ]
+   ]
+  },
+  "harvest": {
+   "external_boundary_mock": true,
+   "label": "RECORDED_FIXTURE_REUSE_NOT_A_NEW_JOB_RESULT",
+   "verified_artifacts": {
+    "C06_terminal_state.json": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE"
+   }
+  },
+  "harvester_is_mock": true,
+  "mocked_external_boundaries_only": [
+   "runner (PowerShell/qsub subprocess)",
+   "poller (scheduler state)",
+   "harvester (Abaqus ODB subprocess)"
+  ],
+  "poll": {
+   "Exit_status": 0,
+   "external_boundary_mock": true,
+   "job_state": "F"
+  },
+  "poller_is_mock": true,
+  "runner_is_mock": true,
+  "submission": {
+   "command": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a5v5_trace_repo\\scripts\\hpc\\Invoke-Mode1Execution.ps1",
+    "-ManifestPath",
+    "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a5v5_trace_repo\\models\\pandey_kumar_mode1\\328_agent5_case3_e2e_campaign\\bounded_campaign\\prepared\\cycle_07\\manifest_HOLD_DC\\A5_V5_C3_A5_V5_OFFLINE_BOUNDED_C07_HOLD_DC_MANIFEST.json"
+   ],
+   "command_display": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a5v5_trace_repo\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a5v5_trace_repo\\models\\pandey_kumar_mode1\\328_agent5_case3_e2e_campaign\\bounded_campaign\\prepared\\cycle_07\\manifest_HOLD_DC\\A5_V5_C3_A5_V5_OFFLINE_BOUNDED_C07_HOLD_DC_MANIFEST.json",
+   "external_boundary_mock": true,
+   "manifest_sha256": "D0A0F7DB7BB3C482F8C37EC101B2D647007AF0FCDC00BD72394EE1B68030953F",
+   "pbs_job_id": "OFFLINE-BOUNDED-MOCK-PBS-0001"
+  }
+ },
+ "committed_record_authentication": [
+  {
+   "detail": "C06 terminal state sha F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+   "id": "DONOR_STATE_HASH_EQUALS_COMMITTED_MANIFEST",
+   "ok": true
+  },
+  {
+   "detail": "C07 deck sha 684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+   "id": "C07_DECK_HASH_EQUALS_COMMITTED_MANIFEST",
+   "ok": true
+  },
+  {
+   "detail": "C07 PHYS sha 0BE1B66C77EA92E0A6707DA0BF8880A5F3F01F88069893051032781105ADD64F",
+   "id": "C07_RECEIVER_MESH_HASH_EQUALS_COMMITTED_MANIFEST",
+   "ok": true
+  },
+  {
+   "detail": "case3_single_job_orchestrator.py sha 18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1",
+   "id": "QUALIFIED_TRANSFER_CODE_IDENTITY",
+   "ok": true
+  },
+  {
+   "detail": "f42_mixed_uel.for sha CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6, 29722 bytes, 907 lines",
+   "id": "FROZEN_UEL_HASH",
+   "ok": true
+  },
+  {
+   "detail": "C06 donor deck D:\\Master thesis\\Adaptive remeshing\\models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE6.inp sha CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0",
+   "id": "DONOR_C06_DECK_MESH_PRESENT",
+   "ok": true
+  }
+ ],
+ "execution_scope": "OFFLINE_ONLY; 0 PBS; scheduler and Abaqus subprocess boundaries mocked",
+ "frozen_uel_source_verification": {
+  "check_count": 23,
+  "checks": [
+   {
+    "id": "UEL_HASH_IDENTITY",
+    "line": null,
+    "ok": true
+   },
+   {
+    "id": "UEXTERNALDB_LOP0_ZEROS_COMMON",
+    "line": 91,
+    "ok": true
+   },
+   {
+    "id": "UEXTERNALDB_LOP0_ZEROS_H",
+    "line": 98,
+    "ok": true
+   },
+   {
+    "id": "UEXTERNALDB_LOP1_TRIAL_FROM_COMMITTED",
+    "line": 115,
+    "ok": true
+   },
+   {
+    "id": "UEXTERNALDB_LOP2_COMMITTED_FROM_TRIAL",
+    "line": 124,
+    "ok": true
+   },
+   {
+    "id": "INIT_GATE_KSTEP1_KINC1",
+    "line": 249,
+    "ok": true
+   },
+   {
+    "id": "QUAD_INIT_READS_SVARS_9_12",
+    "line": 252,
+    "ok": true
+   },
+   {
+    "id": "TRI_INIT_READS_SVARS_7_9",
+    "line": 257,
+    "ok": true
+   },
+   {
+    "id": "QUAD_WRITE_H_SVARS_9_12",
+    "line": 380,
+    "ok": true
+   },
+   {
+    "id": "QUAD_WRITE_D_AVG_SVARS_13_14",
+    "line": 384,
+    "ok": true
+   },
+   {
+    "id": "QUAD_WRITE_DEG_SVARS_15",
+    "line": 386,
+    "ok": true
+   },
+   {
+    "id": "TRI_WRITE_SVARS_7_IS_D_AVG",
+    "line": 662,
+    "ok": true
+   },
+   {
+    "id": "TRI_WRITE_H_SVARS_8_9_16",
+    "line": 663,
+    "ok": true
+   },
+   {
+    "id": "TRI_READS_ONLY_H_1",
+    "line": 623,
+    "ok": true
+   },
+   {
+    "id": "UMAT_STATEV_1_D",
+    "line": 893,
+    "ok": true
+   },
+   {
+    "id": "UMAT_STATEV_2_H",
+    "line": 894,
+    "ok": true
+   },
+   {
+    "id": "UMAT_STATEV_14_D",
+    "line": 895,
+    "ok": true
+   },
+   {
+    "id": "UMAT_STATEV_16_H",
+    "line": 899,
+    "ok": true
+   },
+   {
+    "id": "MECH_QUAD_READS_PHASE_TRIAL",
+    "line": 408,
+    "ok": true
+   },
+   {
+    "id": "MECH_HIST_MAX_RULE",
+    "line": 530,
+    "ok": true
+   },
+   {
+    "id": "LRESTART_UNUSED_IN_LOGIC",
+    "line": [
+     63,
+     81
+    ],
+    "ok": true
+   },
+   {
+    "id": "NO_RESTART_RESTORATION_BRANCH",
+    "line": [],
+    "ok": true
+   },
+   {
+    "id": "TRIANGLE_ASYMMETRY_CONFIRMED",
+    "line": null,
+    "ok": true
+   }
+  ],
+  "failed_checks": [],
+  "verified": true
+ },
+ "hold_only_preparation": {
+  "hold_dc": {
+   "files": {
+    "HOLD_ONLY_C07.inp": "7cb9e80ddbae1bb0d732d0aacd7e0825e5e91f02386a2e1ec08ea664986f7c12",
+    "INIT_BLOCK_C07.txt": "887492b0d2bde9706ade289b675912ccdea2fbedf0dbdbc1cd260c8a218c7441",
+    "STATE_TRANSFER_C07.json": "585dd1d5017b3e035763d1aa0e2bcfc0e25cc14ebfa3b2c5b0edd97e561ddded",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6"
+   },
+   "input_deck_sha256": "7CB9E80DDBAE1BB0D732D0AACD7E0825E5E91F02386A2E1EC08EA664986F7C12",
+   "job_id": "C3-A5-V5-OFFLINE-BOUNDED-C07-HOLD_DC",
+   "manifest_sha256": "D0A0F7DB7BB3C482F8C37EC101B2D647007AF0FCDC00BD72394EE1B68030953F",
+   "phase": "HOLD",
+   "verified_files_count": 4
+  },
+  "hold_only_deck": {
+   "agent6_recorded_preview_sha256": "7CB9E80DDBAE1BB0D732D0AACD7E0825E5E91F02386A2E1EC08EA664986F7C12",
+   "matches_agent6_preview": true,
+   "produced_sha256": "7CB9E80DDBAE1BB0D732D0AACD7E0825E5E91F02386A2E1EC08EA664986F7C12"
+  },
+  "hold_solve": {
+   "files": {
+    "HOLD_ONLY_C07.inp": "7cb9e80ddbae1bb0d732d0aacd7e0825e5e91f02386a2e1ec08ea664986f7c12",
+    "INIT_BLOCK_C07.txt": "887492b0d2bde9706ade289b675912ccdea2fbedf0dbdbc1cd260c8a218c7441",
+    "STATE_TRANSFER_C07.json": "585dd1d5017b3e035763d1aa0e2bcfc0e25cc14ebfa3b2c5b0edd97e561ddded",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6"
+   },
+   "input_deck_sha256": "7CB9E80DDBAE1BB0D732D0AACD7E0825E5E91F02386A2E1EC08EA664986F7C12",
+   "job_id": "C3-A5-V5-OFFLINE-BOUNDED-C07-HOLD_SOLVE",
+   "manifest_sha256": "6FC7AFB7AEC3A604619C4D3FA7A1CF81BFF1B724CA500D879C9BC9B723E6460C",
+   "phase": "HOLD",
+   "solve_preconditions_validated": true,
+   "validated_manifest_sha256": "6FC7AFB7AEC3A604619C4D3FA7A1CF81BFF1B724CA500D879C9BC9B723E6460C"
+  }
+ },
+ "inputs": {
+  "c06_terminal_state": {
+   "extraction_channel": "companion UMAT STATEV (SDV1=d, SDV2=H)",
+   "path_label": "session scratchpad C06_terminal_state.json",
+   "recorded_as": "donor_terminal_state_sha256 in committed C3_PROSP_C07_PREPARATION_MANIFEST.json",
+   "sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE"
+  },
+  "donor_mesh": {
+   "path_label": "PK_METHOD_C_CASE3_CYCLE6.inp",
+   "sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0"
+  },
+  "frozen_uel": {
+   "bytes": 29722,
+   "lines": 907,
+   "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+   "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "generation_record": {
+   "sha256": "3F035D9458296D63BC66556A33E06359D077F6410D4EFA66892AFBD86154173D"
+  },
+  "preparation_manifest": {
+   "sha256": "5173EA6FB07E03672B3E9328EC4D8FBFD4A2267F5EA0B7AA7A0A736DF4A3DACE"
+  },
+  "qualified_transfer_code": {
+   "path_label": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+   "sha256": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1"
+  },
+  "receiver_deck": {
+   "path_label": "PK_METHOD_C_CASE3_CYCLE7.inp",
+   "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366"
+  },
+  "receiver_mesh": {
+   "path_label": "PK_METHOD_C_CASE3_CYCLE7_PHYS.inp",
+   "sha256": "0BE1B66C77EA92E0A6707DA0BF8880A5F3F01F88069893051032781105ADD64F"
+  }
+ },
+ "not_established": [
+  "No Abaqus, PowerShell, qsub or guarded ssh process was started; the scheduler and ODB extraction boundaries are mocked.",
+  "No hold acceptance is claimed: the harvest fixture is a recorded-state reuse label, not a numerical result of a new hold job.",
+  "The forward *RESTART, READ route is NOT admissible under frozen CE8D5EDC (BLK-A6-01); only the hold-only phase was prepared.",
+  "Manifest artifacts live in a scratchpad work directory; nothing was submitted and no production deployment is implied."
+ ],
+ "operation_id": "A5_CASE3_AUTHENTIC_STATE_ABI_AND_CONCRETE_BACKEND_V5",
+ "production_equivalent_command": {
+  "entrypoint_argv": [
+   "powershell",
+   "-NoProfile",
+   "-ExecutionPolicy",
+   "Bypass",
+   "-File",
+   "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a5v5_trace_repo\\scripts\\hpc\\Invoke-Mode1Execution.ps1",
+   "-ManifestPath",
+   "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a5v5_trace_repo\\models\\pandey_kumar_mode1\\328_agent5_case3_e2e_campaign\\bounded_campaign\\prepared\\cycle_07\\manifest_HOLD_DC\\A5_V5_C3_A5_V5_OFFLINE_BOUNDED_C07_HOLD_DC_MANIFEST.json"
+  ],
+  "entrypoint_display": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a5v5_trace_repo\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a5v5_trace_repo\\models\\pandey_kumar_mode1\\328_agent5_case3_e2e_campaign\\bounded_campaign\\prepared\\cycle_07\\manifest_HOLD_DC\\A5_V5_C3_A5_V5_OFFLINE_BOUNDED_C07_HOLD_DC_MANIFEST.json",
+  "job_command_shape": "guarded ssh qsub shape (never executed offline)",
+  "manifest_parameter": "A5_V5_C3_A5_V5_OFFLINE_BOUNDED_C07_HOLD_DC_MANIFEST.json",
+  "manifest_self_hash_policy": "SHA256(canonical JSON, manifest_self_sha256=\"\", sort_keys, separators (, :), ensure_ascii)"
+ },
+ "receiver_initialization": {
+  "abi_version": "A5_CASE3_STATE_ABI_V1",
+  "committed_c07_deck_ic_layout_verification": {
+   "checked_quads": 15938,
+   "checked_tris": 397,
+   "frozen_consumed_slots_quad_1based": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "frozen_consumed_slots_tri_1based": [
+    7,
+    8,
+    9
+   ],
+   "issue_count": 0,
+   "phase_quad_elements": 15938,
+   "phase_tri_elements": 397,
+   "tri_records_where_init_slot7_equals_d_avg": 21,
+   "tri_records_with_init_slot7_equal_slot8": 397,
+   "valid": true
+  },
+  "generated_records_vs_committed_deck": {
+   "all_within_tolerance": true,
+   "atol": 0.0001,
+   "deck_records": 16335,
+   "generated_records": 16335,
+   "matching_within_tolerance": 16335,
+   "max_abs_diff_per_slot_1based": {
+    "1": 4.997482483393156e-09,
+    "10": 4.985351552022621e-06,
+    "11": 4.937385796210947e-06,
+    "12": 4.595646942107123e-06,
+    "13": 4.997482483393156e-09,
+    "14": 4.997482483393156e-09,
+    "15": 4.999878400191449e-09,
+    "16": 4.494039259839155e-06,
+    "17": 0.0,
+    "18": 0.0,
+    "2": 4.997482483393156e-09,
+    "3": 4.997482483393156e-09,
+    "4": 4.997482483393156e-09,
+    "5": 4.494039259839155e-06,
+    "6": 4.985351552022621e-06,
+    "7": 4.937385796210947e-06,
+    "8": 4.595646942107123e-06,
+    "9": 4.494039259839155e-06
+   },
+   "mismatched_count": 0,
+   "missing_in_generated": 0
+  },
+  "init_block": {
+   "sha256": "887492B0D2BDE9706ADE289B675912CCDEA2FBEDF0DBDBC1CD260C8A218C7441"
+  }
+ },
+ "record": "A5_DONOR_TO_RECEIVER_TRACE_V1",
+ "state_transfer": {
+  "counts": {
+   "quad_records": 15938,
+   "total_records": 16335,
+   "tri_records": 397
+  },
+  "coverage": {
+   "receiver_nodes": 16364,
+   "recip_d_max": 0.9999506240618652,
+   "recip_d_min": 3.056193165207349e-08,
+   "recip_h_max": 229.89976501464844,
+   "recip_h_min": 0.0
+  },
+  "determinism_verified": true,
+  "digests": {
+   "init_records": "336D106739D10F7177AAAE955AC9B5E25C6614C65CE124DA9EAC955AB1312408",
+   "recip_d": "C537A367A7AAB210D4E3F1959B574F53E72F316351AE6EAB19C152166FAC70B1",
+   "recip_h_gp": "B5024BD1B8A85B836A58AA61308471D3925FA9B23D8E2986994328DFF354FCB3",
+   "recip_u": "B9C56EFCBA44BA3D72B0F9ABB04BB998E6389B8A44933BE809D139E8AD479642"
+  },
+  "expected_digests_independent_reproduction": {
+   "recip_d": "C537A367A7AAB210D4E3F1959B574F53E72F316351AE6EAB19C152166FAC70B1",
+   "recip_h_gp": "B5024BD1B8A85B836A58AA61308471D3925FA9B23D8E2986994328DFF354FCB3",
+   "recip_u": "B9C56EFCBA44BA3D72B0F9ABB04BB998E6389B8A44933BE809D139E8AD479642"
+  },
+  "state_transfer_record_sha256": "585DD1D5017B3E035763D1AA0E2BCFC0E25CC14EBFA3B2C5B0EDD97E561DDDED",
+  "transfer_code": {
+   "path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a5v5_trace_repo\\models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+   "sha256": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1"
+  },
+  "triangle_asymmetry": {
+   "abs_error_d_avg_vs_H": {
+    "fraction_above_1e-4": 0.947103274559194,
+    "max": 62.01875207680125,
+    "max_case": {
+     "d_avg": 0.9339357827339648,
+     "element": 16293,
+     "h": 62.95268785953522
+    },
+    "median": 0.032177864717811346,
+    "min": 4.556760779896617e-06,
+    "n_above_1e-4": 376
+   },
+   "correct_h_slots_1based": [
+    8,
+    9,
+    16
+   ],
+   "naive_copy_effective_h_slot7_is_d_avg": true,
+   "triangles": 397
+  }
+ }
+}

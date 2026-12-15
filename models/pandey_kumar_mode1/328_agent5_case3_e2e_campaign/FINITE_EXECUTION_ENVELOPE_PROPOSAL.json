@@ -15,7 +15,16 @@
  "phase_based_job_accounting": {
   "model": "PHASE_BASED_DERIVED_REQUIRED_JOBS_V1 (campaign_engine.derive_cycle_job_plan / derive_campaign_accounting)",
   "replaces": "fixed 2-submissions-per-cycle (DATACHECK + combined SOLVE) assumption",
-  "admissible_architecture_selected": "SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1",
+  "admissible_architecture_selected": "NONE_UNDER_FROZEN_CE8D5EDC (see architecture_feasibility_gate)",
+  "accounting_architecture_example": "SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1 (accounting only, NOT admissible under frozen CE8D5EDC)",
+  "architecture_feasibility_gate": {
+   "record": "A5_ARCHITECTURE_FEASIBILITY_GATE_V1.json",
+   "function": "campaign_engine.evaluate_architecture_feasibility",
+   "frozen_uel_separate_route": "NOT_ADMISSIBLE: Agent 6 BLK-A6-01 / A6R-01..A6R-04 (COMMON zeroed at LOP=0, LRESTART unused, SVARS reload gated KSTEP==1 -> Step-2 *RESTART, READ loses H)",
+   "combined_deck": "NOT_QUALIFIED: no qualified pre-Step-2 hold-enforcement predicate",
+   "hold_only_phase": "FEASIBLE (Agent 6 A6R-05) but does not advance the campaign past Step-1",
+   "effect": "No derived counting scenario below is an executable campaign; production preparation is refused before manifest construction."
+  },
   "per_adaptive_cycle_derived": {
    "minimum_solve_launches": 2,
    "slots_under_full_qualification": ["HOLD_DC", "HOLD_SOLVE", "FORWARD_DC", "FORWARD_SOLVE"],

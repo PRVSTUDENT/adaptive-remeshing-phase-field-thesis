@@ -24,5 +24,8 @@
  "mpc_kinematic_error_mm": 1e-12,
  "damage_feasibility_tol": 1e-7,
  "no_healing_max": -1e-7,
- "accounting_note": "ORCH42-09 corrected finite accounting model, derived from the admissible separate hold-only + authenticated restart workflow: HOLD_DC + HOLD_SOLVE + FORWARD_DC + FORWARD_SOLVE = 4 phase jobs per adaptive cycle x 8 cycles = 32 PBS. This is a derived requirement, NOT an authorization: authorization_sha256 is a zero placeholder and authorized_pbs is 0. The provisional 18-PBS / 2-launches-per-cycle assumption is invalidated because it relies on the inadmissible combined deck; see PHASE_JOB_ACCOUNTING_MODEL_V1.json."
+ "accounting_note": "ORCH42-09 corrected finite accounting model, derived from the admissible separate hold-only + authenticated restart workflow: HOLD_DC + HOLD_SOLVE + FORWARD_DC + FORWARD_SOLVE = 4 phase jobs per adaptive cycle x 8 cycles = 32 PBS. This is a derived requirement, NOT an authorization: authorization_sha256 is a zero placeholder and authorized_pbs is 0. The provisional 18-PBS / 2-launches-per-cycle assumption is invalidated because it relies on the inadmissible combined deck; see PHASE_JOB_ACCOUNTING_MODEL_V1.json.",
+ "architecture_feasibility_status": "NOT_ADMISSIBLE_UNDER_FROZEN_CE8D5EDC",
+ "architecture_feasibility_record": "A5_ARCHITECTURE_FEASIBILITY_GATE_V1.json",
+ "architecture_feasibility_note": "ORCH44-A5-15: the 32-PBS figure is accounting only. Under frozen CE8D5EDC the separate hold + authenticated restart route is NOT admissible (Agent 6 BLK-A6-01, A6_C07_RESTART_FEASIBILITY_EVIDENCE.json sha256 8C31BDD5...): the frozen UEL zeroes COMMON /CB_STATE_TRANS/ at LOP=0 and reloads SVARS only when KSTEP==1, so the Step-2 *RESTART, READ forward loses the committed history H. The engine enforces evaluate_architecture_feasibility() before any production preparation; this envelope is PROPOSED_NOT_AUTHORIZED and executable by no route."
 }

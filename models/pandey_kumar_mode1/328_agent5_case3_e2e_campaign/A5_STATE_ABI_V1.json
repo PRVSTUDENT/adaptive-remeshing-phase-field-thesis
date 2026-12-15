@@ -1,0 +1,714 @@
+{
+ "abi_version": "A5_CASE3_STATE_ABI_V1",
+ "agent6_alignment": {
+  "abi_module": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/state_abi.py",
+  "abi_record": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/A5_STATE_ABI_V1.json",
+  "agent6_records_consumed": [
+   "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_C07_RESTART_FEASIBILITY_EVIDENCE.json",
+   "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_HOLD_FORWARD_DECOMPOSITION_PROPOSAL.json"
+  ],
+  "hold_phase_state_identity": "hold job terminal state extraction uses the companion UMAT STATEV channel (STATEV1=d, STATEV2=H) which is type-uniform and triangle-safe",
+  "quad_rules": "terminal H for JTYPE 1 = SVARS(9..12) (== 5..8); init writes H into slots 9..12 (duplicated into 5..8 in the C07 convention)",
+  "restart_reload_rule_if_a_new_uel_is_ever_qualified": "use the WRITE layout for reload (quad SVARS 9..12; tri SVARS 8/9/16; never SVARS(7) for triangles); CE8D5EDC itself has no restart restoration path",
+  "status": "AGENT_6_FILES_READ_ONLY_NOT_MODIFIED",
+  "triangle_extract_rule": "terminal H for JTYPE 3 = SVARS(8) (== SVARS(9) == SVARS(16)) or UMAT STATEV(2)/STATEV(16); NEVER SVARS(7) which is D_AVG",
+  "triangle_init_rule": "write H into initialization slots 7, 8, 9 (slots 5..9 for the C07 deck convention); slot 7 MUST be H, not d_avg"
+ },
+ "agent6_cross_reference": {
+  "blocker": "BLK-A6-01 (frozen CE8D5EDC restart history loss)",
+  "evidence_record": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_C07_RESTART_FEASIBILITY_EVIDENCE.json",
+  "findings": [
+   "A6R-01",
+   "A6R-02",
+   "A6R-04",
+   "A6R-05",
+   "A6R-06"
+  ],
+  "interface_defect": "BLK-A6-03 (triangle SDV layout asymmetry)"
+ },
+ "c07_deck_initial_conditions": {
+  "checked_quads": 15938,
+  "checked_tris": 397,
+  "conclusion": "C07 *INITIAL CONDITIONS is consistent with the frozen-UEL init read: quad H in slots 9..12, tri H in slots 7..9 (only slot 7 used). The terminal WRITE layout of JTYPE 3 (SVARS(7)=D_AVG) differs from this init layout; C06->C07 mapping writes H into slots 7..9, never D_AVG.",
+  "deck_path": "D:\\Master thesis\\Adaptive remeshing\\models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+  "deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+  "ic_meta": {
+   "deck_path": "D:\\Master thesis\\Adaptive remeshing\\models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+   "ic_block_end_line_1based": 114425,
+   "ic_header_line_1based": 65420,
+   "records": 16335,
+   "total_deck_lines": 114513
+  },
+  "issue_count": 0,
+  "issues_sample": [],
+  "phase_quad_elements": 15938,
+  "phase_tri_elements": 397,
+  "quad_records_consistent": 15938,
+  "tri_records_where_init_slot7_equals_d_avg": 21,
+  "tri_records_with_init_slot7_equal_slot8": 397,
+  "valid": true
+ },
+ "channel_summary": {
+  "companion_umat_statev": "uniform: STATEV(1)=d, STATEV(2)=H, STATEV(14)=d, STATEV(15)=g, STATEV(16)=H, STATEV(17)=E_frac, STATEV(18)=E_elas, STATEV(19)=psi_f, STATEV(20)=psi_e",
+  "triangle_asymmetry": "terminal SVARS(7)=D_AVG vs fresh init SVARS(7..9)=H; extract H from SVARS(8) (or 9/16) or STATEV(2)/STATEV(16); write H into init slots 7,8,9",
+  "uel_svars_write_layout": "per-JTYPE terminal extraction (see terminal_extraction_uel_svars)"
+ },
+ "default_k_residual": 1e-07,
+ "frozen_uel": {
+  "relative_path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+  "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+ },
+ "init_record_width": 18,
+ "jtypes": {
+  "1": {
+   "active_dofs": [
+    3
+   ],
+   "c07_initial_record_18": {
+    "frozen_consumed_slots_1based": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "layout": "d_avg x4 | H_gp1..4 | H_gp1..4 | d_avg,d_avg,g(d) | H_pt1 | 0,0"
+   },
+   "fresh_initialization": {
+    "gate": "IF (KSTEP .EQ. 1 .AND. KINC .LE. 1)",
+    "gate_lines": "UEL L248-262",
+    "notes": "Quad history GP indices 1..4 map to SVARS 9..12. SVARS 5..8 are also H in the write layout and are duplicated from 9..12 in the existing C07 *INITIAL CONDITIONS convention; the frozen UEL does NOT read 5..8 at initialization.",
+    "phase_d_read_from_svars": "NONE (d rebuilt from nodal U each call)",
+    "read_expression": "SV_H_COMMITTED/TRIAL(PHYSIDX,KPT=1..4) = SVARS(8+KPT)",
+    "reads_svars_1based": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "slot_map": {
+     "10": "SV_H(:,2) = H at Gauss point 2",
+     "11": "SV_H(:,3) = H at Gauss point 3",
+     "12": "SV_H(:,4) = H at Gauss point 4",
+     "9": "SV_H(:,1) = H at Gauss point 1"
+    }
+   },
+   "gauss_points_used": 4,
+   "jtype": 1,
+   "name": "PHASE_QUAD",
+   "ndofel": 4,
+   "nodes": 4,
+   "phase_d_source": "nodal DOF U(1..4); D_AVG = 0.25*(U1+U2+U3+U4)",
+   "restart_restoration": {
+    "reason": "UEXTERNALDB(LOP=0) zeroes COMMON (L88-101); LRESTART is never referenced outside the subroutine/declaration lines; the only SVARS->H reload is gated KSTEP==1 & KINC<=1, false in a Step-2 *RESTART, READ continuation (Agent 6 A6R-01/A6R-02/BLK-A6-01).",
+    "required_slots_if_a_restart_aware_variant_is_ever_qualified": {
+     "1": [
+      9,
+      10,
+      11,
+      12
+     ],
+     "note": "Use the WRITE layout for any restart reload; never SVARS(7) for a triangle (SVARS(7)=d_avg after the first call)."
+    },
+    "supported_under_frozen_uel": false
+   },
+   "runtime_state": {
+    "common_arrays": [
+     "SV_PHASE_COMMITTED(PHYSIDX)",
+     "SV_PHASE_TRIAL(PHYSIDX)",
+     "SV_H_COMMITTED(PHYSIDX,1..4)",
+     "SV_H_TRIAL(PHYSIDX,1..4)",
+     "SV_E_FRAC",
+     "SV_E_ELAS",
+     "SV_PSI_F",
+     "SV_PSI_E"
+    ],
+    "common_block": "COMMON /CB_STATE_TRANS/",
+    "increment_lifecycle": "LOP=1 trial<-committed (L112-119); LOP=2 committed<-trial (L121-128)",
+    "per_call_reads": {
+     "SV_H_TRIAL(PHYSIDX,KPT)": "HIST for stiffness/RHS at Gauss point KPT (L335)"
+    },
+    "per_call_writes": {
+     "SV_E_FRAC(PHYSIDX)": "E_FRAC_ELEM (L373)",
+     "SV_H_TRIAL(PHYSIDX,KPT)": "max(SV_H_TRIAL, POS_M) via JTYPE 2 (L527-531)",
+     "SV_PHASE_TRIAL(PHYSIDX)": "D_AVG (L282)",
+     "SV_PSI_F(PHYSIDX)": "E_FRAC_ELEM / VOL_ELEM (L375)"
+    }
+   },
+   "terminal_extraction_uel_svars": {
+    "canonical_history_slots_1based": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "d_avg_slots_1based": [
+     13,
+     14
+    ],
+    "energy": "ENERGY(7) = E_FRAC_ELEM",
+    "slots_1based": {
+     "1": "d at GP1",
+     "10": "H at GP2",
+     "11": "H at GP3",
+     "12": "H at GP4",
+     "13": "d_avg",
+     "14": "d_avg",
+     "15": "g(d)=(1-d_avg)^2+k",
+     "16": "H_pt1 (H at GP1)",
+     "17": "E_frac (kN*mm)",
+     "18": "psi_f (kN/mm^2)",
+     "2": "d at GP2",
+     "3": "d at GP3",
+     "4": "d at GP4",
+     "5": "H at GP1",
+     "6": "H at GP2",
+     "7": "H at GP3",
+     "8": "H at GP4",
+     "9": "H at GP1 (canonical GP history)"
+    },
+    "triangle_asymmetry": false,
+    "write_layout_lines": "UEL L362-389"
+   },
+   "uel_element_type": "U1 (4-node, DOF 3)",
+   "visualization_umat": {
+    "lines": "UMAT L893-903",
+    "statev_1based": {
+     "1": "d = SV_PHASE_TRIAL(PHYSIDX)",
+     "14": "d",
+     "15": "(1-d)^2 + 1E-7 (hard-coded residual k in UMAT)",
+     "16": "H",
+     "17": "E_frac",
+     "18": "E_elas",
+     "19": "psi_f",
+     "2": "H = SV_H_TRIAL(PHYSIDX, NPT clamp 1..4)",
+     "20": "psi_e"
+    }
+   }
+  },
+  "2": {
+   "active_dofs": [
+    1,
+    2
+   ],
+   "c07_initial_record_18": {
+    "frozen_consumed_slots_1based": [],
+    "layout": "unused (phase layer U1 carries the 18-value records; U2 elements are not written by assemble_coupled_deck)"
+   },
+   "fresh_initialization": {
+    "gate": "not applicable",
+    "gate_lines": "none: JTYPE 2 never reads SVARS (UEL L394-565)",
+    "notes": "Mechanical elements depend on the shared in-process COMMON phase/H state produced by the phase element layer; they do not read any SVARS at all, so no element-type SVARS init map exists for JTYPE 2.",
+    "phase_d_read_from_svars": "NONE",
+    "read_expression": "none",
+    "reads_svars_1based": []
+   },
+   "gauss_points_used": 4,
+   "jtype": 2,
+   "name": "MECH_QUAD",
+   "ndofel": 8,
+   "nodes": 4,
+   "phase_d_source": "SV_PHASE_TRIAL(PHYSIDX) (L408), written by JTYPE 1",
+   "restart_restoration": {
+    "reason": "as JTYPE 1: COMMON zeroed at LOP=0, LRESTART unused, KSTEP==1 gate",
+    "required_slots_if_a_restart_aware_variant_is_ever_qualified": {
+     "note": "restore shared COMMON phase d/H from phase-layer state, or from SVARS(13/14) d and SVARS(13/16) H_pt1 for mechanical-only data."
+    },
+    "supported_under_frozen_uel": false
+   },
+   "runtime_state": {
+    "common_arrays": [
+     "SV_PHASE_TRIAL(PHYSIDX)",
+     "SV_H_TRIAL(PHYSIDX,1..4)"
+    ],
+    "common_block": "COMMON /CB_STATE_TRANS/ (shared with phase layer)",
+    "increment_lifecycle": "shared COMMON lifecycle (LOP 1/2)",
+    "per_call_reads": {
+     "SV_H_TRIAL(PHYSIDX,KPT)": "path-maximum history (L527)",
+     "SV_PHASE_TRIAL(PHYSIDX)": "D_VAL -> DEG=(1-d)^2+k (L408-409)"
+    },
+    "per_call_writes": {
+     "SV_E_ELAS(PHYSIDX)": "E_ELAS_ELEM (L549)",
+     "SV_H_TRIAL(PHYSIDX,KPT)": "max(HIST, POS_M) for KPT=1..4 (L527-531)",
+     "SV_PSI_E(PHYSIDX)": "E_ELAS_ELEM / VOL_ELEM (L551)"
+    }
+   },
+   "terminal_extraction_uel_svars": {
+    "canonical_history_slots_1based": [
+     13,
+     16
+    ],
+    "d_avg_slots_1based": [
+     9,
+     14
+    ],
+    "energy": "ENERGY(2) = E_ELAS_ELEM",
+    "slots_1based": {
+     "1": "eps11 GP1",
+     "10": "g(d)",
+     "11": "eps11 GP1",
+     "12": "sig11 GP1",
+     "13": "H_pt1",
+     "14": "d",
+     "15": "g(d)",
+     "16": "H_pt1",
+     "17": "E_elas",
+     "18": "psi_e",
+     "2": "eps11 GP2",
+     "3": "eps11 GP3",
+     "4": "eps11 GP4",
+     "5": "sig11 GP1",
+     "6": "sig11 GP2",
+     "7": "sig11 GP3",
+     "8": "sig11 GP4",
+     "9": "d"
+    },
+    "triangle_asymmetry": false,
+    "write_layout_lines": "UEL L540-565"
+   },
+   "uel_element_type": "U2 (4-node, DOFs 1,2)",
+   "visualization_umat": {
+    "lines": "UMAT L893-903 (UMAT always reports the COMMON phase state)",
+    "statev_1based": {
+     "1": "d = SV_PHASE_TRIAL(PHYSIDX)",
+     "14": "d",
+     "15": "(1-d)^2+1E-7",
+     "16": "H",
+     "17": "E_frac",
+     "18": "E_elas",
+     "19": "psi_f",
+     "2": "H = SV_H_TRIAL(PHYSIDX,KPT)",
+     "20": "psi_e"
+    }
+   }
+  },
+  "3": {
+   "active_dofs": [
+    3
+   ],
+   "c07_initial_record_18": {
+    "frozen_consumed_slots_1based": [
+     7,
+     8,
+     9
+    ],
+    "layout": "d,d,d,0 | H,H,H,H | H,0,0,0 | d_avg,d_avg,g(d) | H | 0,0"
+   },
+   "fresh_initialization": {
+    "gate": "IF (KSTEP .EQ. 1 .AND. KINC .LE. 1)",
+    "gate_lines": "UEL L248-262",
+    "notes": "CRITICAL ASYMMETRY: the frozen init read expects H in SVARS(7..9), but the frozen WRITE layout stores D_AVG in SVARS(7) and H in SVARS(8), (9), (16). Initialization slot 7 MUST carry H, never d. Only KPT=1 (SVARS 7) is actually consumed by the triangle update.",
+    "phase_d_read_from_svars": "NONE (d rebuilt from nodal U each call)",
+    "read_expression": "SV_H_COMMITTED/TRIAL(PHYSIDX,KPT=1..3) = SVARS(6+KPT)",
+    "reads_svars_1based": [
+     7,
+     8,
+     9
+    ],
+    "slot_map": {
+     "7": "SV_H(:,1) = H used by the triangle update (HIST = SV_H(:,1), L623)",
+     "8": "SV_H(:,2) = H (unused by the triangle update)",
+     "9": "SV_H(:,3) = H (unused by the triangle update)"
+    }
+   },
+   "gauss_points_used": 1,
+   "jtype": 3,
+   "name": "PHASE_TRI",
+   "ndofel": 3,
+   "nodes": 3,
+   "phase_d_source": "nodal DOF U(1..3); D_AVG = (U1+U2+U3)/3",
+   "restart_restoration": {
+    "reason": "as JTYPE 1: COMMON zeroed at LOP=0, LRESTART unused, KSTEP==1 gate",
+    "required_slots_if_a_restart_aware_variant_is_ever_qualified": {
+     "1": [
+      8,
+      9,
+      16
+     ],
+     "note": "A restart reload for a triangle must read H from SVARS(8)/9/16; reading SVARS(7) would load d_avg as H."
+    },
+    "supported_under_frozen_uel": false
+   },
+   "runtime_state": {
+    "common_arrays": [
+     "SV_PHASE_COMMITTED/TRIAL(PHYSIDX)",
+     "SV_H_COMMITTED/TRIAL(PHYSIDX,1)",
+     "SV_E_FRAC",
+     "SV_PSI_F"
+    ],
+    "common_block": "COMMON /CB_STATE_TRANS/",
+    "increment_lifecycle": "LOP=1 trial<-committed (L112-119); LOP=2 committed<-trial (L121-128)",
+    "per_call_reads": {
+     "SV_H_TRIAL(PHYSIDX,1)": "HIST (L623) - only KPT=1 is read for triangles"
+    },
+    "per_call_writes": {
+     "SV_E_FRAC(PHYSIDX)": "E_FRAC_ELEM (L659)",
+     "SV_PHASE_TRIAL(PHYSIDX)": "D_AVG (L576)",
+     "SV_PSI_F(PHYSIDX)": "PSI_F_PT (L660)"
+    }
+   },
+   "terminal_extraction_uel_svars": {
+    "asymmetry_statement": "SVARS(7) is D_AVG in the terminal write layout but is read as H at fresh initialization (SVARS(7..9)). H must be taken from SVARS(8) (or 9/16) at extraction and written into init slots 7,8,9.",
+    "canonical_history_slots_1based": [
+     8,
+     9,
+     16
+    ],
+    "d_avg_slots_1based": [
+     1,
+     7,
+     13,
+     14
+    ],
+    "energy": "ENERGY(7) = E_FRAC_ELEM",
+    "slots_1based": {
+     "1": "d_avg",
+     "10": "not written",
+     "11": "not written",
+     "12": "not written",
+     "13": "d_avg",
+     "14": "d_avg",
+     "15": "g(d)",
+     "16": "H (HIST)",
+     "17": "E_frac",
+     "18": "psi_f",
+     "2": "H (HIST)",
+     "3": "not written",
+     "4": "not written",
+     "5": "not written",
+     "6": "not written",
+     "7": "D_AVG  <-- NOT H (asymmetry)",
+     "8": "H (HIST)",
+     "9": "H (HIST)"
+    },
+    "triangle_asymmetry": true,
+    "write_layout_lines": "UEL L637-670"
+   },
+   "uel_element_type": "U3 (3-node, DOF 3)",
+   "visualization_umat": {
+    "lines": "UMAT L893-903; safe uniform H channel for triangle terminal extraction",
+    "statev_1based": {
+     "1": "d_avg = SV_PHASE_TRIAL(PHYSIDX)",
+     "14": "d",
+     "15": "(1-d)^2+1E-7",
+     "16": "H",
+     "17": "E_frac",
+     "18": "E_elas",
+     "19": "psi_f",
+     "2": "H = SV_H_TRIAL(PHYSIDX,1) (NPT=1 for CPE3, no asymmetry)",
+     "20": "psi_e"
+    }
+   }
+  },
+  "4": {
+   "active_dofs": [
+    1,
+    2
+   ],
+   "c07_initial_record_18": {
+    "frozen_consumed_slots_1based": [],
+    "layout": "unused (phase layer U3 carries the 18-value records)"
+   },
+   "fresh_initialization": {
+    "gate": "not applicable",
+    "gate_lines": "none: JTYPE 4 never reads SVARS (UEL L675-830)",
+    "notes": "Mechanical triangle consumes the shared COMMON phase/H state; no SVARS initialization map.",
+    "phase_d_read_from_svars": "NONE",
+    "read_expression": "none",
+    "reads_svars_1based": []
+   },
+   "gauss_points_used": 1,
+   "jtype": 4,
+   "name": "MECH_TRI",
+   "ndofel": 6,
+   "nodes": 3,
+   "phase_d_source": "SV_PHASE_TRIAL(PHYSIDX) (L680)",
+   "restart_restoration": {
+    "reason": "as JTYPE 2: COMMON zeroed at LOP=0, LRESTART unused, KSTEP==1 gate",
+    "required_slots_if_a_restart_aware_variant_is_ever_qualified": {
+     "note": "restore shared COMMON state from the phase layer (or SVARS 9/14 d)."
+    },
+    "supported_under_frozen_uel": false
+   },
+   "runtime_state": {
+    "common_arrays": [
+     "SV_PHASE_TRIAL(PHYSIDX)",
+     "SV_H_TRIAL(PHYSIDX,1)"
+    ],
+    "common_block": "COMMON /CB_STATE_TRANS/ (shared with phase layer)",
+    "increment_lifecycle": "shared COMMON lifecycle (LOP 1/2)",
+    "per_call_reads": {
+     "SV_H_TRIAL(PHYSIDX,1)": "HIST (L798)",
+     "SV_PHASE_TRIAL(PHYSIDX)": "D_VAL -> DEG (L680-681)"
+    },
+    "per_call_writes": {
+     "SV_E_ELAS(PHYSIDX)": "E_ELAS_ELEM (L816)",
+     "SV_H_TRIAL(PHYSIDX,1)": "max(HIST, POS_M) (L798-802)",
+     "SV_PSI_E(PHYSIDX)": "PSI_E_PT (L817)"
+    }
+   },
+   "terminal_extraction_uel_svars": {
+    "canonical_history_slots_1based": [
+     13,
+     16
+    ],
+    "d_avg_slots_1based": [
+     9,
+     14
+    ],
+    "energy": "ENERGY(2) = E_ELAS_ELEM",
+    "slots_1based": {
+     "1": "eps11",
+     "10": "g(d)",
+     "11": "eps11",
+     "12": "sig11 (copied from SVARS(4))",
+     "13": "H_pt1",
+     "14": "d",
+     "15": "g(d)",
+     "16": "H_pt1",
+     "17": "E_elas",
+     "18": "psi_e",
+     "2,3,5,6,7,8": "not written (1 GP triangle)",
+     "4": "sig11",
+     "9": "d"
+    },
+    "triangle_asymmetry": "same SVARS(7) slot is simply not written for JTYPE 4; no phase-history init read exists for JTYPE 4",
+    "write_layout_lines": "UEL L819-830"
+   },
+   "uel_element_type": "U4 (3-node, DOFs 1,2)",
+   "visualization_umat": {
+    "lines": "UMAT L893-903",
+    "statev_1based": {
+     "1": "d",
+     "14": "d",
+     "15": "(1-d)^2+1E-7",
+     "16": "H",
+     "17": "E_frac",
+     "18": "E_elas",
+     "19": "psi_f",
+     "2": "H",
+     "20": "psi_e"
+    }
+   }
+  }
+ },
+ "operation_id": "A5_CASE3_AUTHENTIC_STATE_ABI_AND_CONCRETE_BACKEND_V5",
+ "record": "A5_CASE3_STATE_ABI_V1",
+ "source_verification": {
+  "abi_version": "A5_CASE3_STATE_ABI_V1",
+  "bytes": 29722,
+  "checks": [
+   {
+    "detail": "sha256 CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 (expected CE8D5EDC...), 29722 bytes, 907 lines",
+    "id": "UEL_HASH_IDENTITY",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     91
+    ],
+    "detail": "LOP=0 zeroes SV_PHASE_COMMITTED (start-of-analysis reset of COMMON)",
+    "first_line": 91,
+    "id": "UEXTERNALDB_LOP0_ZEROS_COMMON",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     98
+    ],
+    "detail": "LOP=0 zeroes SV_H_COMMITTED (history field is not restart-restored)",
+    "first_line": 98,
+    "id": "UEXTERNALDB_LOP0_ZEROS_H",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     115
+    ],
+    "detail": "start of increment/retry: trial <- committed",
+    "first_line": 115,
+    "id": "UEXTERNALDB_LOP1_TRIAL_FROM_COMMITTED",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     124
+    ],
+    "detail": "end of accepted increment: committed <- trial",
+    "first_line": 124,
+    "id": "UEXTERNALDB_LOP2_COMMITTED_FROM_TRIAL",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     249
+    ],
+    "detail": "SVARS reload gate is exactly KSTEP==1 and KINC<=1",
+    "first_line": 249,
+    "id": "INIT_GATE_KSTEP1_KINC1",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     252
+    ],
+    "detail": "JTYPE 1 initializes H(GP1..4) from SVARS(9..12)",
+    "first_line": 252,
+    "id": "QUAD_INIT_READS_SVARS_9_12",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     257
+    ],
+    "detail": "JTYPE 3 initializes H from SVARS(7..9)",
+    "first_line": 257,
+    "id": "TRI_INIT_READS_SVARS_7_9",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     380
+    ],
+    "detail": "JTYPE 1 writes H(GP1) to SVARS(9)",
+    "first_line": 380,
+    "id": "QUAD_WRITE_H_SVARS_9_12",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     384,
+     665
+    ],
+    "detail": "JTYPE 1 writes d_avg to SVARS(13),(14)",
+    "first_line": 384,
+    "id": "QUAD_WRITE_D_AVG_SVARS_13_14",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     386,
+     667
+    ],
+    "detail": "JTYPE 1 writes g(d) to SVARS(15)",
+    "first_line": 386,
+    "id": "QUAD_WRITE_DEG_SVARS_15",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     662
+    ],
+    "detail": "JTYPE 3 terminal WRITE stores D_AVG in SVARS(7) (asymmetry)",
+    "first_line": 662,
+    "id": "TRI_WRITE_SVARS_7_IS_D_AVG",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     663
+    ],
+    "detail": "JTYPE 3 writes H to SVARS(8) (and 9,16)",
+    "first_line": 663,
+    "id": "TRI_WRITE_H_SVARS_8_9_16",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     623,
+     798
+    ],
+    "detail": "triangle update consumes only SV_H(:,1)",
+    "first_line": 623,
+    "id": "TRI_READS_ONLY_H_1",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     893
+    ],
+    "detail": "visualizer UMAT STATEV(1) = phase d",
+    "first_line": 893,
+    "id": "UMAT_STATEV_1_D",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     894
+    ],
+    "detail": "visualizer UMAT STATEV(2) = history H (uniform, no asymmetry)",
+    "first_line": 894,
+    "id": "UMAT_STATEV_2_H",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     895
+    ],
+    "detail": "visualizer UMAT STATEV(14) = phase d",
+    "first_line": 895,
+    "id": "UMAT_STATEV_14_D",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     899
+    ],
+    "detail": "visualizer UMAT STATEV(16) = history H",
+    "first_line": 899,
+    "id": "UMAT_STATEV_16_H",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     408,
+     680
+    ],
+    "detail": "JTYPE 2/4 consume SV_PHASE_TRIAL from the shared COMMON block",
+    "first_line": 408,
+    "id": "MECH_QUAD_READS_PHASE_TRIAL",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     530
+    ],
+    "detail": "mechanical elements update H by the path-maximum rule",
+    "first_line": 530,
+    "id": "MECH_HIST_MAX_RULE",
+    "ok": true
+   },
+   {
+    "all_lines": [
+     63,
+     81
+    ],
+    "detail": "LRESTART appears only on the UEXTERNALDB SUBROUTINE statement and its INTEGER declaration; there is no LRESTART branch anywhere (Agent 6 A6R-01: LOP=0 unconditionally zeroes COMMON).",
+    "id": "LRESTART_UNUSED_IN_LOGIC",
+    "ok": true
+   },
+   {
+    "all_lines": [],
+    "detail": "no executable LRESTART conditional exists in CE8D5EDC",
+    "id": "NO_RESTART_RESTORATION_BRANCH",
+    "ok": true
+   },
+   {
+    "detail": "init reads SVARS(6+KPT)=7..9 as H while terminal write stores SVARS(7)=D_AVG (write lines [662] vs init lines [257])",
+    "id": "TRIANGLE_ASYMMETRY_CONFIRMED",
+    "init_lines": [
+     257
+    ],
+    "ok": true,
+    "write_lines": [
+     662
+    ]
+   }
+  ],
+  "failed_checks": [],
+  "lines": 907,
+  "record": "A5_FROZEN_UEL_ABI_SOURCE_VERIFICATION_V1",
+  "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "uel_path": "D:\\Master thesis\\Adaptive remeshing\\models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+  "verified": true
+ }
+}

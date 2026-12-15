@@ -1,0 +1,53 @@
+{
+ "record": "A5_ARCHITECTURE_FEASIBILITY_GATE_V1",
+ "operation_id": "A5_CASE3_AUTHENTIC_STATE_ABI_AND_CONCRETE_BACKEND_V5",
+ "status": "EXPLICIT_ARCHITECTURE_FEASIBILITY_GATE_RETAINED; NO CAMPAIGN ARCHITECTURE IS ADMISSIBLE UNDER FROZEN CE8D5EDC",
+ "review_basis": {
+  "correlation_id": "HND-C22R-ORCH44-20261215-001",
+  "findings": ["ORCH44-A5-15", "ORCH44-A5-16", "ORCH44-A5-17"],
+  "prior_correlation_id": "HND-C22R-ORCH43-20261215-001",
+  "prior_findings": ["ORCH43-A6-05"]
+ },
+ "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+ "implementation": {
+  "function": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/campaign_engine.py::evaluate_architecture_feasibility",
+  "blocking_category": "ARCHITECTURE_NOT_ADMISSIBLE_UNDER_FROZEN_UEL",
+  "phase_helper": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/case3_backend.py::phase_feasible_under_frozen_uel",
+  "enforced_at": [
+   "campaign_engine.Case3CampaignOrchestrator._backend_cycle when the backend declares PRODUCTION_EQUIVALENT_BACKEND = True (before any prepare call)",
+   "case3_backend.Case3ProductionBackend.prepare_cycle (before any manifest is produced)",
+   "case3_backend.Case3ProductionBackend.prepare_phase_slot (phase-level: FORWARD/COMBINED refused; HOLD-only permitted)"
+  ],
+  "not_an_override": "Caller-supplied feasibility_evidence does not override the frozen CE8D5EDC source-level finding (ORCH44-A5-15: any future experimental UEL identity requires separate qualification and owner-approved scoped release)."
+ },
+ "architectures": {
+  "SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1": {
+   "admissible_under_frozen_ce8d5edc": false,
+   "blocker": "BLK-A6-01",
+   "agent6_reference": {
+    "record": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_C07_RESTART_FEASIBILITY_EVIDENCE.json",
+    "sha256": "8C31BDD55CDB77434F7AFEC15DD1594720F479F2C1BE857C9FF47FC0E75F75B9",
+    "proposal": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_HOLD_FORWARD_DECOMPOSITION_PROPOSAL.json",
+    "proposal_sha256": "FB4E9BC1B1FF6580DD5BA908BB2DC693AF09CA8D541A76D847B93009FC293FEC",
+    "findings": ["A6R-01", "A6R-02", "A6R-03", "A6R-04", "A6R-05", "A6R-06"]
+   },
+   "reason": "Frozen CE8D5EDC UEXTERNALDB(LOP=0) zeroes COMMON /CB_STATE_TRANS/ and LRESTART is never referenced (only the subroutine statement and its declaration). The only SVARS->H reload is gated IF (KSTEP .EQ. 1 .AND. KINC .LE. 1), which is false in the Step-2 *RESTART, READ forward continuation. The committed history field H is therefore lost at the hold->forward boundary and local healing is permitted; the registered hold-history-admissibility requirement cannot be enforced.",
+   "phase_status": {
+    "HOLD": "FEASIBLE (Agent 6 A6R-05): fresh Step-1 hold-only job with frozen CE8D5EDC; the frozen KSTEP==1 initialization from *INITIAL CONDITIONS is active",
+    "FORWARD": "NOT ADMISSIBLE (BLK-A6-01): *RESTART, READ loses COMMON history H"
+   },
+   "accounting_note": "The derived separate-route job counts (16 / 24 / 32 for 8 cycles, PHASE_JOB_ACCOUNTING_MODEL_V1.json) remain accounting only. They are NOT an executable campaign under frozen CE8D5EDC and must not be quoted as a qualified envelope (ORCH44-A5-16)."
+  },
+  "COMBINED_DECK_SINGLE_SOLVE": {
+   "admissible_under_frozen_ce8d5edc": "CONDITIONAL_NOT_ESTABLISHED",
+   "requires": "qualified pre-Step-2 hold-enforcement predicate: qualified=true, enforces_hold_acceptance_before_step2=true, mechanism_id, qualified_by, authenticated evidence_sha256",
+   "current_status": "NOT_QUALIFIED; engine raises COMBINED_HOLD_ENFORCEMENT_NOT_QUALIFIED. A retrospective post-run inspection of a combined job is not enforcement."
+  }
+ },
+ "consequences": [
+  "Full-cycle production preparation is refused before any manifest is produced.",
+  "Only the hold-only phase can be prepared with the frozen UEL; it does not advance the campaign past Step-1.",
+  "The bounded offline backend scenario therefore demonstrates hold-only preparation and explicit FORWARD refusal (see A5_DONOR_TO_RECEIVER_TRACE_V1.json)."
+ ],
+ "pbs_authorized": 0
+}

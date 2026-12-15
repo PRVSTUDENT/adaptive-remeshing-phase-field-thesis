@@ -63,6 +63,14 @@ SOLVE_PHASES = (PHASE_HOLD, PHASE_FORWARD, PHASE_COMBINED)
 QUALIFIED_STANDALONE_SOLVE_ADAPTER = "mode1-qualified-batch-v2"
 FROZEN_UEL_SHA256 = "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
 
+# ORCH44-A5-15 / Agent 6 BLK-A6-01: architecture feasibility is a gate IN ADDITION to
+# job accounting. Accounting (derive_cycle_job_plan) never asserts admissibility.
+AGENT6_RESTART_FEASIBILITY_EVIDENCE = (
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_C07_RESTART_FEASIBILITY_EVIDENCE.json"
+)
+ARCHITECTURE_FEASIBILITY_BLOCKER = "BLK-A6-01"
+ARCHITECTURE_NOT_ADMISSIBLE_UNDER_FROZEN_UEL = "ARCHITECTURE_NOT_ADMISSIBLE_UNDER_FROZEN_UEL"
+
 # Slot names inside one adaptive cycle. Each slot is exactly one PBS job.
 SLOT_HOLD_DC = "HOLD_DC"
 SLOT_HOLD_SOLVE = "HOLD_SOLVE"
@@ -172,6 +180,72 @@ def derive_cycle_job_plan(architecture, hold_datacheck_required, forward_restart
         "required_total_jobs": len(jobs),
         "minimum_solve_launches": 2 if architecture == HOLD_ARCH_SEPARATE else 1,
     }
+
+
+def evaluate_architecture_feasibility(env, feasibility_evidence=None):
+    """ORCH44-A5-15 explicit architecture feasibility gate (in addition to job accounting).
+
+    Accounting answers "what would this route cost"; it does NOT answer "is this route
+    admissible with the frozen UEL". Under frozen CE8D5EDC:
+      * SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1 is NOT admissible. Agent 6
+        A6_C07_RESTART_FEASIBILITY_EVIDENCE (A6R-01..A6R-04, BLK-A6-01) shows
+        UEXTERNALDB(LOP=0) zeroes COMMON /CB_STATE_TRANS/, LRESTART is never used and the
+        only SVARS->H reload is gated KSTEP==1 & KINC<=1, which is false in a Step-2
+        *RESTART, READ continuation: the committed history H is lost (healing is permitted
+        at the hold->forward boundary). The hold-only phase (A6R-05) is feasible, but
+        hold-only alone does not make the separate route an admissible campaign.
+      * COMBINED_DECK_SINGLE_SOLVE requires an explicit qualified pre-Step-2 hold
+        enforcement predicate that does not exist (not established).
+      * No other architecture is registered.
+    A caller-supplied feasibility_evidence cannot override the frozen CE8D5EDC finding: any
+    experimental UEL identity requires its own qualification and owner-approved release.
+
+    Returns a list of blocking issues; empty only if the architecture is admissible.
+    """
+    if isinstance(env, CampaignEnvelope):
+        arch = env["hold_architecture"]
+        uel = str(env["frozen_uel_sha256"]).upper()
+        combined_pred = env.get("combined_hold_enforcement")
+    elif isinstance(env, dict):
+        arch = env.get("hold_architecture")
+        uel = str(env.get("frozen_uel_sha256", "")).upper()
+        combined_pred = env.get("combined_hold_enforcement")
+    else:
+        return [{"category": ARCHITECTURE_NOT_ADMISSIBLE_UNDER_FROZEN_UEL,
+                 "detail": "no envelope supplied to the architecture feasibility gate"}]
+    issues = []
+    if arch == HOLD_ARCH_SEPARATE:
+        if uel == FROZEN_UEL_SHA256:
+            detail = (
+                "SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1 is NOT admissible under frozen "
+                "CE8D5EDC: %s (Agent 6 %s, findings A6R-01..A6R-04). UEXTERNALDB(LOP=0) "
+                "zeroes COMMON /CB_STATE_TRANS/ and the only SVARS reload is gated "
+                "KSTEP==1 & KINC<=1, so a Step-2 *RESTART, READ forward continuation "
+                "loses the committed history field H. The hold-only phase is feasible "
+                "(A6R-05) but the forward phase is blocked; do not treat the derived "
+                "phase plan for this architecture as an executable campaign."
+                % (ARCHITECTURE_FEASIBILITY_BLOCKER, AGENT6_RESTART_FEASIBILITY_EVIDENCE))
+        else:
+            detail = (
+                "SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1 is NOT admissible for an "
+                "unregistered UEL identity %s; any future experimental UEL identity "
+                "requires separate qualification and owner-approved scoped release "
+                "(ORCH44-A5-15)." % uel)
+        issues.append({"category": ARCHITECTURE_NOT_ADMISSIBLE_UNDER_FROZEN_UEL,
+                       "detail": detail})
+    elif arch == HOLD_ARCH_COMBINED:
+        ok, why = combined_hold_enforcement_qualified(combined_pred)
+        if not ok:
+            issues.append({"category": "COMBINED_HOLD_ENFORCEMENT_NOT_QUALIFIED",
+                           "detail": "COMBINED_DECK_SINGLE_SOLVE is not admissible: %s" % why})
+    else:
+        issues.append({"category": ARCHITECTURE_NOT_ADMISSIBLE_UNDER_FROZEN_UEL,
+                       "detail": "unregistered hold architecture %r" % (arch,)})
+    if feasibility_evidence is not None and arch == HOLD_ARCH_SEPARATE:
+        issues.append({"category": ARCHITECTURE_NOT_ADMISSIBLE_UNDER_FROZEN_UEL,
+                       "detail": "caller-supplied feasibility_evidence does not override "
+                                 "the frozen CE8D5EDC source-level finding (BLK-A6-01)"})
+    return issues
 
 
 def derive_campaign_accounting(max_cycles, architecture, hold_datacheck_required,
@@ -891,7 +965,8 @@ BLOCKING_CATEGORIES = ("INCORRECT_DONOR_STATE", "TRANSFER_INTEGRITY", "NO_HEALIN
                        "UEL_OR_INPUT_IDENTITY", "DUPLICATE_SUBMISSION_RISK", "CORRUPTED_CHECKPOINT",
                        "HOLD_ACCEPTANCE_FAILED", "COMBINED_HOLD_ENFORCEMENT_NOT_QUALIFIED",
                        "EXTERNAL_PREDECESSOR_BINDING_MISSING", "DECISION_A_IDENTITY_MISSING",
-                       "SOLVE_PRECONDITION_MISSING", "UNAUTHORIZED_JOB_SLOT")
+                       "SOLVE_PRECONDITION_MISSING", "UNAUTHORIZED_JOB_SLOT",
+                       "ARCHITECTURE_NOT_ADMISSIBLE_UNDER_FROZEN_UEL")
 
 
 class Case3CampaignOrchestrator(object):
@@ -1193,12 +1268,23 @@ class Case3CampaignOrchestrator(object):
         """
         if self.backend is None or not hasattr(self.backend, "prepare"):
             raise ValueError("BACKEND_NOT_WIRED: adapter must expose prepare/submit/poll/harvest")
+        # ORCH44-A5-15: explicit architecture feasibility gate before any cycle preparation.
+        # Production-equivalent backends must never prepare/advance a route that is not
+        # admissible with the frozen UEL identity (Agent 6 BLK-A6-01).
+        if getattr(self.backend, "PRODUCTION_EQUIVALENT_BACKEND", False):
+            feas = evaluate_architecture_feasibility(self.env)
+            if feas:
+                return {"issues": feas}
         plan = self._cycle_plan()
         d_inp = donor["inp"] if isinstance(donor, dict) else donor
         d_npz = donor.get("npz") if isinstance(donor, dict) else None
         prepared = self.backend.prepare(cyc, d_inp, d_npz)
         if not prepared.get("ok"):
-            return {"issues": [{"category": "INVALID_RECEIVER_MESH", "detail": prepared.get("reason", "prepare failed")}]}
+            issues = prepared.get("issues")
+            if not isinstance(issues, list) or not issues:
+                issues = [{"category": "INVALID_RECEIVER_MESH",
+                           "detail": prepared.get("reason", "prepare failed")}]
+            return {"issues": issues}
         jobs = prepared.get("jobs")
         if not isinstance(jobs, dict):
             return {"issues": [{"category": "MISSING_EXECUTION_EVIDENCE",
