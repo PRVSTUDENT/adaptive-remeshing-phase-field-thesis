@@ -1,0 +1,77 @@
+{
+ "spec_id": "METHOD_C_SHARED_ACCEPTANCE_GATE_V2",
+ "version": "2.0",
+ "status": "ISOLATED_SPECIFICATION_AND_REGRESSION_FIXTURES_ONLY",
+ "production_deployment": false,
+ "production_code_modified": false,
+ "authority": "Cross-benchmark Method C audit 19c373e96 / results/validation/cross_benchmark_audit_v1/CROSS_BENCHMARK_AUDIT_MATRIX.md",
+ "registered_damage_tolerance": 1e-07,
+ "fail_closed_rule": "Any missing, malformed, non-finite or placeholder-hash evidence produces REJECT. Global maximum damage is diagnostic only and can never produce PASS.",
+ "criteria": {
+  "damage_bounds": {
+   "input": "damage_field.bounds {d_min,d_max} on raw solved/committed field (unclipped)",
+   "condition": "max(-d_min, d_max-1.0) <= 1e-7",
+   "reject_category": "DAMAGE_BOUND_VIOLATION"
+  },
+  "pointwise_irreversibility": {
+   "input": "damage_field.pointwise {n_pairs>0, coverage_fraction==1.0, min_delta_d, comparison}",
+   "condition": "min_delta_d = min(receiver - donor) over all comparable parent/GP pairs >= -1e-7",
+   "reject_category": "LOCAL_HEALING_DETECTED",
+   "note": "Global maximum increase cannot hide a local healing dip."
+  },
+  "continuum_cross_mesh_certification": {
+   "input": "continuum_certification {status, certified_area_fraction, unresolved_area_mm2, failed_area_mm2, unresolved_pair_count, certifier_sha256}",
+   "condition": "status=='CERTIFIED' AND certified_area_fraction==1.0 AND unresolved_area_mm2==0 AND failed_area_mm2==0 AND unresolved_pair_count==0 AND certifier_sha256 valid non-placeholder",
+   "reject_category": "UNRESOLVED_CONTINUUM_CERTIFICATION"
+  },
+  "committed_history_provenance": {
+   "input": "history_provenance {classification, trial_proxy, native_restart_verified, committed_checkpoint_sha256, provenance_evidence_sha256}",
+   "condition": "classification=='AUTHENTIC_COMMITTED' AND trial_proxy is False AND native_restart_verified is True AND both hashes valid non-placeholder",
+   "reject_category": "UNAUTHENTICATED_COMMITTED_HISTORY"
+  },
+  "force_continuity": {
+   "input": "force {donor_rf2_kN, receiver_step1_rf2_kN, delta_pct}",
+   "condition": "finite, donor_rf2_kN>0, |delta_pct| <= 5.0",
+   "reject_category": "FORCE_CONTINUITY_FAIL"
+  },
+  "energy_continuity_and_balance": {
+   "input": "energy {definition=='REGISTERED_METHOD_C_ENERGY_CONTINUITY_V1', evidence_sha256, components.{elastic_delta_pct,fracture_delta_pct,total_delta_pct}, balance_residual_kNmm}",
+   "condition": "finite, |each component delta_pct| <= 5.0, |balance_residual_kNmm| <= 1e-7",
+   "reject_category": "ENERGY_GATE_FAILURE"
+  },
+  "missing_evidence": {
+   "condition": "Any required section, field, hash, or finite value absent -> REJECT",
+   "reject_category": "MISSING_EVIDENCE"
+  }
+ },
+ "required_sections": [
+  "damage_field",
+  "continuum_certification",
+  "history_provenance",
+  "force",
+  "energy"
+ ],
+ "history_defect_reference": {
+  "case1_orchestrator": {
+   "path": "models/pandey_kumar_mode1/291_method_c_case1/case1_single_job_orchestrator.py",
+   "sha256": "5EE59E772B1B0FC7F28752A422AA8209467F24E9CF0866C36C00D1E0C1557D7B",
+   "defect_lines": "32, 972, 981",
+   "defect_expression": "terminal_d_max >= (donor_d_max - 1e-4)"
+  },
+  "case2_orchestrator": {
+   "path": "models/pandey_kumar_mode1/292_method_c_case2/case2_single_job_orchestrator.py",
+   "sha256": "22141D5684F93BF01422463AC452755F4CE0F3D902D83664773676393873CF8F",
+   "defect_lines": "956, 960",
+   "defect_expression": "terminal_d_max >= donor_d_max - 1e-4"
+  },
+  "audit_matrix": {
+   "path": "results/validation/cross_benchmark_audit_v1/CROSS_BENCHMARK_AUDIT_MATRIX.md",
+   "finding": "ACCEPTANCE_GATE_DEFECT: global-max-only gate with 1e-4 slack cannot certify spatial irreversibility; preserved historical jobs 1425354/1425355 are not requalified."
+  },
+  "preservation": "Production gate files and historical results are preserved byte-identical; this isolated spec does not deploy or modify them."
+ },
+ "integration_rule": {
+  "shared_operator_family": "One common acceptance gate applies to Cases 1, 2, 3 and 4; no per-case acceptance algorithms.",
+  "case4_requirement": "Case 4 must supply multiple-front and multi-ligament evidence in the same acceptance record schema."
+ }
+}

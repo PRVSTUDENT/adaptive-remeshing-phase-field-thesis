@@ -1,0 +1,70 @@
+{
+ "actions_taken": "READ_ONLY_HASH_AND_DIFF; neither source overwritten or deployed",
+ "changed_line_count": 3,
+ "changes": [
+  {
+   "ce8d5edc": "      PARAMETER(N_CAPACITY=150000)",
+   "d9c47d11": "      PARAMETER(N_CAPACITY=200000)",
+   "line_d9c47d11": 65
+  },
+  {
+   "ce8d5edc": "     1 HALF=0.5D0,SIX=6.D0,N_CAPACITY=150000)",
+   "d9c47d11": "     1 HALF=0.5D0,SIX=6.D0,N_CAPACITY=200000)",
+   "line_d9c47d11": 171
+  },
+  {
+   "ce8d5edc": "      PARAMETER(N_CAPACITY=150000)",
+   "d9c47d11": "      PARAMETER(N_CAPACITY=200000)",
+   "line_d9c47d11": 845
+  }
+ ],
+ "conclusion": {
+  "additional_differences_present": false,
+  "exactly_only_approved_n_capacity_increase": true,
+  "summary": "D9C47D11 differs from CE8D5EDC only in the three N_CAPACITY PARAMETER declarations (150000 -> 200000), the previously approved Case 5 capacity increase; no other constitutive, residual/tangent, history or lifecycle differences exist."
+ },
+ "exact_unified_diff": [
+  "--- CE8D5EDC",
+  "+++ D9C47D11",
+  "@@ -62,7 +62,7 @@",
+  " C ======================================================================",
+  "       SUBROUTINE UEXTERNALDB(LOP,LRESTART,TIME,DTIME,KSTEP,KINC)",
+  "       INCLUDE 'ABA_PARAM.INC'",
+  "-      PARAMETER(N_CAPACITY=150000)",
+  "+      PARAMETER(N_CAPACITY=200000)",
+  " ",
+  "       DOUBLE PRECISION SV_PHASE_COMMITTED(N_CAPACITY)",
+  "       DOUBLE PRECISION SV_PHASE_TRIAL(N_CAPACITY)",
+  "@@ -168,7 +168,7 @@",
+  "      4     PERIOD)",
+  "       INCLUDE 'ABA_PARAM.INC'",
+  "       PARAMETER(ZERO=0.D0,ONE=1.D0,TWO=2.D0,THREE=3.D0,FOUR=4.D0,",
+  "-     1 HALF=0.5D0,SIX=6.D0,N_CAPACITY=150000)",
+  "+     1 HALF=0.5D0,SIX=6.D0,N_CAPACITY=200000)",
+  " ",
+  "       DIMENSION RHS(MLVARX,1),AMATRX(NDOFEL,NDOFEL),",
+  "      1     SVARS(NSVARS),ENERGY(8),PROPS(NPROPS),",
+  "@@ -842,7 +842,7 @@",
+  "      3 NDI,NSHR,NTENS,NSTATV,PROPS,NPROPS,COORDS,DROT,PNEWDT,",
+  "      4 CELENT,DFGRD0,DFGRD1,NOEL,NPT,LAYER,KSPT,KSTEP,KINC)",
+  "       INCLUDE 'ABA_PARAM.INC'",
+  "-      PARAMETER(N_CAPACITY=150000)",
+  "+      PARAMETER(N_CAPACITY=200000)",
+  "       CHARACTER*80 CMNAME",
+  "       DIMENSION STRESS(NTENS),STATEV(NSTATV),DDSDDE(NTENS,NTENS),",
+  "      1 STRAN(NTENS),DSTRAN(NTENS),TIME(2),PREDEF(1),DPRED(1),"
+ ],
+ "frozen_reference_source": {
+  "bytes": 29722,
+  "lines": 907,
+  "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+  "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+ },
+ "record": "SOURCE_INTEGRITY_D9C47D11_VS_CE8D5EDC",
+ "working_tree_source": {
+  "bytes": 29722,
+  "lines": 907,
+  "path": "models/pandey_kumar_mode1/f42_mixed_uel.for",
+  "sha256": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114"
+ }
+}

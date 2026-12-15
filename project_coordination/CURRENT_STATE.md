@@ -1,3 +1,12 @@
+## 15 December post-recovery consolidation: shared gate V2 spec, donor-space proposal, source integrity, HPC eligibility, ORCH60 prep (master OPEN; 0 PBS)
+
+- Isolated shared acceptance gate V2 spec/fixtures created at results/validation/shared_acceptance_gate_v2/ (1e-7; fail-closed; rejects global-max-hidden healing, bounds, unresolved continuum cert, unauth committed history, energy/force, missing evidence; 4 passed / 18 subtests; production Case1/Case2 orchestrators untouched and historical results preserved).
+- Donor-space-preserving hierarchical refinement proposal + prolongation check at results/validation/donor_space_hierarchical_refinement_v1/ (Q4/T3 exact to 2.22e-16; Q4->T3 split 0.4 nonzero); proposed successor, no execution under exhausted ORCH57.
+- Cross-benchmark shared regression requirements R01-R12 at results/validation/cross_benchmark_audit_v1/SHARED_REGRESSION_REQUIREMENTS_V1.*: Cases1/2 macroscopic fracture-completion preserved, strict spatial unresolved; Case4 multi-front/multi-ligament required; one shared algorithm family.
+- Source integrity: results/validation/source_integrity_v1/SOURCE_INTEGRITY_D9C47D11_VS_CE8D5EDC.json confirms working-tree D9C47D11 differs from frozen CE8D5EDC only in three N_CAPACITY 150000->200000 lines (approved Case5 capacity increase); no overwrite/deploy.
+- HPC read-only diagnosis: normal_imfdfkmq placement set is only mnode097-106; mnode097-105 show 0/16 free CPUs each and mnode106 offline; all other nodes exclude normal_imfdfkmq from Qlist. Both 1428866 and 1429020 remain Q; preserved, no cancel/duplicate/retry. Record results/validation/case3_orchestration/HPC_QUEUE_ELIGIBILITY_DIAGNOSTIC_20261215.json.
+- ORCH60 evidence index in project_coordination/async_multi_agent/ORCH60_REVIEW_PACKAGE_INDEX_20261215.json; routed via guarded single-consumer bridge.
+
 ## 15 December recovery pass: ORCH57 Agent 1/6 IRR closure + Agent 5 IRR-T12/V4 integration + ORCH59 regression (master OPEN; 0 new PBS)
 
 - HPC monitor (read-only guarded qstat): PBS 1428866.mmaster02 `C3_B45K_RIKS_SOLVE` Q (normal_imfdfkmq, placement constraint); PBS 1429020.mmaster02 `c3_c07q_a1_s1_hold_dc` Q (normal_imfdfkmq, placement constraint; corrected manifest D13321FF matches ORCH59 receipt 25388A6A). No cancel/duplicate/resubmit. Evidence: results/validation/case3_orchestration/HPC_MONITOR_1428866_1429020_20261215.json.

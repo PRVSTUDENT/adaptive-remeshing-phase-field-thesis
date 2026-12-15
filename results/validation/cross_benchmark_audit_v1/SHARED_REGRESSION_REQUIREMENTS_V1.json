@@ -1,0 +1,140 @@
+{
+ "record": "CROSS_BENCHMARK_SHARED_REGRESSION_REQUIREMENTS_V1",
+ "authority": "results/validation/cross_benchmark_audit_v1/CROSS_BENCHMARK_AUDIT_MATRIX.md (commit 19c373e96)",
+ "audit_matrix_sha256": "9AEA5533646476287253A2BDAD564A8E77E19A275CBF51216398B231834449C0",
+ "scope": "Cases 1, 2 and 4 audit; shared Method C operators across Cases 1-4",
+ "pbs_consumed": 0,
+ "production_code_modified": false,
+ "single_operator_rule": "Use one shared numerical/acceptance operator family for Cases 1, 2, 3 and 4. Do not create separate numerical algorithms for individual cases.",
+ "case_status_preservation": {
+  "case_1": {
+   "status": "MACROSCOPIC_FRACTURE_COMPLETION_DEMONSTRATION_PRESERVED; STRICT_SPATIAL_QUALIFICATION_UNRESOLVED",
+   "preserved_evidence": [
+    "PBS 1423604.mmaster02 donor ODB job preserved (F1770 report)",
+    "PBS 1425354.mmaster02 Exit 0 five-cycle complete fracture: tip (1.0000,0.4857), RF2 0.000733 kN (99.91% drop), arc 0.5004; preserved not discarded",
+    "results/validation/post_meeting_dec2/case1_final_stage_metrics.json/.csv",
+    "historical orchestrator models/pandey_kumar_mode1/291_method_c_case1/case1_single_job_orchestrator.py preserved"
+   ],
+   "unresolved": [
+    "global-max-only zero_healing_pass with 1e-4 slack is an ACCEPTANCE_GATE_DEFECT",
+    "damage bounds -0.0112/1.002208 fail strict 1e-7",
+    "continuum cross-mesh certification, committed history provenance, energy gate and restart parity insufficient",
+    "ODB/NPZ purged (remaining_bulky_binaries=[]): no binary re-extraction locally"
+   ]
+  },
+  "case_2": {
+   "status": "MACROSCOPIC_FRACTURE_COMPLETION_DEMONSTRATION_PRESERVED; STRICT_SPATIAL_QUALIFICATION_UNRESOLVED",
+   "preserved_evidence": [
+    "PBS 1425355.mmaster02 Exit 0 five-cycle complete fracture: tip (1.0000,0.6395), RF2 0.000956 kN (99.85% drop), arc 0.5418; preserved not discarded",
+    "results/validation/post_meeting_dec2/case2_final_stage_metrics.json",
+    "F1753 diagnostic/continuation audit JSONs preserved",
+    "historical orchestrator models/pandey_kumar_mode1/292_method_c_case2/case2_single_job_orchestrator.py preserved"
+   ],
+   "unresolved": [
+    "1805 GP violations min -0.0010639 and d>1 overshoot while history monotonic",
+    "global-max-only zero_healing_pass with 1e-4 slack",
+    "area-refined fixed reference 1425097 FAILED/incomplete; no successful reference terminal agreement",
+    "continuum cross-mesh, committed history provenance, energy gate and restart parity insufficient; binaries purged"
+   ]
+  },
+  "case_3": {
+   "status": "METHOD_C_CASE3_REFERENCE_AND_SHARED_OPERATOR_LINEAGE",
+   "note": "Frozen CE8D5EDC and experimental RC03 V4/EXP_V1 lineage remain separated; shared gate and donor-space strategy apply."
+  },
+  "case_4": {
+   "status": "MULTI_FRONT_MULTI_LIGAMENT_SUPPORT_REQUIRED; STRICT_QUALIFICATION_UNRESOLVED",
+   "preserved_evidence": [
+    "F1722 causal pilot 1422895.mmaster02 Exit 0 (pre-fracture d_max=0.5425, four-ligament hierarchy)",
+    "F1720 trial-state failure evidence preserved",
+    "PK_F1728_CASE_4_AUDIT.json; local PK_F1720_UNTOUCHED_NATIVE_DONOR.odb"
+   ],
+   "unresolved": [
+    "no full five-hole severance/coalescence or reference terminal",
+    "no C4 bounds/pointwise/cross-mesh/history-transfer audit retained",
+    "multi-ligament (h3-h4 33.1 um primary + ligaments 1/2/4) support required in the shared hierarchy and acceptance schema",
+    "no per-case numerical algorithm permitted"
+   ]
+  }
+ },
+ "shared_regression_requirements": [
+  {
+   "id": "R01_DAMAGE_BOUNDS",
+   "requirement": "Raw solved/committed d satisfies max(-d_min, d_max-1)<=1e-7; reject clipped diagnostics.",
+   "shared_gate_category": "DAMAGE_BOUND_VIOLATION",
+   "applies_to": ["Case 1", "Case 2", "Case 3", "Case 4"]
+  },
+  {
+   "id": "R02_POINTWISE_IRREVERSIBILITY",
+   "requirement": "Complete parent/GP pointwise min(d_receiver-d_donor)>=-1e-7; global max is diagnostic only and never PASS.",
+   "shared_gate_category": "LOCAL_HEALING_DETECTED",
+   "applies_to": ["Case 1", "Case 2", "Case 3", "Case 4"]
+  },
+  {
+   "id": "R03_CONTINUUM_CROSS_MESH",
+   "requirement": "Complete continuum certification: 100% certified, zero unresolved/failed area and pairs; otherwise reject.",
+   "shared_gate_category": "UNRESOLVED_CONTINUUM_CERTIFICATION",
+   "applies_to": ["Case 1", "Case 2", "Case 3", "Case 4"]
+  },
+  {
+   "id": "R04_COMMITTED_HISTORY_PROVENANCE",
+   "requirement": "AUTHENTIC_COMMITTED history with native restart verified and authenticated hashes; TRIAL_PROXY rejected.",
+   "shared_gate_category": "UNAUTHENTICATED_COMMITTED_HISTORY",
+   "applies_to": ["Case 1", "Case 2", "Case 3", "Case 4"]
+  },
+  {
+   "id": "R05_HISTORY_TRANSFER",
+   "requirement": "Complete GP coverage, nonnegative H, parent-lower-bound conservative transfer; shared operator only.",
+   "shared_gate_category": "MISSING_EVIDENCE / continuum certification",
+   "applies_to": ["Case 1", "Case 2", "Case 3", "Case 4"]
+  },
+  {
+   "id": "R06_DISPLACEMENT_BC_CONSISTENCY",
+   "requirement": "Nodal displacement/MPC/BC transfer receipt and force balance/overlay neutrality.",
+   "shared_gate_category": "MISSING_EVIDENCE",
+   "applies_to": ["Case 1", "Case 2", "Case 3", "Case 4"]
+  },
+  {
+   "id": "R07_FIXED_LOAD_RE_EQUILIBRATION",
+   "requirement": "Same-load re-equilibration with registered force continuity |delta RF|<=5% and residual gates.",
+   "shared_gate_category": "FORCE_CONTINUITY_FAIL",
+   "applies_to": ["Case 1", "Case 2", "Case 3", "Case 4"]
+  },
+  {
+   "id": "R08_ENERGY_BALANCE",
+   "requirement": "Registered energy continuity components <=5% and thermodynamic balance residual <=1e-7; missing evidence rejects.",
+   "shared_gate_category": "ENERGY_GATE_FAILURE",
+   "applies_to": ["Case 1", "Case 2", "Case 3", "Case 4"]
+  },
+  {
+   "id": "R09_ACCEPTED_INCREMENT_AND_ROLLBACK",
+   "requirement": "Accepted-increment commitment only; cutback/rejected trials cannot increase committed damage/history; shared rollback+re-transfer.",
+   "shared_gate_category": "shared lifecycle operator",
+   "applies_to": ["Case 1", "Case 2", "Case 3", "Case 4"]
+  },
+  {
+   "id": "R10_RESTART_SERIALIZATION",
+   "requirement": "Authenticated restart/checkpoint parity (make F1753 inc252 null/FAIL a real parity test); no replay of ambiguous transactions.",
+   "shared_gate_category": "UNAUTHENTICATED_COMMITTED_HISTORY",
+   "applies_to": ["Case 1", "Case 2", "Case 3", "Case 4"]
+  },
+  {
+   "id": "R11_CAUSAL_MARKING",
+   "requirement": "Refinement/transfer markers from accepted donor cutoff only; no future path seeding; no future solution fields.",
+   "shared_gate_category": "causal provenance requirement",
+   "applies_to": ["Case 1", "Case 2", "Case 3", "Case 4"]
+  },
+  {
+   "id": "R12_COMPLETE_FRACTURE_AND_REFERENCE",
+   "requirement": "Geometry-aware connected severance plus multiple fronts/ligaments for Case 4 and reference-mesh agreement; scalar triggers alone insufficient.",
+   "shared_gate_category": "multi-front requirement",
+   "applies_to": ["Case 1", "Case 2", "Case 3", "Case 4"]
+  }
+ ],
+ "shared_gate_specification": {
+  "path": "results/validation/shared_acceptance_gate_v2/SHARED_ACCEPTANCE_GATE_SPEC_V2.json",
+  "sha256": "CBCC28FD650951089B0A34012D9017E02FB060C1B32EBFA7DE216B0D3793210C",
+  "reference_implementation": "results/validation/shared_acceptance_gate_v2/shared_acceptance_gate_v2.py",
+  "reference_implementation_sha256": "C0DAD9ED2A7859FC3430C5943FC55A11F6567FA3610458FC8F8F7AC6101EF0D9"
+ },
+ "preservation": "Historical results and production code preserved; no deployment/modification; strict spatial qualification remains unresolved for Cases 1/2/4; master goal OPEN."
+}

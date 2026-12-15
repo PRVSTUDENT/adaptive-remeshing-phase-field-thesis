@@ -1,0 +1,66 @@
+{
+ "record": "HPC_QUEUE_ELIGIBILITY_DIAGNOSTIC_1428866_1429020",
+ "observed_at": "2026-12-15T19:15:00+01:00",
+ "method": "read-only guarded SSH diagnostics via .agents/scripts/Invoke-GuardedSsh.ps1 (qstat -f, qstat -Qf, qstat -q, qstat -Bf, pbsnodes -aSj, pbsnodes -av | grep Qlist aggregation, pbsnodes -v selected nodes)",
+ "actions_taken": "NONE_READ_ONLY; both jobs preserved; no cancellation, duplicate submission or retry",
+ "jobs": {
+  "1428866.mmaster02": {
+   "job_name": "C3_B45K_RIKS_SOLVE",
+   "job_state": "Q",
+   "queue": "normal_imfdfkmq",
+   "place": "free",
+   "resource_list": "1:ncpus=1:mem=16gb",
+   "eligible_time": "05:29:10",
+   "comment": "Placement set is too small: Insufficient amount of resource: Qlist"
+  },
+  "1429020.mmaster02": {
+   "job_name": "c3_c07q_a1_s1_hold_dc",
+   "job_state": "Q",
+   "queue": "normal_imfdfkmq",
+   "place": "free",
+   "resource_list": "1:ncpus=1:mem=16gb",
+   "eligible_time": "02:13:31",
+   "comment": "Placement set is too small: Insufficient amount of resource: Qlist",
+   "manifest_sha256": "D13321FFDC47724E5715760B10DF168F45CD31ACAE2AAD89786075E64D17F049",
+   "receipt_sha256": "25388A6A132E40ADE47CDF4D32B0E724ACE04BD633B7AB4AA4A3F383517F5162"
+  }
+ },
+ "queue_state": {
+  "normal_imfdfkmq": {
+   "queue_type": "Execution",
+   "from_route_only": true,
+   "enabled": true,
+   "started": true,
+   "resources_max_walltime": "336:00:00",
+   "default_chunk_Qlist": "normal_imfdfkmq",
+   "state_count": "Transit:0 Queued:12 Held:2 Waiting:0 Running:9 Exiting:0 Begun:0",
+   "total_jobs": 23,
+   "resources_assigned": {
+    "nodect": 9,
+    "ncpus": 144,
+    "mpiprocs": 128,
+    "mem": "570425344kb"
+   }
+  },
+  "server": "mmaster02 / scheduling=True / default_queue=entryq / node_group_enable=True / node_group_key=nodetype"
+ },
+ "node_placement_diagnosis": {
+  "nodes_accepting_normal_imfdfkmq_Qlist": [
+   "mnode097", "mnode098", "mnode099", "mnode100", "mnode101",
+   "mnode102", "mnode103", "mnode104", "mnode105", "mnode106"
+  ],
+  "nodes_accepting_normal_imfdfkmq_subvnodes": 30,
+  "all_other_nodes_Qlist_excludes_normal_imfdfkmq": true,
+  "dominant_other_Qlist": "adminq,gpuq,longq,mediumq,shortq (235 vnode entries; plus other specialized queues)",
+  "normal_imfdfkmq_nodes_status_snapshot": {
+   "mnode097_mnode105": "state various; 1 running job each; free/total ncpus = 0/16; free memory 41-620 gb of 748 gb",
+   "mnode106": "state offline; ncpus 16/16 (not schedulable)"
+  },
+  "explanation": "The normal_imfdfkmq placement set consists only of mnode097..mnode106 (10 physical nodes, 0 available schedulable CPUs: mnode097-105 are fully allocated at 0/16 free CPUs each and mnode106 is offline). All other cluster nodes exclude normal_imfdfkmq from their Qlist. Therefore a 1-CPU/16gb job requesting Qlist=normal_imfdfkmq has an empty/insufficient placement set and remains queued. This is a queue/placement-set capacity restriction, not a resource-request mismatch or a job error.",
+  "queue_configuration_note": "No cancellation/resubmission or queue modification performed; correct action is to preserve both submitted jobs and monitor."
+ },
+ "preserved_evidence": {
+  "orch59_stage1_submission_receipt_sha256": "25388A6A132E40ADE47CDF4D32B0E724ACE04BD633B7AB4AA4A3F383517F5162",
+  "b45k_dc_submission_receipt_sha256": "A2BD7553AC337C1FA5EBFB20731CEBE265B4DD773895A91AEBC953792E576997"
+ }
+}
