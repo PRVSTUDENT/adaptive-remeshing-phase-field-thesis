@@ -1,20 +1,32 @@
-"""Agent 5 v6 offline qualification: staged backend, receipts, snapshot, fail-closed.
+"""Agent 5 v6/v7 offline qualification: staged backend, receipts, snapshot, fail-closed.
 
-Operation: A5_CASE3_STAGED_BACKEND_INTEGRATION_V6 (P1). 0 PBS; no SSH; no solver.
+Operations:
+  * A5_CASE3_STAGED_BACKEND_INTEGRATION_V6 (P1). 0 PBS; no SSH; no solver.
+  * A5_CASE3_RC03_V3_STAGED_CONTRACT_INTEGRATION_V7 (HND-C22R-ORCH51-20261215-001,
+    ORCH51-A5-01): recognizes the NEW RC-03 hardened experimental identity
+    735722C8 (supersedes C1364CE1), the per-stage authenticated mode descriptor
+    cb_exec_mode_v2.txt, the snapshot-v2/receipt-v2 publication contract with
+    BOTH external sha256 values bound, and the four pinned Agent 6 V3 ALT-A1
+    stage manifests.  physical_release_authorized stays false everywhere.
 
-Covers the fail-closed classes required by ORCH47:
+Covers the fail-closed classes required by ORCH47 / ORCH51:
   * missing committed history
   * incorrect oldjob / restart linkage
-  * corrupted snapshots
+  * corrupted snapshots (v2 layout; v1 refused)
   * stale or failed hold receipts
-  * mismatched experimental UEL hashes
+  * mismatched / superseded experimental UEL identities
   * invalid restart increments
   * ambiguous submission receipts
   * duplicate execution attempts
+  * missing / malformed / contradictory mode descriptors
+  * FRESH / RESTART stage mapping
+  * snapshot-v2 / receipt-v2 binding and manifest pins
+  * explicit versioned supersession requirement (no silent byte changes)
 
 Synthetic fixtures are explicitly labelled; real committed artifacts (frozen UEL
-CE8D5EDC, experimental candidate C1364CE1, C07 deck, Agent 6 previews) are
-authenticated by exact bytes.
+CE8D5EDC, RC-03 experimental identity 735722C8, C07 deck, Agent 6 V3 records and
+previews) are authenticated by exact bytes.  This file was explicitly updated for
+the RC-03 v3 identity supersession (C1364CE1 -> 735722C8, snapshot v1 -> v2).
 """
 import copy
 import json
@@ -63,24 +75,44 @@ def sha(path):
 # ---------------------------------------------------------------------------
 class TestStagedArtifactsAndDecision(unittest.TestCase):
     def test_experimental_restart_uel_identity_and_source_contract(self):
+        # UPDATED for RC-03 v3: the experimental identity is superseded from
+        # C1364CE1 to 735722C8 (Agent 6 V3 freeze record sha 9043A8F3).
         path = os.path.join(REAL_REPO, spm.EXPERIMENTAL_RESTART_UEL_REL)
         if not os.path.isfile(path):
-            self.skipTest("experimental restart-aware variant not present")
+            self.skipTest("RC-03 experimental restart-aware variant not present")
         src = spm.verify_restart_variant_source(path)
         self.assertTrue(src["verified"], src["failed_checks"])
         self.assertEqual(src["sha256"], spm.EXPERIMENTAL_RESTART_UEL_SHA256)
         self.assertEqual(src["sha256"],
-                         "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D")
+                         "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1")
+        self.assertEqual(src["identity_classification"], "CURRENT_EXPERIMENTAL_RC03_V3")
         by_id = {c["id"]: c for c in src["checks"]}
-        for cid in ("SNAPSHOT_FILENAME_CONTRACT", "SNAPSHOT_MAGIC_CONTRACT",
+        for cid in ("MODE_DESCRIPTOR_FILENAME_CONTRACT", "MODE_DESCRIPTOR_MAGIC_CONTRACT",
+                    "MODE_AUTHENTICATED_MESSAGE",
+                    "MODE_DESCRIPTOR_FAIL_CLOSED_MESSAGE",
+                    "SNAPSHOT_FILENAME_CONTRACT", "SNAPSHOT_MAGIC_CONTRACT",
+                    "SNAPSHOT_TRAILER_CONTRACT",
                     "SNAPSHOT_WRITE_AT_LOP6", "RESTORE_AT_LOP4",
                     "RESTORE_AUTHENTICATED_MESSAGE", "SNAPSHOT_WRITTEN_MESSAGE",
-                    "FATAL_ABORT_MESSAGE", "IMIX8_MIXING_STEP",
+                    "RECEIPT_MANIFEST_FILENAME_CONTRACT",
+                    "RECEIPT_MANIFEST_MAGIC_CONTRACT", "RECEIPT_FINALISED_SENTINEL",
+                    "FATAL_ABORT_MESSAGE", "FAIL_CLOSED_UEL_XIT", "IMIX8_MIXING_STEP",
                     "LRESTART_NOT_A_RESTART_INDICATOR"):
             self.assertTrue(by_id[cid]["ok"], cid)
         self.assertFalse(src["production_replacement_authorized"])
-        self.assertIn("CONDITIONAL_EXPERIMENTAL_IDENTITY_ACCEPTANCE",
-                      src["qualification_status"])
+        self.assertFalse(src["physical_release_authorized"])
+        self.assertIn("EXPERIMENTAL_CANDIDATE", src["qualification_status"])
+        self.assertEqual(src["identity_version"], "RC03_V3")
+        # the superseded C1364CE1 source is byte-preserved but MUST NOT RUN
+        sup = os.path.join(REAL_REPO, spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_REL)
+        if os.path.isfile(sup):
+            sup_src = spm.verify_restart_variant_source(sup)
+            self.assertEqual(sup_src["sha256"],
+                             spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256)
+            self.assertFalse(sup_src["verified"])
+            self.assertIn("EXPERIMENTAL_UEL_HASH_IDENTITY", sup_src["failed_checks"])
+            self.assertEqual(sup_src["identity_classification"],
+                             "SUPERSEDED_HISTORY_MUST_NOT_RUN")
 
     def test_frozen_uel_has_no_snapshot_writer(self):
         path = os.path.join(REAL_REPO, cb.FROZEN_UEL_REL)
@@ -184,49 +216,96 @@ class TestStagedArtifactsAndDecision(unittest.TestCase):
             shutil.rmtree(td, ignore_errors=True)
 
     def test_agent6_v2_stage_packages_agree_with_staged_identities(self):
+        # UPDATED for RC-03 v3: the rejected V2 packages pin the SUPERSEDED
+        # C1364CE1 identity and are preserved byte-for-byte (MUST NOT RUN); the
+        # selected V3 ALT-A1 package pins the CURRENT 735722C8 identity in all
+        # four stage manifests (index sha 7FE3A0B6).
         base = os.path.join(
             REAL_REPO,
             "models/pandey_kumar_mode1/329_agent6_c00_pipeline")
         v2 = os.path.join(base, "A6_QUAL_V1_STAGE_MANIFESTS_V2")
         alt = os.path.join(base, "A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1")
-        if not (os.path.isdir(v2) and os.path.isdir(alt)):
-            self.skipTest("Agent 6 v2 stage manifests not present")
-        # stage 2 (hold solve) identity: frozen in the ORCH47 package, the
-        # candidate experimental identity in the isolated ALT-A1 alternative
-        with open(os.path.join(v2, "STAGE2_HOLD_SOLVE_MANIFEST.json"), "r",
-                  encoding="utf-8") as f:
-            m2 = json.load(f)
-        self.assertEqual(m2["input_identity"]["frozen_production_uel"]["sha256"],
-                         spm.uel_identity_for_stage(spm.STAGE_HOLD_SOLVE,
-                                                    spm.CONFIG_FROZEN_HOLD)[0])
-        with open(os.path.join(alt, "STAGE2_HOLD_SOLVE_MANIFEST.json"), "r",
-                  encoding="utf-8") as f:
-            a2 = json.load(f)
-        self.assertEqual(a2["input_identity"]["hold_uel"]["sha256"],
-                         spm.uel_identity_for_stage(spm.STAGE_HOLD_SOLVE,
-                                                    spm.CONFIG_EXPERIMENTAL_HOLD)[0])
-        self.assertEqual(a2["input_identity"]["hold_only_deck"]["sha256"],
-                         cb.C07_HOLD_ONLY_FINAL_ARTIFACT_SHA256)
-        # both forward stages pin the same forward input and experimental UEL
-        for pkg in (v2, alt):
-            for name in ("STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json",
-                         "STAGE4_FORWARD_RESTART_SOLVE_MANIFEST.json"):
-                with open(os.path.join(pkg, name), "r", encoding="utf-8") as f:
-                    m = json.load(f)
-                ii = m["input_identity"]
-                self.assertEqual(ii["forward_input"]["sha256"],
-                                 cb.A6_V2_FORWARD_RESTART_INPUT_SHA256, name)
-                self.assertEqual(ii["forward_uel"]["sha256"],
-                                 spm.EXPERIMENTAL_RESTART_UEL_SHA256, name)
-                self.assertFalse(m["authorization"]["production_uel_replacement_authorized"])
-                self.assertEqual(m["authorization"]["new_pbs_launches_authorized"], 0)
-                self.assertEqual(m["zero_retries"]["automatic_retries"], 0)
-        # the ALT-A1 the packages declare is the isolated configuration the staged
-        # backend implements
-        self.assertEqual(a2["alternative"]["alternative_id"],
-                         "ALT-A1_SINGLE_EXPERIMENTAL_IDENTITY_HOLD_AND_FORWARD")
-        self.assertIn("NOT_AUTHORIZED",
-                      a2["alternative"]["status"])
+        if os.path.isdir(v2) and os.path.isdir(alt):
+            # V2 packages: frozen in the ORCH47 package, C1364CE1 in the
+            # isolated ALT-A1 alternative -> both superseded history now
+            with open(os.path.join(v2, "STAGE2_HOLD_SOLVE_MANIFEST.json"), "r",
+                      encoding="utf-8") as f:
+                m2 = json.load(f)
+            self.assertEqual(m2["input_identity"]["frozen_production_uel"]["sha256"],
+                             spm.FROZEN_UEL_SHA256)
+            with open(os.path.join(alt, "STAGE2_HOLD_SOLVE_MANIFEST.json"), "r",
+                      encoding="utf-8") as f:
+                a2 = json.load(f)
+            self.assertEqual(a2["input_identity"]["hold_uel"]["sha256"],
+                             spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256)
+            self.assertEqual(spm.classify_experimental_identity(
+                a2["input_identity"]["hold_uel"]["sha256"]),
+                "SUPERSEDED_HISTORY_MUST_NOT_RUN")
+            for pkg in (v2, alt):
+                for name in ("STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json",
+                             "STAGE4_FORWARD_RESTART_SOLVE_MANIFEST.json"):
+                    with open(os.path.join(pkg, name), "r", encoding="utf-8") as f:
+                        m = json.load(f)
+                    ii = m["input_identity"]
+                    self.assertEqual(ii["forward_input"]["sha256"],
+                                     cb.A6_V2_FORWARD_RESTART_INPUT_SHA256, name)
+                    self.assertEqual(ii["forward_uel"]["sha256"],
+                                     spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256,
+                                     name)
+                    self.assertFalse(
+                        m["authorization"]["production_uel_replacement_authorized"])
+                    self.assertEqual(m["authorization"]["new_pbs_launches_authorized"], 0)
+                    self.assertEqual(m["zero_retries"]["automatic_retries"], 0)
+            self.assertEqual(a2["alternative"]["alternative_id"],
+                             "ALT-A1_SINGLE_EXPERIMENTAL_IDENTITY_HOLD_AND_FORWARD")
+            self.assertIn("NOT_AUTHORIZED", a2["alternative"]["status"])
+        # --- the selected V3 ALT-A1 package (RC-03 hardened identity) --------
+        v3_dir = os.path.join(base, "A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1")
+        if not os.path.isdir(v3_dir):
+            self.skipTest("Agent 6 V3 ALT-A1 stage manifests not present")
+        verified = spm.verify_rc03_stage_manifest_package(REAL_REPO)
+        self.assertTrue(verified["verified"])
+        self.assertEqual(verified["index_sha256"],
+                         "7FE3A0B689B2B1B19D1B07FEFC788F64459103D7418B3C4BDCFF76B3021407C5")
+        self.assertFalse(verified["physical_release_authorized"])
+        self.assertFalse(verified["production_uel_replacement_authorized"])
+        self.assertEqual(verified["experimental_uel_sha256"],
+                         spm.EXPERIMENTAL_RESTART_UEL_SHA256)
+        for pin in spm.RC03_STAGE_MANIFEST_PINS:
+            with open(os.path.join(v3_dir, pin["file"]), "r", encoding="utf-8") as f:
+                m = json.load(f)
+            self.assertEqual(m["experimental_identity"]["sha256"],
+                             "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1")
+            self.assertEqual(m["experimental_identity"]["supersedes"]["sha256"],
+                             spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256)
+            self.assertEqual(m["resources"]["ncpus"], 1)
+            self.assertEqual(m["resources"]["memory_gb_max"], 16)
+            self.assertEqual(m["resources"]["walltime"], pin["walltime"])
+            self.assertEqual(m["authorization"]["new_pbs_launches_authorized"], 0)
+            self.assertFalse(m["authorization"]["production_uel_replacement_authorized"])
+            self.assertEqual(m["zero_retries"]["automatic_retries"], 0)
+            self.assertEqual(m["execution_mode_contract"]["required_content"],
+                             pin["required_descriptor_lines"])
+            # the staged identity resolution agrees with every stage manifest
+            self.assertEqual(m["experimental_identity"]["sha256"],
+                             spm.uel_identity_for_stage(
+                                 pin["stage"], spm.CONFIG_EXPERIMENTAL_HOLD)[0])
+            # the six required descriptor lines parse to the pinned contract
+            lines = list(pin["required_descriptor_lines"])
+            if lines[5].startswith("pred_dir=SAME"):
+                lines[5] = "pred_dir=SAME"
+            desc_text = "\n".join(lines) + "\n"
+            parsed = spm.parse_exec_mode_descriptor_text(desc_text)
+            self.assertEqual(parsed["mode"], pin["mode"])
+            self.assertEqual(parsed["job"], pin["job_name"])
+            self.assertEqual(parsed["pred"], pin["pred"])
+            self.assertEqual(parsed["nphys"], 16335)
+            self.assertEqual(parsed["pred_dir"],
+                             "SAME" if pin["pred_dir"].startswith("SAME")
+                             else pin["pred_dir"])
+        self.assertEqual(
+            [p["walltime"] for p in spm.RC03_STAGE_MANIFEST_PINS],
+            ["00:30:00", "04:00:00", "00:30:00", "06:00:00"])
 
     def test_fail_closed_categories_registered(self):
         required = (
@@ -429,8 +508,9 @@ class TestSnapshotFileModel(unittest.TestCase):
         self.write()
         with open(self.path, "rb") as f:
             raw = bytearray(f.read())
-        # flip a byte inside the H record payload (after the header record)
-        idx = 4 + 48 + 4 + 8
+        # UPDATED for the RC-03 v2 layout: header record is 4 + 124 + 4 = 132
+        # bytes, then the H record marker (4) and its first double payload byte.
+        idx = 4 + 124 + 4 + 4
         raw[idx] = (raw[idx] + 1) % 256
         with open(self.path, "wb") as f:
             f.write(bytes(raw))
@@ -460,13 +540,21 @@ class TestSnapshotFileModel(unittest.TestCase):
 # Receipt / linkage / increment validators (unit level)
 # ---------------------------------------------------------------------------
 def snapshot_identity(**overrides):
+    """RC-03 v2 snapshot identity: BOTH external sha256 values bound."""
     base = {
         "magic": spm.SNAPSHOT_MAGIC, "version": spm.SNAPSHOT_VERSION,
+        "snapshot_contract_version": 2,
         "record_count": spm.REGISTERED_COMMITTED_RECORD_COUNT,
+        "nphys_decl": spm.REGISTERED_PHYSICAL_ELEMENT_COUNT,
+        "marker_bytes": 4,
+        "hold_job": "c3_c07q_a1_s2_hold_solve",
         "step": 1, "increment": 42, "digest_hex": "00112233AABBCCDD",
         "file_sha256": "D1" * 32,
+        "snapshot_sha256": "D1" * 32,
+        "hold_receipt_manifest_sha256": "D2" * 32,
         "producer_uel_sha256": spm.EXPERIMENTAL_RESTART_UEL_SHA256,
         "terminal_time": 1.25,
+        "step_time": 0.25,
     }
     base.update(overrides)
     return base
@@ -547,20 +635,37 @@ class TestHoldReceiptFailClosed(unittest.TestCase):
     def test_missing_committed_history_rejected(self):
         issues = self.validate(make_receipt(restart_snapshot=None))
         self.assertIn(spm.CAT_MISSING_COMMITTED_HISTORY, self.cats(issues))
-        snap = snapshot_identity()
-        snap.pop("file_sha256")
-        issues = self.validate(make_receipt(restart_snapshot=snap))
-        self.assertIn(spm.CAT_MISSING_COMMITTED_HISTORY, self.cats(issues))
+        # UPDATED for RC-03 v2: BOTH external sha256 values are mandatory
+        for field in ("file_sha256", "hold_receipt_manifest_sha256",
+                      "marker_bytes", "hold_job"):
+            snap = snapshot_identity()
+            snap.pop(field)
+            issues = self.validate(make_receipt(restart_snapshot=snap))
+            self.assertIn(spm.CAT_MISSING_COMMITTED_HISTORY, self.cats(issues), field)
 
     def test_corrupted_snapshot_identity_rejected(self):
-        for override in ({"magic": "A6CBSTATE_v9"}, {"version": 2},
+        # UPDATED for RC-03 v2: version 2 is the CURRENT contract; the
+        # superseded v1 snapshot (C1364CE1 identity) is refused.
+        for override in ({"magic": "A6CBSTATE_v9"}, {"version": 1},
+                         {"version": 3}, {"magic": spm.SNAPSHOT_V1_MAGIC},
                          {"record_count": 4}, {"digest_hex": "ZZ"},
-                         {"file_sha256": "not-a-hash"}):
+                         {"file_sha256": "not-a-hash"},
+                         {"marker_bytes": 6},
+                         {"nphys_decl": 4}):
             issues = self.validate(make_receipt(restart_snapshot=snapshot_identity(**override)))
             self.assertIn(spm.CAT_CORRUPTED_SNAPSHOT, self.cats(issues), override)
+        # a malformed publication-token sha256 fails closed in its own category
+        issues = self.validate(make_receipt(restart_snapshot=snapshot_identity(
+            hold_receipt_manifest_sha256="not-a-hash")))
+        self.assertIn(spm.CAT_INVALID_SNAPSHOT_RECEIPT_MANIFEST, self.cats(issues))
         issues = self.validate(make_receipt(
             restart_snapshot=snapshot_identity(record_count=0)))
         self.assertIn(spm.CAT_MISSING_COMMITTED_HISTORY, self.cats(issues))
+        # the superseded v1 contract is explicitly refused with a v1 message
+        issues = self.validate(make_receipt(
+            restart_snapshot=snapshot_identity(version=1, magic=spm.SNAPSHOT_V1_MAGIC)))
+        self.assertTrue(any("SUPERSEDED" in i["detail"] or "v1" in i["detail"]
+                            for i in issues))
 
     def test_frozen_hold_snapshot_impossible(self):
         # a frozen-UEL hold cannot produce cb_committed_state_v1.bin (ORCH47-A6-05)
@@ -836,14 +941,23 @@ class StagedFixture(unittest.TestCase):
         self.expected_hold_sha = cb.build_hold_only_deck(self.receiver_deck, tmp_hold)["sha256"]
         os.remove(tmp_hold)
 
-        # committed-state snapshot (MODEL of IWRITE_SNAPSHOT; synthetic values)
+        # RC-03 v2 committed-state snapshot + finalised receipt-v2 manifest
+        # (MODEL of IWRITE_SNAPSHOT / IWRITE_RECEIPT; synthetic values).  The
+        # hold_job is the stage-2 hold SOLVE job name (descriptor pred=).
+        self.hold_job_name = cb.stage_job_name(
+            ENV["campaign_id"], 0, spm.STAGE_HOLD_SOLVE)
         self.snapshot_path = os.path.join(self.fixture_dir, spm.SNAPSHOT_FILENAME)
         self.snapshot_info = spm.write_committed_state_snapshot_file(
             self.snapshot_path, step=1, increment=7,
             d_values=[0.35, 0.70],
             h_gp=[[1.1, 2.5], [1.2, 2.5], [1.3, 2.5], [1.4, 2.5]],
             e_frac=[0.01, 0.02], e_elas=[0.3, 0.4], psi_f=[0.1, 0.2], psi_e=[0.05, 0.06],
-            etype=[1, 3], cdig=[11, 22], terminal_time=0.5)
+            etype=[1, 3], cdig=[11, 22], terminal_time=0.5, step_time=0.1,
+            hold_job=self.hold_job_name, nphys=2, marker_bytes=4)
+        self.receipt_manifest_path = os.path.join(
+            self.fixture_dir, spm.HOLD_RECEIPT_V2_FILENAME)
+        self.receipt_manifest_info = spm.write_hold_receipt_v2_manifest(
+            self.receipt_manifest_path, self.snapshot_info)
 
         # restart file set (synthetic hashes; the real files are solver outputs)
         self.restart_files = {}
@@ -864,6 +978,12 @@ class StagedFixture(unittest.TestCase):
             "expected_hold_only_sha256": self.expected_hold_sha,
             "k_res": abi.DEFAULT_K_RES,
             "restart_snapshot_path": self.snapshot_path,
+            "hold_receipt_manifest_path": self.receipt_manifest_path,
+            "expected_hold_job_name": self.hold_job_name,
+            "expected_snapshot_sha256": self.snapshot_info["sha256"],
+            "expected_hold_receipt_manifest_sha256":
+                self.receipt_manifest_info["sha256"],
+            "expected_marker_bytes": 4,
             "expected_record_count": 2,
             "allow_offline_fixture": True,
             "restart_files": self.restart_files,
@@ -1239,9 +1359,16 @@ class TestStagedBackendOffline(StagedFixture):
             receipt = json.load(f)
         fwd_deck = backend._staged_workdir(0) + os.sep + "FORWARD_RESTART_C00.inp"
         parsed = cb.parse_forward_restart_deck(fwd_deck)
+        # UPDATED for RC-03 v3: the rebuilt authorization must carry the stage
+        # mode-descriptor sha256 (read from the issued forward authorization)
+        with open(os.path.join(backend._staged_workdir(0),
+                               "FORWARD_AUTHORIZATION_FORWARD_RESTART_DATACHECK_C00.json"),
+                  "r", encoding="utf-8") as f:
+            issued = json.load(f)
         auth = spm.build_forward_authorization(
             receipt, spm.STAGE_FORWARD_DC, parsed["deck_sha256"], parsed["inc_max"], 1,
-            spm.EVIDENCE_CLASS_OFFLINE_FIXTURE, self.cfg and {"runner_is_mock": True})
+            spm.EVIDENCE_CLASS_OFFLINE_FIXTURE, self.cfg and {"runner_is_mock": True},
+            mode_descriptor_sha256=issued["mode_descriptor_sha256"])
         tampered = dict(auth)
         tampered["oldjob_pbs_job_id"] = backend.machine.pbs_job_ids[spm.STAGE_HOLD_DC]
         tampered = spm.finalize(tampered, key="authorization_sha256")
@@ -1501,6 +1628,847 @@ class TestStagedBackendOffline(StagedFixture):
             "TRIAL_PROXY_NOT_USED", ""))
         self.assertEqual(res["machine"]["state"][spm.STAGE_FORWARD_DC],
                          spm.STAGE_STATE_NOT_STARTED)
+
+
+# ---------------------------------------------------------------------------
+# ORCH51-A5-01: RC-03 v3 experimental identity + descriptor/snapshot/receipt
+# contract tests (OFFLINE ONLY; 0 PBS; physical_release_authorized=false)
+# ---------------------------------------------------------------------------
+class TestRC03IdentitySupersessionAndPins(unittest.TestCase):
+    def test_superseded_identity_classification_and_refusal(self):
+        self.assertEqual(
+            spm.classify_experimental_identity(spm.EXPERIMENTAL_RESTART_UEL_SHA256),
+            "CURRENT_EXPERIMENTAL_RC03_V3")
+        self.assertEqual(
+            spm.classify_experimental_identity(
+                spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256),
+            "SUPERSEDED_HISTORY_MUST_NOT_RUN")
+        self.assertEqual(
+            spm.classify_experimental_identity(spm.FROZEN_UEL_SHA256),
+            "FROZEN_PRODUCTION_NOT_ADMISSIBLE_EXPERIMENTAL_ROUTE")
+        self.assertEqual(spm.classify_experimental_identity("AB" * 32),
+                         "UNREGISTERED_CHANGED_IDENTITY_REQUIRES_VERSIONED_SUPERSESSION")
+        self.assertEqual(spm.classify_experimental_identity("ZZ"), "MALFORMED_IDENTITY")
+        self.assertTrue(spm.require_current_experimental_identity(
+            spm.EXPERIMENTAL_RESTART_UEL_SHA256))
+        # superseded C1364CE1 is MUST-NOT-RUN (fails closed)
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.require_current_experimental_identity(
+                spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256)
+        self.assertEqual(cm.exception.category, spm.CAT_SUPERSEDED_EXPERIMENTAL_IDENTITY)
+        self.assertIn("C1364CE1", cm.exception.detail)
+        # frozen CE8D5EDC is not admissible on the experimental restart route
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.require_current_experimental_identity(spm.FROZEN_UEL_SHA256)
+        self.assertEqual(cm.exception.category, spm.CAT_MISMATCHED_EXPERIMENTAL_UEL)
+        # changed/unknown bytes require an EXPLICIT VERSIONED SUPERSESSION
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.require_current_experimental_identity("CD" * 32)
+        self.assertEqual(cm.exception.category, spm.CAT_UNSUPERSEDED_IDENTITY_CHANGE)
+        self.assertIn("EXPLICIT VERSIONED SUPERSESSION", cm.exception.detail)
+        self.assertNotIn(spm.FROZEN_UEL_SHA256, spm.SNAPSHOT_CAPABLE_UFEL_IDENTITIES)
+        self.assertNotIn(spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256,
+                         spm.SNAPSHOT_CAPABLE_UFEL_IDENTITIES)
+        self.assertEqual(spm.SNAPSHOT_CAPABLE_UFEL_IDENTITIES,
+                         (spm.EXPERIMENTAL_RESTART_UEL_SHA256,))
+
+    def test_physical_release_authorized_false_everywhere(self):
+        self.assertFalse(spm.PHYSICAL_RELEASE_AUTHORIZED)
+        self.assertFalse(spm.PRODUCTION_UEL_REPLACEMENT_AUTHORIZED)
+        self.assertFalse(spm.RC03_EXPERIMENTAL_CONTRACT["physical_release_authorized"])
+        self.assertFalse(spm.RC03_EXPERIMENTAL_CONTRACT[
+            "production_uel_replacement_authorized"])
+        self.assertEqual(spm.RC03_EXPERIMENTAL_CONTRACT["pbs_authorized"], 0)
+        rec = cb.architecture_decision_record()
+        self.assertFalse(rec["physical_release_authorized"])
+        self.assertFalse(rec["production_uel_replacement_authorized"])
+
+    def test_registered_contract_record(self):
+        c = spm.RC03_EXPERIMENTAL_CONTRACT
+        self.assertEqual(c["experimental_identity"]["sha256"],
+                         "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1")
+        self.assertEqual(c["experimental_identity"]["supersedes"]["sha256"],
+                         spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256)
+        self.assertEqual(c["frozen_production_uel"]["sha256"], spm.FROZEN_UEL_SHA256)
+        self.assertFalse(c["frozen_production_uel"]["modified"])
+        self.assertFalse(c["frozen_production_uel"][
+            "admissible_on_experimental_restart_route"])
+        self.assertEqual(c["mode_descriptor"]["filename"], "cb_exec_mode_v2.txt")
+        self.assertEqual(c["mode_descriptor"]["magic"], "A6EXECMODE v2")
+        self.assertEqual(c["mode_descriptor"]["registered_nphys"], 16335)
+        self.assertEqual(c["mode_descriptor"]["restart_pred_job_name"],
+                         "c3_c07q_a1_s2_hold_solve")
+        self.assertEqual(c["snapshot_contract"]["filename"],
+                         "cb_committed_state_v2.bin")
+        self.assertEqual(c["snapshot_contract"]["publication_token"],
+                         "cb_hold_receipt_v2.manifest")
+        self.assertEqual(c["snapshot_contract"]["publication_token_sentinel"],
+                         "ENDOFRECEIPT")
+        self.assertEqual(c["snapshot_contract"]["expected_bytes_formula"],
+                         "156 + 88*NREC + 22*marker_bytes")
+
+    def test_backend_rejects_superseded_and_changed_source_bytes(self):
+        td = tempfile.mkdtemp(prefix="a5v7_src_")
+        try:
+            repo = os.path.join(td, "repo")
+            for rel in (cb.EXPERIMENTAL_RESTART_UEL_REL,
+                        spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_REL):
+                src = os.path.join(REAL_REPO, rel)
+                dst = os.path.join(repo, rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copyfile(src, dst)
+            target = os.path.join(repo, cb.EXPERIMENTAL_RESTART_UEL_REL)
+            good = cb.verify_experimental_restart_uel_identity(repo)
+            self.assertEqual(good["sha256"], spm.EXPERIMENTAL_RESTART_UEL_SHA256)
+            self.assertEqual(good["identity_version"], "RC03_V3")
+            self.assertFalse(good["physical_release_authorized"])
+            self.assertFalse(good["production_replacement_authorized"])
+            self.assertEqual(good["supersedes"],
+                             spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256)
+            with open(target, "rb") as f:
+                original = f.read()
+            # replace with the superseded C1364CE1 bytes -> MUST NOT RUN
+            sup_path = os.path.join(
+                repo, spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_REL)
+            with open(sup_path, "rb") as f:
+                sup_bytes = f.read()
+            with open(target, "wb") as f:
+                f.write(sup_bytes)
+            with self.assertRaises(cb.ManifestValidationError) as cm:
+                cb.verify_experimental_restart_uel_identity(repo)
+            self.assertIn("SUPERSEDED_EXPERIMENTAL_RESTART_UEL_MUST_NOT_RUN",
+                          str(cm.exception))
+            # arbitrary changed bytes -> explicit versioned supersession required
+            with open(target, "wb") as f:
+                f.write(original + b"\nC     CHANGED BYTES\n")
+            with self.assertRaises(cb.ManifestValidationError) as cm:
+                cb.verify_experimental_restart_uel_identity(repo)
+            self.assertIn("EXPERIMENTAL_RESTART_UEL_IDENTITY_MISMATCH",
+                          str(cm.exception))
+            self.assertIn("EXPLICIT VERSIONED SUPERSESSION", str(cm.exception))
+        finally:
+            shutil.rmtree(td, ignore_errors=True)
+
+    def test_manifest_and_experimental_identity_guard(self):
+        env = ce.CampaignEnvelope(ENV)
+        td = tempfile.mkdtemp(prefix="a5v7_mf_")
+        try:
+            repo = os.path.join(td, "repo")
+            for rel in (cb.FROZEN_UEL_REL, cb.EXPERIMENTAL_RESTART_UEL_REL):
+                src = os.path.join(REAL_REPO, rel)
+                dst = os.path.join(repo, rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copyfile(src, dst)
+            campaign_root = os.path.join(
+                repo, "models", "pandey_kumar_mode1",
+                "328_agent5_case3_e2e_campaign", "staged_campaign")
+            os.makedirs(campaign_root, exist_ok=True)
+            desc = os.path.join(td, "cb_exec_mode_v2.txt")
+            spm.write_exec_mode_descriptor_file(
+                desc, mode=spm.EXEC_MODE_FRESH, job_name="J1",
+                pred=spm.MODE_DESCRIPTOR_NONE, nphys=16335,
+                pred_dir=spm.MODE_DESCRIPTOR_NONE)
+            deck = os.path.join(td, "deck.inp")
+            with open(deck, "w", encoding="utf-8") as f:
+                f.write("*HEADING\nSYNTHETIC A5 V7 MANIFEST TEST\n*STEP\n*END STEP\n")
+            mdir = os.path.join(campaign_root, "m")
+            manifest = cb.build_slot_manifest(
+                mdir, "A5_V7_TEST", env, "J1", "DATACHECK", ce.PHASE_HOLD,
+                ce.SLOT_HOLD_DC, 0, deck,
+                os.path.join(repo, cb.EXPERIMENTAL_RESTART_UEL_REL),
+                "OFFLINE_BOUNDED_COMMAND_ONLY",
+                extra_files=[desc],
+                expected_uel_sha256=cb.EXPERIMENTAL_RESTART_UEL_SHA256,
+                extra_batch_fields={
+                    "staged_configuration": spm.CONFIG_EXPERIMENTAL_HOLD,
+                    "mode_descriptor_sha256": spm.read_exec_mode_descriptor_file(
+                        desc)["sha256"],
+                })
+            self.assertIn("cb_exec_mode_v2.txt", manifest["files"])
+            # the clean manifest is accepted by the production validator
+            v = cb.validate_manifest(manifest["manifest_path"], env, repo_root=repo)
+            self.assertEqual(v["job"]["slot"], ce.SLOT_HOLD_DC)
+            with open(manifest["manifest_path"], "r", encoding="utf-8") as f:
+                m = json.load(f)
+            self.assertFalse(m["physical_release_authorized"])
+            m_nosha = dict(m)
+            m_nosha.pop("mode_descriptor_sha256")
+            m_nosha["manifest_self_sha256"] = cb.manifest_self_sha256(m_nosha)
+            p = os.path.join(mdir, "NO_DESC.json")
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump(m_nosha, f)
+            with self.assertRaises(cb.ManifestValidationError) as cm:
+                cb.validate_manifest(p, env, repo_root=repo)
+            self.assertIn("MANIFEST_MODE_DESCRIPTOR_SHA256_MISSING", str(cm.exception))
+            # superseded identity declared in a manifest -> MUST NOT RUN
+            m_sup = dict(m)
+            m_sup["experimental_uel_sha256"] = (
+                spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256)
+            m_sup["manifest_self_sha256"] = cb.manifest_self_sha256(m_sup)
+            p2 = os.path.join(mdir, "SUPERSEDED.json")
+            with open(p2, "w", encoding="utf-8") as f:
+                json.dump(m_sup, f)
+            with self.assertRaises(cb.ManifestValidationError) as cm:
+                cb.validate_manifest(p2, env, repo_root=repo)
+            self.assertIn("MANIFEST_EXPERIMENTAL_UEL_SUPERSEDED_MUST_NOT_RUN",
+                          str(cm.exception))
+        finally:
+            shutil.rmtree(td, ignore_errors=True)
+        # forward authorization pinning the superseded identity is refused
+        receipt = make_receipt()
+        auth = spm.build_forward_authorization(
+            receipt, spm.STAGE_FORWARD_DC, "A6" * 32, 5000, 1,
+            spm.EVIDENCE_CLASS_OFFLINE_FIXTURE, {})
+        sup_auth = dict(auth, forward_uel_sha256=(
+            spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256))
+        sup_auth = spm.finalize(sup_auth, key="authorization_sha256")
+        issues = spm.validate_forward_authorization(
+            sup_auth, spm.STAGE_FORWARD_DC, "A6" * 32,
+            spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256,
+            allow_offline_fixture=True)
+        self.assertIn(spm.CAT_SUPERSEDED_EXPERIMENTAL_IDENTITY,
+                      [i["category"] for i in issues])
+
+    def test_manifest_package_pin_mismatch_requires_supersession(self):
+        verified = spm.verify_rc03_stage_manifest_package(REAL_REPO)
+        self.assertTrue(verified["verified"])
+        self.assertEqual(len(verified["stages"]), 4)
+        td = tempfile.mkdtemp(prefix="a5v7_pins_")
+        try:
+            repo = os.path.join(td, "repo")
+            for rel in (spm.RC03_FREEZE_RECORD_REL, spm.RC03_SOURCE_DIFF_REL,
+                        spm.RC03_STAGE_MANIFEST_INDEX_REL):
+                src = os.path.join(REAL_REPO, rel)
+                dst = os.path.join(repo, rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copyfile(src, dst)
+            for pin in spm.RC03_STAGE_MANIFEST_PINS:
+                rel = spm.RC03_STAGE_MANIFESTS_REL_DIR + "/" + pin["file"]
+                dst = os.path.join(repo, rel.replace("/", os.sep))
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copyfile(os.path.join(REAL_REPO, rel), dst)
+            # clean copy verifies (C07 deck is absent -> checked only if present)
+            self.assertTrue(spm.verify_rc03_stage_manifest_package(repo)["verified"])
+            # silent byte change in one stage manifest -> pin mismatch
+            target = os.path.join(
+                repo, (spm.RC03_STAGE_MANIFESTS_REL_DIR + "/" +
+                       spm.RC03_STAGE_MANIFEST_PINS[1]["file"]).replace("/", os.sep))
+            with open(target, "ab") as f:
+                f.write(b"\n")
+            with self.assertRaises(spm.StagedPhaseError) as cm:
+                spm.verify_rc03_stage_manifest_package(repo)
+            self.assertEqual(cm.exception.category, spm.CAT_MANIFEST_PIN_MISMATCH)
+            self.assertIn("versioned supersession", cm.exception.detail)
+            # restore, then change the index bytes -> pin mismatch
+            shutil.copyfile(
+                os.path.join(REAL_REPO,
+                             spm.RC03_STAGE_MANIFESTS_REL_DIR + "/" +
+                             spm.RC03_STAGE_MANIFEST_PINS[1]["file"]),
+                target)
+            idx = os.path.join(
+                repo, spm.RC03_STAGE_MANIFEST_INDEX_REL.replace("/", os.sep))
+            with open(idx, "ab") as f:
+                f.write(b" ")
+            with self.assertRaises(spm.StagedPhaseError) as cm:
+                spm.verify_rc03_stage_manifest_package(repo)
+            self.assertEqual(cm.exception.category, spm.CAT_MANIFEST_PIN_MISMATCH)
+            # missing pinned manifest -> pin mismatch
+            shutil.copyfile(os.path.join(REAL_REPO, spm.RC03_STAGE_MANIFEST_INDEX_REL),
+                            idx)
+            os.remove(os.path.join(
+                repo, (spm.RC03_STAGE_MANIFESTS_REL_DIR + "/" +
+                       spm.RC03_STAGE_MANIFEST_PINS[0]["file"]).replace("/", os.sep)))
+            with self.assertRaises(spm.StagedPhaseError) as cm:
+                spm.verify_rc03_stage_manifest_package(repo)
+            self.assertEqual(cm.exception.category, spm.CAT_MANIFEST_PIN_MISMATCH)
+        finally:
+            shutil.rmtree(td, ignore_errors=True)
+
+
+class TestRC03ModeDescriptorContract(unittest.TestCase):
+    def test_fresh_restart_stage_mapping_and_build(self):
+        self.assertEqual(spm.stage_exec_mode(spm.STAGE_HOLD_DC), spm.EXEC_MODE_FRESH)
+        self.assertEqual(spm.stage_exec_mode(spm.STAGE_HOLD_SOLVE), spm.EXEC_MODE_FRESH)
+        self.assertEqual(spm.stage_exec_mode(spm.STAGE_FORWARD_DC), spm.EXEC_MODE_RESTART)
+        self.assertEqual(spm.stage_exec_mode(spm.STAGE_FORWARD_SOLVE),
+                         spm.EXEC_MODE_RESTART)
+        self.assertIsNone(spm.stage_exec_mode(spm.STAGE_HOLD_GATE))
+        td = tempfile.mkdtemp(prefix="a5v7_desc_")
+        try:
+            for pin in spm.RC03_STAGE_MANIFEST_PINS:
+                stage = pin["stage"]
+                text = spm.build_exec_mode_descriptor_text(
+                    mode=pin["mode"], job_name=pin["job_name"],
+                    pred=pin["pred"], nphys=16335,
+                    pred_dir=("SAME" if pin["pred_dir"].startswith("SAME")
+                              else "NONE"))
+                expected = list(pin["required_descriptor_lines"])
+                if expected[5].startswith("pred_dir=SAME"):
+                    expected[5] = "pred_dir=SAME"
+                self.assertEqual(text.splitlines(), expected, pin["file"])
+                # round trip on disk + validation against the stage contract
+                path = os.path.join(td, "cb_exec_mode_v2.txt")
+                info = spm.write_exec_mode_descriptor_file(
+                    path, mode=pin["mode"], job_name=pin["job_name"],
+                    pred=pin["pred"], nphys=16335,
+                    pred_dir=("SAME" if pin["pred_dir"].startswith("SAME")
+                              else "NONE"))
+                self.assertEqual(info["sha256"], sha(path))
+                self.assertEqual(spm.validate_exec_mode_descriptor_file(
+                    path, stage=stage, expected_job=pin["job_name"],
+                    expected_pred=pin["pred"], expected_nphys=16335), [])
+        finally:
+            shutil.rmtree(td, ignore_errors=True)
+        with self.assertRaises(spm.StagedPhaseError):
+            spm.stage_exec_mode("UNREGISTERED")
+
+    def test_descriptor_missing_fails_closed(self):
+        td = tempfile.mkdtemp(prefix="a5v7_desc_")
+        try:
+            missing = os.path.join(td, "cb_exec_mode_v2.txt")
+            with self.assertRaises(spm.StagedPhaseError) as cm:
+                spm.read_exec_mode_descriptor_file(missing)
+            self.assertEqual(cm.exception.category, spm.CAT_MODE_DESCRIPTOR_MISSING)
+            issues = spm.validate_exec_mode_descriptor_file(missing)
+            self.assertEqual(issues[0]["category"], spm.CAT_MODE_DESCRIPTOR_MISSING)
+            with self.assertRaises(spm.StagedPhaseError) as cm:
+                spm.read_exec_mode_descriptor_file(None)
+            self.assertEqual(cm.exception.category, spm.CAT_MODE_DESCRIPTOR_MISSING)
+        finally:
+            shutil.rmtree(td, ignore_errors=True)
+
+    def test_descriptor_malformed_fails_closed(self):
+        good = spm.build_exec_mode_descriptor_text(
+            mode=spm.EXEC_MODE_FRESH, job_name="J", pred="NONE", nphys=16335,
+            pred_dir="NONE")
+        cases = [
+            good.replace("A6EXECMODE v2", "A6EXECMODE v1"),
+            good.replace("mode=FRESH", "mode=UNKNOWN"),
+            good.replace("job=J", "job="),
+            good.replace("nphys=16335", "nphys=abc"),
+            good.replace("nphys=16335", "nphys=0"),
+            "\n".join(good.splitlines()[:5]) + "\n",        # only 5 lines
+            "",
+            good + "EXTRA GARBAGE\n",                         # trailing content
+            good.replace("pred_dir=NONE", "preddir=NONE"),
+        ]
+        for text in cases:
+            with self.assertRaises(spm.StagedPhaseError) as cm:
+                spm.parse_exec_mode_descriptor_text(text)
+            self.assertIn(cm.exception.category,
+                          (spm.CAT_MODE_DESCRIPTOR_MALFORMED,
+                           spm.CAT_MODE_DESCRIPTOR_CONTRADICTORY), repr(text))
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.parse_exec_mode_descriptor_text(good.encode("ascii"))
+        self.assertEqual(cm.exception.category, spm.CAT_MODE_DESCRIPTOR_MALFORMED)
+
+    def test_descriptor_contradictory_fails_closed(self):
+        contradictory = [
+            # FRESH with a predecessor
+            "A6EXECMODE v2\nmode=FRESH\njob=J\npred=P\nnphys=16335\npred_dir=NONE\n",
+            "A6EXECMODE v2\nmode=FRESH\njob=J\npred=NONE\nnphys=16335\npred_dir=SAME\n",
+            # RESTART without pred / without pred_dir / relative pred_dir
+            "A6EXECMODE v2\nmode=RESTART\njob=J\npred=NONE\nnphys=16335\npred_dir=SAME\n",
+            "A6EXECMODE v2\nmode=RESTART\njob=J\npred=P\nnphys=16335\npred_dir=NONE\n",
+            "A6EXECMODE v2\nmode=RESTART\njob=J\npred=P\nnphys=16335\npred_dir=rel/dir\n",
+            "A6EXECMODE v2\nmode=RESTART\njob=J\npred=\nnphys=16335\npred_dir=SAME\n",
+        ]
+        for text in contradictory:
+            with self.assertRaises(spm.StagedPhaseError) as cm:
+                spm.parse_exec_mode_descriptor_text(text)
+            self.assertEqual(cm.exception.category,
+                             spm.CAT_MODE_DESCRIPTOR_CONTRADICTORY, repr(text))
+        # absolute pred_dir is accepted on RESTART
+        parsed = spm.parse_exec_mode_descriptor_text(
+            "A6EXECMODE v2\nmode=RESTART\njob=J\npred=P\nnphys=16335\n"
+            "pred_dir=/scratch/pred\n")
+        self.assertEqual(parsed["pred_dir"], "/scratch/pred")
+        # stage / expected-value mismatches are contradictory
+        fresh = spm.build_exec_mode_descriptor_text(
+            mode=spm.EXEC_MODE_FRESH, job_name="J1", pred="NONE", nphys=16335,
+            pred_dir="NONE")
+        issues = spm.validate_exec_mode_descriptor_text(
+            fresh, stage=spm.STAGE_FORWARD_DC)
+        self.assertIn(spm.CAT_MODE_DESCRIPTOR_CONTRADICTORY,
+                      [i["category"] for i in issues])
+        issues = spm.validate_exec_mode_descriptor_text(
+            fresh, stage=spm.STAGE_HOLD_DC, expected_job="OTHER")
+        self.assertIn(spm.CAT_MODE_DESCRIPTOR_CONTRADICTORY,
+                      [i["category"] for i in issues])
+        issues = spm.validate_exec_mode_descriptor_text(
+            fresh, stage=spm.STAGE_HOLD_DC, expected_nphys=2)
+        self.assertIn(spm.CAT_MODE_DESCRIPTOR_CONTRADICTORY,
+                      [i["category"] for i in issues])
+        restart = spm.build_exec_mode_descriptor_text(
+            mode=spm.EXEC_MODE_RESTART, job_name="J3",
+            pred="c3_c07q_a1_s2_hold_solve", nphys=16335, pred_dir="SAME")
+        issues = spm.validate_exec_mode_descriptor_text(
+            restart, stage=spm.STAGE_FORWARD_DC, expected_pred="WRONG")
+        self.assertIn(spm.CAT_MODE_DESCRIPTOR_CONTRADICTORY,
+                      [i["category"] for i in issues])
+        issues = spm.validate_exec_mode_descriptor_text(
+            restart, stage=spm.STAGE_FORWARD_DC, expected_pred_dir="OTHER")
+        self.assertIn(spm.CAT_MODE_DESCRIPTOR_CONTRADICTORY,
+                      [i["category"] for i in issues])
+
+    def test_build_stage_descriptor_contract_helper(self):
+        cfg = {"campaign_id": "C3-A5-V6-SYNTH", "expected_record_count": 2}
+        d1 = cb.build_stage_mode_descriptor(0, spm.STAGE_HOLD_DC,
+                                            spm.CONFIG_EXPERIMENTAL_HOLD, cfg)
+        self.assertEqual(d1["mode"], "FRESH")
+        self.assertEqual(d1["pred"], "NONE")
+        self.assertEqual(d1["pred_dir"], "NONE")
+        self.assertEqual(d1["nphys"], 2)
+        self.assertEqual(d1["job"], cb.stage_job_name(
+            "C3-A5-V6-SYNTH", 0, spm.STAGE_HOLD_DC))
+        d3 = cb.build_stage_mode_descriptor(0, spm.STAGE_FORWARD_DC,
+                                            spm.CONFIG_EXPERIMENTAL_HOLD, cfg)
+        self.assertEqual(d3["mode"], "RESTART")
+        self.assertEqual(d3["pred"], cb.stage_predecessor_job_name(
+            "C3-A5-V6-SYNTH", 0))
+        self.assertEqual(d3["pred_dir"], "SAME")
+        self.assertTrue(cb.stage_mode_descriptor_required(
+            spm.STAGE_FORWARD_SOLVE, spm.CONFIG_FROZEN_HOLD))
+        self.assertFalse(cb.stage_mode_descriptor_required(
+            spm.STAGE_HOLD_SOLVE, spm.CONFIG_FROZEN_HOLD))
+        self.assertTrue(cb.stage_mode_descriptor_required(
+            spm.STAGE_HOLD_SOLVE, spm.CONFIG_EXPERIMENTAL_HOLD))
+
+
+class TestRC03SnapshotV2Contract(unittest.TestCase):
+    def setUp(self):
+        self.td = tempfile.mkdtemp(prefix="a5v7_snap2_")
+        self.path = os.path.join(self.td, spm.SNAPSHOT_FILENAME)
+        self.receipt_path = os.path.join(self.td, spm.HOLD_RECEIPT_V2_FILENAME)
+
+    def tearDown(self):
+        shutil.rmtree(self.td, ignore_errors=True)
+
+    def write(self, **kw):
+        args = dict(step=1, increment=17, d_values=[0.35, 0.70],
+                    h_gp=[[1.1, 2.5], [1.2, 2.5], [1.3, 2.5], [1.4, 2.5]],
+                    e_frac=[0.01, 0.02], e_elas=[0.3, 0.4], psi_f=[0.1, 0.2],
+                    psi_e=[0.05, 0.06], etype=[1, 3], cdig=[11, 22],
+                    terminal_time=0.5, step_time=0.1, hold_job="HOLDJOB",
+                    nphys=2, marker_bytes=4)
+        args.update(kw)
+        return spm.write_committed_state_snapshot_file(self.path, **args)
+
+    def test_snapshot_v2_layout_roundtrip_and_byte_formula(self):
+        info = self.write()
+        self.assertEqual(spm.snapshot_v2_expected_bytes(2, 4), 156 + 88 * 2 + 22 * 4)
+        self.assertEqual(info["bytes"], 156 + 88 * 2 + 22 * 4)
+        self.assertEqual(info["bytes"], 132 + 72 + 24 + 24 + 24 + 24 + 24 + 16 + 16
+                         + 24 + 40)
+        parsed = spm.parse_committed_state_snapshot_file(
+            self.path, expected_record_count=2, expected_nphys=2,
+            expected_hold_job="HOLDJOB", expected_marker_bytes=4)
+        self.assertEqual(parsed["magic"], spm.SNAPSHOT_MAGIC)
+        self.assertEqual(parsed["version"], 2)
+        self.assertEqual(parsed["snapshot_contract_version"], 2)
+        self.assertEqual(parsed["record_count"], 2)
+        self.assertEqual(parsed["nphys_decl"], 2)
+        self.assertEqual(parsed["hold_job"], "HOLDJOB")
+        self.assertEqual(parsed["marker_bytes"], 4)
+        self.assertEqual(parsed["step"], 1)
+        self.assertEqual(parsed["increment"], 17)
+        self.assertEqual(parsed["digest_hex"], info["digest_hex"])
+        self.assertTrue(parsed["element_identity_ok"])
+        self.assertEqual(parsed["evaluated_elements"], 2)
+        self.assertEqual(parsed["etype_counts"], {"1": 1, "3": 1})
+
+    def test_snapshot_v2_marker_bytes_8_roundtrip(self):
+        info = self.write(marker_bytes=8)
+        self.assertEqual(info["bytes"], 156 + 88 * 2 + 22 * 8)
+        parsed = spm.parse_committed_state_snapshot_file(
+            self.path, expected_record_count=2, expected_marker_bytes=8)
+        self.assertEqual(parsed["marker_bytes"], 8)
+        # the wrong expected marker size is refused (measured fingerprint)
+        with self.assertRaises(spm.StagedPhaseError):
+            spm.parse_committed_state_snapshot_file(
+                self.path, expected_record_count=2, expected_marker_bytes=4)
+
+    def test_snapshot_v2_structure_fail_closed(self):
+        self.write()
+        with open(self.path, "rb") as f:
+            raw = bytearray(f.read())
+        # corrupt the trailer sentinel (last record payload begins near the end)
+        trailer_payload = len(raw) - 4 - 32
+        raw[trailer_payload] = ord("X")
+        with open(self.path, "wb") as f:
+            f.write(bytes(raw))
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.parse_committed_state_snapshot_file(self.path, expected_record_count=2)
+        self.assertEqual(cm.exception.category, spm.CAT_CORRUPTED_SNAPSHOT)
+        # trailing data after the trailer is refused
+        self.write()
+        with open(self.path, "ab") as f:
+            f.write(b"\x04\x00\x00\x00ABCD\x04\x00\x00\x00")
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.parse_committed_state_snapshot_file(self.path, expected_record_count=2)
+        self.assertEqual(cm.exception.category, spm.CAT_CORRUPTED_SNAPSHOT)
+        # truncated payload
+        self.write()
+        with open(self.path, "rb") as f:
+            raw = f.read()
+        with open(self.path, "wb") as f:
+            f.write(raw[:-10])
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.parse_committed_state_snapshot_file(self.path, expected_record_count=2)
+        self.assertEqual(cm.exception.category, spm.CAT_CORRUPTED_SNAPSHOT)
+
+    def test_snapshot_v2_element_identity_and_mesh_checks(self):
+        # element identity record is NOT part of the value digest -> patch it
+        self.write()
+        with open(self.path, "rb") as f:
+            raw = bytearray(f.read())
+        identity_offset = 132 + 72 + 24 + 24 * 4  # header, H, d, 4 energy recs
+        payload = identity_offset + 4
+        raw[payload:payload + 4] = (99).to_bytes(4, "little")
+        with open(self.path, "wb") as f:
+            f.write(bytes(raw))
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.parse_committed_state_snapshot_file(self.path, expected_record_count=2)
+        self.assertEqual(cm.exception.category, spm.CAT_CORRUPTED_SNAPSHOT)
+        self.assertIn("element identity", cm.exception.detail)
+        # zero mesh digest => unevaluated physical elements are refused
+        self.write(cdig=[0, 22])
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.parse_committed_state_snapshot_file(self.path, expected_record_count=2)
+        self.assertEqual(cm.exception.category, spm.CAT_CORRUPTED_SNAPSHOT)
+        self.assertTrue("unevaluated" in cm.exception.detail
+                        or "mesh digest" in cm.exception.detail)
+        # out-of-range element type mask is refused
+        self.write(etype=[1, 7])
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.parse_committed_state_snapshot_file(self.path, expected_record_count=2)
+        self.assertEqual(cm.exception.category, spm.CAT_CORRUPTED_SNAPSHOT)
+        self.assertIn("type", cm.exception.detail)
+        # declared nphys mismatch is refused
+        self.write(nphys=3)
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.parse_committed_state_snapshot_file(self.path, expected_record_count=2)
+        self.assertEqual(cm.exception.category, spm.CAT_CORRUPTED_SNAPSHOT)
+
+    def test_snapshot_v2_receipt_manifest_roundtrip_and_finalisation(self):
+        info = self.write()
+        rinfo = spm.write_hold_receipt_v2_manifest(self.receipt_path, info)
+        self.assertEqual(rinfo["sha256"], sha(self.receipt_path))
+        self.assertTrue(rinfo["finalised"])
+        with open(self.receipt_path, "r", encoding="ascii") as f:
+            lines = f.read().splitlines()
+        self.assertEqual(lines[0], "A6HOLD_RECEIPT v2")
+        self.assertEqual(lines[-1], "ENDOFRECEIPT")
+        self.assertEqual(len(lines), 17)
+        parsed = spm.parse_hold_receipt_v2_manifest_file(self.receipt_path)
+        self.assertTrue(parsed["finalised"])
+        self.assertEqual(parsed["hold_job"], "HOLDJOB")
+        self.assertEqual(parsed["nrec"], 2)
+        self.assertEqual(parsed["nphys_decl"], 2)
+        self.assertEqual(parsed["step"], 1)
+        self.assertEqual(parsed["increment"], 17)
+        self.assertEqual(parsed["file_bytes"], info["bytes"])
+        self.assertEqual(parsed["marker_bytes"], 4)
+        self.assertEqual(parsed["digest_hex"], info["digest_hex"])
+        self.assertEqual(parsed["wrote_at_lop"], 6)
+        self.assertEqual(parsed["manifest_digest_hex"],
+                         rinfo["manifest_digest_hex"])
+        with open(self.receipt_path, "r", encoding="ascii") as f:
+            good = f.read()
+        # torn receipt: ENDOFRECEIPT absent -> refused (not finalised)
+        torn = good.replace("ENDOFRECEIPT\n", "")
+        with open(self.receipt_path, "w", encoding="ascii") as f:
+            f.write(torn)
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.parse_hold_receipt_v2_manifest_file(self.receipt_path)
+        self.assertEqual(cm.exception.category,
+                         spm.CAT_INVALID_SNAPSHOT_RECEIPT_MANIFEST)
+        self.assertIn("not finalised", cm.exception.detail)
+        # tampered field breaks the self-digest
+        tampered = good.replace("hold_job=HOLDJOB", "hold_job=OTHERJOB")
+        with open(self.receipt_path, "w", encoding="ascii") as f:
+            f.write(tampered)
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.parse_hold_receipt_v2_manifest_file(self.receipt_path)
+        self.assertEqual(cm.exception.category,
+                         spm.CAT_INVALID_SNAPSHOT_RECEIPT_MANIFEST)
+        self.assertIn("self-digest", cm.exception.detail)
+        # trailing data after the sentinel is refused
+        with open(self.receipt_path, "w", encoding="ascii") as f:
+            f.write(good + "TRAILING\n")
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.parse_hold_receipt_v2_manifest_file(self.receipt_path)
+        self.assertEqual(cm.exception.category,
+                         spm.CAT_INVALID_SNAPSHOT_RECEIPT_MANIFEST)
+        # wrong magic
+        with open(self.receipt_path, "w", encoding="ascii") as f:
+            f.write(good.replace("A6HOLD_RECEIPT v2", "A6HOLD_RECEIPT v1", 1))
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.parse_hold_receipt_v2_manifest_file(self.receipt_path)
+        self.assertEqual(cm.exception.category,
+                         spm.CAT_INVALID_SNAPSHOT_RECEIPT_MANIFEST)
+        # missing receipt manifest is refused
+        os.remove(self.receipt_path)
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.parse_hold_receipt_v2_manifest_file(self.receipt_path)
+        self.assertEqual(cm.exception.category, spm.CAT_MISSING_COMMITTED_HISTORY)
+
+    def test_snapshot_v2_pair_and_controller_sha_binding(self):
+        info = self.write()
+        rinfo = spm.write_hold_receipt_v2_manifest(self.receipt_path, info)
+        identity = spm.snapshot_v2_identity_from_files(
+            self.path, self.receipt_path, expected_record_count=2,
+            expected_nphys=2, expected_marker_bytes=4,
+            expected_hold_job="HOLDJOB", expected_step=1, expected_increment=17,
+            expected_snapshot_sha256=info["sha256"],
+            expected_hold_receipt_manifest_sha256=rinfo["sha256"])
+        self.assertEqual(identity["file_sha256"], info["sha256"])
+        self.assertEqual(identity["snapshot_sha256"], info["sha256"])
+        self.assertEqual(identity["hold_receipt_manifest_sha256"], rinfo["sha256"])
+        self.assertEqual(identity["snapshot_contract_version"], 2)
+        self.assertEqual(identity["receipt_manifest_digest_hex"],
+                         rinfo["manifest_digest_hex"])
+        self.assertEqual(spm.validate_snapshot_v2_binding(
+            identity, expected_snapshot_sha256=info["sha256"],
+            expected_hold_receipt_manifest_sha256=rinfo["sha256"],
+            expected_hold_job="HOLDJOB"), [])
+        # controller-pinned snapshot sha mismatch
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.snapshot_v2_identity_from_files(
+                self.path, self.receipt_path, expected_record_count=2,
+                expected_nphys=2, expected_hold_job="HOLDJOB",
+                expected_step=1, expected_increment=17,
+                expected_snapshot_sha256="FF" * 32)
+        self.assertEqual(cm.exception.category, spm.CAT_CORRUPTED_SNAPSHOT)
+        # controller-pinned receipt manifest sha mismatch
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.snapshot_v2_identity_from_files(
+                self.path, self.receipt_path, expected_record_count=2,
+                expected_nphys=2, expected_hold_job="HOLDJOB",
+                expected_step=1, expected_increment=17,
+                expected_hold_receipt_manifest_sha256="FF" * 32)
+        self.assertEqual(cm.exception.category,
+                         spm.CAT_INVALID_SNAPSHOT_RECEIPT_MANIFEST)
+        # wrong hold_job binding
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.snapshot_v2_identity_from_files(
+                self.path, self.receipt_path, expected_record_count=2,
+                expected_nphys=2, expected_hold_job="WRONGJOB",
+                expected_step=1, expected_increment=17)
+        self.assertEqual(cm.exception.category, spm.CAT_INCORRECT_OLDJOB)
+        # receipt written for a different directory (moved pair) is refused
+        other = os.path.join(self.td, "elsewhere")
+        os.makedirs(other, exist_ok=True)
+        moved = os.path.join(other, spm.SNAPSHOT_FILENAME)
+        shutil.copyfile(self.path, moved)
+        with self.assertRaises(spm.StagedPhaseError) as cm:
+            spm.snapshot_v2_identity_from_files(
+                moved, self.receipt_path, expected_record_count=2,
+                expected_nphys=2, expected_hold_job="HOLDJOB",
+                expected_step=1, expected_increment=17)
+        self.assertEqual(cm.exception.category,
+                         spm.CAT_INVALID_SNAPSHOT_RECEIPT_MANIFEST)
+
+    def test_snapshot_v2_pair_cross_checks(self):
+        info = self.write()
+        rinfo = spm.write_hold_receipt_v2_manifest(self.receipt_path, info)
+        snap = spm.parse_committed_state_snapshot_file(
+            self.path, expected_record_count=2)
+        rcpt = spm.parse_hold_receipt_v2_manifest_file(self.receipt_path)
+        self.assertEqual(spm.validate_snapshot_v2_pair(
+            snap, rcpt, expected_hold_job="HOLDJOB", expected_dir=self.td,
+            expected_snapshot_path=self.path), [])
+        # wrong nrec in the receipt (regenerated with a mismatching value)
+        for field, value in (("nrec", 3), ("step", 2), ("increment", 18),
+                             ("file_bytes", 1), ("marker_bytes", 8),
+                             ("digest_hex", "00" * 8), ("hold_job", "OTHER")):
+            r2 = dict(rcpt)
+            r2[field] = value
+            issues = spm.validate_snapshot_v2_pair(snap, r2)
+            self.assertTrue(issues, field)
+        self.assertEqual(rinfo["sha256"], rcpt["sha256"])
+
+
+class TestRC03StagedBackendContract(StagedFixture):
+    def _gate(self, backend, prep, hold_record, cfg=None):
+        return backend.evaluate_terminal_hold_gate(
+            0, hold_record,
+            hold_pbs_job_id=backend.machine.pbs_job_ids[spm.STAGE_HOLD_SOLVE],
+            hold_manifest_path=prep["slots"][spm.STAGE_HOLD_SOLVE]["manifest_path"],
+            hold_input_sha256=prep["slots"][spm.STAGE_HOLD_SOLVE]["input_deck_sha256"],
+            forward_deck_path=prep["forward_deck"]["deck_path"],
+            cfg=cfg or self.cfg)
+
+    def test_four_stage_descriptors_are_written_and_bound(self):
+        backend = self.make_backend(configuration=spm.CONFIG_EXPERIMENTAL_HOLD)
+        res = backend.run_staged_cycle(0, self.cfg)
+        self.assertTrue(res["ok"], res["issues"])
+        for pin in spm.RC03_STAGE_MANIFEST_PINS[:2]:
+            stage = pin["stage"]
+            p = backend._mode_descriptor_path(0, stage)
+            d = spm.read_exec_mode_descriptor_file(p)
+            self.assertEqual(d["mode"], "FRESH")
+            self.assertEqual(d["pred"], "NONE")
+            self.assertEqual(d["pred_dir"], "NONE")
+            self.assertEqual(d["job"], cb.stage_job_name(
+                ENV["campaign_id"], 0, stage))
+        for pin in spm.RC03_STAGE_MANIFEST_PINS[2:]:
+            stage = pin["stage"]
+            p = backend._mode_descriptor_path(0, stage)
+            d = spm.read_exec_mode_descriptor_file(p)
+            self.assertEqual(d["mode"], "RESTART")
+            self.assertEqual(d["pred"], self.hold_job_name)
+            self.assertEqual(d["pred_dir"], "SAME")
+            self.assertEqual(d["job"], cb.stage_job_name(
+                ENV["campaign_id"], 0, stage))
+        # every experimental manifest hashes its descriptor file
+        work = backend._workdir(0)
+        for slot in (ce.SLOT_HOLD_DC, ce.SLOT_HOLD_SOLVE,
+                     ce.SLOT_FORWARD_DC, ce.SLOT_FORWARD_SOLVE):
+            mpath = os.path.join(
+                work, "manifest_" + slot,
+                "A5_V5_%s_C00_%s_MANIFEST.json"
+                % (ENV["campaign_id"].replace("-", "_"), slot))
+            with open(mpath, "r", encoding="utf-8") as f:
+                m = json.load(f)
+            self.assertIn("cb_exec_mode_v2.txt", m["files"], slot)
+            self.assertEqual(m["files"]["cb_exec_mode_v2.txt"],
+                             m["mode_descriptor_sha256"].lower(), slot)
+            self.assertFalse(m["physical_release_authorized"], slot)
+            self.assertFalse(m["production_uel_replacement_authorized"], slot)
+        # forward authorizations carry the descriptor sha
+        for stage in (spm.STAGE_FORWARD_DC, spm.STAGE_FORWARD_SOLVE):
+            with open(os.path.join(
+                    backend._staged_workdir(0),
+                    "FORWARD_AUTHORIZATION_%s_C00.json" % stage),
+                    "r", encoding="utf-8") as f:
+                auth = json.load(f)
+            self.assertEqual(auth["mode_descriptor_sha256"],
+                             spm.read_exec_mode_descriptor_file(
+                                 backend._mode_descriptor_path(0, stage))["sha256"])
+            self.assertEqual(auth["exec_mode"], "RESTART")
+            self.assertFalse(auth["physical_release_authorized"])
+            self.assertFalse(auth["production_uel_replacement_authorized"])
+            self.assertEqual(auth["forward_uel_sha256"],
+                             spm.EXPERIMENTAL_RESTART_UEL_SHA256)
+
+    def test_gate_fails_closed_when_hold_descriptor_missing(self):
+        backend = self.make_backend(configuration=spm.CONFIG_EXPERIMENTAL_HOLD)
+        prep, hold_record = self.run_to_gate(backend, self.cfg)
+        os.remove(backend._mode_descriptor_path(0, spm.STAGE_HOLD_SOLVE))
+        gate = self._gate(backend, prep, hold_record)
+        self.assertFalse(gate["ok"])
+        self.assertIn(spm.CAT_MODE_DESCRIPTOR_MISSING, self.cats(gate["issues"]))
+        self.assertEqual(gate["receipt"]["gate_status"], "FAIL")
+        self.assertEqual(len(self.calls["runner"]), 2)
+
+    def test_gate_fails_closed_when_hold_descriptor_contradictory(self):
+        backend = self.make_backend(configuration=spm.CONFIG_EXPERIMENTAL_HOLD)
+        prep, hold_record = self.run_to_gate(backend, self.cfg)
+        p = backend._mode_descriptor_path(0, spm.STAGE_HOLD_SOLVE)
+        # a syntactically valid descriptor that contradicts the stage contract
+        with open(p, "w", encoding="ascii") as f:
+            f.write("A6EXECMODE v2\nmode=RESTART\njob=x\npred=y\n"
+                    "nphys=2\npred_dir=SAME\n")
+        gate = self._gate(backend, prep, hold_record)
+        self.assertFalse(gate["ok"])
+        self.assertIn(spm.CAT_MODE_DESCRIPTOR_CONTRADICTORY,
+                      self.cats(gate["issues"]))
+        # malformed descriptor bytes
+        with open(p, "w", encoding="ascii") as f:
+            f.write("NOT A DESCRIPTOR\n")
+        gate2 = self._gate(backend, prep, hold_record)
+        self.assertFalse(gate2["ok"])
+        self.assertIn(spm.CAT_MODE_DESCRIPTOR_MALFORMED,
+                      self.cats(gate2["issues"]))
+
+    def test_gate_fails_closed_on_controller_sha_mismatch(self):
+        backend = self.make_backend(configuration=spm.CONFIG_EXPERIMENTAL_HOLD)
+        prep, hold_record = self.run_to_gate(backend, self.cfg)
+        cfg = dict(self.cfg, expected_snapshot_sha256="FF" * 32)
+        gate = self._gate(backend, prep, hold_record, cfg=cfg)
+        self.assertFalse(gate["ok"])
+        self.assertIn(spm.CAT_CORRUPTED_SNAPSHOT, self.cats(gate["issues"]))
+        backend2 = self.make_backend(configuration=spm.CONFIG_EXPERIMENTAL_HOLD)
+        prep2, hold_record2 = self.run_to_gate(backend2, self.cfg)
+        cfg2 = dict(self.cfg, expected_hold_receipt_manifest_sha256="FF" * 32)
+        gate2 = self._gate(backend2, prep2, hold_record2, cfg=cfg2)
+        self.assertFalse(gate2["ok"])
+        self.assertIn(spm.CAT_INVALID_SNAPSHOT_RECEIPT_MANIFEST,
+                      self.cats(gate2["issues"]))
+
+    def test_gate_fails_closed_when_receipt_manifest_tampered_or_missing(self):
+        backend = self.make_backend(configuration=spm.CONFIG_EXPERIMENTAL_HOLD)
+        prep, hold_record = self.run_to_gate(backend, self.cfg)
+        with open(self.receipt_manifest_path, "r", encoding="ascii") as f:
+            good = f.read()
+        with open(self.receipt_manifest_path, "w", encoding="ascii") as f:
+            f.write(good.replace("hold_job=", "hold_job=X", 1))
+        gate = self._gate(backend, prep, hold_record)
+        self.assertFalse(gate["ok"])
+        self.assertIn(spm.CAT_INVALID_SNAPSHOT_RECEIPT_MANIFEST,
+                      self.cats(gate["issues"]))
+        with open(self.receipt_manifest_path, "w", encoding="ascii") as f:
+            f.write(good)
+        os.remove(self.receipt_manifest_path)
+        gate2 = self._gate(backend, prep, hold_record)
+        self.assertFalse(gate2["ok"])
+        self.assertIn(spm.CAT_MISSING_COMMITTED_HISTORY,
+                      self.cats(gate2["issues"]))
+
+    def test_forward_preparation_refuses_tampered_descriptor(self):
+        backend = self.make_backend(configuration=spm.CONFIG_EXPERIMENTAL_HOLD)
+        res = backend.run_staged_cycle(0, self.cfg)
+        self.assertTrue(res["ok"], res["issues"])
+        # tampering with the staged descriptor invalidates its manifest hash
+        mpath = os.path.join(
+            backend._workdir(0), "manifest_" + ce.SLOT_FORWARD_SOLVE,
+            "A5_V5_%s_C00_%s_MANIFEST.json"
+            % (ENV["campaign_id"].replace("-", "_"), ce.SLOT_FORWARD_SOLVE))
+        staged_desc = os.path.join(os.path.dirname(mpath), "cb_exec_mode_v2.txt")
+        with open(staged_desc, "a", encoding="ascii") as f:
+            f.write("TAMPER\n")
+        with self.assertRaises(cb.ManifestValidationError) as cm:
+            cb.validate_manifest(mpath, self.env, repo_root=self.repo)
+        self.assertIn("MANIFEST_ARTIFACT_HASH_MISMATCH", str(cm.exception))
+
+    def test_full_cycle_keeps_physical_release_false(self):
+        backend = self.make_backend(configuration=spm.CONFIG_EXPERIMENTAL_HOLD)
+        res = backend.run_staged_cycle(0, self.cfg)
+        self.assertTrue(res["ok"], res["issues"])
+        self.assertFalse(res["physical_release_authorized"])
+        self.assertFalse(res["production_uel_replacement_authorized"])
+        self.assertEqual(res["pbs_authorized"], 0)
+        self.assertEqual(res["pbs_consumed"], 0)
+        self.assertEqual(res["experimental_uel_sha256"],
+                         spm.EXPERIMENTAL_RESTART_UEL_SHA256)
+        for stage in spm.PBS_STAGES:
+            rec = res["stages"][stage]
+            self.assertFalse(rec["physical_release_authorized"], stage)
+            self.assertFalse(rec["production_uel_replacement_authorized"], stage)
+            self.assertEqual(rec["uel_sha256"], spm.EXPERIMENTAL_RESTART_UEL_SHA256)
+        with open(os.path.join(backend._staged_workdir(0),
+                               "HOLD_ACCEPTANCE_RECEIPT_C00.json"),
+                  "r", encoding="utf-8") as f:
+            rc = json.load(f)
+        self.assertFalse(rc["physical_release_authorized"])
+        self.assertEqual(rc["snapshot_contract_version"], 2)
+        self.assertEqual(rc["rc03_mode_descriptor_sha256"],
+                         spm.read_exec_mode_descriptor_file(
+                             backend._mode_descriptor_path(0, spm.STAGE_HOLD_SOLVE))["sha256"])
+        snap = rc["restart_snapshot"]
+        self.assertEqual(snap["snapshot_contract_version"], 2)
+        self.assertEqual(snap["file_sha256"], self.snapshot_info["sha256"])
+        self.assertEqual(snap["hold_receipt_manifest_sha256"],
+                         self.receipt_manifest_info["sha256"])
+        self.assertTrue(spm.valid_sha(snap["file_sha256"]))
+        self.assertTrue(spm.valid_sha(snap["hold_receipt_manifest_sha256"]))
+        self.assertIn("PRECOND-1", " ".join(rc["open_release_preconditions"]))
+        joined = " ".join(rc["open_release_preconditions"])
+        for needle in ("A6-C07-RC-03", "A6-C07-RC-05", "PRECOND-4",
+                       "ORCH47-C07-01", "A6-C07-RC-04", "A6-C07-RC-07"):
+            self.assertIn(needle, joined)
+
 
 
 if __name__ == "__main__":

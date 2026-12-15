@@ -1,0 +1,233 @@
+{
+ "accounting": {
+  "commit": false,
+  "deployment": false,
+  "pad": false,
+  "pbs_authorized": 0,
+  "pbs_consumed": 0,
+  "physical_release_authorized": false,
+  "production_uel_replacement_authorized": false,
+  "solver_runs": 0,
+  "staging": false
+ },
+ "authorization": {
+  "finding": "ORCH51-A5-01 BOUNDED_OFFLINE_INTEGRATION_APPROVED",
+  "review_handoff": "HND-C22R-ORCH51-20261215-001"
+ },
+ "blockers": [
+  "ORCH48-C07-01 Agent 1 common-coordinate irreversibility closure (independent gate)",
+  "A6-C07-RC-04 controller staging of cb_exec_mode_v2.txt, cb_hold_receipt_v2.manifest, cb_committed_state_v2.bin and sha256 recording before any launch",
+  "A6-C07-RC-05 identical Abaqus release/precision/compiler environment (same-build stage-4 digest is definitive)",
+  "native Abaqus unknowns: LOP sequence, GETOUTDIR staging location, datacheck UEL invocation",
+  "no-execution-authorization: 0 new PBS launches; separate finite once-only authorization per stage manifest sha256"
+ ],
+ "boundary": "OFFLINE_ONLY: 0 PBS, no SSH, no solver, no staging, no deployment, no production controller edits (scripts/hpc untouched), no bridge/PAD calls, no automatic retry, no commit. Frozen CE8D5EDC and superseded C1364CE1 bytes verified unchanged.",
+ "experimental_identity": {
+  "current_path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+  "current_sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+  "explicit_versioned_supersession_required_for_changed_bytes": true,
+  "frozen_admissible_on_experimental_route": false,
+  "frozen_production_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "identity_version": "RC03_V3",
+  "superseded_sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+  "superseded_status": "SUPERSEDED_HISTORY__BYTE_PRESERVED__MUST_NOT_RUN"
+ },
+ "explicit_test_updates": [
+  "test_experimental_restart_uel_identity_and_source_contract: C1364CE1 -> 735722C8, v3 contract patterns, EXPERIMENTAL_CANDIDATE status, superseded-source assertion",
+  "test_agent6_v2_stage_packages_agree_with_staged_identities: V2 packages asserted superseded (C1364CE1); V3 ALT-A1 package pins 735722C8 in all four manifests (index 7FE3A0B6)",
+  "test_digest_tamper_rejected: offset updated for v2 header (124-byte payload / 132-byte record)",
+  "snapshot_identity helper: added v2 fields (snapshot_contract_version, nphys_decl, marker_bytes, hold_job, snapshot_sha256, hold_receipt_manifest_sha256)",
+  "test_corrupted_snapshot_identity_rejected: version 2 is valid now; v1/v3/magic/marker/nphys/manifest-sha cases added",
+  "test_missing_committed_history_rejected: also removes hold_receipt_manifest_sha256, marker_bytes, hold_job",
+  "StagedFixture: writes snapshot v2 + finalised receipt-v2 manifest; cfg pins both external sha256 values, expected hold job name and marker bytes",
+  "test_incorrect_oldjob_refused_at_forward_preparation: rebuilt authorization carries issued mode_descriptor_sha256"
+ ],
+ "mode_descriptor_contract": {
+  "fail_closed_categories": [
+   "MODE_DESCRIPTOR_MISSING",
+   "MODE_DESCRIPTOR_MALFORMED",
+   "MODE_DESCRIPTOR_CONTRADICTORY"
+  ],
+  "filename": "cb_exec_mode_v2.txt",
+  "fresh_stages": [
+   "HOLD_DATACHECK",
+   "HOLD_SOLVE"
+  ],
+  "magic": "A6EXECMODE v2",
+  "positional_lines": [
+   "A6EXECMODE v2",
+   "mode=FRESH|RESTART",
+   "job=<job>",
+   "pred=<stage-2 hold job name>|NONE",
+   "nphys=16335",
+   "pred_dir=SAME|NONE|<absolute predecessor directory>"
+  ],
+  "restart_pred_job_name": "c3_c07q_a1_s2_hold_solve",
+  "restart_stages": [
+   "FORWARD_RESTART_DATACHECK",
+   "FORWARD_RESTART_SOLVE"
+  ]
+ },
+ "modified_or_created_files": {
+  "A5_V7_RC03_V3_STAGED_CONTRACT_INTEGRATION_SUMMARY.md": {
+   "bytes": 11813,
+   "sha256": "9FCFAF08273DD6C07289E085CF214A51CAFBD97DDDB53963C9B791E3CD884FCC"
+  },
+  "TEST_LOG_v7.txt": {
+   "bytes": 18396,
+   "sha256": "5234F5FAEFA292E1C3777D95DDB8495755BA36DF277629892A97549FCF0ED2C8"
+  },
+  "case3_backend.py": {
+   "bytes": 146111,
+   "sha256": "39482B66CF9687F7A9C88ECC79CA0995C0AC03E5496638B981DF8A48F4DD623C"
+  },
+  "staged_phase_machine.py": {
+   "bytes": 144315,
+   "sha256": "51DBB3719BA8155B9A62146EE9C806D0E864254D99EE62C16B7A8DD0B1DB05E9"
+  },
+  "test_staged_backend_v6.py": {
+   "bytes": 139305,
+   "sha256": "DE8B741FE59A764A7F8865671CA0E1E95C1CAC5D6C250E4BB97823AF8CAA2C25"
+  }
+ },
+ "operation_id": "A5_CASE3_RC03_V3_STAGED_CONTRACT_INTEGRATION_V7",
+ "physical_case3_result": "NONE - no physical result is claimed or produced",
+ "protected_artifacts_verified": {
+  "agent1_c07_deck": {
+   "bytes": 7163492,
+   "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+   "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366"
+  },
+  "agent6_freeze_record_v3": {
+   "bytes": 35984,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_C07_ALT_A1_RC03_EXPERIMENTAL_FREEZE_V3.json",
+   "sha256": "9043A8F32B4FEAC09337D00ED411F8D108036EF3A174792D4573A55A2117F79B"
+  },
+  "agent6_source_diff": {
+   "bytes": 63485,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_RC03_V3_V1.diff",
+   "sha256": "BB0295815E9AF2297F8093945DB6B5B7451DE3B49B598BBFCE30287499F16CC3"
+  },
+  "agent6_v3_manifest_index": {
+   "bytes": 5527,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1/ALT_A1_V3_MANIFEST_INDEX.json",
+   "sha256": "7FE3A0B689B2B1B19D1B07FEFC788F64459103D7418B3C4BDCFF76B3021407C5"
+  },
+  "agent6_v3_stage1_manifest": {
+   "bytes": 13901,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1/STAGE1_HOLD_DATACHECK_MANIFEST.json",
+   "sha256": "FB4E9AF4F6C6BEDE28DBD3EDE9F7F8A39F13C680449C389D389154C2BBD68647"
+  },
+  "agent6_v3_stage2_manifest": {
+   "bytes": 16205,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1/STAGE2_HOLD_SOLVE_MANIFEST.json",
+   "sha256": "C022C8CFC27F491F73DB9CF1B5A9BED7D5D5A7DCF488C0AAFAA3BBFA0BECE0B8"
+  },
+  "agent6_v3_stage3_manifest": {
+   "bytes": 18115,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1/STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json",
+   "sha256": "3DE3FBC44DF1189083FE3812DC2231CC01546834760539261371CE7C0ABC2E29"
+  },
+  "agent6_v3_stage4_manifest": {
+   "bytes": 19686,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1/STAGE4_FORWARD_RESTART_SOLVE_MANIFEST.json",
+   "sha256": "565C003E68DE5C4577F1BFB85B64801CDDB5843021CBA2D1D50F1E163C7BFFE0"
+  },
+  "experimental_uel_rc03_v3": {
+   "bytes": 84019,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+   "sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1"
+  },
+  "frozen_production_uel": {
+   "bytes": 29722,
+   "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+   "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "superseded_experimental_uel_c1364ce1": {
+   "bytes": 52329,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant/f42_mixed_uel_restart_aware_v1.for",
+   "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D"
+  }
+ },
+ "record": "A5_V7_RC03_V3_STAGED_CONTRACT_INTEGRATION_V1",
+ "snapshot_v2_contract": {
+  "controller_binds_both_external_sha256": [
+   "cb_committed_state_v2.bin",
+   "cb_hold_receipt_v2.manifest"
+  ],
+  "expected_bytes_formula": "156 + 88*NREC + 22*marker_bytes",
+  "publication_token": "cb_hold_receipt_v2.manifest",
+  "publication_token_magic": "A6HOLD_RECEIPT v2",
+  "publication_token_sentinel": "ENDOFRECEIPT",
+  "record_count": 11,
+  "snapshot_filename": "cb_committed_state_v2.bin",
+  "snapshot_magic": "A6CBSTATE_v2",
+  "superseded_v1_contract_refused": true,
+  "trailer_magic": "A6CBSTATE_v2END",
+  "version": 2
+ },
+ "stage_manifest_pins": {
+  "index_bytes": 5527,
+  "index_sha256": "7FE3A0B689B2B1B19D1B07FEFC788F64459103D7418B3C4BDCFF76B3021407C5",
+  "package_id": "A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1",
+  "resources": {
+   "automatic_retries": 0,
+   "cpus_per_job": 1,
+   "memory_gb_max": 16
+  },
+  "silent_byte_change": "REJECTED__REGISTERED_MANIFEST_PIN_MISMATCH__EXPLICIT_VERSIONED_SUPERSESSION_REQUIRED",
+  "stages": [
+   {
+    "agent6_stage": 1,
+    "file": "STAGE1_HOLD_DATACHECK_MANIFEST.json",
+    "job_name": "c3_c07q_a1_s1_hold_dc",
+    "mode": "FRESH",
+    "sha256": "FB4E9AF4F6C6BEDE28DBD3EDE9F7F8A39F13C680449C389D389154C2BBD68647",
+    "stage": "HOLD_DATACHECK",
+    "walltime": "00:30:00"
+   },
+   {
+    "agent6_stage": 2,
+    "file": "STAGE2_HOLD_SOLVE_MANIFEST.json",
+    "job_name": "c3_c07q_a1_s2_hold_solve",
+    "mode": "FRESH",
+    "sha256": "C022C8CFC27F491F73DB9CF1B5A9BED7D5D5A7DCF488C0AAFAA3BBFA0BECE0B8",
+    "stage": "HOLD_SOLVE",
+    "walltime": "04:00:00"
+   },
+   {
+    "agent6_stage": 3,
+    "file": "STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json",
+    "job_name": "c3_c07q_a1_s3_fwd_dc",
+    "mode": "RESTART",
+    "pred": "c3_c07q_a1_s2_hold_solve",
+    "sha256": "3DE3FBC44DF1189083FE3812DC2231CC01546834760539261371CE7C0ABC2E29",
+    "stage": "FORWARD_RESTART_DATACHECK",
+    "walltime": "00:30:00"
+   },
+   {
+    "agent6_stage": 4,
+    "file": "STAGE4_FORWARD_RESTART_SOLVE_MANIFEST.json",
+    "job_name": "c3_c07q_a1_s4_fwd_solve",
+    "mode": "RESTART",
+    "pred": "c3_c07q_a1_s2_hold_solve",
+    "sha256": "565C003E68DE5C4577F1BFB85B64801CDDB5843021CBA2D1D50F1E163C7BFFE0",
+    "stage": "FORWARD_RESTART_SOLVE",
+    "walltime": "06:00:00"
+   }
+  ]
+ },
+ "tests": {
+  "baseline_v6_passed": 128,
+  "command": "python -m pytest -v",
+  "failed": 0,
+  "log": {
+   "bytes": 18396,
+   "sha256": "5234F5FAEFA292E1C3777D95DDB8495755BA36DF277629892A97549FCF0ED2C8"
+  },
+  "new_tests": 25,
+  "passed": 153,
+  "skipped": 0,
+  "total": 153
+ }
+}

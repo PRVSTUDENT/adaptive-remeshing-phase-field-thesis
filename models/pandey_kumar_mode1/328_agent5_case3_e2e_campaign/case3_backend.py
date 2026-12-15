@@ -1,4 +1,4 @@
-"""Agent 5 v5/v6: concrete Case 3 backend (prepare / submit / poll / harvest).
+"""Agent 5 v5/v6/v7: concrete Case 3 backend (prepare / submit / poll / harvest).
 
 Operations:
   * A5_CASE3_AUTHENTIC_STATE_ABI_AND_CONCRETE_BACKEND_V5 (v5, unchanged below)
@@ -7,10 +7,27 @@ Operations:
         -> FORWARD_RESTART_DATACHECK -> FORWARD_RESTART_SOLVE
     is integrated as an explicit fail-closed phase state machine
     (``staged_phase_machine``), with the production frozen UEL CE8D5EDC for the
-    hold phases and the candidate experimental restart-aware UEL C1364CE1 for the
-    forward phases, oldjob/restart linkage, and an authenticated hold-acceptance
-    receipt that is required before ANY forward preparation or submission
-    (ORCH47-A5-04).  See ``StagedCase3Backend`` at the end of this module.
+    hold phases and the RC-03 hardened experimental restart-aware UEL (735722C8,
+    superseding C1364CE1) for the experimental route, oldjob/restart linkage,
+    and an authenticated hold-acceptance receipt that is required before ANY
+    forward preparation or submission (ORCH47-A5-04).
+  * A5_CASE3_RC03_V3_STAGED_CONTRACT_INTEGRATION_V7 (HND-C22R-ORCH51-20261215-001
+    ORCH51-A5-01, OFFLINE ONLY): extends the staged backend to recognize the
+    RC-03 hardened experimental identity (735722C8) and its contracts:
+      - the explicit authenticated per-stage mode descriptor
+        ``cb_exec_mode_v2.txt`` (magic ``A6EXECMODE v2``; FRESH for S1/S2,
+        RESTART with pred=c3_c07q_a1_s2_hold_solve for S3/S4); missing /
+        malformed / contradictory descriptors fail closed;
+      - the snapshot-v2 / receipt-v2 publication contract
+        (``cb_committed_state_v2.bin`` + ``cb_hold_receipt_v2.manifest``,
+        token-based publication with a finalised, self-digested,
+        ENDOFRECEIPT-terminated receipt written LAST); the controller binds BOTH
+        external sha256 values;
+      - the four pinned Agent 6 V3 ALT-A1 stage manifests (index sha 7FE3A0B6);
+      - the superseded C1364CE1 identity and the frozen CE8D5EDC identity are
+        rejected for the experimental restart route;
+      - every record keeps ``physical_release_authorized=false``.
+    See ``StagedCase3Backend`` at the end of this module.
 
 
 This module replaces whole-cycle success mocks with the production-equivalent
@@ -71,10 +88,17 @@ FROZEN_UEL_REL = abi.FROZEN_UEL_REL_PATH
 FROZEN_UEL_SHA256 = abi.FROZEN_UEL_SHA256
 A6_RESTART_EVIDENCE_REL = abi.A6_EVIDENCE_REL_PATH
 
-# --- v6 staged backend: experimental restart-aware UEL + restart evidence ---
+# --- v6/v7 staged backend: RC-03 experimental UEL + restart contracts ---
 EXPERIMENTAL_RESTART_UEL_REL = spm.EXPERIMENTAL_RESTART_UEL_REL
 EXPERIMENTAL_RESTART_UEL_SHA256 = spm.EXPERIMENTAL_RESTART_UEL_SHA256
+SUPERSEDED_EXPERIMENTAL_RESTART_UEL_REL = spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_REL
+SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256 = (
+    spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256
+)
 COMMITTED_SNAPSHOT_FILENAME = spm.SNAPSHOT_FILENAME
+HOLD_RECEIPT_MANIFEST_FILENAME = spm.HOLD_RECEIPT_V2_FILENAME
+MODE_DESCRIPTOR_FILENAME = spm.MODE_DESCRIPTOR_FILENAME
+PHYSICAL_RELEASE_AUTHORIZED = spm.PHYSICAL_RELEASE_AUTHORIZED
 #: Agent 6 A6_ARCHITECTURE_DECISION_AND_QUALIFICATION_V1 recorded preview of the
 #: C07 forward-restart input (reproduced byte-exactly by build_forward_restart_deck).
 C07_FORWARD_RESTART_PREVIEW_SHA256 = (
@@ -95,21 +119,23 @@ A6_V2_FORWARD_RESTART_INPUT_SHA256 = (
 #: backend records them in every forward authorization; it never treats them as
 #: satisfied (ORCH47-A6-03 / Agent 6 A6-C07-RC-03/04/05/07).
 STAGED_OPEN_RELEASE_PRECONDITIONS = (
-    "PRECOND-1: independent review and re-freeze of C1364CE1 for HOLD-stage use "
-    "(ALT-A1) or an independently reviewed snapshot-writing hold identity",
-    "PRECOND-2 / A6-C07-RC-03: silent zero-committed-state path if a restart job "
-    "receives LOP=0 but not LOP=4 (RL_STAGE=1 passes the guard, the fresh KSTEP==1 "
-    "SVARS gate cannot fire at KSTEP=2)",
+    "PRECOND-1: RC-03 v3 experimental identity 735722C8 supersedes C1364CE1 "
+    "(must-not-run, byte-preserved); any further source change requires an "
+    "EXPLICIT VERSIONED SUPERSESSION record -- changed bytes are never silently "
+    "accepted",
+    "PRECOND-2 / A6-C07-RC-03: closed at SOURCE LEVEL by the RC-03 hardened "
+    "identity (authenticated FRESH/RESTART mode descriptor); native confirmation "
+    "of the stage-4 build behaviour is still outstanding",
     "PRECOND-3 / A6-C07-RC-05: identical Abaqus release, precision and "
     "user-subroutine compiler environment for hold and forward (restart-file stamp "
-    "and sequential-unformatted snapshot ABI)",
+    "and sequential-unformatted snapshot ABI; measured record-marker size bound)",
     "PRECOND-4: new finite once-only authorization bound to each stage manifest "
-    "sha256; existing allowances are not reused; zero retries",
+    "sha256 (V3 index 7FE3A0B6); existing allowances are not reused; zero retries",
     "PRECOND-5 / ORCH47-C07-01: independent Agent 1 common-coordinate irreversibility "
     "closure remains a prerequisite to physical C07 qualification",
     "A6-C07-RC-04: the committed-state snapshot is not part of the Abaqus restart "
-    "file set - the forward job must run in the hold working directory or the "
-    "snapshot must be staged byte-identically and re-hashed before launch",
+    "file set - cb_committed_state_v2.bin and cb_hold_receipt_v2.manifest must be "
+    "staged byte-identically, re-hashed and BOTH external sha256 values bound",
     "A6-C07-RC-07: a datacheck is not evidence of committed-state restoration; "
     "restoration evidence is only the forward SOLVE A6-RESTORE line",
 )
@@ -228,21 +254,34 @@ def verify_frozen_uel_identity(repo_root=None):
 
 
 def verify_experimental_restart_uel_identity(repo_root=None):
-    """Authenticate the CANDIDATE experimental restart-aware UEL identity.
+    """Authenticate the CURRENT RC-03 hardened experimental restart-aware UEL.
 
-    ORCH47-A6-02: C1364CE1 is accepted only as a candidate experimental identity
-    for independent source qualification and hash pinning. It is never a
-    production replacement (``production_uel_replacement_authorized`` is false)
-    and it never authorizes any PBS submission.
+    Identity 735722C8 (Agent 6 RC-03 freeze V3, record sha 9043A8F3) supersedes
+    C1364CE1.  The superseded identity is byte-preserved MUST-NOT-RUN history:
+    an attempt to use those bytes is refused explicitly.  Changed/unknown bytes
+    are never silently accepted -- an explicit versioned supersession record is
+    required.  It is never a production replacement
+    (``production_uel_replacement_authorized`` is false,
+    ``physical_release_authorized`` is false) and it never authorizes PBS.
     """
     root = repo_root or REPO_ROOT
     path = os.path.join(root, EXPERIMENTAL_RESTART_UEL_REL)
     if not os.path.isfile(path):
         raise ManifestValidationError("EXPERIMENTAL_RESTART_UEL_MISSING: %s" % path)
-    src = spm.verify_restart_variant_source(path)
-    if src["sha256"] != EXPERIMENTAL_RESTART_UEL_SHA256:
+    actual = file_sha256(path)
+    cls = spm.classify_experimental_identity(actual)
+    if cls == "SUPERSEDED_HISTORY_MUST_NOT_RUN":
         raise ManifestValidationError(
-            "EXPERIMENTAL_RESTART_UEL_IDENTITY_MISMATCH: %s != C1364CE1..." % src["sha256"])
+            "SUPERSEDED_EXPERIMENTAL_RESTART_UEL_MUST_NOT_RUN: %s carries the "
+            "superseded C1364CE1 bytes; explicit versioned supersession by the "
+            "RC-03 identity %s is required"
+            % (path, EXPERIMENTAL_RESTART_UEL_SHA256))
+    if actual != EXPERIMENTAL_RESTART_UEL_SHA256:
+        raise ManifestValidationError(
+            "EXPERIMENTAL_RESTART_UEL_IDENTITY_MISMATCH: %s != 735722C8...; "
+            "changed source bytes require an EXPLICIT VERSIONED SUPERSESSION "
+            "record and are never silently accepted" % actual)
+    src = spm.verify_restart_variant_source(path)
     if not src["verified"]:
         raise ManifestValidationError(
             "EXPERIMENTAL_RESTART_UEL_SOURCE_CONTRACT_FAILED: %s" % src["failed_checks"])
@@ -251,8 +290,11 @@ def verify_experimental_restart_uel_identity(repo_root=None):
         "sha256": src["sha256"],
         "bytes": src["bytes"],
         "identity_class": "EXPERIMENTAL_NOT_PRODUCTION",
+        "identity_version": spm.EXPERIMENTAL_IDENTITY_VERSION,
+        "supersedes": spm.SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256,
         "qualification_status": spm.EXPERIMENTAL_IDENTITY_QUALIFICATION_STATUS,
         "production_replacement_authorized": False,
+        "physical_release_authorized": False,
         "source_verification": src,
     }
 
@@ -275,12 +317,87 @@ def stage_uel_identity(stage, configuration=spm.CONFIG_FROZEN_HOLD, repo_root=No
     return out
 
 
+# ---------------------------------------------------------------------------
+# RC-03 v3 stage naming + execution-mode descriptor helpers (offline model)
+# ---------------------------------------------------------------------------
+def stage_job_name(campaign_id, cycle, stage):
+    """Deterministic staged job name (the descriptor ``job=``/``pred=`` value)."""
+    spec = spm.STAGE_SPEC.get(stage)
+    if not spec or spec.get("slot") is None:
+        raise ManifestValidationError("STAGE_JOB_NAME_UNDEFINED: %r" % (stage,))
+    return "%s-C%02d-%s" % (str(campaign_id), int(cycle), spec["slot"])
+
+
+def stage_mode_descriptor_required(stage, configuration):
+    """Every RC-03 experimental-identity stage requires cb_exec_mode_v2.txt."""
+    try:
+        sha, _cls = spm.uel_identity_for_stage(stage, configuration)
+    except spm.StagedPhaseError:
+        return False
+    return sha == EXPERIMENTAL_RESTART_UEL_SHA256
+
+
+def stage_predecessor_job_name(campaign_id, cycle):
+    """The RC-03 RESTART predecessor job name (stage-2 hold SOLVE job)."""
+    return stage_job_name(campaign_id, cycle, spm.STAGE_HOLD_SOLVE)
+
+
+def build_stage_mode_descriptor(cycle, stage, configuration, cfg=None):
+    """Resolve the exact cb_exec_mode_v2.txt content contract for one stage.
+
+    FRESH stages (S1/S2): mode=FRESH, pred=NONE, pred_dir=NONE.
+    RESTART stages (S3/S4): mode=RESTART, pred=<stage-2 hold job name>,
+    pred_dir=SAME or an absolute predecessor directory.
+    """
+    cfg = dict(cfg or {})
+    campaign_id = cfg.get("campaign_id") or "UNSET_CAMPAIGN"
+    nphys = int(cfg.get("expected_record_count",
+                        spm.REGISTERED_PHYSICAL_ELEMENT_COUNT))
+    job = stage_job_name(campaign_id, cycle, stage)
+    mode = spm.stage_exec_mode(stage)
+    if mode == spm.EXEC_MODE_FRESH:
+        pred = spm.MODE_DESCRIPTOR_NONE
+        pred_dir = spm.MODE_DESCRIPTOR_NONE
+    else:
+        pred = cfg.get("predecessor_job_name") or stage_predecessor_job_name(
+            campaign_id, cycle)
+        pred_dir = cfg.get("pred_dir", spm.MODE_DESCRIPTOR_PRED_DIR_SAME)
+    return {
+        "stage": stage,
+        "mode": mode,
+        "job": job,
+        "pred": pred,
+        "pred_dir": pred_dir,
+        "nphys": nphys,
+        "text": spm.build_exec_mode_descriptor_text(
+            mode=mode, job_name=job, pred=pred, nphys=nphys, pred_dir=pred_dir),
+    }
+
+
+def validate_stage_mode_descriptor_file(path, cycle, stage, configuration, cfg=None):
+    """Fail-closed validation of the on-disk descriptor for one stage."""
+    cfg = dict(cfg or {})
+    campaign_id = cfg.get("campaign_id") or "UNSET_CAMPAIGN"
+    contract = build_stage_mode_descriptor(cycle, stage, configuration, cfg)
+    expected_nphys = contract["nphys"]
+    expected_pred = contract["pred"]
+    expected_pred_dir = contract["pred_dir"]
+    if spm.stage_exec_mode(stage) == spm.EXEC_MODE_FRESH:
+        expected_pred = spm.MODE_DESCRIPTOR_NONE
+        expected_pred_dir = spm.MODE_DESCRIPTOR_NONE
+    return spm.validate_exec_mode_descriptor_file(
+        path, stage=stage, expected_job=contract["job"],
+        expected_pred=expected_pred, expected_pred_dir=expected_pred_dir,
+        expected_nphys=expected_nphys, expected_mode=contract["mode"])
+
+
 def architecture_decision_record():
-    """ORCH47-consistent Case 3 architecture decision (evidence, not authority)."""
+    """ORCH47/ORCH51-consistent Case 3 architecture decision (evidence only)."""
     return {
         "record": "A5_STAGED_ARCHITECTURE_DECISION_V1",
-        "operation_id": "A5_CASE3_STAGED_BACKEND_INTEGRATION_V6",
-        "review_basis": "HND-C22R-ORCH47-20261215-001",
+        "operation_id": "A5_CASE3_RC03_V3_STAGED_CONTRACT_INTEGRATION_V7",
+        "review_basis": ("HND-C22R-ORCH47-20261215-001; "
+                         "HND-C22R-ORCH51-20261215-001"),
         "preferred_route": ce.HOLD_ARCH_SEPARATE,
         "preferred_staged_configuration": spm.CONFIG_FROZEN_HOLD,
         "preferred_staged_configuration_note": (
@@ -288,15 +405,21 @@ def architecture_decision_record():
             "authenticated restart (ORCH47 review_summary, Agent 6 candidate B). "
             "Its forward stages remain blocked until the restart-compatibility "
             "boundary (ORCH47-A6-05) is established: the frozen hold cannot write "
-            "%s (only C1364CE1 contains IWRITE_SNAPSHOT)." % COMMITTED_SNAPSHOT_FILENAME),
+            "%s (only the RC-03 experimental identity %s contains IWRITE_SNAPSHOT)."
+            % (COMMITTED_SNAPSHOT_FILENAME, EXPERIMENTAL_RESTART_UEL_SHA256)),
         "isolated_alternative_configuration": spm.CONFIG_EXPERIMENTAL_HOLD,
         "isolated_alternative_note": (
-            "the same candidate experimental identity runs the hold step so it is "
-            "itself the snapshot producer; prepared for separate review without "
-            "modifying production (ORCH47-A6-05 instruction)"),
+            "ALT-A1 V3: the RC-03 hardened experimental identity 735722C8 runs all "
+            "four stages (FRESH S1/S2, RESTART S3/S4) so it is itself the snapshot "
+            "producer and the consumer; mode descriptor and snapshot-v2/receipt-v2 "
+            "contracts enforced; physical release is NOT authorized"),
+        "experimental_identity_sha256": EXPERIMENTAL_RESTART_UEL_SHA256,
+        "superseded_experimental_identity_sha256":
+            SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256,
         "combined_in_process_gate": "NOT_GOVERNING (ORCH47-A6-01)",
         "frozen_uel_restart_compatibility": "NOT_ASSUMED; blocked on ORCH47-A6-05",
         "production_uel_replacement_authorized": False,
+        "physical_release_authorized": PHYSICAL_RELEASE_AUTHORIZED,
         "deployment_authorized": False,
         "pbs_authorized": 0,
         "pbs_consumed": 0,
@@ -904,15 +1027,29 @@ def validate_manifest(manifest_path, envelope, repo_root=None, check_files=True)
         raise ManifestValidationError("MANIFEST_JOB_UEL_NOT_HASHED")
     job_uel_sha = str(verified.get(job["user_subroutine"]) or "").upper()
     exp_declared = batch.get("experimental_uel_sha256")
+    if job_uel_sha in spm.SUPERSEDED_EXPERIMENTAL_IDENTITIES:
+        raise ManifestValidationError(
+            "MANIFEST_EXPERIMENTAL_UEL_SUPERSEDED_MUST_NOT_RUN: job UEL %s is the "
+            "superseded C1364CE1 identity; the RC-03 identity %s is required"
+            % (job_uel_sha, EXPERIMENTAL_RESTART_UEL_SHA256))
     if job_uel_sha == FROZEN_UEL_SHA256:
         # Legacy frozen path: only a HOLD (or COMBINED) phase may run the frozen
         # UEL; the forward restart phases require the experimental identity to be
         # authorized by the staged state machine (see StagedCase3Backend).
         pass
     elif exp_declared:
-        if not _valid_sha(exp_declared) or str(exp_declared).upper() != EXPERIMENTAL_RESTART_UEL_SHA256:
+        if (str(exp_declared).upper()
+                in spm.SUPERSEDED_EXPERIMENTAL_IDENTITIES):
             raise ManifestValidationError(
-                "MANIFEST_EXPERIMENTAL_UEL_IDENTITY_NOT_REGISTERED: %r" % (exp_declared,))
+                "MANIFEST_EXPERIMENTAL_UEL_SUPERSEDED_MUST_NOT_RUN: %r is the "
+                "superseded C1364CE1 identity; an explicit versioned supersession "
+                "to %s is required" % (exp_declared, EXPERIMENTAL_RESTART_UEL_SHA256))
+        if (not _valid_sha(exp_declared)
+                or str(exp_declared).upper() != EXPERIMENTAL_RESTART_UEL_SHA256):
+            raise ManifestValidationError(
+                "MANIFEST_EXPERIMENTAL_UEL_IDENTITY_NOT_REGISTERED: %r (changed "
+                "identity requires an explicit versioned supersession record)"
+                % (exp_declared,))
         if job_uel_sha != str(exp_declared).upper():
             raise ManifestValidationError(
                 "MANIFEST_EXPERIMENTAL_UEL_IDENTITY_MISMATCH: job=%s declared=%s"
@@ -931,8 +1068,30 @@ def validate_manifest(manifest_path, envelope, repo_root=None, check_files=True)
         if batch.get("production_uel_replacement_authorized") is not False:
             raise ManifestValidationError(
                 "MANIFEST_EXPERIMENTAL_UEL_MUST_NOT_AUTHORIZE_PRODUCTION_REPLACEMENT")
+        if batch.get("physical_release_authorized") is not False:
+            raise ManifestValidationError(
+                "MANIFEST_PHYSICAL_RELEASE_AUTHORIZATION_MUST_BE_FALSE")
+        # RC-03 v3: every experimental-route manifest binds the authenticated
+        # per-stage mode descriptor cb_exec_mode_v2.txt by exact sha256.
+        desc_sha = batch.get("mode_descriptor_sha256")
+        if not _valid_sha(desc_sha):
+            raise ManifestValidationError(
+                "MANIFEST_MODE_DESCRIPTOR_SHA256_MISSING: RC-03 requires the "
+                "cb_exec_mode_v2.txt descriptor sha256 in every experimental manifest")
+        if MODE_DESCRIPTOR_FILENAME not in files:
+            raise ManifestValidationError(
+                "MANIFEST_MODE_DESCRIPTOR_NOT_HASHED: %s is not in the manifest "
+                "files map" % MODE_DESCRIPTOR_FILENAME)
+        if str(files.get(MODE_DESCRIPTOR_FILENAME)).upper() != str(desc_sha).upper():
+            raise ManifestValidationError(
+                "MANIFEST_MODE_DESCRIPTOR_SHA256_MISMATCH: files[%s]=%s != %s"
+                % (MODE_DESCRIPTOR_FILENAME, files.get(MODE_DESCRIPTOR_FILENAME),
+                   desc_sha))
     else:
         raise ManifestValidationError("MANIFEST_JOB_UEL_NOT_FROZEN_CE8D5EDC")
+    if batch.get("physical_release_authorized") is True:
+        raise ManifestValidationError(
+            "MANIFEST_PHYSICAL_RELEASE_AUTHORIZATION_MUST_BE_FALSE")
     if command_sha256(job["command"]) != str(job["command_sha256"]).lower():
         raise ManifestValidationError("MANIFEST_COMMAND_SHA256_MISMATCH")
     if job["phase"] == ce.PHASE_FORWARD:
@@ -970,10 +1129,13 @@ def build_slot_manifest(manifest_dir, batch_name, envelope, job_id, job_kind, ph
     pipeline stages an executed copy) and hashed AFTER copying, so the declared
     hashes are the exact bytes that would be executed (PS1 verification rule).
 
-    v6: ``expected_uel_sha256`` pins the UEL identity per stage (frozen CE8D5EDC
-    for the hold stages, the candidate experimental C1364CE1 for the forward
-    restart stages); ``restart_linkage`` carries the oldjob identity and the
-    hold-acceptance receipt binding.
+    v6/v7: ``expected_uel_sha256`` pins the UEL identity per stage (frozen
+    CE8D5EDC for the hold stages, the RC-03 hardened experimental identity
+    735722C8 for the experimental route; the superseded C1364CE1 is never
+    accepted); ``restart_linkage`` carries the oldjob identity and the
+    hold-acceptance receipt binding.  RC-03 experimental manifests must include
+    the staged ``cb_exec_mode_v2.txt`` descriptor (hashed in ``files``) and
+    ``mode_descriptor_sha256``; ``physical_release_authorized`` stays False.
     """
     os.makedirs(manifest_dir, exist_ok=True)
     expected_uel = str(expected_uel_sha256 or FROZEN_UEL_SHA256).upper()
@@ -1051,15 +1213,20 @@ def build_slot_manifest(manifest_dir, batch_name, envelope, job_id, job_kind, ph
         "datacheck_authorized": False,
         "solve_authorized": False,
         "offline_bounded": True,
+        "physical_release_authorized": False,
         "notes": notes or ("Offline bounded production-equivalent preparation. The "
                            "scheduler and Abaqus subprocess boundaries are mocked; "
                            "no HPC submission is authorized or performed."),
     }
     if expected_uel == EXPERIMENTAL_RESTART_UEL_SHA256:
         batch["experimental_uel_sha256"] = EXPERIMENTAL_RESTART_UEL_SHA256
+        batch["experimental_uel_identity_version"] = spm.EXPERIMENTAL_IDENTITY_VERSION
         batch["uel_identity_class"] = "EXPERIMENTAL_NOT_PRODUCTION"
         batch["production_uel_replacement_authorized"] = False
-        batch["technical_stage"] = "CASE3_METHOD_C_A5_V6_STAGED_EXPERIMENTAL_RESTART"
+        batch["physical_release_authorized"] = False
+        batch["snapshot_contract_version"] = spm.SNAPSHOT_VERSION
+        batch["technical_stage"] = (
+            "CASE3_METHOD_C_A5_V7_STAGED_RC03_V3_EXPERIMENTAL_RESTART")
     else:
         batch["uel_identity_class"] = "FROZEN_PRODUCTION"
     if extra_batch_fields:
@@ -1112,6 +1279,39 @@ class Case3ProductionBackend(ce.ExecutionBackend):
     # ---- prepare ----
     def _workdir(self, cycle):
         return os.path.join(self.root, "prepared", "cycle_%02d" % int(cycle))
+
+    # ---- RC-03 v3 execution-mode descriptor (cb_exec_mode_v2.txt) --------
+    def _mode_descriptor_path(self, cycle, stage):
+        """Offline model of GETOUTDIR/cb_exec_mode_v2.txt for one stage."""
+        return os.path.join(self._workdir(cycle), "stage_%s" % stage,
+                            MODE_DESCRIPTOR_FILENAME)
+
+    def _ensure_stage_mode_descriptor(self, cycle, stage, cfg, configuration):
+        """Write + authenticate the stage mode descriptor, or return None.
+
+        Only stages that run the RC-03 experimental identity require a
+        descriptor; frozen-CE8D5EDC hold stages have no mode contract.  Any
+        failure raises (fail closed); a missing/malformed/contradictory
+        descriptor leaves the lifecycle unauthenticated (no UEL evaluation).
+        """
+        if not stage_mode_descriptor_required(stage, configuration):
+            return None
+        cfg = dict(cfg or {})
+        cfg.setdefault("campaign_id", self.env["campaign_id"])
+        contract = build_stage_mode_descriptor(cycle, stage, configuration, cfg)
+        path = self._mode_descriptor_path(cycle, stage)
+        info = spm.write_exec_mode_descriptor_file(
+            path, mode=contract["mode"], job_name=contract["job"],
+            pred=contract["pred"], nphys=contract["nphys"],
+            pred_dir=contract["pred_dir"])
+        issues = validate_stage_mode_descriptor_file(
+            path, cycle, stage, configuration, cfg)
+        if issues:
+            raise ManifestValidationError(
+                "STAGE_MODE_DESCRIPTOR_INVALID: %s: %s"
+                % (issues[0]["category"], issues[0]["detail"]))
+        info["stage"] = stage
+        return info
 
     def prepare_state_transfer_for_cycle(self, cycle, prepare_config=None):
         cfg = dict(self.prepare_config)
@@ -1262,8 +1462,9 @@ class Case3ProductionBackend(ce.ExecutionBackend):
         manifest_dir = os.path.join(workdir, "manifest_" + slot)
         os.makedirs(manifest_dir, exist_ok=True)
         # v6: under the isolated experimental-hold configuration the hold stage
-        # itself runs the candidate identity (it is then the snapshot producer).
-        staged_conf = cfg.get("staged_configuration")
+        # itself runs the RC-03 experimental identity (it is then the snapshot
+        # producer); the superseded C1364CE1 is never used.
+        staged_conf = cfg.get("staged_configuration") or spm.CONFIG_FROZEN_HOLD
         hold_uel_path = state_transfer["uel"]["path"]
         hold_uel_expected = FROZEN_UEL_SHA256
         extra_batch = None
@@ -1273,6 +1474,33 @@ class Case3ProductionBackend(ce.ExecutionBackend):
             extra_batch = {"staged_configuration": spm.CONFIG_EXPERIMENTAL_HOLD}
         elif staged_conf:
             extra_batch = {"staged_configuration": staged_conf}
+        # RC-03 v3: every stage that runs the experimental identity requires the
+        # explicit authenticated mode descriptor cb_exec_mode_v2.txt (fail closed).
+        extra_files = [state_transfer["record_path"], init_block_path]
+        desc_info = None
+        desc_stage = spm.STAGE_FOR_SLOT.get(slot)
+        if desc_stage is not None and stage_mode_descriptor_required(desc_stage, staged_conf):
+            desc_cfg = dict(cfg)
+            desc_cfg.setdefault("campaign_id", self.env["campaign_id"])
+            try:
+                desc_info = self._ensure_stage_mode_descriptor(
+                    cycle, desc_stage, desc_cfg, staged_conf)
+            except spm.StagedPhaseError as exc:
+                return {"ok": False, "issues": [{"category": exc.category,
+                                                 "detail": exc.detail}]}
+            except ManifestValidationError as exc:
+                return {"ok": False, "issues": [{
+                    "category": spm.CAT_MODE_DESCRIPTOR_MALFORMED,
+                    "detail": str(exc)}]}
+            extra_files.append(desc_info["path"])
+            extra_batch = dict(extra_batch or {})
+            extra_batch.update({
+                "mode_descriptor_sha256": desc_info["sha256"],
+                "mode_descriptor_mode": desc_info["mode"],
+                "mode_descriptor_job": desc_info["job"],
+                "rc03_exec_mode_contract": 2,
+                "physical_release_authorized": False,
+            })
         # Copy the verified UEL identity for this stage.
         manifest = build_slot_manifest(
             manifest_dir,
@@ -1280,7 +1508,7 @@ class Case3ProductionBackend(ce.ExecutionBackend):
             envelope=self.env, job_id=job_id, job_kind=kind, phase=phase, slot=slot,
             cycle=cycle, input_deck_path=hold_deck_path,
             uel_path=hold_uel_path, command=job_command,
-            extra_files=[state_transfer["record_path"], init_block_path],
+            extra_files=extra_files,
             solve_preconditions=preconditions, remote_run_dir=remote_dir,
             expected_uel_sha256=hold_uel_expected,
             extra_batch_fields=extra_batch,
@@ -1309,6 +1537,9 @@ class Case3ProductionBackend(ce.ExecutionBackend):
             "uel_identity_class": ("EXPERIMENTAL_NOT_PRODUCTION"
                                    if hold_uel_expected == EXPERIMENTAL_RESTART_UEL_SHA256
                                    else "FROZEN_PRODUCTION"),
+            "mode_descriptor": desc_info,
+            "mode_descriptor_sha256": (desc_info["sha256"] if desc_info else None),
+            "physical_release_authorized": False,
             "verified_files": v["verified_files"],
             "files": manifest["files"],
         }
@@ -1356,10 +1587,12 @@ class Case3ProductionBackend(ce.ExecutionBackend):
     def _prepare_authorized_forward_slot(self, cycle, slot_spec, forward_authorization, cfg):
         """Prepare ONE forward-restart slot under an authenticated authorization.
 
-        Fail-closed chain (ORCH47-A5-04):
+        Fail-closed chain (ORCH47-A5-04 + ORCH51-A5-01):
           forward authorization (bound to an ACCEPTED hold receipt)
             -> deterministic forward-restart deck (+ parsed restart identity)
-            -> experimental UEL identity C1364CE1 (never the frozen CE8D5EDC)
+            -> RC-03 experimental UEL identity 735722C8 (never the frozen
+               CE8D5EDC and never the superseded C1364CE1)
+            -> RESTART mode descriptor cb_exec_mode_v2.txt (pred=hold job name)
             -> oldjob / restart-file / increment linkage
             -> forward SOLVE preconditions carrying the accepted hold evidence
             -> manifest written + validated with the production rules.
@@ -1428,6 +1661,21 @@ class Case3ProductionBackend(ce.ExecutionBackend):
         except ManifestValidationError as exc:
             return fail([{"category": spm.CAT_MISMATCHED_EXPERIMENTAL_UEL,
                           "detail": str(exc)}])
+        # --- RC-03 v3 RESTART mode descriptor (fail closed) ----------------
+        fwd_cfg = dict(cfg)
+        fwd_cfg.setdefault("campaign_id", self.env["campaign_id"])
+        try:
+            desc_info = self._ensure_stage_mode_descriptor(
+                cycle, stage, fwd_cfg,
+                cfg.get("staged_configuration") or spm.CONFIG_FROZEN_HOLD)
+        except spm.StagedPhaseError as exc:
+            return fail([{"category": exc.category, "detail": exc.detail}])
+        except ManifestValidationError as exc:
+            return fail([{"category": spm.CAT_MODE_DESCRIPTOR_MALFORMED,
+                          "detail": str(exc)}])
+        if desc_info is None:
+            return fail([{"category": spm.CAT_MODE_DESCRIPTOR_MISSING,
+                          "detail": "forward stage %s requires cb_exec_mode_v2.txt" % stage}])
         # --- authorization + increment identity ----------------------------
         auth_issues = spm.validate_forward_authorization(
             forward_authorization, stage, forward_input_sha256=parsed["deck_sha256"],
@@ -1439,7 +1687,11 @@ class Case3ProductionBackend(ce.ExecutionBackend):
                                           spm.REGISTERED_COMMITTED_RECORD_COUNT),
             expected_hold_uel_sha256=spm.uel_identity_for_stage(
                 spm.STAGE_HOLD_SOLVE, cfg.get("staged_configuration")
-                or spm.CONFIG_FROZEN_HOLD)[0])
+                or spm.CONFIG_FROZEN_HOLD)[0],
+            expected_mode_descriptor_sha256=desc_info["sha256"],
+            expected_snapshot_sha256=cfg.get("expected_snapshot_sha256"),
+            expected_hold_receipt_manifest_sha256=cfg.get(
+                "expected_hold_receipt_manifest_sha256"))
         inc_issues = spm.validate_restart_increment(
             forward_authorization.get("hold_terminal_step"),
             forward_authorization.get("hold_terminal_increment"),
@@ -1452,16 +1704,22 @@ class Case3ProductionBackend(ce.ExecutionBackend):
         if auth_issues:
             return fail(auth_issues)
         # --- oldjob / restart linkage --------------------------------------
+        snap_id = forward_authorization.get("restart_snapshot") or {}
         linkage = {
             "oldjob_pbs_job_id": forward_authorization.get("oldjob_pbs_job_id"),
+            # RC-03-H: the descriptor supplies the expected oldjob NAME (pred=)
+            "oldjob_job_name": desc_info["pred"],
             "predecessor_receipt_sha256":
                 forward_authorization.get("hold_acceptance_receipt_sha256"),
             "hold_acceptance_receipt_sha256":
                 forward_authorization.get("hold_acceptance_receipt_sha256"),
             "restart_files": cfg.get("restart_files") or {},
             # A6-C07-RC-04: the snapshot is not part of the Abaqus restart set
-            "snapshot_file_sha256": (forward_authorization.get("restart_snapshot")
-                                     or {}).get("file_sha256"),
+            "snapshot_file_sha256": snap_id.get("file_sha256"),
+            "hold_receipt_manifest_sha256": snap_id.get("hold_receipt_manifest_sha256"),
+            "snapshot_contract_version": snap_id.get("snapshot_contract_version"),
+            "marker_bytes": snap_id.get("marker_bytes"),
+            "mode_descriptor_sha256": desc_info["sha256"],
             "restart_read_step": parsed["restart_read_step"],
             "forward_step_inc_max": parsed["inc_max"],
             "hold_terminal_step": forward_authorization.get("hold_terminal_step"),
@@ -1484,14 +1742,18 @@ class Case3ProductionBackend(ce.ExecutionBackend):
             hold_datacheck_pbs_job_id=(cfg.get("hold_datacheck_pbs_job_id")
                                        or self._machine_hold_dc_job_id()),
             hold_acceptance_receipt_sha256=forward_authorization.get(
-                "hold_acceptance_receipt_sha256"))
+                "hold_acceptance_receipt_sha256"),
+            expected_oldjob_job_name=desc_info["pred"])
         if link_issues:
             return fail(link_issues)
         # --- manifest ------------------------------------------------------
-        extra_files = []
+        extra_files = [desc_info["path"]]
         receipt_path = cfg.get("hold_acceptance_receipt_path")
         if receipt_path and os.path.isfile(receipt_path):
             extra_files.append(receipt_path)
+        receipt_manifest_path = cfg.get("hold_receipt_manifest_path")
+        if receipt_manifest_path and os.path.isfile(receipt_manifest_path):
+            extra_files.append(receipt_manifest_path)
         job_id = "%s-C%02d-%s" % (self.env["campaign_id"], int(cycle), slot)
         remote_dir = "/scratchtemp/pr21vyci/runs/a5_v5_offline_bounded"
         pbs_name = "submit_%s.pbs" % job_id
@@ -1526,10 +1788,18 @@ class Case3ProductionBackend(ce.ExecutionBackend):
                     forward_authorization.get("hold_acceptance_receipt_sha256"),
                 "restart_compatibility_status":
                     (forward_authorization.get("restart_compatibility") or {}).get("status"),
+                "mode_descriptor_sha256": desc_info["sha256"],
+                "mode_descriptor_mode": desc_info["mode"],
+                "mode_descriptor_job": desc_info["job"],
+                "mode_descriptor_pred": desc_info["pred"],
+                "rc03_exec_mode_contract": 2,
+                "physical_release_authorized": False,
             },
             notes=("Staged forward-restart preparation under an authenticated hold "
-                   "acceptance receipt. Experimental UEL identity C1364CE1 is pinned; "
-                   "production UEL replacement is NOT authorized. 0 PBS."))
+                   "acceptance receipt. RC-03 experimental UEL identity 735722C8 is "
+                   "pinned with a RESTART cb_exec_mode_v2.txt descriptor; production "
+                   "UEL replacement is NOT authorized; physical release is NOT "
+                   "authorized. 0 PBS."))
         v = validate_manifest(manifest["manifest_path"], self.env, repo_root=self.repo_root)
         return {
             "ok": True,
@@ -1550,6 +1820,9 @@ class Case3ProductionBackend(ce.ExecutionBackend):
             "forward_uel": uel["sha256"],
             "forward_uel_identity_class": uel["identity_class"],
             "uel_identity_class": uel["identity_class"],
+            "mode_descriptor": desc_info,
+            "mode_descriptor_sha256": desc_info["sha256"],
+            "physical_release_authorized": False,
             "restart_linkage": linkage,
             "solve_preconditions": preconditions,
             "verified_files": v["verified_files"],
@@ -1590,8 +1863,14 @@ class Case3ProductionBackend(ce.ExecutionBackend):
                 "expected_first_forward_increment":
                     forward_authorization.get("expected_first_forward_increment"),
                 "snapshot_file_sha256": snap.get("file_sha256"),
+                "snapshot_sha256": snap.get("snapshot_sha256") or snap.get("file_sha256"),
+                "hold_receipt_manifest_sha256": snap.get("hold_receipt_manifest_sha256"),
+                "snapshot_contract_version": snap.get("snapshot_contract_version"),
                 "snapshot_digest_hex": snap.get("digest_hex"),
+                "snapshot_marker_bytes": snap.get("marker_bytes"),
+                "snapshot_hold_job": snap.get("hold_job"),
                 "snapshot_producer_uel_sha256": snap.get("producer_uel_sha256"),
+                "mode_descriptor_sha256": forward_authorization.get("mode_descriptor_sha256"),
             },
             "external_predecessor": {
                 "adapter": ce.QUALIFIED_STANDALONE_SOLVE_ADAPTER,
@@ -1758,13 +2037,23 @@ class Case3ProductionBackend(ce.ExecutionBackend):
 
 
 class StagedCase3Backend(Case3ProductionBackend):
-    """v6 staged backend: the fail-closed five-transition Case 3 workflow.
+    """v7 staged backend: the fail-closed five-transition Case 3 workflow.
 
         HOLD_DATACHECK -> HOLD_SOLVE -> TERMINAL_HOLD_GATE (accepted receipt)
             -> FORWARD_RESTART_DATACHECK -> FORWARD_RESTART_SOLVE
 
-    * Hold stages: production frozen UEL CE8D5EDC (unchanged production identity).
-    * Forward stages: candidate experimental restart-aware UEL C1364CE1 only.
+    * Hold stages: production frozen UEL CE8D5EDC in the separated configuration,
+      or the RC-03 hardened experimental identity in the isolated ALT-A1
+      configuration.
+    * Experimental route stages: the CURRENT RC-03 experimental restart-aware
+      UEL 735722C8 only; the superseded C1364CE1 and the frozen CE8D5EDC are
+      rejected on the experimental restart route.
+    * Every RC-03 stage carries an authenticated ``cb_exec_mode_v2.txt``
+      descriptor (FRESH S1/S2, RESTART S3/S4 with pred=hold job name).
+    * The accepted hold state is the v2 snapshot pair
+      (``cb_committed_state_v2.bin`` + ``cb_hold_receipt_v2.manifest``); the
+      controller binds BOTH external sha256 values.
+    * Every record keeps ``physical_release_authorized=false``.
     * Forward preparation/submission is impossible without an authenticated,
       fresh, PASSING hold-acceptance receipt bound to the exact hold job id and
       the exact forward input hash (ORCH47-A5-04).
@@ -1841,6 +2130,9 @@ class StagedCase3Backend(Case3ProductionBackend):
             "boundary_labels": dict(self.boundary_labels),
             "pbs_authorized": 0,
             "pbs_consumed": 0,
+            "physical_release_authorized": PHYSICAL_RELEASE_AUTHORIZED,
+            "production_uel_replacement_authorized": False,
+            "snapshot_contract_version": spm.SNAPSHOT_VERSION,
             "receipt_path": path,
             "at_utc": spm.utc_now(),
         }
@@ -1942,41 +2234,67 @@ class StagedCase3Backend(Case3ProductionBackend):
                                         expected_hold_uel)})
         # --- graded hold acceptance (registered gates) ---------------------
         issues.extend(ce.evaluate_hold_acceptance(hold_record, self.env))
-        # --- committed-state snapshot identity -----------------------------
+        # --- RC-03 v3 hold stage mode descriptor (authenticated, fail closed)
+        mode_descriptor_info = None
+        mode_descriptor_sha = None
+        if expected_hold_uel == EXPERIMENTAL_RESTART_UEL_SHA256:
+            desc_path = cfg.get("mode_descriptor_path") or self._mode_descriptor_path(
+                cycle, spm.STAGE_HOLD_SOLVE)
+            desc_cfg = dict(cfg)
+            desc_cfg.setdefault("campaign_id", self.env["campaign_id"])
+            desc_issues = validate_stage_mode_descriptor_file(
+                desc_path, cycle, spm.STAGE_HOLD_SOLVE, self.staged_configuration, desc_cfg)
+            issues.extend(desc_issues)
+            if not desc_issues:
+                mode_descriptor_info = spm.read_exec_mode_descriptor_file(desc_path)
+                mode_descriptor_sha = mode_descriptor_info["sha256"]
+                if cfg.get("expected_mode_descriptor_sha256") is not None and (
+                        str(mode_descriptor_sha).upper()
+                        != str(cfg["expected_mode_descriptor_sha256"]).upper()):
+                    issues.append({
+                        "category": spm.CAT_MODE_DESCRIPTOR_CONTRADICTORY,
+                        "detail": "stage HOLD_SOLVE descriptor sha256 %s != pinned %s"
+                                  % (mode_descriptor_sha,
+                                     cfg["expected_mode_descriptor_sha256"])})
+        # --- committed-state snapshot v2 + finalised receipt v2 ------------
         snapshot = None
         if not issues:
             snap_path = cfg.get("restart_snapshot_path")
             snap_declared = cfg.get("restart_snapshot")
             try:
                 if snap_path:
-                    parsed = spm.parse_committed_state_snapshot_file(
+                    # RC-03 v2 publication pair; the controller binds BOTH external
+                    # sha256 values (payload and publication-token manifest).
+                    identity = spm.snapshot_v2_identity_from_files(
                         snap_path,
-                        expected_record_count=cfg.get("expected_record_count",
-                                                      spm.REGISTERED_COMMITTED_RECORD_COUNT))
-                    snapshot = {
-                        "magic": parsed["magic"],
-                        "version": parsed["version"],
-                        "record_count": parsed["record_count"],
-                        "step": parsed["step"],
-                        "increment": parsed["increment"],
-                        "digest_hex": parsed["digest_hex"],
-                        "file_sha256": parsed["sha256"],
-                        "terminal_time": parsed["terminal_time"],
-                        "value_bounds": {
-                            "d_min": parsed["damage_range"][0],
-                            "d_max": parsed["damage_range"][1],
-                            "h_min": parsed["history_min"],
-                        },
-                        # DERIVED: the identity that actually ran the hold job,
-                        # unless an explicitly declared authenticated conversion
-                        # step is named (then a compatibility record is required).
-                        "producer_uel_sha256": (cfg.get("snapshot_producer_uel_sha256")
-                                                or hold_uel_sha),
-                        "producer_uel_source": ("declared_conversion_step"
-                                                if cfg.get("snapshot_producer_uel_sha256")
-                                                else "derived_from_hold_manifest_uel"),
-                        "source": "parsed_from_verified_snapshot_file",
-                    }
+                        receipt_manifest_path=cfg.get("hold_receipt_manifest_path"),
+                        expected_record_count=cfg.get(
+                            "expected_record_count",
+                            spm.REGISTERED_COMMITTED_RECORD_COUNT),
+                        expected_nphys=cfg.get("expected_record_count",
+                                               spm.REGISTERED_COMMITTED_RECORD_COUNT),
+                        expected_marker_bytes=cfg.get("expected_marker_bytes"),
+                        expected_hold_job=(cfg.get("expected_hold_job_name")
+                                           or stage_predecessor_job_name(
+                                               self.env["campaign_id"], cycle)),
+                        expected_step=hold_record.get("hold_terminal_step",
+                                                      hold_record.get("terminal_step")),
+                        expected_increment=hold_record.get(
+                            "hold_terminal_increment",
+                            hold_record.get("terminal_increment")),
+                        expected_snapshot_sha256=cfg.get("expected_snapshot_sha256"),
+                        expected_hold_receipt_manifest_sha256=cfg.get(
+                            "expected_hold_receipt_manifest_sha256"))
+                    # DERIVED: the identity that actually ran the hold job, unless
+                    # an explicitly declared authenticated conversion step is named
+                    # (then a compatibility record is required).
+                    identity["producer_uel_sha256"] = (
+                        cfg.get("snapshot_producer_uel_sha256") or hold_uel_sha)
+                    identity["producer_uel_source"] = (
+                        "declared_conversion_step"
+                        if cfg.get("snapshot_producer_uel_sha256")
+                        else "derived_from_hold_manifest_uel")
+                    snapshot = identity
                 elif snap_declared:
                     snapshot = dict(snap_declared)
             except spm.StagedPhaseError as exc:
@@ -1988,8 +2306,8 @@ class StagedCase3Backend(Case3ProductionBackend):
                                          % COMMITTED_SNAPSHOT_FILENAME})
             if snapshot is not None and not issues:
                 # the gate itself refuses an unusable snapshot identity: a frozen-UEL
-                # hold cannot produce the committed-state state C1364CE1 requires
-                # (ORCH47-A6-05), and compatibility is never inferred.
+                # hold cannot produce the committed-state state the RC-03 identity
+                # requires (ORCH47-A6-05), and compatibility is never inferred.
                 issues.extend(spm.validate_restart_snapshot(
                     snapshot,
                     hold_uel_sha256=hold_uel_sha,
@@ -2000,7 +2318,10 @@ class StagedCase3Backend(Case3ProductionBackend):
                     expected_increment=hold_record.get("hold_terminal_increment",
                                                        hold_record.get("terminal_increment")),
                     restart_compatibility=cfg.get("restart_compatibility"),
-                    allow_offline_fixture=bool(cfg.get("allow_offline_fixture"))))
+                    allow_offline_fixture=bool(cfg.get("allow_offline_fixture")),
+                    expected_snapshot_sha256=cfg.get("expected_snapshot_sha256"),
+                    expected_hold_receipt_manifest_sha256=cfg.get(
+                        "expected_hold_receipt_manifest_sha256")))
         forward_sha = file_sha256(forward_deck_path) if forward_deck_path and os.path.isfile(
             forward_deck_path) else None
         gate_ok = not issues
@@ -2028,7 +2349,16 @@ class StagedCase3Backend(Case3ProductionBackend):
             restart_compatibility=cfg.get("restart_compatibility"),
             issued_at_utc=issued_at_utc,
             hold_terminal_time=hold_record.get("hold_terminal_time"),
-            extra={"open_release_preconditions": list(STAGED_OPEN_RELEASE_PRECONDITIONS)},
+            extra={
+                "open_release_preconditions": list(STAGED_OPEN_RELEASE_PRECONDITIONS),
+                "rc03_mode_descriptor_sha256": mode_descriptor_sha,
+                "rc03_mode_descriptor": (mode_descriptor_info if mode_descriptor_info else None),
+                "snapshot_contract_version": spm.SNAPSHOT_VERSION,
+                "hold_expected_job_name": (cfg.get("expected_hold_job_name")
+                                           or stage_predecessor_job_name(
+                                               self.env["campaign_id"], cycle)),
+                "physical_release_authorized": PHYSICAL_RELEASE_AUTHORIZED,
+            },
         )
         receipt_path = os.path.join(workdir, "HOLD_ACCEPTANCE_RECEIPT_C%02d.json" % int(cycle))
         _write_json_atomic(receipt_path, receipt)
@@ -2069,8 +2399,27 @@ class StagedCase3Backend(Case3ProductionBackend):
             return {"ok": False, "issues": [{"category": spm.CAT_INVALID_RESTART_INCREMENT,
                                              "detail": "forward-restart input has no unique "
                                                        "*RESTART, READ, STEP=n or INC=n"}]}
+        if stage not in (spm.STAGE_FORWARD_DC, spm.STAGE_FORWARD_SOLVE):
+            return {"ok": False, "issues": [{"category": spm.CAT_UNREGISTERED_STAGE,
+                                             "detail": "%r is not a forward stage" % (stage,)}]}
         expected_hold_uel = spm.uel_identity_for_stage(
             spm.STAGE_HOLD_SOLVE, self.staged_configuration)[0]
+        # --- RC-03 v3 RESTART mode descriptor for this forward stage --------
+        desc_cfg = dict(cfg)
+        desc_cfg.setdefault("campaign_id", self.env["campaign_id"])
+        try:
+            desc_info = self._ensure_stage_mode_descriptor(
+                cycle, stage, desc_cfg, self.staged_configuration)
+        except spm.StagedPhaseError as exc:
+            return {"ok": False, "issues": [{"category": exc.category,
+                                             "detail": exc.detail}]}
+        except ManifestValidationError as exc:
+            return {"ok": False, "issues": [{
+                "category": spm.CAT_MODE_DESCRIPTOR_MALFORMED, "detail": str(exc)}]}
+        if desc_info is None:
+            return {"ok": False, "issues": [{
+                "category": spm.CAT_MODE_DESCRIPTOR_MISSING,
+                "detail": "forward stage %s requires cb_exec_mode_v2.txt" % stage}]}
         issues.extend(spm.validate_hold_acceptance_receipt(
             receipt,
             campaign_id=self.env["campaign_id"], cycle=cycle,
@@ -2082,7 +2431,10 @@ class StagedCase3Backend(Case3ProductionBackend):
             expected_record_count=cfg.get("expected_record_count",
                                           spm.REGISTERED_COMMITTED_RECORD_COUNT),
             allow_offline_fixture=bool(cfg.get("allow_offline_fixture")),
-            expected_hold_uel_sha256=expected_hold_uel))
+            expected_hold_uel_sha256=expected_hold_uel,
+            expected_snapshot_sha256=cfg.get("expected_snapshot_sha256"),
+            expected_hold_receipt_manifest_sha256=cfg.get(
+                "expected_hold_receipt_manifest_sha256")))
         issues.extend(spm.validate_restart_increment(
             receipt.get("hold_terminal_step"), receipt.get("hold_terminal_increment"),
             parsed["restart_read_step"], forward_step_inc_max=parsed["inc_max"],
@@ -2101,7 +2453,13 @@ class StagedCase3Backend(Case3ProductionBackend):
             parsed["restart_read_step"],
             evidence_class=cfg.get("evidence_class", spm.EVIDENCE_CLASS_OFFLINE_FIXTURE),
             boundary_labels=self.boundary_labels,
-            extra={"open_release_preconditions": list(STAGED_OPEN_RELEASE_PRECONDITIONS)})
+            extra={"open_release_preconditions": list(STAGED_OPEN_RELEASE_PRECONDITIONS),
+                   "physical_release_authorized": PHYSICAL_RELEASE_AUTHORIZED,
+                   "rc03_exec_mode_contract": 2,
+                   "mode_descriptor_mode": desc_info["mode"],
+                   "mode_descriptor_job": desc_info["job"],
+                   "mode_descriptor_pred": desc_info["pred"]},
+            mode_descriptor_sha256=desc_info["sha256"])
         auth_issues = spm.validate_forward_authorization(
             auth, stage, forward_input_sha256=parsed["deck_sha256"],
             forward_uel_sha256=spm.EXPERIMENTAL_RESTART_UEL_SHA256, receipt=receipt,
@@ -2110,7 +2468,11 @@ class StagedCase3Backend(Case3ProductionBackend):
             allow_offline_fixture=bool(cfg.get("allow_offline_fixture")),
             expected_record_count=cfg.get("expected_record_count",
                                           spm.REGISTERED_COMMITTED_RECORD_COUNT),
-            expected_hold_uel_sha256=expected_hold_uel)
+            expected_hold_uel_sha256=expected_hold_uel,
+            expected_mode_descriptor_sha256=desc_info["sha256"],
+            expected_snapshot_sha256=cfg.get("expected_snapshot_sha256"),
+            expected_hold_receipt_manifest_sha256=cfg.get(
+                "expected_hold_receipt_manifest_sha256"))
         if auth_issues:
             return {"ok": False, "issues": auth_issues}
         self.forward_authorizations[key] = auth["authorization_sha256"]
@@ -2118,6 +2480,8 @@ class StagedCase3Backend(Case3ProductionBackend):
                             "FORWARD_AUTHORIZATION_%s_C%02d.json" % (stage, int(cycle)))
         _write_json_atomic(path, auth)
         return {"ok": True, "authorization": auth, "authorization_path": path,
+                "mode_descriptor": desc_info,
+                "mode_descriptor_sha256": desc_info["sha256"],
                 "authorization_sha256": auth["authorization_sha256"]}
 
     def prepare_forward_stage(self, cycle, stage, authorization, cfg=None):
@@ -2214,6 +2578,14 @@ class StagedCase3Backend(Case3ProductionBackend):
             "pbs_consumed": 0,
             "physical_release_authorized": False,
             "production_uel_replacement_authorized": False,
+            "experimental_uel_sha256": EXPERIMENTAL_RESTART_UEL_SHA256,
+            "experimental_uel_identity_version": spm.EXPERIMENTAL_IDENTITY_VERSION,
+            "superseded_experimental_uel_sha256":
+                SUPERSEDED_EXPERIMENTAL_RESTART_UEL_SHA256,
+            "mode_descriptor_contract": 2,
+            "snapshot_contract_version": spm.SNAPSHOT_VERSION,
+            "snapshot_filename": COMMITTED_SNAPSHOT_FILENAME,
+            "hold_receipt_manifest_filename": HOLD_RECEIPT_MANIFEST_FILENAME,
         }
 
         def finish():
