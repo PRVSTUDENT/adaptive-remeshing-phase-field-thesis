@@ -1,0 +1,56 @@
+{
+ "record": "CASE3_E2E_AUTOMATED_RUN_V1_PROPOSED_ENVELOPE",
+ "task_id": "CASE3_METHOD_C_END_TO_END_AUTOMATED_RUN_V1",
+ "master_goal": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "status": "PROPOSED_NOT_AUTHORIZED (offline qualification only; 0 PBS consumed)",
+ "initial_configuration": {
+  "state": "AUTHENTICATED ORIGINAL CASE 3 COARSE MESH (C00-equivalent), NOT C06/C07",
+  "uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "geometry": "65 x 120 mm plate, notch tip (10,70), central hole (36.5,51) r=10, loading pins",
+  "serial_only": true
+ },
+ "execution_model_note": "Frozen CE8D5EDC UEL is single-rank: each Abaqus job runs 1 CPU. Multi-CPU throughput comes only from concurrent independent jobs or parallel offline preparation; per-job cpus is enforced = 1.",
+ "proposed_limits": {
+  "max_cycles": 8,
+  "max_datachecks": 8,
+  "max_forward_solves": 8,
+  "max_total_pbs": 16,
+  "per_job_cpus": 1,
+  "per_job_memory_gb": 16,
+  "per_job_walltime_hours": 8,
+  "overall_campaign_walltime_hours": 96,
+  "justification": "Recent measured costs: C03 solve 1483 s; B45K RIKS datacheck <=2 h; Method C case3 full 60-cycle campaign 72,944 s for 61 jobs (~20 min avg). 8 cycles x (DC+SOLVE) at <=8 h each is finite and bounded; 16 PBS is far below the 60-job historical campaign and the 4-job/session baseline expanded ceiling."
+ },
+ "mandatory_numerical_gates": [
+  "hold force continuity |dF| <= 5% (frozen)",
+  "energy continuity within registered criteria",
+  "damage irreversibility no-healing <= -1e-7",
+  "7 frozen residual gates (mech 1e-7 kN, stationarity/projection 1e-6 kNmm, MPC 1e-12 mm, feasibility 1e-7)",
+  "receiver mesh audit (aspect ratio, detJ, coverage 100%)",
+  "donor/terminal hash identity"
+ ],
+ "stop_conditions": [
+  "registered severance criteria met (RF2 < 5% peak + connectivity verified)",
+  "any blocking gate failure",
+  "genuine scheduler/numerical blocker",
+  "envelope exhausted"
+ ],
+ "rules": {
+  "scientific_failure": "preserve last valid checkpoint; stop continuation; return compact failure package; smallest justified correction; resume from checkpoint (no restart)",
+  "missing_diagnostic_evidence": "blocking (MISSING_EXECUTION_EVIDENCE); never fill gaps with inferred data",
+  "automatic_retry": false,
+  "threshold_relaxation": "FORBIDDEN"
+ },
+ "controller_capability": {
+  "existing": "scripts/hpc/mode1_execution_gate.py validates each named batch with max_submissions 1-2 and per-job once-only; hpc_controller.Case3SequentialCampaignController prepares cycles with tracker gates and PBS budgeting but LIVE_N3_N5_ENABLED=False",
+  "this_operation": "328 campaign_engine.py adds finite envelope + append-only once-only ledger + checkpointed state machine + blocking/nonblocking classification + resume-without-repeat (10/10 offline tests pass)",
+  "smallest_controller_change_if_needed": "Enable an envelope-scoped reservation set in MODE1_EXECUTION_LEDGER.json so each cycle's DC/SOLVE consumes from the finite envelope without a per-job bridge round-trip; no gate weakening, no bypass of Invoke-Mode1Execution.ps1"
+ },
+ "preservation": {"HOLD_AT_V3": true, "CE8D5EDC": true, "MethodA_F1852": true, "H15": true, "job_1424916": true, "thresholds": true, "other_agents": true},
+ "offline_qualification": {
+  "module": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/campaign_engine.py",
+  "tests": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/test_campaign_orchestrator_offline.py",
+  "result": "10 tests OK (synthetic, mocked boundaries; NOT physical evidence)",
+  "covered": ["multi-cycle sequence", "state extraction/transfer injection", "automatic next-cycle prep", "donor/receiver dependency", "checkpoint continuation", "failed mesh generation", "failed scientific gates", "missing solver output (exception path)", "incorrect artifact hashes (identity gate)", "duplicate submission prevention", "scheduler interruption + recovery without repeating consumed job"]
+ }
+}
