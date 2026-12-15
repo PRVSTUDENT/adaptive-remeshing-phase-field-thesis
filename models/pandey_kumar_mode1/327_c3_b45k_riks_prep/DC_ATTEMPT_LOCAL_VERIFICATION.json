@@ -1,0 +1,24 @@
+{
+ "record": "B45K_DC_1428728_ATTEMPT_LOCAL_VERIFICATION",
+ "correlation": "HND-C22R-B45KOUT-20261215-001",
+ "decision_B": "ACCEPT",
+ "decision_A": "GRANT CONDITIONAL_EXACT_SINGLE_JOB_RELEASE",
+ "verified_at_utc": "2026-12-15",
+ "job": "1428728.mmaster02",
+ "attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/attempts/c3b45k_riks_dc_1428728.mmaster02",
+ "executed_hashes": {
+  "PK_C3_B45K_RIKS.inp": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+  "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6"
+ },
+ "expected_hashes": {
+  "inp": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+  "uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+ },
+ "match": true,
+ "artifacts_present": ["C3_B45K_RIKS_DC.dat", "C3_B45K_RIKS_DC.msg", "C3_B45K_RIKS_DC_exec_record.json", "C3_B45K_RIKS_DC_stdout.log"],
+ "dat_banner_match_lines": 1,
+ "error_lines": 0,
+ "datacheck_completed": true,
+ "datacheck_repeated": false,
+ "next": "Build exact single forward RIKS solve package (SOLVE pbs + mode1-qualified-batch-v2 manifest, depends_on DC 1428728), stage, Invoke-Mode1Execution VerifyOnly preflight, then one serial qsub only if all conditions pass. Known risk: v2 SOLVE binding defect (Agent 3 bg-14); if preflight fails closed, preserve unconsumed GRANT and isolate blocker, no bypass/direct qsub."
+}
