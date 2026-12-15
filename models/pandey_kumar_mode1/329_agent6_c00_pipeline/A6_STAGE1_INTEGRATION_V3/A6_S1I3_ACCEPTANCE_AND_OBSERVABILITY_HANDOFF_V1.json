@@ -1,0 +1,380 @@
+{
+ "AC1_2_three_valued_semantics": {
+  "absence_token_AC1_3": "UEXTERNALDB_NOT_INVOKED_IN_DATACHECK",
+  "controller_test_reference": "ORCH56 mandatory integrated test I08: demonstrate PASS_OBSERVED, NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED and FAIL without classifying an unobserved callback as authenticated.",
+  "expected_lines_exact": [
+   "A6-MODE: authenticated mode= 1 job= c3_c07q_a1_s1_hold_dc pred= NONE nphys= 16335 mrk= 4|8",
+   "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=<attempt id>",
+   "A6-MODE: resolved descriptor path=<controller attempt directory>/cb_exec_mode_v3.txt"
+  ],
+  "expected_lines_if_observed": "AC1-2: IF UEXTERNALDB is invoked, the journal contains 'A6-MODE: authenticated mode= 1 job= c3_c07q_a1_s1_hold_dc pred= NONE nphys= 16335 mrk= 4|8', the binding lines (uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F, anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA, campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1, attempt=<attempt id>) and 'A6-MODE: resolved descriptor path=<controller attempt directory>/cb_exec_mode_v3.txt'; IF it is not invoked the receipt records NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED and mode authentication is recorded as NOT VERIFIED at stage 1.",
+  "outcomes": {
+   "FAIL": "An A6-MODE line is present but differs from the exact expected text, mrk= is outside {4,8}, the resolved descriptor path lies outside the controller attempt directory, or any A6-FATAL line appears -> STOP_PACKAGE_NO_RETRY.",
+   "NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED": "No A6-MODE line is present because a datacheck did not call UEXTERNALDB. The receipt records NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED and mode authentication is recorded as NOT VERIFIED at stage 1; it becomes mandatory at stage 2. This is NOT a pass of mode authentication.",
+   "PASS_OBSERVED": "UEXTERNALDB was invoked AND all four expected A6-MODE lines are present and exact (<attempt id> from the controller attempt record; nphys= 16335; mrk= in {4,8}; resolved descriptor path inside the controller attempt directory). Only then is mode authentication counted as observed."
+  },
+  "why_this_is_not_a_relaxation": "AC1-2 keeps every expected value exact.  If the lines appear they must match exactly; if they cannot appear because UEXTERNALDB is not invoked, the receipt must record NOT_OBSERVABLE and mode authentication is explicitly NOT counted as established.  Nothing unavailable becomes a pass"
+ },
+ "AC3_6_clarified": {
+  "expected_condition": "sha256(cb_exec_mode_v3.txt), sha256(cb_exec_mode_v3.sha256), sha256(cb_attempt_auth_v1.txt), sha256(cb_attempt_auth_v1.sha256), sha256(staged .for) = 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F, sha256(staged restart .inp), sha256(cb_committed_state_v2.bin from the stage-2 run) and sha256(cb_hold_receipt_v2.manifest from the stage-2 run); the last two must be the raw digests of the actual stage-2 artefacts",
+  "fail_closed_result": "STOP_PACKAGE_NO_RETRY",
+  "fixture_values_never_accepted": [
+   "13F4DF0B4034C3DA1BC1FA92922C6C9D0B9C6778D8BA25B06A50D8CB64939C8E",
+   "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742"
+  ],
+  "id": "AC3-6 (clarified)",
+  "observed_quantity": "eight recorded sha256 values",
+  "prohibition": "the offline fixture receipt digest 13F4DF0B4034C3DA1BC1FA92922C6C9D0B9C6778D8BA25B06A50D8CB64939C8E and the offline fixture snapshot digest 400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742 are fixture values and must never be pinned as a native predecessor receipt or snapshot",
+  "required_artifact": [
+   "stage-3 receipt (controller-written)"
+  ],
+  "requirement": "the controller records, in the stage-3 receipt, the sha256 of the FOUR contract files, the TWO staged files, the stage-2 predecessor snapshot and the stage-2 predecessor receipt",
+  "stage_1_relevance": "AC3-6 is a STAGE-3 criterion (forward restart datacheck). It requires the FOUR contract files + TWO staged files + the TWO stage-2 predecessor artefacts (cb_committed_state_v2.bin, cb_hold_receipt_v2.manifest) = eight digests. It is NOT evaluated at stage 1; stage 1 records six digests (four contract files + two staged files)."
+ },
+ "boundary": {
+  "additional_pad_consumers": 0,
+  "automatic_retries": 0,
+  "canonical_ledger_writes": 0,
+  "classification": "OFFLINE_ONLY",
+  "commits": 0,
+  "experimental_uel_source_modifications": 0,
+  "native_abaqus_jobs": 0,
+  "new_datachecks": 0,
+  "new_pbs_submissions": 0,
+  "pad_invoked": false,
+  "production_deployments": 0,
+  "production_uel_modifications": 0,
+  "ssh_or_solver_or_controller_execution": false
+ },
+ "contract_file_inventory": {
+  "contract_files_four": [
+   "cb_exec_mode_v3.txt",
+   "cb_exec_mode_v3.sha256",
+   "cb_attempt_auth_v1.txt",
+   "cb_attempt_auth_v1.sha256"
+  ],
+  "disposition": "each occurrence is mapped to this definition: read 'five contract files' as 'the four contract files'.  The historical files themselves are not edited",
+  "documents_that_use_the_five_file_phrase": [
+   "STAGE1_HOLD_DATACHECK_MANIFEST.json AC1-5 (sha256 92C1B3596AEBE2711DD43346B8B5CA1E055826EDD65491BEE4D35D70F7D5BB9E)",
+   "STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json AC3-6 (sha256 F4E579F8AB7AD6411E8DE9F52E11A1FE2A53CC3C39D80CBD78F843BD45440A1F)",
+   "the four stage manifests prohibitions[] 'V4 CONTROLLER CONTRACT'",
+   "A6_V4/A6_RC03_V4_PHYSICAL_RELEASE_CHECKLIST.json precondition P5",
+   "A6_V4/A6_RC03_V4_DESCRIPTOR_AUTHENTICATION_AND_CONTROLLER_BINDING.json descriptor_vs_controller_authentication.residual",
+   "A6_V4/A6_RC03_V4_NATIVE_ABAQUS_OPEN_QUESTIONS.json Q5"
+  ],
+  "predecessor_files_two_restart_stages_only": [
+   "cb_committed_state_v2.bin (stage-2 publication)",
+   "cb_hold_receipt_v2.manifest (stage-2 publication)"
+  ],
+  "recorded_digest_count": {
+   "stage_1": 6,
+   "stage_3": 8,
+   "stage_4": 8
+  },
+  "staged_files_two": [
+   "the staged experimental source f42_mixed_uel_restart_aware_rc03_v4.for",
+   "the staged launched input deck PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp"
+  ],
+  "why_four_and_not_five": "the UEL opens and authenticates exactly four files in GETOUTDIR: cb_exec_mode_v3.txt with its own digest file cb_exec_mode_v3.sha256 (V4 lines 1572-1771, code 64), and cb_attempt_auth_v1.txt with its own digest file cb_attempt_auth_v1.sha256 (V4 lines 1773-1800, code 68).  No fifth contract file is opened, named or checked anywhere in the V4 source"
+ },
+ "exact_observable_artifacts_expected_from_native_stage_1_datacheck": {
+  "counts_to_record": "for each pattern: file, count, and the sha256 of the artefact (AC1-1 evaluation procedure)",
+  "grep_patterns_to_record": [
+   "***ERROR",
+   "A6-FATAL",
+   "USER SUBROUTINE ... XIT",
+   "A6-MODE:",
+   "A6-SNAPSHOT:",
+   "ANALYSIS DATACHECK COMPLETE"
+  ],
+  "job_artifacts": [
+   {
+    "artifact": "job .dat",
+    "expectation": "no '***ERROR' record; no 'A6-FATAL' line; datacheck completion record for Step-1-Hold; user-subroutine compile/link lines with return code 0",
+    "used_by": [
+     "AC1-1",
+     "S4 (compile banner)",
+     "AC1-5 (environment strings)"
+    ]
+   },
+   {
+    "artifact": "job .msg",
+    "expectation": "no error; A6-MODE lines exact if UEXTERNALDB invoked; no 'A6-SNAPSHOT: wrote accepted committed state'/'A6-SNAPSHOT: published' line",
+    "used_by": [
+     "AC1-1",
+     "AC1-2 (unit 7 A6-MODE diagnostics)",
+     "AC1-3 (LOP list)",
+     "AC1-4 (grep 'A6-SNAPSHOT')"
+    ]
+   },
+   {
+    "artifact": "job .sta",
+    "expectation": "datacheck completed for Step-1-Hold",
+    "used_by": [
+     "AC1-1"
+    ]
+   },
+   {
+    "artifact": "job .log",
+    "expectation": "unit 7 journal copy of the A6-MODE lines and the ordered LOP list; environment/banner strings",
+    "used_by": [
+     "AC1-2",
+     "AC1-3",
+     "AC1-5"
+    ]
+   },
+   {
+    "artifact": "user-subroutine compile/link output",
+    "expectation": "compile/link of f42_mixed_uel_restart_aware_rc03_v4.for completed return code 0; warnings recorded verbatim; ISHA256_FILE / ISHA256_COMP build (compile failure is a stage-1 STOP)",
+    "used_by": [
+     "AC1-1",
+     "S4",
+     "S5"
+    ]
+   },
+   {
+    "artifact": "controller attempt directory listing with sha256 of every file left in the directory",
+    "expectation": "cb_committed_state_v2.bin, cb_committed_state_v2.bin.tmp, cb_hold_receipt_v2.manifest, cb_hold_receipt_v2.manifest.tmp ABSENT; the four contract files present with sha256(cb_exec_mode_v3.txt) == content of cb_exec_mode_v3.sha256 and sha256(cb_attempt_auth_v1.txt) == content of cb_attempt_auth_v1.sha256",
+    "used_by": [
+     "AC1-4",
+     "AC1-5"
+    ]
+   },
+   {
+    "artifact": "stage receipt (controller-written)",
+    "expectation": "records the three-valued AC1-2 outcome or the token UEXTERNALDB_NOT_INVOKED_IN_DATACHECK; the ordered LOP list or the literal token; the four contract-file digests, the two staged-file digests (staged .for must equal 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F, staged .inp must equal 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E), the Abaqus release/version/precision and user-subroutine compiler identification",
+    "used_by": [
+     "AC1-2",
+     "AC1-3",
+     "AC1-4",
+     "AC1-5"
+    ]
+   },
+   {
+    "artifact": "descriptor/authorisation contract files written by the controller into GETOUTDIR before launch",
+    "expectation": "cb_exec_mode_v3.txt (22 lines with only ${MARKER_BYTES}=4, ${ATTEMPT_ID}, ${AUTH_SHA256} instantiated), cb_exec_mode_v3.sha256, cb_attempt_auth_v1.txt (19 lines with only ${AUTH_ID}, ${ATTEMPT_ID} instantiated), cb_attempt_auth_v1.sha256; no prohibited literal and no unexpanded '${' token",
+    "used_by": [
+     "AC1-5",
+     "AC1-2"
+    ]
+   }
+  ],
+  "must_be_absent": [
+   "cb_committed_state_v2.bin",
+   "cb_committed_state_v2.bin.tmp",
+   "cb_hold_receipt_v2.manifest",
+   "cb_hold_receipt_v2.manifest.tmp"
+  ],
+  "not_expected_at_stage_1_because_they_require_an_accepted_increment": [
+   "code 44/45/46 publication predicates",
+   "NREC=MAXIDX=NEVAL=16335",
+   "snapshot or receipt manifest",
+   "RF2/energy/irreversibility hold criteria",
+   "restored state / per-element mesh-digest binding",
+   "RIKS restart equilibrium / LPF trace"
+  ]
+ },
+ "executor_agent": "AGENT_06",
+ "governing_contract": {
+  "fail_closed_disposition": {
+   "no_downgrade": "no contract file, log, snapshot or receipt may be edited, repaired or reconstructed",
+   "on_a_NOT_OBSERVABLE_outcome": "the stage may PASS on the criteria that are observable, while the receipt records the unobservable ones and they become mandatory at the next stage",
+   "on_any_failure": "STOP_PACKAGE_NO_RETRY",
+   "resubmission_under_the_same_authorization": false,
+   "retries": 0
+  },
+  "no_criterion_relaxed": {
+   "statement": "no numerical threshold, window, tolerance or bound is changed by this contract",
+   "unchanged_values": {
+    "NREC_rule": "NREC = RL_MAXIDX = nphys = 16335",
+    "donor_RF2": 0.4573776125907898,
+    "energy_criteria": "the registered Agent 1 +-5 percent definitions",
+    "history": "H >= 0 and non-decreasing",
+    "no_healing_tolerance": 1e-07,
+    "phase_field_bounds": "0 <= d <= 1",
+    "terminal_RF2_window": [
+     0.4345087322112503,
+     0.4802464932203293
+    ]
+   },
+   "why_the_conditional_AC1_2_is_not_a_relaxation": "AC1-2 keeps every expected value exact.  If the lines appear they must match exactly; if they cannot appear because UEXTERNALDB is not invoked, the receipt must record NOT_OBSERVABLE and mode authentication is explicitly NOT counted as established.  Nothing unavailable becomes a pass"
+  },
+  "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_STAGE_ACCEPTANCE_CONTRACT_V2.json",
+  "sha256": "C34BA22C4383D16A540033F081A81EA9A5CD44DB358F79E6C7DC3B7542CFAD6C"
+ },
+ "marker_bytes_decision": {
+  "a6_confirmation": "CONFIRMED: value 4 is carried unchanged in the scientific manifest V2 runtime token (proposed 4) and supplied to Agent 3 as integer 4; no switch, no regeneration, no suppression, no retry.",
+  "decision": "APPROVE_AS_PROVISIONAL_STAGE1_QUALIFICATION_PARAMETER",
+  "rationale": "A four-byte sequential Fortran record marker is a reasonable candidate supported by the reported offline MinGW measurement and the existing controller implementation. Compiler platform, runtime and build flags can affect the actual binary record format, so the offline result is not an authenticated measurement of the native Abaqus build.",
+  "requirements": [
+   "Instantiate marker_bytes as the integer 4 in the controller-facing manifest and as marker_bytes=4 in the generated descriptor (the descriptor template line is marker_bytes=${MARKER_BYTES} with ${MARKER_BYTES}=4).",
+   "Preserve the existing native probe and fail-closed code 66 behaviour (UEL compares the declared value with its measured probe; mismatch = RL_FAIL 66 = stage STOP).",
+   "If the actual target compiler and relevant build flags permit a read-only or offline local probe before scheduler reservation, record that evidence without creating an additional PBS job.",
+   "If native measurement is unavailable before the separately authorized datacheck, the stage-1 attempt may explicitly test the four-byte hypothesis.",
+   "If UEXTERNALDB is not invoked during the datacheck, mark the native record-marker width NOT_OBSERVABLE and retain the unresolved hypothesis (AC1-2 outcome NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED; mrk= is then absent).",
+   "If the native probe reports eight bytes or any incompatible representation, terminate the attempt and preserve all evidence.",
+   "Do NOT switch to eight bytes automatically.",
+   "Do NOT regenerate authorization files after reservation.",
+   "Do NOT suppress code 66 and do NOT retry the job under the same authorization."
+  ],
+  "requires_additional_pbs_probe": false,
+  "requires_new_uel_version": false,
+  "restated_from": "HND-C22R-ORCH56-20261215-001 marker_bytes_decision (sha256 656996EB267F9700FA930E6404C5BD81558C138E85399914D46E3F7318B69631)",
+  "scientific_status": "NOT_NATIVE_VERIFIED",
+  "selected_value": 4
+ },
+ "no_stage_1_criterion_depends_on_callback_or_accepted_increment": {
+  "confirmation": "CONFIRMED: no stage-1 criterion (AC1-1 .. AC1-5) depends on a callback, an accepted increment, a snapshot/receipt publication, or any stage-2..4 quantity. AC1-2 is three-valued for exactly this reason.",
+  "genuinely_testable_during_a_datacheck": [
+   "AC1-1 clean datacheck and clean user-subroutine compile/link",
+   "AC1-3 whether UEXTERNALDB is invoked at all and with which LOP values (Q2)",
+   "AC1-4 that no snapshot and no receipt are produced (the publication guard is not reached)",
+   "AC1-5 controller contract-file and environment accounting",
+   "S4/S5 compile acceptance of the 132-column source and of the ISHA256_FILE helper (Q10, Q4 compile half)",
+   "S1/S2 and AC1-2 only if UEXTERNALDB is invoked: descriptor resolution inside GETOUTDIR (Q5), nphys/PROPS(6) agreement, marker probe (Q4 measurement half), live uel=/anchor= values"
+  ],
+  "requires_a_genuinely_accepted_native_increment": [
+   "code 44/45/46 publication predicates and NREC=MAXIDX=NEVAL=16335 (stage 2, AC2-8)",
+   "snapshot byte size 156 + 88*16335 + 22*marker_bytes and the receipt manifest (stage 2, AC2-8/AC2-9)",
+   "the held-state criteria: RF2 window, energy balance, irreversibility (stage 2, AC2-3..AC2-5)",
+   "restoration and per-element restored digest equality (stage 3, AC3-3/AC3-5)",
+   "the KSTEP==1/KINC<=1 SVARS load path and its native masking (stage 3/4, Q3)",
+   "RIKS restart equilibrium, LPF trace, N_RP RF2 continuity (stage 4, AC4-4)",
+   "the 16,335-element mesh-digest binding (RESTART only; stage 3/4)"
+  ],
+  "statement": "no stage-1 acceptance criterion in this contract depends on a callback, on an accepted increment or on a publication that a datacheck cannot establish"
+ },
+ "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+ "prepared_utc_date": "2026-12-15",
+ "record": "A6_S1I3_ACCEPTANCE_AND_OBSERVABILITY_HANDOFF_V1",
+ "review_consumed": "HND-C22R-ORCH56-20261215-001",
+ "stage_1_acceptance_criteria": {
+  "AC1-1": {
+   "datacheck_observable": true,
+   "evaluation_procedure": "grep the recorded artefact set; record the exact grep patterns, the counts and the sha256 of each artefact in the stage receipt",
+   "expected_condition": "count = 0 in both .dat and .msg, no A6-FATAL line anywhere, .sta shows the datacheck completed for Step-1-Hold, and the compile/link of f42_mixed_uel_restart_aware_rc03_v4.for completed with return code 0",
+   "fail_closed_result": "STOP_PACKAGE_NO_RETRY",
+   "native_minimum_stage": 1,
+   "observed_quantity": "count of error records and of lines containing 'A6-FATAL', '***ERROR', 'USER SUBROUTINE ... XIT'",
+   "required_artifact": [
+    "job .dat",
+    "job .msg",
+    "job .sta",
+    "the user-subroutine compile/link output"
+   ],
+   "requirement": "the datacheck completes; .dat and .msg contain no error and no 'A6-FATAL' line"
+  },
+  "AC1-2": {
+   "datacheck_observable": "CONDITIONAL_ON_UEXTERNALDB_INVOCATION",
+   "evaluation_procedure": "exact-line match against the four expected strings, with <attempt id> taken from the controller attempt record and mrk= read from the journal; the three-valued outcome is recorded verbatim in the receipt",
+   "expected_condition": "if any A6-MODE line is present the four lines must be present and exact, nphys= 16335, mrk= in {4,8}, and the resolved descriptor path must lie inside the controller attempt directory; if NO A6-MODE line is present the criterion is recorded as NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED and mode authentication is recorded as NOT VERIFIED at stage 1 (it is then mandatory at stage 2)",
+   "fail_closed_result": "if lines are present but differ -> STOP_PACKAGE_NO_RETRY; if absent -> NOT_OBSERVABLE, recorded, not counted as a pass of mode authentication",
+   "native_minimum_stage": 1,
+   "observed_quantity": "presence and exact text of the four A6-MODE lines; the value of mrk=; the resolved descriptor path",
+   "required_artifact": [
+    "job .msg (unit 7 diagnostics)",
+    "job .log",
+    "the stage receipt"
+   ],
+   "requirement": "the authenticated execution-mode line and the resolved descriptor path are observable: IF UEXTERNALDB is invoked, the journal contains 'A6-MODE: authenticated mode= 1 job= c3_c07q_a1_s1_hold_dc pred= NONE nphys= 16335 mrk= 4|8', the binding lines 'A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA', 'A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=<attempt id>' and 'A6-MODE: resolved descriptor path=<controller attempt directory>/cb_exec_mode_v3.txt'"
+  },
+  "AC1-3": {
+   "datacheck_observable": true,
+   "evaluation_procedure": "read the A6-MODE/A6-LOP diagnostics; if none, record the token; the token or list is mandatory in the receipt",
+   "expected_condition": "either a recorded LOP list whose members are in {0,1,3} (the datacheck lifecycle) or the literal token",
+   "fail_closed_result": "an empty or missing record is a receipt defect -> STOP_PACKAGE_NO_RETRY",
+   "native_minimum_stage": 1,
+   "observed_quantity": "the ordered list of LOP values observed, or the literal token UEXTERNALDB_NOT_INVOKED_IN_DATACHECK",
+   "required_artifact": [
+    "job .msg",
+    "job .log",
+    "stage receipt"
+   ],
+   "requirement": "the journal/receipt records whether UEXTERNALDB was invoked at all, and if so which LOP values arrived"
+  },
+  "AC1-4": {
+   "datacheck_observable": true,
+   "evaluation_procedure": "directory listing with sha256 of every file left in the attempt directory, plus a grep of the .msg for 'A6-SNAPSHOT'",
+   "expected_condition": "none of the four files exists and no 'A6-SNAPSHOT: wrote accepted committed state' or 'A6-SNAPSHOT: published' line appears",
+   "fail_closed_result": "presence -> STOP_PACKAGE_NO_RETRY (a datacheck that writes state would violate the frozen publication guard)",
+   "native_minimum_stage": 1,
+   "observed_quantity": "presence/absence of cb_committed_state_v2.bin, cb_committed_state_v2.bin.tmp, cb_hold_receipt_v2.manifest, cb_hold_receipt_v2.manifest.tmp and any 'A6-SNAPSHOT:' line",
+   "required_artifact": [
+    "controller attempt directory listing",
+    "job .msg",
+    "stage receipt"
+   ],
+   "requirement": "NO snapshot and NO receipt are produced by a datacheck"
+  },
+  "AC1-5": {
+   "datacheck_observable": true,
+   "evaluation_procedure": "compare the eight recorded digests against independently recomputed digests of the files left in the attempt directory; compare the environment strings against the job .log/.dat banner",
+   "expected_condition": "the receipt contains sha256(cb_exec_mode_v3.txt), sha256(cb_exec_mode_v3.sha256), sha256(cb_attempt_auth_v1.txt), sha256(cb_attempt_auth_v1.sha256), sha256(staged .for) = 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F, sha256(staged .inp) = 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E, and the Abaqus release/version, precision and user-subroutine compiler identification; sha256(cb_exec_mode_v3.txt) must equal the value in cb_exec_mode_v3.sha256 and sha256(cb_attempt_auth_v1.txt) must equal the value in cb_attempt_auth_v1.sha256",
+   "fail_closed_result": "any missing or mismatching digest -> STOP_PACKAGE_NO_RETRY",
+   "native_minimum_stage": 1,
+   "observed_quantity": "eight recorded sha256 values plus the environment fields",
+   "required_artifact": [
+    "stage receipt (controller-written)"
+   ],
+   "requirement": "the controller records, in the stage receipt, the sha256 of the FOUR contract files, of the TWO staged files and the complete Abaqus/compiler environment"
+  }
+ },
+ "stage_1_auxiliary_measurements": {
+  "S1": {
+   "datacheck_observable": "CONDITIONAL_ON_UEXTERNALDB_INVOCATION",
+   "id": "S1",
+   "measurement": "if UEXTERNALDB is invoked: the A6-MODE line reports nphys= 16335 and no 'A6-FATAL: physical element count mismatch' (lines 615-621) or 'PHYSIDX out of bounds' (lines 569-573) line appears; if not invoked: recorded as NOT_OBSERVABLE",
+   "reference": "A6_S1V2_FULL_MESH_ELEMENT_INDEX_AND_STATE_ABI_CLOSURE_V1.json",
+   "requirement": "nphys and PHYSIDX coverage",
+   "why": "the offline audit already proves PHYSIDX in [1,16335] for all 32,670 UEL element ids; the native check is a confirmation, not an open arithmetic question"
+  },
+  "S2": {
+   "datacheck_observable": "CONDITIONAL_ON_UEXTERNALDB_INVOCATION",
+   "id": "S2",
+   "measurement": "mrk= must be 4 or 8 in the A6-MODE line when it is printed; any other value is a stage STOP (code 58)",
+   "requirement": "record-marker size"
+  },
+  "S3": {
+   "datacheck_observable": true,
+   "id": "S3",
+   "measurement": "the journal must not contain 'A6-SNAPSHOT: wrote accepted committed state' or 'A6-SNAPSHOT: published'",
+   "requirement": "no snapshot-write attempt"
+  },
+  "S4": {
+   "datacheck_observable": true,
+   "id": "S4",
+   "measurement": "the user-subroutine compile output is recorded verbatim including every warning",
+   "requirement": "clean compilation of the 132-column source"
+  },
+  "S5": {
+   "datacheck_observable": true,
+   "id": "S5",
+   "measurement": "ISHA256_FILE / ISHA256_COMP must compile in the native build; a compile failure is a stage-1 STOP (this answers the build half of Q4)",
+   "requirement": "the SHA-256 helper builds"
+  }
+ },
+ "stop_conditions": [
+  "STOP-1: any acceptance-criterion failure, missing or malformed contract file, non-completion, or ambiguous receipt.",
+  "STOP-2: any snapshot or receipt artefact appearing after a datacheck.",
+  "STOP-3: no retry; the package terminates.",
+  "STOP-4: any 'A6-FATAL' line or any 'USER SUBROUTINE ... XIT' message terminates the package."
+ ],
+ "verdict": "ACCEPTANCE_SEMANTICS_CONFIRMED__THREE_VALUED_AC1_2__AC3_6_STAGE_3_ONLY__NO_STAGE_1_CRITERION_DEPENDS_ON_CALLBACK_OR_ACCEPTED_INCREMENT__MARKER_BYTES_4_PROVISIONAL",
+ "what_a_stage_1_pass_would_and_would_not_establish": {
+  "would_establish": [
+   "the V4 source compiles in the native Abaqus user-subroutine build (and whether the SHA-256 helper builds)",
+   "whether UEXTERNALDB is invoked in a datacheck and with which LOP values",
+   "if invoked: the authenticated execution-mode contract can be satisfied on the native build, GETOUTDIR resolves to the controller attempt directory, and nphys/PROPS(6) agrees at 16335",
+   "if invoked: the measured record-marker size of the native sequential-unformatted format"
+  ],
+  "would_not_establish": [
+   "that the held state is published (requires stage 2, AC2-8/AC2-9)",
+   "that codes 45/46 pass at publication (stage 2)",
+   "that the committed state restores, or that the per-element mesh digest binding holds (stage 3)",
+   "the RIKS restart equilibrium, the N_RP RF2 continuity or the LPF trace (stage 4)",
+   "any physical or numerical Case 3 result (Q11 NOT CLAIMED)",
+   "production UEL acceptance; the production identity remains CE8D5EDC and is unchanged"
+  ]
+ }
+}

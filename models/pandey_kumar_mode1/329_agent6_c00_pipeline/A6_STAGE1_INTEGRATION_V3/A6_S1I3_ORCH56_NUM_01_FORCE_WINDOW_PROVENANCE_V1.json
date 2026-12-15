@@ -1,0 +1,232 @@
+{
+ "authentication_of_the_quantity_as_recorded": {
+  "component": "DOF 2 (global y-direction)",
+  "frame": "global Cartesian coordinate system, direction 2; small-displacement (NLGEOM=NO) frame",
+  "node_set": "N_RP = {999999} (C07 deck line 65403-65404; *NODE PRINT, FREQ=1, NSET=N_RP)",
+  "normalization": "raw unnormalised nodal reaction/Lagrange-multiplier resultant; NOT per unit thickness or area, NOT multiplied by the load-proportionality factor (LPF), NOT scaled, no unit conversion applied when the window was adopted",
+  "physical_meaning": "the boundary reaction at N_RP plus the sum of the 16 *EQUATION Lagrange multipliers (nodes 812..827 DOF 2 tied to node 999999 DOF 2 with coefficients +1.0 / -1.0; deck lines 114426-114473); the Lagrange-multiplier resultant",
+  "quantity": "RF2 = reaction force in degree of freedom 2 at reference point node 999999",
+  "reading_route": "Abaqus *NODE PRINT of U2,RF2 at NSET=N_RP (FREQ=1) in the .dat output; the same RF is recoverable from the .odb nodal RF",
+  "state_of_the_0_4573776125907898_value": {
+   "constant_definition": "results/validation/case3_orchestration/agent2_factorial/comparison_analysis.py lines 68-71: DONOR_RF2 = 0.4573776125907898; DONOR_U2 = 0.27179256081581116; GATE_LO = DONOR_RF2*0.95; GATE_HI = DONOR_RF2*1.05",
+   "cycle": "C21 donor -> C22 receiver factorial campaign (F00/F01/F10/F11), deck 705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E (C22), UEL frozen CE8D5EDC",
+   "job": "1425070.mmaster02 PK_COST_EXT_C3_MC (cycle 21 donor)",
+   "mesh": "cycle-21/22 factorial mesh: 26,000 quads + 611 tris = 26,611 elements (CYCLE22_RECOVERY_RECORD.json fields)",
+   "observed_receiver_result_at_that_gate": "C22 F00 hold RF2 = 0.036442842334508896 kN at u2 = 0.2718000113964081 mm (matched percent -92.0322, FAIL)",
+   "records": [
+    "results/validation/case3_c22_parallel_investigation/CYCLE22_RECOVERY_RECORD.json donor_frame",
+    "results/validation/case3_orchestration/agent2_factorial/F00_COMPARABILITY_AUDIT.json",
+    "results/validation/case3_orchestration/agent2_factorial/FACTORIAL_DEFINITIONS.json"
+   ],
+   "registered_in": "results/validation/case3_orchestration/agent2_factorial/FACTORIAL_DEFINITIONS.json acceptance_gates.hold_force_gate",
+   "rp_rf2_kN": 0.4573776125907898,
+   "rp_u2_mm": 0.27179256081581116,
+   "step": "Step-2-Advance increment 7, frame value 0.043562501668930054 (final converged donor frame)"
+  },
+  "units": "kN as recorded in the repository records (fields rp_rf2_kN and terminal_RF2_kN_from_dat); the deck itself uses mm/MPa consistent units, and both values were reported through the same pipeline and the same kN label, so no differential unit factor is involved in their comparison"
+ },
+ "boundary": {
+  "additional_pad_consumers": 0,
+  "automatic_retries": 0,
+  "canonical_ledger_writes": 0,
+  "classification": "OFFLINE_ONLY",
+  "commits": 0,
+  "experimental_uel_source_modifications": 0,
+  "native_abaqus_jobs": 0,
+  "new_datachecks": 0,
+  "new_pbs_submissions": 0,
+  "pad_invoked": false,
+  "production_deployments": 0,
+  "production_uel_modifications": 0,
+  "ssh_or_solver_or_controller_execution": false
+ },
+ "comparison": {
+  "equivalence_statement": "The 0.4573776125907898 kN donor value and the historical Case 3 C06 terminal RF2 1.7557352 kN are NOT equivalent states: different jobs (1425070 C21 vs 1428721 C06), different step/increment history (C21 Step-2 inc7 frameValue 0.04356 at u2 = 0.27179256 mm vs C06 Step-2 inc269 terminal at u2 = 0.11001029 mm), different decks and meshes (C22 26,611-element factorial mesh vs the fresh C06 receiver mesh). The ratio 3.838699 is not a unit or normalisation factor. Equivalence is NOT ESTABLISHED.",
+  "equivalence_to_historical_C06": "NOT ESTABLISHED",
+  "ratio_C06_over_donor_0_4574": 3.8386994720942647,
+  "ratio_is_not_a_unit_factor": true,
+  "same_component_DOF": true,
+  "same_cycle": false,
+  "same_deck": false,
+  "same_displacement_state": false,
+  "same_frame": true,
+  "same_job": false,
+  "same_mesh": false,
+  "same_named_quantity": true,
+  "same_node_set_N_RP": true,
+  "same_normalization": true,
+  "same_units_label_kN": true,
+  "u2_of_the_0_4573776125907898_value_mm": 0.27179256081581116,
+  "u2_of_the_1_7557352_value_mm": 0.11001029
+ },
+ "disposition": {
+  "a6_recorded_values_changed_by_this_operation": false,
+  "blocking_point": "before stage-2 physical acceptance (the stage-2 hold criteria AC2-3..AC2-5) and before the stage-4 AC4-4/AC4-5 use of the same window",
+  "donor_remains": 0.4573776125907898,
+  "historical_c06_value_substituted": false,
+  "owner": "AGENT_01 / AGENT_02 (evidence and registration owners) + independent reviewer; AGENT_06 preserves the registered values unchanged",
+  "required_resolution": [
+   "authenticate the donor frame, force component, units, boundary conditions and normalisation of the 0.4573776125907898 kN value (done here: RF2 at N_RP, DOF 2, global frame, kN, unnormalised reaction/Lagrange-multiplier resultant; C21 Step-2-Advance inc7, u2 = 0.27179256 mm)",
+   "decide, through the Agent 1 / Agent 2 evidence owners and an independent reviewer, whether the C22 factorial window or the Agent 1 C07 matched-displacement C06 window governs the C07 stage-2/stage-4 physical acceptance; any change is a governed re-registration with its evidence chain",
+   "do not substitute the historical C06 force or redefine the window inside A6 records without that evidence chain"
+  ],
+  "stage_1_blocker": false,
+  "stage_1_statement": "Stage 1 is a technical HOLD datacheck with no mechanical increment; none of AC1-1..AC1-5 evaluates any force window. ORCH56-NUM-01 must not block the stage-1 datacheck.",
+  "thresholds_or_windows_changed_by_this_operation": false,
+  "window_remains": [
+   0.4345087322112503,
+   0.4802464932203293
+  ]
+ },
+ "executor_agent": "AGENT_06",
+ "gap": "ORCH56-NUM-01",
+ "historical_case3_c06_reference": {
+  "c05_donor_terminal_RF2_kN_used_by_the_accepted_C06_continuity_test": 1.9194119,
+  "c06_deck_sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0",
+  "component_units_frame_normalization": "identical definition: RF2 at N_RP (node 999999), DOF 2, global frame, kN, unnormalised reaction/Lagrange-multiplier resultant",
+  "job": "1428721.mmaster02 C3_PROSP_C06",
+  "matched_load_deviation_pct_accepted_for_C06": -2.1411,
+  "mesh_classification": "FRESH (CAE-generated from authentic C05 donor)",
+  "pm5_band_about_the_c06_value_kN": [
+   1.6679484399999998,
+   1.8435219600000001
+  ],
+  "registered_for_the_C07_hold_as": "Agent 1 mandatory hold observable O1_matched_load_force_continuity: rel_pct = 100*(RF2_hold_C07 - 1.7557352)/1.7557352; PASS iff |rel_pct| <= 5.0; expected hold value 1.7557352 kN, range [1.6679484399999998, 1.8435219600000001] kN at the C07 hold displacement u2 = 0.1100 mm",
+  "source_records": [
+   "results/validation/case3_orchestration/agent1_c07/C07_HOLD_OBSERVABLES_FOR_AGENT6.json donor_reference_C06_terminal (terminal_RF2_kN_from_dat 1.7557352; primary pass band [1.6679484399999998, 1.8435219600000001] kN; secondary C06 hold-terminal 1.8783151 kN with band [1.784399345, 1.972230855] kN)",
+   "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C06_SOLVE_RECEIPT.json outcome.terminal ('terminal .dat RF2=1.7557352 kN @ u2=0.11001029 mm')"
+  ],
+  "step": "Step-2-Advance increment 269 (terminal, frame_idx 54, LPF reached 1.0, 29 cutback attempts)",
+  "step1_hold_terminal_RF2_kN": 1.8783151,
+  "terminal_u2_mm": 0.11001029,
+  "value_kN": 1.7557352
+ },
+ "load_state_mismatch_with_the_c07_hold_deck": {
+  "c07_hold_deck_step1_hold_prescribed_u2_mm": 0.11,
+  "evidence": "hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp line 114484: 'N_RP, 2, 2, 0.1100' with *AMPLITUDE, NAME=CONST_HOLD; header line 6: 'Hold at u2 = 0.1100 mm, advancing to u2 = 0.1200 mm'",
+  "implication": "The window [0.4345087322112503, 0.4802464932203293] kN was registered for the C21->C22 factorial campaign at u2 = 0.2718 mm and adopted into the A6 stage-2/stage-4 hold criteria. Applied to the C07 deck whose Step-1-Hold prescribes u2 = 0.1100 mm, the window is not a matched-displacement reference; the matched-displacement donor recorded by Agent 1 is the C06 terminal RF2 1.7557352 kN (band [1.6679484399999998, 1.8435219600000001] kN). This is recorded as an open scientific question to be resolved before stage-2 physical acceptance.",
+  "matched_u2_donor_for_the_c07_hold": "the C06 terminal state at u2 = 0.11001029 mm (RF2 = 1.7557352 kN) per Agent 1 C07_HOLD_OBSERVABLES_FOR_AGENT6.json",
+  "the_0_4573776125907898_donor_is_not_at_the_c07_hold_displacement": true
+ },
+ "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+ "prepared_utc_date": "2026-12-15",
+ "provenance_files": {
+  "a6_architecture_decision": {
+   "bytes": 17280,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_ARCHITECTURE_DECISION_AND_QUALIFICATION_V1.json",
+   "sha256": "C97882C1FEE2E94F8F1C89A5CBB1B10A555D6D76F612F0FE682AD1722D320ED1"
+  },
+  "a6_c07_restart_compatibility_v2": {
+   "bytes": 12204,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_V2.json",
+   "sha256": "CED3B1A87F628EFFF8F2420C7C53D006632C16CD38B32C52AC95BA5081D1C48B"
+  },
+  "a6_hold_gate_observable_availability": {
+   "bytes": 9909,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_HOLD_GATE_OBSERVABLE_AVAILABILITY_V1.json",
+   "sha256": "864BA9195AA1D73C6B8FBB35FF60B92BC871554A033CB505D92CFE551256356C"
+  },
+  "a6_indicator_provenance_and_riks_audit": {
+   "bytes": 8838,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_INDICATOR_PROVENANCE_AND_RIKS_RESTART_AUDIT_V3.json",
+   "sha256": "906647E1CD6D500472DBB6848A807FDEBFDC6D7700E03858179F0C0CF59E50BF"
+  },
+  "a6_native_abaqus_restart_and_riks_audit": {
+   "bytes": 22012,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_NATIVE_ABAQUS_RESTART_AND_RIKS_AUDIT_V2.json",
+   "sha256": "ACE3381C8CA00FF16FE0BDD03EC319600BC6EB2473F6D8C134E8F41DA17708BF"
+  },
+  "a6_v4_readiness_native_question_stage_map": {
+   "bytes": 14644,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_V4_READINESS/A6_V4_READINESS_NATIVE_QUESTION_STAGE_MAP_V1.json",
+   "sha256": "86D96EE0B392DF99F3C423C66135E83E3E719FD892E2B3395EA5092E78FF34F9"
+  },
+  "authenticated_donor_script": {
+   "bytes": 9002,
+   "path": "scripts/validation/case3_c22_authenticated_donor.py",
+   "sha256": "29FD3C9A3B3195A503D4C0DDF4ED2FCEEB2DB61D6D3DE4BEC6FA44140BC76C2E"
+  },
+  "c06_solve_receipt": {
+   "bytes": 2174,
+   "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C06_SOLVE_RECEIPT.json",
+   "sha256": "9929EC74FEB36A021040AAA009AA640C44A153F8E2A8359A20DF4F82D456A20C"
+  },
+  "c07_hold_observables_for_agent6": {
+   "bytes": 13318,
+   "path": "results/validation/case3_orchestration/agent1_c07/C07_HOLD_OBSERVABLES_FOR_AGENT6.json",
+   "sha256": "372A37C5729AA9BFDAF02BFC821DF04C4C352F1635912D3DB92A3D6C382D4C20"
+  },
+  "comparison_today": {
+   "bytes": 12248,
+   "path": "results/validation/case3_orchestration/agent2_factorial/COMPARISON_TODAY.json",
+   "sha256": "BE895678FD15BCEBA50FDACF82C7CBDF1219ED8CA44C795660E0C6D8A7D80CC0"
+  },
+  "cycle22_recovery_record": {
+   "bytes": 2906,
+   "path": "results/validation/case3_c22_parallel_investigation/CYCLE22_RECOVERY_RECORD.json",
+   "sha256": "3BE6137D80D53B34CAF328755E04C7797A2A140CBC5B5BAC65CB57FBC1A0DB2B"
+  },
+  "donor_window_origin": {
+   "bytes": 27449,
+   "path": "results/validation/case3_orchestration/agent2_factorial/comparison_analysis.py",
+   "sha256": "C5308D4FC8C098ECF902D2D60CB5A38E405CFA03BD8126A25EDD488F621D6639"
+  },
+  "f00_comparability_audit": {
+   "bytes": 17939,
+   "path": "results/validation/case3_orchestration/agent2_factorial/F00_COMPARABILITY_AUDIT.json",
+   "sha256": "BD443023F91ADF7A21175EB9207C1C51FF6166F64658448AF36EA00E50CFF9D6"
+  },
+  "factorial_definitions": {
+   "bytes": 12338,
+   "path": "results/validation/case3_orchestration/agent2_factorial/FACTORIAL_DEFINITIONS.json",
+   "sha256": "8B51F1A950A740AA82E9F9B3ED0A6114AC0C6D4BFD12B0E12C7548AFC136E88A"
+  },
+  "launched_hold_only_deck": {
+   "bytes": 7163153,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+   "sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E"
+  },
+  "scientific_manifest_v2": {
+   "bytes": 19036,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_STAGE1_CLOSURE_V2/A6_S1V2_STAGE1_MANIFEST_V2.json",
+   "sha256": "4DCD3DBDA87019DBF8DB01CCF02ED5785F5DDD1F4A337B0C250C84E2A62E493E"
+  },
+  "stage_acceptance_contract_v2": {
+   "bytes": 15372,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_STAGE1_CLOSURE_V2/A6_S1V2_STAGE_ACCEPTANCE_CONTRACT_V2.json",
+   "sha256": "C34BA22C4383D16A540033F081A81EA9A5CD44DB358F79E6C7DC3B7542CFAD6C"
+  }
+ },
+ "record": "A6_S1I3_ORCH56_NUM_01_FORCE_WINDOW_PROVENANCE_V1",
+ "review_consumed": "HND-C22R-ORCH56-20261215-001",
+ "severity": "REQUIRED_BEFORE_STAGE2_PHYSICAL_ACCEPTANCE",
+ "status": "CLARIFIED__QUANTITY_AUTHENTICATED__EQUIVALENCE_TO_HISTORICAL_C06_NOT_ESTABLISHED__NOT_A_STAGE_1_BLOCKER__THRESHOLDS_UNCHANGED",
+ "summary": "The two values are the same named physical quantity (RF2 at reference node N_RP in DOF 2, global frame, reported in kN, raw unnormalised reaction/Lagrange-multiplier resultant) but they belong to DIFFERENT authenticated states: 0.4573776125907898 kN is the cycle-21 (C21) advance-terminal donor reaction at u2 = 0.27179256081581116 mm (C21->C22 severance state, 26,611-element C22 mesh), while the historical Case 3 C06 terminal RF2 = 1.7557352 kN is the C06 advance-terminal reaction at u2 = 0.11001029 mm. Their equivalence is NOT ESTABLISHED. No threshold or window is changed in this operation and the historical C06 value is NOT substituted.",
+ "value_recorded_in_the_a6_scientific_manifest_v2": {
+  "donor_rf2": 0.4573776125907898,
+  "force_window": [
+   0.4345087322112503,
+   0.4802464932203293
+  ],
+  "recorded_at": [
+   "A6_S1V2_STAGE1_MANIFEST_V2.json prohibitions[6] ('force window [0.4345087322112503, 0.4802464932203293] (donor 0.4573776125907898)')",
+   "A6_S1V2_STAGE_ACCEPTANCE_CONTRACT_V2.json no_criterion_relaxed.unchanged_values.terminal_RF2_window / donor_RF2",
+   "A6_HOLD_GATE_OBSERVABLE_AVAILABILITY_V1.json force_criterion_source_analysis.criterion",
+   "A6_ARCHITECTURE_DECISION_AND_QUALIFICATION_V1.json launch_form stage-2 expected_result and blocking_evidence_for_candidate_A",
+   "A6_INDICATOR_PROVENANCE_AND_RIKS_RESTART_AUDIT_V3.json indicators.reaction_forces.statement",
+   "A6_NATIVE_ABAQUS_RESTART_AND_RIKS_AUDIT_V2.json hold/BC/mpc_retention note",
+   "A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_V2.json thresholds.force_window / donor_rf2",
+   "A6_V4_READINESS_NATIVE_QUESTION_STAGE_MAP_V1.json Q8 acceptance_criterion (AC4-4 / AC4-5)"
+  ],
+  "tolerance": "+/-5 percent about the donor value",
+  "window_arithmetic_verified": {
+   "donor_times_0_95": 0.4345087319612503,
+   "donor_times_1_05": 0.4802464932203293,
+   "observation": "the recorded upper bound is exactly 1.05 x the recorded donor; the recorded lower bound is 2.5e-10 kN above 0.95 x the recorded donor (it corresponds to a donor of 0.45737761285394773 kN at the 10th decimal). This is a sub-1e-9 rounding artefact in the recorded window; the window is preserved exactly as registered and is NOT recomputed in this operation.",
+   "recorded_lower_bound_minus_donor_times_0_95": 2.5000002068509275e-10,
+   "recorded_upper_bound_equals_donor_times_1_05_exactly": true,
+   "window_recorded_unchanged": true
+  }
+ },
+ "verdict": "QUANTITY_AUTHENTICATED__SAME_NAMED_QF2_AT_N_RP__DIFFERENT_STATES__EQUIVALENCE_TO_HISTORICAL_C06_NOT_ESTABLISHED__THRESHOLDS_UNCHANGED__NOT_A_STAGE_1_BLOCKER"
+}

@@ -1,0 +1,1061 @@
+{
+ "binding_map": [
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT. Value supplied by Agent 3's adopted adapter identity (fixture adapter_identity.adapter / trust-root const RC03V4_STAGE1_ADAPTER).",
+   "controller_field": "adapter",
+   "controller_resolution_rule": "no alias; flat field only",
+   "notes": "A6's earlier proposed adapter id mode1-case3-rc03v4-hold-datacheck-v1 (A6_S1V2_CONTROLLER_BINDING_FIELDS_FOR_AGENT3_V1.json stage_1_manifest_for_the_gate.proposed_adapter_id) is WITHDRAWN/SUPERSEDED; do not use it and do not introduce a second alias adapter or duplicate execution lane.",
+   "present_in_scientific_manifest_v2": "ABSENT",
+   "required_value": "mode1-rc03v4-stage1-qualification-v1",
+   "v2_source_path": null,
+   "v2_source_value": null,
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: batch['adapter'] == RC03V4_STAGE1_ADAPTER"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT",
+   "controller_field": "technical_stage",
+   "controller_resolution_rule": "no alias; flat field only",
+   "notes": "Same token A6 already requested in A6_S1V2_CONTROLLER_BINDING_FIELDS_FOR_AGENT3_V1.json stage_1_manifest_for_the_gate.proposed_technical_stage = RC03_V4_STAGE1_HOLD_DATACHECK.",
+   "present_in_scientific_manifest_v2": "ABSENT",
+   "required_value": "RC03_V4_STAGE1_HOLD_DATACHECK",
+   "v2_source_path": null,
+   "v2_source_value": null,
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: batch['technical_stage'] == RC03V4_STAGE1_TECHNICAL_STAGE"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT. Value supplied by Agent 3's fixture adapter_identity.stage1_qualification_contract / trust-root const.",
+   "controller_field": "stage1_qualification_contract",
+   "controller_resolution_rule": "no alias; flat field only",
+   "notes": "The opt-in marker ORCH56-E02 refers to; it is what admits the V4 stage-1 lane only.",
+   "present_in_scientific_manifest_v2": "ABSENT",
+   "required_value": "RC03_V4_STAGE1_EXACT_BINDING_V1",
+   "v2_source_path": null,
+   "v2_source_value": null,
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: batch['stage1_qualification_contract'] == RC03V4_STAGE1_CONTRACT_ID (opt-in marker)"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT campaign_id = C3_C07_HOLD_GATE_QUALIFICATION_V1. The V2 top-level operation_id field holds the CAMPAIGN id (historical semantic collision); do NOT copy V2 operation_id into the controller-facing operation_id.",
+   "controller_field": "campaign_id",
+   "controller_resolution_rule": "batch.campaign_id (preferred) else batch.campaign else batch.operation_id",
+   "notes": "Same string also stored in V2 execution_mode_contract.descriptor_content_fresh[6] = 'campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1', descriptor_content_restart[6], and the A6 controller-binding record constants.campaign.",
+   "present_in_scientific_manifest_v2": "FLAT_BUT_MISNAMED",
+   "required_value": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+   "v2_source_path": "operation_id",
+   "v2_source_value": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+   "validator_enforced": true,
+   "validator_rule": "resolve_stage1_binding_fields: campaign = batch.campaign_id or batch.campaign or batch.operation_id; validate: == CAMPAIGN"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT operation_id = A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4 (also carried as descriptor_content_restart[7], auth line 'operation=', A6 binding record constants.operation).",
+   "controller_field": "operation_id",
+   "controller_resolution_rule": "batch.operation_id (when equal to OPERATION) else batch.operation else batch.prepared_by_operation",
+   "notes": "ADD_FLAT is mandatory: the V4 manifest does not store this value at top level and the resolver never parses descriptor_content_fresh.",
+   "present_in_scientific_manifest_v2": "NESTED_ONLY",
+   "required_value": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+   "v2_source_path": "execution_mode_contract.descriptor_content_fresh[7]",
+   "v2_source_value": "operation=A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+   "validator_enforced": true,
+   "validator_rule": "resolve_stage1_binding_fields: operation = batch.operation_id if == OPERATION else batch.operation or batch.prepared_by_operation; validate: == OPERATION"
+  },
+  {
+   "action_for_controller_facing_manifest": "SET to A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3 (package-preparation provenance). Keep distinct from campaign_id and from execution operation_id.",
+   "controller_field": "prepared_by_operation",
+   "controller_resolution_rule": "used as operation fallback only",
+   "notes": "The V2 value (..._CLOSURE_V2) is the immutable scientific-manifest preparation provenance; the V2 record is not edited.",
+   "present_in_scientific_manifest_v2": "FLAT_DIFFERENT_VALUE",
+   "required_value": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+   "v2_source_path": "prepared_by_operation",
+   "v2_source_value": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2",
+   "validator_enforced": true,
+   "validator_rule": "resolve_stage1_binding_fields reads batch.prepared_by_operation only as an operation fallback (must therefore NOT hold a non-OPERATION string if operation_id is absent)"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT (the nested alias experimental_identity.sha256 also resolves to the same exact value).",
+   "controller_field": "uel_sha256",
+   "controller_resolution_rule": "flat uel_sha256 || experimental_identity.sha256",
+   "notes": "Duplicate V2 storage input_identity.hold_uel.sha256 = same value; V2 descriptor_content_fresh[8] 'uel_sha256=' = same value.",
+   "present_in_scientific_manifest_v2": "NESTED",
+   "required_value": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "v2_source_path": "experimental_identity.sha256",
+   "v2_source_value": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "validator_enforced": true,
+   "validator_rule": "resolve: batch.uel_sha256 or batch.experimental_identity.sha256; validate: .upper() == UEL_SHA"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT (nested alias resolves; note the key-name difference uel_content_anchor_sha256 vs V2 uel_anchor_sha256).",
+   "controller_field": "uel_content_anchor_sha256",
+   "controller_resolution_rule": "flat uel_content_anchor_sha256 || experimental_identity.uel_anchor_sha256",
+   "notes": "V2 descriptor_content_fresh[9] 'uel_anchor_sha256=' = same value.",
+   "present_in_scientific_manifest_v2": "NESTED",
+   "required_value": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "v2_source_path": "experimental_identity.uel_anchor_sha256",
+   "v2_source_value": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "validator_enforced": true,
+   "validator_rule": "resolve: batch.uel_content_anchor_sha256 or batch.experimental_identity.uel_anchor_sha256; validate: .upper() == UEL_ANCHOR"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT launched_deck_sha256 = 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E. Optionally also mirror the documented nested alias input_identity.hold_only_deck = {'sha256': same value} in the controller-facing manifest.",
+   "controller_field": "launched_deck_sha256",
+   "controller_resolution_rule": "flat launched_deck_sha256 || input_identity.hold_only_deck.sha256 || input_sha256",
+   "notes": "V2 stores this value under input_identity.launched_input_deck.sha256; V2 has NO input_identity.hold_only_deck node, so the resolver alias misses it. V2 also carries bytes 7163153, lines 114497, role LAUNCHED_INPUT__AUTHORIZATION_BINDS_THESE_BYTES and descriptor_content_fresh[10] 'deck_sha256='. Do not edit V2.",
+   "present_in_scientific_manifest_v2": "NESTED_DIFFERENT_KEY",
+   "required_value": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "v2_source_path": "input_identity.launched_input_deck.sha256",
+   "v2_source_value": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "validator_enforced": true,
+   "validator_rule": "resolve: batch.launched_deck_sha256 or batch.input_identity.hold_only_deck.sha256 or batch.input_sha256; validate: .upper() == HOLD_DECK_SHA"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT source_model_deck_sha256 = 684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366. Do NOT reintroduce the ambiguous historical c07_receiver_mesh.deck_sha256 field; keep the value as lineage only.",
+   "controller_field": "source_model_deck_sha256",
+   "controller_resolution_rule": "flat source_model_deck_sha256 || c07_receiver_mesh.deck_sha256",
+   "notes": "V2 input_identity.source_model_deck.role = MODEL_LINEAGE_ONLY__NEVER_LAUNCHED__NEVER_WRITTEN_INTO_THE_DESCRIPTOR_AS_deck_sha256; bytes 7163492, path 325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp.",
+   "present_in_scientific_manifest_v2": "NESTED_DIFFERENT_KEY",
+   "required_value": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+   "v2_source_path": "input_identity.source_model_deck.sha256",
+   "v2_source_value": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+   "validator_enforced": true,
+   "validator_rule": "resolve: batch.source_model_deck_sha256 or batch.c07_receiver_mesh.deck_sha256; validate: .upper() == SOURCE_DECK_SHA and launched != source"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT (the nested alias c07_receiver_mesh.canonical_inventory_sha256 also resolves to the same exact value).",
+   "controller_field": "canonical_mesh_inventory_sha256",
+   "controller_resolution_rule": "flat canonical_mesh_inventory_sha256 || c07_receiver_mesh.canonical_inventory_sha256 || mesh_sha256",
+   "notes": "V2 c07_receiver_mesh.canonical_inventory_bytes = 1030612; descriptor_content_fresh[11] 'mesh_sha256=' = same value; recomputed from the exact launched deck bytes this operation.",
+   "present_in_scientific_manifest_v2": "NESTED",
+   "required_value": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "v2_source_path": "c07_receiver_mesh.canonical_inventory_sha256",
+   "v2_source_value": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "validator_enforced": true,
+   "validator_rule": "resolve: batch.canonical_mesh_inventory_sha256 or batch.c07_receiver_mesh.canonical_inventory_sha256 or batch.mesh_sha256; validate: not placeholder and .upper() == MESH_INVENTORY_SHA"
+  },
+  {
+   "action_for_controller_facing_manifest": "POPULATE execution_mode_contract.required_files with the exact ordered four-file list; keep any copy of required_files_four only as documentation. Verify equality against V2 execution_mode_contract.required_files_four (ordered, exact).",
+   "controller_field": "execution_mode_contract.required_files",
+   "controller_resolution_rule": "reads execution_mode_contract.required_files only (no alias, no fallback to required_files_four)",
+   "notes": "Order is significant only through list equality after first-token normalisation. The four contract files are controller-written and must NOT appear in files{}.",
+   "present_in_scientific_manifest_v2": "NESTED_DIFFERENT_KEY",
+   "required_value": [
+    "cb_exec_mode_v3.txt",
+    "cb_exec_mode_v3.sha256",
+    "cb_attempt_auth_v1.txt",
+    "cb_attempt_auth_v1.sha256"
+   ],
+   "v2_source_path": "execution_mode_contract.required_files_four",
+   "v2_source_value": [
+    "cb_exec_mode_v3.txt",
+    "cb_exec_mode_v3.sha256",
+    "cb_attempt_auth_v1.txt",
+    "cb_attempt_auth_v1.sha256"
+   ],
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: isinstance(list), len == 4, [str(e).split()[0] for e in required_files] == CONTRACT_FILES"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT",
+   "controller_field": "scientific_scope",
+   "controller_resolution_rule": "no alias; flat field only",
+   "notes": "A6 controller-binding record stage_1_manifest_for_the_gate.scientific_scope = MODE1.",
+   "present_in_scientific_manifest_v2": "ABSENT",
+   "required_value": "MODE1",
+   "v2_source_path": null,
+   "v2_source_value": null,
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: batch['scientific_scope'] == 'MODE1'"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT; value chosen by Agent 3 inside the registered scope (suggestion: MODE1_C3_C07_A1_S1_HOLD_DC).",
+   "controller_field": "batch_name",
+   "controller_resolution_rule": "no alias; flat field only",
+   "notes": "Not pinned by A6; the only constraint is the registered prefix.",
+   "present_in_scientific_manifest_v2": "ABSENT",
+   "required_value": "must start with 'MODE1_' or 'M1_'",
+   "v2_source_path": null,
+   "v2_source_value": null,
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: str(batch.get('batch_name')).startswith(('MODE1_','M1_'))"
+  },
+  {
+   "action_for_controller_facing_manifest": "COPY_VERBATIM",
+   "controller_field": "stage",
+   "controller_resolution_rule": "direct",
+   "present_in_scientific_manifest_v2": "FLAT",
+   "required_value": 1,
+   "v2_source_path": "stage",
+   "v2_source_value": 1,
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: batch['stage'] == 1"
+  },
+  {
+   "action_for_controller_facing_manifest": "COPY_VERBATIM",
+   "controller_field": "stage_kind",
+   "controller_resolution_rule": "direct",
+   "present_in_scientific_manifest_v2": "FLAT",
+   "required_value": "HOLD_DATACHECK",
+   "v2_source_path": "stage_kind",
+   "v2_source_value": "HOLD_DATACHECK",
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: batch['stage_kind'] == 'HOLD_DATACHECK'"
+  },
+  {
+   "action_for_controller_facing_manifest": "SET stage_job_name = c3_c07q_a1_s1_hold_dc (keeping job_name = same value is admissible; the alias resolves exactly).",
+   "controller_field": "stage_job_name",
+   "controller_resolution_rule": "flat stage_job_name || job_name",
+   "notes": "Use the lowercase canonical job id everywhere (job.id, descriptor job=, auth job=). The historical uppercase id C3_C07_A1_S1_HOLD_DC in the A6 binding record is a deprecated alias.",
+   "present_in_scientific_manifest_v2": "FLAT_ALIAS_ONLY",
+   "required_value": "c3_c07q_a1_s1_hold_dc",
+   "v2_source_path": "job_name",
+   "v2_source_value": "c3_c07q_a1_s1_hold_dc",
+   "validator_enforced": true,
+   "validator_rule": "resolve: batch.stage_job_name or batch.job_name; validate: == STAGE_JOB[1]"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT integer nphys = 16335",
+   "controller_field": "nphys",
+   "controller_resolution_rule": "top-level only (no nested alias, no coercion of a nested path)",
+   "notes": "Also stored in V2 execution_mode_contract.descriptor_content_fresh[4] = 'nphys=16335' and A6 binding record constants.nphys.",
+   "present_in_scientific_manifest_v2": "NESTED",
+   "required_value": 16335,
+   "v2_source_path": "c07_receiver_mesh.physical_element_count",
+   "v2_source_value": 16335,
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: int(batch.get('nphys', -1)) == 16335"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT schema = A6CBSTATE_v2",
+   "controller_field": "schema",
+   "controller_resolution_rule": "top-level only",
+   "notes": "Also A6 binding record constants.schema; descriptor_content_restart[17] is the same template value.",
+   "present_in_scientific_manifest_v2": "NESTED_ONLY",
+   "required_value": "A6CBSTATE_v2",
+   "v2_source_path": "execution_mode_contract.descriptor_content_fresh[17]",
+   "v2_source_value": "schema=A6CBSTATE_v2",
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: batch['schema'] == 'A6CBSTATE_v2'"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT integer marker_bytes = 4. The V2 descriptor template line 'marker_bytes=${MARKER_BYTES}' is a runtime token, not an integer, and no top-level integer exists in V2.",
+   "controller_field": "marker_bytes",
+   "controller_resolution_rule": "top-level integer only",
+   "notes": "Reviewer-approved PROVISIONAL value (HND-C22R-ORCH56 marker_bytes_decision): NOT native verified; the UEL compares the declared value with its own probe and fails closed with code 66 on mismatch; do not auto-switch to 8; do not regenerate authorization files after reservation; preserve the native probe and code 66.",
+   "present_in_scientific_manifest_v2": "ABSENT_INTEGER_PLACEHOLDER_ONLY",
+   "required_value": 4,
+   "v2_source_path": "execution_mode_contract.runtime_tokens.${MARKER_BYTES}",
+   "v2_source_value": "integer 4 or 8: the controller's pinned declaration for the native build (proposed 4); a mismatch with the measured probe is fail-closed code 66",
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: int(batch.get('marker_bytes', -1)) == 4 (MARKER_BYTES)"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT integer max_submissions = 1 at batch level and in jobs[0]",
+   "controller_field": "max_submissions",
+   "controller_resolution_rule": "top-level and job-level (no alias)",
+   "notes": "A6 binding record constants.max_submissions = 1; release package what_is_requested.resource_limits.maximum_submissions = 1.",
+   "present_in_scientific_manifest_v2": "ABSENT",
+   "required_value": 1,
+   "v2_source_path": null,
+   "v2_source_value": null,
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: batch['max_submissions'] == 1 (job-level also == 1)"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT automatic_retry = false (JSON false, not 0)",
+   "controller_field": "automatic_retry",
+   "controller_resolution_rule": "top-level boolean only",
+   "notes": "V2 zero_retries: automatic_retries 0, manual_retries 0, resubmission_under_same_authorization false, on_failure STOP_PACKAGE_NO_RETRY; A6 binding record constants.automatic_retry = false.",
+   "present_in_scientific_manifest_v2": "ABSENT_BOOLEAN",
+   "required_value": false,
+   "v2_source_path": "zero_retries.automatic_retries",
+   "v2_source_value": 0,
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: batch['automatic_retry'] is False (identity check; JSON false)"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT external_predecessor_required = false; include none of the other predecessor keys and no batch-level depends_on",
+   "controller_field": "external_predecessor_required",
+   "controller_resolution_rule": "top-level boolean only",
+   "notes": "Stage 1 is FRESH (V2 descriptor_content_fresh[1] mode=FRESH, [3] pred=NONE, [5] pred_dir=NONE, [12] pred_reservation=NONE; release package reservation_contract.predecessor null / predecessor_receipt null / predecessor_reservation null / stage_1_requires_no_predecessor_artefact true).",
+   "present_in_scientific_manifest_v2": "ABSENT",
+   "required_value": false,
+   "v2_source_path": null,
+   "v2_source_value": null,
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: PREDECESSOR_REQUIREMENT_KEY='external_predecessor_required'; if present must be in (False, None); plus refusal of any non-empty predecessor_required / predecessor_identity / predecessor_receipt_sha256 / external_predecessor_pbs_job_id / external_predecessor_reservation / standalone_solve_contract / standalone_solve_contract_key, and of batch.depends_on"
+  },
+  {
+   "action_for_controller_facing_manifest": "COPY V2 resources verbatim (it already satisfies every implementation-enforced check) and add the documented aliases cpus/memory_gb/walltime_hours/max_submissions/automatic_retry and explicit smp=false (see resource_alias_reconciliation).",
+   "controller_field": "resources",
+   "controller_resolution_rule": "direct object",
+   "notes": "Do not rename ncpus/cpus_abaqus_arg/memory_gb_max/walltime away; they are the enforced keys.",
+   "present_in_scientific_manifest_v2": "FLAT_OBJECT_SATISFIED",
+   "required_value": "exact stage-1 envelope (see resource_alias_reconciliation)",
+   "v2_source_path": "resources",
+   "v2_source_value": {
+    "cpus_abaqus_arg": 1,
+    "execution": "single-rank serial only (the UEL keeps history in Fortran COMMON and the source is serial-only)",
+    "memory_gb_max": 16,
+    "mpi": false,
+    "ncpus": 1,
+    "nodes": 1,
+    "queue": "entry_imfdfkmq",
+    "storage_gb_max_proposal": 5,
+    "storage_status": "UNQUALIFIED_PROPOSAL (a datacheck writes no snapshot and no receipt)",
+    "walltime": "00:30:00"
+   },
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: resources['ncpus'] == 1 and resources.get('cpus_abaqus_arg', 1) == 1; resources['memory_gb_max'] == 16; resources['walltime'] == '00:30:00'; resources.get('mpi', False) is False and resources.get('smp', False) is False"
+  },
+  {
+   "action_for_controller_facing_manifest": "ADD_FLAT acceptance = non-empty string, e.g. 'A6_S1V2_STAGE_ACCEPTANCE_CONTRACT_V2.json sha256 C34BA22C4383D16A540033F081A81EA9A5CD44DB358F79E6C7DC3B7542CFAD6C'.",
+   "controller_field": "acceptance",
+   "controller_resolution_rule": "n/a",
+   "notes": "Documentation field only in the candidate validator; harmless to supply.",
+   "present_in_scientific_manifest_v2": "ABSENT",
+   "required_value": "non-empty reference to the stage-1 acceptance contract (fixture-documented; not read by validate_stage1_manifest)",
+   "v2_source_path": "acceptance_contract_record",
+   "v2_source_value": {
+    "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_STAGE_ACCEPTANCE_CONTRACT_V2.json",
+    "sha256": "C34BA22C4383D16A540033F081A81EA9A5CD44DB358F79E6C7DC3B7542CFAD6C",
+    "status": "the versioned measurable contract that governs evaluation of this manifest"
+   },
+   "validator_enforced": false,
+   "validator_rule": "fixture STAGE1_MANIFEST_EXPECTED_BINDINGS_V2 required_controller_manifest_fields.flat_preferred.acceptance = nonempty string"
+  },
+  {
+   "action_for_controller_facing_manifest": "COPY_VERBATIM (5 entries AC1-1 .. AC1-5 already present in V2)",
+   "controller_field": "acceptance_criteria",
+   "controller_resolution_rule": "direct list",
+   "present_in_scientific_manifest_v2": "FLAT",
+   "required_value": [
+    "AC1-1: the datacheck completes; .dat and .msg contain no error and no 'A6-FATAL' line; the user-subroutine compile/link is clean.",
+    "AC1-2: IF UEXTERNALDB is invoked, the journal contains 'A6-MODE: authenticated mode= 1 job= c3_c07q_a1_s1_hold_dc pred= NONE nphys= 16335 mrk= 4|8', the binding lines (uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F, anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA, campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1, attempt=<attempt id>) and 'A6-MODE: resolved descriptor path=<controller attempt directory>/cb_exec_mode_v3.txt'; IF it is not invoked the receipt records NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED and mode authentication is recorded as NOT VERIFIED at stage 1.",
+    "AC1-3: the log/receipt records whether UEXTERNALDB was invoked at all and the ordered LOP list observed (LOP in {0,1,3}), or the literal token UEXTERNALDB_NOT_INVOKED_IN_DATACHECK.",
+    "AC1-4: NO snapshot and NO receipt are produced by a datacheck (the writer requires an accepted increment); cb_committed_state_v2.bin, cb_hold_receipt_v2.manifest and their .tmp forms must be absent.",
+    "AC1-5: the controller records in the stage receipt the sha256 of the FOUR contract files (cb_exec_mode_v3.txt, cb_exec_mode_v3.sha256, cb_attempt_auth_v1.txt, cb_attempt_auth_v1.sha256), of the TWO staged files (the .for = 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F, the launched .inp = 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E) and the Abaqus release/precision/user-subroutine compiler identification."
+   ],
+   "v2_source_path": "acceptance_criteria",
+   "v2_source_value": [
+    "AC1-1: the datacheck completes; .dat and .msg contain no error and no 'A6-FATAL' line; the user-subroutine compile/link is clean.",
+    "AC1-2: IF UEXTERNALDB is invoked, the journal contains 'A6-MODE: authenticated mode= 1 job= c3_c07q_a1_s1_hold_dc pred= NONE nphys= 16335 mrk= 4|8', the binding lines (uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F, anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA, campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1, attempt=<attempt id>) and 'A6-MODE: resolved descriptor path=<controller attempt directory>/cb_exec_mode_v3.txt'; IF it is not invoked the receipt records NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED and mode authentication is recorded as NOT VERIFIED at stage 1.",
+    "AC1-3: the log/receipt records whether UEXTERNALDB was invoked at all and the ordered LOP list observed (LOP in {0,1,3}), or the literal token UEXTERNALDB_NOT_INVOKED_IN_DATACHECK.",
+    "AC1-4: NO snapshot and NO receipt are produced by a datacheck (the writer requires an accepted increment); cb_committed_state_v2.bin, cb_hold_receipt_v2.manifest and their .tmp forms must be absent.",
+    "AC1-5: the controller records in the stage receipt the sha256 of the FOUR contract files (cb_exec_mode_v3.txt, cb_exec_mode_v3.sha256, cb_attempt_auth_v1.txt, cb_attempt_auth_v1.sha256), of the TWO staged files (the .for = 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F, the launched .inp = 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E) and the Abaqus release/precision/user-subroutine compiler identification."
+   ],
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: non-empty list of non-empty strings, at least one entry starting 'AC1-'"
+  },
+  {
+   "action_for_controller_facing_manifest": "ASSEMBLE one exact job object (see jobs_block_requirements).",
+   "controller_field": "jobs",
+   "controller_resolution_rule": "top-level list",
+   "notes": "Single DATACHECK job c3_c07q_a1_s1_hold_dc; no solve, no restart job, no second job.",
+   "present_in_scientific_manifest_v2": "ABSENT",
+   "required_value": "exactly one DATACHECK job (see jobs_block_requirements)",
+   "v2_source_path": null,
+   "v2_source_value": null,
+   "validator_enforced": true,
+   "validator_rule": "validate_stage1_manifest: len(batch['jobs']) == 1 and every jobs[0] check below"
+  }
+ ],
+ "boundary": {
+  "additional_pad_consumers": 0,
+  "automatic_retries": 0,
+  "canonical_ledger_writes": 0,
+  "classification": "OFFLINE_ONLY",
+  "commits": 0,
+  "experimental_uel_source_modifications": 0,
+  "native_abaqus_jobs": 0,
+  "new_datachecks": 0,
+  "new_pbs_submissions": 0,
+  "pad_invoked": false,
+  "production_deployments": 0,
+  "production_uel_modifications": 0,
+  "ssh_or_solver_or_controller_execution": false
+ },
+ "canonical_controller_facing_values": {
+  "acceptance": "A6_S1V2_STAGE_ACCEPTANCE_CONTRACT_V2.json sha256 C34BA22C4383D16A540033F081A81EA9A5CD44DB358F79E6C7DC3B7542CFAD6C",
+  "acceptance_criteria": [
+   "AC1-1: the datacheck completes; .dat and .msg contain no error and no 'A6-FATAL' line; the user-subroutine compile/link is clean.",
+   "AC1-2: IF UEXTERNALDB is invoked, the journal contains 'A6-MODE: authenticated mode= 1 job= c3_c07q_a1_s1_hold_dc pred= NONE nphys= 16335 mrk= 4|8', the binding lines (uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F, anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA, campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1, attempt=<attempt id>) and 'A6-MODE: resolved descriptor path=<controller attempt directory>/cb_exec_mode_v3.txt'; IF it is not invoked the receipt records NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED and mode authentication is recorded as NOT VERIFIED at stage 1.",
+   "AC1-3: the log/receipt records whether UEXTERNALDB was invoked at all and the ordered LOP list observed (LOP in {0,1,3}), or the literal token UEXTERNALDB_NOT_INVOKED_IN_DATACHECK.",
+   "AC1-4: NO snapshot and NO receipt are produced by a datacheck (the writer requires an accepted increment); cb_committed_state_v2.bin, cb_hold_receipt_v2.manifest and their .tmp forms must be absent.",
+   "AC1-5: the controller records in the stage receipt the sha256 of the FOUR contract files (cb_exec_mode_v3.txt, cb_exec_mode_v3.sha256, cb_attempt_auth_v1.txt, cb_attempt_auth_v1.sha256), of the TWO staged files (the .for = 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F, the launched .inp = 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E) and the Abaqus release/precision/user-subroutine compiler identification."
+  ],
+  "adapter": "mode1-rc03v4-stage1-qualification-v1",
+  "automatic_retry": false,
+  "campaign_id": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+  "canonical_mesh_inventory_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+  "execution_mode_contract": {
+   "required_files": [
+    "cb_exec_mode_v3.txt",
+    "cb_exec_mode_v3.sha256",
+    "cb_attempt_auth_v1.txt",
+    "cb_attempt_auth_v1.sha256"
+   ]
+  },
+  "external_predecessor_required": false,
+  "files_agent3_entries": [
+   "submit_M1_C3_C07_A1_S1_HOLD_DC.pbs",
+   "job_notifications.sh"
+  ],
+  "files_fixed_entries": {
+   "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp": "64450983d6a419c9a31bb4a4a5cf71ffa42aadc39e7367a9a142fda861d0e20e",
+   "f42_mixed_uel_restart_aware_rc03_v4.for": "92d1a3ec43c2054c650816b418fd6542b8dc6a2a74b3638e29d5af45cbe2f34f"
+  },
+  "jobs": [
+   {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq <remote_run_dir>/submit_M1_C3_C07_A1_S1_HOLD_DC.pbs\"",
+    "command_sha256": "sha256(canonical(command)).hexdigest() lowercase, canonical(command) = ' '.join(command.strip().split()) (mode1_execution_gate.canonical L192-193; digest L188-189)",
+    "cpus": 1,
+    "depends_on": [],
+    "execution": "single-rank serial",
+    "id": "c3_c07q_a1_s1_hold_dc",
+    "input": "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+    "job_kind": "DATACHECK",
+    "max_submissions": 1,
+    "memory_gb": 16,
+    "mpi": false,
+    "pbs": "submit_M1_C3_C07_A1_S1_HOLD_DC.pbs",
+    "purpose": "RC03 V4 stage-1 HOLD datacheck: software, deck and restart-interface qualification only (no physical result is produced or claimed)",
+    "queue": "entry_imfdfkmq",
+    "smp": false,
+    "user_subroutine": "f42_mixed_uel_restart_aware_rc03_v4.for",
+    "walltime_hours": 0.5
+   }
+  ],
+  "launched_deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+  "marker_bytes": 4,
+  "max_submissions": 1,
+  "note": "These are the values Agent 3 assembles into the controller-facing launch manifest. This block is NOT a manifest and A6 does not author the manifest.",
+  "nphys": 16335,
+  "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+  "prepared_by_operation": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+  "resources": {
+   "automatic_retry": false,
+   "cpus": 1,
+   "cpus_abaqus_arg": 1,
+   "execution": "single-rank serial",
+   "max_submissions": 1,
+   "memory_gb": 16,
+   "memory_gb_max": 16,
+   "mpi": false,
+   "ncpus": 1,
+   "nodes": 1,
+   "queue": "entry_imfdfkmq",
+   "smp": false,
+   "walltime": "00:30:00",
+   "walltime_hours": 0.5
+  },
+  "schema": "A6CBSTATE_v2",
+  "scientific_scope": "MODE1",
+  "source_model_deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+  "stage": 1,
+  "stage1_qualification_contract": "RC03_V4_STAGE1_EXACT_BINDING_V1",
+  "stage_job_name": "c3_c07q_a1_s1_hold_dc",
+  "stage_kind": "HOLD_DATACHECK",
+  "technical_stage": "RC03_V4_STAGE1_HOLD_DATACHECK",
+  "uel_content_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+  "uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F"
+ },
+ "controller_interface_reference": {
+  "candidate_controller_root": "results/validation/case3_orchestration/agent3_stage1_controller_v2",
+  "candidate_files": {
+   "deployable/Submit-Mode1Batch.ps1": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+   "deployable/mode1_execution_gate.py": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+   "deployable/preflight_package49_authorization.py": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+   "deployable/rc03v4_stage1_trust_root.py": "8E820D3305C5E05FE2C38EB181E6E176EF3502442798694FFFF463AECCAD167E"
+  },
+  "fixture_expected_bindings": {
+   "path": "results/validation/case3_orchestration/agent3_stage1_controller_v2/fixtures/STAGE1_MANIFEST_EXPECTED_BINDINGS_V2.json",
+   "sha256": "329A6329ACF917A8FB14235EECA93FCB46E26419D2422B6BCAB7700924E2EAB7"
+  },
+  "fixture_w09_input": {
+   "path": "results/validation/case3_orchestration/agent3_stage1_controller_v2/fixtures/W09_STAGE1_CONTROLLER_INPUT_V2.json",
+   "sha256": "53D69F45CAA8432C650A260CBEC1E5656ED1640B90721A159298BA6095E482D4"
+  },
+  "installed_production_controller_files_unchanged": {
+   "scripts/hpc/Invoke-Mode1Execution.ps1": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+   "scripts/hpc/mode1_execution_gate.py": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8"
+  },
+  "note": "The candidate validator implementation, not the fixture prose, is the executable interface contract (ORCH56-INT-05).",
+  "review_record": {
+   "path": "project_coordination/bridge_thesis_review/HND-C22R-ORCH56-20261215-001.validated-inner.json",
+   "sha256": "656996EB267F9700FA930E6404C5BD81558C138E85399914D46E3F7318B69631"
+  },
+  "validator_functions": [
+   "resolve_stage1_binding_fields (L515-543)",
+   "validate_stage1_manifest (L546-683)",
+   "stage1_preflight_binding_expected (L686-702)",
+   "require_stage1_preflight_proof (L705-715)"
+  ],
+  "validator_module": "results/validation/case3_orchestration/agent3_stage1_controller_v2/deployable/rc03v4_stage1_trust_root.py"
+ },
+ "discrepancies_scientific_v2_vs_controller_required": [
+  {
+   "controller_required": "adapter=mode1-rc03v4-stage1-qualification-v1, technical_stage=RC03_V4_STAGE1_HOLD_DATACHECK, stage1_qualification_contract=RC03_V4_STAGE1_EXACT_BINDING_V1",
+   "id": "D-01",
+   "orch56_gap": "ORCH56-INT-01",
+   "resolution_in_controller_facing_manifest": "ADD three flat fields with these exact values. No change to the scientific manifest or source.",
+   "scientific_manifest_change_required": false,
+   "scientific_manifest_v2": "no adapter, technical_stage or stage1_qualification_contract field exists in A6_S1V2_STAGE1_MANIFEST_V2.json",
+   "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION"
+  },
+  {
+   "controller_required": "campaign_id=C3_C07_HOLD_GATE_QUALIFICATION_V1; operation_id=A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4; prepared_by_operation=A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+   "id": "D-02",
+   "orch56_gap": "ORCH56-INT-02",
+   "resolution_in_controller_facing_manifest": "Keep the three identities in three distinct fields with the exact required values. The V2 top-level operation_id value is the campaign and must not be copied into operation_id; the execution operation is stored in V2 only inside sensor-free descriptor templates (never parsed by the resolver).",
+   "scientific_manifest_change_required": false,
+   "scientific_manifest_v2": "top-level operation_id = C3_C07_HOLD_GATE_QUALIFICATION_V1 (the campaign id); prepared_by_operation = A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2",
+   "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION"
+  },
+  {
+   "controller_required": "prepared_by_operation = ..._CLOSURE_V3",
+   "id": "D-03",
+   "orch56_gap": "ORCH56-INT-02",
+   "resolution_in_controller_facing_manifest": "Set the controller-facing prepared_by_operation to the V3 operation; the V2 record is immutable and keeps ..._CLOSURE_V2 as its own preparation provenance.",
+   "scientific_manifest_change_required": false,
+   "scientific_manifest_v2": "prepared_by_operation = ..._CLOSURE_V2",
+   "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION"
+  },
+  {
+   "controller_required": "flat launched_deck_sha256, or alias input_identity.hold_only_deck.sha256 (absent in V2)",
+   "id": "D-04",
+   "orch56_gap": "ORCH56-INT-03",
+   "resolution_in_controller_facing_manifest": "ADD flat launched_deck_sha256; optionally mirror input_identity.hold_only_deck = {'sha256': same}. Preserve the V2 nested provenance.",
+   "scientific_manifest_change_required": false,
+   "scientific_manifest_v2": "launched deck stored at input_identity.launched_input_deck.sha256 = 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION"
+  },
+  {
+   "controller_required": "flat source_model_deck_sha256, or alias c07_receiver_mesh.deck_sha256",
+   "id": "D-05",
+   "orch56_gap": "ORCH56-INT-03",
+   "resolution_in_controller_facing_manifest": "ADD flat source_model_deck_sha256. Do NOT reintroduce c07_receiver_mesh.deck_sha256 (ambiguous historical field). Keep lineage-only role.",
+   "scientific_manifest_change_required": false,
+   "scientific_manifest_v2": "source deck stored at input_identity.source_model_deck.sha256 = 684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366; c07_receiver_mesh.deck_sha256 was deliberately removed",
+   "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION"
+  },
+  {
+   "controller_required": "execution_mode_contract.required_files == ['cb_exec_mode_v3.txt', 'cb_exec_mode_v3.sha256', 'cb_attempt_auth_v1.txt', 'cb_attempt_auth_v1.sha256'] (ordered)",
+   "id": "D-06",
+   "orch56_gap": "ORCH56-INT-04",
+   "resolution_in_controller_facing_manifest": "POPULATE execution_mode_contract.required_files with the exact ordered list; equality with V2 required_files_four verified: True",
+   "scientific_manifest_change_required": false,
+   "scientific_manifest_v2": "execution_mode_contract.required_files_four = ['cb_exec_mode_v3.txt', 'cb_exec_mode_v3.sha256', 'cb_attempt_auth_v1.txt', 'cb_attempt_auth_v1.sha256']",
+   "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION"
+  },
+  {
+   "controller_required": "scientific_scope=MODE1, nphys=16335, schema=A6CBSTATE_v2, marker_bytes=4 (int), max_submissions=1, automatic_retry=false, external_predecessor_required=false",
+   "id": "D-07",
+   "orch56_gap": "ORCH56-INT-05",
+   "resolution_in_controller_facing_manifest": "ADD all seven flat fields plus the documented acceptance string; copy stage/stage_kind/job_name/stage_job_name, resources and acceptance_criteria from V2.",
+   "scientific_manifest_change_required": false,
+   "scientific_manifest_v2": "no top-level scientific_scope, nphys, schema, marker_bytes (integer), max_submissions, automatic_retry, external_predecessor_required, acceptance; nphys/schema exist only nested",
+   "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION"
+  },
+  {
+   "controller_required": "validator enforces ncpus and memory_gb_max; fixture documentation uses cpus and memory_gb",
+   "id": "D-08",
+   "orch56_gap": "ORCH56-INT-05 additional_requirement",
+   "resolution_in_controller_facing_manifest": "Keep the V2 resources verbatim (all validator keys exact) and add the documented alias keys with identical values plus explicit smp=false; see resource_alias_reconciliation.",
+   "scientific_manifest_change_required": false,
+   "scientific_manifest_v2": "resources uses ncpus/cpus_abaqus_arg/memory_gb_max/walltime (validator form); no cpus/memory_gb/walltime_hours alias",
+   "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION"
+  },
+  {
+   "controller_required": "offline PBS script whose Abaqus invocation includes datacheck; abaqus job=c3_c07q_a1_s1_hold_dc input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp user=f42_mixed_uel_restart_aware_rc03_v4.for cpus=1 memory='16 gb' datacheck interactive",
+   "id": "D-09",
+   "orch56_gap": "ORCH56-INT-06",
+   "resolution_in_controller_facing_manifest": "Agent 3 generates the PBS script; A6 records the corrected invocation and accumulated forbidden tokens above. The V2 launch_form string must never be executed literally.",
+   "scientific_manifest_change_required": false,
+   "scientific_manifest_v2": "launch_form_proposal_only = \"abaqus job=c3_c07q_a1_s1_hold_dc input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp user=f42_mixed_uel_restart_aware_rc03_v4.for cpus=1 memory='16 gb' interactive\" (no datacheck argument)",
+   "severity": "BLOCKING_EXECUTION"
+  },
+  {
+   "controller_required": "job.id == stage_job_name == descriptor job= == auth job= == c3_c07q_a1_s1_hold_dc",
+   "id": "D-10",
+   "orch56_gap": "ORCH56-INT-05 (job identity)",
+   "resolution_in_controller_facing_manifest": "Use the lowercase canonical c3_c07q_a1_s1_hold_dc everywhere; treat C3_C07_A1_S1_HOLD_DC as deprecated.",
+   "scientific_manifest_change_required": false,
+   "scientific_manifest_v2": "A6_S1V2_CONTROLLER_BINDING_FIELDS_FOR_AGENT3_V1.json required_batch_fields.jobs[0].id = C3_C07_A1_S1_HOLD_DC (historical uppercase alias), while constants.job_name = c3_c07q_a1_s1_hold_dc",
+   "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION"
+  },
+  {
+   "controller_required": "adapter = mode1-rc03v4-stage1-qualification-v1",
+   "id": "D-11",
+   "orch56_gap": "ORCH56-INT-01 (adapter naming)",
+   "resolution_in_controller_facing_manifest": "Withdraw A6's proposed name; adopt Agent 3's existing adapter identity. No second alias adapter, no duplicate execution lane.",
+   "scientific_manifest_change_required": false,
+   "scientific_manifest_v2": "A6_S1V2_CONTROLLER_BINDING_FIELDS_FOR_AGENT3_V1.json proposed_adapter_id = mode1-case3-rc03v4-hold-datacheck-v1",
+   "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION"
+  },
+  {
+   "controller_required": "files{} must hash-bind the offline PBS script and job_notifications.sh",
+   "id": "D-12",
+   "orch56_gap": "ORCH56-INT-05 (staged-file digests)",
+   "resolution_in_controller_facing_manifest": "Agent 3's package supplies the PBS script, its lowercase sha256 and the staged job_notifications.sh sha256; A6 fixes the two file identities 64450983... and 92D1A3EC... and forbids contract files in files{}.",
+   "scientific_manifest_change_required": false,
+   "scientific_manifest_v2": "pbs_script_status = NOT_WRITTEN__NOT_STAGED; no PBS script hash and no job_notifications.sh hash exist in the A6 package (A6 binding record has the placeholder '<existing pinned notification helper, unchanged>')",
+   "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION"
+  },
+  {
+   "controller_required": "one exact DATACHECK job with all job-level fields, files{}, remote_run_dir, guarded command and command_sha256 (see jobs_block_requirements, files_requirements, pbs_script_requirements, guarded_command_binding)",
+   "id": "D-13",
+   "orch56_gap": "ORCH56-INT-05 (majority of job fields)",
+   "resolution_in_controller_facing_manifest": "Agent 3 assembles the complete controller-facing launch manifest from the immutable scientific package; A6 supplies every scientific value and predicate in this record.",
+   "scientific_manifest_change_required": false,
+   "scientific_manifest_v2": "no jobs[] block, no files{} map, no remote_run_dir, no command/command_sha256 (the manifest is a scientific qualification record)",
+   "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION"
+  }
+ ],
+ "executor_agent": "AGENT_06",
+ "fields_that_must_not_change": [
+  {
+   "field": "experimental_identity.sha256",
+   "value": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "why": "RC03 V4 experimental identity - single identity for all four stages; byte-preserved"
+  },
+  {
+   "field": "experimental_identity.uel_anchor_sha256",
+   "value": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "why": "content anchor recomputed from the V4 bytes with the 64-hex literal zeroed"
+  },
+  {
+   "field": "input_identity.launched_input_deck.sha256",
+   "value": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "why": "the launched hold-only deck is the only bound input; never replaced by the source deck"
+  },
+  {
+   "field": "input_identity.source_model_deck.sha256",
+   "value": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+   "why": "lineage only; must never become the launched input or the descriptor deck_sha256"
+  },
+  {
+   "field": "c07_receiver_mesh.canonical_inventory_sha256",
+   "value": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "why": "canonical receiver mesh inventory recomputed from the launched deck bytes (1,030,612 B)"
+  },
+  {
+   "field": "c07_receiver_mesh.canonical_inventory_bytes",
+   "value": 1030612,
+   "why": "inventory size"
+  },
+  {
+   "field": "c07_receiver_mesh.physical_element_count",
+   "value": 16335,
+   "why": "nphys = NREC = RL_MAXIDX = 16335"
+  },
+  {
+   "field": "job_name",
+   "value": "c3_c07q_a1_s1_hold_dc",
+   "why": "stage-1 job identity"
+  },
+  {
+   "field": "stage / stage_kind",
+   "value": "1 / HOLD_DATACHECK",
+   "why": "single admitted stage"
+  },
+  {
+   "field": "stage_kind semantics / descriptor mode",
+   "value": "FRESH, pred=NONE, pred_dir=NONE, pred_reservation=NONE, hold_step=0, hold_inc=0, snapshot_sha256=NONE, receipt_sha256=NONE",
+   "why": "stage 1 has no predecessor"
+  },
+  {
+   "field": "execution_mode_contract.required_files_four",
+   "value": [
+    "cb_exec_mode_v3.txt",
+    "cb_exec_mode_v3.sha256",
+    "cb_attempt_auth_v1.txt",
+    "cb_attempt_auth_v1.sha256"
+   ],
+   "why": "four controller-written contract files; no fifth contract file exists"
+  },
+  {
+   "field": "execution_mode_contract.descriptor_content_fresh",
+   "value": "22 lines as recorded in V2 (with ${MARKER_BYTES}, ${ATTEMPT_ID}, ${AUTH_SHA256} the only runtime tokens)",
+   "why": "the UEL parses the descriptor positionally; the descriptor file is controller-written"
+  },
+  {
+   "field": "resources.ncpus / cpus_abaqus_arg / memory_gb_max / walltime / nodes / queue / mpi",
+   "value": "1 / 1 / 16 / 00:30:00 / 1 / entry_imfdfkmq / false",
+   "why": "exact stage-1 resource envelope (plus job-level cpus/memory_gb/walltime_hours/queue/execution/mpi/smp/max_submissions)"
+  },
+  {
+   "field": "zero_retries",
+   "value": "automatic_retries 0, manual_retries 0, resubmission_under_same_authorization false, on_failure STOP_PACKAGE_NO_RETRY",
+   "why": "once-only accounting; a failure terminates the package"
+  },
+  {
+   "field": "acceptance_criteria",
+   "value": "AC1-1 .. AC1-5 as recorded",
+   "why": "no threshold, window, tolerance or bound may be relaxed"
+  },
+  {
+   "field": "acceptance contract reference",
+   "value": "C34BA22C4383D16A540033F081A81EA9A5CD44DB358F79E6C7DC3B7542CFAD6C",
+   "why": "governing evaluation definition"
+  },
+  {
+   "field": "numerical thresholds",
+   "value": "force window [0.4345087322112503, 0.4802464932203293] (donor 0.4573776125907898); damage no-healing tolerance 1e-7; 0<=d<=1; H>=0; Agent 1 energy definition",
+   "why": "registered values preserved unchanged (see ORCH56-NUM-01 record); do not substitute the historical C06 RF2"
+  },
+  {
+   "field": "authorization flags",
+   "value": "all false / 0 as recorded in V2 authorization",
+   "why": "this package authorises nothing executable"
+  }
+ ],
+ "files_block_requirements": {
+  "fixed_lowercase_hashes": {
+   "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp": "64450983d6a419c9a31bb4a4a5cf71ffa42aadc39e7367a9a142fda861d0e20e",
+   "f42_mixed_uel_restart_aware_rc03_v4.for": "92d1a3ec43c2054c650816b418fd6542b8dc6a2a74b3638e29d5af45cbe2f34f"
+  },
+  "job_bindings": {
+   "input": "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+   "pbs": "submit_M1_C3_C07_A1_S1_HOLD_DC.pbs",
+   "user_subroutine": "f42_mixed_uel_restart_aware_rc03_v4.for"
+  },
+  "prohibited_entries": {
+   "any_file_with_hash_in": [
+    "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+    "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D"
+   ],
+   "controller_written_contract_files": [
+    "cb_exec_mode_v3.txt",
+    "cb_exec_mode_v3.sha256",
+    "cb_attempt_auth_v1.txt",
+    "cb_attempt_auth_v1.sha256"
+   ],
+   "original_source_model_deck_as_input": "PK_METHOD_C_CASE3_CYCLE7.inp"
+  },
+  "required_entries": {
+   "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp": "64450983d6a419c9a31bb4a4a5cf71ffa42aadc39e7367a9a142fda861d0e20e",
+   "f42_mixed_uel_restart_aware_rc03_v4.for": "92d1a3ec43c2054c650816b418fd6542b8dc6a2a74b3638e29d5af45cbe2f34f",
+   "job_notifications.sh": "<lowercase sha256 of the existing pinned job_notifications.sh helper, staged unchanged>",
+   "submit_M1_C3_C07_A1_S1_HOLD_DC.pbs": "<lowercase sha256 of the exact offline-generated PBS script owned by Agent 3>"
+  },
+  "rule": "files is a flat map of staged basename -> 64-hex SHA-256 (lowercase by convention in the gate/fixture; the validator uppercases before comparison). It must contain at least the hold-only deck, the V4 .for source, the offline PBS script and job_notifications.sh. Controller-written contract files must NOT be listed.",
+  "v2_status": "V2 pbs_script_status = NOT_WRITTEN__NOT_STAGED; A6 supplies the requirement and the two fixed file identities; the PBS script bytes, its hash and the notification-helper hash are produced by Agent 3's offline integration package."
+ },
+ "guarded_command_binding": {
+  "command_sha256_definition": "sha256(' '.join(command.strip().split()).encode('utf-8')).hexdigest() lowercase (mode1_execution_gate.py canonical() L192-193, digest() L188-189; Submit-Mode1Batch.ps1 L12-14 recomputes the expected command from the manifest remote_run_dir and job pbs and rejects any deviation)",
+  "command_template": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq <REMOTE_RUN_DIR>/submit_M1_C3_C07_A1_S1_HOLD_DC.pbs\"",
+  "enforcement": [
+   "mode1_execution_gate.py L720-721: require(job['command'] == expected and digest(canonical(expected).encode()) == job['command_sha256'])",
+   "Submit-Mode1Batch.ps1 L11-14: remote path regex, pbs regex, exact guarded adapter command",
+   "ledger receipts record command_sha256 and refuse a receipt command mismatch (mode1_execution_gate.py L1088)"
+  ],
+  "owner": "AGENT_03",
+  "remote_run_dir_note": "must not contain '..'; the fixture example form is /scratchtemp/pr21vyci/runs/mode1_<safe>; the value is Agent 3's choice inside the regex",
+  "remote_run_dir_regex": "^/scratch(?:9|temp)/pr21vyci/runs/mode1_[a-z0-9_/]+$",
+  "scientific_requirement": "The guarded remote command may only submit the single stage-1 DATACHECK PBS script: qsub -q entry_imfdfkmq <remote_run_dir>/submit_M1_C3_C07_A1_S1_HOLD_DC.pbs"
+ },
+ "immutable_scientific_package": {
+  "a6_records": {
+   "acceptance_contract_v2": {
+    "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_STAGE_ACCEPTANCE_CONTRACT_V2.json",
+    "sha256": "C34BA22C4383D16A540033F081A81EA9A5CD44DB358F79E6C7DC3B7542CFAD6C"
+   },
+   "binding_fields_for_agent3_v1": {
+    "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_CONTROLLER_BINDING_FIELDS_FOR_AGENT3_V1.json",
+    "sha256": "8067BED937F67E95DDC86FFCD195FDF992A8C057673220066CA07776404FCC40"
+   },
+   "canonical_mesh_identity_v1": {
+    "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_CANONICAL_MESH_IDENTITY_V1.json",
+    "sha256": "92DE2F8A93684DAD58348F38F4F8BA1F6F636B29711275B5BD4C089A19DB49A4"
+   },
+   "full_mesh_element_index_closure_v1": {
+    "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_FULL_MESH_ELEMENT_INDEX_AND_STATE_ABI_CLOSURE_V1.json",
+    "sha256": "864B247998C92B6B36B23DB6A79E74AA24C72BF6DBA9E6B82C9853E5E632054E"
+   },
+   "identity_recomputation_v1": {
+    "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_IDENTITY_RECOMPUTATION_V1.json",
+    "sha256": "B310E3E76F69533D60FF84ECDAC0758419966B4378E37C140E9A85B9A5C30AF3"
+   },
+   "launched_deck_binding_inventory_v1": {
+    "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_LAUNCHED_DECK_BINDING_INVENTORY_V1.json",
+    "sha256": "6F94F00AF07B3054B3EBE6A03A78E3C6792AF6F04500AD355CE5E48BC6FA6F8B"
+   },
+   "preflight_expectations_v1": {
+    "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_PREFLIGHT_EXPECTATIONS_V1.json",
+    "sha256": "83C89EFC814E5B693326BE9790C5A3028C6A1D076984CDC801021C4353BD2DBA"
+   },
+   "rollback_procedure_v1": {
+    "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_ROLLBACK_PROCEDURE_V1.json",
+    "sha256": "8C12D23F790353FC517770403F4436B0A2A71B5099F704B1C9875596BC695D96"
+   },
+   "stage1_manifest_v2": {
+    "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_STAGE1_MANIFEST_V2.json",
+    "sha256": "4DCD3DBDA87019DBF8DB01CCF02ED5785F5DDD1F4A337B0C250C84E2A62E493E"
+   },
+   "stage1_release_package_v1": {
+    "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_STAGE1_RELEASE_PACKAGE_V1.json",
+    "sha256": "370D9D5813A811599CFE629BE899A2329EE5C732E0042DC5B08985437033ECC9"
+   }
+  },
+  "controller_binding_fields_for_agent3_v1": {
+   "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_CONTROLLER_BINDING_FIELDS_FOR_AGENT3_V1.json",
+   "sha256": "8067BED937F67E95DDC86FFCD195FDF992A8C057673220066CA07776404FCC40"
+  },
+  "identities": {
+   "accepted_v3_superseded_sha256_unchanged": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "canonical_mesh_inventory_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "experimental_uel_content_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "experimental_uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "frozen_production_uel_sha256_unchanged": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+   "historical_v4_manifest_index_sha256_unchanged": "8DC4BB64BBEDEB50513A25F117672A8EDEEAB0D13155E8FE3591F03326DF9798",
+   "historical_v4_stage1_manifest_v1_sha256_unchanged": "92C1B3596AEBE2711DD43346B8B5CA1E055826EDD65491BEE4D35D70F7D5BB9E",
+   "hpc_entrypoint_production_sha256_unchanged": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+   "hpc_execution_gate_production_sha256_unchanged": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+   "launched_hold_only_deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "rejected_v1_sha256_unchanged": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+   "source_model_c07_deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366"
+  },
+  "package_hash_record": "A6_STAGE1_CLOSURE_V2/A6_S1V2_PACKAGE_HASH_V1.txt",
+  "package_hash_sha256": "62E85D5639CB4233DF9129400474DFCF9D93DFBF736DA232DE344D5DE3ACBB2C",
+  "package_id": "A6_STAGE1_CLOSURE_V2",
+  "package_manifest": {
+   "bytes": 8432,
+   "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_ARTIFACT_MANIFEST_V1.json",
+   "sha256": "62E85D5639CB4233DF9129400474DFCF9D93DFBF736DA232DE344D5DE3ACBB2C"
+  },
+  "scientific_manifest_v2": {
+   "bytes": 19036,
+   "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_STAGE1_MANIFEST_V2.json",
+   "sha256": "4DCD3DBDA87019DBF8DB01CCF02ED5785F5DDD1F4A337B0C250C84E2A62E493E"
+  },
+  "stage_acceptance_contract_v2": {
+   "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_STAGE_ACCEPTANCE_CONTRACT_V2.json",
+   "sha256": "C34BA22C4383D16A540033F081A81EA9A5CD44DB358F79E6C7DC3B7542CFAD6C"
+  }
+ },
+ "jobs_block_requirements": {
+  "cardinality": "len(batch['jobs']) == 1 (exactly one job)",
+  "job_0": {
+   "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq <remote_run_dir>/submit_M1_C3_C07_A1_S1_HOLD_DC.pbs\"",
+   "command_sha256": "sha256(canonical(command)).hexdigest() lowercase, canonical(command) = ' '.join(command.strip().split()) (mode1_execution_gate.canonical L192-193; digest L188-189)",
+   "cpus": 1,
+   "depends_on": [],
+   "execution": "single-rank serial",
+   "id": "c3_c07q_a1_s1_hold_dc",
+   "input": "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+   "job_kind": "DATACHECK",
+   "max_submissions": 1,
+   "memory_gb": 16,
+   "mpi": false,
+   "pbs": "submit_M1_C3_C07_A1_S1_HOLD_DC.pbs",
+   "purpose": "RC03 V4 stage-1 HOLD datacheck: software, deck and restart-interface qualification only (no physical result is produced or claimed)",
+   "queue": "entry_imfdfkmq",
+   "smp": false,
+   "user_subroutine": "f42_mixed_uel_restart_aware_rc03_v4.for",
+   "walltime_hours": 0.5
+  },
+  "job_level_notes": [
+   "The A6 binding record's historical uppercase id C3_C07_A1_S1_HOLD_DC must NOT be used as job.id; the canonical stage-1 job id is the lowercase c3_c07q_a1_s1_hold_dc.",
+   "The PBS file name is Agent 3's choice within the regex; the fixture example submit_M1_C3_C07_A1_S1_HOLD_DC.pbs is a valid choice and is used throughout this handoff."
+  ],
+  "validator_rules": [
+   "job['id'] == STAGE_JOB[1] == 'c3_c07q_a1_s1_hold_dc'",
+   "job['job_kind'] == 'DATACHECK'",
+   "job['cpus'] == 1; job['memory_gb'] == 16; job['walltime_hours'] == 0.5; job['execution'] == 'single-rank serial'; job['queue'] == 'entry_imfdfkmq'; job.get('mpi', False) is False and job.get('smp', False) is False; job['max_submissions'] == 1",
+   "not job.get('depends_on')",
+   "job.get('purpose') truthy",
+   "input name in files and Path(input).name == input and != 'PK_METHOD_C_CASE3_CYCLE7.inp'",
+   "files[input].upper() == HOLD_DECK_SHA; files[user_subroutine].upper() == UEL_SHA; pbs name in files",
+   "'job_notifications.sh' in files",
+   "every files value is 64 hex and no files value uppercases to FROZEN/V3/V1",
+   "no contract file name of CONTRACT_FILES appears in files{}",
+   "Submit-Mode1Batch.ps1 additionally enforces pbs matching ^submit_(?:M1_)?[A-Za-z0-9_]+\\.pbs$ and job['command'] equal to the exact guarded command for the manifest remote_run_dir"
+  ]
+ },
+ "not_written_by_a6": [
+  "the controller-facing launch manifest (Agent 3)",
+  "the offline PBS script and its hash (Agent 3)",
+  "the staged-file inventory hashes for the PBS script and job_notifications.sh (Agent 3)",
+  "any file under results/validation/case3_orchestration/agent3_stage1_integration_v3/ (Agent 3)",
+  "any file under scripts/hpc (untouched; production deployment is withheld)",
+  "any scientific manifest V2 field (immutable) or any historical manifest"
+ ],
+ "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+ "ownership": {
+  "agent_3_owns": "the controller-facing launch manifest and the complete controller-facing package under results/validation/case3_orchestration/agent3_stage1_integration_v3/, the isolated adapter/trust-root implementation, the offline PBS script, the staged-file hash inventory and the end-to-end offline qualification",
+  "agent_6_provides": "the exact scientific values, the V2 source paths, the acceptance criteria and the datacheck observability contract recorded here",
+  "no_agent3_file_modified": true,
+  "no_agent3_integration_directory_created_by_a6": true
+ },
+ "pbs_script_requirements": {
+  "directive_source": "Agent 3 fixture fixtures/W09_STAGE1_CONTROLLER_INPUT_V2.json preflight_expectations.pbs_expectations (sha256 53D69F45CAA8432C650A260CBEC1E5656ED1640B90721A159298BA6095E482D4)",
+  "forbidden_tokens_and_forms": [
+   "oldjob=",
+   "restart",
+   "multiple",
+   "double=",
+   "parallel",
+   "mp_mode",
+   "domains=",
+   "standard_parallel",
+   "memory='32 gb' or any memory larger than 16 gb",
+   "cpus other than 1",
+   "any 'abaqus' line lacking the 'datacheck' token (would start a mechanical analysis)",
+   "any qsub/qdel/qmove invoked from inside the PBS script"
+  ],
+  "owner": "AGENT_03 (controller-facing package); A6 states the scientific requirement only",
+  "proof_requirement": "ORCH56-INT-06 asks Agent 3 to prove that neither a solve nor a restart can be substituted by changing an unvalidated argument; A6 confirms the above token/forbidden-token set is the scientific content of that proof.",
+  "required_abaqus_invocation": "abaqus job=c3_c07q_a1_s1_hold_dc input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp user=f42_mixed_uel_restart_aware_rc03_v4.for cpus=1 memory='16 gb' datacheck interactive",
+  "required_pbs_directives": [
+   "#PBS -q entry_imfdfkmq",
+   "#PBS -l select=1:ncpus=1:mem=16gb",
+   "#PBS -l walltime=00:30:00",
+   "#PBS -r n"
+  ],
+  "required_semantics": [
+   "The Abaqus command executed by the PBS script MUST contain the datacheck argument (ORCH56-INT-06).",
+   "The input MUST be the pinned hold-only deck PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp (hash 64450983...).",
+   "The user subroutine MUST be the pinned RC03 V4 experimental source f42_mixed_uel_restart_aware_rc03_v4.for (hash 92D1A3EC...).",
+   "cpus=1 and memory='16 gb' MUST appear; no parallel/MPI/SMP argument may appear.",
+   "There MUST be exactly one abaqus invocation line in the PBS script and no second job inside the script."
+  ],
+  "required_tokens": [
+   "abaqus",
+   "job=c3_c07q_a1_s1_hold_dc",
+   "input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+   "user=f42_mixed_uel_restart_aware_rc03_v4.for",
+   "cpus=1",
+   "memory='16 gb'",
+   "datacheck",
+   "interactive"
+  ],
+  "status_in_scientific_manifest_v2": "NOT_WRITTEN__NOT_STAGED",
+  "why_the_v2_launch_form_must_not_be_used_literally": "V2 launch_form_proposal_only omits the datacheck argument (the superseded V4_ALT_A1 and V3_ALT_A1 stage-1 manifests carried it: '... cpus=1 memory=\\'16 gb\\' datacheck interactive'); executing V2's string literally could start a mechanical solve. The corrected stage-1 form is required_abaqus_invocation above."
+ },
+ "predecessor_and_retry_flags": {
+  "automatic_retry": false,
+  "batch_depends_on": [],
+  "descriptor_fresh_defaults": {
+   "hold_inc": 0,
+   "hold_step": 0,
+   "mode": "FRESH",
+   "pred": "NONE",
+   "pred_dir": "NONE",
+   "pred_reservation": "NONE",
+   "receipt_sha256": "NONE",
+   "snapshot_sha256": "NONE"
+  },
+  "forbidden_predecessor_keys": [
+   "predecessor_required",
+   "predecessor_identity",
+   "predecessor_receipt_sha256",
+   "external_predecessor_pbs_job_id",
+   "external_predecessor_reservation",
+   "standalone_solve_contract",
+   "standalone_solve_contract_key"
+  ],
+  "job_depends_on": [],
+  "max_submissions": 1,
+  "predecessor": null,
+  "predecessor_receipt": null,
+  "predecessor_reservation": null
+ },
+ "preflight_binding_expectations": {
+  "expected_block": {
+   "adapter": "mode1-rc03v4-stage1-qualification-v1",
+   "campaign": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+   "canonical_mesh_inventory_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "job": "c3_c07q_a1_s1_hold_dc",
+   "launched_deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "marker_bytes": 4,
+   "nphys": 16335,
+   "operation": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+   "reservation_status": "NOT_YET_RESERVED",
+   "schema": "A6CBSTATE_v2",
+   "source_model_deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+   "stage": 1,
+   "uel_content_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F"
+  },
+  "fixture_reference": "fixtures/W09_STAGE1_CONTROLLER_INPUT_V2.json rc03v4_stage1_binding (sha256 53D69F45CAA8432C650A260CBEC1E5656ED1640B90721A159298BA6095E482D4)",
+  "owner": "AGENT_03",
+  "rules": [
+   "preflight datacheck status for the job must be RC03V4_STAGE1_READY",
+   "dc['input_sha256'] == files[job['input']]",
+   "dc['rc03v4_stage1_binding'] == proof['rc03v4_stage1_binding'] == the exact expected block"
+  ]
+ },
+ "prepared_utc_date": "2026-12-15",
+ "record": "A6_S1I3_BINDING_MAP_SCIENTIFIC_TO_CONTROLLER_V1",
+ "required_files_inventory_check": {
+  "controller_normalization": "validate_stage1_manifest L613-617: len == 4; [str(entry).split()[0] for entry in required_files if str(entry).strip()] == CONTRACT_FILES",
+  "controller_required_path": "execution_mode_contract.required_files",
+  "controller_required_value": [
+   "cb_exec_mode_v3.txt",
+   "cb_exec_mode_v3.sha256",
+   "cb_attempt_auth_v1.txt",
+   "cb_attempt_auth_v1.sha256"
+  ],
+  "disposition": "the scientific inventory already equals the controller-required ordered list; only the key name differs (required_files_four vs required_files). Populate required_files in the controller-facing manifest; leave V2 immutable.",
+  "ordered_lists_equal": true,
+  "v2_source_path": "execution_mode_contract.required_files_four",
+  "v2_value": [
+   "cb_exec_mode_v3.txt",
+   "cb_exec_mode_v3.sha256",
+   "cb_attempt_auth_v1.txt",
+   "cb_attempt_auth_v1.sha256"
+  ]
+ },
+ "resource_alias_reconciliation": {
+  "fixture_documented_resources_alias_keys": {
+   "automatic_retry": false,
+   "cpus": 1,
+   "max_submissions": 1,
+   "memory_gb": 16,
+   "walltime_hours": 0.5
+  },
+  "implementation_enforced_resources_keys": {
+   "cpus_abaqus_arg": 1,
+   "memory_gb_max": 16,
+   "mpi": false,
+   "ncpus": 1,
+   "smp": false,
+   "walltime": "00:30:00"
+  },
+  "issue": "ORCH56-INT-05 additional_requirement: the actual validator checks resources.ncpus and resources.memory_gb_max, whereas the Agent 3 fixture documentation also describes cpus and memory_gb.",
+  "job_level_enforced_keys": {
+   "cpus": 1,
+   "execution": "single-rank serial",
+   "max_submissions": 1,
+   "memory_gb": 16,
+   "mpi": false,
+   "queue": "entry_imfdfkmq",
+   "smp": false,
+   "walltime_hours": 0.5
+  },
+  "note_on_walltime_hours": "00:30:00 == 0.5 hours exactly; the validator compares resources.walltime to the PBS string and job.walltime_hours to the float 0.5.",
+  "reconciliation_rule": [
+   "Copy the V2 resources object verbatim into the controller-facing manifest (every implementation-enforced key is already present and exact).",
+   "ADD the fixture-documented aliases cpus=1, memory_gb=16, walltime_hours=0.5, max_submissions=1, automatic_retry=false as additive documentation; also add explicit smp=false (the validator defaults an absent smp to false, so this only removes ambiguity).",
+   "ASSERT the consistency identities: ncpus == cpus_abaqus_arg == cpus == 1; memory_gb_max == memory_gb == 16; walltime == '00:30:00' and walltime_hours == 0.5; max_submissions == 1; automatic_retry is false; mpi is false and smp is false.",
+   "The validator enforces ncpus/cpus_abaqus_arg/memory_gb_max/walltime/mpi/smp at resources level and cpus/memory_gb/walltime_hours/queue/execution/mpi/smp/max_submissions at job level; none of these keys is renamed, dropped or relaxed."
+  ],
+  "v2_resources_verbatim": {
+   "cpus_abaqus_arg": 1,
+   "execution": "single-rank serial only (the UEL keeps history in Fortran COMMON and the source is serial-only)",
+   "memory_gb_max": 16,
+   "mpi": false,
+   "ncpus": 1,
+   "nodes": 1,
+   "queue": "entry_imfdfkmq",
+   "storage_gb_max_proposal": 5,
+   "storage_status": "UNQUALIFIED_PROPOSAL (a datacheck writes no snapshot and no receipt)",
+   "walltime": "00:30:00"
+  },
+  "validation_weakened": false
+ },
+ "review_consumed": "HND-C22R-ORCH56-20261215-001",
+ "role": "SCIENTIFIC_PACKAGE_OWNER__BINDING_MAP_AND_ACCEPTANCE_VALUES_ONLY__NO_CONTROLLER_IMPLEMENTATION",
+ "verdict": "MAPPING_COMPLETE__ALL_SCIENTIFIC_VALUES_RESOLVED_TO_EXACT_CONTROLLER_FIELDS__CONTROLLER_FACING_MANIFEST_OWNED_BY_AGENT_3__NO_SCIENTIFIC_MANIFEST_CHANGE"
+}
