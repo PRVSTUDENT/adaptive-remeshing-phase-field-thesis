@@ -1,0 +1,167 @@
+{
+  "record": "SHARED_CONTRACT_PROPOSAL_METHOD_C_OPERATIVE_IRREVERSIBILITY_V1",
+  "status": "PROPOSED_PENDING_AGENT6_CONFIRMATION__FOR_COORDINATOR_RELAY",
+  "operation_id": "C07_OPERATIVE_DAMAGE_TRANSFER_AND_CERTIFIED_PROJECTION_CLOSURE_V5",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "source_modifications_performed": false,
+  "frozen_uel_unchanged": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "rc03_v4_source_unchanged": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+  "state_representation": {
+    "donor_damage": "authenticated accepted FE phase-field solution on immutable donor mesh (nodal d)",
+    "donor_history": "authenticated committed GP history H (MPa) with explicit ordering and element ABI; currently only TRIAL_PROXY persists in SVARS and must remain labelled TRIAL_PROXY",
+    "receiver_initial_damage": "admissible projected nodal damage field d_init supplied to numerical initialisation where applicable; does NOT alone satisfy irreversibility",
+    "receiver_damage_obstacle": "persistent per-node lower-bound field D_lb (projected certified field) consumed by the operative phase residual/tangent: U_i >= D_lb_i-1e-7, with monotone update on accepted increments",
+    "receiver_diagnostic_damage": "derived SVARS/ODB output only; never a substitute for operative damage"
+  },
+  "abi_input_output": {
+    "quad_JTYPE1": {
+      "input_committed_H_slots_on_fresh_cold_start": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "input_obstacle_A": "per-node D_lb(1..4) loaded from authenticated obstacle artifact; not SVARS",
+      "phase_DOF": "4 nodal phase DOF U (d); residual/tangent as frozen UEL AMATRX/RHS",
+      "output_H_slots": [
+        9,
+        10,
+        11,
+        12,
+        16
+      ],
+      "output_diagnostic_damage_slots": [
+        1,
+        2,
+        3,
+        4,
+        13,
+        14,
+        15
+      ],
+      "output_note": "damage slots remain diagnostic and are overwritten; H slots preserve frozen layout"
+    },
+    "tri_JTYPE3": {
+      "input_committed_H_slots_on_fresh_cold_start": [
+        7,
+        8,
+        9
+      ],
+      "consumed_H_slot_KPT1": 7,
+      "input_obstacle_A": "per-node D_lb(1..3) loaded from authenticated obstacle artifact",
+      "phase_DOF": "3 nodal phase DOF U (d)",
+      "output_H_slots": [
+        7,
+        8,
+        9,
+        16
+      ],
+      "output_diagnostic_damage_slots": [
+        1,
+        2,
+        3,
+        13,
+        14,
+        15
+      ],
+      "abi_warning": "Triangle input and terminal-output ABIs are distinct schemas; matching slot numbers must not be treated as restart correctness."
+    }
+  },
+  "lifecycle_semantics": {
+    "fresh_initialization": {
+      "when": "KSTEP=1, KINC<=1, authenticated fresh execution mode",
+      "actions": [
+        "load committed H from authenticated donor state into canonical H slots",
+        "load obstacle D_lb from authenticated projected-field artifact",
+        "initialise phase DOF either to d_init if an Abaqus nodal solution IC is authorised, or leave U=0 and rely on the persistent obstacle (both give U>=D_lb at convergence)",
+        "require accepted fixed-load equilibration before forward release"
+      ],
+      "forbidden": [
+        "do not recreate missing history with zero silently",
+        "do not relabel TRIAL_PROXY as committed",
+        "do not use damage SVARS as operative obstacle"
+      ]
+    },
+    "hold_commitment": {
+      "when": "LOP=2 accepted increment",
+      "actions": [
+        "commit SV_H_COMMITTED=SV_H_TRIAL",
+        "commit nodal phase U accepted state",
+        "update persistent obstacle D_lb := max(D_lb, U_accepted) monotonically",
+        "write accepted-state receipt/snapshot (committed-only)"
+      ],
+      "gate": "forward advancement only after OPERATIVE_STATE_QUALIFIED and HOLD_ACCEPTED gates"
+    },
+    "cutback_rollback": {
+      "when": "LOP=1 trial restore or cutback",
+      "actions": [
+        "restore trial H from committed",
+        "restore trial phase state from committed accepted state",
+        "leave D_lb unchanged at last accepted commitment (never roll back below certified obstacle)"
+      ]
+    },
+    "restart": {
+      "when": "Abaqus *RESTART continuation (new step KSTEP>1)",
+      "actions": [
+        "do NOT rely on KSTEP=1 cold-start SVARS gate",
+        "restore committed H, committed phase and persistent D_lb from authenticated snapshot/receipt",
+        "verify element type mask, element count, mesh digest, source hash and descriptor"
+      ],
+      "current_gap": "frozen UEL skips H reload on KSTEP>1 and RC-03 V4 has restart lifecycle for H/energy but no D_lb; experimental integration required"
+    }
+  },
+  "existing_mechanism_reuse_assessment": {
+    "r5_experimental_irreversible_uel": {
+      "reusable_parts": [
+        "d_lower_bounds.csv reader",
+        "quad and tri penalty enforcement on phase DOF U",
+        "accepted-increment D_LOWER_BOUND monotone uplift"
+      ],
+      "missing_parts": [
+        "RC-03 V4 authenticated restart lifecycle",
+        "committed-state snapshot of D_lb",
+        "triangle ABI documentation/verification",
+        "no solver execution authorised"
+      ],
+      "sha256": "E72E00D338E355B370FC5EBABFE6679F49BC07458D333B642B593C6710B16DAD"
+    },
+    "r22_active_set_uel": {
+      "reusable": false,
+      "reason": "loads SV_D_LOWER but has zero executable references in UEL body"
+    },
+    "frozen_production_uel": {
+      "reusable": false,
+      "reason": "must remain byte-unchanged CE8D5EDC; no obstacle path exists"
+    }
+  },
+  "isolated_experimental_integration_proposal": {
+    "authorisation_required": "separate independent review; this operation modifies no source",
+    "candidate_identity": "new experimental source identity derived from RC-03 V4 (92D1A3EC...) with explicit D_lb load/restore/snapshot and penalty/active-set enforcement; must not reuse or alter frozen CE8D5EDC or the approved RC-03 V4 identity",
+    "integration_points": {
+      "frozen_quad_residual_anchor": "f42_mixed_uel.for L366-370 (after RHS -= AMATRX U, before SVARS output)",
+      "frozen_tri_residual_anchor": "f42_mixed_uel.for L640-644",
+      "rc03_v4_quad_anchor": {
+        "line": 799,
+        "needle": "RHS(I,1) = RHS(I,1) - AMATRX(I,J)*U(J)",
+        "text": "            RHS(I,1) = RHS(I,1) - AMATRX(I,J)*U(J)"
+      },
+      "rc03_v4_tri_anchor": {
+        "line": 1073,
+        "needle": "RHS(I,1) = RHS(I,1) - AMATRX(I,J)*U(J)",
+        "text": "            RHS(I,1) = RHS(I,1) - AMATRX(I,J)*U(J)"
+      },
+      "load_point": "UEXTERNALDB LOP=0 fresh path after descriptor authentication",
+      "commit_point": "UEXTERNALDB LOP=2 after committed H update",
+      "rollback_point": "UEXTERNALDB LOP=1",
+      "snapshot_restore": "extend IWRITE_SNAPSHOT / IREAD_SNAPSHOT / IRESTORE_STATE with D_lb payload"
+    },
+    "enforcement_equivalence_proof": "If the projected nodal field D_lb satisfies d_Dlb_FE(x) >= d_donor_FE(x) - 1e-7 for all material x, and the UEL enforces U_i >= D_lb_i - 1e-7 with nonnegative partition-of-unity shape functions, then the operative FE field d_FE(x)=sum N_i U_i >= d_Dlb_FE(x)-1e-7 >= d_donor_FE(x)-2e-7. To preserve the registered 1e-7 gate the projection must be built with margin 0 (delta>=0) or an explicit budget split agreed with Agent 6."
+  },
+  "coordination_request_to_agent6": [
+    "Confirm or amend the ABI/lifecycle semantics above without modifying frozen CE8D5EDC or RC-03 V4 source.",
+    "Confirm whether D_lb is a nodal lower bound (recommended) or an element-GP representation.",
+    "Confirm snapshot/restart payload extension for D_lb and committed phase state.",
+    "Return agreed interface hash for Agent 5 campaign integration after qualification."
+  ]
+}
