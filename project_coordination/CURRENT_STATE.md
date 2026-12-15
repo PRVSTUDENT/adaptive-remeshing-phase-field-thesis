@@ -1,3 +1,11 @@
+## 15 December overnight shutdown checkpoint: ORCH60 reconciliation complete, ORCH61 not initiated, all session work pushed (master OPEN; 0 PBS)
+
+- Evidence commit 761efde36a5587f3710fcc396ee3b429a34b992e pushed to origin/agy/gap-f1640-10-r1-implementation; ORCH60 package index F188995E... and all 31 indexed artifacts verified byte-identically in working tree and reviewed commit; commit-pinned raw GitHub fetch HTTP 200.
+- ORCH60 (HND-C22R-ORCH60-20261215-001) response preserved byte-faithfully: decision INSUFFICIENT_EVIDENCE / action DIAGNOSE / master OPEN; cause was unpushed commit at review time; response archived under project_coordination/bridge_thesis_review/HND-C22R-ORCH60-20261215-001.* and ORCH60_EVIDENCE_PUBLICATION_RECONCILIATION.json.
+- No pending PAD bridge transaction/lock/ready files; ORCH61 successor review NOT initiated per overnight shutdown directive. Exact guarded-publisher resume instruction persisted in project_coordination/async_multi_agent/OVERNIGHT_SHUTDOWN_CHECKPOINT_20261215.json.
+- HPC jobs 1428866.mmaster02 and 1429020.mmaster02 preserved in Q (placement-set restriction); no cancel, duplicate or resubmit; allowances consumed; no new PBS.
+- All per-agent checkpoints/outstanding tasks/dependencies/resume instructions persisted; ACTIVE_SESSION.json released (active=false); no active write operations; pre-existing unrelated dirty paths preserved untouched.
+
 ## 15 December post-recovery consolidation: shared gate V2 spec, donor-space proposal, source integrity, HPC eligibility, ORCH60 prep (master OPEN; 0 PBS)
 
 - Isolated shared acceptance gate V2 spec/fixtures created at results/validation/shared_acceptance_gate_v2/ (1e-7; fail-closed; rejects global-max-hidden healing, bounds, unresolved continuum cert, unauth committed history, energy/force, missing evidence; 4 passed / 18 subtests; production Case1/Case2 orchestrators untouched and historical results preserved).

@@ -1,0 +1,187 @@
+{
+ "record": "OVERNIGHT_SHUTDOWN_CHECKPOINT_20261215",
+ "created_at_local": "2026-12-15T19:40:00+01:00",
+ "purpose": "Clean recovery checkpoint for tomorrow morning; safe overnight shutdown",
+ "master_goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "master_goal_status": "OPEN",
+ "pbs_consumed_tonight": 0,
+ "new_review_loop_initiated": false,
+ "git": {
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "evidence_commit": "761efde36a5587f3710fcc396ee3b429a34b992e",
+  "remote_branch_tip_verified_after_push": "761efde36a5587f3710fcc396ee3b429a34b992e",
+  "checkpoint_commit_note": "Reconciliation, transaction-preservation and overnight checkpoint files are committed in the following commit and pushed to origin/agy/gap-f1640-10-r1-implementation.",
+  "pre_existing_dirty_paths": "Preserved untouched; only session artifacts are staged/committed."
+ },
+ "completed_work": {
+  "recovery_commit": "477054ef0",
+  "evidence_commit": "761efde36a5587f3710fcc396ee3b429a34b992e",
+  "recovery": [
+   "Agent 6 EXP_V1 T3 history-load fix, D_LB<=D_UB bound invariant, Newton/FD branch fixes; IRR-T01..T09,T13,T14 PASS (11/11 owned)",
+   "Agent 1 finalized shared contract + T02/T10/T11 evidence (T10 substantive negative)",
+   "Agent 5 IRR-T12 dependency gate (159 tests) + V4 shared-engine adapter (13 passed/8 subtests), DEPENDENCY_BLOCKED",
+   "Agent 3 ORCH59 notification-builder binding regression fix (3/3 tests)"
+  ],
+  "consolidation": [
+   "Isolated shared acceptance-gate V2 spec + 18 fixtures (4 passed/18 subtests; registered tolerance 1e-7; fail-closed)",
+   "Donor-space-preserving hierarchical refinement proposal + prolongation check (Q4/T3 exact 2.22e-16; Q4->T3 split 0.4)",
+   "Cross-benchmark shared regression requirements R01-R12; Cases1/2 macroscopic demos preserved, strict spatial unresolved; Case4 multi-front/multi-ligament required",
+   "Source integrity: D9C47D11 differs from CE8D5EDC only in three N_CAPACITY 150000->200000 declarations",
+   "HPC queue eligibility diagnosis: normal_imfdfkmq placement set only mnode097-106; mnode097-105 0/16 free CPUs, mnode106 offline; other nodes exclude queue"
+  ],
+  "orch60": {
+   "handoff_id": "HND-C22R-ORCH60-20261215-001",
+   "decision": "INSUFFICIENT_EVIDENCE",
+   "action": "DIAGNOSE",
+   "reason": "Reviewed commit 761efde36 was not pushed when review ran (GitHub 404).",
+   "transaction_preserved": "project_coordination/bridge_thesis_review/HND-C22R-ORCH60-20261215-001.transaction-preservation.json",
+   "reconciliation": "project_coordination/async_multi_agent/ORCH60_EVIDENCE_PUBLICATION_RECONCILIATION.json",
+   "reconciliation_outcome": "Evidence commit pushed; all 31 indexed artifacts verified byte-identically in working tree and reviewed commit; package index SHA matches F188995E...; commit-pinned raw fetch HTTP 200; no unresolved discrepancy."
+  }
+ },
+ "bridge_state": {
+  "pending_files": "NONE (no bridge_request.ready/tmp, bridge_response.ready/tmp, bridge.lock)",
+  "orch60_response_consumed": true,
+  "single_pad_consumer": true,
+  "do_not_replay": true,
+  "orch61_status": "NOT_INITIATED_OVERNIGHT_SHUTDOWN",
+  "orch60_next_instruction_available_at": "project_coordination/bridge_thesis_review/HND-C22R-ORCH60-20261215-001.validated-response.json"
+ },
+ "hpc": {
+  "jobs_preserved": {
+   "1428866.mmaster02": "Q normal_imfdfkmq placement restriction; allowance consumed; DO NOT CANCEL/RESUBMIT",
+   "1429020.mmaster02": "Q normal_imfdfkmq placement restriction; stage-1 allowance consumed; corrected manifest D13321FF matches receipt; DO NOT CANCEL/RESUBMIT"
+  },
+  "last_observed": "2026-12-15T19:15:00+01:00 read-only guarded qstat",
+  "new_pbs_authorized": 0,
+  "monitor_command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qstat -f 1428866.mmaster02; qstat -f 1429020.mmaster02\" -TimeoutSeconds 60"
+ },
+ "agents": {
+  "AGENT_01": {
+   "status": "OFFLINE_DELIVERABLES_COMMITTED_FOR_REVIEW",
+   "checkpoints": [
+    "results/validation/case3_orchestration/agent1_irr_v1/SHARED_CONTRACT_FINAL_METHOD_C_OPERATIVE_IRREVERSIBILITY_V1.json",
+    "results/validation/case3_orchestration/agent1_irr_v1/IRR_T02_MANUFACTURED_ACTIVE_OBSTACLE_FIXTURES.json",
+    "results/validation/case3_orchestration/agent1_irr_v1/IRR_T10_STRONGER_CERTIFICATION_COMPARISON.json",
+    "results/validation/case3_orchestration/agent1_irr_v1/IRR_T11_REPEATED_TRANSFER_DISTORTION.json"
+   ],
+   "outstanding": "T10 negative certification result; committed-history provenance TRIAL_PROXY; no further ORCH57 certification rounds.",
+   "dependency": "Independent ORCH61 review; native provenance evidence unavailable",
+   "resume_instruction": "No new action before review; include in ORCH61 package decision on donor-space successor and shared gate integration."
+  },
+  "AGENT_02": {
+   "status": "STANDBY_DEFERRED",
+   "checkpoints": [
+    "models/pandey_kumar_mode1/326_case3_factorial_p1"
+   ],
+   "outstanding": "Factorial contrasts need additional solves; PBS deferred by ORCH50.",
+   "dependency": "Separate qualified factorial release",
+   "resume_instruction": "Do not submit; remain offline standby."
+  },
+  "AGENT_03": {
+   "status": "STAGE1_QUEUED; OFFLINE_BUILDER_REGRESSION_FIXED",
+   "checkpoints": [
+    "results/validation/case3_orchestration/agent3_stage1_integration_v3/tests/stage1_manifest_builder_v3.py",
+    "results/validation/case3_orchestration/agent3_stage1_integration_v3/tests/test_notification_binding_v1.py",
+    "results/validation/case3_orchestration/agent3_stage1_integration_v3/deployment_20261215/STAGE1_SUBMISSION_RECEIPT_ORCH59.json"
+   ],
+   "outstanding": "PBS 1429020 Q; require authentication terminal harvest when it runs; require() DD2A732F deployment conditionally pending B45K terminal.",
+   "dependency": "Cluster placement-set capacity; authenticated terminal native output",
+   "resume_instruction": "Monitor 1429020 read-only; on terminal state harvest AC1-1..AC1-5 and route review; never resubmit."
+  },
+  "AGENT_04": {
+   "status": "MONITOR_ONLY_B45K_QUEUED",
+   "checkpoints": [
+    "results/validation/case3_orchestration/agent4_b45k",
+    "models/pandey_kumar_mode1/327_c3_b45k_riks_prep"
+   ],
+   "outstanding": "PBS 1428866 Q; harvest/audit on terminal state only.",
+   "dependency": "Cluster placement-set capacity",
+   "resume_instruction": "Read-only guarded qstat monitor; no cancel/duplicate/resubmit."
+  },
+  "AGENT_05": {
+   "status": "OFFLINE_INTEGRATION_COMPLETE_FOR_REVIEW; PHYSICAL_DEPENDENCY_BLOCKED",
+   "checkpoints": [
+    "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/operative_irreversibility_dependency.py",
+    "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/A5_IRR_T12_OPERATIVE_DEPENDENCY_RESULT.json",
+    "models/pandey_kumar_mode1/330_method_c_case3_exploratory_campaign/case3_exploratory_shared_engine_adapter.py",
+    "models/pandey_kumar_mode1/330_method_c_case3_exploratory_campaign/EXPLORATORY_CAMPAIGN_MANIFEST_V4.json",
+    "models/pandey_kumar_mode1/330_method_c_case3_exploratory_campaign/V4_TEST_MATRIX.json"
+   ],
+   "outstanding": "ORCH61 review of shared acceptance-gate integration and donor-space refinement; physical execution blocked by three unqualified native gates.",
+   "dependency": "Agent 1/6 native qualification; ORCH61 decision",
+   "resume_instruction": "Do not execute physically; after ORCH61 approval implement only bounded approved offline task."
+  },
+  "AGENT_06": {
+   "status": "OFFLINE_IRR_TESTS_11/11_OWNED_PASS; NATIVE_QUALIFICATION_NOT_ESTABLISHED",
+   "checkpoints": [
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/restart_variant_rc03_v4_exp_obstacle_v1/f42_mixed_uel_operative_damage_obstacle_exp_v1.for",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/A6_IRR_EXP_OBSTACLE_V1_SOURCE_IDENTITY.json",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/A6_IRR_EXP_OBSTACLE_V1_TEST_RESULTS.json"
+   ],
+   "outstanding": "Native Abaqus compilation/datacheck, native *RESTART and callback sequencing unqualified; lower-bound cap review condition.",
+   "dependency": "Separate reviewed native qualification authorization (no PBS tonight)",
+   "resume_instruction": "Preserve source AB5267E1/anchor 9A9188B3; no further offline change until ORCH61 review."
+  },
+  "AGENT_07": {
+   "status": "PRIOR_OFFLINE_TRANSFER_VERIFICATION_ONLY",
+   "checkpoints": [],
+   "outstanding": "None",
+   "dependency": "None",
+   "resume_instruction": "No action."
+  }
+ },
+ "outstanding_dependencies": [
+  "OPERATIVE_DAMAGE_OBSTACLE_NOT_QUALIFIED (native evidence missing)",
+  "COMMITTED_HISTORY_PROVENANCE_NOT_QUALIFIED (TRIAL_PROXY)",
+  "ENFORCEABLE_HOLD_INTERFACE_NOT_QUALIFIED (no accepted native hold)",
+  "No nonmatching receiver physically qualified (ORCH57 exhausted)",
+  "HPC normal_imfdfkmq placement set saturated/offline (mnode097-106 only)",
+  "C06 ODB remote-only not locally authenticated",
+  "Case 4 multi-front/multi-ligament fracture evidence missing",
+  "Cases 1/2 strict spatial qualification unresolved (historical global-max gate defect)"
+ ],
+ "tomorrow_resume_sequence": [
+  {
+   "step": 1,
+   "action": "Verify repository/remote state read-only",
+   "command": "git status --short; git log -3 --oneline; git ls-remote origin refs/heads/agy/gap-f1640-10-r1-implementation",
+   "success_check": "Branch dirty only with pre-existing unrelated paths; remote tips include 761efde36 and overnight checkpoint commit."
+  },
+  {
+   "step": 2,
+   "action": "Verify bridge is free and single PAD consumer before any publication",
+   "check": "No bridge_request.ready/tmp, bridge_response.ready/tmp, bridge.lock under C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge; exactly one PAD flow consumer. Do not replay ORCH60 or any consumed transaction.",
+   "note": "ORCH60 is already consumed and reconciled; its 8 M/B evidence files are preserved under project_coordination/bridge_thesis_review/."
+  },
+  {
+   "step": 3,
+   "action": "Optional read-only HPC monitoring (preserve both jobs; no cancel/resubmit)",
+   "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qstat -f 1428866.mmaster02; qstat -f 1429020.mmaster02\" -TimeoutSeconds 60"
+  },
+  {
+   "step": 4,
+   "action": "Publish exactly one ORCH61 successor review request via guarded bridge (NOT done tonight)",
+   "correlation_id": "HND-C22R-ORCH61-20261215-001",
+   "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+   "content_requirements": [
+    "Separate decisions requested on bounded shared acceptance-gate V2 integration and donor-space-preserving hierarchical refinement qualification.",
+    "Include concrete code, tests, scientific acceptance criteria and proposed finite experimental limits; no summary-only handoff.",
+    "Preserve identity-control (IRR-T10 C) vs physical receiver acceptance distinction; T10 remains substantive negative result.",
+    "Reference pinned commit 761efde36 and ORCH60_EVIDENCE_PUBLICATION_RECONCILIATION.json; preserve thresholds/frozen UEL; no new PBS requested."
+   ],
+   "publisher_template": ". \"D:\\Master thesis\\Adaptive remeshing\\.agents\\scripts\\Invoke-ChatGPTBridge.ps1\"; $prompt=[IO.File]::ReadAllText('<ORCH61 draft path>',[Text.UTF8Encoding]::new($false)); Invoke-ChatGPTBridge -PromptText $prompt -HandoffId 'HND-C22R-ORCH61-20261215-001' -TaskId 'METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1' -LaunchPad $false -TimeoutMinutes 40",
+   "rules": "DryRun first; one publication only; wait for matching validated response; on timeout preserve transaction and do not replay; single PAD consumer only."
+  },
+  {
+   "step": 5,
+   "action": "Apply validated ORCH61 continuation within authorized scope; if blocked persist exact dependency/next action; master goal stays OPEN."
+  }
+ ],
+ "local_work_state": {
+  "session_artifacts_committed": true,
+  "uncommitted_session_files_after_checkpoint_commit": false,
+  "active_write_operations": "NONE (no background shell tasks or file writers started by this session)",
+  "pre_existing_unrelated_dirty_paths": "PRESERVED UNTOUCHED (not part of this session's work)"
+ }
+}
