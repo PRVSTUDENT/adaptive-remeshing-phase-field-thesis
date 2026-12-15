@@ -9,12 +9,21 @@
 #PBS -m abe
 #PBS -M pr21vyci@mailserver.tu-freiberg.de
 
+# C07 datacheck execution package R2 (C07CLOSE-B01/B03).
+# Reservation is NOT hardcoded: it is consumed from the engine-deployed
+# M1_MC_C3_DC_BINDING.json at runtime (P1_F11_DC qualified bootstrap pattern),
+# every identity is verified, and the genuine reservation is passed to the
+# watchdog. Staging is private per attempt (no shared RUN_DIR overwrite).
 set -euo pipefail
 RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_325_prosp"
+JOB_NAME="C3_PROSP_C07_DC"
+INP_NAME="PK_METHOD_C_CASE3_CYCLE7.inp"
+UEL_NAME="f42_mixed_uel.for"
+STAGE_LOCK="${RUN_DIR}/.c07_dc_stage.lock"
 mkdir -p "${RUN_DIR}/attempts"
 cd "${RUN_DIR}"
 if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
-export JOB_NAME="C3_PROSP_C07_DC"
+export JOB_NAME
 export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
 source "${RUN_DIR}/job_notifications.sh"
 notification_load_config
@@ -29,9 +38,59 @@ module load python/gcc/11.4.0/3.11.7
 command -v ifort
 ATTEMPT_ID="c3prosp_c07_dc_${PBS_JOBID:-manual}"
 ATTEMPT_DIR="${RUN_DIR}/attempts/${ATTEMPT_ID}"
+STAGE_DIR="${ATTEMPT_DIR}/stage"
+MANIFEST_LOCAL="${ATTEMPT_DIR}/C3_PROSP_C07_AUTHORIZATION_R2.json"
+
+# ---- Private staging under this attempt (exclusive ownership; no shared overwrite) ----
 mkdir -p "${ATTEMPT_DIR}"
-cp -p "${RUN_DIR}/PK_METHOD_C_CASE3_CYCLE7.inp" "${ATTEMPT_DIR}/PK_METHOD_C_CASE3_CYCLE7.inp"
-cp -p "${RUN_DIR}/f42_mixed_uel.for" "${ATTEMPT_DIR}/f42_mixed_uel.for"
-cd "${ATTEMPT_DIR}"
-python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/C3_PROSP_C07_DC_stdout.log" --sta-path "${ATTEMPT_DIR}/C3_PROSP_C07_DC.sta" --inactivity-s 3600 --wall-s 3300 --exec-record "${ATTEMPT_DIR}/C3_PROSP_C07_DC_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "RES-C3PROSP-C07-DC-325" -- abaqus job=C3_PROSP_C07_DC input="PK_METHOD_C_CASE3_CYCLE7.inp" user="f42_mixed_uel.for" cpus=1 memory="16 gb" datacheck interactive
-echo "C3PROSP_C07_DATACHECK_FINISHED"
+if [[ -e "${STAGE_DIR}" ]] && [[ -n "$(ls -A "${STAGE_DIR}" 2>/dev/null || true)" ]]; then
+    echo "STAGING_NOT_EXCLUSIVE: ${STAGE_DIR} already populated" >&2
+    exit 89
+fi
+mkdir -p "${STAGE_DIR}"
+# Exclusive lock held ONLY for the short copy window (deploy writes take the
+# same lock exclusively; the launch itself needs no lock because the stage is
+# private to this attempt). Released before any verification/launch.
+python3 - "${STAGE_LOCK}" "${RUN_DIR}" "${STAGE_DIR}" "${INP_NAME}" "${UEL_NAME}" "${MANIFEST_LOCAL}" <<'PY'
+import os, shutil, sys
+sys.path.insert(0, os.path.join(sys.argv[2]))
+from c07_verify_lib import acquire_staging_lock, release_staging_lock
+lock_path, run_dir, stage_dir, inp, uel, manifest_local = sys.argv[1:7]
+fd = acquire_staging_lock(lock_path, exclusive=True)
+try:
+    for name in (inp, uel, 'n2_execution_guard.py', 'job_notifications.sh',
+                 'c07_verify_lib.py', 'c07_prelaunch_verify.py', 'M1_MC_C3_DC_BINDING.json'):
+        shutil.copy2(os.path.join(run_dir, name), os.path.join(stage_dir, name))
+    shutil.copy2(os.path.join(run_dir, 'C3_PROSP_C07_AUTHORIZATION_R2.json'), manifest_local)
+finally:
+    release_staging_lock(fd)
+print('STAGE_DEPLOYED_UNDER_EXCLUSIVE_LOCK')
+PY
+
+# ---- Fail-closed identity verification BEFORE any solver launch ----
+# Verifies: binding reservation == engine-issued pattern for this manifest/job,
+# binding job/dc_job/inp/uel/manifest pins, manifest self-hash, executed copies
+# of deck/UEL/guard/notifications/verification code vs manifest pins.
+cd "${STAGE_DIR}"
+python3 "${STAGE_DIR}/c07_prelaunch_verify.py" \
+    --attempt-dir "${STAGE_DIR}" \
+    --manifest "${MANIFEST_LOCAL}" \
+    --inp "${INP_NAME}" \
+    --uel "${UEL_NAME}" \
+    --identity-out "${ATTEMPT_DIR}/C07_LAUNCH_IDENTITY.json"
+# Re-read the genuine reservation from the same verified binding bytes.
+RES_ID="$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); from c07_verify_lib import read_binding_secure; b, s = read_binding_secure(sys.argv[2]); print(b["reservation_id"])' "${STAGE_DIR}" "${STAGE_DIR}/M1_MC_C3_DC_BINDING.json")"
+if [[ -z "${RES_ID}" ]]; then echo "EMPTY_RESERVATION" >&2; exit 89; fi
+
+# ---- Launch (guarded, exactly once) ----
+cd "${STAGE_DIR}"
+python3 "${STAGE_DIR}/n2_execution_guard.py" run-watchdog \
+    --work-dir "${STAGE_DIR}" \
+    --stdout-log "${ATTEMPT_DIR}/C3_PROSP_C07_DC_stdout.log" \
+    --sta-path "${ATTEMPT_DIR}/C3_PROSP_C07_DC.sta" \
+    --inactivity-s 3600 --wall-s 3300 \
+    --exec-record "${ATTEMPT_DIR}/C3_PROSP_C07_DC_exec_record.json" \
+    --attempt-id "${ATTEMPT_ID}" \
+    --reservation-id "${RES_ID}" \
+    -- abaqus job=C3_PROSP_C07_DC input="${INP_NAME}" user="${UEL_NAME}" cpus=1 memory="16 gb" datacheck interactive
+echo "C3PROSP_C07_DATACHECK_FINISHED reservation=${RES_ID}"

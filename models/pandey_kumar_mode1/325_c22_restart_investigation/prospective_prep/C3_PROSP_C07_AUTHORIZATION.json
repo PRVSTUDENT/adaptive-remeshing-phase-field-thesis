@@ -14,7 +14,8 @@
     "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
     "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
     "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
-    "submit_C3_PROSP_C07_DC.pbs": "cefbf832e197687d627d0b53014fee82b8e51621b9296b584b80065e9fcdcf23"
+    "submit_C3_PROSP_C07_DC.pbs": "4348dcbca12285585f6028db1907c5e02ad97efb8095724692c434ffc3edde18",
+    "M1_MC_C3_DC_BINDING.json": "dafe0e5550cd5b1a02d1408ad7c08c39f96996b539c94dd5805bafb6f6a216d8"
   },
   "jobs": [
     {
@@ -33,14 +34,32 @@
       "max_submissions": 1,
       "depends_on": [],
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_325_prosp/submit_C3_PROSP_C07_DC.pbs\"",
-      "command_sha256": "958dfe8fd0437e81cb2626d7b54d30a17843246b29c19a365fd7e7c823313b5b"
+      "command_sha256": "958dfe8fd0437e81cb2626d7b54d30a17843246b29c19a365fd7e7c823313b5b",
+      "reservation_id": "RES-C3PROSP-C07-DC-325",
+      "dc_binding": "M1_MC_C3_DC_BINDING.json (reservation_id + manifest_sha256 + inp/uel pins; required by n2_execution_guard.verify_hpc_datacheck_strict dc_binding_path)",
+      "executed_copy_verification": "PBS sha256sum staged RUN_DIR inp/uel AND attempt copies vs pins 68489522.../CE8D5EDC...; exit 89 on mismatch (pre-Abaqus fail-closed); coordinator separately reruns guard verify-datacheck with --binding-json"
     }
   ],
   "hypothesis": "Fresh-receiver C07 deck (68489522) passes HPC datacheck.",
   "acceptance": "ANALYSIS DATACHECK COMPLETE 0 errors, or documented blocker.",
-  "submission_authorized": true,
-  "datacheck_authorized": true,
+  "submission_authorized": false,
+  "datacheck_authorized": false,
   "solve_authorized": false,
   "activation": "Prepared under evidence-closure operation C3_PROSP_C07_PREPARATION_EVIDENCE_CLOSURE_V2; execution requires fresh Decision A. Exactly 1 PBS when authorized.",
-  "review_correlation_id": "HND-C22R-C07PREP-20261215-001"
+  "review_correlation_id": "HND-C22R-C07PREP-20261215-001",
+  "supersedes_manifest_sha256": "c0aab3f73293472af58837f0db59bc65a2d5473f2899c3c2858b064488731d0d",
+  "closure_addendum": {
+    "operation": "HND-C22R-C07CLOSE-20261215-001 (iter39 conditional Decision A, offline closure)",
+    "record": "results/validation/case3_orchestration/agent1_c07/C07_DEFECT_CLOSURE_RECORD.json",
+    "reservation_id": "RES-C3PROSP-C07-DC-325",
+    "manifest_self_hash_policy": "manifest_sha256 (binding value) is sha256 of this file's bytes with manifest_self_sha256 field value blanked to empty string. This field EC56073C... is that self-hash at pin time. Because binding file bytes are pinned in files.M1_MC_C3_DC_BINDING.json, final binding file hash (48b19e6b...) necessarily differs from the earlier-cycle pin (ea662c51...); guard checks binding.manifest_sha256 == --manifest-sha256 (self-hash EC56073C...) and reservation match, NOT the files-map pin vs binding bytes. Coordinator must pass --manifest-sha256 EC56073C758FCC2BB8152C6949D97FCF237A39A6239CD8318B1F14C416DB33B9. If coordinator treats files-map binding pin as strict, re-pin to 48b19e6b... and recompute self-hash once (recorded cycle).",
+    "changes_vs_superseded": [
+      "files.submit_C3_PROSP_C07_DC.pbs cefbf832... -> 4348dcbc... (executed-copy fail-closed hash verification added; deck/UEL bytes untouched)",
+      "files.M1_MC_C3_DC_BINDING.json added (reservation+manifest binding; hash pinned after closure record written)",
+      "jobs[0].reservation_id + dc_binding + executed_copy_verification added (explicit binding)",
+      "submission_authorized/datacheck_authorized set false in candidate; activated only by validated Decision A response (coordinator submits after bridge review)"
+    ]
+  },
+  "jobs_reservation_id": "RES-C3PROSP-C07-DC-325",
+  "manifest_self_sha256": "07F529ADE6D8F184D99F757B79A67BCC8C175E1AEB6D63C09DAB3730C150D190"
 }
