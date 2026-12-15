@@ -1,0 +1,45 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH51-20261215-001",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+ "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "iteration": 51,
+ "operation_id": "independent_review",
+ "reviewed_commit": "30b02b0ca64e9d5dee448542619b4ac4c401c1ee",
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "review_type": "A6_ALT_A1_RC03_V3_EXPERIMENTAL_FREEZE_REVIEW",
+ "evidence_summary": {
+  "agent6_rc03_v3": "Agent 6 completed ORCH48/ORCH50-approved RC-03 hardening offline in a NEW isolated experimental identity: models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for sha 735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1 (84,019 B, 2,385 lines). Complete diff vs frozen: A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_RC03_V3_V1.diff sha BB0295815E9AF2297F8093945DB6B5B7451DE3B49B598BBFCE30287499F16CC3 (54 frozen lines replaced, all inside frozen 88-156 + line 249; 0 outside). Deterministic builder build/A6_BUILD_RC03_V3_SOURCE.py sha 9CFA6DFF... (--check passes). Frozen CE8D5EDC byte-preserved; superseded C1364CE1 byte-preserved and marked must-not-run. Commit 30b02b0ca.",
+  "rc03_fixes": "RC03-A explicit authenticated mode descriptor cb_exec_mode_v2.txt (positional ASCII in GETOUTDIR; FRESH/RESTART, job/pred/nphys/pred_dir; missing/malformed/contradictory => lifecycle unauthenticated, no UEL evaluation). RC03-B in RESTART mode LOP=0 leaves stage 10 and initialises nothing; only validated LOP=4 reaches stage 2; guard rejects every stage except 1 or 2 (stages 3 and 10 hard stops). RC03-C silent zero-state path closed twice (FRESH job whose first constitutive evaluation is not step 1 terminated; FRESH refuses to run next to existing hold receipt); before/after: a6_v1.exe (C1364CE1) evaluates response with all-zero state and exits 0 (ZERO_STATE_UEL_EVALUATED), RC-03 exits 42 code=71. RC03-D fail-closed distinct codes, first code never overwritten, XIT raised at first UEL evaluation. RC03-E/G/H snapshot v2 + receipt manifest; RC03-F resolved-path verification. Four-stage manifests A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1 index sha 7FE3A0B689B2B1B19D1B07FEFC788F64459103D7418B3C4BDCFF76B3021407C5; S1 FB4E9AF4..., S2 C022C8CF..., S3 3DE3FBC4..., S4 565C003E..., uel pinned 735722C8... in all four, 1 CPU / <=16 GB / 0 retries; walltimes 00:30 / 04:00 / 00:30 / 06:00.",
+  "tests_and_audit": "New V3 matrix offline_tests/run_c07_rc03_matrix_v3.py -> A6_OFFLINE_TEST_RESULTS_V3_RC03.json sha C123B6CBFBB29DA136B79F106401721641D735B588F83F8CC409C23DBAB5D189: 12 tests — 11 PASS, 0 FAIL, 1 DECLARED; 32 rejection subcases, 5 mode subcases. Previous T43 matrix replayed -> A6_OFFLINE_TEST_RESULTS_V1_REPLAY.json sha 858D66AB...: 10 PASS, 0 FAIL, 1 DECLARED. Fresh-analysis equivalence (A6-05): quad+tri, SVARS(1..18)/RHS/AMATRIX/ENERGY compared bitwise, 145 lines/case identical in all 3 cases, zero discrepancies. Toolchain gfortran 13.2.0 (MinGW-w64). Indicator/RIKS audit A6_INDICATOR_PROVENANCE_AND_RIKS_RESTART_AUDIT_V3.json sha 906647E1... (F1852 damage-envelope driver preserved OBSERVATION_ONLY; no corridor seeding; MISESERI/MISESAVG removed from restart output; LPF vs arc-length re-stated; OP=MOD only on N_RP u2; 16 *EQUATION MPCs restored). Main record A6_C07_ALT_A1_RC03_EXPERIMENTAL_FREEZE_V3.json sha 9043A8F32B4FEAC09337D00ED411F8D108036EF3A174792D4573A55A2117F79B; report A6_C07_ALT_A1_RC03_FREEZE_V3_REPORT.md sha E803C70F...; driver offline_tests/A6_C07RC03_DRIVER.F90 B8CD2996...",
+  "remaining_native_unknowns": "LOP=4/LOP=0 delivery order in *RESTART, READ; UEXTERNALDB in datacheck; Abaqus SVARS restoration; snapshot byte compatibility between Intel Abaqus build and gfortran; GETOUTDIR==controller staging; MAXIDX=16335; *RESTART, READ, STEP=1 + NLGEOM=NO RIKS input; RIKS restart trace; restart-file/snapshot sizes; any physical Case 3 result. RC-01 closed architecturally only; ORCH48-C07-01 (Agent 1 common-coordinate transfer) still independent gate.",
+  "live_state": "B45K job 1428866.mmaster02 still Q at this writing (normal_imfdfkmq 9 running / 21 queued; placement constraint comment from qstat -f). No new PBS in this handoff (0). Agent 1 V4 (C07 constrained transfer) and Agent 3 (isolated require() regression candidate) are running in background. Bridge free, single PAD consumer."
+ },
+ "execution_accounting": {
+  "new_pbs_consumed_this_handoff": 0,
+  "b45k_forward_allowance_consumed": 1,
+  "c07_forward_allowance_consumed": 0,
+  "automatic_retries": 0
+ },
+ "preserved_constraints": {
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED",
+  "H15": "UNCHANGED",
+  "serial_only": true
+ },
+ "request": "Independent review of Agent 6's RC-03 hardened experimental UEL identity 735722C8... (diff BB029581...), its token-based publication contract and four V3 stage manifests (7FE3A0B6...), and confirmation of remaining blockers/next qualification prerequisites. No new PBS authorized or requested; 0 submissions this handoff. Master goal OPEN.",
+ "research_contract": {
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase3_forward_propagation",
+  "numerical_uncertainty": "Whether the RC-03 hardened experimental UEL identity 735722C8... and its four stage manifests are a valid offline-qualified basis for a later separately authorized ALT-A1 staged physical execution, and whether any remaining lifecycle or provenance defects exist in the diff and publication contract.",
+  "expected_numerical_result": "Independent review decision on the RC-03 v3 freeze (diff, publication contract, four manifests) and any bounded next offline correction or explicit qualification prerequisites; no physical execution authorized by this handoff.",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "PLANNED"
+ }
+}

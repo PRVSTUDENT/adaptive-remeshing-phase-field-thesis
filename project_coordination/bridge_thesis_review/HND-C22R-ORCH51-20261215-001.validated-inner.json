@@ -1,0 +1,346 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ORCH51-20261215-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "30b02b0ca64e9d5dee448542619b4ac4c401c1ee",
+  "iteration": 51,
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Approve RC-03 V3 as a bounded offline experimental qualification milestone. Accept 735722C8 as the current experimental candidate identity, subject to complete byte verification and the remaining lifecycle and publication-contract checks identified below. The retrieved commit-pinned Fortran source corroborates the explicit lifecycle-state machine and restart-mode separation. However, the directly inspected LOP=0 branch calls IZERO_STATE and resets lifecycle bookkeeping unconditionally, which leaves an important callback-order compatibility question unresolved. Do not classify native Abaqus restart compatibility as established. Continue minimum necessary offline qualification, prioritize Agent 1's constrained C07 transfer correction, and monitor the existing B45K job. No new PBS, staging, deployment or production UEL replacement is authorized.",
+  "findings": [
+    {
+      "id": "ORCH51-A6-01",
+      "status": "ACCEPTED_EXPERIMENTAL_CANDIDATE_IDENTITY",
+      "source_path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+      "reported_sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+      "reported_diff_sha256": "BB0295815E9AF2297F8093945DB6B5B7451DE3B49B598BBFCE30287499F16CC3",
+      "evidence_status": "PARTIALLY_DIRECTLY_VERIFIED",
+      "finding": "The commit-pinned candidate source was successfully retrieved through GitHub. Lines 88-245 directly expose the documented RC-03 lifecycle architecture, mode-authentication calls, explicit lifecycle stages and restart initialization branches.",
+      "qualification": "The source excerpt was directly inspected. The complete source bytes, SHA256, complete source diff and deterministic builder output were not independently recomputed.",
+      "disposition": "Retain the candidate as the current isolated experimental identity. Preserve C1364CE1 as superseded and non-executable. Preserve CE8D5EDC as the unchanged production UEL."
+    },
+    {
+      "id": "ORCH51-A6-02",
+      "status": "ACCEPTED_OFFLINE_ARCHITECTURAL_IMPROVEMENT",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_EXCERPT",
+      "finding": "The inspected source distinguishes lifecycle stages 0, 1, 2, 3 and 10. A declared RESTART analysis enters stage 10 after LOP=0, whereas the LOP=4 branch begins a separate restoration lifecycle. This is a material improvement over treating every invocation as a fresh analysis.",
+      "qualification": "The intended fail-closed behavior is evident in the source structure. Complete enforcement at every UEL evaluation remains subject to full-source review and native Abaqus qualification."
+    },
+    {
+      "id": "ORCH51-A6-03",
+      "status": "MANDATORY_CALLBACK_ORDER_CLOSURE",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_EXCERPT",
+      "finding": "The retrieved LOP=0 branch unconditionally calls IZERO_STATE, resets RL_STAGE, RL_NREC, RL_MAXIDX, write-step and increment bookkeeping, and subsequently authenticates the declared execution mode. If native Abaqus delivers LOP=4 before a subsequent LOP=0, this branch may destroy or invalidate a successfully restored state unless the complete implementation provides an independently verified protection.",
+      "required_check": "Inspect IZERO_STATE, IAUTH_MODE, lifecycle COMMON initialization and the complete LOP=4 success path. Test LOP=0 then LOP=4; LOP=4 without LOP=0; LOP=4 then LOP=0; repeated LOP=0; duplicate LOP=4; LOP=1 before restoration; and a recorded lifecycle failure followed by another initialization callback.",
+      "acceptance": "Every supported native callback sequence preserves exactly one authenticated restoration. Every unsupported or contradictory sequence terminates before constitutive evaluation. No callback may erase a previously recorded failure or silently restore fresh zero-state behavior.",
+      "qualification": "This finding identifies a concrete unresolved compatibility risk, not proof that Abaqus actually delivers the problematic callback sequence."
+    },
+    {
+      "id": "ORCH51-A6-04",
+      "status": "REQUIRED_FAILURE_LATCH_VERIFICATION",
+      "finding": "The implementation reports deterministic first-error retention and fail-closed termination.",
+      "required_check": "Verify initialization and persistence of RL_FAIL, RL_ARMED, RL_LOP4, RL_MODEOK and all lifecycle COMMON variables across every entry path, including a restart callback arriving before fresh initialization. Confirm that IZERO_STATE and IAUTH_MODE do not inadvertently clear the failure latch.",
+      "acceptance": "A previously rejected lifecycle cannot become eligible for constitutive evaluation through a subsequent initialization callback."
+    },
+    {
+      "id": "ORCH51-A6-05",
+      "status": "CONDITIONAL_PUBLICATION_CONTRACT_ACCEPTANCE",
+      "finding": "The reported snapshot V2 design and final receipt publication provide a reasonable basis for authentic predecessor-state transfer.",
+      "required_check": "Distinguish the execution-mode descriptor from actual controller authentication. A positional ASCII file and a self-computed digest are insufficient by themselves to establish trusted provenance.",
+      "mandatory_bindings": [
+        "Exact campaign and operation identity",
+        "Exact experimental UEL SHA256",
+        "Exact receiver deck and mesh identities",
+        "Authentic predecessor job ID and reservation",
+        "Terminal accepted hold step and increment",
+        "Snapshot path and complete byte hash",
+        "Snapshot schema and compiler-format identity",
+        "Authenticated hold acceptance receipt",
+        "Attempt-local controller authorization and binding"
+      ],
+      "acceptance": "The runtime descriptor, receipt and snapshot must be consistent with independently validated controller evidence. A copied, modified or self-consistent but unauthorized descriptor must not permit restart."
+    },
+    {
+      "id": "ORCH51-A6-06",
+      "status": "REQUIRED_ATOMIC_PUBLICATION_CLOSURE",
+      "finding": "Writing a finalized receipt last is useful as a publication protocol, but does not automatically establish atomic or crash-consistent publication.",
+      "required_check": "Inspect snapshot and receipt creation, file-close behavior, temporary-file naming, final publication, stale-file handling and failure cleanup. Test interrupted snapshot writes, interrupted receipt writes, truncated files, stale receipts, mismatched snapshots and process termination between publication steps.",
+      "acceptance": "No incomplete, stale or partially published snapshot can be accepted as a terminal committed-state checkpoint."
+    },
+    {
+      "id": "ORCH51-A6-07",
+      "status": "REQUIRED_COMMITTED_STATE_COMPLETENESS",
+      "finding": "The source comments assert that snapshots contain committed rather than trial state and cover every physical element.",
+      "required_check": "Verify the implementation rather than relying on comments. Audit the accepted-increment commit path, history and phase-field arrays, energy arrays, type masks, trial-state initialization and terminal snapshot writer. Establish whether all quantities used by the first restarted residual and tangent calculation are preserved.",
+      "acceptance": "Complete coverage of the actual receiver element identities, zero unexplained duplicates or missing records, finite admissible state values, exact type consistency and no contamination by rejected increments.",
+      "qualification": "The current reported NREC=16335 applies to the present C07 receiver mesh. Any subsequently changed receiver mesh must regenerate and requalify the corresponding inventory and manifest bindings."
+    },
+    {
+      "id": "ORCH51-A6-08",
+      "status": "ACCEPTED_REPORTED_OFFLINE_TEST_PROGRESS",
+      "evidence_status": "REPORTED_ONLY",
+      "reported_v3_matrix": {
+        "passed": 11,
+        "failed": 0,
+        "declared": 1,
+        "rejection_subcases": 32,
+        "mode_subcases": 5
+      },
+      "reported_previous_matrix_replay": {
+        "passed": 10,
+        "failed": 0,
+        "declared": 1
+      },
+      "finding": "The reported regression results, including the previous silent zero-state behavior and its deterministic rejection in RC-03, support continued qualification.",
+      "qualification": "Declared cases are not passed tests. Standalone gfortran driver results do not establish native Abaqus callback semantics, compiler ABI compatibility or physical restart behavior."
+    },
+    {
+      "id": "ORCH51-A6-09",
+      "status": "ACCEPTED_REPORTED_FRESH_ANALYSIS_EQUIVALENCE",
+      "finding": "The reported bitwise equivalence of fresh-analysis SVARS, RHS, AMATRIX and ENERGY in three cases is encouraging evidence that the new lifecycle logic does not alter those tested constitutive responses.",
+      "required_check": "Preserve the exact test inputs, output bytes and comparison scripts. Confirm coverage of both triangular and quadrilateral elements, nonzero initialization, evolving history, accepted increments and rejected-increment rollback.",
+      "qualification": "Equivalence of tested standalone responses does not establish equivalence for every possible state or for a complete native Abaqus analysis."
+    },
+    {
+      "id": "ORCH51-A6-10",
+      "status": "CONDITIONAL_STAGE_MANIFEST_ACCEPTANCE",
+      "manifest_index_sha256": "7FE3A0B689B2B1B19D1B07FEFC788F64459103D7418B3C4BDCFF76B3021407C5",
+      "finding": "The reported four-stage ALT-A1 package consistently pins 735722C8 across hold datacheck, hold solve, restart datacheck and restart solve.",
+      "required_check": "Verify all complete stage-manifest bytes, individual full SHA256 values, predecessor dependencies, resource limits, actual receiver identity, descriptor publication, controller bindings and exact restart inventory.",
+      "disposition": "Retain as an offline qualification package. Do not classify its current manifests as executable or permanently final while Agent 1's corrected transfer deck remains unknown."
+    },
+    {
+      "id": "ORCH51-A6-11",
+      "status": "NATIVE_QUALIFICATION_REQUIRED",
+      "finding": "The reported remaining native Abaqus uncertainties are correctly identified and must remain explicit.",
+      "native_questions": [
+        "Actual UEXTERNALDB callback order for fresh and restart analyses",
+        "Whether UEXTERNALDB and constitutively active UEL evaluations occur during datacheck",
+        "Actual native restoration of Abaqus SVARS",
+        "Compatibility of the snapshot format with the installed Intel Fortran and Abaqus environment",
+        "Correct resolution of predecessor and attempt-local paths",
+        "Actual completeness of physical element indexing",
+        "Acceptance of the intended RIKS restart input",
+        "Physical continuity at the first accepted restarted increment",
+        "Actual restart-file storage requirements and resource consumption"
+      ],
+      "disposition": "Separate questions resolvable offline from questions that require an explicitly authorized native experiment. Do not repeat synthetic testing indefinitely to answer questions that can only be resolved through native solver execution."
+    },
+    {
+      "id": "ORCH51-A6-12",
+      "status": "PRESERVE_INDICATOR_AND_LOAD_SEMANTICS",
+      "finding": "Preserve the registered F1852 damage-envelope marking strategy and observation-only detector. The detector's observation-only role must not be confused with the damage envelope's role as an active Method C remeshing driver.",
+      "required_check": "Maintain the audited native MISESERI fallback only where available and applicable. Preserve the distinction between RIKS LPF and cumulative arc length. Confirm that restart does not reapply the completed hold or introduce an unintended load discontinuity."
+    },
+    {
+      "id": "ORCH51-A1-01",
+      "status": "CRITICAL_PATH_BLOCKER",
+      "finding": "Agent 1's constrained common-coordinate transfer correction remains the principal unresolved numerical gate for C07. The new restart architecture cannot compensate for a physically inadmissible initial transfer.",
+      "required_check": "Retain the original 1e-7 damage criterion, quantify artificial damage and fracture-energy changes, resolve triangle 16256, and preserve the distinction between authentic committed history and trial proxies.",
+      "priority": "HIGHEST_UNRESOLVED_NUMERICAL_PRIORITY"
+    },
+    {
+      "id": "ORCH51-A5-01",
+      "status": "BOUNDED_OFFLINE_INTEGRATION_APPROVED",
+      "finding": "Agent 5 may update the existing staged backend to recognize the current isolated experimental identity and its descriptor, snapshot and receipt contracts.",
+      "required_check": "Keep physical_release_authorized=false. If Agent 6 changes the source or Agent 1 changes the deck, require explicit versioned supersession rather than silently accepting changed bytes."
+    },
+    {
+      "id": "ORCH51-B45K-01",
+      "status": "MONITOR_EXISTING_SUBMISSION_ONLY",
+      "job_id": "1428866.mmaster02",
+      "scheduler_state_at_report": "Q",
+      "finding": "The existing B45K job remains reportedly queued. The stated queue occupancy and placement-constraint comment identify a scheduling concern rather than a solver convergence problem.",
+      "required_check": "Use the qualified read-only monitoring route to obtain the exact current job state, eligibility, placement comment and available scheduler-estimated start information where supported.",
+      "prohibitions": [
+        "No duplicate submission",
+        "No cancellation or requeue solely to improve scheduling priority",
+        "No unauthorized queue migration",
+        "No increase in CPU allocation",
+        "No modification of active execution artifacts"
+      ],
+      "qualification": "The current live scheduler state and prospective start time were not independently verified. Do not promise completion before December 17."
+    }
+  ],
+  "experimental_freeze_disposition": {
+    "operation_id": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+    "architecture": "ALT-A1",
+    "experimental_uel_sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+    "superseded_experimental_uel_sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "status": "OFFLINE_EXPERIMENTAL_CANDIDATE_ACCEPTED_NATIVE_QUALIFICATION_PENDING",
+    "production_replacement_authorized": false,
+    "physical_execution_authorized": false,
+    "stage_manifest_index_sha256": "7FE3A0B689B2B1B19D1B07FEFC788F64459103D7418B3C4BDCFF76B3021407C5",
+    "proposed_maximum_pbs_launches": 4,
+    "authorized_new_pbs_launches": 0,
+    "consumed_pbs_launches": 0,
+    "automatic_retries": 0,
+    "cpus_per_job": 1,
+    "proposed_memory_limit_gb_per_job": 16,
+    "stages": [
+      {
+        "stage": 1,
+        "type": "HOLD_DATACHECK",
+        "proposed_walltime": "00:30:00",
+        "status": "BLOCKED_PENDING_OFFLINE_CLOSURE_AND_EXACT_RELEASE"
+      },
+      {
+        "stage": 2,
+        "type": "HOLD_SOLVE",
+        "proposed_walltime": "04:00:00",
+        "status": "BLOCKED_PENDING_AUTHENTIC_DATACHECK_AND_EXACT_RELEASE"
+      },
+      {
+        "stage": 3,
+        "type": "FORWARD_RESTART_DATACHECK",
+        "proposed_walltime": "00:30:00",
+        "status": "BLOCKED_PENDING_AUTHENTIC_TERMINAL_HOLD_GATE_AND_RESTART_INVENTORY"
+      },
+      {
+        "stage": 4,
+        "type": "FORWARD_RESTART_SOLVE",
+        "proposed_walltime": "06:00:00",
+        "status": "BLOCKED_PENDING_AUTHENTIC_RESTART_DATACHECK_AND_EXACT_RELEASE"
+      }
+    ],
+    "resource_qualification": "The proposed serial resource limits remain planning bounds. Stage-specific resource availability, storage requirements and exact execution authorization are not established.",
+    "supersession_policy": "If the callback-order closure, publication audit or controller integration requires changes to the experimental source, create a new isolated identity and regenerate all affected manifests. If Agent 1 changes the receiver deck or mesh, regenerate the affected transfer, inventory and stage bindings without modifying the already preserved artifacts."
+  },
+  "bounded_next_offline_operation": {
+    "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+    "scope": "Close the specific remaining offline-verifiable restart lifecycle and publication risks. Prepare an exact native qualification plan for the residual uncertainties without submitting jobs.",
+    "inputs": [
+      "Commit 30b02b0ca64e9d5dee448542619b4ac4c401c1ee",
+      "Experimental candidate 735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+      "Complete RC-03 source diff and deterministic builder",
+      "Existing V3 test results and previous regression replay",
+      "Four ALT-A1 stage manifests",
+      "Agent 5 staged backend V6",
+      "Agent 1 C07 constrained-transfer work when its final candidate becomes available"
+    ],
+    "required_deliverables": [
+      "Complete candidate byte-hash and source-diff verification",
+      "Explicit callback-sequence acceptance and rejection matrix",
+      "Proof of failure-latch persistence",
+      "Descriptor authentication and controller-binding audit",
+      "Crash-consistent snapshot and receipt publication tests",
+      "Complete committed-state record inventory and lifecycle provenance audit",
+      "Focused fresh-analysis and rollback regression results",
+      "Exact native Abaqus questions that remain unanswerable offline",
+      "A minimal stage-specific native qualification plan with finite resource bounds and no automatic retries",
+      "Updated immutable artifact identities if corrections are required",
+      "Explicit physical release checklist linked to Agent 1's final transfer candidate"
+    ],
+    "completion_criterion": "All mandatory offline-verifiable checks pass without unexplained failures. Every remaining native uncertainty is associated with a specific observable and a defined stage acceptance criterion. No unresolved offline defect is relabeled as a native-only question.",
+    "maximum_new_pbs_submissions": 0,
+    "maximum_automatic_retries": 0,
+    "production_deployment_authorized": false
+  },
+  "deadline_priority": {
+    "current_date": "2026-12-15",
+    "first_thesis_draft_deadline": "2026-12-17",
+    "final_thesis_submission": "2027-01-13",
+    "priority_0": [
+      "Agent 1: complete the constrained C07 transfer correction and establish scientific admissibility.",
+      "Monitor and harvest B45K job 1428866.mmaster02 without duplication.",
+      "Agent 6: close only the concrete remaining offline restart and publication risks.",
+      "Complete the thesis draft using the existing C02-C06 evidence pack."
+    ],
+    "priority_1": [
+      "Agent 5: complete the minimum staged backend integration.",
+      "Prepare the bounded native ALT-A1 qualification for exact subsequent review.",
+      "Perform the fixed-reference comparison when authentic B45K results become available."
+    ],
+    "deprioritized": [
+      "Generalized framework expansion",
+      "Multicore UEL optimization",
+      "Additional factorial HPC experiments",
+      "Unnecessary administrative or repeated synthetic qualification"
+    ],
+    "schedule_assessment": "The restart architecture has progressed substantially, but the C07 transfer criterion and native Abaqus lifecycle remain unresolved. The B45K queue delay is an independent scheduling uncertainty. The December 17 draft should not depend on resolving every remaining blocker or completing fracture. Existing C02-C06 results provide a defensible partial demonstration when their evidence limitations are stated explicitly."
+  },
+  "evidence_review_limitations": {
+    "directly_verified": [
+      "The supplied handoff identifies iteration 51, the new experimental identity, reported test results, stage manifests and remaining native uncertainties.",
+      "The exact commit-pinned RC-03 Fortran source was successfully accessed through the GitHub connector.",
+      "Source lines 88-245 were directly inspected.",
+      "The inspected source confirms lifecycle stages, COMMON bookkeeping, explicit mode authentication, the unconditional LOP=0 IZERO_STATE call and the beginning of the separate LOP=4 restoration branch."
+    ],
+    "reported_only": [
+      "Complete candidate SHA256 and byte count.",
+      "Complete source-diff SHA256 and claimed frozen-region preservation.",
+      "Deterministic builder verification.",
+      "The complete V3 regression matrix and previous matrix replay.",
+      "Bitwise fresh-analysis equivalence.",
+      "The complete token-based snapshot and receipt implementation.",
+      "All four stage-manifest contents and hashes.",
+      "Current B45K scheduler state and queue occupancy."
+    ],
+    "not_independently_verified": [
+      "Complete raw candidate bytes and independently recomputed SHA256.",
+      "Complete IZERO_STATE and IAUTH_MODE implementations.",
+      "The remainder of the restoration and snapshot publication routines.",
+      "Independent reproduction of the standalone Fortran regression suites.",
+      "Actual native Abaqus and Intel Fortran runtime behavior.",
+      "Authentic successful terminal committed-state publication.",
+      "Successful native RIKS continuation.",
+      "Live HPC queue, licenses, storage and resource availability.",
+      "The final scientifically admissible C07 transfer candidate."
+    ],
+    "review_scope": "Targeted commit-pinned source inspection combined with structured evidence review. Approval is limited to the offline experimental milestone and specified continuation. It does not certify the complete experimental source, establish native compatibility or release physical execution."
+  },
+  "execution_accounting": {
+    "new_pbs_consumed_this_handoff_reported": 0,
+    "new_pbs_authorized_by_this_response": 0,
+    "existing_b45k_forward_allowance_consumed_reported": 1,
+    "existing_b45k_forward_allowance_remaining": 0,
+    "existing_c07_forward_allowance_consumed_reported": 0,
+    "existing_c07_forward_allowance_release": "PRESERVED_NON_EXECUTABLE",
+    "alt_a1_pbs_authorized": 0,
+    "factorial_pbs_authorized": 0,
+    "automatic_retries_authorized": 0,
+    "staging_authorized": false,
+    "production_deployment_authorized": false,
+    "production_uel_replacement_authorized": false,
+    "bounded_offline_experimental_qualification_authorized": true
+  },
+  "preserved_constraints": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "H15": "UNCHANGED",
+    "HOLD_AT_V3": "UNCHANGED",
+    "F1852_Method_A": "UNCHANGED",
+    "protected_job": "1424916",
+    "force_continuity_percent": 5,
+    "damage_no_healing_tolerance": 1e-7,
+    "energy_acceptance_thresholds": "UNCHANGED",
+    "history_acceptance_definition": "PRESERVE_AND_RESOLVE_REGISTERED_DEFINITION",
+    "uel_execution": "SERIAL_ONLY",
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "direct_qsub": false,
+    "future_crack_path_seeding": false,
+    "detector_role": "OBSERVATION_ONLY",
+    "unauthenticated_history": "TRIAL_PROXY",
+    "cumulative_pbs_cap": "REMOVED_BY_OWNER_POLICY_20261212",
+    "per_operation_finite_limits": "MANDATORY",
+    "once_only_accounting": "MANDATORY",
+    "pending_transaction_replay": false,
+    "pad_consumers": 1
+  },
+  "action": "CONTINUE",
+  "next_instruction_to_antigravity": "Immediately assign A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4 to Agent 6 as a narrowly bounded continuation of the completed V3 assignment. Inspect the concrete unconditional LOP=0 IZERO_STATE behavior identified in the independently retrieved source, resolve callback-order and failure-latch risks, verify controller authentication of the mode descriptor, and establish crash-consistent committed-state publication. Complete the specified focused offline tests and publish exact native-stage acceptance prerequisites. Preserve 735722C8 if no source change is necessary; otherwise create a new experimentally frozen identity with full supersession evidence and regenerated manifests. Agent 5 may integrate the current experimental contract offline with physical_release_authorized=false, avoiding duplicated backend development. Agent 1's active C07_CONSTRAINED_COMMON_COORDINATE_TRANSFER_CORRECTION_V4 remains the highest unresolved numerical priority and must continue without interruption. Do not bind a final executable qualification package to a C07 deck that has not passed the original damage, history and energy gates. Continue read-only monitoring of existing B45K job 1428866.mmaster02, including the scheduler placement constraint and any available estimated start information. Do not resubmit, cancel or migrate the job. Agent 3 shall continue the isolated require() regression candidate without production deployment. Continue the December 17 thesis draft using the already available C02-C06 evidence pack; do not make draft submission contingent on complete fracture. Publish individual completion-driven review handoffs through the single PAD consumer rather than waiting for a global barrier. The next measurable milestone is focused offline restart closure and a finite native qualification plan, alongside an admissible C07 transfer candidate or explicit mathematical infeasibility diagnosis and authentic B45K progress evidence. Avoid repeated synthetic qualification once the remaining questions require native execution; seek a separate exact stage-specific release when the mandatory prerequisites are satisfied. Zero additional PBS, zero staging, zero deployment, zero automatic retries, no production UEL replacement, no multicore UEL execution and no threshold relaxation are authorized. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the RC-03 experimental lifecycle preserves authenticated restored state across possible Abaqus callback sequences, maintains irreversible failure latching and publishes complete authentic committed-state snapshots without stale or partial acceptance, while the independent constrained C07 transfer resolves the registered damage irreversibility failure.",
+    "expected_numerical_result": "Focused source-authenticated callback-order and publication-contract closure, zero unexplained mandatory offline regression failures, a precisely bounded native ALT-A1 qualification plan tied to the final admissible C07 transfer identity, and authentic progress or terminal evidence from the existing B45K reference job.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
