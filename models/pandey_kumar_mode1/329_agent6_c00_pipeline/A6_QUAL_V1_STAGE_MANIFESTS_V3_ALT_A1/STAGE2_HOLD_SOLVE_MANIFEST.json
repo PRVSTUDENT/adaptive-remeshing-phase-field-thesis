@@ -1,0 +1,241 @@
+{
+ "record": "A6_ALT_A1_V3_STAGE2_HOLD_SOLVE_MANIFEST",
+ "record_version": "V3",
+ "operation_id": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+ "package_id": "A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1",
+ "executor_agent": "AGENT_06",
+ "prepared_by_operation": "A6_C07_ALT_A1_RC03_HARDENING_AND_EXPERIMENTAL_FREEZE_V3",
+ "prepared_utc_date": "2026-12-15",
+ "review_consumed": "HND-C22R-ORCH48-20261215-001",
+ "status": "PROPOSAL_ONLY__NOT_AUTHORIZED__NOT_STAGED",
+ "stage": 2,
+ "stage_kind": "HOLD_SOLVE",
+ "registration_note": "Separately bound stage manifest; each stage is independently hashed and independently released. No stage may be launched from this file.",
+ "authorization": {
+  "pbs_authorized_by_this_manifest": 0,
+  "pbs_consumed_by_this_operation": 0,
+  "new_pbs_launches_authorized": 0,
+  "submission_authorized": false,
+  "staging_authorized": false,
+  "deployment_authorized": false,
+  "production_uel_replacement_authorized": false,
+  "existing_allowances_modified": false,
+  "automatic_retries_authorized": 0,
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "accounting_rule": "once-only accounting; each authorized launch consumes exactly one finite launch; a second launch requires a new authorization"
+ },
+ "zero_retries": {
+  "automatic_retries": 0,
+  "manual_retries": 0,
+  "resubmission_under_same_authorization": false,
+  "on_failure": "STOP_PACKAGE_NO_RETRY"
+ },
+ "prohibitions": [
+  "NOT AUTHORIZED / NOT STAGED: this manifest authorises no PBS submission, no staging, no solver launch, no datacheck and no deployment.",
+  "Do not substitute the frozen production UEL CE8D5EDC into any stage; do not substitute the superseded C1364CE1 into any stage; all four stages run the SAME RC-03 hardened experimental identity (see experimental_identity). Exact pinned sha256 per stage is mandatory.",
+  "Do not modify the frozen CE8D5EDC bytes (29722 B), the hold-only deck bytes (64450983), the source C07 deck bytes (68489522), the RC-03 experimental bytes, the superseded C1364CE1 bytes or the source diff.",
+  "Do not reuse, re-scope, extend, re-interpret or re-consume any already consumed PBS launch or allowance (including consumed C07 datacheck job 1428732 on deck 68489522, and any C07/B45K forward allowance). A new stage launch requires a new finite once-only authorization bound to this manifest sha256.",
+  "Zero automatic retries, zero manual retries, zero resubmission under the same authorization. Any failure terminates the package and requires a new review.",
+  "Fail-closed controller: missing, stale, replayed, failed, synthetic, ambiguous or mismatched predecessor receipt / UEL hash / deck hash / mode descriptor / snapshot hash / receipt-manifest hash / restart-file hash must refuse launch; no silent downgrade to TRIAL_PROXY.",
+  "Do not reconstruct cb_committed_state_v2.bin post hoc from SVARS, SDV, ODB, DAT or CSV outputs; TRIAL_PROXY data is not committed state.",
+  "Do not change the registered acceptance thresholds: force window [0.4345087322112503, 0.4802464932203293] (donor 0.4573776125907898, +-5%), damage no-healing tolerance 1e-7, Agent 1 energy-continuity definition and nominal +-5% references (E_elastic 0.09657447, E_fracture 0.12359148, E_total 0.22016595), bounds 0<=d<=1, H>=0.",
+  "Do not bypass the registered execution entrypoint (scripts/hpc/Invoke-Mode1Execution.ps1); direct qsub is prohibited by policy.",
+  "Do not run the forward stage under a different Abaqus release, precision or user-subroutine compiler environment than the hold stage that produced the restart files: restart files are release-format stamped and the snapshot is sequential-unformatted (record-marker size is measured and bound by the source).",
+  "Do not add, remove or reorder any RIKS control, boundary condition, amplitude, output request or step option relative to the frozen forward deck spec, other than the already-specified removal of MISESERI/MISESAVG.",
+  "Do not treat a datacheck as evidence of committed-state restoration; restoration evidence is only the stage-4 solve A6-RESTORE line plus the A6-MODE line.",
+  "RC-03 MODE CONTRACT: the controller MUST write cb_exec_mode_v2.txt into the job working directory (GETOUTDIR) before launch. Without it the RC-03 source refuses every UEL evaluation. The descriptor must declare mode=FRESH for stages 1-2 and mode=RESTART with pred=<stage-2 hold job name> for stages 3-4, nphys=16335, and pred_dir=SAME or the absolute predecessor directory.",
+  "Do not edit, repair or hand-write cb_hold_receipt_v2.manifest or cb_committed_state_v2.bin. Any re-staging is a byte copy plus a republished declared location performed by the controller and recorded in the receipt.",
+  "RC-01 NOTE: ALT-A1 closes the producer/consumer mismatch at architectural level only. It does NOT establish snapshot durability, committed-state provenance or native Abaqus restart restoration, and it does not resolve the independent Agent 1 C07 transfer blockers."
+ ],
+ "acceptance_receipt": {
+  "record_type": "A6_STAGE_EXECUTION_RECEIPT",
+  "required_fields": [
+   "record_id",
+   "package_id",
+   "stage",
+   "stage_job_name",
+   "attempt_id",
+   "pbs_job_id",
+   "authorization_id",
+   "manifest_sha256",
+   "input_deck_sha256",
+   "input_uel_sha256",
+   "source_diff_sha256",
+   "mode_descriptor_sha256",
+   "predecessor_receipt_sha256",
+   "predecessor_manifest_receipt_sha256",
+   "predecessor_restart_file_inventory",
+   "snapshot_sha256",
+   "abaqus_release_environment",
+   "compiler_environment",
+   "resources_requested",
+   "resources_used",
+   "started_utc",
+   "ended_utc",
+   "wall_seconds",
+   "return_code",
+   "file_sha256(dat,msg,sta,stdout,log)",
+   "warning_count",
+   "warning_signature",
+   "error_count",
+   "stage_specific_observations",
+   "conclusion"
+  ],
+  "binding_rules": [
+   "predecessor_receipt_sha256 must be the sha256 of the exact predecessor receipt file; a receipt whose manifest_sha256, deck_sha256, uel_sha256 or mode_descriptor_sha256 differs is rejected.",
+   "the receipt must record the exact resources and must fail if the resource request exceeds 1 CPU / 16 GB / the manifest walltime.",
+   "the receipt must record the sha256 of cb_exec_mode_v2.txt actually used by the job.",
+   "for stages 2-4 the receipt must record the sha256 of cb_committed_state_v2.bin and of cb_hold_receipt_v2.manifest, and must reproduce the A6-SNAPSHOT / A6-RESTORE digest reported on stdout/unit 7.",
+   "the receipt must be created by the fail-closed controller after the job ends; no hand-edited or synthetic receipt may release a successor stage.",
+   "the successor manifest binds the predecessor receipt sha256 and, for solve stages, the restart-file inventory sha256 values before release."
+  ]
+ },
+ "job_name": "c3_c07q_a1_s2_hold_solve",
+ "resources": {
+  "nodes": 1,
+  "ncpus": 1,
+  "mpi": false,
+  "cpus_abaqus_arg": 1,
+  "memory_gb_max": 16,
+  "walltime": "04:00:00",
+  "queue": "PROPOSED: existing C07 queue 'entry_imfdfkmq'; NOT AUTHORIZED",
+  "storage_gb_max_proposal": 5,
+  "storage_status": "UNQUALIFIED_PROPOSAL",
+  "resource_basis": "PROPOSED limits only. 1 CPU serial only because the UEL keeps history in Fortran COMMON and the RC-03 source is serial-only. Walltimes are planning bounds, not verified resource availability: hold datacheck 00:30:00 is bounded above the recorded C07 datacheck on the source deck (job 1428732: resources_used_walltime 00:00:21); hold solve 04:00:00 is the ORCH47 proposal; forward datacheck 00:30:00 and forward solve 06:00:00 remain proposals because no C07 forward solve walltime exists in the available evidence. Restart storage: the preserved local Abaqus-2024 exemplar (2,906 FE, 1-increment hold with *RESTART, WRITE, FREQUENCY=1) produced .stt 21,354,040 B, .mdl 2,307,492 B, .res 163,840 B, .prt 2,670 B; the C07 model has 32,670 UEL elements and 16,365 nodes, so a 5 GB per-attempt reservation is proposed and remains UNQUALIFIED until measured stage-2 file sizes are bound.",
+  "extra": {}
+ },
+ "launch_form_proposal_only": "abaqus job=c3_c07q_a1_s2_hold_solve input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp user=f42_mixed_uel_restart_aware_rc03_v3.for cpus=1 memory='16 gb' interactive",
+ "pbs_script_status": "NOT_WRITTEN__NOT_STAGED",
+ "experimental_identity": {
+  "identity_role": "RC03_HARDENED_EXPERIMENTAL_IDENTITY__SINGLE_IDENTITY_FOR_ALL_FOUR_STAGES",
+  "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+  "sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+  "bytes": 84019,
+  "lines": 2385,
+  "supersedes": {
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant/f42_mixed_uel_restart_aware_v1.for",
+   "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+   "status": "SUPERSEDED_HISTORY__BYTE_PRESERVED__MUST_NOT_RUN"
+  },
+  "source_diff": {
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_RC03_V3_V1.diff",
+   "sha256": "BB0295815E9AF2297F8093945DB6B5B7451DE3B49B598BBFCE30287499F16CC3",
+   "lines": 1666,
+   "bytes": 63485
+  },
+  "built_from": {
+   "frozen_baseline": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+   "frozen_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+   "builder": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/build/A6_BUILD_RC03_V3_SOURCE.py"
+  },
+  "status": "EXPERIMENTAL_CANDIDATE__OFFLINE_TESTED__NOT_QUALIFIED_FOR_EXECUTION",
+  "offline_evidence": "A6_OFFLINE_TEST_RESULTS_V3_RC03.json",
+  "what_is_still_native_only": "A6_C07_ALT_A1_RC03_EXPERIMENTAL_FREEZE_V3.json -> native_only_unknowns"
+ },
+ "execution_mode_contract": {
+  "descriptor_file": "cb_exec_mode_v2.txt (written by the controller into GETOUTDIR before launch)",
+  "required_content": [
+   "A6EXECMODE v2",
+   "mode=FRESH",
+   "job=c3_c07q_a1_s2_hold_solve",
+   "pred=NONE",
+   "nphys=16335",
+   "pred_dir=NONE"
+  ],
+  "fresh_mode_invariants": [
+   "the first constitutively active UEL evaluation must occur in step 1 (KSTEP=1); a fresh-declared job whose first evaluated step is step 2 is terminated",
+   "a hold receipt manifest must NOT already be present in the working directory (a fresh job refuses to run next to accepted hold state)"
+  ],
+  "why_required": "RC-03 authenticated execution mode; see the operation record."
+ },
+ "input_identity": {
+  "hold_only_deck": {
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+   "sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "bytes": 7163153,
+   "lines": 114497
+  },
+  "hold_uel": {
+   "identity_role": "RC03_HARDENED_EXPERIMENTAL_IDENTITY__SINGLE_IDENTITY_FOR_ALL_FOUR_STAGES",
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+   "sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "bytes": 84019,
+   "lines": 2385,
+   "supersedes": {
+    "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant/f42_mixed_uel_restart_aware_v1.for",
+    "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+    "status": "SUPERSEDED_HISTORY__BYTE_PRESERVED__MUST_NOT_RUN"
+   },
+   "source_diff": {
+    "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_RC03_V3_V1.diff",
+    "sha256": "BB0295815E9AF2297F8093945DB6B5B7451DE3B49B598BBFCE30287499F16CC3",
+    "lines": 1666,
+    "bytes": 63485
+   },
+   "built_from": {
+    "frozen_baseline": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+    "frozen_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "builder": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/build/A6_BUILD_RC03_V3_SOURCE.py"
+   },
+   "status": "EXPERIMENTAL_CANDIDATE__OFFLINE_TESTED__NOT_QUALIFIED_FOR_EXECUTION",
+   "offline_evidence": "A6_OFFLINE_TEST_RESULTS_V3_RC03.json",
+   "what_is_still_native_only": "A6_C07_ALT_A1_RC03_EXPERIMENTAL_FREEZE_V3.json -> native_only_unknowns",
+   "role": "EXPERIMENTAL_RC03_IDENTITY_APPLIED_TO_HOLD_STAGE"
+  }
+ },
+ "restart_file_inventory": {
+  "inputs_required_in_working_dir": [
+   "none (fresh hold job); cb_exec_mode_v2.txt only"
+  ],
+  "outputs_expected": [
+   "MANDATORY: c3_c07q_a1_s2_hold_solve.res, .mdl, .stt, .prt (*RESTART, WRITE, FREQUENCY=1)",
+   "MANDATORY: uel_energy_balance.csv (unchanged frozen header/format, one row per accepted increment)",
+   "MANDATORY NEW PREDECESSOR PAYLOAD: cb_committed_state_v2.bin (v2 layout: A6CBSTATE_v2 header, 9 data records, A6CBSTATE_v2END trailer; expected 156 + 88*16335 + 22*marker_bytes bytes)",
+   "MANDATORY NEW PUBLICATION TOKEN: cb_hold_receipt_v2.manifest (finalised, self-digested ASCII; ends with ENDOFRECEIPT)",
+   "standard outputs: .sta, .msg, .dat, .com, .sim, .odb, .odb_f, .env, .log"
+  ],
+  "notes": "sha256 of every restart file, of cb_committed_state_v2.bin and of cb_hold_receipt_v2.manifest must be computed by the controller, recorded in the receipt and re-verified by the successor stage before release."
+ },
+ "predecessor_bindings": {
+  "requires": [
+   {
+    "stage": 1,
+    "receipt_record": "A6_ALT_A1_V3_STAGE1_RECEIPT",
+    "binding": "sha256(predecessor receipt)"
+   }
+  ],
+  "reject_if": [
+   "missing",
+   "stale",
+   "replayed",
+   "failed",
+   "synthetic",
+   "hash mismatch"
+  ],
+  "immutable_identity_pins": [
+   "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "BB0295815E9AF2297F8093945DB6B5B7451DE3B49B598BBFCE30287499F16CC3"
+  ]
+ },
+ "acceptance_criteria": [
+  "AC2-1: .sta completion, Step-1-Hold complete at total time 1.00; record terminal accepted increment n_hold, iteration counts, cutbacks.",
+  "AC2-2: .dat/.msg zero errors; warning signature no worse than the stage-1 registered set.",
+  "AC2-3 (C6): terminal RF2 at N_RP inside [0.4345087322112503, 0.4802464932203293] (donor 0.4573776125907898, +-5%).",
+  "AC2-4 (energy): uel_energy_balance.csv terminal totals vs the Agent 1 C06 terminal references under the registered +-5% definition.",
+  "AC2-5 (irreversibility): no healing > 1e-7; bounds; H non-decreasing; Agent 1 common-coordinate closure status recorded.",
+  "AC2-6: restart file set present/non-zero; sha256 of .res/.mdl/.stt/.prt recorded.",
+  "AC2-7: MODE: the log contains 'A6-MODE: authenticated mode= 1 job= c3_c07q_a1_s2_hold_solve pred= NONE nphys= 16335 mrk= <n>' and 'A6-MODE: pred_dir= NONE'.",
+  "AC2-8: SNAPSHOT MANDATORY: cb_committed_state_v2.bin present, header A6CBSTATE_v2, NREC=16335, MAXIDX=16335, STEP=1, INC=<n_hold>, NPHYSD=16335, MRK=<measured>, and the unit-7 lines 'A6-SNAPSHOT: wrote accepted committed state records= 16335 step= 1 inc= <n_hold> digest= <hex>' and 'A6-SNAPSHOT: published bytes= <n> marker_bytes= <n>' are present.",
+  "AC2-9: RECEIPT MANDATORY: cb_hold_receipt_v2.manifest present, terminated by ENDOFRECEIPT, manifest_digest consistent, hold_job=c3_c07q_a1_s2_hold_solve, nrec=nphys_decl=16335, step=1, inc=n_hold, step_time/total_time equal to the hold terminal times, file_bytes equal to the on-disk size, digest equal to the A6-SNAPSHOT digest.",
+  "AC2-10: NO 'A6-FATAL' line; record which lifecycle events were delivered (LOP=0/1/2/3/4/5/6) - this is the empirical answer to the LOP=4/6 open questions.",
+  "AC2-11: the controller records the sha256 of the snapshot and of the receipt manifest; these become immutable identity pins for stages 3 and 4."
+ ],
+ "stop_conditions": [
+  "STOP-1: any AC2 failure, missing or malformed snapshot or receipt, NREC != 16335, non-completion, gate criterion failure, or ambiguous receipt.",
+  "STOP-2: absence of the snapshot OR of the finalised receipt is a failed stage-2 qualification of this alternative (it is the whole point of ALT-A1).",
+  "STOP-3: no retry; the package terminates."
+ ],
+ "next_stage_gate": "Stage 3 may be released only with an authentic stage-2 PASS receipt AND the exact snapshot and receipt-manifest sha256 bound AND a new authorization."
+}

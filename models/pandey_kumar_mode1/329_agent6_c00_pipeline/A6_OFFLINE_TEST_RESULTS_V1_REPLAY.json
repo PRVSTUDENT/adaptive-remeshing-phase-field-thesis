@@ -1,0 +1,793 @@
+{
+  "record": "A6_OFFLINE_TEST_RESULTS_V1",
+  "operation_id": "A6_CASE3_HOLD_GATE_AND_RESTART_VARIANT_COMPARISON_V1",
+  "executor_agent": "AGENT_06",
+  "boundary_classification": "SYNTHETIC_SOURCE_LEVEL_ONLY (T43-11)",
+  "pbs_consumed": 0,
+  "solver_runs": 0,
+  "work_dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_t43_yqrdxff0",
+  "frozen_uel": {
+    "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+    "sha256_before": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "variant_digests": {
+    "restart_variant": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+    "hold_gate_candidate": "EC8A4B032CE46F0FAEEDF1CC32BB6B52913D3EA66A69B9A59C7B02B1528B9DD6"
+  },
+  "tests": {
+    "T43-01_frozen_digest_preserved": {
+      "requirement": "Verify the exact frozen source digest and preserve its bytes unchanged.",
+      "frozen_sha256_observed": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "frozen_sha256_expected": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "verdict": "PASS",
+      "variant_edit_audit": {
+        "restart_variant": {
+          "frozen_lines_total": 907,
+          "frozen_lines_removed_or_replaced": 16,
+          "removed_line_numbers": [
+            89,
+            103,
+            110,
+            113,
+            114,
+            115,
+            116,
+            117,
+            119,
+            122,
+            130,
+            142,
+            148,
+            149,
+            153,
+            249
+          ],
+          "removed_outside_allowed_regions": [],
+          "variant_lines": 1465,
+          "allowed_regions": "frozen lines 88-156 (UEXTERNALDB dispatch) and line 249 (KSTEP SVARS-load gate)"
+        },
+        "hold_gate_candidate": {
+          "frozen_lines_total": 907,
+          "frozen_lines_removed_or_replaced": 10,
+          "removed_line_numbers": [
+            89,
+            103,
+            110,
+            113,
+            122,
+            130,
+            142,
+            148,
+            149,
+            153
+          ],
+          "removed_outside_allowed_regions": [],
+          "variant_lines": 1233,
+          "allowed_regions": "frozen lines 88-156 (UEXTERNALDB dispatch) and line 249 (KSTEP SVARS-load gate)"
+        }
+      }
+    },
+    "T43-02_compile": {
+      "requirement": "Compile the experimental variant using an available compatible Fortran toolchain or explicitly report the missing compiler dependency.",
+      "toolchain": {
+        "gfortran": "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+        "gcc": "C:\\strawberry\\c\\bin\\gcc.exe",
+        "B_workaround": "C:\\strawberry\\c\\libexec\\gcc\\x86_64-w64-mingw32\\13.1.0\\"
+      },
+      "compiled": true,
+      "log": [
+        {
+          "tag": "probe_gfortran:C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "--version"
+          ],
+          "rc": 0,
+          "output_tail": "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0\r\nCopyright (C) 2023 Free Software Foundation, Inc.\r\nThis is free software; see the source for copying conditions.  There is NO\r\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\r\n\r\n"
+        },
+        {
+          "tag": "probe_gcc:C:\\strawberry\\c\\bin\\gcc.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\gcc.exe",
+            "--version"
+          ],
+          "rc": 0,
+          "output_tail": "gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0\r\nCopyright (C) 2023 Free Software Foundation, Inc.\r\nThis is free software; see the source for copying conditions.  There is NO\r\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\r\n\r\n"
+        },
+        {
+          "tag": "compile:stubs.o",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:\\strawberry\\c\\libexec\\gcc\\x86_64-w64-mingw32\\13.1.0\\",
+            "-std=legacy",
+            "-ffree-form",
+            "-ffree-line-length-none",
+            "-I",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+            "-c",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests\\A6_HARNESS_STUBS.F90",
+            "-o",
+            "stubs.o"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "compile:stubw.o",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:\\strawberry\\c\\libexec\\gcc\\x86_64-w64-mingw32\\13.1.0\\",
+            "-std=legacy",
+            "-ffree-form",
+            "-ffree-line-length-none",
+            "-I",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+            "-c",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests\\A6_HARNESS_STUB_IWRITE.F90",
+            "-o",
+            "stubw.o"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "compile:restart.o",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:\\strawberry\\c\\libexec\\gcc\\x86_64-w64-mingw32\\13.1.0\\",
+            "-std=legacy",
+            "-ffixed-form",
+            "-ffixed-line-length-132",
+            "-I",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+            "-c",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\restart_variant\\f42_mixed_uel_restart_aware_v1.for",
+            "-o",
+            "restart.o"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "compile:gate.o",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:\\strawberry\\c\\libexec\\gcc\\x86_64-w64-mingw32\\13.1.0\\",
+            "-std=legacy",
+            "-ffixed-form",
+            "-ffixed-line-length-132",
+            "-I",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+            "-c",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\hold_gate_candidate\\f42_mixed_uel_hold_gate_v1.for",
+            "-o",
+            "gate.o"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "compile:frozen.o",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:\\strawberry\\c\\libexec\\gcc\\x86_64-w64-mingw32\\13.1.0\\",
+            "-std=legacy",
+            "-ffixed-form",
+            "-ffixed-line-length-132",
+            "-I",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+            "-c",
+            "D:\\Master thesis\\Adaptive remeshing\\models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+            "-o",
+            "frozen.o"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "compile:driver.o",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:\\strawberry\\c\\libexec\\gcc\\x86_64-w64-mingw32\\13.1.0\\",
+            "-std=legacy",
+            "-ffree-form",
+            "-ffree-line-length-none",
+            "-I",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+            "-c",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests\\A6_T43_DRIVER.F90",
+            "-o",
+            "driver.o"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "COMPILE_RCS",
+          "rc": {
+            "stubs.o": 0,
+            "stubw.o": 0,
+            "restart.o": 0,
+            "gate.o": 0,
+            "frozen.o": 0,
+            "driver.o": 0
+          }
+        },
+        {
+          "tag": "link_gfortran:a6_restart.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:\\strawberry\\c\\libexec\\gcc\\x86_64-w64-mingw32\\13.1.0\\",
+            "stubs.o",
+            "restart.o",
+            "driver.o",
+            "-o",
+            "a6_restart.exe"
+          ],
+          "rc": 1,
+          "output_tail": "C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: error: C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/lib/../lib/crt2.o: lseek: Bad file descriptor\r\ncollect2.exe: error: ld returned 1 exit status\n"
+        },
+        {
+          "tag": "link_gcc_driver:a6_restart.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\gcc.exe",
+            "stubs.o",
+            "restart.o",
+            "driver.o",
+            "-o",
+            "a6_restart.exe",
+            "-lgfortran",
+            "-lquadmath",
+            "-lm"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "link_gfortran:a6_gate.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:\\strawberry\\c\\libexec\\gcc\\x86_64-w64-mingw32\\13.1.0\\",
+            "stubs.o",
+            "stubw.o",
+            "gate.o",
+            "driver.o",
+            "-o",
+            "a6_gate.exe"
+          ],
+          "rc": 1,
+          "output_tail": "C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: error: C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/lib/../lib/crt2.o: lseek: Bad file descriptor\r\ncollect2.exe: error: ld returned 1 exit status\n"
+        },
+        {
+          "tag": "link_gcc_driver:a6_gate.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\gcc.exe",
+            "stubs.o",
+            "stubw.o",
+            "gate.o",
+            "driver.o",
+            "-o",
+            "a6_gate.exe",
+            "-lgfortran",
+            "-lquadmath",
+            "-lm"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "link_gfortran:a6_frozen.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:\\strawberry\\c\\libexec\\gcc\\x86_64-w64-mingw32\\13.1.0\\",
+            "stubs.o",
+            "stubw.o",
+            "frozen.o",
+            "driver.o",
+            "-o",
+            "a6_frozen.exe"
+          ],
+          "rc": 1,
+          "output_tail": "C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: error: C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/lib/../lib/crt2.o: lseek: Bad file descriptor\r\ncollect2.exe: error: ld returned 1 exit status\n"
+        },
+        {
+          "tag": "link_gcc_driver:a6_frozen.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\gcc.exe",
+            "stubs.o",
+            "stubw.o",
+            "frozen.o",
+            "driver.o",
+            "-o",
+            "a6_frozen.exe",
+            "-lgfortran",
+            "-lquadmath",
+            "-lm"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "LINK_RCS",
+          "rc": {
+            "a6_restart.exe": 0,
+            "a6_gate.exe": 0,
+            "a6_frozen.exe": 0
+          }
+        }
+      ],
+      "verdict": "PASS",
+      "note": "gfortran 13.2.0 front end (its f951 lives in the 13.1.0 libexec path, so -B is required); linking via the gfortran driver fails in this sandbox (collect2 'lseek: Bad file descriptor' on crt2.o) and the C driver with -lgfortran is used instead.  Abaqus 2024 ships its own Intel Fortran build environment; this gfortran compile is a syntax/type check plus the test executable build, not the production compilation."
+    },
+    "T43-03_deterministic_initialisation": {
+      "requirement": "Exercise deterministic initialization for fresh analysis and restart-specific lifecycle events.",
+      "fresh_exit_code": 0,
+      "after_lop0_stage_and_nrec": [
+        "1",
+        "0"
+      ],
+      "after_lop0_max_abs_state": [
+        "0.0000000000000000E+00",
+        "0.0000000000000000E+00",
+        "0.0000000000000000E+00"
+      ],
+      "rlc_after_fresh": [
+        "RLC fresh 1 0 0 0 6 1 1 1 1"
+      ],
+      "evidence": "LOP=0 sets RL_STAGE=1 and zeroes every process-local array (max|SV_H_COMMITTED| = max|SV_PHASE_COMMITTED| = max|SV_E_FRAC| = 0); nothing is left to retained or compiler-defined memory.",
+      "verdict": "PASS",
+      "restart_lop4": {
+        "exit_code": 0,
+        "after_lop4_stage_nrec": [
+          "2",
+          "6"
+        ],
+        "rlc": [
+          "RLC after_lop4 2 6 0 0 0 1 1 1 0"
+        ],
+        "verdict": "PASS"
+      },
+      "restart_lop0_then_lop4": {
+        "exit_code": 0,
+        "inherited_state_identical": true,
+        "verdict": "PASS"
+      }
+    },
+    "T43-04_quad_restoration_four_gp": {
+      "requirement": "Demonstrate quad history restoration at all four integration points.",
+      "committed_H_fresh": {
+        "1": [
+          0.0009855871327324065,
+          0.00031741038900983233,
+          0.00028423979034451633,
+          0.0009254934571440137
+        ],
+        "2": [
+          0.0009855871327324065,
+          0.00031741038900983233,
+          0.00028423979034451633,
+          0.0009254934571440137
+        ],
+        "3": [
+          0.0009855871327324065,
+          0.00031741038900983233,
+          0.00028423979034451633,
+          0.0009254934571440137
+        ],
+        "4": [
+          0.0009855871327324065,
+          0.00031741038900983233,
+          0.00028423979034451633,
+          0.0009254934571440137
+        ]
+      },
+      "committed_H_restored": {
+        "1": [
+          0.0009855871327324065,
+          0.00031741038900983233,
+          0.00028423979034451633,
+          0.0009254934571440137
+        ],
+        "2": [
+          0.0009855871327324065,
+          0.00031741038900983233,
+          0.00028423979034451633,
+          0.0009254934571440137
+        ],
+        "3": [
+          0.0009855871327324065,
+          0.00031741038900983233,
+          0.00028423979034451633,
+          0.0009254934571440137
+        ],
+        "4": [
+          0.0009855871327324065,
+          0.00031741038900983233,
+          0.00028423979034451633,
+          0.0009254934571440137
+        ]
+      },
+      "bit_identical": true,
+      "all_four_gp_distinct_per_element": true,
+      "verdict": "PASS"
+    },
+    "T43-05_triangle_sentinel_restoration": {
+      "requirement": "Demonstrate triangle history restoration using the authenticated terminal layout, including a sentinel case where damage and history differ substantially.",
+      "sentinel": "transferred tri damage d_avg = 0.9375 ; transferred tri history H = 1.1472446e-05 * physidx",
+      "detail": {
+        "5": {
+          "H_restored": [
+            0.0006491826923076922,
+            5.736223e-05,
+            5.736223e-05,
+            0.0
+          ],
+          "d_restored": 0.95635
+        },
+        "6": {
+          "H_restored": [
+            0.0006491826923076922,
+            6.8834676e-05,
+            6.8834676e-05,
+            0.0
+          ],
+          "d_restored": 0.95635
+        }
+      },
+      "note": "The variant restores H from the accepted-increment snapshot, never from SVARS, so the JTYPE=3 terminal layout (SVARS(7)=d_avg) cannot be confused with H. The driver's SVARS dump shows that after one call SVARS(7) holds 9.5635e-01 = d_avg while SVARS(8),(9),(16) hold the call-time trial H, reproducing the ORCH43-A6-05 asymmetry.",
+      "verdict": "PASS"
+    },
+    "T43-06_rejection_cases": {
+      "requirement": "Reject missing state records, wrong mesh identity, wrong element type, nonfinite values, malformed arrays and corrupted snapshot hashes.",
+      "cases": {
+        "missing_snapshot": {
+          "input_condition": "missing_snapshot",
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            " A6-RESTORE: snapshot missing, IOSTAT=           2",
+            " A6-FATAL: UEL entered before deterministic lifecycle, stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        },
+        "truncated_snapshot": {
+          "input_condition": "truncated_snapshot",
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            " A6-RESTORE: H record unreadable, IOSTAT=        5017",
+            " A6-FATAL: UEL entered before deterministic lifecycle, stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        },
+        "corrupted_digest": {
+          "input_condition": "corrupted_digest",
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            " A6-RESTORE: snapshot digest mismatch",
+            " A6-FATAL: UEL entered before deterministic lifecycle, stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        },
+        "wrong_magic": {
+          "input_condition": "wrong_magic",
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            " A6-RESTORE: wrong magic/version",
+            " A6-FATAL: UEL entered before deterministic lifecycle, stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        },
+        "nonfinite_value": {
+          "input_condition": "nonfinite_value",
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            " A6-RESTORE: invalid snapshot values, count=           1",
+            " A6-FATAL: UEL entered before deterministic lifecycle, stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        },
+        "wrong_element_type": {
+          "input_condition": "wrong_element_type",
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            "A6-RESTORE: accepted committed snapshot authenticated, records=       6 step=   1 inc=     1 t=  0.10000000E+00 digest=F6C4E98FAA137AB0",
+            " A6-FATAL: tri/record type mismatch, PHYS           5  etype=           3",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        },
+        "missing_state_record": {
+          "input_condition": "missing_state_record",
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            "A6-RESTORE: accepted committed snapshot authenticated, records=       3 step=   1 inc=     1 t=  0.10000000E+00 digest=7ECC695547F72149",
+            " A6-FATAL: missing state record, PHYSIDX=           4  RL_NREC=           3",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        },
+        "wrong_mesh_identity": {
+          "input_condition": "restart with shifted element coordinates vs the snapshot",
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            "A6-RESTORE: accepted committed snapshot authenticated, records=       6 step=   1 inc=     1 t=  0.10000000E+00 digest=F634E98FAA137AB0",
+            " A6-FATAL: mesh identity mismatch, PHYSIDX=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        }
+      },
+      "verdict": "PASS"
+    },
+    "T43-07_repeated_calls_cutback_commit": {
+      "requirement": "Exercise repeated UEL calls, Newton iterations, retries, cutback and accepted increment commit without unintended history reset.",
+      "two_increment_reference_state": {
+        "1": [
+          0.003942348530929626,
+          0.00126964155603933,
+          0.0011369591613780662,
+          0.0037019738285760558
+        ],
+        "2": [
+          0.003942348530929627,
+          0.00126964155603933,
+          0.0011369591613780662,
+          0.0037019738285760558
+        ],
+        "3": [
+          0.003942348530929627,
+          0.0012696415560393298,
+          0.0011369591613780662,
+          0.0037019738285760558
+        ],
+        "4": [
+          0.003942348530929627,
+          0.00126964155603933,
+          0.0011369591613780662,
+          0.0037019738285760558
+        ],
+        "5": [
+          0.0025967307692307687,
+          5.736223e-05,
+          5.736223e-05,
+          0.0
+        ],
+        "6": [
+          0.0025967307692307687,
+          6.8834676e-05,
+          6.8834676e-05,
+          0.0
+        ]
+      },
+      "two_increment_with_cutback_state": {
+        "1": [
+          0.003942348530929626,
+          0.00126964155603933,
+          0.0011369591613780662,
+          0.0037019738285760558
+        ],
+        "2": [
+          0.003942348530929627,
+          0.00126964155603933,
+          0.0011369591613780662,
+          0.0037019738285760558
+        ],
+        "3": [
+          0.003942348530929627,
+          0.0012696415560393298,
+          0.0011369591613780662,
+          0.0037019738285760558
+        ],
+        "4": [
+          0.003942348530929627,
+          0.00126964155603933,
+          0.0011369591613780662,
+          0.0037019738285760558
+        ],
+        "5": [
+          0.0025967307692307687,
+          5.736223e-05,
+          5.736223e-05,
+          0.0
+        ],
+        "6": [
+          0.0025967307692307687,
+          6.8834676e-05,
+          6.8834676e-05,
+          0.0
+        ]
+      },
+      "identical": true,
+      "rlc_with_cutback": [
+        "RLC fresh 1 0 0 0 6 1 2 1 1"
+      ],
+      "note": "LOP=1 is re-delivered for the failed increment (documented cutback behaviour) and re-seeds trial from committed; because the variant's per-element restoration is guarded by RL_SEEN(PHYSIDX) and only seeds trial=committed once, and because LOP=1 is idempotent, the accepted committed state equals the no-cutback reference exactly.",
+      "verdict": "PASS"
+    },
+    "T43-08_restoration_call_order_independence": {
+      "requirement": "Demonstrate phase/mechanical call-order consistency or prove that complete restoration occurs before either layer accesses shared state.",
+      "mechanism": "IRESTORE_STATE runs from UEXTERNALDB(LOP=4), i.e. at the beginning of the restart analysis, before any UEL call of any layer.  No restoration is performed inside a per-element call, so phase-first / mechanics-first / repeated-call order cannot change the restored state.",
+      "cases": {
+        "order_mech": {
+          "exit_code": 0,
+          "restored_state_identical": true
+        },
+        "order_repeat": {
+          "exit_code": 0,
+          "restored_state_identical": true
+        },
+        "order_phase": {
+          "exit_code": 0,
+          "restored_state_identical": true
+        }
+      },
+      "serial_only": true,
+      "verdict": "PASS"
+    },
+    "T43-09_fresh_behaviour_unchanged": {
+      "requirement": "Verify that fresh-analysis behavior remains unchanged on deterministic reference inputs.",
+      "method": "the same driver, same synthetic 6-element model and same increment sequence are linked once against the frozen CE8D5EDC object and once against the restart-aware variant; the full 12-element SVARS/HTRIAL/HCOMM/D/E image is compared byte-for-byte",
+      "frozen_exit": 0,
+      "variant_exit": 0,
+      "lines_compared": 60,
+      "identical": true,
+      "verdict": "PASS"
+    },
+    "T43-10_inprocess_gate_fail_closed": {
+      "requirement": "For the in-process gate candidate, demonstrate that each independently failed hold criterion prevents simulated forward-state evaluation.",
+      "cases": {
+        "clean_state_only_policy": {
+          "policy": 0,
+          "expected_step2_release": true,
+          "observed_step2_release": true,
+          "exit_code": 0,
+          "gate_lines": [
+            "A6-HOLD-GATE status=  0 armed=  0 policy=  0 unobservable=  2 flag=    0 nacc=     2 maxidx=       6 dE_rel=  0.121806E+01"
+          ],
+          "verdict": "PASS"
+        },
+        "strict_policy_default": {
+          "policy": 1,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE status=  0 armed=  1 policy=  1 unobservable=  2 flag=    0 nacc=     2 maxidx=       6 dE_rel=  0.121806E+01",
+            "A6-HOLD-GATE: FAILED, Step-2 refused. status=           0  KSTEP=           2  KINC=           1  JELEM=           8"
+          ],
+          "verdict": "PASS"
+        },
+        "criterion_C5_energy_decrease": {
+          "policy": 0,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE C5 FAIL energy decreased by   4.7944661614738090E-003",
+            "A6-HOLD-GATE status=  1 armed=  1 policy=  0 unobservable=  2 flag=  500 nacc=     2 maxidx=       6 dE_rel= -0.778194E+00",
+            "A6-HOLD-GATE: FAILED, Step-2 refused. status=           1  KSTEP=           2  KINC=           1  JELEM=           8"
+          ],
+          "verdict": "PASS"
+        },
+        "criterion_C4_damage_decrease": {
+          "policy": 0,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE C4 FAIL damage decreased count=           1",
+            "A6-HOLD-GATE status=  1 armed=  1 policy=  0 unobservable=  2 flag=  400 nacc=     2 maxidx=       6 dE_rel=  0.121806E+01",
+            "A6-HOLD-GATE: FAILED, Step-2 refused. status=           1  KSTEP=           2  KINC=           1  JELEM=           8"
+          ],
+          "verdict": "PASS"
+        },
+        "criterion_C3_history_decrease": {
+          "policy": 0,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE C3 FAIL history decreased count=           1",
+            "A6-HOLD-GATE status=  1 armed=  1 policy=  0 unobservable=  2 flag=  300 nacc=     2 maxidx=       6 dE_rel=  0.121806E+01",
+            "A6-HOLD-GATE: FAILED, Step-2 refused. status=           1  KSTEP=           2  KINC=           1  JELEM=           8"
+          ],
+          "verdict": "PASS"
+        },
+        "criterion_C2_damage_bounds": {
+          "policy": 0,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE C2 FAIL out-of-bounds count=           1",
+            "A6-HOLD-GATE status=  1 armed=  1 policy=  0 unobservable=  2 flag=  200 nacc=     2 maxidx=       6 dE_rel=  0.121806E+01",
+            "A6-HOLD-GATE: FAILED, Step-2 refused. status=           1  KSTEP=           2  KINC=           1  JELEM=           8"
+          ],
+          "verdict": "PASS"
+        },
+        "criterion_C1_nonfinite": {
+          "policy": 0,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE C1 FAIL nonfinite count=           1",
+            "A6-HOLD-GATE status=  1 armed=  1 policy=  0 unobservable=  2 flag=  100 nacc=     2 maxidx=       6 dE_rel=  0.121806E+01",
+            "A6-HOLD-GATE: FAILED, Step-2 refused. status=           1  KSTEP=           2  KINC=           1  JELEM=           8"
+          ],
+          "verdict": "PASS"
+        },
+        "gate_not_evaluated": {
+          "policy": 0,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE: not evaluated before Step-2; fail-closed. KSTEP=           2"
+          ],
+          "verdict": "PASS"
+        }
+      },
+      "note": "HG_POLICY=1 (STRICT, candidate default) never releases Step 2 because the force-continuity and residual criteria are not observable at any in-process callback boundary (HG_NAVAIL=2) -> the candidate degenerates to a hold-only job.  HG_POLICY=0 (STATE_ONLY) is a diagnostic mode used only to show that each observable criterion independently blocks.",
+      "verdict": "PASS"
+    },
+    "T43-11_synthetic_boundary_declaration": {
+      "requirement": "Distinguish synthetic lifecycle tests from actual Abaqus runtime qualification. Do not report synthetic restoration success as proof of native restart compatibility.",
+      "classification": "SYNTHETIC",
+      "what_is_proved": [
+        "the Fortran sources compile in fixed form without error (gfortran 13.2.0)",
+        "the lifecycle state machine (LOP=0 / LOP=4 / LOP=5 / LOP=6 / LOP=3 / LOP=1 / LOP=2) behaves deterministically on synthetic callbacks",
+        "the accepted-increment snapshot round-trips bit-exactly for quad (4 GP) and triangle states",
+        "every malformed/mismatched snapshot is rejected and the job is aborted fail-closed",
+        "the fresh-analysis response is byte-identical to the frozen UEL on the same synthetic inputs"
+      ],
+      "what_is_NOT_proved": [
+        "that Abaqus 2024 actually delivers LOP=4 (and whether it also delivers LOP=0) in a *RESTART, READ job",
+        "that Abaqus restores SVARS and the nodes/DOFs across restart for this UEL",
+        "that UEXTERNALDB is invoked at all during a datacheck run",
+        "that the sequential unformatted snapshot record layout is byte-compatible between the Abaqus Intel Fortran build and this gfortran build",
+        "any physical/numerical result"
+      ],
+      "verdict": "DECLARED"
+    },
+    "SUMMARY": {
+      "verdicts": {
+        "T43-01_frozen_digest_preserved": "PASS",
+        "T43-02_compile": "PASS",
+        "T43-03_deterministic_initialisation": "PASS",
+        "T43-04_quad_restoration_four_gp": "PASS",
+        "T43-05_triangle_sentinel_restoration": "PASS",
+        "T43-06_rejection_cases": "PASS",
+        "T43-07_repeated_calls_cutback_commit": "PASS",
+        "T43-08_restoration_call_order_independence": "PASS",
+        "T43-09_fresh_behaviour_unchanged": "PASS",
+        "T43-10_inprocess_gate_fail_closed": "PASS",
+        "T43-11_synthetic_boundary_declaration": "DECLARED"
+      },
+      "n_pass": 10,
+      "n_fail": 0,
+      "all_pass": true
+    }
+  }
+}

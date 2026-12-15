@@ -1,0 +1,645 @@
+{
+ "record": "A6_C07_ALT_A1_RC03_EXPERIMENTAL_FREEZE_V3",
+ "operation_id": "A6_C07_ALT_A1_RC03_HARDENING_AND_EXPERIMENTAL_FREEZE_V3",
+ "executor_agent": "AGENT_06",
+ "prepared_utc_date": "2026-12-15",
+ "review_consumed": {
+  "handoff_id": "HND-C22R-ORCH48-20261215-001",
+  "file": "project_coordination/bridge_thesis_review/HND-C22R-ORCH48-20261215-001.validated-response.json",
+  "decision": "APPROVE",
+  "findings_addressed": [
+   "ORCH48-A6-01",
+   "ORCH48-A6-02",
+   "ORCH48-A6-03",
+   "ORCH48-A6-04",
+   "ORCH48-A6-05",
+   "ORCH48-A6-06",
+   "ORCH48-A6-07",
+   "ORCH48-A6-08",
+   "ORCH48-A6-09",
+   "ORCH48-A6-10",
+   "next_instruction_to_antigravity"
+  ]
+ },
+ "boundary": "OFFLINE_ONLY: 0 PBS, 0 solver runs, 0 SSH, no staging, no commit, no PAD, no production edit, no deck change. Frozen production UEL CE8D5EDC verified byte-identical before and after. The superseded C1364CE1 source is byte-preserved and is NOT modified.",
+ "pbs_consumed": 0,
+ "solver_runs": 0,
+ "overall_verdicts": {
+  "rc03_hardening": "IMPLEMENTED_IN_A_NEW_IDENTITY: explicit authenticated fresh-versus-restart execution mode; no constitutively active UEL evaluation in restart mode until restoration completes; every missing/invalid/stale/incomplete/incompatible restart state terminates deterministically; the silent zero-state path is closed and the closure is demonstrated against the superseded source.",
+  "experimental_identity": "NEW SHA-256; never associated with CE8D5EDC or C1364CE1",
+  "fresh_analysis_equivalence": "PASS: frozen-versus-RC03 response is bit-identical over SVARS, RHS, AMATRIX, ENERGY, committed state and the energy CSV for quad and tri elements, over accepted-increment and cutback sequences",
+  "snapshot_and_restart_binding": "IMPLEMENTED_AND_OFFLINE_TESTED: committed-only accepted terminal state, step/increment/time binding, all 16335 physical elements, unique element identities, element-type masks, mesh-digest coverage, value digest, full-file byte accounting, measured record-marker fingerprint, finalised self-digested receipt manifest published last, and explicit verification of the resolved restoration path",
+  "rc01_status": "CLOSED_AT_ARCHITECTURAL_LEVEL_ONLY - NOT PHYSICALLY RESOLVED (ORCH48-A6-02)",
+  "physical_case3_result": "NONE - no physical result is claimed or produced by this operation",
+  "production_uel_replaced": false,
+  "production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+ },
+ "identity_summary": {
+  "frozen_production_uel": {
+   "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+   "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+   "bytes": 29722,
+   "lines": 907,
+   "modified": false
+  },
+  "superseded_experimental_v1": {
+   "path": "restart_variant/f42_mixed_uel_restart_aware_v1.for",
+   "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+   "bytes": 52329,
+   "lines": 1465,
+   "modified": false,
+   "status": "SUPERSEDED_HISTORY__MUST_NOT_RUN"
+  },
+  "experimental_rc03_v3": {
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+   "sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "bytes": 84019,
+   "lines": 2385,
+   "status": "EXPERIMENTAL_CANDIDATE__OFFLINE_TESTED__NOT_QUALIFIED_FOR_EXECUTION"
+  },
+  "source_diff_frozen_to_rc03_v3": {
+   "path": "A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_RC03_V3_V1.diff",
+   "sha256": "BB0295815E9AF2297F8093945DB6B5B7451DE3B49B598BBFCE30287499F16CC3",
+   "bytes": 63485,
+   "frozen_lines_removed_or_replaced": 54,
+   "removed_outside_allowed_regions": 0
+  },
+  "hold_only_deck": {
+   "sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "bytes": 7163153,
+   "lines": 114497,
+   "modified": false
+  },
+  "forward_restart_input_spec": {
+   "sha256": "818103B3CBC9FA436AB1656C34011CB607D68D267EDC1EA27C9CDDE2F174D224",
+   "bytes": 474,
+   "lines": 20,
+   "materialised": false
+  },
+  "hold_gate_candidate": {
+   "sha256": "EC8A4B032CE46F0FAEEDF1CC32BB6B52913D3EA66A69B9A59C7B02B1528B9DD6",
+   "modified": false
+  },
+  "new_contract_files": {
+   "mode_descriptor": "cb_exec_mode_v2.txt (written by the controller into GETOUTDIR)",
+   "snapshot_payload": "cb_committed_state_v2.bin",
+   "publication_token": "cb_hold_receipt_v2.manifest",
+   "physical_element_count": 16335,
+   "expected_snapshot_bytes_formula": "156 + 88*NREC + 22*marker_bytes"
+  }
+ },
+ "rc03_fixes": [
+  {
+   "id": "RC03-A",
+   "finding": "ORCH48-A6-03",
+   "requirement": "explicitly authenticated fresh-versus-restart execution mode",
+   "implementation": "IAUTH_MODE authenticates the positional ASCII descriptor cb_exec_mode_v2.txt in GETOUTDIR (magic 'A6EXECMODE v2', mode=FRESH|RESTART, job=<name>, pred=<name>|NONE, nphys=<n>, pred_dir=SAME|NONE|<abs>). Any missing, malformed or contradictory descriptor leaves the lifecycle unauthenticated, sets RL_FAIL=51 and arms the UEL-side abort. FRESH and RESTART are mutually exclusive in the UEL guard (stage 1 <-> mode 1, stage 2 <-> mode 2); a contradiction terminates.",
+   "offline_evidence": [
+    "T03",
+    "T05 (5 subcases)"
+   ]
+  },
+  {
+   "id": "RC03-B",
+   "finding": "ORCH48-A6-03",
+   "requirement": "in restart mode prohibit every constitutively active UEL evaluation until restoration completed successfully",
+   "implementation": "in RESTART mode LOP=0 no longer selects the fresh lifecycle: it sets stage 10 (awaiting restoration) and initialises nothing. Only a fully validated LOP=4 restoration moves the lifecycle to stage 2. The UEL guard rejects every stage other than 1 or 2, so stage 3 (restoring) and stage 10 (awaiting) are hard stops; LOP=1/2/5 before restoration set RL_FAIL and arm the abort.",
+   "offline_evidence": [
+    "T04",
+    "T06 (uel_event_lop1_before_restore, accepted_commit_before_restore, step_start_before_restore, duplicate_lop4_restart_begin)"
+   ]
+  },
+  {
+   "id": "RC03-C",
+   "finding": "ORCH48-A6-03",
+   "requirement": "close the silent zero-committed-state path",
+   "implementation": "two independent closures. (1) RESTART-declared jobs can never reach the fresh lifecycle (RC03-B). (2) A FRESH-declared job whose first constitutively active UEL evaluation occurs in a step other than step 1 is terminated (the only step of a *RESTART, READ input is Step 2), and a FRESH-declared job refuses to run when an accepted hold receipt manifest is already present in the working directory. Demonstrated before/after against the superseded C1364CE1 source.",
+   "offline_evidence": [
+    "T04 (v1 evaluates the constitutive response with an all-zero state; RC-03 terminates)",
+    "T05 (fresh_declared_first_evaluation_at_kstep2, fresh_declared_with_receipt_present)"
+   ]
+  },
+  {
+   "id": "RC03-D",
+   "finding": "ORCH48-A6-03 / ORCH48-A6-06",
+   "requirement": "missing, invalid, stale, incomplete or incompatible restart state terminates deterministically",
+   "implementation": "single fail-closed mechanism: IRESTORE_STATE sets RL_FAIL to a distinct code and arms RL_ARMED; the first constitutively active UEL evaluation then calls XIT (XIT is deliberately NOT called from UEXTERNALDB, per the Abaqus reference). The first recorded failure code is never overwritten by a later event.",
+   "offline_evidence": [
+    "T06 (32 subcases, all exit 42 with a distinct code)"
+   ]
+  },
+  {
+   "id": "RC03-E",
+   "finding": "ORCH48-A6-06",
+   "requirement": "accepted-terminal-state snapshot contract with committed (not trial) state, atomic publication and full integrity",
+   "implementation": "snapshot v2: header (magic/version/NREC/MAXIDX/step/inc/measured marker size/declared nphys/step+total time/hold job), H(4 GP), d, E_frac, E_elas, psi_f, psi_e, explicit element-identity record 1..NREC, element-type masks, per-element mesh digest, and a trailer (A6CBSTATE_v2END, NREC, 64-bit value digest, evaluated count). Only SV_*_COMMITTED are written. Publication is gated on: accepted increment present (step/inc >= 1), complete coverage (MAXIDX == declared nphys), every physical element actually evaluated (non-zero mesh digest), exact full-file byte accounting, and a full re-read + re-validation of the payload. The finalised, self-digested ASCII receipt manifest cb_hold_receipt_v2.manifest is written LAST and is the publication token; a torn payload or a torn receipt is refused.",
+   "offline_evidence": [
+    "T07 (hold_publication, committed_not_trial, no_publication_without_accepted_increment, repeated_publication_is_a_noop, restart_lifecycle_does_not_overwrite_predecessor)"
+   ],
+   "known_limitation": "Fortran 77 offers no portable atomic rename; publication is therefore token-based rather than rename-based. The controller must additionally record and re-verify the external sha256 of both files."
+  },
+  {
+   "id": "RC03-F",
+   "finding": "ORCH48-A6-07",
+   "requirement": "verify the actually resolved restoration path instead of assuming GETOUTDIR identifies the predecessor directory",
+   "implementation": "the restoration directory is resolved explicitly: GETOUTDIR when the descriptor declares pred_dir=SAME, otherwise the declared absolute pred_dir. The resolved receipt and snapshot paths are logged, and IRCPT_CROSS requires the receipt's declared dir and snapshot_path to equal the resolved paths exactly. A predecessor pair that has been moved without republishing its declared location is refused (code 39).",
+   "offline_evidence": [
+    "T08 (explicit_predecessor_directory_restore, where GETOUTDIR is a different empty directory)",
+    "T06 (resolved_predecessor_path_mismatch)"
+   ]
+  },
+  {
+   "id": "RC03-G",
+   "finding": "ORCH48-A6-06",
+   "requirement": "compiler-format compatibility",
+   "implementation": "PROBE_MARKER writes a known 32-byte sequential-unformatted record and measures the resulting file size, so the record-marker size (4 or 8 bytes) is measured rather than assumed. The measured value is bound into the snapshot header and into the receipt (marker_bytes) and is re-measured by the consumer; a mismatch is refused (codes 28 and 61).",
+   "offline_evidence": [
+    "T03 (marker_bytes_measured = 4)",
+    "T06 (compiler_format_marker_mismatch, receipt_marker_bytes_mismatch)"
+   ]
+  },
+  {
+   "id": "RC03-H",
+   "finding": "ORCH48-A6-07",
+   "requirement": "bind the snapshot and the restart files to the accepted hold receipt, oldjob identity, mesh, source and terminal increment",
+   "implementation": "the receipt binds hold_job (oldjob identity), nrec/nphys_decl (16335), step (must be 1), inc, step_time, total_time, file_bytes, marker_bytes, the 64-bit value digest, the producing directory and the full snapshot path, plus a manifest self-digest over all of those lines and the ENDOFRECEIPT sentinel. The consumer re-derives the digest from the payload it actually read and cross-checks every field; the mode descriptor supplies the expected oldjob name (pred=).",
+   "offline_evidence": [
+    "T06 (receipt_oldjob_mismatch, receipt_nrec_mismatch, receipt_digest_mismatch, receipt_file_bytes_mismatch, receipt_marker_bytes_mismatch, receipt_step_mismatch, receipt_inc_mismatch, receipt_self_digest_mismatch, receipt_not_finalised_no_end_sentinel, receipt_wrong_magic, receipt_missing)"
+   ]
+  }
+ ],
+ "snapshot_and_restart_contracts_ORCH48_A6_06_07": {
+  "committed_not_trial": {
+   "mechanism": "IWRITE_SNAPSHOT writes SV_H_COMMITTED / SV_PHASE_COMMITTED / SV_E_* / SV_PSI_* only; trial state and SVARS are never read.",
+   "proof": "the driver multiplies SV_H_TRIAL and shifts SV_PHASE_TRIAL after the accepted commit and before LOP=6; the published snapshot is byte-identical to the clean run (sha256 equality).",
+   "evidence": "PASS"
+  },
+  "binds_completed_hold_step_and_increment": {
+   "mechanism": "the writer refuses unless RL_WSTEP >= 1 and RL_WINC >= 1, which are set only by the accepted-increment (LOP=2) commit; the values are written into the header and the receipt, and the consumer requires step == 1 and step/inc equal on both sides.",
+   "evidence": [
+    {
+     "magic": "A6CBSTATE_v2",
+     "iver": 2,
+     "nrec": 6,
+     "maxidx": 6,
+     "step": 1,
+     "inc": 1,
+     "marker_bytes": 4,
+     "nphys_declared": 6,
+     "t_step": 0.1,
+     "t_total": 0.1,
+     "hold_job": "HOLD1"
+    },
+    "T06 receipt_step_mismatch / receipt_inc_mismatch / degenerate_step_increment"
+   ]
+  },
+  "covers_all_16335_physical_elements": {
+   "mechanism": "MAXIDX must equal the declared nphys from the mode descriptor, and every physical index 1..MAXIDX must carry a non-zero mesh digest (set only when that element was actually evaluated). The element-identity record must be exactly 1..NREC.",
+   "offline_scaling_note": "the offline model has 6 physical elements, so the count check was exercised as 6/6 and 6/7 and 5/6; the C07 value is nphys=16335 in every stage manifest and in the mode descriptor contract.",
+   "evidence": [
+    "T06 declared_nphys_mismatch(25), incomplete_mesh_digest_coverage(24), non_unique_element_identity(22)",
+    "T07 element_identity_record / mesh_digest_all_nonzero"
+   ]
+  },
+  "not_overwritable_by_stale_failed_or_incomplete_lifecycle_callback": {
+   "mechanism": "LOP=6/LOP=3 publish at most once (RL_SNAPDONE is latched); a restored lifecycle never publishes (stage 2 refuses explicitly); a lifecycle without an accepted increment refuses to publish; a fresh job refuses to start next to an existing receipt.",
+   "evidence": [
+    "T07 repeated_publication_is_a_noop, no_publication_without_accepted_increment, restart_lifecycle_does_not_overwrite_predecessor",
+    "T05 fresh_declared_with_receipt_present"
+   ]
+  },
+  "atomic_publication": {
+   "mechanism": "payload written and closed, then re-read and fully re-validated, then the self-digested receipt manifest is written LAST as the publication token, terminated by ENDOFRECEIPT.",
+   "limitation": "no portable rename primitive in Fortran 77; token-based publication is used and documented.",
+   "evidence": "T06 receipt_not_finalised_no_end_sentinel(34), receipt_self_digest_mismatch(33), trailing_data_after_trailer(27), bad_trailer_sentinel(21)"
+  },
+  "full_file_integrity": {
+   "checks": [
+    "header magic/version",
+    "trailer sentinel",
+    "NREC == MAXIDX == nphys",
+    "record count",
+    "64-bit value digest over every number and identity",
+    "no trailing data after the trailer (a further read must fail)",
+    "exact byte accounting 156 + 88*NREC + 22*marker",
+    "measured record-marker fingerprint",
+    "non-finite / out-of-domain value screen",
+    "H >= 0 structural invariant of the frozen formulation"
+   ],
+   "external_layer": "the controller computes and binds the file sha256 in the execution receipt"
+  },
+  "element_types": "per-physical-element element-type bitmask recorded and range-checked globally and per element",
+  "mesh_digest": "per-physical-element 64-bit coordinate/node digest, saved in the hold and re-derived at the first forward evaluation",
+  "oldjob_identity": "receipt hold_job must equal the mode descriptor pred= (the pinned stage-2 hold job name)",
+  "source_and_executable_environment_binding": [
+   "the manifests pin the exact UEL sha256, the source-diff sha256, the forward deck sha256 and the mode-descriptor sha256",
+   "the source measures the sequential-unformatted record-marker size of the active build and binds it",
+   "hold and forward must use the same Abaqus release, precision and compiler environment (restart files are release-format stamped)"
+  ],
+  "terminal_increment": "step/inc/step_time/total_time are recorded by the accepted-increment commit, carried in the snapshot header and the receipt, and cross-checked on the consumer side",
+  "immutable_manifest": "cb_hold_receipt_v2.manifest is ASCII, self-digested and ENDOFRECEIPT-terminated; the controller must never edit it"
+ },
+ "fresh_analysis_equivalence_ORCH48_A6_05": {
+  "criterion": "registered equivalence criterion applied: BIT-IDENTICAL element response on the deterministic synthetic model. The same driver links once against the frozen CE8D5EDC object and once against the RC-03 source; every element's SVARS(1..18), RHS, AMATRIX and ENERGY are dumped as exact IEEE-754 bit patterns (Z16) and compared byte-for-byte, together with the committed H/d image and the energy CSV.",
+  "model": "4 quad phase + 2 tri phase + 4 quad mech + 2 tri mech (6 physical elements)",
+  "cases": {
+   "fresh1": {
+    "frozen_exit": 0,
+    "v3_exit": 0,
+    "eq_lines_compared": 145,
+    "svars_rhs_tangent_energy_hex_identical": true,
+    "committed_state_identical": true,
+    "energy_csv_identical": true,
+    "identical": true,
+    "verdict": "PASS"
+   },
+   "fresh2": {
+    "frozen_exit": 0,
+    "v3_exit": 0,
+    "eq_lines_compared": 145,
+    "svars_rhs_tangent_energy_hex_identical": true,
+    "committed_state_identical": true,
+    "energy_csv_identical": true,
+    "identical": true,
+    "verdict": "PASS"
+   },
+   "fresh2cb": {
+    "frozen_exit": 0,
+    "v3_exit": 0,
+    "eq_lines_compared": 145,
+    "svars_rhs_tangent_energy_hex_identical": true,
+    "committed_state_identical": true,
+    "energy_csv_identical": true,
+    "identical": true,
+    "verdict": "PASS"
+   }
+  },
+  "lines_compared_per_case": 145,
+  "discrepancies": [],
+  "verdict": "PASS",
+  "note": "this establishes source-level numerical identity of the constitutive response on synthetic inputs. It does not establish native Abaqus equivalence of a restarted analysis."
+ },
+ "indicator_provenance_and_riks_ORCH48_A6_09_10": {
+  "audit_record": {
+   "path": "A6_INDICATOR_PROVENANCE_AND_RIKS_RESTART_AUDIT_V3.json",
+   "sha256": "906647E1CD6D500472DBB6848A807FDEBFDC6D7700E03858179F0C0CF59E50BF",
+   "bytes": 8838
+  },
+  "summary": [
+   "F1852 damage-envelope driver preserved; detector remains OBSERVATION_ONLY; no future crack corridor seeding.",
+   "MISESERI/MISESAVG removed from the restart *ELEMENT OUTPUT request (fatal in a *RESTART, READ analysis); retained in the hold-only deck; no unqualified indicator substituted.",
+   "RIKS audit re-stated: LPF is the load proportionality factor, NOT the cumulative arc length; lambda = 0 at the restarted accepted hold equilibrium; OP=MOD modifies only N_RP u2; the 16 *EQUATION MPCs and N_RP are restored model data; the first accepted forward increment must start from the hold state."
+  ]
+ },
+ "regression_test_summary": {
+  "new_v3_matrix": {
+   "script": "offline_tests/run_c07_rc03_matrix_v3.py",
+   "record": {
+    "path": "A6_OFFLINE_TEST_RESULTS_V3_RC03.json",
+    "sha256": "C123B6CBFBB29DA136B79F106401721641D735B588F83F8CC409C23DBAB5D189",
+    "bytes": 55425
+   },
+   "tests": {
+    "T01_identity_and_scope": "PASS",
+    "T02_compile": "PASS",
+    "T03_fresh_authenticated_initialisation": "PASS",
+    "T04_rc03_silent_zero_state_path_closed": "PASS",
+    "T05_mode_authentication": "PASS",
+    "T06_restoration_rejection_matrix": "PASS",
+    "T07_snapshot_publication_and_provenance": "PASS",
+    "T08_restoration_roundtrip": "PASS",
+    "T09_fresh_analysis_equivalence": "PASS",
+    "T10_repeated_calls_cutback_order": "PASS",
+    "T11_inprocess_gate_unchanged": "PASS",
+    "T12_offline_boundary_declaration": "DECLARED"
+   },
+   "n_tests": 12,
+   "n_pass": 11,
+   "n_fail": 0,
+   "n_declared": 1,
+   "rejection_subcases": 32,
+   "mode_subcases": 5,
+   "all_pass": true
+  },
+  "existing_v1_matrix_replayed_unchanged": {
+   "script": "offline_tests/run_t43_matrix_replay_v1.py",
+   "record": {
+    "path": "A6_OFFLINE_TEST_RESULTS_V1_REPLAY.json",
+    "sha256": "858D66AB931F7098327FCD7C194D97E7B011CA90745AC464F2E598B7348A0369",
+    "bytes": 31238
+   },
+   "tests": {
+    "T43-01_frozen_digest_preserved": "PASS",
+    "T43-02_compile": "PASS",
+    "T43-03_deterministic_initialisation": "PASS",
+    "T43-04_quad_restoration_four_gp": "PASS",
+    "T43-05_triangle_sentinel_restoration": "PASS",
+    "T43-06_rejection_cases": "PASS",
+    "T43-07_repeated_calls_cutback_commit": "PASS",
+    "T43-08_restoration_call_order_independence": "PASS",
+    "T43-09_fresh_behaviour_unchanged": "PASS",
+    "T43-10_inprocess_gate_fail_closed": "PASS",
+    "T43-11_synthetic_boundary_declaration": "DECLARED"
+   },
+   "n_pass": 10,
+   "n_fail": 0,
+   "note": "the historical record A6_OFFLINE_TEST_RESULTS_V1.json is preserved byte-for-byte; the replay writes a new file"
+  },
+  "unexplained_failures": 0,
+  "toolchain": {
+   "gfortran": "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+   "gcc": "C:\\strawberry\\c\\bin\\gcc.exe",
+   "B_workaround": "C:\\strawberry\\c\\libexec\\gcc\\x86_64-w64-mingw32\\13.1.0\\"
+  },
+  "boundary": "every test in both matrices is SYNTHETIC source-level. No Abaqus solver, no PBS, no network, 0 solver runs."
+ },
+ "lifecycle_rollback_reservation_regression": {
+  "lifecycle": "T03 deterministic initialisation, T04 zero-state closure, T05 mode authentication, T06 32 rejection codes, T08 restoration round-trip, T10 repeated calls / cutback / order independence, T11 unchanged in-process gate",
+  "rollback": [
+   "the superseded C1364CE1 source is byte-preserved (it fails the RC-03 requirements and must not run)",
+   "the rejected mixed-identity package (A6_QUAL_V1_STAGE_MANIFESTS_V2) and its index sha 7A10C6E0 are preserved and must not run",
+   "the frozen production identity CE8D5EDC is untouched and is not substituted anywhere",
+   "the prior records A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_V2.json and A6_OFFLINE_TEST_RESULTS_V1.json are preserved byte-for-byte",
+   "a crashed hold leaves no receipt, so the pair is refused; a crashed forward cannot modify the predecessor snapshot"
+  ],
+  "reservation": {
+   "resources_in_every_stage_manifest": {
+    "cpus": 1,
+    "memory_gb_max": 16,
+    "mpi": false,
+    "automatic_retries": 0,
+    "walltimes": {
+     "stage1": "00:30:00",
+     "stage2": "04:00:00",
+     "stage3": "00:30:00",
+     "stage4": "06:00:00"
+    }
+   },
+   "storage": "5 GB per attempt is an UNQUALIFIED proposal; the manifests require the measured stage-2 file sizes before stage 3/4 release",
+   "allowance_reuse": "none; existing allowances are not modified, extended or re-consumed",
+   "packaged_manifests": {
+    "index": {
+     "path": "A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1/ALT_A1_V3_MANIFEST_INDEX.json",
+     "sha256": "7FE3A0B689B2B1B19D1B07FEFC788F64459103D7418B3C4BDCFF76B3021407C5",
+     "bytes": 5527
+    },
+    "stages": [
+     {
+      "stage": 1,
+      "stage_kind": "HOLD_DATACHECK",
+      "job_name": "c3_c07q_a1_s1_hold_dc",
+      "file": "STAGE1_HOLD_DATACHECK_MANIFEST.json",
+      "sha256": "FB4E9AF4F6C6BEDE28DBD3EDE9F7F8A39F13C680449C389D389154C2BBD68647",
+      "bytes": 13901,
+      "uel_sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+      "walltime": "00:30:00"
+     },
+     {
+      "stage": 2,
+      "stage_kind": "HOLD_SOLVE",
+      "job_name": "c3_c07q_a1_s2_hold_solve",
+      "file": "STAGE2_HOLD_SOLVE_MANIFEST.json",
+      "sha256": "C022C8CFC27F491F73DB9CF1B5A9BED7D5D5A7DCF488C0AAFAA3BBFA0BECE0B8",
+      "bytes": 16205,
+      "uel_sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+      "walltime": "04:00:00"
+     },
+     {
+      "stage": 3,
+      "stage_kind": "FORWARD_RESTART_DATACHECK",
+      "job_name": "c3_c07q_a1_s3_fwd_dc",
+      "file": "STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json",
+      "sha256": "3DE3FBC44DF1189083FE3812DC2231CC01546834760539261371CE7C0ABC2E29",
+      "bytes": 18115,
+      "uel_sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+      "walltime": "00:30:00"
+     },
+     {
+      "stage": 4,
+      "stage_kind": "FORWARD_RESTART_SOLVE",
+      "job_name": "c3_c07q_a1_s4_fwd_solve",
+      "file": "STAGE4_FORWARD_RESTART_SOLVE_MANIFEST.json",
+      "sha256": "565C003E68DE5C4577F1BFB85B64801CDDB5843021CBA2D1D50F1E163C7BFFE0",
+      "bytes": 19686,
+      "uel_sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+      "walltime": "06:00:00"
+     }
+    ]
+   }
+  }
+ },
+ "deliverables": [
+  {
+   "path": "restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+   "role": "NEW experimental UEL identity (RC-03 hardened)",
+   "sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "bytes": 84019
+  },
+  {
+   "path": "A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_RC03_V3_V1.diff",
+   "role": "complete source diff frozen CE8D5EDC -> RC-03 v3",
+   "sha256": "BB0295815E9AF2297F8093945DB6B5B7451DE3B49B598BBFCE30287499F16CC3",
+   "bytes": 63485
+  },
+  {
+   "path": "build/A6_BUILD_RC03_V3_SOURCE.py",
+   "role": "deterministic builder of the RC-03 source from the frozen baseline",
+   "sha256": "9CFA6DFFBA063807EBB443E1EC18CB11138BDAAC73431C1A7E129F8039D0BADE",
+   "bytes": 65615
+  },
+  {
+   "path": "build/A6_FREEZE_RC03_V3_PACKAGE.py",
+   "role": "deterministic packager (diff + stage manifests + index, hashes computed from disk)",
+   "sha256": "E3DCBF34383484D3690C4A71A9080EAE3A8BA4FB1EAC4F271F4CF48825D34116",
+   "bytes": 39928
+  },
+  {
+   "path": "build/A6_EMIT_RC03_V3_RECORDS.py",
+   "role": "emitter for these records and the report",
+   "sha256": "D9A9C568EDFBC5F384D3B0EE63F7D55365816A133B981A527B2E0426C837470B",
+   "bytes": 59967
+  },
+  {
+   "path": "offline_tests/A6_C07RC03_DRIVER.F90",
+   "role": "offline deterministic driver for the RC-03 matrix",
+   "sha256": "B8CD2996EAA7E0BFD06976E1F7CF70B25730EB894C4473FD96644342DDF3F61C",
+   "bytes": 19330
+  },
+  {
+   "path": "offline_tests/run_c07_rc03_matrix_v3.py",
+   "role": "V3 offline matrix (builds 4 executables, 12 mandatory tests, 32 rejection subcases)",
+   "sha256": "8A6D0C7166F0057379DFB529EFC0B4039AFAE184493E0DECDD5068502122F8FB",
+   "bytes": 56530
+  },
+  {
+   "path": "offline_tests/run_t43_matrix_replay_v1.py",
+   "role": "non-destructive replay of the previous T43 matrix",
+   "sha256": "2201AFBDFA579BBB1410A275F612240C20062118B6F088624E1E14C07A544F1E",
+   "bytes": 1190
+  },
+  {
+   "path": "A6_OFFLINE_TEST_RESULTS_V3_RC03.json",
+   "role": "V3 offline test results",
+   "sha256": "C123B6CBFBB29DA136B79F106401721641D735B588F83F8CC409C23DBAB5D189",
+   "bytes": 55425
+  },
+  {
+   "path": "A6_OFFLINE_TEST_RESULTS_V1_REPLAY.json",
+   "role": "V1 matrix replay results",
+   "sha256": "858D66AB931F7098327FCD7C194D97E7B011CA90745AC464F2E598B7348A0369",
+   "bytes": 31238
+  },
+  {
+   "path": "A6_INDICATOR_PROVENANCE_AND_RIKS_RESTART_AUDIT_V3.json",
+   "role": "indicator provenance and RIKS restart audit",
+   "sha256": "906647E1CD6D500472DBB6848A807FDEBFDC6D7700E03858179F0C0CF59E50BF",
+   "bytes": 8838
+  },
+  {
+   "path": "A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1/ALT_A1_V3_MANIFEST_INDEX.json",
+   "role": "index of the four regenerated ALT-A1 V3 stage manifests",
+   "sha256": "7FE3A0B689B2B1B19D1B07FEFC788F64459103D7418B3C4BDCFF76B3021407C5",
+   "bytes": 5527
+  },
+  {
+   "path": "A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1/STAGE1_HOLD_DATACHECK_MANIFEST.json",
+   "role": "stage 1 HOLD_DATACHECK manifest (RC-03 identity pinned)",
+   "sha256": "FB4E9AF4F6C6BEDE28DBD3EDE9F7F8A39F13C680449C389D389154C2BBD68647",
+   "bytes": 13901
+  },
+  {
+   "path": "A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1/STAGE2_HOLD_SOLVE_MANIFEST.json",
+   "role": "stage 2 HOLD_SOLVE manifest (RC-03 identity pinned)",
+   "sha256": "C022C8CFC27F491F73DB9CF1B5A9BED7D5D5A7DCF488C0AAFAA3BBFA0BECE0B8",
+   "bytes": 16205
+  },
+  {
+   "path": "A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1/STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json",
+   "role": "stage 3 FORWARD_RESTART_DATACHECK manifest (RC-03 identity pinned)",
+   "sha256": "3DE3FBC44DF1189083FE3812DC2231CC01546834760539261371CE7C0ABC2E29",
+   "bytes": 18115
+  },
+  {
+   "path": "A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1/STAGE4_FORWARD_RESTART_SOLVE_MANIFEST.json",
+   "role": "stage 4 FORWARD_RESTART_SOLVE manifest (RC-03 identity pinned)",
+   "sha256": "565C003E68DE5C4577F1BFB85B64801CDDB5843021CBA2D1D50F1E163C7BFFE0",
+   "bytes": 19686
+  }
+ ],
+ "offline_tested_vs_native_required": {
+  "offline_tested": [
+   "fixed-form compile of the RC-03 source with gfortran 13.2.0 (syntax/type check + test build)",
+   "authenticated FRESH/RESTART mode selection and every contradictory-mode rejection",
+   "the RC-03 silent zero-state path is closed: a RESTART-declared job that receives LOP=0 without LOP=4 cannot evaluate the constitutive response (demonstrated against the v1 source, which can)",
+   "every malformed/stale/incomplete/incompatible snapshot, receipt and resolved path is rejected fail-closed with a distinct code",
+   "accepted-terminal-state snapshot round-trips bit-exactly for quad (4 GP) and triangle (sentinel) states",
+   "snapshot holds committed rather than trial state and cannot be republished or overwritten",
+   "snapshot/receipt structural integrity: record count, unique element identities, element-type masks, mesh-digest coverage, trailer sentinel, no trailing data, byte accounting, measured record-marker size",
+   "frozen-versus-RC03 fresh-analysis equivalence of SVARS, RHS, AMATRIX, ENERGY and committed state over an accepted-increment and cutback sequence"
+  ],
+  "native_abaqus_required": [
+   "whether a *RESTART, READ job delivers LOP=4, LOP=0, or both, and in which order",
+   "whether UEXTERNALDB is invoked at all during a datacheck run",
+   "whether Abaqus restores UEL SVARS across restart for this UEL (documented, not measured)",
+   "byte compatibility of the sequential-unformatted snapshot between the Abaqus Intel Fortran build and the offline gfortran build (only the record-marker size is measured here)",
+   "that GETOUTDIR equals the directory in which the controller stages cb_exec_mode_v2.txt, cb_hold_receipt_v2.manifest and cb_committed_state_v2.bin (scratch-directory behaviour of the site Abaqus profile)",
+   "that the Abaqus solver accepts the *RESTART, READ continuation with NLGEOM=NO RIKS and the removed error indicators",
+   "RIKS restart initial equilibrium, reaction forces, LPF definition, displacement scaling, active BCs, MPC constraints and the first accepted forward increment",
+   "any physical/numerical Case 3 result of any kind"
+  ]
+ },
+ "native_only_unknowns": [
+  "whether a *RESTART, READ job delivers LOP=4 only, LOP=0 only, or LOP=0 then LOP=4 (documentation silent; the RC-03 source is invariant to the order but the native sequence is unknown)",
+  "whether UEXTERNALDB and the UEL are invoked at all during a datacheck (stage 1/3 receipts must record UEXTERNALDB_NOT_INVOKED_IN_DATACHECK if not)",
+  "whether Abaqus restores the UEL SVARS vector across restart for this element set (documented class of behaviour; not relied upon)",
+  "byte-level compatibility of the sequential-unformatted snapshot between the Abaqus Intel Fortran build and the offline gfortran build (only the record-marker size is measured and bound here)",
+  "whether GETOUTDIR in the site Abaqus profile equals the directory where the controller stages cb_exec_mode_v2.txt, cb_hold_receipt_v2.manifest and cb_committed_state_v2.bin (scratch-directory behaviour); the staged controller must also declare pred_dir when it does not",
+  "whether the stage-2 hold actually reaches MAXIDX = 16335 and produces a complete snapshot and receipt at C07 scale",
+  "whether Abaqus accepts the history-only *RESTART, READ, STEP=1 continuation with NLGEOM=NO RIKS and with MISESERI/MISESAVG removed",
+  "the RIKS restart initial equilibrium, N_RP RF2 continuity, the LPF trace (as distinct from cumulative arc length), the displacement scaling, the retained BC set, the 16 *EQUATION MPCs and the first accepted forward increment",
+  "the measured stage-2 restart-file and snapshot sizes, and therefore the 5 GB storage proposal and the 04:00:00 / 06:00:00 walltime proposals",
+  "any physical or numerical Case 3 result of any kind (none is claimed)"
+ ],
+ "blockers": [
+  {
+   "id": "ORCH48-C07-01",
+   "status": "BLOCKING_INDEPENDENT_GATE",
+   "summary": "Agent 1 must still resolve common-coordinate damage irreversibility, serialized-state accuracy, triangle 16256 history assignment and donor-history provenance. RC-01 is closed at architectural level only and no physical C07 qualification may be released on the strength of these software tests."
+  },
+  {
+   "id": "A6-C07-RC-03",
+   "status": "CLOSED_AT_SOURCE_LEVEL__NATIVE_CONFIRMATION_OUTSTANDING",
+   "summary": "the new identity removes the silent zero-state path and fails closed on every unauthenticated or unvalidated restart state; a native stage-4 run is still required to confirm the production build behaves as the offline build does"
+  },
+  {
+   "id": "A6-C07-RC-05",
+   "status": "OPEN_ABI_PRECONDITION",
+   "summary": "identical Abaqus release / precision / user-subroutine compiler environment required for hold and forward; the stage-4 digest check is the definitive same-build test"
+  },
+  {
+   "id": "A6-C07-RC-04",
+   "status": "CONTROLLER_BINDING",
+   "summary": "the controller must stage cb_exec_mode_v2.txt, cb_hold_receipt_v2.manifest, cb_committed_state_v2.bin and the oldjob restart set, and record their sha256 values"
+  },
+  {
+   "id": "no-execution-authorization",
+   "status": "OPEN",
+   "summary": "0 new PBS launches are authorized; each stage needs a new finite once-only authorization bound to its manifest sha256"
+  }
+ ],
+ "next_step": {
+  "requested_review": [
+   "independent source review of the complete frozen->RC-03 diff (sha BB029581) and of the new identity (sha 735722C8)",
+   "review of the publication contract and of its documented rename-free atomicity limitation",
+   "selection of the four V3 stage manifests (index sha 7FE3A0B689B2B1B19D1B07FEFC788F64459103D7418B3C4BDCFF76B3021407C5)"
+  ],
+  "controller_requirements_before_any_launch": [
+   "write cb_exec_mode_v2.txt into GETOUTDIR for each stage with the exact declared content",
+   "stage cb_hold_receipt_v2.manifest and cb_committed_state_v2.bin byte-identically and record their sha256",
+   "record the mode-descriptor sha256 in the execution receipt",
+   "resolve the storage/walltime reservation from measured stage-2 data"
+  ],
+  "not_requested": [
+   "PBS execution without a new authorization",
+   "production UEL replacement",
+   "reuse of the superseded C1364CE1 identity",
+   "execution of the rejected V2 package"
+  ]
+ },
+ "accounting": {
+  "pbs_authorized": 0,
+  "pbs_consumed": 0,
+  "solver_runs": 0,
+  "staging": false,
+  "commit": false,
+  "pad": false,
+  "existing_allowances_modified": false,
+  "existing_allowance_consumed_by_this_operation": 0,
+  "note": "no launch, staging or accounting ledger change was made; the consumed C07 datacheck job 1428732 is referenced only as provenance"
+ },
+ "preserved_constraints_verified": {
+  "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "superseded_v1_sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+  "hold_only_deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+  "hold_gate_candidate_sha256": "EC8A4B032CE46F0FAEEDF1CC32BB6B52913D3EA66A69B9A59C7B02B1528B9DD6",
+  "uel_execution": "SERIAL_ONLY",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "direct_qsub": false,
+  "production_uel_replacement_authorized": false,
+  "future_crack_path_seeding": false,
+  "detector_role": "OBSERVATION_ONLY",
+  "unauthenticated_history": "TRIAL_PROXY",
+  "force_continuity_percent": 5,
+  "damage_no_healing_tolerance": 1e-07
+ },
+ "files_not_modified": [
+  "the frozen production UEL and all its copies (sha CE8D5EDC)",
+  "restart_variant/f42_mixed_uel_restart_aware_v1.for (sha C1364CE1)",
+  "hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+  "hold_gate_candidate/f42_mixed_uel_hold_gate_v1.for",
+  "all V1/V2 records, manifests and the A6_OFFLINE_TEST_RESULTS_V1.json historical record",
+  "offline_tests/run_t43_matrix.py, A6_T43_DRIVER.F90, A6_HARNESS_STUBS.F90, ABA_PARAM.INC",
+  "all files of Agents 1-5"
+ ],
+ "record_self_hash_rule": "sha256 of this file's exact UTF-8 bytes is reported in the final agent report; any change requires a new record."
+}

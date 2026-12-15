@@ -1,0 +1,114 @@
+{
+ "record": "ALT_A1_V3_MANIFEST_INDEX.json",
+ "record_version": "V3",
+ "package_id": "A6_QUAL_V1_STAGE_MANIFESTS_V3_ALT_A1",
+ "package_role": "ISOLATED ALTERNATIVE ALT-A1, RC-03 HARDENED: one experimental identity for all four stages (hold snapshot producer and forward snapshot consumer)",
+ "package_verdict": "PROPOSAL_ONLY__CONDITIONAL__NOT_AUTHORIZED__NOT_STAGED. Runs the RC-03 hardened experimental UEL in all four stages. Closes the A6-C07-RC-01 producer/consumer mismatch by construction and closes the A6-C07-RC-03 silent zero-state path at source level. Does NOT establish native Abaqus restart restoration, snapshot durability, committed-state provenance or any physical Case 3 result.",
+ "operation_id": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+ "prepared_by_operation": "A6_C07_ALT_A1_RC03_HARDENING_AND_EXPERIMENTAL_FREEZE_V3",
+ "executor_agent": "AGENT_06",
+ "prepared_utc_date": "2026-12-15",
+ "review_consumed": "HND-C22R-ORCH48-20261215-001",
+ "status": "PROPOSAL_ONLY__NOT_AUTHORIZED__NOT_STAGED",
+ "pbs_authorized_by_this_package": 0,
+ "pbs_consumed_by_this_operation": 0,
+ "proposed_maximum_pbs_launches": 4,
+ "automatic_retries": 0,
+ "frozen_production_uel_untouched": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+ "superseded_package": "A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1 (sha 7A10C6E0BFD7C6F8E73CC2DAB3DBA3A15F84DE594F0CFAAB6AE7B0BC3DF41EEB) - preserved, NOT executed",
+ "superseded_experimental_identity": {
+  "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+  "status": "BYTE_PRESERVED__MUST_NOT_RUN__SUPERSEDED_BY_RC03"
+ },
+ "experimental_identity": {
+  "identity_role": "RC03_HARDENED_EXPERIMENTAL_IDENTITY__SINGLE_IDENTITY_FOR_ALL_FOUR_STAGES",
+  "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+  "sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+  "bytes": 84019,
+  "lines": 2385,
+  "supersedes": {
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant/f42_mixed_uel_restart_aware_v1.for",
+   "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+   "status": "SUPERSEDED_HISTORY__BYTE_PRESERVED__MUST_NOT_RUN"
+  },
+  "source_diff": {
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_RC03_V3_V1.diff",
+   "sha256": "BB0295815E9AF2297F8093945DB6B5B7451DE3B49B598BBFCE30287499F16CC3",
+   "lines": 1666,
+   "bytes": 63485
+  },
+  "built_from": {
+   "frozen_baseline": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+   "frozen_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+   "builder": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/build/A6_BUILD_RC03_V3_SOURCE.py"
+  },
+  "status": "EXPERIMENTAL_CANDIDATE__OFFLINE_TESTED__NOT_QUALIFIED_FOR_EXECUTION",
+  "offline_evidence": "A6_OFFLINE_TEST_RESULTS_V3_RC03.json",
+  "what_is_still_native_only": "A6_C07_ALT_A1_RC03_EXPERIMENTAL_FREEZE_V3.json -> native_only_unknowns"
+ },
+ "manifests": [
+  {
+   "stage": 1,
+   "stage_kind": "HOLD_DATACHECK",
+   "job_name": "c3_c07q_a1_s1_hold_dc",
+   "file": "STAGE1_HOLD_DATACHECK_MANIFEST.json",
+   "sha256": "FB4E9AF4F6C6BEDE28DBD3EDE9F7F8A39F13C680449C389D389154C2BBD68647",
+   "bytes": 13901,
+   "uel_sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "walltime": "00:30:00"
+  },
+  {
+   "stage": 2,
+   "stage_kind": "HOLD_SOLVE",
+   "job_name": "c3_c07q_a1_s2_hold_solve",
+   "file": "STAGE2_HOLD_SOLVE_MANIFEST.json",
+   "sha256": "C022C8CFC27F491F73DB9CF1B5A9BED7D5D5A7DCF488C0AAFAA3BBFA0BECE0B8",
+   "bytes": 16205,
+   "uel_sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "walltime": "04:00:00"
+  },
+  {
+   "stage": 3,
+   "stage_kind": "FORWARD_RESTART_DATACHECK",
+   "job_name": "c3_c07q_a1_s3_fwd_dc",
+   "file": "STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json",
+   "sha256": "3DE3FBC44DF1189083FE3812DC2231CC01546834760539261371CE7C0ABC2E29",
+   "bytes": 18115,
+   "uel_sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "walltime": "00:30:00"
+  },
+  {
+   "stage": 4,
+   "stage_kind": "FORWARD_RESTART_SOLVE",
+   "job_name": "c3_c07q_a1_s4_fwd_solve",
+   "file": "STAGE4_FORWARD_RESTART_SOLVE_MANIFEST.json",
+   "sha256": "565C003E68DE5C4577F1BFB85B64801CDDB5843021CBA2D1D50F1E163C7BFFE0",
+   "bytes": 19686,
+   "uel_sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "walltime": "06:00:00"
+  }
+ ],
+ "binding": {
+  "each_stage_is_separately_bound": true,
+  "same_experimental_identity_all_four_stages": true,
+  "stage_release_rule": "a stage may be released only by a separate finite authorization that names the stage manifest sha256, the predecessor receipt sha256, the mode-descriptor sha256 and the predecessor restart inventory sha256 values",
+  "zero_retries": true,
+  "no_allowance_reuse": true,
+  "resources": {
+   "cpus_per_job": 1,
+   "memory_gb_max": 16,
+   "walltimes": {
+    "stage1": "00:30:00",
+    "stage2": "04:00:00",
+    "stage3": "00:30:00",
+    "stage4": "06:00:00"
+   }
+  }
+ },
+ "blocking_findings": [
+  "A6-C07-RC-01_CLOSED_AT_ARCHITECTURAL_LEVEL_ONLY_BY_ALT_A1",
+  "A6-C07-RC-03_CLOSED_AT_SOURCE_LEVEL_BY_NEW_IDENTITY__NATIVE_CONFIRMATION_REQUIRED",
+  "ORCH48-C07-01_AGENT1_COMMON_COORDINATE_IRREVERSIBILITY_OPEN"
+ ],
+ "manifest_index_self_hash_rule": "sha256 of this file's exact UTF-8 bytes is reported by the packager record."
+}

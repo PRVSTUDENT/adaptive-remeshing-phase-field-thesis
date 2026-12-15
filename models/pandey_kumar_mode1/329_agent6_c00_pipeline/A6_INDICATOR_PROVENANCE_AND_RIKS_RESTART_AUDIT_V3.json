@@ -1,0 +1,116 @@
+{
+ "record": "A6_INDICATOR_PROVENANCE_AND_RIKS_RESTART_AUDIT_V3",
+ "record_version": "V3",
+ "operation_id": "A6_C07_ALT_A1_RC03_HARDENING_AND_EXPERIMENTAL_FREEZE_V3",
+ "executor_agent": "AGENT_06",
+ "prepared_utc_date": "2026-12-15",
+ "review_consumed": "HND-C22R-ORCH48-20261215-001",
+ "findings_addressed": [
+  "ORCH48-A6-09",
+  "ORCH48-A6-10",
+  "ORCH48-A6-08"
+ ],
+ "pbs_consumed": 0,
+ "solver_runs": 0,
+ "evidence_class": "SPECIFICATION_AND_SOURCE_LEVEL_AUDIT. One preserved local Abaqus 2024 input-processing exemplar is reused as reported evidence; no solver-level restart run exists for any identity (0 PBS).",
+ "indicator_provenance_ORCH48_A6_09": {
+  "registered_driver": {
+   "indicator_type": "DAMAGE_ENVELOPE",
+   "indicator_role": "METHOD_C_DRIVER",
+   "definition": "F1852 damage-envelope driver: the crack path is the maximum-damage envelope with maximum damage at least 0.5, taken from the companion-element SDV channel (STATEV(1)/STATEV(14) = phase-field d).",
+   "status": "PRESERVED_UNCHANGED_BY_THIS_OPERATION",
+   "preserved_by": [
+    "A6_C07_ALT_A1_RC03_EXPERIMENTAL_FREEZE_V3.json",
+    "frozen production identity unchanged",
+    "no detector change"
+   ]
+  },
+  "restart_input_restriction": {
+   "finding": "recovered stress error indicators MISESERI and MISESAVG are a fatal input error in a *RESTART, READ analysis; the preserved Abaqus 2024 exemplar terminated at input processing with '***ERROR: ERROR INDICATOR OUTPUT IS NOT AVAILABLE IN A RESTART ANALYSIS'.",
+   "action": "MISESERI and MISESAVG are removed from the forward restart *ELEMENT OUTPUT request (forward spec sha 818103B3CBC9FA436AB1656C34011CB607D68D267EDC1EA27C9CDDE2F174D224: 'S, EVOL, SDV'). They are RETAINED in the hold-only deck (non-restart analysis, sha 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E).",
+   "no_substitution": "no unqualified indicator has been substituted. EVOL and SDV remain; the F1852 damage envelope is driven from SDV (STATEV(1)/STATEV(14)/(15)), not from any stress-error indicator.",
+   "unsupported_indicator_path": "if a native stress-error field is subsequently required it is NOT available from a restart job. Per ORCH48-A6-09 the response is to STOP and report the unsupported path rather than substitute a proxy.",
+   "future_crack_corridor_seeding": false,
+   "detector_role": "OBSERVATION_ONLY",
+   "unauthenticated_history_classification": "TRIAL_PROXY"
+  },
+  "what_must_be_checked_natively": [
+   "that the forward ODB actually contains the SDV channel for the companion elements after the restart (the stage-3 exemplar produced only the '*ELEMENT OUTPUT is not supported for user elements' warning, i.e. the UEL elements themselves emit no SDV)",
+   "that no substitute indicator is introduced by any post-processing step of the forward stage"
+  ]
+ },
+ "riks_restart_audit_ORCH48_A6_10": {
+  "audited_block": {
+   "source": "C07 deck lines 114497-114513 (Step-2-Advance); identical in forward spec 818103B3CBC9FA436AB1656C34011CB607D68D267EDC1EA27C9CDDE2F174D224 except MISESERI/MISESAVG removed",
+   "step": "*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=5000",
+   "procedure": "*STATIC, RIKS",
+   "data_line": "0.002, 1.0, 1.0E-14, 0.05, 1.0",
+   "boundary": "*BOUNDARY, OP=MOD / N_RP, 2, 2, 0.1200",
+   "no_other_loads": "no *CLOAD, *DLOAD, *DSLOAD or *TEMPERATURE; the only loading is the N_RP prescribed displacement amplified by the 16 *EQUATION constraints"
+  },
+  "checks": {
+   "restart_initial_equilibrium": {
+    "statement": "*RESTART, READ, STEP=1 selects the ENDSTEP record of Step 1. The restarted analysis begins at the accepted hold equilibrium: the hold (N_RP u2 = 0.1100) is NOT re-solved and NOT re-applied, and no field is reset.",
+    "requirement_on_receipt": "the stage-4 log must show the A6-RESTORE line with step= 1, inc= <n_hold>, t= <hold terminal total time> BEFORE any Step-2 increment is accepted; uel_energy_balance_restart.csv row 1 must reproduce the stage-2 terminal energy totals to <= 1e-12 relative",
+    "evidence_status": "SPECIFICATION; NATIVE_CONFIRMATION_PENDING"
+   },
+   "reaction_forces": {
+    "statement": "RF2 at N_RP is the Lagrange-multiplier resultant of the 16 *EQUATION constraints (nodes 812..827 DOF 2 tied to node 999999 DOF 2) and is the quantity of the registered hold force window [0.4345087322112503, 0.4802464932203293] (donor 0.4573776125907898, +-5%).",
+    "requirement_on_receipt": "stage 2 checks the window at the hold terminal state; stage 4 must record RF2 at N_RP at the FIRST accepted forward increment and show continuity with the hold terminal value (no jump, no re-derivation)",
+    "evidence_status": "SPECIFICATION; NATIVE_CONFIRMATION_PENDING"
+   },
+   "lpf_definition": {
+    "statement": "LPF (lambda) is the load proportionality factor of the RIKS step. It is NOT the cumulative arc length. lambda = 0 at the restarted accepted hold equilibrium; lambda scales the Step-2 load pattern (the N_RP u2 0.1100 -> 0.1200 boundary modification, i.e. 0.01 mm at lambda = 1).",
+    "prohibition": "cumulative arc length must NOT be reported as LPF; the receipt must carry the LPF and the cumulative arc-length traces as separate quantities",
+    "controls_meaning": [
+     "initial arc length 0.002",
+     "total arc length in the step 1.0",
+     "minimum arc length 1.0e-14",
+     "maximum arc length 0.05",
+     "maximum load proportionality factor 1.0"
+    ],
+    "termination_rule": "the step ends when the total arc length 1.0 or the maximum LPF 1.0 is reached; the receipt must record which one caused termination",
+    "evidence_status": "DOCUMENTATION_BASED; EMPIRICAL_TRACE_PENDING"
+   },
+   "displacement_scaling": {
+    "statement": "prescribed displacements defined in the step form part of the reference load pattern and are scaled by lambda; N_RP u2 therefore moves from the held 0.1100 toward the specified 0.1200 under lambda rather than jumping in the first increment.",
+    "requirement_on_receipt": "first accepted increment must start at N_RP u2 = 0.1100 (not 0.1200); record u2 and lambda at every accepted increment",
+    "evidence_status": "DOCUMENTATION_BASED; NATIVE_CONFIRMATION_PENDING"
+   },
+   "active_boundary_conditions": {
+    "statement": "Step-1 BCs are retained from the restart database (N_LOWER_HOLE 1,2 = 0; N_UPPER_HOLE 1 = 0; N_RP 1 = 0; N_RP 2 = 0.1100). The Step-2 *BOUNDARY, OP=MOD changes ONLY N_RP u2 to 0.1200.",
+    "prohibitions": [
+     "OP=NEW is prohibited (it would delete the other BCs)",
+     "the Step-2 boundary must NOT carry AMPLITUDE=CONST_HOLD",
+     "the forward input must not redefine any BC other than N_RP u2"
+    ],
+    "evidence_status": "SPECIFICATION_AND_LOCAL_EXEMPLAR (the exemplar reached input processing with the same block)"
+   },
+   "mpc_constraints": {
+    "statement": "the 16 *EQUATION constraints (deck lines 114426-114473) and N_RP={999999} are model data restored from the restart database; they must NOT be redefined in the forward input, and the forward input must contain no *EQUATION of its own.",
+    "evidence_status": "SPECIFICATION; NATIVE_CONFIRMATION_PENDING"
+   },
+   "first_accepted_forward_increment": {
+    "statement": "the first accepted Step-2 increment must start from the hold terminal state with lambda close to 0 and a small arc-length increment (initial 0.002); the receipt must record its increment number, iteration count, arc length, LPF, N_RP u2, N_RP RF2, and the absence of any field reset.",
+    "stop_condition": "first increment not starting from the hold state, an RF2 jump outside the registered window, or any field reset -> STOP, no retry",
+    "evidence_status": "PENDING_NATIVE_EXECUTION"
+   }
+  },
+  "what_this_audit_does_NOT_establish": [
+   "that the input-level audit proves physical load continuity through the restart",
+   "that Abaqus delivers LOP=4 (and whether it also delivers LOP=0) in a *RESTART, READ job",
+   "whether UEXTERNALDB/UEL are invoked during a datacheck",
+   "whether Abaqus restores UEL SVARS across restart for this UEL",
+   "any REACTION FORCE, LPF, arc-length or displacement value for the C07 model"
+  ]
+ },
+ "rc03_relevance": {
+  "statement": "the RC-03 hardened source does not change any constitutive or RIKS semantics. Its only effect on this audit is that the forward job now fails closed unless an authenticated RESTART mode descriptor and a validated predecessor snapshot/receipt pair are present, which removes the silent zero-state path that would otherwise have produced a plausible-looking but meaningless Step-2 continuation.",
+  "verdict": "CONSISTENT__NO_FORMULATION_CHANGE"
+ },
+ "verdict": {
+  "indicator_provenance": "F1852_DAMAGE_ENVELOPE_PRESERVED__MISESERI_MISESAVG_REMOVED_FROM_RESTART__NO_SUBSTITUTE_INDICATOR",
+  "riks_restart_semantics": "SPECIFICATION_CONSISTENT__EMPIRICAL_TRACE_PENDING",
+  "native_restart_behaviour_proven": false
+ }
+}

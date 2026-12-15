@@ -1,0 +1,1300 @@
+{
+  "record": "A6_OFFLINE_TEST_RESULTS_V3_RC03",
+  "operation_id": "A6_C07_ALT_A1_RC03_HARDENING_AND_EXPERIMENTAL_FREEZE_V3",
+  "executor_agent": "AGENT_06",
+  "boundary_classification": "SYNTHETIC_SOURCE_LEVEL_ONLY",
+  "pbs_consumed": 0,
+  "solver_runs": 0,
+  "work_dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_rc03_oi9zigf1",
+  "identities": {
+    "frozen_production_uel": {
+      "rel": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+      "sha256_before": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+    },
+    "experimental_v1": {
+      "rel": "restart_variant/f42_mixed_uel_restart_aware_v1.for",
+      "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+      "role": "SUPERSEDED_HISTORY_UNCHANGED"
+    },
+    "experimental_rc03_v3": {
+      "rel": "restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+      "sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+      "role": "RC03_HARDENED_EXPERIMENTAL_IDENTITY"
+    },
+    "hold_gate_candidate": {
+      "rel": "hold_gate_candidate/f42_mixed_uel_hold_gate_v1.for",
+      "sha256": "EC8A4B032CE46F0FAEEDF1CC32BB6B52913D3EA66A69B9A59C7B02B1528B9DD6"
+    },
+    "v3_vs_frozen_diff_audit": {
+      "frozen_lines": 907,
+      "v3_lines": 2385,
+      "frozen_lines_removed_or_replaced": 54,
+      "removed_frozen_line_numbers": [
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        113,
+        114,
+        115,
+        116,
+        117,
+        119,
+        122,
+        123,
+        124,
+        125,
+        126,
+        128,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        146,
+        147,
+        148,
+        149,
+        150,
+        153,
+        249
+      ],
+      "removed_outside_allowed_regions": [],
+      "v3_lines_inserted_or_replaced": 1532,
+      "allowed_frozen_edit_regions": "frozen lines 88-156 (UEXTERNALDB LOP dispatch) and line 249 (KSTEP==1 SVARS load gate)"
+    }
+  },
+  "tests": {
+    "T01_identity_and_scope": {
+      "requirement": "New RC-03 source has a new SHA-256, the frozen production UEL is byte-preserved, and every change to frozen lines lies inside the already-authorised regions.",
+      "frozen_sha256_observed": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "frozen_sha256_expected": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "v1_sha256_observed": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+      "v3_sha256_observed": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+      "v3_is_a_new_identity": true,
+      "removed_outside_allowed_regions": 0,
+      "verdict": "PASS"
+    },
+    "T02_compile": {
+      "requirement": "Compile the RC-03 hardened experimental source, the superseded v1 source, the unchanged gate candidate and the frozen baseline with the locally available Fortran toolchain.",
+      "toolchain": {
+        "gfortran": "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+        "gcc": "C:\\strawberry\\c\\bin\\gcc.exe",
+        "B_workaround": "C:\\strawberry\\c\\libexec\\gcc\\x86_64-w64-mingw32\\13.1.0\\"
+      },
+      "compiled": true,
+      "log": [
+        {
+          "tag": "probe:C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "--version"
+          ],
+          "rc": 0,
+          "output_tail": "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0\r\nCopyright (C) 2023 Free Software Foundation, Inc.\r\nThis is free software; see the source for copying conditions.  There is NO\r\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\r\n\r\n"
+        },
+        {
+          "tag": "probe:C:\\strawberry\\c\\bin\\gcc.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\gcc.exe",
+            "--version"
+          ],
+          "rc": 0,
+          "output_tail": "gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0\r\nCopyright (C) 2023 Free Software Foundation, Inc.\r\nThis is free software; see the source for copying conditions.  There is NO\r\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\r\n\r\n"
+        },
+        {
+          "tag": "compile:stubs.o",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+            "-std=legacy",
+            "-ffree-form",
+            "-ffree-line-length-none",
+            "-I",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+            "-c",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests\\A6_HARNESS_STUBS.F90",
+            "-o",
+            "stubs.o"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "compile:driver.o",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+            "-std=legacy",
+            "-ffree-form",
+            "-ffree-line-length-none",
+            "-I",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+            "-c",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests\\A6_C07RC03_DRIVER.F90",
+            "-o",
+            "driver.o"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "compile:rc03.o",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+            "-std=legacy",
+            "-ffixed-form",
+            "-ffixed-line-length-132",
+            "-I",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+            "-c",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\restart_variant_rc03\\f42_mixed_uel_restart_aware_rc03_v3.for",
+            "-o",
+            "rc03.o"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "compile:v1.o",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+            "-std=legacy",
+            "-ffixed-form",
+            "-ffixed-line-length-132",
+            "-I",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+            "-c",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\restart_variant\\f42_mixed_uel_restart_aware_v1.for",
+            "-o",
+            "v1.o"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "compile:gate.o",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+            "-std=legacy",
+            "-ffixed-form",
+            "-ffixed-line-length-132",
+            "-I",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+            "-c",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\hold_gate_candidate\\f42_mixed_uel_hold_gate_v1.for",
+            "-o",
+            "gate.o"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "compile:frozen.o",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+            "-std=legacy",
+            "-ffixed-form",
+            "-ffixed-line-length-132",
+            "-I",
+            "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+            "-c",
+            "D:\\Master thesis\\Adaptive remeshing\\models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+            "-o",
+            "frozen.o"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "COMPILE_RCS",
+          "rc": {
+            "stubs.o": 0,
+            "driver.o": 0,
+            "rc03.o": 0,
+            "v1.o": 0,
+            "gate.o": 0,
+            "frozen.o": 0
+          }
+        },
+        {
+          "tag": "link_gfortran:a6_rc03.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+            "stubs.o",
+            "rc03.o",
+            "driver.o",
+            "-o",
+            "a6_rc03.exe"
+          ],
+          "rc": 1,
+          "output_tail": "C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: error: C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/lib/../lib/crt2.o: lseek: Bad file descriptor\r\ncollect2.exe: error: ld returned 1 exit status\n"
+        },
+        {
+          "tag": "link_gcc_driver:a6_rc03.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\gcc.exe",
+            "stubs.o",
+            "rc03.o",
+            "driver.o",
+            "-o",
+            "a6_rc03.exe",
+            "-lgfortran",
+            "-lquadmath",
+            "-lm"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "link_gfortran:a6_v1.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+            "stubs.o",
+            "v1.o",
+            "driver.o",
+            "-o",
+            "a6_v1.exe"
+          ],
+          "rc": 1,
+          "output_tail": "C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: error: C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/lib/../lib/crt2.o: lseek: Bad file descriptor\r\ncollect2.exe: error: ld returned 1 exit status\n"
+        },
+        {
+          "tag": "link_gcc_driver:a6_v1.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\gcc.exe",
+            "stubs.o",
+            "v1.o",
+            "driver.o",
+            "-o",
+            "a6_v1.exe",
+            "-lgfortran",
+            "-lquadmath",
+            "-lm"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "link_gfortran:a6_gate.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+            "stubs.o",
+            "gate.o",
+            "driver.o",
+            "-o",
+            "a6_gate.exe"
+          ],
+          "rc": 1,
+          "output_tail": "C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: error: C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/lib/../lib/crt2.o: lseek: Bad file descriptor\r\ncollect2.exe: error: ld returned 1 exit status\n"
+        },
+        {
+          "tag": "link_gcc_driver:a6_gate.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\gcc.exe",
+            "stubs.o",
+            "gate.o",
+            "driver.o",
+            "-o",
+            "a6_gate.exe",
+            "-lgfortran",
+            "-lquadmath",
+            "-lm"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "link_gfortran:a6_frozen.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+            "-B",
+            "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+            "stubs.o",
+            "frozen.o",
+            "driver.o",
+            "-o",
+            "a6_frozen.exe"
+          ],
+          "rc": 1,
+          "output_tail": "C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: error: C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/lib/../lib/crt2.o: lseek: Bad file descriptor\r\ncollect2.exe: error: ld returned 1 exit status\n"
+        },
+        {
+          "tag": "link_gcc_driver:a6_frozen.exe",
+          "cmd": [
+            "C:\\strawberry\\c\\bin\\gcc.exe",
+            "stubs.o",
+            "frozen.o",
+            "driver.o",
+            "-o",
+            "a6_frozen.exe",
+            "-lgfortran",
+            "-lquadmath",
+            "-lm"
+          ],
+          "rc": 0,
+          "output_tail": ""
+        },
+        {
+          "tag": "LINK_RCS",
+          "rc": {
+            "a6_rc03.exe": 0,
+            "a6_v1.exe": 0,
+            "a6_gate.exe": 0,
+            "a6_frozen.exe": 0
+          }
+        }
+      ],
+      "verdict": "PASS"
+    },
+    "T03_fresh_authenticated_initialisation": {
+      "requirement": "A FRESH-declared job authenticates its mode, sets the deterministic fresh lifecycle and zeroes every process-local state array.",
+      "after_lop0": [
+        "1",
+        "0"
+      ],
+      "after_lop0_max_abs_state": [
+        "0.0000000000000000E+00",
+        "0.0000000000000000E+00",
+        "0.0000000000000000E+00"
+      ],
+      "rlc_after_fresh": {
+        "stage": 1,
+        "nrec": 6,
+        "fail": 0,
+        "armed": 0,
+        "maxidx": 6,
+        "wstep": 1,
+        "winc": 1,
+        "snapdone": 1,
+        "nwrite": 1,
+        "lop4": 0
+      },
+      "rlc2_after_fresh": {
+        "mode": 1,
+        "modeok": 1,
+        "lop4": 0,
+        "nphysd": 6,
+        "mrkb": 4,
+        "neval": 6,
+        "lastk": 1,
+        "sbytes": 772
+      },
+      "marker_bytes_measured": 4,
+      "verdict": "PASS"
+    },
+    "T04_rc03_silent_zero_state_path_closed": {
+      "requirement": "ORCH48-A6-03: a restart execution must never proceed with freshly initialised or zeroed history when the expected restoration callback or snapshot is absent.",
+      "scenario": "the job is declared RESTART (mode descriptor) but Abaqus delivers LOP=0 and never LOP=4; the first constitutively active UEL evaluation is attempted at KSTEP=2",
+      "v1_C1364CE1_behaviour": {
+        "exit_code": 0,
+        "zero_state_uel_evaluated": true,
+        "stdout_tail": [
+          "ZERO_STATE_UEL_EVALUATED",
+          "A6-DRIVER COMPLETED restart lop0uel",
+          "Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG IEEE_DENORMAL",
+          "STOP 0"
+        ]
+      },
+      "v3_behaviour": {
+        "exit_code": 42,
+        "xit_fired": true,
+        "zero_state_evaluation_refused": true,
+        "diagnostics": [
+          "A6-MODE: RESTART declared; LOP=0 does not initialise state; awaiting LOP=4 restoration",
+          "A6-FATAL: LOP=1 before a completed lifecycle, stage=          10",
+          "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          71  stage=          10  JELEM=           1",
+          "A6-HARNESS: XIT_CALLED"
+        ]
+      },
+      "note": "In C1364CE1 (v1) LOP=0 sets RL_STAGE=1 in a restart job, the UEL guard passes and the fresh KSTEP==1 SVARS gate cannot fire at KSTEP=2, so the constitutive response is evaluated with an all-zero committed/trial state.  In RC-03 v3 LOP=0 in a RESTART-declared job leaves the lifecycle at stage 10 and the first UEL call terminates the job.",
+      "verdict": "PASS",
+      "restart_lop0_then_lop4": {
+        "exit_code": 0,
+        "after_lop0_stage": "10",
+        "after_lop4_stage": 2,
+        "verdict": "PASS"
+      }
+    },
+    "T05_mode_authentication": {
+      "requirement": "ORCH48-A6-03: an explicitly authenticated fresh-versus-restart execution mode; missing or contradictory mode state terminates deterministically.",
+      "cases": {
+        "descriptor_missing": {
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_text": "descriptor missing",
+          "verdict": "PASS"
+        },
+        "descriptor_malformed": {
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_text": "malformed or contradictory",
+          "verdict": "PASS"
+        },
+        "fresh_declared_with_receipt_present": {
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           1",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          52  stage=           0  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_text": "hold receipt manifest is present",
+          "verdict": "PASS"
+        },
+        "fresh_declared_but_lop4_delivered": {
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           1",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          53  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_text": "contradicts the event",
+          "verdict": "PASS"
+        },
+        "fresh_declared_first_evaluation_at_kstep2": {
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_rc03_oi9zigf1\\mode_fresh_declared_first_evaluation_at_kstep2/cb_exec_mode_v2.txt",
+            "A6-FATAL: FRESH-declared job first evaluated at KSTEP=           2  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_text": "first evaluated at KSTEP",
+          "verdict": "PASS"
+        }
+      },
+      "verdict": "PASS"
+    },
+    "T06_restoration_rejection_matrix": {
+      "requirement": "ORCH48-A6-03/06/07: missing, invalid, stale, incomplete or incompatible restart state must terminate deterministically (fail-closed), with a distinct reported code.",
+      "cases": {
+        "receipt_missing": {
+          "input_condition": "receipt_missing",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 31,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          31  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 31,
+          "verdict": "PASS"
+        },
+        "snapshot_missing": {
+          "input_condition": "snapshot_missing",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 11,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          11  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 11,
+          "verdict": "PASS"
+        },
+        "snapshot_truncated": {
+          "input_condition": "snapshot_truncated",
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          12  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        },
+        "digest_mismatch": {
+          "input_condition": "digest_mismatch",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 19,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          19  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 19,
+          "verdict": "PASS"
+        },
+        "wrong_magic_version": {
+          "input_condition": "wrong_magic_version",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 13,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          13  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 13,
+          "verdict": "PASS"
+        },
+        "nonfinite_state_value": {
+          "input_condition": "nonfinite_state_value",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 20,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          20  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 20,
+          "verdict": "PASS"
+        },
+        "negative_history_value": {
+          "input_condition": "negative_history_value",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 20,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          20  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 20,
+          "verdict": "PASS"
+        },
+        "wrong_element_type_record": {
+          "input_condition": "wrong_element_type_record",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 23,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          23  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 23,
+          "verdict": "PASS"
+        },
+        "quad_type_mask_stored_for_tri_element": {
+          "input_condition": "quad_type_mask_stored_for_tri_element",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": null,
+          "diagnostics": [
+            "A6-RESTORE: bound hold_job=HOLD1 receipt=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_rc03_oi9zigf1\\rej_quad_type_mask_stored_for_tri_element/cb_hold_receipt_v2.manifest",
+            "A6-FATAL: tri/record type mismatch, PHYS           5  etype=           3",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": null,
+          "verdict": "PASS",
+          "per_element_uel_check_fired": true
+        },
+        "non_unique_element_identity": {
+          "input_condition": "non_unique_element_identity",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 22,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          22  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 22,
+          "verdict": "PASS"
+        },
+        "incomplete_mesh_digest_coverage": {
+          "input_condition": "incomplete_mesh_digest_coverage",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 24,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          24  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 24,
+          "verdict": "PASS"
+        },
+        "bad_trailer_sentinel": {
+          "input_condition": "bad_trailer_sentinel",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 21,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          21  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 21,
+          "verdict": "PASS"
+        },
+        "trailing_data_after_trailer": {
+          "input_condition": "trailing_data_after_trailer",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 27,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          27  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 27,
+          "verdict": "PASS"
+        },
+        "compiler_format_marker_mismatch": {
+          "input_condition": "compiler_format_marker_mismatch",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 28,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          28  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 28,
+          "verdict": "PASS"
+        },
+        "degenerate_step_increment": {
+          "input_condition": "degenerate_step_increment",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 29,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          29  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 29,
+          "verdict": "PASS"
+        },
+        "declared_nphys_mismatch": {
+          "input_condition": "declared_nphys_mismatch",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 25,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          25  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 25,
+          "verdict": "PASS"
+        },
+        "mesh_identity_mismatch": {
+          "input_condition": "mesh_identity_mismatch",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": null,
+          "diagnostics": [
+            "A6-RESTORE: bound hold_job=HOLD1 receipt=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_rc03_oi9zigf1\\rej_mesh_identity_mismatch/cb_hold_receipt_v2.manifest",
+            "A6-FATAL: mesh identity mismatch, PHYSIDX=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": null,
+          "verdict": "PASS"
+        },
+        "receipt_oldjob_mismatch": {
+          "input_condition": "receipt_oldjob_mismatch",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 35,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          35  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 35,
+          "verdict": "PASS"
+        },
+        "receipt_nrec_mismatch": {
+          "input_condition": "receipt_nrec_mismatch",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 36,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          36  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 36,
+          "verdict": "PASS"
+        },
+        "receipt_digest_mismatch": {
+          "input_condition": "receipt_digest_mismatch",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 37,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          37  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 37,
+          "verdict": "PASS"
+        },
+        "receipt_file_bytes_mismatch": {
+          "input_condition": "receipt_file_bytes_mismatch",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 38,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          38  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 38,
+          "verdict": "PASS"
+        },
+        "receipt_marker_bytes_mismatch": {
+          "input_condition": "receipt_marker_bytes_mismatch",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 61,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          61  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 61,
+          "verdict": "PASS"
+        },
+        "receipt_step_mismatch": {
+          "input_condition": "receipt_step_mismatch",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 40,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          40  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 40,
+          "verdict": "PASS"
+        },
+        "receipt_inc_mismatch": {
+          "input_condition": "receipt_inc_mismatch",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 40,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          40  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 40,
+          "verdict": "PASS"
+        },
+        "receipt_self_digest_mismatch": {
+          "input_condition": "receipt_self_digest_mismatch",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 33,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          33  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 33,
+          "verdict": "PASS"
+        },
+        "receipt_not_finalised_no_end_sentinel": {
+          "input_condition": "receipt_not_finalised_no_end_sentinel",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 34,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          34  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 34,
+          "verdict": "PASS"
+        },
+        "receipt_wrong_magic": {
+          "input_condition": "receipt_wrong_magic",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 32,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          32  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "expected_code": 32,
+          "verdict": "PASS"
+        },
+        "resolved_predecessor_path_mismatch": {
+          "input_condition": "receipt and snapshot copied into a new working directory; the receipt still declares the producer directory, so the resolved restoration path differs",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 39,
+          "expected_code": 39,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          39  stage=           3  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        },
+        "uel_event_lop1_before_restore": {
+          "input_condition": "uel_event_lop1_before_restore",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 71,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           0",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          71  stage=           0  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        },
+        "accepted_commit_before_restore": {
+          "input_condition": "accepted_commit_before_restore",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 72,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           0",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          72  stage=           0  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        },
+        "step_start_before_restore": {
+          "input_condition": "step_start_before_restore",
+          "exit_code": 42,
+          "xit_fired": true,
+          "reported_code": 74,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           0",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          74  stage=           0  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        },
+        "duplicate_lop4_restart_begin": {
+          "input_condition": "LOP=4 restart-begin delivered twice",
+          "exit_code": 42,
+          "xit_fired": true,
+          "diagnostics": [
+            "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           2  mode=           2",
+            "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          55  stage=           2  JELEM=           1",
+            "A6-HARNESS: XIT_CALLED"
+          ],
+          "verdict": "PASS"
+        }
+      },
+      "n_cases": 32,
+      "verdict": "PASS"
+    },
+    "T07_snapshot_publication_and_provenance": {
+      "requirement": "ORCH48-A6-06: the snapshot must contain committed rather than trial state, bind the completed hold step and increment, cover all physical elements, be published atomically/finalised and carry full-file integrity, record count, unique element identities, element types, mesh digest and compiler-format compatibility.",
+      "cases": {
+        "hold_publication": {
+          "snapshot_present": true,
+          "receipt_present": true,
+          "bytes": 772,
+          "bytes_expected": 772,
+          "sha256": "483669C3C12CA92D64564F84D13F0030F7B2493B5765B879E7E2A4A8FE664A4E",
+          "header": {
+            "magic": "A6CBSTATE_v2",
+            "iver": 2,
+            "nrec": 6,
+            "maxidx": 6,
+            "step": 1,
+            "inc": 1,
+            "marker_bytes": 4,
+            "nphys_declared": 6,
+            "t_step": 0.1,
+            "t_total": 0.1,
+            "hold_job": "HOLD1"
+          },
+          "records_python": 11,
+          "digest_python_recomputed": 475183667728526578,
+          "trailer": {
+            "magic": "A6CBSTATE_v2END",
+            "nrec": 6,
+            "digest": 475183667728526578,
+            "neval": 6
+          },
+          "python_mirror_digest_matches_uel_digest": true,
+          "element_identity_record": {
+            "is_1_to_n": true,
+            "n_entries": 6
+          },
+          "element_type_masks": [
+            3,
+            3,
+            3,
+            3,
+            12,
+            12
+          ],
+          "mesh_digest_all_nonzero": true,
+          "receipt_text": "A6HOLD_RECEIPT v2\nsnapshot=cb_committed_state_v2.bin\nhold_job=HOLD1\nnrec=           6\nnphys_decl=           6\nstep=           1\ninc=           1\nstep_time=  1.0000000000000001E-01\ntotal_time=  1.0000000000000001E-01\nfile_bytes=         772\nmarker_bytes=           4\ndigest=  475183667728526578\ndir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_rc03_oi9zigf1\\hold1\nsnapshot_path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_rc03_oi9zigf1\\hold1/cb_committed_state_v2.bin\nwrote_at_lop=           6\nmanifest_digest= 2511783299513701514\nENDOFRECEIPT\n",
+          "receipt_finalised": true,
+          "receipt_sha256": "7B5245690CAEB77E391ED123297727C7CF17F2FF4284C25D89571F0823653083",
+          "verdict": "PASS"
+        },
+        "committed_not_trial": {
+          "method": "after the accepted commit the driver multiplies SV_H_TRIAL and shifts SV_PHASE_TRIAL; the snapshot must be byte-identical to the clean run",
+          "clean_snapshot_sha256": "483669C3C12CA92D64564F84D13F0030F7B2493B5765B879E7E2A4A8FE664A4E",
+          "poisoned_run_snapshot_sha256": "483669C3C12CA92D64564F84D13F0030F7B2493B5765B879E7E2A4A8FE664A4E",
+          "poisoned_trial_value": [
+            "POISONED_TRIAL_H1   3.0068991099291269E+00"
+          ],
+          "identical": true,
+          "verdict": "PASS"
+        },
+        "no_publication_without_accepted_increment": {
+          "method": "LOP=2 (accepted-increment commit) is withheld; LOP=6 must refuse to publish",
+          "exit_code": 0,
+          "snapshot_created": false,
+          "receipt_created": false,
+          "diagnostics": [
+            "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_rc03_oi9zigf1\\hold1_nocmmit/cb_exec_mode_v2.txt",
+            "A6-SNAPSHOT: no accepted increment; refused",
+            "A6-DRIVER COMPLETED fresh1 nocmmit"
+          ],
+          "verdict": "PASS"
+        },
+        "repeated_publication_is_a_noop": {
+          "method": "LOP=6 delivered twice and then LOP=3 in the same run",
+          "snapshot_sha_identical_to_single_publication": true,
+          "nwrite_counter": 1,
+          "diagnostics": [
+            "A6-SNAPSHOT: receipt manifest published, digest=   -95808205302537515",
+            "A6-SNAPSHOT: wrote accepted committed state records=       6 step=   1 inc=     1 digest= 69831073606ACF2",
+            "A6-SNAPSHOT: published bytes=         772 marker_bytes=   4",
+            "A6-SNAPSHOT: already published; refusing rewrite"
+          ],
+          "verdict": "PASS"
+        },
+        "restart_lifecycle_does_not_overwrite_predecessor": {
+          "method": "a successful restart run reaches LOP=6 with stage=2; the predecessor snapshot and receipt must be byte-preserved",
+          "exit_code": 0,
+          "snapshot_sha_before": "483669C3C12CA92D64564F84D13F0030F7B2493B5765B879E7E2A4A8FE664A4E",
+          "snapshot_sha_after": "483669C3C12CA92D64564F84D13F0030F7B2493B5765B879E7E2A4A8FE664A4E",
+          "receipt_sha_unchanged": true,
+          "diagnostics": [
+            "A6-SNAPSHOT: refused in a restored lifecycle; the predecessor snapshot is preserved"
+          ],
+          "verdict": "PASS"
+        }
+      },
+      "verdict": "PASS"
+    },
+    "T08_restoration_roundtrip": {
+      "requirement": "Demonstrate quad (4 GP) and triangle (sentinel) history restoration from the authenticated accepted snapshot, bit-identically.",
+      "exit_code": 0,
+      "rlc_after_lop4": {
+        "stage": 2,
+        "nrec": 6,
+        "fail": 0,
+        "armed": 0,
+        "maxidx": 0,
+        "wstep": 1,
+        "winc": 1,
+        "snapdone": 1,
+        "nwrite": 0,
+        "lop4": 1
+      },
+      "rlc2_after_lop4": {
+        "mode": 2,
+        "modeok": 1,
+        "lop4": 1,
+        "nphysd": 6,
+        "mrkb": 4,
+        "neval": 6,
+        "lastk": 0,
+        "sbytes": 772
+      },
+      "explicit_predecessor_directory_restore": {
+        "exit_code": 0,
+        "identical_restored_state": true,
+        "note": "pred_dir=<absolute hold directory> while GETOUTDIR is a different empty directory: the resolution is explicit and the receipt's declared path is verified"
+      },
+      "quad_bit_identical_at_all_four_gp": true,
+      "triangle_sentinel": {
+        "5": {
+          "H_restored": [
+            0.0006491826923076922,
+            5.736223e-05,
+            5.736223e-05,
+            0.0
+          ],
+          "d_restored": 0.95635
+        },
+        "6": {
+          "H_restored": [
+            0.0006491826923076922,
+            6.8834676e-05,
+            6.8834676e-05,
+            0.0
+          ],
+          "d_restored": 0.95635
+        }
+      },
+      "triangle_bit_identical": true,
+      "diagnostics": [
+        "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_rc03_oi9zigf1\\r_clean",
+        "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_rc03_oi9zigf1\\r_clean",
+        "A6-RESTORE: resolved receipt=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_rc03_oi9zigf1\\r_clean/cb_hold_receipt_v2.manifest",
+        "A6-RESTORE: resolved snapshot=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_rc03_oi9zigf1\\r_clean/cb_committed_state_v2.bin",
+        "A6-RESTORE: accepted committed snapshot authenticated, records=       6 step=   1 inc=     1 t=  0.10000000E+00 digest= 69831073606ACF2",
+        "A6-RESTORE: bound hold_job=HOLD1 receipt=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_rc03_oi9zigf1\\r_clean/cb_hold_receipt_v2.manifest"
+      ],
+      "verdict": "PASS"
+    },
+    "T09_fresh_analysis_equivalence": {
+      "requirement": "ORCH48-A6-05: repeat the frozen-(CE8D5EDC)-versus-experimental fresh-analysis regression after RC-03 hardening, comparing initialised state, history updates, residuals, tangents, phase field, energies and cutback behaviour for both quadrilateral and triangular elements.",
+      "method": "the same driver links once against the frozen object and once against the RC-03 source; the full per-element SVARS, RHS, AMATRIX and ENERGY images are dumped as exact IEEE-754 bit patterns (Z16) and compared byte-for-byte, together with the committed state and the energy CSV",
+      "registered_equivalence_criterion": "bit-identical response of every element: SVARS(1..18), RHS, AMATRIX, ENERGY, committed H/d and the energy CSV, on the deterministic synthetic model, including the cutback sequence",
+      "synthetic_model": "4 quad phase + 2 tri phase + 4 quad mech + 2 tri mech (6 physical elements)",
+      "cases": {
+        "fresh1": {
+          "frozen_exit": 0,
+          "v3_exit": 0,
+          "eq_lines_compared": 145,
+          "svars_rhs_tangent_energy_hex_identical": true,
+          "committed_state_identical": true,
+          "energy_csv_identical": true,
+          "identical": true,
+          "verdict": "PASS"
+        },
+        "fresh2": {
+          "frozen_exit": 0,
+          "v3_exit": 0,
+          "eq_lines_compared": 145,
+          "svars_rhs_tangent_energy_hex_identical": true,
+          "committed_state_identical": true,
+          "energy_csv_identical": true,
+          "identical": true,
+          "verdict": "PASS"
+        },
+        "fresh2cb": {
+          "frozen_exit": 0,
+          "v3_exit": 0,
+          "eq_lines_compared": 145,
+          "svars_rhs_tangent_energy_hex_identical": true,
+          "committed_state_identical": true,
+          "energy_csv_identical": true,
+          "identical": true,
+          "verdict": "PASS"
+        }
+      },
+      "verdict": "PASS"
+    },
+    "T10_repeated_calls_cutback_order": {
+      "requirement": "Exercise repeated UEL calls, Newton iterations, retries, cutback and accepted-increment commit without unintended history reset, and demonstrate restoration call-order independence.",
+      "restoration_order_cases": {
+        "order_mech": {
+          "exit_code": 0,
+          "restored_state_identical": true
+        },
+        "order_repeat": {
+          "exit_code": 0,
+          "restored_state_identical": true
+        }
+      },
+      "cutback_state_identical_to_reference": true,
+      "note": "IRESTORE_STATE runs from UEXTERNALDB(LOP=4) before any UEL call of either layer, and the per-element one-time epilogue is guarded by RL_SEEN(PHYSIDX), so phase-first / mechanics-first / repeated-call order cannot change the restored state.",
+      "verdict": "PASS"
+    },
+    "T11_inprocess_gate_unchanged": {
+      "requirement": "Re-run the unchanged in-process hold-gate candidate matrix to prove the RC-03 work did not alter it.",
+      "candidate_sha256": "EC8A4B032CE46F0FAEEDF1CC32BB6B52913D3EA66A69B9A59C7B02B1528B9DD6",
+      "cases": {
+        "clean_state_only_policy": {
+          "policy": 0,
+          "expected_step2_release": true,
+          "observed_step2_release": true,
+          "exit_code": 0,
+          "gate_lines": [
+            "A6-HOLD-GATE status=  0 armed=  0 policy=  0 unobservable=  2 flag=    0 nacc=     2 maxidx=       6 dE_rel=  0.121806E+01"
+          ],
+          "verdict": "PASS"
+        },
+        "strict_policy_default": {
+          "policy": 1,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE status=  0 armed=  1 policy=  1 unobservable=  2 flag=    0 nacc=     2 maxidx=       6 dE_rel=  0.121806E+01",
+            "A6-HOLD-GATE: FAILED, Step-2 refused. status=           0  KSTEP=           2  KINC=           1  JELEM=           8"
+          ],
+          "verdict": "PASS"
+        },
+        "criterion_C5_energy_decrease": {
+          "policy": 0,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE C5 FAIL energy decreased by   4.7944661614738090E-003",
+            "A6-HOLD-GATE status=  1 armed=  1 policy=  0 unobservable=  2 flag=  500 nacc=     2 maxidx=       6 dE_rel= -0.778194E+00",
+            "A6-HOLD-GATE: FAILED, Step-2 refused. status=           1  KSTEP=           2  KINC=           1  JELEM=           8"
+          ],
+          "verdict": "PASS"
+        },
+        "criterion_C4_damage_decrease": {
+          "policy": 0,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE C4 FAIL damage decreased count=           1",
+            "A6-HOLD-GATE status=  1 armed=  1 policy=  0 unobservable=  2 flag=  400 nacc=     2 maxidx=       6 dE_rel=  0.121806E+01",
+            "A6-HOLD-GATE: FAILED, Step-2 refused. status=           1  KSTEP=           2  KINC=           1  JELEM=           8"
+          ],
+          "verdict": "PASS"
+        },
+        "criterion_C3_history_decrease": {
+          "policy": 0,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE C3 FAIL history decreased count=           1",
+            "A6-HOLD-GATE status=  1 armed=  1 policy=  0 unobservable=  2 flag=  300 nacc=     2 maxidx=       6 dE_rel=  0.121806E+01",
+            "A6-HOLD-GATE: FAILED, Step-2 refused. status=           1  KSTEP=           2  KINC=           1  JELEM=           8"
+          ],
+          "verdict": "PASS"
+        },
+        "criterion_C2_damage_bounds": {
+          "policy": 0,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE C2 FAIL out-of-bounds count=           1",
+            "A6-HOLD-GATE status=  1 armed=  1 policy=  0 unobservable=  2 flag=  200 nacc=     2 maxidx=       6 dE_rel=  0.121806E+01",
+            "A6-HOLD-GATE: FAILED, Step-2 refused. status=           1  KSTEP=           2  KINC=           1  JELEM=           8"
+          ],
+          "verdict": "PASS"
+        },
+        "criterion_C1_nonfinite": {
+          "policy": 0,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE C1 FAIL nonfinite count=           1",
+            "A6-HOLD-GATE status=  1 armed=  1 policy=  0 unobservable=  2 flag=  100 nacc=     2 maxidx=       6 dE_rel=  0.121806E+01",
+            "A6-HOLD-GATE: FAILED, Step-2 refused. status=           1  KSTEP=           2  KINC=           1  JELEM=           8"
+          ],
+          "verdict": "PASS"
+        },
+        "gate_not_evaluated": {
+          "policy": 0,
+          "expected_step2_release": false,
+          "observed_step2_release": false,
+          "exit_code": 42,
+          "gate_lines": [
+            "A6-HOLD-GATE: not evaluated before Step-2; fail-closed. KSTEP=           2"
+          ],
+          "verdict": "PASS"
+        }
+      },
+      "verdict": "PASS"
+    },
+    "T12_offline_boundary_declaration": {
+      "requirement": "Explicitly separate offline-tested properties from properties that require native Abaqus execution.",
+      "classification": "SYNTHETIC_SOURCE_LEVEL_ONLY",
+      "offline_tested_properties": [
+        "fixed-form compile of the RC-03 source with gfortran 13.2.0 (syntax/type check + test build)",
+        "authenticated FRESH/RESTART mode selection and every contradictory-mode rejection",
+        "the RC-03 silent zero-state path is closed: a RESTART-declared job that receives LOP=0 without LOP=4 cannot evaluate the constitutive response (demonstrated against the v1 source, which can)",
+        "every malformed/stale/incomplete/incompatible snapshot, receipt and resolved path is rejected fail-closed with a distinct code",
+        "accepted-terminal-state snapshot round-trips bit-exactly for quad (4 GP) and triangle (sentinel) states",
+        "snapshot holds committed rather than trial state and cannot be republished or overwritten",
+        "snapshot/receipt structural integrity: record count, unique element identities, element-type masks, mesh-digest coverage, trailer sentinel, no trailing data, byte accounting, measured record-marker size",
+        "frozen-versus-RC03 fresh-analysis equivalence of SVARS, RHS, AMATRIX, ENERGY and committed state over an accepted-increment and cutback sequence"
+      ],
+      "native_abqus_required_properties": [
+        "whether a *RESTART, READ job delivers LOP=4, LOP=0, or both, and in which order",
+        "whether UEXTERNALDB is invoked at all during a datacheck run",
+        "whether Abaqus restores UEL SVARS across restart for this UEL (documented, not measured)",
+        "byte compatibility of the sequential-unformatted snapshot between the Abaqus Intel Fortran build and the offline gfortran build (only the record-marker size is measured here)",
+        "that GETOUTDIR equals the directory in which the controller stages cb_exec_mode_v2.txt, cb_hold_receipt_v2.manifest and cb_committed_state_v2.bin (scratch-directory behaviour of the site Abaqus profile)",
+        "that the Abaqus solver accepts the *RESTART, READ continuation with NLGEOM=NO RIKS and the removed error indicators",
+        "RIKS restart initial equilibrium, reaction forces, LPF definition, displacement scaling, active BCs, MPC constraints and the first accepted forward increment",
+        "any physical/numerical Case 3 result of any kind"
+      ],
+      "verdict": "DECLARED"
+    },
+    "SUMMARY": {
+      "verdicts": {
+        "T01_identity_and_scope": "PASS",
+        "T02_compile": "PASS",
+        "T03_fresh_authenticated_initialisation": "PASS",
+        "T04_rc03_silent_zero_state_path_closed": "PASS",
+        "T05_mode_authentication": "PASS",
+        "T06_restoration_rejection_matrix": "PASS",
+        "T07_snapshot_publication_and_provenance": "PASS",
+        "T08_restoration_roundtrip": "PASS",
+        "T09_fresh_analysis_equivalence": "PASS",
+        "T10_repeated_calls_cutback_order": "PASS",
+        "T11_inprocess_gate_unchanged": "PASS",
+        "T12_offline_boundary_declaration": "DECLARED"
+      },
+      "n_tests": 12,
+      "n_pass": 11,
+      "n_fail": 0,
+      "n_declared": 1,
+      "all_pass": true,
+      "rejection_subcases": 32,
+      "mode_subcases": 5
+    }
+  }
+}
