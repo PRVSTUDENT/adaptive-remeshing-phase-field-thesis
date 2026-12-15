@@ -1,0 +1,305 @@
+{
+  "correlation_id": "HND-C22R-ORCH53-20261215-001",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "iteration": 53,
+  "reviewed_commit": "5da2a9641526532615a74eeece6037d94288c407",
+  "review_type": "A6_ALT_A1_RC03_V4_EXPERIMENTAL_FREEZE_REVIEW",
+  "decision": "APPROVE",
+  "decision_A_offline_scope": "GRANT",
+  "decision_B_scientific": "INSUFFICIENT_EVIDENCE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "Approve RC-03 V4 as the current experimental restart candidate for bounded offline qualification and preparation of a subsequent native Abaqus qualification request. V4 supersedes V3 for prospective experimental development only. The four reported defects are technically credible, consequential and addressed by logically appropriate corrections. The supplied regression results support advancement to the native-qualification preparation stage, but do not independently establish native Abaqus restart correctness, physical admissibility or production equivalence. No PBS authorization is granted.",
+  "candidate_disposition": {
+    "current_experimental_candidate": {
+      "identity": "RC03_V4_ALT_A1",
+      "source_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+      "content_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+      "status": "APPROVED_FOR_OFFLINE_EXPERIMENTAL_FREEZE_ONLY",
+      "implementation_commit": "bdb77dae8"
+    },
+    "previous_v3": {
+      "identity": "735722C8",
+      "status": "SUPERSEDED_FOR_NEW_EXPERIMENTAL_QUALIFICATION",
+      "preservation": "Retain source, manifests, tests and historical review records byte-identically."
+    },
+    "previous_rejected_candidate": {
+      "identity": "C1364CE1",
+      "status": "MUST_NOT_RUN"
+    },
+    "production_uel": {
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "status": "FROZEN_UNCHANGED"
+    }
+  },
+  "findings": [
+    {
+      "id": "ORCH53-A6-01",
+      "subject": "Repeated LOP=0 initialization",
+      "decision": "ACCEPT_OFFLINE_CORRECTION",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "Repeated initialization that clears restart-stage variables, counters and publication flags can silently discard restored state. Rejecting the second initialization while preserving existing state is an appropriate defensive correction. Reported T06 subcase 8 and rejection code 56 support the correction under the tested callback sequence.",
+      "remaining_gap": "Native Abaqus callback ordering and the legitimate frequency of LOP=0 calls remain unverified. A fail-closed rejection is preferable to silent state destruction, but native qualification must establish that valid restart sequences remain executable."
+    },
+    {
+      "id": "ORCH53-A6-02",
+      "subject": "Accepted-increment energy commitment",
+      "decision": "ACCEPT_OFFLINE_CORRECTION",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "Publishing energy values generated during a rejected increment as committed values is a genuine numerical-state provenance defect. Maintaining accepted-increment energy arrays is necessary for consistent restart and energy-continuity assessment.",
+      "reported_v3_rejected_increment_energy": 0.00183026136,
+      "reported_v4_accepted_increment_energy": 0.00182949620,
+      "remaining_gap": "The reported T08 result verifies the intended distinction in the offline fixture. Native testing must establish that all committed energy arrays, history arrays and associated increment identities survive cutbacks and restart consistently. The energy values must retain their documented physical units."
+    },
+    {
+      "id": "ORCH53-A6-03",
+      "subject": "Descriptor and controller binding",
+      "decision": "ACCEPT_OFFLINE_CORRECTION",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "Binding the restart descriptor to attempt-specific authorization, mesh identity, hold increment, content anchor and snapshot/receipt digests materially improves accidental-substitution and stale-artifact detection. The reported 32 descriptor subcases provide useful negative-test coverage.",
+      "remaining_gap": "SHA-256 digests establish integrity relative to trusted expected values, not independent authorization or authorship. A fully self-consistent forged bundle remains possible unless the controller provides an authenticated trust root outside the bundle. This is correctly acknowledged by Agent 6 and remains a mandatory execution-side gate."
+    },
+    {
+      "id": "ORCH53-A6-04",
+      "subject": "Snapshot and receipt publication",
+      "decision": "ACCEPT_OFFLINE_CORRECTION",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "Temporary-file publication, pre-publication integrity verification and rejection of an existing receipt address meaningful incomplete-write and artifact-overwrite failure modes.",
+      "remaining_gap": "The absence of residual temporary files in reported T04/T09 is not sufficient to establish atomicity, crash durability or filesystem-specific publication behavior. Native execution must verify interruption handling, same-filesystem publication semantics and rejection of incomplete snapshot/receipt pairs. Code 57 remains declared rather than demonstrated unless an actual triggering test is supplied."
+    },
+    {
+      "id": "ORCH53-A6-05",
+      "subject": "Constitutive equivalence",
+      "decision": "ACCEPT_FOCUSED_OFFLINE_REGRESSION",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "Reported bit-identical fresh responses against CE8D5EDC for quadrilateral and triangular fixtures, nonzero SVARS and cutback scenarios are encouraging. They support the stated intent that V4 modifies restart-state management rather than the constitutive formulation.",
+      "remaining_gap": "Focused fixture equivalence is not global production equivalence. The complete source diff, native compilation, residual/tangent behavior, accepted-state lifecycle and full-mesh mechanical equivalence remain to be qualified."
+    },
+    {
+      "id": "ORCH53-A6-06",
+      "subject": "Offline regression matrix",
+      "decision": "ACCEPT_REPORTED_TEST_ACCOUNTING",
+      "evidence_status": "REPORTED_ONLY",
+      "test_accounting": {
+        "top_level_tests": 13,
+        "passed": 12,
+        "failed": 0,
+        "declared": 1,
+        "reported_embedded_subcases": 76
+      },
+      "finding": "The appropriate summary is 12 PASS, 0 FAIL and 1 DECLARED, with 76 reported embedded subcases. Do not report 13/13 passed or count embedded subcases as additional independently executed top-level tests."
+    },
+    {
+      "id": "ORCH53-A6-07",
+      "subject": "Mixed-element inventory",
+      "decision": "ACCEPT_INTERNAL_ACCOUNTING",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The reported inventory is internally consistent: 15938 quadrilaterals plus 397 triangles equals 16335 physical elements. Complete inventory coverage and zero duplicate or missing elements are necessary prerequisites.",
+      "remaining_gap": "The six-element offline fixture does not establish full-scale indexing safety, memory behavior, complete committed-state restoration or correct mixed-element ABI handling across the 16335-element receiver."
+    },
+    {
+      "id": "ORCH53-A6-08",
+      "subject": "Four-stage qualification manifests",
+      "decision": "ACCEPT_AS_OFFLINE_PROPOSAL",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The supplied V4 stage identities and finite serial resource limits are suitable as the proposed basis for subsequent native qualification. Their acceptance does not allocate four PBS jobs or activate any stage.",
+      "remaining_gap": "Each stage requires an explicit evidence contract, authenticated predecessor binding, exact execution package identity and separately valid authorization before submission."
+    },
+    {
+      "id": "ORCH53-A6-09",
+      "subject": "Agent 1 transfer dependency",
+      "decision": "PRESERVE_BLOCK",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "Agent 6 restart corrections cannot compensate for inadmissible damage projection, missing committed donor history or incomplete integration-point mapping. The reported Agent 1 gate remains open. Do not release physical C07 continuation using a restart implementation alone."
+    },
+    {
+      "id": "ORCH53-A6-10",
+      "subject": "Generalized framework applicability",
+      "decision": "CONTINUE",
+      "evidence_status": "INFERRED",
+      "finding": "The four defects concern fundamental state lifecycle, transaction binding and publication behavior rather than C07-specific material parameters. Their correction belongs in a reusable restart framework. Subsequent qualification should establish that the same V4 implementation supports multiple consecutive restart cycles without source modification or manual state repair."
+    },
+    {
+      "id": "ORCH53-A6-11",
+      "subject": "Independent review limitation",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "evidence_status": "MISSING",
+      "finding": "This review evaluates the supplied structured evidence, reported test outcomes and numerical logic. The original Fortran source bytes, complete source diffs, full test logs, stage manifest contents, controller trust-root implementation and native Abaqus execution records were not independently retrieved or reproduced. Therefore the approval is a bounded offline advancement decision, not an independent reproduction of the claimed defect closures."
+    }
+  ],
+  "qualification_manifest_disposition": {
+    "index_sha256": "8DC4BB64BBEDEB50513A25F117672A8EDEEAB0D13155E8FE3591F03326DF9798",
+    "status": "PROPOSAL_ONLY",
+    "stages": [
+      {
+        "stage": "S1",
+        "manifest_sha256": "92C1B3596AEBE2711DD43346B8B5CA1E055826EDD65491BEE4D35D70F7D5BB9E",
+        "proposed_cpus": 1,
+        "proposed_memory_gb": 16,
+        "proposed_walltime": "00:30:00",
+        "authorized_by_this_review": false
+      },
+      {
+        "stage": "S2",
+        "manifest_sha256": "FE5788E522486CE1DEAF9DF6A8965B7CA84372C43773838F42F54B510DC4A5E6",
+        "proposed_cpus": 1,
+        "proposed_memory_gb": 16,
+        "proposed_walltime": "04:00:00",
+        "authorized_by_this_review": false
+      },
+      {
+        "stage": "S3",
+        "manifest_sha256": "F4E579F8AB7AD6411E8DE9F52E11A1FE2A53CC3C39D80CBD78F843BD45440A1F",
+        "proposed_cpus": 1,
+        "proposed_memory_gb": 16,
+        "proposed_walltime": "00:30:00",
+        "authorized_by_this_review": false
+      },
+      {
+        "stage": "S4",
+        "manifest_sha256": "C750EF96BACF2B9C7C6800664A577E81288AEED107FC8D38B4B549C48C0F1C3E",
+        "proposed_cpus": 1,
+        "proposed_memory_gb": 16,
+        "proposed_walltime": "06:00:00",
+        "authorized_by_this_review": false
+      }
+    ],
+    "maximum_proposed_stage_count": 4,
+    "proposed_aggregate_walltime_hours": 11,
+    "new_pbs_authorized": 0,
+    "automatic_retries": 0,
+    "note": "The four-stage count and aggregate requested walltime are proposal accounting only. They are not an execution budget or authorization."
+  },
+  "recommended_next_operation": {
+    "operation_id": "A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_V1",
+    "classification": "OFFLINE_ONLY",
+    "priority": "HIGH",
+    "objective": "Freeze the experimentally corrected V4 implementation and convert the existing four-stage proposal into an independently reviewable native qualification package without another speculative restart redesign.",
+    "inputs": [
+      "Exact V4 source identity 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F.",
+      "Frozen production source identity CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6.",
+      "V3 and V4 source diffs and source-generation records.",
+      "Reported V4 offline regression matrix and raw test outputs.",
+      "V4 descriptor, attempt authorization, snapshot and receipt specifications.",
+      "Existing four-stage V4 manifest index and individual stage manifests.",
+      "Eleven native Abaqus open questions with existing proposed observables and acceptance criteria.",
+      "Existing qualified controller interface and authenticated execution-binding requirements.",
+      "Latest Agent 1 constrained-transfer and committed-donor evidence status."
+    ],
+    "required_work": [
+      "Recompute full artifact hashes and verify the V4 source, content anchor, builder, test matrix and individual manifest identities against the reviewed package.",
+      "Confirm that the complete V3-to-V4 and CE8D5EDC-to-V4 source diffs contain only the declared restart, state-commitment, integrity-verification and publication changes. Record any other modification explicitly.",
+      "Independently replay the V4 offline regression suite using the frozen experimental source and record actual commands, compiler identity, return codes, test outcomes and output hashes.",
+      "Establish a single controller-side trust-root contract binding exact source bytes, deck, mesh, campaign, operation, reservation, attempt identity and predecessor evidence.",
+      "Perform offline negative tests for copied authorizations, stale receipts, mismatched source hashes, incorrect predecessor identity, incomplete publication and internally consistent but unauthorized bundles.",
+      "Produce a complete committed-state ABI inventory for triangular and quadrilateral elements, covering nodal displacement, phase field, history, energy arrays, counters, state-variable slots, integration-point ordering and units.",
+      "Map all eleven existing native Abaqus open questions to their earliest applicable qualification stage, observable evidence, exact acceptance criterion and fail-closed disposition.",
+      "Verify that accepted hold-state publication and physical forward-stage activation are separated by an enforceable acceptance gate.",
+      "Verify that native restoration cannot silently fall back to fresh initialization, trial-state proxies, stale state or missing-history defaults.",
+      "Check that the exact same V4 source identity is used across the proposed stages and that no cycle-specific numerical branch is required.",
+      "Prepare a stage-specific authorization request for the earliest necessary native qualification stage, including exact package hashes, resource limits, prerequisites and measurable acceptance criteria.",
+      "Preserve the V4 source freeze. Modify it only if a newly demonstrated defect makes qualification impossible; any such correction requires a distinct experimental identity and recorded evidence."
+    ],
+    "completion_criteria": [
+      "All reviewed artifact identities independently recomputed and reconciled.",
+      "Offline test outcomes reproduced or discrepancies explicitly reported.",
+      "All eleven native questions have unambiguous stage-specific observables and acceptance criteria.",
+      "Controller-side authentication requirements are testable and cannot be satisfied merely by a self-consistent unauthorized bundle.",
+      "State ABI and committed-versus-trial provenance are explicit for both supported element families.",
+      "Exact stage dependency graph prevents premature forward propagation.",
+      "The next native stage has a complete authorization-ready package but remains unsubmitted.",
+      "No duplicate datacheck, submission, deployment, ledger write or additional PAD consumer occurs."
+    ],
+    "execution_limits": {
+      "new_pbs_submissions": 0,
+      "new_datachecks": 0,
+      "native_abaqus_qualification_jobs": 0,
+      "automatic_retries": 0,
+      "production_deployments": 0,
+      "production_uel_changes": 0,
+      "additional_pad_consumers": 0
+    }
+  },
+  "native_qualification_policy": {
+    "principle": "The next major evidence increment should be native qualification, not an indefinite sequence of speculative offline restart variants.",
+    "release_sequence": [
+      "Complete V4 offline readiness closure.",
+      "Obtain explicit authorization for the earliest necessary native stage.",
+      "Execute only through the qualified controller.",
+      "Harvest and independently review native callback and committed-state evidence.",
+      "Release subsequent stages only after their exact predecessor gates pass.",
+      "Combine qualified restart evidence with Agent 1 transfer acceptance before considering physical C07 forward release."
+    ],
+    "mandatory_native_evidence": [
+      "Actual Abaqus callback ordering for fresh analysis and restart.",
+      "Correct accepted-increment commitment under cutbacks.",
+      "No silent reinitialization of committed state.",
+      "Correct restoration of quadrilateral and triangular state layouts.",
+      "Exact snapshot and receipt integrity against authenticated controller expectations.",
+      "Fail-closed behavior for missing, stale, corrupted or unauthorized restart artifacts.",
+      "Consistent restored displacement, damage, history and energy state.",
+      "Mechanical equivalence under the registered comparison definitions.",
+      "Enforced hold acceptance before advancing load."
+    ],
+    "scope_limit": "Native restart qualification and physical Method C validation are distinct. A successful qualification stage must not automatically consume the existing C07 forward allowance."
+  },
+  "execution_accounting": {
+    "new_pbs_consumed_this_handoff": 0,
+    "new_pbs_authorized_this_review": 0,
+    "b45k_forward_allowance_consumed": 1,
+    "b45k_forward_allowance_remaining": 0,
+    "b45k_job": "1428866.mmaster02",
+    "b45k_reported_queue_state": "Q",
+    "b45k_queue_state_verification": "REPORTED_ONLY",
+    "c07_forward_allowance_consumed": 0,
+    "c07_forward_allowance_remaining_conditional": 1,
+    "c07_forward_executable": false,
+    "automatic_retries": 0,
+    "historical_cumulative_cap": "REMOVED_ACCOUNTING_ONLY"
+  },
+  "parallel_coordination": {
+    "agent_1": "Continue the existing constrained-transfer qualification. Do not introduce a second competing C07 projection implementation from Agent 6.",
+    "agent_6": "Freeze RC-03 V4 as the current experimental identity and complete native qualification readiness.",
+    "b45k_owner": "Continue authorized read-only monitoring and result harvesting for existing job 1428866.mmaster02. Do not resubmit because of queue delay.",
+    "campaign_engine_owner": "Consume the eventual qualified state ABI and restart interface through the existing generalized campaign backend. Do not hard-code V4 behavior exclusively for C07.",
+    "coordinator": "Maintain independent completion-driven agent reviews. Do not impose a global barrier preventing unrelated qualified work from continuing."
+  },
+  "do_not_do": [
+    "Do not execute any of the four proposed V4 qualification stages under this review.",
+    "Do not interpret experimental freeze approval as production UEL acceptance.",
+    "Do not replace frozen CE8D5EDC with V4.",
+    "Do not execute superseded V3 or rejected C1364CE1 using V4 manifests.",
+    "Do not treat matching SHA-256 digests as standalone authentication.",
+    "Do not relabel TRIAL_PROXY history as authentic committed history.",
+    "Do not count the declared test as passed.",
+    "Do not assume native Abaqus callback behavior from an offline driver.",
+    "Do not infer full-scale restart correctness from six-element fixtures.",
+    "Do not bypass Agent 1 transfer admissibility or mandatory hold acceptance.",
+    "Do not repeat consumed C07 or B45K datachecks.",
+    "Do not resubmit queued B45K job 1428866.mmaster02.",
+    "Do not spend the conditional C07 forward allowance on experimental qualification.",
+    "Do not use direct qsub or bypass scripts/hpc/Invoke-Mode1Execution.ps1.",
+    "Do not perform automatic retries or unauthorized deployment.",
+    "Do not modify H15, HOLD_AT_V3, F1852 Method A, protected job 1424916 or registered numerical thresholds.",
+    "Do not enable multithreaded or MPI execution of the serial-only UEL.",
+    "Do not use future crack-path information for mesh marking.",
+    "Do not create another PAD consumer or replay an ambiguous transaction.",
+    "Do not develop V5 solely because native evidence is not yet available.",
+    "Do not declare complete fracture, generalized physical continuation or master-goal completion."
+  ],
+  "next_instruction_to_antigravity": "CONTINUE with A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_V1. Register RC-03 V4 source 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F as the current offline experimental restart candidate, preserving every historical identity and the frozen production UEL. Complete the bounded artifact verification, offline regression replay, controller trust-root tests, committed-state ABI inventory and eleven-question native qualification matrix. Prepare the exact earliest-stage native qualification authorization request using the existing V4 manifest lineage; do not submit it. Avoid further speculative source revisions unless a reproducible defect is demonstrated. Continue Agent 1 transfer work, B45K read-only monitoring and generalized campaign integration independently under their existing ownership. Preserve the consumed B45K allowance and the single unconsumed but blocked C07 forward allowance. Return the actual readiness evidence, exact unresolved blockers, package hashes and stage-specific requested authorization for independent review. This operation permits exactly zero new PBS submissions, zero datachecks, zero production deployments and zero automatic retries. Keep the master research goal OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The reported V4 corrections address four offline restart-state defects, but exact artifact reproduction, controller-root authentication, native Abaqus callback ordering, accepted-state restoration, full-mesh behavior and enforceable hold-before-forward gating remain unqualified. Agent 1 physical transfer acceptance remains independently unresolved.",
+    "expected_numerical_result": "One frozen and independently reviewable RC-03 V4 native qualification readiness package with reconciled artifact hashes, reproduced offline regression evidence, explicit mixed-element committed-state ABI, authenticated controller binding, all eleven native questions mapped to measurable stage acceptance criteria and an exact earliest-stage authorization proposal. No new PBS execution, no production deployment and no consumption of the existing C07 conditional forward allowance.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

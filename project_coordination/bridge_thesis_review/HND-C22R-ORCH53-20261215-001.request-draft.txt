@@ -1,0 +1,48 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH53-20261215-001",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+ "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "iteration": 53,
+ "operation_id": "independent_review",
+ "reviewed_commit": "5da2a9641526532615a74eeece6037d94288c407",
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "review_type": "A6_ALT_A1_RC03_V4_EXPERIMENTAL_FREEZE_REVIEW",
+ "evidence_summary": {
+  "v4_identity": "Agent 6 found four genuine offline defects while executing ORCH51-A6-03/-05/-06/-07 against the accepted V3 source 735722C8, and created a NEW experimental identity: models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for sha 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F (115,132 B; anchor 05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA). V3 source 735722C8 and all V1/V2/V3 records byte-preserved; C1364CE1 preserved must-not-run; frozen CE8D5EDC unchanged. Diffs: CE8D5EDC->V4 0C184A36FE0936BD7B5B6F669A7B9E0C4B6C57B454964FAA8686321DF24C5900; V3->V4 C06BA1424A4BED51DC843CB66A80A859FBEB826DA6ABACEA03727CCA5E35491B. Commit bdb77dae8.",
+  "defects_found_in_v3": "V4-DEFECT-01 (ORCH51-A6-03): a 2nd LOP=0 called IZERO_STATE and reset RL_STAGE/NREC/MAXIDX/WSTEP/WINC/SNAPDONE and re-opened CSV -> silent fresh zero-state; T06 s8: V3 evaluates on, V4 -> code 56 state preserved. V4-DEFECT-02 (ORCH51-A6-07): the 4 energy arrays had no accepted-increment commit -> rejected-increment value published as committed state; T08: V3 publishes 0.00183026136 (rejected), V4 publishes 0.00182949620 (accepted). V4-DEFECT-03 (ORCH51-A6-05): v2 descriptor carried no controller binding -> copied/edited descriptor permits restart; T05: 32 subcases, 30 distinct reject codes. V4-DEFECT-04 (ORCH51-A6-06): receipt published straight to final name, no pre-publication self-authentication, no guard against existing receipt; T04/T09 no .tmp left; code 57 defence-in-depth.",
+  "v4_contract": "Descriptor contract upgraded to v3 (+ self-digest file + attempt authorisation + its digest file); UEL performs full-file SHA-256 (new Fortran SHA-256 block validated against hashlib for all length classes) over descriptor/authorisation/snapshot/receipt; UEL enforces uel_anchor_sha256, nphys vs PROPS(6), marker/schema, hold step+inc, snapshot/receipt byte hashes. No constitutive/PROPS/SVARS/UMAT/threshold change: V4 fresh response is bit-identical to frozen CE8D5EDC (quad+tri, nonzero SVARS, cutback) and published snapshot byte-identical to V3 publication (400DE279...).",
+  "tests": "A6_V4/A6_OFFLINE_TEST_RESULTS_V4_RC03.json sha 87B840B852DC687DD8B199E3065AF210F0E87B54B44B6DE752F9222F5CA0BAAA: 13 tests — 12 PASS, 0 FAIL, 1 DECLARED; plus 76 declared subcases exercised inside passing tests (T03 14, T05 32, T06 8, T07 10, T09 12). Matrix script offline_tests/run_c07_rc03_matrix_v4.py sha 72A620E2...; builder build/A6_BUILD_RC03_V4_SOURCE.py sha 178E3E69....",
+  "v4_manifests": "A6_QUAL_V1_STAGE_MANIFESTS_V4_ALT_A1 (PROPOSAL_ONLY; 1 CPU, 16 GB, 0 retries; S1 00:30 / S2 04:00 / S3 00:30 / S4 06:00): index ALT_A1_V4_MANIFEST_INDEX.json sha 8DC4BB64BBEDEB50513A25F117672A8EDEEAB0D13155E8FE3591F03326DF9798; S1 92C1B3596AEBE2711DD43346B8B5CA1E055826EDD65491BEE4D35D70F7D5BB9E, S2 FE5788E522486CE1DEAF9DF6A8965B7CA84372C43773838F42F54B510DC4A5E6, S3 F4E579F8AB7AD6411E8DE9F52E11A1FE2A53CC3C39D80CBD78F843BD45440A1F, S4 C750EF96BACF2B9C7C6800664A577E81288AEED107FC8D38B4B549C48C0F1C3E.",
+  "records": "A6_RC03_V4_CALLBACK_SEQUENCE_MATRIX.json 651BD267...; FAILURE_LATCH_PERSISTENCE.json 49ACD05E...; DESCRIPTOR_AUTHENTICATION_AND_CONTROLLER_BINDING.json FE8ACDE3...; SNAPSHOT_RECEIPT_PUBLICATION_TESTS.json 47E1B1E9...; COMMITTED_STATE_INVENTORY_AND_PROVENANCE.json AAD052A0...; C07_RECEIVER_MESH_INVENTORY.json 8CA49805... (16335/16335 elements, 0 missing/dups, masks 3x15938 / 12x397, canonical mesh A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97); FOCUSED_EQUIVALENCE_AND_ROLLBACK_REGRESSION.json 2B6F1975...; NATIVE_ABAQUS_OPEN_QUESTIONS.json E1670AFB... (11 questions with observable+stage AC); STAGE_QUALIFICATION_PLAN.json D471608F...; PHYSICAL_RELEASE_CHECKLIST.json 843D15FA... (NOT_RELEASABLE__AGENT_1_GATE_OPEN); RELEASE_CLOSURE_REPORT.md CD30D598...; ARTIFACT_MANIFEST.json 783BDB51....",
+  "declared_not_passed": "uel_sha256 exact .for hash is controller-enforced (UEL cannot read its own source; enforces content anchor); campaign/operation/deck/mesh/reservation/attempt authenticity is controller-enforced; a fully self-consistent forged bundle satisfies UEL consistency checks (mitigated by directory control + authenticated execution receipt); IWRITE_SNAPSHOT code 57 defence-in-depth; offline model is 6 elements (16335 bound in manifests/inventory); all 11 native Abaqus questions.",
+  "live_state": "B45K job 1428866.mmaster02 still Q (normal_imfdfkmq; placement constraint from queue capacity). Agent 1 V4 (C07 constrained transfer) still running. No PBS consumed this handoff (0). Master goal OPEN."
+ },
+ "execution_accounting": {
+  "new_pbs_consumed_this_handoff": 0,
+  "b45k_forward_allowance_consumed": 1,
+  "c07_forward_allowance_consumed": 0,
+  "automatic_retries": 0
+ },
+ "preserved_constraints": {
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED",
+  "H15": "UNCHANGED",
+  "serial_only": true
+ },
+ "request": "Independent review of the Agent 6 RC-03 v4 experimental freeze: whether V4 identity 92D1A3EC... supersedes V3 735722C8 as the current offline experimental candidate, whether the four found defects and their V4 fixes are correctly established, and whether the V4 descriptor/snapshot/receipt contract and V4 stage manifests (index 8DC4BB64...) are acceptable for offline qualification. No PBS requested or authorized. Master goal OPEN.",
+ "research_contract": {
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase3_forward_propagation",
+  "numerical_uncertainty": "Whether the RC-03 v4 identity 92D1A3EC and its V4 descriptor/snapshot/receipt contracts close the four offline defects found in accepted V3 735722C8 without constitutive or threshold changes, and whether the V4 four-stage manifests are the correct offline basis for a later separately authorized ALT-A1 qualification.",
+  "expected_numerical_result": "Independent review decision accepting or rejecting the RC-03 v4 experimental freeze (identity, diffs, callback/latch/publication records, V4 manifests) and a bounded next offline or native-qualification instruction; no physical execution authorized by this handoff.",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "PLANNED"
+ }
+}
