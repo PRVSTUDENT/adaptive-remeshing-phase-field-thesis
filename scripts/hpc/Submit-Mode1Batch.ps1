@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param([Parameter(Mandatory)][string]$ManifestPath,[Parameter(Mandatory)][string]$Job,[switch]$DryRun)
 $ErrorActionPreference='Stop'
 $repo='D:\Master thesis\Adaptive remeshing'
@@ -13,6 +13,69 @@ $remote='qsub -q entry_imfdfkmq '+$run+'/'+$j.pbs
 $expected='powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "'+$remote+'"'
 if($j.command -cne $expected){throw 'Command outside exact guarded adapter'}
 if($DryRun){Write-Output "DRY_RUN: $Job; exact command, atomic gate, PBS receipt, dual-channel SUBMITTED; no remote execution";return}
+# Case 3 standalone SOLVE external predecessor (iter42 ORCH42-03, extended for
+# B45K by B45K_STANDALONE_SOLVE_PIN_AND_DEPLOYMENT_CLOSURE_V3 / ORCH45).
+# Explicit opt-in, exact-pinned contract. Cannot be activated by an arbitrary
+# generic v2 manifest: every pinned field must match exactly or this throws
+# before any reservation / binding deployment / qsub.
+$standalonePred=$false
+$standaloneContract=$null
+$standalonePin=$null
+if($batch.PSObject.Properties['standalone_solve_contract'] -and $batch.standalone_solve_contract){
+ $standaloneContract=[string]$batch.standalone_solve_contract
+ if($standaloneContract -ne 'CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_V1'){throw 'Unknown standalone SOLVE contract'}
+ $standaloneKey=[string]$batch.standalone_solve_contract_key
+ $verifierFile='case3_standalone_solve_binding.py'
+ $verifierSha='D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0'
+ $standalonePins=@{
+  'C07'=@{adapter='mode1-qualified-batch-v2';pbsFile='submit_C3_PROSP_C07_SOLVE.pbs';correlation='HND-C22R-C07B45K-20261215-001';reviewSha='75F913236CA25BC9354A4EBA6B75524117A657CB7BD02E2F25C6528F633921EC';pbs='1428732.mmaster02';reservation='RES-C3PROSP-C07-DC-325';executedForm='PREFIX';executedPrefix='C0AAB3F7';executedSha='C0AAB3F73293472AF58837F0DB59BC65A2D5473F2899C3C2858B064488731D0D';classification='TECHNICAL_PASS_WITH_DISCLOSED_PRE_R2_NONCOMPLIANCE';receiptFile='C3_PROSP_C07_DC_RECEIPT.json';receiptSha='3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724';input='684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366';uel='CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6';allowance='C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001';verifierFile=$verifierFile;verifierSha=$verifierSha}
+  'B45K'=@{adapter='mode1-qualified-batch-v2';jobId='C3_B45K_RIKS_SOLVE';operationId='B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V1';campaignId='CASE3_FIXED_MESH_RIKS_REFERENCE';runDir='/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1';pbsFile='submit_C3_B45K_RIKS_SOLVE.pbs';correlation='HND-C22R-B45KOUT-20261215-001';reviewSha='A03C67306FFE0614568B9CA1F5F6119CADDC623787FD9FED036AD1BE558017FB';continuationCorrelation='HND-C22R-C07B45K-20261215-001';continuationReviewSha='75F913236CA25BC9354A4EBA6B75524117A657CB7BD02E2F25C6528F633921EC';pbs='1428728.mmaster02';reservation='RES-C3B45K-RIKS-DC-B3E249';controllerReservation='RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC';executedForm='FULL_SHA256';executedPrefix='7FC47681';executedSha='7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016';classification='TECHNICAL_DATACHECK_PASS_ATTEMPT_LOCAL_IDENTITY_CONSISTENT_ARTIFACT_HASH_CLOSURE_COMPLETE_BOUND_V2';receiptFile='B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json';receiptSha='4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E';outcomeFile='DC_OUTCOME.json';outcomeSha='27F3999575E618B0754D67EBD881835437B8A82C71F7E43CCAAEB8F799AF802C';verificationFile='DC_ATTEMPT_LOCAL_VERIFICATION.json';verificationSha='1AF7C7F879DE983FA684C8FB389AA4A859BEA743B18FDD0896CDBBDAE850D338';submissionReceiptFile='DC_SUBMISSION_RECEIPT.json';submissionReceiptSha='A2BD7553AC337C1FA5EBFB20731CEBE265B4DD773895A91AEBC953792E576997';input='B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9';uel='CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6';notificationsSha='41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11';guardSha='E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21';allowance='B45K_FORWARD_SOLVE_CONDITIONAL_HND-C22R-B45KOUT-20261215-001';cpus=1;memoryMax=16;walltimeMax=8;verifierFile=$verifierFile;verifierSha=$verifierSha}
+ }
+ if(-not $standalonePins.ContainsKey($standaloneKey)){throw 'Unknown standalone SOLVE contract identity'}
+ $standalonePin=$standalonePins[$standaloneKey]
+ $fileProps=$batch.files.PSObject.Properties
+ function Get-PinnedFileHash([string]$name){
+  $prop=$fileProps[$name]
+  if(-not $prop){return ''}
+  return ([string]$prop.Value).ToLowerInvariant()
+ }
+ $fInput=Get-PinnedFileHash $j.input
+ $fUel=Get-PinnedFileHash $j.user_subroutine
+ $fReceipt=Get-PinnedFileHash $standalonePin.receiptFile
+ $fVerifier=Get-PinnedFileHash $standalonePin.verifierFile
+ $jobPropCount=@($batch.jobs).Count
+ $jobRetryOk=$true
+ if($j.PSObject.Properties['retry'] -and $j.retry -ne $false){$jobRetryOk=$false}
+ $ok = ($batch.adapter -eq $standalonePin.adapter -and $jobPropCount -eq 1 -and $j.job_kind -eq 'SOLVE' -and -not $j.depends_on -and $batch.external_predecessor_required -eq $true -and $j.execution -eq 'single-rank serial' -and $j.queue -eq 'entry_imfdfkmq' -and ([string]$batch.external_predecessor_pbs_job_id) -eq $standalonePin.pbs -and ([string]$batch.external_predecessor_reservation) -eq $standalonePin.reservation -and ([string]$batch.external_predecessor_compliance_classification) -eq $standalonePin.classification -and ([string]$batch.external_predecessor_receipt_file) -eq $standalonePin.receiptFile -and ([string]$batch.external_predecessor_receipt_sha256).ToUpperInvariant() -eq $standalonePin.receiptSha -and ([string]$batch.input_sha256).ToLowerInvariant() -eq $standalonePin.input.ToLowerInvariant() -and ([string]$batch.uel_sha256).ToLowerInvariant() -eq $standalonePin.uel.ToLowerInvariant() -and ([string]$batch.authorization_correlation_id) -eq $standalonePin.correlation -and ([string]$batch.authorization_review_sha256).ToUpperInvariant() -eq $standalonePin.reviewSha -and ([string]$batch.review_correlation_id) -eq $standalonePin.correlation -and ([string]$batch.allowance_id) -eq $standalonePin.allowance -and $batch.allowance_max_submissions -eq 1 -and $batch.max_submissions -eq 1 -and $j.max_submissions -eq 1 -and $batch.automatic_retry -eq $false -and $jobRetryOk -and ([string]$j.pbs) -eq $standalonePin.pbsFile -and $fInput -eq $standalonePin.input.ToLowerInvariant() -and $fUel -eq $standalonePin.uel.ToLowerInvariant() -and $fReceipt -eq $standalonePin.receiptSha.ToLowerInvariant() -and $fVerifier -eq $standalonePin.verifierSha.ToLowerInvariant())
+ if($standalonePin.executedForm -eq 'FULL_SHA256'){
+  $ok = $ok -and (([string]$batch.external_predecessor_executed_manifest).ToUpperInvariant() -eq $standalonePin.executedSha.ToUpperInvariant())
+ }else{
+  $ok = $ok -and (([string]$batch.external_predecessor_executed_manifest).ToUpperInvariant() -eq $standalonePin.executedPrefix.ToUpperInvariant())
+ }
+ if($standalonePin.ContainsKey('controllerReservation')){
+  $ok = $ok -and (([string]$batch.external_predecessor_controller_reservation) -eq $standalonePin.controllerReservation)
+ }
+ if($standalonePin.ContainsKey('outcomeFile')){
+  $ok = $ok -and (([string]$batch.external_predecessor_outcome_file) -eq $standalonePin.outcomeFile) -and (([string]$batch.external_predecessor_outcome_sha256).ToUpperInvariant() -eq $standalonePin.outcomeSha.ToUpperInvariant()) -and (([string]$batch.external_predecessor_attempt_verification_file) -eq $standalonePin.verificationFile) -and (([string]$batch.external_predecessor_attempt_verification_sha256).ToUpperInvariant() -eq $standalonePin.verificationSha.ToUpperInvariant()) -and (([string]$batch.external_predecessor_submission_receipt_file) -eq $standalonePin.submissionReceiptFile) -and (([string]$batch.external_predecessor_submission_receipt_sha256).ToUpperInvariant() -eq $standalonePin.submissionReceiptSha.ToUpperInvariant())
+  $ok = $ok -and ((Get-PinnedFileHash $standalonePin.outcomeFile) -eq $standalonePin.outcomeSha.ToLowerInvariant()) -and ((Get-PinnedFileHash $standalonePin.verificationFile) -eq $standalonePin.verificationSha.ToLowerInvariant()) -and ((Get-PinnedFileHash $standalonePin.submissionReceiptFile) -eq $standalonePin.submissionReceiptSha.ToLowerInvariant())
+ }
+ if($standalonePin.ContainsKey('continuationCorrelation')){
+  $ok = $ok -and (([string]$batch.continuation_review_correlation_id) -eq $standalonePin.continuationCorrelation) -and (([string]$batch.continuation_authorization_review_sha256).ToUpperInvariant() -eq $standalonePin.continuationReviewSha.ToUpperInvariant())
+ }
+ if($standalonePin.ContainsKey('jobId')){
+  $ok = $ok -and (([string]$j.id) -eq $standalonePin.jobId) -and (([string]$batch.operation_id) -eq $standalonePin.operationId) -and (([string]$batch.campaign_id) -eq $standalonePin.campaignId) -and (([string]$batch.remote_run_dir) -eq $standalonePin.runDir)
+ }
+ if($standalonePin.ContainsKey('notificationsSha')){
+  $ok = $ok -and ((Get-PinnedFileHash 'job_notifications.sh') -eq $standalonePin.notificationsSha.ToLowerInvariant()) -and ((Get-PinnedFileHash 'n2_execution_guard.py') -eq $standalonePin.guardSha.ToLowerInvariant())
+ }
+ if($standalonePin.ContainsKey('cpus')){
+  $ok = $ok -and ($j.cpus -eq $standalonePin.cpus) -and ($j.memory_gb -ge 1) -and ($j.memory_gb -le $standalonePin.memoryMax) -and ($j.walltime_hours -ge 1) -and ($j.walltime_hours -le $standalonePin.walltimeMax)
+ }
+ if(-not $ok){throw 'Standalone SOLVE manifest does not match the pinned external-predecessor contract'}
+ $standalonePred=$true
+}elseif($batch.PSObject.Properties['external_predecessor_required'] -and $batch.external_predecessor_required -eq $true){
+ throw 'Standalone external predecessor contract identifier missing'
+}
 Push-Location $repo
 try{
  # Install the notification-only helper before reserving the submission slot.
@@ -29,7 +92,7 @@ try{
  $resId="RES-M1C3-N2-$($digest.Substring(0,12).ToUpper())-$Job"
  # R2 job-scoped bootstrap predicate (iter30 APPROVE): mirrors preflight/gate scope; SOLVE branch below stays methodc-only.
  $isBootstrapDc = ($j.job_kind -eq 'DATACHECK_BOOTSTRAP' -and $batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-qualified-batch-v2') -and -not $j.depends_on)
- if(($batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')) -or $isBootstrapDc){
+ if(($batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')) -or $isBootstrapDc -or $standalonePred){
   $dcStem = if($j.datacheck){ $j.datacheck -replace '\.dat$','' } else { 'PK_C3_STAGE_N2_C1_CONSTR_DC' }
   if($isBootstrapDc){
    $bindObj=@{reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;dc_job=$dcStem;inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
@@ -37,6 +100,33 @@ try{
    $bindExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
    & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $bindExec $run/M1_MC_C3_DC_BINDING.json $bindB64"
    if($LASTEXITCODE -ne 0){throw 'Case 3 DC reservation binding deploy failed before qsub'}
+  }elseif($standalonePred){
+   # Standalone Case 3 SOLVE: deploy the uniquely bound
+   # M1_MC_C3_SOLVE_BINDING.json and its scientific review evidence atomically
+   # BEFORE qsub. The binding carries every accepted-predecessor, review and
+   # allowance pin; the PBS verifier rejects missing/stale/unrelated/modified
+   # evidence before any solver launch.
+   $revPath=Join-Path $repo ([string]$batch.dependency_review_path)
+   if(-not (Test-Path -LiteralPath $revPath)){throw 'Missing dependency_review_path before standalone Case 3 SOLVE submission'}
+   $revSha=(Get-FileHash -LiteralPath $revPath -Algorithm SHA256).Hash.ToUpperInvariant()
+   $revObj=Get-Content -LiteralPath $revPath -Raw -Encoding UTF8|ConvertFrom-Json
+   if([string]$revObj.scientific_review -ne 'PASS'){throw 'Standalone SOLVE scientific review has not passed'}
+   if(([string]$revObj.batch_manifest_sha256).ToLowerInvariant() -ne $digest){throw 'Standalone SOLVE scientific review manifest binding mismatch'}
+   if([string]$revObj.authorization_correlation_id -ne $standalonePin.correlation){throw 'Standalone SOLVE scientific review Decision A correlation mismatch'}
+   if([string]$revObj.predecessor_pbs_job_id -ne $standalonePin.pbs){throw 'Standalone SOLVE scientific review predecessor PBS job id mismatch'}
+   if([string]$revObj.predecessor_reservation_id -ne $standalonePin.reservation){throw 'Standalone SOLVE scientific review predecessor reservation mismatch'}
+   if(([string]$revObj.datacheck_receipt_sha256).ToUpperInvariant() -ne $standalonePin.receiptSha){throw 'Standalone SOLVE scientific review receipt binding mismatch'}
+   $revB64=[Convert]::ToBase64String([IO.File]::ReadAllBytes($revPath))
+   $bindExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
+   & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $bindExec $run/C3_STANDALONE_SOLVE_REVIEW.json $revB64"
+   if($LASTEXITCODE -ne 0){throw 'Standalone Case 3 SOLVE scientific review deploy failed before qsub'}
+    $bindObj=@{standalone_contract=$standaloneContract;job_id=$Job;solve_reservation_id=$resId;manifest_sha256=$digest.ToUpper();inp_sha256=([string]$batch.files.PSObject.Properties[$j.input].Value).ToUpper();uel_sha256=([string]$batch.files.PSObject.Properties[$j.user_subroutine].Value).ToUpper();external_predecessor_pbs_job_id=$standalonePin.pbs;external_predecessor_reservation=$standalonePin.reservation;external_predecessor_executed_manifest=$standalonePin.executedPrefix;external_predecessor_receipt_sha256=$standalonePin.receiptSha;expected_scientific_review_sha256=$revSha;authorization_correlation_id=$standalonePin.correlation;allowance_id=$standalonePin.allowance}
+    if($standalonePin.ContainsKey('controllerReservation')){$bindObj['external_predecessor_controller_reservation']=$standalonePin.controllerReservation}
+    if($standalonePin.ContainsKey('outcomeFile')){$bindObj['external_predecessor_outcome_sha256']=$standalonePin.outcomeSha;$bindObj['external_predecessor_attempt_verification_sha256']=$standalonePin.verificationSha;$bindObj['external_predecessor_submission_receipt_sha256']=$standalonePin.submissionReceiptSha}
+    if($standalonePin.ContainsKey('continuationCorrelation')){$bindObj['continuation_authorization_correlation_id']=$standalonePin.continuationCorrelation}
+   $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
+   & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $bindExec $run/M1_MC_C3_SOLVE_BINDING.json $bindB64"
+   if($LASTEXITCODE -ne 0){throw 'Standalone Case 3 SOLVE cryptographic binding deploy failed before qsub'}
   }elseif($j.job_kind -eq 'SOLVE'){
    $revPath=Join-Path $repo $batch.dependency_review_path
    if(-not (Test-Path -LiteralPath $revPath)){throw 'Missing dependency_review_path before Case 3 SOLVE submission'}
