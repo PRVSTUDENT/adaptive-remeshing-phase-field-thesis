@@ -1,0 +1,281 @@
+{
+ "acceptance_contract_record": {
+  "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_STAGE_ACCEPTANCE_CONTRACT_V2.json",
+  "sha256": "C34BA22C4383D16A540033F081A81EA9A5CD44DB358F79E6C7DC3B7542CFAD6C",
+  "status": "the versioned measurable contract that governs evaluation of this manifest"
+ },
+ "acceptance_criteria": [
+  "AC1-1: the datacheck completes; .dat and .msg contain no error and no 'A6-FATAL' line; the user-subroutine compile/link is clean.",
+  "AC1-2: IF UEXTERNALDB is invoked, the journal contains 'A6-MODE: authenticated mode= 1 job= c3_c07q_a1_s1_hold_dc pred= NONE nphys= 16335 mrk= 4|8', the binding lines (uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F, anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA, campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1, attempt=<attempt id>) and 'A6-MODE: resolved descriptor path=<controller attempt directory>/cb_exec_mode_v3.txt'; IF it is not invoked the receipt records NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED and mode authentication is recorded as NOT VERIFIED at stage 1.",
+  "AC1-3: the log/receipt records whether UEXTERNALDB was invoked at all and the ordered LOP list observed (LOP in {0,1,3}), or the literal token UEXTERNALDB_NOT_INVOKED_IN_DATACHECK.",
+  "AC1-4: NO snapshot and NO receipt are produced by a datacheck (the writer requires an accepted increment); cb_committed_state_v2.bin, cb_hold_receipt_v2.manifest and their .tmp forms must be absent.",
+  "AC1-5: the controller records in the stage receipt the sha256 of the FOUR contract files (cb_exec_mode_v3.txt, cb_exec_mode_v3.sha256, cb_attempt_auth_v1.txt, cb_attempt_auth_v1.sha256), of the TWO staged files (the .for = 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F, the launched .inp = 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E) and the Abaqus release/precision/user-subroutine compiler identification."
+ ],
+ "authorization": {
+  "automatic_retries_authorized": 0,
+  "deployment_authorized": false,
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "existing_allowances_modified": false,
+  "new_pbs_launches_authorized": 0,
+  "pbs_authorized_by_this_manifest": 0,
+  "pbs_consumed_by_this_operation": 0,
+  "production_uel_replacement_authorized": false,
+  "staging_authorized": false,
+  "submission_authorized": false
+ },
+ "c07_receiver_mesh": {
+  "canonical_inventory_bytes": 1030612,
+  "canonical_inventory_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+  "changed_mesh_rule": "NREC = RL_MAXIDX = 16335 applies to this receiver mesh only; a changed mesh requires a regenerated inventory and regenerated manifests before any launch.",
+  "deck_identity_note": "the canonical inventory digest is a function of the model-data region only and is identical for the source-model and the hold-only deck; it cannot detect deck substitution and is therefore always paired with deck_sha256",
+  "inventory_record": "A6_V4/A6_RC03_V4_C07_RECEIVER_MESH_INVENTORY.json",
+  "physical_element_count": 16335,
+  "recomputed_from": "the exact launched deck bytes (see A6_S1V2_CANONICAL_MESH_IDENTITY_V1.json)",
+  "record_rule": "one ASCII line per physical index i in 1..16335: '<i>;<JTYPE_phase>;<phase element id>,<node ids joined by comma>|<JTYPE_mech>;<mechanical element id>,<same node ids>', LF terminated, with a trailing LF",
+  "type_mask_histogram": {
+   "12": 397,
+   "3": 15938
+  }
+ },
+ "controller_contract_fields_record": {
+  "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_CONTROLLER_BINDING_FIELDS_FOR_AGENT3_V1.json",
+  "sha256": "8067BED937F67E95DDC86FFCD195FDF992A8C057673220066CA07776404FCC40"
+ },
+ "diff_vs_the_superseded_v1_manifest": {
+  "added": [
+   "input_identity.launched_input_deck / source_model_deck / model_data_region",
+   "c07_receiver_mesh.canonical_inventory_bytes, record_rule, recomputed_from",
+   "execution_mode_contract.required_files_four / staged_files_recorded_two / runtime_tokens / prohibited_literals",
+   "acceptance_contract_record, controller_contract_fields_record, preflight_expectations_record, rollback_procedure_record",
+   "does_not_create_a_new_source_identity, supersedes_manifest"
+  ],
+  "changed": [
+   "record: A6_ALT_A1_V4_STAGE1_HOLD_DATACHECK_MANIFEST -> A6_STAGE1_HOLD_DATACHECK_MANIFEST_V2",
+   "record_version: V4 -> V2 (this is the MANIFEST version; the source identity stays RC03 V4)",
+   "package_id: A6_QUAL_V1_STAGE_MANIFESTS_V4_ALT_A1 -> A6_STAGE1_CLOSURE_V2",
+   "prepared_by_operation / review_consumed updated to this operation and ORCH55",
+   "descriptor line 11 deck_sha256: 68489522... -> 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "descriptor line 12 mesh_sha256: '<canonical mesh inventory sha256>' -> A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "c07_receiver_mesh.deck_sha256 removed; explicit launched/source roles added",
+   "AC1-2 made three-valued so it is measurable if UEXTERNALDB is not invoked in a datacheck",
+   "AC1-5 corrected from 'five contract files' to four contract files + two staged files (six digests)",
+   "prohibitions[] 'five contract files' corrected to the four contract files"
+  ],
+  "removed": [
+   "c07_receiver_mesh.deck_sha256 (ambiguous field)"
+  ],
+  "unchanged": [
+   "job_name, stage, stage_kind, operation_id (campaign), experimental identity 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F and anchor 05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "nphys 16335, resources, zero-retry policy, all authorization flags false/0, all numerical thresholds"
+  ]
+ },
+ "does_not_create_a_new_source_identity": true,
+ "execution_mode_contract": {
+  "correction_note": "the historical phrase 'five contract files' is corrected to the four contract files the UEL actually opens and authenticates; the stage receipt additionally records the two staged files (six digests) and, for restart stages, the two predecessor artefacts (eight digests).  See A6_S1V2_STAGE_ACCEPTANCE_CONTRACT_V2.json",
+  "descriptor_content_fresh": [
+   "A6EXECMODE v3",
+   "mode=FRESH",
+   "job=c3_c07q_a1_s1_hold_dc",
+   "pred=NONE",
+   "nphys=16335",
+   "pred_dir=NONE",
+   "campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1",
+   "operation=A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+   "uel_sha256=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "uel_anchor_sha256=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "deck_sha256=64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "mesh_sha256=A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "pred_reservation=NONE",
+   "hold_step=0",
+   "hold_inc=0",
+   "snapshot_sha256=NONE",
+   "receipt_sha256=NONE",
+   "schema=A6CBSTATE_v2",
+   "marker_bytes=${MARKER_BYTES}",
+   "attempt=${ATTEMPT_ID}",
+   "auth_sha256=${AUTH_SHA256}",
+   "auth_digest_file=cb_attempt_auth_v1.sha256"
+  ],
+  "descriptor_content_restart": [
+   "A6EXECMODE v3",
+   "mode=RESTART",
+   "job=c3_c07q_a1_s1_hold_dc",
+   "pred=<stage-2 hold job name>",
+   "nphys=16335",
+   "pred_dir=SAME | <absolute predecessor directory>",
+   "campaign=...",
+   "operation=A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+   "uel_sha256=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "uel_anchor_sha256=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "deck_sha256=64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "mesh_sha256=A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "pred_reservation=<the authentic stage-2 reservation id>",
+   "hold_step=1",
+   "hold_inc=<stage-2 terminal accepted inc>",
+   "snapshot_sha256=<sha256 of cb_committed_state_v2.bin from stage 2>",
+   "receipt_sha256=<sha256 of cb_hold_receipt_v2.manifest from stage 2>",
+   "schema=A6CBSTATE_v2",
+   "marker_bytes=<int>",
+   "attempt=<attempt id>",
+   "auth_sha256=<sha256 of cb_attempt_auth_v1.txt>",
+   "auth_digest_file=cb_attempt_auth_v1.sha256"
+  ],
+  "descriptor_content_restart_note": "listed for identity consistency of the four-stage package.  Stage 1 is FRESH; the restart descriptor is not instantiated by this release and its predecessor values cannot be pinned until stage 2 produces them",
+  "descriptor_file": "cb_exec_mode_v3.txt (written by the controller into GETOUTDIR before launch)",
+  "placeholder_policy": "an uninstantiated placeholder hash is inadmissible; the only runtime-token positions are the three listed above and none of them is a hash of a deck, mesh or source identity.  The descriptor_content_restart listing is a template for stages 2-4 only: it is not instantiated, not authorised and not part of this stage-1 release",
+  "prohibited_literals": [
+   "<canonical mesh inventory sha256>",
+   "<measured 4 or 8>",
+   "<attempt id>",
+   "<sha of the auth file>",
+   "<n>",
+   "<measured>",
+   "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB"
+  ],
+  "required_files_four": [
+   "cb_exec_mode_v3.txt",
+   "cb_exec_mode_v3.sha256",
+   "cb_attempt_auth_v1.txt",
+   "cb_attempt_auth_v1.sha256"
+  ],
+  "runtime_tokens": {
+   "${ATTEMPT_ID}": "the controller attempt identity; identical in the descriptor and the attempt authorisation",
+   "${AUTH_ID}": "(authorisation file only) the once-only authorisation identifier issued by the controller ledger",
+   "${AUTH_SHA256}": "the 64 upper-case hex sha256 of the exact cb_attempt_auth_v1.txt bytes",
+   "${MARKER_BYTES}": "integer 4 or 8: the controller's pinned declaration for the native build (proposed 4); a mismatch with the measured probe is fail-closed code 66"
+  },
+  "staged_files_recorded_two": [
+   "f42_mixed_uel_restart_aware_rc03_v4.for",
+   "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp"
+  ],
+  "why_required": "V4 authenticated execution mode and controller binding; see A6_V4/A6_RC03_V4_DESCRIPTOR_AUTHENTICATION_AND_CONTROLLER_BINDING.json"
+ },
+ "executor_agent": "AGENT_06",
+ "experimental_identity": {
+  "anchor_rule": "SHA-256 of the source bytes with the 64 hex digits of A6_UEL_ANCHOR (written as two 32-character literal chunks, V4 lines 1549-1550) replaced by 64 '0' characters",
+  "bytes": 115132,
+  "frozen_production_uel_must_not_be_substituted": {
+   "bytes": 29722,
+   "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "identity_role": "RC03_V4_EXPERIMENTAL_IDENTITY__SINGLE_IDENTITY_FOR_ALL_FOUR_STAGES__UNCHANGED",
+  "lines": 3220,
+  "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for",
+  "sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+  "status": "EXPERIMENTAL_CANDIDATE__OFFLINE_TESTED__NOT_QUALIFIED_FOR_EXECUTION",
+  "superseded_history": {
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant/f42_mixed_uel_restart_aware_v1.for",
+   "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+   "status": "SUPERSEDED_HISTORY__BYTE_PRESERVED__MUST_NOT_RUN"
+  },
+  "supersedes": {
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+   "sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "status": "ACCEPTED_OFFLINE_PREDECESSOR__BYTE_PRESERVED__MUST_NOT_RUN_AS_V4"
+  },
+  "uel_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+  "unchanged_in_this_operation": true
+ },
+ "input_identity": {
+  "hold_uel": {
+   "bytes": 115132,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for",
+   "sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F"
+  },
+  "launched_input_deck": {
+   "bytes": 7163153,
+   "derivation_record": {
+    "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/A6_HOLD_ONLY_DECK_DERIVATION_V1.json",
+    "sha256": "4EAD4ADA622005076039E8531BAB320C51AAECBF844E9DA8046CC254B669F06A"
+   },
+   "lines": 114497,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+   "role": "LAUNCHED_INPUT__AUTHORIZATION_BINDS_THESE_BYTES",
+   "sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E"
+  },
+  "model_data_region": {
+   "byte_identical_between_launched_and_source": true,
+   "definition": "deck lines 1 .. 114475 inclusive joined by CRLF, excluding the terminating CRLF of line 114475 (the recorded convention)",
+   "lines": 114475,
+   "sha256": "4AC5FE368FC0B92B6E3A166CCFAB2EE1E19558E71E032B1FACD477AE640AA984"
+  },
+  "source_model_deck": {
+   "bytes": 7163492,
+   "lines": 114513,
+   "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+   "role": "MODEL_LINEAGE_ONLY__NEVER_LAUNCHED__NEVER_WRITTEN_INTO_THE_DESCRIPTOR_AS_deck_sha256",
+   "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366"
+  }
+ },
+ "job_name": "c3_c07q_a1_s1_hold_dc",
+ "launch_form_proposal_only": "abaqus job=c3_c07q_a1_s1_hold_dc input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp user=f42_mixed_uel_restart_aware_rc03_v4.for cpus=1 memory='16 gb' interactive",
+ "next_stage_gate": "Stage 2 may be released only with an authentic stage-1 PASS receipt AND the exact pinned sha256 values AND a new finite once-only authorization.",
+ "operation_id": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+ "package_id": "A6_STAGE1_CLOSURE_V2",
+ "pbs_script_status": "NOT_WRITTEN__NOT_STAGED",
+ "preflight_expectations_record": {
+  "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_PREFLIGHT_EXPECTATIONS_V1.json",
+  "sha256": "83C89EFC814E5B693326BE9790C5A3028C6A1D076984CDC801021C4353BD2DBA"
+ },
+ "prepared_by_operation": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2",
+ "prepared_utc_date": "2026-12-15",
+ "prohibitions": [
+  "NOT AUTHORIZED / NOT STAGED: this manifest authorises no PBS submission, no staging, no solver launch, no datacheck and no deployment.",
+  "Do not substitute the frozen production UEL CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6, the accepted V3 identity 735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1 or the rejected C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D into any stage; all four stages run the SAME V4 experimental identity (sha 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F).",
+  "Do not modify the frozen production UEL bytes, the launched deck bytes (64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E), the source C07 deck bytes (684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366), the V4 bytes, the accepted V3 bytes or the source diffs.",
+  "Zero automatic retries, zero manual retries, zero resubmission under the same authorization. Any failure terminates the package.",
+  "Fail-closed controller: a missing, stale, replayed, failed, synthetic, ambiguous or mismatched contract file, receipt, hash or binding must refuse launch. No silent downgrade to TRIAL_PROXY.",
+  "Do not reconstruct cb_committed_state_v2.bin post hoc from SVARS, SDV, ODB, DAT or CSV outputs; TRIAL_PROXY data is not committed state.",
+  "Do not change the registered acceptance thresholds: force window [0.4345087322112503, 0.4802464932203293] (donor 0.4573776125907898), damage no-healing tolerance 1e-7, bounds 0<=d<=1, H>=0, and the registered Agent 1 energy-continuity definition.",
+  "Do not bypass the registered execution entrypoint (scripts/hpc/Invoke-Mode1Execution.ps1); direct qsub is prohibited.",
+  "Do not run the forward stage under a different Abaqus release, precision or user-subroutine compiler environment than the hold stage.",
+  "Do not edit, repair or hand-write cb_hold_receipt_v2.manifest, cb_exec_mode_v3.txt, cb_exec_mode_v3.sha256, cb_attempt_auth_v1.txt or cb_attempt_auth_v1.sha256.",
+  "V4 CONTROLLER CONTRACT (corrected): the controller MUST write the FOUR contract files (cb_exec_mode_v3.txt, cb_exec_mode_v3.sha256, cb_attempt_auth_v1.txt, cb_attempt_auth_v1.sha256) into GETOUTDIR before launch. The descriptor is bound to its own digest file, to the attempt authorisation and to the attempt authorisation digest file; the UEL refuses every constitutive evaluation without a fully authenticated bundle.",
+  "Do not bind authorisation to the source-model deck 684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366; the launched deck 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E is the bound input.",
+  "Do not use the offline fixture receipt 13F4DF0B4034C3DA1BC1FA92922C6C9D0B9C6778D8BA25B06A50D8CB64939C8E or the offline fixture snapshot 400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742 as a native predecessor artefact."
+ ],
+ "record": "A6_STAGE1_HOLD_DATACHECK_MANIFEST_V2",
+ "record_version": "V2",
+ "registration_note": "separately bound stage manifest, version V2 of the stage-1 manifest only.  It binds the exact launched deck, the instantiated canonical mesh identity and the reconciled acceptance definitions.  It creates no new source identity and authorises nothing",
+ "resources": {
+  "cpus_abaqus_arg": 1,
+  "execution": "single-rank serial only (the UEL keeps history in Fortran COMMON and the source is serial-only)",
+  "memory_gb_max": 16,
+  "mpi": false,
+  "ncpus": 1,
+  "nodes": 1,
+  "queue": "entry_imfdfkmq",
+  "storage_gb_max_proposal": 5,
+  "storage_status": "UNQUALIFIED_PROPOSAL (a datacheck writes no snapshot and no receipt)",
+  "walltime": "00:30:00"
+ },
+ "review_consumed": "HND-C22R-ORCH55-20261215-001",
+ "rollback_procedure_record": {
+  "path": "A6_STAGE1_CLOSURE_V2/A6_S1V2_ROLLBACK_PROCEDURE_V1.json",
+  "sha256": "8C12D23F790353FC517770403F4436B0A2A71B5099F704B1C9875596BC695D96"
+ },
+ "stage": 1,
+ "stage_kind": "HOLD_DATACHECK",
+ "status": "PROPOSAL_ONLY__UNSUBMITTED__NOT_AUTHORIZED__NOT_STAGED",
+ "stop_conditions": [
+  "STOP-1: any acceptance-criterion failure, missing or malformed contract file, non-completion, or ambiguous receipt.",
+  "STOP-2: any snapshot or receipt artefact appearing after a datacheck.",
+  "STOP-3: no retry; the package terminates.",
+  "STOP-4: any 'A6-FATAL' line or any 'USER SUBROUTINE ... XIT' message terminates the package."
+ ],
+ "supersedes_manifest": {
+  "bytes": 12829,
+  "note": "the historical manifest and the V4 manifest index are not modified; both keep their recorded digests",
+  "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_QUAL_V1_STAGE_MANIFESTS_V4_ALT_A1/STAGE1_HOLD_DATACHECK_MANIFEST.json",
+  "sha256": "92C1B3596AEBE2711DD43346B8B5CA1E055826EDD65491BEE4D35D70F7D5BB9E",
+  "status": "HISTORICAL_PRESERVED_BYTE_UNCHANGED__SUPERSEDED_FOR_EXECUTION_BY_THIS_V2"
+ },
+ "verdict": "CORRECTED__VERSIONED__UNSUBMITTED__BINDING_THE_LAUNCHED_DECK_AND_THE_INSTANTIATED_MESH_IDENTITY",
+ "zero_retries": {
+  "automatic_retries": 0,
+  "manual_retries": 0,
+  "on_failure": "STOP_PACKAGE_NO_RETRY",
+  "resubmission_under_same_authorization": false
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "binding_rule": {
+  "descriptor_field_deck_sha256_of_stage_1": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+  "descriptor_field_deck_sha256_of_v1_manifest_being_superseded": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+  "rule": "execution authorization, staging verification and the execution receipt are bound to the exact LAUNCHED input-deck bytes.  The source-model deck is recorded as model lineage only and must never be written into cb_exec_mode_v3.txt, cb_attempt_auth_v1.txt or the controller ledger as deck_sha256",
+  "why_identical_model_regions_do_not_make_the_decks_interchangeable": "the UEL cross-checks deck_sha256 only as a string shared between the descriptor and the attempt authorisation (code 69), so the binding is only as strong as what the controller hashes.  The two decks differ by 339 bytes of *STEP / *RESTART keywords, i.e. by the analysis history itself: substituting the source deck would add the Step-2-Advance block and remove *RESTART, WRITE.  Authorization must therefore name the bytes that are actually launched"
+ },
+ "boundary": {
+  "additional_pad_consumers": 0,
+  "automatic_retries": 0,
+  "canonical_ledger_writes": 0,
+  "classification": "OFFLINE_ONLY",
+  "commits": 0,
+  "experimental_uel_source_modifications": 0,
+  "native_abaqus_jobs": 0,
+  "new_datachecks": 0,
+  "new_pbs_submissions": 0,
+  "pad_invoked": false,
+  "production_deployments": 0,
+  "production_uel_modifications": 0,
+  "ssh_or_solver_or_controller_execution": false
+ },
+ "byte_level_difference": {
+  "byte_delta": 339,
+  "first_differing_byte_offset_0_based": 7163113,
+  "first_differing_line_1_based": 114496,
+  "identical_prefix_bytes": 7163113,
+  "launched_bytes": 7163153,
+  "source_bytes": 7163492
+ },
+ "closes": "V4-R-MC-01 (ORCH55-A6-05): manifest descriptor bound the source-model deck while the launch uses the hold-only deck",
+ "descriptor_line_11_after_correction": "deck_sha256=64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+ "executor_agent": "AGENT_06",
+ "identity_table": {
+  "hold_only_deck_derivation_record": {
+   "bytes": 6945,
+   "derivation": "keep source lines 1-114495; insert '*RESTART, WRITE, FREQUENCY=1' after line 114495; keep source line 114496 ('*END STEP'); delete source lines 114497-114513 (the whole Step-2-Advance block).  17 removed lines, 1 added line",
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/A6_HOLD_ONLY_DECK_DERIVATION_V1.json",
+   "sha256": "4EAD4ADA622005076039E8531BAB320C51AAECBF844E9DA8046CC254B669F06A"
+  },
+  "launched_input_deck": {
+   "bytes": 7163153,
+   "line_ending": "CRLF on every line, single trailing CRLF",
+   "lines": 114497,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+   "present_at": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+   "role": "LAUNCHED_INPUT__AUTHORIZATION_BINDS_THESE_BYTES",
+   "sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E"
+  },
+  "model_data_region": {
+   "byte_identical_between_launched_and_source": true,
+   "definition": "deck lines 1 .. 114475 inclusive joined by CRLF, excluding the terminating CRLF of line 114475 (the recorded convention)",
+   "lines": 114475,
+   "role": "SHARED_MODEL_DATA__IDENTICAL_IN_BOTH_DECKS",
+   "sha256": "4AC5FE368FC0B92B6E3A166CCFAB2EE1E19558E71E032B1FACD477AE640AA984",
+   "sha256_with_terminating_crlf_reported_for_disambiguation": "4128A1A3C41D8A6AB79F627D494048FD06A6DB9A982C6A532F69471875DC68F4"
+  },
+  "source_model_deck": {
+   "bytes": 7163492,
+   "lines": 114513,
+   "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+   "role": "MODEL_LINEAGE_ONLY__NEVER_AUTHORIZED_AS_THE_LAUNCHED_INPUT",
+   "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366"
+  }
+ },
+ "no_uel_change": "no source, deck, manifest or controller file was modified by this operation; the two historical manifests keep their recorded digests",
+ "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2",
+ "orch55_acceptance_check_mapping": {
+  "ORCH55-A6-05 acceptance_check": "an attempt substituting the source deck, changing any launched-deck byte or modifying the hold-only step definition must be rejected before submission",
+  "controller_test_owner": "AGENT_03 (isolated adapter + trust root); A6 supplies the exact expected values",
+  "covered_by": [
+   "RC1",
+   "RC2",
+   "RC3",
+   "RC4"
+  ]
+ },
+ "placeholder_and_substitution_policy": {
+  "note": "a substituted or placeholder deck identity is refused before submission, never repaired after",
+  "prohibited_literals_in_any_executable_contract_file": [
+   "<canonical mesh inventory sha256>",
+   "<measured 4 or 8>",
+   "<attempt id>",
+   "<sha of the auth file>",
+   "<n>",
+   "<measured>",
+   "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB"
+  ],
+  "synthetic_offline_values_must_not_be_reused_natively": [
+   "MESH_SHA = 'AB'*32 in offline_tests/run_c07_rc03_matrix_v4.py"
+  ]
+ },
+ "prepared_utc_date": "2026-12-15",
+ "record": "A6_S1V2_LAUNCHED_DECK_BINDING_INVENTORY_V1",
+ "refusal_predicates": [
+  {
+   "attempt": "source-model deck bytes staged as the launched input",
+   "detection": "sha256(staged .inp bytes) != 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "id": "RC1",
+   "required_action": "REFUSE_BEFORE_STAGING"
+  },
+  {
+   "attempt": "any single-byte change to the launched deck",
+   "detection": "sha256(staged .inp bytes) != 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E (byte length != 7163153)",
+   "id": "RC2",
+   "required_action": "REFUSE_BEFORE_STAGING"
+  },
+  {
+   "attempt": "modification of the hold-only step definition (e.g. restoring the Step-2-Advance block, removing *RESTART, WRITE, editing *BOUNDARY / *STATIC / *AMPLITUDE)",
+   "detection": "implied by RC2: the step region of the launched deck is inside the same file digest",
+   "id": "RC3",
+   "required_action": "REFUSE_BEFORE_STAGING"
+  },
+  {
+   "attempt": "descriptor or authorisation carrying the source-model digest 684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366 instead of the launched digest",
+   "detection": "deck_sha256 != 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "id": "RC4",
+   "required_action": "REFUSE_BEFORE_SUBMISSION"
+  },
+  {
+   "attempt": "model-data region altered (different mesh) while keeping the deck name",
+   "detection": "deck digest changes and the independently recomputed canonical mesh digest no longer equals A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "id": "RC5",
+   "required_action": "REFUSE_BEFORE_SUBMISSION"
+  },
+  {
+   "attempt": "staged input file name differs from the descriptor/manifest name",
+   "detection": "staged basename != PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+   "id": "RC6",
+   "required_action": "REFUSE_BEFORE_SUBMISSION"
+  }
+ ],
+ "review_consumed": "HND-C22R-ORCH55-20261215-001",
+ "source_model_lineage_field_name": "source_model_deck_sha256",
+ "source_model_lineage_recorded_where": "controller ledger issue record and the stage-1 manifest only; never inside cb_exec_mode_v3.txt, whose 22 lines are positional and are parsed without a file-level schema (V4 lines 1583-1693)",
+ "verdict": "CLOSED__LAUNCHED_DECK_BINDING_EXACT_AND_SEPARATED_FROM_SOURCE_MODEL_LINEAGE",
+ "verification_evidence": {
+  "record": "A6_S1V2_IDENTITY_RECOMPUTATION_V1.json",
+  "sha256": "B310E3E76F69533D60FF84ECDAC0758419966B4378E37C140E9A85B9A5C30AF3"
+ }
+}

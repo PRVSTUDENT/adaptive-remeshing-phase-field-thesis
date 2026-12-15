@@ -1,0 +1,323 @@
+{
+ "authorisation_file_layout": {
+  "digest_file": {
+   "content": "the 64 upper-case hex sha256 of cb_attempt_auth_v1.txt and nothing else",
+   "failure_code": 68,
+   "file": "cb_attempt_auth_v1.sha256"
+  },
+  "file": "cb_attempt_auth_v1.txt in GETOUTDIR",
+  "line_count": 19,
+  "lines": [
+   "A6ATTEMPTAUTH v1",
+   "auth_id=${AUTH_ID}",
+   "attempt=${ATTEMPT_ID}",
+   "campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1",
+   "operation=A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+   "job=c3_c07q_a1_s1_hold_dc",
+   "pred=NONE",
+   "pred_reservation=NONE",
+   "uel_sha256=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "uel_anchor_sha256=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "deck_sha256=64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "mesh_sha256=A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "hold_step=0",
+   "hold_inc=0",
+   "snapshot_sha256=NONE",
+   "receipt_sha256=NONE",
+   "schema=A6CBSTATE_v2",
+   "mode=FRESH",
+   "ENDOFAUTH"
+  ],
+  "parsing": "positional; every line must equal the corresponding descriptor field verbatim (V4 IAUTH_SCAN lines 1868-1940); a mismatch is code 69",
+  "runtime_tokens": {
+   "${ATTEMPT_ID}": {
+    "constraint": "identical to the descriptor attempt="
+   },
+   "${AUTH_ID}": {
+    "constraint": "the once-only authorisation identifier issued by the controller ledger for this attempt",
+    "supplied_by": "controller",
+    "type": "non-empty string"
+   }
+  }
+ },
+ "boundary": {
+  "additional_pad_consumers": 0,
+  "automatic_retries": 0,
+  "canonical_ledger_writes": 0,
+  "classification": "OFFLINE_ONLY",
+  "commits": 0,
+  "experimental_uel_source_modifications": 0,
+  "native_abaqus_jobs": 0,
+  "new_datachecks": 0,
+  "new_pbs_submissions": 0,
+  "pad_invoked": false,
+  "production_deployments": 0,
+  "production_uel_modifications": 0,
+  "ssh_or_solver_or_controller_execution": false
+ },
+ "constants": {
+  "automatic_retry": false,
+  "campaign": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+  "cpus": 1,
+  "entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "entrypoint_sha256_at_this_revision": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+  "execution": "single-rank serial",
+  "hpc_gate_sha256_at_this_revision": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+  "job_name": "c3_c07q_a1_s1_hold_dc",
+  "lower_case_forms_expected_by_scripts_hpc_mode1_execution_gate_validate_manifest": {
+   "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp": "64450983d6a419c9a31bb4a4a5cf71ffa42aadc39e7367a9a142fda861d0e20e",
+   "f42_mixed_uel_restart_aware_rc03_v4.for": "92d1a3ec43c2054c650816b418fd6542b8dc6a2a74b3638e29d5af45cbe2f34f"
+  },
+  "max_submissions": 1,
+  "memory_gb": 16,
+  "nphys": 16335,
+  "operation": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+  "queue": "entry_imfdfkmq",
+  "schema": "A6CBSTATE_v2",
+  "stage": 1,
+  "stage_kind": "HOLD_DATACHECK",
+  "upper_case_forms_used_in_the_contract_files": {
+   "deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "mesh_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "source_model_deck_sha256_ledger_only": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+   "uel_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F"
+  },
+  "walltime": "00:30:00",
+  "walltime_hours": 1
+ },
+ "descriptor_file_layout": {
+  "digest_file": {
+   "content": "the 64 upper-case hex sha256 of cb_exec_mode_v3.txt and nothing else",
+   "failure_code": 64,
+   "file": "cb_exec_mode_v3.sha256"
+  },
+  "file": "cb_exec_mode_v3.txt in GETOUTDIR",
+  "line_count": 22,
+  "lines": [
+   "A6EXECMODE v3",
+   "mode=FRESH",
+   "job=c3_c07q_a1_s1_hold_dc",
+   "pred=NONE",
+   "nphys=16335",
+   "pred_dir=NONE",
+   "campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1",
+   "operation=A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+   "uel_sha256=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "uel_anchor_sha256=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "deck_sha256=64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "mesh_sha256=A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "pred_reservation=NONE",
+   "hold_step=0",
+   "hold_inc=0",
+   "snapshot_sha256=NONE",
+   "receipt_sha256=NONE",
+   "schema=A6CBSTATE_v2",
+   "marker_bytes=${MARKER_BYTES}",
+   "attempt=${ATTEMPT_ID}",
+   "auth_sha256=${AUTH_SHA256}",
+   "auth_digest_file=cb_attempt_auth_v1.sha256"
+  ],
+  "parsing": "positional, one line per field, exact prefixes (V4 lines 1583-1693); an extra or missing line is code 51",
+  "runtime_tokens": {
+   "${ATTEMPT_ID}": {
+    "constraint": "must equal attempt= in cb_attempt_auth_v1.txt and the attempt identity in the controller ledger",
+    "supplied_by": "controller",
+    "type": "non-empty string"
+   },
+   "${AUTH_SHA256}": {
+    "constraint": "must equal the value in cb_attempt_auth_v1.sha256 (UEL code 68)",
+    "supplied_by": "controller",
+    "type": "64 upper-case hex",
+    "value": "sha256 of the exact cb_attempt_auth_v1.txt bytes"
+   },
+   "${MARKER_BYTES}": {
+    "mismatch_behaviour": "UEL compares D_MRKB with the measured probe (lines 1720-1735): a mismatch is RL_FAIL=66, fail-closed, stage STOP",
+    "proposed_declared_value_for_this_attempt": 4,
+    "status": "CONTROLLER_PINNED_EXPECTATION__NOT_NATIVELY_MEASURED",
+    "supplied_by": "controller",
+    "type": "integer, 4 or 8",
+    "why_a_decision_is_required": "the record-marker size is a property of the native Fortran build and cannot be measured offline; the offline MinGW probe measured 4"
+   }
+  }
+ },
+ "executor_agent": "AGENT_06",
+ "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2",
+ "ownership": {
+  "agent_3_owns": "the isolated experimental qualification adapter, the trust-root / reservation implementation and its tests (scripts/hpc is untouched by this operation)",
+  "agent_6_provides": "the exact values, field positions, file layouts and rejection predicates that the stage-1 attempt must bind",
+  "no_duplication": "this record contains no controller implementation and modifies no file under scripts/hpc"
+ },
+ "prepared_utc_date": "2026-12-15",
+ "record": "A6_S1V2_CONTROLLER_BINDING_FIELDS_FOR_AGENT3_V1",
+ "rejection_predicates_the_adapter_must_implement": [
+  {
+   "condition": "authorised stage-1 fixture, all bindings exact",
+   "expected": "ACCEPT",
+   "id": "RJ1"
+  },
+  {
+   "condition": "an RC03 V4 fixture whose authorisation was never issued by the controller",
+   "expected": "REFUSE (self-consistent bundle is not sufficient)",
+   "id": "RJ2"
+  },
+  {
+   "condition": "deck_sha256 = source-model 684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366 (source deck substituted)",
+   "expected": "REFUSE",
+   "id": "RJ3"
+  },
+  {
+   "condition": "one-byte modification of the launched deck",
+   "expected": "REFUSE (sha256 mismatch before staging)",
+   "id": "RJ4"
+  },
+  {
+   "condition": "mesh_sha256 uninstantiated (placeholder) or not 64 hex",
+   "expected": "REFUSE",
+   "id": "RJ5"
+  },
+  {
+   "condition": "mesh_sha256 = any value other than A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "expected": "REFUSE",
+   "id": "RJ6"
+  },
+  {
+   "condition": "uel_sha256 = any value other than 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "expected": "REFUSE",
+   "id": "RJ7"
+  },
+  {
+   "condition": "uel_anchor_sha256 = any value other than 05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "expected": "REFUSE",
+   "id": "RJ8"
+  },
+  {
+   "condition": "copied or stale authorisation (consumed auth_id, older attempt, earlier reservation)",
+   "expected": "REFUSE",
+   "id": "RJ9"
+  },
+  {
+   "condition": "self-consistent bundle whose auth_id is absent from the external trust root",
+   "expected": "REFUSE",
+   "id": "RJ10"
+  },
+  {
+   "condition": "consumed reservation reused",
+   "expected": "REFUSE",
+   "id": "RJ11"
+  },
+  {
+   "condition": "ambiguous prior submission transaction for this attempt",
+   "expected": "REFUSE (never auto-replay)",
+   "id": "RJ12"
+  },
+  {
+   "condition": "duplicate submission attempt for the same attempt id",
+   "expected": "REFUSE",
+   "id": "RJ13"
+  },
+  {
+   "condition": "stage 2, 3 or 4 substituted for stage 1 (job name, stage, hold_step or mode changed)",
+   "expected": "REFUSE",
+   "id": "RJ14"
+  },
+  {
+   "condition": "cpus != 1, memory_gb > 16, walltime > 00:30:00, queue != entry_imfdfkmq, MPI/SMP requested",
+   "expected": "REFUSE",
+   "id": "RJ15"
+  },
+  {
+   "condition": "any of the four contract files missing, with a host-side digest that does not match its digest file",
+   "expected": "REFUSE",
+   "id": "RJ16"
+  },
+  {
+   "condition": "a stage-1 attempt declaring a predecessor, a predecessor reservation, or non-zero hold_step/hold_inc",
+   "expected": "REFUSE",
+   "id": "RJ17"
+  },
+  {
+   "condition": "an offline fixture receipt or snapshot digest substituted for a native predecessor artefact",
+   "expected": "REFUSE",
+   "id": "RJ18"
+  },
+  {
+   "condition": "existing qualified production paths (frozen CE8D5EDC, case-3 df936c9f / 244b5a2c)",
+   "expected": "RETAIN_PREVIOUS_VERIFIED_BEHAVIOUR",
+   "id": "RJ19"
+  },
+  {
+   "condition": "any offline test attempting live qsub or a canonical production ledger write",
+   "expected": "MUST_NOT_EXIST",
+   "id": "RJ20"
+  }
+ ],
+ "reservation_contract": {
+  "cardinality": "exactly one reservation for exactly one submission",
+  "consumed_at": "submission transaction",
+  "ledger_key": "the gate uses sha256(batch manifest bytes) as the ledger key (lines 547-553); a modified manifest therefore cannot map to a live ledger record",
+  "no_second_ledger": "reuse the existing once-only reservation and execution-accounting infrastructure; do not create a competing canonical ledger",
+  "predecessor_receipt_rule": "the raw receipt digest of the authenticated predecessor run; the offline fixture receipt 13F4DF0B4034C3DA1BC1FA92922C6C9D0B9C6778D8BA25B06A50D8CB64939C8E can never satisfy a native predecessor requirement",
+  "reservation_id": "issued once by the controller ledger for this attempt",
+  "reuse": "a consumed reservation is refused (ORCH55 mandatory test 11)",
+  "stage_1_predecessor_reservation": "NONE",
+  "stage_2_3_4_use": "a stage-2/3/4 attempt must carry the predecessor reservation id of the stage that produced its evidence"
+ },
+ "review_consumed": "HND-C22R-ORCH55-20261215-001",
+ "stage_1_manifest_for_the_gate": {
+  "additional_a6_binding_fields_the_adapter_must_carry": {
+   "canonical_mesh_inventory_bytes": 1030612,
+   "launched_deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "mesh_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "nphys": 16335,
+   "predecessor": null,
+   "predecessor_reservation": null,
+   "source_model_deck_role": "LINEAGE_ONLY__NEVER_THE_LAUNCHED_BINDING",
+   "source_model_deck_sha256_ledger_only": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+   "stage": 1,
+   "stage_kind": "HOLD_DATACHECK",
+   "stage_manifest_record": "A6_S1V2_STAGE1_MANIFEST_V2.json",
+   "uel_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F"
+  },
+  "note": "scripts/hpc/mode1_execution_gate.py validate_manifest (line 556) admits a fixed set of adapter ids and technical_stage values.  Neither contains an entry for the V4 identity or this campaign, which is exactly ORCH55-A6-09.  The adapter name and technical stage below are the values this package asks the controller owner to admit, with no other change to the qualified path",
+  "proposed_adapter_id": "mode1-case3-rc03v4-hold-datacheck-v1",
+  "proposed_technical_stage": "RC03_V4_STAGE1_HOLD_DATACHECK",
+  "required_batch_fields": {
+   "acceptance": "a non-empty reference to the stage-1 acceptance contract",
+   "adapter": "the new id above",
+   "automatic_retry": false,
+   "files": {
+    "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp": "64450983d6a419c9a31bb4a4a5cf71ffa42aadc39e7367a9a142fda861d0e20e",
+    "f42_mixed_uel_restart_aware_rc03_v4.for": "92d1a3ec43c2054c650816b418fd6542b8dc6a2a74b3638e29d5af45cbe2f34f",
+    "job_notifications.sh": "<existing pinned notification helper, unchanged>"
+   },
+   "jobs[0]": {
+    "cpus": 1,
+    "depends_on": [],
+    "execution": "single-rank serial",
+    "id": "C3_C07_A1_S1_HOLD_DC",
+    "input": "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+    "job_kind": "DATACHECK",
+    "max_submissions": 1,
+    "memory_gb": 16,
+    "pbs": "submit_M1_C3_C07_A1_S1_HOLD_DC.pbs",
+    "purpose": "RC03 V4 stage-1 HOLD datacheck: software, deck and restart-interface qualification only",
+    "queue": "entry_imfdfkmq",
+    "user_subroutine": "f42_mixed_uel_restart_aware_rc03_v4.for",
+    "walltime_hours": 1
+   },
+   "max_submissions": 1,
+   "remote_run_dir": "must match /scratch(9|temp)/pr21vyci/runs/mode1_[a-z0-9_/]+ (gate line 567)",
+   "technical_stage": "the new stage above"
+  },
+  "scientific_scope": "MODE1"
+ },
+ "verdict": "SUPPLIED__EXACT_BINDING_VALUES_AND_REJECTION_PREDICATES_FOR_THE_AGENT_3_ADAPTER",
+ "verification_evidence": {
+  "canonical_mesh_identity_sha256": "92DE2F8A93684DAD58348F38F4F8BA1F6F636B29711275B5BD4C089A19DB49A4",
+  "identity_recomputation_sha256": "B310E3E76F69533D60FF84ECDAC0758419966B4378E37C140E9A85B9A5C30AF3",
+  "launched_deck_binding_inventory_sha256": "6F94F00AF07B3054B3EBE6A03A78E3C6792AF6F04500AD355CE5E48BC6FA6F8B",
+  "stage_acceptance_contract_sha256": "C34BA22C4383D16A540033F081A81EA9A5CD44DB358F79E6C7DC3B7542CFAD6C"
+ }
+}

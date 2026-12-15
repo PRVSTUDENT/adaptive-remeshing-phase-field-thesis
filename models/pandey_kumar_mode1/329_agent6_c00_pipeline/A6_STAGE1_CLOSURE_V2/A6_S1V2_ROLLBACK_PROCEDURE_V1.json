@@ -1,0 +1,57 @@
+{
+ "boundary": {
+  "additional_pad_consumers": 0,
+  "automatic_retries": 0,
+  "canonical_ledger_writes": 0,
+  "classification": "OFFLINE_ONLY",
+  "commits": 0,
+  "experimental_uel_source_modifications": 0,
+  "native_abaqus_jobs": 0,
+  "new_datachecks": 0,
+  "new_pbs_submissions": 0,
+  "pad_invoked": false,
+  "production_deployments": 0,
+  "production_uel_modifications": 0,
+  "ssh_or_solver_or_controller_execution": false
+ },
+ "executor_agent": "AGENT_06",
+ "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2",
+ "post_rollback_verification": "recompute the nine preserved digests listed in step 6 and the sha256 of the detached controller revision; the package hash of this closure is the sha256 of A6_S1V2_ARTIFACT_MANIFEST_V1.json",
+ "prepared_utc_date": "2026-12-15",
+ "procedure": [
+  "1. STOP.  Do not resubmit, do not retry, do not repair any artefact.",
+  "2. Mark the controller authorization CONSUMED_ABORTED in the existing once-only ledger; do not reissue it for the same attempt id.",
+  "3. Preserve the whole attempt directory read-only as evidence and record the sha256 of every file (job .dat, .msg, .sta, .log, the four contract files, any leftover artefact).",
+  "4. Record the failure classification in the controller receipt: which criterion failed, which codes appeared, which values were observed (including the measured marker size if the probe ran).",
+  "5. If the isolated controller revision was deployed for this attempt, revert it to the previous qualified revision and record the sha256 of the reverted files; the pre-existing qualified paths must be re-verified unchanged (scripts/hpc/mode1_execution_gate.py A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8 at this revision).",
+  "6. Confirm no production artefact changed: frozen production UEL CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6, experimental V4 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F, V3 735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1, rejected V1 C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D, historical manifest 92C1B3596AEBE2711DD43346B8B5CA1E055826EDD65491BEE4D35D70F7D5BB9E and manifest index 8DC4BB64BBEDEB50513A25F117672A8EDEEAB0D13155E8FE3591F03326DF9798.",
+  "7. Terminate the four-stage package: no stage 2, 3 or 4 may be requested on the strength of a failed stage 1.",
+  "8. Route the recorded outcome through the coordinator: either a corrected offline package for a NEW finite authorization, or a documented stop.",
+  "9. Do not delete the experimental identity and do not create a V5 source: a failing stage-1 observation is information, not a licence to edit the source."
+ ],
+ "record": "A6_S1V2_ROLLBACK_PROCEDURE_V1",
+ "review_consumed": "HND-C22R-ORCH55-20261215-001",
+ "scope": "withdrawal and rollback procedure for the stage-1 software-qualification attempt and for the isolated controller revision that would admit it",
+ "triggers": [
+  "any preflight check PF-01..PF-22 fails or cannot be verified",
+  "any stage-1 acceptance criterion returns FAIL",
+  "any A6-FATAL line, any 'USER SUBROUTINE ... XIT' message or any Abaqus error",
+  "any contract-file digest mismatch (UEL codes 51/58/64/65/66/67/68/69)",
+  "an ambiguous or missing stage receipt",
+  "an unexpected snapshot or receipt artefact in the attempt directory",
+  "withdrawal of the isolated controller revision by the reviewer or the controller owner",
+  "any discovery that the launched deck, the V4 source or the mesh identity differs from the pinned values"
+ ],
+ "verdict": "READY__STAGE_1_ROLLBACK_IS_WITHDRAWAL_AND_FREEZE__NO_PRODUCTION_CHANGE_POSSIBLE",
+ "verification_evidence": {
+  "identity_recomputation_sha256": "B310E3E76F69533D60FF84ECDAC0758419966B4378E37C140E9A85B9A5C30AF3"
+ },
+ "what_a_stage_1_attempt_changes": "nothing in production.  A datacheck writes no snapshot, no receipt, no committed state, no production UEL and no campaign artefact.  The only persistent effects are the controller's own once-only consumption record and the attempt directory contents",
+ "what_rollback_must_not_do": [
+  "must not delete or edit the V4 source, the deck or any historical record",
+  "must not rewrite a controller receipt, log or contract file",
+  "must not reconstruct committed state from SVARS/SDV/ODB/DAT/CSV",
+  "must not convert a failed stage-1 datacheck into a physical C07 claim",
+  "must not consume the conditional C07 forward allowance or resubmit B45K job 1428866.mmaster02"
+ ]
+}

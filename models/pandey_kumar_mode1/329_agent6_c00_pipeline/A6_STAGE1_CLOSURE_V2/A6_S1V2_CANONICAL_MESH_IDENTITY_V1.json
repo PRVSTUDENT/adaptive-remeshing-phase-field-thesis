@@ -1,0 +1,232 @@
+{
+ "boundary": {
+  "additional_pad_consumers": 0,
+  "automatic_retries": 0,
+  "canonical_ledger_writes": 0,
+  "classification": "OFFLINE_ONLY",
+  "commits": 0,
+  "experimental_uel_source_modifications": 0,
+  "native_abaqus_jobs": 0,
+  "new_datachecks": 0,
+  "new_pbs_submissions": 0,
+  "pad_invoked": false,
+  "production_deployments": 0,
+  "production_uel_modifications": 0,
+  "ssh_or_solver_or_controller_execution": false
+ },
+ "canonical_inventory_definition": {
+  "algorithm": [
+   "for i = 1 .. 16335:",
+   "  if i <= 15938: phase = (JTYPE 1, element id i), mechanical = (JTYPE 2, element id i + 16335)",
+   "  else:          phase = (JTYPE 3, element id i), mechanical = (JTYPE 4, element id i + 16335)",
+   "  nodes = the node list of the phase element i (asserted equal to the mechanical element's node list)",
+   "  line = '<i>;<JTYPE_phase>;<phase id>,<n1>,<n2>,..|' // '<JTYPE_mech>;<mech id>,<n1>,<n2>,..'",
+   "concatenate the 16335 lines with '\n' and append a final '\n'",
+   "sha256 of the resulting 1,030,612 bytes is mesh_sha256"
+  ],
+  "encoding": "ASCII, LF terminated, trailing LF",
+  "record_count": 16335,
+  "record_rule": "one ASCII line per physical index i in 1..16335: '<i>;<JTYPE_phase>;<phase element id>,<node ids joined by comma>|<JTYPE_mech>;<mechanical element id>,<same node ids>', LF terminated, with a trailing LF"
+ },
+ "closes": "V4-R-MC-02 (ORCH55-A6-06): mesh_sha256 was an uninstantiated placeholder and the offline fixture used a synthetic value",
+ "correspondence_with_the_recorded_inventory": {
+  "declared_deck_sha256_in_the_inventory_record": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+  "declared_layer_element_counts": {
+   "CPE3": 397,
+   "CPE4": 15938,
+   "U1": 15938,
+   "U2": 15938,
+   "U3": 397,
+   "U4": 397
+  },
+  "declared_physical_elements": 16335,
+  "declared_type_mask_histogram": {
+   "12": 397,
+   "3": 15938
+  },
+  "first_records_in_record": [
+   "1;1;1,1744,754,755,1745|2;16336,1744,754,755,1745",
+   "2;1;2,1657,748,749,1656|2;16337,1657,748,749,1656",
+   "3;1;3,1653,725,726,1723|2;16338,1653,725,726,1723"
+  ],
+  "first_records_match": true,
+  "first_records_recomputed": [
+   "1;1;1,1744,754,755,1745|2;16336,1744,754,755,1745",
+   "2;1;2,1657,748,749,1656|2;16337,1657,748,749,1656",
+   "3;1;3,1653,725,726,1723|2;16338,1653,725,726,1723"
+  ],
+  "inventory_record_path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_V4/A6_RC03_V4_C07_RECEIVER_MESH_INVENTORY.json",
+  "inventory_record_sha256": "8CA4980591C5B92413E07512FE2A5A01CCA5115950D507080F6AE2FC19072C48",
+  "last_records_in_record": [
+   "16333;3;16333,16242,13809,15472|4;32668,16242,13809,15472",
+   "16334;3;16334,16345,15864,16321|4;32669,16345,15864,16321",
+   "16335;3;16335,16363,15397,15442|4;32670,16363,15397,15442"
+  ],
+  "last_records_match": true,
+  "last_records_recomputed": [
+   "16333;3;16333,16242,13809,15472|4;32668,16242,13809,15472",
+   "16334;3;16334,16345,15864,16321|4;32669,16345,15864,16321",
+   "16335;3;16335,16363,15397,15442|4;32670,16363,15397,15442"
+  ],
+  "note_on_the_declared_deck_field": "the inventory record itself names the SOURCE-model deck (68489522...) as its lineage deck.  Its content and therefore its digest is identical for both decks because the model-data region is byte-identical; the record's deck field is lineage metadata, not the execution binding",
+  "recomputed_physical_elements": 16335,
+  "recomputed_type_mask_histogram": {
+   "12": 397,
+   "3": 15938
+  }
+ },
+ "declared_limitation": "the mesh digest is a function of the model-data region only and is therefore IDENTICAL for the source-model deck and the hold-only deck.  mesh_sha256 cannot by itself detect deck substitution; that binding is carried by deck_sha256 (see A6_S1V2_LAUNCHED_DECK_BINDING_INVENTORY_V1).  In addition, the 16,335-element mesh digest binding has never been exercised natively: the offline fixture has 6 physical elements.  Its first native exercise is stage 2 (publication) and stage 3 (restored per-element digest comparison, code XIT 'mesh identity mismatch')",
+ "element_family_correspondence": {
+  "detail_record": "A6_S1V2_FULL_MESH_ELEMENT_INDEX_AND_STATE_ABI_CLOSURE_V1.json",
+  "host_layer_table": [
+   {
+    "abaqus_element_type": "CPE4",
+    "calls": "UMAT (reporting shim in the same source file, V4 lines 1270-1338)",
+    "element_count": 15938,
+    "element_id_range": [
+     32671,
+     48608
+    ],
+    "elset": "umatelem_quad",
+    "labels_into_uel_state": false,
+    "physidx_formula_in_UMAT": "PHYSIDX = NOEL - 2*N_PHYS (N_PHYS = PROPS(3) = 16335)",
+    "physidx_max": 15938,
+    "physidx_min": 1,
+    "updates_RL_MAXIDX": false
+   },
+   {
+    "abaqus_element_type": "CPE3",
+    "calls": "UMAT (reporting shim in the same source file, V4 lines 1270-1338)",
+    "element_count": 397,
+    "element_id_range": [
+     48609,
+     49005
+    ],
+    "elset": "umatelem_tri",
+    "labels_into_uel_state": false,
+    "physidx_formula_in_UMAT": "PHYSIDX = NOEL - 2*N_PHYS (N_PHYS = PROPS(3) = 16335)",
+    "physidx_max": 16335,
+    "physidx_min": 15939,
+    "updates_RL_MAXIDX": false
+   }
+  ],
+  "jtype_table": [
+   {
+    "aboqus_element_type": "U1",
+    "element_count": 15938,
+    "element_id_range": [
+     1,
+     15938
+    ],
+    "elset": "PHASE_QUAD",
+    "gauss_points": 4,
+    "jtype": 1,
+    "labels_into_uel_state": true,
+    "ndofel": 4,
+    "nodes_per_element": 4,
+    "physidx_contiguous": true,
+    "physidx_formula": "PHYSIDX = JELEM",
+    "physidx_max": 15938,
+    "physidx_min": 1,
+    "state_mask_bit": 1
+   },
+   {
+    "aboqus_element_type": "U2",
+    "element_count": 15938,
+    "element_id_range": [
+     16336,
+     32273
+    ],
+    "elset": "DISP_QUAD",
+    "gauss_points": 4,
+    "jtype": 2,
+    "labels_into_uel_state": true,
+    "ndofel": 8,
+    "nodes_per_element": 4,
+    "physidx_contiguous": true,
+    "physidx_formula": "PHYSIDX = JELEM - N_PHYS (PROPS(6) = 16335)",
+    "physidx_max": 15938,
+    "physidx_min": 1,
+    "state_mask_bit": 2
+   },
+   {
+    "aboqus_element_type": "U3",
+    "element_count": 397,
+    "element_id_range": [
+     15939,
+     16335
+    ],
+    "elset": "PHASE_TRI",
+    "gauss_points": 1,
+    "jtype": 3,
+    "labels_into_uel_state": true,
+    "ndofel": 3,
+    "nodes_per_element": 3,
+    "physidx_contiguous": true,
+    "physidx_formula": "PHYSIDX = JELEM",
+    "physidx_max": 16335,
+    "physidx_min": 15939,
+    "state_mask_bit": 4
+   },
+   {
+    "aboqus_element_type": "U4",
+    "element_count": 397,
+    "element_id_range": [
+     32274,
+     32670
+    ],
+    "elset": "DISP_TRI",
+    "gauss_points": 1,
+    "jtype": 4,
+    "labels_into_uel_state": true,
+    "ndofel": 6,
+    "nodes_per_element": 3,
+    "physidx_contiguous": true,
+    "physidx_formula": "PHYSIDX = JELEM - N_PHYS (PROPS(6) = 16335)",
+    "physidx_max": 16335,
+    "physidx_min": 15939,
+    "state_mask_bit": 8
+   }
+  ],
+  "layer_connectivity": {
+   "all_node_lists_identical_between_layers": true,
+   "mechanical_layer_element_id_equals_phase_plus_16335": true,
+   "pairs_checked": 16335
+  },
+  "physical_elements": 16335,
+  "physidx_covers_1_to_nphys_exactly": true,
+  "total_abaqus_elements": 49005,
+  "uel_element_evaluations_per_increment": 32670
+ },
+ "executor_agent": "AGENT_06",
+ "independent_recomputation": {
+  "bytes_from_launched_deck": 1030612,
+  "bytes_from_source_model_deck": 1030612,
+  "identical_from_both_decks": true,
+  "matches_the_previously_recorded_canonical_digest": true,
+  "sha256_from_launched_deck": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+  "sha256_from_source_model_deck": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97"
+ },
+ "instantiated_identity": {
+  "bytes_of_the_canonical_inventory": 1030612,
+  "field": "mesh_sha256 (stage descriptor line 12; identical line in cb_attempt_auth_v1.txt)",
+  "recomputation_source_deck": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+  "recomputation_source_deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+  "status": "INSTANTIATED__RECOMPUTED_FROM_THE_EXACT_LAUNCHED_DECK_BYTES",
+  "value": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97"
+ },
+ "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2",
+ "prepared_utc_date": "2026-12-15",
+ "record": "A6_S1V2_CANONICAL_MESH_IDENTITY_V1",
+ "rejected_mesh_identities": {
+  "placeholder_literal": "<canonical mesh inventory sha256>",
+  "rule": "only the 64-hex canonical inventory digest is admissible; the controller must recompute it from the staged launched deck bytes and refuse any other value",
+  "synthetic_offline_fixture_value": "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB"
+ },
+ "review_consumed": "HND-C22R-ORCH55-20261215-001",
+ "verdict": "CLOSED__CANONICAL_MESH_IDENTITY_INSTANTIATED_AND_RECONCILED_WITH_THE_RECORDED_INVENTORY",
+ "verification_evidence": {
+  "identity_recomputation_record_sha256": "B310E3E76F69533D60FF84ECDAC0758419966B4378E37C140E9A85B9A5C30AF3",
+  "launched_deck_binding_inventory_sha256": "6F94F00AF07B3054B3EBE6A03A78E3C6792AF6F04500AD355CE5E48BC6FA6F8B"
+ }
+}

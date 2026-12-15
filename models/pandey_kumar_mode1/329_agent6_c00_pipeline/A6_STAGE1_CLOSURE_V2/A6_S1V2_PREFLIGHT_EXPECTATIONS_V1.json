@@ -1,0 +1,152 @@
+{
+ "boundary": {
+  "additional_pad_consumers": 0,
+  "automatic_retries": 0,
+  "canonical_ledger_writes": 0,
+  "classification": "OFFLINE_ONLY",
+  "commits": 0,
+  "experimental_uel_source_modifications": 0,
+  "native_abaqus_jobs": 0,
+  "new_datachecks": 0,
+  "new_pbs_submissions": 0,
+  "pad_invoked": false,
+  "production_deployments": 0,
+  "production_uel_modifications": 0,
+  "ssh_or_solver_or_controller_execution": false
+ },
+ "checks": [
+  {
+   "check": "authorisation record present, unexpired, unconsumed, bound to this attempt id",
+   "expected": "present and unconsumed",
+   "id": "PF-01"
+  },
+  {
+   "check": "stage-1 manifest identity",
+   "expected": "A6_S1V2_STAGE1_MANIFEST_V2.json with the recorded sha256 (reported in the artifact manifest)",
+   "id": "PF-02"
+  },
+  {
+   "bytes": 7163153,
+   "check": "staged input deck digest",
+   "expected": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "id": "PF-03"
+  },
+  {
+   "check": "staged input deck basename",
+   "expected": "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+   "id": "PF-04"
+  },
+  {
+   "check": "source-model deck staged as the input",
+   "expected": "MUST_NOT_OCCUR (684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366 is lineage only)",
+   "id": "PF-05"
+  },
+  {
+   "bytes": 115132,
+   "check": "staged user subroutine digest",
+   "expected": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "id": "PF-06"
+  },
+  {
+   "check": "recomputed content anchor of the staged user subroutine",
+   "expected": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "id": "PF-07"
+  },
+  {
+   "bytes": 1030612,
+   "check": "canonical mesh identity recomputed from the staged launched deck bytes",
+   "expected": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "id": "PF-08"
+  },
+  {
+   "check": "nphys",
+   "expected": 16335,
+   "id": "PF-09"
+  },
+  {
+   "check": "campaign / operation / job name",
+   "expected": "C3_C07_HOLD_GATE_QUALIFICATION_V1 / A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4 / c3_c07q_a1_s1_hold_dc",
+   "id": "PF-10"
+  },
+  {
+   "check": "resources",
+   "expected": "1 CPU, single-rank serial, no MPI, 16 GB, walltime 00:30:00, queue entry_imfdfkmq, 1 submission, 0 retries",
+   "id": "PF-11"
+  },
+  {
+   "check": "entrypoint",
+   "expected": "scripts/hpc/Invoke-Mode1Execution.ps1 only; direct qsub prohibited",
+   "id": "PF-12"
+  },
+  {
+   "check": "descriptor exactness",
+   "expected": "cb_exec_mode_v3.txt has exactly the 22 lines of this package with only ${MARKER_BYTES}, ${ATTEMPT_ID}, ${AUTH_SHA256} instantiated",
+   "id": "PF-13"
+  },
+  {
+   "check": "descriptor digest file",
+   "expected": "cb_exec_mode_v3.sha256 equals sha256(cb_exec_mode_v3.txt) upper-case",
+   "id": "PF-14"
+  },
+  {
+   "check": "authorisation file exactness",
+   "expected": "cb_attempt_auth_v1.txt has exactly the 19 lines of this package with only ${AUTH_ID}, ${ATTEMPT_ID} instantiated",
+   "id": "PF-15"
+  },
+  {
+   "check": "authorisation digest file",
+   "expected": "cb_attempt_auth_v1.sha256 equals sha256(cb_attempt_auth_v1.txt) upper-case",
+   "id": "PF-16"
+  },
+  {
+   "check": "prohibited literals absent from all four contract files",
+   "expected": "none of <canonical mesh inventory sha256>, <measured 4 or 8>, <attempt id>, <sha of the auth file> and no '${' token left unexpanded",
+   "id": "PF-17"
+  },
+  {
+   "check": "declared marker_bytes",
+   "expected": "the controller's pinned value for the native build (proposed 4); a mismatch with the UEL probe is code 66 and a stage STOP",
+   "id": "PF-18"
+  },
+  {
+   "check": "predecessor fields",
+   "expected": "pred=NONE, pred_dir=NONE, pred_reservation=NONE, hold_step=0, hold_inc=0, snapshot_sha256=NONE, receipt_sha256=NONE",
+   "id": "PF-19"
+  },
+  {
+   "check": "reservation state",
+   "expected": "issued once for this attempt and not consumed",
+   "id": "PF-20"
+  },
+  {
+   "check": "no substitution of the frozen CE8D5EDC, the superseded 735722C8 or the rejected C1364CE1 into the attempt directory",
+   "expected": "absent",
+   "id": "PF-21"
+  },
+  {
+   "check": "attempt directory is empty of prior publication artefacts",
+   "expected": "no cb_committed_state_v2.bin, no cb_hold_receipt_v2.manifest, no *.tmp",
+   "id": "PF-22"
+  }
+ ],
+ "executor_agent": "AGENT_06",
+ "fail_closed": "any PF check that cannot be positively verified stops the attempt before submission; no manual repair, no retry, no reissue of the same authorization",
+ "open_preflight_decision": {
+  "detail": "the descriptor must carry an integer before launch; the UEL compares it with its own measurement and refuses with code 66 on a mismatch.  The offline MinGW measurement was 4.  No native measurement exists in this offline operation",
+  "item": "PF-18 declared marker_bytes",
+  "proposed_resolution": "declare 4; treat a code 66 refusal as an informative fail-closed stage outcome that would require a new finite authorisation",
+  "status": "REQUIRES_A_CONTROLLER_PINNED_VALUE_IN_THE_RELEASE_DECISION"
+ },
+ "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2",
+ "prepared_utc_date": "2026-12-15",
+ "recheck_rule": "PF-03, PF-06, PF-07, PF-08 and PF-13..PF-17 are re-verified on the staged bytes inside the attempt directory immediately before the submission transaction",
+ "record": "A6_S1V2_PREFLIGHT_EXPECTATIONS_V1",
+ "review_consumed": "HND-C22R-ORCH55-20261215-001",
+ "scope": "ordered, fail-closed preflight the qualified controller must complete before staging and again before submission of stage 1",
+ "verdict": "SUPPLIED__22_FAIL_CLOSED_PREFLIGHT_CHECKS__ONE_OPEN_MARKER_DECLARATION_ITEM",
+ "verification_evidence": {
+  "canonical_mesh_identity_sha256": "92DE2F8A93684DAD58348F38F4F8BA1F6F636B29711275B5BD4C089A19DB49A4",
+  "controller_binding_fields_sha256": "8067BED937F67E95DDC86FFCD195FDF992A8C057673220066CA07776404FCC40",
+  "launched_deck_binding_inventory_sha256": "6F94F00AF07B3054B3EBE6A03A78E3C6792AF6F04500AD355CE5E48BC6FA6F8B"
+ }
+}

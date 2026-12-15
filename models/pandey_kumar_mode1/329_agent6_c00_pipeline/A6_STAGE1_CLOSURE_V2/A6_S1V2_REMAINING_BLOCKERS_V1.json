@@ -1,0 +1,103 @@
+{
+ "boundary": {
+  "additional_pad_consumers": 0,
+  "automatic_retries": 0,
+  "canonical_ledger_writes": 0,
+  "classification": "OFFLINE_ONLY",
+  "commits": 0,
+  "experimental_uel_source_modifications": 0,
+  "native_abaqus_jobs": 0,
+  "new_datachecks": 0,
+  "new_pbs_submissions": 0,
+  "pad_invoked": false,
+  "production_deployments": 0,
+  "production_uel_modifications": 0,
+  "ssh_or_solver_or_controller_execution": false
+ },
+ "closed_in_this_operation": [
+  {
+   "evidence": "A6_S1V2_LAUNCHED_DECK_BINDING_INVENTORY_V1.json sha256 6F94F00AF07B3054B3EBE6A03A78E3C6792AF6F04500AD355CE5E48BC6FA6F8B",
+   "id": "V4-R-MC-01",
+   "resolution": "the corrected versioned stage-1 manifest binds deck_sha256 = 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E (the exact launched bytes) and records the source-model deck 684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366 as lineage only; six refusal predicates RC1-RC6 fix the substitution and one-byte-modification behaviour",
+   "status": "CLOSED"
+  },
+  {
+   "evidence": "A6_S1V2_CANONICAL_MESH_IDENTITY_V1.json sha256 92DE2F8A93684DAD58348F38F4F8BA1F6F636B29711275B5BD4C089A19DB49A4",
+   "id": "V4-R-MC-02",
+   "resolution": "mesh_sha256 is instantiated as A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97 and independently recomputed from the exact launched deck bytes; 1,030,612 bytes; the recorded inventory's first and last records, layer counts and type-mask histogram are reproduced exactly; the placeholder and the synthetic 'AB'*32 fixture value are prohibited",
+   "status": "CLOSED"
+  },
+  {
+   "evidence": "A6_S1V2_STAGE_ACCEPTANCE_CONTRACT_V2.json sha256 C34BA22C4383D16A540033F081A81EA9A5CD44DB358F79E6C7DC3B7542CFAD6C",
+   "id": "V4-R-MC-03",
+   "resolution": "the contract inventory is four contract files + two staged files (six recorded digests at stage 1; eight at stages 3/4 including the two predecessor artefacts); AC1-1..AC1-5 are instantiated and AC3-6 is clarified, each with artefact, observed quantity, expected condition, procedure and fail-closed result; the datacheck-observable subset is separated from what requires an accepted increment",
+   "status": "CLOSED_AS_MEASURABLE_DEFINITION"
+  },
+  {
+   "id": "V4-R-MC-04",
+   "resolution": "the two V3-era comment lines (V4 source lines 66 and 73) were not modified; the V4 source hash is unchanged at 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F and its content anchor at 05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA; no V5 or other restart identity was created",
+   "status": "PRESERVED_DOCUMENTARY_ONLY"
+  },
+  {
+   "evidence": "A6_S1V2_FULL_MESH_ELEMENT_INDEX_AND_STATE_ABI_CLOSURE_V1.json sha256 864B247998C92B6B36B23DB6A79E74AA24C72BF6DBA9E6B82C9853E5E632054E",
+   "id": "ORCH55-A6-11_LAYERED_INDEXING",
+   "resolution": "three layers exist, but only two of them are UEL layers.  49,005 = 3 x 16,335 Abaqus elements (32,670 UEL + 16,335 host UMAT) and, independently, 49,005 = 3 text lines x 16,335 initial-condition records.  PHYSIDX covers 1..16335 exactly, each index twice; RL_MAXIDX cannot exceed 16335, so code 45 is not implied by the three-layer reading.  The definitive native test of codes 45/46 is stage 2 (a datacheck has no accepted increment)",
+   "status": "CLOSED_OFFLINE"
+  }
+ ],
+ "executor_agent": "AGENT_06",
+ "nothing_blocked_by_this_operation": "all A6-side work items of ORCH55 (W01-W04 and W09) are complete offline; the remaining blockers are the Agent 3 controller implementation and the governance decision",
+ "open_blockers": [
+  {
+   "evidence": "scripts/hpc/mode1_execution_gate.py sha256 A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8: the adapter allowlist (line 560) and the technical_stage enumeration (line 561) contain no entry for the V4 identity, the hold-only deck or campaign C3_C07_HOLD_GATE_QUALIFICATION_V1",
+   "id": "BLK-S1V2-01",
+   "minimum_corrective_operation": "one isolated experimental qualification adapter admitting only the exact stage-1 classification of this package, with no change to the existing qualified paths",
+   "owner": "AGENT_03 / existing controller owner (ORCH55 W05, finding ORCH55-A6-09)",
+   "severity": "CRITICAL_EXECUTION_BLOCKER",
+   "title": "the qualified controller has no admitting adapter for the RC03 V4 identity or for this campaign",
+   "what_a6_supplied": "the exact values, descriptor/authorisation layouts and 20 rejection predicates in A6_S1V2_CONTROLLER_BINDING_FIELDS_FOR_AGENT3_V1.json (sha256 8067BED937F67E95DDC86FFCD195FDF992A8C057673220066CA07776404FCC40)"
+  },
+  {
+   "evidence": "A6_V4_READINESS_CONTRACT and the 19-case offline matrix exist; scripts/hpc contains no implementation of T0-T5 or of the ledger issue transaction for this campaign",
+   "id": "BLK-S1V2-02",
+   "minimum_corrective_operation": "implement the trust-root checks and the once-only reservation transaction in the isolated revision, and run the mandatory positive/negative tests against the real integration",
+   "owner": "AGENT_03 (ORCH55 W06/W07, finding ORCH55-A6-10)",
+   "severity": "CRITICAL_EXECUTION_BLOCKER",
+   "title": "the controller-side trust root and once-only reservation binding is specified but not implemented or integration-tested"
+  },
+  {
+   "evidence": "ORCH55 stage1_authorization_disposition: approved_in_principle true, executable_authorization_granted false, new_pbs_authorized 0",
+   "id": "BLK-S1V2-03",
+   "note": "this package is the input to that decision; it requests nothing executable by itself",
+   "owner": "independent execution-release reviewer / coordinator",
+   "severity": "GOVERNANCE_BLOCKER_BY_DESIGN",
+   "title": "no executable authorization exists for stage 1"
+  },
+  {
+   "detail": "cb_exec_mode_v3.txt line 19 must carry an integer 4 or 8 before launch.  The UEL compares it with its own measured probe and refuses with code 66 on a mismatch (fail-closed, stage STOP).  The offline MinGW probe measured 4; the native build has never been probed",
+   "id": "BLK-S1V2-04",
+   "owner": "AGENT_03 / reviewer decision at release time",
+   "proposed_resolution": "declare 4 for this attempt and treat a code 66 refusal as an informative fail-closed outcome requiring a new finite authorization for a corrected declaration",
+   "risk_if_unresolved": "a wrong declaration would consume the single stage-1 submission without qualification",
+   "severity": "PREFLIGHT_DECISION_ITEM__NOT_AN_A6_DEFECT",
+   "title": "the declared marker_bytes value must be pinned by the controller before launch and cannot be measured offline"
+  },
+  {
+   "detail": "per ORCH55-A6-12 this does not block an otherwise admissible stage-1 software-only datacheck, which produces no physical result; it continues to block any physical hold or forward-propagation release",
+   "id": "BLK-S1V2-05",
+   "owner": "AGENT_01",
+   "severity": "PHYSICAL_RELEASE_BLOCKER__NOT_A_STAGE_1_BLOCKER",
+   "title": "Agent 1 physical transfer gate ORCH48-C07-01 remains open"
+  }
+ ],
+ "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2",
+ "prepared_utc_date": "2026-12-15",
+ "record": "A6_S1V2_REMAINING_BLOCKERS_V1",
+ "residual_risks_recorded": [
+  "the native build may not invoke UEXTERNALDB in a datacheck, in which case the authenticated-mode contract is not exercised at stage 1 and must be established at stage 2",
+  "the 16,335-element mesh digest binding has never run natively (the offline fixture has 6 physical elements)",
+  "the marker-size declaration risk of BLK-S1V2-04"
+ ],
+ "review_consumed": "HND-C22R-ORCH55-20261215-001",
+ "verdict": "FOUR_A6_DEFECTS_CLOSED__FOUR_BLOCKERS_OPEN__TWO_OF_THEM_AGENT_3_OWNED"
+}
