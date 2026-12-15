@@ -1276,6 +1276,15 @@ class Case3ProductionBackend(ce.ExecutionBackend):
         self.harvests = []
         os.makedirs(self.root, exist_ok=True)
 
+    # ---- Agent 5 IRR-T12 shared operative-irreversibility dependency -----
+    def evaluate_operative_irreversibility_dependency(self):
+        return ce.operative_dependency_for_env(
+            self.env, repo_root=self.repo_root)
+
+    def _operative_refusal(self):
+        dep = self.evaluate_operative_irreversibility_dependency()
+        return None if dep.get("qualified") else dep
+
     # ---- prepare ----
     def _workdir(self, cycle):
         return os.path.join(self.root, "prepared", "cycle_%02d" % int(cycle))
@@ -1409,6 +1418,9 @@ class Case3ProductionBackend(ce.ExecutionBackend):
         """
         cfg = dict(self.prepare_config)
         cfg.update(prepare_config or {})
+        refusal = self._operative_refusal()
+        if refusal is not None:
+            return {"ok": False, "issues": refusal.get("issues", [])}
         phase = slot_spec["phase"]
         kind = slot_spec["kind"]
         slot = slot_spec["slot"]
@@ -1896,6 +1908,14 @@ class Case3ProductionBackend(ce.ExecutionBackend):
 
     def prepare_cycle(self, cycle, donor_bundle=None, prepare_config=None):
         """Prepare the full derived phase plan for one cycle (fail-closed)."""
+        # 0. Shared operative-irreversibility dependency gate (ORCH57/IRR-T12).
+        refusal = self._operative_refusal()
+        if refusal is not None:
+            issues = refusal.get("issues", [])
+            return {"ok": False,
+                    "reason": issues[0]["detail"] if issues else
+                              "OPERATIVE_IRREVERSIBILITY_DEPENDENCY_UNQUALIFIED",
+                    "issues": issues}
         # 1. Explicit architecture feasibility gate (in addition to accounting).
         feas = ce.evaluate_architecture_feasibility(self.env)
         if feas:
@@ -1948,6 +1968,14 @@ class Case3ProductionBackend(ce.ExecutionBackend):
 
     # ---- submit ----
     def submit(self, manifest_path, reservation_key, job_kind):
+        refusal = self._operative_refusal()
+        if refusal is not None:
+            issues = refusal.get("issues", [])
+            cats = ", ".join(sorted({i.get("category", "UNKNOWN")
+                                     for i in issues}))
+            raise ManifestValidationError(
+                "OPERATIVE_IRREVERSIBILITY_DEPENDENCY_UNQUALIFIED: %s"
+                % (cats or "shared operative interface unqualified"))
         v = validate_manifest(manifest_path, self.env, repo_root=self.repo_root)
         job = v["job"]
         if job["job_kind"] != job_kind and not (
@@ -2153,6 +2181,9 @@ class StagedCase3Backend(Case3ProductionBackend):
         cfg = dict(self.prepare_config)
         cfg.update(prepare_config or {})
         cfg["staged_configuration"] = self.staged_configuration
+        refusal = self._operative_refusal()
+        if refusal is not None:
+            return {"ok": False, "issues": refusal.get("issues", [])}
         machine = self._machine(cycle)
         out = {"slots": {}}
         st = state_transfer or self.prepare_state_transfer_for_cycle(cycle, cfg)
@@ -2487,6 +2518,10 @@ class StagedCase3Backend(Case3ProductionBackend):
     def prepare_forward_stage(self, cycle, stage, authorization, cfg=None):
         """Prepare ONE authorized forward-restart manifest (experimental UEL)."""
         cfg = self._staged_cfg(cfg)
+        refusal = self._operative_refusal()
+        if refusal is not None:
+            return {"ok": False, "stage": stage,
+                    "issues": refusal.get("issues", [])}
         machine = self._machine(cycle)
         if stage not in (spm.STAGE_FORWARD_DC, spm.STAGE_FORWARD_SOLVE):
             return {"ok": False, "issues": [{"category": spm.CAT_UNREGISTERED_STAGE,
@@ -2515,6 +2550,14 @@ class StagedCase3Backend(Case3ProductionBackend):
     # ---- submission / harvest -------------------------------------------
     def submit_staged_stage(self, cycle, stage, manifest_path):
         """Submit ONE staged PBS stage exactly once (fail-closed)."""
+        refusal = self._operative_refusal()
+        if refusal is not None:
+            issues = refusal.get("issues", [])
+            cats = ", ".join(sorted({i.get("category", "UNKNOWN")
+                                     for i in issues}))
+            raise ManifestValidationError(
+                "OPERATIVE_IRREVERSIBILITY_DEPENDENCY_UNQUALIFIED: %s"
+                % (cats or "shared operative interface unqualified"))
         machine = self._machine(cycle)
         spec = spm.STAGE_SPEC.get(stage)
         if not spec or not spec["launch"]:

@@ -1,0 +1,965 @@
+{
+  "record": "IRR_T10_STRONGER_CERTIFICATION_COMPARISON",
+  "operation_id": "METHOD_C_SHARED_OPERATIVE_IRREVERSIBILITY_EXPERIMENTAL_CLOSURE_V1",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "addressed_findings": [
+    "ORCH57-F08",
+    "ORCH57-E05",
+    "IRR-T10"
+  ],
+  "authorisation": "mesh_strategy_decision.certification_work_limit: ONE bounded stronger certification implementation; max additional fixed-mesh constraint-generation rounds = 0; max additional mesh candidates = 1",
+  "registered_limits": {
+    "record": "IRR_T10_REGISTERED_CERTIFICATION_LIMITS",
+    "registered_before_execution": true,
+    "operation_id": "METHOD_C_SHARED_OPERATIVE_IRREVERSIBILITY_EXPERIMENTAL_CLOSURE_V1",
+    "max_subdivision_depth": 20,
+    "max_leaves_per_pair": 1024,
+    "max_total_leaves_per_case": 1500000,
+    "max_wall_clock_seconds_per_case": 1800,
+    "max_wall_clock_seconds_total": 5400,
+    "registered_damage_tolerance": 1e-07,
+    "threshold_changed": false,
+    "fp_safety": {
+      "fp_margin_absolute": 1e-13,
+      "jacobian_det_safety_factor": 0.999999,
+      "derivative_safety_factor": 1.000001,
+      "note": "lower bounds are made strictly more conservative by these factors; fp_margin_absolute is subtracted from every certified lower bound"
+    },
+    "note": "When any limit is reached the remaining area is reported UNRESOLVED.  No limit is ever reported as certification."
+  },
+  "registered_limits_file": {
+    "path": "results/validation/case3_orchestration/agent1_irr_v1/IRR_T10_REGISTERED_CERTIFICATION_LIMITS.json",
+    "sha256": "968C9BA4ED9F299FD1432B4755631E992D1887AE0CA76CE330DD84541B514099"
+  },
+  "method": {
+    "name": "local difference-field bound with adaptive subdivision of the receiver/donor element-pair intersection polygons",
+    "difference_from_v5": "V5 used ONE element-level first-order Lipschitz bound per intersection polygon with a fixed level-1 fan triangulation. Here the bound is recomputed locally on each adaptively subdivided cell (preimage-box Jacobian and derivative extremes) and cells are refined until the bound is conclusive or the registered limits are reached.",
+    "delta_definition": "delta(x) = d_receiver_FE(x) - d_donor_FE(x) >= -1e-7 (registered, unchanged)",
+    "same_element_optimisation": "when receiver and donor element have identical global connectivity and coordinates, delta is itself one Q4/T3 field with nodal values (d_rec - d_don) and the bound is computed on the difference directly",
+    "t3_t3": "exact in one shot: both fields are affine, delta attains its minimum at a polygon vertex",
+    "rigour_caveats": [
+      "The Q4 preimage box of a cell is taken as the bounding box of the vertex preimages padded by |grad xi|_el * 2r and clamped to [-1,1]^2.  This is a conservative superset of the true preimage because every point of the cell is within 2r of a vertex.",
+      "min det(J) is evaluated at box corners using bilinearity of det(J); positive definiteness of the element map is required on the whole box, otherwise the cell is UNRESOLVED (fail closed).",
+      "Floating-point safety: derivative bounds are inflated by 1.000001, det(J) is deflated by 0.999999 and a fixed 1e-13 is subtracted from every certified lower bound.",
+      "Certification is of the FE difference field on the intersection polygons; it is not a certification of any physical admissibility of the transferred damage."
+    ]
+  },
+  "preserved_v5_counterexamples": {
+    "v5_v4_refine_violations_csv": {
+      "path": "results/validation/case3_orchestration/agent1_c07_v5/C07_V5_V4_21X21_REFINE_VIOLATIONS.csv.gz",
+      "sha256": "C1B08BCC54A8E20958DD19E666FDC30A8136989CD44FBDC3473F261860C0FD39"
+    },
+    "v5_recorded_certification": "C07_V5: 68024 pairs; CERTIFIED_PASS 2.4740235 mm2 (76), CERTIFIED_FAIL 94.2264193 mm2 (859), UNRESOLVED 7234.2135157 mm2 (67089); min_sample_delta -1.009747e-03",
+    "preserved_unchanged": true
+  },
+  "cases": [
+    {
+      "id": "A1_fixed_receiver_V5_round3",
+      "field_description": "V5 round-3 constrained (minimax adaptive) nodal field on the fixed C07 receiver mesh",
+      "field_provenance": "results/validation/case3_orchestration/agent1_c07_v5/C07_V5_ROUND3_CONSTRAINED_NODAL_DAMAGE.csv.gz",
+      "field_stats": {
+        "n_nodes": 16364,
+        "n_quads": 15938,
+        "n_tris": 397,
+        "d_min": 3.05619316521e-08,
+        "d_max": 1.0,
+        "d_mean": 0.15910345960125957
+      },
+      "stronger_certification": {
+        "label": "A1_fixed_receiver_V5_round3",
+        "n_pairs": 68024,
+        "total_intersection_area_mm2": 7330.913958575717,
+        "area_CERTIFIED_PASS_mm2": 235.09768735155797,
+        "area_CERTIFIED_FAIL_mm2": 1.7732091547796465,
+        "area_UNRESOLVED_mm2": 7094.043062069343,
+        "area_pass_fraction": 0.03206935570107739,
+        "area_fail_fraction": 0.00024188104850219163,
+        "area_unresolved_fraction": 0.9676887632504155,
+        "pairs_CERTIFIED_PASS": 4748,
+        "pairs_CERTIFIED_FAIL": 172,
+        "pairs_UNRESOLVED": 63104,
+        "pairs_examined_phase1": 68024,
+        "pairs_fully_resolved_phase1": 2945,
+        "phase1_leaves": 529641,
+        "phase2_leaves": 970359,
+        "phase1_soft_leaf_cap": 8,
+        "phase2_chunk": 32,
+        "pair_order_seed": 20261215,
+        "min_sample_delta_overall": -0.00021590113101177533,
+        "min_lower_bound_overall": -1.0536812557521746,
+        "total_leaves": 1500000,
+        "cells_verified": 1500000,
+        "max_leaves_single_pair": 40,
+        "mean_leaves_per_pair": 22.051040809126192,
+        "stopped_by": "total_leaves_limit",
+        "phase2_rounds": 1,
+        "n_pairs_skipped_no_inverse_map": 0,
+        "n_fail_witnesses_recorded": 267,
+        "runtime_s": 251.19260430335999,
+        "area_accounting_residual_mm2": 3.54702933691442e-11,
+        "certified_for_physical_acceptance": false,
+        "by_type_pair": {
+          "Q4-Q4": {
+            "pairs": 65785,
+            "area_mm2": 7154.302055809996,
+            "pass_area_mm2": 218.72525302490146,
+            "fail_area_mm2": 1.7730889966692978,
+            "unresolved_area_mm2": 6933.803713788387,
+            "min_sample_delta": -0.00021590113101177533
+          },
+          "Q4-T3": {
+            "pairs": 1061,
+            "area_mm2": 86.4086069842219,
+            "pass_area_mm2": 8.30319435487828,
+            "fail_area_mm2": 0.00012015811034871149,
+            "unresolved_area_mm2": 78.10529247122795,
+            "min_sample_delta": -1.3000161945466576e-06
+          },
+          "T3-Q4": {
+            "pairs": 1143,
+            "area_mm2": 87.72972717553736,
+            "pass_area_mm2": 5.595671365816125,
+            "fail_area_mm2": 0.0,
+            "unresolved_area_mm2": 82.13405580972989,
+            "min_sample_delta": 3.6773630841813176e-10
+          },
+          "T3-T3": {
+            "pairs": 35,
+            "area_mm2": 2.4735686059620967,
+            "pass_area_mm2": 2.4735686059620967,
+            "fail_area_mm2": 0.0,
+            "unresolved_area_mm2": 0.0,
+            "min_sample_delta": -4.879430193227563e-14
+          }
+        }
+      },
+      "v5_weak_method_reference": {
+        "method": "V5 element-level first-order Lipschitz bound (core.classify_pairs, re-run on the same field)",
+        "by_class": {
+          "CERTIFIED_PASS": {
+            "pairs": 76,
+            "area_mm2": 2.4740235368952916
+          },
+          "CERTIFIED_FAIL": {
+            "pairs": 859,
+            "area_mm2": 94.22641931288862
+          },
+          "UNRESOLVED": {
+            "pairs": 67089,
+            "area_mm2": 7234.2135157259345
+          }
+        },
+        "min_sample_delta_overall": -0.0010097465963285757,
+        "min_lower_bound_overall": -15.204641707443336
+      },
+      "n_witnesses_recorded": 267,
+      "witness_sample": [
+        {
+          "pair": 47,
+          "x": 0.2182476638251449,
+          "y": 86.16182594533265,
+          "delta": -1.0353525609020555e-07,
+          "depth": 2
+        },
+        {
+          "pair": 47,
+          "x": 0.491057243606576,
+          "y": 86.16337317688317,
+          "delta": -4.231431436274233e-07,
+          "depth": 5
+        },
+        {
+          "pair": 120,
+          "x": 22.823094931172616,
+          "y": 94.21025892623577,
+          "delta": -5.148735838837737e-06,
+          "depth": 6
+        },
+        {
+          "pair": 216,
+          "x": 24.147889203099613,
+          "y": 91.53921983512402,
+          "delta": -3.0445765643906386e-06,
+          "depth": 2
+        },
+        {
+          "pair": 1195,
+          "x": 0.6580967989574068,
+          "y": 45.77984727433812,
+          "delta": -3.136303882156355e-07,
+          "depth": 1
+        },
+        {
+          "pair": 2108,
+          "x": 62.05767610738679,
+          "y": 72.07468150609749,
+          "delta": -2.1408388537424126e-07,
+          "depth": 3
+        },
+        {
+          "pair": 2974,
+          "x": 14.848603068932883,
+          "y": 116.3822535208183,
+          "delta": -1.4279426708164317e-07,
+          "depth": 3
+        },
+        {
+          "pair": 4225,
+          "x": 11.587064513728938,
+          "y": 50.78873791846826,
+          "delta": -5.961242241401057e-06,
+          "depth": 3
+        },
+        {
+          "pair": 4462,
+          "x": 17.098420895146106,
+          "y": 44.25973150619206,
+          "delta": -3.1109014485969366e-07,
+          "depth": 6
+        },
+        {
+          "pair": 5580,
+          "x": 57.66261815432151,
+          "y": 77.37689297555113,
+          "delta": -4.770477275766946e-07,
+          "depth": 2
+        },
+        {
+          "pair": 5584,
+          "x": 57.620383005645444,
+          "y": 77.51892805967563,
+          "delta": -8.931773039119696e-07,
+          "depth": 6
+        },
+        {
+          "pair": 5953,
+          "x": 37.37703364139894,
+          "y": 90.1416765256199,
+          "delta": -1.119228170073927e-07,
+          "depth": 4
+        },
+        {
+          "pair": 5953,
+          "x": 37.45413276364357,
+          "y": 90.09520030725037,
+          "delta": -6.488881741069721e-07,
+          "depth": 6
+        },
+        {
+          "pair": 6142,
+          "x": 25.064674007567234,
+          "y": 100.1616364160828,
+          "delta": -5.635759366268145e-07,
+          "depth": 4
+        },
+        {
+          "pair": 6142,
+          "x": 25.286060204649115,
+          "y": 100.12132748870107,
+          "delta": -1.5009892512102274e-06,
+          "depth": 6
+        },
+        {
+          "pair": 8815,
+          "x": 33.20173295356312,
+          "y": 66.5746398151552,
+          "delta": -4.515874866328762e-06,
+          "depth": 6
+        },
+        {
+          "pair": 10579,
+          "x": 5.86692336515134,
+          "y": 69.51248505857204,
+          "delta": -1.0214508574033073e-07,
+          "depth": 6
+        },
+        {
+          "pair": 11159,
+          "x": 27.45295368344087,
+          "y": 65.32004001396183,
+          "delta": -1.4036228025704478e-06,
+          "depth": 6
+        },
+        {
+          "pair": 12055,
+          "x": 30.222548905584564,
+          "y": 67.37325399072486,
+          "delta": -1.1909141164334613e-05,
+          "depth": 4
+        },
+        {
+          "pair": 15096,
+          "x": 23.247888324935193,
+          "y": 68.87676643921885,
+          "delta": -1.984628787532472e-06,
+          "depth": 4
+        }
+      ],
+      "pair_detail_npz": {
+        "path": "results/validation/case3_orchestration/agent1_irr_v1/IRR_T10_PAIRDETAIL_A1_fixed_receiver_V5_round3.npz",
+        "sha256": "6AF5865DD6ED907EFA78582DD1F8BD9E265947369153282B4F59BA704C0D966F"
+      }
+    },
+    {
+      "id": "A2_fixed_receiver_unconstrained",
+      "field_description": "unconstrained slit-aware generalized transfer baseline (d_baseline column of the same V5 CSV)",
+      "field_provenance": "results/validation/case3_orchestration/agent1_c07_v5/C07_V5_ROUND3_CONSTRAINED_NODAL_DAMAGE.csv.gz",
+      "field_stats": {
+        "n_nodes": 16364,
+        "n_quads": 15938,
+        "n_tris": 397,
+        "d_min": 3.05619316521e-08,
+        "d_max": 0.999950624062,
+        "d_mean": 0.15672207107472752
+      },
+      "stronger_certification": {
+        "label": "A2_fixed_receiver_unconstrained",
+        "n_pairs": 68024,
+        "total_intersection_area_mm2": 7330.913958575717,
+        "area_CERTIFIED_PASS_mm2": 143.598896996858,
+        "area_CERTIFIED_FAIL_mm2": 2425.5567867469476,
+        "area_UNRESOLVED_mm2": 4761.758274831876,
+        "area_pass_fraction": 0.01958813018516958,
+        "area_fail_fraction": 0.33086690151499143,
+        "area_unresolved_fraction": 0.6495449682998343,
+        "pairs_CERTIFIED_PASS": 1453,
+        "pairs_CERTIFIED_FAIL": 30807,
+        "pairs_UNRESOLVED": 35764,
+        "pairs_examined_phase1": 68024,
+        "pairs_fully_resolved_phase1": 23753,
+        "phase1_leaves": 379427,
+        "phase2_leaves": 1120573,
+        "phase1_soft_leaf_cap": 8,
+        "phase2_chunk": 32,
+        "pair_order_seed": 20261215,
+        "min_sample_delta_overall": -0.037718372480927576,
+        "min_lower_bound_overall": -1.1263775574269663,
+        "total_leaves": 1500000,
+        "cells_verified": 1500000,
+        "max_leaves_single_pair": 40,
+        "mean_leaves_per_pair": 22.051040809126192,
+        "stopped_by": "total_leaves_limit",
+        "phase2_rounds": 1,
+        "n_pairs_skipped_no_inverse_map": 0,
+        "n_fail_witnesses_recorded": 37538,
+        "runtime_s": 178.2384488582611,
+        "area_accounting_residual_mm2": 3.456079866737127e-11,
+        "certified_for_physical_acceptance": false,
+        "by_type_pair": {
+          "Q4-Q4": {
+            "pairs": 65785,
+            "area_mm2": 7154.302055809996,
+            "pass_area_mm2": 133.89287752817677,
+            "fail_area_mm2": 2367.3112190817255,
+            "unresolved_area_mm2": 4653.097959200047,
+            "min_sample_delta": -0.037718372480927576
+          },
+          "Q4-T3": {
+            "pairs": 1061,
+            "area_mm2": 86.4086069842219,
+            "pass_area_mm2": 5.131922834999314,
+            "fail_area_mm2": 28.739079962866786,
+            "unresolved_area_mm2": 52.53760418635642,
+            "min_sample_delta": -0.020546441102529456
+          },
+          "T3-Q4": {
+            "pairs": 1143,
+            "area_mm2": 87.72972717553736,
+            "pass_area_mm2": 3.0868723479834568,
+            "fail_area_mm2": 28.5201433820915,
+            "unresolved_area_mm2": 56.122711445473946,
+            "min_sample_delta": -0.012136685620127818
+          },
+          "T3-T3": {
+            "pairs": 35,
+            "area_mm2": 2.4735686059620967,
+            "pass_area_mm2": 1.4872242856984563,
+            "fail_area_mm2": 0.9863443202636404,
+            "unresolved_area_mm2": 0.0,
+            "min_sample_delta": -0.01042001032343337
+          }
+        }
+      },
+      "v5_weak_method_reference": {
+        "method": "V5 element-level first-order Lipschitz bound (core.classify_pairs, re-run on the same field)",
+        "by_class": {
+          "CERTIFIED_PASS": {
+            "pairs": 38,
+            "area_mm2": 1.4875311936958404
+          },
+          "CERTIFIED_FAIL": {
+            "pairs": 42930,
+            "area_mm2": 5162.082448735897
+          },
+          "UNRESOLVED": {
+            "pairs": 25056,
+            "area_mm2": 2167.3439786461254
+          }
+        },
+        "min_sample_delta_overall": -0.08148701826509164,
+        "min_lower_bound_overall": -15.027226110085172
+      },
+      "n_witnesses_recorded": 4000,
+      "witness_sample": [
+        {
+          "pair": 0,
+          "x": 7.138927682834651,
+          "y": 70.24018904252777,
+          "delta": -2.2413796731861682e-07,
+          "depth": 0
+        },
+        {
+          "pair": 1,
+          "x": 7.147301719329468,
+          "y": 70.30108054249231,
+          "delta": -2.448797912178984e-07,
+          "depth": 0
+        },
+        {
+          "pair": 2,
+          "x": 7.097216999413723,
+          "y": 70.30060443363843,
+          "delta": -3.0465354745586124e-07,
+          "depth": 0
+        },
+        {
+          "pair": 3,
+          "x": 7.0986197311275685,
+          "y": 70.24993836930582,
+          "delta": -3.073288757587207e-07,
+          "depth": 0
+        },
+        {
+          "pair": 4,
+          "x": 6.538550801943552,
+          "y": 70.23822025306052,
+          "delta": -1.911510172271239e-07,
+          "depth": 0
+        },
+        {
+          "pair": 5,
+          "x": 6.498177947571418,
+          "y": 70.24764388162578,
+          "delta": -2.8423745072360656e-07,
+          "depth": 0
+        },
+        {
+          "pair": 6,
+          "x": 6.54635391713722,
+          "y": 70.29613981574204,
+          "delta": -3.7159534479265684e-07,
+          "depth": 0
+        },
+        {
+          "pair": 7,
+          "x": 6.496334419779199,
+          "y": 70.29583975604217,
+          "delta": -4.0921670550894077e-07,
+          "depth": 0
+        },
+        {
+          "pair": 8,
+          "x": 4.238466387374987,
+          "y": 70.23939621630765,
+          "delta": -1.935755595394305e-07,
+          "depth": 0
+        },
+        {
+          "pair": 9,
+          "x": 4.19805765860448,
+          "y": 70.24943684152845,
+          "delta": -3.478839462933204e-07,
+          "depth": 0
+        },
+        {
+          "pair": 10,
+          "x": 4.196058005853427,
+          "y": 70.30049677131709,
+          "delta": -3.6194399516718346e-07,
+          "depth": 0
+        },
+        {
+          "pair": 11,
+          "x": 4.246098398967681,
+          "y": 70.30025640017323,
+          "delta": -3.610766682100213e-07,
+          "depth": 0
+        },
+        {
+          "pair": 17,
+          "x": 18.22046399439899,
+          "y": 69.32700155752119,
+          "delta": -0.0006440132498043427,
+          "depth": 0
+        },
+        {
+          "pair": 18,
+          "x": 18.21254587333818,
+          "y": 69.25889667896584,
+          "delta": -0.0002829439393865485,
+          "depth": 0
+        },
+        {
+          "pair": 19,
+          "x": 18.147501817044873,
+          "y": 69.32495489397822,
+          "delta": -9.415597888939864e-05,
+          "depth": 0
+        },
+        {
+          "pair": 21,
+          "x": 15.24610611021696,
+          "y": 69.79886637704834,
+          "delta": -0.00449631082517965,
+          "depth": 0
+        },
+        {
+          "pair": 22,
+          "x": 15.314930160885144,
+          "y": 69.78703952967163,
+          "delta": -0.004089389321991432,
+          "depth": 0
+        },
+        {
+          "pair": 23,
+          "x": 15.254555948661299,
+          "y": 69.86491405410213,
+          "delta": -0.0036983333592603973,
+          "depth": 0
+        },
+        {
+          "pair": 24,
+          "x": 15.323323724329482,
+          "y": 69.85312725672543,
+          "delta": -0.0035121344347495143,
+          "depth": 0
+        },
+        {
+          "pair": 29,
+          "x": 11.89843124417078,
+          "y": 75.44230822147469,
+          "delta": -4.731617361463519e-05,
+          "depth": 0
+        }
+      ],
+      "pair_detail_npz": {
+        "path": "results/validation/case3_orchestration/agent1_irr_v1/IRR_T10_PAIRDETAIL_A2_fixed_receiver_unconstrained.npz",
+        "sha256": "13BA976BFAD1A919E14DA8DB0EE82EB18BF267A2FEDC834E22856715C4D0C59E"
+      }
+    },
+    {
+      "id": "B_wake_refinement_candidate",
+      "field_description": "unconstrained slit-aware generalized transfer onto the V5 localized wake-refinement candidate mesh (17599 nodes / 18946 elements) using the same read-only transfer operator",
+      "field_provenance": "results/validation/case3_orchestration/agent1_c07_v5/C07_V5_LOCAL_WAKE_REFINEMENT_MESH_CANDIDATE.json + c07_v5_transfer_core.transfer_nodal_generalized",
+      "field_stats": {
+        "n_nodes": 17599,
+        "n_quads": 15797,
+        "n_tris": 3149,
+        "d_min": 3.0561931652073485e-08,
+        "d_max": 0.9999986322939888,
+        "d_mean": 0.1693224771201483
+      },
+      "stronger_certification": {
+        "label": "B_wake_refinement_candidate",
+        "n_pairs": 73030,
+        "total_intersection_area_mm2": 7330.913958575716,
+        "area_CERTIFIED_PASS_mm2": 112.25034191434821,
+        "area_CERTIFIED_FAIL_mm2": 2427.446540323984,
+        "area_UNRESOLVED_mm2": 4791.217076337362,
+        "area_pass_fraction": 0.01531191643342609,
+        "area_fail_fraction": 0.3311246802295849,
+        "area_unresolved_fraction": 0.6535634033369861,
+        "pairs_CERTIFIED_PASS": 1302,
+        "pairs_CERTIFIED_FAIL": 32949,
+        "pairs_UNRESOLVED": 38779,
+        "pairs_examined_phase1": 73030,
+        "pairs_fully_resolved_phase1": 25899,
+        "phase1_leaves": 404577,
+        "phase2_leaves": 885465,
+        "phase1_soft_leaf_cap": 8,
+        "phase2_chunk": 32,
+        "pair_order_seed": 20261215,
+        "min_sample_delta_overall": -0.037718372480988416,
+        "min_lower_bound_overall": -1.126377557431054,
+        "total_leaves": 1290042,
+        "cells_verified": 1290042,
+        "max_leaves_single_pair": 40,
+        "mean_leaves_per_pair": 17.66454881555525,
+        "stopped_by": "wall_clock_limit",
+        "phase2_rounds": 1,
+        "n_pairs_skipped_no_inverse_map": 0,
+        "n_fail_witnesses_recorded": 38544,
+        "runtime_s": 1967.302457332611,
+        "area_accounting_residual_mm2": 2.091837814077735e-11,
+        "certified_for_physical_acceptance": false,
+        "by_type_pair": {
+          "Q4-Q4": {
+            "pairs": 64392,
+            "area_mm2": 7073.66638001623,
+            "pass_area_mm2": 102.52960185151828,
+            "fail_area_mm2": 2342.7901670940696,
+            "unresolved_area_mm2": 4628.346611070587,
+            "min_sample_delta": -0.037718372480988416
+          },
+          "Q4-T3": {
+            "pairs": 1041,
+            "area_mm2": 86.21522103237012,
+            "pass_area_mm2": 4.168414779217369,
+            "fail_area_mm2": 28.695094593885845,
+            "unresolved_area_mm2": 53.35171165926992,
+            "min_sample_delta": -0.02054644110227144
+          },
+          "T3-Q4": {
+            "pairs": 7504,
+            "area_mm2": 168.36540296930286,
+            "pass_area_mm2": 3.9479977963200303,
+            "fail_area_mm2": 54.8986515655067,
+            "unresolved_area_mm2": 109.51875360750523,
+            "min_sample_delta": -0.022388558429284222
+          },
+          "T3-T3": {
+            "pairs": 93,
+            "area_mm2": 2.6669545578142753,
+            "pass_area_mm2": 1.6043274872925473,
+            "fail_area_mm2": 1.062627070521728,
+            "unresolved_area_mm2": 0.0,
+            "min_sample_delta": -0.01962584576525339
+          }
+        }
+      },
+      "v5_weak_method_reference": {
+        "method": "V5 element-level first-order Lipschitz bound (core.classify_pairs, re-run on the same field)",
+        "by_class": {
+          "CERTIFIED_PASS": {
+            "pairs": 61,
+            "area_mm2": 1.6046343952899313
+          },
+          "CERTIFIED_FAIL": {
+            "pairs": 46003,
+            "area_mm2": 5161.16060051165
+          },
+          "UNRESOLVED": {
+            "pairs": 26966,
+            "area_mm2": 2168.148723668777
+          }
+        },
+        "min_sample_delta_overall": -0.08148701826188665,
+        "min_lower_bound_overall": -15.185757350691185
+      },
+      "n_witnesses_recorded": 4000,
+      "witness_sample": [
+        {
+          "pair": 0,
+          "x": 7.138927682834651,
+          "y": 70.24018904252777,
+          "delta": -2.2413796724467423e-07,
+          "depth": 0
+        },
+        {
+          "pair": 1,
+          "x": 7.147301719329468,
+          "y": 70.30108054249231,
+          "delta": -2.448797912205005e-07,
+          "depth": 0
+        },
+        {
+          "pair": 2,
+          "x": 7.097216999413723,
+          "y": 70.30060443363843,
+          "delta": -3.046535477972765e-07,
+          "depth": 0
+        },
+        {
+          "pair": 3,
+          "x": 7.0986197311275685,
+          "y": 70.24993836930582,
+          "delta": -3.073288757918973e-07,
+          "depth": 0
+        },
+        {
+          "pair": 4,
+          "x": 6.538550801943552,
+          "y": 70.23822025306052,
+          "delta": -1.9115101520075003e-07,
+          "depth": 0
+        },
+        {
+          "pair": 5,
+          "x": 6.498177947571418,
+          "y": 70.24764388162578,
+          "delta": -2.842374481088362e-07,
+          "depth": 0
+        },
+        {
+          "pair": 6,
+          "x": 6.54635391713722,
+          "y": 70.29613981574204,
+          "delta": -3.7159534459207944e-07,
+          "depth": 0
+        },
+        {
+          "pair": 7,
+          "x": 6.496334419779199,
+          "y": 70.29583975604217,
+          "delta": -4.0921670540605e-07,
+          "depth": 0
+        },
+        {
+          "pair": 8,
+          "x": 4.238466387374987,
+          "y": 70.23939621630765,
+          "delta": -1.9357555932253585e-07,
+          "depth": 0
+        },
+        {
+          "pair": 9,
+          "x": 4.19805765860448,
+          "y": 70.24943684152845,
+          "delta": -3.47883945926589e-07,
+          "depth": 0
+        },
+        {
+          "pair": 10,
+          "x": 4.196058005853427,
+          "y": 70.30049677131709,
+          "delta": -3.619439948607337e-07,
+          "depth": 0
+        },
+        {
+          "pair": 11,
+          "x": 4.246098398967681,
+          "y": 70.30025640017323,
+          "delta": -3.610766683055395e-07,
+          "depth": 0
+        },
+        {
+          "pair": 17,
+          "x": 18.22046399439899,
+          "y": 69.32700155752119,
+          "delta": -0.0006440132495133533,
+          "depth": 0
+        },
+        {
+          "pair": 18,
+          "x": 18.21254587333818,
+          "y": 69.25889667896584,
+          "delta": -0.0002829439389944177,
+          "depth": 0
+        },
+        {
+          "pair": 19,
+          "x": 18.147501817044873,
+          "y": 69.32495489397822,
+          "delta": -9.415597852402424e-05,
+          "depth": 0
+        },
+        {
+          "pair": 21,
+          "x": 15.24610611021696,
+          "y": 69.79886637704834,
+          "delta": -0.004496310825465644,
+          "depth": 0
+        },
+        {
+          "pair": 22,
+          "x": 15.314930160885144,
+          "y": 69.78703952967163,
+          "delta": -0.004089389328705284,
+          "depth": 0
+        },
+        {
+          "pair": 23,
+          "x": 15.254555948661299,
+          "y": 69.86491405410213,
+          "delta": -0.0036983333592416345,
+          "depth": 0
+        },
+        {
+          "pair": 24,
+          "x": 15.323323724329482,
+          "y": 69.85312725672543,
+          "delta": -0.003512134437704706,
+          "depth": 0
+        },
+        {
+          "pair": 30,
+          "x": 9.508591742166924,
+          "y": 79.002884848069,
+          "delta": -2.8533211161222913e-05,
+          "depth": 0
+        }
+      ],
+      "pair_detail_npz": {
+        "path": "results/validation/case3_orchestration/agent1_irr_v1/IRR_T10_PAIRDETAIL_B_wake_refinement_candidate.npz",
+        "sha256": "BCE0C62A2B0ABECB7A001547531DD86AD5DFBABF713021E39E172FA5D7D6566D"
+      }
+    },
+    {
+      "id": "C_donor_retained_identity",
+      "field_description": "identity transfer: receiver mesh = retained C06 donor mesh and receiver nodal obstacle = donor nodal damage (node-for-node)",
+      "field_provenance": "results/validation/case3_orchestration/agent1_irr_v1/C07_IRR_V1_DONOR_SPACE_PRESERVING_MESH_CANDIDATE.json",
+      "field_stats": {
+        "n_nodes": 15084,
+        "n_quads": 14679,
+        "n_tris": 355,
+        "d_min": 3.0561931652073326e-08,
+        "d_max": 1.0,
+        "d_mean": 0.1567114878273984
+      },
+      "stronger_certification": {
+        "label": "C_donor_retained_identity",
+        "n_pairs": 15034,
+        "total_intersection_area_mm2": 7330.913958575718,
+        "area_CERTIFIED_PASS_mm2": 7330.913958575718,
+        "area_CERTIFIED_FAIL_mm2": 0.0,
+        "area_UNRESOLVED_mm2": 0.0,
+        "area_pass_fraction": 1.0,
+        "area_fail_fraction": 0.0,
+        "area_unresolved_fraction": 0.0,
+        "pairs_CERTIFIED_PASS": 15034,
+        "pairs_CERTIFIED_FAIL": 0,
+        "pairs_UNRESOLVED": 0,
+        "pairs_examined_phase1": 15034,
+        "pairs_fully_resolved_phase1": 15034,
+        "phase1_leaves": 15034,
+        "phase2_leaves": 0,
+        "phase1_soft_leaf_cap": 8,
+        "phase2_chunk": 32,
+        "pair_order_seed": 20261215,
+        "min_sample_delta_overall": 0.0,
+        "min_lower_bound_overall": -1e-13,
+        "total_leaves": 15034,
+        "cells_verified": 15034,
+        "max_leaves_single_pair": 1,
+        "mean_leaves_per_pair": 1.0,
+        "stopped_by": "completed",
+        "phase2_rounds": 1,
+        "n_pairs_skipped_no_inverse_map": 0,
+        "n_fail_witnesses_recorded": 0,
+        "runtime_s": 27.741265296936035,
+        "area_accounting_residual_mm2": 0.0,
+        "certified_for_physical_acceptance": true,
+        "by_type_pair": {
+          "Q4-Q4": {
+            "pairs": 14679,
+            "area_mm2": 7242.031782985534,
+            "pass_area_mm2": 7242.031782985534,
+            "fail_area_mm2": 0.0,
+            "unresolved_area_mm2": 0.0,
+            "min_sample_delta": 0.0
+          },
+          "T3-T3": {
+            "pairs": 355,
+            "area_mm2": 88.88217559018392,
+            "pass_area_mm2": 88.88217559018392,
+            "fail_area_mm2": 0.0,
+            "unresolved_area_mm2": 0.0,
+            "min_sample_delta": 0.0
+          }
+        }
+      },
+      "v5_weak_method_reference": {
+        "method": "V5 element-level first-order Lipschitz bound (core.classify_pairs, re-run on the same field)",
+        "by_class": {
+          "CERTIFIED_PASS": {
+            "pairs": 355,
+            "area_mm2": 88.88217559018392
+          },
+          "CERTIFIED_FAIL": {
+            "pairs": 0,
+            "area_mm2": 0.0
+          },
+          "UNRESOLVED": {
+            "pairs": 14679,
+            "area_mm2": 7242.031782985534
+          }
+        },
+        "min_sample_delta_overall": 0.0,
+        "min_lower_bound_overall": -35.06712994981901
+      },
+      "n_witnesses_recorded": 0,
+      "witness_sample": [],
+      "pair_detail_npz": {
+        "path": "results/validation/case3_orchestration/agent1_irr_v1/IRR_T10_PAIRDETAIL_C_donor_retained_identity.npz",
+        "sha256": "ABACB935C90E95A4062AE5B49EF117EF2BEE4B5617F9EADFCC8C34B8BE530CC9"
+      }
+    }
+  ],
+  "comparison_table": [
+    {
+      "case": "A1_fixed_receiver_V5_round3",
+      "n_nodes": 16364,
+      "n_elements": 16335,
+      "stronger_pass_mm2": 235.09768735155797,
+      "stronger_fail_mm2": 1.7732091547796465,
+      "stronger_unresolved_mm2": 7094.043062069343,
+      "stronger_pass_fraction": 0.03206935570107739,
+      "stronger_fail_fraction": 0.00024188104850219163,
+      "stronger_unresolved_fraction": 0.9676887632504155,
+      "min_sample_delta": -0.00021590113101177533,
+      "total_leaves": 1500000,
+      "stopped_by": "total_leaves_limit",
+      "v5_weak_pass_mm2": 2.4740235368952916,
+      "v5_weak_fail_mm2": 94.22641931288862,
+      "v5_weak_unresolved_mm2": 7234.2135157259345,
+      "certified_for_physical_acceptance": false
+    },
+    {
+      "case": "A2_fixed_receiver_unconstrained",
+      "n_nodes": 16364,
+      "n_elements": 16335,
+      "stronger_pass_mm2": 143.598896996858,
+      "stronger_fail_mm2": 2425.5567867469476,
+      "stronger_unresolved_mm2": 4761.758274831876,
+      "stronger_pass_fraction": 0.01958813018516958,
+      "stronger_fail_fraction": 0.33086690151499143,
+      "stronger_unresolved_fraction": 0.6495449682998343,
+      "min_sample_delta": -0.037718372480927576,
+      "total_leaves": 1500000,
+      "stopped_by": "total_leaves_limit",
+      "v5_weak_pass_mm2": 1.4875311936958404,
+      "v5_weak_fail_mm2": 5162.082448735897,
+      "v5_weak_unresolved_mm2": 2167.3439786461254,
+      "certified_for_physical_acceptance": false
+    },
+    {
+      "case": "B_wake_refinement_candidate",
+      "n_nodes": 17599,
+      "n_elements": 18946,
+      "stronger_pass_mm2": 112.25034191434821,
+      "stronger_fail_mm2": 2427.446540323984,
+      "stronger_unresolved_mm2": 4791.217076337362,
+      "stronger_pass_fraction": 0.01531191643342609,
+      "stronger_fail_fraction": 0.3311246802295849,
+      "stronger_unresolved_fraction": 0.6535634033369861,
+      "min_sample_delta": -0.037718372480988416,
+      "total_leaves": 1290042,
+      "stopped_by": "wall_clock_limit",
+      "v5_weak_pass_mm2": 1.6046343952899313,
+      "v5_weak_fail_mm2": 5161.16060051165,
+      "v5_weak_unresolved_mm2": 2168.148723668777,
+      "certified_for_physical_acceptance": false
+    },
+    {
+      "case": "C_donor_retained_identity",
+      "n_nodes": 15084,
+      "n_elements": 15034,
+      "stronger_pass_mm2": 7330.913958575718,
+      "stronger_fail_mm2": 0.0,
+      "stronger_unresolved_mm2": 0.0,
+      "stronger_pass_fraction": 1.0,
+      "stronger_fail_fraction": 0.0,
+      "stronger_unresolved_fraction": 0.0,
+      "min_sample_delta": 0.0,
+      "total_leaves": 15034,
+      "stopped_by": "completed",
+      "v5_weak_pass_mm2": 88.88217559018392,
+      "v5_weak_fail_mm2": 0.0,
+      "v5_weak_unresolved_mm2": 7242.031782985534,
+      "certified_for_physical_acceptance": true
+    }
+  ],
+  "decision": "QUANTIFIED_COMPARISON_ONLY__NO_MESH_SELECTED_FOR_PHYSICAL_ACCEPTANCE",
+  "runtime_s": 2494.8447000980377
+}

@@ -1,0 +1,107 @@
+{
+ "artifact_identities": {
+  "agent6_source": {
+   "bytes": 170035,
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/restart_variant_rc03_v4_exp_obstacle_v1/f42_mixed_uel_operative_damage_obstacle_exp_v1.for",
+   "sha256": "AB5267E10D46B7BB35705BF78BA1D6149C68EEBB69D465E79B75C52D4D523832"
+  },
+  "campaign_engine": {
+   "bytes": 74705,
+   "path": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/campaign_engine.py",
+   "sha256": "987BA34B8B9DB546D92467AAF84FD14072CB1B91346CA8349B0C8CD15975598A"
+  },
+  "case3_backend": {
+   "bytes": 148254,
+   "path": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/case3_backend.py",
+   "sha256": "BD5AE4500941C1FB64955017D501E7266B8074EC98F50200DBBACB762C77E82B"
+  },
+  "irr_t12_gate_module": {
+   "bytes": 12020,
+   "path": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/operative_irreversibility_dependency.py",
+   "sha256": "5F03E8DA6A99EBB6C25FF5430410D81C6F6D1CD305DDC6B64F245F9DA4149366"
+  },
+  "irr_t12_test_log": {
+   "bytes": 264,
+   "path": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/TEST_LOG_v8_IRR_T12.txt",
+   "sha256": "E27AECC672989A7C8947813A5CC18A6D95EABFF638C17A5F2C4DA2B88E89D90C"
+  },
+  "irr_t12_tests": {
+   "bytes": 9187,
+   "path": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/test_irr_t12_operative_dependency_refusal.py",
+   "sha256": "0F8CAFB89D4C0D2F2C1B4645D545E8C0D2649538664F0EA9A92E3F16EE4DF7DD"
+  },
+  "shared_contract": {
+   "bytes": 7784,
+   "path": "results/validation/case3_orchestration/agent1_irr_v1/SHARED_CONTRACT_FINAL_METHOD_C_OPERATIVE_IRREVERSIBILITY_V1.json",
+   "sha256": "13D2B998DD396F05EF553548EEBF8F4D566D2CF22EE48B2364D389B052114449"
+  }
+ },
+ "dependency_gate_classification": "DEPENDENCY_BLOCKED",
+ "dependency_gate_result": {
+  "contract_id": "METHOD_C_OPERATIVE_IRREVERSIBILITY_V1",
+  "gates": {
+   "committed_history_provenance": {
+    "blocking_category": "COMMITTED_HISTORY_PROVENANCE_NOT_QUALIFIED",
+    "qualified": false,
+    "reason": "no authenticated qualification record supplied"
+   },
+   "enforceable_hold_interface": {
+    "blocking_category": "ENFORCEABLE_HOLD_INTERFACE_NOT_QUALIFIED",
+    "qualified": false,
+    "reason": "no authenticated qualification record supplied"
+   },
+   "operative_damage_obstacle": {
+    "blocking_category": "OPERATIVE_DAMAGE_OBSTACLE_NOT_QUALIFIED",
+    "qualified": false,
+    "reason": "no authenticated qualification record supplied"
+   }
+  },
+  "interface": {
+   "detail": {
+    "contract_path": "results/validation/case3_orchestration/agent1_irr_v1/SHARED_CONTRACT_FINAL_METHOD_C_OPERATIVE_IRREVERSIBILITY_V1.json",
+    "contract_sha256": "13D2B998DD396F05EF553548EEBF8F4D566D2CF22EE48B2364D389B052114449",
+    "source_anchor_sha256": "9A9188B3E0DE9363BB0C07FB4E23A4850D28B200AFDCBAA31EE8255CED16A345",
+    "source_path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/restart_variant_rc03_v4_exp_obstacle_v1/f42_mixed_uel_operative_damage_obstacle_exp_v1.for",
+    "source_sha256": "AB5267E10D46B7BB35705BF78BA1D6149C68EEBB69D465E79B75C52D4D523832"
+   },
+   "issues": [],
+   "ok": true
+  },
+  "issues": [
+   {
+    "category": "OPERATIVE_DAMAGE_OBSTACLE_NOT_QUALIFIED",
+    "detail": "operative_damage_obstacle: no authenticated qualification record supplied; contract status: UNQUALIFIED_OFFLINE_ONLY"
+   },
+   {
+    "category": "COMMITTED_HISTORY_PROVENANCE_NOT_QUALIFIED",
+    "detail": "committed_history_provenance: no authenticated qualification record supplied; contract status: UNQUALIFIED_OFFLINE_ONLY"
+   },
+   {
+    "category": "ENFORCEABLE_HOLD_INTERFACE_NOT_QUALIFIED",
+    "detail": "enforceable_hold_interface: no authenticated qualification record supplied; contract status: UNQUALIFIED_OFFLINE_ONLY"
+   }
+  ],
+  "operation_id": "METHOD_C_SHARED_OPERATIVE_IRREVERSIBILITY_EXPERIMENTAL_CLOSURE_V1",
+  "qualifications_supplied": false,
+  "qualified": false,
+  "record": "A5_OPERATIVE_IRREVERSIBILITY_DEPENDENCY_V1"
+ },
+ "integration_changes": [
+  "campaign_engine.operative_dependency_for_env + refusal in Case3CampaignOrchestrator.run and submit_once",
+  "case3_backend dependency refusal in prepare_cycle/prepare_phase_slot/submit and staged prepare/submit methods",
+  "explicit offline_synthetic flag added to existing synthetic test envelopes",
+  "single shared numerical implementation consumed by identity validation; no operator re-implemented"
+ ],
+ "operation_id": "METHOD_C_SHARED_OPERATIVE_IRREVERSIBILITY_EXPERIMENTAL_CLOSURE_V1",
+ "owner": "AGENT_05",
+ "pbs_consumed": 0,
+ "physical_execution_authorized": false,
+ "record": "A5_IRR_T12_OPERATIVE_DEPENDENCY_INTEGRATION_RESULT",
+ "review": "HND-C22R-ORCH57-20261215-001",
+ "test_summary": {
+  "command": "python -m pytest -q test_irr_t12_operative_dependency_refusal.py test_campaign_orchestrator_offline.py test_state_abi_and_backend.py test_staged_backend_v6.py",
+  "existing_regressions": 153,
+  "new_irr_t12_tests": 6,
+  "result": "159 passed in 9.81s"
+ }
+}

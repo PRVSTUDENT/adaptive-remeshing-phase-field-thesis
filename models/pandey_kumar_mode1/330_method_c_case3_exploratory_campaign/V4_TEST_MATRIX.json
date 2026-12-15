@@ -1,0 +1,108 @@
+{
+ "authority": "HND-CASE3-EXPLORATORY-CAMPAIGN-V3-20261215-001",
+ "helper_only_controls": [
+  {
+   "classification": "HELPER_ONLY",
+   "id": "HELPER_ONLY_LAUNCH_ACCOUNTING",
+   "note": "arithmetic only; explicitly not an execution-path test",
+   "test_method": "test_v4_helper_only_launch_accounting"
+  }
+ ],
+ "operation": "CASE3_EXPLORATORY_SHARED_ENGINE_INTEGRATION_V4",
+ "owner": "AGENT_05",
+ "pbs_consumed": 0,
+ "record": "CASE3_EXPLORATORY_SHARED_ENGINE_V4_TEST_MATRIX",
+ "test_command": "python -m pytest -q test_v4_shared_engine_integration.py",
+ "test_log": {
+  "bytes": 112,
+  "path": "models/pandey_kumar_mode1/330_method_c_case3_exploratory_campaign/V4_TEST_LOG.txt",
+  "sha256": "E201BCD7CCB7B69C88DCAEF0EFC1115EE1F06BBB48720334B6FEF070A8D79655"
+ },
+ "test_result": "13 passed, 8 subtests passed",
+ "tests": [
+  {
+   "classification": "ENTRYPOINT_CONTRACT",
+   "description": "Legacy 290 execute() path cannot be invoked from the adapter.",
+   "id": "V4-T01",
+   "result": "PASS",
+   "test_method": "test_v4_t01_legacy_execute_unreachable"
+  },
+  {
+   "classification": "ACTUAL_SHARED_CAMPAIGN_RUN",
+   "description": "Three consecutive synthetic adaptive cycles through the actual shared engine run loop.",
+   "id": "V4-T02",
+   "result": "PASS",
+   "test_method": "test_v4_t02_three_consecutive_cycles_shared_engine"
+  },
+  {
+   "classification": "ACTUAL_SHARED_CAMPAIGN_RUN",
+   "description": "Failed transfer audit prevents promotion and subsequent execution.",
+   "id": "V4-T03",
+   "result": "PASS",
+   "test_method": "test_v4_t03_transfer_audit_failure_blocks_promotion"
+  },
+  {
+   "classification": "ACTUAL_SHARED_CAMPAIGN_RUN",
+   "description": "Failed hold acceptance yields exactly zero forward execution calls.",
+   "id": "V4-T04",
+   "result": "PASS",
+   "test_method": "test_v4_t04_failed_hold_means_zero_forward_calls"
+  },
+  {
+   "classification": "ACTUAL_SHARED_CAMPAIGN_RUN",
+   "description": "Extraction exception / invalid terminal receipt preserves previous accepted donor.",
+   "id": "V4-T05",
+   "result": "PASS",
+   "test_method": "test_v4_t05_exception_preserves_accepted_donor"
+  },
+  {
+   "classification": "ACTUAL_SHARED_CAMPAIGN_RUN",
+   "description": "Derived launch count stops at the 10-launch ceiling and rejects an 11th.",
+   "id": "V4-T06",
+   "result": "PASS",
+   "test_method": "test_v4_t06_launch_accounting_stops_at_ceiling"
+  },
+  {
+   "classification": "ACTUAL_SHARED_CAMPAIGN_RUN",
+   "description": "Missing/nonfinite/unauthenticated force, energy, mesh, state and load evidence rejected.",
+   "id": "V4-T07",
+   "result": "PASS",
+   "test_method": "test_v4_t07_bad_evidence_rejected"
+  },
+  {
+   "classification": "ACTUAL_SHARED_CAMPAIGN_RUN",
+   "description": "Local healing > 1e-7 rejected even with global maximum unchanged; <=1e-7 control accepted.",
+   "id": "V4-T08",
+   "result": "PASS",
+   "test_method": "test_v4_t08_local_healing_gt_1e7_rejected"
+  },
+  {
+   "classification": "ACTUAL_SHARED_CAMPAIGN_RUN",
+   "description": "C06 additional-cycle semantics and budget-limited termination before C16.",
+   "id": "V4-T09",
+   "result": "PASS",
+   "test_method": "test_v4_t09_c06_additional_cycle_semantics"
+  },
+  {
+   "classification": "DEPENDENCY_GATE",
+   "description": "Explicit DEPENDENCY_BLOCKED for unavailable Agent 1/6 native interfaces; zero submissions.",
+   "id": "V4-T10",
+   "result": "PASS",
+   "test_method": "test_v4_t10_dependency_blocked_no_synthetic_native_claim"
+  },
+  {
+   "classification": "INTEGRITY",
+   "description": "Immutable production UEL, decks, receipts and accounting unchanged.",
+   "id": "V4-T11",
+   "result": "PASS",
+   "test_method": "test_v4_t11_immutable_identities_unchanged"
+  },
+  {
+   "classification": "MATRIX_VALIDATOR_WITH_HELPER_ONLY_CONTROL",
+   "description": "Pathway tests distinguished from helper-only arithmetic checks.",
+   "id": "V4-T12",
+   "result": "PASS",
+   "test_method": "test_v4_t12_pathway_vs_helper_only_distinction"
+  }
+ ]
+}

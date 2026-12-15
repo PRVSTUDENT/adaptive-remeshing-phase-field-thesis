@@ -23,6 +23,7 @@ import state_abi as abi  # noqa: E402
 REAL_REPO = cb.REPO_ROOT
 ENV = {
     "campaign_id": "C3-A5-V5-SYNTH", "authorization_sha256": "3F" * 32,
+    "offline_synthetic": True,
     "max_cycles": 1, "max_datachecks": 2, "max_hold_solves": 1, "max_forward_solves": 1,
     "max_total_pbs": 4,
     "per_job_cpus": 1, "per_job_memory_gb": 16, "per_job_walltime_hours": 8,

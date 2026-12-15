@@ -1,0 +1,413 @@
+      SUBROUTINE ILOAD_OBSTACLE
+C     EXP_V1: load and authenticate the persistent globally indexed nodal
+C     damage obstacle artifact cb_obstacle_v1.txt together with its full
+C     file digest cb_obstacle_v1.sha256, and bind it to THIS source
+C     content anchor and to the descriptor mesh identity.
+C
+C     ARTIFACT v1 (canonical, ascending order required):
+C       A6OBSTACLE v1
+C       uel_anchor=<64 upper-case hex>
+C       nphys=<physical element count>
+C       nnode=<global phase node count>
+C       mesh_sha256=<64 upper-case hex>
+C       d_lb_digest=<16 hex>
+C       conn_digest=<16 hex>
+C       BEGIND_LB
+C       <node_id> <d_lb> <d_ub>          x nnode, node_id = 1..nnode
+C       ENDOFD_LB
+C       BEGINCONN
+C       <phys> <jtype> <nn> <n1> .. <nnn> x nelem, phys = 1..nelem
+C       ENDOFCONN
+C       ENDOFOBSTACLE
+C
+C     Every deviation is fail-closed.
+C     Failure codes: 101 missing, 102 digest file, 103 malformed,
+C     104 source anchor, 105 physical element count, 106 mesh identity,
+C     107 node inventory size, 108 node inventory identity, 109 bound
+C     range, 110 element identity, 111 node count per element type,
+C     112 connectivity digest, 113 obstacle digest, 114 truncated.
+      INCLUDE 'ABA_PARAM.INC'
+      PARAMETER (N_CAPACITY=150000)
+      PARAMETER (N_NODE_CAP=200000)
+@@OBS_COMMONS@@      INTEGER RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
+     1        RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
+      COMMON /CB_RLC/ RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
+     1       RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
+      INTEGER RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD, RL_MRKB,
+     1        RL_NEVAL, RL_LASTK, RL_SBYTES
+      COMMON /CB_RLC2/ RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD,
+     1        RL_MRKB, RL_NEVAL, RL_LASTK, RL_SBYTES
+      CHARACTER*64 D_CAMP, D_OPER, D_UEL, D_ANCH, D_DECK, D_MESH
+      CHARACTER*64 D_RSV, D_SNAP, D_RCPT, D_SCHE, D_ATT, D_AUTH
+      CHARACTER*64 D_ADIG
+      COMMON /CB_RLCD/ D_CAMP, D_OPER, D_UEL, D_ANCH, D_DECK,
+     1                 D_MESH, D_RSV, D_SNAP, D_RCPT, D_SCHE,
+     2                 D_ATT, D_AUTH, D_ADIG
+      INTEGER IOS, L_OUTDIR, I, K, IERR, NID, NID2, JT, NN, NN2
+      INTEGER NP, NE, NBAD, NA, ICHECK_HEX
+      CHARACTER*512 OUTDIR_STR, FNAME, SNAME, LINE
+      CHARACTER*64 HEX, ANCH, MSHA, DDG, CDG, ART, ANCHOR
+      CHARACTER*16 CH2, CH3
+      INTEGER*8 IH2, IH3, IMIX8, IB
+      DOUBLE PRECISION DV, VLB, VUB
+      EQUIVALENCE (DV, IB)
+
+      OB_LOADED = 0
+      OB_ACTIVE = 0
+      OB_NNODE = 0
+      OB_NELEM = 0
+      OB_NSEEN = 0
+      OB_NSEEN_E = 0
+      OB_ATTEMPT = 0
+      OB_DIG = 0
+      OB_CONNDIG = 0
+      OB_ARTDIG = 0
+      OB_VIO(1) = 0.D0
+      OB_VIO(2) = 0.D0
+      OB_VIO(3) = 0.D0
+      OB_VIO(4) = 0.D0
+
+      CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)
+      FNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) // '/cb_obstacle_v1.txt'
+      SNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) // '/cb_obstacle_v1.sha256'
+      OPEN(UNIT=92, FILE=TRIM(FNAME), STATUS='OLD', ACTION='READ',
+     1     IOSTAT=IOS)
+      IF (IOS .NE. 0) THEN
+        RL_FAIL = 101
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-OBSTACLE: artifact missing, IOSTAT=', IOS
+        WRITE(7,*) 'A6-OBSTACLE: resolved path=', TRIM(FNAME)
+        RETURN
+      ENDIF
+C     ---- full-file digest of the artifact ----------------------------
+      CALL ISHA256_FILE(TRIM(FNAME), ART, IERR)
+      IF (IERR .NE. 0) THEN
+        RL_FAIL = 102
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-OBSTACLE: artifact could not be hashed, IERR=',
+     1    IERR
+        GO TO 970
+      ENDIF
+      CALL IUPPER(ART)
+      CALL IREAD_HEXFILE(TRIM(SNAME), HEX, IERR)
+      IF (IERR .NE. 0) THEN
+        RL_FAIL = 102
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-OBSTACLE: digest file unusable, IERR=', IERR
+        WRITE(7,*) 'A6-OBSTACLE: resolved digest path=', TRIM(SNAME)
+        GO TO 970
+      ENDIF
+      IF (HEX .NE. ART) THEN
+        RL_FAIL = 102
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-OBSTACLE: artifact digest mismatch, declared=',
+     1    TRIM(HEX), ' actual=', TRIM(ART)
+        GO TO 970
+      ENDIF
+C     ---- header -----------------------------------------------------
+      READ(92,'(A)',IOSTAT=IOS) LINE
+      IF (IOS .NE. 0) GO TO 960
+      IF (TRIM(LINE) .NE. 'A6OBSTACLE v1') GO TO 950
+      READ(92,'(A)',IOSTAT=IOS) LINE
+      IF (IOS .NE. 0) GO TO 960
+      IF (LINE(1:11) .NE. 'uel_anchor=') GO TO 950
+      ANCH = TRIM(ADJUSTL(LINE(12:512)))
+      CALL IUPPER(ANCH)
+      IF (ICHECK_HEX(ANCH) .NE. 1) GO TO 950
+      READ(92,'(A)',IOSTAT=IOS) LINE
+      IF (IOS .NE. 0) GO TO 960
+      IF (LINE(1:6) .NE. 'nphys=') GO TO 950
+      READ(LINE(7:512), *, IOSTAT=IOS) NP
+      IF (IOS .NE. 0) GO TO 950
+      READ(92,'(A)',IOSTAT=IOS) LINE
+      IF (IOS .NE. 0) GO TO 960
+      IF (LINE(1:6) .NE. 'nnode=') GO TO 950
+      READ(LINE(7:512), *, IOSTAT=IOS) NE
+      IF (IOS .NE. 0) GO TO 950
+      READ(92,'(A)',IOSTAT=IOS) LINE
+      IF (IOS .NE. 0) GO TO 960
+      IF (LINE(1:12) .NE. 'mesh_sha256=') GO TO 950
+      MSHA = TRIM(ADJUSTL(LINE(13:512)))
+      CALL IUPPER(MSHA)
+      IF (ICHECK_HEX(MSHA) .NE. 1) GO TO 950
+      READ(92,'(A)',IOSTAT=IOS) LINE
+      IF (IOS .NE. 0) GO TO 960
+      IF (LINE(1:12) .NE. 'd_lb_digest=') GO TO 950
+      DDG = TRIM(ADJUSTL(LINE(13:512)))
+      CALL IUPPER(DDG)
+      READ(92,'(A)',IOSTAT=IOS) LINE
+      IF (IOS .NE. 0) GO TO 960
+      IF (LINE(1:12) .NE. 'conn_digest=') GO TO 950
+      CDG = TRIM(ADJUSTL(LINE(13:512)))
+      CALL IUPPER(CDG)
+      READ(92,'(A)',IOSTAT=IOS) LINE
+      IF (IOS .NE. 0) GO TO 960
+      IF (TRIM(LINE) .NE. 'BEGIND_LB') GO TO 950
+C     ---- source identity and mesh binding ---------------------------
+      CALL IA6_ANCHOR(ANCHOR)
+      IF (ANCH .NE. TRIM(ANCHOR)) THEN
+        RL_FAIL = 104
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-OBSTACLE: artifact does not name this source ',
+     1    'identity, declared=', TRIM(ANCH)
+        GO TO 970
+      ENDIF
+      IF (RL_NPHYSD .GT. 0) THEN
+        IF (NP .NE. RL_NPHYSD) THEN
+          RL_FAIL = 105
+          RL_ARMED = 1
+          WRITE(7,*) 'A6-OBSTACLE: physical element count mismatch, ',
+     1      'artifact=', NP, ' descriptor=', RL_NPHYSD
+          GO TO 970
+        ENDIF
+      ENDIF
+      IF (MSHA .NE. TRIM(D_MESH)) THEN
+        RL_FAIL = 106
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-OBSTACLE: mesh identity is not the descriptor ',
+     1    'binding, artifact=', TRIM(MSHA), ' descriptor=',
+     2    TRIM(D_MESH)
+        GO TO 970
+      ENDIF
+      IF (NE .LT. 1 .OR. NE .GT. N_NODE_CAP) THEN
+        RL_FAIL = 107
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-OBSTACLE: node inventory size out of range, ',
+     1    'nnode=', NE
+        GO TO 970
+      ENDIF
+      IF (NP .LT. 1 .OR. NP .GT. N_CAPACITY) THEN
+        RL_FAIL = 105
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-OBSTACLE: element count out of range, nphys=',
+     1    NP
+        GO TO 970
+      ENDIF
+      OB_NNODE = NE
+      OB_NELEM = NP
+      DO I=1, N_NODE_CAP
+        NACC(I) = 0
+        ACT_L(I) = 0
+        ACT_U(I) = 0
+        NCOV(I) = 0
+        DN_C(I) = 0.D0
+        DN_T(I) = 0.D0
+        REAC_N(I) = 0.D0
+        D_LB_N(I) = 0.D0
+        D_UB_N(I) = 1.D0
+      ENDDO
+      DO K=1, N_CAPACITY
+        EEVAL(K) = 0
+        NNODE_E(K) = 0
+        JTYPE_E(K) = 0
+        CONN(K,1) = 0
+        CONN(K,2) = 0
+        CONN(K,3) = 0
+        CONN(K,4) = 0
+      ENDDO
+C     ---- canonical global node inventory ---------------------------
+      IH2 = 0
+      IH2 = IMIX8(IH2, INT(4321,8))
+      IH2 = IMIX8(IH2, INT(OB_NNODE,8))
+      DO I=1, OB_NNODE
+        READ(92,'(A)',IOSTAT=IOS) LINE
+        IF (IOS .NE. 0) GO TO 960
+        READ(LINE, *, IOSTAT=IOS) NID, VLB, VUB
+        IF (IOS .NE. 0) GO TO 950
+        IF (NID .NE. I) THEN
+          RL_FAIL = 108
+          RL_ARMED = 1
+          WRITE(7,*) 'A6-OBSTACLE: node inventory is not in canonical ',
+     1      'ascending order, record=', I, ' declared nid=', NID
+          GO TO 970
+        ENDIF
+        IF (VLB .LT. 0.D0 .OR. VLB .GT. 1.D0) THEN
+          RL_FAIL = 109
+          RL_ARMED = 1
+          WRITE(7,*) 'A6-OBSTACLE: d_lb outside the registered damage ',
+     1      'range, nid=', NID, ' d_lb=', VLB
+          GO TO 970
+        ENDIF
+        IF (VUB .LT. 0.D0 .OR. VUB .GT. 1.D0) THEN
+          RL_FAIL = 109
+          RL_ARMED = 1
+          WRITE(7,*) 'A6-OBSTACLE: d_ub outside the registered damage ',
+     1      'range, nid=', NID, ' d_ub=', VUB
+          GO TO 970
+        ENDIF
+        IF (VLB .GT. VUB) THEN
+          RL_FAIL = 109
+          RL_ARMED = 1
+          WRITE(7,*) 'A6-OBSTACLE: inverted bound, nid=', NID,
+     1      ' d_lb=', VLB, ' d_ub=', VUB
+          GO TO 970
+        ENDIF
+        D_LB_N(NID) = VLB
+        D_UB_N(NID) = VUB
+        NACC(NID) = 1
+        DV = VLB
+        IH2 = IMIX8(IH2, IB)
+        DV = VUB
+        IH2 = IMIX8(IH2, IB)
+        IH2 = IMIX8(IH2, INT(NID,8))
+      ENDDO
+      READ(92,'(A)',IOSTAT=IOS) LINE
+      IF (IOS .NE. 0) GO TO 960
+      IF (TRIM(LINE) .NE. 'ENDOFD_LB') GO TO 950
+      READ(92,'(A)',IOSTAT=IOS) LINE
+      IF (IOS .NE. 0) GO TO 960
+      IF (TRIM(LINE) .NE. 'BEGINCONN') GO TO 950
+C     ---- canonical local-to-global connectivity --------------------
+      IH3 = 0
+      IH3 = IMIX8(IH3, INT(7654,8))
+      IH3 = IMIX8(IH3, INT(OB_NELEM,8))
+      DO I=1, OB_NELEM
+        READ(92,'(A)',IOSTAT=IOS) LINE
+        IF (IOS .NE. 0) GO TO 960
+        READ(LINE, *, IOSTAT=IOS) NID, JT, NN
+        IF (IOS .NE. 0) GO TO 950
+        IF (NID .NE. I) THEN
+          RL_FAIL = 110
+          RL_ARMED = 1
+          WRITE(7,*) 'A6-OBSTACLE: element records are not in ',
+     1      'canonical ascending order, record=', I, ' declared=',
+     2      NID
+          GO TO 970
+        ENDIF
+        IF (JT .NE. 1 .AND. JT .NE. 3) THEN
+          RL_FAIL = 111
+          RL_ARMED = 1
+          WRITE(7,*) 'A6-OBSTACLE: unsupported phase element type, ',
+     1      'phys=', NID, ' jtype=', JT
+          GO TO 970
+        ENDIF
+        IF ((JT .EQ. 1 .AND. NN .NE. 4) .OR.
+     1      (JT .EQ. 3 .AND. NN .NE. 3)) THEN
+          RL_FAIL = 111
+          RL_ARMED = 1
+          WRITE(7,*) 'A6-OBSTACLE: node count does not match the ',
+     1      'element type, phys=', NID, ' jtype=', JT, ' nn=', NN
+          GO TO 970
+        ENDIF
+        IF (NN .EQ. 4) THEN
+          READ(LINE, *, IOSTAT=IOS) NID2, JT, NN2, CONN(NID,1),
+     1      CONN(NID,2), CONN(NID,3), CONN(NID,4)
+        ELSE
+          READ(LINE, *, IOSTAT=IOS) NID2, JT, NN2, CONN(NID,1),
+     1      CONN(NID,2), CONN(NID,3)
+          IF (IOS .EQ. 0) THEN
+            CONN(NID,4) = 0
+          ENDIF
+        ENDIF
+        IF (IOS .NE. 0) GO TO 950
+        IF (NID2 .NE. NID .OR. NN2 .NE. NN) GO TO 950
+        DO K=1, NN
+          IF (CONN(NID,K) .LT. 1 .OR. CONN(NID,K) .GT. OB_NNODE) THEN
+            RL_FAIL = 110
+            RL_ARMED = 1
+            WRITE(7,*) 'A6-OBSTACLE: connectivity node out of range, ',
+     1        'phys=', NID, ' local=', K, ' nid=', CONN(NID,K)
+            GO TO 970
+          ENDIF
+        ENDDO
+        DO K=1, NN-1
+          IF (CONN(NID,K+1) .EQ. 0) THEN
+            RL_FAIL = 110
+            RL_ARMED = 1
+            GO TO 970
+          ENDIF
+        ENDDO
+        JTYPE_E(NID) = JT
+        NNODE_E(NID) = NN
+        IH3 = IMIX8(IH3, INT(JT,8))
+        IH3 = IMIX8(IH3, INT(NN,8))
+        DO K=1, 4
+          IH3 = IMIX8(IH3, INT(CONN(NID,K),8))
+        ENDDO
+      ENDDO
+      READ(92,'(A)',IOSTAT=IOS) LINE
+      IF (IOS .NE. 0) GO TO 960
+      IF (TRIM(LINE) .NE. 'ENDOFCONN') GO TO 950
+      READ(92,'(A)',IOSTAT=IOS) LINE
+      IF (IOS .NE. 0) GO TO 960
+      IF (TRIM(LINE) .NE. 'ENDOFOBSTACLE') GO TO 950
+      READ(92,'(A)',IOSTAT=IOS) LINE
+      IF (IOS .EQ. 0) GO TO 950
+C     ---- declared digests ------------------------------------------
+      WRITE(CH2,'(Z16.16)') IH2
+      WRITE(CH3,'(Z16.16)') IH3
+      IF (TRIM(DDG) .NE. CH2) THEN
+        RL_FAIL = 113
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-OBSTACLE: obstacle digest mismatch, declared=',
+     1    TRIM(DDG), ' computed=', CH2
+        GO TO 970
+      ENDIF
+      IF (TRIM(CDG) .NE. CH3) THEN
+        RL_FAIL = 112
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-OBSTACLE: connectivity digest mismatch, ',
+     1    'declared=', TRIM(CDG), ' computed=', CH3
+        GO TO 970
+      ENDIF
+      NBAD = 0
+      DO I=1, OB_NNODE
+        IF (NACC(I) .EQ. 0) NBAD = NBAD + 1
+      ENDDO
+      IF (NBAD .GT. 0) THEN
+        RL_FAIL = 108
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-OBSTACLE: nodes without a bound record, count=',
+     1    NBAD
+        GO TO 970
+      ENDIF
+      OB_DIG = IH2
+      OB_CONNDIG = IH3
+C     ---- 64-bit binding of the artifact byte digest ------------------
+C     Equivalent to IHASH_STR(0, ART): the trailing-blank-trimmed
+C     characters of the 64-character SHA-256 string are mixed into a
+C     zero seed with the same IMIX8 rule.  Computed inline so that the
+C     binding does not depend on a cross-unit CHARACTER*(*) call.
+      OB_ARTDIG = 0
+      NA = 0
+      DO I=64, 1, -1
+        IF (ART(I:I) .NE. ' ') THEN
+          NA = I
+          GO TO 420
+        ENDIF
+      ENDDO
+  420 CONTINUE
+      DO I=1, NA
+        OB_ARTDIG = IMIX8(OB_ARTDIG, INT(ICHAR(ART(I:I)),8))
+      ENDDO
+      OB_LOADED = 1
+      OB_ACTIVE = 1
+      OB_NSEEN = 0
+      OB_NSEEN_E = 0
+      OB_ATTEMPT = 1
+      DO K=1, N_CAPACITY
+        EEVAL(K) = 0
+      ENDDO
+      CLOSE(92)
+      WRITE(7, 900) OB_NNODE, OB_NELEM, TRIM(ART)
+  900 FORMAT('A6-EXP_V1: obstacle authenticated, nnode=',I8,
+     1       ' nelem=',I8,' artifact_sha256=',A64)
+      WRITE(7, 901) OB_DIG, OB_CONNDIG, OB_ARTDIG
+  901 FORMAT('A6-EXP_V1: obstacle digests, d_lb=',I20,
+     1       ' conn=',I20,' artifact=',I20)
+      RETURN
+  950 CONTINUE
+      RL_FAIL = 103
+      RL_ARMED = 1
+      WRITE(7,*) 'A6-OBSTACLE: artifact malformed'
+      GO TO 970
+  960 CONTINUE
+      RL_FAIL = 114
+      RL_ARMED = 1
+      WRITE(7,*) 'A6-OBSTACLE: artifact truncated'
+      GO TO 970
+  970 CONTINUE
+      CLOSE(92)
+      RETURN
+      END
+

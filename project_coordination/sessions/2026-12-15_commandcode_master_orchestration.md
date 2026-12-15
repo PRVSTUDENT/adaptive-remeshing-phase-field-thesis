@@ -88,3 +88,39 @@ Nothing deleted or overwritten; all subagent writes confined to their assigned d
 
 ### Live state
 - B45K job 1428866.mmaster02 still Q (normal_imfdfkmq; 9 nodes fully assigned; placement constraint). No new PBS consumed since 1428866 (1 this session); consumed B45K allowance=1, C07 conditional allowance unconsumed=1.
+
+
+## ORCH56 -> ORCH59 + 19:10 recovery pass (2026-12-15 evening)
+
+### ORCH56-59 (prior commits, preserved)
+- ORCH56/57 approved stage-1 closure V2 then C07 V5 negative result and the single isolated
+  operative-damage-obstacle experimental identity (Agent 1 + Agent 6, 0 PBS).
+- ORCH58 approved stage-1 controller V3 deployment; VerifyOnly failed closed on wrong
+  notification helper (wrapper 8ABC7893 instead of library 41A1D403) -> no submission.
+- ORCH59 approved the deterministic manifest correction (manifest D13321FF); correction executed
+  and stage-1 HOLD datacheck submitted once: PBS 1429020.mmaster02 (Q). Stage-1 allowance consumed=1.
+- V3 exploratory review HND-CASE3-EXPLORATORY-CAMPAIGN-V3-20261215-001 received (REJECT/CONTINUE):
+  legacy 290 execute inherited (EXP-V3-F01..F08); directed CASE3_EXPLORATORY_SHARED_ENGINE_INTEGRATION_V4.
+
+### Recovery pass executed (0 new PBS)
+- Termination-cause reconciliation: previous turn ended after validating V3 response without
+  executing V4 (premature termination; no runtime error, no background worker, single PAD consumer).
+  Persisted in project_coordination/async_multi_agent/AGENT_RECONCILIATION_20261215.json.
+- AGENT_06 IRR fixes: T3 SVARS history reload clobber fixed in builder/source; D_LB<=D_UB invariant
+  after commit; Newton stop criterion and FD branch handling fixed. EXP_V1 source AB5267E1 / anchor
+  9A9188B3 (identity record + results regenerated). IRR-T01..T09,T13,T14 PASS (11/11 owned).
+- AGENT_01: finalized shared contract SHARED_CONTRACT_FINAL_METHOD_C_OPERATIVE_IRREVERSIBILITY_V1.json
+  binding Agent 6 source identity and T02/T10/T11 evidence; artifacts committed from agent1_irr_v1.
+- AGENT_05 IRR-T12: operative_irreversibility_dependency.py gate wired into campaign_engine and
+  case3_backend; 159 tests passed (153 existing + 6 new; synthetic ENV marked offline_synthetic).
+- AGENT_05 V4: case3_exploratory_shared_engine_adapter.py (composition, legacy execute raises
+  LegacyExecuteUnavailable), test_v4_shared_engine_integration.py 13 passed + 8 subtests,
+  manifest V4 / V4_TEST_MATRIX / C06 authentication (AUTHENTICATED_TERMINAL_ARTIFACTS; ODB remote) /
+  DEPENDENCY_BLOCKED classification (three native gates unqualified). Physical execution refused with
+  zero submissions. V3 commit 11e45f7ef artifacts preserved historical-only.
+- AGENT_03: stage1 manifest builder now selects scripts/hpc/notifications/job_notifications.sh and
+  rejects wrapper/library conflation; regression test_notification_binding_v1.py 3/3 passed.
+- HPC read-only monitor: 1428866 Q (normal_imfdfkmq, placement) and 1429020 Q (same; receipt
+  D13321FF manifest match). No cancel/duplicate/resubmit.
+- Next executable: commit/push; route ORCH60 independent review via guarded single PAD consumer;
+  monitor both PBS jobs; native Agent1/6 qualification requires separate bounded authorization.

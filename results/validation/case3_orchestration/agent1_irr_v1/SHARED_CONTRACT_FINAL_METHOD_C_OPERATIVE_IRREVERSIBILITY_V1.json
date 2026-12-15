@@ -1,0 +1,113 @@
+{
+ "contract_id": "METHOD_C_OPERATIVE_IRREVERSIBILITY_V1",
+ "contract_version": "1.1-FINALIZED-SHARED",
+ "status": "FINALIZED_SHARED_INTERFACE_OFFLINE_ONLY",
+ "operation_id": "METHOD_C_SHARED_OPERATIVE_IRREVERSIBILITY_EXPERIMENTAL_CLOSURE_V1",
+ "authorization": "HND-C22R-ORCH57-20261215-001",
+ "owners": ["AGENT_01", "AGENT_06"],
+ "consumer": "AGENT_05_SHARED_CAMPAIGN_ENGINE",
+ "pbs_consumed": 0,
+ "physical_execution_authorized": false,
+ "representation": "Persistent globally indexed nodal damage obstacle",
+ "damage_convention": "d=0 intact; d=1 fully damaged",
+ "required_fields": [
+  "donor_damage",
+  "donor_history",
+  "receiver_initial_damage",
+  "receiver_damage_obstacle",
+  "receiver_diagnostic_damage",
+  "receiver_committed_nodal_damage",
+  "receiver_trial_nodal_damage"
+ ],
+ "mathematical_contract": {
+  "constrained_problem": "At each accepted increment solve the phase-field equilibrium problem subject to the persistent nodal lower obstacle D_LB_N and the registered upper bound D_UB_N=1.",
+  "continuum_projection": "The obstacle FE field must dominate the authenticated donor FE field over the common material domain within the allocated projection error budget.",
+  "operative_enforcement": "The converged nodal phase solution must dominate the persistent nodal obstacle within the allocated solver error budget; actual solved phase unknowns are audited, never clipped diagnostics.",
+  "commit_update": "D_LB_new = max(D_LB_committed, d_accepted), followed by the registered bound invariant D_LB_new <= D_UB_N; raw solved DN_C is preserved unclipped.",
+  "proof_condition": "Nonnegative partition-of-unity shape functions on valid Q4 and T3 elements imply field dominance from nodal dominance.",
+  "total_irreversibility_error_budget": 1e-7,
+  "budget_allocation": {
+   "projection": 4e-08,
+   "operative_enforcement": 3e-08,
+   "serialization": 1e-08,
+   "numerical_evaluation": 2e-08
+  }
+ },
+ "single_shared_numerical_implementation": {
+  "identity_label": "RC03_OPERATIVE_DAMAGE_OBSTACLE_EXP_V1",
+  "owner": "AGENT_06",
+  "source_path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/restart_variant_rc03_v4_exp_obstacle_v1/f42_mixed_uel_operative_damage_obstacle_exp_v1.for",
+  "source_sha256": "AB5267E10D46B7BB35705BF78BA1D6149C68EEBB69D465E79B75C52D4D523832",
+  "source_content_anchor_sha256": "9A9188B3E0DE9363BB0C07FB4E23A4850D28B200AFDCBAA31EE8255CED16A345",
+  "builder_path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/a6_build_exp_obstacle_v1_source.py",
+  "identity_record_path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/A6_IRR_EXP_OBSTACLE_V1_SOURCE_IDENTITY.json",
+  "identity_record_sha256": "CAA936D9745B037E14CF93222BCDBD16DE4E9407C756979DB73F0EE809227FB6",
+  "qualification_results_path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/A6_IRR_EXP_OBSTACLE_V1_TEST_RESULTS.json",
+  "qualification_results_sha256": "3CA7BD8E468F85315938861F2BF49E930F4C5EA4046CF7B55FAC7E5C96C2DE90",
+  "preserved_frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "preserved_rc03_v4_source_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+  "abi": {
+   "persistent_arrays": "D_LB_N(1..NNODE), D_UB_N(1..NNODE), DN_C committed, DN_T trial, ACT_L/ACT_U committed active set, REAC_N frozen residual sum",
+   "canonical_connectivity": "CONN(1..NELEM,4), NNODE_E, JTYPE_E; global phase-node ids 1..NNODE bound to mesh_sha256 and source content anchor",
+   "active_regime": "exact row/column elimination (u_nid = bound, consistent KKT residual/tangent)",
+   "inactive_transition_regime": "C0-continuous semismooth quadratic obstacle term with consistent derivative pair; RHO_L=RHO_U=1e8; ENF_TOL=3e-8",
+   "enforcement_tolerance": 3e-08,
+   "accepted_increment_audit": "complete nodal and element coverage, duplicate-consistent shared-node assembly, finite/bound audit, then commit and active-set update",
+   "snapshot_schema": "A6CBSTATE_v3",
+   "receipt_schema": "A6HOLD_RECEIPT v3",
+   "rejected_increment_policy": "trial state reset from committed at LOP=1; persistent lower obstacle is never rolled back or increased by rejected trials/cutbacks"
+  }
+ },
+ "agent1_contract_evidence": {
+  "T02_fixtures_path": "results/validation/case3_orchestration/agent1_irr_v1/IRR_T02_MANUFACTURED_ACTIVE_OBSTACLE_FIXTURES.json",
+  "T02_fixtures_sha256": "65DC951934C7D5EB4846BC6ED640015C76CA31090A46E07B32D6E671C39FAF7D",
+  "T02_counts": {
+   "n_fixtures": 32,
+   "n_obstacle_actually_active": 20,
+   "all_reference_admissible": true,
+   "r5_penalty_max_lower_violation": 0.00019563620178542074,
+   "r5_penalty_max_violation_over_tol": 1956.3620178542076
+  },
+  "T10_certification_comparison_path": "results/validation/case3_orchestration/agent1_irr_v1/IRR_T10_STRONGER_CERTIFICATION_COMPARISON.json",
+  "T10_certification_comparison_sha256": "7B879E6BCBC99EAC3F13C52FEA160DA52A974BD0EB4971CA27F71B2C099FAFB1",
+  "T10_case_outcomes": {
+   "A1_fixed_receiver_V5_round3": "UNRESOLVED 96.77% area; stopped at total_leaves_limit; min_sample_delta -2.159e-4",
+   "A2_fixed_receiver_unconstrained": "UNRESOLVED 64.95% area; 33.09% CERTIFIED_FAIL; stopped at total_leaves_limit",
+   "B_wake_refinement_candidate": "UNRESOLVED 65.36% area; 33.11% CERTIFIED_FAIL; stopped at wall_clock_limit",
+   "C_donor_retained_identity": "1.0 CERTIFIED_PASS; completed; identity baseline only"
+  },
+  "T11_distortion_path": "results/validation/case3_orchestration/agent1_irr_v1/IRR_T11_REPEATED_TRANSFER_DISTORTION.json",
+  "T11_distortion_sha256": "6B0200C86BF778E20D298862DDCDAB80837DE1875A07EDCB08745F05917F8F10",
+  "T11_accumulated": {
+   "cycle_1": {"accumulated_area_weighted_inflation_mm2": 125.1756176828708, "accumulated_delta_E_kNmm": 0.6735266832378142},
+   "cycle_2": {"accumulated_area_weighted_inflation_mm2": 330.08793050156066, "accumulated_delta_E_kNmm": 1.697736889063766},
+   "cycle_3": {"accumulated_area_weighted_inflation_mm2": 625.2332312680129, "accumulated_delta_E_kNmm": 3.50256173923481}
+  }
+ },
+ "qualification_status_for_physical_execution": {
+  "operative_damage_obstacle": {
+   "qualified": false,
+   "status": "OFFLINE_MANUFACTURED_TESTS_PASS_NATIVE_QUALIFICATION_NOT_ESTABLISHED",
+   "blocking_category": "OPERATIVE_DAMAGE_OBSTACLE_NOT_QUALIFIED",
+   "evidence": "Agent 6 IRR-T01..T09/T13/T14 offline pass; native Abaqus compilation/datacheck and callback semantics NOT_ESTABLISHED"
+  },
+  "committed_history_provenance": {
+   "qualified": false,
+   "status": "TRIAL_PROXY_UNTIL_AUTHENTIC_COMMITTED_PROVENANCE_ESTABLISHED",
+   "blocking_category": "COMMITTED_HISTORY_PROVENANCE_NOT_QUALIFIED",
+   "evidence": "ORCH57-F11 preserved; donor history remains trial-oriented diagnostic proxy"
+  },
+  "enforceable_hold_interface": {
+   "qualified": false,
+   "status": "NATIVE_HOLD_NOT_ACCEPTED",
+   "blocking_category": "ENFORCEABLE_HOLD_INTERFACE_NOT_QUALIFIED",
+   "evidence": "ORCH59 stage-1 hold datacheck submitted once as PBS 1429020; no native accepted hold receipt; physical_release_authorized=false"
+  }
+ },
+ "agent5_consumer_rule": {
+  "single_implementation_rule": "Agent 5 must consume this contract and the Agent 6 source identity as an explicit dependency. It must not recreate, copy or modify the numerical enforcement operator.",
+  "interface_validation": "Validate contract identity, Agent 6 source sha256 and content anchor against the actual file bytes before any physical preparation/submission.",
+  "refusal_rule": "Refuse physical preparation/submission whenever any of the three qualification_status_for_physical_execution gates remains unqualified, or whenever the shared interface identity does not match.",
+  "refusal_evidence_test": "IRR-T12"
+ }
+}

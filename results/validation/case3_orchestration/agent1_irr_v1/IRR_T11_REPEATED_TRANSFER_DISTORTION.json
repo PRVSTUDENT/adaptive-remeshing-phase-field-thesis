@@ -1,0 +1,528 @@
+{
+  "record": "IRR_T11_REPEATED_TRANSFER_DISTORTION",
+  "operation_id": "METHOD_C_SHARED_OPERATIVE_IRREVERSIBILITY_EXPERIMENTAL_CLOSURE_V1",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "addressed_findings": [
+    "ORCH57-F09",
+    "ORCH57-E07",
+    "IRR-T11"
+  ],
+  "fixture": {
+    "spec": "three consecutive manufactured remesh-transfer pairs, same implementation identity as V5 (c07_v5_transfer_core + c07_v5_operative_and_closure manufactured fixture generators)",
+    "cycle_specs": [
+      {
+        "nx": 8,
+        "ny": 11,
+        "skew": 0.5,
+        "tri_pattern": true,
+        "offset": 1
+      },
+      {
+        "nx": 9,
+        "ny": 10,
+        "skew": 0.8,
+        "tri_pattern": true,
+        "offset": 2
+      },
+      {
+        "nx": 9,
+        "ny": 12,
+        "skew": -0.6,
+        "tri_pattern": true,
+        "offset": 3
+      }
+    ],
+    "initial_donor": "build_manufactured_mesh(7,10,skew=0,tri_pattern=True,offset=10)",
+    "implementation_identity": {
+      "core_sha256": "A25FFFFA9D0DE9051041B960D171FDE22554F0D71F6D81FFBA0592FA26C0CB27",
+      "main_sha256": "D7C324040A3F80C03A4CF8343B6DE1B40D64225D8481973E02C4C006A206776B"
+    },
+    "lattice": {
+      "dx_mm": 0.25,
+      "n_points": 80000
+    },
+    "wake_stations_x_mm": [
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0,
+      36.0,
+      40.0
+    ],
+    "intact_region_definition": "lattice points where the DONOR FE field is <= 0.02",
+    "wake_width_definition": "total y-measure of {d_FE(x_k, y) >= threshold} at each wake station, sampled at dy = 0.05 mm",
+    "new_physical_thresholds_introduced": false
+  },
+  "exact_identity_controls": {
+    "identity_receiver_equals_donor_mesh": {
+      "max_abs_delta_lattice": 0.0,
+      "max_abs_delta_nodes": 0.0,
+      "n_lattice_points_inside": 80000,
+      "exact_zero": true,
+      "note": "receiver FE field is literally the same function; delta is identically 0"
+    },
+    "uniform_nested_1to4_refinement": {
+      "n_nodes": 319,
+      "n_elements": 420,
+      "n_lattice_points_inside_both": 80000,
+      "max_abs_delta": 4.440892098500626e-16,
+      "exact_to_machine_precision": true,
+      "note": "conforming 1->4 midpoint nested refinement with midpoint = mean of the two end values and centre = mean of the four corner values; this is exact for a bilinear Q4 field on ANY quadrilateral"
+    }
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "donor_mesh": {
+        "n_nodes": 90,
+        "n_elements": 105
+      },
+      "receiver_mesh": {
+        "n_nodes": 119,
+        "n_elements": 145
+      },
+      "fracture_functional_kNmm": {
+        "transferred_baseline": 3.8452314455236034,
+        "constrained_projection": 4.518758128761418,
+        "delta": 0.6735266832378142,
+        "delta_pct_of_baseline": 17.51589449893569,
+        "donor_mesh_recomputed": 3.949640902227805,
+        "donor_mesh_recomputed_Ed_Eg": [
+          3.9471402273470257,
+          0.0025006748807792126
+        ],
+        "receiver_baseline_Ed_Eg": [
+          3.8433992849411514,
+          0.0018321605824519118
+        ],
+        "receiver_constrained_Ed_Eg": [
+          4.51619972640219,
+          0.002558402359227344
+        ]
+      },
+      "damage_inflation": {
+        "transferred_baseline_vs_donor": {
+          "max_nodal_inflation": 5.551115123125783e-17,
+          "max_nodal_deflation": 0.0,
+          "area_weighted_total_inflation_mm2": 1.3141844514975812e-15
+        },
+        "constrained_vs_transferred": {
+          "max_nodal_inflation_vs_transferred": 0.1445366253650433,
+          "max_nodal_deflation_vs_transferred": -2.4424906541753444e-15,
+          "area_weighted_total_inflation_mm2": 125.1756176828708,
+          "n_nodes_inflated": 67
+        }
+      },
+      "crack_wake_width_mm": {
+        "threshold_0.5": {
+          "donor_mesh_with_donor_field": {
+            "x=12.0": 30.6,
+            "x=16.0": 28.5,
+            "x=20.0": 28.200000000000003,
+            "x=24.0": 27.400000000000002,
+            "x=28.0": 26.450000000000003,
+            "x=32.0": 25.150000000000002,
+            "x=36.0": 23.200000000000003,
+            "x=40.0": 20.85,
+            "mean": 26.293750000000003,
+            "max": 30.6
+          },
+          "receiver_transferred_baseline": {
+            "x=12.0": 31.5,
+            "x=16.0": 29.35,
+            "x=20.0": 27.900000000000002,
+            "x=24.0": 27.05,
+            "x=28.0": 25.85,
+            "x=32.0": 24.5,
+            "x=36.0": 22.200000000000003,
+            "x=40.0": 19.150000000000002,
+            "mean": 25.937500000000004,
+            "max": 31.5
+          },
+          "receiver_constrained_projection": {
+            "x=12.0": 36.7,
+            "x=16.0": 32.5,
+            "x=20.0": 28.75,
+            "x=24.0": 28.650000000000002,
+            "x=28.0": 27.5,
+            "x=32.0": 25.700000000000003,
+            "x=36.0": 24.0,
+            "x=40.0": 21.200000000000003,
+            "mean": 28.125,
+            "max": 36.7
+          }
+        },
+        "threshold_0.1": {
+          "donor_mesh_with_donor_field": {
+            "x=12.0": 100.0,
+            "x=16.0": 55.85,
+            "x=20.0": 55.800000000000004,
+            "x=24.0": 55.550000000000004,
+            "x=28.0": 55.150000000000006,
+            "x=32.0": 54.35,
+            "x=36.0": 53.85,
+            "x=40.0": 53.2,
+            "mean": 60.46875,
+            "max": 100.0
+          },
+          "receiver_transferred_baseline": {
+            "x=12.0": 100.0,
+            "x=16.0": 71.4,
+            "x=20.0": 57.2,
+            "x=24.0": 56.900000000000006,
+            "x=28.0": 56.1,
+            "x=32.0": 55.6,
+            "x=36.0": 54.95,
+            "x=40.0": 53.650000000000006,
+            "mean": 63.225,
+            "max": 100.0
+          },
+          "receiver_constrained_projection": {
+            "x=12.0": 100.0,
+            "x=16.0": 71.4,
+            "x=20.0": 57.300000000000004,
+            "x=24.0": 57.25,
+            "x=28.0": 56.300000000000004,
+            "x=32.0": 55.7,
+            "x=36.0": 55.050000000000004,
+            "x=40.0": 54.0,
+            "mean": 63.37500000000001,
+            "max": 100.0
+          }
+        }
+      },
+      "intact_region_contamination": {
+        "receiver_transferred_baseline": {
+          "n_intact_lattice_points": 19252,
+          "max_artificial_increase": 0.157766154161325,
+          "mean_artificial_increase": 0.010946488643807794,
+          "area_mm2_with_artificial_damage_ge_0p5": 0.0,
+          "max_damage_in_intact_region": 0.17419300497731754
+        },
+        "receiver_constrained_projection": {
+          "n_intact_lattice_points": 19252,
+          "max_artificial_increase": 0.15904877352193608,
+          "mean_artificial_increase": 0.010991729892699297,
+          "area_mm2_with_artificial_damage_ge_0p5": 0.0,
+          "max_damage_in_intact_region": 0.1765998325424483
+        },
+        "donor_mesh_with_donor_field": {
+          "n_intact_lattice_points": 19252,
+          "max_artificial_increase": 0.0,
+          "mean_artificial_increase": 0.0,
+          "area_mm2_with_artificial_damage_ge_0p5": 0.0,
+          "max_damage_in_intact_region": 0.01999838217020427
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "donor_mesh": {
+        "n_nodes": 119,
+        "n_elements": 145
+      },
+      "receiver_mesh": {
+        "n_nodes": 112,
+        "n_elements": 136
+      },
+      "fracture_functional_kNmm": {
+        "transferred_baseline": 4.377006015420434,
+        "constrained_projection": 5.401216221246386,
+        "delta": 1.024210205825952,
+        "delta_pct_of_baseline": 23.39978976993869,
+        "donor_mesh_recomputed": 4.518758128761418,
+        "donor_mesh_recomputed_Ed_Eg": [
+          4.51619972640219,
+          0.002558402359227344
+        ],
+        "receiver_baseline_Ed_Eg": [
+          4.374972400377349,
+          0.002033615043085394
+        ],
+        "receiver_constrained_Ed_Eg": [
+          5.398614164567273,
+          0.0026020566791132675
+        ]
+      },
+      "damage_inflation": {
+        "transferred_baseline_vs_donor": {
+          "max_nodal_inflation": 0.0,
+          "max_nodal_deflation": 0.0,
+          "area_weighted_total_inflation_mm2": 0.0
+        },
+        "constrained_vs_transferred": {
+          "max_nodal_inflation_vs_transferred": 0.35604360866783813,
+          "max_nodal_deflation_vs_transferred": 0.0,
+          "area_weighted_total_inflation_mm2": 204.91231281868988,
+          "n_nodes_inflated": 68
+        }
+      },
+      "crack_wake_width_mm": {
+        "threshold_0.5": {
+          "donor_mesh_with_donor_field": {
+            "x=12.0": 36.7,
+            "x=16.0": 32.5,
+            "x=20.0": 28.75,
+            "x=24.0": 28.650000000000002,
+            "x=28.0": 27.5,
+            "x=32.0": 25.700000000000003,
+            "x=36.0": 24.0,
+            "x=40.0": 21.200000000000003,
+            "mean": 28.125,
+            "max": 36.7
+          },
+          "receiver_transferred_baseline": {
+            "x=12.0": 38.2,
+            "x=16.0": 32.25,
+            "x=20.0": 30.0,
+            "x=24.0": 28.3,
+            "x=28.0": 27.200000000000003,
+            "x=32.0": 25.5,
+            "x=36.0": 23.400000000000002,
+            "x=40.0": 21.05,
+            "mean": 28.2375,
+            "max": 38.2
+          },
+          "receiver_constrained_projection": {
+            "x=12.0": 86.5,
+            "x=16.0": 33.75,
+            "x=20.0": 30.700000000000003,
+            "x=24.0": 29.650000000000002,
+            "x=28.0": 29.200000000000003,
+            "x=32.0": 27.25,
+            "x=36.0": 25.35,
+            "x=40.0": 23.55,
+            "mean": 35.743750000000006,
+            "max": 86.5
+          }
+        },
+        "threshold_0.1": {
+          "donor_mesh_with_donor_field": {
+            "x=12.0": 100.0,
+            "x=16.0": 71.4,
+            "x=20.0": 57.300000000000004,
+            "x=24.0": 57.25,
+            "x=28.0": 56.300000000000004,
+            "x=32.0": 55.7,
+            "x=36.0": 55.050000000000004,
+            "x=40.0": 54.0,
+            "mean": 63.37500000000001,
+            "max": 100.0
+          },
+          "receiver_transferred_baseline": {
+            "x=12.0": 100.0,
+            "x=16.0": 98.85000000000001,
+            "x=20.0": 60.900000000000006,
+            "x=24.0": 57.5,
+            "x=28.0": 56.95,
+            "x=32.0": 56.45,
+            "x=36.0": 56.0,
+            "x=40.0": 55.1,
+            "mean": 67.71875,
+            "max": 100.0
+          },
+          "receiver_constrained_projection": {
+            "x=12.0": 100.0,
+            "x=16.0": 100.0,
+            "x=20.0": 61.300000000000004,
+            "x=24.0": 57.75,
+            "x=28.0": 57.150000000000006,
+            "x=32.0": 56.550000000000004,
+            "x=36.0": 56.150000000000006,
+            "x=40.0": 55.25,
+            "mean": 68.01875000000001,
+            "max": 100.0
+          }
+        }
+      },
+      "intact_region_contamination": {
+        "receiver_transferred_baseline": {
+          "n_intact_lattice_points": 16535,
+          "max_artificial_increase": 0.04932428426711466,
+          "mean_artificial_increase": 0.004120122142642314,
+          "area_mm2_with_artificial_damage_ge_0p5": 0.0,
+          "max_damage_in_intact_region": 0.06666545133020324
+        },
+        "receiver_constrained_projection": {
+          "n_intact_lattice_points": 16535,
+          "max_artificial_increase": 0.04932428426711466,
+          "mean_artificial_increase": 0.004183411835805694,
+          "area_mm2_with_artificial_damage_ge_0p5": 0.0,
+          "max_damage_in_intact_region": 0.06689277583038253
+        },
+        "donor_mesh_with_donor_field": {
+          "n_intact_lattice_points": 16535,
+          "max_artificial_increase": 0.0,
+          "mean_artificial_increase": 0.0,
+          "area_mm2_with_artificial_damage_ge_0p5": 0.0,
+          "max_damage_in_intact_region": 0.019996988465849838
+        }
+      }
+    },
+    {
+      "cycle": 3,
+      "donor_mesh": {
+        "n_nodes": 112,
+        "n_elements": 136
+      },
+      "receiver_mesh": {
+        "n_nodes": 142,
+        "n_elements": 176
+      },
+      "fracture_functional_kNmm": {
+        "transferred_baseline": 5.336274031145158,
+        "constrained_projection": 7.141098881316202,
+        "delta": 1.8048248501710438,
+        "delta_pct_of_baseline": 33.82181723871723,
+        "donor_mesh_recomputed": 5.401216221246386,
+        "donor_mesh_recomputed_Ed_Eg": [
+          5.398614164567273,
+          0.0026020566791132675
+        ],
+        "receiver_baseline_Ed_Eg": [
+          5.333721847689218,
+          0.0025521834559396705
+        ],
+        "receiver_constrained_Ed_Eg": [
+          7.136500902298983,
+          0.004597979017218686
+        ]
+      },
+      "damage_inflation": {
+        "transferred_baseline_vs_donor": {
+          "max_nodal_inflation": 3.3306690738754696e-16,
+          "max_nodal_deflation": -0.09600722205988005,
+          "area_weighted_total_inflation_mm2": -2.59278763278993
+        },
+        "constrained_vs_transferred": {
+          "max_nodal_inflation_vs_transferred": 0.42397134292875416,
+          "max_nodal_deflation_vs_transferred": -1.1102230246251565e-16,
+          "area_weighted_total_inflation_mm2": 295.14530076645224,
+          "n_nodes_inflated": 56
+        }
+      },
+      "crack_wake_width_mm": {
+        "threshold_0.5": {
+          "donor_mesh_with_donor_field": {
+            "x=12.0": 86.5,
+            "x=16.0": 33.75,
+            "x=20.0": 30.700000000000003,
+            "x=24.0": 29.650000000000002,
+            "x=28.0": 29.200000000000003,
+            "x=32.0": 27.25,
+            "x=36.0": 25.35,
+            "x=40.0": 23.55,
+            "mean": 35.743750000000006,
+            "max": 86.5
+          },
+          "receiver_transferred_baseline": {
+            "x=12.0": 87.0,
+            "x=16.0": 33.95,
+            "x=20.0": 30.900000000000002,
+            "x=24.0": 29.85,
+            "x=28.0": 29.25,
+            "x=32.0": 27.150000000000002,
+            "x=36.0": 25.150000000000002,
+            "x=40.0": 22.650000000000002,
+            "mean": 35.7375,
+            "max": 87.0
+          },
+          "receiver_constrained_projection": {
+            "x=12.0": 89.95,
+            "x=16.0": 35.4,
+            "x=20.0": 32.85,
+            "x=24.0": 32.550000000000004,
+            "x=28.0": 32.25,
+            "x=32.0": 28.75,
+            "x=36.0": 25.8,
+            "x=40.0": 24.5,
+            "mean": 37.75625,
+            "max": 89.95
+          }
+        },
+        "threshold_0.1": {
+          "donor_mesh_with_donor_field": {
+            "x=12.0": 100.0,
+            "x=16.0": 100.0,
+            "x=20.0": 61.300000000000004,
+            "x=24.0": 57.75,
+            "x=28.0": 57.150000000000006,
+            "x=32.0": 56.550000000000004,
+            "x=36.0": 56.150000000000006,
+            "x=40.0": 55.25,
+            "mean": 68.01875000000001,
+            "max": 100.0
+          },
+          "receiver_transferred_baseline": {
+            "x=12.0": 100.0,
+            "x=16.0": 100.0,
+            "x=20.0": 62.300000000000004,
+            "x=24.0": 59.1,
+            "x=28.0": 58.400000000000006,
+            "x=32.0": 57.45,
+            "x=36.0": 56.550000000000004,
+            "x=40.0": 55.400000000000006,
+            "mean": 68.65,
+            "max": 100.0
+          },
+          "receiver_constrained_projection": {
+            "x=12.0": 100.0,
+            "x=16.0": 100.0,
+            "x=20.0": 62.300000000000004,
+            "x=24.0": 59.1,
+            "x=28.0": 58.400000000000006,
+            "x=32.0": 57.5,
+            "x=36.0": 56.550000000000004,
+            "x=40.0": 55.400000000000006,
+            "mean": 68.65625,
+            "max": 100.0
+          }
+        }
+      },
+      "intact_region_contamination": {
+        "receiver_transferred_baseline": {
+          "n_intact_lattice_points": 14543,
+          "max_artificial_increase": 0.013118786665702275,
+          "mean_artificial_increase": 0.0014135412858790424,
+          "area_mm2_with_artificial_damage_ge_0p5": 0.0,
+          "max_damage_in_intact_region": 0.03202222368787529
+        },
+        "receiver_constrained_projection": {
+          "n_intact_lattice_points": 14543,
+          "max_artificial_increase": 0.013118786665702275,
+          "mean_artificial_increase": 0.0014136183112183492,
+          "area_mm2_with_artificial_damage_ge_0p5": 0.0,
+          "max_damage_in_intact_region": 0.03202222368787529
+        },
+        "donor_mesh_with_donor_field": {
+          "n_intact_lattice_points": 14543,
+          "max_artificial_increase": 0.0,
+          "mean_artificial_increase": 0.0,
+          "area_mm2_with_artificial_damage_ge_0p5": 0.0,
+          "max_damage_in_intact_region": 0.019997245898767183
+        }
+      }
+    }
+  ],
+  "accumulated": [
+    {
+      "cycle": 1,
+      "accumulated_area_weighted_inflation_mm2": 125.1756176828708,
+      "accumulated_delta_E_kNmm": 0.6735266832378142
+    },
+    {
+      "cycle": 2,
+      "accumulated_area_weighted_inflation_mm2": 330.08793050156066,
+      "accumulated_delta_E_kNmm": 1.697736889063766
+    },
+    {
+      "cycle": 3,
+      "accumulated_area_weighted_inflation_mm2": 625.2332312680129,
+      "accumulated_delta_E_kNmm": 3.50256173923481
+    }
+  ],
+  "runtime_s": 107.98998880386353
+}

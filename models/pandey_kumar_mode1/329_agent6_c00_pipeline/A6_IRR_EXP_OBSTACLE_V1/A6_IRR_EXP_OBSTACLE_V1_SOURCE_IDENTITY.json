@@ -1,0 +1,218 @@
+{
+ "anchor_rule": "SHA-256 of the EXP_V1 source bytes with the 64 hex digits assigned to the OUT literal inside IA6_ANCHOR replaced by 64 '0' characters",
+ "base_experimental_source": {
+  "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for",
+  "sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F"
+ },
+ "builder": "a6_build_exp_obstacle_v1_source.py",
+ "edit_audit": [
+  {
+   "description": "insert the EXP_V1 identity banner",
+   "patch": "EXP0-BANNER",
+   "replacements": 1
+  },
+  {
+   "description": "UEXTERNALDB: declare N_NODE_CAP",
+   "patch": "EXP1-PARAM-EXT",
+   "replacements": 1
+  },
+  {
+   "description": "UEXTERNALDB: declare the persistent nodal obstacle commons",
+   "patch": "EXP2-COMMONS-EXT",
+   "replacements": 1
+  },
+  {
+   "description": "UEXTERNALDB LOP=0: load and authenticate the nodal obstacle",
+   "patch": "EXP3-LOP0-LOAD",
+   "replacements": 1
+  },
+  {
+   "description": "UEXTERNALDB LOP=1: reset the trial nodal image from committed",
+   "patch": "EXP4-LOP1-TRIAL",
+   "replacements": 1
+  },
+  {
+   "description": "UEXTERNALDB LOP=2: accepted-increment nodal audit and commit",
+   "patch": "EXP5-LOP2-COMMIT",
+   "replacements": 1
+  },
+  {
+   "description": "UEL: declare the element-local obstacle work arrays",
+   "patch": "EXP6-UEL-WORK",
+   "replacements": 1
+  },
+  {
+   "description": "UEL: declare the persistent nodal obstacle commons",
+   "patch": "EXP7-UEL-COMMONS",
+   "replacements": 1
+  },
+  {
+   "description": "UEL: declare N_NODE_CAP",
+   "patch": "EXP8-UEL-PARAM",
+   "replacements": 1
+  },
+  {
+   "description": "UEL: refuse a phase evaluation without an authenticated obstacle",
+   "patch": "EXP9-UEL-GUARD",
+   "replacements": 1
+  },
+  {
+   "description": "UEL JTYPE=1: operative obstacle residual/tangent contribution",
+   "patch": "EXP10-UEL-Q4-ENFORCE",
+   "replacements": 1
+  },
+  {
+   "description": "UEL JTYPE=3: operative obstacle residual/tangent contribution",
+   "patch": "EXP11-UEL-T3-ENFORCE",
+   "replacements": 1
+  },
+  {
+   "description": "IZERO_STATE: declare N_NODE_CAP",
+   "patch": "EXP12A-IZERO-PARAM",
+   "replacements": 1
+  },
+  {
+   "description": "IZERO_STATE: declare the obstacle commons",
+   "patch": "EXP12-IZERO-DECL",
+   "replacements": 1
+  },
+  {
+   "description": "IZERO_STATE: zero every obstacle array deterministically",
+   "patch": "EXP13-IZERO-ZERO",
+   "replacements": 1
+  },
+  {
+   "description": "IAUTH_MODE: read the content anchor through IA6_ANCHOR",
+   "patch": "EXP14-ANCHOR",
+   "replacements": 1
+  },
+  {
+   "description": "IAUTH_MODE: accept only the new snapshot schema identity",
+   "patch": "EXP15-SCHEMA",
+   "replacements": 1
+  },
+  {
+   "description": "IRCPT_PRESENT: probe the version 3 receipt publication token",
+   "patch": "EXP16-RCPT-PRESENT",
+   "replacements": 1
+  },
+  {
+   "description": "IRESTORE_STATE: resolve the version 3 receipt and snapshot",
+   "patch": "EXP17-RESTORE-NAMES",
+   "replacements": 1
+  },
+  {
+   "description": "UEL: load the initial SVARS history exactly once per element",
+   "patch": "EXP18-HISTORY-LOAD-ONCE",
+   "replacements": 1
+  },
+  {
+   "description": "UEL: remove the repeated per-call SVARS history reload",
+   "patch": "EXP19-HISTORY-LOAD-REMOVE",
+   "replacements": 1
+  },
+  {
+   "block": true,
+   "description": "IWRITE_SNAPSHOT: replace the v2 writer with the v3 writer",
+   "patch": "EXP20-IWRITE_SNAPSHOT",
+   "replacements": 1
+  },
+  {
+   "block": true,
+   "description": "IWRITE_RECEIPT/IREAD_RECEIPT/IRCPT_CROSS: version 3 receipts",
+   "patch": "EXP21-RECEIPTS",
+   "replacements": 1
+  },
+  {
+   "block": true,
+   "description": "IREAD_SNAPSHOT: replace the v2 reader with the v3 reader",
+   "patch": "EXP22-IREAD_SNAPSHOT",
+   "replacements": 1
+  },
+  {
+   "block": true,
+   "description": "IRCPT_CROSS: bind the new nodal payload to the receipt manifest",
+   "patch": "EXP23-IRCPT_CROSS",
+   "replacements": 1
+  },
+  {
+   "appended": true,
+   "description": "append IENFORCE",
+   "patch": "EXP30-IENFORCE",
+   "replacements": 1
+  },
+  {
+   "appended": true,
+   "description": "append ITRIAL_RESET",
+   "patch": "EXP31-ITRIAL_RESET",
+   "replacements": 1
+  },
+  {
+   "appended": true,
+   "description": "append ICOMMIT_NODES",
+   "patch": "EXP32-ICOMMIT_NODES",
+   "replacements": 1
+  },
+  {
+   "appended": true,
+   "description": "append ILOAD_OBSTACLE",
+   "patch": "EXP33-ILOAD_OBSTACLE",
+   "replacements": 1
+  },
+  {
+   "appended": true,
+   "description": "append IA6_ANCHOR",
+   "patch": "EXP34-ANCHOR",
+   "replacements": 1
+  }
+ ],
+ "frozen_production_reference": {
+  "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+  "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+ },
+ "identity_label": "RC03_OPERATIVE_DAMAGE_OBSTACLE_EXP_V1",
+ "output": {
+  "bytes": 170035,
+  "lines": 4649,
+  "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/restart_variant_rc03_v4_exp_obstacle_v1/f42_mixed_uel_operative_damage_obstacle_exp_v1.for",
+  "sha256": "AB5267E10D46B7BB35705BF78BA1D6149C68EEBB69D465E79B75C52D4D523832"
+ },
+ "patch_count": 30,
+ "patch_ids": [
+  "EXP0-BANNER",
+  "EXP1-PARAM-EXT",
+  "EXP2-COMMONS-EXT",
+  "EXP3-LOP0-LOAD",
+  "EXP4-LOP1-TRIAL",
+  "EXP5-LOP2-COMMIT",
+  "EXP6-UEL-WORK",
+  "EXP7-UEL-COMMONS",
+  "EXP8-UEL-PARAM",
+  "EXP9-UEL-GUARD",
+  "EXP10-UEL-Q4-ENFORCE",
+  "EXP11-UEL-T3-ENFORCE",
+  "EXP12A-IZERO-PARAM",
+  "EXP12-IZERO-DECL",
+  "EXP13-IZERO-ZERO",
+  "EXP14-ANCHOR",
+  "EXP15-SCHEMA",
+  "EXP16-RCPT-PRESENT",
+  "EXP17-RESTORE-NAMES",
+  "EXP18-HISTORY-LOAD-ONCE",
+  "EXP19-HISTORY-LOAD-REMOVE",
+  "EXP20-IWRITE_SNAPSHOT",
+  "EXP21-RECEIPTS",
+  "EXP22-IREAD_SNAPSHOT",
+  "EXP23-IRCPT_CROSS",
+  "EXP30-IENFORCE",
+  "EXP31-ITRIAL_RESET",
+  "EXP32-ICOMMIT_NODES",
+  "EXP33-ILOAD_OBSTACLE",
+  "EXP34-ANCHOR"
+ ],
+ "segments_not_adopted": {
+  "path": "models/pandey_kumar_mode1/108_r5_c3_multi_increment_continuation/f42_experimental_irreversible_uel.for",
+  "sha256": "E72E00D338E355B370FC5EBABFE6679F49BC07458D333B642B593C6710B16DAD"
+ },
+ "uel_anchor_sha256": "9A9188B3E0DE9363BB0C07FB4E23A4850D28B200AFDCBAA31EE8255CED16A345"
+}

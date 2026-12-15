@@ -1,0 +1,4173 @@
+{
+  "record": "IRR_T02_MANUFACTURED_ACTIVE_OBSTACLE_FIXTURES",
+  "operation_id": "METHOD_C_SHARED_OPERATIVE_IRREVERSIBILITY_EXPERIMENTAL_CLOSURE_V1",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "addressed_findings": [
+    "ORCH57-F02",
+    "ORCH57-F04",
+    "ORCH57-E03"
+  ],
+  "prior_fixture_limitation": {
+    "artifact": "results/validation/case3_orchestration/agent1_c07_v5/C07_V5_MANUFACTURED_OPERATIVE_STATE_REGRESSION.json",
+    "stated_obstacles_compared": [
+      0.15,
+      0.85
+    ],
+    "reported_operative_U_A": [
+      0.9994851167482073,
+      0.9999407900767491,
+      0.9999131119835925,
+      1.0000851030080222
+    ],
+    "max_reported_operative_U": 1.0000851030080222,
+    "limitation": "The V5 manufactured Q4/T3 fixture used committed H = [12.5, 30, 55, 80] MPa (quad) and H = [42, 42, 42] MPa (tri), for which the unconstrained frozen-UEL solution already exceeds 0.9995 at every node.  Both tested lower bounds (0.15 and 0.85) were therefore INACTIVE, so the comparison could not distinguish an obstacle-enforcing implementation from one without an obstacle (ORCH57-E03).  It also recorded a nodal phase value 1.0000851 > 1, i.e. an unaudited upper-bound inadmissibility (ORCH57-F04).",
+    "preserved_unchanged": true,
+    "v5_record_modified": false
+  },
+  "independent_reference_method": {
+    "problem": "min 1/2 u' K u - F' u  subject to  D_lb <= u <= 1",
+    "solver": "exhaustive active-set enumeration (3^n sign patterns) with exact KKT verification of each candidate; independent of any penalty or augmented-Lagrangian implementation of the constraint",
+    "element_matrices": "K, F from c07_v5_operative_and_closure.phase_element_system (frozen-UEL-exact Q4 2x2 / T3 1-point assembly, audited in V5)",
+    "properties": {
+      "E_L0": 0.285,
+      "E_GC": 0.00228,
+      "free_solution_uniform_H": "u_free = 2H/(gc/l0 + 2H) = 0.5 at H = 0.004"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "Q4_unit_square_INACTIVE_LOW",
+      "element_class": "Q4",
+      "geometry": "unit_square",
+      "class": "INACTIVE",
+      "note": "lower bound far below the free damage: the obstacle must be inactive and the constrained solution must equal the free solution",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.002210977777777778,
+          0.0007805888888888887,
+          0.00022784444444444432,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.0022109777777777778,
+          0.0007805888888888887,
+          0.00022784444444444435
+        ],
+        [
+          0.00022784444444444432,
+          0.0007805888888888887,
+          0.002210977777777778,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.00022784444444444435,
+          0.0007805888888888887,
+          0.0022109777777777778
+        ]
+      ],
+      "F": [
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "u_free": [
+        0.4999999999999998,
+        0.5000000000000001,
+        0.49999999999999994,
+        0.5000000000000001
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999998,
+      "u_reference": [
+        0.4999999999999998,
+        0.5000000000000001,
+        0.49999999999999994,
+        0.5000000000000001
+      ],
+      "reference_active_states": [
+        "F",
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.002,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.29999999999999977,
+        "max_u_ref_minus_1": -0.4999999999999999,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.0,
+      "obstacle_actually_active": false,
+      "n_active_lower": 0,
+      "n_active_upper": 0,
+      "n_free_unknowns": 4,
+      "r5_penalty_control": {
+        "u": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_unit_square_INACTIVE_HIGH",
+      "element_class": "Q4",
+      "geometry": "unit_square",
+      "class": "INACTIVE",
+      "note": "second inactive bound, paired with INACTIVE_LOW: insensitivity while inactive (the only regime exercised by the V5 fixture)",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.45,
+        0.45,
+        0.45,
+        0.45
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.002210977777777778,
+          0.0007805888888888887,
+          0.00022784444444444432,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.0022109777777777778,
+          0.0007805888888888887,
+          0.00022784444444444435
+        ],
+        [
+          0.00022784444444444432,
+          0.0007805888888888887,
+          0.002210977777777778,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.00022784444444444435,
+          0.0007805888888888887,
+          0.0022109777777777778
+        ]
+      ],
+      "F": [
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "u_free": [
+        0.4999999999999998,
+        0.5000000000000001,
+        0.49999999999999994,
+        0.5000000000000001
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999998,
+      "u_reference": [
+        0.4999999999999998,
+        0.5000000000000001,
+        0.49999999999999994,
+        0.5000000000000001
+      ],
+      "reference_active_states": [
+        "F",
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.002,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.04999999999999977,
+        "max_u_ref_minus_1": -0.4999999999999999,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.0,
+      "obstacle_actually_active": false,
+      "n_active_lower": 0,
+      "n_active_upper": 0,
+      "n_free_unknowns": 4,
+      "r5_penalty_control": {
+        "u": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_unit_square_ACTIVE_LOWER_0P60",
+      "element_class": "Q4",
+      "geometry": "unit_square",
+      "class": "ACTIVE_LOWER_TRANSITION",
+      "note": "free damage 0.5 < D_lb 0.60: obstacle genuinely active",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.002210977777777778,
+          0.0007805888888888887,
+          0.00022784444444444432,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.0022109777777777778,
+          0.0007805888888888887,
+          0.00022784444444444435
+        ],
+        [
+          0.00022784444444444432,
+          0.0007805888888888887,
+          0.002210977777777778,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.00022784444444444435,
+          0.0007805888888888887,
+          0.0022109777777777778
+        ]
+      ],
+      "F": [
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "u_free": [
+        0.4999999999999998,
+        0.5000000000000001,
+        0.49999999999999994,
+        0.5000000000000001
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999998,
+      "u_reference": [
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "reference_active_states": [
+        "L",
+        "L",
+        "L",
+        "L"
+      ],
+      "reference_objective": -0.0019199999999999998,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.4,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.1000000000000002,
+      "obstacle_actually_active": true,
+      "n_active_lower": 4,
+      "n_active_upper": 0,
+      "n_free_unknowns": 0,
+      "r5_penalty_control": {
+        "u": [
+          0.5999105972718972,
+          0.5999105972718972,
+          0.5999105972718972,
+          0.5999105972718972
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 8.940272810276095e-05,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 894.0272810276095,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_unit_square_ACTIVE_LOWER_0P85",
+      "element_class": "Q4",
+      "geometry": "unit_square",
+      "class": "ACTIVE_LOWER",
+      "note": "free damage 0.5 < D_lb 0.85: obstacle genuinely active; paired with ACTIVE_LOWER_0P60 to demonstrate obstacle sensitivity",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.85,
+        0.85,
+        0.85,
+        0.85
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.002210977777777778,
+          0.0007805888888888887,
+          0.00022784444444444432,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.0022109777777777778,
+          0.0007805888888888887,
+          0.00022784444444444435
+        ],
+        [
+          0.00022784444444444432,
+          0.0007805888888888887,
+          0.002210977777777778,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.00022784444444444435,
+          0.0007805888888888887,
+          0.0022109777777777778
+        ]
+      ],
+      "F": [
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "u_free": [
+        0.4999999999999998,
+        0.5000000000000001,
+        0.49999999999999994,
+        0.5000000000000001
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999998,
+      "u_reference": [
+        0.85,
+        0.85,
+        0.85,
+        0.85
+      ],
+      "reference_active_states": [
+        "L",
+        "L",
+        "L",
+        "L"
+      ],
+      "reference_objective": -0.001020000000000001,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.15000000000000002,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.3500000000000002,
+      "obstacle_actually_active": true,
+      "n_active_lower": 4,
+      "n_active_upper": 0,
+      "n_free_unknowns": 0,
+      "r5_penalty_control": {
+        "u": [
+          0.8498100759696121,
+          0.8498100759696121,
+          0.8498100759696121,
+          0.8498100759696121
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.00018992403038786687,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 1899.2403038786688,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_unit_square_TRANSITION_MIXED",
+      "element_class": "Q4",
+      "geometry": "unit_square",
+      "class": "TRANSITION_ACTIVE_SET",
+      "note": "heterogeneous obstacle: node 1 at its lower bound, remaining nodes free (transition regime of the active set)",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.85,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.002210977777777778,
+          0.0007805888888888887,
+          0.00022784444444444432,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.0022109777777777778,
+          0.0007805888888888887,
+          0.00022784444444444435
+        ],
+        [
+          0.00022784444444444432,
+          0.0007805888888888887,
+          0.002210977777777778,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.00022784444444444435,
+          0.0007805888888888887,
+          0.0022109777777777778
+        ]
+      ],
+      "F": [
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "u_free": [
+        0.4999999999999998,
+        0.5000000000000001,
+        0.49999999999999994,
+        0.5000000000000001
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999998,
+      "u_reference": [
+        0.85,
+        0.37018126958427533,
+        0.5555973753984753,
+        0.3701812695842755
+      ],
+      "reference_active_states": [
+        "L",
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.0018978280598030825,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.15000000000000002,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.3500000000000002,
+      "obstacle_actually_active": true,
+      "n_active_lower": 1,
+      "n_active_upper": 0,
+      "n_free_unknowns": 3,
+      "r5_penalty_control": {
+        "u": [
+          0.8498916341108314,
+          0.3702214636475673,
+          0.5555801615155597,
+          0.37022146364756736
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.00010836588916862677,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 1083.6588916862677,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_unit_square_TRANSITION_NEAR_ACTIVE",
+      "element_class": "Q4",
+      "geometry": "unit_square",
+      "class": "TRANSITION_NEAR_ACTIVE",
+      "note": "lower bound 1e-9 above the free damage: barely active; used to check semismooth residual/tangent continuity",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.500000001,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.002210977777777778,
+          0.0007805888888888887,
+          0.00022784444444444432,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.0022109777777777778,
+          0.0007805888888888887,
+          0.00022784444444444435
+        ],
+        [
+          0.00022784444444444432,
+          0.0007805888888888887,
+          0.002210977777777778,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.00022784444444444435,
+          0.0007805888888888887,
+          0.0022109777777777778
+        ]
+      ],
+      "F": [
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "u_free": [
+        0.4999999999999998,
+        0.5000000000000001,
+        0.49999999999999994,
+        0.5000000000000001
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999998,
+      "u_reference": [
+        0.500000001,
+        0.49999999962908936,
+        0.5000000001588496,
+        0.4999999996290894
+      ],
+      "reference_active_states": [
+        "L",
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.002,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.49999999900000003,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 1.0000001937626735e-09,
+      "obstacle_actually_active": true,
+      "n_active_lower": 1,
+      "n_active_upper": 0,
+      "n_free_unknowns": 3,
+      "r5_penalty_control": {
+        "u": [
+          0.5000000000298539,
+          0.49999999998892686,
+          0.5000000000047423,
+          0.49999999998892686
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 9.70146074585898e-10,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.00970146074585898,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_unit_square_TRANSITION_NEAR_INACTIVE",
+      "element_class": "Q4",
+      "geometry": "unit_square",
+      "class": "TRANSITION_NEAR_INACTIVE",
+      "note": "lower bound 1e-9 below the free damage: barely inactive",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.499999999,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.002210977777777778,
+          0.0007805888888888887,
+          0.00022784444444444432,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.0022109777777777778,
+          0.0007805888888888887,
+          0.00022784444444444435
+        ],
+        [
+          0.00022784444444444432,
+          0.0007805888888888887,
+          0.002210977777777778,
+          0.0007805888888888887
+        ],
+        [
+          0.0007805888888888887,
+          0.00022784444444444435,
+          0.0007805888888888887,
+          0.0022109777777777778
+        ]
+      ],
+      "F": [
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "u_free": [
+        0.4999999999999998,
+        0.5000000000000001,
+        0.49999999999999994,
+        0.5000000000000001
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999998,
+      "u_reference": [
+        0.4999999999999998,
+        0.5000000000000001,
+        0.49999999999999994,
+        0.5000000000000001
+      ],
+      "reference_active_states": [
+        "F",
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.002,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 9.999998051846148e-10,
+        "max_u_ref_minus_1": -0.4999999999999999,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.0,
+      "obstacle_actually_active": false,
+      "n_active_lower": 0,
+      "n_active_upper": 0,
+      "n_free_unknowns": 4,
+      "r5_penalty_control": {
+        "u": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_distorted_quad_INACTIVE_LOW",
+      "element_class": "Q4",
+      "geometry": "distorted_quad",
+      "class": "INACTIVE",
+      "note": "lower bound far below the free damage: the obstacle must be inactive and the constrained solution must equal the free solution",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.1,
+          0.05
+        ],
+        [
+          0.95,
+          1.05
+        ],
+        [
+          -0.05,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0022198044419606848,
+          0.0008470322706097377,
+          0.00022703544447854514,
+          0.0007161278429510326
+        ],
+        [
+          0.0008470322706097377,
+          0.002291739166508554,
+          0.0007921266783180093,
+          0.00023243521789703225
+        ],
+        [
+          0.00022703544447854514,
+          0.0007921266783180093,
+          0.0022399786588214727,
+          0.0007908592183819721
+        ],
+        [
+          0.0007161278429510326,
+          0.00023243521789703225,
+          0.0007908592183819721,
+          0.002157244387436629
+        ]
+      ],
+      "F": [
+        0.0020050000000000003,
+        0.0020816666666666666,
+        0.002025,
+        0.0019483333333333332
+      ],
+      "u_free": [
+        0.5000000000000001,
+        0.4999999999999999,
+        0.5000000000000001,
+        0.5
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999999,
+      "u_reference": [
+        0.5000000000000001,
+        0.4999999999999999,
+        0.5000000000000001,
+        0.5
+      ],
+      "reference_active_states": [
+        "F",
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.0020150000000000003,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.2999999999999999,
+        "max_u_ref_minus_1": -0.4999999999999999,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.0,
+      "obstacle_actually_active": false,
+      "n_active_lower": 0,
+      "n_active_upper": 0,
+      "n_free_unknowns": 4,
+      "r5_penalty_control": {
+        "u": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_distorted_quad_INACTIVE_HIGH",
+      "element_class": "Q4",
+      "geometry": "distorted_quad",
+      "class": "INACTIVE",
+      "note": "second inactive bound, paired with INACTIVE_LOW: insensitivity while inactive (the only regime exercised by the V5 fixture)",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.1,
+          0.05
+        ],
+        [
+          0.95,
+          1.05
+        ],
+        [
+          -0.05,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.45,
+        0.45,
+        0.45,
+        0.45
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0022198044419606848,
+          0.0008470322706097377,
+          0.00022703544447854514,
+          0.0007161278429510326
+        ],
+        [
+          0.0008470322706097377,
+          0.002291739166508554,
+          0.0007921266783180093,
+          0.00023243521789703225
+        ],
+        [
+          0.00022703544447854514,
+          0.0007921266783180093,
+          0.0022399786588214727,
+          0.0007908592183819721
+        ],
+        [
+          0.0007161278429510326,
+          0.00023243521789703225,
+          0.0007908592183819721,
+          0.002157244387436629
+        ]
+      ],
+      "F": [
+        0.0020050000000000003,
+        0.0020816666666666666,
+        0.002025,
+        0.0019483333333333332
+      ],
+      "u_free": [
+        0.5000000000000001,
+        0.4999999999999999,
+        0.5000000000000001,
+        0.5
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999999,
+      "u_reference": [
+        0.5000000000000001,
+        0.4999999999999999,
+        0.5000000000000001,
+        0.5
+      ],
+      "reference_active_states": [
+        "F",
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.0020150000000000003,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.04999999999999988,
+        "max_u_ref_minus_1": -0.4999999999999999,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.0,
+      "obstacle_actually_active": false,
+      "n_active_lower": 0,
+      "n_active_upper": 0,
+      "n_free_unknowns": 4,
+      "r5_penalty_control": {
+        "u": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_distorted_quad_ACTIVE_LOWER_0P60",
+      "element_class": "Q4",
+      "geometry": "distorted_quad",
+      "class": "ACTIVE_LOWER_TRANSITION",
+      "note": "free damage 0.5 < D_lb 0.60: obstacle genuinely active",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.1,
+          0.05
+        ],
+        [
+          0.95,
+          1.05
+        ],
+        [
+          -0.05,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0022198044419606848,
+          0.0008470322706097377,
+          0.00022703544447854514,
+          0.0007161278429510326
+        ],
+        [
+          0.0008470322706097377,
+          0.002291739166508554,
+          0.0007921266783180093,
+          0.00023243521789703225
+        ],
+        [
+          0.00022703544447854514,
+          0.0007921266783180093,
+          0.0022399786588214727,
+          0.0007908592183819721
+        ],
+        [
+          0.0007161278429510326,
+          0.00023243521789703225,
+          0.0007908592183819721,
+          0.002157244387436629
+        ]
+      ],
+      "F": [
+        0.0020050000000000003,
+        0.0020816666666666666,
+        0.002025,
+        0.0019483333333333332
+      ],
+      "u_free": [
+        0.5000000000000001,
+        0.4999999999999999,
+        0.5000000000000001,
+        0.5
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999999,
+      "u_reference": [
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "reference_active_states": [
+        "L",
+        "L",
+        "L",
+        "L"
+      ],
+      "reference_objective": -0.001934400000000001,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.4,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.10000000000000009,
+      "obstacle_actually_active": true,
+      "n_active_lower": 4,
+      "n_active_upper": 0,
+      "n_free_unknowns": 0,
+      "r5_penalty_control": {
+        "u": [
+          0.5999104857261074,
+          0.5999087907751061,
+          0.5999100404781059,
+          0.5999117593336347
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 9.12092248939178e-05,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 912.0922489391781,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_distorted_quad_ACTIVE_LOWER_0P85",
+      "element_class": "Q4",
+      "geometry": "distorted_quad",
+      "class": "ACTIVE_LOWER",
+      "note": "free damage 0.5 < D_lb 0.85: obstacle genuinely active; paired with ACTIVE_LOWER_0P60 to demonstrate obstacle sensitivity",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.1,
+          0.05
+        ],
+        [
+          0.95,
+          1.05
+        ],
+        [
+          -0.05,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.85,
+        0.85,
+        0.85,
+        0.85
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0022198044419606848,
+          0.0008470322706097377,
+          0.00022703544447854514,
+          0.0007161278429510326
+        ],
+        [
+          0.0008470322706097377,
+          0.002291739166508554,
+          0.0007921266783180093,
+          0.00023243521789703225
+        ],
+        [
+          0.00022703544447854514,
+          0.0007921266783180093,
+          0.0022399786588214727,
+          0.0007908592183819721
+        ],
+        [
+          0.0007161278429510326,
+          0.00023243521789703225,
+          0.0007908592183819721,
+          0.002157244387436629
+        ]
+      ],
+      "F": [
+        0.0020050000000000003,
+        0.0020816666666666666,
+        0.002025,
+        0.0019483333333333332
+      ],
+      "u_free": [
+        0.5000000000000001,
+        0.4999999999999999,
+        0.5000000000000001,
+        0.5
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999999,
+      "u_reference": [
+        0.85,
+        0.85,
+        0.85,
+        0.85
+      ],
+      "reference_active_states": [
+        "L",
+        "L",
+        "L",
+        "L"
+      ],
+      "reference_objective": -0.0010276500000000006,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.15000000000000002,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.3500000000000001,
+      "obstacle_actually_active": true,
+      "n_active_lower": 4,
+      "n_active_upper": 0,
+      "n_free_unknowns": 0,
+      "r5_penalty_control": {
+        "u": [
+          0.849809726501823,
+          0.8498043637982146,
+          0.8498083274854655,
+          0.8498136901901326
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.00019563620178542074,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 1956.3620178542076,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_distorted_quad_TRANSITION_MIXED",
+      "element_class": "Q4",
+      "geometry": "distorted_quad",
+      "class": "TRANSITION_ACTIVE_SET",
+      "note": "heterogeneous obstacle: node 1 at its lower bound, remaining nodes free (transition regime of the active set)",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.1,
+          0.05
+        ],
+        [
+          0.95,
+          1.05
+        ],
+        [
+          -0.05,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.85,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0022198044419606848,
+          0.0008470322706097377,
+          0.00022703544447854514,
+          0.0007161278429510326
+        ],
+        [
+          0.0008470322706097377,
+          0.002291739166508554,
+          0.0007921266783180093,
+          0.00023243521789703225
+        ],
+        [
+          0.00022703544447854514,
+          0.0007921266783180093,
+          0.0022399786588214727,
+          0.0007908592183819721
+        ],
+        [
+          0.0007161278429510326,
+          0.00023243521789703225,
+          0.0007908592183819721,
+          0.002157244387436629
+        ]
+      ],
+      "F": [
+        0.0020050000000000003,
+        0.0020816666666666666,
+        0.002025,
+        0.0019483333333333332
+      ],
+      "u_free": [
+        0.5000000000000001,
+        0.4999999999999999,
+        0.5000000000000001,
+        0.5
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999999,
+      "u_reference": [
+        0.85,
+        0.36373083863878936,
+        0.5557711106350638,
+        0.3780490095065358
+      ],
+      "reference_active_states": [
+        "L",
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.001912303578086489,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.15000000000000002,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.34999999999999987,
+      "obstacle_actually_active": true,
+      "n_active_lower": 1,
+      "n_active_upper": 0,
+      "n_free_unknowns": 3,
+      "r5_penalty_control": {
+        "u": [
+          0.8498913345500133,
+          0.36377314649518555,
+          0.5557537952269684,
+          0.3780868719615594
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.00010866544998666683,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 1086.6544998666684,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_distorted_quad_TRANSITION_NEAR_ACTIVE",
+      "element_class": "Q4",
+      "geometry": "distorted_quad",
+      "class": "TRANSITION_NEAR_ACTIVE",
+      "note": "lower bound 1e-9 above the free damage: barely active; used to check semismooth residual/tangent continuity",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.1,
+          0.05
+        ],
+        [
+          0.95,
+          1.05
+        ],
+        [
+          -0.05,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.500000001,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0022198044419606848,
+          0.0008470322706097377,
+          0.00022703544447854514,
+          0.0007161278429510326
+        ],
+        [
+          0.0008470322706097377,
+          0.002291739166508554,
+          0.0007921266783180093,
+          0.00023243521789703225
+        ],
+        [
+          0.00022703544447854514,
+          0.0007921266783180093,
+          0.0022399786588214727,
+          0.0007908592183819721
+        ],
+        [
+          0.0007161278429510326,
+          0.00023243521789703225,
+          0.0007908592183819721,
+          0.002157244387436629
+        ]
+      ],
+      "F": [
+        0.0020050000000000003,
+        0.0020816666666666666,
+        0.002025,
+        0.0019483333333333332
+      ],
+      "u_free": [
+        0.5000000000000001,
+        0.4999999999999999,
+        0.5000000000000001,
+        0.5
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999999,
+      "u_reference": [
+        0.500000001,
+        0.4999999996106595,
+        0.5000000001593461,
+        0.49999999965156866
+      ],
+      "reference_active_states": [
+        "L",
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.0020150000000000003,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.49999999900000003,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 9.99999860695766e-10,
+      "obstacle_actually_active": true,
+      "n_active_lower": 1,
+      "n_active_upper": 0,
+      "n_free_unknowns": 3,
+      "r5_penalty_control": {
+        "u": [
+          0.5000000000297022,
+          0.4999999999884357,
+          0.5000000000047329,
+          0.49999999998965095
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 9.702977310510619e-10,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.009702977310510619,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_distorted_quad_TRANSITION_NEAR_INACTIVE",
+      "element_class": "Q4",
+      "geometry": "distorted_quad",
+      "class": "TRANSITION_NEAR_INACTIVE",
+      "note": "lower bound 1e-9 below the free damage: barely inactive",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.1,
+          0.05
+        ],
+        [
+          0.95,
+          1.05
+        ],
+        [
+          -0.05,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.499999999,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0022198044419606848,
+          0.0008470322706097377,
+          0.00022703544447854514,
+          0.0007161278429510326
+        ],
+        [
+          0.0008470322706097377,
+          0.002291739166508554,
+          0.0007921266783180093,
+          0.00023243521789703225
+        ],
+        [
+          0.00022703544447854514,
+          0.0007921266783180093,
+          0.0022399786588214727,
+          0.0007908592183819721
+        ],
+        [
+          0.0007161278429510326,
+          0.00023243521789703225,
+          0.0007908592183819721,
+          0.002157244387436629
+        ]
+      ],
+      "F": [
+        0.0020050000000000003,
+        0.0020816666666666666,
+        0.002025,
+        0.0019483333333333332
+      ],
+      "u_free": [
+        0.5000000000000001,
+        0.4999999999999999,
+        0.5000000000000001,
+        0.5
+      ],
+      "u_free_max": 0.5000000000000001,
+      "u_free_min": 0.4999999999999999,
+      "u_reference": [
+        0.5000000000000001,
+        0.4999999999999999,
+        0.5000000000000001,
+        0.5
+      ],
+      "reference_active_states": [
+        "F",
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.0020150000000000003,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 1.0000001382515222e-09,
+        "max_u_ref_minus_1": -0.4999999999999999,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.0,
+      "obstacle_actually_active": false,
+      "n_active_lower": 0,
+      "n_active_upper": 0,
+      "n_free_unknowns": 4,
+      "r5_penalty_control": {
+        "u": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_unit_triangle_INACTIVE_LOW",
+      "element_class": "T3",
+      "geometry": "unit_triangle",
+      "class": "INACTIVE",
+      "note": "lower bound far below the free damage: the obstacle must be inactive and the constrained solution must equal the free solution",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015386888888888888,
+          0.0005639888888888888,
+          0.0005639888888888892
+        ],
+        [
+          0.0005639888888888888,
+          0.0012137888888888889,
+          0.0008888888888888891
+        ],
+        [
+          0.0005639888888888892,
+          0.0008888888888888891,
+          0.0012137888888888893
+        ]
+      ],
+      "F": [
+        0.0013333333333333333,
+        0.0013333333333333333,
+        0.0013333333333333337
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.5,
+        0.5
+      ],
+      "u_free_max": 0.5,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.49999999999999994,
+        0.5,
+        0.5
+      ],
+      "reference_active_states": [
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.001,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.29999999999999993,
+        "max_u_ref_minus_1": -0.5,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.0,
+      "obstacle_actually_active": false,
+      "n_active_lower": 0,
+      "n_active_upper": 0,
+      "n_free_unknowns": 3,
+      "r5_penalty_control": {
+        "u": [
+          0.49999999999999994,
+          0.49999999999999994,
+          0.49999999999999994
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_unit_triangle_INACTIVE_HIGH",
+      "element_class": "T3",
+      "geometry": "unit_triangle",
+      "class": "INACTIVE",
+      "note": "second inactive bound, paired with INACTIVE_LOW: insensitivity while inactive (the only regime exercised by the V5 fixture)",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.45,
+        0.45,
+        0.45
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015386888888888888,
+          0.0005639888888888888,
+          0.0005639888888888892
+        ],
+        [
+          0.0005639888888888888,
+          0.0012137888888888889,
+          0.0008888888888888891
+        ],
+        [
+          0.0005639888888888892,
+          0.0008888888888888891,
+          0.0012137888888888893
+        ]
+      ],
+      "F": [
+        0.0013333333333333333,
+        0.0013333333333333333,
+        0.0013333333333333337
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.5,
+        0.5
+      ],
+      "u_free_max": 0.5,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.49999999999999994,
+        0.5,
+        0.5
+      ],
+      "reference_active_states": [
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.001,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.04999999999999993,
+        "max_u_ref_minus_1": -0.5,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.0,
+      "obstacle_actually_active": false,
+      "n_active_lower": 0,
+      "n_active_upper": 0,
+      "n_free_unknowns": 3,
+      "r5_penalty_control": {
+        "u": [
+          0.49999999999999994,
+          0.49999999999999994,
+          0.49999999999999994
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_unit_triangle_ACTIVE_LOWER_0P60",
+      "element_class": "T3",
+      "geometry": "unit_triangle",
+      "class": "ACTIVE_LOWER_TRANSITION",
+      "note": "free damage 0.5 < D_lb 0.60: obstacle genuinely active",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015386888888888888,
+          0.0005639888888888888,
+          0.0005639888888888892
+        ],
+        [
+          0.0005639888888888888,
+          0.0012137888888888889,
+          0.0008888888888888891
+        ],
+        [
+          0.0005639888888888892,
+          0.0008888888888888891,
+          0.0012137888888888893
+        ]
+      ],
+      "F": [
+        0.0013333333333333333,
+        0.0013333333333333333,
+        0.0013333333333333337
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.5,
+        0.5
+      ],
+      "u_free_max": 0.5,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "reference_active_states": [
+        "L",
+        "L",
+        "L"
+      ],
+      "reference_objective": -0.0009600000000000001,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.4,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.10000000000000003,
+      "obstacle_actually_active": true,
+      "n_active_lower": 3,
+      "n_active_upper": 0,
+      "n_free_unknowns": 0,
+      "r5_penalty_control": {
+        "u": [
+          0.5999269969874524,
+          0.5999269969874382,
+          0.5999269969874382
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 7.300301256174535e-05,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 730.0301256174536,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_unit_triangle_ACTIVE_LOWER_0P85",
+      "element_class": "T3",
+      "geometry": "unit_triangle",
+      "class": "ACTIVE_LOWER",
+      "note": "free damage 0.5 < D_lb 0.85: obstacle genuinely active; paired with ACTIVE_LOWER_0P60 to demonstrate obstacle sensitivity",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015386888888888888,
+          0.0005639888888888888,
+          0.0005639888888888892
+        ],
+        [
+          0.0005639888888888888,
+          0.0012137888888888889,
+          0.0008888888888888891
+        ],
+        [
+          0.0005639888888888892,
+          0.0008888888888888891,
+          0.0012137888888888893
+        ]
+      ],
+      "F": [
+        0.0013333333333333333,
+        0.0013333333333333333,
+        0.0013333333333333337
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.5,
+        0.5
+      ],
+      "u_free_max": 0.5,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "reference_active_states": [
+        "L",
+        "L",
+        "L"
+      ],
+      "reference_objective": -0.0005099999999999996,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.15000000000000002,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.35000000000000003,
+      "obstacle_actually_active": true,
+      "n_active_lower": 3,
+      "n_active_upper": 0,
+      "n_free_unknowns": 0,
+      "r5_penalty_control": {
+        "u": [
+          0.849856704878699,
+          0.849856704878699,
+          0.849856704878699
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.000143295121300957,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 1432.9512130095702,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_unit_triangle_TRANSITION_MIXED",
+      "element_class": "T3",
+      "geometry": "unit_triangle",
+      "class": "TRANSITION_ACTIVE_SET",
+      "note": "heterogeneous obstacle: node 1 at its lower bound, remaining nodes free (transition regime of the active set)",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.85,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015386888888888888,
+          0.0005639888888888888,
+          0.0005639888888888892
+        ],
+        [
+          0.0005639888888888888,
+          0.0012137888888888889,
+          0.0008888888888888891
+        ],
+        [
+          0.0005639888888888892,
+          0.0008888888888888891,
+          0.0012137888888888893
+        ]
+      ],
+      "F": [
+        0.0013333333333333333,
+        0.0013333333333333333,
+        0.0013333333333333337
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.5,
+        0.5
+      ],
+      "u_free_max": 0.5,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.85,
+        0.40612155928155125,
+        0.40612155928155075
+      ],
+      "reference_active_states": [
+        "L",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.0009242865446705524,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.15000000000000002,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.35000000000000003,
+      "obstacle_actually_active": true,
+      "n_active_lower": 1,
+      "n_active_upper": 0,
+      "n_free_unknowns": 2,
+      "r5_penalty_control": {
+        "u": [
+          0.8499069910386822,
+          0.40614650652801243,
+          0.40614650652801165
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 9.300896131780867e-05,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 930.0896131780868,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_unit_triangle_TRANSITION_NEAR_ACTIVE",
+      "element_class": "T3",
+      "geometry": "unit_triangle",
+      "class": "TRANSITION_NEAR_ACTIVE",
+      "note": "lower bound 1e-9 above the free damage: barely active; used to check semismooth residual/tangent continuity",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.500000001,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015386888888888888,
+          0.0005639888888888888,
+          0.0005639888888888892
+        ],
+        [
+          0.0005639888888888888,
+          0.0012137888888888889,
+          0.0008888888888888891
+        ],
+        [
+          0.0005639888888888892,
+          0.0008888888888888891,
+          0.0012137888888888893
+        ]
+      ],
+      "F": [
+        0.0013333333333333333,
+        0.0013333333333333333,
+        0.0013333333333333337
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.5,
+        0.5
+      ],
+      "u_free_max": 0.5,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.500000001,
+        0.4999999997317754,
+        0.4999999997317763
+      ],
+      "reference_active_states": [
+        "L",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.001,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.49999999900000003,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 1.0000000272292198e-09,
+      "obstacle_actually_active": true,
+      "n_active_lower": 1,
+      "n_active_upper": 0,
+      "n_free_unknowns": 2,
+      "r5_penalty_control": {
+        "u": [
+          0.50000000004023,
+          0.49999999998920924,
+          0.49999999998920924
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 9.597699301977514e-10,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.009597699301977514,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_unit_triangle_TRANSITION_NEAR_INACTIVE",
+      "element_class": "T3",
+      "geometry": "unit_triangle",
+      "class": "TRANSITION_NEAR_INACTIVE",
+      "note": "lower bound 1e-9 below the free damage: barely inactive",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.499999999,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015386888888888888,
+          0.0005639888888888888,
+          0.0005639888888888892
+        ],
+        [
+          0.0005639888888888888,
+          0.0012137888888888889,
+          0.0008888888888888891
+        ],
+        [
+          0.0005639888888888892,
+          0.0008888888888888891,
+          0.0012137888888888893
+        ]
+      ],
+      "F": [
+        0.0013333333333333333,
+        0.0013333333333333333,
+        0.0013333333333333337
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.5,
+        0.5
+      ],
+      "u_free_max": 0.5,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.49999999999999994,
+        0.5,
+        0.5
+      ],
+      "reference_active_states": [
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.001,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 9.999999717180685e-10,
+        "max_u_ref_minus_1": -0.5,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.0,
+      "obstacle_actually_active": false,
+      "n_active_lower": 0,
+      "n_active_upper": 0,
+      "n_free_unknowns": 3,
+      "r5_penalty_control": {
+        "u": [
+          0.49999999999999994,
+          0.49999999999999994,
+          0.49999999999999994
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_skewed_triangle_INACTIVE_LOW",
+      "element_class": "T3",
+      "geometry": "skewed_triangle",
+      "class": "INACTIVE",
+      "note": "lower bound far below the free damage: the obstacle must be inactive and the constrained solution must equal the free solution",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015128541017653166,
+          0.0007658877466251296,
+          0.0005745914849428869
+        ],
+        [
+          0.0007658877466251296,
+          0.0012000998961578398,
+          0.0008873456905503636
+        ],
+        [
+          0.0005745914849428869,
+          0.0008873456905503636,
+          0.0013913961578400835
+        ]
+      ],
+      "F": [
+        0.0014266666666666664,
+        0.0014266666666666664,
+        0.0014266666666666668
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994
+      ],
+      "u_free_max": 0.49999999999999994,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994
+      ],
+      "reference_active_states": [
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.0010699999999999998,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.29999999999999993,
+        "max_u_ref_minus_1": -0.5,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.0,
+      "obstacle_actually_active": false,
+      "n_active_lower": 0,
+      "n_active_upper": 0,
+      "n_free_unknowns": 3,
+      "r5_penalty_control": {
+        "u": [
+          0.49999999999999994,
+          0.49999999999999994,
+          0.49999999999999994
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_skewed_triangle_INACTIVE_HIGH",
+      "element_class": "T3",
+      "geometry": "skewed_triangle",
+      "class": "INACTIVE",
+      "note": "second inactive bound, paired with INACTIVE_LOW: insensitivity while inactive (the only regime exercised by the V5 fixture)",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.45,
+        0.45,
+        0.45
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015128541017653166,
+          0.0007658877466251296,
+          0.0005745914849428869
+        ],
+        [
+          0.0007658877466251296,
+          0.0012000998961578398,
+          0.0008873456905503636
+        ],
+        [
+          0.0005745914849428869,
+          0.0008873456905503636,
+          0.0013913961578400835
+        ]
+      ],
+      "F": [
+        0.0014266666666666664,
+        0.0014266666666666664,
+        0.0014266666666666668
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994
+      ],
+      "u_free_max": 0.49999999999999994,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994
+      ],
+      "reference_active_states": [
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.0010699999999999998,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.04999999999999993,
+        "max_u_ref_minus_1": -0.5,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.0,
+      "obstacle_actually_active": false,
+      "n_active_lower": 0,
+      "n_active_upper": 0,
+      "n_free_unknowns": 3,
+      "r5_penalty_control": {
+        "u": [
+          0.49999999999999994,
+          0.49999999999999994,
+          0.49999999999999994
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_skewed_triangle_ACTIVE_LOWER_0P60",
+      "element_class": "T3",
+      "geometry": "skewed_triangle",
+      "class": "ACTIVE_LOWER_TRANSITION",
+      "note": "free damage 0.5 < D_lb 0.60: obstacle genuinely active",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015128541017653166,
+          0.0007658877466251296,
+          0.0005745914849428869
+        ],
+        [
+          0.0007658877466251296,
+          0.0012000998961578398,
+          0.0008873456905503636
+        ],
+        [
+          0.0005745914849428869,
+          0.0008873456905503636,
+          0.0013913961578400835
+        ]
+      ],
+      "F": [
+        0.0014266666666666664,
+        0.0014266666666666664,
+        0.0014266666666666668
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994
+      ],
+      "u_free_max": 0.49999999999999994,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "reference_active_states": [
+        "L",
+        "L",
+        "L"
+      ],
+      "reference_objective": -0.0010271999999999994,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.4,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.10000000000000003,
+      "obstacle_actually_active": true,
+      "n_active_lower": 3,
+      "n_active_upper": 0,
+      "n_free_unknowns": 0,
+      "r5_penalty_control": {
+        "u": [
+          0.5999244860454102,
+          0.5999244860454102,
+          0.5999244860454102
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 7.551395458982313e-05,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 755.1395458982313,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_skewed_triangle_ACTIVE_LOWER_0P85",
+      "element_class": "T3",
+      "geometry": "skewed_triangle",
+      "class": "ACTIVE_LOWER",
+      "note": "free damage 0.5 < D_lb 0.85: obstacle genuinely active; paired with ACTIVE_LOWER_0P60 to demonstrate obstacle sensitivity",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015128541017653166,
+          0.0007658877466251296,
+          0.0005745914849428869
+        ],
+        [
+          0.0007658877466251296,
+          0.0012000998961578398,
+          0.0008873456905503636
+        ],
+        [
+          0.0005745914849428869,
+          0.0008873456905503636,
+          0.0013913961578400835
+        ]
+      ],
+      "F": [
+        0.0014266666666666664,
+        0.0014266666666666664,
+        0.0014266666666666668
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994
+      ],
+      "u_free_max": 0.49999999999999994,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "reference_active_states": [
+        "L",
+        "L",
+        "L"
+      ],
+      "reference_objective": -0.0005456999999999997,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.15000000000000002,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.35000000000000003,
+      "obstacle_actually_active": true,
+      "n_active_lower": 3,
+      "n_active_upper": 0,
+      "n_free_unknowns": 0,
+      "r5_penalty_control": {
+        "u": [
+          0.8498501760830909,
+          0.8498501760830909,
+          0.8498501760830909
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.00014982391690909758,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 1498.2391690909758,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_skewed_triangle_TRANSITION_MIXED",
+      "element_class": "T3",
+      "geometry": "skewed_triangle",
+      "class": "TRANSITION_ACTIVE_SET",
+      "note": "heterogeneous obstacle: node 1 at its lower bound, remaining nodes free (transition regime of the active set)",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.85,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015128541017653166,
+          0.0007658877466251296,
+          0.0005745914849428869
+        ],
+        [
+          0.0007658877466251296,
+          0.0012000998961578398,
+          0.0008873456905503636
+        ],
+        [
+          0.0005745914849428869,
+          0.0008873456905503636,
+          0.0013913961578400835
+        ]
+      ],
+      "F": [
+        0.0014266666666666664,
+        0.0014266666666666664,
+        0.0014266666666666668
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994
+      ],
+      "u_free_max": 0.49999999999999994,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.85,
+        0.27955559828343046,
+        0.49604955797104394
+      ],
+      "reference_active_states": [
+        "L",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.0010072811586435988,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.15000000000000002,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.35000000000000003,
+      "obstacle_actually_active": true,
+      "n_active_lower": 1,
+      "n_active_upper": 0,
+      "n_free_unknowns": 2,
+      "r5_penalty_control": {
+        "u": [
+          0.8499153469780243,
+          0.279608916239953,
+          0.4960505134477752
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 8.465302197568914e-05,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 846.5302197568914,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_skewed_triangle_TRANSITION_NEAR_ACTIVE",
+      "element_class": "T3",
+      "geometry": "skewed_triangle",
+      "class": "TRANSITION_NEAR_ACTIVE",
+      "note": "lower bound 1e-9 above the free damage: barely active; used to check semismooth residual/tangent continuity",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.500000001,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015128541017653166,
+          0.0007658877466251296,
+          0.0005745914849428869
+        ],
+        [
+          0.0007658877466251296,
+          0.0012000998961578398,
+          0.0008873456905503636
+        ],
+        [
+          0.0005745914849428869,
+          0.0008873456905503636,
+          0.0013913961578400835
+        ]
+      ],
+      "F": [
+        0.0014266666666666664,
+        0.0014266666666666664,
+        0.0014266666666666668
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994
+      ],
+      "u_free_max": 0.49999999999999994,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.500000001,
+        0.4999999993701588,
+        0.4999999999887128
+      ],
+      "reference_active_states": [
+        "L",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.0010699999999999996,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.49999999900000003,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 1.0000000272292198e-09,
+      "obstacle_actually_active": true,
+      "n_active_lower": 1,
+      "n_active_upper": 0,
+      "n_free_unknowns": 2,
+      "r5_penalty_control": {
+        "u": [
+          0.500000000048511,
+          0.49999999996944566,
+          0.4999999999994524
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 9.514889987016772e-10,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.009514889987016772,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_skewed_triangle_TRANSITION_NEAR_INACTIVE",
+      "element_class": "T3",
+      "geometry": "skewed_triangle",
+      "class": "TRANSITION_NEAR_INACTIVE",
+      "note": "lower bound 1e-9 below the free damage: barely inactive",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.499999999,
+        0.2,
+        0.2
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.0015128541017653166,
+          0.0007658877466251296,
+          0.0005745914849428869
+        ],
+        [
+          0.0007658877466251296,
+          0.0012000998961578398,
+          0.0008873456905503636
+        ],
+        [
+          0.0005745914849428869,
+          0.0008873456905503636,
+          0.0013913961578400835
+        ]
+      ],
+      "F": [
+        0.0014266666666666664,
+        0.0014266666666666664,
+        0.0014266666666666668
+      ],
+      "u_free": [
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994
+      ],
+      "u_free_max": 0.49999999999999994,
+      "u_free_min": 0.49999999999999994,
+      "u_reference": [
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994
+      ],
+      "reference_active_states": [
+        "F",
+        "F",
+        "F"
+      ],
+      "reference_objective": -0.0010699999999999998,
+      "reference_n_states_enumerated": 27,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 9.999999717180685e-10,
+        "max_u_ref_minus_1": -0.5,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.0,
+      "obstacle_actually_active": false,
+      "n_active_lower": 0,
+      "n_active_upper": 0,
+      "n_free_unknowns": 3,
+      "r5_penalty_control": {
+        "u": [
+          0.49999999999999994,
+          0.49999999999999994,
+          0.49999999999999994
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_unit_square_UPPER_BOUND",
+      "element_class": "Q4",
+      "geometry": "unit_square",
+      "class": "ACTIVE_UPPER",
+      "note": "heterogeneous GP history drives the free nodal damage to 1.2106 > 1; the constrained reference clips it at 1 (ORCH57-F04)",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            60.0,
+            60.0,
+            0.001,
+            0.001
+          ]
+        }
+      ],
+      "D_lb": [
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          12.44150633351806,
+          6.220428266759027,
+          1.666700066666666,
+          3.333725033333332
+        ],
+        [
+          6.220428266759027,
+          12.44150633351806,
+          3.333725033333332,
+          1.666700066666666
+        ],
+        [
+          1.666700066666666,
+          3.333725033333332,
+          0.8946933998152734,
+          0.4470217999076367
+        ],
+        [
+          3.333725033333332,
+          1.666700066666666,
+          0.4470217999076367,
+          0.8946933998152734
+        ]
+      ],
+      "F": [
+        23.660359700277088,
+        23.660359700277088,
+        6.34014029972291,
+        6.34014029972291
+      ],
+      "u_free": [
+        1.210572451693898,
+        1.210572451693745,
+        0.2137289843360167,
+        0.2137289843354463
+      ],
+      "u_free_max": 1.210572451693898,
+      "u_free_min": 0.2137289843354463,
+      "u_reference": [
+        1.0,
+        1.0,
+        0.9985093706917756,
+        0.9985093706917755
+      ],
+      "reference_active_states": [
+        "U",
+        "U",
+        "F",
+        "F"
+      ],
+      "reference_objective": -29.996502981258615,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.9485093706917754,
+        "max_u_ref_minus_1": 0.0,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": true,
+      "obstacle_gain_over_free": 0.7847803863563292,
+      "obstacle_actually_active": true,
+      "n_active_lower": 0,
+      "n_active_upper": 2,
+      "n_free_unknowns": 2,
+      "r5_penalty_control": {
+        "u": [
+          1.2105724516940783,
+          1.2105724516937542,
+          0.2137289843359825,
+          0.2137289843347729
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.21057245169407834,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "Q4_distorted_quad_UPPER_BOUND",
+      "element_class": "Q4",
+      "geometry": "distorted_quad",
+      "class": "ACTIVE_UPPER",
+      "note": "distorted quad, free damage above 1; upper bound active",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.1,
+          0.05
+        ],
+        [
+          0.95,
+          1.05
+        ],
+        [
+          -0.05,
+          0.9
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            60.0,
+            60.0,
+            0.001,
+            0.001
+          ]
+        }
+      ],
+      "D_lb": [
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          12.482410122655777,
+          6.419757062116282,
+          1.720092761806898,
+          3.3446254277900116
+        ],
+        [
+          6.419757062116282,
+          13.19774154033539,
+          3.5363457321809344,
+          1.7200981615803161
+        ],
+        [
+          1.720092761806898,
+          3.5363457321809344,
+          0.9490045995004105,
+          0.46134373482238744
+        ],
+        [
+          3.3446254277900116,
+          1.7200981615803161,
+          0.46134373482238744,
+          0.8976041259618697
+        ]
+      ],
+      "F": [
+        23.964880374368967,
+        24.871860829546257,
+        6.66476182831063,
+        6.421723116821253
+      ],
+      "u_free": [
+        1.1973035813271,
+        1.209450468862262,
+        0.21792607023109326,
+        0.26323270128620135
+      ],
+      "u_free_max": 1.209450468862262,
+      "u_free_min": 0.21792607023109326,
+      "u_reference": [
+        1.0,
+        1.0,
+        0.998562115957981,
+        0.9985684395804576
+      ],
+      "reference_active_states": [
+        "U",
+        "U",
+        "F",
+        "F"
+      ],
+      "reference_objective": -30.95758592495958,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.9485621159579809,
+        "max_u_ref_minus_1": 0.0,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": false,
+      "free_violates_upper_bound": true,
+      "obstacle_gain_over_free": 0.7806360457268877,
+      "obstacle_actually_active": true,
+      "n_active_lower": 0,
+      "n_active_upper": 2,
+      "n_free_unknowns": 2,
+      "r5_penalty_control": {
+        "u": [
+          1.1973035813271755,
+          1.2094504688621555,
+          0.21792607023148985,
+          0.2632327012859191
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.20945046886215546,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "T3_two_element_patch_UPPER_AND_LOWER",
+      "element_class": "T3",
+      "geometry": "two_triangle_patch",
+      "class": "ACTIVE_UPPER_AND_LOWER",
+      "note": "two shared-node T3 elements with heterogeneous GP history: the free solution is [1.43998, 0.84001, 0.72001, -0.02396], i.e. simultaneously above the upper bound and below the lower bound at different nodes (single-element uniform-H T3 can never exceed 1, which is itself a documented fixture limitation)",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.2
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 3,
+          "conn": [
+            0,
+            1,
+            2
+          ],
+          "H_gp": [
+            4000.0
+          ]
+        },
+        {
+          "jtype": 3,
+          "conn": [
+            1,
+            3,
+            2
+          ],
+          "H_gp": [
+            0.002
+          ]
+        }
+      ],
+      "D_lb": [
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          444.44553868888886,
+          444.44456398888883,
+          444.444563988889,
+          0.0
+        ],
+        [
+          444.44456398888883,
+          444.44629536888885,
+          444.445623908889,
+          0.0005834
+        ],
+        [
+          444.444563988889,
+          444.445623908889,
+          444.4464036688892,
+          0.0004751000000000001
+        ],
+        [
+          0.0,
+          0.0005834,
+          0.0004751000000000002,
+          0.0013415
+        ]
+      ],
+      "F": [
+        1333.3333333333333,
+        1333.3341333333333,
+        1333.3341333333337,
+        0.0007999999999999999
+      ],
+      "u_free": [
+        1.439979106896012,
+        0.8400057953824995,
+        0.7200111328153749,
+        -0.023955773557014663
+      ],
+      "u_free_max": 1.439979106896012,
+      "u_free_min": -0.023955773557014663,
+      "u_reference": [
+        1.0,
+        1.0,
+        0.9999944155508673,
+        0.05
+      ],
+      "reference_active_states": [
+        "U",
+        "U",
+        "F",
+        "L"
+      ],
+      "reference_objective": -1999.9977146550555,
+      "reference_n_states_enumerated": 81,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": 0.0,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": true,
+      "obstacle_gain_over_free": 0.27998328273549244,
+      "obstacle_actually_active": true,
+      "n_active_lower": 1,
+      "n_active_upper": 2,
+      "n_free_unknowns": 1,
+      "r5_penalty_control": {
+        "u": [
+          1.1577426436260143,
+          0.3975520392206212,
+          1.444701108757694,
+          0.05123663845767859
+        ],
+        "converged_hybr": false,
+        "lower_bound_violation": 0.0,
+        "upper_bound_violation": 0.444701108757694,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 0.0,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    },
+    {
+      "id": "MIXED_Q4_T3_patch_SHARED_EDGE",
+      "element_class": "MIXED_Q4_T3",
+      "geometry": "quad_plus_triangle_patch",
+      "class": "ACTIVE_LOWER_MIXED_ABI",
+      "note": "one Q4 and one T3 sharing edge nodes 2-3 with heterogeneous lower bounds: shared-node obstacle assembly must be single-valued at global nodes 2 and 3 (ORCH57-F06); free damage is 0.5 everywhere so nodes 1,3,5 are active",
+      "nodes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          1.75,
+          0.5
+        ]
+      ],
+      "elements": [
+        {
+          "jtype": 1,
+          "conn": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "H_gp": [
+            0.004,
+            0.004,
+            0.004,
+            0.004
+          ]
+        },
+        {
+          "jtype": 3,
+          "conn": [
+            1,
+            4,
+            2
+          ],
+          "H_gp": [
+            0.004
+          ]
+        }
+      ],
+      "D_lb": [
+        0.85,
+        0.2,
+        0.3,
+        0.2,
+        0.75
+      ],
+      "D_ub": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "K": [
+        [
+          0.002210977777777778,
+          0.0007805888888888887,
+          0.00022784444444444432,
+          0.0007805888888888887,
+          0.0
+        ],
+        [
+          0.0007805888888888887,
+          0.0032296194444444443,
+          0.0013118805555555556,
+          0.00022784444444444435,
+          0.00045006666666666664
+        ],
+        [
+          0.00022784444444444432,
+          0.0013118805555555556,
+          0.003229619444444445,
+          0.0007805888888888887,
+          0.0004500666666666669
+        ],
+        [
+          0.0007805888888888887,
+          0.00022784444444444435,
+          0.0007805888888888887,
+          0.0022109777777777778,
+          0.0
+        ],
+        [
+          0.0,
+          0.00045006666666666664,
+          0.0004500666666666669,
+          0.0,
+          0.0010998666666666667
+        ]
+      ],
+      "F": [
+        0.002,
+        0.003,
+        0.003,
+        0.002,
+        0.001
+      ],
+      "u_free": [
+        0.5,
+        0.5000000000000001,
+        0.49999999999999967,
+        0.5000000000000003,
+        0.5
+      ],
+      "u_free_max": 0.5000000000000003,
+      "u_free_min": 0.49999999999999967,
+      "u_reference": [
+        0.85,
+        0.3820444160146725,
+        0.5167394236228396,
+        0.38267761109930154,
+        0.75
+      ],
+      "reference_active_states": [
+        "L",
+        "F",
+        "F",
+        "F",
+        "L"
+      ],
+      "reference_objective": -0.0026173732729490766,
+      "reference_n_states_enumerated": 243,
+      "reference_solution_method": "exhaustive active-set enumeration + exact KKT check",
+      "admissibility": {
+        "min_u_ref_minus_D_lb": 0.0,
+        "max_u_ref_minus_1": -0.15000000000000002,
+        "lower_bound_satisfied": true,
+        "upper_bound_satisfied": true
+      },
+      "free_violates_lower_bound": true,
+      "free_violates_upper_bound": false,
+      "obstacle_gain_over_free": 0.35,
+      "obstacle_actually_active": true,
+      "n_active_lower": 2,
+      "n_active_upper": 0,
+      "n_free_unknowns": 3,
+      "r5_penalty_control": {
+        "u": [
+          0.8498906185455085,
+          0.3820802654958456,
+          0.5167330300543332,
+          0.38271479129725167,
+          0.7499322723964174
+        ],
+        "converged_hybr": true,
+        "lower_bound_violation": 0.00010938145449146397,
+        "upper_bound_violation": 0.0,
+        "registered_tolerance": 1e-07,
+        "violation_over_tolerance_ratio": 1093.8145449146398,
+        "note": "illustrative r5 penalty treatment (gamma=10, delta=1e-4), diagnostic only; r5 has no upper bound and is not qualified"
+      }
+    }
+  ],
+  "obstacle_sensitivity": [
+    {
+      "fixture_base": "Q4_unit_square",
+      "active_pair": [
+        "Q4_unit_square_ACTIVE_LOWER_0P60",
+        "Q4_unit_square_ACTIVE_LOWER_0P85"
+      ],
+      "max_abs_u_diff_active": 0.25,
+      "inactive_pair": [
+        "Q4_unit_square_INACTIVE_LOW",
+        "Q4_unit_square_INACTIVE_HIGH"
+      ],
+      "max_abs_u_diff_inactive": 0.0,
+      "inactive_solution_equals_free": true,
+      "obstacle_sensitivity_demonstrated": true
+    },
+    {
+      "fixture_base": "Q4_distorted_quad",
+      "active_pair": [
+        "Q4_distorted_quad_ACTIVE_LOWER_0P60",
+        "Q4_distorted_quad_ACTIVE_LOWER_0P85"
+      ],
+      "max_abs_u_diff_active": 0.25,
+      "inactive_pair": [
+        "Q4_distorted_quad_INACTIVE_LOW",
+        "Q4_distorted_quad_INACTIVE_HIGH"
+      ],
+      "max_abs_u_diff_inactive": 0.0,
+      "inactive_solution_equals_free": true,
+      "obstacle_sensitivity_demonstrated": true
+    },
+    {
+      "fixture_base": "T3_unit_triangle",
+      "active_pair": [
+        "T3_unit_triangle_ACTIVE_LOWER_0P60",
+        "T3_unit_triangle_ACTIVE_LOWER_0P85"
+      ],
+      "max_abs_u_diff_active": 0.25,
+      "inactive_pair": [
+        "T3_unit_triangle_INACTIVE_LOW",
+        "T3_unit_triangle_INACTIVE_HIGH"
+      ],
+      "max_abs_u_diff_inactive": 0.0,
+      "inactive_solution_equals_free": true,
+      "obstacle_sensitivity_demonstrated": true
+    },
+    {
+      "fixture_base": "T3_skewed_triangle",
+      "active_pair": [
+        "T3_skewed_triangle_ACTIVE_LOWER_0P60",
+        "T3_skewed_triangle_ACTIVE_LOWER_0P85"
+      ],
+      "max_abs_u_diff_active": 0.25,
+      "inactive_pair": [
+        "T3_skewed_triangle_INACTIVE_LOW",
+        "T3_skewed_triangle_INACTIVE_HIGH"
+      ],
+      "max_abs_u_diff_inactive": 0.0,
+      "inactive_solution_equals_free": true,
+      "obstacle_sensitivity_demonstrated": true
+    }
+  ],
+  "counts": {
+    "n_fixtures": 32,
+    "n_obstacle_actually_active": 20,
+    "n_quad_only": 16,
+    "n_tri_only": 15,
+    "n_mixed": 1,
+    "n_free_below_lower_bound": 18,
+    "n_free_above_upper_bound": 3,
+    "n_lower_active": 18,
+    "n_upper_active": 3,
+    "all_reference_admissible": true,
+    "r5_penalty_max_lower_violation": 0.00019563620178542074,
+    "r5_penalty_max_upper_violation": 0.444701108757694,
+    "r5_penalty_max_violation_over_tol": 1956.3620178542076
+  }
+}

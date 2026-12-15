@@ -1,0 +1,313 @@
+{
+ "record": "AGENT_RECONCILIATION_20261215_RECOVERY",
+ "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "master_goal_status": "OPEN",
+ "reconciled_at": "2026-12-15T19:10:00+01:00",
+ "termination_cause": {
+  "classification": "PREMATURE_TERMINATION",
+  "details": "The previous session validated the V3 exploratory review response (HND-CASE3-EXPLORATORY-CAMPAIGN-V3-20261215-001, decision REJECT, action CONTINUE) in scratchpad/resume_v3.txt and then ended its turn without executing the directed CASE3_EXPLORATORY_SHARED_ENGINE_INTEGRATION_V4 operation or persisting its next executable task. The V4 deliverables were absent before this recovery pass. ORCH58/ORCH59 work was committed separately.",
+  "not_runtime_continuation_limit": "No runtime continuation-limit error was observed or recorded.",
+  "not_agent_assignment_completed_only": "Agent 3/Agent 6 subtasks completed, but the master goal remained OPEN and V4 was an unexecuted authorized continuation.",
+  "not_dependency_blocked_for_offline": "Physical execution was dependency-blocked, but authorized offline integration work (V4, IRR fixes) remained executable.",
+  "background_worker_running": "No background worker was evidenced; the PAD publish log ended while waiting and no live transaction files remained.",
+  "unsupported_automatic_reactivation": "Not applicable: existing session resumed in place; no replacement session/coordinator was spawned.",
+  "pad_consumer_count": 1,
+  "coordinator_count": 1
+ },
+ "agents": {
+  "AGENT_01": {
+   "status": "OFFLINE_DELIVERABLES_COMPLETE_FOR_REVIEW",
+   "authorized_operation": "METHOD_C_SHARED_OPERATIVE_IRREVERSIBILITY_EXPERIMENTAL_CLOSURE_V1",
+   "deliverables": {
+    "shared_contract_final": "results/validation/case3_orchestration/agent1_irr_v1/SHARED_CONTRACT_FINAL_METHOD_C_OPERATIVE_IRREVERSIBILITY_V1.json",
+    "irr_t02_fixtures": "results/validation/case3_orchestration/agent1_irr_v1/IRR_T02_MANUFACTURED_ACTIVE_OBSTACLE_FIXTURES.json",
+    "irr_t10_certification": "results/validation/case3_orchestration/agent1_irr_v1/IRR_T10_STRONGER_CERTIFICATION_COMPARISON.json",
+    "irr_t11_distortion": "results/validation/case3_orchestration/agent1_irr_v1/IRR_T11_REPEATED_TRANSFER_DISTORTION.json"
+   },
+   "evidence_status": {
+    "irr_t02": "32 fixtures; 20 actually active; all references admissible; r5 penalty rejected (max violation ratio 1956x tolerance)",
+    "irr_t10": "A1 fixed receiver 96.77% area unresolved (total_leaves_limit); A2 64.95% unresolved / 33.09% CERTIFIED_FAIL; B wake candidate 65.36% unresolved (wall_clock_limit); C donor-retained identity 100% CERTIFIED_PASS (identity baseline only)",
+    "irr_t11": "three consecutive manufactured transfer pairs; accumulated inflation 125.18 -> 330.09 -> 625.23 mm2 and energy distortion 0.674 -> 1.698 -> 3.503 kN*mm"
+   },
+   "outstanding": [
+    "Commit/publish the uncommitted agent1_irr_v1 artifacts (done in this recovery commit).",
+    "Independent scientific review of the stronger certification negative result and whether the unresolved regions are acceptable (no further unbounded certification rounds authorized).",
+    "Committed-history provenance remains TRIAL_PROXY (ORCH57-F11); requires authentic committed-state restart provenance, not offline certification."
+   ],
+   "next_executable_action": "Prepare/include the Agent 1 artifacts in the next guarded independent review; do not rerun the registered bounded certification (limits consumed) or alter thresholds."
+  },
+  "AGENT_02": {
+   "status": "STANDBY_DEFERRED",
+   "authorized_operation": "factorial causal lane (ORCH50 deferred PBS submissions)",
+   "deliverables": [
+    "models/pandey_kumar_mode1/326_case3_factorial_p1 (prepared F01/F10 decks + transferred fields)",
+    "comparison script ready"
+   ],
+   "outstanding": [
+    "Factorial contrasts not computable without additional solves; PBS deferred by ORCH50.",
+    "P1_F11 solve authorization remains separate and blocked by dependency/qualification."
+   ],
+   "next_executable_action": "None until a new qualified factorial release; keep offline readiness only."
+  },
+  "AGENT_03": {
+   "status": "STAGE1_SUBMITTED_QUEUED; ORCH59_MINIMAL_REGRESSION_FIXED_IN_THIS_RECOVERY",
+   "authorized_operation": "A6_RC03_V4_STAGE1_NOTIFICATION_CORRECTION_AND_NATIVE_RELEASE_V1 / ORCH59",
+   "deliverables": {
+    "stage1_submission_receipt": "results/validation/case3_orchestration/agent3_stage1_integration_v3/deployment_20261215/STAGE1_SUBMISSION_RECEIPT_ORCH59.json",
+    "corrected_manifest_v2": "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V2.json",
+    "builder_correction": "results/validation/case3_orchestration/agent3_stage1_integration_v3/tests/stage1_manifest_builder_v3.py",
+    "builder_regression": "results/validation/case3_orchestration/agent3_stage1_integration_v3/tests/test_notification_binding_v1.py"
+   },
+   "evidence_status": {
+    "corrected_manifest_sha256": "D13321FFDC47724E5715760B10DF168F45CD31ACAE2AAD89786075E64D17F049",
+    "manifest_receipt_match": true,
+    "stage1_pbs_job_id": "1429020.mmaster02",
+    "scheduler_state": "Q (normal_imfdfkmq, placement constraint)",
+    "notification_builder_binding": "Corrected to scripts/hpc/notifications/job_notifications.sh (sha 41A1D403...); wrapper notified separately (8ABC7893...); regression 3/3 passed."
+   },
+   "outstanding": [
+    "Monitor/harvest PBS 1429020 authentically after it runs; do not resubmit.",
+    "Agent 3 require() exception-contract single-file deployment DD2A732F is conditionally approved only after B45K terminal; not deployed."
+   ],
+   "next_executable_action": "Wait for PBS 1429020 completion via guarded monitor; then harvest stage-1 outputs and request independent native-result review (AC1-1..AC1-5)."
+  },
+  "AGENT_04": {
+   "status": "MONITOR_ONLY_B45K_QUEUED",
+   "authorized_operation": "B45K forward solve monitoring (ORCH49/ORCH50)",
+   "deliverables": [
+    "existing B45K deployment/submission records under models/pandey_kumar_mode1/327_c3_b45k_riks_prep and results/validation/case3_orchestration/agent4_b45k"
+   ],
+   "evidence_status": {
+    "pbs_job_id": "1428866.mmaster02",
+    "scheduler_state": "Q (normal_imfdfkmq, placement constraint)",
+    "b45k_forward_allowance_consumed": 1
+   },
+   "outstanding": [
+    "Job remains queued; no cancellation/duplicate/resubmission."
+   ],
+   "next_executable_action": "Read-only guarded qstat monitoring only; on terminal state harvest/audit; no new submission."
+  },
+  "AGENT_05": {
+   "status": "OFFLINE_INTEGRATION_COMPLETE_FOR_REVIEW; PHYSICAL_EXECUTION_DEPENDENCY_BLOCKED",
+   "authorized_operations": [
+    "METHOD_C_SHARED_OPERATIVE_IRREVERSIBILITY_EXPERIMENTAL_CLOSURE_V1 (IRR-T12 consumer)",
+    "CASE3_EXPLORATORY_SHARED_ENGINE_INTEGRATION_V4"
+   ],
+   "deliverables": {
+    "irr_t12_module": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/operative_irreversibility_dependency.py",
+    "irr_t12_tests": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/test_irr_t12_operative_dependency_refusal.py",
+    "irr_t12_result": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/A5_IRR_T12_OPERATIVE_DEPENDENCY_RESULT.json",
+    "v4_adapter": "models/pandey_kumar_mode1/330_method_c_case3_exploratory_campaign/case3_exploratory_shared_engine_adapter.py",
+    "v4_tests": "models/pandey_kumar_mode1/330_method_c_case3_exploratory_campaign/test_v4_shared_engine_integration.py",
+    "v4_manifest": "models/pandey_kumar_mode1/330_method_c_case3_exploratory_campaign/EXPLORATORY_CAMPAIGN_MANIFEST_V4.json",
+    "v4_test_matrix": "models/pandey_kumar_mode1/330_method_c_case3_exploratory_campaign/V4_TEST_MATRIX.json",
+    "v4_c06_authentication": "models/pandey_kumar_mode1/330_method_c_case3_exploratory_campaign/V4_C06_DONOR_AUTHENTICATION.json",
+    "v4_dependency_record": "models/pandey_kumar_mode1/330_method_c_case3_exploratory_campaign/V4_DEPENDENCY_BLOCKED_CLASSIFICATION.json"
+   },
+   "evidence_status": {
+    "agent5_test_suite": "159 passed in 9.81s (153 existing + 6 new IRR-T12)",
+    "v4_test_suite": "13 passed, 8 subtests passed (actual shared campaign run pathway)",
+    "v4_physical_dependency": "DEPENDENCY_BLOCKED (three unqualified native gates); zero submissions",
+    "c06_local_artifacts": "AUTHENTICATED_TERMINAL_ARTIFACTS; ODB remote-only not locally authenticated"
+   },
+   "outstanding": [
+    "Independent review of IRR-T12 and V4 integration evidence.",
+    "C06 ODB authenticated retrieval would require a separate read-only/authorized action; history stays TRIAL_PROXY.",
+    "V3 artifacts (commit 11e45f7ef) preserved historical only; legacy execute unreachable."
+   ],
+   "next_executable_action": "Route V4 + IRR-T12 package to the next guarded independent review; physical continuation remains DEPENDENCY_BLOCKED until Agent 1/6 native interfaces qualify."
+  },
+  "AGENT_06": {
+   "status": "OFFLINE_IRR_TESTS_ALL_PASS_FOR_OWNED_SCOPE; NATIVE_QUALIFICATION_BLOCKED",
+   "authorized_operation": "METHOD_C_SHARED_OPERATIVE_IRREVERSIBILITY_EXPERIMENTAL_CLOSURE_V1",
+   "deliverables": {
+    "experimental_uel": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/restart_variant_rc03_v4_exp_obstacle_v1/f42_mixed_uel_operative_damage_obstacle_exp_v1.for",
+    "source_identity": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/A6_IRR_EXP_OBSTACLE_V1_SOURCE_IDENTITY.json",
+    "test_results": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/A6_IRR_EXP_OBSTACLE_V1_TEST_RESULTS.json",
+    "builder": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/a6_build_exp_obstacle_v1_source.py"
+   },
+   "evidence_status": {
+    "source_sha256": "AB5267E10D46B7BB35705BF78BA1D6149C68EEBB69D465E79B75C52D4D523832",
+    "source_anchor_sha256": "9A9188B3E0DE9363BB0C07FB4E23A4850D28B200AFDCBAA31EE8255CED16A345",
+    "irr_t01_t14": "IRR-T01..T09, T13, T14 PASS (11/11 owned); T10/T11 Agent 1; T12 Agent 5; counts 11 PASS / 0 FAIL / 3 not owned",
+    "fixes_applied_this_recovery": [
+     "T3/history ABI defect: initial SVARS history load moved into the one-time RL_SEEN==0 block so SVARS(7)=D_AVG no longer overwrites history on repeat Newton calls.",
+     "Persistent lower obstacle capped at registered upper bound after commit (D_LB<=D_UB invariant); raw solved DN_C remains unclipped.",
+     "Newton stop criterion adjusted to the feasible precision floor of the semismooth penalty branch while still allowing exact equality-branch correction.",
+     "FD step/probe point corrected for branch-preserving residual/tangent checks; snapshot restore T08 tested in the authentic producing directory; transition/bound cases pass."
+    ],
+    "snapshot_restore": "T08 PASS (bit-exact nodal and obstacle restore; negative stale/corrupt/schema/missing/mesh-incompatible cases refused)",
+    "combined_error_budget": "T09 PASS offline measured 4e-8 <= 1e-7 (declared projection 4e-8 consumed; measured enforcement/serialization/evaluation 0)"
+   },
+   "outstanding": [
+    "Native Abaqus compilation/datacheck and native *RESTART callback semantics are NOT_ESTABLISHED (no PBS authorized for this lane).",
+    "Native hold interface qualification remains unavailable; stage-1 job 1429020 is still queued (Agent 3 lane).",
+    "Independent review of the updated experimental identity anchor/sha and test evidence."
+   ],
+   "next_executable_action": "Request independent review of the revised EXP_V1 identity and 11/11 owned IRR results; native qualification requires a separate reviewed/authorized release (no offline executable action remains for native)."
+  },
+  "AGENT_07": {
+   "status": "PRIOR_OFFLINE_TRANSFER_VERIFICATION_ONLY",
+   "evidence_status": "T01-T15 verification passed earlier; no new assignment in this recovery.",
+   "next_executable_action": "None."
+  }
+ },
+ "unfinished_task_register": [
+  {
+   "task": "Operative lower and upper damage obstacle enforcement",
+   "owner": "AGENT_06",
+   "prerequisite": "EXP_V1 source build + independent review; native qualification for physical use",
+   "current_evidence": "IENFORCE active equality + semismooth obstacle; T02/T03 PASS; bound invariant clamp; results 11 PASS owned",
+   "status": "IMPLEMENTED_OFFLINE_TESTED; NATIVE_NOT_ESTABLISHED",
+   "next_executable_action": "Include revised source identity/results in independent review"
+  },
+  {
+   "task": "Globally indexed nodal bounds",
+   "owner": "AGENT_06",
+   "prerequisite": "canonical connectivity artifact + digest binding",
+   "current_evidence": "D_LB_N/D_UB_N/ACT_L/ACT_U global ids; T05 mixed shared-node PASS; T02 PASS",
+   "status": "IMPLEMENTED_OFFLINE_TESTED",
+   "next_executable_action": "Independent review"
+  },
+  {
+   "task": "Consistent constrained residual and tangent",
+   "owner": "AGENT_06",
+   "prerequisite": "branch-preserving FD harness",
+   "current_evidence": "T04 PASS with 48 FD rows across inactive/active/transition regimes",
+   "status": "IMPLEMENTED_OFFLINE_TESTED",
+   "next_executable_action": "Independent review"
+  },
+  {
+   "task": "Committed history provenance",
+   "owner": "AGENT_01/AGENT_06",
+   "prerequisite": "authentic committed-state restart export (native Abaqus/restart mechanism)",
+   "current_evidence": "ORCH57-F11: TRIAL_PROXY remains; snapshot v3 stores committed H in offline tests but native provenance unverified",
+   "status": "UNRESOLVED_TRIAL_PROXY",
+   "next_executable_action": "Requires qualified native restart/export evidence; no offline shortcut"
+  },
+  {
+   "task": "Accepted-increment commitment",
+   "owner": "AGENT_06",
+   "prerequisite": "lifecycle callbacks",
+   "current_evidence": "T07 PASS (monotone commit, repeated callbacks/evals)",
+   "status": "IMPLEMENTED_OFFLINE_TESTED",
+   "next_executable_action": "Independent review / native verification"
+  },
+  {
+   "task": "Cutback rollback",
+   "owner": "AGENT_06",
+   "prerequisite": "lifecycle callbacks",
+   "current_evidence": "T06 PASS (reject/cutback preserve committed state; trial reset)",
+   "status": "IMPLEMENTED_OFFLINE_TESTED",
+   "next_executable_action": "Independent review / native verification"
+  },
+  {
+   "task": "Authenticated restart serialization",
+   "owner": "AGENT_06",
+   "prerequisite": "snapshot v3/receipt v3 ABI",
+   "current_evidence": "T08 PASS: bit-exact restore; stale/corrupt/schema/missing/mesh-incompatible refused",
+   "status": "IMPLEMENTED_OFFLINE_TESTED; NATIVE_RESTART_NOT_ESTABLISHED",
+   "next_executable_action": "Native *RESTART qualification under separate authorization"
+  },
+  {
+   "task": "Continuum cross-mesh certification",
+   "owner": "AGENT_01",
+   "prerequisite": "bounded stronger certification method (consumed)",
+   "current_evidence": "T10: A1 96.77% unresolved, A2 64.95% unresolved/33.09% fail, B 65.36% unresolved, C identity 100% pass",
+   "status": "BOUNDED_NEGATIVE_EVIDENCE; NOT_CERTIFIED",
+   "next_executable_action": "Independent review of the negative result / no additional rounds unless separately authorized"
+  },
+  {
+   "task": "Combined numerical error budget <= 1e-7",
+   "owner": "AGENT_01/AGENT_06",
+   "prerequisite": "Agent 1 projection measurement + Agent 6 enforcement/serialization/evaluation",
+   "current_evidence": "T09 PASS offline measured 4e-8 (projection declared allocation 4e-8; measured others 0)",
+   "status": "OFFLINE_BUDGET_SATISFIED; PROJECTION MEASUREMENT OWNED BY AGENT 1",
+   "next_executable_action": "Independent review"
+  },
+  {
+   "task": "IRR-T01 through T14",
+   "owner": "AGENT_01/AGENT_05/AGENT_06",
+   "prerequisite": "shared contract + each owner's evidence",
+   "current_evidence": "T01-T09,T13,T14 Agent 6 PASS; T10/T11 Agent 1 artifacts; T12 Agent 5 gate + 159 tests PASS",
+   "status": "ALL_14_EVIDENCED_OFFLINE_FOR_REVIEW",
+   "next_executable_action": "Bundle into next guarded independent review"
+  },
+  {
+   "task": "CASE3_EXPLORATORY_SHARED_ENGINE_INTEGRATION_V4",
+   "owner": "AGENT_05",
+   "prerequisite": "V3 review (received REJECT/CONTINUE)",
+   "current_evidence": "Adapter composition-only; V4-T01..T12 13 passed + 8 subtests; manifest V4/test matrix/C06 auth/dependency records written",
+   "status": "OFFLINE_INTEGRATION_COMPLETE; PHYSICAL_DEPENDENCY_BLOCKED",
+   "next_executable_action": "Independent review; no physical execution"
+  },
+  {
+   "task": "ORCH59 minimal_regression_prevention notification builder",
+   "owner": "AGENT_03",
+   "prerequisite": "ORCH59 stage-1 correction",
+   "current_evidence": "Builder now selects scripts/hpc/notifications/job_notifications.sh (41A1D403...); distinct wrapper enforced; 3/3 regression tests PASS",
+   "status": "COMPLETED_OFFLINE",
+   "next_executable_action": "Commit/publish"
+  }
+ ],
+ "dependency_graph": {
+  "SHARED_CONTRACT_FINAL": ["AGENT_01", "AGENT_06"],
+  "EXP_V1_SOURCE": ["AGENT_06"],
+  "IRR_T12_GATE": ["SHARED_CONTRACT_FINAL", "EXP_V1_SOURCE", "AGENT_05"],
+  "V4_SHARED_ENGINE_ADAPTER": ["IRR_T12_GATE", "AGENT_05"],
+  "C07_STAGE1_NATIVE_HOLD": ["PBS 1429020", "AGENT_03", "AGENT_06 RC03 V4"],
+  "B45K_FORWARD": ["PBS 1428866", "AGENT_04", "cluster capacity"],
+  "PHYSICAL_METHOD_C_CONTINUATION": [
+   "OPERATIVE_DAMAGE_OBSTACLE_NOT_QUALIFIED",
+   "COMMITTED_HISTORY_PROVENANCE_NOT_QUALIFIED",
+   "ENFORCEABLE_HOLD_INTERFACE_NOT_QUALIFIED"
+  ]
+ },
+ "hpc_jobs": {
+  "1428866.mmaster02": {
+   "state": "Q normal_imfdfkmq",
+   "authenticated": true,
+   "action": "monitor only; no cancel/duplicate/resubmit"
+  },
+  "1429020.mmaster02": {
+   "state": "Q normal_imfdfkmq",
+   "authenticated": true,
+   "manifest_sha256": "D13321FFDC47724E5715760B10DF168F45CD31ACAE2AAD89786075E64D17F049",
+   "action": "monitor only; no cancel/duplicate/resubmit"
+  }
+ },
+ "next_executable_tasks": [
+  {
+   "priority": 1,
+   "owner": "MAIN_ORCHESTRATION",
+   "task": "Commit and push this recovery evidence (selective git add only).",
+   "command": "git add <explicit artifact paths>; git commit; git push origin main/current-branch per repository sync policy",
+   "prerequisite": "none"
+  },
+  {
+   "priority": 2,
+   "owner": "MAIN_ORCHESTRATION",
+   "task": "Conduct next guarded independent review (ORCH60) of revised Agent 6 EXP_V1 identity + Agent 1 IRR T10/T11/contract + Agent 5 IRR-T12/V4 evidence.",
+   "required_recovery_instruction": "Use the single guarded PAD publisher/consumer; first confirm bridge free (no ready/lock files) and one consumer; publish a complete UTF-8 bridge_request.ready with [BRIDGE_HANDOFF_ID=HND-...] first line and validate with the userscript regex; never replay an ambiguous transaction.",
+   "prerequisite": "bridge free + single PAD consumer"
+  },
+  {
+   "priority": 3,
+   "owner": "AGENT_03",
+   "task": "Wait for PBS 1429020 completion via guarded qstat; harvest authentic stage-1 outputs and prepare AC1-1..AC1-5 review. No resubmission.",
+   "prerequisite": "cluster capacity; job completion"
+  },
+  {
+   "priority": 4,
+   "owner": "AGENT_04",
+   "task": "Monitor PBS 1428866 via guarded qstat; harvest on terminal state. No resubmission.",
+   "prerequisite": "cluster capacity; job completion"
+  },
+  {
+   "priority": 5,
+   "owner": "AGENT_01/AGENT_06",
+   "task": "Native qualification of operative obstacle/restart/hold interface and committed-history provenance.",
+   "prerequisite": "independent review approval + explicit bounded PBS authorization; not available offline"
+  }
+ ]
+}

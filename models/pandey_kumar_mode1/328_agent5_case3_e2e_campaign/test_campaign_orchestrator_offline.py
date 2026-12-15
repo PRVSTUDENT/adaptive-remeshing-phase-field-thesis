@@ -18,6 +18,7 @@ import campaign_engine as ce  # noqa: E402
 
 ENV = {
     "campaign_id": "C3-A5-SYNTH-V2", "authorization_sha256": "3F" * 32,
+    "offline_synthetic": True,
     "max_cycles": 3, "max_datachecks": 6, "max_hold_solves": 3, "max_forward_solves": 3,
     "max_total_pbs": 12,
     "per_job_cpus": 1, "per_job_memory_gb": 16, "per_job_walltime_hours": 8,

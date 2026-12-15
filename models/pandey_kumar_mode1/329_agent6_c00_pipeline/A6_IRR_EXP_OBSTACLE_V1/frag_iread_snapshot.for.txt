@@ -1,0 +1,419 @@
+      SUBROUTINE IREAD_SNAPSHOT(FNAME, IERR)
+C     EXP_V1: structural, identity, coverage, digest and value validation
+C     of the A6CBSTATE_v3 payload, INCLUDING the committed nodal phase,
+C     the persistent nodal damage obstacle, the registered upper bound,
+C     the committed active set, the canonical local-to-global
+C     connectivity and the phase element type.  Fills the state arrays
+C     with the validated image.
+C     Failure codes: 11 open, 12 header, 13 magic/version, 14 record
+C     count, 15 H, 16 payload, 17 mesh digest record, 18 trailer,
+C     19 value digest, 20 integrity, 21 trailer identity, 22 element
+C     identity, 23 element type, 24 mesh digest, 25 declared count,
+C     26 byte accounting, 27 trailing data, 28 marker, 29 step/inc,
+C     30 nodal payload integrity, 41 node count, 42 nodal payload
+C     read, 43 connectivity.
+      INCLUDE 'ABA_PARAM.INC'
+      PARAMETER (N_CAPACITY=150000)
+      PARAMETER (N_NODE_CAP=200000)
+      DOUBLE PRECISION SV_PHASE_COMMITTED(N_CAPACITY)
+      DOUBLE PRECISION SV_PHASE_TRIAL(N_CAPACITY)
+      DOUBLE PRECISION SV_H_COMMITTED(N_CAPACITY,4)
+      DOUBLE PRECISION SV_H_TRIAL(N_CAPACITY,4)
+      DOUBLE PRECISION SV_E_FRAC(N_CAPACITY)
+      DOUBLE PRECISION SV_E_ELAS(N_CAPACITY)
+      DOUBLE PRECISION SV_PSI_F(N_CAPACITY)
+      DOUBLE PRECISION SV_PSI_E(N_CAPACITY)
+      COMMON /CB_STATE_TRANS/ SV_PHASE_COMMITTED, SV_PHASE_TRIAL,
+     1                        SV_H_COMMITTED, SV_H_TRIAL,
+     2                        SV_E_FRAC, SV_E_ELAS,
+     3                        SV_PSI_F, SV_PSI_E
+      INTEGER RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD, RL_MRKB,
+     1        RL_NEVAL, RL_LASTK, RL_SBYTES
+      COMMON /CB_RLC2/ RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD,
+     1        RL_MRKB, RL_NEVAL, RL_LASTK, RL_SBYTES
+      INTEGER RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
+     1        RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
+      COMMON /CB_RLC/ RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
+     1       RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
+      DOUBLE PRECISION RL_WT1, RL_WT2
+      COMMON /CB_RLC_T/ RL_WT1, RL_WT2
+      INTEGER RL_SEEN(N_CAPACITY), RL_ETYPE(N_CAPACITY)
+      COMMON /CB_RLC_I4/ RL_SEEN, RL_ETYPE
+      INTEGER*8 RL_CDIG(N_CAPACITY), RL_CDIG_R(N_CAPACITY)
+      COMMON /CB_RLC_I8/ RL_CDIG, RL_CDIG_R
+      INTEGER*8 RL_SDIG
+      COMMON /CB_RLC_I8B/ RL_SDIG
+      DOUBLE PRECISION SV_E_FRAC_C(N_CAPACITY)
+      DOUBLE PRECISION SV_E_ELAS_C(N_CAPACITY)
+      DOUBLE PRECISION SV_PSI_F_C(N_CAPACITY)
+      DOUBLE PRECISION SV_PSI_E_C(N_CAPACITY)
+      COMMON /CB_STATE_COMMIT/ SV_E_FRAC_C, SV_E_ELAS_C,
+     1                        SV_PSI_F_C, SV_PSI_E_C
+@@OBS_COMMONS@@      CHARACTER*512 FNAME
+      INTEGER IERR
+      INTEGER IEID(N_CAPACITY)
+      INTEGER IOS, NREC, IVER, STEPW, INCW, MRK, NPHYSD, MAXI2
+      INTEGER I, KPT, NEXP, NSZ, NBAD, NEVAL, NNODE_R, NBADN
+      INTEGER*8 IH, IH2, IH3, IH_STORED, IH2_STORED, IMIX8, IB
+      INTEGER*8 IH3_STORED, IH2_NOW
+      DOUBLE PRECISION DV, TW1, TW2
+      EQUIVALENCE (DV, IB)
+      CHARACTER*16 MAGIC, MAGIC2
+      CHARACTER*64 HJOBD
+      IERR = 0
+      OPEN(UNIT=93, FILE=TRIM(FNAME), FORM='UNFORMATTED',
+     1     STATUS='OLD', ACTION='READ', IOSTAT=IOS)
+      IF (IOS .NE. 0) THEN
+        IERR = 11
+        RETURN
+      ENDIF
+      READ(93, IOSTAT=IOS) MAGIC, IVER, NNODE_R, NREC, MAXI2, STEPW,
+     1     INCW, MRK, NPHYSD, TW1, TW2, HJOBD, IH2_STORED, IH3_STORED,
+     2     OB_ARTDIG
+      IF (IOS .NE. 0) THEN
+        IERR = 12
+        GO TO 900
+      ENDIF
+      IF (MAGIC .NE. 'A6CBSTATE_v3' .OR. IVER .NE. 3) THEN
+        IERR = 13
+        GO TO 900
+      ENDIF
+      IF (NREC .LT. 1 .OR. NREC .GT. N_CAPACITY) THEN
+        IERR = 14
+        GO TO 900
+      ENDIF
+      IF (NREC .NE. MAXI2) THEN
+        IERR = 14
+        GO TO 900
+      ENDIF
+      IF (NNODE_R .LT. 1 .OR. NNODE_R .GT. N_NODE_CAP) THEN
+        IERR = 41
+        GO TO 900
+      ENDIF
+      IF (RL_NPHYSD .GT. 0) THEN
+        IF (NREC .NE. RL_NPHYSD) THEN
+          IERR = 25
+          GO TO 900
+        ENDIF
+      ENDIF
+      IF (MRK .NE. RL_MRKB) THEN
+        IERR = 28
+        GO TO 900
+      ENDIF
+      IF (STEPW .LT. 1 .OR. INCW .LT. 1) THEN
+        IERR = 29
+        GO TO 900
+      ENDIF
+      READ(93, IOSTAT=IOS) ((SV_H_COMMITTED(I,KPT), I=1,NREC),
+     1                      KPT=1,4)
+      IF (IOS .NE. 0) THEN
+        IERR = 15
+        GO TO 900
+      ENDIF
+      READ(93, IOSTAT=IOS) (SV_PHASE_COMMITTED(I), I=1,NREC)
+      IF (IOS .NE. 0) THEN
+        IERR = 16
+        GO TO 900
+      ENDIF
+      READ(93, IOSTAT=IOS) (SV_E_FRAC_C(I), I=1,NREC)
+      READ(93, IOSTAT=IOS) (SV_E_ELAS_C(I), I=1,NREC)
+      READ(93, IOSTAT=IOS) (SV_PSI_F_C(I), I=1,NREC)
+      READ(93, IOSTAT=IOS) (SV_PSI_E_C(I), I=1,NREC)
+      IF (IOS .NE. 0) THEN
+        IERR = 16
+        GO TO 900
+      ENDIF
+      READ(93, IOSTAT=IOS) (IEID(I), I=1,NREC)
+      IF (IOS .NE. 0) THEN
+        IERR = 16
+        GO TO 900
+      ENDIF
+      READ(93, IOSTAT=IOS) (RL_ETYPE(I), I=1,NREC)
+      IF (IOS .NE. 0) THEN
+        IERR = 16
+        GO TO 900
+      ENDIF
+      READ(93, IOSTAT=IOS) (RL_CDIG_R(I), I=1,NREC)
+      IF (IOS .NE. 0) THEN
+        IERR = 17
+        GO TO 900
+      ENDIF
+      READ(93, IOSTAT=IOS) (DN_C(I), I=1,NNODE_R)
+      READ(93, IOSTAT=IOS) (D_LB_N(I), I=1,NNODE_R)
+      READ(93, IOSTAT=IOS) (D_UB_N(I), I=1,NNODE_R)
+      READ(93, IOSTAT=IOS) (ACT_L(I), I=1,NNODE_R)
+      READ(93, IOSTAT=IOS) (ACT_U(I), I=1,NNODE_R)
+      IF (IOS .NE. 0) THEN
+        IERR = 42
+        GO TO 900
+      ENDIF
+      READ(93, IOSTAT=IOS) ((CONN(I,KPT), I=1,NREC), KPT=1,4)
+      IF (IOS .NE. 0) THEN
+        IERR = 43
+        GO TO 900
+      ENDIF
+      READ(93, IOSTAT=IOS) (JTYPE_E(I), I=1,NREC)
+      IF (IOS .NE. 0) THEN
+        IERR = 43
+        GO TO 900
+      ENDIF
+      READ(93, IOSTAT=IOS) MAGIC2, MAXI2, IH_STORED, NEVAL, IH2
+      IF (IOS .NE. 0) THEN
+        IERR = 18
+        GO TO 900
+      ENDIF
+      IF (MAGIC2 .NE. 'A6CBSTATE_v3END') THEN
+        IERR = 21
+        GO TO 900
+      ENDIF
+      IF (MAXI2 .NE. NREC) THEN
+        IERR = 21
+        GO TO 900
+      ENDIF
+C     No trailing data is permitted after the trailer record.
+      READ(93, IOSTAT=IOS) MAGIC
+      IF (IOS .EQ. 0) THEN
+        IERR = 27
+        GO TO 900
+      ENDIF
+
+C     ---- phase element type and node count ------------------------
+      NBADN = 0
+      DO I=1, NREC
+        IF (JTYPE_E(I) .EQ. 1) THEN
+          NNODE_E(I) = 4
+        ELSE IF (JTYPE_E(I) .EQ. 3) THEN
+          NNODE_E(I) = 3
+        ELSE
+          NNODE_E(I) = 0
+          NBADN = NBADN + 1
+        ENDIF
+      ENDDO
+      IF (NBADN .GT. 0) THEN
+        IERR = 43
+        GO TO 900
+      ENDIF
+C     ---- connectivity range --------------------------------------
+      NBADN = 0
+      DO I=1, NREC
+        DO KPT=1, NNODE_E(I)
+          IF (CONN(I,KPT) .LT. 1 .OR. CONN(I,KPT) .GT. NNODE_R) THEN
+            NBADN = NBADN + 1
+          ENDIF
+        ENDDO
+        IF (NNODE_E(I) .EQ. 3 .AND. CONN(I,4) .NE. 0) NBADN = NBADN + 1
+      ENDDO
+      IF (NBADN .GT. 0) THEN
+        IERR = 43
+        GO TO 900
+      ENDIF
+
+C     ---- canonical nodal payload digest --------------------------
+      IH2_NOW = 0
+      IH2_NOW = IMIX8(IH2_NOW, INT(4321,8))
+      IH2_NOW = IMIX8(IH2_NOW, INT(NNODE_R,8))
+      IH2_NOW = IMIX8(IH2_NOW, INT(NREC,8))
+      DO I=1, NNODE_R
+        DV = DN_C(I)
+        IH2_NOW = IMIX8(IH2_NOW, IB)
+        DV = D_LB_N(I)
+        IH2_NOW = IMIX8(IH2_NOW, IB)
+        DV = D_UB_N(I)
+        IH2_NOW = IMIX8(IH2_NOW, IB)
+        IH2_NOW = IMIX8(IH2_NOW, INT(ACT_L(I),8))
+        IH2_NOW = IMIX8(IH2_NOW, INT(ACT_U(I),8))
+        IH2_NOW = IMIX8(IH2_NOW, INT(I,8))
+      ENDDO
+      IF (IH2_NOW .NE. IH2_STORED) THEN
+        IERR = 19
+        GO TO 900
+      ENDIF
+      IF (IH2 .NE. IH2_STORED) THEN
+        IERR = 19
+        GO TO 900
+      ENDIF
+C     ---- connectivity digest -------------------------------------
+      IH3 = 0
+      IH3 = IMIX8(IH3, INT(7654,8))
+      IH3 = IMIX8(IH3, INT(NREC,8))
+      DO I=1, NREC
+        IH3 = IMIX8(IH3, INT(JTYPE_E(I),8))
+        IH3 = IMIX8(IH3, INT(NNODE_E(I),8))
+        DO KPT=1, 4
+          IH3 = IMIX8(IH3, INT(CONN(I,KPT),8))
+        ENDDO
+      ENDDO
+      IF (IH3 .NE. IH3_STORED) THEN
+        IERR = 19
+        GO TO 900
+      ENDIF
+
+C     ---- value digest over the restored image --------------------
+      IH = 0
+      IH = IMIX8(IH, INT(12347,8))
+      IH = IMIX8(IH, INT(NREC,8))
+      IH = IMIX8(IH, INT(NNODE_R,8))
+      IH = IMIX8(IH, INT(STEPW,8))
+      IH = IMIX8(IH, INT(INCW,8))
+      IH = IMIX8(IH, INT(MRK,8))
+      IH = IMIX8(IH, INT(NPHYSD,8))
+      DO KPT=1, 4
+        DO I=1, NREC
+          DV = SV_H_COMMITTED(I, KPT)
+          IH = IMIX8(IH, IB)
+        ENDDO
+      ENDDO
+      DO I=1, NREC
+        DV = SV_PHASE_COMMITTED(I)
+        IH = IMIX8(IH, IB)
+      ENDDO
+      DO I=1, NREC
+        DV = SV_E_FRAC_C(I)
+        IH = IMIX8(IH, IB)
+        DV = SV_E_ELAS_C(I)
+        IH = IMIX8(IH, IB)
+        DV = SV_PSI_F_C(I)
+        IH = IMIX8(IH, IB)
+        DV = SV_PSI_E_C(I)
+        IH = IMIX8(IH, IB)
+      ENDDO
+      DO I=1, NREC
+        IH = IMIX8(IH, INT(RL_ETYPE(I),8))
+        IH = IMIX8(IH, RL_CDIG_R(I))
+        IH = IMIX8(IH, INT(I,8))
+        IH = IMIX8(IH, INT(JTYPE_E(I),8))
+      ENDDO
+      IH = IMIX8(IH, IH2_STORED)
+      IH = IMIX8(IH, IH3_STORED)
+      IH = IMIX8(IH, OB_ARTDIG)
+      IF (IH .NE. IH_STORED) THEN
+        IERR = 19
+        GO TO 900
+      ENDIF
+
+C     ---- unique element identities, element types, mesh digest ---
+      NBAD = 0
+      DO I=1, NREC
+        IF (IEID(I) .NE. I) NBAD = NBAD + 1
+      ENDDO
+      IF (NBAD .GT. 0) THEN
+        IERR = 22
+        GO TO 900
+      ENDIF
+      NBAD = 0
+      DO I=1, NREC
+        IF (RL_ETYPE(I) .NE. 1 .AND. RL_ETYPE(I) .NE. 2 .AND.
+     1      RL_ETYPE(I) .NE. 3 .AND. RL_ETYPE(I) .NE. 4 .AND.
+     2      RL_ETYPE(I) .NE. 8 .AND. RL_ETYPE(I) .NE. 12) THEN
+          NBAD = NBAD + 1
+        ENDIF
+      ENDDO
+      IF (NBAD .GT. 0) THEN
+        IERR = 23
+        GO TO 900
+      ENDIF
+      NBAD = 0
+      DO I=1, NREC
+        IF (RL_CDIG_R(I) .EQ. 0) NBAD = NBAD + 1
+      ENDDO
+      IF (NBAD .GT. 0) THEN
+        IERR = 24
+        GO TO 900
+      ENDIF
+      IF (NEVAL .NE. NREC) THEN
+        IERR = 24
+        GO TO 900
+      ENDIF
+
+C     ---- integrity screen: finite values, structural invariants,
+C     registered damage bounds on the committed nodal payload ------
+      NBAD = 0
+      DO KPT=1, 4
+        DO I=1, NREC
+          IF (.NOT. (SV_H_COMMITTED(I,KPT) .GE. 0.D0)) NBAD = NBAD+1
+          IF (SV_H_COMMITTED(I,KPT) .GT. 1.D100) NBAD = NBAD + 1
+        ENDDO
+      ENDDO
+      DO I=1, NREC
+        IF (.NOT. (SV_PHASE_COMMITTED(I) .GE. -1.D30)) NBAD = NBAD+1
+        IF (SV_PHASE_COMMITTED(I) .GT. 1.D30) NBAD = NBAD + 1
+        IF (.NOT. (SV_E_FRAC_C(I) .GE. 0.D0)) NBAD = NBAD + 1
+        IF (.NOT. (SV_E_ELAS_C(I) .GE. 0.D0)) NBAD = NBAD + 1
+        IF (.NOT. (SV_PSI_F_C(I) .GE. 0.D0)) NBAD = NBAD + 1
+        IF (.NOT. (SV_PSI_E_C(I) .GE. 0.D0)) NBAD = NBAD + 1
+      ENDDO
+      NBADN = 0
+      DO I=1, NNODE_R
+        IF (.NOT. (DN_C(I) .EQ. DN_C(I))) NBADN = NBADN + 1
+        IF (.NOT. (D_LB_N(I) .EQ. D_LB_N(I))) NBADN = NBADN + 1
+        IF (.NOT. (D_UB_N(I) .EQ. D_UB_N(I))) NBADN = NBADN + 1
+        IF (D_LB_N(I) .LT. 0.D0 .OR. D_LB_N(I) .GT. 1.D0) NBADN = 1
+        IF (D_UB_N(I) .LT. 0.D0 .OR. D_UB_N(I) .GT. 1.D0) NBADN = 1
+        IF (D_LB_N(I) .GT. D_UB_N(I)) NBADN = NBADN + 1
+        IF (DN_C(I) .LT. -1.D30 .OR. DN_C(I) .GT. 1.D30)
+     1    NBADN = NBADN + 1
+        IF (ACT_L(I) .NE. 0 .AND. ACT_L(I) .NE. 1) NBADN = NBADN + 1
+        IF (ACT_U(I) .NE. 0 .AND. ACT_U(I) .NE. 1) NBADN = NBADN + 1
+        IF (ACT_L(I) .EQ. 1 .AND. ACT_U(I) .EQ. 1) NBADN = NBADN + 1
+      ENDDO
+      IF (NBAD .GT. 0) THEN
+        IERR = 20
+        GO TO 900
+      ENDIF
+      IF (NBADN .GT. 0) THEN
+        IERR = 30
+        GO TO 900
+      ENDIF
+      CLOSE(93)
+
+C     ---- full-file byte accounting -------------------------------
+      INQUIRE(FILE=TRIM(FNAME), SIZE=NSZ, IOSTAT=IOS)
+      NEXP = 192 + 108*NREC + 32*NNODE_R + 36*MRK
+      IF (IOS .NE. 0) THEN
+        IERR = 26
+        RETURN
+      ENDIF
+      IF (NSZ .NE. NEXP) THEN
+        IERR = 26
+        RETURN
+      ENDIF
+C     ---- accepted restore: seed the trial images from the accepted
+C     committed images --------------------------------------------
+      DO I=1, NREC
+        SV_E_FRAC(I) = SV_E_FRAC_C(I)
+        SV_E_ELAS(I) = SV_E_ELAS_C(I)
+        SV_PSI_F(I)  = SV_PSI_F_C(I)
+        SV_PSI_E(I)  = SV_PSI_E_C(I)
+      ENDDO
+      OB_NNODE    = NNODE_R
+      OB_NELEM    = NREC
+      OB_DIG      = IH2_STORED
+      OB_CONNDIG  = IH3_STORED
+      OB_LOADED   = 1
+      OB_ACTIVE   = 1
+      OB_NSEEN    = 0
+      OB_NSEEN_E  = 0
+      OB_ATTEMPT  = 1
+      DO I=1, NNODE_R
+        DN_T(I)   = DN_C(I)
+        NCOV(I)   = 0
+        NACC(I)   = 0
+        REAC_N(I) = 0.D0
+      ENDDO
+      DO I=1, NREC
+        EEVAL(I) = 0
+      ENDDO
+      RL_NREC   = NREC
+      RL_WSTEP  = STEPW
+      RL_WINC   = INCW
+      RL_WT1    = TW1
+      RL_WT2    = TW2
+      RL_SDIG   = IH
+      RL_SBYTES = NSZ
+      RL_NEVAL  = NEVAL
+      RETURN
+  900 CONTINUE
+      CLOSE(93)
+      RETURN
+      END
+

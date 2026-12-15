@@ -1,0 +1,320 @@
+C ======================================================================
+C A6 EXP_V1 accepted-terminal-state snapshot (v3, sequential unformatted)
+C   rec  1  header  : A6CBSTATE_v3, 3, NNODE, NREC, MAXIDX, STEP, INC,
+C                     MRK, NPHYSD, T_STEP, T_TOTAL, HOLD_JOB,
+C                     OBSTACLE_DIGEST, CONNECTIVITY_DIGEST,
+C                     OBSTACLE_ARTIFACT_DIGEST
+C   rec  2  H       : ((SV_H_COMMITTED(I,KPT), I=1,NREC), KPT=1,4)
+C   rec  3  d       : (SV_PHASE_COMMITTED(I), I=1,NREC)
+C   rec  4  E_frac  : (SV_E_FRAC_C(I), I=1,NREC)
+C   rec  5  E_elas  : (SV_E_ELAS_C(I), I=1,NREC)
+C   rec  6  psi_f   : (SV_PSI_F_C(I), I=1,NREC)
+C   rec  7  psi_e   : (SV_PSI_E_C(I), I=1,NREC)
+C   rec  8  element identity  : (I, I=1,NREC)
+C   rec  9  element type mask : (RL_ETYPE(I), I=1,NREC)
+C  rec 10  mesh digest       : (RL_CDIG(I), I=1,NREC)
+C  rec 11  COMMITTED NODAL PHASE  : (DN_C(I), I=1,NNODE)
+C  rec 12  PERSISTENT OBSTACLE    : (D_LB_N(I), I=1,NNODE)
+C  rec 13  REGISTERED UPPER BOUND : (D_UB_N(I), I=1,NNODE)
+C  rec 14  committed active set   : (ACT_L(I), I=1,NNODE)
+C  rec 15  committed active set   : (ACT_U(I), I=1,NNODE)
+C  rec 16  LOCAL-TO-GLOBAL CONNECTIVITY
+C          : ((CONN(I,KPT), I=1,NREC), KPT=1,4)
+C  rec 17  PHASE ELEMENT TYPE     : (JTYPE_E(I), I=1,NREC)
+C  rec 18  trailer : A6CBSTATE_v3END, NREC, DIGEST, NEVAL, OB_DIG
+C   expected file bytes = 192 + 108*NELEM + 32*NNODE + 36*MRK
+C ======================================================================
+      SUBROUTINE IWRITE_SNAPSHOT
+C     RC03-E / EXP_V1: publish the ACCEPTED COMMITTED terminal state.
+C     Only committed images are written - never trial state, never SVARS.
+C     The payload is re-read and re-validated BEFORE the receipt manifest
+C     is written.
+      INCLUDE 'ABA_PARAM.INC'
+      PARAMETER (N_CAPACITY=150000)
+      PARAMETER (N_NODE_CAP=200000)
+      DOUBLE PRECISION SV_PHASE_COMMITTED(N_CAPACITY)
+      DOUBLE PRECISION SV_PHASE_TRIAL(N_CAPACITY)
+      DOUBLE PRECISION SV_H_COMMITTED(N_CAPACITY,4)
+      DOUBLE PRECISION SV_H_TRIAL(N_CAPACITY,4)
+      DOUBLE PRECISION SV_E_FRAC(N_CAPACITY)
+      DOUBLE PRECISION SV_E_ELAS(N_CAPACITY)
+      DOUBLE PRECISION SV_PSI_F(N_CAPACITY)
+      DOUBLE PRECISION SV_PSI_E(N_CAPACITY)
+      COMMON /CB_STATE_TRANS/ SV_PHASE_COMMITTED, SV_PHASE_TRIAL,
+     1                        SV_H_COMMITTED, SV_H_TRIAL,
+     2                        SV_E_FRAC, SV_E_ELAS,
+     3                        SV_PSI_F, SV_PSI_E
+      INTEGER RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD, RL_MRKB,
+     1        RL_NEVAL, RL_LASTK, RL_SBYTES
+      COMMON /CB_RLC2/ RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD,
+     1        RL_MRKB, RL_NEVAL, RL_LASTK, RL_SBYTES
+      INTEGER RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
+     1        RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
+      COMMON /CB_RLC/ RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
+     1       RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
+      DOUBLE PRECISION RL_WT1, RL_WT2
+      COMMON /CB_RLC_T/ RL_WT1, RL_WT2
+      INTEGER RL_SEEN(N_CAPACITY), RL_ETYPE(N_CAPACITY)
+      COMMON /CB_RLC_I4/ RL_SEEN, RL_ETYPE
+      INTEGER*8 RL_CDIG(N_CAPACITY), RL_CDIG_R(N_CAPACITY)
+      COMMON /CB_RLC_I8/ RL_CDIG, RL_CDIG_R
+      CHARACTER*64 RL_JOB, RL_PRED
+      CHARACTER*512 RL_PREDDIR
+      COMMON /CB_RLC_C/ RL_JOB, RL_PRED, RL_PREDDIR
+      INTEGER*8 RL_SDIG
+      COMMON /CB_RLC_I8B/ RL_SDIG
+      DOUBLE PRECISION SV_E_FRAC_C(N_CAPACITY)
+      DOUBLE PRECISION SV_E_ELAS_C(N_CAPACITY)
+      DOUBLE PRECISION SV_PSI_F_C(N_CAPACITY)
+      DOUBLE PRECISION SV_PSI_E_C(N_CAPACITY)
+      COMMON /CB_STATE_COMMIT/ SV_E_FRAC_C, SV_E_ELAS_C,
+     1                        SV_PSI_F_C, SV_PSI_E_C
+@@OBS_COMMONS@@      INTEGER I, KPT, MAXI, IOS, L_OUTDIR, NSZ, NEVAL, NEXP, IERR
+      INTEGER*8 IH, IH2, IH3, IMIX8, IB
+      DOUBLE PRECISION DV
+      EQUIVALENCE (DV, IB)
+      CHARACTER*16 MAGIC, MAGIC2
+      CHARACTER*512 OUTDIR_STR, FNAME, SNAPF, RECF, RECT
+
+      IF (RL_STAGE .NE. 1) RETURN
+      IF (RL_MODE .NE. 1) THEN
+        WRITE(7,*) 'A6-SNAPSHOT: not a FRESH lifecycle; no snapshot'
+        RETURN
+      ENDIF
+      IF (RL_SNAPDONE .NE. 0) THEN
+        WRITE(7,*) 'A6-SNAPSHOT: already published; refusing rewrite'
+        RETURN
+      ENDIF
+      IF (IRCPT_PRESENT(0) .EQ. 1) THEN
+        RL_FAIL  = 57
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-SNAPSHOT: a receipt manifest is already ',
+     1    'present; refusing to overwrite the publication token'
+        RETURN
+      ENDIF
+      IF (RL_WSTEP .LT. 1 .OR. RL_WINC .LT. 1) THEN
+        RL_FAIL  = 44
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-SNAPSHOT: no accepted increment; refused'
+        RETURN
+      ENDIF
+      MAXI = RL_MAXIDX
+      IF (MAXI .LT. 1) THEN
+        RL_FAIL  = 41
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-SNAPSHOT: no element ever evaluated; refused'
+        RETURN
+      ENDIF
+      IF (MAXI .GT. N_CAPACITY) THEN
+        RL_FAIL  = 42
+        RL_ARMED = 1
+        RETURN
+      ENDIF
+      IF (RL_NPHYSD .GT. 0) THEN
+        IF (MAXI .NE. RL_NPHYSD) THEN
+          RL_FAIL  = 45
+          RL_ARMED = 1
+          WRITE(7,*) 'A6-SNAPSHOT: incomplete element coverage, ',
+     1      'maxidx=', MAXI, ' declared_nphys=', RL_NPHYSD
+          RETURN
+        ENDIF
+      ENDIF
+      NEVAL = 0
+      DO I=1, MAXI
+        IF (RL_CDIG(I) .NE. 0) NEVAL = NEVAL + 1
+      ENDDO
+      IF (NEVAL .NE. MAXI) THEN
+        RL_FAIL  = 46
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-SNAPSHOT: unevaluated physical elements, ',
+     1    'evaluated=', NEVAL, ' maxidx=', MAXI
+        RETURN
+      ENDIF
+C     ---- EXP_V1: the committed nodal payload must be complete -------
+      IF (OB_ACTIVE .NE. 1 .OR. OB_LOADED .NE. 1) THEN
+        RL_FAIL  = 91
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-SNAPSHOT: no authenticated nodal obstacle to ',
+     1    'publish'
+        RETURN
+      ENDIF
+      IF (OB_NNODE .LT. 1) THEN
+        RL_FAIL  = 91
+        RL_ARMED = 1
+        RETURN
+      ENDIF
+      IF (OB_NSEEN .NE. OB_NNODE .OR. OB_NSEEN_E .NE. OB_NELEM) THEN
+        RL_FAIL  = 92
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-SNAPSHOT: incomplete accepted nodal coverage, ',
+     1    'nseen=', OB_NSEEN, ' nnode=', OB_NNODE, ' eseen=',
+     2    OB_NSEEN_E, ' nelem=', OB_NELEM
+        RETURN
+      ENDIF
+C     ---- canonical nodal payload digest ----------------------------
+      IH2 = 0
+      IH2 = IMIX8(IH2, INT(4321,8))
+      IH2 = IMIX8(IH2, INT(OB_NNODE,8))
+      IH2 = IMIX8(IH2, INT(OB_NELEM,8))
+      DO I=1, OB_NNODE
+        DV = DN_C(I)
+        IH2 = IMIX8(IH2, IB)
+        DV = D_LB_N(I)
+        IH2 = IMIX8(IH2, IB)
+        DV = D_UB_N(I)
+        IH2 = IMIX8(IH2, IB)
+        IH2 = IMIX8(IH2, INT(ACT_L(I),8))
+        IH2 = IMIX8(IH2, INT(ACT_U(I),8))
+        IH2 = IMIX8(IH2, INT(I,8))
+      ENDDO
+C     ---- connectivity digest --------------------------------------
+      IH3 = 0
+      IH3 = IMIX8(IH3, INT(7654,8))
+      IH3 = IMIX8(IH3, INT(OB_NELEM,8))
+      DO I=1, OB_NELEM
+        IH3 = IMIX8(IH3, INT(JTYPE_E(I),8))
+        IH3 = IMIX8(IH3, INT(NNODE_E(I),8))
+        DO KPT=1, 4
+          IH3 = IMIX8(IH3, INT(CONN(I,KPT),8))
+        ENDDO
+      ENDDO
+C     ---- value digest over the ACCEPTED COMMITTED image only ------
+      IH = 0
+      IH = IMIX8(IH, INT(12347,8))
+      IH = IMIX8(IH, INT(MAXI,8))
+      IH = IMIX8(IH, INT(OB_NNODE,8))
+      IH = IMIX8(IH, INT(RL_WSTEP,8))
+      IH = IMIX8(IH, INT(RL_WINC,8))
+      IH = IMIX8(IH, INT(RL_MRKB,8))
+      IH = IMIX8(IH, INT(RL_NPHYSD,8))
+      DO KPT=1, 4
+        DO I=1, MAXI
+          DV = SV_H_COMMITTED(I, KPT)
+          IH = IMIX8(IH, IB)
+        ENDDO
+      ENDDO
+      DO I=1, MAXI
+        DV = SV_PHASE_COMMITTED(I)
+        IH = IMIX8(IH, IB)
+      ENDDO
+      DO I=1, MAXI
+        DV = SV_E_FRAC_C(I)
+        IH = IMIX8(IH, IB)
+        DV = SV_E_ELAS_C(I)
+        IH = IMIX8(IH, IB)
+        DV = SV_PSI_F_C(I)
+        IH = IMIX8(IH, IB)
+        DV = SV_PSI_E_C(I)
+        IH = IMIX8(IH, IB)
+      ENDDO
+      DO I=1, MAXI
+        IH = IMIX8(IH, INT(RL_ETYPE(I),8))
+        IH = IMIX8(IH, RL_CDIG(I))
+        IH = IMIX8(IH, INT(I,8))
+        IH = IMIX8(IH, INT(JTYPE_E(I),8))
+      ENDDO
+      IH = IMIX8(IH, IH2)
+      IH = IMIX8(IH, IH3)
+      IH = IMIX8(IH, OB_ARTDIG)
+      OB_DIG = IH2
+      OB_CONNDIG = IH3
+
+      CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)
+      SNAPF = TRIM(OUTDIR_STR(1:L_OUTDIR)) //
+     1        '/cb_committed_state_v3.bin'
+      FNAME = TRIM(SNAPF)
+      MAGIC  = 'A6CBSTATE_v3'
+      MAGIC2 = 'A6CBSTATE_v3END'
+      OPEN(UNIT=93, FILE=TRIM(FNAME), FORM='UNFORMATTED',
+     1     STATUS='REPLACE', ACTION='WRITE', IOSTAT=IOS)
+      IF (IOS .NE. 0) THEN
+        RL_FAIL  = 43
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-SNAPSHOT: open failed, IOSTAT=', IOS
+        RETURN
+      ENDIF
+      WRITE(93) MAGIC, 3, OB_NNODE, MAXI, MAXI, RL_WSTEP, RL_WINC,
+     1          RL_MRKB, RL_NPHYSD, RL_WT1, RL_WT2, RL_JOB,
+     2          IH2, IH3, OB_ARTDIG
+      WRITE(93) ((SV_H_COMMITTED(I,KPT), I=1,MAXI), KPT=1,4)
+      WRITE(93) (SV_PHASE_COMMITTED(I), I=1,MAXI)
+      WRITE(93) (SV_E_FRAC_C(I), I=1,MAXI)
+      WRITE(93) (SV_E_ELAS_C(I), I=1,MAXI)
+      WRITE(93) (SV_PSI_F_C(I), I=1,MAXI)
+      WRITE(93) (SV_PSI_E_C(I), I=1,MAXI)
+      WRITE(93) (I, I=1,MAXI)
+      WRITE(93) (RL_ETYPE(I), I=1,MAXI)
+      WRITE(93) (RL_CDIG(I), I=1,MAXI)
+      WRITE(93) (DN_C(I), I=1,OB_NNODE)
+      WRITE(93) (D_LB_N(I), I=1,OB_NNODE)
+      WRITE(93) (D_UB_N(I), I=1,OB_NNODE)
+      WRITE(93) (ACT_L(I), I=1,OB_NNODE)
+      WRITE(93) (ACT_U(I), I=1,OB_NNODE)
+      WRITE(93) ((CONN(I,KPT), I=1,MAXI), KPT=1,4)
+      WRITE(93) (JTYPE_E(I), I=1,MAXI)
+      WRITE(93) MAGIC2, MAXI, IH, NEVAL, IH2
+      CLOSE(93)
+
+C     ---- full-file byte accounting ---------------------------------
+      INQUIRE(FILE=TRIM(FNAME), SIZE=NSZ, IOSTAT=IOS)
+      NEXP = 192 + 108*MAXI + 32*OB_NNODE + 36*RL_MRKB
+      IF (IOS .NE. 0) GO TO 810
+      IF (NSZ .NE. NEXP) GO TO 810
+C     ---- re-read and re-validate the payload BEFORE publication ---
+      CALL IREAD_SNAPSHOT(FNAME, IERR)
+      IF (IERR .NE. 0) THEN
+        RL_FAIL  = 49
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-SNAPSHOT: payload re-validation failed, code=',
+     1    IERR
+        RETURN
+      ENDIF
+      RECF = TRIM(OUTDIR_STR(1:L_OUTDIR)) //
+     1       '/cb_hold_receipt_v3.manifest'
+      RECT = TRIM(RECF) // '.tmp'
+      CALL IWRITE_RECEIPT(RECT, IH, MAXI, NSZ)
+      IF (RL_FAIL .NE. 0) RETURN
+      CALL IREAD_RECEIPT(RECT, IERR)
+      IF (IERR .NE. 0) THEN
+        RL_FAIL  = 62
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-SNAPSHOT: temporary receipt failed ',
+     1    'self-authentication, code=', IERR
+        RETURN
+      ENDIF
+      CALL ICOPY_TEXT(RECT, RECF, IERR)
+      IF (IERR .NE. 0) THEN
+        RL_FAIL  = 63
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-SNAPSHOT: receipt publication copy failed, ',
+     1    'code=', IERR
+        RETURN
+      ENDIF
+      CALL IREAD_RECEIPT(RECF, IERR)
+      IF (IERR .NE. 0) THEN
+        RL_FAIL  = 63
+        RL_ARMED = 1
+        WRITE(7,*) 'A6-SNAPSHOT: final receipt failed ',
+     1    're-authentication, code=', IERR
+        RETURN
+      ENDIF
+      RL_SNAPDONE = 1
+      RL_NWRITE   = RL_NWRITE + 1
+      RL_SDIG     = IH
+      RL_SBYTES   = NSZ
+      RL_NEVAL    = NEVAL
+      WRITE(7, 90) MAXI, RL_WSTEP, RL_WINC, IH
+   90 FORMAT('A6-SNAPSHOT: wrote accepted committed state records=',I8,
+     1       ' step=',I4,' inc=',I6,' digest=',Z16.16)
+      WRITE(7, 91) NSZ, RL_MRKB, OB_NNODE, IH2
+   91 FORMAT('A6-SNAPSHOT: published bytes=',I12,' marker_bytes=',I4,
+     1       ' nnode=',I8,' obstacle_digest=',Z16.16)
+      RETURN
+  810 CONTINUE
+      RL_FAIL  = 47
+      RL_ARMED = 1
+      WRITE(7,*) 'A6-SNAPSHOT: byte size mismatch, size=', NSZ,
+     1    ' expected=', NEXP
+      RETURN
+      END
+

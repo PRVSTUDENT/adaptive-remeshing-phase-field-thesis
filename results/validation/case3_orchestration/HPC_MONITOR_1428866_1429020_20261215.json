@@ -1,0 +1,75 @@
+{
+ "record": "HPC_MONITOR_AUTHENTICATION_1428866_1429020",
+ "observed_at": "2026-12-15T19:03:44+01:00",
+ "method": "scripts/hpc guarded wrapper .agents/scripts/Invoke-GuardedSsh.ps1 read-only qstat -f",
+ "pbs_consumed_this_check": 0,
+ "action_taken": "NONE_READ_ONLY_MONITOR_ONLY",
+ "jobs": {
+  "1428866.mmaster02": {
+   "job_name": "C3_B45K_RIKS_SOLVE",
+   "owner": "pr21vyci@mlogin01.cluster",
+   "job_state": "Q",
+   "substate": 10,
+   "queue": "normal_imfdfkmq",
+   "server": "mmaster02",
+   "ctime": "Tue Dec 15 13:56:21 2026",
+   "mtime": "Tue Dec 15 13:56:22 2026",
+   "qtime": "Tue Dec 15 13:56:21 2026",
+   "resources": {
+    "ncpus": 1,
+    "mem": "16gb",
+    "nodect": 1,
+    "walltime": "08:00:00"
+   },
+   "submit_arguments": "-q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/submit_C3_B45K_RIKS_SOLVE.pbs",
+   "scheduler_comment": "Not Running: Placement set is too small: Insufficient amount of resource: Qlist (normal_imfdfkmq != adminq,gpuq,longq,mediumq,shortq,normal_imfdcpuq,testq,normal_stofatq,qpulongq,gpulongq,teachingq)",
+   "authenticated_against": {
+    "dc_submission_receipt": {
+     "path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/DC_SUBMISSION_RECEIPT.json",
+     "sha256": "A2BD7553AC337C1FA5EBFB20731CEBE265B4DD773895A91AEBC953792E576997"
+    },
+    "b45k_allowance_consumed": 1,
+    "decision": "MATCHES_ORCH49_DEPLOYMENT_AND_SINGLE_SUBMISSION; DO_NOT_CANCEL_DUPLICATE_OR_RESUBMIT"
+   }
+  },
+  "1429020.mmaster02": {
+   "job_name": "c3_c07q_a1_s1_hold_dc",
+   "owner": "pr21vyci@mlogin01.cluster",
+   "job_state": "Q",
+   "substate": 10,
+   "queue": "normal_imfdfkmq",
+   "server": "mmaster02",
+   "ctime": "Tue Dec 15 17:12:00 2026",
+   "mtime": "Tue Dec 15 17:12:02 2026",
+   "qtime": "Tue Dec 15 17:12:01 2026",
+   "resources": {
+    "ncpus": 1,
+    "mem": "16gb",
+    "nodect": 1,
+    "walltime": "00:30:00"
+   },
+   "submit_arguments": "-q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_a6_v4_stage1/submit_M1_RC03V4_S1_HOLD_DC.pbs",
+   "scheduler_comment": "Not Running: Placement set is too small: Insufficient amount of resource: Qlist (normal_imfdfkmq != adminq,gpuq,longq,mediumq,shortq,normal_imfdcpuq,testq,normal_stofatq,qpulongq,gpulongq,teachingq)",
+   "authenticated_against": {
+    "orch59_submission_receipt": {
+     "path": "results/validation/case3_orchestration/agent3_stage1_integration_v3/deployment_20261215/STAGE1_SUBMISSION_RECEIPT_ORCH59.json",
+     "sha256": "25388A6A132E40ADE47CDF4D32B0E724ACE04BD633B7AB4AA4A3F383517F5162"
+    },
+    "corrected_manifest_v2": {
+     "path": "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V2.json",
+     "sha256": "D13321FFDC47724E5715760B10DF168F45CD31ACAE2AAD89786075E64D17F049"
+    },
+    "original_manifest_v1_preserved": {
+     "path": "models/pandey_kumar_mode1/332_rc03v4_stage1_hold_dc/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V1.json",
+     "sha256": "6F8A16DA483B886FC6EF132B75C4DAA92CB1830DBD5BEDA8A6F5CE07262CA344"
+    },
+    "manifest_bound_sha256_in_receipt": "D13321FFDC47724E5715760B10DF168F45CD31ACAE2AAD89786075E64D17F049",
+    "receipt_manifest_sha256_match": true,
+    "stage1_pbs_allowance_consumed": 1,
+    "remaining_stage1_allowance": 0,
+    "decision": "MATCHES_ORCH59_CORRECTED_RELEASE; DO_NOT_CANCEL_DUPLICATE_OR_RESUBMIT"
+   }
+  }
+ },
+ "master_goal_status": "OPEN"
+}

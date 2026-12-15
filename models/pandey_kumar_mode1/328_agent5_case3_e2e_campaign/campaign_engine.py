@@ -33,7 +33,39 @@ import json
 import math
 import os
 import re
+import sys
 import time
+
+_ENGINE_DIR = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_REPO_ROOT = os.path.abspath(os.path.join(_ENGINE_DIR, "..", "..", ".."))
+
+
+def _operative_dependency_module():
+    try:
+        import operative_irreversibility_dependency as oid
+        return oid
+    except ImportError:
+        if _ENGINE_DIR not in sys.path:
+            sys.path.insert(0, _ENGINE_DIR)
+        import operative_irreversibility_dependency as oid
+        return oid
+
+
+def operative_dependency_for_env(env, repo_root=None):
+    """ORCH57 Agent-5 dependency gate (IRR-T12).
+
+    Explicit offline synthetic fixtures declare ``offline_synthetic: True``
+    and are exempt from the physical-release qualification gate; any real
+    campaign envelope must otherwise present authenticated NATIVE evidence
+    for operative obstacle, committed history and enforceable hold interface.
+    """
+    if env.get("offline_synthetic") is True:
+        return {"qualified": True, "issues": [],
+                "skipped": "EXPLICIT_OFFLINE_SYNTHETIC_FIXTURE"}
+    oid = _operative_dependency_module()
+    return oid.evaluate_operative_irreversibility_dependency(
+        repo_root=repo_root or env.get("repository_root") or DEFAULT_REPO_ROOT,
+        qualifications=env.get("operative_irreversibility_qualifications"))
 
 # ---- states ----
 PENDING_STATES = ("INIT", "DC_PENDING", "SOLVE_PENDING", "HARVEST_PENDING", "HOLD_PENDING")
@@ -979,6 +1011,11 @@ class Case3CampaignOrchestrator(object):
         self.ckpt = CampaignCheckpoint(campaign_root)
         self.cycle_fn = cycle_fn
         self.issues = []
+        self.operative_dependency = operative_dependency_for_env(
+            self.env, repo_root=self.env.get("repository_root"))
+
+    def evaluate_operative_dependency(self):
+        return self.operative_dependency
 
     # ---- budget (A5-02, ORCH42-09 phase-based) ----
     def _budget(self):
@@ -1040,6 +1077,11 @@ class Case3CampaignOrchestrator(object):
             raise ValueError("JOB_KIND_UNREGISTERED: %r" % (kind,))
         if phase not in SOLVE_PHASES:
             raise ValueError("JOB_PHASE_REQUIRED: %s requires phase in %r" % (kind, SOLVE_PHASES))
+        dep = self.evaluate_operative_dependency()
+        if not dep.get("qualified"):
+            oid = _operative_dependency_module()
+            raise oid.OperativeIrreversibilityDependencyError(
+                dep.get("issues", []))
         if kind == "SOLVE":
             pre_issues = evaluate_solve_preconditions(preconditions, self.env, phase)
             if pre_issues:
@@ -1193,6 +1235,16 @@ class Case3CampaignOrchestrator(object):
             st["campaign_started_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             self.ckpt.save_state(st)
         run_t0 = time.time()
+        dep = self.evaluate_operative_dependency()
+        if not dep.get("qualified"):
+            st["state"] = "TERMINATED_GATE_FAILED"
+            st["terminal_reason"] = (dep.get("issues") or [
+                {"category": "OPERATIVE_IRREVERSIBILITY_DEPENDENCY_UNQUALIFIED",
+                 "detail": "shared operative interface unqualified"}])[0]
+            st["operative_irreversibility_dependency"] = dep
+            self.issues.extend(dep.get("issues", []))
+            self.ckpt.save_state(st)
+            return st, st["history"]
         limit = min(max_cycles or self.env["max_cycles"], self.env["max_cycles"])
         donor = st.get("accepted_donor_bundle") or initial_donor
         while self._envelope_left(st) and st["cycle"] < limit:

@@ -36,7 +36,11 @@ SOURCE_DECK_REL = ('models/pandey_kumar_mode1/325_c22_restart_investigation/pros
                    'PK_METHOD_C_CASE3_CYCLE7.inp')
 V4_SOURCE_REL = ('models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03_v4/'
                  'f42_mixed_uel_restart_aware_rc03_v4.for')
-NOTIFY_REL = 'scripts/hpc/notify_mode1_submitted.sh'
+NOTIFY_REL = 'scripts/hpc/notifications/job_notifications.sh'
+NOTIFY_LIBRARY_SHA = '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11'
+NOTIFY_SUBMISSION_WRAPPER_REL = 'scripts/hpc/notify_mode1_submitted.sh'
+NOTIFY_SUBMISSION_WRAPPER_SHA = (
+    '8ABC7893D5BD3CEC9937DC3FB462CC8C7ACC9CDFC5F9411F02BA3403A778C833')
 FROZEN_UEL_REL = ('models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/'
                   'f42_mixed_uel.for')
 
@@ -168,7 +172,22 @@ def build_manifest(pbs_sha256=None, notify_sha256=None):
     if pbs_sha256 is None:
         pbs_sha256 = sha_file(QDIR / 'staged' / PBS_NAME)
     if notify_sha256 is None:
-        notify_sha256 = sha_file(REPO / NOTIFY_REL)
+        # ORCH59 minimal regression prevention: the manifest-bound
+        # job_notifications.sh is the notification FUNCTION LIBRARY (sourced by
+        # the PBS script), never the argument-dependent submission wrapper
+        # notify_mode1_submitted.sh (which the controller installs separately).
+        lib_sha = sha_file(REPO / NOTIFY_REL)
+        if lib_sha != NOTIFY_LIBRARY_SHA:
+            raise ValueError(
+                'notification library identity mismatch: ' + lib_sha)
+        wrapper_path = REPO / NOTIFY_SUBMISSION_WRAPPER_REL
+        if wrapper_path.is_file():
+            wrapper_sha = sha_file(wrapper_path)
+            if wrapper_sha == lib_sha or wrapper_sha != NOTIFY_SUBMISSION_WRAPPER_SHA:
+                raise ValueError(
+                    'notification interfaces are not distinct: wrapper=' +
+                    wrapper_sha)
+        notify_sha256 = lib_sha
 
     sci_contract = a6.get('execution_mode_contract') or {}
     required_four = list(sci_contract.get('required_files_four') or [])
