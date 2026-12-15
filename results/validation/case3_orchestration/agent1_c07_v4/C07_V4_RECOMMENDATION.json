@@ -1,0 +1,28 @@
+{
+  "record": "C07_V4_RECOMMENDATION",
+  "operation_id": "C07_CONSTRAINED_COMMON_COORDINATE_TRANSFER_CORRECTION_V4",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "findings": {
+    "baseline_failure": "Baseline accepted C06->C07 transfer fails the registered 1e-7 common-coordinate no-healing gate: M1 donor nodes min -0.0814870 (5257 violations), M3 quad GPs min -0.0401918 (21616 violations and 21615 by our float summation), M4 tri points min -0.0154966 (133), M5 min -0.0794217, M6 min -0.0154966, M7 min -0.0794217; M2 receiver nodes pass (0 violations, min -1.24e-10).",
+    "constrained_projection_exists": "Yes. Minimising the maximum nodal damage inflation subject to the complete registered audit set plus dense5/dense9 continuum grids yields 0 violations on M1..M7 and on both dense grids, with optimal maximum nodal inflation 0.10938384 and area-weighted total inflation 1.47384 mm^2.",
+    "honest_inflation": "Artificial damage inflation is significant in the crack wake: 8 nodes > +0.10, 198 > +0.05, 900 > +0.01, 12317 nodes raised at all; peak +0.10938384 (d 0.7059 -> 0.8153 at node 54). Fracture energy functional +0.006396 kN*mm (+5.42% baseline; +5.18% of recorded donor terminal 0.12359148). Degraded stiffness proxy int g(d) dA decreases 7173.49 -> 7171.64 (-0.026%).",
+    "registered_target": "TARGET ACHIEVED on the complete canonical audit set M1..M7 (0 violations, min delta >= -9.8e-11) with the 1e-7 tolerance used as a positive margin; M8 informational remains violating (min -0.096).",
+    "continuum_qualification": "Not continuum-certified. 21x21 local refinement of the 300 quads + 200 tris with smallest dense9 delta still shows dips to -1.37e-3 (V4_Linf) / -1.19e-3 (V4_L1) at unsampled coordinates. The registered criterion is a finite-sample criterion; exact continuum-wide irreversibility at 1e-7 on the fixed receiver piecewise-bilinear/linear space would require adaptive local-minimum constraint generation or a mesh/transfer-space correction (local wake refinement or higher-order dominating operator).",
+    "physical_qualification_caveat": "Under frozen UEL CE8D5EDC the cold start reads ONLY the history H from SVARS (quads 9..12, triangles 7,8,9 consumed at KPT=1=SVARS 7); the damage SVARS are overwritten by the UEL and do NOT initialise the phase DOF.  Therefore the constrained damage correction changes only the serialized diagnostic damage field (d_avg/deg) and the common-coordinate audit field; the C07 solver trajectory is controlled by H.  The V4 candidate is solver-behaviour-equivalent to the v3 triangle-corrected candidate C43DFCFB..., which is preserved unchanged."
+  },
+  "recommendation": {
+    "decision": "DO NOT PHYSICALLY QUALIFY C07 YET. Mark the V4 candidate PREPARED_ONLY and send the inflation quantification and the UEL consumption-path finding to independent review.",
+    "option_A_if_registered_gate_retained_on_the_transferred_damage_field": "The prepared candidate satisfies the complete registered canonical audit set M1..M7 with 0 violations at a quantified, non-hidden inflation cost (peak nodal +0.10938; energy +5.4% baseline). It also passes dense5/dense9. Accept only with the inflation explicitly recorded and with the continuum residual disclosed.",
+    "option_B_if_continuum_wide_irreversibility_required": "INFEASIBLE to certify at 1e-7 on the fixed receiver mesh by finite sampling alone; the exact remaining mathematical blocker is the continuum infimum of the piecewise FE difference field. Proposal for review: (i) localized receiver mesh refinement in the crack wake core (reduce interpolation error), or (ii) a conservative dominating transfer operator with a certified Lipschitz/curvature margin, or (iii) an adaptive constraint-generation loop with a certified lower bound gap. All require a new mesh/deck release and are NOT performed here.",
+    "option_C_physical_qualification_of_the_H_path": "Given that the frozen UEL consumes only H, the physically operative transfer irreversibility is the history transfer (convex_clamp H field, currently TRIAL_PROXY provenance). Review should decide whether the registered 1e-7 damage gate is intended to bind the diagnostic damage artifact or the cold-start phase equilibrium d(H); no criterion was changed here.",
+    "blockers": [
+      "continuum-wide irreversibility at 1e-7 not certified on the fixed receiver space",
+      "artificial damage inflation peak +0.1094 / energy +5.4% requires explicit review acceptance",
+      "frozen UEL cold start consumes only H, so the damage-field gate is a diagnostic-artifact gate",
+      "history provenance remains TRIAL_PROXY",
+      "immutable deck triangle-16256 history defect remains; candidate only PREPARED_ONLY",
+      "no datacheck/solve submitted; separate bounded release required for any execution"
+    ]
+  }
+}

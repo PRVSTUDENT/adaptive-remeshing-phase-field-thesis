@@ -1,0 +1,2428 @@
+{
+  "record": "C07_V4_FAILURE_LOCALIZATION_MAP",
+  "operation_id": "C07_CONSTRAINED_COMMON_COORDINATE_TRANSFER_CORRECTION_V4",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "provenance": {
+    "donor_state": {
+      "path_local": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\C06_terminal_state.json",
+      "path_repo": null,
+      "note": "Authentic C06 terminal state JSON (job 1428721), the same file referenced by the v3 audit (it lives outside the repository tree; the v3 scripts also point to it via C07_DONOR_STATE / default scratchpad path).",
+      "sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "sha256_expected": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "hash_match": true
+    },
+    "receiver_deck": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+      "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+      "sha256_expected": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+      "hash_match": true
+    },
+    "receiver_phys_mesh": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7_PHYS.inp",
+      "sha256": "0BE1B66C77EA92E0A6707DA0BF8880A5F3F01F88069893051032781105ADD64F",
+      "sha256_expected": "0BE1B66C77EA92E0A6707DA0BF8880A5F3F01F88069893051032781105ADD64F",
+      "hash_match": true
+    },
+    "donor_deck": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE6.inp",
+      "sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0"
+    },
+    "frozen_uel": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "sha256_expected": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "hash_match": true
+    },
+    "orchestrator_290": {
+      "path": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+      "sha256": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1",
+      "sha256_expected": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1",
+      "hash_match": true
+    },
+    "prior_v3_artifacts": {
+      "v3_canonical_definitions": {
+        "path": "results/validation/case3_orchestration/agent1_c07/C07_CANONICAL_REGISTERED_ACCEPTANCE_DEFINITIONS.json",
+        "sha256": "888B99A31B73C73FE360C789D7CE3011FD5BC0E743F667CA65B5BD01147260FD",
+        "sha256_expected": "888B99A31B73C73FE360C789D7CE3011FD5BC0E743F667CA65B5BD01147260FD",
+        "exists": true,
+        "hash_match": true
+      },
+      "v3_common_coordinate_audit": {
+        "path": "results/validation/case3_orchestration/agent1_c07/C07_COMMON_COORDINATE_FE_DAMAGE_AUDIT.json",
+        "sha256": "4E69F907B7AC61B06AE95265A4DB6FFEEBF8360B59D291E112348E0AAE17AC92",
+        "sha256_expected": "4E69F907B7AC61B06AE95265A4DB6FFEEBF8360B59D291E112348E0AAE17AC92",
+        "exists": true,
+        "hash_match": true
+      },
+      "v3_gp_history_decomposition": {
+        "path": "results/validation/case3_orchestration/agent1_c07/C07_GP_HISTORY_PROJECTION_DECOMPOSITION.json",
+        "sha256": "7592B4EDFA090E8F1E00814610AFEC23A09C660200A06A093015ED268ABB2799",
+        "sha256_expected": "7592B4EDFA090E8F1E00814610AFEC23A09C660200A06A093015ED268ABB2799",
+        "exists": true,
+        "hash_match": true
+      },
+      "v3_triangle_16256_audit": {
+        "path": "results/validation/case3_orchestration/agent1_c07/C07_TRIANGLE_16256_LOCAL_MAPPING_AUDIT.json",
+        "sha256": "2CDE3F0FF56D977F4D9BBE297B255FE770D3C22383CA2DBDD656024D2BE367D8",
+        "sha256_expected": "2CDE3F0FF56D977F4D9BBE297B255FE770D3C22383CA2DBDD656024D2BE367D8",
+        "exists": true,
+        "hash_match": true
+      },
+      "v3_hold_observables": {
+        "path": "results/validation/case3_orchestration/agent1_c07/C07_HOLD_OBSERVABLES_FOR_AGENT6.json",
+        "sha256": "372A37C5729AA9BFDAF02BFC821DF04C4C352F1635912D3DB92A3D6C382D4C20",
+        "sha256_expected": "372A37C5729AA9BFDAF02BFC821DF04C4C352F1635912D3DB92A3D6C382D4C20",
+        "exists": true,
+        "hash_match": true
+      },
+      "v3_verdict_record": {
+        "path": "results/validation/case3_orchestration/agent1_c07/C07_V3_VERDICT_RECORD.json",
+        "sha256": "FFFD0AFA2213495FB4B464CE68B374770CF132D71314EAFAE500FEFA20C419AD",
+        "sha256_expected": "FFFD0AFA2213495FB4B464CE68B374770CF132D71314EAFAE500FEFA20C419AD",
+        "exists": true,
+        "hash_match": true
+      },
+      "v3_corrected_candidate": {
+        "path": "results/validation/case3_orchestration/agent1_c07/C07_CORRECTED_CANDIDATE_16256/PK_METHOD_C_CASE3_CYCLE7_E16256H_CANDIDATE.inp",
+        "sha256": "C43DFCFBB3C6BAA05F5F029321DFC7678EBDBD55CDAA0499A6276E1F2DF31535",
+        "sha256_expected": "C43DFCFBB3C6BAA05F5F029321DFC7678EBDBD55CDAA0499A6276E1F2DF31535",
+        "exists": true,
+        "hash_match": true
+      }
+    },
+    "immutable_inputs_unchanged": true
+  },
+  "baseline_registered_audit": {
+    "M1_donor_phase_nodes": {
+      "definition": "M1_donor_phase_nodes baseline delta_d = d_receiver_FE - d_donor_FE (registered 1e-7 gate)",
+      "tolerance": 1e-07,
+      "n_samples": 15084,
+      "n_in_domain": 15084,
+      "n_out_of_domain": 0,
+      "min_delta": -0.08148701826518112,
+      "max_delta": 0.043532896159774626,
+      "mean_delta": -3.6609393782539265e-05,
+      "violation_count_below_neg_tol": 5257,
+      "max_healing_violation_mag": 0.08148701826518112,
+      "worst_point": {
+        "delta": -0.08148701826518112,
+        "x": 12.9604635,
+        "y": 70.1119232,
+        "d_receiver_stored_or_fe": 0.832926423949149,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": null
+      },
+      "worst_points": [
+        {
+          "delta": -0.08148701826518112,
+          "x": 12.9604635,
+          "y": 70.1119232,
+          "d_receiver": 0.832926423949149,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.05804487024541949,
+          "x": 11.788929,
+          "y": 70.1249313,
+          "d_receiver": 0.8881088897109404,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.053656928319624986,
+          "x": 11.5611525,
+          "y": 70.2483749,
+          "d_receiver": 0.7322722548456073,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.050926276131773474,
+          "x": 28.6590996,
+          "y": 67.7145386,
+          "d_receiver": 0.7902549201405997,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.04622880939908047,
+          "x": 13.4473867,
+          "y": 69.6047287,
+          "d_receiver": 0.8550657349400995,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.04616844929576969,
+          "x": 14.142252,
+          "y": 69.5470886,
+          "d_receiver": 0.8316009017097845,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0457151586409118,
+          "x": 24.699564,
+          "y": 68.6894684,
+          "d_receiver": 0.7512680933281077,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.04477207844376807,
+          "x": 17.4954128,
+          "y": 69.1547241,
+          "d_receiver": 0.8618400992461022,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.04438367805429633,
+          "x": 10.9346275,
+          "y": 69.8067703,
+          "d_receiver": 0.9432235030179388,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.042697421320810225,
+          "x": 13.4198103,
+          "y": 69.6794891,
+          "d_receiver": 0.9337461674128629,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.042123130107465934,
+          "x": 19.5719566,
+          "y": 69.3806152,
+          "d_receiver": 0.8218630242898628,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.04211033770655781,
+          "x": 12.2201328,
+          "y": 70.1373062,
+          "d_receiver": 0.892969664045024,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.04156398674618089,
+          "x": 22.4703293,
+          "y": 68.439682,
+          "d_receiver": 0.8792739023688347,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.04117428146127666,
+          "x": 13.8719921,
+          "y": 69.5019226,
+          "d_receiver": 0.7709239832329372,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.04015868474052031,
+          "x": 10.4963932,
+          "y": 70.2609558,
+          "d_receiver": 0.7518000645537607,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03979248253605516,
+          "x": 19.1006603,
+          "y": 68.7974777,
+          "d_receiver": 0.9449941992948279,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.039705327633738796,
+          "x": 10.9978504,
+          "y": 69.7403488,
+          "d_receiver": 0.8815257857404944,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03956268127037321,
+          "x": 12.4573994,
+          "y": 70.1057663,
+          "d_receiver": 0.8981677999568658,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.039534535535401316,
+          "x": 12.1004381,
+          "y": 70.269249,
+          "d_receiver": 0.7128795121826468,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03823744686597774,
+          "x": 12.3931084,
+          "y": 69.6488724,
+          "d_receiver": 0.8703648930148293,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        }
+      ],
+      "by_geometric_region": {
+        "R1_notch_slit_plane_x_le_a0": {
+          "n": 3742,
+          "min_delta": -0.024526293431492818,
+          "violations": 1032
+        },
+        "R2_notch_tip_neighbourhood_r_le_3mm": {
+          "n": 826,
+          "min_delta": -0.08148701826518112,
+          "violations": 322
+        },
+        "R3_crack_corridor_y_pm_5mm": {
+          "n": 7453,
+          "min_delta": -0.050926276131773474,
+          "violations": 2896
+        },
+        "R4_outside_corridor": {
+          "n": 3063,
+          "min_delta": -0.022392796349980593,
+          "violations": 1007
+        }
+      },
+      "by_damage_level": {
+        "L1_wake_core_d_ge_0p5": {
+          "n": 1746,
+          "min_delta": -0.08148701826518112,
+          "violations": 1220
+        },
+        "L2_damage_band_0p05_le_d_lt_0p5": {
+          "n": 5815,
+          "min_delta": -0.024526293431492818,
+          "violations": 1731
+        },
+        "L3_intact_d_lt_0p05": {
+          "n": 7523,
+          "min_delta": -0.007439124250038953,
+          "violations": 2306
+        }
+      },
+      "affected_area_mm2": 0.0,
+      "sample_weight_sum_mm2": 0.0,
+      "passes_gate": false,
+      "d_receiver_min_max": [
+        3.0561931652073194e-08,
+        0.9992686142471432
+      ],
+      "d_donor_min_max": [
+        3.0561931652073326e-08,
+        1.0
+      ]
+    },
+    "M2_receiver_phase_nodes": {
+      "definition": "M2_receiver_phase_nodes baseline delta_d = d_receiver_FE - d_donor_FE (registered 1e-7 gate)",
+      "tolerance": 1e-07,
+      "n_samples": 16364,
+      "n_in_domain": 16364,
+      "n_out_of_domain": 0,
+      "min_delta": -1.238276148285422e-10,
+      "max_delta": 1.0651401982642028e-10,
+      "mean_delta": -2.8279124773200527e-14,
+      "violation_count_below_neg_tol": 0,
+      "max_healing_violation_mag": 1.238276148285422e-10,
+      "worst_point": null,
+      "worst_points": [],
+      "by_geometric_region": {
+        "R1_notch_slit_plane_x_le_a0": {
+          "n": 3712,
+          "min_delta": -8.020473174497056e-12,
+          "violations": 0
+        },
+        "R2_notch_tip_neighbourhood_r_le_3mm": {
+          "n": 823,
+          "min_delta": -5.919431611545178e-11,
+          "violations": 0
+        },
+        "R3_crack_corridor_y_pm_5mm": {
+          "n": 8158,
+          "min_delta": -1.238276148285422e-10,
+          "violations": 0
+        },
+        "R4_outside_corridor": {
+          "n": 3671,
+          "min_delta": -2.963240763875774e-11,
+          "violations": 0
+        }
+      },
+      "by_damage_level": {
+        "L1_wake_core_d_ge_0p5": {
+          "n": 1857,
+          "min_delta": -1.0971268338266782e-10,
+          "violations": 0
+        },
+        "L2_damage_band_0p05_le_d_lt_0p5": {
+          "n": 6401,
+          "min_delta": -1.238276148285422e-10,
+          "violations": 0
+        },
+        "L3_intact_d_lt_0p05": {
+          "n": 8106,
+          "min_delta": -5.8365465238630065e-12,
+          "violations": 0
+        }
+      },
+      "affected_area_mm2": 0.0,
+      "sample_weight_sum_mm2": 0.0,
+      "passes_gate": true,
+      "d_receiver_min_max": [
+        3.056193165207349e-08,
+        0.9999506240618652
+      ],
+      "d_donor_min_max": [
+        3.0561931652073075e-08,
+        0.9999506240618654
+      ]
+    },
+    "M3_receiver_quad_gauss_points": {
+      "definition": "M3_receiver_quad_gauss_points baseline delta_d = d_receiver_FE - d_donor_FE (registered 1e-7 gate)",
+      "tolerance": 1e-07,
+      "n_samples": 63752,
+      "n_in_domain": 63752,
+      "n_out_of_domain": 0,
+      "min_delta": -0.040191750534857684,
+      "max_delta": 0.029754397057419057,
+      "mean_delta": -5.62988731825771e-06,
+      "violation_count_below_neg_tol": 21615,
+      "max_healing_violation_mag": 0.040191750534857684,
+      "worst_point": {
+        "delta": -0.040191750534857684,
+        "x": 14.150555229181016,
+        "y": 69.5489670817158,
+        "d_receiver_stored_or_fe": 0.8337623677428714,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": null
+      },
+      "worst_points": [
+        {
+          "delta": -0.040191750534857684,
+          "x": 14.150555229181016,
+          "y": 69.5489670817158,
+          "d_receiver": 0.8337623677428714,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.034923268495294146,
+          "x": 12.523403473683176,
+          "y": 69.65650259189958,
+          "d_receiver": 0.8882302919208181,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03273180449652302,
+          "x": 13.421892495661334,
+          "y": 69.69028416867566,
+          "d_receiver": 0.9464269972051464,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0324313656803622,
+          "x": 19.580353966784884,
+          "y": 69.38901906590853,
+          "d_receiver": 0.8129672853400516,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0322222030100483,
+          "x": 11.16884493437917,
+          "y": 69.75639589938818,
+          "d_receiver": 0.9088576811186628,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.030752743715108943,
+          "x": 13.00611710473587,
+          "y": 70.15265901384701,
+          "d_receiver": 0.7821159903278059,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0303472385051875,
+          "x": 23.112387847352228,
+          "y": 68.08328727373697,
+          "d_receiver": 0.7836539005171843,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.029813072834865673,
+          "x": 25.79128225202813,
+          "y": 68.51957625122911,
+          "d_receiver": 0.903483369858891,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.02937621369090515,
+          "x": 11.5855829063552,
+          "y": 70.27620294709278,
+          "d_receiver": 0.691475736386425,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.02932850753785876,
+          "x": 12.908404728597462,
+          "y": 70.07669328615299,
+          "d_receiver": 0.8825657958722534,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0288957384793328,
+          "x": 12.993802732233949,
+          "y": 70.04951256016602,
+          "d_receiver": 0.9063056264831385,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.028829941233505574,
+          "x": 11.84974378473115,
+          "y": 70.11669545251044,
+          "d_receiver": 0.9037570775808199,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.028545581194442837,
+          "x": 12.972449318591575,
+          "y": 69.9819413627375,
+          "d_receiver": 0.96036520613544,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.02846857097512201,
+          "x": 12.485819951362934,
+          "y": 70.11183244257126,
+          "d_receiver": 0.8880582997495882,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.028233355017507455,
+          "x": 10.970502611470888,
+          "y": 70.16252473866149,
+          "d_receiver": 0.8696814809413621,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.028057687276895504,
+          "x": 28.645867543327086,
+          "y": 67.67196745533332,
+          "d_receiver": 0.8434659984266724,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0277267917259586,
+          "x": 12.38352607906852,
+          "y": 69.63950678899734,
+          "d_receiver": 0.8614367972094786,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.027367970436429356,
+          "x": 13.465096771005333,
+          "y": 69.58717143132434,
+          "d_receiver": 0.8388457250535128,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.027080167009702505,
+          "x": 27.51008673727088,
+          "y": 67.20410392327328,
+          "d_receiver": 0.8610051553014144,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.026969301628155806,
+          "x": 28.654012679276846,
+          "y": 67.74580751401494,
+          "d_receiver": 0.7565010423272941,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        }
+      ],
+      "by_geometric_region": {
+        "R1_notch_slit_plane_x_le_a0": {
+          "n": 14096,
+          "min_delta": -0.01431428425139708,
+          "violations": 3519
+        },
+        "R2_notch_tip_neighbourhood_r_le_3mm": {
+          "n": 3261,
+          "min_delta": -0.034923268495294146,
+          "violations": 1130
+        },
+        "R3_crack_corridor_y_pm_5mm": {
+          "n": 32281,
+          "min_delta": -0.040191750534857684,
+          "violations": 11903
+        },
+        "R4_outside_corridor": {
+          "n": 14114,
+          "min_delta": -0.018114160478619024,
+          "violations": 5063
+        }
+      },
+      "by_damage_level": {
+        "L1_wake_core_d_ge_0p5": {
+          "n": 7427,
+          "min_delta": -0.040191750534857684,
+          "violations": 5065
+        },
+        "L2_damage_band_0p05_le_d_lt_0p5": {
+          "n": 25270,
+          "min_delta": -0.01431428425139708,
+          "violations": 7053
+        },
+        "L3_intact_d_lt_0p05": {
+          "n": 31055,
+          "min_delta": -0.0034793007794524863,
+          "violations": 9497
+        }
+      },
+      "affected_area_mm2": 0.0,
+      "sample_weight_sum_mm2": 0.0,
+      "passes_gate": false,
+      "d_receiver_min_max": [
+        6.944325296025148e-08,
+        0.9989985515480937
+      ],
+      "d_donor_min_max": [
+        6.534214101212047e-08,
+        0.9999998989098169
+      ]
+    },
+    "M4_receiver_tri_integration_points": {
+      "definition": "M4_receiver_tri_integration_points baseline delta_d = d_receiver_FE - d_donor_FE (registered 1e-7 gate)",
+      "tolerance": 1e-07,
+      "n_samples": 397,
+      "n_in_domain": 397,
+      "n_out_of_domain": 0,
+      "min_delta": -0.015496578940813577,
+      "max_delta": 0.01115544513660649,
+      "mean_delta": 0.0001518303665831555,
+      "violation_count_below_neg_tol": 133,
+      "max_healing_violation_mag": 0.015496578940813577,
+      "worst_point": {
+        "delta": -0.015496578940813577,
+        "x": 32.92469916666666,
+        "y": 65.24621073333334,
+        "d_receiver_stored_or_fe": 0.9008087906118468,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": null
+      },
+      "worst_points": [
+        {
+          "delta": -0.015496578940813577,
+          "x": 32.92469916666666,
+          "y": 65.24621073333334,
+          "d_receiver": 0.9008087906118468,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.010325092756395926,
+          "x": 10.7794819,
+          "y": 69.79468026666667,
+          "d_receiver": 0.9360821098264492,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.009333061609847593,
+          "x": 14.478892033333333,
+          "y": 69.5455424,
+          "d_receiver": 0.8433881255799265,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.008402385776342669,
+          "x": 19.116376900000002,
+          "y": 68.26444246666667,
+          "d_receiver": 0.3387341269180921,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.003391399967182518,
+          "x": 11.532863633333335,
+          "y": 69.61344653333333,
+          "d_receiver": 0.7321002487960582,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.003211822791288843,
+          "x": 30.230066933333333,
+          "y": 65.86635843333333,
+          "d_receiver": 0.3866059024412853,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.001877315633255383,
+          "x": 25.0132472,
+          "y": 66.9749934,
+          "d_receiver": 0.27882040562277477,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0018623884517050548,
+          "x": 13.4850823,
+          "y": 69.20557656666666,
+          "d_receiver": 0.36559006973925595,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0015611425629761255,
+          "x": 32.28795753333333,
+          "y": 65.4391556,
+          "d_receiver": 0.8245554466171019,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0015257256343609582,
+          "x": 17.995206200000002,
+          "y": 68.20602163333332,
+          "d_receiver": 0.18258459227090562,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0013190378025454974,
+          "x": 10.5356598,
+          "y": 69.99900306666666,
+          "d_receiver": 0.9876706411691906,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0013149264031164787,
+          "x": 27.6096058,
+          "y": 67.14397939999999,
+          "d_receiver": 0.8260358998030612,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0010570168826228854,
+          "x": 28.680756866666666,
+          "y": 65.97227729999999,
+          "d_receiver": 0.25142262662675224,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0009870377486546345,
+          "x": 22.642754866666667,
+          "y": 67.3811137,
+          "d_receiver": 0.204432166375117,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0008708354621063119,
+          "x": 31.227680199999998,
+          "y": 65.70458223333333,
+          "d_receiver": 0.6175262239192858,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0008570863834911624,
+          "x": 17.58977,
+          "y": 68.21324923333333,
+          "d_receiver": 0.1748089225068449,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.000839494247594573,
+          "x": 21.4885483,
+          "y": 71.8099645,
+          "d_receiver": 0.055923427073692786,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0007492428641627802,
+          "x": 10.367266966666666,
+          "y": 69.8088862,
+          "d_receiver": 0.8960590765258643,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0005870365019314538,
+          "x": 35.704737333333334,
+          "y": 64.13097003333333,
+          "d_receiver": 0.14661327063826932,
+          "geo_region": "R4_outside_corridor",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0004662898835605875,
+          "x": 10.774766300000001,
+          "y": 72.28697966666665,
+          "d_receiver": 0.04600285019017626,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L3_intact_d_lt_0p05",
+          "tag": null
+        }
+      ],
+      "by_geometric_region": {
+        "R1_notch_slit_plane_x_le_a0": {
+          "n": 94,
+          "min_delta": -0.0002012588333808775,
+          "violations": 17
+        },
+        "R2_notch_tip_neighbourhood_r_le_3mm": {
+          "n": 15,
+          "min_delta": -0.010325092756395926,
+          "violations": 8
+        },
+        "R3_crack_corridor_y_pm_5mm": {
+          "n": 164,
+          "min_delta": -0.015496578940813577,
+          "violations": 63
+        },
+        "R4_outside_corridor": {
+          "n": 124,
+          "min_delta": -0.0005870365019314538,
+          "violations": 45
+        }
+      },
+      "by_damage_level": {
+        "L1_wake_core_d_ge_0p5": {
+          "n": 23,
+          "min_delta": -0.015496578940813577,
+          "violations": 10
+        },
+        "L2_damage_band_0p05_le_d_lt_0p5": {
+          "n": 125,
+          "min_delta": -0.008402385776342669,
+          "violations": 40
+        },
+        "L3_intact_d_lt_0p05": {
+          "n": 249,
+          "min_delta": -0.0004662898835605875,
+          "violations": 83
+        }
+      },
+      "affected_area_mm2": 0.0,
+      "sample_weight_sum_mm2": 0.0,
+      "passes_gate": false,
+      "d_receiver_min_max": [
+        4.55680785777525e-06,
+        0.9876706411691906
+      ],
+      "d_donor_min_max": [
+        4.483724655458356e-06,
+        0.9889896789717361
+      ]
+    },
+    "M5_wake_interior_quad_samples": {
+      "definition": "M5_wake_interior_quad_samples baseline delta_d = d_receiver_FE - d_donor_FE (registered 1e-7 gate)",
+      "tolerance": 1e-07,
+      "n_samples": 75222,
+      "n_in_domain": 75222,
+      "n_out_of_domain": 0,
+      "min_delta": -0.07942170205680155,
+      "max_delta": 0.039782026467102605,
+      "mean_delta": -2.4848447022987677e-05,
+      "violation_count_below_neg_tol": 27818,
+      "max_healing_violation_mag": 0.07942170205680155,
+      "worst_point": {
+        "delta": -0.07942170205680155,
+        "x": 12.958354225,
+        "y": 70.1123104,
+        "d_receiver_stored_or_fe": 0.8325625524657829,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": null
+      },
+      "worst_points": [
+        {
+          "delta": -0.07942170205680155,
+          "x": 12.958354225,
+          "y": 70.1123104,
+          "d_receiver": 0.8325625524657829,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.049272396306851096,
+          "x": 13.00159213,
+          "y": 70.10064544000001,
+          "d_receiver": 0.8446677751300478,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.04656973830251232,
+          "x": 11.57097635,
+          "y": 70.23830945,
+          "d_receiver": 0.7484328129434361,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.044762987299393986,
+          "x": 11.80142116,
+          "y": 70.11655729,
+          "d_receiver": 0.900333672207057,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.04238176088111989,
+          "x": 12.95081929,
+          "y": 70.06117249,
+          "d_receiver": 0.8968630251740668,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.04201071681276303,
+          "x": 13.44155645,
+          "y": 69.63817022500001,
+          "d_receiver": 0.8920624759480026,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0403403694837543,
+          "x": 28.648381260000004,
+          "y": 67.70916518000001,
+          "d_receiver": 0.8002279990411753,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.040220140696274886,
+          "x": 11.533323275,
+          "y": 70.253074625,
+          "d_receiver": 0.722651766353934,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03991384532458919,
+          "x": 14.151528304000001,
+          "y": 69.54690671600002,
+          "d_receiver": 0.8317726212322512,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03892065338496942,
+          "x": 10.499445049999999,
+          "y": 70.26184691,
+          "d_receiver": 0.7500376418256487,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03878748244210439,
+          "x": 12.915116320000001,
+          "y": 70.12397536,
+          "d_receiver": 0.8204573298015182,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.037970371595897445,
+          "x": 10.96169491,
+          "y": 69.78563384,
+          "d_receiver": 0.9252625158199324,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03790894501987796,
+          "x": 17.503005025,
+          "y": 69.180614475,
+          "d_receiver": 0.8887501301866025,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03758162208453841,
+          "x": 12.42704535,
+          "y": 69.657436375,
+          "d_receiver": 0.8791669493086557,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03612996189492035,
+          "x": 10.911126900000001,
+          "y": 69.7939392,
+          "d_receiver": 0.9322260660192692,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0355829654643095,
+          "x": 13.40320616,
+          "y": 69.64923322000001,
+          "d_receiver": 0.8955926964532391,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03541588688070252,
+          "x": 13.47990674,
+          "y": 69.62710723000001,
+          "d_receiver": 0.8885322554427659,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.035331241918353906,
+          "x": 12.522518364000003,
+          "y": 69.65873475600002,
+          "d_receiver": 0.8913161676905036,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.034867517919478064,
+          "x": 24.684456080000004,
+          "y": 68.68350679,
+          "d_receiver": 0.7574797638224395,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03448803516440957,
+          "x": 28.689675825000002,
+          "y": 67.701808925,
+          "d_receiver": 0.7937516660664836,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        }
+      ],
+      "by_geometric_region": {
+        "R1_notch_slit_plane_x_le_a0": {
+          "n": 1000,
+          "min_delta": -0.0239111684120607,
+          "violations": 361
+        },
+        "R2_notch_tip_neighbourhood_r_le_3mm": {
+          "n": 6633,
+          "min_delta": -0.07942170205680155,
+          "violations": 2299
+        },
+        "R3_crack_corridor_y_pm_5mm": {
+          "n": 60022,
+          "min_delta": -0.049272396306851096,
+          "violations": 22156
+        },
+        "R4_outside_corridor": {
+          "n": 7567,
+          "min_delta": -0.018442834976752476,
+          "violations": 3002
+        }
+      },
+      "by_damage_level": {
+        "L1_wake_core_d_ge_0p5": {
+          "n": 16721,
+          "min_delta": -0.07942170205680155,
+          "violations": 11398
+        },
+        "L2_damage_band_0p05_le_d_lt_0p5": {
+          "n": 56862,
+          "min_delta": -0.0239111684120607,
+          "violations": 15781
+        },
+        "L3_intact_d_lt_0p05": {
+          "n": 1639,
+          "min_delta": -0.006310917521918674,
+          "violations": 639
+        }
+      },
+      "affected_area_mm2": 118.7423009282919,
+      "sample_weight_sum_mm2": 285.5663539963585,
+      "passes_gate": false,
+      "d_receiver_min_max": [
+        0.024063412159965443,
+        0.999036215063674
+      ],
+      "d_donor_min_max": [
+        0.02261665516595318,
+        0.9999986322939888
+      ]
+    },
+    "M6_wake_interior_tri_samples": {
+      "definition": "M6_wake_interior_tri_samples baseline delta_d = d_receiver_FE - d_donor_FE (registered 1e-7 gate)",
+      "tolerance": 1e-07,
+      "n_samples": 616,
+      "n_in_domain": 616,
+      "n_out_of_domain": 0,
+      "min_delta": -0.015496578940806027,
+      "max_delta": 0.013169198481909783,
+      "mean_delta": 0.0003706393473595912,
+      "violation_count_below_neg_tol": 227,
+      "max_healing_violation_mag": 0.015496578940806027,
+      "worst_point": {
+        "delta": -0.015496578940806027,
+        "x": 32.92469916666667,
+        "y": 65.24621073333333,
+        "d_receiver_stored_or_fe": 0.9008087906118468,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": null
+      },
+      "worst_points": [
+        {
+          "delta": -0.015496578940806027,
+          "x": 32.92469916666667,
+          "y": 65.24621073333333,
+          "d_receiver": 0.9008087906118468,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.012370193748915903,
+          "x": 32.928156300000005,
+          "y": 65.27811584,
+          "d_receiver": 0.9093922433543269,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.01111274391732675,
+          "x": 10.794633500000002,
+          "y": 69.81453703999999,
+          "d_receiver": 0.9514073778261443,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.010325092756381271,
+          "x": 10.7794819,
+          "y": 69.79468026666666,
+          "d_receiver": 0.9360821098264492,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.00960659969014832,
+          "x": 32.89926378,
+          "y": 65.23528444,
+          "d_receiver": 0.8943029666944741,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.009333061609846593,
+          "x": 14.47889203333333,
+          "y": 69.5455424,
+          "d_receiver": 0.8433881255799265,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.009027957237143558,
+          "x": 32.94667742,
+          "y": 65.22523192,
+          "d_receiver": 0.8987311617867396,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.008681586524896923,
+          "x": 10.790318300000001,
+          "y": 69.77284392,
+          "d_receiver": 0.9155576654280068,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.008402385776343058,
+          "x": 19.1163769,
+          "y": 68.26444246666667,
+          "d_receiver": 0.3387341269180921,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.007512166544325238,
+          "x": 19.09927254,
+          "y": 68.27906344,
+          "d_receiver": 0.3445314444021328,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.007132250997109124,
+          "x": 14.49346774,
+          "y": 69.5283142,
+          "d_receiver": 0.8296254831107599,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.006224118413944657,
+          "x": 14.483834100000001,
+          "y": 69.56967468,
+          "d_receiver": 0.8681312217257388,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.00595512625864425,
+          "x": 13.50415286,
+          "y": 69.20145874,
+          "d_receiver": 0.36381801338217,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.005348019381483993,
+          "x": 14.45937426,
+          "y": 69.53863832,
+          "d_receiver": 0.8324076719032811,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.00512837939019678,
+          "x": 19.11318706,
+          "y": 68.24329684,
+          "d_receiver": 0.3259820537513007,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.004987752877391727,
+          "x": 10.753493899999999,
+          "y": 69.79665983999999,
+          "d_receiver": 0.9412812862251971,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0049090494151146635,
+          "x": 19.1366711,
+          "y": 68.27096712,
+          "d_receiver": 0.345688882600843,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.004504519595061873,
+          "x": 30.211140439999998,
+          "y": 65.89183046,
+          "d_receiver": 0.40018273748519534,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.003953151999521176,
+          "x": 11.5323231,
+          "y": 69.57995756,
+          "d_receiver": 0.6845318758260137,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.003767476727840502,
+          "x": 11.55655902,
+          "y": 69.6232376,
+          "d_receiver": 0.751379017484041,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        }
+      ],
+      "by_geometric_region": {
+        "R1_notch_slit_plane_x_le_a0": {
+          "n": 16,
+          "min_delta": -0.000158247430599473,
+          "violations": 4
+        },
+        "R2_notch_tip_neighbourhood_r_le_3mm": {
+          "n": 52,
+          "min_delta": -0.01111274391732675,
+          "violations": 27
+        },
+        "R3_crack_corridor_y_pm_5mm": {
+          "n": 447,
+          "min_delta": -0.015496578940806027,
+          "violations": 159
+        },
+        "R4_outside_corridor": {
+          "n": 101,
+          "min_delta": -0.0017938123291301455,
+          "violations": 37
+        }
+      },
+      "by_damage_level": {
+        "L1_wake_core_d_ge_0p5": {
+          "n": 93,
+          "min_delta": -0.015496578940806027,
+          "violations": 44
+        },
+        "L2_damage_band_0p05_le_d_lt_0p5": {
+          "n": 497,
+          "min_delta": -0.008402385776343058,
+          "violations": 163
+        },
+        "L3_intact_d_lt_0p05": {
+          "n": 26,
+          "min_delta": -0.00010472831517661235,
+          "violations": 20
+        }
+      },
+      "affected_area_mm2": 0.6601647210435485,
+      "sample_weight_sum_mm2": 1.6175220362698355,
+      "passes_gate": false,
+      "d_receiver_min_max": [
+        0.04781738569146834,
+        0.9917818233441515
+      ],
+      "d_donor_min_max": [
+        0.04792211400664495,
+        0.9930387640769827
+      ]
+    },
+    "M7_receiver_element_centroids": {
+      "definition": "M7_receiver_element_centroids baseline delta_d = d_receiver_FE - d_donor_FE (registered 1e-7 gate)",
+      "tolerance": 1e-07,
+      "n_samples": 16335,
+      "n_in_domain": 16335,
+      "n_out_of_domain": 0,
+      "min_delta": -0.07942170205680155,
+      "max_delta": 0.03231057229273515,
+      "mean_delta": 7.523162420826401e-06,
+      "violation_count_below_neg_tol": 5472,
+      "max_healing_violation_mag": 0.07942170205680155,
+      "worst_point": {
+        "delta": -0.07942170205680155,
+        "x": 12.958354225,
+        "y": 70.1123104,
+        "d_receiver_stored_or_fe": 0.8325625524657829,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": null
+      },
+      "worst_points": [
+        {
+          "delta": -0.07942170205680155,
+          "x": 12.958354225,
+          "y": 70.1123104,
+          "d_receiver": 0.8325625524657829,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.04201071681273705,
+          "x": 13.44155645,
+          "y": 69.638170225,
+          "d_receiver": 0.8920624759480026,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.040220140696274886,
+          "x": 11.533323275,
+          "y": 70.253074625,
+          "d_receiver": 0.722651766353934,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03790894501987796,
+          "x": 17.503005025,
+          "y": 69.180614475,
+          "d_receiver": 0.8887501301866025,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03758162208453841,
+          "x": 12.42704535,
+          "y": 69.657436375,
+          "d_receiver": 0.8791669493086557,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03448803516440957,
+          "x": 28.689675825000002,
+          "y": 67.701808925,
+          "d_receiver": 0.7937516660664836,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.032598012115934605,
+          "x": 24.72574235,
+          "y": 68.6759491,
+          "d_receiver": 0.770692678745788,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.032461852420842874,
+          "x": 11.812880275,
+          "y": 70.164266575,
+          "d_receiver": 0.8371901304294396,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03095401004968623,
+          "x": 11.000361925,
+          "y": 69.77252577499999,
+          "d_receiver": 0.9138260930117067,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.03037428633982664,
+          "x": 12.1315806,
+          "y": 70.274396875,
+          "d_receiver": 0.7060531312768077,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.030279592815798617,
+          "x": 19.08055925,
+          "y": 68.77477075,
+          "d_receiver": 0.9238868223071495,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.030183628898714954,
+          "x": 18.828659025,
+          "y": 68.82647515000001,
+          "d_receiver": 0.9266431477565369,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.029754867102188554,
+          "x": 12.24411535,
+          "y": 70.11201665,
+          "d_receiver": 0.9107411763325786,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.029712307784248715,
+          "x": 22.865091774999996,
+          "y": 68.358142875,
+          "d_receiver": 0.9079096532044136,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.029490644545857814,
+          "x": 22.451653,
+          "y": 68.42102052499999,
+          "d_receiver": 0.8556770275585402,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.02946733171206717,
+          "x": 11.964445375,
+          "y": 70.15014455,
+          "d_receiver": 0.869331202445599,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.02878966529590221,
+          "x": 12.547003499999999,
+          "y": 69.595842375,
+          "d_receiver": 0.8031700748496798,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.028584350968917427,
+          "x": 10.8739419,
+          "y": 69.793289175,
+          "d_receiver": 0.9312349685100487,
+          "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.0278351106068232,
+          "x": 21.978065975,
+          "y": 69.18040465,
+          "d_receiver": 0.8076396497598082,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        },
+        {
+          "delta": -0.026762726532402525,
+          "x": 19.375333325,
+          "y": 68.81965255,
+          "d_receiver": 0.9409211105621254,
+          "geo_region": "R3_crack_corridor_y_pm_5mm",
+          "damage_level": "L1_wake_core_d_ge_0p5",
+          "tag": null
+        }
+      ],
+      "by_geometric_region": {
+        "R1_notch_slit_plane_x_le_a0": {
+          "n": 3626,
+          "min_delta": -0.012910526673233114,
+          "violations": 936
+        },
+        "R2_notch_tip_neighbourhood_r_le_3mm": {
+          "n": 830,
+          "min_delta": -0.07942170205680155,
+          "violations": 278
+        },
+        "R3_crack_corridor_y_pm_5mm": {
+          "n": 8235,
+          "min_delta": -0.04201071681273705,
+          "violations": 2973
+        },
+        "R4_outside_corridor": {
+          "n": 3644,
+          "min_delta": -0.01798608549845393,
+          "violations": 1285
+        }
+      },
+      "by_damage_level": {
+        "L1_wake_core_d_ge_0p5": {
+          "n": 1882,
+          "min_delta": -0.07942170205680155,
+          "violations": 1285
+        },
+        "L2_damage_band_0p05_le_d_lt_0p5": {
+          "n": 6441,
+          "min_delta": -0.020680416074940977,
+          "violations": 1725
+        },
+        "L3_intact_d_lt_0p05": {
+          "n": 8012,
+          "min_delta": -0.004886178095205598,
+          "violations": 2462
+        }
+      },
+      "affected_area_mm2": 0.0,
+      "sample_weight_sum_mm2": 0.0,
+      "passes_gate": false,
+      "d_receiver_min_max": [
+        1.8993206188959023e-07,
+        0.9980763301422759
+      ],
+      "d_donor_min_max": [
+        1.6888316277993364e-07,
+        0.9999986322939889
+      ]
+    }
+  },
+  "where": {
+    "by_sample_set_min_delta_and_violations": {
+      "M1_donor_phase_nodes": {
+        "n": 15084,
+        "min_delta": -0.08148701826518112,
+        "violations": 5257,
+        "affected_area_mm2": 0.0
+      },
+      "M2_receiver_phase_nodes": {
+        "n": 16364,
+        "min_delta": -1.238276148285422e-10,
+        "violations": 0,
+        "affected_area_mm2": 0.0
+      },
+      "M3_receiver_quad_gauss_points": {
+        "n": 63752,
+        "min_delta": -0.040191750534857684,
+        "violations": 21615,
+        "affected_area_mm2": 0.0
+      },
+      "M4_receiver_tri_integration_points": {
+        "n": 397,
+        "min_delta": -0.015496578940813577,
+        "violations": 133,
+        "affected_area_mm2": 0.0
+      },
+      "M5_wake_interior_quad_samples": {
+        "n": 75222,
+        "min_delta": -0.07942170205680155,
+        "violations": 27818,
+        "affected_area_mm2": 118.7423009282919
+      },
+      "M6_wake_interior_tri_samples": {
+        "n": 616,
+        "min_delta": -0.015496578940806027,
+        "violations": 227,
+        "affected_area_mm2": 0.6601647210435485
+      },
+      "M7_receiver_element_centroids": {
+        "n": 16335,
+        "min_delta": -0.07942170205680155,
+        "violations": 5472,
+        "affected_area_mm2": 0.0
+      }
+    },
+    "M3_quad_gp_by_geometric_region": {
+      "R1_notch_slit_plane_x_le_a0": {
+        "n": 14096,
+        "min_delta": -0.01431428425139708,
+        "violations": 3519
+      },
+      "R2_notch_tip_neighbourhood_r_le_3mm": {
+        "n": 3261,
+        "min_delta": -0.034923268495294146,
+        "violations": 1130
+      },
+      "R3_crack_corridor_y_pm_5mm": {
+        "n": 32281,
+        "min_delta": -0.040191750534857684,
+        "violations": 11903
+      },
+      "R4_outside_corridor": {
+        "n": 14114,
+        "min_delta": -0.018114160478619024,
+        "violations": 5063
+      }
+    },
+    "M3_quad_gp_by_damage_level": {
+      "L1_wake_core_d_ge_0p5": {
+        "n": 7427,
+        "min_delta": -0.040191750534857684,
+        "violations": 5065
+      },
+      "L2_damage_band_0p05_le_d_lt_0p5": {
+        "n": 25270,
+        "min_delta": -0.01431428425139708,
+        "violations": 7053
+      },
+      "L3_intact_d_lt_0p05": {
+        "n": 31055,
+        "min_delta": -0.0034793007794524863,
+        "violations": 9497
+      }
+    },
+    "M5_wake_quad_by_geometric_region": {
+      "R1_notch_slit_plane_x_le_a0": {
+        "n": 1000,
+        "min_delta": -0.0239111684120607,
+        "violations": 361
+      },
+      "R2_notch_tip_neighbourhood_r_le_3mm": {
+        "n": 6633,
+        "min_delta": -0.07942170205680155,
+        "violations": 2299
+      },
+      "R3_crack_corridor_y_pm_5mm": {
+        "n": 60022,
+        "min_delta": -0.049272396306851096,
+        "violations": 22156
+      },
+      "R4_outside_corridor": {
+        "n": 7567,
+        "min_delta": -0.018442834976752476,
+        "violations": 3002
+      }
+    },
+    "affected_receiver_quad_elements_count": 8137,
+    "affected_area_mm2_quad_gp": 2151.958416813955,
+    "worst_M3_receiver_quad_gauss_points": [
+      {
+        "delta": -0.040191750534857684,
+        "x": 14.150555229181016,
+        "y": 69.5489670817158,
+        "receiver_elem": 14422,
+        "receiver_elem_type": "quad",
+        "gp": 4,
+        "d_receiver": 0.8337623677428714,
+        "d_donor": 0.8739541182777291,
+        "donor_elem_global": 14208,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.21034857382376992,
+        "donor_elem_nodal_d_max": 0.984645701944828
+      },
+      {
+        "delta": -0.034923268495294146,
+        "x": 12.523403473683176,
+        "y": 69.65650259189958,
+        "receiver_elem": 12820,
+        "receiver_elem_type": "quad",
+        "gp": 2,
+        "d_receiver": 0.8882302919208181,
+        "d_donor": 0.9231535604161123,
+        "donor_elem_global": 14092,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.27854698399702704,
+        "donor_elem_nodal_d_max": 0.9310393730799357
+      },
+      {
+        "delta": -0.03273180449652302,
+        "x": 13.421892495661334,
+        "y": 69.69028416867566,
+        "receiver_elem": 13434,
+        "receiver_elem_type": "quad",
+        "gp": 2,
+        "d_receiver": 0.9464269972051464,
+        "d_donor": 0.9791588017016695,
+        "donor_elem_global": 14517,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.041334013144175175,
+        "donor_elem_nodal_d_max": 1.0
+      },
+      {
+        "delta": -0.0324313656803622,
+        "x": 19.580353966784884,
+        "y": 69.38901906590853,
+        "receiver_elem": 2859,
+        "receiver_elem_type": "quad",
+        "gp": 2,
+        "d_receiver": 0.8129672853400516,
+        "d_donor": 0.8453986510204138,
+        "donor_elem_global": 12308,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.2348078191280365,
+        "donor_elem_nodal_d_max": 0.8639861543973287
+      },
+      {
+        "delta": -0.0322222030100483,
+        "x": 11.16884493437917,
+        "y": 69.75639589938818,
+        "receiver_elem": 14999,
+        "receiver_elem_type": "quad",
+        "gp": 1,
+        "d_receiver": 0.9088576811186628,
+        "d_donor": 0.9410798841287111,
+        "donor_elem_global": 12492,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.25363135735193887,
+        "donor_elem_nodal_d_max": 0.9861646095911661
+      },
+      {
+        "delta": -0.030752743715108943,
+        "x": 13.00611710473587,
+        "y": 70.15265901384701,
+        "receiver_elem": 14017,
+        "receiver_elem_type": "quad",
+        "gp": 4,
+        "d_receiver": 0.7821159903278059,
+        "d_donor": 0.8128687340429148,
+        "donor_elem_global": 12077,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.26785673697789514,
+        "donor_elem_nodal_d_max": 0.9144134422143301
+      },
+      {
+        "delta": -0.0303472385051875,
+        "x": 23.112387847352228,
+        "y": 68.08328727373697,
+        "receiver_elem": 14428,
+        "receiver_elem_type": "quad",
+        "gp": 2,
+        "d_receiver": 0.7836539005171843,
+        "d_donor": 0.8140011390223718,
+        "donor_elem_global": 12140,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.18174728602170942,
+        "donor_elem_nodal_d_max": 0.8174603343009949
+      },
+      {
+        "delta": -0.029813072834865673,
+        "x": 25.79128225202813,
+        "y": 68.51957625122911,
+        "receiver_elem": 3854,
+        "receiver_elem_type": "quad",
+        "gp": 2,
+        "d_receiver": 0.903483369858891,
+        "d_donor": 0.9332964426937567,
+        "donor_elem_global": 13163,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.08629244565963745,
+        "donor_elem_nodal_d_max": 0.9941879361867905
+      },
+      {
+        "delta": -0.02937621369090515,
+        "x": 11.5855829063552,
+        "y": 70.27620294709278,
+        "receiver_elem": 14145,
+        "receiver_elem_type": "quad",
+        "gp": 4,
+        "d_receiver": 0.691475736386425,
+        "d_donor": 0.7208519500773302,
+        "donor_elem_global": 13585,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.41026277162811975,
+        "donor_elem_nodal_d_max": 0.8991200625896454
+      },
+      {
+        "delta": -0.02932850753785876,
+        "x": 12.908404728597462,
+        "y": 70.07669328615299,
+        "receiver_elem": 14017,
+        "receiver_elem_type": "quad",
+        "gp": 2,
+        "d_receiver": 0.8825657958722534,
+        "d_donor": 0.9118943034101121,
+        "donor_elem_global": 12094,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.21580846856037772,
+        "donor_elem_nodal_d_max": 0.9744945839047432
+      },
+      {
+        "delta": -0.0288957384793328,
+        "x": 12.993802732233949,
+        "y": 70.04951256016602,
+        "receiver_elem": 14017,
+        "receiver_elem_type": "quad",
+        "gp": 3,
+        "d_receiver": 0.9063056264831385,
+        "d_donor": 0.9352013649624713,
+        "donor_elem_global": 12093,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.08266405264536536,
+        "donor_elem_nodal_d_max": 0.9961965084075928
+      },
+      {
+        "delta": -0.028829941233505574,
+        "x": 11.84974378473115,
+        "y": 70.11669545251044,
+        "receiver_elem": 14311,
+        "receiver_elem_type": "quad",
+        "gp": 3,
+        "d_receiver": 0.9037570775808199,
+        "d_donor": 0.9325870188143255,
+        "donor_elem_global": 11950,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.0837194591760635,
+        "donor_elem_nodal_d_max": 0.9982824474573135
+      },
+      {
+        "delta": -0.028545581194442837,
+        "x": 12.972449318591575,
+        "y": 69.9819413627375,
+        "receiver_elem": 14232,
+        "receiver_elem_type": "quad",
+        "gp": 1,
+        "d_receiver": 0.96036520613544,
+        "d_donor": 0.9889107873298828,
+        "donor_elem_global": 12093,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.08266405264536536,
+        "donor_elem_nodal_d_max": 0.9961965084075928
+      },
+      {
+        "delta": -0.02846857097512201,
+        "x": 12.485819951362934,
+        "y": 70.11183244257126,
+        "receiver_elem": 13399,
+        "receiver_elem_type": "quad",
+        "gp": 4,
+        "d_receiver": 0.8880582997495882,
+        "d_donor": 0.9165268707247102,
+        "donor_elem_global": 13644,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.2494336565335592,
+        "donor_elem_nodal_d_max": 0.937730481227239
+      },
+      {
+        "delta": -0.028233355017507455,
+        "x": 10.970502611470888,
+        "y": 70.16252473866149,
+        "receiver_elem": 15024,
+        "receiver_elem_type": "quad",
+        "gp": 1,
+        "d_receiver": 0.8696814809413621,
+        "d_donor": 0.8979148359588696,
+        "donor_elem_global": 13473,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.2712493514021238,
+        "donor_elem_nodal_d_max": 0.9094468727707863
+      },
+      {
+        "delta": -0.028057687276895504,
+        "x": 28.645867543327086,
+        "y": 67.67196745533332,
+        "receiver_elem": 3015,
+        "receiver_elem_type": "quad",
+        "gp": 3,
+        "d_receiver": 0.8434659984266724,
+        "d_donor": 0.8715236857035679,
+        "donor_elem_global": 12268,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.1904902458190918,
+        "donor_elem_nodal_d_max": 0.9518485963344574
+      },
+      {
+        "delta": -0.0277267917259586,
+        "x": 12.38352607906852,
+        "y": 69.63950678899734,
+        "receiver_elem": 14742,
+        "receiver_elem_type": "quad",
+        "gp": 3,
+        "d_receiver": 0.8614367972094786,
+        "d_donor": 0.8891635889354372,
+        "donor_elem_global": 14342,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.3194692918232509,
+        "donor_elem_nodal_d_max": 0.9086023398808071
+      },
+      {
+        "delta": -0.027367970436429356,
+        "x": 13.465096771005333,
+        "y": 69.58717143132434,
+        "receiver_elem": 13434,
+        "receiver_elem_type": "quad",
+        "gp": 4,
+        "d_receiver": 0.8388457250535128,
+        "d_donor": 0.8662136954899422,
+        "donor_elem_global": 12385,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.2483275681734085,
+        "donor_elem_nodal_d_max": 0.9563056230545044
+      },
+      {
+        "delta": -0.027080167009702505,
+        "x": 27.51008673727088,
+        "y": 67.20410392327328,
+        "receiver_elem": 14193,
+        "receiver_elem_type": "quad",
+        "gp": 2,
+        "d_receiver": 0.8610051553014144,
+        "d_donor": 0.8880853223111169,
+        "donor_elem_global": 14305,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.28736207385857904,
+        "donor_elem_nodal_d_max": 0.9073128898938497
+      },
+      {
+        "delta": -0.026969301628155806,
+        "x": 28.654012679276846,
+        "y": 67.74580751401494,
+        "receiver_elem": 3015,
+        "receiver_elem_type": "quad",
+        "gp": 2,
+        "d_receiver": 0.7565010423272941,
+        "d_donor": 0.7834703439554499,
+        "donor_elem_global": 12805,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.2644675051172575,
+        "donor_elem_nodal_d_max": 0.8411811962723732
+      },
+      {
+        "delta": -0.02667407341705197,
+        "x": 12.56413430790662,
+        "y": 70.09632747639496,
+        "receiver_elem": 13399,
+        "receiver_elem_type": "quad",
+        "gp": 3,
+        "d_receiver": 0.8844967014848469,
+        "d_donor": 0.9111707749018989,
+        "donor_elem_global": 13453,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.08887074887752533,
+        "donor_elem_nodal_d_max": 0.9965205192565918
+      },
+      {
+        "delta": -0.026626907413274337,
+        "x": 10.125404528121138,
+        "y": 69.82889224598618,
+        "receiver_elem": 14072,
+        "receiver_elem_type": "quad",
+        "gp": 3,
+        "d_receiver": 0.902980519455568,
+        "d_donor": 0.9296074268688423,
+        "donor_elem_global": 13049,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.08086562752723692,
+        "donor_elem_nodal_d_max": 1.0
+      },
+      {
+        "delta": -0.026484762501226,
+        "x": 19.324093768621676,
+        "y": 68.79640050814889,
+        "receiver_elem": 13540,
+        "receiver_elem_type": "quad",
+        "gp": 2,
+        "d_receiver": 0.9392199168761965,
+        "d_donor": 0.9657046793774225,
+        "donor_elem_global": 14987,
+        "donor_elem_type": "tri",
+        "donor_elem_nodal_d_range": 0.1361635227998098,
+        "donor_elem_nodal_d_max": 0.9724896848201752
+      },
+      {
+        "delta": -0.026428751041283616,
+        "x": 12.211450180297208,
+        "y": 70.15861319180686,
+        "receiver_elem": 12826,
+        "receiver_elem_type": "quad",
+        "gp": 3,
+        "d_receiver": 0.8762392714241213,
+        "d_donor": 0.9026680224654049,
+        "donor_elem_global": 13356,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.185105154911677,
+        "donor_elem_nodal_d_max": 0.9350800017515818
+      },
+      {
+        "delta": -0.026115349891500772,
+        "x": 19.127270706726538,
+        "y": 68.8006560525024,
+        "receiver_elem": 13538,
+        "receiver_elem_type": "quad",
+        "gp": 4,
+        "d_receiver": 0.9498286166041936,
+        "d_donor": 0.9759439664956944,
+        "donor_elem_global": 14676,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.0624825613839286,
+        "donor_elem_nodal_d_max": 0.9997224807739258
+      },
+      {
+        "delta": -0.026045875464352553,
+        "x": 17.114239207671794,
+        "y": 69.29994416441357,
+        "receiver_elem": 14026,
+        "receiver_elem_type": "quad",
+        "gp": 1,
+        "d_receiver": 0.9268602152979778,
+        "d_donor": 0.9529060907623303,
+        "donor_elem_global": 13761,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.05717232823371887,
+        "donor_elem_nodal_d_max": 0.9940105825662613
+      },
+      {
+        "delta": -0.025681106787572516,
+        "x": 27.64209125958171,
+        "y": 67.2022262347385,
+        "receiver_elem": 13719,
+        "receiver_elem_type": "quad",
+        "gp": 1,
+        "d_receiver": 0.9003170556890538,
+        "d_donor": 0.9259981624766264,
+        "donor_elem_global": 14319,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.23782112002372746,
+        "donor_elem_nodal_d_max": 0.935228168964386
+      },
+      {
+        "delta": -0.02469034090006228,
+        "x": 10.955817778861013,
+        "y": 69.74386200583908,
+        "receiver_elem": 13420,
+        "receiver_elem_type": "quad",
+        "gp": 1,
+        "d_receiver": 0.8875599287487977,
+        "d_donor": 0.91225026964886,
+        "donor_elem_global": 13960,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.18599621951580048,
+        "donor_elem_nodal_d_max": 0.9876071810722351
+      },
+      {
+        "delta": -0.024604224107931616,
+        "x": 20.9726459364372,
+        "y": 69.33064274191594,
+        "receiver_elem": 4730,
+        "receiver_elem_type": "quad",
+        "gp": 1,
+        "d_receiver": 0.8219445594613526,
+        "d_donor": 0.8465487835692842,
+        "donor_elem_global": 2197,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.27988307674725854,
+        "donor_elem_nodal_d_max": 0.8706060250600179
+      },
+      {
+        "delta": -0.024599559285423456,
+        "x": 14.375260692141232,
+        "y": 69.79605236742898,
+        "receiver_elem": 14021,
+        "receiver_elem_type": "quad",
+        "gp": 3,
+        "d_receiver": 0.9698525404926395,
+        "d_donor": 0.9944520997780629,
+        "donor_elem_global": 14300,
+        "donor_elem_type": "quad",
+        "donor_elem_nodal_d_range": 0.05704449613889062,
+        "donor_elem_nodal_d_max": 1.0
+      }
+    ],
+    "worst_M1_donor_phase_nodes": [
+      {
+        "donor_node": 13297,
+        "x": 12.9604635,
+        "y": 70.1119232,
+        "delta": -0.08148701826518112,
+        "d_donor_nodal": 0.9144134422143301,
+        "d_receiver_FE": 0.832926423949149,
+        "receiver_elem": 14016,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 14850,
+        "x": 11.788929,
+        "y": 70.1249313,
+        "delta": -0.05804487024541949,
+        "d_donor_nodal": 0.9461537599563599,
+        "d_receiver_FE": 0.8881088897109404,
+        "receiver_elem": 14310,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 13690,
+        "x": 11.5611525,
+        "y": 70.2483749,
+        "delta": -0.053656928319624986,
+        "d_donor_nodal": 0.7859291831652323,
+        "d_receiver_FE": 0.7322722548456073,
+        "receiver_elem": 14144,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 14296,
+        "x": 28.6590996,
+        "y": 67.7145386,
+        "delta": -0.050926276131773474,
+        "d_donor_nodal": 0.8411811962723732,
+        "d_receiver_FE": 0.7902549201405997,
+        "receiver_elem": 3014,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 14689,
+        "x": 13.4473867,
+        "y": 69.6047287,
+        "delta": -0.04622880939908047,
+        "d_donor_nodal": 0.90129454433918,
+        "d_receiver_FE": 0.8550657349400995,
+        "receiver_elem": 13433,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 14698,
+        "x": 14.142252,
+        "y": 69.5470886,
+        "delta": -0.04616844929576969,
+        "d_donor_nodal": 0.8777693510055542,
+        "d_receiver_FE": 0.8316009017097845,
+        "receiver_elem": 14421,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 12999,
+        "x": 24.699564,
+        "y": 68.6894684,
+        "delta": -0.0457151586409118,
+        "d_donor_nodal": 0.7969832519690195,
+        "d_receiver_FE": 0.7512680933281077,
+        "receiver_elem": 3963,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 14691,
+        "x": 17.4954128,
+        "y": 69.1547241,
+        "delta": -0.04477207844376807,
+        "d_donor_nodal": 0.9066121776898702,
+        "d_receiver_FE": 0.8618400992461022,
+        "receiver_elem": 15442,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 14015,
+        "x": 10.9346275,
+        "y": 69.8067703,
+        "delta": -0.04438367805429633,
+        "d_donor_nodal": 0.9876071810722351,
+        "d_receiver_FE": 0.9432235030179388,
+        "receiver_elem": 15024,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 14934,
+        "x": 13.4198103,
+        "y": 69.6794891,
+        "delta": -0.042697421320810225,
+        "d_donor_nodal": 0.9764435887336731,
+        "d_receiver_FE": 0.9337461674128629,
+        "receiver_elem": 13433,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 13092,
+        "x": 19.5719566,
+        "y": 69.3806152,
+        "delta": -0.042123130107465934,
+        "d_donor_nodal": 0.8639861543973287,
+        "d_receiver_FE": 0.8218630242898628,
+        "receiver_elem": 2858,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 12464,
+        "x": 12.2201328,
+        "y": 70.1373062,
+        "delta": -0.04211033770655781,
+        "d_donor_nodal": 0.9350800017515818,
+        "d_receiver_FE": 0.892969664045024,
+        "receiver_elem": 12825,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 14505,
+        "x": 22.4703293,
+        "y": 68.439682,
+        "delta": -0.04156398674618089,
+        "d_donor_nodal": 0.9208378891150156,
+        "d_receiver_FE": 0.8792739023688347,
+        "receiver_elem": 13306,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 14696,
+        "x": 13.8719921,
+        "y": 69.5019226,
+        "delta": -0.04117428146127666,
+        "d_donor_nodal": 0.8120982646942139,
+        "d_receiver_FE": 0.7709239832329372,
+        "receiver_elem": 13434,
+        "receiver_elem_type": "quad"
+      },
+      {
+        "donor_node": 14831,
+        "x": 10.4963932,
+        "y": 70.2609558,
+        "delta": -0.04015868474052031,
+        "d_donor_nodal": 0.791958749294281,
+        "d_receiver_FE": 0.7518000645537607,
+        "receiver_elem": 15625,
+        "receiver_elem_type": "quad"
+      }
+    ]
+  },
+  "why": {
+    "mechanism": "The accepted C06->C07 transfer sets each receiver NODE to the donor FE field at that node (receiver nodal d = d_donor(x_node), clamped to [0,1]).  M2 therefore passes to 1.24e-10.  The receiver INTERPOLANT away from its nodes is a bilinear (Q4) or linear (T3) interpolant of those nodal values.  The donor field is the bilinear/linear interpolant of the C06 mesh, which is a DIFFERENT mesh.  On a fresh cross-mesh the receiver interpolant is not the donor field: where the donor field is curved (crack wake core and notch-root gradient band) the bilinear interpolant undershoots the donor field between receiver nodes.  This is the generic cross-mesh interpolation error of the fresh C06->C07 mesh (earlier adaptive cycles had new nodes on parent edges where Q4 interpolation is exact along the shared edge, so the error was much smaller there).",
+    "verified_supporting_statistics": {
+      "M2_receiver_nodes_min_delta": -1.238276148285422e-10,
+      "M2_violations": 0,
+      "M3_violating_points": 21615,
+      "M3_violating_fraction": 0.33904818672355375,
+      "M3_corr_violation_magnitude_vs_donor_element_nodal_d_range": 0.45120790245328846,
+      "M3_corr_violation_magnitude_vs_d_donor": 0.6852290955427994,
+      "M3_violating_points_by_donor_element_type": {
+        "quad": 21434,
+        "tri": 181
+      },
+      "M3_violation_magnitude_histogram": [
+        {
+          "lo": 0.0,
+          "hi": 1e-07,
+          "count": 0
+        },
+        {
+          "lo": 1e-07,
+          "hi": 1e-05,
+          "count": 4448
+        },
+        {
+          "lo": 1e-05,
+          "hi": 0.0001,
+          "count": 7138
+        },
+        {
+          "lo": 0.0001,
+          "hi": 0.001,
+          "count": 4946
+        },
+        {
+          "lo": 0.001,
+          "hi": 0.005,
+          "count": 2921
+        },
+        {
+          "lo": 0.005,
+          "hi": 0.01,
+          "count": 1420
+        },
+        {
+          "lo": 0.01,
+          "hi": 0.02,
+          "count": 663
+        },
+        {
+          "lo": 0.02,
+          "hi": 0.05,
+          "count": 79
+        },
+        {
+          "lo": 0.05,
+          "hi": 1.0,
+          "count": 0
+        }
+      ],
+      "M1_donor_node_violations": 5257,
+      "M1_note": "M1 are donor-mesh nodes; the receiver interpolant at the same physical coordinate also undershoots the donor nodal value where the receiver element edges do not align with the donor nodes.  Worst point is donor node 13297 (12.9605,70.1119) with d_donor 0.9144."
+    },
+    "not_used_as_mechanism": "No nonlocal, area-averaged or element-mean quantity was used to explain the failure; the registered pointwise FE comparison is the audit quantity.  M8 (element mean vs pointwise donor field) is informational only."
+  }
+}

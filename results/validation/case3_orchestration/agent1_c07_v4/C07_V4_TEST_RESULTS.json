@@ -1,0 +1,145 @@
+{
+  "record": "C07_V4_TEST_RESULTS",
+  "operation_id": "C07_CONSTRAINED_COMMON_COORDINATE_TRANSFER_CORRECTION_V4",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "test_script": "results/validation/case3_orchestration/agent1_c07_v4/verification/c07_v4_reproduction_tests.py",
+  "n_checks": 22,
+  "n_pass": 22,
+  "n_fail": 0,
+  "overall": "PASS",
+  "checks": [
+    {
+      "id": "T01",
+      "description": "immutable input and v3 candidate SHA-256 hashes match recorded values",
+      "passed": true,
+      "detail": "donor:OK; deck:OK; phys:OK; uel:OK; orch:OK; v3candidate:OK"
+    },
+    {
+      "id": "T02",
+      "description": "all required V4 artifacts exist",
+      "passed": true,
+      "detail": "missing=[]"
+    },
+    {
+      "id": "T03",
+      "description": "C07 deck phase mesh equals C07 PHYS mesh (nodes, quads, tris)",
+      "passed": true,
+      "detail": "nodes 16364/16364 quads 15938/15938 tris 397/397"
+    },
+    {
+      "id": "T04",
+      "description": "donor terminal state counts/identity match authenticated C06 values",
+      "passed": true,
+      "detail": "u=15085 d=15085 h=59071 maxH=229.899765 maxD=1"
+    },
+    {
+      "id": "T05",
+      "description": "constrained nodal field CSV loads 16364 nodes and matches mesh node ids",
+      "passed": true,
+      "detail": "n=16364"
+    },
+    {
+      "id": "T06",
+      "description": "constrained nodal field in [0,1], >= baseline, max inflation equals LP optimum",
+      "passed": true,
+      "detail": "max_inc=0.109383840046 opt=0.109383840045"
+    },
+    {
+      "id": "T07",
+      "description": "baseline gate failure independently reproduced at worst M1/M3 points",
+      "passed": true,
+      "detail": "M1 worst: rec 0.832926424 don 0.914413442 delta -0.081487018 json -0.081487018; M3 worst: delta -0.040191751 json -0.040191751"
+    },
+    {
+      "id": "T08",
+      "description": "baseline canonical audit minima reproduce the v3 audit (counts within 1 boundary sample)",
+      "passed": true,
+      "detail": "all matched"
+    },
+    {
+      "id": "T09",
+      "description": "constrained projections have zero violations on M1..M7 in artifacts",
+      "passed": true,
+      "detail": "0 violations all sets for both projections"
+    },
+    {
+      "id": "T10",
+      "description": "constrained field at the former worst point of every set satisfies delta_d >= -1e-7",
+      "passed": true,
+      "detail": "M1_donor_phase_nodes:2.95e-14 M3_receiver_quad_gauss_points:9.34e-03 M4_receiver_tri_integration_points:1.07e-02 M5_wake_interior_quad_samples:2.41e-03 M6_wake_interior_tri_samples:1.07e-02 M7_receiver_element_centroids:2.41e-03"
+    },
+    {
+      "id": "T11",
+      "description": "frozen UEL triangle/quad SVARS read/output conventions present at expected lines",
+      "passed": true,
+      "detail": "SVARS(8+KPT)@252; SVARS(6+KPT)@257; HIST = SV_H_TRIAL(PHYSIDX, 1)@623; SVARS(7)  = D_AVG@662; SVARS(8)  = HIST@663; SVARS(9)  = HIST@664; SVARS(16) = HIST@668; IF (KSTEP .EQ. 1 .AND. KINC .LE. 1)@249"
+    },
+    {
+      "id": "T12",
+      "description": "triangle 16256 independently mapped to donor quad 11937 and H=84.18313980102539 MPa",
+      "passed": true,
+      "detail": "centroid=(10.5356598,69.9990031) donor_eid=11937 H=84.183139801025"
+    },
+    {
+      "id": "T13",
+      "description": "immutable deck IC: 16335 records, d_avg matches baseline nodal mean within 1e-7, stored H>=0 with single zero at tri 16256, max H 229.899765",
+      "passed": true,
+      "detail": "records=16335 max|dser-recon|=4.998e-09 zeros=[16256] maxH=229.899770"
+    },
+    {
+      "id": "T14",
+      "description": "candidate deck: SHA matches manifest, same line count/IC location, changes only in IC, d_avg/deg match constrained field, history unchanged except tri 16256 H corrected",
+      "passed": true,
+      "detail": "sha=FA1C119DB647D75F... changed_lines=32389 max|dser-recon|=4.999e-09 t16256_slots_ok=True"
+    },
+    {
+      "id": "T15",
+      "description": "candidate deck deterministically regenerated from the constrained nodal CSV + immutable history + 16256 fix (independent formatter)",
+      "passed": true,
+      "detail": "regen_sha=FA1C119DB647D75F"
+    },
+    {
+      "id": "T16",
+      "description": "fracture-energy functional independently recomputed on receiver/donor meshes matches JSON",
+      "passed": true,
+      "detail": "Eb=0.11791076 Ec=0.12430701 Ed=0.11902136 json=(0.11791076 0.12430701 0.11902136)"
+    },
+    {
+      "id": "T17",
+      "description": "M8 informational element-mean comparison remains violating (not hidden)",
+      "passed": true,
+      "detail": "base -0.12 V4 -0.0954"
+    },
+    {
+      "id": "T18",
+      "description": "continuum refined residual disclosed and negative (no fake continuum certificate)",
+      "passed": true,
+      "detail": "refined min -0.001369 viol 431"
+    },
+    {
+      "id": "T19",
+      "description": "canonical definitions preserve the registered 1e-7 tolerance and audit-point counts",
+      "passed": true,
+      "detail": "tol=1e-07"
+    },
+    {
+      "id": "T20",
+      "description": "manifest file list matches on-disk SHA-256 for every produced artifact",
+      "passed": true,
+      "detail": "18 files verified"
+    },
+    {
+      "id": "T21",
+      "description": "receipt is PREPARED_ONLY with 0 PBS and no datacheck/solve/Abaqus/SSH",
+      "passed": true,
+      "detail": "status=PREPARED_ONLY pbs=0"
+    },
+    {
+      "id": "T22",
+      "description": "immutable inputs and v3 candidate still byte-unchanged after all tests",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
