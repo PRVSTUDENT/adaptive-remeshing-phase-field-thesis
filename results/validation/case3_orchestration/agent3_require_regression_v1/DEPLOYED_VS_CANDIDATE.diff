@@ -1,0 +1,39 @@
+# DEPLOYED (ORCH49, commit 8a06d3edb9db9b7a973e87ca8d5bc3839bc0c09d): scripts/hpc/preflight_package49_authorization.py sha256=53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F
+# CANDIDATE (NOT DEPLOYED, pending new independent approval): sha256=DD2A732F4AFE449E7851E543D38A4B906AF42BCF27FFE0EB44B7700178BCAA45
+# Line endings preserved (CRLF); file is byte-faithful apart from the hunks below.
+--- a/scripts/hpc/preflight_package49_authorization.py
++++ b/.../agent3_require_regression_v1/candidate/preflight_package49_authorization.py (NOT DEPLOYED)
+@@ -13,6 +13,12 @@
+ 
+ 
+ def require(condition, message):
++    # Sole require() definition of this module: every preflight contract
++    # failure raises RuntimeError (ValueError stays reserved for malformed
++    # execution metadata / JSON decoding). ORCH49's standalone SOLVE v3
++    # controller accidentally re-defined require() to raise ValueError and
++    # shadowed this definition (ORCH50 review HND-C22R-ORCH50-20261215-001,
++    # E_CONTROLLER_REGRESSION).
+     if not condition:
+         raise RuntimeError(message)
+ 
+@@ -143,11 +149,6 @@
+ }
+ 
+ 
+-def require(ok, reason):
+-    if not ok:
+-        raise ValueError(reason)
+-
+-
+ def digest(data):
+     return hashlib.sha256(data).hexdigest()
+ 
+@@ -199,7 +200,7 @@
+     Returns (key, pin) only when the manifest explicitly opts in AND every
+     pinned physical/authorization field matches exactly. Returns (None, None)
+     for any manifest that does not opt in (existing routes unchanged). Raises
+-    ValueError whenever opt-in fields are present but wrong or incomplete, so a
++    RuntimeError whenever opt-in fields are present but wrong or incomplete, so a
+     partially/incorrectly marked manifest can never fall back to the generic
+     depends_on=[] route.
+     """

@@ -1,0 +1,616 @@
+{
+  "artifact": "agent3_require_regression_v1",
+  "author": "Agent 3",
+  "authorization": {
+    "decision": "E_CONTROLLER_REGRESSION = APPROVE_ISOLATED_OFFLINE_CORRECTION_PREPARATION_ONLY",
+    "review_id": "HND-C22R-ORCH50-20261215-001",
+    "scope": "prepare a separately versioned minimal correction; NOT deploy; do not change active B45K execution artifacts"
+  },
+  "candidate": {
+    "bytes": 57629,
+    "changes": [
+      "HUNK 1 (comment only): documents on the single surviving require() that all preflight contract failures raise RuntimeError.",
+      "HUNK 2 (the correction): deletes the shadowing duplicate 'def require(ok, reason)' that raised ValueError. No other line removed.",
+      "HUNK 3 (docstring only): case3_standalone_solve_pin docstring ValueError -> RuntimeError."
+    ],
+    "deployed": false,
+    "deployed_sha256": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+    "line_ending": "CRLF preserved",
+    "path": "results/validation/case3_orchestration/agent3_require_regression_v1/candidate/preflight_package49_authorization.py",
+    "semantic_invariants_preserved": [
+      "CASE3_STANDALONE_SOLVE_PINS pin dictionary byte-identical to scripts/hpc/mode1_execution_gate.py (asserted in sandbox).",
+      "CASE3_STANDALONE_SOLVE_CONTRACT / _VERIFIER_FILE / _VERIFIER_SHA256 constants identical to gate (asserted).",
+      "No check, threshold, condition, ordering, authorization or allow-list value changed.",
+      "Every require() failure condition and message string is byte-identical to the deployed module; only the exception class moves ValueError -> RuntimeError.",
+      "ValueError is still raised for malformed execution metadata / JSON decoding (separate, untouched raise sites)."
+    ],
+    "sha256": "DD2A732F4AFE449E7851E543D38A4B906AF42BCF27FFE0EB44B7700178BCAA45"
+  },
+  "dependency_check_value_error": {
+    "consumers_of_preflight_require": [],
+    "docstring_note": "The deployed case3_standalone_solve_pin docstring claimed 'Raises ValueError', which was the only in-file hint of an intended ValueError contract; the candidate docstring is corrected to 'Raises RuntimeError'. The legacy Package 312 tests are the binding contract for this module and require RuntimeError.",
+    "files_reviewed": [
+      "results/validation/case3_factorial_campaign/test_p1_dc_gate_mock.py",
+      "results/validation/case3_factorial_campaign/ce8d_runtime_test.py",
+      "results/validation/case3_factorial_campaign/p1_final_runtime_v2/test_p1_v2_realPS_integrated.py",
+      "results/validation/case3_factorial_campaign/r2_extended/r2_offline_regression.py",
+      "results/validation/case3_orchestration/agent3_runtime/test_real_ps_runtime_qual.py",
+      "results/validation/case3_orchestration/agent3_b45k_standalone_solve_v3/tests/test_b45k_standalone_solve_v3.py",
+      "results/validation/case3_orchestration/agent3_standalone_solve_v1/tests/test_standalone_solve_qual.py",
+      "tests/unit/test_case3_package312_n2_n3_hpc.py",
+      "scripts/validation/evaluate_mode1_turn123_dispatch_gate_audit.py",
+      "scripts/validation/inspect_preflight_p49.py",
+      "scripts/validation/build_r3_qualification.py"
+    ],
+    "finding": "NO code in the repository catches or asserts ValueError from the second preflight require(). Every consumer of preflight either catches broad Exception, lets the exception propagate to the standalone __main__ JSON wrapper (which catches Exception), or calls preflight via subprocess and parses the printed JSON. Therefore restoring RuntimeError cannot break any caller.",
+    "method": "repo-wide grep for 'except ValueError' / 'assertRaises(ValueError)' / 'assertRaisesRegex(ValueError' and intersection with every file that references scripts/hpc/preflight_package49_authorization.py",
+    "v3_harness_compatibility": "The v3 qualification harness probes case3_standalone_solve_pin/standalone_solve_pin inside 'except Exception' and pin sweeps inside 'except Exception as exc' (test_b45k_standalone_solve_v3.py lines 960, 965, 1054), so the ValueError -> RuntimeError transition is transparent to it. The only ValueError handlers in that file (lines 535, 540) are int() parses, unrelated to require()."
+  },
+  "deployment_prerequisites": [
+    "NOT DEPLOYED. Deployment requires a NEW independent review/approval; this artifact is a proposal only.",
+    "Because only preflight_package49_authorization.py is corrected, the deployment set is a single file: scripts/hpc/preflight_package49_authorization.py 53763DC7... -> DD2A732F4AFE449E7851E543D38A4B906AF42BCF27FFE0EB44B7700178BCAA45.",
+    "The login-node standalone upload of preflight_package49_authorization.py must be redone (base64/gzip transport already used by ORCH49); the remote copy is NOT changed by this task.",
+    "scripts/hpc/mode1_execution_gate.py (A859659A...) and scripts/hpc/Submit-Mode1Batch.ps1 (73982C55...) are unchanged by this correction.",
+    "Note for the deploying reviewer: results/validation/case3_orchestration/agent3_b45k_standalone_solve_v3/deployable/DEPLOYABLE_FILES.json records the pre-ORCH49 production baseline (ADC8F2B2... for preflight), not the currently deployed 53763DC7..., so the v3 q45_13 static hash assertion will report a production_sha mismatch against the post-ORCH49 tree regardless of this correction.",
+    "No evidence regeneration is required or permitted here: active B45K execution artifacts (remote run dir, PBS scripts, manifests, ledger, submission receipts) are untouched and must not be regenerated.",
+    "After deployment, re-run tests/unit/test_case3_package312_n2_n3_hpc.py to confirm the 2 legacy tests pass, and re-run the v3 static qualification harness."
+  ],
+  "diff": {
+    "added_lines": 7,
+    "hunks": 3,
+    "path": "results/validation/case3_orchestration/agent3_require_regression_v1/DEPLOYED_VS_CANDIDATE.diff",
+    "removed_lines": 5,
+    "sha256": "F4CBF704238B5FC39543992ED78D585D592F8CBF41AFDB269FC42E61E23797B0"
+  },
+  "files_added_under_new_directory": [
+    "build_candidate.py",
+    "build_report.py",
+    "candidate/preflight_package49_authorization.py",
+    "DEPLOYED_VS_CANDIDATE.diff",
+    "CANDIDATE_HASHES.json",
+    "sandbox/run_regression_sandbox.py",
+    "sandbox/SANDBOX_RESULT.json",
+    "REPORT.json",
+    "REPORT.md"
+  ],
+  "mode": {
+    "abaqus_invocations": 0,
+    "bridge_or_pad_interaction": false,
+    "committed": false,
+    "offline_only": true,
+    "pbs_submissions": 0,
+    "scheduler_commands": 0,
+    "ssh_calls": 0
+  },
+  "production_byte_unchanged": {
+    "asserted": true,
+    "deployed_gate_sha256_recomputed": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+    "deployed_preflight_sha256_recomputed": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+    "git_status_porcelain_for_touched_paths": "empty (no modification of scripts/hpc/preflight_package49_authorization.py, scripts/hpc/mode1_execution_gate.py, scripts/hpc/Submit-Mode1Batch.ps1, scripts/hpc/case3_standalone_solve_binding.py)",
+    "hashes_after": {
+      "scripts/hpc/Submit-Mode1Batch.ps1": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063",
+      "scripts/hpc/case3_standalone_solve_binding.py": "D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0",
+      "scripts/hpc/mode1_execution_gate.py": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+      "scripts/hpc/preflight_package49_authorization.py": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F"
+    },
+    "hashes_before": {
+      "scripts/hpc/Submit-Mode1Batch.ps1": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063",
+      "scripts/hpc/case3_standalone_solve_binding.py": "D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0",
+      "scripts/hpc/mode1_execution_gate.py": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+      "scripts/hpc/preflight_package49_authorization.py": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F"
+    }
+  },
+  "risks": [
+    {
+      "likelihood": "low",
+      "mitigation": "Repo-wide grep found no such consumer; standalone __main__ wrapper catches Exception; fail-closed behaviour is unchanged (same condition raises, same message).",
+      "risk": "Exception type change for external/undiscovered consumers of preflight require() that catch ValueError specifically."
+    },
+    {
+      "likelihood": "low",
+      "mitigation": "Gate's own require() still raises ValueError (untouched); v3 harness catches broad Exception; message strings are byte-identical so any message-based log/audit comparison still matches.",
+      "risk": "The v3 controller may have been authored expecting ValueError inside preflight for standalone SOLVE paths."
+    },
+    {
+      "likelihood": "medium",
+      "mitigation": "HUNK 1 comment documents the single-require invariant; sandbox asserts 'def require(' count == 1.",
+      "risk": "Candidate re-introduces two behavioural branches if a future agent appends another require()."
+    },
+    {
+      "likelihood": "medium",
+      "mitigation": "Deployment is explicitly out of scope; requires new independent approval and should be scheduled outside active B45K execution.",
+      "risk": "Deployment of the candidate while a B45K SOLVE job (1428866.mmaster02) is active could confuse the controller identity audit."
+    }
+  ],
+  "root_cause": {
+    "deployed_commit": "8a06d3edb9db9b7a973e87ca8d5bc3839bc0c09d",
+    "deployed_sha256": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+    "description": "ORCH49's v3 standalone SOLVE controller introduced a SECOND module-level 'def require(ok, reason)' (deployed line 146-148) that raises ValueError. It rebinds the module-global name 'require' and therefore shadows the original 'def require(condition, message)' (line 15-17) that raises RuntimeError. Every preflight contract failure (all 136 call sites) consequently raises ValueError instead of the RuntimeError contract that Python 3.0 preflight consumers and the Package 312 tests were built against. Fail-closed behaviour is unchanged (the same condition still raises); only the exception TYPE regressed.",
+    "failing_tests": [
+      {
+        "assertion": "line 840 assertRaisesRegex(RuntimeError, 'exclusivity')",
+        "deployed_actual": "ValueError: Case 3 single-job scheduler exclusivity violated: active PBS job present",
+        "test": "tests/unit/test_case3_package312_n2_n3_hpc.py::TestPackage312R1MethodCCase3N2N3::test_r2_datacheck_bootstrap_and_end_to_end_mocked_gate"
+      },
+      {
+        "assertion": "lines 1676/1681/1688 assertRaisesRegex(RuntimeError, 'Missing staged runtime dependency' | 'Staged manifest hash mismatch')",
+        "deployed_actual": "ValueError: Missing staged runtime dependency (manifest): M1_MC_C3_N2_RES_R2_AUTHORIZATION.json",
+        "test": "tests/unit/test_case3_package312_n2_n3_hpc.py::TestPackage312R1MethodCCase3N2N3::test_preflight_detects_missing_runtime_manifest_and_guard"
+      }
+    ],
+    "file": "scripts/hpc/preflight_package49_authorization.py",
+    "shadowed_definition": {
+      "line": 15,
+      "raises": "RuntimeError",
+      "signature": "require(condition, message)"
+    },
+    "shadowing_definition": {
+      "line": 146,
+      "raises": "ValueError",
+      "signature": "require(ok, reason)"
+    }
+  },
+  "sandbox": {
+    "all_ok": true,
+    "isolation_method": "Candidate module loaded into a child interpreter via importlib and installed in sys.modules under 'scripts.hpc.preflight_package49_authorization' (redirect). No production file was copied over or edited; external calls mocked at the qstat/subprocess/run_shell/shutil.which boundaries exactly as the legacy test does.",
+    "legacy_tests_candidate_module": {
+      "errors": 0,
+      "failures": 0,
+      "ok": true,
+      "redirect": {
+        "file": "D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_orchestration\\agent3_require_regression_v1\\candidate\\preflight_package49_authorization.py",
+        "module": "scripts.hpc.preflight_package49_authorization",
+        "sha256": "DD2A732F4AFE449E7851E543D38A4B906AF42BCF27FFE0EB44B7700178BCAA45"
+      },
+      "tests_run": 2
+    },
+    "legacy_tests_deployed_module": {
+      "errors": 2,
+      "failures": 0,
+      "ok": false,
+      "problems": [
+        {
+          "kind": "error",
+          "test": "test_r2_datacheck_bootstrap_and_end_to_end_mocked_gate (pkg312_legacy_test_mod.TestPackage312R1MethodCCase3N2N3.test_r2_datacheck_bootstrap_and_end_to_end_mocked_gate)",
+          "trace": "ValueError: Case 3 single-job scheduler exclusivity violated: active PBS job present"
+        },
+        {
+          "kind": "error",
+          "test": "test_preflight_detects_missing_runtime_manifest_and_guard (pkg312_legacy_test_mod.TestPackage312R1MethodCCase3N2N3.test_preflight_detects_missing_runtime_manifest_and_guard)",
+          "trace": "ValueError: Missing staged runtime dependency (manifest): M1_MC_C3_N2_RES_R2_AUTHORIZATION.json"
+        }
+      ],
+      "tests_run": 2
+    },
+    "pbs_contract_parity": {
+      "B45K": {
+        "candidate": {
+          "indices": [
+            68,
+            73
+          ],
+          "ok": true
+        },
+        "deployed": {
+          "indices": [
+            68,
+            73
+          ],
+          "ok": true
+        },
+        "negative_same_message": true,
+        "negative_verifier_removed": {
+          "candidate": {
+            "message": "Standalone SOLVE PBS must invoke the fail-closed binding verifier before Abaqus",
+            "raised": true,
+            "type": "RuntimeError"
+          },
+          "deployed": {
+            "message": "Standalone SOLVE PBS must invoke the fail-closed binding verifier before Abaqus",
+            "raised": true,
+            "type": "ValueError"
+          }
+        },
+        "pin_key": "B45K",
+        "positive_same": true
+      },
+      "C07": {
+        "candidate": {
+          "indices": [
+            55,
+            59
+          ],
+          "ok": true
+        },
+        "deployed": {
+          "indices": [
+            55,
+            59
+          ],
+          "ok": true
+        },
+        "negative_same_message": true,
+        "negative_verifier_removed": {
+          "candidate": {
+            "message": "Standalone SOLVE PBS must invoke the fail-closed binding verifier before Abaqus",
+            "raised": true,
+            "type": "RuntimeError"
+          },
+          "deployed": {
+            "message": "Standalone SOLVE PBS must invoke the fail-closed binding verifier before Abaqus",
+            "raised": true,
+            "type": "ValueError"
+          }
+        },
+        "pin_key": "C07",
+        "positive_same": true
+      }
+    },
+    "result_json": "results/validation/case3_orchestration/agent3_require_regression_v1/sandbox/SANDBOX_RESULT.json",
+    "result_sha256": "AD14F5F71F609499538685E75DEA67FDAE1C7A9050E6922E57A97189B04936F9",
+    "runner": "results/validation/case3_orchestration/agent3_require_regression_v1/sandbox/run_regression_sandbox.py",
+    "smoke": {
+      "import": {
+        "case3_contract_const_identical_to_gate": true,
+        "case3_pins_dict_identical_to_gate": true,
+        "def_require_count": 1,
+        "error_contract": "RuntimeError",
+        "ok": true,
+        "raise_runtimeerror_on_false": "RuntimeError: probe",
+        "require_call_sites": 136,
+        "require_signature": "('condition', 'message')2",
+        "require_true_noop": true
+      },
+      "py_compile": {
+        "cfile": "D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_orchestration\\agent3_require_regression_v1\\sandbox\\_pyc_probe\\cand.pyc",
+        "ok": true
+      }
+    },
+    "standalone_predicate_parity": {
+      "generic_not_activated": {
+        "candidate": {
+          "key": null,
+          "outcome": "OK",
+          "pin_keys": null
+        },
+        "deployed": {
+          "key": null,
+          "outcome": "OK",
+          "pin_keys": null
+        },
+        "gate": {
+          "key": null,
+          "outcome": "OK",
+          "pin_keys": null
+        },
+        "ok": true
+      },
+      "negatives_summary": {
+        "all_fail_closed": true,
+        "all_messages_identical_to_deployed": true,
+        "cases": 26,
+        "message_mismatches": [],
+        "type_transitions": {
+          "ValueError->RuntimeError": 25
+        }
+      },
+      "positives": {
+        "B45K": {
+          "activated_expected_key": true,
+          "candidate": {
+            "key": "B45K",
+            "outcome": "OK",
+            "pin_keys": [
+              "adapter",
+              "allowance_id",
+              "allowance_max_submissions",
+              "authorization_correlation_id",
+              "authorization_grant_value",
+              "authorization_operation_id",
+              "authorization_review_relpath",
+              "authorization_review_sha256",
+              "authorization_schema",
+              "authorization_status_value",
+              "campaign_id",
+              "continuation_authorization_correlation_id",
+              "continuation_authorization_review_relpath",
+              "continuation_authorization_review_sha256",
+              "continuation_authorization_status_value",
+              "cpus",
+              "external_predecessor_attempt_dir",
+              "external_predecessor_compliance_classification",
+              "external_predecessor_controller_reservation",
+              "external_predecessor_executed_manifest_field_form",
+              "external_predecessor_executed_manifest_prefix",
+              "external_predecessor_executed_manifest_sha256",
+              "external_predecessor_pbs_job_id",
+              "external_predecessor_reservation",
+              "input_sha256",
+              "job_id",
+              "job_kind",
+              "job_notifications_sha256",
+              "memory_gb_max",
+              "n2_execution_guard_sha256",
+              "operation_id",
+              "pbs_file",
+              "pbs_guard_reservation_id",
+              "pbs_job_name",
+              "predecessor_attempt_verification_file",
+              "predecessor_attempt_verification_sha256",
+              "predecessor_command_sha256",
+              "predecessor_dat_sha256",
+              "predecessor_energy_sha256",
+              "predecessor_exec_record_sha256",
+              "predecessor_executed_pbs_sha256",
+              "predecessor_job_id",
+              "predecessor_msg_sha256",
+              "predecessor_named_job_identity",
+              "predecessor_outcome_file",
+              "predecessor_outcome_sha256",
+              "predecessor_receipt_file",
+              "predecessor_receipt_sha256",
+              "predecessor_schema",
+              "predecessor_stdout_sha256",
+              "predecessor_submission_receipt_file",
+              "predecessor_submission_receipt_sha256",
+              "remote_run_dir",
+              "uel_sha256",
+              "verifier_file",
+              "verifier_sha256",
+              "walltime_hours_max"
+            ]
+          },
+          "deployed": {
+            "key": "B45K",
+            "outcome": "OK",
+            "pin_keys": [
+              "adapter",
+              "allowance_id",
+              "allowance_max_submissions",
+              "authorization_correlation_id",
+              "authorization_grant_value",
+              "authorization_operation_id",
+              "authorization_review_relpath",
+              "authorization_review_sha256",
+              "authorization_schema",
+              "authorization_status_value",
+              "campaign_id",
+              "continuation_authorization_correlation_id",
+              "continuation_authorization_review_relpath",
+              "continuation_authorization_review_sha256",
+              "continuation_authorization_status_value",
+              "cpus",
+              "external_predecessor_attempt_dir",
+              "external_predecessor_compliance_classification",
+              "external_predecessor_controller_reservation",
+              "external_predecessor_executed_manifest_field_form",
+              "external_predecessor_executed_manifest_prefix",
+              "external_predecessor_executed_manifest_sha256",
+              "external_predecessor_pbs_job_id",
+              "external_predecessor_reservation",
+              "input_sha256",
+              "job_id",
+              "job_kind",
+              "job_notifications_sha256",
+              "memory_gb_max",
+              "n2_execution_guard_sha256",
+              "operation_id",
+              "pbs_file",
+              "pbs_guard_reservation_id",
+              "pbs_job_name",
+              "predecessor_attempt_verification_file",
+              "predecessor_attempt_verification_sha256",
+              "predecessor_command_sha256",
+              "predecessor_dat_sha256",
+              "predecessor_energy_sha256",
+              "predecessor_exec_record_sha256",
+              "predecessor_executed_pbs_sha256",
+              "predecessor_job_id",
+              "predecessor_msg_sha256",
+              "predecessor_named_job_identity",
+              "predecessor_outcome_file",
+              "predecessor_outcome_sha256",
+              "predecessor_receipt_file",
+              "predecessor_receipt_sha256",
+              "predecessor_schema",
+              "predecessor_stdout_sha256",
+              "predecessor_submission_receipt_file",
+              "predecessor_submission_receipt_sha256",
+              "remote_run_dir",
+              "uel_sha256",
+              "verifier_file",
+              "verifier_sha256",
+              "walltime_hours_max"
+            ]
+          },
+          "gate": {
+            "key": "B45K",
+            "outcome": "OK",
+            "pin_keys": [
+              "adapter",
+              "allowance_id",
+              "allowance_max_submissions",
+              "authorization_correlation_id",
+              "authorization_grant_value",
+              "authorization_operation_id",
+              "authorization_review_relpath",
+              "authorization_review_sha256",
+              "authorization_schema",
+              "authorization_status_value",
+              "campaign_id",
+              "continuation_authorization_correlation_id",
+              "continuation_authorization_review_relpath",
+              "continuation_authorization_review_sha256",
+              "continuation_authorization_status_value",
+              "cpus",
+              "external_predecessor_attempt_dir",
+              "external_predecessor_compliance_classification",
+              "external_predecessor_controller_reservation",
+              "external_predecessor_executed_manifest_field_form",
+              "external_predecessor_executed_manifest_prefix",
+              "external_predecessor_executed_manifest_sha256",
+              "external_predecessor_pbs_job_id",
+              "external_predecessor_reservation",
+              "input_sha256",
+              "job_id",
+              "job_kind",
+              "job_notifications_sha256",
+              "memory_gb_max",
+              "n2_execution_guard_sha256",
+              "operation_id",
+              "pbs_file",
+              "pbs_guard_reservation_id",
+              "pbs_job_name",
+              "predecessor_attempt_verification_file",
+              "predecessor_attempt_verification_sha256",
+              "predecessor_command_sha256",
+              "predecessor_dat_sha256",
+              "predecessor_energy_sha256",
+              "predecessor_exec_record_sha256",
+              "predecessor_executed_pbs_sha256",
+              "predecessor_job_id",
+              "predecessor_msg_sha256",
+              "predecessor_named_job_identity",
+              "predecessor_outcome_file",
+              "predecessor_outcome_sha256",
+              "predecessor_receipt_file",
+              "predecessor_receipt_sha256",
+              "predecessor_schema",
+              "predecessor_stdout_sha256",
+              "predecessor_submission_receipt_file",
+              "predecessor_submission_receipt_sha256",
+              "remote_run_dir",
+              "uel_sha256",
+              "verifier_file",
+              "verifier_sha256",
+              "walltime_hours_max"
+            ]
+          },
+          "identical_to_deployed": true,
+          "identical_to_gate": true
+        },
+        "C07": {
+          "activated_expected_key": true,
+          "candidate": {
+            "key": "C07",
+            "outcome": "OK",
+            "pin_keys": [
+              "adapter",
+              "allowance_id",
+              "allowance_max_submissions",
+              "authorization_correlation_id",
+              "authorization_grant_key",
+              "authorization_grant_value",
+              "authorization_review_relpath",
+              "authorization_review_sha256",
+              "authorization_schema",
+              "authorization_status_key",
+              "authorization_status_value",
+              "external_predecessor_compliance_classification",
+              "external_predecessor_executed_manifest_field_form",
+              "external_predecessor_executed_manifest_prefix",
+              "external_predecessor_executed_manifest_sha256",
+              "external_predecessor_pbs_job_id",
+              "external_predecessor_reservation",
+              "input_sha256",
+              "job_kind",
+              "pbs_file",
+              "predecessor_dat_sha256",
+              "predecessor_msg_sha256",
+              "predecessor_named_job_identity",
+              "predecessor_receipt_file",
+              "predecessor_receipt_sha256",
+              "predecessor_schema",
+              "uel_sha256",
+              "verifier_file",
+              "verifier_sha256"
+            ]
+          },
+          "deployed": {
+            "key": "C07",
+            "outcome": "OK",
+            "pin_keys": [
+              "adapter",
+              "allowance_id",
+              "allowance_max_submissions",
+              "authorization_correlation_id",
+              "authorization_grant_key",
+              "authorization_grant_value",
+              "authorization_review_relpath",
+              "authorization_review_sha256",
+              "authorization_schema",
+              "authorization_status_key",
+              "authorization_status_value",
+              "external_predecessor_compliance_classification",
+              "external_predecessor_executed_manifest_field_form",
+              "external_predecessor_executed_manifest_prefix",
+              "external_predecessor_executed_manifest_sha256",
+              "external_predecessor_pbs_job_id",
+              "external_predecessor_reservation",
+              "input_sha256",
+              "job_kind",
+              "pbs_file",
+              "predecessor_dat_sha256",
+              "predecessor_msg_sha256",
+              "predecessor_named_job_identity",
+              "predecessor_receipt_file",
+              "predecessor_receipt_sha256",
+              "predecessor_schema",
+              "uel_sha256",
+              "verifier_file",
+              "verifier_sha256"
+            ]
+          },
+          "gate": {
+            "key": "C07",
+            "outcome": "OK",
+            "pin_keys": [
+              "adapter",
+              "allowance_id",
+              "allowance_max_submissions",
+              "authorization_correlation_id",
+              "authorization_grant_key",
+              "authorization_grant_value",
+              "authorization_review_relpath",
+              "authorization_review_sha256",
+              "authorization_schema",
+              "authorization_status_key",
+              "authorization_status_value",
+              "external_predecessor_compliance_classification",
+              "external_predecessor_executed_manifest_field_form",
+              "external_predecessor_executed_manifest_prefix",
+              "external_predecessor_executed_manifest_sha256",
+              "external_predecessor_pbs_job_id",
+              "external_predecessor_reservation",
+              "input_sha256",
+              "job_kind",
+              "pbs_file",
+              "predecessor_dat_sha256",
+              "predecessor_msg_sha256",
+              "predecessor_named_job_identity",
+              "predecessor_receipt_file",
+              "predecessor_receipt_sha256",
+              "predecessor_schema",
+              "uel_sha256",
+              "verifier_file",
+              "verifier_sha256"
+            ]
+          },
+          "identical_to_deployed": true,
+          "identical_to_gate": true
+        }
+      }
+    },
+    "verdict": {
+      "candidate_legacy_tests_pass": true,
+      "deployed_legacy_tests_fail_as_reported": true,
+      "deployed_preflight_still_orch49_sha": true,
+      "generic_not_activated_ok": true,
+      "pbs_contract_parity_ok": true,
+      "production_byte_unchanged": true,
+      "smoke_ok": true,
+      "standalone_negatives_fail_closed_and_message_identical": true,
+      "standalone_positives_identical": true
+    }
+  }
+}
