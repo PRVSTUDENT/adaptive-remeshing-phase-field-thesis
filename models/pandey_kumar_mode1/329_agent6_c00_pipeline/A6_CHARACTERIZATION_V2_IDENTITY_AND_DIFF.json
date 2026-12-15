@@ -1,0 +1,198 @@
+{
+  "record": "A6_CHARACTERIZATION_V2_IDENTITY_AND_DIFF",
+  "operation_id": "A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_PACKAGE_V2",
+  "executor_agent": "AGENT_06",
+  "prepared_utc_date": "2026-12-15",
+  "review_consumed": {
+    "handoff_id": "HND-C22R-ORCH47-20261215-001",
+    "file": "project_coordination/bridge_thesis_review/HND-C22R-ORCH47-20261215-001.validated-response.json",
+    "findings_addressed": ["ORCH47-A6-02", "ORCH47-A6-05", "ORCH47-A6-06", "qualification_proposal"]
+  },
+  "boundary": "OFFLINE_ONLY: 0 PBS, 0 solver runs, 0 SSH, no staging, no commit, no production edit. Frozen production UEL bytes verified unmodified.",
+  "pbs_consumed": 0,
+  "solver_runs": 0,
+
+  "production_uel_identity": {
+    "canonical_path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+    "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "bytes": 29722,
+    "lines": 907,
+    "verified_from_disk": true,
+    "modified_by_this_operation": false,
+    "role": "FROZEN_PRODUCTION_UEL"
+  },
+  "production_uel_copies_in_325_c22_restart_investigation": {
+    "count": 5,
+    "all_sha256_identical": true,
+    "copies": [
+      "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+      "models/pandey_kumar_mode1/325_c22_restart_investigation/c3_fixed_riks_prep/f42_mixed_uel.for",
+      "models/pandey_kumar_mode1/325_c22_restart_investigation/det1_prep/f42_mixed_uel.for",
+      "models/pandey_kumar_mode1/325_c22_restart_investigation/det2_prep/f42_mixed_uel.for",
+      "models/pandey_kumar_mode1/325_c22_restart_investigation/det3_prep/f42_mixed_uel.for"
+    ],
+    "note": "Each of the 5 copies is 29,722 bytes and hashes to CE8D5EDC...; the required 4 sibling copies are byte-identical." 
+  },
+  "production_uel_workspace_scan": {
+    "glob": "**/f42_mixed_uel*.for",
+    "files_scanned": 560,
+    "files_with_sha256_CE8D5EDC": 333,
+    "interpretation": "CE8D5EDC is the dominant frozen production identity across the workspace; no copy differs from the canonical path."
+  },
+
+  "experimental_uel_identity": {
+    "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant/f42_mixed_uel_restart_aware_v1.for",
+    "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+    "bytes": 52329,
+    "lines": 1465,
+    "verified_from_disk": true,
+    "role": "EXPERIMENTAL_RESTART_AWARE_CANDIDATE",
+    "review_status": "ORCH47-A6-02 CONDITIONAL_EXPERIMENTAL_IDENTITY_ACCEPTANCE; production_replacement_authorized=false",
+    "modified_by_this_operation": false
+  },
+  "related_immutable_identities": {
+    "source_c07_deck": {"path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp", "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366", "bytes": 7163492, "lines": 114513},
+    "hold_only_deck": {"path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp", "sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E", "bytes": 7163153, "lines": 114497},
+    "hold_gate_candidate_experimental": {"path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_gate_candidate/f42_mixed_uel_hold_gate_v1.for", "sha256": "EC8A4B032CE46F0FAEEDF1CC32BB6B52913D3EA66A69B9A59C7B02B1528B9DD6", "bytes": 44413, "lines": 1233, "note": "prior in-process gate candidate; not used in the qualification package"},
+    "source_diff": {"path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_C1364CE1_V1.diff", "sha256": "5521C9C0C323FF27E7E09FC35FB5AEE651CA6BE846AE6953646130AFBEF9509E", "bytes": 26549, "lines": 690}
+  },
+
+  "complete_source_diff": {
+    "from": {"path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for", "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"},
+    "to": {"path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant/f42_mixed_uel_restart_aware_v1.for", "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D"},
+    "diff_file": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_C1364CE1_V1.diff",
+    "diff_file_sha256": "5521C9C0C323FF27E7E09FC35FB5AEE651CA6BE846AE6953646130AFBEF9509E",
+    "diff_method": "python difflib.SequenceMatcher (autojunk=False) on latin-1 decoded lines; unified diff with 3 context lines",
+    "non_equal_opcodes": 21,
+    "frozen_lines_removed_or_replaced": 16,
+    "removed_frozen_line_numbers_1based": [89, 103, 110, 113, 114, 115, 116, 117, 119, 122, 130, 142, 148, 149, 153, 249],
+    "removed_outside_allowed_regions": [],
+    "allowed_regions": "frozen lines 88-156 (UEXTERNALDB dispatch) and frozen line 249 (the KSTEP==1 SVARS-load gate)",
+    "variant_lines_added_or_replaced": 574,
+    "cross_check_with_prior_T43_01": "identical removed line numbers (T43-01 lists the same 16 frozen lines; removed_outside_allowed_regions=[])",
+    "change_categories": [
+      {"category": "header provenance comment block", "location": "variant lines 1-28 inserted before frozen line 1", "content": "experimental identity declaration, allowed change list, explicit non-production statement"},
+      {"category": "restart lifecycle state declarations", "location": "variant lines 108-119 and 356-371 (COMMON /CB_RLC/, /CB_RLC_T/, /CB_RLC_I4/, /CB_RLC_I8/)", "content": "stage, record count, fail/armed flags, write step/inc/times, snapshot flag, per-element seen/type/digest arrays"},
+      {"category": "UEXTERNALDB dispatch rewritten", "location": "variant lines 128-312 replacing frozen lines 88-156", "content": "LOP=0 deterministic init (all arrays incl. ledger); LOP=4 deterministic init + IRESTORE_STATE + separate restart CSV; LOP=1 only on an established lifecycle (RL_STAGE 1/2) else arm fail code 31; LOP=2 commit + RL time bookkeeping (fail code 32 if stage invalid); LOP=5 completeness check (fail 33/34); LOP=6 accepted-committed snapshot at KSTEP=RL_SNAPSTEP=1; LOP=3 snapshot fallback + close"},
+      {"category": "UEL restart guard + one-time per-element validation", "location": "variant lines 427-493 inserted at frozen line 248 boundary; frozen line 249 replaced by variant lines 495-496", "content": "A6-FATAL if RL_STAGE not 1/2; A6-FATAL if RL_FAIL or RL_ARMED nonzero; per-element mesh digest computed once; in RL_STAGE=2 validates PHYSIDX<=RL_NREC, mesh digest, etype mask; seeds trial=committed once per element; the frozen KSTEP==1 SVARS-load gate is retained for fresh analyses and restricted to RL_STAGE==1"},
+      {"category": "lifecycle helper subroutines appended", "location": "variant lines 1156-1465 after frozen end (line 907)", "content": "IMIX8 (64-bit mix), IWRITE_SNAPSHOT (writes cb_committed_state_v1.bin from SV_*_COMMITTED), IRESTORE_STATE (reads and authenticates the snapshot at LOP=4, fail codes 11-20)"}
+    ],
+    "invariants_confirmed_by_the_diff": [
+      "every frozen line from 250 to 907 (all four JTYPE constitutive blocks and the UMAT companion) is byte-identical and unchanged; no line was removed or replaced in 250-907",
+      "no change to PROPS semantics, E_L0, E_GC, E_MOD, E_NU, E_K, tolerances, irreversibility max rule, SVARS write layout, element numbering convention, UMAT companion contract",
+      "the only modified frozen line inside the UEL body is line 249, where the branch condition is extended to require RL_STAGE==1 in addition to KSTEP==1 and KINC<=1",
+      "LRESTART remains unused as a restart indicator (as required by the corrected lifecycle audit)"
+    ]
+  },
+
+  "hold_only_deck_reverification": {
+    "source": {"path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp", "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366", "bytes": 7163492, "lines": 114513},
+    "derivative": {"path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp", "sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E", "bytes": 7163153, "lines": 114497},
+    "reconstruction_exact_from_declared_operations": true,
+    "reconstruction_rule": "source lines 1-114495 verbatim + '*RESTART, WRITE, FREQUENCY=1' + source line 114496 ('*END STEP' of Step-1-Hold); source lines 114497-114513 deleted (17 lines, complete Step-2-Advance block)",
+    "difflib_hunks": 1,
+    "added_lines": ["*RESTART, WRITE, FREQUENCY=1"],
+    "removed_lines": 17,
+    "removed_first": "*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=5000",
+    "removed_last": "*END STEP",
+    "crlf_every_line_source": true,
+    "crlf_every_line_derivative": true,
+    "single_trailing_crlf_both": true,
+    "model_data_region_lines_1_114475": {
+      "prior_recorded_value": "4AC5FE368FC0B92B6E3A166CCFAB2EE1E19558E71E032B1FACD477AE640AA984",
+      "prior_recorded_convention": "not stated in A6_HOLD_ONLY_DECK_DERIVATION_V1.json",
+      "reconciled_convention": "sha256 of lines 1..114475 joined by CRLF with NO trailing terminator",
+      "recomputed_no_trailing_terminator": "4AC5FE368FC0B92B6E3A166CCFAB2EE1E19558E71E032B1FACD477AE640AA984",
+      "recomputed_including_trailing_crlf": "4128A1A3C41D8A6AB79F627D494048FD06A6DB9A982C6A532F69471875DC68F4",
+      "verdict": "RECONCILED_EXACTLY: the prior hash is reproduced by the no-trailing-terminator convention; both the source and derivative model regions are byte-identical (same value from source and derivative)"
+    },
+    "unchanged_structure_counts": {
+      "node_records": 16365,
+      "U1_quad_phase_elements": 15938,
+      "U2_quad_mech_elements": 15938,
+      "U3_tri_phase_elements": 397,
+      "U4_tri_mech_elements": 397,
+      "companion_CPE4_elements": 15938,
+      "companion_CPE3_elements": 397,
+      "initial_conditions_data_rows": 49005,
+      "equation_keywords": 16,
+      "user_element_keywords": 4,
+      "source_step_keywords": 2,
+      "derivative_step_keywords": 1,
+      "source_end_step_keywords": 2,
+      "derivative_end_step_keywords": 1,
+      "restart_keywords_source": 0,
+      "restart_keywords_derivative": 1
+    },
+    "restart_write_semantics_reverified": {
+      "keyword": "*RESTART, WRITE, FREQUENCY=1",
+      "documented_semantics": "Abaqus writes restart data after each increment whose increment number is exactly divisible by N and at the end of each step; default N=1; OVERLAY not used (not in deck).",
+      "lrstart_consequence": "UEXTERNALDB receives LRESTART=1 during the hold increments of this non-restart job; LRESTART is not a restart-analysis indicator. The frozen UEL ignores LRESTART.",
+      "hold_step_control": "*STATIC data 1.0, 1.0, 1.0E-08, 1.0 -> initial increment 1.0, total step time 1.0, min 1e-8, max 1.0; with INC=100 the hold normally completes in 1 increment (cutbacks possible).",
+      "local_empirical_confirmation": "Preserved local Abaqus 2024 exemplar with *RESTART, WRITE, FREQUENCY=1 in a Step-1-Hold block completed in 1 increment; its .sta reports 'THE ANALYSIS HAS COMPLETED SUCCESSFULLY' and it produced .res/.mdl/.stt/.prt (see A6_NATIVE_ABAQUS_RESTART_AND_RIKS_AUDIT_V2.json).",
+      "not_empirically_verified_for_C07": "No C07 hold job was launched in this operation (0 PBS). The C07-scale restart file sizes remain unmeasured."
+    }
+  },
+
+  "forward_restart_input_spec": {
+    "materialised": false,
+    "reason_not_materialised": "Consistent with the guarded staging policy: the forward input may only exist after review/release; its identity is nevertheless frozen by exact bytes construction.",
+    "sha256_of_spec": "818103B3CBC9FA436AB1656C34011CB607D68D267EDC1EA27C9CDDE2F174D224",
+    "bytes": 474,
+    "lines": 20,
+    "encoding": "ASCII, CRLF on every line, single trailing CRLF",
+    "lines": [
+      "*HEADING",
+      "C3_C07_HOLD_GATE_QUALIFICATION_V1 forward restart continuation (proposed; NOT AUTHORIZED)",
+      "*RESTART, READ, STEP=1",
+      "*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=5000",
+      "*STATIC, RIKS",
+      "0.002, 1.0, 1.0E-14, 0.05, 1.0",
+      "*BOUNDARY, OP=MOD",
+      "N_RP, 2, 2, 0.1200",
+      "*OUTPUT, FIELD, FREQUENCY=5",
+      "*NODE OUTPUT, NSET=N_RP",
+      "U, RF",
+      "*NODE OUTPUT, NSET=N_LOWER_HOLE",
+      "RF",
+      "*NODE OUTPUT",
+      "U",
+      "*ELEMENT OUTPUT, ELSET=umatelem",
+      "S, EVOL, SDV",
+      "*NODE PRINT, FREQ=1, NSET=N_RP",
+      "U2, RF2",
+      "*END STEP"
+    ],
+    "construction_rule": "lines 4-20 are source PK_METHOD_C_CASE3_CYCLE7.inp lines 114497-114513 verbatim except line 114510 'S, MISESERI, MISESAVG, EVOL, SDV' replaced by 'S, EVOL, SDV'. MISESERI/MISESAVG are a fatal input error in a restart analysis (local Abaqus 2024 evidence).",
+    "freeze_rule": "Any materialised forward input must hash to 818103B3... exactly; any deviation invalidates the stage manifests."
+  },
+
+  "required_snapshot_size_estimate": {
+    "file": "cb_committed_state_v1.bin",
+    "schema": "A6CBSTATE_v1 (variant IWRITE_SNAPSHOT, lines 1168-1278)",
+    "nrec_expected": 16335,
+    "payload_and_record_markers_bytes": 1372276,
+    "basis": "Intel Fortran default sequential unformatted: 4-byte record markers; DOUBLE 8 B; default INTEGER 4 B; INTEGER*8 8 B; CHARACTER*16 16 B. Records: header(56) + H(522728) + phase(130688) + E_FRAC/E_ELAS/PSI_F/PSI_E(4x130688=522752) + RL_ETYPE(65348) + RL_CDIG_R(130688) + IH(16) = 1,372,276 B.",
+    "note": "actual byte size must be measured and recorded in the stage-2 receipt (ALT_A1); byte layout depends on the Abaqus user-subroutine compiler build."
+  },
+
+  "accounting": {"pbs_authorized": 0, "pbs_consumed": 0, "solver_runs": 0, "staging": false, "commit": false},
+  "files_created_by_this_operation": [
+    "A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_C1364CE1_V1.diff",
+    "A6_CHARACTERIZATION_V2_IDENTITY_AND_DIFF.json",
+    "A6_RESTART_STATE_COMPATIBILITY_AND_AVAILABILITY_V2.json",
+    "A6_NATIVE_ABAQUS_RESTART_AND_RIKS_AUDIT_V2.json",
+    "A6_QUAL_V1_STAGE_MANIFESTS_V2/ (5 files)",
+    "A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1/ (5 files)",
+    "A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_V2.json",
+    "A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_REPORT_V2.md"
+  ],
+  "files_not_modified": [
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for (CE8D5EDC)",
+    "all 4 sibling CE8D5EDC copies and the 333 workspace copies",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp (68489522)",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp (64450983)",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant/f42_mixed_uel_restart_aware_v1.for (C1364CE1)",
+    "all prior A6 records and all files of Agents 1-5"
+  ]
+}

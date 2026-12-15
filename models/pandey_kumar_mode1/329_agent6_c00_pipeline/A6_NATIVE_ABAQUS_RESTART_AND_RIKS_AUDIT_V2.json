@@ -1,0 +1,166 @@
+{
+  "record": "A6_NATIVE_ABAQUS_RESTART_AND_RIKS_AUDIT_V2",
+  "operation_id": "A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_PACKAGE_V2",
+  "executor_agent": "AGENT_06",
+  "prepared_utc_date": "2026-12-15",
+  "review_consumed": "HND-C22R-ORCH47-20261215-001 (ORCH47-A6-03, ORCH47-A6-04, ORCH47-A6-06)",
+  "pbs_consumed": 0,
+  "solver_runs": 0,
+
+  "environment_evidence_local": {
+    "abaqus_2024_installed": true,
+    "command": "C:\\SIMULIA\\Commands\\abq2024.bat",
+    "products_dir": "C:\\SIMULIA\\EstProducts\\2024",
+    "local_html_or_pdf_manuals_installed": false,
+    "manual_search_result": "Only CAADoc images (SimAnalysisRestart.png, SimAnalysisRestartStepProperty.png) and Java/Matlab wrapper classes referencing restart were found; no Abaqus Analysis User's Guide / Keyword Reference / User Subroutine Reference HTML or PDF is installed locally.",
+    "headers_consulted": {
+      "SMAuexternaldb.h": {"sha_of_evidence": "read directly from C:\\SIMULIA\\EstProducts\\2024\\SMAUsubs\\PublicInterfaces\\SMAuexternaldb.h", "signature": "void FOR_NAME(uexternaldb,UEXTERNALDB)(const int& lop, const int& lrestart, const double(& time)[2], const double& dtime, const int& kstep, const int& kinc)", "lrestart_comment": "// whether restart file is being written in this increment", "lop_comment": "// operation code", "time_comment": "// (1) step time; (2) total time"},
+      "aba_param.inc": "implicit real*8(a-h,o-z); parameter (nprecd=2)",
+      "SMAAspUserSubroutines.hdr": "includes SMAAspUserUtilities.hdr and SMAAspUserArrays.hdr (no restart-specific contract)"
+    },
+    "hpc_environment_from_existing_c07_pbs": "module load gcc/11.4.0 intel/2024.2.0 abaqus/2023; module load python/gcc/11.4.0/3.11.7 (file submit_C3_PROSP_C07_DC.pbs). The local machine has Abaqus 2024; the cluster template uses abaqus/2023. Hold and forward stages MUST be launched with the same Abaqus release/precision/compiler environment - restart files and unformatted snapshots are build/format dependent (see restart_format_stamp below).",
+    "documentation_basis_for_restart_and_riks": "SOURCE_OF_KNOWLEDGE_REMOTE_DOCUMENTATION_NOT_LOCAL: Abaqus documentation previously cited by A6_RESTART_LIFECYCLE_AUDIT_V2 (User Subroutine Reference UEXTERNALDB; Analysis User's Guide 'Restarting an Analysis'; *RESTART keyword reference) plus standard Analysis User's Guide sections for 'Unstable collapse and postbuckling analysis' and the *STATIC keyword (RIKS data line). Statements not backed by the local headers or local empirical evidence are labelled documentation-based with uncertainty."
+  },
+
+  "local_empirical_restart_evidence": {
+    "source_class": "PRESERVED LOCAL ABAQUS 2024 RUN (read-only evidence; not produced by this operation)",
+    "folder": "method_c_all_benchmarks_pc/results/preserved_preflight_failures/restart_unsupported_error_indicator_r0",
+    "file_hashes": {
+      "mc_case1_c000_hold.inp": "not hashed for this audit (input; contains *RESTART, WRITE, FREQUENCY=1 at line 21030 inside Step-1-Hold)",
+      "mc_case1_c000_hold.sta": {"sha256": "9909E7039FAB227B45544E9FC43A408F68FD286CC84F6EDF0E29E6A634F17A0B", "bytes": 443},
+      "mc_case1_c000_hold.res": {"sha256": "DAE6BAF175CB06836CF79C532464A55963FFC7E2ADFC2A89E0A179096A16B5B8", "bytes": 163840},
+      "mc_case1_c000_hold.mdl": {"sha256": "949AC855ED14E4966317053CF4B28B117EE28EDB8FC7B2B5B256E12BDFA8CE1E", "bytes": 2307492},
+      "mc_case1_c000_hold.stt": {"sha256": "52B620503A0C8D6EB7367CC2BD94DCB91DEA3B76E71FAF98BC7114762E1BF045", "bytes": 21354040},
+      "mc_case1_c000_hold.prt": {"sha256": "D0C8328406590F6822213273D69EF1E8252A3BB3D91237D54CDA475F8374AFCB", "bytes": 2670},
+      "mc_case1_c000_advance.inp": {"sha256": "4B893E158DFFEF8354C4CCDA209139DDDB2F31E7FAEAB03334A5AD8B0B21C8A5", "bytes": 448},
+      "mc_case1_c000_advance.dat": {"sha256": "B1EBB3B7FFB10B914D58B2EE23B4DE3CEB42FA56849DB7BAF8DA199580BB516D", "bytes": 5793},
+      "command_output.txt": {"sha256": "34A5DEE1801E03D57C9AAEED86B8315D3C028F0DC799AE67E5F4373127612214", "bytes": 3367},
+      "uel_energy_balance.csv": {"sha256": "BB0F60D667367381D9B1C4C07902FB8DC09F7C080834355F07460B04D3F2F659", "bytes": 177}
+    },
+    "model_scale": "2,906 physical elements / 2,989 nodes (Package 48 donor model), Abaqus 2024, Intel Fortran 2026.0.0, local workstation; cpus=1 serial implied by runtime (0.8 s CPU, 1 increment).",
+    "hold_job": {
+      "deck_properties": "Step-1-Hold: *STATIC with initial increment 1.0 / total 1.0; *RESTART, WRITE, FREQUENCY=1 at line 21030",
+      "result": "COMPLETED; .sta: STEP 1 INC 1, TOTAL TIME 1.00, 'THE ANALYSIS HAS COMPLETED SUCCESSFULLY'; .msg: 1 increment, 0 cutbacks, 5 warning messages during input processing, 0 errors; uel_energy_balance.csv header + 1 row (zero state hold).",
+      "warning_of_record": "hold.dat warning (6): 'USING \"*RESTART, WRITE\" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.'",
+      "warning_class": "'THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS' (4 occurrences, one per user element type); 'Boundary conditions are specified on inactive dof 1 at 1 nodes ... WarnNodeBCInactiveDof1'.",
+      "demo_of_restart_write": "confirms a non-restart job with *RESTART, WRITE, FREQUENCY=1 writes the restart file set and that LRESTART=1 is delivered in a normal analysis."
+    },
+    "restart_read_job": {
+      "input_form": "*HEADING; *RESTART, READ, STEP=1; then the Step-2-Advance block (verbatim from the C07 structure) with *BOUNDARY, OP=MOD N_RP,2,2,0.005 and *ELEMENT OUTPUT ELSET=umatelem S, MISESERI, MISESAVG, EVOL, SDV; 20 lines total; oldjob given on the command line (hold job name).",
+      "dat_evidence": [
+        "READING RESTART DATA GENERATED ON RELEASE  6.24-1       DATE  24-Nov-2026     TIME  08:59:10",
+        "STEP    1  INCREMENT    1  HAS BEEN FOUND ON THE RESTART FILE",
+        "***NOTE: RESTART IS BEING MADE FROM THE END OF A STEP.  THE ENDSTEP PARAMETER IS NOW SET. THE USE OF THE ENDSTEP PARAMETER REQUIRES FURTHER STEP DEFINITIONS TO DEFINE HOW THE ANALYSIS WILL CONTINUE.",
+        "***ERROR: ERROR INDICATOR OUTPUT IS NOT AVAILABLE IN A RESTART ANALYSIS",
+        "***WARNING: THE NLGEOM FLAG SHOULD BE ACTIVATED FOR THE RIKS STEP. OTHERWISE, THE GEOMETRIC NONLINEARITY WILL NOT BE CONSIDERED.",
+        "***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS (4 occurrences)",
+        "***WARNING: Boundary conditions are specified on inactive dof 1 at 1 nodes. WarnNodeBCInactiveDof1",
+        "THE PROGRAM HAS DISCOVERED 1 FATAL ERRORS; ** EXECUTION IS TERMINATED **; END OF USER INPUT PROCESSING"
+      ],
+      "failure_classification": "INPUT-PROCESSING failure caused solely by MISESERI/MISESAVG (recovered stress error indicators are not available in a restart analysis). The solver (standard.exe) was never reached, so this exemplar provides NO evidence about UEXTERNALDB/UEL delivery in a restart.",
+      "command_output_note": "command_output.txt shows the hold job COMPLETED and the advance job terminating at the Input File Processor; a downstream 'No converged output frames in solver ODB' is a consequence of the input error, not an independent restart result."
+    },
+    "what_the_local_exemplar_establishes": [
+      "Abaqus 2024 accepts the *HEADING / *RESTART, READ, STEP=1 / *STEP history-only input form; model data is read from the restart files, not from the new input (no model data in the 20-line advance input).",
+      "*RESTART, READ, STEP=1 resolves to the end of Step 1 ('STEP 1 INCREMENT 1 HAS BEEN FOUND ON THE RESTART FILE'; 'RESTART IS BEING MADE FROM THE END OF A STEP. THE ENDSTEP PARAMETER IS NOW SET.').",
+      "MISESERI/MISESAVG in a restart input is a fatal error and must be removed (forward spec 818103B3 does so).",
+      "*ELEMENT OUTPUT is unsupported for user elements (warning), i.e. per-element SDV output from the UEL elements themselves is not available; the companion CPE elements are the only SDV channel and are TRIAL_PROXY.",
+      "A RIKS step with NLGEOM=NO in a restart input is accepted with an advisory warning; the C07 forward block intentionally retains NLGEOM=NO verbatim to avoid any formulation change.",
+      "The restart database is release-format stamped ('GENERATED ON RELEASE 6.24-1'); hold and forward must use the same Abaqus release and build environment.",
+      "A *RESTART, WRITE, FREQUENCY=1 hold job produces a complete .res/.mdl/.stt/.prt set (measured sizes recorded for storage planning) and emits the large-data warning."
+    ],
+    "what_the_local_exemplar_does_NOT_establish": [
+      "whether a *RESTART, READ job delivers LOP=4 only, or LOP=0 followed by LOP=4, or whether LOP=0 is delivered at all (solver not reached)",
+      "whether UEXTERNALDB or the UEL is invoked at all during a datacheck",
+      "whether Abaqus restores UEL SVARS across restart for this UEL (documented class of behaviour; not measured; not relied upon)",
+      "any C07-scale runtime, memory or restart storage number",
+      "any physical result"
+    ]
+  },
+
+  "native_restart_compatibility_audit": {
+    "restart_write": {
+      "keyword": "*RESTART, WRITE, FREQUENCY=1 (hold-only deck line 114496)",
+      "semantics": "writes restart data after every accepted increment whose number is divisible by 1 (every increment) and at the end of each step regardless of the increment number; default FREQUENCY=1; OVERLAY not used.",
+      "restart_set": "jobname.res, jobname.mdl, jobname.stt, jobname.prt (plus odb/sta/msg/dat/sim/com/env).",
+      "implication_for_terminal_state": "with the hold normally completing in one increment (initial increment 1.0 of total step time 1.0), the end-of-step record is the terminal accepted increment; if cutbacks produce several increments, the end-of-step record is still the last accepted increment because FREQUENCY=1 writes every accepted increment.",
+      "lrstart_note": "LRESTART=1 indicates restart data are being written in this increment; it does NOT indicate a restart analysis and is ignored by the frozen UEL."
+    },
+    "restart_read": {
+      "keyword": "*RESTART, READ, STEP=1 in a history-only input; oldjob=<stage-2 hold job> on the Abaqus command line",
+      "semantics_documented_and_locally_observed": "restart from the end of Step 1 of the old job; the restarted analysis continues with Step 2 (KSTEP=2); the old job's restart files must be available to the forward job; the old job name must match; no model data may be in the restart input; the only data are *HEADING, *RESTART, READ and the new *STEP block.",
+      "step_and_increment_selection": "STEP=1 without INC selects the end-of-step record of Step 1 (locally observed). The acceptance criterion requires the found increment to equal the hold terminal accepted increment n_hold recorded in the stage-2 receipt; a mismatch stops the package. Explicit INC=<n> selection is not used: the accepted terminal state must be the end-of-step state.",
+      "oldjob_identity": "the forward oldjob must be the exact pinned stage-2 hold job name; a wrong oldjob, a missing restart file, or a restart file from a different job/deck/UEL is rejected by Abaqus and by the controller hash binding.",
+      "model_data_and_initial_conditions": "the forward input must NOT repeat *INITIAL CONDITIONS or any model data; the restarted model state (nodes, elements, properties, *EQUATION constraints, amplitudes, step-1 BCs in force at end of Step 1) is taken from the old job's restart database. Re-applying *INITIAL CONDITIONS would be a cold-start transfer initial condition and is prohibited (ORCH47-A6-06).",
+      "bc_retention": "Step-1 boundary conditions (N_LOWER_HOLE 1,2=0; N_UPPER_HOLE 1=0; N_RP 1=0; N_RP 2=0.1100 with AMPLITUDE=CONST_HOLD) are retained in the restarted state; the Step-2 *BOUNDARY, OP=MOD modifies only N_RP u2 to 0.1200. OP=NEW is prohibited (would remove the other BCs). The Step-2 boundary must NOT carry AMPLITUDE=CONST_HOLD (the C07 block does not; the hold amplitude was a Step-1 construction).",
+      "mpc_retention": "the 16 *EQUATION constraints (deck lines 114426-114473; nodes 812..827 DOF 2 tied to node 999999 DOF 2 with +1/-1) and N_RP={999999} are model data and are restored from the restart database; they must not be redefined in the forward input. RF2 at N_RP is the reaction/Lagrange-multiplier resultant used by the registered hold force window [0.4345087322112503, 0.4802464932203293] (donor 0.4573776125907898, +-5%).",
+      "restrictions_observed_locally": [
+        "recovered stress error indicators MISESERI/MISESAVG are a fatal input error in a restart analysis -> removed in forward spec 818103B3",
+        "*ELEMENT OUTPUT is not supported for user elements (warning); only companion elements produce SDV",
+        "RIKS step with NLGEOM=NO is accepted with an advisory warning (kept verbatim, no formulation change)",
+        "restart files carry a release format stamp (observed 'GENERATED ON RELEASE 6.24-1') -> same release/build required for hold and forward"
+      ],
+      "no_cold_start_and_no_repeated_hold": "the forward input has no Step-1 block and no *INITIAL CONDITIONS; the .dat receipt must show the end-of-step-1 restart note; the first Step-2 increment must start from the hold terminal state (TIME(2) continuing from the hold terminal total time; Step-2 step time starting at 0). Any evidence of a cold start (re-applied IC, fields reset, total time reset, a second Step-1) stops the package."
+    },
+    "live_state_restoration": {
+      "what_Abaqus_normally_restores": "nodal DOFs/displacements and element solution-dependent variables stored in the restart database; documented class of behaviour for user elements, not measured here.",
+      "what_Abaqus_cannot_restore": "Fortran COMMON /CB_STATE_TRANS/ process memory (SV_*_COMMITTED, SV_*_TRIAL, energies) - a new process starts with fresh memory. The variant deliberately does not rely on retained memory and restores from its own authenticated snapshot at LOP=4.",
+      "variant_dependency": "C1364CE1 state restoration is independent of Abaqus SVARS restoration; it requires cb_committed_state_v1.bin. The frozen CE8D5EDC hold cannot produce it (A6-C07-RC-01)."
+    },
+    "callback_contract_status": {
+      "lop_events": {"0": "start of analysis", "1": "start of increment (may repeat after failed increment/cutback)", "2": "end of accepted increment", "3": "end of analysis", "4": "beginning of a restart analysis", "5": "start of step", "6": "end of step"},
+      "lrestart": "0/1/2 = restart file writing status, not an analysis-type indicator (local header comment confirms)",
+      "ordering_of_lop0_and_lop4_in_restart": "OPEN - documentation silent; local exemplar did not reach the solver. The variant is sequence-invariant (deterministic zero on both; restore on LOP=4).",
+      "datacheck_invocation": "OPEN - documentation silent on whether UEXTERNALDB/UEL is called in a datacheck. Stage 3 receipt must record UEXTERNALDB_NOT_INVOKED_IN_DATACHECK if applicable; stage 4 carries the restoration evidence."
+    }
+  },
+
+  "riks_load_semantics_audit": {
+    "audited_block": {
+      "source": "C07 deck lines 114497-114513 (Step-2-Advance); same block in forward spec 818103B3 except MISESERI/MISESAVG removed",
+      "step": "*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=5000",
+      "procedure": "*STATIC, RIKS",
+      "data_line": "0.002, 1.0, 1.0E-14, 0.05, 1.0",
+      "boundary": "*BOUNDARY, OP=MOD / N_RP, 2, 2, 0.1200",
+      "no_other_loads": "the deck contains no *CLOAD, *DLOAD, *DSLOAD or *TEMPERATURE; the only loading is the N_RP prescribed displacement (and the 16 *EQUATION constraints that distribute it)."
+    },
+    "documented_meaning": {
+      "procedure": "Abaqus/Standard RIKS (modified Riks) arc-length method for unstable collapse/postbuckling: an additional unknown load proportionality factor (LPF, lambda) scales the load pattern defined in the step while an arc-length constraint is imposed on the incremental solution; equilibrium path followed with arc-length control.",
+      "data_items": "1) initial arc-length increment = 0.002; 2) total arc length in the step = 1.0; 3) minimum arc-length increment = 1.0E-14; 4) maximum arc-length increment = 0.05; 5) maximum load proportionality factor = 1.0.",
+      "load_pattern_scaling": "all loads defined in the step (including nonzero prescribed boundary displacements) constitute the reference load pattern, scaled by lambda; at the start of the step lambda=0 corresponds to the preceding equilibrium state, and lambda=1 applies the full pattern. The prescribed N_RP u2 therefore moves from the held 0.1100 toward the specified 0.1200 under lambda (increment = 0.01 mm at lambda=1), rather than jumping at the first increment.",
+      "termination": "the step terminates when the total arc length 1.0 is reached or when the maximum LPF 1.0 is reached (whichever first); with both set to 1.0 the step is bounded by the full application of the load pattern.",
+      "uncertainty": "SOURCE_OF_KNOWLEDGE_REMOTE_DOCUMENTATION_NOT_LOCAL: the exact arc-length normalisation and the precise ordering of the max-LPF vs total-arc-length termination are documentation-based and not locally verified. The stage-4 receipt must record the observed LPF/arc-length trace."
+    },
+    "what_it_means_after_a_frozen_hold_restart": [
+      "The restarted Step 2 starts at the accepted terminal hold state with lambda=0. The hold (u2=0.1100, equilibrium, RF2 in the registered window) is NOT re-solved and NOT re-applied: the RIKS step sees the hold state as its initial equilibrium point.",
+      "The step's load pattern is the boundary modification to N_RP u2=0.1200. The first accepted Step-2 increment is a small arc-length increment from the hold state; u2 must start at 0.1100 and RF2 must remain continuous with the hold terminal value (registered window check at the first accepted increment).",
+      "LPF semantics after restart are those of a fresh step beginning at lambda=0 on the restarted state; there is no re-scaling of the pre-restart hold history. The physical load continuity requirement is that the restarted state is the accepted hold equilibrium and that no field/displacement is reset or re-initialised.",
+      "Prescribed displacements: OP=MOD only modifies N_RP u2; all other Step-1 BCs remain active. The 16 *EQUATION MPCs at N_RP and N_RP={999999} remain active (restored model data); RF2 is a Lagrange-multiplier-based reaction, so the force window is evaluated at N_RP in the stage-2 hold and monitored (not re-derived) in stage 4.",
+      "Time origin: Abaqus continues the TOTAL TIME across the restart (the forward job's Step-2 total time starts from the hold terminal total time, expected 1.0), while step time for Step 2 starts at 0. The variant records the hold terminal times in the snapshot header (RL_WT1 step time, RL_WT2 total time) and prints t=<total time> in the A6-RESTORE line; stage 4 must verify these match the stage-2 receipt.",
+      "NLGEOM=NO is retained verbatim; the advisory warning is expected and recorded. Changing NLGEOM/RIKS controls would be a formulation change and is prohibited by the manifests."
+    ],
+    "audit_checks_for_ORCH47_A6_06": {
+      "restart_step_and_increment_selection": "PASS_SPECIFICATION: *RESTART, READ, STEP=1 selects end of Step 1; found increment must equal n_hold (stage-4 .dat check).",
+      "oldjob_identity": "PASS_SPECIFICATION: oldjob pinned to the exact stage-2 hold job name; wrong/missing oldjob or restart set rejected by controller and Abaqus.",
+      "prescribed_displacements": "PASS_SPECIFICATION: only N_RP u2 modified via OP=MOD to 0.1200; all other Step-1 BCs retained from restart state; no AMPLITUDE on the Step-2 boundary.",
+      "reference_loading": "PASS_SPECIFICATION: the only load is the N_RP displacement pattern; no *CLOAD/*DLOAD present; RIKS scales the step pattern by lambda.",
+      "lpf_semantics": "PASS_SPECIFICATION with documented uncertainty: lambda=0 at the restarted hold state, lambda<=1.0 maximum LPF, total arc length 1.0; observed trace required in the stage-4 receipt.",
+      "boundary_conditions": "PASS_SPECIFICATION: OP=MOD, not OP=NEW; amplitude CONST_HOLD not carried into Step 2.",
+      "mpc_constraints": "PASS_SPECIFICATION: 16 *EQUATION constraints and N_RP are restored model data; not redefined in forward input.",
+      "initial_arc_length_controls": "PASS_SPECIFICATION: 0.002 initial, 1.0 total, 1e-14 min, 0.05 max, 1.0 max LPF, verbatim from the C07 block.",
+      "physical_load_continuity": "PASS_SPECIFICATION: restart keeps the accepted hold equilibrium as the starting point; first Step-2 increment monitored for RF2 continuity and no field reset; hold force window checked at stage 2.",
+      "must_not_repeat_hold_or_reapply_transfer_IC": "PASS_SPECIFICATION: forward input has no Step-1 and no *INITIAL CONDITIONS; cold start prohibited; stage-4 receipt must show restart-read note and hold-time continuity."
+    },
+    "floor_for_executability": [
+      "the audit is specification-level only: no Abaqus run was performed (0 PBS). Native restart behaviour of UEXTERNALDB (LOP=4/LOP=0 delivery, datacheck invocation) and the RIKS LPF/arc-length trace remain empirically unverified until the staged qualification is authorized and executed.",
+      "the frozen-hold -> C1364CE1 forward package is NOT executable because of A6-C07-RC-01 (missing snapshot)."
+    ]
+  },
+
+  "verdict": {
+    "native_restart_input_compatibility_specification": "VALID_SPECIFICATION (history-only *RESTART, READ, STEP=1 input with oldjob; MISESERI/MISESAVG removed; NLGEOM=NO RIKS warning expected; same release/build required)",
+    "native_restart_runtime_equivalence_proven": false,
+    "riks_semantics_audit_of_c07_step2": "CONSISTENT_WITH_RESTARTED_HOLD_CONTINUATION (documentation-based; empirical trace pending)",
+    "empirical_evidence_class": "ONE preserved local Abaqus 2024 input-processing exemplar; no solver-level restart run for CE8D5EDC or C1364CE1"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "record": "A6_RESTART_STATE_COMPATIBILITY_AND_AVAILABILITY_V2",
+  "operation_id": "A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_PACKAGE_V2",
+  "executor_agent": "AGENT_06",
+  "prepared_utc_date": "2026-12-15",
+  "review_consumed": "HND-C22R-ORCH47-20261215-001 (ORCH47-A6-05, ORCH47-A6-06)",
+  "pbs_consumed": 0,
+  "solver_runs": 0,
+
+  "question": "Can every restart state required by the experimental restart-aware UEL C1364CE1 be obtained from the authentic frozen-UEL (CE8D5EDC) hold output?",
+  "answer": "NO. 0 of 11 required state items are available in a form C1364CE1 can consume. The decisive gap is the accepted-committed snapshot file cb_committed_state_v1.bin: the frozen UEL contains no snapshot writer. C1364CE1 fails closed at LOP=4 with RL_FAIL=11 when it is missing. The ORCH47-ordered frozen-hold -> experimental-restart package is therefore INCOMPATIBLE as presently packaged.",
+
+  "required_state_by_C1364CE1_IRESTORE_STATE": {
+    "source": "restart_variant/f42_mixed_uel_restart_aware_v1.for, SHA256 C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+    "items": [
+      {"id": "R1", "requirement": "file GETOUTDIR/cb_committed_state_v1.bin exists and is openable (STATUS='OLD')", "variant_lines": "1319-1329", "failure_code_if_missing": 11},
+      {"id": "R2", "requirement": "header MAGIC='A6CBSTATE_v1', IVER=1, 1<=NREC<=N_CAPACITY, STEPW (write step), INCW (write increment), TW1 (step time), TW2 (total time)", "variant_lines": "1330-1348", "failure_codes": [12, 13, 14]},
+      {"id": "R3", "requirement": "SV_H_COMMITTED(1..NREC,1..4): committed history H at 4 Gauss points for every physical element (quad: GP1..4; tri: GP1 used, GP2..4 stored but zero)", "variant_lines": "1349-1355", "failure_code": 15},
+      {"id": "R4", "requirement": "SV_PHASE_COMMITTED(1..NREC): accepted element-mean damage d_avg", "variant_lines": "1356-1361", "failure_code": 15},
+      {"id": "R5", "requirement": "SV_E_FRAC(1..NREC), SV_E_ELAS(1..NREC), SV_PSI_F(1..NREC), SV_PSI_E(1..NREC): accepted element energy diagnostics", "variant_lines": "1362-1370", "failure_code": 16},
+      {"id": "R6", "requirement": "RL_ETYPE(1..NREC): element-type bitmask ledger (quad 1..3, tri 4..12)", "variant_lines": "1371-1376", "failure_code": 16},
+      {"id": "R7", "requirement": "RL_CDIG_R(1..NREC): 64-bit per-element mesh/coordinate digest recorded at write", "variant_lines": "1377-1382", "failure_code": 17},
+      {"id": "R8", "requirement": "IH_STORED: 64-bit digest over header metadata, all state arrays, etype and cdig", "variant_lines": "1383-1388; recompute 1390-1418; check 1419-1424", "failure_code": "18 or 19"},
+      {"id": "R9", "requirement": "integrity screen: H>=0, H<=1e100; |phase|<=1e30; E_FRAC/E_ELAS/PSI_F/PSI_E>=0", "variant_lines": "1426-1449", "failure_code": 20},
+      {"id": "R10", "requirement": "per-element mesh identity: PHYSIDX<=RL_NREC and RL_CDIG(PHYSIDX) recomputed from COORDS/NNODE/MCRD equals RL_CDIG_R(PHYSIDX); checked on the FIRST UEL call of the element in RL_STAGE=2", "UEL lines": "438-466"},
+      {"id": "R11", "requirement": "per-element type compatibility: JTYPE 1/2 -> stored etype 1..3; JTYPE 3/4 -> stored etype 4..12; plus trial seeded once from committed (SV_H_TRIAL=SV_H_COMMITTED, SV_PHASE_TRIAL=SV_PHASE_COMMITTED) on first call", "UEL lines": "467-488"}
+    ],
+    "sequencing_requirement": "IRESTORE_STATE is called from UEXTERNALDB(LOP=4) (beginning of the restart analysis) after deterministic zeroing and must complete before any UEL call; RL_STAGE becomes 2 only on success. In RL_STAGE=1 (fresh analysis) the snapshot is never read; in RL_STAGE=2 the UEL requires the restored record for every PHYSIDX it evaluates.",
+    "NREC_requirement_for_C07": "NREC = RL_MAXIDX at snapshot time. For the C07 mesh the physical index range is 1..16335 (U1 1..15938, U3 15939..16335; U2/U4 PHYSIDX = JELEM - N_PHYS maps to the same 1..16335), so NREC must be exactly 16335."
+  },
+
+  "frozen_hold_output_inventory": {
+    "producer": "frozen CE8D5EDC, hold-only deck 64450983, stage-2 hold solve",
+    "outputs": [
+      {"artifact": "c3_c07q_s2_hold_solve.res / .mdl / .stt / .prt", "contents": "Abaqus restart database: model data + accepted state at each written increment (FREQUENCY=1) and at end of step 1", "consumed_by_C1364CE1": false, "reason": "C1364CE1 never reads Abaqus restart-file contents for state; it opens only cb_committed_state_v1.bin. Abaqus itself restores nodal DOFs and (by class of behaviour, not relied upon) SVARS for the forward job, but not the Fortran COMMON arrays."},
+      {"artifact": "uel_energy_balance.csv", "contents": "per accepted increment scalar totals E_elastic, E_fracture, E_total (variant frozen writer, unit 105)", "per_element_state": false},
+      {"artifact": "*.dat (*NODE PRINT U2,RF2 at N_RP, FREQ=1)", "contents": "RP displacement and reaction force history; terminal RF2 for the registered C6 gate", "per_element_state": false},
+      {"artifact": "*.odb / *ELEMENT OUTPUT ELSET=umatelem SDV", "contents": "companion CPE4/CPE3 visualizer UMAT STATEV(1..20) copied from the COMMON *_TRIAL arrays; UEL element output unsupported", "provenance": "TRIAL_PROXY (A6_CASE3_STATE_ABI_TABLE_V1.json)", "admissible_as_committed_state": false},
+      {"artifact": "SVARS(18) in the Abaqus restart file", "contents": "per-element UEL state variables written by the frozen UEL's SVARS layout at its last evaluation", "completeness": "quad mechanical layer only exports H at GP1 (SVARS(13), SVARS(16)); GP2..4 mechanical H are not present in the mechanical SVARS; phase SVARS(9..12) are the phase layer's call-time trial H, which can be stale relative to the mechanical update; triangle SVARS(7) is d_avg (terminal layout) and ambiguous against the init layout", "provenance": "TRIAL_PROXY", "admissible_as_committed_state": false, "supporting_reference": "A6_CASE3_STATE_ABI_TABLE_V1.json; A6_OFFLINE_TEST_RESULTS_V1.json T43-05"},
+      {"artifact": "cb_committed_state_v1.bin", "contents": "(required accepted-committed snapshot)", "present": false, "reason": "NOT PRODUCED BY FROZEN CE8D5EDC: frozen UEXTERNALDB implements only LOP=0/1/2/3 (source lines 88-156); there is no LOP=5/6 handler, no snapshot writer, no serialisation of SV_*_COMMITTED. The committed arrays are process-local memory and are lost at process exit."}
+    ]
+  },
+
+  "availability_table": [
+    {"id": "R1", "required": "cb_committed_state_v1.bin exists", "available_from_frozen_hold": false, "evidence": "no writer in CE8D5EDC; frozen LOP dispatch 88-156; no LOP=6/LOP=3 snapshot branch"},
+    {"id": "R2", "required": "snapshot header", "available_from_frozen_hold": false, "evidence": "file absent; no serialisation code"},
+    {"id": "R3", "required": "committed H, 4 GP per element", "available_from_frozen_hold": false, "evidence": "in-memory SV_H_COMMITTED lost at process exit; SVARS H slots are TRIAL_PROXY and incomplete (mechanical quad GP2..4 absent)"},
+    {"id": "R4", "required": "committed phase d_avg per element", "available_from_frozen_hold": false, "evidence": "in-memory SV_PHASE_COMMITTED lost; SVARS(13/14) trial proxy"},
+    {"id": "R5", "required": "committed element energies E_FRAC/E_ELAS/PSI_F/PSI_E", "available_from_frozen_hold": false, "evidence": "in-memory SV_* arrays lost; only scalar totals in CSV and trial-proxy SDV17/18"},
+    {"id": "R6", "required": "RL_ETYPE ledger", "available_from_frozen_hold": false, "evidence": "ledger array exists only in the variant; frozen UEL has no such array"},
+    {"id": "R7", "required": "RL_CDIG_R per-element mesh digest", "available_from_frozen_hold": false, "evidence": "digest computation exists only in the variant"},
+    {"id": "R8", "required": "IH_STORED digest", "available_from_frozen_hold": false, "evidence": "digest exists only in the variant"},
+    {"id": "R9", "required": "integrity screen inputs", "available_from_frozen_hold": false, "evidence": "no snapshot to screen"},
+    {"id": "R10", "required": "per-element mesh identity validation", "available_from_frozen_hold": false, "evidence": "depends on R1/R7; additionally the snapshot is not part of the Abaqus restart file set"},
+    {"id": "R11", "required": "per-element etype validation + trial seeding", "available_from_frozen_hold": false, "evidence": "depends on R1/R6; trial seeding in RL_STAGE=2 never occurs without a successful restore"}
+  ],
+  "availability_summary": {"required_items": 11, "available_items": 0, "verdict": "NOT_AVAILABLE_FROM_FROZEN_HOLD"},
+
+  "exact_incompatibility": {
+    "finding_id": "A6-C07-RC-01",
+    "severity": "BLOCKING",
+    "title": "Frozen production UEL CE8D5EDC cannot produce the accepted-committed snapshot required by experimental UEL C1364CE1",
+    "statement": "Stage-4 forward restart with C1364CE1 requires GETOUTDIR/cb_committed_state_v1.bin (A6CBSTATE_v1, NREC=16335, H at 4 GP, phase d_avg, E_FRAC, E_ELAS, PSI_F, PSI_E, RL_ETYPE, RL_CDIG_R, IH). The frozen CE8D5EDC hold UEL (sha CE8D5EDC...) contains no code that writes this file or any accepted-state serialisation: UEXTERNALDB has only LOP=0/1/2/3 branches (source lines 88-156), LOP=4/5/6 are unhandled, and SV_*_COMMITTED exists only in process memory and is lost at exit. The file is therefore absent by construction. On the forward restart, C1364CE1 IRESTORE_STATE fails to open it: RL_FAIL=11, RL_ARMED=1, and the first UEL call writes 'A6-FATAL: state restoration failed, code= 11' and CALL XIT (offline test T43-06 missing_snapshot reproduces this exact abort).",
+    "admissible_workarounds": "NONE. (a) SVARS in the hold restart/ODB are TRIAL_PROXY and do not even contain mechanical quad H at GP2..4 (A6-CASE3 ABI table). (b) SDV output for the UEL elements is unsupported ('*ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS', locally observed Abaqus 2024 warning); the companion CPE SDV is also TRIAL_PROXY. (c) The energy CSV carries only scalar totals. (d) Post-hoc reconstruction of committed state from trial proxies is explicitly prohibited by ORCH47-A6-05 ('reject this architecture as presently packaged rather than reconstructing unknown committed state from trial proxies').",
+    "consequence": "The ORCH47-ordered 4-stage package (stage 1/2 frozen CE8D5EDC hold, stage 3/4 C1364CE1 forward restart) is REJECTED AS PRESENTLY PACKAGED. Stages 3 and 4 are permanently blocked under this architecture. The frozen production UEL itself is NOT defective; the incompatibility is at the identity boundary between hold and forward.",
+    "required_resolution": "Either (i) adopt the isolated alternative ALT-A1 (same experimental identity C1364CE1 for hold and forward, so the snapshot producer and consumer are the same reviewed build) pending independent review and re-freeze, or (ii) produce an independently reviewed snapshot-writing hold identity and re-review the complete state transfer. Production CE8D5EDC must remain untouched unless a separate production-replacement decision is made."
+  },
+
+  "isolated_alternative_for_review": {
+    "alternative_id": "ALT-A1_SINGLE_EXPERIMENTAL_IDENTITY_HOLD_AND_FORWARD",
+    "package_dir": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1/",
+    "index_file": "A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1/ALT_A1_MANIFEST_INDEX.json",
+    "index_sha256": "7A10C6E0BFD7C6F8E73CC2DAB3DBA3A15F84DE594F0CFAAB6AE7B0BC3DF41EEB",
+    "mechanism": "Run stage 2 hold solve with C1364CE1 (same hold-only deck 64450983). In the fresh hold job RL_STAGE=1, so the variant's IWRITE_SNAPSHOT at LOP=6 (KSTEP=1; fallback LOP=3) writes cb_committed_state_v1.bin from the accepted SV_*_COMMITTED state. Stage 4 forward restart then runs the same C1364CE1 built from the same source with oldjob=the ALT hold job; IRESTORE_STATE authenticates that snapshot at LOP=4. Producer and consumer are the same reviewed identity.",
+    "preserves": [
+      "frozen production UEL CE8D5EDC untouched and not substituted anywhere; no production replacement is proposed",
+      "hold-only deck 64450983 used unchanged (model data, *INITIAL CONDITIONS, frozen Step-1-Hold block, *RESTART, WRITE, FREQUENCY=1)",
+      "constitutive equations, PROPS, tolerances, irreversibility logic, SVARS layout and UMAT contract unchanged vs frozen (complete diff published; T43-09 synthetic fresh-behaviour bit-identical)"
+    ],
+    "status": "PROPOSAL_ONLY__NOT_AUTHORIZED__NOT_STAGED",
+    "release_preconditions": [
+      "PRECOND-1: independent review and re-freeze of C1364CE1 for HOLD-stage use based on the complete diff (5521C9C0...); production replacement remains not authorized.",
+      "PRECOND-2: resolve A6-C07-RC-03 (silent zero-committed-state path if a restart job receives LOP=0 but not LOP=4) before stage-4 release, by a reviewed source revision with a new hash or a controller-enforced guard.",
+      "PRECOND-3: identical Abaqus release/precision/user-subroutine compiler environment for hold and forward jobs.",
+      "PRECOND-4: new finite once-only authorization bound to each stage manifest sha256; maximum 4 new launches, zero retries; existing allowances not reused.",
+      "PRECOND-5: independent Agent 1 common-coordinate irreversibility closure (ORCH47-C07-01) remains a prerequisite to physical C07 qualification."
+    ],
+    "proposed_launch_structure": {"stages": 4, "max_pbs": 4, "retries": 0, "cpus_per_job": 1, "memory_gb_max": 16, "walltime_proposal": {"hold_datacheck": "00:30:00", "hold_solve": "04:00:00", "forward_datacheck": "00:30:00", "forward_solve": "06:00:00"}}
+  },
+
+  "alternatives_considered": [
+    {"id": "ALT-A1", "description": "single experimental identity C1364CE1 for hold and forward (snapshot produced and consumed by the same build)", "verdict": "RECOMMENDED_FOR_REVIEW; closes A6-C07-RC-01 by construction; conditional on PRECOND-1..5"},
+    {"id": "ALT-A2", "description": "separately reviewed dedicated snapshot-writer hold variant (new .for identity) writing the same A6CBSTATE_v1 schema, forward with C1364CE1", "verdict": "VIABLE_FALLBACK; equivalent state path to ALT-A1 but requires two reviewed experimental identities and two re-freezes; no advantage over ALT-A1"},
+    {"id": "ALT-A3", "description": "post-hoc reconstruction of cb_committed_state_v1.bin from the frozen hold's SVARS/SDV/ODB/CSV", "verdict": "REJECTED - TRIAL_PROXY provenance, incomplete mechanical H (GP2..4 missing), triangle SVARS(7) ambiguity; prohibited by ORCH47-A6-05"},
+    {"id": "ALT-A4", "description": "forward restart with frozen hold but without restoration (zero initialised COMMON state) or reading SVARS inside a variant", "verdict": "REJECTED - silent zero-state cold restart would destroy the accepted hold history and violate no-healing/energy continuity; SVARS restore is TRIAL_PROXY and incomplete"},
+    {"id": "ALT-A5", "description": "modify frozen CE8D5EDC to add a snapshot writer", "verdict": "PROHIBITED - changes the frozen production identity; would require production replacement and full requalification; not done"}
+  ],
+
+  "additional_findings": [
+    {"id": "A6-C07-RC-02", "severity": "INFORMATIONAL_BUT_DECISIVE", "statement": "Frozen SVARS cannot substitute for the snapshot: H slots are TRIAL_PROXY and the quad mechanical layer only writes H at GP1 into SVARS(13)/(16); the phase layer's SVARS(9..12) are call-time trial values; the triangle terminal layout puts d_avg in SVARS(7). This independently excludes any SVARS-based restore route."},
+    {"id": "A6-C07-RC-03", "severity": "OPEN_RELEASE_PRECONDITION", "statement": "C1364CE1 has a silent zero-committed-state path if a restart analysis receives LOP=0 but not LOP=4: at LOP=0 RL_STAGE is set to 1 (variant lines 147, 191), the UEL guard (lines 428-432) accepts RL_STAGE=1, and the fresh-init SVARS gate (lines 494-509) requires RL_STAGE=1 AND KSTEP=1 AND KINC<=1, which cannot fire in a restart where the step is numbered KSTEP=2. The job would continue with all-zero committed state without an A6-FATAL. The offline matrix covers LOP=4 alone and LOP=0-then-LOP=4 (T43-03), but not LOP=0-without-LOP=4. Before stage-4 release, the variant must be hardened (e.g., fail when KSTEP>=2 and RL_STAGE==1) with a new hash, or an equivalent controller/runtime guard must be accepted by review; these manifests pin the present C1364CE1 and are invalidated by any hash change."},
+    {"id": "A6-C07-RC-04", "severity": "CONTROLLER_BINDING", "statement": "cb_committed_state_v1.bin is not part of the Abaqus restart file set (oldjob reads .res/.mdl/.stt/.prt). The variant opens GETOUTDIR/cb_committed_state_v1.bin in the FORWARD job's working directory. The controller must either run the forward job in the same directory as the hold (as in the local Abaqus restart exemplar) or copy the snapshot byte-identically and verify its sha256 before launch. ALT_A1 manifests bind the snapshot sha256 and require an explicit staging record."},
+    {"id": "A6-C07-RC-05", "severity": "OPEN_ABI_PRECONDITION", "statement": "The snapshot is sequential-unformatted Fortran I/O; record markers, default INTEGER size, INTEGER*8 and DOUBLE representation depend on the compiler/build. Hold and forward must run the same Abaqus release, precision and user-subroutine compiler environment. Byte compatibility between the gfortran offline harness and the Abaqus Intel Fortran build is not measured; the stage-4 digest/authentication is the definitive same-build test."},
+    {"id": "A6-C07-RC-06", "severity": "ACCEPTANCE_DETAIL", "statement": "The snapshot NREC is RL_MAXIDX (maximum PHYSIDX evaluated), not N_PHYS from PROPS(6). For the C07 mesh the expected value is 16335; a smaller NREC aborts fail-closed on the missing state record, and the stage-2 receipt must record exactly 16335."},
+    {"id": "A6-C07-RC-07", "severity": "EVIDENCE_BOUNDARY", "statement": "Abaqus documentation is silent on whether UEXTERNALDB/UEL is invoked during a datacheck. Stage 3 cannot prove committed-state restoration; the required A6-RESTORE evidence belongs to the stage-4 solve log. A datacheck receipt must record UEXTERNALDB_NOT_INVOKED_IN_DATACHECK if applicable and must not be reported as restoration evidence."}
+  ],
+
+  "verdict": {
+    "frozen_hold_to_C1364CE1_forward_restart_compatible": "NO",
+    "required_state_available_from_frozen_hold": "NO (0 of 11 items)",
+    "decisive_gap": "cb_committed_state_v1.bin absent - A6-C07-RC-01",
+    "orch47_ordered_package": "REJECTED_AS_PRESENTLY_PACKAGED (stage 1/2 proposals remain structurally valid for the frozen hold gate; stage 3/4 not releasable)",
+    "isolated_alternative": "ALT-A1 single-experimental-identity package prepared for independent review only (NOT AUTHORIZED / NOT STAGED)",
+    "production_uel_modified": false,
+    "next_step": "Independent review of: (1) this incompatibility proof, (2) the ALT-A1 package and its PRECOND-1..5, (3) the C1364CE1 diff and RC-03 hardening. No source edit was made by this operation."
+  }
+}

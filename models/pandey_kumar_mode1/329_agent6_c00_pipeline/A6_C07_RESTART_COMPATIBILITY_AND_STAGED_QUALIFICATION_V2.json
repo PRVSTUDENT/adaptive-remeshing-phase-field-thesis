@@ -1,0 +1,97 @@
+{
+  "record": "A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_V2",
+  "operation_id": "A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_PACKAGE_V2",
+  "executor_agent": "AGENT_06",
+  "prepared_utc_date": "2026-12-15",
+  "review_consumed": {
+    "handoff_id": "HND-C22R-ORCH47-20261215-001",
+    "decision": "APPROVE",
+    "file": "project_coordination/bridge_thesis_review/HND-C22R-ORCH47-20261215-001.validated-response.json",
+    "findings_addressed": ["ORCH47-A6-01", "ORCH47-A6-02", "ORCH47-A6-03", "ORCH47-A6-04", "ORCH47-A6-05", "ORCH47-A6-06", "qualification_proposal", "next_instruction_to_antigravity"]
+  },
+  "boundary": "OFFLINE_ONLY: 0 PBS, 0 solver runs, 0 SSH, no staging, no commit, no PAD, no production edits. Frozen production UEL CE8D5EDC verified byte-identical and untouched.",
+  "pbs_consumed": 0,
+  "solver_runs": 0,
+
+  "overall_verdicts": {
+    "compatibility_verdict_frozen_hold_to_C1364CE1_forward": "INCOMPATIBLE_AS_PRESENTLY_PACKAGED",
+    "decisive_incompatibility": "A6-C07-RC-01: frozen CE8D5EDC cannot produce the accepted-committed snapshot cb_committed_state_v1.bin required by C1364CE1 IRESTORE_STATE at LOP=4 (RL_FAIL=11, UEL A6-FATAL code=11, CALL XIT).",
+    "required_state_availability": "0 of 11 required state items available from the frozen-UEL hold output",
+    "orch47_ordered_four_stage_package": "REJECTED_AS_PRESENTLY_PACKAGED; stages 1-2 remain structurally valid offline proposals for the frozen hold gate; stages 3-4 are not releasable under the frozen-hold architecture",
+    "isolated_alternative": "ALT-A1 single-experimental-identity package prepared for independent review only (NOT AUTHORIZED / NOT STAGED); closes RC-01 by construction; conditional on independent re-review/re-freeze of C1364CE1 for hold use and resolution of A6-C07-RC-03",
+    "native_restart_and_riks_audit": "specification valid and locally corroborated at input-processing level by one preserved Abaqus 2024 exemplar; solver-level restart equivalence not proven (0 PBS); RIKS semantics documented and consistent with continuation from the hold state",
+    "production_uel_replaced": false,
+    "production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+
+  "identity_summary": {
+    "production_uel": {"sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6", "bytes": 29722, "lines": 907, "copies_in_325_dir": 5, "workspace_copies_same_hash": 333},
+    "experimental_restart_variant": {"sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D", "bytes": 52329, "lines": 1465},
+    "source_diff": {"path": "A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_C1364CE1_V1.diff", "sha256": "5521C9C0C323FF27E7E09FC35FB5AEE651CA6BE846AE6953646130AFBEF9509E", "bytes": 26549, "lines": 690, "frozen_lines_removed_or_replaced": 16, "removed_outside_allowed_regions": 0},
+    "source_c07_deck": {"sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366", "bytes": 7163492, "lines": 114513},
+    "hold_only_deck": {"sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E", "bytes": 7163153, "lines": 114497, "derivation_reconstruction_exact": true},
+    "forward_restart_input_spec": {"NOT_MATERIALISED": true, "sha256": "818103B3CBC9FA436AB1656C34011CB607D68D267EDC1EA27C9CDDE2F174D224", "bytes": 474, "lines": 20},
+    "snapshot_required_by_variant": {"name": "cb_committed_state_v1.bin", "expected_bytes": 1372276, "available_from_frozen_hold": false}
+  },
+
+  "findings": [
+    {"id": "A6-C07-RC-01", "status": "BLOCKING", "summary": "Frozen CE8D5EDC hold cannot produce cb_committed_state_v1.bin; C1364CE1 forward restart fails closed at LOP=4 (RL_FAIL=11, A6-FATAL code=11). Reject the frozen-hold -> experimental-restart package as presently packaged."},
+    {"id": "A6-C07-RC-02", "status": "DECISIVE_SUPPORT", "summary": "Frozen SVARS/SDV cannot substitute: TRIAL_PROXY, mechanical quad H at GP2..4 absent, triangle SVARS(7) ambiguity; post-hoc reconstruction prohibited by ORCH47-A6-05."},
+    {"id": "A6-C07-RC-03", "status": "OPEN_RELEASE_PRECONDITION", "summary": "C1364CE1 has a silent zero-committed-state path if a restart analysis receives LOP=0 but not LOP=4 (RL_STAGE=1 passes the UEL guard; the fresh KSTEP==1 SVARS gate cannot fire at KSTEP=2). Must be hardened (new hash) or controller-guarded before stage-4 release; not modified by this operation."},
+    {"id": "A6-C07-RC-04", "status": "CONTROLLER_BINDING", "summary": "The snapshot is not part of the Abaqus restart file set; the controller must ensure the exact authenticated bytes are in the forward job's GETOUTDIR (same run dir or byte-identical copy with sha256 verification)."},
+    {"id": "A6-C07-RC-05", "status": "OPEN_ABI_PRECONDITION", "summary": "Sequential-unformatted snapshot layout depends on the compiler/build; hold and forward must use the same Abaqus release/precision/user-subroutine compiler environment; stage-4 digest check is the definitive same-build test."},
+    {"id": "A6-C07-RC-06", "status": "ACCEPTANCE_DETAIL", "summary": "NREC = RL_MAXIDX, expected exactly 16335 for the C07 mesh; smaller NREC aborts fail-closed."},
+    {"id": "A6-C07-RC-07", "status": "EVIDENCE_BOUNDARY", "summary": "UEXTERNALDB invocation in a datacheck is undocumented; stage-3 datacheck cannot prove restoration; the A6-RESTORE evidence belongs to stage 4."},
+    {"id": "A6-C07-RC-08", "status": "RECONCILED", "summary": "Hold-only deck model-region hash 4AC5FE36... in the prior derivation record is reproduced exactly under the no-trailing-terminator convention; with the terminating CRLF the value is 4128A1A3...; the reconstruction from the declared operations is byte-exact."},
+    {"id": "ORCH47-C07-01", "status": "PRESERVED_INDEPENDENT_BLOCKER", "summary": "Agent 1 common-coordinate irreversibility and local history closure remains a prerequisite for physical C07 qualification; it is not waived by this package or by any stage PASS."}
+  ],
+
+  "deliverables": [
+    {"path": "A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_C1364CE1_V1.diff", "role": "complete source diff frozen -> experimental", "sha256": "5521C9C0C323FF27E7E09FC35FB5AEE651CA6BE846AE6953646130AFBEF9509E", "bytes": 26549},
+    {"path": "A6_CHARACTERIZATION_V2_IDENTITY_AND_DIFF.json", "role": "identity hashes, copies, diff audit, hold-only deck re-verification, forward spec", "sha256": "CB9D990D0BE93C7FB8985F1869D12882C959633591589A6F71CC63EA031E0640", "bytes": 14873},
+    {"path": "A6_RESTART_STATE_COMPATIBILITY_AND_AVAILABILITY_V2.json", "role": "required-state table R1-R11, frozen hold output inventory, exact incompatibility, alternatives", "sha256": "F7BC161BF88B3C711E86E2979C3713263D66AE6A5AE865EE7FD8C54437954784", "bytes": 18920},
+    {"path": "A6_NATIVE_ABAQUS_RESTART_AND_RIKS_AUDIT_V2.json", "role": "native restart compatibility + RIKS semantics audit with local headers and preserved empirical evidence", "sha256": "ACE3381C8CA00FF16FE0BDD03EC319600BC6EB2473F6D8C134E8F41DA17708BF", "bytes": 22012},
+    {"path": "A6_QUAL_V1_STAGE_MANIFESTS_V2/MANIFEST_INDEX.json", "role": "index of the 4 ORCH47-ordered stage manifests (REJECTED as packaged)", "sha256": "ECCDA59E1FD42CCD27CACAC5D5BFA17DFBEFDF435BCAEAC5613B30AE75011433", "bytes": 2576},
+    {"path": "A6_QUAL_V1_STAGE_MANIFESTS_V2/STAGE1_HOLD_DATACHECK_MANIFEST.json", "role": "stage 1 hold datacheck manifest (frozen CE8D5EDC, 00:30:00)", "sha256": "4B9C4D5F9C1636F4CA10B8F22BF9B650909768FB9D9AD80898E3175106E89765", "bytes": 11302},
+    {"path": "A6_QUAL_V1_STAGE_MANIFESTS_V2/STAGE2_HOLD_SOLVE_MANIFEST.json", "role": "stage 2 hold solve manifest (frozen CE8D5EDC, 04:00:00)", "sha256": "9E0DD94E69B818486CCF89D71E8C75CBF3B37521A473B7578B0EAFDBA3E5B83E", "bytes": 12639},
+    {"path": "A6_QUAL_V1_STAGE_MANIFESTS_V2/STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json", "role": "stage 3 forward restart datacheck manifest (C1364CE1, 00:30:00, BLOCKED by RC-01)", "sha256": "251D4F6A5A6D8C8EEA2E3DF62A20AE65F96BD1E2B1548F8902390AA727454D5D", "bytes": 14445},
+    {"path": "A6_QUAL_V1_STAGE_MANIFESTS_V2/STAGE4_FORWARD_RESTART_SOLVE_MANIFEST.json", "role": "stage 4 forward restart solve manifest (C1364CE1, 06:00:00, BLOCKED by RC-01)", "sha256": "4A08F15B1E2407B936709D823E095A3D31EB3505A1E51853F0E6A23363B11C58", "bytes": 14446},
+    {"path": "A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1/ALT_A1_MANIFEST_INDEX.json", "role": "index of the isolated ALT-A1 package (single experimental identity hold+forward)", "sha256": "7A10C6E0BFD7C6F8E73CC2DAB3DBA3A15F84DE594F0CFAAB6AE7B0BC3DF41EEB", "bytes": 4955},
+    {"path": "A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1/STAGE1_HOLD_DATACHECK_MANIFEST.json", "role": "ALT-A1 stage 1", "sha256": "66D8C649B46DDAF5B12523578AFED96181A0E660199FA840EABD5A03E4881C2D", "bytes": 12042},
+    {"path": "A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1/STAGE2_HOLD_SOLVE_MANIFEST.json", "role": "ALT-A1 stage 2 (C1364CE1 hold, writes snapshot)", "sha256": "278B69792DC75E28234E0F62CD41AF1D79D84036F832B631889B9912CDD948B3", "bytes": 13619},
+    {"path": "A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1/STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json", "role": "ALT-A1 stage 3", "sha256": "3EDB9A53D12EEEC50418E1CF0389B33DEFC46E2242AF74BB87DD5071786BEC0C", "bytes": 14852},
+    {"path": "A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1/STAGE4_FORWARD_RESTART_SOLVE_MANIFEST.json", "role": "ALT-A1 stage 4 (C1364CE1 restart with oldjob+snapshot)", "sha256": "46400197AB0E987F1222F83329A046F753AD4CA0ED133FD622E49644B9F4BFC8", "bytes": 15269},
+    {"path": "A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_REPORT_V2.md", "role": "concise evidence report", "sha256": "7941E29AD392B031529F9F0C71F0326B972A66E12B8E0BBACD56779B167093DC", "bytes": 15667}
+  ],
+
+  "accounting": {
+    "pbs_authorized": 0, "pbs_consumed": 0, "solver_runs": 0, "staging": false, "commit": false, "pad": false,
+    "existing_allowances_modified": false, "existing_allowance_consumed_by_this_operation": 0,
+    "note": "No launch, staging or accounting ledger change was made. The consumed C07 datacheck job 1428732 (source deck 68489522) is referenced only as provenance and was not reused or re-consumed."
+  },
+  "preserved_constraints_verified": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "hold_only_deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+    "experimental_variant_sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+    "source_c07_deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+    "force_window": [0.4345087322112503, 0.4802464932203293],
+    "donor_rf2": 0.4573776125907898,
+    "damage_no_healing_tolerance": 1e-7,
+    "uel_execution": "SERIAL_ONLY",
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "direct_qsub": false,
+    "production_uel_replacement_authorized": false
+  },
+  "files_not_modified": [
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for and all 4 sibling copies",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant/f42_mixed_uel_restart_aware_v1.for",
+    "all prior A6 records and all files of Agents 1-5"
+  ],
+  "next_step": {
+    "requested_review": "Independent review of (1) A6-C07-RC-01 incompatibility proof, (2) ALT-A1 package (PRECOND-1..5), (3) the complete frozen-to-experimental source diff, (4) the required RC-03 hardening of C1364CE1.",
+    "not_requested": ["PBS execution of the rejected package", "production UEL replacement", "campaign allowance", "modification of any existing manifest or allowance"],
+    "remaining_blockers": ["A6-C07-RC-01 (blocks the ORCH47-ordered package)", "A6-C07-RC-03 (precondition for ALT-A1 stage 4)", "PRECOND-1/3/4 of ALT-A1", "ORCH47-C07-01 Agent 1 common-coordinate closure (physical C07 qualification)", "forward walltime / restart-storage resource gap (must be bounded from measured stage-2 data before any forward authorization)"]
+  }
+}

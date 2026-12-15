@@ -1,0 +1,690 @@
+--- models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for (sha256 CE8D5EDC...)
++++ models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant/f42_mixed_uel_restart_aware_v1.for (sha256 C1364CE1...)
+@@ -1,3 +1,31 @@
++C ======================================================================
++C A6 EXPERIMENTAL VARIANT -- RESTART-AWARE UEL   (NOT PRODUCTION, NOT
++C AUTHORISED FOR ANY SOLVER RUN: 0 PBS, offline preparation only)
++C   file    : f42_mixed_uel_restart_aware_v1.for
++C   base    : frozen production UEL
++C             sha256 CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A
++C                    8297469A83ACDD6  (byte-preserved, never modified)
++C   operation: A6_CASE3_HOLD_GATE_AND_RESTART_VARIANT_COMPARISON_V1
++C   review  : HND-C22R-ORCH43-20261215-001, fallback_candidate
++C             A6_CASE3_RESTART_AWARE_UEL_VARIANT_V1
++C   ALLOWED source changes only (all others forbidden by the review):
++C     (1) restart lifecycle identification  (LOP=4 / LOP=5 / LOP=6)
++C     (2) deterministic state initialisation (never rely on retained
++C         memory of a terminated process; never skip zeroing)
++C     (3) explicit restoration of authentic committed state from the
++C         accepted-increment snapshot written by the predecessor job
++C     (4) element-type-specific state mapping / validation
++C     (5) restoration completeness, identity and provenance checks
++C     (6) restart-safe energy diagnostic file handling
++C   NOT changed: constitutive equations, PROPS semantics, E_GC, E_L0,
++C     tolerances, irreversibility logic, SVARS write layout, UMAT
++C     companion output contract, element numbering convention.
++C   The frozen KSTEP==1 SVARS load path is kept for FRESH analyses and is
++C     disabled in a restored lifecycle (single provenance).
++C   LRESTART is NOT used as a restart indicator: the Abaqus 2024 reference
++C     defines LRESTART as "an analysis restart file is being written for
++C     this increment" (0/1/2).  The restart-specific event is LOP=4.
++C ======================================================================
+ C ======================================================================
+ C User Subroutines UEL, UMAT & UEXTERNALDB for Abaqus
+ C Staggered Transactional Phase-Field Fracture Formulation
+@@ -77,6 +105,18 @@
+      1                        SV_H_COMMITTED, SV_H_TRIAL,
+      2                        SV_E_FRAC, SV_E_ELAS,
+      3                        SV_PSI_F, SV_PSI_E
++C ---- A6 restart lifecycle declarations ------------------------------
++C ---- A6 restart lifecycle / accepted-snapshot COMMON ----------------
++      INTEGER RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
++     1        RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
++      COMMON /CB_RLC/ RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
++     1       RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
++      DOUBLE PRECISION RL_WT1, RL_WT2
++      COMMON /CB_RLC_T/ RL_WT1, RL_WT2
++      INTEGER RL_SEEN(N_CAPACITY), RL_ETYPE(N_CAPACITY)
++      COMMON /CB_RLC_I4/ RL_SEEN, RL_ETYPE
++      INTEGER*8 RL_CDIG(N_CAPACITY), RL_CDIG_R(N_CAPACITY)
++      COMMON /CB_RLC_I8/ RL_CDIG, RL_CDIG_R
+ 
+       INTEGER LOP, LRESTART, KSTEP, KINC, I, KPT, N_ACTIVE
+       DOUBLE PRECISION TIME(2), DTIME
+@@ -86,7 +126,8 @@
+       INTEGER L_OUTDIR
+ 
+       IF (LOP .EQ. 0) THEN
+-C       Start of Analysis: Zero committed and trial state & energy arrays
++C     A6(2) START OF ANALYSIS: deterministic initialisation of EVERY
++C     process-local array.  Nothing is left to compiler/OS memory.
+         DO I=1, N_CAPACITY
+           SV_PHASE_COMMITTED(I) = 0.D0
+           SV_PHASE_TRIAL(I)     = 0.D0
+@@ -98,36 +139,79 @@
+             SV_H_COMMITTED(I, KPT) = 0.D0
+             SV_H_TRIAL(I, KPT)     = 0.D0
+           ENDDO
+-        ENDDO
+-
+-C       Initialize CSV file for energy balance tracking using GETOUTDIR
++          RL_SEEN(I)            = 0
++          RL_ETYPE(I)           = 0
++          RL_CDIG(I)            = 0
++          RL_CDIG_R(I)          = 0
++        ENDDO
++        RL_STAGE    = 1
++        RL_NREC     = 0
++        RL_FAIL     = 0
++        RL_ARMED    = 0
++        RL_MAXIDX   = 0
++        RL_WSTEP    = 0
++        RL_WINC     = 0
++        RL_SNAPSTEP = 1
++        RL_SNAPDONE = 0
++        RL_NWRITE   = 0
++        RL_WT1      = 0.D0
++        RL_WT2      = 0.D0
++
++C       Frozen CSV convention for a fresh analysis (unchanged).
+         CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)
+         CSV_FULL_PATH = OUTDIR_STR(1:L_OUTDIR) // '/uel_energy_balance.csv'
+         OPEN(UNIT=105, FILE=TRIM(CSV_FULL_PATH),
+      1       STATUS='UNKNOWN', ACTION='WRITE')
+         WRITE(105, 10) 'Step,Increment,TotalTime,StepTime,' //
+      1                 'E_elastic_kNmm,E_fracture_kNmm,E_total_kNmm'
+- 10     FORMAT(A)
+-
+-      ELSE IF (LOP .EQ. 1) THEN
+-C       Start of Increment (or Retry/Cutback): Restore Trial from Committed
++
++      ELSE IF (LOP .EQ. 4) THEN
++C     A6(1)(2)(3)(5) BEGINNING OF A RESTART ANALYSIS.
++C       Abaqus 2024 UEXTERNALDB contract: LOP=4 is the restart-specific
++C       event, delivered with KSTEP=0 and KINC=0.  The arrays are still
++C       zeroed deterministically first (a new process never inherits the
++C       previous process COMMON) and are THEN replaced by the
++C       authenticated accepted-increment snapshot.  Nothing is skipped.
+         DO I=1, N_CAPACITY
+-          SV_PHASE_TRIAL(I) = SV_PHASE_COMMITTED(I)
++          SV_PHASE_COMMITTED(I) = 0.D0
++          SV_PHASE_TRIAL(I)     = 0.D0
++          SV_E_FRAC(I)          = 0.D0
++          SV_E_ELAS(I)          = 0.D0
++          SV_PSI_F(I)           = 0.D0
++          SV_PSI_E(I)           = 0.D0
+           DO KPT=1, 4
+-            SV_H_TRIAL(I, KPT) = SV_H_COMMITTED(I, KPT)
+-          ENDDO
+-        ENDDO
+-
+-      ELSE IF (LOP .EQ. 2) THEN
+-C       End of Accepted Increment: Commit Trial State and Output Energies
+-        DO I=1, N_CAPACITY
+-          SV_PHASE_COMMITTED(I) = SV_PHASE_TRIAL(I)
+-          DO KPT=1, 4
+-            SV_H_COMMITTED(I, KPT) = SV_H_TRIAL(I, KPT)
+-          ENDDO
+-        ENDDO
+-
+-C       Compute global total energies
++            SV_H_COMMITTED(I, KPT) = 0.D0
++            SV_H_TRIAL(I, KPT)     = 0.D0
++          ENDDO
++          RL_SEEN(I)            = 0
++          RL_ETYPE(I)           = 0
++          RL_CDIG(I)            = 0
++          RL_CDIG_R(I)          = 0
++        ENDDO
++        RL_STAGE    = 3
++        RL_NREC     = 0
++        RL_FAIL     = 0
++        RL_ARMED    = 0
++        RL_MAXIDX   = 0
++        RL_WSTEP    = 0
++        RL_WINC     = 0
++        RL_SNAPSTEP = 1
++        RL_SNAPDONE = 1
++        RL_NWRITE   = 0
++        RL_WT1      = 0.D0
++        RL_WT2      = 0.D0
++        CALL IRESTORE_STATE
++C       Restart-safe energy diagnostics: a separate file so that the
++C       predecessor and the continuation are never interleaved.
++        INQUIRE(UNIT=105, OPENED=OP_EXISTS)
++        IF (OP_EXISTS) CLOSE(105)
++        CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)
++        CSV_FULL_PATH = OUTDIR_STR(1:L_OUTDIR) //
++     1                  '/uel_energy_balance_restart.csv'
++        OPEN(UNIT=105, FILE=TRIM(CSV_FULL_PATH),
++     1       STATUS='UNKNOWN', ACTION='WRITE')
++        WRITE(105, 10) 'Step,Increment,TotalTime,StepTime,' //
++     1                 'E_elastic_kNmm,E_fracture_kNmm,E_total_kNmm'
+         TOT_E_ELAS = 0.D0
+         TOT_E_FRAC = 0.D0
+         DO I=1, N_CAPACITY
+@@ -135,25 +219,104 @@
+           TOT_E_FRAC = TOT_E_FRAC + SV_E_FRAC(I)
+         ENDDO
+         TOT_E_INT = TOT_E_ELAS + TOT_E_FRAC
++        WRITE(105, 30) RL_STAGE, RL_NREC, RL_FAIL, RL_WT1, RL_WT2,
++     1                 TOT_E_ELAS, TOT_E_FRAC, TOT_E_INT
++
++      ELSE IF (LOP .EQ. 1) THEN
++C     A6(1) START OF INCREMENT / RETRY / CUTBACK.  Frozen semantics, but
++C       only on top of a deterministic lifecycle (a new process can be
++C       re-called here many times per increment: Abaqus documents that
++C       LOP=1 is re-delivered after a failed increment / cutback).
++        IF (RL_STAGE .EQ. 1 .OR. RL_STAGE .EQ. 2) THEN
++          DO I=1, N_CAPACITY
++            SV_PHASE_TRIAL(I) = SV_PHASE_COMMITTED(I)
++            DO KPT=1, 4
++              SV_H_TRIAL(I, KPT) = SV_H_COMMITTED(I, KPT)
++            ENDDO
++          ENDDO
++        ELSE
++          RL_FAIL  = 31
++          RL_ARMED = 1
++        ENDIF
++
++      ELSE IF (LOP .EQ. 2) THEN
++C     A6(1)(6) END OF ACCEPTED INCREMENT: frozen commit + frozen CSV row.
++        IF (RL_STAGE .NE. 1 .AND. RL_STAGE .NE. 2) THEN
++          RL_FAIL  = 32
++          RL_ARMED = 1
++        ENDIF
++        DO I=1, N_CAPACITY
++          SV_PHASE_COMMITTED(I) = SV_PHASE_TRIAL(I)
++          DO KPT=1, 4
++            SV_H_COMMITTED(I, KPT) = SV_H_TRIAL(I, KPT)
++          ENDDO
++        ENDDO
++        RL_WSTEP = KSTEP
++        RL_WINC  = KINC
++        RL_WT1   = TIME(1)
++        RL_WT2   = TIME(2)
++
++        TOT_E_ELAS = 0.D0
++        TOT_E_FRAC = 0.D0
++        DO I=1, N_CAPACITY
++          TOT_E_ELAS = TOT_E_ELAS + SV_E_ELAS(I)
++          TOT_E_FRAC = TOT_E_FRAC + SV_E_FRAC(I)
++        ENDDO
++        TOT_E_INT = TOT_E_ELAS + TOT_E_FRAC
+ 
+         INQUIRE(UNIT=105, OPENED=OP_EXISTS)
+         IF (.NOT. OP_EXISTS) THEN
+           CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)
+-          CSV_FULL_PATH = OUTDIR_STR(1:L_OUTDIR) // '/uel_energy_balance.csv'
++          IF (RL_STAGE .EQ. 2) THEN
++            CSV_FULL_PATH = OUTDIR_STR(1:L_OUTDIR) //
++     1                      '/uel_energy_balance_restart.csv'
++          ELSE
++            CSV_FULL_PATH = OUTDIR_STR(1:L_OUTDIR) //
++     1                      '/uel_energy_balance.csv'
++          ENDIF
+           OPEN(UNIT=105, FILE=TRIM(CSV_FULL_PATH),
+      1         STATUS='UNKNOWN', POSITION='APPEND', ACTION='WRITE')
+         ENDIF
+         WRITE(105, 20) KSTEP, KINC, TIME(2), TIME(1),
+      1                 TOT_E_ELAS, TOT_E_FRAC, TOT_E_INT
+- 20     FORMAT(I4,',',I6,',',E16.8,',',E16.8,',',E16.8,',',
+-     1         E16.8,',',E16.8)
+         CALL FLUSH(105)
+ 
++      ELSE IF (LOP .EQ. 5) THEN
++C     A6(1) START OF STEP.  A restored lifecycle must still be complete
++C       when the step after the restarted step begins.
++        IF (RL_STAGE .EQ. 2) THEN
++          IF (RL_NREC .LT. 1) THEN
++            RL_FAIL  = 33
++            RL_ARMED = 1
++          ENDIF
++        ELSE IF (RL_STAGE .NE. 1) THEN
++          RL_FAIL  = 34
++          RL_ARMED = 1
++        ENDIF
++
++      ELSE IF (LOP .EQ. 6) THEN
++C     A6(3) END OF STEP: serialise the ACCEPTED COMMITTED state of the
++C       hold step as the authenticated predecessor snapshot.
++        IF (RL_STAGE .EQ. 1 .AND. KSTEP .EQ. RL_SNAPSTEP) THEN
++          CALL IWRITE_SNAPSHOT
++        ENDIF
++
+       ELSE IF (LOP .EQ. 3) THEN
+-C       End of Analysis: Close files
++C     A6(3)(6) END OF ANALYSIS: last-chance snapshot + close diagnostics.
++        IF (RL_STAGE .EQ. 1 .AND. KSTEP .EQ. RL_SNAPSTEP
++     1      .AND. RL_SNAPDONE .EQ. 0) THEN
++          CALL IWRITE_SNAPSHOT
++        ENDIF
+         INQUIRE(UNIT=105, OPENED=OP_EXISTS)
+         IF (OP_EXISTS) CLOSE(105)
+       ENDIF
++
++   10 FORMAT(A)
++   20 FORMAT(I4,',',I6,',',E16.8,',',E16.8,',',E16.8,',',E16.8,',',
++     1       E16.8)
++   30 FORMAT('RESTORE_HEADER stage=',I4,' records=',I8,' fail=',I4,
++     1       ' t_step=',E16.8,' t_total=',E16.8,' E_elas=',E16.8,
++     2       ' E_frac=',E16.8,' E_tot=',E16.8)
+ 
+       RETURN
+       END
+@@ -190,6 +353,22 @@
+      1                        SV_H_COMMITTED, SV_H_TRIAL,
+      2                        SV_E_FRAC, SV_E_ELAS,
+      3                        SV_PSI_F, SV_PSI_E
++C ---- A6 restart lifecycle declarations ------------------------------
++C ---- A6 restart lifecycle / accepted-snapshot COMMON ----------------
++      INTEGER RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
++     1        RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
++      COMMON /CB_RLC/ RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
++     1       RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
++      DOUBLE PRECISION RL_WT1, RL_WT2
++      COMMON /CB_RLC_T/ RL_WT1, RL_WT2
++      INTEGER RL_SEEN(N_CAPACITY), RL_ETYPE(N_CAPACITY)
++      COMMON /CB_RLC_I4/ RL_SEEN, RL_ETYPE
++      INTEGER*8 RL_CDIG(N_CAPACITY), RL_CDIG_R(N_CAPACITY)
++      COMMON /CB_RLC_I8/ RL_CDIG, RL_CDIG_R
++      INTEGER II, JJ
++      INTEGER*8 IH, IMIX8, IB
++      DOUBLE PRECISION DV
++      EQUIVALENCE (DV, IB)
+ 
+       DOUBLE PRECISION W4(4), XG4(4), YG4(4)
+       DOUBLE PRECISION W3(3), XG3(3), YG3(3)
+@@ -245,8 +424,76 @@
+         CALL XIT
+       ENDIF
+ 
++C ---- A6 restart lifecycle guard + one-time per-element validation ----
++      IF (RL_STAGE .NE. 1 .AND. RL_STAGE .NE. 2) THEN
++        WRITE(7,*) 'A6-FATAL: UEL entered before deterministic ',
++     1    'lifecycle, stage=', RL_STAGE, ' JELEM=', JELEM
++        CALL XIT
++      ENDIF
++      IF (RL_FAIL .NE. 0 .OR. RL_ARMED .NE. 0) THEN
++        WRITE(7,*) 'A6-FATAL: state restoration failed, code=', RL_FAIL,
++     1    ' JELEM=', JELEM, ' JTYPE=', JTYPE
++        CALL XIT
++      ENDIF
++      IF (PHYSIDX .GT. RL_MAXIDX) RL_MAXIDX = PHYSIDX
++      IF (RL_SEEN(PHYSIDX) .EQ. 0) THEN
++C       ONE-TIME per-physical-element epilogue.  It is NOT repeated on
++C       Newton iterations, retries, cutbacks or accepted commits, because
++C       RL_SEEN(PHYSIDX) is per element and is set at the end of this
++C       block.  It never overwrites trial state after the element has been
++C       evaluated once.
++        IH = 0
++        IH = IMIX8(IH, INT(777,8))
++        DO II=1, NNODE
++          DO JJ=1, MCRD
++            DV = COORDS(JJ, II)
++            IH = IMIX8(IH, IB)
++          ENDDO
++        ENDDO
++        IH = IMIX8(IH, INT(NNODE,8))
++        IH = IMIX8(IH, INT(MCRD,8))
++        RL_CDIG(PHYSIDX) = IH
++        IF (RL_STAGE .EQ. 2) THEN
++          IF (PHYSIDX .GT. RL_NREC) THEN
++            WRITE(7,*) 'A6-FATAL: missing state record, PHYSIDX=',
++     1        PHYSIDX, ' RL_NREC=', RL_NREC
++            CALL XIT
++          ENDIF
++          IF (RL_CDIG_R(PHYSIDX) .NE. IH) THEN
++            WRITE(7,*) 'A6-FATAL: mesh identity mismatch, PHYSIDX=',
++     1        PHYSIDX
++            CALL XIT
++          ENDIF
++          IF (JTYPE .LE. 2) THEN
++            IF (RL_ETYPE(PHYSIDX) .LT. 1 .OR.
++     1          RL_ETYPE(PHYSIDX) .GT. 3) THEN
++              WRITE(7,*) 'A6-FATAL: quad/record type mismatch, PHYS',
++     1          PHYSIDX, ' etype=', RL_ETYPE(PHYSIDX)
++              CALL XIT
++            ENDIF
++          ELSE
++            IF (RL_ETYPE(PHYSIDX) .LT. 4 .OR.
++     1          RL_ETYPE(PHYSIDX) .GT. 12) THEN
++              WRITE(7,*) 'A6-FATAL: tri/record type mismatch, PHYS',
++     1          PHYSIDX, ' etype=', RL_ETYPE(PHYSIDX)
++              CALL XIT
++            ENDIF
++          ENDIF
++C         Seed the trial state from the restored accepted state, ONCE.
++          DO KPT=1, 4
++            SV_H_TRIAL(PHYSIDX, KPT) = SV_H_COMMITTED(PHYSIDX, KPT)
++          ENDDO
++          SV_PHASE_TRIAL(PHYSIDX) = SV_PHASE_COMMITTED(PHYSIDX)
++        ENDIF
++        RL_SEEN(PHYSIDX) = 1
++      ENDIF
++C     Element-type ledger: recorded AFTER validation so that the check
++C     always sees the restored (unmodified) record.
++      RL_ETYPE(PHYSIDX) = IOR(RL_ETYPE(PHYSIDX), 2**(JTYPE-1))
++
+       IF (JTYPE .EQ. 1 .OR. JTYPE .EQ. 3) THEN
+-        IF (KSTEP .EQ. 1 .AND. KINC .LE. 1) THEN
++        IF (RL_STAGE .EQ. 1 .AND. KSTEP .EQ. 1 .AND.
++     1      KINC .LE. 1) THEN
+           IF (JTYPE .EQ. 1) THEN
+             DO KPT=1, 4
+               SV_H_COMMITTED(PHYSIDX, KPT) = SVARS(8+KPT)
+@@ -905,3 +1152,314 @@
+ 
+       RETURN
+       END
++
++C ======================================================================
++C A6 restart-aware variant: lifecycle helpers
++C ======================================================================
++      INTEGER*8 FUNCTION IMIX8(H, IV)
++C     Overflow-free 64-bit mixing step (xor + rotate-left 13).
++      INTEGER*8 H, IV, IX
++      IX = IEOR(H, IV)
++      IX = IOR(ISHFT(IX, 13), ISHFT(IX, -51))
++      IMIX8 = IX
++      RETURN
++      END
++
++      SUBROUTINE IWRITE_SNAPSHOT
++C     A6(3)(5): deterministic serialisation of the ACCEPTED COMMITTED
++C     state (SV_*_COMMITTED), never of trial state and never of SVARS.
++      INCLUDE 'ABA_PARAM.INC'
++      PARAMETER(N_CAPACITY=150000)
++
++      DOUBLE PRECISION SV_PHASE_COMMITTED(N_CAPACITY)
++      DOUBLE PRECISION SV_PHASE_TRIAL(N_CAPACITY)
++      DOUBLE PRECISION SV_H_COMMITTED(N_CAPACITY,4)
++      DOUBLE PRECISION SV_H_TRIAL(N_CAPACITY,4)
++      DOUBLE PRECISION SV_E_FRAC(N_CAPACITY)
++      DOUBLE PRECISION SV_E_ELAS(N_CAPACITY)
++      DOUBLE PRECISION SV_PSI_F(N_CAPACITY)
++      DOUBLE PRECISION SV_PSI_E(N_CAPACITY)
++      COMMON /CB_STATE_TRANS/ SV_PHASE_COMMITTED, SV_PHASE_TRIAL,
++     1                        SV_H_COMMITTED, SV_H_TRIAL,
++     2                        SV_E_FRAC, SV_E_ELAS,
++     3                        SV_PSI_F, SV_PSI_E
++C ---- A6 restart lifecycle / accepted-snapshot COMMON ----------------
++      INTEGER RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
++     1        RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
++      COMMON /CB_RLC/ RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
++     1       RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
++      DOUBLE PRECISION RL_WT1, RL_WT2
++      COMMON /CB_RLC_T/ RL_WT1, RL_WT2
++      INTEGER RL_SEEN(N_CAPACITY), RL_ETYPE(N_CAPACITY)
++      COMMON /CB_RLC_I4/ RL_SEEN, RL_ETYPE
++      INTEGER*8 RL_CDIG(N_CAPACITY), RL_CDIG_R(N_CAPACITY)
++      COMMON /CB_RLC_I8/ RL_CDIG, RL_CDIG_R
++
++      INTEGER I, KPT, MAXI, IOS, L_OUTDIR
++      INTEGER*8 IH, IMIX8, IB
++      DOUBLE PRECISION DV
++      EQUIVALENCE (DV, IB)
++      CHARACTER*16 MAGIC
++      CHARACTER*512 OUTDIR_STR, FNAME
++
++      IF (RL_STAGE .NE. 1) RETURN
++      IF (RL_SNAPDONE .NE. 0) RETURN
++      MAXI = RL_MAXIDX
++      IF (MAXI .LT. 1) THEN
++        RL_FAIL  = 41
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-SNAPSHOT: no element ever evaluated; skipped'
++        RETURN
++      ENDIF
++      IF (MAXI .GT. N_CAPACITY) THEN
++        RL_FAIL  = 42
++        RL_ARMED = 1
++        RETURN
++      ENDIF
++      CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)
++      FNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) //
++     1        '/cb_committed_state_v1.bin'
++      OPEN(UNIT=93, FILE=TRIM(FNAME), FORM='UNFORMATTED',
++     1     STATUS='REPLACE', ACTION='WRITE', IOSTAT=IOS)
++      IF (IOS .NE. 0) THEN
++        RL_FAIL  = 43
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-SNAPSHOT: open failed, IOSTAT=', IOS
++        RETURN
++      ENDIF
++      MAGIC = 'A6CBSTATE_v1'
++      WRITE(93) MAGIC, 1, MAXI, RL_WSTEP, RL_WINC, RL_WT1, RL_WT2
++      WRITE(93) ((SV_H_COMMITTED(I,KPT), I=1,MAXI), KPT=1,4)
++      WRITE(93) (SV_PHASE_COMMITTED(I), I=1,MAXI)
++      WRITE(93) (SV_E_FRAC(I), I=1,MAXI)
++      WRITE(93) (SV_E_ELAS(I), I=1,MAXI)
++      WRITE(93) (SV_PSI_F(I), I=1,MAXI)
++      WRITE(93) (SV_PSI_E(I), I=1,MAXI)
++      WRITE(93) (RL_ETYPE(I), I=1,MAXI)
++      WRITE(93) (RL_CDIG(I), I=1,MAXI)
++
++      IH = 0
++      IH = IMIX8(IH, INT(12345,8))
++      IH = IMIX8(IH, INT(MAXI,8))
++      IH = IMIX8(IH, INT(RL_WSTEP,8))
++      IH = IMIX8(IH, INT(RL_WINC,8))
++      DO KPT=1, 4
++        DO I=1, MAXI
++          DV = SV_H_COMMITTED(I, KPT)
++          IH = IMIX8(IH, IB)
++        ENDDO
++      ENDDO
++      DO I=1, MAXI
++        DV = SV_PHASE_COMMITTED(I)
++        IH = IMIX8(IH, IB)
++      ENDDO
++      DO I=1, MAXI
++        DV = SV_E_FRAC(I)
++        IH = IMIX8(IH, IB)
++        DV = SV_E_ELAS(I)
++        IH = IMIX8(IH, IB)
++        DV = SV_PSI_F(I)
++        IH = IMIX8(IH, IB)
++        DV = SV_PSI_E(I)
++        IH = IMIX8(IH, IB)
++      ENDDO
++      DO I=1, MAXI
++        IH = IMIX8(IH, INT(RL_ETYPE(I),8))
++        IH = IMIX8(IH, RL_CDIG(I))
++      ENDDO
++      WRITE(93) IH
++      CLOSE(93)
++      RL_SNAPDONE = 1
++      RL_NWRITE   = RL_NWRITE + 1
++      WRITE(7, 90) MAXI, RL_WSTEP, RL_WINC, IH
++   90 FORMAT('A6-SNAPSHOT: wrote accepted committed state records=',I8,
++     1       ' step=',I4,' inc=',I6,' digest=',Z16)
++      RETURN
++      END
++
++      SUBROUTINE IRESTORE_STATE
++C     A6(1)(2)(3)(4)(5): authenticated restoration at LOP=4.
++C     Fail-closed: any deviation sets RL_FAIL and arms the UEL-side abort.
++C     XIT is NOT called here: the Abaqus 2024 subroutine reference states
++C     that UEXTERNALDB must not include calls to utility routine XIT.
++      INCLUDE 'ABA_PARAM.INC'
++      PARAMETER(N_CAPACITY=150000)
++
++      DOUBLE PRECISION SV_PHASE_COMMITTED(N_CAPACITY)
++      DOUBLE PRECISION SV_PHASE_TRIAL(N_CAPACITY)
++      DOUBLE PRECISION SV_H_COMMITTED(N_CAPACITY,4)
++      DOUBLE PRECISION SV_H_TRIAL(N_CAPACITY,4)
++      DOUBLE PRECISION SV_E_FRAC(N_CAPACITY)
++      DOUBLE PRECISION SV_E_ELAS(N_CAPACITY)
++      DOUBLE PRECISION SV_PSI_F(N_CAPACITY)
++      DOUBLE PRECISION SV_PSI_E(N_CAPACITY)
++      COMMON /CB_STATE_TRANS/ SV_PHASE_COMMITTED, SV_PHASE_TRIAL,
++     1                        SV_H_COMMITTED, SV_H_TRIAL,
++     2                        SV_E_FRAC, SV_E_ELAS,
++     3                        SV_PSI_F, SV_PSI_E
++C ---- A6 restart lifecycle / accepted-snapshot COMMON ----------------
++      INTEGER RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
++     1        RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
++      COMMON /CB_RLC/ RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
++     1       RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
++      DOUBLE PRECISION RL_WT1, RL_WT2
++      COMMON /CB_RLC_T/ RL_WT1, RL_WT2
++      INTEGER RL_SEEN(N_CAPACITY), RL_ETYPE(N_CAPACITY)
++      COMMON /CB_RLC_I4/ RL_SEEN, RL_ETYPE
++      INTEGER*8 RL_CDIG(N_CAPACITY), RL_CDIG_R(N_CAPACITY)
++      COMMON /CB_RLC_I8/ RL_CDIG, RL_CDIG_R
++
++      INTEGER I, KPT, NREC, IVER, STEPW, INCW, IOS, L_OUTDIR, NBAD
++      INTEGER*8 IH, IH_STORED, IMIX8, IB
++      DOUBLE PRECISION DV, TW1, TW2
++      EQUIVALENCE (DV, IB)
++      CHARACTER*16 MAGIC
++      CHARACTER*512 OUTDIR_STR, FNAME
++
++      CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)
++      FNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) //
++     1        '/cb_committed_state_v1.bin'
++      OPEN(UNIT=93, FILE=TRIM(FNAME), FORM='UNFORMATTED',
++     1     STATUS='OLD', ACTION='READ', IOSTAT=IOS)
++      IF (IOS .NE. 0) THEN
++        RL_FAIL  = 11
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-RESTORE: snapshot missing, IOSTAT=', IOS
++        RETURN
++      ENDIF
++      READ(93, IOSTAT=IOS) MAGIC, IVER, NREC, STEPW, INCW, TW1, TW2
++      IF (IOS .NE. 0) THEN
++        RL_FAIL  = 12
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-RESTORE: malformed header, IOSTAT=', IOS
++        RETURN
++      ENDIF
++      IF (MAGIC .NE. 'A6CBSTATE_v1' .OR. IVER .NE. 1) THEN
++        RL_FAIL  = 13
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-RESTORE: wrong magic/version'
++        RETURN
++      ENDIF
++      IF (NREC .LT. 1 .OR. NREC .GT. N_CAPACITY) THEN
++        RL_FAIL  = 14
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-RESTORE: bad record count', NREC
++        RETURN
++      ENDIF
++      READ(93, IOSTAT=IOS) ((SV_H_COMMITTED(I,KPT), I=1,NREC),KPT=1,4)
++      IF (IOS .NE. 0) THEN
++        RL_FAIL  = 15
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-RESTORE: H record unreadable, IOSTAT=', IOS
++        RETURN
++      ENDIF
++      READ(93, IOSTAT=IOS) (SV_PHASE_COMMITTED(I), I=1,NREC)
++      IF (IOS .NE. 0) THEN
++        RL_FAIL  = 15
++        RL_ARMED = 1
++        RETURN
++      ENDIF
++      READ(93, IOSTAT=IOS) (SV_E_FRAC(I), I=1,NREC)
++      READ(93, IOSTAT=IOS) (SV_E_ELAS(I), I=1,NREC)
++      READ(93, IOSTAT=IOS) (SV_PSI_F(I), I=1,NREC)
++      READ(93, IOSTAT=IOS) (SV_PSI_E(I), I=1,NREC)
++      IF (IOS .NE. 0) THEN
++        RL_FAIL  = 16
++        RL_ARMED = 1
++        RETURN
++      ENDIF
++      READ(93, IOSTAT=IOS) (RL_ETYPE(I), I=1,NREC)
++      IF (IOS .NE. 0) THEN
++        RL_FAIL  = 16
++        RL_ARMED = 1
++        RETURN
++      ENDIF
++      READ(93, IOSTAT=IOS) (RL_CDIG_R(I), I=1,NREC)
++      IF (IOS .NE. 0) THEN
++        RL_FAIL  = 17
++        RL_ARMED = 1
++        RETURN
++      ENDIF
++      READ(93, IOSTAT=IOS) IH_STORED
++      IF (IOS .NE. 0) THEN
++        RL_FAIL  = 18
++        RL_ARMED = 1
++        RETURN
++      ENDIF
++
++      IH = 0
++      IH = IMIX8(IH, INT(12345,8))
++      IH = IMIX8(IH, INT(NREC,8))
++      IH = IMIX8(IH, INT(STEPW,8))
++      IH = IMIX8(IH, INT(INCW,8))
++      DO KPT=1, 4
++        DO I=1, NREC
++          DV = SV_H_COMMITTED(I, KPT)
++          IH = IMIX8(IH, IB)
++        ENDDO
++      ENDDO
++      DO I=1, NREC
++        DV = SV_PHASE_COMMITTED(I)
++        IH = IMIX8(IH, IB)
++      ENDDO
++      DO I=1, NREC
++        DV = SV_E_FRAC(I)
++        IH = IMIX8(IH, IB)
++        DV = SV_E_ELAS(I)
++        IH = IMIX8(IH, IB)
++        DV = SV_PSI_F(I)
++        IH = IMIX8(IH, IB)
++        DV = SV_PSI_E(I)
++        IH = IMIX8(IH, IB)
++      ENDDO
++      DO I=1, NREC
++        IH = IMIX8(IH, INT(RL_ETYPE(I),8))
++        IH = IMIX8(IH, RL_CDIG_R(I))
++      ENDDO
++      IF (IH .NE. IH_STORED) THEN
++        RL_FAIL  = 19
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-RESTORE: snapshot digest mismatch'
++        RETURN
++      ENDIF
++
++C     Integrity screen: non-finite values, and the structural invariant of
++C     the frozen formulation H = max(POS_M) >= 0.  No new physical
++C     acceptance criterion is introduced here.
++      NBAD = 0
++      DO KPT=1, 4
++        DO I=1, NREC
++          IF (.NOT. (SV_H_COMMITTED(I,KPT) .GE. 0.D0)) NBAD = NBAD + 1
++          IF (SV_H_COMMITTED(I,KPT) .GT. 1.D100)   NBAD = NBAD + 1
++        ENDDO
++      ENDDO
++      DO I=1, NREC
++        IF (.NOT. (SV_PHASE_COMMITTED(I) .GE. -1.D30)) NBAD = NBAD + 1
++        IF (SV_PHASE_COMMITTED(I) .GT. 1.D30)          NBAD = NBAD + 1
++        IF (.NOT. (SV_E_FRAC(I) .GE. 0.D0))            NBAD = NBAD + 1
++        IF (.NOT. (SV_E_ELAS(I) .GE. 0.D0))            NBAD = NBAD + 1
++        IF (.NOT. (SV_PSI_F(I) .GE. 0.D0))             NBAD = NBAD + 1
++        IF (.NOT. (SV_PSI_E(I) .GE. 0.D0))             NBAD = NBAD + 1
++      ENDDO
++      IF (NBAD .GT. 0) THEN
++        RL_FAIL  = 20
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-RESTORE: invalid snapshot values, count=', NBAD
++        RETURN
++      ENDIF
++
++      CLOSE(93)
++      RL_NREC  = NREC
++      RL_WT1   = TW1
++      RL_WT2   = TW2
++      RL_WSTEP = STEPW
++      RL_WINC  = INCW
++      RL_STAGE = 2
++      RL_FAIL  = 0
++      RL_ARMED = 0
++      WRITE(7, 91) NREC, STEPW, INCW, TW2, IH
++   91 FORMAT('A6-RESTORE: accepted committed snapshot authenticated, ',
++     1       'records=',I8,' step=',I4,' inc=',I6,' t=',E16.8,
++     2       ' digest=',Z16)
++      RETURN
++      END

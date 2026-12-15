@@ -1,0 +1,77 @@
+{
+ "package_role": "ISOLATED ALTERNATIVE ALT-A1: single experimental identity C1364CE1 for both hold (snapshot producer) and forward (snapshot consumer)",
+ "package_verdict": "PROPOSAL_ONLY__CONDITIONAL__NOT_AUTHORIZED__NOT_STAGED. Closes A6-C07-RC-01 by construction; requires PRECOND-1..5 (independent review/re-freeze of C1364CE1 for hold use; resolution of A6-C07-RC-03 silent zero-state path; identical Abaqus/compiler environment; new finite once-only authorization; ORCH47-C07-01 remains open).",
+ "alternative": {
+  "alternative_id": "ALT-A1_SINGLE_EXPERIMENTAL_IDENTITY_HOLD_AND_FORWARD",
+  "status": "ISOLATED_ALTERNATIVE_PROPOSAL__FOR_INDEPENDENT_REVIEW__NOT_AUTHORIZED__NOT_STAGED",
+  "why": "Closes finding A6-C07-RC-01 without modifying production: the accepted-committed snapshot cb_committed_state_v1.bin is written by the SAME experimental identity that consumes it, because IWRITE_SNAPSHOT exists only in C1364CE1. The hold solve stage therefore runs C1364CE1 instead of frozen CE8D5EDC, and the forward solve also runs C1364CE1.",
+  "what_is_preserved": [
+   "frozen production UEL CE8D5EDC bytes are untouched and are NOT substituted anywhere; production identity is not changed",
+   "the hold-only deck 64450983 (model data, *INITIAL CONDITIONS, loading, output requests, frozen Step-1-Hold block, *RESTART, WRITE, FREQUENCY=1) is used unchanged",
+   "the constitutive equations, PROPS semantics, tolerances, irreversibility logic, SVARS layout and UMAT companion contract of C1364CE1 are unchanged vs CE8D5EDC (T43-09 synthetic fresh-behaviour comparison bit-identical; complete diff published)"
+  ],
+  "release_preconditions": [
+   "PRECOND-1 independent review and re-freeze of C1364CE1 (sha256 C1364CE1...) for HOLD-stage use, with the full source diff (A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_C1364CE1_V1.diff, sha 5521C9C0) reviewed; production replacement is NOT authorized.",
+   "PRECOND-2 resolution of A6-C07-RC-03: the delivered C1364CE1 has a silent zero-committed-state path if a restart job receives LOP=0 but not LOP=4 (RL_STAGE=1 passes the UEL guard, and the fresh KSTEP==1 SVARS gate cannot fire at KSTEP=2). Either a reviewed source revision with a new hash (which invalidates these manifests) or an accepted, controller-verified runtime guard is required before stage-4 release.",
+   "PRECOND-3 hold and forward jobs must run with the identical Abaqus release, precision and user-subroutine compiler environment (restart-file release stamp and sequential-unformatted snapshot ABI).",
+   "PRECOND-4 a new finite once-only authorization bound to each stage manifest sha256; existing allowances are NOT reused (max 4 new launches total, zero retries).",
+   "PRECOND-5 the independent Agent 1 common-coordinate irreversibility closure (ORCH47-C07-01) remains a prerequisite for physical C07 qualification and is not waived."
+  ]
+ },
+ "blocking_findings": [
+  "A6-C07-RC-01_CLOSED_BY_ALT_A1_PROPOSAL",
+  "A6-C07-RC-03_OPEN_RELEASE_PRECONDITION"
+ ],
+ "frozen_production_uel_untouched": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+ "record": "ALT_A1_MANIFEST_INDEX.json",
+ "package_id": "A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1",
+ "operation_id": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+ "prepared_by_operation": "A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_PACKAGE_V2",
+ "executor_agent": "AGENT_06",
+ "prepared_utc_date": "2026-12-15",
+ "status": "PROPOSAL_ONLY__NOT_AUTHORIZED__NOT_STAGED",
+ "pbs_authorized_by_this_package": 0,
+ "pbs_consumed_by_this_operation": 0,
+ "proposed_maximum_pbs_launches": 4,
+ "automatic_retries": 0,
+ "manifests": [
+  {
+   "stage": 1,
+   "stage_kind": "HOLD_DATACHECK",
+   "job_name": "c3_c07q_a1_s1_hold_dc",
+   "file": "STAGE1_HOLD_DATACHECK_MANIFEST.json",
+   "sha256": "66D8C649B46DDAF5B12523578AFED96181A0E660199FA840EABD5A03E4881C2D",
+   "bytes": 12042
+  },
+  {
+   "stage": 2,
+   "stage_kind": "HOLD_SOLVE",
+   "job_name": "c3_c07q_a1_s2_hold_solve",
+   "file": "STAGE2_HOLD_SOLVE_MANIFEST.json",
+   "sha256": "278B69792DC75E28234E0F62CD41AF1D79D84036F832B631889B9912CDD948B3",
+   "bytes": 13619
+  },
+  {
+   "stage": 3,
+   "stage_kind": "FORWARD_RESTART_DATACHECK",
+   "job_name": "c3_c07q_a1_s3_fwd_dc",
+   "file": "STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json",
+   "sha256": "3EDB9A53D12EEEC50418E1CF0389B33DEFC46E2242AF74BB87DD5071786BEC0C",
+   "bytes": 14852
+  },
+  {
+   "stage": 4,
+   "stage_kind": "FORWARD_RESTART_SOLVE",
+   "job_name": "c3_c07q_a1_s4_fwd_solve",
+   "file": "STAGE4_FORWARD_RESTART_SOLVE_MANIFEST.json",
+   "sha256": "46400197AB0E987F1222F83329A046F753AD4CA0ED133FD622E49644B9F4BFC8",
+   "bytes": 15269
+  }
+ ],
+ "binding": {
+  "each_stage_is_separately_bound": true,
+  "stage_release_rule": "a stage may be released only by a separate finite authorization that names the stage manifest sha256, the predecessor receipt sha256 and the predecessor restart inventory sha256 values",
+  "zero_retries": true,
+  "no_allowance_reuse": true
+ }
+}

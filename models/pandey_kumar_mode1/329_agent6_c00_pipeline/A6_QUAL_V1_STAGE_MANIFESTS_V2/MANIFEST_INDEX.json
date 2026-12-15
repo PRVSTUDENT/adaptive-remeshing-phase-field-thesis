@@ -1,0 +1,60 @@
+{
+ "package_role": "ORCH47-ORDERED FOUR-STAGE PACKAGE (frozen CE8D5EDC hold -> experimental C1364CE1 forward restart)",
+ "package_verdict": "REJECTED_AS_PRESENTLY_PACKAGED__NOT_RELEASABLE: the frozen-UEL hold cannot produce the accepted-committed snapshot cb_committed_state_v1.bin required by C1364CE1 (finding A6-C07-RC-01). Stages 3 and 4 are permanently blocked under this architecture. Stages 1 and 2 remain valid offline proposals for the frozen hold gate once separately authorized; their execution cannot unlock stages 3/4 in this package.",
+ "blocking_findings": [
+  "A6-C07-RC-01",
+  "A6-C07-RC-03"
+ ],
+ "alternative_package": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1/",
+ "record": "MANIFEST_INDEX.json",
+ "package_id": "A6_QUAL_V1_STAGE_MANIFESTS_V2",
+ "operation_id": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+ "prepared_by_operation": "A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_PACKAGE_V2",
+ "executor_agent": "AGENT_06",
+ "prepared_utc_date": "2026-12-15",
+ "status": "PROPOSAL_ONLY__NOT_AUTHORIZED__NOT_STAGED",
+ "pbs_authorized_by_this_package": 0,
+ "pbs_consumed_by_this_operation": 0,
+ "proposed_maximum_pbs_launches": 4,
+ "automatic_retries": 0,
+ "manifests": [
+  {
+   "stage": 1,
+   "stage_kind": "HOLD_DATACHECK",
+   "job_name": "c3_c07q_s1_hold_dc",
+   "file": "STAGE1_HOLD_DATACHECK_MANIFEST.json",
+   "sha256": "4B9C4D5F9C1636F4CA10B8F22BF9B650909768FB9D9AD80898E3175106E89765",
+   "bytes": 11302
+  },
+  {
+   "stage": 2,
+   "stage_kind": "HOLD_SOLVE",
+   "job_name": "c3_c07q_s2_hold_solve",
+   "file": "STAGE2_HOLD_SOLVE_MANIFEST.json",
+   "sha256": "9E0DD94E69B818486CCF89D71E8C75CBF3B37521A473B7578B0EAFDBA3E5B83E",
+   "bytes": 12639
+  },
+  {
+   "stage": 3,
+   "stage_kind": "FORWARD_RESTART_DATACHECK",
+   "job_name": "c3_c07q_s3_fwd_dc",
+   "file": "STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json",
+   "sha256": "251D4F6A5A6D8C8EEA2E3DF62A20AE65F96BD1E2B1548F8902390AA727454D5D",
+   "bytes": 14445
+  },
+  {
+   "stage": 4,
+   "stage_kind": "FORWARD_RESTART_SOLVE",
+   "job_name": "c3_c07q_s4_fwd_solve",
+   "file": "STAGE4_FORWARD_RESTART_SOLVE_MANIFEST.json",
+   "sha256": "4A08F15B1E2407B936709D823E095A3D31EB3505A1E51853F0E6A23363B11C58",
+   "bytes": 14446
+  }
+ ],
+ "binding": {
+  "each_stage_is_separately_bound": true,
+  "stage_release_rule": "a stage may be released only by a separate finite authorization that names the stage manifest sha256, the predecessor receipt sha256 and the predecessor restart inventory sha256 values",
+  "zero_retries": true,
+  "no_allowance_reuse": true
+ }
+}
