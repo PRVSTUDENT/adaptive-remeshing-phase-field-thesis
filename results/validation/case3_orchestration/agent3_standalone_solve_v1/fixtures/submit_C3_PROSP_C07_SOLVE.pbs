@@ -1,0 +1,61 @@
+#!/bin/bash
+#PBS -N C3_PROSP_C07_SOLVE
+#PBS -l select=1:ncpus=1:mem=16gb
+#PBS -l walltime=02:00:00
+#PBS -q entry_imfdfkmq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/submit_C3_PROSP_C07_SOLVE.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+# C07 standalone forward SOLVE with accepted external predecessor (iter42
+# ORCH42-03 qualification template). The accepted predecessor identity is NOT
+# hardcoded here: it is verified against the engine-deployed
+# M1_MC_C3_SOLVE_BINDING.json produced pre-qsub by Submit-Mode1Batch.ps1, and
+# the fail-closed verifier aborts (exit 89) before any solver launch on
+# missing, stale, unrelated or modified evidence.
+set -euo pipefail
+RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve"
+JOB_NAME="C3_PROSP_C07_SOLVE"
+INP_NAME="PK_METHOD_C_CASE3_CYCLE7.inp"
+UEL_NAME="f42_mixed_uel.for"
+MANIFEST_NAME="C3_PROSP_C07_STANDALONE_SOLVE_AUTHORIZATION.json"
+BINDING_NAME="M1_MC_C3_SOLVE_BINDING.json"
+REVIEW_NAME="C3_STANDALONE_SOLVE_REVIEW.json"
+RECEIPT_NAME="C3_PROSP_C07_DC_RECEIPT.json"
+mkdir -p "${RUN_DIR}/attempts"
+cd "${RUN_DIR}"
+if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
+export JOB_NAME
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+source "${RUN_DIR}/job_notifications.sh"
+notification_load_config
+notification_install_terminal_trap
+notify_start
+if ! type module >/dev/null 2>&1; then
+    source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
+fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+command -v ifort
+ATTEMPT_ID="c3prosp_c07_solve_${PBS_JOBID:-manual}"
+ATTEMPT_DIR="${RUN_DIR}/attempts/${ATTEMPT_ID}"
+STAGE_DIR="${ATTEMPT_DIR}/stage"
+mkdir -p "${ATTEMPT_DIR}"
+if [[ -e "${STAGE_DIR}" ]] && [[ -n "$(ls -A "${STAGE_DIR}" 2>/dev/null || true)" ]]; then
+    echo "STAGING_NOT_EXCLUSIVE: ${STAGE_DIR} already populated" >&2
+    exit 89
+fi
+mkdir -p "${STAGE_DIR}"
+for name in "${INP_NAME}" "${UEL_NAME}" "n2_execution_guard.py" "job_notifications.sh" "case3_standalone_solve_binding.py" "${BINDING_NAME}" "${REVIEW_NAME}" "${RECEIPT_NAME}" "${MANIFEST_NAME}"; do
+    cp -p "${RUN_DIR}/${name}" "${STAGE_DIR}/${name}"
+done
+# ---- Fail-closed pre-launch binding verification (exit 89 aborts before Abaqus) ----
+cd "${STAGE_DIR}"
+python3 "${STAGE_DIR}/case3_standalone_solve_binding.py"     --attempt-dir "${STAGE_DIR}"     --manifest "${STAGE_DIR}/${MANIFEST_NAME}"     --binding "${STAGE_DIR}/${BINDING_NAME}"     --inp "${STAGE_DIR}/${INP_NAME}"     --uel "${STAGE_DIR}/${UEL_NAME}"     --review "${STAGE_DIR}/${REVIEW_NAME}"     --receipt "${STAGE_DIR}/${RECEIPT_NAME}"     --identity-out "${ATTEMPT_DIR}/C3_SOLVE_LAUNCH_IDENTITY.json"
+RES_ID="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["solve_reservation_id"])' "${STAGE_DIR}/${BINDING_NAME}")"
+if [[ -z "${RES_ID}" ]]; then echo "EMPTY_RESERVATION" >&2; exit 89; fi
+# ---- Launch (guarded, exactly once) ----
+python3 "${STAGE_DIR}/n2_execution_guard.py" run-watchdog     --work-dir "${STAGE_DIR}"     --stdout-log "${ATTEMPT_DIR}/C3_PROSP_C07_SOLVE_stdout.log"     --sta-path "${ATTEMPT_DIR}/C3_PROSP_C07_SOLVE.sta"     --inactivity-s 7200 --wall-s 6900     --exec-record "${ATTEMPT_DIR}/C3_PROSP_C07_SOLVE_exec_record.json"     --attempt-id "${ATTEMPT_ID}"     --reservation-id "${RES_ID}"     -- abaqus job=C3_PROSP_C07_SOLVE input="${INP_NAME}" user="${UEL_NAME}" cpus=1 memory="16 gb" interactive
+echo "C3PROSP_C07_SOLVE_FINISHED reservation=${RES_ID}"

@@ -1,0 +1,62 @@
+{
+  "batch_name": "M1_C3_B45K_RIKS_SOLVE_BATCH",
+  "campaign_id": "CASE3_FIXED_MESH_RIKS_REFERENCE",
+  "adapter": "mode1-qualified-batch-v2",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_FIXED_MESH_RIKS_FORWARD_SOLVE",
+  "automatic_retry": false,
+  "max_submissions": 1,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1",
+  "files": {
+    "PK_C3_B45K_RIKS.inp": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_C3_B45K_RIKS_SOLVE.pbs": "aaabf889683f9c34925190c7db5c6409d6cf4a9bd65a93b137acfbbcc6cb5c0d"
+  },
+  "jobs": [
+    {
+      "id": "C3_B45K_RIKS",
+      "job_kind": "SOLVE",
+      "purpose": "B45K fixed-mesh RIKS forward solve ONLY (1 CPU, 16 GB, <=8 h, single-rank serial, 0 retries, max_submissions 1). Predecessor datacheck 1428728.mmaster02 (C3_B45K_RIKS_DC_FINAL) PASS: job_state=F exit 0, ANALYSIS DATACHECK COMPLETE, *STATIC RIKS Step-2 accepted by input processor, 0 ERROR lines; Decision B ACCEPT. This is NOT a datacheck and NOT a prospective cycle: it is the single fixed-reference forward RIKS release extending beyond u2=0.058158 mm toward both-ligament severance. Step-1 RF2@u2=0.050 mm vs 3.8985097408294678 kN is a supplementary parity diagnostic only, not proof of post-peak equivalence (CE8D5EDC vs historical E5C98B6F UEL substitution is a declared confound).",
+      "input": "PK_C3_B45K_RIKS.inp",
+      "user_subroutine": "f42_mixed_uel.for",
+      "pbs": "submit_C3_B45K_RIKS_SOLVE.pbs",
+      "datacheck": "C3_B45K_RIKS_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 8,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/submit_C3_B45K_RIKS_SOLVE.pbs\"",
+      "command_sha256": "0ec7a04ee740eb9d4f931afc74762e767a6a19035d41a0dcaced82a19d370471"
+    }
+  ],
+  "external_datacheck_predecessor": {
+    "pbs_job_id": "1428728.mmaster02",
+    "job_name": "C3_B45K_RIKS_DC_FINAL",
+    "job_kind": "DATACHECK",
+    "status": "PASS",
+    "decision_B": "ACCEPT",
+    "dc_authorization_correlation_id": "HND-C22R-B45KDC-20261214-002",
+    "dc_manifest_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_DC_AUTHORIZATION.json",
+    "dc_manifest_sha256": "7fc4768112a3e2b900df96770d475225d26b5888422024848523aaf3b022b016",
+    "dc_reservation_id": "RES-C3B45K-RIKS-DC-B3E249",
+    "verification_record": "results/validation/case3_reference_qualification/b45k_prep/DC_ATTEMPT_LOCAL_VERIFICATION.json",
+    "outcome_record": "results/validation/case3_reference_qualification/b45k_prep/DC_OUTCOME.json",
+    "submission_receipt": "results/validation/case3_reference_qualification/b45k_prep/DC_SUBMISSION_RECEIPT.json",
+    "in_manifest_depends_on": [],
+    "representation_note": "1428728 is an EXTERNAL, already-consumed PBS predecessor submitted under the separate DC manifest key 7FC47681... (GRANT HND-C22R-B45KDC-20261214-002), not an in-manifest job id of this solve batch. mode1_execution_gate.py:185 requires every depends_on entry to be a previously-seen in-manifest job id (a single standalone SOLVE job has an empty seen set), so depends_on MUST be [] for this proven single-job v2 shape; an external id such as 1428728 / 1428728.mmaster02 would be rejected as 'Unknown or cyclic predecessor'. The mode1-case3-methodc-v1 combined shape cannot be reused unchanged for this external-DC fixed-reference package: it additionally requires f42_mixed_uel_v3_r2.for == CASE3_COUPLED_UEL df936c9f... (gate :116-117; B45K binds f42_mixed_uel.for == FROZEN_UEL ce8d5edc...), an explicit two-job DATACHECK_BOOTSTRAP+SOLVE manifest with depends_on == [jobs[0].id] (:187-189), and a dependency_review_path scientific review plus compute-side N2_DATACHECK_RECEIPT/reservation/receipt-hash binding under THIS new solve manifest key (:534-572) — none of which exist for an already-completed external DC under a different manifest key, and all of which would need a controller/manifest/review change that is NOT authorized. DC->SOLVE sequencing is therefore enforced out-of-band by the harvested DC PASS + Decision B ACCEPT + the conditional single-job GRANT below, exactly as the proven C06 solve 1428721 (C3_PROSP_C06_SOLVE_AUTHORIZATION.json adapter mode1-qualified-batch-v2, depends_on [], no dependency_review_path)."
+  },
+  "hypothesis": "Frozen CE8D5EDC B45K fixed-mesh RIKS candidate (B3E2494A), already datacheck-accepted on 1428728, completes a genuine forward RIKS continuation beyond the qualified u2=0.050-0.058158 mm reference range and yields authentic chronological LPF/u2/RF2/STA history toward both-ligament severance; the CE8D-vs-E5C98B6F UEL substitution remains a declared post-peak confound and Step-1 parity is supplementary only.",
+  "acceptance": "One serial PBS only; attempt-local B3E2494A/CE8D5EDC hash gate passes before Abaqus; n2_execution_guard run-watchdog exec record + authentic STA/ODB/msg/stdout produced by a forward solve (NO datacheck keyword); RIKS increments accepted, no ERROR; measured CPU/walltime and attempt dir harvested; outcome classified (severed / partial / stalled / scientifically unqualified) and submitted for independent Decision B; no severance or post-peak equivalence claim beyond evidence; 0 retries, no duplicate solve allowance.",
+  "submission_authorized": true,
+  "datacheck_authorized": false,
+  "solve_authorized": true,
+  "activation": "Transport-validated independent structured review HND-C22R-B45KOUT-20261215-001 (INDEPENDENT_STRUCTURED_REVIEW_V1; task_id METHOD_C_CASE3_FIXED_REFERENCE_SEVERANCE_V1; goal_id METHOD_C_NORMAL_BASELINE_RESOLUTION_V1; reviewed_commit a53d07bf9a3140bdf0e419b7240c51e6ec9548db): decision=APPROVE; decision_B_datacheck=ACCEPT for the existing datacheck 1428728.mmaster02 ('Do not repeat the datacheck'); decision_A_forward_solve=GRANT; decision_A_status=CONDITIONAL_EXACT_SINGLE_JOB_RELEASE; approval_scope=BOUNDED_DATACHECK_OUTCOME_ACCEPTANCE_AND_CONDITIONAL_SINGLE_FIXED_REFERENCE_FORWARD_SOLVE; action=CONTINUE. Release is for EXACTLY ONE serial fixed-mesh forward RIKS solve: 1 CPU, maximum 16 GB memory, maximum 8 hours walltime, max_submissions=1, automatic_retry=false / zero retries; 'No further solve, retry or datacheck is authorized.' This is the continuation of the ONE existing B45K conditional allowance (the datacheck stage GRANT HND-C22R-B45KDC-20261214-002 was already consumed by 1428728.mmaster02; this single forward solve is its solve-stage release under the same B45K severance envelope), NOT a second or duplicate allowance. The GRANT further instructs: if the execution controller rejects the manifest or any execution-critical condition fails, do not bypass it; isolate the smallest exact blocker, coordinate with Agent 3 and preserve the unconsumed authorization (known Agent 3 bg-14: generic mode1-qualified-batch-v2 SOLVE binding defect in Submit-Mode1Batch.ps1). Preserve protected job 1424916, H15, HOLD_AT_V3, F1852, the frozen UEL, all numerical thresholds and existing authorizations; master goal remains OPEN.",
+  "review_correlation_id": "HND-C22R-B45KOUT-20261215-001"
+}

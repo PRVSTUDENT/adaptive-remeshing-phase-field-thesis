@@ -1,0 +1,2230 @@
+{
+  "cases": {
+    "P1_happy_path": {
+      "label": "P1_happy_path",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 19.2,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 1,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:25:39.169304+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "96633BE3EB1AC60F0A36DE38608481B10DE46326825D6ACD94AF8CA35D6D3B85",
+        "submissions_sha256": "5DDB679AD5079D7E3F5AFEF5013A294EB155C4BDF230BCC79CFCE143BAFAB7E4"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 1,
+        "solver_files": 1,
+        "rc": 0,
+        "blocked_tag": null,
+        "stdout_tail": "PBS_BODY_RC=0\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"D616F70B5E6596E47FCFDD1635C790F2795A91BF6EE613B7775E510D88E0B3E0\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": true,\n  \"reasons\": [],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_VERIFIED reservation=RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\n{\n  \"attempt_id\": \"c3prosp_c07_solve_9999991.mmaster02\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"pid\": 67,\n  \"returncode\": 0,\n  \"launch_epoch\": 1797333950.1067188,\n  \"exit_epoch\": 1797333952.1159127,\n  \"wall_s\": 2.0091938972473145,\n  \"solver_process_exited\": true,\n  \"process_tree_terminated\": false,\n  \"descendants_verified_dead\": true,\n  \"timed_out_reason\": null,\n  \"unique_accepted_increments_observed\": 0,\n  \"stdout_log_path\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/C3_PROSP_C07_SOLVE_stdout.log\",\n  \"stdout_sha256\": \"7E6B5A29940BA430E7E1D0912C57BFE34E656051F46A24120FE20E033365CC37\"\n}\nC3PROSP_C07_SOLVE_FINISHED reservation=RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\nSENTINEL_COUNT=1\nSIM_DONE rc=0 sentinel=1\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122524\\sandbox_P1_happy_path",
+      "case_seconds": 27.6
+    },
+    "P2_happy_second_invoke_no_duplicate": {
+      "label": "P2_happy_second_invoke_no_duplicate",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.3,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 1,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:26:25.251583+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "149774EB539D04932F6C48F5C9149566FC66F722873114C5503E08D01743B120",
+        "submissions_sha256": "FD99C859336FD66B56A5F9DC8B1E4163323EF95B33580D2DBCB0B3E08C4847E2",
+        "qsub_mock_after_second_invoke": 1
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 1,
+        "solver_files": 1,
+        "rc": 0,
+        "blocked_tag": null,
+        "stdout_tail": "PBS_BODY_RC=0\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"D616F70B5E6596E47FCFDD1635C790F2795A91BF6EE613B7775E510D88E0B3E0\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": true,\n  \"reasons\": [],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_VERIFIED reservation=RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\n{\n  \"attempt_id\": \"c3prosp_c07_solve_9999991.mmaster02\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"pid\": 67,\n  \"returncode\": 0,\n  \"launch_epoch\": 1797333995.385123,\n  \"exit_epoch\": 1797333997.3960068,\n  \"wall_s\": 2.0108838081359863,\n  \"solver_process_exited\": true,\n  \"process_tree_terminated\": false,\n  \"descendants_verified_dead\": true,\n  \"timed_out_reason\": null,\n  \"unique_accepted_increments_observed\": 0,\n  \"stdout_log_path\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/C3_PROSP_C07_SOLVE_stdout.log\",\n  \"stdout_sha256\": \"801F3CC2D797B104184ADFACF910A3E1DBAD937FBA37EE4C2A0DAF398A13E654\"\n}\nC3PROSP_C07_SOLVE_FINISHED reservation=RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\nSENTINEL_COUNT=1\nSIM_DONE rc=0 sentinel=1\n\n--STDERR--\n"
+      },
+      "second_invoke": {
+        "rc": 0,
+        "elapsed_s": 5.7,
+        "qsub_mock_total": 1,
+        "reserve_total": 1,
+        "receipts_total": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNO_NEW_JOB_READY: previously submitted jobs preserved; evaluate scientific dependencies\n\n--STDERR--\n"
+      },
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122611\\sandbox_P2_happy_second_invoke_no_duplicate",
+      "case_seconds": 32.1
+    },
+    "N01_staged_receipt_missing": {
+      "label": "N01_staged_receipt_missing",
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 4.9,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "\n--STDERR--\nTechnical preflight failed: {\"passed\": false, \"reason\": \"Missing staged file: C3_PROSP_C07_DC_RECEIPT.json\"}\nAt C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b\n4b\\scratchpad\\a3standalone_122649\\sandbox_N01_staged_receipt_missing\\scripts\\hpc\\Invoke-Mode1Execution.ps1:57 char:26\n+  if($LASTEXITCODE -ne 0){throw \"Technical preflight failed: $output\"}\n+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Technical prefl..._RECEIPT.json\"}:String) [], RuntimeException\n    + FullyQualifiedErrorId : Technical preflight failed: {\"passed\": false, \"reason\": \"Missing staged file: C3_PROSP_C \n   07_DC_RECEIPT.json\"}\n \n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122649\\sandbox_N01_staged_receipt_missing",
+      "case_seconds": 5.3
+    },
+    "N02_staged_deck_tamper": {
+      "label": "N02_staged_deck_tamper",
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 4.9,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "\n--STDERR--\nTechnical preflight failed: {\"passed\": false, \"reason\": \"Staged hash mismatch: PK_METHOD_C_CASE3_CYCLE7.inp\"}\nAt C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b\n4b\\scratchpad\\a3standalone_122649\\sandbox_N02_staged_deck_tamper\\scripts\\hpc\\Invoke-Mode1Execution.ps1:57 char:26\n+  if($LASTEXITCODE -ne 0){throw \"Technical preflight failed: $output\"}\n+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Technical prefl...E3_CYCLE7.inp\"}:String) [], RuntimeException\n    + FullyQualifiedErrorId : Technical preflight failed: {\"passed\": false, \"reason\": \"Staged hash mismatch: PK_METHOD \n   _C_CASE3_CYCLE7.inp\"}\n \n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122649\\sandbox_N02_staged_deck_tamper",
+      "case_seconds": 5.2
+    },
+    "N03_staged_uel_tamper": {
+      "label": "N03_staged_uel_tamper",
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 4.9,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "\n--STDERR--\nTechnical preflight failed: {\"passed\": false, \"reason\": \"Staged hash mismatch: f42_mixed_uel.for\"}\nAt C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b\n4b\\scratchpad\\a3standalone_122649\\sandbox_N03_staged_uel_tamper\\scripts\\hpc\\Invoke-Mode1Execution.ps1:57 char:26\n+  if($LASTEXITCODE -ne 0){throw \"Technical preflight failed: $output\"}\n+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Technical prefl...mixed_uel.for\"}:String) [], RuntimeException\n    + FullyQualifiedErrorId : Technical preflight failed: {\"passed\": false, \"reason\": \"Staged hash mismatch: f42_mixed \n   _uel.for\"}\n \n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122649\\sandbox_N03_staged_uel_tamper",
+      "case_seconds": 5.3
+    },
+    "N04_wrong_predecessor_pbs_job_id": {
+      "label": "N04_wrong_predecessor_pbs_job_id",
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 5.0,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "\n--STDERR--\nTechnical preflight failed: {\"passed\": false, \"reason\": \"Standalone SOLVE external predecessor PBS job id mismatch\"}\nAt C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b\n4b\\scratchpad\\a3standalone_122649\\sandbox_N04_wrong_predecessor_pbs_job_id\\scripts\\hpc\\Invoke-Mode1Execution.ps1:57 \nchar:26\n+  if($LASTEXITCODE -ne 0){throw \"Technical preflight failed: $output\"}\n+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Technical prefl...b id mismatch\"}:String) [], RuntimeException\n    + FullyQualifiedErrorId : Technical preflight failed: {\"passed\": false, \"reason\": \"Standalone SOLVE external prede \n   cessor PBS job id mismatch\"}\n \n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122649\\sandbox_N04_wrong_predecessor_pbs_job_id",
+      "case_seconds": 5.3
+    },
+    "N05_wrong_predecessor_reservation": {
+      "label": "N05_wrong_predecessor_reservation",
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 6.9,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "\n--STDERR--\nTechnical preflight failed: {\"passed\": false, \"reason\": \"Standalone SOLVE external predecessor reservation mismatch\"}\nAt C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b\n4b\\scratchpad\\a3standalone_122649\\sandbox_N05_wrong_predecessor_reservation\\scripts\\hpc\\Invoke-Mode1Execution.ps1:57 \nchar:26\n+  if($LASTEXITCODE -ne 0){throw \"Technical preflight failed: $output\"}\n+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Technical prefl...tion mismatch\"}:String) [], RuntimeException\n    + FullyQualifiedErrorId : Technical preflight failed: {\"passed\": false, \"reason\": \"Standalone SOLVE external prede \n   cessor reservation mismatch\"}\n \n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122649\\sandbox_N05_wrong_predecessor_reservation",
+      "case_seconds": 7.3
+    },
+    "N06_wrong_predecessor_executed_manifest": {
+      "label": "N06_wrong_predecessor_executed_manifest",
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 6.5,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "\n--STDERR--\nTechnical preflight failed: {\"passed\": false, \"reason\": \"Standalone SOLVE external predecessor executed-manifest \nidentity mismatch\"}\nAt C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b\n4b\\scratchpad\\a3standalone_122649\\sandbox_N06_wrong_predecessor_executed_manifest\\scripts\\hpc\\Invoke-Mode1Execution.ps1\n:57 char:26\n+  if($LASTEXITCODE -ne 0){throw \"Technical preflight failed: $output\"}\n+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Technical prefl...tity mismatch\"}:String) [], RuntimeException\n    + FullyQualifiedErrorId : Technical preflight failed: {\"passed\": false, \"reason\": \"Standalone SOLVE external prede \n   cessor executed-manifest identity mismatch\"}\n \n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122649\\sandbox_N06_wrong_predecessor_executed_manifest",
+      "case_seconds": 7.1
+    },
+    "N07_wrong_receipt_hash_in_manifest": {
+      "label": "N07_wrong_receipt_hash_in_manifest",
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 5.0,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "\n--STDERR--\nTechnical preflight failed: {\"passed\": false, \"reason\": \"Standalone SOLVE external predecessor receipt hash mismatch\"}\nAt C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b\n4b\\scratchpad\\a3standalone_122649\\sandbox_N07_wrong_receipt_hash_in_manifest\\scripts\\hpc\\Invoke-Mode1Execution.ps1:57 \nchar:26\n+  if($LASTEXITCODE -ne 0){throw \"Technical preflight failed: $output\"}\n+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Technical prefl...hash mismatch\"}:String) [], RuntimeException\n    + FullyQualifiedErrorId : Technical preflight failed: {\"passed\": false, \"reason\": \"Standalone SOLVE external prede \n   cessor receipt hash mismatch\"}\n \n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122649\\sandbox_N07_wrong_receipt_hash_in_manifest",
+      "case_seconds": 5.4
+    },
+    "N08_staged_receipt_tamper": {
+      "label": "N08_staged_receipt_tamper",
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 4.8,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "\n--STDERR--\nTechnical preflight failed: {\"passed\": false, \"reason\": \"Staged hash mismatch: C3_PROSP_C07_DC_RECEIPT.json\"}\nAt C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b\n4b\\scratchpad\\a3standalone_122649\\sandbox_N08_staged_receipt_tamper\\scripts\\hpc\\Invoke-Mode1Execution.ps1:57 char:26\n+  if($LASTEXITCODE -ne 0){throw \"Technical preflight failed: $output\"}\n+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Technical prefl..._RECEIPT.json\"}:String) [], RuntimeException\n    + FullyQualifiedErrorId : Technical preflight failed: {\"passed\": false, \"reason\": \"Staged hash mismatch: C3_PROSP_ \n   C07_DC_RECEIPT.json\"}\n \n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122649\\sandbox_N08_staged_receipt_tamper",
+      "case_seconds": 5.2
+    },
+    "N09_wrong_authorization_correlation": {
+      "label": "N09_wrong_authorization_correlation",
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 4.9,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "\n--STDERR--\nTechnical preflight failed: {\"passed\": false, \"reason\": \"Standalone SOLVE Decision A correlation identity mismatch\"}\nAt C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b\n4b\\scratchpad\\a3standalone_122649\\sandbox_N09_wrong_authorization_correlation\\scripts\\hpc\\Invoke-Mode1Execution.ps1:57 \nchar:26\n+  if($LASTEXITCODE -ne 0){throw \"Technical preflight failed: $output\"}\n+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Technical prefl...tity mismatch\"}:String) [], RuntimeException\n    + FullyQualifiedErrorId : Technical preflight failed: {\"passed\": false, \"reason\": \"Standalone SOLVE Decision A cor \n   relation identity mismatch\"}\n \n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122649\\sandbox_N09_wrong_authorization_correlation",
+      "case_seconds": 5.3
+    },
+    "N10_decision_review_bytes_tampered": {
+      "label": "N10_decision_review_bytes_tampered",
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 5.7,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\n\n--STDERR--\nDecision A authenticated review record bytes differ from the pinned record\nAt C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b\n4b\\scratchpad\\a3standalone_122858\\sandbox_N10_decision_review_bytes_tampered\\scripts\\hpc\\Invoke-Mode1Execution.ps1:73 \nchar:36\n+  if($prepared.decision -eq 'deny'){throw $prepared.reason}\n+                                    ~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Decision A auth...e pinned record:String) [], RuntimeException\n    + FullyQualifiedErrorId : Decision A authenticated review record bytes differ from the pinned record\n \n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122858\\sandbox_N10_decision_review_bytes_tampered",
+      "case_seconds": 6.0
+    },
+    "N11_decision_review_absent": {
+      "label": "N11_decision_review_absent",
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 5.3,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\n\n--STDERR--\nDecision A authenticated review record missing\nAt C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b\n4b\\scratchpad\\a3standalone_122745\\sandbox_N11_decision_review_absent\\scripts\\hpc\\Invoke-Mode1Execution.ps1:73 char:36\n+  if($prepared.decision -eq 'deny'){throw $prepared.reason}\n+                                    ~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Decision A auth... record missing:String) [], RuntimeException\n    + FullyQualifiedErrorId : Decision A authenticated review record missing\n \n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122745\\sandbox_N11_decision_review_absent",
+      "case_seconds": 5.8
+    },
+    "N12_consumed_allowance": {
+      "label": "N12_consumed_allowance",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 5.5,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 1,
+        "reserve_audits": [],
+        "ledger_sha256": "1773AB1031678213EC770212BCD2433CECF7935017AFDD2DBD60755AD4AFDB24",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nSCIENTIFIC_DEPENDENCY: C3_PROSP_C07_SOLVE: Standalone external predecessor invalid: Standalone SOLVE one-shot allowance already consumed: C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001\nNO_NEW_JOB_READY: previously submitted jobs preserved; evaluate scientific dependencies\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122745\\sandbox_N12_consumed_allowance",
+      "case_seconds": 5.9
+    },
+    "N13_ambiguous_prior_submission_receipt": {
+      "label": "N13_ambiguous_prior_submission_receipt",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 5.4,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 1,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "E311B3B5DC69E95752571C3BFEEF3DF0ACF2CEF55646B44B0B78BFF9F3441646",
+        "submissions_sha256": "8B50CEBBE708DF4A22FE06AEED3CFC1A1D578074FC3367AD92DFD81242BC4B41"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNO_NEW_JOB_READY: previously submitted jobs preserved; evaluate scientific dependencies\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122745\\sandbox_N13_ambiguous_prior_submission_receipt",
+      "case_seconds": 5.8
+    },
+    "N14_predecessor_ledger_entry_missing": {
+      "label": "N14_predecessor_ledger_entry_missing",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 5.7,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "CA57C623B4BFA69DE554C48501DCD0CAB0427A5D7E4FF1B4CB37E600A09EB331",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nSCIENTIFIC_DEPENDENCY: C3_PROSP_C07_SOLVE: Standalone external predecessor invalid: Consumed predecessor named-job identity missing or count != 1\nNO_NEW_JOB_READY: previously submitted jobs preserved; evaluate scientific dependencies\n\n--STDERR--\n",
+      "ledger_named_jobs": {},
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122745\\sandbox_N14_predecessor_ledger_entry_missing",
+      "case_seconds": 6.1
+    },
+    "N15_scientific_review_metric_fail": {
+      "label": "N15_scientific_review_metric_fail",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 5.7,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "3DD1CA96B90DDE0456BA63CAC39B4046FA7E186AA9173C1A34AB75312C3DD0DE",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nSCIENTIFIC_DEPENDENCY: C3_PROSP_C07_SOLVE: Standalone external predecessor invalid: Failed quantitative criterion: datacheck_error_count\nNO_NEW_JOB_READY: previously submitted jobs preserved; evaluate scientific dependencies\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122745\\sandbox_N15_scientific_review_metric_fail",
+      "case_seconds": 6.1
+    },
+    "N16_scientific_review_fail": {
+      "label": "N16_scientific_review_fail",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 5.7,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "DA59A70C4AC1D67A57485A3EF01FE65D8BDB912144F1A957632F29A9ECC3ECC3",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nSCIENTIFIC_DEPENDENCY: C3_PROSP_C07_SOLVE: Standalone external predecessor invalid: Predecessor scientific review has not passed\nNO_NEW_JOB_READY: previously submitted jobs preserved; evaluate scientific dependencies\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122745\\sandbox_N16_scientific_review_fail",
+      "case_seconds": 6.1
+    },
+    "N17_manifest_activation_marker_without_contract": {
+      "label": "N17_manifest_activation_marker_without_contract",
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 5.5,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "order": {
+        "cmds_total": 1,
+        "review_deploy_index": null,
+        "binding_deploy_index": null,
+        "qsub_index": null,
+        "binding_before_qsub": false,
+        "review_before_qsub": false,
+        "qsub_upload_order": [
+          "upload",
+          "cmd"
+        ]
+      },
+      "sim": null,
+      "second_invoke": null,
+      "stdout_tail": "\n--STDERR--\nTechnical preflight failed: {\"passed\": false, \"reason\": \"Unknown standalone SOLVE contract\"}\nAt C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b\n4b\\scratchpad\\a3standalone_122745\\sandbox_N17_manifest_activation_marker_without_contract\\scripts\\hpc\\Invoke-Mode1Execu\ntion.ps1:57 char:26\n+  if($LASTEXITCODE -ne 0){throw \"Technical preflight failed: $output\"}\n+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Technical prefl...OLVE contract\"}:String) [], RuntimeException\n    + FullyQualifiedErrorId : Technical preflight failed: {\"passed\": false, \"reason\": \"Unknown standalone SOLVE contra \n   ct\"}\n \n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1
+      },
+      "ledger_allowances": {},
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122745\\sandbox_N17_manifest_activation_marker_without_contract",
+      "case_seconds": 5.9
+    },
+    "L01_missing_binding": {
+      "label": "L01_missing_binding",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.6,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:29:18.264485+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "24D030B46E806D6BDE856B5305F86E3CBC4AB44419111DCAEABCF74DE8E19224",
+        "submissions_sha256": "DDF5D9CF5DD31B92CB7DD835D5FD8CFA49004C484E8D79815E0207AE66374DB4"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": null,
+        "stdout_tail": "PBS_BODY_RC=1\n/work/shims/ifort\ncp: cannot stat '/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/M1_MC_C3_SOLVE_BINDING.json': No such file or directory\nSENTINEL_COUNT=0\nSIM_DONE rc=1 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122909\\sandbox_L01_missing_binding",
+      "case_seconds": 18.4
+    },
+    "L02_binding_tamper_solve_reservation_id": {
+      "label": "L02_binding_tamper_solve_reservation_id",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.0,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:29:36.758959+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "80A83C8F35EFA5A79C1FB63EDA6C14F6C660E73259B2575BB7C691A625CB469E",
+        "submissions_sha256": "1A5E44C7C8DCA8226D3E5AA0292BAAAC008188E290B641C1EFD4B4950E12B60F"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"BE6BFF44B4B4F5A51B4A716077CCFE38BF69036EF2D49038C75CC3F73D263FFE\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"binding solve_reservation_id is not the engine-issued reservation for this manifest/job\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-TAMPERED\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122909\\sandbox_L02_binding_tamper_solve_reservation_id",
+      "case_seconds": 19.1
+    },
+    "L03_binding_tamper_manifest_sha256": {
+      "label": "L03_binding_tamper_manifest_sha256",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.0,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:29:55.794120+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "71197887ABB72199D6A3DACBBF64D5BCFAD630BBD5AFE319349AD47610830F09",
+        "submissions_sha256": "48C0FF961E3F4784445BFDE4E3A2EFD35734467B9121ECFA010D23E735AD4FD4"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"ED27BE8A90E7FCB5FCEED72B9050B5E67E2BCCB6FF0D50B097015189CB6F51B3\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"binding manifest_sha256 does not match the staged manifest bytes\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122909\\sandbox_L03_binding_tamper_manifest_sha256",
+      "case_seconds": 19.1
+    },
+    "L04_binding_tamper_job_id": {
+      "label": "L04_binding_tamper_job_id",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.1,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:30:14.667817+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "7C015E258B87031EF1D65FD380A39263C384F6A5833C66EBC2EF41B9F64C5D43",
+        "submissions_sha256": "7EC44C9CB2F1E9D19FF3E156B22B4FDAD7E2680F7D00F044DD39E8EC96A374A5"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"6C05FB1DC6359992C784309670043F63DA051712CD05D41993FD3F31D69A4D9A\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"binding job_id does not match the manifest job\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122909\\sandbox_L04_binding_tamper_job_id",
+      "case_seconds": 18.2
+    },
+    "L05_binding_tamper_inp_sha256": {
+      "label": "L05_binding_tamper_inp_sha256",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.2,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:30:33.533959+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "6BA98D42FF62135FB0B37DBB63CA5A855105CBDC3E4088B508AA146973601446",
+        "submissions_sha256": "A19D90F8761961D5FA7BB6BE990E7C90659C46AE7995A1DE9C1DD4883C1406B2"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"F6BF5C4C4546F5D2E72759E6DC999D268F9692DADC959C1BE2FDD20E18C3CA43\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"binding inp_sha256 mismatch\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122909\\sandbox_L05_binding_tamper_inp_sha256",
+      "case_seconds": 19.3
+    },
+    "L06_binding_tamper_uel_sha256": {
+      "label": "L06_binding_tamper_uel_sha256",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.1,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:30:52.206588+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "13E7D095DF04BF8A0ECA1B6CA9FCC29A347FF65FC9951AF2C01104BC0CDE0F71",
+        "submissions_sha256": "70F0C22AC0986AC3B379156E886AE627D86192E597D6E5A8C1548CF6D277948B"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"B9A05701E76609938C15FD9D0660750A17561254686B22ACA6DC08EF16B8F9FC\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"binding uel_sha256 mismatch\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122909\\sandbox_L06_binding_tamper_uel_sha256",
+      "case_seconds": 18.3
+    },
+    "L07_binding_tamper_external_predecessor_pbs_job_id": {
+      "label": "L07_binding_tamper_external_predecessor_pbs_job_id",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.8,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:31:10.556135+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "2C5293EE23AB435A38BBD0F6BC3528E4BD9F44037ADC9727C6B0AD9A14BCFFC2",
+        "submissions_sha256": "111454B1F445652EA45E5B6181F40EF5686F6E5587D63E3C0798810D001A3724"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"5EB45B13D07F5528CA553AFD0151F4FC28BBE383257F0E44367393AFE50C211C\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"binding external_predecessor_pbs_job_id mismatch\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122909\\sandbox_L07_binding_tamper_external_predecessor_pbs_job_id",
+      "case_seconds": 19.0
+    },
+    "L08_binding_tamper_external_predecessor_reservation": {
+      "label": "L08_binding_tamper_external_predecessor_reservation",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.0,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:31:30.031908+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "2A72CE24ACA3908438AE4F23AAB00F842E0A028BE6FF0D7EDC58A75BD63B9C9A",
+        "submissions_sha256": "17711EF7F41B591E6457B4DAE823A2902FF73F7E4B773CC1735F889FC80949D6"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"A3247A9D1C6DA0DC09671C966C2F857DC3D588FC027717ACC9383B7D7660FECB\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"binding external_predecessor_reservation mismatch\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122909\\sandbox_L08_binding_tamper_external_predecessor_reservation",
+      "case_seconds": 19.2
+    },
+    "L09_binding_tamper_external_predecessor_receipt_sha256": {
+      "label": "L09_binding_tamper_external_predecessor_receipt_sha256",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.2,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:31:49.179093+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "B9A55AC34B45729FEEDE0EFD29FA9EE52AB8E037F74200147F65CA2E470137ED",
+        "submissions_sha256": "8D7ED5898AA641C09DC09BEDD70DE63140D7C2172BE062A2489E55143B8D4A3C"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"AC43C30CFA5F8F83638F607E7F6E3BE7F5B3E79B7639F8610375A4A2DB662FA0\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"binding external_predecessor_receipt_sha256 mismatch\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122909\\sandbox_L09_binding_tamper_external_predecessor_receipt_sha256",
+      "case_seconds": 19.4
+    },
+    "L10_binding_tamper_expected_scientific_review_sha256": {
+      "label": "L10_binding_tamper_expected_scientific_review_sha256",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.8,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:32:08.485653+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "B3A1D8B4660492E97C03CBAB164EB60F82ACAE27199B7F769FD50EF8565A8314",
+        "submissions_sha256": "733F22CDBBC6445F2231A51D3D7006A9C12696FD1BE17C2122C60AAC89F244CB"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"3A85324B7AD8264283C957C1AA4AD91E1623535EEA28592A177E337EAFA24F3C\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"scientific review bytes differ from the binding expected_scientific_review_sha256\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_122909\\sandbox_L10_binding_tamper_expected_scientific_review_sha256",
+      "case_seconds": 19.0
+    },
+    "L11_binding_tamper_authorization_correlation_id": {
+      "label": "L11_binding_tamper_authorization_correlation_id",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.8,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:32:31.889379+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "72D911ADC58B98F08FE9BE7828C233793444DC93B7939E8B57B2AE4BB2FE30E8",
+        "submissions_sha256": "C82C36958AAAAF9F2329C772A38F562A24B14F0ADEE1170D8B4628FDFF000BCA"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"62F441532D47336477D7F7B653F45D16398A097E5913F4CFD6D76A89F95DC937\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"binding authorization_correlation_id mismatch\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_123223\\sandbox_L11_binding_tamper_authorization_correlation_id",
+      "case_seconds": 18.9
+    },
+    "L12_binding_tamper_allowance_id": {
+      "label": "L12_binding_tamper_allowance_id",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.2,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:32:50.625034+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "65EEF357CCAC87CAC755613623E0CBA1FC494B30D881FF869E557B5B1BB3E3E7",
+        "submissions_sha256": "E3117700B387C27E46F31E93E455B296CDFDCC854DD92BA355AF7290782BC53E"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"AD0DD37BCEDAAB2A71ECB371869CA0A8EDF37D2153CE6059D1DA6ED0262F5C70\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"binding allowance_id mismatch\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_123223\\sandbox_L12_binding_tamper_allowance_id",
+      "case_seconds": 18.3
+    },
+    "L13_binding_tamper_standalone_contract": {
+      "label": "L13_binding_tamper_standalone_contract",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.2,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:33:08.812662+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "C108BC575E6140EBB4F810B95ADC7858096CA85C16E6FD502C7319DE0C03B2C0",
+        "submissions_sha256": "779625589DCF235E90BC06624AECB05CA3A9141D27C2587CFD8712D3272FACFD"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"4FDC9B93433636E18151435C8758742575B24D67E1DF48D4F485955A3358130C\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"binding standalone_contract mismatch\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_123223\\sandbox_L13_binding_tamper_standalone_contract",
+      "case_seconds": 18.2
+    },
+    "L14_binding_missing_field_job_id": {
+      "label": "L14_binding_missing_field_job_id",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.1,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:33:26.946232+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "4A19AE15669F994F25B5232FDE430D81593959C536ED7A8138D4DCC2939BC20D",
+        "submissions_sha256": "59FD03AE0453D872DC8512052C8CC291DC28E9B7C8B65E088F71806E9AA504D4"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"51308503E61AFD6DD4A4C4FC231337098025288E3A8FA4AD72D87303BC7B651B\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"binding job_id does not match the manifest job\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_123223\\sandbox_L14_binding_missing_field_job_id",
+      "case_seconds": 18.1
+    },
+    "L15_attempt_deck_tamper": {
+      "label": "L15_attempt_deck_tamper",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.6,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:33:45.210990+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "3BE96D2CB2C32B21CCC499249DD526DF6780B250AA1DE840ED8A7418CC95B85E",
+        "submissions_sha256": "B42EBCBCC649738B456458971CD98C2EFD4E75F2ADF07FDC556DD2F6D7C2ADD9"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"D616F70B5E6596E47FCFDD1635C790F2795A91BF6EE613B7775E510D88E0B3E0\",\n  \"inp_sha256\": \"44B3E4BC4F8175CDD132517A81B0DB09DEAE08C8022EF81F7FC5F2091EBFC9FE\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"attempt input hash differs from the pinned immutable deck\",\n    \"attempt input hash differs from manifest input_sha256 pin\",\n    \"attempt input hash differs from manifest files pin\",\n    \"binding inp_sha256 mismatch\",\n    \"accepted predecessor receipt deck hash mismatch\",\n    \"scientific review evidence_hashes[inp] mismatch\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=6\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_123223\\sandbox_L15_attempt_deck_tamper",
+      "case_seconds": 18.8
+    },
+    "L16_attempt_uel_tamper": {
+      "label": "L16_attempt_uel_tamper",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.0,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:34:04.438613+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "6F17250DC49998FF244C5629B5EA9E28DBC49739888327166AD5DFE322E51970",
+        "submissions_sha256": "0D70BDA0AAF4941D873AB3CA5378A69BFE625F3BC3D795D043A56DBC329F0642"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"D616F70B5E6596E47FCFDD1635C790F2795A91BF6EE613B7775E510D88E0B3E0\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"attempt UEL is not the frozen CE8D5EDC UEL\",\n    \"attempt UEL hash differs from the pinned UEL\",\n    \"attempt UEL hash differs from manifest uel_sha256 pin\",\n    \"attempt UEL hash differs from manifest files pin\",\n    \"binding uel_sha256 mismatch\",\n    \"accepted predecessor receipt UEL hash mismatch\",\n    \"scientific review evidence_hashes[uel] mismatch\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CB6A83471C83FA01DC97550691F785F937DAAE289992F2F50EE6BF294713815F\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=7\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_123223\\sandbox_L16_attempt_uel_tamper",
+      "case_seconds": 19.1
+    },
+    "L17_receipt_tamper_at_launch": {
+      "label": "L17_receipt_tamper_at_launch",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.2,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:34:23.588109+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "1EE8851B82C88B51CDE67BA55259385347C15EDFC4E478DA16E51D6D2B4F0B30",
+        "submissions_sha256": "9794E5789CAF3FDE8A80E201911A172616A04D4D2113173B2D1D7CE74323F1A4"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"D616F70B5E6596E47FCFDD1635C790F2795A91BF6EE613B7775E510D88E0B3E0\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"accepted predecessor receipt bytes differ from the pinned receipt\",\n    \"accepted predecessor receipt bytes differ from the manifest pin\",\n    \"binding external_predecessor_receipt_sha256 mismatch\",\n    \"manifest files pin for the accepted predecessor receipt mismatch\",\n    \"accepted predecessor receipt PBS job id mismatch\",\n    \"scientific review is not bound to the accepted predecessor receipt hash\",\n    \"scientific review evidence_hashes[receipt] mismatch\"\n  ],\n  \"receipt_sha256\": \"12F13D4D08700910C7730CD7FEDC1A341604DCBCA04F169ACBFE63B2568EF2F3\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=7\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_123223\\sandbox_L17_receipt_tamper_at_launch",
+      "case_seconds": 19.3
+    },
+    "L18_review_tamper_at_launch": {
+      "label": "L18_review_tamper_at_launch",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.7,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:34:43.004749+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "FEDF34E678845EEF324E6E0B78703FD110D0B05599431295E8CA9B5EC5DC0817",
+        "submissions_sha256": "E5F9214C9349CF789A157352ED338C7BC3C03E9C5C6C8BE058408E691A0A5E62"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"D616F70B5E6596E47FCFDD1635C790F2795A91BF6EE613B7775E510D88E0B3E0\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"73F1A1B3072CEE2D3C06CBB43C16594015D2DDD1AEA29EEF8FCCA9AE5C223578\",\n  \"ok\": false,\n  \"reasons\": [\n    \"scientific review bytes differ from the binding expected_scientific_review_sha256\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"8DFDCFFA1597A00BADC1F6BD6238A71B1CDE8D6A9F3039195F8EE9A469FE0D70\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=1\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_123223\\sandbox_L18_review_tamper_at_launch",
+      "case_seconds": 20.0
+    },
+    "L19_review_missing_at_launch": {
+      "label": "L19_review_missing_at_launch",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 18.8,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:35:03.049304+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "35DEAE6D49847CF3DADC45612FEB43089B09E5621FD0E7E4A526BDC28FF809E4",
+        "submissions_sha256": "9ADD97B0A67931C9B6D9BFDD20C9C2C2684CB05BD7E1CF7A001698A1C60439C3"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": null,
+        "stdout_tail": "PBS_BODY_RC=1\n/work/shims/ifort\ncp: cannot stat '/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/C3_STANDALONE_SOLVE_REVIEW.json': No such file or directory\nSENTINEL_COUNT=0\nSIM_DONE rc=1 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_123223\\sandbox_L19_review_missing_at_launch",
+      "case_seconds": 20.8
+    },
+    "L20_manifest_tamper_at_launch": {
+      "label": "L20_manifest_tamper_at_launch",
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.8,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:35:23.813491+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "91B2A755877D0BDC600FDB66BB9D2D197765D785F27CC0233596129B2EF6A60B",
+        "submissions_sha256": "F749CBF0A129210E9B3F0FB77BF4DAF7BB70D2AE5AB7554BBB027839F7B6CA4B"
+      },
+      "order": {
+        "cmds_total": 6,
+        "review_deploy_index": 2,
+        "binding_deploy_index": 3,
+        "qsub_index": 4,
+        "binding_before_qsub": true,
+        "review_before_qsub": true,
+        "qsub_upload_order": [
+          "upload",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "cmd",
+          "QSUB",
+          "cmd"
+        ]
+      },
+      "sim": {
+        "sentinel": 0,
+        "solver_files": 0,
+        "rc": 0,
+        "blocked_tag": "LAUNCH_BLOCKED_BINDING",
+        "stdout_tail": "PBS_BODY_RC=89\n/work/shims/ifort\n{\n  \"attempt_dir\": \"/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/attempts/c3prosp_c07_solve_9999991.mmaster02/stage\",\n  \"binding_sha256\": \"D616F70B5E6596E47FCFDD1635C790F2795A91BF6EE613B7775E510D88E0B3E0\",\n  \"inp_sha256\": \"684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366\",\n  \"manifest_sha256\": \"1FD7B6035FFBBC30C83079A598B2C4C0E1B24A0E8CCADE0CE8CAC4BF9BB40ACC\",\n  \"ok\": false,\n  \"reasons\": [\n    \"binding manifest_sha256 does not match the staged manifest bytes\",\n    \"binding solve_reservation_id is not the engine-issued reservation for this manifest/job\",\n    \"scientific review is not bound to this exact manifest\"\n  ],\n  \"receipt_sha256\": \"3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724\",\n  \"reservation_id\": \"RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE\",\n  \"review_sha256\": \"216798FD4E9667A3D6850A5CE688D963347DB5ACD757417076833DF7F0B6FDAF\",\n  \"uel_sha256\": \"CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6\"\n}\nC3_STANDALONE_SOLVE_BINDING_REJECTED reasons=3\nSENTINEL_COUNT=0\nLAUNCH_BLOCKED_BINDING\nSIM_DONE rc=89 sentinel=0\n\n--STDERR--\n"
+      },
+      "second_invoke": null,
+      "stdout_tail": "TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\n9999991.mmaster02\n\n--STDERR--\n",
+      "ledger_named_jobs": {
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK": 1,
+        "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::SOLVE": 1
+      },
+      "ledger_allowances": {
+        "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001": 1
+      },
+      "sandbox": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_123223\\sandbox_L20_manifest_tamper_at_launch",
+      "case_seconds": 19.9
+    }
+  },
+  "runs": [
+    {
+      "kind": "static",
+      "seconds": 0.2
+    },
+    {
+      "kind": "static",
+      "seconds": 0.2
+    }
+  ],
+  "started_utc": "2026-12-15T11:32:23Z",
+  "production_before": {
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+    "scripts/hpc/Submit-Mode1Batch.ps1": "90BDB2492F577B5F07658717AEB80879916DD4097AE7EC42A2D339691C8B9144",
+    "scripts/hpc/mode1_execution_gate.py": "C7387DFFCBE3924DCCCAD3DB760AA2E181D28B39349EB2299FA45E4FB3637825",
+    "scripts/hpc/preflight_package49_authorization.py": "ADC8F2B22D72C881B357A3389397D6E3FB5A2415EB455E4490CA949C6FAB0EB3",
+    "scripts/hpc/Invoke-Mode1Engine.ps1": "E84D93951E5B96D918F5ABEA9CA057221F4FFA4E70AE6EB3963E096C0C48BF0F",
+    ".agents/qsub-safety-gate.ps1": "F098A46C4D2F9A093C86B52FF706CB65C3D570055135DEFE782E80B14C61E7EB",
+    ".agents/scripts/Invoke-GuardedSsh.ps1": "9F6AD37248B422AA42CF3EE6AAB8B75D5817E8CC7C47B76E6E559E92CE189FDB",
+    "project_coordination/MODE1_EXECUTION_LEDGER.json": "FB025FF96AEAAC0D796601676AC5D19AE389592671A9B268B49F3D1C67507BF5",
+    "project_coordination/MODE1_BATCH_SUBMISSIONS.json": "27028C8E96E08782F49D9E520ECC50FE4E6CD4FB02253A29DC05C0A73D936042",
+    "project_coordination/HPC_JOB_LEDGER.csv": "31A700E24F2BAEBE870E862C3D39D20B39F60362539AD7DE6A2DA4F1FEE4172A"
+  },
+  "sandbox_base": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_123223",
+  "static_checks": {
+    "pin_consistency": {
+      "ok": true,
+      "mismatches": [],
+      "gate_pin_keys": [
+        "adapter",
+        "allowance_id",
+        "authorization_correlation_id",
+        "authorization_grant_key",
+        "authorization_grant_value",
+        "authorization_review_relpath",
+        "authorization_review_sha256",
+        "authorization_status_key",
+        "authorization_status_value",
+        "external_predecessor_compliance_classification",
+        "external_predecessor_executed_manifest_prefix",
+        "external_predecessor_executed_manifest_sha256",
+        "external_predecessor_pbs_job_id",
+        "external_predecessor_reservation",
+        "input_sha256",
+        "job_kind",
+        "predecessor_dat_sha256",
+        "predecessor_msg_sha256",
+        "predecessor_named_job_identity",
+        "predecessor_receipt_file",
+        "predecessor_receipt_sha256",
+        "uel_sha256"
+      ],
+      "preflight_pin_keys": [
+        "adapter",
+        "allowance_id",
+        "authorization_correlation_id",
+        "external_predecessor_compliance_classification",
+        "external_predecessor_executed_manifest_prefix",
+        "external_predecessor_executed_manifest_sha256",
+        "external_predecessor_pbs_job_id",
+        "external_predecessor_reservation",
+        "input_sha256",
+        "job_kind",
+        "predecessor_dat_sha256",
+        "predecessor_receipt_file",
+        "predecessor_receipt_sha256",
+        "uel_sha256"
+      ],
+      "binding_pin_keys": [
+        "adapter",
+        "allowance_id",
+        "authorization_correlation_id",
+        "external_predecessor_compliance_classification",
+        "external_predecessor_executed_manifest_prefix",
+        "external_predecessor_executed_manifest_sha256",
+        "external_predecessor_pbs_job_id",
+        "external_predecessor_reservation",
+        "input_sha256",
+        "predecessor_dat_sha256",
+        "predecessor_receipt_file",
+        "predecessor_receipt_sha256",
+        "uel_sha256"
+      ]
+    },
+    "frozen_uel_unchanged": true,
+    "protected_job_1424916_untouched": true,
+    "generic_v2_manifest_not_activated": {
+      "ok": true,
+      "gate_pin": [
+        null,
+        null
+      ],
+      "preflight_pin": null,
+      "generic_validate_manifest_ok": true,
+      "generic_error": null
+    },
+    "opt_in_wrong_fields_fail_closed": {
+      "ok": true,
+      "results": {
+        "wrong_predecessor_pbs": {
+          "valid": false,
+          "error": "Standalone SOLVE external predecessor PBS job id mismatch"
+        },
+        "wrong_correlation": {
+          "valid": false,
+          "error": "Standalone SOLVE Decision A correlation identity mismatch"
+        },
+        "wrong_input_hash": {
+          "valid": false,
+          "error": "Standalone SOLVE immutable input hash mismatch"
+        },
+        "wrong_receipt_hash": {
+          "valid": false,
+          "error": "Standalone SOLVE external predecessor receipt hash mismatch"
+        },
+        "unknown_contract": {
+          "valid": false,
+          "error": "Unknown standalone SOLVE contract"
+        },
+        "missing_contract_key": {
+          "valid": false,
+          "error": "Unknown standalone SOLVE contract identity"
+        }
+      }
+    },
+    "exact_fixture_manifest_validates": {
+      "valid": true,
+      "key": "6892136d1786759671ae214217298f4051696cafffa4d3a62ba42aa5febe916c"
+    },
+    "all_ok": true
+  },
+  "production_after": {
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+    "scripts/hpc/Submit-Mode1Batch.ps1": "90BDB2492F577B5F07658717AEB80879916DD4097AE7EC42A2D339691C8B9144",
+    "scripts/hpc/mode1_execution_gate.py": "C7387DFFCBE3924DCCCAD3DB760AA2E181D28B39349EB2299FA45E4FB3637825",
+    "scripts/hpc/preflight_package49_authorization.py": "ADC8F2B22D72C881B357A3389397D6E3FB5A2415EB455E4490CA949C6FAB0EB3",
+    "scripts/hpc/Invoke-Mode1Engine.ps1": "E84D93951E5B96D918F5ABEA9CA057221F4FFA4E70AE6EB3963E096C0C48BF0F",
+    ".agents/qsub-safety-gate.ps1": "F098A46C4D2F9A093C86B52FF706CB65C3D570055135DEFE782E80B14C61E7EB",
+    ".agents/scripts/Invoke-GuardedSsh.ps1": "9F6AD37248B422AA42CF3EE6AAB8B75D5817E8CC7C47B76E6E559E92CE189FDB",
+    "project_coordination/MODE1_EXECUTION_LEDGER.json": "FB025FF96AEAAC0D796601676AC5D19AE389592671A9B268B49F3D1C67507BF5",
+    "project_coordination/MODE1_BATCH_SUBMISSIONS.json": "27028C8E96E08782F49D9E520ECC50FE4E6CD4FB02253A29DC05C0A73D936042",
+    "project_coordination/HPC_JOB_LEDGER.csv": "31A700E24F2BAEBE870E862C3D39D20B39F60362539AD7DE6A2DA4F1FEE4172A"
+  },
+  "production_unchanged": true,
+  "finished_utc": "2026-12-15T11:35:34Z"
+}

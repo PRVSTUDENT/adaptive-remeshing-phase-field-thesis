@@ -1,0 +1,189 @@
+{
+  "record": "B45K_FORWARD_SOLVE_ROUTE_AND_PREFLIGHT_RECORD",
+  "assignment_id": "A4_B45K_FORWARD_SOLVE_ROUTE_AND_PACKAGE_PREP",
+  "correlation_id": "HND-C22R-B45KOUT-20261215-001",
+  "record_context_date": "2026-12-15 (offline prep; date taken from GRANT/evidence HND-C22R-B45KOUT-20261215-001 and DC 1428728 harvest)",
+  "offline_constraints_observed": {
+    "qsub_by_this_agent": 0,
+    "stage_to_hpc": false,
+    "solve_run": false,
+    "production_edits": "none (scripts/hpc and submit_P1_F11_SOLVE.pbs read-only; known v2 SOLVE binding defect NOT fixed, not authorized)",
+    "new_files_location": "results/validation/case3_reference_qualification/b45k_prep/solve_package/ only",
+    "allowance": "HND-C22R-B45KOUT-20261215-001 is the conditional continuation of the ONE existing B45K forward-solve allowance (DC stage GRANT HND-C22R-B45KDC-20261214-002 already consumed by 1428728.mmaster02); NOT a second/duplicate solve allowance; max_submissions=1, automatic_retry=false, 0 retries, serial."
+  },
+
+  "admissible_route": {
+    "verdict": "PROVEN_V2_STANDALONE_SOLVE_ROUTE",
+    "summary": "The route that ACTUALLY ran C06 forward solve 1428721.mmaster02 (and B45K datacheck 1428728.mmaster02) is the single-job adapter mode1-qualified-batch-v2: one SOLVE (or DATACHECK_BOOTSTRAP) job, depends_on [], exact guarded qsub command + command_sha256, and a standalone PBS that runs n2_execution_guard.py run-watchdog + Abaqus with an attempt-local hash gate. 'Case3 MethodC' in this campaign is the scientific stage/campaign name (technical_stage CASE3_METHOD_C_N2; prospective Case-3 Method-C work), NOT evidence that the C06 solve manifest used controller adapter id mode1-case3-methodc-v1: the exact named file C3_PROSP_C06_SOLVE_AUTHORIZATION.json bytes say adapter=mode1-qualified-batch-v2, jobs[0].depends_on=[], and contain NO dependency_review_path. The literal mode1-case3-methodc-v1 combined 2-job/dependency_review shape CANNOT be reused unchanged for the B45K fixed-reference external-DC package (gate rejections below). The generic v2 SOLVE engine binding deploy in Submit-Mode1Batch.ps1 is separately broken (bg-14), but the standalone C06/B45K-style hash-gated solve PBS does NOT consume M1_MC_C3_SOLVE_BINDING.json and has no job_id assertion, so the proven operational release remains the coordinator's ONE guarded serial qsub after staging + a live technical preflight/VerifyOnly PASS. This agent performed no stage/qsub/solve and preserved the GRANT unconsumed.",
+    "package_produced": [
+      "results/validation/case3_reference_qualification/b45k_prep/solve_package/submit_C3_B45K_RIKS_SOLVE.pbs",
+      "results/validation/case3_reference_qualification/b45k_prep/solve_package/C3_B45K_RIKS_SOLVE_AUTHORIZATION.json"
+    ]
+  },
+
+  "proven_c06_route_evidence": {
+    "manifest": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C06_SOLVE_AUTHORIZATION.json",
+    "manifest_sha256": "e39c9167d0388c4710d02c7292f579a6ddb50336250f5105db647bd7d0f54a4e",
+    "adapter": "mode1-qualified-batch-v2",
+    "technical_stage": "CASE3_METHOD_C_N2",
+    "job_id": "C3_PROSP_C06",
+    "job_kind": "SOLVE",
+    "depends_on": [],
+    "dependency_review_path_present": false,
+    "command_sha256_in_manifest": "dab7e59a209d9b9597d2cc4f9895a8b83410d12af3ed1551d0b0e4af5ff2d553",
+    "command_sha256_recomputed": "dab7e59a209d9b9597d2cc4f9895a8b83410d12af3ed1551d0b0e4af5ff2d553",
+    "command_hash_validated": true,
+    "pbs": "submit_C3_PROSP_C06_SOLVE.pbs",
+    "pbs_sha256": "e5c1606493613b44e55bae34f746f507dd0cb0528d496d6a8c95e30b0c34696a",
+    "solve_receipt": "C3_PROSP_C06_SOLVE_RECEIPT.json",
+    "solve_receipt_sha256": "9929ec74feb36a021040aaa009aa640c44a153f8e2a8359a20df4f82d456a20c",
+    "pbs_job_id": "1428721.mmaster02",
+    "receipt_outcome": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT; THE ANALYSIS HAS COMPLETED SUCCESSFULLY; deck CD943A43...; authorization HND-C22R-C06DC-20261215-001 consumed once, 0 retries",
+    "dc_receipt": "C3_PROSP_C06_DC_RECEIPT.json",
+    "dc_receipt_sha256": "953b699de959ac7e13489b12001b970dca73091f11c4c5ed0e6a0ad3ac8e9ee9",
+    "note": "C06 DC (1428704) and C06 SOLVE (1428721) were SEPARATE single-job v2 manifests; the DC->SOLVE dependency was carried by the harvested DC PASS and a separate conditional Decision A, not by an in-manifest depends_on DAG edge or dependency_review_path."
+  },
+
+  "b45k_predecessor_dc": {
+    "pbs_job_id": "1428728.mmaster02",
+    "job_name": "C3_B45K_RIKS_DC_FINAL",
+    "status": "PASS",
+    "job_state": "F",
+    "exit_status": 0,
+    "verdict": "ANALYSIS DATACHECK COMPLETE; *STATIC RIKS Step-2 accepted; 0 ERROR lines; warnings only",
+    "decision_B": "ACCEPT",
+    "dc_authorization_correlation_id": "HND-C22R-B45KDC-20261214-002",
+    "dc_manifest_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_DC_AUTHORIZATION.json",
+    "dc_manifest_sha256": "7fc4768112a3e2b900df96770d475225d26b5888422024848523aaf3b022b016",
+    "dc_adapter": "mode1-qualified-batch-v2",
+    "dc_depends_on": [],
+    "dc_command_sha256": "cad9f054c272dc7ca47a77c8e611daab5e1d0c8cb5e6a738087ccba6fc70fc62",
+    "dc_command_hash_validated": true,
+    "dc_pbs_sha256": "299fb71b60557518994fe6b064b76b6190c726d4fbc76379ac9918c398e3d38b",
+    "dc_reservation_id": "RES-C3B45K-RIKS-DC-B3E249",
+    "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1",
+    "receipt_verifyonly_note": "DC_SUBMISSION_RECEIPT.json records submission via Invoke-Mode1Execution.ps1 manifest 7FC47681 with 'VerifyOnly TECHNICAL_PREFLIGHT_PASS PASS_BOTH, active=0'; that PASS covered the DC bootstrap manifest/key only, NOT the new SOLVE manifest/key 8965ce9e."
+  },
+
+  "rejected_mode1_case3_methodc_v1_reuse": {
+    "requested_adapter": "mode1-case3-methodc-v1",
+    "can_reuse_unchanged_without_controller_change": false,
+    "adapter_deck_mismatch": "The Case3 MethodC adapter's frozen UEL binding is a DIFFERENT file and hash than the B45K fixed-reference deck package: gate constant CASE3_COUPLED_UEL=df936c9f7d970902a3ba70cce0888c22f382644da9c3b15c4162d951da47e64e bound to filename f42_mixed_uel_v3_r2.for, whereas B45K (and the proven C06 prospective campaign) bind the generic frozen f42_mixed_uel.for=FROZEN_UEL ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6. f42_mixed_uel_v3_r2.for is absent from both b45k_prep/ and prospective_prep/.",
+    "rejecting_gates": [
+      {
+        "file": "scripts/hpc/mode1_execution_gate.py",
+        "lines": "116-117",
+        "branch": "is_case3_method_c (adapter in mode1-case3-methodc-v1 / mode1-case3-methodc-incr-u-v1)",
+        "requirement": "files.get('f42_mixed_uel_v3_r2.for') == CASE3_COUPLED_UEL (df936c9f...) AND files.get('job_notifications.sh'); else raise 'Frozen Case 3 UEL and notifications required'.",
+        "b45k_value": "files has f42_mixed_uel.for=ce8d5edc... (FROZEN_UEL, else-branch :162-163); no f42_mixed_uel_v3_r2.for key/file; ce8d5edc != df936c9f.",
+        "rejects": true
+      },
+      {
+        "file": "scripts/hpc/mode1_execution_gate.py",
+        "lines": "187-189",
+        "branch": "if is_case3_method_c",
+        "requirement": "len(jobs)==2 AND jobs[0].job_kind=='DATACHECK_BOOTSTRAP' AND not jobs[0].depends_on; AND jobs[1].job_kind=='SOLVE' AND jobs[1].depends_on==[jobs[0].id].",
+        "b45k_value": "B45K forward package is exactly ONE SOLVE job, max_submissions=1, datacheck_authorized=false; the DC already ran externally as 1428728 under a separate manifest/GRANT and must not be repeated (0 retries, once-only). There is no in-manifest DATACHECK_BOOTSTRAP job and no in-manifest DC job id to depend on.",
+        "rejects": true,
+        "messages": ["Case 3 adapter requires explicit DATACHECK_BOOTSTRAP first job", "Case 3 adapter requires explicit SOLVE dependent second job"]
+      },
+      {
+        "file": "scripts/hpc/mode1_execution_gate.py",
+        "lines": "185",
+        "branch": "all adapters, per-job DAG validation",
+        "requirement": "set(job.get('depends_on',[])) <= seen, where seen is the set of in-manifest job ids already processed; else 'Unknown or cyclic predecessor'.",
+        "b45k_value": "For a single standalone SOLVE job seen is empty, so depends_on MUST be []. The external PBS id 1428728 / '1428728.mmaster02' is not an in-manifest job id and cannot be placed in depends_on; :189 (case3) additionally requires depends_on==[jobs[0].id], an in-manifest bootstrap id, never an external PBS id. The proven C06/B45K v2 manifests therefore use depends_on=[] and carry the external DC dependency out-of-band (activation + external_datacheck_predecessor).",
+        "rejects_external_depends_on": true
+      },
+      {
+        "file": "scripts/hpc/mode1_execution_gate.py",
+        "lines": "534-572",
+        "function": "dependency_error (is_c3mc / dependency_review_path + receipt binding)",
+        "requirement": "For a non-empty depends_on under a Case3 adapter: live preflight proof datacheck for the SOLVE job id status PASS + dat_sha256 (:537-538), compute-side receipt_sha256 (N2_DATACHECK_RECEIPT) (:539) and receipt_reservation_id (:540); batch.dependency_review_path under project_coordination (:541-543) with scientific_review=='PASS' (:545), review.batch_manifest_sha256==current manifest key + terminal_exit_status==0 + reviewed_by + evidence_report (:546); MODE1_BATCH_SUBMISSIONS receipts under the SAME current manifest key for the predecessor job id with pbs_job_id==review.predecessor_pbs_job_id (:547-549); predecessor reservation_id match (:550-553); datacheck_receipt_sha256 match (:554); receipt_pbs_job_id match (:555); dependency_thresholds + required_state_checks (:556), finite metrics within limits (:557-559), state_checks all true (:559), hashed evidence (:560-561); and Case3 artifact dat/msg/inp/uel hash equality (:562-567) plus local evidence file re-hash (:568-572).",
+        "b45k_value": "DC 1428728 was submitted and receipted under the OLD DC manifest key 7FC47681... (separate authorization HND-C22R-B45KDC-20261214-002). The B45KOUT artifact is a bridge independent structured review (OUTCOME_REVIEW_RESPONSE.json, correlation HND-C22R-B45KOUT-20261215-001, Decision B ACCEPT + Decision A GRANT), NOT a gate-schema project_coordination dependency review bound to the not-yet-created SOLVE manifest key 8965ce9e...; there is no in-manifest predecessor job/receipt under the SOLVE key, no N2_DATACHECK_RECEIPT for a SOLVE job id, and no dependency_thresholds/required_state_checks/evidence_hashes review file. Cannot be satisfied without controller/manifest/review changes that are NOT authorized.",
+        "rejects": true
+      }
+    ],
+    "conclusion": "mode1-case3-methodc-v1 unchanged reuse is NOT admissible for B45K. The admissible proven shape is mode1-qualified-batch-v2 single SOLVE with depends_on=[] and out-of-band external-DC sequencing, exactly as C06 1428721 and B45K DC 1428728 actually ran."
+  },
+
+  "known_v2_solve_binding_defect_bg14": {
+    "generic_adapter": "mode1-qualified-batch-v2",
+    "producer": "scripts/hpc/Submit-Mode1Batch.ps1",
+    "outer_gate_line_32": "if(($batch.adapter -in @('mode1-case3-methodc-v1','mode1-case3-methodc-incr-u-v1')) -or $isBootstrapDc){ ... }",
+    "bootstrap_predicate_line_31": "$isBootstrapDc = ($j.job_kind -eq 'DATACHECK_BOOTSTRAP' -and $batch.adapter -in @('mode1-case3-methodc-v1','mode1-case3-methodc-incr-u-v1','mode1-qualified-batch-v2') -and -not $j.depends_on)",
+    "defect_1": "For a v2 SOLVE job, job_kind is SOLVE so $isBootstrapDc is false (the v2 adapter appears only inside the AND-gated bootstrap predicate), and v2 is not in the line-32 direct case3 adapter list; the outer block :33-54 is skipped and the Case3 SOLVE scientific-review + M1_MC_C3_SOLVE_BINDING.json deploy (:40-53; review deploy :47, binding deploy :51) is unreachable. The qsub at :55 is still reached, but without the SOLVE binding/review deploy.",
+    "defect_2": "The SOLVE $bindObj at Submit-Mode1Batch.ps1:49 has keys solve_reservation_id, manifest_sha256, expected_dc_job, expected_dc_pbs_job_id, expected_dc_reservation_id, expected_dc_receipt_sha256, expected_scientific_review_sha256, inp_sha256, uel_sha256 — and NO job_id key (the DC bootstrap $bindObj at :35 does set job_id=$Job). Consumer models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/submit_P1_F11_SOLVE.pbs:52 (56-line runtime copy; identical copy at results/validation/case3_factorial_campaign/p1_binding_fix_proposal/) fails closed unless b.get('job_id')=='P1_F11_SOLVE'.",
+    "contract_test": "tests/unit/test_p1_f11_solve_binding_contract.py pins both defects by static read-only assertions; per assignment it reports 2 passed (characterization tests PASS while the defects are present, FAIL once the producer is corrected). Not re-executed offline to avoid pytest/cache writes outside solve_package; static file reads match the pinned line numbers and the 2-passed characterization.",
+    "production_fix": "NOT authorized and NOT performed. No scripts/hpc or production PBS file was modified.",
+    "relevance_to_b45k_standalone_pbs": "The B45K solve PBS is modeled on submit_C3_PROSP_C06_SOLVE.pbs: it performs its own attempt-local sha256 hash gate and runs n2_execution_guard.py run-watchdog + Abaqus directly; it does NOT read M1_MC_C3_SOLVE_BINDING.json and has no job_id/P1_F11 assertion. The broken P1_F11 SOLVE binding is therefore not on the proven standalone guarded-qsub release path that delivered C06 solve 1428721, but the fully-automated Invoke-Mode1Execution.ps1 -> Submit-Mode1Batch.ps1 engine SOLVE binding/deploy path remains unavailable for v2 SOLVE and must not be bypassed in the controller; the coordinator's single guarded qsub of the standalone PBS after live preflight is the proven operational release."
+  },
+
+  "verify_only": {
+    "ran": false,
+    "result": "NOT_RUN_OFFLINE",
+    "requested_switch": "Invoke-Mode1Execution.ps1 -VerifyOnly",
+    "why_not_strictly_read_only_or_local": [
+      "The -VerifyOnly early return is at scripts/hpc/Invoke-Mode1Execution.ps1:69, AFTER remote work: offline guard :4-6; manifest scope check :10; local hash validation :12-15; and for a /scratchtemp remote_run_dir the script UPLOADS scripts/hpc/preflight_package49_authorization.py over SSH via Invoke-GuardedSsh.ps1 (:45-52) and EXECUTES the remote technical preflight over SSH (:53-58), converting the remote proof JSON and throwing if proof.passed is false (:58-59). Only then does :69 print VERIFY_ONLY and return with no submission/state change.",
+      "mode1_execution_gate.py prepare() (:466-518) additionally requires a live proof bound to the CURRENT manifest: proof.passed/pbs_email_verified/telegram_verified all true (:473), candidate_manifest_sha256==manifest key and file_hashes==files (:474), batch_spec_sha256 (:475), checked_at within -30/+300 s (:476), and an integer active_job_count within the Case3 scheduler exclusivity bound (:479-480); reserve()/status() then read the live ledger and receipts. None of that remote/live state can be produced offline with 0 qsub and no staging.",
+      "Scope/co-location static blockers for an in-place run against the results/ copy: Invoke-Mode1Execution.ps1:10 requires ManifestPath under <repo>/models/pandey_kumar_mode1/ (the prepared manifest is under results/validation/.../solve_package/), and :12-15 plus gate validate_manifest :69-72 require every files-map entry to exist next to the manifest (the four runtime files are one directory up in b45k_prep/, not in solve_package/). The proven live flow used a co-located controller-scope manifest (B45K DC: models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_DC_AUTHORIZATION.json, key 7FC47681; C06: prospective_prep/). Promotion/staging is a coordinator/HPC step, not an offline results-package step."
+    ],
+    "offline_guard_message_if_armed": "BLOCKED_OFFLINE_MODE: HPC submission and remote execution are disabled during offline research maintenance. (Invoke-Mode1Execution.ps1:4-6, thrown when ADAPTIVE_REMESHING_OFFLINE_MODE=1 or OFFLINE_RESEARCH_ONLY=1.)",
+    "offline_env_in_prep_shell": {
+      "ADAPTIVE_REMESHING_OFFLINE_MODE": null,
+      "OFFLINE_RESEARCH_ONLY": null,
+      "note": "Both offline env vars were unset in the read-only prep shell, so the :4-6 throw is not armed in that shell; regardless, the assignment mandates offline/no-stage/no-qsub and -VerifyOnly independently requires SSH staging + remote preflight before its :69 no-change return, so it was NOT run and preflight is recorded NOT_RUN_OFFLINE. No PASS output is claimed for the SOLVE manifest; the only recorded VerifyOnly PASS is the prior DC bootstrap (1428728 / key 7FC47681)."
+    }
+  },
+
+  "package_files_and_hashes": {
+    "solve_package/C3_B45K_RIKS_SOLVE_AUTHORIZATION.json": "8965ce9e148eae98a1378788b49cc476b516bc243c9b81205431bd0f2533f450",
+    "solve_package/submit_C3_B45K_RIKS_SOLVE.pbs": "aaabf889683f9c34925190c7db5c6409d6cf4a9bd65a93b137acfbbcc6cb5c0d",
+    "runtime_inputs_staged_flat_to_remote_run_dir": {
+      "PK_C3_B45K_RIKS.inp": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+      "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+      "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+      "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21"
+    },
+    "solve_command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/submit_C3_B45K_RIKS_SOLVE.pbs\"",
+    "solve_command_sha256": "0ec7a04ee740eb9d4f931afc74762e767a6a19035d41a0dcaced82a19d370471",
+    "pbs_line_endings": "LF-only (no CR), matching proven submit_C3_PROSP_C06_SOLVE.pbs and submit_C3_B45K_RIKS_DC_FINAL.pbs",
+    "this_record_self_sha256": null,
+    "self_hash_note": "A record cannot embed its own post-write sha256 (fixed-point); hash ROUTE_AND_PREFLIGHT_RECORD.json after writing. All other file hashes above are concrete and were byte-verified against disk; the authorization files-map and command_sha256 were additionally validated against the gate's exact command format and the proven C06/DC hash method (dab7e59a... and cad9f054... reproduced)."
+  },
+
+  "predecessor_and_evidence_hashes": {
+    "b45k_prep/DC_SUBMISSION_RECEIPT.json": "a2bd7553ac337c1fa5ebfb20731cebe265b4dd773895a91aebc953792e576997",
+    "b45k_prep/DC_OUTCOME.json": "27f3999575e618b0754d67ebd881835437b8a82c71f7e43ccaaeb8f799af802c",
+    "b45k_prep/DC_ATTEMPT_LOCAL_VERIFICATION.json": "1af7c7f879de983fa684c8fb389aa4a859bea743b18fdd0896cdbbdae850d338",
+    "b45k_prep/C3_B45K_RIKS_DC_AUTHORIZATION.json": "7fc4768112a3e2b900df96770d475225d26b5888422024848523aaf3b022b016",
+    "b45k_prep/submit_C3_B45K_RIKS_DC_FINAL.pbs": "299fb71b60557518994fe6b064b76b6190c726d4fbc76379ac9918c398e3d38b",
+    "b45k_prep/C3_B45K_RIKS_PREP_MANIFEST.json": "b9b015f0109d1f757a0e5818f75273f04e25f92f1487884084ca7d1c19659977",
+    "b45k_prep/B45K_RIKS_PREPARATION_RECORD.json": "2c376921efbf180bfbe2855ad8eeee555327d62eaa0c8c2e96f6437722f21937",
+    "b45k_prep/OUTCOME_REVIEW_RESPONSE.json": "a03c67306ffe0614568b9ca1f5f6119caddc623787fd9fed036ad1be558017fb",
+    "prospective_prep/C3_PROSP_C06_SOLVE_AUTHORIZATION.json": "e39c9167d0388c4710d02c7292f579a6ddb50336250f5105db647bd7d0f54a4e",
+    "prospective_prep/submit_C3_PROSP_C06_SOLVE.pbs": "e5c1606493613b44e55bae34f746f507dd0cb0528d496d6a8c95e30b0c34696a",
+    "prospective_prep/C3_PROSP_C06_SOLVE_RECEIPT.json": "9929ec74feb36a021040aaa009aa640c44a153f8e2a8359a20df4f82d456a20c",
+    "prospective_prep/C3_PROSP_C06_DC_RECEIPT.json": "953b699de959ac7e13489b12001b970dca73091f11c4c5ed0e6a0ad3ac8e9ee9",
+    "prospective_prep/C3_PROSP_C06_AUTHORIZATION.json": "585225b607cbc08115c63348d46e024f36abea36676908c5676472dcdc38c582",
+    "prospective_prep/submit_C3_PROSP_C06_DC.pbs": "eda0c8c6a03d16344f137740322e4a59785f961baddb9a3a8a0bf4462680e6f9"
+  },
+
+  "controller_reference_hashes_read_only": {
+    "scripts/hpc/mode1_execution_gate.py": "c7387dffcbe3924dcccad3db760aa2e181d28b39349eb2299fa45e4fb3637825",
+    "scripts/hpc/Submit-Mode1Batch.ps1": "90bdb2492f577b5f07658717aeb80879916dd4097ae7ec42a2d339691c8b9144",
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "7c164132409389d4351a5c8fb7bb5676f238ddfd49e18fd2abfd59484a26d472",
+    "tests/unit/test_p1_f11_solve_binding_contract.py": "344e5bb9b5cb0a25425b8a0087df960d91e765200f79a6d75afda098969d30ab",
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/submit_P1_F11_SOLVE.pbs": "093341c8160b7174acce96aa3e1b03aadff83b72d2422015901129f5daddbf89"
+  },
+
+  "exact_remaining_blocker_before_coordinator_single_qsub": "OFFLINE PACKAGE-READY, NOT STAGED/PREFLIGHTED/SUBMITTED. (1) PROMOTION+STAGING: the two new solve artifacts exist only under results/.../solve_package/ (outside Invoke-Mode1Execution.ps1:10 controller scope models/pandey_kumar_mode1/ and not co-located with the four runtime files the gate hashes at :69-72 / ps1 :12-15); they must be promoted to a co-located active controller-scope manifest dir and staged flat into /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/ (remote already has inp/uel/notifications/guard from DC prep; add submit_C3_B45K_RIKS_SOLVE.pbs aaabf889... and the SOLVE authorization 8965ce9e..., preserving LF and hashes). This agent did NOT stage. (2) LIVE PREFLIGHT: Invoke-Mode1Execution.ps1 -VerifyOnly was NOT run (NOT_RUN_OFFLINE) because before its :69 no-change return it SSH-uploads and remotely executes the technical preflight (:45-58) and prepare() requires a fresh proof bound to the new SOLVE manifest key 8965ce9e... with passed/pbs_email/telegram, file_hashes, batch_spec, checked_at within 300 s and active_job_count (gate :472-480); the prior DC VerifyOnly PASS (1428728 / 7FC47681) does not cover the solve. (3) CONTROLLER DEFECT bg-14: the generic v2 SOLVE engine binding deploy is broken (Submit-Mode1Batch.ps1:31-32 gate makes the :40-53 SOLVE review/binding deploy unreachable for a v2 SOLVE; :49 bindObj lacks job_id that submit_P1_F11_SOLVE.pbs:52 asserts; test_p1_f11_solve_binding_contract.py 2 passed) and the mode1-case3-methodc-v1 combined/dependency_review reuse is gate-rejected (:117,:185,:187-189,:534-572); production fix is NOT authorized and was NOT made. The proven standalone hash-gated solve PBS does not consume the broken M1_MC_C3_SOLVE_BINDING.json, so after staging + a live VerifyOnly/technical-preflight PASS + once-only named-job/ledger/reservation check (reserve mints RES-M1C3-N2-<key12>-C3_B45K_RIKS; PBS guard label RES-C3B45K-RIKS-SOLVE-B3E249), the coordinator may issue the ONE guarded serial qsub of submit_C3_B45K_RIKS_SOLVE.pbs (1 CPU/16gb/08:00:00/#PBS -r n, 0 retries). If the controller fails closed, do NOT bypass: preserve the unconsumed single GRANT HND-C22R-B45KOUT-20261215-001 and isolate the smallest exact blocker (per the GRANT). This agent performed 0 qsub, 0 stage, 0 solve, 0 production edits; the solve allowance is the single continuation of the existing B45K release, not a duplicate.",
+
+  "environment_provenance": {
+    "assignment_stated_head": "d03269707",
+    "observed_working_tree_head": "1fa659dceb43fe13355c355675ebd2341cbee470",
+    "head_note": "Read-only git rev-parse in D:\\Master thesis\\Adaptive remeshing returned 1fa659dc...; the assignment stated d03269707. No checkout/reset/mutation was performed. The analyzed gate/submitter/execution/test/PBS bytes were read directly from the working tree, match the assignment's pinned line references and the passing characterization test, and are content-pinned by the controller_reference_hashes above; the route determination is therefore grounded in the actual bytes regardless of the commit-label difference.",
+    "offline_env_ADAPTIVE_REMESHING_OFFLINE_MODE": null,
+    "offline_env_OFFLINE_RESEARCH_ONLY": null
+  }
+}

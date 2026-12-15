@@ -1,0 +1,2829 @@
+{
+  "record": "CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_BINDING_V1_QUALIFICATION_RESULT",
+  "operation_id": "CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_BINDING_V1",
+  "priority": "P0",
+  "agent": "AGENT 3 (execution controller/runtime specialist)",
+  "review_context": {
+    "correlation_id": "HND-C22R-C07RECON-20261215-001",
+    "iteration": 42,
+    "finding": "ORCH42-03",
+    "clarification": "clarification_1_manifest_adapter_and_binding_route",
+    "decision_A_identity_for_C07": "HND-C22R-C07B45K-20261215-001"
+  },
+  "mode": "OFFLINE ONLY: 0 new PBS, 0 SSH, no Abaqus, no PBS/qsub, no production deployment, no commit",
+  "new_pbs_consumed": 0,
+  "ssh_contacted": false,
+  "production_deployment": false,
+  "production_committed": false,
+  "pad_published": false,
+  "all_checks_pass": true,
+  "failed_checks": [],
+  "check_count": 223,
+  "expectation_checks": [
+    {
+      "id": "static_all_ok",
+      "expect": "all static contract checks pass",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "static_pins_consistent",
+      "expect": "gate==preflight==binding pins",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "static_generic_v2_not_activated",
+      "expect": "arbitrary generic v2 manifest does not activate predicate",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "static_opt_in_wrong_fields_fail_closed",
+      "expect": "opt-in marker with any wrong pin fails closed",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "P1_happy_path_rc0",
+      "expect": "rc==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "P1_happy_path_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P1_happy_path_solver1",
+      "expect": "solver_sentinel==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P1_happy_path_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P1_happy_path_receipts1",
+      "expect": "receipts==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P1_happy_path_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P1_happy_path_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P1_happy_path_predecessor_named_preserved",
+      "expect": "accepted predecessor named count stays 1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P1_happy_path_binding_before_qsub",
+      "expect": "M1_MC_C3_SOLVE_BINDING.json deployed before qsub",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "P1_happy_path_review_before_qsub",
+      "expect": "scientific review deployed before qsub",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "P1_happy_path_binding_index_lt_qsub",
+      "expect": "deploy cmd index < qsub cmd index",
+      "got": [
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "id": "P1_happy_path_reservation_pattern",
+      "expect": "engine reservation pattern RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+      "got": [
+        "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE"
+      ],
+      "pass": true
+    },
+    {
+      "id": "P1_happy_path_allowance_audit_binding",
+      "expect": "reservation audit binds allowance_id + Decision A correlation",
+      "got": {
+        "job": "C3_PROSP_C07_SOLVE",
+        "event": "SUBMISSION_RESERVED",
+        "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+        "at": "2026-12-15T11:25:39.169304+00:00",
+        "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+        "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+        "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+      },
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_rc0",
+      "expect": "rc==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_solver1",
+      "expect": "solver_sentinel==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_receipts1",
+      "expect": "receipts==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_predecessor_named_preserved",
+      "expect": "accepted predecessor named count stays 1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_binding_before_qsub",
+      "expect": "M1_MC_C3_SOLVE_BINDING.json deployed before qsub",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_review_before_qsub",
+      "expect": "scientific review deployed before qsub",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_binding_index_lt_qsub",
+      "expect": "deploy cmd index < qsub cmd index",
+      "got": [
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_reservation_pattern",
+      "expect": "engine reservation pattern RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+      "got": [
+        "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE"
+      ],
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_allowance_audit_binding",
+      "expect": "reservation audit binds allowance_id + Decision A correlation",
+      "got": {
+        "job": "C3_PROSP_C07_SOLVE",
+        "event": "SUBMISSION_RESERVED",
+        "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+        "at": "2026-12-15T11:26:25.251583+00:00",
+        "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+        "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+        "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+      },
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_second_qsub_total1",
+      "expect": "2nd invoke total qsub==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_second_reserve_total1",
+      "expect": "2nd invoke total reserves==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_second_receipts_total1",
+      "expect": "2nd invoke total receipts==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "P2_happy_second_invoke_no_duplicate_second_no_new_allowance",
+      "expect": "2nd invoke allowance consumed stays 1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "N01_staged_receipt_missing_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N01_staged_receipt_missing_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N01_staged_receipt_missing_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N01_staged_receipt_missing_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N02_staged_deck_tamper_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N02_staged_deck_tamper_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N02_staged_deck_tamper_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N02_staged_deck_tamper_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N03_staged_uel_tamper_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N03_staged_uel_tamper_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N03_staged_uel_tamper_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N03_staged_uel_tamper_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N04_wrong_predecessor_pbs_job_id_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N04_wrong_predecessor_pbs_job_id_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N04_wrong_predecessor_pbs_job_id_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N04_wrong_predecessor_pbs_job_id_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N05_wrong_predecessor_reservation_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N05_wrong_predecessor_reservation_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N05_wrong_predecessor_reservation_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N05_wrong_predecessor_reservation_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N06_wrong_predecessor_executed_manifest_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N06_wrong_predecessor_executed_manifest_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N06_wrong_predecessor_executed_manifest_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N06_wrong_predecessor_executed_manifest_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N07_wrong_receipt_hash_in_manifest_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N07_wrong_receipt_hash_in_manifest_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N07_wrong_receipt_hash_in_manifest_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N07_wrong_receipt_hash_in_manifest_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N08_staged_receipt_tamper_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N08_staged_receipt_tamper_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N08_staged_receipt_tamper_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N08_staged_receipt_tamper_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N09_wrong_authorization_correlation_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N09_wrong_authorization_correlation_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N09_wrong_authorization_correlation_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N09_wrong_authorization_correlation_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N10_decision_review_bytes_tampered_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N10_decision_review_bytes_tampered_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N10_decision_review_bytes_tampered_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N10_decision_review_bytes_tampered_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N11_decision_review_absent_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N11_decision_review_absent_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N11_decision_review_absent_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N11_decision_review_absent_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N12_consumed_allowance_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N12_consumed_allowance_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N12_consumed_allowance_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N12_consumed_allowance_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N13_ambiguous_prior_submission_receipt_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N13_ambiguous_prior_submission_receipt_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N13_ambiguous_prior_submission_receipt_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N13_ambiguous_prior_submission_receipt_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N14_predecessor_ledger_entry_missing_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N14_predecessor_ledger_entry_missing_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N14_predecessor_ledger_entry_missing_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N14_predecessor_ledger_entry_missing_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N15_scientific_review_metric_fail_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N15_scientific_review_metric_fail_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N15_scientific_review_metric_fail_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N15_scientific_review_metric_fail_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N16_scientific_review_fail_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N16_scientific_review_fail_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N16_scientific_review_fail_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N16_scientific_review_fail_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "N17_manifest_activation_marker_without_contract_qsub0",
+      "expect": "qsub_mock==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N17_manifest_activation_marker_without_contract_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N17_manifest_activation_marker_without_contract_solve_named0",
+      "expect": "solve named job never consumed",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "N17_manifest_activation_marker_without_contract_fail_closed_signal",
+      "expect": "pre-submission fail-closed signal present",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "L01_missing_binding_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L01_missing_binding_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L01_missing_binding_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L01_missing_binding_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L01_missing_binding_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L01_missing_binding_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L02_binding_tamper_solve_reservation_id_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L02_binding_tamper_solve_reservation_id_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L02_binding_tamper_solve_reservation_id_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L02_binding_tamper_solve_reservation_id_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L02_binding_tamper_solve_reservation_id_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L02_binding_tamper_solve_reservation_id_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L03_binding_tamper_manifest_sha256_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L03_binding_tamper_manifest_sha256_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L03_binding_tamper_manifest_sha256_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L03_binding_tamper_manifest_sha256_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L03_binding_tamper_manifest_sha256_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L03_binding_tamper_manifest_sha256_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L04_binding_tamper_job_id_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L04_binding_tamper_job_id_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L04_binding_tamper_job_id_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L04_binding_tamper_job_id_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L04_binding_tamper_job_id_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L04_binding_tamper_job_id_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L05_binding_tamper_inp_sha256_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L05_binding_tamper_inp_sha256_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L05_binding_tamper_inp_sha256_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L05_binding_tamper_inp_sha256_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L05_binding_tamper_inp_sha256_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L05_binding_tamper_inp_sha256_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L06_binding_tamper_uel_sha256_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L06_binding_tamper_uel_sha256_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L06_binding_tamper_uel_sha256_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L06_binding_tamper_uel_sha256_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L06_binding_tamper_uel_sha256_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L06_binding_tamper_uel_sha256_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L07_binding_tamper_external_predecessor_pbs_job_id_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L07_binding_tamper_external_predecessor_pbs_job_id_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L07_binding_tamper_external_predecessor_pbs_job_id_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L07_binding_tamper_external_predecessor_pbs_job_id_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L07_binding_tamper_external_predecessor_pbs_job_id_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L07_binding_tamper_external_predecessor_pbs_job_id_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L08_binding_tamper_external_predecessor_reservation_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L08_binding_tamper_external_predecessor_reservation_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L08_binding_tamper_external_predecessor_reservation_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L08_binding_tamper_external_predecessor_reservation_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L08_binding_tamper_external_predecessor_reservation_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L08_binding_tamper_external_predecessor_reservation_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L09_binding_tamper_external_predecessor_receipt_sha256_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L09_binding_tamper_external_predecessor_receipt_sha256_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L09_binding_tamper_external_predecessor_receipt_sha256_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L09_binding_tamper_external_predecessor_receipt_sha256_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L09_binding_tamper_external_predecessor_receipt_sha256_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L09_binding_tamper_external_predecessor_receipt_sha256_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L10_binding_tamper_expected_scientific_review_sha256_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L10_binding_tamper_expected_scientific_review_sha256_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L10_binding_tamper_expected_scientific_review_sha256_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L10_binding_tamper_expected_scientific_review_sha256_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L10_binding_tamper_expected_scientific_review_sha256_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L10_binding_tamper_expected_scientific_review_sha256_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L11_binding_tamper_authorization_correlation_id_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L11_binding_tamper_authorization_correlation_id_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L11_binding_tamper_authorization_correlation_id_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L11_binding_tamper_authorization_correlation_id_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L11_binding_tamper_authorization_correlation_id_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L11_binding_tamper_authorization_correlation_id_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L12_binding_tamper_allowance_id_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L12_binding_tamper_allowance_id_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L12_binding_tamper_allowance_id_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L12_binding_tamper_allowance_id_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L12_binding_tamper_allowance_id_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L12_binding_tamper_allowance_id_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L13_binding_tamper_standalone_contract_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L13_binding_tamper_standalone_contract_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L13_binding_tamper_standalone_contract_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L13_binding_tamper_standalone_contract_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L13_binding_tamper_standalone_contract_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L13_binding_tamper_standalone_contract_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L14_binding_missing_field_job_id_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L14_binding_missing_field_job_id_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L14_binding_missing_field_job_id_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L14_binding_missing_field_job_id_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L14_binding_missing_field_job_id_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L14_binding_missing_field_job_id_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L15_attempt_deck_tamper_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L15_attempt_deck_tamper_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L15_attempt_deck_tamper_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L15_attempt_deck_tamper_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L15_attempt_deck_tamper_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L15_attempt_deck_tamper_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L16_attempt_uel_tamper_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L16_attempt_uel_tamper_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L16_attempt_uel_tamper_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L16_attempt_uel_tamper_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L16_attempt_uel_tamper_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L16_attempt_uel_tamper_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L17_receipt_tamper_at_launch_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L17_receipt_tamper_at_launch_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L17_receipt_tamper_at_launch_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L17_receipt_tamper_at_launch_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L17_receipt_tamper_at_launch_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L17_receipt_tamper_at_launch_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L18_review_tamper_at_launch_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L18_review_tamper_at_launch_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L18_review_tamper_at_launch_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L18_review_tamper_at_launch_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L18_review_tamper_at_launch_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L18_review_tamper_at_launch_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L19_review_missing_at_launch_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L19_review_missing_at_launch_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L19_review_missing_at_launch_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L19_review_missing_at_launch_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L19_review_missing_at_launch_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L19_review_missing_at_launch_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L20_manifest_tamper_at_launch_qsub1",
+      "expect": "qsub_mock==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L20_manifest_tamper_at_launch_solver0",
+      "expect": "solver_sentinel==0",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L20_manifest_tamper_at_launch_solver_files0",
+      "expect": "no SENTINEL_MARKER files",
+      "got": 0,
+      "pass": true
+    },
+    {
+      "id": "L20_manifest_tamper_at_launch_reserve1",
+      "expect": "reserve==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L20_manifest_tamper_at_launch_allowance1",
+      "expect": "allowance consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "L20_manifest_tamper_at_launch_solve_named1",
+      "expect": "solve named job consumed==1",
+      "got": 1,
+      "pass": true
+    },
+    {
+      "id": "production_unchanged",
+      "expect": "production scripts + ledgers byte-identical before/after",
+      "got": true,
+      "pass": true
+    }
+  ],
+  "deployable_files": [
+    {
+      "deployable_path": "results/validation/case3_orchestration/agent3_standalone_solve_v1/deployable/mode1_execution_gate.py",
+      "target_path": "scripts/hpc/mode1_execution_gate.py",
+      "status": "MODIFIED",
+      "deployable_sha256": "68EF15DE3AA826315E616581E54362AE06C5176CB05A6ACE076B5B57397C126B",
+      "deployable_bytes": 67709,
+      "production_sha256": "C7387DFFCBE3924DCCCAD3DB760AA2E181D28B39349EB2299FA45E4FB3637825",
+      "production_bytes": 45193
+    },
+    {
+      "deployable_path": "results/validation/case3_orchestration/agent3_standalone_solve_v1/deployable/preflight_package49_authorization.py",
+      "target_path": "scripts/hpc/preflight_package49_authorization.py",
+      "status": "MODIFIED",
+      "deployable_sha256": "A037507231792B2CBB6E329017E75396D84C475CCABAC7580ECA91CAFA573E1E",
+      "deployable_bytes": 29438,
+      "production_sha256": "ADC8F2B22D72C881B357A3389397D6E3FB5A2415EB455E4490CA949C6FAB0EB3",
+      "production_bytes": 20612
+    },
+    {
+      "deployable_path": "results/validation/case3_orchestration/agent3_standalone_solve_v1/deployable/Submit-Mode1Batch.ps1",
+      "target_path": "scripts/hpc/Submit-Mode1Batch.ps1",
+      "status": "MODIFIED",
+      "deployable_sha256": "AB83B009969560E407795DB35CA534AF826B4F5CE955F54CE807CF9B26A070D5",
+      "deployable_bytes": 14728,
+      "production_sha256": "90BDB2492F577B5F07658717AEB80879916DD4097AE7EC42A2D339691C8B9144",
+      "production_bytes": 7841
+    },
+    {
+      "deployable_path": "results/validation/case3_orchestration/agent3_standalone_solve_v1/deployable/case3_standalone_solve_binding.py",
+      "target_path": "scripts/hpc/case3_standalone_solve_binding.py",
+      "status": "NEW_FILE",
+      "deployable_sha256": "EB53EE401EA659962DF4A1B61CAD1AE370B79C5CA9B7F55581BFFD7A883483E4",
+      "deployable_bytes": 18901,
+      "production_sha256": null,
+      "production_bytes": null
+    }
+  ],
+  "deployment_diff": {
+    "file": "deployable/DEPLOYMENT.diff",
+    "sha256": "5341C9AD8EF54533CD93CB79F41A98A04F83F96EADCCBFA3E0F28D3E4AC14B04"
+  },
+  "fixture_identities": {
+    "note": "Built by build_fixture.py; deterministic fixture identities.",
+    "manifest_file": "C3_PROSP_C07_STANDALONE_SOLVE_AUTHORIZATION.json",
+    "manifest_sha256": "73f1a1b3072cee2d3c06cbb43c16594015d2ddd1aea29eef8fcca9ae5c223578",
+    "review_file": "C3_PROSP_C07_SOLVE_SCIENTIFIC_REVIEW.json",
+    "review_sha256": "216798fd4e9667a3d6850a5ce688d963347db5acd757417076833df7f0b6fdaf",
+    "files": {
+      "PK_METHOD_C_CASE3_CYCLE7.inp": "684895229605eb17337f9329d958a01e7e627509b47a8e8d67fd2e978191c366",
+      "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+      "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+      "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+      "C3_PROSP_C07_DC_RECEIPT.json": "3e5b6bf8d2c50909592920a3dea697c28cbb2d96922ce1f9e729d7ff8ac59724",
+      "case3_standalone_solve_binding.py": "eb53ee401ea659962df4a1b61cad1ae370b79c5ca9b7f55581bffd7a883483e4",
+      "submit_C3_PROSP_C07_SOLVE.pbs": "b109c6e889c44346ad4027b89a0375fae464c74740d1c272fe6e5640fb766cd0"
+    },
+    "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+    "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve",
+    "job_id": "C3_PROSP_C07_SOLVE"
+  },
+  "static_checks": {
+    "pin_consistency": {
+      "ok": true,
+      "mismatches": [],
+      "gate_pin_keys": [
+        "adapter",
+        "allowance_id",
+        "authorization_correlation_id",
+        "authorization_grant_key",
+        "authorization_grant_value",
+        "authorization_review_relpath",
+        "authorization_review_sha256",
+        "authorization_status_key",
+        "authorization_status_value",
+        "external_predecessor_compliance_classification",
+        "external_predecessor_executed_manifest_prefix",
+        "external_predecessor_executed_manifest_sha256",
+        "external_predecessor_pbs_job_id",
+        "external_predecessor_reservation",
+        "input_sha256",
+        "job_kind",
+        "predecessor_dat_sha256",
+        "predecessor_msg_sha256",
+        "predecessor_named_job_identity",
+        "predecessor_receipt_file",
+        "predecessor_receipt_sha256",
+        "uel_sha256"
+      ],
+      "preflight_pin_keys": [
+        "adapter",
+        "allowance_id",
+        "authorization_correlation_id",
+        "external_predecessor_compliance_classification",
+        "external_predecessor_executed_manifest_prefix",
+        "external_predecessor_executed_manifest_sha256",
+        "external_predecessor_pbs_job_id",
+        "external_predecessor_reservation",
+        "input_sha256",
+        "job_kind",
+        "predecessor_dat_sha256",
+        "predecessor_receipt_file",
+        "predecessor_receipt_sha256",
+        "uel_sha256"
+      ],
+      "binding_pin_keys": [
+        "adapter",
+        "allowance_id",
+        "authorization_correlation_id",
+        "external_predecessor_compliance_classification",
+        "external_predecessor_executed_manifest_prefix",
+        "external_predecessor_executed_manifest_sha256",
+        "external_predecessor_pbs_job_id",
+        "external_predecessor_reservation",
+        "input_sha256",
+        "predecessor_dat_sha256",
+        "predecessor_receipt_file",
+        "predecessor_receipt_sha256",
+        "uel_sha256"
+      ]
+    },
+    "frozen_uel_unchanged": true,
+    "protected_job_1424916_untouched": true,
+    "generic_v2_manifest_not_activated": {
+      "ok": true,
+      "gate_pin": [
+        null,
+        null
+      ],
+      "preflight_pin": null,
+      "generic_validate_manifest_ok": true,
+      "generic_error": null
+    },
+    "opt_in_wrong_fields_fail_closed": {
+      "ok": true,
+      "results": {
+        "wrong_predecessor_pbs": {
+          "valid": false,
+          "error": "Standalone SOLVE external predecessor PBS job id mismatch"
+        },
+        "wrong_correlation": {
+          "valid": false,
+          "error": "Standalone SOLVE Decision A correlation identity mismatch"
+        },
+        "wrong_input_hash": {
+          "valid": false,
+          "error": "Standalone SOLVE immutable input hash mismatch"
+        },
+        "wrong_receipt_hash": {
+          "valid": false,
+          "error": "Standalone SOLVE external predecessor receipt hash mismatch"
+        },
+        "unknown_contract": {
+          "valid": false,
+          "error": "Unknown standalone SOLVE contract"
+        },
+        "missing_contract_key": {
+          "valid": false,
+          "error": "Unknown standalone SOLVE contract identity"
+        }
+      }
+    },
+    "exact_fixture_manifest_validates": {
+      "valid": true,
+      "key": "6892136d1786759671ae214217298f4051696cafffa4d3a62ba42aa5febe916c"
+    },
+    "all_ok": true
+  },
+  "cases_summary": {
+    "L01_missing_binding": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.6,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:29:18.264485+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "24D030B46E806D6BDE856B5305F86E3CBC4AB44419111DCAEABCF74DE8E19224",
+        "submissions_sha256": "DDF5D9CF5DD31B92CB7DD835D5FD8CFA49004C484E8D79815E0207AE66374DB4"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": null,
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 18.4
+    },
+    "L02_binding_tamper_solve_reservation_id": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.0,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:29:36.758959+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "80A83C8F35EFA5A79C1FB63EDA6C14F6C660E73259B2575BB7C691A625CB469E",
+        "submissions_sha256": "1A5E44C7C8DCA8226D3E5AA0292BAAAC008188E290B641C1EFD4B4950E12B60F"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 19.1
+    },
+    "L03_binding_tamper_manifest_sha256": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.0,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:29:55.794120+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "71197887ABB72199D6A3DACBBF64D5BCFAD630BBD5AFE319349AD47610830F09",
+        "submissions_sha256": "48C0FF961E3F4784445BFDE4E3A2EFD35734467B9121ECFA010D23E735AD4FD4"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 19.1
+    },
+    "L04_binding_tamper_job_id": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.1,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:30:14.667817+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "7C015E258B87031EF1D65FD380A39263C384F6A5833C66EBC2EF41B9F64C5D43",
+        "submissions_sha256": "7EC44C9CB2F1E9D19FF3E156B22B4FDAD7E2680F7D00F044DD39E8EC96A374A5"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 18.2
+    },
+    "L05_binding_tamper_inp_sha256": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.2,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:30:33.533959+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "6BA98D42FF62135FB0B37DBB63CA5A855105CBDC3E4088B508AA146973601446",
+        "submissions_sha256": "A19D90F8761961D5FA7BB6BE990E7C90659C46AE7995A1DE9C1DD4883C1406B2"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 19.3
+    },
+    "L06_binding_tamper_uel_sha256": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.1,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:30:52.206588+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "13E7D095DF04BF8A0ECA1B6CA9FCC29A347FF65FC9951AF2C01104BC0CDE0F71",
+        "submissions_sha256": "70F0C22AC0986AC3B379156E886AE627D86192E597D6E5A8C1548CF6D277948B"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 18.3
+    },
+    "L07_binding_tamper_external_predecessor_pbs_job_id": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.8,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:31:10.556135+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "2C5293EE23AB435A38BBD0F6BC3528E4BD9F44037ADC9727C6B0AD9A14BCFFC2",
+        "submissions_sha256": "111454B1F445652EA45E5B6181F40EF5686F6E5587D63E3C0798810D001A3724"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 19.0
+    },
+    "L08_binding_tamper_external_predecessor_reservation": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.0,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:31:30.031908+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "2A72CE24ACA3908438AE4F23AAB00F842E0A028BE6FF0D7EDC58A75BD63B9C9A",
+        "submissions_sha256": "17711EF7F41B591E6457B4DAE823A2902FF73F7E4B773CC1735F889FC80949D6"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 19.2
+    },
+    "L09_binding_tamper_external_predecessor_receipt_sha256": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.2,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:31:49.179093+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "B9A55AC34B45729FEEDE0EFD29FA9EE52AB8E037F74200147F65CA2E470137ED",
+        "submissions_sha256": "8D7ED5898AA641C09DC09BEDD70DE63140D7C2172BE062A2489E55143B8D4A3C"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 19.4
+    },
+    "L10_binding_tamper_expected_scientific_review_sha256": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.8,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:32:08.485653+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "B3A1D8B4660492E97C03CBAB164EB60F82ACAE27199B7F769FD50EF8565A8314",
+        "submissions_sha256": "733F22CDBBC6445F2231A51D3D7006A9C12696FD1BE17C2122C60AAC89F244CB"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 19.0
+    },
+    "L11_binding_tamper_authorization_correlation_id": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.8,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:32:31.889379+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "72D911ADC58B98F08FE9BE7828C233793444DC93B7939E8B57B2AE4BB2FE30E8",
+        "submissions_sha256": "C82C36958AAAAF9F2329C772A38F562A24B14F0ADEE1170D8B4628FDFF000BCA"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 18.9
+    },
+    "L12_binding_tamper_allowance_id": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.2,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:32:50.625034+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "65EEF357CCAC87CAC755613623E0CBA1FC494B30D881FF869E557B5B1BB3E3E7",
+        "submissions_sha256": "E3117700B387C27E46F31E93E455B296CDFDCC854DD92BA355AF7290782BC53E"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 18.3
+    },
+    "L13_binding_tamper_standalone_contract": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.2,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:33:08.812662+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "C108BC575E6140EBB4F810B95ADC7858096CA85C16E6FD502C7319DE0C03B2C0",
+        "submissions_sha256": "779625589DCF235E90BC06624AECB05CA3A9141D27C2587CFD8712D3272FACFD"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 18.2
+    },
+    "L14_binding_missing_field_job_id": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.1,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:33:26.946232+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "4A19AE15669F994F25B5232FDE430D81593959C536ED7A8138D4DCC2939BC20D",
+        "submissions_sha256": "59FD03AE0453D872DC8512052C8CC291DC28E9B7C8B65E088F71806E9AA504D4"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 18.1
+    },
+    "L15_attempt_deck_tamper": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 16.6,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:33:45.210990+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "3BE96D2CB2C32B21CCC499249DD526DF6780B250AA1DE840ED8A7418CC95B85E",
+        "submissions_sha256": "B42EBCBCC649738B456458971CD98C2EFD4E75F2ADF07FDC556DD2F6D7C2ADD9"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 18.8
+    },
+    "L16_attempt_uel_tamper": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.0,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:34:04.438613+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "6F17250DC49998FF244C5629B5EA9E28DBC49739888327166AD5DFE322E51970",
+        "submissions_sha256": "0D70BDA0AAF4941D873AB3CA5378A69BFE625F3BC3D795D043A56DBC329F0642"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 19.1
+    },
+    "L17_receipt_tamper_at_launch": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.2,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:34:23.588109+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "1EE8851B82C88B51CDE67BA55259385347C15EDFC4E478DA16E51D6D2B4F0B30",
+        "submissions_sha256": "9794E5789CAF3FDE8A80E201911A172616A04D4D2113173B2D1D7CE74323F1A4"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 19.3
+    },
+    "L18_review_tamper_at_launch": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.7,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:34:43.004749+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "FEDF34E678845EEF324E6E0B78703FD110D0B05599431295E8CA9B5EC5DC0817",
+        "submissions_sha256": "E5F9214C9349CF789A157352ED338C7BC3C03E9C5C6C8BE058408E691A0A5E62"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 20.0
+    },
+    "L19_review_missing_at_launch": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 18.8,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:35:03.049304+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "35DEAE6D49847CF3DADC45612FEB43089B09E5621FD0E7E4A526BDC28FF809E4",
+        "submissions_sha256": "9ADD97B0A67931C9B6D9BFDD20C9C2C2684CB05BD7E1CF7A001698A1C60439C3"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": null,
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 20.8
+    },
+    "L20_manifest_tamper_at_launch": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.8,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 0,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:35:23.813491+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "91B2A755877D0BDC600FDB66BB9D2D197765D785F27CC0233596129B2EF6A60B",
+        "submissions_sha256": "F749CBF0A129210E9B3F0FB77BF4DAF7BB70D2AE5AB7554BBB027839F7B6CA4B"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": "LAUNCH_BLOCKED_BINDING",
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 19.9
+    },
+    "N01_staged_receipt_missing": {
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 4.9,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 5.3
+    },
+    "N02_staged_deck_tamper": {
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 4.9,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 5.2
+    },
+    "N03_staged_uel_tamper": {
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 4.9,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 5.3
+    },
+    "N04_wrong_predecessor_pbs_job_id": {
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 5.0,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 5.3
+    },
+    "N05_wrong_predecessor_reservation": {
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 6.9,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 7.3
+    },
+    "N06_wrong_predecessor_executed_manifest": {
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 6.5,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 7.1
+    },
+    "N07_wrong_receipt_hash_in_manifest": {
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 5.0,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 5.4
+    },
+    "N08_staged_receipt_tamper": {
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 4.8,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 5.2
+    },
+    "N09_wrong_authorization_correlation": {
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 4.9,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 5.3
+    },
+    "N10_decision_review_bytes_tampered": {
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 5.7,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 6.0
+    },
+    "N11_decision_review_absent": {
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 5.3,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 5.8
+    },
+    "N12_consumed_allowance": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 5.5,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 1,
+        "reserve_audits": [],
+        "ledger_sha256": "1773AB1031678213EC770212BCD2433CECF7935017AFDD2DBD60755AD4AFDB24",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 5.9
+    },
+    "N13_ambiguous_prior_submission_receipt": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 5.4,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 1,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "E311B3B5DC69E95752571C3BFEEF3DF0ACF2CEF55646B44B0B78BFF9F3441646",
+        "submissions_sha256": "8B50CEBBE708DF4A22FE06AEED3CFC1A1D578074FC3367AD92DFD81242BC4B41"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 5.8
+    },
+    "N14_predecessor_ledger_entry_missing": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 5.7,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "CA57C623B4BFA69DE554C48501DCD0CAB0427A5D7E4FF1B4CB37E600A09EB331",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 6.1
+    },
+    "N15_scientific_review_metric_fail": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 5.7,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "3DD1CA96B90DDE0456BA63CAC39B4046FA7E186AA9173C1A34AB75312C3DD0DE",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 6.1
+    },
+    "N16_scientific_review_fail": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 5.7,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "DA59A70C4AC1D67A57485A3EF01FE65D8BDB912144F1A957632F29A9ECC3ECC3",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 6.1
+    },
+    "N17_manifest_activation_marker_without_contract": {
+      "counts": {
+        "rc": 1,
+        "elapsed_s": 5.5,
+        "ssh_upload": 1,
+        "ssh_cmd": 1,
+        "qsub_mock": 0,
+        "solver_sentinel": 0,
+        "reserve": 0,
+        "receipts": 0,
+        "solve_named_consumed": 0,
+        "allowance_consumed": 0,
+        "reserve_audits": [],
+        "ledger_sha256": "0A502EEE9884FDCDCB363829611FF359A52F7C940915C97EA54F88C0FE074ACD",
+        "submissions_sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+      },
+      "binding_before_qsub": false,
+      "review_before_qsub": false,
+      "binding_deploy_index": null,
+      "qsub_index": null,
+      "sim_blocked_tag": null,
+      "sim_rc": null,
+      "second_invoke": null,
+      "case_seconds": 5.9
+    },
+    "P1_happy_path": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 19.2,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 1,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:25:39.169304+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "96633BE3EB1AC60F0A36DE38608481B10DE46326825D6ACD94AF8CA35D6D3B85",
+        "submissions_sha256": "5DDB679AD5079D7E3F5AFEF5013A294EB155C4BDF230BCC79CFCE143BAFAB7E4"
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": null,
+      "sim_rc": 0,
+      "second_invoke": null,
+      "case_seconds": 27.6
+    },
+    "P2_happy_second_invoke_no_duplicate": {
+      "counts": {
+        "rc": 0,
+        "elapsed_s": 17.3,
+        "ssh_upload": 1,
+        "ssh_cmd": 6,
+        "qsub_mock": 1,
+        "solver_sentinel": 1,
+        "reserve": 1,
+        "receipts": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1,
+        "reserve_audits": [
+          {
+            "job": "C3_PROSP_C07_SOLVE",
+            "event": "SUBMISSION_RESERVED",
+            "reservation_id": "RES-M1C3-N2-73F1A1B3072C-C3_PROSP_C07_SOLVE",
+            "at": "2026-12-15T11:26:25.251583+00:00",
+            "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+            "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+            "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001"
+          }
+        ],
+        "ledger_sha256": "149774EB539D04932F6C48F5C9149566FC66F722873114C5503E08D01743B120",
+        "submissions_sha256": "FD99C859336FD66B56A5F9DC8B1E4163323EF95B33580D2DBCB0B3E08C4847E2",
+        "qsub_mock_after_second_invoke": 1
+      },
+      "binding_before_qsub": true,
+      "review_before_qsub": true,
+      "binding_deploy_index": 3,
+      "qsub_index": 4,
+      "sim_blocked_tag": null,
+      "sim_rc": 0,
+      "second_invoke": {
+        "rc": 0,
+        "qsub_mock_total": 1,
+        "reserve_total": 1,
+        "receipts_total": 1,
+        "solve_named_consumed": 1,
+        "allowance_consumed": 1
+      },
+      "case_seconds": 32.1
+    }
+  },
+  "exact_commands": [
+    "python results/validation/case3_orchestration/agent3_standalone_solve_v1/tests/build_fixture.py",
+    "python results/validation/case3_orchestration/agent3_standalone_solve_v1/tests/build_deployment_artifacts.py",
+    "python results/validation/case3_orchestration/agent3_standalone_solve_v1/tests/test_standalone_solve_qual.py static",
+    "python results/validation/case3_orchestration/agent3_standalone_solve_v1/tests/test_standalone_solve_qual.py positive --only P1_happy_path",
+    "python results/validation/case3_orchestration/agent3_standalone_solve_v1/tests/test_standalone_solve_qual.py positive --only P2_happy_second_invoke_no_duplicate",
+    "python results/validation/case3_orchestration/agent3_standalone_solve_v1/tests/test_standalone_solve_qual.py presub1",
+    "python results/validation/case3_orchestration/agent3_standalone_solve_v1/tests/test_standalone_solve_qual.py presub2",
+    "python results/validation/case3_orchestration/agent3_standalone_solve_v1/tests/test_standalone_solve_qual.py presub2 --only N10_decision_review_bytes_tampered",
+    "python results/validation/case3_orchestration/agent3_standalone_solve_v1/tests/test_standalone_solve_qual.py late1",
+    "python results/validation/case3_orchestration/agent3_standalone_solve_v1/tests/test_standalone_solve_qual.py late2"
+  ],
+  "raw_cases_file": "evidence/qualification_raw_cases.json",
+  "raw_cases_sha256": "50A668BFF903B467C1514A582EB5E0606898E86740B060710432918F454BAEEA",
+  "production_hashes": {
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+    "scripts/hpc/Submit-Mode1Batch.ps1": "90BDB2492F577B5F07658717AEB80879916DD4097AE7EC42A2D339691C8B9144",
+    "scripts/hpc/mode1_execution_gate.py": "C7387DFFCBE3924DCCCAD3DB760AA2E181D28B39349EB2299FA45E4FB3637825",
+    "scripts/hpc/preflight_package49_authorization.py": "ADC8F2B22D72C881B357A3389397D6E3FB5A2415EB455E4490CA949C6FAB0EB3",
+    "scripts/hpc/Invoke-Mode1Engine.ps1": "E84D93951E5B96D918F5ABEA9CA057221F4FFA4E70AE6EB3963E096C0C48BF0F",
+    ".agents/qsub-safety-gate.ps1": "F098A46C4D2F9A093C86B52FF706CB65C3D570055135DEFE782E80B14C61E7EB",
+    ".agents/scripts/Invoke-GuardedSsh.ps1": "9F6AD37248B422AA42CF3EE6AAB8B75D5817E8CC7C47B76E6E559E92CE189FDB",
+    "project_coordination/MODE1_EXECUTION_LEDGER.json": "FB025FF96AEAAC0D796601676AC5D19AE389592671A9B268B49F3D1C67507BF5",
+    "project_coordination/MODE1_BATCH_SUBMISSIONS.json": "27028C8E96E08782F49D9E520ECC50FE4E6CD4FB02253A29DC05C0A73D936042",
+    "project_coordination/HPC_JOB_LEDGER.csv": "31A700E24F2BAEBE870E862C3D39D20B39F60362539AD7DE6A2DA4F1FEE4172A"
+  },
+  "production_after_hashes": {
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+    "scripts/hpc/Submit-Mode1Batch.ps1": "90BDB2492F577B5F07658717AEB80879916DD4097AE7EC42A2D339691C8B9144",
+    "scripts/hpc/mode1_execution_gate.py": "C7387DFFCBE3924DCCCAD3DB760AA2E181D28B39349EB2299FA45E4FB3637825",
+    "scripts/hpc/preflight_package49_authorization.py": "ADC8F2B22D72C881B357A3389397D6E3FB5A2415EB455E4490CA949C6FAB0EB3",
+    "scripts/hpc/Invoke-Mode1Engine.ps1": "E84D93951E5B96D918F5ABEA9CA057221F4FFA4E70AE6EB3963E096C0C48BF0F",
+    ".agents/qsub-safety-gate.ps1": "F098A46C4D2F9A093C86B52FF706CB65C3D570055135DEFE782E80B14C61E7EB",
+    ".agents/scripts/Invoke-GuardedSsh.ps1": "9F6AD37248B422AA42CF3EE6AAB8B75D5817E8CC7C47B76E6E559E92CE189FDB",
+    "project_coordination/MODE1_EXECUTION_LEDGER.json": "FB025FF96AEAAC0D796601676AC5D19AE389592671A9B268B49F3D1C67507BF5",
+    "project_coordination/MODE1_BATCH_SUBMISSIONS.json": "27028C8E96E08782F49D9E520ECC50FE4E6CD4FB02253A29DC05C0A73D936042",
+    "project_coordination/HPC_JOB_LEDGER.csv": "31A700E24F2BAEBE870E862C3D39D20B39F60362539AD7DE6A2DA4F1FEE4172A"
+  },
+  "production_unchanged": true,
+  "sandbox_base": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\a3standalone_123223",
+  "harness": {
+    "script": "tests/test_standalone_solve_qual.py",
+    "script_sha256": "06551E6507C0611163C1AC2FCA78181CEABB67992133E6787D3AF924C3B0223B",
+    "fixture_builder": "tests/build_fixture.py",
+    "fixture_builder_sha256": "26B21BEDC621194B8B539E8331FEF165430E4540A546D9F608EE0E92760CE510",
+    "deployment_builder": "tests/build_deployment_artifacts.py",
+    "deployment_builder_sha256": "8BA74D334F6316B8DEC842864495B2A76ECC1308BD4E75609636F993315C6314",
+    "mock_files": {
+      "mock/mock_guarded_ssh.ps1": "5B9DA6280EBD5FB5AE575F34D47998FB1CCA396E0CF6664FBF422B25A8E38890",
+      "mock/remote_dispatch.sh.tmpl": "11431367B71384A796BEC8F02AB3EB72E5EF999BF98437D741044B15123B2E09",
+      "mock/remote_fs.py": "EA2A871BADAE01AF8B0CC3BA7439E5C88409D450533DE285D967E2F85B3CF73C",
+      "mock/sim_compute_inner.sh": "5D7A69184E31D47BD380CDA8FAC6A519A025E26AF189543ACF8702914CBDF455",
+      "mock/sim_dispatch.sh.tmpl": "345711BFC69147D798C714D224392A7B123608041F01E96B4B477CEB4EDCE9AA"
+    }
+  },
+  "remaining_live_only_limitations": [
+    "Real scheduler/PBS transport (qsub/qstat/queue routing) never contacted (0 PBS); login-node preflight qualified only against PATH shims.",
+    "Real compute-node execution unverified: Abaqus/UEL environment, module loads, license attribution, walltime and notification delivery qualified only through the WSL2 chroot mock with an inert abaqus sentinel.",
+    "Production deployment NOT performed: scripts/hpc is byte-identical (hash-verified). Deployment requires independent review approval and exact deployment of the 4 files in deployable/DEPLOYMENT.diff followed by re-hash.",
+    "The production scientific review evidence (dependency_review_path) for the C07 SOLVE does not exist yet; the fixture review is explicitly synthetic. Agent 1/coordinator must author a real PASS review bound to the exact final manifest hash before production use.",
+    "The fixture manifest is a controller-qualification fixture (qualification_fixture=true), not a submission manifest. The real C07 SOLVE manifest must be finalized with the real review path, exact staged files{} hashes and then pass the same gate.",
+    "Production ledger allowance consumption (allowances map) is implemented and qualified only on isolated sandbox ledger copies; it has never been written to project_coordination/MODE1_EXECUTION_LEDGER.json.",
+    "Decision A review record is pinned by exact path and SHA-256 at commit 04b2ad4be (75F91323...); any future committed change to that archive file will fail closed until re-pinned.",
+    "B45K standalone predecessor contract is NOT pinned in this delivery (Agent 4 must supply the exact B45K receipt/predecessor/reservation/allowance identity); the pin registry intentionally contains only C07.",
+    "Protected job 1424916 was not queried or touched; live occupancy interplay is unverified. The standalone contract keeps the generic v2 capacity rule (active_job_count<4) rather than Case-3 two-job exclusivity, deliberately, so a live protected job cannot block the compliant C07 SOLVE.",
+    "The offline mock preserves WSL2 chroot semantics; real SSH transport and the production PS 5.1 child-hop quoting were not exercised on a live connection (the new binding/review deploy commands are base64/py single-quote transport and contain no embedded double quotes)."
+  ],
+  "finished_utc": "2026-12-15T11:37:07Z"
+}

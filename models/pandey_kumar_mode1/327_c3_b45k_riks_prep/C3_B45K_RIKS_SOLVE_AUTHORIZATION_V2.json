@@ -1,0 +1,276 @@
+{
+  "batch_name": "M1_C3_B45K_RIKS_SOLVE_BATCH",
+  "campaign_id": "CASE3_FIXED_MESH_RIKS_REFERENCE",
+  "operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V1",
+  "adapter": "mode1-qualified-batch-v2",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_FIXED_MESH_RIKS_FORWARD_SOLVE_SINGLE_JOB",
+  "automatic_retry": false,
+  "max_submissions": 1,
+  "job_count": 1,
+  "retry": false,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1",
+  "input_sha256": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+  "uel_sha256": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+  "files": {
+    "PK_C3_B45K_RIKS.inp": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_C3_B45K_RIKS_SOLVE.pbs": "655fec8e501db68d495f612f8689b818973d0e40202587a8f4e25421f458f241"
+  },
+  "jobs": [
+    {
+      "id": "C3_B45K_RIKS_SOLVE",
+      "job_kind": "SOLVE",
+      "purpose": "B45K fixed-mesh (45,009 el) forward RIKS solve ONLY using immutable deck PK_C3_B45K_RIKS.inp (B3E2494A) and frozen UEL f42_mixed_uel.for (CE8D5EDC); 1 CPU, 16 GB, 8 h maximum, 0 retries. Predecessor datacheck 1428728.mmaster02 is consumed and MUST NOT be repeated. Step-1 RF2 at U2=0.050 mm is a supplementary diagnostic only.",
+      "input": "PK_C3_B45K_RIKS.inp",
+      "input_sha256": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+      "user_subroutine": "f42_mixed_uel.for",
+      "uel_sha256": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+      "pbs": "submit_C3_B45K_RIKS_SOLVE.pbs",
+      "datacheck": "C3_B45K_RIKS_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 8,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "retry": false,
+      "depends_on": [],
+      "pbs_guard_reservation_id": "RES-C3B45K-RIKS-SOLVE-B3E249",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/submit_C3_B45K_RIKS_SOLVE.pbs\"",
+      "command_sha256": "0ec7a04ee740eb9d4f931afc74762e767a6a19035d41a0dcaced82a19d370471",
+      "external_predecessor_required": true,
+      "external_predecessor_pbs_job_id": "1428728.mmaster02",
+      "external_predecessor_reservation": "RES-C3B45K-RIKS-DC-B3E249",
+      "external_predecessor_controller_reservation": "RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC",
+      "external_predecessor_executed_manifest": "7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016",
+      "external_predecessor_executed_manifest_short": "7FC47681",
+      "external_predecessor_attempt_id": "c3b45k_riks_dc_1428728.mmaster02",
+      "external_predecessor_attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/attempts/c3b45k_riks_dc_1428728.mmaster02",
+      "external_predecessor_dat_path": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/attempts/c3b45k_riks_dc_1428728.mmaster02/C3_B45K_RIKS_DC.dat",
+      "external_predecessor_compliance_classification": "TECHNICAL_DATACHECK_PASS_ATTEMPT_LOCAL_IDENTITY_CONSISTENT_ARTIFACT_HASH_CLOSURE_COMPLETE_BOUND_V2",
+      "external_predecessor_verification_record": "results/validation/case3_reference_qualification/b45k_prep/DC_ATTEMPT_LOCAL_VERIFICATION.json",
+      "external_predecessor_verification_record_sha256": "1AF7C7F879DE983FA684C8FB389AA4A859BEA743B18FDD0896CDBBDAE850D338",
+      "external_predecessor_outcome_record": "results/validation/case3_reference_qualification/b45k_prep/DC_OUTCOME.json",
+      "external_predecessor_outcome_record_sha256": "27F3999575E618B0754D67EBD881835437B8A82C71F7E43CCAAEB8F799AF802C",
+      "external_predecessor_harvest_record": "results/validation/case3_reference_qualification/b45k_prep/DC_HARVEST_RAW.json",
+      "external_predecessor_harvest_record_sha256": "461B2BE69E38BC34222C59221599019577158EE238BC7AA222B90D1DFC939C6F",
+      "external_predecessor_executed_deck_sha256": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+      "external_predecessor_executed_uel_sha256": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+      "external_predecessor_raw_hash_closure_record": "results/validation/case3_orchestration/agent4_b45k/B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json",
+      "external_predecessor_raw_hash_closure_record_sha256": "4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E"
+    }
+  ],
+  "external_predecessor_required": true,
+  "external_predecessor_pbs_job_id": "1428728.mmaster02",
+  "external_predecessor_reservation": "RES-C3B45K-RIKS-DC-B3E249",
+  "external_predecessor_controller_reservation": "RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC",
+  "external_predecessor_executed_manifest": "7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016",
+  "external_predecessor_compliance_classification": "TECHNICAL_DATACHECK_PASS_ATTEMPT_LOCAL_IDENTITY_CONSISTENT_ARTIFACT_HASH_CLOSURE_COMPLETE_BOUND_V2",
+  "external_predecessor_verification_record": "results/validation/case3_reference_qualification/b45k_prep/DC_ATTEMPT_LOCAL_VERIFICATION.json",
+  "external_predecessor_verification_record_sha256": "1AF7C7F879DE983FA684C8FB389AA4A859BEA743B18FDD0896CDBBDAE850D338",
+  "external_predecessor_outcome_record": "results/validation/case3_reference_qualification/b45k_prep/DC_OUTCOME.json",
+  "external_predecessor_outcome_record_sha256": "27F3999575E618B0754D67EBD881835437B8A82C71F7E43CCAAEB8F799AF802C",
+  "external_predecessor_harvest_record": "results/validation/case3_reference_qualification/b45k_prep/DC_HARVEST_RAW.json",
+  "external_predecessor_harvest_record_sha256": "461B2BE69E38BC34222C59221599019577158EE238BC7AA222B90D1DFC939C6F",
+  "hypothesis": "A single fixed-mesh forward RIKS solve with the frozen production UEL CE8D5EDC and immutable B3E2494A deck acquires the authentic post-peak reference response; the historical REF-B UEL E5C98B6F substitution is a declared confound and Step-1 RF2 parity at U2=0.050 mm (~3.8985097408294678 kN, 1% band) is a diagnostic only.",
+  "acceptance": "Exactly one forward-solve PBS consumed once; zero retries; authentic chronological STA/DAT/ODB/uel_energy_balance.csv artifacts preserved in the attempt dir. Physical severance claims require the separately registered force AND authentic SDV both-ligament connectivity gates (post-processing; not a solver-launch prerequisite).",
+  "submission_authorized": true,
+  "datacheck_authorized": false,
+  "solve_authorized": true,
+  "activation": "CONDITIONAL single-job release preserved unconsumed under HND-C22R-B45KOUT-20261215-001 and HND-C22R-C07B45K-20261215-001; NOT executable until the qualified standalone SOLVE external-predecessor route (Agent 3 CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_BINDING_V1) passes VerifyOnly and all live controller gates. No direct qsub; no bypass. V2 supersedes V1 only by binding the completed attempt-local raw-hash closure (record sha256 4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E); the conditional activation status, the one-job allowance and every execution condition are unchanged.",
+  "review_correlation_id": "HND-C22R-B45KOUT-20261215-001",
+  "continuation_review_correlation_id": "HND-C22R-C07B45K-20261215-001",
+  "reconciliation_review_correlation_id": "HND-C22R-C07RECON-20261215-001",
+  "manifest_revision": "V2",
+  "supersedes_manifest": {
+    "path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION.json",
+    "sha256": "8870D45209E60E24E85F5904C66989B5DECD6BADCBC17769404FD89017113A8B",
+    "bytes": 7265,
+    "superseded_manifest_v2_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V2.json",
+    "disposition": "PRESERVED_UNTOUCHED_AS_HISTORICAL_PREPARATION_EVIDENCE",
+    "reason": "ORCH44-A4-07 / A4-08: V1 external_predecessor_compliance_classification was stale (RAW_HARVEST_HASH_LINES_PENDING). V2 binds the completed attempt-local raw-hash closure. No execution condition, physical input or allowance changes.",
+    "changed_fields_only": [
+      "manifest_revision",
+      "supersedes_manifest",
+      "external_predecessor_compliance_classification (top level and jobs[0])",
+      "external_predecessor_raw_hash_closure* (new)",
+      "external_predecessor_evidence_bundle (new)",
+      "external_predecessor_artifact_sha256 (new)",
+      "reservation_identity_reconciliation (new)",
+      "review_transaction_binding (new)",
+      "activation (appended V2 sentence only)"
+    ],
+    "v2_prior_manifest_sha256_at_creation": "8870D45209E60E24E85F5904C66989B5DECD6BADCBC17769404FD89017113A8B"
+  },
+  "external_predecessor_raw_hash_closure_record": "results/validation/case3_orchestration/agent4_b45k/B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json",
+  "external_predecessor_raw_hash_closure_record_sha256": "4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E",
+  "external_predecessor_raw_hash_closure": {
+    "record": "results/validation/case3_orchestration/agent4_b45k/B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json",
+    "record_sha256": "4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E",
+    "record_bytes": 1199,
+    "record_name": "B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES",
+    "verdict": "CLOSED",
+    "closes": "EVIDENCE-GAP-B45K-OUT-03-ARTIFACT-HASHES",
+    "job_id": "1428728.mmaster02",
+    "attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/attempts/c3b45k_riks_dc_1428728.mmaster02/",
+    "method": "guarded READ-ONLY SSH sha256sum of the executed attempt dir (no writes, 0 PBS)",
+    "artifact_sha256": {
+      "dat": "f45e42bb8b8c2cf6f5942e135c1ddf3f42080ed072e3b898c590de7daa286b3b",
+      "msg": "d4ee1b7de2c543cdebcf11777f30fb7b46da0e828e7c075f18e1362929fabb0f",
+      "stdout": "8ec02e44b6a8fe3b69df900fe079ac92162afefabf21bfdd4bc882f33ee8b349",
+      "exec_record": "3e10653666100876fc955be0407eda39be2f282c025f4c58d8e5b98c694a06d3",
+      "energy": "378271bb8ab1cb377980b1642752c1e04833b85e86471066b022f7a23ade7ad5",
+      "inp": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+      "uel": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6"
+    },
+    "matches_expected": {
+      "PK_C3_B45K_RIKS.inp": true,
+      "f42_mixed_uel.for": true
+    },
+    "completion_banner_evidence": {
+      "stdout_exact_banner": "Abaqus JOB C3_B45K_RIKS_DC COMPLETED",
+      "dat_analysis_datacheck_complete_lines": 1,
+      "qstat_job_state": "F",
+      "qstat_exit_status": 0,
+      "run_count": 1,
+      "rerunable": false
+    },
+    "note": "Digests are the guarded READ-ONLY SSH sha256sum values recorded in the closure record for attempt c3b45k_riks_dc_1428728.mmaster02. The datacheck 1428728 is already consumed and MUST NOT be repeated."
+  },
+  "external_predecessor_artifact_sha256": {
+    "dat": "f45e42bb8b8c2cf6f5942e135c1ddf3f42080ed072e3b898c590de7daa286b3b",
+    "msg": "d4ee1b7de2c543cdebcf11777f30fb7b46da0e828e7c075f18e1362929fabb0f",
+    "stdout": "8ec02e44b6a8fe3b69df900fe079ac92162afefabf21bfdd4bc882f33ee8b349",
+    "exec_record": "3e10653666100876fc955be0407eda39be2f282c025f4c58d8e5b98c694a06d3",
+    "energy": "378271bb8ab1cb377980b1642752c1e04833b85e86471066b022f7a23ade7ad5",
+    "inp": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+    "uel": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6"
+  },
+  "external_predecessor_evidence_bundle": {
+    "note": "Exact SHA-256 of every predecessor-evidence record bound by this manifest. Synthetic or unexecuted records are never substituted.",
+    "records": {
+      "raw_hash_closure_record": {
+        "path": "results/validation/case3_orchestration/agent4_b45k/B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json",
+        "sha256": "4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E",
+        "bytes": 1199
+      },
+      "attempt_local_identity_closure_record": {
+        "path": "results/validation/case3_orchestration/agent4_b45k/B45K_DC_1428728_ATTEMPT_LOCAL_IDENTITY_CLOSURE.json",
+        "sha256": "54F55DCF1BC0B55F59FEB28C8AD0314CCAF9B58EE3C993CBDD0CC66D840F6440",
+        "bytes": 17248
+      },
+      "forward_allowance_reconciliation_record": {
+        "path": "results/validation/case3_orchestration/agent4_b45k/B45K_FORWARD_ALLOWANCE_RECONCILIATION.json",
+        "sha256": "C5DB2B411044F6231DFC89D00E201B7B7CCD7C8BB9D5981485071AAF03D823EE",
+        "bytes": 10830
+      },
+      "forward_solve_pre_submission_receipt": {
+        "path": "results/validation/case3_orchestration/agent4_b45k/B45K_FORWARD_SOLVE_PRE_SUBMISSION_RECEIPT.json",
+        "sha256": "61F403D96833DFBF9F2F7CB5E0E88E42A531E08A8EC9ED06B534F4B267C7523F",
+        "bytes": 19913
+      },
+      "status_readonly_scheduler_snapshot": {
+        "path": "results/validation/case3_orchestration/agent4_b45k/B45K_STATUS_READONLY.json",
+        "sha256": "A33C79FF9F68DA7DE6C981A1EB92835537FF830AC6D746F280A9154EA208B63C",
+        "bytes": 2513
+      },
+      "dc_attempt_local_verification": {
+        "path": "results/validation/case3_reference_qualification/b45k_prep/DC_ATTEMPT_LOCAL_VERIFICATION.json",
+        "sha256": "1AF7C7F879DE983FA684C8FB389AA4A859BEA743B18FDD0896CDBBDAE850D338",
+        "bytes": 1403
+      },
+      "dc_outcome_record": {
+        "path": "results/validation/case3_reference_qualification/b45k_prep/DC_OUTCOME.json",
+        "sha256": "27F3999575E618B0754D67EBD881835437B8A82C71F7E43CCAAEB8F799AF802C",
+        "bytes": 1683
+      },
+      "dc_harvest_raw_record": {
+        "path": "results/validation/case3_reference_qualification/b45k_prep/DC_HARVEST_RAW.json",
+        "sha256": "461B2BE69E38BC34222C59221599019577158EE238BC7AA222B90D1DFC939C6F",
+        "bytes": 4244
+      },
+      "dc_submission_receipt": {
+        "path": "results/validation/case3_reference_qualification/b45k_prep/DC_SUBMISSION_RECEIPT.json",
+        "sha256": "A2BD7553AC337C1FA5EBFB20731CEBE265B4DD773895A91AEBC953792E576997",
+        "bytes": 1393
+      },
+      "executed_predecessor_manifest": {
+        "path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_DC_AUTHORIZATION.json",
+        "sha256": "7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016",
+        "bytes": 2800
+      }
+    },
+    "review_transactions": {
+      "HND-C22R-ORCH44-20261215-001": {
+        "path": "project_coordination/bridge_thesis_review/HND-C22R-ORCH44-20261215-001.validated-response.json",
+        "sha256": "EDEF2A8110BA61B317C9A5D968309AF0F014CE7CE8551B832FF10A00F4144EDF",
+        "source": "recomputed_in_repo"
+      },
+      "HND-C22R-C07B45K-20261215-001": {
+        "path": "project_coordination/bridge_thesis_review/HND-C22R-C07B45K-20261215-001.validated-response.json",
+        "sha256": "75F913236CA25BC9354A4EBA6B75524117A657CB7BD02E2F25C6528F633921EC",
+        "source": "recomputed_in_repo"
+      },
+      "HND-C22R-C07RECON-20261215-001": {
+        "path": "project_coordination/bridge_thesis_review/HND-C22R-C07RECON-20261215-001.validated-response.json",
+        "sha256": "7AE57F6142734509148D4E1245BB7B1C870434EC0AB4F545DF19DC896F2F293C",
+        "source": "recomputed_in_repo"
+      },
+      "HND-C22R-B45KOUT-20261215-001": {
+        "path": "C:/Users/pruth/OpenClawPAD/ChatGPTBridge/archive/response_20261215_114202_HND-C22R-B45KOUT-20261215-001.json",
+        "sha256": "A03C67306FFE0614568B9CA1F5F6119CADDC623787FD9FED036AD1BE558017FB",
+        "source": "recorded_in_allowance_reconciliation_record_not_rehashed_offline"
+      }
+    }
+  },
+  "reservation_identity_reconciliation": {
+    "note": "ORCH44-A4-06: both reservation identities are preserved distinctly and are not interchangeable. They belong to different namespaces for the same single predecessor job; the SOLVE job itself has its own compute-side guard reservation and will mint its own controller-ledger reservation from this manifest's SHA-256 at reserve() time.",
+    "predecessor_compute_attempt_reservation_id": "RES-C3B45K-RIKS-DC-B3E249",
+    "predecessor_compute_attempt_reservation_source": "C3_B45K_RIKS_DC_exec_record.json reservation_id matched line + B45K_STATUS_READONLY.json",
+    "predecessor_controller_ledger_reservation_id": "RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC",
+    "predecessor_controller_ledger_reservation_source": "MODE1_EXECUTION_LEDGER.json audit SUBMISSION_RESERVED + MODE1_BATCH_SUBMISSIONS.json receipt",
+    "solve_compute_pbs_guard_reservation_id": "RES-C3B45K-RIKS-SOLVE-B3E249",
+    "solve_compute_pbs_guard_reservation_source": "submit_C3_B45K_RIKS_SOLVE.pbs n2_execution_guard --reservation-id",
+    "solve_controller_ledger_reservation_rule": "RES-M1C3-N2-<FIRST12HEX_UPPER_OF_THIS_MANIFEST_SHA256>-C3_B45K_RIKS_SOLVE",
+    "solve_controller_ledger_reservation_issued": false,
+    "solve_controller_ledger_reservation_note": "Not yet issued: reserve() mints it only on an approved guarded submission. The manifest hash in the reservation identity therefore changes with this V2 manifest; the previous V1-derived identity RES-M1C3-N2-8870D45209E6-C3_B45K_RIKS_SOLVE was never issued."
+  },
+  "review_transaction_binding": {
+    "review_transactions": {
+      "HND-C22R-ORCH44-20261215-001": {
+        "path": "project_coordination/bridge_thesis_review/HND-C22R-ORCH44-20261215-001.validated-response.json",
+        "sha256": "EDEF2A8110BA61B317C9A5D968309AF0F014CE7CE8551B832FF10A00F4144EDF",
+        "source": "recomputed_in_repo"
+      },
+      "HND-C22R-C07B45K-20261215-001": {
+        "path": "project_coordination/bridge_thesis_review/HND-C22R-C07B45K-20261215-001.validated-response.json",
+        "sha256": "75F913236CA25BC9354A4EBA6B75524117A657CB7BD02E2F25C6528F633921EC",
+        "source": "recomputed_in_repo"
+      },
+      "HND-C22R-C07RECON-20261215-001": {
+        "path": "project_coordination/bridge_thesis_review/HND-C22R-C07RECON-20261215-001.validated-response.json",
+        "sha256": "7AE57F6142734509148D4E1245BB7B1C870434EC0AB4F545DF19DC896F2F293C",
+        "source": "recomputed_in_repo"
+      },
+      "HND-C22R-B45KOUT-20261215-001": {
+        "path": "C:/Users/pruth/OpenClawPAD/ChatGPTBridge/archive/response_20261215_114202_HND-C22R-B45KOUT-20261215-001.json",
+        "sha256": "A03C67306FFE0614568B9CA1F5F6119CADDC623787FD9FED036AD1BE558017FB",
+        "source": "recorded_in_allowance_reconciliation_record_not_rehashed_offline"
+      }
+    },
+    "orch44_findings_addressed": [
+      "ORCH44-A4-06 (both reservation identities preserved distinctly)",
+      "ORCH44-A4-07 (versioned superseding manifest binds completed raw-hash closure)",
+      "ORCH44-A4-08 (exact SHA-256 of closure record bound; no repeated SSH harvest)"
+    ],
+    "orch44_findings_not_addressed_here": [
+      "ORCH44-A4-09 (Agent 3 standalone SOLVE external-predecessor binding route; blocking)",
+      "ORCH44-A4-10 (submission only after Agent 3 route deployed and original conditions pass)"
+    ]
+  }
+}

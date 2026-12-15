@@ -1,0 +1,135 @@
+{
+  "record": "B45K_V2_RESERVATION_AND_FORWARD_ALLOWANCE_RECONCILIATION",
+  "operation_id": "B45K_FINAL_PREDECESSOR_BINDING_AND_EXISTING_SOLVE_RELEASE_V2",
+  "agent": "AGENT_4",
+  "generated_at_utc": "2026-12-15T12:30:00Z",
+  "mode": "READ_ONLY_CANONICAL_LEDGER_SCAN (0 PBS, 0 submissions, no ledger edits)",
+  "manifest_binding": {
+    "v2_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V2.json",
+    "v2_sha256": "3AABBEF3675A9CBB00984ECC7DD3DABD5C5357164E5B50623B9422B56D260A0C",
+    "v2_controller_manifest_key_lower": "3aabbef3675a9cbb00984ecc7dd3dabd5c5357164e5b50623b9422b56d260a0c"
+  },
+  "predecessor_reservation_identity_reconciliation": {
+    "note": "Two distinct reservation identities for the SAME single predecessor job 1428728.mmaster02. They are different namespaces and are NOT interchangeable; neither is re-minted, re-used or consumed by the SOLVE manifest.",
+    "compute_attempt_reservation": {
+      "id": "RES-C3B45K-RIKS-DC-B3E249",
+      "namespace": "compute-side n2_execution_guard watchdog reservation",
+      "source": "C3_B45K_RIKS_DC_exec_record.json reservation_id line; corroborated by DC_ATTEMPT_LOCAL_VERIFICATION.json and B45K_STATUS_READONLY.json",
+      "in_v2_manifest_field": "external_predecessor_reservation (top level and jobs[0])"
+    },
+    "controller_ledger_reservation": {
+      "id": "RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC",
+      "namespace": "controller ledger reservation minted by reserve()",
+      "rule": "RES-M1C3-N2-%s-%s % (manifest_key[:12].upper(), job_id)",
+      "manifest_key_source": "sha256(C3_B45K_RIKS_DC_AUTHORIZATION.json) = 7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016",
+      "source": "MODE1_EXECUTION_LEDGER.json batch 7fc47681... audit SUBMISSION_RESERVED 2026-12-14T20:22:37.146356+00:00 and MODE1_BATCH_SUBMISSIONS.json receipt 1428728.mmaster02 submitted 2026-12-14T20:22:41.0529500+00:00",
+      "in_v2_manifest_field": "external_predecessor_controller_reservation (top level and jobs[0])"
+    },
+    "distinct_but_single_job_confirmed": true,
+    "predecessor_job_id": "1428728.mmaster02"
+  },
+  "solve_reservation_identity_reconciliation": {
+    "note": "The SOLVE job has its own compute-side guard reservation (already inside the PBS) and will mint a NEW controller-ledger reservation from the V2 manifest SHA-256 when reserve() runs on an approved submission.",
+    "compute_pbs_guard_reservation": {
+      "id": "RES-C3B45K-RIKS-SOLVE-B3E249",
+      "source": "V2 manifest jobs[0].pbs_guard_reservation_id and PBS --reservation-id; unchanged from V1/PBS"
+    },
+    "controller_ledger_reservation_to_be_minted": {
+      "id": "RES-M1C3-N2-3AABBEF3675A-C3_B45K_RIKS_SOLVE",
+      "formula_verified": true,
+      "issued": false,
+      "why_not_issued": "reserve() only runs during an approved guarded submission; this operation submitted nothing."
+    },
+    "v1_derived_controller_reservation_never_issued": "RES-M1C3-N2-8870D45209E6-C3_B45K_RIKS_SOLVE",
+    "named_job_identity": "CASE3_FIXED_MESH_RIKS_REFERENCE::C3_B45K_RIKS::SOLVE",
+    "named_job_identity_currently_absent": true
+  },
+  "canonical_ledger_read_only_scan": {
+    "MODE1_EXECUTION_LEDGER.json": {
+      "path": "project_coordination/MODE1_EXECUTION_LEDGER.json",
+      "sha256": "FB025FF96AEAAC0D796601676AC5D19AE389592671A9B268B49F3D1C67507BF5",
+      "batches_total": 334,
+      "b45k_batches": {
+        "7fc4768112a3e2b900df96770d475225d26b5888422024848523aaf3b022b016": {
+          "attempts": {
+            "C3_B45K_RIKS_DC": 1
+          },
+          "reservations": {
+            "C3_B45K_RIKS_DC": "RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC"
+          },
+          "audit_events": [
+            "SUBMISSION_RESERVED"
+          ]
+        }
+      },
+      "v2_manifest_batch_entry_present": false,
+      "note": "no V2 manifest key in ledger (no prepare/reserve write by this operation)"
+    },
+    "b45k_named_jobs": {
+      "CASE3_FIXED_MESH_RIKS_REFERENCE::C3_B45K_RIKS::DATACHECK": {
+        "count": 1,
+        "job_ids": [
+          "C3_B45K_RIKS_DC"
+        ],
+        "manifest_keys": [
+          "7fc4768112a3e2b900df96770d475225d26b5888422024848523aaf3b022b016"
+        ]
+      }
+    },
+    "b45k_named_jobs_solve_count": 0,
+    "MODE1_BATCH_SUBMISSIONS.json": {
+      "sha256": "27028C8E96E08782F49D9E520ECC50FE4E6CD4FB02253A29DC05C0A73D936042",
+      "top_level_keys": 332,
+      "b45k_receipts": {
+        "7fc4768112a3e2b900df96770d475225d26b5888422024848523aaf3b022b016": {
+          "C3_B45K_RIKS_DC": {
+            "pbs_job_id": "1428728.mmaster02",
+            "reservation_id": "RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC",
+            "submitted_at": "2026-12-14T20:22:41.0529500+00:00",
+            "command_sha256": "cad9f054c272dc7ca47a77c8e611daab5e1d0c8cb5e6a738087ccba6fc70fc62"
+          }
+        }
+      },
+      "b45k_solve_receipts": 0,
+      "v1_manifest_key_lookup": null,
+      "v2_manifest_key_lookup": null
+    },
+    "HPC_JOB_LEDGER.csv": {
+      "sha256": "31A700E24F2BAEBE870E862C3D39D20B39F60362539AD7DE6A2DA4F1FEE4172A",
+      "total_rows_including_header": 863,
+      "b45k_rows": [
+        {
+          "line": 857,
+          "row": "1428728.mmaster02,C3_B45K_RIKS_DC_FINAL,/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1,,entry_imfdfkmq,2026-12-14T20:22:41.1030061+00:00,SUBMITTED,,STANDING_MODE1_V2_ACCEPTED_ONCE,b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9"
+        }
+      ],
+      "b45k_solve_rows": 0
+    },
+    "scan_note": "Hashes and counts are identical to the earlier reconciliation record (B45K_FORWARD_ALLOWANCE_RECONCILIATION.json) and to the closure vector; no ledger write occurred during this operation."
+  },
+  "existing_one_job_allowance": {
+    "authorization": "HND-C22R-B45KOUT-20261215-001 (continued by HND-C22R-C07B45K-20261215-001; preserved by HND-C22R-C07RECON-20261215-001 and HND-C22R-ORCH44-20261215-001)",
+    "total": 1,
+    "consumed": 0,
+    "remaining": 1,
+    "status": "UNCONSUMED_CONFIRMED",
+    "datacheck_1428728_consumed_separately": 1,
+    "datacheck_repeat_forbidden": true,
+    "v2_binding_consumes_allowance": false,
+    "v2_manifest_binding_does_not_allocate_new_submission": true
+  },
+  "duplicate_or_ambiguous_b45k_solve_check": {
+    "b45k_solve_rows_in_hpc_ledger": 0,
+    "b45k_solve_receipts": 0,
+    "b45k_solve_named_jobs": 0,
+    "verdict": "NO_PREVIOUS_OR_AMBIGUOUS_B45K_FORWARD_SOLVE_SUBMISSION"
+  },
+  "submission": {
+    "submitted": false,
+    "pbs_submitted_by_this_operation": 0,
+    "operator_executed_claimed": false,
+    "do_not_submit": true,
+    "reason": "Agent 3 route (ORCH44-A4-09) is still the blocking execution dependency."
+  },
+  "master_goal_status": "OPEN"
+}

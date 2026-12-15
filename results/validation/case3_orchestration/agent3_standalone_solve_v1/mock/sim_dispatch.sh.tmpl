@@ -1,0 +1,32 @@
+#!/bin/bash
+# Agent3 compute-node simulation dispatch (WSL, chroot) for the C07 standalone
+# SOLVE qualification. Same rootfs pattern as remote_dispatch.sh.tmpl: binds
+# the persistent mock FS (sandbox mockfs/scratchtemp) and the sandbox /work,
+# creates the mode-600 notification config, then runs the inner PBS body
+# runner inside the chroot. NO network, NO scheduler: qsub/abaqus are shims.
+set -u
+SANDBOX_WSL="__SANDBOX_WSL__"
+INNER_WSL="__INNER_WSL__"
+exec unshare -rmpf bash -s -- "$SANDBOX_WSL" "$INNER_WSL" <<'EOS'
+set -u
+SB_IN="$1"; INNER_IN="$2"
+R=/tmp/a3rf_sim
+mkdir -p "$R" || exit 71
+mount -t tmpfs tmpfs "$R" || exit 72
+for d in bin usr lib lib64 etc var run home mnt dev proc tmp scratchtemp scratch9 work; do mkdir -p "$R/$d"; done
+for d in bin usr lib lib64 etc dev; do mount --rbind "/$d" "$R/$d" || { echo "RBINDFAIL-$d" >&2; exit 73; }; done
+mount -t proc proc "$R/proc" || exit 74
+mkdir -p "$SB_IN/mockfs/scratchtemp" "$SB_IN/mockfs/scratch9"
+mount --bind "$SB_IN/mockfs/scratchtemp" "$R/scratchtemp" || exit 75
+mount --bind "$SB_IN/mockfs/scratch9" "$R/scratch9" || exit 76
+mount -t tmpfs tmpfs "$R/tmp" || exit 77
+mount --rbind /mnt "$R/mnt" || exit 78
+mount --bind "$SB_IN" "$R/work" || exit 78
+mkdir -p "$R/home/pruth_ubuntu/.config/adaptive-remeshing"
+printf 'TELEGRAM_BOT_TOKEN=agent3-mock-token\nTELEGRAM_CHAT_ID=agent3-mock-chat\nNOTIFY_EMAIL=agent3-mock@example.invalid\n' > "$R/home/pruth_ubuntu/.config/adaptive-remeshing/notifications.env"
+chmod 600 "$R/home/pruth_ubuntu/.config/adaptive-remeshing/notifications.env"
+exec chroot "$R" /usr/bin/env -i \
+  PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+  HOME=/home/pruth_ubuntu \
+  /bin/bash "$INNER_IN"
+EOS

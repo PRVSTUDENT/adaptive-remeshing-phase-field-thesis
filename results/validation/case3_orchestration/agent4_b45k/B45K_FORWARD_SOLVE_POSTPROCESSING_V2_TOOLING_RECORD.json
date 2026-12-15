@@ -1,0 +1,148 @@
+{
+  "record": "B45K_FORWARD_SOLVE_POSTPROCESSING_V2_TOOLING",
+  "operation_id": "B45K_FINAL_PREDECESSOR_BINDING_AND_EXISTING_SOLVE_RELEASE_V2",
+  "agent": "AGENT_4",
+  "generated_at_utc": "2026-12-15T12:30:00Z",
+  "mode": "OFFLINE_CODE_ONLY (0 PBS, 0 SSH, 0 Abaqus, 0 ODB read, no production script change)",
+  "addresses": [
+    "ORCH41-B45K-16",
+    "ORCH44 / H43 remaining post-processing items"
+  ],
+  "files": {
+    "new_module": {
+      "path": "results/validation/case3_reference_qualification/b45k_prep/extract_forward_solve_v2.py",
+      "sha256": "F693CDAEA71FA0BA5202412F102438313D16D4D9A61F02E23C7BED935156D885",
+      "bytes": 46601
+    },
+    "new_tests": {
+      "path": "tests/unit/test_b45k_forward_solve_extract_v2.py",
+      "sha256": "8A0747ADABBF6A2AEC5B3D197369C64F1A7B05C509D339D0A6A1DC13CF1774D9",
+      "bytes": 12598
+    },
+    "historical_v1_module_unchanged": {
+      "path": "results/validation/case3_reference_qualification/b45k_prep/extract_forward_solve.py",
+      "sha256": "849E31BB35E16B9B50D3A4BF1CE5A2589B31FF94DE0E9C2FFC376ED327D19E62",
+      "bytes": 18067,
+      "disposition": "PRESERVED_UNCHANGED (V2 is a new module; old self-check still passes)"
+    }
+  },
+  "implemented_items": {
+    "1_authentic_odb_damage_connectivity_extraction": {
+      "symbols": [
+        "AbaqusOdbBackend",
+        "extract_odb_connectivity_v2",
+        "extract_crack_connectivity_v2"
+      ],
+      "behaviour": [
+        "Real odbAccess reader (openOdb readOnly) selects step/frame by increment, reads ELSET element connectivity and the SDV field on the element set.",
+        "No force-only fallback: absent ODB raises NotImplementedError; plain CPython cannot import odbAccess and raises with the reason.",
+        "Per-threshold topology: cracked if damage > t at each registered threshold; removed elements yield intact shared-edge components; boundary pair connected iff ONE intact component touches both node sets.",
+        "Fail-closed: missing SDV for any element raises KeyError; empty SDV or element map raises ValueError.",
+        "optional backend injection exists ONLY for labelled synthetic tests."
+      ]
+    },
+    "2_sdv_output_abi_authentication": {
+      "symbols": [
+        "parse_deck_output_requests",
+        "authenticate_output_abi",
+        "authenticate_sdv_vector"
+      ],
+      "checks": [
+        "A1 UEL SHA-256 equals frozen CE8D5EDC (never E5C98B6F)",
+        "A2 SDV requested on *ELEMENT OUTPUT for elset umatelem",
+        "A3 SDV element output requested in BOTH steps",
+        "A4 UEL source writes damage at SVARS(14) and STATEV(14)",
+        "A5 damage index 14 within declared SDV component count 20"
+      ],
+      "authentic_readonly_result_on_local_binding_files": {
+        "deck": "results/validation/case3_reference_qualification/b45k_prep/PK_C3_B45K_RIKS.inp",
+        "deck_sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+        "uel": "results/validation/case3_reference_qualification/b45k_prep/f42_mixed_uel.for",
+        "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "authenticated": true,
+        "sdv_elsets": [
+          "umatelem",
+          "umatelem"
+        ],
+        "element_output_blocks": 2,
+        "damage_sdv_index": 14,
+        "sdv_components_expected": 20,
+        "scope": "source/deck ABI only; does not authenticate an ODB or an execution"
+      }
+    },
+    "3_repeated_displacement_branch_handling": {
+      "symbols": [
+        "detect_repeated_displacement",
+        "split_branches_v2",
+        "branch_peaks",
+        "arc_length_series",
+        "matched_compare_v2",
+        "first_severance in evaluate_severance"
+      ],
+      "behaviour": [
+        "Repeated-u2 plateaus (RIKS turning points) are reported verbatim with lpf change flags; never collapsed, averaged or u2-sorted.",
+        "Path split into monotone-u2 branches at direction reversals; per-branch peak RF2 and chronological running peak both reported.",
+        "matched_compare_v2 interpolates only inside a branch; multi-branch u2 grid points are AMBIGUOUS with all candidates listed and never averaged; LPF range and arc-length proxy s reported.",
+        "First qualifying incremental severance (not last) is recorded."
+      ]
+    },
+    "4_conjunctive_severance_topology_ligament_rf": {
+      "symbols": [
+        "evaluate_severance",
+        "evaluate_ligament",
+        "corridor_width",
+        "parse_inp_geometry",
+        "element_centroids"
+      ],
+      "predicate": "FORCE AND TOPOLOGY AND LIGAMENT -> SEVERED; NOT FORCE -> NOT_SEVERED; otherwise UNDETERMINED_FORCE_ONLY (never silently severed)",
+      "force": "rf2 < force_frac (0.05, existing registered value) x running peak RF2; force_ratio reported positive",
+      "topology": "any registered damage threshold disconnects all registered boundary pairs",
+      "ligament": "min 2D corridor cross-section width of intact elements <= ligament_frac x registered w0; unregistered w0 -> UNDETERMINED",
+      "geometry": "parse_inp_geometry resolves ELSET aliases (umatelem -> All_elem -> umatelem_quad/tri); measured on the local binding deck: 45022 nodes, umatelem = 45009 elements (43790 quad + 1219 tri). Read-only, no execution."
+    }
+  },
+  "tests": {
+    "command": "python -m pytest tests/unit/test_b45k_forward_solve_extract_v2.py tests/unit/test_b45k_harvest_extract_correction.py -q",
+    "result": "17 passed",
+    "new_test_file_tests": 13,
+    "existing_test_file_tests": 4,
+    "fixture_provenance": "ALL numeric fixtures SYNTHETIC and in-test labelled; the only non-synthetic inputs are read-only readings of the local frozen deck and UEL (ABI + geometry parse) with no execution.",
+    "coverage": [
+      "repeated displacement plateaus",
+      "branch split / per-branch peaks",
+      "ambiguous u2 matched compare",
+      "two-threshold SDV topology",
+      "fail-closed missing/short/out-of-range SDV",
+      "synthetic ABI accept/reject",
+      "authentic local deck/UEL ABI read-only",
+      "synthetic ODB backend injection",
+      "absent ODB raises",
+      "corridor width / unregistered w0",
+      "three-valued conjunctive verdict",
+      "first qualifying increment",
+      "local deck umatelem geometry"
+    ]
+  },
+  "what_remains_unqualified": [
+    "No B45K forward solve exists: no ODB, no real SDV field, no RF/U2/LPF .dat table. Nothing here was validated against B45K data.",
+    "The real odbAccess path (AbaqusOdbBackend) was never executed; ODB field naming, instance/element-set lookup and frame increment numbering are unverified against an actual ODB.",
+    "Damage thresholds {0.5, 0.9} and ligament_frac 0.10 are the proposal defaults, NOT scientifically registered; DEFAULT_REGISTRY.parameters_registered is False and every verdict records that.",
+    "The B45K corridor definitions and initial corridor widths w0 are not registered -> LIGAMENT stays UNDETERMINED until supplied.",
+    "The \"both ligament\" boundary pairs (which NSETs) for B45K are not registered; TOPOLOGY is None without boundary_pairs.",
+    "SDV(14) semantics are authenticated only at source/deck ABI level; committed-vs-trial history provenance remains TRIAL_PROXY, and any future committed-state extraction needs separate qualification.",
+    "Arc-length s is a declared proxy (Euclidean step in (u2, lpf)); the true RIKS arc length is not in the .dat.",
+    "Topology/ligament verdicts are mesh-dependent; a resolution metric alongside the verdict is still required before physical interpretation.",
+    "Re-established connectivity (healing/contact) after a first severance is not modelled as a separate event in evaluate_severance (first severance is reported only).",
+    "Historical REF-B UEL E5C98B6F vs frozen CE8D5EDC substitution confound is unchanged."
+  ],
+  "explicit_non_actions": [
+    "no PBS",
+    "no SSH",
+    "no solver",
+    "no ODB read",
+    "no modification of production scripts",
+    "no modification of the old manifest or extract_forward_solve.py",
+    "no commit"
+  ],
+  "master_goal_status": "OPEN"
+}

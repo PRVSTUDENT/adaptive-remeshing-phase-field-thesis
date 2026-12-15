@@ -1,0 +1,70 @@
+{
+  "batch_name": "M1_C3_PROSP_C07_STANDALONE_SOLVE_BATCH",
+  "campaign_id": "CASE3_PROSPECTIVE_VALIDATION",
+  "adapter": "mode1-qualified-batch-v2",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "STANDALONE_CASE3_SOLVE_EXTERNAL_PREDECESSOR",
+  "automatic_retry": false,
+  "max_submissions": 1,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve",
+  "standalone_solve_contract": "CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_V1",
+  "standalone_solve_contract_key": "C07",
+  "external_predecessor_required": true,
+  "external_predecessor_pbs_job_id": "1428732.mmaster02",
+  "external_predecessor_reservation": "RES-C3PROSP-C07-DC-325",
+  "external_predecessor_executed_manifest": "C0AAB3F7",
+  "external_predecessor_compliance_classification": "TECHNICAL_PASS_WITH_DISCLOSED_PRE_R2_NONCOMPLIANCE",
+  "external_predecessor_receipt_file": "C3_PROSP_C07_DC_RECEIPT.json",
+  "external_predecessor_receipt_sha256": "3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724",
+  "input_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+  "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "authorization_correlation_id": "HND-C22R-C07B45K-20261215-001",
+  "authorization_review_sha256": "75F913236CA25BC9354A4EBA6B75524117A657CB7BD02E2F25C6528F633921EC",
+  "allowance_id": "C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001",
+  "allowance_max_submissions": 1,
+  "files": {
+    "PK_METHOD_C_CASE3_CYCLE7.inp": "684895229605eb17337f9329d958a01e7e627509b47a8e8d67fd2e978191c366",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "C3_PROSP_C07_DC_RECEIPT.json": "3e5b6bf8d2c50909592920a3dea697c28cbb2d96922ce1f9e729d7ff8ac59724",
+    "case3_standalone_solve_binding.py": "eb53ee401ea659962df4a1b61cad1ae370b79c5ca9b7f55581bffd7a883483e4",
+    "submit_C3_PROSP_C07_SOLVE.pbs": "b109c6e889c44346ad4027b89a0375fae464c74740d1c272fe6e5640fb766cd0"
+  },
+  "jobs": [
+    {
+      "id": "C3_PROSP_C07_SOLVE",
+      "job_kind": "SOLVE",
+      "purpose": "Standalone C07 forward RIKS solve on the accepted fresh-receiver C07 datacheck (job 1428732.mmaster02, reservation RES-C3PROSP-C07-DC-325) under the existing conditional Decision A allowance; 1 CPU, 16 GB, 2 h; detector OBSERVATION-ONLY; no automatic retries; single launch.",
+      "input": "PK_METHOD_C_CASE3_CYCLE7.inp",
+      "user_subroutine": "f42_mixed_uel.for",
+      "pbs": "submit_C3_PROSP_C07_SOLVE.pbs",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 2,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_325_prosp/c07_standalone_solve/submit_C3_PROSP_C07_SOLVE.pbs\"",
+      "command_sha256": "dc7831918569042b08798437cb7f26924b1cf548fce088a1d7ebd82c393887cc",
+      "reservation_source": "M1_MC_C3_SOLVE_BINDING.json"
+    }
+  ],
+  "hypothesis": "C07 forward RIKS continuation from the accepted fresh-receiver C07 datacheck state proceeds with accepted increments.",
+  "acceptance": "Accepted forward increments with terminal RF2/U2/LPF recorded; no severance or causal claim from this single cell; detector observation-only.",
+  "review_correlation_id": "HND-C22R-C07B45K-20261215-001",
+  "dependency_review_path": "project_coordination/standalone_solve_fixtures/C3_PROSP_C07_SOLVE_SCIENTIFIC_REVIEW.json",
+  "dependency_thresholds": {
+    "datacheck_error_count": 0
+  },
+  "required_state_checks": [
+    "deck_uel_identity_preserved"
+  ],
+  "submission_authorized": false,
+  "solve_authorized": false,
+  "activation": "QUALIFICATION_FIXTURE_ONLY (Agent 3 offline controller qualification, iter42 ORCH42-03). NOT a production submission manifest; production activation requires coordinator acceptance of the deployed controller + exact manifest.",
+  "qualification_fixture": true
+}
