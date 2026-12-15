@@ -1,0 +1,382 @@
+{
+ "record": "P1_F10_F11_MINIMAL_MATCHED_CONTRAST_PROPOSAL_AGENT2",
+ "operation_id": "P1_F10_F11_MINIMAL_MATCHED_CONTRAST_PREPARATION_V2",
+ "priority": "P1",
+ "agent": "AGENT_02",
+ "review_correlation_id": "HND-C22R-ORCH44-20261215-001",
+ "addresses_findings": ["ORCH44-A2-02", "ORCH44-A2-03", "ORCH44-A2-04", "ORCH44-A2-01", "ORCH44-A2-05"],
+ "scope": "Offline only: 0 PBS, 0 datachecks, 0 solves, 0 SSH, 0 Abaqus, no PAD/HPC access. Read-only on all other agents' files; existing agent2 records not modified. New writes: this JSON + companion P1_F10_F11_MINIMAL_MATCHED_CONTRAST_REPORT.md (same directory). No commit, no PAD publication.",
+ "authorization_status": {
+  "new_pbs_authorized_by_review": 0,
+  "F10_datacheck": "NOT_AUTHORIZED (ORCH44 decision_A)",
+  "F10_forward_solve": "NOT_AUTHORIZED (ORCH44 decision_A)",
+  "F11_solve": "NOT_AUTHORIZED_BY_THIS_OPERATION; requires a fresh Decision-A envelope. The V2 solve manifest on disk declares submission_authorized=false, datacheck_authorized=false, solve_authorized=false.",
+  "pbs_requested_or_run_by_this_operation": 0,
+  "statement": "This file is a preparation-only proposal. Nothing in it authorizes, requests, schedules or implies approval of any PBS job."
+ },
+ "1_authenticated_F10_F11_pair": {
+  "cells": {
+   "F10_A1B0": "F11 remeshed geometry (phys CB5DA6CB...) + B0 production history operator (orchestrator transfer_gp_history convex-clamp; the recorded h_B0_vals of the F11 make, incl. its tri-host defect at 10/430 tri GP slots).",
+   "F11_A1B1": "F11 remeshed geometry (same phys CB5DA6CB...) + B1 parent-max history operator (factorial_offline transfer_gp_B1; h_B1_vals of the F11 make)."
+  },
+  "authenticated_files_rehashed_this_operation": {
+   "F10_deck": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/f10_PK_METHOD_C_CASE3_P1_F10.inp", "bytes": 9719599, "sha256": "5BDD4AF7B652AEC88628086ECA33FE1A23CBE0807D9A51A22D2D22FE3EC2876E", "matches_recorded": true},
+   "F11_deck": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/PK_METHOD_C_CASE3_P1_F11.inp", "bytes": 9719599, "sha256": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18", "matches_recorded": true},
+   "F11_phys": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/PK_METHOD_C_CASE3_P1_F11_PHYS.inp", "bytes": 1565239, "sha256": "CB5DA6CBE74A6E3E2402DA22BF16543EFFE9ED89441C7DDE6140ABE28E0CA7E7"},
+   "F11_fields_npz": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_transferred_fields.npz", "bytes": 3487846, "sha256": "7454BC0F8770890520A702CDD54D41E6C3CAB4865E333CCAFFC079192EC547EA"},
+   "F10_fields_npz": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/f10_transferred_fields.npz", "bytes": 1495702, "sha256": "5AE0635A543B37DC58F98E97F2B5B570D8A6D9C9B0A504A893417F6A8E70C779"},
+   "donor_npz": {"path": "results/validation/case3_c22_parallel_investigation/case3_cycle21_authenticated_donor.npz", "bytes": 962641, "sha256": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6"},
+   "uel_290": {"path": "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for", "bytes": 29722, "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"},
+   "uel_f11_prep_copy": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/f42_mixed_uel.for", "bytes": 29722, "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"},
+   "uel_f11_final_runtime_v2_copy": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime_v2/f42_mixed_uel.for", "bytes": 29722, "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"},
+   "orchestrator_290": {"path": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py", "bytes": 105124, "sha256": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1"},
+   "f11_deck_copies_in_final_runtime_and_v2": "both hash-equal to 13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18"
+  },
+  "deck_structure": {
+   "line_count_each": 154455,
+   "solution_block_keyword_line_index_0based": 88248,
+   "solution_block_line_count": 66117,
+   "solution_cards": 22039,
+   "card_format": "3 lines per card; line1 = eid + 7 floats, line2 = 8 floats, line3 = 3 floats (18 SV values per physical element, *INITIAL CONDITIONS, TYPE=SOLUTION, VARIABLES=18 phase UEL)",
+   "element_id_order_identical": true,
+   "element_id_order": "1..22039 contiguous: PHASE_QUAD U1 1..21609; PHASE_TRI U3 21610..22039",
+   "companion_element_id_offsets": {
+    "PHASE_QUAD_U1": "1..21609 (21609)",
+    "PHASE_TRI_U3": "21610..22039 (430)",
+    "DISP_QUAD_U2": "22040..43648 (21609, connectivity identical to PHASE_QUAD)",
+    "DISP_TRI_U4": "43649..44078 (430, connectivity identical to PHASE_TRI)",
+    "umatelem_quad_CPE4": "44079..65687 (21609, connectivity identical to PHASE_QUAD)",
+    "umatelem_tri_CPE3": "65688..66117 (430, connectivity identical to PHASE_TRI)"
+   }
+  },
+  "exact_differing_records": {
+   "byte_level": "The two decks have equal byte length (9,719,599). All differing bytes lie inside the *INITIAL CONDITIONS, TYPE=SOLUTION card block (deck line indices 88249..154365, 0-based; keyword line 88248).",
+   "head_pre_solution": {
+    "range": "lines 0..88247 (0-based, everything before the SOLUTION keyword line)",
+    "F10_sha256": "657056E797A129EC2670CC4C517436EDE98C0065BFFD9EF86861D8D2B907AFB9",
+    "F11_sha256": "657056E797A129EC2670CC4C517436EDE98C0065BFFD9EF86861D8D2B907AFB9",
+    "identical": true
+   },
+   "tail_post_solution": {
+    "range": "lines 154366..154454 (0-based; *EQUATION..*END STEP..end of file)",
+    "F10_sha256": "E25DD4920B9B5901AF9167E24EA05455C76EBC5610144C8B719845B6E3E8B44C",
+    "F11_sha256": "E25DD4920B9B5901AF9167E24EA05455C76EBC5610144C8B719845B6E3E8B44C",
+    "identical": true
+   },
+   "line_level": {
+    "differing_lines_total": 63230,
+    "differing_lines_outside_solution_block": 0,
+    "differing_lines_within_solution_block": 63230,
+    "differing_card_line_positions": {"line1_of_card": 22022, "line2_of_card": 22037, "line3_of_card": 19171},
+    "note": "The prior semantic_diff_F11_vs_F10.txt recorded 63230 differing lines and quoting 154454 lines (splitlines count); re-split on LF yields 154455 tokens including the trailing empty token. Same content."
+   },
+   "token_level": {
+    "non_h_slot_maxabs_diff": 0.0,
+    "non_h_slots_checked": "indices 0..3,12..14,16,17 of all 22039 cards (d/d/d/0, d,d,deg, 0,0 and slot 18)",
+    "elements_with_any_non_h_difference": 0,
+    "h_slot_0based_indices": {"quad": [4, 5, 6, 7, 8, 9, 10, 11, 15], "tri": [4, 5, 6, 7, 8, 15]},
+    "h_slot_1based_SVARS": {"quad": [5, 6, 7, 8, 9, 10, 11, 12, 16], "tri": [5, 6, 7, 8, 9, 16]},
+    "quad_cards_with_any_h_difference": "21608 / 21609",
+    "tri_cards_with_any_h_difference": "429 / 430 (1 tri card identical)",
+    "quad_h_slot_changes_per_slot": {"4": 18742, "5": 18446, "6": 18273, "7": 18753, "8": 18742, "9": 18446, "10": 18273, "11": 18753, "15": 18742},
+    "quad_h_slots_changed": "167170 / 194481",
+    "tri_h_slot_changes_per_slot": {"4": 429, "5": 429, "6": 429, "7": 429, "8": 429, "15": 429},
+    "tri_h_slots_changed": "2574 / 2580",
+    "quad_h_maxabs_delta": 621.8372,
+    "tri_h_maxabs_delta": 202.16581,
+    "summary": "F11-vs-F10 differ ONLY in the GP-history H tokens of the *INITIAL CONDITIONS, TYPE=SOLUTION cards (quad slots 5..12 and 16 replicated layout; tri slots 5..9 and 16). Every other token is identical."
+   },
+   "anchors_to_source_arrays": {
+    "F11_deck_h_vs_NPZ_h_B1_vals_maxabs": 4.3945312427240424e-05,
+    "F10_deck_h_vs_NPZ_h_B0_vals_maxabs": 4.3945312427240424e-05,
+    "print_precision": "%14.7e (~1e-7 relative -> ~1e-4 absolute at H_max ~1373)",
+    "F11_NPZ_vs_F10_NPZ_arrays": {"keys_equal": true, "h_B0_equal": true, "h_B1_ref_equal": true, "n_keys": 86866, "quad_keys": 86436, "tri_keys": 430}
+   }
+  },
+  "identical_geometry_loading_UEL_stateinit_solveroutput": {
+   "geometry": {
+    "evidence": "HEAD (lines 0..88247) byte-identical; A1 mesh is F11 phys CB5DA6CB... in both cells.",
+    "nodes": "22081 mesh nodes + RP node 999999 (20.0, 100.0); coordinates vs F11 PHYS maxabs 0.0; F11 PHYS has exactly the same 22081 nodes",
+    "elements": "PHASE_QUAD 21609 + PHASE_TRI 430; connectivity identical to F11 PHYS; DISP and companion CPE element blocks reuse the same connectivity with id offsets (see companion_element_id_offsets)",
+    "RP_and_NSETs": "N_RP=999999; N_LOWER_HOLE and N_UPPER_HOLE nset lines present (byte-identical HEAD)"
+   },
+   "loading_and_controls": {
+    "evidence": "TAIL (lines 154366..154454) byte-identical",
+    "step1_hold": "*STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=100; *STATIC 1.0, 1.0, 1.0E-08, 1.0; BC: N_LOWER_HOLE DOF1-2=0.0, N_UPPER_HOLE DOF1=0.0, N_RP DOF1=0.0, N_RP DOF2=0.2718 with *AMPLITUDE, NAME=CONST_HOLD (0.0,1.0,1.0,1.0)",
+    "step2_advance": "*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=5000; *STATIC, RIKS 0.002, 1.0, 1.0E-14, 0.05, 1.0; *BOUNDARY, OP=MOD N_RP DOF2=0.2818",
+    "equations": "17 *EQUATION blocks (RP/mesh ties) byte-identical"
+   },
+   "uel": {
+    "uel_identity_pinned": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 (29722 B) in 290/prep_p1_f11/final_runtime_v2 copies (all hash-equal)",
+    "deck_user_element_definitions": "4 *USER ELEMENT blocks: U1 NODES=4 VAR=18 PROPERTIES=6 (data line '3'), U3 NODES=3 VAR=18 PROPERTIES=6 (data line '3'), U2 NODES=4 VAR=18 (data line '1, 2'), U4 NODES=3 VAR=18 (data line '1, 2'); all inside the byte-identical HEAD",
+    "uel_properties": "four *UEL PROPERTY blocks with identical 6-value line 0.2850, 0.002280, 210.0, 0.30, 1.0e-07, 22039.0",
+    "supporting": "*SOLID SECTION ELSET=All_elem MATERIAL=DUMMY_MAT 1.0; *USER MATERIAL CONSTANTS=3 (210.0, 0.30, 22039.0); *DEPVAR 20"
+   },
+   "state_initialization_semantics": {
+    "block": "*INITIAL CONDITIONS, TYPE=SOLUTION (keyword identical at line 88248), 22039 cards x 18 SV values, same element ordering",
+    "layout": "quad: [d,d,d,d, h1,h2,h3,h4, h1,h2,h3,h4, d,d,deg,h1,0,0]; tri: [d,d,d,0, h1,h1,h1,h1,h1, 0,0,0, d,d,deg,h1,0,0]",
+    "non_h_values": "bit-identical between F10 and F11 (maxabs 0.0); only h values differ",
+    "frozen_uel_consumption": "verified earlier (P1 addendum): UEL reads initial H only at KSTEP=1, KINC<=1; quad JTYPE=1 reads SVARS(9..12); tri JTYPE=3 reads SVARS(7..9) and the tri operator uses SVARS(7) only. The deck h layout matches those consumed slots exactly in all four cells. Same UEL hash in both cells -> the consumption rule is identical."
+   },
+   "solver_output_definitions": {
+    "evidence": "TAIL byte-identical",
+    "step1": "*OUTPUT, FIELD, FREQUENCY=1: NODE OUTPUT N_RP (U, RF); N_LOWER_HOLE (RF); all (U); ELEMENT OUTPUT umatelem (S, MISESERI, MISESAVG, EVOL, SDV); *NODE PRINT, FREQ=1, NSET=N_RP (U2, RF2)",
+    "step2": "*OUTPUT, FIELD, FREQUENCY=5 with the same output set; *NODE PRINT, FREQ=1, NSET=N_RP (U2, RF2)",
+    "note": "The F11 datacheck warns that *ELEMENT OUTPUT is not supported for USER ELEMENT sets (4+4 warnings); the output set covers the companion CPE elements (umatelem). This is shared by both cells (identical TAIL)."
+   }
+  },
+  "effective_history_operator_comparability": {
+   "verdict": "COMPARABLE_SINGLE_VARIABLE_H_ONLY; contrast differs only in the intended B operator values (B0 production convex-clamp vs B1 parent-max), on the identical F11 mesh/deck frame and identical frozen-UEL consumption. NOT a pure limiter-only contrast because B0's tri-host branch defect (ht/3) is part of the deployed B0 operator.",
+   "F10_preparation_provenance": "generate_f01_f10_inputs.py (sha256 C405F631...) L205-207: an independent orchestrator replica of F11 on PHYS CB5DA6CB... with recip_h = NPZ h_B1_vals is byte-identical to the shipped F11 deck (replica_sha == shipped_sha == 13750172...). L213-219: F10 is the SAME assemble_coupled_deck call on the SAME PHYS/recip_d/recip_u with recip_h replaced by NPZ h_B0_vals (verbatim), cycle_idx=22, donor_u2=0.27179256, target_u2=0.2818.",
+   "F11_B1_definition": "factorial_offline.transfer_gp_B1 (parent-max over containing donor element); prior audit reproduced the F11 h_B1_vals EXACTLY (maxabs 0.0).",
+   "F10_B0_definition": "orchestrator transfer_gp_history(limiter_mode='convex_clamp') output recorded in the F11 NPZ h_B0_vals and used verbatim; independent offline reproduction agrees to max 2.5e-04 on 3/86866 GPs (locator tie-break) per F01_F10_PREPARATION_RECORD.json.",
+   "measured_input_contrast": {
+    "n_total_keys": 86866,
+    "quad_keys": 86436,
+    "tri_keys": 430,
+    "B1_gt_B0_fraction_all": 0.859277507885709,
+    "B1_gt_B0_fraction_quad": 0.858600583090379,
+    "B1_gt_B0_fraction_tri": 0.9953488372093023,
+    "B1_eq_B0_count_within_1e-12": 12228,
+    "B1_lt_B0_count": 1,
+    "min_B1_minus_B0": -1.8428967450745404e-05,
+    "max_B1_minus_B0": 621.8371887207031,
+    "quad_B0_over_B1_ratio": {"min": 0.0001520512567811779, "median": 0.9603654066721541, "max": 1.0},
+    "quad_h_sum_B1": 387044.9058612689,
+    "quad_h_sum_B0": 317968.0293030817,
+    "quad_h_sum_ratio_B0_over_B1": 0.821527488123182,
+    "tri_h_sum_B1": 1080.4616855527106,
+    "tri_h_sum_B0": 714.4982896576272,
+    "tri_h_sum_ratio_B0_over_B1": 0.6612897978812875,
+    "tri_ratio_B0_over_B1": {"min": 0.25938654501984904, "median": 0.9207370636705168, "max": 1.1003219036263192, "n_lt_0p5": 16, "n_gt_1": 1, "n_eq_1_within_1e-12": 1},
+    "tri_B0_eq_B1_over_3_keys_within_1e-9": 10,
+    "tri_global_peak": {"B1": 303.24871826171875, "B0": 101.08290608723958, "ratio": 0.3333333333333333, "note": "one of the 10 exact-third tri-host defect keys"}
+   },
+   "held_constant": "donor identity (C21 inc7 i=2, NPZ B48854FA..., TRIAL-PROXY), UEL CE8D5EDC..., mesh PHYS CB5DA6CB..., nodal transfer recip_d/recip_u verbatim from the same F11 NPZ, controls (Hold 0.2718 + RIKS 0.002,1.0,1e-14,0.05,1.0 -> 0.2818), SOLUTION layout and non-h tokens, output requests.",
+   "caveat": "The contrast also carries the B0 operator's declared tri-host defect (ht/3 at 10/430 tri GP slots, 28.07% of tri B1 mass, includes the global tri peak). This is part of the deployed B0 operator, not an independent factor; report with mandatory quad/tri split and label as production-operator contrast."
+  }
+ },
+ "2_F11_actual_numerical_status": {
+  "classification": "F11_DATACHECK_PASSED_SOLVE_NOT_RUN",
+  "holds": true,
+  "no_completed_F11_solve_found": true,
+  "datacheck": {
+   "pbs_job_id": "1428701.mmaster02",
+   "job_name": "P1_F11_DC",
+   "ledger_row": "project_coordination/HPC_JOB_LEDGER.csv row: 1428701.mmaster02 | P1_F11_DC | /scratchtemp/pr21vyci/runs/mode1_325_prosp | queue entry_imfdfkmq | status SUBMITTED | classification STANDING_MODE1_V2_ACCEPTED_ONCE | verification hash 13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+   "reservation_id": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC",
+   "authorization_manifest_sha256": "5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14 (P1_F11_DC_AUTHORIZATION_V3.json)",
+   "receipt_sha256": "50047BADC5C4740D4E960F30FD82550D0EA0911DB3995FE855EB1184CAAA02D6",
+   "evidence_hashes": {
+    "dat": "12358124CC622A31C478F813B77F091153448D1D1538CC741CED2E6DE6FD1C00",
+    "msg": "04EB3F0D0D0D84073DEAA1823B405C105EF16ACEB5C81A6805E7B7F3BE0DF7CA",
+    "stdout": "2185F9C3E1F1F45917FF7C504C09EE1A18A74D97B3A30CD2A52FC87AE182A030",
+    "exec_record": "D052E6106A548FC9E284B9277A3313938605A381DF1F1AB4268499DF51839365"
+   },
+   "dat_verdict": "ANALYSIS DATACHECK COMPLETE / WITH 12 WARNING MESSAGES ON THE DAT FILE; 0 ERROR lines in the .dat; exec rc=0; wall_s 16.0057; unique_accepted_increments_observed 0",
+   "stdout_tail": "Abaqus JOB P1_F11_DC COMPLETED (dc_evidence_1428701/P1_F11_DC_stdout.log)",
+   "warnings_summary": "6 distorted elements; *ELEMENT OUTPUT not supported for USER ELEMENT sets (x8); RIKS without NLGEOM; DOF1 not active on node 999999 (x2). All structural, shared with the F00-lineage decks; none is an error."
+  },
+  "solve": {
+   "status": "NOT_RUN_NO_EVIDENCE_OF_SUBMISSION",
+   "evidence_scanned": {
+    "project_coordination/HPC_JOB_LEDGER.csv": "852 data rows; max job id 1428732; the only P1/F11/F10/F01 row is 1428701 P1_F11_DC; no P1_F11_SOLVE, P1_F10 or P1_F01 row exists.",
+    "project_coordination/MODE1_EXECUTION_LEDGER.json": "contains group CASE3_FACTORIAL_P1_F11::P1_F11::DATACHECK count=1 (manifest key 5d83b37b..., reservation RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC) and NO solve group; the V2 solve manifest sha256 C0FA67C6... appears nowhere in the ledger.",
+    "project_coordination/MODE1_BATCH_SUBMISSIONS.json": "mentions P1_F11_DC only; no P1_F11 SOLVE entry.",
+    "filesystem": "no F11 solve receipt, no solve exec_record, no ODB/STA/.lck solve artifact, no p1_f11_solve attempt directory anywhere in the repo; only solve manifests/PBS templates exist."
+   },
+   "solve_manifest_currently_on_disk": {
+    "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime_v2/P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json",
+    "bytes": 13201,
+    "sha256": "C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0",
+    "flags": {"submission_authorized": false, "datacheck_authorized": false, "solve_authorized": false, "final_runtime_package_v2": true},
+    "predecessor": "P1_F11_DC 1428701.mmaster02, receipt 50047BAD..., deck 13750172..., UEL CE8D5EDC...",
+    "supersedes": "B0E0B33FA7289C105EB46418DB51822A6CB42F574C8FD6830E003DFB459433C3 (preserved, never submitted)",
+    "activation_note": "requires a fresh Decision A; do NOT submit under FACT33/FACT34; runtime_binding.producer is a PROPOSED insert in p1_final_runtime_v2/ (NOT deployed)",
+    "pbs_files": {
+     "template_pinned_in_manifest_files": "BD25E6CCBA56A328F2B5756A4644801F173A7E495E43F9AC43975E497EAF660D (template with __FINAL_MANIFEST_SHA256__)",
+     "substituted_pbs_on_disk_final_runtime_v2": "1F0C13CAEBE05FB2420FAC5E76256A1FD9614436DC956B61E5CC6782000206A9 (embeds EXPECTED_SOLVE_MANIFEST_SHA256=C0FA67C6...)"
+    }
+   }
+  },
+  "statement": "F11 has a qualified, authenticated datacheck PASS (1428701) on the exact deck/UEL hashes, and NO completed (or even submitted) forward solve in any canonical ledger or receipt. Y11 is NOT AVAILABLE."
+ },
+ "3_F00_to_F01_confound_preserved": {
+  "verdict": "CONFOUNDED_NONCAUSAL_FOR_LIMITER",
+  "preserved_as": "Historical F00 (A0B0, consumed solve, Hold RF2 0.036442842334508896 kN at u2 0.2718000113964081, -92.03% vs donor 0.457378, gate [0.434509, 0.480247]) and the generated F01 (A0B1, deck 3692B9A5...) differ ONLY in h tokens, but the tri tokens change by a uniform factor ~3 (ht/3 -> ht, n=611, ratio 2.9999999..3.0000001) because B0's tri branch averages a single-GP dict with missing GP2/GP3 defaulting to 0. That factor-3 is a B0 operator defect fix, not the limiter distinction (on a 1-GP host both faithful operators return ht).",
+  "consequences": [
+   "EB_at_A0 = Y01 - Y00 must NOT be presented as limiter causal evidence; it is entangled (intended quad limiter change + unintended tri history correction; 611/26611 elements, 611/104611 effective GP slots, 0.3088% of history |delta|).",
+   "A nominally complete 2x2 built from F00/F01/F10/F11 is NOT a scientifically balanced factorial design (ORCH44-A2-04).",
+   "Clean A1 conditional contrast (F10 vs F11) is kept strictly separate from the confounded A0 contrast; no pooling of inconsistent effective-history operators."
+  ],
+  "not_reopened_here": "F00 deck 705430A5... and F01 deck 3692B9A5... hashes rehashed and unchanged; this operation did not modify them and did not run or generate any new cell."
+ },
+ "4_proposed_minimal_experiment": {
+  "name": "Minimum clean F10-vs-F11 conditional contrast (A1 arm, B operator)",
+  "answer": "Minimum additional factorial CELL = F10 (A1B0), already manifest-ready. Minimum remaining matched-pair EXECUTION = 1 F11 solve + 1 F10 datacheck + 1 F10 solve = THREE launches, assuming no additional qualification job is required. This is an estimate, NOT an authorization.",
+  "jobs": [
+   {
+    "ordinal": 1,
+    "job_id": "P1_F11_SOLVE",
+    "cell": "F11 (A1B1)",
+    "kind": "FORWARD_SOLVE",
+    "deck": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/PK_METHOD_C_CASE3_P1_F11.inp",
+    "deck_sha256": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18",
+    "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "phys_sha256": "CB5DA6CBE74A6E3E2402DA22BF16543EFFE9ED89441C7DDE6140ABE28E0CA7E7",
+    "precondition": "qualified datacheck PASS 1428701.mmaster02 (receipt 50047BAD...) on the same deck/UEL hashes",
+    "manifest_status": "MANIFEST-READY: final_runtime_v2/P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json (sha256 C0FA67C6...), submission_authorized=false -> fresh Decision A required; V2 guarded binding producer PROPOSED, NOT deployed",
+    "envelope_observed_or_proposed": {"cpus": 1, "memory_gb": 16, "walltime_hours": 2, "queue": "entry_imfdfkmq", "execution": "single-rank serial", "max_submissions": 1, "automatic_retry": false},
+    "estimated_wallclock": "not observed (no P1 solve has run); per-job cap 2 h by envelope; the datacheck took 16.0 s wall",
+    "authorization_status": "NOT AUTHORIZED by ORCH44; existing F11 solve preparation is covered by prior preparation records only; fresh Decision A required before any launch"
+   },
+   {
+    "ordinal": 2,
+    "job_id": "P1_F10_DC",
+    "cell": "F10 (A1B0)",
+    "kind": "DATACHECK",
+    "deck": "models/pandey_kumar_mode1/326_case3_factorial_p1/f10_PK_METHOD_C_CASE3_P1_F10.inp",
+    "deck_sha256": "5BDD4AF7B652AEC88628086ECA33FE1A23CBE0807D9A51A22D2D22FE3EC2876E",
+    "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "phys_sha256": "CB5DA6CBE74A6E3E2402DA22BF16543EFFE9ED89441C7DDE6140ABE28E0CA7E7",
+    "precondition": "none beyond its own fresh Decision-A envelope; must run on the exact deck/UEL hashes (no substitution from the F11 DC)",
+    "manifest_status": "NO Decision-A manifest, NO PBS script, NO staging record exists for F10 yet (only MANIFEST-READY deck + f10_transferred_fields.npz). An envelope must be prepared by a separately authorized step.",
+    "envelope_observed_or_proposed": {"cpus": 1, "memory_gb": 16, "walltime_hours": 2, "queue": "entry_imfdfkmq", "execution": "single-rank serial", "max_submissions": 1, "automatic_retry": false},
+    "estimated_wallclock": "~1 min (same-campaign datachecks: 16 s F11 DC, 21 s C07 DC, 23 s B45K DC)",
+    "authorization_status": "NOT AUTHORIZED (ORCH44 decision_A: F10_datacheck NOT_AUTHORIZED)"
+   },
+   {
+    "ordinal": 3,
+    "job_id": "P1_F10_SOLVE",
+    "cell": "F10 (A1B0)",
+    "kind": "FORWARD_SOLVE",
+    "deck": "models/pandey_kumar_mode1/326_case3_factorial_p1/f10_PK_METHOD_C_CASE3_P1_F10.inp",
+    "deck_sha256": "5BDD4AF7B652AEC88628086ECA33FE1A23CBE0807D9A51A22D2D22FE3EC2876E",
+    "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "phys_sha256": "CB5DA6CBE74A6E3E2402DA22BF16543EFFE9ED89441C7DDE6140ABE28E0CA7E7",
+    "precondition": "P1_F10_DC (ordinal 2) PASS receipt on the identical deck/UEL hashes",
+    "manifest_status": "not yet prepared (see ordinal 2)",
+    "envelope_observed_or_proposed": {"cpus": 1, "memory_gb": 16, "walltime_hours": 2, "queue": "entry_imfdfkmq", "execution": "single-rank serial", "max_submissions": 1, "automatic_retry": false},
+    "estimated_wallclock": "not observed; per-job cap 2 h by envelope",
+    "authorization_status": "NOT AUTHORIZED (ORCH44 decision_A: F10_forward_solve NOT_AUTHORIZED)"
+   }
+  ],
+  "total_launches_estimate": 3,
+  "estimate_basis": "ORCH44-A2-03: if F11 has no completed solve, the provisional remaining matched-pair requirement is one qualified F11 solve plus F10 datacheck and F10 solve, assuming no additional qualification job is necessary.",
+  "assumptions": [
+   "No additional qualification job is required (no new UEL identity; frozen UEL CE8D5EDC... stays; no new controller/guard qualification; the F11 V2 solve route is accepted as the qualified route).",
+   "The V2 F11 guarded binding producer is deployed/qualified by the Agent-3 route before launch, or the F11 solve is launched through the current qualified controller path with an explicit fresh Decision A.",
+   "F10 staging reuses the already-generated deck bytes (hash 5BDD4AF7...) without rebuilding from the NPZ.",
+   "Each cell gets its own Decision-A envelope; no cross-cell substitution of datacheck passes."
+  ],
+  "not_included_and_not_proposed": {
+   "F01_A0B1": "1 DC + 1 solve; would make EB_at_A0 and EA_at_B1 computable and complete the nominal 2x2, but EB_at_A0 is CONFOUNDED (ht/3 tri defect fix) and F01 is NOT part of the minimum clean contrast. Optional only under a separate Decision A.",
+   "F01b_A0B1_tri_preserved": "1 DC + 1 solve; only if the thesis estimand requires a defect-free limiter-only EB; not required for the production-operator estimand.",
+   "F10b_F11b": "T-balanced A1 arm; NOT justified.",
+   "full_factorial_campaign": "explicitly not requested; a nominally complete 2x2 is not a balanced factorial design (ORCH44-A2-04)."
+  },
+  "cost_note": "Costs above are envelope parameters and observed datacheck timings only. No PBS requested, scheduled or consumed by this operation.",
+  "pbs_requested_or_run_by_this_operation": 0
+ },
+ "5_expected_discriminating_numerical_result": {
+  "primary_endpoint": "Step-1-Hold terminal RF2 (kN) at matched u2 = 0.2718 mm (deck hold target; donor-matched u2 0.27179256081581116).",
+  "pre_registered_gate": {
+   "donor_matched_rf2_kN": 0.4573776125907898,
+   "pass_interval_kN": [0.4345087319612503, 0.4802464932203293],
+   "half_width_kN": 0.045868880629539,
+   "rule": "within +-5% of donor-matched RF2 at matched u2; unchanged from FACTORIAL_DEFINITIONS.json; no post-hoc threshold negotiation"
+  },
+  "reference_points_available_today": {
+   "Y00_F00_A0B0": {"hold_rf2_kN": 0.036442842334508896, "hold_u2_mm": 0.2718000113964081, "matched_pct_vs_donor": -92.03221991385182, "gate": "FAIL", "source": "consumed historical cell, cited from F00_COMPARABILITY_AUDIT.json / COMPARISON_TODAY.json; not re-run"},
+   "Y10_F10_A1B0": "NOT AVAILABLE (needs DC + solve)",
+   "Y11_F11_A1B1": "NOT AVAILABLE (DC PASS 1428701; solve not run)",
+   "Y01_F01_A0B1": "NOT AVAILABLE (deck only; confounded arm)"
+  },
+  "estimand": "EB_at_A1 = Y11 - Y10 (Y = primary endpoint or any declared metric), plus secondary endpoints listed below.",
+  "directional_expectation_from_inputs": {
+   "premise": "The frozen UEL couples the phase stiffness to the initial history through (E_GC/E_L0 + 2*HIST)*N(x)N and CJAC*2*HIST*N(x) (phase AMATRX/RHS), and the mechanical elements only raise HIST (floor max), so higher initial history is expected to stiffen the first increment.",
+   "input_ordering": "B1 strictly exceeds B0 at 85.86% of quad GP keys and 99.53% of tri GP keys (overall 85.93%); 12228/86866 keys are exactly equal; only 1 key is lower (by -1.84e-05). Quad H-sum B1/B0 = 1.217; tri H-sum B1/B0 = 1.512; max delta +621.84.",
+   "expected_sign": "EB_at_A1 >= 0, i.e. Y11 >= Y10 on the hold-RF2 endpoint (higher injected history -> higher hold force) if the history-stiffening coupling dominates. A negative EB_at_A1 of practical size would falsify this monotone expectation and must be reported as such (do not re-label it as confirmation)."
+  },
+  "discriminating_decision_table": {
+   "thresholds": {
+    "gate_pass": "Y in [0.434509, 0.480247] kN",
+    "collapse_reference": "Y00 = 0.036443 kN (deficit 0.4209 kN below donor)",
+    "resolution_floor": "gate half-width 0.0459 kN and collapse depth 0.4209 kN: |EB_at_A1| below 0.046 kN is not discriminating at gate resolution; |EB_at_A1| >= 0.33 kN (near the collapse depth) is a first-order discrimination"
+   },
+   "rows": [
+    {"Y10 (F10, A1B0)": "collapsed, outside gate, order 0.036-0.10 kN", "Y11 (F11, A1B1)": "inside gate [0.4345, 0.4802]", "EB_at_A1": "large positive (approx +0.33 to +0.44 kN, 7-10x gate half-width)", "leading_interpretation": "The history operator (B) is sufficient to flip the hold outcome at the remeshed configuration: B0's convex-clamp/tri-host-defect representation reproduces the collapse, B1's parent-max preserves it. Implicates the production B0 operator as the F00-lineage collapse driver; consistent with the confounded F00->F01 reading but does NOT by itself prove the A0 limiter effect."},
+    {"Y10": "inside gate", "Y11": "inside gate", "EB_at_A1": "|EB| <= gate half-width (~0.046 kN), not discriminating", "leading_interpretation": "Neither operator value collapses on the remeshed geometry: the F00 collapse is a property of the A0 (same-mesh) configuration or of a shared mechanism, not of the B history representation at A1. EA_at_B0 = Y10 - Y00 would be large positive."},
+    {"Y10": "collapsed", "Y11": "collapsed", "EB_at_A1": "|EB| small relative to 0.42 kN collapse depth", "leading_interpretation": "Neither factor alone explains the collapse; shared/operator-independent mechanism (state representation, pinning/restart class, or physics) must be invoked. No causal attribution to B from this contrast."},
+    {"Y10": "inside gate", "Y11": "collapsed, outside gate", "EB_at_A1": "large negative", "leading_interpretation": "Contradicts the monotone-history-stiffening expectation; treat as falsification of the pre-registered sign, report as-is, do not invert the narrative."}
+   ],
+   "secondary_endpoints": [
+    "Step-1-Hold accepted-increment count and terminal state (u2, RF2).",
+    "Step-2-Advance accepted increments, terminal RF2/U2/LPF; cutbacks from the .sta attempt list.",
+    "UEL energy balance from ODB fields (E_fr explosion ~4.6 kNmm is the pre-registered FAIL signature; must be extracted under abaqus python; otherwise label PROXY).",
+    "Within-cell healing vs transferred initial d (SDV1) and crack-front metrics (d >= 0.5, 0.9, 0.95, 0.99), quad/tri split mandatory.",
+    "Tri-host defect accounting: 10/430 tri keys with B0 = B1/3, incl. the global tri peak (B1 303.25 -> B0 101.08); report tri metrics with both ht and ht/3 columns."
+   ]
+  },
+  "completeness_rule": "The contrast is COMPLETE and stops once both Y10 and Y11 exist as qualified solves with recorded receipts (or one is formally declared INVALID/INCOMPLETE_DIAGNOSTIC). Gate pass/fail does not gate whether the contrast is computed; it gates the interpretation."
+ },
+ "6_stop_conditions": [
+  "S1: Any deck/UEL hash mismatch against the pinned identities (F10 5BDD4AF7..., F11 13750172..., UEL CE8D5EDC...) -> cell INVALID; do not launch its solve; stop and re-prepare.",
+  "S2: Datacheck FAIL (any ERROR in the .dat or rc != 0) -> invalid; do not launch the corresponding solve; stop. No silent substitution of another cell's datacheck.",
+  "S3: Solver failure, cutback exhaustion, DOF3 divergence or time-limit termination -> INCOMPLETE_DIAGNOSTIC, never physical evidence; record and stop; do not add cells to rescue a failed launch.",
+  "S4: Once the three proposed launches (F11 solve, F10 DC, F10 solve) have produced terminal states and receipts, the finite experiment is COMPLETE and must stop. No expansion to F01, F01b, F10b or F11b without a new separately approved operation and Decision A.",
+  "S5: If F11 solve is terminal but its hold RF2 is outside the gate, still complete the pair (F10 DC + solve) because the contrast is defined by Y11 - Y10 regardless of gate outcome; then stop.",
+  "S6: No re-runs, no automatic retries, max 1 submission per job id per envelope.",
+  "S7: Do not launch any of the three jobs without a fresh Decision-A envelope; this proposal is not an authorization.",
+  "S8: Stop if any staging/guard/precondition check fails closed (binding/artifact mismatch) - do not bypass or re-stage ad hoc."
+ ],
+ "7_what_remains_unqualified": [
+  "No authorization exists for any of the three launches: ORCH44 decision_A gives F10_datacheck NOT_AUTHORIZED, F10_forward_solve NOT_AUTHORIZED, new_pbs NONE_REQUESTED_NONE_GRANTED. F11 solve requires a fresh Decision A (V2 manifest has submission_authorized=false, solve_authorized=false, datacheck_authorized=false).",
+  "F11 solve runtime binding is not deployed/qualified end-to-end: the V2 manifest's runtime_binding.producer is a PROPOSED insert in p1_final_runtime_v2/ (NOT deployed); the F11 solve path depends on the Agent-3 production-controller binding correction (ORCH44-A4-09 remains an execution-critical blocker for the standalone-SOLVE binding route). Template vs substituted PBS hash convention (BD25E6CC... pinned in files{} vs 1F0C13CA... substituted on disk) still needs deployment-step verification.",
+  "F10 has no Decision-A manifest, no PBS script, no staging directory and no guarded-binding record; only the deck and the transferred-fields NPZ exist. The F10 envelope must be authored and qualified separately.",
+  "No F10 or F11 forward solve has ever run: per-solve walltime (~<=2 h cap) is unvalidated; the guarded ODB state/energy extraction path (needed for E_fr, SDV1 healing, crack front) is not exercised.",
+  "Effective-history comparability rests on frozen-UEL source reading + deck parse-back + datacheck, not on a runtime trace; the tri SVARS(7)=D_AVG re-read question at KSTEP=1/KINC=1 is unresolved offline (shared by all cells, so not a between-cell confound).",
+  "The transferred donor state is TRIAL-PROXY (C21 Step-2-Advance inc7 frame i=2; SDV2 terminal frame, element-mean == SDV16_mean), never committed history; no result may be worded as committed-history validation.",
+  "F10's B0 array is the orchestrator NPZ output used verbatim; independent offline reproduction differs at 3/86866 GPs by 1e-4..2.5e-4 (locator tie-break). Deck print precision itself is ~4.4e-5 maxabs. Neither is bit-exact re-derivation; the decks are the authoritative preparing bytes.",
+  "EB_at_A1 is a production-operator contrast, not limiter-only: it contains B0's tri-host defect (10/430 tri GP slots, 28.07% of tri B1 mass, incl. the global tri peak). The defect-free limiter-only estimand would need an extra cell (F01b-style, applied to A1: F10 with tri tokens forced to ht) and is NOT included.",
+  "The F00->F01 arm stays confounded; full clean EA/EB/EAB (2x2) is not interpretable from the nominal four cells; F00/Y00 values remain cited from the consumed historical cell, not re-derived.",
+  "No PAD/HPC/Abaqus access in this operation; no ledger reconciliation beyond reading HPC_JOB_LEDGER.csv, MODE1_EXECUTION_LEDGER.json, MODE1_BATCH_SUBMISSIONS.json and the F11 DC evidence directory."
+ ],
+ "8_limitations": [
+  "All findings are offline: 0 PBS, 0 datachecks, 0 solves, 0 SSH.",
+  "This proposal adds no scientific evidence about the numerical outcome; it authenticates inputs and pre-registers a finite contrast and its interpretation rules.",
+  "Contrasts are single unreplicated cells: descriptive only, no inference, no p-values, no CIs.",
+  "The de-duplicated 'one tri card identical' and 'quad card identical' counts are from the printed deck tokens, not from the pre-print float arrays (precision ~1e-7 relative)."
+ ],
+ "9_evidence_provenance_hashes": {
+  "rehashed_this_operation": {
+   "results/validation/case3_orchestration/agent2_factorial/F00_COMPARABILITY_AUDIT.json": "BD443023F91ADF7A21175EB9207C1C51FF6166F64658448AF36EA00E50CFF9D6",
+   "results/validation/case3_orchestration/agent2_factorial/FACTORIAL_DEFINITIONS.json": "8B51F1A950A740AA82E9F9B3ED0A6114AC0C6D4BFD12B0E12C7548AFC136E88A",
+   "results/validation/case3_orchestration/agent2_factorial/F01_F10_PREPARATION_RECORD.json": "3128C0DD7612E179441CC2F769772F37F171C098A11857E92830C43AC9B1D2CD",
+   "results/validation/case3_orchestration/agent2_factorial/EFFECTIVE_HISTORY_COMPARABILITY_AUDIT.json": "17B9D7FF739EFCF56B03CFC860B95E66F60CACFB480D16FB9B183B0D54B361E4",
+   "results/validation/case3_orchestration/agent2_factorial/P1_FACTORIAL_EFFECTIVE_HISTORY_COMPARABILITY_ADDENDUM.json": "4C4E55ED3434EB072A132E3518F370A68CEE1B90B83CF05DE0A8A5E9751169C7",
+   "results/validation/case3_orchestration/agent2_factorial/COMPARISON_TODAY.json": "BE895678FD15BCEBA50FDACF82C7CBDF1219ED8CA44C795660E0C6D8A7D80CC0",
+   "results/validation/case3_orchestration/agent2_factorial/semantic_diff_F11_vs_F10.txt": "095107A261BC0A098859D1EAA76A7D4527FF74BC470D20206D69B92787001ECB",
+   "results/validation/case3_orchestration/agent2_factorial/semantic_diff_F00_vs_F01.txt": "935DC8F04B733EEDA4BB22E1ADF13EF6F5A9AA46B11417C151C2B71F7CA3AF99",
+   "results/validation/case3_orchestration/agent2_factorial/generate_f01_f10_inputs.py": "C405F6314674E2CFB9C015A34B724CD1A9FBEDCAD769B3197E210A5D6BD4F07B",
+   "results/validation/case3_factorial_campaign/factorial_offline.py": "2C3BAE6D10102E06BE9197297E5C6EB8C1D3BC01AD7FEA2ADA47CE67791AD6A3",
+   "results/validation/case3_factorial_campaign/P1_F11_MANIFEST.json": "65C73DFB3C62901568763BE4EBC8F8968FF59A80CCAB17B20980136D8F6CC59B",
+   "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_AUTHORIZATION_V3.json": "5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14",
+   "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/submit_P1_F11_DC.pbs": "769B28EF32C12548BEB2384B3D3B09B8B5B1FE0B17D1E721D1BAD6D14E465939",
+   "results/validation/case3_c22_parallel_investigation/PK_METHOD_C_CASE3_CYCLE22.inp": "705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E",
+   "models/pandey_kumar_mode1/326_case3_factorial_p1/f01_PK_METHOD_C_CASE3_P1_F01.inp": "3692B9A516613C508B6E7572EBFECB2A0E9533871056DC9F090EB2063BC6C2CD",
+   "models/pandey_kumar_mode1/326_case3_factorial_p1/f01_transferred_fields.npz": "9C0D9D53D866D6258A0A75043A4923CE747B551CB4FA7E3B14BB296B9D6D70AF"
+  },
+  "prior_addendum_hash_references": "EFFECTIVE_HISTORY_COMPARABILITY_AUDIT.json was B70447D3... before the prior addendum appended the uel_effective_consumption_verdict block; current hash is 17B9D7FF... (unchanged by this operation)."
+ },
+ "10_outputs_this_operation": {
+  "new_files": [
+   "results/validation/case3_orchestration/agent2_factorial/P1_F10_F11_MINIMAL_MATCHED_CONTRAST_PROPOSAL.json",
+   "results/validation/case3_orchestration/agent2_factorial/P1_F10_F11_MINIMAL_MATCHED_CONTRAST_REPORT.md"
+  ],
+  "modified_existing_files": [],
+  "pbs_consumed": 0,
+  "commit": "none",
+  "pad_publication": "none"
+ }
+}
