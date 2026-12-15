@@ -1,0 +1,149 @@
+{
+  "record": "B45K_PIN_CONTRACT_FOR_AGENT4",
+  "from_agent": "AGENT_3",
+  "to_agent": "AGENT_4",
+  "operation_id": "B45K_STANDALONE_SOLVE_PIN_AND_DEPLOYMENT_CLOSURE_V3",
+  "review_basis": "HND-C22R-ORCH45-20261215-001",
+  "status": "CONTRACT_PUBLISHED; current Agent 4 V3 manifest (sha256 C1473DC70A94608352F3CCE50D0A88A0E836D266E24AD5244DCB883C2FFD5213) satisfies every manifest, pin, file-hash and PBS launch-contract field below; the only remaining pre-submission evidence blocker is the genuine scientific review record at dependency_review_path.",
+  "contract": "CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_V1",
+  "pin_key": "B45K",
+  "verifier": {
+    "file_name": "case3_standalone_solve_binding.py",
+    "sha256": "D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0",
+    "source_path": "results/validation/case3_orchestration/agent3_b45k_standalone_solve_v3/deployable/case3_standalone_solve_binding.py",
+    "rule": "manifest.files['case3_standalone_solve_binding.py'] must equal this exact SHA-256; the verifier also checks the staged attempt-local verifier bytes against the manifest files pin."
+  },
+  "allowance_identity": {
+    "allowance_id": "B45K_FORWARD_SOLVE_CONDITIONAL_HND-C22R-B45KOUT-20261215-001",
+    "derivation_rule": "'<KEY>_FORWARD_SOLVE_CONDITIONAL_<correlation of the Decision A record that granted the one-shot allowance>'. B45K granting record = HND-C22R-B45KOUT-20261215-001 (execution_authorization: max_new_pbs_submissions=1, max_forward_solves=1, submissions_consumed=0, remaining=1, cpus=1, memory_gb_max=16, walltime_hours_max=8, automatic_retries=0). HND-C22R-C07B45K-20261215-001 continues it with additional_B45K_forward_allowance=0 and maximum_forward_submissions_across_both_review_transactions=1.",
+    "maximum": 1,
+    "reported_consumed": 0,
+    "canonical_evidence": [
+      "project_coordination/MODE1_EXECUTION_LEDGER.json: no allowances entry for this id; named_jobs CASE3_FIXED_MESH_RIKS_REFERENCE::C3_B45K_RIKS::SOLVE absent",
+      "project_coordination/MODE1_BATCH_SUBMISSIONS.json: zero C3_B45K_RIKS_SOLVE receipts",
+      "results/validation/case3_orchestration/agent4_b45k/B45K_FORWARD_ALLOWANCE_RECONCILIATION.json: UNCONSUMED_CONFIRMED"
+    ]
+  },
+  "manifest_hash_semantics": {
+    "pinned": false,
+    "rule": "No manifest digest is pinned in the controller. reserve() mints RES-M1C3-N2-<manifest_sha256[:12].upper()>-C3_B45K_RIKS_SOLVE from the live manifest bytes and Submit-Mode1Batch.ps1 binds that exact reservation into M1_MC_C3_SOLVE_BINDING.json. The PBS verifier recomputes the expected reservation from the staged manifest bytes. The obsolete V2 digest 3AABBEF3675A9CBB00984ECC7DD3DABD5C5357164E5B50623B9422B56D260A0C is NOT acceptable as a hard-coded execution identity; a versioned superseding manifest generates its own reservation.",
+    "actual_v3_manifest_now": {
+      "path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V3.json",
+      "sha256": "C1473DC70A94608352F3CCE50D0A88A0E836D266E24AD5244DCB883C2FFD5213",
+      "controller_reservation_rule": "RES-M1C3-N2-C1473DC70A94-C3_B45K_RIKS_SOLVE (not issued until reserve())",
+      "current_pbs_sha256": "706F0FD08C60B2C200C1F3544095B9738F74A050BDF24BF2F1595EAE7F48D250"
+    }
+  },
+  "required_top_level_manifest_fields": {
+    "adapter": "mode1-qualified-batch-v2",
+    "job_count": 1,
+    "max_submissions": 1,
+    "automatic_retry": false,
+    "retry": false,
+    "campaign_id": "CASE3_FIXED_MESH_RIKS_REFERENCE",
+    "operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V1",
+    "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1",
+    "standalone_solve_contract": "CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_V1",
+    "standalone_solve_contract_key": "B45K",
+    "external_predecessor_required": true,
+    "external_predecessor_pbs_job_id": "1428728.mmaster02",
+    "external_predecessor_reservation": "RES-C3B45K-RIKS-DC-B3E249",
+    "external_predecessor_controller_reservation": "RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC",
+    "external_predecessor_executed_manifest": "7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016",
+    "external_predecessor_compliance_classification": "TECHNICAL_DATACHECK_PASS_ATTEMPT_LOCAL_IDENTITY_CONSISTENT_ARTIFACT_HASH_CLOSURE_COMPLETE_BOUND_V2",
+    "external_predecessor_receipt_file": "B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json",
+    "external_predecessor_receipt_sha256": "4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E",
+    "external_predecessor_outcome_file": "DC_OUTCOME.json",
+    "external_predecessor_outcome_sha256": "27F3999575E618B0754D67EBD881835437B8A82C71F7E43CCAAEB8F799AF802C",
+    "external_predecessor_attempt_verification_file": "DC_ATTEMPT_LOCAL_VERIFICATION.json",
+    "external_predecessor_attempt_verification_sha256": "1AF7C7F879DE983FA684C8FB389AA4A859BEA743B18FDD0896CDBBDAE850D338",
+    "external_predecessor_submission_receipt_file": "DC_SUBMISSION_RECEIPT.json",
+    "external_predecessor_submission_receipt_sha256": "A2BD7553AC337C1FA5EBFB20731CEBE265B4DD773895A91AEBC953792E576997",
+    "input_sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+    "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "authorization_correlation_id": "HND-C22R-B45KOUT-20261215-001",
+    "authorization_review_sha256": "A03C67306FFE0614568B9CA1F5F6119CADDC623787FD9FED036AD1BE558017FB",
+    "review_correlation_id": "HND-C22R-B45KOUT-20261215-001",
+    "continuation_review_correlation_id": "HND-C22R-C07B45K-20261215-001",
+    "continuation_authorization_review_sha256": "75F913236CA25BC9354A4EBA6B75524117A657CB7BD02E2F25C6528F633921EC",
+    "allowance_id": "B45K_FORWARD_SOLVE_CONDITIONAL_HND-C22R-B45KOUT-20261215-001",
+    "allowance_max_submissions": 1,
+    "dependency_review_path": "project_coordination/standalone_solve_fixtures/<GENUINE_B45K_SOLVE_SCIENTIFIC_REVIEW>.json",
+    "dependency_thresholds": {"datacheck_error_count": 0},
+    "required_state_checks": ["deck_uel_identity_preserved"],
+    "acceptance": "required non-empty string",
+    "hypothesis": "required non-empty string"
+  },
+  "required_jobs_0_fields": {
+    "id": "C3_B45K_RIKS_SOLVE",
+    "job_kind": "SOLVE",
+    "depends_on": [],
+    "input": "PK_C3_B45K_RIKS.inp",
+    "input_sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+    "user_subroutine": "f42_mixed_uel.for",
+    "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "pbs": "submit_C3_B45K_RIKS_SOLVE.pbs",
+    "cpus": 1,
+    "memory_gb": "integer 1..16 (16 for B45K)",
+    "walltime_hours": "integer 1..8 (8 for B45K)",
+    "queue": "entry_imfdfkmq",
+    "execution": "single-rank serial",
+    "max_submissions": 1,
+    "retry": false,
+    "pbs_guard_reservation_id": "RES-C3B45K-RIKS-SOLVE-B3E249",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/submit_C3_B45K_RIKS_SOLVE.pbs\"",
+    "command_sha256": "0ec7a04ee740eb9d4f931afc74762e767a6a19035d41a0dcaced82a19d370471",
+    "mirrored_predecessor_fields_rule": "Any jobs[0] copies of external_predecessor_* fields must equal the top-level pinned values; job-level input_sha256/uel_sha256 must equal the pins."
+  },
+  "required_files_map_entries": {
+    "PK_C3_B45K_RIKS.inp": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "case3_standalone_solve_binding.py": "d0f757a85f1666c2cd9ef0fe7cff3eedd5f5d722288440fec2cf561b6a8c77d0",
+    "B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json": "4d204188da6ff44f1a7edc0ae11c9542cfe2336ae5d8f9c9c6a40bb6a8fada4e",
+    "DC_OUTCOME.json": "27f3999575e618b0754d67ebd881835437b8a82c71f7e43ccaaeb8f799af802c",
+    "DC_ATTEMPT_LOCAL_VERIFICATION.json": "1af7c7f879de983fa684c8fb389aa4a859bea743b18fdd0896cdbbdae850d338",
+    "DC_SUBMISSION_RECEIPT.json": "a2bd7553ac337c1fa5ebfb20731cebe265b4dd773895a91aebc953792e576997",
+    "submit_C3_B45K_RIKS_SOLVE.pbs": "must equal the exact SHA-256 of the final versioned PBS that satisfies the launch contract below"
+  },
+  "required_pbs_launch_contract": {
+    "current_pbs_sha256": "706F0FD08C60B2C200C1F3544095B9738F74A050BDF24BF2F1595EAE7F48D250",
+    "current_pbs_satisfies": true,
+    "requirements": [
+      "set -euo pipefail",
+      "#PBS -N C3_B45K_RIKS_SOLVE present",
+      "guard reservation identity RES-C3B45K-RIKS-SOLVE-B3E249 present and passed to n2_execution_guard",
+      "fail-closed invocation of python3 .../case3_standalone_solve_binding.py with --attempt-dir, --manifest, --binding, --inp, --uel, --review, --receipt, --outcome, --verification, --submission-receipt before the guarded `-- abaqus job=...` launch line",
+      "staged copies of manifest, binding, review, verifier, deck, UEL and the four predecessor evidence files available in the attempt stage dir",
+      "any verifier exit (89 on rejection) aborts before Abaqus via set -e; no solver launch after verification failure"
+    ],
+    "note": "The corrected gate, preflight and Submit-Mode1Batch all reject a standalone PBS that does not satisfy this textual launch order contract (ORCH45-A3-08)."
+  },
+  "required_dependency_review_record": {
+    "path_rule": "repo-relative under project_coordination/ and referenced by manifest.dependency_review_path",
+    "required_fields": {
+      "scientific_review": "PASS",
+      "batch_manifest_sha256": "exact final manifest sha256 (lowercase hex)",
+      "terminal_exit_status": 0,
+      "reviewed_by": "authenticated reviewer identity",
+      "evidence_report": "non-empty path/identifier",
+      "authorization_correlation_id": "HND-C22R-B45KOUT-20261215-001",
+      "predecessor_pbs_job_id": "1428728.mmaster02",
+      "predecessor_reservation_id": "RES-C3B45K-RIKS-DC-B3E249",
+      "datacheck_receipt_sha256": "4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E",
+      "external_predecessor_executed_manifest": "must start with 7FC47681",
+      "metrics": {"datacheck_error_count": "numeric value satisfying dependency_thresholds (0 <= value <= 0)"},
+      "state_checks": {"deck_uel_identity_preserved": true},
+      "evidence_hashes": {
+        "inp": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+        "uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "dat": "F45E42BB8B8C2CF6F5942E135C1DDF3F42080ED072E3B898C590DE7DAA286B3B",
+        "receipt": "4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E"
+      },
+      "local_evidence_paths": {"receipt": "repo-relative path to a byte-identical copy of B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json"}
+    },
+    "QUALIFICATION_NOTE": "The Agent 3 offline qualification used an explicitly labelled synthetic review fixture bound to the exact manifest hash. It is NOT production scientific evidence. A genuine authenticated review record must exist before production submission."
+  },
+  "compatibility_note": "If any Agent 3 pin value, verifier SHA-256 or PBS contract check changes after this handoff, Agent 4 must re-freeze the B45K manifest (V4) with refreshed hashes and record the supersession chain; V1 and V2 remain historical untouched evidence."
+}

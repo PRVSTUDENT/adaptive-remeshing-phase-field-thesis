@@ -1,0 +1,30 @@
+{
+ "record": "C3-B45K-FIXED-RIKS-DATACHECK-V1_OUTCOME",
+ "pbs_job_id": "1428728.mmaster02",
+ "job_state": "F",
+ "exit_status": 0,
+ "walltime": "00:00:23 (resources_used), scheduler elapsed ~4.75 h queued+run",
+ "verdict": "PASS",
+ "evidence": {
+  "dat": "ANALYSIS DATACHECK COMPLETE; *STATIC, RIKS accepted (Step-2 input processor accepted); no ERROR lines",
+  "warnings": ["*ELEMENT OUTPUT not supported for user elements (repeated; pre-existing UEL output limitation)", "NLGEOM flag should be activated for RIKS step (documentation warning; NLGEOM=NO preserved by design from base deck)"],
+  "msg": "1423 chars, no matched error lines",
+  "stdout": "Abaqus JOB C3_B45K_RIKS_DC COMPLETED",
+  "exec_record": "reservation_id RES-C3B45K-RIKS-DC-B3E249; attempt c3b45k_riks_dc_1428728.mmaster02",
+  "executed_hashes": "candidate B3E2494A / UEL CE8D5EDC verified pre-launch by PBS identity gate"
+ },
+ "acceptance_criteria_check": {
+  "exactly_one_authorized_serial_submission": true,
+  "executed_deck_and_uel_hashes_match": true,
+  "scheduler_id_reservation_manifest_preserved": true,
+  "abaqus_datacheck_terminates_successfully": true,
+  "no_input_processing_errors": true,
+  "riks_step2_accepted": true,
+  "zero_accepted_mechanical_increments_no_forward_analysis": true,
+  "original_diagnostics_and_cost_preserved": true,
+  "once_only_accounting_reconciled": "1 PBS consumed (1428728) via envelope"
+ },
+ "accounting": {"pbs_consumed_total_this_datacheck": 1, "automatic_retry": false},
+ "next": "Independent Decision B on datacheck outcome; then separate Decision A for exactly ONE fixed-mesh forward solve under METHOD_C_CASE3_FIXED_REFERENCE_SEVERANCE_V1.",
+ "master_goal": "OPEN"
+}
