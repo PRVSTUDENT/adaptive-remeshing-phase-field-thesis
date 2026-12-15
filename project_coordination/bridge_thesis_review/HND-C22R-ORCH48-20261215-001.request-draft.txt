@@ -1,0 +1,54 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH48-20261215-001",
+ "evidence_summary": {
+  "a6_identity_diff": "A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_C1364CE1_V1.diff (sha 5521C9C0C323FF27E7E09FC35FB5AEE651CA6BE846AE6953646130AFBEF9509E): 26,549 B, 690 lines; 16 frozen lines removed/replaced (89,103,110,113-117,119,122,130,142,148-149,153,249), all inside allowed regions (UEXTERNALDB 88-156 + line 249); frozen lines 250-907 byte-identical; 574 variant lines added. Frozen UEL CE8D5EDC verified unchanged (4 sibling copies identical); experimental variant C1364CE1... (52,329 B, 1,465 lines). Hold-only deck 64450983... byte-exactly reconstructed (+1 '*RESTART, WRITE, FREQUENCY=1', -17 Step-2 lines). Forward restart input spec frozen as 818103B3... (20 lines; MISESERI/MISESAVG removed).",
+  "a6_native_audit": "A6_NATIVE_ABAQUS_RESTART_AND_RIKS_AUDIT_V2.json (sha ACE3381C8CA00FF16FE0BDD03EC319600BC6EB2473F6D8C134E8F41DA17708BF): local Abaqus 2024 headers + one preserved local Abaqus 2024 exemplar: *RESTART, WRITE, FREQUENCY=1 wrote .res/.mdl/.stt/.prt; *RESTART, READ, STEP=1 found 'STEP 1 INCREMENT 1 HAS BEEN FOUND ON THE RESTART FILE' then failed input processing on MISESERI/MISESAVG ('ERROR INDICATOR OUTPUT IS NOT AVAILABLE IN A RESTART ANALYSIS'); solver never reached -> LOP=4 delivery, SVARS restoration and datacheck UEXTERNALDB remain unverified. RIKS 0.002,1.0,1E-14,0.05,1.0 audited (lambda=0 is accepted hold equilibrium; N_RP u2=0.1200 OP=MOD is the only scaled load pattern; hold not re-applied). Additional: RC-03 silent zero-state path, RC-04 snapshot siting, RC-05 compiler ABI, RC-06 NREC=16335, RC-07 datacheck evidence boundary.",
+  "a6_stage_manifests": "Primary ORCH47-ordered package A6_QUAL_V1_STAGE_MANIFESTS_V2 (index ECCDA59E1FD42CCD27CACAC5D5BFA17DFBEFDF435BCAEAC5613B30AE75011433): stages 1-2 hold (frozen CE8D5EDC; 00:30 / 04:00) plus stages 3-4 forward restart (C1364CE1; 00:30 / 06:00) - stages 3-4 REJECTED RC-01. Alternative package A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1 (index 7A10C6E0BFD7C6F8E73CC2DAB3DBA3A15F84DE594F0CFAAB6AE7B0BC3DF41EEB): all four stages use C1364CE1 (c3_c07q_a1_s1_hold_dc, c3_c07q_a1_s2_hold_solve, c3_c07q_a1_s3_fwd_dc, c3_c07q_a1_s4_fwd_solve), 1 CPU, <=16 GB, 00:30/04:00/00:30/06:00, zero retries; each binds resources, immutable identities, predecessor receipt/restart-inventory bindings, acceptance receipt criteria, stop conditions and prohibitions. Resource gap: forward walltimes and restart storage (5 GB/attempt proposed) to be bounded from measured stage-2 data.",
+  "a6_v2_incompatibility": "A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_V2.json (sha CED3B1A87F628EFFF8F2420C7C53D006632C16CD38B32C52AC95BA5081D1C48B): RC-01 BLOCKING - frozen CE8D5EDC implements UEXTERNALDB only LOP=0/1/2/3 (source lines 88-156); LOP=4/5/6 unhandled; no snapshot writer; SV_*_COMMITTED is process memory. C1364CE1 IRESTORE_STATE (LOP=4) requires GETOUTDIR/cb_committed_state_v1.bin schema A6CBSTATE_v1 NREC=16335, 1,372,276 B; frozen hold cannot produce it -> RL_FAIL=11 RL_ARMED=1 -> first UEL call 'A6-FATAL: state restoration failed, code= 11' + XIT. 0 of 11 required state items (R1..R11: snapshot, header, committed H 4GP, committed d_avg, energies, RL_ETYPE, RL_CDIG_R, IH digest, integrity screen, mesh identity, etype/trial seeding) available from frozen hold outputs (res/mdl/stt/prt, CSV, DAT, companion SDV, SVARS). Isolated alternative ALT-A1: both hold and forward use C1364CE1 (writes snapshot at LOP=6 KSTEP=1, LOP=3 fallback) - closes RC-01; conditional on RC-03 hardening (silent zero-state path if LOP=0 without LOP=4), independent re-review/re-freeze of C1364CE1 for hold use, identical Abaqus/compiler environment, new finite authorization.",
+  "hashes": {
+   "a6_availability": "F7BC161BF88B3C711E86E2979C3713263D66AE6A5AE865EE7FD8C54437954784",
+   "a6_diff": "5521C9C0C323FF27E7E09FC35FB5AEE651CA6BE846AE6953646130AFBEF9509E",
+   "a6_identity_diff": "CB9D990D0BE93C7FB8985F1869D12882C959633591589A6F71CC63EA031E0640",
+   "a6_manifest_index_alt": "7A10C6E0BFD7C6F8E73CC2DAB3DBA3A15F84DE594F0CFAAB6AE7B0BC3DF41EEB",
+   "a6_manifest_index_v2": "ECCDA59E1FD42CCD27CACAC5D5BFA17DFBEFDF435BCAEAC5613B30AE75011433",
+   "a6_native_audit": "ACE3381C8CA00FF16FE0BDD03EC319600BC6EB2473F6D8C134E8F41DA17708BF",
+   "a6_v2_report": "7941E29AD392B031529F9F0C71F0326B972A66E12B8E0BBACD56779B167093DC",
+   "a6_v2_result": "CED3B1A87F628EFFF8F2420C7C53D006632C16CD38B32C52AC95BA5081D1C48B"
+  },
+  "pinned_base": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/28d8c961ef5a01c8d1c7dd90beef64ba370d7119/",
+  "state": "0 PBS consumed; frozen CE8D5EDC untouched. Agents 3 (B45K pin closure v3), 1 (C07 common-coordinate audit v3), 5 (staged backend v6) still running."
+ },
+ "execution_accounting": {
+  "automatic_retries": 0,
+  "b45k_forward_allowance_consumed": 0,
+  "c07_forward_allowance_consumed": 0,
+  "new_pbs_consumed_this_handoff": 0
+ },
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "iteration": 48,
+ "operation_id": "independent_review",
+ "preserved_constraints": {
+  "H15": "UNCHANGED",
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED"
+ },
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Decision B on the RC-01 incompatibility proof, the ALT-A1 package and the C1364CE1 source diff; decide whether to authorize RC-03 hardening and re-review/re-freeze C1364CE1 for hold use (ALT-A1 precondition). No execution/staging/production replacement requested. Master goal OPEN.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Decision B on the RC-01 incompatibility proof, the ALT-A1 four-stage qualification package and the C1364CE1 source diff; decision whether to authorize RC-03 hardening and re-review/re-freeze C1364CE1 for hold use as ALT-A1 precondition. No execution requested.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "Agent 6 v2: frozen CE8D5EDC has no snapshot writer (UEXTERNALDB handles only LOP=0/1/2/3), so the ORCH47-ordered stage-2 frozen hold -> stage-4 C1364CE1 restart is INCOMPATIBLE (RC-01): C1364CE1 restore requires cb_committed_state_v1.bin (A6CBSTATE_v1, NREC=16335, 1,372,276 B) that the frozen UEL never writes; 0/11 required state items available from frozen hold outputs. Alternative ALT-A1 uses C1364CE1 for both hold and forward (snapshot at LOP=6 KSTEP=1, LOP=3 fallback), closing RC-01 by construction; RC-03 silent zero-state path still needs hardening. 0 PBS; frozen UEL unchanged.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "AGENT6_RESTART_COMPATIBILITY_V2_AND_ALT_A1_QUALIFICATION_PACKAGE",
+ "reviewed_commit": "28d8c961ef5a01c8d1c7dd90beef64ba370d7119",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1"
+}
