@@ -1,0 +1,56 @@
+﻿python : test_01_six_agents_complete_at_different_times (project_coordination.async_multi_agent.tests.test_async_schedu
+ler_offline.TestScenarios.test_01_six_agents_complete_at_different_times) ... ok
+At line:2 char:1
++ python -m unittest project_coordination/async_multi_agent/tests/test_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_01_six_age...t_times) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_02_first_completed_queued_immediately (project_coordination.async_multi_agent.tests.test_async_scheduler_offline.T
+estScenarios.test_02_first_completed_queued_immediately) ... ok
+test_03_long_running_does_not_block_review (project_coordination.async_multi_agent.tests.test_async_scheduler_offline.T
+estScenarios.test_03_long_running_does_not_block_review) ... ok
+test_04_reviewed_agent_reassigned_while_others_active (project_coordination.async_multi_agent.tests.test_async_schedule
+r_offline.TestScenarios.test_04_reviewed_agent_reassigned_while_others_active) ... ok
+test_05_simultaneous_completions_not_overwritten (project_coordination.async_multi_agent.tests.test_async_scheduler_off
+line.TestScenarios.test_05_simultaneous_completions_not_overwritten) ... ok
+test_06_at_most_one_inflight 
+(project_coordination.async_multi_agent.tests.test_async_scheduler_offline.TestScenarios.test_06_at_most_one_inflight) 
+... ok
+test_07_duplicate_results_rejected (project_coordination.async_multi_agent.tests.test_async_scheduler_offline.TestScena
+rios.test_07_duplicate_results_rejected) ... ok
+test_08_wrong_correlation_quarantined (project_coordination.async_multi_agent.tests.test_async_scheduler_offline.TestSc
+enarios.test_08_wrong_correlation_quarantined) ... ok
+test_09_restart_preserves_pending (project_coordination.async_multi_agent.tests.test_async_scheduler_offline.TestScenar
+ios.test_09_restart_preserves_pending) ... ok
+test_10_restart_reconciles_inflight_without_replay (project_coordination.async_multi_agent.tests.test_async_scheduler_o
+ffline.TestScenarios.test_10_restart_reconciles_inflight_without_replay) ... ok
+test_11_rejected_gate_blocks_execution (project_coordination.async_multi_agent.tests.test_async_scheduler_offline.TestS
+cenarios.test_11_rejected_gate_blocks_execution) ... ok
+test_12_ambiguous_hpc_receipt_prevents_duplicate (project_coordination.async_multi_agent.tests.test_async_scheduler_off
+line.TestScenarios.test_12_ambiguous_hpc_receipt_prevents_duplicate) ... ok
+test_13_dependency_blocked_does_not_block_others (project_coordination.async_multi_agent.tests.test_async_scheduler_off
+line.TestScenarios.test_13_dependency_blocked_does_not_block_others) ... ok
+test_14_no_unauthorized_pbs 
+(project_coordination.async_multi_agent.tests.test_async_scheduler_offline.TestScenarios.test_14_no_unauthorized_pbs) 
+... D:\Master thesis\Adaptive 
+remeshing\project_coordination\async_multi_agent\tests\test_async_scheduler_offline.py:133: ResourceWarning: unclosed 
+file <_io.TextIOWrapper name='C:\\Users\\pruth\\AppData\\Local\\Temp\\async_o_f6i1hj\\events\\EVENTS.jsonl' mode='r' 
+encoding='utf-8'>
+  events = open(self.c.events_path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_principal_acceptance_fastest_reassigned_before_slowest_completes (project_coordination.async_multi_agent.tests.tes
+t_async_scheduler_offline.TestScenarios.test_principal_acceptance_fastest_reassigned_before_slowest_completes)
+Timestamped trace: AGENT_04 completes+reviewed+reassigned while AGENT_06 still RUNNING. ... D:\Master thesis\Adaptive 
+remeshing\project_coordination\async_multi_agent\tests\test_async_scheduler_offline.py:149: ResourceWarning: unclosed 
+file <_io.TextIOWrapper name='C:\\Users\\pruth\\AppData\\Local\\Temp\\async_i0kh3knw\\PRINCIPAL_TRACE.json' mode='w' 
+encoding='cp1252'>
+  open(os.path.join(self.td, "PRINCIPAL_TRACE.json"), "w").write(json.dumps(trace))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.172s
+
+OK

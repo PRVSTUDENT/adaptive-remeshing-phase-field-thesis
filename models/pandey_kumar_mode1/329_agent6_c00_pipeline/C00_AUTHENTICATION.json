@@ -1,0 +1,77 @@
+{
+  "record": "C00_AUTHENTICATION_RECORD_V1",
+  "task_id": "A6_C00_AUTHENTICATION_RECORD_V1",
+  "candidate_path": "models/pandey_kumar_mode1/311_r1_method_c_case3_university_workstation_portable/input/PK_C3_STAGE_N1_C0_CONSTRUCT.inp",
+  "sha256": "359A50827C72BCB852CE682737BD61084560F800B5745C00D6C77C13126F673B",
+  "bytes": 5419652,
+  "verdict": "AUTHENTICATED_DECK_CONTENT_WITH_EXECUTION_PROVENANCE_CAVEAT",
+  "geometry": {
+    "dimensions": "65x120 mm",
+    "holes": [
+      {
+        "radius_mm": 5.0,
+        "center_mm": [20, 20]
+      },
+      {
+        "radius_mm": 5.0,
+        "center_mm": [20, 100]
+      }
+    ],
+    "reference_point": {
+      "id": 999999,
+      "position_mm": [20, 100],
+      "tied_by": "*EQUATION"
+    },
+    "notch_tip": {
+      "node": 814,
+      "position_mm": [10, 70]
+    }
+  },
+  "counts": {
+    "nodes": "4813 + RP",
+    "physical": 4671,
+    "elements_by_type": {
+      "U11_Q4": 4542,
+      "U13_T3": 129
+    },
+    "U5": 4812,
+    "gauss_points": 18297,
+    "as_audited": "4,813 nodes + RP; 4,671 physical = 4,542 U11 Q4 + 129 U13 T3; 4,812 U5; 18,297 GP."
+  },
+  "material": {
+    "keyword": "*USER MATERIAL",
+    "constants_count": 3,
+    "constants": [210.0, 0.30, 4671.0],
+    "uel_properties": [0.285, 0.00228, 210, 0.3, 1e-07, 4671]
+  },
+  "initial_state": {
+    "d_over_H": "ZERO",
+    "SV_H_5_to_12": "all zero",
+    "d": 0,
+    "U5": {
+      "lower_bound": 0,
+      "upper_bound": 1,
+      "lambda": 0,
+      "d": 0
+    },
+    "seeded_damage": false
+  },
+  "future_refinement": {
+    "future_crack_refinement_hint": false
+  },
+  "caveat": {
+    "revision": "R1 rotation-control revision",
+    "diff_vs_executed_donor": {
+      "donor_deck": "1401D358",
+      "differing_lines": 2
+    },
+    "prior_evidence": "imfd026 evidence predates this exact file"
+  },
+  "not_established": [
+    "Execution of this exact deck is not established: no DC or SOLVE has been launched for PK_C3_STAGE_N1_C0_CONSTRUCT.inp as committed (0 PBS consumed).",
+    "Execution provenance is not transferable from the donor deck: this file is an R1 rotation-control revision and only 2 lines differ from the executed donor deck 1401D358.",
+    "The existing imfd026 evidence predates this exact file and therefore does not certify its runtime behaviour or numerical acceptance.",
+    "No production changes are made or claimed by this offline record."
+  ],
+  "pbs_consumed": 0
+}
