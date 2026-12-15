@@ -1,0 +1,93 @@
+{
+ "record": "AGENT4_B45K_HARVEST_SCRIPT_AUDIT_V1",
+ "agent": "agent4_b45k",
+ "task": "Read-only audit of B45K harvest/extraction scripts, datacheck harvest classification, executed-hash verification, and fixture availability",
+ "mode": "READ_ONLY (0 PBS, 0 submissions, no HPC access, no PAD/bridge access)",
+ "workspace": "D:\\Master thesis\\Adaptive remeshing",
+ "audited_job": {
+  "pbs_job_id": "1428728.mmaster02",
+  "job_name": "C3_B45K_RIKS_DC_FINAL",
+  "state_per_DC_SUBMISSION_RECEIPT": "Q (queued) as recorded at receipt time; state was NOT re-queried in this audit (read-only/no-HPC) - it must be treated as still owning its one submission",
+  "action_taken": "NONE - not resubmitted, not queried, not killed; preserved"
+ },
+ "scripts": [
+  {
+   "path": "results/validation/case3_reference_qualification/b45k_prep/harvest_datacheck.py",
+   "sha256": "DB2B4918F69CE0CDDFF48370B2254D3E14F1AAD4E0437644689DBA749F354AB1",
+   "bytes": 2611,
+   "role": "harvest + classify B45K datacheck outcome over SSH (remote qstat/ls/cat/sha256sum); writes DC_HARVEST_RAW.json into b45k_prep/"
+  },
+  {
+   "path": "results/validation/case3_reference_qualification/b45k_prep/extract_forward_solve.py",
+   "sha256": "9D8D4DF5251680FBAF75BFC25BF51D6E861E239F0237BB042B3FFC3667B5BFDB",
+   "bytes": 1739,
+   "role": "forward-solve observable extraction + severance classify() + matched_compare() vs Method C envelope"
+  }
+ ],
+ "supporting_files_hashed": {
+  "PK_C3_B45K_RIKS.inp": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+  "f42_mixed_uel.for": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "n2_execution_guard.py": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+  "submit_C3_B45K_RIKS_DC.pbs": "2782471A732AE8855F219449CF15BB8844E5CB049C920C88AB70410FAA59D196",
+  "submit_C3_B45K_RIKS_DC_FINAL.pbs": "299FB71B60557518994FE6B064B76B6190C726D4FBC76379AC9918C398E3D38B",
+  "C3_B45K_RIKS_DC_AUTHORIZATION.json": "7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016",
+  "C3_B45K_RIKS_PREP_MANIFEST.json": "B9B015F0109D1F757A0E5818F75273F04E25F92F1487884084CA7D1C19659977"
+ },
+ "severance_logic_finding": {
+  "verdict": "NO - physical severance is NOT declared from RF2 < 5% of peak alone under that name, but the ONLY implemented criterion is the force criterion. The code computes a bare boolean `severed_by_force`; there is no notch->hole->right-edge connectivity check, no SDV/damage threshold topology, and no remaining-ligament criterion anywhere in the audited scripts.",
+  "exact_quotes": [
+   "extract_forward_solve.py:3-4 (comment): \"# Registered severance criteria (preserved, not relaxed): RF2 < 5% of peak with both-ligament connectivity broken;\"",
+   "extract_forward_solve.py:8 (implementation): \"    severed = term[4] < 0.05 * peak_rf2\"",
+   "extract_forward_solve.py:9 (returned field): \"    return {\\\"peak_rf2_kn\\\": peak_rf2, \\\"terminal\\\": term, \\\"severed_by_force\\\": severed,\"",
+   "extract_forward_solve.py:11 (note): \"            \\\"note\\\": \\\"Connectivity/severance must ALSO be confirmed from SDV fields; force-only is necessary, not sufficient.\\\"}\""
+  ],
+  "what_is_implemented": "One arithmetic test on the terminal accepted increment only: term[4] (rf2, per the documented row order step,inc,lpf,u2,rf2,max_damage) < 0.05 * peak_rf2. No connectivity, no topology, no ligament-area or remaining-ligament term, no SDV read (the module imports only json and pathlib; numpy is imported lazily inside matched_compare).",
+  "what_is_missing": [
+   "Connected-damage topology: notch -> hole -> right-edge connectivity evaluated at damage thresholds is absent (grep of b45k_prep and of the repo scripts/src found no such implementation).",
+   "Remaining-ligament criteria: no ligament area/width/remaining-span measure is used in the severance decision.",
+   "No use of SDV fields at all in classify(), despite the note at line 11.",
+   "No guard on peak_rf2 > 0 (if peak_rf2 == 0 the test is always false), no length check on term, and positional indexing term[4] is fragile against row-order changes."
+  ],
+  "minimal_correction_description_only": "Keep the force test as a necessary condition (rename/expose it as `severed_by_force`) and add a separate explicit `severed` decision that requires (a) the force criterion, (b) a connected-damage topology check on SDV fields at registered thresholds (notch->hole->right-edge connectivity), and (c) the remaining-ligament criterion, with all thresholds read from the registered specification rather than hard-coded. classify() would need SDV/mesh inputs in addition to rfu_rows. Not implemented in this audit."
+ },
+ "harvest_classification_check": {
+  "declared_logic": "harvest_datacheck.py:27 - \"out[\\\"verdict_logic\\\"] = \\\"PASS iff datacheck COMPLETE banner present, zero ERROR lines, RIKS Step-2 accepted by input processor, executed hashes == EXPECT.\\\"\"",
+  "implementation": "harvest_datacheck.py:25 only regex-collects matching lines into out[fname]['matched_lines']: \"        hit = [l.strip()[:200] for l in body.splitlines() if re.search(r\\\"DATACHECK COMPLETE|ERROR|WARNING|RIKS|Exit\\\", l)][:12]\"",
+  "verdict": "DESCRIPTIVE_ONLY - the script never computes PASS/FAIL/COMPLETED. It records matched lines and character counts. There is no ERROR-count evaluation, no RIKS Step-2 acceptance test, and no comparison of hashes to EXPECT; `verdict_logic` is a documentation string, not a computed verdict.",
+  "secondary_issue": "harvest_datacheck.py:29 WRITES (ROOT/\"results/validation/case3_reference_qualification/b45k_prep/DC_HARVEST_RAW.json\").write_text(...) - i.e. the 'read-only' harvest is not read-only, and DC_HARVEST_RAW.json does not currently exist locally (consistent with it never having run).",
+  "fixture_dependency": "harvest_datacheck.py requires live SSH access (Invoke-GuardedSsh.ps1) to /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1; it cannot be exercised offline."
+ },
+ "hash_verification_check": {
+  "harvest_script": "PARTIAL / NOT ENFORCED - harvest_datacheck.py:6-7 pins EXPECT {\"PK_C3_B45K_RIKS.inp\": \"B3E2494A...632C9\", \"f42_mixed_uel.for\": \"CE8D5EDC...CDD6\"} and line 18 runs remote sha256sum on the staged copies, but the output is only recorded in out[\"staged_sha256sum\"]; no code compares it to EXPECT and no failure is raised on mismatch.",
+  "pbs_runtime_gate": "ENFORCED (fail-closed) - submit_C3_B45K_RIKS_DC_FINAL.pbs:29-32 hashes the executed copies and aborts on mismatch: \"if [ \\\"${ACTUAL_UEL,,}\\\" != \\\"ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6\\\" ]; then echo \\\"ERROR UEL mismatch act=${ACTUAL_UEL}\\\"; exit 1; fi\" and \"if [ \\\"${ACTUAL_INP,,}\\\" != \\\"b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9\\\" ]; then echo \\\"ERROR INP mismatch act=${ACTUAL_INP}\\\"; exit 1; fi\"",
+  "guard": "ENFORCED - n2_execution_guard.py:309-325 verify_executed_attempt_copies() compares executed attempt .inp/.for SHA-256 to expected values and returns verified=False with reasons on mismatch.",
+  "ce8d5edc_frozen": "CONFIRMED locally: both b45k_prep/f42_mixed_uel.for and models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for hash to CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6; manifest (line 18) and preparation record (line 8) pin the same value; the PBS gate pins it lowercase.",
+  "historical_e5c98b6f": "PRESERVED AS DISTINCT - E5C98B6F is documented as the ORIGINAL job 1424426 native-interface UEL (B45K_RIKS_PREPARATION_RECORD.json:10: \"Original job 1424426 ran f42_native_miseseri_interface_v1.for E5C98B6F (its PBS EXPECTED_UEL_SHA). Candidate binds CE8D5EDC per approved scope... declared confound, not hidden.\"; C3_B45K_RIKS_PREP_MANIFEST.json:20 same). It is never conflated with CE8D5EDC in the B45K records I read.",
+  "pbs_hash_discrepancy": "MINOR - two PBS scripts exist: submit_C3_B45K_RIKS_DC.pbs = 2782471A... and submit_C3_B45K_RIKS_DC_FINAL.pbs = 299FB71B.... DC_SUBMISSION_RECEIPT.json:10 records pbs_sha256 299FB71B (the FINAL, consistent with job_name C3_B45K_RIKS_DC_FINAL), while B45K_RIKS_PREPARATION_RECORD.json:15 records \"pbs_sha_bound\": \"2782471A...\" (the non-FINAL). Not evidence of a wrong submission, but the bound-PBS pin is documented inconsistently across records."
+ },
+ "fixtures_availability": {
+  "b45k_datacheck_fixtures": "NOT AVAILABLE",
+  "searched": "D:\\Master thesis\\Adaptive remeshing recursively for C3_B45K_RIKS_DC*, *B45K*.dat/.msg, *1428728*; the only 1428728 hits are unrelated CSV/JSON numeric coincidences in checkpoint data.",
+  "found": "NONE - no C3_B45K_RIKS_DC.dat, .msg, _stdout.log, _exec_record.json or .sta exist locally; the remote attempts/c3b45k_riks_dc_1428728.mmaster02/ directory has not been harvested.",
+  "what_would_be_needed": [
+   "C3_B45K_RIKS_DC.dat, C3_B45K_RIKS_DC.msg, C3_B45K_RIKS_DC_stdout.log, C3_B45K_RIKS_DC_exec_record.json from /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/attempts/c3b45k_riks_dc_1428728.mmaster02/",
+   "sha256sum of the executed attempt copies of PK_C3_B45K_RIKS.inp and f42_mixed_uel.for (must equal B3E2494A... and CE8D5EDC...)",
+   "qstat -xf 1428728.mmaster02 excerpt (job_state, Exit_status, resources_used)",
+   "For the forward-solve extractor: a completed RIKS solve ODB/dat with an accepted-increment RF2/u2/LPF table and SDV damage fields - none exist for B45K."
+  ],
+  "other_case3_fixtures": "Authentic DAT/MSG fixtures exist for OTHER case3 stages (e.g. results/validation/evidence_stage_n2_1426912_ctrl_a_dc_pass/, evidence_stage_n3_1427382_n3_early_r1_solve/, evidence_stage_n2_1426850_dc_pass/) but none for B45K/1428728 and none carrying a B45K severance path.",
+  "scripts_run": "NONE - no script was executed, per the no-fixtures rule."
+ },
+ "exact_gaps": [
+  "G1: classify() declares only the RF2 force criterion; connected-damage topology (notch->hole->right-edge at thresholds) and remaining-ligament criteria are not implemented despite the line 3-4 comment and line 11 note.",
+  "G2: harvest_datacheck.py computes no verdict - it dumps matched lines; COMPLETED/FAIL classification is manual and its own verdict_logic string is not evaluated.",
+  "G3: harvest_datacheck.py does not compare staged/executed SHA-256 to EXPECT, so the CE8D5EDC pin is documented but unenforced in the harvest path (enforced only by the PBS gate and n2_execution_guard).",
+  "G4: harvest_datacheck.py writes DC_HARVEST_RAW.json, contradicting a read-only characterization.",
+  "G5: no B45K DAT/MSG/stdout/exec-record fixtures exist locally; datacheck classification cannot be verified offline.",
+  "G6: no B45K forward-solve evidence exists, so the severance extractor has never been exercised on real data.",
+  "G7: PBS pin documented inconsistently (2782471A in the preparation record vs 299FB71B in the submission receipt).",
+  "G8: grep tooling in this workspace returned inconsistent results (several searches for literal tokens such as 'RF2'/'severance' matched nothing in files that contain them); findings that depend on search were therefore corroborated with PowerShell Select-String and direct file reads. No conclusion here rests on a single negative grep."
+ ],
+ "job_1428728_preserved": true,
+ "pbs_consumed_this_audit": 0
+}

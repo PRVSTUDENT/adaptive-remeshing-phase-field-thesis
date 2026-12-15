@@ -1,0 +1,162 @@
+{
+  "record": "REAL_PS_RUNTIME_QUAL_RECORD (Agent3 bounded finalization, runtime qualification)",
+  "agent": "Agent 3 (runtime qualification) under main orchestrator",
+  "model": "muse-ember-1.1",
+  "mode": "BOUNDED_FINALIZATION (no re-exploration of the full mocked matrix)",
+  "pbs_consumed": 0,
+  "qsub_invocations": 0,
+  "solver_invocations": 0,
+  "ssh_contacted": false,
+  "pad_or_bridge_used": false,
+  "production_deployment": false,
+  "production_ledgers_unchanged": true,
+  "production_ledger_hashes_at_record_time": {
+    "project_coordination/MODE1_EXECUTION_LEDGER.json": "0C7B0F11E68392F9414906C2CC3DB9B081A2783E86D578EF1FC00C936EC4ECD8",
+    "project_coordination/MODE1_BATCH_SUBMISSIONS.json": "27028C8E96E08782F49D9E520ECC50FE4E6CD4FB02253A29DC05C0A73D936042"
+  },
+  "honest_scope_statement": "The full 8-boundary matrix was NOT completed offline in this session. This record finalizes a bounded subset: (a) V2 manifest preflight/VerifyOnly, (a-extra) PrepareOnly gate prepare, (b) one tampered-binding negative control, (c) one missing-prerequisite negative control. Prior full-matrix evidence (REAL_PS_RUNTIME_QUAL_RECORD_full_matrix_prev.json, sha 5E4A35300AFCF0DBCB6A4410791AC2DD761890070EBC43C58CCFF74A1D381FD2, produced by a prior agent, 2026-12-14T23:55:10Z..2026-12-15T00:21:45Z) is referenced, not rerun and not re-vouched by this agent. No boundary below is claimed PASS unless it was exercised in this session.",
+  "environment": {
+    "shell": "Windows PowerShell 5.1 via powershell.exe -NoProfile -ExecutionPolicy Bypass -File",
+    "remote_mock": "WSL2 Ubuntu, remote FS mock via results/.../agent3_runtime/remote_dispatch.sh.tmpl + remote_fs.py; .agents/scripts/Invoke-GuardedSsh.ps1 replaced by mock_guarded_ssh.ps1 at the single SSH choke point",
+    "shims": "qstat / module / ifort / sendmail / curl (PATH shims inside the mock chroot); abaqus = sentinel shim",
+    "ledger": "isolated temp copies under the scratchpad sandbox (project_coordination/*.json freshly initialized); production ledgers never used as roots",
+    "sandbox_base": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\d--Master-thesis-Adaptive-remeshing\\0aa3229f-d9a0-42e7-8882-d2d8657b4195\\scratchpad\\a3bounded_063919 (case a and a-extra) and ...\\a3bounded_064003 (case c); case b under ...\\a3bind_9l1he83h"
+  },
+  "script_hashes_read_only": {
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+    "scripts/hpc/Submit-Mode1Batch.ps1": "90BDB2492F577B5F07658717AEB80879916DD4097AE7EC42A2D339691C8B9144",
+    "scripts/hpc/mode1_execution_gate.py": "C7387DFFCBE3924DCCCAD3DB760AA2E181D28B39349EB2299FA45E4FB3637825",
+    "scripts/hpc/Invoke-Mode1Engine.ps1": "E84D93951E5B96D918F5ABEA9CA057221F4FFA4E70AE6EB3963E096C0C48BF0F",
+    "scripts/hpc/preflight_package49_authorization.py": "ADC8F2B22D72C881B357A3389397D6E3FB5A2415EB455E4490CA949C6FAB0EB3",
+    ".agents/qsub-safety-gate.ps1": "F098A46C4D2F9A093C86B52FF706CB65C3D570055135DEFE782E80B14C61E7EB",
+    ".agents/scripts/Invoke-GuardedSsh.ps1": "9F6AD37248B422AA42CF3EE6AAB8B75D5817E8CC7C47B76E6E559E92CE189FDB",
+    "results/validation/case3_factorial_campaign/p1_final_runtime_v2/P1_V2_STAGE_VERIFY.ps1.proposed": "1416B29450435DD6CE1F22F7D4234DB0D3071B9B3223EBBA84CDF4E3E9988F3F",
+    "results/validation/case3_factorial_campaign/p1_final_runtime_v2/Submit-Mode1Batch_V2.ps1.proposed": "14EAF30AB0F7534D2E9775F03885A4F92D20FFE4035ECEAED745C9CA6AA9BA27",
+    "results/validation/case3_factorial_campaign/p1_final_runtime_v2/submit_P1_F11_SOLVE_V2_TEMPLATE.pbs": "BD25E6CCBA56A328F2B5756A4644801F173A7E495E43F9AC43975E497EAF660D",
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime_v2/P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json": "C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0",
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime_v2/n2_execution_guard.py": "C2365186F9B4BC5957778B31AEB92BB5A15760AE2C19DF29603499FAFB6E47BC",
+    "results/validation/case3_orchestration/agent3_runtime/test_real_ps_runtime_qual.py": "267E8F6B6E96C94E318BB7162A4BF8563142EA47E1141EECD4EA5D097B5F5478",
+    "results/validation/case3_orchestration/agent3_runtime/mock_guarded_ssh.ps1": "5B9DA6280EBD5FB5AE575F34D47998FB1CCA396E0CF6664FBF422B25A8E38890",
+    "results/validation/case3_orchestration/agent3_runtime/remote_dispatch.sh.tmpl": "F03FB5F23960117868F2DD525316992420775C8D26826FB784FADB90B6F1C81F",
+    "results/validation/case3_orchestration/agent3_runtime/remote_fs.py": "EF8969E20A8F49916E508171F360A72057BC8441CDBC6762A383AD57FA9CCE9D",
+    "results/validation/case3_orchestration/agent3_runtime/sim_compute_inner.sh": "F42C8EF3616DD4B95F8F51AC7620118F7FC5D81855E9D23F5FEA5FEC5EE92641"
+  },
+  "existing_evidence_inspected_not_rerun": {
+    "REAL_PS_RUNTIME_QUAL_RECORD_full_matrix_prev.json": {
+      "sha256": "5E4A35300AFCF0DBCB6A4410791AC2DD761890070EBC43C58CCFF74A1D381FD2",
+      "bytes": 204077,
+      "produced_by": "prior agent (full mocked matrix), 2026-12-14T23:55:10Z..2026-12-15T00:21:45Z",
+      "content_summary": "all_pass=true, production_unchanged=true, pbs_consumed=0, 45 expectation checks with 0 failed; 18 case families each run in verbatim + repaired variants (happy path, staging/template tamper, preflight fail, reservation duplicate, missing prerequisite, 10 binding-tamper fields incl. missing, launch guard/notifications replacement). Verbatim transport variant consistently fails closed (PS 5.1 embedded double-quote stripping; e.g. rc=1, qsub_mock=0) while the repaired variant exercises the downstream logic (e.g. happy path repaired rc=0, qsub_mock=1, solver sentinel=1). Honest finding embedded: 3 expected_dc_* binding fields are UNCONSUMED by the PBS/watchdog (DC identities pinned in PBS literals).",
+      "this_agent_verdict": "REFERENCED_ONLY - genuine prior evidence, not independently re-verified by this agent in this session"
+    },
+    "supporting_harness_files": [
+      "test_real_ps_runtime_qual.py (267E8F6B...)",
+      "mock_guarded_ssh.ps1 (5B9DA628...)",
+      "remote_dispatch.sh.tmpl (F03FB5F2...)",
+      "remote_fs.py (EF8969E2...)",
+      "sim_compute_inner.sh (F42C8EF3...)",
+      "chroot_enter.sh, mock_launcher.sh.tmpl, probe2..7.sh, probe_env.py, probe_ps51*.py"
+    ]
+  },
+  "cases": {
+    "a_p1_v2_manifest_preflight_verifyonly": {
+      "verdict": "QUALIFIED",
+      "manifest": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime_v2/P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json (C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0)",
+      "exact_command": "powershell -NoProfile -ExecutionPolicy Bypass -File <sandbox>\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath <sandbox>\\models\\pandey_kumar_mode1\\326_case3_factorial_p1\\prep_p1_f11\\final_runtime_v2\\P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json -VerifyOnly",
+      "exit_code": 0,
+      "elapsed_s": 6.6,
+      "timed_out": false,
+      "attempts_qsub": false,
+      "qsub_invocations": 0,
+      "solver_invocations": 0,
+      "solver_sentinel_shim": 0,
+      "ssh_uploads": 1,
+      "ssh_commands": 1,
+      "qstat_shim_calls": 2,
+      "stdout": "TECHNICAL_PREFLIGHT_PASS: datachecks=PASS_BOTH; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nVERIFY_ONLY: no submission or execution-state change",
+      "stderr": "",
+      "evidence_file": "scratchpad/a3bounded_063919/case_a_result.json"
+    },
+    "a_extra_prepareonly_gate_prepare": {
+      "verdict": "QUALIFIED",
+      "note": "same sandbox as case (a); -PrepareOnly runs the REAL gate --prepare (validate_manifest + named-job freshness + ledger write on the ISOLATED temp ledger) and returns before --status/Submit (Invoke-Mode1Execution.ps1 L76).",
+      "exact_command": "powershell -NoProfile -ExecutionPolicy Bypass -File <sandbox>\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath <sandbox>\\models\\pandey_kumar_mode1\\326_case3_factorial_p1\\prep_p1_f11\\final_runtime_v2\\P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json -PrepareOnly",
+      "exit_code": 0,
+      "elapsed_s": 6.1,
+      "timed_out": false,
+      "qsub_invocations": 0,
+      "reservations": 0,
+      "ledger_audits": [],
+      "isolated_ledger_sha256": "168D7E6A20B20CE7F2B480BA8955F457F7151AB7FE0AE4B2FF11FBE737C9611E",
+      "stdout": "TECHNICAL_PREFLIGHT_PASS: datachecks=PASS_BOTH; active jobs=0; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved",
+      "stderr": "",
+      "evidence_file": "scratchpad/a3bounded_063919/case_a_prepareonly_result.json"
+    },
+    "b_tampered_binding_reservation_id": {
+      "verdict": "QUALIFIED",
+      "note": "Single-field tamper in a TEMP copy of the binding (real files untouched; temp binding sha E823E90362230EA7F4CC875BFD907ABFC258985116C85CF40B63522EDFF788C0). Consumed by the REAL n2_execution_guard.py run-watchdog --mandatory-binding (the same pre-launch check the P1 PBS invokes at line 81), with the would-be solver command replaced by a sentinel writer.",
+      "exact_command": "<python> <repo>\\models\\pandey_kumar_mode1\\326_case3_factorial_p1\\prep_p1_f11\\final_runtime_v2\\n2_execution_guard.py run-watchdog --mandatory-binding --work-dir <scratch>\\a3bind_9l1he83h --stdout-log <...>\\wd_stdout.log --sta-path <...>\\P1_F11_SOLVE.sta --inactivity-s 60 --wall-s 120 --exec-record <...>\\exec_record.json --attempt-id p1_f11_solve_binding_tamper --reservation-id RES-M1C3-N2-C0FA67C60757-P1_F11_SOLVE --binding-json <...>\\P1_F11_SOLVE_BINDING.json --expected-reservation-id RES-M1C3-N2-C0FA67C60757-P1_F11_SOLVE --expected-manifest-sha256 C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0 --expected-inp-sha256 13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18 --expected-uel-sha256 CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 --expected-job-id P1_F11_SOLVE --expected-dc-job P1_F11_DC --attempt-inp <...>\\PK_METHOD_C_CASE3_P1_F11.inp --attempt-uel <...>\\f42_mixed_uel.for -- <python> -c \"open(r'<...>\\SENTINEL_MARKER','w').write('LAUNCHED')\"",
+      "exit_code": 45,
+      "elapsed_s": 0.1,
+      "timed_out": false,
+      "fail_closed": true,
+      "solver_launched": false,
+      "solver_sentinel_present_after": false,
+      "exec_record_written": false,
+      "qsub_invocations": 0,
+      "stdout": "{\n  \"authorized\": false,\n  \"reasons\": [\n    \"Runtime binding reservation_id mismatch ('RES-TAMPERED' != 'RES-M1C3-N2-C0FA67C60757-P1_F11_SOLVE')\"\n  ],\n  \"binding\": { ... solve_reservation_id: RES-TAMPERED, manifest_sha256: C0FA67C6..., job_id: P1_F11_SOLVE, dc_job: P1_F11_DC, ... }\n}",
+      "stderr": "",
+      "evidence_file": "scratchpad/a3bounded_063946/case_b_result.json"
+    },
+    "c_missing_prerequisite": {
+      "verdict": "QUALIFIED",
+      "note": "One manifest files{} entry (PK_METHOD_C_CASE3_P1_F11.inp) removed from the mock remote run dir before the REAL preflight; sandbox copies only.",
+      "exact_command": "powershell -NoProfile -ExecutionPolicy Bypass -File <sandbox>\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath <sandbox>\\models\\pandey_kumar_mode1\\326_case3_factorial_p1\\prep_p1_f11\\final_runtime_v2\\P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json -VerifyOnly",
+      "exit_code": 1,
+      "elapsed_s": 5.6,
+      "timed_out": false,
+      "fail_closed": true,
+      "qsub_invocations": 0,
+      "solver_invocations": 0,
+      "solver_sentinel_shim": 0,
+      "stderr": "Technical preflight failed: {\"passed\": false, \"reason\": \"Missing staged file: PK_METHOD_C_CASE3_P1_F11.inp\"}\nAt ...\\scripts\\hpc\\Invoke-Mode1Execution.ps1:57 char:26\n+  if($LASTEXITCODE -ne 0){throw \"Technical preflight failed: $output\"}",
+      "stdout": "",
+      "evidence_file": "scratchpad/a3bounded_064003/case_c_result.json"
+    }
+  },
+  "per_boundary_verdicts": {
+    "manifest_hash_gate (Invoke-Mode1Execution.ps1 L12-15, files{} hashes)": {"verdict": "QUALIFIED", "basis": "case (a) and (c) exercised it; (c) fails closed on a missing staged file"},
+    "technical_preflight_remote_exec (preflight_package49_authorization.check)": {"verdict": "QUALIFIED", "basis": "case (a) rc=0 with TECHNICAL_PREFLIGHT_PASS under mocked qstat/module/ifort/sendmail/curl"},
+    "verifyonly_stop (no submission)": {"verdict": "QUALIFIED", "basis": "case (a): VERIFY_ONLY printed, qsub=0"},
+    "gate_prepare (mode1_execution_gate --prepare, isolated ledger)": {"verdict": "QUALIFIED", "basis": "case (a-extra): rc=0, QUALIFIED_EXECUTION_READY, 0 reservations, no qsub"},
+    "runtime_binding_prelaunch (guard --mandatory-binding)": {"verdict": "QUALIFIED", "basis": "case (b): rc=45, launch blocked, sentinel absent, no exec record"},
+    "preflight_missing_prerequisite": {"verdict": "QUALIFIED", "basis": "case (c): rc=1, qsub=0"},
+    "qsub_safety_gate (.agents/qsub-safety-gate.ps1)": {"verdict": "NOT_EXERCISED", "reason": "requires reaching the reservation/qsub path of Submit-Mode1Batch.ps1; deliberately not invoked in this bounded finalization (no full submission path). Prior-agent evidence covers it only in the repaired-variant mock runs."},
+    "gate_status_and_submit_loop (--status, Submit-Mode1Batch -DryRun and real insert)": {"verdict": "NOT_EXERCISED", "reason": "only reachable after a successful reservation; bounded scope excluded the submission path"},
+    "v2_stage_verify_transaction (P1_V2_STAGE_VERIFY.ps1.proposed)": {"verdict": "NOT_EXERCISED", "reason": "requires the qsub path of the Submit-Mode1Batch V2 insert; known blockers below. Prior-agent repaired-variant evidence exists but was not rerun."},
+    "compute_node_launch (substituted PBS body: B04/anchor/binding/watchdog)": {"verdict": "NOT_EXERCISED", "reason": "no qsub in this bounded run; prior-agent evidence is from a WSL mock compute, never real hardware"},
+    "scheduler_qsub_transport_real_pbs": {"verdict": "BLOCKED", "reason": "zero-PBS rule for this task; never contacted"}
+  },
+  "invocation_counts": {
+    "qsub": 0,
+    "solver_abaqus": 0,
+    "pbs_jobs_consumed": 0,
+    "ssh_to_real_cluster": 0,
+    "powershell_bounded_invocations": 3,
+    "python_bounded_invocations": 1
+  },
+  "remaining_blockers": [
+    "Deployed transport defect: P1_V2_STAGE_VERIFY.ps1.proposed embeds escaped double quotes in remote python -c snippets; PS 5.1 child-hop stripping makes them fail closed. Needs deployment unescape (backslash-quote -> backtick-quote); only the repaired variant passes.",
+    "Deployment defect: the proposed insert invokes P1_V2_STAGE_VERIFY.ps1.proposed via powershell -File; PS 5.1 requires a .ps1 extension (deployment must rename).",
+    "Deployment defect: proposed insert TemplatePath / absolute ManifestPath handling needs adaptation at deploy (Join-Path $repo double-root on absolute input).",
+    "qsub-safety-gate and gate --status not exercised in this bounded run: they need a further bounded run with a reserved isolated ledger (not done here).",
+    "Compute-node launch and V2 stage-verify transaction not exercised in this session; only prior-agent WSL-mock evidence exists.",
+    "Real scheduler/PBS transport cannot be qualified offline (BLOCKED).",
+    "Three expected_dc_* binding fields are UNCONSUMED by the PBS/watchdog (prior-agent finding; DC identities pinned in PBS literals instead)."
+  ],
+  "assumptions": [
+    "The mock SSH/remote FS harness in this directory is the accepted substitute for the real cluster (per task: mocked external boundaries).",
+    "The sandbox copies of scripts differ from production only at the documented boundary points (repo path redirect, gate ROOT redirect, stage-verify deployed-name/unescape), as implemented by the prior harness build_sandbox().",
+    "Prior-agent record content is reported as-is (referenced), not re-vouched."
+  ]
+}

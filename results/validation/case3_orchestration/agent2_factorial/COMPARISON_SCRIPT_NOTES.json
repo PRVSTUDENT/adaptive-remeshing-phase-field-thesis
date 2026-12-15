@@ -1,0 +1,28 @@
+{
+  "record": "COMPARISON_SCRIPT_NOTES_AGENT2_FACTORIAL",
+  "script": "results/validation/case3_orchestration/agent2_factorial/comparison_analysis.py",
+  "run_today_output": "results/validation/case3_orchestration/agent2_factorial/COMPARISON_TODAY.json",
+  "operation": "Offline. 0 PBS. System python (no Abaqus). ODB extraction import-guarded (odbAccess absent offline -> PROXY labelling path exercised honestly).",
+  "functions": {
+    "force_gate(rf2_hold, u2_hold)": "Matched-u gate vs donor terminal RF2=0.4573776125907898 (window [0.4345087, 0.4802465] = +-5%). Donor matching = NEAREST_FRAME terminal (receiver hold u2=0.27180 lies 7.45e-06 mm beyond donor range; nearest frame i=2). Verified: F00 consumed point -> matched_pct -92.0322%, pass=False (reproduces gate row 22).",
+    "odb_energies(odb_path)": "Import-guarded. Offline returns (None, 'ODBACCESS_UNAVAILABLE_OFFLINE...'). Under abaqus python it opens the ODB and lists field outputs (full integration audit still required before scoring). Energy contract when ODB available: elastic/fracture/external integrated from ODB fields (uel_energy_balance pattern); E_fr explosion (~4.6 kNmm) = pre-registered FAIL signature. TODAY: energies are PROXY ONLY.",
+    "frac_energy_proxy(d_gp, w_gp)": "PROXY: sum(Gc*d^2/(2*l0)*w_gp), Gc=0.00228, l0=0.285 (factorial_offline form). NO gradient term, NO elastic energy, NO external work. Labelled PROXY everywhere; never presented as ODB energy. Today values (init state): A0 arms 0.249247; A1 arms 0.243922 (B-independent by construction -- same recip_d both B levels).",
+    "healing (arm_metrics_C21)": "Endpoint-vs-init-reference audit: dd = element-d(init) - donor element-mean d (dmean_q/dmean_t). Reports min dd, counts dd<-1e-7/-1e-4/-1e-3, area-weighted healing sum(max(0,-dd)*area)/sum(area). INIT_FIRSTSTEP zero artifact excluded (donor dmean is the reference, never an INIT frame). A0 init result (F00 deck davg vs donor dmean): min dd -0.10144, n<-1e-3 = 3900, area-weighted 6.92e-04 -- this quantifies the historical recip_d provenance gap at init (see audit M7); F01 identical by clone construction (maxabs element-d diff F00-vs-F01 = 0.0). A1-arm healing vs donor-init DEFERRED (needs containing-donor-element reference; operator-level values exist in C3_TRANSFER_OPERATOR_COMPARISON archived arm). Post-solve healing must use within-cell SDV1 endpoint frames (same definitions).",
+    "crack_front(...)": "Thresholds {0.5,0.9,0.95,0.99} on element d: (i) tip_x_unconnected = max centroid-x with d>=thr; (ii) front_x_connected = max centroid-x over hot elements node-connected to the notch seed set (centroid x<=10 mm). Today (init element-means): connected front exists only at 0.5 (A0 38.03 mm; A1 38.03 mm -- donor tip (37.68,61.63) region); at >=0.9 the element-mean field is node-disconnected from the seed (smoothing breaks contiguity) -> connected=None with n_connected=0, while unconnected tips remain (A0: 64.58/64.29/63.75 mm at 0.9/0.95/0.99 -- severance ligament; A1 smaller). Both numbers reported; post-solve fronts use SDV1 endpoint fields with identical code. Tri/quad split: element-d arms here mix quad+tri (dmean forms); post-solve scoring should split (tri SVARS7 defect).",
+    "contrasts_from_cells / solve_contrasts": "EA=[(Y10-Y00)+(Y11-Y01)]/2; EB=[(Y01-Y00)+(Y11-Y10)]/2; EAB_dod=Y11-Y10-Y01+Y00; EAB=EAB_dod/2 (keys distinct; factor-2 distinguished). Emitted ONLY if Y00..Y11 all present as comparable solve metrics. TODAY: returns NOT_COMPUTABLE_TODAY (only Y00 consumed point exists) -- offline manufactured contrasts are carried separately under offline_operator_contrasts_LABELLED_NOT_C22 with explicit warning, never merged into C22 contrasts. Partials (EB_at_A0/A1, EA_at_B0/B1, JOINT) become available as cells solve; JOINT=Y11-Y00=EA+EB after F11 alone."
+  },
+  "today_mode_coverage": {
+    "F00": "Consumed solve point (CITED RF2/u2) + gate recomputed. Energies PROXY-only (ODB present but odbAccess unavailable offline).",
+    "F01_F10": "Prepared-input arms only (generated decks parsed; init element-d/front/proxy). Solve outcomes NOT AVAILABLE.",
+    "F11": "Prepared NPZ init arms (recip_d front/proxy; h_B1 stats). Solve NOT run (Agent3).",
+    "contrasts_C22_solve": "NOT COMPUTABLE today (gated, by design)."
+  },
+  "future_use": "After each cell solve (own DC+solve envelope; F11 via Agent3): extract Hold-terminal (u2,RF2) via NODE PRINT U2,RF2 / ODB RP999999, run force_gate; integrate ODB energies under abaqus python (label sources); run endpoint healing + crack_front on SDV1 fields per accepted frame; populate cell_solve_metrics and re-run -- solve_contrasts then emits EA/EB/EAB_dod/EAB + partials. No threshold changes post-hoc.",
+  "known_limitations": [
+    "No ODB energy integration offline (guarded stub + honest labelling); elastic/external energies require abaqus python / .sta NODE PRINT audit post-solve.",
+    "A1 init healing deferred (locator reference); A0 init healing conflates recip_d provenance gap (declared in audit) -- post-solve within-cell audits supersede it.",
+    "Crack-front connectivity on INIT element-means breaks at high thresholds (reported as None/0, unconnected tip also reported) -- expected for mean fields; endpoint SDV1 fields are the scoring input.",
+    "d_elem for A0 arms uses deck SOLUTION davg (historical recip_d); A1 arms use NPZ recip_d element-means. Both labelled init-state, not outcomes."
+  ],
+  "master_goal_status": "OPEN (0 PBS consumed)"
+}

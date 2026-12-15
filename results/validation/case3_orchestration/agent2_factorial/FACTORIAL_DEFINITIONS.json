@@ -1,0 +1,65 @@
+{
+  "record": "FACTORIAL_DEFINITIONS_AGENT2_FACTORIAL",
+  "operation": "Offline definitions record. 0 PBS. Companion: F00_COMPARABILITY_AUDIT.json, F01_F10_PREPARATION_RECORD.json (same directory). Task naming: A0=same mesh identity transfer; A1=changed receiver (F11 mesh cb5da6cb...); B0=convex-clamp trial transfer (orchestrator); B1=parent-max (factorial_offline definition).",
+  "design": {
+    "question": "At the C21->C22 severance state (donor RF2 0.457378 kN @ u2 0.27179256), historical same-mesh restart collapses (Hold RF2 0.036443, -92.03%). Is the collapse driven by mesh change (A), history-transfer operator (B), their interaction, or neither (restart/pinning/representation/physical class)? 2x2 factorial with F00 consumed, F01/F10 now deck-generated offline (Agent 2), F11 prepared by Agent3 (solve pending).",
+    "factors": {
+      "A_mesh_transfer": {
+        "A0": "Same-mesh identity transfer: receiver mesh == donor C21 mesh bitwise (26611 elems 26000q+611t, 26565n+RP, econ_conn/ncoords/nlabels/econ_types equal). No GP-location mapping loss; B0 reduces to identity on quads. F00 (historical) and F01 use A0.",
+        "A1": "Changed-mesh transfer: receiver is a fresh remesh (new connectivity/coords); GP-location transfer required for every field. THE A1 mesh for the C22 2x2 is frozen as the F11 mesh: phys sha256 CB5DA6CBE74A6E3E2402DA22BF16543EFFE9ED89441C7DDE6140ABE28E0CA7E7 (22081 nodes, 21609 quads + 430 tris = 22039 physical, 86866 receiver GPs, 66117 layered in deck; generated at donor-only tip (37.6821442, 61.6290245) via generate_case3_adaptive_corridor_mesh.py; min detJ 0.0010809, max aspect 5.424, 0 negative areas; GP coverage 86866/86866 = 100%, fallback 0). F10 MUST reuse this exact phys hash or the A1 pairing breaks. F10 deck (Agent 2) assembled on this phys; HEAD byte-identical to F11 deck."
+      },
+      "B_history_operator": {
+        "B0": "Existing convex-clamp linear interpolation of TRIAL-PROXY GP history (orchestrator transfer_gp_history, limiter_mode='convex_clamp'; faithful equivalent factorial_offline.transfer_gp_B0). Quad host: H_raw = sum_k M_k(xi,eta) H_k, M_k = 0.25*(1+3 xi_k xi)*(1+3 eta_k eta) at donor 2x2 GPs (QUAD_GP_LOCAL order GP1..4 = (-q,-q),(q,-q),(q,q),(-q,q), q=1/sqrt(3)); clamp to [min_k H_k, max_k H_k] of host; floor 0. Tri host (orchestrator code): mean of (eid,1..3) lookups -- with single-GP tri dict this is ht/3 (DEFECT, see audit M6); factorial_offline B0 tri = mean of host GPs = ht. Receiver-tri branch (orchestrator): centroid GP, host mean floored at 0. Slit flank isolation (x<=10: above/below y=70), bbox pre-filter, nearest-centroid fallback with clamped map; coverage must be 100% contained (fallback flagged). B0 is the historical production operator.",
+        "B1": "Conservative parent-max (factorial_offline.transfer_gp_B1): H_new(receiver GP) = max{H_donor(gp) : gp in containing donor element} (nearest-element fallback if outside). Never below parent max, never above it (H_new is itself a donor GP value); donor peak preserved exactly (H_max_reduction=0 within-parent by construction; global peak preserved iff some receiver GP lands in the peak parent -- true for F11/F01 here). Cost: upward bias elsewhere in parent (overshoot vs smooth truth) -- measured, pre-registered, no clipping. On A0, B1 replaces each quad GP by its element max (pure element-max bias: manufactured overshoot 3.8414, H_err_l2 0.1156; on real donor hq: 25993/26000 quad elements change, 72.9% of quad GPs change, overshoot max +621.837, H_l2 6.715 -- computed by Agent 2). B1 variant 'max-clamp nodal' (factorial_offline.transfer_gp_B1_variant_maxclamp_nodal) is a comparison variant ONLY, not a factorial level."
+      },
+      "held_constant_across_B_within_each_A": "Nodal (u,d) transfer algorithm: orchestrator transfer_nodal_fields (isoparametric quad, clamped natural coords for weights; tri barycentric sum-normalised; slit flank isolation; recip_d bound clip[0,1] internal to that function). Factor B varies ONLY GP history H values. Structured consequence: EB for u/d metrics is ~0 by construction (nonzero EB there = implementation leakage). Donor (NPZ B48854FA... TRIAL-PROXY), UEL (CE8D...), deck controls (Hold 0.2718 + RIKS->0.2818), SOLUTION stateless layout (assemble_coupled_deck sv[18]), and d representation (GP-mean/element-mean reconstruction as labelled; F01 clones historical recip_d bit-for-bit) are held fixed. Changing any held item under the same cell id invalidates the cell.",
+      "cells": {
+        "F00_A0B0": "Y00. CONSUMED historical C22 (job 1425070). Deck 705430A5..., hold -92.03% FAIL. Qualified comparable (audit verdict).",
+        "F01_A0B1": "Y01. Original C21 mesh + B1 SOLUTION GP values. Deck GENERATED offline by Agent 2 (f01_..., sha256 in preparation record): verbatim F00 clone, h-tokens only (quad parent-max; tri ht defect-fix). Solution outcome: NOT AVAILABLE (needs own DC+solve envelope).",
+        "F10_A1B0": "Y10. F11 mesh CB5DA6CB... + B0 GP values. Deck GENERATED offline by Agent 2 (f10_..., sha256 in preparation record): orchestrator-assembled, recip_d/u verbatim F11, h_B0 verbatim NPZ. Outcome: NOT AVAILABLE (own DC+solve envelope).",
+        "F11_A1B1": "Y11. F11 mesh + B1. PREPARED by Agent3 (deck 13750172..., DC PASS 1428701, solve NOT run). Outcome: NOT AVAILABLE.",
+        "FREF": "Uninterrupted continuation control (no restart/transfer). AUTHENTIC BLOCKED (no .res/.pac/.sim; CE8D ignores LRESTART, LOP0 wipes COMMON). R1 replay / R2 diagnostic-UEL / R3 accept-unavailable -- orthogonal axis, NOT a 2x2 cell, does not enter EA/EB/EAB."
+      }
+    },
+    "solution_svar_layout": "assemble_coupled_deck *INITIAL CONDITIONS, TYPE=SOLUTION (Layer-1 Phase UEL, VARIABLES=18): quad sv = [d,d,d,d, h1,h2,h3,h4, h1,h2,h3,h4, d,d,deg,h1,0,0] (deg=(1-davg)^2+1e-7, davg=element-mean recip_d); tri sv = [d,d,d,0, h1,h1,h1,h1,h1, 0,0,0, d,d,deg,h1,0,0]. Factor B changes ONLY h-slots (idx 4..11,15 quad; 4..8,15 tri). Tri SVARS7 dual-meaning defect (B4 in campaign records) present in all cells -- quad/tri split reporting mandatory.",
+    "fixed_donor_identity": "C21 Step-2-Advance inc7 frame i=2, fv=0.043562501668930054, u2=0.27179256081581116, RF2=0.4573776125907898; NPZ B48854FAE664B81FB9FC1EB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6 (962641 B): u(26566,2) authentic nodal mech; d_nodes(26566,) [0,1.0012669] = incident element-mean reconstruction (verified == SDV1-mean incident mean exactly; NOT DOF3); dmean_q(26000,)/dmean_t(611,) element-mean SDV1; hq(26000,4) max 1373.4825439453125 / ht(611,) max 303.24871826171875 = SDV2 TRIAL proxy (element-mean == SDV16_mean). Malformed 70-char digest in C3_C22_CAUSAL_ISOLATION.json corrected via P1_DONOR_HASH_CORRECTION.json -- use B48854FA... only. Donor ODB 7398D57A... (55772212 B), donor deck F820C070... (11574064 B) CITED/recomputed.",
+    "uel_pin": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 (models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for, 29722 B, 907 lines). Hash mismatch on any cell = INVALID.",
+    "controls": "Step-1-Hold *STATIC,INC=100, N_RP DOF2=0.2718 (CONST_HOLD amplitude; donor exact 0.27179256081581116 at deck %.4f precision); Step-2-Advance *STATIC,RIKS 0.002,1.0,1e-14,0.05,1.0 (LPF max 1.0), OP=MOD N_RP DOF2=0.2818. Step blocks byte-identical F00/F11 (F01 inherits verbatim; F10 assembler-generated -- semantic-diff TAIL identical).",
+    "labelling": "Every C22 cell: donor state TRIAL-PROXY (SDV2 terminal-frame inference), d representation reconstructed (NOT authentic DOF3). Authentic committed H: NOT AVAILABLE. Results must never be quoted as committed-history validation. Offline manufactured/archived EA/EB/EAB (C3_TRANSFER_OPERATOR_COMPARISON.json) are operator validations, NOT C22 contrasts."
+  },
+  "contrasts": {
+    "cell_means": {"Y00": "F00 metric", "Y01": "F01 metric", "Y10": "F10 metric", "Y11": "F11 metric"},
+    "EA": "[(Y10-Y00)+(Y11-Y01)]/2  -- mesh effect averaged over B levels (task form; algebraically =(Y10+Y11-Y00-Y01)/2).",
+    "EB": "[(Y01-Y00)+(Y11-Y10)]/2  -- history-operator effect averaged over A levels (task form; =(Y01+Y11-Y00-Y10)/2).",
+    "EAB_dod": "Y11-Y10-Y01+Y00  -- difference-of-differences (interaction, unnormalised).",
+    "EAB": "EAB_dod/2 = (Y00+Y11-Y01-Y10)/2  -- normalised interaction. EAB_dod and EAB differ by factor 2 and MUST be distinguished by name in every output (campaign records: factorial_offline.contrasts() reports normalised EAB=(Y00+Y11-Y01-Y10)/2; C3_FACTORIAL_DESIGN.json likewise).",
+    "partials": {
+      "EB_at_A0": "Y01-Y00 (needs F01)",
+      "EB_at_A1": "Y11-Y10 (needs F10; production-relevant B contrast on remesh)",
+      "EA_at_B0": "Y10-Y00 (needs F10)",
+      "EA_at_B1": "Y11-Y01 (needs F01)",
+      "JOINT_diagonal": "Y11-Y00 = EA+EB (F11 alone vs F00; confounded A+B, no attribution)"
+    },
+    "computability_rule": "EA/EB/EAB (full) computable ONLY with all four comparable C22 solve cells (F00 consumed + F01+F10+F11 solved under identical donor/mesh(es)/UEL/controls/state definitions). Today: offline arms only (prepared-input metrics + operator validations) -- comparison_analysis.py labels them OFFLINE/PREPARED and refuses to emit C22 solve contrasts. Contrasts are DESCRIPTIVE effect sizes (one unreplicated cell each): no inference, no p-values, no CIs.",
+    "today_status": {
+      "Y00_solve": "AVAILABLE (consumed FAIL)",
+      "Y01_solve": "NOT AVAILABLE (deck generated offline; DC+solve pending separate envelope)",
+      "Y10_solve": "NOT AVAILABLE (deck generated offline; DC+solve pending)",
+      "Y11_solve": "NOT AVAILABLE (deck prepared + DC PASS; solve pending Agent3 Decision A/B + V2 deployment)",
+      "EA_EB_EAB_C22_solve": "NOT COMPUTABLE today (only joint Y11-Y00 will exist after F11 solve; full set needs F01+F10+F11)"
+    }
+  },
+  "acceptance_gates": {
+    "hold_force_gate": "Receiver Step-1-Hold terminal RF2 at matched u2 within +-5% of donor-matched RF2 0.4573776125907898 kN => [0.4345087, 0.4802465] kN (rounded [0.434509, 0.480247] in campaign records). Donor-interpolated at receiver hold u2 (0.27180; donor point beyond range by 7.45e-06 mm -> NEAREST_FRAME i=2 rule). Pre-registered, unchanged; no post-hoc threshold negotiation.",
+    "validity_gates": "Datacheck PASS (ANALYSIS DATACHECK COMPLETE, 0 errors) on the exact deck/UEL hashes solved; GP coverage 100% contained (fallback 0 for F11 mesh; F01 trivially 100% identity); deck/UEL hash identity; else INVALID (not evidence). Solver failure/cutback exhaustion/DOF3 divergence = INCOMPLETE_DIAGNOSTIC, never physical evidence.",
+    "energy_signature": "E_fr explosion (~4.6 kNmm vs E_el ~0.0007 in V2/V3 collapse) = FAIL signature (pre-registered). Energies from ODB fields when available; otherwise PROXY-labelled (see comparison script notes).",
+    "healing": "Within-cell SDV1 endpoint audit (min dd, counts beyond 1e-7/1e-4/1e-3, area-weighted); INIT_FIRSTSTEP zero artifact never used as baseline. Transfer-handoff healing where applicable.",
+    "crack_front": "Thresholds d >= {0.5, 0.9, 0.95, 0.99} connectivity/tip-front position per accepted frame (element SDV1-mean / declared nodal representation; quad/tri split)."
+  },
+  "evidence_hierarchy": "Strict reuse rule: reusable AS a named cell ONLY if donor+mesh+UEL+deck controls+state definitions ALL identical (hash-equal). V1/V2/V3 same-mesh reconstructions, prospective C02->C03, parity tests, manufactured/archived offline cells: mechanism/analogue evidence ONLY, never cell substitutes, no reruns as-is.",
+  "orchestrator_identity": {
+    "assembly": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py sha256 18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1; scripts/remeshing copy sha256 9DDE7BB884DF2D822F675BB763A498DF9597F86E37A04366C081D5608FA7AA7D (cited in C3_FACTORIAL_DESIGN). transfer_nodal_fields / transfer_gp_history / assemble_coupled_deck / parse_physical_inp byte-identical between copies (verified).",
+    "b1_definition_source": "results/validation/case3_factorial_campaign/factorial_offline.py transfer_gp_B1 (parent-max); B0 faithful equivalent transfer_gp_B0. F11 B1 array reproduced EXACTLY (maxabs 0.0) by this locator on the real donor->F11-mesh transfer."
+  },
+  "master_goal_status": "OPEN (0 PBS consumed by this record)"
+}

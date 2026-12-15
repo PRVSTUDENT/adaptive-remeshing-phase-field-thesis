@@ -1,0 +1,146 @@
+{
+ "record": "F01_F10_PREPARATION_RECORD_AGENT2_FACTORIAL_OFFLINE",
+ "operation": "Offline deck generation only. 0 PBS, 0 solves, 0 datachecks, 0 SSH, 0 Abaqus. Writes confined to models/pandey_kumar_mode1/326_case3_factorial_p1/ (f01_/f10_ files) and results/validation/case3_orchestration/agent2_factorial/. Agent3 final_runtime_v2 and prospective_prep untouched (read-only). Generated decks are MANIFEST-READY (hashes recorded); executed-copy staging is a later, separately authorized step -- NOT performed here. No submission authorized by this file.",
+ "objective": "Prepare the two missing 2x2 cells: F01 (A0B1: original C21 mesh + parent-max SOLUTION GP values) and F10 (A1B0: F11 mesh cb5da6cb... + existing-operator B0 GP values), each single-variable vs its pair (F00 / F11 respectively).",
+ "definitions_ref": "FACTORIAL_DEFINITIONS.json (same directory): A0=same-mesh identity transfer; A1=changed receiver (F11 mesh sha256 CB5DA6CB...); B0=convex-clamp trial transfer (orchestrator transfer_gp_history); B1=parent-max (factorial_offline transfer_gp_B1).",
+ "inputs": {
+  "donor_npz": {
+   "path": "results/validation/case3_c22_parallel_investigation/case3_cycle21_authenticated_donor.npz",
+   "sha256": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6",
+   "bytes": 962641
+  },
+  "audit21": {
+   "path": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/data/cycle21_audit.npz",
+   "sha256": "440EA784367B7498590DFC5EE492C4841A4826F2D728A158D654E37ECBE6B7D0",
+   "bytes": 2073732
+  },
+  "deck_F00_hist": {
+   "path": "results/validation/case3_c22_parallel_investigation/PK_METHOD_C_CASE3_CYCLE22.inp",
+   "sha256": "705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E",
+   "bytes": 11574064
+  },
+  "deck_F11": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/PK_METHOD_C_CASE3_P1_F11.inp",
+   "sha256": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18",
+   "bytes": 9719599
+  },
+  "phys_F11": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/PK_METHOD_C_CASE3_P1_F11_PHYS.inp",
+   "sha256": "CB5DA6CBE74A6E3E2402DA22BF16543EFFE9ED89441C7DDE6140ABE28E0CA7E7",
+   "bytes": 1565239
+  },
+  "npz_F11_fields": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_transferred_fields.npz",
+   "sha256": "7454BC0F8770890520A702CDD54D41E6C3CAB4865E333CCAFFC079192EC547EA",
+   "bytes": 3487846
+  },
+  "orchestrator": {
+   "path": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+   "sha256": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1",
+   "bytes": 105124
+  },
+  "uel_290": {
+   "path": "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for",
+   "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+   "bytes": 29722
+  }
+ },
+ "F01_A0B1": {
+  "construction": "Surgical line/token clone of historical F00 deck 705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E: ONLY *INITIAL CONDITIONS, TYPE=SOLUTION* h-tokens rewritten (quad slots 5-8,9-12,16 := element max of donor hq replicated; tri slots 5-9,16 := ht single value). All other bytes verbatim (nodes/conn/coords, d-tokens incl. historical recip_d davg + deg, steps/BCs/output). Rationale for clone-vs-reassemble: historical F00 recip_d is NOT reproducible from the authenticated NPZ (davg max dev 0.0561; LSDR-inverse rms dev 0.0074 -- see F00_COMPARABILITY_AUDIT.json \u00a7recip_d_provenance). Reassembling from NPZ d_nodes would change a second factor and invalidate the F01-vs-F00 contrast. The clone preserves the historical nodal route EXACTLY.",
+  "documented_deviation_tri_defect_fix": "Historical F00 tri h = ht/3 (orchestrator transfer_gp_history tri branch averages (eid,1..3) with missing (eid,2),(eid,3) defaulting to 0 -- verified offline: identity transfer reproduces ht/3 exactly). F01 writes ht (the single donor tri GP value), i.e. the parent-max-correct tri value. This is a change IN the B-factor values on tri cards only (611 cards); it is declared here and in the audit. Alternative (preserve ht/3) would bake a known operator defect into the B1 cell and confound B1-on-tri with the defect. Quad cards (26000) are unaffected by this choice. Tri-split reporting remains mandatory.",
+  "mesh": "C21 bitwise (inherited verbatim from F00 deck; audit cycle21==cycle22 econ_conn/ncoords/nlabels equal, deck NODE..SOLUTION section byte-identical C21-deck vs C22-deck -- see audit). Standalone PHYS file: NOT GENERATED (mesh identity is the embedded F00 deck mesh section; a standalone PHYS extraction would be a new artefact -- staging step may extract it from the F00 deck U1/U3 layers if needed).",
+  "donor": "C21 Step-2-Advance inc7 frame i=2 (fv 0.043562501668930054, u2 0.27179256081581116, RF2 0.4573776125907898), NPZ B48854FA... TRIAL-PROXY labelled (SDV2 terminal frame; never committed export).",
+  "uel_required": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 (not staged by this offline prep; executed-copy staging must pin this hash).",
+  "controls": "Inherited verbatim from F00 deck: Step-1-Hold *STATIC INC=100 N_RP DOF2=0.2718 (CONST_HOLD); Step-2-Advance *STATIC,RIKS 0.002,1.0,1e-14,0.05,1.0 OP=MOD N_RP DOF2=0.2818.",
+  "generation_stats": {
+   "n_quad_cards_rewritten": 25993,
+   "n_quad_tokens_changed_at_print_precision": 171127,
+   "n_tri_cards_rewritten": 611,
+   "max_quad_h_delta": 621.8371861328126,
+   "seconds": 2.3
+  },
+  "deck": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/f01_PK_METHOD_C_CASE3_P1_F01.inp",
+   "sha256": "3692B9A516613C508B6E7572EBFECB2A0E9533871056DC9F090EB2063BC6C2CD",
+   "bytes": 11574064
+  },
+  "fields_npz": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/f01_transferred_fields.npz",
+   "sha256": "9C0D9D53D866D6258A0A75043A4923CE747B551CB4FA7E3B14BB296B9D6D70AF",
+   "bytes": 975949,
+   "note": "Manifest-ready arrays (hq parent-max, hq B0, ht, ht/3 hist). recip_d_vals in this NPZ is the NPZ d_nodes (documented route) and is NOT the deck's historical recip_d; the DECK is authoritative for the cell. Staging must copy the deck, not rebuild from this NPZ."
+  },
+  "parseback_verification": {
+   "quad_h_vs_parentmax_maxabs": 4.3945312427240424e-05,
+   "tri_h_vs_ht_maxabs": 1.7382812416144588e-06,
+   "non_h_tokens_vs_F00_maxabs": 0.0,
+   "note": "Parse-back tolerance is deck print precision (%14.7e, ~1e-7 relative); maxabs over H~1373 values is expected ~5e-05. non_h_tokens must be 0.0 (verbatim clone)."
+  }
+ },
+ "F10_A1B0": {
+  "construction": "Orchestrator assemble_coupled_deck (models/.../290_method_c_case3 copy, sha256 in inputs; transfer/assemble functions byte-identical to scripts/remeshing copy 9DDE7BB8...) on receiver_phys_inp = F11 phys (CB5DA6CB...), recip_d = F11 recip_d verbatim (NPZ 7454BC0F...), recip_u recorded verbatim in fields NPZ below, recip_h_gp = h_B0_vals verbatim from the same NPZ (the recorded orchestrator convex-clamp B0 output at F11 make). donor_u2=0.27179256081581116 (deck %.4f -> 0.2718), target_u2=0.2818, cycle_idx=22. Independent offline reproduction of the NPZ B0 array via orchestrator transfer_gp_history agrees to max 2.5e-04 (3/86866 GPs: (20417,3),(19511,3),(20524,1) differ by 1.0e-04..2.5e-04 -- locator tie-break/Newton-path sensitivity at near-tie hosts; logged in audit). The NPZ array is used verbatim so F10-vs-F11 is bit-exact single-variable in GP values.",
+  "mesh_single_variable_proof": "Same phys file path + sha256 CB5DA6CB... as F11; assembled deck HEAD (pre-SOLUTION) byte-identical to shipped F11 deck (semantic diff HEAD identical=true). Receiver connectivity/coords/donor/nodal transfer EXACTLY as F11; only GP history operator differs (B0 vs B1 values).",
+  "donor": "Same fixed donor identity as F01/F11 (C21 inc7 i=2, NPZ B48854FA..., TRIAL-PROXY).",
+  "uel_required": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 (staging pin; not staged here).",
+  "controls": "Step-1-Hold *STATIC INC=100 N_RP DOF2=0.2718; Step-2-Advance *STATIC,RIKS 0.002,1.0,1e-14,0.05,1.0 OP=MOD N_RP DOF2=0.2818 -- byte-identical step blocks to F11 deck (assembler-generated; verified by semantic-diff TAIL identical=true, which includes the step blocks).",
+  "generation_stats": {
+   "f11_replica_byte_identical": true,
+   "f11_replica_sha": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18",
+   "f11_shipped_sha": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18",
+   "seconds": 2.0
+  },
+  "deck": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/f10_PK_METHOD_C_CASE3_P1_F10.inp",
+   "sha256": "5BDD4AF7B652AEC88628086ECA33FE1A23CBE0807D9A51A22D2D22FE3EC2876E",
+   "bytes": 9719599
+  },
+  "fields_npz": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/f10_transferred_fields.npz",
+   "sha256": "5AE0635A543B37DC58F98E97F2B5B570D8A6D9C9B0A504A893417F6A8E70C779",
+   "bytes": 1495702,
+   "note": "Manifest-ready: recip_d/u copied verbatim from F11 NPZ; h_B0_vals copied verbatim; h_B1_vals_ref retained for contrast audit. Executed-copy staging must copy the assembled deck (hash above), not rebuild."
+  },
+  "parseback_verification": {
+   "h_vs_npz_B0_maxabs": 4.3945312427240424e-05,
+   "non_h_tokens_vs_F11_maxabs": 0.0,
+   "note": "Tolerance is deck print precision. non_h_tokens must be 0.0."
+  }
+ },
+ "semantic_diffs": {
+  "F00_vs_F01": {
+   "label_a": "F00_historical",
+   "label_b": "F01_parentmax",
+   "lines_a": 186370,
+   "lines_b": 186370,
+   "differing_lines_total": 73306,
+   "solution_block_differing_lines": 73306,
+   "solution_block_lines_a": 79834,
+   "solution_block_lines_b": 79834,
+   "head_identical": true,
+   "tail_identical": true,
+   "diff_txt": "results/validation/case3_orchestration/agent2_factorial/semantic_diff_F00_vs_F01.txt"
+  },
+  "F11_vs_F10": {
+   "label_a": "F11_parentmax",
+   "label_b": "F10_existingB0",
+   "lines_a": 154454,
+   "lines_b": 154454,
+   "differing_lines_total": 63230,
+   "solution_block_differing_lines": 63230,
+   "solution_block_lines_a": 66118,
+   "solution_block_lines_b": 66118,
+   "head_identical": true,
+   "tail_identical": true,
+   "diff_txt": "results/validation/case3_orchestration/agent2_factorial/semantic_diff_F11_vs_F10.txt"
+  }
+ },
+ "single_variable_proofs": {
+  "F01_vs_F00": "HEAD identical AND TAIL identical AND non-h SOLUTION tokens identical (parse-back 0.0); ONLY h tokens differ (quad parent-max replication + tri defect-fix ht). d-avg/deg tokens verbatim.",
+  "F10_vs_F11": "HEAD identical AND TAIL identical AND non-h SOLUTION tokens identical (parse-back 0.0); ONLY h tokens differ (B0 vs B1 values). Mesh phys hash identical (CB5DA6CB...)."
+ },
+ "staging_readiness": {
+  "status": "MANIFEST-READY (hashes recorded above). Executed-copy staging (copy deck+UEL CE8D into a run dir, fresh datacheck, then solve) NOT performed here; each cell needs its own Decision-A envelope (1 DC + 1 solve). F11 solve remains Agent3-owned (deck 13750172... DC PASS 1428701; solve NOT run). This prep does not touch Agent3 final_runtime_v2 outputs.",
+  "pbs_consumed_by_this_prep": 0
+ },
+ "runtime_s_total": 6.7
+}

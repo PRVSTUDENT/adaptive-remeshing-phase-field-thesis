@@ -1,0 +1,55 @@
+{
+  "record": "B45K_STATUS_READONLY_V1",
+  "agent": "agent4_b45k",
+  "mode": "READ_ONLY (single guarded qstat query; 0 submissions, 0 kills, no PAD, no bridge)",
+  "job_id": "1428728.mmaster02",
+  "job_name": "C3_B45K_RIKS_DC",
+  "state": "F",
+  "state_meaning": "Finished",
+  "substate": "92",
+  "exit_status": 0,
+  "resources": {
+    "queue": "normal_imfdfkmq",
+    "exec_host": "mnode105/0",
+    "exec_vnode": "(mnode105[0]:ncpus=1:mem=16777216kb)",
+    "resource_list": {
+      "ncpus": 1,
+      "nodect": 1,
+      "mem": "16gb",
+      "walltime": "02:00:00",
+      "place": "free",
+      "select": "1:ncpus=1:mem=16gb"
+    },
+    "resources_used": {
+      "walltime": "00:00:23",
+      "cput": "00:00:15",
+      "cpupercent": 62,
+      "mem": "779812kb",
+      "vmem": "186260kb",
+      "ncpus": 1
+    },
+    "requested_walltime": "02:00:00",
+    "eligible_time": "03:56:26",
+    "estimated_start_time_at_query": "Tue Dec 15 09:02:48 2026",
+    "timestamps": {
+      "ctime": "Mon Dec 14 21:22:40 2026",
+      "qtime": "Mon Dec 14 21:22:40 2026",
+      "stime": "Tue Dec 15 01:19:03 2026",
+      "obittime": "Tue Dec 15 01:19:33 2026",
+      "mtime": "Tue Dec 15 01:19:34 2026"
+    },
+    "run_count": 1,
+    "rerunable": false,
+    "output_path": "mlogin01.cluster:/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/submit_C3_B45K_RIKS_DC.log",
+    "error_path": "mlogin01.cluster:/home/pr21vyci/C3_B45K_RIKS_DC.e1428728",
+    "submitted_pbs": "submit_C3_B45K_RIKS_DC_FINAL.pbs",
+    "comment": "Job run at Tue Dec 15 at 01:19 on (mnode105[0]:ncpus=1:mem=16777216kb) and finished"
+  },
+  "interpretation_caution": "job_state=F with Exit_status=0 and 23 s of walltime is NOT evidence of a completed RIKS solve. A 23-second run against a 2-hour request is consistent with an early abort, a datacheck-only run, or an input-processor failure that exited 0. The PBS comment/Exit_status must not be read as solve success; the remote .dat/.msg/stdout/exec_record for attempts/c3b45k_riks_dc_1428728.mmaster02 have NOT been harvested and no such fixtures exist locally (see HARVEST_SCRIPT_AUDIT.json fixtures_availability).",
+  "observed_at": "2026-12-15T08:43:48+01:00",
+  "observed_via": "Invoke-GuardedSsh.ps1 -RemoteCommand \"qstat -xf 1428728.mmaster02\" (one query, not polled again)",
+  "never_resubmit": true,
+  "submission_budget": "one submission, already consumed by 1428728; no resubmission of 1428728 is permitted under any outcome",
+  "pbs_queries_this_task": 1,
+  "pbs_submissions_this_task": 0
+}

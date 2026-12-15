@@ -1,0 +1,35 @@
+{
+  "record": "C07_DC_READINESS_CHECKLIST",
+  "operation_id": "HND-C22R-C07CLOSE-20261215-001",
+  "revision": "V2 (supersedes CE95CD11...; the V1 'Reservation RES-C3PROSP-C07-DC-325 bound' PASS was inverted and is withdrawn)",
+  "verdict": "NOT_DC_READY",
+  "submit_instruction": "DO NOT SUBMIT by Agent 1. 0 PBS this operation. Coordinator may submit exactly one DC (1 CPU / 16 GB / 1 h, detector DISABLED) only after the controller accepts the R2 manifest and the listed scientific gates are resolved or waived.",
+  "pbs_this_operation": 0,
+  "pbs_when_activated": 1,
+  "execution_package_ready": true,
+  "checks": [
+    {"item": "Job C3_PROSP_C07_DC datacheck-only, solve_authorized=false", "status": "PASS"},
+    {"item": "1 CPU / 16 GB / 1 h (PBS + manifest agree)", "status": "PASS"},
+    {"item": "Detector DISABLED", "status": "PASS"},
+    {"item": "Deck 684895229605EB... unchanged", "status": "PASS"},
+    {"item": "Mesh 0BE1B66C... 16335 el unchanged", "status": "PASS"},
+    {"item": "UEL CE8D5EDC... unchanged", "status": "PASS"},
+    {"item": "Reservation consumed at runtime from M1_MC_C3_DC_BINDING.json (no hardcode)", "status": "PASS (sentinel: genuine 1 launch, tampered 0)"},
+    {"item": "Executed-copy verification of deck/UEL/guard/notifications before launch", "status": "PASS (c07_prelaunch_verify.py, exit 89)"},
+    {"item": "Isolated per-attempt staging (no shared RUN_DIR overwrite)", "status": "PASS (attempts/<id>/stage + exclusive flock)"},
+    {"item": "New immutable superseding manifest R2 bound to C07CLOSE", "status": "PASS (9F765CFD..., gate validate_manifest PASS)"},
+    {"item": "Old manifest C0AAB3F7 / 4BDD9518 preserved untouched", "status": "PASS"},
+    {"item": "Validated Decision A file present locally", "status": "PASS (found and read)"},
+    {"item": "Controller acceptance of R2 manifest hash", "status": "PENDING (coordinator/controller)"},
+    {"item": "Remote RUN_DIR staged with R2 bytes", "status": "PENDING (coordinator)"},
+    {"item": "L01 no-healing established", "status": "NOT ESTABLISHED (quantified: min dd -0.0176, area-weighted healing <= 6.03e-6)"},
+    {"item": "L02 C06 energy continuity", "status": "MISSING EVIDENCE (no energy tables in C06 DAT; no ODB extraction offline)"},
+    {"item": "Donor LPF at inc269 equals 1.00", "status": "DISCREPANCY (STA 0.001778 / DAT 1.001 as printed)"}
+  ],
+  "blockers": [
+    "B1 controller acceptance of manifest 9F765CFD... and reservation RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC",
+    "B2 remote staging of R2 execution package",
+    "B3 scientific gates L01/L02 must be resolved or explicitly waived by the reviewer",
+    "B4 donor LPF discrepancy acknowledged"
+  ]
+}

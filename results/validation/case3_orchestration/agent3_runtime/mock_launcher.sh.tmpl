@@ -1,0 +1,20 @@
+#!/bin/bash
+# Agent3 mock launcher template (mock_guarded_ssh.ps1 bakes literal drvfs paths in).
+# Runs in WSL (non-chroot) to dispatch remote_fs.py with file-based payloads.
+# Placeholders __STATE_WSL__ / __REMOTE_PY_WSL__ replaced by mock at launch time.
+STATE_WSL="__STATE_WSL__"
+REMOTE_PY="__REMOTE_PY_WSL__"
+export A3_STATE_DIR="$STATE_WSL"
+A3_FAULT_JSON="$(cat "$STATE_WSL/fault.json" 2>/dev/null)"
+[ -z "$A3_FAULT_JSON" ] && A3_FAULT_JSON='{}'
+export A3_FAULT_JSON
+export A3_WSL_MODE="$(cat "$STATE_WSL/wsl_mode.txt" 2>/dev/null)"
+if [ "$A3_WSL_MODE" = "upload" ]; then
+  # wsl_src.txt holds a Windows-style path; convert with wslpath.
+  SRC_WIN="$(cat "$STATE_WSL/wsl_src.txt")"
+  export A3_WSL_SRC="$(wslpath -a "$SRC_WIN")"
+  export A3_WSL_DST="$(cat "$STATE_WSL/wsl_dst.txt")"
+else
+  export A3_WSL_CMD_FILE="$STATE_WSL/last_remote_command.txt"
+fi
+exec python3 "$REMOTE_PY"

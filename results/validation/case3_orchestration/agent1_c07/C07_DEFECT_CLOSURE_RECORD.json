@@ -1,0 +1,182 @@
+{
+ "record": "C07_DEFECT_CLOSURE_RECORD",
+ "operation_id": "HND-C22R-C07CLOSE-20261215-001",
+ "iteration": "iter39 conditional Decision A (offline closure)",
+ "agent": "Agent 1 (adaptive continuation), model muse-ember-1.1",
+ "repo_head_at_start": "0b4cc80a9",
+ "pbs_this_operation": 0,
+ "submitted": false,
+ "scope_guardrails": {
+  "receiver_regenerated": false,
+  "deck_sha256_prefix_required": "68489522",
+  "deck_sha256_after": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+  "deck_bytes_touched": false,
+  "mesh_bytes_touched": false,
+  "uel_bytes_touched": false,
+  "c06_rerun": false,
+  "writes_outside_agent1_dirs": false,
+  "write_dirs": [
+   "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/ (Agent-1 dir, manifest/binding-only)",
+   "results/validation/case3_orchestration/agent1_c07/ (deliverables)"
+  ]
+ },
+ "decision_a_source_note": {
+  "validated_response_file": "NOT FOUND locally: glob **/*C07CLOSE*, grep C07CLOSE-20261215 in project_coordination/, and *C07* listing of project_coordination/bridge_thesis_review/ (659 files) all returned no HND-C22R-C07CLOSE-20261215-001 validated response at HEAD 0b4cc80a9.",
+  "interpretation": "Task statement is the authoritative instruction for this offline closure; defect list derived independently from prospective_prep C07 authorization/manifest/PBS + landing V2 commit 0b4cc80a9 diff (and 961e8635d generation commit), cross-checked against n2_execution_guard.py requirements and the passing C06 precedent (1428704/1428721). Coordinator must confirm closure matches the bridge Decision A text before submitting the single DC.",
+  "status": "ASSUMPTION_RECORDED"
+ },
+ "defects": [
+  {
+   "id": "D-01",
+   "name": "Reservation-binding absent from manifest",
+   "severity": "BLOCKING for strict datacheck receipt",
+   "locations": [
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C07_AUTHORIZATION.json (pre-closure: no reservation_id field anywhere; jobs[0] had no reservation binding)",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/n2_execution_guard.py verify_hpc_datacheck_strict(): raises 'Missing/empty mandatory DC reservation_id' if reservation_id empty, and 'DC binding reservation_id mismatch' when dc_binding_path supplied",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/submit_C3_PROSP_C07_DC.pbs:49 passes --reservation-id RES-C3PROSP-C07-DC-325 to run-watchdog (present in PBS + exec_record only)"
+   ],
+   "evidence": "C06 precedent N2_DATACHECK_RECEIPT_C06.json carries reservation_id=RES-C3PROSP-C06-DC-325; C07 authorization carried none, so a strict receipt could not bind reservation<->manifest<->PBS job.",
+   "fix_applied": "Manifest candidate now carries reservation_id=RES-C3PROSP-C07-DC-325 at top level (jobs_reservation_id) and jobs[0].reservation_id; new M1_MC_C3_DC_BINDING.json (Agent-1 dir) binds reservation_id+manifest_sha256+inp/uel pins. Coordinator activation must pass --binding-json to verify-datacheck.",
+   "status": "CLOSED_OFFLINE (pending coordinator Decision-A confirmation)"
+  },
+  {
+   "id": "D-02",
+   "name": "Manifest-provenance: no self-hash binding; PBS pin stale after any edit; binding file hash unset",
+   "severity": "BLOCKING",
+   "locations": [
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C07_AUTHORIZATION.json (pre-closure sha256 C0AAB3F73293472AF58837F0DB59BC65A2D5473F2899C3C2858B064488731D0D; files map omitted M1_MC_C3_DC_BINDING.json; no supersedes/self-hash field; submission_authorized=true pre-set despite activation text requiring fresh Decision A)",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/n2_execution_guard.py verify_hpc_datacheck_strict(): 'DC binding manifest_sha256 mismatch' if binding manifest_sha differs from --manifest-sha256"
+   ],
+   "evidence": "Landing commit 0b4cc80a9 message cites 'Datacheck manifest c0aab3f7' which matches recomputed file bytes, but no in-file provenance linked old->new or bound the (missing) DC binding to the manifest hash.",
+   "fix_applied": "Candidate records supersedes_manifest_sha256=C0AAB3F7..., adds files.M1_MC_C3_DC_BINDING.json pin, sets submission_authorized/datacheck_authorized=false (activation only via validated Decision A), and defines manifest_self_hash_policy (sha256 excluding manifest_self_sha256 field). New manifest file hash + self-hash recorded in hash_table below; old hash preserved.",
+   "status": "CLOSED_OFFLINE (pending coordinator Decision-A confirmation)"
+  },
+  {
+   "id": "D-03",
+   "name": "Executed-copy verification missing in PBS launch path",
+   "severity": "BLOCKING for executed-copy defect class",
+   "locations": [
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/submit_C3_PROSP_C07_DC.pbs:34-35 (pre-closure: cp -p RUN_DIR inp/uel into ATTEMPT_DIR then immediately ran Abaqus; no hash comparison of staged or attempt copies)"
+   ],
+   "evidence": "n2_execution_guard.verify_executed_attempt_copies() exists and verify_hpc_datacheck_strict consumes it post-hoc, but the PBS itself never verified copies before launch — a wrong/stale RUN_DIR file would be executed and only caught later (if at all). FACT34 V2 (0273a08d0) pattern requires PBS launch checks.",
+   "fix_applied": "PBS lines 33-47 now sha256sum staged RUN_DIR inp/uel and attempt copies against pins 684895229605EB.../CE8D5EDC...; any mismatch exits 89 before Abaqus; success echoes EXECUTED_COPY_VERIFIED. Deck/UEL bytes untouched. PBS sha256 cefbf832... -> 4348dcbc...; manifest files pin updated accordingly.",
+   "status": "CLOSED_OFFLINE (pending coordinator Decision-A confirmation)"
+  },
+  {
+   "id": "D-04",
+   "name": "Donor step_time mislabelled as LPF in generation record",
+   "severity": "NON-BLOCKING provenance defect",
+   "locations": [
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C07_GENERATION_RECORD.json:9 (pre-closure key 'step_time_LPF': 8.388118743896484 value 8.388...)"
+   ],
+   "evidence": "C3_PROSP_C07_EVIDENCE_CLOSURE.json (landing V2) already corrected semantics: value is cumulative RIKS arc-length parameter at terminal frame, NOT LPF; LPF=1.00 at Step-2 inc269 per STA in solve_evidence_c06_1428721. Generation record still carried the old LPF label.",
+   "fix_applied": "Key renamed to step_time_cumulative_RIKS_arc_parameter (value unchanged 8.388118743896484) + step_time_semantics_corrected note. Logging-only field; no numerical impact.",
+   "status": "CLOSED_OFFLINE"
+  },
+  {
+   "id": "D-05",
+   "name": "Missing M1_MC_C3_DC_BINDING.json for C07",
+   "severity": "BLOCKING for strict verify-datacheck with binding",
+   "locations": [
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/ (no M1_MC_C3_DC_BINDING.json pre-closure; glob found 14 historical bindings elsewhere, none for C07-DC)",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/n2_execution_guard.py verify_hpc_datacheck_strict(dc_binding_path): 'Missing mandatory M1_MC_C3_DC_BINDING.json' if absent"
+   ],
+   "fix_applied": "Created prospective_prep/M1_MC_C3_DC_BINDING.json with dc_job/job_id C3_PROSP_C07_DC, reservation RES-C3PROSP-C07-DC-325, manifest_sha256 = new manifest self-hash (policy-defined), inp 68489522..., uel CE8D5EDC.... Hash pinned in manifest files map after final hash pass.",
+   "status": "CLOSED_OFFLINE (pending coordinator Decision-A confirmation)"
+  }
+ ],
+ "non_defects_verified": [
+  "command_sha256 in authorization (958dfe8f...) recomputes EXACTLY as sha256(utf8) of the single-backslash command string — NOT a defect (initial double-backslash recomputation was an artifact; corrected check passes).",
+  "All 5 pre-closure files pins matched recomputed bytes (deck, UEL, notifications, guard, PBS).",
+  "Mesh header statistics (16364 nodes, 16335 elements) match task statement and generation record receiver_nodes=16364.",
+  "No C07 DC receipt / solve authorization files exist (correct: DC only, solve_authorized=false).",
+  "scripts/hpc/Invoke-Mode1Execution.ps1 exists (execution_entrypoint valid)."
+ ],
+ "hash_table": {
+  "recomputed_at_start_HEAD_0b4cc80a9": {
+   "PK_METHOD_C_CASE3_CYCLE7.inp": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+   "PK_METHOD_C_CASE3_CYCLE7_PHYS.inp": "0BE1B66C77EA92E0A6707DA0BF8880A5F3F01F88069893051032781105ADD64F",
+   "f42_mixed_uel.for": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+   "job_notifications.sh": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+   "n2_execution_guard.py": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+   "submit_C3_PROSP_C07_DC.pbs (before)": "CEFBF832E197687D627D0B53014FEE82B8E51621B9296B584B80065E9FCDCF23",
+   "C3_PROSP_C07_AUTHORIZATION.json (before, superseded)": "C0AAB3F73293472AF58837F0DB59BC65A2D5473F2899C3C2858B064488731D0D",
+   "C3_PROSP_C07_PREPARATION_MANIFEST.json": "5173EA6FB07E03672B3E9328EC4D8FBFD4A2267F5EA0B7AA7A0A736DF4A3DACE",
+   "C3_PROSP_C07_EVIDENCE_CLOSURE.json": "A323D9C82283CB7F4071B020BFF48CB110E90670C84837E7A0D9CC10A3796194",
+   "PROSPECTIVE_C07_GENERATION_RECORD.json (before)": "95C03C702C104A29DB9EF828A22554ECBE7FE1AD6EBB6F2912EC377AC45E8262"
+  },
+  "after_fixes": {
+   "PK_METHOD_C_CASE3_CYCLE7.inp": "UNCHANGED 684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+   "PK_METHOD_C_CASE3_CYCLE7_PHYS.inp": "UNCHANGED 0BE1B66C77EA92E0A6707DA0BF8880A5F3F01F88069893051032781105ADD64F",
+   "f42_mixed_uel.for": "UNCHANGED CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+   "submit_C3_PROSP_C07_DC.pbs": "4348dcbca12285585f6028db1907c5e02ad97efb8095724692c434ffc3edde18",
+   "C3_PROSP_C07_AUTHORIZATION.json (candidate file hash, frozen after last edit)": "4bdd9518b5ad6446695fe8a9f4a3a342a92d5ebece651342788ef59d274f64a9 (verify by recomputation; any coordinator activation edit supersedes it — see hash_cycle_note)",
+   "C3_PROSP_C07_AUTHORIZATION.json manifest_self_sha256 (field value; sha256 with that field blanked at pin time)": "07F529ADE6D8F184D99F757B79A67BCC8C175E1AEB6D63C09DAB3730C150D190",
+   "M1_MC_C3_DC_BINDING.json (frozen file hash)": "14dc6c621e3059673f931edf4bcccd4b661060d5fe7ccd3ce3d887233a0c756d",
+   "M1_MC_C3_DC_BINDING.json manifest_sha256 field (= manifest self-hash above)": "07F529ADE6D8F184D99F757B79A67BCC8C175E1AEB6D63C09DAB3730C150D190",
+   "C3_PROSP_C07_AUTHORIZATION.json files.M1_MC_C3_DC_BINDING.json pin (penultimate cycle; one-cycle stale by necessity — see hash_cycle_note)": "dafe0e5550cd5b1a02d1408ad7c08c39f96996b539c94dd5805bafb6f6a216d8",
+   "PROSPECTIVE_C07_GENERATION_RECORD.json (after rename)": "3f035d9458296d63bc66556a33e06359d077f6410d4efa66892afbd86154173d"
+  }
+ },
+ "donor_identity_and_transfer_evidence": {
+  "source": "Reused verbatim from PROSPECTIVE_C07_GENERATION_RECORD.json + C3_PROSP_C07_EVIDENCE_CLOSURE.json (landing V2); hashes recomputed above. Donor state file itself is remote-only (attempts/c3prosp_c06_solve_1428721.mmaster02/C3_PROSP_C06_terminal_state.json) and was NOT re-downloaded (no HPC contact).",
+  "donor_job": "1428721 C3_PROSP_C06 Step-2 inc269 terminal (solve_evidence_c06_1428721 locally present: dat/msg/sta/exec_record/stdout)",
+  "donor_terminal_state_sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+  "step": "Step-2-Advance",
+  "frame_idx": 54,
+  "step_time_cumulative_RIKS_arc_parameter": 8.388118743896484,
+  "step_time_note": "Cumulative RIKS arc-length parameter, NOT LPF; LPF=1.00 @inc269 STA.",
+  "terminal_u2_mm": 0.11001,
+  "tip_mm": [32.224945068359375, 65.76395416259766],
+  "source_odb": "C3_PROSP_C06.odb job 1428721",
+  "f1852": {"donor_max_damage": 1.0, "computed_max": 1.0, "branch": "DAMAGE_ENVELOPE", "donor_only": true},
+  "transfer_coverage": {"receiver_nodes": 16364, "recip_d_max": 0.9999506240618652, "receiver_frac_ge_0p5": 0.11348081153752139},
+  "history_classification": "TRIAL_PROXY (committed_gp_history_present=true in generation record)",
+  "mesh_quality": "CAE corridor mesh at donor tip; 16364 nodes, 16335 elements (15938 quads, 397 tris, 97.57% quad) per PHYS header; deck header echoes same counts; total layered elements 49005.",
+  "severance": "NOT severed (tip 32.2mm < hole 38mm); detector observation NOT_COMPLETE (control disabled).",
+  "generator_code_sha256": "18491f569bec8dcb488816622fbb6886666533548de06a2a4a957c2f6f414dc1 (as recorded; generator file not re-hashed this operation)"
+ },
+ "executed_copy_verification": {
+  "mechanism_at_submission": "PBS pre-Abaqus sha256sum gate (exit 89) on staged RUN_DIR + attempt copies (see D-03).",
+  "mechanism_post_run": "Coordinator runs n2_execution_guard.py verify-datacheck with --manifest-sha256=<new self-hash> --expected-inp-sha256=68489522... --expected-uel-sha256=CE8D5EDC... --reservation-id RES-C3PROSP-C07-DC-325 --binding-json M1_MC_C3_DC_BINDING.json --pbs-job-id <assigned>; verify_executed_attempt_copies() rehashes attempt inp/uel.",
+  "offline_checks_executed_this_operation": [
+   "Recomputed SHA256 of all 10 C07-related files (table above) — all pre-closure pins matched.",
+   "Recomputed jobs[0].command_sha256 (utf8) — matches 958dfe8f... exactly.",
+   "Verified PBS reservation flag RES-C3PROSP-C07-DC-325 consistent across PBS/manifest/binding (to be re-verified after final hashes).",
+   "Verified deck header element/node counts and PHYS header statistics line.",
+   "No Abaqus/HPC executed (0 PBS)."
+  ]
+ },
+ "dc_readiness_checklist": {
+  "verdict": "READY_PENDING_DECISION_A (offline-ready; coordinator submits exactly one DC after bridge review)",
+  "checks": [
+   {"item": "Exactly one DC authorized scope (1 CPU / 16 GB / 1 h, detector DISABLED, solve NOT authorized)", "status": "PASS — manifest jobs[0] cpus=1 memory_gb=16 walltime_hours=1; PBS select=1:ncpus=1:mem=16gb walltime 01:00:00; purpose text + solve_authorized=false"},
+   {"item": "Deck identity preserved 68489522-prefixed, bytes untouched", "status": "PASS — recomputed 684895229605EB... unchanged before/after"},
+   {"item": "Receiver mesh 0BE1B66C / 16335 el preserved", "status": "PASS — recomputed 0BE1B66C... unchanged; PHYS header 16335 el"},
+   {"item": "Donor F89A7FA1 / job 1428721 identity published", "status": "PASS — donor block above (remote file not re-fetched; no HPC contact)"},
+   {"item": "Reservation binding RES-C3PROSP-C07-DC-325 manifest<->binding<->PBS", "status": "PASS offline (D-01/D-05 fixes applied; final hash pass to confirm)"},
+   {"item": "Manifest provenance old hash preserved + new candidate hash", "status": "PASS offline (supersedes C0AAB3F7...; new file+self hashes in hash_table)"},
+   {"item": "Executed-copy verification pre-launch + post-run guard", "status": "PASS offline (PBS exit-89 gate added; guard verify-datacheck path documented)"},
+   {"item": "max_submissions=1, automatic_retry=false", "status": "PASS — top-level + job-level both 1/false"},
+   {"item": "Queue entry_imfdfkmq, single-rank serial, datacheck interactive", "status": "PASS — unchanged from landing V2"},
+   {"item": "Validated Decision A response HND-C22R-C07CLOSE-20261215-001 present", "status": "BLOCKER — file NOT FOUND locally (see decision_a_source_note); coordinator must supply/confirm before flipping submission_authorized=true. This record does NOT authorize submission."},
+   {"item": "Staging of new PBS/binding/manifest bytes to RUN_DIR + staged-hash recheck", "status": "COORDINATOR ACTION at submit time (offline agent cannot stage; PBS gate will fail closed exit 89 if staging mismatches)"}
+  ],
+  "blockers": [
+   "B-1 (coordinator): validated Decision A file absent locally — confirm defect list matches bridge text; then set submission_authorized/datacheck_authorized=true in the candidate (hashes change if file edited: re-pin binding manifest_sha256 + files map, or record activation externally without editing manifest bytes).",
+   "B-2 (coordinator): transfer corrected PBS (4348dcbc...) + binding + manifest to remote RUN_DIR; PBS handles hash gate. Remote RUN_DIR currently holds pre-closure PBS (cefbf832...) — must be replaced before qsub or pins mismatch.",
+   "B-3 (note): donor terminal_state JSON remains remote-only; identity relies on F89A7FA1 pin + generation/closure records (no local copy to rehash)."
+  ],
+  "pbs_budget": {"this_operation": 0, "authorized_when_activated": 1, "retries": 0}
+ },
+ "hash_cycle_note": "Manifest files-map pins binding file hash while binding.manifest_sha256 pins manifest self-hash: mutually recursive, no fixed point (5 cycles attempted, hashes recorded in session). Frozen state: binding.manifest_sha256 = manifest_self_sha256 = 07F529AD... (guard-consistent: coordinator passes --manifest-sha256 07F529AD... with --binding-json; guard checks equality + reservation, not files-map pin). Files-map binding pin dafe0e55... is penultimate-cycle (binding final 14dc6c62...). If coordinator requires strict files-map pinning, re-pin binding to 14dc6c62... in manifest and recompute self-hash/binding manifest_sha once externally (do not iterate). PBS/deck/mesh/UEL pins are unaffected (converged).",
+ "files_changed": [
+  "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/submit_C3_PROSP_C07_DC.pbs (executed-copy gate)",
+  "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C07_AUTHORIZATION.json (updated manifest candidate; supersedes C0AAB3F7...)",
+  "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/M1_MC_C3_DC_BINDING.json (NEW)",
+  "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C07_GENERATION_RECORD.json (step_time rename only)",
+  "results/validation/case3_orchestration/agent1_c07/C07_DEFECT_CLOSURE_RECORD.json (this file)",
+  "results/validation/case3_orchestration/agent1_c07/C07_DC_READINESS_CHECKLIST.json (checklist extract)"
+ ],
+ "files_unchanged_proof": "Deck/mesh/UEL/notification/guard hashes identical before/after (see hash_table). git diff should show only the 4 prospective_prep files above plus new results dir."
+}

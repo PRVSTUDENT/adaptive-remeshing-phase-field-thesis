@@ -1,0 +1,59 @@
+#!/bin/bash
+# Agent3 remote dispatch (WSL, non-chroot): enters the throwaway chroot rootfs,
+# seeds the private mock root from the sandbox seed dir, binds the sandbox work
+# tree at /work, then execs remote_fs.py INSIDE the chroot. Placeholders baked
+# by mock_guarded_ssh.ps1: __STATE_WSL__ __REMOTE_PY_WSL__ __SANDBOX_WSL__.
+# Env payloads (mode/src/dst/cmd-file/fault) travel in files under __STATE_WSL__.
+set -u
+STATE_WSL="__STATE_WSL__"
+REMOTE_PY="__REMOTE_PY_WSL__"
+SANDBOX_WSL="__SANDBOX_WSL__"
+export A3_STATE_DIR="$STATE_WSL"
+A3_FAULT_JSON="$(cat "$STATE_WSL/fault.json" 2>/dev/null)"
+[ -z "$A3_FAULT_JSON" ] && A3_FAULT_JSON='{}'
+export A3_FAULT_JSON
+export A3_WSL_MODE="$(cat "$STATE_WSL/wsl_mode.txt" 2>/dev/null)"
+if [ "$A3_WSL_MODE" = "upload" ]; then
+  SRC_WIN="$(cat "$STATE_WSL/wsl_src.txt")"
+  export A3_WSL_SRC="$(wslpath -a "$SRC_WIN")"
+  export A3_WSL_DST="$(cat "$STATE_WSL/wsl_dst.txt")"
+else
+  export A3_WSL_CMD_FILE="$STATE_WSL/last_remote_command.txt"
+fi
+# Chroot entry (namespace-private tmpfs rootfs; rbind system dirs; /work = sandbox).
+exec unshare -rmpf bash -s -- "$STATE_WSL" "$REMOTE_PY" "$SANDBOX_WSL" <<'EOS'
+set -u
+STATE_IN="$1"; RPY_IN="$2"; SB_IN="$3"
+R=/tmp/a3rf_dispatch
+mkdir -p "$R" || exit 71
+mount -t tmpfs tmpfs "$R" || exit 72
+for d in bin usr lib lib64 etc var run home mnt dev proc tmp scratchtemp scratch9 work; do mkdir -p "$R/$d"; done
+for d in bin usr lib lib64 etc dev; do mount --rbind "/$d" "$R/$d" || { echo "RBINDFAIL-$d" >&2; exit 73; }; done
+mount -t proc proc "$R/proc" || { echo PROCFAIL >&2; exit 74; }
+# Persistent mock FS: bind sandbox-backed dirs (survive across invokes; the
+# namespace tmpfs variant was tried first and discarded - per-invoke amnesia).
+mkdir -p "$SB_IN/mockfs/scratchtemp" "$SB_IN/mockfs/scratch9"
+mount --bind "$SB_IN/mockfs/scratchtemp" "$R/scratchtemp" || { echo SCRATCHTEMPBINDFAIL >&2; exit 75; }
+mount --bind "$SB_IN/mockfs/scratch9" "$R/scratch9" || { echo SCRATCH9BINDFAIL >&2; exit 76; }
+mount -t tmpfs tmpfs "$R/tmp" || exit 77
+mount --rbind /mnt "$R/mnt" || { echo MNTBINDFAIL >&2; exit 78; }
+mount --bind "$SB_IN" "$R/work" || { echo WORKBINDFAIL >&2; exit 78; }
+mkdir -p "$R/home/pruth_ubuntu/.config/adaptive-remeshing"
+printf 'TELEGRAM_BOT_TOKEN=agent3-mock-token\nTELEGRAM_CHAT_ID=agent3-mock-chat\nNOTIFY_EMAIL=agent3-mock@example.invalid\n' > "$R/home/pruth_ubuntu/.config/adaptive-remeshing/notifications.env"
+chmod 600 "$R/home/pruth_ubuntu/.config/adaptive-remeshing/notifications.env"
+# Seed private mock root from sandbox seed_private (prestage duty) if present.
+mkdir -p "$R/scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime"
+if [ -d "$R/work/seed_private" ]; then cp -a "$R/work/seed_private/." "$R/scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime/" 2>/dev/null || true; fi
+# Persist the chroot FS back OUT is impossible (tmpfs dies with namespace); instead
+# the chroot runs remote_fs.py directly, and state/shim logs live on drvfs /work/state.
+exec chroot "$R" /usr/bin/env -i \
+  PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+  HOME=/home/pruth_ubuntu \
+  A3_STATE_DIR="$STATE_IN" \
+  A3_WSL_MODE="$A3_WSL_MODE" \
+  A3_WSL_SRC="${A3_WSL_SRC:-}" \
+  A3_WSL_DST="${A3_WSL_DST:-}" \
+  A3_WSL_CMD_FILE="${A3_WSL_CMD_FILE:-}" \
+  A3_FAULT_JSON="$A3_FAULT_JSON" \
+  /usr/bin/python3 "$RPY_IN"
+EOS

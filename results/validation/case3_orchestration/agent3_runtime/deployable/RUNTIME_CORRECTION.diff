@@ -1,0 +1,96 @@
+﻿# Runtime correction diff (proposed -> deployable). Generated offline; no deployment.
+# Tool: git diff --no-index --unified=3
+
+===== P1_V2_STAGE_VERIFY.ps1.proposed -> deployable/P1_V2_STAGE_VERIFY.ps1 =====
+diff --git "a/D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_factorial_campaign\\p1_final_runtime_v2\\P1_V2_STAGE_VERIFY.ps1.proposed" "b/D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_orchestration\\agent3_runtime\\deployable\\P1_V2_STAGE_VERIFY.ps1"
+index 0819e7da7..c0f748c63 100644
+--- "a/D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_factorial_campaign\\p1_final_runtime_v2\\P1_V2_STAGE_VERIFY.ps1.proposed"	
++++ "b/D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_orchestration\\agent3_runtime\\deployable\\P1_V2_STAGE_VERIFY.ps1"	
+@@ -1,8 +1,20 @@
+-# P1 V2 atomic stage-verify transaction (FACT34 closure; proposal until deployed).
++# P1 V2 atomic stage-verify transaction (FACT34 closure) - DEPLOYABLE FORM.
++# Derived from p1_final_runtime_v2/P1_V2_STAGE_VERIFY.ps1.proposed
++# (SHA256 1416B29450435DD6CE1F22F7D4234DB0D3071B9B3223EBBA84CDF4E3E9988F3F).
+ # Runs ONLY under a future Decision A at submission time, before qsub, fused into
+ # the real admission path (see Invoke-Mode1Execution.ps1 V2 hook). NEVER executed
+ # in this zero-PBS correction operation.
+ #
++# Runtime correction applied here (transport only, nothing semantic changed):
++#  The remote python payloads used to be embedded in DOUBLE-quoted PowerShell
++#  strings with escaped inner quotes (python3 -c '...sys.argv[1],\"rb\"...').
++#  Under PS5.1 string handling the backslash is not an escape character, so the
++#  literal \" reaches the shell and the single-quoted python source is torn apart
++#  (quotes stripped / unbalanced). Both remote python payloads are now delivered
++#  as BASE64-encoded sources decoded remotely (same pattern already used for the
++#  binding deploy in Submit-Mode1Batch_V2): the PowerShell string contains only
++#  [A-Za-z0-9+/=] plus plain single quotes, so no quoting can be lost in transit.
++#
+ # FACT34 corrections implemented here:
+ #  B01 two explicit branches: (T) template validation against manifest files{}
+ #      template hash; (S) substituted-PBS derivation + staging against the
+@@ -36,6 +48,17 @@ $v2ManifestSha = (Get-FileHash $manifestFull -Algorithm SHA256).Hash.ToUpperInva
+ $jobDir = Split-Path -Parent $manifestFull
+ $stageSuffix = ".tmp.stage-$PID"
+ 
++# Transport-safe remote python helper source (base64-encoded, PS5.1 compatible).
++#  R1: hash a remote file, compare to an expected digest.
++$rhSrc = 'import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest().upper(); assert h==sys.argv[2], "hash mismatch"; print(h)'
++#  R2: re-derive the substituted PBS from the staged template and verify it.
++$dvSrc = 'import hashlib,pathlib,sys; t=pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"); n=t.count("__FINAL_MANIFEST_SHA256__"); assert n==1, "placeholder count %d" % n; s=t.replace("__FINAL_MANIFEST_SHA256__", sys.argv[2]); assert hashlib.sha256(s.encode("utf-8")).hexdigest().upper()==sys.argv[3], "PBS derivation mismatch"; print("PBS-DERIVATION-OK")'
++$rhExec = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($rhSrc))
++$dvExec = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($dvSrc))
++# exec(base64.b64decode(sys.argv.pop(1))) -> the decoded source sees argv[1..] as its own
++# sys.argv[1..], i.e. identical argument positions to the former python3 -c form.
++$execPrefix = "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))'"
++
+ function Invoke-Remote([string]$Cmd) {
+   $out = & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $Cmd
+   if ($LASTEXITCODE -ne 0) { throw "Remote command failed (rc=$LASTEXITCODE): $Cmd :: $out" }
+@@ -46,7 +69,7 @@ function Invoke-Upload([string]$Local, [string]$RemoteTmp) {
+   if ($LASTEXITCODE -ne 0) { throw "Upload failed: $Local -> $RemoteTmp :: $out" }
+ }
+ function Assert-RemoteHash([string]$RemotePath, [string]$Expected, [string]$Label) {
+-  $cmd = "python3 -c 'import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],\"rb\").read()).hexdigest().upper(); assert h==sys.argv[2], \"hash mismatch\"; print(h)' $RemotePath $Expected"
++  $cmd = "$execPrefix $rhExec $RemotePath $Expected"
+   $null = Invoke-Remote $cmd
+   Write-Output "VERIFIED: $Label $Expected"
+ }
+@@ -96,7 +119,7 @@ Invoke-Upload $templateLocal $tmplRemoteTmp
+ Assert-RemoteHash $tmplRemoteTmp $templateShaExpected "PBS-TEMPLATE-STAGE"
+ $null = Invoke-Remote "mv $tmplRemoteTmp $tmplRemote"
+ Assert-RemoteHash $tmplRemote $templateShaExpected "PBS-TEMPLATE-FINAL"
+-$derivCmd = "python3 -c 'import hashlib,pathlib,sys; t=pathlib.Path(sys.argv[1]).read_text(encoding=\"utf-8\"); n=t.count(\"__FINAL_MANIFEST_SHA256__\"); assert n==1, \"placeholder count %d\" % n; s=t.replace(\"__FINAL_MANIFEST_SHA256__\", sys.argv[2]); assert hashlib.sha256(s.encode(\"utf-8\")).hexdigest().upper()==sys.argv[3], \"PBS derivation mismatch\"; print(\"PBS-DERIVATION-OK\")' $tmplRemote $v2ManifestSha $SubstitutedPbsSha256"
++$derivCmd = "$execPrefix $dvExec $tmplRemote $v2ManifestSha $SubstitutedPbsSha256"
+ $derivOut = Invoke-Remote $derivCmd
+ if (($derivOut | Out-String) -notmatch 'PBS-DERIVATION-OK') { throw "PBS derivation check did not confirm OK: $derivOut" }
+ Write-Output "PBS-DERIVATION-VERIFIED: template $templateShaExpected -> substituted $SubstitutedPbsSha256 (manifest $v2ManifestSha)"
+
+===== Submit-Mode1Batch_V2.ps1.proposed -> deployable/Submit-Mode1Batch_V2.ps1 =====
+diff --git "a/D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_factorial_campaign\\p1_final_runtime_v2\\Submit-Mode1Batch_V2.ps1.proposed" "b/D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_orchestration\\agent3_runtime\\deployable\\Submit-Mode1Batch_V2.ps1"
+index 152eca3fb..41fcd4db1 100644
+--- "a/D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_factorial_campaign\\p1_final_runtime_v2\\Submit-Mode1Batch_V2.ps1.proposed"	
++++ "b/D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_orchestration\\agent3_runtime\\deployable\\Submit-Mode1Batch_V2.ps1"	
+@@ -12,11 +12,21 @@
+ # The stage-verify script path is pinned by hash in the V2 package record; the
+ # executor deploys it byte-identical before invoking the qualified entrypoint.
+ #
++# Runtime correction (deployable form, derived from
++# p1_final_runtime_v2/Submit-Mode1Batch_V2.ps1.proposed SHA256
++# 14EAF30AB0F7534D2E9775F03885A4F92D20FFE4035ECEAED745C9CA6AA9BA27):
++#  1) The stage-verify path now points at the real .ps1 (the deployed copy of
++#     P1_V2_STAGE_VERIFY.ps1), not the ".ps1.proposed" sandbox name -- a
++#     ".proposed" file is not an executable deployment artifact.
++#  2) The binding-deploy python is transported base64-encoded (unchanged in
++#     intent); the single-quoted here-string style is documented in the record.
++# No gate condition, binding field or ordering was changed.
++#
+ # ---- insert after line 54 (`}` closing the R2 bootstrap/methodc block) ----
+   if($j.job_kind -eq 'SOLVE' -and $batch.adapter -eq 'mode1-qualified-batch-v2' -and $batch.predecessor_datacheck -and $batch.final_runtime_package_v2 -eq $true){
+    $pd=$batch.predecessor_datacheck
+    # (1) FACT34-B05: integrated stage-verify transaction BEFORE any reservation/qsub.
+-   $stageVerify = Join-Path $repo 'results/validation/case3_factorial_campaign/p1_final_runtime_v2/P1_V2_STAGE_VERIFY.ps1.proposed'
++   $stageVerify = Join-Path $repo 'results/validation/case3_factorial_campaign/p1_final_runtime_v2/P1_V2_STAGE_VERIFY.ps1'
+    if(-not (Test-Path -LiteralPath $stageVerify)){throw 'V2 stage-verify transaction script missing before qsub'}
+    # Substituted hash lives in package evidence (never in manifest bytes; B01 trap).
+    $idsPath = Join-Path $repo 'results/validation/case3_factorial_campaign/p1_final_runtime_v2/P1_V2_PACKAGE_IDENTITIES.json'
+

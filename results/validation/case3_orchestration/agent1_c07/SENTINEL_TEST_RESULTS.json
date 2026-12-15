@@ -1,0 +1,144 @@
+{
+  "genuine_launches": [
+    1
+  ],
+  "tampered_launches_max": 0,
+  "tampered_cases": 11,
+  "protected_hashes_unchanged": true,
+  "protected_hashes": {
+    "C3_PROSP_C07_AUTHORIZATION.json": "4BDD9518B5AD6446695FE8A9F4A3A342A92D5EBECE651342788EF59D274F64A9",
+    "C3_PROSP_C07_AUTHORIZATION_R2.json": "9F765CFD2D4907233295EE423EC53CB7B61B3EEC2D1608D7564389C00C894FB4",
+    "M1_MC_C3_DC_BINDING.json": "B5A68254E0DD312080E866B4A03AF0D0B08F4C97B64BFB5773F81CC61A44DF3C",
+    "PK_METHOD_C_CASE3_CYCLE7.inp": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+    "f42_mixed_uel.for": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "job_notifications.sh": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+    "n2_execution_guard.py": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+    "submit_C3_PROSP_C07_DC.pbs": "B333914C3A4E1390DE0D23A46F1B1D4550DA751B1AB6F872A9A5F06F463ABB4A"
+  },
+  "results": [
+    {
+      "case": "00_genuine",
+      "verify_ok": true,
+      "reservation_consumed": "RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC",
+      "launches": 1,
+      "guard_rc": 0,
+      "verify_reasons": []
+    },
+    {
+      "case": "01_tampered_reservation",
+      "verify_ok": false,
+      "reservation_consumed": "RES-C3PROSP-C07-DC-325",
+      "launches": 0,
+      "guard_rc": null,
+      "verify_reasons": [
+        "reservation_id 'RES-C3PROSP-C07-DC-325' is not engine-issued pattern 'RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC'"
+      ]
+    },
+    {
+      "case": "02_tampered_binding_manifest",
+      "verify_ok": false,
+      "reservation_consumed": "RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC",
+      "launches": 0,
+      "guard_rc": null,
+      "verify_reasons": [
+        "binding manifest_sha256 mismatch ('0000000000000000000000000000000000000000000000000000000000000000' != 'B6B25ED254C786EA63EFD35B666D581F821ECF50E91C110192D67B765E813696')"
+      ]
+    },
+    {
+      "case": "03_tampered_binding_job",
+      "verify_ok": false,
+      "reservation_consumed": "RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC",
+      "launches": 0,
+      "guard_rc": null,
+      "verify_reasons": [
+        "binding job_id mismatch ('C3_PROSP_C06_DC' != 'C3_PROSP_C07_DC')"
+      ]
+    },
+    {
+      "case": "04_tampered_binding_inp",
+      "verify_ok": false,
+      "reservation_consumed": "RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC",
+      "launches": 0,
+      "guard_rc": null,
+      "verify_reasons": [
+        "binding inp_sha256 mismatch ('0000000000000000000000000000000000000000000000000000000000000000' != '684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366')"
+      ]
+    },
+    {
+      "case": "05_tampered_binding_uel",
+      "verify_ok": false,
+      "reservation_consumed": "RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC",
+      "launches": 0,
+      "guard_rc": null,
+      "verify_reasons": [
+        "binding uel_sha256 mismatch ('0000000000000000000000000000000000000000000000000000000000000000' != 'CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6')"
+      ]
+    },
+    {
+      "case": "06_tampered_manifest_field",
+      "verify_ok": false,
+      "reservation_consumed": "RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC",
+      "launches": 0,
+      "guard_rc": null,
+      "verify_reasons": [
+        "manifest_self_sha256 mismatch (EC34D58A5C3BCDD6D770F041D82ACE04F6912237B60B7A230E5C6B11E1B593B0 != B6B25ED254C786EA63EFD35B666D581F821ECF50E91C110192D67B765E813696)",
+        "reservation_id 'RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC' is not engine-issued pattern 'RES-M1C3-N2-EC34D58A5C3B-C3_PROSP_C07_DC'",
+        "binding manifest_sha256 mismatch ('B6B25ED254C786EA63EFD35B666D581F821ECF50E91C110192D67B765E813696' != 'EC34D58A5C3BCDD6D770F041D82ACE04F6912237B60B7A230E5C6B11E1B593B0')"
+      ]
+    },
+    {
+      "case": "07_tampered_deck",
+      "verify_ok": false,
+      "reservation_consumed": "RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC",
+      "launches": 0,
+      "guard_rc": null,
+      "verify_reasons": [
+        "binding inp_sha256 mismatch ('684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366' != '1BDB10F7635F0754C7F0007EBCFBA8436166ACD734B10FB7DEFB7150F4FDB2A8')",
+        "attempt PK_METHOD_C_CASE3_CYCLE7.inp hash 1BDB10F7635F0754C7F0007EBCFBA8436166ACD734B10FB7DEFB7150F4FDB2A8 != manifest pin 684895229605eb17337f9329d958a01e7e627509b47a8e8d67fd2e978191c366"
+      ]
+    },
+    {
+      "case": "08_tampered_uel",
+      "verify_ok": false,
+      "reservation_consumed": "RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC",
+      "launches": 0,
+      "guard_rc": null,
+      "verify_reasons": [
+        "binding uel_sha256 mismatch ('CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6' != '18576B1244122BE8F73254571459170A745A6930EB7019CC42EACC948BEAFC27')",
+        "attempt f42_mixed_uel.for hash 18576B1244122BE8F73254571459170A745A6930EB7019CC42EACC948BEAFC27 != manifest pin ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6"
+      ]
+    },
+    {
+      "case": "09_tampered_guard",
+      "verify_ok": false,
+      "reservation_consumed": "RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC",
+      "launches": 0,
+      "guard_rc": null,
+      "verify_reasons": [
+        "attempt n2_execution_guard.py hash 9808E687AC76BBA07F9DBBA460F980C9ABC3D87445FBB613E68BA5AF92795FCD != manifest pin e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+        "execution guard hash mismatch"
+      ]
+    },
+    {
+      "case": "10_tampered_notifications",
+      "verify_ok": false,
+      "reservation_consumed": "RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC",
+      "launches": 0,
+      "guard_rc": null,
+      "verify_reasons": [
+        "attempt job_notifications.sh hash CC11B910806C61530C60BBC88F80DB94D919D705F295A470D6B9C9A1606C7912 != manifest pin 41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+        "notification helper hash mismatch"
+      ]
+    },
+    {
+      "case": "11_missing_binding",
+      "verify_ok": false,
+      "reservation_consumed": "",
+      "launches": 0,
+      "guard_rc": null,
+      "verify_reasons": [
+        "binding unreadable: [Errno 2] No such file or directory: 'C:\\\\Users\\\\pruth\\\\AppData\\\\Local\\\\Temp\\\\c07_sentinel_n_cewg93\\\\11_missing_binding\\\\stage\\\\M1_MC_C3_DC_BINDING.json'"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "record": "DEPLOYABLE_RUNTIME_CORRECTION_RECORD",
+  "task": "FACT34 zero-PBS runtime correction: sandbox-adapted proposals -> genuinely executable deployment files",
+  "generated_offline": true,
+  "deployed": false,
+  "pbs_consumed": 0,
+  "pad_used": false,
+  "model": "muse-ember-1.1",
+  "host_ps_version": "5.1.26100.10147 (Desktop, CLR 4.0.30319.42000)",
+  "workspace_root": "D:\\Master thesis\\Adaptive remeshing",
+  "output_dir": "results/validation/case3_orchestration/agent3_runtime/",
+
+  "source_locations": {
+    "P1_V2_STAGE_VERIFY.ps1.proposed": "results/validation/case3_factorial_campaign/p1_final_runtime_v2/P1_V2_STAGE_VERIFY.ps1.proposed",
+    "Submit-Mode1Batch_V2.ps1.proposed": "results/validation/case3_factorial_campaign/p1_final_runtime_v2/Submit-Mode1Batch_V2.ps1.proposed",
+    "agent3_runtime_copies_found": "none (no *.proposed files existed under agent3_runtime/ before this task)"
+  },
+
+  "hash_table": {
+    "P1_V2_STAGE_VERIFY.ps1": {
+      "before_proposed_sha256": "1416B29450435DD6CE1F22F7D4234DB0D3071B9B3223EBBA84CDF4E3E9988F3F",
+      "after_deployable_sha256": "2823A7DC936B7EE455BF79C4525505749E52BC596CBA60C4615398A1A49B7529",
+      "bytes_before": 8250,
+      "bytes_after": 9755,
+      "deployable_path": "results/validation/case3_orchestration/agent3_runtime/deployable/P1_V2_STAGE_VERIFY.ps1"
+    },
+    "Submit-Mode1Batch_V2.ps1": {
+      "before_proposed_sha256": "14EAF30AB0F7534D2E9775F03885A4F92D20FFE4035ECEAED745C9CA6AA9BA27",
+      "after_deployable_sha256": "D86FD65D17C11B69DC538D8F68B7DDF59679617B270AA3471912A97CA1F93663",
+      "bytes_before": 3703,
+      "bytes_after": 4312,
+      "deployable_path": "results/validation/case3_orchestration/agent3_runtime/deployable/Submit-Mode1Batch_V2.ps1"
+    },
+    "RUNTIME_CORRECTION.diff": {
+      "path": "results/validation/case3_orchestration/agent3_runtime/deployable/RUNTIME_CORRECTION.diff",
+      "sha256": "221A026BB9995E19165EA7770C8DCF76E46087711F1D2F01DE5D5416F5F599D4",
+      "generated_with": "git diff --no-index --no-color --unified=3"
+    }
+  },
+
+  "corrections_applied": {
+    "P1_V2_STAGE_VERIFY.ps1": [
+      {
+        "id": "T1-transport-quoting",
+        "kind": "transport only (no semantic change)",
+        "before": "$cmd = \"python3 -c 'import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],\\\"rb\\\").read()).hexdigest().upper(); assert h==sys.argv[2], \\\"hash mismatch\\\"; print(h)' $RemotePath $Expected\"",
+        "after": "$execPrefix = \"python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))'\"; $cmd = \"$execPrefix $rhExec $RemotePath $Expected\" where $rhExec = base64(UTF8) of the identical python source",
+        "same_for": "derivation command $derivCmd (dvSrc -> $dvExec)",
+        "argument_positions_preserved": "exec(base64.b64decode(sys.argv.pop(1))) removes only argv[1]; the decoded source then sees the same sys.argv[1..] as the former python3 -c form",
+        "semantics_unchanged": "same python logic, same arguments, same exit-code gating, same hashes, same atomic stage/rename/re-verify order"
+      },
+      {
+        "id": "N1-naming",
+        "kind": "naming",
+        "before": "file shipped as P1_V2_STAGE_VERIFY.ps1.proposed",
+        "after": "P1_V2_STAGE_VERIFY.ps1 (real .ps1; executable deployment artifact)"
+      }
+    ],
+    "Submit-Mode1Batch_V2.ps1": [
+      {
+        "id": "N2-stage-verify-path",
+        "kind": "naming / path correctness",
+        "before": "$stageVerify = Join-Path $repo 'results/validation/case3_factorial_campaign/p1_final_runtime_v2/P1_V2_STAGE_VERIFY.ps1.proposed'",
+        "after": "$stageVerify = Join-Path $repo 'results/validation/case3_factorial_campaign/p1_final_runtime_v2/P1_V2_STAGE_VERIFY.ps1'",
+        "note": "a .proposed file is not an executable deployment artifact; -File on it is a naming defect. Gate condition, binding fields and ordering unchanged."
+      },
+      {
+        "id": "N3-naming",
+        "kind": "naming",
+        "before": "file shipped as Submit-Mode1Batch_V2.ps1.proposed",
+        "after": "Submit-Mode1Batch_V2.ps1"
+      }
+    ]
+  },
+
+  "transport_defect_demonstration": {
+    "method": "POSIX shell + python3 emulated offline: shlex.split(posix=True) on the exact command string (what the remote shell does with the ssh command line), then exec the -c source with sys.argv set as python3 would. Probe file = scratchpad/transport_probe.bin, SHA256 DC248F55FB8495319C3C317E2D52C59FFD36070180B2641D8FD4C39E68482999. No cluster contact.",
+    "before": {
+      "constructed_command": "python3 -c 'import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],\\\"rb\\\").read()).hexdigest().upper(); assert h==sys.argv[2], \\\"hash mismatch\\\"; print(h)' '<probe>' 'DC248F55FB8495319C3C317E2D52C59FFD36070180B2641D8FD4C39E68482999'",
+      "posix_argv_2_python_source_as_received": "import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],\\\"rb\\\").read()).hexdigest().upper(); assert h==sys.argv[2], \\\"hash mismatch\\\"; print(h)",
+      "exit_code": 1,
+      "stderr": "SyntaxError: unexpected character after line continuation character (<string>, line 1)",
+      "verdict": "QUOTES NOT PRESERVED - the backslash survives PS5.1 (backslash is not an escape in PS strings, so the literal \\\" is sent), the POSIX single-quoted python source is passed through with literal backslash-quote, and python rejects it. The hash assertion never runs.",
+      "ps51_side_evidence": "Evaluating the same PS expression in PS 5.1 raises: Unexpected token 'rb\\\").read()).hexdigest().upper(); assert h==sys.argv[2], \\\"hash' in expression or statement."
+    },
+    "after": {
+      "constructed_command": "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' aW1wb3J0IGhhc2hsaWIsc3lzOyBoPWhhc2hsaWIuc2hhMjU2KG9wZW4oc3lzLmFyZ3ZbMV0sInJiIikucmVhZCgpKS5oZXhkaWdlc3QoKS51cHBlcigpOyBhc3NlcnQgaD09c3lzLmFyZ3ZbMl0sICJoYXNoIG1pc21hdGNoIjsgcHJpbnQoaCk= '<probe>' 'DC248F55FB8495319C3C317E2D52C59FFD36070180B2641D8FD4C39E68482999'",
+      "posix_argv_2_python_source_as_received": "import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))",
+      "decoded_source_matches_original_logic": true,
+      "exit_code": 0,
+      "stdout": "DC248F55FB8495319C3C317E2D52C59FFD36070180B2641D8FD4C39E68482999",
+      "verdict": "QUOTES PRESERVED - the transported payload contains only [A-Za-z0-9+/=] (alphabet check: zero characters outside that set plus path/digest args), so no quoting can be lost; the decoded source hashes the file and matches the expected digest."
+    },
+    "also_checked": "Before/after strings were themselves evaluated by PS 5.1 (before: parse/expression error; after: evaluates to a plain string with no backslash-quote sequences)."
+  },
+
+  "parser_results": {
+    "tool": "[System.Management.Automation.Language.Parser]::ParseFile(path, [ref]$tokens, [ref]$errors)",
+    "before_P1_V2_STAGE_VERIFY.ps1.proposed": {
+      "parse_errors": 2,
+      "detail": [
+        "L49: Unexpected token 'rb\\\").read()).hexdigest().upper(); assert h==sys.argv[2], \\\"hash' in expression or statement.",
+        "L99: Unexpected token 'utf-8\\\"); n=t.count(\\\"__FINAL_MANIFEST_SHA256__\\\"); assert n==1, \\\"placeholder' in expression or statement."
+      ]
+    },
+    "after_P1_V2_STAGE_VERIFY.ps1": { "parse_errors": 0, "detail": [] },
+    "before_Submit-Mode1Batch_V2.ps1.proposed": { "parse_errors": 0, "detail": [] },
+    "after_Submit-Mode1Batch_V2.ps1": { "parse_errors": 0, "detail": [] },
+    "verdict": "PASS - both deployable files parse with zero syntax errors under PS 5.1; the stage-verify proposal did NOT parse before the correction (2 errors)."
+  },
+
+  "ps51_compatibility": {
+    "no_null_coalescing": true,
+    "no_ternary": true,
+    "no_pipeline_chain_and_or": true,
+    "notes": "Only PS5.1 constructs used: [Convert]::ToBase64String, [Text.Encoding]::UTF8, single-quoted literals, -cne/-eq, try/finally. No ??, ?:, &&, || added."
+  },
+
+  "not_exercised": [
+    "Real PBS transport: no qsub/qdel/qstat was run; zero PBS consumed. The command line was NOT sent through the real ssh/scp channel or the cluster shell.",
+    "Compute-node body: the PBS job body, preflight L230 dat_file path resolution and the guard verify-solve-precondition reads were not executed.",
+    "Invoke-GuardedSsh.ps1 end-to-end: not invoked (offline; it fail-closes on offline mode). Remote argument handling of ssh.exe is emulated by shlex, not observed.",
+    "Invoke-Mode1Execution.ps1 V2 hook: the insertion point in Submit-Mode1Batch_V2.ps1 was not executed inside the real executor; the surrounding variables ($j, $batch, $run, $resId, $digest, $Job, $ManifestPath) were not validated in a live context.",
+    "P1_V2_PACKAGE_IDENTITIES.json: not present/created in this task; the substituted-hash lookup path was not exercised.",
+    "Template substitution against the real submit_P1_F11_SOLVE_V2_TEMPLATE.pbs and the real V2 manifest: not run (no manifest/template bytes were read).",
+    "Windows -> POSIX path translation and the actual remote python3 binary were not exercised (local python 3.13 used only as the interpreter for the emulation).",
+    "The .ps1 files were parsed but not executed (no -RunDir/-SubstitutedPbsSha256 fixtures were available offline)."
+  ],
+
+  "blockers": [
+    "The deployable stage-verify script cannot be end-to-end tested offline: it requires a real V2 manifest, the PBS template bytes, P1_V2_PACKAGE_IDENTITIES.json and the guarded ssh channel. Only parser + transport simulation were possible.",
+    "Deployment is out of scope for this task (no writes outside results/validation/case3_orchestration/agent3_runtime/)."
+  ],
+
+  "assumptions": [
+    "The remote python3 is invoked through a POSIX shell (cluster), so the command string is parsed by that shell before python sees it - emulated with shlex posix semantics.",
+    "PS 5.1 is the deployment interpreter (host PS is 5.1.26100.10147).",
+    "base64 transport is acceptable because the proposal itself already used it for the binding deploy; it is the least invasive quoting-safe fix."
+  ]
+}

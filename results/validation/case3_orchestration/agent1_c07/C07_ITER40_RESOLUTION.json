@@ -1,0 +1,55 @@
+{
+  "record": "C07_ITER40_RESOLUTION",
+  "operation_id": "HND-C22R-C07CLOSE-20261215-001",
+  "executor_model": "muse-ember-1.1",
+  "pbs_this_operation": 0,
+  "package": {
+    "manifest_file_sha256": "9F765CFD2D4907233295EE423EC53CB7B61B3EEC2D1608D7564389C00C894FB4",
+    "binding_file_sha256": "B5A68254E0DD312080E866B4A03AF0D0B08F4C97B64BFB5773F81CC61A44DF3C",
+    "reservation": "RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC"
+  },
+  "item1": {
+    "verdict_a_b_c": "c (mixed: large per-element decreases are dominated by d>1 clamp relaxation (b), but there are real decreases of the stored endpoint field at d<0.5 (C22 et al.), and a committed-state violation can be neither proven nor disproven from element-mean SDV1)",
+    "evidence_numbers": [
+      "within-cycle global min dd = -0.01757858693599701 (C22, element 79588: d_old 0.06982456892728806 -> d_new 0.052245981991291046; d_old < 0.5 so this is NOT a d>1 clamp effect)",
+      "C22 top-5 healers: 79588 -0.0175786 (0.06982->0.05225), 74902 -0.0134362 (0.04584->0.03241), 79569 -0.0117802 (0.02281->0.01103), 74890 -0.0062373 (0.04416->0.03792), 79579 -0.0048093 (1.00527->1.00046)",
+      "most-negative element sits above d=1 (overshoot clamp relaxation) in C1 -0.0041828 (1.0049342->1.0007514), C2 -0.0030296 (1.0033772->1.0003476), C3 -0.0070575 (1.0081973->1.0011398), C5 -0.0019381 (1.0021057->1.0001676), C10 -0.0030710 (1.0039319->1.0008609), C12 -0.0010154 (1.0011123->1.0000969), C15 -0.0004543 (1.0005006->1.0000463), C19 -0.0007108 (1.0008286->1.0001178), C20 -0.0004796 (1.0005819->1.0001023), C21 -0.0005972 (1.0010635->1.0004662)",
+      "most-negative element below d=1 (not clamp): C8 54407 -0.0015776 (0.8784630->0.8768854), C18 49508 -0.0027051 (0.021549->0.018844), C22 79588 -0.0175786 (0.06982->0.05225)",
+      "area-weighted healing (within-cycle): max 6.034840144955228e-06 (C18); relative to area_sum 7330.9 mm^2 => ~8e-10, negligible in aggregate",
+      "cross-cycle same 26611-element mesh (includes transfer/reinitialisation): C21->C22 transfer-handoff min dd -0.06063587963581085 (20055 elements healing, frac 0.7536, area-weighted 8.94214595158247e-05); C23->C25 transfer-handoff min dd -0.09718537330627441; late end-to-end C40->C60 min dd -5.18560409545898e-06",
+      "bounds: TERM_LASTSTEP global max 1.0083246231079102 (+0.0083246 over 1), global min -0.006104510277509689; persistent below-0 element 79569 in C23,C25,C30,C40,C60",
+      "INIT_FIRSTSTEP is identically zero in 19/19 cycles (ARTIFACT, never a valid baseline); TERM_FIRSTSTEP == INIT_LASTSTEP bitwise (max|diff| = 0)",
+      "C07 donor matched-load continuity (existing record): donor_C05 1.9194119 kN vs hold_terminal 1.8783151 kN = -2.1411% (PASS); terminal DAT RF2 1.7557352 kN at u2 0.11001029 mm"
+    ],
+    "gate_applicability": "NOT APPLICABLE as a strict elementwise no-healing (dd >= 0) gate at this near-severance state: the damage field is saturated/clamped at 1 (286 elements above 1 in C22..C60, max 1.0083246) and healing beyond 1e-7 occurs in 18/19 cycles, so strict monotonicity cannot hold while d is clamped; only a bounded, area-weighted tolerance is meaningful (within-cycle area-weighted max 6.03e-6 over 7330.9 mm^2, ~8e-10 relative; cross-cycle transfer 8.94e-5). Per the existing C07_L01 verdict this does not block the datacheck (blocks_datacheck = false) but does block a forward-solve no-healing claim (blocks_forward_solve_claim = true), and whether the committed history variable healed cannot be decided from element-mean SDV1 endpoints.",
+    "force_gate_definition": "+/-5% compares donor matched-load RF2 against the HOLD terminal RF2 (as recorded in C07_L01_TRANSFER_NO_HEALING_AUDIT.json): donor_C05 1.9194119 kN vs hold_terminal 1.8783151 kN = -2.1411% => PASS. The Decision A response file (C:/Users/pruth/OpenClawPAD/ChatGPTBridge/archive/response_20261214_215503_HND-C22R-C07CLOSE-20261215-001.json) lies outside this workspace and was NOT consulted, so the gate definition is quoted from the existing record only. For reference, the terminal DAT RF2 1.7557352 kN is -8.53% from the donor value and -6.53% from the HOLD terminal value (both outside +/-5%) - a different comparison than the one the gate uses."
+  },
+  "item2": {
+    "correct_labels": {
+      "LPF_at_terminal_inc269": "approx 1.00 - STA prints STEP TIME/LPF 1.00 (2 decimals); DAT prints 'CURRENT LOAD PROPORTIONALITY FACTOR 1.001' (3-decimal print precision)",
+      "cumulative_RIKS_arc_parameter_at_terminal": 8.388118743896484,
+      "ODB_frame_value": "frame_idx 54, Step-2-Advance: step_time = 8.388118743896484 = cumulative RIKS arc-length parameter, NOT LPF",
+      "arc_increment_at_inc269": 0.001778,
+      "step_time_LPF": "NOT AVAILABLE - no field with this literal name exists in local C07 evidence; C07_L04_DONOR_EXTRACT.json stores 'step_time' 8.388118743896484 with 'step_time_is_not_lpf': true, and 'lpf_sta_inc269': 0.001778 which is the STA 'INC OF TIME/LPF' column (an increment), not the LPF"
+    },
+    "mislabelled": true
+  },
+  "item3": {
+    "hashes": {
+      "C3_PROSP_C07_AUTHORIZATION_R2.json": "9F765CFD2D4907233295EE423EC53CB7B61B3EEC2D1608D7564389C00C894FB4",
+      "M1_MC_C3_DC_BINDING.json": "B5A68254E0DD312080E866B4A03AF0D0B08F4C97B64BFB5773F81CC61A44DF3C",
+      "submit_C3_PROSP_C07_DC.pbs": "B333914C3A4E1390DE0D23A46F1B1D4550DA751B1AB6F872A9A5F06F463ABB4A"
+    },
+    "controller_acceptance": "CANNOT_BE_OBTAINED_OFFLINE - no controller acceptance record exists in the workspace; the R2 manifest itself carries submission_authorized=false, datacheck_authorized=false, solve_authorized=false, and C07_DC_READINESS_CHECKLIST.json lists 'Controller acceptance of R2 manifest hash' as PENDING (coordinator/controller). The local native gate validate_manifest(R2)=PASS and the matching hashes above are not controller acceptance.",
+    "dc_submitted": false
+  },
+  "blockers": [
+    "B1 controller acceptance of manifest 9F765CFD... and reservation RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC: CANNOT_BE_OBTAINED_OFFLINE",
+    "B2 remote staging of the R2 execution package: PENDING (coordinator), not doable offline",
+    "B3 no-healing not strictly established (min dd -0.01758, area-weighted <= 6.03e-6): reviewer must resolve or explicitly waive before the single datacheck",
+    "B4 donor LPF discrepancy: the printed LPF is ~1.00 (STA 1.00 / DAT 1.001), while 0.001778 is the arc increment at inc269 and 8.388118743896484 is the cumulative RIKS arc parameter; any record equating step_time with LPF is mislabelled",
+    "B5 committed history variable (kappa/H) and Gauss-point damage are absent from the NPZ extracts - committed-state irreversibility can be neither proven nor disproven",
+    "B6 L02 C06 energy continuity: MISSING EVIDENCE (no energy tables in the C06 DAT, no ODB extraction offline)",
+    "B7 Decision A response file is outside the workspace and was not consulted - the +/-5% gate definition is quoted from the existing C07_L01 record"
+  ]
+}

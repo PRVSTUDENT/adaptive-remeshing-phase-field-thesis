@@ -1,0 +1,74 @@
+{
+  "record": "C07_L01_TRANSFER_NO_HEALING_AUDIT",
+  "defect": "C07CLOSE-L01",
+  "executor_model": "muse-ember-1.1",
+  "pbs_this_operation": 0,
+  "method": "Quantitative audit from EXISTING C07/C06 evidence only. Healing is measured numerically per element (dd = new - old, healing = dd < -1e-7); the UEL irreversibility rule is NOT used as proof.",
+  "sources": [
+    {"path": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/tables/C3_IRREVERSIBILITY_AUDIT.json", "sha256": "A1C9BCE3BAD3AB378BF82B3038FBD5A9822291CE6DDF4A5BE1CE43F9833AAE2A", "content": "19 audited cycles, within-cycle and cross-cycle element-mean SDV1 deltas, area-weighted healing, bounds violations"},
+    {"path": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/tables/C3_IRREVERSIBILITY_PER_CYCLE.csv", "sha256": "84F894E092C94A3DBE686C37122E792D4786864C875558880FCAD647E982FDA1"},
+    {"path": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/tables/audited_evolution.json", "sha256": "397368675E25690EC4ED8C91067DF1949215B2D965C5E29D41A3E207D041C828"},
+    {"path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp", "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366", "content": "transferred C07 initial conditions (h GP history, d_elem_avg, degradation)"},
+    {"path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.sta", "sha256": "4FF83E908D64570012D0D4E0F9984DEAD03EF17F0F684D549BE72787FE06AC2C"}
+  ],
+  "within_cycle_healing_element_mean_SDV1": {
+    "audited_cycles": 19,
+    "cycles_with_any_element_healing_beyond_1e-7": 18,
+    "cycles_with_none": [0],
+    "min_dd_global": -0.01757858693599701,
+    "min_dd_cycle": 22,
+    "min_dd_crack_core_global": -0.007057547569274902,
+    "min_dd_crack_core_cycle": 3,
+    "max_area_weighted_healing_global": 6.03484014495523e-06,
+    "max_area_weighted_healing_cycle": 18,
+    "max_healing_element_count": 1741,
+    "max_healing_element_count_cycle": 19,
+    "max_healing_fraction": 0.0698355395106298,
+    "max_healing_fraction_cycle": 19,
+    "healing_elements_beyond_1e-4_total_max_per_cycle": 168,
+    "healing_elements_beyond_1e-3_total_max_per_cycle": 30,
+    "area_weighted_healing_relative_to_sum_area": "O(1e-9) - 6.03e-6 over area_sum ~7330 mm^2 = ~8e-10 relative"
+  },
+  "cross_cycle_same_mesh_transfer": {
+    "note": "Mesh bitwise identical across C21..C60 (26611 elements); these deltas include inter-cycle transfer/reinitialisation, labelled separately from within-cycle.",
+    "pairs": 6,
+    "worst_min_dd": -0.09718537330627441,
+    "worst_pair": "C23_to_C25 INIT_LASTSTEP(C_b)-TERM_LASTSTEP(C_a) transfer_handoff",
+    "max_area_weighted_healing": 8.94214595158247e-05,
+    "max_area_weighted_healing_pair": "C21_to_C22 transfer_handoff",
+    "late_cycle_end_to_end_min_dd": -5.18560409545898e-06,
+    "late_cycle_end_to_end_pair": "C40_to_C60"
+  },
+  "bounds": {
+    "TERM_LASTSTEP_global_max": 1.0083246231079102,
+    "TERM_LASTSTEP_global_max_excess_over_1": 0.008324623107910156,
+    "TERM_LASTSTEP_global_min": -0.006104510277509689,
+    "cycles_with_any_above_1": [1, 2, 3, 5, 8, 10, 12, 15, 18, 19, 20, 21, 22, 23, 25, 30, 40, 60],
+    "cycles_with_any_below_0": [23, 25, 30, 40, 60],
+    "persistent_below_0_label": [79569]
+  },
+  "c07_transferred_fields": {
+    "source": "PK_METHOD_C_CASE3_CYCLE7.inp *INITIAL CONDITIONS, TYPE=SOLUTION (from C07_L02_MESH_QUALITY_AUDIT.json)",
+    "records": 16335,
+    "h_gp_all_zero_records": 1,
+    "h_gp_max": 229.89977,
+    "h_gp_max_cross_check": "equals donor C06 remote max_history_MPa 229.89976501464844 (independent agreement, same magnitude)",
+    "d_elem_avg_max": 0.99807633,
+    "d_elem_avg_mean": 0.15805021357331897,
+    "degradation_min": 3.8005057e-06
+  },
+  "c06_donor_continuity": {
+    "pbs_job": "1428721.mmaster02",
+    "abaqus_verdict": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+    "matched_load_continuity_RF2_kN": {"donor_C05": 1.9194119, "hold_terminal": 1.8783151, "deviation_pct": -2.1411, "gate_pm5": "PASS"},
+    "terminal_dat_RF2_kN": 1.7557352,
+    "terminal_u2_mm": 0.11001029
+  },
+  "verdict": {
+    "no_healing_established": "NO - quantitative evidence shows real (if small) decreases, not zero healing",
+    "severity": "small and bounded: below 2e-2 per element, area-weighted <= 6.04e-6 (within-cycle) / 8.94e-5 (cross-cycle transfer)",
+    "caveat": "Whether Gauss-point damage or the committed history variable also decreased cannot be decided from these NPZ extracts (element-mean SDV1 only).",
+    "blocks_datacheck": false,
+    "blocks_forward_solve_claim": true
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "record": "F00_COMPARABILITY_AUDIT_AGENT2_FACTORIAL",
+  "operation": "Offline audit only. 0 PBS, 0 solves, 0 datachecks, 0 SSH, 0 Abaqus. Reads: causal_resolution_v2 inventory (FACTORIAL_CONTROL_INVENTORY.json sha256 recomputed below), C3_C22_CAUSAL_ISOLATION.json, C3_FACTORIAL_DESIGN.json, P1_F11_MANIFEST.json, F0_EVIDENCE_INVENTORY.json, donor NPZ B48854FA..., audit NPZs cycle21/22, historical decks C21 (F820C070...) / C22-F00 (705430A5...), F11 deck/phys/NPZ, orchestrator copies. All hashes/values below recomputed by Agent 2 this operation (probes in session scratchpad; generation script in this directory) unless marked CITED.",
+  "question": "Is historical C22 (job 1425070, deck 705430A5...) a valid F00 = A0B0 cell of the planned 2x2 design (donor C21 advance-terminal inc7 fv0.0435625 u2 0.27179256 RF2 0.457378; mesh bitwise 26611; deck 705430a5 controls; CE8D UEL; nodal route GP-mean d_nodes; trial-proxy labelling)? Table of matches/mismatches with hashes.",
+  "planned_design_reference": {
+    "donor": "C21 (HPC 1425070 cycle21) Step-2-Advance inc7 frame i=2 (final converged donor frame), fv=0.043562501668930054, u2=0.27179256081581116 mm, RF2=0.4573776125907898 kN. (Task shorthand fv0.0435625 / u2 0.27179256 / RF2 0.457378 = same values rounded.)",
+    "mesh": "C21 mesh bitwise: 26611 physical elements (26000 CPE4 + 611 CPE3), 26565 nodes + RP999999 (26566 rows), 79833 layered; CPE labels 53223..79833 (= physical + 53222).",
+    "deck_controls": "Historical C22 deck 705430A5...: Step-1-Hold *STATIC INC=100 N_RP DOF2=0.2718 (CONST_HOLD); Step-2-Advance *STATIC,RIKS 0.002,1.0,1e-14,0.05,1.0 OP=MOD N_RP DOF2=0.2818 (LPF max 1.0). SOLUTION init (Layer-1 Phase UEL).",
+    "uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 (f42_mixed_uel.for, 29722 B).",
+    "nodal_route": "GP-mean d_nodes (as labelled in inventory/design): donor nodal d = reconstruction from GP SDV1 (NOT authentic nodal DOF3; dim-2 U decks). Orchestrator transfer_nodal_fields puts recip_d through max(0,min(1,.)) internally; deck SOLUTION d = element-average of recip_d (assemble_coupled_deck).",
+    "state": "TRIAL-PROXY: donor hq/ht = SDV2 at terminal frame relabelled at assembly (SV_H_COMMITTED never exported in CE8D lineage). trial==committed only INFERRED at converged frames. Authentic committed H: NOT AVAILABLE. Authentic nodal DOF3: NOT AVAILABLE.",
+    "sources": {
+      "causal_inventory": "results/validation/case3_factorial_campaign/causal_resolution_v2/FACTORIAL_CONTROL_INVENTORY.json (sha256 3B3A8E365E7A6AA8102A1D073BF0B1B44BB2E93035B382E774FFD9C1F22A67B9, recomputed)",
+      "causal_prep_md": "results/validation/case3_factorial_campaign/causal_resolution_v2/CAUSAL_RESOLUTION_PREP.md",
+      "causal_isolation": "results/validation/case3_factorial_campaign/C3_C22_CAUSAL_ISOLATION.json (sha256 5BD071721E5DDE935F3FEE0A815B7BB3AAF4D9814CD67C84ED7D06690FD564A7, CITED from inventory; donor digest therein is the known 70-char malformed value -- corrected B48854FA... used throughout)"
+    }
+  },
+  "verdict": {
+    "headline": "COMPARABLE_AS_F00_WITH_TWO_DECLARED_QUALIFICATIONS. Historical C22 satisfies the planned F00 design on donor identity, mesh identity (bitwise, directly verified), deck controls, UEL pin, and trial-proxy labelling. It is reusable AS F00 ONLY (no rerun adds information). TWO qualifications must travel with any F00-vs-F01 contrast: (1) the historical recip_d behind the deck SOLUTION d-tokens is NOT reproduced by the authenticated NPZ d_nodes (element-davg max dev 0.0561; LSQR-inverse rms dev 0.0074 -- mechanism identified, exact provenance NOT AVAILABLE offline); F01 therefore CLONES the historical deck so this held-constant factor stays bit-identical. (2) Historical tri SOLUTION h = ht/3 (orchestrator tri-mean defect, verified exactly); F01 writes ht (defect-fixed, declared). Neither qualification breaks F00-as-F00; both are now explicit and controlled.",
+    "reusable_as": {
+      "F00": "YES (consumed evidence; hold gate -92.03% FAIL stands).",
+      "F01": "NO (history values differ B0 vs B1).",
+      "F10_F11": "NO (mesh differs).",
+      "FREF": "NO (restart present; authentic FREF BLOCKED per inventory)."
+    }
+  },
+  "matches_mismatches": [
+    {
+      "id": "M1_donor_identity",
+      "item": "Donor frame + fv/u2/RF2 + NPZ hash",
+      "planned": "C21 Step-2-Advance inc7 i=2, fv 0.043562501668930054, u2 0.27179256081581116, RF2 0.4573776125907898, NPZ B48854FAE664B81FB9FC1EB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6 (962641 B)",
+      "historical_F00": "MATCH. F0 rp_history (Step-2-Advance 3 frames i=0..2; i=2 U_RP2=0.27179256081581116 RF_RP2=0.4573776125907898 fv=0.043562501668930054) and gate row 22 (donor_term 0.27179256081581116/0.4573776125907898). NPZ recomputed B48854FA... match. NPZ contents verified: u(26566,2), d_nodes(26566,) range [0, 1.0012669116258621], dmean_q==audit SDV1_mean (maxabs 0.0), hq(26000,4) max 1373.4825439453125 with element-mean == audit term_Step_2_Advance_SDV2_mean (maxabs 0.0), ht(611,) == audit SDV2_mean tris (maxabs 0.0); q_eids/t_eids/all_nids align exactly with audit phys ids/labels; hq element-mean == SDV16_mean identically (audit maxabs 0.0 on the compared arrays).",
+      "verdict": "MATCH",
+      "hashes": {"donor_npz": "B48854FAE664B81FB9FC1EB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6", "donor_odb_CITED": "7398D57AF6C2F95D034672E621CCAC7A4F361FBA81C8EA7FB69FCFDF87F38263", "F0_inventory": "C36607BE46693E7FA9B52B0F25AD1C31D378A9DD593CBAF3D3DB8A13D65C9DF4"}
+    },
+    {
+      "id": "M2_mesh_bitwise",
+      "item": "Receiver mesh == donor C21 mesh (26611)",
+      "planned": "Bitwise econ_conn/econ_labels/econ_types/nlabels/ncoords equal cycle21<->cycle22.",
+      "historical_F00": "MATCH (directly verified, stronger than CITED). audit21 sha256 440EA784367B7498590DFC5EE492C4841A4826F2D728A158D654E37ECBE6B7D0 vs audit22 sha256 427F8F0B2E29B493F4DA16E68407EADF70D6483DE06FBD47C96FFE2791CD321F: ncoords/nlabels/econ_conn/econ_labels/econ_types all EQUAL (maxabs diff 0.0). Deck-level: C21-deck (F820C070...) vs C22-deck (705430A5...) sections NODE..SOLUTION byte-identical (106439 lines, sha256 66C3605F... both) and EQ..STEP1 identical (50 lines, CACC97D2... both); only header (cycle/u2 labels), SOLUTION values, and step u2 values differ. Deck-22 U1/U3 connectivity == audit conn for all 26611 elements (0 mismatches); deck node coords == audit ncoords to 5e-07 (deck %.9e print). Standalone PHYS file for F00 receiver: NOT AVAILABLE (mesh embedded in layered deck) -- does not affect identity.",
+      "verdict": "MATCH",
+      "hashes": {"deck_C21": "F820C0702E9FC91517F21352510CAF900762C15495569B50431A54E1E27AED8A", "deck_C22_F00": "705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E", "audit21": "440EA784367B7498590DFC5EE492C4841A4826F2D728A158D654E37ECBE6B7D0", "audit22": "427F8F0B2E29B493F4DA16E68407EADF70D6483DE06FBD47C96FFE2791CD321F"}
+    },
+    {
+      "id": "M3_deck_controls",
+      "item": "Steps/BCs/output = 705430A5 controls",
+      "planned": "Hold *STATIC 1 inc u2=0.2718; Advance RIKS (0.002,1.0,1e-14,0.05,1.0) ref 0.2818 OP=MOD; N_LOWER_HOLE/N_UPPER_HOLE/N_RP BC pattern; *NODE PRINT U2,RF2 both steps.",
+      "historical_F00": "MATCH by definition (deck IS 705430A5...). Step blocks verified line-by-line: Hold u2 0.2718, Advance 0.2818, RIKS params identical to C21-deck step structure (only u2 values differ: C21 hold 0.2452/advance 0.2552 vs C22 0.2718/0.2818 -- the intended cycle advance).",
+      "verdict": "MATCH",
+      "hashes": {"deck_F00": "705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E"}
+    },
+    {
+      "id": "M4_uel_pin",
+      "item": "UEL CE8D",
+      "planned": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 everywhere.",
+      "historical_F00": "MATCH. Recomputed CE8D... on models/.../290_method_c_case3/f42_mixed_uel.for AND prep_p1_f11 copy (identical). Historical job UEL CITED CE8D (CYCLE22_PREPARATION_RECORD + inventory). No cell uses the GB-RIKS D9C47D11 alternative.",
+      "verdict": "MATCH",
+      "hashes": {"uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"}
+    },
+    {
+      "id": "M5_history_operator_B0_quad",
+      "item": "B0 convex-clamp values on same mesh (= identity) for quads",
+      "planned": "B0 = orchestrator transfer_gp_history (convex-clamp): same-mesh => donor GP values.",
+      "historical_F00": "MATCH (quad). Deck SOLUTION quad h slots == donor hq to deck print precision (maxabs 4.9e-05 at H~1373 scale; max relative 2.7e-07 -- pure %14.7e rounding). Independent offline identity transfer (orchestrator transfer_gp_history donor->donor) reproduces hq to 6.3e-08. SV layout verified: [d,d,d,d, h1..h4, h1..h4, d,d,deg,h1,0,0] structure holds on all cards (0 structural violations); deg == (1-davg)^2+1e-7 to 1.4e-08.",
+      "verdict": "MATCH",
+      "hashes": {"deck_F00": "705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E", "donor_npz": "B48854FAE664B81FB9FC1EB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6"}
+    },
+    {
+      "id": "M6_history_operator_B0_tri_DEFECT",
+      "item": "B0 values on tris -- historical ht/3 defect",
+      "planned": "B0 tri host/receiver: host GP mean floored at 0 (orchestrator transfer_gp_history tri branches). Donor tri has ONE GP (ht); faithful B0 should give ht.",
+      "historical_F00": "MISMATCH-DECLARED (operator defect, now characterised exactly). Deck tri h == ht/3 to 3.9e-06 (print precision) on all 611 tris; vs ht the dev would be up to 202.17. Mechanism (orchestrator L693-695 + L733-735): tri branch averages donor_h_norm[(eid,1..3)] with (eid,2),(eid,3) missing -> .get(...,0.0) -> ht/3. Offline identity transfer reproduces ht/3 EXACTLY (maxabs vs ht/3 = 0.0), confirming the historical deck was built by this code path fed with single-GP tri dict {(eid,1): ht}. F00-as-executed therefore carries the ht/3 defect on 611 tri cards (2.3% of elements). FACTORIAL consequence: B0-as-defined (factorial_offline transfer_gp_B0: tri host = mean of its GP values = ht) differs from B0-as-executed-historically on tris. F01 writes ht (defect-fixed B1 tri value); the tri defect-fix is declared as part of the B-factor change and tri-split reporting is mandatory. Quad cells (97.7% of elements) are unaffected.",
+      "verdict": "MISMATCH (declared, quantified, controlled in F01 build)",
+      "hashes": {"orchestrator_290": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1", "orchestrator_scripts": "9DDE7BB884DF2D822F675BB763A498DF9597F86E37A04366C081D5608FA7AA7D", "note": "transfer_nodal_fields/transfer_gp_history/assemble_coupled_deck/parse_physical_inp byte-identical between the two orchestrator copies (verified this operation); files differ elsewhere (main/class)."}
+    },
+    {
+      "id": "M7_nodal_d_route_values",
+      "item": "Nodal d route: 'GP-mean d_nodes' -- LABEL vs VALUES",
+      "planned": "GP-mean reconstructed d_nodes route (declared; NOT authentic DOF3 both cells).",
+      "historical_F00": "QUALIFIED MATCH on label, MISMATCH on values (see recip_d_provenance). (a) NPZ d_nodes IS exactly the incident-element-mean of SDV1 element means (verified maxabs 0.0 vs dmean-based incident mean) -- i.e. 'GP-mean' in the design/inventory shorthand denotes an element-mean-based nodal reconstruction, not a per-GP SDV1 mean (per-GP SDV1 arrays are NOT in the authenticated NPZ; audit stores SDV1_mean only). (b) The historical deck's SOLUTION d-avg tokens are NOT the element-means of NPZ d_nodes (clip or raw): max dev 0.0561 (quad), 0.0293 (tri); 17156/26611 elements dev >1e-4. LSQR inversion of the deck davg system is consistent (resid max 4.4e-07 = print precision) with SOME nodal vector recip_d_hist differing from NPZ d_nodes by rms 0.0074 / max 0.083 -- so the deck davg IS an arithmetic nodal mean (assemble_coupled_deck form) of a nodal vector close to but distinct from the NPZ reconstruction. Area-weighted incident mean also fails (0.0704). Most plausible mechanism: historical recip_d came from the in-job extract_state_from_odb pathology (L1021-1036: loops ALL layered instances, phys-maps by (label-1)%num_phys+1, incident-means GP d across layers whose SDV1 fields need not coincide). Exact historical recip_d provenance: NOT AVAILABLE offline (would require C21 ODB per-layer SDV1 extraction under abaqus python + the original in-job state JSON for HPC lineage, neither available here; local_windows_full_run state JSONs are a SEPARATE lineage -- C21 state there has 14944 nodes / terminal_u2 0.07, NOT the HPC donor -- and must not be substituted).",
+      "verdict": "QUALIFIED (label MATCH; deck values vs NPZ values MISMATCH -- controlled by cloning, see verdict + F01 record)",
+      "hashes": {"donor_npz": "B48854FAE664B81FB9FC1EB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6", "deck_F00": "705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E"}
+    },
+    {
+      "id": "M8_trial_proxy_labelling",
+      "item": "Trial-proxy state labelling consistent",
+      "planned": "All cells TRIAL-PROXY labelled; authentic committed H NOT AVAILABLE; never scored as committed.",
+      "historical_F00": "MATCH. Donor hq/ht = SDV2 (trial) at terminal converged frame == SDV16_mean identically (audit-verified); CE8D lineage never exports SV_H_COMMITTED. Historical F00, planned F01/F10/F11 all use the same trial-proxy donor NPZ with the same label. F01/F10 prep records carry the PROXY label explicitly.",
+      "verdict": "MATCH",
+      "hashes": {"donor_npz": "B48854FAE664B81FB9FC1EB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6"}
+    },
+    {
+      "id": "M9_outcome_gate",
+      "item": "F00 outcome evidence + gate definition",
+      "planned": "Hold gate: receiver Hold-terminal RF2 at matched u2 within +-5% of donor RF2 0.457378 ([0.434509, 0.480247]), NEAREST_FRAME rule.",
+      "historical_F00": "MATCH (consumed FAIL). Receiver Hold RF2=0.036442842334508896 at u2=0.2718000113964081 (-92.0322% FAIL, NEAREST_FRAME i=2, target 7.45e-06 mm beyond donor range); Advance terminal RF2=0.0016650280449539423 at u2=0.2718789279460907 (2 Advance frames). Receiver ODB sha256 A807CEC337A0585F8DBD9A334731D65E5549242A8B7046259F906C8571744DF6 (CITED inventory; file present locally 45222616 B). Gate definition unchanged; F01/F10/F11 scored identically.",
+      "verdict": "MATCH (FAIL outcome stands as Y00)",
+      "hashes": {"receiver_odb_CITED": "A807CEC337A0585F8DBD9A334731D65E5549242A8B7046259F906C8571744DF6"}
+    }
+  ],
+  "recip_d_provenance": {
+    "finding": "Deck SOLUTION d-avg tokens are internally consistent ((1-davg)^2+kres deg to 1.4e-08; LSQR davg-system residual at print precision) but are NOT element-means of the authenticated NPZ d_nodes under any tested reconstruction (raw/clip/incident/area-weighted all fail; worst element 18700 dev 0.0561). NPZ d_nodes itself == incident element-mean of SDV1 means exactly (maxabs 0.0), so the NPZ 'GP-mean' label is shorthand for an element-mean-based nodal reconstruction.",
+    "implication_for_F01": "F01 must NOT be reassembled from NPZ d_nodes (that would change the nodal-d factor vs historical F00 and confound EB-at-A0). Agent 2 F01 is a verbatim clone of the historical deck with only h-tokens rewritten, preserving recip_d_hist bit-for-bit. The f01 fields NPZ records the NPZ-route d_nodes for reference only; the deck is authoritative.",
+    "implication_for_F10_F11": "None (fresh route): F11 recip_d/u reproduce exactly offline via orchestrator transfer_nodal_fields from NPZ u/d_nodes (d maxabs 1.1e-07, u maxabs 6.9e-08 -- print/solver-path precision), and F10 copies them verbatim. F11 deck assembled values reproduce the shipped deck BYTE-FOR-BYTE (sha256 13750172... both).",
+    "exact_provenance": "NOT AVAILABLE offline (needs HPC-lineage in-job state JSON or per-layer ODB SDV1 extraction). Declared, not hidden. Parity evidence (CITED CYCLE22_AUTHENTICATED_DONOR_RECORD): element-mean representation PASS (force err 6.5e-06%) vs GP-mean nodal FAIL (+127.95%) -- representation sensitivity is real; F00/F01 hold representation fixed (clone), P4 element-mean-d remains the separate companion cell if F01 fails."
+  },
+  "F11_reference_identity_recomputed": {
+    "phys": "CB5DA6CBE74A6E3E2402DA22BF16543EFFE9ED89441C7DDE6140ABE28E0CA7E7 (22081n, 21609q+430t, 1565239 B)",
+    "deck": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18 (9719599 B, 66117 layered)",
+    "fields_npz": "7454BC0F8770890520A702CDD54D41E6C3CAB4865E333CCAFFC079192EC547EA (h_B1_keys/h_B1_vals/h_B0_vals (86866,), recip_d_nodes/vals (22081,), recip_u_vals (22081,2))",
+    "manifest": "65C73DFB3C62901568763BE4EBC8F8968FF59A80CCAB17B20980136D8F6CC59B",
+    "offline_reproduction": "B1 parent-max (factorial_offline locator): EXACT vs NPZ (maxabs 0.0, 100% bitwise). B0 (orchestrator transfer_gp_history): maxabs 2.5e-04, rms 2.0e-06, 3/86866 GPs >1e-4 ((20417,3): 1063.14666 vs 1063.14641; (19511,3); (20524,1)) -- tie-break sensitivity at near-tie hosts; NPZ array authoritative. B1-B0: frac B1>B0 0.8593, max +621.837, min -1.8e-05; max H both 1373.4825439453125 (ratio 1.0). Nodal recip_d/u: reproduced (above). DC PASS 1428701 CITED; solve NOT run (outcome NOT AVAILABLE)."
+  },
+  "not_available_explicit": [
+    "Exact historical recip_d vector / in-job donor_state JSON (HPC lineage): NOT AVAILABLE offline (deck davg inverse characterised; clone preserves it).",
+    "Standalone PHYS mesh file for F00 receiver: NOT AVAILABLE (embedded in deck 705430A5...).",
+    "Authentic committed H export / nodal DOF3 for any cell: NOT AVAILABLE (trial-proxy + GP-mean/element-mean reconstruction only).",
+    "F11 solve outcome: NOT AVAILABLE (prepared + DC PASS only).",
+    "F01/F10 solve outcomes: NOT AVAILABLE (decks now generated offline by Agent 2; DC+solve need separate Decision-A envelopes)."
+  ],
+  "master_goal_status": "OPEN (unchanged; 0 PBS consumed by this audit)"
+}

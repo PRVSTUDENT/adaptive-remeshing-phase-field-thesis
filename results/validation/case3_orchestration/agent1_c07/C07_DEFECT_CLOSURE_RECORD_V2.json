@@ -1,0 +1,162 @@
+{
+  "record": "C07_DEFECT_CLOSURE_RECORD_V2",
+  "operation_id": "HND-C22R-C07CLOSE-20261215-001",
+  "agent": "Agent 1 (adaptive continuation), model muse-ember-1.1",
+  "supersedes": "C07_DEFECT_CLOSURE_RECORD.json (DCB5AB43...)",
+  "decision_a_source": {
+    "file": "C:/Users/pruth/OpenClawPAD/ChatGPTBridge/archive/response_20261214_215503_HND-C22R-C07CLOSE-20261215-001.json",
+    "status": "FOUND_AND_READ",
+    "correlation_id": "HND-C22R-C07CLOSE-20261215-001",
+    "decision_A": "GRANT (conditional) for C3_PROSP_C07_FRESH_DATACHECK_V1; max 1 PBS, 1 datacheck, 0 forward solves, 1 CPU, 16 GB, 3600 s, 0 retries, 0 detector activations",
+    "reviewed_commit": "0b4cc80a91abccacdc923fba91ca260336dec82b"
+  },
+  "repo_state": {
+    "task_stated_head": "0b4cc80a9",
+    "actual_head": "744c0dd8f8e016fcc4d804b80ff18ec31fdf5537",
+    "relationship": "0b4cc80a9 is an ancestor of HEAD (merge-base --is-ancestor: YES)",
+    "note": "Working tree also holds this session's uncommitted closure edits; nothing committed."
+  },
+  "pbs_this_operation": 0,
+  "submitted": false,
+  "gap_verdicts": {
+    "B01": "CLOSED",
+    "B02": "CLOSED",
+    "B03": "CLOSED",
+    "L01": "CLOSED_WITH_SCIENTIFIC_CAVEAT",
+    "L02": "PARTIAL",
+    "L04": "CLOSED_WITH_RECORDED_DISCREPANCY"
+  },
+  "gaps": [
+    {
+      "id": "B01",
+      "title": "Inverted reservation requirement: PBS hardcoded RES-C3PROSP-C07-DC-325",
+      "verdict": "CLOSED",
+      "evidence": [
+        "submit_C3_PROSP_C07_DC.pbs no longer contains any hardcoded reservation: it copies the engine-deployed M1_MC_C3_DC_BINDING.json into a private stage, reads it with read_binding_secure() (O_NOFOLLOW, owner/size checked, hash and parse on the same fd), and verifies job_id/dc_job/inp/uel/manifest_sha256 plus reservation == RES-M1C3-N2-<manifest self-hash[:12]>-C3_PROSP_C07_DC.",
+        "The genuine reservation from the verified binding is passed to n2_execution_guard run-watchdog --reservation-id (P1_F11_DC qualified bootstrap pattern).",
+        "The engine-issued pattern was read from mode1_execution_gate.reserve() ('RES-M1C3-N2-%s-%s' % (key[:12].upper(), job['id'])) and Submit-Mode1Batch.ps1 line 29/35 (read-only; scripts/hpc not edited).",
+        "Manifest R2 declares jobs[0].reservation_source = M1_MC_C3_DC_BINDING.json and carries no reservation_id."
+      ],
+      "sentinel_proof": "genuine binding -> exactly 1 launch; tampered reservation (RES-C3PROSP-C07-DC-325), tampered manifest_sha256, job_id, inp, uel -> 0 launches each"
+    },
+    {
+      "id": "B02",
+      "title": "New immutable superseding executable manifest bound to C07CLOSE",
+      "verdict": "CLOSED",
+      "evidence": [
+        "New file C3_PROSP_C07_AUTHORIZATION_R2.json (file sha256 9F765CFD2D4907233295EE423EC53CB7B61B3EEC2D1608D7564389C00C894FB4, manifest_self_sha256 B6B25ED254C786EA63EFD35B666D581F821ECF50E91C110192D67B765E813696).",
+        "review_correlation_id = HND-C22R-C07CLOSE-20261215-001; submission_authorized/datacheck_authorized/solve_authorized = false until controller acceptance.",
+        "supersedes_manifest_sha256 = 4BDD9518... (current candidate) and supersedes_reviewed_manifest_sha256 = C0AAB3F7... (the manifest the bridge reviewed and declared non-executable).",
+        "The old file C3_PROSP_C07_AUTHORIZATION.json is byte-identical to before: 4BDD9518B5AD6446695FE8A9F4A3A342A92D5EBECE651342788EF59D274F64A9.",
+        "No self-referential binding pin: the binding pins the manifest self-hash only, so one deterministic pass suffices (make_manifest_r2.py re-run reports 'unchanged'). The old one-cycle-stale files.M1_MC_C3_DC_BINDING pin and the contradictory addendum hashes (EC56073C/48b19e6b/ea662c51 vs 07F529AD/14dc6c62/dafe0e55) are gone with the superseded file, which is preserved untouched instead of being edited.",
+        "Read-only native gate: mode1_execution_gate.validate_manifest(R2) = PASS, manifest key 9F765CFD..."
+      ]
+    },
+    {
+      "id": "B03",
+      "title": "PBS executed-copy verification and shared RUN_DIR staging",
+      "verdict": "CLOSED",
+      "evidence": [
+        "Private staging: every attempt uses RUN_DIR/attempts/<attempt_id>/stage with an exclusivity check (refuses a populated stage, exit 89); the shared RUN_DIR is never overwritten.",
+        "Shared-file copy window is protected by an exclusive flock on RUN_DIR/.c07_dc_stage.lock (c07_verify_lib.acquire_staging_lock); the lock is released before verification and launch.",
+        "Pre-launch verification (c07_prelaunch_verify.py, exit 89 on failure) checks executed copies of deck, UEL, guard, notification helper, both verification modules, manifest self-hash and binding identity before any Abaqus launch; on success it writes C07_LAUNCH_IDENTITY.json and prints C07_IDENTITY_VERIFIED.",
+        "Launch happens only after verification: the PBS watchdog line is guarded by the verifier's exit status (set -e), so invalid identities cannot launch Abaqus.",
+        "Sentinel test: tampered deck, UEL, guard, notifications, binding, manifest -> 0 launches; genuine -> 1 launch."
+      ]
+    },
+    {
+      "id": "L01",
+      "title": "Quantitative transfer/no-healing audit from existing C07/C06 evidence",
+      "verdict": "CLOSED_WITH_SCIENTIFIC_CAVEAT",
+      "artifact": "C07_L01_TRANSFER_NO_HEALING_AUDIT.json (934396D15639AE467F79C125197A2F2432441CE578EC50988C6A4AE0B8FF4929)",
+      "evidence": [
+        "19 audited cycles (C0..C60): healing beyond 1e-7 in 18/19 cycles (only C0 exactly monotone).",
+        "Global min dd = -0.0175786 (C22); crack-core min dd = -0.0070575 (C3); max area-weighted healing 6.0348e-06 (C18); max 1741 healing elements / 6.98% (C19); at most 30 elements beyond 1e-3.",
+        "Cross-cycle on the identical 26611-element mesh: worst transfer-handoff min dd = -0.0972 (C23->C25), max area-weighted healing 8.94e-05 (C21->C22), late-cycle end-to-end min dd = -5.19e-06 (C40->C60).",
+        "Bounds: TERM_LASTSTEP max 1.00832 (+8.3e-3 over 1), min -0.00610; persistent below-0 label 79569 in C23..C60.",
+        "C07 transferred fields: h_gp_max 229.89977 (equals donor max_history_MPa 229.89976501464844), 1/16335 records with all-zero GP history, d_elem_avg max 0.99808 / mean 0.15805, degradation min 3.80e-06.",
+        "C06 donor matched-load continuity: RF2 1.9194119 -> 1.8783151 kN, deviation -2.1411% (gate +/-5% PASS); terminal DAT RF2 1.7557352 kN at u2 0.11001029 mm."
+      ],
+      "caveat": "The quantitative evidence does NOT establish 'no healing': real, small decreases exist (bounded above). It also cannot decide whether Gauss-point damage or the committed history variable decreased (element-mean SDV1 only). The UEL irreversibility rule was not used as proof.",
+      "blocks": "forward-solve no-healing claim: YES; datacheck: NO"
+    },
+    {
+      "id": "L02",
+      "title": "Existing mesh-quality metrics, unmapped points, C06 energy continuity",
+      "verdict": "PARTIAL",
+      "artifact": "C07_L02_MESH_QUALITY_AUDIT.json (B20CF6DB8ECA2205295F018D21879ECA293CD5E05F4D25CC32DBA52F2CA63B52)",
+      "evidence": [
+        "Computed from the EXISTING immutable mesh 0BE1B66C (no mesh generated): 16364 nodes (all referenced), 15938 quads + 397 tris = 16335 elements (97.5696% quad).",
+        "Jacobian: quad min centre detJ 8.9168e-04, max 1.90999; quad min corner detJ 2.9648e-03; tri min detJ 3.1414e-03; 0 negative/zero detJ.",
+        "Aspect ratio: quad max 3.72646 (mean 1.24835), tri max 2.09897.",
+        "Unmapped points: 16335 initial-condition records, 1 with all-zero GP history (6.12e-05), 0 unparsable."
+      ],
+      "blocker": "C06 energy continuity numbers are NOT available in any local artifact: the C06 DAT contains no energy tables (only U2/RF2 node print and the increment summary), and no ALLSE/ALLKE/ETOTAL/strain-energy record exists in the case3 tables or prospective_prep. No value was invented. An energy-continuity audit would need a new ODB/DAT extraction from the C06 ODB, which is outside this offline operation."
+    },
+    {
+      "id": "L04",
+      "title": "Authenticated donor extract F89A7FA1 (inc269, frame 54, u2, LPF)",
+      "verdict": "CLOSED_WITH_RECORDED_DISCREPANCY",
+      "artifact": "C07_L04_DONOR_EXTRACT.json (119544F1E9F32E3277900E0D4CF5741B741AB65E38334722269D98BBF6922417)",
+      "evidence": [
+        "Guarded READ-ONLY SSH supported (offline-mode env unset): live sha256 of the remote terminal-state file = f89a7fa1dfc25f9387017617fcd6edd02495e08b086044d26f9a499a3ff67fbe = F89A7FA1... (match).",
+        "Live identity: Step-2-Advance, frame_idx 54, step_time 8.388118743896484, terminal_u2 0.11001, tip (32.224945068359375, 65.76395416259766), max_damage 1.0, max_history_MPa 229.89976501464844, num_nodes 15085, source_odb C3_PROSP_C06.odb.",
+        "Payload: u_nodal 15085, d_nodal 15085, h_gp 59071 entries.",
+        "inc269 from the local STA: 269 unique accepted Step-2 increments (max 269), STA sha256 4FF83E90...; terminal DAT RF2 1.7557352 kN at u2 0.11001029 mm.",
+        "No remote file was modified, written or deleted."
+      ],
+      "discrepancy": "The LPF at inc269 as printed is STA 0.001778 and DAT 'CURRENT LOAD PROPORTIONALITY FACTOR 1.001' (3-decimal precision); neither literally equals 1.00. The earlier 'LPF=1.00' claim is only approximately supported and is recorded as such rather than smoothed over. step_time 8.388118743896484 is the cumulative RIKS arc-length parameter, not LPF."
+    }
+  ],
+  "sentinel_test": {
+    "artifact": "SENTINEL_TEST_RESULTS.json (90C548A18217E274D89B65452FA2D25E247638A0858F278A11358476D476E0C5)",
+    "genuine_launches": 1,
+    "tampered_launches_max": 0,
+    "tampered_cases": 11,
+    "protected_hashes_unchanged": true,
+    "mechanism": "real c07_prelaunch_verify.run_verification + real n2_execution_guard run-watchdog CLI + inert Python sentinel in throwaway temp dirs"
+  },
+  "hashes": {
+    "protected_unchanged": {
+      "PK_METHOD_C_CASE3_CYCLE7.inp": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+      "PK_METHOD_C_CASE3_CYCLE7_PHYS.inp": "0BE1B66C77EA92E0A6707DA0BF8880A5F3F01F88069893051032781105ADD64F",
+      "f42_mixed_uel.for": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "job_notifications.sh": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+      "n2_execution_guard.py": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+      "C3_PROSP_C07_AUTHORIZATION.json": "4BDD9518B5AD6446695FE8A9F4A3A342A92D5EBECE651342788EF59D274F64A9"
+    },
+    "changed": {
+      "submit_C3_PROSP_C07_DC.pbs": {"before": "4348DCBCA12285585F6028DB1907C5E02AD97EFB8095724692C434FFC3EDDE18", "after": "B333914C3A4E1390DE0D23A46F1B1D4550DA751B1AB6F872A9A5F06F463ABB4A"},
+      "M1_MC_C3_DC_BINDING.json": {"before": "14DC6C621E3059673F931EDF4BCCCD4B661060D5FE7CCD3CE3D887233A0C756D", "after": "B5A68254E0DD312080E866B4A03AF0D0B08F4C97B64BFB5773F81CC61A44DF3C", "reservation": "RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC"}
+    },
+    "new": {
+      "C3_PROSP_C07_AUTHORIZATION_R2.json": "9F765CFD2D4907233295EE423EC53CB7B61B3EEC2D1608D7564389C00C894FB4",
+      "c07_verify_lib.py": "A82C0C08BDAF4C3848C744932F71FB56E7792B54EB0CAB49D2A0FC581B43FD3B",
+      "c07_prelaunch_verify.py": "12A97B6471E696D7905DA68EB7B1280B5E6AFDC5AD11405627C36850FD589B48"
+    },
+    "manifest": {"file_sha256": "9F765CFD2D4907233295EE423EC53CB7B61B3EEC2D1608D7564389C00C894FB4", "manifest_self_sha256": "B6B25ED254C786EA63EFD35B666D581F821ECF50E91C110192D67B765E813696"}
+  },
+  "dc_ready": {
+    "answer": "NO",
+    "execution_package": "READY (B01-B03 closed, gate validate_manifest PASS, sentinel 1/0, deck/mesh/UEL byte-identical)",
+    "remaining_requirements": [
+      "Controller must accept the R2 manifest hash 9F765CFD... and record the reservation RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC (binding deploy overwrites M1_MC_C3_DC_BINDING.json at submit time; PBS consumes whatever the engine writes).",
+      "Coordinator must stage PBS/guard/notifications/verification modules/manifest/binding to the remote RUN_DIR (Agent 1 submits nothing).",
+      "Scientific preparation gates: L01 no-healing is NOT established (small healing measured); L02 C06 energy continuity is missing. Per the Decision A acceptance list these must be resolved or explicitly waived by the reviewer before the single datacheck.",
+      "LPF discrepancy at donor inc269 (STA 0.001778 / DAT 1.001 vs claimed 1.00) should be acknowledged by the reviewer."
+    ]
+  },
+  "files_changed": [
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/submit_C3_PROSP_C07_DC.pbs",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/M1_MC_C3_DC_BINDING.json",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C07_AUTHORIZATION_R2.json (NEW)",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/c07_verify_lib.py (NEW)",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/c07_prelaunch_verify.py (NEW)",
+    "results/validation/case3_orchestration/agent1_c07/C07_DEFECT_CLOSURE_RECORD_V2.json (this file)",
+    "results/validation/case3_orchestration/agent1_c07/C07_L01_TRANSFER_NO_HEALING_AUDIT.json (NEW)",
+    "results/validation/case3_orchestration/agent1_c07/C07_L02_MESH_QUALITY_AUDIT.json (NEW)",
+    "results/validation/case3_orchestration/agent1_c07/C07_L04_DONOR_EXTRACT.json (NEW)",
+    "results/validation/case3_orchestration/agent1_c07/SENTINEL_TEST_RESULTS.json (NEW)",
+    "results/validation/case3_orchestration/agent1_c07/verification/* (scripts)"
+  ]
+}

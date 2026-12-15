@@ -1,0 +1,244 @@
+{
+  "record": "EFFECTIVE_HISTORY_COMPARABILITY_AUDIT_AGENT2_FACTORIAL",
+  "operation": "Offline read-only audit. 0 PBS, 0 solves, 0 datachecks, 0 SSH, 0 Abaqus, no PAD/HPC. Single written file: this JSON. Inputs read: C21 authenticated donor NPZ (ht/hq), F01/F10 transferred-field NPZs, F01_F10_PREPARATION_RECORD.json, F11 phys deck (element blocks only).",
+  "model": "muse-ember-1.1",
+  "definitions": {
+    "ht": "donor tri history, ONE value per tri element (GP1 only in the NPZ; GPs 2,3 absent). 611 tris, C21 mesh.",
+    "hq": "donor quad history, 4 GPs per quad. 26000 quads.",
+    "B1_tri_path": "parent-max over containing donor element -> for a 1-GP tri host this is ht itself (max of {ht} = ht).",
+    "B0_tri_path": "orchestrator transfer_gp_history tri-RECEIVER branch: gp_h = [donor(eid,1), donor(eid,2) or 0.0, donor(eid,3) or 0.0]; h_val = max(0, sum(gp_h)/3). With a 1-GP tri host this is (ht + 0 + 0)/3 = ht/3.",
+    "factor_3": "ht / (ht/3) = 3 exactly, elementwise, for every tri with ht > 0."
+  },
+  "tri_history": {
+    "n": 611,
+    "n_quad": 26000,
+    "n_elements_total": 26611,
+    "n_gp_tri": 611,
+    "n_gp_quad": 104000,
+    "n_gp_total": 104611,
+    "stats_before_after": {
+      "before_historical_B0_representation_ht_over_3": {
+        "n": 611,
+        "min": 2.2882766283667997e-12,
+        "median": 1.821674716969331e-05,
+        "mean": 0.17653267802040262,
+        "max": 101.08290608723958,
+        "sum": 107.861466270466
+      },
+      "after_F01_B1_representation_ht": {
+        "n": 611,
+        "min": 6.864829885100399e-12,
+        "median": 5.465024150907993e-05,
+        "mean": 0.529598034061208,
+        "max": 303.24871826171875,
+        "sum": 323.58439881139805
+      },
+      "ht_percentiles": {
+        "p0": 6.864829885100399e-12,
+        "p25": 2.739821320574265e-05,
+        "p50": 5.465024150907993e-05,
+        "p75": 0.00019073350995313376,
+        "p95": 0.043908512219786644,
+        "p99": 0.35968031287193264,
+        "p100": 303.24871826171875
+      },
+      "hq_gp_percentiles_for_reference": {
+        "p0": 6.864829885100399e-12,
+        "p25": 8.510951010975987e-05,
+        "p50": 0.0002829834556905553,
+        "p75": 0.0007842096092645079,
+        "p95": 0.264794355630872,
+        "p99": 104.93012413024815,
+        "p100": 1373.4825439453125
+      },
+      "direction_of_change": "F01 raises every tri value by 3x (0 lower, 611 higher, 0 unchanged); no clamp, floor or max can be active because all ht > 0 (min 6.9e-12) and the single-GP host gives degenerate clamp bounds [ht, ht] (B1) or [0, ht] containing ht/3 (B0)."
+    },
+    "factor": 3.0,
+    "factor_verification": {
+      "ratio_min": 3.0,
+      "ratio_median": 3.0,
+      "ratio_max": 3.0,
+      "n_ratio_equal_3": 611,
+      "n_zero_or_negative_ht": 0,
+      "f01_h_B1_tri_minus_ht_maxabs": 0.0,
+      "f01_h_B0_tri_hist_deck_minus_ht_over_3_maxabs": 0.0,
+      "f01_tri_B0_over_B1_mass": 0.33333333333333326,
+      "f01_tri_B0_sum": 107.861466270466,
+      "f01_tri_B1_sum": 323.58439881139805,
+      "statement": "The tri-side B contrast is exactly a factor 3 at all 611 elements, i.e. perfectly linear in ht: B1 = ht, B0 = ht/3. It carries no interpolation or limiter information at all."
+    },
+    "history_mass_share": {
+      "definition": "sum(|H|) over GPs",
+      "tri_abs_sum": 323.58439881139805,
+      "quad_abs_sum": 352686.71227324597,
+      "tri_share": 0.0009166429474208917,
+      "quad_share": 0.9990833570525791,
+      "tri_share_percent": 0.09166429474208917,
+      "element_share_tri": 0.022960429897410845,
+      "gp_share_tri": 0.005840685969926681,
+      "b1_minus_b0_delta_tri": 215.72293254093205,
+      "b1_minus_b0_delta_quad": 69634.3072933302,
+      "tri_share_of_b_delta": 0.003088372787289537,
+      "tri_mean_per_gp": 0.529598034061208,
+      "quad_mean_per_gp": 3.3912183872427497,
+      "quad_mean_per_element": 13.564873548970999,
+      "tri_mean_per_element": 0.529598034061208
+    },
+    "tri_concentration": {
+      "max_tri_value": 303.24871826171875,
+      "max_tri_eid": 26500,
+      "max_share_of_tri_mass": 0.9371549412629995,
+      "n_tri_gt_1": 3,
+      "mass_gt_1": 316.85042929649353,
+      "share_mass_gt_1": 0.9791894493688819,
+      "n_tri_gt_0p01": 35,
+      "n_tri_lt_1e-3": 552,
+      "n_quad_gp_above_tri_max": 110,
+      "n_quad_gp": 104000,
+      "tri_max_percentile_among_quad_gp": 99.89423076923077,
+      "note": "Tri mass is dominated by 3 elements, but the tri peak sits in the top 0.11% of all GP values, so mass share understates its potential role in peak-driven crack metrics."
+    }
+  },
+  "confounding_verdict": {
+    "F01_vs_F00": {
+      "verdict": "CONFOUNDED_AT_TRI_TWO_CHANGES",
+      "changes": [
+        "quad h: B0 convex-clamp -> B1 parent-max (104000 GP slots; sum 352686.71 -> 422321.02; maxabs delta 621.837)",
+        "tri h: historical ht/3 -> ht (611 elements; factor exactly 3; sum 107.861 -> 323.584)"
+      ],
+      "quad_operator_is_not_a_uniform_factor": {
+        "ratio_B0_over_B1_min": 6.374079254271715e-05,
+        "ratio_median": 0.9734574044358082,
+        "ratio_max": 1.0,
+        "n_exact_1": 28186,
+        "n": 104000
+      },
+      "severity_in_mass_terms": "LOW: tri accounts for 0.31% of the B1-B0 history-mass delta and 0.09% of total H mass.",
+      "severity_in_representation_terms": "NOT NEGLIGIBLE: the tri change is a pure 3x rescale of 611 elements (2.30% of elements), not an operator effect. The largest tri delta is 202.17 vs 621.84 on quads (ratio 0.325), but it is applied uniformly to all 611 tri elements including the element at the 99.89th GP percentile.",
+      "entanglement": "The tri change is not orthogonal to B: ht/3 arises only from B0's tri branch defaulting missing GP2/GP3 to 0, while B1's parent-max returns ht. The B factor as currently defined therefore contains a representation change at tri elements in addition to the clamp-vs-max change.",
+      "single_variable_declaration": "F01_F10_PREPARATION_RECORD.json declares F01 as changing h-tokens only, and documents the tri defect-fix explicitly (documented_deviation_tri_defect_fix). It is a declared, not hidden, deviation; it is still two h-level changes relative to F00."
+    },
+    "F10_vs_F11": {
+      "verdict": "PARTIALLY_AVOIDED_NO_SEPARATE_TRI_REPRESENTATION_FACTOR_BUT_B0_TRI_DEFECT_INHERITED",
+      "mesh_identical": "F11 phys CB5DA6CB... used for both; 22081 nodes, 21609 quads + 430 tris = 22039 physical elements, 86866 GP keys (unique 86866), 66117 layered in deck.",
+      "h_source": "F10 h_B0_vals is the NPZ convex-clamp output verbatim; h_B1_vals_ref is the parent-max reference. Both live on the SAME tri set (430 tris x 2 layers, GP1 only, 860 keys), so there is no tri-representation flip between the two cells beyond the B operator itself.",
+      "tri_side_B_contrast": {
+        "n_tri_keys": 860,
+        "n_exact_ht_over_3": 10,
+        "tri_B1_sum": 1080.4616855527106,
+        "tri_B0_sum": 714.4982896576272,
+        "mass_share_of_10_exact_third_keys_in_tri_B1": 0.2806665520401334,
+        "ratio_min": 0.25938654501984904,
+        "ratio_median": 0.9207370636705168,
+        "ratio_max": 1.1003219036263192,
+        "n_ratio_lt_0p5": 16,
+        "n_ratio_gt_1": 1,
+        "max_B1_tri": 303.24871826171875,
+        "B0_at_max_B1_tri": 101.08290608723958,
+        "tri_share_of_B_delta_A1": 0.005269994662330476,
+        "maxabs_delta_tri": 202.16581217447919,
+        "maxabs_delta_quad": 621.8371887207031
+      },
+      "why_not_a_confound_but_not_clean": "Because B0's tri branch is defective, the A1 tri-side B contrast is a mix of limiter effects (quad hosts) and the 3x defect (10 tri-host slots). It is the SAME operator being contrasted, so the factorial structure is intact; but the 10 slots include the global tri peak, so EB_at_A1 retains a defect component.",
+      "tri_population_differs_across_A": "C21 611 tris vs F11 430 tris (both meshes 1 GP per tri layer in the donor/history arrays). This is an A (mesh) effect, not a representation confound, but it means tri statistics are not elementwise comparable between the A0 and A1 arms."
+    },
+    "overall": "The ht/3-vs-ht issue is a factor-3 representation change confined to 611 (A0) or 10 (A1 tri-host) GP slots. It is fully confounded into the B factor at A0 (uniform 3x on 611 elements) and partially into B at A1 (10 slots, 28% of tri B mass). It does NOT invalidate EA (both halves are at matched tri representation per B level, see contrast_gating), but it does contaminate EB and EAB."
+  },
+  "minimal_correction": {
+    "primary_recommended": {
+      "name": "F01b (A0B1 with tri representation preserved)",
+      "definition": "Identical to F01 (verbatim F00 clone, quad h = parent-max) EXCEPT the 611 tri h-tokens are kept at the historical ht/3 value (equivalently: copy F01 and revert tri cards to F00's tri values, which are exactly ht/3).",
+      "cost": "1 datacheck + 1 solve (one extra Decision-A envelope).",
+      "what_it_buys": [
+        "EB_at_A0_pure = Y01b - Y00 is a clean quad-only B contrast (no tri representation change).",
+        "The tri-fix contribution becomes a directly measured single-cell effect: T_effect = Y01 - Y01b (611 tri elements, exact 3x in input).",
+        "EB can be decomposed as EB = EB_pure + (T_effect difference between A arms)/2, instead of being reported as one entangled number."
+      ],
+      "why_minimal": "One cell, no change to any existing deck, no re-generation of F00/F10/F11, and it converts the confound into a measured quantity."
+    },
+    "alternative_declare_third_factor": {
+      "name": "Tri representation as an explicit factor T",
+      "levels": {"T0": "historical 3-slot-mean ht/3 at tri hosts", "T1": "parent-max ht at tri hosts"},
+      "cost": "2 extra cells for a T-balanced 2x2x2 (F10b, F11b with tri hosts forced to ht/3) or 1 extra cell if only the A0 arm is balanced (F01b).",
+      "when_preferable": "If the tri defect is considered physically meaningful (B0 is the production operator, so its tri behaviour is part of the deployed method) and the goal is to report both the production B0 and a defect-corrected B0 rather than to isolate a 'pure limiter' effect."
+    },
+    "documentation_only_fix": "Regardless of which cell is run, FACTORIAL_DEFINITIONS.json and F01_F10_PREPARATION_RECORD.json should state that B0's tri branch is ht/3 by defect (missing GP2/GP3 default 0) while B1's is ht, and every tri-split report should carry both ht and ht/3 columns.",
+    "not_recommended": "Reassembling F01 from the NPZ d_nodes, or rebuilding F00, to 'fix' the tri issue: that would change the nodal d factor and confound EB at A0 a second time (see F00_COMPARABILITY_AUDIT)."
+  },
+  "contrast_gating": {
+    "definitions": {
+      "EA": "[(Y10-Y00)+(Y11-Y01)]/2",
+      "EB": "[(Y01-Y00)+(Y11-Y10)]/2",
+      "EAB_dod": "Y11-Y10-Y01+Y00",
+      "EAB": "EAB_dod/2"
+    },
+    "cell_availability": {
+      "Y00_F00": "AVAILABLE (consumed historical solve, FAIL: Hold RF2 0.036443 vs gate [0.434509, 0.480247])",
+      "Y01_F01": "NOT_AVAILABLE (deck MANIFEST-READY, needs DC + solve)",
+      "Y10_F10": "NOT_AVAILABLE (deck MANIFEST-READY, needs DC + solve)",
+      "Y11_F11": "NOT_AVAILABLE (deck DC PASS 1428701, solve pending)"
+    },
+    "full_contrasts": {
+      "EA": "NOT_COMPUTABLE (needs Y10, Y11)",
+      "EB": "NOT_COMPUTABLE (needs Y01, Y10, Y11). WHEN COMPUTABLE: report with tri split and label as representation-entangled at A0 unless F01b exists.",
+      "EAB": "NOT_COMPUTABLE (needs Y00, Y01, Y10, Y11)",
+      "EAB_dod": "NOT_COMPUTABLE (same)"
+    },
+    "partials": {
+      "EB_at_A0_Y01_minus_Y00": {"status": "NOT_COMPUTABLE now; CONFOUNDED after F01 (B + tri fix). Clean only with F01b: Y01b - Y00.", "solves_needed": ["F01"], "clean_solves_needed": ["F01b"]},
+      "EB_at_A1_Y11_minus_Y10": {"status": "NOT_COMPUTABLE now; after F10+F11 it is computable but carries B0's tri-host defect at 10 of 860 tri GP slots (28.07% of tri B1 mass).", "solves_needed": ["F10", "F11"]},
+      "EA_at_B0_Y10_minus_Y00": {"status": "NOT_COMPUTABLE now; after F10 both cells are B0, so tri representation is consistent-in-kind (B0 branch on both sides).", "solves_needed": ["F10"]},
+      "EA_at_B1_Y11_minus_Y01": {"status": "NOT_COMPUTABLE now; after F01+F11 both cells are B1 (tri = ht on both), so this partial is NOT confounded by the tri representation.", "solves_needed": ["F01", "F11"]},
+      "JOINT_diagonal_Y11_minus_Y00": {"status": "NOT_COMPUTABLE now; after F11 it is available but is EA+EB confounded A+B by construction.", "solves_needed": ["F11"]}
+    },
+    "solves_needed": {
+      "for_EA_EB_EAB": ["F01", "F10", "F11"],
+      "for_deconfounded_EB": ["F01", "F10", "F11", "F01b"],
+      "for_T_balanced_full_factorial": ["F01", "F10", "F11", "F01b", "F10b", "F11b"],
+      "pbs_consumed_by_this_audit": 0
+    },
+    "tri_split_mandatory": "Every reported metric must be split quad/tri (tri SVARS7 dual-meaning defect is present in all cells), and tri metrics should be reported with both ht and ht/3 input variants."
+  },
+  "evidence_paths_hashes": {
+    "results/validation/case3_c22_parallel_investigation/case3_cycle21_authenticated_donor.npz": {
+      "role": "ht (611), hq (26000,4), t_eids, q_eids, dmean_t, dmean_q",
+      "sha256": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6",
+      "bytes": 962641
+    },
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/f01_transferred_fields.npz": {
+      "role": "h_B1_tri (== ht), h_B0_tri_hist_deck (== ht/3), h_B0_quad_per_gp, h_B1_quad_per_gp",
+      "sha256": "9C0D9D53D866D6258A0A75043A4923CE747B551CB4FA7E3B14BB296B9D6D70AF",
+      "bytes": 975949
+    },
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/f10_transferred_fields.npz": {
+      "role": "h_B0_keys (86866,2), h_B0_vals, h_B1_vals_ref",
+      "sha256": "5AE0635A543B37DC58F98E97F2B5B570D8A6D9C9B0A504A893417F6A8E70C779",
+      "bytes": 1495702
+    },
+    "results/validation/case3_orchestration/agent2_factorial/F01_F10_PREPARATION_RECORD.json": {
+      "role": "declared F01 tri deviation (documented_deviation_tri_defect_fix), generation stats 611 tri cards",
+      "sha256": "3128C0DD7612E179441CC2F769772F37F171C098A11857E92830C43AC9B1D2CD",
+      "bytes": 11282
+    },
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/PK_METHOD_C_CASE3_P1_F11.inp": {
+      "role": "F11 element blocks: PHASE_QUAD 21609, PHASE_TRI 430 (eids 21610-22039), DISP_QUAD 21609, DISP_TRI 430, umatelem_quad 21609, umatelem_tri 430",
+      "sha256": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18",
+      "bytes": 9719599
+    },
+    "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py": {
+      "role": "transfer_gp_history def at line 530; tri receiver branch lines 699-735 (gp_range 1..4 quad / 1..3 tri; h_val = mean); tri SOLUTION layout writes h1 at slots 4..8,15 (line 878)",
+      "sha256_declared": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1",
+      "bytes": 105124
+    }
+  },
+  "limitations": [
+    "Donor H is TRIAL-PROXY (SDV2 terminal frame, element-mean == SDV16_mean), not committed history; all statements are about the transferred representation, not about committed-history validation.",
+    "No solves were run in this audit. The verdict concerns input representation only; it does not predict the sign or size of any solve outcome.",
+    "History-mass share is not a proxy for mechanical importance. Fracture metrics are peak-driven, and the tri peak (303.25) lies in the top 0.11% of all GP values, so a 0.09% mass share can still be mechanically relevant. Conversely tri mass is 93.7% one element, so tri means/medians are dominated by 3 elements.",
+    "The identification of 10 tri-host slots in the F10 B0 array is value-based (|B0 - B1/3| <= 1e-9 relative), not a recorded per-key host provenance trace; the orchestrator NPZ does not store which donor element hosted each receiver GP. The count 10 could in principle be under- or over-inclusive if a quad-host interpolation coincidentally equals B1/3.",
+    "F10 h_B0_vals was used verbatim from the NPZ (as prepared); this audit did not re-run the convex-clamp transfer. The preparation record notes 3 of 86866 GPs differ from an independent offline reproduction by 1e-4..2.5e-4 (locator tie-break), which does not affect the factor-3 findings here.",
+    "The A0 and A1 tri populations differ (611 vs 430 tris) and have different element ids, so tri statistics cannot be compared elementwise across A levels; only distributional comparisons are made.",
+    "The tri B0 value depends on an implicit convention (missing GP2/GP3 default to 0.0 in donor_h_norm.get). If the donor tri dict were instead populated with 3 equal GP values, B0 would return ht and the factor-3 issue would vanish. This audit assumes the recorded single-GP dict, which is what produced the historical F00 deck (verified: h_B0_tri_hist_deck == ht/3 exactly for all 611).",
+    "No PAD/HPC/Abaqus access; UEL behaviour and SVARS7 tri dual-meaning are cited from existing records, not re-derived here."
+  ]
+}

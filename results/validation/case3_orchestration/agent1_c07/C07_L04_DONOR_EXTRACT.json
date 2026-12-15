@@ -1,0 +1,43 @@
+{
+  "record": "C07_L04_DONOR_EXTRACT",
+  "defect": "C07CLOSE-L04",
+  "executor_model": "muse-ember-1.1",
+  "pbs_this_operation": 0,
+  "access": "guarded READ-ONLY SSH (Invoke-GuardedSsh.ps1, host tu_freiberg); no remote file was modified, written or deleted",
+  "donor_state_file_remote_only": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/attempts/c3prosp_c06_solve_1428721.mmaster02/C3_PROSP_C06_terminal_state.json",
+  "remote_sha256_verified_live": "f89a7fa1dfc25f9387017617fcd6edd02495e08b086044d26f9a499a3ff67fbe",
+  "expected_sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+  "hash_match": true,
+  "identity_fields_live": {
+    "step_name": "Step-2-Advance",
+    "frame_idx": 54,
+    "step_time": 8.388118743896484,
+    "terminal_u2": 0.11001,
+    "tip_x": 32.224945068359375,
+    "tip_y": 65.76395416259766,
+    "max_damage": 1.0,
+    "max_history_MPa": 229.89976501464844,
+    "num_nodes": 15085,
+    "source_odb": "C3_PROSP_C06.odb"
+  },
+  "payload_keys": ["d_nodal", "frame_idx", "h_gp", "max_damage", "max_history_MPa", "num_nodes", "source_odb", "step_name", "step_time", "terminal_u2", "tip_x", "tip_y", "u_nodal"],
+  "payload_counts": {"d_nodal": 15085, "h_gp": 59071, "u_nodal": 15085},
+  "increment_and_lpf": {
+    "increment": 269,
+    "increment_derivation": "solve_evidence_c06_1428721/C3_PROSP_C06.sta: 269 unique accepted Step-2 increments (max inc = 269), sha256 4FF83E908D64570012D0D4E0F9984DEAD03EF17F0F684D549BE72787FE06AC2C",
+    "lpf_sta_inc269": 0.001778,
+    "lpf_dat_increment_269_summary": 1.001,
+    "lpf_note": "The STA column at inc269 reads 0.001778 and the DAT prints 'CURRENT LOAD PROPORTIONALITY FACTOR 1.001' (3-decimal print precision). These are the raw printed values and do not literally equal 1.00; the earlier 'LPF=1.00' statement is therefore only approximately supported by the printed evidence and is recorded here as a discrepancy rather than smoothed away.",
+    "cumulative_riks_arc_parameter_at_terminal": 8.388118743896484,
+    "step_time_is_not_lpf": true
+  },
+  "terminal_force": {"dat_RF2_kN": 1.7557352, "dat_u2_mm": 0.11001029},
+  "local_evidence_files": {
+    "C3_PROSP_C06.sta": "4FF83E908D64570012D0D4E0F9984DEAD03EF17F0F684D549BE72787FE06AC2C",
+    "C3_PROSP_C06.dat": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+    "C3_PROSP_C06.msg": "0C5CECDB0FDE1AB0740CEE1B5F31A9354B579550AA9F8200B1DD269632EBCAAD",
+    "C3_PROSP_C06_exec_record.json": "2C6CCFD756ED15667E74FA290660859624AF8FBE0B5D759A9626766A771AA712",
+    "C3_PROSP_C06_stdout.log": "A1E186171F638E7C6D46F3754B3CE6D13C64170F752A06D9DF2D25F00341916B"
+  },
+  "verdict": "Donor identity F89A7FA1 verified live against the remote file; frame 54, Step-2-Advance, inc269, terminal u2 0.11001 mm, tip (32.2249, 65.7640), max history 229.8998 MPa. The LPF value at inc269 is recorded as printed (STA 0.001778 / DAT 1.001), not asserted as exactly 1.00."
+}

@@ -1,0 +1,211 @@
+{
+  "record": "B45K_SEVERANCE_CORRECTION_PROPOSAL_V1",
+  "agent": "agent4_b45k",
+  "kind": "PROPOSAL ONLY - no code was modified",
+  "authorization_required": true,
+  "implementation_status": "IMPLEMENTATION REQUIRES SEPARATE AUTHORIZATION",
+  "scope_note": "No PAD, no bridge, no HPC submission, no resubmission of 1428728, no Abaqus. This record proposes changes to offline post-processing only.",
+
+  "current_defect": {
+    "file": "results/validation/case3_reference_qualification/b45k_prep/extract_forward_solve.py",
+    "line": 8,
+    "quote": "    severed = term[4] < 0.05 * peak_rf2",
+    "declared_but_unimplemented": "extract_forward_solve.py:3-4 comment: '# Registered severance criteria (preserved, not relaxed): RF2 < 5% of peak with both-ligament connectivity broken;' and line 11 note: 'Connectivity/severance must ALSO be confirmed from SDV fields; force-only is necessary, not sufficient.'",
+    "returned_field": "extract_forward_solve.py:9 - 'return {\"peak_rf2_kn\": peak_rf2, \"terminal\": term, \"severed_by_force\": severed,'",
+    "defect_summary": [
+      "The only implemented criterion is an arithmetic force test on the terminal accepted increment: term[4] (rf2) < 0.05 * peak_rf2.",
+      "No connected-damage topology check (notch -> hole -> right-edge) exists anywhere in the audited scripts.",
+      "No remaining-ligament criterion exists.",
+      "No SDV/damage field is read at all, despite the note on line 11.",
+      "No guard for peak_rf2 <= 0 (test silently becomes always-false), no length check on term, and positional indexing term[4] is fragile against row-order changes.",
+      "The key is named severed_by_force, but consumers may read it as the severance verdict; the function returns no explicit 'severed' decision.",
+      "Related (not the same defect): harvest_datacheck.py:25 only regex-collects matched lines, so its verdict_logic string at line 27 ('PASS iff datacheck COMPLETE banner present, zero ERROR lines, RIKS Step-2 accepted by input processor, executed hashes == EXPECT') is DESCRIPTIVE_ONLY - no PASS/FAIL is ever computed, and staged sha256sum output is recorded but never compared to EXPECT."
+    ]
+  },
+
+  "anchors": [
+    {
+      "anchor_id": "A1",
+      "path": "scripts/audit/audit_f1718_review_points.py",
+      "lines": "39-64 (LIGAMENTS dict), 31-37 (5-notch / 4-hole review-point geometry)",
+      "content": "Canonical ligament partition of the 5-notch / 4-hole specimen: 'Ligament_1 (Notch1 - Hole2)', 'Ligament_2 (Hole2 - Hole3)', 'Ligament_3 (Hole3 - Hole4)', 'Ligament_4 (Hole4 - Notch5)'.",
+      "relevance": "Defines the load-bearing ligament chain from the left notch to the right notch/edge that a severance predicate must traverse."
+    },
+    {
+      "anchor_id": "A2",
+      "path": "scripts/audit/audit_f1719_miseseri_evolution.py",
+      "lines": "10-14 (ligament corridor definitions), 31-56 (define_ligaments)",
+      "content": "Four-ligament corridor classification: 'Ligament 1: Left free boundary to Hole 1', 'Ligament 2: Hole 1 to Hole 2', 'Ligament 3: Hole 2 to Hole 3 to Hole 4 (Narrowest ligament h3-h4, clearance 33.1 um)', 'Ligament 4: Hole 4 to Right Boundary / Hole 5'.",
+      "relevance": "Gives the mesh-element partition needed to evaluate 'remaining load-bearing ligament' quantitatively (which elements still bridge which pair of features)."
+    },
+    {
+      "anchor_id": "A3",
+      "path": "scripts/audit/audit_f1719_miseseri_evolution.py",
+      "lines": "44-46",
+      "content": "Narrowest ligament h3-h4 corridor: x in [0.62, 0.70], y in [0.47, 0.56].",
+      "relevance": "The narrowest clearance (33.1 um) ligament is the expected first severance site; it is the natural fixture target and the place where the remaining-ligament threshold must be discriminating."
+    },
+    {
+      "anchor_id": "A4",
+      "path": "scripts/audit/audit_f1719_review_reconciliation.py",
+      "lines": "162-190",
+      "content": "Four-ligament error hierarchy reconciliation and element tallies ('single_state2_ligament_elements': 751, 'multistate_ligament_elements': 669).",
+      "relevance": "Establishes that ligament elements are multi-state (state 1/state 2 element sets change), so a severity predicate must be evaluated per accepted increment on the state-specific mesh, not on one static element list."
+    },
+    {
+      "anchor_id": "A5",
+      "path": "scripts/audit/stage5_step_frame_semantics_audit.py",
+      "lines": "19, 186",
+      "content": "'Crack-tip corridor share, wake share, right-ligament share, far-field share, boundary share' and 'Right Ligament: x > 0.55, y in [0.45, 0.55]'.",
+      "relevance": "Defines the right-ligament region - the terminus of the notch -> hole -> right-edge connectivity path."
+    },
+    {
+      "anchor_id": "A6",
+      "path": "scripts/adaptive_online/mesh_adapter.py",
+      "lines": "9, 101",
+      "content": "Specimen domain '[-0.5, 0.5] x [-0.5, 0.5] mm with notch-slit split at y=0, x in [-0.5, 0.0]' and refinement 'along the notch slit y=0, x in [-0.5, 0.0]'.",
+      "relevance": "Defines the notch slit as an actual geometric split (a zero-thickness crack face), so connectivity must be computed on the split mesh, not assumed across y=0."
+    },
+    {
+      "anchor_id": "A7",
+      "path": "scripts/adaptive_online/trigger_engine.py",
+      "lines": "215",
+      "content": "'Always include initial notch tip region [-0.02, 0.05] x [-0.02, 0.02]'.",
+      "relevance": "Notch-tip region that must be resolved finely enough for a 0.5/0.9 damage-threshold topology check to be meaningful rather than mesh artifacts."
+    },
+    {
+      "anchor_id": "A8",
+      "path": "scripts/audit/audit_f1718_review_points.py",
+      "lines": "224-225",
+      "content": "Correction that the process zone is 'concentrated in the Hole 3 - Hole 4 inter-hole ligament and adjacent hole flanks' rather than strictly on the 1D minimum-clearance line.",
+      "relevance": "Warning that a ligament criterion based only on the 1D clearance segment is too narrow; the predicate must use a 2D corridor, not a line."
+    },
+    {
+      "anchor_id": "A9",
+      "path": "results/validation/case3_orchestration/agent4_b45k/HARVEST_SCRIPT_AUDIT.json",
+      "lines": "severance_logic_finding, exact_gaps G1-G6",
+      "content": "Prior read-only audit that registered the same defect and listed the missing topology, ligament and SDV criteria.",
+      "relevance": "Prior art for this proposal; note its path differs from the b45k_prep scripts it audits."
+    },
+    {
+      "anchor_id": "A10",
+      "path": "results/validation/case3_reference_qualification/b45k_prep/submit_C3_B45K_RIKS_DC_FINAL.pbs",
+      "lines": "29-32",
+      "content": "Fail-closed runtime hash gate: executed UEL must equal ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6 and executed INP must equal b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9, else 'exit 1'.",
+      "relevance": "The only place where the executed-hash pin is actually ENFORCED; the harvest path should reuse this pattern rather than re-implement a weaker check."
+    }
+  ],
+  "anchor_notes": [
+    "The canonical ligament/topology vocabulary lives in scripts/audit/* (F1718/F1719/Stage-5 audits), NOT in b45k_prep/. There is no severance predicate implemented anywhere in the repository - only the geometry/region definitions listed above.",
+    "Grep tooling in this workspace returned no matches for literal tokens that exist in files (documented as G8 in HARVEST_SCRIPT_AUDIT.json); all anchors above were located with Select-String and read directly."
+  ],
+
+  "proposed_predicate_text": "severed := FORCE AND TOPOLOGY AND LIGAMENT (evaluated per accepted increment, in chronological accepted order)\n\nwhere\n  FORCE    := rf2_k < force_frac * peak_rf2   (registered default force_frac = 0.05; kept as a NECESSARY condition, never sufficient)\n  TOPOLOGY := the damage-threshold set D(t) = { elements : max_damage >= t } DISCONNECTS the right edge from the notch for at least one registered threshold t in {0.5, 0.9}, i.e. there is NO path from any element adjacent to the notch slit (mesh_adapter.py:9) to any element touching the right boundary (x >= +0.5 mm) that stays outside D(t) - equivalently the notch -> hole chain -> right-edge connectivity is BROKEN at that threshold; a path is element-face adjacency on the state-specific mesh (mesh_adapter.py / trigger_engine.py:215 refinement), never across the notch slit itself.\n  LIGAMENT := the remaining load-bearing ligament width w_rem(t), measured as the minimum over the 4 canonical corridors (Notch1-Hole2, Hole2-Hole3, Hole3-Hole4, Hole4-Notch5 - audit_f1718_review_points.py:39-64) of the un-damaged (max_damage < t) 2D corridor cross-section, is below ligament_frac * w_rem_0 (registered default ligament_frac = 0.10, w_rem_0 = initial minimum corridor width, expected to be the h3-h4 narrowest clearance 33.1 um per audit_f1719_miseseri_evolution.py:13).\n\nDecision handling (three-valued, never silently PASS):\n  severed        := FORCE AND TOPOLOGY AND LIGAMENT          -> verdict SEVERED\n  not_severed    := NOT FORCE                                -> verdict NOT_SEVERED\n  UNDETERMINED   := FORCE AND NOT (TOPOLOGY AND LIGAMENT)    -> verdict UNDETERMINED_FORCE_ONLY (must be reported as such, with which sub-criterion failed)\n\nBranch-aware RIKS handling (replaces any monotonic-u assumption):\n  1. Use the solver's ACCEPTED-increment sequence in chronological order (step, inc) as the sole ordering authority; never sort by u2 or by LPF.\n  2. Track LPF and arc-length s per increment; detect branch events by sign change of the RIKS path parameter / step change of delta_lambda, and by a decrease in LPF (snap-back) or in u2 (unloading along a softening branch).\n  3. peak_rf2 is the maximum rf2 over increments up to and including the current one within the CURRENT branch segment; after a branch event, a new segment is opened and the previous segment is retained for reporting (never overwritten).\n  4. The severance decision is the FIRST increment in which the predicate holds, recorded with its (step, inc, lpf, u2, rf2) and branch segment id; later increments cannot un-sever it, but a later RE-ESTABLISHED connectivity (healing/contact closure) must be reported as a separate event, not used to rewrite the first verdict.\n  5. matched_compare() must interpolate within branch segments (piecewise), not across a branch switch, and must report LPF alongside RF2; where u2 is non-monotonic, interpolate on the arc-length parameter s and report the u2 value(s) of each intersection, flagging multi-valued u2.",
+  "registered_parameters": {
+    "force_frac": 0.05,
+    "force_frac_note": "Preserved from the current line 8 default as one of several criteria; the proposal allows a registered override, it does not relax it.",
+    "damage_thresholds": [0.5, 0.9],
+    "damage_threshold_note": "Both evaluated; TOPOLOGY is satisfied if connectivity is broken at EITHER registered threshold, and the record must state which. 0.5 is the conservative early-damage indicator; 0.9 is the near-fully-damaged indicator. Thresholds must come from the registered specification, not be hard-coded at the call site.",
+    "ligament_frac": 0.10,
+    "ligament_frac_note": "Proposed default, not derived from an existing registered value - it must be reviewed/registered before implementation.",
+    "sdv_field": "max_damage (SDV as written by f42_mixed_uel.for; the exact SDV index must be confirmed from the UEL source during authorized implementation, and pinned)"
+  },
+
+  "affected_functions": [
+    {
+      "file": "results/validation/case3_reference_qualification/b45k_prep/extract_forward_solve.py",
+      "function": "classify(rfu_rows, peak_rf2)",
+      "lines": "5-12",
+      "change": "Signature must gain mesh/connectivity and SDV inputs, e.g. classify(rfu_rows, peak_rf2, sdv_rows, connectivity, registry). Replace line 8 with the three-criterion aggregation and return both 'severed_by_force' (unchanged semantics) and an explicit 'severed' / 'severance_verdict' plus per-criterion diagnostics. Add guards: len(term) check, peak_rf2 > 0, fail-closed on missing SDV data. Replace positional term[4] with named fields."
+    },
+    {
+      "file": "results/validation/case3_reference_qualification/b45k_prep/extract_forward_solve.py",
+      "function": "matched_compare(ref_rows, mc_envelope_rows, grid)",
+      "lines": "13-31",
+      "change": "series() currently sorts by u2 ('rows = sorted(rows, key=lambda r: r[3])'), which silently assumes monotonic u2 and discards chronological order. Replace with chronological accepted-order segmentation, branch-aware piecewise interpolation on arc length, multi-valued u2 reporting, and LPF output."
+    },
+    {
+      "file": "results/validation/case3_reference_qualification/b45k_prep/extract_forward_solve.py",
+      "function": "module header / __main__",
+      "lines": "1-4, 32-33",
+      "change": "Docstring and the lines 3-4 comment must state the implemented predicate (or be removed if not implemented); add the registry loader and a fail-closed path when SDV/connectivity data is absent."
+    },
+    {
+      "file": "results/validation/case3_reference_qualification/b45k_prep/harvest_datacheck.py",
+      "function": "main / harvest block",
+      "lines": "6-7 (EXPECT), 18 (remote sha256sum), 25 (matched_lines), 27 (verdict_logic), 29 (write)",
+      "change": "Compute an actual verdict (PASS / FAIL / UNDETERMINED) from: COMPLETE banner present, zero ERROR lines, RIKS Step-2 accepted by the input processor, and executed hashes == EXPECT. Enforce the hash comparison (raise / FAIL on mismatch) instead of only recording staged_sha256sum. Separate the read-only harvest from the write, or document the write explicitly."
+    }
+  ],
+
+  "harvest_verdict_classification": {
+    "proposed_verdicts": ["PASS", "FAIL", "UNDETERMINED"],
+    "rules": [
+      "PASS: datacheck COMPLETE banner present AND zero ERROR lines (WARNINGs listed but non-fatal) AND RIKS Step-2 accepted by the input processor AND executed sha256(.inp) == B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9 AND executed sha256(.for) == CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6.",
+      "FAIL: any ERROR line, OR RIKS Step-2 rejected, OR any executed hash mismatch, OR the expected COMPLETE banner absent.",
+      "UNDETERMINED: required input missing (e.g. no .msg/.dat harvested, sha256sum unavailable) - must never be reported as PASS.",
+      "The verdict must be a computed value with its evidence lines attached, not a documentation string."
+    ],
+    "hash_comparison_enforced": "Reuse the fail-closed pattern of submit_C3_B45K_RIKS_DC_FINAL.pbs:29-32 (case-insensitive compare, explicit ERROR message with actual value, non-zero exit / FAIL verdict). EXPECT must stay pinned to the CE8D5EDC UEL and the B3E2494A INP; the historical E5C98B6F native-interface UEL of job 1424426 stays a declared distinct value and must never be conflated with CE8D5EDC."
+  },
+
+  "regression_plan": [
+    {"id": "R1", "name": "force-only regression", "description": "Synthetic rfu_rows with a terminal rf2 at 4% of peak and full connectivity / intact ligament: classify() must return severed=False and verdict UNDETERMINED_FORCE_ONLY. Locks the 'necessary but not sufficient' semantics and proves the fix does not just rename the old behaviour."},
+    {"id": "R2", "name": "topology-only regression", "description": "Full connectivity intact but rf2 at 60% of peak: severed=False, verdict NOT_SEVERED (force criterion gates)."},
+    {"id": "R3", "name": "threshold sensitivity", "description": "Same SDV field evaluated at t=0.5 and t=0.9 where connectivity breaks only at 0.9: record must state which threshold fired; at 0.5 the result must not claim severance."},
+    {"id": "R4", "name": "ligament-width regression", "description": "Connectivity broken but remaining ligament width above ligament_frac * w_rem_0: severed=False, UNDETERMINED, with the residual width reported per corridor."},
+    {"id": "R5", "name": "true severance positive", "description": "All three criteria satisfied: severed=True with the FIRST qualifying increment recorded (not the last)."},
+    {"id": "R6", "name": "branch-aware ordering", "description": "Rows where u2 and LPF are non-monotonic (snap-back) and where a RIKS branch switch occurs: peak_rf2 must be per-branch-segment, and the first severance must be reported on the correct segment. A regression that sorts by u2 must fail this test."},
+    {"id": "R7", "name": "matched_compare multi-valued u2", "description": "Non-monotonic u2 curve: interpolation must return both u2 intersections and flag them, and must not interpolate across a branch switch; LPF must be reported."},
+    {"id": "R8", "name": "guards / fail-closed", "description": "peak_rf2 == 0, short term row, missing SDV rows, empty connectivity: must raise or return UNDETERMINED with an explicit reason - never silently return a boolean."},
+    {"id": "R9", "name": "harvest verdict classification", "description": "Fixture .msg with (a) COMPLETE + no ERROR + hashes matching -> PASS; (b) one ERROR line -> FAIL; (c) hash mismatch -> FAIL with actual hash in the message; (d) truncated .msg -> UNDETERMINED."},
+    {"id": "R10", "name": "hash enforcement", "description": "Monkeypatched remote sha256sum returning a wrong value must make the harvest FAIL (non-zero exit), proving the EXPECT pin is enforced rather than recorded."},
+    {"id": "R11", "name": "no-resubmission invariant", "description": "Assert the pipeline never issues a qsub and never contacts the scheduler in the offline path; job 1428728 stays untouched."}
+  ],
+
+  "fixtures_needed": [
+    "B45K forward-solve RF2/u2/LPF/LPF-arc table per accepted increment (from C3_B45K_RIKS_DC.dat) - NOT available locally; job 1428728 finished and its attempt directory has not been harvested.",
+    "B45K SDV damage field per accepted increment (max_damage per element, or element-wise SDV) - NOT available locally.",
+    "B45K state-specific element connectivity / mesh (for the topology BFS) - the .inp exists locally (PK_C3_B45K_RIKS.inp, B3E2494A...), but the per-increment element set (single_state2/multistate) does not.",
+    "Element centroids for the 4-corridor ligament partition - derivable from PK_C3_B45K_RIKS.inp once connectivity is parsed; no fixture needed if the .inp is parsed directly.",
+    "Datacheck fixtures: C3_B45K_RIKS_DC.msg, .dat, _stdout.log, _exec_record.json - NOT available locally (only non-B45K case3 DAT/MSG fixtures exist, e.g. results/validation/evidence_stage_n2_1426912_ctrl_a_dc_pass/).",
+    "Hash fixtures: executed attempt copies (or their sha256sum) of PK_C3_B45K_RIKS.inp and f42_mixed_uel.for - the .for is local and hashes to CE8D5EDC...; the executed copies are remote.",
+    "Synthetic fixtures (R1-R8) constructed in-test, since no real B45K solve evidence exists - they must be labelled synthetic and must not be presented as validation against B45K.",
+    "A registered parameter registry file (force_frac, damage_thresholds, ligament_frac, SDV index) - does not exist yet and must be created/registered under separate authorization."
+  ],
+
+  "risks": [
+    {"risk": "Threshold arbitrariness", "detail": "0.5/0.9 damage thresholds and ligament_frac are not yet registered from a physical source; tuning them to produce a 'nice' verdict would be exactly the relaxation the current comment forbids.", "mitigation": "Register thresholds before implementation; report sensitivity across both damage thresholds; never tune after seeing results."},
+    {"risk": "Mesh-dependence of the topology check", "detail": "Connectivity at a damage threshold depends on element size; with h <= l0 = 8 um only in refinement zones (trigger_engine.py:215, audit_f1718_review_points.py:322), a coarse region can appear connected or disconnected for numerical rather than physical reasons.", "mitigation": "Require a resolution metric alongside the verdict; report element count along the path; flag coarse-mesh verdicts as UNDETERMINED."},
+    {"risk": "1D-clearance bias", "detail": "audit_f1718_review_points.py:224-225 warns that the narrowest-ligament claim was too narrow; a ligament criterion based only on the min-clearance line would under-report remaining ligament.", "mitigation": "Use 2D corridor cross-sections per anchor A2/A8."},
+    {"risk": "Non-monotonic RIKS paths", "detail": "Sorting by u2 (matched_compare) or assuming monotonic load factor can silently mis-order increments and mis-identify the first severance.", "mitigation": "R6/R7 regressions; chronological accepted order as sole authority."},
+    {"risk": "SDV semantic uncertainty", "detail": "The exact SDV index behind max_damage must be taken from f42_mixed_uel.for; guessing it would make the topology check meaningless.", "mitigation": "Pin the SDV index in the registry from the UEL source during authorized implementation; fail-closed if absent."},
+    {"risk": "False single-source verdict", "detail": "A single 'severed' boolean invites reading a force-only result as physical severance.", "mitigation": "Three-valued verdict with per-criterion diagnostics; key names severed_by_force vs severed kept distinct."},
+    {"risk": "Fixture absence", "detail": "No B45K solve evidence exists locally, so the corrected predicate cannot be validated against B45K; only synthetic fixtures are possible now.", "mitigation": "Label synthetic tests as such; keep B45K evidence-dependent checks UNDETERMINED; harvesting the finished job's attempt directory would be a separate read-only authorization (and no resubmission)."},
+    {"risk": "Scope creep into harvest path", "detail": "harvest_datacheck.py writes DC_HARVEST_RAW.json despite being described as read-only.", "mitigation": "Separate read and write explicitly, or require an output-path argument."},
+    {"risk": "Hash-pin inconsistency", "detail": "The bound PBS is recorded as 2782471A (preparation record) vs 299FB71B (submission receipt); enforcing hashes against the wrong artifact would give false assurance.", "mitigation": "Resolve the pin to the actually submitted FINAL PBS before enforcing."}
+  ],
+
+  "explicitly_out_of_scope": [
+    "Any modification of PK_C3_B45K_RIKS.inp, f42_mixed_uel.for, the PBS scripts, or Abaqus decks.",
+    "Any HPC access beyond the single read-only qstat already performed, any PAD/bridge access, and any resubmission of job 1428728.",
+    "Harvesting the remote attempt directory (needs separate read-only authorization).",
+    "Changing the registered force_frac from 0.05."
+  ],
+
+  "provenance": {
+    "scheduler_query": "qstat -xf 1428728.mmaster02 -> job_state=F, Exit_status=0, walltime 00:00:23 (see B45K_STATUS_READONLY.json)",
+    "prior_audit": "results/validation/case3_orchestration/agent4_b45k/HARVEST_SCRIPT_AUDIT.json",
+    "files_read": [
+      "results/validation/case3_reference_qualification/b45k_prep/extract_forward_solve.py",
+      "results/validation/case3_orchestration/agent4_b45k/HARVEST_SCRIPT_AUDIT.json",
+      "scripts/audit/audit_f1718_review_points.py",
+      "scripts/audit/audit_f1719_miseseri_evolution.py",
+      "scripts/audit/audit_f1719_review_reconciliation.py",
+      "scripts/audit/stage5_step_frame_semantics_audit.py",
+      "scripts/adaptive_online/mesh_adapter.py",
+      "scripts/adaptive_online/trigger_engine.py"
+    ],
+    "written_at": "2026-12-15T08:43:48+01:00"
+  }
+}

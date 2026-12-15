@@ -1,0 +1,318 @@
+{
+ "record": "COMPARISON_TODAY_AGENT2_FACTORIAL",
+ "operation": "Offline comparison analysis. 0 PBS. Modes: F00 consumed-solve point (CITED values, gate recomputed) + prepared-input arms (F01/F10 decks parsed; F11 fields NPZ) + operator-level offline metrics. NO C22 solve contrasts emitted (gated).",
+ "gate_definition": {
+  "donor_rf2_kN": 0.4573776125907898,
+  "donor_u2_mm": 0.27179256081581116,
+  "window_pm5pct_kN": [
+   0.4345087319612503,
+   0.4802464932203293
+  ]
+ },
+ "inputs_sha256": {
+  "donor_npz": {
+   "path": "results/validation/case3_c22_parallel_investigation/case3_cycle21_authenticated_donor.npz",
+   "sha256": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6"
+  },
+  "deck_F00": {
+   "path": "results/validation/case3_c22_parallel_investigation/PK_METHOD_C_CASE3_CYCLE22.inp",
+   "sha256": "705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E"
+  },
+  "deck_F01": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/f01_PK_METHOD_C_CASE3_P1_F01.inp",
+   "sha256": "3692B9A516613C508B6E7572EBFECB2A0E9533871056DC9F090EB2063BC6C2CD"
+  },
+  "deck_F10": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/f10_PK_METHOD_C_CASE3_P1_F10.inp",
+   "sha256": "5BDD4AF7B652AEC88628086ECA33FE1A23CBE0807D9A51A22D2D22FE3EC2876E"
+  },
+  "deck_F11": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/PK_METHOD_C_CASE3_P1_F11.inp",
+   "sha256": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18"
+  },
+  "phys_F11": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/PK_METHOD_C_CASE3_P1_F11_PHYS.inp",
+   "sha256": "CB5DA6CBE74A6E3E2402DA22BF16543EFFE9ED89441C7DDE6140ABE28E0CA7E7"
+  },
+  "npz_F11": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_transferred_fields.npz",
+   "sha256": "7454BC0F8770890520A702CDD54D41E6C3CAB4865E333CCAFFC079192EC547EA"
+  },
+  "npz_F01": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/f01_transferred_fields.npz",
+   "sha256": "9C0D9D53D866D6258A0A75043A4923CE747B551CB4FA7E3B14BB296B9D6D70AF"
+  },
+  "npz_F10": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/f10_transferred_fields.npz",
+   "sha256": "5AE0635A543B37DC58F98E97F2B5B570D8A6D9C9B0A504A893417F6A8E70C779"
+  },
+  "prep_record": {
+   "path": "results/validation/case3_orchestration/agent2_factorial/F01_F10_PREPARATION_RECORD.json",
+   "sha256": "3128C0DD7612E179441CC2F769772F37F171C098A11857E92830C43AC9B1D2CD"
+  },
+  "operator_comparison": {
+   "path": "results/validation/case3_factorial_campaign/C3_TRANSFER_OPERATOR_COMPARISON.json",
+   "sha256": "6DACEDD79602B34120BAD6ABE6F022DCA043EFEE6D174FD83378F9CA49C7276A"
+  }
+ },
+ "F00_solve_consumed": {
+  "source": "CITED (F0 gate row 22 + inventory); gate arithmetic recomputed here",
+  "hold_rf2_kN": 0.036442842334508896,
+  "hold_u2_mm": 0.2718000113964081,
+  "advance_terminal_rf2_kN": 0.0016650280449539423,
+  "advance_terminal_u2_mm": 0.2718789279460907,
+  "gate": {
+   "rf2_hold_kN": 0.036442842334508896,
+   "u2_hold_mm": 0.2718000113964081,
+   "donor_matched_rf2_kN": 0.4573776125907898,
+   "matched_pct": -92.03221991385182,
+   "gate_lo_kN": 0.4345087319612503,
+   "gate_hi_kN": 0.4802464932203293,
+   "pass_pm5pct": false,
+   "matching": "NEAREST_FRAME terminal (donor point i=2; receiver target 7.45e-06 mm beyond donor range)"
+  },
+  "energy_status": "ODB fields exist (receiver ODB A807CEC3... CITED) but odbAccess unavailable offline -> energies PROXY-only in this run; E_fr explosion signature must be audited post-solve under abaqus python before any energy claim.",
+  "odb_probe": "ODBACCESS_UNAVAILABLE_OFFLINE (ModuleNotFoundError); energies PROXY-only today"
+ },
+ "arms_prepared_input": {
+  "F00_A0B0_hist_deck_init": {
+   "label": "F00 historical deck SOLUTION davg",
+   "init_element_d": {
+    "min_dd_vs_donor_dmean": -0.10143691235839847,
+    "n_dd_lt_-1e-7": 10882,
+    "n_dd_lt_-1e-4": 8277,
+    "n_dd_lt_-1e-3": 3900,
+    "area_weighted_healing_vs_donor_dmean": 0.0006921332501940584
+   },
+   "frac_energy_proxy": {
+    "value": 0.24924695211743594,
+    "label": "PROXY (Gc*d^2/(2*l0) integral of element-d; no gradient/elastic terms; NOT an ODB energy)"
+   },
+   "crack_front_element_d": {
+    "0.5": {
+     "front_x_connected_mm": 38.03036880493164,
+     "tip_x_unconnected_mm": 64.96478271484375,
+     "n_elements_at_or_above": 3597,
+     "n_connected": 2154
+    },
+    "0.9": {
+     "front_x_connected_mm": null,
+     "tip_x_unconnected_mm": 64.5757999420166,
+     "n_elements_at_or_above": 1601,
+     "n_connected": 0
+    },
+    "0.95": {
+     "front_x_connected_mm": null,
+     "tip_x_unconnected_mm": 64.29483985900879,
+     "n_elements_at_or_above": 1242,
+     "n_connected": 0
+    },
+    "0.99": {
+     "front_x_connected_mm": null,
+     "tip_x_unconnected_mm": 63.746389389038086,
+     "n_elements_at_or_above": 645,
+     "n_connected": 0
+    }
+   },
+   "note": "Prepared-input (init) state, NOT a solve outcome. INIT_FIRSTSTEP zero artifact excluded (reference = donor element-mean d, i.e. transfer handoff)."
+  },
+  "F01_A0B1_gen_deck_init": {
+   "label": "F01 generated deck SOLUTION davg (B1 h; d verbatim F00)",
+   "init_element_d": {
+    "min_dd_vs_donor_dmean": -0.10143691235839847,
+    "n_dd_lt_-1e-7": 10882,
+    "n_dd_lt_-1e-4": 8277,
+    "n_dd_lt_-1e-3": 3900,
+    "area_weighted_healing_vs_donor_dmean": 0.0006921332501940584
+   },
+   "frac_energy_proxy": {
+    "value": 0.24924695211743594,
+    "label": "PROXY (Gc*d^2/(2*l0) integral of element-d; no gradient/elastic terms; NOT an ODB energy)"
+   },
+   "crack_front_element_d": {
+    "0.5": {
+     "front_x_connected_mm": 38.03036880493164,
+     "tip_x_unconnected_mm": 64.96478271484375,
+     "n_elements_at_or_above": 3597,
+     "n_connected": 2154
+    },
+    "0.9": {
+     "front_x_connected_mm": null,
+     "tip_x_unconnected_mm": 64.5757999420166,
+     "n_elements_at_or_above": 1601,
+     "n_connected": 0
+    },
+    "0.95": {
+     "front_x_connected_mm": null,
+     "tip_x_unconnected_mm": 64.29483985900879,
+     "n_elements_at_or_above": 1242,
+     "n_connected": 0
+    },
+    "0.99": {
+     "front_x_connected_mm": null,
+     "tip_x_unconnected_mm": 63.746389389038086,
+     "n_elements_at_or_above": 645,
+     "n_connected": 0
+    }
+   },
+   "note": "Prepared-input (init) state, NOT a solve outcome. INIT_FIRSTSTEP zero artifact excluded (reference = donor element-mean d, i.e. transfer handoff)."
+  },
+  "F00_vs_F01_d_identity": {
+   "maxabs_element_d_diff": 0.0,
+   "note": "Must be 0.0 (single-variable proof at field level: d identical, only h differs)."
+  },
+  "F11_A1B1_npz_init": {
+   "label": "F11 B1 (NPZ)",
+   "h_stats": {
+    "max": 1373.4825439453125,
+    "min": 6.864829885100399e-12,
+    "mean": 4.468093011613539
+   },
+   "frac_energy_proxy": {
+    "value": 0.24392198466830123,
+    "label": "PROXY (same d both B levels; B-independent by construction)"
+   },
+   "crack_front_element_d_init": {
+    "0.5": {
+     "front_x_connected_mm": 38.03281115,
+     "tip_x_unconnected_mm": 64.37167550000001,
+     "n_elements_at_or_above": 3074,
+     "n_connected": 2185
+    },
+    "0.9": {
+     "front_x_connected_mm": null,
+     "tip_x_unconnected_mm": 58.837281250000004,
+     "n_elements_at_or_above": 1404,
+     "n_connected": 0
+    },
+    "0.95": {
+     "front_x_connected_mm": null,
+     "tip_x_unconnected_mm": 57.357661275,
+     "n_elements_at_or_above": 1088,
+     "n_connected": 0
+    },
+    "0.99": {
+     "front_x_connected_mm": null,
+     "tip_x_unconnected_mm": 51.642412199999995,
+     "n_elements_at_or_above": 554,
+     "n_connected": 0
+    }
+   },
+   "healing_vs_donor_init": "DEFERRED_A1 (needs containing-donor-element d reference per receiver GP; operator-level A1 healing exists in C3_TRANSFER_OPERATOR_COMPARISON archived arm)."
+  },
+  "F10_A1B0_npz_init": {
+   "label": "F10 B0 (NPZ h_B0 verbatim)",
+   "h_stats": {
+    "max": 1373.4825439453125,
+    "min": 2.2882766283667997e-12,
+    "mean": 3.6686681508615497
+   },
+   "frac_energy_proxy": {
+    "value": 0.24392198466830123,
+    "label": "PROXY (same d both B levels; B-independent by construction)"
+   },
+   "crack_front_element_d_init": {
+    "0.5": {
+     "front_x_connected_mm": 38.03281115,
+     "tip_x_unconnected_mm": 64.37167550000001,
+     "n_elements_at_or_above": 3074,
+     "n_connected": 2185
+    },
+    "0.9": {
+     "front_x_connected_mm": null,
+     "tip_x_unconnected_mm": 58.837281250000004,
+     "n_elements_at_or_above": 1404,
+     "n_connected": 0
+    },
+    "0.95": {
+     "front_x_connected_mm": null,
+     "tip_x_unconnected_mm": 57.357661275,
+     "n_elements_at_or_above": 1088,
+     "n_connected": 0
+    },
+    "0.99": {
+     "front_x_connected_mm": null,
+     "tip_x_unconnected_mm": 51.642412199999995,
+     "n_elements_at_or_above": 554,
+     "n_connected": 0
+    }
+   },
+   "healing_vs_donor_init": "DEFERRED_A1 (needs containing-donor-element d reference per receiver GP; operator-level A1 healing exists in C3_TRANSFER_OPERATOR_COMPARISON archived arm)."
+  },
+  "F11_vs_F10_h": {
+   "frac_B1_gt_B0": 0.859277507885709,
+   "max_B1_minus_B0": 621.8371887207031,
+   "min_B1_minus_B0": -1.8428967450745404e-05,
+   "note": "B1>=B0 up to 1.8e-05 numerical slack (locator tie-breaks); B1_max == B0_max == donor max (ratio 1.0)."
+  }
+ },
+ "offline_operator_contrasts_LABELLED_NOT_C22": {
+  "status": "OFFLINE_MANUFACTURED_EXACT_TRUTH (operator validation only; different donor/mesh/state)",
+  "example_metrics": {
+   "H_max_reduction": {
+    "EA": 3.739705116440702,
+    "EB": -0.4040927560012919,
+    "EAB": -0.4040927559977503,
+    "Y00": 3.541500426251787e-12,
+    "Y01": 0.0,
+    "Y10": 4.1437978724419935,
+    "Y11": 3.3356123604429513
+   },
+   "H_overshoot_max": {
+    "EA": 0.9832816474669319,
+    "EB": 3.030672807319029,
+    "EAB": -0.8107506839968965,
+    "Y00": 3.764988321108831e-12,
+    "Y01": 3.8414234913196905,
+    "Y10": 1.7940323314675934,
+    "Y11": 4.013954454789726
+   },
+   "H_err_l2": {
+    "EA": 0.07288795843089585,
+    "EB": 0.12091246026404145,
+    "EAB": 0.005349432428120117,
+    "Y00": 1.1684902026015424e-13,
+    "Y01": 0.11556302783603818,
+    "Y10": 0.06753852600289256,
+    "Y11": 0.19380041869505413
+   },
+   "min_dd_healing_depth": {
+    "EA": -0.9590222134240731,
+    "EB": 0.0,
+    "EAB": 0.0,
+    "Y00": -1.443400954315166e-12,
+    "Y01": -1.443400954315166e-12,
+    "Y10": -0.9590222134255164,
+    "Y11": -0.9590222134255164
+   },
+   "area_weighted_healing": {
+    "EA": 0.001090027777679438,
+    "EB": 0.0,
+    "EAB": 0.0,
+    "Y00": 5.91794884585341e-17,
+    "Y01": 5.91794884585341e-17,
+    "Y10": 0.001090027777679497,
+    "Y11": 0.001090027777679497
+   }
+  },
+  "warning": "Quoting these as C22 EA/EB/EAB is a category error (see causal_resolution_v2)."
+ },
+ "C22_solve_contrasts": {
+  "status": "NOT_COMPUTABLE_TODAY",
+  "reason": "C22 solve-level EA/EB/EAB require all four comparable solve cells; available solve cells: ['Y00']. Offline/prepared arms below are labelled OFFLINE and must never be quoted as C22 contrasts.",
+  "available_solve_cells": [
+   "Y00"
+  ],
+  "partials_available": null,
+  "available_point": {
+   "Y00_hold_rf2_kN": 0.036442842334508896,
+   "JOINT_note": "After an F11 solve, JOINT = Y11-Y00 = EA+EB becomes computable (still no attribution). Full EA/EB/EAB_dod/EAB need F01+F10+F11 solves."
+  }
+ },
+ "energy_labelling": {
+  "odb_fields_when_available": "Elastic/fracture/external energies MUST be integrated from ODB fields under abaqus python (uel_energy_balance pattern) and labelled with source fields; E_fr explosion (~4.6 kNmm) is the pre-registered FAIL signature.",
+  "today": "PROXY ONLY (frac_energy_proxy form). No elastic energy exists in this run. External work from RF-u curve is computable post-solve from .sta/.dat NODE PRINT (U2,RF2:FREQ=1) -- not in today's inputs.",
+  "probe": "ODBACCESS_UNAVAILABLE_OFFLINE (ModuleNotFoundError); energies PROXY-only today"
+ },
+ "runtime_s": 41.0
+}
