@@ -1,0 +1,387 @@
+{
+  "correlation_id": "HND-C22R-ORCH56-20261215-001",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "iteration": 56,
+  "reviewed_commit": "3828298516f6611112309f0429b8e9f86ac1dadb",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVE the substantive offline progress of Agents 3 and 6 and the proposed marker_bytes=4 qualification strategy. WITHHOLD production controller deployment and native stage-1 execution until one bounded integration closure is completed. Independent inspection of the actual commit-pinned manifest and controller source confirms concrete interface incompatibilities, not merely hypothetical concerns. Both components are substantially ready individually, but their current versions cannot be treated as an executable integrated package. No redesign of RC03 V4, new experimental UEL version, additional broad research investigation or repetition of already completed offline qualification is required.",
+  "authorization": {
+    "offline_integration_reconciliation": true,
+    "production_controller_deployment": false,
+    "remote_staging": false,
+    "stage1_hold_datacheck": false,
+    "stage2_hold_solve": false,
+    "stage3_forward_datacheck": false,
+    "stage4_forward_solve": false,
+    "new_pbs_authorized": 0,
+    "new_pbs_consumed": 0,
+    "automatic_retries_authorized": 0,
+    "production_ledger_writes_authorized": false,
+    "experimental_uel_source_modification_authorized": false,
+    "production_uel_modification_authorized": false,
+    "threshold_exceptions_authorized": false
+  },
+  "evidence": [
+    {
+      "id": "ORCH56-E01",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "A6_S1V2_STAGE1_MANIFEST_V2.json",
+      "finding": "Retrieved the actual manifest from the stated repository commit. Its launched-deck and source-model-deck identities are now explicitly separated. The canonical mesh inventory, experimental UEL identity, anchor and resource envelope are instantiated. The descriptor identifies the correct experimental operation. These are substantive corrections."
+    },
+    {
+      "id": "ORCH56-E02",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "deployable/rc03v4_stage1_trust_root.py",
+      "finding": "Inspected the actual resolve_stage1_binding_fields and validate_stage1_manifest implementations at the reviewed commit. The controller requires exact adapter, technical stage, opt-in marker, campaign, operation, source, launched deck, mesh, nphys, schema, marker and single-job bindings. These requirements are not all satisfied by the current Agent 6 manifest."
+    },
+    {
+      "id": "ORCH56-E03",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "fixtures/STAGE1_MANIFEST_EXPECTED_BINDINGS_V2.json",
+      "finding": "The controller contract documents the required flat fields, historical aliases, scheduler resource envelope, notification helper, staged-file map, job record and command identity. The corrected Agent 6 manifest was not available when the controller fixtures were produced."
+    },
+    {
+      "id": "ORCH56-E04",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "DEPLOYMENT_PROPOSAL.md",
+      "finding": "The proposed deployment consists of three modified controller files and one new trust-root module. The proposal explicitly requires an independently approved integrated manifest, separate execution release and live preflight. It specifies byte-exact rollback without deleting historical accounting."
+    },
+    {
+      "id": "ORCH56-E05",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "REMAINING_BLOCKERS.md and selected QUALIFICATION_RESULT.json records",
+      "finding": "The committed qualification documentation explicitly identifies the synthetic manifest limitation, absence of native staging execution, existing regression exceptions and negative trust-root tests. The selected recorded tests support fail-closed behavior against several substituted or stale identities."
+    },
+    {
+      "id": "ORCH56-E06",
+      "status": "REPORTED_ONLY",
+      "finding": "The aggregate 39/39 qualification result, 20/20 mandatory tests, 19/19 negative-matrix tests and byte-exact restoration following the hardlink fixture incident are reported in the supplied evidence. The complete tests were not independently executed during this review."
+    },
+    {
+      "id": "ORCH56-E07",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The Agent 6 manifest distinguishes a datacheck with observed UEXTERNALDB activity from one in which the callback is not invoked. It correctly prohibits treating datacheck completion as evidence of accepted-increment commitment or snapshot publication."
+    },
+    {
+      "id": "ORCH56-E08",
+      "status": "INFERRED",
+      "finding": "The reported three-layer indexing model is internally consistent: 16335 physical elements, 32670 UEL elements and 16335 visualization elements produce 49005 Abaqus elements. Physical indexing should refer to 16335 records, not 49005. This resolves the arithmetic concern but does not independently establish native callback execution or complete runtime state coverage."
+    }
+  ],
+  "disposition_of_previous_findings": {
+    "V4-R-MC-01": "ACCEPTED_OFFLINE_MANIFEST_CORRECTION",
+    "V4-R-MC-02": "ACCEPTED_OFFLINE_CANONICAL_IDENTITY_DEFINITION",
+    "V4-R-MC-03": "ACCEPTED_OFFLINE_ACCEPTANCE_AND_CONTRACT_INVENTORY_CORRECTION",
+    "V4-R-MC-04": "PRESERVED_NO_SOURCE_REVISION_REQUIRED",
+    "layered_element_indexing": "ACCEPTED_AS_OFFLINE_INDEXING_EXPLANATION_NATIVE_COVERAGE_REMAINS_OPEN",
+    "W05": "SUBSTANTIVE_IMPLEMENTATION_ACCEPTED_INTEGRATION_PENDING",
+    "W06": "SUBSTANTIVE_TRUST_ROOT_IMPLEMENTATION_ACCEPTED_INTEGRATION_PENDING",
+    "W07_W08": "REPORTED_OFFLINE_QUALIFICATION_ACCEPTED_WITH_FIXTURE_LIMITATIONS",
+    "W09": "RELEASE_PACKAGE_INCOMPLETE_PENDING_INTEGRATION",
+    "BLK-S1V2-03": "OPEN_EXECUTION_RELEASE_NOT_GRANTED",
+    "BLK-S1V2-04": "RESOLVED_AS_EXPLICIT_BOUNDED_QUALIFICATION_HYPOTHESIS_NATIVE_VERIFICATION_PENDING"
+  },
+  "marker_bytes_decision": {
+    "selected_value": 4,
+    "decision": "APPROVE_AS_PROVISIONAL_STAGE1_QUALIFICATION_PARAMETER",
+    "scientific_status": "NOT_NATIVE_VERIFIED",
+    "rationale": "A four-byte sequential Fortran record marker is a reasonable candidate supported by the reported offline MinGW measurement and existing controller implementation. Compiler platform, runtime and build flags can affect the actual binary record format, so the offline result cannot be represented as an authenticated measurement of the native Abaqus build.",
+    "requirements": [
+      "Instantiate marker_bytes as the integer 4 in the controller-facing manifest and as marker_bytes=4 in the generated descriptor.",
+      "Preserve the existing native probe and fail-closed code 66 behavior.",
+      "If the actual target compiler and relevant build flags permit a read-only or offline local probe before scheduler reservation, record that evidence without creating an additional PBS job.",
+      "If native measurement is unavailable before the separately authorized datacheck, the stage-1 attempt may explicitly test the four-byte hypothesis.",
+      "If UEXTERNALDB is not invoked during datacheck, mark the native record-marker width NOT_OBSERVABLE and retain the unresolved hypothesis.",
+      "If the native probe reports eight bytes or any incompatible representation, terminate the attempt and preserve all evidence.",
+      "Do not switch to eight bytes automatically, regenerate authorization files after reservation, suppress code 66 or retry the job under the same authorization."
+    ],
+    "requires_new_uel_version": false,
+    "requires_additional_pbs_probe": false
+  },
+  "gaps": [
+    {
+      "id": "ORCH56-INT-01",
+      "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The Agent 6 manifest does not declare the controller's required adapter, technical_stage and stage1_qualification_contract fields.",
+      "correction": {
+        "adapter": "mode1-rc03v4-stage1-qualification-v1",
+        "technical_stage": "RC03_V4_STAGE1_HOLD_DATACHECK",
+        "stage1_qualification_contract": "RC03_V4_STAGE1_EXACT_BINDING_V1"
+      },
+      "instruction": "Adopt Agent 3's existing adapter identity. Do not introduce a second alias adapter or duplicate execution lane."
+    },
+    {
+      "id": "ORCH56-INT-02",
+      "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The current Agent 6 top-level operation_id contains the campaign identifier. Its prepared_by_operation contains the integration-closure operation. The controller's resolver does not extract the intended operation from descriptor_content_fresh. Therefore the exact operation binding fails.",
+      "correction": {
+        "campaign_id": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+        "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+        "prepared_by_operation": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3"
+      },
+      "instruction": "Keep campaign identity, execution-operation identity and package-preparation provenance as distinct fields."
+    },
+    {
+      "id": "ORCH56-INT-03",
+      "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The controller resolves source_model_deck_sha256 from a flat field or the historical c07_receiver_mesh.deck_sha256 alias. Agent 6 removed that ambiguous historical field and now stores lineage under input_identity.source_model_deck.sha256. Similarly, the controller expects launched_deck_sha256 or input_identity.hold_only_deck.sha256, whereas Agent 6 uses input_identity.launched_input_deck.sha256.",
+      "correction": "Provide the exact preferred flat identity fields in the controller-facing manifest. Preserve the nested scientific provenance records. Do not reintroduce the ambiguous historical deck field.",
+      "required_flat_fields": {
+        "uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+        "uel_content_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+        "launched_deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+        "source_model_deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+        "canonical_mesh_inventory_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97"
+      }
+    },
+    {
+      "id": "ORCH56-INT-04",
+      "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The scientific manifest uses execution_mode_contract.required_files_four, while validate_stage1_manifest reads execution_mode_contract.required_files. The current manifest therefore fails the contract-file inventory validation.",
+      "correction": "Populate the controller-facing required_files field with the following exact ordered list, and verify equality with the scientific manifest inventory.",
+      "required_files": [
+        "cb_exec_mode_v3.txt",
+        "cb_exec_mode_v3.sha256",
+        "cb_attempt_auth_v1.txt",
+        "cb_attempt_auth_v1.sha256"
+      ]
+    },
+    {
+      "id": "ORCH56-INT-05",
+      "severity": "BLOCKING_DEPLOYMENT_AND_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The Agent 6 manifest remains a scientific qualification record rather than a complete controller batch manifest. Required top-level and job-specific fields, including nphys, schema, marker_bytes, max_submissions, automatic_retry, scientific_scope, batch_name, remote_run_dir, staged-file digests and jobs, are not fully instantiated.",
+      "correction": "Generate one exact controller-facing launch manifest from the immutable scientific package and verify it using the actual candidate controller. Use the validator implementation, not merely the fixture documentation, as the executable interface contract.",
+      "minimum_required_values": {
+        "scientific_scope": "MODE1",
+        "stage": 1,
+        "stage_kind": "HOLD_DATACHECK",
+        "stage_job_name": "c3_c07q_a1_s1_hold_dc",
+        "nphys": 16335,
+        "schema": "A6CBSTATE_v2",
+        "marker_bytes": 4,
+        "max_submissions": 1,
+        "automatic_retry": false,
+        "external_predecessor_required": false
+      },
+      "additional_requirement": "The actual validator checks resources.ncpus and resources.memory_gb_max, whereas the fixture documentation also describes cpus and memory_gb. Reconcile this documentation-versus-implementation discrepancy without weakening validation."
+    },
+    {
+      "id": "ORCH56-INT-06",
+      "severity": "BLOCKING_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The current launch_form_proposal_only string does not contain the Abaqus datacheck argument. Executing that command literally could start a mechanical analysis rather than the authorized technical qualification.",
+      "correction": "Generate the exact offline PBS script and prove that its actual Abaqus invocation includes datacheck, the pinned hold-only input, the pinned RC03 V4 experimental source, cpus=1 and the required memory configuration. Prove that neither a solve nor a restart can be substituted by changing an unvalidated argument."
+    },
+    {
+      "id": "ORCH56-INT-07",
+      "severity": "BLOCKING_DEPLOYMENT",
+      "status": "INFERRED",
+      "finding": "The hardlink fixture incident demonstrates that the existing test harness can modify an input artifact shared with the source package.",
+      "correction": "Use independent temporary copies for mutation-based fixtures. Add one before-and-after immutable-artifact digest check covering all reviewed UEL sources and input decks. Do not use hardlinks for any fixture that can overwrite file content."
+    },
+    {
+      "id": "ORCH56-INT-08",
+      "severity": "REQUIRED_INTEGRATION_TEST",
+      "status": "INFERRED",
+      "finding": "The existing binding resolver prefers flat fields over historical nested aliases. Without an explicit consistency check, duplicated identity fields could disagree while one representation is accepted.",
+      "correction": "Verify all populated duplicate identity representations against a single canonical value. Test rejection of conflicting campaign, operation, source, launched deck, mesh, source anchor and contract inventory representations. A small isolated controller correction is permitted only if required by these tests."
+    },
+    {
+      "id": "ORCH56-NATIVE-01",
+      "severity": "NOT_BLOCKING_STAGE1_AFTER_INTEGRATION",
+      "finding": "Datacheck cannot establish accepted-increment commitment, final hold snapshot publication, actual post-hold physical admissibility or restart continuity.",
+      "correction": "Preserve these as native stage-2 through stage-4 qualification questions. Do not impose stage-2 observability as a stage-1 success criterion."
+    },
+    {
+      "id": "ORCH56-NUM-01",
+      "severity": "REQUIRED_BEFORE_STAGE2_PHYSICAL_ACCEPTANCE",
+      "status": "DIRECTLY_VERIFIED_WITH_REPORTED_COMPARISON",
+      "finding": "The retrieved manifest records a donor force of 0.4573776125907898 and a force window of 0.4345087322112503 to 0.4802464932203293. Historical Case 3 C06 records instead report RF2 approximately 1.7557352 kN. These may represent different components, units, states or qualification definitions, but their equivalence is not established.",
+      "correction": "Preserve the registered threshold and values. Before any stage-2 physical acceptance, authenticate the donor frame, force component, units, boundary conditions and normalization underlying this window. Do not substitute the historical C06 force or redefine the window without its evidence chain. This is not a reason to block a purely technical stage-1 datacheck once the execution interface is qualified."
+    }
+  ],
+  "integration_strategy": {
+    "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+    "primary_owner": "AGENT_03",
+    "scientific_package_owner": "AGENT_06",
+    "integration_mode": "ONE_JOINT_RELEASE_PACKAGE",
+    "preferred_implementation": "Preserve Agent 6's versioned scientific manifest V2 and construct one controller-facing launch manifest referencing its exact digest. Avoid changing either the immutable experimental UEL or the existing controller implementation unless a narrowly demonstrated validation defect requires correction.",
+    "scientific_manifest_sha256": "4DCD3DBDA87019DBF8DB01CCF02ED5785F5DDD1F4A337B0C250C84E2A62E493E",
+    "scientific_package_manifest_sha256": "62E85D5639CB4233DF9129400474DFCF9D93DFBF736DA232DE344D5DE3ACBB2C",
+    "package_requirements": [
+      "One canonical controller-facing launch manifest.",
+      "One immutable source scientific-manifest reference.",
+      "One exact offline-generated PBS script.",
+      "One complete staged-file hash inventory.",
+      "One candidate controller identity manifest.",
+      "One combined end-to-end offline qualification report.",
+      "One deployment and rollback plan.",
+      "One proposed once-only execution release record."
+    ],
+    "avoid": [
+      "Further independent manifest and controller revisions that are not integrated before review.",
+      "Creating another experimental UEL version.",
+      "Reopening completed callback architecture design.",
+      "Repeating all historical qualification campaigns.",
+      "Introducing a generalized controller redesign unrelated to this exact stage-1 integration.",
+      "Requiring repeated administrative approvals from the owner for unchanged technical preparation."
+    ]
+  },
+  "mandatory_integrated_acceptance_tests": [
+    {
+      "id": "I01",
+      "test": "Pass the actual candidate controller validator using the final controller-facing manifest derived from Agent 6's scientific package, not the historical synthetic manifest."
+    },
+    {
+      "id": "I02",
+      "test": "Pass offline prepare, preflight-proof binding, reservation and four-contract-file generation using the same final manifest bytes and a disposable isolated ledger."
+    },
+    {
+      "id": "I03",
+      "test": "Verify that all generated descriptor and authorization values exactly match the experimental source, anchor, launched deck, canonical mesh, campaign, operation, attempt and reservation identities."
+    },
+    {
+      "id": "I04",
+      "test": "Exercise the candidate PowerShell path with a mocked remote transport and verify that the generated scheduler request cannot become a mechanical solve."
+    },
+    {
+      "id": "I05",
+      "test": "Reject missing or incorrect datacheck mode, original C07 source-deck substitution, wrong experimental source, wrong mesh identity, conflicting nested bindings, missing contract files and unauthorized resources."
+    },
+    {
+      "id": "I06",
+      "test": "Reject duplicate, consumed, stale and ambiguous authorization transactions. Verify that contract files cannot be regenerated under a different manifest after reservation."
+    },
+    {
+      "id": "I07",
+      "test": "Reject marker_bytes values other than the registered integer 4 at the controller interface. Preserve native code 66 mismatch behavior."
+    },
+    {
+      "id": "I08",
+      "test": "Demonstrate the three stage-1 callback outcomes PASS_OBSERVED, NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED and FAIL without classifying an unobserved callback as authenticated."
+    },
+    {
+      "id": "I09",
+      "test": "Re-run the relevant 20 mandatory controller tests and 19-case readiness matrix against the integrated manifest where applicable. Distinguish genuine integrated execution-path tests from retained unit fixtures."
+    },
+    {
+      "id": "I10",
+      "test": "Verify production controller baseline hashes, candidate hashes, immutable UEL/deck hashes and unchanged live-ledger digest before and after the integration tests. Confirm that all mutation fixtures use independent copies."
+    },
+    {
+      "id": "I11",
+      "test": "Verify byte-exact deployment and rollback in an isolated filesystem. Preserve existing B45K and C07 accounting and controller behavior."
+    },
+    {
+      "id": "I12",
+      "test": "Demonstrate that no test reaches real SSH, qsub, Abaqus execution, production deployment or production ledger mutation."
+    }
+  ],
+  "controller_deployment_disposition": {
+    "status": "WITHHELD_PENDING_SINGLE_INTEGRATION_CLOSURE",
+    "reviewed_candidate_files": {
+      "scripts/hpc/mode1_execution_gate.py": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+      "scripts/hpc/preflight_package49_authorization.py": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+      "scripts/hpc/Submit-Mode1Batch.ps1": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+      "scripts/hpc/rc03v4_stage1_trust_root.py": "8E820D3305C5E05FE2C38EB181E6E176EF3502442798694FFFF463AECCAD167E"
+    },
+    "preferred_next_release": "Review controller deployment and the single native stage-1 datacheck together in the next integrated release decision, with deployment verification and live preflight enforced sequentially before reservation and submission.",
+    "baseline_changed_since_review": "STOP_AND_RECONCILE_EXACT_BASELINE_NO_BLIND_OVERWRITE",
+    "production_deployment_now": false
+  },
+  "proposed_native_stage1_execution": {
+    "status": "APPROVED_IN_PRINCIPLE_NOT_EXECUTION_AUTHORIZED",
+    "job_name": "c3_c07q_a1_s1_hold_dc",
+    "job_kind": "DATACHECK",
+    "mode": "FRESH",
+    "experimental_uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "launched_deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+    "canonical_mesh_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+    "marker_bytes": 4,
+    "cpus": 1,
+    "nodes": 1,
+    "memory_gb": 16,
+    "walltime": "00:30:00",
+    "queue": "entry_imfdfkmq",
+    "proposed_maximum_submissions": 1,
+    "currently_authorized_submissions": 0,
+    "automatic_retries": 0,
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "qualification_purpose": "Establish native compile/link and datacheck behavior for the exact RC03 V4 experimental source, input deck and authenticated execution contract. Observe callback behavior if available. Do not claim accepted physical increments or restart qualification."
+  },
+  "parallel_research_lanes": {
+    "agent1": {
+      "instruction": "Continue the existing V5 operative damage-transfer assignment without duplicate dispatch. Prioritize a reusable common-coordinate irreversibility-constrained transfer operator and independent serialized-field verification. Do not modify the stage-1 qualification deck to incorporate unfinished V5 changes."
+    },
+    "agent3": {
+      "instruction": "Own the single integrated release interface and final offline end-to-end controller qualification. Coordinate directly with Agent 6 using one canonical field contract."
+    },
+    "agent4": {
+      "instruction": "Continue monitoring and evidence preparation for the existing B45K job 1428866.mmaster02. Its reported queued status is not a failure and does not justify a duplicate submission.",
+      "new_pbs_authorized": 0
+    },
+    "agent5": {
+      "instruction": "Continue the existing reusable campaign-engine assignment under its previously authorized scope. Consume only genuinely qualified state-transfer and restart interfaces. Do not treat synthetic stage-1 results as physical continuation evidence."
+    },
+    "agent6": {
+      "instruction": "Provide Agent 3 with the exact scientific-manifest bindings and acceptance criteria. Participate in integrated validation rather than independently developing another source or package revision. Preserve RC03 V4 unchanged."
+    }
+  },
+  "execution_accounting": {
+    "b45k_job_id": "1428866.mmaster02",
+    "b45k_job_status": "REPORTED_QUEUED_NOT_LIVE_VERIFIED",
+    "b45k_forward_allowance_consumed": 1,
+    "c07_forward_allowance_consumed": 0,
+    "stage1_hold_datacheck_allowance_consumed": 0,
+    "new_pbs_consumed_this_handoff": 0,
+    "new_pbs_authorized_this_handoff": 0,
+    "automatic_retries": 0,
+    "cumulative_pbs_cap": "REMOVED_BY_EXISTING_OWNER_POLICY",
+    "finite_operation_specific_limits": "MANDATORY"
+  },
+  "preserved_constraints": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "experimental_rc03_v4_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "protected_job": "1424916",
+    "H15": "UNCHANGED",
+    "HOLD_AT_V3": "UNCHANGED",
+    "F1852_Method_A": "UNCHANGED",
+    "force_continuity_tolerance_percent": 5,
+    "damage_no_healing_tolerance": 1e-7,
+    "energy_acceptance_definition": "UNCHANGED",
+    "serial_only": true,
+    "direct_qsub": false,
+    "direct_qdel": false,
+    "direct_qmove": false,
+    "future_path_seeding": false,
+    "automatic_retry": false,
+    "duplicate_submission": false,
+    "historical_manifest_modification": false,
+    "pending_transaction_replay": false,
+    "pad_consumers": 1
+  },
+  "review_limitations": "Unlike a summary-only review, this review retrieved the actual commit-pinned Agent 6 manifest, controller deployment proposal, remaining-blocker report, expected-binding fixture, selected trust-root controller source and selected qualification-result records. The identified interface mismatches are directly supported by those artifacts. However, the complete raw-byte SHA256 inventory, full controller diff, original multi-megabyte deck bytes, complete Fortran source, full test suite, live HPC state and actual native compiler environment were not independently verified or executed. GitHub blob identifiers returned during retrieval are not substitutes for the registered SHA256 values. The four-byte marker decision is a reviewer-approved experimental hypothesis, not a native measurement. No physical advance beyond previously reported results is established by this review.",
+  "instruction": "Complete one joint offline integration closure using the existing RC03 V4 scientific package and isolated controller revision V2. Resolve the specific verified interface failures, then present one consolidated deployment-and-stage1 release package. Do not initiate another broad development cycle.",
+  "next_instruction_to_antigravity": "Dispatch A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3 jointly to Agents 3 and 6, with Agent 3 accountable for the final executable interface. Preserve scientific manifest V2 4DCD3DBD, package 62E85D56, experimental source 92D1A3EC, anchor 05301E72, hold-only deck 64450983, source-model deck 68489522 and canonical mesh A53C80B5. Generate one controller-facing manifest using adapter mode1-rc03v4-stage1-qualification-v1, technical stage RC03_V4_STAGE1_HOLD_DATACHECK, contract RC03_V4_STAGE1_EXACT_BINDING_V1, campaign_id C3_C07_HOLD_GATE_QUALIFICATION_V1 and operation_id A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4. Instantiate all required flat identities, exact resource fields, ordered four-file contract inventory, integer marker_bytes=4, single DATACHECK job, notification helper, real offline PBS-script hash and exact guarded-command binding. Explicitly include and validate the Abaqus datacheck argument. Resolve conflicting duplicated fields fail-closed. Execute integrated tests I01-I12 using independent temporary copies and a disposable ledger; retain existing tests and document the two pre-existing unrelated regression failures. Prefer preserving the four candidate controller hashes; permit only minimal isolated corrections directly required by a failed integrated test. Publish the exact final manifest, package inventory, test result matrix, deployment diff, rollback procedure and proposed one-submission release record at one commit. Completion requires the real final manifest to pass the actual candidate controller end-to-end offline path, all mandatory integrated tests to pass, and all immutable production/source artifacts and live accounting to remain unchanged. Then issue one independent combined deployment-and-stage1 execution release request, rather than separate additional intermediate review campaigns. Current operation grants zero PBS submissions, zero production deployments, zero remote staging, zero production ledger writes, zero retries and no numerical threshold exceptions. Continue independent B45K monitoring, Agent 1 V5 damage-transfer work and existing campaign-engine work without waiting for a global barrier.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The RC03 V4 scientific package and isolated controller have verified interface incompatibilities, while native compiler record-marker width and callback observability remain unresolved experimental questions.",
+    "expected_numerical_result": "Produce one exact commit-pinned integrated stage-1 datacheck release package that passes the actual candidate controller offline with authenticated identities, immutable inputs, a strictly technical Abaqus datacheck invocation and once-only accounting. Obtain no new physical propagation result during this offline operation.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

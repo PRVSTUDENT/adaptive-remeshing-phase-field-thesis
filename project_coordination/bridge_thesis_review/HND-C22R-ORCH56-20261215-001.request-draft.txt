@@ -1,0 +1,45 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH56-20261215-001",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+ "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "iteration": 56,
+ "operation_id": "independent_review",
+ "reviewed_commit": "3828298516f6611112309f0429b8e9f86ac1dadb",
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "review_type": "A6_RC03_V4_STAGE1_CLOSURE_V2_CONTROLLER_AND_PACKAGE_REVIEW",
+ "evidence_summary": {
+  "operation": "ORCH55 assigned A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2 (offline only). Both halves are now complete and committed; 0 PBS/datachecks/deployments/ledger writes/PAD.",
+  "agent6_stage1_closure_v2": "Agent 6 package models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_STAGE1_CLOSURE_V2/ (package hash = sha256 of A6_S1V2_ARTIFACT_MANIFEST_V1.json: 62E85D5639CB4233DF9129400474DFCF9D93DFBF736DA232DE344D5DE3ACBB2C; verify script a6_s1v2_verify_package.py -> VERIFY PASSED). Corrected stage-1 manifest V2 A6_S1V2_STAGE1_MANIFEST_V2.json sha 4DCD3DBDA87019DBF8DB01CCF02ED5785F5DDD1F4A337B0C250C84E2A62E493E (supersedes 92C1B359... preserved byte-unchanged). W01 closed V4-R-MC-01: launched hold-only deck deck_sha256=64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E (7,163,153 B) bound; source C07 deck 68489522... recorded as source_model_deck_sha256 lineage only; model-data region 4AC5FE368FC0B92B6E3A166CCFAB2EE1E19558E71E032B1FACD477AE640AA984 byte-identical in both; 6 refusal predicates RC1-RC6. W02 closed V4-R-MC-02: canonical mesh identity mesh_sha256=A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97 (1,030,612 B, 16335 records) recomputed from exact launched deck bytes; placeholder/synthetic prohibited. W03 closed layered-element indexing offline: three layers of 16,335 (phase UEL 15938+397, disp UEL 15938+397, host CPE4/CPE3 15938+397 calling UMAT); total Abaqus elements 49,005; state records = 16,335 (PHYSIDX 1..16335); UEL evaluations 32,670; RL_MAXIDX<=16335=nphys so code 45 NOT implied by 3-layer reading; codes 45/46 not datacheck-observable (stage-2 question). W04 closed V4-R-MC-03: UEL opens exactly 4 contract files; canonical digest inventory 6 at stage 1 (4 contract + .for + launched .inp) / 8 at stages 3-4; AC1-1..AC1-5 instantiated; AC3-6 clarified; AC1-2 three-valued PASS_OBSERVED / NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED / FAIL; no stage-1 criterion depends on callback/accepted increment. W09 corrected piece A6_S1V2_STAGE1_RELEASE_PACKAGE_V1.json 370D9D58... (UNSUBMITTED; 1 stage-1 HOLD datacheck c3_c07q_a1_s1_hold_dc; 1 CPU serial, 16 GB, 00:30:00, entry_imfdfkmq, 1 submission, 0 retries; PRE-1..PRE-8 with only PRE-4/PRE-6 satisfied today). Preserved V4-R-MC-04 (V4 source 92D1A3EC unchanged, anchor 05301E72 recomputed; no V5). New blocker BLK-S1V2-04: descriptor line 19 marker_bytes must be an integer before launch and cannot be measured offline; mismatch with UEL probe is fail-closed code 66 and terminates the single-attempt package; proposed 4 (offline MinGW measurement) pending reviewer decision.",
+  "agent3_controller_v2": "Agent 3 isolated controller revision results/validation/case3_orchestration/agent3_stage1_controller_v2/ (NOT DEPLOYED; scripts/hpc byte-unchanged). 39/39 qualification cases passed, 0 failed; 20/20 mandatory controller tests PASS; 19/19 readiness negative matrix PASS (2 accept/17 refuse). Deployables: mode1_execution_gate.py D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47 (from A859659A), preflight_package49_authorization.py 4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF (from 53763DC7), Submit-Mode1Batch.ps1 3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E (from 73982C55), new rc03v4_stage1_trust_root.py 8E820D3305C5E05FE2C38EB181E6E176EF3502442798694FFFF463AECCAD167E; DEPLOYMENT.diff 87131472...; DEPLOYABLE_FILES.json 7CD745A1...; QUALIFICATION_RESULT.json CA351445...; REPORT.md A623C96E...; DEPLOYMENT_PROPOSAL.md 0E59753F...; REMAINING_BLOCKERS.md 9FC1A30A...; ARTIFACT_MANIFEST.json 7475CC98.... W05 adapter mode1-rc03v4-stage1-qualification-v1 / technical stage RC03_V4_STAGE1_HOLD_DATACHECK / opt-in marker RC03_V4_STAGE1_EXACT_BINDING_V1 admitting only stage-1 HOLD datacheck with exact campaign/operation/source/anchor/launched-deck/mesh/nphys/schema/marker/resources. W06 rc03v4_stage1_trust_root.py implements ten-binding contract + T0-T5 validator tied to existing ledger section rc03v4_stage1_trust_root; reserve() issues once-only attempt A6Q-V4-ATTEMPT-0001 / authorization A6Q-V4-AUTHORIZATION-0001 bound to live manifest SHA; consumed/duplicate/ambiguous refused. W07/W08 test logs recorded; existing regressions PASS except 2 pre-existing stale package312 ValueError/RuntimeError tests unchanged. Mentioned transient hardlink fixture overwrote hold-only deck; restored byte-exactly and re-verified 64450983...; final M19/M20 PASS; coordinator re-verified hold deck 64450983, V4 92D1A3EC, source deck 68489522 unchanged.",
+  "integration_gaps_seen_by_coordinator": "The two halves ran concurrently. Known naming/field alignment items to reconcile before or within release review: (1) adapter identity: Agent 3 uses mode1-rc03v4-stage1-qualification-v1; Agent 6 controller-binding-fields-for-agent3 record proposed mode1-case3-rc03v4-hold-datacheck-v1; (2) operation naming: Agent 3 expected binding pins operation A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4 while Agent 6 manifest field operation_id is C3_C07_HOLD_GATE_QUALIFICATION_V1; (3) Agent 6 manifest V2 may not yet carry Agent 3's required controller manifest fields verbatim (Agent 3 accepts documented historical schema aliases); (4) BLK-S1V2-04 marker_bytes integer decision pending; (5) Agent 3 controller deployment has not happened (requires review); (6) BLK-S1V2-03 execution authorization not granted (stage-1 approved in principle only).",
+  "live_state": "B45K job 1428866.mmaster02 still Q (normal_imfdfkmq full). Agent 1 V5 (operative damage transfer) still running. 0 PBS consumed this handoff. Master goal OPEN."
+ },
+ "execution_accounting": {
+  "new_pbs_consumed_this_handoff": 0,
+  "b45k_forward_allowance_consumed": 1,
+  "c07_forward_allowance_consumed": 0,
+  "automatic_retries": 0
+ },
+ "preserved_constraints": {
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED",
+  "H15": "UNCHANGED",
+  "serial_only": true
+ },
+ "request": "Independent review of the completed ORCH55 operation: (a) the corrected stage-1 manifest/package V2 (4DCD3DBD / package 62E85D56) closing V4-R-MC-01/02/03 and the layered-index question, (b) the isolated controller revision V2 (39/39 qualification, 20/20 mandatory tests), and (c) the concurrent-integration gaps (adapter/operation naming, manifest-controller field alignment, marker_bytes BLK-S1V2-04). Decision requested: whether to (1) authorize deployment of the isolated controller revision V2 (scripts/hpc updates) and the single stage-1 HOLD datacheck, or (2) direct a bounded offline reconciliation first; plus disposition of marker_bytes=4 and any required correction to the two packages. Master goal OPEN.",
+ "research_contract": {
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase3_forward_propagation",
+  "numerical_uncertainty": "Whether the corrected stage-1 manifest/package V2 and the isolated controller revision V2 interoperate exactly (adapter/field/marker_bytes) and are admissible to authorize one native stage-1 HOLD datacheck (1 CPU serial, 16 GB, 00:30, entry_imfdfkmq), or what bounded correction/reconciliation is required first.",
+  "expected_numerical_result": "Reviewer decision on controller deployment authorization, stage-1 HOLD datacheck authorization (or withheld with exact remaining correction), and disposition of marker_bytes and the concurrent integration gaps; no PBS except a specifically authorized single stage-1 datacheck.",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "PLANNED"
+ }
+}
