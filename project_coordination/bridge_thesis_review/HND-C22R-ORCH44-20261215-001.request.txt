@@ -1,0 +1,234 @@
+[BRIDGE_HANDOFF_ID=HND-C22R-ORCH44-20261215-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH44-20261215-001",
+ "evidence_summary": {
+  "agent2_factorial": "Verdict CONFOUND_FOUND for F00->F01 (triangles only, 611 elem): the frozen UEL consumes tri history only via SVARS(7) (JTYPE=3 reads SVARS(6+KPT) at first increment); F00 tri cards encode ht/3 vs F01 ht (ratio ~3.0) -> the B contrast bundles an unintended B0 missing-GP triangular correction with the intended limiter change; EB_at_A0 confounded. F11->F10: NO_CONFOUND (same operator both sides). Minimum additional experiment = one cell F10 (A1B0) deck 5BDD4AF7... (F11's bit-exact single-variable partner); full 2x2 = F10+F01; cost estimate only (1 DC + 1 solve per cell). Also corrected prior key-count wording (430 tri keys, not 860). Files: P1_FACTORIAL_EFFECTIVE_HISTORY_COMPARABILITY_ADDENDUM.json + updated EFFECTIVE_HISTORY_COMPARABILITY_AUDIT.json.",
+  "agent4_b45k": "B45K forward-solve allowance confirmed UNCONSUMED (1 total / 0 consumed) via read-only ledger scan. Prepared: C3_B45K_RIKS_SOLVE_AUTHORIZATION.json (adapter mode1-qualified-batch-v2, single job C3_B45K_RIKS_SOLVE, job_kind SOLVE, depends_on [], external_predecessor_required true, predecessor 1428728.mmaster02, reservation RES-C3B45K-RIKS-DC-B3E249, input B3E2494A, UEL CE8D5EDC, 1 CPU/16 GB/8 h/0 retries; validate_manifest PASS) + submit_C3_B45K_RIKS_SOLVE.pbs; attempt-local identity closure; pre-submission receipt. Blocked ONLY by Agent 3's standalone SOLVE external-predecessor binding route (Agent 3 still running). Coordinator closed EVIDENCE-GAP-B45K-OUT-03 with guarded read-only SSH sha256sum of the executed attempt dir: dat f45e42bb..., msg d4ee1b7d..., stdout 8ec02e44..., exec 3e106536..., energy 378271bb...; deck b3e2494a... and UEL ce8d5edc... match.",
+  "agent5_campaign": "Implemented ORCH42-09 correction in existing 328_agent5_case3_e2e_campaign/campaign_engine.py: explicit phase job accounting (HOLD_DC? -> HOLD_SOLVE -> hold acceptance -> FORWARD_DC? -> FORWARD_SOLVE under separate hold/restart; COMBINED_* only with qualified enforcement predicate), mandatory fail-closed hold-acceptance gate (force/energy/irreversibility/bounds/residuals + distinct donor/receiver hold identities), SOLVE preconditions requiring exact Decision A identity + authenticated external-predecessor binding, no automatic retry, envelope validated against derived required jobs (18-PBS assumption invalidated; accounting only). Coordinator re-ran the unittest suite: 45 tests OK (2.095 s). New PHASE_JOB_ACCOUNTING_MODEL_V1.json + A5_V3_PHASE_ACCOUNTING_SUMMARY.md + TEST_LOG_v3.txt; envelope JSON/MD updated.",
+  "hashes": {
+   "a2_addendum": "4C4E55ED3434EB072A132E3518F370A68CEE1B90B83CF05DE0A8A5E9751169C7",
+   "a2_audit": "17B9D7FF739EFCF56B03CFC860B95E66F60CACFB480D16FB9B183B0D54B361E4",
+   "a4_identity_closure": "54F55DCF1BC0B55F59FEB28C8AD0314CCAF9B58EE3C993CBDD0CC66D840F6440",
+   "a4_manifest": "8870D45209E60E24E85F5904C66989B5DECD6BADCBC17769404FD89017113A8B",
+   "a4_pbs": "655FEC8E501DB68D495F612F8689B818973D0E40202587A8F4E25421F458F241",
+   "a4_pre_submission_receipt": "61F403D96833DFBF9F2F7CB5E0E88E42A531E08A8EC9ED06B534F4B267C7523F",
+   "a4_raw_hashes": "4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E",
+   "a4_reconciliation": "C5DB2B411044F6231DFC89D00E201B7B7CCD7C8BB9D5981485071AAF03D823EE",
+   "a5_engine": "EE47D688A5BD9CE2E10119B95FBB4D75C75355F4693E86CC2615EB36EFE703AE",
+   "a5_phase_model": "AC787C966CE851742F239F051C0E9446C8526AC82AE5A504EA991EF707C79B43",
+   "a5_summary": "6662B3EF935482761BF832A78469AC8A37FDE51139E5C75989F88E52EAAB1FAC",
+   "a5_test_log": "E172B54B6DFB7F645E566B1D890DA97F163471DDB5ABF18187BA7BE0D8BCADA0",
+   "a5_tests": "5D773A95E98067CE28EF9805AD21149B04AEF234CB395DB613371104ED8977A2"
+  },
+  "ledger_reconciliation_extra": "ORCH42-01 verification committed 5bfb803a1; ORCH42-07 append-only reconciliation for C02-C06 datachecks (1428624/1428637/1428677/1428696/1428704) committed 1fa659dce (HPC_JOB_LEDGER rows + named_jobs + reconciliations; launch time used, noted).",
+  "pending": "Agent 1 (C07 current transfer + hold gate) and Agent 3 (standalone SOLVE binding) still running; Agent 6 new assignment (hold gate vs restart variant) running.",
+  "pinned_base": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/254aab94e08bfdbdb9496f4955e266932b252935/"
+ },
+ "execution_accounting": {
+  "automatic_retries": 0,
+  "b45k_forward_allowance_consumed": 0,
+  "c07_forward_allowance_consumed": 0,
+  "new_pbs_consumed_this_handoff": 0
+ },
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "iteration": 44,
+ "operation_id": "independent_review",
+ "preserved_constraints": {
+  "H15": "UNCHANGED",
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED"
+ },
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Decision B on the three completed agent results and the B45K raw-hash closure; confirm or redirect the next bounded operation without a global barrier. No new PBS is requested in this handoff; B45K forward solve remains blocked on the Agent 3 execution-binding route (in progress); C07 combined allowance remains conditional and unconsumed. Master goal OPEN.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Decision B on Agent 2 factorial comparability, Agent 4 B45K forward-solve preparation and B45K attempt-local raw-hash closure, and Agent 5 phase-accounting/hold-gate implementation; confirm the next bounded operation and whether B45K submission proceeds once Agent 3's binding correction is accepted.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "No physical run executed in this handoff (0 PBS). Agent 2: triangle ht/3 confound in F00->F01; F11->F10 clean. Agent 4: B45K single forward-solve manifest/PBS prepared, allowance unconsumed, blocked by Agent 3 standalone SOLVE binding route; raw attempt hashes now closed by guarded read-only SSH. Agent 5: phase accounting + fail-closed hold gate 45/45 offline tests. Agents 1 and 3 still running.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "AGENT2_FACTORIAL_AGENT4_B45K_PREP_AGENT5_PHASE_ACCOUNTING_RESULTS",
+ "reviewed_commit": "254aab94e08bfdbdb9496f4955e266932b252935",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1"
+}
+
+BRIDGE_RULES_SHA256: 7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7
+BRIDGE_POLICY_SHA256: 0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24
+---------------- BRIDGE CONTROLLER RULES ----------------
+# Current routing clarification â€” 6 December 2026
+The policy JSON is authoritative for allowed goal identities. Its primary research goal is
+METHOD_C_NORMAL_BASELINE_RESOLUTION_V1; the older complex-model goal below is historical
+campaign context, not an instruction to replace a request's goal. For user-requested
+document reviews matching ^THESIS_[A-Z0-9_]+_V[1-9][0-9]*$ (including
+THESIS_CHAPTER3_METHODA_V1, THESIS_THREE_WAY_REVIEW_V1, and THESIS_FULL_REVIEW_V1), the
+same guarded transport, correlation, freshness and one-response rules apply. This is a
+separate document-review lane: method THESIS_REVIEW, operation thesis_chapter_review,
+thesis_chapter_correction or wait; indicator_type NOT_APPLICABLE, indicator_role
+DOCUMENT_REVIEW, causal_evidence_status MISSING. Numerical uncertainty and expected result
+describe evidence verification, never invented simulations. A review does not authorize
+HPC, change physics or close any research goal. Match goal_id to the request
+research_contract in both reply and continuation. For COMPLETE, set master_goal_status=COMPLETE
+and provide acceptance evidence; otherwise set master_goal_status=OPEN and MUST include BOTH
+non-empty next_instruction_to_antigravity AND top-level next_operation JSON object (with
+goal_id matching the request, method=THESIS_REVIEW, operation=thesis_chapter_correction|
+thesis_chapter_review|wait, numerical_uncertainty >=12 chars, expected_numerical_result >=12
+chars, indicator_type=NOT_APPLICABLE, indicator_role=DOCUMENT_REVIEW,
+causal_evidence_status=MISSING) â€” even when decision is APPROVE. Omitting next_operation or
+returning it as a bare string fails validation. Any instruction below to complete the
+Method C demo governs Method C research goals only. Old transactions retain the rules and
+hashes under which they were published.
+# Campaign scope update â€” 25 November 2026
+HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
+The user supplied HND-METHOD-C-COMPLEX-001 and dispatched a sequential campaign
+of three complex models under Method C: Problem 1 (inclined notch + two holes
+in series), Problem 2 (double notch with cracks growing toward each other), and
+Problem 3 (inclined notch + hole under combined tension + shear).
+Local PC only, 0 PBS, cumulative 73 preserved; do not touch job 1424916.
+Existing force/no-healing thresholds (+/-5% gate) and bitwise frozen UEL
+CE8D5EDC remain unchanged. Narrow damage-following band, cKDTree transfer.
+Commit/push each cycle, publish mesh/damage views with pinned manifests.
+Stall checks: 2-hour increment inactivity, 8-hour cycle limit, 4-hour agent
+progress. Preserve evidence and use guarded review dispatch; no automatic retry.
+Independent review required after each problem before proceeding to the next.
+The master goal is achieved when all three problems are independently reviewed
+and approved. Old transactions retain their original rules/hash, unchanged.
+The historical policy below remains applicable where consistent with this
+explicit user scope update; references limiting scope to previous campaigns
+do not govern this active sequential campaign.
+
+Instructions for Method C incremental adaptive remeshing across load steps with state and history transfer on the Mode-I demonstration case, following the 19 Nov 2026 supervisor meeting.
+# Standing research execution and JOB-FIRST / REPORT-AFTER POLICY
+HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
+
+## Scope and evidence
+- Primary work: Method C incremental adaptive remeshing and state transfer on the Mode-I
+  demonstration benchmark (1x1 mm plate with edge notch and hole ahead of crack line).
+- One shared remeshing engine (F1852 driver: damage envelope when max damage >= 0.5,
+  else native MISESERI only if its audit gate passes). Keep damage and native
+  stress-error provenance distinct. No manually seeded future crack corridors.
+- Fixed-load state transfer re-equilibration (clearing the C5->C6 blocker) and forward crack
+  propagation under advancing load.
+- Method A F1852 on Cases 1/2/3/5 is sufficient per the user's supervisor report;
+  reuse it unchanged. Do not reopen four-case optimization, the L-panel, new
+  benchmarks, validation beyond this demo or the parked uniform 5% error target.
+- Prioritize the unresolved Package 171 C5->C6 fixed-load re-equilibration; test
+  Gauss-point history smoothing as a hypothesis, not an established cause.
+  Then demonstrate crack growth after transfer and multiple incremental remeshes.
+- Loop: solve -> extract SDV1 damage and MISESERI -> evaluate remeshing -> remesh
+  if indicated -> transfer displacement/damage/history -> re-equilibrate at the
+  same load -> advance load. Never skip transfer merely to meet a deadline.
+- Proposed geometry (requires confirmation): 1x1 mm plate, 0.5 mm notch at y=0.5,
+  hole centre (0.75,0.5) mm, r=0.1 mm. Proposed EDGE_PULL loading: u2=0.005 mm,
+  then 4-6 increments to 0.01 mm. Generated artifacts alone do not confirm a proposal.
+- Meeting outputs are authorized: mesh/damage animations, load-displacement,
+  crack-length/load, element-count/load plots and a short write-up/slides for
+  2 Dec 2026 at 13:00 Europe/Berlin. Research freeze 13 Dec 2026; thesis writing
+  follows the freeze, submission 13 Jan 2027. Dates do not waive scientific gates.
+- Inspect authentic artifacts before claims; label DIRECTLY_VERIFIED, REPORTED_ONLY,
+  INFERRED or MISSING. No fabricated hashes, receipts, or links.
+- Every handoff supplies commit-pinned evidence and verifiable numerical audits:
+  load/increment, donor step/frame/time cutoff and hash, transferred fields,
+  source/input/mesh hashes, force and energy continuity, no-healing checks,
+  mesh quality, element count, walltime and CPU cost. Later fields are held out.
+- The reported C4->C5 job 1419269 result (-1.33% force, +0.16% energy, no healing)
+  is a comparison requiring source verification, not a new acceptance threshold
+  or proof that C5->C6 works. Preserve distinct donor/checkpoint identities.
+- Publish state-specific mesh/damage images and numerical audits before review,
+  with repository paths, verified commit-pinned URLs and artifact/source hashes.
+  Reviewers inspect images and corroborate numerical results. Routine unchanged
+  F1852 reuse requires no new Cases 1/2/3/5 meshes. Missing evidence stays MISSING.
+- Fixed-load equilibration, solver Exit0, generated meshes and passing software
+  tests alone do not prove forward propagation or a completed Method C loop.
+  If blocked, report a partial demonstration and its exact unresolved failure.
+
+## Required request/reply contract
+- Canonical machine scope: .agents/scripts/bridge_research_policy.json.
+- AGY request: UTF-8 plain text, first line [BRIDGE_HANDOFF_ID=HND-<unique-id>],
+  next line protocol, then standalone JSON object with matching protocol,
+  correlation_id, task_id and research_contract; evidence follows unchanged.
+- research_contract fields: goal_id from the request research_contract, method and operation from policy,
+  numerical_uncertainty, expected_numerical_result, indicator_type, indicator_role,
+  causal_evidence_status=PLANNED|MISSING|VERIFIED.
+- ChatGPT: return exactly ONE json-fenced JSON object; no prose, headings, tables,
+  citations outside JSON or trailing Finished. Copy protocol/correlation_id/task_id;
+  echo canonical_rules_sha256 from BRIDGE_RULES_SHA256 and the request research_contract goal_id.
+- Independent decision: APPROVE|REJECT|INSUFFICIENT_EVIDENCE only. Include concise
+  review_summary, evidence/gaps, master_goal_status and one precise
+  next_instruction_to_antigravity. If OPEN, top-level next_operation is MANDATORY and MUST
+  be a JSON object (either flat 8-field research_contract or {"research_contract":{...}})
+  matching request goal_id and policy scope; never omit next_operation or send a bare
+  string, even when decision=APPROVE. Supervisors retain action=DIAGNOSE|CONTINUE|WAIT|STOP
+  and instruction too. Put any Finished inside JSON.
+- ChatGPT emits inner review JSON only; Tampermonkey supplies the outer
+  bridge_handoff_id/status/copied_at/response_chars/response wrapper. Validate both
+  identities and freshness. Transport OK is not scientific APPROVE or signed provenance.
+
+## Single-response completion requirement (Muse / ChatGPT)
+- The bridge copies only the FIRST assistant response. Muse / ChatGPT MUST place
+  the complete review AND the executable continuation directive in that FIRST
+  and ONLY assistant message: exactly one json-fenced JSON object, no surrounding
+  prose. Do not send an acknowledgement, progress message, partial review or
+  separate follow-up response. Finish evidence inspection before responding.
+- Include decision, review_summary, evidence/gaps, master_goal_status,
+  next_instruction_to_antigravity and next_operation together in that same object,
+  preserving the protocol, correlation_id, task_id and canonical rules hash.
+  Never promise to provide the next instruction later or require a second reply.
+- While master_goal_status is OPEN, next_instruction_to_antigravity MUST give a
+  concrete bounded next operation, its inputs, measurable completion check and
+  applicable execution limits, AND top-level next_operation MUST be emitted as an 8-field
+  research_contract JSON object (goal_id, method, operation, numerical_uncertainty,
+  expected_numerical_result, indicator_type, indicator_role, causal_evidence_status).
+  Do NOT close the JSON object after next_instruction_to_antigravity without next_operation.
+  A review decision alone is incomplete; APPROVE does not itself allocate PBS submissions
+  or waive gates.
+- If continuation is genuinely blocked, include the exact blocker and resume
+  condition in the SAME response, with the applicable WAIT/STOP instruction.
+  Do not tell AGY to stand by for another assistant message or a manual paste
+  of instructions omitted from the first response.
+- Before sending, verify the single JSON object contains both the review and
+  the next instruction. Treat missing continuation fields as an incomplete reply;
+  preserve it for owner reconciliation, never infer scientific approval or replay
+  an ambiguous transaction automatically.
+
+## Continuation and execution safety
+- While goal <> achieved (master goal OPEN), repeat the complete bridge loop:
+  AGY -> PAD -> C:\Users\pruth\OpenClawPAD\ChatGPTBridge\bridge_request.ready
+  -> ChatGPT/Muse -> C:\Users\pruth\OpenClawPAD\ChatGPTBridge\bridge_response.ready
+  -> AGY;
+  send, await matching completed response, validate, apply next operation, repeat.
+  Finished/commit/subtask closeout never means GOAL_COMPLETE. For the Method C demo,
+  completion requires independently reviewed master criteria: fixed-load transfer
+  continuity/no healing under preserved thresholds; forward crack growth after
+  transfer; multiple load increments with multiple remesh/transfer cycles; and
+  authentic mesh/damage/path, response and measured cost evidence. Four historical
+  Method A meshes do not establish Method C completion.
+- Exactly one PAD flow consumer; reuse the visible runtime. Never replay pending
+  requests, responses, locks or ambiguous receipts. Real paste into live composer
+  must arm Tampermonkey; file existence is not proof of send. No extra Enter.
+- Genuine safety/ownership/auth/quota/transport block: preserve transaction and
+  OPEN goal, report exact blocker/resume condition; no blind retries/account rotation.
+- Preserve frozen UEL CE8D5EDC, thresholds, scientific review, registered exact HPC budget,
+  real datacheck/notifications/live resources and once-only accounting. Execute only
+  through scripts/hpc/Invoke-Mode1Execution.ps1. No direct qsub, qdel/qmove, duplicate
+  jobs, blanket batch authorization or administrative human-permit/enrollment loops.
+- Live task/session/history remains in project_coordination/. Technical schema
+  checks never establish numerical acceptance or bypass authenticated controller gates.
+## Rules revision and pending transactions
+- A rules update governs future publications. Preserve every already-published
+  request, embedded rules/hash, packet context, response and lock unchanged.
+  Validate its reply against its original packet context; never silently rehash,
+  rewrite, replay or invent a replacement approval. A stale-policy gate requires
+  explicit reconciliation by the transaction owner, with evidence preserved.
+- This plan does not allocate an unspecified PBS budget. Keep exact named scope,
+  resources, submission cap and consumed count visible before qualified execution.
+Canonical source: .agents/scripts/bridge_rules.txt; deployed copy must match.
+
+# HPC_CAMPAIGN_POLICY_20261212 (owner directive, Decision A B0758A7F): code finalisation deadline 2026-12-15 (was Dec 13); cumulative PBS cap REMOVED (138 recorded as accounting only, never a gate; per-operation finite bounds + once-only accounting retained); concurrent independent HPC jobs and qualified multicore (8/16/32/64) permitted where demonstrated scalable; Abaqus UEL remains serial-only (NOT SMP/MPI safe); preserve CE8D5EDC/job1424916/H15/thresholds; prior transactions keep original hashes.
+---------------- END BRIDGE CONTROLLER RULES ----------------

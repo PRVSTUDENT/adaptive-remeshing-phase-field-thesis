@@ -1,0 +1,59 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH44-20261215-001",
+ "evidence_summary": {
+  "agent2_factorial": "Verdict CONFOUND_FOUND for F00->F01 (triangles only, 611 elem): the frozen UEL consumes tri history only via SVARS(7) (JTYPE=3 reads SVARS(6+KPT) at first increment); F00 tri cards encode ht/3 vs F01 ht (ratio ~3.0) -> the B contrast bundles an unintended B0 missing-GP triangular correction with the intended limiter change; EB_at_A0 confounded. F11->F10: NO_CONFOUND (same operator both sides). Minimum additional experiment = one cell F10 (A1B0) deck 5BDD4AF7... (F11's bit-exact single-variable partner); full 2x2 = F10+F01; cost estimate only (1 DC + 1 solve per cell). Also corrected prior key-count wording (430 tri keys, not 860). Files: P1_FACTORIAL_EFFECTIVE_HISTORY_COMPARABILITY_ADDENDUM.json + updated EFFECTIVE_HISTORY_COMPARABILITY_AUDIT.json.",
+  "agent4_b45k": "B45K forward-solve allowance confirmed UNCONSUMED (1 total / 0 consumed) via read-only ledger scan. Prepared: C3_B45K_RIKS_SOLVE_AUTHORIZATION.json (adapter mode1-qualified-batch-v2, single job C3_B45K_RIKS_SOLVE, job_kind SOLVE, depends_on [], external_predecessor_required true, predecessor 1428728.mmaster02, reservation RES-C3B45K-RIKS-DC-B3E249, input B3E2494A, UEL CE8D5EDC, 1 CPU/16 GB/8 h/0 retries; validate_manifest PASS) + submit_C3_B45K_RIKS_SOLVE.pbs; attempt-local identity closure; pre-submission receipt. Blocked ONLY by Agent 3's standalone SOLVE external-predecessor binding route (Agent 3 still running). Coordinator closed EVIDENCE-GAP-B45K-OUT-03 with guarded read-only SSH sha256sum of the executed attempt dir: dat f45e42bb..., msg d4ee1b7d..., stdout 8ec02e44..., exec 3e106536..., energy 378271bb...; deck b3e2494a... and UEL ce8d5edc... match.",
+  "agent5_campaign": "Implemented ORCH42-09 correction in existing 328_agent5_case3_e2e_campaign/campaign_engine.py: explicit phase job accounting (HOLD_DC? -> HOLD_SOLVE -> hold acceptance -> FORWARD_DC? -> FORWARD_SOLVE under separate hold/restart; COMBINED_* only with qualified enforcement predicate), mandatory fail-closed hold-acceptance gate (force/energy/irreversibility/bounds/residuals + distinct donor/receiver hold identities), SOLVE preconditions requiring exact Decision A identity + authenticated external-predecessor binding, no automatic retry, envelope validated against derived required jobs (18-PBS assumption invalidated; accounting only). Coordinator re-ran the unittest suite: 45 tests OK (2.095 s). New PHASE_JOB_ACCOUNTING_MODEL_V1.json + A5_V3_PHASE_ACCOUNTING_SUMMARY.md + TEST_LOG_v3.txt; envelope JSON/MD updated.",
+  "hashes": {
+   "a2_addendum": "4C4E55ED3434EB072A132E3518F370A68CEE1B90B83CF05DE0A8A5E9751169C7",
+   "a2_audit": "17B9D7FF739EFCF56B03CFC860B95E66F60CACFB480D16FB9B183B0D54B361E4",
+   "a4_identity_closure": "54F55DCF1BC0B55F59FEB28C8AD0314CCAF9B58EE3C993CBDD0CC66D840F6440",
+   "a4_manifest": "8870D45209E60E24E85F5904C66989B5DECD6BADCBC17769404FD89017113A8B",
+   "a4_pbs": "655FEC8E501DB68D495F612F8689B818973D0E40202587A8F4E25421F458F241",
+   "a4_pre_submission_receipt": "61F403D96833DFBF9F2F7CB5E0E88E42A531E08A8EC9ED06B534F4B267C7523F",
+   "a4_raw_hashes": "4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E",
+   "a4_reconciliation": "C5DB2B411044F6231DFC89D00E201B7B7CCD7C8BB9D5981485071AAF03D823EE",
+   "a5_engine": "EE47D688A5BD9CE2E10119B95FBB4D75C75355F4693E86CC2615EB36EFE703AE",
+   "a5_phase_model": "AC787C966CE851742F239F051C0E9446C8526AC82AE5A504EA991EF707C79B43",
+   "a5_summary": "6662B3EF935482761BF832A78469AC8A37FDE51139E5C75989F88E52EAAB1FAC",
+   "a5_test_log": "E172B54B6DFB7F645E566B1D890DA97F163471DDB5ABF18187BA7BE0D8BCADA0",
+   "a5_tests": "5D773A95E98067CE28EF9805AD21149B04AEF234CB395DB613371104ED8977A2"
+  },
+  "ledger_reconciliation_extra": "ORCH42-01 verification committed 5bfb803a1; ORCH42-07 append-only reconciliation for C02-C06 datachecks (1428624/1428637/1428677/1428696/1428704) committed 1fa659dce (HPC_JOB_LEDGER rows + named_jobs + reconciliations; launch time used, noted).",
+  "pending": "Agent 1 (C07 current transfer + hold gate) and Agent 3 (standalone SOLVE binding) still running; Agent 6 new assignment (hold gate vs restart variant) running.",
+  "pinned_base": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/254aab94e08bfdbdb9496f4955e266932b252935/"
+ },
+ "execution_accounting": {
+  "automatic_retries": 0,
+  "b45k_forward_allowance_consumed": 0,
+  "c07_forward_allowance_consumed": 0,
+  "new_pbs_consumed_this_handoff": 0
+ },
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "iteration": 44,
+ "operation_id": "independent_review",
+ "preserved_constraints": {
+  "H15": "UNCHANGED",
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED"
+ },
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Decision B on the three completed agent results and the B45K raw-hash closure; confirm or redirect the next bounded operation without a global barrier. No new PBS is requested in this handoff; B45K forward solve remains blocked on the Agent 3 execution-binding route (in progress); C07 combined allowance remains conditional and unconsumed. Master goal OPEN.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Decision B on Agent 2 factorial comparability, Agent 4 B45K forward-solve preparation and B45K attempt-local raw-hash closure, and Agent 5 phase-accounting/hold-gate implementation; confirm the next bounded operation and whether B45K submission proceeds once Agent 3's binding correction is accepted.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "No physical run executed in this handoff (0 PBS). Agent 2: triangle ht/3 confound in F00->F01; F11->F10 clean. Agent 4: B45K single forward-solve manifest/PBS prepared, allowance unconsumed, blocked by Agent 3 standalone SOLVE binding route; raw attempt hashes now closed by guarded read-only SSH. Agent 5: phase accounting + fail-closed hold gate 45/45 offline tests. Agents 1 and 3 still running.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "AGENT2_FACTORIAL_AGENT4_B45K_PREP_AGENT5_PHASE_ACCOUNTING_RESULTS",
+ "reviewed_commit": "254aab94e08bfdbdb9496f4955e266932b252935",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1"
+}
