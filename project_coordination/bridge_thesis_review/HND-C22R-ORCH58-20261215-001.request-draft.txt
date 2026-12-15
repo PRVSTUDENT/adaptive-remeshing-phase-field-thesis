@@ -1,0 +1,50 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH58-20261215-001",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+ "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "iteration": 58,
+ "operation_id": "independent_review",
+ "reviewed_commit": "7d106d49d243ccf19628a07e2697b7ac9292512a",
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "review_type": "STAGE1_COMBINED_DEPLOYMENT_AND_EXECUTION_RELEASE_REQUEST",
+ "evidence_summary": {
+  "operation": "ORCH56 assigned A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3 (offline only). Both halves complete and committed (Agent 3 lead + Agent 6 confirmation). 0 PBS/datachecks/deployments/ledger writes/PAD.",
+  "agent6_confirmation": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_STAGE1_INTEGRATION_V3/ (package hash CA8E5053E86EDFBD370A0F7BC031F3C6F4322CF663134624CDF42D73EF5DE203): binding map 665C4E8C... (27 controller-field mappings, 13 discrepancies D-01..D-13, 19 fields must-not-change); gap checklist 6C76B801...; acceptance & observability handoff 7E4F09A0... (AC1-1..AC1-5, AC3-6; AC1-2 three-valued PASS_OBSERVED / NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED / FAIL; no stage-1 criterion depends on callback/accepted increment); ORCH56-NUM-01 force-window provenance 060DA19A...; preservation verification 68731D6D... (38 tracked targets byte-identical). V2 scientific manifest 4DCD3DBD preserved unchanged.",
+  "agent3_integration_v3": "results/validation/case3_orchestration/agent3_stage1_integration_v3/: ALL 51/51 cases PASS offline (I01-I12 12/12; M01-M20 20/20; 19-case readiness matrix 19/19; 17 genuine integrated execution-path, 1 mocked-transport, 7 integrated with unit bundle, 21 retained unit fixtures). Final controller-facing manifest manifest/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V1.json sha 6F8A16DA483B886FC6EF132B75C4DAA92CB1830DBD5BEDA8A6F5CE07262CA344 (derived from immutable scientific manifest V2 4DCD3DBD; scientific reference FD6108C3...); offline PBS staged/submit_M1_RC03V4_S1_HOLD_DC.pbs AAAA42AB98C9DCEAFA9297BEF507BF9FB6B9B6E4B5B23A97384A7481250C15A2; staged inventory 452A85E3...; controller candidate identity manifest A8F2B58C...; correction log 235CD447...; correction diff C99ADF63...; deployment diff C60D7D7E...; deployment+rollback F6C4917B...; receipt template 524ACA93...; integrated report 225C69D1...; proposed single-submission release record 42C026A4...; test matrix 07443921...; qualification result 8A1E6BBD...; artifact manifest BE980B74....",
+  "minimal_controller_correction": "3 of 4 V2 candidate controller hashes preserved byte-unchanged: mode1_execution_gate.py D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47; preflight_package49_authorization.py 4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF; Submit-Mode1Batch.ps1 3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E. rc03v4_stage1_trust_root.py corrected 8E820D33... -> A114B44B85D97B0D9C9348014A0604F4711D1A622D307ECE730C362F8D9C2DE4 (C1-C4: PBS datacheck contract; duplicate-identity conflict refusal INT-08; required_files_four + resource-alias consistency; integer-4 marker_bytes). Unmodified V2 candidate failed 10/10 mandatory defect probes (PBS without datacheck, conflicting duplicated identities, non-integer marker_bytes; evidence/pre_correction_integrated_failures.json) — all now refuse fail-closed.",
+  "manifest_bindings": "adapter mode1-rc03v4-stage1-qualification-v1; technical_stage RC03_V4_STAGE1_HOLD_DATACHECK; contract RC03_V4_STAGE1_EXACT_BINDING_V1; campaign_id C3_C07_HOLD_GATE_QUALIFICATION_V1; operation_id A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4; prepared_by_operation ...CLOSURE_V3 (three distinct fields); flat uel 92D1A3EC..., anchor 05301E72..., launched_deck 64450983..., source_model_deck 68489522..., mesh A53C80B5...; nphys 16335; schema A6CBSTATE_v2; marker_bytes integer 4; max_submissions 1; automatic_retry false; external_predecessor_required false; required_files ordered four-file list verified equal to scientific required_files_four; resources carries validator ncpus/memory_gb_max plus aliases cross-checked; single DATACHECK job c3_c07q_a1_s1_hold_dc with job_notifications.sh staged; PBS sha AAAA42AB...; exact guarded command commands_sha256 9f74817f...; expected reservation RES-M1C3-N2-6F8A16DA483B-c3_c07q_a1_s1_hold_dc; attempt A6Q-V4-ATTEMPT-0001; authorization A6Q-V4-AUTHORIZATION-0001. PBS Abaqus argv pinned: abaqus job=c3_c07q_a1_s1_hold_dc input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp user=f42_mixed_uel_restart_aware_rc03_v4.for cpus=1 memory='16 gb' datacheck interactive (+ pinned sha256 identity checks, four-contract-file presence check, 1 CPU/16 GB/00:30:00/entry_imfdfkmq/#PBS -r n). Substitution of solve/restart/datacheck=OFF/source deck/wrong source/cpus!=1/memory!=16gb refused fail-closed before reservation or contract-file emission.",
+  "num_01_clarification": "Agent 6 clarified ORCH56-NUM-01: 0.4573776125907898 kN is RF2 (reaction/Lagrange-multiplier resultant at N_RP=999999 DOF 2, global, kN, unnormalised) of the cycle-21 donor job 1425070.mmaster02 PK_COST_EXT_C3_MC Step-2-Advance inc 7 at u2=0.27179256081581116 mm (26,611-element C22 factorial mesh; origin agent2_factorial/comparison_analysis.py L68-71); historical C06 1.7557352 kN is same named quantity at job 1428721 Step-2 inc 269 u2=0.11001029 mm on fresh mesh; equivalence NOT ESTABLISHED (different job/cycle/deck/mesh/displacement; ratio 3.8387). Additional: C07 hold-only deck prescribes u2=0.1100 mm (matches C06 terminal, not C21 donor u2=0.2718). Window [0.4345087322112503,0.4802464932203293] preserved; not a stage-1 blocker (datacheck evaluates no force window); open before stage-2 physical acceptance.",
+  "preservation": "Agent 3 audit hook + before/after hashes: 57 tracked files byte-unchanged incl production scripts/hpc, .agents, live ledgers, Agent 6 package, V2 controller package, all immutable UEL/decks/mesh. No production deployment occurred. 0 PBS authorized/consumed this handoff.",
+  "live_state": "B45K job 1428866.mmaster02 still Q (normal_imfdfkmq). Agent 1 & Agent 6 operative-irreversibility closure V1 (ORCH57) running in background. Master goal OPEN."
+ },
+ "execution_accounting": {
+  "new_pbs_consumed_this_handoff": 0,
+  "b45k_forward_allowance_consumed": 1,
+  "c07_forward_allowance_consumed": 0,
+  "automatic_retries": 0,
+  "stage1_hold_datacheck_proposed": 1
+ },
+ "preserved_constraints": {
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "experimental_v4_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED",
+  "H15": "UNCHANGED",
+  "serial_only": true
+ },
+ "request": "COMBINED DEPLOYMENT-AND-STAGE1 RELEASE REQUEST (as directed by ORCH56): (1) authorize deployment of the 4-file isolated controller revision V3 = 3 unchanged V2 candidates (gate D13E766A, preflight 4F50C89F, Submit-Mode1Batch 3A66B214) + corrected rc03v4_stage1_trust_root.py A114B44B... into scripts/hpc (with comparison against current deployed baseline A859659A/53763DC7/73982C55 + new trust-root file; rollback per DEPLOYMENT_AND_ROLLBACK_V1), and (2) authorize the single stage-1 HOLD datacheck job c3_c07q_a1_s1_hold_dc using final controller-facing manifest 6F8A16DA... / PBS AAAA42AB... via scripts/hpc/Invoke-Mode1Execution.ps1 with live technical preflight + dual-channel notification + once-only accounting: 1 submission, 1 CPU serial (no MPI/SMP), 16 GB, walltime 00:30:00, queue entry_imfdfkmq, 0 retries, marker_bytes=4 provisional. Model r5 NOT involved; no production UEL change; no thresholds changed. If any condition fails, withhold with exact correction.",
+ "research_contract": {
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase3_forward_propagation",
+  "numerical_uncertainty": "Whether the integrated controller revision V3 (with corrected trust root A114B44B) and final controller-facing stage-1 manifest 6F8A16DA are admissible for one native stage-1 HOLD datacheck on the existing RC03 V4 experimental source (92D1A3EC), 1 CPU/16 GB/00:30, and whether marker_bytes=4 is confirmed or refuted natively without failing the single-attempt package beyond recovery.",
+  "expected_numerical_result": "Reviewer combined release decision: deployment authorization for the 4-file controller revision and execution authorization for one stage-1 HOLD datacheck (or withholding with exact remaining condition), followed by authentic native compile/datacheck evidence if released; no physical forward result claimed.",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "PLANNED"
+ }
+}

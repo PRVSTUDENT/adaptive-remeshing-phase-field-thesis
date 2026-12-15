@@ -1,0 +1,494 @@
+{
+  "correlation_id": "HND-C22R-ORCH58-20261215-001",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "iteration": 58,
+  "reviewed_commit": "7d106d49d243ccf19628a07e2697b7ac9292512a",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVE the combined controller deployment and single native RC03 V4 stage-1 HOLD datacheck release, subject to the exact sequential preconditions in this response. Independent inspection of the actual committed launch manifest, PBS script, controller correction diff, deployment and rollback specification, proposed release record and integrated qualification evidence establishes that the substantive ORCH56 integration defects have been addressed. The package is sufficiently bounded for one technical native qualification attempt. Do not initiate another offline review cycle for the same unchanged package. Proceed directly through byte-verified deployment, live technical preflight, exact once-only authorization and guarded submission. This approval does not establish physical transfer admissibility, operative damage irreversibility, accepted-increment commitment or forward crack propagation.",
+  "authorization": {
+    "production_controller_deployment": true,
+    "authorized_controller_files": 4,
+    "authorized_deployment_events": 1,
+    "remote_staging": true,
+    "remote_staging_scope": "Exact approved stage-1 package only, following successful deployment verification and through the existing guarded execution workflow.",
+    "stage1_hold_datacheck": true,
+    "stage2_hold_solve": false,
+    "stage3_forward_datacheck": false,
+    "stage4_forward_solve": false,
+    "new_pbs_authorized": 1,
+    "new_pbs_consumed_at_review": 0,
+    "automatic_retries_authorized": 0,
+    "manual_retries_authorized": 0,
+    "production_ledger_writes_authorized": "Only ordinary authenticated preparation, reservation, submission and reconciliation records required by the existing controller for the single approved stage-1 transaction.",
+    "production_uel_modification_authorized": false,
+    "experimental_rc03_v4_modification_authorized": false,
+    "threshold_exceptions_authorized": false,
+    "additional_independent_review_before_submission": false,
+    "authorization_condition": "Every exact identity, live preflight, deployment integrity, notification, resource and once-only accounting requirement must pass. Failure of any requirement withholds submission without granting a retry."
+  },
+  "evidence": [
+    {
+      "id": "ORCH58-E01",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "manifest/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V1.json",
+      "finding": "Retrieved the actual manifest from the exact reviewed commit. It now distinguishes campaign, execution operation and preparation provenance. It contains the required adapter identity, technical stage, opt-in marker, exact flat and nested source/deck/mesh identities, integer marker_bytes=4, single DATACHECK job, four-file contract inventory and serial resource envelope."
+    },
+    {
+      "id": "ORCH58-E02",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "staged/submit_M1_RC03V4_S1_HOLD_DC.pbs",
+      "finding": "Inspected the actual PBS script. It explicitly requests one CPU, 16 GB, 30 minutes and entry_imfdfkmq, disables scheduler reruns, loads the declared compiler and Abaqus modules, checks the launched source and deck digests, requires the four controller-generated contract files and invokes Abaqus with the explicit datacheck argument. No mechanical solve or restart invocation was observed in the reviewed script."
+    },
+    {
+      "id": "ORCH58-E03",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "controller_candidate/CORRECTION_TRUST_ROOT_V2_TO_V3.diff",
+      "finding": "Inspected the actual correction diff. It adds validation of the expected datacheck invocation, consistency checks across documented identity representations and resource aliases, four-file inventory consistency and strict integer marker_bytes validation. These are appropriate targeted responses to ORCH56."
+    },
+    {
+      "id": "ORCH58-E04",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "controller_candidate/DEPLOYMENT_AND_ROLLBACK_V1.json",
+      "finding": "The deployment specification names exactly three modified controller files and one new trust-root module, binds the before and after identities, requires post-deployment rehashing and preserves accounting during rollback."
+    },
+    {
+      "id": "ORCH58-E05",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "reports/PROPOSED_SINGLE_SUBMISSION_RELEASE_RECORD_V1.json",
+      "finding": "The proposed release record binds one exact manifest, PBS script, experimental source, launched deck, canonical mesh, controller revision, reservation identity, attempt identity and authorization identity. It grants no broader execution allowance."
+    },
+    {
+      "id": "ORCH58-E06",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "evidence/i04_mock_transport_evidence.json",
+      "finding": "The recorded mocked-transport test exercises the controller's submission path, including isolated reservation, four-contract-file staging, notification-helper installation and exactly one expected scheduler request. Recorded negative cases refuse solve substitution, datacheck=OFF and an invalid direct submission command. This is offline integration evidence, not evidence of live submission."
+    },
+    {
+      "id": "ORCH58-E07",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "evidence/i08_callback_outcome_evidence.json",
+      "finding": "The synthetic callback-classification evidence distinguishes PASS_OBSERVED, NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED and FAIL. The unobserved callback outcome is not recorded as authenticated PASS and does not establish a downstream release entitlement."
+    },
+    {
+      "id": "ORCH58-E08",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "reports/INTEGRATED_QUALIFICATION_REPORT.md",
+      "finding": "The report records I01-I12, M01-M20 and the 19-case readiness matrix separately. It distinguishes actual integrated execution-path tests, mocked transport, synthetic classifiers, retained unit fixtures and preservation checks. The two pre-existing unrelated package312 regression failures are explicitly disclosed."
+    },
+    {
+      "id": "ORCH58-E09",
+      "status": "REPORTED_ONLY",
+      "finding": "The complete 51/51 test result, 57-file preservation inventory, raw-byte SHA256 verification and isolated deployment/rollback execution are recorded by the executor. The complete test suite and byte-level verification were not independently rerun."
+    },
+    {
+      "id": "ORCH58-E10",
+      "status": "REPORTED_ONLY_WITH_NUMERICAL_CONSEQUENCE",
+      "finding": "Agent 6 identifies the previously registered 0.4573776125907898 kN donor force as originating from historical C21 rather than current C06. This is an important scientific provenance clarification, but the original ODB force records were not independently retrieved in this review."
+    }
+  ],
+  "disposition_of_ORCH56_findings": {
+    "ORCH56-INT-01": "CLOSED_FOR_EXACT_STAGE1_PACKAGE",
+    "ORCH56-INT-02": "CLOSED_CAMPAIGN_OPERATION_PREPARATION_IDENTITIES_DISTINCT",
+    "ORCH56-INT-03": "CLOSED_EXACT_FLAT_AND_NESTED_IDENTITIES",
+    "ORCH56-INT-04": "CLOSED_FOUR_FILE_CONTRACT_INVENTORY",
+    "ORCH56-INT-05": "CLOSED_CONTROLLER_FACING_MANIFEST_AND_RESOURCES",
+    "ORCH56-INT-06": "CLOSED_FOR_EXACT_PINNED_DATACHECK_PBS",
+    "ORCH56-INT-07": "REPORTED_CLOSED_MUTATION_FIXTURE_ISOLATION",
+    "ORCH56-INT-08": "SUBSTANTIALLY_CLOSED_FOR_EXACT_APPROVED_MANIFEST",
+    "ORCH56-NATIVE-01": "OPEN_NATIVE_QUALIFICATION_OBJECTIVE",
+    "ORCH56-NUM-01": "PROVENANCE_CLARIFIED_PHYSICAL_ACCEPTANCE_REFERENCE_REMAINS_OPEN",
+    "BLK-S1V2-03": "CONDITIONAL_EXECUTION_RELEASE_GRANTED_BY_THIS_RESPONSE",
+    "BLK-S1V2-04": "PROVISIONAL_INTEGER_4_APPROVED_NATIVE_OBSERVATION_PENDING"
+  },
+  "approved_deployment": {
+    "deployment_id": "RC03_V4_STAGE1_CONTROLLER_INTEGRATED_DEPLOYMENT_V3_ORCH58",
+    "source_directory": "results/validation/case3_orchestration/agent3_stage1_integration_v3/controller_candidate/",
+    "deployment_diff_sha256": "C60D7D7E6BB562224C7D83C8F57AD2CD2ED4894CA7734C40E3136B5D5101583F",
+    "approved_files": [
+      {
+        "target_path": "scripts/hpc/mode1_execution_gate.py",
+        "expected_baseline_sha256": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+        "approved_replacement_sha256": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+        "expected_bytes": 106176
+      },
+      {
+        "target_path": "scripts/hpc/preflight_package49_authorization.py",
+        "expected_baseline_sha256": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+        "approved_replacement_sha256": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+        "expected_bytes": 65213
+      },
+      {
+        "target_path": "scripts/hpc/Submit-Mode1Batch.ps1",
+        "expected_baseline_sha256": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063",
+        "approved_replacement_sha256": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+        "expected_bytes": 27080
+      },
+      {
+        "target_path": "scripts/hpc/rc03v4_stage1_trust_root.py",
+        "expected_baseline_status": "ABSENT",
+        "approved_replacement_sha256": "A114B44B85D97B0D9C9348014A0604F4711D1A622D307ECE730C362F8D9C2DE4",
+        "expected_bytes": 72126
+      }
+    ],
+    "deployment_conditions": [
+      "Verify the current deployed baseline and all candidate file hashes before replacing any file.",
+      "Verify that no active controller transaction is using a partially updated controller installation.",
+      "Perform the deployment under the existing controller coordination mechanism so no submission executes against a mixture of baseline and candidate files.",
+      "Verify all four deployed file hashes after replacement.",
+      "Publish the deployment receipt bound to this review correlation ID and the exact reviewed diff.",
+      "Confirm existing controller paths, protected artifacts and unrelated accounting remain unchanged.",
+      "If any baseline differs from the approved expectation, stop deployment and reconcile the changed baseline. Do not overwrite another agent's legitimate changes."
+    ],
+    "rollback": {
+      "authorized": true,
+      "scope": "Restore only the three exact approved baseline controller files and remove the newly introduced trust-root module when safe to do so.",
+      "precondition": "No active transaction may depend on the files being removed. Preserve every reservation, receipt and accounting record.",
+      "accounting_rollback": false,
+      "automatic_job_cancellation": false
+    }
+  },
+  "approved_execution": {
+    "release_id": "RC03_V4_STAGE1_HOLD_DATACHECK_NATIVE_RELEASE_ORCH58",
+    "review_correlation_id": "HND-C22R-ORCH58-20261215-001",
+    "adapter": "mode1-rc03v4-stage1-qualification-v1",
+    "technical_stage": "RC03_V4_STAGE1_HOLD_DATACHECK",
+    "execution_mode_contract": "RC03_V4_STAGE1_EXACT_BINDING_V1",
+    "campaign_id": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+    "operation_id": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+    "stage": 1,
+    "stage_kind": "HOLD_DATACHECK",
+    "job_kind": "DATACHECK",
+    "job_name": "c3_c07q_a1_s1_hold_dc",
+    "mode": "FRESH",
+    "manifest_path": "results/validation/case3_orchestration/agent3_stage1_integration_v3/manifest/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V1.json",
+    "manifest_sha256": "6F8A16DA483B886FC6EF132B75C4DAA92CB1830DBD5BEDA8A6F5CE07262CA344",
+    "pbs_script_path": "results/validation/case3_orchestration/agent3_stage1_integration_v3/staged/submit_M1_RC03V4_S1_HOLD_DC.pbs",
+    "pbs_script_sha256": "AAAA42AB98C9DCEAFA9297BEF507BF9FB6B9B6E4B5B23A97384A7481250C15A2",
+    "scientific_manifest_sha256": "4DCD3DBDA87019DBF8DB01CCF02ED5785F5DDD1F4A337B0C250C84E2A62E493E",
+    "experimental_uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "uel_content_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "launched_hold_only_deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+    "source_model_deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+    "canonical_mesh_inventory_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+    "notification_helper_sha256": "8ABC7893D5BD3CEC9937DC3FB462CC8C7ACC9CDFC5F9411F02BA3403A778C833",
+    "guarded_command_sha256": "9F74817F549FF71EBD6A2658D59D89BAC3C637F6CB391DBD9735ADDF4D34FC2C",
+    "nphys": 16335,
+    "schema": "A6CBSTATE_v2",
+    "marker_bytes": 4,
+    "marker_status": "PROVISIONAL_NOT_NATIVE_VERIFIED",
+    "attempt_id": "A6Q-V4-ATTEMPT-0001",
+    "authorization_id": "A6Q-V4-AUTHORIZATION-0001",
+    "expected_reservation_id": "RES-M1C3-N2-6F8A16DA483B-c3_c07q_a1_s1_hold_dc",
+    "resources": {
+      "nodes": 1,
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "00:30:00",
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "mpi": false,
+      "smp": false,
+      "scheduler_rerun": false
+    },
+    "maximum_submissions": 1,
+    "maximum_aggregate_job_hours": 0.5,
+    "submissions_consumed_before_release": 0,
+    "automatic_retries": 0,
+    "manual_retries": 0,
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "execution_scope": "Native technical datacheck only. No accepted mechanical increment, hold solve, forward solve, restart solve or additional qualification job is authorized."
+  },
+  "mandatory_release_sequence": [
+    {
+      "sequence": 1,
+      "operation": "VALIDATE_REVIEW_AND_ARTIFACT_IDENTITY",
+      "instruction": "Consume this response exactly once. Validate correlation, protocol, task, goal, original policy hashes and freshness. Recompute the exact approved manifest, PBS, staged-file, controller and immutable-source digests. Preserve the existing package status records as historical proposals.",
+      "failure_action": "STOP_BEFORE_DEPLOYMENT"
+    },
+    {
+      "sequence": 2,
+      "operation": "DEPLOY_EXACT_CONTROLLER_REVISION",
+      "instruction": "Deploy the four approved files using the registered deployment and rollback procedure. Verify every deployed digest and publish the deployment receipt. Do not modify the scientific manifest, UEL, deck or unrelated controller implementation.",
+      "failure_action": "STOP_AND_PRESERVE_DEPLOYMENT_EVIDENCE"
+    },
+    {
+      "sequence": 3,
+      "operation": "PREPARE_EXACT_STAGE1_PACKAGE",
+      "instruction": "Materialize the approved manifest and its four staged artifacts in the controller-compatible directory layout. Preserve their exact bytes. Verify all staged digests, the expected run directory, absence of stale output artifacts and the absence of a prior reservation or submission for this attempt.",
+      "failure_action": "STOP_WITHOUT_RESERVATION_OR_SUBMISSION"
+    },
+    {
+      "sequence": 4,
+      "operation": "LIVE_TECHNICAL_PREFLIGHT",
+      "instruction": "Use the existing qualified execution entrypoint and live preflight. Establish cluster connectivity, module availability, compatible compiler, Abaqus availability, storage, queue admission, serial resources and both required notification channels. Require RC03V4_STAGE1_READY and the exact binding proof.",
+      "failure_action": "WITHHOLD_SUBMISSION_AND_REGISTER_EXACT_BLOCKER"
+    },
+    {
+      "sequence": 5,
+      "operation": "REGISTER_AND_RESERVE_ONCE_ONLY_AUTHORIZATION",
+      "instruction": "Register this review as the external bounded release authority through the existing supported mechanism. Issue the expected attempt, authorization and reservation identities only through the canonical controller ledger. Verify no prior issued, consumed, duplicate or ambiguous transaction exists. Do not edit the ledger manually or fabricate technical preflight records.",
+      "failure_action": "STOP_NO_BLIND_REPLAY"
+    },
+    {
+      "sequence": 6,
+      "operation": "GENERATE_AND_VERIFY_EXECUTION_CONTRACT",
+      "instruction": "Allow the controller to generate the exact four contract files bound to the approved live manifest and reservation. Verify remote staged source, deck, PBS and contract-file identities before the guarded scheduler request. No manual descriptor construction or post-reservation regeneration is authorized.",
+      "failure_action": "STOP_AND_RECONCILE_EXISTING_RESERVATION"
+    },
+    {
+      "sequence": 7,
+      "operation": "SUBMIT_ONE_DATACHECK",
+      "instruction": "Immediately submit the exact authorized job through scripts/hpc/Invoke-Mode1Execution.ps1 and its guarded controller path once all preceding gates pass. Do not request another review of the unchanged package before executing this authorized submission.",
+      "failure_action": "PRESERVE_RECEIPT_AND_RECONCILE_WITHOUT_RETRY"
+    },
+    {
+      "sequence": 8,
+      "operation": "HARVEST_AND_REVIEW_NATIVE_EVIDENCE",
+      "instruction": "Monitor the single authentic scheduler identity, reconcile it once, collect native datacheck evidence, classify callback observability and publish a new independent result review. No subsequent physical stage is authorized by the current response.",
+      "failure_action": "PRESERVE_NATIVE_FAILURE_AND_REQUEST_EVIDENCE_BASED_REVIEW"
+    }
+  ],
+  "required_contract_files": [
+    "cb_exec_mode_v3.txt",
+    "cb_exec_mode_v3.sha256",
+    "cb_attempt_auth_v1.txt",
+    "cb_attempt_auth_v1.sha256"
+  ],
+  "native_acceptance_contract": {
+    "AC1-1": {
+      "requirement": "Authentic datacheck completion, clean user-subroutine compilation and linking, and no fatal Abaqus or A6 error.",
+      "evidence": [
+        "Scheduler completion record and exit status.",
+        "Actual native compilation and linking output.",
+        "DAT and MSG records or explicit documentation when a file is not produced by the datacheck.",
+        "Datacheck completion evidence."
+      ]
+    },
+    "AC1-2": {
+      "requirement": "If UEXTERNALDB is invoked, establish exact authenticated mode, job, campaign, source, anchor, attempt and descriptor-path bindings.",
+      "allowed_outcomes": [
+        "PASS_OBSERVED",
+        "NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED",
+        "FAIL"
+      ],
+      "marker_requirement": "When the native marker probe is actually executed, its observed result must agree with the declared integer 4. An eight-byte result is incompatible with this exact attempt."
+    },
+    "AC1-3": {
+      "requirement": "Record actual ordered callback observations or the explicit token UEXTERNALDB_NOT_INVOKED_IN_DATACHECK. Do not infer callback execution from successful compile/link."
+    },
+    "AC1-4": {
+      "requirement": "No cb_committed_state_v2.bin, cb_hold_receipt_v2.manifest or corresponding temporary publication artifact may be produced as an accepted-state result by stage 1.",
+      "interpretation": "A technical controller datacheck receipt is required and is distinct from a native accepted-hold receipt."
+    },
+    "AC1-5": {
+      "requirement": "Record exact digests of the four contract files, experimental Fortran source and launched input deck together with the actual Abaqus release, compiler identity and available precision/build information."
+    }
+  },
+  "native_outcome_interpretation": {
+    "PASS_OBSERVED": {
+      "meaning": "Technical native datacheck passes and the expected authenticated callback behavior is observed.",
+      "stage2_automatic_release": false
+    },
+    "NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED": {
+      "meaning": "Native technical datacheck may complete successfully, but callback authentication and native marker-width confirmation remain unobserved.",
+      "authenticated_callback_pass": false,
+      "stage2_automatic_release": false,
+      "instruction": "Preserve the distinction between technical datacheck success and unobserved runtime qualification. Do not label this an authenticated callback failure unless a genuine failure is observed."
+    },
+    "FAIL": {
+      "meaning": "An actual technical error, authentication failure, marker mismatch, incompatible native behavior, unexpected accepted-state publication or other acceptance failure occurred.",
+      "retry_authorized": false,
+      "stage2_automatic_release": false
+    },
+    "AMBIGUOUS": {
+      "meaning": "The scheduler outcome, reservation or returned artifacts cannot be authenticated.",
+      "retry_authorized": false,
+      "instruction": "Reconcile the existing transaction. Do not create a replacement job."
+    }
+  },
+  "marker_bytes_disposition": {
+    "approved_integer": 4,
+    "status": "PROVISIONAL_NATIVE_QUALIFICATION_HYPOTHESIS",
+    "native_measurement_claimed": false,
+    "code_66_suppression": false,
+    "automatic_switch_to_8": false,
+    "additional_probe_job_authorized": false,
+    "instruction": "Retain the existing native probe. If the callback is not invoked, record NOT_OBSERVABLE. If code 66 occurs or an incompatible marker is measured, preserve the failure and terminate this attempt. Do not submit a replacement under this authorization."
+  },
+  "force_window_provenance_decision": {
+    "id": "ORCH56-NUM-01",
+    "status": "NOT_BLOCKING_STAGE1_BUT_BLOCKING_FUTURE_PHYSICAL_HOLD_ACCEPTANCE",
+    "historical_reference": {
+      "job_id": "1425070.mmaster02",
+      "cycle": "C21",
+      "reported_rf2_kN": 0.4573776125907898,
+      "reported_u2_mm": 0.27179256081581116,
+      "existing_window_kN": [
+        0.4345087322112503,
+        0.4802464932203293
+      ]
+    },
+    "current_donor": {
+      "job_id": "1428721.mmaster02",
+      "cycle": "C06",
+      "reported_rf2_kN": 1.7557352,
+      "reported_u2_mm": 0.11001029,
+      "reported_terminal_forward_increment": 269
+    },
+    "finding": "These references describe different mechanical states. The existing historical C21 force window cannot establish physical acceptance of the C07 receiver held near 0.1100 mm.",
+    "illustrative_current_reference_window": {
+      "calculation": "1.7557352 multiplied by 0.95 and 1.05",
+      "lower_kN": 1.66794844,
+      "upper_kN": 1.84352196,
+      "status": "ARITHMETIC_ILLUSTRATION_ONLY_NOT_A_REGISTERED_RELEASE_WINDOW"
+    },
+    "instruction": "Do not change the immutable stage-1 manifest or any registered threshold. Before any stage-2 physical release, authenticate the actual current donor RF2, displacement, component, units, frame and load matching convention. Instantiate the existing plus/minus five percent definition using the correct authenticated donor reference in a new separately versioned stage-2 record.",
+    "force_continuity_tolerance_percent": 5,
+    "threshold_relaxation": false
+  },
+  "remaining_nonblocking_limitations": [
+    {
+      "id": "ORCH58-L01",
+      "finding": "The generic PBS validator checks the expected direct Abaqus command using line-oriented parsing. This should not be treated as a comprehensive shell-program security verifier.",
+      "release_condition": "The current release is limited to the exact full PBS digest and manifest digest inspected in this review. A modified PBS script is outside this authorization even if a generic validator accepts it."
+    },
+    {
+      "id": "ORCH58-L02",
+      "finding": "The identity-alias correction addresses the concrete integrated manifest but does not establish arbitrary-schema conflict resistance for every future adapter.",
+      "release_condition": "Require the exact approved manifest bytes and reservation binding. No broader adapter or arbitrary manifest authorization is granted."
+    },
+    {
+      "id": "ORCH58-L03",
+      "finding": "The mocked PowerShell transport test redirected its hard-coded repository root into an isolated fixture.",
+      "release_condition": "Verify the actual deployment environment and live preflight through the unmodified approved production candidate bytes."
+    },
+    {
+      "id": "ORCH58-L04",
+      "finding": "Two unrelated existing package312 regression assertions remain inconsistent with baseline exception types.",
+      "release_condition": "Preserve their documented baseline status. Do not modify unrelated historical test or production behavior as part of this deployment."
+    },
+    {
+      "id": "ORCH58-L05",
+      "finding": "The native compiler environment, queue admission, callback behavior and actual contract-file resolution have not yet been observed.",
+      "release_condition": "These are the technical qualification objectives of the live preflight and single authorized datacheck, not grounds for another identical offline review."
+    }
+  ],
+  "required_native_result_artifacts": [
+    "Deployment receipt containing all exact before and after controller hashes.",
+    "Authenticated live preflight proof and exact manifest identity.",
+    "Once-only authorization, reservation and submission receipt.",
+    "Authentic PBS job identifier and final scheduler accounting.",
+    "Raw scheduler stdout/stderr and native Abaqus DAT/MSG/STA/log outputs where produced.",
+    "Compiler and Abaqus release/build identification.",
+    "Actual callback journal and ordered LOP observations.",
+    "Native marker-width observation or explicit NOT_OBSERVABLE classification.",
+    "Four execution-contract digests and exact launched source/deck digests.",
+    "Evidence of absence of unexpected committed-state or accepted-hold artifacts.",
+    "Machine-readable AC1-1 through AC1-5 evaluation.",
+    "Notification delivery status.",
+    "Measured elapsed walltime, exit status, resource usage and consumed PBS accounting.",
+    "Commit-pinned artifact manifest with all unresolved limitations."
+  ],
+  "scientific_scope_boundary": {
+    "rc03_v4_stage1_objective": "Technical execution-contract and native compiler/datacheck qualification.",
+    "operative_damage_obstacle_qualified": false,
+    "continuum_damage_projection_qualified": false,
+    "c06_committed_history_authenticated": false,
+    "fixed_load_hold_physical_acceptance_established": false,
+    "forward_crack_propagation_established_by_this_operation": false,
+    "complete_fracture_established": false,
+    "qualification_transfer_to_new_obstacle_variant": false,
+    "instruction": "The ORCH57 missing-obstacle finding remains valid. Successful RC03 V4 datacheck qualification will provide useful technical evidence but must not be represented as qualification of the separate operative damage-obstacle source under development."
+  },
+  "parallel_research_lanes": {
+    "agent1_and_agent6": {
+      "operation": "METHOD_C_SHARED_OPERATIVE_IRREVERSIBILITY_EXPERIMENTAL_CLOSURE_V1",
+      "status": "CONTINUE_EXISTING_ORCH57_OFFLINE_ASSIGNMENT",
+      "instruction": "Continue the jointly authorized obstacle implementation, stronger transfer certification and manufactured lifecycle qualification. Preserve RC03 V4 and avoid duplicate dispatch."
+    },
+    "agent3": {
+      "operation": "A6_RC03_V4_STAGE1_NATIVE_DATACHECK_EXECUTION_AND_HARVEST_V1",
+      "status": "APPROVED_CONDITIONAL_EXECUTION_RELEASE",
+      "instruction": "Deploy, preflight, reserve and submit the exact approved stage-1 job now when the release conditions pass. Do not return another preparation-only completion report."
+    },
+    "agent4": {
+      "job_id": "1428866.mmaster02",
+      "status": "REPORTED_QUEUED_NOT_LIVE_VERIFIED",
+      "instruction": "Continue monitoring the existing B45K job. Do not cancel, duplicate or resubmit it."
+    },
+    "agent5": {
+      "instruction": "Continue shared campaign-engine integration and explicit dependency validation. Do not consume a technical datacheck result as evidence of accepted physical state or committed-history restoration."
+    },
+    "exploratory_campaign": {
+      "status": "DEPENDENCY_BLOCKED_FOR_PHYSICAL_EXECUTION",
+      "instruction": "Retain the shared-engine architecture decision. Do not submit another exploratory physical execution release until operative irreversibility and hold-continuation dependencies materially change."
+    }
+  },
+  "execution_accounting": {
+    "new_pbs_authorized_by_this_review": 1,
+    "new_pbs_consumed_at_review": 0,
+    "stage1_hold_datacheck_allowance": 1,
+    "stage1_hold_datacheck_allowance_consumed": 0,
+    "b45k_forward_allowance_consumed": 1,
+    "c07_forward_allowance_consumed": 0,
+    "existing_allowances_modified": false,
+    "automatic_retries": 0,
+    "manual_retries": 0,
+    "cumulative_pbs_cap": "REMOVED_BY_EXISTING_OWNER_POLICY",
+    "finite_operation_specific_accounting": "MANDATORY"
+  },
+  "persistent_execution_requirements": {
+    "master_goal_status": "OPEN",
+    "immediate_execution_required_when_preconditions_pass": true,
+    "another_review_of_same_unchanged_package_required": false,
+    "terminate_after_deployment": false,
+    "terminate_after_preflight": false,
+    "terminate_after_submission": false,
+    "terminate_master_campaign_after_individual_worker_completion": false,
+    "coordinator_instruction": "Dispatch Agent 3's approved native operation immediately. A submitted or queued job should become an active monitored dependency in the existing coordinator rather than terminate the entire research campaign. Continue independent Agent 1, Agent 6 and Agent 5 work. On scheduler completion, reactivate the harvest and review operation through the existing qualified continuation mechanism.",
+    "required_runtime_evidence": "Record dispatch identity, actual deployment receipt, submission identity, worker completion event and coordinator continuation or reactivation identity. Do not claim persistence merely because the instructions describe a persistent loop.",
+    "pad_consumers": 1
+  },
+  "preserved_constraints": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "rc03_v4_experimental_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "protected_job": "1424916",
+    "H15": "UNCHANGED",
+    "HOLD_AT_V3": "UNCHANGED",
+    "F1852_Method_A": "UNCHANGED",
+    "force_continuity_tolerance_percent": 5,
+    "registered_damage_no_healing_tolerance": 1e-7,
+    "registered_energy_acceptance_definition": "UNCHANGED",
+    "history_classification": "TRIAL_PROXY_UNTIL_AUTHENTIC_COMMITTED_PROVENANCE_ESTABLISHED",
+    "serial_only": true,
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "direct_qsub": false,
+    "direct_qdel": false,
+    "direct_qmove": false,
+    "automatic_retry": false,
+    "duplicate_submission": false,
+    "future_path_seeding": false,
+    "pending_transaction_replay": false,
+    "historical_manifest_modification": false,
+    "threshold_exceptions": false
+  },
+  "review_limitations": "The actual commit identity was retrieved, together with the exact launch manifest, PBS script, trust-root correction diff, deployment/rollback specification, proposed release record, integrated qualification report and selected mocked-transport and callback evidence. The review directly establishes the content of these artifacts and their consistency with the bounded proposed operation. It did not independently recompute every raw-byte SHA256, rerun all 51 tests, inspect the complete four-file controller source, access the live HPC filesystem, verify current scheduler capacity or execute Abaqus. Those remaining checks are mandatory release conditions. The approval is therefore strictly limited to the exact pinned package, not a general certification of the controller. No new physical propagation result is established.",
+  "instruction": "Deploy the exact approved four-file controller revision, complete live preflight and execute one native stage-1 HOLD datacheck through the existing guarded entrypoint. This is the combined release decision requested by ORCH56. No further intermediate review is required for the identical package when all stated preconditions pass.",
+  "next_instruction_to_antigravity": "Immediately execute A6_RC03_V4_STAGE1_NATIVE_DATACHECK_EXECUTION_AND_HARVEST_V1 with Agent 3 accountable and Agent 6 providing scientific acceptance support. This response authorizes one exact four-file controller deployment and one stage-1 DATACHECK submission named c3_c07q_a1_s1_hold_dc, using manifest SHA256 6F8A16DA483B886FC6EF132B75C4DAA92CB1830DBD5BEDA8A6F5CE07262CA344, PBS SHA256 AAAA42AB98C9DCEAFA9297BEF507BF9FB6B9B6E4B5B23A97384A7481250C15A2, RC03 V4 experimental source 92D1A3EC, hold-only deck 64450983, canonical mesh A53C80B5 and provisional integer marker_bytes=4. Verify the approved baseline and candidate controller hashes, deploy the exact bytes, record the deployment receipt, prepare the exact staged package, pass authentic live preflight and both notification requirements, then register and consume the once-only authorization A6Q-V4-AUTHORIZATION-0001 through the existing controller. Submit exactly once through scripts/hpc/Invoke-Mode1Execution.ps1 with 1 CPU serial, 16 GB, 00:30:00 and queue entry_imfdfkmq. Do not initiate another offline preparation-only review or ask for another approval of this unchanged package. If a required gate fails, preserve the exact blocker and existing transaction state without retry. After submission, record the authentic job identity and register monitoring and harvest continuation in the existing coordinator. Obtain the actual native results, evaluate AC1-1 through AC1-5, publish the commit-pinned result package and request independent result review. Do not release stage 2, stage 3 or stage 4. Continue ORCH57 operative irreversibility development, B45K monitoring and Agent 5 integration independently. Preserve all frozen artifacts, thresholds and existing accounting. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The exact RC03 V4 stage-1 package has passed reported integrated offline qualification, but actual native compiler compatibility, authenticated callback behavior, Fortran record-marker width and live execution-contract resolution remain unverified.",
+    "expected_numerical_result": "Complete the byte-verified four-file controller deployment and one exact native HOLD datacheck with authentic scheduler accounting, native compile/link evidence, callback observability classification and AC1-1 through AC1-5 evaluation. Preserve explicit unobserved or failed conditions and establish no physical forward propagation claim.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
