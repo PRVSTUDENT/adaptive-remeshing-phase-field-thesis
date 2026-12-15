@@ -1,0 +1,1633 @@
+{
+  "record": "C07_COMMON_COORDINATE_FE_DAMAGE_AUDIT",
+  "operation_id": "C07_COMMON_COORDINATE_IRREVERSIBILITY_AND_LOCAL_HISTORY_CLOSURE_V3",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "closes_findings": [
+    "ORCH46-A1-04",
+    "ORCH46-A1-05",
+    "ORCH46-A1-07",
+    "ORCH46-A1-13 (damage side)",
+    "ORCH46-A1-15 (serialization)"
+  ],
+  "provenance": {
+    "donor_state": {
+      "path_local": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\C06_terminal_state.json",
+      "sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "sha256_expected": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "hash_match": true
+    },
+    "receiver_deck": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+      "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+      "sha256_expected": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+      "hash_match": true
+    },
+    "receiver_phys_mesh": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7_PHYS.inp",
+      "sha256": "0BE1B66C77EA92E0A6707DA0BF8880A5F3F01F88069893051032781105ADD64F",
+      "sha256_expected": "0BE1B66C77EA92E0A6707DA0BF8880A5F3F01F88069893051032781105ADD64F"
+    },
+    "donor_deck": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE6.inp",
+      "sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0"
+    },
+    "frozen_uel": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "sha256_expected": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+    },
+    "orchestrator_290": {
+      "path": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+      "sha256": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1"
+    },
+    "canonical_definition_sources": {
+      "audit_n1_res_1427007": {
+        "path": "scripts/validation/audit_n1_res_1427007_streaming.py",
+        "sha256": "7EC574B884B43E78C3502317DA000636AE11914A36EEC1FD2B64E2D29969F5C5",
+        "exists": true
+      },
+      "audit_n2_res_presolve": {
+        "path": "scripts/validation/audit_n2_res_g01_to_g05_presolve.py",
+        "sha256": "862ACAA5BDF9284D65598A239ED20777C24FCEA55A92A96B415B1C362762DF3F",
+        "exists": true
+      },
+      "audit_n2_res_streaming": {
+        "path": "scripts/validation/audit_n2_res_streaming.py",
+        "sha256": "044FC97C3C0FE7C95E290839D79C284FD77C0AC3120FB6B77DB018B523E499A5",
+        "exists": true
+      },
+      "c06_energy_continuity": {
+        "path": "results/validation/case3_orchestration/agent1_c07/C06_ENERGY_CONTINUITY_1428721.json",
+        "sha256": "09659A6A46BCDD79108E6A5EA3E55AA6576B82B4844A51A64F1FDA0462ADB896",
+        "exists": true
+      },
+      "c06_solve_receipt": {
+        "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C06_SOLVE_RECEIPT.json",
+        "sha256": "9929EC74FEB36A021040AAA009AA640C44A153F8E2A8359A20DF4F82D456A20C",
+        "exists": true
+      },
+      "c07_evidence_closure": {
+        "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C07_EVIDENCE_CLOSURE.json",
+        "sha256": "A323D9C82283CB7F4071B020BFF48CB110E90670C84837E7A0D9CC10A3796194",
+        "exists": true
+      },
+      "c07_generation_record": {
+        "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C07_GENERATION_RECORD.json",
+        "sha256": "3F035D9458296D63BC66556A33E06359D077F6410D4EFA66892AFBD86154173D",
+        "exists": true
+      },
+      "c07_preparation_manifest": {
+        "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C07_PREPARATION_MANIFEST.json",
+        "sha256": "5173EA6FB07E03672B3E9328EC4D8FBFD4A2267F5EA0B7AA7A0A736DF4A3DACE",
+        "exists": true
+      },
+      "frozen_uel": {
+        "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+        "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "exists": true
+      },
+      "hpc_controller_312": {
+        "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/hpc_controller.py",
+        "sha256": "3AF896D4C27913F4BEFC5A8AB7D8F242951F428B1BE504C1E28B2420509D9192",
+        "exists": true
+      },
+      "n2_n3_readiness_report": {
+        "path": "docs/validation/METHOD_C_CASE3_PKG312_N2_N3_READINESS_REPORT.md",
+        "sha256": "296370435D6035B1F61116DACB2A4497BC46535EFC4B2F55875826AB3541A275",
+        "exists": true
+      },
+      "orchestrator_290": {
+        "path": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+        "sha256": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1",
+        "exists": true
+      },
+      "stage_c2_2_specification": {
+        "path": "scripts/state_transfer/stage_c2_2_specification.py",
+        "sha256": "6BE704C95D45877C01B22D153631A4403F8F3EC534ED1053B71C0ABE93DD8E03",
+        "exists": true
+      },
+      "stage_l_full_scale": {
+        "path": "models/pandey_kumar_mode1/305_method_c_case3_stage_l_full_scale/stage_l_full_scale.py",
+        "sha256": "757A68BDF2694917D6B3176B83FD4E1E1BDAE02BF4579DAF74D45D8EB1870D74",
+        "exists": true
+      }
+    }
+  },
+  "exact_comparison_definition": {
+    "registered_function": "stage_l_full_scale.audit_common_point_transfer_irreversibility (sha256 757A68BDF2694917D6B3176B83FD4E1E1BDAE02BF4579DAF74D45D8EB1870D74)",
+    "quantity": "delta_d(x) = d_receiver(x) - d_donor(x), dimensionless",
+    "threshold": 1e-07,
+    "violation": "delta_d < -1e-7",
+    "d_receiver": "sum_i N_i^receiver(xi,eta) * d_receiver_node_i using the ACTUAL receiver element shape functions (Q4 bilinear / T3 linear) and the receiver nodal damage values. The receiver nodal damage field is the accepted C06->C07 transfer output, which regenerates the immutable deck's 49005-line *INITIAL CONDITIONS block byte-identically (see ic_regeneration_byte_identical).",
+    "d_donor": "sum_i N_i^donor(xi,eta) * d_donor_node_i with the containing donor element of the donor C06 FE mesh at the SAME physical coordinate x, located by exact Q4 isoparametric inverse mapping / T3 barycentric coordinates (registered _eval_fe_field_at_points semantics, 1.0 mm bins, bbox margin 1e-6, Q4 containment |xi|,|eta| <= 1+1e-5, T3 min lambda >= -1e-6).",
+    "not_used": [
+      "element-mean damage vs pointwise damage (diagnostic only, ORCH46-A1-05)",
+      "same-mesh element-mean SDV1 comparison (not mesh objective)",
+      "donor element nodal-mean damage (different support)"
+    ],
+    "coordinates": "2D plane coordinates (x, y) in mm as written in *NODE; RP node 999999 excluded"
+  },
+  "ic_regeneration_byte_identical": true,
+  "sampling": {
+    "M3_receiver_quad_gauss_points": "Q4 2x2 Gauss, local (+-1/sqrt3)",
+    "M4_receiver_tri_integration_points": "T3 1-point (centroid); identical coordinate to the element centroid",
+    "M5_M6_wake_interior": "registered 3x3 xi,eta in {-0.6, 0, 0.6} (quads) / 4 barycentric samples (tris) of every receiver element with max nodal d > 0.05",
+    "M7_receiver_element_centroids": "arithmetic node mean of each receiver element (registered gate sample set of audit_n1_res_1427007)",
+    "M1_M2_phase_nodes": "all donor phase nodes and all receiver phase nodes (registered sets 1 and 2)"
+  },
+  "M1_donor_phase_nodes": {
+    "definition": "delta_d = d_receiver_FE(x) - d_donor_nodal(x) at all donor phase nodes (registered set 1 of audit_common_point_transfer_irreversibility; d_receiver evaluated with receiver shape functions at the donor node coordinates, d_donor is the stored donor nodal value)",
+    "tolerance": 1e-07,
+    "n_samples": 15084,
+    "n_in_domain": 15084,
+    "n_out_of_domain": 0,
+    "min_delta": -0.08148701826504201,
+    "max_delta": 0.043532896159774626,
+    "mean_delta": -3.6609393776659684e-05,
+    "violation_count_below_neg_tol": 5257,
+    "max_healing_violation_mag": 0.08148701826504201,
+    "worst_point": {
+      "delta": -0.08148701826504201,
+      "x": 12.9604635,
+      "y": 70.1119232,
+      "d_refer": 0.9144134422143301,
+      "tag": "donor_node:13297"
+    },
+    "worst_points": [
+      {
+        "delta": -0.08148701826504201,
+        "x": 12.9604635,
+        "y": 70.1119232,
+        "d_refer": 0.9144134422143301,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "donor_node:13297"
+      },
+      {
+        "delta": -0.058044870245384406,
+        "x": 11.788929,
+        "y": 70.1249313,
+        "d_refer": 0.9461537599563599,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "donor_node:14850"
+      },
+      {
+        "delta": -0.053656928319624986,
+        "x": 11.5611525,
+        "y": 70.2483749,
+        "d_refer": 0.7859291831652323,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "donor_node:13690"
+      },
+      {
+        "delta": -0.050926276131773474,
+        "x": 28.6590996,
+        "y": 67.7145386,
+        "d_refer": 0.8411811962723732,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "donor_node:14296"
+      },
+      {
+        "delta": -0.0462288093990848,
+        "x": 13.4473867,
+        "y": 69.6047287,
+        "d_refer": 0.90129454433918,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "donor_node:14689"
+      },
+      {
+        "delta": -0.04616844929576969,
+        "x": 14.142252,
+        "y": 69.5470886,
+        "d_refer": 0.8777693510055542,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "donor_node:14698"
+      },
+      {
+        "delta": -0.04571515864092979,
+        "x": 24.699564,
+        "y": 68.6894684,
+        "d_refer": 0.7969832519690195,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "donor_node:12999"
+      },
+      {
+        "delta": -0.044772078443781615,
+        "x": 17.4954128,
+        "y": 69.1547241,
+        "d_refer": 0.9066121776898702,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "donor_node:14691"
+      }
+    ],
+    "by_geometric_region": {
+      "R1_notch_slit_plane_x_le_a0": {
+        "n": 3742,
+        "min_delta": -0.024526293431495094,
+        "violations": 1032
+      },
+      "R2_notch_tip_neighbourhood_r_le_3mm": {
+        "n": 826,
+        "min_delta": -0.08148701826504201,
+        "violations": 322
+      },
+      "R3_crack_corridor_y_pm_5mm": {
+        "n": 7453,
+        "min_delta": -0.050926276131773474,
+        "violations": 2896
+      },
+      "R4_outside_corridor": {
+        "n": 3063,
+        "min_delta": -0.02239279634987601,
+        "violations": 1007
+      }
+    },
+    "by_damage_level": {
+      "L1_wake_core_d_ge_0p5": {
+        "n": 1716,
+        "min_delta": -0.08148701826504201,
+        "violations": 1223
+      },
+      "L2_damage_band_0p05_le_d_lt_0p5": {
+        "n": 5839,
+        "min_delta": -0.024287023345013592,
+        "violations": 1733
+      },
+      "L3_intact_d_lt_0p05": {
+        "n": 7529,
+        "min_delta": -0.0036569291608812525,
+        "violations": 2301
+      }
+    },
+    "affected_area_mm2": 0.0,
+    "sample_weight_sum_mm2": 0.0,
+    "passes_gate": false
+  },
+  "M2_receiver_phase_nodes": {
+    "definition": "delta_d = d_receiver_nodal(x) - d_donor_FE(x) at all receiver phase nodes (registered set 2; d_donor evaluated with the containing donor element shape functions at the receiver node coordinates)",
+    "tolerance": 1e-07,
+    "n_samples": 16364,
+    "n_in_domain": 16364,
+    "n_out_of_domain": 0,
+    "min_delta": -1.2380618752416694e-10,
+    "max_delta": 1.0651401982642028e-10,
+    "mean_delta": -2.4554461666084154e-14,
+    "violation_count_below_neg_tol": 0,
+    "max_healing_violation_mag": 1.2380618752416694e-10,
+    "worst_point": {
+      "delta": -1.2380618752416694e-10,
+      "x": 20.8324127,
+      "y": 69.6075974,
+      "d_refer": 0.4233299655861882,
+      "tag": "receiver_node:5021"
+    },
+    "worst_points": [],
+    "by_geometric_region": {
+      "R1_notch_slit_plane_x_le_a0": {
+        "n": 3712,
+        "min_delta": -6.7418778892935904e-12,
+        "violations": 0
+      },
+      "R2_notch_tip_neighbourhood_r_le_3mm": {
+        "n": 823,
+        "min_delta": -5.919431611545178e-11,
+        "violations": 0
+      },
+      "R3_crack_corridor_y_pm_5mm": {
+        "n": 8158,
+        "min_delta": -1.2380618752416694e-10,
+        "violations": 0
+      },
+      "R4_outside_corridor": {
+        "n": 3671,
+        "min_delta": -2.963240763875774e-11,
+        "violations": 0
+      }
+    },
+    "by_damage_level": {
+      "L1_wake_core_d_ge_0p5": {
+        "n": 1857,
+        "min_delta": -1.0969147812289748e-10,
+        "violations": 0
+      },
+      "L2_damage_band_0p05_le_d_lt_0p5": {
+        "n": 6401,
+        "min_delta": -1.2380618752416694e-10,
+        "violations": 0
+      },
+      "L3_intact_d_lt_0p05": {
+        "n": 8106,
+        "min_delta": -5.8365465238630065e-12,
+        "violations": 0
+      }
+    },
+    "affected_area_mm2": 0.0,
+    "sample_weight_sum_mm2": 0.0,
+    "passes_gate": true
+  },
+  "M3_receiver_quad_gauss_points": {
+    "definition": "delta_d = d_receiver(x_gp) - d_donor_FE(x_gp) at all 63752 receiver Q4 2x2 Gauss points; d_receiver = sum_i N_i(xi,eta) d_receiver_node_i using the ACTUAL receiver shape functions and the stored/stored-equivalent receiver nodal values",
+    "tolerance": 1e-07,
+    "n_samples": 63752,
+    "n_in_domain": 63752,
+    "n_out_of_domain": 0,
+    "min_delta": -0.040191750534857795,
+    "max_delta": 0.029754397056920956,
+    "mean_delta": -5.6299201307467265e-06,
+    "violation_count_below_neg_tol": 21616,
+    "max_healing_violation_mag": 0.040191750534857795,
+    "worst_point": {
+      "delta": -0.040191750534857795,
+      "x": 14.150555229181018,
+      "y": 69.5489670817158,
+      "d_refer": 0.8337623677428714,
+      "tag": "elem:14422 gp:4"
+    },
+    "worst_points": [
+      {
+        "delta": -0.040191750534857795,
+        "x": 14.150555229181018,
+        "y": 69.5489670817158,
+        "d_refer": 0.8337623677428714,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14422 gp:4"
+      },
+      {
+        "delta": -0.034923268495294146,
+        "x": 12.523403473683176,
+        "y": 69.65650259189958,
+        "d_refer": 0.8882302919208181,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:12820 gp:2"
+      },
+      {
+        "delta": -0.03273180449652635,
+        "x": 13.421892495661334,
+        "y": 69.69028416867566,
+        "d_refer": 0.9464269972051464,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:13434 gp:2"
+      },
+      {
+        "delta": -0.03243136568035909,
+        "x": 19.580353966784884,
+        "y": 69.38901906590853,
+        "d_refer": 0.8129672853400516,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:2859 gp:2"
+      },
+      {
+        "delta": -0.03222220301047252,
+        "x": 11.16884493437917,
+        "y": 69.75639589938818,
+        "d_refer": 0.9088576811186627,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14999 gp:1"
+      },
+      {
+        "delta": -0.030752743712590513,
+        "x": 13.00611710473587,
+        "y": 70.15265901384701,
+        "d_refer": 0.7821159903278059,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14017 gp:4"
+      },
+      {
+        "delta": -0.03034723850516441,
+        "x": 23.112387847352228,
+        "y": 68.08328727373697,
+        "d_refer": 0.7836539005171843,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14428 gp:2"
+      },
+      {
+        "delta": -0.029813072834869003,
+        "x": 25.791282252028132,
+        "y": 68.51957625122911,
+        "d_refer": 0.9034833698588911,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:3854 gp:2"
+      },
+      {
+        "delta": -0.02937621369090393,
+        "x": 11.5855829063552,
+        "y": 70.27620294709278,
+        "d_refer": 0.691475736386425,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14145 gp:4"
+      },
+      {
+        "delta": -0.029328507537845327,
+        "x": 12.908404728597462,
+        "y": 70.07669328615299,
+        "d_refer": 0.8825657958722534,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14017 gp:2"
+      },
+      {
+        "delta": -0.028895738479326027,
+        "x": 12.993802732233949,
+        "y": 70.04951256016602,
+        "d_refer": 0.9063056264831386,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14017 gp:3"
+      },
+      {
+        "delta": -0.02882994123350613,
+        "x": 11.849743784731148,
+        "y": 70.11669545251044,
+        "d_refer": 0.9037570775808198,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14311 gp:3"
+      },
+      {
+        "delta": -0.028545581194442837,
+        "x": 12.972449318591575,
+        "y": 69.9819413627375,
+        "d_refer": 0.96036520613544,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14232 gp:1"
+      },
+      {
+        "delta": -0.02846857097449096,
+        "x": 12.485819951362934,
+        "y": 70.11183244257126,
+        "d_refer": 0.8880582997495882,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:13399 gp:4"
+      },
+      {
+        "delta": -0.028233355016899497,
+        "x": 10.970502611470888,
+        "y": 70.16252473866147,
+        "d_refer": 0.8696814809413621,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:15024 gp:1"
+      },
+      {
+        "delta": -0.028057687276919374,
+        "x": 28.64586754332709,
+        "y": 67.67196745533332,
+        "d_refer": 0.8434659984266724,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:3015 gp:3"
+      },
+      {
+        "delta": -0.027726791726581212,
+        "x": 12.38352607906852,
+        "y": 69.63950678899734,
+        "d_refer": 0.8614367972094786,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14742 gp:3"
+      },
+      {
+        "delta": -0.02736797043642958,
+        "x": 13.465096771005332,
+        "y": 69.58717143132434,
+        "d_refer": 0.8388457250535128,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:13434 gp:4"
+      },
+      {
+        "delta": -0.027080167009702505,
+        "x": 27.51008673727088,
+        "y": 67.20410392327328,
+        "d_refer": 0.8610051553014144,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14193 gp:2"
+      },
+      {
+        "delta": -0.02696930162818212,
+        "x": 28.65401267927685,
+        "y": 67.74580751401494,
+        "d_refer": 0.7565010423272942,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:3015 gp:2"
+      }
+    ],
+    "by_geometric_region": {
+      "R1_notch_slit_plane_x_le_a0": {
+        "n": 14096,
+        "min_delta": -0.01431428425139708,
+        "violations": 3520
+      },
+      "R2_notch_tip_neighbourhood_r_le_3mm": {
+        "n": 3261,
+        "min_delta": -0.034923268495294146,
+        "violations": 1130
+      },
+      "R3_crack_corridor_y_pm_5mm": {
+        "n": 32281,
+        "min_delta": -0.040191750534857795,
+        "violations": 11903
+      },
+      "R4_outside_corridor": {
+        "n": 14114,
+        "min_delta": -0.018114160478620134,
+        "violations": 5063
+      }
+    },
+    "by_damage_level": {
+      "L1_wake_core_d_ge_0p5": {
+        "n": 7387,
+        "min_delta": -0.040191750534857795,
+        "violations": 5072
+      },
+      "L2_damage_band_0p05_le_d_lt_0p5": {
+        "n": 25298,
+        "min_delta": -0.01431428425139708,
+        "violations": 7057
+      },
+      "L3_intact_d_lt_0p05": {
+        "n": 31067,
+        "min_delta": -0.0032778266219369023,
+        "violations": 9487
+      }
+    },
+    "affected_area_mm2": 2155.6798489917655,
+    "sample_weight_sum_mm2": 7240.71066279414,
+    "passes_gate": false
+  },
+  "M4_receiver_tri_integration_points": {
+    "definition": "delta_d at all 397 receiver T3 1-point integration (centroid) points",
+    "tolerance": 1e-07,
+    "n_samples": 397,
+    "n_in_domain": 397,
+    "n_out_of_domain": 0,
+    "min_delta": -0.015496578940813355,
+    "max_delta": 0.011155445136646458,
+    "mean_delta": 0.00015183036657896324,
+    "violation_count_below_neg_tol": 133,
+    "max_healing_violation_mag": 0.015496578940813355,
+    "worst_point": {
+      "delta": -0.015496578940813355,
+      "x": 32.92469916666666,
+      "y": 65.24621073333334,
+      "d_refer": 0.900808790611847,
+      "tag": "elem:16270 gp:1"
+    },
+    "worst_points": [
+      {
+        "delta": -0.015496578940813355,
+        "x": 32.92469916666666,
+        "y": 65.24621073333334,
+        "d_refer": 0.900808790611847,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16270 gp:1"
+      },
+      {
+        "delta": -0.010325092756395704,
+        "x": 10.7794819,
+        "y": 69.79468026666667,
+        "d_refer": 0.9360821098264495,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16307 gp:1"
+      },
+      {
+        "delta": -0.009333061609848481,
+        "x": 14.478892033333333,
+        "y": 69.5455424,
+        "d_refer": 0.8433881255799265,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16267 gp:1"
+      },
+      {
+        "delta": -0.008402385773533028,
+        "x": 19.116376900000002,
+        "y": 68.26444246666667,
+        "d_refer": 0.3387341269180922,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+        "tag": "elem:16278 gp:1"
+      },
+      {
+        "delta": -0.0033913999676432605,
+        "x": 11.532863633333335,
+        "y": 69.61344653333333,
+        "d_refer": 0.7321002487960583,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16320 gp:1"
+      },
+      {
+        "delta": -0.003211822791276464,
+        "x": 30.230066933333333,
+        "y": 65.86635843333333,
+        "d_refer": 0.3866059024412853,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+        "tag": "elem:16283 gp:1"
+      },
+      {
+        "delta": -0.0018773156332553276,
+        "x": 25.0132472,
+        "y": 66.9749934,
+        "d_refer": 0.2788204056227748,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+        "tag": "elem:16249 gp:1"
+      },
+      {
+        "delta": -0.00186238845170561,
+        "x": 13.4850823,
+        "y": 69.20557656666666,
+        "d_refer": 0.365590069739256,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+        "tag": "elem:16331 gp:1"
+      },
+      {
+        "delta": -0.0015611425629760145,
+        "x": 32.28795753333333,
+        "y": 65.4391556,
+        "d_refer": 0.824555446617102,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16281 gp:1"
+      },
+      {
+        "delta": -0.0015257256343609304,
+        "x": 17.995206200000002,
+        "y": 68.20602163333332,
+        "d_refer": 0.18258459227090565,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+        "tag": "elem:16295 gp:1"
+      },
+      {
+        "delta": -0.0013190378025517147,
+        "x": 10.5356598,
+        "y": 69.99900306666666,
+        "d_refer": 0.9876706411691907,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16256 gp:1"
+      },
+      {
+        "delta": -0.0013149264031163677,
+        "x": 27.6096058,
+        "y": 67.14397939999999,
+        "d_refer": 0.8260358998030614,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16269 gp:1"
+      },
+      {
+        "delta": -0.0010570168826220527,
+        "x": 28.680756866666666,
+        "y": 65.97227729999999,
+        "d_refer": 0.25142262662675224,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+        "tag": "elem:16276 gp:1"
+      },
+      {
+        "delta": -0.0009870377486545234,
+        "x": 22.642754866666667,
+        "y": 67.3811137,
+        "d_refer": 0.204432166375117,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+        "tag": "elem:16298 gp:1"
+      },
+      {
+        "delta": -0.0008708354621093095,
+        "x": 31.227680199999998,
+        "y": 65.70458223333333,
+        "d_refer": 0.6175262239192858,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16300 gp:1"
+      },
+      {
+        "delta": -0.0008570863834911624,
+        "x": 17.58977,
+        "y": 68.21324923333333,
+        "d_refer": 0.1748089225068449,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+        "tag": "elem:16255 gp:1"
+      },
+      {
+        "delta": -0.0008394942475947881,
+        "x": 21.4885483,
+        "y": 71.8099645,
+        "d_refer": 0.05592342707369278,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+        "tag": "elem:16088 gp:1"
+      },
+      {
+        "delta": -0.000749242864147015,
+        "x": 10.367266966666666,
+        "y": 69.8088862,
+        "d_refer": 0.8960590765258644,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16279 gp:1"
+      },
+      {
+        "delta": -0.0005870365019314538,
+        "x": 35.704737333333334,
+        "y": 64.13097003333333,
+        "d_refer": 0.14661327063826932,
+        "geo_region": "R4_outside_corridor",
+        "damage_level": "L2_damage_band_0p05_le_d_lt_0p5",
+        "tag": "elem:15986 gp:1"
+      },
+      {
+        "delta": -0.0004662898834736015,
+        "x": 10.774766300000001,
+        "y": 72.28697966666665,
+        "d_refer": 0.04600285019017627,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L3_intact_d_lt_0p05",
+        "tag": "elem:16015 gp:1"
+      }
+    ],
+    "by_geometric_region": {
+      "R1_notch_slit_plane_x_le_a0": {
+        "n": 94,
+        "min_delta": -0.00020125883338076907,
+        "violations": 17
+      },
+      "R2_notch_tip_neighbourhood_r_le_3mm": {
+        "n": 15,
+        "min_delta": -0.010325092756395704,
+        "violations": 8
+      },
+      "R3_crack_corridor_y_pm_5mm": {
+        "n": 164,
+        "min_delta": -0.015496578940813355,
+        "violations": 63
+      },
+      "R4_outside_corridor": {
+        "n": 124,
+        "min_delta": -0.0005870365019314538,
+        "violations": 45
+      }
+    },
+    "by_damage_level": {
+      "L1_wake_core_d_ge_0p5": {
+        "n": 23,
+        "min_delta": -0.015496578940813355,
+        "violations": 10
+      },
+      "L2_damage_band_0p05_le_d_lt_0p5": {
+        "n": 125,
+        "min_delta": -0.008402385773533028,
+        "violations": 40
+      },
+      "L3_intact_d_lt_0p05": {
+        "n": 249,
+        "min_delta": -0.0004662898834736015,
+        "violations": 83
+      }
+    },
+    "affected_area_mm2": 28.049938631965457,
+    "sample_weight_sum_mm2": 90.20329578149922,
+    "passes_gate": false
+  },
+  "M5_wake_interior_quad_samples": {
+    "definition": "delta_d at 3x3 interior xi,eta in {-0.6,0,0.6} samples of every receiver quad with max nodal d > 0.05 (registered set 4)",
+    "tolerance": 1e-07,
+    "n_samples": 75222,
+    "n_in_domain": 75222,
+    "n_out_of_domain": 0,
+    "min_delta": -0.07942170204275456,
+    "max_delta": 0.03978202646725926,
+    "mean_delta": -2.4848450861809404e-05,
+    "violation_count_below_neg_tol": 27818,
+    "max_healing_violation_mag": 0.07942170204275456,
+    "worst_point": {
+      "delta": -0.07942170204275456,
+      "x": 12.958354224999999,
+      "y": 70.1123104,
+      "d_refer": 0.8325625524657829,
+      "tag": "elem:14017 xi:0.0 eta:0.0"
+    },
+    "worst_points": [
+      {
+        "delta": -0.07942170204275456,
+        "x": 12.958354224999999,
+        "y": 70.1123104,
+        "d_refer": 0.8325625524657829,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14017 xi:0.0 eta:0.0"
+      },
+      {
+        "delta": -0.04927239630685254,
+        "x": 13.00159213,
+        "y": 70.10064544000001,
+        "d_refer": 0.8446677751300478,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14017 xi:0.0 eta:0.6"
+      },
+      {
+        "delta": -0.04656973830251099,
+        "x": 11.57097635,
+        "y": 70.23830945,
+        "d_refer": 0.7484328129434361,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14145 xi:0.0 eta:0.6"
+      },
+      {
+        "delta": -0.044762987299393986,
+        "x": 11.80142116,
+        "y": 70.11655729,
+        "d_refer": 0.900333672207057,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14311 xi:0.6 eta:0.0"
+      },
+      {
+        "delta": -0.04238176088112011,
+        "x": 12.95081929,
+        "y": 70.06117249,
+        "d_refer": 0.8968630251740668,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14017 xi:0.6 eta:0.0"
+      },
+      {
+        "delta": -0.04201071681277624,
+        "x": 13.44155645,
+        "y": 69.63817022500001,
+        "d_refer": 0.8920624759480025,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:13434 xi:0.0 eta:0.0"
+      },
+      {
+        "delta": -0.04034036948375619,
+        "x": 28.648381260000004,
+        "y": 67.70916518,
+        "d_refer": 0.8002279990411753,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:3015 xi:0.6 eta:0.0"
+      },
+      {
+        "delta": -0.04022014069625757,
+        "x": 11.533323275,
+        "y": 70.253074625,
+        "d_refer": 0.722651766353934,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14145 xi:0.0 eta:0.0"
+      }
+    ],
+    "by_geometric_region": {
+      "R1_notch_slit_plane_x_le_a0": {
+        "n": 1000,
+        "min_delta": -0.0239111684120607,
+        "violations": 361
+      },
+      "R2_notch_tip_neighbourhood_r_le_3mm": {
+        "n": 6633,
+        "min_delta": -0.07942170204275456,
+        "violations": 2299
+      },
+      "R3_crack_corridor_y_pm_5mm": {
+        "n": 60022,
+        "min_delta": -0.04927239630685254,
+        "violations": 22156
+      },
+      "R4_outside_corridor": {
+        "n": 7567,
+        "min_delta": -0.018442834976760136,
+        "violations": 3002
+      }
+    },
+    "by_damage_level": {
+      "L1_wake_core_d_ge_0p5": {
+        "n": 16633,
+        "min_delta": -0.07942170204275456,
+        "violations": 11423
+      },
+      "L2_damage_band_0p05_le_d_lt_0p5": {
+        "n": 56902,
+        "min_delta": -0.0239111684120607,
+        "violations": 15777
+      },
+      "L3_intact_d_lt_0p05": {
+        "n": 1687,
+        "min_delta": -0.0048861780952567865,
+        "violations": 618
+      }
+    },
+    "affected_area_mm2": 118.7423009283061,
+    "sample_weight_sum_mm2": 285.5663539963837,
+    "passes_gate": false
+  },
+  "M6_wake_interior_tri_samples": {
+    "definition": "delta_d at the 4 barycentric samples of every receiver tri with max nodal d > 0.05 (registered set 4)",
+    "tolerance": 1e-07,
+    "n_samples": 616,
+    "n_in_domain": 616,
+    "n_out_of_domain": 0,
+    "min_delta": -0.015496578940806027,
+    "max_delta": 0.013169198481546407,
+    "mean_delta": 0.0003706393473253839,
+    "violation_count_below_neg_tol": 227,
+    "max_healing_violation_mag": 0.015496578940806027,
+    "worst_point": {
+      "delta": -0.015496578940806027,
+      "x": 32.92469916666667,
+      "y": 65.24621073333333,
+      "d_refer": 0.9008087906118468,
+      "tag": "elem:16270 bary:0.33/0.33/0.33"
+    },
+    "worst_points": [
+      {
+        "delta": -0.015496578940806027,
+        "x": 32.92469916666667,
+        "y": 65.24621073333333,
+        "d_refer": 0.9008087906118468,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16270 bary:0.33/0.33/0.33"
+      },
+      {
+        "delta": -0.012370193748915903,
+        "x": 32.928156300000005,
+        "y": 65.27811584,
+        "d_refer": 0.9093922433543269,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16270 bary:0.20/0.60/0.20"
+      },
+      {
+        "delta": -0.011112743917320533,
+        "x": 10.794633500000002,
+        "y": 69.81453703999999,
+        "d_refer": 0.9514073778261443,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16307 bary:0.20/0.60/0.20"
+      },
+      {
+        "delta": -0.010325092756381826,
+        "x": 10.7794819,
+        "y": 69.79468026666666,
+        "d_refer": 0.9360821098264492,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16307 bary:0.33/0.33/0.33"
+      },
+      {
+        "delta": -0.00960659969014832,
+        "x": 32.89926378,
+        "y": 65.23528444,
+        "d_refer": 0.8943029666944741,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16270 bary:0.20/0.20/0.60"
+      },
+      {
+        "delta": -0.009333061609846593,
+        "x": 14.47889203333333,
+        "y": 69.5455424,
+        "d_refer": 0.8433881255799265,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16267 bary:0.33/0.33/0.33"
+      },
+      {
+        "delta": -0.009027957237143558,
+        "x": 32.94667742,
+        "y": 65.22523192,
+        "d_refer": 0.8987311617867396,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16270 bary:0.60/0.20/0.20"
+      },
+      {
+        "delta": -0.008681586524896923,
+        "x": 10.790318300000001,
+        "y": 69.77284392,
+        "d_refer": 0.9155576654280068,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:16307 bary:0.60/0.20/0.20"
+      }
+    ],
+    "by_geometric_region": {
+      "R1_notch_slit_plane_x_le_a0": {
+        "n": 16,
+        "min_delta": -0.000158247430599473,
+        "violations": 4
+      },
+      "R2_notch_tip_neighbourhood_r_le_3mm": {
+        "n": 52,
+        "min_delta": -0.011112743917320533,
+        "violations": 27
+      },
+      "R3_crack_corridor_y_pm_5mm": {
+        "n": 447,
+        "min_delta": -0.015496578940806027,
+        "violations": 159
+      },
+      "R4_outside_corridor": {
+        "n": 101,
+        "min_delta": -0.0017938123291301455,
+        "violations": 37
+      }
+    },
+    "by_damage_level": {
+      "L1_wake_core_d_ge_0p5": {
+        "n": 93,
+        "min_delta": -0.015496578940806027,
+        "violations": 44
+      },
+      "L2_damage_band_0p05_le_d_lt_0p5": {
+        "n": 495,
+        "min_delta": -0.008402385773524479,
+        "violations": 163
+      },
+      "L3_intact_d_lt_0p05": {
+        "n": 28,
+        "min_delta": -0.00010472831515354747,
+        "violations": 20
+      }
+    },
+    "affected_area_mm2": 0.6601647210435485,
+    "sample_weight_sum_mm2": 1.6175220362698355,
+    "passes_gate": false
+  },
+  "M7_receiver_element_centroids": {
+    "definition": "delta_d at the arithmetic node-mean 'centroid' of all 16335 receiver elements (registered gate sample set of audit_n1_res_1427007 common_point_no_healing_vs_donor)",
+    "tolerance": 1e-07,
+    "n_samples": 16335,
+    "n_in_domain": 16335,
+    "n_out_of_domain": 0,
+    "min_delta": -0.07942170204275456,
+    "max_delta": 0.03231057229276191,
+    "mean_delta": 7.523162419486043e-06,
+    "violation_count_below_neg_tol": 5472,
+    "max_healing_violation_mag": 0.07942170204275456,
+    "worst_point": {
+      "delta": -0.07942170204275456,
+      "x": 12.958354224999999,
+      "y": 70.1123104,
+      "d_refer": 0.8325625524657829,
+      "tag": "elem:14017"
+    },
+    "worst_points": [
+      {
+        "delta": -0.07942170204275456,
+        "x": 12.958354224999999,
+        "y": 70.1123104,
+        "d_refer": 0.8325625524657829,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14017"
+      },
+      {
+        "delta": -0.04201071681277624,
+        "x": 13.44155645,
+        "y": 69.63817022500001,
+        "d_refer": 0.8920624759480025,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:13434"
+      },
+      {
+        "delta": -0.04022014069625757,
+        "x": 11.533323275,
+        "y": 70.253074625,
+        "d_refer": 0.722651766353934,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14145"
+      },
+      {
+        "delta": -0.03790894501987796,
+        "x": 17.503005025,
+        "y": 69.180614475,
+        "d_refer": 0.8887501301866025,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:15443"
+      },
+      {
+        "delta": -0.037581622084538635,
+        "x": 12.42704535,
+        "y": 69.657436375,
+        "d_refer": 0.8791669493086556,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14742"
+      },
+      {
+        "delta": -0.034488035165249786,
+        "x": 28.689675825000002,
+        "y": 67.701808925,
+        "d_refer": 0.7937516660664835,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:3015"
+      },
+      {
+        "delta": -0.03259801211594626,
+        "x": 24.72574235,
+        "y": 68.6759491,
+        "d_refer": 0.770692678745788,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:3964"
+      },
+      {
+        "delta": -0.032461852420408444,
+        "x": 11.812880275,
+        "y": 70.164266575,
+        "d_refer": 0.8371901304294397,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14311"
+      }
+    ],
+    "by_geometric_region": {
+      "R1_notch_slit_plane_x_le_a0": {
+        "n": 3626,
+        "min_delta": -0.012910526692867519,
+        "violations": 936
+      },
+      "R2_notch_tip_neighbourhood_r_le_3mm": {
+        "n": 830,
+        "min_delta": -0.07942170204275456,
+        "violations": 278
+      },
+      "R3_crack_corridor_y_pm_5mm": {
+        "n": 8235,
+        "min_delta": -0.04201071681277624,
+        "violations": 2973
+      },
+      "R4_outside_corridor": {
+        "n": 3644,
+        "min_delta": -0.017986085498448934,
+        "violations": 1285
+      }
+    },
+    "by_damage_level": {
+      "L1_wake_core_d_ge_0p5": {
+        "n": 1868,
+        "min_delta": -0.07942170204275456,
+        "violations": 1287
+      },
+      "L2_damage_band_0p05_le_d_lt_0p5": {
+        "n": 6446,
+        "min_delta": -0.020680416074946473,
+        "violations": 1724
+      },
+      "L3_intact_d_lt_0p05": {
+        "n": 8021,
+        "min_delta": -0.0048861780952567865,
+        "violations": 2461
+      }
+    },
+    "affected_area_mm2": 0.0,
+    "sample_weight_sum_mm2": 0.0,
+    "passes_gate": false
+  },
+  "M8_serialized_element_mean_damage_at_gauss_points": {
+    "definition": "STRICT SERIALIZED VARIANT: delta = stored deck element-mean damage d_avg (SVARS 1..4) treated as a piecewise-constant receiver field - d_donor_FE at the same receiver Gauss points",
+    "tolerance": 1e-07,
+    "n_samples": 64149,
+    "n_in_domain": 64149,
+    "n_out_of_domain": 0,
+    "min_delta": -0.11998349041611234,
+    "max_delta": 0.11830903714493557,
+    "mean_delta": -4.655428736200281e-06,
+    "violation_count_below_neg_tol": 31452,
+    "max_healing_violation_mag": 0.11998349041611234,
+    "worst_point": {
+      "delta": -0.11998349041611234,
+      "x": 12.523403473683176,
+      "y": 69.65650259189958,
+      "d_refer": 0.80317007,
+      "tag": "elem:12820 gp:2"
+    },
+    "worst_points": [
+      {
+        "delta": -0.11998349041611234,
+        "x": 12.523403473683176,
+        "y": 69.65650259189958,
+        "d_refer": 0.80317007,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:12820 gp:2"
+      },
+      {
+        "delta": -0.10526077457800853,
+        "x": 11.553527020268358,
+        "y": 70.20153071037093,
+        "d_refer": 0.72265177,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14145 gp:3"
+      },
+      {
+        "delta": -0.10501424284638983,
+        "x": 10.088449007729672,
+        "y": 69.78671161326285,
+        "d_refer": 0.68006039,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14071 gp:2"
+      },
+      {
+        "delta": -0.1033037977476321,
+        "x": 16.131862455041325,
+        "y": 69.10244694955507,
+        "d_refer": 0.60220065,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14542 gp:2"
+      },
+      {
+        "delta": -0.10263881496246463,
+        "x": 12.993802732233949,
+        "y": 70.04951256016602,
+        "d_refer": 0.83256255,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14017 gp:3"
+      },
+      {
+        "delta": -0.1006485476198915,
+        "x": 10.238400271239584,
+        "y": 70.21277289700306,
+        "d_refer": 0.69514006,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14552 gp:2"
+      },
+      {
+        "delta": -0.10045662031983449,
+        "x": 10.718939951162323,
+        "y": 69.76247211235838,
+        "d_refer": 0.81527349,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:15919 gp:3"
+      },
+      {
+        "delta": -0.09939332247725507,
+        "x": 23.634806582294427,
+        "y": 67.84419432094619,
+        "d_refer": 0.64957671,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:13640 gp:2"
+      }
+    ],
+    "by_geometric_region": {
+      "R1_notch_slit_plane_x_le_a0": {
+        "n": 14190,
+        "min_delta": -0.0979651180636632,
+        "violations": 6657
+      },
+      "R2_notch_tip_neighbourhood_r_le_3mm": {
+        "n": 3276,
+        "min_delta": -0.11998349041611234,
+        "violations": 1705
+      },
+      "R3_crack_corridor_y_pm_5mm": {
+        "n": 32445,
+        "min_delta": -0.1033037977476321,
+        "violations": 16387
+      },
+      "R4_outside_corridor": {
+        "n": 14238,
+        "min_delta": -0.06836564574841153,
+        "violations": 6703
+      }
+    },
+    "by_damage_level": {
+      "L1_wake_core_d_ge_0p5": {
+        "n": 7410,
+        "min_delta": -0.11998349041611234,
+        "violations": 4297
+      },
+      "L2_damage_band_0p05_le_d_lt_0p5": {
+        "n": 25423,
+        "min_delta": -0.07659468464009672,
+        "violations": 12419
+      },
+      "L3_intact_d_lt_0p05": {
+        "n": 31316,
+        "min_delta": -0.009908100612742363,
+        "violations": 14736
+      }
+    },
+    "affected_area_mm2": 3361.8110038365367,
+    "sample_weight_sum_mm2": 7330.913958575639,
+    "passes_gate": false
+  },
+  "weight_selfcheck": {
+    "sum_wgp_quad_inline": 7240.71066279414,
+    "M3_weight_sum": 7240.71066279414,
+    "sum_wake_area_inline": 285.5663539963795,
+    "M5_weight_sum_times9": 2570.0971859674537,
+    "note": "sum_wgp_quad_inline is the total mesh area covered by the Q4 Gauss-point set; M3_weight_sum must equal it (all 63752 Gauss points are inside the donor domain). M5_weight_sum*9 must equal sum_wake_area_inline."
+  },
+  "element_type_summary": {
+    "quads": {
+      "n_gauss_points": 63752,
+      "min_delta_d": -0.040191750534857795,
+      "violation_count_below_neg_1e-7": 21616,
+      "max_healing_violation_mag": 0.040191750534857795,
+      "passes_registered_gate": false
+    },
+    "tris": {
+      "n_integration_points": 397,
+      "min_delta_d": -0.015496578940813355,
+      "violation_count_below_neg_1e-7": 133,
+      "max_healing_violation_mag": 0.015496578940813355,
+      "passes_registered_gate": false
+    }
+  },
+  "overall": {
+    "registered_sample_sets_M1_to_M7": {
+      "overall_min_delta_d": -0.08148701826504201,
+      "overall_violation_count_below_neg_1e-7": 60523,
+      "overall_max_healing_violation_mag": 0.08148701826504201,
+      "registered_gate_tolerance": 1e-07,
+      "passes_registered_gate": false,
+      "worst_sample_set": "M1_donor_phase_nodes"
+    },
+    "strict_serialized_element_mean_variant_M8_informational": {
+      "overall_min_delta_d": -0.11998349041611234,
+      "overall_violation_count_below_neg_1e-7": 31452,
+      "note": "diagnostic only (element-mean damage vs pointwise donor field; ORCH46-A1-05)"
+    },
+    "overall_min_delta_d_over_all_sets": -0.11998349041611234
+  },
+  "crack_wake_localization": {
+    "by_geometric_region_quad_gp": {
+      "R1_notch_slit_plane_x_le_a0": {
+        "n": 14096,
+        "min_delta": -0.01431428425139708,
+        "violations": 3520
+      },
+      "R2_notch_tip_neighbourhood_r_le_3mm": {
+        "n": 3261,
+        "min_delta": -0.034923268495294146,
+        "violations": 1130
+      },
+      "R3_crack_corridor_y_pm_5mm": {
+        "n": 32281,
+        "min_delta": -0.040191750534857795,
+        "violations": 11903
+      },
+      "R4_outside_corridor": {
+        "n": 14114,
+        "min_delta": -0.018114160478620134,
+        "violations": 5063
+      }
+    },
+    "by_damage_level_quad_gp": {
+      "L1_wake_core_d_ge_0p5": {
+        "n": 7387,
+        "min_delta": -0.040191750534857795,
+        "violations": 5072
+      },
+      "L2_damage_band_0p05_le_d_lt_0p5": {
+        "n": 25298,
+        "min_delta": -0.01431428425139708,
+        "violations": 7057
+      },
+      "L3_intact_d_lt_0p05": {
+        "n": 31067,
+        "min_delta": -0.0032778266219369023,
+        "violations": 9487
+      }
+    },
+    "worst_points_quad_gp": [
+      {
+        "delta": -0.040191750534857795,
+        "x": 14.150555229181018,
+        "y": 69.5489670817158,
+        "d_refer": 0.8337623677428714,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14422 gp:4"
+      },
+      {
+        "delta": -0.034923268495294146,
+        "x": 12.523403473683176,
+        "y": 69.65650259189958,
+        "d_refer": 0.8882302919208181,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:12820 gp:2"
+      },
+      {
+        "delta": -0.03273180449652635,
+        "x": 13.421892495661334,
+        "y": 69.69028416867566,
+        "d_refer": 0.9464269972051464,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:13434 gp:2"
+      },
+      {
+        "delta": -0.03243136568035909,
+        "x": 19.580353966784884,
+        "y": 69.38901906590853,
+        "d_refer": 0.8129672853400516,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:2859 gp:2"
+      },
+      {
+        "delta": -0.03222220301047252,
+        "x": 11.16884493437917,
+        "y": 69.75639589938818,
+        "d_refer": 0.9088576811186627,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14999 gp:1"
+      },
+      {
+        "delta": -0.030752743712590513,
+        "x": 13.00611710473587,
+        "y": 70.15265901384701,
+        "d_refer": 0.7821159903278059,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14017 gp:4"
+      },
+      {
+        "delta": -0.03034723850516441,
+        "x": 23.112387847352228,
+        "y": 68.08328727373697,
+        "d_refer": 0.7836539005171843,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14428 gp:2"
+      },
+      {
+        "delta": -0.029813072834869003,
+        "x": 25.791282252028132,
+        "y": 68.51957625122911,
+        "d_refer": 0.9034833698588911,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:3854 gp:2"
+      },
+      {
+        "delta": -0.02937621369090393,
+        "x": 11.5855829063552,
+        "y": 70.27620294709278,
+        "d_refer": 0.691475736386425,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14145 gp:4"
+      },
+      {
+        "delta": -0.029328507537845327,
+        "x": 12.908404728597462,
+        "y": 70.07669328615299,
+        "d_refer": 0.8825657958722534,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14017 gp:2"
+      },
+      {
+        "delta": -0.028895738479326027,
+        "x": 12.993802732233949,
+        "y": 70.04951256016602,
+        "d_refer": 0.9063056264831386,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14017 gp:3"
+      },
+      {
+        "delta": -0.02882994123350613,
+        "x": 11.849743784731148,
+        "y": 70.11669545251044,
+        "d_refer": 0.9037570775808198,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14311 gp:3"
+      },
+      {
+        "delta": -0.028545581194442837,
+        "x": 12.972449318591575,
+        "y": 69.9819413627375,
+        "d_refer": 0.96036520613544,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14232 gp:1"
+      },
+      {
+        "delta": -0.02846857097449096,
+        "x": 12.485819951362934,
+        "y": 70.11183244257126,
+        "d_refer": 0.8880582997495882,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:13399 gp:4"
+      },
+      {
+        "delta": -0.028233355016899497,
+        "x": 10.970502611470888,
+        "y": 70.16252473866147,
+        "d_refer": 0.8696814809413621,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:15024 gp:1"
+      },
+      {
+        "delta": -0.028057687276919374,
+        "x": 28.64586754332709,
+        "y": 67.67196745533332,
+        "d_refer": 0.8434659984266724,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:3015 gp:3"
+      },
+      {
+        "delta": -0.027726791726581212,
+        "x": 12.38352607906852,
+        "y": 69.63950678899734,
+        "d_refer": 0.8614367972094786,
+        "geo_region": "R2_notch_tip_neighbourhood_r_le_3mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14742 gp:3"
+      },
+      {
+        "delta": -0.02736797043642958,
+        "x": 13.465096771005332,
+        "y": 69.58717143132434,
+        "d_refer": 0.8388457250535128,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:13434 gp:4"
+      },
+      {
+        "delta": -0.027080167009702505,
+        "x": 27.51008673727088,
+        "y": 67.20410392327328,
+        "d_refer": 0.8610051553014144,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:14193 gp:2"
+      },
+      {
+        "delta": -0.02696930162818212,
+        "x": 28.65401267927685,
+        "y": 67.74580751401494,
+        "d_refer": 0.7565010423272942,
+        "geo_region": "R3_crack_corridor_y_pm_5mm",
+        "damage_level": "L1_wake_core_d_ge_0p5",
+        "tag": "elem:3015 gp:2"
+      }
+    ],
+    "note": "Regions: R1 x <= a0 = 10 mm (initial notch/slit plane); R2 within 3 mm of the notch root (10,70); R3 |y-70| <= 5 mm and x <= 45 mm (crack corridor); R4 elsewhere. Damage levels: L1 d >= 0.5 (wake core), L2 0.05 <= d < 0.5 (damage band), L3 d < 0.05 (intact)."
+  },
+  "serialization_vs_registered_tolerance": {
+    "damage_stored_vs_reconstructed_max_abs": 4.997482483393156e-09,
+    "registered_damage_tolerance": 1e-07,
+    "serialization_error_lt_tolerance": true,
+    "margin_ratio_tolerance_over_serialization_error": 20.01007513929347,
+    "statement": "The deck stores the element-mean nodal damage with %14.7e formatting; the maximum stored-vs-reconstructed difference of the damage field is ~5e-9, i.e. ~20x below the registered 1e-7 tolerance. Damage acceptance verdicts are therefore unaffected by deck rounding except for margins below 5e-9.",
+    "stored_element_mean_variant": "See M8_serialized_element_mean_damage_at_gauss_points: the deck does NOT serialize per-node damage (the phase UEL re-derives d from the nodal DOF and the UEL reads only the H SVARS 9..12 at KSTEP=1/KINC<=1), so the element-mean stored value is the only strictly serialized damage quantity; the nodal field is the authenticated transfer output that generates it."
+  }
+}

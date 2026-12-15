@@ -1,0 +1,58 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH49-20261215-001",
+ "evidence_summary": {
+  "a3_v3_qualification": "CASE3_B45K_STANDALONE_SOLVE_V3_QUALIFICATION_RESULT.json (sha 3549786DCD94E16D37C9F673A1F909A3858972A6A9EBCA735E191A713D9665CC): 563 checks PASS / 0 failed across 71 cases. Q45-01..13 all PASS. Real PowerShell path (mock only external SSH/scheduler/Abaqus): actual B45K V3 manifest C1473DC7... + PBS 706F0FD0... -> Invoke-Mode1Execution -> preflight -> prepare -> reserve -> review deploy -> binding deploy -> qsub -> PBS verifier -> inert solver (sentinel=1; order review idx2, binding idx3, qsub idx4; reservation RES-M1C3-N2-C1473DC70A94-C3_B45K_RIKS_SOLVE). Second invoke stays qsub=1. Negatives: wrong predecessor PBS/compute reservation/controller reservation/receipt/outcome/verification/submission-receipt, tampered Decision A, wrong correlation/review hashes, consumed allowance, ambiguous prior receipt, mismatched operation/job/campaign/run-dir, PBS without verifier, verifier missing from manifest, ledger/receipt missing, review fail, resource/retry violations - all qsub 0. Launch negatives - all qsub 1 solver 0. No-retry and regression (generic v2, bootstrap DC, specialized Case 3, serial-only) confirmed. Pin registry now registers both C07 (preserved) and B45K. Manifest digest NOT pinned: reserve derives RES-M1C3-N2-<manifest[:12]>-C3_B45K_RIKS_SOLVE dynamically (demonstrated with 3 distinct digests).",
+  "b45k_v3_contract": "Final B45K manifest C3_B45K_RIKS_SOLVE_AUTHORIZATION_V3.json sha C1473DC70A94608352F3CCE50D0A88A0E836D266E24AD5244DCB883C2FFD5213 (Agent 4 handoff D49DDBED64D9F01F23F75DCD4EB5AA069B3D75F1F23A2A731918B493E031B8FB; pin contract 9F4FD7857CB43F0F06138F5AE68143313942BC5DD49C374407F6C16F89DF2938): predecessor 1428728.mmaster02, compute reservation RES-C3B45K-RIKS-DC-B3E249, controller reservation RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC, executed predecessor manifest 7FC47681..., raw-hash closure 4D204188..., Decision A HND-C22R-B45KOUT-20261215-001 (A03C6730...) + continuation HND-C22R-C07B45K-20261215-001 (75F91323...), allowance B45K_FORWARD_SOLVE_CONDITIONAL_HND-C22R-B45KOUT-20261215-001 (max 1, consumed 0), input B3E2494A..., UEL CE8D5EDC..., 1 CPU/16 GB/8 h/0 retries. PBS sha 706F0FD08C60B2C200C1F3544095B9738F74A050BDF24BF2F1595EAE7F48D250.",
+  "hashes": {
+   "a3_v3_deployable_files": "36DC1E3D7392CF8E251F1BFFD43EADBE0ED60909893FC2ABBBAEE58DECF315FB",
+   "a3_v3_diff": "4CE9CFFEB1525AC3E1F7DC532738439F2D282E232B4A394F1F1208B0CAC5695D",
+   "a3_v3_gate": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+   "a3_v3_pin_contract": "9F4FD7857CB43F0F06138F5AE68143313942BC5DD49C374407F6C16F89DF2938",
+   "a3_v3_preflight": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+   "a3_v3_report": "3E2BF21DD66F8DA7968256EDA08B56D274025C051CAFB3DD1529FE4F02803B59",
+   "a3_v3_result": "3549786DCD94E16D37C9F673A1F909A3858972A6A9EBCA735E191A713D9665CC",
+   "a3_v3_submit": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063",
+   "a3_v3_verifier": "D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0",
+   "a4_handoff": "D49DDBED64D9F01F23F75DCD4EB5AA069B3D75F1F23A2A731918B493E031B8FB",
+   "a4_v3_manifest": "C1473DC70A94608352F3CCE50D0A88A0E836D266E24AD5244DCB883C2FFD5213",
+   "a4_v3_pbs": "706F0FD08C60B2C200C1F3544095B9738F74A050BDF24BF2F1595EAE7F48D250"
+  },
+  "pinned_base": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/d933832d53d17acfe66c188b1de35742d3010fac/",
+  "proposed_deployment": "Four byte-level replacements (baseline -> replacement): scripts/hpc/mode1_execution_gate.py C7387DFF -> A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8 (deployable sha A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8); preflight_package49_authorization.py ADC8F2B2 -> 53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F (deployable 53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F); Submit-Mode1Batch.ps1 90BDB249 -> 73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063 (deployable 73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063); NEW scripts/hpc/case3_standalone_solve_binding.py D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0. DEPLOYMENT.diff sha 4CE9CFFEB1525AC3E1F7DC532738439F2D282E232B4A394F1F1208B0CAC5695D; DEPLOYABLE_FILES.json sha 36DC1E3D7392CF8E251F1BFFD43EADBE0ED60909893FC2ABBBAEE58DECF315FB (rollback steps + receipt format).",
+  "remaining_blocker": "The genuine B45K scientific review record at dependency_review_path does not exist yet (qualification used an explicitly labelled synthetic fixture). Required fields per B45K_PIN_CONTRACT_FOR_AGENT4.json required_dependency_review_record: scientific_review=PASS, batch_manifest_sha256=c1473dc7..., terminal_exit_status=0, reviewed_by=authenticated reviewer identity, evidence_report, authorization_correlation_id=HND-C22R-B45KOUT-20261215-001, predecessor_pbs_job_id=1428728.mmaster02, predecessor_reservation_id=RES-C3B45K-RIKS-DC-B3E249, datacheck_receipt_sha256=4D204188..., external_predecessor_executed_manifest=7FC47681..., metrics.datacheck_error_count=0, state_checks.deck_uel_identity_preserved=true, evidence_hashes, local_evidence_paths.receipt. Coordinator proposes to author this record mechanically from the actual independent review decisions (B45KOUT A03C6730, C07B45K 75F91323, ORCH44/45 acceptance) with exact evidence hashes, unless the reviewer directs otherwise.",
+  "state": "0 PBS consumed; frozen CE8D5EDC untouched; production scripts/hpc unchanged. Agents 1 (C07 common-coordinate v3), 5 (staged backend v6), 6 (RC-03 hardening v3) and thesis C02-C06 evidence pack still running."
+ },
+ "execution_accounting": {
+  "automatic_retries": 0,
+  "b45k_forward_allowance_consumed": 0,
+  "c07_forward_allowance_consumed": 0,
+  "new_pbs_consumed_this_handoff": 0
+ },
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "iteration": 49,
+ "operation_id": "independent_review",
+ "preserved_constraints": {
+  "H15": "UNCHANGED",
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED"
+ },
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Deployment decision on the exact four corrected production files (hashes above) for the B45K standalone SOLVE route, and guidance/authorization for the genuine B45K scientific dependency review record (coordinator-authored from existing independent reviews vs reviewer-authored). Upon approval: byte-copy deploy + re-hash + deployment receipt, then live VerifyOnly on C3_B45K_RIKS_SOLVE_AUTHORIZATION_V3.json and the existing single conditional B45K forward-solve submission. No new PBS requested. Master goal OPEN.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Decision on deployment of the exact four corrected production files (hashes listed), and guidance/authorization for the genuine B45K scientific dependency review record so the existing single conditional B45K forward-solve release can be executed through Invoke-Mode1Execution.ps1 after byte-copy deployment and live VerifyOnly.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "Agent 3 v3 B45K pin extension passes 563/563 offline checks (71 cases) against the actual Agent 4 V3 manifest C1473DC7... and PBS 706F0FD0...; 4-file production deployment still not approved/deployed; the genuine B45K scientific review record at dependency_review_path does not yet exist (offline qualification used a labelled synthetic fixture). No live SSH/PBS/Abaqus performed.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "B45K_STANDALONE_SOLVE_V3_DEPLOYMENT_PACKAGE",
+ "reviewed_commit": "d933832d53d17acfe66c188b1de35742d3010fac",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1"
+}

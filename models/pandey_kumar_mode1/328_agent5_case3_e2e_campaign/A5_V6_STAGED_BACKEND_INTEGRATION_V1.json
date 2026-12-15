@@ -1,0 +1,171 @@
+{
+ "record": "A5_CASE3_STAGED_BACKEND_INTEGRATION_V6",
+ "operation_id": "A5_CASE3_STAGED_BACKEND_INTEGRATION_V6",
+ "executor_agent": "AGENT_05",
+ "review_basis": "HND-C22R-ORCH47-20261215-001 (decision APPROVE; ORCH47-A5-04 REQUIRED_INTEGRATION; ORCH47-A5-03; ORCH47-A6-01..06)",
+ "prepared_utc_date": "2026-12-15",
+ "scope": "offline only",
+ "pbs_authorized": 0,
+ "pbs_consumed": 0,
+ "ssh_used": false,
+ "solver_runs": 0,
+ "production_scripts_modified": false,
+ "hpc_files_modified": false,
+ "agent6_files_modified": false,
+ "agent3_files_modified": false,
+ "commit_made": false,
+ "pad_touched": false,
+
+ "integrated_workflow": {
+  "stages": [
+   "HOLD_DATACHECK",
+   "HOLD_SOLVE",
+   "TERMINAL_HOLD_GATE",
+   "FORWARD_RESTART_DATACHECK",
+   "FORWARD_RESTART_SOLVE"
+  ],
+  "hold_uel_identity": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "forward_uel_identity": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+  "forward_uel_identity_class": "EXPERIMENTAL_NOT_PRODUCTION",
+  "production_uel_replacement_authorized": false,
+  "mechanism": [
+   "explicit staged phase state machine (staged_phase_machine.StagedCycleMachine) with legal-transition table",
+   "predecessor-acceptance rule: a stage may be PREPARED but never SUBMITTED/ACCEPTED before every predecessor is ACCEPTED",
+   "a forward stage may never leave NOT_STARTED without an ACCEPTED terminal hold receipt (ORCH47-A5-04)",
+   "self-hashed receipts: A5_HOLD_ACCEPTANCE_RECEIPT_V1, A5_STAGED_STAGE_RECEIPT_V1, A5_FORWARD_STAGE_AUTHORIZATION_V1, A5_STAGED_CYCLE_RECORD_V1",
+   "no forward authorization can be constructed from a receipt whose gate_status != PASS",
+   "oldjob must equal the staged machine's recorded hold SOLVE job id (never the hold DATACHECK job)",
+   "each PBS stage may be attempted once per cycle; a duplicate attempt is refused, an ambiguous receipt is abandoned and never retried"
+  ]
+ },
+
+ "fail_closed_categories": [
+  "MISSING_COMMITTED_HISTORY",
+  "CORRUPTED_SNAPSHOT",
+  "STALE_HOLD_RECEIPT",
+  "FAILED_HOLD_RECEIPT",
+  "MISMATCHED_EXPERIMENTAL_UEL",
+  "INCORRECT_OLDJOB",
+  "INVALID_RESTART_INCREMENT",
+  "AMBIGUOUS_SUBMISSION_RECEIPT",
+  "DUPLICATE_EXECUTION_ATTEMPT",
+  "FORWARD_WITHOUT_ACCEPTED_HOLD_RECEIPT",
+  "RESTART_COMPATIBILITY_UNESTABLISHED",
+  "COMBINED_IN_PROCESS_GATE_NOT_GOVERNING",
+  "UNREGISTERED_STAGE_TRANSITION"
+ ],
+
+ "architecture_decision_consistency": {
+  "preferred_route": "SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1",
+  "preferred_staged_configuration": "STAGED_FROZEN_HOLD_PLUS_EXPERIMENTAL_RESTART_V1",
+  "isolated_alternative_configuration": "STAGED_EXPERIMENTAL_HOLD_AND_RESTART_V1 (Agent 6 ALT-A1)",
+  "combined_in_process_gate": "NOT_GOVERNING (Agent 6 A6_HOLD_GATE_OBSERVABLE_AVAILABILITY_V1; ORCH47-A6-01)",
+  "frozen_uel_restart_compatibility": "NOT_ASSUMED; blocked on ORCH47-A6-05 / Agent 6 A6-C07-RC-01",
+  "agent6_cross_check": "Agent 6 v2 A6_RESTART_STATE_COMPATIBILITY_AND_AVAILABILITY_V2 states 0 of 11 required state items are available from the frozen-UEL hold; the staged backend reproduces exactly that verdict by deriving the snapshot producer identity from the authenticated hold manifest and refusing the frozen production identity as non-snapshot-capable.",
+  "agent6_v2_files_read_only": [
+   "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_RESTART_STATE_COMPATIBILITY_AND_AVAILABILITY_V2.json",
+   "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_V2.json",
+   "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_QUAL_V1_STAGE_MANIFESTS_V2/MANIFEST_INDEX.json",
+   "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1/ALT_A1_MANIFEST_INDEX.json"
+  ]
+ },
+
+ "cross_tool_identity_agreement": {
+  "hold_only_deck_agent6_proposal_preview": "7CB9E80DDBAE1BB0D732D0AACD7E0825E5E91F02386A2E1EC08EA664986F7C12",
+  "hold_only_deck_agent6_final_artifact": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+  "hold_only_deck_agent5_reproduction_frequency0": "7CB9E80DDBAE1BB0D732D0AACD7E0825E5E91F02386A2E1EC08EA664986F7C12",
+  "hold_only_deck_agent5_reproduction_frequency1": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+  "forward_restart_input_agent6_v2_pin": "818103B3CBC9FA436AB1656C34011CB607D68D267EDC1EA27C9CDDE2F174D224",
+  "forward_restart_input_agent5_reproduction": "818103B3CBC9FA436AB1656C34011CB607D68D267EDC1EA27C9CDDE2F174D224",
+  "forward_restart_input_agent6_v1_preview_default_title": "36E368EB27D68DDEB47BF33EE010DB0A43B12F0F8D598112F957A6AF6004CC21",
+  "note": "build_forward_restart_deck is a deterministic derivative (Agent 6 forward_restart_deck_spec: *HEADING + title + *RESTART, READ, STEP=1 + the Step-2 block verbatim minus MISESERI/MISESAVG, CRLF preserved). Agent 5 reproduces Agent 6's recorded previews and the pinned v2 stage-3/4 input byte for byte; the only difference between the two recorded hashes is the title line."
+ },
+
+ "snapshot_verification": {
+  "file": "cb_committed_state_v1.bin",
+  "magic": "A6CBSTATE_v1",
+  "version": 1,
+  "registered_record_count_C07": 16335,
+  "model": "Python model of IWRITE_SNAPSHOT/IRESTORE_STATE record layout (10 sequential-unformatted records, KPT-major H record) and of IMIX8 (xor + rotate-left 13, Fortran ISHFT is a logical shift)",
+  "checks": [
+   "file presence and non-empty",
+   "record-marker structure and exact record lengths",
+   "magic and version",
+   "record count against the registered count",
+   "finite values, 0 <= d <= 1, H >= 0",
+   "recomputed digest equality"
+  ],
+  "limitation": "The Python model is not validated against a live Abaqus/Intel Fortran build offline; the definitive same-build test is the stage-4 digest authentication (Agent 6 A6-C07-RC-05)."
+ },
+
+ "open_release_preconditions_recorded_in_every_authorization": [
+  "PRECOND-1 independent review and re-freeze of C1364CE1 for HOLD-stage use (ALT-A1)",
+  "PRECOND-2 / A6-C07-RC-03 silent zero-committed-state path (LOP=0 without LOP=4)",
+  "PRECOND-3 / A6-C07-RC-05 identical Abaqus release, precision and compiler environment",
+  "PRECOND-4 new finite once-only authorization per stage manifest, zero retries",
+  "PRECOND-5 / ORCH47-C07-01 independent Agent 1 common-coordinate irreversibility closure",
+  "A6-C07-RC-04 snapshot is not part of the restart file set (pin + re-hash before launch)",
+  "A6-C07-RC-07 a datacheck is not evidence of committed-state restoration"
+ ],
+
+ "tests": {
+  "command": "python -m pytest test_state_abi_and_backend.py test_campaign_orchestrator_offline.py test_staged_backend_v6.py",
+  "total_passed": 128,
+  "total_failed": 0,
+  "total_skipped": 0,
+  "existing_regressions_passed": 71,
+  "new_v6_tests_passed": 57,
+  "log": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/TEST_LOG_v6.txt",
+  "queue_system_contacted": false,
+  "note": "Counts are unittest/pytest counts in the local offline environment; they do not establish production controller integration, authentic HPC transaction handling or physical campaign readiness (ORCH47-A5-03 qualification)."
+ },
+
+ "files_created": [
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/staged_phase_machine.py",
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/test_staged_backend_v6.py",
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/TEST_LOG_v6.txt",
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/A5_V6_STAGED_BACKEND_INTEGRATION_SUMMARY.md",
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/A5_V6_STAGED_BACKEND_INTEGRATION_V1.json"
+ ],
+ "files_modified": [
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/case3_backend.py"
+ ],
+ "files_not_modified": [
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/campaign_engine.py",
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/state_abi.py",
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/test_state_abi_and_backend.py",
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/test_campaign_orchestrator_offline.py",
+  "models/pandey_kumar_mode1/329_agent6_c00_pipeline/** (read-only)",
+  "scripts/hpc/** (production entrypoint untouched)",
+  "models/pandey_kumar_mode1/325_c22_restart_investigation/** (frozen UEL, C07 decks untouched)"
+ ],
+ "sha256": {
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/staged_phase_machine.py": "6C336F987859F25BF0AC520872F173FE9651FCA8501BAED02DADF71EE8C5B953",
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/case3_backend.py": "17797FC4FDDF6A88E70E0E78B7755CFD658A6AAC1CD6DE70A0077D2EA121C45A",
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/test_staged_backend_v6.py": "BC77F865C4F660AFE634DC2827FDE5E5D82982C97B7F73A01344B7F3CC0414FE",
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/TEST_LOG_v6.txt": "2CE10F1C7A114B2ED676036F60B7A0F598AB270295A51E38287B1C389EFB0504",
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/campaign_engine.py": "D074B6D4C6E60F95F05C849045305A61C4D10C1BBC28185DAA5749FECFA06E8E",
+  "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/state_abi.py": "2CB6D0319A3669D84163BD18699CE31E1D0EFFDE182333DBE942190A37DDF063",
+  "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant/f42_mixed_uel_restart_aware_v1.for": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+  "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_RESTART_STATE_COMPATIBILITY_AND_AVAILABILITY_V2.json": "F7BC161BF88B3C711E86E2979C3713263D66AE6A5AE865EE7FD8C54437954784",
+  "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_V2.json": "CED3B1A87F628EFFF8F2420C7C53D006632C16CD38B32C52AC95BA5081D1C48B",
+  "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_QUAL_V1_STAGE_MANIFESTS_V2/MANIFEST_INDEX.json": "ECCDA59E1FD42CCD27CACAC5D5BFA17DFBEFDF435BCAEAC5613B30AE75011433",
+  "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_QUAL_V1_STAGE_MANIFESTS_V2_ALT_A1/ALT_A1_MANIFEST_INDEX.json": "7A10C6E0BFD7C6F8E73CC2DAB3DBA3A15F84DE594F0CFAAB6AE7B0BC3DF41EEB",
+  "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+  "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366"
+ },
+
+ "blockers_for_execution": [
+  "ORCH47-A6-05 / Agent 6 A6-C07-RC-01: the frozen-UEL hold cannot produce cb_committed_state_v1.bin (0 of 11 required state items available); the four-launch frozen-hold package is rejected as presently packaged",
+  "Agent 6 A6-C07-RC-03: silent zero-committed-state path if a restart job receives LOP=0 but not LOP=4",
+  "Agent 6 A6-C07-RC-04: snapshot is not part of the Abaqus restart file set (staging/hash re-verification required)",
+  "Agent 6 A6-C07-RC-05: sequential-unformatted ABI requires identical Abaqus release/precision/compiler for hold and forward",
+  "Agent 6 A6-C07-RC-07: a datacheck is not restoration evidence",
+  "ORCH47-C07-01: independent Agent 1 common-coordinate irreversibility and local history closure still open",
+  "ORCH47-A6-03/A6-04/A6-06: native Abaqus restart callback ordering, SVARS/COMMON restoration, rejected-increment rollback, RIKS/oldjob semantics remain unverified without execution",
+  "no execution authorization exists (0 PBS authorized, 0 consumed)"
+ ],
+
+ "next_step": "Independent review of (a) this staged backend integration and its fail-closed test matrix, (b) Agent 6 v2 A6-C07-RC-01 incompatibility proof, and (c) the ALT-A1 single-experimental-identity package (Agent 6 PRECOND-1..5). Only after that review should a bounded four-launch execution request be considered; the staged backend already refuses the frozen-hold package and marks every forward authorization as EXPERIMENTAL_NOT_PRODUCTION with physical_release_authorized=false."
+}

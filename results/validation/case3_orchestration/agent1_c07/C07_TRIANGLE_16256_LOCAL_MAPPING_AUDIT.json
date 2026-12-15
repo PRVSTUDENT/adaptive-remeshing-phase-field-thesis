@@ -1,0 +1,223 @@
+{
+  "record": "C07_TRIANGLE_16256_LOCAL_MAPPING_AUDIT",
+  "operation_id": "C07_COMMON_COORDINATE_IRREVERSIBILITY_AND_LOCAL_HISTORY_CLOSURE_V3",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "closes_findings": [
+    "ORCH46-A1-12",
+    "ORCH46-A1-13",
+    "ORCH46-A1-14"
+  ],
+  "target": {
+    "physical_tri_element_id": 16256,
+    "layer_membership": "PHASE_TRI layer (layer id = physical id 16256); DISP_TRI id 32591; companion CPE3 id 48926",
+    "connectivity": [
+      16099,
+      15112,
+      15052
+    ],
+    "node_coordinates_mm": {
+      "16099": [
+        10.5017452,
+        69.9743652
+      ],
+      "15112": [
+        10.5745583,
+        69.9811172
+      ],
+      "15052": [
+        10.5306759,
+        70.0415268
+      ]
+    },
+    "integration_point_xy_mm": [
+      10.5356598,
+      69.99900306666666
+    ],
+    "integration_point_kind": "T3 1-point integration point = triangle centroid",
+    "stored_ic_record_18_svars": [
+      0.98767064,
+      0.98767064,
+      0.98767064,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.98767064,
+      0.98767064,
+      0.00015211309,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stored_history_value_MPa": 0.0,
+    "stored_element_mean_damage": 0.98767064
+  },
+  "why_the_history_locator_reports_unmapped": {
+    "locator_rule_history_triangle_branch": "orchestrator transfer_gp_history triangle loop (L713-728): target_bins = bins_u if gpy >= SLIT_Y else bins_l. The donor mesh is partitioned into an upper set (element centroid y >= SLIT_Y - 1e-7, 5681 elements) and a lower set (centroid y < SLIT_Y - 1e-7, 9353 elements). For a triangle integration point the side is chosen from gpy ALONE, with no slit_a0 test; candidates are the 3x3 bins of that single side and must pass the bbox test |dx|,|dy| <= 1e-5.",
+    "locator_rule_element_centroid_mapping": "The element-centroid damage mapping searches the ALL-element donor bins (both sides) with the same containment search. It has no side partition, so it reports complete coverage (0/16335 unmapped).",
+    "locator_rule_quad_gp_and_nodal": "The nodal transfer and the Q4 Gauss-point history transfer use the slit-aware rule: single side only when gpx <= SLIT_A0 + 1e-5, both sides otherwise. They therefore agree with the element-centroid mapping everywhere for x > a0 = 10 mm.",
+    "local_geometry": {
+      "notch_root_mm": [
+        10.0,
+        70.0
+      ],
+      "slit_a0_mm": 10.0,
+      "triangle_centroid_x_gt_a0": true,
+      "distance_from_notch_root_mm": 0.535660727711217,
+      "y_offset_from_slit_line_mm": -0.0009969333333401664,
+      "element_straddles_y70": true,
+      "material_side_statement": "The triangle lies at x = 10.535660 mm > a0 = 10.0 mm, i.e. beyond the tip of the initial notch. In the donor FE mesh the material is continuous across y = 70 mm at this x (the synthetic slit of the locator only spans x <= a0); therefore no material-side ambiguity exists and no transfer 'across the physical slit' would occur."
+    },
+    "containing_donor_elements_near_the_point": [
+      {
+        "donor_eid": 11937,
+        "donor_type": "QUAD",
+        "c_dist": 0.0,
+        "donor_centroid_y": 70.02884295,
+        "donor_side_class": "UPPER",
+        "donor_y_range": [
+          69.9529572,
+          70.1394501
+        ],
+        "donor_x_range": [
+          10.5316782,
+          10.6749315
+        ]
+      }
+    ],
+    "accepted_tri_rule_result": {
+      "donor_side_used": "LOWER (gpy = 69.999003067 < 70)",
+      "search_result": null,
+      "h_value_MPa": 0.0
+    },
+    "registered_field_rule_result": {
+      "search_all_sides": {
+        "donor_eid": 11937,
+        "mode": "containment"
+      }
+    },
+    "nearest_lower_side_donor_element": {
+      "donor_eid": 12494,
+      "centroid_distance_mm": 0.10529176087755103,
+      "donor_centroid_xy": [
+        10.588726525,
+        69.908062
+      ],
+      "donor_y_max": 69.9742966,
+      "donor_y_min": 69.8522644,
+      "point_above_donor_ymax_by_mm": 0.024706466666657434
+    },
+    "conclusion": "The point is unmapped because the triangle history branch of the accepted orchestrator unconditionally restricts the donor search to the half-plane y < 70 mm whenever the triangle integration point lies below y = 70 mm, even at x > a0 where the material is continuous. The containing donor element (QUAD 11937, centroid y = 70.028843 mm >= 70 mm) is classified UPPER and is therefore excluded from the candidate set. No other donor element contains the point: the nearest lower-side element's maximum y is 69.974297 mm, i.e. 0.024706 mm below the point, so its bbox test fails as well. Result: best_eid = None -> H = 0.0 at a receiver element whose stored damage is d_avg = 0.98767064."
+  },
+  "authenticated_same_material_side_history_reconstruction": {
+    "donor_eid": 11937,
+    "donor_type": "QUAD",
+    "locator_mode": "containment",
+    "xi": -0.9689388473386461,
+    "eta": -0.6947995999567861,
+    "donor_gp_values_MPa": [
+      64.26981353759766,
+      184.0131072998047,
+      49.00306701660156,
+      39.446571350097656
+    ],
+    "donor_gp_min_MPa": 39.446571350097656,
+    "donor_gp_max_MPa": 184.0131072998047,
+    "operator": "accepted orchestrator T3 history operator: arithmetic mean of the containing donor element's Gauss-point history values, then max(0, .)",
+    "h_mean_MPa": 84.18313980102539,
+    "h_authenticated_MPa": 84.18313980102539,
+    "bounded_within_donor_gp_range": true,
+    "alternative_quad_operator_information_only": {
+      "method": "quad_gp_shape_bilinear_with_convex_clamp",
+      "weights": [
+        1.4753336229404717,
+        -0.3736195188386295,
+        0.03449386232974978,
+        -0.13620796643159203
+      ],
+      "min_weight": -0.3736195188386295,
+      "h_raw_MPa": 22.385896023889053,
+      "h_clamped_MPa": 39.446571350097656,
+      "region": "EXTRAPOLATION"
+    }
+  },
+  "corrected_rule_minimality_check": {
+    "corrected_rule": "same as the aligned nodal / Q4 Gauss-point rule: single side only when x <= SLIT_A0 + 1e-5 (side from y with the 1e-7 dead band), both sides otherwise",
+    "triangles_checked": 397,
+    "triangles_whose_history_changes": 1,
+    "changed_triangles": [
+      {
+        "elem": 16256,
+        "centroid_xy": [
+          10.5356598,
+          69.99900306666666
+        ],
+        "donor_eid_accepted": null,
+        "h_accepted_MPa": 0.0,
+        "donor_eid_corrected": 11937,
+        "h_corrected_MPa": 84.18313980102539
+      }
+    ],
+    "statement": "Applying the aligned rule to all 397 receiver triangles changes only the recorded element(s) above; all other triangle history values are unchanged. The defect is therefore local and the minimal correction is confined to those elements."
+  },
+  "damage_at_the_same_coordinate": {
+    "d_receiver_element_mean_stored": 0.98767064,
+    "d_receiver_fe_at_tri_point": 0.9876706411691907,
+    "d_donor_fe_at_tri_point": 0.9889896789717424,
+    "delta_d_fe": -0.0013190378025517147,
+    "note": "the damage field at this coordinate maps successfully; only the history mapping fails"
+  },
+  "corrected_candidate": {
+    "status": "PREPARED_ONLY_NO_DATACHECK_NO_AUTHORIZATION_NO_EXECUTION",
+    "path": "results/validation/case3_orchestration/agent1_c07/C07_CORRECTED_CANDIDATE_16256/PK_METHOD_C_CASE3_CYCLE7_E16256H_CANDIDATE.inp",
+    "sha256": "C43DFCFBB3C6BAA05F5F029321DFC7678EBDBD55CDAA0499A6276E1F2DF31535",
+    "immutable_source_deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+    "immutable_source_deck_preserved_unmodified": true,
+    "correction": "only element 16256 (T3) history SVARS 5..9 and 16 set from 0.0 to the authenticated same-material-side value 84.183139801025391 MPa (formatted as ' 8.4183140e+01')",
+    "line_level_diff": {
+      "n_deck_lines": 114513,
+      "n_lines_changed": 3,
+      "ic_line_indices_1based": [
+        114186,
+        114187,
+        114188
+      ],
+      "old_lines": [
+        "   16256,  9.8767064e-01,  9.8767064e-01,  9.8767064e-01,  0.0000000e+00,  0.0000000e+00,  0.0000000e+00,  0.0000000e+00",
+        "   0.0000000e+00,  0.0000000e+00,  0.0000000e+00,  0.0000000e+00,  0.0000000e+00,  9.8767064e-01,  9.8767064e-01,  1.5211309e-04",
+        "   0.0000000e+00,  0.0000000e+00,  0.0000000e+00"
+      ],
+      "new_lines": [
+        "   16256,  9.8767064e-01,  9.8767064e-01,  9.8767064e-01,  0.0000000e+00,  8.4183140e+01,  8.4183140e+01,  8.4183140e+01",
+        "   8.4183140e+01,  8.4183140e+01,  0.0000000e+00,  0.0000000e+00,  0.0000000e+00,  9.8767064e-01,  9.8767064e-01,  1.5211309e-04",
+        "   8.4183140e+01,  0.0000000e+00,  0.0000000e+00"
+      ],
+      "formatter_reproduces_untouched_original_lines": true,
+      "n_svar_values_changed": 6,
+      "bytes_before": 7163492,
+      "bytes_after": 7163492,
+      "bytes_equal_except_target_lines": true
+    },
+    "why_this_is_the_smallest_isolated_correction": "The immutable deck is preserved byte-for-byte except for the three *INITIAL CONDITIONS text lines of the single affected element; no node, element, set, property, equation, amplitude, step, boundary condition or output request is touched, and no other element's history or damage value is modified.",
+    "value_units": "MPa",
+    "value_within_donor_element_gp_range": true,
+    "no_execution_or_authorization_claimed": true,
+    "required_before_any_use": [
+      "independent review of this audit",
+      "datacheck qualification of the changed deck (0 PBS authorised in this operation)",
+      "a separate bounded release replacing the immutable deck in the C07 authorization"
+    ]
+  },
+  "immutable_deck_verdict": {
+    "immutable_deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+    "history_initialization": "FAIL: element 16256 stores H = 0.0 MPa while the authenticated same-material-side accepted-operator value is 84.183140 MPa at a receiver element with stored d_avg = 0.98767064. Under the frozen UEL the phase equilibrium during Step-1-Hold is driven by H (TWO*HIST), so H = 0 at this element is a genuine initialization defect that would relax the local damage, not a bounded approximation.",
+    "can_the_immutable_deck_be_qualified_without_byte_change": "NO for the history field at element 16256: the stored value is unambiguously 0.0 and the authenticated donor value is unambiguously positive; no comparison-definition correction can make 0.0 equal the donor value.",
+    "return_code": "IMMUTABLE_DECK_HISTORY_INITIALIZATION_FAIL_LOCAL_DEFECT_CONFIRMED"
+  }
+}

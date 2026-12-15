@@ -1,6 +1,17 @@
-"""Agent 5 v5: concrete Case 3 backend (prepare / submit / poll / harvest).
+"""Agent 5 v5/v6: concrete Case 3 backend (prepare / submit / poll / harvest).
 
-Operation: A5_CASE3_AUTHENTIC_STATE_ABI_AND_CONCRETE_BACKEND_V5 (P1), offline.
+Operations:
+  * A5_CASE3_AUTHENTIC_STATE_ABI_AND_CONCRETE_BACKEND_V5 (v5, unchanged below)
+  * A5_CASE3_STAGED_BACKEND_INTEGRATION_V6: the staged workflow
+        HOLD_DATACHECK -> HOLD_SOLVE -> TERMINAL_HOLD_GATE (accepted hold receipt)
+        -> FORWARD_RESTART_DATACHECK -> FORWARD_RESTART_SOLVE
+    is integrated as an explicit fail-closed phase state machine
+    (``staged_phase_machine``), with the production frozen UEL CE8D5EDC for the
+    hold phases and the candidate experimental restart-aware UEL C1364CE1 for the
+    forward phases, oldjob/restart linkage, and an authenticated hold-acceptance
+    receipt that is required before ANY forward preparation or submission
+    (ORCH47-A5-04).  See ``StagedCase3Backend`` at the end of this module.
+
 
 This module replaces whole-cycle success mocks with the production-equivalent
 execution interfaces required by ORCH44-A5-14:
@@ -42,10 +53,12 @@ import importlib.util
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 
 import campaign_engine as ce
+import staged_phase_machine as spm
 import state_abi as abi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -57,6 +70,59 @@ QUALIFIED_ORCH_SHA256 = abi.QUALIFIED_TRANSFER_CODE_SHA256
 FROZEN_UEL_REL = abi.FROZEN_UEL_REL_PATH
 FROZEN_UEL_SHA256 = abi.FROZEN_UEL_SHA256
 A6_RESTART_EVIDENCE_REL = abi.A6_EVIDENCE_REL_PATH
+
+# --- v6 staged backend: experimental restart-aware UEL + restart evidence ---
+EXPERIMENTAL_RESTART_UEL_REL = spm.EXPERIMENTAL_RESTART_UEL_REL
+EXPERIMENTAL_RESTART_UEL_SHA256 = spm.EXPERIMENTAL_RESTART_UEL_SHA256
+COMMITTED_SNAPSHOT_FILENAME = spm.SNAPSHOT_FILENAME
+#: Agent 6 A6_ARCHITECTURE_DECISION_AND_QUALIFICATION_V1 recorded preview of the
+#: C07 forward-restart input (reproduced byte-exactly by build_forward_restart_deck).
+C07_FORWARD_RESTART_PREVIEW_SHA256 = (
+    "36E368EB27D68DDEB47BF33EE010DB0A43B12F0F8D598112F957A6AF6004CC21"
+)
+#: Agent 6 v2 (A6_QUAL_V1_STAGE_MANIFESTS_V2[_ALT_A1] STAGE3/STAGE4) pins the
+#: materialised forward-restart input to this exact identity (474 B, 20 lines).
+#: Agent 5's deterministic transform reproduces it byte-for-byte with the
+#: recorded title line, so both agents pin the same forward input bytes.
+A6_V2_FORWARD_RESTART_TITLE = (
+    "C3_C07_HOLD_GATE_QUALIFICATION_V1 forward restart continuation "
+    "(proposed; NOT AUTHORIZED)"
+)
+A6_V2_FORWARD_RESTART_INPUT_SHA256 = (
+    "818103B3CBC9FA436AB1656C34011CB607D68D267EDC1EA27C9CDDE2F174D224"
+)
+#: Agent 6 v2 findings that stay OPEN as release preconditions. The staged
+#: backend records them in every forward authorization; it never treats them as
+#: satisfied (ORCH47-A6-03 / Agent 6 A6-C07-RC-03/04/05/07).
+STAGED_OPEN_RELEASE_PRECONDITIONS = (
+    "PRECOND-1: independent review and re-freeze of C1364CE1 for HOLD-stage use "
+    "(ALT-A1) or an independently reviewed snapshot-writing hold identity",
+    "PRECOND-2 / A6-C07-RC-03: silent zero-committed-state path if a restart job "
+    "receives LOP=0 but not LOP=4 (RL_STAGE=1 passes the guard, the fresh KSTEP==1 "
+    "SVARS gate cannot fire at KSTEP=2)",
+    "PRECOND-3 / A6-C07-RC-05: identical Abaqus release, precision and "
+    "user-subroutine compiler environment for hold and forward (restart-file stamp "
+    "and sequential-unformatted snapshot ABI)",
+    "PRECOND-4: new finite once-only authorization bound to each stage manifest "
+    "sha256; existing allowances are not reused; zero retries",
+    "PRECOND-5 / ORCH47-C07-01: independent Agent 1 common-coordinate irreversibility "
+    "closure remains a prerequisite to physical C07 qualification",
+    "A6-C07-RC-04: the committed-state snapshot is not part of the Abaqus restart "
+    "file set - the forward job must run in the hold working directory or the "
+    "snapshot must be staged byte-identically and re-hashed before launch",
+    "A6-C07-RC-07: a datacheck is not evidence of committed-state restoration; "
+    "restoration evidence is only the forward SOLVE A6-RESTORE line",
+)
+#: Agent 6 recorded preview of the C07 hold-only input (v5 already reproduces it).
+#: Agent 6 A6_HOLD_FORWARD_DECOMPOSITION_PROPOSAL preview = FREQUENCY=0 form,
+#: Agent 6 hold_only_deck/ final artifact = FREQUENCY=1 form.
+C07_HOLD_ONLY_PROPOSAL_PREVIEW_SHA256 = (
+    "7CB9E80DDBAE1BB0D732D0AACD7E0825E5E91F02386A2E1EC08EA664986F7C12"
+)
+C07_HOLD_ONLY_FINAL_ARTIFACT_SHA256 = (
+    "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E"
+)
+C07_HOLD_ONLY_PREVIEW_SHA256 = C07_HOLD_ONLY_PROPOSAL_PREVIEW_SHA256
 C07_PREPARATION_MANIFEST_REL = (
     "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/"
     "C3_PROSP_C07_PREPARATION_MANIFEST.json"
@@ -159,6 +225,220 @@ def verify_frozen_uel_identity(repo_root=None):
         raise ManifestValidationError(
             "FROZEN_UEL_IDENTITY_MISMATCH: %s != CE8D5EDC..." % sha)
     return {"path": path, "sha256": sha, "bytes": os.path.getsize(path)}
+
+
+def verify_experimental_restart_uel_identity(repo_root=None):
+    """Authenticate the CANDIDATE experimental restart-aware UEL identity.
+
+    ORCH47-A6-02: C1364CE1 is accepted only as a candidate experimental identity
+    for independent source qualification and hash pinning. It is never a
+    production replacement (``production_uel_replacement_authorized`` is false)
+    and it never authorizes any PBS submission.
+    """
+    root = repo_root or REPO_ROOT
+    path = os.path.join(root, EXPERIMENTAL_RESTART_UEL_REL)
+    if not os.path.isfile(path):
+        raise ManifestValidationError("EXPERIMENTAL_RESTART_UEL_MISSING: %s" % path)
+    src = spm.verify_restart_variant_source(path)
+    if src["sha256"] != EXPERIMENTAL_RESTART_UEL_SHA256:
+        raise ManifestValidationError(
+            "EXPERIMENTAL_RESTART_UEL_IDENTITY_MISMATCH: %s != C1364CE1..." % src["sha256"])
+    if not src["verified"]:
+        raise ManifestValidationError(
+            "EXPERIMENTAL_RESTART_UEL_SOURCE_CONTRACT_FAILED: %s" % src["failed_checks"])
+    return {
+        "path": path,
+        "sha256": src["sha256"],
+        "bytes": src["bytes"],
+        "identity_class": "EXPERIMENTAL_NOT_PRODUCTION",
+        "qualification_status": spm.EXPERIMENTAL_IDENTITY_QUALIFICATION_STATUS,
+        "production_replacement_authorized": False,
+        "source_verification": src,
+    }
+
+
+def stage_uel_identity(stage, configuration=spm.CONFIG_FROZEN_HOLD, repo_root=None):
+    """Resolve and authenticate the UEL identity a staged phase must use."""
+    sha, identity_class = spm.uel_identity_for_stage(stage, configuration)
+    if sha is None:
+        return {"stage": stage, "sha256": None, "identity_class": None, "path": None}
+    if sha == FROZEN_UEL_SHA256:
+        info = verify_frozen_uel_identity(repo_root)
+    else:
+        info = verify_experimental_restart_uel_identity(repo_root)
+    if str(info["sha256"]).upper() != str(sha).upper():
+        raise ManifestValidationError(
+            "STAGE_UEL_IDENTITY_MISMATCH: stage=%s %s != %s" % (stage, info["sha256"], sha))
+    out = dict(info)
+    out["stage"] = stage
+    out["identity_class"] = identity_class
+    return out
+
+
+def architecture_decision_record():
+    """ORCH47-consistent Case 3 architecture decision (evidence, not authority)."""
+    return {
+        "record": "A5_STAGED_ARCHITECTURE_DECISION_V1",
+        "operation_id": "A5_CASE3_STAGED_BACKEND_INTEGRATION_V6",
+        "review_basis": "HND-C22R-ORCH47-20261215-001",
+        "preferred_route": ce.HOLD_ARCH_SEPARATE,
+        "preferred_staged_configuration": spm.CONFIG_FROZEN_HOLD,
+        "preferred_staged_configuration_note": (
+            "separated frozen-UEL hold, authenticated acceptance gate and "
+            "authenticated restart (ORCH47 review_summary, Agent 6 candidate B). "
+            "Its forward stages remain blocked until the restart-compatibility "
+            "boundary (ORCH47-A6-05) is established: the frozen hold cannot write "
+            "%s (only C1364CE1 contains IWRITE_SNAPSHOT)." % COMMITTED_SNAPSHOT_FILENAME),
+        "isolated_alternative_configuration": spm.CONFIG_EXPERIMENTAL_HOLD,
+        "isolated_alternative_note": (
+            "the same candidate experimental identity runs the hold step so it is "
+            "itself the snapshot producer; prepared for separate review without "
+            "modifying production (ORCH47-A6-05 instruction)"),
+        "combined_in_process_gate": "NOT_GOVERNING (ORCH47-A6-01)",
+        "frozen_uel_restart_compatibility": "NOT_ASSUMED; blocked on ORCH47-A6-05",
+        "production_uel_replacement_authorized": False,
+        "deployment_authorized": False,
+        "pbs_authorized": 0,
+        "pbs_consumed": 0,
+    }
+
+
+def build_forward_restart_deck(source_deck_path, out_path, restart_read_step=1,
+                               title=None, expected_sha256=None):
+    """Deterministic forward-restart input derivative (Agent 6 forward_restart_deck_spec).
+
+    Takes the source C07 deck, keeps its Step-2-Advance block verbatim except
+    for the forbidden recovered-stress error indicators (MISESERI / MISESAVG are
+    not permitted in a restart analysis), drops the whole model data + Step-1
+    block, and prepends ``*HEADING`` + title + ``*RESTART, READ, STEP=n``.
+
+    On the committed C07 deck this reproduces Agent 6's recorded preview sha256
+    36E368EB... byte for byte. Line ending and trailing terminator of the
+    source are preserved.
+    """
+    if not spm._is_int(restart_read_step) or restart_read_step < 1:
+        raise ManifestValidationError(
+            "FORWARD_DECK_INVALID_RESTART_STEP: %r" % (restart_read_step,))
+    with open(source_deck_path, "rb") as f:
+        raw = f.read()
+    newline = b"\r\n" if b"\r\n" in raw else b"\n"
+    lines = raw.split(newline)
+    if lines and lines[-1] == b"":
+        lines = lines[:-1]
+    if title is None:
+        stem = os.path.splitext(os.path.basename(source_deck_path))[0]
+        m = re.search(r"CYCLE(\d+)", stem, re.IGNORECASE)
+        tag = ("C%02d" % int(m.group(1))) if m else stem
+        title = ("%s_FORWARD_RESTART (%s forward restart continuation from accepted "
+                 "hold state)" % (stem, tag))
+    step2_idx = None
+    for i, l in enumerate(lines):
+        u = l.strip().upper()
+        if u.startswith(b"*STEP") and (b"STEP-2" in u or b"ADVANCE" in u):
+            step2_idx = i
+            break
+    if step2_idx is None:
+        raise ManifestValidationError(
+            "FORWARD_DECK_TRANSFORM_NO_STEP2_BLOCK: %s" % source_deck_path)
+    end_idx = None
+    for i in range(step2_idx, len(lines)):
+        if lines[i].strip().upper() == b"*END STEP":
+            end_idx = i + 1
+            break
+    if end_idx is None:
+        raise ManifestValidationError(
+            "FORWARD_DECK_TRANSFORM_NO_STEP2_END_STEP: %s" % source_deck_path)
+    block = []
+    stripped_tokens = []
+    for l in lines[step2_idx:end_idx]:
+        s = l.strip()
+        if not s or s.startswith(b"*"):
+            block.append(l)
+            continue
+        parts = [p.strip() for p in s.split(b",")]
+        kept = [p for p in parts if p.upper() not in (b"MISESERI", b"MISESAVG")]
+        if len(kept) != len(parts):
+            stripped_tokens.append(s.decode("ascii", errors="replace"))
+        block.append(b", ".join(kept))
+    new_lines = [b"*HEADING", title.encode("ascii"), b"*RESTART, READ, STEP=%d" % int(restart_read_step)]
+    new_lines.extend(block)
+    out = newline.join(new_lines) + newline
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    with open(out_path, "wb") as f:
+        f.write(out)
+    sha = hashlib.sha256(out).hexdigest().upper()
+    info = {
+        "path": os.path.abspath(out_path),
+        "sha256": sha,
+        "bytes": len(out),
+        "lines": len(new_lines),
+        "source_deck": os.path.abspath(source_deck_path),
+        "source_sha256": hashlib.sha256(raw).hexdigest().upper(),
+        "restart_read_step": int(restart_read_step),
+        "stripped_recovered_stress_indicators": stripped_tokens,
+        "transform": ("keep the Step-2 block verbatim minus MISESERI/MISESAVG; "
+                      "prepend *HEADING + title + *RESTART, READ, STEP=%d; drop model "
+                      "data and Step-1 (Agent 6 forward_restart_deck_spec)"
+                      % int(restart_read_step)),
+    }
+    if expected_sha256 and sha != str(expected_sha256).upper():
+        raise ManifestValidationError(
+            "FORWARD_DECK_HASH_MISMATCH: %s != %s" % (sha, expected_sha256))
+    return info
+
+
+_FWD_MODEL_DATA_KEYWORDS = (
+    b"*NODE", b"*ELEMENT", b"*INITIAL CONDITIONS", b"*MATERIAL", b"*USER MATERIAL",
+    b"*AMPLITUDE", b"*SOLID SECTION", b"*USER ELEMENT", b"*UEL PROPERTY",
+    b"*NSET", b"*ELSET", b"*EQUATION",
+)
+
+
+def parse_forward_restart_deck(deck_path):
+    """Parse a forward-restart input for the restart identity the backend pins."""
+    with open(deck_path, "rb") as f:
+        raw = f.read()
+    newline = b"\r\n" if b"\r\n" in raw else b"\n"
+    lines = [l.strip() for l in raw.split(newline)]
+    restart_read = []
+    inc_max = None
+    step_name = None
+    model_data_lines = []
+    seen_step = False
+    for l in lines:
+        if not l:
+            continue
+        u = l.upper()
+        if u.startswith(b"*STEP"):
+            seen_step = True
+            if step_name is None:
+                for tok in u.split(b","):
+                    if tok.strip().startswith(b"NAME="):
+                        step_name = tok.split(b"=", 1)[1].strip().decode("ascii", "replace")
+                    if tok.strip().startswith(b"INC="):
+                        inc_max = int(tok.split(b"=", 1)[1])
+        if u.startswith(b"*RESTART") and b"READ" in u:
+            step = None
+            for tok in u.split(b","):
+                t = tok.strip()
+                if t.startswith(b"STEP="):
+                    step = int(t.split(b"=", 1)[1])
+            restart_read.append(step)
+        if not seen_step:
+            for kw in _FWD_MODEL_DATA_KEYWORDS:
+                if u.startswith(kw):
+                    model_data_lines.append(l.decode("ascii", errors="replace"))
+    return {
+        "deck_path": os.path.abspath(deck_path),
+        "deck_sha256": hashlib.sha256(raw).hexdigest().upper(),
+        "restart_read_steps": restart_read,
+        "restart_read_step": restart_read[0] if len(restart_read) == 1 else None,
+        "step_name": step_name,
+        "inc_max": inc_max,
+        "model_data_lines_before_step": model_data_lines,
+        "has_model_data": bool(model_data_lines),
+        "miseseri_present": (b"MISESERI" in raw.upper() or b"MISESAVG" in raw.upper()),
+    }
 
 
 def load_qualified_transfer_module(repo_root=None):
@@ -622,7 +902,36 @@ def validate_manifest(manifest_path, envelope, repo_root=None, check_files=True)
         raise ManifestValidationError("MANIFEST_JOB_INPUT_NOT_HASHED: %s" % job["input"])
     if job["user_subroutine"] not in files:
         raise ManifestValidationError("MANIFEST_JOB_UEL_NOT_HASHED")
-    if verified.get(job["user_subroutine"]) != FROZEN_UEL_SHA256.lower():
+    job_uel_sha = str(verified.get(job["user_subroutine"]) or "").upper()
+    exp_declared = batch.get("experimental_uel_sha256")
+    if job_uel_sha == FROZEN_UEL_SHA256:
+        # Legacy frozen path: only a HOLD (or COMBINED) phase may run the frozen
+        # UEL; the forward restart phases require the experimental identity to be
+        # authorized by the staged state machine (see StagedCase3Backend).
+        pass
+    elif exp_declared:
+        if not _valid_sha(exp_declared) or str(exp_declared).upper() != EXPERIMENTAL_RESTART_UEL_SHA256:
+            raise ManifestValidationError(
+                "MANIFEST_EXPERIMENTAL_UEL_IDENTITY_NOT_REGISTERED: %r" % (exp_declared,))
+        if job_uel_sha != str(exp_declared).upper():
+            raise ManifestValidationError(
+                "MANIFEST_EXPERIMENTAL_UEL_IDENTITY_MISMATCH: job=%s declared=%s"
+                % (job_uel_sha, exp_declared))
+        if job["phase"] != ce.PHASE_FORWARD:
+            # The isolated alternative configuration (ORCH47-A6-05) runs the same
+            # candidate identity for the hold step so that it is itself the
+            # snapshot producer. It must be explicitly declared and must never
+            # claim production replacement authorization.
+            if not (job["phase"] == ce.PHASE_HOLD
+                    and batch.get("staged_configuration") == spm.CONFIG_EXPERIMENTAL_HOLD):
+                raise ManifestValidationError(
+                    "MANIFEST_EXPERIMENTAL_UEL_FORBIDDEN_FOR_PHASE: %r" % (job["phase"],))
+        if batch.get("uel_identity_class") != "EXPERIMENTAL_NOT_PRODUCTION":
+            raise ManifestValidationError("MANIFEST_EXPERIMENTAL_UEL_IDENTITY_CLASS_MISSING")
+        if batch.get("production_uel_replacement_authorized") is not False:
+            raise ManifestValidationError(
+                "MANIFEST_EXPERIMENTAL_UEL_MUST_NOT_AUTHORIZE_PRODUCTION_REPLACEMENT")
+    else:
         raise ManifestValidationError("MANIFEST_JOB_UEL_NOT_FROZEN_CE8D5EDC")
     if command_sha256(job["command"]) != str(job["command_sha256"]).lower():
         raise ManifestValidationError("MANIFEST_COMMAND_SHA256_MISMATCH")
@@ -653,14 +962,21 @@ def validate_manifest(manifest_path, envelope, repo_root=None, check_files=True)
 def build_slot_manifest(manifest_dir, batch_name, envelope, job_id, job_kind, phase,
                         slot, cycle, input_deck_path, uel_path, command, extra_files=None,
                         solve_preconditions=None, remote_run_dir="OFFLINE_BOUNDED_NO_HPC",
-                        notes=None):
+                        notes=None, expected_uel_sha256=None, restart_linkage=None,
+                        extra_job_fields=None, extra_batch_fields=None):
     """Build and write a manifest with exact hash map in ``manifest_dir``.
 
     Artifacts are copied into the manifest directory first (as the production
     pipeline stages an executed copy) and hashed AFTER copying, so the declared
     hashes are the exact bytes that would be executed (PS1 verification rule).
+
+    v6: ``expected_uel_sha256`` pins the UEL identity per stage (frozen CE8D5EDC
+    for the hold stages, the candidate experimental C1364CE1 for the forward
+    restart stages); ``restart_linkage`` carries the oldjob identity and the
+    hold-acceptance receipt binding.
     """
     os.makedirs(manifest_dir, exist_ok=True)
+    expected_uel = str(expected_uel_sha256 or FROZEN_UEL_SHA256).upper()
     to_stage = [(os.path.basename(input_deck_path), input_deck_path),
                 (os.path.basename(uel_path), uel_path)]
     for p in (extra_files or []):
@@ -678,8 +994,12 @@ def build_slot_manifest(manifest_dir, batch_name, envelope, job_id, job_kind, ph
         staged[name] = dst
     input_name = os.path.basename(input_deck_path)
     uel_name = os.path.basename(uel_path)
-    if files[uel_name] != FROZEN_UEL_SHA256.lower():
-        raise ManifestValidationError("STAGED_UEL_NOT_FROZEN_CE8D5EDC: %s" % files[uel_name])
+    if files[uel_name] != expected_uel.lower():
+        if expected_uel == FROZEN_UEL_SHA256:
+            raise ManifestValidationError(
+                "STAGED_UEL_NOT_FROZEN_CE8D5EDC: %s" % files[uel_name])
+        raise ManifestValidationError(
+            "STAGED_UEL_IDENTITY_MISMATCH: %s != %s" % (files[uel_name], expected_uel))
     job = {
         "id": job_id,
         "job_kind": job_kind,
@@ -703,6 +1023,13 @@ def build_slot_manifest(manifest_dir, batch_name, envelope, job_id, job_kind, ph
     }
     if solve_preconditions is not None:
         job["solve_preconditions"] = solve_preconditions
+    if restart_linkage is not None:
+        job["restart_linkage"] = restart_linkage
+    job["uel_identity_class"] = (
+        "EXPERIMENTAL_NOT_PRODUCTION" if expected_uel == EXPERIMENTAL_RESTART_UEL_SHA256
+        else "FROZEN_PRODUCTION")
+    if extra_job_fields:
+        job.update(extra_job_fields)
     batch = {
         "batch_name": batch_name,
         "campaign_id": envelope["campaign_id"],
@@ -728,6 +1055,15 @@ def build_slot_manifest(manifest_dir, batch_name, envelope, job_id, job_kind, ph
                            "scheduler and Abaqus subprocess boundaries are mocked; "
                            "no HPC submission is authorized or performed."),
     }
+    if expected_uel == EXPERIMENTAL_RESTART_UEL_SHA256:
+        batch["experimental_uel_sha256"] = EXPERIMENTAL_RESTART_UEL_SHA256
+        batch["uel_identity_class"] = "EXPERIMENTAL_NOT_PRODUCTION"
+        batch["production_uel_replacement_authorized"] = False
+        batch["technical_stage"] = "CASE3_METHOD_C_A5_V6_STAGED_EXPERIMENTAL_RESTART"
+    else:
+        batch["uel_identity_class"] = "FROZEN_PRODUCTION"
+    if extra_batch_fields:
+        batch.update(extra_batch_fields)
     batch["manifest_self_sha256"] = manifest_self_sha256(batch)
     manifest_path = os.path.join(manifest_dir, "A5_V5_%s_C%02d_%s_MANIFEST.json"
                                  % (envelope["campaign_id"].replace("-", "_"), int(cycle), slot))
@@ -861,13 +1197,24 @@ class Case3ProductionBackend(ce.ExecutionBackend):
         st["record"] = record
         return st
 
-    def prepare_phase_slot(self, cycle, slot_spec, state_transfer=None, prepare_config=None):
-        """Prepare ONE phase slot; fail-closed on phase feasibility and validation."""
+    def prepare_phase_slot(self, cycle, slot_spec, state_transfer=None, prepare_config=None,
+                           forward_authorization=None):
+        """Prepare ONE phase slot; fail-closed on phase feasibility and validation.
+
+        v6: a FORWARD slot is refused outright under the frozen architecture
+        (unchanged v5 behaviour) unless an authenticated forward authorization
+        derived from an ACCEPTED terminal hold receipt is supplied
+        (ORCH47-A5-04). COMBINED is always refused: the in-process gate is not
+        the governing mechanism (ORCH47-A6-01).
+        """
         cfg = dict(self.prepare_config)
         cfg.update(prepare_config or {})
         phase = slot_spec["phase"]
         kind = slot_spec["kind"]
         slot = slot_spec["slot"]
+        if phase in (ce.PHASE_FORWARD, ce.PHASE_COMBINED) and forward_authorization is not None:
+            return self._prepare_authorized_forward_slot(
+                cycle, slot_spec, forward_authorization, cfg)
         ok, why = phase_feasible_under_frozen_uel(phase)
         if not ok:
             return {"ok": False,
@@ -914,15 +1261,29 @@ class Case3ProductionBackend(ce.ExecutionBackend):
                 return {"ok": False, "issues": issues}
         manifest_dir = os.path.join(workdir, "manifest_" + slot)
         os.makedirs(manifest_dir, exist_ok=True)
-        # Copy the frozen UEL from the verified repo identity.
+        # v6: under the isolated experimental-hold configuration the hold stage
+        # itself runs the candidate identity (it is then the snapshot producer).
+        staged_conf = cfg.get("staged_configuration")
+        hold_uel_path = state_transfer["uel"]["path"]
+        hold_uel_expected = FROZEN_UEL_SHA256
+        extra_batch = None
+        if (staged_conf == spm.CONFIG_EXPERIMENTAL_HOLD and phase == ce.PHASE_HOLD):
+            hold_uel_path = verify_experimental_restart_uel_identity(self.repo_root)["path"]
+            hold_uel_expected = EXPERIMENTAL_RESTART_UEL_SHA256
+            extra_batch = {"staged_configuration": spm.CONFIG_EXPERIMENTAL_HOLD}
+        elif staged_conf:
+            extra_batch = {"staged_configuration": staged_conf}
+        # Copy the verified UEL identity for this stage.
         manifest = build_slot_manifest(
             manifest_dir,
             batch_name="A5_V5_%s_C%02d_%s" % (self.env["campaign_id"], int(cycle), slot),
             envelope=self.env, job_id=job_id, job_kind=kind, phase=phase, slot=slot,
             cycle=cycle, input_deck_path=hold_deck_path,
-            uel_path=state_transfer["uel"]["path"], command=job_command,
+            uel_path=hold_uel_path, command=job_command,
             extra_files=[state_transfer["record_path"], init_block_path],
             solve_preconditions=preconditions, remote_run_dir=remote_dir,
+            expected_uel_sha256=hold_uel_expected,
+            extra_batch_fields=extra_batch,
             notes=("Bounded offline production-equivalent preparation for %s/%s. "
                    "Scheduler and Abaqus boundaries are mocked; no HPC submission "
                    "is authorized or performed." % (slot, phase)))
@@ -943,6 +1304,11 @@ class Case3ProductionBackend(ce.ExecutionBackend):
             "state_transfer_record": state_transfer["record_path"],
             "state_transfer_sha256": state_transfer["record_sha256"],
             "solve_preconditions": preconditions,
+            "uel_sha256": str(v["verified_files"].get(
+                os.path.basename(hold_uel_path), "")).upper(),
+            "uel_identity_class": ("EXPERIMENTAL_NOT_PRODUCTION"
+                                   if hold_uel_expected == EXPERIMENTAL_RESTART_UEL_SHA256
+                                   else "FROZEN_PRODUCTION"),
             "verified_files": v["verified_files"],
             "files": manifest["files"],
         }
@@ -976,6 +1342,274 @@ class Case3ProductionBackend(ce.ExecutionBackend):
                 "receipt_sha256": pred_meta.get("receipt_sha256", state_transfer["record_sha256"]),
                 "input_sha256": pred_meta.get("input_sha256", hold_sha),
                 "uel_sha256": state_transfer["uel"]["sha256"],
+                "max_submissions": 1,
+                "retry": False,
+            },
+        }
+
+    def _machine_hold_dc_job_id(self):
+        mach = getattr(self, "machine", None)
+        if mach is None:
+            return None
+        return mach.pbs_job_ids.get(spm.STAGE_HOLD_DC)
+
+    def _prepare_authorized_forward_slot(self, cycle, slot_spec, forward_authorization, cfg):
+        """Prepare ONE forward-restart slot under an authenticated authorization.
+
+        Fail-closed chain (ORCH47-A5-04):
+          forward authorization (bound to an ACCEPTED hold receipt)
+            -> deterministic forward-restart deck (+ parsed restart identity)
+            -> experimental UEL identity C1364CE1 (never the frozen CE8D5EDC)
+            -> oldjob / restart-file / increment linkage
+            -> forward SOLVE preconditions carrying the accepted hold evidence
+            -> manifest written + validated with the production rules.
+        """
+        phase = slot_spec["phase"]
+        kind = slot_spec["kind"]
+        slot = slot_spec["slot"]
+
+        def fail(issues):
+            return {"ok": False, "slot": slot, "phase": phase, "issues": list(issues)}
+
+        if phase == ce.PHASE_COMBINED:
+            return fail([{"category": spm.CAT_COMBINED_NOT_GOVERNING,
+                          "detail": "COMBINED phase refused: the in-process hold gate is not "
+                                    "the governing mechanism (ORCH47-A6-01)"}])
+        if phase != ce.PHASE_FORWARD:
+            return fail([{"category": spm.CAT_UNREGISTERED_STAGE,
+                          "detail": "authorized forward preparation only covers FORWARD slots"}])
+        if kind not in ("DATACHECK", "SOLVE"):
+            return fail([{"category": "MISSING_EXECUTION_EVIDENCE",
+                          "detail": "unregistered kind %r" % (kind,)}])
+        if not isinstance(forward_authorization, dict) or not forward_authorization:
+            return fail([{"category": spm.CAT_FORWARD_WITHOUT_HOLD_RECEIPT,
+                          "detail": "forward preparation requires an authenticated "
+                                    "hold-acceptance authorization"}])
+        stage = spm.STAGE_FORWARD_SOLVE if kind == "SOLVE" else spm.STAGE_FORWARD_DC
+        workdir = self._workdir(cycle)
+        os.makedirs(workdir, exist_ok=True)
+        # --- deterministic forward-restart input ---------------------------
+        deck = cfg.get("forward_deck_path")
+        if not deck or not os.path.isfile(deck):
+            src = cfg.get("receiver_deck_path")
+            if not src or not os.path.isfile(src):
+                return fail([{"category": "MISSING_EXECUTION_EVIDENCE",
+                              "detail": "forward_restart deck source missing"}])
+            deck = os.path.join(workdir, "FORWARD_RESTART_C%02d.inp" % int(cycle))
+            if not os.path.isfile(deck):
+                try:
+                    build_forward_restart_deck(
+                        src, deck,
+                        restart_read_step=int(cfg.get("restart_read_step", 1)),
+                        expected_sha256=cfg.get("expected_forward_restart_sha256"))
+                except ManifestValidationError as exc:
+                    return fail([{"category": spm.CAT_INVALID_RESTART_INCREMENT,
+                                  "detail": str(exc)}])
+        parsed = parse_forward_restart_deck(deck)
+        deck_issues = []
+        if parsed["has_model_data"]:
+            deck_issues.append({"category": spm.CAT_MISSING_COMMITTED_HISTORY,
+                                "detail": "restart input contains model data before *STEP: %s"
+                                          % parsed["model_data_lines_before_step"][:3]})
+        if parsed["miseseri_present"]:
+            deck_issues.append({"category": spm.CAT_MISSING_COMMITTED_HISTORY,
+                                "detail": "restart input requests recovered-stress error "
+                                          "indicators (forbidden in a restart analysis)"})
+        if parsed["restart_read_step"] is None:
+            deck_issues.append({"category": spm.CAT_INVALID_RESTART_INCREMENT,
+                                "detail": "restart input has %d *RESTART, READ cards "
+                                          "(exactly one is required)"
+                                          % len(parsed["restart_read_steps"])})
+        if deck_issues:
+            return fail(deck_issues)
+        # --- experimental UEL identity -------------------------------------
+        try:
+            uel = verify_experimental_restart_uel_identity(self.repo_root)
+        except ManifestValidationError as exc:
+            return fail([{"category": spm.CAT_MISMATCHED_EXPERIMENTAL_UEL,
+                          "detail": str(exc)}])
+        # --- authorization + increment identity ----------------------------
+        auth_issues = spm.validate_forward_authorization(
+            forward_authorization, stage, forward_input_sha256=parsed["deck_sha256"],
+            forward_uel_sha256=uel["sha256"],
+            restart_read_step=parsed["restart_read_step"],
+            forward_step_inc_max=parsed["inc_max"],
+            allow_offline_fixture=bool(cfg.get("allow_offline_fixture")),
+            expected_record_count=cfg.get("expected_record_count",
+                                          spm.REGISTERED_COMMITTED_RECORD_COUNT),
+            expected_hold_uel_sha256=spm.uel_identity_for_stage(
+                spm.STAGE_HOLD_SOLVE, cfg.get("staged_configuration")
+                or spm.CONFIG_FROZEN_HOLD)[0])
+        inc_issues = spm.validate_restart_increment(
+            forward_authorization.get("hold_terminal_step"),
+            forward_authorization.get("hold_terminal_increment"),
+            parsed["restart_read_step"],
+            forward_step_inc_max=parsed["inc_max"],
+            snapshot_step=(forward_authorization.get("restart_snapshot") or {}).get("step"),
+            snapshot_increment=(forward_authorization.get("restart_snapshot") or {}).get("increment"),
+            observed_first_forward_increment=cfg.get("observed_first_forward_increment"))
+        auth_issues.extend(inc_issues)
+        if auth_issues:
+            return fail(auth_issues)
+        # --- oldjob / restart linkage --------------------------------------
+        linkage = {
+            "oldjob_pbs_job_id": forward_authorization.get("oldjob_pbs_job_id"),
+            "predecessor_receipt_sha256":
+                forward_authorization.get("hold_acceptance_receipt_sha256"),
+            "hold_acceptance_receipt_sha256":
+                forward_authorization.get("hold_acceptance_receipt_sha256"),
+            "restart_files": cfg.get("restart_files") or {},
+            # A6-C07-RC-04: the snapshot is not part of the Abaqus restart set
+            "snapshot_file_sha256": (forward_authorization.get("restart_snapshot")
+                                     or {}).get("file_sha256"),
+            "restart_read_step": parsed["restart_read_step"],
+            "forward_step_inc_max": parsed["inc_max"],
+            "hold_terminal_step": forward_authorization.get("hold_terminal_step"),
+            "hold_terminal_increment": forward_authorization.get("hold_terminal_increment"),
+            "expected_first_forward_increment":
+                forward_authorization.get("expected_first_forward_increment"),
+            "forward_uel_sha256": uel["sha256"],
+            "forward_uel_identity_class": uel["identity_class"],
+        }
+        # authoritative expected oldjob: the staged machine's recorded hold SOLVE
+        # job identity (a caller-supplied value is only a fallback).
+        expected_oldjob = cfg.get("expected_hold_pbs_job_id")
+        if expected_oldjob is None:
+            mach = getattr(self, "machine", None)
+            if mach is not None:
+                expected_oldjob = mach.pbs_job_ids.get(spm.STAGE_HOLD_SOLVE)
+        link_issues = spm.validate_restart_linkage(
+            linkage,
+            hold_solve_pbs_job_id=expected_oldjob or forward_authorization.get("oldjob_pbs_job_id"),
+            hold_datacheck_pbs_job_id=(cfg.get("hold_datacheck_pbs_job_id")
+                                       or self._machine_hold_dc_job_id()),
+            hold_acceptance_receipt_sha256=forward_authorization.get(
+                "hold_acceptance_receipt_sha256"))
+        if link_issues:
+            return fail(link_issues)
+        # --- manifest ------------------------------------------------------
+        extra_files = []
+        receipt_path = cfg.get("hold_acceptance_receipt_path")
+        if receipt_path and os.path.isfile(receipt_path):
+            extra_files.append(receipt_path)
+        job_id = "%s-C%02d-%s" % (self.env["campaign_id"], int(cycle), slot)
+        remote_dir = "/scratchtemp/pr21vyci/runs/a5_v5_offline_bounded"
+        pbs_name = "submit_%s.pbs" % job_id
+        day = cfg.get("queue", "entry_imfdfkmq")
+        job_command = (
+            "powershell -NoProfile -ExecutionPolicy Bypass -File "
+            ".\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "
+            "\"qsub -q %s %s/%s\"" % (day, remote_dir, pbs_name))
+        preconditions = None
+        if kind == "SOLVE":
+            preconditions = self._build_forward_solve_preconditions(
+                forward_authorization, cfg)
+            pre_issues = ce.evaluate_solve_preconditions(preconditions, self.env, phase)
+            if pre_issues:
+                return fail(pre_issues)
+        manifest_dir = os.path.join(workdir, "manifest_" + slot)
+        os.makedirs(manifest_dir, exist_ok=True)
+        manifest = build_slot_manifest(
+            manifest_dir,
+            batch_name="A5_V6_%s_C%02d_%s" % (self.env["campaign_id"], int(cycle), slot),
+            envelope=self.env, job_id=job_id, job_kind=kind, phase=phase, slot=slot,
+            cycle=cycle, input_deck_path=deck, uel_path=uel["path"], command=job_command,
+            extra_files=extra_files, solve_preconditions=preconditions,
+            remote_run_dir=remote_dir,
+            expected_uel_sha256=EXPERIMENTAL_RESTART_UEL_SHA256,
+            restart_linkage=linkage,
+            extra_batch_fields={
+                "staged_stage": stage,
+                "staged_configuration": cfg.get("staged_configuration"),
+                "forward_authorization_sha256": forward_authorization.get("authorization_sha256"),
+                "hold_acceptance_receipt_sha256":
+                    forward_authorization.get("hold_acceptance_receipt_sha256"),
+                "restart_compatibility_status":
+                    (forward_authorization.get("restart_compatibility") or {}).get("status"),
+            },
+            notes=("Staged forward-restart preparation under an authenticated hold "
+                   "acceptance receipt. Experimental UEL identity C1364CE1 is pinned; "
+                   "production UEL replacement is NOT authorized. 0 PBS."))
+        v = validate_manifest(manifest["manifest_path"], self.env, repo_root=self.repo_root)
+        return {
+            "ok": True,
+            "slot": slot,
+            "kind": kind,
+            "phase": phase,
+            "staged_stage": stage,
+            "manifest_path": manifest["manifest_path"],
+            "manifest_sha256": v["manifest_sha256"],
+            "job_id": job_id,
+            "input_deck_path": deck,
+            "input_deck_sha256": parsed["deck_sha256"],
+            "restart_identity": {
+                "restart_read_step": parsed["restart_read_step"],
+                "inc_max": parsed["inc_max"],
+                "step_name": parsed["step_name"],
+            },
+            "forward_uel": uel["sha256"],
+            "forward_uel_identity_class": uel["identity_class"],
+            "uel_identity_class": uel["identity_class"],
+            "restart_linkage": linkage,
+            "solve_preconditions": preconditions,
+            "verified_files": v["verified_files"],
+            "files": manifest["files"],
+        }
+
+    def _build_forward_solve_preconditions(self, forward_authorization, cfg):
+        """FORWARD SOLVE preconditions bound to the ACCEPTED hold receipt.
+
+        The authenticated external predecessor of the forward SOLVE is the hold
+        SOLVE job (a standalone SOLVE running the frozen production UEL); the
+        forward datacheck of the same input is not a SOLVE launch.
+        """
+        snap = forward_authorization.get("restart_snapshot") or {}
+        receipt_sha = forward_authorization.get("hold_acceptance_receipt_sha256")
+        receipt = cfg.get("hold_acceptance_receipt") or {}
+        hold_evidence = {
+            "hold_accepted": True,
+            "hold_evidence_sha256": (cfg.get("hold_evidence_sha256")
+                                     or receipt.get("hold_evidence_sha256")
+                                     or forward_authorization.get("hold_evidence_sha256")),
+            "hold_donor_state_sha256": (cfg.get("hold_donor_state_sha256")
+                                        or receipt.get("hold_donor_state_sha256")
+                                        or forward_authorization.get("hold_donor_state_sha256")),
+            "hold_receiver_state_sha256": (cfg.get("hold_receiver_state_sha256")
+                                           or receipt.get("hold_receiver_state_sha256")
+                                           or forward_authorization.get("hold_receiver_state_sha256")),
+        }
+        return {
+            "decision_a_sha256": self.env.require_live_authorization(),
+            "hold_acceptance": hold_evidence,
+            "staged_forward_linkage": {
+                "hold_acceptance_receipt_sha256": receipt_sha,
+                "oldjob_pbs_job_id": forward_authorization.get("oldjob_pbs_job_id"),
+                "restart_read_step": forward_authorization.get("restart_read_step"),
+                "hold_terminal_step": forward_authorization.get("hold_terminal_step"),
+                "hold_terminal_increment": forward_authorization.get("hold_terminal_increment"),
+                "expected_first_forward_increment":
+                    forward_authorization.get("expected_first_forward_increment"),
+                "snapshot_file_sha256": snap.get("file_sha256"),
+                "snapshot_digest_hex": snap.get("digest_hex"),
+                "snapshot_producer_uel_sha256": snap.get("producer_uel_sha256"),
+            },
+            "external_predecessor": {
+                "adapter": ce.QUALIFIED_STANDALONE_SOLVE_ADAPTER,
+                "job_count": 1,
+                "job_kind": "SOLVE",
+                "depends_on": [],
+                "external_predecessor_required": True,
+                "pbs_job_id": forward_authorization.get("oldjob_pbs_job_id"),
+                "reservation": cfg.get("hold_reservation",
+                                       "A5_V6_OFFLINE_BOUNDED_STAGED_RESERVATION"),
+                "executed_manifest": cfg.get("hold_manifest_sha256",
+                                             "OFFLINE_BOUNDED_NOT_EXECUTED"),
+                "compliance_classification": cfg.get(
+                    "compliance_classification",
+                    "OFFLINE_BOUNDED_SYNTHETIC_PREDECESSOR_FIXTURE_NOT_HPC_EVIDENCE"),
+                "receipt_sha256": receipt_sha,
+                "input_sha256": cfg.get("hold_input_sha256", receipt_sha),
+                "uel_sha256": FROZEN_UEL_SHA256,
                 "max_submissions": 1,
                 "retry": False,
             },
@@ -1121,6 +1755,616 @@ class Case3ProductionBackend(ce.ExecutionBackend):
         rec["external_boundary_mock"] = bool(self.boundary_labels.get("harvester_is_mock"))
         self.harvests.append(rec)
         return rec
+
+
+class StagedCase3Backend(Case3ProductionBackend):
+    """v6 staged backend: the fail-closed five-transition Case 3 workflow.
+
+        HOLD_DATACHECK -> HOLD_SOLVE -> TERMINAL_HOLD_GATE (accepted receipt)
+            -> FORWARD_RESTART_DATACHECK -> FORWARD_RESTART_SOLVE
+
+    * Hold stages: production frozen UEL CE8D5EDC (unchanged production identity).
+    * Forward stages: candidate experimental restart-aware UEL C1364CE1 only.
+    * Forward preparation/submission is impossible without an authenticated,
+      fresh, PASSING hold-acceptance receipt bound to the exact hold job id and
+      the exact forward input hash (ORCH47-A5-04).
+    * Every PBS stage is attempted at most once per cycle (no resubmission after
+      an ambiguous or failed submission).
+    * Combined single-solve architecture is refused: the in-process gate is not
+      the governing mechanism (ORCH47-A6-01).
+
+    The scheduler/subprocess boundaries stay injected and mocked in the bounded
+    offline scenario; nothing here consumes PBS.
+    """
+
+    PRODUCTION_EQUIVALENT_BACKEND = True
+
+    def __init__(self, envelope, campaign_root, runner=None, poller=None, harvester=None,
+                 repo_root=None, prepare_config=None, boundary_labels=None,
+                 staged_configuration=spm.CONFIG_FROZEN_HOLD):
+        Case3ProductionBackend.__init__(
+            self, envelope, campaign_root, runner=runner, poller=poller,
+            harvester=harvester, repo_root=repo_root, prepare_config=prepare_config,
+            boundary_labels=boundary_labels)
+        if staged_configuration not in spm.STAGED_CONFIGURATIONS:
+            raise ManifestValidationError(
+                "UNREGISTERED_STAGED_CONFIGURATION: %r" % (staged_configuration,))
+        self.staged_configuration = staged_configuration
+        self.machine = None
+        self.forward_authorizations = {}
+        self.stage_records = {}
+
+    # ---- helpers ---------------------------------------------------------
+    def _staged_workdir(self, cycle):
+        return os.path.join(self.root, "staged", "cycle_%02d" % int(cycle))
+
+    def _staged_cfg(self, prepare_config=None):
+        cfg = dict(self.prepare_config)
+        cfg.update(prepare_config or {})
+        cfg["staged_configuration"] = self.staged_configuration
+        return cfg
+
+    def _stage_key(self, cycle, stage):
+        return "%s-C%02d-%s" % (self.env["campaign_id"], int(cycle), stage)
+
+    def _machine(self, cycle=None):
+        if self.machine is None:
+            if cycle is None:
+                raise spm.StagedPhaseError(spm.CAT_UNREGISTERED_STAGE,
+                                           "no staged cycle bound yet")
+            self.machine = spm.StagedCycleMachine(
+                self.env["campaign_id"], cycle, self.staged_configuration)
+        elif cycle is not None and int(self.machine.cycle) != int(cycle):
+            raise spm.StagedPhaseError(
+                spm.CAT_UNREGISTERED_STAGE,
+                "staged machine bound to cycle %d, got %d" % (self.machine.cycle, cycle))
+        return self.machine
+
+    def _stage_receipt(self, cycle, stage, status, detail=None, manifest_path=None,
+                       pbs_job_id=None, extra=None):
+        path = os.path.join(self._staged_workdir(cycle),
+                            "STAGE_%s_C%02d.json" % (stage, int(cycle)))
+        rec = {
+            "record": spm.RECORD_STAGE_RECEIPT,
+            "campaign_id": self.env["campaign_id"],
+            "cycle": int(cycle),
+            "stage": stage,
+            "status": status,
+            "detail": detail,
+            "manifest_path": manifest_path,
+            "manifest_sha256": (file_sha256(manifest_path)
+                                if manifest_path and os.path.isfile(manifest_path) else None),
+            "pbs_job_id": pbs_job_id,
+            "uel_identity_class": spm.uel_identity_for_stage(
+                stage, self.staged_configuration)[1],
+            "uel_sha256": spm.uel_identity_for_stage(stage, self.staged_configuration)[0],
+            "boundary_labels": dict(self.boundary_labels),
+            "pbs_authorized": 0,
+            "pbs_consumed": 0,
+            "receipt_path": path,
+            "at_utc": spm.utc_now(),
+        }
+        if extra:
+            rec.update(extra)
+        rec = spm.finalize(rec)
+        _write_json_atomic(path, rec)
+        return rec
+
+    # ---- preparation -----------------------------------------------------
+    def prepare_staged_hold_stages(self, cycle, prepare_config=None, state_transfer=None):
+        """Prepare the two HOLD stages (frozen UEL) and the forward-restart input.
+
+        The forward input is derived deterministically here (it depends only on
+        the committed C07 deck), so the hold-acceptance receipt can be bound to
+        its exact hash at gate time.
+        """
+        cfg = dict(self.prepare_config)
+        cfg.update(prepare_config or {})
+        cfg["staged_configuration"] = self.staged_configuration
+        machine = self._machine(cycle)
+        out = {"slots": {}}
+        st = state_transfer or self.prepare_state_transfer_for_cycle(cycle, cfg)
+        out["state_transfer_sha256"] = st["record_sha256"]
+        for stage, kind, slot in (
+                (spm.STAGE_HOLD_DC, "DATACHECK", ce.SLOT_HOLD_DC),
+                (spm.STAGE_HOLD_SOLVE, "SOLVE", ce.SLOT_HOLD_SOLVE)):
+            res = self.prepare_phase_slot(
+                cycle, {"slot": slot, "kind": kind, "phase": ce.PHASE_HOLD},
+                state_transfer=st, prepare_config=cfg)
+            if not res.get("ok"):
+                return {"ok": False, "stage": stage, "issues": res.get("issues")}
+            machine.transition(stage, spm.STAGE_STATE_PREPARED,
+                               {"manifest": res["manifest_path"]})
+            out["slots"][stage] = res
+        # deterministic forward-restart input (Agent 6 forward_restart_deck_spec)
+        deck_src = cfg.get("receiver_deck_path")
+        fwd_deck = cfg.get("forward_deck_path")
+        if not fwd_deck:
+            if not deck_src or not os.path.isfile(deck_src):
+                return {"ok": False, "issues": [{"category": "MISSING_EXECUTION_EVIDENCE",
+                                                 "detail": "receiver_deck_path missing: cannot "
+                                                           "derive the forward-restart input"}]}
+            fwd_deck = os.path.join(self._staged_workdir(cycle),
+                                    "FORWARD_RESTART_C%02d.inp" % int(cycle))
+            if not os.path.isfile(fwd_deck):
+                try:
+                    build_forward_restart_deck(
+                        deck_src, fwd_deck,
+                        restart_read_step=int(cfg.get("restart_read_step", 1)),
+                        expected_sha256=cfg.get("expected_forward_restart_sha256"))
+                except ManifestValidationError as exc:
+                    return {"ok": False, "issues": [{"category": spm.CAT_INVALID_RESTART_INCREMENT,
+                                                     "detail": str(exc)}]}
+        parsed = parse_forward_restart_deck(fwd_deck)
+        out["forward_deck"] = parsed
+        out["ok"] = True
+        return out
+
+    # ---- terminal hold gate ----------------------------------------------
+    def evaluate_terminal_hold_gate(self, cycle, hold_record, hold_pbs_job_id,
+                                    hold_manifest_path, hold_input_sha256,
+                                    forward_deck_path, cfg=None, issued_at_utc=None):
+        """Grade the completed hold and issue the authenticated acceptance receipt.
+
+        The snapshot producer identity is DERIVED from the authenticated hold
+        manifest (never asserted by the caller): a frozen-UEL hold therefore
+        cannot claim a committed-state snapshot, which is exactly the
+        ORCH47-A6-05 blocking incompatibility, and the gate fails closed.
+        """
+        cfg = self._staged_cfg(cfg)
+        machine = self._machine(cycle)
+        workdir = self._staged_workdir(cycle)
+        os.makedirs(workdir, exist_ok=True)
+        issues = []
+        if machine.state[spm.STAGE_HOLD_SOLVE] not in (spm.STAGE_STATE_COMPLETED,
+                                                       spm.STAGE_STATE_ACCEPTED):
+            return {"ok": False,
+                    "issues": [{"category": spm.CAT_FORWARD_WITHOUT_HOLD_RECEIPT,
+                                "detail": "hold SOLVE stage is %s: the terminal hold gate "
+                                          "cannot be evaluated"
+                                          % machine.state[spm.STAGE_HOLD_SOLVE]}]}
+        # --- authenticated identities of the hold job ----------------------
+        hold_uel_sha = None
+        try:
+            v = validate_manifest(hold_manifest_path, self.env, repo_root=self.repo_root)
+            job = v["job"]
+            hold_uel_sha = str(v["verified_files"].get(job["user_subroutine"], "")).upper()
+        except Exception as exc:
+            issues.append({"category": "MISSING_EXECUTION_EVIDENCE",
+                           "detail": "hold manifest could not be authenticated: %s" % exc})
+        expected_hold_uel = spm.uel_identity_for_stage(
+            spm.STAGE_HOLD_SOLVE, self.staged_configuration)[0]
+        if hold_uel_sha and hold_uel_sha != expected_hold_uel:
+            issues.append({"category": spm.CAT_MISMATCHED_EXPERIMENTAL_UEL,
+                           "detail": "hold job UEL identity %s != identity required for "
+                                     "stage HOLD_SOLVE under %s (%s)"
+                                     % (hold_uel_sha, self.staged_configuration,
+                                        expected_hold_uel)})
+        # --- graded hold acceptance (registered gates) ---------------------
+        issues.extend(ce.evaluate_hold_acceptance(hold_record, self.env))
+        # --- committed-state snapshot identity -----------------------------
+        snapshot = None
+        if not issues:
+            snap_path = cfg.get("restart_snapshot_path")
+            snap_declared = cfg.get("restart_snapshot")
+            try:
+                if snap_path:
+                    parsed = spm.parse_committed_state_snapshot_file(
+                        snap_path,
+                        expected_record_count=cfg.get("expected_record_count",
+                                                      spm.REGISTERED_COMMITTED_RECORD_COUNT))
+                    snapshot = {
+                        "magic": parsed["magic"],
+                        "version": parsed["version"],
+                        "record_count": parsed["record_count"],
+                        "step": parsed["step"],
+                        "increment": parsed["increment"],
+                        "digest_hex": parsed["digest_hex"],
+                        "file_sha256": parsed["sha256"],
+                        "terminal_time": parsed["terminal_time"],
+                        "value_bounds": {
+                            "d_min": parsed["damage_range"][0],
+                            "d_max": parsed["damage_range"][1],
+                            "h_min": parsed["history_min"],
+                        },
+                        # DERIVED: the identity that actually ran the hold job,
+                        # unless an explicitly declared authenticated conversion
+                        # step is named (then a compatibility record is required).
+                        "producer_uel_sha256": (cfg.get("snapshot_producer_uel_sha256")
+                                                or hold_uel_sha),
+                        "producer_uel_source": ("declared_conversion_step"
+                                                if cfg.get("snapshot_producer_uel_sha256")
+                                                else "derived_from_hold_manifest_uel"),
+                        "source": "parsed_from_verified_snapshot_file",
+                    }
+                elif snap_declared:
+                    snapshot = dict(snap_declared)
+            except spm.StagedPhaseError as exc:
+                issues.append({"category": exc.category, "detail": exc.detail})
+            if snapshot is None and not issues:
+                issues.append({"category": spm.CAT_MISSING_COMMITTED_HISTORY,
+                               "detail": "no accepted committed-state snapshot was produced by "
+                                         "the hold job (%s absent)"
+                                         % COMMITTED_SNAPSHOT_FILENAME})
+            if snapshot is not None and not issues:
+                # the gate itself refuses an unusable snapshot identity: a frozen-UEL
+                # hold cannot produce the committed-state state C1364CE1 requires
+                # (ORCH47-A6-05), and compatibility is never inferred.
+                issues.extend(spm.validate_restart_snapshot(
+                    snapshot,
+                    hold_uel_sha256=hold_uel_sha,
+                    expected_record_count=cfg.get("expected_record_count",
+                                                  spm.REGISTERED_COMMITTED_RECORD_COUNT),
+                    expected_step=hold_record.get("hold_terminal_step",
+                                                  hold_record.get("terminal_step")),
+                    expected_increment=hold_record.get("hold_terminal_increment",
+                                                       hold_record.get("terminal_increment")),
+                    restart_compatibility=cfg.get("restart_compatibility"),
+                    allow_offline_fixture=bool(cfg.get("allow_offline_fixture"))))
+        forward_sha = file_sha256(forward_deck_path) if forward_deck_path and os.path.isfile(
+            forward_deck_path) else None
+        gate_ok = not issues
+        receipt = spm.build_hold_acceptance_receipt(
+            campaign_id=self.env["campaign_id"], cycle=cycle,
+            hold_stage=spm.STAGE_HOLD_SOLVE,
+            hold_pbs_job_id=hold_pbs_job_id,
+            hold_manifest_sha256=file_sha256(hold_manifest_path),
+            hold_input_sha256=hold_input_sha256,
+            hold_uel_sha256=hold_uel_sha or "",
+            hold_evidence_sha256=str(hold_record.get("hold_evidence_sha256", "")).upper(),
+            hold_donor_state_sha256=str(hold_record.get("hold_donor_state_sha256", "")).upper(),
+            hold_receiver_state_sha256=str(
+                hold_record.get("hold_receiver_state_sha256", "")).upper(),
+            hold_terminal_step=hold_record.get("hold_terminal_step",
+                                               hold_record.get("terminal_step")),
+            hold_terminal_increment=hold_record.get("hold_terminal_increment",
+                                                    hold_record.get("terminal_increment")),
+            forward_input_sha256=forward_sha or "",
+            gate_status="PASS" if gate_ok else "FAIL",
+            gate_issues=issues,
+            restart_snapshot=snapshot,
+            evidence_class=cfg.get("evidence_class", spm.EVIDENCE_CLASS_OFFLINE_FIXTURE),
+            boundary_labels=self.boundary_labels,
+            restart_compatibility=cfg.get("restart_compatibility"),
+            issued_at_utc=issued_at_utc,
+            hold_terminal_time=hold_record.get("hold_terminal_time"),
+            extra={"open_release_preconditions": list(STAGED_OPEN_RELEASE_PRECONDITIONS)},
+        )
+        receipt_path = os.path.join(workdir, "HOLD_ACCEPTANCE_RECEIPT_C%02d.json" % int(cycle))
+        _write_json_atomic(receipt_path, receipt)
+        out = {"ok": gate_ok, "receipt": receipt, "receipt_path": receipt_path,
+               "receipt_sha256": receipt["receipt_sha256"], "issues": issues}
+        if not gate_ok:
+            if machine.state[spm.STAGE_HOLD_GATE] == spm.STAGE_STATE_NOT_STARTED:
+                machine.transition(spm.STAGE_HOLD_GATE, spm.STAGE_STATE_REFUSED,
+                                   {"issues": issues[:3]})
+            return out
+        if machine.state[spm.STAGE_HOLD_SOLVE] == spm.STAGE_STATE_COMPLETED:
+            machine.transition(spm.STAGE_HOLD_SOLVE, spm.STAGE_STATE_ACCEPTED,
+                               {"gate_receipt": receipt["receipt_sha256"]})
+        try:
+            machine.accept_hold_receipt(receipt)
+        except spm.StagedPhaseError as exc:
+            return {"ok": False, "receipt": receipt, "receipt_path": receipt_path,
+                    "issues": [{"category": exc.category, "detail": exc.detail}]}
+        return out
+
+    # ---- forward authorization / preparation -----------------------------
+    def authorize_forward_stage(self, cycle, stage, receipt=None, forward_deck_path=None,
+                                cfg=None):
+        """Authorize ONE forward-restart stage from the accepted hold receipt."""
+        cfg = self._staged_cfg(cfg)
+        machine = self._machine(cycle)
+        receipt = receipt or machine.hold_acceptance_receipt
+        issues = []
+        if receipt is None:
+            return {"ok": False, "issues": [{"category": spm.CAT_FORWARD_WITHOUT_HOLD_RECEIPT,
+                                             "detail": "no hold-acceptance receipt bound to "
+                                                       "this cycle"}]}
+        if forward_deck_path is None or not os.path.isfile(forward_deck_path):
+            return {"ok": False, "issues": [{"category": spm.CAT_INVALID_RESTART_INCREMENT,
+                                             "detail": "forward-restart input missing"}]}
+        parsed = parse_forward_restart_deck(forward_deck_path)
+        if parsed["restart_read_step"] is None or parsed["inc_max"] is None:
+            return {"ok": False, "issues": [{"category": spm.CAT_INVALID_RESTART_INCREMENT,
+                                             "detail": "forward-restart input has no unique "
+                                                       "*RESTART, READ, STEP=n or INC=n"}]}
+        expected_hold_uel = spm.uel_identity_for_stage(
+            spm.STAGE_HOLD_SOLVE, self.staged_configuration)[0]
+        issues.extend(spm.validate_hold_acceptance_receipt(
+            receipt,
+            campaign_id=self.env["campaign_id"], cycle=cycle,
+            hold_pbs_job_id=cfg.get("expected_hold_pbs_job_id"),
+            forward_input_sha256=parsed["deck_sha256"],
+            max_age_s=cfg.get("hold_receipt_max_age_s", spm.DEFAULT_HOLD_RECEIPT_MAX_AGE_S),
+            now_utc=cfg.get("now_utc"),
+            superseded_receipt_sha256s=cfg.get("superseded_receipt_sha256s", ()),
+            expected_record_count=cfg.get("expected_record_count",
+                                          spm.REGISTERED_COMMITTED_RECORD_COUNT),
+            allow_offline_fixture=bool(cfg.get("allow_offline_fixture")),
+            expected_hold_uel_sha256=expected_hold_uel))
+        issues.extend(spm.validate_restart_increment(
+            receipt.get("hold_terminal_step"), receipt.get("hold_terminal_increment"),
+            parsed["restart_read_step"], forward_step_inc_max=parsed["inc_max"],
+            snapshot_step=(receipt.get("restart_snapshot") or {}).get("step"),
+            snapshot_increment=(receipt.get("restart_snapshot") or {}).get("increment"),
+            observed_first_forward_increment=cfg.get("observed_first_forward_increment")))
+        key = (int(cycle), stage)
+        if key in self.forward_authorizations:
+            issues.append({"category": spm.CAT_DUPLICATE_EXECUTION_ATTEMPT,
+                           "detail": "stage %s was already authorized for cycle %d"
+                                     % (stage, int(cycle))})
+        if issues:
+            return {"ok": False, "issues": issues}
+        auth = spm.build_forward_authorization(
+            receipt, stage, parsed["deck_sha256"], parsed["inc_max"],
+            parsed["restart_read_step"],
+            evidence_class=cfg.get("evidence_class", spm.EVIDENCE_CLASS_OFFLINE_FIXTURE),
+            boundary_labels=self.boundary_labels,
+            extra={"open_release_preconditions": list(STAGED_OPEN_RELEASE_PRECONDITIONS)})
+        auth_issues = spm.validate_forward_authorization(
+            auth, stage, forward_input_sha256=parsed["deck_sha256"],
+            forward_uel_sha256=spm.EXPERIMENTAL_RESTART_UEL_SHA256, receipt=receipt,
+            restart_read_step=parsed["restart_read_step"],
+            forward_step_inc_max=parsed["inc_max"],
+            allow_offline_fixture=bool(cfg.get("allow_offline_fixture")),
+            expected_record_count=cfg.get("expected_record_count",
+                                          spm.REGISTERED_COMMITTED_RECORD_COUNT),
+            expected_hold_uel_sha256=expected_hold_uel)
+        if auth_issues:
+            return {"ok": False, "issues": auth_issues}
+        self.forward_authorizations[key] = auth["authorization_sha256"]
+        path = os.path.join(self._staged_workdir(cycle),
+                            "FORWARD_AUTHORIZATION_%s_C%02d.json" % (stage, int(cycle)))
+        _write_json_atomic(path, auth)
+        return {"ok": True, "authorization": auth, "authorization_path": path,
+                "authorization_sha256": auth["authorization_sha256"]}
+
+    def prepare_forward_stage(self, cycle, stage, authorization, cfg=None):
+        """Prepare ONE authorized forward-restart manifest (experimental UEL)."""
+        cfg = self._staged_cfg(cfg)
+        machine = self._machine(cycle)
+        if stage not in (spm.STAGE_FORWARD_DC, spm.STAGE_FORWARD_SOLVE):
+            return {"ok": False, "issues": [{"category": spm.CAT_UNREGISTERED_STAGE,
+                                             "detail": "%r is not a forward stage" % (stage,)}]}
+        kind = spm.STAGE_SPEC[stage]["job_kind"]
+        slot = spm.STAGE_SPEC[stage]["slot"]
+        if not isinstance(authorization, dict) or not authorization:
+            return {"ok": False, "stage": stage, "slot": slot,
+                    "issues": [{"category": spm.CAT_FORWARD_WITHOUT_HOLD_RECEIPT,
+                                "detail": "forward stage %s requires an authenticated "
+                                          "authorization derived from an ACCEPTED terminal "
+                                          "hold receipt" % stage}]}
+        prepared_cfg = dict(cfg)
+        if "hold_acceptance_receipt" not in prepared_cfg:
+            prepared_cfg["hold_acceptance_receipt"] = machine.hold_acceptance_receipt
+        res = self.prepare_phase_slot(
+            cycle, {"slot": slot, "kind": kind, "phase": ce.PHASE_FORWARD},
+            prepare_config=prepared_cfg, forward_authorization=authorization)
+        if not res.get("ok"):
+            return {"ok": False, "issues": res.get("issues"),
+                    "stage": stage, "slot": slot}
+        machine.transition(stage, spm.STAGE_STATE_PREPARED,
+                           {"manifest": res["manifest_path"]})
+        return res
+
+    # ---- submission / harvest -------------------------------------------
+    def submit_staged_stage(self, cycle, stage, manifest_path):
+        """Submit ONE staged PBS stage exactly once (fail-closed)."""
+        machine = self._machine(cycle)
+        spec = spm.STAGE_SPEC.get(stage)
+        if not spec or not spec["launch"]:
+            raise spm.StagedPhaseError(spm.CAT_UNREGISTERED_STAGE,
+                                       "stage %r is not a PBS launch stage" % (stage,))
+        if machine.attempts[stage] >= 1:
+            raise spm.StagedPhaseError(
+                spm.CAT_DUPLICATE_EXECUTION_ATTEMPT,
+                "duplicate execution attempt refused for stage %s (attempts=%d, "
+                "state=%s); reconcile the existing job, never resubmit"
+                % (stage, machine.attempts[stage], machine.state[stage]))
+        if machine.state[stage] != spm.STAGE_STATE_PREPARED:
+            raise spm.StagedPhaseError(
+                spm.CAT_UNREGISTERED_STAGE,
+                "stage %s is %s: only a PREPARED stage may be submitted"
+                % (stage, machine.state[stage]))
+        if spec["requires_hold_acceptance"] and not machine.forward_authorized_state():
+            raise spm.StagedPhaseError(
+                spm.CAT_FORWARD_WITHOUT_HOLD_RECEIPT,
+                "forward stage %s refused: no ACCEPTED terminal hold receipt" % stage)
+        machine.record_attempt(stage)  # duplicate execution attempts refused here
+        rec = self.submit(manifest_path, self._stage_key(cycle, stage), spec["job_kind"])
+        job_id = spm.validate_submission_receipt(rec, stage=stage)
+        machine.transition(stage, spm.STAGE_STATE_SUBMITTED, {"pbs_job_id": job_id})
+        machine.pbs_job_ids[stage] = job_id
+        return rec
+
+    def harvest_staged_stage(self, cycle, stage, pbs_job_id):
+        machine = self._machine(cycle)
+        rec = self.harvest(pbs_job_id)
+        if machine.state[stage] != spm.STAGE_STATE_SUBMITTED:
+            raise spm.StagedPhaseError(spm.CAT_UNREGISTERED_STAGE,
+                                       "stage %s is not SUBMITTED" % stage)
+        machine.transition(stage, spm.STAGE_STATE_COMPLETED, {"harvest": True})
+        return rec
+
+    def _await_stage(self, pbs_job_id):
+        rec = self.poll(pbs_job_id)
+        if rec.get("job_state") not in ("F", "COMPLETED"):
+            raise RuntimeError("STAGED_STAGE_NOT_COMPLETED: %s -> %r"
+                               % (pbs_job_id, rec.get("job_state")))
+        return rec
+
+    # ---- full staged cycle ----------------------------------------------
+    def run_staged_cycle(self, cycle, prepare_config=None):
+        """Drive HOLD_DC -> HOLD_SOLVE -> gate -> FWD_DC -> FWD_SOLVE, fail-closed."""
+        cfg = dict(self.prepare_config)
+        cfg.update(prepare_config or {})
+        result = {
+            "record": spm.RECORD_STAGED_CYCLE,
+            "operation_id": "A5_CASE3_STAGED_BACKEND_INTEGRATION_V6",
+            "campaign_id": self.env["campaign_id"],
+            "cycle": int(cycle),
+            "configuration": self.staged_configuration,
+            "ok": False,
+            "stages": {},
+            "issues": [],
+            "boundary_labels": dict(self.boundary_labels),
+            "evidence_class": cfg.get("evidence_class", spm.EVIDENCE_CLASS_OFFLINE_FIXTURE),
+            "pbs_authorized": 0,
+            "pbs_consumed": 0,
+            "physical_release_authorized": False,
+            "production_uel_replacement_authorized": False,
+        }
+
+        def finish():
+            if self.machine is not None:
+                result["machine"] = self.machine.to_dict()
+            path = os.path.join(self._staged_workdir(cycle),
+                                "STAGED_CYCLE_C%02d.json" % int(cycle))
+            _write_json_atomic(path, result)
+            result["record_path"] = path
+            result["record_sha256"] = file_sha256(path)
+            return result
+
+        try:
+            spm.refuse_combined_architecture(self.env["hold_architecture"])
+            machine = self._machine(cycle)
+            prep = self.prepare_staged_hold_stages(cycle, cfg)
+            if not prep.get("ok"):
+                result["issues"] = prep.get("issues") or []
+                return finish()
+            fwd_deck = prep["forward_deck"]["deck_path"]
+            result["forward_deck"] = prep["forward_deck"]
+            # --- stage 1/2: hold datacheck + hold solve --------------------
+            for stage in (spm.STAGE_HOLD_DC, spm.STAGE_HOLD_SOLVE):
+                sres = prep["slots"][stage]
+                sub = self.submit_staged_stage(cycle, stage, sres["manifest_path"])
+                self._await_stage(sub["pbs_job_id"])
+                harv = self.harvest_staged_stage(cycle, stage, sub["pbs_job_id"])
+                ok_key = "datacheck_passed" if stage == spm.STAGE_HOLD_DC else "solve_completed"
+                rec = self._stage_receipt(cycle, stage,
+                                          "PASSED" if harv.get(ok_key) else "FAILED",
+                                          manifest_path=sres["manifest_path"],
+                                          pbs_job_id=sub["pbs_job_id"])
+                self.stage_records[stage] = rec
+                result["stages"][stage] = rec
+                if not harv.get(ok_key):
+                    result["issues"] = [{"category": "MISSING_EXECUTION_EVIDENCE",
+                                         "detail": "%s did not pass: %s"
+                                                   % (stage, harv.get("reason"))}]
+                    machine.transition(stage, spm.STAGE_STATE_REFUSED, {"reason": "failed"})
+                    return finish()
+                if stage == spm.STAGE_HOLD_SOLVE:
+                    result["hold_record"] = {k: v for k, v in harv.items()
+                                             if k != "artifact_paths"}
+                else:
+                    machine.transition(stage, spm.STAGE_STATE_ACCEPTED, {"datacheck": "PASS"})
+            # --- stage 3: terminal hold gate -------------------------------
+            gate = self.evaluate_terminal_hold_gate(
+                cycle, result["hold_record"],
+                hold_pbs_job_id=self.machine.pbs_job_ids[spm.STAGE_HOLD_SOLVE],
+                hold_manifest_path=prep["slots"][spm.STAGE_HOLD_SOLVE]["manifest_path"],
+                hold_input_sha256=prep["slots"][spm.STAGE_HOLD_SOLVE]["input_deck_sha256"],
+                forward_deck_path=fwd_deck, cfg=cfg,
+                issued_at_utc=cfg.get("gate_issued_at_utc"))
+            result["stages"][spm.STAGE_HOLD_GATE] = {
+                "receipt_sha256": gate["receipt_sha256"],
+                "receipt_path": gate.get("receipt_path"),
+                "status": "PASS" if gate["ok"] else "FAIL",
+            }
+            if not gate["ok"]:
+                result["issues"] = gate["issues"]
+                result["hold_acceptance_receipt"] = gate["receipt"]
+                return finish()
+            result["hold_acceptance_receipt_sha256"] = gate["receipt_sha256"]
+            # --- stage 4/5: authorized forward restart ---------------------
+            for stage, ok_key in ((spm.STAGE_FORWARD_DC, "datacheck_passed"),
+                                  (spm.STAGE_FORWARD_SOLVE, "solve_completed")):
+                auth = self.authorize_forward_stage(
+                    cycle, stage, receipt=gate["receipt"], forward_deck_path=fwd_deck, cfg=cfg)
+                if not auth.get("ok"):
+                    result["issues"] = auth["issues"]
+                    return finish()
+                fres = self.prepare_forward_stage(cycle, stage, auth["authorization"], cfg)
+                if not fres.get("ok"):
+                    result["issues"] = fres.get("issues") or []
+                    return finish()
+                sub = self.submit_staged_stage(cycle, stage, fres["manifest_path"])
+                self._await_stage(sub["pbs_job_id"])
+                harv = self.harvest_staged_stage(cycle, stage, sub["pbs_job_id"])
+                if cfg.get("require_restore_contract", True):
+                    line = str(harv.get("a6_restore_line", ""))
+                    restored = ("A6-RESTORE: accepted committed snapshot authenticated" in line)
+                    # Agent 6 A6-C07-RC-07: a datacheck may not invoke UEXTERNALDB at
+                    # all, so it is never restoration evidence; the forward SOLVE log
+                    # is the definitive restoration evidence.
+                    not_invoked_ok = (stage == spm.STAGE_FORWARD_DC
+                                      and harv.get("uexternaldb_not_invoked_in_datacheck")
+                                      is True and harv.get("a6_fatal") is not True)
+                    if (not restored and not not_invoked_ok) or harv.get("a6_fatal") is True:
+                        result["issues"] = [{
+                            "category": spm.CAT_MISSING_COMMITTED_HISTORY,
+                            "detail": "forward stage %s produced no authenticated restore "
+                                      "contract evidence (A6-RESTORE line absent or "
+                                      "A6-FATAL reported)" % stage}]
+                        machine.transition(stage, spm.STAGE_STATE_REFUSED,
+                                           {"reason": "restore_contract_missing"})
+                        return finish()
+                    if not_invoked_ok and not restored:
+                        hev = self._stage_receipt(cycle, stage, "EVIDENCE_BOUNDARY",
+                                                 manifest_path=fres["manifest_path"],
+                                                 pbs_job_id=sub["pbs_job_id"])
+                        result.setdefault("evidence_boundaries", []).append({
+                            "stage": stage,
+                            "boundary": "UEXTERNALDB_NOT_INVOKED_IN_DATACHECK",
+                            "note": "datacheck receipt is not restoration evidence "
+                                    "(A6-C07-RC-07)",
+                            "receipt_sha256": hev["receipt_sha256"],
+                        })
+                rec = self._stage_receipt(cycle, stage,
+                                          "PASSED" if harv.get(ok_key) else "FAILED",
+                                          manifest_path=fres["manifest_path"],
+                                          pbs_job_id=sub["pbs_job_id"],
+                                          extra={
+                                              "forward_authorization_sha256":
+                                                  auth["authorization_sha256"],
+                                              "forward_uel_sha256": fres["forward_uel"],
+                                              "hold_acceptance_receipt_sha256":
+                                                  gate["receipt_sha256"],
+                                          })
+                self.stage_records[stage] = rec
+                result["stages"][stage] = rec
+                if not harv.get(ok_key):
+                    result["issues"] = [{"category": "SOLVER_DIVERGENCE",
+                                         "detail": "%s did not pass: %s"
+                                                   % (stage, harv.get("reason"))}]
+                    machine.transition(stage, spm.STAGE_STATE_REFUSED, {"reason": "failed"})
+                    return finish()
+                machine.transition(stage, spm.STAGE_STATE_ACCEPTED, {"stage": "PASS"})
+                if stage == spm.STAGE_FORWARD_SOLVE:
+                    result["terminal_forward_record"] = {k: v for k, v in harv.items()
+                                                         if k != "artifact_paths"}
+            result["ok"] = True
+            result["staged_cycle_accepted"] = True
+            return finish()
+        except spm.StagedPhaseError as exc:
+            result["issues"] = [{"category": exc.category, "detail": exc.detail}]
+            return finish()
+        except (RuntimeError, ManifestValidationError, ValueError) as exc:
+            text = str(exc)
+            cat = spm.CAT_AMBIGUOUS_SUBMISSION_RECEIPT
+            if "SUBMISSION_RECEIPT_AMBIGUOUS" in text:
+                cat = spm.CAT_AMBIGUOUS_SUBMISSION_RECEIPT
+            elif "DUPLICATE" in text:
+                cat = spm.CAT_DUPLICATE_EXECUTION_ATTEMPT
+            elif "EXPERIMENTAL_RESTART_UEL" in text or "UEL_IDENTITY" in text:
+                cat = spm.CAT_MISMATCHED_EXPERIMENTAL_UEL
+            elif "FORWARD_DECK" in text:
+                cat = spm.CAT_INVALID_RESTART_INCREMENT
+            elif "MANIFEST_ARTIFACT" in text or "HASH_MISMATCH" in text or "MANIFEST_" in text:
+                cat = "MISSING_EXECUTION_EVIDENCE"
+            result["issues"] = [{"category": cat, "detail": text}]
+            return finish()
 
 
 def offline_harvest_verification(rec):

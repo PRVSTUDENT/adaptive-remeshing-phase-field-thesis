@@ -1,0 +1,160 @@
+{
+  "record": "C07_CANONICAL_REGISTERED_ACCEPTANCE_DEFINITIONS",
+  "operation_id": "C07_COMMON_COORDINATE_IRREVERSIBILITY_AND_LOCAL_HISTORY_CLOSURE_V3",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "scope": "Registered (frozen) Case 3 acceptance definitions retrieved from the repository. No new threshold is introduced and no existing threshold is relaxed.",
+  "retrieval_method": "Repository text search for the registered numeric gate constants and their implementations (scripts/validation, models/pandey_kumar_mode1/305..312, scripts/state_transfer, docs/validation, configs). SHA-256 of each source is recorded below.",
+  "sources": {
+    "hpc_controller_312": {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/hpc_controller.py",
+      "sha256": "3AF896D4C27913F4BEFC5A8AB7D8F242951F428B1BE504C1E28B2420509D9192",
+      "exists": true
+    },
+    "stage_l_full_scale": {
+      "path": "models/pandey_kumar_mode1/305_method_c_case3_stage_l_full_scale/stage_l_full_scale.py",
+      "sha256": "757A68BDF2694917D6B3176B83FD4E1E1BDAE02BF4579DAF74D45D8EB1870D74",
+      "exists": true
+    },
+    "audit_n1_res_1427007": {
+      "path": "scripts/validation/audit_n1_res_1427007_streaming.py",
+      "sha256": "7EC574B884B43E78C3502317DA000636AE11914A36EEC1FD2B64E2D29969F5C5",
+      "exists": true
+    },
+    "audit_n2_res_presolve": {
+      "path": "scripts/validation/audit_n2_res_g01_to_g05_presolve.py",
+      "sha256": "862ACAA5BDF9284D65598A239ED20777C24FCEA55A92A96B415B1C362762DF3F",
+      "exists": true
+    },
+    "audit_n2_res_streaming": {
+      "path": "scripts/validation/audit_n2_res_streaming.py",
+      "sha256": "044FC97C3C0FE7C95E290839D79C284FD77C0AC3120FB6B77DB018B523E499A5",
+      "exists": true
+    },
+    "stage_c2_2_specification": {
+      "path": "scripts/state_transfer/stage_c2_2_specification.py",
+      "sha256": "6BE704C95D45877C01B22D153631A4403F8F3EC534ED1053B71C0ABE93DD8E03",
+      "exists": true
+    },
+    "n2_n3_readiness_report": {
+      "path": "docs/validation/METHOD_C_CASE3_PKG312_N2_N3_READINESS_REPORT.md",
+      "sha256": "296370435D6035B1F61116DACB2A4497BC46535EFC4B2F55875826AB3541A275",
+      "exists": true
+    },
+    "c06_energy_continuity": {
+      "path": "results/validation/case3_orchestration/agent1_c07/C06_ENERGY_CONTINUITY_1428721.json",
+      "sha256": "09659A6A46BCDD79108E6A5EA3E55AA6576B82B4844A51A64F1FDA0462ADB896",
+      "exists": true
+    },
+    "c06_solve_receipt": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C06_SOLVE_RECEIPT.json",
+      "sha256": "9929EC74FEB36A021040AAA009AA640C44A153F8E2A8359A20DF4F82D456A20C",
+      "exists": true
+    }
+  },
+  "dimensionless_damage_irreversibility_threshold": {
+    "value": 1e-07,
+    "units": "dimensionless (phase-field damage d in [0, 1])",
+    "comparison_operator": "delta_d = d_receiver(x) - d_donor(x) >= -1e-7 at identical physical coordinates x",
+    "violation_definition": "delta_d < -1e-7",
+    "field_and_evaluation": "d_receiver and d_donor are the continuous finite-element fields obtained from the element shape functions and the stored nodal damage values (Q4 isoparametric inverse map; T3 barycentric). Registered sample sets: (1) all donor phase nodes, (2) all receiver phase nodes, (3) all receiver Gauss points (Q4 2x2, T3 1-point centroid), (4) 3x3 interior samples (xi,eta in {-0.6, 0, 0.6}) of every receiver element with max nodal d > 0.05 plus 4 barycentric samples per such triangle.",
+    "registered_implementations": [
+      {
+        "source": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/hpc_controller.py",
+        "sha256": "3AF896D4C27913F4BEFC5A8AB7D8F242951F428B1BE504C1E28B2420509D9192",
+        "symbol": "FROZEN_ACC['common_point_healing_max'] = 1.0e-7 (L83); FROZEN_ACC['damage_feasibility_tolerance'] = 1.0e-7 (L82); L627: if min_d_vs_mapped < -acc['common_point_healing_max'] or min_dd_prev < -acc['common_point_healing_max']: violation"
+      },
+      {
+        "source": "models/pandey_kumar_mode1/305_method_c_case3_stage_l_full_scale/stage_l_full_scale.py",
+        "sha256": "757A68BDF2694917D6B3176B83FD4E1E1BDAE02BF4579DAF74D45D8EB1870D74",
+        "symbol": "audit_common_point_transfer_irreversibility(..., tol=1.0e-7, wake_threshold=0.05) L1277-1407; _eval_fe_field_at_points L1182-1274; violation iff diff < -tol; common_point_irreversibility_pass iff overall_min_diff_recv_minus_donor >= -tol"
+      },
+      {
+        "source": "scripts/validation/audit_n1_res_1427007_streaming.py",
+        "sha256": "7EC574B884B43E78C3502317DA000636AE11914A36EEC1FD2B64E2D29969F5C5",
+        "symbol": "common_point_no_healing_vs_donor L201-214: diff = r_eval - donor_d_eval; violations_below_neg_1e7 = sum(diff < -1.0e-7); passes_1e7_gate = diff[idx_min] >= -1.0e-7"
+      },
+      {
+        "source": "scripts/validation/audit_n2_res_g01_to_g05_presolve.py",
+        "sha256": "862ACAA5BDF9284D65598A239ED20777C24FCEA55A92A96B415B1C362762DF3F",
+        "symbol": "prospective_cycle2_n2_res_acceptance_gates['common_point_no_healing_tolerance'] = 1e-7 (L376)"
+      }
+    ]
+  },
+  "history_projection_bounds_criteria": {
+    "non_negativity_bound": {
+      "value": 0.0,
+      "units": "MPa (= mJ/mm^3 = kN/mm^2, the UEL driving-history field H)",
+      "definition": "H >= 0 everywhere; violation iff H < 0",
+      "sources": [
+        {
+          "source": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+          "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+          "symbol": "phase UEL JTYPE=1/3: HIST = SV_H_TRIAL(PHYSIDX,KPT); phase equation uses TWO*HIST as the driving term (f42_mixed_uel.for L335-347); H is a max-type history updated only upwards"
+        },
+        {
+          "source": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+          "sha256": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1",
+          "symbol": "transfer_gp_history limiter_mode='convex_clamp': H_final = max(0, min(max_k H_k, max(min_k H_k, H_raw)))"
+        }
+      ]
+    },
+    "projection_bounds_criterion": {
+      "value": null,
+      "definition": "No numeric threshold is registered for history projection. The registered operator property is convex_clamp: the reconstructed receiver GP history must lie inside [min_k H_k, max_k H_k] of the containing donor element's Gauss-point values, followed by a non-negativity floor max(0, .). Violation counts: n below donor min = 0 and n above donor max = 0. The arithmetic-mean operator used for T3 receiver elements satisfies the same range property identically.",
+      "units": "MPa",
+      "registered_tolerance_value": null,
+      "registry_status": "OPERATOR_PROPERTY_NOT_A_NUMERIC_THRESHOLD"
+    },
+    "separate_dimensional_history_tolerance": {
+      "value": 1e-12,
+      "units": "MPa (the H field unit)",
+      "comparison_operator": "min over receiver GPs of (H_committed(t) - H_committed(t-1)) >= -1e-12",
+      "scope": "Intra-job history monotonicity between consecutive accepted committed increments on the same mesh. It is a consumption invariant of the frozen UEL, not a cross-mesh transfer or projection tolerance.",
+      "sources": [
+        {
+          "source": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/hpc_controller.py",
+          "sha256": "3AF896D4C27913F4BEFC5A8AB7D8F242951F428B1BE504C1E28B2420509D9192",
+          "symbol": "L621: if min_dh < -1.0e-12: reasons.append('History decrease violation ...')"
+        },
+        {
+          "source": "scripts/validation/audit_n1_res_1427007_streaming.py",
+          "sha256": "7EC574B884B43E78C3502317DA000636AE11914A36EEC1FD2B64E2D29969F5C5",
+          "symbol": "L403-406: min_dh = min(h_comm[gk] - h_prev[gk]); if min_dh < -1e-12: all_hist_ok = False"
+        },
+        {
+          "source": "docs/validation/METHOD_C_CASE3_PKG312_N2_N3_READINESS_REPORT.md",
+          "sha256": "296370435D6035B1F61116DACB2A4497BC46535EFC4B2F55875826AB3541A275",
+          "symbol": "history monotonicity (dH >= -1e-12), mapped irreversibility (<= 1e-7)"
+        }
+      ]
+    },
+    "registered_numeric_history_tolerance_for_transfer_difference": {
+      "value": null,
+      "registry_status": "NOT_REGISTERED",
+      "statement": "No numeric tolerance in MPa is registered anywhere in the frozen Case 3 gate code for the receiver-minus-donor history transfer difference. Therefore the dimensionless 1e-7 damage tolerance must NOT be applied as an interchangeable MPa tolerance to history differences, and no MPa threshold may be invented. History transfer acceptance must be reported as (i) non-negativity, (ii) containment inside the containing donor element GP range, and (iii) separately the raw-reconstruction difference for reconciliation against the registered intra-job tolerance -1e-12 MPa, referenced explicitly."
+    }
+  },
+  "other_related_registered_numbers_NOT_interchangeable": {
+    "phase_stationarity_inf_max_kNmm": 1e-06,
+    "projection_residual_inf_max_kNmm": 1e-06,
+    "mechanical_free_dof_inf_max_kN": 1e-07,
+    "mechanical_dirichlet_rf_inf_max_kN": 1e-07,
+    "mechanical_rp_coupling_abs_max_kN": 1e-07,
+    "mpc_kinematic_error_max_mm": 1e-12,
+    "damage_feasibility_tolerance": 1e-07,
+    "hold_force_rel_pct_max": 5.0,
+    "hold_u2_err_max_mm": 1e-06,
+    "note": "All values from hpc_controller.FROZEN_ACC (L75-86). Note that 1e-7 and 1e-12 each appear in several distinct unit systems (dimensionless damage, kN residual, kN*mm stationarity, mm MPC error, MPa history). Only the same field in the same units may be compared against the same registered number."
+  },
+  "legacy_non_applicable": {
+    "stage_c2_2_HEALING_TOLERANCE": {
+      "value": 1e-06,
+      "source": "scripts/state_transfer/stage_c2_2_specification.py",
+      "sha256": "6BE704C95D45877C01B22D153631A4403F8F3EC534ED1053B71C0ABE93DD8E03",
+      "status": "LEGACY_STAGE_C2_2_SOLVER_SPECIFICATION_NOT_THE_CURRENT_1e-7_GATE"
+    },
+    "scripts_remeshing_healing_tolerance_zero": "Several older package builders record 'healing_tolerance': 0 (strict zero-healing); these are historical package manifests, not the current Case 3 (REV312) 1e-7 gate."
+  },
+  "verdict": "RETRIEVED: dimensionless damage irreversibility threshold 1e-7 (d, dimensionless); history criteria = non-negativity H >= 0 (MPa), convex-clamp containment inside the containing donor element GP range (no numeric value), and a separate dimensional intra-job history monotonicity tolerance -1e-12 MPa; no MPa tolerance is registered for the transfer difference; no threshold invented, none relaxed."
+}

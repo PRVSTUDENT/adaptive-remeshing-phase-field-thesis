@@ -1,0 +1,45 @@
+{
+  "record": "C07_GP_HISTORY_SERIALIZED_BOUNDARY_CHECK",
+  "operation_id": "C07_COMMON_COORDINATE_IRREVERSIBILITY_AND_LOCAL_HISTORY_CLOSURE_V3",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "source_table": {
+    "path": "results/validation/case3_orchestration/agent1_c07/C07_GP_HISTORY_PROJECTION_DECOMPOSITION.csv.gz",
+    "sha256": "1462648F0B63FABB5A605FD148E127A33CC61ED950CE8A09C55CC85F8B92B02C"
+  },
+  "n_points": 64149,
+  "stored_value_containment_in_containing_donor_element_gp_range": {
+    "n_stored_below_donor_gp_min": 2398,
+    "max_deficit_below_donor_gp_min_MPa": 2.4999999936881068e-06,
+    "n_stored_above_donor_gp_max": 2233,
+    "max_excess_above_donor_gp_max_MPa": 4.9999999873762135e-06,
+    "n_below_with_deficit_gt_1e-7_MPa": 44,
+    "n_above_with_excess_gt_1e-7_MPa": 72,
+    "n_below_with_deficit_gt_1e-6_MPa": 3,
+    "n_above_with_excess_gt_1e-6_MPa": 8,
+    "n_below_with_deficit_le_1e-7_MPa": 2354,
+    "n_above_with_excess_le_1e-7_MPa": 2161,
+    "csv_roundtrip_note": "counts use a 1e-12 MPa dead band on the per-point table written with %.10g; the exact-value counts computed in the main audit from the parsed deck are 2431 below / 2249 above.",
+    "interpretation": "The exact (unrounded) reconstruction is inside the containing donor element GP range for every mapped point (0 violations). The stored text values (%14.7e) are the rounded copies; values sitting exactly on a donor min/max boundary can round one formatting ULP outside it. The recorded deficits/excesses are at that ULP level, i.e. formatting quantisation, not out-of-range physical history."
+  },
+  "stored_vs_reconstructed_limited_value": {
+    "max_abs_diff_MPa": 5.000000001587068e-06,
+    "n_points_diff_gt_1e-7_MPa": 842,
+    "n_points_diff_gt_1e-6_MPa": 67,
+    "formatted_half_ulp_bound_at_229p9MPa": 5e-06
+  },
+  "stored_zero_history_points": [
+    {
+      "elem": 16256,
+      "gp": 1,
+      "etype": "tri",
+      "clamp_reason": "UNMAPPED_NO_DONOR"
+    }
+  ],
+  "limiter_effect_from_table": {
+    "n": 17074,
+    "max_reduction": 39.798115429999996,
+    "max_raise": 42.53557798
+  },
+  "verdict": "STORE-LEVEL CONTAINMENT HOLDS UP TO ONE FORMATTING ULP; no physical out-of-range history value; the only stored zero history value is element 16256 GP 1 (unmapped triangle, see C07_TRIANGLE_16256_LOCAL_MAPPING_AUDIT.json)"
+}

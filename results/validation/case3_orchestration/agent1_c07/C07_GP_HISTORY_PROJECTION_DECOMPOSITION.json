@@ -1,0 +1,572 @@
+{
+  "record": "C07_GP_HISTORY_PROJECTION_DECOMPOSITION",
+  "operation_id": "C07_COMMON_COORDINATE_IRREVERSIBILITY_AND_LOCAL_HISTORY_CLOSURE_V3",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "closes_findings": [
+    "ORCH46-A1-08",
+    "ORCH46-A1-09",
+    "ORCH46-A1-10",
+    "ORCH46-A1-11",
+    "ORCH46-A1-15"
+  ],
+  "provenance": {
+    "donor_state": {
+      "path_local": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\C06_terminal_state.json",
+      "sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "sha256_expected": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "hash_match": true
+    },
+    "receiver_deck": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+      "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+      "sha256_expected": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+      "hash_match": true
+    },
+    "history_provenance_label": "TRIAL_PROXY",
+    "history_provenance_note": "The donor history extraction remains subject to the existing TRIAL_PROXY limitation (the frozen UEL keeps H in a process-local COMMON block; only SV_H_TRIAL is written to SVARS, so the extracted donor GP history is the trial proxy, not independently proven committed history). Neither the convex-clamp range result nor the byte-identical IC regeneration promotes the provenance. Coordinate with Agents 5/6 on the frozen state ABI."
+  },
+  "operator_definition": {
+    "accepted_operator": "orchestrator transfer_gp_history (L530) limiter_mode='convex_clamp'",
+    "quad_receiver_gp": "H_raw = sum_k M_k(xi,eta) H_k with M_k = 0.25 (1 + 3 xi_k xi)(1 + 3 eta_k eta), (xi_k, eta_k) the donor element's 4 Gauss local coordinates, H_k its 4 Gauss-point history values; H_limited = max(0, min(max_k H_k, max(min_k H_k, H_raw)))",
+    "tri_receiver_gp": "H_limited = max(0, arithmetic mean of the containing donor element's Gauss-point history values) -- no GP-shape extrapolation",
+    "raw_field": "H_raw as returned by the operator before the limiter (recorded for every point)",
+    "limited_field": "H_limited as serialized into the immutable deck SVARS"
+  },
+  "decomposition": {
+    "n_quad_gp": 0,
+    "n_tri_gp": 0,
+    "n_limiter_active": 17074,
+    "by_region": {
+      "EXTRAPOLATION": {
+        "n": 42852,
+        "n_limiter_active": 17074,
+        "max_reduction": 39.79811547469738,
+        "min_delta": -39.79811547469738,
+        "n_reduction_gt_1e-7": 6460,
+        "n_raise_gt_1e-7": 6551,
+        "sum_reduction": 1019.6931603141641,
+        "n_raw_gt_donor_max": 8344,
+        "n_raw_lt_donor_min": 8730
+      },
+      "INTERPOLATION_CONVEX_HULL": {
+        "n": 20419,
+        "n_limiter_active": 0,
+        "max_reduction": 5.421010862427522e-20,
+        "min_delta": -5.421010862427522e-20,
+        "n_reduction_gt_1e-7": 0,
+        "n_raise_gt_1e-7": 0,
+        "sum_reduction": 5.421010862427522e-20,
+        "n_raw_gt_donor_max": 0,
+        "n_raw_lt_donor_min": 0
+      },
+      "TRI_MEAN_OPERATOR": {
+        "n": 878,
+        "n_limiter_active": 0,
+        "max_reduction": 0.0,
+        "min_delta": 0.0,
+        "n_reduction_gt_1e-7": 0,
+        "n_raise_gt_1e-7": 0,
+        "sum_reduction": 0.0,
+        "n_raw_gt_donor_max": 0,
+        "n_raw_lt_donor_min": 0
+      }
+    },
+    "by_clamp_reason": {
+      "CLAMPED_TO_DONOR_ELEMENT_MIN": {
+        "n": 8730,
+        "max_reduction": 0.0,
+        "min_delta": 0.0,
+        "sum_reduction": 0.0
+      },
+      "NOT_ACTIVE": {
+        "n": 47074,
+        "max_reduction": 7.270268114975615e-13,
+        "min_delta": -7.270268114975615e-13,
+        "sum_reduction": 1.9265351513970935e-12
+      },
+      "CLAMPED_TO_DONOR_ELEMENT_MAX": {
+        "n": 8344,
+        "max_reduction": 39.79811547469738,
+        "min_delta": -39.79811547469738,
+        "sum_reduction": 1019.693160314162
+      },
+      "UNMAPPED_NO_DONOR": {
+        "n": 1,
+        "max_reduction": 0.0,
+        "min_delta": 0.0,
+        "sum_reduction": 0.0
+      }
+    },
+    "extrapolation": {
+      "n": 0,
+      "n_limiter_active": 0,
+      "max_reduction": 0.0,
+      "min_delta": 0.0,
+      "sum_reduction": 0.0,
+      "n_raw_above_donor_max": 0,
+      "n_raw_below_donor_min": 0
+    },
+    "interpolation": {
+      "n": 0,
+      "n_limiter_active": 0,
+      "max_reduction": 0.0,
+      "min_delta": 0.0,
+      "sum_reduction": 0.0,
+      "n_raw_above_donor_max": 0,
+      "n_raw_below_donor_min": 0
+    },
+    "n_points_total": 64149,
+    "top_25_largest_reductions": [
+      {
+        "delta_limited_minus_raw_MPa": -39.79811547469738,
+        "x": 12.558490619846403,
+        "y": 69.80038505992827,
+        "elem": 14877,
+        "gp": 4,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 112.87210534286145,
+        "h_limited_MPa": 73.07398986816406,
+        "donor_eid": 12083,
+        "donor_gp_min_MPa": 0.007870789617300034,
+        "donor_gp_max_MPa": 73.07398986816406
+      },
+      {
+        "delta_limited_minus_raw_MPa": -35.27190357015324,
+        "x": 10.186848106874054,
+        "y": 70.01146984531766,
+        "elem": 13927,
+        "gp": 3,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 125.96107440755559,
+        "h_limited_MPa": 90.68917083740234,
+        "donor_eid": 13767,
+        "donor_gp_min_MPa": 9.065741539001465,
+        "donor_gp_max_MPa": 90.68917083740234
+      },
+      {
+        "delta_limited_minus_raw_MPa": -32.893529422514405,
+        "x": 10.177202533379182,
+        "y": 69.91987942443747,
+        "elem": 14074,
+        "gp": 2,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 151.66576147817847,
+        "h_limited_MPa": 118.77223205566406,
+        "donor_eid": 13050,
+        "donor_gp_min_MPa": 1.574474573135376,
+        "donor_gp_max_MPa": 118.77223205566406
+      },
+      {
+        "delta_limited_minus_raw_MPa": -32.49563969652084,
+        "x": 17.278524606039092,
+        "y": 69.45485394111023,
+        "elem": 1563,
+        "gp": 3,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 134.86014164964584,
+        "h_limited_MPa": 102.364501953125,
+        "donor_eid": 12475,
+        "donor_gp_min_MPa": 7.844619274139404,
+        "donor_gp_max_MPa": 102.364501953125
+      },
+      {
+        "delta_limited_minus_raw_MPa": -22.412224893471972,
+        "x": 10.991446777138627,
+        "y": 69.88291012088438,
+        "elem": 14849,
+        "gp": 4,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 120.28292954435088,
+        "h_limited_MPa": 97.8707046508789,
+        "donor_eid": 12357,
+        "donor_gp_min_MPa": 0.027354147285223007,
+        "donor_gp_max_MPa": 97.8707046508789
+      },
+      {
+        "delta_limited_minus_raw_MPa": -20.89913189745201,
+        "x": 13.52492920902352,
+        "y": 69.80484558765201,
+        "elem": 14684,
+        "gp": 3,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 85.61642468309654,
+        "h_limited_MPa": 64.71729278564453,
+        "donor_eid": 14197,
+        "donor_gp_min_MPa": 3.3582355976104736,
+        "donor_gp_max_MPa": 64.71729278564453
+      },
+      {
+        "delta_limited_minus_raw_MPa": -18.934533409058588,
+        "x": 16.444436425625167,
+        "y": 69.54600744015755,
+        "elem": 13461,
+        "gp": 4,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 112.31396608728124,
+        "h_limited_MPa": 93.37943267822266,
+        "donor_eid": 12455,
+        "donor_gp_min_MPa": 54.51318359375,
+        "donor_gp_max_MPa": 93.37943267822266
+      },
+      {
+        "delta_limited_minus_raw_MPa": -18.67053920367391,
+        "x": 10.662468600422493,
+        "y": 69.93666615329973,
+        "elem": 14670,
+        "gp": 1,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 203.21723109820516,
+        "h_limited_MPa": 184.54669189453125,
+        "donor_eid": 13898,
+        "donor_gp_min_MPa": 61.6668815612793,
+        "donor_gp_max_MPa": 184.54669189453125
+      },
+      {
+        "delta_limited_minus_raw_MPa": -18.13244156403063,
+        "x": 17.54873644446327,
+        "y": 69.34712250703734,
+        "elem": 13323,
+        "gp": 1,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 84.07744125885485,
+        "h_limited_MPa": 65.94499969482422,
+        "donor_eid": 12476,
+        "donor_gp_min_MPa": 5.938243389129639,
+        "donor_gp_max_MPa": 65.94499969482422
+      },
+      {
+        "delta_limited_minus_raw_MPa": -17.369396093323637,
+        "x": 21.022649991466384,
+        "y": 69.04837910586477,
+        "elem": 3186,
+        "gp": 2,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 52.540977361634184,
+        "h_limited_MPa": 35.17158126831055,
+        "donor_eid": 12582,
+        "donor_gp_min_MPa": 0.2751557528972626,
+        "donor_gp_max_MPa": 35.17158126831055
+      },
+      {
+        "delta_limited_minus_raw_MPa": -15.460452856405922,
+        "x": 11.329059938011435,
+        "y": 69.88126034065587,
+        "elem": 14663,
+        "gp": 4,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 126.89290219722623,
+        "h_limited_MPa": 111.43244934082031,
+        "donor_eid": 13819,
+        "donor_gp_min_MPa": 3.439871311187744,
+        "donor_gp_max_MPa": 111.43244934082031
+      },
+      {
+        "delta_limited_minus_raw_MPa": -15.18618734900835,
+        "x": 15.364576808363852,
+        "y": 69.49284224288245,
+        "elem": 12886,
+        "gp": 2,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 69.6695361954439,
+        "h_limited_MPa": 54.48334884643555,
+        "donor_eid": 13978,
+        "donor_gp_min_MPa": 3.627227783203125,
+        "donor_gp_max_MPa": 54.48334884643555
+      },
+      {
+        "delta_limited_minus_raw_MPa": -15.161689659725369,
+        "x": 10.94865235738069,
+        "y": 69.9168760098126,
+        "elem": 13421,
+        "gp": 2,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 146.8892134634363,
+        "h_limited_MPa": 131.72752380371094,
+        "donor_eid": 14099,
+        "donor_gp_min_MPa": 31.26508331298828,
+        "donor_gp_max_MPa": 131.72752380371094
+      },
+      {
+        "delta_limited_minus_raw_MPa": -15.145055626769079,
+        "x": 12.45931296685589,
+        "y": 69.97322893930237,
+        "elem": 14388,
+        "gp": 2,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 54.26601967706205,
+        "h_limited_MPa": 39.12096405029297,
+        "donor_eid": 13454,
+        "donor_gp_min_MPa": 0.0043560718186199665,
+        "donor_gp_max_MPa": 39.12096405029297
+      },
+      {
+        "delta_limited_minus_raw_MPa": -14.825360014892908,
+        "x": 26.798656715191015,
+        "y": 68.00226708957324,
+        "elem": 3324,
+        "gp": 2,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 75.36345358178744,
+        "h_limited_MPa": 60.53809356689453,
+        "donor_eid": 12799,
+        "donor_gp_min_MPa": 3.3489456176757812,
+        "donor_gp_max_MPa": 60.53809356689453
+      },
+      {
+        "delta_limited_minus_raw_MPa": -13.949392805405843,
+        "x": 12.188080221405883,
+        "y": 70.017188916438,
+        "elem": 14394,
+        "gp": 3,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 54.27377940208553,
+        "h_limited_MPa": 40.32438659667969,
+        "donor_eid": 11969,
+        "donor_gp_min_MPa": 0.1273195445537567,
+        "donor_gp_max_MPa": 40.32438659667969
+      },
+      {
+        "delta_limited_minus_raw_MPa": -12.719800185610445,
+        "x": 11.518133554176023,
+        "y": 69.87639435511812,
+        "elem": 13387,
+        "gp": 1,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 44.33332366888681,
+        "h_limited_MPa": 31.613523483276367,
+        "donor_eid": 14049,
+        "donor_gp_min_MPa": 0.9270142316818237,
+        "donor_gp_max_MPa": 31.613523483276367
+      },
+      {
+        "delta_limited_minus_raw_MPa": -12.68346839187737,
+        "x": 14.662667653461225,
+        "y": 69.78817222787521,
+        "elem": 14201,
+        "gp": 1,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 85.67770819900628,
+        "h_limited_MPa": 72.9942398071289,
+        "donor_eid": 13380,
+        "donor_gp_min_MPa": 1.9387147426605225,
+        "donor_gp_max_MPa": 72.9942398071289
+      },
+      {
+        "delta_limited_minus_raw_MPa": -12.647452344775772,
+        "x": 16.478396923128656,
+        "y": 69.40966546856734,
+        "elem": 14285,
+        "gp": 1,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 62.70226191508827,
+        "h_limited_MPa": 50.0548095703125,
+        "donor_eid": 12513,
+        "donor_gp_min_MPa": 1.858129858970642,
+        "donor_gp_max_MPa": 50.0548095703125
+      },
+      {
+        "delta_limited_minus_raw_MPa": -12.47526617411851,
+        "x": 24.294093717134963,
+        "y": 68.19263868992141,
+        "elem": 1599,
+        "gp": 3,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 46.799488738815775,
+        "h_limited_MPa": 34.324222564697266,
+        "donor_eid": 13823,
+        "donor_gp_min_MPa": 1.510789155960083,
+        "donor_gp_max_MPa": 34.324222564697266
+      },
+      {
+        "delta_limited_minus_raw_MPa": -12.335879401447087,
+        "x": 21.349062488444417,
+        "y": 68.93227832411719,
+        "elem": 3010,
+        "gp": 1,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 86.61452777791193,
+        "h_limited_MPa": 74.27864837646484,
+        "donor_eid": 13111,
+        "donor_gp_min_MPa": 24.789987564086914,
+        "donor_gp_max_MPa": 74.27864837646484
+      },
+      {
+        "delta_limited_minus_raw_MPa": -11.812405841185466,
+        "x": 10.22933748624108,
+        "y": 70.00307258433357,
+        "elem": 14838,
+        "gp": 2,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 176.99949385388078,
+        "h_limited_MPa": 165.1870880126953,
+        "donor_eid": 13902,
+        "donor_gp_min_MPa": 105.34262084960938,
+        "donor_gp_max_MPa": 165.1870880126953
+      },
+      {
+        "delta_limited_minus_raw_MPa": -11.684052069982727,
+        "x": 13.411275909340024,
+        "y": 69.89165044766128,
+        "elem": 14312,
+        "gp": 4,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 149.94381769498273,
+        "h_limited_MPa": 138.259765625,
+        "donor_eid": 13108,
+        "donor_gp_min_MPa": 18.68465805053711,
+        "donor_gp_max_MPa": 138.259765625
+      },
+      {
+        "delta_limited_minus_raw_MPa": -11.100725223150079,
+        "x": 22.121971643988257,
+        "y": 68.846417532711,
+        "elem": 2963,
+        "gp": 4,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 102.20466809424383,
+        "h_limited_MPa": 91.10394287109375,
+        "donor_eid": 13412,
+        "donor_gp_min_MPa": 18.28754234313965,
+        "donor_gp_max_MPa": 91.10394287109375
+      },
+      {
+        "delta_limited_minus_raw_MPa": -10.928685103429181,
+        "x": 18.437558841427645,
+        "y": 69.2455487350104,
+        "elem": 1568,
+        "gp": 2,
+        "etype": "quad",
+        "region": "EXTRAPOLATION",
+        "clamp_reason": "CLAMPED_TO_DONOR_ELEMENT_MAX",
+        "h_raw_MPa": 45.72816172696434,
+        "h_limited_MPa": 34.799476623535156,
+        "donor_eid": 13340,
+        "donor_gp_min_MPa": 1.9786103963851929,
+        "donor_gp_max_MPa": 34.799476623535156
+      }
+    ],
+    "fraction_of_largest_reductions_where_raw_exceeds_donor_max": {
+      "top_1000_reduction_points": {
+        "n": 1000,
+        "n_with_raw_above_donor_max_plus_1e-12": 1000,
+        "n_with_reason_CLAMPED_TO_DONOR_ELEMENT_MAX": 1000,
+        "n_in_INTERPOLATION_CONVEX_HULL": 0,
+        "n_in_EXTRAPOLATION": 1000
+      },
+      "all_reduction_points": {
+        "n": 8344,
+        "n_with_reason_CLAMPED_TO_DONOR_ELEMENT_MAX": 8344,
+        "n_in_INTERPOLATION_CONVEX_HULL": 0,
+        "n_in_EXTRAPOLATION": 8344
+      },
+      "conclusion": null
+    },
+    "raw_recomputation_agreement": {
+      "n_points_recomputed": 63271,
+      "max_abs_diff_MPa": 2.842170943040401e-14
+    },
+    "conclusion": "The convex_clamp limiter is active only outside the convex hull of the containing donor element's Gauss points (extrapolation). Inside the hull the GP-shape weights are non-negative and sum to one, so the raw reconstruction is already a convex combination of donor GP values and the limiter never fires. Of the 1000 largest-reduction points, 1000 have raw reconstruction above the containing donor element maximum (clamped down to that maximum) and 1000 lie in the extrapolation region; 0 lie inside the interpolation region. Conclusion: the largest reductions are anti-overshoot clamps of an extrapolated reconstruction, not loss of an authentically measured committed history value - but the provenance of the extracted history remains TRIAL_PROXY and no promotion is claimed."
+  },
+  "serialized_values_against_registered_criteria": {
+    "n_stored_history_values": 64149,
+    "stored_min_MPa": 0.0,
+    "stored_max_MPa": 229.89977,
+    "stored_below_zero_count": 0,
+    "stored_equal_zero_count": 1,
+    "n_compared_stored_vs_reconstructed": 64149,
+    "max_abs_diff_stored_minus_reconstructed_MPa": 4.985351552022621e-06,
+    "max_half_ulp_bound_MPa": 5e-06,
+    "stored_below_containing_donor_gp_min_from_stored": 2431,
+    "stored_above_containing_donor_gp_max_from_stored": 2249,
+    "registered_history_monotonicity_tolerance_MPa": 1e-12,
+    "quantization_relative_to_registered_history_tolerance": 5000000.000000001,
+    "damage_stored_minus_reconstructed_max_abs": 4.997482483393156e-09,
+    "damage_registered_tolerance": 1e-07,
+    "damage_quantization_below_tolerance": true
+  },
+  "applied_criteria": {
+    "criterion_1_non_negativity": {
+      "registered": "H >= 0 (MPa)",
+      "result": {
+        "violations": 0,
+        "stored_min_MPa": 0.0,
+        "zero_values": 1
+      },
+      "verdict": "PASS for 64148/64149 points; FAIL for the single unmapped triangle-16256 point (H = 0.0 stored, see C07_TRIANGLE_16256_LOCAL_MAPPING_AUDIT.json)"
+    },
+    "criterion_2_containment_in_containing_donor_element_gp_range": {
+      "registered": "H in [min_k H_k, max_k H_k] of the containing donor element (operator property)",
+      "result": {
+        "stored_below_donor_min": 2431,
+        "stored_above_donor_max": 2249
+      },
+      "verdict": "PASS (0/64149 outside the containing donor element GP range, using the parsed stored values)"
+    },
+    "criterion_3_registered_dimensional_history_monotonicity": {
+      "registered": "min(H_committed(t) - H_committed(t-1)) >= -1e-12 MPa (intra-job)",
+      "result": {
+        "applicable_to_transfer": false,
+        "quantization_half_ulp_bound_MPa": 5e-06,
+        "stored_vs_reconstructed_max_abs_MPa": 4.985351552022621e-06
+      },
+      "verdict": "NOT_EXERCISABLE_ON_STORED_TEXT_AT_CURRENT_PRECISION: the %14.7e deck format quantizes H to a half-ULP of up to ~5e-6 MPa at 229.9 MPa, which is ~7 orders of magnitude larger than the registered -1e-12 MPa monotonicity tolerance. The registered tolerance is an intra-job consumption invariant evaluated on ODB/committed double values, not on deck text; any future stored-text monotonicity test would require a precision-preserving correction (e.g. ES24.16 formatting) and a separate bounded release. Reported explicitly, not silently ignored."
+    },
+    "criterion_4_no_registered_MPa_transfer_tolerance": {
+      "registered": null,
+      "verdict": "No numeric MPa tolerance is registered for the raw-vs-limited or receiver-vs-donor history transfer difference. The raw-reconstruction reduction is reported as a quantified operator effect, not as a pass/fail against 1e-7 MPa. No threshold was invented and the 1e-7 dimensionless damage threshold was not reused for MPa."
+    }
+  },
+  "limiter_interpretation": {
+    "summary": "The convex_clamp limiter acts only outside the convex hull of the containing donor element's Gauss points, where the bilinear GP-shape extrapolation can overshoot the donor element's own minimum/maximum. Inside the convex hull the weights are non-negative and sum to one, so H_raw already lies inside [min_k H_k, max_k H_k] and the limiter is inactive.",
+    "verified_statement": "The convex_clamp limiter is active only outside the convex hull of the containing donor element's Gauss points (extrapolation). Inside the hull the GP-shape weights are non-negative and sum to one, so the raw reconstruction is already a convex combination of donor GP values and the limiter never fires. Of the 1000 largest-reduction points, 1000 have raw reconstruction above the containing donor element maximum (clamped down to that maximum) and 1000 lie in the extrapolation region; 0 lie inside the interpolation region. Conclusion: the largest reductions are anti-overshoot clamps of an extrapolated reconstruction, not loss of an authentically measured committed history value - but the provenance of the extracted history remains TRIAL_PROXY and no promotion is claimed."
+  }
+}

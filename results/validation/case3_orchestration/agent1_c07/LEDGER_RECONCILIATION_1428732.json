@@ -1,0 +1,131 @@
+{
+  "record_type": "AUDITABLE_RECONCILIATION_EVIDENCE",
+  "record_nature": "APPEND-ONLY reconciliation EVIDENCE artifact only. This is NOT a canonical HPC_JOB_LEDGER.csv / MODE1_EXECUTION_LEDGER.json row, NOT an approval, NOT a reservation, and NOT a submission. It does not edit, append to, or duplicate the canonical ledgers or any script; the canonical append is the coordinator's role and is observed as already committed in the live project_coordination ledgers (see current_ledger_reverification).",
+  "operation_correlation_id": "HND-C22R-C07CLOSE-20261215-001",
+  "generated_offline": true,
+  "no_qsub": true,
+  "no_new_ssh": true,
+  "pbs_consumed_by_this_evidence": 0,
+
+  "job_id": "1428732.mmaster02",
+  "job_name": "C3_PROSP_C07_DC",
+  "pbs_consumed": 1,
+
+  "execution_facts": {
+    "job_state": "F",
+    "exit_status": 0,
+    "pbs_walltime": "00:00:21",
+    "exec_record_wall_s": 18.00820016860962,
+    "cput": "00:00:12",
+    "ncpus": 1,
+    "mem_used_kb": 630820,
+    "mem_requested": "16gb",
+    "queue": "entry_imfdfkmq",
+    "submit_time_server": "Mon Dec 14 21:58:19 2026 (PBS etime) = 2026-12-14T20:58:19Z",
+    "start_time": "Tue Dec 15 01:19:05 2026",
+    "end_time": "Tue Dec 15 01:19:30 2026",
+    "datacheck_banner": "ANALYSIS DATACHECK COMPLETE WITH 12 WARNING MESSAGES ON THE DAT FILE",
+    "error_lines": 0,
+    "warnings": 12,
+    "stdout_tail": "Abaqus JOB C3_PROSP_C07_DC COMPLETED",
+    "unique_accepted_increments_observed": 0,
+    "harvest_verdict": "PASS"
+  },
+
+  "executed_package": "PRE_R2",
+  "executed_package_detail": {
+    "executed_manifest_staged_path": "RUN_DIR/C3_PROSP_C07_AUTHORIZATION.json",
+    "executed_manifest_sha256": "C0AAB3F73293472AF58837F0DB59BC65A2D5473F2899C3C2858B064488731D0D",
+    "executed_pbs_sha256": "CEFBF832E197687D627D0B53014FEE82B8E51621B9296B584B80065E9FCDCF23",
+    "executed_pbs_note": "pre-R2 PBS carrying the hardcoded reservation RES-C3PROSP-C07-DC-325; the corrected binding-consuming R2 PBS (b333914c...) was authored later (2026-12-15 06:50) and was NOT the executed artifact.",
+    "executed_reservation_actually_used": "RES-C3PROSP-C07-DC-325",
+    "deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+    "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "deck_uel_note": "executed datacheck copies are byte-identical (same deck/UEL hashes) to the R2 authorization files; only the execution/governance package (manifest/PBS/reservation handling) differed."
+  },
+
+  "corrected_R2_manifest": {
+    "status": "NOT_EXECUTED_AND_NOT_STAGED",
+    "manifest_file_sha256": "9F765CFD2D4907233295EE423EC53CB7B61B3EEC2D1608D7564389C00C894FB4",
+    "manifest_self_sha256": "B6B25ED254C786EA63EFD35B666D581F821ECF50E91C110192D67B765E813696",
+    "corrected_binding_consuming_pbs_sha256": "B333914C3A4E1390DE0D23A46F1B1D4550DA751B1AB6F872A9A5F06F463ABB4A",
+    "r2_documented_engine_reservation_not_consumed_by_1428732": "RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC",
+    "r2_authorization_flags": "submission_authorized=false, datacheck_authorized=false, solve_authorized=false; authorized_envelope maximum_pbs_submissions=1, maximum_datachecks=1, maximum_forward_solves=0, automatic_retries=0, detector_activations=0; controller acceptance of manifest 9F765CFD... PENDING and cannot be obtained offline.",
+    "supersession_note": "R2 supersedes reviewed manifest C0AAB3F7... and candidate C3_PROSP_C07_AUTHORIZATION.json 4BDD9518...; the superseded C3_PROSP_C07_AUTHORIZATION.json is preserved byte-identical at 4BDD9518B5AD6446695FE8A9F4A3A342A92D5EBECE651342788EF59D274F64A9 and was not edited. R2 was never staged on the cluster and no R2 reservation was consumed by job 1428732."
+  },
+
+  "source_harvest_path": "results/validation/case3_orchestration/agent1_c07/dc_evidence_1428732/C07_DC_1428732_HARVEST.json",
+  "source_harvest_sha256": "B3A68BDA20AD51362951FA4D9836EB3BD3BB0BA785A3D96F66BED24F8CA312CD",
+  "corroborating_local_evidence": {
+    "exec_record_path": "results/validation/case3_orchestration/agent1_c07/dc_evidence_1428732/C3_PROSP_C07_DC_exec_record.json",
+    "exec_record_file_sha256": "F1636AA4DDE78F5470AB2DA15F05299258927B89C6EB7D66BB714BEE6131EE98",
+    "exec_record_sha256_matches_harvest_recorded_hash": true,
+    "stdout_sha256": "2FBEEFDFBF1D9D1EF9EB7DD2DFCC3ED5FD2F5CC8C92C00FD0CE8440A433AB31C",
+    "exec_record_reservation_id": "RES-C3PROSP-C07-DC-325",
+    "exec_record_returncode": 0,
+    "note": "The local exec_record file hash F1636AA4... matches both the harvest harvested_files/executed_copy_hashes and the committed MODE1 JOB_1428732_RECONCILIATION evidence_hashes.exec_record, confirming byte-identity of the harvested record."
+  },
+
+  "ledger_absence": "1428732 not found in HPC_JOB_LEDGER.csv grep at 2026-12-15",
+  "ledger_absence_as_of": "2026-12-15 discovery/harvest grep; preserved verbatim from C07_DC_1428732_HARVEST.json submission_identity_discrepancies and accounting note. This is the historical discovery-time gap (the completed DC had consumed 1 PBS with no canonical ledger row; prior C02-C06 DC jobs were also outside the SOLVE ledger path). It is the gap that the later same-day manual/coordinator reconciliation JOB_1428732_RECONCILIATION was created to close; it is not re-asserted here as a current absence of the live canonical project_coordination ledger, which has since been appended and committed (see below).",
+
+  "current_ledger_reverification": {
+    "method": "Read-only direct disk verification while preparing this evidence record (Select-String/Get-Content/read_file; no ledger or script edit, no qsub, no SSH). The ripgrep-based grep tool returned false 'no matches' for the live project_coordination ledgers (binary/encoding or transient-lock handling of those tracked files); direct read-only disk reads are authoritative and are quoted below.",
+    "working_tree_note": "Assignment-stated base d03269707 confirmed present as a commit and as an ancestor of the live HEAD; final read-only verification observed working-tree HEAD 1fa659dceb43fe13355c355675ebd2341cbee470 with ORCH42 coordinator reconciliation commits present. No checkout/commit/reset or other git mutation was performed by this evidence record.",
+    "stale_or_untracked_csv_copies": [
+      {
+        "path": "HPC_JOB_LEDGER.csv (repo root)",
+        "git_state": "untracked working-tree file (git status '??'); pre-existing, not created or modified by this record",
+        "matches_1428732": 0,
+        "matches_1428721": 0,
+        "last_rows": "tail ends at 1405003.mmaster02 PK_M1_NL_4T_R1, 2026-09-13; stale Sep snapshot"
+      },
+      {
+        "path": "docs/reports/HPC_JOB_LEDGER.csv",
+        "matches_1428732": 0,
+        "matches_1428721": 0,
+        "note": "report snapshot copy; no Dec prospective rows"
+      }
+    ],
+    "live_canonical_project_coordination_copies": [
+      {
+        "path": "project_coordination/HPC_JOB_LEDGER.csv",
+        "git_state": "tracked and clean vs HEAD (committed); 863 lines",
+        "matches_1428732": 1,
+        "matches_1428721": 1,
+        "canonical_row_1428732_L858": "1428732.mmaster02,C3_PROSP_C07_DC,/scratchtemp/pr21vyci/runs/mode1_325_prosp,,entry_imfdfkmq,2026-12-14T20:58:19+00:00,F,0,RECONCILED_AFTER_COMPLETION_PRER2_PACKAGE_DATACHECK_PASS,684895229605eb17337f9329d958a01e7e627509b47a8e8d67fd2e978191c366",
+        "related_rows": "L856 1428721.mmaster02 C3_PROSP_C06_SOLVE SUBMITTED STANDING_MODE1_V2_ACCEPTED_ONCE cd943a43...; L859-L863 C02-C06 DC reconciled-after-completion rows; L858 classification explicitly preserves the PRE_R2 package label and deck hash 68489522."
+      },
+      {
+        "path": "project_coordination/MODE1_EXECUTION_LEDGER.json",
+        "git_state": "tracked and clean vs HEAD (committed); 26013 lines",
+        "lines_matching_1428732": 5,
+        "matches_1428721": 0,
+        "consumed_submission_event": "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK event RECONCILED_CONSUMED_SUBMISSION, source manual_reconciliation_of_completed_datacheck_1428732, reservation_id RES-C3PROSP-C07-DC-325, pbs_job_id 1428732.mmaster02, at 2026-12-15T10:52:01.739201+00:00 (count 1).",
+        "reconciliation_record": "JOB_1428732_RECONCILIATION at 2026-12-15T10:52:01.739201+00:00; reason 'completed C07 datacheck 1428732 missing from canonical ledgers; discovered 2026-12-15 by guarded read-only SSH'; pbs_counted 1; reservation_id RES-C3PROSP-C07-DC-325; executed_package 'PRE_R2 (manifest C0AAB3F7, PBS CEFBF832) - noncompliant with C07CLOSE execution-package corrections; never relabel compliant'; action 'append-only reconciliation entry; original ledger rows preserved'; evidence_hashes deck 68489522 / uel ce8d5edc / dat 45f1d8ac / msg e6cbbbac / stdout 2fbeefdf / exec_record f1636aa4; omission_check_same_defect lists C02-C06 DC 1428624/1428637/1428677/1428696/1428704."
+      }
+    ],
+    "committed_coordinator_context": "Recent live log: 1fa659dce ORCH42-07 append-only ledger reconciliation for C02-C06 datachecks; 5bfb803a1 ORCH42-01 coordinator verification: committed C07 DC receipt + ledger entries match; 04b2ad4be Review HND-C22R-C07RECON-20261215-001 APPROVE: ORCH42 execution-critical closure task. The canonical append the disposition assigns to the coordinator is therefore observed as already committed in the live project_coordination ledgers; this evidence file neither duplicates nor alters it.",
+    "interpretation": "The historical 2026-12-15 ledger_absence quote records the discovery-time gap (immutable harvest sha B3A68BDA still lists it as a discrepancy). The same-day manual/coordinator reconciliation (JOB_1428732_RECONCILIATION, CSV L858, RECONCILED_CONSUMED_SUBMISSION) subsequently appended the canonical accounting row and was committed (ORCH42-01/ORCH42-07; approval HND-C22R-C07RECON-20261215-001), explicitly preserving the PRE_R2 noncompliance ('never relabel compliant'), the actually-used reservation RES-C3PROSP-C07-DC-325, and pbs_counted=1. The stale untracked root and docs/reports CSV copies are frozen pre-Dec snapshots and still show 0; they are not the live canonical ledger. No R2/controller approval and no R2 reservation consumption is implied by the append, and the R2 package was never executed."
+  },
+
+  "disposition": "technical datacheck retained; execution-package noncompliance preserved; no retroactive R2 compliance; coordinator appends canonical row; no invented reservation/approval",
+
+  "disposition_detail": {
+    "technical_datacheck_retained": "Job 1428732 datacheck technically PASSED: ANALYSIS DATACHECK COMPLETE, 0 errors, 12 warnings, exit 0, PBS wall 21 s, deck 68489522 / UEL CE8D5EDC byte-identical to R2; harvest, exec_record, dat, msg and stdout are retained under dc_evidence_1428732/ and their hashes match the committed MODE1 evidence record.",
+    "execution_package_noncompliance_preserved": "The executed package was PRE_R2: staged manifest C0AAB3F7... (the reviewed manifest the bridge had declared non-executable) and pre-R2 PBS CEFBF832... with hardcoded reservation RES-C3PROSP-C07-DC-325. The corrected binding-consuming R2 package (manifest file 9F765CFD..., self B6B25ED2..., PBS B333914C..., engine reservation RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC) was authored later and was never staged or executed; the R2 reservation was not consumed by this job. The committed canonical classification RECONCILED_AFTER_COMPLETION_PRER2_PACKAGE_DATACHECK_PASS and MODE1 'never relabel compliant' preserve exactly this noncompliance.",
+    "no_retroactive_r2_compliance": "The successful datacheck does not retroactively convert job 1428732 into an R2 execution, does not validate the hardcoded pre-R2 reservation as the R2 engine-issued reservation, and does not flip R2 submission/datacheck/solve authorizations (all false; controller acceptance of 9F765CFD... PENDING; maximum_forward_solves=0).",
+    "coordinator_appends_canonical_row": "This JSON is an append-only audit EVIDENCE artifact under results/validation/case3_orchestration/agent1_c07/, not a canonical ledger row. The canonical HPC_JOB_LEDGER.csv / MODE1_EXECUTION_LEDGER.json append and finalization are the coordinator/controller role; the live committed project_coordination ledger already shows that append (CSV L858; MODE1 JOB_1428732_RECONCILIATION / RECONCILED_CONSUMED_SUBMISSION), which this file neither edits nor duplicates. No HPC_JOB_LEDGER.csv, MODE1_EXECUTION_LEDGER.json, or scripts/ file was modified by this evidence record.",
+    "no_invented_reservation_or_approval": "Only the actually-used pre-R2 reservation RES-C3PROSP-C07-DC-325 (exec_record/harvest/MODE1) and the documented-but-unconsumed R2 engine reservation RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC (R2/V2/ITER40) are recorded. No new reservation, controller acceptance, or approval is created or implied; controller acceptance of R2 manifest 9F765CFD... cannot be obtained offline and is not asserted."
+  },
+
+  "evidence_sources": [
+    "results/validation/case3_orchestration/agent1_c07/dc_evidence_1428732/C07_DC_1428732_HARVEST.json",
+    "results/validation/case3_orchestration/agent1_c07/dc_evidence_1428732/C3_PROSP_C07_DC_exec_record.json",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C07_AUTHORIZATION_R2.json",
+    "results/validation/case3_orchestration/agent1_c07/C07_DEFECT_CLOSURE_RECORD_V2.json",
+    "results/validation/case3_orchestration/agent1_c07/C07_ITER40_RESOLUTION.json",
+    "project_coordination/HPC_JOB_LEDGER.csv (read-only; canonical L856/L858/L863 + stale root/docs copies)",
+    "project_coordination/MODE1_EXECUTION_LEDGER.json (read-only; RECONCILED_CONSUMED_SUBMISSION event + JOB_1428732_RECONCILIATION L25786-L25926)"
+  ]
+}

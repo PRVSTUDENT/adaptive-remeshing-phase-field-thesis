@@ -1,0 +1,266 @@
+{
+  "record": "C07_HOLD_OBSERVABLES_FOR_AGENT6",
+  "operation_id": "C07_COMMON_COORDINATE_IRREVERSIBILITY_AND_LOCAL_HISTORY_CLOSURE_V3",
+  "executor_agent": "AGENT_1",
+  "pbs_this_operation": 0,
+  "ownership": "Agent 6 owns the hold architecture and restart comparison. This file contains only the exact mandatory hold observables and the authenticated donor reference values that Agent 6 requested (hold_architecture_decision.instruction). No competing restart controller is built here.",
+  "donor_reference_C06_terminal": {
+    "job": "1428721.mmaster02 C3_PROSP_C06",
+    "record_sources": {
+      "solve_receipt": {
+        "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C06_SOLVE_RECEIPT.json",
+        "sha256": "9929EC74FEB36A021040AAA009AA640C44A153F8E2A8359A20DF4F82D456A20C",
+        "exists": true
+      },
+      "energy_continuity": {
+        "path": "results/validation/case3_orchestration/agent1_c07/C06_ENERGY_CONTINUITY_1428721.json",
+        "sha256": "09659A6A46BCDD79108E6A5EA3E55AA6576B82B4844A51A64F1FDA0462ADB896",
+        "exists": true
+      },
+      "terminal_state": {
+        "path_local": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-Adaptive-remeshing\\4fd1eb51-a603-4be2-b0a2-6ab409f37b4b\\scratchpad\\C06_terminal_state.json",
+        "sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+        "sha256_expected": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+        "hash_match": true
+      }
+    },
+    "state_sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+    "terminal_frame": {
+      "step": "Step-2-Advance",
+      "increment": 269,
+      "frame_idx": 54,
+      "lpf_reached": 1.0,
+      "abaqus_verdict": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+      "accepted_step2_increments": 269,
+      "cutback_attempts_step2": 29
+    },
+    "terminal_u2_mm": {
+      "from_dat": 0.11001029,
+      "from_state_extract": 0.11001
+    },
+    "terminal_RF2_kN_from_dat": 1.7557352,
+    "step1_hold_terminal_RF2_kN": 1.8783151,
+    "donor_C05_terminal_RF2_kN_used_by_the_accepted_C06_continuity_test": 1.9194119,
+    "matched_load_deviation_pct_accepted_for_C06": -2.1411,
+    "energies_kNmm": {
+      "E_elastic": 0.09657447,
+      "E_fracture": 0.12359148,
+      "E_total": 0.22016595,
+      "step": 2,
+      "inc": 269
+    },
+    "field_reference": {
+      "max_damage": 1.0,
+      "max_history_MPa": 229.89976501464844,
+      "donor_nodal_d_min_max": [
+        0.0,
+        1.0
+      ],
+      "donor_gp_history_min_max_MPa": [
+        1.1160843950419608e-11,
+        229.89976501464844
+      ],
+      "crack_tip_mm": [
+        32.224945068359375,
+        65.76395416259766
+      ],
+      "counts": {
+        "u_nodal": 15085,
+        "d_nodal": 15085,
+        "h_gp": 59071
+      }
+    },
+    "transfer_initial_condition_summary_C07": {
+      "receiver_nodal_d_min_max": [
+        3.056193165207349e-08,
+        0.9999506240618652
+      ],
+      "receiver_gp_history_min_max_MPa": [
+        0.0,
+        229.89976501464844
+      ],
+      "stored_element_mean_d_min_max": [
+        1.8993206e-07,
+        0.99807633
+      ],
+      "common_coordinate_min_delta_d": -0.08148701826504201,
+      "common_coordinate_violations_below_neg_1e-7": 60523,
+      "unmapped_history_point": "element 16256 GP 1 (H = 0.0 stored; see C07_TRIANGLE_16256_LOCAL_MAPPING_AUDIT.json)",
+      "common_coordinate_note": "registered sample sets M1..M7 of stage_l_full_scale.audit_common_point_transfer_irreversibility; the same registered-gate result is reported in C07_COMMON_COORDINATE_FE_DAMAGE_AUDIT.json (overall.registered_sample_sets_M1_to_M7)"
+    }
+  },
+  "C07_hold_definition_immutable_deck": {
+    "step": "Step-1-Hold (*STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=100)",
+    "procedure": "*STATIC 1.0, 1.0, 1.0E-08, 1.0",
+    "prescribed_displacement": "N_RP,2,2,0.1100 with AMPLITUDE=CONST_HOLD (0.0,1.0, 1.0,1.0) -> constant u2 = 0.1100 mm",
+    "fixed_bcs": [
+      "N_LOWER_HOLE,1,2,0.0",
+      "N_UPPER_HOLE,1,1,0.0",
+      "N_RP,1,1,0.0 (inactive DOF, benign)"
+    ],
+    "initial_state": "*INITIAL CONDITIONS, TYPE=SOLUTION (18 SVAR per physical element, 16335 records)",
+    "step2_advance_present_in_immutable_deck": "yes (*STEP, NAME=Step-2-Advance, *STATIC, RIKS, N_RP,2,2,0.1200) -> no pre-advancement enforcement point exists in the combined deck (see C07_HOLD_GATE_FEASIBILITY.json)"
+  },
+  "mandatory_hold_observables": {
+    "O1_matched_load_force_continuity": {
+      "registered_constant": "FROZEN_ACC['hold_force_rel_pct_max'] = 5.0",
+      "source": {
+        "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/hpc_controller.py",
+        "sha256": "3AF896D4C27913F4BEFC5A8AB7D8F242951F428B1BE504C1E28B2420509D9192",
+        "symbol": "FROZEN_ACC L84; audit_n1_res_1427007 L566-574 hold_gate_passed uses abs(hold_rf2_rel_pct) <= 5.0 with frozen_5pct_band_kN = [DONOR_RF2_KN*0.95, DONOR_RF2_KN*1.05]; audit_n2_res_streaming L653"
+      },
+      "observable": "RF2 at node N_RP (999999) at the last accepted Step-1-Hold increment, from the .dat *NODE PRINT NSET=N_RP and the .odb nodal RF",
+      "definition": "rel_pct = 100 * (RF2_hold_C07 - RF2_donor_ref) / RF2_donor_ref; PASS iff |rel_pct| <= 5.0",
+      "donor_reference_primary": {
+        "value_kN": 1.7557352,
+        "meaning": "C06 terminal-state RF2 at the same prescribed u2 (0.11001 vs 0.1100 mm) - the convention used for the accepted C06 continuity test (hold vs donor terminal)",
+        "pass_band_kN": [
+          1.6679484399999998,
+          1.8435219600000001
+        ],
+        "pass_band_abs_dev_kN": 0.08778676
+      },
+      "donor_reference_secondary": {
+        "value_kN": 1.8783151,
+        "meaning": "C06's own Step-1-Hold terminal RF2 at u2 = 0.1100 mm",
+        "pass_band_kN": [
+          1.784399345,
+          1.972230855
+        ]
+      },
+      "expected_hold_value_kN": {
+        "nominal": 1.7557352,
+        "expected_range": [
+          1.6679484399999998,
+          1.8435219600000001
+        ],
+        "comment": "A matched C07 hold should reproduce the C06 terminal load at the same u2 within a few percent; the C06-to-C07 mesh change and the damage re-equilibration from H are the only sources of difference."
+      }
+    },
+    "O2_hold_displacement_error": {
+      "registered_constant": "FROZEN_ACC['hold_u2_err_max_mm'] = 1.0e-6",
+      "observable": "|u2(N_RP) - 0.1100| at the last accepted Step-1-Hold increment",
+      "expected_value_mm": 0.11,
+      "PASS_iff": "|u2 - 0.1100| <= 1.0e-6 mm"
+    },
+    "O3_energy_continuity": {
+      "registered_status": "NOT A FROZEN NUMERIC GATE. hpc_controller FROZEN_ACC contains no energy tolerance; the REV312 energy audit (CASE3_ENERGY_01) is recorded as OPEN and observational. The +/-5% nominal form used in the prospective campaign evidence is retained for reporting only and is explicitly flagged as an evidence-form criterion, not a frozen numeric gate.",
+      "observable": "Step-1-Hold terminal rows of uel_energy_balance.csv written by the frozen UEL: E_elastic_kNmm, E_fracture_kNmm, E_total_kNmm",
+      "definition": "delta_pct(E) = 100 * (E_hold_C07 - E_donor_terminal_C06) / E_donor_terminal_C06",
+      "donor_reference": {
+        "E_elastic_kNmm": 0.09657447,
+        "E_fracture_kNmm": 0.12359148,
+        "E_total_kNmm": 0.22016595
+      },
+      "expected_hold_values": {
+        "E_elastic_kNmm": 0.09657447,
+        "E_fracture_kNmm": 0.12359148,
+        "E_total_kNmm": 0.22016595,
+        "nominal_pm5_band": {
+          "E_total_kNmm": [
+            0.20915765249999999,
+            0.2311742475
+          ]
+        }
+      },
+      "reporting_requirement": "report all three terms and their delta_pct; do not convert an energy difference into a damage or history verdict"
+    },
+    "O4_damage_irreversibility_at_hold": {
+      "registered_constant": "FROZEN_ACC['common_point_healing_max'] = 1.0e-7 (dimensionless)",
+      "observable_A": "min over all committed receiver phase nodes of (d_hold_node - d_hold_initial_node) >= -1e-7, where d_hold_initial is the transferred nodal field resident at the start of Step-1-Hold (identical mesh -> self-transfer identity)",
+      "observable_B": "common-coordinate FE damage field vs the C06 donor terminal state at the registered sample sets (donor nodes, receiver nodes, receiver GPs, wake interior samples): delta_d = d_receiver_FE(x) - d_donor_FE(x) >= -1e-7 at the accepted hold terminal state",
+      "registered_sample_sets": "stage_l_full_scale.audit_common_point_transfer_irreversibility (sha256 757A68BDF2694917D6B3176B83FD4E1E1BDAE02BF4579DAF74D45D8EB1870D74)",
+      "bounds": "every committed d in [0, 1]; feasibility violation <= 1e-7",
+      "expected_hold_values": {
+        "d_min_at_hold_terminal": ">= 3.05619e-08 (the transferred receiver nodal minimum)",
+        "d_max_at_hold_terminal": "<= 1.0 and expected ~ 0.999951",
+        "expected_min_delta_d_vs_initial": ">= 0 (hold cannot heal)",
+        "note": "the transferred field starts at receiver nodal d in [3.05619e-08, 0.999951]; the hold equilibrium driven by H may only increase d at fixed load."
+      }
+    },
+    "O5_history_nonnegativity_and_monotonicity_at_hold": {
+      "registered_constants": {
+        "non_negativity": "H >= 0 MPa",
+        "intra_job_monotonicity": "min(H_committed(t) - H_committed(t-1)) >= -1e-12 MPa"
+      },
+      "observable": "per-increment min over all receiver Gauss points of the committed history change, and the terminal H min/max",
+      "expected_hold_values": {
+        "H_min_hold_terminal_MPa": ">= 1.11608e-11 (transferred donor GP minimum)",
+        "H_max_hold_terminal_MPa": "<= the donor maximum 229.899765015 and expected ~equal",
+        "expected_min_delta_H_per_increment_MPa": ">= -1e-12 (frozen UEL commits a max-type variable)"
+      },
+      "precision_warning": "the C07 *INITIAL CONDITIONS text is written with %14.7e formatting; the half-ULP of the stored H is up to ~5e-6 MPa at 229.9 MPa, i.e. ~7 orders larger than the registered -1e-12 MPa monotonicity tolerance. A stored-text monotonicity verdict is therefore not exercisable at the registered tolerance; evaluate the monotonicity on the committed double values from the ODB/state ABI (Agent 5).",
+      "provenance_label": "TRIAL_PROXY for the donor-extracted history; do not promote without the authenticated state-ABI evidence"
+    },
+    "O6_residuals_and_completion": {
+      "registered_constants": {
+        "phase_stationarity_inf_max_kNmm": 1e-06,
+        "projection_residual_inf_max_kNmm": 1e-06,
+        "mechanical_free_dof_inf_max_kN": 1e-07,
+        "mechanical_dirichlet_rf_inf_max_kN": 1e-07,
+        "mechanical_rp_coupling_abs_max_kN": 1e-07,
+        "mpc_kinematic_error_max_mm": 1e-12,
+        "damage_feasibility_tolerance": 1e-07
+      },
+      "source": {
+        "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/hpc_controller.py",
+        "sha256": "3AF896D4C27913F4BEFC5A8AB7D8F242951F428B1BE504C1E28B2420509D9192",
+        "symbol": "FROZEN_ACC L75-86; audit_n1_res_1427007 L383-391"
+      },
+      "observable": "the 7 frozen residuals at every accepted Step-1 increment plus the terminal values",
+      "completion": "STA shows THE ANALYSIS HAS COMPLETED SUCCESSFULLY with all accepted increments converged; .dat/.msg contain no *ERROR; record accepted increments and cutbacks"
+    },
+    "O7_coverage": {
+      "observable": "100% commit and Gauss-point coverage of the Step-1 committed state (all 16335 physical elements, 63752 Q4 Gauss points + 397 T3 points, 16364 phase nodes)",
+      "source": "audit_n1_res_1427007 expected_keys exact_key_match / cov_ok and audit_n2_res_presolve ['commit_and_gp_coverage_pct'] = 100.0"
+    },
+    "O8_pre_advancement_enforcement": {
+      "requirement": "a failed actual hold must prevent the subsequent forward mechanical advancement",
+      "statement": "In the immutable combined C07 deck both steps run in one Abaqus invocation and the acceptance is evaluated post-run (C07_HOLD_GATE_FEASIBILITY.json). Any architecture in which the second job repeats its own hold must demonstrate that the second job's hold is itself accepted before its forward step (ORCH46-A1-20). Agent 6 owns the choice."
+    }
+  },
+  "donor_reference_values_summary": {
+    "RF2_kN": {
+      "C06_terminal": 1.7557352,
+      "C06_hold_terminal": 1.8783151,
+      "C05_terminal": 1.9194119
+    },
+    "u2_mm": {
+      "C06_terminal": 0.11001029,
+      "C07_hold_prescribed": 0.11
+    },
+    "E_kNmm": {
+      "E_elastic": 0.09657447,
+      "E_fracture": 0.12359148,
+      "E_total": 0.22016595
+    },
+    "d": {
+      "max": 1.0,
+      "receiver_nodal_min": 3.056193165207349e-08,
+      "receiver_nodal_max": 0.9999506240618652
+    },
+    "H_MPa": {
+      "max": 229.89976501464844,
+      "gp_min": 1.1160843950419608e-11,
+      "receiver_gp_max": 229.89976501464844
+    },
+    "crack_tip_mm": [
+      32.224945068359375,
+      65.76395416259766
+    ],
+    "pass_bands": {
+      "RF2_primary_kN": [
+        1.6679484399999998,
+        1.8435219600000001
+      ],
+      "RF2_secondary_kN": [
+        1.784399345,
+        1.972230855
+      ],
+      "E_total_pm5_kNmm": [
+        0.20915765249999999,
+        0.2311742475
+      ]
+    }
+  }
+}

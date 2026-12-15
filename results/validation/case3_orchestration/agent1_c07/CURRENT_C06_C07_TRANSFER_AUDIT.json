@@ -1,0 +1,123 @@
+{
+  "record_type": "CURRENT_C06_C07_TRANSFER_AUDIT",
+  "record_nature": "Read-only offline current-transfer audit evidence for the C06(1428721) terminal -> unchanged C07(68489522) receiver. 0 PBS consumed; no qsub; no new SSH; no HPC/Abaqus re-run; no edit outside this new file. Pointwise recomputation that is impossible from committed local artifacts is marked INSUFFICIENT_EVIDENCE_NOT_AVAILABLE rather than fabricated; exact missing artifacts are listed.",
+  "operation_correlation_id": "HND-C22R-C07CLOSE-20261215-001",
+  "generated_offline": true,
+  "pbs_consumed_by_this_audit": 0,
+
+  "current_transfer": {
+    "donor": {
+      "pbs_job_id": "1428721.mmaster02",
+      "job_name": "C3_PROSP_C06_SOLVE",
+      "attempt_dir_remote": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/attempts/c3prosp_c06_solve_1428721.mmaster02/",
+      "terminal_increment": 269,
+      "step_name": "Step-2-Advance",
+      "frame_idx": 54,
+      "step_time_riks_arc_parameter": 8.388118743896484,
+      "step_time_is_not_lpf": true,
+      "terminal_u2_mm_dat": 0.11001029,
+      "terminal_u2_mm_live_extract": 0.11001,
+      "terminal_RF2_kN_dat": 1.7557352,
+      "max_damage": 1.0,
+      "max_history_MPa": 229.89976501464844,
+      "tip_x": 32.224945068359375,
+      "tip_y": 65.76395416259766,
+      "num_nodes": 15085,
+      "h_gp_entries": 59071,
+      "u_nodal_entries": 15085,
+      "d_nodal_entries": 15085,
+      "source_odb": "C3_PROSP_C06.odb",
+      "donor_state_file_remote_only": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/attempts/c3prosp_c06_solve_1428721.mmaster02/C3_PROSP_C06_terminal_state.json",
+      "donor_state_file_sha256": "f89a7fa1dfc25f9387017617fcd6edd02495e08b086044d26f9a499a3ff67fbe",
+      "donor_identity_verified_live_at_harvest": true,
+      "local_sta_sha256": "4FF83E908D64570012D0D4E0F9984DEAD03EF17F0F684D549BE72787FE06AC2C",
+      "local_dat_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F"
+    },
+    "receiver": {
+      "deck_file": "PK_METHOD_C_CASE3_CYCLE7.inp",
+      "deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+      "deck_unchanged": true,
+      "uel_file": "f42_mixed_uel.for",
+      "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "receiver_mesh_file": "PK_METHOD_C_CASE3_CYCLE7_PHYS.inp",
+      "receiver_mesh_sha256": "0BE1B66C77EA92E0A6707DA0BF8880A5F3F01F88069893051032781105ADD64F",
+      "receiver_mesh_counts": "16364 nodes (all referenced), 15938 quads + 397 tris = 16335 elements (97.5696% quad), 0 negative/zero detJ",
+      "deck_step_architecture": "Single combined input: *AMPLITUDE NAME=CONST_HOLD (0,1,1,1); *STEP Step-1-Hold (*STATIC; N_RP DOF2 prescribed 0.1100 mm hold) *END STEP; immediately followed by *STEP Step-2-Advance (*STATIC, RIKS; N_RP DOF2 0.1200) *END STEP. No *RESTART WRITE/READ and no in-job accept/abort hook in the step block (deck lines ~114474-114513).",
+      "c07_forward_solve_run": false,
+      "c07_only_execution": "datacheck job 1428732.mmaster02 (C3_PROSP_C07_DC), exit 0, 0 unique accepted increments, 12 warnings; no C07 hold or RIKS solve output exists.",
+      "transferred_initial_conditions_already_in_deck": "16335 *INITIAL CONDITIONS records; h_gp_max 229.89977 (cross-check equals donor max_history_MPa 229.89976501464844); 1/16335 records all-zero GP history; d_elem_avg max 0.99807633 / mean 0.15805021; degradation min 3.8005057e-06."
+    }
+  },
+
+  "what_C07_L01_already_establishes": [
+    "Historical 19-cycle (C0..C60) element-mean SDV1 audit from existing supervisor-report tables: healing beyond 1e-7 in 18/19 cycles (only C0 exactly monotone); within-cycle global min dd -0.0175786 (C22), crack-core min -0.0070575 (C3), max area-weighted healing 6.0348e-06 (C18), max 1741 healing elements / 6.98% (C19).",
+    "Cross-cycle on the historical bitwise-identical 26611-element mesh: worst transfer-handoff min dd -0.0971854 (C23->C25), max area-weighted healing 8.94e-05 (C21->C22), late end-to-end C40->C60 min dd -5.19e-06; these include inter-cycle transfer/reinitialisation and are labelled separately from within-cycle.",
+    "Historical bounds: TERM_LASTSTEP global max 1.0083246 (+8.3e-3 over 1), global min -0.0061045; persistent below-0 element label 79569 in C23,C25,C30,C40,C60; INIT_FIRSTSTEP identically zero in 19/19 cycles (artifact baseline); TERM_FIRSTSTEP == INIT_LASTSTEP bitwise.",
+    "C07 deck transferred-field scalars: h_gp_max 229.89977 independent scalar match to donor C06 max_history 229.89976501464844; 1 all-zero GP-history record of 16335; d_elem_avg and degradation statistics (receiver-side post-transfer IC, not a donor->receiver pointwise map).",
+    "Prior-handoff force continuity into C06 (job 1428721): donor C05 terminal RF2 1.9194119 kN vs C06 Step-1-Hold terminal 1.8783151 kN = -2.1411%, within +/-5% PASS; C06 terminal DAT RF2 1.7557352 kN at u2 0.11001029 mm is the C07 donor state, not a C07 hold result.",
+    "L01 verdict: no_healing_established = NO (real small decreases exist); blocks_datacheck = false; blocks_forward_solve_claim = true; caveat that GP damage and committed history-variable decrease cannot be decided from element-mean SDV1 endpoints, and the UEL irreversibility rule was not used as proof."
+  ],
+
+  "what_C07_L04_already_establishes": [
+    "Authenticated donor extract: guarded read-only SSH live sha256 of remote C3_PROSP_C06_terminal_state.json = f89a7fa1dfc25f9387017617fcd6edd02495e08b086044d26f9a499a3ff67fbe = expected F89A7FA1... (hash_match true); no remote file modified/written/deleted.",
+    "Donor identity fields live: Step-2-Advance, frame_idx 54, step_time 8.388118743896484 (cumulative RIKS arc-length parameter, NOT LPF), terminal_u2 0.11001, tip (32.2249, 65.7640), max_damage 1.0, max_history_MPa 229.89976501464844, num_nodes 15085, source_odb C3_PROSP_C06.odb; payload counts u_nodal/d_nodal 15085, h_gp 59071 (arrays remote-only, not harvested).",
+    "inc269 from local STA: 269 unique accepted Step-2 increments (max 269), STA sha 4FF83E90...; terminal DAT RF2 1.7557352 kN at u2 0.11001029 mm.",
+    "Recorded LPF discrepancy, not smoothed: STA inc269 column 0.001778 is the RIKS arc increment (INC OF TIME/LPF), DAT prints CURRENT LOAD PROPORTIONALITY FACTOR 1.001 (3-decimal); neither literally equals 1.00, and step_time 8.3881 is the cumulative arc parameter, not LPF; earlier 'LPF=1.00' is only approximately supported."
+  ],
+
+  "energy_continuity_note": "C06_ENERGY_CONTINUITY_1428721.json subsequently recovered C05-terminal -> C06-Step-1-hold energy from the frozen UEL uel_energy_balance.csv (C06 csv sha f083f97c..., 270 rows): E_elastic -2.1802%, E_fracture +1.0489%, E_total -0.4501%, all within nominal +/-5%, verdict ENERGY_CONTINUITY_RECOVERED_AND_PASSES_NOMINAL_PM5 (0 new PBS). Together with L01 force -2.1411% PASS this validates the PRIOR C05->C06 receiver hold into job 1428721. It is NOT a current C06(inc269 terminal)->C07 receiver measurement: no C07 hold/solve has run (0 forward solves), and energy scalars do not provide pointwise nodal d / GP H / bounds / coverage / mapping. The earlier L02 'C06 energy MISSING' reflected the pre-recovery state (C06 DAT has no energy tables, no ODB extraction offline); the later energy record closes that prior-handoff scalar gate but not the current C06->C07 pointwise transfer gate.",
+
+  "historical_extrema_are_not_current_C06_C07": {
+    "minus_0_01758": "NOT a current C06->C07 measurement. -0.0175786 is the C22 WITHIN-CYCLE element-mean SDV1 min dd (element 79588: d_old 0.0698245689 -> d_new 0.0522459820; d_old < 0.5, so not a d>1 clamp relaxation), from the historical 19-cycle C0..C60 audit (docs/supervisor_reports/.../tables/C3_IRREVERSIBILITY_AUDIT.json / per-cycle CSV / audited_evolution.json).",
+    "minus_0_0972": "NOT a current C06->C07 measurement. -0.0971854 is the worst CROSS-CYCLE transfer-handoff min dd, C23->C25 INIT_LASTSTEP(C_b) - TERM_LASTSTEP(C_a), on the historical bitwise-identical 26611-element mesh (includes transfer/reinitialisation; max area-weighted 8.94e-05 C21->C22). The current transfer is a different donor/receiver pair: 15085-node / 59071-GP C06 job-1428721 terminal mapped to a 16364-node / 16335-element C07 fresh receiver (mesh 0BE1B66C), and that pointwise mapping has not been measured or recomputed.",
+    "historical_bounds_note": "TERM_LASTSTEP max 1.0083246 / min -0.0061045 and below-0 label 79569 are C0..C60 element-mean historical bounds, not current C06->C07 pointwise bounds; they cannot be used as evidence for or against current-transfer no-healing."
+  },
+
+  "recomputation_gates": {
+    "pointwise_nodal_d_no_healing": "INSUFFICIENT_EVIDENCE_NOT_AVAILABLE",
+    "gp_history_H_no_healing": "INSUFFICIENT_EVIDENCE_NOT_AVAILABLE",
+    "current_transfer_bounds": "INSUFFICIENT_EVIDENCE_NOT_AVAILABLE",
+    "donor_to_receiver_coverage": "INSUFFICIENT_EVIDENCE_NOT_AVAILABLE",
+    "mapping_recomputation": "INSUFFICIENT_EVIDENCE_NOT_AVAILABLE",
+    "donor_identity_and_scalar_bundle": "EVIDENCED (remote hash F89A7FA1 verified at harvest; inc269/frame54/u2/RF2/h_max/node+GP counts; deck IC scalar h_gp_max cross-check; prior C05->C06 force/energy PASS). This does not supply the remote-only pointwise arrays or a C07 hold result, so it does not close the pointwise gates.",
+    "missing_artifacts": [
+      "REMOTE ONLY, not committed locally: /scratchtemp/pr21vyci/runs/mode1_325_prosp/attempts/c3prosp_c06_solve_1428721.mmaster02/C3_PROSP_C06_terminal_state.json (sha256 f89a7fa1dfc25f9387017617fcd6edd02495e08b086044d26f9a499a3ff67fbe) containing u_nodal 15085, d_nodal 15085, h_gp 59071. C07_L04 marks donor_state_file_remote_only=true and harvested identity/scalars/counts only, not the arrays; no local copy exists under results/ or prospective_prep/.",
+      "REMOTE ONLY source ODB: C3_PROSP_C06.odb (L04 source_odb, on mmaster02 scratch). The local prospective_prep/solve_evidence_c06_1428721/ directory contains only C3_PROSP_C06.dat, .msg, .sta, _exec_record.json, _stdout.log (no .odb, no terminal_state.json, no .npz); the C06 DAT has U2/RF2 node print and increment summary but no energy/field tables sufficient for pointwise d/H/bounds/coverage.",
+      "No local job-1428721 NPZ with Gauss-point damage or committed history variable kappa/H: committed docs/supervisor_reports/2026-12-14_case3_method_c_detailed/data/cycle00..60_audit.npz are historical C0..C60 element-mean SDV1 audits, and C07_ITER40_RESOLUTION blocker B5 states GP damage and the committed history variable are absent from the NPZ extracts (committed-state irreversibility cannot be proven/disproven from element-mean SDV1). The case3_c22_parallel_investigation C21/C22 donor NPZs belong to the historical -0.01758/-0.0972 investigation, not C06 inc269 / job 1428721.",
+      "No committed donor->receiver mapping/weights and no donor mesh/inp for the 15085-node C06 donor to the 16364-node/16335-element C07 receiver (0BE1B66C). C07_L02 unmapped_points (16335 IC records, 1 all-zero GP-history, 0 unparsable) is static deck initial-condition coverage on the receiver, NOT donor->receiver mapping coverage; it cannot establish donor GP/node coverage or map fidelity.",
+      "No C07 Step-1 hold or forward-solve output exists: 1428732 was a datacheck (0 accepted increments, exit 0); R2 authorized_envelope maximum_forward_solves=0 and solve_authorized=false, so there is no C07 hold RF2/energy/field and no post-transfer C07 state to compare to donor inc269; current-transfer bounds/coverage/mapping therefore have no local result artifact."
+    ]
+  },
+
+  "hold_gate_enforcement": {
+    "answer": "SEPARATE_HOLD_JOB_REQUIRED",
+    "gate_id": "ORCH41-C07-12",
+    "one_line_reason": "The combined C07 deck runs Step-1-Hold (*STATIC hold at u2=0.1100) then Step-2-Advance (*STATIC, RIKS) back-to-back in one Abaqus input with no *RESTART split or in-job accept/abort hook, and the existing qualified route is a single launch-once identity/reservation guard bootstrap (detector DISABLED, 0 forward solves) that cannot evaluate mandatory hold acceptance (RF2/energy/no-healing) and halt before Step-2; enforcement requires a separate Step-1 hold job, acceptance from hold outputs, then a separate Step-2/RIKS restart/advance job.",
+    "deck_evidence": "PK_METHOD_C_CASE3_CYCLE7.inp lines ~114474-114513: *AMPLITUDE NAME=CONST_HOLD; *STEP NAME=Step-1-Hold ... *STATIC ... N_RP,2,2,0.1100 ... *END STEP; *STEP NAME=Step-2-Advance ... *STATIC, RIKS ... N_RP,2,2,0.1200 ... *END STEP; no *RESTART keyword and no controlled-termination/accept construct in the step block. The datacheck warning 'NLGEOM FLAG SHOULD BE ACTIVATED FOR THE RIKS STEP' and the node-999999 DOF1 warning are input warnings, not hold enforcement.",
+    "qualified_route_scope": "R2 authorization C3_PROSP_C07_AUTHORIZATION_R2.json: job_kind DATACHECK_BOOTSTRAP, maximum_datachecks=1, maximum_forward_solves=0, detector_activations=0; n2_execution_guard / c07_prelaunch_verify / PBS watchdog verify executed-copy identity, binding reservation and launch-once (genuine 1 / tampered 0), not scientific hold acceptance between steps. Existing force/energy/no-healing gates are offline post-hoc analyses of completed outputs, not pre-Step-2 in-job barriers.",
+    "orch41_note": "ORCH41-C07-12 is the external gate identifier supplied in the assignment; no committed local artifact matching ORCH41/SEPARATE_HOLD_JOB/NOT_DEMONSTRABLE was found by offline grep (the ORCH/controller and Decision A response archives are outside this workspace and were not fetched). The answer is therefore grounded in the committed deck step architecture, the R2 authorization envelope, and the harvest/exec-record rather than an external ORCH document."
+  },
+
+  "overall_gate": "INSUFFICIENT_EVIDENCE",
+  "overall_gate_reason": "PASS requires the current pointwise no-healing + bounds + coverage + donor bundle to be actually evidenced for C06(1428721 inc269, u2=0.11001029, RF2=1.7557352) -> unchanged C07 receiver (68489522). Donor/receiver identities, remote donor hash F89A7FA1, terminal force/u2/history, deck transferred-field scalars, and the prior C05->C06 force (-2.1411%) and energy (-0.4501%) continuity ARE documented (L01/L04/L02/C06_ENERGY_CONTINUITY). But the current pointwise nodal d, GP history H, transfer bounds, donor->receiver coverage and mapping cannot be recomputed from committed local artifacts (remote-only terminal_state.json f89a7fa1 + C06 ODB; no local GP/committed-H NPZ; no mapping/weights; no C07 hold or solve), and mandatory hold acceptance is not enforceable before Step-2 in the combined single job. Historical extrema -0.01758 (C22 within-cycle) and -0.0972 (C23->C25 handoff) are explicitly NOT current C06->C07 measurements. Gate is therefore INSUFFICIENT_EVIDENCE, not PASS.",
+
+  "forward_solve_blocker": {
+    "exact_evidence_blocker": "Current C06 inc269 -> C07 pointwise transfer cannot be closed: donor u/d_nodal (15085) and h_gp (59071) exist only in remote C3_PROSP_C06_terminal_state.json (sha f89a7fa1dfc25f9387017617fcd6edd02495e08b086044d26f9a499a3ff67fbe) and C3_PROSP_C06.odb; no committed local NPZ carries GP damage/committed kappa-H, no donor->receiver mapping/weights or donor mesh is committed, and no C07 hold/solve output exists (only datacheck 1428732, 0 increments). Gates pointwise nodal d / GP H / bounds / coverage / mapping = INSUFFICIENT_EVIDENCE_NOT_AVAILABLE; L01 no-healing blocks the forward-solve claim (blocks_forward_solve_claim=true).",
+    "hold_enforcement_blocker": "SEPARATE_HOLD_JOB_REQUIRED (ORCH41-C07-12): combined Step-1 fixed-load hold + Step-2 RIKS deck cannot have mandatory hold acceptance enforced before Step-2 under the existing launch-once qualified guard/PBS route; a split hold job -> accept -> separate RIKS restart job is required.",
+    "authorization_and_staging_blocker": "R2 solve_authorized=false and authorized_envelope.maximum_forward_solves=0; controller acceptance of R2 manifest 9F765CFD2D4907233295EE423EC53CB7B61B3EEC2D1608D7564389C00C894FB4 (self B6B25ED254C786EA63EFD35B666D581F821ECF50E91C110192D67B765E813696) and reservation RES-M1C3-N2-B6B25ED254C7-C3_PROSP_C07_DC, plus remote R2 staging, were PENDING and cannot be obtained offline. The only executed submission was the non-compliant pre-R2 datacheck 1428732 (1 PBS, exit 0, hardcoded RES-C3PROSP-C07-DC-325); the committed ORCH42 / JOB_1428732_RECONCILIATION ledger append accounts for that completed DC and preserves PRE_R2 noncompliance but grants no forward solve and no R2 compliance."
+  },
+
+  "evidence_sources": [
+    "results/validation/case3_orchestration/agent1_c07/C07_L01_TRANSFER_NO_HEALING_AUDIT.json",
+    "results/validation/case3_orchestration/agent1_c07/C07_L02_MESH_QUALITY_AUDIT.json",
+    "results/validation/case3_orchestration/agent1_c07/C07_L04_DONOR_EXTRACT.json",
+    "results/validation/case3_orchestration/agent1_c07/C07_ITER40_RESOLUTION.json",
+    "results/validation/case3_orchestration/agent1_c07/C06_ENERGY_CONTINUITY_1428721.json",
+    "results/validation/case3_orchestration/agent1_c07/C07_DEFECT_CLOSURE_RECORD_V2.json",
+    "results/validation/case3_orchestration/agent1_c07/C07_DC_READINESS_CHECKLIST.json",
+    "results/validation/case3_orchestration/agent1_c07/dc_evidence_1428732/C07_DC_1428732_HARVEST.json",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp (read-only deck step block)",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C07_AUTHORIZATION_R2.json",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/ (local C06 dat/msg/sta/exec/stdout only; no odb/terminal_state/npz)"
+  ]
+}
