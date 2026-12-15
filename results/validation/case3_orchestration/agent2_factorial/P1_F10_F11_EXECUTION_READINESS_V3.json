@@ -1,0 +1,631 @@
+{
+ "record": "P1_F10_F11_MATCHED_CONTRAST_EXECUTION_READINESS_V3_AGENT2",
+ "operation_id": "P1_F10_F11_MATCHED_CONTRAST_EXECUTION_READINESS_V3",
+ "priority": "P1",
+ "agent": "AGENT_02",
+ "review_context": {
+  "dispatch_source": "HND-C22R-ORCH45-20261215-001 parallel_assignment_dispatch AGENT_02 (P1_F10_F11_MATCHED_CONTRAST_EXECUTION_READINESS_V3): 'Prepare the precise three-launch matched-contrast qualification proposal using verified F10/F11 decks. Reuse the completed F11 datacheck. Coordinate the necessary scoped SOLVE binding with Agent 3 only after the B45K critical release correction. Do not submit factorial jobs.'",
+  "additional_requirement_source": "HND-C22R-ORCH46-20261215-001 parallel_assignment_dispatch AGENT_02 (RECOVER_AND_CONTINUE_IF_NOT_ALREADY_RUNNING): 'Preserve the existing minimum matched-contrast qualification assignment. Verify actual native run state and avoid duplicate work. Incorporate the distinction between history projection and authentic committed-history loss into the causal analysis.'",
+  "accepted_findings_from_prior_cycle": [
+   "ORCH45-A2-13: three-launch minimum matched-pair experiment (F11 solve + F10 datacheck + F10 solve) accepted as a PROVISIONAL experimental requirement, subject to authentic deck comparison, execution qualification and separate exact authorization.",
+   "ORCH45-A2-14: F10/F11 difference confined to history initialization slots; use the pair to investigate the CONDITIONAL A1 contrast only; do not infer the result in advance; do not treat it as resolving the confounded F00->F01 comparison.",
+   "ORCH45-A3-02/A3-03: the deployed/candidate standalone SOLVE pin registry contains only C07; the B45K pin extension must be completed and independently accepted BEFORE any further standalone-SOLVE contract work.",
+   "ORCH45 decision_A: new_pbs_authorization NONE_REQUESTED_NONE_GRANTED; factorial_execution NOT_AUTHORIZED; additional_datachecks 0; automatic_retries 0.",
+   "ORCH46 ORCH46-A1-08/A1-09/A1-10/A1-11/A1-12: range preservation is a property of the bounded reconstruction operator, not of the physical path-maximum history; dimensionless damage tolerance 1e-7 is not interchangeable with MPa history differences; donor history extraction remains TRIAL_PROXY; the unmapped triangle 16256 zero-history initialization is rejected."
+  ],
+  "prior_agent2_artifacts_reused": {
+   "proposal_json": {"path": "results/validation/case3_orchestration/agent2_factorial/P1_F10_F11_MINIMAL_MATCHED_CONTRAST_PROPOSAL.json", "bytes": 38324, "sha256": "44E1D6FCE1051F45DB297964BAB04591A121285C05EA111A68924B2CA155753D", "rehashed_this_operation": true, "matches_recorded": true},
+   "report_md": {"path": "results/validation/case3_orchestration/agent2_factorial/P1_F10_F11_MINIMAL_MATCHED_CONTRAST_REPORT.md"},
+   "other_agent2_records": "unchanged and not modified by this operation (see 12_evidence_provenance)"
+  }
+ },
+ "scope": "OFFLINE ONLY. 0 PBS, 0 datachecks, 0 solves, 0 SSH, 0 Abaqus, no PAD publication, no commit, no production edits. Read-only on every other agent's files. New writes: this JSON + companion P1_F10_F11_EXECUTION_READINESS_V3.md in the same directory. This operation requests, authorizes and schedules NOTHING.",
+ "authorization_status": {
+  "new_pbs_authorized_by_review": 0,
+  "new_pbs_requested_or_consumed_by_this_operation": 0,
+  "additional_datachecks_authorized": 0,
+  "additional_datachecks_needed": 1,
+  "automatic_retries_authorized": 0,
+  "factorial_execution": "NOT_AUTHORIZED",
+  "launch_1_P1_F11_SOLVE": "NOT_AUTHORIZED — V2 manifest C0FA67C6 declares submission_authorized=false, datacheck_authorized=false, solve_authorized=false; a FRESH Decision A is required.",
+  "launch_2_P1_F10_DC": "NOT_AUTHORIZED — no manifest, no PBS, no staging exist for F10; a new datacheck authorization is required and the current additional_datachecks allowance is 0.",
+  "launch_3_P1_F10_SOLVE": "NOT_AUTHORIZED — depends on launch 2 PASS plus its own fresh Decision A.",
+  "statement": "Every manifest, PBS text, envelope field and pin value below is a PROPOSAL/DRAFT or an ESTIMATE. Nothing in this file is an authorization, a staging record, a reservation or a submission."
+ },
+ "1_identities_reauthenticated_this_operation": {
+  "note": "All hashes recomputed from disk bytes in this operation; no value copied from a prior record without rehash.",
+  "F11_deck": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/PK_METHOD_C_CASE3_P1_F11.inp", "bytes": 9719599, "sha256": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18"},
+  "F10_deck": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/f10_PK_METHOD_C_CASE3_P1_F10.inp", "bytes": 9719599, "sha256": "5BDD4AF7B652AEC88628086ECA33FE1A23CBE0807D9A51A22D2D22FE3EC2876E"},
+  "frozen_uel": {"path": "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for", "bytes": 29722, "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6", "copies_prep_p1_f11_and_final_runtime_v2": "hash-equal"},
+  "F11_DC_manifest_V3": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_AUTHORIZATION_V3.json", "bytes": 2851, "sha256": "5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14"},
+  "F11_DC_receipt": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/N2_DATACHECK_RECEIPT_P1_F11.json", "bytes": 2081, "sha256": "50047BADC5C4740D4E960F30FD82550D0EA0911DB3995FE855EB1184CAAA02D6", "passed": true, "dc_rc": 0, "attempt_id": "p1_f11_dc_1428701.mmaster02"},
+  "F11_DC_binding": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/dc_evidence_1428701/M1_MC_C3_DC_BINDING.json", "fields": {"dc_job": "P1_F11_DC", "job_id": "P1_F11_DC", "manifest_sha256": "5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14", "reservation_id": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC", "inp_sha256": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18", "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"}},
+  "F11_DC_pbs": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/submit_P1_F11_DC.pbs", "bytes": 2135, "sha256": "769B28EF32C12548BEB2384B3D3B09B8B5B1FE0B17D1E721D1BAD6D14E465939"},
+  "F11_SOLVE_manifest_V2": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime_v2/P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json", "bytes": 13201, "sha256": "C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0", "flags": {"submission_authorized": false, "datacheck_authorized": false, "solve_authorized": false, "final_runtime_package_v2": true}},
+  "F11_SOLVE_pbs_template_pinned_in_manifest": {"sha256": "BD25E6CCBA56A328F2B5756A4644801F173A7E495E43F9AC43975E497EAF660D", "form": "template with single __FINAL_MANIFEST_SHA256__ placeholder"},
+  "F11_SOLVE_pbs_substituted_on_disk": {"path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime_v2/submit_P1_F11_SOLVE.pbs", "bytes": 7408, "sha256": "1F0C13CAEBE05FB2420FAC5E76256A1FD9614436DC956B61E5CC6782000206A9", "embeds": "EXPECTED_SOLVE_MANIFEST_SHA256=C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0"},
+  "production_controller_files_currently_on_disk": {
+   "scripts/hpc/mode1_execution_gate.py": {"bytes": 45193, "sha256": "C7387DFFCBE3924DCCCAD3DB760AA2E181D28B39349EB2299FA45E4FB3637825", "standalone_pin_mechanism_present": false},
+   "scripts/hpc/preflight_package49_authorization.py": {"bytes": 20612, "sha256": "ADC8F2B22D72C881B357A3389397D6E3FB5A2415EB455E4490CA949C6FAB0EB3", "standalone_pin_mechanism_present": false},
+   "scripts/hpc/Submit-Mode1Batch.ps1": {"bytes": 7841, "sha256": "90BDB2492F577B5F07658717AEB80879916DD4097AE7EC42A2D339691C8B9144", "v2_solve_binding_producer_present": false},
+   "scripts/hpc/case3_standalone_solve_binding.py": "ABSENT from production scripts/hpc (NEW_FILE in the Agent-3 candidate package)"
+  },
+  "agent3_candidate_deployable_package_distinct_from_production": {
+   "note": "These four files are the Agent-3 candidates rejected for production deployment at ORCH45 (decision DENY_CURRENT_PACKAGE, pin registry contains C07 only). They are NOT deployed; the production hashes above are the live ones.",
+   "results/validation/case3_orchestration/agent3_standalone_solve_v1/deployable/mode1_execution_gate.py": "68EF15DE3AA826315E616581E54362AE06C5176CB05A6ACE076B5B57397C126B",
+   "results/validation/case3_orchestration/agent3_standalone_solve_v1/deployable/preflight_package49_authorization.py": "A037507231792B2CBB6E329017E75396D84C475CCABAC7580ECA91CAFA573E1E",
+   "results/validation/case3_orchestration/agent3_standalone_solve_v1/deployable/Submit-Mode1Batch.ps1": "AB83B009969560E407795DB35CA534AF826B4F5CE955F54CE807CF9B26A070D5",
+   "results/validation/case3_orchestration/agent3_standalone_solve_v1/deployable/case3_standalone_solve_binding.py": "EB53EE401EA659962DF4A1B61CAD1AE370B79C5CA9B7F55581BFFD7A883483E4"
+  },
+  "F10_F11_deck_difference_reverified_this_operation": {
+   "bytes_equal": true,
+   "lf_tokens_each": 154455,
+   "solution_keyword_line_index0": 88248,
+   "solution_block_last_card_line_index0": 154365,
+   "differing_lines_total": 63230,
+   "differing_lines_outside_solution_block": 0,
+   "head_sha256_both": "657056E797A129EC2670CC4C517436EDE98C0065BFFD9EF86861D8D2B907AFB9",
+   "tail_sha256_both": "E25DD4920B9B5901AF9167E24EA05455C76EBC5610144C8B719845B6E3E8B44C",
+   "head_identical": true,
+   "tail_identical": true,
+   "conclusion": "Reconfirmed: F10 and F11 differ ONLY inside the *INITIAL CONDITIONS, TYPE=SOLUTION card block (GP-history H tokens). Geometry, mesh, connectivity, UEL, UEL properties, controls, equations, step definitions, output requests and non-h state tokens are byte-identical."
+  }
+ },
+ "2_launch_1_P1_F11_SOLVE": {
+  "status": "MANIFEST_READY_BUT_UNAUTHORIZED_AND_ROUTE_DEPENDENT",
+  "cell": "F11 (A1 changed mesh + B1 parent-max GP history)",
+  "job_id": "P1_F11_SOLVE",
+  "kind": "FORWARD_SOLVE",
+  "identities": {
+   "deck_sha256": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18",
+   "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+   "deck_path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/PK_METHOD_C_CASE3_P1_F11.inp",
+   "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime"
+  },
+  "reused_datacheck": {
+   "reused": true,
+   "pbs_job_id": "1428701.mmaster02",
+   "job_id": "P1_F11_DC",
+   "verdict": "PASS (ANALYSIS DATACHECK COMPLETE, 0 ERROR lines, exec rc=0, wall 16.0057 s, 0 accepted increments)",
+   "ledger_classification": "STANDING_MODE1_V2_ACCEPTED_ONCE",
+   "named_ledger_identity": "CASE3_FACTORIAL_P1_F11::P1_F11::DATACHECK (count=1, manifest key 5d83b37b...)",
+   "reservation_id": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC",
+   "manifest_sha256": "5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14",
+   "receipt_sha256": "50047BADC5C4740D4E960F30FD82550D0EA0911DB3995FE855EB1184CAAA02D6",
+   "dat_sha256": "12358124CC622A31C478F813B77F091153448D1D1538CC741CED2E6DE6FD1C00",
+   "msg_sha256": "04EB3F0D0D0D84073DEAA1823B405C105EF16ACEB5C81A6805E7B7F3BE0DF7CA",
+   "stdout_sha256": "2185F9C3E1F1F45917FF7C504C09EE1A18A74D97B3A30CD2A52FC87AE182A030",
+   "exec_record_sha256": "D052E6106A548FC9E284B9277A3313938605A381DF1F1AB4268499DF51839365",
+   "attempt_id": "p1_f11_dc_1428701.mmaster02",
+   "attempt_dir_remote": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/attempts/p1_f11_dc_1428701.mmaster02",
+   "reuse_rule": "No new F11 datacheck is requested. additional_datachecks authorized = 0 in ORCH45 and ORCH46; the F11 datacheck is complete and is reused as the sole solve precondition."
+  },
+  "fresh_decision_A_required": {
+   "required": true,
+   "reason": "V2 manifest C0FA67C6 sets submission_authorized=false, datacheck_authorized=false, solve_authorized=false and its activation text states 'Submission requires fresh Decision A; do NOT submit under FACT33/FACT34'.",
+   "what_a_fresh_decision_A_must_supply": [
+    "authorization_correlation_id (new HND-C22R-... id) and review_correlation_id equal to it",
+    "authorization_review_sha256 = sha256 of the validated-response.json carrying the grant",
+    "authorization_grant_key (e.g. P1_F11_forward_solve) and authorization_grant_value = GRANT",
+    "authorization_status_key and authorization_status_value (e.g. CONDITIONAL_RELEASE_EXECUTABLE)",
+    "allowance_id (canonical, once-only) and allowance_max_submissions = 1",
+    "explicit confirmation that the F11 datacheck PASS is the accepted external predecessor and that no further datacheck is granted"
+   ],
+   "consequence": "A fresh Decision A necessarily changes the manifest bytes, therefore a SUPERSEDING V3 manifest and a NEW solve reservation identity (RES-M1C3-N2-<first12 of the new manifest sha>-P1_F11_SOLVE) must be derived. C0FA67C6 and its substituted PBS 1F0C13CA cannot be reused as the executed transaction."
+  },
+  "v2_manifest_C0FA67C6_exact_fields": {
+   "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime_v2/P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json",
+   "sha256": "C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0",
+   "batch_name": "M1_C3_P1_F11_SOLVE_FINAL_V2_BATCH",
+   "campaign_id": "CASE3_FACTORIAL_P1_F11",
+   "adapter": "mode1-qualified-batch-v2",
+   "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+   "execution_boundary_classification": "BOUNDED_P1_F11_SOLVE_FINAL_V2",
+   "automatic_retry": false,
+   "max_submissions": 1,
+   "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime",
+   "files": {
+    "PK_METHOD_C_CASE3_P1_F11.inp": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "c2365186f9b4bc5957778b31aeb92bb5a15760ae2c19df29603499fafb6e47bc",
+    "submit_P1_F11_SOLVE.pbs": "bd25e6ccba56a328f2b5756a4644801f173a7e495e43f9ac43975e497eaf660d"
+   },
+   "jobs[0]": {"id": "P1_F11_SOLVE", "job_kind": "SOLVE", "cpus": 1, "memory_gb": 16, "walltime_hours": 2, "queue": "entry_imfdfkmq", "execution": "single-rank serial", "max_submissions": 1, "depends_on": [], "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime/submit_P1_F11_SOLVE.pbs\"", "command_sha256": "c88274c4290e0a93669739e4fde03c7ec0550b19c16c174d65ac34427c7e01db"},
+   "predecessor_datacheck": "full block present (job_id P1_F11_DC, pbs_job_id 1428701.mmaster02, manifest_path/sha 5D83B37B..., reservation RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC, receipt_path N2_DATACHECK_RECEIPT_P1_F11.json/sha 50047BAD..., verdict PASS_DATACHECK, deck 13750172..., uel CE8D5EDC..., dat 12358124..., msg 04EB3F0D..., stdout 2185F9C3..., exec_record D052E610..., attempt p1_f11_dc_1428701.mmaster02)",
+   "acceptance_criteria": {"hold_gate": {"matched_u2": 0.27179256, "donor_rf2_at_matched_u2": 0.457378, "tolerance_relative": 0.05, "pass_interval_rf2": [0.434509, 0.480247]}, "unique_accepted_increments_min": 1, "terminal_outputs": ["RF2", "U2", "LPF"], "detector_mode": "OBSERVATION_ONLY"},
+   "runtime_binding": {
+    "binding_file": "P1_F11_SOLVE_BINDING.json (per-operation unique name in the private root)",
+    "producer": "PROPOSED ONLY: Submit-Mode1Batch.ps1 V2 generic-v2 SOLVE branch gated on final_runtime_package_v2=true reading predecessor_datacheck — NOT deployed; production Submit-Mode1Batch.ps1 90BDB249 contains no such branch",
+    "consumer": "submit_P1_F11_SOLVE.pbs (final_runtime_v2): (0) EXPECTED_SOLVE_MANIFEST_SHA256 anchor, expected solve reservation derived from the pinned hash; (1) inline binding asserts; (2) DC receipt pin + guard verify-solve-precondition; (3) run-watchdog --mandatory-binding (rc45 fail-closed) before Abaqus",
+    "solve_reservation_derivation": "RES-M1C3-N2-<first12 of FINAL solve manifest SHA256 upper>-P1_F11_SOLVE",
+    "mandatory_verification": "PBS always passes the full trusted identity set; verification is not flag-gated"
+   },
+   "staging_isolation": {"private_root": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime", "shared_root_never_written": "/scratchtemp/pr21vyci/runs/mode1_325_prosp", "private_dat_required": "P1_F11_DC.dat (12358124...) staged inside the private root only"},
+   "pbs_manifest_anchor_convention": "files{} pins the PBS TEMPLATE sha (placeholder __FINAL_MANIFEST_SHA256__); the staged PBS carries the manifest sha substituted; gate validate_manifest passes on the template form only and the substitution must be verified at the deployment step",
+   "supersedes": "B0E0B33FA7289C105EB46418DB51822A6CB42F574C8FD6830E003DFB459433C3 (preserved, never submitted)"
+  },
+  "standalone_solve_route_dependency": {
+   "question": "Does the existing P1_F11 binding contract require the same standalone-SOLVE external-predecessor mechanism that Agent 3 built for C07/B45K?",
+   "verdict": "NOT_REQUIRED_BY_THE_CURRENT_CONTRACT_TEXT — BUT THE DEPLOYED ROUTE IS NON-EXECUTABLE AND THE RELEASED MECHANISM WILL ONLY ACCEPT REGISTERED PINS, SO A 'P1_F11' PIN ENTRY IS THE MINIMUM QUALIFYING STEP.",
+   "evidence": [
+    "The predicate case3_standalone_solve_pin(batch) in the Agent-3 candidate gate opts in ONLY when the manifest carries standalone_solve_contract, external_predecessor_required=true, external_predecessor_pbs_job_id or external_predecessor_reservation. The P1_F11 V2 manifest C0FA67C6 carries NONE of those fields, so the predicate returns (None, None) and the manifest is treated as a generic v2 batch.",
+    "CASE3_STANDALONE_SOLVE_PINS in the candidate gate/preflight/binding contains exactly one key, 'C07'. Any opt-in manifest with an unregistered key raises 'Unknown standalone SOLVE contract identity' (fail-closed, verified in the Agent-3 static checks).",
+    "The P1_F11 V2 route instead depends on a PROPOSED, NON-DEPLOYED producer (Submit-Mode1Batch.ps1 V2 generic-v2 SOLVE branch). The production Submit-Mode1Batch.ps1 (90BDB249) has no V2 SOLVE binding branch, and the production gate (C7387DFF) has no standalone predicate. So NEITHER route can be executed by the currently deployed controller.",
+    "The P1_F11 V2 manifest already concedes the structural problem in its own predecessor_datacheck note: 'deployed gate validate_manifest requires depends_on predecessors to be in-manifest jobs, so the cross-manifest DC dependency is bound here + enforced at runtime by guard verify-solve-precondition, not by gate depends_on'. That is exactly the gate-level predecessor-validation gap the standalone mechanism was created to close (validate the external predecessor BEFORE any empty-dependency early return)."
+   ],
+   "structural_equivalence": "P1_F11_SOLVE and C07/B45K are the same class of transaction: adapter mode1-qualified-batch-v2, exactly one SOLVE job, depends_on=[], one-shot, automatic_retry=false, and a real physical predecessor completion (datacheck PASS) in a DIFFERENT manifest. The only difference is that the F11 predecessor is an in-campaign P1 datacheck rather than a prospective C07/B45K datacheck.",
+   "recommended_minimum_route": "Register an exact pin key (for example 'P1_F11') in the existing mechanism rather than deploying a second, separate generic-v2 SOLVE producer. This must be requested from Agent 3 ONLY AFTER the B45K critical release correction (ORCH45 next_b45k_contract B45K_STANDALONE_SOLVE_PIN_AND_DEPLOYMENT_CLOSURE_V3) is finished and independently accepted, and it must not weaken the fail-closed predicate or open generic SOLVE activation.",
+   "exact_pin_entry_needed_for_P1_F11": {
+    "note": "Field names are those of CASE3_STANDALONE_SOLVE_PINS; values are the AUTHENTICATED values established in this operation. Fields marked PENDING_DECISION_A cannot be known before a fresh Decision A exists.",
+    "adapter": "mode1-qualified-batch-v2",
+    "job_kind": "SOLVE",
+    "authorization_correlation_id": "PENDING_DECISION_A",
+    "authorization_review_relpath": "PENDING_DECISION_A (project_coordination/bridge_thesis_review/<new id>.validated-response.json)",
+    "authorization_review_sha256": "PENDING_DECISION_A",
+    "authorization_grant_key": "PENDING_DECISION_A (e.g. P1_F11_forward_solve)",
+    "authorization_grant_value": "GRANT",
+    "authorization_status_key": "PENDING_DECISION_A",
+    "authorization_status_value": "PENDING_DECISION_A",
+    "external_predecessor_pbs_job_id": "1428701.mmaster02",
+    "external_predecessor_reservation": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC",
+    "external_predecessor_executed_manifest_prefix": "5D83B37B",
+    "external_predecessor_executed_manifest_sha256": "5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14",
+    "external_predecessor_compliance_classification": "STANDING_MODE1_V2_ACCEPTED_ONCE (ledger classification of 1428701) — must be confirmed by Agent 3 as the accepted pin value",
+    "predecessor_receipt_file": "N2_DATACHECK_RECEIPT_P1_F11.json",
+    "predecessor_receipt_sha256": "50047BADC5C4740D4E960F30FD82550D0EA0911DB3995FE855EB1184CAAA02D6",
+    "predecessor_dat_sha256": "12358124CC622A31C478F813B77F091153448D1D1538CC741CED2E6DE6FD1C00",
+    "predecessor_msg_sha256": "04EB3F0D0D0D84073DEAA1823B405C105EF16ACEB5C81A6805E7B7F3BE0DF7CA",
+    "predecessor_named_job_identity": "CASE3_FACTORIAL_P1_F11::P1_F11::DATACHECK",
+    "input_sha256": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18",
+    "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "allowance_id": "PENDING_DECISION_A"
+   },
+   "exact_manifest_fields_needed_under_the_standalone_route": {
+    "opt_in_and_contract": ["standalone_solve_contract = CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_V1", "standalone_solve_contract_key = P1_F11", "external_predecessor_required = true"],
+    "exact_pinned_predecessor_fields": ["external_predecessor_pbs_job_id", "external_predecessor_reservation", "external_predecessor_executed_manifest", "external_predecessor_compliance_classification", "external_predecessor_receipt_file", "external_predecessor_receipt_sha256"],
+    "authorization_fields": ["authorization_correlation_id", "review_correlation_id (must equal the Decision A id)", "authorization_review_sha256", "allowance_id", "allowance_max_submissions = 1", "submission_authorized / solve_authorized set by the grant", "activation text citing the new Decision A"],
+    "job_shape_fields": ["adapter = mode1-qualified-batch-v2", "exactly one job", "jobs[0].job_kind = SOLVE", "jobs[0].depends_on = []", "batch max_submissions = 1 and jobs[0].max_submissions = 1", "automatic_retry = false", "jobs[0].cpus = 1, memory_gb = 16, walltime_hours = 2, queue = entry_imfdfkmq, execution = 'single-rank serial'"],
+    "immutable_identity_fields": ["input_sha256 = 13750172...", "uel_sha256 = CE8D5EDC..."],
+    "files_map_must_add": ["case3_standalone_solve_binding.py (hash of the deployed verifier)", "the predecessor receipt (N2_DATACHECK_RECEIPT_P1_F11.json)", "the regenerated PBS (template form)"],
+    "scientific_review_dependency_fields": ["dependency_review_path + expected_scientific_review_sha256 — a genuine P1_F11 SOLVE scientific-review record does NOT exist today (ORCH45-C07-15 notes the same gap for C07) and would have to be authored as evidence, not fabricated"]
+   },
+   "exact_pbs_fields_needed_under_the_standalone_route": {
+    "queue_resources": ["#PBS -N P1_F11_SOLVE", "#PBS -l select=1:ncpus=1:mem=16gb", "#PBS -l walltime=02:00:00", "#PBS -q entry_imfdfkmq", "#PBS -j oe", "#PBS -r n", "#PBS -o <private_root>/submit_P1_F11_SOLVE.log", "#PBS -m abe", "#PBS -M pr21vyci@mailserver.tu-freiberg.de"],
+    "path_guards": ["RUN_DIR = the P1-private root", "refuse to run under /home (exit 88)", "exclusive STAGE_DIR check (exit 89 on pre-populated staging)"],
+    "consume_binding": ["M1_MC_C3_SOLVE_BINDING.json fields verified by the PBS-side verifier: standalone_contract, manifest_sha256, job_id, solve_reservation_id, inp_sha256, uel_sha256, external_predecessor_receipt_sha256, external_predecessor_pbs_job_id, external_predecessor_reservation, external_predecessor_executed_manifest, expected_scientific_review_sha256, authorization_correlation_id, allowance_id"],
+    "fail_closed_ordering": ["case3_standalone_solve_binding.py verification with exit 89 BEFORE the guard and BEFORE Abaqus", "solve_reservation_id read from the binding and passed to n2_execution_guard.py run-watchdog --reservation-id", "single guarded 'abaqus job=P1_F11_SOLVE input=... user=f42_mixed_uel.for cpus=1 memory=\"16 gb\"' (no datacheck, no retry)"],
+    "anchor_convention_if_the_V2_style_is_kept": ["EXPECTED_SOLVE_MANIFEST_SHA256 must be regenerated to the new superseding manifest sha", "the manifest files{} must pin the PBS TEMPLATE sha, never the substituted sha", "the template->substituted derivation must be asserted at the deployment step (ORCH45-A3-08 also requires binding the verifier source hash into the final manifest and exercising the actual launch script with valid and invalid evidence)"]
+   },
+   "what_agent_2_requests_from_agent_3_later": [
+    "AFTER the B45K pin/deployment correction is independently accepted: add an exact 'P1_F11' pin using the same fail-closed mechanism (do not weaken the predicate, do not admit generic v2 SOLVE manifests).",
+    "Add P1_F11 positive-chain, negative and regression cases to the existing 223-check harness (reuse, do not rebuild).",
+    "Publish the superseding deployment package and its exact hashes; production deployment remains a separate approval.",
+    "Keep the PBS-side verifier mandatory and unconditional so that a failed verification can never reach Abaqus (ORCH45-A3-08)."
+   ]
+  },
+  "precondition_checklist": [
+   "P1: F11 deck bytes rehash to 13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18 and the frozen UEL to CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 in the staged private root.",
+   "P2: F11 datacheck 1428701.mmaster02 PASS receipt 50047BAD... present with its attempt artifacts rehashable (dat 12358124..., msg 04EB3F0D..., stdout 2185F9C3..., exec D052E610...).",
+   "P3: A fresh Decision A exists naming P1_F11_SOLVE, deck 13750172..., UEL CE8D5EDC..., the single allowance, cpus=1, memory<=16 GB, walltime<=2 h, queue entry_imfdfkmq, serial execution, max_submissions=1, automatic_retry=false.",
+   "P4: The superseding SOLVE manifest exists with submission_authorized=true / solve_authorized=true set by that grant, and its sha256 defines the solve reservation RES-M1C3-N2-<first12>-P1_F11_SOLVE.",
+   "P5: The execute route (standalone pin 'P1_F11' in a deployed, independently accepted controller, OR an independently accepted generic-v2 SOLVE binding producer) is actually deployed; the fail-closed pre-qsub binding producer and the PBS-side verifier are present and hash-bound in the manifest files{}.",
+   "P6: Staging is to the P1-private root only; shared root is never written; P1_F11_DC.dat is staged privately and hash-verified; no concurrent C06/Agent-1 staging into the same root.",
+   "P7: Ledger shows no prior reservation, attempt or allowance consumption for P1_F11_SOLVE (verified: MODE1_EXECUTION_LEDGER has only CASE3_FACTORIAL_P1_F11::P1_F11::DATACHECK count=1; the V2 manifest sha appears in no ledger).",
+   "P8: Only one submission for P1_F11_SOLVE; automatic_retry=false; detector OBSERVATION_ONLY."
+  ],
+  "stop_conditions": [
+   "S1: any deck/UEL/receipt/attempt-artifact hash mismatch against the pinned identities -> do not launch; cell INVALID; stop and re-prepare.",
+   "S2: no fresh Decision A, or a Decision A that does not name this exact job/deck/UEL/allowance -> do not launch; stop.",
+   "S3: the execute route is not deployed (fail-closed pre-qsub binding producer or PBS-side verifier absent) -> do not fall back to a direct qsub or wait on an unapproved shortcut; stop.",
+   "S4: any fail-closed gate/preflight/stage-verify/binding failure -> stop; never bypass or re-stage ad hoc; no automatic retry.",
+   "S5: solver failure, cutback exhaustion, DOF3 divergence or walltime termination -> INCOMPLETE_DIAGNOSTIC, never physical evidence; record and stop.",
+   "S6: after one terminal state and receipt for P1_F11_SOLVE, no re-run and no duplicate allowance consumption."
+  ]
+ },
+ "3_launch_2_P1_F10_DC": {
+  "status": "NOT_PREPARED — DRAFT_ONLY; NOT STAGED; NOT AUTHORIZED",
+  "cell": "F10 (A1 same remeshed geometry + B0 production convex-clamp GP history)",
+  "job_id": "P1_F10_DC",
+  "kind": "DATACHECK_BOOTSTRAP",
+  "identities": {
+   "deck_path": "models/pandey_kumar_mode1/326_case3_factorial_p1/f10_PK_METHOD_C_CASE3_P1_F10.inp",
+   "deck_sha256": "5BDD4AF7B652AEC88628086ECA33FE1A23CBE0807D9A51A22D2D22FE3EC2876E",
+   "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+   "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp",
+   "proposed_staging_directory": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f10/ (DOES NOT EXIST — to be created by the authorized step, mirroring prep_p1_f11/)"
+  },
+  "why_a_new_datacheck_is_required": "Only the F11 deck has a datacheck. Deck bytes differ (63230 differing lines inside the SOLUTION card block), so the F11 datacheck is not substitutable. No F10 datacheck authorization exists: ORCH45 decision_A additional_datachecks = 0 and ORCH46 execution_accounting additional_datachecks_authorized = 0.",
+  "draft_manifest": {
+   "label": "DRAFT_PROPOSAL_NOT_AUTHORED_NOT_STAGED_NOT_AUTHORIZED",
+   "would_be_path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f10/P1_F10_DC_AUTHORIZATION_V1.json",
+   "content": {
+    "batch_name": "M1_C3_P1_F10_DC_BATCH",
+    "campaign_id": "CASE3_FACTORIAL_P1_F10",
+    "adapter": "mode1-qualified-batch-v2",
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "scientific_scope": "MODE1",
+    "technical_stage": "CASE3_METHOD_C_N2",
+    "execution_boundary_classification": "BOUNDED_P1_F10_DATACHECK_ONLY",
+    "automatic_retry": false,
+    "max_submissions": 1,
+    "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp",
+    "files": {
+     "f10_PK_METHOD_C_CASE3_P1_F10.inp": "5bdd4af7b652aec88628086eca33fe1a23cbe0807d9a51a22d2d22fe3ec2876e",
+     "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+     "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+     "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+     "submit_P1_F10_DC.pbs": "<<TO_BE_AUTHORED — must be rehashed into this map after generation>>"
+    },
+    "jobs": [
+     {
+      "id": "P1_F10_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "P1 F10 (A1 unchanged remeshed geometry + B0 production convex-clamp history) pre-solve datacheck ONLY (1 CPU, 16 GB, 2 h). No forward solve is authorized by this manifest.",
+      "input": "f10_PK_METHOD_C_CASE3_P1_F10.inp",
+      "user_subroutine": "f42_mixed_uel.for",
+      "pbs": "submit_P1_F10_DC.pbs",
+      "datacheck": "P1_F10_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 2,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_325_prosp/submit_P1_F10_DC.pbs\"",
+      "command_sha256": "<<TO_BE_COMPUTED — must match the command_sha256 convention of the F11 DC manifest>>"
+     }
+    ],
+    "hypothesis": "Immutable P1 F10 deck (F11 remeshed geometry + B0 production convex-clamp GP history + identical nodal u/d + frozen CE8D UEL + identical hold/advance controls) passes the HPC datacheck with 0 errors.",
+    "acceptance": "ANALYSIS DATACHECK COMPLETE with 0 errors in .dat/.msg and exec rc=0; any failure is preserved as an invalid cell with no solve.",
+    "submission_authorized": false,
+    "datacheck_authorized": false,
+    "solve_authorized": false,
+    "activation": "DRAFT_ONLY. Requires an explicit new datacheck authorization and a fresh Decision A identifier; mirrors P1_F11_DC_AUTHORIZATION_V3 (5D83B37B...). The DC runtime reservation binding consumes the engine-deployed M1_MC_C3_DC_BINDING.json.",
+    "review_correlation_id": "<<PENDING — a new Decision A correlation id>>"
+   }
+  },
+  "draft_pbs": {
+   "label": "DRAFT_PROPOSAL_NOT_WRITTEN_TO_DISK",
+   "would_be_path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f10/submit_P1_F10_DC.pbs",
+   "derivation": "byte-for-byte structural mirror of submit_P1_F11_DC.pbs (769B28EF...) with only the job/input/attempt identifiers substituted: P1_F10_DC, f10_PK_METHOD_C_CASE3_P1_F10.inp, attempt prefix p1_f10_dc_",
+   "content": [
+    "#!/bin/bash",
+    "#PBS -N P1_F10_DC",
+    "#PBS -l select=1:ncpus=1:mem=16gb",
+    "#PBS -l walltime=02:00:00",
+    "#PBS -q entry_imfdfkmq",
+    "#PBS -j oe",
+    "#PBS -r n",
+    "#PBS -o /scratchtemp/pr21vyci/runs/mode1_325_prosp/submit_P1_F10_DC.log",
+    "#PBS -m abe",
+    "#PBS -M pr21vyci@mailserver.tu-freiberg.de",
+    "",
+    "set -euo pipefail",
+    "RUN_DIR=\"/scratchtemp/pr21vyci/runs/mode1_325_prosp\"",
+    "mkdir -p \"${RUN_DIR}/attempts\"",
+    "cd \"${RUN_DIR}\"",
+    "if [[ \"$(pwd -P)\" =~ ^/home/ ]]; then exit 88; fi",
+    "export JOB_NAME=\"P1_F10_DC\"",
+    "export NOTIFICATION_CONFIG=\"${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}\"",
+    "source \"${RUN_DIR}/job_notifications.sh\"",
+    "notification_load_config",
+    "notification_install_terminal_trap",
+    "notify_start",
+    "if ! type module >/dev/null 2>&1; then source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true; fi",
+    "module purge",
+    "module load gcc/11.4.0 intel/2024.2.0 abaqus/2023",
+    "module load python/gcc/11.4.0/3.11.7",
+    "command -v ifort",
+    "ATTEMPT_ID=\"p1_f10_dc_${PBS_JOBID:-manual}\"",
+    "ATTEMPT_DIR=\"${RUN_DIR}/attempts/${ATTEMPT_ID}\"",
+    "mkdir -p \"${ATTEMPT_DIR}\"",
+    "cp -p \"${RUN_DIR}/f10_PK_METHOD_C_CASE3_P1_F10.inp\" \"${ATTEMPT_DIR}/f10_PK_METHOD_C_CASE3_P1_F10.inp\"",
+    "cp -p \"${RUN_DIR}/f42_mixed_uel.for\" \"${ATTEMPT_DIR}/f42_mixed_uel.for\"",
+    "cd \"${ATTEMPT_DIR}\"",
+    "RES_ID=\"$(python3 -c 'import json,sys; b=json.load(open(sys.argv[1])); assert b.get(\"job_id\")==\"P1_F10_DC\" and b.get(\"dc_job\")==\"P1_F10_DC\", \"binding identity mismatch\"; print(b[\"reservation_id\"])' \"${RUN_DIR}/M1_MC_C3_DC_BINDING.json\")\"",
+    "python3 \"${RUN_DIR}/n2_execution_guard.py\" run-watchdog --work-dir \"${ATTEMPT_DIR}\" --stdout-log \"${ATTEMPT_DIR}/P1_F10_DC_stdout.log\" --sta-path \"${ATTEMPT_DIR}/P1_F10_DC.sta\" --inactivity-s 3600 --wall-s 6900 --exec-record \"${ATTEMPT_DIR}/P1_F10_DC_exec_record.json\" --attempt-id \"${ATTEMPT_ID}\" --reservation-id \"${RES_ID}\" -- abaqus job=P1_F10_DC input=\"f10_PK_METHOD_C_CASE3_P1_F10.inp\" user=\"f42_mixed_uel.for\" cpus=1 memory=\"16 gb\" datacheck interactive",
+    "echo \"P1F10_DATACHECK_FINISHED\""
+   ],
+   "notes": [
+    "The DC runtime reservation binding is consumed through the engine-deployed M1_MC_C3_DC_BINDING.json (job_id/dc_job P1_F10_DC, inp_sha256 5BDD4AF7..., uel_sha256 CE8D5EDC..., manifest_sha256 and reservation_id RES-M1C3-N2-<first12 of the F10 DC manifest sha upper>-P1_F10_DC).",
+    "The DC binding file is produced by the engine at submission; it is NOT authored by hand. Its exact field set is the one recorded for 1428701 in dc_evidence_1428701/M1_MC_C3_DC_BINDING.json.",
+    "guard hash for the DC route: the F11 DC manifest used the PREP guard e862c18e...; the F11 SOLVE used the final guard c2365186...; the choice for F10 must be made explicitly by the authorised preparation step and pinned in files{}.",
+    "No hash of the PBS can be stated here: the PBS does not exist yet. Its sha256 must be computed after generation and pinned into the manifest files{} before any preflight is meaningful."
+   ]
+  },
+  "precondition_checklist": [
+   "D1: an explicit new datacheck authorization exists (current additional_datachecks allowance is 0).",
+   "D2: F10 deck bytes rehash to 5BDD4AF7B652AEC88628086ECA33FE1A23CBE0807D9A51A22D2D22FE3EC2876E; UEL to CE8D5EDC...; both staged with hash verification before qsub.",
+   "D3: manifest, PBS and staging directory exist with mutually consistent hashes; files{} pin the template-form PBS and every staged artifact.",
+   "D4: M1_MC_C3_DC_BINDING.json will be produced by the engine pre-qsub; the PBS must fail closed if it is absent, mismatched or names another job.",
+   "D5: ledgers show no prior P1_F10 reservation, attempt or consumption.",
+   "D6: queue entry_imfdfkmq, 1 CPU, 16 GB, walltime 2 h, serial, max_submissions=1, automatic_retry=false."
+  ],
+  "stop_conditions": [
+   "S1: deck/UEL hash mismatch -> do not submit.",
+   "S2: datacheck .dat contains any ERROR line or exec rc != 0 -> cell INVALID, launch 3 MUST NOT be submitted, and no substitution from another cell's datacheck.",
+   "S3: no explicit new datacheck authorization -> do not submit; do not reuse the F11 datacheck receipt for F10.",
+   "S4: any fail-closed binding failure -> stop; no ad hoc re-staging; no retry.",
+   "S5: one submission only for P1_F10_DC."
+  ]
+ },
+ "4_launch_3_P1_F10_SOLVE": {
+  "status": "NOT_PREPARED — DEPENDS ON LAUNCH 2 PASS",
+  "cell": "F10 (A1B0)",
+  "job_id": "P1_F10_SOLVE",
+  "kind": "FORWARD_SOLVE",
+  "identities": {"deck_sha256": "5BDD4AF7B652AEC88628086ECA33FE1A23CBE0807D9A51A22D2D22FE3EC2876E", "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"},
+  "predecessor_binding_requirements": {
+   "physical_predecessor": "P1_F10_DC PBS job id <obtained at launch 2> with reservation RES-M1C3-N2-<first12 of the F10 DC manifest sha upper>-P1_F10_DC; attempt artifacts (.dat/.msg/stdout/exec_record) rehashable and PASS; named ledger identity CASE3_FACTORIAL_P1_F10::P1_F10::DATACHECK.",
+   "hard rule": "The predecessor receipt must exist, be a genuine PASS, and pin the IDENTICAL deck (5BDD4AF7...) and UEL (CE8D5EDC...). A datacheck from another cell is never substitutable.",
+   "manifest_binding": "Either (a) an exact registered standalone-SOLVE pin key (e.g. 'P1_F10') added by Agent 3 after the B45K correction and after the P1_F11 pin, with the same fail-closed predicate and PBS-side verifier; or (b) an independently accepted generic-v2 SOLVE binding producer. Option (a) is recommended because the F10 SOLVE is in the same external-predecessor class as P1_F11_SOLVE and C07/B45K.",
+   "depends_on": "[] in both options; the external predecessor is validated before any empty-dependency early return.",
+   "one_shot_fields": ["max_submissions = 1 (batch and job)", "automatic_retry = false", "allowance_max_submissions = 1", "allowance_id from a fresh F10 Decision A"],
+   "envelope_fields": {"cpus": 1, "memory_gb": 16, "walltime_hours": 2, "queue": "entry_imfdfkmq", "execution": "single-rank serial"},
+   "isolated_operation_directory": "recommended: a private root analogous to p1_final_runtime (e.g. p1_f10_final_runtime) so that queued operations cannot overwrite each other's binding, review or manifest artifacts (ORCH45-A3-07).",
+   "acceptance_criteria": "Identical to the F11 SOLVE acceptance: hold-terminal RF2 inside [0.434509, 0.480247] kN is the gate; >0 unique accepted increments; terminal RF2/U2/LPF recorded; cutbacks, healing, front metrics and UEL energy balance extracted post-solve; detector OBSERVATION_ONLY."
+  },
+  "ordinal_note": "Launch 3 is ordered after launch 2 by a hard physical dependency. Launch 1 (P1_F11_SOLVE) is independent of launches 2-3 and may run before, after or concurrently with them provided each has its own envelope and the ledger accounting stays once-only.",
+  "precondition_checklist": [
+   "P1: launch 2 PASS receipt exists and rehashes; deck/UEL identities identical.",
+   "P2: a fresh Decision A exists for P1_F10_SOLVE with its own allowance_id, correlation id and review sha.",
+   "P3: the execute route (pin or producer) is deployed and accepted; the pre-qsub binding producer and PBS-side verifier are hash-bound.",
+   "P4: superseding manifest defines its own solve reservation; nothing is reused from P1_F11.",
+   "P5: staging in a private root; no shared-root writes; single submission; zero retries."
+  ],
+  "stop_conditions": [
+   "S1: launch 2 not PASS, or its receipt does not pin these exact deck/UEL hashes -> do not launch.",
+   "S2: any hash, binding, allowance or route failure -> stop.",
+   "S3: solver failure / cutback exhaustion / DOF3 divergence / walltime -> INCOMPLETE_DIAGNOSTIC, stop.",
+   "S4: after one terminal state and receipt, the three-launch experiment is COMPLETE and stops (no F01, F01b, F10b, F11b)."
+  ]
+ },
+ "5_common_envelope_estimate": {
+  "label": "ESTIMATE_ONLY_NOT_AN_AUTHORIZATION",
+  "per_launch": {"cpus": 1, "memory_gb": 16, "walltime_hours_max": 2, "queue": "entry_imfdfkmq", "execution": "single-rank serial", "max_submissions_per_job": 1, "automatic_retry": false, "additional_datachecks_allowed": 0, "detector_mode": "OBSERVATION_ONLY"},
+  "total_launches": 3,
+  "total_datachecks_included": 1,
+  "total_forward_solves_included": 2,
+  "observed_timings_for_reference": {"P1_F11_DC": "16.0057 s wall", "C07_DC": "~21 s", "B45K_DC": "~23 s", "P1_forward_solve": "never observed — the 2 h cap is an envelope parameter, not a measured runtime"},
+  "estimate_basis": "ORCH45-A2-13 provisional acceptance of the three-launch minimum matched-pair experiment; ORCH45/ORCH46 both report additional_datachecks authorized = 0 and automatic_retries authorized = 0.",
+  "not_authorized_statement": "ORCH45 decision_A: factorial_execution NOT_AUTHORIZED, new_pbs_authorization NONE_REQUESTED_NONE_GRANTED. ORCH46: new_pbs_authorization NONE_REQUESTED_NONE_GRANTED. All three launches require separate exact authorization."
+ },
+ "6_precondition_checklist_global": [
+  "G1: every launch has its own fresh Decision A naming its exact job id, deck sha, UEL sha, allowance id and envelope.",
+  "G2: every staged byte is rehashed against the manifest files{} map before qsub and again at the PBS launch.",
+  "G3: the frozen UEL identity is CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 and is never replaced; protected job 1424916, H15, HOLD_AT_V3, F1852, donor-only marking, observation-only detector and serial-only UEL execution are preserved.",
+  "G4: once-only accounting — each job id gets at most one reservation and one submission; no automatic retry; ambiguous submission stays reserved until authenticated reconciliation (ORCH45-A3-06).",
+  "G5: isolated operation directories so that a queued job's binding, review and manifest artifacts cannot be overwritten by an independent operation (ORCH45-A3-07).",
+  "G6: no direct qsub, no submission outside the guarded entry point, no ledger edit outside the declared transaction.",
+  "G7: the F11 datacheck is reused, not repeated, and the F10 datacheck is never satisfied by the F11 datacheck."
+ ],
+ "7_stop_conditions_global": [
+  "S1: any deck/UEL/receipt/manifest/PBS hash mismatch against the pinned identities -> affected cell INVALID; do not launch; stop and re-prepare.",
+  "S2: any datacheck FAIL (ERROR in .dat or rc != 0) -> do not launch the associated solve; no cross-cell substitution.",
+  "S3: solver failure / cutback exhaustion / DOF3 divergence / walltime termination -> INCOMPLETE_DIAGNOSTIC, never physical evidence; record and stop.",
+  "S4: once the three launches have terminal states and receipts (or one is formally declared INVALID/INCOMPLETE_DIAGNOSTIC), the finite experiment is COMPLETE and stops; no expansion to F01, F01b, F10b, F11b without a new separately approved operation and Decision A.",
+  "S5: if P1_F11_SOLVE terminates outside the gate, the pair is STILL completed (the contrast is EB_at_A1 = Y11 - Y10 regardless of the gate outcome), then stop.",
+  "S6: any fail-closed staging/guard/precondition mismatch -> stop; no bypass, no ad hoc re-staging.",
+  "S7: no launch without a fresh Decision-A envelope; this proposal authorizes nothing.",
+  "S8: no re-run and no second submission for any of the three job ids.",
+  "S9: if the causal-interpretation constraints of section 9 cannot be honoured (e.g. the history provenance is relabelled from TRIAL_PROXY to committed history) -> stop the analysis and re-adjudicate rather than publish an inadmissible claim."
+ ],
+ "8_expected_discriminating_numerical_result": {
+  "labels": "PRE_REGISTERED_EXPECTATION — not a measurement; no cell value exists today",
+  "primary_endpoint": "Step-1-Hold terminal RF2 (kN) at matched u2 = 0.2718 mm (donor-matched u2 = 0.27179256081581116).",
+  "pre_registered_gate": {
+   "donor_matched_rf2_kN": 0.4573776125907898,
+   "pass_interval_kN": [0.4345087319612503, 0.4802464932203293],
+   "half_width_kN": 0.045868880629539,
+   "rule": "within +-5% of the donor-matched RF2; unchanged from FACTORIAL_DEFINITIONS.json; no post-hoc threshold negotiation"
+  },
+  "value_inventory_today": {
+   "Y00_F00_A0B0": {"hold_rf2_kN": 0.036442842334508896, "hold_u2_mm": 0.2718000113964081, "matched_pct_vs_donor": -92.03221991385182, "gate": "FAIL", "status": "consumed historical cell cited from F00_COMPARABILITY_AUDIT.json / COMPARISON_TODAY.json; not re-run and not re-derived here"},
+   "Y10_F10_A1B0": "NOT AVAILABLE (needs launch 2 + launch 3)",
+   "Y11_F11_A1B1": "NOT AVAILABLE (datacheck PASS 1428701; solve not submitted)",
+   "Y01_F01_A0B1": "NOT AVAILABLE (deck 3692B9A5 only; confounded arm, not part of this experiment)"
+  },
+  "estimand": "EB_at_A1 = Y11 - Y10, where Y is the primary endpoint (or any declared secondary metric).",
+  "directional_expectation_from_inputs": {
+   "premise": "The frozen UEL couples the phase stiffness to the initial history through (E_GC/E_L0 + 2*HIST)*N(x)N and CJAC*2*HIST*N(x) in the phase AMATRX/RHS; the mechanical elements only raise HIST (floor max). Higher initial history is therefore expected to stiffen the first increment.",
+   "input_ordering": "B1 exceeds B0 at 85.86% of quad GP keys and 99.53% of tri GP keys (85.93% overall); 12228/86866 keys exactly equal; exactly 1 key lower (-1.8429e-05); quad H-sum ratio B0/B1 = 0.8215; tri H-sum ratio 0.6613; max delta +621.84.",
+   "expected_sign": "EB_at_A1 >= 0 (Y11 >= Y10 on the hold-RF2 endpoint) if the history-stiffening coupling dominates. A practical-size negative EB_at_A1 would FALSIFY this pre-registered expectation and must be reported as such."
+  },
+  "pre_registered_decision_table": {
+   "resolution_floor": "gate half-width 0.0459 kN; collapse depth 0.4209 kN. |EB_at_A1| < 0.046 kN is not discriminating at gate resolution; |EB_at_A1| >= 0.33 kN (near the collapse depth) is a first-order discrimination.",
+   "rows": [
+    {"Y10_F10_A1B0": "collapsed, outside gate (order 0.036-0.10 kN)", "Y11_F11_A1B1": "inside gate [0.4345, 0.4802]", "EB_at_A1": "large positive (approx +0.33 to +0.44 kN, 7-10x gate half-width)", "admissible_interpretation": "Under frozen-UEL consumption, the two GP-history RECONSTRUCTION OPERATORS produce materially different hold outcomes on the same mesh and the same transfer provenance: the B0 production convex-clamp field (including its tri-host ht/3 defect) reproduces the collapse while the B1 parent-max field does not. This implicates the reconstruction operator used to build the initial history field, not an authentic committed-history loss (see section 9). It does not prove the A0 limiter effect."},
+    {"Y10_F10_A1B0": "inside gate", "Y11_F11_A1B1": "inside gate", "EB_at_A1": "|EB| <= gate half-width (~0.046 kN), not discriminating", "admissible_interpretation": "Neither operator value collapses on the remeshed geometry; the F00 collapse is then a property of the A0 (same-mesh, 16335-element) configuration or of a shared mechanism, not of the B reconstruction operator at A1. EA_at_B0 = Y10 - Y00 would be large positive."},
+    {"Y10_F10_A1B0": "collapsed", "Y11_F11_A1B1": "collapsed", "EB_at_A1": "small relative to the 0.42 kN collapse depth", "admissible_interpretation": "No attribution to the B reconstruction operator; a shared/operator-independent mechanism (initial-state representation, TRIAL_PROXY provenance, pinned-bend/restart class, or physics) must be invoked."},
+    {"Y10_F10_A1B0": "inside gate", "Y11_F11_A1B1": "collapsed, outside gate", "EB_at_A1": "large negative", "admissible_interpretation": "Contradicts the pre-registered monotone-stiffening expectation; report as falsification exactly as observed."}
+   ],
+   "secondary_endpoints": [
+    "Step-1-Hold accepted-increment count and terminal state (u2, RF2).",
+    "Step-2-Advance accepted increments, terminal RF2/U2/LPF, cutbacks from the .sta attempt list.",
+    "UEL energy balance from ODB fields (E_fr explosion ~4.6 kNmm is the pre-registered FAIL signature; if extracted only indirectly, label PROXY).",
+    "Within-cell healing vs transferred initial damage (SDV1) and crack-front metrics (d >= 0.5, 0.9, 0.95, 0.99), with a mandatory quad/tri split.",
+    "Tri-host defect accounting: 10/430 tri keys with B0 = B1/3 (includes the global tri peak 303.25 -> 101.08); report tri metrics with both ht and ht/3 columns."
+   ]
+  },
+  "completeness_rule": "The contrast is COMPLETE once both Y10 and Y11 exist as qualified solves with receipts (or one is formally declared INVALID/INCOMPLETE_DIAGNOSTIC). Gate outcome gates the interpretation, not whether the contrast is computed."
+ },
+ "9_history_projection_vs_authentic_committed_history_loss_ORCH46": {
+  "source": "HND-C22R-ORCH46-20261215-001: review_summary, ORCH46-A1-04/A1-05/A1-06/A1-07/A1-08/A1-09/A1-10/A1-11/A1-12/A1-13/A1-14/A1-15, scientific_adjudication.history_field and scientific_adjudication.important_distinction; dispatch requirement to AGENT_02: 'Incorporate the distinction between history projection and authentic committed-history loss into the causal analysis.'",
+  "9_1_the_two_quantities": {
+   "history_projection": "A reconstruction operator that maps stored donor Gauss-point history samples onto receiver GP history slots. Two operators are in play here: (a) B0 = orchestrator transfer_gp_history(limiter_mode='convex_clamp'), which bounds raw reconstruction to the convex hull of the containing donor element's GP history values, and (b) B1 = factorial_offline.transfer_gp_B1, the parent-max of the containing donor element. convex_clamp is a BOUNDED operator: ORCH46-A1-08 records that it lowers 6460 receiver history points (largest reduction ~39.7981 MPa) and raises 6551, while every mapped value stays inside the containing donor element's GP history range.",
+   "authentic_committed_history": "The path-maximum history actually committed by the solver at the donor's material points. ORCH46-A1-11 keeps the provenance label TRIAL_PROXY and states that neither the convex-clamp range result nor the byte-identical initial-condition reconstruction establishes authentic committed-history equivalence. ORCH46-A1-10 adds that raw reconstruction from stored donor GP samples can extrapolate beyond their convex hull, so a reduction relative to an OVERSHOOTING raw reconstruction is not automatically a loss of an authentically measured committed value.",
+   "operator_vs_physics": "Range preservation demonstrates the BOUNDEDNESS of the mapping operator, not preservation of the physical path-maximum history at each receiver coordinate (ORCH46-A1-08)."
+  },
+  "9_2_what_this_pair_can_and_cannot_measure": {
+   "can_measure": [
+    "The sensitivity of the hold/advance response to WHICH GP-history reconstruction operator was used to build the initial condition field, on an otherwise byte-identical deck frame, the identical mesh, the identical nodal d/u transfer and the identical frozen-UEL consumption.",
+    "Whether the production-field (B0) versus parent-max-field (B1) difference is large enough to move the pre-registered hold gate, reported with a mandatory quad/tri split and with the tri-host defect accounted separately."
+   ],
+   "cannot_measure": [
+    "Whether any committed history was lost, destroyed or healed in the physical sense: the initial H field in BOTH cells is a reconstruction from stored donor GP SVARS under the same TRIAL_PROXY provenance (donor C21 Step-2-Advance inc7 frame i=2, NPZ B48854FA...).",
+    "Whether the receiver would have behaved differently had the AUTHENTIC committed history been available: that counterfactual is unavailable under the frozen UEL.",
+    "The A0 limiter effect (F00->F01 stays confounded, ORCH44-A2-01/A2-04; ORCH45-A2-14); the pair is a CONDITIONAL A1 contrast only."
+   ]
+  },
+  "9_3_why_the_pair_is_still_internally_matched": "Both cells share: the same TRIAL_PROXY donor arrays (identical keys, h_B0_vals and h_B1_vals are both present in the same NPZ; the two decks embed the two different arrays), the same mesh (PHASE_QUAD 21609 + PHASE_TRI 430, 22081 nodes), the same nodal damage/displacement transfer, the same frozen UEL CE8D5EDC with the same consumption rule, the same controls and the same output requests. The contrast therefore isolates an OPERATOR choice, not a provenance difference. That is what makes it interpretable at all — and it is also why it cannot be read as a committed-history statement.",
+  "9_4_frozen_UEL_restart_state_limitation_agent5_ABI": {
+   "abi_source": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/A5_V5_STATE_ABI_AND_CONCRETE_BACKEND_SUMMARY.md and A5_STATE_ABI_V1.json (frozen UEL CE8D5EDC, 29722 B, 907 lines, 23/23 source checks)",
+   "fresh_init_read": "JTYPE=1 (quad phase, U1): SV_H(:,KPT=1..4) <- SVARS(9..12). JTYPE=3 (tri phase, U3): SV_H(:,KPT=1..3) <- SVARS(7..9) and only slot 7 is used. Damage d is never read from SVARS; it is rebuilt from U.",
+   "restart_restoration": "NONE under frozen CE8D5EDC. LOP=0 zeroes the COMMON block, LRESTART is unused, the fresh-init read is gated on KSTEP==1. LRESTART appears only at lines 63 and 81 with no restart branch.",
+   "blocker": "BLK-A6-01 (unchanged, hard): frozen CE8D5EDC cannot preserve committed history across an Abaqus *RESTART, READ forward job. No forward continuation across a job boundary is admissible; the separate hold+restart architecture is rejected and the combined route lacks a qualified pre-Step-2 enforcement predicate.",
+   "consequence_for_this_pair": [
+    "The ONLY channel by which history enters these two cells is the deck's *INITIAL CONDITIONS, TYPE=SOLUTION SVARS block at KSTEP=1, KINC<=1 — i.e. a reconstructed field, never a solver-committed state hand-off.",
+    "Neither cell can be restarted with preserved committed history, so no 'restart-equivalence' argument can be used to reinterpret the contrast.",
+    "Agent 5's ABI table is the authority for the slot mapping: the differing deck slots (quad SVARS 5..12 and 16; tri SVARS 5..9 and 16 as printed, with the consumed slots being quad SVARS(9..12) and tri SVARS(7)) are precisely the slots the frozen UEL consumes at the first increment."
+   ]
+  },
+  "9_5_how_this_constrains_the_causal_interpretation": {
+   "factor_B_is_an_operator": "The B factor is the history RECONSTRUCTION OPERATOR (B0 production convex_clamp vs B1 parent-max). EB_at_A1 is therefore an operator-sensitivity estimate for a reconstructed history field, and must be labelled as such in every record, table and thesis statement.",
+   "factor_A_is_the_limiter": "The A factor (the limiter distinction of the original factorial design) is NOT exercised by this pair. Any statement about 'the limiter' from EB_at_A1 is inadmissible.",
+   "the_tri_host_defect_is_not_a_history_loss": "10/430 tri keys carry B0 = B1/3 because B0's tri branch averages a single-GP dict with missing GP2/GP3 defaulting to 0. That is a defect of the B0 operator, not evidence that committed history was lost in the physical model. It is the same defect class as the F00->F01 factor-3 tri change and must be reported separately, never folded into a 'history loss' narrative.",
+   "the_unmapped_point_precedent_matters": "ORCH46 rejected the zero-history initialization of receiver triangle 16256 (centroid ~(10.5356598, 69.9990031) mm, 1/64149 history points, 1/16335 elements) as unjustified. That point belongs to the C07 receiver mesh (16335 elements), not to the F11/F10 mesh (22039 elements); the F10/F11 make has no such adjudicated unmapped-triangle finding in this operation, and no claim is made about it here. The precedent nevertheless fixes the standard for this pair: a history value may never be seeded, zero-filled or max-injected without an authenticated donor mapping, and any correction that alters F10/F11 h tokens would change the deck identities 5BDD4AF7.../13750172... and invalidate this entire proposal.",
+   "units_and_tolerance": "The registered damage no-healing tolerance 1e-7 is dimensionless; the history quantities are in MPa. ORCH46-A1-09 forbids treating 1e-7 as an interchangeable tolerance for both. This pair pre-registers NO new history threshold and relaxes none; it reports the hold-RF2 endpoint (kN) and the declared secondary metrics with their own units.",
+   "trial_proxy_retention": "TRIAL_PROXY is retained for the donor history provenance in both cells. No result of this pair may be worded as committed-history validation, committed-history equivalence, or proof that history was preserved/lost."
+  },
+  "9_6_required_wording": {
+   "allowed": [
+    "EB_at_A1 measures the response difference between two GP-history reconstruction operators applied to the same authenticated donor arrays on the same remeshed deck frame.",
+    "Under the frozen-UEL first-increment consumption rule, the reconstructed initial history field materially affects the hold-terminal force.",
+    "The B0 production operator carries a declared tri-host defect that is part of the deployed operator."
+   ],
+   "forbidden": [
+    "any statement that the contrast proves, measures or quantifies committed-history loss, healing, or preservation;",
+    "any relabelling of the reconstructed history as committed history;",
+    "any attribution of EB_at_A1 to the limiter (factor A);",
+    "any use of EB_at_A0 (F00->F01) as limiter evidence;",
+    "any claim of restart-equivalence for the frozen UEL."
+   ],
+   "reporting_obligations": [
+    "label every table with the provenance TRIAL_PROXY and the operator names (convex_clamp vs parent_max);",
+    "report quad and tri separately, plus the 10/430 tri keys with B0 = B1/3 in both ht and ht/3 columns;",
+    "state the frozen-UEL ABI facts that bound the interpretation (KSTEP==1 read; no restart branch; Agent 5 ABI hash);",
+    "state that the A1 contrast is conditional and that the F00->F01 arm stays confounded."
+   ]
+  }
+ },
+ "10_remaining_qualification_dependencies": [
+  {
+   "id": "D1_B45K_critical_release_correction",
+   "owner": "AGENT_03 (with AGENT_04)",
+   "blocks": "the standalone-SOLVE route for P1_F11/P1_F10 SOLVE",
+   "state": "IN PROGRESS per ORCH45: extend the C07-only pin registry with the exact B45K pin, reuse the 223-check harness, publish the superseding deployable package for independent acceptance. Agent 2 must coordinate the P1_F11 pin ONLY AFTER this is finished and accepted.",
+   "new_pbs": 0
+  },
+  {
+   "id": "D2_fresh_decision_A_for_P1_F11_SOLVE",
+   "owner": "coordinator / reviewer",
+   "blocks": "launch 1",
+   "state": "NOT GRANTED. Without it the V2 manifest stays submission_authorized=false and the transaction cannot be derived."
+  },
+  {
+   "id": "D3_scoped_SOLVE_binding_for_P1_F11",
+   "owner": "AGENT_03, requested by AGENT_02 after D1",
+   "blocks": "launch 1",
+   "state": "NOT REQUESTED YET. Either an exact 'P1_F11' pin in the existing standalone mechanism (recommended) or an independently accepted generic-v2 SOLVE binding producer."
+  },
+  {
+   "id": "D4_new_datacheck_authorization_and_F10_envelope",
+   "owner": "coordinator / reviewer, then the preparing agent",
+   "blocks": "launch 2",
+   "state": "additional_datachecks allowance is 0 (ORCH45, ORCH46). F10 has no manifest, no PBS, no staging directory; only the deck 5BDD4AF7... and f10_transferred_fields.npz 5AE0635A... exist."
+  },
+  {
+   "id": "D5_F10_SOLVE_binding_and_authorization",
+   "owner": "AGENT_03 + coordinator",
+   "blocks": "launch 3",
+   "state": "requires launch 2 PASS, a second fresh Decision A and its own binding route (recommended: a 'P1_F10' pin)."
+  },
+  {
+   "id": "D6_P1_F11_scientific_review_record",
+   "owner": "coordinator / reviewer",
+   "blocks": "the standalone-route manifest fields dependency_review_path / expected_scientific_review_sha256",
+   "state": "no genuine P1_F11 SOLVE scientific-review record exists (the same gap ORCH45-C07-15 records for C07). It must be authored as authentic evidence; it must not be synthesized."
+  },
+  {
+   "id": "D7_post_solve_extraction_qualification",
+   "owner": "AGENT_04 / AGENT_05",
+   "blocks": "the secondary endpoints (energy balance, healing, crack front) but NOT the primary hold-RF2 endpoint",
+   "state": "no real forward-solve ODB has been processed; post-solve extraction remains unqualified (ORCH45-A4-12)."
+  },
+  {
+   "id": "D8_history_provenance_adjudication",
+   "owner": "AGENT_05 / AGENT_06 (frozen UEL restart / state ABI)",
+   "blocks": "any attempt to upgrade the interpretation from operator sensitivity to committed-history preservation",
+   "state": "BLK-A6-01 stands: frozen CE8D5EDC has no restart branch. This blocks an interpretation route, not the launches."
+  }
+ ],
+ "11_estimate_vs_authorized_ledger": {
+  "authorized_by_this_operation": {"pbs": 0, "datachecks": 0, "solves": 0, "deployments": 0, "edits_to_other_agents_files": 0},
+  "authorized_by_current_reviews_for_this_experiment": {"pbs": 0, "datachecks": 0, "solves": 0},
+  "estimated_needed": {"launches": 3, "datachecks": 1, "forward_solves": 2, "pbs_total": 3},
+  "consumed_by_this_operation": {"pbs": 0, "ssh": 0, "abaqus": 0},
+  "statement": "The three launches are an ESTIMATE of the minimum remaining matched-pair execution. They are NOT authorized, NOT staged and NOT reserved."
+ },
+ "12_evidence_provenance": {
+  "files_written_by_this_operation": [
+   "results/validation/case3_orchestration/agent2_factorial/P1_F10_F11_EXECUTION_READINESS_V3.json",
+   "results/validation/case3_orchestration/agent2_factorial/P1_F10_F11_EXECUTION_READINESS_V3.md"
+  ],
+  "files_modified": [],
+  "other_agents_files_read_only": [
+   "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime_v2/P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json",
+   "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_AUTHORIZATION_V3.json",
+   "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/N2_DATACHECK_RECEIPT_P1_F11.json",
+   "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/dc_evidence_1428701/M1_MC_C3_DC_BINDING.json",
+   "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/submit_P1_F11_DC.pbs",
+   "results/validation/case3_orchestration/agent3_standalone_solve_v1/CASE3_STANDALONE_SOLVE_QUALIFICATION_RESULT.json",
+   "results/validation/case3_orchestration/agent3_standalone_solve_v1/deployable/mode1_execution_gate.py",
+   "results/validation/case3_orchestration/agent3_standalone_solve_v1/deployable/case3_standalone_solve_binding.py",
+   "results/validation/case3_orchestration/agent3_standalone_solve_v1/fixtures/C3_PROSP_C07_STANDALONE_SOLVE_AUTHORIZATION.json",
+   "results/validation/case3_orchestration/agent3_standalone_solve_v1/fixtures/submit_C3_PROSP_C07_SOLVE.pbs",
+   "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/A5_V5_STATE_ABI_AND_CONCRETE_BACKEND_SUMMARY.md",
+   "project_coordination/MODE1_EXECUTION_LEDGER.json",
+   "project_coordination/bridge_thesis_review/HND-C22R-ORCH45-20261215-001.validated-response.json",
+   "project_coordination/bridge_thesis_review/HND-C22R-ORCH46-20261215-001.validated-response.json"
+  ],
+  "prior_agent2_records_referenced_not_modified": {
+   "P1_F10_F11_MINIMAL_MATCHED_CONTRAST_PROPOSAL.json": "44E1D6FCE1051F45DB297964BAB04591A121285C05EA111A68924B2CA155753D",
+   "P1_F10_F11_MINIMAL_MATCHED_CONTRAST_REPORT.md": "unchanged",
+   "FACTORIAL_DEFINITIONS.json": "8B51F1A950A740AA82E9F9B3ED0A6114AC0C6D4BFD12B0E12C7548AFC136E88A",
+   "EFFECTIVE_HISTORY_COMPARABILITY_AUDIT.json": "17B9D7FF739EFCF56B03CFC860B95E66F60CACFB480D16FB9B183B0D54B361E4",
+   "P1_FACTORIAL_EFFECTIVE_HISTORY_COMPARABILITY_ADDENDUM.json": "4C4E55ED3434EB072A132E3518F370A68CEE1B90B83CF05DE0A8A5E9751169C7",
+   "F01_F10_PREPARATION_RECORD.json": "3128C0DD7612E179441CC2F769772F37F171C098A11857E92830C43AC9B1D2CD",
+   "F00_COMPARABILITY_AUDIT.json": "BD443023F91ADF7A21175EB9207C1C51FF6166F64658448AF36EA00E50CFF9D6",
+   "COMPARISON_TODAY.json": "BE895678FD15BCEBA50FDACF82C7CBDF1219ED8CA44C795660E0C6D8A7D80CC0",
+   "semantic_diff_F11_vs_F10.txt": "095107A261BC0A098859D1EAA76A7D4527FF74BC470D20206D69B92787001ECB",
+   "semantic_diff_F00_vs_F01.txt": "935DC8F04B733EEDA4BB22E1ADF13EF6F5A9AA46B11417C151C2B71F7CA3AF99",
+   "generate_f01_f10_inputs.py": "C405F6314674E2CFB9C015A34B724CD1A9FBEDCAD769B3197E210A5D6BD4F07B"
+  },
+  "other_hashes_referenced": {
+   "results/validation/case3_factorial_campaign/factorial_offline.py": "2C3BAE6D10102E06BE9197297E5C6EB8C1D3BC01AD7FEA2ADA47CE67791AD6A3",
+   "results/validation/case3_factorial_campaign/P1_F11_MANIFEST.json": "65C73DFB3C62901568763BE4EBC8F8968FF59A80CCAB17B20980136D8F6CC59B",
+   "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1",
+   "F00_deck": "705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E",
+   "F01_deck": "3692B9A516613C508B6E7572EBFECB2A0E9533871056DC9F090EB2063BC6C2CD",
+   "F11_phys": "CB5DA6CBE74A6E3E2402DA22BF16543EFFE9ED89441C7DDE6140ABE28E0CA7E7",
+   "F11_fields_npz": "7454BC0F8770890520A702CDD54D41E6C3CAB4865E333CCAFFC079192EC547EA",
+   "F10_fields_npz": "5AE0635A543B37DC58F98E97F2B5B570D8A6D9C9B0A504A893417F6A8E70C779",
+   "donor_npz_case3_cycle21_authenticated_donor.npz": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6"
+  },
+  "integrity_note": "Only the identities listed in section 1 were recomputed from disk in this operation. Hashes in prior_agent2_records_referenced_not_modified and other_hashes_referenced are carried forward from the vetted prior proposal (44E1D6FC...) and were not re-derived here; the rehashed subset that overlapped matched exactly (F10 deck, F11 deck, frozen UEL, prior proposal JSON, the F11 V2/V3 manifests, the DC receipt and the production controller files)."
+ },
+ "13_next_exact_step": {
+  "immediate": "Do NOT submit, stage or request anything from Agent 3 yet. The P1_F11 SOLVE pin request must be sequenced strictly after ORCH45's B45K_STANDALONE_SOLVE_PIN_AND_DEPLOYMENT_CLOSURE_V3 has been independently accepted and deployed.",
+  "sequenced": [
+   "1. Coordinator/reviewer: decide whether the F10 datacheck (launch 2) is granted; the current additional_datachecks allowance is 0.",
+   "2. AGENT_03 + AGENT_04: complete the B45K pin extension and obtain independent deployment acceptance (ORCH45 next_b45k_contract).",
+   "3. AGENT_02 -> AGENT_03 (only then): request the scoped 'P1_F11' exact pin using the values in section 2.standalone_solve_route_dependency.exact_pin_entry_needed_for_P1_F11, with the P1_F11 positive/negative/regression cases added to the existing harness.",
+   "4. Reviewer: issue a fresh Decision A for P1_F11_SOLVE (authorization_correlation_id, authorization_review_sha256, grant key/value, allowance_id); the superseding manifest sha then defines the solve reservation.",
+   "5. Authorised preparation step: generate the F10 DC manifest + PBS (section 3 drafts), hash-pin them, and stage; then launch 2, and after its PASS launch 3 under its own Decision A.",
+   "6. AGENT_02: after Y10 and Y11 exist, compute EB_at_A1 = Y11 - Y10 and apply the pre-registered decision table under the section 9 wording constraints."
+  ],
+  "no_action_by_this_operation": "0 PBS, 0 SSH, 0 staging, 0 edits to other agents' files, no commit, no PAD publication."
+ }
+}

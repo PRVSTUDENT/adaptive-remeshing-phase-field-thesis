@@ -1,0 +1,26 @@
+{
+  "record": "BRIDGE_UNWRAPPED_RESPONSE_RECONCILIATION",
+  "at_utc": "2026-12-15T12:05:47.907952+00:00",
+  "handoff_id": "HND-C22R-ORCH47-20261215-001",
+  "issue": "bridge_response.ready contained the raw inner review JSON as UTF-16LE (BOM FFFE, 15725 chars) without the Tampermonkey outer wrapper; the guarded publisher failed at Read-BridgeValidatedReply (exit 1) and left the response pending.",
+  "manual_validation": {
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ORCH47-20261215-001",
+    "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "reviewed_commit": "9b72e717a8f33ebabb2da769d83b32372b64b6fa",
+    "canonical_rules_sha256_match": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+    "canonical_policy_sha256_match": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+    "decision": "APPROVE",
+    "action": "CONTINUE",
+    "master_goal_status": "OPEN"
+  },
+  "evidence": {
+    "unwrapped_response_archive_txt": "C:/Users/pruth/OpenClawPAD/ChatGPTBridge/archive/response_20261215_125819_HND-C22R-ORCH47-20261215-001.json",
+    "unwrapped_response_sha256_utf8": "63733EFA875F1459720CAEA75D7FD784DB21A00CC21BCCF5FC98AE290A1CB6ED",
+    "consumed_ready_file": "C:/Users/pruth/OpenClawPAD/ChatGPTBridge/bridge_response.ready.consumed-20261215_unwrapped_utf16le_HND-C22R-ORCH47-20261215-001",
+    "consumed_ready_sha256": "10ECE159C69173DC9210CD9C435EEA76A173BEC8D3B0D93959EA55DAE4B52630"
+  },
+  "action": "Archived the UTF-16LE pending response (preserving bytes) and copied the decoded inner review JSON to project_coordination/bridge_thesis_review/HND-C22R-ORCH47-20261215-001.validated-response.json. Bridge returned to free state; no resend performed.",
+  "pbs_consumed": 0
+}

@@ -1,0 +1,194 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ORCH47-20261215-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "9b72e717a8f33ebabb2da769d83b32372b64b6fa",
+  "iteration": 47,
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Decision B: approve bounded offline architectural progress by Agents 5 and 6. Select the separated hold, acceptance gate and authenticated restart architecture as the preferred experimental qualification route. Accept C1364CE1 as the candidate experimental UEL identity for independent source qualification and hash pinning. This is not production UEL replacement, physical qualification, deployment approval or PBS authorization. The proposed four-launch qualification is scientifically reasonable in principle but remains non-executable until the outstanding source, transfer, restart and controller gates are closed.",
+  "findings": [
+    {
+      "id": "ORCH47-A6-01",
+      "status": "APPROVED_ARCHITECTURAL_DIRECTION",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The reported UEXTERNALDB interface does not directly expose the complete reaction-force and residual observables required for the registered hold acceptance gate. The proposed separation of hold completion from forward propagation therefore provides a more auditable enforcement architecture than retrospectively evaluating a combined hold-and-forward job.",
+      "qualification": "The evidence rejects the currently implemented in-process gate as sufficient. It does not establish that every conceivable in-process observation architecture is impossible."
+    },
+    {
+      "id": "ORCH47-A6-02",
+      "status": "CONDITIONAL_EXPERIMENTAL_IDENTITY_ACCEPTANCE",
+      "candidate": "f42_mixed_uel_restart_aware_v1.for",
+      "sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+      "finding": "Pin this exact candidate separately from production. Complete independent byte-hash verification and a full source diff against CE8D5EDC before recording the experimental identity as qualified.",
+      "production_replacement_authorized": false
+    },
+    {
+      "id": "ORCH47-A6-03",
+      "status": "OPEN",
+      "finding": "Corrected lifecycle interpretations and FREQUENCY=1 are appropriate for the proposed restart-data retention strategy. Actual Abaqus restart callback ordering, restart record availability, SVARS restoration and COMMON restoration remain unverified.",
+      "required_check": "Demonstrate restoration before the first constitutively active restart evaluation, with exact increment identity and no silent zero-state fallback. Verify the actual installed Abaqus and Intel Fortran environment."
+    },
+    {
+      "id": "ORCH47-A6-04",
+      "status": "OPEN",
+      "finding": "The reported offline matrix of 10 PASS and one declared synthetic case supports continued qualification but does not establish native Abaqus restart equivalence.",
+      "required_check": "Verify rejected-increment rollback, repeated callback idempotence, element-call-order independence, complete snapshot coverage and deterministic restoration of every state variable used by the next residual and tangent calculation."
+    },
+    {
+      "id": "ORCH47-A6-05",
+      "status": "BLOCKING",
+      "finding": "Using a frozen UEL for the hold job and a different UEL identity for the restart job creates an explicit compatibility boundary. Compatibility must be established, not inferred from unchanged constitutive equations.",
+      "required_check": "Prove that every required restart state is available from the authentic frozen-UEL hold output. Specifically identify whether the restart-aware variant requires a snapshot that the frozen UEL cannot produce. If required information is absent, reject this architecture as presently packaged rather than reconstructing unknown committed state from trial proxies."
+    },
+    {
+      "id": "ORCH47-A6-06",
+      "status": "BLOCKING",
+      "finding": "The forward restart must preserve the completed hold equilibrium and the intended RIKS loading definition.",
+      "required_check": "Audit restart step and increment selection, oldjob identity, prescribed displacements, reference loading, LPF semantics, boundary conditions, MPC constraints, initial arc-length controls and physical load continuity. The restart must not repeat the hold through a cold start or reapply the transfer initial conditions."
+    },
+    {
+      "id": "ORCH47-A5-01",
+      "status": "APPROVED_OFFLINE_PROGRESS",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The reported 23 source checks and explicit fresh-init, runtime, terminal, restart and UMAT ABI tables address an important source of earlier state-transfer ambiguity. Distinguishing triangle SVARS(7) damage from history slots 8, 9 and 16 is necessary.",
+      "qualification": "Correct slot identification is not sufficient to establish authentic committed-history provenance. Verify the temporal meaning and update order of each extracted variable."
+    },
+    {
+      "id": "ORCH47-A5-02",
+      "status": "APPROVED_REPRODUCIBILITY_DIAGNOSTIC",
+      "finding": "The reported regeneration agreement over 16,335 physical elements with maximum difference no greater than 5e-6 supports deterministic reconstruction of the existing C07 initialization.",
+      "qualification": "This comparison is not the registered 1e-7 damage irreversibility test. It does not resolve triangle 16256, history reconstruction reductions, equivalent-coordinate damage preservation or post-hold irreversibility."
+    },
+    {
+      "id": "ORCH47-A5-03",
+      "status": "APPROVED_OFFLINE_PROGRESS",
+      "finding": "The reported concrete backend, manifest validation, hash checks, ambiguous-receipt rejection and architecture feasibility gate are appropriate improvements. Refusing unsupported full-cycle execution under the frozen architecture is correct.",
+      "qualification": "The reported 71 passing tests do not establish production controller integration, authentic HPC transaction handling or physical campaign readiness."
+    },
+    {
+      "id": "ORCH47-A5-04",
+      "status": "REQUIRED_INTEGRATION",
+      "finding": "Agent 5 must integrate the selected two-stage architecture as a fail-closed state machine with distinct hold and forward authorization boundaries.",
+      "required_check": "Require an authenticated terminal hold PASS receipt before forward preparation or submission. Reject stale, mismatched, replayed, failed, synthetic or incomplete predecessor evidence. Do not silently downgrade an authentic-state requirement to TRIAL_PROXY."
+    },
+    {
+      "id": "ORCH47-C07-01",
+      "status": "BLOCKING",
+      "finding": "Agent 1's common-coordinate irreversibility and local history audit remains a prerequisite for physical C07 qualification. The architecture decision does not waive the existing transfer defects.",
+      "required_check": "Resolve triangle 16256, compare equivalent finite-element fields at common physical coordinates, inspect actual serialized state values and apply the original registered gates without threshold changes."
+    },
+    {
+      "id": "ORCH47-B45K-01",
+      "status": "CONTINUE_INDEPENDENTLY",
+      "finding": "B45K fixed-reference qualification is independent of the C07 restart architecture. Continue its existing standalone pin, manifest, deployment and controller-binding closure without imposing an unnecessary dependency on Agents 5 or 6.",
+      "additional_authorization": false
+    }
+  ],
+  "qualification_proposal": {
+    "operation_id": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+    "status": "OFFLINE_PREPARATION_APPROVED_EXECUTION_NOT_AUTHORIZED",
+    "proposed_maximum_pbs_launches": 4,
+    "authorized_new_pbs_launches": 0,
+    "consumed_pbs_launches": 0,
+    "automatic_retries": 0,
+    "cpus_per_job": 1,
+    "stages": [
+      {
+        "stage": 1,
+        "type": "HOLD_DATACHECK",
+        "uel_identity": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "proposed_walltime": "00:30:00",
+        "release_status": "BLOCKED_PENDING_QUALIFICATION"
+      },
+      {
+        "stage": 2,
+        "type": "HOLD_SOLVE",
+        "uel_identity": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "proposed_walltime": "04:00:00",
+        "release_status": "BLOCKED_PENDING_AUTHENTIC_DATACHECK_PASS"
+      },
+      {
+        "stage": 3,
+        "type": "FORWARD_RESTART_DATACHECK",
+        "uel_identity": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+        "release_status": "BLOCKED_PENDING_AUTHENTIC_HOLD_GATE_PASS_AND_RESTART_COMPATIBILITY"
+      },
+      {
+        "stage": 4,
+        "type": "FORWARD_RESTART_SOLVE",
+        "uel_identity": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+        "release_status": "BLOCKED_PENDING_AUTHENTIC_RESTART_DATACHECK_AND_EXACT_RELEASE"
+      }
+    ],
+    "resource_gap": "Forward walltimes, memory allocations, restart-file storage requirements and exact stage-specific manifests must be registered before execution authorization. The four-launch structure is a proposed qualification bound, not a validated resource estimate or an approved allowance."
+  },
+  "evidence_review_limitations": {
+    "directly_verified": [
+      "The supplied handoff identifies iteration 47, the requested goal, the candidate artifact identities, the proposed architecture and its declared execution limits.",
+      "The structured evidence distinguishes the frozen production UEL from the experimental restart-aware candidate.",
+      "The request explicitly reports zero newly consumed PBS launches and does not request immediate PBS execution."
+    ],
+    "reported_only": [
+      "Agent 5 source checks, regeneration results and 71 passing tests.",
+      "Agent 6 compilation, lifecycle audit, offline test matrix and hold-only deck modifications.",
+      "All supplied repository artifact SHA256 values and reported source-line findings."
+    ],
+    "not_independently_verified": [
+      "Original commit-pinned repository artifact bytes.",
+      "Complete production-to-experimental UEL source diff.",
+      "Independent reproduction of either agent's test suite.",
+      "Actual Abaqus restart execution and committed-state restoration.",
+      "Live HPC queue, accounting ledger and controller deployment state."
+    ],
+    "review_scope": "Structured evidence review only. GitHub connector capabilities were inspected, but the original private repository artifacts were not successfully retrieved and independently verified in this response. Approval is deliberately restricted to offline architectural continuation."
+  },
+  "execution_accounting": {
+    "new_pbs_authorized": 0,
+    "new_pbs_consumed_reported": 0,
+    "automatic_retries_authorized": 0,
+    "existing_c07_forward_allowance_consumed_reported": 0,
+    "existing_b45k_forward_allowance_consumed_reported": 0,
+    "existing_allowances_modified": false,
+    "deployment_authorized": false,
+    "production_uel_replacement_authorized": false,
+    "experimental_offline_qualification_authorized": true
+  },
+  "preserved_constraints": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "H15": "UNCHANGED",
+    "HOLD_AT_V3": "UNCHANGED",
+    "F1852_Method_A": "UNCHANGED",
+    "protected_job": "1424916",
+    "force_continuity_percent": 5,
+    "damage_no_healing_tolerance": 1e-7,
+    "energy_acceptance_thresholds": "UNCHANGED",
+    "history_acceptance_definition": "PRESERVE_AND_RESOLVE_REGISTERED_DEFINITION",
+    "uel_execution": "SERIAL_ONLY",
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "direct_qsub": false,
+    "future_crack_path_seeding": false,
+    "detector_role": "OBSERVATION_ONLY",
+    "unauthenticated_history": "TRIAL_PROXY",
+    "cumulative_pbs_cap": "REMOVED_BY_OWNER_POLICY_20261212",
+    "per_operation_finite_limits": "MANDATORY",
+    "once_only_accounting": "MANDATORY",
+    "pending_transaction_replay": false,
+    "pad_consumers": 1
+  },
+  "action": "CONTINUE",
+  "next_instruction_to_antigravity": "Immediately assign A6_C07_RESTART_COMPATIBILITY_AND_STAGED_QUALIFICATION_PACKAGE_V2 to Agent 6 and A5_CASE3_STAGED_BACKEND_INTEGRATION_V6 to Agent 5 as independent bounded offline tasks. Agent 6 shall retrieve and verify the exact production and experimental UEL bytes, publish a complete source diff, prove availability of every required restart state from the frozen-UEL hold output, audit native Abaqus restart compatibility and RIKS load semantics, and prepare four separately bound stage manifests with exact resources, predecessor identities, restart-file inventories, acceptance receipts and zero retries. If the frozen hold cannot produce the state required by C1364CE1, report the exact incompatibility and prepare an isolated alternative for review without modifying production. Agent 5 shall integrate the hold-datacheck, hold-solve, terminal-gate, forward-datacheck and forward-solve transitions into the concrete backend. Add fail-closed tests covering missing committed history, incorrect oldjob, corrupted snapshots, stale or failed hold receipts, mismatched experimental UEL hashes, invalid restart increments, ambiguous submission receipts and duplicate execution attempts. All new tests and existing regressions must pass. Agent 1 shall continue C07_COMMON_COORDINATE_IRREVERSIBILITY_AND_LOCAL_HISTORY_CLOSURE_V3 independently; Agents 3 and 4 shall continue B45K closure independently at highest physical-execution priority; Agent 2 shall continue its existing bounded offline factorial readiness audit. Do not restart or duplicate active assignments. Publish commit-pinned evidence and request individual independent reviews immediately upon each agent's completion rather than waiting for a global barrier. The next measurable milestone is a source-authenticated restart compatibility report and an executable-in-principle, fail-closed four-stage qualification package with no unresolved mandatory state field, followed by separate execution review. Zero new PBS launches, zero deployment, zero automatic retries and no production UEL changes are permitted under this response. Preserve the existing unconsumed C07 and B45K conditional allowances without transferring them to the new qualification proposal. Continue the persistent research loop through the single PAD consumer. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether authentic committed state from a frozen-UEL hold analysis can be restored completely and without constitutive or load discontinuity by the separately pinned restart-aware experimental UEL, and whether C07 transfer satisfies the original common-coordinate irreversibility and history requirements.",
+    "expected_numerical_result": "A source-authenticated restart compatibility audit, complete committed-state ABI closure, independently reviewable staged qualification manifests and fail-closed backend regression results, enabling a subsequent bounded physical qualification decision while independent B45K readiness progresses.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

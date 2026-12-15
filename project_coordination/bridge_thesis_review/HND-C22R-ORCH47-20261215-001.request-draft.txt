@@ -1,0 +1,61 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH47-20261215-001",
+ "evidence_summary": {
+  "agent5_v5": "State ABI (state_abi.py sha 2CB6D0319A3669D84163BD18699CE31E1D0EFFDE182333DBE942190A37DDF063; A5_STATE_ABI_V1.json 3B8E73F7FE2FA583E12F85A5C3CA714B40DCDF9ACEF92F8EF362C86DAB5D150F): 23/23 source checks against frozen f42_mixed_uel.for; JTYPE 1/2/3/4 fresh-init/runtime/terminal/restart/UMAT tables; triangle asymmetry (write SVARS(7)=D_AVG, H in 8/9/16; init reads 7..9) handled by extraction from SVARS(8/9/16), never 7 (376/397 triangles have |d_avg-H|>1e-4). Donor->receiver trace donor_to_receiver_trace.py (sha 085BC02E1DC2BD02A5FFD2776FE18DBC8FE1EFEA396679B203A6D93EBFCF3D90): regenerated init vs committed C07 deck 16,335/16,335 within tol (max diff <= 5.0e-6). Concrete backend case3_backend.py (sha 7F2809428636FD42E24A5FFB6DEB59536D6296F0828C7973B4D75A41B0B164B9): prepare/submit/poll/harvest with production-equivalent Invoke-Mode1Execution command construction, validate_manifest rules, hash verification, ambiguous-receipt rejection; architecture feasibility gate refuses full-cycle prep under frozen CE8D5EDC (A5_ARCHITECTURE_FEASIBILITY_GATE_V1.json D7120E826E33E540A69719A951EA7D4E1509C12E3D9E21E593D31E6E713868B1); campaign_engine.py updated (D074B6D4C6E60F95F05C849045305A61C4D10C1BBC28185DAA5749FECFA06E8E). Tests: 71 tests OK (26 new + 45 existing; test_state_abi_and_backend.py A8289F9DAF018BEDBA484DD08469F516EE75C627E70D8A56AA0108FABA1E7ACD).",
+  "agent6_architecture": "A6_ARCHITECTURE_DECISION_AND_QUALIFICATION_V1.json (sha C97882C1FEE2E94F8F1C89A5CBB1B10A555D6D76F612F0FE682AD1722D320ED1): in-process hold gate built/compiled/tested but cannot govern (UEXTERNALDB LOP/LRESTART/TIME/DTIME/KSTEP/KINC has no force/residual data; RF2 at N_RP is an MPC Lagrange multiplier; deck lines 114426-114473 tie nodes 812-827 DOF2 via 16 *EQUATIONs, line 114483-4 prescribes u2). Recommended: hold-only job with frozen CE8D5EDC + post-hoc gate on completed hold job + authenticated restart with new restart-aware UEL variant (staged 2+2 launches). Corrections (ORCH43-A6-02/08): LOP=4 beginning of restart analysis; LOP=5/6 start/end of step; LRESTART = whether restart file is being written in this increment (not 'is restart'); LOP=1 re-delivered on cutback; *RESTART, WRITE, FREQUENCY=0 does not write terminal data -> deck uses FREQUENCY=1 (supersedes 7CB9E80D... preview). Lifecycle audit A6_RESTART_LIFECYCLE_AUDIT_V2.json (sha F6F06751F68E4558D9BC60F9D4DB20E53FDFE4251CBF34B46C1DD72AD4FF3F2B); ABI table 0E200D96D74B4E51...; observable availability 864BA9195AA1D73C...; offline tests 2ED0F2CB5A6CEA95...: T43-01..11 = 10 PASS / 0 FAIL / 1 declared synthetic (gfortran 13.2 compile, T43-03 sequence invariance, T43-04 quad H bit-exact, T43-05 triangle sentinel H restored/d not, T43-06 8/8 rejections, T43-07/08 cutback & order consistency, T43-09 fresh response byte-identical, T43-10 7 blocking cases). Hold-only deck PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp (sha 64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E, 114,497 lines: +1/-17, *RESTART WRITE FREQUENCY=1 inserted before Step-1 END STEP, Step-2 deleted, model/IC identical). Restart-aware variant f42_mixed_uel_restart_aware_v1.for (sha C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D); in-process gate candidate f42_mixed_uel_hold_gate_v1.for (sha EC8A4B032CE46F0FAEEDF1CC32BB6B52913D3EA66A69B9A59C7B02B1528B9DD6).",
+  "agent6_request": "Request via review bridge: (a) review + re-freeze f42_mixed_uel_restart_aware_v1.for (C1364CE1...) as an experimental UEL identity; (b) finite 4-launch single-cycle qualification C3_C07_HOLD_GATE_QUALIFICATION_V1: hold DC -> hold SOLVE (frozen CE8D5EDC, complete gate on authentic terminal hold state, cpus=1, DC 00:30 / SOLVE 04:00) -> only on gate PASS receipt fwd DC -> fwd SOLVE with oldjob= + variant. No campaign allowance claimed; 0 PBS authorized by this handoff; open live questions: UEXTERNALDB sequence in *RESTART READ, whether UEXTERNALDB runs in datacheck, LOP=6 for one-step job, Abaqus SVARS restoration, snapshot byte-compatibility Intel vs gfortran.",
+  "hashes": {
+   "a5_abi_json": "3B8E73F7FE2FA583E12F85A5C3CA714B40DCDF9ACEF92F8EF362C86DAB5D150F",
+   "a5_backend": "7F2809428636FD42E24A5FFB6DEB59536D6296F0828C7973B4D75A41B0B164B9",
+   "a5_engine": "D074B6D4C6E60F95F05C849045305A61C4D10C1BBC28185DAA5749FECFA06E8E",
+   "a5_feasibility_gate": "D7120E826E33E540A69719A951EA7D4E1509C12E3D9E21E593D31E6E713868B1",
+   "a5_state_abi": "2CB6D0319A3669D84163BD18699CE31E1D0EFFDE182333DBE942190A37DDF063",
+   "a5_summary": "7E69C8ABA878475CF12651FC0BF8F98E2E26DC0E9510594A77638281BD792981",
+   "a5_tests": "A8289F9DAF018BEDBA484DD08469F516EE75C627E70D8A56AA0108FABA1E7ACD",
+   "a5_trace": "085BC02E1DC2BD02A5FFD2776FE18DBC8FE1EFEA396679B203A6D93EBFCF3D90",
+   "a6_abi": "0E200D96D74B4E519D9A32B1EEABCAFA52144F9CB397372ECB76A60AE2FBAEA9",
+   "a6_decision": "C97882C1FEE2E94F8F1C89A5CBB1B10A555D6D76F612F0FE682AD1722D320ED1",
+   "a6_gate_observability": "864BA9195AA1D73C6B8FBB35FF60B92BC871554A033CB505D92CFE551256356C",
+   "a6_gate_variant": "EC8A4B032CE46F0FAEEDF1CC32BB6B52913D3EA66A69B9A59C7B02B1528B9DD6",
+   "a6_hold_deck": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "a6_lifecycle": "F6F06751F68E4558D9BC60F9D4DB20E53FDFE4251CBF34B46C1DD72AD4FF3F2B",
+   "a6_restart_variant": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+   "a6_test_results": "2ED0F2CB5A6CEA955FC1421B719EC1ADA3DC35D46111D99783CE513F282CB202"
+  },
+  "pinned_base": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/9b72e717a8f33ebabb2da769d83b32372b64b6fa/",
+  "state": "0 PBS consumed; frozen CE8D5EDC untouched. Agents 3 (B45K pin closure v3), 4 (B45K V3 manifest handoff), 1 (C07 common-coordinate audit v3), 2 (F10/F11 readiness v3) still running."
+ },
+ "execution_accounting": {
+  "automatic_retries": 0,
+  "b45k_forward_allowance_consumed": 0,
+  "c07_forward_allowance_consumed": 0,
+  "new_pbs_consumed_this_handoff": 0
+ },
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "iteration": 47,
+ "operation_id": "independent_review",
+ "preserved_constraints": {
+  "H15": "UNCHANGED",
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED"
+ },
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Decision B on the Agent 6 hold-gate/restart architecture comparison and the Agent 5 v5 state-ABI/concrete-backend work; decide whether to review/re-freeze the restart-aware UEL variant (C1364CE1...) as an experimental identity and whether to authorize the bounded C3_C07_HOLD_GATE_QUALIFICATION_V1 proposal. No PBS requested. Master goal OPEN.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Decision B on the Agent 6 architecture comparison and the Agent 5 v5 state-ABI/backend results; decide on reviewing/re-freezing the restart-aware UEL variant as an experimental identity and on the bounded 4-launch C3_C07_HOLD_GATE_QUALIFICATION_V1 proposal (hold-DC -> hold-SOLVE frozen CE8D5EDC -> fwd-DC -> fwd-SOLVE with oldjob + variant).",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "Agent 6: in-process hold gate cannot govern because UEXTERNALDB has no force/residual observables (RF2 is an MPC Lagrange multiplier); recommends hold-only frozen-UEL job + post-hoc gate + restart-aware variant (C1364CE1...) for the continuance; hold-only deck uses *RESTART, WRITE, FREQUENCY=1; offline T43 matrix 10 PASS / 0 FAIL / 1 declared synthetic. Agent 5 v5: state ABI verified 23/23 source checks; 71 tests OK; backend/architecture feasibility gate implemented. 0 PBS; frozen CE8D5EDC preserved.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "AGENT6_HOLD_GATE_AND_RESTART_ARCHITECTURE_DECISION_PLUS_AGENT5_V5_STATE_ABI",
+ "reviewed_commit": "9b72e717a8f33ebabb2da769d83b32372b64b6fa",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1"
+}
