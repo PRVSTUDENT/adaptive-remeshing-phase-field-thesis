@@ -1,0 +1,195 @@
+{
+ "abaqus": 0,
+ "backend": "PRODUCTION:transfer_conservative_parent_lb",
+ "canonical_ledger_writes": 0,
+ "correlations": [
+  "HND-C22R-FRAMEWORK-20261215-001",
+  "HND-C22R-FRAMEWORK-20261215-002",
+  "HND-C22R-C07B45K-20261215-001"
+ ],
+ "extrema": {
+  "T12_cycles": [
+   {
+    "cycle": 1,
+    "lifted": 12,
+    "max_lift": 0.5358135345966826,
+    "outcome": "CERTIFIED"
+   },
+   {
+    "cycle": 2,
+    "lifted": 21,
+    "max_lift": 0.14060168087393793,
+    "outcome": "CERTIFIED"
+   },
+   {
+    "cycle": 3,
+    "lifted": 20,
+    "max_lift": 0.38670216440544947,
+    "outcome": "CERTIFIED"
+   }
+  ]
+ },
+ "operation": "FRAMEWORK_INDEPENDENT_TRANSFER_PROPERTY_VERIFICATION_V1",
+ "pad_consumers": 0,
+ "pbs": 0,
+ "production_edits": 0,
+ "results": {
+  "T01": {
+   "detail": {},
+   "extrema": {
+    "min_deficit": -2.220446049250313e-16
+   },
+   "name": "identity mesh exact/no undercut",
+   "status": "PASS"
+  },
+  "T02": {
+   "detail": {},
+   "extrema": {
+    "max_lift": 0.0,
+    "outcomes": [
+     "CERTIFIED",
+     "CERTIFIED"
+    ]
+   },
+   "name": "constant/affine nested reproduction (production)",
+   "status": "PASS"
+  },
+  "T03": {
+   "detail": {},
+   "extrema": {
+    "backend": "PRODUCTION",
+    "certified": true,
+    "lifted_nodes": 0,
+    "max_lift": 0.0,
+    "min_deficit_after": null,
+    "new_nodes": 21,
+    "outcome": "CERTIFIED",
+    "passes": 0,
+    "sum_lift": 0.0
+   },
+   "name": "nested steep-gradient transfer certify-or-failclosed (production)",
+   "status": "PASS"
+  },
+  "T04": {
+   "detail": {
+    "note": "ERROR recorded as integration blocker, not silent undercut"
+   },
+   "extrema": {
+    "backend": "PRODUCTION",
+    "certified": true,
+    "lifted_nodes": 32,
+    "max_lift": 0.036559229567434695,
+    "min_deficit_after": null,
+    "new_nodes": 36,
+    "outcome": "CERTIFIED",
+    "passes": 1,
+    "sum_lift": 0.7773338396750405
+   },
+   "name": "nonnested localized gradient certify-or-failclosed",
+   "status": "PASS"
+  },
+  "T05": {
+   "detail": {},
+   "extrema": {
+    "fail_closed": null,
+    "manufactured_naive_min_undercut": -0.9591893993316529,
+    "production_after": null,
+    "production_outcome": "CERTIFIED"
+   },
+   "name": "nodal-agreement interior-undercut counterexample + production conservative op",
+   "status": "PASS"
+  },
+  "T06": {
+   "detail": {},
+   "extrema": {
+    "gap_mapped": false
+   },
+   "name": "slit/hole-aware non-crossing rejects disconnected gap point",
+   "status": "PASS"
+  },
+  "T07": {
+   "detail": {},
+   "extrema": {
+    "outside_mapped": false
+   },
+   "name": "unmapped integration point / outside coverage hard rejection",
+   "status": "PASS"
+  },
+  "T08": {
+   "detail": {},
+   "extrema": {},
+   "name": "TRIAL_PROXY/missing-H/stale-manifest/hash-mismatch rejected; committed accepted",
+   "status": "PASS"
+  },
+  "T09": {
+   "detail": {},
+   "extrema": {
+    "bytes": 333
+   },
+   "name": "serialized receiver-state round-trip",
+   "status": "PASS"
+  },
+  "T10": {
+   "detail": {},
+   "extrema": {
+    "a": -0.5486382462363937,
+    "b": -0.5486382462363937
+   },
+   "name": "element-order permutation invariance",
+   "status": "PASS"
+  },
+  "T11": {
+   "detail": {},
+   "extrema": {
+    "hash16": "E59CB45EAD3F312A"
+   },
+   "name": "deterministic canonical output hash",
+   "status": "PASS"
+  },
+  "T12": {
+   "detail": {},
+   "extrema": {
+    "cycles": 3,
+    "errors": 0,
+    "outcomes": [
+     "CERTIFIED",
+     "CERTIFIED",
+     "CERTIFIED"
+    ]
+   },
+   "name": "three consecutive remesh cycles unchanged operator/hash (no cycle branches)",
+   "status": "PASS"
+  },
+  "T13": {
+   "detail": {},
+   "extrema": {
+    "note": "manufactured production-audit metric; not C07/C08/C09 physical energy",
+    "sum_max_lift_3_cycles": 1.06311737987607
+   },
+   "name": "projection distortion / artificial-damage accumulation quantified",
+   "status": "PASS"
+  },
+  "T14": {
+   "detail": {},
+   "extrema": {
+    "production_failclosed_seen": false
+   },
+   "name": "unsupported/infeasible geometry explicit fail-closed (no silent undercut)",
+   "status": "PASS"
+  },
+  "T15": {
+   "detail": {},
+   "extrema": {
+    "forward_solve_authorized": false
+   },
+   "name": "transfer PASS does not activate forward-solve permission",
+   "status": "PASS"
+  },
+  "_production_probe": {
+   "backend": "PRODUCTION:transfer_conservative_parent_lb",
+   "call": "PASS",
+   "import": "PASS",
+   "monotone_lb": true
+  }
+ }
+}
