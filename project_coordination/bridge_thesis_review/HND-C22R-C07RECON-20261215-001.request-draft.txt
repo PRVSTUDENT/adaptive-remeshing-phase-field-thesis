@@ -1,0 +1,68 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-C07RECON-20261215-001",
+ "evidence_summary": {
+  "hashes": {
+   "b45k_attempt_local_verification": "1AF7C7F879DE983FA684C8FB389AA4A859BEA743B18FDD0896CDBBDAE850D338",
+   "b45k_dc_outcome": "27F3999575E618B0754D67EBD881835437B8A82C71F7E43CCAAEB8F799AF802C",
+   "bridge_lock_reconciliation": "93E0A499D158A8125BCFDA1B4FAF6842619095A71F358AFB31ACA33C1533FE5D",
+   "c06_energy_continuity": "09659A6A46BCDD79108E6A5EA3E55AA6576B82B4844A51A64F1FDA0462ADB896",
+   "c07_dc_harvest": "B3A68BDA20AD51362951FA4D9836EB3BD3BB0BA785A3D96F66BED24F8CA312CD",
+   "c07_dc_receipt": "3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724",
+   "hpc_job_ledger": "3FBD64FFE2D517C63C205AC12A6E0FFBB431F8F3862D9D864CE7F4D99500A9CC",
+   "mode1_execution_ledger": "85BEDAF2DCFE9DCD9D9FDE9D189CC77755C864D8B3ED9BC3873CBEC64990131B",
+   "review_validated_response": "75F913236CA25BC9354A4EBA6B75524117A657CB7BD02E2F25C6528F633921EC"
+  },
+  "open_clarifications": [
+   "C07 SOLVE manifest route: Submit-Mode1Batch.ps1 deploys M1_MC_C3_SOLVE_BINDING.json only when adapter is in CASE3_METHODC_ADAPTERS (validate_manifest then requires exactly 2 jobs: DATACHECK_BOOTSTRAP + SOLVE) or for bootstrap DC; the accepted prospective C06 solve used adapter mode1-qualified-batch-v2 with depends_on=[] and no binding deploy. Which exact adapter/manifest shape should the single C07 forward-solve job use to satisfy 'authenticated execution binding' without a production-controller change (or which scoped Agent-3 correction is required)?",
+   "Hold enforcement: the unchanged C07 deck runs Step-1-Hold (u2=0.1100) then Step-2-Advance RIKS (u2=0.1200) inside one Abaqus job. What evidence counts as 'qualified enforcement of mandatory fixed-load hold acceptance before Step-2 RIKS advancement' \u2014 a Step-1-only post-processing gate on the same job output, or must the hold be a separate job/step?"
+  ],
+  "pending_pre_submission_conditions": [
+   "C06-to-C07 current-transition transfer audit (displacement, nodal damage, damage lower bounds, GP history, bounds, mapping coverage at equivalent coordinates, registered 1e-7 no-healing threshold)",
+   "mesh warning disposition (datacheck reports 1 distorted element: element 39443, min/max angle 44.9683, adjusted nodes NO)",
+   "demonstrate qualified enforcement of mandatory fixed-load hold acceptance before Step-2 RIKS advancement",
+   "authenticate current donor cutoff and complete immutable donor-state bundle (C06 terminal state F89A7FA1 verified live; C05/C06 uel_energy_balance recovered)",
+   "prepare exact one-job C07 forward-solve manifest with unique reservation + authenticated execution binding",
+   "confirm absence of previous/ambiguous C07 forward submission; pass live VerifyOnly preflight/licence/resource/notification gates"
+  ],
+  "pinned_base": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/a86b1cc94840bd563c85de931c8f459e21c6de4a/",
+  "reconciliation_done": "Per HND-C22R-C07B45K-20261215-001 next_instruction: (1) C3_PROSP_C07_DC_RECEIPT.json written (job 1428732.mmaster02 Exit 0, ANALYSIS DATACHECK COMPLETE, 0 errors, 12 warnings; executed pre-R2 manifest C0AAB3F7 / PBS cefbf832 classified noncompliant, R2 9F765CFD never staged); (2) job 1428732 reconciled as ONE consumed PBS submission in the canonical ledgers: append-only HPC_JOB_LEDGER.csv row (F/0, RECONCILED_AFTER_COMPLETION_PRER2_PACKAGE_DATACHECK_PASS), MODE1_EXECUTION_LEDGER.json named_jobs identity CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK count=1 and a reconciliations record; original rows preserved; no reservation/approval invented; (3) bounded omission check recorded: C02-C06 datacheck jobs 1428624/1428637/1428677/1428696/1428704 are likewise absent from the SOLVE-path ledger (systematic prospective-DC accounting gap). No new PBS was consumed.",
+  "state_after_review": "C07 forward solve HND-C22R-C07B45K-20261215-001 (C07_PROSPECTIVE_FORWARD_RIKS_SOLVE_V1): conditional GRANT, 1 PBS / 1 CPU / 16 GB / 2 h / 0 retries, NOT_EXECUTABLE_UNTIL_PRE_SUBMISSION_CONDITIONS_PASS, 0 consumed. B45K forward solve: continuation of HND-C22R-B45KOUT-20261215-001 (max 1 across both, unconsumed). Live PBS queue qstat -u pr21vyci: EMPTY. Bridge lock free."
+ },
+ "execution_accounting": {
+  "automatic_retries": 0,
+  "b45k_forward_allowance_consumed": 0,
+  "c07_forward_allowance_consumed": 0,
+  "ledger_reconciliation": "1428732 appended once; named identity consumed",
+  "new_pbs_consumed_since_last_review": 0
+ },
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "iteration": 42,
+ "operation_id": "independent_review",
+ "preserved_constraints": {
+  "H15": "UNCHANGED",
+  "automatic_retries": false,
+  "detector_mode": "OBSERVATION_ONLY_CONTROL_DISABLED",
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "force_continuity_tolerance_percent": 5,
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "no_healing_thresholds": "UNCHANGED",
+  "protected_job": "1424916"
+ },
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Decision B on the C07 reconciliation above; confirm or correct the next bounded task. Specifically: (1) whether the 1428732 ledger reconciliation and C3_PROSP_C07_DC_RECEIPT satisfy ORCH41-C07-03 / ORCH41-C07-04; (2) the exact next operation for C07 forward-solve qualification (transfer audit + mesh disposition + hold-gate demonstration + manifest); (3) answers to the two open clarifications (manifest adapter/binding route; hold-acceptance evidence definition). No new PBS requested in this handoff; both solve authorizations stay unconsumed. Master goal OPEN.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Decision B on the C07 ledger reconciliation; confirm the next bounded task and answer the manifest-route and hold-enforcement clarifications so the single C07 forward solve (1 CPU / 16 GB / 2 h / 0 retries, deck 68489522, UEL CE8D5EDC) can be qualified and submitted; B45K single solve allowance remains unconsumed.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "Reconciliation of C07 datacheck 1428732 is recorded (receipt, ledger row, named-job identity, pre-R2 noncompliance classified); the current C06-to-C07 pointwise transfer/no-healing audit, mesh-warning disposition, hold-acceptance demonstration, donor-bundle authentication, C07 SOLVE manifest/binding and live preflight are NOT yet done. Both forward-solve authorizations remain unconsumed.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "C07_RECONCILIATION_RESULT_AND_NEXT_TASK_REQUEST",
+ "reviewed_commit": "a86b1cc94840bd563c85de931c8f459e21c6de4a",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1"
+}
