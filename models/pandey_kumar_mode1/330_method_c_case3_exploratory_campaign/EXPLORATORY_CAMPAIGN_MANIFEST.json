@@ -1,0 +1,96 @@
+{
+  "manifest_id": "CASE3_EXPLORATORY_CAMPAIGN_RELEASE_CLOSURE_V2",
+  "operation": "CASE3_EXPLORATORY_CAMPAIGN_RELEASE_CLOSURE_V2",
+  "classification": "EXPLORATORY",
+  "starting_donor_job": "1428721",
+  "starting_cycle": "C06",
+  "starting_displacement_mm": 0.11001029,
+  "first_target_displacement_mm": 0.1200,
+  "maximum_adaptive_cycles": 10,
+  "maximum_pbs_launches": 10,
+  "cpus_per_job": 1,
+  "memory_gb_per_job": 16,
+  "walltime_hours_per_job": 8,
+  "maximum_aggregate_job_hours": 80,
+  "force_continuity_tolerance_percent": 5.0,
+  "registered_damage_no_healing_tolerance": 1e-7,
+  "secondary_damage_diagnostic_tolerance": 1e-4,
+  "automatic_retries": 0,
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "reuse_orchestrator": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+  "donor_authentication": {
+    "job_id": "1428721.mmaster02",
+    "deck_sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0",
+    "receiver_mesh_sha256": "6DBC5EE557FF3D10721D5A16C8AA65F5F3DE4FCAC4739A69251CE8623FF56A1E",
+    "terminal_rf2_kN": 1.7557352,
+    "terminal_u2_mm": 0.11001029,
+    "matched_load_continuity_pct": -2.1411,
+    "matched_load_gate": "PASS",
+    "accepted_step2_increments": 269,
+    "cutback_attempts_step2": 29,
+    "status": "REPORTED_ONLY_PENDING_AUTHENTICATION"
+  },
+  "completion_definition": {
+    "primary": "Cumulative crack arc length >= 62.0 mm",
+    "secondary": "tip_x >= 64.0 mm OR RF2 < 5% of peak RF2",
+    "requires": [
+      "Geometry-aware connected fracture path assessment",
+      "Residual load-bearing response",
+      "Supporting damage and energy evidence",
+      "Solver Exit0 alone is insufficient"
+    ]
+  },
+  "history_classification": "TRIAL_PROXY (committed provenance unverified)",
+  "known_limitations": [
+    "Convex-clamp history transfer does not guarantee local irreversibility",
+    "No operative damage enforcement in UEL",
+    "F1852 marking path unqualified for this campaign",
+    "C06 used fresh receiver mesh not historical",
+    "No committed-state restart",
+    "No enforceable hold-before-forward gate demonstrated"
+  ],
+  "pbs_launch_accounting": {
+    "per_cycle": 1,
+    "total_cycles": 10,
+    "total_launches": 10,
+    "datacheck_included": false,
+    "hold_included": false,
+    "forward_solve_included": true,
+    "note": "Each cycle is one PBS launch. Orchestrator runs abaqus directly via subprocess (not Invoke-Mode1Execution.ps1). HPC policy limits jobs to 8h, so 72h single-allocation design is non-compliant. Must split into 10 separate 8h jobs. No datacheck or hold-only launches counted separately. Invoke-Mode1Execution.ps1 qualification required before submission."
+  },
+  "orchestrator_findings": {
+    "source": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+    "evaluate_gates_called_in_execute": false,
+    "hold_gate_enforced_before_forward": false,
+    "pbs_entrypoint_used": false,
+    "single_allocation_walltime_hours": 72,
+    "hpc_policy_max_walltime_hours": 8,
+    "compliant": false,
+    "required_fix": "Add hold-gate check in execute() after state transfer; split into per-cycle 8h jobs; use Invoke-Mode1Execution.ps1 for qualified submission"
+  },
+  "gaps_addressed": {
+    "EXP-G01": "Restored 1e-7 registered tolerance; 1e-4 retained as secondary diagnostic only",
+    "EXP-G02": "C06 donor authentication pending SHA256 verification of terminal frame and ODB",
+    "EXP-G03": "Hold-before-forward gate requires orchestrator code inspection and offline test",
+    "EXP-G04": "History classified as TRIAL_PROXY",
+    "EXP-G05": "PBS launch accounting: 10 launches for 10 cycles",
+    "EXP-G06": "Orchestrator submission call graph requires inspection",
+    "EXP-G07": "Complete fracture defined by arc length, tip position, and load drop criteria"
+  },
+  "preserved_constraints": [
+    "Frozen production UEL CE8D5EDC",
+    "H15 and HOLD_AT_V3",
+    "F1852 Method A results",
+    "Protected job 1424916",
+    "Serial-only UEL execution",
+    "Existing force, energy and irreversibility acceptance criteria",
+    "Existing C07 and B45K conditional authorizations",
+    "No direct qsub, qdel or qmove",
+    "No automatic retries, duplicate submissions or unauthorized deployment",
+    "No future crack-path seeding",
+    "Exactly one PAD consumer"
+  ],
+  "master_goal_status": "OPEN",
+  "scientifically_validated": false
+}
