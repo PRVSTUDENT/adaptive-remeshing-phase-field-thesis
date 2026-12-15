@@ -1,0 +1,78 @@
+{
+ "T13_fracture_functional": {
+  "convention": "AT2 F=Gc/(2l0) int[d^2+l0^2|grad d|^2]dA, per-unit-thickness, midpoint quadrature, l0=0.285 mm; Gc symbolic (not assumed)",
+  "cumulative_delta_F_over_Gc_kN": 1.3625631675164678,
+  "cumulative_delta_I_mm2": 0.7766610054843865,
+  "cycles": [
+   {
+    "I_donor_mm2": 0.23605299202751953,
+    "I_receiver_mm2": 0.6926157279841199,
+    "cycle": 1,
+    "delta_F_over_Gc_kN": 0.8009872560642112,
+    "delta_I_mm2": 0.45656273595660035,
+    "lifted_nodes": 12,
+    "max_lift": 0.5358135345966826,
+    "outcome": "CERTIFIED"
+   },
+   {
+    "I_donor_mm2": 0.17922853784972473,
+    "I_receiver_mm2": 0.2551259848776867,
+    "cycle": 2,
+    "delta_F_over_Gc_kN": 0.13315341583852974,
+    "delta_I_mm2": 0.07589744702796195,
+    "lifted_nodes": 21,
+    "max_lift": 0.14060168087393793,
+    "outcome": "CERTIFIED"
+   },
+   {
+    "I_donor_mm2": 0.26794622132438195,
+    "I_receiver_mm2": 0.5121470438242062,
+    "cycle": 3,
+    "delta_F_over_Gc_kN": 0.42842249561372675,
+    "delta_I_mm2": 0.24420082249982422,
+    "lifted_nodes": 20,
+    "max_lift": 0.38670216440544947,
+    "outcome": "CERTIFIED"
+   }
+  ],
+  "initial_I_mm2": 0.23605299202751953,
+  "interpretation": "positive delta = conservative lift raises damage/damage-gradient functional (artificial over-conservative fracture-energy change from remesh transfer, no physical crack evolution); manufactured metric, not C07/C08/C09 energy"
+ },
+ "T14_fail_closed": {
+  "branch": "transfer_conservative_parent_lb point-containment RuntimeError",
+  "exception_type": "RuntimeError",
+  "immutable_lift_branch_note": "conformal_f1852_remesher.py:834-838 defensive RuntimeError for an undercut changed element with no eligible uncapped descendant vertex; on valid conformal red/T3 subdivisions refined elements carry new mutable midpoint vertices and donor-parent-contained unchanged elements are skipped (d_conn_sets), so this branch is not reachable via valid manufactured subdivisions; the reachable, genuine hard-reject contract is point/GP non-containment demonstrated above. Not force-triggered by an invalid mesh.",
+  "message": "Conservative parent LB failed point containment on 5 receiver nodes",
+  "triggered": true
+ },
+ "certification_distinction": "For the tested axis-aligned structured Q4 subdivisions, bilinear FE extrema occur at element nodes/edges and the conservative parent-lb lift enforces donor dominance over dense edge+interior quadrature samples, so dense post-lift min deficit >= -1e-7 is strong sampled evidence for these configurations. It is NOT a mathematical proof over arbitrary distorted/non-affine quads, T3/Q4 transitions or general nonnested pairs: there, finite sampling cannot exclude an inter-sample undercut and only an analytic/interval bound or a fully conservative parent-obstacle construction certifies continuous-field dominance. Production audit min_deficit_after is not returned by the operator (None); the independent dense re-sample above is the verification measurement.",
+ "operation": "AGENT7_BOUNDED_CLOSEOUT",
+ "pbs": 0,
+ "post_lift_dense_certification": [
+  {
+   "case": "2->4 w=0.08",
+   "dense_certified_ge_m1e7": true,
+   "dense_min_target_minus_receiver": -3.3306690738754696e-16,
+   "outcome": "CERTIFIED"
+  },
+  {
+   "case": "1->2 w=0.05",
+   "dense_certified_ge_m1e7": true,
+   "dense_min_target_minus_receiver": -6.776263578034403e-21,
+   "outcome": "CERTIFIED"
+  },
+  {
+   "case": "3->6 w=0.03",
+   "dense_certified_ge_m1e7": true,
+   "dense_min_target_minus_receiver": -5.551115123125783e-17,
+   "outcome": "CERTIFIED"
+  }
+ ],
+ "production_edits": 0,
+ "production_probe": {
+  "backend": "PRODUCTION:transfer_conservative_parent_lb",
+  "call": "PASS",
+  "import": "PASS",
+  "monotone_lb": true
+ }
+}
