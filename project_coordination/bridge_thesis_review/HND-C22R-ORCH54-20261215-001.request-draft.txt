@@ -1,0 +1,50 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH54-20261215-001",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+ "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "iteration": 54,
+ "operation_id": "independent_review",
+ "reviewed_commit": "7ab18468331c71510c3db479ea026f90684b0913",
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "review_type": "C07_CONSTRAINED_TRANSFER_V4_RESULT_REVIEW",
+ "evidence_summary": {
+  "baseline_failure_confirmed": "C06->C07 baseline fails registered 1e-7 common-coordinate no-healing gate: M1 donor nodes min -0.0814870 (5257 violations), M3 quad GPs min -0.0401918 (21616 v3 / 21615 float-summation), M4 tri points min -0.0154966 (133), M5 min -0.0794217, M6 min -0.0154966, M7 min -0.0794217; M2 receiver nodes pass (min -1.24e-10, 0 violations).",
+  "constrained_projection_v4": "Shape-function-consistent LP obstacle projection min t s.t. A d >= d_donor(x), d0 <= d <= 1, d - d0 <= t. Result: 0 violations on complete canonical audit set M1-M7 (min delta -6.55e-11); also 0 violations on dense5 (409,566 pts, min -8.95e-11) and dense9 (1,308,843 pts, min -9.76e-11). Registered tolerance 1e-7 NOT relaxed; full 1e-7 used as positive safety margin (delta_d >= 0; larger uniform margin infeasible because d_donor=1 attained).",
+  "honest_inflation_cost": "Optimal minimum max nodal inflation = 0.109383840 (LP optimum; 0 nodes below baseline; all d in [0,1]). Area-weighted total inflation 1.473840 mm^2 (mean 2.01e-4): 8 nodes > +0.10, 198 > +0.05, 900 > +0.01, 6121 > +1e-4, 12317 of 16364 nodes raised; peak +0.10938384 (d 0.7059 -> 0.8153 at node 54). L1-total variant total 1.203609 mm^2 but peak 0.216290. Fracture functional E_f 0.117911 -> 0.124307 kN*mm, delta +0.006396 kN*mm (+5.42% baseline; +5.37% donor-mesh recomputation; +5.18% recorded donor terminal E_fracture 0.12359148). Degradation integral int g(d) dA 7173.49 -> 7171.64 (-0.026%). M8 informational element-mean stays negative (min -0.0954), not hidden.",
+  "continuum_qualification": "NOT continuum-certified. Dense 5x5/9x9 grids pass, but a 21x21 local refinement of the 300 quads + 200 tris at smallest dense9 delta (178,500 pts) still dips to -1.3687e-3 (431 violations; L1 variant -1.1918e-3). Finite-sample certification only; exact continuum-wide 1e-7 not established. Remaining mathematical blocker: continuum infimum of the piecewise FE difference field; would need adaptive local-minimum constraint generation or a mesh/transfer-space correction (local wake refinement or dominating higher-order operator).",
+  "triangle_16256_resolved": "Authenticated same-material-side history = 84.18313980102539 MPa from donor quad 11937 GP values [64.2698, 184.0131, 49.0031, 39.4466]; aligned slit-aware rule changes exactly 1/397 triangles; immutable deck stores 0.0.",
+  "frozen_uel_h_consumption_audit": "Cold start reads ONLY history H: quads SVARS(8+KPT) = SVARS 9-12 (L252-253); triangles SVARS(6+KPT) KPT=1..3 = SVARS 7,8,9 (L256-259), and JTYPE=3 consumes only KPT=1 = SVARS(7) (L623). UEL OUTPUT writes H to SVARS(2,8,9,16) and D_AVG to SVARS(7) (L637-668). The earlier note 'reads H from SVARS 8/9/16, never SVARS 7' matches output H slots, not the cold-start read; candidate writes corrected H to all triangle H slots {5,6,7,8,9,16}. Damage SVARS are overwritten by the UEL and do NOT initialise the phase DOF, so the V4 candidate is solver-behaviour-equivalent to the v3 16256-corrected candidate C43DFCFB...; constrained damage correction alters only the serialized diagnostic damage field (d_avg/deg) and common-coordinate audit field.",
+  "candidate_and_tests": "Candidate deck results/validation/case3_orchestration/agent1_c07_v4/C07_V4_CANDIDATE/PK_METHOD_C_CASE3_CYCLE7_V4_CONSTRAINED_CANDIDATE.inp sha FA1C119DB647D75FE90DE84558E77836DC4B7B964022D4E9FDDCE1455A747DC0 (7,163,492 B; 32,389 IC lines changed, all inside IC block; deterministic regeneration verified; PREPARED_ONLY; no datacheck/solve). Independent offline reproduction tests: 22/22 PASS (overall PASS).",
+  "artifacts": "C07_V4_ARTIFACT_MANIFEST.json EEDE86982F43B82A80D8781B22A4B685761BDCF4E3B1763D674BD33D245ED43A; C07_V4_RECOMMENDATION.json 14459D4B...; C07_V4_MONOTONICITY_RESULT.json 245DB6B0...; C07_V4_ARTIFICIAL_DAMAGE_INFLATION_AND_ENERGY_CHANGE.json 9CA423F9...; C07_V4_SAMPLED_VS_CONTINUUM_QUALIFICATION.json 17786A70...; C07_V4_T16256_AND_HISTORY_PROVENANCE.json 97997879...; C07_V4_TRANSFER_MANIFEST_RECEIPT.json C874EC6E...; C07_V4_TEST_RESULTS.json 5A2DD446...; C07_V4_REPORT.md D8E1DA21...; verification scripts 018E0CD8... / E90DC3DC.... Commit 7ab184683.",
+  "recommendation_options": "Agent 1 recommends: DO NOT PHYSICALLY QUALIFY C07 YET; PREPARED_ONLY; send inflation quantification and H-consumption finding to independent review. Option A: accept registered-set gate M1-M7 with disclosed inflation (+0.10938 peak; +5.4% energy) and continuum residual. Option B: continuum-wide irreversibility requirement is INFEASIBLE to certify at 1e-7 on fixed receiver mesh by finite sampling; propose local wake refinement or dominating operator or adaptive constraint generation. Option C: given the frozen UEL consumes only H, decide whether the registered 1e-7 damage gate is intended to bind the diagnostic damage artifact or the cold-start phase equilibrium d(H); no criterion changed.",
+  "live_state": "B45K job 1428866.mmaster02 still Q (normal_imfdfkmq). Agent 6 RC-03 v4 native-qualification readiness closure running (bg-24). 0 PBS consumed this handoff. Master goal OPEN."
+ },
+ "execution_accounting": {
+  "new_pbs_consumed_this_handoff": 0,
+  "b45k_forward_allowance_consumed": 1,
+  "c07_forward_allowance_consumed": 0,
+  "automatic_retries": 0
+ },
+ "preserved_constraints": {
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED",
+  "H15": "UNCHANGED",
+  "serial_only": true
+ },
+ "request": "Independent review of the C07 constrained-transfer V4 result and decision among: (A) accept registered canonical audit-set gate M1-M7 with disclosed +0.109 peak inflation / +5.4% energy change and continuum residual; (B) rule continuum-wide 1e-7 infeasible on the fixed receiver and direct a bounded offline mesh/transfer-space correction; (C) adjudicate whether the registered 1e-7 damage gate binds the diagnostic transferred damage artifact or the cold-start phase equilibrium driven by H, given the frozen UEL cold-start reads only H. No PBS requested. Master goal OPEN.",
+ "research_contract": {
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase3_forward_propagation",
+  "numerical_uncertainty": "Whether the V4 constrained projection's disclosed artificial damage inflation (+0.109 peak, ~+5.4% fracture functional) and residual continuum violation (-1.37e-3 at 21x21 local refinement) are admissible under the unchanged registered criteria, and whether the operative 1e-7 no-healing gate should bind the serialized diagnostic damage field or the cold-start phase equilibrium controlled only by history H.",
+  "expected_numerical_result": "Reviewer adjudication of options A/B/C for the C07 transfer gate and, if authorized, a bounded offline next operation toward an admissible C07 transfer identity or explicit infeasibility; no PBS authorized by this handoff.",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "PLANNED"
+ }
+}

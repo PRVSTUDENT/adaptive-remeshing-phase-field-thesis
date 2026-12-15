@@ -1,0 +1,406 @@
+{
+  "correlation_id": "HND-C22R-ORCH54-20261215-001",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "iteration": 54,
+  "reviewed_commit": "7ab18468331c71510c3db479ea026f90684b0913",
+  "review_type": "C07_CONSTRAINED_TRANSFER_V4_RESULT_REVIEW",
+  "decision": "APPROVE",
+  "decision_A_offline_scope": "GRANT",
+  "decision_B_scientific": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "Approve the V4 investigation as a valuable numerical diagnostic and authorize bounded offline corrective work. Reject physical qualification of the V4 candidate. Select a combined resolution of Options B and C, with Option C taking architectural priority: the irreversibility constraint must govern the actual phase-field degrees of freedom and their subsequent evolution, not merely serialized diagnostic damage variables. Option B then addresses the mathematical admissibility and distortion of the transferred finite-element field. The supplied evidence demonstrates failure of the current V4 projection between sampled coordinates, but does not prove that every admissible projection on the fixed receiver mesh is infeasible. Do not waive the registered damage tolerance or authorize physical execution.",
+  "option_adjudication": {
+    "option_A": {
+      "decision": "REJECT",
+      "reason": "Passing the canonical M1-M7 audit set is necessary evidence of improvement but cannot override subsequently identified violations at additional physical coordinates. The reported projection also introduces substantial local damage inflation and fracture-functional distortion. Most importantly, the projected diagnostic damage is reportedly not consumed as the initial mechanical phase-field state by the frozen UEL."
+    },
+    "option_B": {
+      "decision": "APPROVE_WITH_CORRECTION",
+      "reason": "Authorize bounded offline development of adaptive constraint generation and a donor-preserving transfer-space correction. Do not conclude that the fixed receiver mesh is mathematically infeasible solely because the present finite-sample LP solution fails additional sampling. Distinguish infeasibility of a particular objective or constraint set from infeasibility of the complete admissible space.",
+      "priority": "SECONDARY_TO_OPERATIVE_STATE_CONTRACT"
+    },
+    "option_C": {
+      "decision": "RESOLVE",
+      "reason": "The physical no-healing criterion applies to the actual damage field representing the material state. A diagnostic-only field cannot satisfy physical irreversibility on behalf of the operative solution. The transferred field must be admissible, must be supplied to the numerical mechanism that controls phase-field evolution, and must remain admissible through fixed-load equilibration and continuation.",
+      "priority": "PRIMARY_FRAMEWORK_CORRECTION"
+    }
+  },
+  "findings": [
+    {
+      "id": "ORCH54-A1-01",
+      "subject": "Baseline common-coordinate healing",
+      "status": "ACCEPT_REPORTED_FAILURE",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The newly supplied common-coordinate audit reports a minimum donor-node damage difference of -0.0814870 and 5257 violations. Unlike the earlier unsupported 0.0815 claim, this handoff identifies a specific current C06-to-C07 comparison and associated violation count. Subject to authentic artifact reproduction, this establishes a substantial baseline transfer defect.",
+      "numerical_values": {
+        "registered_tolerance": 1e-7,
+        "M1_minimum_difference": -0.081487,
+        "M1_violations": 5257,
+        "M2_minimum_difference": -1.24e-10,
+        "M2_violations": 0,
+        "M3_minimum_difference": -0.0401918,
+        "M4_minimum_difference": -0.0154966,
+        "M4_violations": 133
+      },
+      "remaining_gap": "Reconcile the reported 21616 versus 21615 M3 violation counts using deterministic summation, identical serialized field values and an explicitly documented comparison implementation."
+    },
+    {
+      "id": "ORCH54-A1-02",
+      "subject": "V4 constrained projection",
+      "status": "ACCEPT_OFFLINE_NUMERICAL_PROGRESS",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The shape-function-consistent LP is a meaningful improvement over unconstrained nodal interpolation. It reportedly eliminates violations at all canonical M1-M7 audit coordinates and two additional dense sampling resolutions without relaxing the registered tolerance.",
+      "limitation": "The LP optimum is an optimum for the explicitly assembled finite constraint set and objective. It is not automatically optimal or feasible for the corresponding semi-infinite continuum-constrained problem."
+    },
+    {
+      "id": "ORCH54-A1-03",
+      "subject": "Additional local-refinement audit",
+      "status": "REJECT_CURRENT_FULL_FIELD_ADMISSIBILITY",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The additional 21x21 audit identifies 431 violations and a minimum damage difference of -0.0013687. This is approximately 13687 times the registered 1e-7 tolerance. A previously passing finite audit cannot supersede this new counterexample.",
+      "numerical_values": {
+        "additional_audit_points": 178500,
+        "violations": 431,
+        "minimum_damage_difference": -0.0013687,
+        "violation_to_tolerance_ratio": 13687
+      },
+      "disposition": "V4 fails the currently demonstrated full-field irreversibility requirement."
+    },
+    {
+      "id": "ORCH54-A1-04",
+      "subject": "Artificial damage inflation",
+      "status": "REJECT_UNQUALIFIED_PHYSICAL_ACCEPTANCE",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The reported correction raises 12317 of 16364 receiver nodal damage values, approximately 75.27 percent. The maximum absolute increase of 0.10938384 is substantial relative to a phase-field variable bounded between zero and one.",
+      "numerical_values": {
+        "maximum_nodal_inflation": 0.10938384,
+        "nodes_raised": 12317,
+        "total_receiver_nodes": 16364,
+        "nodes_raised_percent": 75.27,
+        "nodes_with_increase_above_0_10": 8,
+        "nodes_with_increase_above_0_05": 198,
+        "nodes_with_increase_above_0_01": 900,
+        "area_integrated_damage_increase_mm2": 1.47384
+      },
+      "interpretation": "The small area-averaged damage increase does not establish physical harmlessness. Local changes near an active crack tip or damaged ligament may influence subsequent fracture propagation disproportionately."
+    },
+    {
+      "id": "ORCH54-A1-05",
+      "subject": "Fracture-functional distortion",
+      "status": "ENERGY_GATE_NOT_ESTABLISHED",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The V4 projection increases the reported receiver fracture functional from 0.117911 to 0.124307 kN mm, a relative increase of approximately 5.42 percent against the receiver baseline. This is a material transfer-distortion diagnostic requiring resolution.",
+      "numerical_values": {
+        "baseline_receiver_fracture_functional_kN_mm": 0.117911,
+        "projected_receiver_fracture_functional_kN_mm": 0.124307,
+        "absolute_change_kN_mm": 0.006396,
+        "relative_change_against_receiver_baseline_percent": 5.42
+      },
+      "arithmetic_correction_required": {
+        "reported_recorded_donor_fracture_energy_kN_mm": 0.12359148,
+        "projected_receiver_fracture_functional_kN_mm": 0.124307,
+        "direct_relative_difference_percent_approximately": 0.579,
+        "handoff_claimed_difference_percent": 5.18,
+        "finding": "The stated +5.18 percent relative to the recorded donor terminal energy is inconsistent with the supplied endpoint values. Direct computation gives approximately +0.579 percent. The reported +5.37 percent against donor-mesh recomputation also requires its exact denominator and calculation definition."
+      },
+      "disposition": "Do not classify the receiver-baseline +5.42 percent distortion as an automatically established failure of the registered donor-to-post-hold energy gate. These are different comparisons. Recompute all energy differences with explicit denominators, identical constitutive definitions, integration measures, physical thickness and units. Preserve the existing acceptance criteria."
+    },
+    {
+      "id": "ORCH54-A1-06",
+      "subject": "Fixed receiver mesh feasibility",
+      "status": "INSUFFICIENT_EVIDENCE_FOR_GENERAL_INFEASIBILITY",
+      "evidence_status": "INFERRED",
+      "finding": "Failure of the sampled minimax projection does not prove that the fixed finite-element receiver space cannot dominate the donor damage field. For standard nonnegative partition-of-unity shape functions, the constant receiver field d=1 is a trivial dominating field if no incompatible essential constraints are imposed. Such a field would generally be physically unacceptable.",
+      "required_distinction": [
+        "Feasibility of damage dominance alone.",
+        "Feasibility with prescribed boundary conditions and immutable nodal values.",
+        "Feasibility with bounded damage inflation and energy distortion.",
+        "Certifiability of the resulting field over the complete material domain."
+      ],
+      "disposition": "Do not declare mathematical infeasibility without an explicit certificate or a precise restriction of the admissible space."
+    },
+    {
+      "id": "ORCH54-A1-07",
+      "subject": "Triangle 16256 history mapping",
+      "status": "ACCEPT_REPORTED_LOCAL_MAPPING_CORRECTION",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The same-material-side reconstruction of approximately 84.18313980102539 MPa from donor quad 11937 provides a plausible correction to the unjustified zero-history assignment. The slit-aware mapping rule must be generalized and tested, rather than implemented as a special exception for triangle 16256.",
+      "remaining_gap": "A valid donor location and reconstructed history value do not by themselves establish that the source history is an authentic committed-state quantity. Preserve the distinction between authenticated artifact identity and committed physical-state semantics."
+    },
+    {
+      "id": "ORCH54-A1-08",
+      "subject": "Frozen UEL state-variable consumption",
+      "status": "CRITICAL_ARCHITECTURAL_BLOCKER",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The reported source audit indicates that cold-start initialization consumes history through SVARS, while the serialized damage variables are overwritten and do not initialize the phase-field degree of freedom. If confirmed, the constrained damage projection is presently disconnected from the actual mechanical phase-field initialization.",
+      "reported_abi": {
+        "quadrilateral_cold_start_history_slots": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "triangle_cold_start_history_slots_read": [
+          7,
+          8,
+          9
+        ],
+        "triangle_JTYPE_3_consumed_history_slot": 7,
+        "triangle_terminal_damage_slot": 7,
+        "triangle_terminal_history_slots": [
+          2,
+          8,
+          9,
+          16
+        ]
+      },
+      "disposition": "The triangle input and terminal-output ABIs must be treated as distinct schemas. Do not infer restart correctness from matching slot numbers. Do not populate multiple slots indiscriminately without confirming their role for the exact element type and lifecycle stage."
+    },
+    {
+      "id": "ORCH54-A1-09",
+      "subject": "Physical meaning of the irreversibility gate",
+      "status": "RESOLVED_AS_REVIEW_INTERPRETATION",
+      "evidence_status": "INFERRED",
+      "finding": "Damage irreversibility is a constraint on the operative fracture state. A visualization or diagnostic field is evidence only when its relationship to the actual solved phase field is demonstrated.",
+      "registered_constraint": "d_receiver(x) >= d_donor(x) - 1e-7 at equivalent physical coordinates.",
+      "required_checkpoints": [
+        "Transferred lower-bound field before serialization.",
+        "Actual serialized lower-bound and initial-state data.",
+        "State actually consumed by the phase-field numerical mechanism.",
+        "Accepted fixed-load re-equilibrated phase field.",
+        "First accepted forward increment and subsequent accepted increments."
+      ],
+      "clarification": "Where the implementation does not represent an independent initial phase-field state before solving, the pre-solve evidence must establish how the transferred obstacle is enforced on the operative solution. An H-only reconstruction must not be presumed equivalent to explicit damage irreversibility."
+    },
+    {
+      "id": "ORCH54-A1-10",
+      "subject": "History-only irreversibility",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "evidence_status": "INFERRED",
+      "finding": "Preserving a history variable does not generally establish pointwise dominance of the recomputed finite-element damage field after a mesh change. The spatial discretization, gradient operator, boundary conditions, coupled equilibrium and history reconstruction can all alter the resulting damage solution.",
+      "disposition": "An H-only initialization may remain a legitimate experimental alternative, but its physical no-healing performance must be demonstrated on the operative field. It cannot inherit acceptance from a separate projected diagnostic field."
+    },
+    {
+      "id": "ORCH54-A1-11",
+      "subject": "V4 candidate deck and regression tests",
+      "status": "PRESERVE_PREPARED_ONLY",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "Retain candidate deck FA1C119DB647D75FE90DE84558E77836DC4B7B964022D4E9FDDCE1455A747DC0 and its reported 22/22 offline regression results as an important controlled investigation. The tests do not remove the reported continuum counterexample or the operative-state blocker.",
+      "candidate_executable": false
+    },
+    {
+      "id": "ORCH54-A1-12",
+      "subject": "Independent review limitation",
+      "status": "INSUFFICIENT_EVIDENCE_FOR_PHYSICAL_QUALIFICATION",
+      "evidence_status": "MISSING",
+      "finding": "This review assesses the supplied structured evidence, internal numerical consistency and mathematical implications. Original donor ODB bytes, committed-history exports, source files, candidate deck, raw LP matrices, numerical audit arrays and regression outputs have not been independently retrieved or rerun. All reported physical and software results retain their reported-only provenance. The arithmetic comparison above was independently recalculated from the supplied scalar values."
+    }
+  ],
+  "required_framework_contract": {
+    "contract_id": "METHOD_C_OPERATIVE_IRREVERSIBILITY_V1",
+    "objective": "Ensure that the same generalized transfer and constraint mechanism governs actual phase-field evolution across every supported remeshing cycle.",
+    "state_representation": {
+      "donor_damage": "Authenticated accepted finite-element phase-field solution on the immutable donor mesh.",
+      "donor_history": "Authenticated committed integration-point history with documented units, ordering and element ABI.",
+      "receiver_initial_damage": "Admissible transferred representation of donor phase field, consumed by the actual numerical initialization mechanism where applicable.",
+      "receiver_damage_obstacle": "Persistent lower-bound field or mathematically equivalent operative mechanism that constrains the receiver phase-field solution.",
+      "receiver_diagnostic_damage": "Derived output for auditing and visualization, never a substitute for operative damage."
+    },
+    "numerical_requirements": [
+      "Preserve the registered 1e-7 damage no-healing tolerance.",
+      "Preserve 0 <= d <= 1 on supported valid elements.",
+      "Compare fields at equivalent physical coordinates on corresponding material regions.",
+      "Prevent cross-slit and cross-hole history mapping.",
+      "Distinguish source history values from reconstructed history approximations.",
+      "Maintain immutable donor state.",
+      "Audit actual serialized values rather than unrounded intermediate arrays alone.",
+      "Quantify projection-induced damage and energy changes separately from physical evolution during the hold.",
+      "Prove that the operative solver state consumes or enforces the transferred damage constraint.",
+      "Require accepted fixed-load equilibration before forward advancement.",
+      "Reuse one implementation across successive cycles without hard-coded C07-specific repairs."
+    ]
+  },
+  "recommended_next_operation": {
+    "operation_id": "C07_OPERATIVE_DAMAGE_TRANSFER_AND_CERTIFIED_PROJECTION_CLOSURE_V5",
+    "classification": "OFFLINE_ONLY",
+    "priority": "CRITICAL_PATH",
+    "objective": "Resolve the disconnect between admissible projected damage and the actual phase-field solution, while developing a reusable transfer operator that can satisfy irreversibility without unchecked artificial fracture.",
+    "ownership": {
+      "agent_1": "Own damage projection, common-coordinate certification, mapping and distortion analysis.",
+      "agent_6": "Own the operative initialization, committed-state ABI, restart lifecycle and enforceable hold gate.",
+      "agent_5": "Integrate the jointly defined state contract into the generalized campaign architecture after qualification.",
+      "coordinator": "Reconcile interfaces and evidence without duplicating implementation ownership or interrupting independently progressing B45K work."
+    },
+    "inputs": [
+      "Immutable C06 accepted terminal donor state and its authenticated metadata.",
+      "Original C07 physical receiver mesh.",
+      "Original C07 baseline deck and V4 constrained candidate deck.",
+      "V4 LP constraint matrices, audit point sets and numerical solution.",
+      "All 431 reported additional-sampling violations.",
+      "Existing conservative-parent remeshing and lower-bound transfer implementation.",
+      "Existing d_lower_bounds.csv and PDAS obstacle mechanism, subject to actual solver-path verification.",
+      "Frozen production UEL CE8D5EDC.",
+      "Agent 6 experimental RC-03 V4 source 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F.",
+      "Registered damage, force and energy acceptance criteria."
+    ],
+    "work_sequence": [
+      {
+        "step": 1,
+        "name": "Operative-state source audit",
+        "instruction": "Trace the phase-field nodal DOF, initial-condition parsing, SVARS input/output mapping, history reconstruction, lower-bound storage and phase residual/tangent enforcement from deck generation through actual UEL consumption. Inspect the existing obstacle mechanism before proposing a new algorithm.",
+        "completion_check": "Produce a source-line-pinned data-flow diagram and machine-readable state consumption matrix identifying every operative and diagnostic field, its units, source, destination and lifecycle."
+      },
+      {
+        "step": 2,
+        "name": "Manufactured operative-state regression",
+        "instruction": "Construct a minimal offline fixture where two otherwise identical receiver states have the same committed H but different transferred damage obstacles. Determine whether the existing implementation produces different operative admissible phase-field states or only different diagnostic values.",
+        "completion_check": "Demonstrate actual lower-bound consumption and enforcement in the numerical path, or explicitly classify the existing path as incapable of enforcing the transferred obstacle."
+      },
+      {
+        "step": 3,
+        "name": "Shared interface closure with Agent 6",
+        "instruction": "Define the generalized operative damage-state and committed-history contract jointly with Agent 6. Reuse an existing validated obstacle or initialization mechanism if available. If absent, prepare an isolated experimental integration proposal. Do not silently modify the frozen UEL or accepted RC-03 V4 identity.",
+        "completion_check": "One agreed input/output ABI for quadrilateral and triangular states, with explicit fresh initialization, hold commitment, cutback rollback and restart semantics."
+      },
+      {
+        "step": 4,
+        "name": "Reproduce and correct transfer evidence",
+        "instruction": "Recompute all baseline and V4 audit values from actual serialized fields. Resolve M3 counting discrepancies and fracture-energy denominator inconsistencies. Retain all previously identified violation locations.",
+        "completion_check": "Deterministic audit report with exact field definitions, extrema, counts, coordinates, units, denominators and artifact hashes."
+      },
+      {
+        "step": 5,
+        "name": "Bounded adaptive constraint generation",
+        "instruction": "On the existing receiver mesh, augment the V4 projection using donor-receiver element intersections and local minimization of the finite-element field difference. Add all identified violating coordinates to the obstacle constraint set. Reuse the same generalized algorithm rather than manually lifting selected C07 nodes.",
+        "completion_check": "Execute at most three additional offline constraint-generation rounds for this operation. Record convergence, runtime, maximum inflation, integrated inflation, fracture-functional distortion and minimum certified or observed difference after each round. Stop early if a mathematically supported certificate is obtained or a documented infeasibility condition is encountered."
+      },
+      {
+        "step": 6,
+        "name": "Continuum certification",
+        "instruction": "Use exact intersection-vertex checks for supported affine piecewise-linear configurations where mathematically sufficient. For distorted bilinear quadrilaterals and mixed nonnested intersections, use a conservative bound or verified subdivision technique accounting for inverse mappings and numerical error. Do not describe denser sampling as continuum certification.",
+        "completion_check": "Classify each supported element-pair region as certified PASS, certified FAIL or UNRESOLVED. A physical acceptance candidate requires no unresolved material regions under the adopted certification contract."
+      },
+      {
+        "step": 7,
+        "name": "Projection distortion assessment",
+        "instruction": "Compare the existing minimax and area-weighted objectives using the same final constraints and consistent energy definitions. Identify whether excessive inflation is concentrated in an active crack region, behind the crack tip or in the intact domain. Treat an energy-aware objective as an offline candidate only if it preserves all existing constraints.",
+        "completion_check": "Report local and global damage inflation, donor-to-receiver energy differences and incremental distortion from the projection itself. Do not introduce new acceptance thresholds without explicit review."
+      },
+      {
+        "step": 8,
+        "name": "Conditional donor-preserving mesh alternative",
+        "instruction": "If the fixed-mesh operator remains uncertified or introduces unacceptable distortion, prepare at most one localized donor-preserving wake-refinement candidate. Reuse donor elements or nested subdivisions where possible so that the original damage field remains representable. Restrict changes to donor-observed damage and audited transfer-defect regions.",
+        "completion_check": "One optional offline mesh candidate with mesh-quality metrics, element-count overhead, field-representation analysis and the same generalized transfer audits. No future-path seeding, broad uniform refinement or physical execution."
+      },
+      {
+        "step": 9,
+        "name": "Generalized reuse verification",
+        "instruction": "Apply the finalized transfer and state-contract logic to at least three consecutive manufactured remesh-transfer pairs, including mixed triangle/quad configurations and slit-aware material boundaries.",
+        "completion_check": "Identical implementation hash across all three manufactured cycles, with deterministic outputs, no manual cycle-specific repairs and explicit accumulated projection distortion."
+      }
+    ],
+    "completion_criteria": [
+      "The operative phase-field constraint mechanism is established or its absence is demonstrated explicitly.",
+      "Agent 1 and Agent 6 agree on one reusable state ABI and lower-bound enforcement contract.",
+      "No diagnostic-only field is presented as proof of mechanical irreversibility.",
+      "Energy arithmetic and comparison definitions are reconciled.",
+      "All current common-coordinate violations are retained and addressed by the generalized algorithm.",
+      "Any claim of continuum dominance is supported by a mathematical certificate over the supported domain.",
+      "The final candidate has documented damage inflation and energy distortion.",
+      "No accepted transfer uses unjustified zero history or cross-material mapping.",
+      "Authentic committed-history provenance is established or remains explicitly blocking.",
+      "At least three manufactured consecutive transfers reuse exactly the same implementation.",
+      "The operation produces either one reviewable admissible candidate or a precisely documented remaining blocker.",
+      "No physical execution or production deployment occurs."
+    ],
+    "execution_limits": {
+      "new_pbs_submissions": 0,
+      "new_datachecks": 0,
+      "native_abaqus_jobs": 0,
+      "automatic_retries": 0,
+      "maximum_additional_constraint_generation_rounds": 3,
+      "maximum_new_offline_mesh_candidates": 1,
+      "production_uel_modifications": 0,
+      "unauthorized_experimental_source_changes": 0,
+      "production_deployments": 0,
+      "additional_pad_consumers": 0
+    },
+    "stopping_rule": "After the bounded offline rounds, do not initiate an indefinite V6/V7 projection sequence. Return the best candidate, actual operative-state evidence, exact mathematical and physical blockers, and the minimum necessary next qualification request."
+  },
+  "candidate_disposition": {
+    "v4_candidate_sha256": "FA1C119DB647D75FE90DE84558E77836DC4B7B964022D4E9FDDCE1455A747DC0",
+    "status": "PREPARED_ONLY__PHYSICAL_QUALIFICATION_REJECTED",
+    "retain_as_controlled_comparison": true,
+    "eligible_for_datacheck_under_this_review": false,
+    "eligible_for_forward_solve_under_this_review": false,
+    "rejection_reasons": [
+      "Known common-coordinate damage undercut outside the original canonical audit set.",
+      "Artificial damage inflation requiring physical assessment.",
+      "Inconsistent reported donor-relative fracture-energy arithmetic.",
+      "No established consumption of the projected damage field by the actual phase-field solution.",
+      "Unresolved committed-history and restart qualification.",
+      "Unresolved enforceable fixed-load hold acceptance."
+    ]
+  },
+  "parallel_coordination": {
+    "agent_1": "Continue the bounded V5 transfer investigation and coordinate the operative damage contract directly with Agent 6.",
+    "agent_6": "Continue ORCH53 RC-03 V4 native-qualification readiness closure. Incorporate the operative damage-consumption finding into the state ABI assessment. Do not automatically create a new restart source identity before establishing whether an existing obstacle mechanism can be reused.",
+    "agent_5": "Ensure that the campaign engine distinguishes TRANSFER_DIAGNOSTIC_PASS, OPERATIVE_STATE_QUALIFIED, HOLD_ACCEPTED and FORWARD_RELEASED. None of these states may be inferred solely from another.",
+    "b45k_owner": "Continue read-only monitoring and result harvesting for job 1428866.mmaster02. Queue delay does not justify duplicate submission.",
+    "coordinator": "Prioritize the combined operative-state and transfer correction. Do not allow competing agents to independently implement incompatible damage-state contracts."
+  },
+  "execution_accounting": {
+    "new_pbs_consumed_this_handoff": 0,
+    "new_pbs_authorized_this_review": 0,
+    "b45k_forward_allowance_consumed": 1,
+    "b45k_forward_allowance_remaining": 0,
+    "b45k_job": "1428866.mmaster02",
+    "b45k_reported_queue_state": "Q",
+    "b45k_queue_state_verification": "REPORTED_ONLY",
+    "c07_forward_allowance_consumed": 0,
+    "c07_forward_allowance_remaining_conditional": 1,
+    "c07_forward_executable": false,
+    "automatic_retries": 0
+  },
+  "do_not_do": [
+    "Do not physically qualify V4 because M1-M7 passed.",
+    "Do not disregard the 431 newly identified irreversibility violations.",
+    "Do not redefine the registered 1e-7 criterion to apply only to convenient audit coordinates.",
+    "Do not interpret the registered tolerance as permission to alter the damage field arbitrarily.",
+    "Do not declare the entire fixed receiver space infeasible from one failed finite-constraint optimum.",
+    "Do not accept an everywhere-damaged dominating solution as a physically meaningful transfer.",
+    "Do not equate history preservation with proven damage irreversibility.",
+    "Do not treat serialized diagnostic damage as operative phase-field initialization.",
+    "Do not use the reported +5.18 percent donor-relative energy change without arithmetic reconciliation.",
+    "Do not silently introduce new damage-inflation or energy acceptance thresholds.",
+    "Do not create a triangle-16256-specific permanent mapping exception.",
+    "Do not relabel TRIAL_PROXY history as committed history.",
+    "Do not modify frozen production UEL CE8D5EDC.",
+    "Do not silently change the approved RC-03 V4 experimental source identity.",
+    "Do not submit C07, repeat previous datachecks or spend the conditional C07 allowance.",
+    "Do not resubmit B45K job 1428866.mmaster02.",
+    "Do not bypass scripts/hpc/Invoke-Mode1Execution.ps1 or use direct qsub.",
+    "Do not perform automatic retries or unauthorized deployment.",
+    "Do not modify H15, HOLD_AT_V3, F1852 Method A, protected job 1424916 or registered numerical thresholds.",
+    "Do not introduce manually seeded future crack corridors.",
+    "Do not perform indefinite projection redesign without addressing the operative-state blocker.",
+    "Do not claim actual C08/C09 mechanical continuation from manufactured reuse tests.",
+    "Do not declare complete fracture or master-goal completion."
+  ],
+  "next_instruction_to_antigravity": "CONTINUE immediately with C07_OPERATIVE_DAMAGE_TRANSFER_AND_CERTIFIED_PROJECTION_CLOSURE_V5. Reject Option A physical acceptance. Resolve Option C first by tracing and testing whether the transferred damage obstacle actually constrains the operative phase-field solution; coordinate this contract jointly between Agents 1 and 6. Then execute the bounded Option B correction using the existing generalized transfer implementation, at most three additional adaptive constraint-generation rounds and, only if justified, one donor-preserving localized mesh candidate. Reconcile all energy arithmetic, especially the reported +5.18 percent donor-relative change, which is approximately +0.579 percent when calculated directly from the supplied 0.12359148 and 0.124307 kN mm values. Preserve V4 as a diagnostic candidate rather than qualifying it physically. Require actual serialized field audits, mathematically justified certification status, documented projection distortion and explicit operative-state consumption evidence. Continue Agent 6 native-qualification readiness and B45K monitoring independently. Return one admissible offline candidate or a precise remaining blocker, with implementation hashes, numerical extrema, coverage, energy definitions and generalized reuse evidence. This review grants exactly zero PBS submissions, zero datachecks, zero production deployments and zero automatic retries. Preserve the existing unconsumed conditional C07 forward allowance and the consumed B45K allowance. Keep the master research goal OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The V4 constrained diagnostic damage projection passes registered finite audit coordinates but fails additional common-coordinate checks, introduces substantial local damage inflation and is reportedly not consumed by the operative phase-field initialization. Fixed-mesh admissibility, continuum certification, energy comparison consistency, authentic committed-history preservation and actual lower-bound enforcement remain unresolved.",
+    "expected_numerical_result": "One reusable operative damage-transfer contract jointly established by Agents 1 and 6, reconciled energy and mapping evidence, a bounded adaptive constraint-generation investigation with mathematically justified certification status, explicit projection-distortion diagnostics and unchanged implementation reuse across three manufactured remeshes. Produce one independently reviewable admissible offline candidate or a precisely established remaining blocker. Zero PBS submissions, zero datachecks and no production deployment.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
