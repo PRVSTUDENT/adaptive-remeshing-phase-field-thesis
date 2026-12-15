@@ -240,5 +240,85 @@
     "The A0 and A1 tri populations differ (611 vs 430 tris) and have different element ids, so tri statistics cannot be compared elementwise across A levels; only distributional comparisons are made.",
     "The tri B0 value depends on an implicit convention (missing GP2/GP3 default to 0.0 in donor_h_norm.get). If the donor tri dict were instead populated with 3 equal GP values, B0 would return ht and the factor-3 issue would vanish. This audit assumes the recorded single-GP dict, which is what produced the historical F00 deck (verified: h_B0_tri_hist_deck == ht/3 exactly for all 611).",
     "No PAD/HPC/Abaqus access; UEL behaviour and SVARS7 tri dual-meaning are cited from existing records, not re-derived here."
-  ]
+  ],
+  "uel_effective_consumption_verdict": {
+    "operation_id": "P1_FACTORIAL_EFFECTIVE_HISTORY_COMPARABILITY_V1",
+    "appended_by": "AGENT_02 offline verification pass (0 PBS, 0 datachecks, 0 solves, 0 SSH, 0 Abaqus; read-only on all other agents' files)",
+    "prior_record_sha256_before_this_append": "B70447D3C88E1F603BB041CC88881195F99C013DBDC5F3C613AA7F4F1C327B83",
+    "verdict_enum": {
+      "F00_vs_F01_effective_history": "CONFOUND_FOUND",
+      "F11_vs_F10_effective_history": "NO_CONFOUND",
+      "overall": "CONFOUND_FOUND"
+    },
+    "verdict_statement": "Verified against the frozen UEL source (f42_mixed_uel.for, sha256 CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6) at the exact SVARS slots it consumes as initial Gauss-point history: quad JTYPE=1 reads SVARS(9..12), tri JTYPE=3 reads SVARS(7..9) and uses SVARS(7) only. F00 vs F01 differs ONLY in h-tokens (non-h slots maxabs diff 0.0 on all 26611 elements), but the tri part of that difference is a uniform factor 3.000000 (ht/3 -> ht) on 611/611 tri elements. That factor-3 is produced by the B0 operator missing-GP branch (orchestrator L693-695 / L733-735: donor_h_norm.get((eid,k),0.0) for k=1..3 against a single-GP tri dict), NOT by the clamp-vs-parent-max limiter distinction (on a 1-GP host both faithful operators return ht). Therefore EB_at_A0 = Y01-Y00 is entangled: intended quad limiter change + unintended triangular history correction that is a B0 operator defect fix. Scope: 611/26611 elements (2.30%), 611/104611 effective GP slots (0.584%), 215.7229 of 69850.03 history |delta| (0.3088%). F11 vs F10 differs ONLY in h-tokens (non-h diff 0.0 on all 22039 elements; HEAD and TAIL byte-identical; same phys mesh CB5DA6CB...); its tri contrast is the same B0-vs-B1 operator contrast (ratio B0/B1 min 0.2593865, median 0.9207371, max 1.1003219, 16 keys <0.5, 1 key >1, 1 key ==1) carrying the declared B0 tri-host defect at 10/430 tri GP slots (28.07% of tri B1 mass; 0.527% of B-delta) -> NO new confound introduced by the F10 preparation.",
+    "evidence_lines_uel_source": [
+      "f42_mixed_uel.for L28-38: phase-element SVARS mapping (1..4 GP d; 5..8 GP H; 9..12 GP H committed/trial; 13-14 d_avg; 15 g(d); 16 H_pt1; 17 E_frac; 18 psi_f).",
+      "f42_mixed_uel.for L248-262: initial-state import, only when KSTEP=1 and KINC<=1 (L249). JTYPE=1 (quad phase): DO KPT=1..4: SV_H_COMMITTED/TRIAL(PHYSIDX,KPT) = SVARS(8+KPT) (L251-254) -> SVARS(9),SVARS(10),SVARS(11),SVARS(12). JTYPE=3 (tri phase): DO KPT=1..3: SV_H_COMMITTED/TRIAL(PHYSIDX,KPT) = SVARS(6+KPT) (L256-259) -> SVARS(7),SVARS(8),SVARS(9).",
+      "f42_mixed_uel.for L335/L343/L346: quad phase HIST = SV_H_TRIAL(PHYSIDX,KPT); enters AMATRX as (E_GC/E_L0 + TWO*HIST)*N_VEC(I)*N_VEC(J) and RHS as CJAC*TWO*HIST*N_VEC(I).",
+      "f42_mixed_uel.for L623/L631/L634: tri phase HIST = SV_H_TRIAL(PHYSIDX,1) (single centroid GP); enters AMATRX as (E_GC/E_L0 + TWO*HIST)*N_TRI(I)*N_TRI(J) and RHS as CJAC*TWO*HIST*N_TRI(I).",
+      "f42_mixed_uel.for L527-531 (JTYPE=2 quad mech) and L798-802 (JTYPE=4 tri mech): HIST = SV_H_TRIAL(PHYSIDX,KPT or 1) and is raised to POS_M only if POS_M > HIST -> the deck history acts as a history floor.",
+      "f42_mixed_uel.for L380-383/L389 and L534-565: quad/mech write-back SVARS(9..12)=SV_H_TRIAL(PHYSIDX,1..4) -> quad re-read is idempotent.",
+      "f42_mixed_uel.for L637-638 & L662-668: tri write-back sets SVARS(7)=D_AVG, SVARS(8)=HIST, SVARS(9)=HIST (tri SVARS7 dual meaning) -> see open_runtime_question_svars7_re-read.",
+      "orchestrator case3_single_job_orchestrator.py sha256 18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1: L790-798 *USER ELEMENT ... VARIABLES=18 with data-line '3' (active DOF 3) -> one 18-value SV block per phase element (no IP data lines); L855-889 SOLUTION card layout (quad sv=[d,d,d,d,h1,h2,h3,h4,h1,h2,h3,h4,d,d,deg,h1,0,0]; tri sv=[d,d,d,0,h1,h1,h1,h1,h1,0,0,0,d,d,deg,h1,0,0]); L684-692 quad-host convex_clamp; L693-695 tri-host mean over range(1,4) with missing-key default 0.0 -> ht/3; L699-736 receiver-tri branch; L733-735 same tri mean range(1,4) -> ht/3."
+    ],
+    "deck_level_verification_this_operation": {
+      "decks_sha256": {
+        "F00": "705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E",
+        "F01": "3692B9A516613C508B6E7572EBFECB2A0E9533871056DC9F090EB2063BC6C2CD",
+        "F10": "5BDD4AF7B652AEC88628086ECA33FE1A23CBE0807D9A51A22D2D22FE3EC2876E",
+        "F11": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18"
+      },
+      "solution_cards": {"F00": "26611 = 26000 quad + 611 tri", "F01": "26611 = 26000 quad + 611 tri", "F10": "22039 = 21609 quad + 430 tri", "F11": "22039 = 21609 quad + 430 tri"},
+      "quad_layout_consistency: slots 5-8 == slots 9-12": {"F00": 26000, "F01": 26000, "F10": 21609, "F11": 21609},
+      "tri_all_h_slots_equal (5..9 and 16)": {"F00": 611, "F01": 611, "F10": 430, "F11": 430},
+      "F00_vs_F01": {
+        "non_h_slot_maxabs_diff_quad": 0.0,
+        "non_h_slot_maxabs_diff_tri": 0.0,
+        "n_elements_with_any_non_h_diff": 0,
+        "quad_consumed_slots_changed": "25993 / 26000",
+        "quad_consumed_maxabs_delta": 621.8372,
+        "quad_consumed_abs_delta_sum": 69634.3074,
+        "tri_consumed_slots_changed": "611 / 611",
+        "tri_ratio_F01_over_F00": {"min": 2.999999870132957, "median": 3.0, "max": 3.0000001331704573, "n": 611},
+        "tri_consumed_maxabs_delta": 202.16581,
+        "tri_consumed_abs_delta_sum_single_gp": 215.7229,
+        "tri_consumed_abs_delta_sum_deck_3_replicated_slots": 647.1687925797457,
+        "tri_share_of_consumed_history_delta": 0.003088,
+        "anchor_F00_tri_consumed_vs_ht_over_3_maxabs": 3.912760419666483e-06,
+        "anchor_F00_tri_consumed_vs_ht_maxabs": 202.16580826171875,
+        "anchor_F01_tri_consumed_vs_ht_maxabs": 1.7382812416144588e-06,
+        "anchor_F00_quad_consumed_vs_donor_hq_maxabs": 4.902343744106474e-05,
+        "anchor_F01_quad_consumed_vs_parentmax_maxabs": 4.3945312427240424e-05,
+        "head_sha256_equal": "0F6838D04DFF9DBAFC0BEFAB4E2097F7D1818C57CD133FB1E12E05F0E9FD5F36",
+        "tail_sha256_equal": "3CC9E968E3289FD4F6BBC25A9173E12D966EA409AB6C07F6D81A7D6F678E7754"
+      },
+      "F11_vs_F10": {
+        "non_h_slot_maxabs_diff_quad": 0.0,
+        "non_h_slot_maxabs_diff_tri": 0.0,
+        "n_elements_with_any_non_h_diff": 0,
+        "quad_consumed_slots_changed": "21608 / 21609",
+        "quad_consumed_maxabs_delta": 621.8372,
+        "quad_consumed_abs_delta_sum": 69076.87667094255,
+        "tri_consumed_slots_changed": "429 / 430",
+        "tri_ratio_F10_over_F11": {"min": 0.25938653949548923, "median": 0.9207370688058374, "max": 1.1003219190766775, "n": 430, "n_lt_0p5": 16, "n_gt_1": 1, "n_equal_1_within_1e-12": 1},
+        "tri_keys_with_B0_eq_B1_over_3_in_npz": 10,
+        "tri_keys_with_B0_eq_B1_over_3_in_deck_print_1e-9": [21646, 21661, 21674],
+        "tri_consumed_maxabs_delta": 202.16581,
+        "tri_consumed_abs_delta_sum_single_gp": 365.9634,
+        "tri_share_of_B_delta": 0.005269995190299871,
+        "tri_B1_mass_share_of_10_exact_third_keys": 0.2806665520401334,
+        "tri_global_peak_B1": 303.24871826171875,
+        "tri_global_peak_B0": 101.08290608723958,
+        "head_sha256_equal": "F1877409ACA47F66F214D9B359475163A20B2C31D4813F44C74ADCF348B14C17",
+        "tail_sha256_equal": "618C82ED9AD0953D6D671CAC4172F1B915AB88C435AED50F458CDF6626E2D5AB"
+      }
+    },
+    "corrections_to_this_record": [
+      "Tri key count: the F10_vs_F11 block states '430 tris x 2 layers, GP1 only, 860 keys' and contrast_gating says '10 of 860 tri GP slots'. Recomputed from P1_F11_transferred_fields.npz (sha256 7454BC0F...): h_B1_keys has 86866 entries = 21609 quads x 4 + 430 tris x 1, so n_tri_keys = 430 (the F11 deck SOLUTION block has exactly one 18-value card per physical element, 22039 cards, Layer-1 phase UEL only). All sums and shares quoted in this record (tri_B1_sum 1080.4616855527106, tri_B0_sum 714.4982896576272, 10 exact-third keys, 28.0667% mass share, 0.527% delta share, ratio stats) reproduce exactly on the 430-key array. Only the stated key count / layer description is wrong; no number or verdict changes.",
+      "The A0 tri delta share 0.3088% is per effective tri Gauss point (one per tri); the deck replicates the same value into SVARS(7),(8),(9),(16) but the tri operator uses SV_H_TRIAL(PHYSIDX,1) = SVARS(7) only -> do not sum the three trivially-replicated slots as independent GPs (that would give 0.92%)."
+    ],
+    "open_runtime_question_svars7_re_read": "JTYPE=3 writes SVARS(7)=D_AVG (L662) while the initial-state import reads SVARS(6+KPT), KPT=1..3 (L257-258) whenever KSTEP=1 and KINC<=1. If Abaqus re-passes UEL-updated SVARS on a second UEL call within the same increment (KSTEP=1, KINC=1), a tri element would load SV_H_TRIAL(PHYSIDX,1)=D_AVG instead of the deck history. Offline inspection cannot settle Abaqus' pass-by-value convention. Same UEL and same layout in all four cells -> shared, NOT a between-cell confound. Zero-PBS post-solve check: read the companion-UMAT STATEV(2) (= SV_H_TRIAL(PHYSIDX,NPT), UEL L894) at Step-1 increment 1 and compare it with the deck h1 at tri SVARS(7).",
+    "pbs_consumed_by_this_append": 0,
+    "companion_addendum": "results/validation/case3_orchestration/agent2_factorial/P1_FACTORIAL_EFFECTIVE_HISTORY_COMPARABILITY_ADDENDUM.json"
+  }
 }

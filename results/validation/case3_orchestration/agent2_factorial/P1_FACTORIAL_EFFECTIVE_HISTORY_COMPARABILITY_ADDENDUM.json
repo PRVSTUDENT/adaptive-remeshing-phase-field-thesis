@@ -1,0 +1,161 @@
+{
+ "record": "P1_FACTORIAL_EFFECTIVE_HISTORY_COMPARABILITY_ADDENDUM_AGENT2",
+ "operation_id": "P1_FACTORIAL_EFFECTIVE_HISTORY_COMPARABILITY_V1",
+ "priority": "P1",
+ "scope": "Offline only: 0 PBS, 0 datachecks, 0 solves, 0 SSH, 0 Abaqus, no PAD/HPC access. Read-only on all other agents' files. Writes: this new addendum file + one appended top-level block ('uel_effective_consumption_verdict') in EFFECTIVE_HISTORY_COMPARABILITY_AUDIT.json (same directory, no existing field altered). No commit, no PAD publication. Companion prior records read: F00_COMPARABILITY_AUDIT.json, F01_F10_PREPARATION_RECORD.json, FACTORIAL_DEFINITIONS.json, COMPARISON_TODAY.json, semantic_diff_F00_vs_F01.txt, semantic_diff_F11_vs_F10.txt; review handoffs HND-C22R-C07B45K-20261215-001 and HND-C22R-C07RECON-20261215-001.",
+ "verdict": {
+  "F00_vs_F01_effective_history": "CONFOUND_FOUND",
+  "F11_vs_F10_effective_history": "NO_CONFOUND",
+  "overall": "CONFOUND_FOUND",
+  "statement": "Frozen UEL f42_mixed_uel.for (CE8D5EDC..., 5 copies hash-identical incl. the F11 final_runtime_v2 copy) imports initial Gauss-point history only at KSTEP=1, KINC<=1 (L248-262): quad JTYPE=1 reads SVARS(9..12) (L252-253, SVARS(8+KPT), KPT=1..4), tri JTYPE=3 reads SVARS(7),(8),(9) (L257-258, SVARS(6+KPT)) and the tri operator uses SV_H_TRIAL(PHYSIDX,1) = SVARS(7) only (L623). The deck writes exactly those slots as h. Verified on the decks: F00-vs-F01 differs ONLY in h-tokens (non-h slots maxabs 0.0 over all 26611 elements; HEAD and TAIL byte-identical), but on the 611 tri elements the consumed slot changes from ht/3 to ht with ratio 2.9999999..3.0000001 (median 3.0, n=611). That factor 3 is the B0 operator's missing-GP branch (orchestrator L693-695 / L733-735: donor_h_norm.get((eid,k),0.0) over k=1..3 on a single-GP tri dict), i.e. a B0 defect fix, not the clamp-vs-parent-max limiter change (both faithful operators return ht on a 1-GP host). => EB_at_A0 = Y01-Y00 is entangled: intended quad limiter contrast + unintended triangular history correction. F11-vs-F10 differs ONLY in h-tokens too (non-h 0.0 over 22039 elements; HEAD/TAIL identical; same phys mesh CB5DA6CB...), and its tri contrast is the genuine B0-vs-B1 operator contrast (ratio min 0.2593865, median 0.9207371, max 1.1003219; 16 keys <0.5, 1 key >1, 1 key ==1) with the declared B0 tri-host defect inherited at 10/430 tri GP slots -> no confound introduced by the F10 prep.",
+  "scope_of_confound": {
+   "elements": "611 / 26611 (2.30%) at A0; 0 / 26000 quads affected by any representation artefact (quad change is the intended limiter change)",
+   "effective_gp_slots": "611 / 104611 (0.584%)",
+   "history_delta_mass": "215.7229 / 69850.03 (0.3088%) at A0; tri B-delta share 0.527% at A1",
+   "why_not_dismissible": "mass share is not mechanical importance: the tri peak 303.2487 (A0) sits at the 99.89th percentile of all GP H values, and its A0 value is exactly ht while the deck-ceiling counterpart was ht/3; tri-split reporting is mandatory and tri metrics are peak-driven."
+  }
+ },
+ "uel_effective_consumption_evidence": {
+  "uel_source": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+  "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "uel_bytes": 29722,
+  "all_uel_copies_identical": [
+   "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+   "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for",
+   "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/f42_mixed_uel.for",
+   "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime/f42_mixed_uel.for",
+   "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime_v2/f42_mixed_uel.for"
+  ],
+  "sv_block_convention": "*USER ELEMENT ... VARIABLES=18 with data-line '3' (active DOF 3, orchestrator L790) -> one 18-value SV block per phase element; deck carries one 18-value card per physical element (26611 for C21-based F00/F01, 22039 for F11-based F10/F11) -> SVARS(1..18) in the UEL is that single block; the quad element packs its 4 internal Gauss points inside it (SVARS(1..4) d_GP1..4; 5..8 and 9..12 H_GP1..4; 13-14 d_avg; 15 g(d); 16 H_1; 17-18 energies).",
+  "quad_history_consumed_1based_SVARS": [9, 10, 11, 12],
+  "tri_history_consumed_1based_SVARS": [7, 8, 9],
+  "tri_gp_used": "SVARS(7) only (SV_H_TRIAL(PHYSIDX,1), f42 L623/L631/L634)",
+  "how_history_enters_the_solve": "phase AMATRX term (E_GC/E_L0 + TWO*HIST)*N(x)N and RHS CJAC*TWO*HIST*N(x) (quad L343/L346; tri L631/L634); mechanical elements raise H only if POS_M > HIST (quad L527-531, tri L798-802), so the deck value acts as a history floor on the first increment.",
+  "exact_lines": [
+   "f42_mixed_uel.for L28-38 header SVARS mapping (phase); L40-50 (mechanical).",
+   "f42_mixed_uel.for L249: 'IF (KSTEP .EQ. 1 .AND. KINC .LE. 1) THEN'.",
+   "f42_mixed_uel.for L252-253: SV_H_COMMITTED/TRIAL(PHYSIDX,KPT) = SVARS(8+KPT), KPT=1..4 (quad).",
+   "f42_mixed_uel.for L257-258: SV_H_COMMITTED/TRIAL(PHYSIDX,KPT) = SVARS(6+KPT), KPT=1..3 (tri).",
+   "f42_mixed_uel.for L335 / L343 / L346: quad phase HIST=SV_H_TRIAL(PHYSIDX,KPT) in AMATRX/RHS.",
+   "f42_mixed_uel.for L623 / L631 / L634: tri phase HIST=SV_H_TRIAL(PHYSIDX,1) in AMATRX/RHS.",
+   "f42_mixed_uel.for L527-531, L798-802: mechanical history floor update HIST := max(HIST, POS_M).",
+   "f42_mixed_uel.for L380-383: quad write-back SVARS(9..12)=SV_H_TRIAL(PHYSIDX,1..4) (quad re-read idempotent).",
+   "f42_mixed_uel.for L637-638 and L662-668: tri write-back SVARS(7)=D_AVG, SVARS(8)=HIST, SVARS(9)=HIST (tri SVARS7 dual meaning).",
+   "orchestrator (sha256 18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1) L694-695 and L733-735: gp_h = [donor_h_norm.get((best_eid,k),0.0) for k in range(1,4)]; h_val = max(0.0, sum(gp_h)/max(1,len(gp_h))) -> ht/3 for a single-GP tri host.",
+   "orchestrator L684-692: quad-host convex_clamp interpolation (B0 on A0 same mesh = identity at GP locations).",
+   "orchestrator L855-889: SOLUTION layout quad [d,d,d,d,h1,h2,h3,h4,h1,h2,h3,h4,d,d,deg,h1,0,0]; tri [d,d,d,0,h1,h1,h1,h1,h1,0,0,0,d,d,deg,h1,0,0]."
+  ]
+ },
+ "deck_level_verification": {
+  "recipe": "parse each *INITIAL CONDITIONS, TYPE=SOLUTION card (3 lines, 18 floats); 0-based indices: quad consumed = [8,9,10,11], tri consumed = [6,7,8] (1-based SVARS 9..12 and 7..9); non-h indices = [0,1,2,3,12,13,14,16,17]; tri/quads assigned by element-id membership from the C21 donor NPZ (t_eids/q_eids, 611/26000) and the F11 phys file (430/21609).",
+  "decks_sha256": {
+   "F00": "705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E",
+   "F01": "3692B9A516613C508B6E7572EBFECB2A0E9533871056DC9F090EB2063BC6C2CD",
+   "F10": "5BDD4AF7B652AEC88628086ECA33FE1A23CBE0807D9A51A22D2D22FE3EC2876E",
+   "F11": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18",
+   "phys_F11": "CB5DA6CBE74A6E3E2402DA22BF16543EFFE9ED89441C7DDE6140ABE28E0CA7E7",
+   "donor_npz": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6"
+  },
+  "F00_vs_F01": {
+   "solution_cards": "26611 = 26000 quad + 611 tri (both decks)",
+   "non_h_slot_maxabs_diff": {"quad": 0.0, "tri": 0.0, "n_elements_with_any_non_h_diff": 0},
+   "quad_slots_5_8_equal_9_12": "26000 / 26000 (both decks)",
+   "tri_all_h_slots_equal": "611 / 611 (both decks)",
+   "quad_consumed_changed": "25993 / 26000 (7 elements have all 4 GP equal to their max -> no change); 75814 / 104000 GP slots changed (72.90%)",
+   "quad_consumed_maxabs_delta": 621.8372,
+   "quad_consumed_abs_delta_sum": 69634.3074,
+   "tri_consumed_changed": "611 / 611",
+   "tri_consumed_ratio_F01_over_F00": {"min": 2.999999870132957, "median": 3.0, "max": 3.0000001331704573, "n": 611},
+   "tri_consumed_maxabs_delta": 202.16581,
+   "tri_consumed_abs_delta_sum": {"single_gp": 215.7229, "deck_3_replicated_slots": 647.1687925797457},
+   "tri_share_of_consumed_history_delta": 0.003088,
+   "anchors": {
+    "F00_tri_consumed_vs_ht_over_3_maxabs": 3.912760419666483e-06,
+    "F00_tri_consumed_vs_ht_maxabs": 202.16580826171875,
+    "F01_tri_consumed_vs_ht_maxabs": 1.7382812416144588e-06,
+    "F00_quad_consumed_vs_donor_hq_maxabs": 4.902343744106474e-05,
+    "F01_quad_consumed_vs_parentmax_maxabs": 4.3945312427240424e-05
+   },
+   "head_tail": {"head_equal": true, "head_sha256": "0F6838D04DFF9DBAFC0BEFAB4E2097F7D1818C57CD133FB1E12E05F0E9FD5F36", "tail_equal": true, "tail_sha256": "3CC9E968E3289FD4F6BBC25A9173E12D966EA409AB6C07F6D81A7D6F678E7754"}
+  },
+  "F11_vs_F10": {
+   "solution_cards": "22039 = 21609 quad + 430 tri (both decks)",
+   "non_h_slot_maxabs_diff": {"quad": 0.0, "tri": 0.0, "n_elements_with_any_non_h_diff": 0},
+   "quad_slots_5_8_equal_9_12": "21609 / 21609 (both decks)",
+   "tri_all_h_slots_equal": "430 / 430 (both decks)",
+   "quad_consumed_changed": "21608 / 21609",
+   "quad_consumed_maxabs_delta": 621.8372,
+   "quad_consumed_abs_delta_sum": 69076.87667094255,
+   "tri_consumed_changed": "429 / 430 (1 key identical)",
+   "tri_consumed_ratio_F10_over_F11": {"min": 0.25938653949548923, "median": 0.9207370688058374, "max": 1.1003219190766775, "n": 430, "n_lt_0p5": 16, "n_gt_1": 1, "n_eq_1_within_1e-12": 1},
+   "tri_keys_B0_eq_B1_over_3": {"in_npz_arrays": 10, "in_deck_printed_tokens_at_1e-9": [21646, 21661, 21674], "mass_share_of_tri_B1": 0.2806665520401334},
+   "tri_global_peak": {"key": [21968, 1], "B1": 303.24871826171875, "B0": 101.08290608723958, "ratio": 0.3333333333333333, "is_one_of_the_10_exact_third_keys": true},
+   "tri_exact_third_keys": [[21646, 1], [21651, 1], [21661, 1], [21674, 1], [21723, 1], [21795, 1], [21815, 1], [21863, 1], [21968, 1], [21986, 1]],
+   "tri_consumed_maxabs_delta": 202.16581,
+   "tri_consumed_abs_delta_sum": {"single_gp": 365.9634, "deck_3_replicated_slots": 1097.8902875841634},
+   "tri_share_of_B_delta": 0.005269995190299871,
+   "head_tail": {"head_equal": true, "head_sha256": "F1877409ACA47F66F214D9B359475163A20B2C31D4813F44C74ADCF348B14C17", "tail_equal": true, "tail_sha256": "618C82ED9AD0953D6D671CAC4172F1B915AB88C435AED50F458CDF6626E2D5AB"}
+  }
+ },
+ "correction_to_prior_record": [
+  "EFFECTIVE_HISTORY_COMPARABILITY_AUDIT.json F10_vs_F11 block quotes '430 tris x 2 layers, GP1 only, 860 keys' and contrast_gating quotes '10 of 860 tri GP slots'. Recomputed: P1_F11_transferred_fields.npz h_B1_keys has 86866 entries = 21609*4 + 430*1, so n_tri_keys = 430; the F11 deck SOLUTION block has exactly 22039 cards (one per physical element, Layer-1 phase UEL only), not 44078. All sums/shares in that record (tri_B1_sum 1080.4616855527106, tri_B0_sum 714.4982896576272, 10 exact-third keys, 28.0667%, 0.5269995%, ratio stats) reproduce exactly on the 430-key array -> only the key-count/layer wording is wrong; no number or verdict changes.",
+  "The 0.3088% A0 tri delta share is per effective tri Gauss point; the deck replicates the same value in SVARS(7),(8),(9),(16) but the tri operator uses SVARS(7) only -> do not sum the three replicated consumed slots (that would give 0.92%)."
+ ],
+ "contrasts_interpretable_after_F11_solve": {
+  "Y00_F00": "AVAILABLE (consumed historical solve, FAIL: Hold RF2 0.036442842334508896 kN at u2 0.2718000113964081 vs gate [0.4345087, 0.4802465], -92.03%)",
+  "Y11_F11": "PENDING (deck 13750172..., DC PASS 1428701, solve not run; after runtime acceptance it is a solved cell)",
+  "legitimate_with_Y00_Y11_only": {
+   "cell_level": "F11 pre-registered gate outcome: Hold RF2 within +-5% of donor 0.4573776 kN; energies from ODB fields under abaqus python (E_fr explosion ~4.6 kNmm = pre-registered FAIL signature); crack front; within-cell healing. Cell result, NOT a contrast.",
+   "JOINT_diagonal": "Y11 - Y00 = EA + EB (exact algebraic identity; no attribution possible; carries B's tri-defect embedded).",
+   "NOT_computable": ["EA", "EB", "EAB_dod", "EAB", "EA_at_B0 (Y10-Y00)", "EA_at_B1 (Y11-Y01)", "EB_at_A0 (Y01-Y00)", "EB_at_A1 (Y11-Y10)"]
+  },
+  "legitimate_with_Y00_Y11_Y10": {
+   "EB_at_A1": "Y11 - Y10: legitimate, same F11 mesh phys CB5DA6CB..., same recip_d/u, same controls; only GP-history tokens differ (HEAD/TAIL identical, non-h 0.0). Production-operator effect at the remeshed configuration. Carries the declared B0 tri-host defect at 10/430 tri GP slots (28.07% of tri B1 mass, 0.527% of B-delta); report with mandatory quad/tri split.",
+   "EA_at_B0": "Y10 - Y00: legitimate mesh/remesh effect under the production B0 operator (both cells B0; tri populations differ 611 vs 430 so tri statistics stay distributional).",
+   "JOINT": "Y11 - Y00 = EA + EB still available; EA/EB averages and EAB still NOT computable."
+  },
+  "legitimate_with_Y00_Y11_Y10_Y01": {
+   "EA": "[(Y10-Y00)+(Y11-Y01)]/2 -- not tri-representation-confounded: at each B level both cells carry the same B operator (B0 at A0/A1; B1 = ht at A0 and A1).",
+   "EB": "[(Y01-Y00)+(Y11-Y10)]/2 -- CONFOUND_FOUND at the A0 half (611 tri elements, factor 3, 0.31% of |delta| mass) and B0 tri-host defect inherited at the A1 half (10/430 tri GP slots, 28.07% of tri B1 mass). Report split quad/tri and label as production-operator contrast, not limiter-only.",
+   "EAB_dod": "Y11-Y10-Y01+Y00; EAB = EAB_dod/2 (naming mandatory); contains the between-A difference of the tri-defect effect -> interpret with tri split."
+  }
+ },
+ "minimum_additional_numerical_experiment": {
+  "answer": "Minimum = ONE additional cell: F10 (A1B0), deck already manifest-ready (5BDD4AF7B652AEC88628086ECA33FE1A23CBE0807D9A51A22D2D22FE3EC2876E). It is the only single cell that turns the pending F11 solve from a joint A+B number into two named factorial contrasts, because F10 is F11's bit-exact single-variable partner (same phys CB5DA6CB..., HEAD/TAIL identical, non-h tokens 0.0; only GP-history values differ).",
+  "yields": ["EB_at_A1 = Y11 - Y10 (production history operator effect on the remeshed geometry)", "EA_at_B0 = Y10 - Y00 (mesh effect under the production operator)", "both still need F00 (consumed); full EA/EB/EAB need F01 as well"],
+  "full_2x2_minimum": "Add F01 (A0B1, deck 3692B9A5..., verbatim clone of consumed F00 deck with only h-tokens rewritten) = 2 additional cells beyond F11. Then EA, EB, EAB_dod, EAB are computable.",
+  "tri_confound_option": "Only if the thesis estimand is a defect-free 'limiter-only' EB: add ONE optional cell F01b (F01 with the 611 tri tokens kept at ht/3) -> measures T_effect = Y01 - Y01b directly. Under the production-operator estimand (B0 as deployed vs B1) this is NOT required: the tri-host defect is part of B0 and must be reported (quad/tri split + declared), not removed by extra solves. A T-balanced A1 arm (F10b/F11b) is NOT justified.",
+  "cost_estimate_only": {
+   "pbs_per_additional_cell": "1 fresh datacheck + 1 solve (separate Decision-A envelope; C3_FACTORIAL_EXECUTION_PROPOSAL.json envelope: cpus=1, memory<=16 GB, walltime_h<=2, queue entry_imfdfkmq, serial, 0 automatic retries)",
+   "datacheck_observed_wallclock_same_campaign": "21 s (C07 DC 1428732) / 23 s (B45K DC 1428728) -> ~1 min per DC",
+   "solve_wallclock": "not yet observed in the P1 set (0 solves executed); per-solve cap <=2 h by envelope",
+   "totals": {"F11_solve": "already prepared and covered by the existing allowance (not an additional experiment)", "option_A_F10": "2 additional PBS jobs (1 DC + 1 solve)", "option_B_full_2x2_F10_plus_F01": "4 additional PBS jobs (2 DC + 2 solves)", "optional_F01b": "+2 PBS jobs"},
+   "datacheck_risk_note": "F01 is a token clone of the historically solved F00 deck (705430A5...) and F10 is produced by the same assembler that produced the DC-PASSING F11 deck, so DC passes are expected -- but each cell still requires its own DC by policy (no substitution).",
+   "pbs_requested_or_run_by_this_operation": 0
+  }
+ },
+ "open_runtime_question_zero_pbs_check": {
+  "question": "f42_mixed_uel.for L662 writes SVARS(7)=D_AVG for tri elements, while the initial-state import (L257-258) reads SVARS(6+KPT), KPT=1..3 whenever KSTEP=1 and KINC<=1. If Abaqus re-passes UEL-updated SVARS on a second UEL call within KSTEP=1/KINC=1, a tri element would load SV_H_TRIAL(PHYSIDX,1)=D_AVG instead of the deck history. Offline inspection cannot settle Abaqus' pass-by convention.",
+  "why_not_a_confound": "same UEL, same tri layout and same tri count logic in all four cells -> shared effect, not a between-cell difference.",
+  "recommended_check": "post-solve, from the F11 ODB at Step-1 increment 1: read companion-UMAT STATEV(2) (= SV_H_TRIAL(PHYSIDX,NPT), UEL L894) on a few tri companion elements (CPE3) and compare with the deck h1 in tri SVARS(7). Zero extra PBS (same ODB). Do this before quoting any tri-split history claim."
+ },
+ "limitations": [
+  "No solver was run; UEL consumption is established by source reading + deck parse-back, not by a runtime trace.",
+  "The 18-value-per-element SV block convention (NVARS x 1 Abaqus integration point; the UEL packs 4 internal quad GPs inside it) is inferred from the *USER ELEMENT block (VARIABLES=18, data-line '3' = active DOF 3 per orchestrator L790), the 18-value card format, and the reported F11 datacheck PASS 1428701; Abaqus could not be re-invoked offline.",
+  "The identification of 10 tri-host slots (B0 == B1/3) is value-based (NPZ exact 1e-9; deck print leaves 3 exact at 1e-9); the orchestrator NPZ does not record host element provenance.",
+  "All history statements are about the transferred TRIAL-PROXY representation (donor SDV2 terminal frame), never committed-history validation.",
+  "No PAD/HPC/Abaqus access; nothing in this addendum authorizes, requests or schedules PBS."
+ ],
+ "evidence_hashes_this_operation": {
+  "EFFECTIVE_HISTORY_COMPARABILITY_AUDIT.json_prior_sha256": "B70447D3C88E1F603BB041CC88881195F99C013DBDC5F3C613AA7F4F1C327B83",
+  "F00_COMPARABILITY_AUDIT.json_sha256": "BD443023F91ADF7A21175EB9207C1C51FF6166F64658448AF36EA00E50CFF9D6",
+  "F01_F10_PREPARATION_RECORD.json_sha256": "3128C0DD7612E179441CC2F769772F37F171C098A11857E92830C43AC9B1D2CD",
+  "FACTORIAL_DEFINITIONS.json_sha256": "8B51F1A950A740AA82E9F9B3ED0A6114AC0C6D4BFD12B0E12C7548AFC136E88A",
+  "COMPARISON_TODAY.json_sha256": "BE895678FD15BCEBA50FDACF82C7CBDF1219ED8CA44C795660E0C6D8A7D80CC0",
+  "generate_f01_f10_inputs.py_sha256": "C405F6314674E2CFB9C015A34B724CD1A9FBEDCAD769B3197E210A5D6BD4F07B",
+  "orchestrator_290_sha256": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1",
+  "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "npz_F11_sha256": "7454BC0F8770890520A702CDD54D41E6C3CAB4865E333CCAFFC079192EC547EA",
+  "npz_F10_sha256": "5AE0635A543B37DC58F98E97F2B5B570D8A6D9C9B0A504A893417F6A8E70C779"
+ }
+}

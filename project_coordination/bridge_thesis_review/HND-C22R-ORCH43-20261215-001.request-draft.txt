@@ -1,0 +1,48 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH43-20261215-001",
+ "evidence_summary": {
+  "a6_decomposition": "A6_HOLD_FORWARD_DECOMPOSITION_PROPOSAL.json (sha FB4E9BC1B1FF6580DD5BA908BB2DC693AF09CA8D541A76D847B93009FC293FEC) + report (sha 84D166844838550B1BE9117B077B82526C890C4341A06E8DF151A50BCEF843C2): hold-only deck feasible: keep C07 deck L1-114495 verbatim, insert '*RESTART, WRITE, FREQUENCY=0' after L114495, keep L114496 *END STEP, delete Step-2 L114497-114513 (preview sha 7CB9E80D..., scratchpad only). Forward restart deck (blocked) would be *RESTART, READ, STEP=1 + C07 L114497-114513 with L114510 SDV output trimmed to S, EVOL, SDV (preview sha 36E368EB...). Frozen-UEL accounting: hold DC + hold SOLVE only (forward cannot exist); if a restart-aware UEL is qualified: hold DC, hold SOLVE, forward DC, forward SOLVE = 4 launches / 2 solves per cycle; generalised C00 = 36 launches (not authorised). Blockers: BLK-A6-01 restart-aware UEL decision; BLK-A6-02 controller hold->forward chain (Agent 3); BLK-A6-03 triangle SDV map/extractor (Agent 5).",
+  "a6_finding": "A6_C07_RESTART_FEASIBILITY_EVIDENCE.json (sha 8C31BDD55CDB77434F7AFEC15DD1594720F479F2C1BE857C9FF47FC0E75F75B9): frozen f42_mixed_uel.for (CE8D5EDC, 29,722 B, 785 lines) keeps all irreversibility state (SV_H_COMMITTED/TRIAL, phase, energies) only in COMMON /CB_STATE_TRANS/; UEXTERNALDB(LOP=0) zeroes the arrays at start of EVERY analysis (L88-101); LRESTART is declared but never used; the only SVARS->H reload is 'IF (KSTEP .EQ. 1 .AND. KINC .LE. 1)' (L248-262: quad H<-SVARS(9..12), tri H<-SVARS(7..9)). An Abaqus *RESTART, READ continuation runs its first new step as Step 2 (KSTEP=2), so H stays 0 and path-maximum history is lost (local healing permitted). Nodal u and d are carried by the restart database; only the UEL-private H is lost. Triangle SDV layout asymmetry: init reads SVARS 7-9 but write path stores d_avg in SVARS(7) (H in 8/9/16). Corroborated by docs/validation/F1752_CASE2_CONTINUATION_PREFLIGHT_REPORT.md section 2 on identical hash. Coordinator spot-check confirmed LOP=0 zeroing and the KSTEP==1 .AND. KINC<=1 gate in the UEL source.",
+  "hashes": {
+   "a6_decomposition_proposal": "FB4E9BC1B1FF6580DD5BA908BB2DC693AF09CA8D541A76D847B93009FC293FEC",
+   "a6_report": "84D166844838550B1BE9117B077B82526C890C4341A06E8DF151A50BCEF843C2",
+   "a6_restart_feasibility": "8C31BDD55CDB77434F7AFEC15DD1594720F479F2C1BE857C9FF47FC0E75F75B9"
+  },
+  "pinned_base": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/74666353b55ff8be0399169475ca9da5f16e85c7/",
+  "state": "0 PBS consumed; frozen CE8D5EDC untouched; no existing files modified; Agent 1 (C07 current transfer + hold gate), Agent 3 (standalone SOLVE binding), Agent 4 (B45K forward solve), Agent 2 (factorial), Agent 5 (campaign engine) still running in parallel. ORCH42-07 ledger reconciliation for C02-C06 was committed (1fa659dce); ORCH42-01 verification committed (5bfb803a1)."
+ },
+ "execution_accounting": {
+  "automatic_retries": 0,
+  "b45k_forward_allowance_consumed": 0,
+  "c07_forward_allowance_consumed": 0,
+  "new_pbs_consumed_this_handoff": 0
+ },
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "iteration": 43,
+ "operation_id": "independent_review",
+ "preserved_constraints": {
+  "H15": "UNCHANGED",
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_modified": false,
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED"
+ },
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Decision B on the Agent 6 restart-feasibility finding (frozen CE8D5EDC loses committed H on *RESTART, READ) and Decision on whether to authorize (offline preparation and independent review only, 0 PBS, frozen CE8D5EDC preserved) a minimally restart-aware UEL variant as described in A6_HOLD_FORWARD_DECOMPOSITION_PROPOSAL.json, or to direct an alternative. Also confirm the hold-only deck derivation and whether it may be prepared for qualification. No PBS requested. Master goal OPEN.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Decision B on the restart-feasibility finding and decision whether to authorize (offline only, 0 PBS) preparation and independent review of a minimally restart-aware UEL variant (LRESTART branch in UEXTERNALDB + one-shot reload using the write SDV layout: quad SVARS 9-12, tri 8/9/16), without altering frozen CE8D5EDC; and any correction to the hold/forward decomposition plan.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "Agent 6 finds Abaqus *RESTART, READ continuation with frozen CE8D5EDC loses the UEL-private committed history H because LOP=0 zeroes COMMON state and the SVARS->H reload is gated on KSTEP==1 .AND. KINC<=1 (new step = Step 2). Documented in source; not live-tested on Abaqus. Means clarification-2 separate hold+restart route is blocked pending a restart-aware UEL revision decision.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "A6_RESTART_FEASIBILITY_FINDING_AND_DECISION_REQUEST",
+ "reviewed_commit": "74666353b55ff8be0399169475ca9da5f16e85c7",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1"
+}
