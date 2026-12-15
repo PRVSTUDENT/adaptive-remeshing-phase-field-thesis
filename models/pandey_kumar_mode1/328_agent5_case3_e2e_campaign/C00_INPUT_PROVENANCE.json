@@ -1,0 +1,24 @@
+{
+ "record": "A5_C00_INPUT_PROVENANCE",
+ "task_id": "CASE3_METHOD_C_END_TO_END_AUTOMATED_RUN_V1",
+ "question": "Which deck is the authenticated original coarse-mesh configuration for a fresh campaign start?",
+ "lineage_sha256": {
+  "308_method_c_case3_stage_n_hpc_ready/PK_C3_STAGE_N1_C0_CONSTR.inp": "EBCB3498653B0E3A9560F0C24486418B4A2B07C0AA4321CCE2A5D433680CA8C4",
+  "309_method_c_case3_stage_n_hpc_hardened/PK_C3_STAGE_N1_C0_CONSTR.inp": "6E4050BA1D56250FCB681AE13411D9ED2331FE0B9E7C35D7052EF44CAB305BA0",
+  "310_method_c_case3_stage_n1_hpc_closure/PK_C3_STAGE_N1_C0_CONSTR.inp": "0ECB8D1FABE9E30BCCA4C5773DE1C327E93C82803BC951272280CF0197F257E6",
+  "311_r1_method_c_case3_university_workstation_portable/input/PK_C3_STAGE_N1_C0_CONSTR.inp": "359A50827C72BCB852CE682737BD61084560F800B5745C00D6C77C13126F673B",
+  "311_method_c_case3_university_workstation_portable/input/PK_C3_STAGE_N1_C0_CONSTR.inp": "359A50827C72BCB852CE682737BD61084560F800B5745C00D6C77C13126F673B"
+ },
+ "selected_candidate": {
+  "path": "models/pandey_kumar_mode1/311_r1_method_c_case3_university_workstation_portable/input/PK_C3_STAGE_N1_C0_CONSTR.inp",
+  "sha256": "359A50827C72BCB852CE682737BD61084560F800B5745C00D6C77C13126F673B",
+  "status": "CANDIDATE_REQUIRES_INDEPENDENT_AUTHENTICATION",
+  "reason": "Latest in-repo R1 portable C00 deck (byte-identical to 311 base copy); earlier 308/309/310 hashes differ by successive corrections and are ancestors, not current."
+ },
+ "not_established": [
+  "No independent proof that PK_C3_STAGE_N1_C0_CONSTR.inp equals the ORIGINAL undeformed coarse mesh rather than a corrected derivative.",
+  "Exact initial donor-state provenance (damage/history zero-init) not yet audited.",
+  "F1852 marking path on this deck not yet executed or audited in this operation."
+ ],
+ "rule": "Do not initialize from C06/C07. Campaign start uses this C00 candidate only after independent authentication; no PBS is consumed by this record."
+}

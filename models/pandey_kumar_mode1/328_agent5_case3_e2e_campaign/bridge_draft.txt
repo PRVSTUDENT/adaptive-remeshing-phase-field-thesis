@@ -1,0 +1,33 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-A5E2E-20261214-001",
+ "evidence_summary": {
+  "accounting": "0 PBS consumed by Agent 5 offline work. HOLD_AT_V3, CE8D5EDC, Method A/F1852, H15, job 1424916, thresholds preserved; Agents 1-4 untouched.",
+  "hashes": {
+   "campaign_engine_sha256": "EECB75636A270B62A7FB6B76678C24E1AC98C4021AB954F7E3D48CAF8506D472",
+   "envelope_proposal_sha256": "41C2EFE85BE626B3D54FA3E4718B776430854E087A5AC9DEAED521299D0068BE"
+  },
+  "offline_qualification": "campaign_engine.py reuses 312 Case3SequentialCampaignController by injection and adds: finite envelope (refuses unbounded/parallel; cpus must be 1 for frozen UEL), append-only once-only ledger, atomic checkpointed state machine, blocking/nonblocking/unknown classification, resume-without-repeating-consumed-jobs. 10/10 unittest pass (SYNTHETIC mocked boundaries, NOT physical evidence).",
+  "envelope_proposal": "8 cycles, 8 datachecks, 8 solves, 16 total PBS, 1 CPU/16 GB/8 h per job, 96 h campaign. Justified by measured costs (C03 solve 1483 s; B45K DC <=2h; historical 60-cycle Method C 72,944 s/61 jobs).",
+  "serial_constraint": "Frozen CE8D5EDC is single-rank: multi-CPU means concurrent independent jobs or parallel offline prep, never multi-rank MPI. per_job_cpus enforced = 1.",
+  "existing_controller_capability": "mode1_execution_gate validates each batch max_submissions 1-2 per-job once-only; Case3SequentialCampaignController prepares cycles with tracker gates + PBS budget but LIVE_N3_N5_ENABLED=False. Smallest compatible change (if needed): envelope-scoped reservation set so each cycle consumes from the finite envelope without per-job round-trip; no gate weakening.",
+  "decisions_separated": "Request (A) authorization for the exact finite automated campaign envelope after offline qualification; (B) acceptance of the offline qualification package; (C) NOT claimed, master OPEN."
+ },
+ "executor_model": "muse-ember-1.1",
+ "operation_id": "independent_review",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Verify hashes and offline tests independently; rule on Decision B (offline package) and Decision A (exact finite envelope for automated C00->severance campaign, reusable base PK_C3_STAGE_N1_C0_CONSTR.inp, UEL CE8D5EDC, no future-corridor seeding); master OPEN. Return exactly one json-fenced JSON with correlation_id, protocol, decision APPROVE|REJECT|INSUFFICIENT_EVIDENCE, decision_B_offline_package ACCEPT|REJECT|INSUFFICIENT_EVIDENCE, decision_A_campaign_envelope GRANT|DENY, master_goal_status OPEN, findings [], next_operation.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Decision B on the offline orchestrator (10/10 synthetic tests, 0 PBS) and Decision A on a finite 8-cycle/16-PBS envelope; no execution this turn. Master OPEN regardless.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "Orchestrator tested only with mocks; live continuation across cycles unproven; 312 live N3-N5 disabled; post-peak fixed reference unqualified beyond 0.050 mm.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "DECISION_AB_E2E_CAMPAIGN_ENVELOPE_REVIEW",
+ "reviewed_commit": "18ada387f",
+ "task_id": "CASE3_METHOD_C_END_TO_END_AUTOMATED_RUN_V1"
+}
