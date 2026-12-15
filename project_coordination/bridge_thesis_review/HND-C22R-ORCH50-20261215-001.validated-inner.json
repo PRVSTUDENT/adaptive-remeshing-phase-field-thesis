@@ -1,0 +1,440 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ORCH50-20261215-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "9c6765de013da7f86a27ea3d8be0a9420078ed95",
+  "iteration": 50,
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Approve the reported execution of the previously authorized B45K deployment and single submission, subject to authentic receipt reconciliation. The B45K fixed-reference job has reportedly reached the scheduler as 1428866.mmaster02. No additional B45K submission is authorized. C07 cannot presently advance because the common-coordinate irreversibility audit demonstrates substantial violations of the registered damage criterion, independently of the corrected triangle history defect. Authorize a bounded offline constrained-transfer correction rather than relaxing the damage threshold or repeating datachecks on an already inadmissible transfer. Continue ALT-A1 restart hardening independently. Defer the factorial HPC campaign unless its results become essential to resolving the critical C07 blocker. The December 17 thesis draft remains the immediate deliverable.",
+  "decisions": {
+    "A_B45K": "APPROVE_REPORTED_DEPLOYMENT_AND_EXISTING_AUTHORIZED_SUBMISSION",
+    "B_C07": "REJECT_CURRENT_PHYSICAL_RELEASE_APPROVE_OFFLINE_CONSTRAINED_TRANSFER_CORRECTION",
+    "C_AGENT2": "DEFER_FACTORIAL_PBS_RELEASE_APPROVE_OFFLINE_READINESS_ONLY",
+    "D_AGENT6": "CONTINUE_ALT_A1_OFFLINE_QUALIFICATION",
+    "E_CONTROLLER_REGRESSION": "APPROVE_ISOLATED_OFFLINE_CORRECTION_PREPARATION_ONLY"
+  },
+  "findings": [
+    {
+      "id": "ORCH50-B45K-01",
+      "status": "ACCEPTED_REPORTED_DEPLOYMENT",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The reported deployed controller hashes agree with all four exact replacement identities authorized in ORCH49.",
+      "deployment_commit": "8a06d3edb9db9b7a973e87ca8d5bc3839bc0c09d",
+      "deployment_receipt_sha256": "B922B77B6C697A6D4F9D2BBC1711291CCA3A73214967606962645F4ADC95DD75",
+      "required_check": "Preserve the complete deployment receipt, baseline backups, post-deployment hashes and regression evidence. Do not modify the active execution environment while the submitted job depends on those identities."
+    },
+    {
+      "id": "ORCH50-B45K-02",
+      "status": "ACCEPTED_REPORTED_DEPENDENCY_CLOSURE",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The compiled genuine scientific dependency-review record reportedly distinguishes compiler and reviewer identities and binds the authentic predecessor datacheck to the immutable V3 solve manifest.",
+      "record_sha256": "FBE56D67EAB7D3AD38D65ABA8482A55DB5E21AAB7920D7BDE2216E20147AACD7",
+      "qualification": "Predecessor acceptance does not establish forward solver convergence, reference accuracy or complete fracture."
+    },
+    {
+      "id": "ORCH50-B45K-03",
+      "status": "EXISTING_ALLOWANCE_REPORTED_CONSUMED",
+      "pbs_job_id": "1428866.mmaster02",
+      "scheduler_state_at_report": "Q",
+      "controller_reservation": "RES-M1C3-N2-C1473DC70A94-C3_B45K_RIKS_SOLVE",
+      "finding": "The reported submission uses the correct immutable manifest identity, qualified entrypoint and previously authorized one-shot resource limits.",
+      "qualification": "The scheduler state is a reported historical observation, not an independently verified current live state. Queued does not mean running or converged. The eight-hour walltime is a resource limit, not a predicted completion time."
+    },
+    {
+      "id": "ORCH50-B45K-04",
+      "status": "MONITOR_EXISTING_JOB",
+      "finding": "Monitor and harvest only the submitted B45K job. Verify the attempt-local binding-verifier result before classifying solver execution as valid.",
+      "required_check": "Resolve actual compute-side notification delivery, preserve scheduler and launch evidence, and reconcile exactly-once allowance consumption. A failed or ambiguous job does not authorize resubmission."
+    },
+    {
+      "id": "ORCH50-C07-01",
+      "status": "FAILED_REGISTERED_IRREVERSIBILITY_GATE",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The reported common-coordinate damage audit establishes a material transfer concern. Receiver-node interpolation consistency does not guarantee preservation of the donor finite-element damage field throughout the remeshed domain.",
+      "registered_damage_tolerance": 1e-7,
+      "reported_results": {
+        "M1_donor_phase_nodes": {
+          "minimum_delta_damage": -0.0815,
+          "violation_count": 5257,
+          "verdict": "FAIL"
+        },
+        "M2_receiver_phase_nodes": {
+          "minimum_delta_damage": -1.2e-10,
+          "verdict": "PASS"
+        },
+        "M3_receiver_quad_gauss_points": {
+          "minimum_delta_damage": -0.0402,
+          "violation_count": 21616,
+          "verdict": "FAIL"
+        },
+        "M8_element_mean": {
+          "minimum_delta_damage": -0.11998,
+          "classification": "INFORMATIONAL_NON_EQUIVALENT_QUANTITY"
+        }
+      },
+      "adjudication": "Do not replace the registered pointwise requirement with a weaker global norm, element-average criterion or receiver-node-only criterion. The reported M1 and M3 discrepancies are much larger than the registered numerical tolerance and cannot be dismissed as serialization roundoff."
+    },
+    {
+      "id": "ORCH50-C07-02",
+      "status": "LOCAL_HISTORY_DEFECT_CONFIRMED_IN_REPORTED_AUDIT",
+      "element_id": 16256,
+      "original_history_MPa": 0.0,
+      "corrected_candidate_history_MPa": 84.183140,
+      "reported_damage_average": 0.98767,
+      "finding": "The reported triangle history correction is physically relevant and resolves the identified local assignment defect if the donor-side provenance is authentic.",
+      "qualification": "Correcting this single triangle does not resolve the thousands of common-coordinate damage violations or establish committed-history preservation across the remaining mesh."
+    },
+    {
+      "id": "ORCH50-C07-03",
+      "status": "CANDIDATE_OFFLINE_ONLY",
+      "candidate": "PK_METHOD_C_CASE3_CYCLE7_E16256H_CANDIDATE.inp",
+      "candidate_sha256": "C43DFCFBB3C6BAA05F5F029321DFC7678EBDBD55CDAA0499A6276E1F2DF31535",
+      "finding": "Preserve the original C07 deck and corrected triangle candidate as separate immutable research artifacts. The candidate may serve as an intermediate input to offline transfer development.",
+      "datacheck_authorized": false,
+      "solve_authorized": false,
+      "reason": "A technically successful datacheck would not resolve the existing physical transfer inadmissibility. Any corrected final transfer deck must receive its own exact identity and qualification."
+    },
+    {
+      "id": "ORCH50-C07-04",
+      "status": "NEW_TRANSFER_OPERATOR_REQUIRED",
+      "finding": "A mesh-objective transfer criterion should compare equivalent donor and receiver finite-element fields at identical physical coordinates, with the original 1e-7 tolerance retained.",
+      "required_method": "Develop a constrained damage-field projection that preserves donor damage as a lower bound while minimizing artificial damage increases and projection error. A constrained L2 projection or a localized minimum-correction quadratic program is an appropriate offline candidate. This is a proposed numerical method, not an established successful correction.",
+      "scientific_requirements": [
+        "Use the authentic C06 terminal donor state only.",
+        "Respect actual donor and receiver shape functions and physical domains.",
+        "Maintain 0 <= d <= 1.",
+        "Enforce d_receiver(x) - d_donor(x) >= -1e-7 on the registered equivalent-coordinate audit set.",
+        "Preserve explicit notch, hole and slit-side topology without cross-boundary interpolation.",
+        "Avoid indiscriminate global clipping or damage inflation.",
+        "Quantify added damage, affected area, fracture-energy changes and displacement-transfer errors.",
+        "Retain the original force and energy acceptance gates.",
+        "Audit the actual serialized receiver initialization rather than only unrounded intermediate arrays."
+      ]
+    },
+    {
+      "id": "ORCH50-C07-05",
+      "status": "OPERATOR_EQUIVALENCE_REQUIREMENT",
+      "finding": "A finite audit point set alone does not establish continuum-wide irreversibility between nonmatching meshes.",
+      "required_check": "Where practical, construct a donor-receiver common refinement or element-intersection sampling framework. Include donor nodes, receiver nodes, both quadrature sets, intersection boundaries and additional interior extrema checks. Distinguish sampled satisfaction from a mathematically established pointwise bound, particularly for distorted bilinear quadrilateral mappings."
+    },
+    {
+      "id": "ORCH50-C07-06",
+      "status": "REQUIRED_ENERGY_AND_ARTIFICIAL_DAMAGE_CONTROL",
+      "finding": "A one-sided damage projection can eliminate healing by artificially increasing damage. Such an outcome is not automatically physically admissible.",
+      "required_check": "Report positive and negative damage changes, volume-weighted L1 and L2 transfer errors, crack-zone-localized changes, maximum damage increase, fracture-energy change and support of the correction. Reject corrections that introduce an unsupported future crack path or materially distort the donor state."
+    },
+    {
+      "id": "ORCH50-C07-07",
+      "status": "REQUIRED_HISTORY_CLOSURE",
+      "finding": "Retain the local triangle correction and independently resolve the distinction between committed history, trial history and visualization proxies.",
+      "required_check": "Use a canonical history-field definition and units, identify the exact time and state represented by each source quantity, and verify mapping on the physically valid donor side. Do not silently replace unavailable authentic committed history with TRIAL_PROXY."
+    },
+    {
+      "id": "ORCH50-A2-01",
+      "status": "FACTORIAL_EXECUTION_DEFERRED",
+      "finding": "The supplied handoff does not include a complete new Agent 2 F10 datacheck package or independently sufficient F11 registration evidence. The factorial lane is also lower priority than correcting C07 transfer and completing the active B45K reference.",
+      "new_F10_datacheck_authorized": false,
+      "new_F10_solve_authorized": false,
+      "new_F11_solve_authorized": false,
+      "P1_F11_production_pin_deployment_authorized": false,
+      "disposition": "Maintain offline readiness and preserve the existing F11 datacheck evidence. Resume this lane only upon a narrowly scoped demonstration that it resolves a critical numerical uncertainty not addressed by the constrained-transfer audit."
+    },
+    {
+      "id": "ORCH50-A5-01",
+      "status": "ACCEPTED_OFFLINE_BACKEND_PROGRESS",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The reported 128 passing tests and fail-closed staged backend represent useful progress toward the minimum executable hold-and-restart architecture.",
+      "required_check": "The final ALT-A1 qualification must use the new RC-03 hardened experimental identity consistently in all four stages. The current C1364CE1 pin must not be silently retained after source changes."
+    },
+    {
+      "id": "ORCH50-A6-01",
+      "status": "CONTINUE_EXISTING_ALT_A1_ASSIGNMENT",
+      "finding": "Continue the ORCH48-approved RC-03 hardening assignment without expanding its scope or duplicating agent work.",
+      "required_check": "Publish a new exact experimental UEL identity, lifecycle regression evidence, authenticated committed-state snapshot contract and internally consistent four-stage manifests.",
+      "physical_execution_authorized": false,
+      "qualification": "Even a successful restart architecture cannot authorize C07 while its transfer gate remains failed."
+    },
+    {
+      "id": "ORCH50-CTRL-01",
+      "status": "DISCLOSED_REGRESSION_REQUIRES_ISOLATED_CORRECTION",
+      "finding": "The reported duplicate require() definition changes the exception type from RuntimeError to ValueError and causes two legacy regression failures. Fail-closed behavior may remain intact, but exception-type changes can affect callers and must not be dismissed without inspection.",
+      "disposition": "Authorize offline diagnosis and a separately versioned minimal correction candidate. Inspect every require() caller and exception handler. Establish the intended public exception contract and restore full regression compatibility without weakening rejection behavior.",
+      "production_change_authorized": false,
+      "required_check": "Do not modify the exact deployed B45K execution artifacts while job 1428866.mmaster02 is active. Any production correction requires its own diff, hashes, regression evidence and controlled deployment review."
+    },
+    {
+      "id": "ORCH50-THESIS-01",
+      "status": "DIRECT_COMMIT_EVIDENCE_INSPECTED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The GitHub connector successfully retrieved commit 9c6765de013da7f86a27ea3d8be0a9420078ed95. The inspected commit diff contains cycle-level numerical summaries, reaction-force continuity data, measured solver execution costs, crack-tip records, mesh counts and C05-to-C06 energy comparisons.",
+      "qualification": "These repository tables were directly inspected, but the complete original Abaqus artifacts, extraction calculations and all evidence-pack hashes were not independently reproduced."
+    },
+    {
+      "id": "ORCH50-THESIS-02",
+      "status": "PARTIAL_METHOD_C_DEMONSTRATION_SUPPORTED",
+      "finding": "The inspected tables support a substantial reported partial Method C demonstration through C06. They also reveal that C02-C04 reused historical receiver meshes, whereas C05 and C06 are classified as freshly generated donor-driven receiver meshes.",
+      "qualification": "The thesis must distinguish these categories. Do not describe every C02-C06 mesh as a newly generated prospective mesh."
+    },
+    {
+      "id": "ORCH50-THESIS-03",
+      "status": "IMPORTANT_SCOPE_LIMITATION",
+      "finding": "Complete fracture, full-field irreversibility across every accepted historical transfer, complete C00-to-fracture automation and comparison with a converged B45K reference remain unestablished.",
+      "required_check": "The draft must disclose the C07 transfer failure and missing historical evidence rather than treating successful force continuity or forward solver increments as sufficient proof of every Method C acceptance condition."
+    }
+  ],
+  "thesis_ready_numerical_evidence": {
+    "source_commit": "9c6765de013da7f86a27ea3d8be0a9420078ed95",
+    "source_classification": "DIRECTLY_INSPECTED_REPOSITORY_TABLES_ORIGINAL_SOLVER_ARTIFACTS_NOT_INDEPENDENTLY_REPRODUCED",
+    "cycles": [
+      {
+        "cycle": "C02",
+        "accepted_forward_increments": 483,
+        "terminal_u2_mm": 0.070009395,
+        "terminal_rf2_kN": 3.0287353,
+        "physical_elements": 8359,
+        "execution_walltime_s": 1297.4621109962463,
+        "mesh_generation": "HISTORICAL_RECEIVER_REUSE"
+      },
+      {
+        "cycle": "C03",
+        "accepted_forward_increments": 444,
+        "terminal_u2_mm": 0.080010965,
+        "terminal_rf2_kN": 2.665843,
+        "physical_elements": 10287,
+        "execution_walltime_s": 1483.092826128006,
+        "force_continuity_percent": -1.1494005435205914,
+        "mesh_generation": "HISTORICAL_RECEIVER_REUSE"
+      },
+      {
+        "cycle": "C04",
+        "accepted_forward_increments": 515,
+        "terminal_u2_mm": 0.090003793,
+        "terminal_rf2_kN": 2.1861428,
+        "physical_elements": 11841,
+        "execution_walltime_s": 2070.3201332092285,
+        "force_continuity_percent": -1.8309592875499452,
+        "mesh_generation": "HISTORICAL_RECEIVER_REUSE"
+      },
+      {
+        "cycle": "C05",
+        "accepted_forward_increments": 186,
+        "terminal_u2_mm": 0.10004,
+        "terminal_rf2_kN": 1.9194119,
+        "physical_elements": 13855,
+        "execution_walltime_s": 834.5030751228333,
+        "force_continuity_percent": -1.4731105397140403,
+        "mesh_generation": "FRESH_DONOR_DRIVEN_RECEIVER"
+      },
+      {
+        "cycle": "C06",
+        "accepted_forward_increments": 269,
+        "terminal_u2_mm": 0.11001029,
+        "terminal_rf2_kN": 1.7557352,
+        "physical_elements": 15034,
+        "execution_walltime_s": 1338.9441559314728,
+        "force_continuity_percent": -2.141114161061523,
+        "mesh_generation": "FRESH_DONOR_DRIVEN_RECEIVER"
+      }
+    ],
+    "derived_summary": {
+      "total_reported_accepted_forward_increments": 1897,
+      "total_reported_cutback_attempts": 158,
+      "total_execution_walltime_s": 7024.322282388997,
+      "total_execution_walltime_approx": "1 hour 57 minutes",
+      "total_reported_solver_cpu_time_s": 6886,
+      "C06_terminal_mesh_reduction_relative_to_45009_elements_percent_approx": 66.60,
+      "mesh_reduction_qualification": "Element-count reduction only. Computational speedup and equivalent solution accuracy cannot be inferred before the B45K comparison is available.",
+      "walltime_qualification": "Sum of the five reported execution walltimes, not the complete adaptive workflow cost. Remeshing, transfer, datachecks, queue delays, qualification work and inter-job preparation are not fully included.",
+      "C02_force_continuity_qualification": "The reported -0.31377 percent value uses a historical cross-campaign donor record whose identity was not reverified in the evidence pack.",
+      "C03_to_C06_force_continuity_qualification": "All four reported near-matched displacement comparisons are within the existing plus-or-minus five percent force gate. These are near-matched printed points rather than interpolated exactly matched displacements."
+    },
+    "C05_to_C06_energy_continuity": {
+      "elastic_energy_change_percent": -2.1802387424568024,
+      "fracture_energy_change_percent": 1.0488892402090673,
+      "total_energy_change_percent": -0.4500576248783649,
+      "reported_gate_verdict": "PASS",
+      "qualification": "The inspected evidence pack contains a complete local donor-receiver comparison for C05-to-C06. Earlier cycles do not have equally complete energy evidence in the inspected tables."
+    },
+    "crack_tip_evolution": {
+      "C04_tip_mm": [
+        26.15530776977539,
+        68.29853820800781
+      ],
+      "C05_tip_mm": [
+        29.789785385131836,
+        67.1502456665039
+      ],
+      "C06_tip_mm": [
+        32.224945068359375,
+        65.76395416259766
+      ],
+      "qualification": "Recorded crack-tip movement supports reported forward propagation. Tip-to-tip distances and notch-root chord lengths are not equivalent to integrated crack arc length. C02 and C03 tip coordinates are missing from the inspected table."
+    }
+  },
+  "b45k_execution_disposition": {
+    "operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V1",
+    "job_id": "1428866.mmaster02",
+    "allowance_id": "B45K_FORWARD_SOLVE_CONDITIONAL_HND-C22R-B45KOUT-20261215-001",
+    "maximum_total_submissions": 1,
+    "consumed_reported": 1,
+    "remaining": 0,
+    "additional_submissions_authorized": 0,
+    "automatic_retries": 0,
+    "cpus": 1,
+    "memory_gb_max": 16,
+    "walltime_hours_max": 8,
+    "manifest_sha256": "C1473DC70A94608352F3CCE50D0A88A0E836D266E24AD5244DCB883C2FFD5213",
+    "pbs_sha256": "706F0FD08C60B2C200C1F3544095B9738F74A050BDF24BF2F1595EAE7F48D250",
+    "status": "MONITOR_AND_HARVEST_EXISTING_JOB_ONLY",
+    "terminal_acceptance_evidence": [
+      "Attempt-local verifier PASS and actual Abaqus launch identity",
+      "Scheduler terminal outcome and solver exit status",
+      "STA, MSG, DAT and ODB evidence",
+      "Complete force-displacement and LPF histories",
+      "Damage and crack-path evolution",
+      "Elastic, fracture and total energy histories",
+      "Measured solver CPU time and walltime",
+      "Actual increment and cutback counts",
+      "Explicit assessment of complete fracture",
+      "Matched-displacement comparison against C02-C06",
+      "Separate accounting of solver-only and complete adaptive workflow costs"
+    ]
+  },
+  "c07_next_numerical_operation": {
+    "operation_id": "C07_CONSTRAINED_COMMON_COORDINATE_TRANSFER_CORRECTION_V4",
+    "status": "OFFLINE_PREPARATION_APPROVED",
+    "donor": "Authentic C06 terminal state from job 1428721",
+    "receiver": "Existing C07 physical mesh",
+    "baseline_deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+    "intermediate_triangle_corrected_candidate_sha256": "C43DFCFBB3C6BAA05F5F029321DFC7678EBDBD55CDAA0499A6276E1F2DF31535",
+    "registered_damage_tolerance": 1e-7,
+    "force_continuity_percent": 5,
+    "energy_thresholds": "UNCHANGED",
+    "maximum_new_pbs_submissions": 0,
+    "maximum_automatically_retried_submissions": 0,
+    "required_deliverables": [
+      "Common-coordinate transfer failure localization map",
+      "Canonical equivalent-field definitions and audit-point inventory",
+      "Baseline interpolation versus constrained projection comparison",
+      "Complete triangle and quadrilateral shape-function treatment",
+      "Actual serialized nodal damage and integration-point history audit",
+      "Zero registered damage monotonicity violations on the complete canonical audit set",
+      "Explicit qualification of sampled versus continuum-wide irreversibility",
+      "Quantification of artificial damage and fracture-energy change",
+      "Resolved triangle 16256 and committed-history provenance",
+      "New exact candidate deck SHA256 and complete transfer manifest",
+      "Independent offline reproduction tests",
+      "Recommendation for physical qualification or exact remaining mathematical blocker"
+    ],
+    "failure_policy": "If the existing receiver space cannot satisfy the irreversibility and energy requirements without inadmissible damage inflation, report infeasibility and prepare a localized mesh or transfer-space correction for review. Do not weaken the registered criteria."
+  },
+  "deadline_priority": {
+    "current_date": "2026-12-15",
+    "first_thesis_draft_deadline": "2026-12-17",
+    "final_thesis_submission": "2027-01-13",
+    "priority_0": [
+      "Monitor and harvest the already submitted B45K fixed-reference job.",
+      "Develop and audit the constrained C07 transfer correction immediately.",
+      "Complete the minimum ALT-A1 restart qualification requirements independently.",
+      "Finalize the thesis draft results and methods sections using the available C02-C06 evidence."
+    ],
+    "priority_1": [
+      "Obtain the corrected C07 staged physical qualification only after the mandatory offline gates pass and exact execution authorization is established.",
+      "Perform the B45K comparison as soon as authentic solver results become available.",
+      "Continue subsequent adaptive cycles from scientifically accepted donor states."
+    ],
+    "deprioritized": [
+      "Additional factorial HPC submissions",
+      "Multicore UEL optimization",
+      "Generalized framework development beyond the immediate physical execution requirements",
+      "Nonessential controller refactoring"
+    ],
+    "schedule_assessment": "The B45K submission removes a major reference-execution blocker. However, the newly quantified C07 irreversibility failures introduce a substantial numerical correction requirement. A December 17 draft containing the partial C02-C06 demonstration is supported by existing evidence. Complete fracture and a fully qualified automated adaptive campaign by that deadline cannot presently be guaranteed."
+  },
+  "evidence_review_limitations": {
+    "directly_verified": [
+      "The current handoff identifies the reported deployment, single B45K submission, C07 audit findings and requested lane decisions.",
+      "GitHub commit 9c6765de013da7f86a27ea3d8be0a9420078ed95 was successfully retrieved.",
+      "The inspected commit diff contains the cycle summary, execution-cost data, crack-tip evolution, force continuity and C05-to-C06 energy comparison tables.",
+      "The inspected tables distinguish historical receiver reuse from fresh donor-driven mesh generation."
+    ],
+    "reported_only": [
+      "The exact production deployment receipt and post-deployment byte verification.",
+      "The genuine compiled dependency-review record and live VerifyOnly PASS.",
+      "The B45K scheduler submission and current allowance accounting.",
+      "The complete Agent 1 C07 V3 common-coordinate audit.",
+      "The corrected triangle history provenance and candidate deck identity.",
+      "The Agent 5 staged backend 128-test qualification.",
+      "The disclosed controller exception-type regression."
+    ],
+    "not_independently_verified": [
+      "The live HPC scheduler state or actual execution of job 1428866.mmaster02.",
+      "Original B45K submission receipt and deployed file bytes.",
+      "Original C07 field arrays and independently reproduced common-coordinate transfer calculations.",
+      "Authenticity of the specific triangle 16256 committed-history source.",
+      "Every original Abaqus ODB, DAT, STA and MSG artifact underlying the thesis evidence tables.",
+      "Complete image and plot evidence pack.",
+      "The final RC-03 hardened experimental UEL identity.",
+      "The full Agent 2 F10/F11 execution qualification package."
+    ],
+    "review_scope": "Commit-backed partial numerical evidence review and structured adjudication. The overall APPROVE decision authorizes the bounded continuation specified here; it does not convert the failed C07 transfer audit into scientific acceptance or independently authenticate all reported HPC operations."
+  },
+  "execution_accounting": {
+    "pbs_consumed_since_previous_handoff_reported": 1,
+    "pbs_job_ids": [
+      "1428866.mmaster02"
+    ],
+    "new_pbs_authorized_by_this_response": 0,
+    "existing_b45k_forward_allowance_consumed_reported": 1,
+    "existing_b45k_forward_allowance_remaining": 0,
+    "existing_c07_forward_allowance_consumed_reported": 0,
+    "existing_c07_forward_allowance_release": "PRESERVED_NON_EXECUTABLE",
+    "F10_datacheck_authorized": 0,
+    "F10_solve_authorized": 0,
+    "F11_solve_authorized": 0,
+    "alt_a1_pbs_authorized": 0,
+    "automatic_retries_authorized": 0,
+    "new_production_deployment_authorized": false,
+    "offline_transfer_operator_development_authorized": true,
+    "offline_controller_regression_correction_authorized": true,
+    "production_uel_replacement_authorized": false
+  },
+  "preserved_constraints": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "H15": "UNCHANGED",
+    "HOLD_AT_V3": "UNCHANGED",
+    "F1852_Method_A": "UNCHANGED",
+    "protected_job": "1424916",
+    "force_continuity_percent": 5,
+    "damage_no_healing_tolerance": 1e-7,
+    "energy_acceptance_thresholds": "UNCHANGED",
+    "history_acceptance_definition": "PRESERVE_AND_RESOLVE_REGISTERED_DEFINITION",
+    "uel_execution": "SERIAL_ONLY",
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "direct_qsub": false,
+    "future_crack_path_seeding": false,
+    "detector_role": "OBSERVATION_ONLY",
+    "unauthenticated_history": "TRIAL_PROXY",
+    "cumulative_pbs_cap": "REMOVED_BY_OWNER_POLICY_20261212",
+    "per_operation_finite_limits": "MANDATORY",
+    "once_only_accounting": "MANDATORY",
+    "pending_transaction_replay": false,
+    "pad_consumers": 1
+  },
+  "action": "CONTINUE",
+  "next_instruction_to_antigravity": "Immediately assign C07_CONSTRAINED_COMMON_COORDINATE_TRANSFER_CORRECTION_V4 to Agent 1 as the highest-priority unresolved numerical task. Preserve the original C07 deck and triangle-corrected candidate. Implement and compare a localized constrained damage projection against the baseline interpolation, using authentic C06 donor fields, equivalent physical coordinates, the original 1e-7 no-healing tolerance and unchanged energy criteria. Quantify artificial damage increases and establish whether the correction is feasible on the existing receiver mesh. Do not submit a datacheck for the current C07 candidate because its independent damage-transfer gate remains failed. In parallel, monitor existing B45K job 1428866.mmaster02 through the qualified read-only monitoring route, reconcile its consumed allowance and harvest complete authentic physical results upon termination. Agent 6 shall continue the existing RC-03 hardened ALT-A1 experimental UEL assignment without duplication; Agent 5 shall retain the minimum staged backend and update its experimental identity only when the new source is frozen and reviewed. Defer Agent 2 factorial PBS submissions and production F11 pin deployment; retain offline readiness evidence. Agent 3 may prepare a separately versioned minimal correction for the duplicate require() exception-contract regression, but shall not deploy it or change active B45K execution artifacts. Use the directly inspected C02-C06 evidence tables immediately for thesis drafting, explicitly distinguishing historical receiver reuse, fresh adaptive mesh generation, near-matched force continuity, solver-only cost and missing full-field evidence. Prepare the December 17 draft independently of uncertain complete-fracture completion. Dispatch individual completion-driven reviews through the single PAD consumer, without a global barrier. The next measurable milestone is either an admissible newly hash-pinned C07 transfer candidate satisfying the original registered damage gate or a documented transfer-space infeasibility requiring localized mesh correction, alongside authentic B45K execution or terminal evidence. Zero additional PBS submissions, zero automatic retries, zero new production deployment, no multicore UEL execution and no threshold relaxation are authorized. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether a constrained common-coordinate damage and history transfer can eliminate the substantial reported C07 irreversibility violations without introducing inadmissible artificial fracture energy or damage inflation, and whether the already submitted B45K reference provides a converged physically comparable solution.",
+    "expected_numerical_result": "A newly hash-pinned C07 transfer candidate satisfying the unchanged registered damage criterion with quantified energy and history preservation, or a precise infeasibility diagnosis, together with authentic B45K execution evidence and continued independent ALT-A1 restart qualification for subsequent bounded physical review.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

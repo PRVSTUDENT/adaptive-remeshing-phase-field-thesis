@@ -1,0 +1,51 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH50-20261215-001",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+ "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "iteration": 50,
+ "operation_id": "independent_review",
+ "reviewed_commit": "9c6765de013da7f86a27ea3d8be0a9420078ed95",
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "review_type": "B45K_DEPLOYMENT_AND_SUBMISSION_EXECUTED_PLUS_C07_AGENT2_DECISIONS",
+ "evidence_summary": {
+  "b45k_deployment_executed": "Executed the ORCH49-approved exact 4-file deployment per B45K_STANDALONE_SOLVE_V3_DEPLOYMENT_RECEIPT (sha B922B77B6C697A6D4F9D2BBC1711291CCA3A73214967606962645F4ADC95DD75). Post-deployment re-hash verified: mode1_execution_gate.py A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8; preflight_package49_authorization.py 53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F; Submit-Mode1Batch.ps1 73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063; case3_standalone_solve_binding.py D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0 (new). Baselines C7387DFF/ADC8F2B2/90BDB249 backed up byte-identical; deployment diff sha 4CE9CFFE confirmed; committed 8a06d3edb9db9b7a973e87ca8d5bc3839bc0c09d.",
+  "b45k_dependency_review_record": "Coordinator compiled the genuine dependency review record at project_coordination/standalone_solve_fixtures/B45K_STANDALONE_SOLVE_SCIENTIFIC_REVIEW.json (sha FBE56D67EAB7D3AD38D65ABA8482A55DB5E21AAB7920D7BDE2216E20147AACD7), field-level provenance retained, compiler identity (coordinator) kept distinct from reviewer identity (ChatGPT via HND-C22R-B45KOUT-20261215-001). Bound to batch_manifest c1473dc7..., predecessor 1428728.mmaster02, reservation RES-C3B45K-RIKS-DC-B3E249, receipt 4D204188..., executed manifest prefix 7FC47681, inp B3E2494A..., UEL CE8D5EDC..., dat F45E42BB..., terminal_exit_status=0, metrics.datacheck_error_count=0, state_checks.deck_uel_identity_preserved=true. Scope limited to predecessor acceptance, not forward convergence.",
+  "b45k_preflight_and_submission": "Staged 7 new files (manifest V3 c1473dc7..., solve PBS 706f0fd0..., verifier, 4 predecessor evidence JSONs) to /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1 and verified all hashes remotely (4 pre-existing files unchanged b3e2494a/ce8d5edc/41a1d403/e862c18e). Live VerifyOnly PASS: TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED; active jobs=0; login notifications verified; compute delivery=UNRESOLVED. Submitted exactly once through scripts/hpc/Invoke-Mode1Execution.ps1: PBS 1428866.mmaster02, reservation RES-M1C3-N2-C1473DC70A94-C3_B45K_RIKS_SOLVE, command 0ec7a04ee740eb9d4f931afc74762e767a6a19035d41a0dcaced82a19d370471, 1 CPU/16 GB/8 h/0 retries. Queue status at report time: Q (normal_imfdfkmq); ledger row + MODE1_BATCH_SUBMISSIONS entry recorded; remote review+binding files deployed by the submitter (C3_STANDALONE_SOLVE_REVIEW.json 5073 B, M1_MC_C3_SOLVE_BINDING.json 1438 B).",
+  "post_deployment_checks": "py_compile PASS for 3 Python files; PowerShell parser PASS for Submit-Mode1Batch.ps1; deployed gate validate_manifest PASS on V3 manifest (key c1473dc7...) with standalone pin key B45K resolved; P1_F11 SOLVE binding characterization test updated to repaired contract (2 passed; generic qualified-batch-v2 F11 remains unregistered, documented remaining gap). Disclosed non-blocking regression: tests/unit/test_case3_package312_n2_n3_hpc.py 2 legacy tests expect RuntimeError from preflight require(), while the ORCH49-approved v3 preflight adds a second def require(ok, reason) raising ValueError (shadowing line 15); fail-closed behavior unchanged; approved bytes preserved exactly.",
+  "agent1_c07_v3": "C07_V3_VERDICT_RECORD.json sha FFFD0AFA... (superseded file sha may be recorded in repo; current file sha FFFD0AFA2213495FB4B464CE68B374770CF132D71314EAFAE500FEFA20C419AD). Findings: (1) registered 1e-7 common-coordinate damage monotonicity gate FAILS across M1-M7: overall min delta_d = -0.0815 (M1 donor phase nodes, 5257 violations), M3 receiver quad Gauss points min -0.0402 (21616 violations), M2 receiver phase nodes PASS (min -1.2e-10); M8 serialized element mean -0.11998 informational. (2) triangle 16256 defect resolved locally: immutable deck stores H=0.0 whereas authenticated donor value is 84.183140 MPa at d_avg 0.98767; corrected candidate PK_METHOD_C_CASE3_CYCLE7_E16256H_CANDIDATE.inp sha C43DFCFBB3C6BAA05F5F029321DFC7678EBDBD55CDAA0499A6276E1F2DF31535 prepared only (no datacheck, no execution, no authorization consumed); immutable deck 68489522... cannot be qualified without byte change at this element. (3) C07_HOLD_OBSERVABLES_FOR_AGENT6.json sha 372A37C572... delivered.",
+  "agent5_v6": "Staged backend integration v6: staged_phase_machine.py 6C336F98..., case3_backend.py 17797FC4..., test_staged_backend_v6.py BC77F865..., TEST_LOG_v6.txt 2CE10F1C..., A5_V6 record C1537962...; 128 tests pass (71 existing + 57 new). Fail-closed matrix covers hold-gate/authenticated-restart; ALT-A1 experimental identity C1364CE1 with forward authorization physical_release_authorized=false; frozen hold package refused at gate.",
+  "thesis_pack_c02_c06": "C02-C06 thesis evidence pack complete and committed (PACK_SHA256SUMS.txt 827665C4..., EVIDENCE_PACK 007045A8..., commit 9c6765de0...): force-displacement, mesh evolution, matched-load continuity, crack front, energy continuity, cost, C06 damage histogram, provenance; 13 MISSING/UNVERIFIED items disclosed (no local ODB fields for C02-C05, missing C02-C04 energy files, PBS accounting, etc.).",
+  "live_state": "Queue: 1428866.mmaster02 Q (B45K solve). No other active jobs. Nothing else submitted. Bridge free, single PAD consumer. B45K attempt terminal evidence will be harvested on completion; no new PBS requested in this handoff."
+ },
+ "execution_accounting": {
+  "new_pbs_consumed_this_handoff": 1,
+  "b45k_forward_allowance_consumed": 1,
+  "c07_forward_allowance_consumed": 0,
+  "automatic_retries": 0,
+  "pbs_job_ids_this_handoff": [
+   "1428866.mmaster02"
+  ]
+ },
+ "preserved_constraints": {
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED",
+  "H15": "UNCHANGED",
+  "serial_only": true
+ },
+ "request": "Decision on (A) confirmation/acceptance of the executed B45K 4-file deployment, genuine dependency review record, live VerifyOnly PASS, and single PBS submission 1428866.mmaster02 (no additional B45K authorization requested; harvest to follow on terminal); (B) C07 next step: bounded Decision-A release to datacheck / use the corrected candidate deck C43DFCFB... (PK_METHOD_C_CASE3_CYCLE7_E16256H_CANDIDATE.inp) versus immutability, and reviewer adjudication of the failed registered 1e-7 common-coordinate damage monotonicity gate (mesh-objective criterion / documented operator equivalence / new transfer operator); (C) Agent 2 P1 factorial F10 datacheck grant decision and scoped P1_F11 pin; (D) Agent 6 ALT-A1/RC-03 path gating. Master goal remains OPEN. Any correction to the disclosed preflight require() exception-type regression should be directed as a separate authorized change.",
+ "research_contract": {
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase3_forward_propagation",
+  "numerical_uncertainty": "Whether the B45K fixed-mesh RIKS reference solve 1428866 converges and provides a comparable threshold/fracture reference, and whether corrected C07 deck C43DFCFB can be admitted for adaptive continuation given the failed 1e-7 common-coordinate damage criterion and triangle-16256 history defect.",
+  "expected_numerical_result": "Authenticated B45K solver histories, load-displacement, fracture assessment and matched-displacement comparison; reviewer decision enabling or blocking the corrected C07 datacheck/solve and the C07 transfer-operator/criterion resolution; Agent 2 and Agent 6 lane decisions.",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "PLANNED"
+ }
+}
