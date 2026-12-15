@@ -1,0 +1,3936 @@
+{
+  "record": "C02_C06_THESIS_READY_EVIDENCE_PACK_V1",
+  "operation_id": "C02_C06_THESIS_READY_EVIDENCE_PACK_V1",
+  "generated_utc": "2026-12-15T12:50:09Z",
+  "execution_mode": "OFFLINE: 0 PBS submissions, no SSH, no solver, no commit",
+  "scope": "Accepted prospective Method C Case 3 transitions C02..C06 (PBS jobs 1428628, 1428658, 1428684, 1428697, 1428721)",
+  "priority_context": {
+    "source": "project_coordination/bridge_thesis_review/HND-C22R-ORCH48-20261215-001.validated-response.json",
+    "source_sha256": "7E33055862249833A7E4C46DEDE302D15BF375AD6580C7ACC6461BAEB383273F",
+    "reviewed_commit": "28d8c961ef5a01c8d1c7dd90beef64ba370d7119",
+    "deadline_priority_priority_0_item": "Prepare thesis-ready C02-C06 results from authentic existing evidence without waiting for complete fracture.",
+    "first_thesis_draft_deadline": "2026-12-17",
+    "final_thesis_submission": "2027-01-13",
+    "completion_policy": "The draft deadline does not waive scientific gates; deliver the verified partial Method C demonstration through the last accepted cycle and explicitly describe remaining numerical limitations."
+  },
+  "headline_findings": [
+    "All five prospective transitions C02..C06 completed successfully (Abaqus verdict and COMPLETED_WITH_QUALIFIED_ADVANCEMENT verified locally in the .sta/.dat files) and every local solve-evidence file matches its recorded SHA-256.",
+    "Every accepted increment of all five Step-2 RIKS branches is parsed from the local .dat files (483/444/515/186/269 accepted increments; 41/22/47/19/29 cutback re-attempts; .dat and .sta agree on the LPF history).",
+    "Matched-load continuity of the receiver Step-1 hold against the donor terminal force is -1.15 % (C03), -1.83 % (C04), -1.47 % (C05), -2.14 % (C06): all pass the \u00b15 % gate; C02 donor-side is only available from a separate historical campaign record (-0.31 %, labelled cross-campaign).",
+    "Mesh grows 8 359 -> 10 287 -> 11 841 -> 13 855 -> 15 034 physical elements over C02..C06; C02..C04 reuse historical receiver meshes, C05 and C06 are fresh CAE corridor meshes.",
+    "Energy continuity is recoverable locally only for C06 vs C05: dE_elastic -2.18 %, dE_fracture +1.05 %, dE_total -0.45 % (all within \u00b15 %); C02..C04 energy balance files are not local.",
+    "Damage fields are local only for C06 terminal (max d = 1.0; 1 716 nodes d>=0.5 = 11.38 %; 558 nodes d>=0.95 = 3.70 %); C02..C05 damage fields are NOT AVAILABLE.",
+    "Crack-tip coordinates exist only for C04/C05/C06 terminals ((26.1553,68.2985), (29.7897,67.1502), (32.2249,65.7640) mm); the C06 tip was re-verified locally by the package d>=0.95 max-x rule; C02/C03 tips NOT AVAILABLE; severance never reached.",
+    "Measured cost is available for all five solves from the guarded exec records and Abaqus job-time summaries (wall 1297/1483/2070/835/1339 s; CPU 1270/1450/2040/816/1310 s) and PBS accounting for C03 only."
+  ],
+  "cycles": {
+    "C02": {
+      "cycle_index": 2,
+      "pbs_job_id": "1428628.mmaster02",
+      "datacheck_job_id": "1428624.mmaster02",
+      "deck_file": "PK_METHOD_C_CASE3_CYCLE2.inp",
+      "deck_sha256": "D524F2BF695AD15FCB71362DC11A8EC16E8EEA9873900F5AB8360F0A6F2895D5",
+      "classification_recorded": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT",
+      "sm_may_advance": true,
+      "abaqus_verdict": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+      "sta_verdict_completed_successfully": true,
+      "dat_verdict_completed_successfully": "UNKNOWN",
+      "receipt_evidence_hash_verification": {
+        "sta_sha256": {
+          "local_sha256": "93DFB04A5C70456386547132793EE5D366C8982403BAD9CC826FDDB418B8DAEF",
+          "receipt_sha256": "93DFB04A5C70456386547132793EE5D366C8982403BAD9CC826FDDB418B8DAEF",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.sta"
+        },
+        "msg_sha256": {
+          "local_sha256": "5303DC4DC33A01232A1D1D373354F272F1A0B13569B05C65F316E1642B459E60",
+          "receipt_sha256": "5303DC4DC33A01232A1D1D373354F272F1A0B13569B05C65F316E1642B459E60",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.msg"
+        },
+        "dat_sha256": {
+          "local_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+          "receipt_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat"
+        },
+        "exec_record_sha256": {
+          "local_sha256": "910331CC7BA0E0669EFD08D033C21979C23F5CA2EB5103A905015E4DA8E31EB5",
+          "receipt_sha256": "910331CC7BA0E0669EFD08D033C21979C23F5CA2EB5103A905015E4DA8E31EB5",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02_exec_record.json"
+        },
+        "stdout_sha256": {
+          "local_sha256": "DA6045560204E4A5249DD4D4A8890CF619CC29D34D839F16AE53B51EFE26DABD",
+          "receipt_sha256": "DA6045560204E4A5249DD4D4A8890CF619CC29D34D839F16AE53B51EFE26DABD",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02_stdout.log"
+        },
+        "deck_sha256": {
+          "local_sha256": "D524F2BF695AD15FCB71362DC11A8EC16E8EEA9873900F5AB8360F0A6F2895D5",
+          "receipt_sha256": "D524F2BF695AD15FCB71362DC11A8EC16E8EEA9873900F5AB8360F0A6F2895D5",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE2.inp",
+          "generation_record_sha256": "D524F2BF695AD15FCB71362DC11A8EC16E8EEA9873900F5AB8360F0A6F2895D5"
+        }
+      },
+      "force_displacement": {
+        "source": "AUTHENTIC_LOCAL_DAT (C3_PROSP_C02.dat) \u2014 chronological accepted increments; STA cross-check",
+        "completeness": "FULL: all Step-2 accepted increments and the Step-1 hold increment parsed from the local .dat",
+        "n_step1_increments": 1,
+        "n_step2_accepted_increments": 483,
+        "cutback_attempts_step2": 41,
+        "step2_attempts_total": 524,
+        "receipt_or_sm_accepted_step2": 483,
+        "receipt_or_sm_cutback_attempts_step2": null,
+        "u2_hold_mm": 0.06,
+        "rf2_hold_kN": 3.6377653,
+        "u2_terminal_mm": 0.070009395,
+        "rf2_terminal_kN": 3.0287353,
+        "lpf_terminal_dat": 1.001,
+        "lpf_terminal_sta": 1.0,
+        "riks_arc_total_terminal": 17.1,
+        "riks_arc_inc_terminal": 0.05,
+        "u2_min_on_accepted_step2_mm": 0.059107044,
+        "lpf_min_on_accepted_step2": -0.089296,
+        "rf2_max_on_accepted_step2_kN": 3.5989383,
+        "rf2_min_on_accepted_step2_kN": 2.918601,
+        "receipt_terminal_rf2_kN": 3.0287353,
+        "receipt_terminal_u2_mm": 0.070009395,
+        "terminal_matches_receipt": true,
+        "dat_vs_sta_lpf_max_abs_diff": 0.0009999999999998899
+      },
+      "mesh": {
+        "nodes_total_incl_RP": 8468,
+        "nodes_physical": 8467,
+        "elements_total": 8359,
+        "quad": 8120,
+        "tri": 239,
+        "receiver_class": "Receiver mesh is the authentic historical HPC C2 receiver (CAE generation unavailable offline); fresh CAE mesh generation deferred to HPC-side authorized step.",
+        "receiver_class_norm": "HISTORICAL_REUSE",
+        "receiver_mesh_sha256": "DCE454F786FDF9FBFA8728574259005E3B9B3032AB939BF81570CD84D0D77317",
+        "donor_job": "HPC Cycle-1 state e9062a4b\u2026 (from C3_PROSPECTIVE_INTEGRATION_AUDIT)",
+        "donor_terminal_state_sha256": "E9062A4BB1269638D3310EF1CD910131D9A1859009E35C708DF29A95AD5ADF53",
+        "donor_step_increment_frame": null,
+        "committed_gp_history_present": null,
+        "history_classification": null,
+        "transfer_coverage": null
+      },
+      "damage": {
+        "status": "NOT AVAILABLE (no local ODB/SDV field for this cycle terminal state)",
+        "recorded_scalars": {
+          "f1852_donor_max_damage": null,
+          "transfer_recip_d_max": null,
+          "transfer_receiver_frac_ge_0p5": null,
+          "transfer_receiver_nodes": null
+        }
+      },
+      "crack_front": {
+        "tip_status": "see crack_front_table",
+        "tip_recorded": null
+      },
+      "energy": {
+        "status": "see C02_C06_ENERGY_CONTINUITY / C02_C06_UEL_ENERGY_BALANCE"
+      }
+    },
+    "C03": {
+      "cycle_index": 3,
+      "pbs_job_id": "1428658.mmaster02",
+      "datacheck_job_id": "1428637.mmaster02",
+      "deck_file": "PK_METHOD_C_CASE3_CYCLE3.inp",
+      "deck_sha256": "F564F4A3F6A43C94377C795AC8CE8370BECD2330C3C9E428D554E06B8D426AF2",
+      "classification_recorded": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT",
+      "sm_may_advance": true,
+      "abaqus_verdict": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+      "sta_verdict_completed_successfully": true,
+      "dat_verdict_completed_successfully": "UNKNOWN",
+      "receipt_evidence_hash_verification": {
+        "sta_sha256": {
+          "local_sha256": "62880B47E692D3491D7E98E73AE2AABAE5434D5144DD3AAFBB074AD80A5119AB",
+          "receipt_sha256": "62880B47E692D3491D7E98E73AE2AABAE5434D5144DD3AAFBB074AD80A5119AB",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.sta"
+        },
+        "msg_sha256": {
+          "local_sha256": "3E086D81D0F49CB32C89553D6A928406060E3CCBABC257494A5D16D804F7EC9C",
+          "receipt_sha256": "3E086D81D0F49CB32C89553D6A928406060E3CCBABC257494A5D16D804F7EC9C",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.msg"
+        },
+        "dat_sha256": {
+          "local_sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+          "receipt_sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat"
+        },
+        "exec_record_sha256": {
+          "local_sha256": "FCF8F578296B23E324F2598409EA139E41923A384B2C60A3ECF9EEBB958EA045",
+          "receipt_sha256": "FCF8F578296B23E324F2598409EA139E41923A384B2C60A3ECF9EEBB958EA045",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03_exec_record.json"
+        },
+        "stdout_sha256": {
+          "local_sha256": "CD6098BF9325FA52D9A2E7C3D64DA180B119FCDDAF6AE461F5B10B34DFC452BA",
+          "receipt_sha256": "CD6098BF9325FA52D9A2E7C3D64DA180B119FCDDAF6AE461F5B10B34DFC452BA",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03_stdout.log"
+        },
+        "deck_sha256": {
+          "local_sha256": "F564F4A3F6A43C94377C795AC8CE8370BECD2330C3C9E428D554E06B8D426AF2",
+          "receipt_sha256": "F564F4A3F6A43C94377C795AC8CE8370BECD2330C3C9E428D554E06B8D426AF2",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE3.inp",
+          "generation_record_sha256": "F564F4A3F6A43C94377C795AC8CE8370BECD2330C3C9E428D554E06B8D426AF2"
+        }
+      },
+      "force_displacement": {
+        "source": "AUTHENTIC_LOCAL_DAT (C3_PROSP_C03.dat) \u2014 chronological accepted increments; STA cross-check",
+        "completeness": "FULL: all Step-2 accepted increments and the Step-1 hold increment parsed from the local .dat",
+        "n_step1_increments": 1,
+        "n_step2_accepted_increments": 444,
+        "cutback_attempts_step2": 22,
+        "step2_attempts_total": 466,
+        "receipt_or_sm_accepted_step2": 444,
+        "receipt_or_sm_cutback_attempts_step2": 22,
+        "u2_hold_mm": 0.07,
+        "rf2_hold_kN": 2.993923,
+        "u2_terminal_mm": 0.080010965,
+        "rf2_terminal_kN": 2.665843,
+        "lpf_terminal_dat": 1.001,
+        "lpf_terminal_sta": 1.0,
+        "riks_arc_total_terminal": 18.2,
+        "riks_arc_inc_terminal": 0.05,
+        "u2_min_on_accepted_step2_mm": 0.069625693,
+        "lpf_min_on_accepted_step2": -0.037431,
+        "rf2_max_on_accepted_step2_kN": 2.9425901,
+        "rf2_min_on_accepted_step2_kN": 2.5399245,
+        "receipt_terminal_rf2_kN": 2.665843,
+        "receipt_terminal_u2_mm": 0.080010965,
+        "terminal_matches_receipt": true,
+        "dat_vs_sta_lpf_max_abs_diff": 0.0009999999999998899
+      },
+      "mesh": {
+        "nodes_total_incl_RP": 10395,
+        "nodes_physical": 10394,
+        "elements_total": 10287,
+        "quad": 10046,
+        "tri": 241,
+        "receiver_class": "Receiver = authentic historical HPC C3 receiver (fresh CAE generation deferred, recorded).",
+        "receiver_class_norm": "HISTORICAL_REUSE",
+        "receiver_mesh_sha256": "F656BFB9CEB35C80F58375392B0077361260394B90CF725E470981E8618A4ABB",
+        "donor_job": "1428628 C3_PROSP_C02 terminal frame",
+        "donor_terminal_state_sha256": "EEDCC6778611358AA0A66AE6AFE72AB0C046F07540580C35FD4C09073C57BA9F",
+        "donor_step_increment_frame": null,
+        "committed_gp_history_present": true,
+        "history_classification": "PRESENT_RECORDED_TRUE (no explicit classification field)",
+        "transfer_coverage": null
+      },
+      "damage": {
+        "status": "NOT AVAILABLE (no local ODB/SDV field for this cycle terminal state)",
+        "recorded_scalars": {
+          "f1852_donor_max_damage": null,
+          "transfer_recip_d_max": null,
+          "transfer_receiver_frac_ge_0p5": null,
+          "transfer_receiver_nodes": null
+        }
+      },
+      "crack_front": {
+        "tip_status": "see crack_front_table",
+        "tip_recorded": null
+      },
+      "energy": {
+        "status": "see C02_C06_ENERGY_CONTINUITY / C02_C06_UEL_ENERGY_BALANCE"
+      }
+    },
+    "C04": {
+      "cycle_index": 4,
+      "pbs_job_id": "1428684.mmaster02",
+      "datacheck_job_id": "1428677.mmaster02",
+      "deck_file": "PK_METHOD_C_CASE3_CYCLE4.inp",
+      "deck_sha256": "722FCD408B78EA741B880F40FB881B4B018DB09E0F77D91138520F9AA8F7AF2C",
+      "classification_recorded": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT",
+      "sm_may_advance": true,
+      "abaqus_verdict": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+      "sta_verdict_completed_successfully": true,
+      "dat_verdict_completed_successfully": "UNKNOWN",
+      "receipt_evidence_hash_verification": {
+        "sta_sha256": {
+          "local_sha256": "825D748454B6239FCA9504D3E880819402DFB045202CA895F08DA632CACB32FE",
+          "receipt_sha256": "825D748454B6239FCA9504D3E880819402DFB045202CA895F08DA632CACB32FE",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.sta"
+        },
+        "msg_sha256": {
+          "local_sha256": "AEE2C402882C85A2BDAE15DBA11B267186FC1B0D16EC3B0E6B27A1575A985146",
+          "receipt_sha256": "AEE2C402882C85A2BDAE15DBA11B267186FC1B0D16EC3B0E6B27A1575A985146",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.msg"
+        },
+        "dat_sha256": {
+          "local_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+          "receipt_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat"
+        },
+        "exec_record_sha256": {
+          "local_sha256": "91AB1198CEE4D4502BEDFE75B64F035C5B2981D1E826158F31F50CD60DD3E0DC",
+          "receipt_sha256": "91AB1198CEE4D4502BEDFE75B64F035C5B2981D1E826158F31F50CD60DD3E0DC",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04_exec_record.json"
+        },
+        "stdout_sha256": {
+          "local_sha256": "E6579FC4DB1CAA280E4B35AED29B5E5991640561AF995993006CDC355291E375",
+          "receipt_sha256": "E6579FC4DB1CAA280E4B35AED29B5E5991640561AF995993006CDC355291E375",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04_stdout.log"
+        },
+        "deck_sha256": {
+          "local_sha256": "722FCD408B78EA741B880F40FB881B4B018DB09E0F77D91138520F9AA8F7AF2C",
+          "receipt_sha256": "722FCD408B78EA741B880F40FB881B4B018DB09E0F77D91138520F9AA8F7AF2C",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE4.inp",
+          "generation_record_sha256": "722FCD408B78EA741B880F40FB881B4B018DB09E0F77D91138520F9AA8F7AF2C"
+        }
+      },
+      "force_displacement": {
+        "source": "AUTHENTIC_LOCAL_DAT (C3_PROSP_C04.dat) \u2014 chronological accepted increments; STA cross-check",
+        "completeness": "FULL: all Step-2 accepted increments and the Step-1 hold increment parsed from the local .dat",
+        "n_step1_increments": 1,
+        "n_step2_accepted_increments": 515,
+        "cutback_attempts_step2": 47,
+        "step2_attempts_total": 562,
+        "receipt_or_sm_accepted_step2": 515,
+        "receipt_or_sm_cutback_attempts_step2": 47,
+        "u2_hold_mm": 0.08,
+        "rf2_hold_kN": 2.6170325,
+        "u2_terminal_mm": 0.090003793,
+        "rf2_terminal_kN": 2.1861428,
+        "lpf_terminal_dat": 1.0,
+        "lpf_terminal_sta": 1.0,
+        "riks_arc_total_terminal": 18.0,
+        "riks_arc_inc_terminal": 0.05,
+        "u2_min_on_accepted_step2_mm": 0.079891166,
+        "lpf_min_on_accepted_step2": -0.010883,
+        "rf2_max_on_accepted_step2_kN": 2.5733357,
+        "rf2_min_on_accepted_step2_kN": 2.1431436,
+        "receipt_terminal_rf2_kN": 2.1861428,
+        "receipt_terminal_u2_mm": 0.090003793,
+        "terminal_matches_receipt": true,
+        "dat_vs_sta_lpf_max_abs_diff": 0.000500000000000056
+      },
+      "mesh": {
+        "nodes_total_incl_RP": 11927,
+        "nodes_physical": 11926,
+        "elements_total": 11841,
+        "quad": 11556,
+        "tri": 285,
+        "receiver_class": "HISTORICAL_REUSE (authentic HPC C4 receiver; fresh CAE generation unavailable offline - NOT claimed fresh)",
+        "receiver_class_norm": "FRESH",
+        "receiver_mesh_sha256": "C8F4FBFBE3ACDF0AC5D7AE77AE7BF35C3376E6BC8027020C2A902E0D1BA6AA27",
+        "donor_job": "1428658 C3_PROSP_C03 terminal frame",
+        "donor_terminal_state_sha256": "177A7E2BA9CBFA96A54F89AAF5FEAA7410847665B846CB40965EE6AEA79BBCEA",
+        "donor_step_increment_frame": {
+          "step": "Step-2-Advance",
+          "frame_idx": 89,
+          "step_time_LPF": 18.2448787689209,
+          "terminal_u2_mm": 0.080011
+        },
+        "committed_gp_history_present": true,
+        "history_classification": "trial-proxy unless authentic committed evidence recovered (per instruction; extractor h_gp derives from ODB SDV trial outputs at terminal frame)",
+        "transfer_coverage": null
+      },
+      "damage": {
+        "status": "NOT AVAILABLE (no local ODB/SDV field for this cycle terminal state)",
+        "recorded_scalars": {
+          "f1852_donor_max_damage": null,
+          "transfer_recip_d_max": null,
+          "transfer_receiver_frac_ge_0p5": null,
+          "transfer_receiver_nodes": null
+        }
+      },
+      "crack_front": {
+        "tip_status": "see crack_front_table",
+        "tip_recorded": null
+      },
+      "energy": {
+        "status": "see C02_C06_ENERGY_CONTINUITY / C02_C06_UEL_ENERGY_BALANCE"
+      }
+    },
+    "C05": {
+      "cycle_index": 5,
+      "pbs_job_id": "1428697.mmaster02",
+      "datacheck_job_id": "1428696.mmaster02",
+      "deck_file": "PK_METHOD_C_CASE3_CYCLE5.inp",
+      "deck_sha256": "586E4BF2AA527149BD4FA476848BDE1C5B53BF3E9D0DDB811340668DEC5AC3EC",
+      "classification_recorded": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT",
+      "sm_may_advance": true,
+      "abaqus_verdict": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+      "sta_verdict_completed_successfully": true,
+      "dat_verdict_completed_successfully": "UNKNOWN",
+      "receipt_evidence_hash_verification": {
+        "sta_sha256": {
+          "local_sha256": "98F3B6C7ABF7185F046B8DFD5D571E4D6E64598EDFE7F9E0E7C92899FD412175",
+          "receipt_sha256": "98F3B6C7ABF7185F046B8DFD5D571E4D6E64598EDFE7F9E0E7C92899FD412175",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.sta"
+        },
+        "msg_sha256": {
+          "local_sha256": "D8B5669B068B9168E18D327E97C129D3C5397023600D273CBE9FEFF5D4A1A2ED",
+          "receipt_sha256": "D8B5669B068B9168E18D327E97C129D3C5397023600D273CBE9FEFF5D4A1A2ED",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.msg"
+        },
+        "dat_sha256": {
+          "local_sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+          "receipt_sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat"
+        },
+        "exec_record_sha256": {
+          "local_sha256": "0FBAF2FF02EE5C58927D50F19F8D16B7DAF6F88A60F8EB4405AE077BB56BC672",
+          "receipt_sha256": "0FBAF2FF02EE5C58927D50F19F8D16B7DAF6F88A60F8EB4405AE077BB56BC672",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05_exec_record.json"
+        },
+        "stdout_sha256": {
+          "local_sha256": "523EABBEC9D00F564BFE1E2369D19A8B7283C9724985A81560629E91DEE9563C",
+          "receipt_sha256": "523EABBEC9D00F564BFE1E2369D19A8B7283C9724985A81560629E91DEE9563C",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05_stdout.log"
+        },
+        "deck_sha256": {
+          "local_sha256": "586E4BF2AA527149BD4FA476848BDE1C5B53BF3E9D0DDB811340668DEC5AC3EC",
+          "receipt_sha256": "586E4BF2AA527149BD4FA476848BDE1C5B53BF3E9D0DDB811340668DEC5AC3EC",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE5.inp",
+          "generation_record_sha256": "586E4BF2AA527149BD4FA476848BDE1C5B53BF3E9D0DDB811340668DEC5AC3EC"
+        }
+      },
+      "force_displacement": {
+        "source": "AUTHENTIC_LOCAL_DAT (C3_PROSP_C05.dat) \u2014 chronological accepted increments; STA cross-check",
+        "completeness": "FULL: all Step-2 accepted increments and the Step-1 hold increment parsed from the local .dat",
+        "n_step1_increments": 1,
+        "n_step2_accepted_increments": 186,
+        "cutback_attempts_step2": 19,
+        "step2_attempts_total": 205,
+        "receipt_or_sm_accepted_step2": 186,
+        "receipt_or_sm_cutback_attempts_step2": 19,
+        "u2_hold_mm": 0.09,
+        "rf2_hold_kN": 2.1539385,
+        "u2_terminal_mm": 0.10004,
+        "rf2_terminal_kN": 1.9194119,
+        "lpf_terminal_dat": 1.004,
+        "lpf_terminal_sta": 1.0,
+        "riks_arc_total_terminal": 5.79,
+        "riks_arc_inc_terminal": 0.05,
+        "u2_min_on_accepted_step2_mm": 0.08998519,
+        "lpf_min_on_accepted_step2": -0.001481,
+        "rf2_max_on_accepted_step2_kN": 2.1191337,
+        "rf2_min_on_accepted_step2_kN": 1.8214524,
+        "receipt_terminal_rf2_kN": 1.9194119,
+        "receipt_terminal_u2_mm": 0.10004,
+        "terminal_matches_receipt": true,
+        "dat_vs_sta_lpf_max_abs_diff": 0.0040000000000000036
+      },
+      "mesh": {
+        "nodes_total_incl_RP": 13912,
+        "nodes_physical": 13911,
+        "elements_total": 13855,
+        "quad": 13512,
+        "tri": 343,
+        "receiver_class": "FRESH (genuinely generated from C04 donor tip; NOT historical reuse)",
+        "receiver_class_norm": "FRESH",
+        "receiver_mesh_sha256": "1C5E781EA51EB66B9D486CE7E0D88C58A192B3EBB3771D93532CD582D2ED5A56",
+        "donor_job": "1428684 C3_PROSP_C04 Step-2 terminal",
+        "donor_terminal_state_sha256": "35751A71149189144E1CCE1F5BCA78AFA8AD3DAED9F625618632D7378DD66248",
+        "donor_step_increment_frame": {
+          "step": "Step-2-Advance",
+          "frame_idx": 103,
+          "step_time_LPF": 18.041109085083008,
+          "terminal_u2_mm": 0.090004,
+          "tip": [
+            26.15530776977539,
+            68.29853820800781
+          ]
+        },
+        "committed_gp_history_present": true,
+        "history_classification": "trial-proxy (extractor h_gp from ODB SDV at terminal frame; authentic committed UEL history not independently recovered)",
+        "transfer_coverage": {
+          "receiver_nodes": 13911,
+          "recip_d_max": 0.9997425686250154
+        }
+      },
+      "damage": {
+        "status": "NOT AVAILABLE (no local ODB/SDV field for this cycle terminal state)",
+        "recorded_scalars": {
+          "f1852_donor_max_damage": null,
+          "transfer_recip_d_max": 0.9997425686250154,
+          "transfer_receiver_frac_ge_0p5": null,
+          "transfer_receiver_nodes": 13911
+        }
+      },
+      "crack_front": {
+        "tip_status": "see crack_front_table",
+        "tip_recorded": [
+          26.15530776977539,
+          68.29853820800781
+        ]
+      },
+      "energy": {
+        "status": "see C02_C06_ENERGY_CONTINUITY / C02_C06_UEL_ENERGY_BALANCE"
+      }
+    },
+    "C06": {
+      "cycle_index": 6,
+      "pbs_job_id": "1428721.mmaster02",
+      "datacheck_job_id": "1428704.mmaster02",
+      "deck_file": "PK_METHOD_C_CASE3_CYCLE6.inp",
+      "deck_sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0",
+      "classification_recorded": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT",
+      "sm_may_advance": true,
+      "abaqus_verdict": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+      "sta_verdict_completed_successfully": true,
+      "dat_verdict_completed_successfully": "UNKNOWN",
+      "receipt_evidence_hash_verification": {
+        "sta_sha256": {
+          "local_sha256": "4FF83E908D64570012D0D4E0F9984DEAD03EF17F0F684D549BE72787FE06AC2C",
+          "receipt_sha256": "4FF83E908D64570012D0D4E0F9984DEAD03EF17F0F684D549BE72787FE06AC2C",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.sta"
+        },
+        "msg_sha256": {
+          "local_sha256": "0C5CECDB0FDE1AB0740CEE1B5F31A9354B579550AA9F8200B1DD269632EBCAAD",
+          "receipt_sha256": "0C5CECDB0FDE1AB0740CEE1B5F31A9354B579550AA9F8200B1DD269632EBCAAD",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.msg"
+        },
+        "dat_sha256": {
+          "local_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+          "receipt_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat"
+        },
+        "exec_record_sha256": {
+          "local_sha256": "2C6CCFD756ED15667E74FA290660859624AF8FBE0B5D759A9626766A771AA712",
+          "receipt_sha256": "2C6CCFD756ED15667E74FA290660859624AF8FBE0B5D759A9626766A771AA712",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06_exec_record.json"
+        },
+        "stdout_sha256": {
+          "local_sha256": "A1E186171F638E7C6D46F3754B3CE6D13C64170F752A06D9DF2D25F00341916B",
+          "receipt_sha256": "A1E186171F638E7C6D46F3754B3CE6D13C64170F752A06D9DF2D25F00341916B",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06_stdout.log"
+        },
+        "deck_sha256": {
+          "local_sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0",
+          "receipt_sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0",
+          "match": true,
+          "file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE6.inp",
+          "generation_record_sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0"
+        }
+      },
+      "force_displacement": {
+        "source": "AUTHENTIC_LOCAL_DAT (C3_PROSP_C06.dat) \u2014 chronological accepted increments; STA cross-check",
+        "completeness": "FULL: all Step-2 accepted increments and the Step-1 hold increment parsed from the local .dat",
+        "n_step1_increments": 1,
+        "n_step2_accepted_increments": 269,
+        "cutback_attempts_step2": 29,
+        "step2_attempts_total": 298,
+        "receipt_or_sm_accepted_step2": 269,
+        "receipt_or_sm_cutback_attempts_step2": 29,
+        "u2_hold_mm": 0.1,
+        "rf2_hold_kN": 1.8783151,
+        "u2_terminal_mm": 0.11001029,
+        "rf2_terminal_kN": 1.7557352,
+        "lpf_terminal_dat": 1.001,
+        "lpf_terminal_sta": 1.0,
+        "riks_arc_total_terminal": 8.39,
+        "riks_arc_inc_terminal": 0.05,
+        "u2_min_on_accepted_step2_mm": 0.10001927,
+        "lpf_min_on_accepted_step2": 0.0019271,
+        "rf2_max_on_accepted_step2_kN": 1.8483815,
+        "rf2_min_on_accepted_step2_kN": 1.6783267,
+        "receipt_terminal_rf2_kN": 1.7557352,
+        "receipt_terminal_u2_mm": 0.11001029,
+        "terminal_matches_receipt": true,
+        "dat_vs_sta_lpf_max_abs_diff": 0.0009999999999998899
+      },
+      "mesh": {
+        "nodes_total_incl_RP": 15085,
+        "nodes_physical": 15084,
+        "elements_total": 15034,
+        "quad": 14679,
+        "tri": 355,
+        "receiver_class": "FRESH (CAE-generated from authentic C05 donor tip; no historical fallback)",
+        "receiver_class_norm": "FRESH",
+        "receiver_mesh_sha256": "6DBC5EE557FF3D10721D5A16C8AA65F5F3DE4FCAC4739A69251CE8623FF56A1E",
+        "donor_job": "1428697 C3_PROSP_C05 Step-2 inc186 terminal",
+        "donor_terminal_state_sha256": "E1E071818EA5D272409E69EE05C1C69FD3523A81D0DE59C4B9E6320B7D809985",
+        "donor_step_increment_frame": {
+          "step": "Step-2-Advance",
+          "frame_idx": 38,
+          "step_time_LPF": 5.785106182098389,
+          "terminal_u2_mm": 0.10004,
+          "tip": [
+            29.789785385131836,
+            67.1502456665039
+          ]
+        },
+        "committed_gp_history_present": true,
+        "history_classification": "TRIAL_PROXY (recorded; authentic committed UEL history not independently recovered)",
+        "transfer_coverage": {
+          "receiver_nodes": 15084,
+          "recip_d_max": 0.9995905368254829,
+          "receiver_frac_ge_0p5": 0.11343145054362239
+        }
+      },
+      "damage": {
+        "status": "NOT AVAILABLE (no local ODB/SDV field for this cycle terminal state)",
+        "recorded_scalars": {
+          "f1852_donor_max_damage": 1.0,
+          "transfer_recip_d_max": 0.9995905368254829,
+          "transfer_receiver_frac_ge_0p5": 0.11343145054362239,
+          "transfer_receiver_nodes": 15084
+        }
+      },
+      "crack_front": {
+        "tip_status": "see crack_front_table",
+        "tip_recorded": [
+          29.789785385131836,
+          67.1502456665039
+        ]
+      },
+      "energy": {
+        "status": "see C02_C06_ENERGY_CONTINUITY / C02_C06_UEL_ENERGY_BALANCE"
+      }
+    }
+  },
+  "matched_load_continuity": {
+    "definition": "delta_pct = (receiver Step-1-Hold terminal RF2 - donor Step-2 terminal RF2)/donor Step-2 terminal RF2 * 100; direct printed points at near-matched u2, no interpolation; gate |delta| <= 5 %",
+    "rows": [
+      {
+        "cycle": "C02",
+        "pbs_job_id": "1428628.mmaster02",
+        "donor_cycle": "C01 (historical HPC campaign, not a prospective job)",
+        "donor_status": "CROSS_CAMPAIGN_CORROBORATION (donor identity not re-verified in this pack)",
+        "donor_source": "CROSS-CAMPAIGN historical record: rp_history_all_cycles.json cycle 1 Step-2-Advance terminal frame",
+        "donor_terminal_rf2_kN": 3.6492154598236084,
+        "donor_terminal_u2_mm": 0.06001043692231178,
+        "receiver_step1_hold_rf2_kN": 3.6377653,
+        "receiver_step1_hold_u2_mm": 0.06,
+        "delta_u2_mm": -1.0436922311785057e-05,
+        "deviation_pct_derived": -0.3137704514756713,
+        "abs_deviation_pct_derived": 0.3137704514756713,
+        "gate_pm5_pass_derived": true,
+        "recorded_donor_rf2_kN": null,
+        "recorded_hold_rf2_kN": null,
+        "recorded_deviation_pct": null,
+        "recorded_gate_pm5": null,
+        "definition": "matched-load continuity = (receiver Step-1-Hold terminal RF2 at the prescribed hold u2 minus donor Step-2 terminal RF2) / donor Step-2 terminal RF2 * 100; near-matched u2 (no interpolation; direct printed points).",
+        "notes": "C02 donor-side value taken from the separate historical HPC campaign record (cycle 1 terminal); not part of the prospective job chain."
+      },
+      {
+        "cycle": "C03",
+        "pbs_job_id": "1428658.mmaster02",
+        "donor_cycle": "C02",
+        "donor_status": "AUTHENTIC_LOCAL_PARSED_DAT (prospective donor cycle)",
+        "donor_source": "C3_PROSP_C02 .dat terminal (Step-2 inc 483)",
+        "donor_terminal_rf2_kN": 3.0287353,
+        "donor_terminal_u2_mm": 0.070009395,
+        "receiver_step1_hold_rf2_kN": 2.993923,
+        "receiver_step1_hold_u2_mm": 0.07,
+        "delta_u2_mm": -9.39499999999538e-06,
+        "deviation_pct_derived": -1.1494005435205914,
+        "abs_deviation_pct_derived": 1.1494005435205914,
+        "gate_pm5_pass_derived": true,
+        "recorded_donor_rf2_kN": 3.0287353,
+        "recorded_hold_rf2_kN": 2.993923,
+        "recorded_deviation_pct": -1.149,
+        "recorded_gate_pm5": true,
+        "definition": "matched-load continuity = (receiver Step-1-Hold terminal RF2 at the prescribed hold u2 minus donor Step-2 terminal RF2) / donor Step-2 terminal RF2 * 100; near-matched u2 (no interpolation; direct printed points).",
+        "notes": ""
+      },
+      {
+        "cycle": "C04",
+        "pbs_job_id": "1428684.mmaster02",
+        "donor_cycle": "C03",
+        "donor_status": "AUTHENTIC_LOCAL_PARSED_DAT (prospective donor cycle)",
+        "donor_source": "C3_PROSP_C03 .dat terminal (Step-2 inc 444)",
+        "donor_terminal_rf2_kN": 2.665843,
+        "donor_terminal_u2_mm": 0.080010965,
+        "receiver_step1_hold_rf2_kN": 2.6170325,
+        "receiver_step1_hold_u2_mm": 0.08,
+        "delta_u2_mm": -1.0965000000001668e-05,
+        "deviation_pct_derived": -1.8309592875499452,
+        "abs_deviation_pct_derived": 1.8309592875499452,
+        "gate_pm5_pass_derived": true,
+        "recorded_donor_rf2_kN": 2.665843,
+        "recorded_hold_rf2_kN": 2.6170325,
+        "recorded_deviation_pct": -1.8309592875499454,
+        "recorded_gate_pm5": true,
+        "definition": "matched-load continuity = (receiver Step-1-Hold terminal RF2 at the prescribed hold u2 minus donor Step-2 terminal RF2) / donor Step-2 terminal RF2 * 100; near-matched u2 (no interpolation; direct printed points).",
+        "notes": ""
+      },
+      {
+        "cycle": "C05",
+        "pbs_job_id": "1428697.mmaster02",
+        "donor_cycle": "C04",
+        "donor_status": "AUTHENTIC_LOCAL_PARSED_DAT (prospective donor cycle)",
+        "donor_source": "C3_PROSP_C04 .dat terminal (Step-2 inc 515)",
+        "donor_terminal_rf2_kN": 2.1861428,
+        "donor_terminal_u2_mm": 0.090003793,
+        "receiver_step1_hold_rf2_kN": 2.1539385,
+        "receiver_step1_hold_u2_mm": 0.09,
+        "delta_u2_mm": -3.7930000000019337e-06,
+        "deviation_pct_derived": -1.4731105397140403,
+        "abs_deviation_pct_derived": 1.4731105397140403,
+        "gate_pm5_pass_derived": true,
+        "recorded_donor_rf2_kN": 2.1861428,
+        "recorded_hold_rf2_kN": 2.1539385,
+        "recorded_deviation_pct": -1.4731105397140403,
+        "recorded_gate_pm5": true,
+        "definition": "matched-load continuity = (receiver Step-1-Hold terminal RF2 at the prescribed hold u2 minus donor Step-2 terminal RF2) / donor Step-2 terminal RF2 * 100; near-matched u2 (no interpolation; direct printed points).",
+        "notes": ""
+      },
+      {
+        "cycle": "C06",
+        "pbs_job_id": "1428721.mmaster02",
+        "donor_cycle": "C05",
+        "donor_status": "AUTHENTIC_LOCAL_PARSED_DAT (prospective donor cycle)",
+        "donor_source": "C3_PROSP_C05 .dat terminal (Step-2 inc 186)",
+        "donor_terminal_rf2_kN": 1.9194119,
+        "donor_terminal_u2_mm": 0.10004,
+        "receiver_step1_hold_rf2_kN": 1.8783151,
+        "receiver_step1_hold_u2_mm": 0.1,
+        "delta_u2_mm": -3.999999999999837e-05,
+        "deviation_pct_derived": -2.141114161061523,
+        "abs_deviation_pct_derived": 2.141114161061523,
+        "gate_pm5_pass_derived": true,
+        "recorded_donor_rf2_kN": 1.9194119,
+        "recorded_hold_rf2_kN": 1.8783151,
+        "recorded_deviation_pct": -2.141114161061523,
+        "recorded_gate_pm5": true,
+        "definition": "matched-load continuity = (receiver Step-1-Hold terminal RF2 at the prescribed hold u2 minus donor Step-2 terminal RF2) / donor Step-2 terminal RF2 * 100; near-matched u2 (no interpolation; direct printed points).",
+        "notes": ""
+      }
+    ]
+  },
+  "mesh_evolution_table": [
+    {
+      "cycle": "C02",
+      "cycle_index": 2,
+      "source_job": "1428628.mmaster02",
+      "deck_file": "PK_METHOD_C_CASE3_CYCLE2.inp",
+      "deck_sha256": "D524F2BF695AD15FCB71362DC11A8EC16E8EEA9873900F5AB8360F0A6F2895D5",
+      "nodes_total_incl_RP": 8468,
+      "nodes_physical": 8467,
+      "elements_total": 8359,
+      "elements_quad": 8120,
+      "elements_tri": 239,
+      "phase_uel_quads": 8120,
+      "phase_uel_tris": 239,
+      "disp_uel_quads": 8120,
+      "disp_uel_tris": 239,
+      "deck_heading": "** METHOD C CASE 3: ADAPTIVE RE-EQUILIBRATION & ADVANCE DECK (CYCLE 2)"
+    },
+    {
+      "cycle": "C03",
+      "cycle_index": 3,
+      "source_job": "1428658.mmaster02",
+      "deck_file": "PK_METHOD_C_CASE3_CYCLE3.inp",
+      "deck_sha256": "F564F4A3F6A43C94377C795AC8CE8370BECD2330C3C9E428D554E06B8D426AF2",
+      "nodes_total_incl_RP": 10395,
+      "nodes_physical": 10394,
+      "elements_total": 10287,
+      "elements_quad": 10046,
+      "elements_tri": 241,
+      "phase_uel_quads": 10046,
+      "phase_uel_tris": 241,
+      "disp_uel_quads": 10046,
+      "disp_uel_tris": 241,
+      "deck_heading": "** METHOD C CASE 3: ADAPTIVE RE-EQUILIBRATION & ADVANCE DECK (CYCLE 3)"
+    },
+    {
+      "cycle": "C04",
+      "cycle_index": 4,
+      "source_job": "1428684.mmaster02",
+      "deck_file": "PK_METHOD_C_CASE3_CYCLE4.inp",
+      "deck_sha256": "722FCD408B78EA741B880F40FB881B4B018DB09E0F77D91138520F9AA8F7AF2C",
+      "nodes_total_incl_RP": 11927,
+      "nodes_physical": 11926,
+      "elements_total": 11841,
+      "elements_quad": 11556,
+      "elements_tri": 285,
+      "phase_uel_quads": 11556,
+      "phase_uel_tris": 285,
+      "disp_uel_quads": 11556,
+      "disp_uel_tris": 285,
+      "deck_heading": "** METHOD C CASE 3: ADAPTIVE RE-EQUILIBRATION & ADVANCE DECK (CYCLE 4)"
+    },
+    {
+      "cycle": "C05",
+      "cycle_index": 5,
+      "source_job": "1428697.mmaster02",
+      "deck_file": "PK_METHOD_C_CASE3_CYCLE5.inp",
+      "deck_sha256": "586E4BF2AA527149BD4FA476848BDE1C5B53BF3E9D0DDB811340668DEC5AC3EC",
+      "nodes_total_incl_RP": 13912,
+      "nodes_physical": 13911,
+      "elements_total": 13855,
+      "elements_quad": 13512,
+      "elements_tri": 343,
+      "phase_uel_quads": 13512,
+      "phase_uel_tris": 343,
+      "disp_uel_quads": 13512,
+      "disp_uel_tris": 343,
+      "deck_heading": "** METHOD C CASE 3: ADAPTIVE RE-EQUILIBRATION & ADVANCE DECK (CYCLE 5)"
+    },
+    {
+      "cycle": "C06",
+      "cycle_index": 6,
+      "source_job": "1428721.mmaster02",
+      "deck_file": "PK_METHOD_C_CASE3_CYCLE6.inp",
+      "deck_sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0",
+      "nodes_total_incl_RP": 15085,
+      "nodes_physical": 15084,
+      "elements_total": 15034,
+      "elements_quad": 14679,
+      "elements_tri": 355,
+      "phase_uel_quads": 14679,
+      "phase_uel_tris": 355,
+      "disp_uel_quads": 14679,
+      "disp_uel_tris": 355,
+      "deck_heading": "** METHOD C CASE 3: ADAPTIVE RE-EQUILIBRATION & ADVANCE DECK (CYCLE 6)"
+    }
+  ],
+  "crack_front_table": [
+    {
+      "cycle": "C02",
+      "tip_x_mm": null,
+      "tip_y_mm": null,
+      "source_status": "NOT AVAILABLE",
+      "source_file": "",
+      "basis": "",
+      "terminal_u2_mm": 0.070009395,
+      "chord_from_notch_root_mm": null,
+      "delta_x_mm": null,
+      "delta_y_mm": null,
+      "delta_chord_from_prev_recorded_tip_mm": null,
+      "delta_u2_from_prev_recorded_tip_mm": null
+    },
+    {
+      "cycle": "C03",
+      "tip_x_mm": null,
+      "tip_y_mm": null,
+      "source_status": "NOT AVAILABLE",
+      "source_file": "",
+      "basis": "",
+      "terminal_u2_mm": 0.080010965,
+      "chord_from_notch_root_mm": null,
+      "delta_x_mm": null,
+      "delta_y_mm": null,
+      "delta_chord_from_prev_recorded_tip_mm": null,
+      "delta_u2_from_prev_recorded_tip_mm": null
+    },
+    {
+      "cycle": "C04",
+      "tip_x_mm": 26.15530776977539,
+      "tip_y_mm": 68.29853820800781,
+      "source_status": "RECORDED_IN_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C05_GENERATION_RECORD.json",
+      "basis": "field donor_identity.tip (donor = 1428684 C3_PROSP_C04 terminal)",
+      "terminal_u2_mm": 0.090003793,
+      "chord_from_notch_root_mm": 16.244658856552647,
+      "delta_x_mm": null,
+      "delta_y_mm": null,
+      "delta_chord_from_prev_recorded_tip_mm": null,
+      "delta_u2_from_prev_recorded_tip_mm": null
+    },
+    {
+      "cycle": "C05",
+      "tip_x_mm": 29.789785385131836,
+      "tip_y_mm": 67.1502456665039,
+      "source_status": "RECORDED_IN_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "basis": "field donor_identity.tip (donor = 1428697 C3_PROSP_C05 terminal)",
+      "terminal_u2_mm": 0.10004,
+      "chord_from_notch_root_mm": 19.99391670861058,
+      "delta_x_mm": 3.6344776153564453,
+      "delta_y_mm": -1.1482925415039062,
+      "delta_chord_from_prev_recorded_tip_mm": 3.8115617924153575,
+      "delta_u2_from_prev_recorded_tip_mm": 0.010036207000000005
+    },
+    {
+      "cycle": "C06",
+      "tip_x_mm": 32.224945068359375,
+      "tip_y_mm": 65.76395416259766,
+      "source_status": "RECORDED_IN_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C07_GENERATION_RECORD.json",
+      "basis": "field donor_identity.tip (donor = 1428721 C3_PROSP_C06 terminal), verified locally against C06 terminal state (see below)",
+      "terminal_u2_mm": 0.11001029,
+      "chord_from_notch_root_mm": 22.625036301145805,
+      "delta_x_mm": 2.435159683227539,
+      "delta_y_mm": -1.38629150390625,
+      "delta_chord_from_prev_recorded_tip_mm": 2.8021075669252067,
+      "delta_u2_from_prev_recorded_tip_mm": 0.009970289999999993
+    }
+  ],
+  "crack_front_definitions": {
+    "tip_rule": "max-x physical node among nodes with d >= 0.95 in the terminal frame (portable_common.damage_geometry)",
+    "notch_root_mm": [
+      10.0,
+      70.0
+    ],
+    "geometry_source": "scripts/remeshing/generate_case3_adaptive_corridor_mesh.py",
+    "l0_mm": 0.285,
+    "notch_length_mm": 10.0,
+    "note": "only three recorded tip positions exist (C04, C05, C06 terminals); no crack path exists between them; the C06 arc-length value is a geometric diagnostic of the damaged region."
+  },
+  "energy_continuity": {
+    "definition": "delta_pct = (receiver_step1_hold_E - donor_terminal_E)/donor_terminal_E * 100 (historical Case 3 energy gate form)",
+    "cycles": [
+      {
+        "cycle": "C05",
+        "donor_cycle": "C04",
+        "donor_source_status": "NOT AVAILABLE locally (C04 uel_energy_balance.csv not local; C03 attempt listing records one present remotely, 43,243 bytes, not downloaded)",
+        "receiver_hold_status": "AVAILABLE (local CSV)",
+        "continuity_delta_pct": null,
+        "gate_pm5": null,
+        "note": "C05 held energy (Step-1) and C05 terminal energy are available; the C04 donor terminal energy required for a continuity delta is not available locally."
+      },
+      {
+        "cycle": "C06",
+        "donor_cycle": "C05",
+        "donor_source_status": "AVAILABLE (local CSV C05 terminal)",
+        "receiver_hold_status": "AVAILABLE (local CSV C06 Step-1 hold)",
+        "e_elastic_hold": 0.093915756,
+        "e_fracture_hold": 0.11198247,
+        "e_total_hold": 0.20589822,
+        "e_elastic_donor": 0.096008981,
+        "e_fracture_donor": 0.11082009,
+        "e_total_donor": 0.20682907,
+        "continuity_delta_pct": {
+          "e_elastic_pct": -2.1802387424568024,
+          "e_fracture_pct": 1.0488892402090673,
+          "e_total_pct": -0.4500576248783649
+        },
+        "gate_pm5": true,
+        "note": "Formula (historical Case 3 gate form): delta_pct = (receiver_hold - donor_terminal)/donor_terminal*100. Recorded agent1 C06 record differs by <= 4.44e-16 pct-points."
+      }
+    ],
+    "c05_local_csvs": {
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C05_uel_energy_balance.csv",
+      "source_sha256": "9465F904A22D5446501B931DD762D2AA7AAA5AEB5E04366D15CF27C317C07755",
+      "rows_total": 187,
+      "rows_step1": 1,
+      "rows_step2": 186,
+      "expected_step2_rows": 186,
+      "hold": {
+        "step": 1,
+        "inc": 1,
+        "total_time": 1.0,
+        "step_time": 1.0,
+        "e_elastic": 0.096927232,
+        "e_fracture": 0.095229852,
+        "e_total": 0.19215708,
+        "csv_line": 2
+      },
+      "terminal": {
+        "step": 2,
+        "inc": 186,
+        "total_time": 6.7851063,
+        "step_time": 5.7851063,
+        "e_elastic": 0.096008981,
+        "e_fracture": 0.11082009,
+        "e_total": 0.20682907,
+        "csv_line": 188
+      },
+      "identity_residual_max_abs_kNmm": 9.000000023018373e-09,
+      "within_cycle_change_pct": {
+        "e_elastic": -0.9473612121720435,
+        "e_fracture": 16.371166889978987,
+        "e_total": 7.6354147346535415
+      },
+      "hold_step_time": 1.0,
+      "terminal_step2_time": 5.7851063
+    },
+    "c06_local_csvs": {
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_uel_energy_balance.csv",
+      "source_sha256": "F083F97C4EB367161763F09382B07E54F8A9D74E44925BAE21FA09E02BD0A423",
+      "rows_total": 270,
+      "rows_step1": 1,
+      "rows_step2": 269,
+      "expected_step2_rows": 269,
+      "hold": {
+        "step": 1,
+        "inc": 1,
+        "total_time": 1.0,
+        "step_time": 1.0,
+        "e_elastic": 0.093915756,
+        "e_fracture": 0.11198247,
+        "e_total": 0.20589822,
+        "csv_line": 2
+      },
+      "terminal": {
+        "step": 2,
+        "inc": 269,
+        "total_time": 9.3881185,
+        "step_time": 8.3881185,
+        "e_elastic": 0.09657447,
+        "e_fracture": 0.12359148,
+        "e_total": 0.22016595,
+        "csv_line": 271
+      },
+      "identity_residual_max_abs_kNmm": 9.999999994736442e-09,
+      "within_cycle_change_pct": {
+        "e_elastic": 2.8309562881014263,
+        "e_fracture": 10.366810090900838,
+        "e_total": 6.929506238567778
+      },
+      "hold_step_time": 1.0,
+      "terminal_step2_time": 8.3881185
+    },
+    "c06_recorded_vs_derived_check": {
+      "recorded": {
+        "E_elastic_pct": -2.180238742456803,
+        "E_fracture_pct": 1.0488892402090673,
+        "E_total_pct": -0.4500576248783649
+      },
+      "derived_from_local_csvs": {
+        "e_elastic_pct": -2.1802387424568024,
+        "e_fracture_pct": 1.0488892402090673,
+        "e_total_pct": -0.4500576248783649
+      },
+      "max_abs_diff_pct": 4.440892098500626e-16,
+      "recorded_donor_c05_terminal": {
+        "step": 2,
+        "inc": 186,
+        "total_time": 6.7851063,
+        "step_time": 5.7851063,
+        "E_elastic": 0.096008981,
+        "E_fracture": 0.11082009,
+        "E_total": 0.20682907
+      },
+      "recorded_receiver_c06_hold": {
+        "step": 1,
+        "inc": 1,
+        "total_time": 1.0,
+        "step_time": 1.0,
+        "E_elastic": 0.093915756,
+        "E_fracture": 0.11198247,
+        "E_total": 0.20589822
+      }
+    }
+  },
+  "damage_terminal_C06": {
+    "cycle": "C06",
+    "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_terminal_state.json",
+    "source_sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+    "source_odb": "C3_PROSP_C06.odb",
+    "step_name": "Step-2-Advance",
+    "frame_idx": 54,
+    "terminal_u2_mm": 0.11001,
+    "num_nodes_in_state": 15085,
+    "max_damage": 1.0,
+    "max_history_MPa": 229.89976501464844,
+    "physical_nodes_used": 15084,
+    "n_physical_elements": 15034,
+    "d_mean": 0.15671148782739838,
+    "d_median": 0.05018587521321717,
+    "d_p90": 0.5811473478873571,
+    "d_p99": 0.9983107050259908,
+    "d_max": 1.0,
+    "d_min": 3.0561931652073326e-08,
+    "counts": {
+      "ge_0p10": 4674,
+      "ge_0p50": 1716,
+      "ge_0p90": 748,
+      "ge_0p95": 558,
+      "ge_0p99": 306
+    },
+    "fractions": {
+      "ge_0p10": 0.30986475735879077,
+      "ge_0p50": 0.11376292760540971,
+      "ge_0p90": 0.049588968443383716,
+      "ge_0p95": 0.03699284009546539,
+      "ge_0p99": 0.02028639618138425
+    },
+    "tip_recorded_mm": [
+      32.224945068359375,
+      65.76395416259766
+    ],
+    "tip_recomputed_d95_maxx_mm": [
+      32.2249451,
+      65.7639542
+    ],
+    "tip_recomputed_matches_recorded": true,
+    "tip_abs_diff_mm": [
+      3.164062434279913e-08,
+      3.7402344332804205e-08
+    ],
+    "tip_match_note": "match within 1e-6 mm; residual O(3e-8 mm) is consistent with deck coordinate rounding",
+    "crack_arc_length_mm_derived": 22.88976665539372,
+    "crack_arc_definition": "portable_common.damage_geometry: nodes with d>=0.95 and x>=notch_length(10.0); binned in x with bin width l0=0.285 mm; polyline through bin centroids",
+    "crack_arc_n_bins": 78,
+    "crack_arc_first_centre": [
+      10.131786225,
+      69.941452975
+    ],
+    "crack_arc_last_centre": [
+      32.06987,
+      65.85795846666666
+    ],
+    "recorded_transfer_scalars": {
+      "C06_receiver_frac_ge_0p5_recorded": 0.11343145054362239,
+      "C06_receiver_recip_d_max_recorded": 0.9995905368254829,
+      "C07_receiver_frac_ge_0p5_recorded": 0.11348081153752139,
+      "C05_receiver_recip_d_max_recorded": 0.9997425686250154,
+      "note": "recorded in PROSPECTIVE_C06/C07/C05_GENERATION_RECORD.json transfer_coverage; these are transfer receiver statistics at generation time, not cycle-terminal ODB fields"
+    },
+    "provenance_note": "Local scratchpad copy of the C06 terminal ODB extract; SHA-256 equals the C3_PROSP_C07_EVIDENCE_CLOSURE.json donor_terminal_state_sha256 (F89A7FA1...)."
+  },
+  "riks_arc_recorded_vs_dat_corroboration": [
+    {
+      "cycle_terminal": "C03",
+      "record_file": "PROSPECTIVE_C04_GENERATION_RECORD.json",
+      "recorded_field": "step_time_LPF",
+      "recorded_value": 18.2448787689209,
+      "dat_total_arc_printed": 18.2,
+      "abs_diff": 0.04487876892089915,
+      "status": "CORROBORATION (DAT prints TOTAL ARC LENGTH to ~3 significant figures)"
+    },
+    {
+      "cycle_terminal": "C04",
+      "record_file": "PROSPECTIVE_C05_GENERATION_RECORD.json",
+      "recorded_field": "step_time_LPF",
+      "recorded_value": 18.041109085083008,
+      "dat_total_arc_printed": 18.0,
+      "abs_diff": 0.04110908508300781,
+      "status": "CORROBORATION (DAT prints TOTAL ARC LENGTH to ~3 significant figures)"
+    },
+    {
+      "cycle_terminal": "C05",
+      "record_file": "PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "recorded_field": "step_time_LPF",
+      "recorded_value": 5.785106182098389,
+      "dat_total_arc_printed": 5.79,
+      "abs_diff": 0.004893817901611364,
+      "status": "CORROBORATION (DAT prints TOTAL ARC LENGTH to ~3 significant figures)"
+    },
+    {
+      "cycle_terminal": "C06",
+      "record_file": "PROSPECTIVE_C07_GENERATION_RECORD.json",
+      "recorded_field": "step_time_cumulative_RIKS_arc_parameter",
+      "recorded_value": 8.388118743896484,
+      "dat_total_arc_printed": 8.39,
+      "abs_diff": 0.0018812561035161934,
+      "status": "CORROBORATION (DAT prints TOTAL ARC LENGTH to ~3 significant figures)"
+    }
+  ],
+  "computational_cost": [
+    {
+      "cycle": "C02",
+      "pbs_job_id": "1428628.mmaster02",
+      "reservation_id": "RES-C3PROSP-C02-SOLVE-325",
+      "attempt_id": "c3prosp_c02_solve_1428628.mmaster02",
+      "pid": 545916,
+      "returncode": 0,
+      "submit_time_ledger_utc": "2026-12-14T14:27:43.7547537+00:00",
+      "launch_utc": "2026-12-14T14:27:46Z",
+      "exit_utc": "2026-12-14T14:49:24Z",
+      "queue_wait_s": 3.21,
+      "exec_wall_s": 1297.4621109962463,
+      "abaqus_jobtime_wallclock_s": 1284.0,
+      "abaqus_cpu_user_s": 1220.0,
+      "abaqus_cpu_system_s": 42.0,
+      "abaqus_cpu_total_s": 1270.0,
+      "accepted_step2": 483,
+      "cutback_attempts_step2": 41,
+      "exec_wall_s_per_accepted_increment": 2.686256958584361,
+      "cpu_s_per_accepted_increment": 2.629399585921325,
+      "dat_warnings": 12,
+      "memory_limit_gb": 16,
+      "memory_min_required_step1_MB": 30,
+      "memory_min_required_step2_MB": 27,
+      "memory_to_minimize_io_step2_MB": 100,
+      "pbs_resources_used_walltime": null,
+      "pbs_resources_used_cput": null,
+      "pbs_resources_used_mem": null,
+      "pbs_exec_host": null,
+      "source_exec_record": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02_exec_record.json",
+      "source_dat_jobtime": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat"
+    },
+    {
+      "cycle": "C03",
+      "pbs_job_id": "1428658.mmaster02",
+      "reservation_id": "RES-C3PROSP-C03-SOLVE-325",
+      "attempt_id": "c3prosp_c03_solve_1428658.mmaster02",
+      "pid": 598217,
+      "returncode": 0,
+      "submit_time_ledger_utc": "2026-12-14T15:14:27.3276120+00:00",
+      "launch_utc": "2026-12-14T15:14:31Z",
+      "exit_utc": "2026-12-14T15:39:14Z",
+      "queue_wait_s": 4.54,
+      "exec_wall_s": 1483.092826128006,
+      "abaqus_jobtime_wallclock_s": 1470.0,
+      "abaqus_cpu_user_s": 1410.0,
+      "abaqus_cpu_system_s": 45.0,
+      "abaqus_cpu_total_s": 1450.0,
+      "accepted_step2": 444,
+      "cutback_attempts_step2": 22,
+      "exec_wall_s_per_accepted_increment": 3.3402991579459593,
+      "cpu_s_per_accepted_increment": 3.265765765765766,
+      "dat_warnings": 12,
+      "memory_limit_gb": 16,
+      "memory_min_required_step1_MB": 33,
+      "memory_min_required_step2_MB": 29,
+      "memory_to_minimize_io_step2_MB": 119,
+      "pbs_resources_used_walltime": "00:24:47",
+      "pbs_resources_used_cput": "00:24:25",
+      "pbs_resources_used_mem": "1251320kb",
+      "pbs_exec_host": "mnode098/0",
+      "source_exec_record": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03_exec_record.json",
+      "source_dat_jobtime": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat"
+    },
+    {
+      "cycle": "C04",
+      "pbs_job_id": "1428684.mmaster02",
+      "reservation_id": "RES-C3PROSP-C04-SOLVE-325",
+      "attempt_id": "c3prosp_c04_solve_1428684.mmaster02",
+      "pid": 600626,
+      "returncode": 0,
+      "submit_time_ledger_utc": "2026-12-14T16:11:32.0176349+00:00",
+      "launch_utc": "2026-12-14T16:11:35Z",
+      "exit_utc": "2026-12-14T16:46:06Z",
+      "queue_wait_s": 3.67,
+      "exec_wall_s": 2070.3201332092285,
+      "abaqus_jobtime_wallclock_s": 2058.0,
+      "abaqus_cpu_user_s": 1980.0,
+      "abaqus_cpu_system_s": 59.0,
+      "abaqus_cpu_total_s": 2040.0,
+      "accepted_step2": 515,
+      "cutback_attempts_step2": 47,
+      "exec_wall_s_per_accepted_increment": 4.020039093610152,
+      "cpu_s_per_accepted_increment": 3.9611650485436893,
+      "dat_warnings": 11,
+      "memory_limit_gb": 16,
+      "memory_min_required_step1_MB": 36,
+      "memory_min_required_step2_MB": 32,
+      "memory_to_minimize_io_step2_MB": 138,
+      "pbs_resources_used_walltime": null,
+      "pbs_resources_used_cput": null,
+      "pbs_resources_used_mem": null,
+      "pbs_exec_host": null,
+      "source_exec_record": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04_exec_record.json",
+      "source_dat_jobtime": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat"
+    },
+    {
+      "cycle": "C05",
+      "pbs_job_id": "1428697.mmaster02",
+      "reservation_id": "RES-C3PROSP-C05-SOLVE-325",
+      "attempt_id": "c3prosp_c05_solve_1428697.mmaster02",
+      "pid": 603240,
+      "returncode": 0,
+      "submit_time_ledger_utc": "2026-12-14T17:16:06.3139988+00:00",
+      "launch_utc": "2026-12-14T17:16:10Z",
+      "exit_utc": "2026-12-14T17:30:04Z",
+      "queue_wait_s": 3.74,
+      "exec_wall_s": 834.5030751228333,
+      "abaqus_jobtime_wallclock_s": 824.0,
+      "abaqus_cpu_user_s": 792.0,
+      "abaqus_cpu_system_s": 24.0,
+      "abaqus_cpu_total_s": 816.0,
+      "accepted_step2": 186,
+      "cutback_attempts_step2": 19,
+      "exec_wall_s_per_accepted_increment": 4.486575672703404,
+      "cpu_s_per_accepted_increment": 4.387096774193548,
+      "dat_warnings": 12,
+      "memory_limit_gb": 16,
+      "memory_min_required_step1_MB": 38,
+      "memory_min_required_step2_MB": 36,
+      "memory_to_minimize_io_step2_MB": 159,
+      "pbs_resources_used_walltime": null,
+      "pbs_resources_used_cput": null,
+      "pbs_resources_used_mem": null,
+      "pbs_exec_host": null,
+      "source_exec_record": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05_exec_record.json",
+      "source_dat_jobtime": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat"
+    },
+    {
+      "cycle": "C06",
+      "pbs_job_id": "1428721.mmaster02",
+      "reservation_id": "RES-C3PROSP-C06-SOLVE-325",
+      "attempt_id": "c3prosp_c06_solve_1428721.mmaster02",
+      "pid": 416830,
+      "returncode": 0,
+      "submit_time_ledger_utc": "2026-12-14T19:42:56.2563587+00:00",
+      "launch_utc": "2026-12-14T19:43:00Z",
+      "exit_utc": "2026-12-14T20:05:19Z",
+      "queue_wait_s": 4.71,
+      "exec_wall_s": 1338.9441559314728,
+      "abaqus_jobtime_wallclock_s": 1327.0,
+      "abaqus_cpu_user_s": 1280.0,
+      "abaqus_cpu_system_s": 36.0,
+      "abaqus_cpu_total_s": 1310.0,
+      "accepted_step2": 269,
+      "cutback_attempts_step2": 29,
+      "exec_wall_s_per_accepted_increment": 4.9774875685184865,
+      "cpu_s_per_accepted_increment": 4.869888475836431,
+      "dat_warnings": 12,
+      "memory_limit_gb": 16,
+      "memory_min_required_step1_MB": 40,
+      "memory_min_required_step2_MB": 38,
+      "memory_to_minimize_io_step2_MB": 172,
+      "pbs_resources_used_walltime": null,
+      "pbs_resources_used_cput": null,
+      "pbs_resources_used_mem": null,
+      "pbs_exec_host": null,
+      "source_exec_record": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06_exec_record.json",
+      "source_dat_jobtime": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat"
+    }
+  ],
+  "historical_cross_campaign_corroboration": {
+    "source_file": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/data/rp_history_all_cycles.json",
+    "source_sha256": "1841510E234D84A8C70B0D46E6CC4088851CFC63A966F815C1A34DAD3A2F7D54",
+    "status": "CORROBORATION_ONLY_SEPARATE_CAMPAIGN; not a prospective job",
+    "rows": [
+      {
+        "prospective_cycle": "C02",
+        "historical_cycle_index": 2,
+        "historical_path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c/PK_METHOD_C_CASE3_CYCLE2.odb",
+        "historical_nframes": 98,
+        "historical_terminal_u2_mm": 0.07000939548015594,
+        "historical_terminal_rf2_kN": 3.028735399246216,
+        "historical_terminal_fv": 17.080686569213867,
+        "prospective_terminal_u2_mm": 0.070009395,
+        "prospective_terminal_rf2_kN": 3.0287353,
+        "abs_diff_u2_mm": 4.801559427836111e-10,
+        "abs_diff_rf2_kN": 9.92462156901297e-08,
+        "rel_diff_rf2_pct": 3.2768203840768025e-06,
+        "status": "CORROBORATION_ONLY_SEPARATE_CAMPAIGN"
+      },
+      {
+        "prospective_cycle": "C03",
+        "historical_cycle_index": 3,
+        "historical_path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c/PK_METHOD_C_CASE3_CYCLE3.odb",
+        "historical_nframes": 90,
+        "historical_terminal_u2_mm": 0.08001096546649933,
+        "historical_terminal_rf2_kN": 2.6658430099487305,
+        "historical_terminal_fv": 18.2448787689209,
+        "prospective_terminal_u2_mm": 0.080010965,
+        "prospective_terminal_rf2_kN": 2.665843,
+        "abs_diff_u2_mm": 4.664993252800897e-10,
+        "abs_diff_rf2_kN": 9.94873028403731e-09,
+        "rel_diff_rf2_pct": 3.731926555328768e-07,
+        "status": "CORROBORATION_ONLY_SEPARATE_CAMPAIGN"
+      },
+      {
+        "prospective_cycle": "C04",
+        "historical_cycle_index": 4,
+        "historical_path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c/PK_METHOD_C_CASE3_CYCLE4.odb",
+        "historical_nframes": 104,
+        "historical_terminal_u2_mm": 0.09000379592180252,
+        "historical_terminal_rf2_kN": 2.186142683029175,
+        "historical_terminal_fv": 18.041109085083008,
+        "prospective_terminal_u2_mm": 0.090003793,
+        "prospective_terminal_rf2_kN": 2.1861428,
+        "abs_diff_u2_mm": 2.9218025221489086e-09,
+        "abs_diff_rf2_kN": 1.1697082502593048e-07,
+        "rel_diff_rf2_pct": 5.350557384720271e-06,
+        "status": "CORROBORATION_ONLY_SEPARATE_CAMPAIGN"
+      },
+      {
+        "prospective_cycle": "C05",
+        "historical_cycle_index": 5,
+        "historical_path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c/PK_METHOD_C_CASE3_CYCLE5.odb",
+        "historical_nframes": 117,
+        "historical_terminal_u2_mm": 0.10000442713499069,
+        "historical_terminal_rf2_kN": 1.8953535556793213,
+        "historical_terminal_fv": 26.268558502197266,
+        "prospective_terminal_u2_mm": 0.10004,
+        "prospective_terminal_rf2_kN": 1.9194119,
+        "abs_diff_u2_mm": 3.557286500931178e-05,
+        "abs_diff_rf2_kN": 0.02405834432067877,
+        "rel_diff_rf2_pct": 1.2534226926840857,
+        "status": "CORROBORATION_ONLY_SEPARATE_CAMPAIGN"
+      },
+      {
+        "prospective_cycle": "C06",
+        "historical_cycle_index": 6,
+        "historical_path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c/PK_METHOD_C_CASE3_CYCLE6.odb",
+        "historical_nframes": 327,
+        "historical_terminal_u2_mm": 0.11000033468008041,
+        "historical_terminal_rf2_kN": 1.744011402130127,
+        "historical_terminal_fv": 77.88290405273438,
+        "prospective_terminal_u2_mm": 0.11001029,
+        "prospective_terminal_rf2_kN": 1.7557352,
+        "abs_diff_u2_mm": 9.955319919582872e-06,
+        "abs_diff_rf2_kN": 0.011723797869872987,
+        "rel_diff_rf2_pct": 0.6677429415251792,
+        "status": "CORROBORATION_ONLY_SEPARATE_CAMPAIGN"
+      },
+      {
+        "prospective_cycle": "C02 (Step-1 hold)",
+        "historical_cycle_index": 2,
+        "historical_path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c/PK_METHOD_C_CASE3_CYCLE2.odb",
+        "historical_nframes": 2,
+        "historical_terminal_u2_mm": 0.05999999865889549,
+        "historical_terminal_rf2_kN": 3.637765407562256,
+        "historical_terminal_fv": 1.0,
+        "prospective_terminal_u2_mm": 0.06,
+        "prospective_terminal_rf2_kN": 3.6377653,
+        "abs_diff_u2_mm": 1.341104505225843e-09,
+        "abs_diff_rf2_kN": 1.0756225599095615e-07,
+        "rel_diff_rf2_pct": 2.9568223104155773e-06,
+        "status": "CORROBORATION_ONLY_SEPARATE_CAMPAIGN"
+      }
+    ],
+    "note": "The historical record derives from ODB paths under /scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c/. It reproduces the prospective C02 hold and the C02/C03/C04 terminal states but differs at cycle 5 (prospective first fresh mesh)."
+  },
+  "integrity_verification": {
+    "receipt_hash_matches_per_cycle": {
+      "C02": {
+        "sta_sha256": true,
+        "msg_sha256": true,
+        "dat_sha256": true,
+        "exec_record_sha256": true,
+        "stdout_sha256": true,
+        "deck_sha256": true
+      },
+      "C03": {
+        "sta_sha256": true,
+        "msg_sha256": true,
+        "dat_sha256": true,
+        "exec_record_sha256": true,
+        "stdout_sha256": true,
+        "deck_sha256": true
+      },
+      "C04": {
+        "sta_sha256": true,
+        "msg_sha256": true,
+        "dat_sha256": true,
+        "exec_record_sha256": true,
+        "stdout_sha256": true,
+        "deck_sha256": true
+      },
+      "C05": {
+        "sta_sha256": true,
+        "msg_sha256": true,
+        "dat_sha256": true,
+        "exec_record_sha256": true,
+        "stdout_sha256": true,
+        "deck_sha256": true
+      },
+      "C06": {
+        "sta_sha256": true,
+        "msg_sha256": true,
+        "dat_sha256": true,
+        "exec_record_sha256": true,
+        "stdout_sha256": true,
+        "deck_sha256": true
+      }
+    },
+    "all_local_solve_evidence_hashes_match_receipts": true,
+    "c05_energy_csv_sha_match_recorded": true,
+    "c06_energy_csv_sha_match_recorded": true,
+    "c06_terminal_state_sha_match_recorded_c07_donor": true
+  },
+  "provenance_files": [
+    {
+      "path": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C05_uel_energy_balance.csv",
+      "sha256": "9465F904A22D5446501B931DD762D2AA7AAA5AEB5E04366D15CF27C317C07755",
+      "bytes": 18217,
+      "roles": "uel_energy_balance_csv (session scratchpad copy of remote attempt artifact)",
+      "notes": ""
+    },
+    {
+      "path": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_terminal_state.json",
+      "sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "bytes": 3965325,
+      "roles": "C06 terminal state extract (scratchpad copy; sha256 == recorded C07 donor_terminal_state_sha256)",
+      "notes": ""
+    },
+    {
+      "path": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_uel_energy_balance.csv",
+      "sha256": "F083F97C4EB367161763F09382B07E54F8A9D74E44925BAE21FA09E02BD0A423",
+      "bytes": 26268,
+      "roles": "uel_energy_balance_csv (session scratchpad copy of remote attempt artifact)",
+      "notes": ""
+    },
+    {
+      "path": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/data/rp_history_all_cycles.json",
+      "sha256": "1841510E234D84A8C70B0D46E6CC4088851CFC63A966F815C1A34DAD3A2F7D54",
+      "bytes": 259434,
+      "roles": "cross_campaign_historical_rp_history",
+      "notes": ""
+    },
+    {
+      "path": "method_c_all_benchmarks_pc/cases/case3.json",
+      "sha256": "D27AF6F9FA49A385EEBB7C582D08EB54FD8BE431C197BEE88088EEBE5B12E61F",
+      "bytes": 3122,
+      "roles": "case3_portable_config_geometry_l0",
+      "notes": ""
+    },
+    {
+      "path": "method_c_all_benchmarks_pc/src/portable_common.py",
+      "sha256": "2BDC3DE669BA98076A2B8A181ADC2F0A46124C8EF5BDD456AC22EC6CA2113153",
+      "bytes": 6573,
+      "roles": "portable_common_damage_geometry_definition",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C02_DC_RECEIPT.json",
+      "sha256": "39352AA0B6655FFD6484E8E45E535A34E04E345A5462C01192CFB805569F7846",
+      "bytes": 1519,
+      "roles": "datacheck_receipt",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C02_SOLVE_RECEIPT.json",
+      "sha256": "84F31DBE1B9FB9183ECF07F3C4E214653D27029FFB92A527C33B175C3E7C7F5D",
+      "bytes": 2145,
+      "roles": "solve_receipt",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C03_DC_RECEIPT.json",
+      "sha256": "4ADF8B92FB21441B7385EEFF763C8E0E04312C303CAB9F52E217FB208BD32CDD",
+      "bytes": 1421,
+      "roles": "datacheck_receipt",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C03_SOLVE_RECEIPT.json",
+      "sha256": "148D436D97DDEA513B5FE9DD88D2B8E61429CB113B59029212B1226ADCB1FA1B",
+      "bytes": 1644,
+      "roles": "solve_receipt",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C04_DC_RECEIPT.json",
+      "sha256": "771F9977174AE5DC3D16017C2687CAC544371A0D53AB9A2DEC8716C95F8AE61C",
+      "bytes": 2336,
+      "roles": "datacheck_receipt",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C04_SOLVE_RECEIPT.json",
+      "sha256": "ED1741A86C7C8C077BBFBA30111755BF8ADACE1A5261C32B439D4A75EADEB0A2",
+      "bytes": 2181,
+      "roles": "solve_receipt",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C05_DC_RECEIPT.json",
+      "sha256": "C72E6330C61BD72E10BC2C6F8FA4CCBE7F68ADA1A0F3BFA13649B401D62B65E0",
+      "bytes": 1499,
+      "roles": "datacheck_receipt",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C05_SOLVE_RECEIPT.json",
+      "sha256": "C63961E0EF0D96C9B194657D902C04C8E61B843F785F5263F25583B69CE2084D",
+      "bytes": 2031,
+      "roles": "solve_receipt",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C06_DC_RECEIPT.json",
+      "sha256": "953B699DE959AC7E13489B12001B970DCA73091F11C4C5ED0E6A0AD3AC8E9EE9",
+      "bytes": 1657,
+      "roles": "datacheck_receipt",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C06_SOLVE_RECEIPT.json",
+      "sha256": "9929EC74FEB36A021040AAA009AA640C44A153F8E2A8359A20DF4F82D456A20C",
+      "bytes": 2174,
+      "roles": "solve_receipt",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE2.inp",
+      "sha256": "D524F2BF695AD15FCB71362DC11A8EC16E8EEA9873900F5AB8360F0A6F2895D5",
+      "bytes": 3616955,
+      "roles": "solve_deck",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE3.inp",
+      "sha256": "F564F4A3F6A43C94377C795AC8CE8370BECD2330C3C9E428D554E06B8D426AF2",
+      "bytes": 4460702,
+      "roles": "solve_deck",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE4.inp",
+      "sha256": "722FCD408B78EA741B880F40FB881B4B018DB09E0F77D91138520F9AA8F7AF2C",
+      "bytes": 5155029,
+      "roles": "solve_deck",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE5.inp",
+      "sha256": "586E4BF2AA527149BD4FA476848BDE1C5B53BF3E9D0DDB811340668DEC5AC3EC",
+      "bytes": 6054528,
+      "roles": "solve_deck",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE6.inp",
+      "sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0",
+      "bytes": 6582369,
+      "roles": "solve_deck",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C03_GENERATION_RECORD.json",
+      "sha256": "B06F015369ED590A26096DB71C8A2B11B31685F203A7B2CDDFD27B5E925068B2",
+      "bytes": 645,
+      "roles": "generation_record",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C04_GENERATION_RECORD.json",
+      "sha256": "985122C9D1DFCB72CEB8C2165FEB1CBC03077AE0492272A6CC4D359C531AFBE2",
+      "bytes": 1001,
+      "roles": "generation_record",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C05_GENERATION_RECORD.json",
+      "sha256": "30C37D9FF30B481ED006B7A0690EE970C27CF573697C8A4D51EF973B18944CF8",
+      "bytes": 1254,
+      "roles": "generation_record",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "sha256": "667F44DB568E6B3A68D1216837E2347314600A53ED348BA310587A79A80921DC",
+      "bytes": 1271,
+      "roles": "generation_record",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_DECK_GENERATION_RECORD.json",
+      "sha256": "F883E8B35B5B8C49B1EBE9A9981956EF55FC7400E39F67BACDE8CB70FB8AFC5B",
+      "bytes": 717,
+      "roles": "generation_record",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSP_C02_SM_CLASSIFICATION.json",
+      "sha256": "FA45539656B88D6948D732052C26C41ADCD79188F866D13AD723A0E9ABB32DDE",
+      "bytes": 233,
+      "roles": "sm_classification",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSP_C03_SM_CLASSIFICATION.json",
+      "sha256": "90FB15DEE16C90BE64415AAA1C99F378E9635A5BBFB0DB12C9F0718156A19029",
+      "bytes": 172,
+      "roles": "sm_classification",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSP_C04_SM_CLASSIFICATION.json",
+      "sha256": "DD57314160B74FB12236083961EDB3A0708D7DEB985A868BC689B543B242BE53",
+      "bytes": 315,
+      "roles": "sm_classification",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSP_C05_SM_CLASSIFICATION.json",
+      "sha256": "E46F7C9E07FB1CCF620B4A88FD03D43D9129EFC4313DE935CCEEF85380EC9666",
+      "bytes": 416,
+      "roles": "sm_classification",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSP_C06_SM_CLASSIFICATION.json",
+      "sha256": "D23B39C58D059E4E887A938DC8D8D46CD8A065A14BACA58D71E10066CB2AB77C",
+      "bytes": 403,
+      "roles": "sm_classification",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "bytes": 29722,
+      "roles": "frozen_uel_subroutine",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat",
+      "sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+      "bytes": 322439,
+      "roles": "solve_dat",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.msg",
+      "sha256": "5303DC4DC33A01232A1D1D373354F272F1A0B13569B05C65F316E1642B459E60",
+      "bytes": 2156834,
+      "roles": "solve_msg",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.sta",
+      "sha256": "93DFB04A5C70456386547132793EE5D366C8982403BAD9CC826FDDB418B8DAEF",
+      "bytes": 42355,
+      "roles": "solve_sta",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02_exec_record.json",
+      "sha256": "910331CC7BA0E0669EFD08D033C21979C23F5CA2EB5103A905015E4DA8E31EB5",
+      "bytes": 651,
+      "roles": "solve_exec_record",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02_stdout.log",
+      "sha256": "DA6045560204E4A5249DD4D4A8890CF619CC29D34D839F16AE53B51EFE26DABD",
+      "bytes": 2649,
+      "roles": "solve_stdout",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat",
+      "sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+      "bytes": 298147,
+      "roles": "solve_dat",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.msg",
+      "sha256": "3E086D81D0F49CB32C89553D6A928406060E3CCBABC257494A5D16D804F7EC9C",
+      "bytes": 1954695,
+      "roles": "solve_msg",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.sta",
+      "sha256": "62880B47E692D3491D7E98E73AE2AABAE5434D5144DD3AAFBB074AD80A5119AB",
+      "bytes": 37715,
+      "roles": "solve_sta",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03_SOLVE_RECEIPT.json",
+      "sha256": "19CCAEC7C9ABA7B40BD064CF6B2564269B5A77FAFC291A385FD4C2D4522A6B8E",
+      "bytes": 8330,
+      "roles": "rich_solve_receipt_harvest",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03_exec_record.json",
+      "sha256": "FCF8F578296B23E324F2598409EA139E41923A384B2C60A3ECF9EEBB958EA045",
+      "bytes": 650,
+      "roles": "solve_exec_record",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03_stdout.log",
+      "sha256": "CD6098BF9325FA52D9A2E7C3D64DA180B119FCDDAF6AE461F5B10B34DFC452BA",
+      "bytes": 2649,
+      "roles": "solve_stdout",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/PROSP_C03_SM_CLASSIFICATION.json",
+      "sha256": "E59049D90A36B21E2CE707FCEE21DFD811B593B2D60564EB8643434859567DFA",
+      "bytes": 2296,
+      "roles": "rich_sm_classification_harvest",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat",
+      "sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+      "bytes": 340192,
+      "roles": "solve_dat",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.msg",
+      "sha256": "AEE2C402882C85A2BDAE15DBA11B267186FC1B0D16EC3B0E6B27A1575A985146",
+      "bytes": 2317734,
+      "roles": "solve_msg",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.sta",
+      "sha256": "825D748454B6239FCA9504D3E880819402DFB045202CA895F08DA632CACB32FE",
+      "bytes": 45395,
+      "roles": "solve_sta",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04_exec_record.json",
+      "sha256": "91AB1198CEE4D4502BEDFE75B64F035C5B2981D1E826158F31F50CD60DD3E0DC",
+      "bytes": 650,
+      "roles": "solve_exec_record",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04_stdout.log",
+      "sha256": "E6579FC4DB1CAA280E4B35AED29B5E5991640561AF995993006CDC355291E375",
+      "bytes": 2649,
+      "roles": "solve_stdout",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat",
+      "sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+      "bytes": 137155,
+      "roles": "solve_dat",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.msg",
+      "sha256": "D8B5669B068B9168E18D327E97C129D3C5397023600D273CBE9FEFF5D4A1A2ED",
+      "bytes": 854484,
+      "roles": "solve_msg",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.sta",
+      "sha256": "98F3B6C7ABF7185F046B8DFD5D571E4D6E64598EDFE7F9E0E7C92899FD412175",
+      "bytes": 16835,
+      "roles": "solve_sta",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05_exec_record.json",
+      "sha256": "0FBAF2FF02EE5C58927D50F19F8D16B7DAF6F88A60F8EB4405AE077BB56BC672",
+      "bytes": 648,
+      "roles": "solve_exec_record",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05_stdout.log",
+      "sha256": "523EABBEC9D00F564BFE1E2369D19A8B7283C9724985A81560629E91DEE9563C",
+      "bytes": 2649,
+      "roles": "solve_stdout",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat",
+      "sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+      "bytes": 188991,
+      "roles": "solve_dat",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.msg",
+      "sha256": "0C5CECDB0FDE1AB0740CEE1B5F31A9354B579550AA9F8200B1DD269632EBCAAD",
+      "bytes": 1247825,
+      "roles": "solve_msg",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.sta",
+      "sha256": "4FF83E908D64570012D0D4E0F9984DEAD03EF17F0F684D549BE72787FE06AC2C",
+      "bytes": 24275,
+      "roles": "solve_sta",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06_exec_record.json",
+      "sha256": "2C6CCFD756ED15667E74FA290660859624AF8FBE0B5D759A9626766A771AA712",
+      "bytes": 651,
+      "roles": "solve_exec_record",
+      "notes": ""
+    },
+    {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06_stdout.log",
+      "sha256": "A1E186171F638E7C6D46F3754B3CE6D13C64170F752A06D9DF2D25F00341916B",
+      "bytes": 2649,
+      "roles": "solve_stdout",
+      "notes": ""
+    },
+    {
+      "path": "project_coordination/HPC_JOB_LEDGER.csv",
+      "sha256": "31A700E24F2BAEBE870E862C3D39D20B39F60362539AD7DE6A2DA4F1FEE4172A",
+      "bytes": 248082,
+      "roles": "hpc_job_ledger_submit_times",
+      "notes": ""
+    },
+    {
+      "path": "project_coordination/bridge_thesis_review/HND-C22R-ORCH48-20261215-001.validated-response.json",
+      "sha256": "7E33055862249833A7E4C46DEDE302D15BF375AD6580C7ACC6461BAEB383273F",
+      "bytes": 19425,
+      "roles": "orch48_deadline_priority_context",
+      "notes": ""
+    },
+    {
+      "path": "results/validation/case3_orchestration/agent1_c07/C06_ENERGY_CONTINUITY_1428721.json",
+      "sha256": "09659A6A46BCDD79108E6A5EA3E55AA6576B82B4844A51A64F1FDA0462ADB896",
+      "bytes": 2411,
+      "roles": "recorded_energy_continuity_c06",
+      "notes": ""
+    },
+    {
+      "path": "scripts/remeshing/generate_case3_adaptive_corridor_mesh.py",
+      "sha256": "D9E5687BCA3F3A94639A2D0E4CFDEED85A57E4C697062E7BFC077778E4109AE4",
+      "bytes": 24657,
+      "roles": "corridor_mesh_generator_geometry_constants",
+      "notes": ""
+    }
+  ],
+  "provenance_values": [
+    {
+      "quantity_id": "Q001",
+      "cycle": "C02",
+      "quantity": "accepted_step2_increments",
+      "value": 483,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT+STA",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat",
+      "source_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+      "basis": "count of Step-2 records in C3_PROSP_C02.dat (INCREMENT k SUMMARY + N_RP node-output blocks); equals STA Step-2 rows",
+      "notes": "receipt/SM recorded value=483; STA rows=483; cutbacks=41"
+    },
+    {
+      "quantity_id": "Q002",
+      "cycle": "C02",
+      "quantity": "step2_attempts_total_incl_cutbacks",
+      "value": 524,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_STA",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.sta",
+      "source_sha256": "93DFB04A5C70456386547132793EE5D366C8982403BAD9CC826FDDB418B8DAEF",
+      "basis": "sum over Step-2 accepted increments of ATT column = 483 accepted + 41 cutback re-attempts",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q003",
+      "cycle": "C02",
+      "quantity": "u2_hold_mm",
+      "value": 0.06,
+      "unit": "mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat",
+      "source_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+      "basis": "Step-1 hold N_RP table, node 999999 (line 373)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q004",
+      "cycle": "C02",
+      "quantity": "rf2_hold_kN",
+      "value": 3.6377653,
+      "unit": "kN",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat",
+      "source_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+      "basis": "Step-1 hold N_RP table, node 999999 (line 373)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q005",
+      "cycle": "C02",
+      "quantity": "u2_terminal_mm",
+      "value": 0.070009395,
+      "unit": "mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat",
+      "source_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+      "basis": "Step-2 accepted increment 483 N_RP table, node 999999 (line 13962)",
+      "notes": "receipt terminal u2=0.070009395 (match=True)"
+    },
+    {
+      "quantity_id": "Q006",
+      "cycle": "C02",
+      "quantity": "rf2_terminal_kN",
+      "value": 3.0287353,
+      "unit": "kN",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat",
+      "source_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+      "basis": "Step-2 accepted increment 483 N_RP table, node 999999 (line 13962)",
+      "notes": "receipt terminal RF2=3.0287353 (match=True)"
+    },
+    {
+      "quantity_id": "Q007",
+      "cycle": "C02",
+      "quantity": "lpf_terminal_dat",
+      "value": 1.001,
+      "unit": "-",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat",
+      "source_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+      "basis": "'CURRENT LOAD PROPORTIONALITY FACTOR' printed in INCREMENT 483 SUMMARY",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q008",
+      "cycle": "C02",
+      "quantity": "riks_arc_total_terminal",
+      "value": 17.1,
+      "unit": "-",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat",
+      "source_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+      "basis": "'TOTAL ARC LENGTH' printed in INCREMENT 483 SUMMARY",
+      "notes": "cumulative RIKS arc-length parameter; NOT LPF"
+    },
+    {
+      "quantity_id": "Q009",
+      "cycle": "C02",
+      "quantity": "nodes_physical",
+      "value": 8467,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DECK",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE2.inp",
+      "source_sha256": "D524F2BF695AD15FCB71362DC11A8EC16E8EEA9873900F5AB8360F0A6F2895D5",
+      "basis": "*NODE block of PK_METHOD_C_CASE3_CYCLE2.inp minus the reference node 999999",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q010",
+      "cycle": "C02",
+      "quantity": "elements_physical_total",
+      "value": 8359,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DECK",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE2.inp",
+      "source_sha256": "D524F2BF695AD15FCB71362DC11A8EC16E8EEA9873900F5AB8360F0A6F2895D5",
+      "basis": "*ELEMENT blocks TYPE=CPE4 (8120) + TYPE=CPE3 (239)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q011",
+      "cycle": "C02",
+      "quantity": "exec_wall_s",
+      "value": 1297.4621109962463,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_JSON",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02_exec_record.json",
+      "source_sha256": "910331CC7BA0E0669EFD08D033C21979C23F5CA2EB5103A905015E4DA8E31EB5",
+      "basis": "field wall_s of C3_PROSP_C02_exec_record.json",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q012",
+      "cycle": "C02",
+      "quantity": "abaqus_wallclock_s",
+      "value": 1284.0,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat",
+      "source_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+      "basis": "JOB TIME SUMMARY / WALLCLOCK TIME (SEC)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q013",
+      "cycle": "C02",
+      "quantity": "abaqus_cpu_total_s",
+      "value": 1270.0,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat",
+      "source_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+      "basis": "JOB TIME SUMMARY / TOTAL CPU TIME (SEC)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q014",
+      "cycle": "C03",
+      "quantity": "accepted_step2_increments",
+      "value": 444,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT+STA",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat",
+      "source_sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+      "basis": "count of Step-2 records in C3_PROSP_C03.dat (INCREMENT k SUMMARY + N_RP node-output blocks); equals STA Step-2 rows",
+      "notes": "receipt/SM recorded value=444; STA rows=444; cutbacks=22"
+    },
+    {
+      "quantity_id": "Q015",
+      "cycle": "C03",
+      "quantity": "step2_attempts_total_incl_cutbacks",
+      "value": 466,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_STA",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.sta",
+      "source_sha256": "62880B47E692D3491D7E98E73AE2AABAE5434D5144DD3AAFBB074AD80A5119AB",
+      "basis": "sum over Step-2 accepted increments of ATT column = 444 accepted + 22 cutback re-attempts",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q016",
+      "cycle": "C03",
+      "quantity": "u2_hold_mm",
+      "value": 0.07,
+      "unit": "mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat",
+      "source_sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+      "basis": "Step-1 hold N_RP table, node 999999 (line 374)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q017",
+      "cycle": "C03",
+      "quantity": "rf2_hold_kN",
+      "value": 2.993923,
+      "unit": "kN",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat",
+      "source_sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+      "basis": "Step-1 hold N_RP table, node 999999 (line 374)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q018",
+      "cycle": "C03",
+      "quantity": "u2_terminal_mm",
+      "value": 0.080010965,
+      "unit": "mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat",
+      "source_sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+      "basis": "Step-2 accepted increment 444 N_RP table, node 999999 (line 12871)",
+      "notes": "receipt terminal u2=0.080010965 (match=True)"
+    },
+    {
+      "quantity_id": "Q019",
+      "cycle": "C03",
+      "quantity": "rf2_terminal_kN",
+      "value": 2.665843,
+      "unit": "kN",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat",
+      "source_sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+      "basis": "Step-2 accepted increment 444 N_RP table, node 999999 (line 12871)",
+      "notes": "receipt terminal RF2=2.665843 (match=True)"
+    },
+    {
+      "quantity_id": "Q020",
+      "cycle": "C03",
+      "quantity": "lpf_terminal_dat",
+      "value": 1.001,
+      "unit": "-",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat",
+      "source_sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+      "basis": "'CURRENT LOAD PROPORTIONALITY FACTOR' printed in INCREMENT 444 SUMMARY",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q021",
+      "cycle": "C03",
+      "quantity": "riks_arc_total_terminal",
+      "value": 18.2,
+      "unit": "-",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat",
+      "source_sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+      "basis": "'TOTAL ARC LENGTH' printed in INCREMENT 444 SUMMARY",
+      "notes": "cumulative RIKS arc-length parameter; NOT LPF"
+    },
+    {
+      "quantity_id": "Q022",
+      "cycle": "C03",
+      "quantity": "nodes_physical",
+      "value": 10394,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DECK",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE3.inp",
+      "source_sha256": "F564F4A3F6A43C94377C795AC8CE8370BECD2330C3C9E428D554E06B8D426AF2",
+      "basis": "*NODE block of PK_METHOD_C_CASE3_CYCLE3.inp minus the reference node 999999",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q023",
+      "cycle": "C03",
+      "quantity": "elements_physical_total",
+      "value": 10287,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DECK",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE3.inp",
+      "source_sha256": "F564F4A3F6A43C94377C795AC8CE8370BECD2330C3C9E428D554E06B8D426AF2",
+      "basis": "*ELEMENT blocks TYPE=CPE4 (10046) + TYPE=CPE3 (241)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q024",
+      "cycle": "C03",
+      "quantity": "exec_wall_s",
+      "value": 1483.092826128006,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_JSON",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03_exec_record.json",
+      "source_sha256": "FCF8F578296B23E324F2598409EA139E41923A384B2C60A3ECF9EEBB958EA045",
+      "basis": "field wall_s of C3_PROSP_C03_exec_record.json",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q025",
+      "cycle": "C03",
+      "quantity": "abaqus_wallclock_s",
+      "value": 1470.0,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat",
+      "source_sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+      "basis": "JOB TIME SUMMARY / WALLCLOCK TIME (SEC)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q026",
+      "cycle": "C03",
+      "quantity": "abaqus_cpu_total_s",
+      "value": 1450.0,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat",
+      "source_sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+      "basis": "JOB TIME SUMMARY / TOTAL CPU TIME (SEC)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q027",
+      "cycle": "C04",
+      "quantity": "accepted_step2_increments",
+      "value": 515,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT+STA",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat",
+      "source_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+      "basis": "count of Step-2 records in C3_PROSP_C04.dat (INCREMENT k SUMMARY + N_RP node-output blocks); equals STA Step-2 rows",
+      "notes": "receipt/SM recorded value=515; STA rows=515; cutbacks=47"
+    },
+    {
+      "quantity_id": "Q028",
+      "cycle": "C04",
+      "quantity": "step2_attempts_total_incl_cutbacks",
+      "value": 562,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_STA",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.sta",
+      "source_sha256": "825D748454B6239FCA9504D3E880819402DFB045202CA895F08DA632CACB32FE",
+      "basis": "sum over Step-2 accepted increments of ATT column = 515 accepted + 47 cutback re-attempts",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q029",
+      "cycle": "C04",
+      "quantity": "u2_hold_mm",
+      "value": 0.08,
+      "unit": "mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat",
+      "source_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+      "basis": "Step-1 hold N_RP table, node 999999 (line 330)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q030",
+      "cycle": "C04",
+      "quantity": "rf2_hold_kN",
+      "value": 2.6170325,
+      "unit": "kN",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat",
+      "source_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+      "basis": "Step-1 hold N_RP table, node 999999 (line 330)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q031",
+      "cycle": "C04",
+      "quantity": "u2_terminal_mm",
+      "value": 0.090003793,
+      "unit": "mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat",
+      "source_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+      "basis": "Step-2 accepted increment 515 N_RP table, node 999999 (line 14815)",
+      "notes": "receipt terminal u2=0.090003793 (match=True)"
+    },
+    {
+      "quantity_id": "Q032",
+      "cycle": "C04",
+      "quantity": "rf2_terminal_kN",
+      "value": 2.1861428,
+      "unit": "kN",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat",
+      "source_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+      "basis": "Step-2 accepted increment 515 N_RP table, node 999999 (line 14815)",
+      "notes": "receipt terminal RF2=2.1861428 (match=True)"
+    },
+    {
+      "quantity_id": "Q033",
+      "cycle": "C04",
+      "quantity": "lpf_terminal_dat",
+      "value": 1.0,
+      "unit": "-",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat",
+      "source_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+      "basis": "'CURRENT LOAD PROPORTIONALITY FACTOR' printed in INCREMENT 515 SUMMARY",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q034",
+      "cycle": "C04",
+      "quantity": "riks_arc_total_terminal",
+      "value": 18.0,
+      "unit": "-",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat",
+      "source_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+      "basis": "'TOTAL ARC LENGTH' printed in INCREMENT 515 SUMMARY",
+      "notes": "cumulative RIKS arc-length parameter; NOT LPF"
+    },
+    {
+      "quantity_id": "Q035",
+      "cycle": "C04",
+      "quantity": "nodes_physical",
+      "value": 11926,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DECK",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE4.inp",
+      "source_sha256": "722FCD408B78EA741B880F40FB881B4B018DB09E0F77D91138520F9AA8F7AF2C",
+      "basis": "*NODE block of PK_METHOD_C_CASE3_CYCLE4.inp minus the reference node 999999",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q036",
+      "cycle": "C04",
+      "quantity": "elements_physical_total",
+      "value": 11841,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DECK",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE4.inp",
+      "source_sha256": "722FCD408B78EA741B880F40FB881B4B018DB09E0F77D91138520F9AA8F7AF2C",
+      "basis": "*ELEMENT blocks TYPE=CPE4 (11556) + TYPE=CPE3 (285)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q037",
+      "cycle": "C04",
+      "quantity": "exec_wall_s",
+      "value": 2070.3201332092285,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_JSON",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04_exec_record.json",
+      "source_sha256": "91AB1198CEE4D4502BEDFE75B64F035C5B2981D1E826158F31F50CD60DD3E0DC",
+      "basis": "field wall_s of C3_PROSP_C04_exec_record.json",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q038",
+      "cycle": "C04",
+      "quantity": "abaqus_wallclock_s",
+      "value": 2058.0,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat",
+      "source_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+      "basis": "JOB TIME SUMMARY / WALLCLOCK TIME (SEC)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q039",
+      "cycle": "C04",
+      "quantity": "abaqus_cpu_total_s",
+      "value": 2040.0,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat",
+      "source_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+      "basis": "JOB TIME SUMMARY / TOTAL CPU TIME (SEC)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q040",
+      "cycle": "C05",
+      "quantity": "accepted_step2_increments",
+      "value": 186,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT+STA",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat",
+      "source_sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+      "basis": "count of Step-2 records in C3_PROSP_C05.dat (INCREMENT k SUMMARY + N_RP node-output blocks); equals STA Step-2 rows",
+      "notes": "receipt/SM recorded value=186; STA rows=186; cutbacks=19"
+    },
+    {
+      "quantity_id": "Q041",
+      "cycle": "C05",
+      "quantity": "step2_attempts_total_incl_cutbacks",
+      "value": 205,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_STA",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.sta",
+      "source_sha256": "98F3B6C7ABF7185F046B8DFD5D571E4D6E64598EDFE7F9E0E7C92899FD412175",
+      "basis": "sum over Step-2 accepted increments of ATT column = 186 accepted + 19 cutback re-attempts",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q042",
+      "cycle": "C05",
+      "quantity": "u2_hold_mm",
+      "value": 0.09,
+      "unit": "mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat",
+      "source_sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+      "basis": "Step-1 hold N_RP table, node 999999 (line 374)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q043",
+      "cycle": "C05",
+      "quantity": "rf2_hold_kN",
+      "value": 2.1539385,
+      "unit": "kN",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat",
+      "source_sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+      "basis": "Step-1 hold N_RP table, node 999999 (line 374)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q044",
+      "cycle": "C05",
+      "quantity": "u2_terminal_mm",
+      "value": 0.10004,
+      "unit": "mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat",
+      "source_sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+      "basis": "Step-2 accepted increment 186 N_RP table, node 999999 (line 5647)",
+      "notes": "receipt terminal u2=0.10004 (match=True)"
+    },
+    {
+      "quantity_id": "Q045",
+      "cycle": "C05",
+      "quantity": "rf2_terminal_kN",
+      "value": 1.9194119,
+      "unit": "kN",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat",
+      "source_sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+      "basis": "Step-2 accepted increment 186 N_RP table, node 999999 (line 5647)",
+      "notes": "receipt terminal RF2=1.9194119 (match=True)"
+    },
+    {
+      "quantity_id": "Q046",
+      "cycle": "C05",
+      "quantity": "lpf_terminal_dat",
+      "value": 1.004,
+      "unit": "-",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat",
+      "source_sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+      "basis": "'CURRENT LOAD PROPORTIONALITY FACTOR' printed in INCREMENT 186 SUMMARY",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q047",
+      "cycle": "C05",
+      "quantity": "riks_arc_total_terminal",
+      "value": 5.79,
+      "unit": "-",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat",
+      "source_sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+      "basis": "'TOTAL ARC LENGTH' printed in INCREMENT 186 SUMMARY",
+      "notes": "cumulative RIKS arc-length parameter; NOT LPF"
+    },
+    {
+      "quantity_id": "Q048",
+      "cycle": "C05",
+      "quantity": "nodes_physical",
+      "value": 13911,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DECK",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE5.inp",
+      "source_sha256": "586E4BF2AA527149BD4FA476848BDE1C5B53BF3E9D0DDB811340668DEC5AC3EC",
+      "basis": "*NODE block of PK_METHOD_C_CASE3_CYCLE5.inp minus the reference node 999999",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q049",
+      "cycle": "C05",
+      "quantity": "elements_physical_total",
+      "value": 13855,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DECK",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE5.inp",
+      "source_sha256": "586E4BF2AA527149BD4FA476848BDE1C5B53BF3E9D0DDB811340668DEC5AC3EC",
+      "basis": "*ELEMENT blocks TYPE=CPE4 (13512) + TYPE=CPE3 (343)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q050",
+      "cycle": "C05",
+      "quantity": "exec_wall_s",
+      "value": 834.5030751228333,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_JSON",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05_exec_record.json",
+      "source_sha256": "0FBAF2FF02EE5C58927D50F19F8D16B7DAF6F88A60F8EB4405AE077BB56BC672",
+      "basis": "field wall_s of C3_PROSP_C05_exec_record.json",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q051",
+      "cycle": "C05",
+      "quantity": "abaqus_wallclock_s",
+      "value": 824.0,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat",
+      "source_sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+      "basis": "JOB TIME SUMMARY / WALLCLOCK TIME (SEC)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q052",
+      "cycle": "C05",
+      "quantity": "abaqus_cpu_total_s",
+      "value": 816.0,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat",
+      "source_sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+      "basis": "JOB TIME SUMMARY / TOTAL CPU TIME (SEC)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q053",
+      "cycle": "C06",
+      "quantity": "accepted_step2_increments",
+      "value": 269,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT+STA",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat",
+      "source_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+      "basis": "count of Step-2 records in C3_PROSP_C06.dat (INCREMENT k SUMMARY + N_RP node-output blocks); equals STA Step-2 rows",
+      "notes": "receipt/SM recorded value=269; STA rows=269; cutbacks=29"
+    },
+    {
+      "quantity_id": "Q054",
+      "cycle": "C06",
+      "quantity": "step2_attempts_total_incl_cutbacks",
+      "value": 298,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_STA",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.sta",
+      "source_sha256": "4FF83E908D64570012D0D4E0F9984DEAD03EF17F0F684D549BE72787FE06AC2C",
+      "basis": "sum over Step-2 accepted increments of ATT column = 269 accepted + 29 cutback re-attempts",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q055",
+      "cycle": "C06",
+      "quantity": "u2_hold_mm",
+      "value": 0.1,
+      "unit": "mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat",
+      "source_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+      "basis": "Step-1 hold N_RP table, node 999999 (line 375)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q056",
+      "cycle": "C06",
+      "quantity": "rf2_hold_kN",
+      "value": 1.8783151,
+      "unit": "kN",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat",
+      "source_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+      "basis": "Step-1 hold N_RP table, node 999999 (line 375)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q057",
+      "cycle": "C06",
+      "quantity": "u2_terminal_mm",
+      "value": 0.11001029,
+      "unit": "mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat",
+      "source_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+      "basis": "Step-2 accepted increment 269 N_RP table, node 999999 (line 7972)",
+      "notes": "receipt terminal u2=0.11001029 (match=True)"
+    },
+    {
+      "quantity_id": "Q058",
+      "cycle": "C06",
+      "quantity": "rf2_terminal_kN",
+      "value": 1.7557352,
+      "unit": "kN",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat",
+      "source_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+      "basis": "Step-2 accepted increment 269 N_RP table, node 999999 (line 7972)",
+      "notes": "receipt terminal RF2=1.7557352 (match=True)"
+    },
+    {
+      "quantity_id": "Q059",
+      "cycle": "C06",
+      "quantity": "lpf_terminal_dat",
+      "value": 1.001,
+      "unit": "-",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat",
+      "source_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+      "basis": "'CURRENT LOAD PROPORTIONALITY FACTOR' printed in INCREMENT 269 SUMMARY",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q060",
+      "cycle": "C06",
+      "quantity": "riks_arc_total_terminal",
+      "value": 8.39,
+      "unit": "-",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat",
+      "source_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+      "basis": "'TOTAL ARC LENGTH' printed in INCREMENT 269 SUMMARY",
+      "notes": "cumulative RIKS arc-length parameter; NOT LPF"
+    },
+    {
+      "quantity_id": "Q061",
+      "cycle": "C06",
+      "quantity": "nodes_physical",
+      "value": 15084,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DECK",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE6.inp",
+      "source_sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0",
+      "basis": "*NODE block of PK_METHOD_C_CASE3_CYCLE6.inp minus the reference node 999999",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q062",
+      "cycle": "C06",
+      "quantity": "elements_physical_total",
+      "value": 15034,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_DECK",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE6.inp",
+      "source_sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0",
+      "basis": "*ELEMENT blocks TYPE=CPE4 (14679) + TYPE=CPE3 (355)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q063",
+      "cycle": "C06",
+      "quantity": "exec_wall_s",
+      "value": 1338.9441559314728,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_JSON",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06_exec_record.json",
+      "source_sha256": "2C6CCFD756ED15667E74FA290660859624AF8FBE0B5D759A9626766A771AA712",
+      "basis": "field wall_s of C3_PROSP_C06_exec_record.json",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q064",
+      "cycle": "C06",
+      "quantity": "abaqus_wallclock_s",
+      "value": 1327.0,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat",
+      "source_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+      "basis": "JOB TIME SUMMARY / WALLCLOCK TIME (SEC)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q065",
+      "cycle": "C06",
+      "quantity": "abaqus_cpu_total_s",
+      "value": 1310.0,
+      "unit": "s",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat",
+      "source_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+      "basis": "JOB TIME SUMMARY / TOTAL CPU TIME (SEC)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q066",
+      "cycle": "C05",
+      "quantity": "energy_rows_total",
+      "value": 187,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C05_uel_energy_balance.csv",
+      "source_sha256": "9465F904A22D5446501B931DD762D2AA7AAA5AEB5E04366D15CF27C317C07755",
+      "basis": "data rows of uel_energy_balance.csv (step1=1, step2=186; expected step2=186)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q067",
+      "cycle": "C05",
+      "quantity": "E_elastic_hold_kNmm",
+      "value": 0.096927232,
+      "unit": "kN\u00b7mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C05_uel_energy_balance.csv",
+      "source_sha256": "9465F904A22D5446501B931DD762D2AA7AAA5AEB5E04366D15CF27C317C07755",
+      "basis": "row Step=1 Increment=1 (csv line 2)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q068",
+      "cycle": "C05",
+      "quantity": "E_fracture_hold_kNmm",
+      "value": 0.095229852,
+      "unit": "kN\u00b7mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C05_uel_energy_balance.csv",
+      "source_sha256": "9465F904A22D5446501B931DD762D2AA7AAA5AEB5E04366D15CF27C317C07755",
+      "basis": "row Step=1 Increment=1 (csv line 2)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q069",
+      "cycle": "C05",
+      "quantity": "E_total_hold_kNmm",
+      "value": 0.19215708,
+      "unit": "kN\u00b7mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C05_uel_energy_balance.csv",
+      "source_sha256": "9465F904A22D5446501B931DD762D2AA7AAA5AEB5E04366D15CF27C317C07755",
+      "basis": "row Step=1 Increment=1 (csv line 2)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q070",
+      "cycle": "C05",
+      "quantity": "E_elastic_terminal_kNmm",
+      "value": 0.096008981,
+      "unit": "kN\u00b7mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C05_uel_energy_balance.csv",
+      "source_sha256": "9465F904A22D5446501B931DD762D2AA7AAA5AEB5E04366D15CF27C317C07755",
+      "basis": "last row Step=2 Increment=186 (csv line 188)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q071",
+      "cycle": "C05",
+      "quantity": "E_fracture_terminal_kNmm",
+      "value": 0.11082009,
+      "unit": "kN\u00b7mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C05_uel_energy_balance.csv",
+      "source_sha256": "9465F904A22D5446501B931DD762D2AA7AAA5AEB5E04366D15CF27C317C07755",
+      "basis": "last row Step=2 Increment=186 (csv line 188)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q072",
+      "cycle": "C05",
+      "quantity": "E_total_terminal_kNmm",
+      "value": 0.20682907,
+      "unit": "kN\u00b7mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C05_uel_energy_balance.csv",
+      "source_sha256": "9465F904A22D5446501B931DD762D2AA7AAA5AEB5E04366D15CF27C317C07755",
+      "basis": "last row Step=2 Increment=186 (csv line 188)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q073",
+      "cycle": "C06",
+      "quantity": "energy_rows_total",
+      "value": 270,
+      "unit": "count",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_uel_energy_balance.csv",
+      "source_sha256": "F083F97C4EB367161763F09382B07E54F8A9D74E44925BAE21FA09E02BD0A423",
+      "basis": "data rows of uel_energy_balance.csv (step1=1, step2=269; expected step2=269)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q074",
+      "cycle": "C06",
+      "quantity": "E_elastic_hold_kNmm",
+      "value": 0.093915756,
+      "unit": "kN\u00b7mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_uel_energy_balance.csv",
+      "source_sha256": "F083F97C4EB367161763F09382B07E54F8A9D74E44925BAE21FA09E02BD0A423",
+      "basis": "row Step=1 Increment=1 (csv line 2)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q075",
+      "cycle": "C06",
+      "quantity": "E_fracture_hold_kNmm",
+      "value": 0.11198247,
+      "unit": "kN\u00b7mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_uel_energy_balance.csv",
+      "source_sha256": "F083F97C4EB367161763F09382B07E54F8A9D74E44925BAE21FA09E02BD0A423",
+      "basis": "row Step=1 Increment=1 (csv line 2)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q076",
+      "cycle": "C06",
+      "quantity": "E_total_hold_kNmm",
+      "value": 0.20589822,
+      "unit": "kN\u00b7mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_uel_energy_balance.csv",
+      "source_sha256": "F083F97C4EB367161763F09382B07E54F8A9D74E44925BAE21FA09E02BD0A423",
+      "basis": "row Step=1 Increment=1 (csv line 2)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q077",
+      "cycle": "C06",
+      "quantity": "E_elastic_terminal_kNmm",
+      "value": 0.09657447,
+      "unit": "kN\u00b7mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_uel_energy_balance.csv",
+      "source_sha256": "F083F97C4EB367161763F09382B07E54F8A9D74E44925BAE21FA09E02BD0A423",
+      "basis": "last row Step=2 Increment=269 (csv line 271)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q078",
+      "cycle": "C06",
+      "quantity": "E_fracture_terminal_kNmm",
+      "value": 0.12359148,
+      "unit": "kN\u00b7mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_uel_energy_balance.csv",
+      "source_sha256": "F083F97C4EB367161763F09382B07E54F8A9D74E44925BAE21FA09E02BD0A423",
+      "basis": "last row Step=2 Increment=269 (csv line 271)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q079",
+      "cycle": "C06",
+      "quantity": "E_total_terminal_kNmm",
+      "value": 0.22016595,
+      "unit": "kN\u00b7mm",
+      "status": "AUTHENTIC_LOCAL_PARSED_CSV",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_uel_energy_balance.csv",
+      "source_sha256": "F083F97C4EB367161763F09382B07E54F8A9D74E44925BAE21FA09E02BD0A423",
+      "basis": "last row Step=2 Increment=269 (csv line 271)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q080",
+      "cycle": "C02",
+      "quantity": "sm_classification_recorded",
+      "value": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT",
+      "unit": "string",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSP_C02_SM_CLASSIFICATION.json",
+      "source_sha256": "FA45539656B88D6948D732052C26C41ADCD79188F866D13AD723A0E9ABB32DDE",
+      "basis": "field sm_classification",
+      "notes": "verdict=COMPLETED; may_advance=True"
+    },
+    {
+      "quantity_id": "Q081",
+      "cycle": "C02",
+      "quantity": "abaqus_verdict_recorded",
+      "value": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+      "unit": "string",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C02_SOLVE_RECEIPT.json",
+      "source_sha256": "84F31DBE1B9FB9183ECF07F3C4E214653D27029FFB92A527C33B175C3E7C7F5D",
+      "basis": "field outcome.abaqus_verdict",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q082",
+      "cycle": "C02",
+      "quantity": "deck_sha256_recorded",
+      "value": "D524F2BF695AD15FCB71362DC11A8EC16E8EEA9873900F5AB8360F0A6F2895D5",
+      "unit": "sha256",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C02_SOLVE_RECEIPT.json",
+      "source_sha256": "84F31DBE1B9FB9183ECF07F3C4E214653D27029FFB92A527C33B175C3E7C7F5D",
+      "basis": "field deck_sha256",
+      "notes": "local recomputed deck sha=D524F2BF695AD15FCB71362DC11A8EC16E8EEA9873900F5AB8360F0A6F2895D5 match=True"
+    },
+    {
+      "quantity_id": "Q083",
+      "cycle": "C02",
+      "quantity": "receiver_mesh_sha256_recorded",
+      "value": "DCE454F786FDF9FBFA8728574259005E3B9B3032AB939BF81570CD84D0D77317",
+      "unit": "sha256",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_DECK_GENERATION_RECORD.json",
+      "source_sha256": "F883E8B35B5B8C49B1EBE9A9981956EF55FC7400E39F67BACDE8CB70FB8AFC5B",
+      "basis": "field fresh_receiver_mesh_sha256 / receiver_mesh_sha256",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q084",
+      "cycle": "C02",
+      "quantity": "donor_terminal_state_sha256_recorded",
+      "value": "E9062A4BB1269638D3310EF1CD910131D9A1859009E35C708DF29A95AD5ADF53",
+      "unit": "sha256",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_DECK_GENERATION_RECORD.json",
+      "source_sha256": "F883E8B35B5B8C49B1EBE9A9981956EF55FC7400E39F67BACDE8CB70FB8AFC5B",
+      "basis": "field donor_terminal_state_sha256 / donor_state_sha256",
+      "notes": "donor job: HPC Cycle-1 state e9062a4b\u2026"
+    },
+    {
+      "quantity_id": "Q085",
+      "cycle": "C02",
+      "quantity": "receiver_classification_recorded",
+      "value": "",
+      "unit": "string",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_DECK_GENERATION_RECORD.json",
+      "source_sha256": "F883E8B35B5B8C49B1EBE9A9981956EF55FC7400E39F67BACDE8CB70FB8AFC5B",
+      "basis": "field mesh_classification / receiver_classification",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q086",
+      "cycle": "C02",
+      "quantity": "history_classification_recorded",
+      "value": "committed_gp_history_present=None",
+      "unit": "string",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_DECK_GENERATION_RECORD.json",
+      "source_sha256": "F883E8B35B5B8C49B1EBE9A9981956EF55FC7400E39F67BACDE8CB70FB8AFC5B",
+      "basis": "field history_classification / committed_gp_history_present",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q087",
+      "cycle": "C03",
+      "quantity": "sm_classification_recorded",
+      "value": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT",
+      "unit": "string",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSP_C03_SM_CLASSIFICATION.json",
+      "source_sha256": "90FB15DEE16C90BE64415AAA1C99F378E9635A5BBFB0DB12C9F0718156A19029",
+      "basis": "field sm_classification",
+      "notes": "verdict=COMPLETED; may_advance=True"
+    },
+    {
+      "quantity_id": "Q088",
+      "cycle": "C03",
+      "quantity": "abaqus_verdict_recorded",
+      "value": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+      "unit": "string",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C03_SOLVE_RECEIPT.json",
+      "source_sha256": "148D436D97DDEA513B5FE9DD88D2B8E61429CB113B59029212B1226ADCB1FA1B",
+      "basis": "field outcome.abaqus_verdict",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q089",
+      "cycle": "C03",
+      "quantity": "deck_sha256_recorded",
+      "value": "F564F4A3F6A43C94377C795AC8CE8370BECD2330C3C9E428D554E06B8D426AF2",
+      "unit": "sha256",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C03_SOLVE_RECEIPT.json",
+      "source_sha256": "148D436D97DDEA513B5FE9DD88D2B8E61429CB113B59029212B1226ADCB1FA1B",
+      "basis": "field deck_sha256",
+      "notes": "local recomputed deck sha=F564F4A3F6A43C94377C795AC8CE8370BECD2330C3C9E428D554E06B8D426AF2 match=True"
+    },
+    {
+      "quantity_id": "Q090",
+      "cycle": "C03",
+      "quantity": "receiver_mesh_sha256_recorded",
+      "value": "F656BFB9CEB35C80F58375392B0077361260394B90CF725E470981E8618A4ABB",
+      "unit": "sha256",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C03_GENERATION_RECORD.json",
+      "source_sha256": "B06F015369ED590A26096DB71C8A2B11B31685F203A7B2CDDFD27B5E925068B2",
+      "basis": "field fresh_receiver_mesh_sha256 / receiver_mesh_sha256",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q091",
+      "cycle": "C03",
+      "quantity": "donor_terminal_state_sha256_recorded",
+      "value": "EEDCC6778611358AA0A66AE6AFE72AB0C046F07540580C35FD4C09073C57BA9F",
+      "unit": "sha256",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C03_GENERATION_RECORD.json",
+      "source_sha256": "B06F015369ED590A26096DB71C8A2B11B31685F203A7B2CDDFD27B5E925068B2",
+      "basis": "field donor_terminal_state_sha256 / donor_state_sha256",
+      "notes": "donor job: 1428628 C3_PROSP_C02 terminal frame"
+    },
+    {
+      "quantity_id": "Q092",
+      "cycle": "C03",
+      "quantity": "receiver_classification_recorded",
+      "value": "Receiver = authentic historical HPC C3 receiver (fresh CAE generation deferred, recorded).",
+      "unit": "string",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C03_GENERATION_RECORD.json",
+      "source_sha256": "B06F015369ED590A26096DB71C8A2B11B31685F203A7B2CDDFD27B5E925068B2",
+      "basis": "field mesh_classification / receiver_classification",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q093",
+      "cycle": "C03",
+      "quantity": "history_classification_recorded",
+      "value": "committed_gp_history_present=True",
+      "unit": "string",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C03_GENERATION_RECORD.json",
+      "source_sha256": "B06F015369ED590A26096DB71C8A2B11B31685F203A7B2CDDFD27B5E925068B2",
+      "basis": "field history_classification / committed_gp_history_present",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q094",
+      "cycle": "C04",
+      "quantity": "sm_classification_recorded",
+      "value": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT",
+      "unit": "string",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSP_C04_SM_CLASSIFICATION.json",
+      "source_sha256": "DD57314160B74FB12236083961EDB3A0708D7DEB985A868BC689B543B242BE53",
+      "basis": "field sm_classification",
+      "notes": "verdict=COMPLETED; may_advance=True"
+    },
+    {
+      "quantity_id": "Q095",
+      "cycle": "C04",
+      "quantity": "abaqus_verdict_recorded",
+      "value": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+      "unit": "string",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C04_SOLVE_RECEIPT.json",
+      "source_sha256": "ED1741A86C7C8C077BBFBA30111755BF8ADACE1A5261C32B439D4A75EADEB0A2",
+      "basis": "field outcome.abaqus_verdict",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q096",
+      "cycle": "C04",
+      "quantity": "deck_sha256_recorded",
+      "value": "722FCD408B78EA741B880F40FB881B4B018DB09E0F77D91138520F9AA8F7AF2C",
+      "unit": "sha256",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C04_SOLVE_RECEIPT.json",
+      "source_sha256": "ED1741A86C7C8C077BBFBA30111755BF8ADACE1A5261C32B439D4A75EADEB0A2",
+      "basis": "field deck_sha256",
+      "notes": "local recomputed deck sha=722FCD408B78EA741B880F40FB881B4B018DB09E0F77D91138520F9AA8F7AF2C match=True"
+    },
+    {
+      "quantity_id": "Q097",
+      "cycle": "C04",
+      "quantity": "receiver_mesh_sha256_recorded",
+      "value": "C8F4FBFBE3ACDF0AC5D7AE77AE7BF35C3376E6BC8027020C2A902E0D1BA6AA27",
+      "unit": "sha256",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C04_GENERATION_RECORD.json",
+      "source_sha256": "985122C9D1DFCB72CEB8C2165FEB1CBC03077AE0492272A6CC4D359C531AFBE2",
+      "basis": "field fresh_receiver_mesh_sha256 / receiver_mesh_sha256",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q098",
+      "cycle": "C04",
+      "quantity": "donor_terminal_state_sha256_recorded",
+      "value": "177A7E2BA9CBFA96A54F89AAF5FEAA7410847665B846CB40965EE6AEA79BBCEA",
+      "unit": "sha256",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C04_GENERATION_RECORD.json",
+      "source_sha256": "985122C9D1DFCB72CEB8C2165FEB1CBC03077AE0492272A6CC4D359C531AFBE2",
+      "basis": "field donor_terminal_state_sha256 / donor_state_sha256",
+      "notes": "donor job: 1428658 C3_PROSP_C03 terminal frame"
+    },
+    {
+      "quantity_id": "Q099",
+      "cycle": "C04",
+      "quantity": "receiver_classification_recorded",
+      "value": "HISTORICAL_REUSE (authentic HPC C4 receiver; fresh CAE generation unavailable offline - NOT claimed fresh)",
+      "unit": "string",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C04_GENERATION_RECORD.json",
+      "source_sha256": "985122C9D1DFCB72CEB8C2165FEB1CBC03077AE0492272A6CC4D359C531AFBE2",
+      "basis": "field mesh_classification / receiver_classification",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q100",
+      "cycle": "C04",
+      "quantity": "history_classification_recorded",
+      "value": "trial-proxy unless authentic committed evidence recovered (per instruction; extractor h_gp derives from ODB SDV trial outputs at terminal frame)",
+      "unit": "string",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C04_GENERATION_RECORD.json",
+      "source_sha256": "985122C9D1DFCB72CEB8C2165FEB1CBC03077AE0492272A6CC4D359C531AFBE2",
+      "basis": "field history_classification / committed_gp_history_present",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q101",
+      "cycle": "C05",
+      "quantity": "sm_classification_recorded",
+      "value": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT",
+      "unit": "string",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSP_C05_SM_CLASSIFICATION.json",
+      "source_sha256": "E46F7C9E07FB1CCF620B4A88FD03D43D9129EFC4313DE935CCEEF85380EC9666",
+      "basis": "field sm_classification",
+      "notes": "verdict=COMPLETED; may_advance=True"
+    },
+    {
+      "quantity_id": "Q102",
+      "cycle": "C05",
+      "quantity": "abaqus_verdict_recorded",
+      "value": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+      "unit": "string",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C05_SOLVE_RECEIPT.json",
+      "source_sha256": "C63961E0EF0D96C9B194657D902C04C8E61B843F785F5263F25583B69CE2084D",
+      "basis": "field outcome.abaqus_verdict",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q103",
+      "cycle": "C05",
+      "quantity": "deck_sha256_recorded",
+      "value": "586E4BF2AA527149BD4FA476848BDE1C5B53BF3E9D0DDB811340668DEC5AC3EC",
+      "unit": "sha256",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C05_SOLVE_RECEIPT.json",
+      "source_sha256": "C63961E0EF0D96C9B194657D902C04C8E61B843F785F5263F25583B69CE2084D",
+      "basis": "field deck_sha256",
+      "notes": "local recomputed deck sha=586E4BF2AA527149BD4FA476848BDE1C5B53BF3E9D0DDB811340668DEC5AC3EC match=True"
+    },
+    {
+      "quantity_id": "Q104",
+      "cycle": "C05",
+      "quantity": "receiver_mesh_sha256_recorded",
+      "value": "1C5E781EA51EB66B9D486CE7E0D88C58A192B3EBB3771D93532CD582D2ED5A56",
+      "unit": "sha256",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C05_GENERATION_RECORD.json",
+      "source_sha256": "30C37D9FF30B481ED006B7A0690EE970C27CF573697C8A4D51EF973B18944CF8",
+      "basis": "field fresh_receiver_mesh_sha256 / receiver_mesh_sha256",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q105",
+      "cycle": "C05",
+      "quantity": "donor_terminal_state_sha256_recorded",
+      "value": "35751A71149189144E1CCE1F5BCA78AFA8AD3DAED9F625618632D7378DD66248",
+      "unit": "sha256",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C05_GENERATION_RECORD.json",
+      "source_sha256": "30C37D9FF30B481ED006B7A0690EE970C27CF573697C8A4D51EF973B18944CF8",
+      "basis": "field donor_terminal_state_sha256 / donor_state_sha256",
+      "notes": "donor job: 1428684 C3_PROSP_C04 Step-2 terminal"
+    },
+    {
+      "quantity_id": "Q106",
+      "cycle": "C05",
+      "quantity": "receiver_classification_recorded",
+      "value": "FRESH (genuinely generated from C04 donor tip; NOT historical reuse)",
+      "unit": "string",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C05_GENERATION_RECORD.json",
+      "source_sha256": "30C37D9FF30B481ED006B7A0690EE970C27CF573697C8A4D51EF973B18944CF8",
+      "basis": "field mesh_classification / receiver_classification",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q107",
+      "cycle": "C05",
+      "quantity": "history_classification_recorded",
+      "value": "trial-proxy (extractor h_gp from ODB SDV at terminal frame; authentic committed UEL history not independently recovered)",
+      "unit": "string",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C05_GENERATION_RECORD.json",
+      "source_sha256": "30C37D9FF30B481ED006B7A0690EE970C27CF573697C8A4D51EF973B18944CF8",
+      "basis": "field history_classification / committed_gp_history_present",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q108",
+      "cycle": "C05",
+      "quantity": "transfer_coverage_receiver_nodes_recorded",
+      "value": 13911,
+      "unit": "-",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C05_GENERATION_RECORD.json",
+      "source_sha256": "30C37D9FF30B481ED006B7A0690EE970C27CF573697C8A4D51EF973B18944CF8",
+      "basis": "field transfer_coverage.receiver_nodes",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q109",
+      "cycle": "C05",
+      "quantity": "transfer_coverage_recip_d_max_recorded",
+      "value": 0.9997425686250154,
+      "unit": "-",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C05_GENERATION_RECORD.json",
+      "source_sha256": "30C37D9FF30B481ED006B7A0690EE970C27CF573697C8A4D51EF973B18944CF8",
+      "basis": "field transfer_coverage.recip_d_max",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q110",
+      "cycle": "C05",
+      "quantity": "donor_tip_recorded",
+      "value": "[26.15530776977539, 68.29853820800781]",
+      "unit": "mm",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C05_GENERATION_RECORD.json",
+      "source_sha256": "30C37D9FF30B481ED006B7A0690EE970C27CF573697C8A4D51EF973B18944CF8",
+      "basis": "field donor_identity.tip",
+      "notes": "tip of the PREVIOUS cycle terminal state used as donor for this cycle's receiver mesh"
+    },
+    {
+      "quantity_id": "Q111",
+      "cycle": "C06",
+      "quantity": "sm_classification_recorded",
+      "value": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT",
+      "unit": "string",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSP_C06_SM_CLASSIFICATION.json",
+      "source_sha256": "D23B39C58D059E4E887A938DC8D8D46CD8A065A14BACA58D71E10066CB2AB77C",
+      "basis": "field sm_classification",
+      "notes": "verdict=COMPLETED; may_advance=True"
+    },
+    {
+      "quantity_id": "Q112",
+      "cycle": "C06",
+      "quantity": "abaqus_verdict_recorded",
+      "value": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+      "unit": "string",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C06_SOLVE_RECEIPT.json",
+      "source_sha256": "9929EC74FEB36A021040AAA009AA640C44A153F8E2A8359A20DF4F82D456A20C",
+      "basis": "field outcome.abaqus_verdict",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q113",
+      "cycle": "C06",
+      "quantity": "deck_sha256_recorded",
+      "value": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0",
+      "unit": "sha256",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C06_SOLVE_RECEIPT.json",
+      "source_sha256": "9929EC74FEB36A021040AAA009AA640C44A153F8E2A8359A20DF4F82D456A20C",
+      "basis": "field deck_sha256",
+      "notes": "local recomputed deck sha=CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0 match=True"
+    },
+    {
+      "quantity_id": "Q114",
+      "cycle": "C06",
+      "quantity": "receiver_mesh_sha256_recorded",
+      "value": "6DBC5EE557FF3D10721D5A16C8AA65F5F3DE4FCAC4739A69251CE8623FF56A1E",
+      "unit": "sha256",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "source_sha256": "667F44DB568E6B3A68D1216837E2347314600A53ED348BA310587A79A80921DC",
+      "basis": "field fresh_receiver_mesh_sha256 / receiver_mesh_sha256",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q115",
+      "cycle": "C06",
+      "quantity": "donor_terminal_state_sha256_recorded",
+      "value": "E1E071818EA5D272409E69EE05C1C69FD3523A81D0DE59C4B9E6320B7D809985",
+      "unit": "sha256",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "source_sha256": "667F44DB568E6B3A68D1216837E2347314600A53ED348BA310587A79A80921DC",
+      "basis": "field donor_terminal_state_sha256 / donor_state_sha256",
+      "notes": "donor job: 1428697 C3_PROSP_C05 Step-2 inc186 terminal"
+    },
+    {
+      "quantity_id": "Q116",
+      "cycle": "C06",
+      "quantity": "receiver_classification_recorded",
+      "value": "FRESH (CAE-generated from authentic C05 donor tip; no historical fallback)",
+      "unit": "string",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "source_sha256": "667F44DB568E6B3A68D1216837E2347314600A53ED348BA310587A79A80921DC",
+      "basis": "field mesh_classification / receiver_classification",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q117",
+      "cycle": "C06",
+      "quantity": "history_classification_recorded",
+      "value": "TRIAL_PROXY (recorded; authentic committed UEL history not independently recovered)",
+      "unit": "string",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "source_sha256": "667F44DB568E6B3A68D1216837E2347314600A53ED348BA310587A79A80921DC",
+      "basis": "field history_classification / committed_gp_history_present",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q118",
+      "cycle": "C06",
+      "quantity": "transfer_coverage_receiver_nodes_recorded",
+      "value": 15084,
+      "unit": "-",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "source_sha256": "667F44DB568E6B3A68D1216837E2347314600A53ED348BA310587A79A80921DC",
+      "basis": "field transfer_coverage.receiver_nodes",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q119",
+      "cycle": "C06",
+      "quantity": "transfer_coverage_recip_d_max_recorded",
+      "value": 0.9995905368254829,
+      "unit": "-",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "source_sha256": "667F44DB568E6B3A68D1216837E2347314600A53ED348BA310587A79A80921DC",
+      "basis": "field transfer_coverage.recip_d_max",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q120",
+      "cycle": "C06",
+      "quantity": "transfer_coverage_receiver_frac_ge_0p5_recorded",
+      "value": 0.11343145054362239,
+      "unit": "-",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "source_sha256": "667F44DB568E6B3A68D1216837E2347314600A53ED348BA310587A79A80921DC",
+      "basis": "field transfer_coverage.receiver_frac_ge_0p5",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q121",
+      "cycle": "C06",
+      "quantity": "donor_tip_recorded",
+      "value": "[29.789785385131836, 67.1502456665039]",
+      "unit": "mm",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "source_sha256": "667F44DB568E6B3A68D1216837E2347314600A53ED348BA310587A79A80921DC",
+      "basis": "field donor_identity.tip",
+      "notes": "tip of the PREVIOUS cycle terminal state used as donor for this cycle's receiver mesh"
+    },
+    {
+      "quantity_id": "Q122",
+      "cycle": "C06",
+      "quantity": "f1852_donor_max_damage_recorded",
+      "value": 1.0,
+      "unit": "-",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "source_sha256": "667F44DB568E6B3A68D1216837E2347314600A53ED348BA310587A79A80921DC",
+      "basis": "field f1852_indicator.donor_max_damage",
+      "notes": "donor-only damage envelope branch=DAMAGE_ENVELOPE"
+    },
+    {
+      "quantity_id": "Q123",
+      "cycle": "C02",
+      "quantity": "matched_load_deviation_pct_derived",
+      "value": -0.3137704514756713,
+      "unit": "%",
+      "status": "CROSS_CAMPAIGN_CORROBORATION",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat",
+      "source_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+      "basis": "100*(receiver Step-1 hold RF2 - donor Step-2 terminal RF2)/donor terminal RF2; both points from local .dat except C02 donor (historical record)",
+      "notes": "recorded deviation=None; gate \u00b15% pass=True"
+    },
+    {
+      "quantity_id": "Q124",
+      "cycle": "C03",
+      "quantity": "matched_load_deviation_pct_derived",
+      "value": -1.1494005435205914,
+      "unit": "%",
+      "status": "DERIVED_LOCAL",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat",
+      "source_sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+      "basis": "100*(receiver Step-1 hold RF2 - donor Step-2 terminal RF2)/donor terminal RF2; both points from local .dat except C02 donor (historical record)",
+      "notes": "recorded deviation=-1.149; gate \u00b15% pass=True"
+    },
+    {
+      "quantity_id": "Q125",
+      "cycle": "C03",
+      "quantity": "matched_load_deviation_pct_recorded",
+      "value": -1.149,
+      "unit": "%",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03_SOLVE_RECEIPT.json",
+      "source_sha256": "19CCAEC7C9ABA7B40BD064CF6B2564269B5A77FAFC291A385FD4C2D4522A6B8E",
+      "basis": "field fixed_load_gate.relative_delta_pct (rich C03 harvest receipt)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q126",
+      "cycle": "C04",
+      "quantity": "matched_load_deviation_pct_derived",
+      "value": -1.8309592875499452,
+      "unit": "%",
+      "status": "DERIVED_LOCAL",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat",
+      "source_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+      "basis": "100*(receiver Step-1 hold RF2 - donor Step-2 terminal RF2)/donor terminal RF2; both points from local .dat except C02 donor (historical record)",
+      "notes": "recorded deviation=-1.8309592875499454; gate \u00b15% pass=True"
+    },
+    {
+      "quantity_id": "Q127",
+      "cycle": "C04",
+      "quantity": "matched_load_deviation_pct_recorded",
+      "value": -1.8309592875499454,
+      "unit": "%",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSP_C04_SM_CLASSIFICATION.json",
+      "source_sha256": "DD57314160B74FB12236083961EDB3A0708D7DEB985A868BC689B543B242BE53",
+      "basis": "field matched_load_deviation_pct",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q128",
+      "cycle": "C05",
+      "quantity": "matched_load_deviation_pct_derived",
+      "value": -1.4731105397140403,
+      "unit": "%",
+      "status": "DERIVED_LOCAL",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat",
+      "source_sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+      "basis": "100*(receiver Step-1 hold RF2 - donor Step-2 terminal RF2)/donor terminal RF2; both points from local .dat except C02 donor (historical record)",
+      "notes": "recorded deviation=-1.4731105397140403; gate \u00b15% pass=True"
+    },
+    {
+      "quantity_id": "Q129",
+      "cycle": "C05",
+      "quantity": "matched_load_deviation_pct_recorded",
+      "value": -1.4731105397140403,
+      "unit": "%",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSP_C05_SM_CLASSIFICATION.json",
+      "source_sha256": "E46F7C9E07FB1CCF620B4A88FD03D43D9129EFC4313DE935CCEEF85380EC9666",
+      "basis": "field matched_load_deviation_pct",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q130",
+      "cycle": "C06",
+      "quantity": "matched_load_deviation_pct_derived",
+      "value": -2.141114161061523,
+      "unit": "%",
+      "status": "DERIVED_LOCAL",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat",
+      "source_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+      "basis": "100*(receiver Step-1 hold RF2 - donor Step-2 terminal RF2)/donor terminal RF2; both points from local .dat except C02 donor (historical record)",
+      "notes": "recorded deviation=-2.141114161061523; gate \u00b15% pass=True"
+    },
+    {
+      "quantity_id": "Q131",
+      "cycle": "C06",
+      "quantity": "matched_load_deviation_pct_recorded",
+      "value": -2.141114161061523,
+      "unit": "%",
+      "status": "RECORDED_RECEIPT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSP_C06_SM_CLASSIFICATION.json",
+      "source_sha256": "D23B39C58D059E4E887A938DC8D8D46CD8A065A14BACA58D71E10066CB2AB77C",
+      "basis": "field matched_load_deviation_pct",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q132",
+      "cycle": "C06",
+      "quantity": "terminal_damage_max_C06_local_extract",
+      "value": 1.0,
+      "unit": "-",
+      "status": "AUTHENTIC_LOCAL_PARSED_JSON",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_terminal_state.json",
+      "source_sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "basis": "field max_damage (C3_PROSP_C06.odb Step-2-Advance frame 54 extract)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q133",
+      "cycle": "C06",
+      "quantity": "terminal_damage_nodes_ge_0p95_C06_local_extract",
+      "value": 558,
+      "unit": "count",
+      "status": "DERIVED_LOCAL",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_terminal_state.json",
+      "source_sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "basis": "count over 15084 physical nodes of field d_nodal >= 0.95",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q134",
+      "cycle": "C06",
+      "quantity": "terminal_damage_nodes_ge_0p5_C06_local_extract",
+      "value": 1716,
+      "unit": "count",
+      "status": "DERIVED_LOCAL",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_terminal_state.json",
+      "source_sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "basis": "count over 15084 physical nodes of field d_nodal >= 0.50",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q135",
+      "cycle": "C06",
+      "quantity": "terminal_tip_recomputed_d0p95_maxx",
+      "value": "[32.2249451, 65.7639542]",
+      "unit": "mm",
+      "status": "DERIVED_LOCAL",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_terminal_state.json",
+      "source_sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "basis": "max-x physical node among d_nodal>=0.95 (portable_common.damage_geometry rule); equals recorded tip",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q136",
+      "cycle": "C06",
+      "quantity": "crack_arc_length_derived",
+      "value": 22.88976665539372,
+      "unit": "mm",
+      "status": "DERIVED_LOCAL",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C06_terminal_state.json",
+      "source_sha256": "F89A7FA1DFC25F9387017617FCD6EDD02495E08B086044D26F9A499A3FF67FBE",
+      "basis": "portable_common.damage_geometry definition (d>=0.95, x>=a=10, bin width l0=0.285, centroid polyline); 78 bins",
+      "notes": "diagnostic geometric measure of the damaged extent, not a fracture-mechanics arc-length measurement"
+    },
+    {
+      "quantity_id": "Q137",
+      "cycle": "C04",
+      "quantity": "donor_tip_recorded_for_C04_terminal",
+      "value": "[26.15530776977539, 68.29853820800781]",
+      "unit": "mm",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C05_GENERATION_RECORD.json",
+      "source_sha256": "30C37D9FF30B481ED006B7A0690EE970C27CF573697C8A4D51EF973B18944CF8",
+      "basis": "field donor_identity.tip (donor = 1428684 C3_PROSP_C04 terminal)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q138",
+      "cycle": "C05",
+      "quantity": "donor_tip_recorded_for_C05_terminal",
+      "value": "[29.789785385131836, 67.1502456665039]",
+      "unit": "mm",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "source_sha256": "667F44DB568E6B3A68D1216837E2347314600A53ED348BA310587A79A80921DC",
+      "basis": "field donor_identity.tip (donor = 1428697 C3_PROSP_C05 terminal)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q139",
+      "cycle": "C06",
+      "quantity": "donor_tip_recorded_for_C06_terminal",
+      "value": "[32.224945068359375, 65.76395416259766]",
+      "unit": "mm",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C07_GENERATION_RECORD.json",
+      "source_sha256": "3F035D9458296D63BC66556A33E06359D077F6410D4EFA66892AFBD86154173D",
+      "basis": "field donor_identity.tip (donor = 1428721 C3_PROSP_C06 terminal), verified locally against C06 terminal state (see below)",
+      "notes": "verified locally: recomputed maximum-x node at d>=0.95 matches to <1e-9 mm"
+    },
+    {
+      "quantity_id": "Q140",
+      "cycle": "C06",
+      "quantity": "energy_continuity_delta_elastic_pct",
+      "value": -2.1802387424568024,
+      "unit": "%",
+      "status": "DERIVED_LOCAL",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C05_uel_energy_balance.csv",
+      "source_sha256": "9465F904A22D5446501B931DD762D2AA7AAA5AEB5E04366D15CF27C317C07755",
+      "basis": "100*(C06 Step-1 hold E_elastic - C05 Step-2 inc186 E_elastic)/C05 terminal; both from local CSVs",
+      "notes": "recorded agent1 value=-2.180238742456803"
+    },
+    {
+      "quantity_id": "Q141",
+      "cycle": "C06",
+      "quantity": "energy_continuity_delta_fracture_pct",
+      "value": 1.0488892402090673,
+      "unit": "%",
+      "status": "DERIVED_LOCAL",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C05_uel_energy_balance.csv",
+      "source_sha256": "9465F904A22D5446501B931DD762D2AA7AAA5AEB5E04366D15CF27C317C07755",
+      "basis": "100*(C06 hold E_fracture - C05 terminal E_fracture)/C05 terminal",
+      "notes": "recorded agent1 value=1.0488892402090673"
+    },
+    {
+      "quantity_id": "Q142",
+      "cycle": "C06",
+      "quantity": "energy_continuity_delta_total_pct",
+      "value": -0.4500576248783649,
+      "unit": "%",
+      "status": "DERIVED_LOCAL",
+      "source_file": "C:/Users/pruth/AppData/Local/Temp/commandcode/D--Master-thesis-Adaptive-remeshing/4fd1eb51-a603-4be2-b0a2-6ab409f37b4b/scratchpad/C05_uel_energy_balance.csv",
+      "source_sha256": "9465F904A22D5446501B931DD762D2AA7AAA5AEB5E04366D15CF27C317C07755",
+      "basis": "100*(C06 hold E_total - C05 terminal E_total)/C05 terminal",
+      "notes": "recorded agent1 value=-0.4500576248783649"
+    },
+    {
+      "quantity_id": "Q143",
+      "cycle": "C02",
+      "quantity": "queue_wait_s_from_ledger",
+      "value": 3.21,
+      "unit": "s",
+      "status": "DERIVED_LOCAL",
+      "source_file": "project_coordination/HPC_JOB_LEDGER.csv",
+      "source_sha256": "31A700E24F2BAEBE870E862C3D39D20B39F60362539AD7DE6A2DA4F1FEE4172A",
+      "basis": "launch_epoch (exec_record) minus HPC_JOB_LEDGER.csv Submit_Time for 1428628.mmaster02",
+      "notes": "status/caveat: ledger row status/classification recorded as STANDING_MODE1_V2_ACCEPTED_ONCE"
+    },
+    {
+      "quantity_id": "Q144",
+      "cycle": "C02",
+      "quantity": "memory_min_required_step2_MB",
+      "value": 27,
+      "unit": "MB",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat",
+      "source_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+      "basis": "M E M O R Y   E S T I M A T E table, step-2 block (Abaqus estimate; not measured RSS)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q145",
+      "cycle": "C03",
+      "quantity": "queue_wait_s_from_ledger",
+      "value": 4.54,
+      "unit": "s",
+      "status": "DERIVED_LOCAL",
+      "source_file": "project_coordination/HPC_JOB_LEDGER.csv",
+      "source_sha256": "31A700E24F2BAEBE870E862C3D39D20B39F60362539AD7DE6A2DA4F1FEE4172A",
+      "basis": "launch_epoch (exec_record) minus HPC_JOB_LEDGER.csv Submit_Time for 1428658.mmaster02",
+      "notes": "status/caveat: ledger row status/classification recorded as STANDING_MODE1_V2_ACCEPTED_ONCE"
+    },
+    {
+      "quantity_id": "Q146",
+      "cycle": "C03",
+      "quantity": "memory_min_required_step2_MB",
+      "value": 29,
+      "unit": "MB",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat",
+      "source_sha256": "718EB63BBC0B87DE6B47EA81FFEBBB723794614C8A8C7F85AFA2AC7A22484670",
+      "basis": "M E M O R Y   E S T I M A T E table, step-2 block (Abaqus estimate; not measured RSS)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q147",
+      "cycle": "C04",
+      "quantity": "queue_wait_s_from_ledger",
+      "value": 3.67,
+      "unit": "s",
+      "status": "DERIVED_LOCAL",
+      "source_file": "project_coordination/HPC_JOB_LEDGER.csv",
+      "source_sha256": "31A700E24F2BAEBE870E862C3D39D20B39F60362539AD7DE6A2DA4F1FEE4172A",
+      "basis": "launch_epoch (exec_record) minus HPC_JOB_LEDGER.csv Submit_Time for 1428684.mmaster02",
+      "notes": "status/caveat: ledger row status/classification recorded as STANDING_MODE1_V2_ACCEPTED_ONCE"
+    },
+    {
+      "quantity_id": "Q148",
+      "cycle": "C04",
+      "quantity": "memory_min_required_step2_MB",
+      "value": 32,
+      "unit": "MB",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c04_1428684/C3_PROSP_C04.dat",
+      "source_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+      "basis": "M E M O R Y   E S T I M A T E table, step-2 block (Abaqus estimate; not measured RSS)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q149",
+      "cycle": "C05",
+      "quantity": "queue_wait_s_from_ledger",
+      "value": 3.74,
+      "unit": "s",
+      "status": "DERIVED_LOCAL",
+      "source_file": "project_coordination/HPC_JOB_LEDGER.csv",
+      "source_sha256": "31A700E24F2BAEBE870E862C3D39D20B39F60362539AD7DE6A2DA4F1FEE4172A",
+      "basis": "launch_epoch (exec_record) minus HPC_JOB_LEDGER.csv Submit_Time for 1428697.mmaster02",
+      "notes": "status/caveat: ledger row status/classification recorded as STANDING_MODE1_V2_ACCEPTED_ONCE"
+    },
+    {
+      "quantity_id": "Q150",
+      "cycle": "C05",
+      "quantity": "memory_min_required_step2_MB",
+      "value": 36,
+      "unit": "MB",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c05_1428697/C3_PROSP_C05.dat",
+      "source_sha256": "6F45FFE2E1917EF46C6EE6A1F2A6F99BA54D359C2DB42FD9A6570ED524F136E5",
+      "basis": "M E M O R Y   E S T I M A T E table, step-2 block (Abaqus estimate; not measured RSS)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q151",
+      "cycle": "C06",
+      "quantity": "queue_wait_s_from_ledger",
+      "value": 4.71,
+      "unit": "s",
+      "status": "DERIVED_LOCAL",
+      "source_file": "project_coordination/HPC_JOB_LEDGER.csv",
+      "source_sha256": "31A700E24F2BAEBE870E862C3D39D20B39F60362539AD7DE6A2DA4F1FEE4172A",
+      "basis": "launch_epoch (exec_record) minus HPC_JOB_LEDGER.csv Submit_Time for 1428721.mmaster02",
+      "notes": "status/caveat: ledger row status/classification recorded as STANDING_MODE1_V2_ACCEPTED_ONCE"
+    },
+    {
+      "quantity_id": "Q152",
+      "cycle": "C06",
+      "quantity": "memory_min_required_step2_MB",
+      "value": 38,
+      "unit": "MB",
+      "status": "AUTHENTIC_LOCAL_PARSED_DAT",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_c06_1428721/C3_PROSP_C06.dat",
+      "source_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+      "basis": "M E M O R Y   E S T I M A T E table, step-2 block (Abaqus estimate; not measured RSS)",
+      "notes": ""
+    },
+    {
+      "quantity_id": "Q153",
+      "cycle": "C01/C02",
+      "quantity": "hist_cycle1_terminal_rf2_cross_campaign",
+      "value": 3.6492154598236084,
+      "unit": "kN",
+      "status": "CROSS_CAMPAIGN_CORROBORATION",
+      "source_file": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/data/rp_history_all_cycles.json",
+      "source_sha256": "1841510E234D84A8C70B0D46E6CC4088851CFC63A966F815C1A34DAD3A2F7D54",
+      "basis": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/data/rp_history_all_cycles.json, entry cycle=1, steps['Step-2-Advance'].frames[-1]",
+      "notes": "historical HPC ODB path /scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c/PK_METHOD_C_CASE3_CYCLE1.odb; used ONLY as C02 donor-side corroboration"
+    },
+    {
+      "quantity_id": "Q154",
+      "cycle": "C03",
+      "quantity": "riks_arc_terminal_vs_recorded_step_time",
+      "value": 18.2448787689209,
+      "unit": "-",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C04_GENERATION_RECORD.json",
+      "source_sha256": "985122C9D1DFCB72CEB8C2165FEB1CBC03077AE0492272A6CC4D359C531AFBE2",
+      "basis": "field donor_identity.step_time_LPF (semantics: cumulative Riks arc-length parameter, NOT LPF)",
+      "notes": "DAT TOTAL ARC LENGTH at terminal = 18.2 (3 s.f. print); difference 0.045"
+    },
+    {
+      "quantity_id": "Q155",
+      "cycle": "C04",
+      "quantity": "riks_arc_terminal_vs_recorded_step_time",
+      "value": 18.041109085083008,
+      "unit": "-",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C05_GENERATION_RECORD.json",
+      "source_sha256": "30C37D9FF30B481ED006B7A0690EE970C27CF573697C8A4D51EF973B18944CF8",
+      "basis": "field donor_identity.step_time_LPF (semantics: cumulative Riks arc-length parameter, NOT LPF)",
+      "notes": "DAT TOTAL ARC LENGTH at terminal = 18.0 (3 s.f. print); difference 0.041"
+    },
+    {
+      "quantity_id": "Q156",
+      "cycle": "C05",
+      "quantity": "riks_arc_terminal_vs_recorded_step_time",
+      "value": 5.785106182098389,
+      "unit": "-",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "source_sha256": "667F44DB568E6B3A68D1216837E2347314600A53ED348BA310587A79A80921DC",
+      "basis": "field donor_identity.step_time_LPF (semantics: cumulative Riks arc-length parameter, NOT LPF)",
+      "notes": "DAT TOTAL ARC LENGTH at terminal = 5.79 (3 s.f. print); difference 0.0049"
+    },
+    {
+      "quantity_id": "Q157",
+      "cycle": "C06",
+      "quantity": "riks_arc_terminal_vs_recorded_step_time",
+      "value": 8.388118743896484,
+      "unit": "-",
+      "status": "RECORDED_GENERATION_RECORD",
+      "source_file": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C07_GENERATION_RECORD.json",
+      "source_sha256": "3F035D9458296D63BC66556A33E06359D077F6410D4EFA66892AFBD86154173D",
+      "basis": "field donor_identity.step_time_cumulative_RIKS_arc_parameter (semantics: cumulative Riks arc-length parameter, NOT LPF)",
+      "notes": "DAT TOTAL ARC LENGTH at terminal = 8.39 (3 s.f. print); difference 0.0019"
+    }
+  ],
+  "not_available": [
+    {
+      "id": "NA-01",
+      "item": "Per-increment / element-mean SDV (damage) fields for C02..C06 terminals",
+      "scope": "C02, C03, C04, C05, C06",
+      "reason": "No ODB files are local (C3_PROSP_C0x.odb remain remote; C03 attempt listing records C3_PROSP_C03.odb = 385,406,248 bytes remotely). No ODB field export exists locally except the C06 terminal state extract.",
+      "status": "NOT AVAILABLE",
+      "closure": "Download/extract ODB SDV at terminal frames (or export a terminal_state.json per cycle) in an authorized remote-harvest operation."
+    },
+    {
+      "id": "NA-02",
+      "item": "Damage field for C02/C03/C04/C05 terminal states; element-mean SDV series over increments",
+      "scope": "C02..C05 (and increment series for C06)",
+      "reason": "Only the C06 terminal extract (d_nodal, h_gp) is available locally; no per-increment ODB history for any cycle.",
+      "status": "NOT AVAILABLE",
+      "closure": "Remote ODB field extraction at multiple frames."
+    },
+    {
+      "id": "NA-03",
+      "item": "Crack tip / crack path for C02 and C03 terminal states",
+      "scope": "C02, C03",
+      "reason": "Neither PROSPECTIVE_C03_GENERATION_RECORD.json nor PROSPECTIVE_C04_GENERATION_RECORD.json records a donor tip (C04 record has donor_step_increment_frame with frame_idx/step_time/terminal_u2 only).",
+      "status": "NOT AVAILABLE",
+      "closure": "Extract damage-field tip from C3_PROSP_C02.odb / C3_PROSP_C03.odb terminal frames."
+    },
+    {
+      "id": "NA-04",
+      "item": "uel_energy_balance.csv for C02, C03, C04",
+      "scope": "C02, C03, C04",
+      "reason": "Not downloaded to the local repo. The C03 rich solve receipt attempt_listing records uel_energy_balance.csv present remotely (43,243 bytes); no local copy exists for C02/C04.",
+      "status": "NOT AVAILABLE (exists remotely, not harvested)",
+      "closure": "Read-only download of the three remote attempt-dir CSVs; then C05 continuity (donor C04 terminal -> C05 hold) can be computed like C06."
+    },
+    {
+      "id": "NA-05",
+      "item": "C05 energy continuity delta (donor C04 terminal vs C05 Step-1 hold)",
+      "scope": "C05",
+      "reason": "Requires C04 terminal energy row from C04 uel_energy_balance.csv (NA-04).",
+      "status": "NOT AVAILABLE",
+      "closure": "See NA-04."
+    },
+    {
+      "id": "NA-06",
+      "item": "C02 matched-load continuity donor-side reaction force in the prospective chain",
+      "scope": "C02",
+      "reason": "C02 donor is the historical HPC Cycle-1 accepted checkpoint; the prospective receipts record no donor RF2. A cross-campaign historical record (rp_history_all_cycles.json cycle 1 Step-2-Advance terminal: 3.6492155 kN @ u2=0.0600104 mm) is reported separately and labelled CROSS_CAMPAIGN_CORROBORATION.",
+      "status": "UNVERIFIED (cross-campaign only)",
+      "closure": "Hash-bound donor state extraction for the C01 checkpoint."
+    },
+    {
+      "id": "NA-07",
+      "item": "Shared-memory/OS-level peak memory (RSS) per solve",
+      "scope": "C02..C06",
+      "reason": "Only Abaqus 'MINIMUM MEMORY REQUIRED' estimates in the .dat and (C03 only) PBS resources_used_mem=1251320 kb are available. No memory time series exists locally.",
+      "status": "PARTIAL",
+      "closure": "PBS accounting records for all five jobs."
+    },
+    {
+      "id": "NA-08",
+      "item": "PBS resources_used_* accounting blocks for C02, C04, C05, C06",
+      "scope": "C02, C04, C05, C06",
+      "reason": "Only the C03 harvest record contains qstat_historical (walltime 00:24:47, cput 00:24:25, mem 1251320kb). Other cycles have exec_record wall_s and Abaqus JOB TIME SUMMARY only.",
+      "status": "PARTIAL",
+      "closure": "Re-query PBS history / retrieve job accounting files."
+    },
+    {
+      "id": "NA-09",
+      "item": "Committed UEL GP history provenance",
+      "scope": "C02..C06",
+      "reason": "All generation records classify transferred GP history as trial-proxy (extractor h_gp from ODB SDV at terminal frame); authentic committed UEL history was not independently recovered. C02 record only asserts committed_gp_history_present_in_donor=true without a classification field.",
+      "status": "UNVERIFIED (recorded limitation)",
+      "closure": "Committed-state snapshot architecture (C07 / ORCH48 ALT-A1 track)."
+    },
+    {
+      "id": "NA-10",
+      "item": "Fixed-mesh severance reference / complete fracture",
+      "scope": "whole Method C Case 3 sequence",
+      "reason": "No cycle reached severance (C07 generation record records tip 32.2249 mm < hole and severed=false). Recorded gap.",
+      "status": "NOT AVAILABLE",
+      "closure": "Continue cycles beyond C06 / fixed-mesh reference (ORCH48 priority_1)."
+    },
+    {
+      "id": "NA-11",
+      "item": "Fresh-mesh generator code identity for C05/C06",
+      "scope": "C05, C06",
+      "reason": "Generation records quote generator_code_sha256 18491f56...; the local scripts/remeshing/generate_case3_adaptive_corridor_mesh.py hash is d9e5687b... (not equal). The exact generator used on the login node is not present locally.",
+      "status": "UNVERIFIED",
+      "closure": "Archive the exact generator script from the login-node run."
+    },
+    {
+      "id": "NA-12",
+      "item": "C07 severance reference hole_center_x_mm = 38.0 vs generator CENTRAL_HOLE_X = 36.5",
+      "scope": "C07 record only (outside pack scope, noted for consistency)",
+      "reason": "PROSPECTIVE_C07_GENERATION_RECORD.json severance_evaluation uses hole_center_x_mm=38.0; the corridor generator / case3 portable config define central hole x=36.5, r=10 (near edge x=26.5). Reconciled nowhere in local evidence.",
+      "status": "UNVERIFIED",
+      "closure": "Check the geometry definition actually used by the severance check before quoting it."
+    },
+    {
+      "id": "NA-13",
+      "item": "B45K matched-displacement reference comparison",
+      "scope": "priority_1 (outside this pack)",
+      "reason": "B45K standalone solve not yet executed (ORCH48 priority_0 item 1).",
+      "status": "NOT AVAILABLE",
+      "closure": "B45K qualification and forward solve."
+    }
+  ],
+  "figures": [
+    {
+      "file": "results/validation/case3_orchestration/thesis_c02_c06_pack/figures/fig01_force_displacement_C02_C06.png",
+      "title": "Force-displacement of accepted prospective cycles C02\u2013C06",
+      "data": "C02_C06_FORCE_DISPLACEMENT.csv (parsed from the five local .dat files)",
+      "status": "REAL_NUMBERS",
+      "notes": "Each curve contains the full accepted RIKS branch including the initial back-track (LPF negative at the first increments)."
+    },
+    {
+      "file": "results/validation/case3_orchestration/thesis_c02_c06_pack/figures/fig02_matched_load_continuity.png",
+      "title": "Matched-load continuity C02\u2013C06",
+      "data": "C02_C06_MATCHED_LOAD_CONTINUITY.csv (RF2 values from local .dat; C02 donor from cross-campaign historical record)",
+      "status": "REAL_NUMBERS_WITH_LABELLED_CROSS_CAMPAIGN_POINT"
+    },
+    {
+      "file": "results/validation/case3_orchestration/thesis_c02_c06_pack/figures/fig03_mesh_evolution.png",
+      "title": "Mesh evolution C02\u2013C06 (nodes, elements from deck files)",
+      "data": "C02_C06_MESH_EVOLUTION.csv (counts from the five .inp decks in prospective_prep/)",
+      "status": "REAL_NUMBERS"
+    },
+    {
+      "file": "results/validation/case3_orchestration/thesis_c02_c06_pack/figures/fig04_energy_balance_C05_C06.png",
+      "title": "UEL energy balance / continuity for C05 and C06",
+      "data": "C02_C06_UEL_ENERGY_BALANCE.csv (rows copied from the scratchpad copies whose sha256 equal the recorded remote hashes)",
+      "status": "REAL_NUMBERS (C02\u2013C04 energy rows NOT AVAILABLE)"
+    },
+    {
+      "file": "results/validation/case3_orchestration/thesis_c02_c06_pack/figures/fig05_C06_terminal_damage_histogram.png",
+      "title": "C06 terminal nodal damage distribution",
+      "data": "C06 terminal state extract d_nodal (15084 physical nodes) + CYCLE6 deck mesh",
+      "status": "REAL_NUMBERS (C02\u2013C05 damage fields NOT AVAILABLE)"
+    },
+    {
+      "file": "results/validation/case3_orchestration/thesis_c02_c06_pack/figures/fig06_crack_front_positions.png",
+      "title": "Recorded terminal crack-tip positions C04\u2013C06 on the Case 3 geometry",
+      "data": "Geometry constants from scripts/remeshing/generate_case3_adaptive_corridor_mesh.py (PLATE 65\u00d7120, notch a=10 at y=70, central hole (36.5,51,r10), pin holes); tips from generation records",
+      "status": "REAL_NUMBERS (only three recorded tip positions exist; no crack path between them)"
+    }
+  ],
+  "outputs": [
+    "C02_C06_COMPUTATIONAL_COST.csv",
+    "C02_C06_CRACK_FRONT.csv",
+    "C02_C06_CYCLE_SUMMARY.csv",
+    "C02_C06_ENERGY_CONTINUITY.csv",
+    "C02_C06_EVIDENCE_PACK.json",
+    "C02_C06_FORCE_DISPLACEMENT.csv",
+    "C02_C06_MATCHED_LOAD_CONTINUITY.csv",
+    "C02_C06_MESH_EVOLUTION.csv",
+    "C02_C06_NOT_AVAILABLE.csv",
+    "C02_C06_PROVENANCE.csv",
+    "C02_C06_PROVENANCE_FILES.csv",
+    "C02_C06_UEL_ENERGY_BALANCE.csv",
+    "README.md",
+    "THESIS_SECTION_C02_C06.md",
+    "build_thesis_pack.py",
+    "fig01_force_displacement_C02_C06.png",
+    "fig02_matched_load_continuity.png",
+    "fig03_mesh_evolution.png",
+    "fig04_energy_balance_C05_C06.png",
+    "fig05_C06_terminal_damage_histogram.png",
+    "fig06_crack_front_positions.png"
+  ],
+  "parser_errors": []
+}
