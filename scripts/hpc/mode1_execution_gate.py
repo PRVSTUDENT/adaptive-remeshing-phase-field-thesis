@@ -34,6 +34,22 @@ CASE3_INCR_U_CANDIDATE_UEL = '244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e93
 CASE3_METHODC_ADAPTERS = ('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')
 
 # ---------------------------------------------------------------------------
+# RC03 V4 STAGE-1 EXACT EXPERIMENTAL QUALIFICATION ADAPTER (isolated revision).
+# HND-C22R-ORCH55-20261215-001 W05/W06.  This candidate admits ONLY the exact
+# proposed RC03 V4 stage-1 HOLD datacheck classification.  The trust-root and
+# reservation binding implementation lives in the sibling isolated module
+# rc03v4_stage1_trust_root.py and reuses this module's canonical once-only
+# ledger file (project_coordination/MODE1_EXECUTION_LEDGER.json).
+# ---------------------------------------------------------------------------
+import importlib.util as _rc03v4_importlib_util
+_RC03V4_TRUST_ROOT_PATH = Path(__file__).resolve().parent / 'rc03v4_stage1_trust_root.py'
+_RC03V4_SPEC = _rc03v4_importlib_util.spec_from_file_location('rc03v4_stage1_trust_root', _RC03V4_TRUST_ROOT_PATH)
+rc03v4 = _rc03v4_importlib_util.module_from_spec(_RC03V4_SPEC)
+_RC03V4_SPEC.loader.exec_module(rc03v4)
+RC03V4_STAGE1_ADAPTER = rc03v4.RC03V4_STAGE1_ADAPTER
+RC03V4_STAGE1_TECHNICAL_STAGE = rc03v4.RC03V4_STAGE1_TECHNICAL_STAGE
+
+# ---------------------------------------------------------------------------
 # Case 3 STANDALONE SOLVE external-predecessor qualification
 # (Agent 3, CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_BINDING_V1, iter42
 #  ORCH42-03 / HND-C22R-C07RECON-20261215-001 clarification 1).
@@ -557,8 +573,8 @@ def validate_manifest(path, root=ROOT):
     path=Path(path).resolve()
     require(path.is_relative_to((root/'models/pandey_kumar_mode1').resolve()), 'Manifest outside Mode-I models')
     batch=load(path)
-    require(batch.get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-uel-trace-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1') and batch.get('scientific_scope') in ('MODE1', 'FIVE_HOLE'), 'Qualified manifest required')
-    require(batch.get('technical_stage') in ('C1-0','C1-1','C1-2','CASE3_METHOD_C_N2','MODE1_BASELINE','EXPERIMENTAL_OFFSET','CONTINUUM_PREANALYSIS','UEL_TRACE','EXPERIMENTAL_IRREVERSIBLE','STAGGERED_SOLVER','FIVE_HOLE_AMOR','FIVE_HOLE_ADAPTED','FIVE_HOLE_CAUSAL_PILOT','PYTHON_COUPLED_NEWTON'), 'Outside active scientific stages')
+    require(batch.get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-uel-trace-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', RC03V4_STAGE1_ADAPTER) and batch.get('scientific_scope') in ('MODE1', 'FIVE_HOLE'), 'Qualified manifest required')
+    require(batch.get('technical_stage') in ('C1-0','C1-1','C1-2','CASE3_METHOD_C_N2','MODE1_BASELINE','EXPERIMENTAL_OFFSET','CONTINUUM_PREANALYSIS','UEL_TRACE','EXPERIMENTAL_IRREVERSIBLE','STAGGERED_SOLVER','FIVE_HOLE_AMOR','FIVE_HOLE_ADAPTED','FIVE_HOLE_CAUSAL_PILOT','PYTHON_COUPLED_NEWTON', RC03V4_STAGE1_TECHNICAL_STAGE), 'Outside active scientific stages')
     require(batch.get('automatic_retry') is False, 'Blind automatic retries disallowed')
     jobs=batch['jobs']
     require(1 <= len(jobs)==batch['max_submissions'] <= 2, 'Batch must contain 1-2 named jobs')
@@ -582,7 +598,21 @@ def validate_manifest(path, root=ROOT):
     is_case3_incr_u = (batch.get('adapter') == 'mode1-case3-methodc-incr-u-v1')
     is_python_cn = (batch.get('adapter') in ('mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1'))
     is_method_c_demo = (batch.get('batch_name', '').startswith('MODE1_METHOD_C') or 'demo' in str(path).lower())
-    if is_trace:
+    UEL_EXPERIMENTAL_RC03V4 = rc03v4.UEL_SHA.lower()
+    is_rc03v4_stage1 = (batch.get('adapter') == RC03V4_STAGE1_ADAPTER)
+    # Fail-closed: any RC03 V4 stage-1 marker without the isolated adapter must
+    # never fall through to the frozen generic route.
+    if (not is_rc03v4_stage1) and (
+            batch.get('technical_stage') == RC03V4_STAGE1_TECHNICAL_STAGE
+            or batch.get('stage1_qualification_contract') == rc03v4.RC03V4_STAGE1_CONTRACT_ID
+            or any(str(name).endswith('f42_mixed_uel_restart_aware_rc03_v4.for') for name in files)
+            or UEL_EXPERIMENTAL_RC03V4 in [str(v).lower() for v in files.values()]):
+        require(False, 'RC03 V4 stage-1 classification requires the isolated experimental qualification adapter')
+    if is_rc03v4_stage1:
+        require(len(jobs) == 1 and batch.get('max_submissions') == 1,
+                'RC03 V4 stage-1 requires exactly one job and one submission')
+        rc03v4.validate_stage1_manifest(batch, files, jobs[0], path)
+    elif is_trace:
         require(batch.get('diagnostic_kind')=='NONINVASIVE_HISTORY_CALL_TRACE' and batch.get('hypothesis'), 'Reviewed trace hypothesis required')
         require(files.get('f42_experimental_offset_uel.for')==EXPERIMENTAL_OFFSET_UEL and files.get('job_notifications.sh'), 'Pinned trace parent/notifications required')
         sys.path.insert(0,str(ROOT/'scripts/validation'))
@@ -661,10 +691,17 @@ def validate_manifest(path, root=ROOT):
             require(job.get('dependency_files') and set(job['dependency_files']) <= set(files), 'Python dependency files must be a subset of the staged files')
     else:
         require(files.get('f42_mixed_uel.for')==FROZEN_UEL and files.get('job_notifications.sh'), 'Frozen UEL and notifications required')
-    require(batch.get('acceptance'),'Scientific acceptance criteria required')
+    require(batch.get('acceptance') or (is_rc03v4_stage1 and batch.get('acceptance_criteria')),'Scientific acceptance criteria required')
     seen=set()
     for job in jobs:
-        if is_five_hole_amor:
+        if is_rc03v4_stage1:
+            require(job['cpus'] == rc03v4.STAGE1_CPUS and job['memory_gb'] == rc03v4.STAGE1_MEMORY_GB
+                    and job['walltime_hours'] == rc03v4.STAGE1_WALLTIME_HOURS
+                    and job['execution'] == rc03v4.STAGE1_EXECUTION
+                    and job['queue'] == rc03v4.STAGE1_QUEUE
+                    and job.get('mpi', False) is False and job.get('smp', False) is False,
+                    'RC03 V4 stage-1 exact resource envelope mismatch')
+        elif is_five_hole_amor:
             require(job['cpus'] in (1, 4) and type(job['memory_gb']) is int and 1<=job['memory_gb']<=32 and type(job['walltime_hours']) is int and 1<=job['walltime_hours']<=24,'Resource bounds exceeded')
             require(job['execution'] in ('single-rank serial', 'shared-memory SMP') and job['queue']=='entry_imfdfkmq','Single-rank serial or SMP routing required')
         elif is_method_c_demo:
@@ -1019,6 +1056,8 @@ def prepare(request,root=ROOT):
             require(dc.get('receipt_reservation_id') == standalone_pin['external_predecessor_reservation']
                     and dc.get('receipt_pbs_job_id') == standalone_pin['external_predecessor_pbs_job_id'],
                     'External predecessor receipt identity mismatch')
+        elif batch.get('adapter') == RC03V4_STAGE1_ADAPTER:
+            rc03v4.require_stage1_preflight_proof(batch, proof, dc, files, job)
         elif batch.get('adapter') in ('mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1'):
             require(dc.get('status')=='PYTHON_ENV_PASS' and dc.get('input_sha256')==files[job['input']], 'Python environment verification required')
             require(all(dc.get('dependency_hashes',{}).get(d)==files[d] for d in job.get('dependency_files',[])), 'Python dependency source-hash mismatch')
@@ -1042,6 +1081,8 @@ def prepare(request,root=ROOT):
         require_named_job_fresh(batch, root, manifest_key=key)
         data=read_ledger(root)
         named_job_ledger(data, root)
+        if batch.get('adapter') == RC03V4_STAGE1_ADAPTER:
+            rc03v4.assert_no_prior_stage1_attempt(data, manifest_key=key, batch=batch)
         record=data['batches'].setdefault(key,{'manifest_path':str(Path(request['manifest_path']).resolve()),'attempts':{},'audit':[]})
         for jobid,item in receipts(root,key).items():
             require(any(j['id']==jobid and j['command_sha256']==item.get('command_sha256') for j in batch['jobs']),'Receipt command mismatch')
@@ -1315,6 +1356,12 @@ def dependency_error(batch,key,job,root=ROOT,proof=None,record=None):
         except (ValueError, KeyError, TypeError, OSError) as error:
             return 'Standalone external predecessor invalid: ' + str(error)
         return None
+    if batch.get('adapter') == RC03V4_STAGE1_ADAPTER:
+        try:
+            rc03v4.assert_dependency_ready(batch, key, job, read_ledger(root))
+        except (ValueError, KeyError, TypeError) as error:
+            return 'RC03 V4 stage-1 qualification invalid: ' + str(error)
+        return None
     if not job.get('depends_on'):return None
     try:
         is_c3mc = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
@@ -1395,10 +1442,22 @@ def reserve(command,root=ROOT):
                 require(not (allowances.get(standalone_pin['allowance_id']) or {}).get('count',0),
                         'Standalone SOLVE one-shot allowance already consumed: '+standalone_pin['allowance_id'])
             res_id = 'RES-M1C3-N2-%s-%s' % (key[:12].upper(), job['id'])
+            stage1_auth_record = None
+            if batch.get('adapter') == RC03V4_STAGE1_ADAPTER:
+                # Reuse the existing locked ledger transaction: reservation +
+                # named-job consumption + audit + trust-root authorization are
+                # committed together or not at all.
+                stage1_auth_record = rc03v4.issue_stage1_authorization(data, key, batch, job, res_id)
             record.setdefault('reservations', {})[job['id']] = res_id
             record['attempts'][job['id']]=1
             now_iso=datetime.now(timezone.utc).isoformat()
             audit_event={'job':job['id'],'event':'SUBMISSION_RESERVED','reservation_id':res_id,'at':now_iso,'command_sha256':job['command_sha256']}
+            if stage1_auth_record is not None:
+                audit_event['stage1_authorization_id'] = stage1_auth_record['auth_id']
+                audit_event['stage1_attempt'] = stage1_auth_record['attempt']
+                audit_event['stage1_launched_deck_sha256'] = rc03v4.HOLD_DECK_SHA
+                audit_event['stage1_mesh_sha256'] = rc03v4.MESH_INVENTORY_SHA
+                audit_event['stage1_contract_file_sha256'] = stage1_auth_record['contract_file_sha256']
             if standalone_pin is not None:
                 audit_event['allowance_id']=standalone_pin['allowance_id']
                 audit_event['authorization_correlation_id']=standalone_pin['authorization_correlation_id']

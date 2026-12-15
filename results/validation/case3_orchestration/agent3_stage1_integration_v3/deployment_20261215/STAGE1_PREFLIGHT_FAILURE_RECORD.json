@@ -1,0 +1,55 @@
+{
+  "record": "RC03_V4_STAGE1_PREFLIGHT_FAILURE_RECORD",
+  "recorded_at_utc": "2026-12-15T16:00:09.116752+00:00",
+  "review_correlation_id": "HND-C22R-ORCH58-20261215-001",
+  "status": "PREFLIGHT_FAILED_BEFORE_RESERVATION_OR_SUBMISSION__SUBMISSION_WITHHELD",
+  "controller_deployment": {
+    "completed": true,
+    "deployment_id": "RC03_V4_STAGE1_CONTROLLER_INTEGRATED_DEPLOYMENT_V3_ORCH58",
+    "receipt_sha256": "ADB7B5B98E996151583E4DC647EC6C7ABF457B6ADE856F5B8E1F61FAD89C6F9F",
+    "deployed_files": {
+      "scripts/hpc/mode1_execution_gate.py": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+      "scripts/hpc/preflight_package49_authorization.py": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+      "scripts/hpc/Submit-Mode1Batch.ps1": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+      "scripts/hpc/rc03v4_stage1_trust_root.py": "A114B44B85D97B0D9C9348014A0604F4711D1A622D307ECE730C362F8D9C2DE4"
+    }
+  },
+  "manifest": {
+    "local_path": "models/pandey_kumar_mode1/332_rc03v4_stage1_hold_dc/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V1.json",
+    "sha256": "6F8A16DA483B886FC6EF132B75C4DAA92CB1830DBD5BEDA8A6F5CE07262CA344",
+    "pbs_sha256": "AAAA42AB98C9DCEAFA9297BEF507BF9FB6B9B6E4B5B23A97384A7481250C15A2"
+  },
+  "preflight": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath models\\pandey_kumar_mode1\\332_rc03v4_stage1_hold_dc\\STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V1.json -VerifyOnly",
+    "result": {
+      "passed": false,
+      "reason": "Notification transport/lifecycle check failed"
+    },
+    "stack_reference": "scripts/hpc/preflight_package49_authorization.py line 504 require(result.returncode == expected_status, 'Notification transport/lifecycle check failed')",
+    "reservation_created": false,
+    "authorization_issued": false,
+    "submission_attempted": false,
+    "production_ledgers_untouched_by_failure": true
+  },
+  "root_cause": {
+    "summary": "The manifest's files['job_notifications.sh'] digest binds the 470-byte submission wrapper scripts/hpc/notify_mode1_submitted.sh instead of the 11,258-byte notification library scripts/hpc/notifications/job_notifications.sh. Preflight sources RUN/job_notifications.sh; the wrapper begins with set -euo pipefail and `[[ $# == 3 ... ]] || exit 64`, so sourcing it in preflight's run_shell literally exits 64 -> returncode != 0 -> 'Notification transport/lifecycle check failed'. The PBS script equally expects the library (source ${RUN_DIR}/job_notifications.sh; notification_load_config; notification_install_terminal_trap; notify_start).",
+    "manifest_bound_hash": "8ABC7893D5BD3CEC9937DC3FB462CC8C7ACC9CDFC5F9411F02BA3403A778C833",
+    "manifest_bound_source_file": "scripts/hpc/notify_mode1_submitted.sh",
+    "manifest_bound_bytes": 470,
+    "manifest_bound_file_line4": "[[ $# == 3 && \"$1\" =~ ^(/scratch9|/scratchtemp)/pr21vyci/runs/mode1_[a-z0-9_/]+$ && \"$1\" != *..* ]] || exit 64",
+    "correct_library_file": "scripts/hpc/notifications/job_notifications.sh",
+    "correct_library_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+    "correct_library_bytes": 11258,
+    "prior_manifests_used_the_library": "B45K V3 manifest and earlier manifests pin job_notifications.sh = 41A1D403... (11258 B).",
+    "diagnostic_evidence": {
+      "source_wrapper_exit": "Remote diag sourcing the staged 470-byte helper exited 64 exactly at the arg-count guard (diag_stage1_notify.sh STEP B aborted).",
+      "real_library_test_remote": "Remote diag with scripts/hpc/notifications/job_notifications.sh copied as _lib_job_notifications.sh: lifecycle synthetic rc=0 with events SUBMITTED=1 STARTED=1 COMPLETED=2 FAILED=1 TERMINATED=1; real transport notification_send_telegram_once + notification_send_email_once rc=0 (LOADED_CONFIG/TG_OK/EMAIL_OK)."
+    }
+  },
+  "state_preserved": {
+    "no_retry_attempted": true,
+    "remote_run_dir_staged_files_note": "5 files uploaded to /scratchtemp/pr21vyci/runs/mode1_a6_v4_stage1: manifest 6f8a16da..., hold deck 64450983..., UEL 92d1a3ec..., PBS aaaa42ab..., job_notifications.sh 8abc7893... (the defective helper). Diagnostic helper files _diag_notify.sh/_lib_job_notifications.sh/_diag2_lib.sh added solely for diagnosis; they are not part of the manifest and must not be used by any launch.",
+    "submission_withheld_per_authorization_condition": true
+  },
+  "minimum_correction_requested": "Reissue ONE corrected controller-facing manifest (and if needed updated package/release) identical to 6F8A16DA... except files['job_notifications.sh'] = 41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11 (source scripts/hpc/notifications/job_notifications.sh, 11258 bytes); staged inventory updated to source the library; PBS script unchanged AAAA42AB...; all other identities/resources/acceptance criteria unchanged. Then a single corrected release decision re-issuing the one stage-1 HOLD datacheck authorization against the new manifest sha."
+}

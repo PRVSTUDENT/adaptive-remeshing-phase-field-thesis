@@ -18,6 +18,33 @@ if($DryRun){Write-Output "DRY_RUN: $Job; exact command, atomic gate, PBS receipt
 # Explicit opt-in, exact-pinned contract. Cannot be activated by an arbitrary
 # generic v2 manifest: every pinned field must match exactly or this throws
 # before any reservation / binding deployment / qsub.
+# RC03 V4 STAGE-1 EXACT EXPERIMENTAL QUALIFICATION ADAPTER (isolated revision).
+# Explicit opt-in, exact-pinned.  Any manifest that carries the stage-1
+# contract marker but mismatches any pinned value throws before reservation,
+# contract deployment or qsub; any V4 adapter manifest without the marker
+# also throws (fail-closed, no fallback to the generic route).
+$rc03v4Stage1Pred=$false
+$rc03v4Stage1Binding=$null
+if($batch.PSObject.Properties['stage1_qualification_contract'] -and $batch.stage1_qualification_contract){
+ $rc03v4Contract=[string]$batch.stage1_qualification_contract
+ if($rc03v4Contract -ne 'RC03_V4_STAGE1_EXACT_BINDING_V1'){throw 'Unknown RC03 V4 stage-1 contract'}
+ $rc03Files=$batch.files.PSObject.Properties
+ function Get-Rc03FileHash([string]$name){
+  $prop=$rc03Files[$name]
+  if(-not $prop){return ''}
+  return ([string]$prop.Value).ToUpperInvariant()
+ }
+ $rc03ok = ($batch.adapter -eq 'mode1-rc03v4-stage1-qualification-v1' -and ([string]$batch.technical_stage) -eq 'RC03_V4_STAGE1_HOLD_DATACHECK' -and ([string]$batch.campaign_id) -eq 'C3_C07_HOLD_GATE_QUALIFICATION_V1' -and ([string]$batch.operation_id) -eq 'A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4' -and ([string]$batch.stage_job_name) -eq 'c3_c07q_a1_s1_hold_dc' -and $batch.stage -eq 1 -and ([string]$batch.stage_kind) -eq 'HOLD_DATACHECK' -and ([string]$batch.uel_sha256).ToUpperInvariant() -eq '92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F' -and ([string]$batch.uel_content_anchor_sha256).ToUpperInvariant() -eq '05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA' -and ([string]$batch.source_model_deck_sha256).ToUpperInvariant() -eq '684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366' -and ([string]$batch.launched_deck_sha256).ToUpperInvariant() -eq '64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E' -and ([string]$batch.canonical_mesh_inventory_sha256).ToUpperInvariant() -eq 'A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97' -and $batch.nphys -eq 16335 -and ([string]$batch.schema) -eq 'A6CBSTATE_v2' -and $batch.marker_bytes -eq 4 -and @($batch.jobs).Count -eq 1 -and $batch.max_submissions -eq 1 -and $batch.automatic_retry -eq $false)
+ $rc03j=@($batch.jobs)[0]
+ $rc03jobOk = ($rc03j.id -eq 'c3_c07q_a1_s1_hold_dc' -and $rc03j.job_kind -eq 'DATACHECK' -and $rc03j.cpus -eq 1 -and $rc03j.memory_gb -eq 16 -and $rc03j.walltime_hours -eq 0.5 -and $rc03j.execution -eq 'single-rank serial' -and $rc03j.queue -eq 'entry_imfdfkmq' -and -not $rc03j.depends_on -and $rc03j.max_submissions -eq 1 -and $rc03j.mpi -ne $true -and $rc03j.smp -ne $true)
+ $rc03filesOk = ((Get-Rc03FileHash ([string]$rc03j.input)) -eq '64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E' -and (Get-Rc03FileHash ([string]$rc03j.user_subroutine)) -eq '92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F' -and (Get-Rc03FileHash ([string]$rc03j.pbs)) -ne '' -and (Get-Rc03FileHash 'job_notifications.sh') -ne '')
+ if($batch.PSObject.Properties['external_predecessor_required'] -and $batch.external_predecessor_required -eq $true){$rc03ok=$false}
+ if(-not ($rc03ok -and $rc03jobOk -and $rc03filesOk)){throw 'RC03 V4 stage-1 manifest does not match the pinned exact-binding contract'}
+ $rc03v4Stage1Pred=$true
+ $rc03v4Stage1Binding=@{stage1_contract=$rc03v4Contract;stage=1;job='c3_c07q_a1_s1_hold_dc';launched_deck_sha256='64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E';source_model_deck_sha256='684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366';uel_sha256='92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F';mesh_sha256='A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97'}
+}elseif($batch.PSObject.Properties['adapter'] -and ([string]$batch.adapter) -eq 'mode1-rc03v4-stage1-qualification-v1'){
+ throw 'RC03 V4 stage-1 contract identifier missing'
+}
 $standalonePred=$false
 $standaloneContract=$null
 $standalonePin=$null
@@ -92,7 +119,7 @@ try{
  $resId="RES-M1C3-N2-$($digest.Substring(0,12).ToUpper())-$Job"
  # R2 job-scoped bootstrap predicate (iter30 APPROVE): mirrors preflight/gate scope; SOLVE branch below stays methodc-only.
  $isBootstrapDc = ($j.job_kind -eq 'DATACHECK_BOOTSTRAP' -and $batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-qualified-batch-v2') -and -not $j.depends_on)
- if(($batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')) -or $isBootstrapDc -or $standalonePred){
+ if(($batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')) -or $isBootstrapDc -or $standalonePred -or $rc03v4Stage1Pred){
   $dcStem = if($j.datacheck){ $j.datacheck -replace '\.dat$','' } else { 'PK_C3_STAGE_N2_C1_CONSTR_DC' }
   if($isBootstrapDc){
    $bindObj=@{reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;dc_job=$dcStem;inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
@@ -100,7 +127,30 @@ try{
    $bindExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
    & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $bindExec $run/M1_MC_C3_DC_BINDING.json $bindB64"
    if($LASTEXITCODE -ne 0){throw 'Case 3 DC reservation binding deploy failed before qsub'}
-  }elseif($standalonePred){
+  }elseif($rc03v4Stage1Pred){
+    # RC03 V4 stage-1: the controller trust root that issued this exact
+    # reservation emits the four contract files (descriptor, descriptor digest,
+    # attempt authorisation, authorisation digest). They are staged atomically
+    # into GETOUTDIR before qsub. The emission fails closed unless the live
+    # manifest bytes, the managed issuance record and the exact reservation id
+    # all mutually bind.
+    $pythonExe=(Get-Command python -ErrorAction Stop).Source
+    $trustRootHelper=Join-Path $repo 'scripts/hpc/rc03v4_stage1_trust_root.py'
+    $stage1Out=Join-Path ([IO.Path]::GetTempPath()) ('rc03v4_stage1_'+[Guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $stage1Out | Out-Null
+    try{
+     $emit=& $pythonExe $trustRootHelper --emit-contract-files --manifest $ManifestPath --reservation $resId --out-dir $stage1Out --root $repo | Out-String | ConvertFrom-Json
+     if(-not $emit.ok){throw 'RC03 V4 stage-1 contract file emission failed'}
+     $writeExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
+     foreach($cfn in @('cb_exec_mode_v3.txt','cb_exec_mode_v3.sha256','cb_attempt_auth_v1.txt','cb_attempt_auth_v1.sha256')){
+      $cfb64=[Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $stage1Out $cfn)))
+      & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $writeExec $run/$cfn $cfb64"
+      if($LASTEXITCODE -ne 0){throw "RC03 V4 stage-1 contract file deploy failed before qsub: $cfn"}
+     }
+    } finally {
+     if(Test-Path -LiteralPath $stage1Out){Remove-Item -LiteralPath $stage1Out -Recurse -Force}
+    }
+   }elseif($standalonePred){
    # Standalone Case 3 SOLVE: deploy the uniquely bound
    # M1_MC_C3_SOLVE_BINDING.json and its scientific review evidence atomically
    # BEFORE qsub. The binding carries every accepted-predecessor, review and

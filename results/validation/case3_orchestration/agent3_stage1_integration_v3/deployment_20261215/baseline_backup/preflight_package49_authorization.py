@@ -1,0 +1,858 @@
+"""Read-only Package 49 qualification; never issues permits or invokes qsub."""
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+from datetime import datetime, timezone
+
+RUN = Path('/scratch9/pr21vyci/runs/mode1_stage_c1_1_nonmatching_transfer')
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+# ---------------------------------------------------------------------------
+# Case 3 STANDALONE SOLVE external predecessor (Agent 3, iter42 ORCH42-03).
+# Pins are duplicated from scripts/hpc/mode1_execution_gate.py because this
+# script is uploaded standalone to the login node; the qualification test
+# asserts the two pin dictionaries are byte-identical.
+# ---------------------------------------------------------------------------
+CASE3_STANDALONE_SOLVE_CONTRACT = 'CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_V1'
+# PBS-side verifier source hash pinned identically in gate, preflight and
+# Submit-Mode1Batch.ps1. The verifier module itself does NOT embed its own
+# hash (fixed-point impossible); it verifies the attempt-local verifier bytes
+# against manifest.files['case3_standalone_solve_binding.py'] instead, and the
+# gate/preflight cross-check that manifest entry against this constant.
+CASE3_STANDALONE_SOLVE_VERIFIER_FILE = 'case3_standalone_solve_binding.py'
+CASE3_STANDALONE_SOLVE_VERIFIER_SHA256 = 'D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0'
+CASE3_STANDALONE_SOLVE_PINS = {
+    'C07': {
+        'adapter': 'mode1-qualified-batch-v2',
+        'job_kind': 'SOLVE',
+        'pbs_file': 'submit_C3_PROSP_C07_SOLVE.pbs',
+        'authorization_correlation_id': 'HND-C22R-C07B45K-20261215-001',
+        'authorization_review_relpath': 'project_coordination/bridge_thesis_review/HND-C22R-C07B45K-20261215-001.validated-response.json',
+        'authorization_review_sha256': '75F913236CA25BC9354A4EBA6B75524117A657CB7BD02E2F25C6528F633921EC',
+        'authorization_schema': 'C07_DECISION_A_GRANT_V1',
+        'authorization_grant_key': 'C07_forward_solve',
+        'authorization_grant_value': 'GRANT',
+        'authorization_status_key': 'C07_forward_solve_status',
+        'authorization_status_value': 'CONDITIONAL_RELEASE_NOT_YET_EXECUTABLE',
+        'external_predecessor_pbs_job_id': '1428732.mmaster02',
+        'external_predecessor_reservation': 'RES-C3PROSP-C07-DC-325',
+        'external_predecessor_executed_manifest_prefix': 'C0AAB3F7',
+        'external_predecessor_executed_manifest_sha256': 'C0AAB3F73293472AF58837F0DB59BC65A2D5473F2899C3C2858B064488731D0D',
+        'external_predecessor_executed_manifest_field_form': 'PREFIX',
+        'external_predecessor_compliance_classification': 'TECHNICAL_PASS_WITH_DISCLOSED_PRE_R2_NONCOMPLIANCE',
+        'predecessor_schema': 'C07_DATACHECK_RECEIPT_JSON_V1',
+        'predecessor_receipt_file': 'C3_PROSP_C07_DC_RECEIPT.json',
+        'predecessor_receipt_sha256': '3E5B6BF8D2C50909592920A3DEA697C28CBB2D96922CE1F9E729D7FF8AC59724',
+        'predecessor_dat_sha256': '45F1D8ACBC6538EE4990F76242497BF7C024AAC47DE0B467AF388640761D6052',
+        'predecessor_msg_sha256': 'E6CBBBACEE2ADC486A9001D80AD638A3A71EBD40D07D5D3666CDE3FE477A9C15',
+        'predecessor_named_job_identity': 'CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C07::DATACHECK',
+        'input_sha256': '684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366',
+        'uel_sha256': 'CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6',
+        'allowance_id': 'C07_FORWARD_SOLVE_CONDITIONAL_HND-C22R-C07B45K-20261215-001',
+        'allowance_max_submissions': 1,
+        'verifier_file': CASE3_STANDALONE_SOLVE_VERIFIER_FILE,
+        'verifier_sha256': CASE3_STANDALONE_SOLVE_VERIFIER_SHA256,
+    },
+    # B45K fixed-mesh reference forward RIKS SOLVE (ORCH45 next_b45k_contract).
+    # Every value is recovered from authenticated canonical records:
+    #   Decision A origin     HND-C22R-B45KOUT-20261215-001 (A03C6730...)
+    #   Decision A continuation HND-C22R-C07B45K-20261215-001 (75F91323...)
+    #   predecessor PBS       1428728.mmaster02
+    #   compute reservation   RES-C3B45K-RIKS-DC-B3E249 (exec_record / DC_OUTCOME)
+    #   controller reservation RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC (ledger/receipt)
+    #   executed manifest     7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016
+    #   raw-hash closure      4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E
+    #   allowance identity    B45K_FORWARD_SOLVE_CONDITIONAL_HND-C22R-B45KOUT-20261215-001
+    #     derivation: '<KEY>_FORWARD_SOLVE_CONDITIONAL_<correlation of the Decision A
+    #     record that granted the one-shot allowance>' (for B45K the granting
+    #     record is HND-C22R-B45KOUT-20261215-001: execution_authorization
+    #     max_new_pbs_submissions=1, max_forward_solves=1, consumed=0,
+    #     remaining=1; continued without new allowance by HND-C22R-C07B45K-20261215-001
+    #     additional_B45K_forward_allowance=0). Maximum 1, consumed 0.
+    # The manifest digest itself is NEVER pinned: reserve() derives
+    # RES-M1C3-N2-<manifest_sha[:12]>-<job_id> from the live bytes.
+    'B45K': {
+        'adapter': 'mode1-qualified-batch-v2',
+        'job_kind': 'SOLVE',
+        'job_id': 'C3_B45K_RIKS_SOLVE',
+        'operation_id': 'B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V1',
+        'campaign_id': 'CASE3_FIXED_MESH_RIKS_REFERENCE',
+        'remote_run_dir': '/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1',
+        'pbs_file': 'submit_C3_B45K_RIKS_SOLVE.pbs',
+        'pbs_job_name': 'C3_B45K_RIKS_SOLVE',
+        'pbs_guard_reservation_id': 'RES-C3B45K-RIKS-SOLVE-B3E249',
+        'authorization_correlation_id': 'HND-C22R-B45KOUT-20261215-001',
+        'authorization_review_relpath': 'project_coordination/bridge_thesis_review/HND-C22R-B45KOUT-20261215-001.validated-response.json',
+        'authorization_review_sha256': 'A03C67306FFE0614568B9CA1F5F6119CADDC623787FD9FED036AD1BE558017FB',
+        'authorization_schema': 'B45K_SINGLE_EXECUTION_OUTCOME_REVIEW_V1',
+        'authorization_operation_id': 'B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V1',
+        'authorization_grant_value': 'GRANT',
+        'authorization_status_value': 'CONDITIONAL_EXACT_SINGLE_JOB_RELEASE',
+        'continuation_authorization_correlation_id': 'HND-C22R-C07B45K-20261215-001',
+        'continuation_authorization_review_relpath': 'project_coordination/bridge_thesis_review/HND-C22R-C07B45K-20261215-001.validated-response.json',
+        'continuation_authorization_review_sha256': '75F913236CA25BC9354A4EBA6B75524117A657CB7BD02E2F25C6528F633921EC',
+        'continuation_authorization_status_value': 'CONTINUATION_OF_PREVIOUS_SINGLE_JOB_RELEASE_NOT_ADDITIONAL_AUTHORIZATION',
+        'external_predecessor_pbs_job_id': '1428728.mmaster02',
+        'external_predecessor_reservation': 'RES-C3B45K-RIKS-DC-B3E249',
+        'external_predecessor_controller_reservation': 'RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC',
+        'external_predecessor_executed_manifest_prefix': '7FC47681',
+        'external_predecessor_executed_manifest_sha256': '7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016',
+        'external_predecessor_executed_manifest_field_form': 'FULL_SHA256',
+        'external_predecessor_compliance_classification': 'TECHNICAL_DATACHECK_PASS_ATTEMPT_LOCAL_IDENTITY_CONSISTENT_ARTIFACT_HASH_CLOSURE_COMPLETE_BOUND_V2',
+        'external_predecessor_attempt_dir': '/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/attempts/c3b45k_riks_dc_1428728.mmaster02',
+        'predecessor_schema': 'B45K_ATTEMPT_LOCAL_RAW_HASH_CLOSURE_V1',
+        'predecessor_job_id': 'C3_B45K_RIKS_DC',
+        'predecessor_receipt_file': 'B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json',
+        'predecessor_receipt_sha256': '4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E',
+        'predecessor_outcome_file': 'DC_OUTCOME.json',
+        'predecessor_outcome_sha256': '27F3999575E618B0754D67EBD881835437B8A82C71F7E43CCAAEB8F799AF802C',
+        'predecessor_attempt_verification_file': 'DC_ATTEMPT_LOCAL_VERIFICATION.json',
+        'predecessor_attempt_verification_sha256': '1AF7C7F879DE983FA684C8FB389AA4A859BEA743B18FDD0896CDBBDAE850D338',
+        'predecessor_submission_receipt_file': 'DC_SUBMISSION_RECEIPT.json',
+        'predecessor_submission_receipt_sha256': 'A2BD7553AC337C1FA5EBFB20731CEBE265B4DD773895A91AEBC953792E576997',
+        'predecessor_executed_pbs_sha256': '299FB71B60557518994FE6B064B76B6190C726D4FBC76379AC9918C398E3D38B',
+        'predecessor_command_sha256': 'cad9f054c272dc7ca47a77c8e611daab5e1d0c8cb5e6a738087ccba6fc70fc62',
+        'predecessor_dat_sha256': 'F45E42BB8B8C2CF6F5942E135C1DDF3F42080ED072E3B898C590DE7DAA286B3B',
+        'predecessor_msg_sha256': 'D4EE1B7DE2C543CDEBCF11777F30FB7B46DA0E828E7C075F18E1362929FABB0F',
+        'predecessor_stdout_sha256': '8EC02E44B6A8FE3B69DF900FE079AC92162AFEFABF21BFDD4BC882F33EE8B349',
+        'predecessor_exec_record_sha256': '3E10653666100876FC955BE0407EDA39BE2F282C025F4C58D8E5B98C694A06D3',
+        'predecessor_energy_sha256': '378271BB8AB1CB377980B1642752C1E04833B85E86471066B022F7A23ADE7AD5',
+        'predecessor_named_job_identity': 'CASE3_FIXED_MESH_RIKS_REFERENCE::C3_B45K_RIKS::DATACHECK',
+        'input_sha256': 'B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9',
+        'uel_sha256': 'CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6',
+        'job_notifications_sha256': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
+        'n2_execution_guard_sha256': 'E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21',
+        'allowance_id': 'B45K_FORWARD_SOLVE_CONDITIONAL_HND-C22R-B45KOUT-20261215-001',
+        'allowance_max_submissions': 1,
+        'cpus': 1,
+        'memory_gb_max': 16,
+        'walltime_hours_max': 8,
+        'verifier_file': CASE3_STANDALONE_SOLVE_VERIFIER_FILE,
+        'verifier_sha256': CASE3_STANDALONE_SOLVE_VERIFIER_SHA256,
+    },
+}
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def canonical(command):
+    return ' '.join(command.strip().split())
+
+
+def load(path):
+    with Path(path).open(encoding='utf-8-sig') as stream:
+        try:return json.load(stream)
+        except json.JSONDecodeError as error:raise ValueError('Malformed execution metadata: '+str(path)) from error
+
+
+def _standalone_executed_manifest_field_matches(value, pin):
+    value = str(value or '').upper()
+    if pin.get('external_predecessor_executed_manifest_field_form') == 'FULL_SHA256':
+        return value == pin['external_predecessor_executed_manifest_sha256'].upper()
+    return value == pin['external_predecessor_executed_manifest_prefix'].upper()
+
+
+def _require_pinned_files(files, pin, standalone):
+    marker = 'Standalone SOLVE' if standalone else 'External predecessor'
+    for file_key, sha_key, label in (
+            ('predecessor_receipt_file', 'predecessor_receipt_sha256', 'accepted predecessor receipt'),
+            ('predecessor_outcome_file', 'predecessor_outcome_sha256', 'predecessor outcome record'),
+            ('predecessor_attempt_verification_file', 'predecessor_attempt_verification_sha256',
+             'predecessor attempt-local verification record'),
+            ('predecessor_submission_receipt_file', 'predecessor_submission_receipt_sha256',
+             'predecessor submission receipt')):
+        if file_key in pin:
+            require(files.get(pin[file_key]) == pin[sha_key].lower(),
+                    marker + ' ' + label + ' missing or hash mismatch: ' + pin[file_key])
+    if 'verifier_file' in pin:
+        require(pin['verifier_file'] == CASE3_STANDALONE_SOLVE_VERIFIER_FILE,
+                'Standalone SOLVE verifier file pin mismatch')
+        require(files.get(pin['verifier_file']) == pin['verifier_sha256'].lower(),
+                'Standalone SOLVE verifier source hash differs from the pinned verifier')
+    for sha_key, file_name in (('job_notifications_sha256', 'job_notifications.sh'),
+                               ('n2_execution_guard_sha256', 'n2_execution_guard.py')):
+        if sha_key in pin:
+            require(files.get(file_name) == pin[sha_key].lower(),
+                    'Standalone SOLVE pinned support file hash mismatch: ' + file_name)
+
+
+def case3_standalone_solve_pin(batch):
+    """Exact opt-in predicate for the standalone Case 3 SOLVE external predecessor.
+
+    Returns (key, pin) only when the manifest explicitly opts in AND every
+    pinned physical/authorization field matches exactly. Returns (None, None)
+    for any manifest that does not opt in (existing routes unchanged). Raises
+    ValueError whenever opt-in fields are present but wrong or incomplete, so a
+    partially/incorrectly marked manifest can never fall back to the generic
+    depends_on=[] route.
+    """
+    contract = batch.get('standalone_solve_contract')
+    opted_in = (contract is not None
+                or batch.get('external_predecessor_required') is True
+                or batch.get('external_predecessor_pbs_job_id') is not None
+                or batch.get('external_predecessor_reservation') is not None)
+    if not opted_in:
+        return None, None
+    require(contract == CASE3_STANDALONE_SOLVE_CONTRACT, 'Unknown standalone SOLVE contract')
+    key = str(batch.get('standalone_solve_contract_key') or '').strip()
+    require(key in CASE3_STANDALONE_SOLVE_PINS, 'Unknown standalone SOLVE contract identity')
+    pin = CASE3_STANDALONE_SOLVE_PINS[key]
+    jobs = batch.get('jobs') or []
+    require(batch.get('adapter') == pin['adapter'] and len(jobs) == 1,
+            'Standalone SOLVE requires adapter mode1-qualified-batch-v2 and exactly one job')
+    job = jobs[0]
+    require(job.get('job_kind') == pin['job_kind'] and job.get('depends_on') == [],
+            'Standalone SOLVE job must be SOLVE with depends_on=[]')
+    require(batch.get('max_submissions') == 1 and job.get('max_submissions') == 1
+            and batch.get('automatic_retry') is False
+            and batch.get('allowance_max_submissions') == pin.get('allowance_max_submissions', 1)
+            and job.get('retry', False) is False,
+            'Standalone SOLVE must be one-shot with automatic_retry=false')
+    require(batch.get('external_predecessor_required') is True,
+            'Standalone SOLVE requires external_predecessor_required=true')
+    require(str(batch.get('authorization_correlation_id') or '') == pin['authorization_correlation_id'],
+            'Standalone SOLVE Decision A correlation identity mismatch')
+    require(str(batch.get('authorization_review_sha256') or '').upper()
+            == pin['authorization_review_sha256'].upper(),
+            'Standalone SOLVE Decision A review record hash mismatch')
+    require(str(batch.get('external_predecessor_pbs_job_id') or '') == pin['external_predecessor_pbs_job_id'],
+            'Standalone SOLVE external predecessor PBS job id mismatch')
+    require(str(batch.get('external_predecessor_reservation') or '') == pin['external_predecessor_reservation'],
+            'Standalone SOLVE external predecessor reservation mismatch')
+    if 'external_predecessor_controller_reservation' in pin:
+        require(str(batch.get('external_predecessor_controller_reservation') or '')
+                == pin['external_predecessor_controller_reservation'],
+                'Standalone SOLVE external predecessor controller reservation mismatch')
+    require(_standalone_executed_manifest_field_matches(
+                batch.get('external_predecessor_executed_manifest'), pin),
+            'Standalone SOLVE external predecessor executed-manifest identity mismatch')
+    require(str(batch.get('external_predecessor_compliance_classification') or '')
+            == pin['external_predecessor_compliance_classification'],
+            'Standalone SOLVE external predecessor compliance classification mismatch')
+    require(str(batch.get('external_predecessor_receipt_file') or '') == pin['predecessor_receipt_file'],
+            'Standalone SOLVE external predecessor receipt file mismatch')
+    require(str(batch.get('external_predecessor_receipt_sha256') or '').upper()
+            == pin['predecessor_receipt_sha256'].upper(),
+            'Standalone SOLVE external predecessor receipt hash mismatch')
+    for field, sha_key in (('external_predecessor_outcome_file', 'predecessor_outcome_file'),
+                           ('external_predecessor_outcome_sha256', 'predecessor_outcome_sha256'),
+                           ('external_predecessor_attempt_verification_file', 'predecessor_attempt_verification_file'),
+                           ('external_predecessor_attempt_verification_sha256', 'predecessor_attempt_verification_sha256'),
+                           ('external_predecessor_submission_receipt_file', 'predecessor_submission_receipt_file'),
+                           ('external_predecessor_submission_receipt_sha256', 'predecessor_submission_receipt_sha256')):
+        if sha_key in pin:
+            expected = pin[sha_key]
+            got = str(batch.get(field) or '')
+            if sha_key.endswith('_sha256'):
+                got, expected = got.upper(), expected.upper()
+            require(got == expected,
+                    'Standalone SOLVE external predecessor evidence identity mismatch: ' + field)
+    require(str(batch.get('input_sha256') or '').lower() == pin['input_sha256'].lower(),
+            'Standalone SOLVE immutable input hash mismatch')
+    require(str(batch.get('uel_sha256') or '').lower() == pin['uel_sha256'].lower(),
+            'Standalone SOLVE immutable UEL hash mismatch')
+    require(str(batch.get('allowance_id') or '') == pin['allowance_id'],
+            'Standalone SOLVE one-shot allowance identity mismatch')
+    require(str(batch.get('review_correlation_id') or '') == pin['authorization_correlation_id'],
+            'Standalone SOLVE review_correlation_id must equal the Decision A correlation identity')
+    if 'continuation_authorization_correlation_id' in pin:
+        require(str(batch.get('continuation_review_correlation_id') or '')
+                == pin['continuation_authorization_correlation_id'],
+                'Standalone SOLVE continuation Decision A correlation identity mismatch')
+        require(str(batch.get('continuation_authorization_review_sha256') or '').upper()
+                == pin['continuation_authorization_review_sha256'].upper(),
+                'Standalone SOLVE continuation Decision A review record hash mismatch')
+    if 'job_id' in pin:
+        require(str(job.get('id') or '') == pin['job_id'],
+                'Standalone SOLVE job identity mismatch')
+    if 'operation_id' in pin:
+        require(str(batch.get('operation_id') or '') == pin['operation_id'],
+                'Standalone SOLVE operation identity mismatch')
+    if 'campaign_id' in pin:
+        require(str(batch.get('campaign_id') or '') == pin['campaign_id'],
+                'Standalone SOLVE campaign identity mismatch')
+    if 'remote_run_dir' in pin:
+        require(str(batch.get('remote_run_dir') or '') == pin['remote_run_dir'],
+                'Standalone SOLVE remote run directory mismatch')
+    if 'pbs_file' in pin:
+        require(str(job.get('pbs') or '') == pin['pbs_file'],
+                'Standalone SOLVE PBS script identity mismatch')
+    if 'cpus' in pin:
+        require(job.get('cpus') == pin['cpus'],
+                'Standalone SOLVE resource envelope mismatch: cpus')
+    if 'memory_gb_max' in pin:
+        require(type(job.get('memory_gb')) is int and 1 <= job['memory_gb'] <= pin['memory_gb_max'],
+                'Standalone SOLVE resource envelope mismatch: memory_gb')
+    if 'walltime_hours_max' in pin:
+        require(type(job.get('walltime_hours')) is int
+                and 1 <= job['walltime_hours'] <= pin['walltime_hours_max'],
+                'Standalone SOLVE resource envelope mismatch: walltime_hours')
+    require(job.get('execution') == 'single-rank serial' and job.get('queue') == 'entry_imfdfkmq',
+            'Standalone SOLVE must remain single-rank serial on entry_imfdfkmq')
+    # Mirrored per-job predecessor fields (canonical B45K V2 carries both
+    # top-level and jobs[0] copies) must never disagree with the top-level pins.
+    for field in ('external_predecessor_pbs_job_id', 'external_predecessor_reservation',
+                  'external_predecessor_controller_reservation',
+                  'external_predecessor_executed_manifest',
+                  'external_predecessor_compliance_classification',
+                  'external_predecessor_receipt_file', 'external_predecessor_receipt_sha256',
+                  'external_predecessor_outcome_file', 'external_predecessor_outcome_sha256',
+                  'external_predecessor_attempt_verification_file',
+                  'external_predecessor_attempt_verification_sha256',
+                  'external_predecessor_submission_receipt_file',
+                  'external_predecessor_submission_receipt_sha256'):
+        if field in job and batch.get(field) is not None:
+            got, top = str(job.get(field) or ''), str(batch.get(field) or '')
+            if field.endswith('_sha256') or field == 'external_predecessor_executed_manifest':
+                got, top = got.upper(), top.upper()
+            require(got == top, 'Standalone SOLVE job/top-level predecessor field mismatch: ' + field)
+    for field, pin_key in (('input_sha256', 'input_sha256'), ('uel_sha256', 'uel_sha256')):
+        if field in job:
+            require(str(job.get(field) or '').lower() == pin[pin_key].lower(),
+                    'Standalone SOLVE job-level ' + field + ' mismatch')
+    files = batch.get('files') or {}
+    require(files.get(job.get('input')) == pin['input_sha256'].lower(),
+            'Standalone SOLVE job input hash differs from the pinned immutable deck')
+    require(files.get(job.get('user_subroutine')) == pin['uel_sha256'].lower(),
+            'Standalone SOLVE UEL hash differs from the pinned frozen UEL')
+    _require_pinned_files(files, pin, standalone=True)
+    return key, pin
+
+
+def verify_standalone_pbs_contract(text, pin):
+    """Unconditional fail-closed verifier invocation before Abaqus in the PBS body.
+
+    Shared textual contract enforced by gate.validate_manifest and
+    preflight_package49_authorization.check on the exact staged PBS bytes
+    (ORCH45-A3-08). Any PBS that reaches `abaqus job=` without first invoking
+    the pinned binding verifier with every required evidence argument is
+    rejected fail-closed.
+    """
+    require(isinstance(text, str) and 'set -euo pipefail' in text,
+            'Standalone SOLVE PBS must run under set -euo pipefail')
+    if pin.get('pbs_job_name'):
+        require('#PBS -N ' + pin['pbs_job_name'] in text,
+                'Standalone SOLVE PBS job name directive mismatch')
+    if pin.get('pbs_guard_reservation_id'):
+        require(pin['pbs_guard_reservation_id'] in text,
+                'Standalone SOLVE PBS guard reservation identity missing')
+    logical = text.replace('\\\r\n', ' ').replace('\\\n', ' ').splitlines()
+    verifier = pin['verifier_file']
+    required_flags = ['--attempt-dir', '--manifest', '--binding', '--inp', '--uel',
+                      '--review', '--receipt']
+    if pin.get('predecessor_schema') == 'B45K_ATTEMPT_LOCAL_RAW_HASH_CLOSURE_V1':
+        required_flags += ['--outcome', '--verification', '--submission-receipt']
+    verifier_idx = None
+    for idx, line in enumerate(logical):
+        if verifier in line and 'python3' in line:
+            require(all(flag in line for flag in required_flags),
+                    'Standalone SOLVE PBS verifier invocation missing required evidence argument')
+            verifier_idx = idx
+            break
+    require(verifier_idx is not None,
+            'Standalone SOLVE PBS must invoke the fail-closed binding verifier before Abaqus')
+    abaqus_idx = None
+    for idx, line in enumerate(logical):
+        stripped = line.strip()
+        if stripped.startswith('#'):
+            continue
+        if ('--' in line and 'abaqus job=' in line) or (
+                'n2_execution_guard.py' in line and 'abaqus job=' in line):
+            abaqus_idx = idx
+            break
+    require(abaqus_idx is not None,
+            'Standalone SOLVE PBS must contain the guarded Abaqus launch line')
+    require(verifier_idx < abaqus_idx,
+            'Standalone SOLVE PBS verifier must execute before the Abaqus launch')
+    return verifier_idx, abaqus_idx
+
+
+def standalone_solve_pin(batch):
+    return case3_standalone_solve_pin(batch)[1]
+
+
+def run_shell(body, expected_status=0):
+    with tempfile.TemporaryDirectory(prefix='p49-preflight-') as directory:
+        script = Path(directory) / 'check.sh'
+        script.write_text('set -euo pipefail\n' + body)
+        result = subprocess.run(['bash', str(script)], stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, universal_newlines=True, timeout=75)
+        require(result.returncode == expected_status, 'Notification transport/lifecycle check failed')
+        return result.stdout.strip()
+
+
+def check(payload):
+    global RUN
+    if payload.get('batch', {}).get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1'):
+        target=payload['batch'].get('remote_run_dir','')
+        require(re.fullmatch(r'/scratch(?:9|temp)/pr21vyci/runs/mode1_[a-z0-9_/]+',target) and '..' not in target, 'Unsafe Mode-I scratch path')
+        RUN=Path(target)
+    # Live scheduler capacity is a technical resource check, not an approval.
+    active=subprocess.run(['qstat','-f','-u','pr21vyci'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,universal_newlines=True,timeout=20)
+    require(active.returncode==0,'Cannot verify live scheduler capacity')
+    active_count=len(re.findall(r'\bjob_state\s*=\s*[Q R H T W E S B]\b',active.stdout))
+    is_case3_mc = payload.get('batch', {}).get('adapter') in ('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')
+    is_python_cn = payload.get('batch', {}).get('adapter') in ('mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1')
+    if is_case3_mc:
+        require(active_count == 0, 'Case 3 single-job scheduler exclusivity violated: active PBS job present')
+    else:
+        require(active_count < 4,'Four-job project resource limit reached; preserve running jobs')
+    facts = {}
+    queue = payload.get('submission_queue', 'entry_imfdfkmq')
+    require(queue in ('normal_imfdfkmq', 'entry_imfdfkmq'), 'Unapproved queue')
+    query = subprocess.run(['qstat', '-Qf', queue], stdout=subprocess.PIPE,
+                           stderr=subprocess.PIPE, universal_newlines=True, timeout=20)
+    require(query.returncode == 0, 'Queue query failed')
+    require('from_route_only = True' not in query.stdout,
+            'Direct submission prohibited: use authorized entry_imfdfkmq routing queue')
+    for key in ('enabled', 'started'):
+        require(re.search(r'\b' + key + r'\s*=\s*True', query.stdout), 'Queue not ' + key)
+    if queue == 'entry_imfdfkmq':
+        require('queue_type = Route' in query.stdout and
+                'normal_imfdfkmq' in query.stdout, 'Routing destination mismatch')
+    for name, digest in payload['files'].items():
+        require(Path(name).name == name, 'Invalid package filename')
+        path = RUN / name
+        require(path.is_file(), 'Missing staged file: ' + name)
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        require(actual == digest.lower(), 'Staged hash mismatch: ' + name)
+        facts[name] = actual
+
+    manifest_filename = payload.get('manifest_filename')
+    if manifest_filename:
+        require(Path(manifest_filename).name == manifest_filename, 'Invalid manifest filename')
+        mpath = RUN / manifest_filename
+        require(mpath.is_file(), 'Missing staged runtime dependency (manifest): ' + manifest_filename)
+        m_actual = hashlib.sha256(mpath.read_bytes()).hexdigest()
+        require(m_actual == payload['manifest_sha256'].lower(), 'Staged manifest hash mismatch: ' + manifest_filename)
+
+    batch = payload.get('batch')
+    require(batch is not None, 'Batch specification required')
+    if batch.get('runtime_source_hashes'):
+        if batch.get('runtime_execution_model') == 'pinned-git-checkout':
+            path = batch.get('pinned_checkout_path', '')
+            commit = batch.get('pinned_checkout_commit', '')
+            require(re.fullmatch(r'/home/pr21vyci/projects/adaptive-remeshing-worktrees/[a-z0-9_-]+', path),
+                    'Unsafe isolated checkout path')
+            require(re.fullmatch(r'[0-9a-f]{40}', commit), 'Full pinned commit required')
+            checkout = Path(path).resolve(strict=True)
+            require(str(checkout) == path and batch.get('runtime_root') == path,
+                    'Checkout path must be canonical and equal runtime root')
+            def git(*args):
+                return subprocess.run(['git', *args], cwd=checkout, stdout=subprocess.PIPE,
+                                      stderr=subprocess.PIPE, universal_newlines=True, timeout=30)
+            rev = git('rev-parse', '--verify', 'HEAD')
+            top = git('rev-parse', '--show-toplevel')
+            detached = git('symbolic-ref', '-q', 'HEAD')
+            status = git('status', '--porcelain', '--ignored', '--untracked-files=all')
+            require(rev.returncode == 0 and rev.stdout.strip() == commit and
+                    top.returncode == 0 and top.stdout.strip() == path and
+                    detached.returncode == 1 and status.returncode == 0 and not status.stdout.strip(),
+                    'Pinned checkout must be exact, detached and clean including ignored files')
+            runtime_root = checkout
+            facts['pinned_checkout_commit'] = commit
+        else:
+            require(not batch.get('runtime_execution_model'), 'Unknown Python runtime model')
+            require(batch.get('runtime_root') == str(RUN / 'runtime'), 'Runtime must be isolated within exact package')
+            runtime_root = RUN / 'runtime'
+        for name, expected in batch['runtime_source_hashes'].items():
+            require(not Path(name).is_absolute() and '..' not in Path(name).parts, 'Unsafe runtime dependency')
+            source = (runtime_root / name).resolve(strict=True)
+            require(runtime_root.resolve() in source.parents, 'Runtime dependency escapes its root')
+            require(source.is_file() and hashlib.sha256(source.read_bytes()).hexdigest().upper() == expected.upper(), 'Staged runtime dependency changed: '+name)
+    require((batch['batch_name'].startswith('MODE1_') or batch['batch_name'].startswith('M1_') or batch['batch_name'].startswith('FIVE_HOLE_')) and batch.get('scientific_scope') in ('MODE1', 'FIVE_HOLE'), 'Outside registered scientific scope (MODE1, FIVE_HOLE)')
+    require(1 <= len(batch['jobs']) == batch['max_submissions'] <= 2, 'Invalid batch size')
+    standalone_pin = standalone_solve_pin(batch)
+
+    for job in batch['jobs']:
+        pbs_path = RUN / job['pbs']
+        require(pbs_path.is_file(), 'Missing PBS script: ' + job['pbs'])
+        text = pbs_path.read_text()
+        cpus = job.get('cpus', 1)
+        if cpus == 1:
+            select_directive = '#PBS -l select=1:ncpus=1:mem='+str(job['memory_gb'])+'gb'
+        else:
+            select_directive = '#PBS -l select=1:ncpus='+str(cpus)+':mpiprocs=1:ompthreads='+str(cpus)+':mem='+str(job['memory_gb'])+'gb'
+        if is_python_cn:
+            directives = ['#PBS -q entry_imfdfkmq', '#PBS -m abe',
+                          '#PBS -M pr21vyci@mailserver.tu-freiberg.de',
+                          select_directive,
+                          '#PBS -l walltime='+str(job['walltime_hours']).zfill(2)+':00:00',
+                          '#PBS -r n', 'cd "${RUN_DIR}"', 'notification_load_config',
+                          'module load python/gcc/11.4.0/3.11.7',
+                          'export OPENBLAS_NUM_THREADS=1', 'export OMP_NUM_THREADS=1',
+                          'notification_install_terminal_trap', 'notify_start']
+        else:
+            directives = ['#PBS -q entry_imfdfkmq', '#PBS -m abe',
+                          '#PBS -M pr21vyci@mailserver.tu-freiberg.de',
+                          select_directive,
+                          '#PBS -l walltime='+str(job['walltime_hours']).zfill(2)+':00:00',
+                          '#PBS -r n', 'cd "${RUN_DIR}"', 'notification_load_config', 'command -v ifort',
+                          'module load gcc/11.4.0 intel/2024.2.0 abaqus/2023',
+                          'notification_install_terminal_trap', 'notify_start']
+        for directive in directives:
+            require(directive in text, 'Batch PBS contract missing: ' + job['pbs'])
+        require(subprocess.call(['bash', '-n', str(pbs_path)]) == 0,
+                'Batch PBS syntax failure: ' + job['pbs'])
+        if standalone_pin is not None:
+            verify_standalone_pbs_contract(text, standalone_pin)
+        for m_auth in re.findall(r'open\(\s*["\']([A-Za-z0-9_.-]+AUTHORIZATION\.json)["\']', text):
+            ap = RUN / m_auth
+            require(ap.is_file(), 'Missing staged runtime dependency (manifest): ' + m_auth)
+            require(hashlib.sha256(ap.read_bytes()).hexdigest().lower() == payload['manifest_sha256'].lower(),
+                    'Staged manifest hash mismatch: ' + m_auth)
+        for dep in re.findall(r'(?:source|python3?|cp\s+(?:-p\s+)?)\s+["\']?\$\{RUN_DIR\}/([A-Za-z0-9_.-]+)["\']?', text):
+            require((RUN / dep).is_file(), 'Missing staged runtime dependency: ' + dep)
+
+    helper = RUN / 'job_notifications.sh'
+    require(helper.is_file(), 'Missing staged notification helper')
+    cfg = Path.home() / '.config/adaptive-remeshing/notifications.env'
+    require(cfg.is_file() and cfg.stat().st_mode & 0o777 == 0o600,
+            'Notification configuration must exist with mode 600')
+    require(shutil.which('sendmail'), 'sendmail unavailable; email acceptance unverified')
+
+    python_env = None
+    prefix = 'export NOTIFICATION_CONFIG=' + str(cfg) + '\nsource ' + str(helper) + '\n'
+    if is_python_cn:
+        python_env_out = run_shell('''if ! type module >/dev/null 2>&1; then
+    source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
+fi
+module purge
+module load python/gcc/11.4.0/3.11.7
+python3 -c 'import numpy, scipy, matplotlib; print("PYOK", numpy.__version__, scipy.__version__, matplotlib.__version__)'
+''')
+        require('PYOK' in python_env_out, 'Python environment verification failed (numpy/scipy/matplotlib unavailable)')
+        python_env = {'versions': python_env_out.strip().split()[-3:], 'raw': python_env_out.strip()}
+    else:
+        run_shell('''if ! type module >/dev/null 2>&1; then
+    source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
+fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+command -v ifort
+''')
+
+    lifecycle = prefix + '''
+notification_send_telegram() { printf '%s\\n' "$1" >> "$CAPTURE"; }
+notification_send_email() { :; }
+export PBS_JOBID=PREFLIGHT_TEST PBS_JOBNAME=P49_PREFLIGHT_TEST
+notify_submitted PREFLIGHT_TEST P49_PREFLIGHT_TEST Synthetic
+notify_start
+notify_completed P49_PREFLIGHT_TEST PREFLIGHT_TEST 0
+notify_failed P49_PREFLIGHT_TEST PREFLIGHT_TEST 1 0
+notify_terminated P49_PREFLIGHT_TEST PREFLIGHT_TEST TERM 0
+NOTIFICATION_TERMINAL_SENT=0
+notification_terminal_trap 0
+notification_terminal_trap 0
+'''
+    with tempfile.TemporaryDirectory(prefix='p49-events-') as directory:
+        capture = Path(directory) / 'events'
+        run_shell('export CAPTURE=' + str(capture) + '\n' + lifecycle)
+        text = capture.read_text()
+        for event, count in [('SUBMITTED', 1), ('STARTED', 1), ('COMPLETED', 2),
+                             ('FAILED', 1), ('TERMINATED', 1)]:
+            require(text.count(' - ' + event + ']') == count,
+                    'Lifecycle/exactly-once contract failed: ' + event)
+        for ending, rc, event in [('exit 0', 0, 'COMPLETED'),
+                                 ('exit 1', 1, 'FAILED'),
+                                 ('kill -TERM $$', 143, 'TERMINATED')]:
+            capture.write_text('')
+            run_shell('export CAPTURE=' + str(capture) + '\n' + prefix + '''
+notification_send_telegram() { printf '%s\\n' "$1" >> "$CAPTURE"; }
+notification_send_email() { :; }
+export PBS_JOBID=PREFLIGHT_TEST PBS_JOBNAME=P49_PREFLIGHT_TEST
+notification_install_terminal_trap
+''' + ending + '\n', expected_status=rc)
+            require(capture.read_text().count(' - ' + event + ']') == 1,
+                    'Installed terminal trap failed: ' + event)
+
+    # Real transport tests: helper requires Telegram HTTP 200 and JSON ok=true.
+    run_shell(prefix + '''
+unset NOTIFICATION_MOCK_TELEGRAM NOTIFICATION_MOCK_FAIL
+notification_load_config
+notification_send_telegram_once 'Package 49 authorization PREFLIGHT TEST; no PBS job submitted.'
+notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS job submitted. Mail transport verification.'
+''')
+
+    # Bind actual checked datacheck artifacts to the unchanged candidate inputs.
+    datachecks={}
+    for job in batch['jobs']:
+        if standalone_pin is not None and job.get('job_kind') == 'SOLVE' and not job.get('depends_on'):
+            # Case 3 standalone SOLVE: the predecessor datacheck was executed
+            # outside this manifest. Verify the STAGED accepted predecessor
+            # evidence bytes against the pinned identity before accepting it.
+            if standalone_pin.get('predecessor_schema') == 'B45K_ATTEMPT_LOCAL_RAW_HASH_CLOSURE_V1':
+                def staged_json(file_key, sha_key):
+                    name = standalone_pin[file_key]
+                    require(name in facts, 'Accepted external predecessor evidence not staged: ' + name)
+                    require(facts[name] == standalone_pin[sha_key].lower(),
+                            'Accepted external predecessor evidence staged hash mismatch: ' + name)
+                    raw = (RUN / name).read_bytes()
+                    require(hashlib.sha256(raw).hexdigest().upper()
+                            == standalone_pin[sha_key].upper(),
+                            'Accepted external predecessor evidence hash mismatch: ' + name)
+                    return json.loads(raw.decode('utf-8'))
+                closure = staged_json('predecessor_receipt_file', 'predecessor_receipt_sha256')
+                require(str(closure.get('job_id') or '') == standalone_pin['external_predecessor_pbs_job_id'],
+                        'External predecessor PBS job id mismatch')
+                require(str(closure.get('verdict') or '') == 'CLOSED',
+                        'External predecessor raw-hash closure verdict is not CLOSED')
+                require(str(closure.get('attempt_dir') or '').rstrip('/')
+                        == standalone_pin['external_predecessor_attempt_dir'].rstrip('/'),
+                        'External predecessor raw-hash closure attempt dir mismatch')
+                matches = closure.get('matches_expected') or {}
+                require(matches.get(job['input']) is True and matches.get(job['user_subroutine']) is True,
+                        'External predecessor raw-hash closure deck/UEL match not affirmative')
+                shas = closure.get('sha256') or {}
+                for name, expected in (
+                        (job['input'], standalone_pin['input_sha256']),
+                        (job['user_subroutine'], standalone_pin['uel_sha256']),
+                        ('C3_B45K_RIKS_DC.dat', standalone_pin['predecessor_dat_sha256']),
+                        ('C3_B45K_RIKS_DC.msg', standalone_pin['predecessor_msg_sha256']),
+                        ('C3_B45K_RIKS_DC_stdout.log', standalone_pin['predecessor_stdout_sha256']),
+                        ('C3_B45K_RIKS_DC_exec_record.json', standalone_pin['predecessor_exec_record_sha256']),
+                        ('uel_energy_balance.csv', standalone_pin['predecessor_energy_sha256'])):
+                    require(str(shas.get(name) or '').lower() == expected.lower(),
+                            'External predecessor raw-hash closure hash mismatch: ' + name)
+                require(facts[job['input']] == standalone_pin['input_sha256'].lower()
+                        and facts[job['user_subroutine']] == standalone_pin['uel_sha256'].lower(),
+                        'External predecessor deck/UEL staged hash mismatch')
+                outcome = staged_json('predecessor_outcome_file', 'predecessor_outcome_sha256')
+                require(str(outcome.get('pbs_job_id') or '')
+                        == standalone_pin['external_predecessor_pbs_job_id']
+                        and outcome.get('job_state') == 'F' and outcome.get('exit_status') == 0
+                        and outcome.get('verdict') == 'PASS',
+                        'External predecessor outcome record is not an accepted completed datacheck')
+                oev = outcome.get('evidence') or {}
+                require('ANALYSIS DATACHECK COMPLETE' in str(oev.get('dat') or ''),
+                        'External predecessor outcome DAT banner missing')
+                require('Abaqus JOB C3_B45K_RIKS_DC COMPLETED' in str(oev.get('stdout') or ''),
+                        'External predecessor outcome stdout banner missing')
+                require(('reservation_id ' + standalone_pin['external_predecessor_reservation'])
+                        in str(oev.get('exec_record') or ''),
+                        'External predecessor outcome compute reservation mismatch')
+                verification = staged_json('predecessor_attempt_verification_file',
+                                           'predecessor_attempt_verification_sha256')
+                require(str(verification.get('job') or '')
+                        == standalone_pin['external_predecessor_pbs_job_id']
+                        and str(verification.get('attempt_dir') or '').rstrip('/')
+                        == standalone_pin['external_predecessor_attempt_dir'].rstrip('/')
+                        and str(verification.get('correlation') or '')
+                        == standalone_pin['authorization_correlation_id'],
+                        'External predecessor attempt-local verification identity mismatch')
+                require(verification.get('match') is True
+                        and verification.get('datacheck_completed') is True
+                        and verification.get('datacheck_repeated') is False
+                        and verification.get('error_lines') == 0
+                        and str(verification.get('decision_B') or '') == 'ACCEPT'
+                        and str(verification.get('decision_A') or '').upper().startswith('GRANT'),
+                        'External predecessor attempt-local verification outcome invalid')
+                executed_hashes = verification.get('executed_hashes') or {}
+                require(str(executed_hashes.get(job['input']) or '').lower()
+                        == standalone_pin['input_sha256'].lower()
+                        and str(executed_hashes.get(job['user_subroutine']) or '').lower()
+                        == standalone_pin['uel_sha256'].lower(),
+                        'External predecessor attempt-local executed hash mismatch')
+                artifacts = set(verification.get('artifacts_present') or [])
+                require({'C3_B45K_RIKS_DC.dat', 'C3_B45K_RIKS_DC.msg',
+                         'C3_B45K_RIKS_DC_exec_record.json', 'C3_B45K_RIKS_DC_stdout.log'}
+                        <= artifacts,
+                        'External predecessor attempt-local artifacts missing')
+                submission = staged_json('predecessor_submission_receipt_file',
+                                         'predecessor_submission_receipt_sha256')
+                require(str(submission.get('pbs_job_id') or '')
+                        == standalone_pin['external_predecessor_pbs_job_id']
+                        and str(submission.get('candidate_sha256') or '').lower()
+                        == standalone_pin['input_sha256'].lower()
+                        and str(submission.get('uel_sha256') or '').lower()
+                        == standalone_pin['uel_sha256'].lower()
+                        and str(submission.get('pbs_sha256') or '').upper()
+                        == standalone_pin['predecessor_executed_pbs_sha256'].upper(),
+                        'External predecessor submission receipt identity/hash mismatch')
+                datachecks[job['id']] = {
+                    'status': 'EXTERNAL_PREDECESSOR_ACCEPTED', 'job_kind': 'SOLVE',
+                    'external_predecessor': True,
+                    'input_sha256': facts[job['input']],
+                    'dat_sha256': standalone_pin['predecessor_dat_sha256'].lower(),
+                    'receipt_sha256': standalone_pin['predecessor_receipt_sha256'].upper(),
+                    'receipt_reservation_id': standalone_pin['external_predecessor_reservation'],
+                    'receipt_pbs_job_id': standalone_pin['external_predecessor_pbs_job_id'],
+                    'artifact_hashes': {
+                        'dat': standalone_pin['predecessor_dat_sha256'].lower(),
+                        'msg': standalone_pin['predecessor_msg_sha256'].lower(),
+                        'stdout': standalone_pin['predecessor_stdout_sha256'].lower(),
+                        'exec_record': standalone_pin['predecessor_exec_record_sha256'].lower(),
+                        'energy': standalone_pin['predecessor_energy_sha256'].lower(),
+                        'inp': facts[job['input']],
+                        'uel': facts[job['user_subroutine']],
+                    },
+                }
+                continue
+            rf = standalone_pin['predecessor_receipt_file']
+            require(rf in facts, 'Accepted external predecessor receipt not staged')
+            rbytes = (RUN / rf).read_bytes()
+            require(hashlib.sha256(rbytes).hexdigest().upper()
+                    == standalone_pin['predecessor_receipt_sha256'].upper(),
+                    'Accepted external predecessor receipt hash mismatch')
+            rcpt = json.loads(rbytes.decode('utf-8'))
+            require(str(rcpt.get('pbs_job_id') or '') == standalone_pin['external_predecessor_pbs_job_id'],
+                    'External predecessor PBS job id mismatch')
+            ev = rcpt.get('evidence') or {}
+            require(str(ev.get('reservation') or '') == standalone_pin['external_predecessor_reservation'],
+                    'External predecessor reservation mismatch')
+            require(str(rcpt.get('deck_sha256') or '').lower()
+                    == standalone_pin['input_sha256'].lower() == facts[job['input']],
+                    'External predecessor deck hash mismatch')
+            require(str(rcpt.get('uel_sha256') or '').lower()
+                    == standalone_pin['uel_sha256'].lower(),
+                    'External predecessor UEL hash mismatch')
+            require(str(((rcpt.get('executed_package') or {}).get('manifest_sha256')) or '').upper()
+                    == standalone_pin['external_predecessor_executed_manifest_sha256'].upper(),
+                    'External predecessor executed manifest mismatch')
+            require(ev.get('rc') == 0 and ev.get('banner') == 'ANALYSIS DATACHECK COMPLETE',
+                    'External predecessor datacheck not accepted')
+            require(str(ev.get('dat_sha256') or '').lower()
+                    == standalone_pin['predecessor_dat_sha256'].lower(),
+                    'External predecessor DAT hash mismatch')
+            require('DATACHECK_PASSED' in str(rcpt.get('classification') or ''),
+                    'External predecessor compliance classification missing')
+            require((rcpt.get('accounting') or {}).get('ledger_reconciled') is True,
+                    'External predecessor not reconciled')
+            datachecks[job['id']] = {
+                'status': 'EXTERNAL_PREDECESSOR_ACCEPTED', 'job_kind': 'SOLVE',
+                'external_predecessor': True,
+                'input_sha256': facts[job['input']],
+                'dat_sha256': standalone_pin['predecessor_dat_sha256'].lower(),
+                'receipt_sha256': hashlib.sha256(rbytes).hexdigest().upper(),
+                'receipt_reservation_id': standalone_pin['external_predecessor_reservation'],
+                'receipt_pbs_job_id': standalone_pin['external_predecessor_pbs_job_id'],
+                'artifact_hashes': {
+                    'dat': standalone_pin['predecessor_dat_sha256'].lower(),
+                    'msg': str(ev.get('msg_sha256') or '').lower(),
+                    'inp': facts[job['input']],
+                    'uel': facts[job['user_subroutine']],
+                },
+            }
+            continue
+        if is_python_cn:
+            require(job['input'] in facts, 'Unbound Python entrypoint input')
+            datachecks[job['id']] = {'status':'PYTHON_ENV_PASS', 'input_sha256':facts[job['input']],
+                                     'dependency_hashes':{d: facts[d] for d in job.get('dependency_files',[]) if d in facts},
+                                     'python_env': python_env or {}}
+            continue
+        require(Path(job['datacheck']).name == job['datacheck'], 'Unsafe datacheck filename')
+        dat_file=RUN/job['datacheck']
+        # R2 job-scoped bootstrap predicate (iter30 APPROVE): used ONLY at this branch.
+        is_bootstrap_dc = (job.get('job_kind') == 'DATACHECK_BOOTSTRAP' and payload.get('batch', {}).get('adapter') in ('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-qualified-batch-v2') and not job.get('depends_on'))
+        if is_bootstrap_dc:
+            require(job['input'] in facts, 'Unbound datacheck input')
+            dc_rec = {'status':'BOOTSTRAP_READY','job_kind':'DATACHECK_BOOTSTRAP','input_sha256':facts[job['input']],'dat_sha256':None}
+            if dat_file.is_file():
+                dbytes = dat_file.read_bytes()
+                dtxt = dbytes.decode(errors='replace')
+                if 'ANALYSIS DATACHECK COMPLETE' in dtxt and '***ERROR' not in dtxt:
+                    dc_rec['dat_sha256'] = hashlib.sha256(dbytes).hexdigest()
+            datachecks[job['id']] = dc_rec
+            continue
+        if is_case3_mc and not dat_file.is_file() and job.get('depends_on'):
+            require(job['input'] in facts, 'Unbound solve input')
+            datachecks[job['id']] = {'status':'PENDING_PREDECESSOR_DATACHECK','job_kind':'SOLVE','input_sha256':facts[job['input']],'dat_sha256':None}
+            continue
+        require(dat_file.is_file(), 'Datacheck output missing: '+job['datacheck'])
+        data=dat_file.read_bytes()
+        text=data.decode(errors='replace')
+        require('ANALYSIS DATACHECK COMPLETE' in text and '***ERROR' not in text, 'Datacheck failed')
+        require(job['input'] in facts,'Unbound datacheck input')
+        entry = {'status':'PASS','input_sha256':facts[job['input']], 'dat_sha256':hashlib.sha256(data).hexdigest()}
+        if is_case3_mc:
+            rcpt_path = RUN / 'N2_DATACHECK_RECEIPT.json'
+            require(rcpt_path.is_file(), 'Missing N2_DATACHECK_RECEIPT.json on compute scratch')
+            rcpt_bytes = rcpt_path.read_bytes()
+            rcpt = json.loads(rcpt_bytes.decode('utf-8'))
+            require(rcpt.get('passed') is True and rcpt.get('dc_rc') == 0 and rcpt.get('solver_process_exited') is True and rcpt.get('timed_out_reason') is None, 'N2_DATACHECK_RECEIPT failed')
+            require(str(rcpt.get('manifest_sha256','')).upper() == payload['manifest_sha256'].upper(), 'DC receipt manifest mismatch')
+            require(bool(rcpt.get('reservation_id')), 'DC receipt missing mandatory reservation_id')
+            require(bool(str(rcpt.get('pbs_job_id') or '').strip()), 'DC receipt missing mandatory pbs_job_id')
+            require(str(rcpt.get('inp_sha256','')).lower() == facts[job['input']], 'DC receipt input hash mismatch')
+            art_hashes = {}
+            for ak, pk, hk in (
+                ('dat', 'dc_dat_path', 'dat_sha256'),
+                ('msg', 'dc_msg_path', 'msg_sha256'),
+                ('stdout', 'dc_stdout_path', 'stdout_sha256'),
+                ('exec_record', 'exec_record_path', 'exec_record_sha256'),
+                ('inp', 'attempt_inp_path', 'inp_sha256'),
+                ('uel', 'attempt_uel_path', 'uel_sha256'),
+            ):
+                ap = Path(rcpt.get(pk) or '')
+                eh = str(rcpt.get(hk) or '').upper()
+                require(ap.is_file() and hashlib.sha256(ap.read_bytes()).hexdigest().upper() == eh, 'DC receipt reopened artifact hash mismatch: ' + ak)
+                art_hashes[ak] = eh.lower()
+            entry['job_kind'] = 'SOLVE'
+            entry['receipt_sha256'] = hashlib.sha256(rcpt_bytes).hexdigest().upper()
+            entry['receipt_reservation_id'] = rcpt.get('reservation_id')
+            entry['receipt_pbs_job_id'] = rcpt.get('pbs_job_id')
+            entry['artifact_hashes'] = art_hashes
+        datachecks[job['id']] = entry
+        for extra in job.get('additional_datachecks', []):
+            require(Path(extra).name == extra, 'Unsafe additional datacheck')
+            require(extra.endswith('.dat'), 'Additional datacheck must be a DAT file')
+            inp = extra[:-4] + '.inp'
+            require(inp in facts, 'Unbound additional datacheck input')
+            extra_path = RUN / extra
+            require(extra_path.is_file(), 'Additional datacheck missing: '+extra)
+            extra_data = extra_path.read_bytes()
+            extra_text = extra_data.decode(errors='replace')
+            require('ANALYSIS DATACHECK COMPLETE' in extra_text and '***ERROR' not in extra_text, 'Additional datacheck failed')
+            datachecks[job['id']].setdefault('additional', {})[extra] = {'status':'PASS', 'input_sha256':facts[inp], 'dat_sha256':hashlib.sha256(extra_data).hexdigest()}
+
+    adapter_name = payload.get('batch', {}).get('adapter', 'mode1-qualified-batch-v2')
+    if standalone_pin is not None:
+        dc_summary_status = 'EXTERNAL_PREDECESSOR_ACCEPTED'
+    elif is_python_cn:
+        dc_summary_status = 'PYTHON_ENV_PASS'
+    else:
+        dc_summary_status = 'BOOTSTRAP_DC_READY__SOLVE_PENDING' if any(isinstance(v, dict) and v.get('status') == 'PENDING_PREDECESSOR_DATACHECK' for v in datachecks.values()) else 'PASS_BOTH'
+    return dict(active_job_count=active_count, adapter_contract=adapter_name, datachecks=datachecks,
+                batch_spec_sha256=hashlib.sha256(json.dumps(batch,sort_keys=True,separators=(",",":")).encode()).hexdigest(), passed=True, pbs_email_verified=True, telegram_verified=True,
+                submission_queue=queue, queue_access_preflight='PASS',
+                compiler_environment='PASS_LOGIN_NODE',
+                python_environment=python_env or {},
+                datacheck_verified=dc_summary_status,
+                candidate_manifest_sha256=payload['manifest_sha256'],
+                authorized_command_sha256=payload['command_sha256'],
+                checked_at=datetime.now(timezone.utc).isoformat(),
+                config_path=str(cfg), config_mode='600', file_hashes=facts,
+                helper_sha256=hashlib.sha256(helper.read_bytes()).hexdigest(),
+                email_evidence='sendmail accepted test message; PBS abe directives verified',
+                telegram_notification_contract='PASS_LOGIN_NODE',
+                compute_node_delivery='UNRESOLVED', lifecycle_tests='PASS')
+
+
+if __name__ == '__main__':
+    import base64
+    import gzip
+    import sys
+    try:
+        data = base64.b64decode(sys.argv[1], validate=True)
+        payload = json.loads(gzip.decompress(data) if data.startswith(b'\x1f\x8b') else data)
+        print(json.dumps(check(payload)))
+    except Exception as error:
+        print(json.dumps({'passed': False, 'reason': str(error)}))
+        sys.exit(1)

@@ -31,6 +31,113 @@ CASE3_STANDALONE_SOLVE_CONTRACT = 'CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_V
 # gate/preflight cross-check that manifest entry against this constant.
 CASE3_STANDALONE_SOLVE_VERIFIER_FILE = 'case3_standalone_solve_binding.py'
 CASE3_STANDALONE_SOLVE_VERIFIER_SHA256 = 'D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0'
+
+# ---------------------------------------------------------------------------
+# RC03 V4 STAGE-1 EXACT EXPERIMENTAL QUALIFICATION ADAPTER (isolated revision).
+# Pins are duplicated from the sibling rc03v4_stage1_trust_root.py because this
+# script is uploaded standalone to the login node; tests assert exact parity.
+# ---------------------------------------------------------------------------
+RC03V4_STAGE1_ADAPTER = 'mode1-rc03v4-stage1-qualification-v1'
+RC03V4_STAGE1_TECHNICAL_STAGE = 'RC03_V4_STAGE1_HOLD_DATACHECK'
+RC03V4_STAGE1_CONTRACT_ID = 'RC03_V4_STAGE1_EXACT_BINDING_V1'
+RC03V4_UEL_SHA = '92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F'
+RC03V4_UEL_ANCHOR = '05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA'
+RC03V4_HOLD_DECK_SHA = '64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E'
+RC03V4_SOURCE_DECK_SHA = '684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366'
+RC03V4_MESH_SHA = 'A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97'
+RC03V4_CAMPAIGN = 'C3_C07_HOLD_GATE_QUALIFICATION_V1'
+RC03V4_OPERATION = 'A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4'
+RC03V4_CONTRACT_FILES = ['cb_exec_mode_v3.txt', 'cb_exec_mode_v3.sha256',
+                         'cb_attempt_auth_v1.txt', 'cb_attempt_auth_v1.sha256']
+
+
+def rc03v4_stage1_preflight_binding():
+    return {
+        'adapter': RC03V4_STAGE1_ADAPTER, 'campaign': RC03V4_CAMPAIGN,
+        'operation': RC03V4_OPERATION, 'stage': 1,
+        'job': 'c3_c07q_a1_s1_hold_dc', 'uel_sha256': RC03V4_UEL_SHA,
+        'uel_content_anchor_sha256': RC03V4_UEL_ANCHOR,
+        'launched_deck_sha256': RC03V4_HOLD_DECK_SHA,
+        'source_model_deck_sha256': RC03V4_SOURCE_DECK_SHA,
+        'canonical_mesh_inventory_sha256': RC03V4_MESH_SHA,
+        'nphys': 16335, 'schema': 'A6CBSTATE_v2', 'marker_bytes': 4,
+        'reservation_status': 'NOT_YET_RESERVED',
+    }
+
+
+def validate_rc03v4_stage1_preflight(batch, payload, facts, pbs_text=None):
+    require(batch.get('adapter') == RC03V4_STAGE1_ADAPTER,
+            'RC03 V4 stage-1 adapter required')
+    require(batch.get('technical_stage') == RC03V4_STAGE1_TECHNICAL_STAGE,
+            'RC03 V4 stage-1 technical stage mismatch')
+    require(batch.get('stage1_qualification_contract') == RC03V4_STAGE1_CONTRACT_ID,
+            'RC03 V4 stage-1 opt-in contract identifier missing')
+    require(batch.get('campaign_id') == RC03V4_CAMPAIGN
+            and batch.get('operation_id') == RC03V4_OPERATION,
+            'RC03 V4 stage-1 campaign/operation identity mismatch')
+    require(batch.get('stage') == 1 and batch.get('stage_kind') == 'HOLD_DATACHECK'
+            and batch.get('stage_job_name') == 'c3_c07q_a1_s1_hold_dc',
+            'RC03 V4 stage-1 manifest stage identity mismatch')
+    require(str(batch.get('uel_sha256') or '').upper() == RC03V4_UEL_SHA
+            and str(batch.get('uel_content_anchor_sha256') or '').upper() == RC03V4_UEL_ANCHOR,
+            'RC03 V4 stage-1 UEL/anchor identity mismatch')
+    require(str(batch.get('source_model_deck_sha256') or '').upper() == RC03V4_SOURCE_DECK_SHA
+            and str(batch.get('launched_deck_sha256') or '').upper() == RC03V4_HOLD_DECK_SHA,
+            'RC03 V4 stage-1 deck binding mismatch')
+    require(str(batch.get('canonical_mesh_inventory_sha256') or '').upper() == RC03V4_MESH_SHA,
+            'RC03 V4 stage-1 canonical mesh identity mismatch')
+    require(int(batch.get('nphys', -1)) == 16335 and batch.get('schema') == 'A6CBSTATE_v2'
+            and int(batch.get('marker_bytes', -1)) == 4,
+            'RC03 V4 stage-1 state ABI binding mismatch')
+    require(not batch.get('external_predecessor_required')
+            and not batch.get('predecessor_required')
+            and not batch.get('standalone_solve_contract'),
+            'RC03 V4 stage-1 must not carry a predecessor requirement')
+    require(batch.get('max_submissions') == 1 and batch.get('automatic_retry') is False,
+            'RC03 V4 stage-1 must be one-shot with automatic_retry=false')
+    mode_contract = batch.get('execution_mode_contract') or {}
+    required = [str(entry).split()[0] for entry in (mode_contract.get('required_files') or [])]
+    require(required == RC03V4_CONTRACT_FILES,
+            'RC03 V4 stage-1 four-file contract inventory mismatch')
+    criteria = batch.get('acceptance_criteria')
+    require(isinstance(criteria, list) and criteria
+            and any(str(c).strip().upper().startswith('AC1-') for c in criteria),
+            'RC03 V4 stage-1 acceptance criteria required')
+    resources = batch.get('resources') or {}
+    require(resources.get('ncpus') == 1 and resources.get('memory_gb_max') == 16
+            and resources.get('walltime') == '00:30:00'
+            and resources.get('mpi', False) is False and resources.get('smp', False) is False,
+            'RC03 V4 stage-1 exact resource declaration mismatch')
+    jobs = batch.get('jobs') or []
+    require(len(jobs) == 1, 'RC03 V4 stage-1 requires exactly one job')
+    job = jobs[0]
+    require(job.get('id') == 'c3_c07q_a1_s1_hold_dc' and job.get('job_kind') == 'DATACHECK'
+            and job.get('cpus') == 1 and job.get('memory_gb') == 16
+            and job.get('walltime_hours') == 0.5
+            and job.get('execution') == 'single-rank serial'
+            and job.get('queue') == 'entry_imfdfkmq'
+            and job.get('mpi', False) is False and job.get('smp', False) is False
+            and job.get('max_submissions') == 1 and not job.get('depends_on'),
+            'RC03 V4 stage-1 job/resource envelope mismatch')
+    require(job.get('input') in facts and job.get('user_subroutine') in facts
+            and job.get('pbs') in facts and 'job_notifications.sh' in facts,
+            'RC03 V4 stage-1 required staged files missing')
+    require(facts[job['input']].upper() == RC03V4_HOLD_DECK_SHA,
+            'RC03 V4 stage-1 launched input is not the hold-only deck 64450983')
+    require(facts[job['user_subroutine']].upper() == RC03V4_UEL_SHA,
+            'RC03 V4 stage-1 staged UEL is not the V4 source 92D1A3EC')
+    for name in RC03V4_CONTRACT_FILES:
+        require(name not in batch.get('files', {}),
+                'RC03 V4 stage-1 contract files are controller-written only: ' + name)
+    if pbs_text is not None:
+        for directive in (
+                '#PBS -q entry_imfdfkmq',
+                '#PBS -l select=1:ncpus=1:mem=16gb',
+                '#PBS -l walltime=00:30:00',
+                '#PBS -r n'):
+            require(directive in pbs_text,
+                    'RC03 V4 stage-1 PBS contract missing: ' + directive)
+    return rc03v4_stage1_preflight_binding()
 CASE3_STANDALONE_SOLVE_PINS = {
     'C07': {
         'adapter': 'mode1-qualified-batch-v2',
@@ -400,7 +507,7 @@ def run_shell(body, expected_status=0):
 
 def check(payload):
     global RUN
-    if payload.get('batch', {}).get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1'):
+    if payload.get('batch', {}).get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', 'mode1-rc03v4-stage1-qualification-v1'):
         target=payload['batch'].get('remote_run_dir','')
         require(re.fullmatch(r'/scratch(?:9|temp)/pr21vyci/runs/mode1_[a-z0-9_/]+',target) and '..' not in target, 'Unsafe Mode-I scratch path')
         RUN=Path(target)
@@ -480,6 +587,11 @@ def check(payload):
     require((batch['batch_name'].startswith('MODE1_') or batch['batch_name'].startswith('M1_') or batch['batch_name'].startswith('FIVE_HOLE_')) and batch.get('scientific_scope') in ('MODE1', 'FIVE_HOLE'), 'Outside registered scientific scope (MODE1, FIVE_HOLE)')
     require(1 <= len(batch['jobs']) == batch['max_submissions'] <= 2, 'Invalid batch size')
     standalone_pin = standalone_solve_pin(batch)
+    is_rc03v4_stage1 = (batch.get('adapter') == RC03V4_STAGE1_ADAPTER)
+    rc03v4_binding = None
+    if is_rc03v4_stage1:
+        require(not standalone_pin, 'RC03 V4 stage-1 must not activate the standalone SOLVE route')
+        rc03v4_binding = validate_rc03v4_stage1_preflight(batch, payload, facts)
 
     for job in batch['jobs']:
         pbs_path = RUN / job['pbs']
@@ -494,7 +606,7 @@ def check(payload):
             directives = ['#PBS -q entry_imfdfkmq', '#PBS -m abe',
                           '#PBS -M pr21vyci@mailserver.tu-freiberg.de',
                           select_directive,
-                          '#PBS -l walltime='+str(job['walltime_hours']).zfill(2)+':00:00',
+                          '#PBS -l walltime='+('00:30:00' if is_rc03v4_stage1 else str(job['walltime_hours']).zfill(2)+':00:00'),
                           '#PBS -r n', 'cd "${RUN_DIR}"', 'notification_load_config',
                           'module load python/gcc/11.4.0/3.11.7',
                           'export OPENBLAS_NUM_THREADS=1', 'export OMP_NUM_THREADS=1',
@@ -503,7 +615,7 @@ def check(payload):
             directives = ['#PBS -q entry_imfdfkmq', '#PBS -m abe',
                           '#PBS -M pr21vyci@mailserver.tu-freiberg.de',
                           select_directive,
-                          '#PBS -l walltime='+str(job['walltime_hours']).zfill(2)+':00:00',
+                          '#PBS -l walltime='+('00:30:00' if is_rc03v4_stage1 else str(job['walltime_hours']).zfill(2)+':00:00'),
                           '#PBS -r n', 'cd "${RUN_DIR}"', 'notification_load_config', 'command -v ifort',
                           'module load gcc/11.4.0 intel/2024.2.0 abaqus/2023',
                           'notification_install_terminal_trap', 'notify_start']
@@ -513,6 +625,8 @@ def check(payload):
                 'Batch PBS syntax failure: ' + job['pbs'])
         if standalone_pin is not None:
             verify_standalone_pbs_contract(text, standalone_pin)
+        if is_rc03v4_stage1:
+            validate_rc03v4_stage1_preflight(batch, payload, facts, pbs_text=text)
         for m_auth in re.findall(r'open\(\s*["\']([A-Za-z0-9_.-]+AUTHORIZATION\.json)["\']', text):
             ap = RUN / m_auth
             require(ap.is_file(), 'Missing staged runtime dependency (manifest): ' + m_auth)
@@ -751,6 +865,15 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
                 },
             }
             continue
+        if is_rc03v4_stage1:
+            require(job['input'] in facts, 'Unbound RC03 V4 stage-1 input')
+            datachecks[job['id']] = {
+                'status': 'RC03V4_STAGE1_READY', 'job_kind': 'DATACHECK',
+                'input_sha256': facts[job['input']], 'dat_sha256': None,
+                'rc03v4_stage1_binding': rc03v4_binding,
+                'contract_files': list(RC03V4_CONTRACT_FILES),
+            }
+            continue
         if is_python_cn:
             require(job['input'] in facts, 'Unbound Python entrypoint input')
             datachecks[job['id']] = {'status':'PYTHON_ENV_PASS', 'input_sha256':facts[job['input']],
@@ -823,13 +946,15 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
             datachecks[job['id']].setdefault('additional', {})[extra] = {'status':'PASS', 'input_sha256':facts[inp], 'dat_sha256':hashlib.sha256(extra_data).hexdigest()}
 
     adapter_name = payload.get('batch', {}).get('adapter', 'mode1-qualified-batch-v2')
-    if standalone_pin is not None:
+    if is_rc03v4_stage1:
+        dc_summary_status = 'RC03V4_STAGE1_READY'
+    elif standalone_pin is not None:
         dc_summary_status = 'EXTERNAL_PREDECESSOR_ACCEPTED'
     elif is_python_cn:
         dc_summary_status = 'PYTHON_ENV_PASS'
     else:
         dc_summary_status = 'BOOTSTRAP_DC_READY__SOLVE_PENDING' if any(isinstance(v, dict) and v.get('status') == 'PENDING_PREDECESSOR_DATACHECK' for v in datachecks.values()) else 'PASS_BOTH'
-    return dict(active_job_count=active_count, adapter_contract=adapter_name, datachecks=datachecks,
+    proof = dict(active_job_count=active_count, adapter_contract=adapter_name, datachecks=datachecks,
                 batch_spec_sha256=hashlib.sha256(json.dumps(batch,sort_keys=True,separators=(",",":")).encode()).hexdigest(), passed=True, pbs_email_verified=True, telegram_verified=True,
                 submission_queue=queue, queue_access_preflight='PASS',
                 compiler_environment='PASS_LOGIN_NODE',
@@ -843,6 +968,9 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
                 email_evidence='sendmail accepted test message; PBS abe directives verified',
                 telegram_notification_contract='PASS_LOGIN_NODE',
                 compute_node_delivery='UNRESOLVED', lifecycle_tests='PASS')
+    if is_rc03v4_stage1:
+        proof['rc03v4_stage1_binding'] = rc03v4_binding
+    return proof
 
 
 if __name__ == '__main__':
