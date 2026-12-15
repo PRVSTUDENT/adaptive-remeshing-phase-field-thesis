@@ -1,0 +1,417 @@
+{
+  "correlation_id": "HND-C22R-ORCH55-20261215-001",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "iteration": 55,
+  "reviewed_commit": "474d3a7df6a45f07d63a29b7b3a93284f5acf242",
+  "review_type": "A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_REVIEW",
+  "decision": "APPROVE",
+  "decision_A_offline_scope": "GRANT",
+  "decision_B_scientific": "INSUFFICIENT_EVIDENCE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "Accept the reported completion of the ORCH53 offline readiness investigation. Agent 6 has made substantive progress: the experimental V4 identity is preserved, offline regression results have reportedly been reproduced, and the remaining native qualification requirements are now substantially better defined. However, the current stage-1 package is not executable because its manifest bindings are inconsistent with the proposed launched artifacts and its qualified execution-controller adapter and authenticated trust-root implementation do not yet exist. Select one bounded offline implementation-and-verification operation to close these specific blockers. Approve the proposed stage-1 HOLD datacheck in principle as the next necessary native qualification experiment, but do not grant executable PBS authorization against the currently inconsistent package. Continue all independent research lanes without interruption or unnecessary owner permission requests.",
+  "readiness_disposition": {
+    "ORCH53_offline_investigation": "ACCEPT_REPORTED_COMPLETION",
+    "RC03_V4_experimental_identity": "PRESERVE_APPROVED_OFFLINE_FREEZE",
+    "native_qualification_readiness": "BLOCKED_PENDING_CONCRETE_CONTROLLER_AND_MANIFEST_CLOSURE",
+    "stage1_experimental_objective": "APPROVED_IN_PRINCIPLE",
+    "stage1_execution_authorization": "NOT_GRANTED_FOR_CURRENT_PACKAGE",
+    "physical_C07_release": "NOT_EXECUTABLE",
+    "production_uel_replacement": "NOT_AUTHORIZED"
+  },
+  "findings": [
+    {
+      "id": "ORCH55-A6-01",
+      "subject": "Completion of the ORCH53 offline work",
+      "status": "ACCEPT",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The reported completion of 12/12 readiness work items, reconciliation of 28/28 artifact manifest entries and preservation of six historical identities satisfies the investigative purpose of ORCH53. The discovery and explicit documentation of unresolved controller and manifest defects is a legitimate completion outcome.",
+      "qualification": "Completion of the investigation does not imply that every prerequisite for physical execution has passed."
+    },
+    {
+      "id": "ORCH55-A6-02",
+      "subject": "V4 offline regression replay",
+      "status": "ACCEPT_REPORTED_REPRODUCTION",
+      "evidence_status": "REPORTED_ONLY",
+      "test_accounting": {
+        "passed": 12,
+        "failed": 0,
+        "declared": 1,
+        "compiler": "MinGW-W64 gfortran/gcc 13.2.0",
+        "python": "3.13.5"
+      },
+      "finding": "The reported replay supports reproducibility of the offline V4 numerical-state lifecycle tests. Preserve the distinction between the twelve passed tests and the one declared test.",
+      "remaining_gap": "The offline toolchain does not establish compatibility with the native Abaqus compiler, linker, runtime or callback sequence."
+    },
+    {
+      "id": "ORCH55-A6-03",
+      "subject": "Run-specific receipt identity",
+      "status": "ACCEPT_CORRECTION",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "A receipt containing an execution-directory-dependent path is expected to acquire a different byte hash across different execution directories. The reported normalized differences are consistent with that design.",
+      "required_disposition": "Bind subsequent stages to the actual raw receipt hash produced by their authenticated predecessor run. Normalized comparisons may be used for reproducibility diagnostics but must never replace execution-time raw-byte authentication. Do not pin the offline fixture receipt hash 13F4DF0B as the expected native receipt."
+    },
+    {
+      "id": "ORCH55-A6-04",
+      "subject": "Controller trust-root specification",
+      "status": "ACCEPT_SPECIFICATION_NOT_IMPLEMENTATION",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The reported ten-binding trust-root contract, T0-T5 checks and nineteen-case matrix provide a useful foundation for the qualified controller integration.",
+      "test_accounting": {
+        "accepted_expected_cases": 2,
+        "refused_expected_cases": 17,
+        "failed_cases": 0
+      },
+      "remaining_gap": "The negative-test matrix reportedly exercises an offline representation of the contract. It does not establish that the real execution entrypoint, controller, reservation handling, submission transaction and ledger enforce these conditions."
+    },
+    {
+      "id": "ORCH55-A6-05",
+      "subject": "V4-R-MC-01 launched-deck binding mismatch",
+      "status": "MATERIAL_BLOCKER",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The descriptor currently binds deck identity 68489522 while the proposed stage launch uses hold-only deck 64450983. Identical model regions do not make complete input decks interchangeable for execution authorization.",
+      "required_correction": "Create a corrected, versioned stage manifest that distinguishes source_model_deck_sha256 from launched_deck_sha256. Bind authorization, staging verification and execution receipt to the exact launched bytes. Preserve the original manifest and source-model lineage.",
+      "acceptance_check": "An attempt substituting the source deck, changing any launched-deck byte or modifying the hold-only step definition must be rejected before submission."
+    },
+    {
+      "id": "ORCH55-A6-06",
+      "subject": "V4-R-MC-02 unresolved mesh identity",
+      "status": "MATERIAL_BLOCKER",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "An uninstantiated mesh-hash placeholder is inadmissible in an executable authorization manifest. Synthetic hashes used in offline fixtures do not establish binding to the actual C07 receiver mesh.",
+      "required_correction": "Recompute the canonical receiver inventory hash from the exact launched deck and bind the independently reproduced full mesh identity. The reported expected inventory hash is A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97.",
+      "acceptance_check": "Demonstrate exact correspondence among physical elements, UEL layers, visualization layers, connectivity, material regions and the canonical inventory. Reject placeholders, missing entries, wrong connectivity and substituted mesh identities."
+    },
+    {
+      "id": "ORCH55-A6-07",
+      "subject": "V4-R-MC-03 acceptance-contract documentation",
+      "status": "CORRECTION_REQUIRED",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The discrepancy between the stated five contract files and the four enumerated files must be reconciled. Acceptance criteria AC1-5 and AC3-6 must have explicit measurable interpretations.",
+      "required_correction": "Resolve the contract inventory and specify the required artifact, observed quantity, expected condition, evaluation procedure and fail-closed result for each affected criterion. Carry the corrected definitions into the appropriate versioned stage package.",
+      "scope_limit": "Clarification must not introduce relaxed numerical thresholds or convert unavailable native evidence into a passing criterion."
+    },
+    {
+      "id": "ORCH55-A6-08",
+      "subject": "V4-R-MC-04 obsolete source comments",
+      "status": "ACCEPT_PRESERVATION",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The two retained V3-era comments are documentary discrepancies rather than demonstrated executable defects.",
+      "disposition": "Keep the experimental V4 source byte-identical. Record the comment correction externally. Do not generate another UEL identity for cosmetic reasons."
+    },
+    {
+      "id": "ORCH55-A6-09",
+      "subject": "Missing qualified execution adapter",
+      "status": "CRITICAL_EXECUTION_BLOCKER",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "The current mode1_execution_gate.py reportedly has no supported adapter or technical-stage entry for RC03 V4 source 92D1A3EC. Therefore the proposed stage cannot currently execute through the mandatory qualified entrypoint.",
+      "required_correction": "Implement one explicit experimental qualification adapter using the existing qualified controller architecture. The adapter must restrict the exact stage, source identity, launched-deck identity, mesh identity, finite reservation and permitted execution resources.",
+      "scope_limit": "This review authorizes isolated offline implementation and testing of the adapter. It does not authorize deployment, production allowlist modification, controller bypass or live submission."
+    },
+    {
+      "id": "ORCH55-A6-10",
+      "subject": "Trust-root ledger implementation",
+      "status": "CRITICAL_EXECUTION_BLOCKER",
+      "evidence_status": "REPORTED_ONLY",
+      "finding": "A documented ledger schema and successful offline model tests cannot prevent duplicate or unauthorized execution unless the actual qualified controller implements the corresponding transaction checks.",
+      "required_correction": "Reuse existing once-only reservation and execution-accounting infrastructure where applicable. Add the minimum experimental-stage binding support rather than creating a second independent canonical ledger.",
+      "acceptance_check": "Demonstrate rejection of consumed reservations, stale authorizations, modified package identities, copied predecessor receipts and ambiguous transaction replay using the actual proposed controller integration in an isolated test environment."
+    },
+    {
+      "id": "ORCH55-A6-11",
+      "subject": "Physical-element versus layered-element indexing",
+      "status": "HIGH_PRIORITY_ABI_UNCERTAINTY",
+      "evidence_status": "INFERRED",
+      "numerical_accounting": {
+        "physical_elements": 16335,
+        "reported_three_layer_total": 49005,
+        "reported_two_layer_total": 32670
+      },
+      "finding": "The reported counts are arithmetically consistent with three and two copies of the physical mesh, respectively. Neither count alone establishes which element identifiers enter the UEL state-publication routines.",
+      "required_correction": "Before native submission, inspect the exact deck element blocks and trace every relevant JTYPE, JELEM, physical-index transformation, PROPS(6), RL_MAXIDX update and code-45 publication predicate. Establish whether visualization elements participate in the relevant state indices and whether each active UEL label maps into the intended physical-index range.",
+      "acceptance_check": "Produce a complete full-mesh offline element-index inventory showing the actual minimum and maximum indices reached by each relevant element family, expected record counts, duplicates, missing indices and out-of-range values.",
+      "important_limitation": "A native datacheck may validate input processing, compilation and selected initialization behavior, but it must not be assumed to exercise accepted-increment commitment, final hold snapshot publication or every restart callback. If code-45 behavior cannot actually be observed during datacheck, assign its definitive test to the earliest native stage that genuinely invokes the relevant publication path."
+    },
+    {
+      "id": "ORCH55-A6-12",
+      "subject": "Stage-1 qualification versus physical C07 admissibility",
+      "status": "SEPARATE_GATES",
+      "finding": "A narrowly scoped native HOLD datacheck of the experimental restart framework can be scientifically useful before Agent 1 completes physical transfer qualification. However, this is valid only when explicitly classified as software and interface qualification rather than acceptance of the C07 mechanical state.",
+      "disposition": "Do not impose an unnecessary global dependency on Agent 1 for stage-1 software qualification. Preserve all Agent 1 operative-damage, committed-history and transfer-admissibility requirements before any physical hold or forward-propagation release."
+    },
+    {
+      "id": "ORCH55-A6-13",
+      "subject": "Avoiding indefinite offline development",
+      "status": "CONTINUE_WITH_FINITE_SCOPE",
+      "finding": "The latest evidence does not justify another generalized restart redesign or another speculative UEL variant. The remaining immediate blockers are concrete manifest, indexing and execution-controller implementation issues.",
+      "disposition": "Complete the minimum necessary integration in one bounded operation. The next subsequent review should address actual native stage-1 release readiness rather than repeat broad readiness investigations."
+    },
+    {
+      "id": "ORCH55-A6-14",
+      "subject": "Independent review limitation",
+      "status": "INSUFFICIENT_EVIDENCE_FOR_EXECUTION_RELEASE",
+      "evidence_status": "MISSING",
+      "finding": "The uploaded ORCH55 request was directly inspected. This review evaluates its reported artifact identities, numerical accounting, test outcomes and logical inconsistencies. The original repository source bytes, complete manifest contents, offline replay logs, live execution controller, canonical ledgers and HPC queue have not been independently retrieved or executed during this review. Therefore the reported readiness results are accepted for bounded advancement, not represented as independently reproduced native qualification."
+    }
+  ],
+  "stage1_authorization_disposition": {
+    "proposed_job_name": "c3_c07q_a1_s1_hold_dc",
+    "operation": "RC03_V4_ALT_A1_STAGE1_HOLD_DATACHECK",
+    "purpose": "Native Abaqus software, input-deck and experimental restart-interface qualification only.",
+    "source_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "original_stage1_manifest_sha256": "92C1B3596AEBE2711DD43346B8B5CA1E055826EDD65491BEE4D35D70F7D5BB9E",
+    "original_authorization_request_sha256": "5D583999C75E0BFE6BBC272154105ACE77BC768CC981E4BB1252289ACD948B17",
+    "original_request_disposition": "RETAIN_UNSUBMITTED_HISTORICAL_PROPOSAL",
+    "approved_in_principle": true,
+    "executable_authorization_granted": false,
+    "new_pbs_authorized": 0,
+    "proposed_future_execution_limits": {
+      "maximum_submissions": 1,
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "00:30:00",
+      "queue": "entry_imfdfkmq",
+      "mpi": false,
+      "smp": false,
+      "automatic_retries": 0,
+      "entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1"
+    },
+    "release_conditions": [
+      "Corrected stage-specific manifest with exact full launched-deck and canonical mesh hashes.",
+      "Reconciled and measurable stage-1 acceptance criteria.",
+      "Verified experimental qualification adapter.",
+      "Implemented and tested authenticated controller trust-root binding.",
+      "Once-only reservation and transaction handling demonstrated.",
+      "Full-mesh UEL element-index accounting completed.",
+      "Exact corrected package, controller revision and authorization identities available.",
+      "Separate independent execution-release decision bound to those exact corrected identities."
+    ],
+    "excluded_scope": [
+      "Stage 2 HOLD solve.",
+      "Stage 3 restart datacheck.",
+      "Stage 4 restart or forward solve.",
+      "Production UEL replacement.",
+      "Physical C07 qualification.",
+      "Consumption of the existing conditional C07 forward allowance.",
+      "Any duplicate B45K submission."
+    ]
+  },
+  "recommended_next_operation": {
+    "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2",
+    "classification": "OFFLINE_ONLY",
+    "priority": "CRITICAL_PATH",
+    "objective": "Close the specific remaining executable-package defects and produce one exact, independently reviewable stage-1 native qualification package without changing the experimental V4 UEL or duplicating production-controller infrastructure.",
+    "ownership": {
+      "agent_6": "Own experimental state ABI, stage-1 package, launched-deck inventory, acceptance criteria and native observables.",
+      "agent_3_or_existing_controller_owner": "Own the isolated qualified-controller adapter, trust-root implementation and transaction tests.",
+      "agent_1": "Continue ORCH54 operative damage-transfer and certified projection work independently.",
+      "agent_5": "Continue generalized campaign integration using the shared state and controller contracts.",
+      "active_orch_coordinator": "Resolve ownership, integrate evidence, preserve canonical records and obtain the exact next independent execution-release decision."
+    },
+    "inputs": [
+      "Reviewed commit 474d3a7df6a45f07d63a29b7b3a93284f5acf242.",
+      "Frozen experimental RC03 V4 source and full content anchor.",
+      "Original four-stage manifest index and stage-1 manifest.",
+      "Original stage-1 authorization request.",
+      "Exact hold-only launched deck.",
+      "Canonical C07 receiver mesh inventory.",
+      "Existing controller trust-root specification and nineteen-case negative-test matrix.",
+      "Existing qualified controller and once-only reservation infrastructure.",
+      "Committed-state ABI inventory and eleven-question native qualification matrix.",
+      "Current authenticated orchestration ownership and accounting records."
+    ],
+    "required_work": [
+      {
+        "id": "W01",
+        "task": "Correct the launched-deck binding.",
+        "completion_check": "Produce a versioned stage-1 manifest distinguishing source-model and launched-deck identities. Recompute the full hashes directly from immutable bytes. Preserve all historical manifests."
+      },
+      {
+        "id": "W02",
+        "task": "Instantiate the actual canonical mesh identity.",
+        "completion_check": "Replace all executable placeholders with independently recomputed full hashes. Demonstrate correspondence between the exact hold deck and canonical receiver inventory."
+      },
+      {
+        "id": "W03",
+        "task": "Close the layered-element indexing question offline.",
+        "completion_check": "Audit all 16335 physical elements and every associated relevant UEL element identifier. Document actual JTYPE-specific index ranges, record counts and code-45 implications. Do not assume that 49005 total layer entries means 49005 physical state records."
+      },
+      {
+        "id": "W04",
+        "task": "Reconcile stage acceptance definitions.",
+        "completion_check": "Resolve the four-versus-five-file discrepancy, instantiate AC1-5 and clarify AC3-6 in their relevant stage records. Identify which questions can genuinely be tested during datacheck and which require an accepted native increment."
+      },
+      {
+        "id": "W05",
+        "task": "Implement the minimum experimental qualification adapter.",
+        "completion_check": "Use a uniquely owned isolated controller revision. Permit only the exact proposed RC03 V4 stage-1 classification through the existing qualified entrypoint. Reject unauthorized stages, source identities and resources."
+      },
+      {
+        "id": "W06",
+        "task": "Implement authenticated trust-root and reservation binding.",
+        "completion_check": "Reuse existing transaction and ledger infrastructure. Bind the exact campaign, operation, source, deck, mesh, reservation, attempt and authorization. Demonstrate once-only accounting without writing production ledgers."
+      },
+      {
+        "id": "W07",
+        "task": "Exercise the actual proposed integration with offline positive and negative tests.",
+        "completion_check": "Run the existing nineteen-case matrix against the proposed real integration where applicable, plus the mandatory entrypoint and transaction tests below. Record actual commands, exit codes, test counts and evidence hashes."
+      },
+      {
+        "id": "W08",
+        "task": "Verify preservation and regressions.",
+        "completion_check": "Demonstrate that frozen CE8D5EDC, RC03 V4, protected job identities, existing authorization paths, previous reservations and unrelated Method A/Method C controller behavior remain unchanged."
+      },
+      {
+        "id": "W09",
+        "task": "Prepare one corrected stage-1 release package.",
+        "completion_check": "Provide the exact corrected manifest, package hash, source hash, launched-deck hash, mesh hash, proposed controller revision, reservation contract, preflight expectations, stage-specific acceptance criteria and rollback procedure. Leave the package unsubmitted."
+      }
+    ],
+    "mandatory_controller_tests": [
+      "Correctly bound authorized stage-1 fixture is accepted by the isolated verifier.",
+      "Unauthorized RC03 V4 fixture is refused.",
+      "Original source-model deck substituted for the hold-only launched deck is refused.",
+      "A one-byte launched-deck modification is refused.",
+      "Uninstantiated mesh hash is refused.",
+      "Wrong canonical mesh identity is refused.",
+      "Wrong experimental UEL source hash is refused.",
+      "Wrong content anchor is refused.",
+      "Copied or stale authorization is refused.",
+      "Self-consistent but unauthorized bundle is refused by the external trust root.",
+      "Consumed reservation is refused.",
+      "Ambiguous prior submission transaction cannot be automatically replayed.",
+      "Duplicate submission attempt is refused.",
+      "Stage 2, 3 or 4 substituted for stage 1 is refused.",
+      "Unauthorized CPU count, memory, queue or walltime is refused.",
+      "Missing required acceptance-contract artifacts are refused.",
+      "Unexpected predecessor requirement or invalid predecessor identity is refused where applicable.",
+      "Offline fixture receipt cannot satisfy a native predecessor receipt requirement.",
+      "Existing qualified production paths retain their previous verified behavior.",
+      "No offline test invokes live PBS submission or modifies canonical production ledgers."
+    ],
+    "required_outputs": [
+      "One corrected stage-1 manifest with a new explicit identity.",
+      "Full-mesh element-index and state-ABI closure report.",
+      "Corrected measurable stage acceptance contract.",
+      "One isolated experimental qualification adapter.",
+      "Concrete controller trust-root and reservation-binding implementation.",
+      "Executed positive and negative integration test results.",
+      "Existing-path regression and preservation results.",
+      "Controller deployment and rollback proposal.",
+      "Corrected unsubmitted stage-1 authorization request.",
+      "Machine-readable artifact manifest with complete SHA-256 identities.",
+      "Concise remaining-blocker report, if any."
+    ],
+    "completion_criteria": [
+      "V4-R-MC-01 and V4-R-MC-02 closed against exact execution-package bytes.",
+      "V4-R-MC-03 resolved through explicit measurable contract definitions.",
+      "V4-R-MC-04 preserved as documentary-only.",
+      "Actual proposed controller integration implements the required trust-root checks.",
+      "All mandatory positive and negative integration tests achieve their expected outcomes.",
+      "Full-mesh element-label accounting is reconciled or its exact remaining native-only uncertainty is documented.",
+      "No stage-1 criterion depends on a callback or accepted increment that datacheck cannot establish.",
+      "The original RC03 V4 source hash remains unchanged.",
+      "A complete stage-1-only release request is ready for independent review.",
+      "No physical execution or production deployment occurs within this offline operation."
+    ],
+    "execution_limits": {
+      "new_pbs_submissions": 0,
+      "new_datachecks": 0,
+      "native_abaqus_jobs": 0,
+      "automatic_retries": 0,
+      "production_deployments": 0,
+      "production_uel_modifications": 0,
+      "experimental_uel_source_modifications": 0,
+      "canonical_ledger_writes": 0,
+      "additional_pad_consumers": 0,
+      "isolated_controller_integration_packages": 1,
+      "corrected_stage1_release_packages": 1
+    },
+    "stopping_rule": "Complete one focused integration package. Do not repeat broad readiness reviews or introduce speculative additional UEL variants. If all executable-package prerequisites pass, submit the exact stage-1 release request through the existing independent review channel. If a concrete blocker remains, identify its precise failing test and minimum corrective operation. Continue other authorized research work throughout."
+  },
+  "parallel_research_continuation": {
+    "agent_1": "Continue C07_OPERATIVE_DAMAGE_TRANSFER_AND_CERTIFIED_PROJECTION_CLOSURE_V5 under ORCH54. Preserve the distinction between diagnostic transfer admissibility and operative phase-field enforcement.",
+    "agent_3": "Continue or assume ownership of the exact experimental controller integration through the existing qualified infrastructure. Do not create a competing execution path.",
+    "agent_4": "Continue authorized monitoring and result harvesting for the existing B45K job.",
+    "agent_5": "Continue generalized campaign backend implementation, including separate transfer, operative-state, hold and forward-release gates.",
+    "agent_6": "Complete the specific stage-1 package corrections and coordinate the execution adapter with the existing controller owner.",
+    "independent_framework_verification_owner": "Continue the previously authorized manufactured numerical verification package without duplicating Agent 1 implementation work.",
+    "coordinator": "Maintain completion-driven independent reviews. No global barrier between the native restart qualification, operative transfer correction, fixed-mesh reference and independent verification lanes.",
+    "autonomous_continuation_rule": "A completed review, completed subtask, committed package or blocked execution stage is not a reason to terminate the entire research loop. Execute already authorized offline work immediately. On completion, route the next admissible operation through the existing coordinator. Do not ask the owner to reauthorize work that is already within the granted scope."
+  },
+  "execution_accounting": {
+    "new_pbs_consumed_this_handoff": 0,
+    "new_pbs_authorized_this_review": 0,
+    "stage1_qualification_allowance_allocated": 0,
+    "stage1_proposed_future_allowance": 1,
+    "b45k_forward_allowance_consumed": 1,
+    "b45k_forward_allowance_remaining": 0,
+    "b45k_existing_job": "1428866.mmaster02",
+    "b45k_reported_queue_state": "Q",
+    "b45k_queue_state_verification": "REPORTED_ONLY",
+    "c07_forward_allowance_consumed": 0,
+    "c07_forward_allowance_remaining_conditional": 1,
+    "c07_forward_executable": false,
+    "automatic_retries": 0,
+    "historical_cumulative_cap": "REMOVED_ACCOUNTING_ONLY"
+  },
+  "preserved_identities": {
+    "production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "experimental_rc03_v4_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "experimental_rc03_v4_content_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "superseded_v3": "735722C8",
+    "rejected_must_not_run": "C1364CE1",
+    "protected_job": "1424916",
+    "protected_methods": [
+      "H15",
+      "HOLD_AT_V3",
+      "F1852 Method A"
+    ],
+    "registered_damage_tolerance": 1e-7,
+    "force_and_energy_acceptance_criteria": "UNCHANGED",
+    "uel_execution": "SERIAL_ONLY"
+  },
+  "do_not_do": [
+    "Do not submit stage 1 using the currently inconsistent manifest.",
+    "Do not interpret approval in principle as executable PBS authorization.",
+    "Do not authorize a package containing placeholder hashes.",
+    "Do not bind authorization to a source deck instead of the actual launched deck.",
+    "Do not reuse an offline fixture receipt hash as a native predecessor receipt.",
+    "Do not claim controller enforcement from a standalone specification test alone.",
+    "Do not create a competing canonical ledger.",
+    "Do not bypass scripts/hpc/Invoke-Mode1Execution.ps1.",
+    "Do not deploy the isolated controller correction before exact independent review.",
+    "Do not use direct qsub or automatic retries.",
+    "Do not assume datacheck proves accepted-increment commitment or hold-state publication.",
+    "Do not require Agent 1 physical acceptance before an otherwise admissible stage-1 software-only datacheck.",
+    "Do not permit physical hold or forward propagation without the applicable Agent 1 and Agent 6 gates.",
+    "Do not modify frozen production UEL CE8D5EDC.",
+    "Do not modify RC03 V4 to correct obsolete comments.",
+    "Do not create V5 or another restart source identity without a demonstrated executable defect.",
+    "Do not spend the existing conditional C07 forward allowance on experimental qualification.",
+    "Do not resubmit B45K job 1428866.mmaster02.",
+    "Do not repeat consumed C07 or B45K datachecks.",
+    "Do not relax registered damage, history, force or energy criteria.",
+    "Do not relabel TRIAL_PROXY as authentic committed history.",
+    "Do not introduce future-path-dependent refinement.",
+    "Do not create another PAD consumer or replay an ambiguous transaction.",
+    "Do not terminate the autonomous research loop merely because ORCH55 review is complete.",
+    "Do not request permission again for the offline implementation work granted here.",
+    "Do not declare complete fracture or master-goal completion."
+  ],
+  "next_instruction_to_antigravity": "CONTINUE IMMEDIATELY with A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2. Accept Agent 6's reported ORCH53 investigative completion and preserve RC03 V4 as the current experimental restart identity. Assign Agent 6 the corrected stage-1 manifest, actual launched-deck and mesh bindings, measurable acceptance criteria and full-mesh state-index audit. Assign the existing controller owner the minimum isolated experimental qualification adapter and concrete trust-root implementation. Reuse the qualified controller and existing reservation infrastructure rather than creating a parallel execution path. Execute the actual proposed integration tests and existing-path regressions. Resolve V4-R-MC-01/02/03 explicitly and preserve V4-R-MC-04 without source modification. Do not overstate what native datacheck can observe. Produce one corrected, exact, unsubmitted stage-1 authorization package for a single proposed serial HOLD datacheck with 1 CPU, 16 GB, 00:30:00 and queue entry_imfdfkmq. The proposed experiment is approved in principle, but executable authorization remains withheld until the corrected package and controller identities are reviewed. This offline operation grants zero PBS submissions, zero datachecks, zero deployments and zero canonical ledger writes. Continue Agent 1 V5, Agent 5 campaign integration, independent transfer verification and B45K monitoring concurrently. Do not terminate after receiving this response and do not request the owner's permission to begin already authorized work. On completion, immediately route the exact stage-1 release package or its demonstrated remaining blocker through the existing active coordinator. Preserve the master research goal OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "RC03 V4 offline behavior is reportedly reproducible, but native qualification remains blocked by inconsistent launched-deck identity, uninstantiated mesh identity, missing concrete controller admission and trust-root enforcement, incomplete acceptance-contract definitions and unresolved full-mesh state-index interpretation. Datacheck observability must be distinguished from accepted-increment publication and restart behavior.",
+    "expected_numerical_result": "One corrected exact stage-1 HOLD datacheck package with instantiated source, launched-deck and mesh hashes, reconciled full-mesh element-index accounting, measurable native acceptance criteria, implemented and offline-tested qualified-controller authentication and reservation bindings, preserved experimental and production UEL identities, and an independently reviewable stage-1-only execution-release request. Zero PBS submissions, zero datachecks, zero deployments and continued independent progress on operative damage transfer and other authorized Method C research lanes.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

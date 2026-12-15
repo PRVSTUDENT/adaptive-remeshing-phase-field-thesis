@@ -1,0 +1,47 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH55-20261215-001",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+ "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "iteration": 55,
+ "operation_id": "independent_review",
+ "reviewed_commit": "474d3a7df6a45f07d63a29b7b3a93284f5acf242",
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "review_type": "A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_REVIEW",
+ "evidence_summary": {
+  "readiness_closure": "Agent 6 completed A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_V1 (ORCH53). 12/12 required-work items closed; offline only; 0 PBS/datachecks/deployments/PAD. A6_V4_READINESS_ARTIFACT_MANIFEST_V1.json sha BBD35C6CEC93A8CC90DB350886202FF1D2BB6E7F3870499A025A680497830C64; REPORT.md 436850E0...; ARTIFACT_IDENTITY_RECOMPUTATION 1131B503... (28/28 manifest entries + 6 preserved identities reconciled); SOURCE_DIFF_VERIFICATION A42367DA... (V3->V4 and CE8D5EDC->V4 diffs reproduced byte-for-byte; 0 undeclared units; 0 frozen literals lost).",
+  "replay": "Independent replay of V4 offline suite: 12 PASS / 0 FAIL / 1 DECLARED, identical to frozen record (OFFLINE_REPLAY_RESULTS 3AB8E6BE..., RECEIPT 9C27D5D1..., LOG 2AF40DBC..., REPLAY_FROZEN_DIFF 6C2AC83F0766695ABBDFA92E6AB0EC485095251AF615D79BC9B956C37ECE6978). Toolchain MinGW-W64 gfortran/gcc 13.2.0; Python 3.13.5; command and cwd recorded. 4 normalized value differences all one class: receipt sha256 embeds dir=<GETOUTDIR>/snapshot_path (run-local); binary snapshot reproduces (400DE279...); consequence: native receipt_sha256 must come from actual predecessor run, offline fixture value 13F4DF0B... must never be pinned.",
+  "trust_root_negative_tests": "Controller trust-root contract (31540591...) with 10 bindings + T0-T5 checks + ledger schema; offline negative matrix 0F828D2A...: 19 cases (2 accept, 17 refuse), 0 failed. COMMITTED_STATE_ABI_INVENTORY 045A6722... (JTYPE 1/2/3/4 complete, tri+quad). NATIVE_QUESTION_STAGE_MAP 86D96EE0... (11 questions -> earliest stage, logged observable, exact AC, fail-closed disposition). GATES_FALLBACK_AND_IDENTITY_VERIFICATION C388B8AF... (publication/forward-activation gate; 8 anchored no-silent-fallback checks; same V4 identity across stages; no cycle-specific branch). FREEZE_PRESERVATION 71AAC8A2....",
+  "stage1_authorization_request": "A6_V4_READINESS_STAGE1_AUTHORIZATION_REQUEST_V1.json sha 5D583999C75E0BFE6BBC272154105ACE77BC768CC981E4BB1252289ACD948B17 — submitted:false; pbs_authorized_by_this_record:0. Requests ONE once-only authorization for STAGE 1 ONLY (c3_c07q_a1_s1_hold_dc, HOLD datacheck, manifest 92C1B359...): 1 CPU serial (no MPI/SMP), 16 GB, walltime 00:30:00, queue entry_imfdfkmq, only via scripts/hpc/Invoke-Mode1Execution.ps1; exact package hashes; 7 prerequisites with honest satisfied/not-satisfied status; AC1-1..AC1-5 instantiated with measurable values; 5 supplementary measurements.",
+  "material_discrepancies": "V4-R-MC-01: every manifest's descriptor deck_sha256 is 68489522... (source C07 deck) while all four launch lines use hold-only deck 64450983... (model data byte-identical; model region 4AC5FE36...); controller must bind launched bytes (negative test N13). V4-R-MC-02: mesh_sha256 is an uninstantiated placeholder '<canonical mesh inventory sha256>' in all manifests; offline matrix used synthetic 'AB'*32; controller must instantiate A53C80B5... (N12); real 16,335-element binding untested offline. V4-R-MC-03 documentary: records say five contract files but list four (AC1-5, AC3-6, P5, Q5, prohibitions); AC1-5/AC3-6 unmeasurable as written. V4-R-MC-04: header retains two V3-era comment lines (66, 73); not modified (cosmetic edit would create new identity).",
+  "blockers": "(1) scripts/hpc/mode1_execution_gate.py (A859659A..., untouched) has NO adapter or technical_stage entry admitting 92D1A3EC -> qualified controller cannot launch this package; (2) trust-root ledger specified and offline-tested but not implemented; (3) no launch authorized (each stage needs fresh finite once-only decision). Open question: reviewed mesh inventory's layer counts sum 49,005 (3*16335) while record rule implies 32,670 element ids; if three-layer reading holds, RL_MAXIDX would exceed nphys and FRESH publication refuses with code 45 (answered natively/free by stage 1, criterion S1). ORCH48-C07-01 Agent 1 remains physical-release blocker but does not block software-qualification datacheck (NOT CLAIMED).",
+  "live_state": "B45K job 1428866.mmaster02 still Q. Agent 1 V5 (operative damage transfer) running. 0 PBS consumed this handoff. Master goal OPEN."
+ },
+ "execution_accounting": {
+  "new_pbs_consumed_this_handoff": 0,
+  "b45k_forward_allowance_consumed": 1,
+  "c07_forward_allowance_consumed": 0,
+  "automatic_retries": 0
+ },
+ "preserved_constraints": {
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED",
+  "H15": "UNCHANGED",
+  "serial_only": true
+ },
+ "request": "Independent review of Agent 6's RC-03 V4 native-qualification readiness closure and its unsubmitted stage-1 (HOLD datacheck) authorization request, including disposition of the material manifest-binding discrepancies V4-R-MC-01/02 and the identified controller-gate/trust-root blockers. Decision requested: whether to authorize the single stage-1 HOLD datacheck (1 CPU/16 GB/00:30/entry_imfdfkmq, via Invoke-Mode1Execution.ps1) after required manifest/controller corrections, or direct a bounded offline correction first. No new PBS consumed this handoff. Master goal OPEN.",
+ "research_contract": {
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase3_forward_propagation",
+  "numerical_uncertainty": "Whether the RC-03 V4 offline readiness package and stage-1 HOLD datacheck authorization request are complete and admissible for a single native qualification stage, and how the material manifest-binding discrepancies (V4-R-MC-01/02) and absent controller adapter/trust-root ledger must be resolved before any launch.",
+  "expected_numerical_result": "Reviewer decision on the readiness closure and stage-1 HOLD datacheck authorization (or bounded offline correction instructions), plus disposition of V4-R-MC-01..04 and the controller-gate blocker; no PBS execution other than a specifically authorized single stage-1 job.",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "PLANNED"
+ }
+}
