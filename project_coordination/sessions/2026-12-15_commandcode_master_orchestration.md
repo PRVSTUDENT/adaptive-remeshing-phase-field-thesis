@@ -28,3 +28,35 @@ HARVEST_SCRIPT_AUDIT.json: extract_forward_solve.py:8 `severed = term[4] < 0.05 
 ## Bridge / next
 No bridge transaction published this pass (bridge free; evidence packages gathered). Next: one serialized orchestration handoff via guarded publisher summarising all four tracks + exact proposed next operations (C07 DC after controller acceptance; F11 solve after runtime acceptance; B45K stays queued).
 Nothing deleted or overwritten; all subagent writes confined to their assigned dirs.
+
+
+## ORCH49 -> ORCH50 cycle (2026-12-15 afternoon)
+
+### ORCH49 (APPROVE, HND-C22R-ORCH49-20261215-001)
+- Approved the exact 4-file B45K standalone SOLVE controller deployment and compilation of the genuine dependency review record.
+- Source commit d933832d...; deployment diff 4CE9CFFE...; deployable files index 36DC1E3D....
+
+### Executed B45K_STANDALONE_SOLVE_V3_CONTROLLED_DEPLOYMENT_AND_EXISTING_RELEASE_V1
+- Baselines verified + backed up byte-identical; deployed exact 4 files and re-hashed:
+  mode1_execution_gate.py A859659A..., preflight_package49_authorization.py 53763DC7...,
+  Submit-Mode1Batch.ps1 73982C55..., case3_standalone_solve_binding.py D0F757A8... (new).
+  Receipt B45K_STANDALONE_SOLVE_V3_DEPLOYMENT_RECEIPT.json B922B77B.... Commit 8a06d3edb.
+- Compiled genuine dependency review record B45K_STANDALONE_SOLVE_SCIENTIFIC_REVIEW.json FBE56D67...
+  (compiler=coordinator; reviewer=ChatGPT via HND-C22R-B45KOUT-20261215-001).
+- Staged 7 new files to /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1 (hashes verified).
+- VerifyOnly: TECHNICAL_PREFLIGHT_PASS: datachecks=EXTERNAL_PREDECESSOR_ACCEPTED.
+- Submitted once via scripts/hpc/Invoke-Mode1Execution.ps1: PBS 1428866.mmaster02 (reservation
+  RES-M1C3-N2-C1473DC70A94-C3_B45K_RIKS_SOLVE; 1 CPU/16GB/8h/0 retries). Status: Q (normal_imfdfkmq; placement constraint reported).
+- Post-deployment checks: py_compile PASS, PS parse PASS, gate validate_manifest PASS (key c1473dc7..., pin key B45K).
+  P1_F11 binding characterization test updated (2 pass; generic F11 still unregistered).
+  Disclosed non-blocking regression: 2 legacy package312 tests expect RuntimeError, v3 preflight adds duplicate require()
+  raising ValueError. No byte changes permitted while approved bytes are in use.
+
+### ORCH50 (APPROVE, HND-C22R-ORCH50-20261215-001)
+- B45K deployment/submission accepted (REPORTED_ONLY); monitor/harvest 1428866 only; no additional B45K submission.
+- C07: rejected current physical release; approved OFFLINE constrained common-coordinate transfer correction
+  C07_CONSTRAINED_COMMON_COORDINATE_TRANSFER_CORRECTION_V4 (Agent 1, dispatched bg-19-64b7510d).
+- Agent 3: approved isolated offline preparation for duplicate require() exception-contract regression (dispatched bg-20-7bb843b4); no deployment.
+- Agent 6: continue ALT-A1 restart hardening (bg-17-860745b7 running).
+- Agent 2: defer factorial PBS submissions; retain offline readiness only.
+- Thesis: use C02-C06 pack for Dec 17 draft; master goal OPEN; 0 new PBS authorized.
