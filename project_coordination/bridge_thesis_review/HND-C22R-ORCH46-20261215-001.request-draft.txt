@@ -1,0 +1,50 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH46-20261215-001",
+ "evidence_summary": {
+  "agent1_elem39443": "C07_ELEMENT_39443_DISPOSITION.json (sha 18C2427DDD60B4E6FC78BE9B8C3CCC6090E2B1082204206B24C295D13545801E): datacheck element 39443 = UMATELEM_QUAD (CPE4, connectivity 793,792,12231,9920) = layer-3 companion of physical quad 6773; centroid (30.671, 59.593), area 1.54293, aspect 2.440, centre detJ 0.38573, corner detJ min 0.26192, angles 40.87-125.93. Abaqus metric reproduced: min acute Jacobian-column angle at 2x2 Gauss points 44.968253 deg (warning 44.9683); unique quad below 45 deg among 15,938 (deficit 0.0317 deg); all 397 tris pass. No registered hard criterion violated (no negative detJ/zero area; aspect <= 3.726); warning is advisory only. 12 warnings total: 1 distorted element, 8 element-output-not-supported, 1 NLGEOM=NO RIKS advisory, 2 inactive DOF 1 on node 999999 (RP coupled only via DOF 2). Disposition: QUANTIFIED_ADVISORY_WARNING_ONLY_NO_REGISTERED_HARD_CRITERION_VIOLATED; reviewer acceptance of advisory warning requested.",
+  "agent1_hold_gate": "C07_HOLD_GATE_FEASIBILITY.json (sha 1A3ED577CC5CD3D13DF98F3B6D7F6B41338E1853A17568947253848C2531C976): existing pre-advancement hold-gate enforcement ABSENT (both steps in one deck, single abaqus call; acceptance state machine runs only after completion; no hold-gate/restart mechanism in scripts/hpc). Frozen UEL CE8D5EDC: H reload only under KSTEP=1 .AND. KINC<=1 (L248-262), COMMON state not restart-persistent, UEXTERNALDB LOP=0 zeroes arrays -> true *RESTART, READ continuation unsupported; cold-start *INITIAL CONDITIONS reinitialisation only. Proposal C07_SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1_PROPOSAL.json (sha 40D4DFA36BF9056F06537516E900B0CF0AA1BC2FD63E7D9F279849F4FB7907CF): hold-only deck = immutable C07 deck lines 1-114496 retained, lines 114497-114513 deleted (17-line Step-2 block), hypothetical sha 94A16E6F...; continuation job = same deck with IC block lines 65420-114425 replaced by hold-terminal state (identical mesh -> exact identity); disclosed limitation: continuation repeats the fixed-load hold as idempotent cold-start re-equilibration; genuine enforcement is the job boundary. Accounting if later authorized: 4 PBS (2 DC + 2 SOLVE); 0 now. Agent 6 is independently running the ORCH43 in-process-hold-gate / restart-variant comparison (may change the preferred architecture).",
+  "agent1_transfer_audit": "C07_CURRENT_TRANSFER_AUDIT.json (sha 4943CADB68DC2F7ACD9C2D8E9542DFF9C8E71251617A315440DB1944277D0D15): instrumented reimplementation of transfer_nodal_fields / transfer_gp_history(convex_clamp) / IC layout regenerates the immutable C07 *INITIAL CONDITIONS block byte-identically (16,335 records x 18 SVARs = 294,030 values; max diff 4.985e-6). Coverage: 16,364/16,364 nodes and 63,752/63,752 quad GPs contained, 396/397 tri centroid history points contained -> 1/64,149 history point unmapped (tri 16256 centroid (10.53566, 69.99900) h=0.0; fraction 6.1218e-5, the single all-zero-history element). Bounds: nodal d [3.056e-8, 0.9999506], 0 out-of-bounds; d_elem_avg [1.899e-7, 0.9980763]; h [0, 229.899765] MPa. Nodal damage pointwise vs donor interpolation: min dd 0.0, 0 violations below -1e-7. Element-average damage vs donor field at same physical coordinate: NOT PASS at 1e-7 (min dd -0.07942 vs interpolated donor nodal; 5,472/16,335 below -1e-7; worst element 14017 at (12.958, 70.112); vs containing donor element nodal mean min -0.19964; attributed to element averaging/remesh smoothing in high-gradient wake elements, not lowering at any receiver node). GP history within containing donor element GP range PASS (0 below min/above max); vs raw GP-shape bilinear interpolation convex_clamp lowered 6,460/64,149 (min -39.798 MPa) and raised 6,551, all within containing donor element range. Historical L01 numbers (C22 -0.01758, C23->C25 -0.0972) explicitly NOT the current transition.",
+  "hashes": {
+   "a1_elem39443": "18C2427DDD60B4E6FC78BE9B8C3CCC6090E2B1082204206B24C295D13545801E",
+   "a1_hold_feasibility": "1A3ED577CC5CD3D13DF98F3B6D7F6B41338E1853A17568947253848C2531C976",
+   "a1_hold_proposal": "40D4DFA36BF9056F06537516E900B0CF0AA1BC2FD63E7D9F279849F4FB7907CF",
+   "a1_script": "E854537B2228552AFA64E2B4B2B522480F70CD522391BC96FE7B6C6484156762",
+   "a1_transfer_audit": "4943CADB68DC2F7ACD9C2D8E9542DFF9C8E71251617A315440DB1944277D0D15"
+  },
+  "pinned_base": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/5bcafba926c4edbf8f518e652bbf4bf72d02805f/",
+  "state": "0 PBS consumed in this handoff. Agents 3 (B45K pin closure v3), 4 (B45K V3 manifest handoff), 5 (state ABI + backend v5) and 6 (hold gate vs restart variant) are running in parallel; ORCH45 (B45K standalone SOLVE pin closure task) previously returned INSUFFICIENT_EVIDENCE because the Agent 3 package pinned C07 only."
+ },
+ "execution_accounting": {
+  "automatic_retries": 0,
+  "b45k_forward_allowance_consumed": 0,
+  "c07_forward_allowance_consumed": 0,
+  "new_pbs_consumed_this_handoff": 0
+ },
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "iteration": 46,
+ "operation_id": "independent_review",
+ "preserved_constraints": {
+  "H15": "UNCHANGED",
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED"
+ },
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Decision B on the Agent 1 current C06-to-C07 transfer audit (adjudicate the element-average-damage and raw-GP-interpolation history comparisons against the registered 1e-7 no-healing tolerance; confirm whether the current transition is admissible or requires a documented interpretation/exception), acceptance of the element-39443 advisory disposition and the 1 unmapped tri history point, and determine the hold-gate architecture given frozen-UEL cold-start reinitialisation (vs the running Agent 6 comparison). No PBS requested. Master goal OPEN.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Decision B on the C07 current-transition transfer audit (including adjudication of element-avg/raw-GP comparisons at the registered 1e-7 tolerance), acceptance of the element-39443 advisory disposition, and confirmation of the hold-gate route given frozen-UEL cold-start reinitialisation (vs Agent 6's parallel restart-variant investigation). No PBS requested.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "Agent 1 completed the current C06-to-C07 pointwise transfer audit: nodal no-healing PASS (0 violations), element-average damage and raw-GP-interpolation history show local decreases beyond 1e-7 (quantified; requires adjudication); 1/64149 tri history point unmapped (h=0; tri 16256); element 39443 advisory only; no existing pre-advancement hold-gate enforcement; frozen CE8D5EDC supports only cold-start *INITIAL CONDITIONS re-initialisation, not Abaqus *RESTART.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "AGENT1_C07_CURRENT_TRANSFER_AND_HOLD_GATE_RESULTS",
+ "reviewed_commit": "5bcafba926c4edbf8f518e652bbf4bf72d02805f",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1"
+}
