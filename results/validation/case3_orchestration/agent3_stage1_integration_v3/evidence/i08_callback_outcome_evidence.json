@@ -1,0 +1,56 @@
+{
+  "detail": {
+    "evidence_label": "SYNTHETIC_OFFLINE_EVIDENCE_ONLY__NOT_NATIVE_ABAQUS_OUTPUT",
+    "outcomes": {
+      "FAIL": {
+        "classification": {
+          "authenticated": false,
+          "outcome": "FAIL",
+          "reason": "fatal error or user-subroutine refusal in datacheck output"
+        },
+        "classification_ok": true,
+        "controller_recorded_decision": "FAIL",
+        "controller_stage1_pass_recorded": false,
+        "expect_stage1_pass_recorded": false,
+        "expected_outcome": "FAIL",
+        "not_treated_as_authenticated": true
+      },
+      "NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED": {
+        "classification": {
+          "authenticated": false,
+          "outcome": "NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED",
+          "reason": "UEXTERNALDB was not invoked during the datacheck; mode authentication is NOT VERIFIED at stage 1"
+        },
+        "classification_ok": true,
+        "controller_recorded_decision": "FAIL",
+        "controller_stage1_pass_recorded": false,
+        "expect_stage1_pass_recorded": false,
+        "expected_outcome": "NOT_OBSERVABLE_UEXTERNALDB_NOT_INVOKED",
+        "not_treated_as_authenticated": true
+      },
+      "PASS_OBSERVED": {
+        "classification": {
+          "authenticated": true,
+          "outcome": "PASS_OBSERVED",
+          "reason": "UEXTERNALDB invoked with the authenticated descriptor binding"
+        },
+        "classification_ok": true,
+        "controller_recorded_decision": "PASS",
+        "controller_stage1_pass_recorded": true,
+        "expect_stage1_pass_recorded": true,
+        "expected_outcome": "PASS_OBSERVED",
+        "not_treated_as_authenticated": true
+      }
+    },
+    "unobserved_callback_blocks_stage_release": {
+      "ok": true,
+      "reasons": [
+        "T4: stage 2 has no controller-recorded PASS receipt; stage 3 may not be released",
+        "T5: no controller-recorded accepted hold publication to bind to"
+      ]
+    }
+  },
+  "evidence_label": "SYNTHETIC_OFFLINE_EVIDENCE_ONLY__NOT_NATIVE_ABAQUS_OUTPUT",
+  "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+  "record": "RC03_V4_STAGE1_CALLBACK_OUTCOME_EVIDENCE_V1"
+}

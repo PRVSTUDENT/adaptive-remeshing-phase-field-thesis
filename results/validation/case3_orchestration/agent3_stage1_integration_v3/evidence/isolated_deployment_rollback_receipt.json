@@ -1,0 +1,105 @@
+{
+  "detail": {
+    "accounting_after_deploy": {
+      "allowances_b45k_c07_count": 1,
+      "allowances_b45k_c07_sha256": "455FC7BFF8B31F39201B24E3CD78F0A3C97AC9CAAB47D816D545A18857354AA3",
+      "ledger_batches_b45k_c07_count": 1,
+      "ledger_batches_b45k_c07_sha256": "369352E825920735847BB3DFDBE8B12AE646175FCC7BC7AFF583C83C0B12FB27",
+      "named_jobs_b45k_c07_count": 3,
+      "named_jobs_b45k_c07_sha256": "A9E80E874D598220E90949A61B2C8CA20ED64EB18F98AAC73B43C186A8C29DB7",
+      "submissions_b45k_c07_count": 1,
+      "submissions_b45k_c07_sha256": "5BED334E0337E5C19CFD5B450E0DAD7B2500E6716224C875D844278F05BAED67"
+    },
+    "accounting_after_rollback": {
+      "allowances_b45k_c07_count": 1,
+      "allowances_b45k_c07_sha256": "455FC7BFF8B31F39201B24E3CD78F0A3C97AC9CAAB47D816D545A18857354AA3",
+      "ledger_batches_b45k_c07_count": 1,
+      "ledger_batches_b45k_c07_sha256": "369352E825920735847BB3DFDBE8B12AE646175FCC7BC7AFF583C83C0B12FB27",
+      "named_jobs_b45k_c07_count": 3,
+      "named_jobs_b45k_c07_sha256": "A9E80E874D598220E90949A61B2C8CA20ED64EB18F98AAC73B43C186A8C29DB7",
+      "submissions_b45k_c07_count": 1,
+      "submissions_b45k_c07_sha256": "5BED334E0337E5C19CFD5B450E0DAD7B2500E6716224C875D844278F05BAED67"
+    },
+    "accounting_before": {
+      "allowances_b45k_c07_count": 1,
+      "allowances_b45k_c07_sha256": "455FC7BFF8B31F39201B24E3CD78F0A3C97AC9CAAB47D816D545A18857354AA3",
+      "ledger_batches_b45k_c07_count": 1,
+      "ledger_batches_b45k_c07_sha256": "369352E825920735847BB3DFDBE8B12AE646175FCC7BC7AFF583C83C0B12FB27",
+      "named_jobs_b45k_c07_count": 3,
+      "named_jobs_b45k_c07_sha256": "A9E80E874D598220E90949A61B2C8CA20ED64EB18F98AAC73B43C186A8C29DB7",
+      "submissions_b45k_c07_count": 1,
+      "submissions_b45k_c07_sha256": "5BED334E0337E5C19CFD5B450E0DAD7B2500E6716224C875D844278F05BAED67"
+    },
+    "baseline": {
+      "scripts/hpc/Submit-Mode1Batch.ps1": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063",
+      "scripts/hpc/mode1_execution_gate.py": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+      "scripts/hpc/preflight_package49_authorization.py": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+      "scripts/hpc/rc03v4_stage1_trust_root.py": null
+    },
+    "behavior": {
+      "deployed_gate_accepts_canonical_manifest": true,
+      "pins_parity_gate_vs_baseline_prod": true,
+      "predicate_outcome_B45K": {
+        "baseline": "ok",
+        "baseline_detail": "('B45K', {'adapter': 'mode1-qualified-batch-v2', 'job_kind': 'SOLVE', 'job_id': 'C3_B45K_RIKS_SOLVE', 'operation_id': 'B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V1', 'campaign_id': 'CASE3_FIXED_MESH_RIK",
+        "deployed": "ok"
+      },
+      "predicate_outcome_C07": {
+        "baseline": "error",
+        "baseline_detail": "Standalone SOLVE verifier source hash differs from the pinned verifier",
+        "deployed": "error"
+      },
+      "predicate_parity_after_deployment": {
+        "B45K": true,
+        "C07": true
+      },
+      "trust_root_constants_match_baseline": true
+    },
+    "checks": {
+      "baseline_three_files_replaced_on_deploy": true,
+      "deployed_bytes_equal_candidates": true,
+      "deployed_controller_accepts_canonical_manifest": true,
+      "deployed_pins_parity_with_baseline": true,
+      "deployed_predicates_preserved": true,
+      "deployment_preserves_b45k_c07_accounting": true,
+      "deployment_touches_no_ledger": true,
+      "production_files_never_touched": true,
+      "rollback_preserves_b45k_c07_accounting": true,
+      "rollback_removes_new_trust_root": true,
+      "rollback_restores_baseline_bytes_exact": true,
+      "rollback_touches_no_ledger": true
+    },
+    "deployed": {
+      "scripts/hpc/Submit-Mode1Batch.ps1": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+      "scripts/hpc/mode1_execution_gate.py": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+      "scripts/hpc/preflight_package49_authorization.py": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+      "scripts/hpc/rc03v4_stage1_trust_root.py": "A114B44B85D97B0D9C9348014A0604F4711D1A622D307ECE730C362F8D9C2DE4"
+    },
+    "ledger_after_deploy": {
+      "project_coordination/HPC_JOB_LEDGER.csv": "909040854002DC4A65490DD02D9EC48A03363DA7FE70513AA7EA7CB2DFA8088E",
+      "project_coordination/MODE1_BATCH_SUBMISSIONS.json": "0033BA6DA3A217626FF53F418B33713F62F547BEDDCF7EC02F1B18692099BA4A",
+      "project_coordination/MODE1_EXECUTION_LEDGER.json": "B427B399604808F82C2826C53877E78A54194E3118D54626A73B736DD91E63B8"
+    },
+    "ledger_after_rollback": {
+      "project_coordination/HPC_JOB_LEDGER.csv": "909040854002DC4A65490DD02D9EC48A03363DA7FE70513AA7EA7CB2DFA8088E",
+      "project_coordination/MODE1_BATCH_SUBMISSIONS.json": "0033BA6DA3A217626FF53F418B33713F62F547BEDDCF7EC02F1B18692099BA4A",
+      "project_coordination/MODE1_EXECUTION_LEDGER.json": "B427B399604808F82C2826C53877E78A54194E3118D54626A73B736DD91E63B8"
+    },
+    "ledger_before": {
+      "project_coordination/HPC_JOB_LEDGER.csv": "909040854002DC4A65490DD02D9EC48A03363DA7FE70513AA7EA7CB2DFA8088E",
+      "project_coordination/MODE1_BATCH_SUBMISSIONS.json": "0033BA6DA3A217626FF53F418B33713F62F547BEDDCF7EC02F1B18692099BA4A",
+      "project_coordination/MODE1_EXECUTION_LEDGER.json": "B427B399604808F82C2826C53877E78A54194E3118D54626A73B736DD91E63B8"
+    },
+    "rolled_back": {
+      "scripts/hpc/Submit-Mode1Batch.ps1": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063",
+      "scripts/hpc/mode1_execution_gate.py": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+      "scripts/hpc/preflight_package49_authorization.py": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+      "scripts/hpc/rc03v4_stage1_trust_root.py": null
+    }
+  },
+  "isolated_filesystem_only": true,
+  "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+  "production_deployment_performed": false,
+  "record": "RC03_V4_STAGE1_ISOLATED_DEPLOYMENT_ROLLBACK_RECEIPT_V1",
+  "verdict": "PASS"
+}

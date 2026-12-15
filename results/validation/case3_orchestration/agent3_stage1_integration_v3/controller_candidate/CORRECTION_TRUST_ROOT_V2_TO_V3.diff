@@ -1,0 +1,277 @@
+--- a/scripts/hpc/rc03v4_stage1_trust_root.py (V2 candidate 8E820D33)
++++ b/scripts/hpc/rc03v4_stage1_trust_root.py (V3 candidate)
+@@ -87,6 +87,52 @@
+ # Four controller-written contract files (contract file set fixed at four).
+ CONTRACT_FILES = ['cb_exec_mode_v3.txt', 'cb_exec_mode_v3.sha256',
+                   'cb_attempt_auth_v1.txt', 'cb_attempt_auth_v1.sha256']
++
++# ---------------------------------------------------------------------------
++# ORCH56 INTEGRATION CORRECTION (operation
++# A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3,
++# HND-C22R-ORCH56-20261215-001 ORCH56-INT-06).
++# Exact offline PBS contract for the single stage-1 HOLD datacheck.  The Abaqus
++# invocation argv is pinned exactly and MUST carry the explicit `datacheck`
++# argument on the pinned hold-only input and pinned RC03 V4 source with cpus=1
++# and 16 gb memory.  A mechanical solve or a restart cannot be substituted by
++# changing any argument: any deviation from the pinned argv is refused
++# fail-closed before a reservation or contract-file emission can occur.
++# ---------------------------------------------------------------------------
++STAGE1_PBS_RUN_DIR = '/scratchtemp/pr21vyci/runs/mode1_a6_v4_stage1'
++STAGE1_PBS_INPUT = 'PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp'
++STAGE1_PBS_SOURCE = 'f42_mixed_uel_restart_aware_rc03_v4.for'
++STAGE1_PBS_ABAQUS_ARGV = [
++    'abaqus',
++    'job=' + STAGE_JOB[1],
++    'input=' + STAGE1_PBS_INPUT,
++    'user=' + STAGE1_PBS_SOURCE,
++    'cpus=1',
++    'memory=16 gb',
++    'datacheck',
++    'interactive',
++]
++STAGE1_PBS_REQUIRED_LINES = [
++    '#PBS -N ' + STAGE_JOB[1],
++    '#PBS -q entry_imfdfkmq',
++    '#PBS -l select=1:ncpus=1:mem=16gb',
++    '#PBS -l walltime=00:30:00',
++    '#PBS -r n',
++    '#PBS -m abe',
++    'set -euo pipefail',
++    'cd "${RUN_DIR}"',
++    'notification_load_config',
++    'notification_install_terminal_trap',
++    'notify_start',
++    'module load gcc/11.4.0 intel/2024.2.0 abaqus/2023',
++    'command -v ifort',
++    HOLD_DECK_SHA.lower(),
++    UEL_SHA.lower(),
++]
++STAGE1_PBS_FORBIDDEN_ARGV_TOKENS = (
++    'restart', 'recover', 'continue', 'oldjob', 'convert', 'resume',
++    'solve', 'datacheck=OFF', 'no_datacheck', 'oldjob=',
++)
+ PREDECESSOR_FILES = ['cb_committed_state_v2.bin', 'cb_hold_receipt_v2.manifest']
+ PREDECESSOR_REQUIREMENT_KEY = 'external_predecessor_required'
+ 
+@@ -512,6 +558,28 @@
+ # ---------------------------------------------------------------------------
+ # stage-1 manifest contract validation (fail-closed)
+ # ---------------------------------------------------------------------------
++def _stage1_identity_values(candidates, label, upper=False):
++    """ORCH56-INT-08: every populated duplicate representation must agree.
++
++    A single canonical value is accepted only when all populated flat fields and
++    documented nested provenance aliases carry the same value.  Any missing or
++    disagreeing representation is refused fail-closed.
++    """
++    values = []
++    for value in candidates:
++        if value is None:
++            continue
++        text = str(value).strip()
++        if not text:
++            continue
++        values.append(text.upper() if upper else text)
++    require(values, 'RC03 V4 stage-1 missing ' + label)
++    require(len(set(values)) == 1,
++            'RC03 V4 stage-1 conflicting ' + label + ' representations refused: '
++            + repr(sorted(set(values))))
++    return values[0]
++
++
+ def resolve_stage1_binding_fields(batch):
+     """Resolve exact stage-1 binding identities from the manifest.
+ 
+@@ -519,28 +587,110 @@
+     fixtures/STAGE1_MANIFEST_EXPECTED_BINDINGS_V2.json.  Documented aliases
+     from the historical A6 stage-1 manifest schema are resolved to the same
+     exact values; placeholders and substituted identities are never accepted.
++
++    ORCH56-INT-08: every populated duplicate representation (preferred flat
++    field and every documented nested provenance alias) is compared against ONE
++    canonical value; any disagreement is refused fail-closed.  Campaign
++    identity, execution-operation identity and package-preparation provenance
++    remain distinct (ORCH56-INT-02): prepared_by_operation is treated as the
++    execution operation only when no explicit operation representation exists.
+     """
+     exp = batch.get('experimental_identity') or {}
+     c07 = batch.get('c07_receiver_mesh') or {}
+     inp = batch.get('input_identity') or {}
+     hold = inp.get('hold_only_deck') or {}
+-    campaign = batch.get('campaign_id') or batch.get('campaign') or batch.get('operation_id')
+-    operation = (batch.get('operation_id') if str(batch.get('operation_id') or '') == OPERATION
+-                 else (batch.get('operation') or batch.get('prepared_by_operation')))
++    launched = inp.get('launched_input_deck') or {}
++    source_model = inp.get('source_model_deck') or {}
++    hold_uel = inp.get('hold_uel') or {}
++    operation_id = str(batch.get('operation_id') or '')
++    campaign = _stage1_identity_values([
++        batch.get('campaign_id'),
++        batch.get('campaign'),
++        batch.get('operation_id') if operation_id.upper() == CAMPAIGN else None,
++    ], 'campaign identity')
++    operation_values = []
++    if operation_id.upper() == OPERATION:
++        operation_values.append(batch.get('operation_id'))
++    if batch.get('operation'):
++        operation_values.append(batch.get('operation'))
++    if not operation_values:
++        operation_values.append(batch.get('prepared_by_operation'))
++    elif str(batch.get('prepared_by_operation') or '').upper() == OPERATION:
++        operation_values.append(batch.get('prepared_by_operation'))
++    operation = _stage1_identity_values(operation_values, 'operation identity')
+     return {
+         'campaign': campaign,
+         'operation': operation,
+-        'stage_job_name': batch.get('stage_job_name') or batch.get('job_name'),
+-        'uel_sha256': batch.get('uel_sha256') or exp.get('sha256'),
+-        'uel_content_anchor_sha256': batch.get('uel_content_anchor_sha256')
+-        or exp.get('uel_anchor_sha256'),
+-        'source_model_deck_sha256': batch.get('source_model_deck_sha256')
+-        or c07.get('deck_sha256'),
+-        'launched_deck_sha256': batch.get('launched_deck_sha256')
+-        or hold.get('sha256') or batch.get('input_sha256'),
+-        'canonical_mesh_inventory_sha256': batch.get('canonical_mesh_inventory_sha256')
+-        or c07.get('canonical_inventory_sha256') or batch.get('mesh_sha256'),
++        'stage_job_name': _stage1_identity_values(
++            [batch.get('stage_job_name'), batch.get('job_name')],
++            'stage job name'),
++        'uel_sha256': _stage1_identity_values(
++            [batch.get('uel_sha256'), exp.get('sha256'), hold_uel.get('sha256')],
++            'UEL source identity', upper=True),
++        'uel_content_anchor_sha256': _stage1_identity_values(
++            [batch.get('uel_content_anchor_sha256'), exp.get('uel_anchor_sha256')],
++            'UEL content anchor', upper=True),
++        'source_model_deck_sha256': _stage1_identity_values(
++            [batch.get('source_model_deck_sha256'), c07.get('deck_sha256'),
++             source_model.get('sha256')],
++            'source model deck identity', upper=True),
++        'launched_deck_sha256': _stage1_identity_values(
++            [batch.get('launched_deck_sha256'), hold.get('sha256'),
++             launched.get('sha256'), batch.get('input_sha256')],
++            'launched deck identity', upper=True),
++        'canonical_mesh_inventory_sha256': _stage1_identity_values(
++            [batch.get('canonical_mesh_inventory_sha256'),
++             c07.get('canonical_inventory_sha256'), batch.get('mesh_sha256')],
++            'canonical mesh identity', upper=True),
+     }
++
++
++def verify_stage1_pbs_contract(text):
++    """Fail-closed exact stage-1 PBS contract (ORCH56-INT-06).
++
++    The single Abaqus invocation must equal the pinned datacheck argv exactly:
++    explicit `datacheck` argument, pinned hold-only input deck, pinned RC03 V4
++    experimental source, cpus=1 and 16 gb memory.  No solve-like or restart-like
++    argument may exist and no second Abaqus invocation may be present.  Any
++    deviation raises ValueError.
++    """
++    import shlex
++    require(isinstance(text, str) and text.strip(),
++            'RC03 V4 stage-1 PBS script is empty')
++    require('RUN_DIR="%s"' % STAGE1_PBS_RUN_DIR in text,
++            'RC03 V4 stage-1 PBS run directory is not the exact pinned directory')
++    for directive in STAGE1_PBS_REQUIRED_LINES:
++        require(directive in text,
++                'RC03 V4 stage-1 PBS contract missing: ' + directive)
++    invocations = []
++    for raw in text.splitlines():
++        line = raw.strip()
++        if not line or line.startswith('#'):
++            continue
++        try:
++            argv = shlex.split(line)
++        except ValueError as error:
++            raise ValueError('RC03 V4 stage-1 PBS line is not parseable: '
++                             + str(error))
++        if argv and argv[0] == 'abaqus':
++            invocations.append(argv)
++    require(len(invocations) == 1,
++            'RC03 V4 stage-1 PBS must contain exactly one Abaqus invocation '
++            '(found %d)' % len(invocations))
++    argv = invocations[0]
++    for token in argv:
++        lowered = token.strip().lower()
++        for forbidden in STAGE1_PBS_FORBIDDEN_ARGV_TOKENS:
++            require(lowered != forbidden and not lowered.startswith(forbidden + '='),
++                    'RC03 V4 stage-1 PBS carries a prohibited Abaqus argument: '
++                    + token)
++    require(argv == STAGE1_PBS_ABAQUS_ARGV,
++            'RC03 V4 stage-1 PBS Abaqus invocation differs from the pinned '
++            'datacheck argv: ' + repr(argv))
++    require('datacheck' in argv,
++            'RC03 V4 stage-1 PBS Abaqus invocation is missing the datacheck '
++            'argument')
++    return {'abaqus_argv': argv, 'datacheck_present': True}
+ 
+ 
+ def validate_stage1_manifest(batch, files, job, manifest_path=None):
+@@ -582,8 +732,11 @@
+             'RC03 V4 stage-1 canonical mesh identity is not the C07 receiver inventory')
+     require(int(batch.get('nphys', -1)) == NPHYS, 'RC03 V4 stage-1 nphys must be 16335')
+     require(batch.get('schema') == SCHEMA, 'RC03 V4 stage-1 schema must be A6CBSTATE_v2')
+-    require(int(batch.get('marker_bytes', -1)) == MARKER_BYTES,
+-            'RC03 V4 stage-1 marker_bytes must be 4')
++    # ORCH56 / I07: only the registered INTEGER 4 is admitted; a string, float
++    # or boolean carrying the digit 4 is refused at the controller interface.
++    require(type(batch.get('marker_bytes')) is int
++            and batch.get('marker_bytes') == MARKER_BYTES,
++            'RC03 V4 stage-1 marker_bytes must be the integer 4')
+     require(batch.get('automatic_retry') is False, 'RC03 V4 stage-1 blind automatic retries disallowed')
+     require(batch.get('max_submissions') == 1, 'RC03 V4 stage-1 max_submissions must be exactly 1')
+ 
+@@ -615,6 +768,15 @@
+     normalized = [str(entry).split()[0] for entry in required_files if str(entry).strip()]
+     require(normalized == CONTRACT_FILES,
+             'RC03 V4 stage-1 contract file inventory mismatch: ' + repr(normalized))
++    # ORCH56-INT-04 / INT-08: the preserved scientific four-file inventory must
++    # agree exactly with the controller-facing required_files inventory.
++    if 'required_files_four' in mode_contract:
++        four = mode_contract.get('required_files_four')
++        require(isinstance(four, list)
++                and [str(entry).split()[0] for entry in four if str(entry).strip()]
++                == CONTRACT_FILES,
++                'RC03 V4 stage-1 required_files_four disagrees with the four-file '
++                'contract inventory')
+ 
+     # Resource envelope declared by the manifest.
+     resources = batch.get('resources')
+@@ -625,6 +787,14 @@
+             'RC03 V4 stage-1 resource envelope mismatch: cpus')
+     require(resources.get('memory_gb_max') == STAGE1_MEMORY_GB,
+             'RC03 V4 stage-1 resource envelope mismatch: memory_gb')
++    # ORCH56-INT-05 reconciliation: the documented alias names cpus / memory_gb
++    # are admitted only when they agree with the validated ncpus / memory_gb_max.
++    if 'cpus' in resources:
++        require(resources.get('cpus') == STAGE1_CPUS,
++                'RC03 V4 stage-1 resource envelope mismatch: resources.cpus')
++    if 'memory_gb' in resources:
++        require(resources.get('memory_gb') == STAGE1_MEMORY_GB,
++                'RC03 V4 stage-1 resource envelope mismatch: resources.memory_gb')
+     require(resources.get('walltime') == STAGE1_WALLTIME_PBS,
+             'RC03 V4 stage-1 resource envelope mismatch: walltime')
+     require(resources.get('mpi', False) is False and resources.get('smp', False) is False,
+@@ -672,6 +842,12 @@
+         require(contract_name not in files,
+                 'RC03 V4 stage-1 contract files are controller-written and may not be staged: ' +
+                 contract_name)
++    # ORCH56-INT-06: the staged PBS script must carry the exact datacheck argv.
++    if manifest_path is not None:
++        pbs_path = Path(manifest_path).parent / pbs_name
++        require(pbs_path.is_file(),
++                'RC03 V4 stage-1 PBS script is not staged: ' + pbs_name)
++        verify_stage1_pbs_contract(pbs_path.read_text(encoding='utf-8-sig'))
+     return {
+         'campaign': CAMPAIGN, 'operation': OPERATION, 'stage': 1,
+         'job': STAGE_JOB[1], 'uel_sha256': UEL_SHA,
+@@ -822,8 +998,8 @@
+     try:
+         if int(c.get('nphys')) != NPHYS:
+             reasons.append('T2: descriptor nphys is not 16335')
+-        if int(c.get('marker_bytes')) != MARKER_BYTES:
+-            reasons.append('T2: marker_bytes differs from the measured build')
++        if type(c.get('marker_bytes')) is not int or c.get('marker_bytes') != MARKER_BYTES:
++            reasons.append('T2: marker_bytes is not the registered integer 4')
+         if int(c.get('hold_step')) not in (0, 1):
+             reasons.append('T2: hold_step outside {0,1}')
+         if int(c.get('hold_inc')) < 0:

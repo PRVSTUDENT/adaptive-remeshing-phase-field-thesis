@@ -1,0 +1,105 @@
+{
+  "agent": "AGENT_03",
+  "candidate_controller_hashes": {
+    "scripts/hpc/Submit-Mode1Batch.ps1": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+    "scripts/hpc/mode1_execution_gate.py": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+    "scripts/hpc/preflight_package49_authorization.py": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+    "scripts/hpc/rc03v4_stage1_trust_root.py": "A114B44B85D97B0D9C9348014A0604F4711D1A622D307ECE730C362F8D9C2DE4"
+  },
+  "counts": {
+    "failed": 0,
+    "failed_ids": [],
+    "integrated_I_cases": 12,
+    "mandatory_M_cases": 20,
+    "passed": 51,
+    "readiness_matrix_MX_cases": 19,
+    "total_cases": 51
+  },
+  "failed": [],
+  "manifest_sha256": "6F8A16DA483B886FC6EF132B75C4DAA92CB1830DBD5BEDA8A6F5CE07262CA344",
+  "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+  "pbs_sha256": "AAAA42AB98C9DCEAFA9297BEF507BF9FB6B9B6E4B5B23A97384A7481250C15A2",
+  "production_unchanged": true,
+  "record": "RC03_V4_STAGE1_INTEGRATED_QUALIFICATION_RESULT_V3",
+  "regression_tests": {
+    "preexisting_stale_preflight_missing_manifest_test_on_unchanged_production": {
+      "command": [
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/unit/test_case3_package312_n2_n3_hpc.py",
+        "-k",
+        "preflight_detects_missing_runtime_manifest_and_guard"
+      ],
+      "expected_zero_exit": false,
+      "pre_existing_failure": true,
+      "returncode": 1,
+      "stderr_tail": "",
+      "stdout_tail": " \"Path\", _ScratchPath), \\\n                 mock.patch.object(pre.subprocess, \"run\", side_effect=_fake_run), \\\n                 mock.patch.object(pre.subprocess, \"call\", return_value=0), \\\n                 mock.patch.object(pre, \"run_shell\", side_effect=_fake_run_shell), \\\n                 mock.patch.object(pre.shutil, \"which\", return_value=\"/usr/sbin/sendmail\"), \\\n                 mock.patch.object(_ScratchPath, \"home\", return_value=home_dir), \\\n                 mock.patch.object(real_path_cls, \"stat\", lambda self_p, **kw: SimpleNamespace(st_mode=0o100600) if str(self_p).endswith(\"notifications.env\") else orig_stat(self_p, **kw)):\n                # Positive control: all runtime dependencies present\n                ok = pre.check(payload)\n                self.assertTrue(ok[\"passed\"])\n    \n                # Negative control 1: missing manifest JSON on scratch (exact 1427076 defect)\n                (scratch / \"M1_MC_C3_N2_RES_R2_AUTHORIZATION.json\").unlink()\n                with self.assertRaisesRegex(RuntimeError, \"Missing staged runtime dependency\"):\n>                   pre.check(payload)\n\ntests\\unit\\test_case3_package312_n2_n3_hpc.py:1677: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nscripts\\hpc\\preflight_package49_authorization.py:442: in check\n    require(mpath.is_file(), 'Missing staged runtime dependency (manifest): ' + manifest_filename)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\n    def require(ok, reason):\n        if not ok:\n>           raise ValueError(reason)\nE           ValueError: Missing staged runtime dependency (manifest): M1_MC_C3_N2_RES_R2_AUTHORIZATION.json\n\nscripts\\hpc\\preflight_package49_authorization.py:148: ValueError\n=========================== short test summary info ===========================\nFAILED tests/unit/test_case3_package312_n2_n3_hpc.py::TestPackage312R1MethodCCase3N2N3::test_preflight_detects_missing_runtime_manifest_and_guard\n1 failed, 24 deselected in 0.89s\n"
+    },
+    "preexisting_stale_r2_datacheck_test_on_unchanged_production": {
+      "command": [
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/unit/test_case3_package312_n2_n3_hpc.py",
+        "-k",
+        "r2_datacheck_bootstrap_and_end_to_end_mocked_gate"
+      ],
+      "expected_zero_exit": false,
+      "pre_existing_failure": true,
+      "returncode": 1,
+      "stderr_tail": "",
+      "stdout_tail": "atch.object(pre, \"Path\", _ScratchPath), \\\n                     mock.patch.object(pre.subprocess, \"run\", side_effect=_fake_run), \\\n                     mock.patch.object(pre.subprocess, \"call\", return_value=0), \\\n                     mock.patch.object(pre, \"run_shell\", side_effect=_fake_run_shell), \\\n                     mock.patch.object(pre.shutil, \"which\", return_value=\"/usr/sbin/sendmail\"), \\\n                     mock.patch.object(_ScratchPath, \"home\", return_value=home_dir), \\\n                     mock.patch.object(real_path_cls, \"stat\", lambda self_p, **kw: SimpleNamespace(st_mode=0o100600) if str(self_p).endswith(\"notifications.env\") else orig_stat(self_p, **kw)):\n                    return pre.check(payload)\n    \n            # 1) B07 Negative: ANY active job (job_state = R) rejects Case 3 preflight!\n            with self.assertRaisesRegex(RuntimeError, \"exclusivity\"):\n>               _run_preflight(active_stdout=\"Job Id: 1499000.mmaster02\\n    job_state = R\\n\")\n\ntests\\unit\\test_case3_package312_n2_n3_hpc.py:841: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ntests\\unit\\test_case3_package312_n2_n3_hpc.py:837: in _run_preflight\n    return pre.check(payload)\n           ^^^^^^^^^^^^^^^^^^\nscripts\\hpc\\preflight_package49_authorization.py:414: in check\n    require(active_count == 0, 'Case 3 single-job scheduler exclusivity violated: active PBS job present')\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\n    def require(ok, reason):\n        if not ok:\n>           raise ValueError(reason)\nE           ValueError: Case 3 single-job scheduler exclusivity violated: active PBS job present\n\nscripts\\hpc\\preflight_package49_authorization.py:148: ValueError\n=========================== short test summary info ===========================\nFAILED tests/unit/test_case3_package312_n2_n3_hpc.py::TestPackage312R1MethodCCase3N2N3::test_r2_datacheck_bootstrap_and_end_to_end_mocked_gate\n1 failed, 24 deselected in 0.85s\n"
+    },
+    "pytest_named_job_once_only": {
+      "command": [
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/unit/test_named_job_once_only.py"
+      ],
+      "expected_zero_exit": true,
+      "pre_existing_failure": false,
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "...                                                                      [100%]\n3 passed in 0.53s\n"
+    },
+    "pytest_p1_f11_solve_binding_contract": {
+      "command": [
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/unit/test_p1_f11_solve_binding_contract.py"
+      ],
+      "expected_zero_exit": true,
+      "pre_existing_failure": false,
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "..                                                                       [100%]\n2 passed in 0.52s\n"
+    },
+    "pytest_package312_controller_subset": {
+      "command": [
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/unit/test_case3_package312_n2_n3_hpc.py",
+        "-k",
+        "n2_hpc_bundle_and_mode1_execution_gate_contracts or n2_execution_guard_negative_controls_and_watchdog"
+      ],
+      "expected_zero_exit": true,
+      "pre_existing_failure": false,
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "..                                                                       [100%]\n2 passed, 23 deselected in 1.25s\n"
+    }
+  },
+  "review_basis": "HND-C22R-ORCH56-20261215-001",
+  "scope": "OFFLINE ONLY: 0 PBS, 0 SSH, 0 scheduler, 0 Abaqus, 0 retries, 0 deployments, 0 production ledger writes, 0 PAD consumers, 0 commits",
+  "verdict": "PASS"
+}

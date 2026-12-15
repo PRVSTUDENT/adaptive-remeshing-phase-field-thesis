@@ -1,0 +1,72 @@
+{
+  "deployment_diff_file": "controller_candidate/DEPLOYMENT.diff",
+  "deployment_diff_sha256": "C60D7D7E6BB562224C7D83C8F57AD2CD2ED4894CA7734C40E3136B5D5101583F",
+  "deployment_performed": false,
+  "deployment_receipt_template": {
+    "record": "RC03_V4_STAGE1_INTEGRATED_DEPLOYMENT_RECEIPT",
+    "required_fields": [
+      "deployment_id",
+      "deployed_at_utc",
+      "deployed_by",
+      "independent_review_correlation_id",
+      "diff_sha256",
+      "files[{target_path,status,baseline_sha256,replacement_sha256,deployed_sha256,bytes}]",
+      "post_deployment_rehash_verified",
+      "production_ledgers_untouched",
+      "rollback_available"
+    ]
+  },
+  "deployment_rule": "byte copy of the four candidate files onto the target paths, then re-hash every target against candidate_sha256; nothing else changes (no ledger, manifest, deck, UEL or model file)",
+  "managed_files": [
+    {
+      "baseline_sha256": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+      "candidate_bytes": 106176,
+      "candidate_sha256": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+      "status": "MODIFIED",
+      "target_path": "scripts/hpc/mode1_execution_gate.py"
+    },
+    {
+      "baseline_sha256": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+      "candidate_bytes": 65213,
+      "candidate_sha256": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+      "status": "MODIFIED",
+      "target_path": "scripts/hpc/preflight_package49_authorization.py"
+    },
+    {
+      "baseline_sha256": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063",
+      "candidate_bytes": 27080,
+      "candidate_sha256": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+      "status": "MODIFIED",
+      "target_path": "scripts/hpc/Submit-Mode1Batch.ps1"
+    },
+    {
+      "baseline_sha256": null,
+      "candidate_bytes": 72126,
+      "candidate_sha256": "A114B44B85D97B0D9C9348014A0604F4711D1A622D307ECE730C362F8D9C2DE4",
+      "status": "NEW_FILE",
+      "target_path": "scripts/hpc/rc03v4_stage1_trust_root.py"
+    }
+  ],
+  "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+  "preconditions": [
+    "one independent combined deployment-and-stage1 release decision naming the exact controller hashes, manifest sha256 and PBS sha256 of this package",
+    "no live preflight or reservation is valid before deployment bytes are re-hashed"
+  ],
+  "record": "RC03_V4_STAGE1_INTEGRATED_DEPLOYMENT_AND_ROLLBACK_V1",
+  "review_basis": "HND-C22R-ORCH56-20261215-001",
+  "rollback_procedure": {
+    "byte_exact_verification": "isolated-filesystem deployment+rollback test I11 in evidence/isolated_deployment_rollback_receipt.json",
+    "preconditions": [
+      "if any stage-1 reservation/authorization/attempt exists, preserve every ledger, receipt and accounting row verbatim; roll back source files only"
+    ],
+    "steps": [
+      "1. Read controller_candidate/CONTROLLER_CANDIDATE_IDENTITY_MANIFEST_V1.json and verify baseline_sha256/candidate_sha256 against current repository bytes.",
+      "2. Restore scripts/hpc/mode1_execution_gate.py to baseline A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8.",
+      "3. Restore scripts/hpc/preflight_package49_authorization.py to baseline 53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F.",
+      "4. Restore scripts/hpc/Submit-Mode1Batch.ps1 to baseline 73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063.",
+      "5. Delete scripts/hpc/rc03v4_stage1_trust_root.py (new file; absent before).",
+      "6. Re-hash the three restored files and confirm exact equality with the baseline SHA-256 values; record a rollback receipt. Never delete or rewrite accounting state."
+    ]
+  },
+  "status": "PROPOSED__NOT_DEPLOYED__AWAITING_ONE_COMBINED_RELEASE_DECISION"
+}

@@ -1,0 +1,51 @@
+{
+  "detail": {
+    "candidate_ps_sha256": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+    "harness_isolation_note": "Submit-Mode1Batch.ps1 was copied into an isolated fake repository root and only the hard-coded $repo constant was redirected to that root; the unmodified candidate bytes are 3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E and are unchanged in the repository.",
+    "negative_datacheck_off": {
+      "iso_prepare_refuses_datacheck_off": true,
+      "prepare_output_tail": "{\"decision\": \"deny\", \"reason\": \"RC03 V4 stage-1 PBS Abaqus invocation differs from the pinned datacheck argv: ['abaqus', 'job=c3_c07q_a1_s1_hold_dc', 'input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp', 'user=f42_mixed_uel_restart_aware_rc03_v4.for', 'cpus=1', 'memory=16 gb', 'datacheck=OFF', 'interactive']\"}\n",
+      "refusal_is_prohibited_or_argv": true
+    },
+    "negative_direct_qsub_command": {
+      "no_qsub_request": true,
+      "ps_failed": true,
+      "rejected_outside_guarded_adapter": true,
+      "stderr_tail": "mmand\\layout\\repo\\scripts\\hpc\\Submit-Mode1Batch.ps1:14 char:31\n+ ... ommand -cne $expected){throw 'Command outside exact guarded adapter'}\n+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Command outside exact guarded adapter:String) [], RuntimeException\n    + FullyQualifiedErrorId : Command outside exact guarded adapter\n \n"
+    },
+    "negative_job_kind_solve": {
+      "no_qsub_request": true,
+      "ps_failed": true,
+      "rejected_for_pinned_contract": true,
+      "stderr_tail": "Mode1Batch.ps1:42 char:55\n+ ... 03filesOk)){throw 'RC03 V4 stage-1 manifest does not match the pinned ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (RC03 V4 stage-1...inding contract:String) [], RuntimeException\n    + FullyQualifiedErrorId : RC03 V4 stage-1 manifest does not match the pinned exact-binding contract\n \n"
+    },
+    "negative_solve_pbs_no_datacheck": {
+      "iso_prepare_refuses_solve_pbs": true,
+      "no_qsub_request": true,
+      "prepare_output_tail": "{\"decision\": \"deny\", \"reason\": \"RC03 V4 stage-1 PBS Abaqus invocation differs from the pinned datacheck argv: ['abaqus', 'job=c3_c07q_a1_s1_hold_dc', 'input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp', 'user=f42_mixed_uel_restart_aware_rc03_v4.for', 'cpus=1', 'memory=16 gb', 'interactive']\"}\n",
+      "prepare_refusal_names_datacheck_argv": true,
+      "ps_failed": true,
+      "stderr_tail": "\\layout\\repo\\scripts\\hpc\\Submit-Mode1Batch.ps1:117 char:37\n+  if($decision.decision -ne 'allow'){throw $decision.reason}\n+                                     ~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (No matching tec...e1Execution.ps1:String) [], RuntimeException\n    + FullyQualifiedErrorId : No matching technically qualified manifest; run Invoke-Mode1Execution.ps1\n \n"
+    },
+    "positive": {
+      "all_four_contract_files_staged_remotely": true,
+      "candidate_preflight_validator_accepts": true,
+      "contract_bytes_equal_controller_rendering": true,
+      "exactly_one_qsub_request": true,
+      "iso_hpc_ledger_appended": true,
+      "iso_ledger_authorization_issued": true,
+      "iso_prepare_via_real_gate_cli_ok": true,
+      "iso_submission_receipt_written": true,
+      "notification_helper_installed": true,
+      "ps_returncode_zero": true,
+      "ps_stderr": "",
+      "ps_stdout_scheduler_id": true,
+      "qsub_request_exact_pbs_path": true,
+      "qsub_request_is_not_abaqus_or_solve": true,
+      "stub_log_records": 7
+    }
+  },
+  "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+  "record": "RC03_V4_STAGE1_PS_MOCK_TRANSPORT_EVIDENCE_V1",
+  "verdict": "PASS"
+}

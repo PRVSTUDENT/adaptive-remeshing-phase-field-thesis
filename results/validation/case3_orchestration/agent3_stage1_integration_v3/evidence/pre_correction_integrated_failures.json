@@ -1,0 +1,75 @@
+{
+  "canonical_manifest_positive_control": "ACCEPTED",
+  "conclusion": "the unmodified V2 candidate accepted a PBS without the datacheck argument, accepted conflicting duplicated identity fields and accepted non-integer marker_bytes values; one minimal isolated correction to rc03v4_stage1_trust_root.py was therefore directly required by the mandatory integrated tests I05/I07 and ORCH56-INT-06/INT-08",
+  "defect_probes": [
+    {
+      "defect_demonstrated": true,
+      "expected_by_integrated_tests": "REFUSE",
+      "observed_with_v2_candidate": "ACCEPTED_BY_PRE_CORRECTION_CANDIDATE",
+      "probe": "pbs_no_datacheck"
+    },
+    {
+      "defect_demonstrated": true,
+      "expected_by_integrated_tests": "REFUSE",
+      "observed_with_v2_candidate": "ACCEPTED_BY_PRE_CORRECTION_CANDIDATE",
+      "probe": "conflicting_nested_uel"
+    },
+    {
+      "defect_demonstrated": true,
+      "expected_by_integrated_tests": "REFUSE",
+      "observed_with_v2_candidate": "ACCEPTED_BY_PRE_CORRECTION_CANDIDATE",
+      "probe": "conflicting_nested_deck"
+    },
+    {
+      "defect_demonstrated": true,
+      "expected_by_integrated_tests": "REFUSE",
+      "observed_with_v2_candidate": "ACCEPTED_BY_PRE_CORRECTION_CANDIDATE",
+      "probe": "conflicting_operation"
+    },
+    {
+      "defect_demonstrated": true,
+      "expected_by_integrated_tests": "REFUSE",
+      "observed_with_v2_candidate": "ACCEPTED_BY_PRE_CORRECTION_CANDIDATE",
+      "probe": "conflicting_campaign"
+    },
+    {
+      "defect_demonstrated": true,
+      "expected_by_integrated_tests": "REFUSE",
+      "observed_with_v2_candidate": "ACCEPTED_BY_PRE_CORRECTION_CANDIDATE",
+      "probe": "marker_bytes_string_4"
+    },
+    {
+      "defect_demonstrated": true,
+      "expected_by_integrated_tests": "REFUSE",
+      "observed_with_v2_candidate": "ACCEPTED_BY_PRE_CORRECTION_CANDIDATE",
+      "probe": "marker_bytes_float_4"
+    },
+    {
+      "defect_demonstrated": true,
+      "expected_by_integrated_tests": "REFUSE",
+      "observed_with_v2_candidate": "ACCEPTED_BY_PRE_CORRECTION_CANDIDATE",
+      "probe": "conflicting_required_files_four"
+    },
+    {
+      "defect_demonstrated": true,
+      "expected_by_integrated_tests": "REFUSE",
+      "observed_with_v2_candidate": "ACCEPTED_BY_PRE_CORRECTION_CANDIDATE",
+      "probe": "conflicting_resources_cpus"
+    },
+    {
+      "defect_demonstrated": true,
+      "expected_by_integrated_tests": "REFUSE",
+      "observed_with_v2_candidate": "ACCEPTED_BY_PRE_CORRECTION_CANDIDATE",
+      "probe": "conflicting_nested_mesh"
+    }
+  ],
+  "defects_demonstrated": 10,
+  "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+  "pre_correction_candidate": {
+    "gate_sha256": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+    "source": "results/validation/case3_orchestration/agent3_stage1_controller_v2/deployable/",
+    "trust_root_sha256": "8E820D3305C5E05FE2C38EB181E6E176EF3502442798694FFFF463AECCAD167E"
+  },
+  "record": "RC03_V4_STAGE1_PRE_CORRECTION_INTEGRATED_FAILURES_V1",
+  "review_basis": "HND-C22R-ORCH56-20261215-001"
+}

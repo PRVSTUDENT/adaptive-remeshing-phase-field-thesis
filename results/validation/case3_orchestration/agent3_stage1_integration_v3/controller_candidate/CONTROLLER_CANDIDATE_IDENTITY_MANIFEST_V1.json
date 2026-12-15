@@ -1,0 +1,89 @@
+{
+  "agent": "AGENT 3 (existing controller owner)",
+  "correction_diff_file": "controller_candidate/CORRECTION_TRUST_ROOT_V2_TO_V3.diff",
+  "correction_log_file": "controller_candidate/CORRECTION_LOG_V1.json",
+  "deployment_diff_file": "controller_candidate/DEPLOYMENT.diff",
+  "deployment_diff_sha256": "C60D7D7E6BB562224C7D83C8F57AD2CD2ED4894CA7734C40E3136B5D5101583F",
+  "files_corrected": 1,
+  "files_unchanged_from_v2_candidate": 3,
+  "managed_files": [
+    {
+      "baseline_sha256": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+      "candidate_bytes": 106176,
+      "candidate_path": "results/validation/case3_orchestration/agent3_stage1_integration_v3/controller_candidate/mode1_execution_gate.py",
+      "candidate_sha256": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+      "correction_applied": false,
+      "preserved_from_v2": true,
+      "production_sha256_now": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+      "status": "MODIFIED",
+      "target_path": "scripts/hpc/mode1_execution_gate.py",
+      "v2_candidate_sha256": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47"
+    },
+    {
+      "baseline_sha256": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+      "candidate_bytes": 65213,
+      "candidate_path": "results/validation/case3_orchestration/agent3_stage1_integration_v3/controller_candidate/preflight_package49_authorization.py",
+      "candidate_sha256": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+      "correction_applied": false,
+      "preserved_from_v2": true,
+      "production_sha256_now": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+      "status": "MODIFIED",
+      "target_path": "scripts/hpc/preflight_package49_authorization.py",
+      "v2_candidate_sha256": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF"
+    },
+    {
+      "baseline_sha256": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063",
+      "candidate_bytes": 27080,
+      "candidate_path": "results/validation/case3_orchestration/agent3_stage1_integration_v3/controller_candidate/Submit-Mode1Batch.ps1",
+      "candidate_sha256": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+      "correction_applied": false,
+      "preserved_from_v2": true,
+      "production_sha256_now": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063",
+      "status": "MODIFIED",
+      "target_path": "scripts/hpc/Submit-Mode1Batch.ps1",
+      "v2_candidate_sha256": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E"
+    },
+    {
+      "baseline_sha256": null,
+      "candidate_bytes": 72126,
+      "candidate_path": "results/validation/case3_orchestration/agent3_stage1_integration_v3/controller_candidate/rc03v4_stage1_trust_root.py",
+      "candidate_sha256": "A114B44B85D97B0D9C9348014A0604F4711D1A622D307ECE730C362F8D9C2DE4",
+      "correction_applied": true,
+      "preserved_from_v2": false,
+      "production_sha256_now": null,
+      "status": "NEW_FILE",
+      "target_path": "scripts/hpc/rc03v4_stage1_trust_root.py",
+      "v2_candidate_sha256": "8E820D3305C5E05FE2C38EB181E6E176EF3502442798694FFFF463AECCAD167E"
+    }
+  ],
+  "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V3",
+  "production_deployment": false,
+  "record": "RC03_V4_STAGE1_CONTROLLER_CANDIDATE_IDENTITY_MANIFEST_V1",
+  "review_basis": "HND-C22R-ORCH56-20261215-001",
+  "unchanged_protected_files_now": {
+    ".agents/qsub-safety-gate.ps1": {
+      "actual": "F098A46C4D2F9A093C86B52FF706CB65C3D570055135DEFE782E80B14C61E7EB",
+      "expected": "F098A46C4D2F9A093C86B52FF706CB65C3D570055135DEFE782E80B14C61E7EB"
+    },
+    ".agents/scripts/Invoke-GuardedSsh.ps1": {
+      "actual": "9F6AD37248B422AA42CF3EE6AAB8B75D5817E8CC7C47B76E6E559E92CE189FDB",
+      "expected": "9F6AD37248B422AA42CF3EE6AAB8B75D5817E8CC7C47B76E6E559E92CE189FDB"
+    },
+    "scripts/hpc/Invoke-Mode1Engine.ps1": {
+      "actual": "E84D93951E5B96D918F5ABEA9CA057221F4FFA4E70AE6EB3963E096C0C48BF0F",
+      "expected": "E84D93951E5B96D918F5ABEA9CA057221F4FFA4E70AE6EB3963E096C0C48BF0F"
+    },
+    "scripts/hpc/Invoke-Mode1Execution.ps1": {
+      "actual": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+      "expected": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472"
+    },
+    "scripts/hpc/case3_standalone_solve_binding.py": {
+      "actual": "D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0",
+      "expected": "D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0"
+    },
+    "scripts/hpc/notify_mode1_submitted.sh": {
+      "actual": "8ABC7893D5BD3CEC9937DC3FB462CC8C7ACC9CDFC5F9411F02BA3403A778C833",
+      "expected": "8ABC7893D5BD3CEC9937DC3FB462CC8C7ACC9CDFC5F9411F02BA3403A778C833"
+    }
+  }
+}
