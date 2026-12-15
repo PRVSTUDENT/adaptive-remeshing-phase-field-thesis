@@ -1,0 +1,34 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "correlation_id": "HND-C22R-B45KOUT-20261215-001",
+ "task_id": "METHOD_C_CASE3_FIXED_REFERENCE_SEVERANCE_V1",
+ "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "reviewed_commit": "a53d07bf9a3140bdf0e419b7240c51e6ec9548db",
+ "executor_model": "muse-ember-1.1",
+ "evidence_summary": {
+  "job": "1428728.mmaster02 C3_B45K_RIKS_DC (datacheck only; submitted once under HND-C22R-B45KDC-20261214-002 conditional GRANT; 0 retries; never resubmitted)",
+  "outcome": "job_state=F Exit_status=0; Abaqus JOB C3_B45K_RIKS_DC COMPLETED; ANALYSIS DATACHECK COMPLETE; *STATIC, RIKS Step-2 accepted by input processor; 0 ERROR lines; warnings only (*ELEMENT OUTPUT unsupported for user elements x6; NLGEOM advisory, NLGEOM=NO preserved by design).",
+  "identity": "executed candidate PK_C3_B45K_RIKS.inp B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9; UEL f42_mixed_uel.for CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6; reservation RES-C3B45K-RIKS-DC-B3E249; attempt c3b45k_riks_dc_1428728.mmaster02.",
+  "uel_difference_declared": "Historical REF-B job 1424426 ran f42_native_miseseri_interface_v1.for E5C98B6F...; current candidate binds frozen production CE8D5EDC. Formulations are NOT identical; Step-1 parity is a supplementary diagnostic, not proof of post-peak equivalence.",
+  "hashes_sha256": {
+   "DC_OUTCOME.json": "27F3999575E618B0754D67EBD881835437B8A82C71F7E43CCAAEB8F799AF802C",
+   "DC_HARVEST_RAW.json": "461B2BE69E38BC34222C59221599019577158EE238BC7AA222B90D1DFC939C6F",
+   "harvest_datacheck.py": "0515E3304788EEE19FFC728FC711E6E75EF1BBDCD9A31F09617747A42821DCB3",
+   "extract_forward_solve.py": "849E31BB35E16B9B50D3A4BF1CE5A2589B31FF94DE0E9C2FFC376ED327D19E62"
+  },
+  "corrections": "Harvest now parses/compares staged AND attempt-local hashes, asserts F/Exit0, removes the 12-line match cap, computes PASS in code. Extractor preserves chronological RIKS order (no global u2 sort that merged turning-point branches); authentic SDV connectivity extraction raises NotImplementedError until the real path is wired.",
+  "decisions_separated": "Request (B) scientific acceptance of the datacheck outcome + harvest corrections; (A) separate bounded Decision A for exactly ONE fixed-mesh forward solve; (C) master-goal completion NOT claimed; master OPEN."
+ },
+ "research_contract": {
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase3_forward_propagation",
+  "numerical_uncertainty": "Datacheck proves input-processing compatibility only, not mechanical parity or post-peak path; CE8D-vs-E5C98B6F UEL substitution confound unresolved; B45K fixed reference qualified only to u2=0.050 mm globally; no authentic connectivity/SDV extraction yet.",
+  "expected_numerical_result": "Decision B on 1428728 datacheck PASS and harvest corrections; if accepted, Decision A for ONE serial forward RIKS solve (1 CPU/16GB/<=8h, max_submissions=1, retry=false) extending beyond u2=0.058158 mm toward both-ligament severance, with Step-1 RF2@0.05 parity diagnostic vs 3.8985097408294678 kN supplementary only.",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "PLANNED"
+ },
+ "request": "Independently verify the datacheck evidence and hashes at reviewed_commit; rule Decision B (datacheck outcome + harvest/extractor corrections) and Decision A (exactly one bounded B45K forward solve, or DENY with the precise blocker); master OPEN. Return exactly one json-fenced JSON object, no surrounding prose: {\"correlation_id\",\"protocol\":\"INDEPENDENT_STRUCTURED_REVIEW_V1\",\"decision\":\"APPROVE|REJECT|INSUFFICIENT_EVIDENCE\",\"decision_B_datacheck\":\"ACCEPT|REJECT|INSUFFICIENT_EVIDENCE\",\"decision_A_forward_solve\":\"GRANT|DENY\",\"master_goal_status\":\"OPEN\",\"findings\":[],\"next_operation\":{...8-field research_contract...},\"next_instruction_to_antigravity\":\"...\"}."
+}
