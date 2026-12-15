@@ -1,0 +1,113 @@
+{
+  "record": "RC03_V4_STAGE1_CONTROLLER_V2_DEPLOYABLE_FILES",
+  "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2",
+  "review_correlation_id": "HND-C22R-ORCH55-20261215-001",
+  "agent": "AGENT 3 (existing controller owner)",
+  "production_deployment": false,
+  "managed_files": [
+    {
+      "deployable_path": "results/validation/case3_orchestration/agent3_stage1_controller_v2/deployable/mode1_execution_gate.py",
+      "target_path": "scripts/hpc/mode1_execution_gate.py",
+      "status": "MODIFIED",
+      "deployable_sha256": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+      "deployable_bytes": 106176,
+      "baseline_sha256": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+      "production_sha256": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+      "production_bytes": 101939
+    },
+    {
+      "deployable_path": "results/validation/case3_orchestration/agent3_stage1_controller_v2/deployable/preflight_package49_authorization.py",
+      "target_path": "scripts/hpc/preflight_package49_authorization.py",
+      "status": "MODIFIED",
+      "deployable_sha256": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+      "deployable_bytes": 65213,
+      "baseline_sha256": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+      "production_sha256": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+      "production_bytes": 57298
+    },
+    {
+      "deployable_path": "results/validation/case3_orchestration/agent3_stage1_controller_v2/deployable/Submit-Mode1Batch.ps1",
+      "target_path": "scripts/hpc/Submit-Mode1Batch.ps1",
+      "status": "MODIFIED",
+      "deployable_sha256": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+      "deployable_bytes": 27080,
+      "baseline_sha256": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063",
+      "production_sha256": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063",
+      "production_bytes": 21188
+    },
+    {
+      "deployable_path": "results/validation/case3_orchestration/agent3_stage1_controller_v2/deployable/rc03v4_stage1_trust_root.py",
+      "target_path": "scripts/hpc/rc03v4_stage1_trust_root.py",
+      "status": "NEW_FILE",
+      "deployable_sha256": "8E820D3305C5E05FE2C38EB181E6E176EF3502442798694FFFF463AECCAD167E",
+      "deployable_bytes": 63955,
+      "baseline_sha256": null,
+      "production_sha256": null,
+      "production_bytes": null
+    }
+  ],
+  "notes": [
+    "All four target files are proposed replacements; production scripts/hpc are byte-identical and untouched in this operation.",
+    "Deployment requires independent review approval. Apply by byte copy of each deployable file to its target path.",
+    "No production ledger or model manifest is modified by this deployment package.",
+    "The new trust_root module is deployed as scripts/hpc/rc03v4_stage1_trust_root.py alongside mode1_execution_gate.py; the gate loads it from its own directory."
+  ],
+  "diff_file": "deployable/DEPLOYMENT.diff",
+  "diff_sha256": "87131472CBEF6B87A13B4940D7CDED7AEDF370D62693A1550841F180FF2EE4C7",
+  "unchanged_protected_files": {
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+    "scripts/hpc/Invoke-Mode1Engine.ps1": "E84D93951E5B96D918F5ABEA9CA057221F4FFA4E70AE6EB3963E096C0C48BF0F",
+    "scripts/hpc/case3_standalone_solve_binding.py": "D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0",
+    ".agents/qsub-safety-gate.ps1": "F098A46C4D2F9A093C86B52FF706CB65C3D570055135DEFE782E80B14C61E7EB",
+    "scripts/hpc/notify_mode1_submitted.sh": "8ABC7893D5BD3CEC9937DC3FB462CC8C7ACC9CDFC5F9411F02BA3403A778C833",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E"
+  },
+  "rollback": {
+    "strategy": "restore the three modified production files byte-exactly from their pinned baseline SHA-256 and delete the new trust-root module",
+    "preconditions": [
+      "No stage-1 submission has been made with the new package; if a reservation/authorization/attempt was created, preserve all ledgers/receipts and roll back only source files, never accounting state.",
+      "Independent review approval of this exact deployable manifest is rescinded or a post-deployment defect is found."
+    ],
+    "steps": [
+      "1. Read deployable/DEPLOYABLE_FILES.json; verify every baseline_sha256 and deployable_sha256 against current repository bytes.",
+      "2. Restore scripts/hpc/mode1_execution_gate.py to baseline SHA-256 A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8.",
+      "3. Restore scripts/hpc/preflight_package49_authorization.py to baseline SHA-256 53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F.",
+      "4. Restore scripts/hpc/Submit-Mode1Batch.ps1 to baseline SHA-256 73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063.",
+      "5. Delete scripts/hpc/rc03v4_stage1_trust_root.py (it did not exist before deployment).",
+      "6. Re-hash the three restored files and confirm exact equality with the baseline SHA-256 values; record a rollback receipt."
+    ],
+    "baseline_sha256": {
+      "scripts/hpc/mode1_execution_gate.py": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+      "scripts/hpc/preflight_package49_authorization.py": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+      "scripts/hpc/Submit-Mode1Batch.ps1": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063"
+    }
+  },
+  "deployment_receipt_format": {
+    "format": "JSON object, UTF-8, LF, written once per deployment transaction",
+    "required_fields": {
+      "record": "RC03_V4_STAGE1_CONTROLLER_V2_DEPLOYMENT_RECEIPT",
+      "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2",
+      "deployment_id": "uuid or timestamp-derived unique id",
+      "deployed_at_utc": "ISO-8601 UTC",
+      "deployed_by": "operator identity",
+      "independent_review_correlation_id": "HND-C22R-ORCH55-20261215-001 or superseding review id",
+      "diff_sha256": "must equal deployable/DEPLOYABLE_FILES.json diff_sha256",
+      "files": [
+        {
+          "target_path": "scripts/hpc/...",
+          "status": "MODIFIED|NEW_FILE",
+          "baseline_sha256": "baseline or null for NEW_FILE",
+          "replacement_sha256": "deployable_sha256",
+          "deployed_sha256": "recomputed after byte copy; must equal replacement_sha256",
+          "bytes": "integer"
+        }
+      ],
+      "post_deployment_rehash_verified": true,
+      "production_ledgers_untouched": true,
+      "rollback_available": true,
+      "notes": "optional string"
+    },
+    "verification_rule": "For every file entry deployed_sha256 == replacement_sha256 and (if not NEW_FILE) pre-copy sha256 == baseline_sha256."
+  }
+}

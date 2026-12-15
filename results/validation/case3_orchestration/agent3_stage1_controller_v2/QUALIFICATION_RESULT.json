@@ -1,0 +1,996 @@
+{
+  "agent": "AGENT 3 (existing controller owner)",
+  "candidate_hashes": {
+    "deployable/Submit-Mode1Batch.ps1": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+    "deployable/mode1_execution_gate.py": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+    "deployable/preflight_package49_authorization.py": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+    "deployable/rc03v4_stage1_trust_root.py": "8E820D3305C5E05FE2C38EB181E6E176EF3502442798694FFFF463AECCAD167E"
+  },
+  "cases": [
+    {
+      "detail": {
+        "reasons": []
+      },
+      "expected": "ACCEPT",
+      "id": "M19-P01",
+      "name": "stage1 fresh accepted (19-case matrix)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T3: authorisation bytes differ from the bytes the controller issued",
+          "T3: authorization was issued for stage 1, not stage 3 (copied authorization)",
+          "T3: authorization was issued for attempt A6Q-V4-ATTEMPT-0001, not A6Q-V4-ATTEMPT-0003",
+          "T3: authorization is not bound to this stage manifest sha256",
+          "T3: authorization job differs from the descriptor",
+          "T3: descriptor mode=RESTART differs from the value the controller issued (FRESH)",
+          "T3: descriptor job=c3_c07q_a1_s3_fwd_dc differs from the value the controller issued (c3_c07q_a1_s1_hold_dc)",
+          "T3: descriptor pred=c3_c07q_a1_s2_hold_solve differs from the value the controller issued (NONE)",
+          "T3: descriptor pred_dir=/scratchtemp/pr21vyci/runs/mode1_a6_v4/s2 differs from the value the controller issued (NONE)",
+          "T3: descriptor pred_reservation=A6Q-V4-RESERVATION-0002 differs from the value the controller issued (NONE)",
+          "T3: descriptor hold_step=1 differs from the value the controller issued (0)",
+          "T3: descriptor hold_inc=2 differs from the value the controller issued (0)",
+          "T3: descriptor snapshot_sha256=B13BBDF7DD7A129886BA846F9A4F7F45C8EE71AEE4BBA41725F74DBA163193D6 differs from the value the controller issued (NONE)",
+          "T3: descriptor receipt_sha256=A37C0749FE1A58E1037D23F97BE419049E8515F4568688F7FD728507F5BAFB1A differs from the value the controller issued (NONE)",
+          "T3: descriptor attempt=A6Q-V4-ATTEMPT-0003 differs from the value the controller issued (A6Q-V4-ATTEMPT-0001)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N01",
+      "name": "copied stage-1 authorization in stage 3 (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T5: predecessor receipt step/inc do not equal the descriptor hold_step/hold_inc (UEL code 70)",
+          "T5: predecessor receipt is not the receipt the controller recorded as the accepted stage-2 output (stale receipt)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N02",
+      "name": "stale predecessor receipt (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T2: descriptor uel_sha256 is not the reviewed V4 source identity",
+          "T2: frozen/V3/rejected identity substituted",
+          "T3: authorisation bytes differ from the bytes the controller issued",
+          "T3: descriptor uel_sha256=735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1 differs from the value the controller issued (92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N03",
+      "name": "V3 UEL source substituted (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T2: descriptor uel_anchor_sha256 is not the V4 content anchor (UEL code 65)",
+          "T3: authorisation bytes differ from the bytes the controller issued",
+          "T3: descriptor uel_anchor_sha256=0000000000000000000000000000000000000000000000000000000000000000 differs from the value the controller issued (05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N03b",
+      "name": "wrong content anchor (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T5: predecessor receipt hold_job does not equal descriptor pred= (UEL code 35)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N04",
+      "name": "wrong predecessor job identity (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T3: descriptor pred_reservation=A6Q-V4-RESERVATION-9999 differs from the value the controller issued (A6Q-V4-RESERVATION-0002)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N04b",
+      "name": "wrong predecessor reservation (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T5: restart stage without bound snapshot/receipt digests",
+          "T5: descriptor receipt_sha256 does not equal the supplied predecessor receipt bytes (UEL code 70)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N05",
+      "name": "incomplete publication no receipt (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T5: predecessor receipt is not the receipt the controller recorded as the accepted stage-2 output (stale receipt)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N05b",
+      "name": "torn predecessor receipt (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "bundle_is_internally_self_consistent": true,
+        "reasons": [
+          "T3: authorization was never issued by the controller (auth_id absent from the ledger)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N06",
+      "name": "self-consistent unauthorized bundle (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "bundle_is_internally_self_consistent": true,
+        "reasons": [
+          "T3: authorisation bytes differ from the bytes the controller issued",
+          "T3: authorization was issued for attempt A6Q-V4-ATTEMPT-0001, not A6Q-V4-ATTEMPT-0002",
+          "T3: descriptor attempt=A6Q-V4-ATTEMPT-0002 differs from the value the controller issued (A6Q-V4-ATTEMPT-0001)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N07",
+      "name": "ledger auth_id with rewritten authorisation (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T4: stage 2 has no controller-recorded PASS receipt; stage 3 may not be released",
+          "T5: no controller-recorded accepted hold publication to bind to"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N08",
+      "name": "premature forward stage without hold pass (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T0: controller ledger digest does not match the out-of-band digest supplied by the reviewer",
+          "T0: live controller ledger was altered after the out-of-band digest was issued"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N09",
+      "name": "tampered controller ledger (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T1: descriptor digest file does not match the descriptor bytes (UEL code 64)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N10",
+      "name": "descriptor edited after digest (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T3: authorisation bytes differ from the bytes the controller issued",
+          "T3: descriptor pred=c3_c07q_a1_s2_hold_solve differs from the value the controller issued (NONE)",
+          "T3: descriptor hold_step=1 differs from the value the controller issued (0)",
+          "T3: descriptor hold_inc=2 differs from the value the controller issued (0)",
+          "T3: descriptor snapshot_sha256=ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB differs from the value the controller issued (NONE)",
+          "T3: descriptor receipt_sha256=CDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCD differs from the value the controller issued (NONE)",
+          "T5: a FRESH stage must not carry predecessor bindings",
+          "T5: a FRESH stage must declare hold_step=0 hold_inc=0"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N11",
+      "name": "fresh stage with predecessor bindings (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T2: uninstantiated mesh hash placeholder refused",
+          "T3: authorisation bytes differ from the bytes the controller issued",
+          "T3: descriptor mesh_sha256=ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB differs from the value the controller issued (A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N12",
+      "name": "placeholder mesh identity AB32 (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T2: source C07 deck 68489522 substituted for the exact launched hold-only deck bytes 64450983",
+          "T3: authorisation bytes differ from the bytes the controller issued",
+          "T3: descriptor deck_sha256=684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366 differs from the value the controller issued (64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N13",
+      "name": "source deck instead of launched hold deck (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T3: authorization already consumed"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M19-N14",
+      "name": "replayed consumed authorization (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": []
+      },
+      "expected": "ACCEPT",
+      "id": "M19-P02",
+      "name": "stage3 restart accepted with genuine bundle (19-case)",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "attempt": "A6Q-V4-ATTEMPT-0001",
+        "auth_id": "A6Q-V4-AUTHORIZATION-0001",
+        "emit": {
+          "attempt": "A6Q-V4-ATTEMPT-0001",
+          "auth_id": "A6Q-V4-AUTHORIZATION-0001",
+          "files": {
+            "cb_attempt_auth_v1.sha256": {
+              "bytes": 65,
+              "sha256": "7921D16D5A25215987927AE7901061EA4376F6A6AC9DDBF475348EBBBE211140"
+            },
+            "cb_attempt_auth_v1.txt": {
+              "bytes": 670,
+              "sha256": "9346B43F1C7543AFC921D29AF678396858BD008DE40B63F8A0F40898B7A0D546"
+            },
+            "cb_exec_mode_v3.sha256": {
+              "bytes": 65,
+              "sha256": "5D18E290A27A96E7EC2C7A92D3C11EE8F40ED5B4F2600737935C917221376F6A"
+            },
+            "cb_exec_mode_v3.txt": {
+              "bytes": 784,
+              "sha256": "0F94D7B0A95F4852BEBA0230A30A8591BDD5139AD9111F277532E542511970BB"
+            }
+          },
+          "manifest_sha256": "6e0eba11630407f421110fc7e3075e16a9d433757403cf7a1b83545a1fccf799",
+          "ok": true,
+          "reservation_id": "RES-M1C3-N2-6E0EBA116304-c3_c07q_a1_s1_hold_dc"
+        },
+        "ledger_digest_out_of_band": "518DEF204B1D985CAF2FD5C5CA93CD3855669F2B24526FC720080D578810FB3C",
+        "manifest_sha256": "6e0eba11630407f421110fc7e3075e16a9d433757403cf7a1b83545a1fccf799",
+        "ready_jobs": [
+          "c3_c07q_a1_s1_hold_dc"
+        ],
+        "reservation_id": "RES-M1C3-N2-6E0EBA116304-c3_c07q_a1_s1_hold_dc",
+        "verify_reasons": []
+      },
+      "expected": "ACCEPT",
+      "id": "M01",
+      "name": "Correctly bound authorized stage-1 fixture accepted by isolated verifier",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reasons": [
+          "T3: authorization was never issued by the controller (auth_id absent from the ledger)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M02",
+      "name": "Unauthorized RC03 V4 fixture refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "raised": "RC03 V4 stage-1 launched deck identity must be the hold-only deck 64450983"
+      },
+      "expected": "REFUSE",
+      "id": "M03",
+      "name": "Original source-model deck substituted for hold-only launched deck refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "stale_manifest": {
+          "raised": "Candidate hash mismatch: PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp"
+        },
+        "updated_manifest": {
+          "raised": "RC03 V4 stage-1 launched deck identity must be the hold-only deck 64450983"
+        }
+      },
+      "expected": "REFUSE",
+      "id": "M04",
+      "name": "One-byte launched-deck modification refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "angle_placeholder": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 uninstantiated mesh hash placeholder refused"
+          },
+          "ok": true
+        },
+        "empty": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 uninstantiated mesh hash placeholder refused"
+          },
+          "ok": true
+        },
+        "none": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 uninstantiated mesh hash placeholder refused"
+          },
+          "ok": true
+        }
+      },
+      "expected": "REFUSE",
+      "id": "M05",
+      "name": "Uninstantiated mesh hash refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "ab_placeholder": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 uninstantiated mesh hash placeholder refused"
+          },
+          "ok": true
+        },
+        "wrong_hex": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 canonical mesh identity is not the C07 receiver inventory"
+          },
+          "ok": true
+        }
+      },
+      "expected": "REFUSE",
+      "id": "M06",
+      "name": "Wrong canonical mesh identity refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "manifest_uel": {
+          "raised": "RC03 V4 stage-1 UEL source hash is not the reviewed 92D1A3EC identity"
+        },
+        "staged_frozen_uel": {
+          "raised": "RC03 V4 stage-1 staged UEL is not the exact V4 source bytes 92D1A3EC"
+        }
+      },
+      "expected": "REFUSE",
+      "id": "M07",
+      "name": "Wrong experimental UEL source hash refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "manifest_anchor": {
+          "raised": "RC03 V4 stage-1 UEL content anchor is not the reviewed 05301E72 anchor"
+        },
+        "source_recompute": {
+          "raised": "RC03 V4 experimental UEL source hash mismatch"
+        }
+      },
+      "expected": "REFUSE",
+      "id": "M08",
+      "name": "Wrong content anchor refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "copied_reasons": [
+          "T3: authorisation bytes differ from the bytes the controller issued",
+          "T3: authorization was issued for stage 1, not stage 3 (copied authorization)",
+          "T3: authorization was issued for attempt A6Q-V4-ATTEMPT-0001, not A6Q-V4-ATTEMPT-0003",
+          "T3: authorization is not bound to this stage manifest sha256",
+          "T3: authorization job differs from the descriptor",
+          "T3: descriptor mode=RESTART differs from the value the controller issued (FRESH)",
+          "T3: descriptor job=c3_c07q_a1_s3_fwd_dc differs from the value the controller issued (c3_c07q_a1_s1_hold_dc)",
+          "T3: descriptor pred=c3_c07q_a1_s2_hold_solve differs from the value the controller issued (NONE)",
+          "T3: descriptor pred_dir=/scratchtemp/pr21vyci/runs/mode1_a6_v4/s2 differs from the value the controller issued (NONE)",
+          "T3: descriptor pred_reservation=A6Q-V4-RESERVATION-0002 differs from the value the controller issued (NONE)",
+          "T3: descriptor hold_step=1 differs from the value the controller issued (0)",
+          "T3: descriptor hold_inc=2 differs from the value the controller issued (0)",
+          "T3: descriptor snapshot_sha256=B13BBDF7DD7A129886BA846F9A4F7F45C8EE71AEE4BBA41725F74DBA163193D6 differs from the value the controller issued (NONE)",
+          "T3: descriptor receipt_sha256=A37C0749FE1A58E1037D23F97BE419049E8515F4568688F7FD728507F5BAFB1A differs from the value the controller issued (NONE)",
+          "T3: descriptor attempt=A6Q-V4-ATTEMPT-0003 differs from the value the controller issued (A6Q-V4-ATTEMPT-0001)"
+        ],
+        "positive": {
+          "ok": true,
+          "reasons": []
+        },
+        "stale_reasons": [
+          "T3: authorization is not bound to this stage manifest sha256"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M09",
+      "name": "Copied or stale authorization refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "bundle_is_internally_self_consistent": true,
+        "reasons": [
+          "T3: authorization was never issued by the controller (auth_id absent from the ledger)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M10",
+      "name": "Self-consistent but unauthorized bundle refused by external trust root",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "consume": "CONSUMED",
+        "duplicate_reserve": {
+          "raised": "Job already submitted/reserved; reconcile scheduler; no duplicate"
+        },
+        "second_consume": {
+          "raised": "Consumed reservation/authorization refused: A6Q-V4-AUTHORIZATION-0001"
+        },
+        "verify_reasons_after_consumed": [
+          "T1: missing contract file cb_exec_mode_v3.txt",
+          "T1: missing contract file cb_exec_mode_v3.sha256",
+          "T1: missing contract file cb_attempt_auth_v1.txt",
+          "T1: missing contract file cb_attempt_auth_v1.sha256"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M11",
+      "name": "Consumed reservation refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "assert": {
+          "raised": "Ambiguous prior submission transaction cannot be automatically replayed"
+        },
+        "consume": {
+          "raised": "Ambiguous prior submission transaction cannot be automatically replayed"
+        },
+        "reserve": {
+          "raised": "RC03 V4 stage-1 qualification invalid: Ambiguous prior submission transaction cannot be automatically replayed: RES-M1C3-N2-6E0EBA116304-c3_c07q_a1_s1_hold_dc"
+        }
+      },
+      "expected": "REFUSE",
+      "id": "M12",
+      "name": "Ambiguous prior submission transaction cannot be automatically replayed",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "second_issue": {
+          "raised": "RC03 V4 stage-1 once-only authorization already issued: A6Q-V4-AUTHORIZATION-0001"
+        },
+        "second_reserve": {
+          "raised": "Job already submitted/reserved; reconcile scheduler; no duplicate"
+        }
+      },
+      "expected": "REFUSE",
+      "id": "M13",
+      "name": "Duplicate submission attempt refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "stage2": {
+          "adapter_detail": {
+            "raised": "RC03 V4 stage-1 manifest must declare stage == 1"
+          },
+          "adapter_refused": true,
+          "manifest_detail": {
+            "raised": "RC03 V4 stage-1 manifest must declare stage == 1"
+          },
+          "manifest_refused": true,
+          "trust_reasons": [
+            "T2: stage 2 is not admitted by this qualification adapter (stage-1 only); stage 2/3/4 substitution refused"
+          ],
+          "trust_root_refused": true
+        },
+        "stage3": {
+          "adapter_detail": {
+            "raised": "RC03 V4 stage-1 manifest must declare stage == 1"
+          },
+          "adapter_refused": true,
+          "manifest_detail": {
+            "raised": "RC03 V4 stage-1 manifest must declare stage == 1"
+          },
+          "manifest_refused": true,
+          "trust_reasons": [
+            "T2: stage 3 is not admitted by this qualification adapter (stage-1 only); stage 2/3/4 substitution refused"
+          ],
+          "trust_root_refused": true
+        },
+        "stage4": {
+          "adapter_detail": {
+            "raised": "RC03 V4 stage-1 manifest must declare stage == 1"
+          },
+          "adapter_refused": true,
+          "manifest_detail": {
+            "raised": "RC03 V4 stage-1 manifest must declare stage == 1"
+          },
+          "manifest_refused": true,
+          "trust_reasons": [
+            "T2: stage 4 is not admitted by this qualification adapter (stage-1 only); stage 2/3/4 substitution refused"
+          ],
+          "trust_root_refused": true
+        }
+      },
+      "expected": "REFUSE",
+      "id": "M14",
+      "name": "Stage 2/3/4 substituted for stage 1 refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cpus_8": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 resource envelope mismatch: cpus"
+          },
+          "ok": true
+        },
+        "job_mpi": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 must be serial only (mpi/smp false)"
+          },
+          "ok": true
+        },
+        "job_smp": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 must be serial only (mpi/smp false)"
+          },
+          "ok": true
+        },
+        "memory_32": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 resource envelope mismatch: memory_gb"
+          },
+          "ok": true
+        },
+        "queue_normal": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 resource envelope mismatch: queue"
+          },
+          "ok": true
+        },
+        "resources_memory": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 resource envelope mismatch: memory_gb"
+          },
+          "ok": true
+        },
+        "resources_mpi": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 must be serial only (mpi/smp false)"
+          },
+          "ok": true
+        },
+        "resources_walltime": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 resource envelope mismatch: walltime"
+          },
+          "ok": true
+        },
+        "walltime_0p4h": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 resource envelope mismatch: walltime"
+          },
+          "ok": true
+        },
+        "walltime_1h": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 resource envelope mismatch: walltime"
+          },
+          "ok": true
+        }
+      },
+      "expected": "REFUSE",
+      "id": "M15",
+      "name": "Unauthorized CPU count, memory, queue or walltime refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "bundle_missing_contract_file": {
+          "detail": {
+            "reasons": [
+              "T1: missing contract file cb_attempt_auth_v1.sha256"
+            ]
+          },
+          "ok": true
+        },
+        "four_contract_file_inventory_missing": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 contract file inventory must contain exactly four files"
+          },
+          "ok": true
+        },
+        "missing_acceptance_criteria": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 required acceptance-contract artifacts missing: acceptance_criteria"
+          },
+          "ok": true
+        }
+      },
+      "expected": "REFUSE",
+      "id": "M16",
+      "name": "Missing required acceptance-contract artifacts refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "external_predecessor_required": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 must not carry an external predecessor requirement"
+          },
+          "ok": true
+        },
+        "job_depends_on": {
+          "detail": {
+            "raised": "RC03 V4 stage-1 job must have no dependencies"
+          },
+          "ok": true
+        },
+        "stage1_predecessor_bindings": {
+          "detail": {
+            "reasons": [
+              "T5: a FRESH stage must not carry predecessor bindings",
+              "T5: a FRESH stage must declare hold_step=0 hold_inc=0"
+            ]
+          },
+          "ok": true
+        }
+      },
+      "expected": "REFUSE",
+      "id": "M17",
+      "name": "Unexpected predecessor requirement or invalid predecessor identity refused",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "offline_marker_receipt_sha256": "84E43501E75749A4658FA5FAE56C60200D8910B9CDCD3A13670844B500E14F37",
+        "reasons": [
+          "T5: offline fixture receipt cannot satisfy a native predecessor receipt requirement (marker OFFLINE_FIXTURE)"
+        ]
+      },
+      "expected": "REFUSE",
+      "id": "M18",
+      "name": "Offline fixture receipt cannot satisfy a native predecessor receipt requirement",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "case3_pins_identical_to_prod_gate": true,
+        "case3_pins_identical_to_prod_preflight": true,
+        "existing_n2_manifest_parity": true,
+        "existing_regression_tests": {
+          "preexisting_stale_preflight_missing_manifest_test_on_unchanged_production": {
+            "command": [
+              "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/unit/test_case3_package312_n2_n3_hpc.py",
+              "-k",
+              "preflight_detects_missing_runtime_manifest_and_guard"
+            ],
+            "expected_zero_exit": false,
+            "returncode": 1,
+            "stderr_tail": "",
+            "stdout_tail": "INATED]\\n\", encoding=\"utf-8\")\n                return \"\"\n    \n            payload = {\n                \"files\": batch[\"files\"],\n                \"manifest_filename\": \"M1_MC_C3_N2_RES_R2_AUTHORIZATION.json\",\n                \"manifest_sha256\": man_key,\n                \"command_sha256\": batch[\"jobs\"][0][\"command_sha256\"],\n                \"submission_queue\": \"entry_imfdfkmq\",\n                \"batch\": batch,\n            }\n            orig_stat = real_path_cls.stat\n            with mock.patch.object(pre, \"Path\", _ScratchPath), \\\n                 mock.patch.object(pre.subprocess, \"run\", side_effect=_fake_run), \\\n                 mock.patch.object(pre.subprocess, \"call\", return_value=0), \\\n                 mock.patch.object(pre, \"run_shell\", side_effect=_fake_run_shell), \\\n                 mock.patch.object(pre.shutil, \"which\", return_value=\"/usr/sbin/sendmail\"), \\\n                 mock.patch.object(_ScratchPath, \"home\", return_value=home_dir), \\\n                 mock.patch.object(real_path_cls, \"stat\", lambda self_p, **kw: SimpleNamespace(st_mode=0o100600) if str(self_p).endswith(\"notifications.env\") else orig_stat(self_p, **kw)):\n                # Positive control: all runtime dependencies present\n                ok = pre.check(payload)\n                self.assertTrue(ok[\"passed\"])\n    \n                # Negative control 1: missing manifest JSON on scratch (exact 1427076 defect)\n                (scratch / \"M1_MC_C3_N2_RES_R2_AUTHORIZATION.json\").unlink()\n                with self.assertRaisesRegex(RuntimeError, \"Missing staged runtime dependency\"):\n>                   pre.check(payload)\n\ntests\\unit\\test_case3_package312_n2_n3_hpc.py:1677: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nscripts\\hpc\\preflight_package49_authorization.py:442: in check\n    require(mpath.is_file(), 'Missing staged runtime dependency (manifest): ' + manifest_filename)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\n    def require(ok, reason):\n        if not ok:\n>           raise ValueError(reason)\nE           ValueError: Missing staged runtime dependency (manifest): M1_MC_C3_N2_RES_R2_AUTHORIZATION.json\n\nscripts\\hpc\\preflight_package49_authorization.py:148: ValueError\n=========================== short test summary info ===========================\nFAILED tests/unit/test_case3_package312_n2_n3_hpc.py::TestPackage312R1MethodCCase3N2N3::test_preflight_detects_missing_runtime_manifest_and_guard\n1 failed, 24 deselected in 0.89s\n"
+          },
+          "preexisting_stale_r2_datacheck_test_on_unchanged_production": {
+            "command": [
+              "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/unit/test_case3_package312_n2_n3_hpc.py",
+              "-k",
+              "r2_datacheck_bootstrap_and_end_to_end_mocked_gate"
+            ],
+            "expected_zero_exit": false,
+            "returncode": 1,
+            "stderr_tail": "",
+            "stdout_tail": "                    elif \"exit 0\" in script:\n                            cap_p.write_text(\" - COMPLETED]\\n\", encoding=\"utf-8\")\n                        elif \"exit 1\" in script:\n                            cap_p.write_text(\" - FAILED]\\n\", encoding=\"utf-8\")\n                        elif \"kill -TERM\" in script:\n                            cap_p.write_text(\" - TERMINATED]\\n\", encoding=\"utf-8\")\n                    return \"\"\n    \n                orig_stat = real_path_cls.stat\n                with mock.patch.object(pre, \"Path\", _ScratchPath), \\\n                     mock.patch.object(pre.subprocess, \"run\", side_effect=_fake_run), \\\n                     mock.patch.object(pre.subprocess, \"call\", return_value=0), \\\n                     mock.patch.object(pre, \"run_shell\", side_effect=_fake_run_shell), \\\n                     mock.patch.object(pre.shutil, \"which\", return_value=\"/usr/sbin/sendmail\"), \\\n                     mock.patch.object(_ScratchPath, \"home\", return_value=home_dir), \\\n                     mock.patch.object(real_path_cls, \"stat\", lambda self_p, **kw: SimpleNamespace(st_mode=0o100600) if str(self_p).endswith(\"notifications.env\") else orig_stat(self_p, **kw)):\n                    return pre.check(payload)\n    \n            # 1) B07 Negative: ANY active job (job_state = R) rejects Case 3 preflight!\n            with self.assertRaisesRegex(RuntimeError, \"exclusivity\"):\n>               _run_preflight(active_stdout=\"Job Id: 1499000.mmaster02\\n    job_state = R\\n\")\n\ntests\\unit\\test_case3_package312_n2_n3_hpc.py:841: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ntests\\unit\\test_case3_package312_n2_n3_hpc.py:837: in _run_preflight\n    return pre.check(payload)\n           ^^^^^^^^^^^^^^^^^^\nscripts\\hpc\\preflight_package49_authorization.py:414: in check\n    require(active_count == 0, 'Case 3 single-job scheduler exclusivity violated: active PBS job present')\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\n    def require(ok, reason):\n        if not ok:\n>           raise ValueError(reason)\nE           ValueError: Case 3 single-job scheduler exclusivity violated: active PBS job present\n\nscripts\\hpc\\preflight_package49_authorization.py:148: ValueError\n=========================== short test summary info ===========================\nFAILED tests/unit/test_case3_package312_n2_n3_hpc.py::TestPackage312R1MethodCCase3N2N3::test_r2_datacheck_bootstrap_and_end_to_end_mocked_gate\n1 failed, 24 deselected in 0.90s\n"
+          },
+          "pytest_named_job_once_only": {
+            "command": [
+              "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/unit/test_named_job_once_only.py"
+            ],
+            "expected_zero_exit": true,
+            "returncode": 0,
+            "stderr_tail": "",
+            "stdout_tail": "...                                                                      [100%]\n3 passed in 0.49s\n"
+          },
+          "pytest_p1_f11_solve_binding_contract": {
+            "command": [
+              "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/unit/test_p1_f11_solve_binding_contract.py"
+            ],
+            "expected_zero_exit": true,
+            "returncode": 0,
+            "stderr_tail": "",
+            "stdout_tail": "..                                                                       [100%]\n2 passed in 0.48s\n"
+          },
+          "pytest_package312_controller_subset": {
+            "command": [
+              "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/unit/test_case3_package312_n2_n3_hpc.py",
+              "-k",
+              "n2_hpc_bundle_and_mode1_execution_gate_contracts or n2_execution_guard_negative_controls_and_watchdog"
+            ],
+            "expected_zero_exit": true,
+            "returncode": 0,
+            "stderr_tail": "",
+            "stdout_tail": "..                                                                       [100%]\n2 passed, 23 deselected in 0.98s\n"
+          }
+        },
+        "predicate_parity_B45K": true,
+        "predicate_parity_C07": {
+          "exception": "Standalone SOLVE verifier source hash differs from the pinned verifier"
+        },
+        "production_gate_still_refuses_v4_stage1": {
+          "detail": {
+            "raised": "Qualified manifest required"
+          },
+          "refused": true
+        },
+        "rc03v4_pins_parity_gate_preflight_trustroot": true
+      },
+      "expected": "PASS",
+      "id": "M19",
+      "name": "Existing qualified production paths retain previous verified behavior",
+      "observed": "PASS",
+      "ok": true
+    },
+    {
+      "detail": {
+        "all_gate_tests_used_isolated_sandbox_roots": true,
+        "canonical_ledgers_unchanged": {
+          "project_coordination/HPC_JOB_LEDGER.csv": {
+            "after": "909040854002DC4A65490DD02D9EC48A03363DA7FE70513AA7EA7CB2DFA8088E",
+            "before": "909040854002DC4A65490DD02D9EC48A03363DA7FE70513AA7EA7CB2DFA8088E",
+            "unchanged": true
+          },
+          "project_coordination/MODE1_BATCH_SUBMISSIONS.json": {
+            "after": "0033BA6DA3A217626FF53F418B33713F62F547BEDDCF7EC02F1B18692099BA4A",
+            "before": "0033BA6DA3A217626FF53F418B33713F62F547BEDDCF7EC02F1B18692099BA4A",
+            "unchanged": true
+          },
+          "project_coordination/MODE1_EXECUTION_LEDGER.json": {
+            "after": "B427B399604808F82C2826C53877E78A54194E3118D54626A73B736DD91E63B8",
+            "before": "B427B399604808F82C2826C53877E78A54194E3118D54626A73B736DD91E63B8",
+            "unchanged": true
+          }
+        },
+        "expected_identity_matches": {
+          ".agents/qsub-safety-gate.ps1": true,
+          "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp": true,
+          "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp": true,
+          "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for": true,
+          "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for": true,
+          "scripts/hpc/Invoke-Mode1Execution.ps1": true,
+          "scripts/hpc/Submit-Mode1Batch.ps1": true,
+          "scripts/hpc/case3_standalone_solve_binding.py": true,
+          "scripts/hpc/mode1_execution_gate.py": true,
+          "scripts/hpc/preflight_package49_authorization.py": true
+        },
+        "no_pbs_ssh_scheduler_abaqus_invoked_by_harness": true,
+        "production_files_unchanged": {
+          ".agents/qsub-safety-gate.ps1": true,
+          "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp": true,
+          "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for": true,
+          "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp": true,
+          "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for": true,
+          "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for": true,
+          "project_coordination/HPC_JOB_LEDGER.csv": true,
+          "project_coordination/MODE1_BATCH_SUBMISSIONS.json": true,
+          "project_coordination/MODE1_EXECUTION_LEDGER.json": true,
+          "scripts/hpc/Invoke-Mode1Execution.ps1": true,
+          "scripts/hpc/Submit-Mode1Batch.ps1": true,
+          "scripts/hpc/case3_standalone_solve_binding.py": true,
+          "scripts/hpc/mode1_execution_gate.py": true,
+          "scripts/hpc/preflight_package49_authorization.py": true
+        }
+      },
+      "expected": "PASS",
+      "id": "M20",
+      "name": "No offline test invokes live PBS submission or modifies canonical production ledgers",
+      "observed": "PASS",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "mandatory_controller_tests": 20,
+    "matrix_expected_accept": 2,
+    "matrix_expected_refuse": 17,
+    "nineteen_case_matrix_cases": 19,
+    "total_cases": 39
+  },
+  "failed": [],
+  "operation_id": "A6_RC03_V4_STAGE1_EXACT_BINDING_AND_CONTROLLER_INTEGRATION_CLOSURE_V2",
+  "production_after": {
+    ".agents/qsub-safety-gate.ps1": "F098A46C4D2F9A093C86B52FF706CB65C3D570055135DEFE782E80B14C61E7EB",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "project_coordination/HPC_JOB_LEDGER.csv": "909040854002DC4A65490DD02D9EC48A03363DA7FE70513AA7EA7CB2DFA8088E",
+    "project_coordination/MODE1_BATCH_SUBMISSIONS.json": "0033BA6DA3A217626FF53F418B33713F62F547BEDDCF7EC02F1B18692099BA4A",
+    "project_coordination/MODE1_EXECUTION_LEDGER.json": "B427B399604808F82C2826C53877E78A54194E3118D54626A73B736DD91E63B8",
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+    "scripts/hpc/Submit-Mode1Batch.ps1": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063",
+    "scripts/hpc/case3_standalone_solve_binding.py": "D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0",
+    "scripts/hpc/mode1_execution_gate.py": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+    "scripts/hpc/preflight_package49_authorization.py": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F"
+  },
+  "production_before": {
+    ".agents/qsub-safety-gate.ps1": "F098A46C4D2F9A093C86B52FF706CB65C3D570055135DEFE782E80B14C61E7EB",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+    "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+    "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "project_coordination/HPC_JOB_LEDGER.csv": "909040854002DC4A65490DD02D9EC48A03363DA7FE70513AA7EA7CB2DFA8088E",
+    "project_coordination/MODE1_BATCH_SUBMISSIONS.json": "0033BA6DA3A217626FF53F418B33713F62F547BEDDCF7EC02F1B18692099BA4A",
+    "project_coordination/MODE1_EXECUTION_LEDGER.json": "B427B399604808F82C2826C53877E78A54194E3118D54626A73B736DD91E63B8",
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+    "scripts/hpc/Submit-Mode1Batch.ps1": "73982C55697B8F5D1C04B540A2B4AAB6F958578FC8AFDDACBBBA64D391BD5063",
+    "scripts/hpc/case3_standalone_solve_binding.py": "D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0",
+    "scripts/hpc/mode1_execution_gate.py": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+    "scripts/hpc/preflight_package49_authorization.py": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F"
+  },
+  "production_unchanged": true,
+  "record": "RC03_V4_STAGE1_CONTROLLER_V2_QUALIFICATION_RESULT",
+  "regression_tests": {
+    "preexisting_stale_preflight_missing_manifest_test_on_unchanged_production": {
+      "command": [
+        "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_case3_package312_n2_n3_hpc.py",
+        "-k",
+        "preflight_detects_missing_runtime_manifest_and_guard"
+      ],
+      "expected_zero_exit": false,
+      "returncode": 1,
+      "stderr_tail": "",
+      "stdout_tail": "INATED]\\n\", encoding=\"utf-8\")\n                return \"\"\n    \n            payload = {\n                \"files\": batch[\"files\"],\n                \"manifest_filename\": \"M1_MC_C3_N2_RES_R2_AUTHORIZATION.json\",\n                \"manifest_sha256\": man_key,\n                \"command_sha256\": batch[\"jobs\"][0][\"command_sha256\"],\n                \"submission_queue\": \"entry_imfdfkmq\",\n                \"batch\": batch,\n            }\n            orig_stat = real_path_cls.stat\n            with mock.patch.object(pre, \"Path\", _ScratchPath), \\\n                 mock.patch.object(pre.subprocess, \"run\", side_effect=_fake_run), \\\n                 mock.patch.object(pre.subprocess, \"call\", return_value=0), \\\n                 mock.patch.object(pre, \"run_shell\", side_effect=_fake_run_shell), \\\n                 mock.patch.object(pre.shutil, \"which\", return_value=\"/usr/sbin/sendmail\"), \\\n                 mock.patch.object(_ScratchPath, \"home\", return_value=home_dir), \\\n                 mock.patch.object(real_path_cls, \"stat\", lambda self_p, **kw: SimpleNamespace(st_mode=0o100600) if str(self_p).endswith(\"notifications.env\") else orig_stat(self_p, **kw)):\n                # Positive control: all runtime dependencies present\n                ok = pre.check(payload)\n                self.assertTrue(ok[\"passed\"])\n    \n                # Negative control 1: missing manifest JSON on scratch (exact 1427076 defect)\n                (scratch / \"M1_MC_C3_N2_RES_R2_AUTHORIZATION.json\").unlink()\n                with self.assertRaisesRegex(RuntimeError, \"Missing staged runtime dependency\"):\n>                   pre.check(payload)\n\ntests\\unit\\test_case3_package312_n2_n3_hpc.py:1677: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nscripts\\hpc\\preflight_package49_authorization.py:442: in check\n    require(mpath.is_file(), 'Missing staged runtime dependency (manifest): ' + manifest_filename)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\n    def require(ok, reason):\n        if not ok:\n>           raise ValueError(reason)\nE           ValueError: Missing staged runtime dependency (manifest): M1_MC_C3_N2_RES_R2_AUTHORIZATION.json\n\nscripts\\hpc\\preflight_package49_authorization.py:148: ValueError\n=========================== short test summary info ===========================\nFAILED tests/unit/test_case3_package312_n2_n3_hpc.py::TestPackage312R1MethodCCase3N2N3::test_preflight_detects_missing_runtime_manifest_and_guard\n1 failed, 24 deselected in 0.89s\n"
+    },
+    "preexisting_stale_r2_datacheck_test_on_unchanged_production": {
+      "command": [
+        "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_case3_package312_n2_n3_hpc.py",
+        "-k",
+        "r2_datacheck_bootstrap_and_end_to_end_mocked_gate"
+      ],
+      "expected_zero_exit": false,
+      "returncode": 1,
+      "stderr_tail": "",
+      "stdout_tail": "                    elif \"exit 0\" in script:\n                            cap_p.write_text(\" - COMPLETED]\\n\", encoding=\"utf-8\")\n                        elif \"exit 1\" in script:\n                            cap_p.write_text(\" - FAILED]\\n\", encoding=\"utf-8\")\n                        elif \"kill -TERM\" in script:\n                            cap_p.write_text(\" - TERMINATED]\\n\", encoding=\"utf-8\")\n                    return \"\"\n    \n                orig_stat = real_path_cls.stat\n                with mock.patch.object(pre, \"Path\", _ScratchPath), \\\n                     mock.patch.object(pre.subprocess, \"run\", side_effect=_fake_run), \\\n                     mock.patch.object(pre.subprocess, \"call\", return_value=0), \\\n                     mock.patch.object(pre, \"run_shell\", side_effect=_fake_run_shell), \\\n                     mock.patch.object(pre.shutil, \"which\", return_value=\"/usr/sbin/sendmail\"), \\\n                     mock.patch.object(_ScratchPath, \"home\", return_value=home_dir), \\\n                     mock.patch.object(real_path_cls, \"stat\", lambda self_p, **kw: SimpleNamespace(st_mode=0o100600) if str(self_p).endswith(\"notifications.env\") else orig_stat(self_p, **kw)):\n                    return pre.check(payload)\n    \n            # 1) B07 Negative: ANY active job (job_state = R) rejects Case 3 preflight!\n            with self.assertRaisesRegex(RuntimeError, \"exclusivity\"):\n>               _run_preflight(active_stdout=\"Job Id: 1499000.mmaster02\\n    job_state = R\\n\")\n\ntests\\unit\\test_case3_package312_n2_n3_hpc.py:841: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ntests\\unit\\test_case3_package312_n2_n3_hpc.py:837: in _run_preflight\n    return pre.check(payload)\n           ^^^^^^^^^^^^^^^^^^\nscripts\\hpc\\preflight_package49_authorization.py:414: in check\n    require(active_count == 0, 'Case 3 single-job scheduler exclusivity violated: active PBS job present')\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\n    def require(ok, reason):\n        if not ok:\n>           raise ValueError(reason)\nE           ValueError: Case 3 single-job scheduler exclusivity violated: active PBS job present\n\nscripts\\hpc\\preflight_package49_authorization.py:148: ValueError\n=========================== short test summary info ===========================\nFAILED tests/unit/test_case3_package312_n2_n3_hpc.py::TestPackage312R1MethodCCase3N2N3::test_r2_datacheck_bootstrap_and_end_to_end_mocked_gate\n1 failed, 24 deselected in 0.90s\n"
+    },
+    "pytest_named_job_once_only": {
+      "command": [
+        "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_named_job_once_only.py"
+      ],
+      "expected_zero_exit": true,
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "...                                                                      [100%]\n3 passed in 0.49s\n"
+    },
+    "pytest_p1_f11_solve_binding_contract": {
+      "command": [
+        "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_p1_f11_solve_binding_contract.py"
+      ],
+      "expected_zero_exit": true,
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "..                                                                       [100%]\n2 passed in 0.48s\n"
+    },
+    "pytest_package312_controller_subset": {
+      "command": [
+        "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_case3_package312_n2_n3_hpc.py",
+        "-k",
+        "n2_hpc_bundle_and_mode1_execution_gate_contracts or n2_execution_guard_negative_controls_and_watchdog"
+      ],
+      "expected_zero_exit": true,
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "..                                                                       [100%]\n2 passed, 23 deselected in 0.98s\n"
+    }
+  },
+  "review_authorization": "HND-C22R-ORCH55-20261215-001",
+  "scope": "OFFLINE ONLY: 0 PBS, 0 SSH, 0 scheduler, 0 Abaqus jobs, 0 retries, 0 deployments, 0 production ledger writes",
+  "verdict": "PASS"
+}
