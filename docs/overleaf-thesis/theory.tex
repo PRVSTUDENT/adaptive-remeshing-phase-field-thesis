@@ -87,7 +87,7 @@ Inspection of the frozen Fortran user subroutine \texttt{f42\_\allowbreak mixed\
 \end{enumerate}
 This distinction between the Miehe spectral split~\eqref{eq:ch2-miehe-split} reported by \citet{PandeyKumar2025} and the frozen \texttt{UEL} equations~\eqref{eq:ch2-uel-driving}--\eqref{eq:ch2-uel-stiffness} is central to interpreting benchmark comparisons: as noted in Chapters~\ref{ch:MethodA}, \ref{ch:MethodC}, and~\ref{ch:Discussion}, whether this split difference—alongside unstated out-of-plane thickness, plane-stress versus plane-strain selection, and load normalization—accounts for the sixfold Case~3 peak-force discrepancy ($4.33\,\mathrm{kN}$ vs.\ $\sim 0.7\,\mathrm{kN}$) remains an unverified hypothesis without a controlled spectral-split \texttt{UEL} ablation.
 
-\paragraph*{Generic variational equations versus the hybrid algorithmic pair in \texttt{f42\_mixed\_uel.for}.}
+\paragraph*{Generic variational equations and the hybrid algorithmic pair.}
 In a variationally consistent split formulation with $\psie(\eten, \damage) = g(\damage)\posE_0(\eten) + \psie_0^-(\eten)$, taking the first variation of~\eqref{eq:ch2-total-energy} separately with respect to $\uvec$ and $\damage$ gives the generic Euler--Lagrange equilibrium and phase-field equations \citep{Miehe2010a,Miehe2010b}:
 \begin{align}
   \nabla \cdot \left( g(\damage)\frac{\partial \posE_0}{\partial \eten} + \frac{\partial \psie_0^-}{\partial \eten} \right) &= \boldsymbol{0} \quad \text{in } \Omega, &
