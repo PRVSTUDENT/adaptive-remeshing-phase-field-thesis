@@ -1,0 +1,54 @@
+--- a/scripts/hpc/exp_v5_g0_patch_trust_root.py
++++ b/scripts/hpc/exp_v5_g0_patch_trust_root.py
+@@ -33,6 +33,7 @@
+ P0_C1_R1_V2_SOLVE_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_V2_SOLVE_EXACT_BINDING_V1"
+ P0_C1_R1_V3_DC_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_V3_DC_EXACT_BINDING_V1"
+ P0_C1_R1_V3_SOLVE_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_V3_SOLVE_EXACT_BINDING_V1"
++P0_C1_R1_V4_SOLVE_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_V4_SOLVE_EXACT_BINDING_V1"
+ 
+ EXP_V5_FILENAME = "f42_mixed_uel_committed_obstacle_exp_v5.for"
+ EXP_V5_UEL_SHA = "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D"
+@@ -330,6 +331,43 @@
+         "predecessor_contract_id": P0_C1_R1_V3_DC_CONTRACT_ID,
+         "abaqus_mode_flag": "interactive",
+     },
++    P0_C1_R1_V4_SOLVE_CONTRACT_ID: {
++        "contract_id": P0_C1_R1_V4_SOLVE_CONTRACT_ID,
++        "manifest_sha256": "3B5981F153C942B00C55BCB7CD5FFB065C4FBD9D456B009CFE58137A482766A8",
++        "technical_stage": "C1-2",
++        "campaign_id": "CROSSBENCH_EXP_V5_R1_P0_CASE1_V4",
++        "stage": 2,
++        "stage_kind": "DONOR_SOLVE",
++        "job": "PK_C1_C00_EXP5R1_DONOR_V4",
++        "job_kind": "SOLVE",
++        "execution_mode": "SOLVE",
++        "operation": "P0_C1_C00_EXP5R1_DONOR_V4_SOLVE",
++        "attempt_id": "P0-C1-C00-EXP5R1-V4-SOLVE-0001",
++        "auth_id": "P0-C1-C00-EXP5R1-V4-SOLVE-AUTH-0001",
++        "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V4-SOLVE-0001",
++        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v4_solve",
++        "pbs": "submit_PK_C1_C00_EXP5R1_DONOR_V4.pbs",
++        "pbs_sha256": "5DF9EB1120F76B30A6FD257AA697BAD9ECDE45D31163E9006F302316FE914267",
++        "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v4_solve/submit_PK_C1_C00_EXP5R1_DONOR_V4.pbs"',
++        "cb_exec_mode_sha256": "4BCF4E5B9E3CA1523E8CBA781DF6BF2B5B388E84D2BBDC5F062C5F25CDAEA852",
++        "cb_attempt_auth_sha256": "9BF2D87FD6FF784B76712B7A41574232E5531646DEAC9B5D14380EC455737E11",
++        "uel_filename": EXP_V5_R1_FILENAME,
++        "uel_sha256": EXP_V5_R1_UEL_SHA,
++        "uel_anchor_sha256": EXP_V5_R1_ANCHOR_SHA,
++        "deck_filename": "PK_C1_C00_EXP5R1_DONOR_V3.inp",
++        "deck_sha256": "FC10EA02B48E24043FC2F7D5D4A94B293A0284A5771D24C26012A7F6E70AFF24",
++        "deck_heading": "EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR_V3",
++        "mesh_sha256": "9F983914FB4026A3FE62D04E1F46D2846353E7DE38433CF6FFCFFF4247D0A8F0",
++        "d_lb_digest": "EFBF2E29EC1089B9",
++        "conn_digest": "BC3A71AE5B72C41A",
++        "nphys": 2906,
++        "nnode": 2988,
++        "walltime_hours": 2,
++        "obst_txt_sha256": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
++        "predecessor_job": "PK_C1_C00_EXP5R1_DONOR_V3_DC",
++        "predecessor_contract_id": P0_C1_R1_V3_DC_CONTRACT_ID,
++        "abaqus_mode_flag": "interactive",
++    },
+ }
+ 
+ _HEX64 = re.compile(r"^[0-9A-Fa-f]{64}$")

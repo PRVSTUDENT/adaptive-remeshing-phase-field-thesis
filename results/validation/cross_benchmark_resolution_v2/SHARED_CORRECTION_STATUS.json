@@ -11,7 +11,8 @@
     "HND-C22R-G0EXP5R1-20261216-002 (APPROVE 1-file V9 trust-root update + G0 R1 Stage-2 SOLVE 1429277)",
     "HND-C22R-G0EXP5R1-20261216-003 (REJECT / DIAGNOSE -> G0-R1-AUDIT-01..06 reconciled)",
     "HND-C22R-G0EXP5R1-20261216-004 (ACCEPTED G0 R1 reconciled audit; 4 offline readiness items P0-R01..R04 + G0-R1-CLASSIFICATION-07)",
-    "HND-C22R-G0EXP5R1-20261216-005 (APPROVE V10R2 + P0 V2 conditional; V2 DC 1429286 Abaqus rc=0 before argparse exit 2)"
+    "HND-C22R-G0EXP5R1-20261216-005 (APPROVE V10R2 + P0 V2 conditional; V2 DC 1429286 Abaqus rc=0 before argparse exit 2)",
+    "HND-C22R-G0EXP5R1-20261216-006 (APPROVE V10R3 + P0 V3 conditional; V3 DC 1429325.mmaster02 PASSED Exit_status=0; V3 SOLVE pre-qsub Access denied)"
   ],
   "preserved_identities": {
     "b45k_running_job": "1429182.mmaster02",
@@ -67,7 +68,7 @@
       "G0-R1-AUDIT-05",
       "G0-R1-AUDIT-06"
     ],
-    "live_deployed_controller_version": "V10R2_APPROVED_HND_005",
+    "live_deployed_controller_version": "V10R3_APPROVED_HND_006",
     "isolated_p0_case1_controller_candidate_v10": {
       "path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate/CANDIDATE_SUMMARY.json",
       "sha256": "04DA7CD056C9D059EF742C6E587B3F2C4D8EC2A9BABA1DEF8EEC9D33F3423571",
@@ -79,7 +80,7 @@
     },
     "restart_parity": "UNVERIFIED",
     "repeated_multilevel_refinement": "NOT_QUALIFIED",
-    "native_qualification_status": "V10R2_DEPLOYED__1429286_ABAQUS_DC_PASS_PBS_CLI_EXIT2__P0_V3_AND_V10R3_READY",
+    "native_qualification_status": "V10R3_DEPLOYED__1429325_V3_DC_PASSED_EXIT0__V3_SOLVE_PRE_QSUB_ACCESS_DENIED__P0_V4_AND_V10R4_READY",
     "g0_r1_independent_review_decision": "ACCEPTED_AS_EVIDENCE_QUALIFIED_PATCH_INVESTIGATION",
     "g0_r1_accepting_review_correlation_id": "HND-C22R-G0EXP5R1-20261216-004",
     "g0_r1_accepting_review_sha256": "C0889EE7A735A73ED2F1DB5FFB03CA61ED77482F2D7CBD62E90AAD6A93C9DBC2",
@@ -133,6 +134,21 @@
       "package_summary_sha256": "C74B9A8578EEAB29F0AB304FD3C29FBE0A3224596FAC0D86083990746D44F1D9",
       "controller_v10r3_summary_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v3/CANDIDATE_SUMMARY.json",
       "controller_v10r3_summary_sha256": "E792D82C90FF9D996D0232CF04E5D8B08F50A1121BA53FE7D9C475384E03AA64",
+      "deployed_live": true,
+      "v10r3_deployment_receipt_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v3/V10R3_LIVE_DEPLOYMENT_RECEIPT.json",
+      "v10r3_deployment_receipt_sha256": "5226BB3E03AC51194D19A105C7A73E0BC15D697757F2AD0DACB955929225CA48",
+      "stage1_dc_job": "1429325.mmaster02",
+      "stage1_dc_exit_status": 0,
+      "stage1_terminal_receipt_path": "project_coordination/p0_c1_v3_stage1_terminal_receipt.json",
+      "stage1_terminal_receipt_sha256": "6019B858733DE78ED03F4EDAF739C4FC57CF39E04C59F6173F8EB212B2111E09",
+      "stage2_v3_solve_pre_qsub_abort": "RES-M1P0-C1-C00-EXP5R1-V3-SOLVE-0001 consumed; Submit-Mode1Batch.ps1:157 CreateProcess Access denied; 0 PBS submitted"
+    },
+    "p0_case1_v4_solve_and_v10r4_candidate": {
+      "package_summary_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor_v4/P0_CASE1_C00_EXP5R1_V4_SUMMARY.json",
+      "package_summary_sha256": "93E49241C19698CB932D3FB5BFF2CE0F1169761A7FC1C94653D4956EE63A8137",
+      "controller_v10r4_summary_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v4/CANDIDATE_SUMMARY.json",
+      "controller_v10r4_summary_sha256": "63439D84E400371A08E3EFB8CF121A3567F5367FB5DC8BFEB8163B7C70172A4D",
+      "reuses_stage1_dc_job": "1429325.mmaster02",
       "deployed_live": false
     }
   },

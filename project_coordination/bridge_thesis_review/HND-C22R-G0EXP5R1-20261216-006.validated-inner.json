@@ -1,0 +1,581 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-G0EXP5R1-20261216-006",
+  "task_id": "METHOD_C_CBV2_P0_1429286_FORENSICS_AND_V3_CORRECTIVE_RELEASE",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "e360a7b8bf474032ca9e6b86b607db08f0d521f3",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "The native Case 1 datacheck failure has been independently diagnosed as a PBS wrapper command-line interface defect occurring after successful Abaqus datacheck execution, rather than a failure of the finite element model, obstacle initialization or EXP_V5_R1 numerical formulation. The archived scheduler record, watchdog execution record, DAT, MSG, stdout and PBS log independently reproduce their submitted SHA-256 identities and establish the reported failure sequence. The V3 corrective deck differs from the previously approved V2 deck in exactly two identifying text lines; all mesh coordinates, element connectivity, material definitions, boundary conditions, loading amplitudes and output requests remain unchanged. The V3 PBS datacheck script replaces the obsolete verify-datacheck arguments with the actual current receipt-producer interface. Independent SHA-256 recomputation confirms the three proposed controller replacement files, their three patches, all six current repository production controller identities, both manifests, both PBS scripts, both V3 decks, the numerical source and the obstacle input. The corrective operation is therefore approved for exact three-file V10R3 deployment and a maximum of two conditional native PBS submissions, subject to the preconditions below. The reported V3 regression is narrower than its end-to-end test name suggests: it proves the literal PBS producer command and profile compatibility but does not execute the full positive Stage-2 production preflight lifecycle. This must be covered by the existing production integration harness before native submission. The donor checkpoint acceptance contract is improved but still contains one inconsistent integration-point description and must retain the previously registered history-monotonicity and incomplete-fracture requirements during the numerical audit. No UEL modification, changed physical loading, automatic retry or adaptive receiver execution is authorized.",
+  "independent_verification": {
+    "repository_access": "SUCCESS",
+    "verification_method": [
+      "Commit-pinned retrieval of native execution artifacts.",
+      "Direct inspection of the scheduler terminal record, Abaqus DAT and MSG files, watchdog execution record, stdout and PBS failure log.",
+      "Independent SHA-256 recomputation from repository file bytes.",
+      "Direct comparison of every line in the V2 and V3 input decks.",
+      "Direct inspection of the old and corrected PBS verify-datacheck command lines.",
+      "Direct inspection of the actual receipt-producer command-line interface and V3 regression source.",
+      "Direct inspection of all three proposed controller patches.",
+      "Comparison of the V3 checkpoint contract against the preceding independent review requirements.",
+      "Independent verification that the previously visually inspected mesh figure remains byte-identical."
+    ],
+    "verified_native_evidence_hashes": {
+      "qstat_xf_1429286.txt": "EBEB2C336E13EDA9FC8CC755FF17169EB785AB4DAC8097F180D05B46E3FA7F5D",
+      "submit_PK_C1_C00_EXP5R1_DONOR_V2_DC.log": "6BF93B9134E809EAEEBB89A7818475611595F25F387F34A120416B4652621E13",
+      "PK_C1_C00_EXP5R1_DONOR_V2_DC.dat": "94C879F0A83CA44E06CA4AF61A0AA8E82ABDCF91184C8C2F7AE5CD0EDD1436F4",
+      "PK_C1_C00_EXP5R1_DONOR_V2_DC.msg": "7F29236CB715ACC7F86B345806D2D0903998AED042A5EB4990C2BD41F780C551",
+      "PK_C1_C00_EXP5R1_DONOR_V2_DC_exec_record.json": "F3CCF20481E25FAB765A7F018B6A7EC37146E65BA56BC695A34A1AF1EBE83057",
+      "PK_C1_C00_EXP5R1_DONOR_V2_DC_stdout.log": "6DDEA9C78F5DCFAB29DCEC63CCA7CCB8E56F5336B9CAB59B97C98F8FA9B4CBC1",
+      "P0_C1_1429286_FAILURE_FORENSICS.json": "A66ECB02C12DEF4518CB9FD1F729B60E7D6A95C1146E026DFEBF4F3E817F633D",
+      "V10R2_LIVE_DEPLOYMENT_RECEIPT.json": "2443603138E5073CFB0C4113A0B8FDF9184EEDF5BC4D2A85CE67F91C2F1837D0"
+    },
+    "verified_corrective_package_hashes": {
+      "P0_CASE1_C00_EXP5R1_V3_SUMMARY.json": "C74B9A8578EEAB29F0AB304FD3C29FBE0A3224596FAC0D86083990746D44F1D9",
+      "P0_V3_DC_MANIFEST": "2DFF8484DA9BBB05F16E22DA2EBDB6AF08AE39B4EC0B9FAC1E55A98727E51585",
+      "P0_V3_SOLVE_MANIFEST": "5E5842D18EAD25A0C5ED0F23D9B2071AD503E0994F9AB098EA80D11315C5F432",
+      "P0_V3_DC_PBS": "555FEAA540999F9ACB37D3D6CF918AA1ED9F132A3F739784B6828F946F15F702",
+      "P0_V3_SOLVE_PBS": "F8416F26F743A4FD19E0F5DC96EC1456B374734B784030C40B4B271D890B606D",
+      "P0_V3_DC_DECK": "FC10EA02B48E24043FC2F7D5D4A94B293A0284A5771D24C26012A7F6E70AFF24",
+      "P0_V3_SOLVE_DECK": "FC10EA02B48E24043FC2F7D5D4A94B293A0284A5771D24C26012A7F6E70AFF24",
+      "P0_V3_DC_UEL": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+      "P0_V3_DC_OBSTACLE": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
+      "P0_V3_DC_N2_EXECUTION_GUARD": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+      "P0_CASE1_DONOR_CHECKPOINT_ACCEPTANCE_CONTRACT.json": "1449BA326043C9D6F2E228AEE7B17BD5DB8F7FB126D31995ACDA440046300E18",
+      "test_p0_case1_exp5r1_v3_candidate.py": "80D41825FD2EBC1CCB805942BEB5083F5C6AD7266994F87447E34B298559D1DF",
+      "V10R3_CANDIDATE_SUMMARY.json": "E792D82C90FF9D996D0232CF04E5D8B08F50A1121BA53FE7D9C475384E03AA64",
+      "fig02_c1_c2_c4_fix13_meshes_review.png": "D295CF269D4726545C191DFB3B59B6A5960CA078694F85BB8BCEB3FFBAF807C7"
+    },
+    "verification_limitations": {
+      "all_native_core_evidence_hashes_recomputed": true,
+      "all_three_candidate_controller_hashes_recomputed": true,
+      "all_three_controller_patch_hashes_recomputed": true,
+      "all_six_current_repository_controller_hashes_recomputed": true,
+      "v2_v3_deck_full_line_comparison_performed": true,
+      "all_package_sidecar_and_helper_hashes_independently_recomputed": false,
+      "v3_regressions_independently_executed": false,
+      "live_windows_workstation_independently_inspected": false,
+      "live_cluster_scheduler_independently_queried": false,
+      "native_v3_datacheck_executed": false,
+      "native_v3_donor_solve_executed": false,
+      "judgment": "The principal source and execution identities have been independently established. Reported regression outcomes are distinguished from directly inspected source. The remaining exhaustive package checks and positive production lifecycle test are mandatory execution preconditions."
+    }
+  },
+  "evidence": [
+    "The archived scheduler record for 1429286.mmaster02 reports job_state=F, Exit_status=2, run_count=1 and one allocated CPU.",
+    "The actual watchdog execution record reports Abaqus returncode=0, solver_process_exited=true, no timeout and no accepted solution increments, as expected for a datacheck.",
+    "The native stdout records successful compilation, linking, input processing, Abaqus datacheck and the final Abaqus JOB COMPLETED banner.",
+    "The native DAT contains ANALYSIS DATACHECK COMPLETE and eight warnings, all concerning unsupported ELEMENT OUTPUT requests for user elements.",
+    "The native MSG explicitly authenticates the obstacle for 2988 physical nodes and 2906 physical elements using the expected obstacle SHA-256.",
+    "The PBS log shows the current verify-datacheck argparse usage followed by a missing-required-arguments error after successful solver completion.",
+    "The historical V2 PBS script directly contains obsolete --binding, --work-dir, --solve-job, --inp, --uel, --dc-rc and --out-json arguments.",
+    "The V3 PBS script supplies the current attempt, reservation, directory, DAT, MSG, stdout, input, UEL, manifest, execution record, binding and receipt-output arguments.",
+    "The V3 literal-command regression extracts the actual watchdog and receipt-producer invocation lines from the PBS file, substitutes temporary infrastructure paths and invokes the real Python execution guard with a mock Abaqus process.",
+    "The V3 trust-root and preflight patches add exact new V3 identities without removing or changing the existing G0, G0 R1 or P0 V2 profiles.",
+    "The guarded SSH patch adds only the two V3-specific bounded upload destinations and their corresponding allowlist conditions.",
+    "The current readiness report now contains the corrected P0-R01 proof digest and the correct 104996-byte obstacle file size."
+  ],
+  "native_1429286_forensic_review": {
+    "decision": "APPROVE",
+    "classification": "CONFIRMED_WRAPPER_CLI_FAILURE_AFTER_SUCCESSFUL_NATIVE_ABAQUS_DATACHECK",
+    "pbs_job_id": "1429286.mmaster02",
+    "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V2-DC-0001",
+    "controller_reservation_id": "RES-M1C3-N2-84CFF4E506A1-PK_C1_C00_EXP5R1_DONOR_V2_DC",
+    "scheduler_terminal_status": "FAIL",
+    "scheduler_exit_status": 2,
+    "abaqus_datacheck_returncode": 0,
+    "abaqus_datacheck_status": "PASS_WITHIN_NATIVE_PREPROCESSING_SCOPE",
+    "abaqus_datacheck_walltime_seconds": 14.005462169647217,
+    "scheduler_walltime_seconds": 18,
+    "scheduler_cpu_seconds": 11,
+    "scheduler_memory_kb": 276232,
+    "scheduler_ncpus": 1,
+    "run_count": 1,
+    "accepted_solution_increments": 0,
+    "obstacle_authentication": {
+      "status": "DIRECTLY_VERIFIED_FROM_NATIVE_MSG",
+      "physical_nodes": 2988,
+      "physical_elements": 2906,
+      "sha256": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3"
+    },
+    "warnings_and_errors": {
+      "dat_warning_count": 8,
+      "dat_warning_classification": "ELEMENT_OUTPUT_NOT_SUPPORTED_FOR_USER_ELEMENTS",
+      "ur3_inactive_dof_warnings": 0,
+      "nrp_dof1_warnings": 0,
+      "forrtl_runtime_errors": 0,
+      "compiler_deprecation_notices_present": true,
+      "compiler_option_warning_present": true,
+      "judgment": "The eight DAT warnings do not invalidate the successful datacheck, provided the required overlay and physical-node output channels are subsequently demonstrated. Compiler notices must remain in the provenance inventory."
+    },
+    "root_cause": {
+      "status": "DIRECTLY_VERIFIED",
+      "classification": "PBS_WRAPPER_VERIFY_DATACHECK_STALE_CLI_ARGPARSE_EXIT_2",
+      "source": "submit_PK_C1_C00_EXP5R1_DONOR_V2_DC.pbs",
+      "mechanism": "The wrapper invoked a legacy receipt-producer argument interface. The actual current Python argument parser requires a different set of mandatory arguments. Its exit code 2 occurred after the Abaqus process had returned zero.",
+      "numerical_model_failure_established": false,
+      "uel_modification_required_by_this_failure": false
+    },
+    "large_file_upload": {
+      "classification": "NATIVE_AUTHENTICATION_SUPPORTS_SUCCESSFUL_STAGING",
+      "obstacle_size_bytes": 104996,
+      "obstacle_sha256_verified": true,
+      "judgment": "The successful native obstacle authentication demonstrates that the expected large obstacle reached the datacheck. The previously approved large-file staging correction is supported by genuine execution evidence."
+    },
+    "terminal_receipt_status": "NOT_ACCEPTED",
+    "stage2_v2_release": "PROHIBITED",
+    "v2_reservation_disposition": "CONSUMED_PRESERVE_PERMANENTLY",
+    "judgment": "Abaqus datacheck success must remain distinct from the failed scheduler-level operation. No successful V2 terminal receipt may be invented or retroactively inferred from the Abaqus return code. The corrective V3 experiment uses a distinct package and distinct reservations."
+  },
+  "v10r2_deployment_review": {
+    "decision": "APPROVE",
+    "classification": "ARCHIVED_DEPLOYMENT_RECEIPT_AND_CURRENT_REPOSITORY_IDENTITIES_VERIFIED",
+    "deployment_receipt_sha256": "2443603138E5073CFB0C4113A0B8FDF9184EEDF5BC4D2A85CE67F91C2F1837D0",
+    "deployed_files_count": 4,
+    "authorizing_review_id": "HND-C22R-G0EXP5R1-20261216-005",
+    "all_current_repository_after_hashes_match_previous_authorization": true,
+    "unchanged_execution_interfaces_match_previous_authorization": true,
+    "limitation": "The recorded workstation deployment is corroborated by the current repository file identities, but the live workstation was not directly queried."
+  },
+  "v3_corrective_package_review": {
+    "decision": "APPROVE",
+    "classification": "PHYSICALLY_IDENTICAL_V2_SUCCESSOR_WITH_CORRECTED_WRAPPER_INTERFACE",
+    "independent_deck_comparison": {
+      "v2_lines": 11969,
+      "v3_lines": 11969,
+      "number_of_changed_lines": 2,
+      "changed_lines": [
+        {
+          "line": 3,
+          "v2": "** Job Label: PK_C1_C00_EXP5R1_DONOR_V2",
+          "v3": "** Job Label: PK_C1_C00_EXP5R1_DONOR_V3"
+        },
+        {
+          "line": 9,
+          "v2": "EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR_V2",
+          "v3": "EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR_V3"
+        }
+      ],
+      "all_other_lines_identical": true,
+      "mesh_coordinates_unchanged": true,
+      "element_connectivity_unchanged": true,
+      "material_parameters_unchanged": true,
+      "boundary_conditions_unchanged": true,
+      "loading_schedule_unchanged": true,
+      "output_requests_unchanged": true
+    },
+    "canonical_geometry": {
+      "width_mm": 1.0,
+      "height_mm": 1.0,
+      "initial_notch_length_mm": 0.5,
+      "notch_y_mm": 0.5,
+      "additional_hole": false,
+      "physical_nodes": 2988,
+      "q4_elements": 2818,
+      "t3_elements": 88,
+      "physical_elements": 2906,
+      "coincident_slit_flank_pairs": 25,
+      "unique_crack_tip_node": 97,
+      "crack_tip_coordinates_mm": [
+        0.5,
+        0.5
+      ],
+      "hanging_node_equations": 0,
+      "qualification_basis": "Previous independent canonical V2 topology verification, carried forward through the complete V2-to-V3 deck comparison."
+    },
+    "loading": {
+      "step1_initial_displacement_mm": 0.0,
+      "step1_intermediate_displacement_mm": 0.005,
+      "step1_terminal_displacement_mm": 0.00885,
+      "constant_displacement_hold_start_step_time": 0.9,
+      "constant_displacement_hold_end_step_time": 1.0,
+      "nominal_step1_increments": 500,
+      "nominal_hold_increments": 50,
+      "step2_terminal_displacement_mm": 0.01,
+      "nominal_step2_increments": 250,
+      "actual_native_increment_counts": "NOT_YET_MEASURED"
+    },
+    "numerical_source": {
+      "name": "EXP_V5_R1",
+      "sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+      "unchanged": true
+    },
+    "receipt_producer_correction": {
+      "decision": "APPROVE",
+      "classification": "ACTUAL_INTERFACE_MISMATCH_CORRECTED",
+      "literal_pbs_command_source_inspected": true,
+      "actual_guard_source_inspected": true,
+      "reported_regressions_passed": 3,
+      "reported_regression_seconds": 3.64,
+      "independent_regression_execution": false,
+      "mock_pbs_job_id": "1499921.mmaster02",
+      "mock_pbs_job_is_real_submission": false,
+      "judgment": "The literal-command regression addresses the specific failure that escaped the previous integration harness. Preserve this test as a permanent regression so that future PBS wrapper changes cannot silently drift from the actual receipt-producer CLI."
+    }
+  },
+  "previous_measurement_and_documentation_closures": {
+    "P0-NATIVE-MEASUREMENT-01": {
+      "decision": "APPROVE_WITH_AUDIT_CLARIFICATION",
+      "active_q4_history_points": 11272,
+      "active_t3_history_points": 88,
+      "total_active_material_history_points": 11360,
+      "allocated_history_slots": 11624,
+      "additional_t3_storage_slots": 264,
+      "judgment": "The main checkpoint contract and snapshot-provenance gate now correctly distinguish active physical history points from allocated storage slots. One stale description remains inside G_CKPT_03, where SDV2 is described as containing 4*2906 physical Gauss points. That expression must not govern the actual mixed-element audit."
+    },
+    "P0-NATIVE-MEASUREMENT-02": {
+      "decision": "APPROVE_AS_MEASUREMENT_CONTRACT",
+      "judgment": "The corrected contract explicitly binds mechanical displacement, nodal damage, committed history, reactions and checkpoint identity, and prohibits claiming mechanical residual acceptance when available precision is insufficient. Actual native precision and residual acceptance remain unverified."
+    },
+    "P0-NATIVE-MEASUREMENT-03": {
+      "decision": "APPROVE_AS_MEASUREMENT_CONTRACT",
+      "judgment": "The corrected contract distinguishes the elastic identity from incremental external work, separates ramp, hold and continuation accounting, and does not infer equilibrium merely from 50 nominal hold increments. Actual numerical energy balance remains unverified."
+    },
+    "P0-DOC-01": {
+      "decision": "APPROVE",
+      "status": "CLOSED",
+      "correct_p0_r01_proof_sha256": "1D630ECEA4E9FC0E2BCAC71378A030A941CB4B660EAFDB2E9E75D8BA98650EA0"
+    },
+    "P0-DOC-02": {
+      "decision": "APPROVE",
+      "status": "CLOSED",
+      "correct_obstacle_size_bytes": 104996,
+      "correct_base64_payload_characters": 139996
+    }
+  },
+  "image_review": {
+    "path": "results/validation/cross_benchmark_resolution_v2/figures/fig02_c1_c2_c4_fix13_meshes_review.png",
+    "sha256": "D295CF269D4726545C191DFB3B59B6A5960CA078694F85BB8BCEB3FFBAF807C7",
+    "status": "CURRENT_COMMIT_HASH_VERIFIED_PREVIOUS_DIRECT_VISUAL_INSPECTION_REUSED",
+    "classification": "UNCHANGED_HISTORICAL_OFFLINE_MESH_EVIDENCE",
+    "judgment": "The unchanged image and complete deck comparison support preservation of the canonical donor mesh. The image does not establish a native V3 damage state, donor admissibility or successful FIX-13 adaptive transfer."
+  },
+  "gaps": [
+    {
+      "id": "P0-V3-INTEGRATION-01",
+      "severity": "MANDATORY_OFFLINE_PRECONDITION_BEFORE_NATIVE_SUBMISSION",
+      "finding": "The test named test_v10r3_end_to_end_stage1_dc_to_stage2_solve_and_allowlist is not a complete positive Stage-1-to-Stage-2 production integration test.",
+      "source": "results/validation/cross_benchmark_resolution_v2/tests/test_p0_case1_exp5r1_v3_candidate.py",
+      "direct_source_evidence": "The test constructs mock_proof manually, calls gate.prepare and gate.reserve for Stage 1, and verifies profile and upload-regex compatibility. It does not call actual V3 Stage-1 and Stage-2 preflight check(payload), construct a V3 terminal receipt through the complete producer-to-consumer lifecycle, or accept Stage 2 using the returned technical proof.",
+      "required_action": "Parameterize or reuse the already accepted V10R2 positive production-integration harness for the exact V3 profiles. Integrate the literal PBS command test with authentic mock receipt production and both actual preflight stages. Preserve foreign-receipt rejection, replay rejection, duplicate-reservation rejection and cross-platform receipt transport checks. Run offline before native submission and publish actual results. No new controller architecture is required.",
+      "release_effect": "Conditional approval remains valid if this narrowly scoped regression passes without changing the approved execution identities. If it fails, stop before submission and return the exact blocker."
+    },
+    {
+      "id": "P0-V3-MEASUREMENT-01",
+      "severity": "MANDATORY_BEFORE_DONOR_TRANSFER",
+      "finding": "G_CKPT_03 retains a stale reference to SDV2 at 4*2906 Gauss points and refers only to bilinear reconstructed damage.",
+      "required_action": "Use 11360 active material history points, 11624 authenticated serialized storage slots, 264 separately audited triangular storage slots, Q4 bilinear interpolation and T3 linear interpolation throughout all audit gates. Do not modify the pinned contract or manifests during the authorized execution merely to repair this documentation inconsistency. Record the interpretation explicitly in the native measurement implementation and audit."
+    },
+    {
+      "id": "P0-V3-MEASUREMENT-02",
+      "severity": "MANDATORY_BEFORE_DONOR_TRANSFER",
+      "finding": "The current checkpoint contract's G_CKPT_03 description does not explicitly retain the previously registered full-precision minimum committed-history increment of -1e-12 and risks conflating rounded overlay SDV2 monotonicity with committed-history monotonicity.",
+      "required_action": "Preserve the previous HND-005 requirement of minimum committed-history difference greater than or equal to -1e-12 in the registered history units. Establish it through the actual accepted-state algorithm and sufficiently precise native evidence. Rounded SDV2 comparisons are supporting evidence only. Report insufficient precision as UNVERIFIED, not PASS."
+    },
+    {
+      "id": "P0-V3-MEASUREMENT-03",
+      "severity": "MANDATORY_BEFORE_DONOR_TRANSFER",
+      "finding": "G_CKPT_05 expresses the incomplete-fracture screening condition primarily through RF2 greater than 0.20 kN.",
+      "required_action": "Retain the reaction screening threshold, but also inspect the authentic checkpoint damage field and connected crack geometry to establish that the specimen has not already undergone complete fracture. The scalar reaction alone cannot establish causal suitability for adaptive refinement."
+    },
+    {
+      "id": "P0-V3-PROVENANCE-01",
+      "severity": "MANDATORY_BEFORE_DEPLOYMENT_AND_STAGING",
+      "finding": "The core hashes are independently verified, but not every individual sidecar and helper file was independently rehashed in this review.",
+      "required_action": "Recompute all package file identities listed in both manifests from actual local bytes, verify all staged remote bytes, verify the live before-hashes and unchanged controller identities, and stop on any mismatch."
+    }
+  ],
+  "execution_authorization": {
+    "decision": "APPROVE",
+    "authorization_scope": "P0_CASE1_C00_ADMISSIBLE_DONOR_V3_CONDITIONAL_TWO_STAGE",
+    "reviewed_commit": "e360a7b8bf474032ca9e6b86b607db08f0d521f3",
+    "controller_deployment": {
+      "authorized": true,
+      "candidate_version": "V10R3",
+      "required_base": "V10R2",
+      "candidate_directory": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v3/",
+      "maximum_changed_live_files": 3,
+      "approved_replacements": [
+        {
+          "target": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+          "required_before_sha256": "09B993075A975CC493D071E0799993A2F5B704D2658C8765C6DE56002085D241",
+          "required_after_sha256": "F3C70BEB74381E9734B7C6BB1BF1D431FE9EFD32F8DA4AA111813EB1A4EA9420",
+          "patch_sha256": "919AC5F5454175BEB6DB2C25B5B25655F1A2E491572020DF6417179E135D394B",
+          "all_three_identities_independently_verified": true
+        },
+        {
+          "target": "scripts/hpc/preflight_package49_authorization.py",
+          "required_before_sha256": "92A28635D31D45102CE14B80AFAB9B7BA6FDF5366E03DFEB4BF673AFE729AE50",
+          "required_after_sha256": "C3B6C4604022BC8AA0E16B5DF8698A4E116194E454E0C6213325D0B6961FB9A0",
+          "patch_sha256": "EF74ADA5031B27293AF4D79D5504BB22A6A07FA0923C7533E76FBD6EA2E9A506",
+          "all_three_identities_independently_verified": true
+        },
+        {
+          "target": ".agents/scripts/Invoke-GuardedSsh.ps1",
+          "required_before_sha256": "25BD2FC8D009E6F5A55FCFCAA8F472B234872C45BF1B727C31AB505A5876A6A3",
+          "required_after_sha256": "C0FD4B2A57E2F2B0C985595FF164444A44EEC6CD5F8F25A24D26D8E0AC83D1BA",
+          "patch_sha256": "36A286E2516E191D50831F941488B9B666B9D1F4D2EE75520A88C15159F49584",
+          "all_three_identities_independently_verified": true
+        }
+      ],
+      "required_unchanged_files": {
+        "scripts/hpc/Submit-Mode1Batch.ps1": "3741E84DBE6F441D9E5096B5A4FDC28683E078263C6DAE65F4E0CE0DD7331DD8",
+        "scripts/hpc/mode1_execution_gate.py": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+        "scripts/hpc/Invoke-Mode1Execution.ps1": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7"
+      },
+      "mandatory_preconditions": [
+        "Complete the P0-V3-INTEGRATION-01 offline regression successfully.",
+        "Verify actual live workstation before-hashes.",
+        "Verify all three candidate hashes and all three patch hashes.",
+        "Verify all three unchanged controller identities.",
+        "Preserve deployment backups and an exact deployment receipt.",
+        "Do not overwrite concurrent unrelated changes.",
+        "Confirm that only the three approved controller files are replaced.",
+        "Record the resulting after-hashes and stop on any mismatch."
+      ]
+    },
+    "approved_numerical_source": {
+      "name": "EXP_V5_R1",
+      "sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+      "content_anchor_sha256": "4668DEFBD1526933F579FEDD738249AECDB662019293216A3D0B80C79824702F",
+      "modification_authorized": false
+    },
+    "approved_deck_sha256": "FC10EA02B48E24043FC2F7D5D4A94B293A0284A5771D24C26012A7F6E70AFF24",
+    "approved_canonical_mesh_sha256": "9F983914FB4026A3FE62D04E1F46D2846353E7DE38433CF6FFCFFF4247D0A8F0",
+    "approved_obstacle_sha256": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
+    "approved_checkpoint_contract_sha256": "1449BA326043C9D6F2E228AEE7B17BD5DB8F7FB126D31995ACDA440046300E18",
+    "authorized_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "stage1_datacheck": {
+      "authorization": "RELEASED_SUBJECT_TO_OFFLINE_INTEGRATION_DEPLOYMENT_AND_LIVE_PREFLIGHT",
+      "job_id": "PK_C1_C00_EXP5R1_DONOR_V3_DC",
+      "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V3-DC-0001",
+      "manifest_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor_v3/dc/M1_P0_C1_C00_EXP5R1_DONOR_V3_DC_MANIFEST.json",
+      "manifest_sha256": "2DFF8484DA9BBB05F16E22DA2EBDB6AF08AE39B4EC0B9FAC1E55A98727E51585",
+      "pbs_sha256": "555FEAA540999F9ACB37D3D6CF918AA1ED9F132A3F739784B6828F946F15F702",
+      "command_sha256": "AC3049178AB96E6EABE736A6072B25FEA8DA630C3EBCAACEDF30FB1215973830",
+      "cb_exec_mode_sha256": "10B759F69A4D343567BD07891FD138477028F7AE17C7A0FB310CABE72BBB6AD9",
+      "cb_attempt_auth_sha256": "0E199FECC484F18B010689517ECB5D69A3F455F590DC3558F9610B04A49AC0A1",
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 1,
+        "queue": "entry_imfdfkmq",
+        "execution": "single-rank serial",
+        "smp": false,
+        "mpi": false
+      },
+      "max_submissions": 1,
+      "automatic_retry": false,
+      "required_terminal_acceptance": [
+        "Actual scheduler terminal record for the exact V3 PBS job.",
+        "PBS Exit_status=0.",
+        "Abaqus datacheck returncode=0.",
+        "ANALYSIS DATACHECK COMPLETE banner.",
+        "Authenticated obstacle for 2988 nodes and 2906 elements.",
+        "Zero UR3 inactive-DOF warnings.",
+        "Zero N_RP DOF-1 warnings.",
+        "Zero Fortran runtime or fatal lifecycle errors.",
+        "Actual corrected verify-datacheck invocation returns zero.",
+        "Genuine PKG312_R2_N2_DATACHECK_RECEIPT_V1 with passed=true.",
+        "Exact receipt binding to the V3 attempt, reservation, manifest, input, UEL, DAT, stdout and execution record.",
+        "Preservation and review of all other native warnings.",
+        "Once-only reservation and actual submission accounting."
+      ]
+    },
+    "stage2_donor_solve": {
+      "authorization": "CONDITIONALLY_RELEASED_ONLY_AFTER_AUTHENTICATED_V3_STAGE1_TERMINAL_ACCEPTANCE",
+      "job_id": "PK_C1_C00_EXP5R1_DONOR_V3",
+      "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V3-SOLVE-0001",
+      "manifest_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor_v3/solve/M1_P0_C1_C00_EXP5R1_DONOR_V3_MANIFEST.json",
+      "manifest_sha256": "5E5842D18EAD25A0C5ED0F23D9B2071AD503E0994F9AB098EA80D11315C5F432",
+      "pbs_sha256": "F8416F26F743A4FD19E0F5DC96EC1456B374734B784030C40B4B271D890B606D",
+      "command_sha256": "ABF4525FCF624F816A45430CE9EC3DB5109EEA7912FB95CC4F434A6394E0BB8E",
+      "cb_exec_mode_sha256": "DADC644D545AC9B804D2B7B67A7D8DED187B516947D2C3635DEF8D35CA3180EF",
+      "cb_attempt_auth_sha256": "89590C271415FF3F6736AEEE4A0C0C093A31198725CDC8C3040B64B34D73A257",
+      "receipt_flag": "-G0Stage1ReceiptPath project_coordination/p0_c1_v3_stage1_terminal_receipt.json",
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 2,
+        "queue": "entry_imfdfkmq",
+        "execution": "single-rank serial",
+        "smp": false,
+        "mpi": false
+      },
+      "max_submissions": 1,
+      "automatic_retry": false,
+      "mandatory_preconditions": [
+        "All exact V3 Stage-1 terminal acceptance conditions pass.",
+        "The genuine Stage-1 result is recorded through the unchanged execution gate.",
+        "The resulting G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3 binds the actual V3 predecessor job and reservation.",
+        "No V2, G0 or G0 R1 receipt is substituted.",
+        "The V3-specific receipt is preserved at the declared receipt path.",
+        "The actual live Stage-2 VerifyOnly operation succeeds.",
+        "The returned Stage-2 technical proof is accepted by the execution gate.",
+        "All Stage-2 staged file hashes match the approved manifest.",
+        "There is no conflicting prior submission or consumed V3 solve reservation."
+      ],
+      "additional_independent_review_between_stages_required": false,
+      "clarification": "The conditional Stage-2 release applies only when every prerequisite passes. A missing or failed prerequisite stops the operation before Stage-2 submission."
+    },
+    "total_new_pbs_submissions_authorized": 2,
+    "new_native_retries_authorized": 0,
+    "v2_replay_authorized": false,
+    "g0_native_reruns_authorized": 0,
+    "other_benchmark_submissions_authorized": 0,
+    "receiver_remeshing_execution_authorized": false,
+    "adaptive_state_transfer_execution_authorized": false,
+    "receiver_hold_execution_authorized": false,
+    "forward_adaptive_propagation_execution_authorized": false,
+    "stop_condition": "Stop after terminal P0 V3 donor execution and complete six-gate donor checkpoint audit. Obtain an independent review of the actual native donor state before any FIX-13 C00-to-C01 adaptive transfer."
+  },
+  "mandatory_native_checkpoint_audit": {
+    "checkpoint": {
+      "step": 1,
+      "terminal_step_time": 1.0,
+      "prescribed_u2_mm": 0.00885,
+      "displacement_tolerance_mm": 1e-09,
+      "accepted_increment": "DETERMINE_FROM_NATIVE_RECORD",
+      "nominal_hold_increments": 50
+    },
+    "G_CKPT_01": {
+      "name": "Newly committed mechanical equilibrium",
+      "free_dof_residual_tolerance_kN": 1e-07,
+      "global_reaction_equilibrium_tolerance_kN": 1e-07,
+      "requirement": "Evaluate the actual mixed-element mechanical operator using newly committed damage and the mechanical displacement field at the exact authenticated checkpoint. Report lagged and newly committed residuals separately. Explicitly account for extraction precision."
+    },
+    "G_CKPT_02": {
+      "name": "Committed constrained phase-field stationarity",
+      "phase_stationarity_tolerance_kNmm": 1e-06,
+      "requirement": "Evaluate the correct Q4 and T3 phase operators using committed material history, nodal damage and actual obstacle constraints. Verify primal feasibility, stationarity and active-bound sign conditions. Disclose whether the lower bound is the obstacle used in the solved increment or the ratcheted bound after acceptance."
+    },
+    "G_CKPT_03": {
+      "name": "Damage and committed-history admissibility",
+      "damage_bounds_tolerance": 1e-07,
+      "damage_irreversibility_tolerance": 1e-07,
+      "minimum_committed_history_difference": -1e-12,
+      "physical_nodes": 2988,
+      "active_history_points": 11360,
+      "requirement": "Reconcile every accepted increment with actual commit telemetry, available physical-node phase outputs, element-average SDV1, correctly reconstructed Q4/T3 damage and native history evidence. Explicitly classify any missing coverage or insufficient precision."
+    },
+    "G_CKPT_04": {
+      "name": "Authenticated committed-state snapshot",
+      "active_q4_history_points": 11272,
+      "active_t3_history_points": 88,
+      "allocated_snapshot_history_slots": 11624,
+      "additional_triangular_storage_slots": 264,
+      "requirement": "Authenticate the entire serialized snapshot, manifest, IMIX8 digests and physical mesh identity. Bind the native displacement field, nodal damage, history, reactions and step/increment/time to the same checkpoint. Compare only physically meaningful overlay integration-point identities and audit the additional storage slots separately."
+    },
+    "G_CKPT_05": {
+      "name": "Causal damage trigger and incomplete fracture",
+      "minimum_maximum_nodal_damage": 0.5,
+      "reaction_screen_kN": 0.2,
+      "requirement": "Verify the trigger from the actual terminal Step-1 committed field, together with the spatial crack geometry and incomplete-fracture condition. Do not use any later Step-2 fields to justify the selected checkpoint."
+    },
+    "G_CKPT_06": {
+      "name": "Incremental and cumulative energy accounting",
+      "energy_balance_tolerance_kNmm": 1e-07,
+      "requirement": "Report external work, elastic energy, fracture energy, raw balance error and separately justified initialization or algorithmic terms for the ramp, hold and continuation. Verify zero prescribed displacement change during the hold and jointly evaluate reaction, damage, history, residuals and energy stabilization. Do not substitute the fixed-stiffness elastic identity for work-energy balance."
+    },
+    "acceptance_rule": "All six gates must be supported by authentic and sufficiently precise evidence. Any FAIL, UNVERIFIED or MISSING mandatory gate prohibits adaptive transfer.",
+    "failure_disposition": "Preserve the result as diagnostic evidence. No automatic change of displacement target, numerical tolerance, UEL, snapshot selection or adaptive transfer is authorized."
+  },
+  "required_post_execution_deliverables": [
+    "Actual offline V3 positive producer-to-consumer integration test results and negative-control evidence.",
+    "Exact three-file V10R3 deployment receipt with before-hashes, after-hashes, patch hashes and unchanged-interface verification.",
+    "Full package file hash inventory and live staging verification.",
+    "Actual V3 scheduler identities and once-only reservation accounting.",
+    "Native Stage-1 DAT, MSG, stdout, execution record, PBS log, scheduler terminal record and genuine receipt chain.",
+    "Native Stage-2 DAT, MSG, STA, energy CSV, execution record, scheduler terminal record and available ODB extraction.",
+    "Authenticated terminal Step-1 committed-state binary and manifest.",
+    "Complete six-gate checkpoint audit with PASS, FAIL, UNVERIFIED or MISSING classifications.",
+    "Explicit mixed Q4/T3 history and snapshot-storage inventory.",
+    "Load-displacement response identifying ramp, fixed-displacement hold and subsequent loading.",
+    "Fixed-displacement hold convergence diagnostics for reaction, committed damage, committed history, newly committed mechanical residual, phase stationarity and energy.",
+    "Authentic donor mesh and damage visualizations with visible original crack topology.",
+    "Actual solver increments, iterations, cutbacks, walltime, CPU time and memory evidence.",
+    "Commit-pinned evidence manifest and independent donor review handoff."
+  ],
+  "preservation_requirements": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v5_r1_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "protected_job": "1424916",
+    "preserve_b45k_job": "1429182.mmaster02",
+    "b45k_current_live_status": "NOT_INDEPENDENTLY_VERIFIED",
+    "preserve_rc03_r3_datacheck": "1429183.mmaster02",
+    "preserve_historical_native_jobs": [
+      "1429252.mmaster02",
+      "1429275.mmaster02",
+      "1429277.mmaster02",
+      "1429286.mmaster02"
+    ],
+    "preserve_consumed_reservations": [
+      "RES-M1G0-EXP5-PATCH-DC-0001",
+      "RES-M1G0-EXP5R1-PATCH-DC-0001",
+      "RES-M1G0-EXP5R1-PATCH-SOLVE-0001",
+      "RES-M1P0-C1-C00-EXP5R1-V2-DC-0001",
+      "RES-M1C3-N2-84CFF4E506A1-PK_C1_C00_EXP5R1_DONOR_V2_DC"
+    ],
+    "historical_v2_solve_reservation": "RES-M1P0-C1-C00-EXP5R1-V2-SOLVE-0001",
+    "historical_v2_solve_authorized": false,
+    "preserve_other_assets": [
+      "B45K_V6",
+      "RC03_V4_R3",
+      "F1852",
+      "FIX-13",
+      "Canonical Case 1 mesh and slit geometry",
+      "Original P0 V1 and V2 packages",
+      "V10R2 deployment receipt",
+      "All original 1429286 failure evidence",
+      "All G0 and G0 R1 evidence",
+      "All existing physical acceptance thresholds",
+      "Independent thesis revision worktree",
+      "Original thesis PDF backup",
+      "Intermediate thesis revision PDFs"
+    ],
+    "scheduler_job_interference_authorized": false,
+    "production_uel_modification_authorized": false,
+    "exp_v5_r1_modification_authorized": false,
+    "unrelated_live_changes_authorized": false,
+    "thesis_revision_interference_authorized": false
+  },
+  "qualification_status": {
+    "native_1429286_abaqus_datacheck": "PASS",
+    "native_1429286_obstacle_authentication": "PASS",
+    "native_1429286_scheduler_operation": "FAIL_EXIT_2",
+    "native_1429286_terminal_receipt": "NOT_ACCEPTED",
+    "native_1429286_root_cause": "CONFIRMED_STALE_WRAPPER_CLI",
+    "v3_physical_model_identity": "VERIFIED_UNCHANGED_FROM_V2",
+    "v3_corrected_literal_receipt_producer_cli": "ACCEPTED_SOURCE_AND_REPORTED_REGRESSION",
+    "v3_complete_positive_production_integration": "MANDATORY_OFFLINE_RELEASE_PRECONDITION",
+    "v10r3_exact_three_file_deployment": "CONDITIONALLY_AUTHORIZED",
+    "p0_v3_stage1_datacheck": "AUTHORIZED_SUBJECT_TO_PRECONDITIONS",
+    "p0_v3_stage2_donor_solve": "CONDITIONALLY_AUTHORIZED",
+    "p0_v3_native_donor_admissibility": "UNVERIFIED",
+    "p0_v3_newly_committed_equilibrium": "UNVERIFIED",
+    "p0_v3_phase_stationarity": "UNVERIFIED",
+    "p0_v3_incremental_energy_balance": "UNVERIFIED",
+    "g0_r1_post_commit_step1_equilibrium": "FAIL_PRESERVED",
+    "g0_r1_full_run_energy_balance": "FAIL_PRESERVED",
+    "g0_r1_full_precision_mpc": "PARTIALLY_QUALIFIED",
+    "restart_parity": "UNVERIFIED",
+    "repeated_multilevel_refinement": "NOT_QUALIFIED",
+    "fix13_native_case1_transfer": "NOT_AUTHORIZED",
+    "method_c_completion": "NOT_ACHIEVED"
+  },
+  "next_instruction_to_antigravity": "Proceed with P0_CASE1_C00_ADMISSIBLE_DONOR_V3_CONDITIONAL_TWO_STAGE. Do not reopen the numerical formulation or change the donor displacement target because job 1429286 failed solely at the post-datacheck wrapper interface. First, close the narrow P0-V3-INTEGRATION-01 release precondition by adapting the existing accepted V10R2 production integration harness to the exact V3 profiles and combining it with the literal PBS receipt-producer regression. Exercise actual Stage-1 and Stage-2 preflight check(payload), genuine mock producer-generated receipt, terminal receipt staging, returned technical proof, execution-gate dependency acceptance and duplicate, replay and foreign-receipt rejection. Run offline and publish actual results without changing the reviewed executable identities. If this passes, verify every local package and candidate hash, all six live controller identities and all three patch hashes. Preserve backups and deploy exactly the three approved V10R3 replacements. Execute the exact V3 datacheck solely through scripts/hpc/Invoke-Mode1Execution.ps1 with one CPU, 16 GB, one hour and a maximum of one submission. Confirm actual terminal scheduler Exit_status=0, Abaqus returncode=0, authenticated obstacle, correct native output warnings, zero fatal lifecycle or Fortran errors, successful corrected receipt-producer invocation and the genuine V3 terminal receipt. Preserve job 1429286 as a failed scheduler operation with successful underlying Abaqus datacheck and do not replay its reservation. If every V3 Stage-1 terminal condition passes, record the exact V3-specific terminal receipt, execute the actual live Stage-2 VerifyOnly with the V3 receipt, verify its returned proof and all staged package hashes, and submit the authorized V3 donor solve through the same entrypoint using one CPU, 16 GB, two hours and a maximum of one submission. No additional bridge review is required between these two conditionally released stages when all prerequisites pass. While the native donor runs, prepare the offline checkpoint audit using 11360 active material history points, 11624 authenticated storage slots and the correct Q4/T3 interpolation and quadrature rules. Retain the registered committed-history tolerance of -1e-12 and the requirement for spatial evidence of incomplete fracture. Do not change the pinned manifests, deck, UEL or thresholds to repair documentation inconsistencies. After terminal execution, recover the actual Step-1 checkpoint at 0.008850 mm, authenticate its snapshot and matching displacement fields, and evaluate all six unchanged scientific gates. Publish genuine native numerical and visual evidence, measured computational costs and the complete acceptance classification. Maximum two new PBS submissions in total, zero automatic retries, zero G0 reruns, zero V2 replays, zero other benchmark submissions and zero UEL modifications. If any execution precondition fails, stop at the exact blocker. If any donor physical acceptance gate fails or lacks sufficient evidence, preserve the native donor as diagnostic evidence and prohibit adaptive transfer. Return one combined independent review handoff after the donor audit, including a proposed exact FIX-13 receiver operation only if supported by the actual donor evidence.",
+  "instruction": "APPROVED CONDITIONALLY: perform the narrow V3 production integration regression, deploy the exact three V10R3 controller replacements, execute the V3 datacheck and proceed to the V3 donor solve only after authenticated Stage-1 acceptance. Prioritize obtaining the genuine Case 1 donor numerical result rather than another broad controller redesign. No adaptive receiver execution is authorized.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The native V2 experiment established successful Abaqus preprocessing and obstacle authentication, but an obsolete wrapper CLI prevented terminal receipt acceptance and donor execution. The physically identical V3 corrective package must demonstrate the complete receipt lifecycle and determine whether an authenticated Case 1 terminal Step-1 donor satisfies newly committed mechanical equilibrium, constrained phase stationarity, damage and history admissibility, causal refinement requirements and incremental energy accounting.",
+    "expected_numerical_result": "Complete the bounded V3 datacheck and conditional donor solve without changing EXP_V5_R1, the canonical mesh or the loading schedule. Recover the authenticated terminal Step-1 checkpoint at 0.008850 mm, evaluate all six scientific admission gates with correct mixed Q4/T3 semantics, and provide genuine numerical, mesh, damage, residual, energy and computational-cost evidence for an independent decision on the first Case 1 FIX-13 adaptive transfer.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
