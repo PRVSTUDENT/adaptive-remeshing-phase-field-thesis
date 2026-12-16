@@ -125,16 +125,93 @@ if($batch.PSObject.Properties['standalone_solve_contract'] -and $batch.standalon
 }
 Push-Location $repo
 try{
- # Install the notification-only helper before reserving the submission slot.
+ function Invoke-G0TrustRootPy([string]$PyExe,[string]$ScriptPath,[string[]]$ScriptArgs){
+  $psi=[Diagnostics.ProcessStartInfo]::new($PyExe)
+  $q=@($ScriptPath)+$ScriptArgs|ForEach-Object{'"'+($_.Replace('"','\"'))+'"'}
+  $psi.Arguments=($q -join ' ')
+  $psi.UseShellExecute=$false;$psi.CreateNoWindow=$true
+  $psi.RedirectStandardInput=$true;$psi.RedirectStandardOutput=$true;$psi.RedirectStandardError=$true
+  $p=[Diagnostics.Process]::new();$p.StartInfo=$psi
+  try{
+   if(-not $p.Start()){throw "Failed to start $PyExe"}
+   $p.StandardInput.Close()
+   $outT=$p.StandardOutput.ReadToEndAsync();$errT=$p.StandardError.ReadToEndAsync()
+   if(-not $p.WaitForExit(120000)){$p.Kill();throw "Trust-root helper timeout: $ScriptPath"}
+   [Threading.Tasks.Task]::WaitAll($outT,$errT)
+   return @{rc=$p.ExitCode;out=$outT.Result.Trim();err=$errT.Result.Trim()}
+  }finally{$p.Dispose()}
+ }
+ # Stage 1 (G0/P0 read-only pre-reservation eligibility + dependency check BEFORE helper or contract staging)
+ $traceFile=$env:MODE1_LIFECYCLE_TRACE_PATH
+ if($g0Exp5Pred){
+  $pythonExe=(Get-Command python -ErrorAction Stop).Source
+  $g0PreRes=Invoke-G0TrustRootPy $pythonExe $g0TrustPath @('--verify-pre-reservation','--manifest',$ManifestPath,'--job',$Job,'--root',$repo)
+  if($g0PreRes.rc -ne 0 -or -not $g0PreRes.out){throw ("EXP_V5 G0 pre-reservation validation failed: " + $g0PreRes.err)}
+  $g0PreJson=$g0PreRes.out|ConvertFrom-Json
+  if(-not $g0PreJson.ok){throw 'EXP_V5 G0 pre-reservation validation returned ok=false'}
+  if($traceFile){Add-Content -LiteralPath $traceFile -Value '1_PRE_RESERVATION_VALIDATED'}
+ }
+ # Stage 2a: Install the notification-only helper before staging and reserving the submission slot.
  $helper=[IO.File]::ReadAllText((Join-Path $repo 'scripts/hpc/notify_mode1_submitted.sh')).Replace("`r`n","`n")
  $helper64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($helper))
  $install="import base64,pathlib,sys; p=pathlib.Path(sys.argv[1]); p.write_bytes(base64.b64decode(sys.argv[2])); print('Notification helper ready')"
  $code64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($install))
  & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $code64 $run/notify_mode1_submitted.sh $helper64"
  if($LASTEXITCODE -ne 0){throw 'Notification helper preparation failed before reservation'}
+ if($traceFile){Add-Content -LiteralPath $traceFile -Value '2A_NOTIFICATION_HELPER_READY'}
+ if($g0Exp5Pred){
+  # Stage 2b: Bounded contract-file staging BEFORE reservation (per-file atomic os.replace for <=8KB chunks with total encoded cmd <16384 chars; guarded -UploadFile for >8KB).
+  $pkgDir=[IO.Path]::GetDirectoryName($ManifestPath)
+  $expectedHashes=@{}
+  $smallItems=@()
+  foreach($cfn in @('cb_exec_mode_v3.txt','cb_exec_mode_v3.sha256','cb_attempt_auth_v1.txt','cb_attempt_auth_v1.sha256','cb_obstacle_v1.txt','cb_obstacle_v1.sha256')){
+   $cfLocal=Join-Path $pkgDir $cfn
+   $cfBytes=[IO.File]::ReadAllBytes($cfLocal)
+   $expectedHashes[$cfn]=([string]$batch.files.PSObject.Properties[$cfn].Value).ToLowerInvariant()
+   if($cfBytes.Length -gt 8192){
+    if($traceFile){Add-Content -LiteralPath $traceFile -Value "2B_LARGE_UPLOAD_INVOKE:$cfn"}
+    & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -UploadFile $cfLocal -RemotePath "$run/$cfn"
+    if($LASTEXITCODE -ne 0){throw "EXP_V5 G0 large contract file UploadFile failed before reservation: $cfn"}
+    if($traceFile){Add-Content -LiteralPath $traceFile -Value "2B_LARGE_UPLOAD_OK:$cfn"}
+   }else{$smallItems += @{name=$cfn; b64=[Convert]::ToBase64String($cfBytes)}}
+  }
+  $batchWrite=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,json,os,pathlib,sys; rd=pathlib.Path(sys.argv[1]); m=json.loads(base64.b64decode(sys.argv[2])); [((rd/(k+'.tmp.'+str(os.getpid()))).write_bytes(base64.b64decode(v)), os.replace(rd/(k+'.tmp.'+str(os.getpid())), rd/k)) for k,v in m.items()]; print('BATCH_STAGED_'+str(len(m)))"))
+  $chunk=@{}
+  foreach($it in $smallItems){
+   $tryChunk=@{}
+   foreach($k in $chunk.Keys){$tryChunk[$k]=$chunk[$k]}
+   $tryChunk[$it.name]=$it.b64
+   $tryMap64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($tryChunk|ConvertTo-Json -Compress)))
+   $tryCmd="python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $batchWrite $run $tryMap64"
+   if($chunk.Count -gt 0 -and $tryCmd.Length -ge 16384){
+    $map64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($chunk|ConvertTo-Json -Compress)))
+    $fullCmd="python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $batchWrite $run $map64"
+    if($fullCmd.Length -ge 16384){throw "EXP_V5 G0 batched small command length exceeded bound: $($fullCmd.Length)"}
+    if($traceFile){Add-Content -LiteralPath $traceFile -Value "2C_SMALL_BATCH_INVOKE:len=$($fullCmd.Length)"}
+    & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $fullCmd
+    if($LASTEXITCODE -ne 0){throw 'EXP_V5 G0 batched small contract file deploy failed before reservation'}
+    $chunk=@{$it.name=$it.b64}
+   }else{$chunk=$tryChunk}
+  }
+  if($chunk.Count -gt 0){
+   $map64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($chunk|ConvertTo-Json -Compress)))
+   $fullCmd="python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $batchWrite $run $map64"
+   if($fullCmd.Length -ge 16384){throw "EXP_V5 G0 batched small command length exceeded bound: $($fullCmd.Length)"}
+   if($traceFile){Add-Content -LiteralPath $traceFile -Value "2C_SMALL_BATCH_INVOKE:len=$($fullCmd.Length)"}
+   & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $fullCmd
+   if($LASTEXITCODE -ne 0){throw 'EXP_V5 G0 batched small contract file deploy failed before reservation'}
+  }
+  # Stage 2d: Verify COMPLETE staged contract-file SHA-256 hashes remotely BEFORE reservation gate.
+  $verifyPy=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,hashlib,json,pathlib,sys; rd=pathlib.Path(sys.argv[1]); exp=json.loads(base64.b64decode(sys.argv[2])); bad=[k for k,h in sorted(exp.items()) if not (rd/k).is_file() or hashlib.sha256((rd/k).read_bytes()).hexdigest().lower()!=h]; sys.exit('STAGED_HASH_MISMATCH:'+','.join(bad)) if bad else print('STAGED_HASHES_VERIFIED_'+str(len(exp)))"))
+  $exp64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($expectedHashes|ConvertTo-Json -Compress)))
+  & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $verifyPy $run $exp64"
+  if($LASTEXITCODE -ne 0){throw 'EXP_V5 G0 pre-reservation remote staged-byte SHA-256 verification failed'}
+  if($traceFile){Add-Content -LiteralPath $traceFile -Value '2D_STAGED_HASHES_VERIFIED'}
+ }
  $payload=@{toolCall=@{args=@{CommandLine=$j.command}}}|ConvertTo-Json -Depth 5 -Compress
  $decision=$payload|& powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\qsub-safety-gate.ps1|ConvertFrom-Json
  if($decision.decision -ne 'allow'){throw $decision.reason}
+ if($traceFile){Add-Content -LiteralPath $traceFile -Value '3_QSUB_SAFETY_GATE_RESERVED'}
  $digest=(Get-FileHash $ManifestPath).Hash.ToLowerInvariant()
  $resId="RES-M1C3-N2-$($digest.Substring(0,12).ToUpper())-$Job"
  # R2 job-scoped bootstrap predicate (iter30 APPROVE): mirrors preflight/gate scope; SOLVE branch below stays methodc-only.
@@ -142,23 +219,15 @@ try{
  if(($batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')) -or $isBootstrapDc -or $standalonePred -or $rc03v4Stage1Pred -or $g0Exp5Pred){
   $dcStem = if($j.datacheck){ $j.datacheck -replace '\.dat$','' } else { 'PK_C3_STAGE_N2_C1_CONSTR_DC' }
   if($g0Exp5Pred){
+   # Stage 4: POST-reservation active-reservation & Stage-2 dependency check before qsub
    $pythonExe=(Get-Command python -ErrorAction Stop).Source
-   $g0CheckJson=& $pythonExe $g0TrustPath --verify-ps-routing --manifest $ManifestPath --job $Job --root $repo | Out-String | ConvertFrom-Json
-   if(-not $g0CheckJson.ok){throw 'EXP_V5 G0 PS routing/ledger dependency check failed'}
-   $pkgDir=[IO.Path]::GetDirectoryName($ManifestPath)
-   $writeExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
-   foreach($cfn in @('cb_exec_mode_v3.txt','cb_exec_mode_v3.sha256','cb_attempt_auth_v1.txt','cb_attempt_auth_v1.sha256','cb_obstacle_v1.txt','cb_obstacle_v1.sha256')){
-    $cfLocal=Join-Path $pkgDir $cfn
-    $cfBytes=[IO.File]::ReadAllBytes($cfLocal)
-    if($cfBytes.Length -gt 8192){
-     & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -UploadFile $cfLocal -RemotePath "$run/$cfn"
-    }else{
-     $cfb64=[Convert]::ToBase64String($cfBytes)
-     & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $writeExec $run/$cfn $cfb64"
-    }
-    if($LASTEXITCODE -ne 0){throw "EXP_V5 G0 contract file deploy failed before qsub: $cfn"}
-   }
+   $g0PostRes=Invoke-G0TrustRootPy $pythonExe $g0TrustPath @('--verify-ps-routing','--manifest',$ManifestPath,'--job',$Job,'--root',$repo)
+   if($g0PostRes.rc -ne 0 -or -not $g0PostRes.out){throw ("EXP_V5 G0 post-reservation PS routing check failed: " + $g0PostRes.err)}
+   $g0CheckJson=$g0PostRes.out|ConvertFrom-Json
+   if(-not $g0CheckJson.ok){throw 'EXP_V5 G0 post-reservation PS routing check returned ok=false'}
+   if($traceFile){Add-Content -LiteralPath $traceFile -Value '4_POST_RESERVATION_ROUTING_VERIFIED'}
    if($j.job_kind -eq 'DATACHECK'){
+    $writeExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
     $bindObj=@{reservation_id=[string]$batch.reservation_id;controller_reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;dc_job=$dcStem;inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
     $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
     & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $writeExec $run/M1_G0_DC_BINDING.json $bindB64"
@@ -235,6 +304,7 @@ try{
    if($LASTEXITCODE -ne 0){throw 'Case 3 SOLVE cryptographic binding deploy failed before qsub'}
   }
  }
+ if($traceFile){Add-Content -LiteralPath $traceFile -Value '5_QSUB_INVOKE'}
  $result=& powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $remote
  $status=$LASTEXITCODE
  Write-Output $result
@@ -250,6 +320,7 @@ try{
  $tmp=$receipt+'.tmp';[IO.File]::WriteAllText($tmp,($all|ConvertTo-Json -Depth 20),[Text.UTF8Encoding]::new($false));Move-Item -LiteralPath $tmp -Destination $receipt -Force
  $name=[IO.Path]::GetFileNameWithoutExtension($j.pbs).Replace('submit_','')
  Add-Content -LiteralPath (Join-Path $repo 'project_coordination/HPC_JOB_LEDGER.csv') -Value "$id,$name,$run,,entry_imfdfkmq,$([DateTimeOffset]::UtcNow.ToString('o')),SUBMITTED,,STANDING_MODE1_V2_ACCEPTED_ONCE,$($batch.files.PSObject.Properties[$j.input].Value)"
+ if($traceFile){Add-Content -LiteralPath $traceFile -Value '6_RECEIPT_RECORDED'}
  & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "bash $run/notify_mode1_submitted.sh $run $id $name"
  if($LASTEXITCODE -ne 0){throw "PBS accepted $id; notification failed; preserve job and retry notification only"}
 }finally{Pop-Location}

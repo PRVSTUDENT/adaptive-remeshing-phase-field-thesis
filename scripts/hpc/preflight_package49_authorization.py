@@ -151,6 +151,21 @@ G0_EXP5_PREFLIGHT_PROFILES = {
         'dc_attempt_prefix': 'pk_c1_c00_exp5r1_donor_v3_dc_',
         'deck_heading': 'EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR_V3',
     },
+    'EXP_V5_R1_P0_C1_C00_V4_SOLVE_EXACT_BINDING_V1': {
+        'stage': 2, 'job_kind': 'SOLVE', 'job': 'PK_C1_C00_EXP5R1_DONOR_V4',
+        'run_dir': '/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v4_solve',
+        'uel_file': 'f42_mixed_uel_committed_obstacle_exp_v5_r1.for',
+        'uel_sha': '40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120',
+        'manifest_sha': '3B5981F153C942B00C55BCB7CD5FFB065C4FBD9D456B009CFE58137A482766A8',
+        'pbs_sha': '5DF9EB1120F76B30A6FD257AA697BAD9ECDE45D31163E9006F302316FE914267',
+        'dc_contract_id': 'EXP_V5_R1_P0_C1_C00_V3_DC_EXACT_BINDING_V1',
+        'dc_reservation_id': 'RES-M1P0-C1-C00-EXP5R1-V3-DC-0001',
+        'dc_job': 'PK_C1_C00_EXP5R1_DONOR_V3_DC',
+        'dc_run_dir': '/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v3_dc',
+        'dc_manifest_sha': '2DFF8484DA9BBB05F16E22DA2EBDB6AF08AE39B4EC0B9FAC1E55A98727E51585',
+        'dc_attempt_prefix': 'pk_c1_c00_exp5r1_donor_v3_dc_',
+        'deck_heading': 'EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR_V3',
+    },
 }
 
 

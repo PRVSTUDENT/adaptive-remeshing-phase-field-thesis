@@ -1,0 +1,360 @@
+﻿{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-G0EXP5R1-20261216-008",
+  "task_id": "P0_C1_V10R4_PRE_RESERVATION_ORDERING_CLOSEOUT_R2",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "8d51ff30b703eb0706f58bb8ae6c3f8ef243fd89",
+  "predecessor_review_id": "HND-C22R-G0EXP5R1-20261216-007",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "classification": "V10R4_R2_CONTROLLER_ACCEPTED_CONDITIONAL_SINGLE_JOB_P0_V4_SOLVE_RELEASE",
+  "review_summary": "Independent commit-pinned source inspection and raw-byte SHA-256 recomputation establish that V10R4-R2 corrects the principal deterministic reservation-ordering defect identified in HND-007. The read-only eligibility check is separated from the active-reservation authorization check. Contract-file staging and remote SHA-256 verification now precede the real reservation gate. The revised lifecycle tests exercise the production entrypoint and genuine reservation logic without manually pre-reserving the positive test. The unchanged V4 physical package and authenticated Stage-1 receipt for 1429325.mmaster02 are preserved. APPROVE the exact four-file controller upgrade and conditionally release one P0 Case 1 V4 native solve, subject to the live pre-execution conditions specified below. No additional datacheck is required. Separately, independent inspection identifies deficiencies in the new six-gate donor audit that must be corrected before accepting the donor for adaptive transfer. Those audit deficiencies do not justify delaying acquisition of the unchanged native numerical evidence.",
+  "independent_verification": {
+    "repository_access": "SUCCESS",
+    "commit_identity_verified": true,
+    "source": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/8d51ff30b703eb0706f58bb8ae6c3f8ef243fd89",
+    "verification_methods": [
+      "Commit-pinned GitHub retrieval of the candidate controller source, patches, lifecycle test source, archived predecessor review, lifecycle trace, workstation diagnostic, physical solve manifest, PBS script, acceptance contract and donor audit source.",
+      "Independent SHA-256 recomputation from base64-decoded repository file bytes, using a SHA-256 implementation checked against the standard abc test vector.",
+      "Direct inspection of the pre-reservation and post-reservation trust-root functions.",
+      "Direct inspection of the genuine production entrypoint and the revised test harness.",
+      "Direct inspection of the archived execution ledger, submission inventory and authenticated Stage-1 terminal receipt.",
+      "Comparison of the six-gate audit implementation against the registered donor checkpoint acceptance contract."
+    ],
+    "verified_candidate_controller_hashes": {
+      "scripts/hpc/Submit-Mode1Batch.ps1": "5B64C770BC00570E5A0DA562F50AC9FBA8A5EF388FEBF6138A0306C29B4F7AF1",
+      "scripts/hpc/exp_v5_g0_patch_trust_root.py": "2026FD431C05D9FCD8DB5D6E6D513941D102436AA1C21C4D1FC07C8F40C589D8",
+      "scripts/hpc/preflight_package49_authorization.py": "38C8D88BE086B394691E71AF365C897443B7470EF822CD7B6FDD8A885A2A81F8",
+      ".agents/scripts/Invoke-GuardedSsh.ps1": "12B9A6CAF65BB3C878646476D64E6ED8FC5B46B021E9FBDAFA8635AB47752DDA"
+    },
+    "verified_patch_hashes": {
+      "Submit-Mode1Batch.ps1.patch": "6F561201B69753FFBB2918050F93558E81DDDB3F74C7D44BA097E13FBB973CF9",
+      "exp_v5_g0_patch_trust_root.py.patch": "78712E0E57D64543DFCE8F40ED1AABA60CF7AAB95A292024C6B2D5DE3013D712",
+      "preflight_package49_authorization.py.patch": "A41CFFE296B63562FA09315D27116E2D16D35F79010DD0557E0913205280EC3C",
+      "Invoke-GuardedSsh.ps1.patch": "015A08F9EDE5E458CB719A40B02E4E1F630C03238065ED821DC1B4251397A2EF"
+    },
+    "verified_physical_package_hashes": {
+      "manifest": "3B5981F153C942B00C55BCB7CD5FFB065C4FBD9D456B009CFE58137A482766A8",
+      "pbs": "5DF9EB1120F76B30A6FD257AA697BAD9ECDE45D31163E9006F302316FE914267",
+      "input_deck": "FC10EA02B48E24043FC2F7D5D4A94B293A0284A5771D24C26012A7F6E70AFF24",
+      "EXP_V5_R1_UEL": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+      "obstacle": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
+      "stage1_terminal_receipt": "6019B858733DE78ED03F4EDAF739C4FC57CF39E04C59F6173F8EB212B2111E09"
+    },
+    "verified_supporting_artifact_hashes": {
+      "CANDIDATE_SUMMARY.json": "97A7F7E099ED0E4EF2A4240CFD525146CAD1E64343FDC3F995F05198999FEF42",
+      "P0_V4_R2_LIFECYCLE_TRACE.json": "459FF3B59D53D7B3D9794291E3D1EE2B3D040CD6A4AA566F6ADA02C8C264D6EC",
+      "P0_V4_R03_WORKSTATION_SSH_DIAGNOSTIC.json": "4588067A84490704CFDC187195A3D3189C1D2E176CCADCEA02CBCC55BC2833A8",
+      "test_p0_case1_v10r4_r2_lifecycle.py": "0D231C4A5058284D8251CECCFBD68238349D60AE6530B95404B06BB32F834581",
+      "audit_p0_c1_donor_v4_six_gates.py": "AF7239188C72E34170EA09E067BE8802C38BF18ADB7325A9D44BE06A9C6FA312"
+    },
+    "verification_limitations": {
+      "regression_source_independently_inspected": true,
+      "regressions_independently_executed": false,
+      "reported_regression_result": "8 passed in 51.44 seconds",
+      "workstation_diagnostic_artifact_verified": true,
+      "live_windows_workstation_independently_accessed": false,
+      "live_scheduler_independently_queried": false,
+      "complete_native_v4_staging_independently_observed": false,
+      "all_manifest_sidecar_bytes_independently_recomputed": false,
+      "stage1_canonical_receipt_digest_independently_recomputed_this_review": false,
+      "mesh_image_independently_retrieved_this_review": false,
+      "native_v4_solve_executed": false,
+      "scientific_donor_admissibility_established": false
+    }
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "All four candidate controller hashes, all four patch hashes and the five principal physical solve-package hashes agree exactly with the submitted handoff."
+    },
+    {
+      "id": "E02",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The archived execution ledger retains RES-M1P0-C1-C00-EXP5R1-V3-SOLVE-0001. The archived ledger has no V4 reservation, and the inspected submission inventory contains the genuine V3 datacheck submission but neither a V3 solve receipt nor a V4 solve receipt."
+    },
+    {
+      "id": "E03",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The V4 manifest and native Stage-1 receipt identify identical input-deck and UEL hashes. The predecessor receipt records PBS 1429325.mmaster02, Exit_status=0, datacheck_complete=true and the required submission, scheduler and notification verification flags."
+    },
+    {
+      "id": "E04",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The unchanged Invoke-Mode1Execution.ps1 performs technical preflight, prepare, status and ready-job dispatch to Submit-Mode1Batch.ps1."
+    },
+    {
+      "id": "E05",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The new verify_pre_reservation_readonly function validates the exact manifest, rejects an existing controller reservation or submission receipt, and authenticates Stage-2 predecessor eligibility without writing a reservation."
+    },
+    {
+      "id": "E06",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Submit-Mode1Batch.ps1 invokes --verify-pre-reservation before contract staging, verifies all six remote contract-file hashes, invokes the actual qsub-safety-gate, and subsequently invokes --verify-ps-routing before submission."
+    },
+    {
+      "id": "E07",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The revised positive regression starts without a V4 reservation and executes Invoke-Mode1Execution.ps1 using the genuine reservation gate. The negative cases assert the specific injected error, reached staging phase and unchanged reservation/submission state."
+    },
+    {
+      "id": "E08",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The test harness executes preflight_package49_authorization.check(payload) and the actual remote staging/hash Python code against a simulated filesystem. The guarded SSH wrapper itself is replaced by a test adapter, so this is not a native Windows SSH integration test."
+    },
+    {
+      "id": "E09",
+      "status": "REPORTED_ONLY",
+      "finding": "The archived lifecycle trace records successful ordered execution, a 3606-character batch command and one mock PBS submission 1499941.mmaster02. The reported eight-test suite was not independently rerun."
+    },
+    {
+      "id": "E10",
+      "status": "REPORTED_ONLY",
+      "finding": "The workstation diagnostic records successful non-submitting SSH, guarded upload and remote hashing, plus B45K job 1429182.mmaster02 running at approximately 06:36 elapsed. This is an archived scheduler snapshot, not independently verified current scheduler state."
+    },
+    {
+      "id": "E11",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The actual V4 PBS script requests one CPU, 16 GB, two hours, no scheduler rerun, serial Abaqus execution and an attempt-local watchdog with a 6900-second wall limit."
+    }
+  ],
+  "hnd007_findings_disposition": [
+    {
+      "id": "P0-V4-R01",
+      "decision": "APPROVE",
+      "status": "CLOSED_SOURCE_VERIFIED",
+      "judgment": "The deterministic pre-reservation ordering defect is corrected. Fresh execution no longer requires a reservation before reaching the reservation-producing gate."
+    },
+    {
+      "id": "P0-V4-R02",
+      "decision": "APPROVE",
+      "status": "CLOSED_WITH_REPORTED_REGRESSION_EXECUTION",
+      "judgment": "The previous positive-test pre-reservation shortcut and negative-test false-positive weakness are corrected in the inspected lifecycle test source. Native SSH behavior remains outside the simulated regression's scope."
+    },
+    {
+      "id": "P0-V4-R03",
+      "decision": "APPROVE",
+      "status": "CONDITIONAL_LIVE_VERIFICATION_REQUIRED",
+      "judgment": "ProcessStartInfo with redirected streams and fewer SSH launches are reasonable infrastructure corrections. The diagnostic supports restored connectivity but does not independently establish the original Windows failure's root cause or exercise the complete V4 staging transaction. Require successful guarded V4 preparation and remote hash checks before the reservation is consumed. Stop on any renewed access denial."
+    },
+    {
+      "id": "P0-V4-R04",
+      "decision": "APPROVE",
+      "status": "CLOSED_SOURCE_VERIFIED_CONDITIONAL_NATIVE_CHECK",
+      "judgment": "The source implements bounded batching, large-file guarded upload, per-file atomic replacement and full staged SHA-256 verification before reservation. It correctly avoids claiming that a sequence of file replacements is a single filesystem transaction."
+    }
+  ],
+  "scientific_scope_review": {
+    "case": "Thesis Case 1 canonical straight edge-notched Mode-I plate",
+    "geometry": {
+      "width_mm": 1.0,
+      "height_mm": 1.0,
+      "initial_open_slit_length_mm": 0.5,
+      "slit_y_mm": 0.5,
+      "holes": 0
+    },
+    "material": {
+      "E_GPa": 210.0,
+      "nu": 0.3,
+      "Gc_kN_per_mm": 0.0027,
+      "length_scale_mm": 0.0075,
+      "residual_stiffness": 1e-7
+    },
+    "registered_mesh": {
+      "physical_nodes": 2988,
+      "Q4_elements": 2818,
+      "T3_elements": 88,
+      "physical_elements": 2906,
+      "active_Q4_history_points": 11272,
+      "active_T3_history_points": 88,
+      "total_active_history_points": 11360,
+      "serialized_history_storage_slots": 11624,
+      "additional_T3_storage_slots": 264
+    },
+    "selected_donor_checkpoint": {
+      "step": 1,
+      "target_step_time": 1.0,
+      "prescribed_u2_mm": 0.00885,
+      "displacement_tolerance_mm": 1e-9,
+      "expected_hold_increments_without_cutbacks": 50,
+      "actual_checkpoint_equilibrium": "MISSING_PENDING_NATIVE_SOLVE",
+      "actual_reaction_force": "MISSING_PENDING_NATIVE_SOLVE",
+      "actual_maximum_damage": "MISSING_PENDING_NATIVE_SOLVE",
+      "actual_committed_mechanical_residual": "MISSING_PENDING_NATIVE_SOLVE",
+      "actual_constrained_phase_residual": "MISSING_PENDING_NATIVE_SOLVE",
+      "actual_no_healing_evidence": "MISSING_PENDING_NATIVE_SOLVE",
+      "actual_energy_balance": "MISSING_PENDING_NATIVE_SOLVE"
+    },
+    "judgment": "This is acquisition and qualification of a potential admissible donor. It is not yet a Method C adaptive remesh, state-transfer, fixed-load continuation or forward-propagation demonstration."
+  },
+  "gaps": [
+    {
+      "id": "P0-V4-AUDIT-R01",
+      "severity": "BLOCKING_DONOR_ACCEPTANCE_NOT_NATIVE_EVIDENCE_ACQUISITION",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/cross_benchmark_resolution_v2/audit_p0_c1_donor_v4_six_gates.py:647-651",
+      "finding": "G_CKPT_01 computes both a DN_C centroid-based mechanical residual and an SV_PHASE_COMMITTED-based residual, but its final pass flag depends exclusively on the DN_C centroid operator. The registered acceptance contract identifies newly committed SV_PHASE_COMMITTED as the governing mechanical state.",
+      "required_correction": "Establish the exact relationship between the native UEL mechanical degradation operator and both reconstructed fields. Use the contract-required newly committed operator for acceptance, report both residuals, and enforce global top-plus-bottom reaction equilibrium at 1e-7 kN. Quantify displacement print-precision uncertainty. If the available precision cannot establish the registered tolerance, classify the result as UNVERIFIED rather than relaxing it."
+    },
+    {
+      "id": "P0-V4-AUDIT-R02",
+      "severity": "BLOCKING_DONOR_ACCEPTANCE_NOT_NATIVE_EVIDENCE_ACQUISITION",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/cross_benchmark_resolution_v2/audit_p0_c1_donor_v4_six_gates.py:377-408,653-671",
+      "finding": "The claimed 100-percent accepted-increment irreversibility gate requires only a nonzero number of MSG commit records, rather than proving exact coverage of every accepted increment. The final gate also permits an absent frequency-one ODB channel.",
+      "required_correction": "Reconcile accepted STA/ODB increment identities with MSG commit telemetry. Require complete unique accepted-increment coverage, explicitly handle retries and cutbacks, and require the registered ODB SDV1/SDV2 and DAT U3 channels. Missing or incomplete mandatory evidence must fail closed as MISSING or UNVERIFIED."
+    },
+    {
+      "id": "P0-V4-AUDIT-R03",
+      "severity": "BLOCKING_DONOR_ACCEPTANCE_NOT_NATIVE_EVIDENCE_ACQUISITION",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/cross_benchmark_resolution_v2/audit_p0_c1_donor_v4_six_gates.py:586-622,673-695",
+      "finding": "G_CKPT_04 reports receipt and snapshot IH/IH2/IH3 values, but its final Boolean expression does not explicitly compare all three receipt/snapshot digest pairs. The gate can also pass when ODB history parity is absent. The exact Step-1 terminal checkpoint identity and prescribed displacement are reported but not comprehensively enforced by the final pass expression.",
+      "required_correction": "Explicitly verify receipt/snapshot digest equality and independent IMIX8 recomputation, expected obstacle and connectivity identities, exact Step-1 terminal step/inc/time, u2=0.008850 mm within 1e-9 mm, all 2988 nodal phase-field values, all 11360 active history points and the separate 264-slot T3 ABI requirements. Require authentic ODB parity; do not substitute rounded SDV2 for the committed 64-bit history."
+    },
+    {
+      "id": "P0-V4-AUDIT-R04",
+      "severity": "BLOCKING_DONOR_ACCEPTANCE_NOT_NATIVE_EVIDENCE_ACQUISITION",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/cross_benchmark_resolution_v2/audit_p0_c1_donor_v4_six_gates.py:411-449,704-710,752-764",
+      "finding": "G_CKPT_06 reports cumulative energy error but only calculates an incremental pass flag. Missing energy CSV data is represented by a status object without a fail-closed overall acceptance result. The CLI returns zero after producing the audit regardless of individual scientific gate outcomes.",
+      "required_correction": "Verify complete accepted-increment energy records, finite numerical values, correct chronological ordering, correct step and hold boundaries, and justified initial energy/work reference. Report incremental and cumulative work-energy discrepancies against the unchanged 1e-7 kN mm threshold separately for the ramp, hold and Step-2 continuation. Preserve raw discrepancies. Add an explicit overall scientific acceptance disposition that cannot pass with missing, failed or unverified mandatory gates. An audit-process Exit 0 must not be interpreted as scientific acceptance."
+    },
+    {
+      "id": "P0-V4-AUDIT-R05",
+      "severity": "MANDATORY_BEFORE_DONOR_ACCEPTANCE",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The audit's offline self-test checks the undamaged stiffness symmetry and zero-field phase stationarity but does not exercise the complete nonzero-damage, mixed-element, authenticated checkpoint acceptance logic.",
+      "required_correction": "Add targeted offline regression fixtures for nonzero damage, Q4/T3 history indexing, missing ODB, incomplete accepted-increment coverage, mismatched receipt digests, incorrect checkpoint time/displacement, nonfinite numerical values, and energy-balance failure. Exercise both acceptance and rejection paths without changing the registered physical thresholds."
+    }
+  ],
+  "controller_deployment_release": {
+    "decision": "APPROVE",
+    "deployment_mode": "EXACT_FOUR_FILE_V10R4_R2_UPGRADE",
+    "candidate_directory": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v4_r2/",
+    "required_live_before_hashes": {
+      "scripts/hpc/Submit-Mode1Batch.ps1": "3741E84DBE6F441D9E5096B5A4FDC28683E078263C6DAE65F4E0CE0DD7331DD8",
+      "scripts/hpc/exp_v5_g0_patch_trust_root.py": "F3C70BEB74381E9734B7C6BB1BF1D431FE9EFD32F8DA4AA111813EB1A4EA9420",
+      "scripts/hpc/preflight_package49_authorization.py": "C3B6C4604022BC8AA0E16B5DF8698A4E116194E454E0C6213325D0B6961FB9A0",
+      ".agents/scripts/Invoke-GuardedSsh.ps1": "C0FD4B2A57E2F2B0C985595FF164444A44EEC6CD5F8F25A24D26D8E0AC83D1BA"
+    },
+    "preserve_unchanged_files": {
+      "scripts/hpc/mode1_execution_gate.py": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+      "scripts/hpc/Invoke-Mode1Execution.ps1": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7"
+    },
+    "deployment_conditions": [
+      "Archive this matching independent review before applying the release.",
+      "Verify all live before-hashes, preserve backups and install only the four independently verified candidate files.",
+      "Verify all four installed after-hashes and both unchanged controller hashes.",
+      "Verify PowerShell AST and Python syntax checks after deployment.",
+      "If any live file differs from its required identity, stop and reconcile without overwriting an unexpected revision.",
+      "Do not modify the existing reservation gate, security policies, SSH configuration or execution-entrypoint logic."
+    ]
+  },
+  "bounded_execution_release": {
+    "decision": "APPROVE",
+    "status": "CONDITIONAL_EXACT_SINGLE_JOB_RELEASE",
+    "operation": "P0_CASE1_C00_ADMISSIBLE_DONOR_V4_SINGLE_JOB_SOLVE_REUSING_1429325",
+    "job_id": "PK_C1_C00_EXP5R1_DONOR_V4",
+    "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V4-SOLVE-0001",
+    "controller_reservation_id": "RES-M1C3-N2-3B5981F153C9-PK_C1_C00_EXP5R1_DONOR_V4",
+    "manifest_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor_v4/solve/M1_P0_C1_C00_EXP5R1_DONOR_V4_MANIFEST.json",
+    "manifest_sha256": "3B5981F153C942B00C55BCB7CD5FFB065C4FBD9D456B009CFE58137A482766A8",
+    "pbs_sha256": "5DF9EB1120F76B30A6FD257AA697BAD9ECDE45D31163E9006F302316FE914267",
+    "entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "authenticated_predecessor": {
+      "pbs_job_id": "1429325.mmaster02",
+      "receipt_path": "project_coordination/p0_c1_v3_stage1_terminal_receipt.json",
+      "receipt_file_sha256": "6019B858733DE78ED03F4EDAF739C4FC57CF39E04C59F6173F8EB212B2111E09",
+      "additional_datacheck_required": false,
+      "additional_datacheck_authorized": false
+    },
+    "resources": {
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 2,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "mpi": false,
+      "smp": false
+    },
+    "budget": {
+      "max_new_pbs_submissions": 1,
+      "max_v4_solve_attempts": 1,
+      "max_new_datachecks": 0,
+      "automatic_retry": false,
+      "additional_benchmark_submissions": 0,
+      "cumulative_pbs_cap": null
+    },
+    "mandatory_live_conditions": [
+      "Reconcile the current scheduler and reservation/submission inventory through the approved read-only interfaces. Confirm that no V3 or V4 solve already exists and that the V4 reservation is unconsumed.",
+      "Preserve the consumed V3 reservation exactly as recorded.",
+      "Stage the unchanged V4 package into its exact registered run directory using approved guarded mechanisms. Verify all manifest-listed physical files and sidecars against their registered SHA-256 identities.",
+      "Perform non-submitting guarded V4 connectivity, upload, hashing and technical preflight verification, including the authenticated Stage-1 dependency. Preserve the proof.",
+      "Execute only through Invoke-Mode1Execution.ps1 with the exact manifest and -G0Stage1ReceiptPath project_coordination/p0_c1_v3_stage1_terminal_receipt.json.",
+      "Require successful read-only eligibility validation, notification-helper preparation, all six staged contract-file hashes, real once-only reservation and post-reservation authorization before the scheduler submission.",
+      "Stop on any permission failure, authentication failure, unexpected reservation, hash mismatch, ambiguous submission or staging error. Do not retry or create a replacement reservation automatically."
+    ],
+    "native_evidence_harvest": [
+      "Scheduler terminal record and actual PBS submission receipt.",
+      "Attempt-local INP, UEL, manifest and contract identities.",
+      "STA, MSG, DAT, stdout, execution watchdog record and notification evidence.",
+      "Authentic ODB frequency-one displacement, reaction, SDV1 and SDV2 data.",
+      "All accepted increment identities and convergence/cutback records.",
+      "Authenticated cb_committed_state_v3.bin and cb_hold_receipt_v3.manifest.",
+      "Raw incremental energy-balance CSV.",
+      "Step-1 ramp, constant-displacement hold and Step-2 continuation measurements.",
+      "State-specific mesh, damage and reaction-displacement evidence.",
+      "Measured CPU time, walltime, memory, increment and iteration counts."
+    ],
+    "stop_condition": "After the single V4 solve reaches a terminal state, preserve and harvest its complete evidence, close the offline audit findings and return the donor qualification for independent review. No FIX-13 adaptive transfer, receiver generation for execution or further PBS submission is authorized by this release."
+  },
+  "registered_acceptance_thresholds_preserved": {
+    "damage_bounds_tolerance": 1e-7,
+    "no_healing_tolerance": 1e-7,
+    "native_mechanical_residual_kN": 1e-7,
+    "case3_offline_mechanical_residual_kN": 1e-10,
+    "constrained_phase_stationarity_kNmm": 1e-6,
+    "energy_balance_kNmm": 1e-7,
+    "force_continuity_percent": 5.0,
+    "energy_continuity_percent": 5.0,
+    "MPC_residual": 1e-12,
+    "history_minimum_difference": -1e-12,
+    "checkpoint_displacement_tolerance_mm": 1e-9,
+    "registered_damage_trigger": 0.5,
+    "registered_minimum_checkpoint_RF2_kN": 0.2
+  },
+  "protected_assets": {
+    "production_UEL_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "EXP_V5_R1_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "protected_job_1424916": "PRESERVE_UNTOUCHED",
+    "B45K_job_1429182": "PRESERVE_UNTOUCHED",
+    "B45K_V6": "PRESERVE",
+    "RC03_V4_R3": "PRESERVE",
+    "F1852": "PRESERVE",
+    "authenticated_datacheck_1429325": "PRESERVE_AND_REUSE",
+    "consumed_V3_solve_reservation": "PRESERVE_NO_RESET_NO_REPLAY",
+    "Case2_P1": "DEFERRED",
+    "canonical_seven_hole_Case4_P2": "DEFERRED",
+    "additional_G0_jobs": "NOT_RELEASED",
+    "Method_A": "DO_NOT_REOPEN"
+  },
+  "instruction": "Deploy the four exact V10R4-R2 controller files after successful live identity reconciliation. Perform guarded non-submitting V4 preparation and authenticated preflight, then execute only the released P0 V4 solve with one submission maximum. In parallel with the native calculation, offline-only correction of the six-gate audit is permitted. Preserve the numerical package and every registered physical threshold. Do not perform adaptive transfer until the native donor and corrected audit are independently accepted.",
+  "next_instruction_to_antigravity": "Execute P0_C1_V4_NATIVE_DONOR_ACQUISITION_AND_SIX_GATE_AUDIT_R1. First archive HND-008, verify the live V10R3 before-hashes, deploy the exact four independently verified V10R4-R2 files and verify their after-hashes. Reconcile scheduler and once-only accounting; preserve the consumed V3 reservation and authenticated 1429325 receipt. Complete guarded non-submitting staging and preflight for the unchanged V4 package. If all live conditions pass, submit exactly one PK_C1_C00_EXP5R1_DONOR_V4 through scripts/hpc/Invoke-Mode1Execution.ps1 using the pinned V4 manifest and authenticated Stage-1 receipt flag. Resources are strictly one CPU, 16 GB, two hours, serial, zero retries and zero additional datachecks. Prioritize native evidence acquisition rather than delaying the solve for audit-only corrections. During execution, correct P0-V4-AUDIT-R01 through R05 offline without modifying the physical package or running another solver job. Harvest the complete native evidence at terminal execution, reconcile every accepted increment, run the corrected six-gate audit against the exact Step-1 terminal checkpoint at u2=0.008850 mm, and publish the native evidence, audit results, failure classifications, mesh/damage plots, measured computational cost and commit-pinned hashes. Return a fresh independent review handoff for donor acceptance. Stop immediately on any failed execution prerequisite or ambiguous submission identity. Do not initiate FIX-13 C00-to-C01 transfer, do not extract a substitute unauthenticated Step-2 checkpoint, and do not submit any additional benchmark or receiver job.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The corrected controller is source-qualified, but native Case 1 donor equilibrium, constrained phase stationarity, complete accepted-increment irreversibility, authenticated mixed-element history parity, causal damage localization and work-energy consistency remain unmeasured. The six-gate audit must also be strengthened to prevent incomplete evidence from producing false acceptance.",
+    "expected_numerical_result": "Acquire one authentic native P0 V4 donor solution and evaluate its exact Step-1 terminal checkpoint at 0.008850 mm against all unchanged registered acceptance gates, including 11360 active material history points and 264 separate T3 storage slots. Establish either a defensible admissible donor or a precisely quantified scientific failure before any adaptive transfer.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "finished": "HND-008 independent controller review completed. Conditional single-job P0 V4 native evidence acquisition approved. Donor scientific acceptance and Method C master goal remain OPEN."
+}
