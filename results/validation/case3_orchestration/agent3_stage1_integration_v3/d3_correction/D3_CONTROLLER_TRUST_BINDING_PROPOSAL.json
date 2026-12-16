@@ -1,0 +1,88 @@
+{
+ "record": "D3_CONTROLLER_TRUST_BINDING_PROPOSAL_V1",
+ "operation_id": "A6_RC03_V4_RECEIPT_PRESENCE_NATIVE_ABORT_CORRECTION_V1",
+ "status": "PROPOSAL_ONLY__NOT_APPLIED__NOT_DEPLOYED__ZERO_CONTROLLER_MODIFICATIONS",
+ "deployment_authorized": false,
+ "new_pbs_submissions": 0,
+ "production_uel_modifications": 0,
+ "note": "ORCH61 D3 corrects the experimental UEL. The controller trust root pins the OLD experimental identity, so it MUST be re-bound before any stage-1 release. Nothing in this file has been applied: the controller candidate files under controller_candidate/ and scripts/hpc/ are byte-preserved.",
+ "candidate_identity": {
+  "path": "results/validation/case3_orchestration/agent3_stage1_integration_v3/d3_correction/f42_mixed_uel_restart_aware_rc03_v4_d3.for",
+  "source_sha256": "3544A467BDDDED4B06CD3701DADB22EF8E20AC97AFE0E2F809D5D959ECA19B28",
+  "content_anchor_sha256": "DF956F9DD65643F559FB1FCD156CD73E0F993EB690848691DBF28F2C022B3A8D",
+  "anchor_rule": "SHA-256 of the source bytes with the 64 hex digits of A6_UEL_ANCHOR replaced by '0'*64 (identical to anchor_of() in controller_candidate/rc03v4_stage1_trust_root.py)",
+  "anchor_rule_cross_checked_with_controller_implementation": true,
+  "parent_source_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+  "parent_content_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA"
+ },
+ "required_rebinding_sites": [
+  {
+   "file": "results/validation/case3_orchestration/agent3_stage1_integration_v3/controller_candidate/rc03v4_stage1_trust_root.py",
+   "current_sha256": "A114B44B85D97B0D9C9348014A0604F4711D1A622D307ECE730C362F8D9C2DE4",
+   "bindings": [
+    {"line": 44, "field": "UEL_SHA", "old": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F", "proposed": "3544A467BDDDED4B06CD3701DADB22EF8E20AC97AFE0E2F809D5D959ECA19B28"},
+    {"line": 45, "field": "UEL_ANCHOR", "old": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA", "proposed": "DF956F9DD65643F559FB1FCD156CD73E0F993EB690848691DBF28F2C022B3A8D"}
+   ]
+  },
+  {
+   "file": "results/validation/case3_orchestration/agent3_stage1_integration_v3/controller_candidate/preflight_package49_authorization.py",
+   "current_sha256": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+   "bindings": [
+    {"line": 43, "field": "RC03V4_UEL_SHA", "old": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F", "proposed": "3544A467BDDDED4B06CD3701DADB22EF8E20AC97AFE0E2F809D5D959ECA19B28"},
+    {"line": 44, "field": "RC03V4_UEL_ANCHOR", "old": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA", "proposed": "DF956F9DD65643F559FB1FCD156CD73E0F993EB690848691DBF28F2C022B3A8D"}
+   ]
+  },
+  {
+   "file": "results/validation/case3_orchestration/agent3_stage1_integration_v3/controller_candidate/Submit-Mode1Batch.ps1",
+   "current_sha256": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+   "bindings": [
+    {"line": 37, "field": "batch.uel_sha256 / batch.uel_content_anchor_sha256", "old": "92D1A3EC...F34F / 05301E72...15BA", "proposed": "3544A467...9B28 / DF956F9D...3A8D"},
+    {"line": 40, "field": "Get-Rc03FileHash user_subroutine", "old": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F", "proposed": "3544A467BDDDED4B06CD3701DADB22EF8E20AC97AFE0E2F809D5D959ECA19B28"},
+    {"line": 44, "field": "rc03v4Stage1Binding.uel_sha256", "old": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F", "proposed": "3544A467BDDDED4B06CD3701DADB22EF8E20AC97AFE0E2F809D5D959ECA19B28"}
+   ]
+  },
+  {
+   "file": "results/validation/case3_orchestration/agent3_stage1_integration_v3/staged/submit_M1_RC03V4_S1_HOLD_DC.pbs",
+   "current_sha256": "AAAA42AB98C9DCEAFA9297BEF507BF9FB6B9B6E4B5B23A97384A7481250C15A2",
+   "bindings": [
+    {"line": 36, "field": "ACTUAL_UEL sha256sum target name", "note": "the .for file name changes to f42_mixed_uel_restart_aware_rc03_v4_d3.for"},
+    {"line": 38, "field": "identity comparison literal", "old": "92d1a3ec43c2054c650816b418fd6542b8dc6a2a74b3638e29d5af45cbe2f34f", "proposed": "3544a467bddded4b06cd3701dadb22ef8e20ac97afe0e2f809d5d959eca19b28"}
+   ]
+  },
+  {
+   "file": "results/validation/case3_orchestration/agent3_stage1_integration_v3/manifest/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V1.json",
+   "current_sha256": "6F8A16DA483B886FC6EF132B75C4DAA92CB1830DBD5BEDA8A6F5CE07262CA344",
+   "bindings": [
+    {"fields": ["experimental_uel.sha256", "uel_sha256", "uel_content_anchor_sha256", "staged_files['f42_mixed_uel_restart_aware_rc04_v4.for']", "acceptance_criteria AC1-2", "acceptance_criteria AC1-5"]}
+   ]
+  },
+  {
+   "file": "manifest/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V3.json",
+   "bindings": [
+    {"note": "V3 manifest already declares a DIFFERENT anchor (83C41DA3...) for a different source A9C7E300...; it is a separate candidate identity and must not be mixed with this one."}
+   ]
+  },
+  {
+   "file": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_STAGE1_CLOSURE_V2/A6_S1V2_STAGE1_MANIFEST_V2.json",
+   "current_sha256": "4DCD3DBDA87019DBF8DB01CCF02ED5785F5DDD1F4A337B0C250C84E2A62E493E",
+   "bindings": [
+    {"note": "scientific manifest V2 pins the experimental identity and the 16335-element mesh; its controller_binding_fields_sha256 8067BED9... must be regenerated."}
+   ]
+  }
+ ],
+ "regeneration_required": [
+  "STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V1.json sha256",
+  "SCIENTIFIC_MANIFEST_REFERENCE_V1.json",
+  "A6_S1V2_CONTROLLER_BINDING_FIELDS_FOR_AGENT3_V1.json (controller_binding_fields_sha256)",
+  "manifest/SCIENTIFIC_MANIFEST_REFERENCE_V1.json",
+  "STAGED_FILE_HASH_INVENTORY_V1.json",
+  "PROPOSED_SINGLE_SUBMISSION_RELEASE_RECORD_V1.json",
+  "controller_candidate/CONTROLLER_CANDIDATE_IDENTITY_MANIFEST_V1.json"
+ ],
+ "preserved_unchanged": {
+  "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "exp_v1_parent_sha256": "AB5267E10D46B7BB35705BF78BA1D6149C68EEBB69D465E79B75C52D4D523832",
+  "protected_job": "1424916",
+  "launched_hold_only_deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E"
+ }
+}

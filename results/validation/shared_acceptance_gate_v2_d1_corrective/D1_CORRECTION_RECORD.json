@@ -1,0 +1,42 @@
+{
+  "record": "D1_CORRECTIVE_ALTERNATIVE_RECORD",
+  "operation": "D1 isolated authenticated corrective alternative (ORCH61)",
+  "authority": "project_coordination/async_multi_agent/ORCH61_VALIDATED_REVIEW_OUTCOME_20261216.json",
+  "orch61_original_v2_disposition": "REJECT",
+  "orch61_reject_reason": "Acceptance-gate V2 does not authenticate evidence or recompute all registered numerical quantities.",
+  "corrective_alternative_approved": true,
+  "new_pbs_submissions": 0,
+  "deployment_authorized": false,
+  "registered_thresholds_changed": false,
+  "registered_thresholds": {
+    "damage_irreversibility": 1e-7,
+    "force_continuity_max_pct": 5.0,
+    "energy_continuity_max_pct": 5.0,
+    "energy_balance_kNmm": 1e-7
+  },
+  "deliverables": {
+    "implementation": "results/validation/shared_acceptance_gate_v2_d1_corrective/shared_acceptance_gate_v2_authenticated.py",
+    "tests": "results/validation/shared_acceptance_gate_v2_d1_corrective/test_authenticated_gate.py",
+    "report": "results/validation/shared_acceptance_gate_v2_d1_corrective/D1_CORRECTION_REPORT.md"
+  },
+  "false_acceptance_paths_addressed": {
+    "F1_hash_only_format_checked": "authenticated by rehashing the referenced artifact",
+    "F2_derived_quantities_trusted": "force delta and energy components/balance recomputed",
+    "F3_no_identity_binding": "mandatory identity block + cross-section consistency",
+    "F4_summary_without_pairs": "per-pair evidence mandatory; min/count cross-checked"
+  },
+  "test_result": {
+    "command": "python -m pytest results\\validation\\shared_acceptance_gate_v2_d1_corrective\\test_authenticated_gate.py -q",
+    "passed": 11,
+    "failed": 0,
+    "python": "3.13.5",
+    "pytest": "9.1.1",
+    "original_v2_fixture_matrix_preserved": true
+  },
+  "unresolved": [
+    "Trusted-notary signature scheme not implemented; artifact authorship not established.",
+    "Committed-history provenance still relies on declared fields with authenticated hashes.",
+    "No production integration; historical orchestrator gate defect preserved unchanged.",
+    "No native execution authorized."
+  ]
+}

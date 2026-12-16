@@ -1,0 +1,184 @@
+--- a/PARENT_92D1A3EC_f42_mixed_uel_restart_aware_rc03_v4.for
++++ b/D3_f42_mixed_uel_restart_aware_rc03_v4_d3.for
+@@ -179,4 +179,5 @@
+ 
+       INTEGER LOP, LRESTART, KSTEP, KINC, I, KPT, N_ACTIVE
++      INTEGER IRCPT_ST
+       DOUBLE PRECISION TIME(2), DTIME
+       DOUBLE PRECISION TOT_E_ELAS, TOT_E_FRAC, TOT_E_INT
+@@ -247,5 +248,11 @@
+         ELSE IF (RL_MODE .EQ. 1) THEN
+ C         authenticated FRESH analysis
+-          IF (IRCPT_PRESENT(0) .EQ. 1) THEN
++C         D3-C02: three outcomes.  ONLY positively established absence
++C         may enter the FRESH lifecycle; PRESENT and
++C         ERROR_OR_INDETERMINATE are both refusal conditions.
++          IRCPT_ST = IRCPT_PRESENT(0)
++          IF (IRCPT_ST .EQ. 0) THEN
++            RL_STAGE = 1
++          ELSE IF (IRCPT_ST .EQ. 1) THEN
+             RL_FAIL  = 52
+             RL_ARMED = 1
+@@ -253,6 +260,17 @@
+             WRITE(7,*) 'A6-FATAL: FRESH declared but a hold receipt ',
+      1                 'manifest is present in the working directory'
++          ELSE IF (IRCPT_ST .EQ. 2) THEN
++            RL_FAIL  = 59
++            RL_ARMED = 1
++            RL_STAGE = 0
++            WRITE(7,*) 'A6-FATAL: FRESH declared but the hold receipt ',
++     1                 'presence inquiry is indeterminate; refusing ',
++     2                 'initialisation'
+           ELSE
+-            RL_STAGE = 1
++            RL_FAIL  = 59
++            RL_ARMED = 1
++            RL_STAGE = 0
++            WRITE(7,*) 'A6-FATAL: receipt presence undefined; ',
++     1                 'refusing initialisation'
+           ENDIF
+         ELSE
+@@ -1463,20 +1481,40 @@
+ 
+       INTEGER FUNCTION IRCPT_PRESENT(IDUMMY)
+-C     RC03-A: probe for an accepted-hold receipt manifest. Used to
+-C     REFUSE
+-C     a fresh-declared job that would otherwise overwrite accepted
+-C     state.
++C     RC03-A / D3: inquire for an accepted-hold receipt manifest.
++C     D3-C01: this used to be an OPEN(...,STATUS='OLD') of a file that
++C     is contractually ABSENT at stage 1.  The runtime aborted the whole
++C     analysis although IOSTAT was supplied (job 1429020, forrtl
++C     severe (29), unit 94).  The probe is now an explicit INQUIRE and
++C     has THREE distinct outcomes:
++C       0 = ABSENT          positively established to not exist
++C       1 = PRESENT         positively established to exist
++C       2 = ERROR_OR_INDETERMINATE  existence could not be established
++C     Only 0 may permit FRESH initialisation or a new publication.
+       INCLUDE 'ABA_PARAM.INC'
+       INTEGER IDUMMY, IOS, L_OUTDIR
++      LOGICAL LEX
+       CHARACTER*512 OUTDIR_STR, FNAME
+       CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)
+       FNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) //
+      1        '/cb_hold_receipt_v2.manifest'
+-      IRCPT_PRESENT = 0
+-      OPEN(UNIT=94, FILE=TRIM(FNAME), STATUS='OLD', ACTION='READ',
+-     1     IOSTAT=IOS)
+-      IF (IOS .EQ. 0) THEN
+-        IRCPT_PRESENT = 1
+-        CLOSE(94)
++      LEX = .FALSE.
++      IOS = 0
++      INQUIRE(FILE=TRIM(FNAME), EXIST=LEX, IOSTAT=IOS)
++      IRCPT_PRESENT = IRCPT_CLASSIFY(LEX, IOS)
++      RETURN
++      END
++
++      INTEGER FUNCTION IRCPT_CLASSIFY(LEX, IOS)
++C     D3-C01: the single decision point of the receipt-presence probe,
++C     kept separate so that every outcome - including an inquiry error
++C     - is exercised by the offline regression harness.
++      LOGICAL LEX
++      INTEGER IOS
++      IF (IOS .NE. 0) THEN
++        IRCPT_CLASSIFY = 2
++      ELSE IF (LEX) THEN
++        IRCPT_CLASSIFY = 1
++      ELSE
++        IRCPT_CLASSIFY = 0
+       ENDIF
+       RETURN
+@@ -1547,6 +1585,6 @@
+       CHARACTER*512 OUTDIR_STR, FNAME, SNAME, LINE
+       CHARACTER*64 MV, HEX
+-      A6_UEL_ANCHOR = '05301E727930B63A9026B1E1B4DCCBB8'//
+-     1                '7C08BAFE7E884270BA065835512E15BA'
++      A6_UEL_ANCHOR = 'DF956F9DD65643F559FB1FCD156CD73E'//
++     1                '0F993EB690848691DBF28F2C022B3A8D'
+       IF (RL_MODEOK .NE. 0) RETURN
+       RL_MODEOK = -1
+@@ -2125,4 +2163,5 @@
+      1                        SV_PSI_F_C, SV_PSI_E_C
+       INTEGER I, KPT, MAXI, IOS, L_OUTDIR, NSZ, NEVAL, NEXP, IERR
++      INTEGER IRCPT_ST
+       INTEGER*8 IH, IMIX8, IB
+       DOUBLE PRECISION DV
+@@ -2143,9 +2182,28 @@
+ C     receipt already present in this directory means the terminal
+ C     checkpoint of this directory is already owned: refuse.
+-      IF (IRCPT_PRESENT(0) .EQ. 1) THEN
++C     D3-C03: three outcomes.  ONLY positively established absence may
++C     permit a new publication; PRESENT and ERROR_OR_INDETERMINATE are
++C     both refusal conditions.
++      IRCPT_ST = IRCPT_PRESENT(0)
++      IF (IRCPT_ST .EQ. 0) THEN
++C       positively established absence: publication may proceed
++        CONTINUE
++      ELSE IF (IRCPT_ST .EQ. 1) THEN
+         RL_FAIL  = 57
+         RL_ARMED = 1
+         WRITE(7,*) 'A6-SNAPSHOT: a receipt manifest is already ',
+      1    'present; refusing to overwrite the publication token'
++        RETURN
++      ELSE IF (IRCPT_ST .EQ. 2) THEN
++        RL_FAIL  = 60
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-SNAPSHOT: receipt presence is indeterminate; ',
++     1    'refusing to publish a new token'
++        RETURN
++      ELSE
++        RL_FAIL  = 60
++        RL_ARMED = 1
++        WRITE(7,*) 'A6-SNAPSHOT: receipt presence undefined; ',
++     1    'refusing to publish a new token'
+         RETURN
+       ENDIF
+@@ -2415,4 +2473,5 @@
+       CHARACTER*512 LINE
+       INTEGER IOS
++      LOGICAL LEX
+       INTEGER*8 IH, IHASH_STR
+       IERR = 0
+@@ -2431,4 +2490,17 @@
+       RC_DIR   = ' '
+       RC_PATH  = ' '
++C     D3-C06: inquire before opening.  A missing required predecessor
++C     receipt is a controlled refusal (31), never a runtime abort.
++      LEX = .FALSE.
++      IOS = 0
++      INQUIRE(FILE=TRIM(RECF), EXIST=LEX, IOSTAT=IOS)
++      IF (IOS .NE. 0) THEN
++        IERR = 30
++        RETURN
++      ENDIF
++      IF (.NOT. LEX) THEN
++        IERR = 31
++        RETURN
++      ENDIF
+       OPEN(UNIT=94, FILE=TRIM(RECF), STATUS='OLD', ACTION='READ',
+      1     IOSTAT=IOS)
+@@ -2594,4 +2666,5 @@
+       INTEGER IEID(N_CAPACITY)
+       INTEGER IOS, NREC, IVER, STEPW, INCW, MRK, NPHYSD, MAXI2
++      LOGICAL LEX
+       INTEGER I, KPT, NEXP, NSZ, NBAD, NEVAL
+       INTEGER*8 IH, IH_STORED, IMIX8, IB
+@@ -2601,4 +2674,17 @@
+       CHARACTER*64 HJOBD
+       IERR = 0
++C     D3-C08: inquire before opening.  A missing required predecessor
++C     snapshot is a controlled refusal (11), never a runtime abort.
++      LEX = .FALSE.
++      IOS = 0
++      INQUIRE(FILE=TRIM(FNAME), EXIST=LEX, IOSTAT=IOS)
++      IF (IOS .NE. 0) THEN
++        IERR = 10
++        RETURN
++      ENDIF
++      IF (.NOT. LEX) THEN
++        IERR = 11
++        RETURN
++      ENDIF
+       OPEN(UNIT=93, FILE=TRIM(FNAME), FORM='UNFORMATTED',
+      1     STATUS='OLD', ACTION='READ', IOSTAT=IOS)

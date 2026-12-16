@@ -1,0 +1,521 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ORCH61-20261216-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "iteration": 61,
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "f3da04974",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "APPROVE bounded corrective continuation with independent dispositions for the four requested decisions. The ORCH60 repository accessibility blocker is resolved: the ORCH61 pinned commit and substantive evidence files were successfully retrieved. Independent source inspection confirms the B45K watchdog path defect and identifies the unsafe RC03 V4 receipt-presence probe. Both recovery lanes should now receive priority over additional broad offline investigations. The shared acceptance gate V2 cannot be integrated as submitted because concrete false-acceptance paths remain. The donor-space-preserving strategy is scientifically justified for bounded offline development. No PBS submission is authorized by this particular handoff, which explicitly requests zero PBS. Prepare exact corrective releases immediately and route them independently for submission approval without waiting for hierarchical refinement or cross-benchmark completion.",
+  "review_scope": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "pinned_reference": "f3da04974",
+    "commit_accessibility": "DIRECTLY_VERIFIED",
+    "source_code_inspection": "DIRECTLY_VERIFIED",
+    "reported_offline_test_execution": "NOT_INDEPENDENTLY_RERUN",
+    "remote_hpc_artifact_contents": "REPORTED_BY_AUTHENTICATED_FORENSICS_RECORDS",
+    "live_scheduler_access": false,
+    "all_31_ORCH60_hashes_independently_recomputed": false,
+    "previous_orch60_decision_preserved": true
+  },
+  "evidence": [
+    {
+      "id": "ORCH61-E01",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The pinned shared acceptance-gate implementation, specification, fixture results, fixture generator, hierarchical-refinement proposal, HPC failure-forensics package, individual failure records, watchdog correction proposal, watchdog tests and RC03 V4 Fortran source are retrievable. Unlike ORCH60, this review is not blocked by repository accessibility."
+    },
+    {
+      "id": "ORCH61-E02",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The B45K submission script passes STAGE_DIR as the Abaqus working directory while monitoring the STA file under ATTEMPT_DIR. The original watchdog returns an empty accepted-increment list when that monitored file does not exist. This is a genuine source-level defect.",
+      "source_paths": [
+        "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/submit_C3_B45K_RIKS_SOLVE.pbs",
+        "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/n2_execution_guard.py"
+      ]
+    },
+    {
+      "id": "ORCH61-E03",
+      "status": "DIRECTLY_VERIFIED_RECORD_CONTENTS",
+      "finding": "The pinned B45K forensic record reports that the monitored STA path was absent, the real STA contained 534 unique accepted increments, the energy CSV contained 534 matching data rows, and the final accepted increment was Step 2 increment 472. The execution record reported zero observed increments and terminated after the registered 7200-second inactivity limit.",
+      "job_id": "1428866.mmaster02",
+      "classification": "WATCHDOG_PATH_DEFECT_TERMINATED_PROGRESSING_SOLVER",
+      "actual_accepted_increments": 534,
+      "watchdog_observed_increments": 0,
+      "last_accepted_step": 2,
+      "last_accepted_increment": 472,
+      "watchdog_returncode": -9,
+      "numerical_failure_demonstrated": false,
+      "complete_fracture_demonstrated": false,
+      "qualification_limit": "The raw remote STA, ODB and execution-record bytes were not independently downloaded by this reviewer. The preserved records strongly corroborate the diagnosed infrastructure failure."
+    },
+    {
+      "id": "ORCH61-E04",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The RC03 V4 source contains IRCPT_PRESENT at approximately lines 1464-1484. It attempts OPEN STATUS='OLD' on cb_hold_receipt_v2.manifest and initializes IRCPT_PRESENT to zero. A failed OPEN is therefore not distinguished from confirmed absence. The pinned forensics record reports a native Intel runtime abort at precisely this probe.",
+      "source_path": "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/f42_mixed_uel_restart_aware_rc03_v4.for",
+      "source_sha256_registered": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+      "additional_finding": "Both the FRESH initialization caller near line 249 and the publication refusal caller near line 2145 currently test IRCPT_PRESENT(0).EQ.1. A new error return such as -1 would still be incorrectly accepted as absence unless both callers are corrected."
+    },
+    {
+      "id": "ORCH61-E05",
+      "status": "DIRECTLY_VERIFIED_RECORD_CONTENTS",
+      "finding": "The Stage 1 forensic record identifies successful compiler/linker execution, completed input processing, authenticated execution-mode binding and a subsequent fatal callback error caused by the absent publication-token file.",
+      "job_id": "1429020.mmaster02",
+      "classification": "NATIVE_CALLBACK_RECEIPT_PRESENCE_PROBE_ABORT",
+      "first_fatal": "forrtl: severe (29): file not found, unit 94, cb_hold_receipt_v2.manifest",
+      "ac1_disposition": {
+        "AC1-1": "FAIL",
+        "AC1-2": "PASS_REPORTED",
+        "AC1-3": "NOT_REACHED",
+        "AC1-4": "PASS_REPORTED",
+        "AC1-5": "NOT_REACHED"
+      },
+      "native_datacheck_qualified": false,
+      "physical_hold_qualified": false,
+      "operative_obstacle_qualified": false,
+      "qualification_limit": "The deeper reason why the Intel/Abaqus runtime did not return normally through IOSTAT remains unresolved. It is not necessary to invent that explanation before correcting the unsafe existence probe."
+    },
+    {
+      "id": "ORCH61-E06",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Shared acceptance-gate V2 improves the historical global-max-only criterion, but it trusts caller-provided numerical summaries and authentication assertions. The supplied 18 fixtures do not cover several directly identifiable false-acceptance paths."
+    },
+    {
+      "id": "ORCH61-E07",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The hierarchical refinement proposal correctly identifies the need for Q4 parent-map restrictions, T3 affine subdivision, compatible hanging-node constraints and separate integration-point history treatment. However, the proposed history and coarsening statements require correction before implementation can support physical qualification."
+    },
+    {
+      "id": "ORCH61-E08",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The isolated watchdog correction resolves the known nested-directory case, but its existing-file-wins search policy, default five-minute missing-STA grace period and incomplete lifecycle checks introduce additional risks. The proposed eight tests establish useful baseline behavior but do not close these risks."
+    },
+    {
+      "id": "ORCH61-E09",
+      "status": "REPORTED_ONLY",
+      "finding": "The working-tree capacity variant D9C47D11 reportedly differs from CE8D5EDC only in three N_CAPACITY declarations. This review does not independently reproduce that complete byte-level diff. Both identities remain preserved."
+    }
+  ],
+  "four_separate_decisions": [
+    {
+      "id": "D1_SHARED_ACCEPTANCE_GATE_INTEGRATION",
+      "decision": "REJECT",
+      "scope": "Reject integration of V2 as currently implemented. Preserve its valid numerical-checking concepts and historical-defect regression fixtures.",
+      "source_path": "results/validation/shared_acceptance_gate_v2/shared_acceptance_gate_v2.py",
+      "findings": [
+        {
+          "id": "D1-F01",
+          "severity": "BLOCKING",
+          "description": "Force continuity is evaluated from the caller-supplied delta_pct instead of recomputing it from donor and receiver reactions. The receiver value is checked for finiteness but otherwise unused.",
+          "counterexample": {
+            "donor_rf2_kN": 1.0,
+            "receiver_step1_rf2_kN": 100.0,
+            "delta_pct": 0.0,
+            "actual_force_change_percent": 9900.0,
+            "verdict_by_current_code": "PASS_IF_OTHER_SECTIONS_PASS"
+          }
+        },
+        {
+          "id": "D1-F02",
+          "severity": "BLOCKING",
+          "description": "The implementation checks only the syntactic shape of SHA256 strings. It does not retrieve the referenced evidence, recompute its hashes or bind it to a common donor, receiver, mesh, source, step, increment and attempt identity."
+        },
+        {
+          "id": "D1-F03",
+          "severity": "BLOCKING",
+          "description": "AUTHENTIC_COMMITTED, native_restart_verified=True and non-placeholder hashes are trusted directly from the caller. These fields are claims rather than authenticated provenance."
+        },
+        {
+          "id": "D1-F04",
+          "severity": "BLOCKING",
+          "description": "The registered combined 1e-7 irreversibility error budget is absent. Projection, enforcement and serialization contributions are neither supplied nor aggregated."
+        },
+        {
+          "id": "D1-F05",
+          "severity": "BLOCKING",
+          "description": "Continuum certification trusts a caller-supplied certified fraction and status. Total physical domain area, intersection coverage, failed pair count, certified minimum difference and donor/receiver field identities are not authenticated."
+        },
+        {
+          "id": "D1-F06",
+          "severity": "BLOCKING",
+          "description": "Energy deltas and balance residual are accepted as caller-supplied numbers. The implementation does not recompute the registered quantities from authenticated underlying evidence or establish that a positive nominal energy definition string matches the actual calculation."
+        },
+        {
+          "id": "D1-F07",
+          "severity": "MAJOR",
+          "description": "Invalid reversed damage extrema can pass. For example, d_min=0.9 and d_max=0.1 produce no positive bound violation even though the summary is internally inconsistent."
+        },
+        {
+          "id": "D1-F08",
+          "severity": "MAJOR",
+          "description": "A near-zero positive donor force can pass using an arbitrary supplied delta_pct. Negative signed reactions are rejected without a registered signed-force convention. Neither behavior establishes the required near-zero force policy."
+        },
+        {
+          "id": "D1-F09",
+          "severity": "MAJOR",
+          "description": "Malformed nested evidence can cause exceptions rather than a structured refusal. For example, a non-dictionary global_max value on the local-healing rejection path invokes an invalid .get call."
+        },
+        {
+          "id": "D1-F10",
+          "severity": "MAJOR",
+          "description": "Schema identity, case identity, cycle identity and the declared pointwise comparison semantics are not enforced. The gate can combine valid-looking summaries originating from unrelated states."
+        }
+      ],
+      "reported_existing_tests": {
+        "fixtures": 18,
+        "passed_test_functions": 4,
+        "passed_subtests": 18
+      },
+      "scientific_disposition": "USEFUL_REFERENCE_NUMERICAL_PREDICATES_BUT_NOT_AN_AUTHENTICATED_ACCEPTANCE_GATE",
+      "integration_authorized": false,
+      "decision_a": {
+        "decision": "APPROVE",
+        "scope": "Narrow corrective alternative only, not the rejected integration.",
+        "operation_id": "METHOD_C_SHARED_ACCEPTANCE_GATE_V3_AUTHENTICATED_EVIDENCE_CORRECTION_V1",
+        "owner": "Agent 5 with Agent 1 supplying numerical evidence semantics",
+        "maximum_correction_operations": 1,
+        "maximum_offline_walltime_hours": 2,
+        "new_pbs_submissions": 0,
+        "production_integration": false,
+        "required_actions": [
+          "Preserve V2 unchanged as historical evidence.",
+          "Create one isolated V3 successor that separates numerical predicates from evidence authentication.",
+          "Bind all evidence to one authenticated transition identity and independently verified artifact hashes.",
+          "Recompute force continuity from authenticated raw reactions and reject inconsistent supplied deltas.",
+          "Preserve registered energy definitions and recompute energy acceptance from authenticated inputs.",
+          "Implement the combined 1e-7 error budget.",
+          "Reject incomplete domain coverage, reversed extrema, nonfinite quantities, malformed nested records and mismatched identities.",
+          "Require an explicitly registered near-zero force convention; if unavailable, refuse rather than invent one.",
+          "Add regression tests reproducing every D1 finding.",
+          "Keep manufactured fixture authentication separate from physical evidence authentication."
+        ],
+        "completion_check": "All original valid regression expectations retained where scientifically consistent, every new false-acceptance counterexample rejected, and an isolated authenticated-evidence integration proposal committed with exact hashes. No production integration until separately reviewed."
+      }
+    },
+    {
+      "id": "D2_DONOR_SPACE_HIERARCHICAL_REFINEMENT",
+      "decision": "APPROVE",
+      "scope": "Approve bounded offline successor design and manufactured property qualification. This does not authorize generation or deployment of a physical production receiver.",
+      "scientific_basis": [
+        "IRR-T10 rejected all tested nonmatching receiver candidates.",
+        "IRR-T11 demonstrated cumulative artificial damage and fracture-functional distortion.",
+        "Nested Q4 and T3 refinements provide a mathematically defensible alternative when the child geometry maps are exact restrictions of the parent.",
+        "This strategy can be shared across Cases 1, 2, 3 and 4 without separate numerical transfer algorithms."
+      ],
+      "required_design_corrections": [
+        {
+          "id": "D2-F01",
+          "description": "Do not claim integration-point history is exactly preserved by exact nodal prolongation. The proposal's wake-preservation statement must distinguish primary-field exactness from reconstructed history."
+        },
+        {
+          "id": "D2-F02",
+          "description": "Ordinary child quadrature locations do not coincide automatically with the original parent Gauss points. Specify an explicit reconstruction or authenticated parent-history representation, including its limitations and monotonicity properties."
+        },
+        {
+          "id": "D2-F03",
+          "description": "A parent minimum history value does not necessarily preserve all parent history information. A parent maximum may prevent healing but introduce artificial damage driving force. Quantify these effects rather than describing either as exact transfer."
+        },
+        {
+          "id": "D2-F04",
+          "description": "A 2:1 balanced refinement hierarchy does not automatically produce a conforming all-Q4 mesh. Verify closure templates or explicit hanging-node constraints, including mixed Q4/T3 interfaces."
+        },
+        {
+          "id": "D2-F05",
+          "description": "Nodal hanging constraints and damage-obstacle enforcement must form one compatible constrained system. Do not independently enforce incompatible slave and master bounds."
+        },
+        {
+          "id": "D2-F06",
+          "description": "Disable coarsening in the initial qualification scope. A small-damage threshold alone cannot establish that coarsening preserves the donor approximation space, history or energy."
+        },
+        {
+          "id": "D2-F07",
+          "description": "Exact preservation of an inadmissible donor is not physical admissibility. Historical donor overshoot, healing and TRIAL_PROXY history remain blockers."
+        },
+        {
+          "id": "D2-F08",
+          "description": "Preserving the donor isoparametric boundary geometry must take precedence over arbitrary projection of new nodes onto CAD boundaries. Geometry relocation is a different operation and requires separate transfer analysis."
+        }
+      ],
+      "decision_a": {
+        "decision": "APPROVE",
+        "operation_id": "METHOD_C_DONOR_SPACE_HIERARCHICAL_DESIGN_QUALIFICATION_V1",
+        "owner": "Agent 1 with Agent 5 and Agent 6 supplying interface requirements",
+        "maximum_design_operations": 1,
+        "maximum_manufactured_refinement_cycles_per_fixture": 2,
+        "maximum_offline_walltime_hours": 3,
+        "maximum_physical_receiver_mesh_candidates": 0,
+        "maximum_additional_orch57_certification_rounds": 0,
+        "new_pbs_submissions": 0,
+        "coarsening_authorized": false,
+        "required_fixtures": [
+          "Distorted valid Q4 parent and exact Q4 child mappings.",
+          "T3 affine subdivision.",
+          "Mixed Q4/T3 interface.",
+          "A nonconforming edge with compatible hanging displacement and damage constraints.",
+          "Multiple marked fronts representative of Case 4.",
+          "Two consecutive manufactured refinement cycles.",
+          "Quadrature and history reconstruction counterexamples.",
+          "An inadmissible donor that must be refused."
+        ],
+        "completion_check": "One reviewed design package defining the complete parent-child topology, constraints, deterministic marking, history treatment, energy accounting, mesh-growth limits and error-budget allocation. Manufactured checks must preserve the discrete primary fields within the allocated numerical tolerance. No physical C07 receiver generation or production mesh deployment is authorized."
+      }
+    },
+    {
+      "id": "D3_STAGE1_FAILURE_CORRECTION",
+      "decision": "APPROVE",
+      "priority": "P0_IMMEDIATE_NATIVE_RECOVERY_PREPARATION",
+      "scope": "One isolated correction of the RC03 V4 receipt-presence mechanism and its complete caller semantics.",
+      "diagnosis": "CONFIRMED_UNSAFE_RECEIPT_PRESENCE_PROBE_WITH_REPORTED_NATIVE_ABORT",
+      "required_correction": [
+        "Replace the OPEN-based existence probe with an explicit existence inquiry, using appropriate Fortran INQUIRE semantics and status handling.",
+        "Define distinct ABSENT, PRESENT and ERROR_OR_INDETERMINATE outcomes.",
+        "Only positively established absence may permit FRESH initialization or new publication.",
+        "Treat PRESENT and ERROR_OR_INDETERMINATE as refusal conditions.",
+        "Update every IRCPT_PRESENT caller, including initialization and snapshot publication. Do not retain an EQ.1-only test if the function can return additional error states.",
+        "Do not create a dummy receipt or snapshot to make the datacheck pass.",
+        "Do not remove, suppress or bypass execution-mode authentication.",
+        "Audit related receipt and snapshot presence checks for identical unsafe semantics without expanding into unrelated numerical changes."
+      ],
+      "decision_a": {
+        "decision": "APPROVE",
+        "operation_id": "A6_RC03_V4_RECEIPT_PRESENCE_NATIVE_ABORT_CORRECTION_V1",
+        "owners": [
+          "Agent 6",
+          "Agent 3"
+        ],
+        "parent_source_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+        "maximum_candidate_source_variants": 1,
+        "maximum_offline_correction_operations": 1,
+        "maximum_offline_walltime_hours": 2,
+        "new_pbs_submissions": 0,
+        "deployment_authorized": false,
+        "production_uel_modifications": 0,
+        "required_regressions": [
+          "Missing receipt in authenticated FRESH mode.",
+          "Existing valid receipt in FRESH mode.",
+          "Existing malformed receipt in FRESH mode.",
+          "Inquiry error or indeterminate status.",
+          "Receipt publication when the publication token is already present.",
+          "Receipt publication when existence cannot be established.",
+          "Restart mode refuses invalid or missing required predecessor evidence.",
+          "Contractually absent snapshot, receipt and temporary files remain absent during datacheck mode.",
+          "Complete caller coverage.",
+          "Existing RC03 V4 regression suite retained."
+        ],
+        "completion_check": "Produce the isolated corrected RC03 descendant, exact byte-level diff, new source and anchor hashes, regression outputs, regenerated controller trust bindings and one exact native Stage 1 release proposal.",
+        "next_native_release_proposal": {
+          "maximum_submissions_requested": 1,
+          "execution_type": "HOLD_ONLY_DATACHECK",
+          "cpu_count": 1,
+          "memory_gb": 16,
+          "walltime_minutes": 30,
+          "automatic_retries": 0,
+          "preserved_input_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+          "required_acceptance": "AC1-1 through AC1-5 independently assessed, with native callback observations and no publication of accepted-hold artifacts.",
+          "fresh_authorization_required": true
+        },
+        "continuation_rule": "Route the exact corrective Stage 1 package for independent release as soon as ready. Do not wait for D1, D2 or D4."
+      }
+    },
+    {
+      "id": "D4_WATCHDOG_STA_PATH_RESOLUTION",
+      "decision": "APPROVE",
+      "priority": "P0_IMMEDIATE_NATIVE_RECOVERY_PREPARATION",
+      "scope": "Approve one isolated shared-watchdog integration correction addressing the demonstrated path defect, subject to the additional source-level conditions below. Do not copy the prototype unchanged into production.",
+      "diagnosis": "CONFIRMED_WATCHDOG_PATH_DEFECT",
+      "findings": [
+        {
+          "id": "D4-F01",
+          "description": "The prototype prefers any existing configured STA path over the actual solver working-directory path. A stale parent-directory file can therefore override the current attempt's authoritative STA."
+        },
+        {
+          "id": "D4-F02",
+          "description": "The default 300-second missing-file grace introduces a new premature termination criterion. Compilation, initialization or input processing may legitimately exceed five minutes. This default is not an approved replacement for the registered inactivity policy."
+        },
+        {
+          "id": "D4-F03",
+          "description": "Once a path has been resolved, subsequent disappearance or replacement is not distinguished from genuine inactivity."
+        },
+        {
+          "id": "D4-F04",
+          "description": "The existing prototype is a standalone monitoring function, not a fully compatible replacement for the production guard CLI and its predecessor-authentication functions."
+        },
+        {
+          "id": "D4-F05",
+          "description": "The Windows process-tree termination branch returns True even when termination cannot be verified. Preserve honest termination evidence and do not claim descendant verification without observations."
+        },
+        {
+          "id": "D4-F06",
+          "description": "A successful process exit before STA resolution is not necessarily a successful solve. Preserve separate solver terminal-artifact qualification."
+        }
+      ],
+      "required_correction": [
+        "Correct the B45K PBS argument explicitly to STAGE_DIR/C3_B45K_RIKS_SOLVE.sta.",
+        "Derive the authoritative status path from the authenticated attempt working directory and job identity.",
+        "Require the resolved file to belong to the current attempt and validate its freshness.",
+        "Reject ambiguous, stale or mismatched status-file candidates instead of selecting whichever existing file appears first.",
+        "Distinguish missing, unreadable, stale, replaced and genuinely inactive status streams.",
+        "Preserve the 7200-second accepted-increment inactivity limit and 28500-second internal B45K wall limit.",
+        "Do not introduce a five-minute termination threshold without a separately registered startup policy.",
+        "Preserve the existing guard CLI, datacheck behavior, predecessor authentication, atomic execution record, process-group termination and controller interfaces.",
+        "Add exact monitoring-path and attempt identity fields to the execution record.",
+        "Keep duplicate and rejected increments from refreshing the accepted-increment clock."
+      ],
+      "decision_a": {
+        "decision": "APPROVE",
+        "operation_id": "METHOD_C_SHARED_WATCHDOG_STA_BINDING_CORRECTION_V1",
+        "owners": [
+          "Agent 4",
+          "Agent 3"
+        ],
+        "maximum_shared_guard_correction_operations": 1,
+        "maximum_offline_walltime_hours": 2,
+        "new_pbs_submissions": 0,
+        "deployment_authorized": false,
+        "required_tests": [
+          "All eight existing watchdog regression scenarios.",
+          "Explicit nested STAGE_DIR binding.",
+          "Stale parent STA coexisting with a fresh solver STA.",
+          "Multiple conflicting STA candidates.",
+          "Legitimate delayed STA creation.",
+          "STA disappearance after successful resolution.",
+          "STA replacement or truncation.",
+          "Unreadable status file.",
+          "Job identity mismatch.",
+          "No false successful-solve classification from missing terminal evidence.",
+          "Full production guard CLI regression.",
+          "Authentic B45K STA replay producing 534 unique accepted increments and terminal Step 2 increment 472."
+        ],
+        "completion_check": "Produce one isolated compatible guard correction, corrected B45K PBS candidate, exact source and script hashes, original and additional passing regression evidence, and one independently reviewable B45K corrective submission package.",
+        "next_native_release_proposal": {
+          "maximum_submissions_requested": 1,
+          "execution_type": "B45K_FIXED_MESH_REFERENCE_SOLVE",
+          "cpu_count": 1,
+          "memory_gb": 16,
+          "walltime_hours": 8,
+          "inactivity_limit_seconds": 7200,
+          "internal_wall_limit_seconds": 28500,
+          "automatic_retries": 0,
+          "preserved_deck_sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+          "preserved_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+          "predecessor_datacheck": "1428728.mmaster02",
+          "fresh_authorization_required": true
+        },
+        "continuation_rule": "Route the exact B45K corrective release immediately after qualification of the minimal guard and PBS changes. Do not wait for D1, D2, D3 or any cross-benchmark campaign."
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "id": "ORCH61-G01",
+      "severity": "BLOCKING_SHARED_GATE_INTEGRATION",
+      "description": "Acceptance-gate V2 does not authenticate evidence or recompute all registered numerical quantities. Integration as submitted is rejected."
+    },
+    {
+      "id": "ORCH61-G02",
+      "severity": "BLOCKING_PHYSICAL_TRANSFER",
+      "description": "No admissible nonmatching C07 receiver has been established. Hierarchical refinement remains a successor design, not an already qualified production transfer strategy."
+    },
+    {
+      "id": "ORCH61-G03",
+      "severity": "BLOCKING_NATIVE_STAGE1_COMPLETION",
+      "description": "The RC03 V4 presence probe and caller semantics require correction. The next native attempt requires a new exact manifest and fresh finite authorization."
+    },
+    {
+      "id": "ORCH61-G04",
+      "severity": "BLOCKING_B45K_REFERENCE_COMPLETION",
+      "description": "The watchdog killed a progressing solver. Correct the path binding and validate current-attempt evidence before one corrective submission. Do not assume complete fracture would necessarily have followed."
+    },
+    {
+      "id": "ORCH61-G05",
+      "severity": "MAJOR",
+      "description": "B45K's reported arc-length increment collapse from approximately 2e-3 to 1.742e-7 may represent difficult equilibrium-path behavior. After correcting the infrastructure defect, distinguish genuine slow progress or convergence failure from successful complete fracture."
+    },
+    {
+      "id": "ORCH61-G06",
+      "severity": "BLOCKING_RESTART_BASED_B45K_RECOVERY",
+      "description": "The partial B45K ODB, STT and restart files are reportedly preserved, but restart compatibility and complete artifact authentication are unestablished. Do not assume that restarting the frozen UEL preserves its internal history state."
+    },
+    {
+      "id": "ORCH61-G07",
+      "severity": "BLOCKING_OPERATIVE_IRREVERSIBILITY_QUALIFICATION",
+      "description": "The failed Stage 1 used RC03 V4, not EXP_V1. A corrected RC03 datacheck cannot establish native operative obstacle enforcement."
+    },
+    {
+      "id": "ORCH61-G08",
+      "severity": "BLOCKING_STRICT_CROSS_BENCHMARK_QUALIFICATION",
+      "description": "The latest cross-benchmark investigation identifies transferable workflow improvements but does not demonstrate corrected native execution on Cases 1, 2 or 4. Case 4 committed-state coupling and authentic donor admissibility remain unresolved."
+    }
+  ],
+  "execution_priority": {
+    "policy": "JOB_FIRST_REPORT_AFTER",
+    "P0_parallel": [
+      "D3 Stage 1 correction and exact native release preparation",
+      "D4 B45K watchdog correction and exact native release preparation"
+    ],
+    "P1_parallel": [
+      "D1 isolated authenticated acceptance-gate correction",
+      "D2 bounded hierarchical refinement design qualification"
+    ],
+    "cross_benchmark_preparation": "Preserve the owner's Cases 1, 2 and 4 regression objective. Use the existing cross-benchmark package rather than repeating the audit. Identify independent donor-generation and diagnostic jobs that do not require a qualified remesh receiver. Prepare exact job-specific review requests when ready; this ORCH61 handoff does not itself authorize additional benchmark executions.",
+    "dependency_rule": "A qualified independent B45K or Stage 1 recovery must never wait for completion of D1 or D2. Conversely, an incomplete recovery package must not borrow another item's approval."
+  },
+  "execution_authorization": {
+    "operation_id": "METHOD_C_ORCH61_PARALLEL_BOUNDED_CORRECTIVE_EXECUTION_PREPARATION_V1",
+    "authorized_offline_workstreams": 4,
+    "workstream_limits": "Each workstream is independently bounded by its Decision A scope. One correction or design operation per item; no unbounded corrective loops.",
+    "new_pbs_submissions": 0,
+    "new_native_solves": 0,
+    "new_native_datachecks": 0,
+    "new_physical_receiver_meshes": 0,
+    "new_orch57_certification_rounds": 0,
+    "automatic_retries": 0,
+    "remote_hpc_staging_operations": 0,
+    "production_deployments": 0,
+    "protected_production_source_modifications": 0,
+    "maximum_successor_release_requests_per_ready_workstream": 1,
+    "single_pad_consumer_required": true,
+    "parallel_offline_execution_permitted": true,
+    "preserve_frozen_production_uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "preserve_experimental_exp_v1_parent": "AB5267E10D46B7BB35705BF78BA1D6149C68EEBB69D465E79B75C52D4D523832",
+    "preserve_protected_job": "1424916",
+    "preserve_registered_policies": [
+      "H15",
+      "HOLD_AT_V3",
+      "F1852",
+      "1e-7 combined irreversibility tolerance",
+      "Registered force and energy acceptance definitions",
+      "Serial-only Abaqus UEL",
+      "Finite per-operation PBS bounds",
+      "Once-only submission accounting"
+    ],
+    "historical_submissions": {
+      "1428866.mmaster02": {
+        "terminal_state": "FAILED_WATCHDOG_PATH_DEFECT",
+        "allowance_consumed": 1,
+        "remaining_historical_allowance": 0
+      },
+      "1429020.mmaster02": {
+        "terminal_state": "FAILED_NATIVE_CALLBACK_RECEIPT_PROBE",
+        "allowance_consumed": 1,
+        "remaining_historical_allowance": 0
+      }
+    }
+  },
+  "instruction": "Execute the approved bounded offline corrections now. Prioritize D3 and D4 as independent recovery lanes. D1 integration is rejected, but its isolated corrective alternative is approved. D2 is approved for bounded design qualification only. Do not terminate the master session after another offline completion summary if either corrective HPC release is ready for independent review. This handoff requests no new PBS, so the exact corrected native release packages must be reviewed before submission. No unrelated research dependency may delay an otherwise ready recovery package.",
+  "next_instruction_to_antigravity": "Immediately execute METHOD_C_ORCH61_PARALLEL_BOUNDED_CORRECTIVE_EXECUTION_PREPARATION_V1 using the existing coordinator and recovered agent checkpoints. First reconcile all stale records describing 1428866 and 1429020 as queued: preserve their historical submission and queue records, append authenticated terminal classifications and consumed-once accounting, and retain every failure artifact. Dispatch Agent 3/6 to D3 and Agent 4/3 to D4 as P0 tasks. Resolve the Stage 1 presence-probe defect through a single isolated RC03 V4 descendant, including tri-state existence semantics and every caller; produce the corrected source identity, anchor, regression evidence and regenerated controller bindings. Resolve the B45K watchdog defect through a minimal compatible shared-guard correction and explicit STAGE_DIR status-path binding, without changing the registered inactivity or B45K walltime limits. Verify authoritative current-attempt status-file identity and replay the preserved actual B45K STA to reproduce 534 accepted increments. Preserve the partial ODB and restart artifacts; extract scientifically useful partial results through existing read-only evidence access, but do not assume restart eligibility. For the next B45K release, prefer preserving the accepted predecessor datacheck and unchanged physical deck/UEL; use a fresh attempt and reservation identity rather than replaying the consumed job. Do not repeat the predecessor datacheck merely because the watchdog failed, unless the authenticated controller establishes a specific scientific or technical reason it is invalid. In parallel, Agent 5 with Agent 1 shall implement the isolated D1 corrective alternative, explicitly eliminating every identified V2 false-acceptance path. Agent 1 shall complete the bounded D2 design and manufactured checks; no physical mesh candidate is permitted under this authorization. Neither D1 nor D2 is a prerequisite for the independent B45K reference recovery or corrected RC03 Stage 1 datacheck. As soon as either P0 correction is ready, commit and push its immutable package, verify exact remote pinned access, and publish one fresh job-specific corrective release request through the existing guarded bridge and single PAD consumer. Suggested fresh handoff identities are HND-C22R-ORCH62-STAGE1-20261216-001 and HND-C22R-ORCH63-B45K-20261216-001, provided these identities have not already been consumed or reserved; use the actual next available correlation identifiers if necessary. Review order is readiness-driven, not numerical iteration order. Each request must include the exact corrected source, script, deck and manifest hashes, complete regression results, historical terminal evidence, proposed one-submission maximum, resources, acceptance conditions and preserved prior accounting. Do not combine approval of the two recovery jobs into an unspecified batch release. When a subsequent exact native release is independently approved and authenticated controller preflight passes, execute that release immediately through scripts/hpc/Invoke-Mode1Execution.ps1 rather than returning a report-only closeout. No submission is permitted solely from this ORCH61 response. Preserve the cross-benchmark regression package and prepare independent Case 1 and Case 2 donor-generation or diagnostic proposals from the existing geometry-correct adapters without repeating the completed audit. Case 4 requires a separately reviewed committed-state coupling correction, unsmoothed GP-based F1852 marking and admissible donor evidence. Do not let these cross-benchmark preparations delay P0 recovery. Maintain one coordinator, one PAD consumer, finite task bounds, once-only accounting and preserved pending transaction identities. If a correction fails its bounded checks, record the exact failed test and blocker, publish the substantive evidence for review and continue other READY workstreams rather than entering an unbounded retry loop. Master goal remains OPEN until independently reviewed physical acceptance, forward propagation, multiple remesh cycles and complete-fracture reference evidence are established.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The B45K watchdog path defect and RC03 V4 unsafe receipt-presence mechanism are established sufficiently for bounded offline correction. Corrected native execution is not yet demonstrated. Shared acceptance-gate authentication, continuum admissibility, operative damage enforcement and committed history remain unresolved.",
+    "expected_numerical_result": "Two independently reviewable and exact corrective native release packages for B45K and Stage 1, prepared without waiting for unrelated workstreams; one isolated authenticated acceptance-gate successor and one bounded donor-space refinement design package. Subsequent job-specific approvals must transition promptly to actual guarded native execution.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
