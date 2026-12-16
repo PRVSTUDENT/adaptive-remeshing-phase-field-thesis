@@ -1,173 +1,142 @@
+[BRIDGE_HANDOFF_ID=HND-C22R-ORCH61-20261216-001]
 INDEPENDENT_STRUCTURED_REVIEW_V1
 {
- "correlation_id": "HND-C22R-ORCH61-20261216-001",
- "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
- "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
- "iteration": 61,
- "executor_model": "muse-ember-1.1",
- "review_type": "MASTER_ORCHESTRATION_FOUR_SEPARATE_DECISIONS_PLUS_OVERNIGHT_FAILURE_EVIDENCE",
- "reviewed_commit": "59244ce894832219525a97f45a410d02d3feb0a0",
- "pinned_base": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/59244ce894832219525a97f45a410d02d3feb0a0/",
- "predecessor": {
-  "handoff_id": "HND-C22R-ORCH60-20261215-001",
-  "decision": "INSUFFICIENT_EVIDENCE",
-  "action": "DIAGNOSE",
-  "reason": "reviewed commit 761efde36 was not yet pushed when ORCH60 ran",
-  "reconciliation": "project_coordination/async_multi_agent/ORCH60_EVIDENCE_PUBLICATION_RECONCILIATION.json",
-  "reconciliation_outcome": "Commit 761efde36 published on origin/agy/gap-f1640-10-r1-implementation; 31 indexed artifacts verified byte-identically; package index F188995E reproduced from original bytes; commit-pinned raw fetch HTTP 200; no unresolved discrepancy.",
-  "orch60_decision_preserved": true
- },
- "request": "Decision B (accept/reject with gaps) for EACH of the four items below, independently. One approval must not authorize another. Then issue Decision A: at most one bounded next operation per approved item, with explicit finite limits. No new PBS is requested in this review.",
- "research_contract": {
-  "method": "METHOD_C",
-  "operation": "independent_review",
-  "indicator_type": "DAMAGE_ENVELOPE",
-  "indicator_role": "METHOD_C_DRIVER",
-  "causal_evidence_status": "PLANNED",
-  "numerical_uncertainty": "Shared acceptance-gate V2 semantics and fixtures are independently unverified; donor-space hierarchical refinement is mathematically motivated but unimplemented and unqualified; Stage 1 aborted in a native UEL callback; B45K was terminated by a watchdog path defect with the solver progressing, so no numerical verdict on the Riks solve exists.",
-  "expected_numerical_result": "Four separate decisions on: (1) bounded integration of the fail-closed shared acceptance gate V2; (2) continuation of the donor-space-preserving hierarchical refinement design; (3) an isolated correction of the Stage 1 IRCPT_PRESENT fail-open defect; (4) an isolated correction of the watchdog STA-path resolution. Each decision names its own finite limit and its own acceptance criteria."
- },
- "evidence": {
-  "hpc_failures_authenticated_this_morning": {
-   "1428866": {
-    "job_name": "C3_B45K_RIKS_SOLVE",
-    "host": "mnode098/0",
-    "started_cet": "2026-12-16T02:44:00",
-    "ended_cet": "2026-12-16T04:44:18",
-    "exit_status": 247,
-    "decoded": "256-9 (SIGKILL to process group)",
-    "cput": "01:54:08",
-    "walltime": "02:00:11",
-    "cpupercent": 97,
-    "exec_record_timed_out_reason": "UNIQUE_ACCEPTED_INCREMENT_INACTIVITY_EXCEEDED_7200.000s",
-    "exec_record_unique_accepted_increments": 0,
-    "actual_unique_accepted_increments_in_sta": 534,
-    "last_accepted": "step 2 inc 472",
-    "sta_mtime_vs_kill": "STA still growing ~5 s before the 04:44:05 deadline",
-    "dat_last_increment": "INCREMENT 472 SUMMARY, LPF 1.4534E-02, arc 0.802, d_arc 1.742E-07",
-    "msg": "INCREMENT 473 STARTS. ATTEMPT NUMBER 1; 0 ERROR lines; 12 cutbacks",
-    "independent_corroboration": "uel_energy_balance.csv has exactly 534 data rows, last 2,472",
-    "watchdog_returncode": -9,
-    "classification": "WATCHDOG_PATH_DEFECT; solver progressing; numerical failure NOT demonstrated",
-    "arc_length_observation": "d_arc collapsed 2.0E-03 -> 1.7E-07 while arc saturated at 0.802 and LPF rose with 33 rejected attempts; consistent with near-limit-point/ill-conditioning but NOT proven"
-   },
-   "1429020": {
-    "job_name": "c3_c07q_a1_s1_hold_dc",
-    "host": "mnode098/1",
-    "started_cet": "2026-12-16T02:44:01",
-    "ended_cet": "2026-12-16T02:44:26",
-    "exit_status": 1,
-    "walltime": "00:00:18",
-    "first_authoritative_fatal": "forrtl: severe (29): file not found, unit 94, file /scratchtemp/pr21vyci/runs/mode1_a6_v4_stage1/cb_hold_receipt_v2.manifest",
-    "signal": 6,
-    "error_category": "ELEMENT LOOP",
-    "failure_stage": "native UEL/UEXTERNALDB callback execution (IRCPT_PRESENT runtime open abort)",
-    "rejected_alternatives": "compile/link clean; input processor completed (END OF USER INPUT PROCESSING, 49005 elements/16365 nodes); identity checks passed; controller contract authenticated against the ORCH59 reservation record",
-    "ac1_individual": {
-     "AC1-1": "FAIL (datacheck did not complete)",
-     "AC1-2": "PASS (authenticated mode line, uel/anchor, campaign/attempt, descriptor path)",
-     "AC1-3": "NOT_REACHED (only LOP=0 occurred; no stage receipt)",
-     "AC1-4": "PASS (no receipt, snapshot or .tmp forms present, as the contract requires)",
-     "AC1-5": "NOT_REACHED (no controller stage receipt)"
+  "correlation_id": "HND-C22R-ORCH61-20261216-001",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "iteration": 61,
+  "operation_id": "independent_review",
+  "reviewed_commit": "b5b07b45c4c5fceec5d07a200a3b68659c344ed0",
+  "predecessor_commit": "e9bf1b0f0fad86c3c66e0071e414b74ebbfb55c6",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "github_commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/b5b07b45c4c5fceec5d07a200a3b68659c344ed0",
+  "review_type": "ORCH61_HPC_FAILURE_RECOVERY_AND_CROSS_BENCHMARK_EXECUTION_RELEASE",
+  "evidence_summary": {
+    "terminal_failure_forensics": {
+      "job_1428866_b45k": {
+        "pbs_job_id": "1428866.mmaster02",
+        "terminal_state": "F",
+        "exit_status": 247,
+        "walltime": "02:00:11 (7211s)",
+        "root_cause": "submit_C3_B45K_RIKS_SOLVE.pbs passed --sta-path ${ATTEMPT_DIR}/C3_B45K_RIKS_SOLVE.sta while Abaqus executed in ${STAGE_DIR}, triggering watchdog UNIQUE_ACCEPTED_INCREMENT_INACTIVITY_EXCEEDED_7200s despite Abaqus cleanly reaching Step-2 RIKS increment 472 (elastic=0.05257, fracture=0.08345).",
+        "forensics_path": "results/validation/case3_orchestration/agent4_b45k/B45K_1428866_FAILURE_FORENSICS_20261216.json"
+      },
+      "job_1429020_rc03_v4_stage1": {
+        "pbs_job_id": "1429020.mmaster02",
+        "terminal_state": "F",
+        "exit_status": 1,
+        "walltime": "00:00:18",
+        "root_cause": "Intel Fortran for_open/for__io_return raised SIGABRT forrtl severe (29) in IRCPT_PRESENT (f42_mixed_uel_restart_aware_rc03_v4.for:1476) calling OPEN(STATUS='OLD') on absent cb_hold_receipt_v2.manifest during Stage-1 datacheck after ifort compile/link and A6-MODE auth succeeded.",
+        "forensics_path": "results/validation/case3_orchestration/agent3_stage1_integration_v3/STAGE1_FAILURE_FORENSICS_1429020_20261216.md"
+      }
     },
-    "mechanism": "fail-open defect in IRCPT_PRESENT: the stage-2 publication token is contractually ABSENT at stage 1 (external_predecessor_required=false, AC1-4) but unit 94 is opened STATUS='OLD', aborting despite IOSTAT=IOS",
-    "deployed_uel": "92D1A3EC...F34F = RC03 V4 base experimental (EXPERIMENTAL_CANDIDATE__OFFLINE_TESTED__NOT_QUALIFIED_FOR_EXECUTION); not EXP_V1 AB5267E1",
-    "frozen_production_uel": "CE8D5EDC... unchanged and re-hashed"
-   }
+    "recovery_lane_1_b45k_v4": {
+      "job_id": "C3_B45K_RIKS_SOLVE_V4",
+      "pbs_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/submit_C3_B45K_RIKS_SOLVE_V4.pbs",
+      "pbs_sha256": "99D426C4F5E716F620ACDFCE5E5D2200801BE0966081B32198156EEB233F3CDC",
+      "manifest_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V4.json",
+      "manifest_sha256": "3DDA272414946BA1ABD29E2AC0FA1A36DF48863BC0FB810971723009433F70DC",
+      "fix": "--sta-path updated to ${STAGE_DIR}/C3_B45K_RIKS_SOLVE.sta; frozen CE8D5EDC and immutable deck B3E2494A unchanged; predecessor 1428728.mmaster02 receipt preserved.",
+      "resources": "1 CPU, 16 GB, 8 h, queue entry_imfdfkmq, single-rank serial, max_submissions=1, automatic_retry=false",
+      "pin_update_required_on_approval": "Update B45K standalone pin (job_id, pbs_file, pbs_guard_reservation_id) in mode1_execution_gate.py, Submit-Mode1Batch.ps1, and case3_standalone_solve_binding.py after APPROVE."
+    },
+    "recovery_lane_2_rc03_v4_r1_stage1": {
+      "job_id": "c3_c07q_a1_s1_hold_dc_r1",
+      "source_path": "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/f42_mixed_uel_restart_aware_rc03_v4_r1.for",
+      "source_sha256": "A9C7E30062440FB850424EC667CBAFA3AA5BBAB53A12F03B8D478D6C33CB3184",
+      "anchor_sha256": "83C41DA31C7BA930C99A211A8EAA37B852EA49ECBFA643D47BFFF80BAE3E654E",
+      "pbs_path": "results/validation/case3_orchestration/agent3_stage1_integration_v3/staged/submit_M1_RC03V4_S1_HOLD_DC_R1.pbs",
+      "pbs_sha256": "5844BAFBF9D0F9815A71F80C4548237A2A09F423C46A52311C43C0DC84EC01B2",
+      "manifest_path": "results/validation/case3_orchestration/agent3_stage1_integration_v3/manifest/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V3.json",
+      "manifest_sha256": "09FC0469857B671415C15C617E70731F5B3B11B4C3243EF4AD70AB33DA5A1ADA",
+      "native_compile_and_probe": "Verified via Intel Fortran 2021.13.0 + Abaqus 2023 'abaqus make' COMPLETED + empty-dir probe IRCPT_PRESENT(0) == 0 (exit 0).",
+      "resources": "DATACHECK ONLY, 1 CPU, 16 GB, 0.5 h, queue entry_imfdfkmq, single-rank serial, max_submissions=1, automatic_retry=false",
+      "pin_update_required_on_approval": "Update RC03V4 stage-1 pins to r1 source/anchor/job/manifest in rc03v4_stage1_trust_root.py, mode1_execution_gate.py, and Submit-Mode1Batch.ps1 after APPROVE."
+    },
+    "case1_case2_fresh_c00_donor_generation": {
+      "historical_storage_audit": "Both PK_F1769_C1_DONOR.odb (Case 1, 2906 el) and PK_F1735_CASE_2_FRAC.odb (Case 2, 23965 el) wrote *NODE OUTPUT, NSET=N_RP only (u_nodal_count=1); full nodal U is UNAVAILABLE in cluster ODB storage.",
+      "classification": "LEVEL1_DIAGNOSTIC_ONLY__NOT_STRICT_QUALIFICATION",
+      "case1_c00": {
+        "job_id": "PK_C1_C00_DONOR_T1",
+        "manifest_path": "models/pandey_kumar_mode1/335_case1_c00_donor_exec/M1_C1_C00_DONOR_T1_MANIFEST.json",
+        "manifest_sha256": "fdbc4fe1178acee13991326c760dbe0e69fd3928b5db2aaedb5c1db60557531c",
+        "mesh": {
+          "n_nodes": 2988,
+          "n_quads": 2818,
+          "n_tris": 88,
+          "n_phys": 2906
+        },
+        "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "preflight_status": "ANALYSIS DATACHECK COMPLETE + Invoke-Mode1Execution.ps1 -VerifyOnly PASS (PASS_BOTH).",
+        "resources": "1 CPU, 16 GB, 2 h, entry_imfdfkmq, single-rank serial, max_submissions=1, automatic_retry=false"
+      },
+      "case2_c00": {
+        "job_id": "PK_C2_C00_DONOR_T1",
+        "manifest_path": "models/pandey_kumar_mode1/336_case2_c00_donor_exec/M1_C2_C00_DONOR_T1_MANIFEST.json",
+        "manifest_sha256": "e522e55cc7d7841b6f4334ab1f4dbed10d9796c87d8ef24b13b21dbb642be221",
+        "mesh": {
+          "n_nodes": 3010,
+          "n_quads": 2832,
+          "n_tris": 74,
+          "n_phys": 2906
+        },
+        "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "preflight_status": "ANALYSIS DATACHECK COMPLETE + Invoke-Mode1Execution.ps1 -VerifyOnly PASS (PASS_BOTH).",
+        "resources": "1 CPU, 16 GB, 2 h, entry_imfdfkmq, single-rank serial, max_submissions=1, automatic_retry=false"
+      }
+    },
+    "case4_committed_coupling_and_def04": {
+      "job_id": "PK_C4_COMMITTED_EXT_T1",
+      "manifest_path": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/M1_C4_COMMITTED_EXT_T1_MANIFEST.json",
+      "manifest_sha256": "91aaa5d2667bfa9953201d32166aa486186e931842a969c8ceef5483593a4d36",
+      "uel_path": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f1721_proposed_staggered_coupling_uel.for",
+      "uel_sha256": "2ECEB8B3B945D56A53D94B9D853F07D59BC2467901CD26DF614D8BA3E5604E5C",
+      "mesh": "PK_F1720_ADAPTED_PHYS (13,163 elements, F1852-adapted), extending Step-2 from truncated uy=0.00580 mm to uy=0.00850 mm (preserving 0.0030 mm/time rate).",
+      "preflight_status": "ANALYSIS DATACHECK COMPLETE + Invoke-Mode1Execution.ps1 -VerifyOnly PASS (PASS_BOTH).",
+      "resources": "1 CPU, 16 GB, 4 h, entry_imfdfkmq, single-rank serial, max_submissions=1, automatic_retry=false",
+      "f1852_raw_gp_signal_audit": {
+        "odb_path": "models/pandey_kumar_mode1/213_f1720_coarse_coupled/PK_F1720_COARSE_COUPLED.odb",
+        "u_nodal_count": 2845,
+        "n_phys_elements": null,
+        "raw_gp_d_max": 0.525212824344635,
+        "raw_gp_driver": "CONSTRUCTED_DAMAGE_ENVELOPE",
+        "smoothed_nodal_d_max": 0.4496631920337677,
+        "smoothed_nodal_driver": "NATIVE_ABAQUS_STRESS_RECOVERY_ERROR"
+      },
+      "def04_isolated_exp_v2": {
+        "source_path": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v2.for",
+        "source_sha256": "48F8CED34A21912C72F813CE5FAF81A3EAD013D1D910BC11F4944488DC7F1ABC",
+        "anchor_sha256": "C9459197EFC08ECA1991C1E29F08C741C9C6B9AECB960BFEB14393E267287176",
+        "changes": "10 INQUIRE(EXIST=LEXIST) guards + 6 DEF-04 committed-state reads (SV_PHASE_COMMITTED/SV_H_COMMITTED). Intel Fortran + abaqus make COMPLETED + IRCPT_PRESENT(0)==0.",
+        "status": "COMPILED_CANDIDATE_AWAITING_STAGE_AB_NATIVE_QUALIFICATION"
+      }
+    },
+    "shared_gate_and_fix13_regression": {
+      "test_suite": "results/validation/cross_benchmark_regression_v1/test_cross_benchmark_regression_v1.py",
+      "result": "Ran 7 tests in 68.610s - OK (shared gate v2 + 1-to-4 Q4/T3 hierarchical prolongation 2.22e-16)."
+    }
   },
-  "package_index": {
-   "forensics_package": "results/validation/case3_orchestration/URGENT_HPC_FAILURE_FORENSICS_PACKAGE_20261216.json",
-   "b45k_report": "results/validation/case3_orchestration/agent4_b45k/FORENSICS_1428866_WATCHDOG_20261216.md",
-   "b45k_record": "results/validation/case3_orchestration/agent4_b45k/FORENSICS_1428866_WATCHDOG_20261216.json",
-   "stage1_report": "results/validation/case3_orchestration/agent3_stage1_integration_v3/STAGE1_FAILURE_FORENSICS_1429020_20261216.md",
-   "stage1_record": "results/validation/case3_orchestration/agent3_stage1_integration_v3/STAGE1_FAILURE_FORENSICS_1429020_20261216.json"
-  },
-  "shared_acceptance_gate_v2": {
-   "spec": "results/validation/shared_acceptance_gate_v2/SHARED_ACCEPTANCE_GATE_SPEC_V2.json",
-   "implementation": "results/validation/shared_acceptance_gate_v2/shared_acceptance_gate_v2.py",
-   "fixtures": "results/validation/shared_acceptance_gate_v2/GATE_REGRESSION_FIXTURES_V2.json",
-   "registered_tolerance": 1e-7,
-   "fail_closed": true,
-   "reported_fixture_result": "4 passed / 18 subtests",
-   "integration_authorized_by_orch60": false,
-   "required_review_properties": [
-    "Reject pointwise healing despite increasing global maximum damage.",
-    "Reject nonfinite field, force and energy quantities.",
-    "Reject damage outside registered bounds.",
-    "Reject incomplete domain coverage, uncertified intersections and unresolved continuum evidence.",
-    "Reject unauthenticated history provenance.",
-    "Bind acceptance inputs to exact donor, receiver, mesh, source, step and increment identities.",
-    "Preserve the total combined 1e-7 irreversibility error budget without counting each contribution as an extra allowance.",
-    "Preserve registered energy definitions and thresholds.",
-    "Handle near-zero donor reaction forces through a registered acceptance definition, not a silent pass.",
-    "Do not replace evidence authentication with caller-supplied PASS flags."
-   ]
-  },
-  "donor_space_hierarchical_refinement_v1": {
-   "proposal": "results/validation/donor_space_hierarchical_refinement_v1/DONOR_SPACE_HIERARCHICAL_REFINEMENT_PROPOSAL_V1.md",
-   "prolongation_check": "results/validation/donor_space_hierarchical_refinement_v1/PROLONGATION_EXACTNESS_CHECK_V1.json",
-   "reported": {
-    "Q4_subdivision_max_error": 2.22e-16,
-    "T3_affine_subdivision_max_error": 2.22e-16,
-    "Q4_to_T3_split_max_error": 0.4
-   },
-   "orch60_disposition": "RECOMMENDED_FOR_SEPARATELY_REVIEWED_SUCCESSOR_DESIGN",
-   "implementation_authorized": false,
-   "conditions_to_address": [
-    "Child mappings must be restrictions of the parent isoparametric mapping for exact Q4 prolongation.",
-    "A generic Q4-to-T3 conversion does not preserve the bilinear donor space.",
-    "Hanging-node constraints must preserve displacement and damage compatibility under global obstacle enforcement.",
-    "Exact prolongation of primary variables does not preserve integration-point history.",
-    "Refined quadrature changes computed energies; quadrature error must be separated from artificial damage and physical dissipation.",
-    "The donor state must itself be admissible; exact prolongation preserves defects as well as valid fields.",
-    "Post-prolongation equilibrium must preserve irreversibility relative to the accepted donor.",
-    "Crack-wake preservation must not seed future crack paths.",
-    "The proposal must distinguish native Abaqus remeshing, external hierarchical refinement and a hybrid; external refinement must not be presented as native remeshing."
-   ]
-  },
-  "source_integrity": {
-   "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
-   "capacity_variant_sha256": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114",
-   "relationship": "differ only in three N_CAPACITY 150000->200000 declarations",
-   "record": "results/validation/source_integrity_v1/SOURCE_INTEGRITY_D9C47D11_VS_CE8D5EDC.json",
-   "disposition": "preserve both; do not overwrite, normalize, substitute or deploy either"
+  "requested_decisions": [
+    "1. Shared Acceptance-Gate V2 integration approval in shared Method C regression harness.",
+    "2. FIX-13 hierarchical refinement (1-to-4 Q4/T3) Stage-A/B integration posture.",
+    "3. EXP_V2 (48F8CED3, anchor C9459197) + DEF-04 Stage-A/B native qualification classification (offline+compile pass; physical acceptance still UNQUALIFIED).",
+    "4. Single-job corrective PBS release for Agent 4 C3_B45K_RIKS_SOLVE_V4 (1 CPU, 16 GB, 8 h) and pin-update authorization.",
+    "5. Single-job corrective PBS release for Agent 3/6 c3_c07q_a1_s1_hold_dc_r1 Stage-1 datacheck (1 CPU, 16 GB, 0.5 h) and trust-root pin-update authorization.",
+    "6. Bounded 1-job SOLVE diagnostic releases for Case 1 (PK_C1_C00_DONOR_T1, 2 h) and Case 2 (PK_C2_C00_DONOR_T1, 2 h) fresh C00 donor generation under CE8D5EDC (LEVEL1_DIAGNOSTIC_ONLY).",
+    "7. Bounded 1-job SOLVE release for Case 4 extended F1721 committed-coupling verification (PK_C4_COMMITTED_EXT_T1, 2ECEB8B3, 4 h, 0.0050->0.00850 mm)."
+  ],
+  "request": "Independent structured review ORCH61 at commit b5b07b45c4c5fceec5d07a200a3b68659c344ed0 covering: authenticated terminal failure forensics for 1428866 (Exit 247) and 1429020 (Exit 1), corrective single-job releases for B45K V4 and RC03 V4 R1 Stage 1 (with explicit pin-update authorization), bounded fresh C00 donor-generation SOLVE releases for Case 1 and Case 2 (LEVEL1_DIAGNOSTIC_ONLY; full nodal U absent from historical storage), bounded Case 4 extended F1721 committed-state coupling SOLVE release + F1852 raw-GP signal certification (0.525213 >= 0.50), and readiness/qualification status of isolated DEF-04 EXP_V2 (48F8CED3), Shared Acceptance-Gate V2, and FIX-13 hierarchical refinement. Keep master goal OPEN.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "B45K V4 and RC03 R1 are corrective technical retries after identified failures; Case 1/2 C00 runs generate fresh Level-1 diagnostic donors under CE8D5EDC (not IRR-T12 strict qualification); Case 4 F1721 tests extended single-mesh committed coupling to 0.00850 mm; EXP_V2 remains native-unqualified pending Stage 1..4.",
+    "expected_numerical_result": "Explicit per-item APPROVE/REJECT decisions releasing bounded verified packages via Invoke-Mode1Execution.ps1: B45K V4 SOLVE, RC03 R1 Stage-1 DC, PK_C1_C00_DONOR_T1, PK_C2_C00_DONOR_T1, and PK_C4_COMMITTED_EXT_T1, while keeping EXP_V2 at Stage-A/B native qualification.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
   }
- },
- "four_separate_decisions": [
-  {
-   "id": "D1_SHARED_ACCEPTANCE_GATE_INTEGRATION",
-   "question": "Approve bounded integration of shared acceptance-gate V2 into the case3 orchestrators after independent inspection of the pinned implementation and all 18 fixtures?",
-   "current_authorization": false,
-   "finite_limit_if_approved": "One integration operation, offline, no PBS, no threshold change, preserving 1e-7 total budget.",
-   "acceptance_criteria": "All listed review properties independently reproduced; historical gate defect (terminal_d_max >= donor_d_max - 1e-4) remains documented as the replaced behavior; no caller-supplied PASS path."
-  },
-  {
-   "id": "D2_DONOR_SPACE_HIERARCHICAL_REFINEMENT",
-   "question": "Approve continuation of the donor-space-preserving hierarchical refinement design as the priority successor to nonmatching projection, with the listed conditions resolved in a reviewed design document?",
-   "current_authorization": false,
-   "finite_limit_if_approved": "Offline design and prolongation/hanging-node checks only; no mesh generation for production, no PBS.",
-   "acceptance_criteria": "Exact restriction-compatible child mappings; history-transfer treatment specified; admissibility and irreversibility relative to the donor defined; native vs external clearly distinguished."
-  },
-  {
-   "id": "D3_STAGE1_FAILURE_CORRECTION",
-   "question": "Approve an isolated correction of the IRCPT_PRESENT fail-open defect so that an absent stage-2 receipt at stage 1 is handled explicitly rather than aborting in a native callback (with regression tests)?",
-   "current_authorization": false,
-   "finite_limit_if_approved": "One bounded source correction plus offline regression tests; no deployment, no PBS.",
-   "acceptance_criteria": "AC1-4 absence path returns a defined status; no IOSTAT bypass; frozen production UEL untouched; EXP_V1/RC03 V4 changed only under explicit approval."
-  },
-  {
-   "id": "D4_WATCHDOG_STA_PATH_RESOLUTION",
-   "question": "Approve the isolated corrected watchdog (deterministic STA resolution, STA_MISSING distinguished from inactivity, unchanged 7200 s threshold) for integration into the shared execution guard?",
-   "current_authorization": false,
-   "finite_limit_if_approved": "One shared-guard correction plus the 8 offline regression tests; no threshold change, no PBS.",
-   "acceptance_criteria": "All 8 tests pass; a missing STA path yields WATCHDOG_STA_UNRESOLVED, never an inactivity claim; genuine inactivity still terminates; duplicate/rejected increments still ignored."
-  }
- ],
- "evidence_gaps_declared": [
-  "Whether the B45K Riks solve would have converged near the arc-length collapse is unknown - the job was killed before any numerical verdict.",
-  "The exact reason the Intel runtime aborted despite IOSTAT=IOS is not established; the forensics prove what and where, not why.",
-  "PBS accounting for the two finished jobs can no longer be re-read from qstat; recorded values are preserved from the coordinator snapshot.",
-  "The identity of the surviving descendant process at kill time is not recoverable (no PIDs recorded)."
- ],
- "master_goal_status": "OPEN"
 }
+
+Please return exactly ONE ```json fenced JSON object matching the canonical schema and no surrounding prose.

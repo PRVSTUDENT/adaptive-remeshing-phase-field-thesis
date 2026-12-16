@@ -70,7 +70,7 @@
       "reservation_source": "M1_MC_C3_SOLVE_BINDING.json",
       "verifier_files": [
         "case3_standalone_solve_binding.py",
-        "submit_C3_B45K_RIKS_SOLVE.pbs"
+        "submit_C3_B45K_RIKS_SOLVE_V4.pbs"
       ],
       "external_predecessor_receipt_file": "B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json",
       "external_predecessor_receipt_sha256": "4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E",
@@ -99,11 +99,8 @@
   "submission_authorized": false,
   "datacheck_authorized": false,
   "solve_authorized": true,
-  "activation": "CONDITIONAL single-job release preserved unconsumed under HND-C22R-B45KOUT-20261215-001, HND-C22R-C07B45K-20261215-001, HND-C22R-C07RECON-20261215-001 and HND-C22R-ORCH45-20261215-001; NOT executable until the corrected standalone SOLVE external-predecessor controller (Agent 3 B45K_STANDALONE_SOLVE_PIN_AND_DEPLOYMENT_CLOSURE_V3, exact B45K pin + independent deployment approval) is deployed and VerifyOnly plus all live controller gates pass. No direct qsub; no bypass; 0 retries. V3 supersedes V2 ONLY by (a) opting in to CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_V1 with pin key B45K, (b) binding the accepted predecessor receipt B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json (sha256 4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E) plus its pinned outcome, attempt-verification and submission-receipt records, (c) staging the PBS-side verifier case3_standalone_solve_binding.py (sha256 D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0) and updating submit_C3_B45K_RIKS_SOLVE.pbs (sha256 706F0FD08C60B2C200C1F3544095B9738F74A050BDF24BF2F1595EAE7F48D250) to invoke it fail-closed before Abaqus, and (d) binding the authenticated Decision A chain HND-C22R-B45KOUT-20261215-001 + HND-C22R-C07B45K-20261215-001; the one-job allowance, the physical deck/UEL bytes, the guarded command, all resource limits and every scientific acceptance condition are unchanged.",
-  "review_correlation_id": "HND-C22R-B45KOUT-20261215-001",
-  "continuation_review_correlation_id": "HND-C22R-C07B45K-20261215-001",
-  "reconciliation_review_correlation_id": "HND-C22R-C07RECON-20261215-001",
-  "manifest_revision": "V3",
+  "activation": "Corrective V4 technical recovery after 1428866.mmaster02 Exit 247 consumed V3 (remaining historical allowance = 0). Reuses accepted predecessor datacheck 1428728.mmaster02 and corrects watchdog --sta-path to ${STAGE_DIR}/C3_B45K_RIKS_SOLVE.sta. Pending fresh unique B45K V4 release and explicit controller pin updates in mode1_execution_gate.py, Submit-Mode1Batch.ps1, and case3_standalone_solve_binding.py.",
+  "manifest_revision": "V4",
   "supersedes_manifest": {
     "path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V2.json",
     "sha256": "3AABBEF3675A9CBB00984ECC7DD3DABD5C5357164E5B50623B9422B56D260A0C",
@@ -469,5 +466,7 @@
   },
   "variant_id": "C3_B45K_RIKS_V4",
   "predecessor_failure_forensics": "results/validation/case3_orchestration/agent4_b45k/B45K_1428866_FAILURE_FORENSICS_20261216.json",
-  "corrective_release_status": "PENDING_ORCH61_SINGLE_JOB_RELEASE"
+  "historical_v3_failure_record": "1428866.mmaster02 (Exit 247, 7211s, --sta-path ATTEMPT_DIR vs STAGE_DIR mismatch, consumed V3 allowance)",
+  "pending_fresh_release_correlation_id": "HND-C22R-B45KV4-20261216-001",
+  "corrective_release_status": "PENDING_B45KV4_SINGLE_JOB_RELEASE"
 }

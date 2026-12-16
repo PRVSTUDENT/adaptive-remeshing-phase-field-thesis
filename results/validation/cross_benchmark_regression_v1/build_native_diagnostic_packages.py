@@ -32,7 +32,7 @@ for _p in (str(REPO_ROOT), str(HERE)):
 import shared_benchmark_adapters as sba  # noqa: E402
 from scripts.remeshing import generalized_2d_adaptive_framework_driver_selection_f1852 as f1852  # noqa: E402
 
-FROZEN_UEL_REL = "models/pandey_kumar_mode1/f42_mixed_uel.for"
+FROZEN_UEL_REL = "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/f42_mixed_uel.for"
 F1721_UEL_REL = "models/pandey_kumar_mode1/214_f1720_adapted_mesh/f1721_proposed_staggered_coupling_uel.for"
 NOTIF_SH_REL = "scripts/hpc/notifications/job_notifications.sh"
 GUARD_PY_REL = "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/n2_execution_guard.py"

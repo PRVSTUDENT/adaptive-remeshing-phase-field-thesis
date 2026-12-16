@@ -1,0 +1,487 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ORCH61-20261216-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "iteration": 61,
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "b5b07b45c4c5fceec5d07a200a3b68659c344ed0",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "APPROVE immediate bounded corrective continuation toward native execution, with separate scientific decisions for all seven requested items. The Case 1 and Case 2 donor-generation experiments and Case 4 committed-coupling experiment are scientifically useful independent diagnostics and must not wait for complete Case 3 C07 qualification. However, direct inspection identified concrete release-blocking inconsistencies: the Case 1 and Case 2 manifests bind D9C47D11 rather than the claimed frozen CE8D5EDC; the B45K V4 manifest retains consumed V3 authorization metadata and an obsolete verifier filename; the RC03 V4 R1 receipt probe still has unsafe error semantics; EXP_V2 inherits that defect; and the shared acceptance gate V2 retains previously identified false-acceptance paths. Additionally, this request reuses the exact correlation ID of an earlier ORCH61 review with different evidence and a different reviewed commit. Preserve both transactions and reconcile their identity before issuing executable native authorization. Do not repeat the broad offline audit. Correct only the identified blockers and route the independent execution-ready jobs immediately.",
+  "transaction_integrity": {
+    "status": "CORRELATION_ID_COLLISION_REQUIRES_RECONCILIATION",
+    "current_correlation_id": "HND-C22R-ORCH61-20261216-001",
+    "previous_reviewed_commit": "f3da04974",
+    "current_reviewed_commit": "b5b07b45c4c5fceec5d07a200a3b68659c344ed0",
+    "finding": "The same correlation ID already received a substantive independent review in this conversation for a different request and reviewed commit. The current request is not an identical replay.",
+    "live_transaction_consumption_verified": false,
+    "required_action": "Preserve the previous request and response, the current request and response, their exact bytes, and all transaction state. Reconcile which transaction is pending or consumed. Use fresh unique correlation identifiers for executable job-release transactions. Do not overwrite or reinterpret the earlier ORCH61 approval.",
+    "native_authorization_from_current_response": false,
+    "scientific_review_validity": "The substantive technical findings below remain applicable to the currently reviewed commit, independently of transaction reconciliation."
+  },
+  "evidence": [
+    {
+      "id": "ORCH61R-E01",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The exact reviewed GitHub commit was accessible. Retrieved all five proposed job manifests, their PBS scripts, the RC03 V4 R1 source, EXP_V2 source and Case 1, Case 2 and Case 4 input-deck output and loading definitions.",
+      "qualification_limit": "The retrieved file contents were inspected directly. Full raw-byte SHA256 reproduction for every artifact, native compilation, remote datacheck execution and live controller preflight were not independently performed by this reviewer."
+    },
+    {
+      "id": "ORCH61R-E02",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The new B45K V4 PBS script corrects the demonstrated nested-directory status-file defect. The watchdog now receives STAGE_DIR/C3_B45K_RIKS_SOLVE.sta while Abaqus runs inside STAGE_DIR.",
+      "source_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/submit_C3_B45K_RIKS_SOLVE_V4.pbs",
+      "registered_pbs_sha256": "99D426C4F5E716F620ACDFCE5E5D2200801BE0966081B32198156EEB233F3CDC",
+      "preserved_inactivity_seconds": 7200,
+      "preserved_internal_wall_seconds": 28500,
+      "fresh_guard_reservation": "RES-C3B45K-RIKS-SOLVE-V4-B3E249",
+      "remaining_limitation": "The manifest still binds the original watchdog implementation E862C18E. The exact B45K path correction is present, but the general shared-watchdog correction authorized in the earlier ORCH61 review has not been demonstrated by this package."
+    },
+    {
+      "id": "ORCH61R-E03",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The B45K V4 manifest retains manifest_revision=V3, describes historical consumed allowances as unconsumed, refers to historical authorization correlations, and lists submit_C3_B45K_RIKS_SOLVE.pbs rather than the new V4 filename in jobs[0].verifier_files. These are execution-identity defects, not changes to the physical model.",
+      "source_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V4.json",
+      "registered_manifest_sha256": "3DDA272414946BA1ABD29E2AC0FA1A36DF48863BC0FB810971723009433F70DC"
+    },
+    {
+      "id": "ORCH61R-E04",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "RC03 V4 R1 adds an INQUIRE existence check before the previously failing OPEN. This addresses the ordinary absent-file case. However, IRCPT_PRESENT still initializes its result to zero, performs INQUIRE without IOSTAT, and returns zero after an unsuccessful OPEN. Both callers still test EQ.1 only. Therefore, inaccessible or indeterminate receipt evidence may still be interpreted as confirmed absence.",
+      "source_path": "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/f42_mixed_uel_restart_aware_rc03_v4_r1.for",
+      "source_sha256_registered": "A9C7E30062440FB850424EC667CBAFA3AA5BBAB53A12F03B8D478D6C33CB3184",
+      "relevant_source_locations": {
+        "fresh_initialization_caller": "Approximately line 249",
+        "presence_probe": "Approximately lines 1464-1488",
+        "publication_refusal_caller": "Approximately line 2174"
+      },
+      "native_compile_and_empty_directory_probe": "REPORTED_PASS",
+      "complete_fail_closed_presence_semantics": false
+    },
+    {
+      "id": "ORCH61R-E05",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Both Case 1 and Case 2 donor-generation manifests bind the capacity-extended source D9C47D11, not the frozen production source CE8D5EDC claimed in the handoff.",
+      "case1_manifest": "models/pandey_kumar_mode1/335_case1_c00_donor_exec/M1_C1_C00_DONOR_T1_MANIFEST.json",
+      "case2_manifest": "models/pandey_kumar_mode1/336_case2_c00_donor_exec/M1_C2_C00_DONOR_T1_MANIFEST.json",
+      "manifest_uel_sha256": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114",
+      "requested_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "consequence": "Reported PASS_BOTH preflight results cannot be interpreted as qualification of the requested CE8D5EDC package. The actual datacheck source identity must be reconciled."
+    },
+    {
+      "id": "ORCH61R-E06",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Case 1 and Case 2 input decks now request unrestricted NODE OUTPUT U in both loading steps, addressing the reported historical absence of full nodal displacement fields. Both decks retain STATIC loading to 0.0100 mm and field output every five increments.",
+      "scientific_disposition": "Useful fresh-donor diagnostic experiments. They do not yet test a remesh transition, Riks continuation, operative damage bounds or authenticated committed history.",
+      "additional_requirement": "Extract authentic chronological donor states at the required causal cutoff. Output every five increments does not establish complete accepted-increment temporal irreversibility."
+    },
+    {
+      "id": "ORCH61R-E07",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The Case 1, Case 2 and Case 4 PBS scripts use ATTEMPT_DIR consistently for the solver working directory and monitored STA path. They do not contain the specific STAGE_DIR versus ATTEMPT_DIR mismatch that terminated B45K.",
+      "remaining_condition": "Confirm fresh attempt-directory exclusivity, artifact freshness, actual source hashes and controller bindings before submission."
+    },
+    {
+      "id": "ORCH61R-E08",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The Case 4 extended deck uses STATIC loading, starts with precritical loading to 0.0050 mm and extends Step 2 to 0.00850 mm over a time period of 1.1666666666667. This preserves the stated displacement rate of 0.0030 mm per unit step time.",
+      "source_path": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/PK_C4_COMMITTED_EXT_T1.inp",
+      "registered_deck_sha256": "B4F87114A2200EB5DA0A3BC31872AAE9E664E2402DDA84B773C296FDD2BD0455",
+      "scientific_disposition": "Appropriate independent single-mesh committed-coupling extension diagnostic.",
+      "limitations": [
+        "This is not an adaptive remesh-and-transfer experiment.",
+        "The deck requests nodal displacement only at N_RP, not throughout the physical mesh.",
+        "It therefore cannot automatically supply the complete displacement field required for a subsequent Method C donor.",
+        "Passing the historical convergence barrier would not establish strict spatial irreversibility or complete fracture."
+      ]
+    },
+    {
+      "id": "ORCH61R-E09",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "EXP_V2 incorporates committed-state reads in relevant element routines, including HIST=SV_H_COMMITTED and D_VAL=SV_PHASE_COMMITTED. However, it retains the same incomplete receipt-presence semantics as RC03 V4 R1.",
+      "source_path": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v2.for",
+      "registered_source_sha256": "48F8CED34A21912C72F813CE5FAF81A3EAD013D1D910BC11F4944488DC7F1ABC",
+      "qualification": "EXPERIMENTAL_COMMITTED_COUPLING_CANDIDATE_COMPILE_PASS_REPORTED_NATIVE_UNQUALIFIED"
+    },
+    {
+      "id": "ORCH61R-E10",
+      "status": "DIRECTLY_VERIFIED_RECORD_CONTENTS",
+      "finding": "The Case 4 manifest records raw GP peak damage 0.525212824344635 and smoothed nodal peak damage 0.4496631920337677. These values lie on opposite sides of the registered F1852 threshold of 0.5.",
+      "raw_gp_driver": "CONSTRUCTED_DAMAGE_ENVELOPE",
+      "smoothed_nodal_driver": "NATIVE_ABAQUS_STRESS_RECOVERY_ERROR",
+      "qualification_limit": "The numerical extraction is recorded in repository evidence; the original ODB was not independently re-extracted by this reviewer."
+    },
+    {
+      "id": "ORCH61R-E11",
+      "status": "EVIDENCE_INSUFFICIENT",
+      "finding": "The inspected Case 1, Case 2 and Case 4 package directories contain manifests, decks, UELs, PBS scripts and supporting utilities, but do not contain the named datacheck DAT files or complete datacheck authentication receipts. The reported PASS_BOTH outcomes therefore require exact external evidence references. Their absence from these particular directories does not establish that the datachecks did not occur."
+    }
+  ],
+  "requested_decisions": [
+    {
+      "id": "D1_SHARED_ACCEPTANCE_GATE_V2",
+      "decision": "REJECT",
+      "scope": "Reject physical acceptance integration of V2 as currently implemented.",
+      "reason": "The previous ORCH61 review established that V2 accepts caller-supplied force percentages, asserted history provenance, syntactically valid but unauthenticated hashes, incomplete identity bindings and unauthenticated energy summaries. The current handoff reports additional passing tests but does not demonstrate closure of those defects.",
+      "allowed_use": "Historical regression predicate and isolated diagnostic reference only.",
+      "next_operation": "Complete the previously approved isolated authenticated V3 correction, retaining the registered combined 1e-7 error budget.",
+      "new_pbs_submissions": 0,
+      "production_integration_authorized": false
+    },
+    {
+      "id": "D2_FIX13_HIERARCHICAL_REFINEMENT",
+      "decision": "APPROVE",
+      "scope": "Continue the previously bounded donor-space-preserving design and manufactured verification.",
+      "accepted_evidence": "Q4/T3 exact-prolongation fixtures support the proposed mathematical direction.",
+      "remaining_conditions": [
+        "Implement and verify compatible parent-child mappings and hanging-node constraints.",
+        "Preserve the donor geometry and avoid generic Q4-to-T3 conversion.",
+        "Separate primary-field exactness from integration-point history reconstruction.",
+        "Verify energy and quadrature consistency.",
+        "Refuse inadmissible donor states.",
+        "Do not enable coarsening in initial qualification."
+      ],
+      "physical_receiver_generation_authorized": false,
+      "stage_ab_native_qualification_authorized": false,
+      "new_pbs_submissions": 0,
+      "execution_dependency": "This workstream must not delay B45K recovery, donor-generation diagnostics or the independent Case 4 F1721 diagnostic."
+    },
+    {
+      "id": "D3_EXP_V2_DEF04_NATIVE_QUALIFICATION",
+      "decision": "APPROVE",
+      "scope": "Approve the classification of EXP_V2 as an isolated experimental candidate requiring native Stage A/B qualification. Do not approve native execution of the current source.",
+      "registered_source_sha256": "48F8CED34A21912C72F813CE5FAF81A3EAD013D1D910BC11F4944488DC7F1ABC",
+      "registered_anchor_sha256": "C9459197EFC08ECA1991C1E29F08C741C9C6B9AECB960BFEB14393E267287176",
+      "required_minimal_corrections": [
+        "Reuse one common fail-closed receipt-presence correction across RC03 descendants rather than maintaining divergent probes.",
+        "Distinguish confirmed absence, presence and inquiry error.",
+        "Refuse every outcome except confirmed absence in FRESH initialization and new-publication guards.",
+        "Verify committed-state coupling in all Q4/T3 phase and mechanical branches.",
+        "Verify accepted commitment, cutback rollback and restart consistency.",
+        "Preserve operative lower and upper obstacle behavior and consistent assembled residual/tangent semantics."
+      ],
+      "native_status": "NOT_QUALIFIED",
+      "new_pbs_submissions": 0,
+      "production_deployment_authorized": false,
+      "next_review_condition": "Exact corrected descendant, source diff, hashes, completed regression evidence and separately bounded native qualification manifest."
+    },
+    {
+      "id": "D4_B45K_V4_CORRECTIVE_SOLVE",
+      "decision": "APPROVE",
+      "scope": "Scientific approval of one corrective fixed-mesh reference execution with the unchanged deck and frozen UEL after the narrowly defined release-blocking corrections and fresh transaction authentication.",
+      "execution_ready_as_submitted": false,
+      "priority": "P0",
+      "job_id": "C3_B45K_RIKS_SOLVE_V4",
+      "preserved_deck_sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+      "preserved_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "accepted_predecessor_datacheck": "1428728.mmaster02",
+      "proposed_resource_limits": {
+        "max_submissions": 1,
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 8,
+        "queue": "entry_imfdfkmq",
+        "internal_wall_seconds": 28500,
+        "inactivity_seconds": 7200,
+        "automatic_retries": 0
+      },
+      "release_blockers": [
+        "Correct manifest revision and obsolete verifier filename.",
+        "Replace consumed historical authorization references with a fresh exact corrective authorization, preserving historical records.",
+        "Prepare exact isolated pin updates and resulting file hashes before deployment.",
+        "Reconcile the current V4 job identity with the internal Abaqus job identity C3_B45K_RIKS_SOLVE.",
+        "Authenticate the fresh attempt directory, actual STA target and predecessor evidence.",
+        "Resolve the correlation-ID collision before issuing executable authorization."
+      ],
+      "fast_path": "The explicit STAGE_DIR PBS correction is a valid minimal alternative for this exact B45K job. A global shared-watchdog redesign need not delay this recovery if an exclusive attempt directory and correct current-attempt STA binding are demonstrated. Do not replace the entire shared guard merely to release this one job.",
+      "minimum_regression": [
+        "Exact V4 command and manifest agreement.",
+        "Fresh attempt-directory exclusivity.",
+        "Authenticated predecessor receipt remains valid.",
+        "Correct STA location under STAGE_DIR.",
+        "Accepted-increment parser reproduces the preserved 534 increments ending at Step 2 increment 472.",
+        "Altered deck, UEL, job identity, stale authorization and duplicate reservation are refused."
+      ],
+      "scientific_acceptance": "Record authentic chronological response, actual accepted increments, cutbacks, arc-length behavior, damage fields, energy and execution costs. Complete reference fracture requires the separately registered force and connectivity criteria.",
+      "native_submission_authorized_by_this_response": false
+    },
+    {
+      "id": "D5_RC03_V4_R1_STAGE1_DATACHECK",
+      "decision": "REJECT",
+      "scope": "Reject immediate native submission of the current R1 source, not the Stage 1 recovery objective.",
+      "priority": "P0",
+      "reason": "The added INQUIRE resolves ordinary file absence, but does not close the previously identified fail-open behavior. Both callers retain EQ.1-only semantics, and unsuccessful OPEN can still be interpreted as absence.",
+      "required_correction": "Create one minimal isolated corrected descendant with explicit existence-query status, no unnecessary OPEN in the presence-only function, tri-state semantics and complete caller refusal logic. Preserve R1 and its native compile evidence.",
+      "preserved_hold_deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+      "proposed_resource_limits": {
+        "execution_mode": "DATACHECK_ONLY",
+        "max_submissions": 1,
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_minutes": 30,
+        "queue": "entry_imfdfkmq",
+        "automatic_retries": 0
+      },
+      "minimum_regression": [
+        "Confirmed absence permits FRESH initialization.",
+        "Present valid or malformed receipt refuses FRESH initialization.",
+        "Inquiry error refuses initialization and publication.",
+        "Existing publication token cannot be overwritten.",
+        "Invalid required restart predecessor refuses execution.",
+        "AC1-4 absence of receipt, snapshot and temporary publication files is preserved.",
+        "Exact corrected source and anchor are consistently bound throughout the controller package."
+      ],
+      "release_condition": "Route one fresh corrected Stage 1 datacheck package immediately after these targeted checks. Do not wait for EXP_V2, hierarchical refinement, B45K or cross-benchmark completion.",
+      "native_submission_authorized_by_this_response": false
+    },
+    {
+      "id": "D6_CASE1_CASE2_FRESH_C00_DIAGNOSTICS",
+      "decision": "APPROVE",
+      "scope": "Approve the scientific purpose of both independent fresh C00 donor-generation solves. Do not require C07 completion or IRR-T12 physical qualification merely to generate diagnostic donor evidence.",
+      "classification": "LEVEL1_DIAGNOSTIC_ONLY__NOT_STRICT_QUALIFICATION",
+      "execution_ready_as_submitted": false,
+      "shared_release_blocker": "The actual manifests bind D9C47D11 while the requested experiments claim CE8D5EDC. Authenticate and reconcile the exact source identity before execution.",
+      "required_correction": [
+        "Use the requested frozen CE8D5EDC source in both packages.",
+        "Recompute all affected file and manifest hashes.",
+        "Authenticate datacheck evidence against the actual selected source and exact input deck.",
+        "If the existing datacheck used D9C47D11, do not relabel it as CE8D5EDC evidence. Obtain the specifically required matching datacheck through an authorized route.",
+        "Verify full nodal displacement output and the raw damage/history fields actually available from the UEL/UMAT output pathway.",
+        "Preserve historical source variants and prior diagnostic results."
+      ],
+      "independent_job_proposals": [
+        {
+          "case": 1,
+          "job_id": "PK_C1_C00_DONOR_T1",
+          "input_sha256": "BBB0BF9D76A60CDFDE66DE9D26C90846BFE2416AA8214B09A3678488C4FB4D70",
+          "physical_elements": 2906,
+          "reported_nodes": 2988,
+          "proposed_max_submissions": 1,
+          "cpus": 1,
+          "memory_gb": 16,
+          "walltime_hours": 2,
+          "queue": "entry_imfdfkmq",
+          "automatic_retries": 0,
+          "priority": "P0_PARALLEL",
+          "expected_output": "Fresh full-field diagnostic donor states for the simpler straight-notch benchmark, including causal crack-initiation frames, displacement fields, raw damage/history diagnostics and load-displacement response."
+        },
+        {
+          "case": 2,
+          "job_id": "PK_C2_C00_DONOR_T1",
+          "input_sha256": "04D5A7A3D2F0BDBF3D070ED93DD2851B6790F23C6A71E876299C69C081A64BE8",
+          "physical_elements": 2906,
+          "reported_nodes": 3010,
+          "proposed_max_submissions": 1,
+          "cpus": 1,
+          "memory_gb": 16,
+          "walltime_hours": 2,
+          "queue": "entry_imfdfkmq",
+          "automatic_retries": 0,
+          "priority": "P0_PARALLEL",
+          "expected_output": "Fresh full-field diagnostic donor states for the off-axis-hole benchmark and measured temporal damage behavior at the retained output frames."
+        }
+      ],
+      "acceptance_limitations": [
+        "A completed donor-generation solve is not an adaptive Method C demonstration.",
+        "The frozen unconstrained UEL is not qualified to enforce strict operative damage irreversibility.",
+        "SDV2 or other trial-history output must not be relabeled AUTHENTIC_COMMITTED.",
+        "A coarse diagnostic donor is not automatically suitable for a physically accepted transition.",
+        "Output every five increments permits sampled temporal assessment, not an all-increment certification.",
+        "A STATIC convergence failure may still produce useful authenticated partial donor evidence, but must not be classified as successful completion."
+      ],
+      "execution_dependency": "Case 1 and Case 2 are independent. Neither should wait for the other once its own exact diagnostic release is ready.",
+      "native_submissions_authorized_by_this_response": 0
+    },
+    {
+      "id": "D7_CASE4_F1721_EXTENDED_COMMITTED_COUPLING",
+      "decision": "APPROVE",
+      "scope": "Approve the scientific purpose and proposed physical configuration of the independent single-mesh committed-coupling extension diagnostic. This is the closest of the three cross-benchmark proposals to an immediate bounded native release.",
+      "priority": "P0_IMMEDIATE_RELEASE_PREPARATION",
+      "job_id": "PK_C4_COMMITTED_EXT_T1",
+      "manifest_sha256_registered": "91AAA5D2667BFA9953201D32166AA486186E931842A969C8CEEF5483593A4D36",
+      "deck_sha256_registered": "B4F87114A2200EB5DA0A3BC31872AAE9E664E2402DDA84B773C296FDD2BD0455",
+      "uel_sha256_registered": "2ECEB8B3B945D56A53D94B9D853F07D59BC2467901CD26DF614D8BA3E5604E5C",
+      "pbs_sha256_registered": "C16CBCCB7D6A09145BEFA9320269D66166136277B225E5563AB010304922C8C4",
+      "proposed_resource_limits": {
+        "max_submissions": 1,
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 4,
+        "internal_wall_seconds": 14100,
+        "inactivity_seconds": 7200,
+        "queue": "entry_imfdfkmq",
+        "automatic_retries": 0
+      },
+      "release_conditions": [
+        "Provide the exact authenticated datacheck DAT, source and input identity, and controller verification evidence supporting PASS_BOTH.",
+        "Verify the five-hole staggered adapter accepts precisely the F1721 source identity.",
+        "Authenticate the fresh attempt directory and current-attempt status-file binding.",
+        "Use a fresh unique review correlation after transaction reconciliation."
+      ],
+      "scientific_acceptance": [
+        "Assess passage beyond the original 0.0056645 mm convergence barrier.",
+        "Assess passage beyond the previous F1722 endpoint of 0.00580 mm.",
+        "Record behavior through 0.006451 mm and toward the requested 0.00850 mm endpoint.",
+        "Measure accepted increments, cutbacks, force-displacement response, raw damage extrema, temporal GP damage changes and ligand-specific fracture behavior.",
+        "Compare against the previous F1721/F1722 pilot at matched displacements.",
+        "Use the unsmoothed accepted GP signal for F1852 driver selection.",
+        "Report genuine multi-ligament fracture and coalescence evidence without imposing a single-crack-tip completion criterion."
+      ],
+      "qualification_limit": "This run tests extended committed-state coupling on one mesh. It does not qualify EXP_V2, operative obstacle enforcement, remesh transfer or complete Method C. The current deck lacks unrestricted nodal U output, so its results must not automatically be reused as a full-field adaptive donor.",
+      "execution_dependency": "Do not wait for EXP_V2 Stage A/B, Case 1, Case 2, B45K, RC03 Stage 1 or hierarchical refinement.",
+      "native_submission_authorized_by_this_response": false
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G01",
+      "severity": "BLOCKING_EXECUTABLE_AUTHORIZATION",
+      "description": "Two materially different ORCH61 requests share the same correlation ID.",
+      "closure": "Reconcile preserved transaction identities and use a fresh unique release correlation. Do not replay or overwrite the earlier response."
+    },
+    {
+      "id": "G02",
+      "severity": "BLOCKING_B45K_RELEASE",
+      "description": "The V4 manifest retains stale V3 authorization and verifier metadata.",
+      "closure": "One minimal manifest and controller-pin reconciliation with fresh exact authorization and verified hashes."
+    },
+    {
+      "id": "G03",
+      "severity": "BLOCKING_STAGE1_RELEASE",
+      "description": "RC03 V4 R1 still conflates inquiry or open errors with confirmed receipt absence.",
+      "closure": "One minimal tri-state probe and caller correction, including negative regression cases."
+    },
+    {
+      "id": "G04",
+      "severity": "BLOCKING_CASE1_CASE2_RELEASE",
+      "description": "Requested frozen CE8D5EDC source does not match the D9C47D11 source bound in the inspected manifests.",
+      "closure": "Authenticate the intended frozen source, regenerate exact manifests and reconcile matching datacheck evidence."
+    },
+    {
+      "id": "G05",
+      "severity": "BLOCKING_DIAGNOSTIC_RELEASE_EVIDENCE",
+      "description": "Complete datacheck authentication receipts for the three proposed cross-benchmark diagnostic solves were not independently retrieved from their inspected package directories.",
+      "closure": "Supply exact existing receipt paths, hashes and source/deck bindings. Do not repeat valid matching datachecks unnecessarily."
+    },
+    {
+      "id": "G06",
+      "severity": "BLOCKING_NATIVE_EXP_V2_QUALIFICATION",
+      "description": "The isolated combined obstacle and committed-coupling candidate has reported compilation success but incomplete receipt-presence semantics and no native Stage A/B qualification.",
+      "closure": "Use the common corrected probe, verify complete numerical lifecycle regressions and route separately bounded native qualification."
+    },
+    {
+      "id": "G07",
+      "severity": "BLOCKING_SHARED_GATE_INTEGRATION",
+      "description": "V2 passing regression counts do not close its previously established evidence-authentication and false-acceptance defects.",
+      "closure": "Complete the authorized isolated authenticated acceptance-gate successor."
+    },
+    {
+      "id": "G08",
+      "severity": "BLOCKING_MASTER_COMPLETION",
+      "description": "No newly accepted physical Case 1, Case 2, Case 3 C07 or Case 4 remesh-and-continuation transition has been established by this package.",
+      "closure": "Complete independent native diagnostics, then qualify actual shared adaptive transitions using authenticated admissible donors and unchanged numerical acceptance criteria."
+    }
+  ],
+  "execution_priority": {
+    "policy": "JOB_FIRST_REPORT_AFTER",
+    "readiness_driven": true,
+    "parallel_independent_execution_permitted_after_release": true,
+    "P0": [
+      {
+        "owner": "Existing master coordinator",
+        "task": "Reconcile the duplicate ORCH61 transaction identity immediately."
+      },
+      {
+        "owner": "Agent 6 and existing Case 4 execution owner",
+        "task": "Authenticate the existing Case 4 F1721 diagnostic datacheck and publish the exact single-job release request without waiting for unrelated work."
+      },
+      {
+        "owner": "Agent 4 with Agent 3",
+        "task": "Finalize the minimal B45K V4 manifest and pin reconciliation."
+      },
+      {
+        "owner": "Agent 1",
+        "task": "Correct Case 1 frozen-source identity and authenticate the donor-generation datacheck."
+      },
+      {
+        "owner": "Agent 2",
+        "task": "Correct Case 2 frozen-source identity and authenticate the donor-generation datacheck."
+      },
+      {
+        "owner": "Agent 3 with Agent 6",
+        "task": "Complete the common fail-closed receipt-presence correction and prepare the exact Stage 1 release."
+      }
+    ],
+    "P1": [
+      "Continue previously authorized shared acceptance-gate correction.",
+      "Continue bounded hierarchical refinement design.",
+      "Qualify the isolated EXP_V2 committed-coupling and operative-obstacle descendant."
+    ],
+    "prohibited_dependency": "Do not make any independent single-mesh diagnostic or B45K reference solve depend on complete C07 physical qualification, FIX-13 implementation or completion of all cross-benchmark research."
+  },
+  "execution_authorization": {
+    "operation_id": "METHOD_C_PARALLEL_NATIVE_RELEASE_READINESS_CLOSURE_V2",
+    "scope": "Immediate targeted release-readiness corrections and transaction reconciliation. This is not authorization for another broad offline audit.",
+    "current_new_pbs_submissions": 0,
+    "current_native_solves_authorized": 0,
+    "current_native_datachecks_authorized": 0,
+    "automatic_retries": 0,
+    "production_uel_modifications": 0,
+    "unreviewed_controller_deployments": 0,
+    "remote_hpc_staging_operations": 0,
+    "new_physical_remesh_candidates": 0,
+    "maximum_transaction_reconciliation_operations": 1,
+    "maximum_targeted_correction_operations_per_affected_package": 1,
+    "maximum_fresh_release_requests_per_ready_job": 1,
+    "proposed_independent_future_release_limits": {
+      "C3_B45K_RIKS_SOLVE_V4": 1,
+      "RC03_corrected_STAGE1_HOLD_DC": 1,
+      "PK_C1_C00_DONOR_T1": 1,
+      "PK_C2_C00_DONOR_T1": 1,
+      "PK_C4_COMMITTED_EXT_T1": 1
+    },
+    "proposed_limits_are_not_consumable_authorizations": true,
+    "matching_datacheck_rule": "If a proposed SOLVE lacks an authentic matching datacheck, its additional datacheck requires its own applicable bounded authorization. Do not conceal it inside the one-SOLVE allowance.",
+    "historical_accounting": {
+      "1428866.mmaster02": {
+        "state": "TERMINAL_FAILED_WATCHDOG_PATH_DEFECT",
+        "allowance_consumed": 1,
+        "remaining_historical_allowance": 0
+      },
+      "1429020.mmaster02": {
+        "state": "TERMINAL_FAILED_RECEIPT_PRESENCE_PROBE_ABORT",
+        "allowance_consumed": 1,
+        "remaining_historical_allowance": 0
+      }
+    },
+    "preserved_constraints": [
+      "Frozen production UEL CE8D5EDC",
+      "Protected job 1424916",
+      "H15",
+      "HOLD_AT_V3",
+      "F1852",
+      "Registered combined 1e-7 irreversibility budget",
+      "Registered force and energy acceptance definitions",
+      "Serial-only Abaqus UEL execution",
+      "Finite per-operation PBS bounds",
+      "Once-only accounting",
+      "One coordinator",
+      "Exactly one PAD consumer"
+    ]
+  },
+  "instruction": "Prioritize actual execution-ready jobs. The Case 1, Case 2 and Case 4 scientific diagnostic proposals are approved in principle and are not dependent on complete Case 3 C07 resolution. Resolve only the specific release-blocking defects identified here. The Case 4 F1721 diagnostic should be routed immediately once its existing datacheck evidence is authenticated. Do not use the colliding ORCH61 correlation as executable authority.",
+  "next_instruction_to_antigravity": "Execute METHOD_C_PARALLEL_NATIVE_RELEASE_READINESS_CLOSURE_V2 now. First reconcile the reused HND-C22R-ORCH61-20261216-001 identity: an earlier review at f3da04974 and this review at b5b07b45c4c5fceec5d07a200a3b68659c344ed0 are distinct transactions. Preserve both, authenticate pending and consumed state, and allocate fresh unique job-release correlations without replaying either. Then dispatch the independent P0 tasks concurrently. For Case 4, obtain the existing exact datacheck receipt and VerifyOnly evidence for manifest 91AAA5D2, source 2ECEB8B3 and deck B4F87114. If those identities are consistent, immediately publish its one-job F1721 diagnostic release request. No additional algorithm development is required for this single-mesh diagnostic. For Case 1 and Case 2, correct the D9C47D11-versus-CE8D5EDC manifest inconsistency, authenticate the actual source bytes and matching datacheck provenance, regenerate only affected manifest identities, and publish each one-job diagnostic release independently as soon as ready. Do not require Case 1 completion before releasing an independently qualified Case 2 donor-generation experiment. For B45K, retain the exact corrected STAGE_DIR status path and unchanged physical deck/UEL. Correct obsolete manifest revision, verifier filename and consumed authorization metadata, bind the fresh V4 identity and prepare exact pin-update diffs and hashes. Use the existing accepted predecessor datacheck 1428728 if its exact identity remains valid. Do not require completion of a general watchdog redesign before this specific path-corrected B45K recovery. For Stage 1, complete the minimal tri-state receipt-presence correction in the shared RC03 descendant, remove the unnecessary OPEN from the presence-only probe, require confirmed absence at both callers, verify targeted negative cases and regenerate the exact source, anchor, script and controller bindings. Preserve the existing R1 and EXP_V2 evidence. Route each finished package independently through one guarded PAD consumer using fresh correlations. Include exact job names, manifest and artifact hashes, verified datacheck evidence, specific controller changes, finite proposed submission limits, resources and acceptance criteria. Once a fresh exact job release is approved and its authenticated live controller preflight succeeds, submit that job immediately using scripts/hpc/Invoke-Mode1Execution.ps1. Do not return another report-only closeout when a qualified job is READY. Report actual PBS job IDs for successful releases, not just proposed names. If a package remains blocked, identify the single specific outstanding scientific or technical prerequisite and continue the other READY packages. Preserve the cross-benchmark Level 1 diagnostic classification and do not bypass IRR-T12 for physical adaptive acceptance. After native diagnostics are harvested, prioritize the first genuine Case 1 remesh-and-continuation regression using shared qualified numerical components, followed by Case 2 and the multi-ligament Case 4 adaptation. Continue the previously bounded acceptance-gate and hierarchical-refinement work independently. Do not repeat completed broad audits. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The existing Case 3 C01-C06 workflow improvements are transferable but not yet physically validated on corrected Cases 1, 2 and 4. Five proposed native jobs have specific release prerequisites. Transaction identity, source consistency, authenticated datacheck evidence and the remaining RC03 presence-probe defect must be resolved without imposing unrelated scientific dependencies.",
+    "expected_numerical_result": "Independent execution-ready packages for the B45K recovery, corrected Stage 1 datacheck, Case 1 and Case 2 full-field diagnostic donor generation, and Case 4 extended committed-state coupling experiment. Route each for one exact bounded native release immediately when ready, obtain actual PBS identities after approval, and subsequently use authenticated native evidence to test the reusable Method C workflow.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "record": "B45K_V4_AND_RC03_R2_PIN_DIFF_PROPOSAL_20261216",
+  "status": "PROPOSAL_ONLY__APPLIED_ONLY_AFTER_EXPLICIT_RELEASE_APPROVE",
+  "b45k_v4_pin_updates": {
+    "manifest_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V4.json",
+    "manifest_sha256": "38F6F9DD380EE3F2D43182DDF33D363DE63FC9CF28AB1413A1548DB79ED3FF37",
+    "pbs_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/submit_C3_B45K_RIKS_SOLVE_V4.pbs",
+    "pbs_sha256": "99D426C4F5E716F620ACDFCE5E5D2200801BE0966081B32198156EEB233F3CDC",
+    "target_files": [
+      {
+        "path": "scripts/hpc/mode1_execution_gate.py",
+        "section": "CASE3_STANDALONE_SOLVE_PINS['B45K']",
+        "fields": {
+          "job_id": "C3_B45K_RIKS_SOLVE_V4",
+          "operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V4_WATCHDOG_RECOVERY",
+          "pbs_file": "submit_C3_B45K_RIKS_SOLVE_V4.pbs",
+          "pbs_job_name": "C3_B45K_RIKS_SOLVE_V4",
+          "pbs_guard_reservation_id": "RES-C3B45K-RIKS-SOLVE-V4-B3E249",
+          "allowance_id": "B45K_FORWARD_SOLVE_V4_RECOVERY_HND-C22R-B45KV4-20261216-001",
+          "authorization_correlation_id": "HND-C22R-B45KV4-20261216-001"
+        }
+      },
+      {
+        "path": "scripts/hpc/Submit-Mode1Batch.ps1",
+        "section": "$standalonePins['B45K']",
+        "fields": {
+          "jobId": "C3_B45K_RIKS_SOLVE_V4",
+          "operationId": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V4_WATCHDOG_RECOVERY",
+          "pbsFile": "submit_C3_B45K_RIKS_SOLVE_V4.pbs"
+        }
+      },
+      {
+        "path": "scripts/hpc/preflight_package49_authorization.py",
+        "section": "CASE3_STANDALONE_SOLVE_PINS['B45K']",
+        "fields": {
+          "job_id": "C3_B45K_RIKS_SOLVE_V4",
+          "pbs_file": "submit_C3_B45K_RIKS_SOLVE_V4.pbs"
+        }
+      },
+      {
+        "path": "results/validation/case3_orchestration/agent3_b45k_standalone_solve_v3/deployable/case3_standalone_solve_binding.py",
+        "section": "STANDALONE_PINS['B45K']",
+        "fields": {
+          "job_id": "C3_B45K_RIKS_SOLVE_V4",
+          "operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V4_WATCHDOG_RECOVERY",
+          "pbs_file": "submit_C3_B45K_RIKS_SOLVE_V4.pbs",
+          "pbs_job_name": "C3_B45K_RIKS_SOLVE_V4",
+          "pbs_guard_reservation_id": "RES-C3B45K-RIKS-SOLVE-V4-B3E249"
+        }
+      }
+    ]
+  },
+  "rc03_r2_pin_updates": {
+    "manifest_path": "results/validation/case3_orchestration/agent3_stage1_integration_v3/manifest/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V4.json",
+    "manifest_sha256": "A0EE72E5E8E0C95CA50F832CCD10B6312680B0BB4843E476AF26F89C7830F7AC",
+    "pbs_path": "results/validation/case3_orchestration/agent3_stage1_integration_v3/staged/submit_M1_RC03V4_S1_HOLD_DC_R2.pbs",
+    "pbs_sha256": "E99879A8F8719CA6F6A87E0C8EE89265FD8AC8E7DFAAB0676B22FE6489679F0B",
+    "source_path": "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/f42_mixed_uel_restart_aware_rc03_v4_r2.for",
+    "source_sha256": "5FD4F8F5876B4BF1F7A3A26CB99A5CCFC073A6A23F2DF5B1327D7FD7AB45E826",
+    "anchor_sha256": "CD1F1E9B23131343238A776E9726ACE15E71309D60834D0A5D21427F741487DB",
+    "target_files": [
+      {
+        "path": "scripts/hpc/rc03v4_stage1_trust_root.py",
+        "fields": {
+          "UEL_SHA": "5FD4F8F5876B4BF1F7A3A26CB99A5CCFC073A6A23F2DF5B1327D7FD7AB45E826",
+          "UEL_ANCHOR": "CD1F1E9B23131343238A776E9726ACE15E71309D60834D0A5D21427F741487DB",
+          "OPERATION": "A6_RC03_V4_R2_TRISTATE_IRCPT_CORRECTIVE_STAGE1_DC",
+          "STAGE_JOB[1]": "c3_c07q_a1_s1_hold_dc_r2",
+          "STAGE1_PBS_SOURCE": "f42_mixed_uel_restart_aware_rc03_v4_r2.for",
+          "STAGE_MANIFEST_SHA[1]": "A0EE72E5E8E0C95CA50F832CCD10B6312680B0BB4843E476AF26F89C7830F7AC"
+        }
+      },
+      {
+        "path": "scripts/hpc/Submit-Mode1Batch.ps1",
+        "fields": {
+          "operation_id": "A6_RC03_V4_R2_TRISTATE_IRCPT_CORRECTIVE_STAGE1_DC",
+          "stage_job_name": "c3_c07q_a1_s1_hold_dc_r2",
+          "uel_sha256": "5FD4F8F5876B4BF1F7A3A26CB99A5CCFC073A6A23F2DF5B1327D7FD7AB45E826",
+          "uel_content_anchor_sha256": "CD1F1E9B23131343238A776E9726ACE15E71309D60834D0A5D21427F741487DB"
+        }
+      },
+      {
+        "path": "scripts/hpc/preflight_package49_authorization.py",
+        "fields": {
+          "RC03V4_UEL_SHA": "5FD4F8F5876B4BF1F7A3A26CB99A5CCFC073A6A23F2DF5B1327D7FD7AB45E826",
+          "RC03V4_ANCHOR_SHA": "CD1F1E9B23131343238A776E9726ACE15E71309D60834D0A5D21427F741487DB",
+          "job_id": "c3_c07q_a1_s1_hold_dc_r2",
+          "operation_id": "A6_RC03_V4_R2_TRISTATE_IRCPT_CORRECTIVE_STAGE1_DC"
+        }
+      }
+    ]
+  }
+}
