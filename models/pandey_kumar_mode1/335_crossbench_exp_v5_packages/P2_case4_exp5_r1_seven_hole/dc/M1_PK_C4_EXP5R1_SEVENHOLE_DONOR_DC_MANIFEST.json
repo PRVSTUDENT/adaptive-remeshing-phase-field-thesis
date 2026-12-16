@@ -1,0 +1,74 @@
+{
+  "adapter": "mode1-exp-v5-g0-patch-v1",
+  "batch_name": "M1_PK_C4_EXP5R1_SEVENHOLE_DONOR_DC",
+  "scientific_scope": "MODE1",
+  "technical_stage": "C1-2",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c4_exp5r1_sevenhole_dc",
+  "max_submissions": 1,
+  "automatic_retry": false,
+  "uel_source": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+  "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+  "launched_deck_sha256": "1939FE048FE250C0598B1A41FFC7D9A2C1E373CB8DDFA5FF032D6268133BCEC2",
+  "deck_stats": {
+    "n_nodes": 2688,
+    "n_quads": 2465,
+    "n_tris": 101,
+    "n_phys": 2566,
+    "n_bottom": 51,
+    "n_top": 51,
+    "pin_node": 114,
+    "rp_node": 999999,
+    "n_hanging_equations": 0,
+    "inp_sha256": "1939fe048fe250c0598b1a41ffc7d9a2c1e373cb8ddfa5ff032d6268133bcec2",
+    "restart_read": false
+  },
+  "contract_summary": {
+    "mode": "FRESH",
+    "nnode": 2688,
+    "nphys": 2566,
+    "mesh_sha256": "E5100FA07E7978CBC98585F11A7A0016DDAA3CBE293F9FCEFFFEF602C4508640",
+    "d_lb_digest": "FFFFFFBC7BFFFFFF",
+    "conn_digest": "2045CD942DCF9FB5",
+    "d_lb_max": 0.0,
+    "d_lb_min": 0.0,
+    "contract_files": {
+      "cb_exec_mode_v3.txt": "ee75534bb2a2160a315a52d9f014a9a8e28704d64fa9b9a8d1af7ab6c22d9e3b",
+      "cb_exec_mode_v3.sha256": "c76c69b4d5fc1e98b01b92d07a895e513bcdc43408f4385dbc42381c9d740256",
+      "cb_attempt_auth_v1.txt": "c113f2644f46c940afa72003a6a1a673eff7e810ee380e610af68350f394c620",
+      "cb_attempt_auth_v1.sha256": "3cd51d5fc37805be2b377304ea1ba9f4df473cdaaf338d1f691556ca3bee0f3b",
+      "cb_obstacle_v1.txt": "bcf69768720f2e28e1491c099665d92083f44617ad9d9bc90186cd94886426a8",
+      "cb_obstacle_v1.sha256": "494f017e66270d7e06a4a7dcdc8cd246f6bfa38328d45c28a15d1aa82758ff7b"
+    }
+  },
+  "files": {
+    "PK_C4_EXP5R1_SEVENHOLE_DONOR.inp": "1939fe048fe250c0598b1a41ffc7d9a2c1e373cb8ddfa5ff032d6268133bcec2",
+    "f42_mixed_uel_committed_obstacle_exp_v5_r1.for": "40d3803c6ec6a7757b567a3a3466eefdad4832b59eab67077128242271ffc120",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_PK_C4_EXP5R1_SEVENHOLE_DONOR_DC.pbs": "52b372617f52e6cd33450caadb7024094f705a528ff6c65e4c2d8436845a8415",
+    "cb_exec_mode_v3.txt": "ee75534bb2a2160a315a52d9f014a9a8e28704d64fa9b9a8d1af7ab6c22d9e3b",
+    "cb_exec_mode_v3.sha256": "c76c69b4d5fc1e98b01b92d07a895e513bcdc43408f4385dbc42381c9d740256",
+    "cb_attempt_auth_v1.txt": "c113f2644f46c940afa72003a6a1a673eff7e810ee380e610af68350f394c620",
+    "cb_attempt_auth_v1.sha256": "3cd51d5fc37805be2b377304ea1ba9f4df473cdaaf338d1f691556ca3bee0f3b",
+    "cb_obstacle_v1.txt": "bcf69768720f2e28e1491c099665d92083f44617ad9d9bc90186cd94886426a8",
+    "cb_obstacle_v1.sha256": "494f017e66270d7e06a4a7dcdc8cd246f6bfa38328d45c28a15d1aa82758ff7b"
+  },
+  "jobs": [
+    {
+      "id": "PK_C4_EXP5R1_SEVENHOLE_DONOR_DC",
+      "job_kind": "DATACHECK",
+      "execution_mode": "DATACHECK",
+      "datacheck": "PK_C4_EXP5R1_SEVENHOLE_DONOR_DC.dat",
+      "input": "PK_C4_EXP5R1_SEVENHOLE_DONOR.inp",
+      "user_subroutine": "f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+      "pbs": "submit_PK_C4_EXP5R1_SEVENHOLE_DONOR_DC.pbs",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c4_exp5r1_sevenhole_dc/submit_PK_C4_EXP5R1_SEVENHOLE_DONOR_DC.pbs\"",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1
+    }
+  ]
+}

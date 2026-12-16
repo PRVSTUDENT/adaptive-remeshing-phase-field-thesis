@@ -317,6 +317,7 @@ class ControllerConfig:
     allowed_max_level: int = 2
     rollback_on_rejected_remesh: bool = True
     max_remesh_rejections: Optional[int] = None
+    stop_on_max_d: Optional[float] = None
     require_native_rollback: bool = False
     native_parity_certificate: Optional[Dict[str, Any]] = None
     expected_uel_sha256: Optional[str] = None
@@ -544,15 +545,39 @@ def check_load_advance_admissibility(
 
     du = trial.u_ext_mm - prev.u_ext_mm
     dw_ext_outer = 0.5 * (prev.rf2_kN + trial.rf2_kN) * du
-    accepted_subs = [r for r in (trial.substep_records or []) if r.get("accepted") and r.get("u_mm") is not None and r.get("rf2_kN") is not None]
-    if accepted_subs:
-        dw_ext_internal = 0.0
-        u_a, f_a = float(prev.u_ext_mm), float(prev.rf2_kN)
-        for sr in accepted_subs:
-            u_b, f_b = float(sr["u_mm"]), float(sr["rf2_kN"])
-            dw_ext_internal += 0.5 * (f_a + f_b) * (u_b - u_a)
-            u_a, f_a = u_b, f_b
-        dw_ext = dw_ext_internal
+    subrecs = list(trial.substep_records or [])
+    has_pass_markers = any(("in_final_accepted_pass" in r or "pass_completed" in r) for r in subrecs)
+    discarded_subs = 0
+    if subrecs:
+        if has_pass_markers:
+            accepted_subs = [r for r in subrecs if r.get("in_final_accepted_pass") is True and r.get("accepted") is True]
+            discarded_subs = len(subrecs) - len(accepted_subs)
+        else:
+            accepted_subs = [r for r in subrecs if r.get("accepted") is True]
+            discarded_subs = len(subrecs) - len(accepted_subs)
+        if not accepted_subs:
+            reasons.append("INVALID_CHRONOLOGICAL_SUBSTEP_PATH:EMPTY_ACCEPTED_PASS")
+            dw_ext_internal = float("nan")
+            dw_ext = dw_ext_outer
+        else:
+            path_valid = True
+            dw_ext_internal = 0.0
+            u_a, f_a = float(prev.u_ext_mm), float(prev.rf2_kN)
+            for sr in accepted_subs:
+                if sr.get("u_mm") is None or sr.get("rf2_kN") is None:
+                    path_valid = False
+                    break
+                u_b, f_b = float(sr["u_mm"]), float(sr["rf2_kN"])
+                if not (math.isfinite(u_b) and math.isfinite(f_b)) or u_b < u_a - 1.0e-15:
+                    path_valid = False
+                    break
+                dw_ext_internal += 0.5 * (f_a + f_b) * (u_b - u_a)
+                u_a, f_a = u_b, f_b
+            if (not path_valid) or abs(u_a - float(trial.u_ext_mm)) > 1.0e-12:
+                reasons.append("INVALID_CHRONOLOGICAL_SUBSTEP_PATH:NONMONOTONIC_OR_ENDPOINT_MISMATCH")
+                dw_ext = dw_ext_outer
+            else:
+                dw_ext = dw_ext_internal
     else:
         dw_ext_internal = dw_ext_outer
         dw_ext = dw_ext_outer
@@ -560,7 +585,7 @@ def check_load_advance_admissibility(
     e_curr = trial.e_elastic_kNmm + trial.e_fracture_kNmm
     energy_signed = (e_curr - e_prev) - dw_ext
     energy_err = abs(energy_signed)
-    if energy_err > TOL_ENERGY_BALANCE_KNMM:
+    if (not math.isfinite(energy_err)) or energy_err > TOL_ENERGY_BALANCE_KNMM:
         reasons.append(f"ENERGY_BALANCE_EXCEEDED:{energy_err:.3e}>{TOL_ENERGY_BALANCE_KNMM:.1e}")
 
     metrics = {
@@ -570,6 +595,7 @@ def check_load_advance_admissibility(
         "rf_global_balance_kN": float(rf_balance),
         "mech_free_res_kN": float(trial.mech_free_res_kN),
         "phase_kkt_res_kNmm": float(trial.phase_kkt_res_kNmm),
+        "trial_obstacle_kkt_source": "PRE_TRIAL_COMMITTED_D_LB",
         "min_dd_pointwise": float(min_dd),
         "max_dd_pointwise": float(max_dd),
         "healing_nodes": int(n_heal_d),
@@ -578,7 +604,8 @@ def check_load_advance_admissibility(
         "dW_ext_kNmm": float(dw_ext),
         "dW_ext_outer_trapezoid_kNmm": float(dw_ext_outer),
         "dW_ext_internal_chronological_kNmm": float(dw_ext_internal),
-        "work_quadrature_diff_kNmm": float(dw_ext_internal - dw_ext_outer),
+        "work_quadrature_diff_kNmm": float(dw_ext_internal - dw_ext_outer) if math.isfinite(dw_ext_internal) else None,
+        "discarded_substep_count": int(discarded_subs),
         "dE_el_kNmm": float(trial.e_elastic_kNmm - prev.e_elastic_kNmm),
         "dE_frac_kNmm": float(trial.e_fracture_kNmm - prev.e_fracture_kNmm),
         "dE_tot_kNmm": float(e_curr - e_prev),
@@ -1025,6 +1052,9 @@ class AdaptiveIncrementController:
                 "metrics": metrics,
             })
             du_curr, easy_streak = self._adapt_du_after_accept(du_try, trial, metrics["max_dd_pointwise"], easy_streak)
+            if self.cfg.stop_on_max_d is not None and max(committed.d_node.values()) >= self.cfg.stop_on_max_d:
+                status = "CAUSAL_TRIGGER_REACHED"
+                break
 
             # Decoupled remeshing evaluated & prepared inside full transaction guard (R1-GAP-06 explicit status)
             if self.cfg.max_remesh_rejections is not None and remesh_rejected >= self.cfg.max_remesh_rejections:

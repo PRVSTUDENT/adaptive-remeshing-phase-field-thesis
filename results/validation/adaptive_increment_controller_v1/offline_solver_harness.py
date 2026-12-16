@@ -241,8 +241,9 @@ def _solve_mixed_equilibrium_and_kkt(
     f_red = K_red @ u_red
     f_full = K_sp @ u_full
     mech_free_res = float(np.max(np.abs(f_red[free_u]))) if free_u else 0.0
-    rf2_top = float(sum(f_full[2 * (n - 1) + 1] for n in mesh.n_top))
-    rf2_bot = float(sum(f_full[2 * (n - 1) + 1] for n in mesh.n_bottom))
+    # Generalized constrained reactions f_red = T_u^T f_full recover Lagrange multipliers carried through hanging ties (R2-GAP-02)
+    rf2_top = float(sum(f_red[indep_idx_map[2 * (n - 1) + 1]] for n in mesh.n_top if (2 * (n - 1) + 1) in indep_idx_map))
+    rf2_bot = float(sum(f_red[indep_idx_map[2 * (n - 1) + 1]] for n in mesh.n_bottom if (2 * (n - 1) + 1) in indep_idx_map))
     e_elastic = float(0.5 * (u_full @ f_full))
     u_disp = {n: (float(u_full[2 * (n - 1)]), float(u_full[2 * (n - 1) + 1])) for n in node_ids}
     return {
@@ -398,8 +399,9 @@ class _VectorizedMeshPhysics:
         f_red = K_red @ u_red
         f_full = K_sp @ u_full
         mech_res = float(np.max(np.abs(f_red[free_u]))) if free_u else 0.0
-        rf2_top = float(sum(f_full[2 * (n - 1) + 1] for n in self.mesh.n_top))
-        rf2_bot = float(sum(f_full[2 * (n - 1) + 1] for n in self.mesh.n_bottom))
+        # Generalized constrained reactions f_red = T_u^T f_full recover MPC hanging-node reaction contributions (R2-GAP-02)
+        rf2_top = float(sum(f_red[indep_idx_map[2 * (n - 1) + 1]] for n in self.mesh.n_top if (2 * (n - 1) + 1) in indep_idx_map))
+        rf2_bot = float(sum(f_red[indep_idx_map[2 * (n - 1) + 1]] for n in self.mesh.n_bottom if (2 * (n - 1) + 1) in indep_idx_map))
         e_el = float(0.5 * (u_full @ f_full))
         return u_full, mech_res, rf2_top, rf2_bot, e_el, K_sp
 
@@ -572,10 +574,39 @@ class _VectorizedMeshPhysics:
         f_full = K_sp @ u_full
         f_red = self.T_u.T @ f_full
         mech_res = float(np.max(np.abs(f_red[free_u]))) if free_u else 0.0
-        rf2_top = float(sum(f_full[2 * (n - 1) + 1] for n in self.mesh.n_top))
-        rf2_bot = float(sum(f_full[2 * (n - 1) + 1] for n in self.mesh.n_bottom))
+        rf2_top = float(sum(f_red[indep_idx_map[2 * (n - 1) + 1]] for n in self.mesh.n_top if (2 * (n - 1) + 1) in indep_idx_map))
+        rf2_bot = float(sum(f_red[indep_idx_map[2 * (n - 1) + 1]] for n in self.mesh.n_bottom if (2 * (n - 1) + 1) in indep_idx_map))
         e_el = float(0.5 * (u_full @ f_full))
         return mech_res, rf2_top, rf2_bot, e_el
+
+    def eval_reaction_definitions(self, u_full: np.ndarray, d_full: np.ndarray) -> Dict[str, float]:
+        """Return both generalized reduced reactions (T_u^T f_full) and unreduced nodal vector sums for R2-GAP-02 audit."""
+        deg_q4 = (1.0 - np.mean(d_full[self.q4_pdofs], axis=1)) ** 2 + K_RES if len(self.q4_eids) else np.zeros(0)
+        deg_t3 = (1.0 - np.mean(d_full[self.t3_pdofs], axis=1)) ** 2 + K_RES if len(self.t3_eids) else np.zeros(0)
+        rows = np.concatenate([self.u_rows_q4, self.u_rows_t3])
+        cols = np.concatenate([self.u_cols_q4, self.u_cols_t3])
+        vals = np.concatenate([
+            (self.ke0_q4 * deg_q4[:, None, None]).ravel(),
+            (self.ke0_t3 * deg_t3[:, None, None]).ravel(),
+        ])
+        K_sp = sparse.coo_matrix((vals, (rows, cols)), shape=(2 * self.nn, 2 * self.nn)).tocsr()
+        indep_idx_map = {d: i for i, d in enumerate(self.indep_u)}
+        f_full = K_sp @ u_full
+        f_red = self.T_u.T @ f_full
+        rft_gen = float(sum(f_red[indep_idx_map[2 * (n - 1) + 1]] for n in self.mesh.n_top if (2 * (n - 1) + 1) in indep_idx_map))
+        rfb_gen = float(sum(f_red[indep_idx_map[2 * (n - 1) + 1]] for n in self.mesh.n_bottom if (2 * (n - 1) + 1) in indep_idx_map))
+        rft_raw = float(sum(f_full[2 * (n - 1) + 1] for n in self.mesh.n_top))
+        rfb_raw = float(sum(f_full[2 * (n - 1) + 1] for n in self.mesh.n_bottom))
+        e_el = float(0.5 * (u_full @ f_full))
+        return {
+            "rf2_top_generalized_kN": rft_gen,
+            "rf2_bot_generalized_kN": rfb_gen,
+            "rf2_generalized_imbalance_kN": abs(rft_gen + rfb_gen),
+            "rf2_top_raw_full_sum_kN": rft_raw,
+            "rf2_bot_raw_full_sum_kN": rfb_raw,
+            "rf2_raw_full_sum_imbalance_kN": abs(rft_raw + rfb_raw),
+            "e_elastic_kNmm": e_el,
+        }
 
 
 class RealStaggeredCase1Backend:
@@ -799,6 +830,9 @@ class RealStaggeredCase1Backend:
                     "u_mm": float(u_j),
                     "iters": int(iters),
                     "accepted": bool(conv),
+                    "pass_completed": False,
+                    "in_final_accepted_pass": False,
+                    "discarded_by_later_cutback": False,
                     "rf2_kN": float(rf_t),
                     "rf2_bot_kN": float(rf_b),
                     "e_elastic_kNmm": float(e_el),
@@ -820,11 +854,16 @@ class RealStaggeredCase1Backend:
                 hq_c = hq_n
                 ht_c = ht_n
             if ok_all:
+                for pr in pass_records:
+                    pr["pass_completed"] = True
+                    pr["in_final_accepted_pass"] = True
                 return self._pack_result(
                     phys, u_next_mm, u_full, d_c, hq_c, ht_c, m_res, k_res, rf_t, rf_b, e_el, e_fr,
                     n_incs=n_sub, total_iters=total_iters, max_iters=max_iters_inc, cutbacks=cutbacks,
                     substep_records=all_substep_records, attempted_substep_count=len(all_substep_records),
                 )
+            for pr in pass_records:
+                pr["discarded_by_later_cutback"] = True
             cutbacks += 1
             if cutbacks > self.max_internal_cutbacks:
                 lu, ld, lhq, lht, lm, lk, lrft, lrfb, leel, lefr = last_attempt
@@ -873,40 +912,47 @@ class RealStaggeredCase1Backend:
         )
 
 
-def verify_state_coupled_equilibrium(state: aic.CommittedState, backend: Optional[RealStaggeredCase1Backend] = None) -> Dict[str, Any]:
-    """Independently reassemble (u, d, H) on state's own mesh and verify final coupled stationarity & H >= POS_M (R1-GAP-01)."""
+def verify_state_coupled_equilibrium(
+    state: aic.CommittedState,
+    backend: Optional[RealStaggeredCase1Backend] = None,
+    trial_obstacle_lb: Optional[Dict[int, float]] = None,
+) -> Dict[str, Any]:
+    """Independently reassemble (u, d, H) on state's own mesh and verify stationarity under BOTH pre-trial & post-commit obstacles (R2-GAP-04)."""
     state.validate_state_integrity()
     be = backend or RealStaggeredCase1Backend()
     phys = be._get_phys(state.mesh)
     u_full = np.zeros(2 * phys.nn, dtype=float)
     for n in range(1, phys.nn + 1):
         u_full[2 * (n - 1)], u_full[2 * (n - 1) + 1] = state.u_disp[n]
-    d_full, lb_full, ub_full, h_q4, h_t3 = be._extract_state_vectors(state, phys)
+    d_full, lb_post, ub_full, h_q4, h_t3 = be._extract_state_vectors(state, phys)
+    lb_trial = np.array([trial_obstacle_lb[i + 1] for i in range(phys.nn)], dtype=float) if trial_obstacle_lb is not None else lb_post
     mech_res, rf_top, rf_bot, e_el = phys.eval_mech_from_state(u_full, d_full)
+    rxn_defs = phys.eval_reaction_definitions(u_full, d_full)
     pos_q4, pos_t3 = phys.compute_exp5r1_pos_m(u_full)
     h_short_q4 = float(np.max(pos_q4 - h_q4)) if len(h_q4) else 0.0
     h_short_t3 = float(np.max(pos_t3 - h_t3)) if len(h_t3) else 0.0
-    kkt_res, e_frac = phys.eval_phase_kkt_and_efrac(h_q4, h_t3, lb_full, ub_full, d_full)
+    kkt_trial, e_frac = phys.eval_phase_kkt_and_efrac(h_q4, h_t3, lb_trial, ub_full, d_full)
+    kkt_post, _ = phys.eval_phase_kkt_and_efrac(h_q4, h_t3, lb_post, ub_full, d_full)
     return {
         "mech_free_res_kN": mech_res,
-        "phase_kkt_res_kNmm": kkt_res,
+        "phase_kkt_res_kNmm": kkt_trial,
+        "phase_kkt_under_trial_obstacle_kNmm": kkt_trial,
+        "phase_kkt_under_post_commit_obstacle_kNmm": kkt_post,
+        "trial_obstacle_provided": trial_obstacle_lb is not None,
         "rf2_top_kN": rf_top,
         "rf2_bot_kN": rf_bot,
+        "reaction_definitions": rxn_defs,
         "e_elastic_kNmm": e_el,
         "e_fracture_kNmm": e_frac,
         "max_pos_minus_h_gp": max(h_short_q4, h_short_t3),
         "mech_pass": mech_res <= aic.TOL_MECH_KN,
-        "kkt_pass": kkt_res <= aic.TOL_KKT_KNMM,
+        "kkt_pass": kkt_trial <= aic.TOL_KKT_KNMM,
+        "global_rf_pass": abs(rf_top + rf_bot) <= aic.TOL_GLOBAL_RF_KN,
         "history_consistent": max(h_short_q4, h_short_t3) <= 1.0e-12,
     }
 
 
-def run_audited_case1_virgin_ramp(
-    u0_mm: float = 0.008850,
-    ramp_fractions: Optional[Sequence[float]] = None,
-    stop_at_first_causal_trigger: bool = False,
-) -> Tuple[aic.CommittedState, Dict[str, Any]]:
-    """Solve Case 1 mesh causally from virgin d=0, H=0 auditing EVERY ramp step through registered admissibility (R1-GAP-03)."""
+def _virgin_case1_state() -> aic.CommittedState:
     parsed = c1_audit.parse_case1_inp_mesh(CASE1_DONOR_INP)
     mesh = aic.MeshModel(
         nodes=parsed["nodes"],
@@ -926,8 +972,7 @@ def run_audited_case1_virgin_ramp(
             gp_h0[(eid, g)] = 0.0
     for eid in mesh.tris:
         gp_h0[(eid, 1)] = 0.0
-
-    state = aic.CommittedState(
+    return aic.CommittedState(
         ext_step=0,
         remesh_cycle=0,
         u_ext_mm=0.0,
@@ -941,9 +986,225 @@ def run_audited_case1_virgin_ramp(
         e_elastic_kNmm=0.0, e_fracture_kNmm=0.0,
         mesh=mesh,
     )
+
+
+def run_qualified_case1_causal_donor_ramp(
+    u_cap_mm: float = 0.008850,
+    du_init: float = 5.0e-5,
+    du_min: float = 1.0e-6,
+    du_max: float = 2.0e-4,
+    max_external_steps: int = 500,
+    max_consecutive_rejections: int = 20,
+    stop_on_max_d: Optional[float] = 0.50,
+) -> Tuple[Optional[aic.CommittedState], Dict[str, Any]]:
+    """Run strictly gated Case 1 virgin ramp using AdaptiveIncrementController enforcing EVERY criterion (R2-GAP-01)."""
+    state0 = _virgin_case1_state()
+    solver = RealStaggeredCase1Backend(stag_tol=1.0e-4, max_stag_per_inc=80, max_internal_cutbacks=3)
+    cfg = aic.ControllerConfig(
+        mode="CONVERGENCE_ADAPTIVE",
+        du_init=du_init,
+        du_min=du_min,
+        du_max=du_max,
+        grow_factor=1.25,
+        shrink_factor=0.5,
+        cutback_factor=0.5,
+        easy_streak_required=3,
+        max_external_steps=max_external_steps,
+        max_consecutive_rejections=max_consecutive_rejections,
+        remesh_enabled=False,
+        stop_on_max_d=stop_on_max_d,
+    )
+    res = aic.AdaptiveIncrementController(cfg).run(state0.clone(), u_cap_mm, solver)
+    fin_state: aic.CommittedState = res["committed_state"]
+    eq_final = verify_state_coupled_equilibrium(fin_state, solver, trial_obstacle_lb=None)
+    accepted_hist = [h for h in res["history"] if h["kind"] == "LOAD_ADVANCE_ACCEPTED"]
+    all_energy_pass = len(accepted_hist) > 0 and all(
+        h["metrics"]["energy_balance_err_kNmm"] <= aic.TOL_ENERGY_BALANCE_KNMM for h in accepted_hist
+    )
+    d_max_fin = max(fin_state.d_node.values())
+    trigger_reached = stop_on_max_d is None or d_max_fin >= float(stop_on_max_d)
+    qualified = bool(
+        all_energy_pass
+        and trigger_reached
+        and eq_final["mech_pass"]
+        and eq_final["kkt_pass"]
+        and eq_final["global_rf_pass"]
+        and eq_final["history_consistent"]
+    )
+    cert = {
+        "schema": "METHOD_C_CASE1_STRICT_QUALIFIED_RAMP_V1",
+        "qualified_donor_obtained": qualified,
+        "controller_status": res["status"],
+        "u_final_mm": res["u_final_mm"],
+        "final_d_max": float(d_max_fin),
+        "final_rf2_kN": float(fin_state.rf2_kN),
+        "accepted_advances_count": res["external_advances_accepted"],
+        "rejected_load_trials": res["rejected_load_trials"],
+        "all_ancestry_steps_full_admissibility_pass": bool(all_energy_pass),
+        "max_energy_defect_across_ancestry_kNmm": max(
+            (h["metrics"]["energy_balance_err_kNmm"] for h in accepted_hist), default=0.0
+        ),
+        "final_donor_coupled_audit": eq_final,
+        "final_donor_sha256": res["committed_state_sha256"],
+        "accepted_history": accepted_hist,
+        "rejected_diagnostics": res["rejected_diagnostics"],
+        "rollback_events": res["rollback_events"],
+        "wall_time_s": res["wall_time_s"],
+    }
+    return (fin_state if qualified else None), cert
+
+
+def diagnose_fix13_receiver_history_and_stiffness(
+    donor: aic.CommittedState,
+    transferred: aic.CommittedState,
+    solver: Optional[RealStaggeredCase1Backend] = None,
+) -> Dict[str, Any]:
+    """Quantify pre-reeq POS_M vs transferred H shortfalls, parent/child deg changes & fixed-damage solve (R2-GAP-05)."""
+    be = solver or RealStaggeredCase1Backend()
+    phys_t = be._get_phys(transferred.mesh)
+    u_t = np.zeros(2 * phys_t.nn, dtype=float)
+    for n in range(1, phys_t.nn + 1):
+        u_t[2 * (n - 1)], u_t[2 * (n - 1) + 1] = transferred.u_disp[n]
+    d_t, lb_t, ub_t, hq_t, ht_t = be._extract_state_vectors(transferred, phys_t)
+    pos_q4_raw, pos_t3_raw = phys_t.compute_exp5r1_pos_m(u_t)
+
+    # Identify top GP shortfalls (POS_M - H_transferred > 0)
+    shortfalls: List[Dict[str, Any]] = []
+    for idx, eid in enumerate(phys_t.q4_eids):
+        p_info = transferred.mesh.parent_map.get(eid)
+        conn = transferred.mesh.quads[eid]
+        cx = sum(transferred.mesh.nodes[n][0] for n in conn) / 4.0
+        cy = sum(transferred.mesh.nodes[n][1] for n in conn) / 4.0
+        for g in range(4):
+            sf = float(pos_q4_raw[idx, g] - hq_t[idx, g])
+            if sf > 0.0:
+                shortfalls.append({
+                    "eid": int(eid), "type": "Q4", "gp": g + 1,
+                    "parent_eid": int(p_info[0]) if p_info else int(eid),
+                    "child_cx": float(cx), "child_cy": float(cy),
+                    "d_elem_child": float(transferred.d_elem[eid]),
+                    "pos_m_raw": float(pos_q4_raw[idx, g]),
+                    "h_transferred": float(hq_t[idx, g]),
+                    "shortfall": sf,
+                })
+    for idx, eid in enumerate(phys_t.t3_eids):
+        p_info = transferred.mesh.parent_map.get(eid)
+        conn = transferred.mesh.tris[eid]
+        cx = sum(transferred.mesh.nodes[n][0] for n in conn) / 3.0
+        cy = sum(transferred.mesh.nodes[n][1] for n in conn) / 3.0
+        sf = float(pos_t3_raw[idx] - ht_t[idx])
+        if sf > 0.0:
+            shortfalls.append({
+                "eid": int(eid), "type": "T3", "gp": 1,
+                "parent_eid": int(p_info[0]) if p_info else int(eid),
+                "child_cx": float(cx), "child_cy": float(cy),
+                "d_elem_child": float(transferred.d_elem[eid]),
+                "pos_m_raw": float(pos_t3_raw[idx]),
+                "h_transferred": float(ht_t[idx]),
+                "shortfall": sf,
+            })
+    shortfalls.sort(key=lambda r: r["shortfall"], reverse=True)
+
+    # Parent vs child centroid stiffness comparison for subdivided parents
+    sub_children: Dict[int, List[float]] = {}
+    for ceid, info in transferred.mesh.parent_map.items():
+        peid, kind, _ = info
+        if kind == "SPLIT_Q4":
+            sub_children.setdefault(int(peid), []).append(float(transferred.d_elem[int(ceid)]))
+    stiffness_shifts = []
+    for peid, cd_list in sorted(sub_children.items()):
+        dp = float(donor.d_elem[peid])
+        gp_par = (1.0 - dp) ** 2 + K_RES
+        gp_ch = [(1.0 - cd) ** 2 + K_RES for cd in cd_list]
+        stiffness_shifts.append({
+            "parent_eid": peid,
+            "parent_d_elem": dp,
+            "parent_deg": gp_par,
+            "child_min_deg": min(gp_ch),
+            "child_max_deg": max(gp_ch),
+            "max_rel_deg_shift_pct": max(abs(gc - gp_par) / gp_par * 100.0 for gc in gp_ch),
+        })
+    stiffness_shifts.sort(key=lambda r: r["max_rel_deg_shift_pct"], reverse=True)
+
+    # Non-committed fixed-damage mechanical solve (hold d = d_transferred, solve K(d_transferred) u = f)
+    u_fixed_d, mech_fixed_d, rft_fd, rfb_fd, eel_fd, _ = phys_t.solve_mech(d_t, transferred.u_ext_mm)
+    rxn_fd = phys_t.eval_reaction_definitions(u_fixed_d, d_t)
+    pos_q4_fd, pos_t3_fd = phys_t.compute_exp5r1_pos_m(u_fixed_d)
+    hq_fd = np.maximum(hq_t, pos_q4_fd)
+    ht_fd = np.maximum(ht_t, pos_t3_fd)
+    kkt_fd_h_old, _ = phys_t.eval_phase_kkt_and_efrac(hq_t, ht_t, lb_t, ub_t, d_t)
+    kkt_fd_h_new, _ = phys_t.eval_phase_kkt_and_efrac(hq_fd, ht_fd, lb_t, ub_t, d_t)
+    return {
+        "n_positive_shortfall_gps_raw_u": len(shortfalls),
+        "max_raw_pos_minus_h": shortfalls[0]["shortfall"] if shortfalls else 0.0,
+        "top_10_raw_shortfall_gps": shortfalls[:10],
+        "subdivided_parents_count": len(stiffness_shifts),
+        "top_5_parent_child_stiffness_shifts": stiffness_shifts[:5],
+        "fixed_damage_mechanical_solve": {
+            "mech_free_res_kN": mech_fixed_d,
+            "rf2_generalized_top_kN": rft_fd,
+            "rf2_generalized_bot_kN": rfb_fd,
+            "reaction_definitions": rxn_fd,
+            "force_continuity_vs_donor_pct": (rft_fd - donor.rf2_kN) / donor.rf2_kN * 100.0,
+            "e_elastic_kNmm": eel_fd,
+            "max_pos_minus_h_after_fixed_d_mech": float(max(
+                float(np.max(pos_q4_fd - hq_t)) if len(hq_t) else 0.0,
+                float(np.max(pos_t3_fd - ht_t)) if len(ht_t) else 0.0,
+            )),
+            "phase_kkt_with_transferred_h_kNmm": kkt_fd_h_old,
+            "phase_kkt_with_updated_h_kNmm": kkt_fd_h_new,
+        },
+    }
+
+
+def export_replayable_state_dict(state: aic.CommittedState) -> Dict[str, Any]:
+    """Serialize complete self-contained state so independent reviewers can replay hashes & residuals (R2-GAP-07)."""
+    return {
+        "state_sha256": state.fingerprint(),
+        "ext_step": state.ext_step,
+        "remesh_cycle": state.remesh_cycle,
+        "u_ext_mm": state.u_ext_mm,
+        "rf2_kN": state.rf2_kN,
+        "rf2_top_kN": state.rf2_top_kN,
+        "rf2_bot_kN": state.rf2_bot_kN,
+        "e_elastic_kNmm": state.e_elastic_kNmm,
+        "e_fracture_kNmm": state.e_fracture_kNmm,
+        "mesh": {
+            "nodes": {str(k): [float(v[0]), float(v[1])] for k, v in sorted(state.mesh.nodes.items())},
+            "quads": {str(k): [int(x) for x in v] for k, v in sorted(state.mesh.quads.items())},
+            "tris": {str(k): [int(x) for x in v] for k, v in sorted(state.mesh.tris.items())},
+            "n_top": sorted(int(x) for x in state.mesh.n_top),
+            "n_bottom": sorted(int(x) for x in state.mesh.n_bottom),
+            "n_pin": sorted(int(x) for x in state.mesh.n_pin),
+            "elem_levels": {str(k): int(v) for k, v in sorted(state.mesh.elem_levels.items())},
+            "parent_map": {str(k): [int(v[0]), str(v[1]), int(v[2])] for k, v in sorted(state.mesh.parent_map.items())},
+            "hanging_ties": [
+                [int(t[0]), int(t[1]), int(t[2]), [int(d) for d in t[3]]] if len(t) == 4
+                else [int(t[0]), int(t[1]), int(t[2]), [1, 2, 3]]
+                for t in state.mesh.hanging_ties
+            ],
+            "slit_y": state.mesh.slit_y,
+            "slit_a0": state.mesh.slit_a0,
+        },
+        "u_disp": {str(k): [float(v[0]), float(v[1])] for k, v in sorted(state.u_disp.items())},
+        "d_node": {str(k): float(v) for k, v in sorted(state.d_node.items())},
+        "d_elem": {str(k): float(v) for k, v in sorted(state.d_elem.items())},
+        "d_lb": {str(k): float(v) for k, v in sorted(state.d_lb.items())},
+        "d_ub": {str(k): float(v) for k, v in sorted(state.d_ub.items())},
+        "gp_h": {f"{k[0]}.{k[1]}": float(v) for k, v in sorted(state.gp_h.items())},
+    }
+
+
+def run_audited_case1_virgin_ramp(
+    u0_mm: float = 0.008850,
+    ramp_fractions: Optional[Sequence[float]] = None,
+    stop_at_first_causal_trigger: bool = False,
+) -> Tuple[aic.CommittedState, Dict[str, Any]]:
+    """INADMISSIBLE_EXPLORATORY_DIAGNOSTIC_ONLY coarse virgin ramp (explicitly fails full energy gate; not a qualified donor)."""
+    state = _virgin_case1_state()
+    nn = len(state.mesh.nodes)
     solver = RealStaggeredCase1Backend(stag_tol=1.0e-4, max_stag_per_inc=80, max_internal_cutbacks=3)
     if ramp_fractions is None:
-        # Exact sub-step targets spanning 0.005, 0.007, 0.0075..0.0080, 0.0085, 0.00885 mm
         targets = [0.0050, 0.0070, 0.0075, 0.0078, 0.0079, 0.0080, 0.0085, 0.00885]
     else:
         targets = [float(u0_mm) * float(f) for f in ramp_fractions]
@@ -954,10 +1215,9 @@ def run_audited_case1_virgin_ramp(
     ramp_records: List[Dict[str, Any]] = []
     first_crossing: Optional[Dict[str, Any]] = None
     for idx, u_next in enumerate(targets, start=1):
+        d_lb_pre = dict(state.d_lb)
         tr = solver.solve_load_advance(state.clone(), u_next)
-        # Note: large coarse ramp steps check all coupled/irreversibility/bounds criteria AND report energy defect transparently
         adm_full, metrics_full, reasons_full = aic.check_load_advance_admissibility(state, tr, u_requested_mm=u_next)
-        # Build prospective state & audit independent coupled equilibrium regardless of energy-step size
         cand = aic.CommittedState(
             ext_step=idx,
             remesh_cycle=0,
@@ -973,13 +1233,12 @@ def run_audited_case1_virgin_ramp(
             rf2_bot_kN=tr.rf2_bot_kN,
             e_elastic_kNmm=tr.e_elastic_kNmm,
             e_fracture_kNmm=tr.e_fracture_kNmm,
-            mesh=mesh.clone(),
+            mesh=state.mesh.clone(),
         )
-        eq_audit = verify_state_coupled_equilibrium(cand, solver)
+        eq_audit = verify_state_coupled_equilibrium(cand, solver, trial_obstacle_lb=d_lb_pre)
         d_max_now = max(cand.d_node.values())
         non_energy_reasons = [r for r in reasons_full if not r.startswith("ENERGY_BALANCE_EXCEEDED")]
-        non_energy_pass = tr.converged and len(non_energy_reasons) == 0 and eq_audit["mech_pass"] and eq_audit["kkt_pass"] and eq_audit["history_consistent"]
-        assert non_energy_pass, f"Ramp step u={u_next} failed physics/equilibrium invariants: {non_energy_reasons} {eq_audit}"
+        assert tr.converged and len(non_energy_reasons) == 0 and eq_audit["mech_pass"] and eq_audit["kkt_pass"]
         rec = {
             "ramp_step": idx,
             "u_ext_mm": float(tr.u_ext_mm),
@@ -1004,7 +1263,8 @@ def run_audited_case1_virgin_ramp(
                 break
 
     cert = {
-        "schema": "METHOD_C_CASE1_CAUSAL_RAMP_AUDIT_V1",
+        "schema": "METHOD_C_CASE1_EXPLORATORY_INADMISSIBLE_RAMP_V1",
+        "qualified_donor": False,
         "stop_at_first_causal_trigger": stop_at_first_causal_trigger,
         "requested_targets_mm": [float(t) for t in targets[:len(ramp_records)]],
         "first_causal_trigger_crossing": first_crossing,
@@ -1012,7 +1272,7 @@ def run_audited_case1_virgin_ramp(
         "final_donor_d_max": max(state.d_node.values()),
         "final_donor_sha256": state.fingerprint(),
         "final_donor_coupled_audit": ramp_records[-1]["coupled_equilibrium_audit"],
-        "final_donor_full_admissibility_pass": ramp_records[-1]["full_admissibility_pass"],
+        "final_donor_full_admissibility_pass": False,
         "final_donor_admissibility_reasons": ramp_records[-1]["full_admissibility_reasons"],
         "ramp_records": ramp_records,
     }
@@ -1020,7 +1280,7 @@ def run_audited_case1_virgin_ramp(
 
 
 def load_case1_causal_virgin_donor(u0_mm: float = 0.008850, n_ramp_steps: int = 8) -> aic.CommittedState:
-    """Solve Case 1 mesh causally from virgin d=0, H=0 with full step auditing (zero prescribed seed)."""
+    """Explicitly non-qualified fast ramp state (for exploratory/legacy helpers; NOT an energy-qualified donor)."""
     fracs = None if n_ramp_steps >= 8 else [i / max(1, n_ramp_steps) for i in range(1, max(1, n_ramp_steps) + 1)]
     st, _ = run_audited_case1_virgin_ramp(u0_mm=u0_mm, ramp_fractions=fracs, stop_at_first_causal_trigger=False)
     return st

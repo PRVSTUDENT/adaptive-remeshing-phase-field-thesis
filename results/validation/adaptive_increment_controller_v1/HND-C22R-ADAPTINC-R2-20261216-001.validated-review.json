@@ -1,0 +1,523 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ADAPTINC-R2-20261216-001",
+  "task_id": "METHOD_C_ADAPTIVE_INCREMENT_CONTROLLER_EXPERIMENT_V1_R2",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_branch": "exp/method-c-adaptive-increment-controller-v1-r2",
+  "reviewed_commit": "f5842c4e28e74aaa4c91af698f0080937ffe37d7",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "review_summary": "R2 represents substantial software and diagnostic progress. The final-state phase residual is now reassembled after mechanical reconstruction, native restart qualification is fail-closed under the empty authoritative allowlist, actual failed receiver outputs are retained, and both new figures were independently retrieved and visually inspected. The reported fixed-load receiver failure is valuable negative numerical evidence. However, the committed diagnostic JSON reveals a critical qualification failure omitted from the handoff headline: every one of the four virgin-ramp advances fails the registered work-energy acceptance criterion. The source explicitly removes ENERGY_BALANCE_EXCEEDED from the ramp rejection reasons and advances the state anyway. Consequently, the state at u2=0.007800 mm is an equilibrium-screened diagnostic donor, not a fully admissible committed donor. Figure panel (a), which labels this donor ACCEPTED, is scientifically misleading. The receiver also has a reported global vertical reaction imbalance of 0.0028338943 kN, approximately 28338.94 times the registered tolerance. Chronological work accounting additionally includes potentially discarded cutback branches because converged internal substeps are not distinguished from substeps belonging to the finally accepted transaction. These findings prevent approval of complete R1-GAP-01 through R1-GAP-10 closure. Preserve R2 as a genuine unsuccessful offline numerical experiment. Do not undertake another broad implementation cycle. Prioritize a narrowly scoped admissible-donor and reaction-accounting diagnosis, subject to owner research-freeze authorization. Native Lane B execution remains blocked.",
+  "review_scope": {
+    "commit_pinned_source_inspection": "PASS",
+    "reported_regression_suite": "26_OF_26_REPORTED_PASS",
+    "independent_regression_execution": "NOT_PERFORMED",
+    "final_state_phase_residual_reassembly": "SUBSTANTIALLY_CORRECTED",
+    "native_restart_fail_closed_behavior": "PASS_UNDER_CURRENT_EMPTY_ALLOWLIST",
+    "initial_donor_full_admissibility": "FAIL",
+    "causal_refinement_trigger_observation": "PASS_AS_DIAGNOSTIC_OBSERVATION_ONLY",
+    "FIX13_pre_reequilibration_damage_preservation": "REPORTED_PASS",
+    "fixed_displacement_receiver_qualification": "FAIL",
+    "global_reaction_balance": "FAIL_FOR_REPORTED_RECEIVER_REACTIONS",
+    "chronological_internal_work_accounting": "PARTIALLY_CORRECTED",
+    "rejected_trial_diagnostic_retention": "SUBSTANTIALLY_IMPROVED",
+    "state_specific_figure_review": "COMPLETED_FOR_BOTH_R2_FIGURES",
+    "native_hpc_release": "NOT_AUTHORIZED"
+  },
+  "evidence": [
+    {
+      "id": "EV-R2-01",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The specified GitHub commit was retrieved successfully. Its returned changed-file inventory contains thirteen experimental controller, diagnostic, test, documentation and evidence files. No production UEL, FIX-13 implementation or live execution controller appears in the returned changed-file inventory.",
+      "source": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/f5842c4e28e74aaa4c91af698f0080937ffe37d7"
+    },
+    {
+      "id": "EV-R2-02",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The revised staggered solver reconstructs mechanics at the updated damage field, recomputes POS_M and history from the final displacement, and evaluates the phase KKT residual at the returned coupled state. Convergence now requires the staggered update, mechanical residual and final phase residual criteria.",
+      "source": "results/validation/adaptive_increment_controller_v1/offline_solver_harness.py",
+      "source_location": "Lines 634-691"
+    },
+    {
+      "id": "EV-R2-03",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "AUTHORITATIVE_NATIVE_RESTART_ALLOWLIST is empty, and verify_native_rollback_qualification rejects native qualification requests when this allowlist is empty. The previous fabricated local PASS-file vulnerability cannot unlock the current frozen empty-allowlist configuration.",
+      "source": "results/validation/adaptive_increment_controller_v1/adaptive_increment_controller.py",
+      "source_location": "Lines 39-41 and 384-425"
+    },
+    {
+      "id": "EV-R2-04",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The committed R2 diagnostic JSON records final_donor_full_admissibility_pass=false. Every recorded ramp advance fails the energy gate. The first trigger-crossing record explicitly contains ENERGY_BALANCE_EXCEEDED:4.263e-07>1.0e-07.",
+      "source": "results/validation/adaptive_increment_controller_v1/R2_CASE1_FOCUSED_DIAGNOSTIC.json"
+    },
+    {
+      "id": "EV-R2-05",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "run_audited_case1_virgin_ramp removes energy failures from reasons_full, asserts only the remaining conditions, and subsequently assigns state=cand irrespective of adm_full. This is an explicit exception to full admissibility, despite the function documentation and focused diagnostic comment describing an admissible donor.",
+      "source": "results/validation/adaptive_increment_controller_v1/offline_solver_harness.py",
+      "source_location": "Lines 956-1007"
+    },
+    {
+      "id": "EV-R2-06",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The focused diagnostic runner proceeds directly from the ramp result to FIX-13 preparation without requiring final_donor_full_admissibility_pass=true. Thus the receiver experiment is performed on a donor that failed the registered energy criterion.",
+      "source": "results/validation/adaptive_increment_controller_v1/run_r2_case1_focused_diagnostic.py",
+      "source_location": "Lines 135-166"
+    },
+    {
+      "id": "EV-R2-07",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The committed diagnostic contains the complete 80-entry fixed-load staggered iteration trace. The final update is 2.3103232553856046e-4, exceeding the configured 1e-4 staggered update tolerance. The final reassembled phase KKT residual is 3.793452736255856e-8 kNmm and the reported mechanical free residual is 4.440892098500626e-15 kN.",
+      "source": "results/validation/adaptive_increment_controller_v1/R2_CASE1_FOCUSED_DIAGNOSTIC.json"
+    },
+    {
+      "id": "EV-R2-08",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The reported top and bottom receiver reactions are +0.8408986553648999 kN and -0.8380647610871129 kN. Their absolute sum is 0.002833894277787019 kN. The registered global reaction tolerance is 1e-7 kN. The corresponding imbalance-to-tolerance ratio is approximately 28338.94.",
+      "source": "results/validation/adaptive_increment_controller_v1/R2_CASE1_FOCUSED_DIAGNOSTIC.json"
+    },
+    {
+      "id": "EV-R2-09",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Both the mechanical solver and independent mechanical audit obtain the top and bottom reactions by summing selected entries of the full assembled force vector. Mechanical free residuals are evaluated in the reduced MPC system. Boundary reaction recovery is therefore not explicitly based on the constrained reduced generalized forces. This creates a plausible reaction-accounting discrepancy on meshes containing hanging-node constraints.",
+      "source": "results/validation/adaptive_increment_controller_v1/offline_solver_harness.py",
+      "source_location": "solve_mech and eval_mech_from_state"
+    },
+    {
+      "id": "EV-R2-10",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The load solver retains records across subdivision attempts and marks each internally converged substep accepted=true, even if a later substep causes that subdivision attempt to be discarded. The external energy gate selects all records with accepted=true without restricting integration to the final successfully completed subdivision pass.",
+      "source": "results/validation/adaptive_increment_controller_v1/offline_solver_harness.py and adaptive_increment_controller.py",
+      "source_location": "offline_solver_harness.py lines 764-840; adaptive_increment_controller.py lines 545-560"
+    },
+    {
+      "id": "EV-R2-11",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Both R2 PNG figures were retrieved from the specified commit and visually inspected. The mesh figure provides informative topology-aware element-mean damage views with consistent zoom and color normalization. However, the donor panel incorrectly labels the energy-inadmissible donor ACCEPTED. The convergence figure accurately displays the final staggered update exceeding its threshold.",
+      "source": "results/validation/adaptive_increment_controller_v1/fig_r2_case1_mesh_damage_states.png and fig_r2_case1_diagnostic_summary.png"
+    },
+    {
+      "id": "EV-R2-12",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The committed regression summary reports twenty-six tests, zero failures, zero errors and zero skipped tests. Six additional R2 regression methods were identified in the retrieved test source. Independent test execution and complete solver replay were not performed.",
+      "source": "results/validation/adaptive_increment_controller_v1/REGRESSION_TEST_REPORT.json"
+    },
+    {
+      "id": "EV-R2-13",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The focused diagnostic performs an early-trigger ramp and an additional ramp to 0.008850 mm for the energy probe. These are two distinct ramp reconstructions. The second probe does not reconstruct the exact R1 terminal rejected state at 0.0089214375 mm.",
+      "source": "results/validation/adaptive_increment_controller_v1/run_r2_case1_focused_diagnostic.py",
+      "source_location": "Lines 207-212"
+    }
+  ],
+  "r1_gap_resolution_assessment": [
+    {
+      "id": "R1-GAP-01",
+      "status": "SUBSTANTIALLY_CORRECTED",
+      "finding": "The previously stale final phase residual is now explicitly recomputed. The new residual trace is meaningful. Complete constrained equilibrium qualification still requires consistent boundary reactions, correct obstacle provenance and full admissibility."
+    },
+    {
+      "id": "R1-GAP-02",
+      "status": "CLOSED_FOR_CURRENT_EMPTY_ALLOWLIST_CONFIGURATION",
+      "finding": "Native restart is presently fail-closed. Future population of the allowlist must receive separate independent review and cannot be inferred from this approval of the current blocked state."
+    },
+    {
+      "id": "R1-GAP-03",
+      "status": "OPEN_CRITICAL",
+      "finding": "Ramp audits are now recorded, but energy-rejected states are deliberately advanced. No fully admissible ramp donor is established."
+    },
+    {
+      "id": "R1-GAP-04",
+      "status": "PARTIALLY_CORRECTED",
+      "finding": "Signed energy defects and substep records are useful improvements. Discarded subdivision branches can contaminate work integration, and the exact R1 terminal rejection has not been reproduced."
+    },
+    {
+      "id": "R1-GAP-05",
+      "status": "SUBSTANTIALLY_CORRECTED",
+      "finding": "Actual failed receiver fields and an 80-iteration numerical trace are retained in memory and summarized. Complete independently replayable nodal, Gauss-point and mesh state artifacts have not been established by the reviewed deliverable inventory."
+    },
+    {
+      "id": "R1-GAP-06",
+      "status": "SUBSTANTIALLY_CORRECTED_AT_SOFTWARE_LEVEL",
+      "finding": "An explicit unresolved-refinement and same-mesh deferral classification is present. No successful spatial adaptivity is demonstrated."
+    },
+    {
+      "id": "R1-GAP-07",
+      "status": "SUBSTANTIALLY_CORRECTED",
+      "finding": "The assembly cache now uses a more comprehensive mesh identity, with corresponding equal-count mutation regression coverage. Independent execution was not performed."
+    },
+    {
+      "id": "R1-GAP-08",
+      "status": "PARTIALLY_CORRECTED",
+      "finding": "Attempted substep counts and elapsed times are recorded. The accepted flag still conflates nonlinear substep convergence with final transactional commitment."
+    },
+    {
+      "id": "R1-GAP-09",
+      "status": "SUBSTANTIALLY_CORRECTED_TERMINOLOGY",
+      "finding": "The implementation now describes the hybrid volumetric-trace driving energy instead of incorrectly calling it the conventional spectral tensile-energy split. Exact numerical equivalence with the frozen native UEL was not independently established."
+    },
+    {
+      "id": "R1-GAP-10",
+      "status": "SUBSTANTIALLY_CORRECTED",
+      "finding": "State validation, keyset checks and load-solver exception handling are improved. Complete independently replayable rollback evidence and all malformed-state scenarios remain unverified."
+    }
+  ],
+  "independent_numerical_recalculation": {
+    "ramp_admissibility": {
+      "registered_energy_tolerance_kNmm": 1e-7,
+      "records": [
+        {
+          "u2_mm": 0.005,
+          "energy_defect_kNmm": 3.371609332202571e-5,
+          "tolerance_ratio": 337.1609332202571,
+          "full_admissibility_pass": false
+        },
+        {
+          "u2_mm": 0.007,
+          "energy_defect_kNmm": 6.870284356098964e-6,
+          "tolerance_ratio": 68.70284356098964,
+          "full_admissibility_pass": false
+        },
+        {
+          "u2_mm": 0.0075,
+          "energy_defect_kNmm": 7.273266562930606e-7,
+          "tolerance_ratio": 7.273266562930606,
+          "full_admissibility_pass": false
+        },
+        {
+          "u2_mm": 0.0078,
+          "energy_defect_kNmm": 4.2631266436524975e-7,
+          "tolerance_ratio": 4.2631266436524975,
+          "full_admissibility_pass": false
+        }
+      ],
+      "fully_admissible_ramp_advances": 0,
+      "total_reported_ramp_advances": 4,
+      "qualification": "ENERGY_INADMISSIBLE_DIAGNOSTIC_TRAJECTORY",
+      "interpretation": "The registered energy tolerance has not numerically changed, but its enforcement is bypassed during donor generation. Reporting the failure transparently does not make the resulting donor admissible."
+    },
+    "causal_trigger_donor": {
+      "displacement_mm": 0.0078,
+      "maximum_damage": 0.5039641688126059,
+      "reaction_kN": 0.9834298208137087,
+      "elastic_energy_kNmm": 0.0038353763011735867,
+      "fracture_energy_kNmm": 0.00020459321316837603,
+      "total_stored_energy_kNmm": 0.004039969514341963,
+      "reported_mechanical_residual_kN": 3.4416913763379853e-15,
+      "reported_phase_kkt_residual_kNmm": 6.87704237432613e-9,
+      "trigger_threshold": 0.5,
+      "trigger_observed": true,
+      "fully_admissible": false,
+      "correct_classification": "EQUILIBRIUM_SCREENED_ENERGY_INADMISSIBLE_CAUSAL_TRIGGER_DIAGNOSTIC_DONOR"
+    },
+    "FIX13_refinement": {
+      "donor_elements": 2906,
+      "receiver_elements": 3035,
+      "additional_elements": 129,
+      "element_count_increase_pct": 4.438403303510,
+      "marked_parent_elements": 43,
+      "donor_nodes": 2988,
+      "receiver_nodes": 3137,
+      "new_hanging_ties": 31,
+      "reported_certified_area_fraction": 1.0,
+      "reported_min_delta_damage": -5.551115123125783e-17,
+      "reported_max_absolute_delta_damage": 5.551115123125783e-17,
+      "interpretation": "The reported continuum certificate supports preservation of the prolonged damage field before re-equilibration. It does not certify receiver equilibrium, transferred history accuracy, constitutive consistency or physical admissibility of the starting donor."
+    },
+    "pre_reequilibration_receiver": {
+      "reported_mechanical_residual_kN": 0.029154360518246436,
+      "mechanical_residual_to_tolerance_ratio": 291543.60518246436,
+      "reported_phase_kkt_residual_kNmm": 6.515350958950891e-6,
+      "phase_residual_to_tolerance_ratio": 6.515350958950891,
+      "reported_max_POS_M_minus_H": 0.02769200504088082,
+      "interpretation": "Exact interpolation of the old damage field does not imply equilibrium on the refined discretization. The substantial history shortfall requires element-level investigation before assigning the failure to any particular transfer or constitutive mechanism."
+    },
+    "failed_reequilibration_receiver": {
+      "held_displacement_mm": 0.0078,
+      "iterations_attempted": 80,
+      "final_staggered_update": 0.00023103232553856046,
+      "staggered_update_tolerance": 0.0001,
+      "staggered_update_to_tolerance_ratio": 2.3103232553856046,
+      "maximum_damage": 1.0,
+      "top_reaction_kN": 0.8408986553648999,
+      "bottom_reaction_kN": -0.8380647610871129,
+      "absolute_reported_reaction_imbalance_kN": 0.002833894277787019,
+      "registered_global_reaction_tolerance_kN": 1e-7,
+      "global_reaction_imbalance_to_tolerance_ratio": 28338.94277787019,
+      "elastic_energy_kNmm": 0.003268452568239771,
+      "fracture_energy_kNmm": 0.0006374071729405578,
+      "total_stored_energy_kNmm": 0.003905859741180329,
+      "force_continuity_change_pct": -14.493272670018865,
+      "elastic_energy_change_pct": -14.781437032927972,
+      "fracture_energy_change_pct": 211.54854213858246,
+      "total_stored_energy_change_pct": -3.3195738899895577,
+      "total_stored_energy_change_kNmm": -0.000134109773161634,
+      "force_continuity_pass": false,
+      "elastic_energy_continuity_pass": false,
+      "fracture_energy_continuity_pass": false,
+      "total_stored_energy_within_5_percent": true,
+      "reported_global_reaction_balance_pass": false,
+      "staggered_convergence_pass": false,
+      "receiver_admissible": false,
+      "forward_load_advance_attempted": false,
+      "interpretation": "The receiver fails independently of whether further staggered iterations could satisfy the update tolerance. Its reported component-energy and force continuity violations are already substantial. Total stored-energy continuity alone would conceal compensating elastic and fracture-energy changes. Reaction extraction must be corrected or independently verified before assigning the entire reported force change to physical crack growth."
+    }
+  },
+  "remaining_gaps": [
+    {
+      "id": "R2-GAP-01",
+      "severity": "CRITICAL",
+      "title": "Energy-rejected donor states are explicitly advanced",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The ramp implementation checks full admissibility but deliberately excludes ENERGY_BALANCE_EXCEEDED when deciding whether to advance. All four recorded ramp states fail the registered energy gate. The focused experiment therefore does not satisfy the preceding review requirement to begin with the first fully admissible causal-trigger donor.",
+      "required_correction": "Separate a permissive diagnostic ramp from the qualified donor-generation path. The qualified path must commit only states passing every registered criterion, including the energy gate. A rejected ramp trial must preserve the previous authoritative state and trigger a bounded cutback or an explicit fail-closed stop.",
+      "acceptance_check": "Every state in the qualified donor ancestry passes every registered acceptance criterion. The first causal trigger crossing is obtained from that qualified ancestry. If this cannot be achieved, classify the donor as inadmissible and prohibit qualified remeshing continuation."
+    },
+    {
+      "id": "R2-GAP-02",
+      "severity": "HIGH",
+      "title": "Receiver reaction accounting is inconsistent with reported global equilibrium",
+      "status": "DIRECTLY_VERIFIED_DISCREPANCY_WITH_INFERRED_CAUSE",
+      "finding": "The receiver has a negligible reported reduced free residual but a top-plus-bottom reaction imbalance of 0.0028338943 kN. This exceeds the registered tolerance by approximately 28339 times. The inspected reaction extraction sums selected full-system entries rather than explicitly recovering generalized constrained forces from the reduced system.",
+      "required_correction": "Audit the existing MPC transformation T_u, all independent and dependent boundary DOFs, applied displacement constraints and reaction recovery. Evaluate generalized reactions using T_u transpose times the assembled full residual, or an algebraically equivalent virtual-work calculation. Verify the complete prescribed boundary displacement field and global force equilibrium. Compare the raw full-vector sum and reduced generalized reactions without arbitrary scaling.",
+      "acceptance_check": "An analytical hanging-node patch and the existing receiver mesh produce independently consistent boundary reactions, global equilibrium and external virtual work under the registered tolerances. If the discrepancy remains, retain both raw reaction definitions and classify force continuity as unqualified."
+    },
+    {
+      "id": "R2-GAP-03",
+      "severity": "HIGH",
+      "title": "Chronological work integration can include rolled-back internal branches",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The backend records all subdivision passes in one list. A substep is marked accepted when its nonlinear solve converges, even if a later substep causes that entire subdivision pass to be discarded. The energy gate integrates all converged records without selecting the final successful pass.",
+      "required_correction": "Distinguish substep convergence, attempted-pass identity, discarded-pass status, and final transactional acceptance. Integrate external work only along the final successfully completed chronological path. Validate finite records, monotonic displacement order, consistent initial and final endpoints, and complete accepted-pass coverage. Preserve discarded paths exclusively for diagnostic and cost accounting.",
+      "acceptance_check": "A test containing an initially converged partial subdivision followed by a failed substep and a successful restarted subdivision produces exactly the work of the final successful path, with no contribution from the discarded branch."
+    },
+    {
+      "id": "R2-GAP-04",
+      "severity": "HIGH",
+      "title": "Final-state KKT verification must preserve the actual trial obstacle",
+      "status": "DIRECTLY_VERIFIED_IMPLEMENTATION_LIMITATION",
+      "finding": "The inner staggered residual is correctly reassembled using lb_init. However, the separate ramp state audit is performed after assigning the candidate damage itself as the new lower obstacle. This tests stationarity under the next committed obstacle rather than necessarily reproducing the exact obstacle used for the load-advance subproblem. Updating the lower obstacle can conceal certain residual violations that would be visible using the previous committed obstacle.",
+      "required_correction": "Record the pre-trial committed obstacle, the obstacle used at every successful internal substep, and the post-commit obstacle separately. Evaluate the acceptance residual against the actual trial obstacle before updating it. Use the updated obstacle only for the subsequent increment's admissible set.",
+      "acceptance_check": "An independent audit reproduces the final-state KKT residual using the exact lower and upper constraints active during the solved subproblem. The obstacle-update operation cannot retrospectively convert a failed trial into an accepted one."
+    },
+    {
+      "id": "R2-GAP-05",
+      "severity": "HIGH",
+      "title": "Transferred history consistency remains unresolved",
+      "status": "DIRECTLY_VERIFIED_NUMERICAL_OBSERVATION",
+      "finding": "The prolonged receiver has effectively unchanged damage but a reported positive history shortfall max(POS_M-H)=0.0276920050. During re-equilibration, damage increases from approximately 0.504 to 1.0. The evidence does not establish whether the primary mechanism is parent-child history sampling, element-average stiffness degradation, unresolved donor equilibrium, refined strain localization or their interaction.",
+      "required_correction": "On the existing receiver mesh, separately evaluate the prolonged displacement, parent-interpolated history, receiver POS_M, damage obstacle and element-wise stiffness contributions. Identify the elements and Gauss points responsible for the largest history shortfall. Compute an initial fixed-damage mechanical reconstruction without committing it, then compare the resulting history and phase driving residual. Retain the native constitutive convention and do not smooth or rescale history merely to obtain a pass.",
+      "acceptance_check": "The observed receiver history discrepancy is localized and quantitatively attributed using authentic parent-child state data. Any proposed correction must preserve the registered irreversibility conditions and demonstrate independent physical justification."
+    },
+    {
+      "id": "R2-GAP-06",
+      "severity": "MEDIUM",
+      "title": "Energy probes do not reproduce the original R1 terminal failure",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "R2 probes a 1e-6 mm increment from 0.007800 mm and from a newly reconstructed state at 0.008850 mm. The R1 minimum-increment failure occurred from 0.0089214375 mm. The smaller R2 energy defects therefore do not establish that the specific R1 terminal failure has been resolved.",
+      "required_correction": "Retain the probes as local sensitivity evidence. Do not claim resolution of the original terminal energy failure without the exact corresponding R1 state and loading ancestry. If that state is unavailable, mark the exact replay as MISSING rather than launching another full campaign.",
+      "acceptance_check": "The report distinguishes local energy-probe improvement from independently demonstrated resolution of the original R1 failure."
+    },
+    {
+      "id": "R2-GAP-07",
+      "severity": "MEDIUM",
+      "title": "Complete physical-state artifacts and rollback audit are not yet independently replayable",
+      "status": "PARTIALLY_VERIFIED",
+      "finding": "The focused JSON contains summaries, state digests, continuum certificate values and the full staggered iteration trace. The reviewed R2 deliverable inventory does not establish a separately retrievable complete serialized donor, transferred receiver and rejected receiver containing all displacement, damage, history, obstacle and topology values. The focused runner avoids committing the rejected receiver but does not publish an explicit before-and-after authoritative donor rollback digest comparison in the inspected diagnostic output.",
+      "required_correction": "Export compact complete state artifacts for the three diagnostic states, including mesh connectivity, coordinates, constraints, nodal fields, GP history, active obstacle and exact provenance. Publish the authoritative donor digest before and after the rejected transaction.",
+      "acceptance_check": "An independent reviewer can reconstruct the numerical residuals and reproduce the physical-state digest without relying on summary numbers or an image."
+    },
+    {
+      "id": "R2-GAP-08",
+      "severity": "MEDIUM",
+      "title": "Diagnostic donor figure is incorrectly labelled ACCEPTED",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Figure FIG-ADAPTINC-R2-MESH panel (a) explicitly identifies the donor as ACCEPTED although the source JSON records full_admissibility_pass=false. The ramp figure omits the energy rejection status of all four plotted states.",
+      "required_correction": "Rename the donor panel DIAGNOSTIC DONOR — ENERGY GATE FAILED. Add full-admissibility markers to the ramp figure and show the energy tolerance. Retain the receiver panel's rejection classification. Distinguish nodal maximum damage in annotations from element-mean damage used for coloring.",
+      "acceptance_check": "Neither figure implies an admissible committed donor or successful remeshing transition. Every displayed acceptance classification agrees with the underlying numerical audit."
+    }
+  ],
+  "energy_probe_assessment": {
+    "probe_at_0p0078_mm": {
+      "increment_mm": 0.000001,
+      "signed_energy_defect_kNmm": 1.3757840238172256e-9,
+      "absolute_energy_defect_to_tolerance_ratio": 0.013757840238172256,
+      "local_increment_gate_reported_pass": true,
+      "starting_donor_fully_qualified": false
+    },
+    "probe_at_0p00885_mm": {
+      "increment_mm": 0.000001,
+      "signed_energy_defect_kNmm": -5.183372981971225e-9,
+      "absolute_energy_defect_to_tolerance_ratio": 0.05183372981971225,
+      "local_increment_gate_reported_pass": true,
+      "exact_R1_terminal_failure_replayed": false
+    },
+    "interpretation": "Both reported local probes satisfy the absolute energy tolerance. This is encouraging evidence that small same-mesh advances can have much smaller energy defects under the corrected final-state reconstruction. However, a locally passing increment cannot retrospectively qualify an inadmissible donor ancestry. Both probes contain only one internal substep and therefore do not exercise the discarded-cutback-branch work integration defect."
+  },
+  "figure_review": {
+    "FIG-ADAPTINC-R2-MESH": {
+      "status": "VISUALLY_INSPECTED",
+      "verdict": "CORRECTION_REQUIRED_BEFORE_THESIS_USE",
+      "positive_findings": [
+        "Actual mesh connectivity is displayed rather than a generic interpolated crack image.",
+        "The three panels use comparable spatial bounds and a common element-mean damage color scale.",
+        "The local refinement around the original notch tip is clearly visible.",
+        "The failed receiver displays a substantial localized increase in damage.",
+        "The rejected receiver is visually distinguished from the pre-reequilibration state."
+      ],
+      "required_corrections": [
+        "Replace the inaccurate ACCEPTED donor label with ENERGY_INADMISSIBLE_DIAGNOSTIC_DONOR.",
+        "Report the donor energy defect of 4.2631266e-7 kNmm against the 1e-7 kNmm tolerance.",
+        "Identify dmax in the panel titles as the nodal maximum while the color scale represents element-mean damage.",
+        "Clarify that the apparent crack extension in panel (c) belongs to a rejected numerical trial, not an accepted fracture trajectory.",
+        "Label the reported reaction change as provisional until MPC-consistent generalized reaction recovery is verified."
+      ]
+    },
+    "FIG-ADAPTINC-R2-DIAG": {
+      "status": "VISUALLY_INSPECTED",
+      "verdict": "USEFUL_NEGATIVE_DIAGNOSTIC_WITH_MISSING_ACCEPTANCE_INFORMATION",
+      "positive_findings": [
+        "The first observed damage-threshold crossing is clearly marked.",
+        "The staggered update and final-state phase KKT residual are visually distinguished.",
+        "The final staggered update remains above its specified convergence threshold.",
+        "The final-state phase residual decreases below the registered phase tolerance."
+      ],
+      "required_corrections": [
+        "Mark all four ramp states as failing full admissibility.",
+        "Add an energy-defect-versus-displacement panel or an accompanying numerical table.",
+        "Add reaction, maximum damage and stored-energy histories across the 80 fixed-load staggered iterations.",
+        "Clearly identify the receiver as rejected despite the small reported final phase residual.",
+        "Remove the energy-balance-probes wording from the overall figure title unless the actual probe results are included."
+      ]
+    }
+  },
+  "scientific_interpretation": {
+    "established_progress": [
+      "R2 substantially improves final-state residual consistency relative to R1.",
+      "The current native restart guard remains fail-closed.",
+      "Damage-driven refinement can be generated without prescribing a future crack corridor.",
+      "The reported FIX-13 prolongation preserves the donor damage continuum to numerical precision.",
+      "The fixed-load receiver failure is now documented through an actual nonlinear iteration trace rather than a generic failure label."
+    ],
+    "not_established": [
+      "A fully admissible initial donor trajectory.",
+      "The first fully admissible causal damage-trigger crossing.",
+      "A qualified fixed-displacement receiver.",
+      "Correct generalized boundary reactions on the constrained receiver.",
+      "A unique root cause for the fixed-load damage growth.",
+      "Successful crack advancement following a qualified remeshing operation.",
+      "Multiple accepted adaptive remeshing cycles.",
+      "Native Abaqus adaptive increment performance."
+    ],
+    "important_hypothesis": "Element-average degradation on a parent element is generally not invariant under subdivision because the child elements evaluate different mean damage values. Consequently, exact damage-field prolongation can coexist with a changed discrete stiffness operator and substantial local strain redistribution. Combined with history transfer, this may contribute to the observed receiver behavior. This is a plausible hypothesis requiring a controlled operator-level comparison, not a proven explanation.",
+    "recommendation": "Do not concentrate on increasing the staggered iteration cap from 80 to a larger number. The recorded receiver already violates force and component-energy continuity, and the starting donor is not fully admissible. Additional nonlinear iterations alone cannot establish the missing qualification."
+  },
+  "thesis_usage": {
+    "classification": "PARTIAL_OFFLINE_METHOD_C_DIAGNOSTIC_WITH_UNQUALIFIED_DONOR_AND_REJECTED_RECEIVER",
+    "permitted_claim": "An offline damage-driven FIX-13 refinement experiment was investigated at the first observed damage-threshold crossing of a diagnostic loading trajectory. The initial transfer preserved the represented damage field, but the donor failed the registered energy criterion and the refined receiver failed fixed-load numerical acceptance. The trial was not committed as a successful remeshing operation.",
+    "prohibited_claims": [
+      "A fully admissible donor was obtained at 0.007800 mm.",
+      "The adaptive increment extension has been physically validated.",
+      "The receiver failure is caused exclusively by insufficient nonlinear iterations.",
+      "The reported 14.49 percent reaction reduction is independently established physical crack propagation.",
+      "The original R1 terminal energy failure has been resolved.",
+      "The complete Method C adaptive remeshing workflow has been demonstrated."
+    ],
+    "recommended_evidence_value": "The R2 experiment is useful for explaining why exact state interpolation alone is insufficient to guarantee equilibrium and admissible continuation on a refined phase-field mesh."
+  },
+  "native_campaign_assessment": {
+    "eligible_for_immediate_submission_count": 0,
+    "confirmed_submitted_lane_b_jobs": 0,
+    "maximum_new_pbs_submissions_authorized_by_this_review": 0,
+    "operations": [
+      {
+        "operation_id": "EXP-01",
+        "decision": "BLOCKED",
+        "reason": "Native Case 1 donor 1429337 qualification remains unverified, the offline donor qualification and receiver reaction-accounting defects remain unresolved, and EXP_V5_R1 restart parity is unqualified."
+      },
+      {
+        "operation_id": "EXP-02",
+        "decision": "BLOCKED",
+        "reason": "A fully admissible EXP_V5_R1 Case 2 donor and applicable restart parity remain unavailable."
+      },
+      {
+        "operation_id": "EXP-03",
+        "decision": "BLOCKED",
+        "reason": "The canonical seven-hole EXP_V5_R1 deck, admissible donor, topology-aware refinement adapter and applicable restart parity remain unqualified."
+      },
+      {
+        "operation_id": "EXP-04",
+        "decision": "BLOCKED",
+        "reason": "Shares the Case 1 donor and applicable native restart dependencies."
+      }
+    ],
+    "release_strategy": "Lane B should prioritize the minimum qualified Case 1 operation, but native submission cannot be justified merely by the passing software tests. Lane A remains independent and must not be suspended because of the experimental R2 failure."
+  },
+  "master_goal_status": "OPEN",
+  "master_goal_acceptance_evidence": {
+    "genuine_sparse_offline_finite_element_computation": "SOURCE_LEVEL_VERIFIED_WITH_REPORTED_RUNTIME_EVIDENCE",
+    "final_state_mechanical_phase_reassembly": "SUBSTANTIALLY_CORRECTED",
+    "native_restart_fail_closed_guard": "ESTABLISHED_FOR_EMPTY_ALLOWLIST",
+    "fully_admissible_donor": "MISSING",
+    "causal_damage_trigger": "OBSERVED_ON_UNQUALIFIED_DIAGNOSTIC_TRAJECTORY",
+    "continuum_damage_preserving_prolongation": "REPORTED_CERTIFIED",
+    "fixed_load_receiver_equilibrium_and_continuity": "FAILED",
+    "qualified_forward_crack_propagation": "MISSING",
+    "multiple_accepted_remesh_transfer_cycles": "MISSING",
+    "native_restart_parity": "UNQUALIFIED",
+    "native_adaptive_increment_campaign": "NOT_SUBMITTED",
+    "validated_normal_vs_adaptive_efficiency_comparison": "MISSING",
+    "master_goal_completion": false
+  },
+  "next_instruction_to_antigravity": "Preserve R2 commit f5842c4e28e74aaa4c91af698f0080937ffe37d7 and its authentic negative numerical evidence. Immediately correct the research classification: all four R2 ramp advances failed the registered energy gate, and the state at 0.007800 mm must not be identified as a fully admissible donor. The figure label ACCEPTED must be withdrawn. Do not repeat the four-strategy campaign or perform another broad controller redesign. The owner-directed code finalisation deadline of 15 December 2026 has passed; further experimental changes require applicable existing owner authorization, and this review does not extend the research deadline. If isolated experimental corrections remain authorized, perform one bounded Case 1 R3 donor-qualification and MPC reaction-accounting diagnostic. First correct the donor ramp to enforce every existing registered criterion before committing any state. Explicitly separate permissive exploratory ramps from qualified donor generation. Correct chronological external-work integration so that only the finally successful internal subdivision pass contributes to accepted work. Preserve complete attempted-pass records for cost accounting. Independently validate the reaction recovery through the existing MPC reduction using an analytical hanging-node patch and the receiver's actual constrained generalized forces. Do not rescale reactions. Verify the actual trial obstacle before updating the committed obstacle. Add targeted regression tests for discarded subdivision branches, energy-rejected donor rollback, reaction recovery and exact trial-obstacle auditing. Reexecute the existing twenty-six regression tests. Then attempt one fully audited virgin-ramp reconstruction using the existing experimental increment bounds and strict unchanged energy tolerance. Stop at the first fully admissible accepted state satisfying the causal trigger, or at a classified failure. Allow at most 500 controller history events, twenty consecutive rejected trials, and a total local wall-time budget of 45 minutes for the entire operation. If a fully admissible trigger-crossing donor cannot be obtained, terminate the physical diagnostic without attempting another qualified FIX-13 remesh. If it is obtained within the budget, prepare at most one FIX-13 receiver, first evaluating damage prolongation, element-level stiffness changes, parent-child history, receiver POS_M and fixed-damage mechanical reconstruction. Determine whether the history discrepancy and reaction imbalance remain. Attempt at most one fixed-displacement coupled re-equilibration using the existing registered tolerances and the existing 80-iteration limit. Accept only if every gate passes. Do not initiate forward propagation in this diagnostic unless a separate future operation is authorized. Publish complete replayable state artifacts, raw residual and energy ledgers, chronological accepted work, before-and-after rollback digests, corrected plots and exact evidence hashes. If no admissible donor or receiver can be established, preserve the failure as the final result of this bounded operation rather than launching another automatic correction cycle. Run zero new PBS submissions and zero automatic native retries. Preserve CE8D5EDC, EXP_V5_R1, FIX-13, F1852, H15, HOLD_AT_V3, the live execution controller and jobs 1424916, 1429182, 1429183 and 1429337. Keep native EXP-01 through EXP-04 blocked. Lane A may continue its independently authorized investigation and read-only recovery of existing B45K and donor evidence without waiting for Lane B. If the owner research freeze prohibits R3 modifications, perform no new development or simulation, preserve R2 and this review, correct the manuscript classification through the separately authorized thesis revision workflow, and report the exact blocked status.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The current early-trigger donor is energy-inadmissible, the receiver's reported global reaction imbalance is unresolved, and chronological work accounting can include discarded internal branches. Exact damage prolongation therefore does not yet establish a qualified fixed-load receiver or identify the primary mechanism of damage growth.",
+    "expected_numerical_result": "One bounded reproducible Case 1 diagnostic with strictly enforced donor admissibility, transaction-consistent internal work, independently verified MPC reaction recovery and complete state provenance. Obtain one fully admissible causal-trigger donor and at most one qualified receiver attempt, or terminate with an exact reproducible failure classification. Preserve all registered thresholds and execute zero new PBS submissions.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "execution_authorization": {
+    "review_authorizes_hpc": false,
+    "review_authorizes_native_restart": false,
+    "review_authorizes_production_changes": false,
+    "review_extends_owner_research_deadline": false,
+    "maximum_new_pbs_submissions": 0,
+    "maximum_automatic_hpc_retries": 0,
+    "maximum_offline_wall_time_minutes": 45,
+    "maximum_controller_history_events": 500,
+    "maximum_consecutive_rejected_trials": 20,
+    "maximum_qualified_donor_ramp_reconstructions": 1,
+    "maximum_receiver_transactions": 1,
+    "maximum_receiver_staggered_iterations": 80,
+    "maximum_forward_advances_after_receiver": 0,
+    "offline_scope": "ONE_ISOLATED_CASE1_DIAGNOSTIC_SUBJECT_TO_EXISTING_OWNER_AUTHORIZATION",
+    "protected_assets_must_remain_unchanged": true,
+    "lane_a_and_lane_b_must_remain_independent": true,
+    "native_campaign_requires_separate_independent_release": true
+  },
+  "review_limitations": {
+    "independent_commit_retrieval_performed": true,
+    "independent_source_inspection_performed": true,
+    "committed_diagnostic_json_inspected": true,
+    "both_R2_figures_visually_inspected": true,
+    "derived_energy_and_reaction_quantities_recalculated": true,
+    "independent_regression_execution_performed": false,
+    "independent_full_solver_replay_performed": false,
+    "independent_artifact_sha256_recomputation_performed": false,
+    "full_serialized_state_reconstruction_performed": false,
+    "native_UEL_constitutive_parity_independently_established": false,
+    "live_scheduler_inspection_performed": false,
+    "authoritative_policy_byte_hash_recomputation_performed": false,
+    "decision_basis": "The rejection is based on directly inspected source behavior and committed numerical evidence, particularly the explicit donor energy-gate exception and the reported receiver reaction imbalance. It does not rely on an assumption that all failed numerical experiments are scientifically invalid.",
+    "reviewer_decision_on_scope": "A narrowly bounded donor and reaction-accounting diagnosis is prioritized instead of another full adaptive-increment campaign because these unresolved prerequisites prevent meaningful interpretation of further receiver experiments.",
+    "important_scope_distinction": "R2 is valuable negative research evidence and represents substantive software progress. Rejecting complete numerical qualification does not justify discarding the experiment, suppressing its results or unnecessarily expanding the thesis development scope."
+  },
+  "finished": true
+}
