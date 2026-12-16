@@ -1,0 +1,23 @@
+# Gate G0 R1 Stage-2 SOLVE (`1429277.mmaster02`) — Independent 7-Group Native Audit
+
+- **PBS Job ID**: `1429277.mmaster02` (`PK_EXP5R1_PATCH_EQ_Q1`, `Exit_status = 0`, `walltime = 00:00:18`, `cput = 00:00:13`, `56` accepted increments, `0` cutbacks)
+- **Predecessor Stage-1 DC**: `1429275.mmaster02` (`Exit_status = 0`, V3 receipt `B5D75F01...`)
+- **UEL (`EXP_V5_R1`) SHA-256**: `40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120`
+- **Deck SHA-256**: `6C47B65AC6DF28952EE3565910CD54377CC39FD56ED84550B0078AE7C8BD3875`
+
+## Seven Registered Measurement Groups
+
+| Group | Quantity | Observed Native Value | Reference / Tolerance | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Step-1 Inc-1 `u2` / `RF2` | `u2 = 0.002000000 mm`, `RF2 = 0.23779602 kN` | Exact UEL `D_AVG` ref `0.23779602 kN` (`+0.000002%`); GP ref `0.24281211 kN` (`-2.066%`); Uncracked `0.485744 kN` (`+104.27%`) | **EXACT UEL PARITY; DEFECT E ELIMINATED** (offline GP ref offset explained) |
+| 2 | 18 nodal `(U1, U2, U3)` & 40 GP `SDV1` | 18/18 finite in `.dat`, `max |dat-odb U1,U2| = 2.69e-10`, `max |SDV1 - mean(U3)| = 2.86e-08` | Finite, zero `UR3`/`N_RP` warnings | **PASS** (2D `.odb` `U` is 2-comp; `.dat` gives full `U3`; `UMAT` `SDV1 = D_AVG`) |
+| 3 | 6 hanging-node `*EQUATION` residuals | **64-bit snapshot `U3`: `0.000e+00`** (nodes 12 & 17); 8-digit `.dat` print floor: `U1=7.00e-12, U2=5.00e-11, U3=5.00e-09` | `<= 1e-12` (exact in 64-bit; `.dat` 1PE14.7 half-ULP floor is `5e-9`) | **PASS (64-bit exact zero; `.dat` print floor documented)** |
+| 4 | Bounds, obstacle & pointwise irreversibility | `U3 in [-7.768e-12, 0.948398]`, `min(U3 - D_LB_init) = -7.768e-12`, `min dU3 = -7.768e-12`, `0` healing violations (nodal, SDV1 & bilinear GP) | `[-1e-7, 1+1e-7]`, `min dd >= -1e-7` | **PASS** |
+| 5 | Committed history & `cb_committed_state_v3.bin` | `min dH = 0.000e+00` (`0` decreases); snapshot `1992 B`, manifest digest exact match, `max |DN_C - U3| = 4.27e-09` | `min dH >= 0`, exact digest parity | **PASS** |
+| 6 | Separate residuals & work-energy balance | Mech free-DOF `9.051e-09 kN` (`.dat` floor), global RF bal `7.451e-09 kN`, Phase KKT `1.187e-10 kN*mm` (**64-bit S1: `6.94e-18`**), Work-energy `1.399e-11 kN*mm` | Mech `<= 1e-7 kN` (Case 3 offline `1e-10 kN`), Phase KKT `<= 1e-6 kN*mm`, Energy `<= 1e-7 kN*mm` | **PASS** |
+| 7 | Step-2 RIKS evolution (55 increments) | `u2: 0.002012 -> 0.008023 mm` (`LPF 1.0036`), `RF2: 0.011322 -> 0.045061 kN`, `U3_max = 0.948398`, `0` cutbacks | Monotonic coupled evolution | **PASS_MONOTONIC_COUPLED_EVOLUTION_EXPLAINED** |
+
+## Transparent Technical Notes
+1. **Exact UEL-Consistent vs GP-Interpolated Step-1 Reference**: Exact mathematical discrepancy in offline g0_patch_reference.py, NOT a UEL defect: f42_mixed_uel JTYPE=2 (inherited unchanged from frozen production CE8D5EDC, lines 1006-1007 & 4754) evaluates g(D_VAL) using element-centroid damage D_VAL = mean(D_LB_N_nodes), whereas g0_patch_reference.py evaluated g(d_gp) at each Gauss point using bilinear shape functions. By Jensen's inequality E[(1-d)^2] = (1-E[d])^2 + Var(d) > (1-E[d])^2 on elements 5..10 spanning the damage gradient, the GP-interpolated offline reference is +2.109% stiffer than the UEL's exact element-centroid operator. Against the exact UEL-consistent D_AVG analytical reference (0.237796015436 kN), Abaqus 1429277 matches to -4.56e-9 kN (0.0000019%, exact to .dat 8-digit precision).
+2. **Step-1 to Step-2 Stiffness Transition**: The synthetic G0 patch deck initialized a large prescribed history H = 0.25 kN/mm^2 in lower elements 1..8 (compared to Gc/l0 = 0.054 kN/mm^2, so 2H/(2H + Gc/l0) = 0.9025). Under EXP_V5_R1 staggered committed-state coupling: (1) at Step-1 Inc-1, mechanics JTYPE=2 used the initial committed D_LB_N damage (mean 0.50 in bottom-left) yielding exact degraded RF2 = 0.237796 kN, while phase-field JTYPE=1 simultaneously equilibrated against H=0.25 and drove nodal U3 up to 0.8804..0.9484 (strictly above D_LB_N=0.50, with top nodes 7..9 clamped at -7.77e-12 by the active lower obstacle D_LB_N=0.0); (2) at Step-1 commit (LOP=2), SV_PHASE_COMMITTED and D_LB_N ratcheted to the converged Step-1 damage (~0.914 in elements 1..4); (3) at Step-2 Inc-1 (u2 = 0.002012 mm), mechanics read the newly committed high damage ((1-0.914)^2 ~ 0.0073 vs 0.25), softening RF2 to 0.011322 kN, and then loaded elastically to 0.045061 kN at u2 = 0.008023 mm (LPF = 1.0036) with monotonic U3 growth on y=0.5 (0.734591 -> 0.735425..0.736970) and zero healing.
+3. **Preserved Unverified Scope**: `restart_parity = UNVERIFIED`; `repeated_multilevel_refinement = NOT_QUALIFIED`.

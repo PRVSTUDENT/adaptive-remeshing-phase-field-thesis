@@ -1,0 +1,509 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-G0EXP5R1-20261216-002",
+  "task_id": "METHOD_C_CROSS_BENCHMARK_CBV2_G0_R1_STAGE1_PASS_AND_V9_UNLOCK",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "66efed75e65bde7b598fc566e756006998c731dd",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "APPROVE the successful native Stage-1 datacheck classification for job 1429275.mmaster02, the exact one-file V9 correction, and continuation toward the previously conditionally authorized Stage-2 solve. Independent inspection of the committed scheduler record, strict datacheck receipt, watchdog execution record, submission ledger and execution ledger confirms successful native datacheck with consistent package and reservation identities. All eight independently recomputed artifact hashes match the request. The original Fortran initialization failure has not recurred according to the committed native audit. The raw DAT, MSG, stdout and PBS submission log are not committed at the reviewed revision, so their detailed contents remain reported rather than independently verified. The V9 DAT-heading correction is justified because the strict datacheck receipt independently binds the job identity and DAT digest. The FINISHED-log correction is acceptable as a terminal-log format correction, but a warning-free FINISHED marker alone does not establish successful notification delivery. Preserve the existing notification requirements and confirm the authentic terminal evidence before recording the V3 receipt. Do not submit another datacheck. Proceed to the actual numerical Method C qualification without further speculative controller development.",
+  "subdecisions": {
+    "native_G0_R1_stage1_1429275": {
+      "decision": "APPROVE",
+      "classification": "SUCCESSFUL_NATIVE_DATACHECK",
+      "scheduler_terminal_status_verified": true,
+      "strict_datacheck_receipt_verified": true,
+      "watchdog_execution_record_verified": true,
+      "submission_identity_verified": true,
+      "reservation_identity_verified": true,
+      "G0_R1_L02_audit_artifact_verified": true,
+      "G0_R1_L02_underlying_raw_artifacts_independently_verified": false,
+      "obstacle_authentication": "REPORTED_PASS_IN_HASH_VERIFIED_NATIVE_AUDIT",
+      "previous_Fortran_EOF_abort": "REPORTED_ABSENT",
+      "previous_UR3_warning": "REPORTED_ABSENT",
+      "previous_inactive_reference_point_DOF1_warning": "REPORTED_ABSENT",
+      "accepted_solution_increments": 0,
+      "native_numerical_fracture_validation": false,
+      "new_datacheck_submission_required": false,
+      "reason": "The scheduler, strict producer receipt, execution record and controller ledgers consistently establish successful native datacheck. The experiment has progressed beyond the previous runtime initialization failure, but no accepted numerical solution increments exist."
+    },
+    "one_file_V9_trust_root_deployment": {
+      "decision": "APPROVE",
+      "deployment_authorized": true,
+      "authorized_changed_file_count": 1,
+      "target": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+      "DAT_heading_correction": "ACCEPTED",
+      "FINISHED_terminal_log_format_correction": "ACCEPTED_WITH_EXISTING_NOTIFICATION_REQUIREMENTS_PRESERVED",
+      "conditions": [
+        "Verify actual live V8 target hash before replacement.",
+        "Deploy only the exact independently verified V9 candidate.",
+        "Verify the deployed after-hash.",
+        "Preserve the other five previously approved controller files.",
+        "Do not interpret the absence of a notification warning as independent proof of successful external message delivery.",
+        "Use the genuine harvested Stage-1 artifacts and preserve their original bytes.",
+        "Do not construct or modify a notification log to satisfy the receipt consumer.",
+        "Retain the original execution, submission and reservation records."
+      ],
+      "reason": "The changes are limited to two observed native output-format mismatches. The full DAT digest, strict producer receipt, manifest, job, scheduler, watchdog and reservation checks remain present. No numerical formulation changes are introduced."
+    },
+    "stage2_native_solve": {
+      "decision": "APPROVE",
+      "previous_conditional_authorization_preserved": true,
+      "immediate_unconditional_submission_authorized": false,
+      "conditionally_authorized_new_pbs_submissions": 1,
+      "job": "PK_EXP5R1_PATCH_EQ_Q1",
+      "reason": "Successful Stage-1 datacheck justifies proceeding to the previously reviewed numerical experiment after authentic terminal receipt recording, notification evidence confirmation and successful live Stage-2 preflight. There is no scientific justification for repeating the successful datacheck."
+    }
+  },
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Native scheduler terminal record",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/66efed75e65bde7b598fc566e756006998c731dd/results/validation/cross_benchmark_resolution_v2/native_g0_r1_1429275_dc_evidence/qstat_xf_1429275.txt",
+      "sha256_independently_recomputed": "CF0CD9D0C4F0CA29C1B5F513FBA835C12BFAD640FBC55D6F6B1E9F35CC741E91",
+      "observed_values": {
+        "pbs_job_id": "1429275.mmaster02",
+        "job_name": "PK_EXP5R1_PATCH_EQ_Q1_DC",
+        "job_state": "F",
+        "exit_status": 0,
+        "walltime": "00:00:17",
+        "cpu_time": "00:00:11",
+        "cpu_count": 1,
+        "requested_memory": "16gb",
+        "requested_walltime": "01:00:00",
+        "run_count": 1,
+        "submission_queue": "entry_imfdfkmq",
+        "execution_queue": "normal_imfdfkmq"
+      },
+      "finding": "The registered corrective datacheck completed successfully after one native execution."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Strict native datacheck producer receipt",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/66efed75e65bde7b598fc566e756006998c731dd/results/validation/cross_benchmark_resolution_v2/native_g0_r1_1429275_dc_evidence/G0_EXP5_DATACHECK_RECEIPT.json",
+      "sha256_independently_recomputed": "8E121FBBBFDE46DE94A617624DC4410B8D28C1AD33FC40E1CF0A5461185775EE",
+      "observed_values": {
+        "schema": "PKG312_R2_N2_DATACHECK_RECEIPT_V1",
+        "passed": true,
+        "dc_rc": 0,
+        "solver_process_exited": true,
+        "timed_out_reason": null,
+        "pbs_job_id": "1429275.mmaster02",
+        "reservation_id": "RES-M1G0-EXP5R1-PATCH-DC-0001",
+        "attempt_id": "pk_exp5r1_patch_eq_q1_dc_1429275.mmaster02",
+        "manifest_sha256": "D968CD3C3E9630F820A3417F3AFA3F9781C0A24C690A744E73E0E7569CD503CF",
+        "inp_sha256": "6C47B65AC6DF28952EE3565910CD54377CC39FD56ED84550B0078AE7C8BD3875",
+        "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+        "dat_sha256": "D9D782698F4EB3579582B93668BC4759983766545F3B058B555F07684987C745",
+        "reasons": []
+      },
+      "finding": "The genuine producer receipt binds the successful datacheck to the exact approved EXP_V5_R1 source, deck, manifest, reservation, PBS identity and attempt directory."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Native watchdog execution record",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/66efed75e65bde7b598fc566e756006998c731dd/results/validation/cross_benchmark_resolution_v2/native_g0_r1_1429275_dc_evidence/PK_EXP5R1_PATCH_EQ_Q1_DC_exec_record.json",
+      "sha256_independently_recomputed": "BD461F6D0406C6EA7B7115B225B43D5CBADD2F3EFFB7DFD837F1ED1D6AB54FB5",
+      "observed_values": {
+        "returncode": 0,
+        "solver_process_exited": true,
+        "descendants_verified_dead": true,
+        "timed_out_reason": null,
+        "wall_s": 14.004287004470825,
+        "unique_accepted_increments_observed": 0,
+        "stdout_sha256": "79D6060FDE1480F213B9BC4DC08A9D4713EB1B8F591CD7211C82C84871DFC096"
+      },
+      "finding": "The recomputed execution-record digest matches the strict datacheck receipt. The record establishes normal process completion but explicitly contains zero accepted solution increments."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Stage-1 warning and obstacle initialization audit",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/66efed75e65bde7b598fc566e756006998c731dd/results/validation/cross_benchmark_resolution_v2/native_g0_r1_1429275_dc_evidence/G0_R1_STAGE1_1429275_AUDIT.json",
+      "sha256_independently_recomputed": "B7C4857863773D3B38F6F2406BF723B5B74FAAC6E615FFAFB39FC3A4E03B57F0",
+      "reported_audit_values": {
+        "dc_complete_banner": true,
+        "obstacle_authenticated_in_msg": true,
+        "forrtl_error_absent": true,
+        "ur3_warning_absent": true,
+        "nrp_dof1_warning_absent": true,
+        "all_g0_r1_l02_conditions_passed": true,
+        "remaining_DAT_warning_count": 5
+      },
+      "qualification": "The audit artifact itself was independently retrieved and hashed. The underlying DAT and MSG files were unavailable at the reviewed GitHub paths. Their detailed contents were not independently inspected. The run must not be described as completely warning-free."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Stage-1 evidence harvesting and audit implementation",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/66efed75e65bde7b598fc566e756006998c731dd/results/validation/cross_benchmark_resolution_v2/harvest_g0_r1_stage1_1429275.py",
+      "finding": "The script harvests the exact registered attempt artifacts, preserves their binary contents, computes SHA-256 digests, parses the scheduler terminal record and explicitly checks obstacle authentication, datacheck completion and the previously identified output and runtime defects."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Controller submission ledger",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/66efed75e65bde7b598fc566e756006998c731dd/project_coordination/MODE1_BATCH_SUBMISSIONS.json",
+      "finding": "The exact Stage-1 manifest binds job PK_EXP5R1_PATCH_EQ_Q1_DC to PBS 1429275.mmaster02, controller reservation RES-M1C3-N2-D968CD3C3E96-PK_EXP5R1_PATCH_EQ_Q1_DC and command digest 6a62507f69e33783e0721b037eb2bafbada2076f6173e34aea05eb4ac132b4fc."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Controller execution ledger",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/66efed75e65bde7b598fc566e756006998c731dd/project_coordination/MODE1_EXECUTION_LEDGER.json",
+      "finding": "The Stage-1 G0 reservation and batch reservation agree with the submission ledger. The registered Stage-1 attempt count is one. No R1 Stage-2 reservation or recorded authenticated R1 Stage-1 terminal receipt was present in the inspected G0 ledger entries."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "V9 trust-root candidate",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/66efed75e65bde7b598fc566e756006998c731dd/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py",
+      "sha256_independently_recomputed": "77C04B8141DA175407C6477BC5FDDBDF3BDAC4DA199FF1E2B4C608BB48914C7C",
+      "finding": "The candidate retains the strict successful datacheck, manifest, job, attempt, reservation, watchdog and DAT digest bindings. It removes only the redundant requirement that the DAT heading contain the CLI datacheck job suffix and adds an alternative terminal-log format."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "V9 source patch",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/66efed75e65bde7b598fc566e756006998c731dd/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py.patch",
+      "sha256_independently_recomputed": "4572DC324F287B0D994D2A6674461F9B8380ECFB804C2D3C57F9C5F807A69376",
+      "finding": "Both changes directly correspond to the reported native artifact-format mismatches. No constitutive, mesh, numerical threshold or solver-control changes occur."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "V9 deployment summary",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/66efed75e65bde7b598fc566e756006998c731dd/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/CANDIDATE_SUMMARY.json",
+      "sha256_independently_recomputed": "437842BDAF61D33077857ECDDE19D90A573FD466612E14FB011E3953282E158A",
+      "finding": "The proposed deployment scope contains exactly one file. The candidate and committed V8 baseline hashes independently match."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "V9 regression test source",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/66efed75e65bde7b598fc566e756006998c731dd/results/validation/cross_benchmark_resolution_v2/tests/test_g0_exp5_controller_closure.py",
+      "finding": "The added test exercises the actual terminal receipt consumer with a heading-only DAT and a FINISHED-format PBS log. A warning-bearing FINISHED-format log is rejected.",
+      "qualification": "The test uses constructed fixtures rather than the actual native DAT and PBS log. The reported ten-test execution was not independently rerun."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Existing notification helper",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/66efed75e65bde7b598fc566e756006998c731dd/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_hanging_patch_q1/dc/job_notifications.sh",
+      "finding": "The notification helper invokes the terminal notification functions through an EXIT trap. However, Telegram transport failures may return without a warning, and notification failures can be suppressed by the caller. Email sending also suppresses failures. Therefore, a FINISHED marker with no WARNING lines supports terminal execution evidence but does not independently establish external notification delivery."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Stage-1 live preflight proof",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/66efed75e65bde7b598fc566e756006998c731dd/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_hanging_patch_q1/dc/G0_R1_STAGE1_LIVE_PREFLIGHT_PROOF.json",
+      "finding": "The artifact records passed=true, BOOTSTRAP_READY, matching package hashes, queue access, compiler qualification and notification prerequisites. It explicitly records compute_node_delivery=UNRESOLVED."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "artifact": "V9 regression execution",
+      "finding": "Ten tests passed in 83.79 seconds with zero reported failures. The source was inspected, but the complete execution was not independently reproduced."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "artifact": "Current scheduler preservation",
+      "finding": "B45K job 1429182.mmaster02 reportedly remains running with 97 percent CPU utilization. RC03 R3 datacheck 1429183.mmaster02 reportedly completed successfully. No independent live scheduler query was performed."
+    }
+  ],
+  "independent_hash_verification": {
+    "method": "Independent SHA-256 recomputation over commit-pinned UTF-8 repository contents with original line endings preserved. The hash implementation was checked against the standard SHA-256 abc test vector.",
+    "verified_artifact_count": 8,
+    "all_recomputed_hashes_match_request": true,
+    "verified_hashes": {
+      "V9_candidate": "77C04B8141DA175407C6477BC5FDDBDF3BDAC4DA199FF1E2B4C608BB48914C7C",
+      "V8_committed_target": "3BBBA2D27C91C15118F0980549E80EB3778EB7A6B7727477C812028AC3F5A43A",
+      "V9_patch": "4572DC324F287B0D994D2A6674461F9B8380ECFB804C2D3C57F9C5F807A69376",
+      "V9_candidate_summary": "437842BDAF61D33077857ECDDE19D90A573FD466612E14FB011E3953282E158A",
+      "stage1_audit": "B7C4857863773D3B38F6F2406BF723B5B74FAAC6E615FFAFB39FC3A4E03B57F0",
+      "stage1_guard_receipt": "8E121FBBBFDE46DE94A617624DC4410B8D28C1AD33FC40E1CF0A5461185775EE",
+      "stage1_exec_record": "BD461F6D0406C6EA7B7115B225B43D5CBADD2F3EFFB7DFD837F1ED1D6AB54FB5",
+      "stage1_qstat_record": "CF0CD9D0C4F0CA29C1B5F513FBA835C12BFAD640FBC55D6F6B1E9F35CC741E91"
+    },
+    "raw_DAT_MSG_stdout_and_PBS_log_independently_hashed": false,
+    "actual_live_working_tree_independently_verified": false
+  },
+  "blocking_findings": [],
+  "mandatory_prerelease_checks": [
+    {
+      "id": "G0-R1-PRE01",
+      "classification": "RAW_NATIVE_ARTIFACT_VERIFICATION",
+      "finding": "The underlying native DAT, MSG, stdout and PBS log are absent from the reviewed commit.",
+      "required_action": "Verify the preserved local or remote original bytes against the registered audit and producer-receipt hashes. Confirm the original heading, datacheck completion banner, obstacle authentication and absence of the previously identified fatal errors and invalid DOF warnings before recording the V3 terminal receipt.",
+      "new_HPC_submission_required": false
+    },
+    {
+      "id": "G0-R1-PRE02",
+      "classification": "EXISTING_NOTIFICATION_REQUIREMENT",
+      "finding": "A warning-free FINISHED marker cannot establish successful notification delivery because the existing helper can suppress notification transport errors. The preflight proof explicitly leaves compute-node delivery unresolved.",
+      "required_action": "Preserve the existing notification contract. Corroborate the terminal event using genuine available notification evidence for PBS 1429275.mmaster02. Inspect the complete original PBS log for both notification warnings and errors. If actual completion notification evidence is available, retain it as the preferred terminal notification input. Do not mark an unobserved external delivery as verified.",
+      "new_controller_development_requested": false,
+      "new_HPC_submission_required": false
+    }
+  ],
+  "scientific_warning_inventory": {
+    "reported_warnings": [
+      {
+        "warning": "THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS",
+        "occurrences": 4,
+        "disposition": "Retain and document. Verify actual companion-element SDV output and nodal U3 during the native solve. Do not infer field availability from input requests."
+      },
+      {
+        "warning": "THE NLGEOM FLAG SHOULD BE ACTIVATED FOR THE RIKS STEP",
+        "occurrences": 1,
+        "disposition": "Retain the registered small-strain experiment. This advisory does not establish a numerical failure. Do not change NLGEOM or RIKS settings merely to suppress the warning."
+      }
+    ],
+    "previous_targeted_warnings_reportedly_resolved": true,
+    "completely_warning_free_datacheck": false,
+    "constitutive_changes_required_by_this_review": false
+  },
+  "execution_limits": {
+    "authorized_changed_deployment_files": 1,
+    "deployment_target": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+    "required_before_sha256": "3BBBA2D27C91C15118F0980549E80EB3778EB7A6B7727477C812028AC3F5A43A",
+    "required_after_sha256": "77C04B8141DA175407C6477BC5FDDBDF3BDAC4DA199FF1E2B4C608BB48914C7C",
+    "historical_failed_G0_stage1_submissions": 1,
+    "successful_R1_stage1_submissions": 1,
+    "new_stage1_submissions_authorized": 0,
+    "remaining_conditionally_authorized_stage2_submissions": 1,
+    "additional_PBS_allowance_granted_by_this_review": 0,
+    "stage1": {
+      "job": "PK_EXP5R1_PATCH_EQ_Q1_DC",
+      "pbs_job_id": "1429275.mmaster02",
+      "reservation_id": "RES-M1G0-EXP5R1-PATCH-DC-0001",
+      "status": "NATIVE_DATACHECK_COMPLETE",
+      "reservation_consumed": true,
+      "resubmission_authorized": false
+    },
+    "stage2": {
+      "job": "PK_EXP5R1_PATCH_EQ_Q1",
+      "reservation_id": "RES-M1G0-EXP5R1-PATCH-SOLVE-0001",
+      "manifest_sha256": "B32504E21E981D44D415C65B8711C65B200C31DE022EDC20637D6E59B4C62B1E",
+      "pbs_sha256": "799FEEDA7742506931266A03F886D7B86FEF5E5D5DD9BAC459F1733D3A449110",
+      "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+      "deck_sha256": "6C47B65AC6DF28952EE3565910CD54377CC39FD56ED84550B0078AE7C8BD3875",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "01:00:00",
+      "queue": "entry_imfdfkmq",
+      "max_submissions": 1,
+      "retries": 0,
+      "release_status": "CONDITIONALLY_AUTHORIZED_UNDER_PREDECESSOR_REVIEW_001",
+      "mandatory_release_conditions": [
+        "Exact one-file V9 deployment verified.",
+        "Original successful Stage-1 native artifacts rehashed and inspected.",
+        "Existing notification requirements satisfied without manufactured evidence.",
+        "Authentic R1-specific V3 terminal receipt recorded once.",
+        "Canonical receipt and DAT digests preserved during transport.",
+        "Actual Stage-2 live preflight returns PASS.",
+        "All existing resource, dependency, notification and once-only checks pass."
+      ]
+    },
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "direct_qsub_authorized": false,
+    "automatic_retries_authorized": false,
+    "smp_authorized": false,
+    "mpi_authorized": false,
+    "additional_benchmark_submissions_authorized": false,
+    "speculative_controller_development_authorized": false
+  },
+  "required_native_numerical_results": [
+    {
+      "measurement": "Initial degraded mechanical stiffness",
+      "step": 1,
+      "accepted_increment": 1,
+      "prescribed_u2_mm": 0.002,
+      "u2_tolerance_mm": 1e-9,
+      "degraded_reference_rf2_kN": 0.24281210812125065,
+      "uncracked_counter_reference_rf2_kN": 0.4857441361603714,
+      "acceptance_interval_kN": [
+        0.24038398704003813,
+        0.24524022920246316
+      ],
+      "status": "PENDING_NATIVE_MEASUREMENT",
+      "scientific_purpose": "Verify that initialization of transferred damage prevents artificial stiffness recovery during the first mechanical evaluation."
+    },
+    {
+      "measurement": "Native displacement and phase-field consistency",
+      "physical_node_count": 18,
+      "physical_element_count": 10,
+      "integration_point_count": 40,
+      "required_nodal_components": [
+        "U1",
+        "U2",
+        "U3"
+      ],
+      "required_integration_point_field": "SDV1",
+      "procedure": "Extract actual nodal U3 and compare every corresponding integration-point phase-field value against Q4 shape-function interpolation. Do not substitute arithmetic element averages for integration-point interpolation.",
+      "status": "PENDING_NATIVE_MEASUREMENT"
+    },
+    {
+      "measurement": "Hanging-node compatibility",
+      "hanging_node_count": 2,
+      "equation_count": 6,
+      "midnodes": [
+        12,
+        17
+      ],
+      "acceptance_tolerance": 1e-12,
+      "status": "PENDING_NATIVE_MEASUREMENT"
+    },
+    {
+      "measurement": "Damage admissibility and irreversibility",
+      "damage_bounds_tolerance": 1e-7,
+      "no_healing_tolerance": 1e-7,
+      "minimum_committed_history_difference_tolerance": -1e-12,
+      "procedure": "Audit every available accepted increment at corresponding physical nodal and integration-point locations. Distinguish committed history from trial history.",
+      "status": "PENDING_NATIVE_MEASUREMENT"
+    },
+    {
+      "measurement": "Constrained numerical equilibrium",
+      "native_mechanical_residual_tolerance_kN": 1e-7,
+      "constrained_phase_stationarity_tolerance_kNmm": 1e-6,
+      "procedure": "Evaluate mechanical equilibrium and phase-field stationarity separately using the registered constraint-aware formulation. Do not infer equilibrium solely from solver termination.",
+      "status": "PENDING_NATIVE_MEASUREMENT"
+    },
+    {
+      "measurement": "Energy admissibility",
+      "energy_balance_tolerance_kNmm": 1e-7,
+      "force_continuity_max_percent": 5.0,
+      "energy_continuity_max_percent": 5.0,
+      "procedure": "Evaluate applicable energy components, external work, energy balance and continuity as distinct quantities. Do not apply a remesh-transition criterion to a stage where no remeshing occurred. Record unavailable quantities as MISSING.",
+      "status": "PENDING_NATIVE_MEASUREMENT"
+    },
+    {
+      "measurement": "Forward phase-field evolution",
+      "step": 2,
+      "procedure": "Inspect actual RIKS evolution, accepted increments, load parameter, boundary displacement, damage evolution, committed history and convergence diagnostics. Distinguish phase-field evolution in this prescribed-damage patch from genuine crack propagation after adaptive remeshing.",
+      "status": "PENDING_NATIVE_MEASUREMENT"
+    }
+  ],
+  "scientific_status": {
+    "original_EXP_V5_runtime_initialization_failure": "ESTABLISHED",
+    "EXP_V5_R1_corrected_native_datacheck": "PASS",
+    "EXP_V5_R1_obstacle_initialization": "REPORTED_PASS_SUPPORTED_BY_COMMITTED_NATIVE_AUDIT",
+    "EXP_V5_R1_native_numerical_solution": "PENDING",
+    "native_initial_degraded_stiffness": "UNVERIFIED",
+    "native_U3_output": "UNVERIFIED",
+    "native_damage_irreversibility": "UNVERIFIED",
+    "native_hanging_node_compatibility": "UNVERIFIED",
+    "native_constrained_equilibrium": "UNVERIFIED",
+    "native_energy_balance": "UNVERIFIED",
+    "native_restart_parity": "UNVERIFIED",
+    "FIX13_single_level_offline_prolongation": "PREVIOUSLY_QUALIFIED",
+    "repeated_multilevel_refinement": "NOT_QUALIFIED",
+    "coarsening": "NOT_QUALIFIED",
+    "complete_adaptive_remesh_and_continue_cycle": "NOT_ESTABLISHED_BY_THIS_REVIEW",
+    "master_goal_status": "OPEN"
+  },
+  "thesis_reporting_update": {
+    "scope": "Scientific status correction for the existing Method C thesis manuscript.",
+    "new_verified_statement": "Following correction of the Fortran obstacle initialization failure, the EXP_V5_R1 implementation successfully completed a native Abaqus/Standard datacheck on the prescribed-damage hanging-node diagnostic. The associated execution record contains zero accepted solution increments; therefore, degraded stiffness, constrained equilibrium, damage irreversibility and subsequent phase-field evolution remain subject to numerical solve verification.",
+    "do_not_claim": [
+      "Successful native G0 numerical solve.",
+      "Measured reaction force of 0.24281210812125065 kN.",
+      "Complete elimination of damage healing.",
+      "Successful native displacement and phase-field prolongation.",
+      "Complete Method C validation.",
+      "New equal-accuracy computational speedup.",
+      "Completely warning-free Abaqus execution."
+    ],
+    "reporting_instruction": "Update the scientific status of the G0 diagnostic in Chapter 4 and its provenance in Appendix B when revising the thesis. Keep the one-file controller correction and operational details out of the main scientific narrative."
+  },
+  "preservation_requirements": {
+    "production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v4_sha256": "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4",
+    "original_exp_v5_sha256": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+    "corrected_exp_v5_r1_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "corrected_exp_v5_r1_anchor_sha256": "4668DEFBD1526933F579FEDD738249AECDB662019293216A3D0B80C79824702F",
+    "n2_execution_guard_sha256": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+    "protected_jobs": [
+      "1424916",
+      "1429182.mmaster02",
+      "1429183.mmaster02",
+      "1429252.mmaster02",
+      "1429275.mmaster02"
+    ],
+    "preserve_other_live_controller_files": [
+      "scripts/hpc/preflight_package49_authorization.py",
+      "scripts/hpc/Submit-Mode1Batch.ps1",
+      ".agents/scripts/Invoke-GuardedSsh.ps1",
+      "scripts/hpc/mode1_execution_gate.py",
+      "scripts/hpc/Invoke-Mode1Execution.ps1"
+    ],
+    "preserve_baselines": [
+      "B45K_V6",
+      "RC03_V4_R3",
+      "H15",
+      "F1852",
+      "HISTORICAL_G0_FAILED_ATTEMPT",
+      "G0_R1_SUCCESSFUL_DATACHECK"
+    ],
+    "p0_case1": "DEFERRED_PENDING_NATIVE_G0_R1_NUMERICAL_REVIEW",
+    "p1_case2": "DEFERRED",
+    "p2_case4_seven_hole": "DEFERRED",
+    "threshold_changes_authorized": false,
+    "constitutive_changes_authorized": false,
+    "mesh_changes_authorized": false
+  },
+  "gaps": [
+    {
+      "status": "MISSING",
+      "description": "Independent inspection of the original native DAT, MSG, stdout and PBS terminal log. Their registered hashes and reported audit results are available, but the original files were not committed at the reviewed revision."
+    },
+    {
+      "status": "MISSING",
+      "description": "Independent confirmation of actual compute-node notification delivery. Warning absence alone is insufficient."
+    },
+    {
+      "status": "MISSING",
+      "description": "Actual V9 live deployment and authenticated R1-specific V3 terminal receipt."
+    },
+    {
+      "status": "MISSING",
+      "description": "Successful live Stage-2 preflight and native numerical solve."
+    },
+    {
+      "status": "MISSING",
+      "description": "All seven native numerical measurement groups and complete physically admissible adaptive fracture continuation."
+    }
+  ],
+  "instruction": "Accept the successful native R1 datacheck and deploy the exact approved one-file V9 correction. Do not repeat the successful datacheck. Preserve genuine terminal and notification evidence, record the authentic V3 receipt, and proceed with the previously conditionally authorized Stage-2 solve when the existing release conditions are satisfied. The scientific objective remains verification of the actual Method C numerical formulation, not further expansion of execution infrastructure.",
+  "next_instruction_to_antigravity": "Verify the live V8 trust-root hash 3BBBA2D27C91C15118F0980549E80EB3778EB7A6B7727477C812028AC3F5A43A and deploy only the V9 candidate 77C04B8141DA175407C6477BC5FDDBDF3BDAC4DA199FF1E2B4C608BB48914C7C. Preserve the other five controller files and every consumed reservation. Rehash and inspect the existing native 1429275 DAT, MSG, stdout and PBS log against the committed audit and strict producer receipt. Confirm the targeted G0-R1-L02 checks, actual obstacle authentication and original datacheck completion. Retain the five reported unrelated Abaqus warnings without changing the registered physical experiment. Corroborate the genuine terminal notification evidence under the existing contract; a FINISHED marker alone must not be represented as proof of external message delivery. Use existing evidence rather than generating another datacheck or developing another controller framework. Record the R1-specific V3 terminal receipt once through record_g0_stage1_outcome, using authentic original artifacts. Transport the unchanged receipt through the approved execution entrypoint and require matching canonical receipt and remote DAT digests. If all normal dependency, notification, resource and live preflight checks pass, submit PK_EXP5R1_PATCH_EQ_Q1 exactly once under RES-M1G0-EXP5R1-PATCH-SOLVE-0001, with one CPU, 16 GB and one hour, through scripts/hpc/Invoke-Mode1Execution.ps1. This consumes the remaining conditional Stage-2 allowance from review HND-C22R-G0EXP5R1-20261216-001; it is not an additional allowance. Extract all seven registered native numerical measurement groups. Publish authentic solver artifacts, accepted increment histories, reaction forces, nodal U3 and integration-point SDV1, six hanging-node residuals, damage bounds, irreversibility, committed history, separate mechanical and phase-field residuals, energy balance and Step-2 evolution. Preserve missing measurements explicitly. If a release prerequisite fails, preserve the exact failure without bypassing the gate. If the solve fails, identify its precise step, increment, magnitude and numerical mechanism; no automatic retry is authorized. Submit the native numerical outcome for independent scientific review. Following successful G0 qualification, the priority remains the actual Case 1 physically admissible donor-refinement-transfer-equilibrium-forward-propagation workflow. Do not divert into unrelated infrastructure or benchmark development.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The corrected EXP_V5_R1 implementation has successfully completed its native Stage-1 datacheck. It remains unknown whether the actual native numerical solution preserves the prescribed initial damage, degraded mechanical stiffness, hanging-node compatibility, committed history, phase-field admissibility, constrained equilibrium and energy balance during subsequent coupled evolution.",
+    "expected_numerical_result": "Complete the authenticated Stage-1 receipt and existing live preflight requirements, then execute the single remaining conditionally authorized native Stage-2 solve. Measure first-increment RF2 within 0.24038398704003813 to 0.24524022920246316 kN, finite nodal U3 and corresponding Q4-interpolated SDV1, six hanging-node residuals within 1e-12, no healing beyond 1e-7, and all registered mechanical, phase-field and energy checks. Establish the numerical evidence required for progression toward the actual adaptive Method C benchmark.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "completion_assessment": {
+    "native_R1_stage1_datacheck_completed": true,
+    "native_R1_stage1_exit_zero_verified": true,
+    "native_R1_strict_datacheck_receipt_verified": true,
+    "native_R1_watchdog_record_verified": true,
+    "native_R1_submission_and_reservation_verified": true,
+    "native_R1_L02_audit_hash_verified": true,
+    "native_R1_L02_raw_artifacts_independently_verified": false,
+    "compute_node_notification_delivery_independently_verified": false,
+    "V9_candidate_hash_verified": true,
+    "V8_committed_baseline_hash_verified": true,
+    "V9_patch_hash_verified": true,
+    "V9_deployment_approved": true,
+    "V9_live_deployment_completed": false,
+    "R1_stage1_V3_terminal_receipt_recorded": false,
+    "new_datacheck_required": false,
+    "stage2_conditional_authorization_preserved": true,
+    "native_stage2_solve_completed": false,
+    "native_numerical_solution_increments_established": false,
+    "native_numerical_method_c_validation_completed": false,
+    "actual_method_c_numerical_improvement_demonstrated_by_this_review": false,
+    "runtime_initialization_progress_established": true,
+    "fixed_load_remesh_transfer_continuity_verified": false,
+    "forward_crack_propagation_after_remeshing_verified": false,
+    "multiple_physically_valid_adaptive_cycles_verified": false,
+    "master_goal_complete": false,
+    "review_scope_complete": true
+  }
+}
