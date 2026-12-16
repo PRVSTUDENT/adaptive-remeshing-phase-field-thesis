@@ -10,7 +10,8 @@
     "HND-C22R-G0EXP5R1-20261216-001 (APPROVE EXP_V5_R1 + V8 4-file deployment + conditional G0 R1)",
     "HND-C22R-G0EXP5R1-20261216-002 (APPROVE 1-file V9 trust-root update + G0 R1 Stage-2 SOLVE 1429277)",
     "HND-C22R-G0EXP5R1-20261216-003 (REJECT / DIAGNOSE -> G0-R1-AUDIT-01..06 reconciled)",
-    "HND-C22R-G0EXP5R1-20261216-004 (ACCEPTED G0 R1 reconciled audit; 4 offline readiness items P0-R01..R04 + G0-R1-CLASSIFICATION-07)"
+    "HND-C22R-G0EXP5R1-20261216-004 (ACCEPTED G0 R1 reconciled audit; 4 offline readiness items P0-R01..R04 + G0-R1-CLASSIFICATION-07)",
+    "HND-C22R-G0EXP5R1-20261216-005 (APPROVE V10R2 + P0 V2 conditional; V2 DC 1429286 Abaqus rc=0 before argparse exit 2)"
   ],
   "preserved_identities": {
     "b45k_running_job": "1429182.mmaster02",
@@ -66,7 +67,7 @@
       "G0-R1-AUDIT-05",
       "G0-R1-AUDIT-06"
     ],
-    "live_deployed_controller_version": "V9_4_PLUS_1_APPROVED",
+    "live_deployed_controller_version": "V10R2_APPROVED_HND_005",
     "isolated_p0_case1_controller_candidate_v10": {
       "path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate/CANDIDATE_SUMMARY.json",
       "sha256": "04DA7CD056C9D059EF742C6E587B3F2C4D8EC2A9BABA1DEF8EEC9D33F3423571",
@@ -78,7 +79,7 @@
     },
     "restart_parity": "UNVERIFIED",
     "repeated_multilevel_refinement": "NOT_QUALIFIED",
-    "native_qualification_status": "G0_R1_ACCEPTED__P0_CASE1_V2_AND_V10R2_READY_FOR_INDEPENDENT_REVIEW",
+    "native_qualification_status": "V10R2_DEPLOYED__1429286_ABAQUS_DC_PASS_PBS_CLI_EXIT2__P0_V3_AND_V10R3_READY",
     "g0_r1_independent_review_decision": "ACCEPTED_AS_EVIDENCE_QUALIFIED_PATCH_INVESTIGATION",
     "g0_r1_accepting_review_correlation_id": "HND-C22R-G0EXP5R1-20261216-004",
     "g0_r1_accepting_review_sha256": "C0889EE7A735A73ED2F1DB5FFB03CA61ED77482F2D7CBD62E90AAD6A93C9DBC2",
@@ -118,6 +119,21 @@
         "P0-R04",
         "G0-R1-CLASSIFICATION-07"
       ]
+    },
+    "p0_case1_v2_dc_1429286_forensics": {
+      "pbs_job_id": "1429286.mmaster02",
+      "scheduler_exit_status": 2,
+      "abaqus_datacheck_returncode": 0,
+      "root_cause": "Stale argparse flags in submit_PK_C1_C00_EXP5R1_DONOR_V2_DC.pbs:44 verify-datacheck call",
+      "forensics_path": "results/validation/cross_benchmark_resolution_v2/native_p0_c1_1429286_dc_failure_evidence/P0_C1_1429286_FAILURE_FORENSICS.json",
+      "forensics_sha256": "A66ECB02C12DEF4518CB9FD1F729B60E7D6A95C1146E026DFEBF4F3E817F633D"
+    },
+    "p0_case1_v3_corrective_candidate": {
+      "package_summary_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor_v3/P0_CASE1_C00_EXP5R1_V3_SUMMARY.json",
+      "package_summary_sha256": "C74B9A8578EEAB29F0AB304FD3C29FBE0A3224596FAC0D86083990746D44F1D9",
+      "controller_v10r3_summary_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v3/CANDIDATE_SUMMARY.json",
+      "controller_v10r3_summary_sha256": "E792D82C90FF9D996D0232CF04E5D8B08F50A1121BA53FE7D9C475384E03AA64",
+      "deployed_live": false
     }
   },
   "lane_b_shared_gate_and_fix13": {
@@ -188,5 +204,5 @@
       "candidate_summary_sha256": "BB21A0131C961D5DDFAE3FE287E76938BABE1A1C6BF2B763A862E3483E271A0A"
     }
   },
-  "updated_utc": "2026-12-16T14:13:46Z"
+  "updated_utc": "2026-12-16T14:33:50Z"
 }

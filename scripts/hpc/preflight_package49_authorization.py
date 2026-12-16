@@ -105,6 +105,29 @@ G0_EXP5_PREFLIGHT_PROFILES = {
         'dc_attempt_prefix': 'pk_exp5r1_patch_eq_q1_dc_',
         'deck_heading': 'EXP_V5_R1 Method C PK_EXP5R1_PATCH_EQ_Q1',
     },
+    'EXP_V5_R1_P0_C1_C00_V2_DC_EXACT_BINDING_V1': {
+        'stage': 1, 'job_kind': 'DATACHECK', 'job': 'PK_C1_C00_EXP5R1_DONOR_V2_DC',
+        'run_dir': '/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_dc',
+        'uel_file': 'f42_mixed_uel_committed_obstacle_exp_v5_r1.for',
+        'uel_sha': '40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120',
+        'manifest_sha': '84CFF4E506A180F3943D0CD69A5712FD54A512E36C4EE46744393826576DBF02',
+        'pbs_sha': '93F1CCA2E1BA859EC57996BF4CB6DEEB1220C822E89D406E384DC1A9A1C850D9',
+    },
+    'EXP_V5_R1_P0_C1_C00_V2_SOLVE_EXACT_BINDING_V1': {
+        'stage': 2, 'job_kind': 'SOLVE', 'job': 'PK_C1_C00_EXP5R1_DONOR_V2',
+        'run_dir': '/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_solve',
+        'uel_file': 'f42_mixed_uel_committed_obstacle_exp_v5_r1.for',
+        'uel_sha': '40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120',
+        'manifest_sha': 'AE19859E3067A3D6941D55A06B57EC1DB108D37F850C25B22923386152E2D2F9',
+        'pbs_sha': 'E889D6768761C9E11205942219321AFBC165B1B07E4732EAE35ABDA8AABB3E86',
+        'dc_contract_id': 'EXP_V5_R1_P0_C1_C00_V2_DC_EXACT_BINDING_V1',
+        'dc_reservation_id': 'RES-M1P0-C1-C00-EXP5R1-V2-DC-0001',
+        'dc_job': 'PK_C1_C00_EXP5R1_DONOR_V2_DC',
+        'dc_run_dir': '/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_dc',
+        'dc_manifest_sha': '84CFF4E506A180F3943D0CD69A5712FD54A512E36C4EE46744393826576DBF02',
+        'dc_attempt_prefix': 'pk_c1_c00_exp5r1_donor_v2_dc_',
+        'deck_heading': 'EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR_V2',
+    },
 }
 
 

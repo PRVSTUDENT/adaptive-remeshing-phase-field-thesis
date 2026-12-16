@@ -1,10 +1,13 @@
 {
-  "schema": "P0_CASE1_DONOR_CHECKPOINT_ACCEPTANCE_CONTRACT_V1",
+  "schema": "P0_CASE1_DONOR_CHECKPOINT_ACCEPTANCE_CONTRACT_V2",
   "closes": [
     "P0-R02",
-    "P0-R03"
+    "P0-R03",
+    "P0-NATIVE-MEASUREMENT-01",
+    "P0-NATIVE-MEASUREMENT-02",
+    "P0-NATIVE-MEASUREMENT-03"
   ],
-  "target_job": "PK_C1_C00_EXP5R1_DONOR_V2",
+  "target_job": "PK_C1_C00_EXP5R1_DONOR_V3",
   "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
   "selected_donor_checkpoint": {
     "step": 1,
@@ -14,7 +17,7 @@
     "u2_tolerance_mm": 1e-09,
     "equilibration_hold_schedule": "RAMP_HOLD_C1_DONOR: t=0->0.20 (0->0.0050 mm), t=0.20->0.90 (0.0050->0.008850 mm), t=0.90->1.00 (50 constant-u2 staggered equilibration increments at 0.008850 mm)",
     "snapshot_acquisition_mechanism": "Unchanged EXP_V5_R1 (40D3803C) publishes the authenticated 64-bit double-precision cb_committed_state_v3.bin + cb_hold_receipt_v3.manifest automatically at Step-1 terminal LOP=6. No arbitrary Step-2 checkpoint is authenticated by a Step-1 snapshot; the selected donor checkpoint IS the exact Step-1 terminal state where cb_committed_state_v3.bin is written, coinciding with FREQ=5 DAT nodal U1/U2/U3, FREQ=1 ODB U/RF/SDV/MISESERI, FREQ=10 *RESTART, and 100% .msg double-precision commit telemetry.",
-    "no_sdv2_substitution_rule": "Rounded float32 overlay SDV2 is NEVER substituted for authenticated 64-bit committed GP history. Transfer to C01 MUST consume the 11,624 64-bit SV_H_COMMITTED(1..2906, 1..4) and 2,988 64-bit DN_C/D_LB_N values decoded directly from cb_committed_state_v3.bin, cross-checked against FREQ=1 ODB SDV2 and FREQ=5 DAT nodal U3."
+    "no_sdv2_substitution_rule": "Rounded float32 overlay SDV2 is NEVER substituted for authenticated 64-bit committed GP history. Authenticate the complete serialized 11,624-slot snapshot history array (4*2,906) and digest, while explicitly distinguishing the 11,360 active physical material history points (2,818 Q4 x 4 GPs = 11,272 + 88 T3 x 1 GP = 88) from the 264 additional T3 storage slots (88 T3 x slots 2..4). Compare ODB SDV2 only at the 11,360 active supported integration points, audit the 264 T3 storage slots per the UEL ABI, and reconstruct Q4 bilinear vs T3 linear integration-point damage without inventing nonexistent T3 GPs."
   },
   "mandatory_transfer_admission_gates": {
     "G_CKPT_01_newly_committed_mechanical_equilibrium": {
@@ -22,7 +25,8 @@
       "tolerance_kN": 1e-07,
       "case3_offline_ref_note_kN": 1e-10,
       "global_rf2_top_plus_bottom_tol_kN": 1e-07,
-      "failure_disposition": "PROHIBIT_ADAPTIVE_TRANSFER_PRESERVE_AS_DIAGNOSTIC_ONLY"
+      "failure_disposition": "PROHIBIT_ADAPTIVE_TRANSFER_PRESERVE_AS_DIAGNOSTIC_ONLY",
+      "displacement_provenance_requirement": "P0-NATIVE-MEASUREMENT-02: Bind mechanical U1/U2, nodal U3, committed history, reactions, step/inc/time, and mesh identity to the exact same Step-1 terminal state using full available precision; if rounded DAT/ODB cannot certify <= 1e-7 kN, classify explicitly as UNVERIFIED or FAIL rather than relaxing tolerance."
     },
     "G_CKPT_02_committed_phase_kkt_stationarity": {
       "formula": "Constrained phase-field KKT residual evaluated using 64-bit DN_C, D_LB_N, D_UB_N, ACT_L, ACT_U, and 64-bit SV_H_COMMITTED(1..2906, 1..4) from cb_committed_state_v3.bin",
@@ -41,12 +45,15 @@
     "G_CKPT_04_authenticated_64bit_snapshot_provenance": {
       "requirements": [
         "cb_committed_state_v3.bin and cb_hold_receipt_v3.manifest exist at Step-1 terminal increment",
-        "Independent Python Fortran-IMIX8 recomputation matches IH, IH2 (obstacle), and IH3 (connectivity) bit-for-bit",
+        "Independent Python Fortran-IMIX8 recomputation matches IH, IH2 (obstacle), and IH3 (connectivity) bit-for-bit across all 11,624 history slots and 2,988 nodes",
         "Snapshot step/inc/u2 match selected donor checkpoint identically",
-        "All 11,624 64-bit SV_H_COMMITTED values match FREQ=1 ODB SDV2 within float32 precision (<= 1e-6 relative)",
+        "All 11,360 active physical SV_H_COMMITTED points (11,272 Q4 + 88 T3) match FREQ=1 ODB SDV2 within float32 precision; remaining 264 T3 storage slots audited separately per UEL ABI",
         "All 2,988 64-bit DN_C values match DAT nodal U3 within 1PE14.7 8-digit print precision (<= 1e-7)"
       ],
-      "failure_disposition": "PROHIBIT_ADAPTIVE_TRANSFER_PRESERVE_AS_DIAGNOSTIC_ONLY"
+      "failure_disposition": "PROHIBIT_ADAPTIVE_TRANSFER_PRESERVE_AS_DIAGNOSTIC_ONLY",
+      "active_physical_history_points": 11360,
+      "allocated_snapshot_history_slots": 11624,
+      "additional_t3_storage_slots": 264
     },
     "G_CKPT_05_causal_damage_trigger_threshold": {
       "requirement": "max(DN_C) >= 0.50 at Step-1 terminal u2 = 0.008850 mm (F1852 damage-envelope driver threshold) and specimen not yet completely fractured (RF2 > 0.20 kN)",
@@ -55,8 +62,8 @@
     "G_CKPT_06_explicit_incremental_energy_accounting": {
       "requirements": [
         "Report fixed-stiffness elastic identity |E_el - 0.5*RF2*u2| separately as diagnostic only (NOT work-energy balance)",
-        "Compute incremental and cumulative trapezoidal external work dW_ext = 0.5*(RF2_{k-1}+RF2_k)*(u2_k - u2_{k-1}) vs dE_el + dE_frac across Step-1 ramp, Step-1 hold, and Step-2 continuation",
-        "Quantify staggered-commit elastic release during ramp vs convergence toward <= 1e-7 kN*mm over the final constant-u2 equilibration hold increments"
+        "Compute incremental and cumulative trapezoidal external work dW_ext = 0.5*(RF2_{k-1}+RF2_k)*(u2_k - u2_{k-1}) vs dE_el + dE_frac separately for Step-1 ramp, Step-1 constant-u2 hold, and Step-2 continuation",
+        "Preserve raw errors > 1e-7 kN*mm; assess reaction, damage increment, history increment, committed mechanical residual, phase stationarity, and energy stabilization together during hold without conflating fixed hold increment count with equilibrium convergence (P0-NATIVE-MEASUREMENT-03)"
       ],
       "unchanged_tolerance_kNmm": 1e-07
     }

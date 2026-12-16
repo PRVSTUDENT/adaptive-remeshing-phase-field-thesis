@@ -1,0 +1,62 @@
+{
+  "schema": "P0_C1_1429286_DC_FAILURE_FORENSICS_V1",
+  "pbs_job_id": "1429286.mmaster02",
+  "job_name": "PK_C1_C00_EXP5R1_DONOR_V2_DC",
+  "consumed_reservation_id": "RES-M1P0-C1-C00-EXP5R1-V2-DC-0001",
+  "controller_reservation_id": "RES-M1C3-N2-84CFF4E506A1-PK_C1_C00_EXP5R1_DONOR_V2_DC",
+  "scheduler_exit_status": 2,
+  "scheduler_walltime": "00:00:18",
+  "scheduler_cput": "00:00:11",
+  "abaqus_datacheck_returncode": 0,
+  "abaqus_datacheck_wall_s": 14.005462169647217,
+  "abaqus_datacheck_complete_banner_present": true,
+  "obstacle_authenticated_in_msg": true,
+  "obstacle_nnode": 2988,
+  "obstacle_nelem": 2906,
+  "forrtl_errors_count": 0,
+  "ur3_warnings_count": 0,
+  "nrp_dof1_warnings_count": 0,
+  "dat_warning_count": 8,
+  "dat_warning_explanation": "All 8 warnings are identical '*WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS' (4 user element types U1..U4 across Step 1 and Step 2).",
+  "large_obstacle_upload_fallback_succeeded": true,
+  "failure_classification": "PBS_WRAPPER_VERIFY_DATACHECK_STALE_CLI_ARGPARSE_EXIT_2",
+  "root_cause": "V2 DC PBS script (submit_PK_C1_C00_EXP5R1_DONOR_V2_DC.pbs) invoked n2_execution_guard.py verify-datacheck using legacy V1 helper arguments (--binding / --work-dir / --solve-job / --inp / --dc-rc / --out-json) instead of the required PKG312_R2_N2_DATACHECK_RECEIPT_V1 flags (--attempt-id / --reservation-id / --attempt-dir / --dc-dat / --dc-msg / --dc-stdout / --attempt-inp / --attempt-uel / --manifest-sha256 / --pbs-job-id / --binding-json / --receipt-out), causing argparse exit code 2 AFTER Abaqus 2023 datacheck already finished cleanly.",
+  "corrective_fix": "Preserve P0_case1_c00_exp5_r1_donor_v2 and consumed reservation RES-M1P0-C1-C00-EXP5R1-V2-DC-0001 untouched. Create distinct P0_case1_c00_exp5_r1_donor_v3 (PK_C1_C00_EXP5R1_DONOR_V3_DC / PK_C1_C00_EXP5R1_DONOR_V3) keeping EXP_V5_R1 (40D3803C) and all physical mesh/BC/amplitude parameters identical, while replacing submit_*_V3_DC.pbs verify-datacheck block with the proven G0 R1 1429275 invocation + direct PBS-parsed offline CLI execution test.",
+  "harvest_manifest": {
+    "submit_PK_C1_C00_EXP5R1_DONOR_V2_DC.log": {
+      "remote_path": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_dc/submit_PK_C1_C00_EXP5R1_DONOR_V2_DC.log",
+      "bytes": 2228,
+      "sha256": "6BF93B9134E809EAEEBB89A7818475611595F25F387F34A120416B4652621E13"
+    },
+    "M1_G0_DC_BINDING.json": {
+      "remote_path": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_dc/M1_G0_DC_BINDING.json",
+      "bytes": 463,
+      "sha256": "E51992A9EF497831F62FE356033923FF861E8B6685A5F2BF0D83A0D8E11E7BE0"
+    },
+    "PK_C1_C00_EXP5R1_DONOR_V2_DC.dat": {
+      "remote_path": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_dc/attempts/pk_c1_c00_exp5r1_donor_v2_dc_1429286.mmaster02/PK_C1_C00_EXP5R1_DONOR_V2_DC.dat",
+      "bytes": 13131,
+      "sha256": "94C879F0A83CA44E06CA4AF61A0AA8E82ABDCF91184C8C2F7AE5CD0EDD1436F4"
+    },
+    "PK_C1_C00_EXP5R1_DONOR_V2_DC.msg": {
+      "remote_path": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_dc/attempts/pk_c1_c00_exp5r1_donor_v2_dc_1429286.mmaster02/PK_C1_C00_EXP5R1_DONOR_V2_DC.msg",
+      "bytes": 2222,
+      "sha256": "7F29236CB715ACC7F86B345806D2D0903998AED042A5EB4990C2BD41F780C551"
+    },
+    "PK_C1_C00_EXP5R1_DONOR_V2_DC_stdout.log": {
+      "remote_path": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_dc/attempts/pk_c1_c00_exp5r1_donor_v2_dc_1429286.mmaster02/PK_C1_C00_EXP5R1_DONOR_V2_DC_stdout.log",
+      "bytes": 4114,
+      "sha256": "6DDEA9C78F5DCFAB29DCEC63CCA7CCB8E56F5336B9CAB59B97C98F8FA9B4CBC1"
+    },
+    "PK_C1_C00_EXP5R1_DONOR_V2_DC_exec_record.json": {
+      "remote_path": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_dc/attempts/pk_c1_c00_exp5r1_donor_v2_dc_1429286.mmaster02/PK_C1_C00_EXP5R1_DONOR_V2_DC_exec_record.json",
+      "bytes": 711,
+      "sha256": "F3CCF20481E25FAB765A7F018B6A7EC37146E65BA56BC695A34A1AF1EBE83057"
+    },
+    "remote_executed_hashes": [
+      "b34c933b4ec2c2ce744bfd3edf034d20be92e73c0188c799695e5b129c40c7cf  /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_dc/attempts/pk_c1_c00_exp5r1_donor_v2_dc_1429286.mmaster02/PK_C1_C00_EXP5R1_DONOR_V2.inp",
+      "40d3803c6ec6a7757b567a3a3466eefdad4832b59eab67077128242271ffc120  /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_dc/attempts/pk_c1_c00_exp5r1_donor_v2_dc_1429286.mmaster02/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+      "21930ac3681d5f0a721e0c7a9bc2a429248094e48e2b9764bde942f290c1f0f3  /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_dc/attempts/pk_c1_c00_exp5r1_donor_v2_dc_1429286.mmaster02/cb_obstacle_v1.txt"
+    ]
+  }
+}

@@ -20,7 +20,7 @@
       "status": "CLOSED",
       "proof_path": "results/validation/cross_benchmark_resolution_v2/P0_R01_PRODUCTION_INTEGRATION_PROOF.json",
       "proof_sha256": "B6C8C5100DB440133F87BC3B105EFCBB6DEA946E4CD2F317FF7BF9C1BFF4B637",
-      "real_production_bug_caught_and_fixed_in_v10r2": "End-to-end execution of actual Submit-Mode1Batch.ps1 against 2,988-node Case-1 cb_obstacle_v1.txt (75,688 bytes -> ~100.9 KB base64) hit the Windows 32,767-char CreateProcess limit on line 152 (-RemoteCommand). Fixed surgically in isolated V10R2 Submit-Mode1Batch.ps1 by routing contract files > 8192 bytes via guarded Invoke-GuardedSsh.ps1 -UploadFile while keeping small contract files (<= 8192 bytes, including G0/G0-R1) on the exact existing atomic -RemoteCommand path.",
+      "real_production_bug_caught_and_fixed_in_v10r2": "End-to-end execution of actual Submit-Mode1Batch.ps1 against 2,988-node Case-1 cb_obstacle_v1.txt (104996 bytes -> 139,996 base64 chars) hit the Windows 32,767-char CreateProcess limit on line 152 (-RemoteCommand). Fixed surgically in V10R2 Submit-Mode1Batch.ps1 by routing contract files > 8192 bytes via guarded Invoke-GuardedSsh.ps1 -UploadFile.",
       "verified_paths": {
         "schema": "P0_R01_PRODUCTION_INTEGRATION_PROOF_V1",
         "candidate_version": "V10R2",

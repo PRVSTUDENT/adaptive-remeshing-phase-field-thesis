@@ -8,14 +8,14 @@ Live state: **0 new PBS submissions, 0 live controller deployments, 0 UEL edits,
 
 | Item | Status | Evidence Artifact | SHA-256 |
 |---|---|---|---|
-| `P0-R01` Production integration + real bug catch | **CLOSED** | `results/validation/cross_benchmark_resolution_v2/P0_R01_PRODUCTION_INTEGRATION_PROOF.json` | `B6C8C5100DB440133F87BC3B105EFCBB6DEA946E4CD2F317FF7BF9C1BFF4B637` |
+| `P0-R01` Production integration + real bug catch | **CLOSED** | `results/validation/cross_benchmark_resolution_v2/P0_R01_PRODUCTION_INTEGRATION_PROOF.json` | `1D630ECEA4E9FC0E2BCAC71378A030A941CB4B660EAFDB2E9E75D8BA98650EA0` |
 | `P0-R02` Donor checkpoint acceptance contract | **CLOSED** | `results/validation/cross_benchmark_resolution_v2/P0_CASE1_DONOR_CHECKPOINT_ACCEPTANCE_CONTRACT.json` | `F2916F61381078084575BAEDB801177924E2AC6BFA7EB2F5D2071405ED119A31` |
 | `P0-R03` Two-step V2 donor package & 64-bit snapshot alignment | **CLOSED** | `models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor_v2/P0_CASE1_C00_EXP5R1_V2_SUMMARY.json` | `7FA023E979E646B47A98C3FB102819D0BBD44DAA98A2211387A1DD27F8E5EBE0` |
 | `P0-R04` Canonical topology, slit isolation & exhaustive hashes | **CLOSED** | `results/validation/cross_benchmark_resolution_v2/P0_R04_TOPOLOGY_AND_HASH_PROOF.json` | `F03E3C8DCF715F28B7D2578021D9269197972EEE3B9C2A54E760A91FBDD5F2A7` |
 | `G0-R1-CLASSIFICATION-07` Step-1 post-commit coupled eq. | **CLOSED (`FAIL_AT_STEP1`)** | `results/validation/cross_benchmark_resolution_v2/SHARED_CORRECTION_STATUS.json` & `CROSS_BENCHMARK_ACCEPTANCE_MATRIX.json` | `A2014D30E368463F...` |
 
 ### Key Real Production Defect Caught by `P0-R01`
-Running actual `Submit-Mode1Batch.ps1` end-to-end against the 2,988-node Case-1 `cb_obstacle_v1.txt` (`75,688` bytes -> `~100.9 KB` base64) triggered Windows `CreateProcess` `The filename or extension is too long` (32,767-char limit) on line 152 (`-RemoteCommand`). Fixed surgically in isolated V10R2 `Submit-Mode1Batch.ps1` (`3741E84DBE6F441D9E5096B5A4FDC28683E078263C6DAE65F4E0CE0DD7331DD8`) by routing contract files `> 8192` bytes through guarded `Invoke-GuardedSsh.ps1 -UploadFile` while keeping small contract files (`<= 8192` bytes, including G0/G0-R1) on the exact existing atomic `-RemoteCommand` path.
+Running actual `Submit-Mode1Batch.ps1` end-to-end against the 2,988-node Case-1 `cb_obstacle_v1.txt` (`104,996` bytes -> `~136.7 KB (139,996 chars)` base64) triggered Windows `CreateProcess` `The filename or extension is too long` (32,767-char limit) on line 152 (`-RemoteCommand`). Fixed surgically in isolated V10R2 `Submit-Mode1Batch.ps1` (`3741E84DBE6F441D9E5096B5A4FDC28683E078263C6DAE65F4E0CE0DD7331DD8`) by routing contract files `> 8192` bytes through guarded `Invoke-GuardedSsh.ps1 -UploadFile` while keeping small contract files (`<= 8192` bytes, including G0/G0-R1) on the exact existing atomic `-RemoteCommand` path.
 
 ## 2. Isolated 4-File V10R2 Controller Candidate (NOT Deployed Live)
 
