@@ -174,78 +174,80 @@ Figures~\ref{fig:ch4-meshes-cases12} and~\ref{fig:ch4-meshes-cases34} contrast t
   \label{fig:ch4-meshes-cases34}
 \end{figure}
 
+The recorded terminal force drops for the two Case~1 runs are $99.91\%$ and $99.94\%$, with connected paths in ODBs \texttt{1425932} and \texttt{1425933}. Case~2 fixed \texttt{*STATIC} stalled at the void ($18.0\%$ drop); its \texttt{RIKS} run completed $4{,}319$ increments with a $99.60\%$ drop, but its purged ODB leaves the path unverified. Case~2 final-band adaptation reached the boundary ($99.85\%$ drop; ODB \texttt{1426087}). Case~3 fixed stalled before void entry; its 60-cycle adaptive trajectory reached the boundary with a $99.96\%$ drop, but physical acceptance remains unresolved. The Case~4 fixed runs use UEL \texttt{D9C47D11}: \texttt{*STATIC} stalled after the peak ($18.4\%$ drop), while \texttt{RIKS} completed $430$ increments ($99.89\%$ drop; connected path in ODB \texttt{1425936}). The Case~4 incremental run reached only an unequal, partial five-cycle endpoint ($80.92\%$ drop).
+
+For Case~3 job \texttt{1425070}, the C1 drop was $4.242$ to $3.761\,\mathrm{kN}$ after a $14.3$-fold initial notch refinement; it was retained for exploration and does not validate transfer invariance. C22 fell from $0.457$ to $0.036\,\mathrm{kN}$ at a fixed hold $u_2=0.2718\,\mathrm{mm}$ near a $0.64\,\mathrm{mm}$ remaining ligament, before load advance. C23--60 had a residual force of approximately $1.7\,\mathrm{N}$, making relative changes ill-conditioned; the absolute jumps do not replace the registered relative criterion. In the $w_{\mathrm{half}}=1.5$ run \texttt{1425778}, C28 rose from $0.795$ to $1.029\,\mathrm{kN}$ following a zero-area-sliver abort and resumed C27 donor; C29 then dropped $95.27\%$ to $1.302\,\mathrm{N}$. These excursions were documented during execution, not pre-approved physical acceptance. The Case~1 and Case~2 results refer to \texttt{1425914} and \texttt{1425915}; the Case~4 four-cycle result refers to \texttt{1425158}.
+
 \begin{table}[htbp]
   \centering
-  \captionabove{Recorded mechanical response summary for primary benchmark comparisons (extracted from solver outputs and logs; recording values here confirms extraction only and does not by itself establish solution accuracy or transfer validation; secondary variants in Table~\ref{tab:app-secondary-runs}).}
+  \captionabove{Primary benchmark mechanical responses. Terminal force drops describe the recorded responses; they do not establish state-transfer validation. Secondary runs appear in Table~\ref{tab:app-secondary-runs}.}
   \label{tab:ch4-benchmark-outcomes}
-  \begingroup
-  \setlength{\tabcolsep}{3.5pt}
-  \scriptsize
-  \begin{tabular}{|p{3.9cm}|p{2.1cm}|p{1.4cm}|p{2.3cm}|p{3.9cm}|}
+  \begingroup\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.8cm}p{1.7cm}p{2.0cm}p{1.7cm}}
     \hline
-    \textbf{Case \& Primary Run} & \textbf{Cycles / Elems} & \textbf{Peak $\abs{\rf_2}$ (kN)} & \textbf{Term.\ $\abs{\rf_2}$ (kN) / Drop} & \textbf{Term.\ $u_2$ (mm) \& Classification Basis} \tabularnewline
-    \hline
-    Case~1 Fixed \texttt{*STATIC} (\texttt{1425082}) & 1 / $30{,}056$ & $0.7633$ & $0.000725$ ($99.91\%$) & $0.00840$; severed ($99.9\%$ drop + connected ODB \texttt{1425932} path to $x=1.0$) \tabularnewline
-    Case~1 Final Band (\texttt{1425914}) & 5 / $2{,}906 \to 9{,}721$ & $0.8247$ & $0.000507$ ($99.94\%$) & $0.01052$; severed ($x_{\mathrm{tip}}=1.000$ + $99.9\%$ drop + ODB \texttt{1425933} path) \tabularnewline
-    \hline
-    Case~2 Fixed \texttt{*STATIC} (\texttt{1425097}) & Stalled $\Delta t_{\min}$ / $33{,}085$ & $0.5528$ & $0.4531$ ($18.0\%$ drop) & $0.00755$; stalled at void prior to distal severance \tabularnewline
-    Case~2 Fixed \texttt{RIKS} (\texttt{1425704}) & 1 ($4{,}319$ inc) / $33{,}085$ & $0.5615$ & $0.002221$ ($99.60\%$) & $0.00940$; force drop ($99.6\%$) to $0.002221\,\mathrm{kN}$ (\texttt{.odb} auto-purged, path unverified) \tabularnewline
-    Case~2 Final Band (\texttt{1425915}) & 5 / $2{,}906 \to 11{,}990$ & $0.6200$ & $0.000919$ ($99.85\%$) & $0.00940$; severed ($x_{\mathrm{tip}}=1.000$ + $99.9\%$ drop + ODB \texttt{1426087} path) \tabularnewline
-    \hline
-    Case~3 Fixed \texttt{*STATIC} (\texttt{1425098}) & Stalled $\Delta t_{\min}$ / $146{,}747$ & $5.1348$ & $4.1289$ (stalled) & $0.07005$; stalled prior to void entry \tabularnewline
-    Case~3 Adaptive $w_{\mathrm{half}}=1.0$ (\texttt{1425070}) & 60 / $4{,}671 \to 26{,}611$ & $4.3318$ & $0.00170$ ($99.96\%$) & $0.27192$; boundary arrival and $99.96\%$ drop; physical acceptance unresolved \tabularnewline
-    \hline
-    Case~4 Fixed \texttt{*STATIC} (\texttt{1425228}, \texttt{D9C47D11}) & Stalled $\Delta t_{\min}$ / $155{,}054$ & $0.7361$ & $0.6010$ ($18.4\%$ drop) & $0.00583$; stalled after brittle peak snap-back \tabularnewline
-    Case~4 Fixed \texttt{RIKS} (\texttt{1425705}, \texttt{D9C47D11}) & 1 ($430$ inc) / $155{,}054$ & $0.7437$ & $0.000838$ ($99.89\%$) & $0.01016$; severed ($99.89\%$ drop + ODB \texttt{1425936} connected path) \tabularnewline
-    Case~4 Incremental (\texttt{1425158}) & 5 / $2{,}566 \to 15{,}708$ & $0.7458$ & $0.1423$ ($80.92\%$) & $0.00705$; partial 5-cycle run (unequal endpoint) \tabularnewline
-    \hline
-  \end{tabular}
-  \endgroup
+    \textbf{Run (job)} & \textbf{Cycles; elements} & \textbf{Peak force (kN)} & \textbf{Terminal force (kN)} & \textbf{Terminal $u_2$ (mm)} \\ \hline
+    Case 1 fixed \texttt{*STATIC} (1425082) & 1; 30,056 & 0.7633 & 0.000725 & 0.00840 \\
+    Case 1 final band (1425914) & 5; 2,906 $\to$ 9,721 & 0.8247 & 0.000507 & 0.01052 \\
+    Case 2 fixed \texttt{*STATIC} (1425097) & stalled; 33,085 & 0.5528 & 0.4531 & 0.00755 \\
+    Case 2 fixed \texttt{RIKS} (1425704) & 1; 33,085 & 0.5615 & 0.002221 & 0.00940 \\
+    Case 2 final band (1425915) & 5; 2,906 $\to$ 11,990 & 0.6200 & 0.000919 & 0.00940 \\
+    Case 3 fixed \texttt{*STATIC} (1425098) & stalled; 146,747 & 5.1348 & 4.1289 & 0.07005 \\
+    Case 3 adaptive (1425070) & 60; 4,671 $\to$ 26,611 & 4.3318 & 0.00170 & 0.27192 \\
+    Case 4 fixed \texttt{*STATIC} (1425228) & stalled; 155,054 & 0.7361 & 0.6010 & 0.00583 \\
+    Case 4 fixed \texttt{RIKS} (1425705) & 1; 155,054 & 0.7437 & 0.000838 & 0.01016 \\
+    Case 4 incremental (1425158) & 5; 2,566 $\to$ 15,708 & 0.7458 & 0.1423 & 0.00705 \\ \hline
+  \end{tabular}\endgroup
 \end{table}
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Step-1 force-continuity gate audit~\eqref{eq:ch4-gates} evaluated at fixed hold $u_2^{\mathrm{hold}}$ prior to Step-2 load advance.}
+  \captionabove{Step-1 force-continuity screens at fixed hold before Step-2 advance. A PASS applies only to the scalar reaction screen, not to the full transferred state.}
   \label{tab:ch4-transfer-gates}
-  \begingroup
-  \setlength{\tabcolsep}{3.5pt}
-  \scriptsize
-  \begin{tabular}{|p{2.7cm}|p{2.4cm}|p{2.4cm}|p{6.0cm}|}
+  \begingroup\footnotesize\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{p{4.7cm}p{3.4cm}p{2.0cm}p{2.4cm}}
     \hline
-    \textbf{Run / Cycle} & \textbf{Step-1 $\Delta\abs{\rf_2}$} & \textbf{Classification} & \textbf{Origin \& Implication} \tabularnewline
-    \hline
-    Cases~1 (\texttt{1425914}) \&~2 (\texttt{1425915}), C1--4 & $-4.32\%$ to $-0.25\%$ & $4/4$ PASS & Pre-severance boundary continuity preserved; $d_{\max}$ non-decreasing. \tabularnewline
-    \hline
-    Case~4 (\texttt{1425158}, C1--4; 11-cyc C1--10) & $-0.14\%$ to $+1.82\%$ (C1--4); $-0.63\%$ to $+1.82\%$ (11-cyc) & PASS ($4/4$; $10/10$) & Fixed corridor reused with state mapping across cycles. \tabularnewline
-    \hline
-    Case~3 (\texttt{1425070}) Cycle~1 & $-11.33\%$ ($4.242 \to 3.761\,\mathrm{kN}$) & \textbf{Failed gate; retained for exploratory analysis} & Documented at execution (not pre-approved) during $14.3\times$ initial notch refinement ($2.0 \to 0.140\,\mathrm{mm}$). Does not validate Cycle-1 transfer invariance; post-C1 compliance reflects the refined mesh. \tabularnewline
-    \hline
-    Case~3 (\texttt{1425070}) Cycles~2--21 & $-2.11\%$ to $+0.54\%$ & $20/20$ PASS & Pre-severance continuity held through void arrest and second-ligament initiation. \tabularnewline
-    \hline
-    Case~3 (\texttt{1425070}) Cycle~22 & $-92.03\%$ ($0.457 \to 0.036\,\mathrm{kN}$) & \textbf{Step-1 hold collapse} & Reaction collapsed near the remaining $0.64\,\mathrm{mm}$ ligament during fixed-displacement Step-1 hold ($u_2^{\mathrm{hold}}=0.2718\,\mathrm{mm}$) before Step-2 advance; not new-load forward growth. \tabularnewline
-    \hline
-    Case~3 (\texttt{1425070}) Cycles~23--60 & $\le 0.34\,\mathrm{N}$ jumps (residual $\sim 1.7\,\mathrm{N}$) & Outside $\%$ gate & Relative percentage ill-conditioned near zero force; absolute jumps remain sub-newton. \tabularnewline
-    \hline
-    Case~3 $w_{\mathrm{half}}=1.5$ C28 (\texttt{1425778}) & $+29.34\%$ ($0.795 \to 1.029\,\mathrm{kN}$) & \textbf{Failed gate; exploratory resume only} & Explained upon resuming C27 donor after Cycle-28 zero-area sliver abort (not pre-approved); followed by C29 $-95.27\%$ drop onto $1.302\,\mathrm{N}$. Post-C27 tail supports qualitative path check only. \tabularnewline
-    \hline
-  \end{tabular}
-  \endgroup
+    \textbf{Run / cycles} & \textbf{Reaction change} & \textbf{Screen} & \textbf{Scope} \\ \hline
+    Cases 1 and 2, C1--4 & $-4.32\%$ to $-0.25\%$ & 4/4 PASS & Per case \\
+    Case 4, C1--4 & $-0.14\%$ to $+1.82\%$ & 4/4 PASS & Reused corridor \\
+    Case 4, local C1--10 & $-0.63\%$ to $+1.82\%$ & 10/10 PASS & Reused corridor \\
+    Case 3, C1 & $-11.33\%$ & FAIL & Exploratory \\
+    Case 3, C2--21 & $-2.11\%$ to $+0.54\%$ & 20/20 PASS & Scalar force \\
+    Case 3, C22 & $-92.03\%$ & FAIL & Hold collapse \\
+    Case 3, C23--60 & $\le0.34\,\mathrm{N}$ & N/A & Near-zero force \\
+    Case 3 wider band, C28 & $+29.34\%$ & FAIL & Exploratory \\ \hline
+  \end{tabular}\endgroup
 \end{table}
 
+\clearpage
 \subsection{Cases 1 and 2: Edge cleavage, void arrest, and completed RIKS baseline}
 
-\textbf{Observation:} Pure narrow-band adaptive runs reached $<5\%$ peak force once snap-back outran the corridor into coarse elements, leaving residual forces of $0.010084\,\mathrm{kN}$ (Case~1) and $0.011462\,\mathrm{kN}$ (Case~2, Figure~\ref{fig:ch4-cases12-rf}). Causal Cycle~4 rectangular-band refinement eliminated those coarse-tail residuals ($0.000507$ and $0.000919\,\mathrm{kN}$) while using $68.9\%$ and $56.3\%$ fewer Cycle~4 elements than full-height tests (\texttt{1425354}, \texttt{1425355}). Completed Case~2 fixed \texttt{*STATIC, RIKS} (\texttt{1425704}) traversed snap-back to $0.002221\,\mathrm{kN}$ in $69{,}672\,\mathrm{s}$ solver wall time ($69{,}705\,\mathrm{s}$ PBS wall time), compared with $615\,\mathrm{s}$ accepted solver wall time ($972\,\mathrm{s}$ rollback-inclusive; $1{,}163\,\mathrm{s}$ PBS wall time) in adaptive \texttt{1425915}. However, the adaptive runs exhibit higher peak loads ($+8.04\%$ in Case~1 vs.\ fixed \texttt{1425082}; $+10.41\%$ in Case~2 vs.\ RIKS \texttt{1425704}) and a later Case~1 severance displacement ($0.01052$ vs.\ $0.00840\,\mathrm{mm}$).
+\textbf{Observation:} Pure narrow-band adaptive runs reached $<5\%$ peak force once snap-back outran the corridor into coarse elements, leaving residual forces of $0.010084\,\mathrm{kN}$ (Case~1) and $0.011462\,\mathrm{kN}$ (Case~2; Figures~\ref{fig:ch4-cases12-rf} and~\ref{fig:ch4-case2-rf}). Causal Cycle~4 rectangular-band refinement eliminated those coarse-tail residuals ($0.000507$ and $0.000919\,\mathrm{kN}$) while using $68.9\%$ and $56.3\%$ fewer Cycle~4 elements than full-height tests (\texttt{1425354}, \texttt{1425355}). Completed Case~2 fixed \texttt{*STATIC, RIKS} (\texttt{1425704}) traversed snap-back to $0.002221\,\mathrm{kN}$ in $69{,}672\,\mathrm{s}$ solver wall time ($69{,}705\,\mathrm{s}$ PBS wall time), compared with $615\,\mathrm{s}$ accepted solver wall time ($972\,\mathrm{s}$ rollback-inclusive; $1{,}163\,\mathrm{s}$ PBS wall time) in adaptive \texttt{1425915}. However, the adaptive runs exhibit higher peak loads ($+8.04\%$ in Case~1 vs.\ fixed \texttt{1425082}; $+10.41\%$ in Case~2 vs.\ RIKS \texttt{1425704}) and a later Case~1 severance displacement ($0.01052$ vs.\ $0.00840\,\mathrm{mm}$).
 
 \textbf{Interpretation \& limitation:} The higher adaptive peak loads are consistent with sensitivity to the coarser Cycle~0 initial mesh ($2{,}906$ vs.\ $30{,}056\text{--}33{,}085$ pre-refined elements), since Step-1 transfer force jumps remained within $[-4.32\%, -0.25\%]$; however, the separate contributions of initial mesh resolution and state transfer have not been isolated without an equal-initial-mesh control study.
 
+
+
+Figures~\ref{fig:ch4-case1-contours} and~\ref{fig:ch4-case2-contours} show damage fields extracted from regenerated ODBs (\texttt{1425932}/\texttt{1425933} and \texttt{1425934}/\texttt{1426087}; reproducing original peak forces to $<0.0001\%$), interpolated continuously via Delaunay triangulation onto a $360\times 360$ visualization grid. Because peak force and softening displacement differ between fixed and adaptive discretizations, columns match fracture stage rather than equal absolute $u_2$, visually illustrating linear cleavage in Case~1 and void arrest followed by distal severance beyond the \texttt{1425097} stall point in Case~2.
+
+\paragraph*{Later donor--receiver investigations.}
+In a separate Case~1 investigation, the donor already exhibited local damage decreases at $u_2\simeq0.00755\,\mathrm{mm}$ and a minimum damage of $-0.004114$ by the selected $0.009\,\mathrm{mm}$ checkpoint. Fourteen welded nodes shortened the effective open slit from about $0.50$ to $0.45\,\mathrm{mm}$. At the receiver hold the reaction rose from $1.038706$ to $1.197023\,\mathrm{kN}$ ($+15.24\%$); total energy rose from $0.005259245$ to $0.005953138\,\mathrm{kN\,mm}$ (approximately $+13.19\%$). Both changes fail the later $5\%$ continuity screens. A controlled displacement/damage ablation identified notch topology and the resulting mechanical field as a dominant contribution, while receiver healing and an upper-bound overshoot were also observed. A topology-preserving offline refinement produced a $3{,}131$-element template with zero welded slit nodes; it has not, by itself, demonstrated a corrected native transfer or eliminated the force jump.
+
+In the separate Case~2 investigation, donor healing was observed by $u_2\simeq0.00505\,\mathrm{mm}$ and in $60$ of $98$ scanned frames. At the selected checkpoint the receiver hold reaction changed by approximately $-1.25\%$ and total energy by $-1.66\%$, while the slit topology was preserved. Nevertheless the receiver audit reported $4{,}266$ sampled healing violations and damage above unity. Passing the two global continuity screens therefore does not establish locally admissible transfer. The historical donor is not admissible under the later pointwise criterion; a newly generated admissible donor and its transfer require separate validation.
+
+
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_ch4_cases12_rf_curves.pdf}
-  \caption{Load-displacement ($\abs{\rf_2}$ vs.\ $u_2$) comparison for Cases~1 and~2 using unified method colors: (a)~Case~1 fixed \texttt{*STATIC} vs.\ narrow-band and final-stage band adaptive; (b)~Case~2 stalled \texttt{*STATIC}, completed \texttt{*STATIC, RIKS} (\texttt{1425704}), narrow-band, and final-stage band adaptive.}
+  \includegraphics[width=0.93\textwidth,trim=0 0 478 0,clip]{figures/fig_ch4_cases12_rf_curves.pdf}
+  \caption{Case~1 load--displacement responses: fixed \texttt{*STATIC}, narrow-band adaptive and final-band adaptive runs. The inset shows the low-force tail.}
   \label{fig:ch4-cases12-rf}
 \end{figure}
 
-Figures~\ref{fig:ch4-case1-contours} and~\ref{fig:ch4-case2-contours} show damage fields extracted from regenerated ODBs (\texttt{1425932}/\texttt{1425933} and \texttt{1425934}/\texttt{1426087}; reproducing original peak forces to $<0.0001\%$), interpolated continuously via Delaunay triangulation onto a $360\times 360$ visualization grid. Because peak force and softening displacement differ between fixed and adaptive discretizations, columns match fracture stage rather than equal absolute $u_2$, visually illustrating linear cleavage in Case~1 and void arrest followed by distal severance beyond the \texttt{1425097} stall point in Case~2.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.93\textwidth,trim=478 0 0 0,clip]{figures/fig_ch4_cases12_rf_curves.pdf}
+  \caption{Case~2 load--displacement responses: stalled fixed \texttt{*STATIC}, completed fixed \texttt{RIKS}, narrow-band adaptive and final-band adaptive runs. The inset shows the low-force tail.}
+  \label{fig:ch4-case2-rf}
+\end{figure}
 
 \begin{figure}[htbp]
   \centering
@@ -275,10 +277,7 @@ Figures~\ref{fig:ch4-case1-contours} and~\ref{fig:ch4-case2-contours} show damag
   \label{fig:ch4-case2-contours-continued}
 \end{figure}
 
-\paragraph*{Later donor--receiver investigations.}
-In a separate Case~1 investigation, the donor already exhibited local damage decreases at $u_2\simeq0.00755\,\mathrm{mm}$ and a minimum damage of $-0.004114$ by the selected $0.009\,\mathrm{mm}$ checkpoint. Fourteen welded nodes shortened the effective open slit from about $0.50$ to $0.45\,\mathrm{mm}$. At the receiver hold the reaction rose from $1.038706$ to $1.197023\,\mathrm{kN}$ ($+15.24\%$); total energy rose from $0.005259245$ to $0.005953138\,\mathrm{kN\,mm}$ (approximately $+13.19\%$). Both changes fail the later $5\%$ continuity screens. A controlled displacement/damage ablation identified notch topology and the resulting mechanical field as a dominant contribution, while receiver healing and an upper-bound overshoot were also observed. A topology-preserving offline refinement produced a $3{,}131$-element template with zero welded slit nodes; it has not, by itself, demonstrated a corrected native transfer or eliminated the force jump.
-
-In the separate Case~2 investigation, donor healing was observed by $u_2\simeq0.00505\,\mathrm{mm}$ and in $60$ of $98$ scanned frames. At the selected checkpoint the receiver hold reaction changed by approximately $-1.25\%$ and total energy by $-1.66\%$, while the slit topology was preserved. Nevertheless the receiver audit reported $4{,}266$ sampled healing violations and damage above unity. Passing the two global continuity screens therefore does not establish locally admissible transfer. The historical donor is not admissible under the later pointwise criterion; a newly generated admissible donor and its transfer require separate validation.
+\clearpage
 \subsection{Case 3: Void interaction, paper discrepancy, and two-setting sensitivity}
 
 \textbf{Observation:} Adaptive Case~3 (\texttt{1425070}) progressed from primary initiation through void arrest and second-ligament re-nucleation ($\abs{\rf_2} \approx 2.05\,\mathrm{kN}$) to right-edge arrival ($x_{\mathrm{tip}} = 65.0\,\mathrm{mm}$, $0.00170\,\mathrm{kN}$), whereas fixed \texttt{*STATIC} meshes stalled near $u_2 \in [0.058, 0.070]\,\mathrm{mm}$. Figure~\ref{fig:ch4-case3-contours} shows discrete element-centroid \texttt{SDV1} scatter from the original ODBs (\texttt{1425269} vs.\ \texttt{1425070}; broad fixed \texttt{1425098} ODB was purged after scalar extraction). As noted in Table~\ref{tab:ch4-transfer-gates}, Cycle~1 failed the $5\%$ gate ($-11.33\%$) upon initial notch refinement and Cycles~2--21 passed $20/20$. Entering Cycle~22 ($26{,}611$ elements), Cycle~21 ended at $u_2 = 0.27179\,\mathrm{mm}$, $\abs{\rf_2} = 0.4574\,\mathrm{kN}$, and $x_{\mathrm{tip}} = 64.36\,\mathrm{mm}$. Holding displacement fixed at $u_2^{\mathrm{hold}} = 0.27179\,\mathrm{mm}$ during Step~1 (prior to any Step-2 advance), reaction dropped by $-92.03\%$ to $0.03644\,\mathrm{kN}$; Step~2 then added $0.00009\,\mathrm{mm}$ onto a terminal residual force of $0.00167\,\mathrm{kN}$ ($x_{\mathrm{tip}} = 65.0\,\mathrm{mm}$), with $5$ converged increments, $6$ cutbacks, and $41$ \texttt{.sta} iterations recorded across Cycle~22 as a whole (Step~1 and Step~2 combined; raw \texttt{.sta} per-step split is absent from the repository). Because boundary displacement was fixed while damage and force changed sharply, Cycle~22 represents a large reaction collapse during Step-1 re-equilibration rather than forward growth under a new load increment; given the failed Cycle~1 check and absent cross-cycle energy/history audits, physical snap-through instability cannot be isolated uniquely from remeshing or transfer perturbations. Cycles~23--60 remained within $\le 0.34\,\mathrm{N}$ jumps near zero load.
@@ -293,7 +292,7 @@ In the separate Case~2 investigation, donor healing was observed by $u_2\simeq0.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ch4_case3_damage_contours.png}
-  \caption{Case~3 spatial damage evolution ($0 \le \damage \le 1$, unsmoothed element-centroid ODB \texttt{SDV1} scatter from original jobs \texttt{1425269} and \texttt{1425070}; \texttt{1425098} ODB purged), matched across pre-lock stages to void arrest and severance (per-panel $u_2$, $\abs{\rf_2}$, and cycle printed above each panel).}
+  \caption{Case~3 spatial damage evolution ($0 \le \damage \le 1$, unsmoothed element-centroid ODB \texttt{SDV1} scatter from original jobs \texttt{1425269} and \texttt{1425070}; \texttt{1425098} ODB purged), matched across pre-lock stages to void arrest and boundary arrival (per-panel $u_2$, $\abs{\rf_2}$, and cycle printed above each panel). The embedded terminal-stage label is descriptive; physical severance remains unverified because of the failed transfer and admissibility checks.}
   \label{fig:ch4-case3-contours}
 \end{figure}
 
@@ -367,7 +366,7 @@ comparing the receiver Step-1-hold terminal reaction at the prescribed hold disp
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.90\textwidth]{figures/fig_ch4_case3_c02c06_energy.png}
-  \caption{Case~3 C05--C06 UEL energy balance and continuity: $E_{\mathrm{elastic}}$, $E_{\mathrm{fracture}}$ and $E_{\mathrm{total}}$ at Step-1 hold and Step-2 terminal; C06 hold versus C05 terminal deltas are $-2.18\%$, $+1.05\%$ and $-0.45\%$. C02--C04 energy rows are NOT AVAILABLE locally. Source: evidence pack \texttt{fig04\_\allowbreak energy\_\allowbreak balance\_\allowbreak C05\_\allowbreak C06.png} from \texttt{C02\_\allowbreak C06\_\allowbreak UEL\_\allowbreak ENERGY\_\allowbreak BALANCE.csv}.}
+  \caption{Case~3 C05--C06 UEL stored-energy histories and continuity: $E_{\mathrm{elastic}}$, $E_{\mathrm{fracture}}$ and $E_{\mathrm{total}}$ at Step-1 hold and Step-2 terminal; C06 hold versus C05 terminal deltas are $-2.18\%$, $+1.05\%$ and $-0.45\%$. C02--C04 energy rows are NOT AVAILABLE locally. Source: evidence pack \texttt{fig04\_\allowbreak energy\_\allowbreak balance\_\allowbreak C05\_\allowbreak C06.png} from \texttt{C02\_\allowbreak C06\_\allowbreak UEL\_\allowbreak ENERGY\_\allowbreak BALANCE.csv}.}
   \label{fig:ch4-c02c06-energy}
 \end{figure}
 
@@ -465,6 +464,8 @@ The corrected native datacheck and solve completed, and sampled nodal and recons
   \label{fig:ch4-g0-bottom}
 \end{figure}
 \clearpage
+\paragraph*{Subsequent Case 1 datacheck.} A later Case~1 donor preparation using the experimental formulation completed native datacheck job \texttt{1429325} with recorded scheduler exit status zero. The archived terminal receipt binds the checked input and experimental UEL to their SHA-256 hashes (prefixes \texttt{FC10EA02} and \texttt{40D3803C}); it reports datacheck completion. This evidence establishes input checking for that attempt only. It does not establish a converged donor equilibrium, admissible state transfer, or forward crack growth. The frozen production UEL and the experimental formulation are distinct. Source: \texttt{project\_coordination/p0\_c1\_v3\_stage1\_terminal\_receipt.json}.
+
 \section{Representative computational cost analysis}
 \label{sec:MethodC-Cost}
 
