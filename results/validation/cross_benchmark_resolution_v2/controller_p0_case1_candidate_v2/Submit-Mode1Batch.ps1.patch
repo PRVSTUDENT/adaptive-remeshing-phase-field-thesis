@@ -1,0 +1,19 @@
+--- a/scripts/hpc/Submit-Mode1Batch.ps1
++++ b/scripts/hpc/Submit-Mode1Batch.ps1
+@@ -148,8 +148,14 @@
+    $pkgDir=[IO.Path]::GetDirectoryName($ManifestPath)
+    $writeExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
+    foreach($cfn in @('cb_exec_mode_v3.txt','cb_exec_mode_v3.sha256','cb_attempt_auth_v1.txt','cb_attempt_auth_v1.sha256','cb_obstacle_v1.txt','cb_obstacle_v1.sha256')){
+-    $cfb64=[Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $pkgDir $cfn)))
+-    & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $writeExec $run/$cfn $cfb64"
++    $cfLocal=Join-Path $pkgDir $cfn
++    $cfBytes=[IO.File]::ReadAllBytes($cfLocal)
++    if($cfBytes.Length -gt 8192){
++     & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -UploadFile $cfLocal -RemotePath "$run/$cfn"
++    }else{
++     $cfb64=[Convert]::ToBase64String($cfBytes)
++     & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $writeExec $run/$cfn $cfb64"
++    }
+     if($LASTEXITCODE -ne 0){throw "EXP_V5 G0 contract file deploy failed before qsub: $cfn"}
+    }
+    if($j.job_kind -eq 'DATACHECK'){

@@ -1,0 +1,65 @@
+{
+  "schema": "P0_CASE1_DONOR_CHECKPOINT_ACCEPTANCE_CONTRACT_V1",
+  "closes": [
+    "P0-R02",
+    "P0-R03"
+  ],
+  "target_job": "PK_C1_C00_EXP5R1_DONOR_V2",
+  "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+  "selected_donor_checkpoint": {
+    "step": 1,
+    "target_step_time": 1.0,
+    "expected_increment_if_zero_cutbacks": 500,
+    "prescribed_u2_mm": 0.00885,
+    "u2_tolerance_mm": 1e-09,
+    "equilibration_hold_schedule": "RAMP_HOLD_C1_DONOR: t=0->0.20 (0->0.0050 mm), t=0.20->0.90 (0.0050->0.008850 mm), t=0.90->1.00 (50 constant-u2 staggered equilibration increments at 0.008850 mm)",
+    "snapshot_acquisition_mechanism": "Unchanged EXP_V5_R1 (40D3803C) publishes the authenticated 64-bit double-precision cb_committed_state_v3.bin + cb_hold_receipt_v3.manifest automatically at Step-1 terminal LOP=6. No arbitrary Step-2 checkpoint is authenticated by a Step-1 snapshot; the selected donor checkpoint IS the exact Step-1 terminal state where cb_committed_state_v3.bin is written, coinciding with FREQ=5 DAT nodal U1/U2/U3, FREQ=1 ODB U/RF/SDV/MISESERI, FREQ=10 *RESTART, and 100% .msg double-precision commit telemetry.",
+    "no_sdv2_substitution_rule": "Rounded float32 overlay SDV2 is NEVER substituted for authenticated 64-bit committed GP history. Transfer to C01 MUST consume the 11,624 64-bit SV_H_COMMITTED(1..2906, 1..4) and 2,988 64-bit DN_C/D_LB_N values decoded directly from cb_committed_state_v3.bin, cross-checked against FREQ=1 ODB SDV2 and FREQ=5 DAT nodal U3."
+  },
+  "mandatory_transfer_admission_gates": {
+    "G_CKPT_01_newly_committed_mechanical_equilibrium": {
+      "formula": "||T_u^T K(d_commit) u_ckpt||_inf <= 1e-7 kN where d_commit is the NEWLY COMMITTED damage (SV_PHASE_COMMITTED from cb_committed_state_v3.bin at Step-1 end, NOT lagged d_{k-1})",
+      "tolerance_kN": 1e-07,
+      "case3_offline_ref_note_kN": 1e-10,
+      "global_rf2_top_plus_bottom_tol_kN": 1e-07,
+      "failure_disposition": "PROHIBIT_ADAPTIVE_TRANSFER_PRESERVE_AS_DIAGNOSTIC_ONLY"
+    },
+    "G_CKPT_02_committed_phase_kkt_stationarity": {
+      "formula": "Constrained phase-field KKT residual evaluated using 64-bit DN_C, D_LB_N, D_UB_N, ACT_L, ACT_U, and 64-bit SV_H_COMMITTED(1..2906, 1..4) from cb_committed_state_v3.bin",
+      "tolerance_kNmm": 1e-06,
+      "failure_disposition": "PROHIBIT_ADAPTIVE_TRANSFER_PRESERVE_AS_DIAGNOSTIC_ONLY"
+    },
+    "G_CKPT_03_100pct_accepted_increment_irreversibility_and_bounds": {
+      "channels": [
+        "All accepted increments in .msg double-precision A6-EXP_V1 commit audit (all 2,988 nodes: d_lb_viol <= 1e-7, d_ub_viol <= 1e-7)",
+        "All accepted increments in FREQ=1 ODB SDV1 (element-mean d, 0 healing > 1e-7) and SDV2 (4*2,906 GPs, min dH >= 0)",
+        "All FREQ=5 DAT physical-node U3 (2,988 nodes) and reconstructed bilinear GP d(xi,eta) (0 healing > 1e-7, bounds [-1e-7, 1+1e-7])"
+      ],
+      "tolerance": 1e-07,
+      "failure_disposition": "PROHIBIT_ADAPTIVE_TRANSFER_PRESERVE_AS_DIAGNOSTIC_ONLY"
+    },
+    "G_CKPT_04_authenticated_64bit_snapshot_provenance": {
+      "requirements": [
+        "cb_committed_state_v3.bin and cb_hold_receipt_v3.manifest exist at Step-1 terminal increment",
+        "Independent Python Fortran-IMIX8 recomputation matches IH, IH2 (obstacle), and IH3 (connectivity) bit-for-bit",
+        "Snapshot step/inc/u2 match selected donor checkpoint identically",
+        "All 11,624 64-bit SV_H_COMMITTED values match FREQ=1 ODB SDV2 within float32 precision (<= 1e-6 relative)",
+        "All 2,988 64-bit DN_C values match DAT nodal U3 within 1PE14.7 8-digit print precision (<= 1e-7)"
+      ],
+      "failure_disposition": "PROHIBIT_ADAPTIVE_TRANSFER_PRESERVE_AS_DIAGNOSTIC_ONLY"
+    },
+    "G_CKPT_05_causal_damage_trigger_threshold": {
+      "requirement": "max(DN_C) >= 0.50 at Step-1 terminal u2 = 0.008850 mm (F1852 damage-envelope driver threshold) and specimen not yet completely fractured (RF2 > 0.20 kN)",
+      "failure_disposition": "IF max(DN_C) < 0.50 OR PREMATURELY FRACTURED, PRESERVE AS DIAGNOSTIC AND PROPOSE REVISED STEP-1 TARGET u2 WITHOUT TRANSFERRING AN UNAUTHENTICATED STEP-2 STATE"
+    },
+    "G_CKPT_06_explicit_incremental_energy_accounting": {
+      "requirements": [
+        "Report fixed-stiffness elastic identity |E_el - 0.5*RF2*u2| separately as diagnostic only (NOT work-energy balance)",
+        "Compute incremental and cumulative trapezoidal external work dW_ext = 0.5*(RF2_{k-1}+RF2_k)*(u2_k - u2_{k-1}) vs dE_el + dE_frac across Step-1 ramp, Step-1 hold, and Step-2 continuation",
+        "Quantify staggered-commit elastic release during ramp vs convergence toward <= 1e-7 kN*mm over the final constant-u2 equilibration hold increments"
+      ],
+      "unchanged_tolerance_kNmm": 1e-07
+    }
+  },
+  "if_later_checkpoint_needed_contingency": "If u2=0.008850 mm does not satisfy G_CKPT_05 under EXP_V5_R1 (e.g., max(DN_C) < 0.50 because removing CE8D5EDC negative-d overshoots slightly shifts initiation load), the smallest necessary subsequent operation is a single revised Step-1 target u2 deck (still zero EXP_V5_R1 changes) submitted for separate exact-hash review \u2014 NEVER extracting an unauthenticated Step-2 frame."
+}

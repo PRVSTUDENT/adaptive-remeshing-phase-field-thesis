@@ -1,0 +1,308 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-G0EXP5R1-20261216-004",
+  "task_id": "METHOD_C_CBV2_G0_R1_AUDIT_CLOSEOUT_AND_P0_CASE1_PREP",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "00e6b6eaeb311e895c0c2d341b6558e598a6425f",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "The reconciled G0 R1 audit is accepted as an evidence-qualified native prescribed-damage patch investigation. The previous reporting deficiencies have been substantially corrected, genuine numerical artifacts have been published, and independently recomputed hashes match the submitted core evidence. Importantly, the new audit establishes that the Step-1 newly committed mechanical state fails equilibrium, rather than merely leaving that question unverified. This finding must be carried forward into Case 1 donor qualification. The P0 Case 1 package represents meaningful implementation progress, but the requested V10 deployment and two-stage execution release are not yet approved. The submitted P0 regression tests establish manifest validation, cross-profile consistency and rejection of a foreign receipt, but do not exercise the complete positive production preflight and receipt lifecycle for P0. Moreover, the donor checkpoint acceptance contract does not require demonstrated equilibrium using the newly committed damage and history at the selected checkpoint, nor does it establish an authenticated full-precision state snapshot at that checkpoint. These are narrow, actionable readiness deficiencies. No further G0 native rerun is required merely to correct reporting.",
+  "independent_verification": {
+    "repository_access": "SUCCESS",
+    "verification_scope": "Commit-pinned retrieval of the reconciled audit, source manifest, measurement contract, P0 manifests, input deck, PBS script, execution-mode sidecar, controller candidate summary, controller patches, production execution interfaces and P0 regression test source. Direct visual inspection of the reconciled figure and independent SHA-256 recomputation of selected genuine native artifacts.",
+    "independently_recomputed_sha256": {
+      "cb_committed_state_v3.bin": "441EE2AFF6BBBE2E70D97AB6FE61EA7C042CDFD5DDD5BF11298D90B433AFE26E",
+      "PK_EXP5R1_PATCH_EQ_Q1.dat": "676DE598FB2B1233B13BC702683F3F488D9B08D219BEA6EA76306FB78B04288C",
+      "PK_EXP5R1_PATCH_EQ_Q1.msg": "5EBD9A03BF34D582F2B83BFDAD93CBA1BE76C3941A64CFE6E80F6BB4AC8808EA",
+      "PK_EXP5R1_PATCH_EQ_Q1.sta": "A90B8B9730A9316929C4F5B9618BB94BC8929670774F26FB1B91211E4AADAA4F",
+      "odb_extract.json": "46B2BB606B2D9063CDED685327C45048AAFE5F60FBB1BBD49E9AC0C3566BFB68",
+      "G0_R1_1429277_NATIVE_AUDIT.json": "F78DB7291BF5CAA0164197AFAD35B424359A946FC9C4542DDB74B19521216823",
+      "fig05_g0_r1_1429277_native_verification.png": "019D1D29D99C8665F7F139C0693ACE7AEB8EF2AB1D4AA268FAEEA69281C6C5F4"
+    },
+    "verified_artifact_sizes_bytes": {
+      "cb_committed_state_v3.bin": 1992,
+      "PK_EXP5R1_PATCH_EQ_Q1.dat": 134393,
+      "PK_EXP5R1_PATCH_EQ_Q1.msg": 156583,
+      "PK_EXP5R1_PATCH_EQ_Q1.sta": 4835,
+      "odb_extract.json": 1025931,
+      "G0_R1_1429277_NATIVE_AUDIT.json": 79779,
+      "fig05_g0_r1_1429277_native_verification.png": 469027
+    },
+    "verification_limitations": {
+      "all_12_raw_input_hashes_independently_recomputed": false,
+      "complete_g0_audit_independently_executed": false,
+      "fortran_imix8_independently_recomputed_in_this_review": false,
+      "p0_candidate_all_file_hashes_independently_recomputed": false,
+      "p0_regressions_independently_executed": false,
+      "live_scheduler_independently_queried": false,
+      "reason": "Repository retrieval and tool-call limits prevented exhaustive byte-level verification and standalone execution of every submitted artifact. The review therefore distinguishes directly inspected source and independently reproduced hashes from reported numerical recomputations and regression outcomes."
+    }
+  },
+  "evidence": [
+    "The previously missing DAT, MSG, STA, committed-state binary and ODB extraction are now retrievable from the reviewed commit. Their independently recomputed SHA-256 values match the submitted identities.",
+    "The reconciled native audit JSON and updated figure independently reproduce their submitted hashes.",
+    "The V3 measurement contract explicitly preserves the original failed Gauss-point stiffness comparison and separately registers the UEL-consistent element-average degradation reference using the unchanged plus-or-minus 1 percent tolerance.",
+    "The V3 measurement contract separates DAT nodal U3, ODB mechanical displacement components, element-average overlay SDV1 and reconstructed bilinear Gauss-point damage.",
+    "The revised audit source implements IMIX8 snapshot digest reconstruction, propagated DAT rounding bounds, committed-history comparison, post-commit mechanical residual reconstruction and incremental external-work calculations.",
+    "The revised audit explicitly reports full-run raw energy-balance failure and separately identifies the passing later continuation window.",
+    "The P0 input deck directly contains two monotonic STATIC steps, physical-node U1/U2/U3 requests at frequency five, reference-point U2/RF2 at frequency one and field output at frequency one.",
+    "The P0 solve manifest declares 2,988 nodes, 2,906 physical elements, 2,818 quadrilaterals, 88 triangles, the canonical straight-notch specimen and unchanged EXP_V5_R1.",
+    "The P0 solve PBS script specifies one CPU, 16 GB memory, two hours walltime, an isolated attempt directory, a bounded watchdog and the exact named reservation.",
+    "The V10 candidate introduces exact P0 profiles and bounded upload destinations without proposing modifications to the frozen numerical formulation."
+  ],
+  "deliverable_a_g0_r1_review": {
+    "decision": "APPROVE",
+    "classification": "ACCEPTED_RECONCILED_NATIVE_PATCH_INVESTIGATION_WITH_EXPLICIT_FAILED_AND_UNVERIFIED_PHYSICAL_GATES",
+    "native_job": "1429277.mmaster02",
+    "native_execution_status": "COMPLETED",
+    "full_scientific_gate_status": "NOT_PASSED",
+    "new_native_rerun_required_for_audit_reporting": false,
+    "audit_findings": {
+      "G0_R1_AUDIT_01": {
+        "status": "ACCEPTED",
+        "original_gp_reference_kN": 0.24281210812125065,
+        "native_rf2_kN": 0.23779602,
+        "uel_consistent_reference_kN": 0.23779601543562595,
+        "uel_consistent_band_kN": [
+          0.2354180552812697,
+          0.2401739755899822
+        ],
+        "native_vs_historical_gp_percent": -2.0658311317596323,
+        "original_gp_gate": "FAIL_PRESERVED",
+        "uel_consistent_gate": "PASS_REPORTED_OPERATOR_PARITY",
+        "judgment": "The corrected measurement contract addresses the original mismatch without relaxing the registered 1 percent tolerance. The separate operator-consistent reference is appropriate for verifying the implemented discrete mechanical operator. It does not establish equivalence between centroid degradation and a spatially integrated Gauss-point degradation formulation."
+      },
+      "G0_R1_AUDIT_02": {
+        "status": "ACCEPTED_AS_TRANSPARENT_PARTIAL_QUALIFICATION",
+        "registered_tolerance": 1e-12,
+        "direct_64bit_equations_verified_at_step1": 2,
+        "reported_direct_residual": 0.0,
+        "rounded_equation_evaluations": 336,
+        "reported_evaluations_within_rounding_bounds": 336,
+        "reported_max_ratio_to_rounding_bound": 0.9032258063399272,
+        "all_six_equations_full_precision_pass": "UNVERIFIED",
+        "judgment": "The revised classification is scientifically appropriate. Consistency with propagated output-rounding intervals supports compatibility but does not directly certify the 1e-12 bound. No complete six-equation full-precision qualification is granted."
+      },
+      "G0_R1_AUDIT_03": {
+        "status": "ACCEPTED_FOR_ARTIFACT_HASH_RECONCILIATION",
+        "snapshot_sha256_verified": "441EE2AFF6BBBE2E70D97AB6FE61EA7C042CDFD5DDD5BF11298D90B433AFE26E",
+        "snapshot_bytes_verified": 1992,
+        "manifest_sha256": "8FFB44CDCB7173156E37EEA65C1C298EDE6A75A9931EB719FD08EC313B3B912D",
+        "reported_imix8_digest_match": true,
+        "reported_40gp_history_output_difference": 1.9972077377333752e-11,
+        "judgment": "The previously missing binary is now present and its SHA-256 independently matches the corrected identity. The source contains an explicit IMIX8 reconstruction and committed-history comparison. The latter numerical results were inspected but not independently executed in this review. Their output-precision interpretation must remain separate from strict temporal committed-history monotonicity."
+      },
+      "G0_R1_AUDIT_04": {
+        "status": "ACCEPTED_REPORTING_CORRECTION_PHYSICAL_GATE_FAILED",
+        "lagged_mechanical_residual_kN": 9.051373134078694e-09,
+        "native_mechanical_tolerance_kN": 1e-07,
+        "lagged_mechanical_gate": "PASS_REPORTED",
+        "phase_stationarity_residual_kNmm": 1.1872500899068328e-10,
+        "phase_stationarity_tolerance_kNmm": 1e-06,
+        "phase_stationarity_gate": "PASS_REPORTED_LAGGED_SUBPROBLEM",
+        "post_commit_step1_mechanical_residual_kN": 0.05890709108477837,
+        "post_commit_residual_to_native_tolerance_ratio": 589070.9108477837,
+        "post_commit_step1_rf2_kN": 0.1398429674853989,
+        "post_commit_rf2_change_percent": -41.192048762885555,
+        "post_commit_coupled_equilibrium": "FAIL_AT_STEP1",
+        "elastic_identity_residual_kNmm": 1.3987132090574617e-11,
+        "elastic_identity_classification": "FIXED_STIFFNESS_DIAGNOSTIC_ONLY",
+        "step2_increment1_raw_energy_error_kNmm": 0.00021372376132399934,
+        "step2_increment1_raw_energy_gate": "FAIL",
+        "staggered_commit_elastic_release_kNmm": -0.000179081083334544,
+        "step2_increment2_to_55_max_incremental_error_kNmm": 2.2464004925451413e-08,
+        "step2_increment2_to_55_cumulative_error_kNmm": 2.2467706504731427e-08,
+        "later_continuation_window_energy_gate": "PASS_REPORTED",
+        "full_run_energy_gate": "FAIL",
+        "judgment": "The most important result of this reconciliation is the quantified failure of mechanical equilibrium after committing damage at Step 1. The residual is approximately 589,071 times the native tolerance. It must not be relabelled merely UNVERIFIED. The later continuation-window energy results pass the reported tolerance, but they do not erase the earlier transition failure. The reported fixed-displacement elastic release helps explain the transition and is not, on its own, a complete thermodynamic dissipation accounting. The synthetic initial fracture-energy balance also requires an explicit initial-energy baseline. No full-run energy acceptance is granted."
+      },
+      "G0_R1_AUDIT_05": {
+        "status": "ACCEPTED_CORE_RAW_EVIDENCE_RECOVERY",
+        "source_manifest_entries": 12,
+        "core_previously_missing_artifacts_retrievable": true,
+        "independent_hash_checks_on_core_artifacts": "PASS",
+        "standalone_independent_audit_execution": "NOT_PERFORMED",
+        "judgment": "The evidence-publication deficiency is substantially resolved. The audit inputs are no longer represented solely by a hash inventory. Full numerical reproducibility remains subject to executing the published audit and verifying every source-manifest entry."
+      },
+      "G0_R1_AUDIT_06": {
+        "status": "ACCEPTED_REPORTING_CORRECTION",
+        "dat_odb_rf2_max_difference_kN": 1.1413116451919336e-08,
+        "reported_commit_audit_records": 56,
+        "reported_max_lower_bound_violation": 7.76829867e-12,
+        "reported_max_upper_bound_violation": 0.0,
+        "dat_warnings_count": 5,
+        "judgment": "The revised audit corrects the RF2 discrepancy and discloses the DAT warning inventory and parsed commit-audit records. The remaining nonfatal warnings must be retained in the provenance record."
+      }
+    },
+    "figure_review": {
+      "status": "DIRECTLY_INSPECTED_AND_HASH_VERIFIED",
+      "path": "results/validation/cross_benchmark_resolution_v2/figures/fig05_g0_r1_1429277_native_verification.png",
+      "panel_a": "Correctly distinguishes the failed historical GP acceptance band from the passing UEL-consistent band.",
+      "panel_b": "Correctly displays the lagged initial reaction, post-commit reaction diagnostic and subsequent softened loading continuation.",
+      "panel_c": "Shows the reconstructed continuous nodal phase field rather than merely element-average SDV1.",
+      "panel_d": "Separates lagged mechanical residuals, phase residuals, incremental energy error, elastic identity and printed MPC residuals. The transition energy failure is visibly retained.",
+      "overall": "Accepted as a useful scoped patch verification figure. It is not evidence of spatial crack propagation after adaptive remeshing."
+    }
+  },
+  "deliverable_b_p0_case1_review": {
+    "decision": "REJECT",
+    "classification": "SUBSTANTIALLY_PREPARED_NON_EXECUTABLE_DRAFT_WITH_NARROW_READINESS_GAPS",
+    "geometry": {
+      "declared_width_mm": 1.0,
+      "declared_height_mm": 1.0,
+      "declared_initial_notch_length_mm": 0.5,
+      "declared_notch_y_mm": 0.5,
+      "hole": false,
+      "declared_nodes": 2988,
+      "declared_q4_elements": 2818,
+      "declared_t3_elements": 88,
+      "declared_physical_elements": 2906,
+      "declared_hanging_node_constraints": 0,
+      "classification": "CANONICAL_CASE1_IDENTITY_SUPPORTED_BY_MANIFEST_AND_DECK_HEADER_FULL_TOPOLOGY_RECOMPUTATION_OUTSTANDING"
+    },
+    "input_deck": {
+      "step1": {
+        "procedure": "STATIC",
+        "terminal_displacement_mm": 0.005,
+        "initial_time_increment": 0.05
+      },
+      "step2": {
+        "procedure": "STATIC",
+        "terminal_displacement_mm": 0.01,
+        "initial_time_increment": 0.002
+      },
+      "physical_node_dat_frequency": 5,
+      "reference_point_dat_frequency": 1,
+      "field_output_frequency": 1,
+      "restart_write_frequency": 10,
+      "output_card_review": "ACCEPTED_SOURCE_INSPECTION",
+      "native_datacheck_status": "NOT_EXECUTED",
+      "native_solve_status": "NOT_EXECUTED"
+    },
+    "candidate_controller_review": {
+      "proposed_changed_files": [
+        {
+          "target": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+          "reported_candidate_sha256": "CD8DEDFAE2AEC1C0C48BCE199025B5DF23AEA76119A7EE6A89A25BFBA7B60CB6"
+        },
+        {
+          "target": "scripts/hpc/preflight_package49_authorization.py",
+          "reported_candidate_sha256": "1E36A4503F4EB4FEC08E23B996472AF67F505059F44C694B57D2EA2E71FAF04B"
+        },
+        {
+          "target": ".agents/scripts/Invoke-GuardedSsh.ps1",
+          "reported_candidate_sha256": "1ADF39604A9527B591DAA050C87A734C912B9BF23DAA04AD3B7E7DE10CE591D8"
+        }
+      ],
+      "reported_regressions_passed": 15,
+      "independent_regression_execution": "NOT_PERFORMED",
+      "source_inspection_result": "The P0-specific test source confirms exact manifest validation, agreement between trust-root and preflight profiles, rejection of the old G0 receipt and syntax/allowlist checks. It does not provide a positive P0 producer-to-consumer terminal receipt test through the actual preflight check(payload), execution gate prepare/status/reservation sequence and guarded staging path.",
+      "deployment_authorized": false
+    }
+  },
+  "gaps": [
+    {
+      "id": "P0-R01",
+      "severity": "BLOCKING_EXECUTION_RELEASE",
+      "finding": "The new P0 positive production integration path is not demonstrated by the submitted tests.",
+      "source": "results/validation/cross_benchmark_resolution_v2/tests/test_p0_case1_exp5r1_candidate.py",
+      "specific_evidence": "test_isolated_v10_candidate_validates_p0_dc_and_solve_and_rejects_foreign_receipt validates manifests, compares profile dictionaries and rejects a historical foreign receipt. It never calls actual P0 Stage-1 or Stage-2 preflight check(payload), never generates a positive P0 terminal receipt through the real producer and never demonstrates a P0 Stage-2 execution-gate acceptance using that returned proof.",
+      "required_correction": "Extend the already existing G0 production-integration harness to the exact P0 profiles. Mock only external infrastructure and solver execution. Exercise actual Stage-1 preflight, exact reservation creation, authentic producer-generated mock terminal receipt, receipt staging, actual Stage-2 preflight, dependency acceptance and duplicate-submission rejection. Preserve the existing foreign-receipt rejection test."
+    },
+    {
+      "id": "P0-R02",
+      "severity": "BLOCKING_DONOR_SCIENTIFIC_ACCEPTANCE",
+      "finding": "The P0 donor acceptance contract lacks a mandatory newly committed-state equilibrium check at the selected donor checkpoint.",
+      "specific_evidence": "The solve manifest AC-P0C1-SOLVE-1 through AC-P0C1-SOLVE-5 primarily require solver completion, damage/history checks, snapshot verification and a causal checkpoint. They do not require the mechanical residual reconstructed with the damage actually committed at that checkpoint. The reconciled G0 result demonstrates why lagged subproblem equilibrium is insufficient.",
+      "required_correction": "Define a separate donor checkpoint acceptance gate evaluating mechanical equilibrium with newly committed damage, phase stationarity with committed history and the actual admissible obstacle constraints. Retain native mechanical tolerance 1e-7 kN and phase tolerance 1e-6 kNmm. If these fail, preserve the donor as diagnostic evidence but prohibit adaptive transfer from that state. Include explicit energy accounting at the selected checkpoint and distinguish unresolved initialization terms from measured fracture evolution."
+    },
+    {
+      "id": "P0-R03",
+      "severity": "BLOCKING_DONOR_TRANSFER_READINESS",
+      "finding": "The selected donor checkpoint is not yet bound to an authenticated full committed-state snapshot at that exact accepted increment.",
+      "specific_evidence": "The P0 manifest promises a Step-1 committed-state binary and separately allows selection of a later checkpoint aligned with DAT frequency five and restart frequency ten. The unchanged Fortran source publishes a terminal hold snapshot at the end of Step 1 and includes a refusal to rewrite an already published snapshot. A restart-write request does not prove a later full committed-state snapshot exists or is equivalent.",
+      "required_correction": "Demonstrate the actual checkpoint acquisition path for all required fields at the same accepted step, increment and displacement. Either use a qualified Step-1 terminal checkpoint if it satisfies the causal damage and equilibrium requirements, or explicitly qualify a later checkpoint extraction mechanism. Include displacement, nodal damage, full committed material integration-point history, mesh identity and provenance. Do not equate rounded overlay SDV2 with authenticated full-precision committed history without a justified precision and state-semantics audit."
+    },
+    {
+      "id": "P0-R04",
+      "severity": "BLOCKING_EXACT_HASH_DEPLOYMENT",
+      "finding": "The exact candidate deployment hashes, unchanged live-file hashes, canonical topology and complete package identities have not yet been exhaustively independently reproduced.",
+      "required_correction": "Provide a compact machine-readable validation result binding all three candidate after-hashes, before-hashes, patch hashes, unchanged production interfaces, both stage manifests, both PBS scripts, actual staged decks, UEL, sidecars and canonical mesh inventory. Include a topology comparison against the original Case 1 deck that verifies slit duplication and connectivity rather than checking only heading text, material constants and output cards."
+    },
+    {
+      "id": "G0-R1-CLASSIFICATION-07",
+      "severity": "DOCUMENTATION_CORRECTION",
+      "finding": "The handoff request describes post-commit coupled equilibrium as UNVERIFIED/quantified, while the actual reconciled audit explicitly records a failed Step-1 committed mechanical residual. The measured result is a FAIL at that checkpoint. Preserve this distinction in all downstream qualification and thesis reporting.",
+      "required_correction": "Use FAIL_AT_STEP1 for the quantified committed-state mechanical equilibrium failure, UNVERIFIED for other committed-state equilibrium measurements not yet performed, and retain the full-run raw energy failure separately from the passing later continuation window."
+    }
+  ],
+  "qualification_status": {
+    "g0_r1_evidence_reconciliation": "ACCEPTED_WITH_DISCLOSED_VERIFICATION_SCOPE",
+    "g0_r1_prescribed_damage_initial_stiffness": "ACCEPTED_WITHIN_IMPLEMENTED_DISCRETE_OPERATOR_SCOPE",
+    "g0_r1_original_gp_stiffness_gate": "FAIL_PRESERVED",
+    "g0_r1_output_measurement_contract": "ACCEPTED_V3_SEMANTICS",
+    "g0_r1_damage_irreversibility": "PASS_REPORTED_NATIVE_PATCH_MEASUREMENTS",
+    "g0_r1_full_precision_mpc": "PARTIALLY_QUALIFIED",
+    "g0_r1_snapshot_binary_hash": "DIRECTLY_VERIFIED",
+    "g0_r1_lagged_equilibrium": "PASS_REPORTED",
+    "g0_r1_post_commit_step1_equilibrium": "FAIL",
+    "g0_r1_full_run_energy_balance": "FAIL",
+    "g0_r1_later_continuation_window_energy_balance": "PASS_REPORTED",
+    "restart_parity": "UNVERIFIED",
+    "repeated_multilevel_refinement": "NOT_QUALIFIED",
+    "p0_case1_package": "PREPARED_NOT_RELEASED",
+    "v10_controller_deployment": "NOT_AUTHORIZED",
+    "p0_stage1_datacheck_execution": "NOT_AUTHORIZED",
+    "p0_stage2_donor_execution": "NOT_AUTHORIZED",
+    "method_c_completion": "NOT_ACHIEVED"
+  },
+  "preservation_requirements": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v5_r1_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "protected_job": "1424916",
+    "preserve_b45k_job": "1429182.mmaster02",
+    "b45k_reported_status": "RUNNING_UNTOUCHED_NOT_INDEPENDENTLY_LIVE_VERIFIED",
+    "preserve_rc03_r3_datacheck": "1429183.mmaster02",
+    "preserve_consumed_reservations": [
+      "RES-M1G0-EXP5-PATCH-DC-0001",
+      "RES-M1G0-EXP5R1-PATCH-DC-0001",
+      "RES-M1G0-EXP5R1-PATCH-SOLVE-0001"
+    ],
+    "preserve_unconsumed_p0_reservations": [
+      "RES-M1P0-C1-C00-EXP5R1-DC-0001",
+      "RES-M1P0-C1-C00-EXP5R1-SOLVE-0001"
+    ],
+    "preserve_other_assets": [
+      "B45K_V6",
+      "RC03_V4_R3",
+      "F1852",
+      "FIX-13",
+      "All registered physical acceptance thresholds",
+      "Original G0 artifacts",
+      "Original G0 R1 artifacts",
+      "Reconciled G0 R1 V2 audit",
+      "Independent thesis revision worktree and original thesis PDF backup"
+    ],
+    "new_pbs_submissions_authorized": 0,
+    "automatic_retries_authorized": 0,
+    "live_controller_deployment_authorized": false,
+    "production_uel_modifications_authorized": false,
+    "exp_v5_r1_modifications_authorized": false,
+    "thesis_revision_interference_authorized": false
+  },
+  "next_instruction_to_antigravity": "Execute P0-C1-EXP5R1-READINESS-R2 as a single bounded offline closeout operation. Do not reopen the accepted G0 R1 evidence-reporting corrections and do not rerun job 1429277. First, extend the existing positive G0 production-integration harness to exercise the exact P0 Stage-1 and Stage-2 manifests through the actual preflight check(payload), genuine terminal-receipt producer with mocked external execution, receipt staging, returned technical proof, execution-gate dependency checking, reservation accounting and duplicate rejection. Use the existing harness and interfaces rather than building a new controller architecture. Second, supplement the P0 scientific checkpoint contract to require equilibrium evaluated using the newly committed damage and history at the actual selected donor checkpoint, along with pointwise admissibility, history verification and appropriate energy diagnostics. Establish how the selected checkpoint is authenticated and how full committed integration-point history is obtained; do not assume the Step-1 snapshot authenticates an arbitrary Step-2 checkpoint. If the current package cannot produce a qualified later checkpoint, document the smallest necessary subsequent operation without modifying EXP_V5_R1 during this closeout. Third, perform an independent physical mesh inventory and slit-connectivity comparison between the exact P0 deck and its registered canonical Case 1 donor source. Verify all candidate controller, package and unchanged live-file hashes from actual bytes. If scientific acceptance contract changes alter pinned manifest identities, regenerate only the necessary dependent package bindings and report every changed hash. Preserve the original P0 draft as historical evidence. Fourth, publish one concise P0 readiness report containing actual test results, positive technical proofs, negative controls, checkpoint acceptance criteria, source hashes and exact proposed two-stage execution limits. Retain one CPU, 16 GB, one hour for datacheck and two hours for donor solve, one submission per stage, zero automatic retries, and execution solely through scripts/hpc/Invoke-Mode1Execution.ps1. Return one combined exact-hash readiness handoff. No new native G0 experiment, no PBS submissions, no live deployment, no UEL modifications, no unrelated benchmark work and no interference with protected jobs or the thesis revision session are authorized by this operation. The next review should concentrate on P0 readiness rather than repeatedly reopening the historical G0 audit.",
+  "instruction": "Accept the reconciled G0 R1 audit within its explicit diagnostic scope. Close only P0-R01 through P0-R04 and the downstream classification correction before requesting exact bounded P0 execution release. Preserve the current physical thresholds and all existing research evidence.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The G0 patch demonstrates corrected initial degraded stiffness and reported irreversible damage evolution, but newly committed Step-1 mechanical equilibrium fails. The actual cracked-plate donor checkpoint must therefore be independently qualified rather than accepted from lagged equilibrium or solver completion. P0 positive production integration and exact checkpoint provenance remain to be established.",
+    "expected_numerical_result": "A reproducible, exact-hash P0 Case 1 execution-readiness package with positive production integration tests, authenticated checkpoint acquisition, canonical slit-topology verification, separate committed-state equilibrium and energy acceptance gates, and unchanged bounded two-stage execution resources.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

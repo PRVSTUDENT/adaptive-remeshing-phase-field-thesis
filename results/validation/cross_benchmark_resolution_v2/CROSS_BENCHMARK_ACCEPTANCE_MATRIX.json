@@ -1,6 +1,6 @@
 {
   "schema": "METHOD_C_CROSS_BENCHMARK_ACCEPTANCE_MATRIX_V2",
-  "updated_utc": "2026-12-16T13:25:00Z",
+  "updated_utc": "2026-12-16T14:13:46Z",
   "g0_r1_native_qualification_gate": {
     "stage1_dc_job": "1429275.mmaster02",
     "stage2_solve_job": "1429277.mmaster02",
@@ -12,23 +12,43 @@
     "step1_kinc1_rf2_exact_uel_davg_ref_kN": 0.237796015436,
     "step1_kinc1_rf2_gp_ref_kN": 0.242812108121,
     "step1_kinc1_defect_e_eliminated": true,
-    "healing_violations_nodal_sdv1_bilin": [0, 0, 0],
-    "u3_bounds": [-7.7682987e-12, 0.94839793],
+    "healing_violations_nodal_sdv1_bilin": [
+      0,
+      0,
+      0
+    ],
+    "u3_bounds": [
+      -7.7682987e-12,
+      0.94839793
+    ],
     "mpc_64bit_snapshot_u3_max": 0.0,
     "mech_free_res_max_kN": 9.051e-09,
     "phase_kkt_64bit_s1_kNmm": 6.938893903907228e-18,
-    "work_energy_err_max_kNmm": 1.399e-11,
     "restart_parity": "UNVERIFIED",
     "repeated_multilevel_refinement": "NOT_QUALIFIED",
-    "status": "NATIVE_AUDIT_COMPLETE_PENDING_INDEPENDENT_REVIEW"
+    "status": "ACCEPTED_EVIDENCE_QUALIFIED_PATCH_INVESTIGATION_BY_HND-C22R-G0EXP5R1-20261216-004",
+    "fixed_stiffness_elastic_identity_err_max_kNmm": 1.3987132090574617e-11,
+    "step2_inc1_raw_transition_energy_err_kNmm": 0.00021372376132399934,
+    "step2_inc1_raw_transition_energy_pass": false,
+    "step2_inc2_to_55_max_inc_energy_err_kNmm": 2.2464004925451413e-08,
+    "step2_inc2_to_55_max_cum_energy_err_kNmm": 2.2467706504731427e-08,
+    "step2_inc2_to_55_energy_balance_pass": true,
+    "historical_gp_stiffness_band_pass": false,
+    "uel_consistent_stiffness_band_pass": true,
+    "mpc_64bit_s1_u3_2of6_max": 0.0,
+    "mpc_full_6of6_1e12_certification": "UNVERIFIED",
+    "lagged_mech_free_res_max_kN": 9.051373134078694e-09,
+    "post_commit_coupled_equilibrium_step1": "FAIL_AT_STEP1",
+    "post_commit_coupled_equilibrium_step1_mech_res_kN": 0.05890709108477837,
+    "post_commit_coupled_equilibrium_other_increments": "UNVERIFIED"
   },
   "registered_tolerances": {
-    "irreversibility_min_delta_d": -1e-7,
-    "damage_lower_bound": -1e-7,
-    "damage_upper_bound_excess": 1e-7,
+    "irreversibility_min_delta_d": -1e-07,
+    "damage_lower_bound": -1e-07,
+    "damage_upper_bound_excess": 1e-07,
     "force_continuity_abs_pct": 5.0,
     "energy_continuity_abs_pct": 5.0,
-    "energy_balance_residual_kNmm": 1e-7
+    "energy_balance_residual_kNmm": 1e-07
   },
   "benchmarks": {
     "CASE1": {
@@ -44,10 +64,17 @@
         "crack_x_mm": 1.0,
         "force_drop_pct": 98.83
       },
-      "root_defects_identified": ["WELDED_SLIT_14_NODES", "CE8D5EDC_NO_OBSTACLE_NO_INIT_DEGRADATION"],
-      "v2_corrections_applied": ["FIX-13 slit_y=0.5 edge isolation (0 welded nodes)", "EXP_V5 457CBAA0 Defects A..E + fresh admissible C00 donor"],
-      "offline_verification": "PASS (3,131 el FIX-13 deck + 100% continuum cert + 132 non-overlapping *EQUATIONs + ablation isolated +15.24% jump)",
-      "native_qualification_status": "PENDING_G0_AND_PK_C1_C00_EXP5_DONOR"
+      "root_defects_identified": [
+        "WELDED_SLIT_14_NODES",
+        "CE8D5EDC_NO_OBSTACLE_NO_INIT_DEGRADATION"
+      ],
+      "v2_corrections_applied": [
+        "FIX-13 slit_y=0.5 edge isolation (0 welded nodes, 25 verified open-slit pairs, 0 spanning elements)",
+        "EXP_V5_R1 40D3803C (unchanged) + fresh admissible C00 donor V2 with 50-inc pre-peak fixed-u2 hold at u2=0.008850 mm",
+        "Explicit 6-gate donor checkpoint acceptance contract (G_CKPT_01..06) including newly-committed mechanical equilibrium <= 1e-7 kN"
+      ],
+      "offline_verification": "PASS (P0-R01..R04 closed; 6/6 P0 tests + 10/10 G0 tests PASS; V10R2 4-file isolated candidate verified end-to-end including Submit-Mode1Batch.ps1 >8KB cb_obstacle_v1.txt -UploadFile fix; NOT deployed live)",
+      "native_qualification_status": "G0_R1_ACCEPTED__P0_C1_C00_V2_PENDING_HND005_APPROVAL"
     },
     "CASE2": {
       "historical_l1_job": "1429179.mmaster02",
@@ -61,10 +88,17 @@
         "crack_x_mm": 1.0,
         "force_drop_pct": 99.05
       },
-      "root_defects_identified": ["CE8D5EDC_UPPER_LOWER_OBSTACLE_ABSENT", "DONOR_1429165_INADMISSIBLE_HEALING_FROM_STEP2_FR1"],
-      "v2_corrections_applied": ["EXP_V5 457CBAA0 operative obstacle + atomic commit", "FIX-13 3,212 el off-axis hole refiner", "Step-2 *STATIC, RIKS + *RESTART parity checkpoints"],
+      "root_defects_identified": [
+        "CE8D5EDC_UPPER_LOWER_OBSTACLE_ABSENT",
+        "DONOR_1429165_INADMISSIBLE_HEALING_FROM_STEP2_FR1"
+      ],
+      "v2_corrections_applied": [
+        "EXP_V5 457CBAA0 operative obstacle + atomic commit",
+        "FIX-13 3,212 el off-axis hole refiner",
+        "Step-2 *STATIC, RIKS + *RESTART parity checkpoints"
+      ],
       "offline_verification": "PASS (3,212 el FIX-13 deck + 100% continuum cert + zero slit welds)",
-      "native_qualification_status": "PENDING_G0_AND_P0_THEN_PK_C2_C00_EXP5_DONOR"
+      "native_qualification_status": "G0_R1_ACCEPTED__PENDING_P0_CASE1_FIRST"
     },
     "CASE4": {
       "historical_l1_job": "1429163.mmaster02",
@@ -80,10 +114,19 @@
         "min_dd": -0.000362,
         "exit_status": 1
       },
-      "root_defects_identified": ["STATIC_SNAPBACK_AT_H1_H2", "F1721_NO_OPERATIVE_OBSTACLE_FIRST_HEAL_FR124", "NODE_10789_EID_642_SOFTENING_INSTABILITY"],
-      "v2_corrections_applied": ["EXP_V5 457CBAA0 DEF-04 + operative obstacle", "Step-2 *STATIC, RIKS", "FIX-13 five-hole slit_y=None refiner (19,970 el)", "F1852 unsmoothed GP peak selection"],
+      "root_defects_identified": [
+        "STATIC_SNAPBACK_AT_H1_H2",
+        "F1721_NO_OPERATIVE_OBSTACLE_FIRST_HEAL_FR124",
+        "NODE_10789_EID_642_SOFTENING_INSTABILITY"
+      ],
+      "v2_corrections_applied": [
+        "EXP_V5 457CBAA0 DEF-04 + operative obstacle",
+        "Step-2 *STATIC, RIKS",
+        "FIX-13 five-hole slit_y=None refiner (19,970 el)",
+        "F1852 unsmoothed GP peak selection"
+      ],
       "offline_verification": "PASS (13,163 -> 19,970 el FIX-13 + 100% continuum cert + Inc 372/373 diff=0.0)",
-      "native_qualification_status": "PENDING_G0_THEN_PK_C4_EXP5_FIVEHOLE_T1"
+      "native_qualification_status": "G0_R1_ACCEPTED__PENDING_P0_P1_ORDER_OR_SEPARATE_REVIEW"
     }
   }
 }

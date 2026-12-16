@@ -1,0 +1,48 @@
+{
+  "schema": "EXP_V5_R1_P0_CASE1_V2_CONTROLLER_CANDIDATE_V10R2",
+  "deployment_status": "ISOLATED_NON_EXECUTABLE_DRAFT_NOT_DEPLOYED_LIVE",
+  "hash_basis": "exact_raw_bytes_matching_git_blob_and_Get_FileHash",
+  "changed_files_count": 4,
+  "unchanged_live_files_count": 2,
+  "changed_files": [
+    {
+      "target": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+      "before_live_v9_sha256": "77C04B8141DA175407C6477BC5FDDBDF3BDAC4DA199FF1E2B4C608BB48914C7C",
+      "after_candidate_sha256": "09B993075A975CC493D071E0799993A2F5B704D2658C8765C6DE56002085D241",
+      "candidate_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/exp_v5_g0_patch_trust_root.py",
+      "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/exp_v5_g0_patch_trust_root.py.patch",
+      "patch_sha256": "CE4C66BAF5105D70D4D124FFF1CF929D5A5D515C81910D5D68E79DEBCB04A77C"
+    },
+    {
+      "target": "scripts/hpc/preflight_package49_authorization.py",
+      "before_live_v8_sha256": "D349E14C416F20AA02A60313E956597B02139193CB8E61751526D3E9B9654BF8",
+      "after_candidate_sha256": "92A28635D31D45102CE14B80AFAB9B7BA6FDF5366E03DFEB4BF673AFE729AE50",
+      "candidate_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/preflight_package49_authorization.py",
+      "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/preflight_package49_authorization.py.patch",
+      "patch_sha256": "6197BA650C127815E1ECF1EBA91FA40F464C16FC1044C6FC646500E189854B6C"
+    },
+    {
+      "target": "scripts/hpc/Submit-Mode1Batch.ps1",
+      "before_live_v8_sha256": "8EB4B426ACFC60925F4F1309C059775040BE09EC4539B233AE7393CAE74B7D02",
+      "after_candidate_sha256": "3741E84DBE6F441D9E5096B5A4FDC28683E078263C6DAE65F4E0CE0DD7331DD8",
+      "candidate_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/Submit-Mode1Batch.ps1",
+      "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/Submit-Mode1Batch.ps1.patch",
+      "patch_sha256": "9D871225B10B696B09CCDDDEE7466F785527F0EE2F85D8E816D5754830B3F6A7",
+      "reason": "Fix real Windows 32,767-char CreateProcess overflow discovered by P0-R01 when deploying 75 KB Case-1 cb_obstacle_v1.txt via base64 -RemoteCommand; routes contract files > 8192 bytes through guarded Invoke-GuardedSsh.ps1 -UploadFile while keeping small contract files on exact existing atomic path."
+    },
+    {
+      "target": ".agents/scripts/Invoke-GuardedSsh.ps1",
+      "before_live_v8_sha256": "B6BF3201874116CB2B97780437F128DA922C6E4F143D3E2B6863879DE6EB5256",
+      "after_candidate_sha256": "25BD2FC8D009E6F5A55FCFCAA8F472B234872C45BF1B727C31AB505A5876A6A3",
+      "candidate_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/Invoke-GuardedSsh.ps1",
+      "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/Invoke-GuardedSsh.ps1.patch",
+      "patch_sha256": "FA8724AF43E26192F953439360741F1846C5590D446FCCDE2FC4E70F06EAFC0C"
+    }
+  ],
+  "unchanged_live_files": {
+    "scripts/hpc/mode1_execution_gate.py": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7"
+  },
+  "bound_p0_case1_v2_package_summary": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor_v2/P0_CASE1_C00_EXP5R1_V2_SUMMARY.json",
+  "bound_p0_case1_v2_package_summary_sha256": "7FA023E979E646B47A98C3FB102819D0BBD44DAA98A2211387A1DD27F8E5EBE0"
+}

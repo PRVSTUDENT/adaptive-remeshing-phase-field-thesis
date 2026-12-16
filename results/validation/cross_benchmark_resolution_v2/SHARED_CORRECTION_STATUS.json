@@ -6,7 +6,11 @@
   "reconciled_reviews": [
     "HND-C22R-CROSSBENCH-V2-20261216-001 (REJECT / DIAGNOSE -> CBV2-BLOCK-01..10 & GAP-11 closed)",
     "HND-C22R-G0EXP5-20261216-001 (REJECT / DIAGNOSE; approved Q4/T3 prolongation -> CBV2-G0-R1 closing G0-R01..R08)",
-    "HND-C22R-G0EXP5-20261216-002 (REJECT / DIAGNOSE; approved mathematical FIX-13 & G0 experiment design -> CBV2-G0-R2 closing G0-R09 & G0-R10)"
+    "HND-C22R-G0EXP5-20261216-002 (REJECT / DIAGNOSE; approved mathematical FIX-13 & G0 experiment design -> CBV2-G0-R2 closing G0-R09 & G0-R10)",
+    "HND-C22R-G0EXP5R1-20261216-001 (APPROVE EXP_V5_R1 + V8 4-file deployment + conditional G0 R1)",
+    "HND-C22R-G0EXP5R1-20261216-002 (APPROVE 1-file V9 trust-root update + G0 R1 Stage-2 SOLVE 1429277)",
+    "HND-C22R-G0EXP5R1-20261216-003 (REJECT / DIAGNOSE -> G0-R1-AUDIT-01..06 reconciled)",
+    "HND-C22R-G0EXP5R1-20261216-004 (ACCEPTED G0 R1 reconciled audit; 4 offline readiness items P0-R01..R04 + G0-R1-CLASSIFICATION-07)"
   ],
   "preserved_identities": {
     "b45k_running_job": "1429182.mmaster02",
@@ -16,10 +20,10 @@
     "exp_v4_preserved_sha256": "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4",
     "h15_hold_at_v3_f1852_preserved": true,
     "thresholds_preserved": {
-      "irreversibility_and_bounds_tol": 1e-7,
+      "irreversibility_and_bounds_tol": 1e-07,
       "force_and_energy_continuity_pct": 5.0,
-      "energy_balance_tol_kNmm": 1e-7,
-      "shared_gate_mech_residual_max_kN": 1e-7,
+      "energy_balance_tol_kNmm": 1e-07,
+      "shared_gate_mech_residual_max_kN": 1e-07,
       "case3_offline_solver_mech_tol_note_kN": 1e-10
     }
   },
@@ -54,7 +58,14 @@
     "native_verification_figure_path": "results/validation/cross_benchmark_resolution_v2/figures/fig05_g0_r1_1429277_native_verification.png",
     "native_verification_figure_sha256": "019D1D29D99C8665F7F139C0693ACE7AEB8EF2AB1D4AA268FAEEA69281C6C5F4",
     "uel_consistent_reference_path": "results/validation/cross_benchmark_resolution_v2/g0_patch_uel_consistent_reference.json",
-    "reconciled_g0_r1_audit_findings": ["G0-R1-AUDIT-01", "G0-R1-AUDIT-02", "G0-R1-AUDIT-03", "G0-R1-AUDIT-04", "G0-R1-AUDIT-05", "G0-R1-AUDIT-06"],
+    "reconciled_g0_r1_audit_findings": [
+      "G0-R1-AUDIT-01",
+      "G0-R1-AUDIT-02",
+      "G0-R1-AUDIT-03",
+      "G0-R1-AUDIT-04",
+      "G0-R1-AUDIT-05",
+      "G0-R1-AUDIT-06"
+    ],
     "live_deployed_controller_version": "V9_4_PLUS_1_APPROVED",
     "isolated_p0_case1_controller_candidate_v10": {
       "path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate/CANDIDATE_SUMMARY.json",
@@ -67,7 +78,47 @@
     },
     "restart_parity": "UNVERIFIED",
     "repeated_multilevel_refinement": "NOT_QUALIFIED",
-    "native_qualification_status": "G0_R1_V2_RECONCILED_AUDIT_AND_NON_EXECUTABLE_P0_DRAFT_PENDING_INDEPENDENT_REVIEW"
+    "native_qualification_status": "G0_R1_ACCEPTED__P0_CASE1_V2_AND_V10R2_READY_FOR_INDEPENDENT_REVIEW",
+    "g0_r1_independent_review_decision": "ACCEPTED_AS_EVIDENCE_QUALIFIED_PATCH_INVESTIGATION",
+    "g0_r1_accepting_review_correlation_id": "HND-C22R-G0EXP5R1-20261216-004",
+    "g0_r1_accepting_review_sha256": "C0889EE7A735A73ED2F1DB5FFB03CA61ED77482F2D7CBD62E90AAD6A93C9DBC2",
+    "post_commit_coupled_equilibrium_step1": "FAIL_AT_STEP1",
+    "post_commit_coupled_equilibrium_step1_mech_res_kN": 0.05890709108477837,
+    "post_commit_coupled_equilibrium_step1_rf2_kN": 0.1398429674853989,
+    "post_commit_coupled_equilibrium_other_increments": "UNVERIFIED",
+    "full_6of6_mpc_1e12_certification": "UNVERIFIED",
+    "historical_gp_stiffness_reference_band_pass": false,
+    "uel_consistent_stiffness_reference_band_pass": true,
+    "step2_inc1_raw_transition_energy_balance_pass": false,
+    "step2_inc2_to_55_continuation_energy_balance_pass": true,
+    "historical_p0_case1_v1_draft_preserved": {
+      "package_summary_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor/P0_CASE1_C00_EXP5R1_SUMMARY.json",
+      "package_summary_sha256": "69D29F968906FFEF70BC8EA89AC728359635A306C204611283D222BED2039950",
+      "controller_v10_summary_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate/CANDIDATE_SUMMARY.json",
+      "controller_v10_summary_sha256": "04DA7CD056C9D059EF742C6E587B3F2C4D8EC2A9BABA1DEF8EEC9D33F3423571",
+      "status": "PRESERVED_UNMODIFIED_HISTORICAL_DRAFT_SUPERSEDED_BY_P0_V2"
+    },
+    "p0_case1_v2_readiness_package": {
+      "package_summary_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor_v2/P0_CASE1_C00_EXP5R1_V2_SUMMARY.json",
+      "package_summary_sha256": "7FA023E979E646B47A98C3FB102819D0BBD44DAA98A2211387A1DD27F8E5EBE0",
+      "donor_checkpoint_contract_path": "results/validation/cross_benchmark_resolution_v2/P0_CASE1_DONOR_CHECKPOINT_ACCEPTANCE_CONTRACT.json",
+      "donor_checkpoint_contract_sha256": "F2916F61381078084575BAEDB801177924E2AC6BFA7EB2F5D2071405ED119A31",
+      "p0_r01_integration_proof_path": "results/validation/cross_benchmark_resolution_v2/P0_R01_PRODUCTION_INTEGRATION_PROOF.json",
+      "p0_r01_integration_proof_sha256": "B6C8C5100DB440133F87BC3B105EFCBB6DEA946E4CD2F317FF7BF9C1BFF4B637",
+      "p0_r04_topology_hash_proof_path": "results/validation/cross_benchmark_resolution_v2/P0_R04_TOPOLOGY_AND_HASH_PROOF.json",
+      "p0_r04_topology_hash_proof_sha256": "F03E3C8DCF715F28B7D2578021D9269197972EEE3B9C2A54E760A91FBDD5F2A7",
+      "controller_v10r2_summary_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/CANDIDATE_SUMMARY.json",
+      "controller_v10r2_summary_sha256": "B5963351B0327B756A8665FF1B3668DC25BD2F5715C5F8844BE952D373CE3F47",
+      "controller_v10r2_changed_files_count": 4,
+      "deployed_live": false,
+      "closed_readiness_items": [
+        "P0-R01",
+        "P0-R02",
+        "P0-R03",
+        "P0-R04",
+        "G0-R1-CLASSIFICATION-07"
+      ]
+    }
   },
   "lane_b_shared_gate_and_fix13": {
     "shared_acceptance_gate_v2_resolved": {
@@ -76,7 +127,10 @@
       "mesh_inventory_examples_path": "results/validation/cross_benchmark_resolution_v2/G0_R09_MESH_INVENTORY_EXAMPLES.json",
       "mesh_inventory_examples_sha256": "F79CB89C8B7B6DD581A0807D3035CAC6A7EB53FB2B03ADA67A067F44B71FCFB9",
       "closed_gaps": [
-        "D1-F01..F10", "SEC6-R05..R12", "CBV2-BLOCK-01..05", "G0-R01..R03",
+        "D1-F01..F10",
+        "SEC6-R05..R12",
+        "CBV2-BLOCK-01..05",
+        "G0-R01..R03",
         "G0-R09 (independent physical U1/Q4+U3/T3 GP ID reconstruction & geometric T-junction MPC verification excluding RP/vis overlays)",
         "G0-R09A (finite-number checks on JSON & INP node coordinates and MPC weights rejecting NaN/+Inf/-Inf)"
       ],
@@ -133,5 +187,6 @@
       "candidate_summary_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/CANDIDATE_SUMMARY.json",
       "candidate_summary_sha256": "BB21A0131C961D5DDFAE3FE287E76938BABE1A1C6BF2B763A862E3483E271A0A"
     }
-  }
+  },
+  "updated_utc": "2026-12-16T14:13:46Z"
 }

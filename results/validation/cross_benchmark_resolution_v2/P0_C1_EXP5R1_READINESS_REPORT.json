@@ -1,0 +1,188 @@
+{
+  "schema": "P0_C1_EXP5R1_READINESS_R2_REPORT_V1",
+  "generated_utc": "2026-12-16T14:13:46Z",
+  "master_goal": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "master_goal_status": "OPEN",
+  "predecessor_review": {
+    "correlation_id": "HND-C22R-G0EXP5R1-20261216-004",
+    "decision": "REJECT",
+    "g0_r1_reconciled_audit_status": "ACCEPTED",
+    "validated_inner_sha256": "C0889EE7A735A73ED2F1DB5FFB03CA61ED77482F2D7CBD62E90AAD6A93C9DBC2"
+  },
+  "zero_live_changes_confirmed": {
+    "new_pbs_submissions": 0,
+    "live_controller_deployments": 0,
+    "uel_source_modifications": 0,
+    "g0_r1_reruns": 0
+  },
+  "closed_items": {
+    "P0-R01_production_integration_and_real_bug_caught": {
+      "status": "CLOSED",
+      "proof_path": "results/validation/cross_benchmark_resolution_v2/P0_R01_PRODUCTION_INTEGRATION_PROOF.json",
+      "proof_sha256": "B6C8C5100DB440133F87BC3B105EFCBB6DEA946E4CD2F317FF7BF9C1BFF4B637",
+      "real_production_bug_caught_and_fixed_in_v10r2": "End-to-end execution of actual Submit-Mode1Batch.ps1 against 2,988-node Case-1 cb_obstacle_v1.txt (75,688 bytes -> ~100.9 KB base64) hit the Windows 32,767-char CreateProcess limit on line 152 (-RemoteCommand). Fixed surgically in isolated V10R2 Submit-Mode1Batch.ps1 by routing contract files > 8192 bytes via guarded Invoke-GuardedSsh.ps1 -UploadFile while keeping small contract files (<= 8192 bytes, including G0/G0-R1) on the exact existing atomic -RemoteCommand path.",
+      "verified_paths": {
+        "schema": "P0_R01_PRODUCTION_INTEGRATION_PROOF_V1",
+        "candidate_version": "V10R2",
+        "large_obstacle_upload_fallback_verified": true,
+        "stage1_preflight_passed": true,
+        "stage1_datacheck_status": "BOOTSTRAP_READY",
+        "stage1_controller_reservation": "RES-M1C3-N2-84CFF4E506A1-PK_C1_C00_EXP5R1_DONOR_V2_DC",
+        "stage1_mock_pbs_id": "1499911.mmaster02",
+        "stage1_duplicate_reservation_rejected": true,
+        "genuine_n2_guard_receipt_schema": "PKG312_R2_N2_DATACHECK_RECEIPT_V1",
+        "stage1_v3_receipt_schema": "G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3",
+        "stage1_v3_receipt_digest": "65FDE5AE57397724AF4CACB0DFE102A9BCDF2A7DB0A9409DBF5F2960F0B4B214",
+        "stage1_replay_rejected": true,
+        "foreign_g0_r1_receipt_rejected_by_preflight_and_gate": true,
+        "windows_harvest_deleted_before_stage2_preflight": true,
+        "stage2_preflight_passed": true,
+        "stage2_datacheck_status": "PASS",
+        "stage2_controller_reservation": "RES-M1C3-N2-AE19859E3067-PK_C1_C00_EXP5R1_DONOR_V2",
+        "stage2_mock_pbs_id": "1499912.mmaster02",
+        "stage2_duplicate_reservation_rejected": true
+      }
+    },
+    "P0-R02_donor_checkpoint_acceptance_contract": {
+      "status": "CLOSED",
+      "contract_path": "results/validation/cross_benchmark_resolution_v2/P0_CASE1_DONOR_CHECKPOINT_ACCEPTANCE_CONTRACT.json",
+      "contract_sha256": "F2916F61381078084575BAEDB801177924E2AC6BFA7EB2F5D2071405ED119A31",
+      "selected_checkpoint_u2_mm": 0.00885,
+      "step1_equilibration_hold_increments": 50,
+      "mandatory_gates": [
+        "G_CKPT_01_newly_committed_mechanical_equilibrium",
+        "G_CKPT_02_committed_phase_kkt_stationarity",
+        "G_CKPT_03_100pct_accepted_increment_irreversibility_and_bounds",
+        "G_CKPT_04_authenticated_64bit_snapshot_provenance",
+        "G_CKPT_05_causal_damage_trigger_threshold",
+        "G_CKPT_06_explicit_incremental_energy_accounting"
+      ]
+    },
+    "P0-R03_two_step_v2_donor_package_and_snapshot_alignment": {
+      "status": "CLOSED",
+      "package_summary_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor_v2/P0_CASE1_C00_EXP5R1_V2_SUMMARY.json",
+      "package_summary_sha256": "7FA023E979E646B47A98C3FB102819D0BBD44DAA98A2211387A1DD27F8E5EBE0",
+      "deck_sha256": "B34C933B4EC2C2CE744BFD3EDF034D20BE92E73C0188C799695E5B129C40C7CF",
+      "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+      "dc_manifest_sha256": "84CFF4E506A180F3943D0CD69A5712FD54A512E36C4EE46744393826576DBF02",
+      "dc_pbs_sha256": "93F1CCA2E1BA859EC57996BF4CB6DEEB1220C822E89D406E384DC1A9A1C850D9",
+      "solve_manifest_sha256": "AE19859E3067A3D6941D55A06B57EC1DB108D37F850C25B22923386152E2D2F9",
+      "solve_pbs_sha256": "E889D6768761C9E11205942219321AFBC165B1B07E4732EAE35ABDA8AABB3E86",
+      "historical_v1_draft_preserved_untouched": true
+    },
+    "P0-R04_canonical_topology_slit_isolation_and_exhaustive_hashes": {
+      "status": "CLOSED",
+      "proof_path": "results/validation/cross_benchmark_resolution_v2/P0_R04_TOPOLOGY_AND_HASH_PROOF.json",
+      "proof_sha256": "F03E3C8DCF715F28B7D2578021D9269197972EEE3B9C2A54E760A91FBDD5F2A7",
+      "node_count": 2989,
+      "max_coordinate_diff_mm": 0.0,
+      "coincident_slit_flank_pairs": 25,
+      "elements_spanning_across_slit": 0,
+      "welded_slit_nodes": 0,
+      "exhaustive_package_file_count": 24
+    },
+    "G0-R1-CLASSIFICATION-07_post_commit_coupled_equilibrium": {
+      "status": "CLOSED",
+      "step1_classification": "FAIL_AT_STEP1",
+      "step1_post_commit_mech_res_kN": 0.05890709108477837,
+      "other_increments_classification": "UNVERIFIED",
+      "updated_files": [
+        "results/validation/cross_benchmark_resolution_v2/SHARED_CORRECTION_STATUS.json",
+        "results/validation/cross_benchmark_resolution_v2/CROSS_BENCHMARK_ACCEPTANCE_MATRIX.json",
+        "project_coordination/CURRENT_STATE.md"
+      ]
+    }
+  },
+  "isolated_v10r2_controller_candidate": {
+    "summary_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/CANDIDATE_SUMMARY.json",
+    "summary_sha256": "B5963351B0327B756A8665FF1B3668DC25BD2F5715C5F8844BE952D373CE3F47",
+    "changed_files_count": 4,
+    "unchanged_live_files_count": 2,
+    "changed_files": [
+      {
+        "target": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+        "before_live_v9_sha256": "77C04B8141DA175407C6477BC5FDDBDF3BDAC4DA199FF1E2B4C608BB48914C7C",
+        "after_candidate_sha256": "09B993075A975CC493D071E0799993A2F5B704D2658C8765C6DE56002085D241",
+        "candidate_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/exp_v5_g0_patch_trust_root.py",
+        "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/exp_v5_g0_patch_trust_root.py.patch",
+        "patch_sha256": "CE4C66BAF5105D70D4D124FFF1CF929D5A5D515C81910D5D68E79DEBCB04A77C"
+      },
+      {
+        "target": "scripts/hpc/preflight_package49_authorization.py",
+        "before_live_v8_sha256": "D349E14C416F20AA02A60313E956597B02139193CB8E61751526D3E9B9654BF8",
+        "after_candidate_sha256": "92A28635D31D45102CE14B80AFAB9B7BA6FDF5366E03DFEB4BF673AFE729AE50",
+        "candidate_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/preflight_package49_authorization.py",
+        "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/preflight_package49_authorization.py.patch",
+        "patch_sha256": "6197BA650C127815E1ECF1EBA91FA40F464C16FC1044C6FC646500E189854B6C"
+      },
+      {
+        "target": "scripts/hpc/Submit-Mode1Batch.ps1",
+        "before_live_v8_sha256": "8EB4B426ACFC60925F4F1309C059775040BE09EC4539B233AE7393CAE74B7D02",
+        "after_candidate_sha256": "3741E84DBE6F441D9E5096B5A4FDC28683E078263C6DAE65F4E0CE0DD7331DD8",
+        "candidate_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/Submit-Mode1Batch.ps1",
+        "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/Submit-Mode1Batch.ps1.patch",
+        "patch_sha256": "9D871225B10B696B09CCDDDEE7466F785527F0EE2F85D8E816D5754830B3F6A7",
+        "reason": "Fix real Windows 32,767-char CreateProcess overflow discovered by P0-R01 when deploying 75 KB Case-1 cb_obstacle_v1.txt via base64 -RemoteCommand; routes contract files > 8192 bytes through guarded Invoke-GuardedSsh.ps1 -UploadFile while keeping small contract files on exact existing atomic path."
+      },
+      {
+        "target": ".agents/scripts/Invoke-GuardedSsh.ps1",
+        "before_live_v8_sha256": "B6BF3201874116CB2B97780437F128DA922C6E4F143D3E2B6863879DE6EB5256",
+        "after_candidate_sha256": "25BD2FC8D009E6F5A55FCFCAA8F472B234872C45BF1B727C31AB505A5876A6A3",
+        "candidate_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/Invoke-GuardedSsh.ps1",
+        "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v2/Invoke-GuardedSsh.ps1.patch",
+        "patch_sha256": "FA8724AF43E26192F953439360741F1846C5590D446FCCDE2FC4E70F06EAFC0C"
+      }
+    ],
+    "unchanged_live_files": {
+      "scripts/hpc/mode1_execution_gate.py": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+      "scripts/hpc/Invoke-Mode1Execution.ps1": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7"
+    }
+  },
+  "requested_bounded_execution_release": {
+    "operation": "P0_CASE1_C00_ADMISSIBLE_DONOR_V2_CONDITIONAL_TWO_STAGE",
+    "controller_deployment": "EXACT_4_FILE_V10R2_UPGRADE_VERIFYING_LIVE_BEFORE_HASHES",
+    "entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "stage1_dc": {
+      "job_id": "PK_C1_C00_EXP5R1_DONOR_V2_DC",
+      "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V2-DC-0001",
+      "manifest_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor_v2/dc/M1_P0_C1_C00_EXP5R1_DONOR_V2_DC_MANIFEST.json",
+      "manifest_sha256": "84CFF4E506A180F3943D0CD69A5712FD54A512E36C4EE46744393826576DBF02",
+      "pbs_sha256": "93F1CCA2E1BA859EC57996BF4CB6DEEB1220C822E89D406E384DC1A9A1C850D9",
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 1,
+        "mode": "single-rank serial"
+      },
+      "max_submissions": 1,
+      "automatic_retry": false
+    },
+    "stage2_solve_conditional": {
+      "job_id": "PK_C1_C00_EXP5R1_DONOR_V2",
+      "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V2-SOLVE-0001",
+      "manifest_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor_v2/solve/M1_P0_C1_C00_EXP5R1_DONOR_V2_MANIFEST.json",
+      "manifest_sha256": "AE19859E3067A3D6941D55A06B57EC1DB108D37F850C25B22923386152E2D2F9",
+      "pbs_sha256": "E889D6768761C9E11205942219321AFBC165B1B07E4732EAE35ABDA8AABB3E86",
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 2,
+        "mode": "single-rank serial"
+      },
+      "max_submissions": 1,
+      "automatic_retry": false,
+      "preconditions": [
+        "Stage-1 PK_C1_C00_EXP5R1_DONOR_V2_DC terminal Exit_status=0",
+        "Authenticated G0_EXP5_DATACHECK_RECEIPT.json passed=true, zero forrtl errors, obstacle authenticated (2988 nodes, 2906 elements)",
+        "Zero UR3 and zero N_RP DOF-1 warnings in Stage-1 DAT",
+        "Authenticated G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3 recorded via mode1_execution_gate.py and verified by live Stage-2 -VerifyOnly"
+      ]
+    },
+    "total_max_new_pbs_submissions": 2,
+    "stop_condition": "After Stage-2 terminal completion, audit all 6 donor checkpoint gates (G_CKPT_01..06) and submit independent review BEFORE any FIX-13 C00->C01 transfer/hold execution."
+  },
+  "updated_status_file_hashes": {
+    "SHARED_CORRECTION_STATUS.json": "A2014D30E368463F3376C2A68C070CD01A1A028CA18D411FA996A0C846CD5273",
+    "CROSS_BENCHMARK_ACCEPTANCE_MATRIX.json": "6DCA85D469CF7B026EB0FB9DD54230F78DB90499DE8599935E03DB772935FD53"
+  }
+}
