@@ -1,15 +1,89 @@
-﻿# Layout inspection and outstanding corrections — in progress
+# Page-by-page layout audit ? second pass
 
-Reference: 75-page draft overview, all pages rendered 150 dpi, viewed as seven contact sheets; selected pages 1, 3, 9, 10, 26, 27, 41, 43, 51–54, 72 and 73 inspected at full render size. The subsequent 76-page precursor had detailed inspection at pages 41, 42, 53, 56 and 66. Page numbers refer to PDF pages, not printed folios. The final caption-only rebuild needs a fresh complete render and inspection.
+PDF SHA-256: `31e3bbd16565c741f272145a4540d3153074827a1f4cd0711360c192f641de24`. Physical PDF pages, not necessarily printed folios.
 
-- Title/abstract/nomenclature: registered title and examiner details applied; keywords separated; preliminary double-sided blank pages retained. Declaration remains unsigned and contains author-completion placeholders.
-- Case 1, 2, 4 damage: ten states preserved and enlarged as 3+2 groups with a shared colour scale; after-crop panels inspected on pages 41, 42, 53. Case 3 remains too dense and its embedded terminal-stage label needs scientific qualification against the failed transfer checks.
-- Historical Case 3 figures appear before the prospective subsection in the 75-page overview; Case 4 damage appears before the G0 patch subsection. Recheck all figure positions in the final build after page reflow.
-- G0 reviewed figure split into two panels: 75-page draft page 53 inspected; actual committed-state mechanical equilibrium failure is reported in the nearby text.
-- Case 1 cost table revised into wider columns and inspected on 76-page precursor page 56. Most other tables retain small text and boxed narrow cells, notably 3.2, 4.4–4.7 and the appendix inventory; redesign and detailed verification are outstanding.
-- The 75-page draft had a three-line continuation at page 65. The shortened paragraph fits on page 66 in the 76-page precursor.
-- Text flow, odd/even text margins, all figures/tables and captions, every full-resolution page, and actual readability of small labels remain unverified. A contact-sheet overview does not establish publication quality.
+The previous 82-page rendering was inspected at contact-sheet scale for every page; pages 1?62 retain the same pagination in this 81-page build. The closing summary was shortened, eliminating the three-line spill and shifting later pages. Full-resolution inspection and independent quantitative verification remain outstanding except where explicitly noted below. A contact-sheet overview cannot establish figure legibility or scientific correctness.
 
-## Same-file update, 16 December
-
-The working revision is still `main-layout-revision-in-progress.pdf`; previous state is recoverable from Git. In the 79-page build, Tables 4.4 and 4.5 are on PDF page 39, printed page 29, and were inspected at 150 dpi. They use larger unboxed columns and preserve failure qualifications in the surrounding text. PDF page 40 holds the uninterrupted Case 1–2 discussion; the separate, enlarged vector response plots appear on pages 41 and 42, followed by damage figures. The source now identifies historical eight-CPU runs separately from the present serial execution scope, adds the bibliography to the contents, names the C05–C06 plot as stored-energy histories rather than a work balance, and describes job 1429325 strictly as a datacheck. The full page-by-page visual audit and remaining figure and table corrections have not been completed.
+| PDF page | Extracted page identifier | Review status / correction |
+|---:|---|---|
+| 1 | Application of Built-in Adaptive Remeshing and | Previous-build page overview only; detailed visual and scientific review pending. |
+| 2 | Blank page | Duplex/front-matter blank retained; overview. |
+| 3 | III | Previous-build page overview only; detailed visual and scientific review pending. |
+| 4 | Blank page | Duplex/front-matter blank retained; overview. |
+| 5 | V | Previous-build page overview only; detailed visual and scientific review pending. |
+| 6 | Blank page | Duplex/front-matter blank retained; overview. |
+| 7 | VII | Previous-build page overview only; detailed visual and scientific review pending. |
+| 8 | VIII                                                                                 Contents | Previous-build page overview only; detailed visual and scientific review pending. |
+| 9 | IX | Previous-build page overview only; detailed visual and scientific review pending. |
+| 10 | Blank page | Duplex/front-matter blank retained; overview. |
+| 11 | 1 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 12 | 2                                                                                 1. Introducti | Previous-build page overview only; detailed visual and scientific review pending. |
+| 13 | 1.3. Structure of the thesis                                                                  3 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 14 | 4                                                                            1. Introduction | Previous-build page overview only; detailed visual and scientific review pending. |
+| 15 | 5 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 16 | 6                                                             2. Theoretical Foundations and St | Previous-build page overview only; detailed visual and scientific review pending. |
+| 17 | 2.1. Phase-field fracture mechanics                                                             | Previous-build page overview only; detailed visual and scientific review pending. |
+| 18 | 8                                                 2. Theoretical Foundations and State of the A | Previous-build page overview only; detailed visual and scientific review pending. |
+| 19 | 2.2. Reference model and MISESERI adaptivity                                                 9 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 20 | 10                                                 2. Theoretical Foundations and State of the  | Previous-build page overview only; detailed visual and scientific review pending. |
+| 21 | 2.3. Adaptive remeshing in Abaqus                                                        11 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 22 | 12 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 23 | 3.2. Mesh sizing criterion                                                                    1 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 24 | 14                                              3. One-Shot Error-Driven Adaptive Refinement | Previous-build page overview only; detailed visual and scientific review pending. |
+| 25 | 3.3. Benchmark results                                                                          | Previous-build page overview only; detailed visual and scientific review pending. |
+| 26 | 16                                                                                              | Previous-build page overview only; detailed visual and scientific review pending. |
+| 27 | 3.4. Limitations                                                                                | Previous-build page overview only; detailed visual and scientific review pending. |
+| 28 | 18                                                 3. One-Shot Error-Driven Adaptive Refinement | Previous-build page overview only; detailed visual and scientific review pending. |
+| 29 | 19 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 30 | 20                                     4. Incremental Adaptive Remeshing with History Transfer | Previous-build page overview only; detailed visual and scientific review pending. |
+| 31 | 4.2. Incremental adaptive method and state handling                                             | Previous-build page overview only; detailed visual and scientific review pending. |
+| 32 | 22                                       4. Incremental Adaptive Remeshing with History Transfe | Previous-build page overview only; detailed visual and scientific review pending. |
+| 33 | 4.2. Incremental adaptive method and state handling                                             | Previous-build page overview only; detailed visual and scientific review pending. |
+| 34 | 24                                      4. Incremental Adaptive Remeshing with History Transfer | Previous-build page overview only; detailed visual and scientific review pending. |
+| 35 | 4.3. Benchmark setup                                                                          2 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 36 | 26                                           4. Incremental Adaptive Remeshing with History Tra | Previous-build page overview only; detailed visual and scientific review pending. |
+| 37 | 4.4. Benchmark results                                                                          | Previous-build page overview only; detailed visual and scientific review pending. |
+| 38 | 28                                     4. Incremental Adaptive Remeshing with History Transfer | Previous-build page overview only; detailed visual and scientific review pending. |
+| 39 | 4.4. Benchmark results                                                                          | Previous-build page overview only; detailed visual and scientific review pending. |
+| 40 | 30                                       4. Incremental Adaptive Remeshing with History Transfe | Previous-build page overview only; detailed visual and scientific review pending. |
+| 41 | 4.4. Benchmark results                                                                          | Previous-build page overview only; detailed visual and scientific review pending. |
+| 42 | 32                                                                           4. Incremental Ada | Previous-build page overview only; detailed visual and scientific review pending. |
+| 43 | 4.4. Benchmark results                                                                          | Previous-build page overview only; detailed visual and scientific review pending. |
+| 44 | 34                                      4. Incremental Adaptive Remeshing with History Transfer | Previous-build page overview only; detailed visual and scientific review pending. |
+| 45 | 4.4. Benchmark results                                                                      35 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 46 | 36                                       4. Incremental Adaptive Remeshing with History Transfe | Previous-build page overview only; detailed visual and scientific review pending. |
+| 47 | 4.4. Benchmark results                                                                          | Case 3 complete reference curve restored; detailed figure review. |
+| 48 | 38                                                                    4. Incremental Adaptive R | Case 3 sensitivity plots separated; detailed figure review. |
+| 49 | 4.4. Benchmark results                                                                          | Previous-build page overview only; detailed visual and scientific review pending. |
+| 50 | 40                                        4. Incremental Adaptive Remeshing with History Transf | Previous-build page overview only; detailed visual and scientific review pending. |
+| 51 | 4.4. Benchmark results                                                                          | Previous-build page overview only; detailed visual and scientific review pending. |
+| 52 | 42                                        4. Incremental Adaptive Remeshing with History Transf | C06 native mesh and nodal damage added; selected figure inspected. |
+| 53 | 4.4. Benchmark results                                                                       43 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 54 | 44                                               4. Incremental Adaptive Remeshing with History | Previous-build page overview only; detailed visual and scientific review pending. |
+| 55 | 4.4. Benchmark results                                                                   45 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 56 | 46                                                              4. Incremental Adaptive Remeshi | Case 4 eleven-cycle curve added; detailed figure review. |
+| 57 | 4.4. Benchmark results                                                                          | Separate Case 4 cost panel; detailed figure review; small damage labels remain. |
+| 58 | 48                                      4. Incremental Adaptive Remeshing with History Transfer | Previous-build page overview only; detailed visual and scientific review pending. |
+| 59 | 4.4. Benchmark results                                                                      49 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 60 | 50                                       4. Incremental Adaptive Remeshing with History Transfe | Previous-build page overview only; detailed visual and scientific review pending. |
+| 61 | 4.5. Representative computational cost analysis                                                 | Previous-build page overview only; detailed visual and scientific review pending. |
+| 62 | 52                                      4. Incremental Adaptive Remeshing with History Transfer | Chapter 4 closing text shortened to remove spill; text extraction checked. |
+| 63 | 53 | Repaginated; detailed visual review pending. |
+| 64 | 54                                                                                  5. Discussi | Repaginated; detailed visual review pending. |
+| 65 | 5.2. Central unresolved Case 3 force discrepancy                                                | Repaginated; detailed visual review pending. |
+| 66 | 56                                                                               5. Discussion | Repaginated; detailed visual review pending. |
+| 67 | 5.3. Methodological, numerical, and validation limitations                                  57 | Repaginated; detailed visual review pending. |
+| 68 | 58                                                                                    5. Discus | Repaginated; detailed visual review pending. |
+| 69 | 59 | Repaginated; detailed visual review pending. |
+| 70 | 60                                                                     6. Summary and Outlook | Repaginated; detailed visual review pending. |
+| 71 | 6.2. Outlook                                                                                61 | Repaginated; detailed visual review pending. |
+| 72 | 62 | Repaginated; detailed visual review pending. |
+| 73 | A.2. Local execution workflows and key parameters                                               | Repaginated; detailed visual review pending. |
+| 74 | 64                                                                               A. User manual | Repaginated; detailed visual review pending. |
+| 75 | A.5. Operational limits and troubleshooting notes                                         65 | Repaginated; detailed visual review pending. |
+| 76 | 66 | Repaginated; detailed visual review pending. |
+| 77 | B.3. Secondary variants, detailed Case 1 telemetry, and run inventory                        67 | Repaginated; detailed visual review pending. |
+| 78 | 68                                                                        B. Supplementary resu | Repaginated; detailed visual review pending. |
+| 79 | B.3. Secondary variants, detailed Case 1 telemetry, and run inventory                           | Repaginated; detailed visual review pending. |
+| 80 | 70 | Repaginated; detailed visual review pending. |
+| 81 | Bibliography                                                                                 71 | Repaginated; detailed visual review pending. |
