@@ -17,3 +17,7 @@ The 79-page predecessor (before the final table-alignment-only edit) was rendere
 ## Second-pass build, 16 December 2026
 
 Working PDF overwritten in place: `main-layout-revision-in-progress.pdf`; SHA-256 `31e3bbd16565c741f272145a4540d3153074827a1f4cd0711360c192f641de24`; 81 A4 pages. `latexmk -g -pdf -interaction=nonstopmode -halt-on-error -outdir=../layout-build main.tex` completed with exit 0. Final log: 0 overfull horizontal and 0 overfull vertical boxes. MiKTeX reports user/administrator updates out of sync. Page-by-page review coverage and limitations are in `THESIS_LAYOUT_INSPECTION_IN_PROGRESS.md`. The previous three-line Chapter 4 spill was eliminated by concise summary editing.
+
+## Independent-review pass, 16 December 2026
+
+Updated same working PDF SHA-256: `3d4927a09d84bc4c44a05b902a159f7ee06995bce8ed8a0116dce0e235a79ca8` (82 A4 pages). The LaTeX build completed with exit 0; final log text search found no overfull boxes, undefined references or citations. MiKTeX reports user/administrator updates out of sync. Changed response and energy figures were individually rendered and inspected; a new full-page visual audit was not completed. Earlier per-page notes refer to the prior 81-page PDF and must not be used as current pagination.

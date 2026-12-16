@@ -48,6 +48,16 @@ def make_case3():
     ax.plot(p15[:,0],p15[:,1],color="#e67e22",lw=1.8,ls="--",label="Adaptive, 1.5 mm (1425369 + 1425778)")
     ax.plot(fixed["u2_mm"],np.abs(fixed["rf2_kn"]),color="#526575",lw=2.3,ls=":",label="Fixed STATIC (1425098)")
     ax.scatter([fixed["u2_mm"][-1]],[abs(fixed["rf2_kn"][-1])],color="#526575",marker="X",s=64,zorder=6,label="Fixed solver termination")
+    # Hold reactions occur at the preceding donor's terminal displacement.
+    # These are failed diagnostics, not physically validated fracture events.
+    for data, cyc, label, offset in [(w10,1,'C01: -11.33%',(8,-18)),
+                                      (w10,22,'C22: -92.03%',(-90,18)),
+                                      (w15,28,'C28: +29.34%',(-100,20))]:
+        metrics={row['cycle']:row for row in data['per_cycle_metrics']}
+        x=metrics[cyc-1]['terminal_u2_mm']; y=metrics[cyc]['gate']['step1_reequilibration_rf2_kn']
+        ax.scatter([x],[y],marker='x',s=55,linewidths=1.8,color='#a42124',zorder=8)
+        ax.annotate(label,(x,y),xytext=offset,textcoords='offset points',fontsize=8,
+                    color='#9e2424',arrowprops={'arrowstyle':'-','color':'#9e2424','lw':.7})
     ax.axvline(.258518,color="#7f8c8d",ls=":",lw=1.0,label="Adaptive resume boundary")
     ax.set(xlim=(0,.295),ylim=(-.05,5.5),xlabel=r"Displacement $u_2$ (mm)",ylabel=r"Reaction magnitude $|R_2|$ (kN)")
     ax.grid(True);ax.legend(loc="upper right",fontsize=8.5,framealpha=.95)

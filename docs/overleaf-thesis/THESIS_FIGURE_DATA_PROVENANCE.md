@@ -22,3 +22,7 @@ Recovered UEL energy histories: C02 (`figures/case3_c02_energy_uel.csv`, SHA-256
 The separate local-workstation eleven-cycle seven-hole history is reconstructed from all 11 retained per-cycle `.dat` files under `models/pandey_kumar_mode1/293_method_c_case5/local_windows_full_run/`. The preserved `figures/case4_local_11cycle_history.csv` contains 387 printed U2/RF2 records; `figures/case4_local_11cycle_sources.csv` records the SHA-256 and row count for each source. The Cycle-10 terminal record is 0.010105091 mm, 0.079900395 kN. The line plot draws each cycle separately and identifies the local run; it is not compared as an equal-endpoint or equal-platform cost result.
 
 Outstanding: authenticate the remaining adaptive-curve raw histories, verify all other thesis figures against their original numerical sources, and complete scientific and full-resolution layout review.
+
+## Independent-review pass
+
+`figures/case3_c05_c06_energy_uel.csv`: SHA-256 `ee2593551c3797bc6738922c61e0dbf5689aa5938532a0636a0787c418238971`; copied from `results/validation/case3_orchestration/thesis_c02_c06_pack/C02_C06_UEL_ENERGY_BALANCE.csv`. `generate_ch4_energy_histories.py` combines it with the previously documented C02-C04 logs, preserves within-cycle order and uses normalized within-cycle step time only for the horizontal display. The lower panel is derived directly from receiver-hold and preceding terminal values; it is not external-work balance. Plot SHA-256 `68b6f71fd85ab9066ad4214718a5e85d0e5d41c9982f65e528f1da7f34457271`.
