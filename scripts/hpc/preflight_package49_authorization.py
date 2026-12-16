@@ -54,6 +54,14 @@ RC03V4_R3_OPERATION = 'A6_RC03_V4_R3_TRISTATE_STAGE1_DC'
 RC03V4_R3_STAGE_JOB = 'c3_c07q_a1_s1_hold_dc_r3'
 RC03V4_CONTRACT_FILES = ['cb_exec_mode_v3.txt', 'cb_exec_mode_v3.sha256',
                          'cb_attempt_auth_v1.txt', 'cb_attempt_auth_v1.sha256']
+G0_EXP5_ADAPTER = 'mode1-exp-v5-g0-patch-v1'
+G0_EXP5_UEL_SHA = '457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D'
+G0_EXP5_DC_MANIFEST_SHA = 'D4A766C47148297480F04C0D837EF163426C9313A1B1AD8BEBE47976005DCFA0'
+G0_EXP5_SOLVE_MANIFEST_SHA = 'F63F3EA5FDDEB1F075A74E771E204951D4AE5B54E61B5EAEE1620241FCB89DDD'
+G0_EXP5_DC_PBS_SHA = '9E9C22B31F111CE2A8CB44A0E995040F7A7B2E235C97A3535F25F5F7E45E4FE8'
+G0_EXP5_SOLVE_PBS_SHA = '8AFFA70004D705F335EF53DF56B1051BCF522D3DE61934CACAA71EE15D3520EE'
+G0_EXP5_NOTIF_SHA = '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11'
+G0_EXP5_WATCHDOG_SHA = 'E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21'
 
 
 def rc03v4_stage1_preflight_binding(contract_id=RC03V4_STAGE1_CONTRACT_ID):
@@ -562,6 +570,14 @@ def standalone_solve_pin(batch):
     return case3_standalone_solve_pin(batch)[1]
 
 
+def _remote_fs_path(posix_path):
+    return Path(posix_path)
+
+
+def _stat_mode(path):
+    return path.stat().st_mode & 0o777
+
+
 def run_shell(body, expected_status=0):
     with tempfile.TemporaryDirectory(prefix='p49-preflight-') as directory:
         script = Path(directory) / 'check.sh'
@@ -574,10 +590,22 @@ def run_shell(body, expected_status=0):
 
 def check(payload):
     global RUN
-    if payload.get('batch', {}).get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', 'mode1-rc03v4-stage1-qualification-v1'):
+    if payload.get('batch', {}).get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', 'mode1-rc03v4-stage1-qualification-v1', G0_EXP5_ADAPTER):
         target=payload['batch'].get('remote_run_dir','')
         require(re.fullmatch(r'/scratch(?:9|temp)/pr21vyci/runs/mode1_[a-z0-9_/]+',target) and '..' not in target, 'Unsafe Mode-I scratch path')
-        RUN=Path(target)
+        if payload.get('batch', {}).get('adapter') == G0_EXP5_ADAPTER:
+            g0_jobs = payload.get('batch', {}).get('jobs') or []
+            require(len(g0_jobs) == 1, 'EXP_V5 G0 requires exactly one job')
+            g0_kind = g0_jobs[0].get('job_kind')
+            if g0_kind == 'DATACHECK':
+                require(target == '/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc',
+                        'EXP_V5 G0 Stage-1 DC remote_run_dir mismatch')
+            elif g0_kind == 'SOLVE':
+                require(target == '/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve',
+                        'EXP_V5 G0 Stage-2 SOLVE remote_run_dir mismatch')
+            else:
+                require(False, 'Unsupported EXP_V5 G0 job_kind: ' + str(g0_kind))
+        RUN=_remote_fs_path(target)
     # Live scheduler capacity is a technical resource check, not an approval.
     active=subprocess.run(['qstat','-f','-u','pr21vyci'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,universal_newlines=True,timeout=20)
     require(active.returncode==0,'Cannot verify live scheduler capacity')
@@ -694,6 +722,23 @@ def check(payload):
             verify_standalone_pbs_contract(text, standalone_pin)
             if standalone_pin.get('pbs_sha256'):
                 require(hashlib.sha256(text.encode('utf-8')).hexdigest().upper() == standalone_pin['pbs_sha256'].upper(), 'Standalone SOLVE PBS hash mismatch')
+        if batch.get('adapter') == G0_EXP5_ADAPTER:
+            require(job['input'] in facts and facts.get('f42_mixed_uel_committed_obstacle_exp_v5.for', '').upper() == G0_EXP5_UEL_SHA,
+                    'EXP_V5 G0 staged input or UEL mismatch')
+            require(facts.get('job_notifications.sh', '').upper() == G0_EXP5_NOTIF_SHA
+                    and facts.get('n2_execution_guard.py', '').upper() == G0_EXP5_WATCHDOG_SHA,
+                    'EXP_V5 G0 notification or watchdog script hash mismatch')
+            pbs_raw_sha = hashlib.sha256(pbs_path.read_bytes()).hexdigest().upper()
+            if job.get('job_kind') == 'DATACHECK':
+                require(payload.get('manifest_sha256', '').upper() == G0_EXP5_DC_MANIFEST_SHA
+                        and pbs_raw_sha == G0_EXP5_DC_PBS_SHA,
+                        'EXP_V5 G0 Stage-1 DC manifest or PBS hash mismatch')
+            elif job.get('job_kind') == 'SOLVE':
+                require(payload.get('manifest_sha256', '').upper() == G0_EXP5_SOLVE_MANIFEST_SHA
+                        and pbs_raw_sha == G0_EXP5_SOLVE_PBS_SHA,
+                        'EXP_V5 G0 Stage-2 SOLVE manifest or PBS hash mismatch')
+            else:
+                require(False, 'Unsupported EXP_V5 G0 job_kind: ' + str(job.get('job_kind')))
         if is_rc03v4_stage1:
             validate_rc03v4_stage1_preflight(batch, payload, facts, pbs_text=text)
         for m_auth in re.findall(r'open\(\s*["\']([A-Za-z0-9_.-]+AUTHORIZATION\.json)["\']', text):
@@ -702,12 +747,14 @@ def check(payload):
             require(hashlib.sha256(ap.read_bytes()).hexdigest().lower() == payload['manifest_sha256'].lower(),
                     'Staged manifest hash mismatch: ' + m_auth)
         for dep in re.findall(r'(?:source|python3?|cp\s+(?:-p\s+)?)\s+["\']?\$\{RUN_DIR\}/([A-Za-z0-9_.-]+)["\']?', text):
+            if batch.get('adapter') == G0_EXP5_ADAPTER and dep == 'M1_G0_DC_BINDING.json':
+                continue
             require((RUN / dep).is_file(), 'Missing staged runtime dependency: ' + dep)
 
     helper = RUN / 'job_notifications.sh'
     require(helper.is_file(), 'Missing staged notification helper')
     cfg = Path.home() / '.config/adaptive-remeshing/notifications.env'
-    require(cfg.is_file() and cfg.stat().st_mode & 0o777 == 0o600,
+    require(cfg.is_file() and _stat_mode(cfg) == 0o600,
             'Notification configuration must exist with mode 600')
     require(shutil.which('sendmail'), 'sendmail unavailable; email acceptance unverified')
 
@@ -944,6 +991,91 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
                 'contract_files': list(RC03V4_CONTRACT_FILES),
             }
             continue
+        if batch.get('adapter') == G0_EXP5_ADAPTER:
+            if job.get('job_kind') == 'DATACHECK':
+                datachecks[job['id']] = {'status': 'BOOTSTRAP_READY', 'job_kind': 'DATACHECK', 'input_sha256': facts[job['input']], 'dat_sha256': None}
+                continue
+            rcpt_path = RUN / 'g0_stage1_terminal_receipt.json'
+            require(rcpt_path.is_file(), 'G0 Stage-2 missing authenticated g0_stage1_terminal_receipt.json (no blind DAT fallback)')
+            rcpt = json.loads(rcpt_path.read_text(encoding='utf-8'))
+            dc_run_dir = '/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc'
+            require(rcpt.get('schema') == 'G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3'
+                    and rcpt.get('contract_id') == 'EXP_V5_G0_PATCH_DC_EXACT_BINDING_V1'
+                    and rcpt.get('reservation_id') == 'RES-M1G0-EXP5-PATCH-DC-0001'
+                    and rcpt.get('job') == 'PK_EXP5_PATCH_EQ_Q1_DC'
+                    and rcpt.get('run_dir') == dc_run_dir
+                    and str(rcpt.get('manifest_sha256') or '').upper() == G0_EXP5_DC_MANIFEST_SHA
+                    and rcpt.get('exit_status') == 0 and rcpt.get('datacheck_complete') is True
+                    and rcpt.get('submission_receipt_verified') is True
+                    and rcpt.get('scheduler_terminal_verified') is True
+                    and rcpt.get('notification_verified') is True
+                    and re.fullmatch(r'\d+\.mmaster02', str(rcpt.get('pbs_job_id') or ''))
+                    and str(rcpt.get('attempt_id') or '').startswith('pk_exp5_patch_eq_q1_dc_' + str(rcpt.get('pbs_job_id') or ''))
+                    and rcpt.get('remote_attempt_dat_path') == f"{dc_run_dir}/attempts/{rcpt.get('attempt_id')}/PK_EXP5_PATCH_EQ_Q1_DC.dat"
+                    and rcpt.get('remote_dat_path') == f"{dc_run_dir}/PK_EXP5_PATCH_EQ_Q1_DC.dat"
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('command_sha256') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('deck_sha256') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('uel_sha256') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('dat_sha256') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('exec_record_sha256') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('dc_guard_receipt_sha256') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('scheduler_terminal_sha256') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('notification_evidence_sha256') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('stdout_sha256') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('receipt_sha256') or '')),
+                    'G0 Stage-1 terminal receipt incomplete/unauthenticated')
+            _rcpt_core = {
+                'schema': rcpt.get('schema'),
+                'contract_id': rcpt.get('contract_id'),
+                'manifest_sha256': str(rcpt.get('manifest_sha256') or '').upper(),
+                'reservation_id': rcpt.get('reservation_id'),
+                'controller_res_id': rcpt.get('controller_res_id'),
+                'pbs_job_id': rcpt.get('pbs_job_id'),
+                'job': rcpt.get('job'),
+                'attempt_id': rcpt.get('attempt_id'),
+                'command_sha256': str(rcpt.get('command_sha256') or '').upper(),
+                'run_dir': rcpt.get('run_dir'),
+                'deck_sha256': str(rcpt.get('deck_sha256') or '').upper(),
+                'uel_sha256': str(rcpt.get('uel_sha256') or '').upper(),
+                'exit_status': rcpt.get('exit_status'),
+                'datacheck_complete': rcpt.get('datacheck_complete'),
+                'remote_attempt_dat_path': rcpt.get('remote_attempt_dat_path'),
+                'remote_dat_path': rcpt.get('remote_dat_path'),
+                'dat_sha256': str(rcpt.get('dat_sha256') or '').upper(),
+                'exec_record_sha256': str(rcpt.get('exec_record_sha256') or '').upper(),
+                'dc_guard_receipt_sha256': str(rcpt.get('dc_guard_receipt_sha256') or '').upper(),
+                'scheduler_terminal_sha256': str(rcpt.get('scheduler_terminal_sha256') or '').upper(),
+                'notification_evidence_sha256': str(rcpt.get('notification_evidence_sha256') or '').upper(),
+                'stdout_sha256': str(rcpt.get('stdout_sha256') or '').upper(),
+                'submission_receipt_verified': bool(rcpt.get('submission_receipt_verified')),
+                'scheduler_terminal_verified': bool(rcpt.get('scheduler_terminal_verified')),
+                'notification_verified': bool(rcpt.get('notification_verified')),
+            }
+            _expected_rcpt_sha = hashlib.sha256(json.dumps(_rcpt_core, sort_keys=True, separators=(',', ':')).encode('utf-8')).hexdigest().upper()
+            require(str(rcpt['receipt_sha256']).upper() == _expected_rcpt_sha, 'G0 Stage-1 terminal receipt digest tampered/invalid')
+            attempt_guard_p = _remote_fs_path(f"{dc_run_dir}/attempts/{rcpt['attempt_id']}/G0_EXP5_DATACHECK_RECEIPT.json")
+            require(attempt_guard_p.is_file(), 'G0 Stage-1 remote attempt guard receipt missing: ' + str(attempt_guard_p))
+            require(hashlib.sha256(attempt_guard_p.read_bytes()).hexdigest().upper() == str(rcpt['dc_guard_receipt_sha256']).upper(),
+                    'G0 Stage-1 remote attempt guard receipt hash mismatch')
+            dc_p = _remote_fs_path(str(rcpt.get('remote_attempt_dat_path') or ''))
+            require(dc_p.is_file(), 'G0 Stage-1 DAT in authenticated remote attempt directory missing: ' + str(dc_p))
+            dc_bytes = dc_p.read_bytes()
+            dc_sha = hashlib.sha256(dc_bytes).hexdigest()
+            require(dc_sha.upper() == str(rcpt['dat_sha256']).upper(),
+                    'G0 Stage-1 DAT hash disagrees with authenticated terminal receipt')
+            dc_txt = dc_bytes.decode(errors='replace')
+            require('ANALYSIS DATACHECK COMPLETE' in dc_txt and '***ERROR' not in dc_txt
+                    and 'EXP_V5 Method C PK_EXP5_PATCH_EQ_Q1' in dc_txt,
+                    'G0 Stage-1 datacheck incomplete, error, or foreign DAT')
+            datachecks[job['id']] = {
+                'status': 'PASS',
+                'job_kind': 'SOLVE',
+                'input_sha256': facts[job['input']],
+                'remote_attempt_dat_path': str(rcpt['remote_attempt_dat_path']),
+                'dat_sha256': dc_sha,
+                'receipt_sha256': str(rcpt['receipt_sha256']),
+            }
+            continue
         if is_python_cn:
             require(job['input'] in facts, 'Unbound Python entrypoint input')
             datachecks[job['id']] = {'status':'PYTHON_ENV_PASS', 'input_sha256':facts[job['input']],
@@ -1020,6 +1152,8 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
         dc_summary_status = 'RC03V4_STAGE1_READY'
     elif standalone_pin is not None:
         dc_summary_status = 'EXTERNAL_PREDECESSOR_ACCEPTED'
+    elif adapter_name == G0_EXP5_ADAPTER:
+        dc_summary_status = datachecks[batch['jobs'][0]['id']]['status']
     elif is_python_cn:
         dc_summary_status = 'PYTHON_ENV_PASS'
     else:

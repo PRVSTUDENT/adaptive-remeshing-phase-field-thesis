@@ -42,12 +42,19 @@ CASE3_METHODC_ADAPTERS = ('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-
 # ledger file (project_coordination/MODE1_EXECUTION_LEDGER.json).
 # ---------------------------------------------------------------------------
 import importlib.util as _rc03v4_importlib_util
-_RC03V4_TRUST_ROOT_PATH = Path(__file__).resolve().parent / 'rc03v4_stage1_trust_root.py'
+_RC03V4_LOCAL = Path(__file__).resolve().parent / 'rc03v4_stage1_trust_root.py'
+_RC03V4_TRUST_ROOT_PATH = _RC03V4_LOCAL if _RC03V4_LOCAL.is_file() else (Path(__file__).resolve().parents[4] / 'scripts' / 'hpc' / 'rc03v4_stage1_trust_root.py')
 _RC03V4_SPEC = _rc03v4_importlib_util.spec_from_file_location('rc03v4_stage1_trust_root', _RC03V4_TRUST_ROOT_PATH)
 rc03v4 = _rc03v4_importlib_util.module_from_spec(_RC03V4_SPEC)
 _RC03V4_SPEC.loader.exec_module(rc03v4)
 RC03V4_STAGE1_ADAPTER = rc03v4.RC03V4_STAGE1_ADAPTER
 RC03V4_STAGE1_TECHNICAL_STAGE = rc03v4.RC03V4_STAGE1_TECHNICAL_STAGE
+_G0EXP5_TRUST_ROOT_PATH = Path(__file__).resolve().parent / 'exp_v5_g0_patch_trust_root.py'
+_G0EXP5_SPEC = _rc03v4_importlib_util.spec_from_file_location('exp_v5_g0_patch_trust_root', _G0EXP5_TRUST_ROOT_PATH)
+g0exp5 = _rc03v4_importlib_util.module_from_spec(_G0EXP5_SPEC)
+_G0EXP5_SPEC.loader.exec_module(g0exp5)
+G0_EXP5_ADAPTER = g0exp5.G0_ADAPTER
+G0_EXP5_TECHNICAL_STAGE = g0exp5.G0_TECHNICAL_STAGE
 
 # ---------------------------------------------------------------------------
 # Case 3 STANDALONE SOLVE external-predecessor qualification
@@ -713,8 +720,8 @@ def validate_manifest(path, root=ROOT):
     path=Path(path).resolve()
     require(path.is_relative_to((root/'models/pandey_kumar_mode1').resolve()), 'Manifest outside Mode-I models')
     batch=load(path)
-    require(batch.get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-uel-trace-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', RC03V4_STAGE1_ADAPTER) and batch.get('scientific_scope') in ('MODE1', 'FIVE_HOLE'), 'Qualified manifest required')
-    require(batch.get('technical_stage') in ('C1-0','C1-1','C1-2','CASE3_METHOD_C_N2','MODE1_BASELINE','EXPERIMENTAL_OFFSET','CONTINUUM_PREANALYSIS','UEL_TRACE','EXPERIMENTAL_IRREVERSIBLE','STAGGERED_SOLVER','FIVE_HOLE_AMOR','FIVE_HOLE_ADAPTED','FIVE_HOLE_CAUSAL_PILOT','PYTHON_COUPLED_NEWTON', RC03V4_STAGE1_TECHNICAL_STAGE), 'Outside active scientific stages')
+    require(batch.get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-uel-trace-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', RC03V4_STAGE1_ADAPTER, G0_EXP5_ADAPTER) and batch.get('scientific_scope') in ('MODE1', 'FIVE_HOLE'), 'Qualified manifest required')
+    require(batch.get('technical_stage') in ('C1-0','C1-1','C1-2','CASE3_METHOD_C_N2','MODE1_BASELINE','EXPERIMENTAL_OFFSET','CONTINUUM_PREANALYSIS','UEL_TRACE','EXPERIMENTAL_IRREVERSIBLE','STAGGERED_SOLVER','FIVE_HOLE_AMOR','FIVE_HOLE_ADAPTED','FIVE_HOLE_CAUSAL_PILOT','PYTHON_COUPLED_NEWTON', RC03V4_STAGE1_TECHNICAL_STAGE, G0_EXP5_TECHNICAL_STAGE), 'Outside active scientific stages')
     require(batch.get('automatic_retry') is False, 'Blind automatic retries disallowed')
     jobs=batch['jobs']
     require(1 <= len(jobs)==batch['max_submissions'] <= 2, 'Batch must contain 1-2 named jobs')
@@ -748,10 +755,23 @@ def validate_manifest(path, root=ROOT):
             or any(str(name).startswith('f42_mixed_uel_restart_aware_rc03_v4') for name in files)
             or any(h in (UEL_EXPERIMENTAL_RC03V4, rc03v4.RC03V4_R3_UEL_SHA.lower()) for h in [str(v).lower() for v in files.values()])):
         require(False, 'RC03 V4 stage-1 classification requires the isolated experimental qualification adapter')
+    is_g0_exp5 = (batch.get('adapter') == G0_EXP5_ADAPTER)
+    if (not is_g0_exp5) and (
+            batch.get('technical_stage') == G0_EXP5_TECHNICAL_STAGE
+            or batch.get('g0_qualification_contract') in tuple(g0exp5.G0_PROFILES)
+            or g0exp5.EXP_V5_FILENAME in files
+            or any(str(v).lower() == g0exp5.EXP_V5_UEL_SHA.lower() for v in files.values())):
+        require(False, 'EXP_V5 G0 experimental source requires isolated adapter mode1-exp-v5-g0-patch-v1')
     if is_rc03v4_stage1:
         require(len(jobs) == 1 and batch.get('max_submissions') == 1,
                 'RC03 V4 stage-1 requires exactly one job and one submission')
         rc03v4.validate_stage1_manifest(batch, files, jobs[0], path)
+    elif is_g0_exp5:
+        require(len(jobs) == 1 and batch.get('max_submissions') == 1, 'EXP_V5 G0 requires exactly one job')
+        try:
+            g0exp5.validate_g0_manifest(batch, files, jobs[0], path)
+        except (ValueError, KeyError, TypeError) as _g0e:
+            require(False, str(_g0e))
     elif is_trace:
         require(batch.get('diagnostic_kind')=='NONINVASIVE_HISTORY_CALL_TRACE' and batch.get('hypothesis'), 'Reviewed trace hypothesis required')
         require(files.get('f42_experimental_offset_uel.for')==EXPERIMENTAL_OFFSET_UEL and files.get('job_notifications.sh'), 'Pinned trace parent/notifications required')
@@ -1198,6 +1218,11 @@ def prepare(request,root=ROOT):
                     'External predecessor receipt identity mismatch')
         elif batch.get('adapter') == RC03V4_STAGE1_ADAPTER:
             rc03v4.require_stage1_preflight_proof(batch, proof, dc, files, job)
+        elif batch.get('adapter') == G0_EXP5_ADAPTER:
+            try:
+                g0exp5.validate_g0_preflight(batch, proof, dc, files, job)
+            except (ValueError, KeyError, TypeError) as _g0pe:
+                require(False, str(_g0pe))
         elif batch.get('adapter') in ('mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1'):
             require(dc.get('status')=='PYTHON_ENV_PASS' and dc.get('input_sha256')==files[job['input']], 'Python environment verification required')
             require(all(dc.get('dependency_hashes',{}).get(d)==files[d] for d in job.get('dependency_files',[])), 'Python dependency source-hash mismatch')
@@ -1505,6 +1530,12 @@ def dependency_error(batch,key,job,root=ROOT,proof=None,record=None):
         except (ValueError, KeyError, TypeError) as error:
             return 'RC03 V4 stage-1 qualification invalid: ' + str(error)
         return None
+    if batch.get('adapter') == G0_EXP5_ADAPTER:
+        try:
+            g0exp5.assert_g0_dependency_ready(batch, read_ledger(root), proof=proof, root=root)
+        except (ValueError, KeyError, TypeError) as error:
+            return 'EXP_V5 G0 dependency/reservation invalid: ' + str(error)
+        return None
     if not job.get('depends_on'):return None
     try:
         is_c3mc = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
@@ -1591,6 +1622,8 @@ def reserve(command,root=ROOT):
                 # named-job consumption + audit + trust-root authorization are
                 # committed together or not at all.
                 stage1_auth_record = rc03v4.issue_stage1_authorization(data, key, batch, job, res_id)
+            if batch.get('adapter') == G0_EXP5_ADAPTER:
+                g0exp5.record_g0_reservation(data, batch, key, res_id)
             record.setdefault('reservations', {})[job['id']] = res_id
             record['attempts'][job['id']]=1
             now_iso=datetime.now(timezone.utc).isoformat()
@@ -1637,6 +1670,38 @@ def reserve(command,root=ROOT):
         raise ValueError('No matching technically qualified manifest; run Invoke-Mode1Execution.ps1')
 
 
+def record_g0_stage1_outcome(
+    manifest_path,
+    pbs_job_id,
+    exit_status,
+    dat_path,
+    scheduler_terminal_path,
+    exec_record_path,
+    notification_evidence_path,
+    dc_guard_receipt_path=None,
+    receipt_out_path=None,
+    root=ROOT,
+):
+    """Genuine controller API recording & authenticating Stage-1 G0 terminal outcome."""
+    with locked(root):
+        data = read_ledger(root)
+        rec = g0exp5.record_g0_stage1_terminal_outcome(
+            data,
+            root=Path(root),
+            manifest_path=Path(manifest_path),
+            pbs_job_id=pbs_job_id,
+            exit_status=exit_status,
+            dat_path=Path(dat_path),
+            scheduler_terminal_path=Path(scheduler_terminal_path),
+            exec_record_path=Path(exec_record_path),
+            notification_evidence_path=Path(notification_evidence_path),
+            dc_guard_receipt_path=Path(dc_guard_receipt_path) if dc_guard_receipt_path else None,
+            receipt_out_path=Path(receipt_out_path) if receipt_out_path else None,
+        )
+        save_ledger(data, root)
+        return rec
+
+
 def status(key,root=ROOT):
     data=read_ledger(root);record=data['batches'][key];batch,actual,_=validate_manifest(record['manifest_path'],root)
     require(actual==key,'Manifest changed; refresh preflight')
@@ -1652,6 +1717,9 @@ def status(key,root=ROOT):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--prepare',action='store_true');parser.add_argument('--command64');parser.add_argument('--status')
+    parser.add_argument('--record-g0-stage1-outcome',action='store_true')
+    parser.add_argument('--g0-manifest');parser.add_argument('--g0-pbs-job-id');parser.add_argument('--g0-exit-status',type=int)
+    parser.add_argument('--g0-dat-path');parser.add_argument('--g0-scheduler-terminal');parser.add_argument('--g0-exec-record');parser.add_argument('--g0-notification-evidence');parser.add_argument('--g0-dc-receipt');parser.add_argument('--g0-receipt-out')
     args=parser.parse_args()
     try:
         if args.prepare:
@@ -1662,6 +1730,13 @@ def main():
                 request=json.loads(incoming)
             except json.JSONDecodeError as error:raise ValueError('Invalid technical preflight JSON transport') from error
             print(json.dumps({'manifest_sha256':prepare(request)}))
+        elif args.record_g0_stage1_outcome:
+            rec = record_g0_stage1_outcome(
+                args.g0_manifest, args.g0_pbs_job_id, args.g0_exit_status,
+                args.g0_dat_path, args.g0_scheduler_terminal, args.g0_exec_record,
+                args.g0_notification_evidence, args.g0_dc_receipt, args.g0_receipt_out, root=ROOT
+            )
+            print(json.dumps({'recorded': True, 'receipt_sha256': rec['receipt_sha256'], 'dat_sha256': rec['dat_sha256']}))
         elif args.status:print(json.dumps(status(args.status)))
         elif args.command64:
             res_id=reserve(base64.b64decode(args.command64,validate=True).decode());print(json.dumps({'decision':'allow','reservation_id':res_id}))

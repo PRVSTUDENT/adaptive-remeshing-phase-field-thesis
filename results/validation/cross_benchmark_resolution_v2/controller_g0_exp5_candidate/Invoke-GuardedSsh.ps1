@@ -38,9 +38,11 @@ if ($PSCmdlet.ParameterSetName -eq 'Upload') {
     $isLegacyScratch9 = ($RemotePath -match '^/scratch9/pr21vyci/runs/(?:mode1_)?[a-z0-9_/]+/[A-Za-z0-9_.\-/]+$')
     $isG0DcUpload = ($RemotePath -match '^/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/(?:preflight_package49_authorization\.py|PK_EXP5_PATCH_EQ_Q1\.inp|f42_mixed_uel_committed_obstacle_exp_v5\.for|job_notifications\.sh|n2_execution_guard\.py|submit_PK_EXP5_PATCH_EQ_Q1_DC\.pbs|M1_EXP5_PATCH_EQ_Q1_DC_MANIFEST\.json|cb_exec_mode_v3\.(?:txt|sha256)|cb_attempt_auth_v1\.(?:txt|sha256)|cb_obstacle_v1\.(?:txt|sha256))$')
     $isG0SolveUpload = ($RemotePath -match '^/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve/(?:preflight_package49_authorization\.py|g0_stage1_terminal_receipt\.json|PK_EXP5_PATCH_EQ_Q1\.inp|f42_mixed_uel_committed_obstacle_exp_v5\.for|job_notifications\.sh|n2_execution_guard\.py|submit_PK_EXP5_PATCH_EQ_Q1\.pbs|M1_EXP5_PATCH_EQ_Q1_MANIFEST\.json|cb_exec_mode_v3\.(?:txt|sha256)|cb_attempt_auth_v1\.(?:txt|sha256)|cb_obstacle_v1\.(?:txt|sha256))$')
+    $isG0R1DcUpload = ($RemotePath -match '^/scratchtemp/pr21vyci/runs/mode1_exp5r1_patch_eq_q1_dc/(?:preflight_package49_authorization\.py|PK_EXP5R1_PATCH_EQ_Q1\.inp|f42_mixed_uel_committed_obstacle_exp_v5_r1\.for|job_notifications\.sh|n2_execution_guard\.py|submit_PK_EXP5R1_PATCH_EQ_Q1_DC\.pbs|M1_EXP5R1_PATCH_EQ_Q1_DC_MANIFEST\.json|cb_exec_mode_v3\.(?:txt|sha256)|cb_attempt_auth_v1\.(?:txt|sha256)|cb_obstacle_v1\.(?:txt|sha256))$')
+    $isG0R1SolveUpload = ($RemotePath -match '^/scratchtemp/pr21vyci/runs/mode1_exp5r1_patch_eq_q1_solve/(?:preflight_package49_authorization\.py|g0_stage1_terminal_receipt\.json|PK_EXP5R1_PATCH_EQ_Q1\.inp|f42_mixed_uel_committed_obstacle_exp_v5_r1\.for|job_notifications\.sh|n2_execution_guard\.py|submit_PK_EXP5R1_PATCH_EQ_Q1\.pbs|M1_EXP5R1_PATCH_EQ_Q1_MANIFEST\.json|cb_exec_mode_v3\.(?:txt|sha256)|cb_attempt_auth_v1\.(?:txt|sha256)|cb_obstacle_v1\.(?:txt|sha256))$')
     if (-not $source.StartsWith($root, [StringComparison]::OrdinalIgnoreCase) -or
         -not (Test-Path -LiteralPath $source -PathType Leaf) -or
-        -not ($isLegacyScratch9 -or $isG0DcUpload -or $isG0SolveUpload) -or
+        -not ($isLegacyScratch9 -or $isG0DcUpload -or $isG0SolveUpload -or $isG0R1DcUpload -or $isG0R1SolveUpload) -or
         $RemotePath.Contains('..') -or -not (Test-Path -LiteralPath $ConfigPath)) {
         throw 'FAIL_CLOSED_UNSAFE_UPLOAD: explicit workspace file and bounded Mode-I scratch destination required'
     }

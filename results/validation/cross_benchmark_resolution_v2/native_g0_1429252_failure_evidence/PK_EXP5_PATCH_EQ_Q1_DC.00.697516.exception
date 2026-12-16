@@ -1,0 +1,60 @@
+<Description>
+      ABAQUS/standard rank 00 pid 697516 received signal 6 (Aborted)
+
+</Description>
+
+<Procedure> TYPE   0 </Procedure>
+
+
+<Context>
+   ELEMENT LOOP
+</Context>
+
+<Phase>
+   std
+</Phase>
+
+
+<Memory>
+   <Current>            2 GB </Current>
+   <Resident>           0 GB </Resident>
+   <Physical>         755 GB </Physical>
+   <Limit>             16 GB </Limit>
+   <Accessible>       755 GB </Accessible>
+   <Available>        631 GB </Available>
+   <Allocator>            DL </Allocator>
+   <HugePages>        always </HugePages>
+</Memory>
+
+<Swap>
+       <Size>         767 GB </Size>
+       <Used>           0 GB </Used>
+       <Free>         767 GB </Free>
+</Swap>
+
+<Directories>
+  <current> /local/pbs.1429252.mmaster02/pr21vyci_PK_EXP5_PATCH_EQ_Q1_DC_697477 </current> <free>   2203 GB </free>   <used>      8 GB </used> 
+    <indir> /scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/attempts/pk_exp5_patch_eq_q1_dc_1429252.mmaster02 </indir>   <free>   7934 GB </free>  
+   <outdir> /scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/attempts/pk_exp5_patch_eq_q1_dc_1429252.mmaster02 </outdir>  <free>   7934 GB </free> 
+   <tmpdir> /local/pbs.1429252.mmaster02/pr21vyci_PK_EXP5_PATCH_EQ_Q1_DC_697477 </tmpdir>  <free>   2203 GB </free> 
+</Directories>
+
+<Installation>
+     <Version> 2023 6.23-1 </Version>
+       <Build> 2022_09_28-20.11.55 183150 </Build>
+  <Executable> /cluster/application/abaqus/2023/linux_a64/code/bin/standard </Executable>
+</Installation>
+
+<Callstack>
+   1) libc.so.6                  0x00021ee5 ! abort            :?
+   2) libifcoremt.so.5           0x00044dea ! for__issue_diagnostic ??:?
+   3) libifcoremt.so.5           0x000437b6 ! for__io_return   ??:?
+   4) libifcoremt.so.5           0x00081c70 ! for_read_seq_fmt ??:?
+   5) libstandardU.so            0x0001b9b6 ! iload_obstacle_.V f42_mixed_uel_committed_obstacle_exp_v5.for:?
+   6) libstandardU.so            0x00008bb7 ! uexternaldb      ??:?
+   7) libABQSMAStaCore.so        0x0255ff1f ! openfs           ??:?
+   8) libABQSMAStaCore.so        0x0330efc0 ! std_main         ??:?
+   9) standard                   0x0042daa4 ! ABQmain          ??:?
+  10) standard                   0x0042a983 ! main             ??:?
+</Callstack>
+

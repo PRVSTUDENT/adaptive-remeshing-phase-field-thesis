@@ -1,49 +1,59 @@
 {
-  "schema": "EXP_V5_G0_CONTROLLER_CANDIDATE_SUMMARY_V7",
+  "schema": "EXP_V5_G0_CONTROLLER_CANDIDATE_SUMMARY_V8",
   "hash_basis": "exact_raw_bytes_matching_git_blob_and_Get_FileHash",
+  "baseline_note": "before_live_v7_sha256 reflects the live deployed V7 files approved in HND-C22R-G0EXP5-20261216-006; only the 4 G0-profile files changed for G0 R1 (mode1_execution_gate.py and Invoke-Mode1Execution.ps1 are byte-identical to deployed V7).",
   "deployment_scope_files": [
     "scripts/hpc/exp_v5_g0_patch_trust_root.py",
-    "scripts/hpc/mode1_execution_gate.py",
     "scripts/hpc/preflight_package49_authorization.py",
     "scripts/hpc/Submit-Mode1Batch.ps1",
-    "scripts/hpc/Invoke-Mode1Execution.ps1",
     ".agents/scripts/Invoke-GuardedSsh.ps1"
   ],
-  "mode1_execution_gate.py": {
-    "target_path": "scripts/hpc/mode1_execution_gate.py",
-    "before_head_sha256": "ABD76623891458830AF9B97088B288C41823CD1B093C24DCBC02494801DA85D3",
-    "after_sha256": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
-    "patch_sha256": "1B6244E2D2D09DAAC6A3813D5EE6F801E25BF91EEF311FA509404719A0E05D6B"
+  "unchanged_v7_deployed_files": [
+    "scripts/hpc/mode1_execution_gate.py",
+    "scripts/hpc/Invoke-Mode1Execution.ps1"
+  ],
+  "exp_v5_g0_patch_trust_root.py": {
+    "target_path": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+    "before_live_v7_sha256": "A0B312408B35101F7B6F7A6A8A36EEB87E560B3581E1C052117D1C864DAEDED8",
+    "after_sha256": "3BBBA2D27C91C15118F0980549E80EB3778EB7A6B7727477C812028AC3F5A43A",
+    "changed_from_v7": true,
+    "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py.patch",
+    "patch_sha256": "F598E4F499933F7C8DCDC9294E1213D3D55EB5A09FA130F86F54D10525E86590"
   },
   "preflight_package49_authorization.py": {
     "target_path": "scripts/hpc/preflight_package49_authorization.py",
-    "before_head_sha256": "E69817B4F3CA8612C9A894A4F8B5B3F2F6F1A56B9F75905F50B232B1A706B813",
-    "after_sha256": "6792A8A10C7FAB76713171381F00DFB547AB7EBB8F870E5889EBB52B97B62FE6",
-    "patch_sha256": "916259F2CD55B7006B4F5CBD6C68B03E8B85E30039A03067EB3AF46D37243CD3"
+    "before_live_v7_sha256": "6792A8A10C7FAB76713171381F00DFB547AB7EBB8F870E5889EBB52B97B62FE6",
+    "after_sha256": "D349E14C416F20AA02A60313E956597B02139193CB8E61751526D3E9B9654BF8",
+    "changed_from_v7": true,
+    "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/preflight_package49_authorization.py.patch",
+    "patch_sha256": "02EED1348DE4A989C6564A48C1824BEC0D01E5DD47E7FFDFC02D6732533C685B"
   },
   "Submit-Mode1Batch.ps1": {
     "target_path": "scripts/hpc/Submit-Mode1Batch.ps1",
-    "before_head_sha256": "BAB9BFE1774302D53218CCFD86E45FA4E99D7B9FAC031EA3AF5B26CDE6C98212",
-    "after_sha256": "CFC378BA40C4610888694AE39169F3E97A349BB07F353E221F04DC3A0BF301AE",
-    "patch_sha256": "1791832EFA9F5C7C576EDCC68382E7FAA7E2406D02E78A2E9F7FA12F1C768DC7"
-  },
-  "Invoke-Mode1Execution.ps1": {
-    "target_path": "scripts/hpc/Invoke-Mode1Execution.ps1",
-    "before_head_sha256": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
-    "after_sha256": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7",
-    "patch_sha256": "5FBC808D7CCDE194A858EB6D5A3E00675B5E7913AAF01A6D40F18AD413A53F89"
+    "before_live_v7_sha256": "CFC378BA40C4610888694AE39169F3E97A349BB07F353E221F04DC3A0BF301AE",
+    "after_sha256": "8EB4B426ACFC60925F4F1309C059775040BE09EC4539B233AE7393CAE74B7D02",
+    "changed_from_v7": true,
+    "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/Submit-Mode1Batch.ps1.patch",
+    "patch_sha256": "FD4ED22B6B0304B5BB5F45AC5FE386C177F016B5A1931739AD83B46F292C177B"
   },
   "Invoke-GuardedSsh.ps1": {
     "target_path": ".agents/scripts/Invoke-GuardedSsh.ps1",
-    "before_head_sha256": "5B3B3515E7DA5720F3041EB781BC98F5DB60BB006AA9221C92832ADC65A2FF17",
-    "after_sha256": "E0C509361BD36278A4A05CC83050D5C659862A24EF5F6238657F6F37F427EBC5",
-    "patch_sha256": "5939A2A309522A2F97B725DB97EEE9A569A95D316A3384A92C81B0A318A70DF7",
-    "preexisting_uncommitted_working_tree_sha256": "9F6AD37248B422AA42CF3EE6AAB8B75D5817E8CC7C47B76E6E559E92CE189FDB",
-    "note": "Replaces overly broad uncommitted scratchtemp regex (9F6AD372...) with strictly narrowed G0 dc/solve allowlist derived from committed HEAD (5B3B3515...)."
+    "before_live_v7_sha256": "E0C509361BD36278A4A05CC83050D5C659862A24EF5F6238657F6F37F427EBC5",
+    "after_sha256": "B6BF3201874116CB2B97780437F128DA922C6E4F143D3E2B6863879DE6EB5256",
+    "changed_from_v7": true,
+    "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/Invoke-GuardedSsh.ps1.patch",
+    "patch_sha256": "036FF6F9872A2CCD52C4E91EAB6C69AD11CA87385CB3D901B7D4DAF95B607ED5"
   },
-  "exp_v5_g0_patch_trust_root.py": {
-    "target_path": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
-    "before_head_sha256": null,
-    "after_sha256": "A0B312408B35101F7B6F7A6A8A36EEB87E560B3581E1C052117D1C864DAEDED8"
+  "mode1_execution_gate.py": {
+    "target_path": "scripts/hpc/mode1_execution_gate.py",
+    "before_live_v7_sha256": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+    "after_sha256": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+    "changed_from_v7": false
+  },
+  "Invoke-Mode1Execution.ps1": {
+    "target_path": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "before_live_v7_sha256": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7",
+    "after_sha256": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7",
+    "changed_from_v7": false
   }
 }

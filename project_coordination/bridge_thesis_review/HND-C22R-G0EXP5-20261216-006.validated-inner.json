@@ -1,0 +1,372 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-G0EXP5-20261216-006",
+  "task_id": "METHOD_C_CROSS_BENCHMARK_CBV2_G0_R5",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "ff7c4ca66bcf2caee8a041b51744a9e31d3a2d29",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "APPROVE G0-R14 closure, the exact six-file deployment, and the original bounded conditional two-stage native G0 experiment. Independent inspection confirms that the guarded upload restriction identified in R4 has been corrected. All six candidate file hashes, five existing committed baseline hashes, five patch hashes, the V7 candidate summary, integration proof and regression source hashes independently match. The published regression exercises the actual production entrypoint and guarded SSH wrapper with isolated external infrastructure mocks. No remaining blocking defect was identified within this review scope. Stop expanding the controller framework and proceed to native numerical qualification of Method C. This approval establishes execution readiness, not successful numerical validation or completion of Method C.",
+  "owner_direction": {
+    "primary_objective": "Improve and validate the actual Method C adaptive remeshing framework.",
+    "prioritize": [
+      "Physically admissible displacement, phase-field and committed history transfer.",
+      "Preservation of crack geometry during refinement.",
+      "Damage irreversibility.",
+      "Fixed-load re-equilibration.",
+      "Forward crack propagation after remeshing.",
+      "Multiple genuine adaptive refinement cycles.",
+      "Measured numerical accuracy and computational efficiency."
+    ],
+    "avoid": [
+      "Unnecessary controller development.",
+      "Reopening previously accepted implementations without contradictory evidence.",
+      "Inventing numerical results, convergence claims or successful simulations.",
+      "Treating offline software regression results as native fracture validation.",
+      "Introducing unrelated benchmarks or numerical methods."
+    ]
+  },
+  "subdecisions": {
+    "G0_R14_guarded_transport_and_production_entrypoint_closure": {
+      "decision": "APPROVE",
+      "status": "CLOSED_WITHIN_OFFLINE_INTEGRATION_SCOPE",
+      "reason": "The actual guarded SSH implementation now permits the exact registered G0 scratchtemp package destinations while retaining workspace containment, path traversal rejection, offline-mode rejection, bounded timeouts and legacy scratch9 upload behavior. The execution entrypoint supports unchanged Stage-1 V3 receipt transport before Stage-2 preflight. The published integration proof and regression source support closure of the deterministic transport blocker."
+    },
+    "revised_6_file_candidate_deployment": {
+      "decision": "APPROVE",
+      "deployment_authorized": true,
+      "scope": "EXACT_SIX_FILES_FROM_CANDIDATE_SUMMARY_V7",
+      "conditions": [
+        "Verify all deployment source hashes and existing live target hashes before replacement.",
+        "Preserve the reported pre-existing uncommitted guarded SSH implementation and its diff before replacing it.",
+        "Reconcile the reported working-tree SHA-256 against actual local bytes. Stop if unexpected unrelated modifications are detected.",
+        "Verify all six deployed after-hashes.",
+        "Preserve B45K_V6, RC03_V4_R3, frozen production UEL CE8D5EDC and existing execution records.",
+        "Do not modify any additional controller, solver or physical-package files."
+      ]
+    },
+    "conditional_two_stage_G0_execution": {
+      "decision": "APPROVE",
+      "scientific_experiment_design": "APPROVE",
+      "stage1_dc_execution_authorized": true,
+      "stage2_solve_execution_authorized": true,
+      "stage2_release_condition": "Successful authenticated native Stage-1 terminal outcome, unchanged V3 receipt transport, successful production preflight and all existing controller dependency checks.",
+      "stage2_immediate_submission_authorized": false,
+      "maximum_new_pbs_submissions": 2,
+      "maximum_submissions_per_stage": 1,
+      "automatic_retries": false,
+      "reason": "The identified offline execution blockers have been corrected sufficiently to justify the bounded native diagnostic. The purpose of executing G0 is now to obtain genuine Abaqus evidence for the numerical implementation rather than continue infrastructure development."
+    }
+  },
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Guarded SSH candidate",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ff7c4ca66bcf2caee8a041b51744a9e31d3a2d29/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/Invoke-GuardedSsh.ps1",
+      "sha256_independently_recomputed": "E0C509361BD36278A4A05CC83050D5C659862A24EF5F6238657F6F37F427EBC5",
+      "finding": "The candidate introduces separate restricted upload allowlists for the exact G0 datacheck and solve directories. The Stage-1 terminal receipt filename is permitted in the solve directory only. Existing workspace checks, traversal rejection and bounded transport behavior remain present."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Production execution entrypoint candidate",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ff7c4ca66bcf2caee8a041b51744a9e31d3a2d29/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/Invoke-Mode1Execution.ps1",
+      "sha256_independently_recomputed": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7",
+      "finding": "The entrypoint introduces G0Stage1ReceiptPath and uploads the unchanged receipt before remote Stage-2 preflight. Missing local receipts or failed uploads stop execution."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "G0-R14 guarded transport integration proof",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ff7c4ca66bcf2caee8a041b51744a9e31d3a2d29/results/validation/cross_benchmark_resolution_v2/G0_R14_GUARDED_TRANSPORT_PROOF.json",
+      "sha256_independently_recomputed": "97612F2AABC8120E133F59EED63E2960EB838D7EE43BB382C48296649AEB2669",
+      "published_offline_results": {
+        "positive_upload_checks": 4,
+        "negative_upload_checks": 6,
+        "stage1_preflight": "BOOTSTRAP_READY",
+        "stage2_preflight": "PASS",
+        "local_receipt_file_sha256": "A644164F488FDA9A523ABEC3E085572C90320CCC3F7D173C7D024CF0A300C05C",
+        "remote_receipt_file_sha256": "A644164F488FDA9A523ABEC3E085572C90320CCC3F7D173C7D024CF0A300C05C",
+        "controller_canonical_receipt_sha256": "4BE1E8CB983FB734B3A62250463E04F0F675241E46764EEF8271F82BD752DF0D",
+        "remote_preflight_receipt_sha256": "4BE1E8CB983FB734B3A62250463E04F0F675241E46764EEF8271F82BD752DF0D",
+        "duplicate_stage2_submission_blocked": true
+      },
+      "qualification": "The proof artifact was independently inspected and hashed. Its execution results were not independently reproduced. PBS identifiers 1499901.mmaster02 and 1499902.mmaster02 are simulated identifiers and must never be reported as native HPC submissions."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Production integration regression source",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ff7c4ca66bcf2caee8a041b51744a9e31d3a2d29/results/validation/cross_benchmark_resolution_v2/tests/test_g0_exp5_controller_closure.py",
+      "sha256_independently_recomputed": "95FEA83AD24F3146417A65BFECB91658B19BE67D43B353A39BD3629432CB0808",
+      "finding": "The new regression exercises the actual entrypoint and guarded SSH implementation using compiled scp.exe and ssh.exe shims. It verifies both preflight stages, unchanged receipt transport and once-only Stage-2 execution.",
+      "qualification": "The test also substitutes a shadow qsub-safety-gate.ps1 that invokes the real Python execution gate. Therefore the offline regression does not independently establish every live outer safety-wrapper behavior. Retain the unchanged production safety gate and require its normal checks during authorized execution. This limitation does not justify another controller development cycle."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Candidate summary V7",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ff7c4ca66bcf2caee8a041b51744a9e31d3a2d29/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/CANDIDATE_SUMMARY.json",
+      "sha256_independently_recomputed": "BB21A0131C961D5DDFAE3FE287E76938BABE1A1C6BF2B763A862E3483E271A0A",
+      "finding": "All six candidate after-hashes, five committed before-hashes and five associated patch hashes match independently recomputed repository contents."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "G0 measurement and acceptance contract",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ff7c4ca66bcf2caee8a041b51744a9e31d3a2d29/results/validation/cross_benchmark_resolution_v2/G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.json",
+      "finding": "The numerical contract explicitly separates first-increment prescribed-damage stiffness verification from subsequent coupled propagation. It requires finite nodal UR3 output, Q4 interpolation-based GP SDV1 comparison, six hanging-node equation checks, phase-field admissibility, separate residuals and energy balance."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "artifact": "Full regression execution",
+      "finding": "31 passed, 2 subtests passed in 188.76 seconds, zero failures, zero skips and zero PowerShell AST errors.",
+      "qualification": "The regression source and published proof were inspected. The full suite was not independently rerun."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "artifact": "Live scheduler preservation",
+      "finding": "B45K job 1429182.mmaster02 remains reportedly running with 97 percent CPU utilization. RC03 R3 datacheck 1429183.mmaster02 reportedly completed with Exit_status=0.",
+      "qualification": "No independent live scheduler query was performed."
+    }
+  ],
+  "independent_hash_verification": {
+    "method": "Independent SHA-256 recomputation over commit-pinned UTF-8 repository contents, preserving original line endings and checking the hash implementation against the standard SHA-256 abc test vector.",
+    "candidate_files_verified": 6,
+    "existing_committed_baseline_files_verified": 5,
+    "patch_files_verified": 5,
+    "all_verified_hashes_match": true,
+    "verified_controller_files": [
+      {
+        "target": "scripts/hpc/mode1_execution_gate.py",
+        "before_sha256": "ABD76623891458830AF9B97088B288C41823CD1B093C24DCBC02494801DA85D3",
+        "after_sha256": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+        "patch_sha256": "1B6244E2D2D09DAAC6A3813D5EE6F801E25BF91EEF311FA509404719A0E05D6B",
+        "matches_request": true
+      },
+      {
+        "target": "scripts/hpc/preflight_package49_authorization.py",
+        "before_sha256": "E69817B4F3CA8612C9A894A4F8B5B3F2F6F1A56B9F75905F50B232B1A706B813",
+        "after_sha256": "6792A8A10C7FAB76713171381F00DFB547AB7EBB8F870E5889EBB52B97B62FE6",
+        "patch_sha256": "916259F2CD55B7006B4F5CBD6C68B03E8B85E30039A03067EB3AF46D37243CD3",
+        "matches_request": true
+      },
+      {
+        "target": "scripts/hpc/Submit-Mode1Batch.ps1",
+        "before_sha256": "BAB9BFE1774302D53218CCFD86E45FA4E99D7B9FAC031EA3AF5B26CDE6C98212",
+        "after_sha256": "CFC378BA40C4610888694AE39169F3E97A349BB07F353E221F04DC3A0BF301AE",
+        "patch_sha256": "1791832EFA9F5C7C576EDCC68382E7FAA7E2406D02E78A2E9F7FA12F1C768DC7",
+        "matches_request": true
+      },
+      {
+        "target": "scripts/hpc/Invoke-Mode1Execution.ps1",
+        "before_sha256": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+        "after_sha256": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7",
+        "patch_sha256": "5FBC808D7CCDE194A858EB6D5A3E00675B5E7913AAF01A6D40F18AD413A53F89",
+        "matches_request": true
+      },
+      {
+        "target": ".agents/scripts/Invoke-GuardedSsh.ps1",
+        "before_committed_sha256": "5B3B3515E7DA5720F3041EB781BC98F5DB60BB006AA9221C92832ADC65A2FF17",
+        "reported_uncommitted_working_tree_sha256": "9F6AD37248B422AA42CF3EE6AAB8B75D5817E8CC7C47B76E6E559E92CE189FDB",
+        "after_sha256": "E0C509361BD36278A4A05CC83050D5C659862A24EF5F6238657F6F37F427EBC5",
+        "patch_sha256": "5939A2A309522A2F97B725DB97EEE9A569A95D316A3384A92C81B0A318A70DF7",
+        "matches_request": true,
+        "actual_local_uncommitted_hash_independently_verified": false
+      },
+      {
+        "target": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+        "before_sha256": null,
+        "after_sha256": "A0B312408B35101F7B6F7A6A8A36EEB87E560B3581E1C052117D1C864DAEDED8",
+        "matches_request": true
+      }
+    ],
+    "all_repository_artifacts_independently_hashed": false,
+    "physical_package_hashes": "Previously accepted pins, unchanged in the inspected R5 commit change inventory. Reverify exact native execution bytes before submission."
+  },
+  "blocking_findings": [],
+  "gaps": [
+    {
+      "status": "MISSING",
+      "description": "Actual six-file production deployment verification."
+    },
+    {
+      "status": "MISSING",
+      "description": "Native Abaqus Stage-1 datacheck terminal evidence."
+    },
+    {
+      "status": "MISSING",
+      "description": "Native G0 stiffness, phase-field output, MPC compatibility, residuals, irreversibility and energy balance."
+    },
+    {
+      "status": "MISSING",
+      "description": "Native restart parity and qualification of repeated multilevel refinement."
+    },
+    {
+      "status": "MISSING",
+      "description": "Complete physically admissible Method C adaptive fracture demonstration across the registered benchmarks."
+    }
+  ],
+  "execution_limits": {
+    "controller_deployment_authorized": true,
+    "authorized_deployment_file_count": 6,
+    "current_authorized_new_pbs_submissions": 2,
+    "immediately_released_pbs_submissions": 1,
+    "conditionally_released_pbs_submissions": 1,
+    "new_native_submissions_verified_by_this_review": 0,
+    "stage1": {
+      "job": "PK_EXP5_PATCH_EQ_Q1_DC",
+      "manifest_sha256": "D4A766C47148297480F04C0D837EF163426C9313A1B1AD8BEBE47976005DCFA0",
+      "pbs_sha256": "9E9C22B31F111CE2A8CB44A0E995040F7A7B2E235C97A3535F25F5F7E45E4FE8",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "01:00:00",
+      "queue": "entry_imfdfkmq",
+      "max_submissions": 1,
+      "retries": 0,
+      "release_status": "AUTHORIZED_AFTER_EXACT_DEPLOYMENT_AND_LIVE_PREFLIGHT"
+    },
+    "stage2": {
+      "job": "PK_EXP5_PATCH_EQ_Q1",
+      "manifest_sha256": "F63F3EA5FDDEB1F075A74E771E204951D4AE5B54E61B5EAEE1620241FCB89DDD",
+      "pbs_sha256": "8AFFA70004D705F335EF53DF56B1051BCF522D3DE61934CACAA71EE15D3520EE",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "01:00:00",
+      "queue": "entry_imfdfkmq",
+      "max_submissions": 1,
+      "retries": 0,
+      "release_status": "CONDITIONALLY_AUTHORIZED_AFTER_AUTHENTICATED_STAGE1_TERMINAL_RECEIPT_V3_AND_SUCCESSFUL_LIVE_PREFLIGHT"
+    },
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "direct_qsub_authorized": false,
+    "automatic_retries_authorized": false,
+    "smp_authorized": false,
+    "mpi_authorized": false,
+    "additional_benchmark_submissions_authorized": false
+  },
+  "accepted_scientific_contract": {
+    "experiment_id": "G0_EXP5_HANGING_PATCH_Q1",
+    "classification": "PRESCRIBED_DAMAGE_NATIVE_HANGING_NODE_DIAGNOSTIC",
+    "physical_nodes": 18,
+    "physical_quadrilateral_elements": 10,
+    "material_integration_points": 40,
+    "hanging_equations": 6,
+    "step1_target_increment": 1,
+    "step1_prescribed_u2_mm": 0.002,
+    "step1_u2_tolerance_mm": 1e-9,
+    "degraded_reference_rf2_kN": 0.24281210812125065,
+    "degraded_rf2_acceptance_band_kN": [
+      0.24038398704003813,
+      0.24524022920246316
+    ],
+    "uncracked_reference_rf2_kN": 0.4857441361603714,
+    "damage_bounds_tolerance": 1e-7,
+    "no_healing_tolerance": 1e-7,
+    "force_continuity_max_percent": 5.0,
+    "energy_continuity_max_percent": 5.0,
+    "energy_balance_tolerance_kNmm": 1e-7,
+    "native_mechanical_residual_tolerance_kN": 1e-7,
+    "case3_offline_mechanical_reference_tolerance_kN": 1e-10,
+    "phase_stationarity_tolerance_kNmm": 1e-6,
+    "mpc_kinematic_tolerance": 1e-12,
+    "history_transfer_minimum_delta_tolerance": -1e-12,
+    "restart_parity": "UNVERIFIED",
+    "repeated_multilevel_refinement": "NOT_QUALIFIED",
+    "native_numerical_acceptance": "PENDING"
+  },
+  "required_native_measurements": [
+    {
+      "measurement": "Initial degraded mechanical stiffness",
+      "procedure": "Extract RF2 at the unique accepted Step-1 increment 1 with reference-point U2 equal to 0.002 mm within 1e-9 mm.",
+      "acceptance": "RF2 between 0.24038398704003813 and 0.24524022920246316 kN.",
+      "scientific_purpose": "Determine whether EXP_V5 prevents artificial initial stiffness recovery."
+    },
+    {
+      "measurement": "Native phase-field output",
+      "procedure": "Extract finite U1, U2 and UR3 for all 18 physical nodes from both DAT and ODB for every accepted increment. Compare all 40 integration-point SDV1 values with Q4 shape-function interpolation of nodal UR3.",
+      "scientific_purpose": "Verify that the native solver exposes the actual phase-field degree of freedom consistently."
+    },
+    {
+      "measurement": "Hanging-node compatibility",
+      "procedure": "Evaluate all six equations for midnodes 12 and 17 using their registered endpoint nodes and equal interpolation weights.",
+      "acceptance": "Maximum absolute MPC residual no greater than 1e-12."
+    },
+    {
+      "measurement": "Damage admissibility and irreversibility",
+      "procedure": "Audit every accepted increment at all 18 physical nodes and 40 material integration points.",
+      "acceptance": "Damage bounds, lower obstacle constraints and successive-increment irreversibility satisfy the registered 1e-7 tolerance."
+    },
+    {
+      "measurement": "Native mechanical and constrained phase-field equilibrium",
+      "acceptance": "Mechanical residual no greater than 1e-7 kN and constrained phase stationarity residual no greater than 1e-6 kNmm.",
+      "scientific_purpose": "Demonstrate actual equilibrium rather than infer it from solver termination."
+    },
+    {
+      "measurement": "Energy balance",
+      "acceptance": "Registered work-energy balance tolerance of 1e-7 kNmm.",
+      "scientific_purpose": "Distinguish physical energy admissibility from reaction-force continuity alone."
+    },
+    {
+      "measurement": "Forward phase-field evolution",
+      "procedure": "Inspect Step-2 coupled propagation separately from Step-1 prescribed-damage stiffness qualification.",
+      "scientific_purpose": "Determine whether the corrected numerical implementation supports admissible forward evolution."
+    }
+  ],
+  "preservation_requirements": {
+    "production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v4_sha256": "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4",
+    "exp_v5_sha256": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+    "exp_v5_anchor_sha256": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
+    "g0_physical_deck_sha256": "E9FE59F0D4C61C242B03770A3F8CD21675A7FA9C7AC0EC35F8C7AA033EF3A3EA",
+    "n2_execution_guard_sha256": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+    "protected_jobs": [
+      "1424916",
+      "1429182.mmaster02",
+      "1429183.mmaster02"
+    ],
+    "preserve_controller_baselines": [
+      "B45K_V6",
+      "RC03_V4_R3"
+    ],
+    "p0_case1": "DEFERRED_PENDING_NATIVE_G0_REVIEW",
+    "p1_case2": "DEFERRED",
+    "p2_case4_seven_hole": "DEFERRED",
+    "threshold_changes_authorized": false,
+    "physics_changes_authorized": false,
+    "additional_controller_development_authorized": false,
+    "additional_benchmarks_authorized": false
+  },
+  "instruction": "Proceed with the approved exact deployment and bounded native G0 experiment. Do not initiate another speculative controller improvement cycle. The owner's priority is the actual Method C numerical framework. Any subsequent implementation correction must be justified by authentic numerical or execution failure evidence.",
+  "next_instruction_to_antigravity": "Deploy the exact six approved V7 candidate files after preserving and reconciling existing local modifications and verifying all before/after hashes. Preserve B45K_V6, RC03_V4_R3, all existing jobs, the production UEL and the physical G0 packages. Verify actual live resources, notification prerequisites, package hashes and once-only accounting. Execute PK_EXP5_PATCH_EQ_Q1_DC through scripts/hpc/Invoke-Mode1Execution.ps1 with one CPU, 16 GB, one hour and exactly one permitted submission. Obtain its genuine PBS identifier and terminal artifacts. Following successful native datacheck, record the authenticated terminal outcome through record_g0_stage1_outcome using the actual submission, scheduler, watchdog, notification, DAT and strict guard receipt evidence. Transport the unchanged V3 receipt through the approved entrypoint. Only after successful live Stage-2 preflight and all existing dependency checks, execute PK_EXP5_PATCH_EQ_Q1 with the same bounded resources and exactly one permitted submission. No retries, no direct qsub and no additional benchmark submissions. Extract and independently recompute every registered G0 numerical measurement, including Step-1 degraded RF2, native UR3, GP SDV1 interpolation, six hanging-node residuals, phase-field bounds, irreversibility, separate equilibrium residuals and energy balance. Publish authentic solver artifacts, numerical tables, mesh and damage visualizations, and exact artifact provenance. If a numerical criterion fails, identify its precise step, increment, magnitude and physical or numerical mechanism. If an execution prerequisite fails, preserve the actual error and stop without expanding infrastructure scope speculatively. Submit the native G0 outcome for independent scientific review. The next research priority after successful G0 qualification is Case 1 physically admissible donor generation, state transfer, fixed-load re-equilibration and forward crack propagation using the shared Method C framework. P0/P1/P2 remain deferred until separately released.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The offline execution integration blockers are closed. The remaining relevant scientific uncertainty is whether EXP_V5 and FIX-13 preserve native degraded mechanical stiffness, compatible displacement and phase-field interpolation, committed history, damage irreversibility and constrained equilibrium during the registered G0 experiment.",
+    "expected_numerical_result": "Obtain authentic native G0 measurements, including first-increment RF2 within the registered 0.24038398704003813 to 0.24524022920246316 kN interval, valid UR3 and SDV1 correspondence, hanging-node residuals within 1e-12, admissible irreversible damage and separate equilibrium and energy checks. Establish the numerical evidence required to proceed toward the first physically valid Method C remesh-and-continue cycle.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "completion_assessment": {
+    "G0_R09A_closed": true,
+    "G0_R10A_closed": true,
+    "G0_R11_closed": true,
+    "G0_R12_offline_integration_closed": true,
+    "G0_R13_closed": true,
+    "G0_R14_offline_integration_closed": true,
+    "exact_six_file_candidate_verified": true,
+    "controller_deployment_approved": true,
+    "controller_deployment_completed": false,
+    "native_G0_execution_released_conditionally": true,
+    "native_G0_numerical_validation_completed": false,
+    "new_native_numerical_results_established_by_this_review": false,
+    "actual_method_c_numerical_improvement_demonstrated_by_R5": false,
+    "single_level_FIX13_offline_qualification_accepted": true,
+    "repeated_multilevel_refinement_qualified": false,
+    "fixed_load_transfer_continuity_verified_by_this_review": false,
+    "forward_crack_propagation_verified_by_this_review": false,
+    "multiple_physically_valid_remesh_cycles_verified": false,
+    "master_goal_complete": false,
+    "review_scope_complete": true
+  }
+}

@@ -1031,5 +1031,81 @@ def run_g0_r14_production_entrypoint_e2e(troot: Path, gate_mod=None) -> dict:
     }
 
 
+class TestG0Exp5R1ControllerClosure(unittest.TestCase):
+    """Verify G0 R1 (EXP_V5_R1 40D3803C + U3 output channel) closure & cross-profile isolation."""
+
+    def setUp(self):
+        self.r1_root = REPO_ROOT / "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_hanging_patch_q1"
+        self.r1_dc_man = self.r1_root / "dc" / "M1_EXP5R1_PATCH_EQ_Q1_DC_MANIFEST.json"
+        self.r1_sv_man = self.r1_root / "solve" / "M1_EXP5R1_PATCH_EQ_Q1_MANIFEST.json"
+        spec = importlib.util.spec_from_file_location("cand_trust_r1", str(CAND_DIR / "exp_v5_g0_patch_trust_root.py"))
+        self.trust = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.trust)
+        self.gate = _load_candidate_gate()
+
+    def test_r1_deck_u3_channel_and_no_inactive_warnings(self):
+        inp_txt = (self.r1_root / "dc" / "PK_EXP5R1_PATCH_EQ_Q1.inp").read_text(encoding="utf-8")
+        self.assertIn("U1, U2, U3", inp_txt)
+        self.assertNotIn("UR3", inp_txt)
+        self.assertNotIn("U, UR", inp_txt)
+        self.assertNotIn("N_RP, 1, 1, 0.0", inp_txt)
+        self.assertEqual(sum(1 for ln in inp_txt.splitlines() if ln.strip() == "*EQUATION"), 9)
+        self.assertEqual(
+            hashlib.sha256((self.r1_root / "dc" / "PK_EXP5R1_PATCH_EQ_Q1.inp").read_bytes()).hexdigest(),
+            hashlib.sha256((self.r1_root / "solve" / "PK_EXP5R1_PATCH_EQ_Q1.inp").read_bytes()).hexdigest(),
+        )
+
+    def test_r1_manifests_validate_and_isolate_from_historical_g0(self):
+        for mp, expected_stage in ((self.r1_dc_man, 1), (self.r1_sv_man, 2)):
+            batch = json.loads(mp.read_text(encoding="utf-8"))
+            prof = self.trust.validate_g0_manifest(batch, batch["files"], batch["jobs"][0], mp)
+            self.assertEqual(prof["stage"], expected_stage)
+
+        # Cross-profile isolation: historical G0 receipt CANNOT unlock G0 R1 Stage-2 SOLVE
+        sv_batch = json.loads(self.r1_sv_man.read_text(encoding="utf-8"))
+        fake_hist_data = {
+            "g0_exp5_reservations": {},
+            "g0_exp5_stage1_dc": {
+                "PK_EXP5_PATCH_EQ_Q1_DC": {
+                    "schema": "G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3",
+                    "contract_id": "EXP_V5_G0_PATCH_DC_EXACT_BINDING_V1",
+                    "exit_status": 0,
+                    "datacheck_complete": True,
+                }
+            },
+        }
+        with self.assertRaisesRegex(ValueError, "Missing Stage-1 terminal receipt record for PK_EXP5R1_PATCH_EQ_Q1_DC"):
+            self.trust.assert_g0_dependency_ready(sv_batch, fake_hist_data)
+
+    def test_r1_guarded_ssh_upload_allowlist_and_cross_version_rejection(self):
+        cand_ssh = CAND_DIR / "Invoke-GuardedSsh.ps1"
+        txt = cand_ssh.read_text(encoding="utf-8")
+        self.assertIn("mode1_exp5r1_patch_eq_q1_dc", txt)
+        self.assertIn("mode1_exp5r1_patch_eq_q1_solve", txt)
+        self.assertIn("f42_mixed_uel_committed_obstacle_exp_v5_r1", txt)
+        # Verify AST zero errors on all 3 candidate PS1 scripts
+        for ps_name in ("Submit-Mode1Batch.ps1", "Invoke-Mode1Execution.ps1", "Invoke-GuardedSsh.ps1"):
+            ps_path = CAND_DIR / ps_name
+            r = subprocess.run(
+                [
+                    "powershell", "-NoProfile", "-Command",
+                    f"$e=$null; [void][System.Management.Automation.Language.Parser]::ParseFile('{ps_path}', [ref]$null, [ref]$e); if($e.Count -gt 0){{ throw ($e | Out-String) }}; Write-Output 'AST_OK'",
+                ],
+                stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True,
+            )
+            self.assertIn("AST_OK", r.stdout)
+
+    def test_r1_preflight_stage1_and_stage2_cross_profile_isolation(self):
+        pf_mod = _load_candidate_preflight()
+        self.assertIn("EXP_V5_R1_G0_PATCH_DC_EXACT_BINDING_V1", pf_mod.G0_EXP5_PREFLIGHT_PROFILES)
+        self.assertIn("EXP_V5_R1_G0_PATCH_SOLVE_EXACT_BINDING_V1", pf_mod.G0_EXP5_PREFLIGHT_PROFILES)
+        dc_pf = pf_mod.G0_EXP5_PREFLIGHT_PROFILES["EXP_V5_R1_G0_PATCH_DC_EXACT_BINDING_V1"]
+        sv_pf = pf_mod.G0_EXP5_PREFLIGHT_PROFILES["EXP_V5_R1_G0_PATCH_SOLVE_EXACT_BINDING_V1"]
+        self.assertEqual(dc_pf["manifest_sha"], hashlib.sha256(self.r1_dc_man.read_bytes()).hexdigest().upper())
+        self.assertEqual(sv_pf["manifest_sha"], hashlib.sha256(self.r1_sv_man.read_bytes()).hexdigest().upper())
+        self.assertEqual(sv_pf["dc_manifest_sha"], dc_pf["manifest_sha"])
+        self.assertEqual(sv_pf["dc_job"], "PK_EXP5R1_PATCH_EQ_Q1_DC")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

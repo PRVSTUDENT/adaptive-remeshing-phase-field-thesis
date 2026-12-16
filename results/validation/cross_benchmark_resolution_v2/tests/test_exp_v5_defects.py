@@ -113,6 +113,7 @@ class TestExpV5Defects(unittest.TestCase):
         for lbl, fn in [
             ("EXP_V4", "f42_mixed_uel_committed_obstacle_exp_v4.for"),
             ("EXP_V5", "f42_mixed_uel_committed_obstacle_exp_v5.for"),
+            ("EXP_V5_R1", "f42_mixed_uel_committed_obstacle_exp_v5_r1.for"),
         ]:
             exe = cls.bdir / f"test_{lbl}.exe"
             objs = []
@@ -152,6 +153,10 @@ class TestExpV5Defects(unittest.TestCase):
         # EXP_V5 preserves committed H = 1.0 on both Q4 and T3!
         self.assertAlmostEqual(v5_vals[0], 1.0, places=12)
         self.assertAlmostEqual(v5_vals[1], 1.0, places=12)
+        out5r1 = compile_and_run(DIR_334 / "f42_mixed_uel_committed_obstacle_exp_v5_r1.for", self.exes["EXP_V5_R1"], "defect_a", [0.0]*5)
+        v5r1_vals = [float(x) for x in [l for l in out5r1.splitlines() if "DEFECT_A_COMMITTED_H" in l][0].split()[1:]]
+        self.assertAlmostEqual(v5r1_vals[0], 1.0, places=12)
+        self.assertAlmostEqual(v5r1_vals[1], 1.0, places=12)
 
     def test_defect_b_lop2_atomic_fail_closed(self):
         out4 = compile_and_run(DIR_334 / "f42_mixed_uel_committed_obstacle_exp_v4.for", self.exes["EXP_V4"], "defect_b", [0.0]*5)
@@ -164,6 +169,11 @@ class TestExpV5Defects(unittest.TestCase):
         self.assertEqual(int(p5[1]), 81)
         self.assertAlmostEqual(float(p5[3]), 0.25, places=12)
         self.assertAlmostEqual(float(p5[4]), 0.50, places=12)
+        out5r1 = compile_and_run(DIR_334 / "f42_mixed_uel_committed_obstacle_exp_v5_r1.for", self.exes["EXP_V5_R1"], "defect_b", [0.0]*5)
+        p5r1 = [l for l in out5r1.splitlines() if "DEFECT_B_STATE" in l][0].split()
+        self.assertEqual(int(p5r1[1]), 81)
+        self.assertAlmostEqual(float(p5r1[3]), 0.25, places=12)
+        self.assertAlmostEqual(float(p5r1[4]), 0.50, places=12)
 
     def test_defect_c_svars_init_independent_of_mech_before_phase_order(self):
         out4 = compile_and_run(DIR_334 / "f42_mixed_uel_committed_obstacle_exp_v4.for", self.exes["EXP_V4"], "defect_c", [0.0]*5)
@@ -175,6 +185,10 @@ class TestExpV5Defects(unittest.TestCase):
         # EXP_V5 loads 3.5 (Q4) and 4.5 (T3) even when JTYPE=2/4 runs before JTYPE=1/3!
         self.assertAlmostEqual(v5[0], 3.5, places=12)
         self.assertAlmostEqual(v5[1], 4.5, places=12)
+        out5r1 = compile_and_run(DIR_334 / "f42_mixed_uel_committed_obstacle_exp_v5_r1.for", self.exes["EXP_V5_R1"], "defect_c", [0.0]*5)
+        v5r1 = [float(x) for x in [l for l in out5r1.splitlines() if "DEFECT_C_LOADED_H" in l][0].split()[1:]]
+        self.assertAlmostEqual(v5r1[0], 3.5, places=12)
+        self.assertAlmostEqual(v5r1[1], 4.5, places=12)
 
     def test_defect_e_transferred_obstacle_degrades_kinc1_mech_stiffness(self):
         d_lb = [0.8, 0.8, 0.8, 0.8, 0.8]
@@ -189,6 +203,11 @@ class TestExpV5Defects(unittest.TestCase):
         self.assertAlmostEqual(v5[0], 0.8, places=12)
         self.assertAlmostEqual(v5[2], (1.0 - 0.8)**2 + 1e-7, places=12)
         self.assertAlmostEqual(v5[3] / v4[3], ((1.0 - 0.8)**2 + 1e-7) / (1.0 + 1e-7), places=10)
+        out5r1 = compile_and_run(DIR_334 / "f42_mixed_uel_committed_obstacle_exp_v5_r1.for", self.exes["EXP_V5_R1"], "defect_e", d_lb)
+        v5r1 = [float(x) for x in [l for l in out5r1.splitlines() if "DEFECT_E_Q4_MECH" in l][0].split()[1:]]
+        self.assertAlmostEqual(v5r1[0], 0.8, places=12)
+        self.assertAlmostEqual(v5r1[2], (1.0 - 0.8)**2 + 1e-7, places=12)
+        self.assertAlmostEqual(v5r1[3] / v4[3], ((1.0 - 0.8)**2 + 1e-7) / (1.0 + 1e-7), places=10)
 
 
 if __name__ == "__main__":

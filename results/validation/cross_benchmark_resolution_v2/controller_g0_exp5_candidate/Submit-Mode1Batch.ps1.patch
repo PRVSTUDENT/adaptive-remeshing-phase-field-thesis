@@ -1,59 +1,18 @@
 --- a/scripts/hpc/Submit-Mode1Batch.ps1
 +++ b/scripts/hpc/Submit-Mode1Batch.ps1
-@@ -1,7 +1,7 @@
- [CmdletBinding()]
- param([Parameter(Mandatory)][string]$ManifestPath,[Parameter(Mandatory)][string]$Job,[switch]$DryRun)
- $ErrorActionPreference='Stop'
--$repo='D:\Master thesis\Adaptive remeshing'
-+$repo=if($PSScriptRoot -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\models\pandey_kumar_mode1'))){[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))}else{'D:\Master thesis\Adaptive remeshing'}
- $ManifestPath=[IO.Path]::GetFullPath($ManifestPath)
- if(-not $ManifestPath.StartsWith((Join-Path $repo 'models/pandey_kumar_mode1/'),[StringComparison]::OrdinalIgnoreCase)){throw 'Manifest outside Mode-I models'}
- $batch=Get-Content $ManifestPath -Raw|ConvertFrom-Json
-@@ -50,6 +50,18 @@
- }elseif($batch.PSObject.Properties['adapter'] -and ([string]$batch.adapter) -eq 'mode1-rc03v4-stage1-qualification-v1'){
-  throw 'RC03 V4 stage-1 contract identifier missing'
- }
-+$g0Exp5Pred=$false
-+$g0LocalTrust=(Join-Path $PSScriptRoot 'exp_v5_g0_patch_trust_root.py')
-+$g0TrustPath=if(Test-Path -LiteralPath $g0LocalTrust){$g0LocalTrust}else{Join-Path $repo 'scripts/hpc/exp_v5_g0_patch_trust_root.py'}
-+$hasExp5File=$batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5.for'] -or (@($batch.files.PSObject.Properties | Where-Object { ([string]$_.Value).ToUpperInvariant() -ceq '457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D' }).Count -gt 0)
-+if($batch.PSObject.Properties['adapter'] -and ([string]$batch.adapter) -ceq 'mode1-exp-v5-g0-patch-v1'){
-+ $g0Exp5Uel = ([string]$batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5.for'].Value).ToUpperInvariant()
-+ if($g0Exp5Uel -cne '457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D'){throw 'EXP_V5 G0 UEL hash mismatch'}
-+ if(-not (Test-Path -LiteralPath $g0TrustPath)){throw 'Missing exp_v5_g0_patch_trust_root.py'}
-+ $g0Exp5Pred=$true
-+}elseif($hasExp5File -or ($batch.PSObject.Properties['technical_stage'] -and ([string]$batch.technical_stage) -ceq 'G0_EXP5_PATCH_EQ_Q1_QUALIFICATION')){
-+ throw 'EXP_V5 G0 source prohibited on generic submission route; requires mode1-exp-v5-g0-patch-v1'
-+}
- $standalonePred=$false
- $standaloneContract=$null
- $standalonePin=$null
-@@ -125,9 +137,26 @@
-  $resId="RES-M1C3-N2-$($digest.Substring(0,12).ToUpper())-$Job"
-  # R2 job-scoped bootstrap predicate (iter30 APPROVE): mirrors preflight/gate scope; SOLVE branch below stays methodc-only.
-  $isBootstrapDc = ($j.job_kind -eq 'DATACHECK_BOOTSTRAP' -and $batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-qualified-batch-v2') -and -not $j.depends_on)
-- if(($batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')) -or $isBootstrapDc -or $standalonePred -or $rc03v4Stage1Pred){
-+ if(($batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')) -or $isBootstrapDc -or $standalonePred -or $rc03v4Stage1Pred -or $g0Exp5Pred){
-   $dcStem = if($j.datacheck){ $j.datacheck -replace '\.dat$','' } else { 'PK_C3_STAGE_N2_C1_CONSTR_DC' }
--  if($isBootstrapDc){
-+  if($g0Exp5Pred){
-+   $pythonExe=(Get-Command python -ErrorAction Stop).Source
-+   $g0CheckJson=& $pythonExe $g0TrustPath --verify-ps-routing --manifest $ManifestPath --job $Job --root $repo | Out-String | ConvertFrom-Json
-+   if(-not $g0CheckJson.ok){throw 'EXP_V5 G0 PS routing/ledger dependency check failed'}
-+   $pkgDir=[IO.Path]::GetDirectoryName($ManifestPath)
-+   $writeExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
-+   foreach($cfn in @('cb_exec_mode_v3.txt','cb_exec_mode_v3.sha256','cb_attempt_auth_v1.txt','cb_attempt_auth_v1.sha256','cb_obstacle_v1.txt','cb_obstacle_v1.sha256')){
-+    $cfb64=[Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $pkgDir $cfn)))
-+    & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $writeExec $run/$cfn $cfb64"
-+    if($LASTEXITCODE -ne 0){throw "EXP_V5 G0 contract file deploy failed before qsub: $cfn"}
-+   }
-+   if($j.job_kind -eq 'DATACHECK'){
-+    $bindObj=@{reservation_id=[string]$batch.reservation_id;controller_reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;dc_job=$dcStem;inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
-+    $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
-+    & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $writeExec $run/M1_G0_DC_BINDING.json $bindB64"
-+    if($LASTEXITCODE -ne 0){throw 'EXP_V5 G0 DC reservation binding deploy failed before qsub'}
-+   }
-+  }elseif($isBootstrapDc){
-    $bindObj=@{reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;dc_job=$dcStem;inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
-    $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
-    $bindExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
+@@ -53,10 +53,12 @@
+ $g0Exp5Pred=$false
+ $g0LocalTrust=(Join-Path $PSScriptRoot 'exp_v5_g0_patch_trust_root.py')
+ $g0TrustPath=if(Test-Path -LiteralPath $g0LocalTrust){$g0LocalTrust}else{Join-Path $repo 'scripts/hpc/exp_v5_g0_patch_trust_root.py'}
+-$hasExp5File=$batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5.for'] -or (@($batch.files.PSObject.Properties | Where-Object { ([string]$_.Value).ToUpperInvariant() -ceq '457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D' }).Count -gt 0)
++$hasExp5File=$batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5.for'] -or $batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5_r1.for'] -or (@($batch.files.PSObject.Properties | Where-Object { ([string]$_.Value).ToUpperInvariant() -in @('457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D','40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120') }).Count -gt 0)
+ if($batch.PSObject.Properties['adapter'] -and ([string]$batch.adapter) -ceq 'mode1-exp-v5-g0-patch-v1'){
+- $g0Exp5Uel = ([string]$batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5.for'].Value).ToUpperInvariant()
+- if($g0Exp5Uel -cne '457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D'){throw 'EXP_V5 G0 UEL hash mismatch'}
++ $g0Exp5Ok = $false
++ if($batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5.for'] -and ([string]$batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5.for'].Value).ToUpperInvariant() -ceq '457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D'){$g0Exp5Ok = $true}
++ if($batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5_r1.for'] -and ([string]$batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5_r1.for'].Value).ToUpperInvariant() -ceq '40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120'){$g0Exp5Ok = $true}
++ if(-not $g0Exp5Ok){throw 'EXP_V5 G0 UEL hash mismatch'}
+  if(-not (Test-Path -LiteralPath $g0TrustPath)){throw 'Missing exp_v5_g0_patch_trust_root.py'}
+  $g0Exp5Pred=$true
+ }elseif($hasExp5File -or ($batch.PSObject.Properties['technical_stage'] -and ([string]$batch.technical_stage) -ceq 'G0_EXP5_PATCH_EQ_Q1_QUALIFICATION')){

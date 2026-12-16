@@ -1,0 +1,130 @@
+{
+  "schema": "G0_NATIVE_FAILURE_FORENSICS_V1",
+  "pbs_job_id": "1429252.mmaster02",
+  "job_name": "PK_EXP5_PATCH_EQ_Q1_DC",
+  "stage": 1,
+  "stage_kind": "HOLD_DATACHECK",
+  "reservation_id": "RES-M1G0-EXP5-PATCH-DC-0001",
+  "reservation_disposition": "PERMANENTLY_CONSUMED_NOT_RESET",
+  "stage2_submitted": false,
+  "stage2_blocked_reason": "Stage-1 datacheck exited with Exit_status=1 and verify-datacheck passed=false; fail-closed gate prevented Stage-2 submission.",
+  "scheduler_terminal_record": {
+    "job_state": "F",
+    "Exit_status": 1,
+    "queue": "normal_imfdfkmq",
+    "exec_host": "mnode098/1",
+    "ncpus": 1,
+    "walltime": "00:00:17",
+    "cput": "00:00:11",
+    "mem": "207680kb",
+    "ctime": "Wed Dec 16 12:42:18 2026",
+    "stime": "Wed Dec 16 12:42:21 2026",
+    "obittime": "Wed Dec 16 12:42:42 2026"
+  },
+  "executed_identities": {
+    "manifest_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/dc/M1_EXP5_PATCH_EQ_Q1_DC_MANIFEST.json",
+    "manifest_sha256": "D4A766C47148297480F04C0D837EF163426C9313A1B1AD8BEBE47976005DCFA0",
+    "uel_path": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5.for",
+    "uel_sha256": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+    "uel_anchor_sha256": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
+    "deck_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/dc/PK_EXP5_PATCH_EQ_Q1.inp",
+    "deck_sha256": "E9FE59F0D4C61C242B03770A3F8CD21675A7FA9C7AC0EC35F8C7AA033EF3A3EA"
+  },
+  "harvested_artifact_hashes": {
+    "G0_EXP5_DATACHECK_RECEIPT.json": {
+      "bytes": 2695,
+      "sha256": "B5C0722A6373B8A7CF54FDF7E8AD264DAD626E039CAE83479726952FB8E60667",
+      "committed_in_git": true
+    },
+    "PK_EXP5_PATCH_EQ_Q1_DC_exec_record.json": {
+      "bytes": 680,
+      "sha256": "8AB1780D8D4B5B305BA61D76C0FC68316E33C730736D368A900154E01B091CC0",
+      "committed_in_git": true
+    },
+    "M1_G0_DC_BINDING.json": {
+      "bytes": 439,
+      "sha256": "EBE25D070DB73AAE4F92167A29D19CCA1338783DED963AB3DECD0B2724DC9256",
+      "committed_in_git": true
+    },
+    "qstat_xf_1429252.txt": {
+      "bytes": 2256,
+      "sha256": "E3E0A023B30ED9817885A0BA4565C186FD633E5B3840751B8B8BBDF92611F4F5",
+      "committed_in_git": true
+    },
+    "PK_EXP5_PATCH_EQ_Q1_DC.00.697516.exception": {
+      "bytes": 2234,
+      "sha256": "CAACF54739DC164666040DED086D1796B3AF4184D6BF6DB055DC3B340F9BDCFD",
+      "committed_in_git": true
+    },
+    "PK_EXP5_PATCH_EQ_Q1_DC.dat": {
+      "bytes": 8922,
+      "sha256": "5D99EED8EEEC5FB1F982E6E43EB76EAA8E4EB0C4D5EAED771D5A7F0FA27AE2D5",
+      "committed_in_git": false,
+      "reason_uncommitted": "Raw Abaqus .dat/.msg/.log excluded from git by policy and .gitignore; archived locally and on cluster scratch."
+    },
+    "PK_EXP5_PATCH_EQ_Q1_DC.msg": {
+      "bytes": 1535,
+      "sha256": "D54261CB331CC4DE5DBA7E1D5015C3AE20A3B3833EF1E910972494D32566E438",
+      "committed_in_git": false,
+      "reason_uncommitted": "Raw Abaqus .msg excluded from git by policy and .gitignore."
+    },
+    "PK_EXP5_PATCH_EQ_Q1_DC_stdout.log": {
+      "bytes": 5270,
+      "sha256": "200EEB43B9F94E7F7177CC7CE5F3E3F1BD5F2B4241ABDC1B90B6AE993BB7C745",
+      "committed_in_git": false,
+      "reason_uncommitted": "Raw solver .log excluded from git by policy and .gitignore."
+    },
+    "submit_PK_EXP5_PATCH_EQ_Q1_DC.log": {
+      "bytes": 3448,
+      "sha256": "D38783E9A1D71CB6C4E6C38E09650200A3FB7FEDC07C3A51FAEC977B6331287A",
+      "committed_in_git": false,
+      "reason_uncommitted": "Raw PBS .log excluded from git by policy and .gitignore."
+    }
+  },
+  "root_causes_verified": [
+    {
+      "id": "G0-FAIL-01",
+      "severity": "FATAL",
+      "summary": "Intel Fortran 2021.13 (intel/2024.2.0) / Abaqus 2023 bundled libifcoremt.so.5 (2021-07-01) ABI mismatch on EOF-probing READ(..., IOSTAT=IOS) without END= label",
+      "exact_exception": "forrtl: severe (24): end-of-file during read, unit 92, file /scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/attempts/pk_exp5_patch_eq_q1_dc_1429252.mmaster02/cb_obstacle_v1.txt (signal 6 in libstandardU.so!iload_obstacle_.V)",
+      "disassembly_proof": {
+        "libstandardU_uexternaldb_ret": "0x00008bb7",
+        "libstandardU_iload_obstacle_ret": "0x0001b9b6",
+        "offset_delta": "0x12dff",
+        "uel_o_uexternaldb_ret": "0x15f7",
+        "uel_o_expected_ret": "0x143f6",
+        "uel_o_actual_for_read_seq_fmt_ret": "0x143f6",
+        "byte_difference": 0,
+        "exact_source_line": "f42_mixed_uel_committed_obstacle_exp_v5.for:4677 (READ(92,'(A)',IOSTAT=IOS) LINE after ENDOFOBSTACLE)"
+      },
+      "runtime_reproduction_proof": {
+        "standalone_intel_2024_libifcoremt": "RC=0 (A6-EXP_V1: obstacle authenticated)",
+        "ld_preload_abaqus2023_libifcoremt": "RC=24 (identical forrtl: severe (24): end-of-file during read, unit 92)",
+        "end_label_fix_under_abaqus2023_libifcoremt": "CLEAN EOF (IOS=-1) for both formatted READ(92,'(A)',END=...,ERR=...,IOSTAT=IOS) and unformatted READ(93,END=...,ERR=...,IOSTAT=IOS)"
+      },
+      "additional_same_pattern_sites_fixed_in_exp_v5_r1": [
+        "ICOPY_TEXT line 2340: READ(97,'(A)',END=20,ERR=25,IOSTAT=IOS) LINE (would have crashed Stage-2 snapshot receipt publication)",
+        "IREAD_SNAPSHOT line 3212: READ(93,END=3217,ERR=3216,IOSTAT=IOS) MAGIC (would have crashed restart trailing-record EOF probe)",
+        "ILOAD_OBSTACLE lines 4416-4450: execute ISHA256_FILE(unit 96) and IREAD_HEXFILE(unit 97) BEFORE OPEN(UNIT=92) so cb_obstacle_v1.txt is never simultaneously connected to two Fortran units"
+      ]
+    },
+    {
+      "id": "G0-FAIL-02",
+      "severity": "NON_FATAL_OUTPUT_DEFECT",
+      "summary": "Abaqus 2023 *USER ELEMENT active DOF 3 maps to translational component U3, not rotational UR3",
+      "exact_dat_warnings": [
+        "***WARNING: OUTPUT REQUEST UR3 IS NOT VALID SINCE IT REQUESTS OUTPUT AT A DOF THAT IS NOT ACTIVE (Step-1-Hold and Step-2-Advance)",
+        "***WARNING: DEGREE OF FREEDOM 1 IS NOT ACTIVE ON NODE 999999 - THIS BOUNDARY CONDITION IS IGNORED (Step-1-Hold and Step-2-Advance)"
+      ],
+      "dat_problem_size_corroboration": "NUMBER OF ELEMENTS = 30, NUMBER OF NODES = 19, TOTAL NUMBER OF VARIABLES IN THE MODEL = 55 (18 physical nodes * 3 active DOFs [1,2,3] + 1 RP DOF [2] = 55).",
+      "remediation_in_g0_r1": "Replace *NODE OUTPUT U, UR -> U and *NODE PRINT U1, U2, UR3 -> U1, U2, U3 on N_PHYS; remove unused N_RP, 1, 1, 0.0 BC. Zero change to mesh, *EQUATION, material, *INITIAL CONDITIONS, or loading; analytical KINC=1 reference 0.24281211 kN is mathematically unchanged."
+    }
+  ],
+  "corrective_revision": {
+    "uel_source": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+    "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "uel_anchor_sha256": "4668DEFBD1526933F579FEDD738249AECDB662019293216A3D0B80C79824702F",
+    "package_dir": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_hanging_patch_q1",
+    "physics_or_constitutive_changes": "NONE"
+  }
+}
