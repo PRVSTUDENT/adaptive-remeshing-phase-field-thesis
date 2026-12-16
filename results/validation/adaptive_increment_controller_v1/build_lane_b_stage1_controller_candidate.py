@@ -17,11 +17,12 @@ CAND_DIR = THIS_DIR / "controller_lane_b_stage1_dc_candidate"
 
 LIVE_TRUST = REPO_ROOT / "scripts/hpc/exp_v5_g0_patch_trust_root.py"
 LIVE_PREFLIGHT = REPO_ROOT / "scripts/hpc/preflight_package49_authorization.py"
+LIVE_GUARDED_SSH = REPO_ROOT / ".agents/scripts/Invoke-GuardedSsh.ps1"
+LIVE_GATE = REPO_ROOT / "scripts/hpc/mode1_execution_gate.py"
 UNCHANGED_LIVE_FILES = [
     "scripts/hpc/Submit-Mode1Batch.ps1",
     "scripts/hpc/mode1_execution_gate.py",
     "scripts/hpc/Invoke-Mode1Execution.ps1",
-    ".agents/scripts/Invoke-GuardedSsh.ps1",
 ]
 
 STAGE1_PACKAGES = [
@@ -173,10 +174,31 @@ def build_candidate() -> Dict[str, Any]:
         1,
     )
 
+    # Patch isolated copy of Invoke-GuardedSsh.ps1 with the exact 3 Stage-1 DC scratchtemp upload allowlists
+    ssh_src = LIVE_GUARDED_SSH.read_text(encoding="utf-8")
+    ssh_anchor_1 = "$isP0C1V4SolveUpload = ($RemotePath -match '^/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v4_solve/(?:preflight_package49_authorization\\.py|g0_stage1_terminal_receipt\\.json|PK_C1_C00_EXP5R1_DONOR_V3\\.inp|f42_mixed_uel_committed_obstacle_exp_v5_r1\\.for|job_notifications\\.sh|n2_execution_guard\\.py|submit_PK_C1_C00_EXP5R1_DONOR_V4\\.pbs|M1_P0_C1_C00_EXP5R1_DONOR_V4_MANIFEST\\.json|cb_exec_mode_v3\\.(?:txt|sha256)|cb_attempt_auth_v1\\.(?:txt|sha256)|cb_obstacle_v1\\.(?:txt|sha256))$')"
+    assert ssh_anchor_1 in ssh_src
+    ssh_add = (
+        ssh_anchor_1
+        + "\n    $isLaneBRestartV1DcUpload = ($RemotePath -match '^/scratchtemp/pr21vyci/runs/mode1_exp5r1_restart_parity_v1_dc/(?:preflight_package49_authorization\\.py|PK_EXP5R1_PATCH_RESTART_V1\\.inp|f42_mixed_uel_committed_obstacle_exp_v5_r1\\.for|job_notifications\\.sh|n2_execution_guard\\.py|submit_PK_EXP5R1_PATCH_RESTART_V1_DC\\.pbs|M1_PK_EXP5R1_PATCH_RESTART_V1_DC_MANIFEST\\.json|cb_exec_mode_v3\\.(?:txt|sha256)|cb_attempt_auth_v1\\.(?:txt|sha256)|cb_obstacle_v1\\.(?:txt|sha256))$')"
+        + "\n    $isLaneBC2DcUpload = ($RemotePath -match '^/scratchtemp/pr21vyci/runs/mode1_c2_c00_exp5r1_donor_dc/(?:preflight_package49_authorization\\.py|PK_C2_C00_EXP5R1_DONOR\\.inp|f42_mixed_uel_committed_obstacle_exp_v5_r1\\.for|job_notifications\\.sh|n2_execution_guard\\.py|submit_PK_C2_C00_EXP5R1_DONOR_DC\\.pbs|M1_PK_C2_C00_EXP5R1_DONOR_DC_MANIFEST\\.json|cb_exec_mode_v3\\.(?:txt|sha256)|cb_attempt_auth_v1\\.(?:txt|sha256)|cb_obstacle_v1\\.(?:txt|sha256))$')"
+        + "\n    $isLaneBC4DcUpload = ($RemotePath -match '^/scratchtemp/pr21vyci/runs/mode1_c4_exp5r1_sevenhole_dc/(?:preflight_package49_authorization\\.py|PK_C4_EXP5R1_SEVENHOLE_DONOR\\.inp|f42_mixed_uel_committed_obstacle_exp_v5_r1\\.for|job_notifications\\.sh|n2_execution_guard\\.py|submit_PK_C4_EXP5R1_SEVENHOLE_DONOR_DC\\.pbs|M1_PK_C4_EXP5R1_SEVENHOLE_DONOR_DC_MANIFEST\\.json|cb_exec_mode_v3\\.(?:txt|sha256)|cb_attempt_auth_v1\\.(?:txt|sha256)|cb_obstacle_v1\\.(?:txt|sha256))$')"
+    )
+    ssh_new = ssh_src.replace(ssh_anchor_1, ssh_add, 1)
+    ssh_anchor_2 = "-or $isP0C1V4SolveUpload) -or"
+    assert ssh_anchor_2 in ssh_new
+    ssh_new = ssh_new.replace(
+        ssh_anchor_2,
+        "-or $isP0C1V4SolveUpload -or $isLaneBRestartV1DcUpload -or $isLaneBC2DcUpload -or $isLaneBC4DcUpload) -or",
+        1,
+    )
+
     cand_trust = CAND_DIR / "exp_v5_g0_patch_trust_root.py"
     cand_preflight = CAND_DIR / "preflight_package49_authorization.py"
+    cand_ssh = CAND_DIR / "Invoke-GuardedSsh.ps1"
     cand_trust.write_text(trust_new, encoding="utf-8")
     cand_preflight.write_text(preflight_new, encoding="utf-8")
+    cand_ssh.write_bytes(ssh_new.replace("\r\n", "\n").encode("utf-8"))
     py_compile.compile(str(cand_trust), doraise=True)
     py_compile.compile(str(cand_preflight), doraise=True)
 
@@ -197,34 +219,66 @@ def build_candidate() -> Dict[str, Any]:
             tofile="b/scripts/hpc/preflight_package49_authorization.py",
         )
     )
+    ssh_patch = "".join(
+        difflib.unified_diff(
+            ssh_src.splitlines(keepends=True),
+            ssh_new.splitlines(keepends=True),
+            fromfile="a/.agents/scripts/Invoke-GuardedSsh.ps1",
+            tofile="b/.agents/scripts/Invoke-GuardedSsh.ps1",
+        )
+    )
     (CAND_DIR / "exp_v5_g0_patch_trust_root.py.patch").write_text(trust_patch, encoding="utf-8")
     (CAND_DIR / "preflight_package49_authorization.py.patch").write_text(pf_patch, encoding="utf-8")
+    (CAND_DIR / "Invoke-GuardedSsh.ps1.patch").write_text(ssh_patch, encoding="utf-8")
 
-    # End-to-end shadow validation: candidate ACCEPTS all 3 new Stage-1 DC manifests + backward compat on G0 R1 DC,
+    # End-to-end shadow validation: candidate ACCEPTS all 3 new Stage-1 DC manifests through BOTH
+    # trust-root AND REAL mode1_execution_gate.validate_manifest + LF-only PBS check,
     # while live scripts/hpc/ REJECTS all 3 new manifests (unmodified live protection).
     live_mod = _load_module("live_g0_trust_check", LIVE_TRUST)
     cand_mod = _load_module("cand_g0_trust_check", cand_trust)
     cand_pf_mod = _load_module("cand_pf_check", cand_preflight)
+    if str(LIVE_GATE.parent) not in sys.path:
+        sys.path.insert(0, str(LIVE_GATE.parent))
+    gate_mod = _load_module("live_mode1_gate_check", LIVE_GATE)
 
-    validation_results: Dict[str, Any] = {"new_stage1_dc_manifests": {}, "backward_compat": {}, "live_rejection": {}}
-    for item in STAGE1_PACKAGES:
-        mpath = REPO_ROOT / item["manifest_rel"]
-        man = json.loads(mpath.read_text(encoding="utf-8"))
-        job = man["jobs"][0]
-        prof = cand_mod.validate_g0_manifest(man, man["files"], job, mpath)
-        cid = prof["contract_id"]
-        assert cid in cand_pf_mod.G0_EXP5_PREFLIGHT_PROFILES
-        assert cand_pf_mod.G0_EXP5_PREFLIGHT_PROFILES[cid]["manifest_sha"] == prof["manifest_sha256"]
-        assert cand_pf_mod.G0_EXP5_PREFLIGHT_PROFILES[cid]["pbs_sha"] == prof["pbs_sha256"]
-        validation_results["new_stage1_dc_manifests"][cid] = {"validated": True, "job": prof["job"], "stage": prof["stage"]}
+    validation_results: Dict[str, Any] = {
+        "new_stage1_dc_manifests": {},
+        "mode1_execution_gate_validate_manifest": {},
+        "pbs_lf_only_verified": {},
+        "backward_compat": {},
+        "live_rejection": {},
+    }
+    orig_gate_g0 = gate_mod.g0exp5
+    try:
+        gate_mod.g0exp5 = cand_mod
+        for item in STAGE1_PACKAGES:
+            mpath = REPO_ROOT / item["manifest_rel"]
+            man = json.loads(mpath.read_text(encoding="utf-8"))
+            job = man["jobs"][0]
+            pbs_bytes = (mpath.parent / job["pbs"]).read_bytes()
+            assert b"\r" not in pbs_bytes, f"CRLF detected in {job['pbs']}!"
+            prof = cand_mod.validate_g0_manifest(man, man["files"], job, mpath)
+            cid = prof["contract_id"]
+            assert cid in cand_pf_mod.G0_EXP5_PREFLIGHT_PROFILES
+            assert cand_pf_mod.G0_EXP5_PREFLIGHT_PROFILES[cid]["manifest_sha"] == prof["manifest_sha256"]
+            assert cand_pf_mod.G0_EXP5_PREFLIGHT_PROFILES[cid]["pbs_sha"] == prof["pbs_sha256"]
+            # Real mode1_execution_gate.validate_manifest check (catches missing acceptance/purpose/etc.)
+            v_batch, v_dig, _ = gate_mod.validate_manifest(mpath, root=REPO_ROOT)
+            assert v_dig.upper() == prof["manifest_sha256"]
+            assert v_batch.get("acceptance") and v_batch["jobs"][0].get("purpose")
+            validation_results["new_stage1_dc_manifests"][cid] = {"validated": True, "job": prof["job"], "stage": prof["stage"]}
+            validation_results["mode1_execution_gate_validate_manifest"][cid] = True
+            validation_results["pbs_lf_only_verified"][cid] = True
 
-        rejected_live = False
-        try:
-            live_mod.validate_g0_manifest(man, man["files"], job, mpath)
-        except ValueError:
-            rejected_live = True
-        assert rejected_live, f"Live controller unexpectedly accepted unregistered manifest {cid}!"
-        validation_results["live_rejection"][cid] = True
+            rejected_live = False
+            try:
+                live_mod.validate_g0_manifest(man, man["files"], job, mpath)
+            except ValueError:
+                rejected_live = True
+            assert rejected_live, f"Live controller unexpectedly accepted unregistered manifest {cid}!"
+            validation_results["live_rejection"][cid] = True
+    finally:
+        gate_mod.g0exp5 = orig_gate_g0
 
     # Backward compatibility on historical G0 R1 DC manifest
     g0_dc_m = REPO_ROOT / "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_hanging_patch_q1/dc/M1_EXP5R1_PATCH_EQ_Q1_DC_MANIFEST.json"
@@ -233,13 +287,13 @@ def build_candidate() -> Dict[str, Any]:
     validation_results["backward_compat"][g0_prof["contract_id"]] = True
 
     summary = {
-        "schema": "LANE_B_STAGE1_DATACHECK_CONTROLLER_CANDIDATE_V11",
+        "schema": "LANE_B_STAGE1_DATACHECK_CONTROLLER_CANDIDATE_V11_R1",
         "deployment_status": "ISOLATED_NON_EXECUTABLE_CANDIDATE_NOT_DEPLOYED_LIVE",
         "base_live_controller_version": "V10R4_R2_DEPLOYED",
         "stage2_solve_authorized": False,
         "direct_qsub_prohibited": True,
         "required_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
-        "changed_files_count": 2,
+        "changed_files_count": 3,
         "unchanged_live_files_count": len(UNCHANGED_LIVE_FILES),
         "changed_files": [
             {
@@ -257,6 +311,14 @@ def build_candidate() -> Dict[str, Any]:
                 "candidate_path": str(cand_preflight.relative_to(REPO_ROOT)).replace("\\", "/"),
                 "patch_path": str((CAND_DIR / "preflight_package49_authorization.py.patch").relative_to(REPO_ROOT)).replace("\\", "/"),
                 "patch_sha256": sha256_upper(CAND_DIR / "preflight_package49_authorization.py.patch"),
+            },
+            {
+                "target": ".agents/scripts/Invoke-GuardedSsh.ps1",
+                "before_live_sha256": sha256_upper(LIVE_GUARDED_SSH),
+                "after_candidate_sha256": sha256_upper(cand_ssh),
+                "candidate_path": str(cand_ssh.relative_to(REPO_ROOT)).replace("\\", "/"),
+                "patch_path": str((CAND_DIR / "Invoke-GuardedSsh.ps1.patch").relative_to(REPO_ROOT)).replace("\\", "/"),
+                "patch_sha256": sha256_upper(CAND_DIR / "Invoke-GuardedSsh.ps1.patch"),
             },
         ],
         "unchanged_live_files": {

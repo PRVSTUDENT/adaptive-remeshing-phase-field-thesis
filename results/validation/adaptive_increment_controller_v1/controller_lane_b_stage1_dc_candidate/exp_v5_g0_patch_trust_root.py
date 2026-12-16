@@ -373,7 +373,7 @@ G0_PROFILES = {
     },
     LANE_B_G0_RESTART_DC_CONTRACT_ID: {
         "contract_id": LANE_B_G0_RESTART_DC_CONTRACT_ID,
-        "manifest_sha256": "799798F3BFD54B8E16A744C89F0CE2213514AFB2220735BB338BEEACD6B54D85",
+        "manifest_sha256": "7BAEDDA055E59A52E989EBA78647D6CCF6B20389B42485EDF4CAB6542E91283B",
         "technical_stage": "C1-2",
         "campaign_id": "METHOD_C_LANE_B_NATIVE_V1",
         "stage": 1,
@@ -387,7 +387,7 @@ G0_PROFILES = {
         "reservation_id": "RES-PK_EXP5R1_PATCH_RESTART_V1_DC-0001",
         "run_dir": "/scratchtemp/pr21vyci/runs/mode1_exp5r1_restart_parity_v1_dc",
         "pbs": "submit_PK_EXP5R1_PATCH_RESTART_V1_DC.pbs",
-        "pbs_sha256": "491C0038A7F5B48DCC0DDD934669C854A2A2613859A2D3280592126A2563529F",
+        "pbs_sha256": "53D411A453169779C3A7E407904074F750F1F0EBD1173B6BE037352C04A6B22F",
         "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_exp5r1_restart_parity_v1_dc/submit_PK_EXP5R1_PATCH_RESTART_V1_DC.pbs"',
         "cb_exec_mode_sha256": "59EDE9A944EDC0B5ED9F9CC2A0ABB1DEFD86C6B229EC717519446E50C2C2A4F1",
         "cb_attempt_auth_sha256": "24DCB86E8838BC3ED0A15A07C8171382DE392B95C2B8427D73A6C62AE37B697A",
@@ -410,7 +410,7 @@ G0_PROFILES = {
     },
     LANE_B_P1_CASE2_DC_CONTRACT_ID: {
         "contract_id": LANE_B_P1_CASE2_DC_CONTRACT_ID,
-        "manifest_sha256": "2452178370D0104B032D4B4AE72AD1A4CBA819D87C32DEAEE7A3C0D2EFD65416",
+        "manifest_sha256": "565EC19275392F0A654EE3A520D506CB23B8A9F4431BE378558CDF83475EBFE5",
         "technical_stage": "C1-2",
         "campaign_id": "CROSSBENCH_EXP_V5_R1_P1_CASE2",
         "stage": 1,
@@ -446,7 +446,7 @@ G0_PROFILES = {
     },
     LANE_B_P2_CASE4_7HOLE_DC_CONTRACT_ID: {
         "contract_id": LANE_B_P2_CASE4_7HOLE_DC_CONTRACT_ID,
-        "manifest_sha256": "8606D7A544F99069CB6A0A2DB15EBB0B9644E683D4BC51E0A6386D138546922B",
+        "manifest_sha256": "72BF83D97D887B595D828D2B3347B7266439209A8CC17C9BB34C9A5708600BE3",
         "technical_stage": "C1-2",
         "campaign_id": "CROSSBENCH_EXP_V5_R1_P2_CASE4_SEVENHOLE",
         "stage": 1,

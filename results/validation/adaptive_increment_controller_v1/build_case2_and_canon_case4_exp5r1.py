@@ -362,6 +362,21 @@ def _build_two_stage_exp5_r1_donor_pkg(
             "remote_run_dir": rdir,
             "controller_entrypoint": ctrl_entry,
             "direct_qsub_prohibited": True,
+            "purpose": (
+                f"EXP_V5_R1 Stage-1 DATACHECK ({jid}): verify Abaqus 2023 datacheck, obstacle binding, and zero errors"
+                if is_dc else
+                f"EXP_V5_R1 Stage-2 SOLVE ({jid}): generate authentic committed-obstacle physical donor state"
+            ),
+            "acceptance": (
+                "Stage-1 DC Exit 0 + ANALYSIS DATACHECK COMPLETE + G0_EXP5_DATACHECK_RECEIPT passed=true + zero Abaqus errors"
+                if is_dc else
+                "Stage-2 SOLVE Exit 0 + ANALYSIS COMPLETE + fail-closed parser/IMIX8/coupled equilibrium/bounds/irreversibility PASS"
+            ),
+            "acceptance_criteria": [
+                "Stage-1 DC Exit 0 + ANALYSIS DATACHECK COMPLETE + G0_EXP5_DATACHECK_RECEIPT passed=true + zero Abaqus errors"
+                if is_dc else
+                "Stage-2 SOLVE Exit 0 + ANALYSIS COMPLETE + fail-closed parser/IMIX8/coupled equilibrium/bounds/irreversibility PASS"
+            ],
             "max_submissions": 1,
             "automatic_retry": False,
             "uel_source": nad.EXP_V5_R1_REL,
@@ -387,9 +402,17 @@ def _build_two_stage_exp5_r1_donor_pkg(
                 "command": qsub_cmd,
                 "command_sha256": qsub_cmd_sha,
                 "cpus": 1, "memory_gb": 16, "walltime_hours": (1 if is_dc else walltime_h),
-                "queue": "entry_imfdfkmq", "execution": "single-rank serial", "max_submissions": 1,
+                "queue": "entry_imfdfkmq", "execution": "single-rank serial",
+                "mpi": False, "smp": False, "depends_on": [],
+                "max_submissions": 1,
+                "purpose": (
+                    f"EXP_V5_R1 Stage-1 DATACHECK ({jid}): verify Abaqus 2023 datacheck, obstacle binding, and zero errors"
+                    if is_dc else
+                    f"EXP_V5_R1 Stage-2 SOLVE ({jid}): generate authentic committed-obstacle physical donor state"
+                ),
             }],
         }
+        assert b"\r" not in pbs_p.read_bytes(), f"CRLF detected in PBS script: {pbs_p}"
         mpath.write_text(json.dumps(man, indent=2) + "\n", encoding="utf-8")
         out["stages"][role] = {
             "manifest": str(mpath.relative_to(REPO_ROOT)).replace("\\", "/"),

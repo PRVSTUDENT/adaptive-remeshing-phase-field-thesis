@@ -213,16 +213,18 @@ class TestAdaptiveIncrementControllerR4Closure(unittest.TestCase):
         self.assertEqual(c4v["void_bridging_elements"], 0)
         self.assertLessEqual(c4v["domain_area_conservation_diff_mm2"], 1.0e-12)
 
-        # Verify V11 isolated controller candidate summary & shadow validation
+        # Verify V11_R1 isolated controller candidate summary & shadow validation
         cand_sum = json.loads((PKG_DIR / "controller_lane_b_stage1_dc_candidate/CANDIDATE_SUMMARY.json").read_text(encoding="utf-8"))
-        self.assertEqual(cand_sum["changed_files_count"], 2)
-        self.assertEqual(cand_sum["unchanged_live_files_count"], 4)
+        self.assertEqual(cand_sum["changed_files_count"], 3)
+        self.assertEqual(cand_sum["unchanged_live_files_count"], 3)
         self.assertFalse(cand_sum["stage2_solve_authorized"])
         self.assertTrue(cand_sum["direct_qsub_prohibited"])
         self.assertEqual(len(cand_sum["registered_stage1_dc_packages"]), 3)
         for pkg in cand_sum["registered_stage1_dc_packages"]:
             self.assertIn("Invoke-Mode1Execution.ps1", pkg["controller_entrypoint"])
         self.assertTrue(all(cand_sum["shadow_validation"]["live_rejection"].values()))
+        self.assertTrue(all(cand_sum["shadow_validation"]["mode1_execution_gate_validate_manifest"].values()))
+        self.assertTrue(all(cand_sum["shadow_validation"]["pbs_lf_only_verified"].values()))
 
 
 if __name__ == "__main__":

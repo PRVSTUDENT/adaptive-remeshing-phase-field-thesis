@@ -12,6 +12,11 @@
   "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_exp5r1_restart_parity_v1_dc",
   "controller_entrypoint": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_restart_parity_v1/dc/M1_PK_EXP5R1_PATCH_RESTART_V1_DC_MANIFEST.json",
   "direct_qsub_prohibited": true,
+  "purpose": "EXP_V5_R1 RESTART Stage-1 DATACHECK (PK_EXP5R1_PATCH_RESTART_V1_DC): verify Abaqus 2023 datacheck, obstacle/predecessor binding, and zero errors",
+  "acceptance": "Stage-1 DC Exit 0 + ANALYSIS DATACHECK COMPLETE + G0_EXP5_DATACHECK_RECEIPT passed=true + zero Abaqus errors",
+  "acceptance_criteria": [
+    "Stage-1 DC Exit 0 + ANALYSIS DATACHECK COMPLETE + G0_EXP5_DATACHECK_RECEIPT passed=true + zero Abaqus errors"
+  ],
   "max_submissions": 1,
   "automatic_retry": false,
   "uel_source": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
@@ -49,7 +54,7 @@
     "f42_mixed_uel_committed_obstacle_exp_v5_r1.for": "40d3803c6ec6a7757b567a3a3466eefdad4832b59eab67077128242271ffc120",
     "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
     "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
-    "submit_PK_EXP5R1_PATCH_RESTART_V1_DC.pbs": "491c0038a7f5b48dcc0ddd934669c854a2a2613859a2d3280592126a2563529f",
+    "submit_PK_EXP5R1_PATCH_RESTART_V1_DC.pbs": "53d411a453169779c3a7e407904074f750f1f0ebd1173b6be037352c04a6b22f",
     "cb_exec_mode_v3.txt": "59ede9a944edc0b5ed9f9cc2a0abb1defd86c6b229ec717519446e50c2c2a4f1",
     "cb_exec_mode_v3.sha256": "7b542f8f7f4c482b6ad228cb0be2b5b998050dd4f2d4dccf46868bb59577ca66",
     "cb_attempt_auth_v1.txt": "24dcb86e8838bc3ed0a15a07c8171382de392b95c2b8427d73a6c62ae37b697a",
@@ -73,7 +78,11 @@
       "walltime_hours": 1,
       "queue": "entry_imfdfkmq",
       "execution": "single-rank serial",
-      "max_submissions": 1
+      "mpi": false,
+      "smp": false,
+      "depends_on": [],
+      "max_submissions": 1,
+      "purpose": "EXP_V5_R1 RESTART Stage-1 DATACHECK (PK_EXP5R1_PATCH_RESTART_V1_DC): verify Abaqus 2023 datacheck, obstacle/predecessor binding, and zero errors"
     }
   ]
 }

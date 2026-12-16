@@ -941,8 +941,9 @@ class NativeAbaqusBackend:
                     f'input="{inp_path.name}" ',
                     f'input="{inp_path.name}" oldjob="{pred_job}" ',
                 )
-                pbs_p.write_text(ptxt, encoding="utf-8")
+                pbs_p.write_bytes(ptxt.replace("\r\n", "\n").encode("utf-8"))
                 pbs_sha = sha256_lower(pbs_p)
+            assert b"\r" not in pbs_p.read_bytes(), f"CRLF detected in PBS script: {pbs_p}"
             files = {
                 inp_path.name: dstats["inp_sha256"],
                 self.uel_path.name: sha256_lower(sdir / self.uel_path.name),
@@ -965,6 +966,16 @@ class NativeAbaqusBackend:
                 f'powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hpc\\Invoke-Mode1Execution.ps1 '
                 f'-ManifestPath {man_rel}'
             )
+            job_purpose = (
+                f"EXP_V5_R1 {mode} Stage-1 DATACHECK ({jid}): verify Abaqus 2023 datacheck, obstacle/predecessor binding, and zero errors"
+                if is_dc else
+                f"EXP_V5_R1 {mode} Stage-2 SOLVE ({jid}): execute qualified native restart/donor solve and verify coupled equilibrium, bounds, and irreversibility"
+            )
+            acc_str = (
+                "Stage-1 DC Exit 0 + ANALYSIS DATACHECK COMPLETE + G0_EXP5_DATACHECK_RECEIPT passed=true + zero Abaqus errors"
+                if is_dc else
+                "Stage-2 SOLVE Exit 0 + ANALYSIS COMPLETE + fail-closed parser/IMIX8/coupled equilibrium/bounds/irreversibility PASS"
+            )
             man = {
                 "adapter": "mode1-exp-v5-g0-patch-v1",
                 "batch_name": f"M1_{jid}",
@@ -979,6 +990,9 @@ class NativeAbaqusBackend:
                 "remote_run_dir": rdir_stage,
                 "controller_entrypoint": ctrl_entry,
                 "direct_qsub_prohibited": True,
+                "purpose": job_purpose,
+                "acceptance": acc_str,
+                "acceptance_criteria": [acc_str],
                 "max_submissions": 1,
                 "automatic_retry": False,
                 "uel_source": EXP_V5_R1_REL,
@@ -1003,7 +1017,9 @@ class NativeAbaqusBackend:
                     "command": qsub_cmd,
                     "command_sha256": qsub_cmd_sha,
                     "cpus": 1, "memory_gb": 16, "walltime_hours": (1 if is_dc else walltime_hours),
-                    "queue": "entry_imfdfkmq", "execution": "single-rank serial", "max_submissions": 1,
+                    "queue": "entry_imfdfkmq", "execution": "single-rank serial",
+                    "mpi": False, "smp": False, "depends_on": [],
+                    "max_submissions": 1, "purpose": job_purpose,
                 }],
             }
             (sdir / man_name).write_text(json.dumps(man, indent=2) + "\n", encoding="utf-8")

@@ -12,6 +12,11 @@
   "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c4_exp5r1_sevenhole_dc",
   "controller_entrypoint": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r1_seven_hole/dc/M1_PK_C4_EXP5R1_SEVENHOLE_DONOR_DC_MANIFEST.json",
   "direct_qsub_prohibited": true,
+  "purpose": "EXP_V5_R1 Stage-1 DATACHECK (PK_C4_EXP5R1_SEVENHOLE_DONOR_DC): verify Abaqus 2023 datacheck, obstacle binding, and zero errors",
+  "acceptance": "Stage-1 DC Exit 0 + ANALYSIS DATACHECK COMPLETE + G0_EXP5_DATACHECK_RECEIPT passed=true + zero Abaqus errors",
+  "acceptance_criteria": [
+    "Stage-1 DC Exit 0 + ANALYSIS DATACHECK COMPLETE + G0_EXP5_DATACHECK_RECEIPT passed=true + zero Abaqus errors"
+  ],
   "max_submissions": 1,
   "automatic_retry": false,
   "uel_source": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
@@ -86,7 +91,11 @@
       "walltime_hours": 1,
       "queue": "entry_imfdfkmq",
       "execution": "single-rank serial",
-      "max_submissions": 1
+      "mpi": false,
+      "smp": false,
+      "depends_on": [],
+      "max_submissions": 1,
+      "purpose": "EXP_V5_R1 Stage-1 DATACHECK (PK_C4_EXP5R1_SEVENHOLE_DONOR_DC): verify Abaqus 2023 datacheck, obstacle binding, and zero errors"
     }
   ]
 }

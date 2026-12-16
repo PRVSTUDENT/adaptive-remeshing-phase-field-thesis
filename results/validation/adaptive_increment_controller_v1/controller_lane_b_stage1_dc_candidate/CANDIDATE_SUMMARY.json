@@ -1,43 +1,50 @@
 {
-  "schema": "LANE_B_STAGE1_DATACHECK_CONTROLLER_CANDIDATE_V11",
+  "schema": "LANE_B_STAGE1_DATACHECK_CONTROLLER_CANDIDATE_V11_R1",
   "deployment_status": "ISOLATED_NON_EXECUTABLE_CANDIDATE_NOT_DEPLOYED_LIVE",
   "base_live_controller_version": "V10R4_R2_DEPLOYED",
   "stage2_solve_authorized": false,
   "direct_qsub_prohibited": true,
   "required_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
-  "changed_files_count": 2,
-  "unchanged_live_files_count": 4,
+  "changed_files_count": 3,
+  "unchanged_live_files_count": 3,
   "changed_files": [
     {
       "target": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
       "before_live_sha256": "2026FD431C05D9FCD8DB5D6E6D513941D102436AA1C21C4D1FC07C8F40C589D8",
-      "after_candidate_sha256": "D7F5E7E83A84671EEE1D723A7E4CFA6AA23C7B1312C711B32F9415AD42079E4F",
+      "after_candidate_sha256": "607C1D258F5DB91F86CDDB7EDC89B631A3D5A00AD9D153479551EFC2C2EFDD68",
       "candidate_path": "results/validation/adaptive_increment_controller_v1/controller_lane_b_stage1_dc_candidate/exp_v5_g0_patch_trust_root.py",
       "patch_path": "results/validation/adaptive_increment_controller_v1/controller_lane_b_stage1_dc_candidate/exp_v5_g0_patch_trust_root.py.patch",
-      "patch_sha256": "408BB31BDA411B29AE85C8418BB6E30F66D4AB640D77D818F42D09238EAAB572"
+      "patch_sha256": "9B2E15A42A2BDEF15F57AFC7A66D49039684B734C4AC45815DA141502BF2E786"
     },
     {
       "target": "scripts/hpc/preflight_package49_authorization.py",
       "before_live_sha256": "38C8D88BE086B394691E71AF365C897443B7470EF822CD7B6FDD8A885A2A81F8",
-      "after_candidate_sha256": "19EAF94450367AB7C736A7D43198CD23D1AF8E447F3D218102C25BDE11AB2546",
+      "after_candidate_sha256": "1C67608E81F3C5BDF0152077189CE72EB86D99DE1A9DDF94CEFCBDE62005F32A",
       "candidate_path": "results/validation/adaptive_increment_controller_v1/controller_lane_b_stage1_dc_candidate/preflight_package49_authorization.py",
       "patch_path": "results/validation/adaptive_increment_controller_v1/controller_lane_b_stage1_dc_candidate/preflight_package49_authorization.py.patch",
-      "patch_sha256": "350427881D17F9069B85ABAD7A06244936B001D117A0EC97D93383EBB3CC0359"
+      "patch_sha256": "22287298A73DC5E42B5644C61AB368DE42FF9520E4D91E92AC6EAD400CCCB04A"
+    },
+    {
+      "target": ".agents/scripts/Invoke-GuardedSsh.ps1",
+      "before_live_sha256": "12B9A6CAF65BB3C878646476D64E6ED8FC5B46B021E9FBDAFA8635AB47752DDA",
+      "after_candidate_sha256": "90CEFA6828887BD85CAAFE207B2D8A37E24CC7606C61614A75BCF3351091260D",
+      "candidate_path": "results/validation/adaptive_increment_controller_v1/controller_lane_b_stage1_dc_candidate/Invoke-GuardedSsh.ps1",
+      "patch_path": "results/validation/adaptive_increment_controller_v1/controller_lane_b_stage1_dc_candidate/Invoke-GuardedSsh.ps1.patch",
+      "patch_sha256": "8C4681502EDFC9A254EDD1C6F8D16F0DD589D0166707762F9497948FF783CEA6"
     }
   ],
   "unchanged_live_files": {
     "scripts/hpc/Submit-Mode1Batch.ps1": "5B64C770BC00570E5A0DA562F50AC9FBA8A5EF388FEBF6138A0306C29B4F7AF1",
     "scripts/hpc/mode1_execution_gate.py": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
-    "scripts/hpc/Invoke-Mode1Execution.ps1": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7",
-    ".agents/scripts/Invoke-GuardedSsh.ps1": "12B9A6CAF65BB3C878646476D64E6ED8FC5B46B021E9FBDAFA8635AB47752DDA"
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7"
   },
   "registered_stage1_dc_packages": [
     {
       "contract_id": "PK_EXP5R1_PATCH_RESTART_V1_DC_EXACT_BINDING_V1",
       "job": "PK_EXP5R1_PATCH_RESTART_V1_DC",
       "manifest_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_restart_parity_v1/dc/M1_PK_EXP5R1_PATCH_RESTART_V1_DC_MANIFEST.json",
-      "manifest_sha256": "799798F3BFD54B8E16A744C89F0CE2213514AFB2220735BB338BEEACD6B54D85",
-      "pbs_sha256": "491C0038A7F5B48DCC0DDD934669C854A2A2613859A2D3280592126A2563529F",
+      "manifest_sha256": "7BAEDDA055E59A52E989EBA78647D6CCF6B20389B42485EDF4CAB6542E91283B",
+      "pbs_sha256": "53D411A453169779C3A7E407904074F750F1F0EBD1173B6BE037352C04A6B22F",
       "deck_sha256": "94FD2F8534B87FBF3CE00290F74AA827C388812F8E72A4DD164DED5B3ABC391E",
       "controller_entrypoint": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_restart_parity_v1/dc/M1_PK_EXP5R1_PATCH_RESTART_V1_DC_MANIFEST.json"
     },
@@ -45,7 +52,7 @@
       "contract_id": "PK_C2_C00_EXP5R1_DONOR_DC_EXACT_BINDING_V1",
       "job": "PK_C2_C00_EXP5R1_DONOR_DC",
       "manifest_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r1_donor/dc/M1_PK_C2_C00_EXP5R1_DONOR_DC_MANIFEST.json",
-      "manifest_sha256": "2452178370D0104B032D4B4AE72AD1A4CBA819D87C32DEAEE7A3C0D2EFD65416",
+      "manifest_sha256": "565EC19275392F0A654EE3A520D506CB23B8A9F4431BE378558CDF83475EBFE5",
       "pbs_sha256": "1F29EBB5B68C9A0F503149AEBE95F375DD136A9EC4DB86E8628EB10AF8B30E2B",
       "deck_sha256": "4EA0B119A294C16ADA8BC32EC87160ABBEE43026C25469DF0AA637677569312A",
       "controller_entrypoint": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r1_donor/dc/M1_PK_C2_C00_EXP5R1_DONOR_DC_MANIFEST.json"
@@ -54,7 +61,7 @@
       "contract_id": "PK_C4_EXP5R1_SEVENHOLE_DONOR_DC_EXACT_BINDING_V1",
       "job": "PK_C4_EXP5R1_SEVENHOLE_DONOR_DC",
       "manifest_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r1_seven_hole/dc/M1_PK_C4_EXP5R1_SEVENHOLE_DONOR_DC_MANIFEST.json",
-      "manifest_sha256": "8606D7A544F99069CB6A0A2DB15EBB0B9644E683D4BC51E0A6386D138546922B",
+      "manifest_sha256": "72BF83D97D887B595D828D2B3347B7266439209A8CC17C9BB34C9A5708600BE3",
       "pbs_sha256": "52B372617F52E6CD33450CAADB7024094F705A528FF6C65E4C2D8436845A8415",
       "deck_sha256": "1939FE048FE250C0598B1A41FFC7D9A2C1E373CB8DDFA5FF032D6268133BCEC2",
       "controller_entrypoint": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r1_seven_hole/dc/M1_PK_C4_EXP5R1_SEVENHOLE_DONOR_DC_MANIFEST.json"
@@ -77,6 +84,16 @@
         "job": "PK_C4_EXP5R1_SEVENHOLE_DONOR_DC",
         "stage": 1
       }
+    },
+    "mode1_execution_gate_validate_manifest": {
+      "PK_EXP5R1_PATCH_RESTART_V1_DC_EXACT_BINDING_V1": true,
+      "PK_C2_C00_EXP5R1_DONOR_DC_EXACT_BINDING_V1": true,
+      "PK_C4_EXP5R1_SEVENHOLE_DONOR_DC_EXACT_BINDING_V1": true
+    },
+    "pbs_lf_only_verified": {
+      "PK_EXP5R1_PATCH_RESTART_V1_DC_EXACT_BINDING_V1": true,
+      "PK_C2_C00_EXP5R1_DONOR_DC_EXACT_BINDING_V1": true,
+      "PK_C4_EXP5R1_SEVENHOLE_DONOR_DC_EXACT_BINDING_V1": true
     },
     "backward_compat": {
       "EXP_V5_R1_G0_PATCH_DC_EXACT_BINDING_V1": true
