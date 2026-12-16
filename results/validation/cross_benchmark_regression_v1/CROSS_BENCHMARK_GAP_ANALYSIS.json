@@ -1,0 +1,384 @@
+{
+  "record": "CROSS_BENCHMARK_GAP_ANALYSIS_V1",
+  "created_at": "2026-12-16T06:22:00+01:00",
+  "authority": [
+    "results/validation/cross_benchmark_audit_v1/CROSS_BENCHMARK_AUDIT_MATRIX.md",
+    "results/validation/cross_benchmark_audit_v1/SHARED_REGRESSION_REQUIREMENTS_V1.json",
+    "results/validation/cross_benchmark_regression_v1/CASE3_C01_C06_CHRONOLOGICAL_FIX_REGISTER.json"
+  ],
+  "allowed_dispositions": [
+    "ALREADY_PRESENT",
+    "ABSENT",
+    "APPLICABLE_NOT_INTEGRATED",
+    "APPLICABLE_NOT_QUALIFIED",
+    "REQUIRES_GEOMETRY_ADAPTER",
+    "CANNOT_RESOLVE_ORIGINAL_DEFECT"
+  ],
+  "source_comparisons": {
+    "legacy_case1_orchestrator": {
+      "path": "models/pandey_kumar_mode1/291_method_c_case1/case1_single_job_orchestrator.py",
+      "verified_defects": [
+        "Lines 312-385: nearest-GP / nearest-node lookup only; omits nodal displacement transfer and inverse-isoparametric Q4/T3 convex_clamp.",
+        "Line 972 & 981: non_healing_pass = terminal_d_max >= (donor_d_max - 1e-4) stored as zero_healing_pass (global-max scalar check, hides local healing and d bounds).",
+        "Absent: continuation_state_machine, rf_pipeline SCHEMA_V2, FractureCompletionDetector topology, conformal_f1852_remesher, Shared Acceptance Gate V2, operative damage obstacle."
+      ]
+    },
+    "legacy_case2_orchestrator": {
+      "path": "models/pandey_kumar_mode1/292_method_c_case2/case2_single_job_orchestrator.py",
+      "verified_defects": [
+        "Lines 310-385: nearest-GP / nearest-node lookup only; omits nodal displacement transfer and isoparametric convex_clamp.",
+        "Lines 956-965: parallel global-max zero_healing_pass with 1e-4 slack; failed to detect 1805 GP healing violations and d>1 overshoot documented in f1753_case2_continuation_audit.json.",
+        "Absent: continuation_state_machine, rf_pipeline SCHEMA_V2, FractureCompletionDetector multi-topology (notch->hole->right), Shared Acceptance Gate V2, operative damage obstacle."
+      ]
+    },
+    "case3_c01_c06_shared_lineage": {
+      "path": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+      "verified_capabilities_and_gaps": [
+        "Present: parse_physical_inp, transfer_nodal_fields (inverse Q4 + T3 barycentric + [0,1] clamp + slit isolation), transfer_gp_history (2D binning + convex_clamp), Step-1 Hold + Step-2 RIKS, extract_robust_crack_tip, compute_cumulative_crack_arc_length, and 325 continuation_state_machine + rf_pipeline + n2_execution_guard + F1852 select_driver.",
+        "Geometry-coupling trap: transfer_nodal_fields and transfer_gp_history default to slit_y=70.0, slit_a0=10.0, bin_size=2.5 (Case 3 65x120 mm plate). Calling them with defaults on 1x1 mm Case 1/2/4 meshes misclassifies all nodes (x<=1.0<=10.0, y<70.0) into the lower slit flank.",
+        "Absent in Level 1: operative lower/upper damage obstacle (uses frozen CE8D), strict 1e-7 pointwise irreversibility gate, 100% continuum certification, thermodynamic energy balance gate, native *RESTART serialization, committed-state F1721 coupling, and Case 4 multi-ligament topology."
+      ]
+    },
+    "level2_shared_and_experimental": {
+      "paths": [
+        "results/validation/shared_acceptance_gate_v2/shared_acceptance_gate_v2.py",
+        "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/conformal_f1852_remesher.py",
+        "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/operative_irreversibility_dependency.py",
+        "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/restart_variant_rc03_v4_exp_obstacle_v1/f42_mixed_uel_operative_damage_obstacle_exp_v1.for",
+        "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/f42_mixed_uel_restart_aware_rc03_v4.for",
+        "models/pandey_kumar_mode1/214_f1720_adapted_mesh/f1721_proposed_staggered_coupling_uel.for"
+      ],
+      "verified_gaps": [
+        "conformal_f1852_remesher.py:749 defaults eval_fn=None to missing 306_method_c_case3_full_geom/stage_l_full_geometry_transfer.py; callers must pass eval_fn=sl._eval_fe_field_at_points from 305.",
+        "Direct Fortran inspection: EXP_V1 (AB5267E1, lines 901/996/1211/1288) and RC03 V4 (92D1A3EC, lines 766/839/1054/1111) still read SV_H_TRIAL and SV_PHASE_TRIAL inside element loops instead of SV_H_COMMITTED / SV_PHASE_COMMITTED from f1721_proposed_staggered_coupling_uel.for (2ECEB8B3). Thus Case 4 trial-coupling convergence fix is NOT yet present in Level 2 experimental UELs.",
+        "Physical execution via 328 operative_irreversibility_dependency.py refuses fail-closed as DEPENDENCY_BLOCKED pending native Agent 1/6 qualification and ORCH61 review."
+      ]
+    }
+  },
+  "requirement_gap_matrix": [
+    {
+      "req_id": "R01_DAMAGE_BOUNDS",
+      "criterion": "Raw solved/committed d satisfies max(-d_min, d_max-1) <= 1e-7; reject clipped diagnostics.",
+      "cases": {
+        "Case 1": {
+          "historical_defect": "F1770 job 1423604 (CE8D): d_min=-0.0112, d_max=1.002208 (G3 FAIL); Dec 1425354 retained no raw GP bounds audit.",
+          "level1_c06_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level1_detail": "290 C01-C06 executes frozen CE8D without active-set bounds; transfer_nodal_fields [0,1] clamp acts only on transferred input, not Abaqus solve.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Shared Gate V2 enforces 1e-7 raw bounds and EXP_V1 implements IENFORCE+D_LB<=D_UB (11/11 gfortran only, NATIVE_NOT_ESTABLISHED)."
+        },
+        "Case 2": {
+          "historical_defect": "F1752/F1753 (CE8D): d>1 overshoot (1.0019138 -> 1.0008498) alongside 1805 GP healing violations.",
+          "level1_c06_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level1_detail": "Frozen CE8D solves unconstrained linear Helmholtz without lower/upper obstacle.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Shared Gate V2 + EXP_V1 experimental obstacle applicable across Case 2 geometry once natively qualified."
+        },
+        "Case 4": {
+          "historical_defect": "No historical C4 bounds audit retained (F1722 ended at d_max=0.5425); F1763 PK_F1728_CASE_4_PROD uses CE8D; newly extracted F1720 coarse frame 178 has d_min=0.0004071, d_max=0.5252128.",
+          "level1_c06_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level1_detail": "CE8D cannot prevent negative/overshoot bounds once fracture advances past peak toward d=1.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "EXP_V1 + Shared Gate V2 applicable after native qualification and F1721 committed-coupling merge."
+        }
+      }
+    },
+    {
+      "req_id": "R02_POINTWISE_IRREVERSIBILITY",
+      "criterion": "Complete parent/GP pointwise min(d_receiver - d_donor) >= -1e-7; global max is diagnostic only.",
+      "cases": {
+        "Case 1": {
+          "historical_defect": "291:972,981 zero_healing_pass checks scalar global-max >= donor_max - 1e-4 (ACCEPTANCE_GATE_DEFECT); no pointwise GP/parent audit.",
+          "level1_c06_disposition": "ABSENT",
+          "level1_detail": "290 C01-C06 lacks strict 1e-7 pointwise temporal/cross-mesh irreversibility enforcement inside CE8D.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Shared Gate V2 rejects global-max-only surrogates and enforces 1e-7 pointwise irreversibility; EXP_V1 natively unqualified."
+        },
+        "Case 2": {
+          "historical_defect": "F1753: 1805 GP violations (min delta_d = -0.0010639429092407227) with monotonic H (min delta_H=0); 292:956 global-max gate masked local healing.",
+          "level1_c06_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level1_detail": "Without operative obstacle in UEL + strict Shared Gate V2, CE8D reproduces wake healing even with H monotonic.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "EXP_V1 obstacle + Shared Gate V2 address the root cause; awaits native qualification and IRR-T12 release."
+        },
+        "Case 4": {
+          "historical_defect": "Authentic F1720 coarse frame 178 extraction exhibits 40 GP temporal decreases (min_dd = -6.4395e-5) below strict 1e-7; F1722 lacked pointwise d audit.",
+          "level1_c06_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level1_detail": "F1720/CE8D lacks pointwise obstacle.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Shared Gate V2 + EXP_V1 applicable once natively qualified."
+        }
+      }
+    },
+    {
+      "req_id": "R03_CONTINUUM_CROSS_MESH",
+      "criterion": "100% continuum certification, zero unresolved/failed area and pairs.",
+      "cases": {
+        "Case 1": {
+          "historical_defect": "291 accepted 5 cycles on global-max + force continuity without parent-LB or continuum certification.",
+          "level1_c06_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level1_detail": "290 bilinear transfer + nonmatching CAE remesh fails continuum certification (IRR-T10).",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "312 transfer_conservative_parent_lb + FIX-13 donor-space hierarchical refinement proposal + Shared Gate V2; hierarchical 2:1 generator unbuilt & pending ORCH61."
+        },
+        "Case 2": {
+          "historical_defect": "292 accepted 5 cycles on global-max + force only; zero continuum audit.",
+          "level1_c06_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level1_detail": "Same nonmatching wake regeneration defect as Case 1 and Case 3.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Shared parent-LB + donor-space hierarchical refinement proposal (with hole-boundary geometry preservation); awaits ORCH61 & generator build."
+        },
+        "Case 4": {
+          "historical_defect": "No Case 4 cross-mesh transfer ever executed (F1722 held fixed 13,163-elem mesh).",
+          "level1_c06_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level1_detail": "290 bilinear transfer alone cannot pass continuum certification.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "312 parent-LB (with explicit eval_fn from 305) transfers offline, but donor-space refinement around 5 holes is unbuilt and pending ORCH61."
+        }
+      }
+    },
+    {
+      "req_id": "R04_COMMITTED_HISTORY_PROVENANCE",
+      "criterion": "AUTHENTIC_COMMITTED history with native restart verification; reject TRIAL_PROXY.",
+      "cases": {
+        "Case 1": {
+          "historical_defect": "Dec 1425354 exported TRIAL_PROXY CE8D UMAT SDVs with no UEL commit/restart receipt.",
+          "level1_c06_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level1_detail": "Frozen CE8D has no committed-state export or LRESTART serialization.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "RC03 V4 / EXP_V1 snapshot v2/v3 awaits native DC 1429020 & solve qualification; Shared Gate V2 rejects TRIAL_PROXY."
+        },
+        "Case 2": {
+          "historical_defect": "Dec 1425355 and F1752/F1753 used TRIAL_PROXY CE8D; G1 inc252 parity FAIL/null.",
+          "level1_c06_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level1_detail": "290 C01-C06 did not modify CE8D history provenance.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Same RC03 V4 / EXP_V1 native qualification dependency."
+        },
+        "Case 4": {
+          "historical_defect": "F1720 failed on SV_H_TRIAL coupling (24 cutbacks, Exit 1 uy=0.0056645); F1722 proved SV_H_COMMITTED passes barrier (0 cutbacks, 157 incs).",
+          "level1_c06_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level1_detail": "290 C01-C06 uses frozen CE8D with trial-state coupling, so it cannot resolve Case 4's F1720 convergence barrier without F1721 fix.",
+          "level2_shared_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level2_detail": "DEF-04 source audit: neither RC03 V4 (92D1A3EC lines 766/839/1054/1111) nor EXP_V1 (AB5267E1 lines 901/996/1211/1288) merges F1721 SV_H_COMMITTED/SV_PHASE_COMMITTED element reads yet."
+        }
+      }
+    },
+    {
+      "req_id": "R05_HISTORY_TRANSFER",
+      "criterion": "100% GP coverage, H >= 0, parent-lower-bound conservative transfer; fail-closed donor validation.",
+      "cases": {
+        "Case 1": {
+          "historical_defect": "291:312-385 used nearest-GP lookup with no convex_clamp, parent-LB, or fail-closed donor hash check.",
+          "level1_c06_disposition": "REQUIRES_GEOMETRY_ADAPTER",
+          "level1_detail": "290 transfer_gp_history (binned inverse Q4/T3 + convex_clamp) works once adapted from Case 3 slit_y=70, slit_a0=10, bin=2.5 to Case 1 slit_y=0.5, slit_a0=0.5, bin=0.05; missing 297_r2 & 312 parent-LB.",
+          "level2_shared_disposition": "APPLICABLE_NOT_INTEGRATED",
+          "level2_detail": "297_r2 normalized fail-closed validation + 312 load_verified_donor_state & transfer_conservative_parent_lb are offline-tested and ready to wrap via adapter."
+        },
+        "Case 2": {
+          "historical_defect": "292:310-385 used nearest-GP lookup; GP nonnegativity & coverage unreceipted.",
+          "level1_c06_disposition": "REQUIRES_GEOMETRY_ADAPTER",
+          "level1_detail": "290 transfer_gp_history works once adapted to Case 2 slit_y=0.5, slit_a0=0.5, bin=0.05 and off-axis hole exclusion.",
+          "level2_shared_disposition": "APPLICABLE_NOT_INTEGRATED",
+          "level2_detail": "297_r2 + 312 fail-closed loader & parent-LB applicable via shared adapter (unqualified natively)."
+        },
+        "Case 4": {
+          "historical_defect": "No Case 4 cross-mesh H/d transfer audit ever run.",
+          "level1_c06_disposition": "REQUIRES_GEOMETRY_ADAPTER",
+          "level1_detail": "Case 4 has NO edge slit (central notch only at five holes); Case 3 slit_a0=10.0 misclassifies all 1x1 mm nodes unless adapter sets slit_a0=-1.0, bin_size=0.05.",
+          "level2_shared_disposition": "APPLICABLE_NOT_INTEGRATED",
+          "level2_detail": "312 transfer_conservative_parent_lb works on authentic Case 4 donor -> PK_F1720_ADAPTED_PHYS when eval_fn=sl._eval_fe_field_at_points is supplied."
+        }
+      }
+    },
+    {
+      "req_id": "R06_DISPLACEMENT_BC_CONSISTENCY",
+      "criterion": "Nodal displacement/MPC/BC transfer receipt, slit isolation, and force-balance/overlay neutrality.",
+      "cases": {
+        "Case 1": {
+          "historical_defect": "291 omitted nodal u transfer audit/receipt.",
+          "level1_c06_disposition": "REQUIRES_GEOMETRY_ADAPTER",
+          "level1_detail": "290 transfer_nodal_fields transfers u1, u2, d with inverse Q4/T3 mapping, requiring slit_y=0.5, slit_a0=0.5, RP (0.5,1.0), bottom pin (0,0).",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "312 state_transfer_and_deck + 328 campaign backend receipt await cross-benchmark integration & native qualification."
+        },
+        "Case 2": {
+          "historical_defect": "292 omitted nodal u/BC transfer receipt.",
+          "level1_c06_disposition": "REQUIRES_GEOMETRY_ADAPTER",
+          "level1_detail": "Same 1x1 mm slit/BC geometry adaptation required for 290 transfer_nodal_fields.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Shared BC/force-balance receipt required under Level 2."
+        },
+        "Case 4": {
+          "historical_defect": "F1722 verified same-mesh balance <=1e-8 kN and overlay s=4.7619e-14, but inter-mesh U transfer was never executed.",
+          "level1_c06_disposition": "REQUIRES_GEOMETRY_ADAPTER",
+          "level1_detail": "290 transfer_nodal_fields requires slit_a0=-1.0 (no edge notch) and five-hole boundary containment on 1x1 mm domain.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Inter-mesh U/BC receipt requires native equilibrium qualification."
+        }
+      }
+    },
+    {
+      "req_id": "R07_FIXED_LOAD_RE_EQUILIBRATION",
+      "criterion": "Same-load Step-1 Hold re-equilibration with |delta RF| <= 5% and residual checks.",
+      "cases": {
+        "Case 1": {
+          "historical_defect": "Dec 1425354 passed (-0.874/-0.497/-0.511/-4.325% <= 5%), though ODB purged and combined Step-1+Step-2 deck lacked external pre-Step-2 gate.",
+          "level1_c06_disposition": "ALREADY_PRESENT",
+          "level1_detail": "290 Step-1 Hold + Step-2 RIKS + rf_pipeline schema-v2 DAT recovery already implemented (requires 1x1 mm load-scale parameters).",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Phase-separated Hold -> Restart in 328 + 333 RC03 V4 queued at 1429020."
+        },
+        "Case 2": {
+          "historical_defect": "Dec 1425355 passed (-1.095/-0.253/-1.183/-0.389%), but earlier F1752/F1753 control-only continuation stalled (G2 FAIL uy=0.005824 vs 0.007677).",
+          "level1_c06_disposition": "ALREADY_PRESENT",
+          "level1_detail": "290 Step-1 Hold + Step-2 RIKS + 325 continuation_state_machine address both matched-load continuity and snap-back stall (needs 1x1 mm load scale).",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Phase-separated Hold + Shared Gate V2 force continuity pending native qualification."
+        },
+        "Case 4": {
+          "historical_defect": "No post-remesh fixed-load re-equilibration tested (F1722 single fixed mesh).",
+          "level1_c06_disposition": "REQUIRES_GEOMETRY_ADAPTER",
+          "level1_detail": "290 Step-1 Hold + Step-2 RIKS + rf_pipeline applicable via Case 4 adapter (u2~0.005-0.01 mm), though physical pass past uy=0.00566 is blocked under CE8D (DEF-04).",
+          "level2_shared_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level2_detail": "Until F1721 committed coupling merges into EXP_V1/RC03 V4, native Step-1/Step-2 Case 4 equilibrium inherits F1720 trial-state cutback stall risk."
+        }
+      }
+    },
+    {
+      "req_id": "R08_ENERGY_BALANCE",
+      "criterion": "Registered elastic, fracture, total energy continuity <= 5% and thermodynamic balance residual <= 1e-7.",
+      "cases": {
+        "Case 1": {
+          "historical_defect": "No retained energy balance gate in F1770 or Dec 1425354.",
+          "level1_c06_disposition": "ABSENT",
+          "level1_detail": "290 C01-C06 logs observational energy continuity table (C02_C06_ENERGY_CONTINUITY.csv) without fail-closed <=5% / <=1e-7 balance gate.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Shared Gate V2 enforces energy <=5% and residual <=1e-7, rejecting missing energy telemetry."
+        },
+        "Case 2": {
+          "historical_defect": "No retained energy balance in F1753 or Dec 1425355.",
+          "level1_c06_disposition": "ABSENT",
+          "level1_detail": "No enforced energy balance gate in 290 C01-C06.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Shared Gate V2 enforces registered energy continuity and balance residual."
+        },
+        "Case 4": {
+          "historical_defect": "F1722 measured force/stiffness/damage only; no energy balance gate.",
+          "level1_c06_disposition": "ABSENT",
+          "level1_detail": "No enforced energy balance gate in 290 C01-C06.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Shared Gate V2 enforces energy continuity and residual once native UEL exports required energy components."
+        }
+      }
+    },
+    {
+      "req_id": "R09_ACCEPTED_INCREMENT_AND_ROLLBACK",
+      "criterion": "Accepted-increment commitment only; cutback trials cannot pollute committed history; shared rollback+re-transfer.",
+      "cases": {
+        "Case 1": {
+          "historical_defect": "Workflow Cycle-4 rollback fired in 1425354, but UEL-internal cutback trial isolation absent in CE8D.",
+          "level1_c06_disposition": "APPLICABLE_NOT_INTEGRATED",
+          "level1_detail": "325 continuation_state_machine (PARTIAL_WITH_ACCEPTED_CHECKPOINT, TRANSFER_REEQUILIBRATION_REJECTED) not integrated in 291; workflow rollback present in 290.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "328 campaign_engine atomic checkpointing + EXP_V1 ITRIAL_RESET/ICOMMIT_NODES untested natively."
+        },
+        "Case 2": {
+          "historical_defect": "Workflow Cycle-4 rollback fired in 1425355; F1752 cutback stall at G2; UEL trial isolation absent.",
+          "level1_c06_disposition": "APPLICABLE_NOT_INTEGRATED",
+          "level1_detail": "325 continuation_state_machine not integrated in 292.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "328 campaign_engine + EXP_V1 ITRIAL_RESET awaiting native qualification."
+        },
+        "Case 4": {
+          "historical_defect": "F1720 cutback cascade (24 cutbacks, Exit 1); F1722 SV_H_COMMITTED had 0 cutbacks on single mesh, no remesh rollback tested.",
+          "level1_c06_disposition": "APPLICABLE_NOT_INTEGRATED",
+          "level1_detail": "325 continuation_state_machine + 290 workflow rollback can govern Case 4 adaptive cycles via adapter.",
+          "level2_shared_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level2_detail": "UEL-level ITRIAL_RESET in EXP_V1 still reads SV_H_TRIAL/SV_PHASE_TRIAL inside element loops (DEF-04)."
+        }
+      }
+    },
+    {
+      "req_id": "R10_RESTART_SERIALIZATION",
+      "criterion": "Authenticated native restart/checkpoint parity (F1753 inc252 parity); no replay of ambiguous transactions.",
+      "cases": {
+        "Case 1": {
+          "historical_defect": "No Case 1 restart parity receipt retained.",
+          "level1_c06_disposition": "ABSENT",
+          "level1_detail": "290 C01-C06 uses fresh transferred decks per cycle, not native Abaqus *RESTART with UEL COMMON serialization.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "333 RC03 V4 / 329 EXP_V1 snapshot v2/v3 queued at DC 1429020."
+        },
+        "Case 2": {
+          "historical_defect": "F1753 GATE_G1_CHECKPOINT_PARITY_INC252 failed (parity_delta_f_pct=null, inc252_match=null).",
+          "level1_c06_disposition": "ABSENT",
+          "level1_detail": "No native UEL restart serialization in 290/CE8D.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "RC03 V4 / EXP_V1 restart serialization is offline/gfortran-only; native inc252 parity still untested."
+        },
+        "Case 4": {
+          "historical_defect": "No Case 4 restart/checkpoint parity receipt.",
+          "level1_c06_disposition": "ABSENT",
+          "level1_detail": "Absent in 290/CE8D.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "RC03 V4 / EXP_V1 native restart pending qualification (+ DEF-04 merge for Case 4)."
+        }
+      }
+    },
+    {
+      "req_id": "R11_CAUSAL_MARKING",
+      "criterion": "Markers from accepted donor cutoff only; no future path seeding or future solution fields.",
+      "cases": {
+        "Case 1": {
+          "historical_defect": "1425354 passed donor-driven causal trigger (JSON/report verified), though 291 lacks F1852 select_driver & SHA-bound donor cutoff.",
+          "level1_c06_disposition": "ALREADY_PRESENT",
+          "level1_detail": "F1852 select_driver + 325 n2_execution_guard donor hash enforcement + 290 tip extraction already present (needs 1x1 mm box adapter).",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "FIX-13 donor-space hierarchical marking proposal only."
+        },
+        "Case 2": {
+          "historical_defect": "1425355 passed donor-driven causal trigger; 292 lacks F1852 & SHA-bound cutoff guard.",
+          "level1_c06_disposition": "ALREADY_PRESENT",
+          "level1_detail": "F1852 select_driver + 325 n2_execution_guard apply with 1x1 mm off-axis-hole corridor parameters.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "FIX-13 donor-space hierarchical refinement around off-axis hole unbuilt."
+        },
+        "Case 4": {
+          "historical_defect": "F1722 used fixed mesh; Case 4 donor MISESERI/damage marking must span multiple fronts across all 4 inter-hole ligaments.",
+          "level1_c06_disposition": "REQUIRES_GEOMETRY_ADAPTER",
+          "level1_detail": "F1852 select_driver is case-agnostic, but 290 single-tip corridor marking misses secondary ligaments unless adapted to multi-front/4-ligament union.",
+          "level2_shared_disposition": "APPLICABLE_NOT_QUALIFIED",
+          "level2_detail": "Multi-front causal marking + donor-space refinement unbuilt."
+        }
+      }
+    },
+    {
+      "req_id": "R12_COMPLETE_FRACTURE_AND_REFERENCE",
+      "criterion": "Geometry-aware connected severance plus multiple fronts/ligaments (Case 4) and reference-mesh agreement.",
+      "cases": {
+        "Case 1": {
+          "historical_defect": "1425354 achieved 5-cycle severance & agreed with 1425082, but used scalar tip/arc triggers without connected edge-adjacency topology.",
+          "level1_c06_disposition": "REQUIRES_GEOMETRY_ADAPTER",
+          "level1_detail": "325 FractureCompletionDetector.separation_topology is case-generic in graph logic but requires Case 1 seed (notch at x=0.5,y=0.5), hole=empty, far_boundary=(x=1.0) sets.",
+          "level2_shared_disposition": "APPLICABLE_NOT_INTEGRATED",
+          "level2_detail": "325 FractureCompletionDetector is disabled by default and requires Case 1 topology sets + R01..R10 gates to requalify reference comparison."
+        },
+        "Case 2": {
+          "historical_defect": "1425355 completed 5 cycles, but area-refined fixed ref 1425097 FAILED/incomplete (uy=0.00755, RF=0.453129).",
+          "level1_c06_disposition": "REQUIRES_GEOMETRY_ADAPTER",
+          "level1_detail": "325 FractureCompletionDetector requires Case 2 seed=(notch), hole=((0.65,0.65), r=0.10), far_boundary=(x=1.0) topology; fixed-reference failure remains unresolved.",
+          "level2_shared_disposition": "APPLICABLE_NOT_INTEGRATED",
+          "level2_detail": "Requires working Case 2 topology adapter plus a valid fixed-mesh reference solve."
+        },
+        "Case 4": {
+          "historical_defect": "Zero full five-hole severance/coalescence or reference run exists (F1722 ended at d_max=0.5425, ligament h3-h4); arbitrary 5-cycle cap invalid.",
+          "level1_c06_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level1_detail": "Single-tip arc tracker & single-hole separation_topology cannot capture 5 holes / 4 inter-hole ligaments (h1-h2, h2-h3, h3-h4, h4-h5) + outer-boundary coalescence; requires multi-ligament graph adapter and causal (uncapped) cycle count.",
+          "level2_shared_disposition": "CANNOT_RESOLVE_ORIGINAL_DEFECT",
+          "level2_detail": "Even Level 2 328 campaign_engine lacks multi-ligament coalescence tracking without the Case 4 multi-front topology adapter AND lacks fixed five-hole reference + DEF-04 fix."
+        }
+      }
+    }
+  ]
+}

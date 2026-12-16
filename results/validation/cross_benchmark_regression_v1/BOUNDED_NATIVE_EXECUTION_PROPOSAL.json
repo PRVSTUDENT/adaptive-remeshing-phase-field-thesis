@@ -1,0 +1,155 @@
+{
+  "record": "BOUNDED_NATIVE_EXECUTION_PROPOSAL_V1",
+  "created_at": "2026-12-16T06:31:00+01:00",
+  "authorization_status": "PROPOSAL_ONLY_NOT_AUTHORIZED_FOR_SUBMISSION",
+  "pbs_jobs_submitted": 0,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "automatic_retry": false,
+  "priority_order": [
+    "Gate G0 (Prerequisite): ORCH61 review + EXP_V1/RC03_V4 native qualification (IRR-T12 release) + FIX-13 generator",
+    "P0: Case 1 (1-transition Hold+Restart+Forward, then full-fracture only on PASS)",
+    "P1: Case 2 (1-transition Hold+Restart+Forward + inc252 parity, then full-fracture + fixed ref only on PASS)",
+    "Gate G0-DEF04 (Prerequisite for P2): Merge F1721 SV_H_COMMITTED/SV_PHASE_COMMITTED element coupling into qualified UEL",
+    "P2: Case 4 Five-Hole (1-transition from authentic F1720 coarse frame 178 -> adapted mesh, then uncapped multi-ligament fracture only on PASS)",
+    "Parallel: Case 3 C07 failure forensics + active queued 1428866 / 1429020"
+  ],
+  "verified_source_identities": {
+    "frozen_production_uel": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "note": "Blocked from passing R01/R02/R04/R08/R10 under Shared Gate V2; do NOT burn PBS runs claiming strict qualification under CE8D."
+    },
+    "level2_obstacle_candidate_uel": {
+      "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/restart_variant_rc03_v4_exp_obstacle_v1/f42_mixed_uel_operative_damage_obstacle_exp_v1.for",
+      "sha256": "AB5267E10D46B7BB35705BF78BA1D6149C68EEBB69D465E79B75C52D4D523832",
+      "status": "OFFLINE_GFORTRAN_11_OF_11_ONLY; NATIVE_NOT_ESTABLISHED; DEF-04 trial-coupling read remains."
+    },
+    "level2_restart_candidate_uel": {
+      "path": "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/f42_mixed_uel_restart_aware_rc03_v4.for",
+      "sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+      "status": "HOLD_DC_1429020_QUEUED; lacks operative obstacle & DEF-04 merge."
+    },
+    "case4_committed_coupling_uel": {
+      "path": "models/pandey_kumar_mode1/214_f1720_adapted_mesh/f1721_proposed_staggered_coupling_uel.for",
+      "sha256": "2ECEB8B3B945D56A53D94B9D853F07D59BC2467901CD26DF614D8BA3E5604E5C",
+      "status": "Required dependency for DEF-04 merge prior to P2 Case 4 execution."
+    },
+    "shared_adapter_modules": {
+      "shared_benchmark_adapters.py": "0F3677E2482FF6F3CDC41956D3EBDAC541B7A9E18F7C7945F3FFEC6BE7C181E6",
+      "level1_c06_workflow_adapter.py": "7A24EF9691E483B034860BCDE64F83A0DA51F26068D21AB265375EEB794C2826",
+      "level2_shared_corrected_adapter.py": "401E7CFF1A51BB121256D3223224DAADDC6E33D3813CD96BEEFD8FC1CD33A745"
+    }
+  },
+  "prerequisite_blockers": [
+    {
+      "blocker_id": "BLK-01_IRR_T12_AND_ORCH61",
+      "applies_to": ["Case 1", "Case 2", "Case 4"],
+      "detail": "328 operative_irreversibility_dependency enforces DEPENDENCY_BLOCKED until operative_damage_obstacle, committed_history_provenance, and enforceable_hold_interface pass native Case 3 Stage-A/B qualification and ORCH61 closes."
+    },
+    {
+      "blocker_id": "BLK-02_FIX13_HIERARCHICAL_GENERATOR",
+      "applies_to": ["Case 1", "Case 2", "Case 4"],
+      "detail": "Offline regression proved nonmatching independently numbered CAE meshes fail closed in 312 transfer_conservative_parent_lb; full 2:1 donor-space Q4/T3 hierarchical generator (preserving curved hole boundaries for Case 2/4) must be built and reviewed before cross-mesh continuum R03 passes."
+    },
+    {
+      "blocker_id": "BLK-03_MISSING_LOCAL_DONORS_C1_C2",
+      "applies_to": ["Case 1", "Case 2"],
+      "detail": "Full-field donor binaries for Case 1 (1423604 cluster-only; 1425354 purged) and Case 2 (1423271 cluster-only; 1425355 purged) are absent locally; Stage 0 donor extraction or fresh C00 coarse solve is required before authentic transition."
+    },
+    {
+      "blocker_id": "BLK-04_DEF04_TRIAL_COUPLING_CASE4",
+      "applies_to": ["Case 4"],
+      "detail": "EXP_V1 (AB5267E1) and RC03_V4 (92D1A3EC) still read SV_H_TRIAL/SV_PHASE_TRIAL in element loops. Without merging F1721 SV_H_COMMITTED/SV_PHASE_COMMITTED coupling, Case 4 inherits the F1720 uy=0.0056645 cutback barrier."
+    }
+  ],
+  "proposed_minimum_batch_phase1_single_transition": [
+    {
+      "priority": "P0",
+      "case_id": "Case 1",
+      "job_family_id": "MC_CB_C1_T1_LEVEL2",
+      "sub_jobs": [
+        "MC_CB_C1_C00_DONOR_REGEN (if cluster F1770 ODB not restored)",
+        "MC_CB_C1_T1_HOLD_DC",
+        "MC_CB_C1_T1_HOLD_SOLVE",
+        "MC_CB_C1_T1_FWD_DC",
+        "MC_CB_C1_T1_FWD_SOLVE"
+      ],
+      "donor_mesh_or_deck": {
+        "coarse_phys_path": "models/pandey_kumar_mode1/291_method_c_case1/PK_METHOD_C_CASE1_COARSE_PHYS.inp",
+        "coarse_phys_sha256": "BE2B4CF2BBDE23822DBE2D217A06F2C9D3710903C15614E53623C323F1A0B05A",
+        "donor_deck_ref": "models/pandey_kumar_mode1/320_crossbench_case1/PK_XBENCH_C1_DONOR_U0058.inp",
+        "donor_deck_ref_sha256": "80C65612970C85C50F4F20B4C2B89E1265AAE75B10F65DC0629EDBA494AE5192",
+        "receiver_target_note": "Will be fresh 2:1 FIX-13 hierarchical receiver deck from C00 donor; hash computed and locked at manifest build."
+      },
+      "uel_requirement": "Qualified Level 2 EXP_V1+RC03_V4 descendant (NOT frozen CE8D); UEL hash locked after Gate G0.",
+      "resources_per_job": {"queue": "normal_imfdfkmq", "cpus": 1, "mem_gb": 16, "walltime": "04:00:00", "mode": "serial_reference_anchor"},
+      "max_submissions": 5,
+      "stopping_conditions": [
+        "Immediate stop on any Shared Gate V2 REJECT: d_min < -1e-7, d_max > 1+1e-7, min_delta_d < -1e-7, |delta RF2| > 5%, |delta E| > 5%, balance residual > 1e-7.",
+        "Immediate stop on missing/invalid Step-1 Hold RF, failed Stage-1 HOLD preventing Stage-2 forward launch, or unauthenticated restart receipt.",
+        "No automatic retry."
+      ],
+      "expected_scientific_outputs": "First native verification of 1e-7 bounds, pointwise & continuum irreversibility, AUTHENTIC_COMMITTED provenance, and <=5% force/energy continuity on the straight Mode-I crack."
+    },
+    {
+      "priority": "P1",
+      "case_id": "Case 2",
+      "job_family_id": "MC_CB_C2_T1_LEVEL2",
+      "sub_jobs": [
+        "MC_CB_C2_C00_DONOR_AND_INC252_PARITY",
+        "MC_CB_C2_T1_HOLD_DC",
+        "MC_CB_C2_T1_HOLD_SOLVE",
+        "MC_CB_C2_T1_FWD_DC",
+        "MC_CB_C2_T1_FWD_SOLVE"
+      ],
+      "donor_mesh_or_deck": {
+        "coarse_phys_path": "models/pandey_kumar_mode1/292_method_c_case2/PK_METHOD_C_CASE2_COARSE_PHYS.inp",
+        "coarse_phys_sha256": "8E3919F49E66ABFE5698C2562D18DD75FB671DC657CAAB5D3E7127DE4E935E32",
+        "adaptive_ref_mesh": "models/pandey_kumar_mode1/292_method_c_case2/PK_METHOD_C_CASE2_ADAPTIVE_PHYS.inp",
+        "adaptive_ref_mesh_sha256": "381481D5251F9006E5B87A0C8A100395D3C227C48044D084672E4274DE0FC100",
+        "fixed_prod_ref": "models/pandey_kumar_mode1/225_f1735_case2_adapted_fracture/PK_F1728_CASE_2_PROD.inp",
+        "fixed_prod_ref_sha256": "805AF9D80126588C1A3E39FE3B5F7A0F53DB606106F2DBFE6260F1E1FBDDBF94"
+      },
+      "uel_requirement": "Qualified Level 2 EXP_V1+RC03_V4 descendant passing P0 Case 1 Gate.",
+      "resources_per_job": {"queue": "normal_imfdfkmq", "cpus": 1, "mem_gb": 16, "walltime": "06:00:00", "mode": "serial_reference_anchor"},
+      "max_submissions": 5,
+      "stopping_conditions": [
+        "Immediate stop if any local wake GP decreases > 1e-7 (eliminating the historical 1805 IP healing pattern).",
+        "Immediate stop if inc252 checkpoint restart parity exceeds Registered tolerance (1e-4 / 0.01% RF parity).",
+        "No forward propagation batch unless Hold+Restart+Parity all PASS Shared Gate V2."
+      ],
+      "expected_scientific_outputs": "Resolves F1753 1805 GP healing violations and inc252 restart parity null/FAIL on off-axis hole geometry."
+    },
+    {
+      "priority": "P2",
+      "case_id": "Case 4",
+      "job_family_id": "MC_CB_C4_T1_LEVEL2",
+      "sub_jobs": [
+        "MC_CB_C4_BARRIER_COMMITTED_SMOKE_CHECK (if new UEL binary)",
+        "MC_CB_C4_T1_HOLD_DC",
+        "MC_CB_C4_T1_HOLD_SOLVE",
+        "MC_CB_C4_T1_FWD_DC",
+        "MC_CB_C4_T1_FWD_SOLVE"
+      ],
+      "donor_mesh_or_deck": {
+        "authentic_coarse_donor_deck": "models/pandey_kumar_mode1/213_f1720_coarse_coupled/PK_F1720_COARSE_COUPLED.inp",
+        "authentic_coarse_donor_deck_sha256": "874DEFF7CA54E83840DA39651E8898CD02F0C6867D97B5B258D662216A6CAF16",
+        "authentic_donor_json": "results/validation/cross_benchmark_regression_v1/case4_f1720_coarse_donor_frame178.json",
+        "authentic_donor_json_sha256": "B5B318A6CBC9BF5FFA92F87BD55E926C6D2743909DA85863ADDB7DC90C9A9B00",
+        "adapted_f1720_phys": "models/pandey_kumar_mode1/214_f1720_adapted_mesh/PK_F1720_ADAPTED_PHYS.inp",
+        "adapted_f1720_phys_sha256": "42CAD1519C89417F716EA1F94081F3D424E42C76B7E0C48E3BAB9B5FDC4D33B3",
+        "adapted_f1763_phys": "models/pandey_kumar_mode1/236_f1763_case4_pilot/PK_F1728_CASE_4_ADAPT_PHYS.inp",
+        "adapted_f1763_phys_sha256": "E615A1E5EA6E959EC76EFA4276EAB985CC774F5A9C64E36AAC88C85947ADB4FE"
+      },
+      "uel_requirement": "Qualified Level 2 EXP_V1+RC03_V4 WITH F1721 SV_H_COMMITTED/SV_PHASE_COMMITTED merge (DEF-04 RESOLVED).",
+      "resources_per_job": {"queue": "normal_imfdfkmq", "cpus": 1, "mem_gb": 16, "walltime": "08:00:00", "mode": "serial_reference_anchor"},
+      "max_submissions": 5,
+      "stopping_conditions": [
+        "Hard refusal BEFORE submission if DEF-04 remains unmerged or P0/P1 failed.",
+        "Immediate stop on Shared Gate V2 REJECT or trial-coupling cutback stall near uy=0.0056645 mm."
+      ],
+      "expected_scientific_outputs": "First adaptive transition from authentic Case 4 coarse donor past uy=0.00580 mm toward primary h3-h4 failure, proving DEF-04 + obstacle + parent-LB coherence."
+    }
+  ],
+  "phase2_complete_fracture_extension_rule": "Strictly contingent on Phase 1 PASS for each benchmark independently. Case 1 and Case 2 fixed-mesh references (e.g. Case 1 C188E955... / fresh Case 2 area-refined ref) and Case 4 uncapped multi-ligament progression (as many causal cycles as needed for h1-h2, h2-h3, h3-h4, h4-h5 coalescence + RIKS unloading) require separate Phase-2 manifest qualification and budget review."
+}

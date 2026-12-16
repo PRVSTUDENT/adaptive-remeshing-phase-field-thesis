@@ -1,0 +1,339 @@
+{
+  "record": "CASE3_C01_C06_CHRONOLOGICAL_FIX_REGISTER_V1",
+  "created_at": "2026-12-16T06:15:00+01:00",
+  "scope": "Recover and authenticate the exact Case 3 implementation exercised during accepted C01-C06 propagation, plus offline-verified, experimental, and unresolved components. C07 is explicitly NOT classified as successfully propagated.",
+  "c07_status": "NOT_SUCCESSFULLY_PROPAGATED (datacheck 1428732 Exit 0; stage-1 hold DC 1429020 Q; forward solve blocked on operative obstacle, committed history, and enforceable hold qualification)",
+  "frozen_reference_uel": {
+    "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+    "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "note": "Production frozen UEL; bitwise copies preserved in 290, 227, 325/prospective_prep, 330. Working-tree root models/pandey_kumar_mode1/f42_mixed_uel.for drifted to D9C47D11... (3 N_CAPACITY 150000->200000 declarations only) and is NOT substituted."
+  },
+  "prospective_c02_c06_sequence": [
+    {"cycle": "C02", "dc_job": "1428624.mmaster02", "solve_job": "1428628.mmaster02", "mesh_class": "HISTORICAL_REUSE", "deck_sha256": "D524F2BF695AD15FCB71362DC11A8EC16E8EEA9873900F5AB8360F0A6F2895D5", "hold_delta_pct": -0.3138, "accepted_step2": 483, "terminal_u2_mm": 0.070009395, "terminal_rf2_kN": 3.0287353, "classification": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT"},
+    {"cycle": "C03", "dc_job": "1428637.mmaster02", "solve_job": "1428658.mmaster02", "mesh_class": "HISTORICAL_REUSE", "deck_sha256": "F564F4A3F6A43C94377C795AC8CE8370BECD2330C3C9E428D554E06B8D426AF2", "hold_delta_pct": -1.1494, "accepted_step2": 444, "terminal_u2_mm": 0.080010965, "terminal_rf2_kN": 2.665843, "classification": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT"},
+    {"cycle": "C04", "dc_job": "1428677.mmaster02", "solve_job": "1428684.mmaster02", "mesh_class": "HISTORICAL_REUSE", "deck_sha256": "722FCD408B78EA741B880F40FB881B4B018DB09E0F77D91138520F9AA8F7AF2C", "hold_delta_pct": -1.8310, "accepted_step2": 515, "terminal_u2_mm": 0.090003793, "terminal_rf2_kN": 2.1861428, "classification": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT"},
+    {"cycle": "C05", "dc_job": "1428696.mmaster02", "solve_job": "1428697.mmaster02", "mesh_class": "FRESH_CAE", "deck_sha256": "586E4BF2AA527149BD4FA476848BDE1C5B53BF3E9D0DDB811340668DEC5AC3EC", "hold_delta_pct": -1.4731, "accepted_step2": 186, "terminal_u2_mm": 0.10004, "terminal_rf2_kN": 1.9194119, "classification": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT"},
+    {"cycle": "C06", "dc_job": "1428704.mmaster02", "solve_job": "1428721.mmaster02", "mesh_class": "FRESH_CAE", "deck_sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0", "hold_delta_pct": -2.1411, "accepted_step2": 269, "terminal_u2_mm": 0.11001029, "terminal_rf2_kN": 1.7557352, "classification": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT"}
+  ],
+  "classification_buckets": {
+    "A_EXERCISED_DURING_CASE3_PROPAGATION": [
+      "FIX-01_ISOPARAMETRIC_GP_HISTORY_AND_BINNED_NODAL_TRANSFER",
+      "FIX-02_WAKE_PRESERVING_CORRIDOR_AND_ARC_LENGTH",
+      "FIX-03_RIKS_STEP2_CONTINUATION_AND_FIXED_LOAD_HOLD",
+      "FIX-04_F1852_DAMAGE_ENVELOPE_CAUSAL_MARKING",
+      "FIX-05_N2_EXECUTION_GUARD_AND_WATCHDOG",
+      "FIX-06_CONTINUATION_STATE_MACHINE_AND_RF_PIPELINE",
+      "FIX-07_PROSPECTIVE_C05_C06_FRESH_CAE_GENERATION"
+    ],
+    "B_VERIFIED_OFFLINE_ONLY": [
+      "FIX-08_PKG297_R2_TRIANGLE_GP_HARDENING",
+      "FIX-09_PKG312_CONFORMAL_F1852_AND_CONSERVATIVE_PARENT_LB",
+      "FIX-10_DETECTOR_V1_R3_TOPOLOGY_AND_ATOMIC_STATE",
+      "FIX-11_AGENT5_SHARED_ENGINE_AND_IRR_T12_GATE",
+      "FIX-12_SHARED_ACCEPTANCE_GATE_V2",
+      "FIX-13_DONOR_SPACE_HIERARCHICAL_REFINEMENT_PROPOSAL"
+    ],
+    "C_EXPERIMENTAL_AWAITING_NATIVE_QUALIFICATION": [
+      "FIX-14_RC03_V4_RESTART_AWARE_UEL",
+      "FIX-15_EXP_V1_OPERATIVE_DAMAGE_OBSTACLE_UEL",
+      "FIX-16_F1721_COMMITTED_STATE_STAGGERED_COUPLING_UEL"
+    ],
+    "D_REMAINING_UNRESOLVED_DEFECTS": [
+      "DEF-01_C07_UNPROPAGATED_AND_UNQUALIFIED_HOLD_RESTART_OBSTACLE",
+      "DEF-02_CE8D_TRIAL_PROXY_HISTORY_AND_UNCONSTRAINED_HELMHOLTZ",
+      "DEF-03_NONMATCHING_CONTINUUM_CERTIFICATION_FAILURE_IRR_T10_T11",
+      "DEF-04_UNMERGED_F1721_COMMITTED_COUPLING_IN_EXP_V1_AND_RC03_V4",
+      "DEF-05_CASE3_FIXED_MESH_SEVERANCE_REFERENCE_MISSING"
+    ]
+  },
+  "chronological_fix_register": [
+    {
+      "fix_id": "FIX-01_ISOPARAMETRIC_GP_HISTORY_AND_BINNED_NODAL_TRANSFER",
+      "category": "displacement_transfer / damage_transfer / history_transfer",
+      "bucket": "A_EXERCISED_DURING_CASE3_PROPAGATION",
+      "original_problem": "Nearest-node/nearest-GP lookup caused transfer discontinuities and O(N^2) bottlenecks (job 1424881 killed).",
+      "root_cause": "Unbinned point queries without inverse isoparametric Q4 mapping, T3 barycentric interpolation, convex clamping, or slit-flank isolation.",
+      "corrective_implementation": "transfer_nodal_fields (inverse Q4 + T3 barycentric + [0,1] clamp + slit_y/slit_a0 isolation) and transfer_gp_history (2D spatial binning + convex_clamp) in 290 orchestrator and shared scripts/state_transfer/isoparametric_gp_transfer.py.",
+      "source_path": "scripts/state_transfer/isoparametric_gp_transfer.py; models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+      "commit": "9ffb37a6aca0b91bc6898a46b785cd1a56137069 (shared GP); e82b48094 / 2c096f136 (290)",
+      "source_sha256": {
+        "isoparametric_gp_transfer.py": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+        "case3_single_job_orchestrator.py": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1"
+      },
+      "first_successful_execution": "Historical Case 3 C1 (job 1425070) and prospective C02-C06 (1428628..1428721); N0_RES 1426939 / N2_RES_R3 1427313.",
+      "applicable_cases": ["Case 1", "Case 2", "Case 3", "Case 4"],
+      "remaining_limitations": "Requires geometry-specific slit_y/slit_a0/bin_size (Cases 1/2 use 0.5/0.5/0.05; Case 4 has no edge slit so slit_a0=-1.0); bilinear interpolation alone does not guarantee cross-mesh pointwise d_receiver >= d_donor on nonmatching meshes (requires conservative parent LB + donor-space refinement)."
+    },
+    {
+      "fix_id": "FIX-02_WAKE_PRESERVING_CORRIDOR_AND_ARC_LENGTH",
+      "category": "mesh_generation / crack_tracking",
+      "bucket": "A_EXERCISED_DURING_CASE3_PROPAGATION",
+      "original_problem": "Unbounded mesh growth, spurious far-field damaged nodes distorting tip position, and premature geometric stopping.",
+      "root_cause": "Missing wake clamping, unbounded x_max expansion, and unguarded global max-x tip extraction.",
+      "corrective_implementation": "extract_robust_crack_tip (corridor-filtered front), compute_far_side_x_max, compute_cumulative_crack_arc_length, and generate_case3_adaptive_corridor_mesh.py.",
+      "source_path": "scripts/remeshing/generate_case3_adaptive_corridor_mesh.py; models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+      "commit": "23faee2b6db4a044f74e8483809facaef0957d0e; f570d339c; 4cf91e6f9",
+      "source_sha256": {
+        "generate_case3_adaptive_corridor_mesh.py": "D9E5687BCA3F3A94639A2D0E4CFDEED85A57E4C697062E7BFC077778E4109AE4",
+        "case3_single_job_orchestrator.py": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1"
+      },
+      "first_successful_execution": "Prospective C02-C06 (C05/C06 fresh meshes 1428697, 1428721).",
+      "applicable_cases": ["Case 1 (single-corridor)", "Case 2 (dual-corridor)", "Case 3 (hole-bypass corridor)", "Case 4 (needs multi-front/4-ligament union)"],
+      "remaining_limitations": "Local scripts/remeshing/generate_case3_adaptive_corridor_mesh.py (D9E5687B...) differs from remote login-node CAE generator; single-tip tracking is insufficient for Case 4 multi-ligament coalescence."
+    },
+    {
+      "fix_id": "FIX-03_RIKS_STEP2_CONTINUATION_AND_FIXED_LOAD_HOLD",
+      "category": "fixed_load_hold / forward_continuation / force_continuity",
+      "bucket": "A_EXERCISED_DURING_CASE3_PROPAGATION",
+      "original_problem": "*STATIC Step-2 continuation stalled at snap-back / cutback floor (DET-1 died inc 12); mixed-load comparison distorted Cycle 1 continuity (-11.33% headline vs -4.26% matched-load).",
+      "root_cause": "Monotonic *STATIC displacement control cannot traverse local snap-back; Step-1 hold must compare RF2 at matched donor u2 before Step-2 RIKS.",
+      "corrective_implementation": "Two-step deck: Step-1-Hold (*STATIC at donor_u2, matched-load continuity gate |delta RF2| <= 5%) + Step-2-Advance (*STATIC, RIKS '0.002, 1.0, 1e-14, 0.05, 1.0').",
+      "source_path": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py; models/pandey_kumar_mode1/325_c22_restart_investigation/continuation_state_machine.py",
+      "commit": "23faee2b6db4a044f74e8483809facaef0957d0e; b318893d743ee19c50ddd2c71e0db47436765860",
+      "source_sha256": {
+        "continuation_state_machine.py": "5BEE43722056511192243869FD9C5DEB1CB2A61A38238106D72D2BB8DB4DE502"
+      },
+      "first_successful_execution": "DET-3 (inc 520), then prospective C02 (1428628, -0.31%), C03 (1428658, -1.15%), C04 (1428684, -1.83%), C05 (1428697, -1.47%), C06 (1428721, -2.14%).",
+      "applicable_cases": ["Case 1", "Case 2", "Case 3", "Case 4"],
+      "remaining_limitations": "Combined Step-1 + Step-2 deck under frozen CE8D cannot abort Step-2 before Step-1 hold is reviewed externally; separate Hold + Restart architecture is blocked until RC03 V4 / EXP_V1 native qualification."
+    },
+    {
+      "fix_id": "FIX-04_F1852_DAMAGE_ENVELOPE_CAUSAL_MARKING",
+      "category": "causal_refinement / damage_envelope_marking",
+      "bucket": "A_EXERCISED_DURING_CASE3_PROPAGATION",
+      "original_problem": "MISESERI continuum pre-analysis error indicator degrades once crack damage initiates or requires elastic decoupling.",
+      "root_cause": "Recovering elastic stress error alone cannot track nonlinear softening wakes without damage-envelope switching.",
+      "corrective_implementation": "F1852 driver selector (select_driver: max_damage >= 0.5 -> DAMAGE_ENVELOPE via F1849 AdvancingDamageEnvelopeBuilder; < 0.5 -> audited native MISESERI) using causal donor cutoff only.",
+      "source_path": "scripts/remeshing/generalized_2d_adaptive_framework_driver_selection_f1852.py; scripts/remeshing/generalized_2d_adaptive_framework_damage_envelope_f1849.py",
+      "commit": "92815645952ddf56272c43e78c0272f1849f2f43; e655c7e43136acc42112b9e595755b961e49a149",
+      "source_sha256": {
+        "generalized_2d_adaptive_framework_damage_envelope_f1849.py": "694E7ABABD739E6F5CBCA5597CB39ADA500116895B8C4A21CA470B64F9247096",
+        "generalized_2d_adaptive_framework_driver_selection_f1852.py": "42217DAB0B8C3B7EFF9C8BF46FD75B7E99F06E436D9841846DF36C46E618A30A"
+      },
+      "first_successful_execution": "Accepted F1852 four-case baseline (Cases 1/2/3/5), Pkg 312 N2_RES_R3 (1427313), and prospective C05/C06 (C05_INDICATOR_AUDIT.json, PROSPECTIVE_C06_GENERATION_RECORD.json).",
+      "applicable_cases": ["Case 1", "Case 2", "Case 3", "Case 4"],
+      "remaining_limitations": "Damage envelope is distinct from native MISESERI; Case 4 requires marking across all 4 inter-hole ligaments/fronts simultaneously."
+    },
+    {
+      "fix_id": "FIX-05_N2_EXECUTION_GUARD_AND_WATCHDOG",
+      "category": "execution_watchdog / restart",
+      "bucket": "A_EXERCISED_DURING_CASE3_PROPAGATION",
+      "original_problem": "Hung Abaqus jobs consumed full walltime without process-group cleanup; failed 'U' attempts reset naive file-mtime watchdogs; datacheck receipts lacked cryptographic binding.",
+      "root_cause": "Subprocess check=False without PGID termination or unique-accepted-.sta increment tracking.",
+      "corrective_implementation": "n2_execution_guard.py: unique accepted (step, inc) .sta inactivity watchdog (7200s), PGID SIGTERM/SIGKILL escalation, exec_record JSON, strict datacheck/solve hash-reverification.",
+      "source_path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/n2_execution_guard.py",
+      "commit": "5fe5558b43c0404e4d64c2581cb6880b67d392a0",
+      "source_sha256": {
+        "n2_execution_guard.py": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21"
+      },
+      "first_successful_execution": "Pkg 312 N1/N2/N3_EARLY_R1 and all 10 prospective C02-C06 DC+SOLVE jobs (1428624..1428721).",
+      "applicable_cases": ["Case 1", "Case 2", "Case 3", "Case 4"],
+      "remaining_limitations": "Protects job execution and provenance; does not enforce solver-internal physics or replace independent scientific review."
+    },
+    {
+      "fix_id": "FIX-06_CONTINUATION_STATE_MACHINE_AND_RF_PIPELINE",
+      "category": "forward_continuation / rollback / force_continuity",
+      "bucket": "A_EXERCISED_DURING_CASE3_PROPAGATION",
+      "original_problem": "Cutback-exhausted partial solves (freeze-creep) silently advanced to remeshing; missing RF keys in state JSONs substituted stale donor RF or 0.0.",
+      "root_cause": "check=False advancement without STA completion check; sign-gated RF fallback.",
+      "corrective_implementation": "continuation_state_machine.py (classify_cycle blocking PARTIAL_WITH_ACCEPTED_CHECKPOINT / TRANSFER_REEQUILIBRATION_REJECTED, may_remesh_at_same_state) and rf_pipeline.py (schema-v2 validity-triggered DAT recovery, CausalPeakTracker, force_continuity_ok).",
+      "source_path": "models/pandey_kumar_mode1/325_c22_restart_investigation/continuation_state_machine.py; models/pandey_kumar_mode1/325_c22_restart_investigation/rf_pipeline.py",
+      "commit": "b318893d743ee19c50ddd2c71e0db47436765860; 4ba763c56b5eabc9718ad8d4684445fcdd44cfbf",
+      "source_sha256": {
+        "continuation_state_machine.py": "5BEE43722056511192243869FD9C5DEB1CB2A61A38238106D72D2BB8DB4DE502",
+        "rf_pipeline.py": "CBFED6486DB9C4D09A9FE203D2828828AA6BF095E7BFE5367736718EBBBC0970"
+      },
+      "first_successful_execution": "C02-C06 SM classification (COMPLETED_WITH_QUALIFIED_ADVANCEMENT across 1428628..1428721); RF pipeline wired into 290 orchestrator (INT 10/10, RF-T 12/12).",
+      "applicable_cases": ["Case 1", "Case 2", "Case 3", "Case 4"],
+      "remaining_limitations": "In 290 orchestrator, candidate RF fields are additive alongside legacy fields; full strict enforcement requires the shared engine + Shared Gate V2."
+    },
+    {
+      "fix_id": "FIX-07_PROSPECTIVE_C05_C06_FRESH_CAE_GENERATION",
+      "category": "mesh_generation / causal_refinement",
+      "bucket": "A_EXERCISED_DURING_CASE3_PROPAGATION",
+      "original_problem": "C02-C04 reused historical HPC receiver meshes because CAE was unavailable in offline sandbox.",
+      "root_cause": "Offline sandbox lacked institutional Abaqus CAE license.",
+      "corrective_implementation": "Login-node Abaqus CAE noGUI corridor mesh generation from authentic C04/C05 donor tips under F1852 DAMAGE_ENVELOPE (0 PBS).",
+      "source_path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PROSPECTIVE_C05_GENERATION_RECORD.json; PROSPECTIVE_C06_GENERATION_RECORD.json",
+      "commit": "816f464585d397104c5847da23bcd00442984003; b6a7ba8c2b17206cdf41b35e24f7973654360d02",
+      "source_sha256": {
+        "PROSPECTIVE_C05_GENERATION_RECORD.json": "30C37D9FF30B481ED006B7A0690EE970C27CF573697C8A4D51EF973B18944CF8",
+        "PROSPECTIVE_C06_GENERATION_RECORD.json": "667F44DB568E6B3A68D1216837E2347314600A53ED348BA310587A79A80921DC"
+      },
+      "first_successful_execution": "C05 (1428697, 13,855 elems, -1.47%) and C06 (1428721, 15,034 elems, -2.14%).",
+      "applicable_cases": ["Case 1", "Case 2", "Case 3", "Case 4"],
+      "remaining_limitations": "Nonmatching corridor regeneration still fails stronger continuum cross-mesh certification (IRR-T10) and causes repeated transfer inflation (IRR-T11)."
+    },
+    {
+      "fix_id": "FIX-08_PKG297_R2_TRIANGLE_GP_HARDENING",
+      "category": "history_transfer",
+      "bucket": "B_VERIFIED_OFFLINE_ONLY",
+      "original_problem": "Conflicting donor history keys, triangle GP indexing mismatches, and silent fallback on point-containment edge cases.",
+      "root_cause": "Permissive key parsing and unverified receiver triangle host attribution.",
+      "corrective_implementation": "_normalize_and_validate_donor_history_fail_closed, exact shared-engine parity host locator, receiver-tri fail-closed guard wrapping unmodified isoparametric_gp_transfer.py (6B421EB1...).",
+      "source_path": "models/pandey_kumar_mode1/297_method_c_case3_stage_c_c48_c49_tri_gp_fix_r2/case3_stage_c_orchestrator_patched_r2.py",
+      "commit": "d774ef90fdc5bdc97d80eac70ae46b9cdc62a3e7",
+      "source_sha256": {
+        "case3_stage_c_orchestrator_patched_r2.py": "A92B4AA85FE6E491774586FBF6C2854B91DDC8C1F67FF20AF5481484B0ED5FA5"
+      },
+      "first_successful_execution": "Offline 28/28 pytest (Pkg 297 R2); also exercised inside Pkg 312 N2_RES_R3 (1427313) & N3_EARLY_R1 DC (1427381).",
+      "applicable_cases": ["Case 1", "Case 2", "Case 3", "Case 4"],
+      "remaining_limitations": "Not wired into legacy 291/292 Case 1/Case 2 orchestrators; preserves history positivity/coverage, not continuum certification."
+    },
+    {
+      "fix_id": "FIX-09_PKG312_CONFORMAL_F1852_AND_CONSERVATIVE_PARENT_LB",
+      "category": "causal_refinement / mesh_generation / damage_transfer",
+      "bucket": "B_VERIFIED_OFFLINE_ONLY",
+      "original_problem": "Q4->T3 diagonal splitting undercut bilinear Q4 cross-term damage (-1.376e-5 healing at N3_RES node 1007918); nonmatching regeneration distorted wake.",
+      "root_cause": "Linear T3 space cannot represent bilinear Q4 xy cross-term without centroid/nodal deficit lifting; chaining intermediate T3 fields accumulates error.",
+      "corrective_implementation": "conformal_f1852_remesher.py (transition-centroid guard + transfer_conservative_parent_lb tracing directly to immutable donor parents with chord/interior deficit lift) + state_transfer_and_deck.py (load_verified_donor_state).",
+      "source_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/conformal_f1852_remesher.py; state_transfer_and_deck.py",
+      "commit": "922c9649c19b6acdbca36211f26dd2cd6e9e95e8; 9fd07e45ea5355e5b9687787abcca8e91451699d",
+      "source_sha256": {
+        "conformal_f1852_remesher.py": "F03440763E14637D9AF43D0C54B1C4C1AC2153F66DD63B5BE980C5AF193F59CB",
+        "state_transfer_and_deck.py": "B83338FEC1F48C323735E3A7CAE6D51893CA84A2C273F33A2496B54B85FD684A"
+      },
+      "first_successful_execution": "N3_EARLY_R1 preflight (507,824 samples, 0 violations, DC 1427381 Exit 0) and Agent 7 T01-T15 (15/15 PASS); conformal Case 3 solve N3_EARLY_R1 extended (1427568) stalled at Exit 1 min-dt.",
+      "applicable_cases": ["Case 1", "Case 2", "Case 3", "Case 4"],
+      "remaining_limitations": "Default eval_fn import path in conformal_f1852_remesher.py:749 points to non-existent 306_method_c_case3_full_geom/stage_l_full_geometry_transfer.py unless caller passes eval_fn= explicitly; only nodal LB lift is carried unless UEL enforces persistent nodal obstacle."
+    },
+    {
+      "fix_id": "FIX-10_DETECTOR_V1_R3_TOPOLOGY_AND_ATOMIC_STATE",
+      "category": "crack_tracking / restart / rollback",
+      "bucket": "B_VERIFIED_OFFLINE_ONLY",
+      "original_problem": "Scalar arc-length/tip-x/RF2 triggers could false-fire on missing RF or single-vertex diagonal touching; detector state persistence had race/rollback bugs (WinError 183).",
+      "root_cause": "Vertex adjacency instead of edge adjacency; missing RF treated as 0.0; non-atomic JSON writes.",
+      "corrective_implementation": "FractureCompletionDetector (disabled by default): shared-edge adjacency, R3-02 nonfinite/missing RF->INDETERMINATE, consecutive unique (step,inc) confirmations, transactional os.replace with in-memory rollback.",
+      "source_path": "models/pandey_kumar_mode1/325_c22_restart_investigation/fracture_completion_detector.py",
+      "commit": "91319f043990ca126196b314f6d81ed0a3ba1d6f",
+      "source_sha256": {
+        "fracture_completion_detector.py": "410E2AA6827EF9262DC398C6F7868604697CCF3C5E0F723E6C51F5EF69E9839B"
+      },
+      "first_successful_execution": "Offline unit suites (FC 16/16, FX 5/5); kept DISABLED/observation-only during C02-C06.",
+      "applicable_cases": ["Case 1 (needs notch->right-edge topology)", "Case 2 (needs notch->hole->right-edge topology)", "Case 3", "Case 4 (needs multi-ligament h1..h5 coalescence topology)"],
+      "remaining_limitations": "separation_topology signature takes single (seed, hole, far_boundary) sets; Case 4 multi-ligament coalescence requires multi-front / multi-hole path adapter."
+    },
+    {
+      "fix_id": "FIX-11_AGENT5_SHARED_ENGINE_AND_IRR_T12_GATE",
+      "category": "forward_continuation / rollback / restart / execution_watchdog",
+      "bucket": "B_VERIFIED_OFFLINE_ONLY",
+      "original_problem": "290 orchestrator used single-job loop with no phase-separated hold/restart accounting, no atomic checkpoint separation, and bypassed operative irreversibility dependency checks.",
+      "root_cause": "Legacy single-job architecture conflated exploratory orchestration with shared campaign governance.",
+      "corrective_implementation": "Agent 5 campaign_engine.py, case3_backend.py, state_abi.py, staged_phase_machine.py, operative_irreversibility_dependency.py, and V4 composition-only adapter (330).",
+      "source_path": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/campaign_engine.py; case3_backend.py; operative_irreversibility_dependency.py; 330/.../case3_exploratory_shared_engine_adapter.py",
+      "commit": "477054ef04e90546577039b7de3a14c74f1b3cfd",
+      "source_sha256": {
+        "campaign_engine.py": "987BA34B8B9DB546D92467AAF84FD14072CB1B91346CA8349B0C8CD15975598A",
+        "case3_backend.py": "BD5AE4500941C1FB64955017D501E7266B8074EC98F50200DBBACB762C77E82B",
+        "operative_irreversibility_dependency.py": "5F03E8DA6A99EBB6C25FF5430410D81C6F6D1CD305DDC6B64F245F9DA4149366",
+        "case3_exploratory_shared_engine_adapter.py": "C5A7FB196D5740A92B95212D82054A3814F52AF3AE44822D638FC2CD2079AEAA"
+      },
+      "first_successful_execution": "Offline tests only (159/159 Agent 5 + 13/13 V4); physical execution refuses fail-closed as DEPENDENCY_BLOCKED.",
+      "applicable_cases": ["Case 1", "Case 2", "Case 3", "Case 4 (with multi-front adapter)"],
+      "remaining_limitations": "Pending ORCH61 review; physical execution blocked until Agent 1/6 native qualification gates pass."
+    },
+    {
+      "fix_id": "FIX-12_SHARED_ACCEPTANCE_GATE_V2",
+      "category": "damage_transfer / force_continuity / rollback",
+      "bucket": "B_VERIFIED_OFFLINE_ONLY",
+      "original_problem": "Case 1/Case 2 zero_healing_pass (global-max >= donor_max - 1e-4) hid 1805 local healing violations and d<0/d>1 bounds failures.",
+      "root_cause": "Scalar global-max aggregation with 1e-4 slack and absent continuum/history/energy checks.",
+      "corrective_implementation": "Isolated Shared Acceptance Gate V2: fail-closed 1e-7 raw bounds, 1e-7 pointwise irreversibility (global-max diagnostic only), 100% continuum certification, AUTHENTIC_COMMITTED history, +-5% force, +-5% energy + 1e-7 balance residual.",
+      "source_path": "results/validation/shared_acceptance_gate_v2/shared_acceptance_gate_v2.py",
+      "commit": "761efde36a5587f3710fcc396ee3b429a34b992e",
+      "source_sha256": {
+        "shared_acceptance_gate_v2.py": "C0DAD9ED2A7859FC3430C5943FC55A11F6567FA3610458FC8F8F7AC6101EF0D9"
+      },
+      "first_successful_execution": "Offline regression suite: 4 passed / 18 subtests.",
+      "applicable_cases": ["Case 1", "Case 2", "Case 3", "Case 4"],
+      "remaining_limitations": "Isolated specification only; not deployed to production; rejects any candidate lacking native committed history or continuum certification."
+    },
+    {
+      "fix_id": "FIX-13_DONOR_SPACE_HIERARCHICAL_REFINEMENT_PROPOSAL",
+      "category": "mesh_generation / causal_refinement / damage_transfer",
+      "bucket": "B_VERIFIED_OFFLINE_ONLY",
+      "original_problem": "Independent CAE wake regeneration fails continuum cross-mesh certification (IRR-T10: 65-97% unresolved) and inflates fracture energy across cycles (IRR-T11).",
+      "root_cause": "Nonmatching receiver geometry cannot represent the donor crack-wake polynomial space.",
+      "corrective_implementation": "Proposed Q4-isoparametric / T3-affine hierarchical subdivision preserving donor space (prolongation error 2.22e-16 for Q4->Q4 and T3->T3 vs 0.4 for Q4->T3 split).",
+      "source_path": "results/validation/donor_space_hierarchical_refinement_v1/prolongation_exactness_check.py",
+      "commit": "761efde36a5587f3710fcc396ee3b429a34b992e",
+      "source_sha256": {
+        "prolongation_exactness_check.py": "10F723AF067A7004C53967301B9E3B4A98F18DDADEBF4B5810F05BBB7BBDBF2D"
+      },
+      "first_successful_execution": "Offline prolongation check only (Q4/T3 exactness 2.22e-16).",
+      "applicable_cases": ["Case 1", "Case 2", "Case 3", "Case 4"],
+      "remaining_limitations": "Analytical proposal only; full hierarchical mesh generator and 2:1 closure / *EQUATION builder not yet implemented or reviewed (pending ORCH61)."
+    },
+    {
+      "fix_id": "FIX-14_RC03_V4_RESTART_AWARE_UEL",
+      "category": "restart / history_transfer",
+      "bucket": "C_EXPERIMENTAL_AWAITING_NATIVE_QUALIFICATION",
+      "original_problem": "Frozen CE8D UEL is LRESTART-blind and cannot serialize/restore authentic committed COMMON-block state across native Abaqus *RESTART.",
+      "root_cause": "No UEXTERNALDB LRESTART snapshot/receipt protocol in frozen CE8D.",
+      "corrective_implementation": "f42_mixed_uel_restart_aware_rc03_v4.for (committed snapshot v2/receipt cross-binding).",
+      "source_path": "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/f42_mixed_uel_restart_aware_rc03_v4.for",
+      "commit": "b100b2edc65b5627b76d68e91e065f5a620f273e",
+      "source_sha256": {
+        "f42_mixed_uel_restart_aware_rc03_v4.for": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F"
+      },
+      "first_successful_execution": "NONE YET (Stage-1 HOLD datacheck PBS 1429020.mmaster02 currently queued Q).",
+      "applicable_cases": ["Case 1", "Case 2", "Case 3", "Case 4"],
+      "remaining_limitations": "Still reads SV_H_TRIAL and SV_PHASE_TRIAL inside element loops (lines 766, 839, 1054, 1111); lacks operative damage obstacle."
+    },
+    {
+      "fix_id": "FIX-15_EXP_V1_OPERATIVE_DAMAGE_OBSTACLE_UEL",
+      "category": "damage_transfer / rollback / restart",
+      "bucket": "C_EXPERIMENTAL_AWAITING_NATIVE_QUALIFICATION",
+      "original_problem": "Unconstrained Helmholtz phase solve violates [0,1] bounds (-0.0112 / 1.0022) and local irreversibility (-0.0010639 across 1805 IPs in Case 2; -6.44e-5 in Case 4).",
+      "root_cause": "No active lower/upper nodal obstacle enforcement (IENFORCE) or accepted-increment nodal commit/rollback.",
+      "corrective_implementation": "f42_mixed_uel_operative_damage_obstacle_exp_v1.for: IENFORCE active-set + semismooth obstacle, D_LB<=D_UB clamp, ITRIAL_RESET/ICOMMIT_NODES, snapshot v3, T3 one-time SVARS(7) load fix.",
+      "source_path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/restart_variant_rc03_v4_exp_obstacle_v1/f42_mixed_uel_operative_damage_obstacle_exp_v1.for",
+      "commit": "477054ef04e90546577039b7de3a14c74f1b3cfd",
+      "source_sha256": {
+        "f42_mixed_uel_operative_damage_obstacle_exp_v1.for": "AB5267E10D46B7BB35705BF78BA1D6149C68EEBB69D465E79B75C52D4D523832",
+        "source_anchor_sha256": "9A9188B3E0DE9363BB0C07FB4E23A4850D28B200AFDCBAA31EE8255CED16A345"
+      },
+      "first_successful_execution": "Offline gfortran harness ONLY (IRR-T01..T09, T13, T14 = 11/11 owned PASS). Zero native Abaqus runs.",
+      "applicable_cases": ["Case 1", "Case 2", "Case 3", "Case 4"],
+      "remaining_limitations": "NATIVE_NOT_ESTABLISHED; element phase/mech routines still read SV_H_TRIAL/SV_PHASE_TRIAL (lines 901, 996, 1211, 1288) rather than SV_H_COMMITTED/SV_PHASE_COMMITTED."
+    },
+    {
+      "fix_id": "FIX-16_F1721_COMMITTED_STATE_STAGGERED_COUPLING_UEL",
+      "category": "forward_continuation / rollback",
+      "bucket": "C_EXPERIMENTAL_AWAITING_NATIVE_QUALIFICATION",
+      "original_problem": "Case 4 F1720 five-hole adapted solve suffered 24 severe cutbacks and Exit 1 stall at uy=0.0056645 mm.",
+      "root_cause": "Uncoupled intra-increment Picard loop reading SV_H_TRIAL and SV_PHASE_TRIAL across element layers.",
+      "corrective_implementation": "f1721_proposed_staggered_coupling_uel.for reading SV_H_COMMITTED in JTYPE=1/3 and SV_PHASE_COMMITTED in JTYPE=2/4.",
+      "source_path": "models/pandey_kumar_mode1/214_f1720_adapted_mesh/f1721_proposed_staggered_coupling_uel.for",
+      "commit": "F1722 (2026-11-12)",
+      "source_sha256": {
+        "f1721_proposed_staggered_coupling_uel.for": "2ECEB8B3B945D56A53D94B9D853F07D59BC2467901CD26DF614D8BA3E5604E5C"
+      },
+      "first_successful_execution": "Case 4 F1722 causal pilot job 1422895.mmaster02 (Exit 0, 157 incs, 0 cutbacks, d_max=0.5425).",
+      "applicable_cases": ["Case 4 (proven)", "Case 1", "Case 2", "Case 3"],
+      "remaining_limitations": "NOT merged into frozen CE8D, RC03 V4, or EXP_V1; pilot stopped at uy=0.00580 mm (pre-fracture, d_max=0.5425); lacks operative obstacle and restart serialization."
+    }
+  ],
+  "unresolved_numerical_defects": [
+    {
+      "id": "DEF-01_C07_UNPROPAGATED_AND_UNQUALIFIED_HOLD_RESTART_OBSTACLE",
+      "detail": "C07 datacheck 1428732 passed, stage-1 hold DC 1429020 is Q, and C07 forward propagation has NOT succeeded; operative obstacle, committed history provenance, and enforceable hold interface remain unqualified."
+    },
+    {
+      "id": "DEF-02_CE8D_TRIAL_PROXY_HISTORY_AND_UNCONSTRAINED_HELMHOLTZ",
+      "detail": "Frozen CE8D solves unconstrained linear Helmholtz without lower/upper damage obstacles (producing Case 1 d_min=-0.0112/d_max=1.0022, Case 2 1805 IP healing violations min -0.0010639/d>1, Case 4 min -6.44e-5 in F1720 coarse) and exports TRIAL_PROXY UMAT SDVs."
+    },
+    {
+      "id": "DEF-03_NONMATCHING_CONTINUUM_CERTIFICATION_FAILURE_IRR_T10_T11",
+      "detail": "Agent 1 IRR-T10 proved nonmatching Case 3 receivers retain 65-97% unresolved area / 33% certified fail, and IRR-T11 showed accumulating energy distortion (0.674->1.698->3.503 kNmm) across repeated transfers."
+    },
+    {
+      "id": "DEF-04_UNMERGED_F1721_COMMITTED_COUPLING_IN_EXP_V1_AND_RC03_V4",
+      "detail": "Direct source inspection proves RC03 V4 (92D1A3EC) and EXP_V1 (AB5267E1) still read SV_H_TRIAL / SV_PHASE_TRIAL in element routines rather than SV_H_COMMITTED / SV_PHASE_COMMITTED."
+    },
+    {
+      "id": "DEF-05_CASE3_FIXED_MESH_SEVERANCE_REFERENCE_MISSING",
+      "detail": "Case 3 B45K RIKS solve 1428866 is still Q; Case 2 area-refined fixed ref 1425097 failed/incomplete; Case 4 has no full-fracture reference."
+    }
+  ]
+}

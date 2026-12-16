@@ -1,0 +1,98 @@
+{
+  "record": "CROSS_BENCHMARK_HISTORICAL_VS_CORRECTED_COMPARISON_V1",
+  "created_at": "2026-12-16T06:28:00+01:00",
+  "test_suite_verification": {
+    "command": "pytest -v results/validation/cross_benchmark_regression_v1/test_cross_benchmark_regression_v1.py results/validation/shared_acceptance_gate_v2/test_shared_acceptance_gate_v2.py models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/test_irr_t12_operative_dependency_refusal.py models/pandey_kumar_mode1/330_method_c_case3_exploratory_campaign/test_v4_shared_engine_integration.py",
+    "result": "30 passed, 28 subtests passed, 0 failed, 0 skipped (66.05s)"
+  },
+  "registered_tolerances": {
+    "damage_bounds_tol": 1.0e-7,
+    "pointwise_irreversibility_tol": 1.0e-7,
+    "force_continuity_tol_frac": 0.05,
+    "energy_component_continuity_tol_frac": 0.05,
+    "thermodynamic_balance_residual_tol_kNmm": 1.0e-7,
+    "global_max_rule": "Global maximum damage increase is diagnostic ONLY and NEVER certifies spatial irreversibility."
+  },
+  "benchmark_comparison_matrix": [
+    {
+      "benchmark": "Case 1 (Mode-I edge-notched 1x1 mm square plate, P&K Sec 4.1)",
+      "historical_numerical_result": "Preserved Dec 2 job 1425354 (CE8D): 5 cycles (C00-C04), complete fracture tip (1.0000, 0.4857), RF2 0.000733 kN (99.91% drop from peak 0.824695 kN), arc 0.50044 mm, worst Step-1 delta RF2 -4.3246% (Cycle 4), Cycle-4 rollback fired; agrees with ref 1425082 (0.000725 kN). Earlier F1770 donor 1423604 (CE8D): d_min=-0.0112, d_max=1.002208.",
+      "historical_defect": "1) Unconstrained CE8D Helmholtz produced negative/overshoot bounds (-0.0112 / 1.002208, G3 FAIL). 2) 291:972,981 zero_healing_pass checked scalar global-max >= donor_d_max - 1e-4 only. 3) 291:312-385 used nearest-GP without nodal u transfer or isoparametric convex_clamp. 4) No continuum/energy/restart receipts; 1425354 ODB/NPZ purged.",
+      "correction_applied": {
+        "level1_c06_workflow": "290 binned inverse-Q4/T3 transfer_nodal_fields + transfer_gp_history (convex_clamp) adapted to slit_y=0.5, slit_a0=0.5, bin_size=0.05; F1852 select_driver; 325 continuation_state_machine + rf_pipeline schema-v2 + FractureCompletionDetector edge-adjacency topology (notch->right edge).",
+        "level2_shared_corrected": "Shared Acceptance Gate V2 (1e-7 raw bounds/pointwise, continuum, AUTHENTIC_COMMITTED history, <=5% force/energy, <=1e-7 balance) + 312 transfer_conservative_parent_lb (with 305 eval_fn) on FIX-13 Q4/T3 hierarchical mesh + 328 IRR-T12 dependency guard + EXP_V1/RC03_V4 UEL candidate."
+      },
+      "offline_regression_result": {
+        "level1": "PASS (authentic coarse 2,988 -> adapted 5,426 meshes, 21,184 GPs 100% covered, H>=0, F1852 CONSTRUCTED_DAMAGE_ENVELOPE, -4.325% RF continuity PASS, FRACTURE_COMPLETION_CANDIDATE detected; historical F1770 bounds -0.0112/1.002208 explicitly flagged strict_1e7_defect_detected=True).",
+        "level2": "PASS gate/dependency tests (Shared Gate V2 REJECTS historical F1770 fixture; nonmatching CAE meshes fail closed in 312 parent-LB proving FIX-13 necessity; Q4/T3 hierarchical child patch achieves 0 undercut violations and prolongation err < 1e-14; IRR-T12 refuses as DEPENDENCY_BLOCKED)."
+      },
+      "native_qualification_status": "UNQUALIFIED FOR STRICT 1e-7 SPATIAL IRREVERSIBILITY (Dec 1425354 preserved as macroscopic completion demo; Level 1 uses frozen CE8D; Level 2 EXP_V1/RC03_V4 NATIVE_NOT_ESTABLISHED).",
+      "remaining_blockers": [
+        "EXP_V1 (AB5267E1) & RC03_V4 (92D1A3EC) native Abaqus qualification (PBS 1429020 hold DC queued) + IRR-T12 release.",
+        "ORCH61 review & 2:1 donor-space hierarchical mesh generator (FIX-13) for 100% continuum cross-mesh certification (R03).",
+        "Authentic Case 1 full-field donor ODB/NPZ re-generation needed locally (cluster-only / Dec binaries purged)."
+      ],
+      "predicted_applicability_vs_measured_improvement": "Predicted Level 1 resolves transfer accuracy, RF schema recovery, causal gating, and graph severance with geometry adapter: CONFIRMED offline (geometry trap fixed vs broken Case 3 defaults). Predicted Level 1 cannot fix CE8D overshoot/undershoot or nonmatching continuum deficits: CONFIRMED (fails Gate V2 and 312 parent-LB on nonmatching CAE mesh). Level 2 closes those gates mathematically offline pending native qualification."
+    },
+    {
+      "benchmark": "Case 2 (Mode-I 1x1 mm plate + off-axis hole (0.65,0.65), r=0.10, P&K Case 2)",
+      "historical_numerical_result": "Preserved Dec 2 job 1425355 (CE8D): 5 cycles (C00-C04), complete fracture tip (1.0000, 0.6395), RF2 0.000956 kN (99.85% drop from peak 0.619999 kN), arc 0.54177 mm, worst delta RF2 -1.1832% (Cycle 3), Cycle-4 rollback fired. Earlier F1752/F1753 continuation: 1805 GP healing violations (min -0.0010639429), d>1 overshoot (1.0019138), G2 continuation stall uy=0.005824, G1 inc252 parity FAIL/null; fixed ref 1425097 FAILED.",
+      "historical_defect": "1) 1805 GP healing violations and d>1 overshoot while H monotonic (G4 PASS). 2) 292:956 global-max zero_healing_pass masked local healing. 3) 292:310-385 nearest-GP omitted nodal u & convex_clamp. 4) Control continuation cutback stall & inc252 restart parity null/FAIL. 5) Fixed area-refined reference 1425097 incomplete.",
+      "correction_applied": {
+        "level1_c06_workflow": "290 inverse-Q4/T3 nodal + GP convex_clamp transfer adapted to slit_y=0.5, slit_a0=0.5, bin_size=0.05; Step-2 RIKS; 325 continuation_state_machine + rf_pipeline blocking null RF / partial stalls; FractureCompletionDetector off-axis-hole topology.",
+        "level2_shared_corrected": "Shared Acceptance Gate V2 (rejects global-max masking local -1.5e-7/-0.0010639 healing) + 312 parent-LB on FIX-13 hierarchical Case 2 mesh + RC03_V4/EXP_V1 restart & obstacle candidates."
+      },
+      "offline_regression_result": {
+        "level1": "PASS (authentic coarse 3,010 -> adapted 9,892 meshes, 38,646 GPs 100% covered, H>=0; authentic F1753 -0.0010639429 violation flagged strict_1e7_defect_detected=True; inc252 null RF cleanly blocked may_advance_cycle=False).",
+        "level2": "PASS (Shared Gate V2 REJECTS F1753 fixture with LOCAL_HEALING_DETECTED + DAMAGE_BOUND_VIOLATION even when global_max increases 0.99->1.0019; Case 2 FIX-13 hierarchical child patch achieves 0 undercut violations)."
+      },
+      "native_qualification_status": "UNQUALIFIED (Dec 1425355 preserved; 1805 GP violations & inc252 restart parity remain open under CE8D; fixed ref 1425097 failed).",
+      "remaining_blockers": [
+        "EXP_V1 / RC03_V4 native qualification (required to eliminate 1805 wake-healing IPs and prove inc252 restart parity).",
+        "FIX-13 hierarchical refinement around circular off-axis hole (0.65,0.65) preserving curved boundary.",
+        "New fixed-mesh Case 2 reference solve (replacing failed 1425097) + local Case 2 full-field donor binary."
+      ],
+      "predicted_applicability_vs_measured_improvement": "Predicted Level 1 fixes transfer, RF recovery, and inc252 stall gating, while Level 2 catches local wake healing hidden by global-max: CONFIRMED offline using authentic f1753_case2_continuation_audit.json values."
+    },
+    {
+      "benchmark": "Case 4 (Mode-I 1x1 mm five-hole asymmetric plate, 4 ligaments, P&K Sec 4.5 — NOT Case 5)",
+      "historical_numerical_result": "F1720 coarse 3-layer solve (local PK_F1720_COARSE_COUPLED.odb, frame 178): u2=0.00645141 mm, RF2=1.028806 kN, balance 3.63e-8 kN, d_max=0.525213, 40 GP temporal decreases (min -6.4395e-5). F1720 adapted stalled 24 cutbacks Exit 1 at uy=0.0056645 (trial coupling). F1722 causal pilot 1422895 (f1721 SV_H_COMMITTED UEL) passed barrier cleanly (157 incs, 0 cutbacks, d_max=0.5425, ligament h3-h4 33.1 um primary), stopping pre-fracture. Zero multi-cycle Case 4 adaptive runs.",
+      "historical_defect": "1) F1720 trial-state coupling barrier at uy=0.0056645 (24 cutbacks Exit 1). 2) Authentic coarse donor frame 178 already has 40 GP temporal decreases (-6.4395e-5 > 1e-7). 3) Zero Case 4 inter-mesh transfer or multi-ligament coalescence tracking. 4) Missing Case 4 fixed-mesh complete-fracture reference.",
+      "correction_applied": {
+        "level1_c06_workflow": "Shared 3-layer Layer-1 mesh extractor (2,844 phys nodes + RP 2845) + 290 inverse-Q4/T3 transfer adapted to no-edge-slit Case 4 (slit_y=0.5, slit_a0=-1.0, bin_size=0.05) + raw GP signal selection (0.5252 >= 0.5) + multi-ligament (h1-h2, h2-h3, h3-h4, h4-h5) graph completion topology with uncapped causal cycle budget.",
+        "level2_shared_corrected": "Shared Gate V2 + 312 parent-LB (305 eval_fn) on FIX-13 hierarchical Case 4 patch + DEF-04 source audit comparing EXP_V1/RC03_V4 vs F1721 committed-state coupling."
+      },
+      "offline_regression_result": {
+        "level1": "PASS offline transfer on AUTHENTIC Case 4 donor -> PK_F1720_ADAPTED_PHYS (51,716 GPs) and PK_F1728_CASE_4_ADAPT_PHYS (49,585 GPs) with 100% GP coverage, H>=0; directly measured GP-mean nodal smoothing effect (nodal max 0.4497 < 0.5 vs raw GP 0.5252 >= 0.5); multi-ligament topology distinguished single h3-h4 failure from complete 4-ligament coalescence across 6+ causal cycles; authentic -6.4395e-5 violations flagged strict_1e7_defect_detected=True.",
+        "level2": "PASS offline parent-LB (0 undercuts on hierarchical Case 4 child mesh from authentic F1720 coarse mesh) & Shared Gate V2 REJECTS authentic F1720 coarse record; DEF-04 audit PROVES EXP_V1 (AB5267E1) and RC03_V4 (92D1A3EC) still read SV_H_TRIAL/SV_PHASE_TRIAL instead of F1721 SV_H_COMMITTED/SV_PHASE_COMMITTED."
+      },
+      "native_qualification_status": "DEPENDENCY_BLOCKED & CONVERGENCE-BARRIER BLOCKED (Level 1 uses CE8D trial coupling; Level 2 EXP_V1/RC03_V4 lacks F1721 committed-coupling merge [DEF-04]; neither can pass Case 4's uy=0.0056645 barrier natively until merged and qualified).",
+      "remaining_blockers": [
+        "DEF-04 CRITICAL: Merge F1721 SV_H_COMMITTED / SV_PHASE_COMMITTED staggered element coupling (2ECEB8B3) into EXP_V1 + RC03_V4 before any post-peak Case 4 native execution.",
+        "IRR-T12 native qualification + ORCH61 review + FIX-13 curved-boundary five-hole hierarchical generator.",
+        "Fixed-mesh Case 4 five-hole complete-fracture reference solve."
+      ],
+      "predicted_applicability_vs_measured_improvement": "Predicted Case 4 requires no-edge-slit adapter (slit_a0=-1.0), uncapped multi-ligament topology, and DEF-04 committed-coupling merge: CONFIRMED. Authentic extraction also revealed a measurable F1852 smoothing hazard (nodal average 0.4497 < 0.5 while GP peak 0.5252 >= 0.5)."
+    }
+  ],
+  "native_execution_metrics_schema": [
+    "d_min_raw",
+    "d_max_raw",
+    "min_temporal_delta_d_gp",
+    "min_cross_mesh_delta_d_parent",
+    "committed_history_provenance_classification",
+    "matched_load_force_continuity_delta_pct",
+    "elastic_energy_delta_pct",
+    "fracture_energy_delta_pct",
+    "total_energy_delta_pct",
+    "thermodynamic_balance_residual_kNmm",
+    "accepted_increments_step1_and_step2",
+    "cutbacks_count",
+    "crack_path_and_ligament_states",
+    "cumulative_crack_arc_length_mm",
+    "mesh_elements_quads_tris_and_dofs",
+    "cpu_time_sec_and_wallclock_sec",
+    "restart_and_rollback_parity_delta_pct",
+    "complete_fracture_topology_and_reference_agreement"
+  ]
+}
