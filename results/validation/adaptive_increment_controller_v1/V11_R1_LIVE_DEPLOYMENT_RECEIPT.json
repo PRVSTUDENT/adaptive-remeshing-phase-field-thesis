@@ -1,0 +1,58 @@
+{
+  "schema": "LANE_B_V11_R1_LIVE_DEPLOYMENT_AND_STAGE1_DC_RECEIPT_V1",
+  "deployed_at_cet": "2026-12-16T20:33:00+01:00",
+  "owner_authorization_timestamp_cet": "2026-12-16T20:21:00+01:00",
+  "independent_review_handoff": "HND-C22R-ADAPTINC-V11R1-20261216-001",
+  "independent_review_decision": "APPROVE",
+  "reviewed_commit": "26d8e4d1f33df51d3fb24be0c25d6605d4e0d623",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "model_used": "Gemini 4 Neon (High)",
+  "deployed_files": [
+    {
+      "target": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+      "before_sha256": "2026FD431C05D9FCD8DB5D6E6D513941D102436AA1C21C4D1FC07C8F40C589D8",
+      "after_sha256": "607C1D258F5DB91F86CDDB7EDC89B631A3D5A00AD9D153479551EFC2C2EFDD68"
+    },
+    {
+      "target": "scripts/hpc/preflight_package49_authorization.py",
+      "before_sha256": "38C8D88BE086B394691E71AF365C897443B7470EF822CD7B6FDD8A885A2A81F8",
+      "after_sha256": "1C67608E81F3C5BDF0152077189CE72EB86D99DE1A9DDF94CEFCBDE62005F32A"
+    },
+    {
+      "target": ".agents/scripts/Invoke-GuardedSsh.ps1",
+      "before_sha256": "12B9A6CAF65BB3C878646476D64E6ED8FC5B46B021E9FBDAFA8635AB47752DDA",
+      "after_sha256": "90CEFA6828887BD85CAAFE207B2D8A37E24CC7606C61614A75BCF3351091260D"
+    }
+  ],
+  "unchanged_live_files": {
+    "scripts/hpc/Submit-Mode1Batch.ps1": "5B64C770BC00570E5A0DA562F50AC9FBA8A5EF388FEBF6138A0306C29B4F7AF1",
+    "scripts/hpc/mode1_execution_gate.py": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7"
+  },
+  "submitted_stage1_datacheck_jobs": [
+    {
+      "package": "G0_exp5_r1_restart_parity_v1",
+      "job_name": "PK_EXP5R1_PATCH_RESTART_V1_DC",
+      "pbs_job_id": "1429358.mmaster02",
+      "manifest_sha256": "7BAEDDA055E59A52E989EBA78647D6CCF6B20389B42485EDF4CAB6542E91283B",
+      "pbs_sha256": "53D411A453169779C3A7E407904074F750F1F0EBD1173B6BE037352C04A6B22F",
+      "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_exp5r1_restart_parity_v1_dc"
+    },
+    {
+      "package": "P1_case2_c00_exp5_r1_donor",
+      "job_name": "PK_C2_C00_EXP5R1_DONOR_DC",
+      "pbs_job_id": "1429359.mmaster02",
+      "manifest_sha256": "565EC19275392F0A654EE3A520D506CB23B8A9F4431BE378558CDF83475EBFE5",
+      "pbs_sha256": "1F29EBB5B68C9A0F503149AEBE95F375DD136A9EC4DB86E8628EB10AF8B30E2B",
+      "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c2_c00_exp5r1_donor_dc"
+    },
+    {
+      "package": "P2_case4_exp5_r1_seven_hole",
+      "job_name": "PK_C4_EXP5R1_SEVENHOLE_DONOR_DC",
+      "pbs_job_id": "1429361.mmaster02",
+      "manifest_sha256": "72BF83D97D887B595D828D2B3347B7266439209A8CC17C9BB34C9A5708600BE3",
+      "pbs_sha256": "52B372617F52E6CD33450CAADB7024094F705A528FF6C65E4C2D8436845A8415",
+      "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c4_exp5r1_sevenhole_dc"
+    }
+  ]
+}
