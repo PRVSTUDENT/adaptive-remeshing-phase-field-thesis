@@ -1,44 +1,65 @@
 {
-  "schema": "G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT_V2",
+  "schema": "G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT_V3",
   "target_operation": "G0_EXP5_R1_HANGING_PATCH_Q1",
   "deck_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_hanging_patch_q1/dc/PK_EXP5R1_PATCH_EQ_Q1.inp",
   "deck_sha256": "6C47B65AC6DF28952EE3565910CD54377CC39FD56ED84550B0078AE7C8BD3875",
+  "reconciliation_against_v2": {
+    "supersedes": "G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT_V2",
+    "closes": ["G0-R1-AUDIT-01", "G0-R1-AUDIT-02", "G0-R1-AUDIT-04"],
+    "historical_gp_reference_preserved": {
+      "file": "results/validation/cross_benchmark_resolution_v2/g0_patch_reference.json",
+      "rf2_kN": 0.24281210812125065,
+      "original_1pct_band_kN": [0.24038398704003813, 0.24524022920246316],
+      "native_1429277_status": "FAILED_AT_MINUS_2P066_PCT_PRESERVED_UNCHANGED",
+      "mathematical_cause": "g0_patch_reference.py integrated bilinear g(d_gp) at Gauss points, whereas frozen CE8D5EDC and EXP_V5_R1 JTYPE=2 degrade stiffness with element-centroid D_VAL = mean(D_LB_N_nodes); by Jensen's inequality E[(1-d)^2] = (1-E[d])^2 + Var(d) > (1-E[d])^2 on transition elements 5..10."
+    },
+    "uel_consistent_reference_registered": {
+      "file": "results/validation/cross_benchmark_resolution_v2/g0_patch_uel_consistent_reference.json",
+      "rf2_kN": 0.23779601543562595,
+      "acceptance_band_1pct_kN": [0.2354180552812697, 0.2401739755899822],
+      "tolerance_unchanged": "+-1.0% (NOT relaxed to +-5.0% remesh continuity threshold)"
+    }
+  },
   "historical_superseded_g0_record": {
     "pbs_job_id": "1429252.mmaster02",
     "deck_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/dc/PK_EXP5_PATCH_EQ_Q1.inp",
     "deck_sha256": "E9FE59F0D4C61C242B03770A3F8CD21675A7FA9C7AC0EC35F8C7AA033EF3A3EA",
     "native_finding": "Abaqus 2023 datacheck empirically reported ***WARNING: OUTPUT REQUEST UR3 IS NOT VALID SINCE IT REQUESTS OUTPUT AT A DOF THAT IS NOT ACTIVE, confirming active *USER ELEMENT DOF 3 maps to U3 (translational DOF 3), not UR3 (rotational DOF 6)."
   },
-  "phase_field_dof_output_mapping": {
+  "phase_field_and_displacement_output_channels": {
     "uel_active_phase_dof": 3,
-    "abaqus_output_request": "*NSET, NSET=N_PHYS (1..18) + *NODE OUTPUT, NSET=N_PHYS / U + *NODE PRINT, FREQ=1, NSET=N_PHYS / U1, U2, U3",
-    "rp_exclusion_reason": "N_RP (999999) owns mechanical DOF 2 only (via top *EQUATION ties); U3 on physical nodes 1..18 is the verified Abaqus output channel mapped to active DOF 3 used here for phase field d.",
-    "extraction_verification_rule": "Stage-1 datacheck verifies keyword compilation with zero UR3/inactive-BC warnings and A6-EXP_V1 obstacle authentication; Stage-2 post-processing MUST verify non-NaN U1, U2, U3 for ALL 18 nodes in N_PHYS from both .odb and .dat at every accepted increment (FREQ=1), compare GP SDV1 against bilinear Q4 shape-function interpolation of nodal U3 (not elementwise arithmetic averages), and verify D_LB_N obstacle bounds."
+    "native_dat_channel": "*NODE PRINT, FREQ=1, NSET=N_PHYS / U1, U2, U3 — authoritative native channel for nodal phase field U3 (and 8-digit U1, U2) on all 18 physical nodes.",
+    "native_odb_channel": "*NODE OUTPUT, NSET=N_PHYS / U — in 2D Abaqus (*USER ELEMENT, COORDINATES=2), .odb FieldOutput U stores 2D mechanical components (U1, U2) in float32 only; .odb U does NOT carry U3.",
+    "native_umat_sdv1_channel": "UMAT (inherited unchanged from frozen CE8D5EDC, line 1511) writes STATEV(1) = SV_PHASE_TRIAL(PHYSIDX) = 0.25*(U3_1+U3_2+U3_3+U3_4) identically at all 4 overlay CPE4 Gauss points. SDV1 is element-mean damage, NOT bilinear Gauss-point damage.",
+    "reconstructed_bilinear_gp_damage": "True bilinear Gauss-point phase field d(xi_g, eta_g) = sum_a N_a(xi_g, eta_g) * U3_a is reconstructed independently from native .dat nodal U3 (and 64-bit snapshot DN_C where available) and kept strictly distinct from element-average SDV1 in all extraction, marking, transfer, visualization, and acceptance checks.",
+    "in_solver_double_precision_audit_channel": ".msg logs A6-EXP_V1: accepted increment committed, step=... inc=... d_lb_viol=... d_ub_viol=... at EVERY accepted increment in IEEE-754 double precision across all physical nodes; cb_committed_state_v3.bin stores exact 64-bit DN_C, D_LB_N, D_UB_N, ACT_L, ACT_U, SV_H_COMMITTED(e, 1..4), SV_PHASE_COMMITTED(e), SV_E_FRAC_C(e), SV_E_ELAS_C(e) at Step-1 commit."
   },
   "first_accepted_increment_identification": {
     "step": 1,
     "prescribed_u2_mm": 0.002,
     "selection_rule": "Select the unique accepted Step-1 increment in .sta (Step=1, Inc=1, Attempt converging) with N_RP U2 == 0.0020 mm (|U2 - 0.002| <= 1e-9 mm).",
-    "test_scope_distinction": "Step-1 KINC=1 RF2 comparison against g0_patch_reference.json validates ONLY prescribed-damage initial mechanical stiffness under transferred D_LB_N=0.50 (discriminating Defect E). Step-2 RIKS checks coupled forward phase-field propagation separately."
+    "test_scope_distinction": "Step-1 KINC=1 RF2 comparison against g0_patch_uel_consistent_reference.json validates prescribed-damage initial mechanical stiffness under transferred D_LB_N=0.50 (discriminating Defect E vs uncracked 0.485744 kN). Step-2 RIKS checks loading continuation on the damaged patch separately."
   },
   "acceptance_criteria_and_independent_recomputation": {
-    "degraded_kinc1_rf2_band_kN": [0.24038398704003813, 0.24524022920246316],
-    "degraded_reference_rf2_kN": 0.24281210812125065,
+    "uel_consistent_degraded_kinc1_rf2_band_1pct_kN": [0.2354180552812697, 0.2401739755899822],
+    "uel_consistent_degraded_reference_rf2_kN": 0.23779601543562595,
+    "preserved_historical_gp_reference_rf2_kN": 0.24281210812125065,
     "uncracked_counter_reference_rf2_kN": 0.4857441361603714,
-    "uncracked_above_degraded_percent": 100.05,
     "hanging_node_equations_count": 6,
     "hanging_node_tie_equations": [
       "midnode 12 (DOFs 1, 2, 3) = 0.5*(node 4 + node 5)",
       "midnode 17 (DOFs 1, 2, 3) = 0.5*(node 5 + node 6)"
     ],
-    "mpc_residual_recomputation": "Independently evaluate |phi_mid - 0.5*(phi_a + phi_b)| across all 6 tied (node, dof) pairs; max <= 1e-12.",
-    "damage_bounds_and_irreversibility": "Audit all 18 physical nodes (U3) and all 40 GPs (SDV1) across EVERY accepted increment: -1e-7 <= d <= 1+1e-7, d_i - D_LB_N_i >= -1e-7, and min_{k>k0}(d(t_k) - d(t_{k-1})) >= -1e-7.",
-    "separate_residuals": {
-      "mechanical_free_dof_inf_max_kN": 1e-7,
+    "mpc_residual_recomputation_and_precision_scope": "Target tolerance remains <= 1e-12. Where 64-bit double-precision values exist (Step-1 U3 in cb_committed_state_v3.bin), evaluate directly against 1e-12. Where only 8-digit .dat (1PE14.7) or float32 .odb outputs exist, evaluate rigorous propagated print-rounding intervals B_round(mid, a, b) = eps(mid) + 0.5*eps(a) + 0.5*eps(b) as supporting evidence and explicitly classify direct 1e-12 certification of those rounded DOFs/increments as UNVERIFIED rather than claiming 1e-12 pass.",
+    "damage_bounds_and_irreversibility": "Audit all 18 physical nodes (U3), all 40 overlay GPs (SDV1), all 40 reconstructed bilinear GPs, and all 56 double-precision .msg commit records across EVERY accepted increment: -1e-7 <= d <= 1+1e-7, d_i - D_LB_N_i >= -1e-7, and min_{k>k0}(d(t_k) - d(t_{k-1})) >= -1e-7.",
+    "separate_residuals_and_energy_accounting": {
+      "mechanical_lagged_free_dof_inf_max_kN": 1e-7,
       "earlier_case3_offline_solver_mech_tol_note_kN": 1e-10,
-      "note_on_threshold_distinction": "Shared native gate mechanical tolerance is 1e-7 kN; earlier Case 3 offline solver tolerance is 1e-10 kN. Both are preserved separately and never silently substituted.",
+      "post_commit_coupled_mechanical_residual_disclosure": "Separately compute and report ||T_u^T K(d_1) u_1||_inf using Step-1 newly committed damage d_1 on Step-1 displacement u_1 so lagged staggered equilibrium is never conflated with fully committed coupled equilibrium.",
       "phase_stationarity_inf_max_kNmm": 1e-6,
-      "energy_balance_tol_kNmm": 1e-7
+      "fixed_stiffness_elastic_identity_name": "fixed_stiffness_elastic_identity_err_kNmm = |E_elastic(k) - 0.5 * RF2(k) * u2(k)| (diagnostic elastic linearity identity ONLY, NOT incremental work-energy balance).",
+      "incremental_work_energy_balance_tol_kNmm": 1e-7,
+      "incremental_work_energy_balance_definition": "dW_ext_trap(k) = 0.5*(RF2_{k-1} + RF2_k)*(u2_k - u2_{k-1}) compared against dE_el(k) + dE_frac(k), with explicit accounting of any staggered-commit algorithmic elastic release dE_el_commit_drop = 0.5*u_{k-1}^T*(K(d_k) - K(d_{k-1}))*u_{k-1}; classify any increment exceeding 1e-7 kN*mm honestly without relaxing the threshold."
     },
     "restart_classification": "PK_EXP5R1_PATCH_EQ_Q1 writes *RESTART, WRITE, FREQUENCY=1 only. Restart parity remains UNVERIFIED until an explicit uninterrupted-vs-restarted run pair is executed and compared."
   }

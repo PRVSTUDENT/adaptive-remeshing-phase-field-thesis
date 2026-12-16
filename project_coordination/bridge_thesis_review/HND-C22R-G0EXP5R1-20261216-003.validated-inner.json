@@ -1,0 +1,262 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-G0EXP5R1-20261216-003",
+  "task_id": "METHOD_C_CROSS_BENCHMARK_CBV2_G0_R1_NATIVE_SOLVE_1429277_AUDIT",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "7f5101bd16d4832d3250081d156a179a8cb31f8e",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Substantial native numerical progress has been demonstrated. EXP_V5_R1 successfully completed the prescribed-damage hanging-node patch analysis. The initial degraded mechanical stiffness, sampled damage irreversibility, phase-field obstacle and separate staggered equilibrium calculations provide persuasive evidence that several previously identified defects have been addressed. However, the submitted seven-group qualification cannot receive unconditional acceptance because the registered stiffness reference and output measurement contract remain inconsistent with the newly demonstrated UEL semantics, the full MPC tolerance has not been independently established, committed-state hashes disagree between the handoff and repository, and the reported work-energy balance is actually a fixed-stiffness elastic identity rather than a complete incremental energy balance. These are primarily evidence qualification and measurement issues; they do not justify another blind UEL modification or automatic native rerun. Offline preparation of P0 Case 1 is permitted, but execution remains unauthorized.",
+  "independent_verification": {
+    "repository_access": "SUCCESS",
+    "verification_method": "Commit-pinned GitHub connector retrieval, direct source-code inspection, actual PNG visual inspection, comparison of numerical records, and independent SHA-256 recomputation from retrieved file bytes.",
+    "verified_sha256": {
+      "G0_R1_1429277_NATIVE_AUDIT.json": "A330D00E9A1162088D295CBDE0D00F0DD483ECA51CD3324CF5DE9D07D0FFC927",
+      "G0_R1_1429277_NATIVE_AUDIT.md": "C3A0FFC71EF00A208BB036E64C980F505E37C13372787732294ACEA16D7DA5B4",
+      "fig05_g0_r1_1429277_native_verification.png": "29FEC9DF3AB34776B6C9F84A33378D818D41E64870CC6B4EB5774BD7D8D89BAF",
+      "f42_mixed_uel_committed_obstacle_exp_v5_r1.for": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+      "cb_hold_receipt_v3.manifest": "8FFB44CDCB7173156E37EEA65C1C298EDE6A75A9931EB719FD08EC313B3B912D",
+      "uel_energy_balance.csv": "006B617E669B64BC0E77CCC7F3001F2661AE0B35AD4A47D197E5C257934C441F"
+    },
+    "image_inspection": {
+      "status": "DIRECTLY_VERIFIED",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/7f5101bd16d4832d3250081d156a179a8cb31f8e/results/validation/cross_benchmark_resolution_v2/figures/fig05_g0_r1_1429277_native_verification.png",
+      "panel_a": "Native and UEL-consistent stiffness values agree visually. Both lie below the registered original Gauss-point acceptance band.",
+      "panel_b": "The transition between Step 1 and Step 2 exhibits a pronounced reaction-force reduction followed by approximately linear reloading.",
+      "panel_c": "The displayed mesh contains ten quadrilaterals, two hanging nodes and a prescribed-damage transition. The displayed field is element-mean damage, not the complete bilinear nodal phase-field distribution.",
+      "panel_d": "Mechanical and phase residuals are below their respective native thresholds. Printed MPC residuals remain above 1e-12. The green energy curve is explicitly labelled as the elastic identity |E_el - 0.5 RF2 u2|."
+    },
+    "execution_provenance": {
+      "stage1_job": "1429275.mmaster02",
+      "stage2_job": "1429277.mmaster02",
+      "stage1_receipt_and_stage2_preflight": "DIRECTLY_VERIFIED_DOCUMENT_CONTENT_AND_MUTUAL_BINDING",
+      "stage2_scheduler_terminal_record": "DIRECTLY_VERIFIED_REPOSITORY_RECORD",
+      "stage2_exit_status": 0,
+      "stage2_walltime_seconds": 18,
+      "stage2_cpu_seconds": 13,
+      "stage2_memory_kb": 277104,
+      "stage2_ncpus": 1,
+      "stage2_accepted_increments": 56,
+      "stage2_cutbacks": 0,
+      "live_scheduler_query_performed": false,
+      "native_analysis_independently_rerun": false
+    }
+  },
+  "evidence": [
+    "The independently retrieved Stage-1 terminal receipt and Stage-2 technical preflight proof contain consistent Stage-1 job identity, DAT digest, receipt digest and EXP_V5_R1 package identity.",
+    "The archived scheduler terminal record for 1429277 confirms completed state F, Exit_status=0, one CPU, one run, 18 seconds walltime and 13 seconds CPU time.",
+    "The native audit JSON and figure are authentic commit-pinned repository artifacts with independently reproduced SHA-256 hashes.",
+    "The EXP_V5_R1 Fortran source independently reproduces the claimed SHA-256 hash.",
+    "The source uses SV_PHASE_COMMITTED for mechanical degradation and SV_PHASE_TRIAL for UMAT SDV1 visualization, supporting the distinction between committed mechanical damage and current phase-field output.",
+    "The audit script reconstructs separate reduced mechanical and phase-field systems rather than relying solely on Abaqus convergence banners.",
+    "The native audit reports zero nodal, SDV1 and reconstructed bilinear Gauss-point healing violations under the registered 1e-7 tolerance.",
+    "The Step-1 prescribed-damage reaction differs from the uncracked counter-reference sufficiently to establish strong evidence against the previous undamaged-initialization defect."
+  ],
+  "seven_group_review": {
+    "group_1_prescribed_damage_initial_stiffness": {
+      "decision": "ACCEPTED_WITHIN_UEL_OPERATOR_SCOPE",
+      "native_rf2_kN": 0.23779602,
+      "uel_consistent_reference_kN": 0.23779601543562595,
+      "absolute_difference_kN": 4.564374045390451e-09,
+      "relative_difference_percent": 1.919449332810075e-06,
+      "original_gp_reference_kN": 0.24281210812125065,
+      "original_gp_reference_error_percent": -2.0658311317596323,
+      "original_registered_band_pass": false,
+      "defect_e": "STRONG_NATIVE_EVIDENCE_OF_RESOLUTION",
+      "judgment": "The element-mean degradation explanation is mathematically credible. For quadratic degradation, averaging damage before degradation is not generally equivalent to integrating degradation of the interpolated damage field. The independent stiffness recomputation supports parity with the implemented discrete operator. Nevertheless, the original registered plus-or-minus 1 percent Gauss-point band remains failed. The plus-or-minus 5 percent remesh continuity tolerance cannot replace that stiffness verification band.",
+      "required_correction": "Preserve the failed historical GP-reference result. Independently document the exact implemented centroid-damage operator and establish a separately reviewed operator-consistent reference without changing the registered tolerance."
+    },
+    "group_2_nodal_output_and_sdv1_semantics": {
+      "decision": "ACCEPTED_WITH_MEASUREMENT_CONTRACT_CORRECTION_REQUIRED",
+      "physical_nodes": 18,
+      "material_gauss_points": 40,
+      "accepted_increments": 56,
+      "max_dat_odb_u12_difference_mm": 2.68856096240222e-10,
+      "max_dat_odb_rf2_difference_kN": 1.1413116451919336e-08,
+      "max_sdv1_vs_element_mean_u3_difference": 2.857223502239492e-08,
+      "max_sdv1_vs_bilinear_gp_difference": 0.21288268558353285,
+      "judgment": "The native output interpretation is credible and supports using DAT U3 for the phase DOF. SDV1 represents element-mean damage replicated on overlay integration points, not the true bilinear phase field at each integration point. This directly contradicts the current measurement contract's requirement that SDV1 match bilinear interpolation and that ODB provide all three displacement components.",
+      "required_correction": "Separate native DAT nodal U3, reconstructed Q4 Gauss-point damage, and element-average SDV1 in all future extraction, marking, transfer, visualization and acceptance calculations."
+    },
+    "group_3_hanging_node_mpc_compatibility": {
+      "decision": "PARTIALLY_ACCEPTED",
+      "hanging_equations": 6,
+      "registered_tolerance": 1e-12,
+      "reported_step1_snapshot_u3_residual": 0.0,
+      "max_dat_u1_residual_mm": 6.999999999134435e-12,
+      "max_dat_u2_residual_mm": 5.00000006675716e-11,
+      "max_dat_u3_residual": 4.999999969612645e-09,
+      "all_six_equations_full_precision_pass": "UNVERIFIED",
+      "judgment": "Native MPC compatibility is strongly supported. DAT and ODB output precision plausibly explains the observed residuals, but exact Step-1 U3 residuals for two equations cannot establish the registered tolerance for all six equations throughout the run. The available rounded outputs cannot certify the requested full-precision bound.",
+      "required_correction": "Recover full-precision evidence for all six equations where available. Otherwise identify the exact verified scope and use rigorous propagated print-rounding intervals as supporting evidence without presenting them as direct 1e-12 residual measurements."
+    },
+    "group_4_damage_bounds_obstacle_irreversibility": {
+      "decision": "ACCEPTED_WITHIN_REPORTED_PATCH_SCOPE",
+      "tolerance": 1e-07,
+      "minimum_nodal_damage": -7.7682987e-12,
+      "maximum_nodal_damage": 0.94839793,
+      "minimum_nodal_damage_increment": -7.7682987e-12,
+      "nodal_healing_violations": 0,
+      "sdv1_healing_violations": 0,
+      "reconstructed_bilinear_gp_healing_violations": 0,
+      "judgment": "The reported nodal and reconstructed Gauss-point bounds and irreversibility measurements pass the registered tolerance. The audit compares nodal damage with the ratcheted committed lower bound. This provides substantial evidence for operative obstacle enforcement on this specific patch. Independent raw-data replay remains outstanding."
+    },
+    "group_5_committed_history_and_snapshot": {
+      "decision": "PROVENANCE_RECONCILIATION_REQUIRED",
+      "reported_history_decreases": 0,
+      "reported_minimum_history_increment": 0.0,
+      "snapshot_bytes": 1992,
+      "snapshot_step": 1,
+      "snapshot_increment": 1,
+      "repository_audit_snapshot_sha256": "441EE2AFF6BBBE2E70D97AB6FE61EA7C042CDFD5DDD5BF11298D90B433AFE26E",
+      "repository_manifest_sha256_independently_verified": "8FFB44CDCB7173156E37EEA65C1C298EDE6A75A9931EB719FD08EC313B3B912D",
+      "handoff_snapshot_sha256": "441EE2AF934525D448F6C422B92C9C5F43D999B3D12CD6008F61F23F47D4E5E5",
+      "handoff_manifest_sha256": "8FFB44CD185E67A402759AFD625615780A7396D1DC9A069DC107E5F517488021",
+      "judgment": "The archived manifest and artifact inventory agree with the audit JSON, but both handoff hashes disagree with their repository counterparts. Moreover, the raw committed-state binary is absent from the pinned solve-evidence directory. The binary digest and actual integration-point committed history therefore cannot be independently recomputed from that directory.",
+      "required_correction": "Publish the genuine 1992-byte committed-state binary, authenticate its digest and manifest binding, compare committed integration-point history directly with the corresponding SDV2 values and reconcile the incorrect handoff hashes. Retain the original handoff unchanged as historical evidence."
+    },
+    "group_6_mechanical_phase_residuals_and_energy": {
+      "decision": "PARTIALLY_ACCEPTED_ENERGY_GATE_NOT_ESTABLISHED",
+      "mechanical_residual_kN": 9.051373134078694e-09,
+      "native_mechanical_tolerance_kN": 1e-07,
+      "native_mechanical_pass": true,
+      "case3_offline_mechanical_tolerance_kN": 1e-10,
+      "case3_offline_mechanical_pass": false,
+      "phase_kkt_residual_kNmm": 1.1872500899068328e-10,
+      "reported_step1_snapshot_kkt_residual_kNmm": 6.938893903907228e-18,
+      "phase_kkt_tolerance_kNmm": 1e-06,
+      "reported_phase_kkt_pass": true,
+      "elastic_identity_residual_kNmm": 1.3987132090574617e-11,
+      "registered_energy_balance_tolerance_kNmm": 1e-07,
+      "complete_incremental_energy_balance": "NOT_ESTABLISHED",
+      "source_evidence": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/7f5101bd16d4832d3250081d156a179a8cb31f8e/results/validation/cross_benchmark_resolution_v2/audit_g0_r1_1429277_seven_groups.py#L670-L708",
+      "judgment": "The mechanical and phase residual calculations provide meaningful evidence of equilibrium for the separate staggered subproblems. However, line 677 defines external work as 0.5 times the current reaction and displacement, and line 678 compares that value only with the current elastic energy. This is a fixed-state elastic identity, not accumulated external work or a fracture-energy balance.",
+      "transition_energy_diagnostic": {
+        "step1_total_internal_energy_kNmm": 0.013204389,
+        "step2_increment1_total_internal_energy_kNmm": 0.01299216,
+        "internal_energy_change_kNmm": -0.000212229,
+        "approximate_trapezoidal_external_work_kNmm": 1.494708324e-06,
+        "unaccounted_difference_magnitude_kNmm": 0.000213723708324,
+        "interpretation": "This diagnostic demonstrates that the reported elastic identity does not account for the Step-1 to Step-2 energy transition. It does not by itself establish a thermodynamic defect because the prescribed initial history, staggered coupling and algorithmic energy release require explicit accounting."
+      },
+      "required_correction": "Rename the existing elastic identity metric. Reconstruct incremental and cumulative external work, elastic energy, fracture energy and any justified initialization or algorithmic dissipation terms. Evaluate the unchanged registered energy tolerance against the correct balance. Separately distinguish residuals evaluated with previous committed damage and history from residuals evaluated at the newly committed coupled state."
+    },
+    "group_7_step2_riks_evolution": {
+      "decision": "ACCEPTED_AS_PATCH_LOADING_CONTINUATION_ONLY",
+      "step2_accepted_increments": 55,
+      "cutbacks": 0,
+      "step1_rf2_kN": 0.23779602,
+      "step2_increment1_rf2_kN": 0.011322034,
+      "terminal_rf2_kN": 0.045060882,
+      "terminal_displacement_mm": 0.0080233419,
+      "judgment": "The reaction drop is consistent with the staggered mechanical field reading newly committed high damage after Step 1. The audit source and figure support this interpretation. Nevertheless, the approximately 95 percent force reduction illustrates why equilibrium of separate lagged subproblems must not be confused with equilibrium of the final committed state. The remaining Step-2 response demonstrates successful loading continuation on an already highly damaged patch, not spatial crack-front propagation after remeshing."
+    }
+  },
+  "gaps": [
+    {
+      "id": "G0-R1-AUDIT-01",
+      "severity": "BLOCKING",
+      "finding": "The current G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.json still contains the original failed GP stiffness band and incompatible ODB/SDV1 output requirements. The newly demonstrated operator semantics have not been independently reconciled with this contract."
+    },
+    {
+      "id": "G0-R1-AUDIT-02",
+      "severity": "BLOCKING_FOR_FULL_MPC_QUALIFICATION",
+      "finding": "Full-precision residuals at the registered 1e-12 tolerance are reported only for two U3 equations at Step 1. Full precision for the other four mechanical equations and subsequent increments remains unverified."
+    },
+    {
+      "id": "G0-R1-AUDIT-03",
+      "severity": "BLOCKING",
+      "finding": "Committed-state binary and manifest SHA-256 values in the handoff disagree with the actual repository audit and inventory. The manifest has now been independently hashed, but the original binary has not."
+    },
+    {
+      "id": "G0-R1-AUDIT-04",
+      "severity": "BLOCKING",
+      "finding": "The reported energy balance is a fixed-state elastic identity. Actual incremental work-energy accounting and committed-state mechanical equilibrium across the damage commit remain unresolved."
+    },
+    {
+      "id": "G0-R1-AUDIT-05",
+      "severity": "BLOCKING_FOR_INDEPENDENT_REPRODUCIBILITY",
+      "finding": "The commit-pinned solve-evidence directory contains the audit summaries, scheduler record, execution record, manifest and energy CSV, but not the raw DAT, MSG, STA, committed-state binary or ODB extraction consumed by the audit script. The artifact hash inventory cannot substitute for those artifacts. The audit has not been independently executed against the original numerical inputs."
+    },
+    {
+      "id": "G0-R1-AUDIT-06",
+      "severity": "DOCUMENTATION_CORRECTION",
+      "finding": "The handoff reports maximum DAT-to-ODB RF2 difference of 2.47e-8 kN, whereas the pinned audit JSON reports 1.1413116451919336e-8 kN. Use the actual audited value. Also disclose that the audit found five DAT warnings and zero matching per-increment commit-audit lines; absence of parsed lines must not be interpreted as measured zero violations."
+    }
+  ],
+  "qualification_status": {
+    "stage1_native_datacheck": "ACCEPTED_WITHIN_ARCHIVED_EXECUTION_EVIDENCE_SCOPE",
+    "stage2_native_solver_completion": "ACCEPTED",
+    "prescribed_damage_initialization": "ACCEPTED_WITHIN_IMPLEMENTED_OPERATOR_SCOPE",
+    "single_level_FIX13_hanging_node_compatibility": "PARTIALLY_QUALIFIED",
+    "operative_damage_obstacle": "SUPPORTED_BY_NATIVE_PATCH_EVIDENCE",
+    "zero_healing_irreversibility": "PASS_REPORTED_PATCH_MEASUREMENTS",
+    "committed_history_provenance": "RECONCILIATION_REQUIRED",
+    "separate_staggered_equilibrium": "SUPPORTED_BY_NATIVE_PATCH_EVIDENCE",
+    "fully_committed_coupled_equilibrium": "UNVERIFIED",
+    "incremental_work_energy_balance": "UNVERIFIED",
+    "restart_parity": "UNVERIFIED",
+    "repeated_multilevel_refinement": "NOT_QUALIFIED",
+    "gate_g0_r1_overall": "NOT_YET_ACCEPTED",
+    "method_c_completion": "NOT_ACHIEVED"
+  },
+  "p0_case1_direction": {
+    "offline_package_preparation": "AUTHORIZED",
+    "exact_hash_execution_release": "NOT_AUTHORIZED",
+    "package": "PK_C1_C00_EXP5R1_DONOR",
+    "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "geometry": "Canonical Case 1 straight edge-notched 1 mm by 1 mm plate with original 0.5 mm slit at y=0.5 mm, without an additional hole. Recover and preserve the canonical benchmark geometry, material parameters, loading and boundary conditions from the registered Case 1 source.",
+    "required_output": [
+      "Physical-node DAT output U1,U2,U3 at FREQ=5 for routine visualization and extraction.",
+      "Complete accepted-increment damage and committed-history evidence through a compact authenticated numerical audit or equivalent output channel. FREQ=5 alone cannot certify zero healing between sampled increments.",
+      "Reference-point mechanical output restricted to active DOFs.",
+      "No UR3 output request and no N_RP DOF-1 warning in the eventual qualified native datacheck.",
+      "Independent distinction between element-average SDV1 and reconstructed bilinear Gauss-point phase field.",
+      "Exact accepted donor checkpoint identity and committed-state snapshot."
+    ],
+    "controller_scope": "Minimal isolated candidate binding only. No live controller deployment during this operation.",
+    "rationale": "P0 package construction can proceed alongside the offline evidence corrections because the remaining review issues do not require stopping productive package preparation. The draft must not become executable through an implied or inherited authorization."
+  },
+  "preservation_requirements": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v5_r1_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "protected_jobs": [
+      "1424916",
+      "1429182.mmaster02"
+    ],
+    "preserve_rc03_r3_datacheck": "1429183.mmaster02",
+    "preserve_consumed_reservations": [
+      "RES-M1G0-EXP5-PATCH-DC-0001",
+      "RES-M1G0-EXP5R1-PATCH-DC-0001",
+      "RES-M1G0-EXP5R1-PATCH-SOLVE-0001"
+    ],
+    "preserve_other_assets": [
+      "B45K_V6",
+      "RC03_V4_R3",
+      "F1852",
+      "FIX-13",
+      "Existing native and offline physical acceptance thresholds",
+      "Original G0 and G0 R1 execution artifacts"
+    ],
+    "scheduler_status_limitation": "Current status of B45K and other protected jobs is reported by the handoff, not independently queried from the live cluster.",
+    "new_pbs_submissions_authorized": 0,
+    "automatic_retries_authorized": 0,
+    "live_controller_deployment_authorized": false,
+    "production_uel_modification_authorized": false
+  },
+  "next_instruction_to_antigravity": "Execute CBV2-G0-R1-AUDIT-CLOSEOUT as one bounded offline operation, while preparing the non-executable P0 Case 1 C00 EXP_V5_R1 donor draft in parallel. First, recover and publish the existing genuine 1429277 numerical artifacts required by audit_g0_r1_1429277_seven_groups.py: DAT, MSG, STA, committed-state binary, obstacle input, exact executed deck and lossless available ODB extraction, together with a source manifest and recomputed hashes. Preserve the native job identities and original evidence. Second, reconcile all G0-R1-AUDIT-01 through AUDIT-06 findings: retain the original failed GP stiffness result, establish an independently reproducible UEL-consistent stiffness reference using the actual discrete degradation operator, correct the SDV1 versus bilinear GP measurement semantics, explicitly qualify the full-precision MPC evidence scope, authenticate committed-state history, and replace the mislabelled work-energy metric with genuine incremental energy accounting. Quantify the difference between lagged mechanical equilibrium and equilibrium using newly committed damage at Step 1. Do not silently relax any physical threshold or manufacture absent precision. Third, rerun the seven-group audit offline against the recovered genuine artifacts and publish corrected machine-readable results and figure, including explicit FAIL or MISSING classifications where qualification is impossible. Fourth, prepare PK_C1_C00_EXP5R1_DONOR using the canonical straight-notch Case 1 geometry, unchanged EXP_V5_R1 source, valid physical-node U1/U2/U3 requests, active reference-point DOFs, complete irreversibility instrumentation and minimal isolated controller candidate binding. Publish its exact deck, UEL, mesh, manifest, proposed command, resource bounds, reservation identity, expected donor checkpoint acceptance criteria and controller candidate hashes. The draft must remain non-executable pending independent review. Completion requires commit-pinned reproducible evidence for the corrected G0 audit and a complete exact-hash P0 preparation package. Use existing artifacts and local offline calculations only; zero PBS submissions, zero native retries, zero live deployments, zero modifications to the frozen production UEL or EXP_V5_R1, and no interference with protected or running jobs. If any required native evidence cannot be recovered, report the exact missing artifact and the smallest separately reviewable experiment required to obtain it. Return one combined independent-review handoff containing the corrected G0 qualification and P0 execution-readiness request.",
+  "instruction": "Proceed with offline G0 evidence reconciliation and parallel non-executable P0 Case 1 preparation only. Do not rerun the successful G0 native job merely to repair reporting issues. Do not submit P0 until its exact bounded execution package has been independently reviewed.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The native patch strongly supports EXP_V5_R1 initialization and obstacle corrections, but full MPC qualification, authenticated committed history, genuine incremental energy balance and final committed-state equilibrium require evidence reconciliation before releasing the first cracked-plate donor.",
+    "expected_numerical_result": "A reproducible corrected seven-group audit of existing native job 1429277 and an exact-hash non-executable P0 Case 1 donor package, with unchanged acceptance thresholds and explicit classification of remaining missing evidence.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

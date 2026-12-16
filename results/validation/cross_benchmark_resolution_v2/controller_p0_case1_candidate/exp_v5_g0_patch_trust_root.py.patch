@@ -1,0 +1,191 @@
+--- a/scripts/hpc/exp_v5_g0_patch_trust_root.py
++++ b/scripts/hpc/exp_v5_g0_patch_trust_root.py
+@@ -29,6 +29,8 @@
+ G0_SOLVE_CONTRACT_ID = "EXP_V5_G0_PATCH_SOLVE_EXACT_BINDING_V1"
+ G0_R1_DC_CONTRACT_ID = "EXP_V5_R1_G0_PATCH_DC_EXACT_BINDING_V1"
+ G0_R1_SOLVE_CONTRACT_ID = "EXP_V5_R1_G0_PATCH_SOLVE_EXACT_BINDING_V1"
++P0_C1_R1_DC_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_DC_EXACT_BINDING_V1"
++P0_C1_R1_SOLVE_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_SOLVE_EXACT_BINDING_V1"
+ 
+ EXP_V5_FILENAME = "f42_mixed_uel_committed_obstacle_exp_v5.for"
+ EXP_V5_UEL_SHA = "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D"
+@@ -180,6 +182,79 @@
+         "predecessor_contract_id": G0_R1_DC_CONTRACT_ID,
+         "abaqus_mode_flag": "interactive",
+     },
++    P0_C1_R1_DC_CONTRACT_ID: {
++        "contract_id": P0_C1_R1_DC_CONTRACT_ID,
++        "manifest_sha256": "C4CE15A09671DAC286667B338401B16420842DEC8D07CFA303853FDF17605C61",
++        "technical_stage": "P0_CASE1_C00_EXP5R1_ADMISSIBLE_DONOR",
++        "campaign_id": "CROSSBENCH_EXP_V5_R1_P0_CASE1",
++        "stage": 1,
++        "stage_kind": "HOLD_DATACHECK",
++        "job": "PK_C1_C00_EXP5R1_DONOR_DC",
++        "job_kind": "DATACHECK",
++        "execution_mode": "DATACHECK",
++        "operation": "P0_C1_C00_EXP5R1_DONOR_DC",
++        "attempt_id": "P0-C1-C00-EXP5R1-DC-0001",
++        "auth_id": "P0-C1-C00-EXP5R1-DC-AUTH-0001",
++        "reservation_id": "RES-M1P0-C1-C00-EXP5R1-DC-0001",
++        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_dc",
++        "pbs": "submit_PK_C1_C00_EXP5R1_DONOR_DC.pbs",
++        "pbs_sha256": "BC8E6CEF697DD4711287A3121AC84BF3D417E24D79DCCFE8B8193EFFC8DA476F",
++        "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_dc/submit_PK_C1_C00_EXP5R1_DONOR_DC.pbs"',
++        "cb_exec_mode_sha256": "2A4B80A67A15FEA3678C6C00A40B8C68A77D36CFF43E3FADB8D7EDEC98C7059F",
++        "cb_attempt_auth_sha256": "C4D3E409442889A87C68FD1000774D3177BB3E3295D090BCE58A06832D6667BD",
++        "uel_filename": EXP_V5_R1_FILENAME,
++        "uel_sha256": EXP_V5_R1_UEL_SHA,
++        "uel_anchor_sha256": EXP_V5_R1_ANCHOR_SHA,
++        "deck_filename": "PK_C1_C00_EXP5R1_DONOR.inp",
++        "deck_sha256": "DB80981EC006F94F91AB67672806BA66A1D87E5D3F88BED516CFE5B6A24D103E",
++        "deck_heading": "EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR",
++        "mesh_sha256": "9F983914FB4026A3FE62D04E1F46D2846353E7DE38433CF6FFCFFF4247D0A8F0",
++        "d_lb_digest": "EFBF2E29EC1089B9",
++        "conn_digest": "BC3A71AE5B72C41A",
++        "nphys": 2906,
++        "nnode": 2988,
++        "walltime_hours": 1,
++        "obst_txt_sha256": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
++        "attempt_prefix": "pk_c1_c00_exp5r1_donor_dc_",
++        "abaqus_mode_flag": "datacheck",
++    },
++    P0_C1_R1_SOLVE_CONTRACT_ID: {
++        "contract_id": P0_C1_R1_SOLVE_CONTRACT_ID,
++        "manifest_sha256": "A26B923D75C08D5D170BFC44EB3EA3B0144478AFAE33B13EC5FB4D0F624EB942",
++        "technical_stage": "P0_CASE1_C00_EXP5R1_ADMISSIBLE_DONOR",
++        "campaign_id": "CROSSBENCH_EXP_V5_R1_P0_CASE1",
++        "stage": 2,
++        "stage_kind": "DONOR_SOLVE",
++        "job": "PK_C1_C00_EXP5R1_DONOR",
++        "job_kind": "SOLVE",
++        "execution_mode": "SOLVE",
++        "operation": "P0_C1_C00_EXP5R1_DONOR_SOLVE",
++        "attempt_id": "P0-C1-C00-EXP5R1-SOLVE-0001",
++        "auth_id": "P0-C1-C00-EXP5R1-SOLVE-AUTH-0001",
++        "reservation_id": "RES-M1P0-C1-C00-EXP5R1-SOLVE-0001",
++        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_solve",
++        "pbs": "submit_PK_C1_C00_EXP5R1_DONOR.pbs",
++        "pbs_sha256": "F605C16E237E7C54065A314DFF79A1C592C008C3A7338A7DD5462F329E7A736E",
++        "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_solve/submit_PK_C1_C00_EXP5R1_DONOR.pbs"',
++        "cb_exec_mode_sha256": "76C4DAA274219C90EF5C81349D3E638BBC6137F89865550AFEC9AA49545D5D06",
++        "cb_attempt_auth_sha256": "EEC799C924611E966FE30C17DBB1503B1F60990FEE28F209A3BA2B9272234481",
++        "uel_filename": EXP_V5_R1_FILENAME,
++        "uel_sha256": EXP_V5_R1_UEL_SHA,
++        "uel_anchor_sha256": EXP_V5_R1_ANCHOR_SHA,
++        "deck_filename": "PK_C1_C00_EXP5R1_DONOR.inp",
++        "deck_sha256": "DB80981EC006F94F91AB67672806BA66A1D87E5D3F88BED516CFE5B6A24D103E",
++        "deck_heading": "EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR",
++        "mesh_sha256": "9F983914FB4026A3FE62D04E1F46D2846353E7DE38433CF6FFCFFF4247D0A8F0",
++        "d_lb_digest": "EFBF2E29EC1089B9",
++        "conn_digest": "BC3A71AE5B72C41A",
++        "nphys": 2906,
++        "nnode": 2988,
++        "walltime_hours": 2,
++        "obst_txt_sha256": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
++        "predecessor_job": "PK_C1_C00_EXP5R1_DONOR_DC",
++        "predecessor_contract_id": P0_C1_R1_DC_CONTRACT_ID,
++        "abaqus_mode_flag": "interactive",
++    },
+ }
+ 
+ _HEX64 = re.compile(r"^[0-9A-Fa-f]{64}$")
+@@ -235,21 +310,30 @@
+     return dict(G0_PROFILES[cid])
+ 
+ 
+-def _validate_obstacle_contents(obst_txt: str, expected_anchor_sha: str = EXP_V5_ANCHOR_SHA) -> None:
++def _validate_obstacle_contents(
++    obst_txt: str,
++    expected_anchor_sha: str = EXP_V5_ANCHOR_SHA,
++    *,
++    nphys: int = G0_NPHYS,
++    nnode: int = G0_NNODE,
++    mesh_sha: str = G0_MESH_SHA,
++    dlb_digest: str = G0_DLB_DIGEST,
++    conn_digest: str = G0_CONN_DIGEST,
++) -> None:
+     lines = [ln.strip() for ln in obst_txt.splitlines() if ln.strip()]
+     _req(lines and lines[0] == "A6OBSTACLE v1", "cb_obstacle_v1 header mismatch")
+     _req(f"uel_anchor={expected_anchor_sha}" in lines, "cb_obstacle_v1 uel_anchor mismatch")
+-    _req(f"nphys={G0_NPHYS}" in lines and f"nnode={G0_NNODE}" in lines, "cb_obstacle_v1 nphys/nnode mismatch")
+-    _req(f"mesh_sha256={G0_MESH_SHA}" in lines, "cb_obstacle_v1 mesh_sha256 mismatch")
+-    _req(f"d_lb_digest={G0_DLB_DIGEST}" in lines and f"conn_digest={G0_CONN_DIGEST}" in lines,
++    _req(f"nphys={nphys}" in lines and f"nnode={nnode}" in lines, "cb_obstacle_v1 nphys/nnode mismatch")
++    _req(f"mesh_sha256={mesh_sha}" in lines, "cb_obstacle_v1 mesh_sha256 mismatch")
++    _req(f"d_lb_digest={dlb_digest}" in lines and f"conn_digest={conn_digest}" in lines,
+          "cb_obstacle_v1 d_lb/conn digest mismatch")
+     try:
+         i_lb0, i_lb1 = lines.index("BEGIND_LB"), lines.index("ENDOFD_LB")
+         i_c0, i_c1 = lines.index("BEGINCONN"), lines.index("ENDOFCONN")
+     except ValueError as exc:
+         raise ValueError("cb_obstacle_v1 missing BEGIND_LB/BEGINCONN delimiters") from exc
+-    _req(i_lb1 - i_lb0 - 1 == G0_NNODE, f"cb_obstacle_v1 must declare {G0_NNODE} D_LB nodes")
+-    _req(i_c1 - i_c0 - 1 == G0_NPHYS, f"cb_obstacle_v1 must declare {G0_NPHYS} CONN elements")
++    _req(i_lb1 - i_lb0 - 1 == nnode, f"cb_obstacle_v1 must declare {nnode} D_LB nodes")
++    _req(i_c1 - i_c0 - 1 == nphys, f"cb_obstacle_v1 must declare {nphys} CONN elements")
+ 
+ 
+ def validate_g0_manifest(batch: dict, files: dict, job: dict, manifest_path: Path) -> dict:
+@@ -257,8 +341,14 @@
+     _req(_sha256_upper(manifest_path) == prof["manifest_sha256"],
+          f"EXP_V5 G0 manifest SHA-256 not pinned ({prof['contract_id']})")
+     _req(batch.get("adapter") == G0_ADAPTER, "EXP_V5 G0 adapter required")
+-    _req(batch.get("technical_stage") == G0_TECHNICAL_STAGE, "EXP_V5 G0 technical_stage mismatch")
+-    _req(batch.get("campaign_id") == G0_CAMPAIGN, "EXP_V5 G0 campaign_id mismatch")
++    exp_stage = prof.get("technical_stage", G0_TECHNICAL_STAGE)
++    exp_camp = prof.get("campaign_id", G0_CAMPAIGN)
++    exp_mesh = prof.get("mesh_sha256", G0_MESH_SHA)
++    exp_nphys = int(prof.get("nphys", G0_NPHYS))
++    exp_nnode = int(prof.get("nnode", G0_NNODE))
++    exp_wall_h = int(prof.get("walltime_hours", 1))
++    _req(batch.get("technical_stage") == exp_stage, "EXP_V5 G0 technical_stage mismatch")
++    _req(batch.get("campaign_id") == exp_camp, "EXP_V5 G0 campaign_id mismatch")
+     _req(batch.get("operation_id") == prof["operation"], "EXP_V5 G0 operation_id mismatch")
+     _req(batch.get("stage") == prof["stage"] and batch.get("stage_kind") == prof["stage_kind"],
+          "EXP_V5 G0 stage mismatch")
+@@ -270,8 +360,8 @@
+     _req(str(batch.get("uel_content_anchor_sha256") or "").upper() == prof["uel_anchor_sha256"],
+          "EXP_V5 G0 uel_content_anchor_sha256 mismatch")
+     _req(str(batch.get("launched_deck_sha256") or "").upper() == prof["deck_sha256"], "EXP_V5 G0 deck sha256 mismatch")
+-    _req(str(batch.get("canonical_mesh_sha256") or "").upper() == G0_MESH_SHA, "EXP_V5 G0 mesh sha256 mismatch")
+-    _req(int(batch.get("nphys", -1)) == G0_NPHYS and int(batch.get("nnode", -1)) == G0_NNODE,
++    _req(str(batch.get("canonical_mesh_sha256") or "").upper() == exp_mesh, "EXP_V5 G0 mesh sha256 mismatch")
++    _req(int(batch.get("nphys", -1)) == exp_nphys and int(batch.get("nnode", -1)) == exp_nnode,
+          "EXP_V5 G0 nphys/nnode mismatch")
+     _req(batch.get("schema") == G0_SCHEMA and int(batch.get("marker_bytes", -1)) == G0_MARKER_BYTES,
+          "EXP_V5 G0 ABI mismatch")
+@@ -285,7 +375,7 @@
+          and job.get("pbs") == prof["pbs"],
+          "EXP_V5 G0 job definition mismatch")
+     _req(job.get("command") == prof["command"], "EXP_V5 G0 exact qsub command mismatch")
+-    _req(job.get("cpus") == 1 and job.get("memory_gb") == 16 and job.get("walltime_hours") == 1
++    _req(job.get("cpus") == 1 and job.get("memory_gb") == 16 and job.get("walltime_hours") == exp_wall_h
+          and job.get("execution") == "single-rank serial"
+          and job.get("queue") == "entry_imfdfkmq"
+          and job.get("mpi", False) is False and job.get("smp", False) is False,
+@@ -316,7 +406,15 @@
+         _req(_sha256_upper(mdir / f"{stem}.txt") == (mdir / f"{stem}.sha256").read_text(encoding="ascii").strip().upper(),
+              f"G0 sidecar digest mismatch for {stem}")
+ 
+-    _validate_obstacle_contents((mdir / "cb_obstacle_v1.txt").read_text(encoding="ascii"), prof["uel_anchor_sha256"])
++    _validate_obstacle_contents(
++        (mdir / "cb_obstacle_v1.txt").read_text(encoding="ascii"),
++        prof["uel_anchor_sha256"],
++        nphys=exp_nphys,
++        nnode=exp_nnode,
++        mesh_sha=exp_mesh,
++        dlb_digest=prof.get("d_lb_digest", G0_DLB_DIGEST),
++        conn_digest=prof.get("conn_digest", G0_CONN_DIGEST),
++    )
+     exec_txt = (mdir / "cb_exec_mode_v3.txt").read_text(encoding="ascii")
+     auth_txt = (mdir / "cb_attempt_auth_v1.txt").read_text(encoding="ascii")
+     _req(f"\njob={prof['job']}\n" in exec_txt, f"cb_exec_mode_v3 job does not match {prof['job']}")
+@@ -331,7 +429,7 @@
+     pbs_txt = pbs_path.read_text(encoding="utf-8")
+     for req_line in (
+         "#PBS -l select=1:ncpus=1:mem=16gb",
+-        "#PBS -l walltime=01:00:00",
++        f"#PBS -l walltime={exp_wall_h:02d}:00:00",
+         "#PBS -q entry_imfdfkmq",
+         "#PBS -r n",
+         f'--reservation-id "{prof["reservation_id"]}"',

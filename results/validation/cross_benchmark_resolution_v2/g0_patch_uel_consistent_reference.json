@@ -1,0 +1,165 @@
+{
+  "schema": "G0_PK_EXP5R1_PATCH_EQ_Q1_UEL_CONSISTENT_REFERENCE_V1",
+  "implemented_uel_source": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+  "implemented_uel_lines": "lines 1006-1007 (JTYPE=2 D_VAL=SV_PHASE_COMMITTED(PHYSIDX), DEG=(1-D_VAL)^2+k) and 4749-4756 (SV_PHASE_COMMITTED(K)=mean(D_LB_N(CONN(K,1..4))))",
+  "uel_consistent_degraded_kinc1_reference": {
+    "degraded": true,
+    "operator": "UEL_ELEMENT_CENTROID_D_AVG (f42_mixed_uel JTYPE=2 lines 1006-1007 & 4749-4756)",
+    "u2_hold_mm": 0.002,
+    "rf2_kN": 0.23779601543562595,
+    "elastic_energy_kNmm": 0.0002377960154356259,
+    "fixed_stiffness_half_rf2_u2_kNmm": 0.00023779601543562595,
+    "elastic_identity_diff_kNmm": 5.421010862427522e-20,
+    "free_mech_res_inf_kN": 7.632783294297951e-17,
+    "element_jensen_breakdown": [
+      {
+        "eid": 1,
+        "nodal_d": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "d_avg_uel": 0.5,
+        "g_uel_centroid": 0.2500001,
+        "mean_g_gp_bilinear": 0.2500001,
+        "jensen_excess_g": 0.0
+      },
+      {
+        "eid": 2,
+        "nodal_d": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "d_avg_uel": 0.5,
+        "g_uel_centroid": 0.2500001,
+        "mean_g_gp_bilinear": 0.2500001,
+        "jensen_excess_g": 0.0
+      },
+      {
+        "eid": 3,
+        "nodal_d": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "d_avg_uel": 0.5,
+        "g_uel_centroid": 0.2500001,
+        "mean_g_gp_bilinear": 0.2500001,
+        "jensen_excess_g": 0.0
+      },
+      {
+        "eid": 4,
+        "nodal_d": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "d_avg_uel": 0.5,
+        "g_uel_centroid": 0.2500001,
+        "mean_g_gp_bilinear": 0.2500001,
+        "jensen_excess_g": 0.0
+      },
+      {
+        "eid": 5,
+        "nodal_d": [
+          0.5,
+          0.25,
+          0.25,
+          0.5
+        ],
+        "d_avg_uel": 0.375,
+        "g_uel_centroid": 0.3906251,
+        "mean_g_gp_bilinear": 0.3958334333333333,
+        "jensen_excess_g": 0.005208333333333315
+      },
+      {
+        "eid": 6,
+        "nodal_d": [
+          0.25,
+          0.0,
+          0.0,
+          0.25
+        ],
+        "d_avg_uel": 0.125,
+        "g_uel_centroid": 0.7656251,
+        "mean_g_gp_bilinear": 0.7708334333333333,
+        "jensen_excess_g": 0.00520833333333337
+      },
+      {
+        "eid": 7,
+        "nodal_d": [
+          0.25,
+          0.0,
+          0.0,
+          0.25
+        ],
+        "d_avg_uel": 0.125,
+        "g_uel_centroid": 0.7656251,
+        "mean_g_gp_bilinear": 0.7708334333333333,
+        "jensen_excess_g": 0.00520833333333337
+      },
+      {
+        "eid": 8,
+        "nodal_d": [
+          0.5,
+          0.25,
+          0.25,
+          0.5
+        ],
+        "d_avg_uel": 0.375,
+        "g_uel_centroid": 0.3906251,
+        "mean_g_gp_bilinear": 0.3958334333333333,
+        "jensen_excess_g": 0.005208333333333315
+      },
+      {
+        "eid": 9,
+        "nodal_d": [
+          0.5,
+          0.5,
+          0.0,
+          0.0
+        ],
+        "d_avg_uel": 0.25,
+        "g_uel_centroid": 0.5625001,
+        "mean_g_gp_bilinear": 0.5833334333333333,
+        "jensen_excess_g": 0.02083333333333337
+      },
+      {
+        "eid": 10,
+        "nodal_d": [
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "d_avg_uel": 0.125,
+        "g_uel_centroid": 0.7656251,
+        "mean_g_gp_bilinear": 0.7777778777777778,
+        "jensen_excess_g": 0.012152777777777901
+      }
+    ]
+  },
+  "uel_consistent_acceptance_band_1pct_kN": [
+    0.2354180552812697,
+    0.2401739755899822
+  ],
+  "preserved_historical_gp_interpolated_reference": {
+    "source_file": "results/validation/cross_benchmark_resolution_v2/g0_patch_reference.json",
+    "rf2_kN": 0.24281210812125065,
+    "original_1pct_band_kN": [
+      0.24038398704003813,
+      0.24524022920246316
+    ],
+    "uel_vs_gp_offset_percent": -2.0658330115563506,
+    "gp_above_uel_percent": 2.109409897569381,
+    "status_against_native_1429277": "FAILED_HISTORICAL_BAND_PRESERVED_DUE_TO_OFFLINE_GP_VS_UEL_CENTROID_MISMATCH"
+  },
+  "uncracked_d0_counter_reference_rf2_kN": 0.4857441361603714,
+  "uncracked_above_uel_consistent_percent": 104.26924953747503,
+  "tolerance_unchanged_note": "Preserves the exact +-1.0% stiffness verification tolerance (never silently relaxed to +-5.0%)."
+}
