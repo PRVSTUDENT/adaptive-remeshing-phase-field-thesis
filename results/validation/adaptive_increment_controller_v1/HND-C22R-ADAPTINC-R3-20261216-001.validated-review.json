@@ -1,0 +1,712 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ADAPTINC-R3-20261216-001",
+  "task_id": "METHOD_C_ADAPTIVE_INCREMENT_CONTROLLER_EXPERIMENT_V1_R3",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "reviewed_commit": "f1f98ae2e17fd7b1c7b0f424686d511c435cedef",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "R3 represents substantial and scientifically meaningful progress over R2. Independent retrieval of the commit-pinned implementation, numerical diagnostic, state snapshots, native restart package, benchmark package manifests and regression report corroborates several important corrections. The 71-step Case 1 offline donor ancestry satisfies the registered numerical acceptance thresholds according to the retrieved records. Generalized MPC reaction recovery resolves the previously reported global reaction imbalance. Nevertheless, the fixed-displacement receiver remains physically inadmissible, the parent-child stiffness attribution contains a directly verified implementation defect, and the native evidence parser does not yet provide adequate fail-closed acceptance. The three Stage-1 DATACHECK packages are legitimate preparation artifacts but cannot receive unconditional execution release. No successful Lane B remesh-and-continue cycle, native restart parity or generalized adaptive increment advantage has been established.",
+  "independent_verification": {
+    "commit_retrieval": "DIRECTLY_VERIFIED",
+    "commit_exists": true,
+    "commit_title": "Method C Lane B R3: close R2-GAP-01..08, add native EXP_V5_R1 driver, G0 restart parity, Case 2 & 7-hole Case 4 packages (34/34 OK)",
+    "branch_tip_independently_verified": false,
+    "canonical_policy_content_retrieved": true,
+    "canonical_policy_version": 21,
+    "canonical_hashes_independently_recomputed": false,
+    "complete_artifact_hash_manifest_recomputed": false,
+    "independent_regression_execution": false,
+    "independent_offline_solver_replay": false,
+    "independent_native_abaqus_execution": false,
+    "independent_live_scheduler_access": false,
+    "figure_pixels_independently_inspected": false,
+    "verification_scope": "Commit-pinned source and JSON retrieval, direct source inspection, cross-artifact consistency checks, and independent arithmetic reduction of the 71 recorded accepted donor advances.",
+    "evidence_classification_note": "DIRECTLY_VERIFIED applies to retrieved artifact contents and independently performed source-level or arithmetic checks. It does not imply independent reproduction of the underlying numerical simulation."
+  },
+  "workstream_decisions": {
+    "workstream_1_r3_offline_controller": {
+      "decision": "REJECT",
+      "accepted_subcomponents": [
+        "Strict donor ancestry acceptance as recorded in the retrieved diagnostic.",
+        "Generalized constrained reaction recovery using T_u transpose times f_full.",
+        "Explicit rejection and rollback of the inadmissible receiver.",
+        "Exclusion of discarded subdivision branches from accepted external-work integration.",
+        "Separation of pre-trial and post-commit damage obstacles in the offline acceptance pathway."
+      ],
+      "remaining_blockers": [
+        "Incorrect parent-child classification in the stiffness attribution implementation.",
+        "No successful fixed-load receiver acceptance.",
+        "No forward advance after a genuine remesh.",
+        "Exact R1 terminal-state replay remains missing.",
+        "Independent snapshot fingerprint reconstruction and complete solver replay remain outstanding."
+      ]
+    },
+    "workstream_2_native_restart_parity": {
+      "decision": "REJECT",
+      "package": "G0_exp5_r1_restart_parity_v1",
+      "stage_1_datacheck": "CONDITIONALLY_REVIEWABLE_NOT_RELEASED",
+      "stage_2_solve": "BLOCKED",
+      "restart_parity": "UNQUALIFIED",
+      "reason": "The package has a credible predecessor and restart-cutoff definition, but authenticated predecessor-file binding, guarded execution registration, native evidence acceptance and an actual matched-path restart-parity comparison remain outstanding."
+    },
+    "workstream_3_case2": {
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "package": "P1_case2_c00_exp5_r1_donor",
+      "stage_1_datacheck": "PREPARED_NOT_RELEASED",
+      "stage_2_solve": "BLOCKED",
+      "physical_donor_qualification": "MISSING",
+      "reason": "The FIX-13 certificate concerns prescribed synthetic seed fields rather than an admissible Case 2 fracture donor. Native deck provenance and execution registration require additional verification."
+    },
+    "workstream_3_canonical_sevenhole_case4": {
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "package": "P2_case4_exp5_r1_seven_hole",
+      "stage_1_datacheck": "PREPARED_NOT_RELEASED",
+      "stage_2_solve": "BLOCKED",
+      "physical_donor_qualification": "MISSING",
+      "reason": "The intended canonical seven-hole source is correctly identified in the retrieved build artifact. The synthetic multifront geometry check is useful but does not demonstrate physical donor qualification, crack-path accuracy or native adaptive continuation."
+    }
+  },
+  "workstream_1_numerical_audit": {
+    "regression_report": {
+      "evidence_status": "DIRECTLY_VERIFIED_REPORT_CONTENT",
+      "tests_run": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "independently_reexecuted": false,
+      "interpretation": "The report establishes the submitted software-test result, not independent numerical reproduction or physical qualification."
+    },
+    "strict_case1_donor": {
+      "evidence_status": "DIRECTLY_VERIFIED_RECORDED_METRICS",
+      "accepted_advances": 71,
+      "rejected_load_trials": 2,
+      "u2_mm": 0.007798522949218752,
+      "nodal_d_max": 0.5036953219360618,
+      "element_mean_d_max": 0.3188645711665176,
+      "preceding_accepted_nodal_d_max": 0.4933717498374473,
+      "reaction_kN": 0.9832859535074072,
+      "elements": 2906,
+      "physical_nodes": 2988,
+      "elastic_energy_kNmm": 0.0038340890370360033,
+      "fracture_energy_kNmm": 0.00020442581324711195,
+      "donor_sha256_reported": "E07200A2E3ADB863ADD3952ABB15898DD907F1A77D0CD7E03567A2EB68A33A43",
+      "classification": "NUMERICALLY_ADMISSIBLE_RECORDED_OFFLINE_DONOR",
+      "native_donor_equivalence": "NOT_ESTABLISHED"
+    },
+    "independent_ancestry_record_reduction": {
+      "records_inspected": 71,
+      "maximum_energy_defect_kNmm": 9.997425728357223e-8,
+      "energy_defect_limit_kNmm": 1e-7,
+      "maximum_mechanical_free_residual_kN": 4.884981308350689e-15,
+      "mechanical_limit_kN": 1e-7,
+      "maximum_phase_kkt_residual_kNmm": 9.872805406026123e-9,
+      "phase_kkt_limit_kNmm": 1e-6,
+      "maximum_generalized_reaction_imbalance_kN": 6.017408793468348e-14,
+      "reaction_imbalance_limit_kN": 1e-7,
+      "minimum_pointwise_damage_change": 0.0,
+      "minimum_pointwise_history_change": 0.0,
+      "minimum_lower_bound_slack": 0.0,
+      "maximum_upper_bound_excess": -0.4963046780639382,
+      "all_records_identify_pre_trial_obstacle": true,
+      "recorded_threshold_result": "PASS",
+      "qualification_note": "The full ancestry maximum reaction imbalance is 6.0174e-14 kN, slightly larger than the handoff's 5.1e-14 kN shorthand for selected states, but still many orders of magnitude below the registered threshold. The maximum energy defect lies only approximately 0.0257 percent below its limit; this is a pass, not evidence of a generous numerical margin."
+    },
+    "fix13_receiver_transfer": {
+      "elements_before": 2906,
+      "elements_after": 3035,
+      "nodes_before": 2988,
+      "nodes_after": 3137,
+      "marked_parents": 43,
+      "hanging_ties": 31,
+      "certified_area_fraction": 1.0,
+      "maximum_absolute_damage_prolongation_difference": 5.551115123125783e-17,
+      "raw_transferred_mechanical_residual_kN": 0.029153997015742228,
+      "raw_transferred_phase_kkt_residual_kNmm": 6.510643701523647e-6,
+      "raw_transferred_generalized_reaction_imbalance_kN": 0.001667921940904038,
+      "raw_transferred_max_pos_m_minus_h": 0.02766745363461426,
+      "interpretation": "Exact continuum damage preservation is supported by the recorded certificate. It does not preserve mechanical equilibrium, history consistency or the discrete constitutive response automatically."
+    },
+    "fixed_damage_mechanical_probe": {
+      "evidence_status": "DIRECTLY_VERIFIED_RECORDED_METRICS",
+      "reaction_kN": 0.976069747686663,
+      "reaction_change_percent": -0.733886800172811,
+      "generalized_reaction_imbalance_kN": 5.084821452783217e-14,
+      "raw_reaction_imbalance_kN": 0.003068216160561521,
+      "mechanical_residual_kN": 4.3576253716537394e-15,
+      "positive_history_shortfall_gp_count_before_mechanical_solve": 286,
+      "maximum_history_shortfall_before_mechanical_solve": 0.02766745363461426,
+      "maximum_history_shortfall_after_mechanical_solve": 0.34307325685999523,
+      "phase_kkt_with_transferred_history_kNmm": 6.510643701523647e-6,
+      "phase_kkt_with_updated_history_kNmm": 1.5188118815859635e-5,
+      "interpretation": "The fixed-damage mechanical solution is globally equilibrated and preserves force within the continuity tolerance, but the history-driving energy increases substantially. The probe identifies a credible mechanism for subsequent damage localization. It does not isolate a unique root cause."
+    },
+    "failed_fixed_load_reequilibration": {
+      "evidence_status": "DIRECTLY_VERIFIED_RECORDED_METRICS",
+      "u2_mm": 0.007798522949218752,
+      "iterations": 80,
+      "nodal_d_max": 1.0,
+      "element_mean_d_max": 0.9874013245276885,
+      "reaction_top_kN": 0.8379929494842986,
+      "reaction_bottom_kN": -0.8379929494843249,
+      "generalized_reaction_imbalance_kN": 2.631228568361621e-14,
+      "raw_full_vector_reaction_imbalance_kN": 0.002833674205154346,
+      "mechanical_free_residual_kN": 3.552713678800501e-15,
+      "phase_kkt_residual_kNmm": 3.835812076747203e-8,
+      "final_staggered_damage_update": 0.00023390356641461718,
+      "staggered_tolerance": 0.0001,
+      "force_change_percent": -14.776271694398208,
+      "elastic_energy_change_percent": -14.776271694399517,
+      "fracture_energy_change_percent": 211.633834907078,
+      "total_energy_change_percent_independently_calculated": -3.315605611637029,
+      "elastic_energy_kNmm": 0.0032675536239183773,
+      "fracture_energy_kNmm": 0.0006370600013619565,
+      "registered_component_continuity_limit_percent": 5.0,
+      "mechanical_equilibrium_gate": "PASS",
+      "generalized_reaction_balance_gate": "PASS",
+      "recorded_phase_kkt_gate": "PASS",
+      "staggered_convergence_gate": "FAIL",
+      "reaction_continuity_gate": "FAIL",
+      "elastic_energy_continuity_gate": "FAIL",
+      "fracture_energy_continuity_gate": "FAIL",
+      "transaction_result": "REJECTED_AND_REPORTED_ROLLED_BACK",
+      "accepted_remeshes": 0,
+      "forward_advances_after_remesh": 0,
+      "scientific_interpretation": "R3 demonstrates that correcting donor ancestry and generalized reaction accounting does not resolve the fixed-load adaptive continuation failure. The near-zero individual residuals are insufficient to establish converged coupled evolution. The iteration history demonstrates nonconvergence within the prescribed budget and excessive localization, rather than proving mathematical divergence without qualification."
+    }
+  },
+  "r2_gap_closure_review": [
+    {
+      "gap_id": "R2-GAP-01",
+      "status": "CLOSED_AT_RECORDED_OFFLINE_EVIDENCE_LEVEL",
+      "evidence": "The 71 accepted ancestry records were independently reduced against the registered energy, residual, damage and history tolerances. The previous R2 energy-gate exception is not present in the recorded R3 accepted ancestry.",
+      "limitation": "No independent full donor-ramp execution was performed."
+    },
+    {
+      "gap_id": "R2-GAP-02",
+      "status": "CLOSED_FOR_OFFLINE_REACTION_FORMULATION",
+      "evidence": "The source implements generalized reduced reactions using the constraint transformation. The donor, fixed-damage probe and rejected receiver exhibit approximately machine-precision generalized reaction balance.",
+      "limitation": "Native Abaqus RP reactions and constraint-force recovery still require independent parity verification."
+    },
+    {
+      "gap_id": "R2-GAP-03",
+      "status": "CLOSED_AT_SOURCE_REVIEW_LEVEL",
+      "evidence": "The offline solver marks discarded subdivision branches and the controller restricts work integration to accepted substeps belonging to the finally successful pass.",
+      "limitation": "Native evidence records are not yet subject to equally reliable acceptance-path reconstruction."
+    },
+    {
+      "gap_id": "R2-GAP-04",
+      "status": "PARTIALLY_CLOSED",
+      "evidence": "All 71 recorded accepted load advances identify PRE_TRIAL_COMMITTED_D_LB. An explicit adversarial regression for retrospective obstacle masking is present.",
+      "remaining_issue": "The standalone donor summary reports trial_obstacle_provided=false. Therefore that summary is not itself an independent replay of the actual final advance obstacle. The native parser additionally falls back to snapshot obstacle data when no predecessor state is supplied."
+    },
+    {
+      "gap_id": "R2-GAP-05",
+      "status": "OPEN_CONFIRMED_IMPLEMENTATION_DEFECT",
+      "evidence": "The retrieved state snapshot contains 172 Q4_CHILD mappings representing 43 subdivided parent quadrilaterals, 2775 Q4_COPY mappings and 88 T3_COPY mappings. However, the stiffness-attribution routine selects only mappings whose kind equals SPLIT_Q4. Consequently, the retrieved diagnostic reports subdivided_parents_count=0 and an empty top_5_parent_child_stiffness_shifts array.",
+      "source": "results/validation/adaptive_increment_controller_v1/offline_solver_harness.py",
+      "consequence": "The intended parent-child constitutive stiffness comparison silently evaluates no subdivided parents. The reported history shortfalls remain useful, but the stiffness contribution has not been quantified as claimed.",
+      "required_correction_if_authorized": "Use the actual parent-map schema, assert 43 distinct subdivided parents and 172 children for this snapshot, and require a nonempty per-parent stiffness-change audit."
+    },
+    {
+      "gap_id": "R2-GAP-06",
+      "status": "CLOSED_FOR_TRANSPARENT_REPORTING_NOT_FOR_REPLAY",
+      "evidence": "The exact R1 terminal-state replay is explicitly classified MISSING_EXACT_R1_STATE_REPLAY.",
+      "restriction": "Do not represent nearby R3 states as reproduction of the R1 terminal failure."
+    },
+    {
+      "gap_id": "R2-GAP-07",
+      "status": "PARTIALLY_CLOSED",
+      "evidence": "The retrieved R3_CASE1_STATE_SNAPSHOTS.json contains donor, transferred and failed receiver states, including mesh connectivity, coordinates, parent mappings, hanging ties, displacement, damage, history, bounds and scalar response.",
+      "reported_rollback": {
+        "pre_transaction_sha256": "E07200A2E3ADB863ADD3952ABB15898DD907F1A77D0CD7E03567A2EB68A33A43",
+        "post_transaction_sha256": "E07200A2E3ADB863ADD3952ABB15898DD907F1A77D0CD7E03567A2EB68A33A43"
+      },
+      "remaining_issue": "The matching reported hashes were not independently reconstructed from deserialized state data. The snapshots support replay preparation, but full bit-exact replay is not independently established."
+    },
+    {
+      "gap_id": "R2-GAP-08",
+      "status": "PARTIALLY_VERIFIED",
+      "evidence": "Both R3 figure paths occur in the commit and diagnostic manifest. Figure-generation source and numerical source records are available.",
+      "limitation": "The rendered PNG pixels and original image SHA-256 digests were not independently inspected. Visual acceptance remains outstanding."
+    }
+  ],
+  "critical_new_findings": [
+    {
+      "finding_id": "R3-CRITICAL-01",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED",
+      "title": "Silent omission of all subdivided parents in stiffness attribution",
+      "actual_parent_kind": "Q4_CHILD",
+      "implemented_filter": "SPLIT_Q4",
+      "expected_subdivided_parents": 43,
+      "expected_child_elements": 172,
+      "reported_subdivided_parents": 0,
+      "effect": "The diagnostic cannot establish the claimed parent-child stiffness contribution until the filter is corrected and the audit is nonempty."
+    },
+    {
+      "finding_id": "R3-CRITICAL-02",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED_SOURCE",
+      "title": "Native evidence parser can classify incomplete or failed native execution as converged",
+      "source": "results/validation/adaptive_increment_controller_v1/native_abaqus_driver.py",
+      "evidence": "parse_native_evidence_dir_to_trial returns converged=True after finding nonempty STA and ODB records and parsing the last frame. It does not require successful solver termination, an authenticated expected endpoint, matching terminal frame identities or an independently accepted coupled residual result before setting that flag.",
+      "additional_issue": "All nonzero ODB frames are marked accepted and in_final_accepted_pass=True. A missing corresponding STA record can receive an assigned iteration count of one.",
+      "required_gate": "Native convergence and acceptance must depend on authentic completion evidence, exact operation and reservation identity, endpoint validation, chronological frame reconciliation and physical residual gates. A partial ODB must never suffice."
+    },
+    {
+      "finding_id": "R3-CRITICAL-03",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED_SOURCE",
+      "title": "Native snapshot integrity does not yet constitute authenticated evidence binding",
+      "evidence": "The parser reads the receipt and snapshot and reports the IMIX8 digest verification flag, but it does not explicitly reject every failed verification or cross-check all evidence files against one authoritative job, cutoff, manifest and approved endpoint.",
+      "effect": "A valid internal snapshot digest alone cannot establish that the STA, ODB, DAT, energy CSV and committed snapshot describe the same accepted native state."
+    },
+    {
+      "finding_id": "R3-CRITICAL-04",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED_SOURCE",
+      "title": "Native residual reconstruction uses a Case 1-specific offline backend",
+      "evidence": "parse_native_evidence_dir_to_trial instantiates RealStaggeredCase1Backend for residual reconstruction rather than deriving all constitutive and boundary-condition parameters from an authenticated native model specification.",
+      "effect": "Residual agreement for G0, Case 2 or seven-hole Case 4 cannot be presumed without independently checking material constants, length scale, displacement constraints, element integration and history conventions."
+    },
+    {
+      "finding_id": "R3-CRITICAL-05",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED_SOURCE",
+      "title": "Benchmark FIX-13 certificates use synthetic geometry-test fields",
+      "source": "results/validation/adaptive_increment_controller_v1/build_case2_and_canon_case4_exp5r1.py",
+      "evidence": "The adapter test constructs Gaussian damage seeds with amplitude 0.56, zero GP history, an affine displacement field and a marking threshold of 0.15.",
+      "effect": "The reported certified area fraction of 1.0 establishes the submitted synthetic field-prolongation test, not causal F1852 damage-driven refinement from a physically accepted donor.",
+      "restriction": "These seeds must never be reused as physical crack-path forecasts or substituted for the registered F1852 threshold of 0.50."
+    },
+    {
+      "finding_id": "R3-CRITICAL-06",
+      "severity": "MEDIUM",
+      "status": "DIRECTLY_VERIFIED_SOURCE",
+      "title": "Benchmark mesh-quality checks do not establish all claimed geometric guarantees",
+      "evidence": "The builder comment describes verification against elongated and void-bridging elements, but the inspected area calculation uses absolute polygon areas and reports only the minimum area. That calculation alone cannot reject inverted orientation, distorted Jacobians, void bridging or excessive aspect ratios.",
+      "required_evidence": "Preserve and verify signed Jacobian determinants, connectivity, domain coverage, slit separation and hole boundaries. Do not equate positive absolute area with complete mesh-quality certification."
+    },
+    {
+      "finding_id": "R3-CRITICAL-07",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED_SOURCE",
+      "title": "Execution profile registration and manifest command reconciliation remain mandatory",
+      "evidence": "The three retrieved DATACHECK manifests contain command strings invoking Invoke-GuardedSsh.ps1 with qsub. The canonical rules require execution exclusively through scripts/hpc/Invoke-Mode1Execution.ps1. The handoff acknowledges that live profile registration has not been completed.",
+      "restriction": "The manifest command strings must not be executed directly. Any future authorized registration must establish that all submission paths pass through the canonical controller, including once-only accounting and manifest validation."
+    },
+    {
+      "finding_id": "R3-CRITICAL-08",
+      "severity": "MEDIUM",
+      "status": "DIRECTLY_VERIFIED_ARTIFACT",
+      "title": "Transferred-state scalar energy metadata is stale relative to reconstructed energy",
+      "evidence": "The transferred-state top-level elastic energy is 0.0038340890370360033 kN mm, whereas reconstructed elastic energy is 0.0038275610789672834 kN mm. The top-level fracture energy likewise retains the donor value rather than the independently evaluated transferred-state value.",
+      "effect": "Raw transfer energy comparisons must use reconstructed receiver energies or explicitly distinguish inherited bookkeeping fields from evaluated physical quantities."
+    }
+  ],
+  "mechanistic_assessment": {
+    "established_findings": [
+      "The R2 donor energy-ancestry defect is no longer evident in the recorded R3 accepted ramp.",
+      "The large raw reaction imbalance is associated with incomplete reaction recovery under hanging-node constraints and is removed by generalized force accounting.",
+      "The same-load refined receiver develops substantial additional damage despite exact damage prolongation.",
+      "Mechanical equilibration with damage fixed increases the maximum POS_M minus transferred history substantially.",
+      "The receiver still fails the registered continuity and coupled convergence requirements."
+    ],
+    "plausible_mechanisms_not_yet_isolated": [
+      "Resolution-dependent strain redistribution near the pre-existing slit tip.",
+      "Parent-child changes in element-average stiffness degradation.",
+      "Inadequate representation of donor Gauss-point history at refined integration points.",
+      "Interaction between the transferred damage obstacle and the newly resolved driving-energy field.",
+      "The frozen hybrid formulation's lack of a single common variational potential.",
+      "A spatial discretization-induced transition to a different localized equilibrium branch."
+    ],
+    "important_distinction": "The R3 observations support a refined-tip driving-energy amplification mechanism but do not prove that the history mapping alone causes the failure. A physically unstable localization event and a numerical transfer-induced instability have not yet been separated.",
+    "prohibited_shortcuts": [
+      "Suppressing POS_M growth to manufacture continuity.",
+      "Artificially smoothing history without a mathematical and numerical justification.",
+      "Changing the protected constitutive formulation.",
+      "Relaxing the force or energy acceptance thresholds.",
+      "Retrospectively replacing the pre-trial obstacle.",
+      "Accepting the failed receiver because total stored-energy change is within five percent.",
+      "Increasing staggered iterations indiscriminately and declaring the resulting low-force state a successful continuation."
+    ]
+  },
+  "workstream_2_restart_package_audit": {
+    "native_uel_sha256_reported": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "predecessor_job": "1429277.mmaster02",
+    "predecessor_reservation": "RES-M1G0-EXP5R1-PATCH-SOLVE-0001",
+    "predecessor_receipt_content_retrieved": true,
+    "restart_cutoff": {
+      "step": 1,
+      "increment": 1,
+      "step_time": 1.0,
+      "total_time": 1.0,
+      "checkpoint_nodes": 18,
+      "checkpoint_physical_elements": 10,
+      "snapshot_bytes_reported": 1992,
+      "fortran_record_marker_bytes": 4,
+      "hold_displacement_mm": 0.002,
+      "restart_target_displacement_mm": 0.00205,
+      "restart_cutoff_consistency": "SUPPORTED_BY_RETRIEVED_RECEIPT_AND_PREDECESSOR_DECK"
+    },
+    "predecessor_snapshot_sha256_reported": "441EE2AFF6BBBE2E70D97AB6FE61EA7C042CDFD5DDD5BF11298D90B433AFE26E",
+    "predecessor_receipt_sha256_reported": "8FFB44CDCB7173156E37EEA65C1C298EDE6A75A9931EB719FD08EC313B3B912D",
+    "restart_deck": {
+      "restart_read_keyword_present": true,
+      "oldjob_argument_present_in_pbs": true,
+      "execution_mode": "RESTART",
+      "new_step_type": "STATIC",
+      "predecessor_original_second_step_type": "STATIC_RIKS",
+      "interpretation": "The restart cutoff at Step 1 Increment 1 is credible and is distinct from the original predecessor's later Riks terminal state. However, the proposed restart uses a different continuation procedure. A matched uninterrupted STATIC reference is necessary for restart parity."
+    },
+    "remaining_preflight_requirements": [
+      "Independently verify the predecessor receipt and binary snapshot bytes against the registered SHA-256 values.",
+      "Verify existence, integrity and compatibility of every required Abaqus restart file at the protected predecessor directory.",
+      "Confirm the native restart file selected by STEP=1, INC=1 corresponds to the custom committed-state snapshot.",
+      "Bind copied predecessor files to authenticated identities before native launch.",
+      "Confirm attempt authorization identities agree with controller-generated reservation and attempt identities.",
+      "Require the M1_G0_DC_BINDING.json artifact before execution, not merely during post-execution verification.",
+      "Verify native node, element, MPC, history and committed-obstacle consistency at the exact restart cutoff.",
+      "Prepare a matched uninterrupted reference continuation with identical STATIC settings, material data, loads and output extraction.",
+      "Reconcile all execution paths with the canonical live controller."
+    ],
+    "stage_1_success_would_establish": "Native restart deck compatibility and authenticated DATACHECK acceptance only.",
+    "stage_1_success_would_not_establish": [
+      "Successful loading of the custom committed state during a physical continuation.",
+      "Numerically equivalent uninterrupted and restarted solutions.",
+      "Irreversible phase-field propagation.",
+      "Native adaptive increment controller qualification.",
+      "Authorization for EXP-01 through EXP-04."
+    ]
+  },
+  "workstream_3_benchmark_audit": {
+    "case2": {
+      "source_inp": "models/pandey_kumar_mode1/292_method_c_case2/PK_METHOD_C_CASE2_COARSE_JOB1.inp",
+      "source_inp_sha256_reported": "66D241154D4F5055301D58DFD8E971818C01BF998B5DC6D6708178B1E17FB0BD",
+      "coarse_nodes": 3010,
+      "coarse_elements": 2906,
+      "marked_elements": 97,
+      "refined_nodes": 3322,
+      "refined_elements": 3197,
+      "hanging_ties": 42,
+      "certified_area_fraction": 1.0,
+      "minimum_absolute_element_area_mm2": 1.6542765621849148e-5,
+      "max_damage_prolongation_difference": 1.1102230246251565e-16,
+      "certificate_classification": "SYNTHETIC_OFFLINE_ADAPTER_GEOMETRY_TEST",
+      "historical_damage_healing_resolved": false,
+      "required_physical_evidence": "A genuinely solved donor with chronological frame-by-frame damage and history irreversibility, mechanically equilibrated committed states, a causal damage trigger and no prohibited future crack-path seeding."
+    },
+    "canonical_sevenhole_case4": {
+      "source_inp": "models/pandey_kumar_mode1/218_f1726_seven_hole_study/PK_F1726_SEVEN_HOLE_COARSE.inp",
+      "source_inp_sha256_reported": "098B954F04495456671B6C1C54DCD31D3DC2D7A7CE56EF6CADC60490D0FFCF73",
+      "coarse_nodes": 2688,
+      "coarse_elements": 2566,
+      "marked_elements": 143,
+      "refined_nodes": 3149,
+      "refined_elements": 2995,
+      "hanging_ties": 58,
+      "certified_area_fraction": 1.0,
+      "minimum_absolute_element_area_mm2": 2.2222702427150745e-5,
+      "max_damage_prolongation_difference": 1.1102230246251565e-16,
+      "certificate_classification": "SYNTHETIC_OFFLINE_MULTIFRONT_ADAPTER_GEOMETRY_TEST",
+      "canonical_source_identification": "SUPPORTED",
+      "independent_seven_hole_geometry_reconstruction": false,
+      "required_physical_evidence": "Verify all seven void boundaries against the canonical source, material and loading equivalence, correct element and node mappings, then obtain a genuinely solved and irreversibly evolving donor."
+    },
+    "shared_restriction": "Both submitted native DATACHECK manifests describe the coarse FRESH donor models. The separate synthetic refined-mesh checks do not constitute native DATACHECK qualification of the refined receivers."
+  },
+  "stage_1_execution_release_matrix": [
+    {
+      "operation_id": "NB_RESTART_QUAL_G0_EXP5R1_V1_DC",
+      "job_name": "PK_EXP5R1_PATCH_RESTART_V1_DC",
+      "manifest_sha256_reported": "5B59864349D31787E0B9539EAF1B1227895157F502E0E1C9ADC4C9D13800E289",
+      "technical_decision": "INSUFFICIENT_EVIDENCE",
+      "execution_release": false,
+      "requested_cpus": 1,
+      "requested_memory_gb": 16,
+      "requested_walltime_hours": 1,
+      "requested_queue": "entry_imfdfkmq",
+      "requested_max_submissions": 1,
+      "authorized_new_submissions_by_this_review": 0,
+      "automatic_retry": false,
+      "dependency_on_1429337": false,
+      "dependency_on_1429277_restart_artifacts": true
+    },
+    {
+      "operation_id": "CROSSBENCH_EXP_V5_R1_P1_CASE2_C00_DC",
+      "job_name": "PK_C2_C00_EXP5R1_DONOR_DC",
+      "manifest_sha256_reported": "D3865270ADA77CA3C2C6A251E17B8D83A941F5D1BB15396D0E1DC345AB2BDA63",
+      "technical_decision": "INSUFFICIENT_EVIDENCE",
+      "execution_release": false,
+      "requested_cpus": 1,
+      "requested_memory_gb": 16,
+      "requested_walltime_hours": 1,
+      "requested_queue": "entry_imfdfkmq",
+      "requested_max_submissions": 1,
+      "authorized_new_submissions_by_this_review": 0,
+      "automatic_retry": false,
+      "dependency_on_1429337": false
+    },
+    {
+      "operation_id": "CROSSBENCH_EXP_V5_R1_P2_CASE4_SEVENHOLE_DC",
+      "job_name": "PK_C4_EXP5R1_SEVENHOLE_DONOR_DC",
+      "manifest_sha256_reported": "2A2229688B2BEC47663FF204D331BB33CA0B6EFB22C7D249228C43A58907AC55",
+      "technical_decision": "INSUFFICIENT_EVIDENCE",
+      "execution_release": false,
+      "requested_cpus": 1,
+      "requested_memory_gb": 16,
+      "requested_walltime_hours": 1,
+      "requested_queue": "entry_imfdfkmq",
+      "requested_max_submissions": 1,
+      "authorized_new_submissions_by_this_review": 0,
+      "automatic_retry": false,
+      "dependency_on_1429337": false
+    }
+  ],
+  "native_campaign_status": {
+    "EXP-01": "BLOCKED",
+    "EXP-02": "BLOCKED",
+    "EXP-03": "BLOCKED",
+    "EXP-04": "BLOCKED",
+    "RC03_native_restart_parity": "UNQUALIFIED",
+    "native_backend_execution_methods": "FAIL_CLOSED_STUBS",
+    "native_evidence_ingestion": "IMPLEMENTED_BUT_NOT_ACCEPTANCE_QUALIFIED",
+    "four_strategy_physical_comparison": "NOT_ESTABLISHED",
+    "accepted_native_adaptive_remeshes": 0,
+    "accepted_native_forward_advances_after_remesh": 0
+  },
+  "recommended_bounded_r4_scope_if_separately_authorized": {
+    "status": "RECOMMENDATION_ONLY_NOT_EXECUTION_AUTHORIZATION",
+    "objective": "Close the directly identified R3 software and evidence defects without repeating broad physical campaigns.",
+    "offline_tasks": [
+      {
+        "id": "R4-01",
+        "task": "Correct the parent-map stiffness attribution and replay the existing R3 donor and raw transferred snapshots.",
+        "acceptance": "Exactly 43 subdivided parents, 172 Q4 children, nonempty stiffness-shift records, complete parent-child coverage and independently reproduced degradation statistics."
+      },
+      {
+        "id": "R4-02",
+        "task": "Separate inherited scalar bookkeeping from evaluated transferred-state reactions and energy components.",
+        "acceptance": "Every reported continuity metric identifies the exact state and reconstructed energy definition used."
+      },
+      {
+        "id": "R4-03",
+        "task": "Implement fail-closed native evidence ingestion and exact endpoint validation.",
+        "acceptance": "Adversarial tests reject truncated ODB evidence, failed native jobs with valid intermediate frames, mismatched snapshots, incorrect job identities, unmatched STA records, invalid digest flags and missing pre-trial obstacles."
+      },
+      {
+        "id": "R4-04",
+        "task": "Replace unconditional Case 1 residual reconstruction with authenticated model-specific reconstruction.",
+        "acceptance": "The residual evaluator receives verified constitutive parameters, length scale, thickness, integration conventions, boundary conditions and constraint transformation for the specific native model."
+      },
+      {
+        "id": "R4-05",
+        "task": "Reconcile Stage-1 package manifests and predecessor provenance without launching jobs.",
+        "acceptance": "All package artifacts and predecessor files are independently hash-bound; required controller registration and preflight checks are specified; no direct qsub path is treated as authorized."
+      },
+      {
+        "id": "R4-06",
+        "task": "Perform controlled mechanism-isolation diagnostics using the existing R3 snapshots.",
+        "acceptance": "Quantify parent-child stiffness changes, strain redistribution and history-sampling contributions separately. Any counterfactual constitutive or history treatment must remain diagnostic-only and cannot enter committed production states."
+      }
+    ],
+    "suggested_limits_if_owner_reopens_scope": {
+      "new_full_virgin_donor_ramps": 0,
+      "additional_fixed_load_receiver_transactions": 1,
+      "maximum_receiver_staggered_iterations": 80,
+      "forward_advances": 0,
+      "new_pbs_submissions": 0,
+      "automatic_retries": 0,
+      "aggregate_local_walltime_minutes": 45,
+      "production_uel_modifications": false,
+      "acceptance_threshold_changes": false
+    }
+  },
+  "thesis_reporting_guidance": {
+    "recommended_classification": "Experimental adaptive load-increment control with a strictly gated offline donor and unsuccessful spatial adaptation.",
+    "supported_conclusions": [
+      "The experimental controller demonstrates recorded acceptance-controlled displacement advancement on the original Case 1 mesh.",
+      "The recorded 71-step donor ancestry meets the numerical gates.",
+      "Generalized MPC reaction recovery corrects the misleading raw nodal reaction imbalance.",
+      "Exact damage prolongation does not guarantee equivalent coupled equilibrium after refinement.",
+      "The fixed-load refined receiver fails convergence and force and component-energy continuity despite successful individual residual checks.",
+      "Transactional rejection and rollback are implemented and recorded.",
+      "Synthetic Case 2 and seven-hole Case 4 tests demonstrate preliminary adapter functionality."
+    ],
+    "unsupported_conclusions": [
+      "Method C has been completed.",
+      "Adaptive load increments successfully enable spatial adaptation.",
+      "The R3 controller is physically validated across four benchmarks.",
+      "The root cause has been conclusively isolated to history transfer.",
+      "Native Abaqus restart parity has passed.",
+      "Case 2 damage healing has been resolved.",
+      "The seven-hole Case 4 adaptive fracture simulation has been validated.",
+      "The controller achieves proven computational savings relative to fixed-increment alternatives."
+    ],
+    "suggested_thesis_text": "The experimental adaptive displacement-increment controller produced a recorded numerically admissible donor at a prescribed displacement of 0.00779852 mm through 71 accepted advances and two rejected load trials. All recorded donor ancestry steps satisfied the registered acceptance criteria. Following hierarchical refinement from 2906 to 3035 physical elements, the transferred damage field was preserved to approximately machine precision. Generalized reaction recovery under hanging-node constraints restored global reaction balance. Nevertheless, fixed-displacement staggered re-equilibration produced excessive damage localization and failed the force and component-energy continuity criteria within 80 iterations. The receiver transaction was therefore rejected and the donor retained. These results identify a remaining coupling between spatial discretization, history transfer and refined crack-tip driving energy, rather than demonstrating a completed adaptive fracture propagation algorithm."
+  },
+  "protected_assets_and_execution_accounting": {
+    "owner_code_finalisation_deadline": "2026-12-15",
+    "review_date": "2026-12-16",
+    "deadline_has_passed": true,
+    "review_extends_owner_deadline": false,
+    "fresh_owner_authorization_required_for_new_development": true,
+    "cumulative_pbs_cap": null,
+    "cumulative_cap_interpretation": "Removed by the recorded owner directive; finite per-operation bounds and once-only accounting remain mandatory.",
+    "new_pbs_submissions_reported_in_r3": 0,
+    "new_pbs_submissions_authorized_by_this_review": 0,
+    "automatic_retries_authorized": 0,
+    "live_execution_controller_modifications_authorized": false,
+    "protected_uel_versions": [
+      "CE8D5EDC",
+      "EXP_V5_R1"
+    ],
+    "protected_algorithms_and_policies": [
+      "FIX-13",
+      "F1852",
+      "H15",
+      "HOLD_AT_V3",
+      "registered numerical acceptance thresholds",
+      "canonical live execution controller"
+    ],
+    "protected_jobs": [
+      "1424916",
+      "1429182.mmaster02",
+      "1429183.mmaster02",
+      "1429277.mmaster02",
+      "1429337.mmaster02"
+    ],
+    "scheduler_status": {
+      "evidence_status": "REPORTED_ONLY",
+      "1429337.mmaster02": "QUEUED_CASE1_DONOR_V4",
+      "1429182.mmaster02": "FINISHED_EXIT_247",
+      "1429183.mmaster02": "FINISHED_EXIT_0",
+      "1429277.mmaster02": "FINISHED_EXIT_0"
+    },
+    "lane_separation": "Lane B's rejection does not revoke or replace independently authorized Lane A operations. Job 1429337 remains a Lane A donor dependency rather than a newly executed Lane B experiment. No dependency on that job should be invented for the independent G0, Case 2 or seven-hole Case 4 preparation packages."
+  },
+  "master_goal_completion_audit": {
+    "strictly_admissible_offline_donor": "SUPPORTED_BY_RECORDED_EVIDENCE",
+    "topology_preserving_damage_prolongation": "SUPPORTED_BY_RECORDED_CERTIFICATE",
+    "fixed_load_receiver_coupled_convergence": "FAIL",
+    "force_continuity": "FAIL",
+    "component_energy_continuity": "FAIL",
+    "successful_committed_remesh": "NOT_ESTABLISHED",
+    "forward_crack_growth_after_remesh": "MISSING",
+    "multiple_genuine_remesh_and_transfer_cycles": "MISSING",
+    "native_restart_parity": "MISSING",
+    "matched_load_fixed_mesh_comparison": "MISSING_FOR_LANE_B",
+    "validated_computational_efficiency_improvement": "MISSING",
+    "master_goal_complete": false
+  },
+  "evidence": [
+    {
+      "id": "EV-R3-01",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/adaptive_increment_controller_v1/R3_CASE1_FOCUSED_DIAGNOSTIC.json",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f1f98ae2e17fd7b1c7b0f424686d511c435cedef/results/validation/adaptive_increment_controller_v1/R3_CASE1_FOCUSED_DIAGNOSTIC.json",
+      "scope": "Retrieved numerical metrics, 71-step ancestry, 80-iteration failed receiver trace and reported rollback."
+    },
+    {
+      "id": "EV-R3-02",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/adaptive_increment_controller_v1/R3_CASE1_STATE_SNAPSHOTS.json",
+      "scope": "Retrieved state structures and parent-map classification counts. Independent fingerprint reconstruction not performed."
+    },
+    {
+      "id": "EV-R3-03",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/adaptive_increment_controller_v1/offline_solver_harness.py",
+      "scope": "Generalized reaction formulation, subdivision-pass accounting and defective SPLIT_Q4 parent classification."
+    },
+    {
+      "id": "EV-R3-04",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/adaptive_increment_controller_v1/adaptive_increment_controller.py",
+      "scope": "Accepted subdivision-path work integration."
+    },
+    {
+      "id": "EV-R3-05",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/adaptive_increment_controller_v1/native_abaqus_driver.py",
+      "scope": "Native parser behavior, restart package construction and fail-closed execution methods."
+    },
+    {
+      "id": "EV-R3-06",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/adaptive_increment_controller_v1/build_case2_and_canon_case4_exp5r1.py",
+      "scope": "Synthetic damage-seed construction, zero-history initialization and limited geometry checks."
+    },
+    {
+      "id": "EV-R3-07",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/adaptive_increment_controller_v1/WORKSTREAM3_CASE2_AND_CASE4_SEVENHOLE_BUILD.json",
+      "scope": "Benchmark package provenance and recorded synthetic FIX-13 certificate results."
+    },
+    {
+      "id": "EV-R3-08",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/adaptive_increment_controller_v1/REGRESSION_TEST_REPORT.json",
+      "scope": "Retrieved report records 34 passing tests; tests were not independently executed."
+    },
+    {
+      "id": "EV-R3-09",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/cross_benchmark_resolution_v2/native_g0_r1_1429277_solve_evidence/cb_hold_receipt_v3.manifest",
+      "scope": "Predecessor receipt records Step 1 Increment 1, 18 nodes, 10 elements and the committed snapshot identity."
+    },
+    {
+      "id": "EV-R3-10",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_restart_parity_v1/dc/PK_EXP5R1_PATCH_RESTART_V1.inp",
+      "scope": "Native restart input, selected checkpoint and proposed STATIC continuation."
+    },
+    {
+      "id": "EV-R3-11",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_restart_parity_v1/dc/submit_PK_EXP5R1_PATCH_RESTART_V1_DC.pbs",
+      "scope": "Native restart staging, resource declarations, watchdog and post-execution verification."
+    },
+    {
+      "id": "EV-R3-12",
+      "status": "DIRECTLY_VERIFIED",
+      "path": ".agents/scripts/bridge_research_policy.json",
+      "scope": "Allowed operation identities, active goal and recorded owner code-finalisation deadline."
+    },
+    {
+      "id": "EV-R3-13",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/adaptive_increment_controller_v1/tests/test_native_lane_b_and_benchmarks.py",
+      "scope": "Native parser and package regression assertions; these tests do not establish independently executed native restart parity."
+    }
+  ],
+  "gaps": [
+    "Incorrect parent-kind filtering prevents the requested stiffness attribution from being complete.",
+    "The final receiver remains inadmissible and cannot be committed.",
+    "The native evidence parser does not reliably distinguish partial execution from converged completion.",
+    "Native residual reconstruction has not been qualified for model-specific physics.",
+    "The native restart reference comparison and authenticated predecessor preflight remain incomplete.",
+    "Case 2 and Case 4 adapter tests use synthetic fields rather than physically accepted donors.",
+    "Complete signed-Jacobian and topology verification remains outstanding.",
+    "Independent regression rerun, complete artifact SHA-256 reconstruction and visual figure inspection were not performed.",
+    "The recorded owner code-finalisation deadline has passed, and this scientific review cannot independently reopen development or allocate new execution resources."
+  ],
+  "instruction": "Preserve R3 as a useful negative-result and software-verification milestone. Do not declare all R2 gaps closed, do not release native DATACHECK or SOLVE jobs, and do not commit the failed Case 1 receiver. Keep the master goal OPEN. Respect the owner-directed code freeze while retaining the precise R4 diagnostic recommendations for separately authorized continuation.",
+  "next_instruction_to_antigravity": "WAIT at the owner code-finalisation boundary. Preserve commit f1f98ae2e17fd7b1c7b0f424686d511c435cedef, all R3 numerical artifacts, the failed receiver trace, the three prepared Stage-1 packages and every protected HPC job. Record R3-CRITICAL-01 through R3-CRITICAL-08 in the existing coordination record without modifying production code or launching simulations. Before any new execution, reconcile the passed 2026-12-15 code-finalisation deadline with explicit current owner authorization. The measurable completion condition for this bounded hold is preservation of the reviewed evidence, zero new PBS submissions, zero automatic retries, zero new receiver transactions and an OPEN master goal with the identified blockers retained. If the owner subsequently authorizes development, restrict the next reviewable operation to the recommended R4 offline corrections and package preflight. In particular, require 43 subdivided parents and 172 Q4 children in the corrected stiffness audit, fail-closed native parser adversarial tests and authenticated restart predecessor binding before considering any targeted DATACHECK release. Do not automatically replay this transaction, submit a prepared manifest directly, modify scripts/hpc/, or infer Stage-2 authorization from a future Stage-1 pass. Existing independently authorized Lane A activity remains separate.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "wait",
+    "numerical_uncertainty": "The strictly gated recorded R3 donor does not resolve refined-tip localization, the parent-child stiffness attribution silently omits all 43 subdivided parents, and native restart evidence ingestion remains incompletely authenticated. The owner-directed development deadline has passed.",
+    "expected_numerical_result": "Preserve all current numerical evidence and the OPEN master goal with zero additional solves or PBS submissions. Resume only under explicit current owner authorization and a bounded diagnostic scope that verifies the missing stiffness attribution and native evidence gates.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_verdict": "R3 is the strongest recorded offline donor-qualification result in the experimental adaptive increment lane so far. It meaningfully narrows the numerical problem but does not solve the adaptive continuation failure. Preserve the result for the thesis, reject full closure of the R2 gaps, withhold native execution release, and retain the master goal as OPEN."
+}
