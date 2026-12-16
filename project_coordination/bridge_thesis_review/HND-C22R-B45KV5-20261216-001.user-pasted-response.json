@@ -1,0 +1,191 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-B45KV5-20261216-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "iteration": 63,
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "75e3dd86ce8fb1349fa5c6dd2ab94eec4a5ed10f",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Independent inspection of the commit-pinned GitHub artifacts confirms that the B45K watchdog STA-path correction is technically appropriate and that the proposed manifest separates the historical predecessor verification from the fresh corrective execution allowance. However, the coordinated controller candidate contains an authorization-validation defect that must be corrected before deployment. This is a narrowly scoped controller correction, not a rejection of the B45K numerical experiment. Preserve the existing numerical inputs, frozen UEL and accepted datacheck.",
+  "subdecisions": {
+    "B45K_watchdog_path_correction": "ACCEPT",
+    "B45K_fixed_mesh_reference_experiment": "ACCEPT_SCIENTIFIC_INTENT",
+    "historical_datacheck_reuse": "RETAIN",
+    "coordinated_controller_deployment": "REJECT_PENDING_TARGETED_CORRECTION",
+    "B45K_V5_execution_release": "NOT_GRANTED",
+    "RC03_R3_execution_release": "OUTSIDE_CURRENT_AUTHORIZATION",
+    "method_c_scientific_completion": "NOT_ESTABLISHED"
+  },
+  "evidence": {
+    "directly_verified": [
+      {
+        "id": "B45KV5-E01",
+        "artifact": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/submit_C3_B45K_RIKS_SOLVE_V5.pbs",
+        "finding": "The watchdog work directory and STA path consistently reference STAGE_DIR. The Abaqus internal job name remains C3_B45K_RIKS_SOLVE. The proposed correction addresses the reported directory mismatch."
+      },
+      {
+        "id": "B45KV5-E02",
+        "artifact": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V5.json",
+        "finding": "The manifest declares exactly one SOLVE job, one CPU, 16 GB memory, eight hours walltime, single-rank serial execution and no automatic retry. The declared physical input and production UEL identities remain B3E2494A and CE8D5EDC."
+      },
+      {
+        "id": "B45KV5-E03",
+        "artifact": "project_coordination/standalone_solve_fixtures/B45K_V5_STANDALONE_SOLVE_SCIENTIFIC_REVIEW.json",
+        "finding": "The record explicitly limits its scientific scope to predecessor datacheck acceptance and input identity. It does not claim forward convergence or complete fracture."
+      },
+      {
+        "id": "B45KV5-E04",
+        "artifact": "results/validation/cross_benchmark_regression_v1/test_b45k_v4_binding_closure.py",
+        "finding": "The regression source contains checks for the corrected STA path, consumed historical allowance rejection, verifier tampering, predecessor correlation tampering and historical STA parsing. Its historical replay asserts 534 accepted increments ending at Step 2 increment 472."
+      },
+      {
+        "id": "B45KV5-E05",
+        "artifact": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/COORDINATED_BINDING_CLOSURE_SUMMARY.json",
+        "finding": "The candidate describes separate B45K and RC03 R3 identities, preserves the historical verifier identity and declares coordinated controller file replacements."
+      }
+    ],
+    "reported_only": [
+      "Both controller regression suites completed 11 tests successfully.",
+      "PowerShell AST parsing returned zero errors.",
+      "RC03 R3 and the isolated DEF-04 experimental source passed compiler bounds checks and Abaqus make.",
+      "Historical job 1428728.mmaster02 completed datacheck successfully.",
+      "The PAD consumer encountered BRIDGE_RESPONSE_TIMEOUT at 09:15:33 CET on 16 December 2026.",
+      "The pending transaction and live controller files were preserved."
+    ],
+    "cross_benchmark_outcome": {
+      "classification": "DIAGNOSTIC_ONLY_NOT_STRICT_METHOD_C_QUALIFICATION",
+      "case1": {
+        "pbs_job_id": "1429176.mmaster02",
+        "force_discontinuity_percent": 15.24,
+        "sampled_gp_healing_violations": 14789,
+        "maximum_damage": 1.00369,
+        "strict_acceptance": false
+      },
+      "case2": {
+        "pbs_job_id": "1429179.mmaster02",
+        "force_discontinuity_percent": -1.25,
+        "sampled_gp_healing_violations": 4266,
+        "maximum_damage": 1.001145,
+        "strict_acceptance": false
+      },
+      "case4": {
+        "pbs_job_id": "1429163.mmaster02",
+        "exit_status": 1,
+        "broken_ligaments": 3,
+        "total_ligaments": 4,
+        "sampled_gp_healing_violations": 1198,
+        "strict_acceptance": false
+      },
+      "interpretation": "These reported results demonstrate useful forward-propagation diagnostics but do not establish irreversible state transfer or strict Method C qualification. Case 2 force continuity alone is insufficient. Case 1 additionally fails the preserved force-continuity threshold.",
+      "verification_status": "REPORTED_ONLY"
+    }
+  },
+  "gaps": [
+    {
+      "id": "B45KV5-BLOCK-01",
+      "severity": "BLOCKING",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/mode1_execution_gate.py",
+      "function": "_verify_b45k_v4_decision_a_record",
+      "finding": "The controller checks pbs_sha256 only inside an if approved_pbs condition and verifier_sha256 only inside an if approved_ver condition. Missing or empty authorization fields therefore bypass those particular Decision A comparisons, contrary to the required exact six-field execution authorization contract. Other independent file pins remain present, but they do not establish that the authorization record itself satisfies the required contract.",
+      "required_correction": "Make both authorization hash fields mandatory, non-empty, valid 64-character hexadecimal strings and exactly equal to their pinned identities. Require the exact manifest_sha256 field rather than accepting an alternative field name for this new authorization schema."
+    },
+    {
+      "id": "B45KV5-BLOCK-02",
+      "severity": "BLOCKING",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/mode1_execution_gate.py",
+      "function": "_verify_b45k_v4_decision_a_record",
+      "finding": "Outer transport status and handoff correlation are validated only when a status field is present. A bare inner JSON record can reach the subsequent approval checks. The function itself therefore does not enforce the authenticated outer-response requirement.",
+      "required_correction": "Require the canonical validated-response representation, including its authenticated transaction identity and successful transport status, or verify an equivalent trusted validation receipt explicitly. Reject absent, malformed, mismatched and stale transaction evidence. Do not treat a synthetic regression fixture as live authorization."
+    },
+    {
+      "id": "B45KV5-BLOCK-03",
+      "severity": "BLOCKING",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/mode1_execution_gate.py",
+      "function": "_verify_b45k_v4_decision_a_record",
+      "finding": "The approval manifest digest is compared against a hard-coded repository manifest path rather than directly against the candidate manifest path being validated. The function receives the parsed batch but does not use it to establish this exact-byte relationship. Downstream checks may provide additional protection, but this authorization check is incomplete in isolation.",
+      "required_correction": "Bind the fresh approval digest to the actual manifest bytes being validated, prepared and reserved, and additionally require equality with the reviewed canonical V5 manifest identity."
+    },
+    {
+      "id": "B45KV5-GAP-04",
+      "severity": "REQUIRED_REGRESSION",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "finding": "The inspected B45K regression suite demonstrates positive authorization and missing-review rejection, but does not establish explicit negative coverage for each missing authorization hash, missing outer status, bare inner response or substitution of an alternate manifest path.",
+      "required_correction": "Add targeted negative regressions for these cases without weakening existing positive or historical compatibility tests."
+    },
+    {
+      "id": "B45KV5-GAP-05",
+      "severity": "PROVENANCE",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "finding": "The V5 scientific review record contains inherited field-level source descriptions referring to the V3 manifest and the historical authorization correlation. Its primary V5 fields are distinct, but the provenance descriptions should explicitly distinguish historical source evidence from newly derived V5 binding fields.",
+      "required_correction": "Clarify the source trace in a versioned evidence record without modifying historical authenticated records or implying that the historical reviewer authorized the new execution."
+    },
+    {
+      "id": "B45KV5-GAP-06",
+      "severity": "TRANSPORT",
+      "verification_status": "REPORTED_ONLY",
+      "finding": "The supplemental execution report identifies an unresolved PAD timeout and an undispatched RC03 R3 handoff. Current scheduler state, local clipboard state, live controller hashes and remaining allowance have not been independently observed in this review.",
+      "required_correction": "Reconcile the existing transaction through the single PAD consumer. Preserve the original request and this response. Do not replay an ambiguous transaction or launch a job based solely on a reported transport recovery."
+    }
+  ],
+  "execution_authorization": {
+    "status": "NOT_GRANTED",
+    "operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V4_WATCHDOG_RECOVERY",
+    "manifest_sha256": "BAFB7A2504692AF1452932FFC407767334F249274264878D4F912ACA8D98E660",
+    "pbs_sha256": "94E303067A44E1BA0A311F100BD781725D8405107B87E79CB7F2370F97FA3B3D",
+    "verifier_sha256": "87983F4BED29DE13FA346CCE9414C5AAFA243311429DE0E8DF37432B9EF54B32",
+    "max_new_pbs_submissions": 0,
+    "automatic_retries": 0,
+    "controller_deployment_authorized": false,
+    "hash_identity_status": "REPORTED_AND_CROSS_CHECKED_NOT_INDEPENDENTLY_RECOMPUTED",
+    "note": "The hashes identify the reviewed candidate. They do not constitute an execution grant. The requested one-job release remains withheld."
+  },
+  "preservation_requirements": {
+    "frozen_production_uel": "CE8D5EDC",
+    "physical_deck": "B3E2494A",
+    "accepted_datacheck": "1428728.mmaster02",
+    "historical_failed_solve": "1428866.mmaster02",
+    "protected_job": "1424916",
+    "preserve_H15": true,
+    "preserve_HOLD_AT_V3": true,
+    "preserve_F1852": true,
+    "preserve_force_and_no_healing_thresholds": true,
+    "additional_datachecks": 0,
+    "new_pbs_submissions": 0,
+    "automatic_retries": 0,
+    "allow_physics_modification": false,
+    "allow_historical_artifact_rewrite": false
+  },
+  "next_instruction_to_antigravity": "Perform one bounded controller-only correction cycle with zero PBS submissions. Reconcile HND-C22R-B45KV5-20261216-001 through the existing single PAD consumer without duplicate dispatch. Preserve all historical manifests, PBS scripts, predecessor receipts and consumed allowances. Modify only the candidate authorization-validation logic and its targeted regression tests to close B45KV5-BLOCK-01 through BLOCK-03. Require exact mandatory authorization fields, verified transaction provenance and binding to the actual manifest bytes. Add negative tests individually covering missing and empty PBS/verifier hashes, wrong hashes, absent or invalid outer status, wrong handoff identity, stale transaction evidence, bare inner JSON, alternate manifest substitution and duplicate allowance consumption. Re-run both existing closure suites plus the new tests and PowerShell AST validation. Recompute the exact before/after hashes and publish a versioned correction summary. Retain the accepted watchdog correction, immutable B45K physical deck, production UEL and predecessor datacheck. Do not reopen the numerical model, repeat the datacheck, change acceptance thresholds or start further cross-benchmark experiments. Submit a fresh uniquely correlated independent review of the corrected candidate. Once independently approved and transaction ownership is reconciled, execute only the separately authorized B45K single-job operation through scripts/hpc/Invoke-Mode1Execution.ps1 after fresh VerifyOnly, live resource verification and once-only allowance reconciliation. RC03 R3 remains a separately reviewed operation. Following execution, harvest authentic chronological STA, DAT, MSG, ODB, execution records, reaction-displacement histories, ligament connectivity, damage bounds, irreversibility, energy and measured computational cost. Do not declare Method C complete from fixed-mesh reference completion alone.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The B45K fixed-mesh post-peak reference remains unresolved following the watchdog failure. The immediate prerequisite is closure of three independently identified controller authorization-validation defects without changing numerical physics.",
+    "expected_numerical_result": "A corrected and independently reviewed controller candidate that rejects incomplete authorization records and manifest substitution, preserves historical execution identities and enables a subsequent exact single-job B45K reference solve release.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": [
+    "Commit-pinned GitHub source files and regression definitions were directly inspected.",
+    "The complete regression suites were not independently executed in this review environment.",
+    "Exact raw-byte SHA-256 values were not independently recomputed.",
+    "Live HPC scheduler, local Windows controller and PAD clipboard state were not accessible.",
+    "The decision is based on concrete controller source-code findings, not merely on missing live access."
+  ],
+  "completion_assessment": {
+    "controller_correction_scope": "NARROW_TARGETED_FIX",
+    "fixed_mesh_reference_qualified": false,
+    "strict_fixed_load_transfer_qualified": false,
+    "irreversible_forward_propagation_qualified": false,
+    "multiple_adaptive_remeshing_cycles_qualified": false,
+    "master_goal_complete": false
+  }
+}

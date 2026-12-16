@@ -1,15 +1,11 @@
-"""Targeted regression tests B45KV4-T01 through B45KV4-T10 against coordinated candidates."""
+"""Targeted regression tests B45KV4-T01..T10 + B45KV6 BLOCK-01..03 / GAP-04..05 negative tests."""
 from __future__ import annotations
 
-import copy
 import hashlib
 import importlib.util
 import json
-import os
 from pathlib import Path
 import shutil
-import subprocess
-import sys
 import tempfile
 import unittest
 
@@ -33,10 +29,16 @@ class TestB45KV4BindingClosure(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.summary = json.loads((CAND_DIR / "COORDINATED_BINDING_CLOSURE_SUMMARY.json").read_text(encoding="utf-8"))
-        cls.b45k = cls.summary["b45k_v5"]
+        cls.b45k = cls.summary["b45k_v6"]
 
-    def _build_shadow_root(self, tmp: Path, include_review: bool = True, mutate_review=None) -> tuple[Path, object, object]:
-        # Copy minimal tree needed by candidate controller without touching live ledger
+    def _build_shadow_root(
+        self,
+        tmp: Path,
+        include_review: bool = True,
+        mutate_review=None,
+        mutate_outer=None,
+        bare_inner: bool = False,
+    ) -> tuple[Path, object, object]:
         bdir = tmp / "models/pandey_kumar_mode1/327_c3_b45k_riks_prep"
         bdir.mkdir(parents=True, exist_ok=True)
         src_bdir = REPO_ROOT / "models/pandey_kumar_mode1/327_c3_b45k_riks_prep"
@@ -45,18 +47,21 @@ class TestB45KV4BindingClosure(unittest.TestCase):
             "f42_mixed_uel.for",
             "job_notifications.sh",
             "n2_execution_guard.py",
+            "case3_standalone_solve_binding_v5.py",
             "case3_standalone_solve_binding_v4.py",
             "case3_standalone_solve_binding.py",
             "B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json",
             "DC_OUTCOME.json",
             "DC_ATTEMPT_LOCAL_VERIFICATION.json",
             "DC_SUBMISSION_RECEIPT.json",
+            "submit_C3_B45K_RIKS_SOLVE_V6.pbs",
             "submit_C3_B45K_RIKS_SOLVE_V5.pbs",
             "submit_C3_B45K_RIKS_SOLVE_V4.pbs",
             "submit_C3_B45K_RIKS_SOLVE.pbs",
             "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V3.json",
             "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V4.json",
             "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V5.json",
+            "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json",
         ):
             shutil.copy2(src_bdir / fn, bdir / fn)
 
@@ -71,10 +76,9 @@ class TestB45KV4BindingClosure(unittest.TestCase):
         shutil.copy2(REPO_ROOT / "project_coordination/MODE1_EXECUTION_LEDGER.json", coord / "MODE1_EXECUTION_LEDGER.json")
         shutil.copy2(REPO_ROOT / "project_coordination/MODE1_BATCH_SUBMISSIONS.json", coord / "MODE1_BATCH_SUBMISSIONS.json")
         shutil.copy2(
-            REPO_ROOT / "project_coordination/standalone_solve_fixtures/B45K_V5_STANDALONE_SOLVE_SCIENTIFIC_REVIEW.json",
-            coord / "standalone_solve_fixtures/B45K_V5_STANDALONE_SOLVE_SCIENTIFIC_REVIEW.json",
+            REPO_ROOT / "project_coordination/standalone_solve_fixtures/B45K_V6_STANDALONE_SOLVE_SCIENTIFIC_REVIEW.json",
+            coord / "standalone_solve_fixtures/B45K_V6_STANDALONE_SOLVE_SCIENTIFIC_REVIEW.json",
         )
-        # Preserve original historical reviews needed for C07 / legacy B45K checks (T08)
         for rev_fn in (
             "HND-C22R-B45KOUT-20261215-001.validated-response.json",
             "HND-C22R-C07B45K-20261215-001.validated-response.json",
@@ -86,11 +90,13 @@ class TestB45KV4BindingClosure(unittest.TestCase):
         if include_review:
             inner = {
                 "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
-                "correlation_id": "HND-C22R-B45KV5-20261216-001",
+                "correlation_id": "HND-C22R-B45KV6-20261216-001",
+                "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+                "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                "master_goal_status": "OPEN",
                 "decision": "APPROVE",
                 "execution_authorization": {
                     "operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V4_WATCHDOG_RECOVERY",
-                    "authorization_type": "CONDITIONAL_SINGLE_EXECUTION",
                     "manifest_sha256": self.b45k["manifest_sha256"],
                     "pbs_sha256": self.b45k["pbs_sha256"],
                     "verifier_sha256": self.b45k["verifier_sha256"],
@@ -100,23 +106,28 @@ class TestB45KV4BindingClosure(unittest.TestCase):
             }
             if mutate_review is not None:
                 mutate_review(inner)
-            wrapper = {
-                "bridge_handoff_id": "HND-C22R-B45KV5-20261216-001",
-                "status": "OK",
-                "response": "```json\n" + json.dumps(inner, indent=2) + "\n```",
-            }
-            (coord / "bridge_thesis_review/HND-C22R-B45KV5-20261216-001.validated-response.json").write_text(
-                json.dumps(wrapper, indent=2), encoding="utf-8"
-            )
+            rev_file = coord / "bridge_thesis_review/HND-C22R-B45KV6-20261216-001.validated-response.json"
+            if bare_inner:
+                rev_file.write_text(json.dumps(inner, indent=2), encoding="utf-8")
+            else:
+                wrapper = {
+                    "bridge_handoff_id": "HND-C22R-B45KV6-20261216-001",
+                    "status": "OK",
+                    "copied_at": "2026-12-16T08:40:00Z",
+                    "response": "```json\n" + json.dumps(inner, indent=2) + "\n```",
+                }
+                if mutate_outer is not None:
+                    mutate_outer(wrapper)
+                rev_file.write_text(json.dumps(wrapper, indent=2), encoding="utf-8")
 
         gate = load_module_from(hpc / "mode1_execution_gate.py", f"gate_b45k_{abs(hash(str(tmp)))}")
         gate.ROOT = tmp
-        ver = load_module_from(bdir / "case3_standalone_solve_binding_v4.py", f"ver_b45k_{abs(hash(str(tmp)))}")
+        ver = load_module_from(bdir / "case3_standalone_solve_binding_v5.py", f"ver_b45k_{abs(hash(str(tmp)))}")
         return tmp, gate, ver
 
     def _fake_preflight_proof(self, tmp: Path, gate) -> dict:
-        v5_man = tmp / self.b45k["manifest_path"]
-        batch, key, files = gate.validate_manifest(v5_man, root=tmp)
+        v6_man = tmp / self.b45k["manifest_path"]
+        batch, key, files = gate.validate_manifest(v6_man, root=tmp)
         from datetime import datetime, timezone
         return {
             "active_job_count": 0,
@@ -141,21 +152,20 @@ class TestB45KV4BindingClosure(unittest.TestCase):
             },
         }
 
-    def test_t01_t03_t04_t07_v5_passes_gate_reserve_and_verifier(self) -> None:
+    def test_t01_t03_t04_t07_v6_passes_gate_reserve_and_verifier(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             tmp, gate, ver = self._build_shadow_root(Path(td), include_review=True)
-            v5_man = tmp / self.b45k["manifest_path"]
-            batch, key, files = gate.validate_manifest(v5_man, root=tmp)
+            v6_man = tmp / self.b45k["manifest_path"]
+            batch, key, _ = gate.validate_manifest(v6_man, root=tmp)
             self.assertEqual(key.upper(), self.b45k["manifest_sha256"])
             proof = self._fake_preflight_proof(tmp, gate)
-            prepared_key = gate.prepare({"manifest_path": str(v5_man), "preflight": proof}, root=tmp)
+            prepared_key = gate.prepare({"manifest_path": str(v6_man), "preflight": proof}, root=tmp)
             self.assertEqual(prepared_key, key)
             cmd = batch["jobs"][0]["command"]
             res_id = gate.reserve(cmd, root=tmp)
             self.assertTrue(res_id.startswith("RES-M1C3-N2-"))
 
-            # T07 & T04: Simulate controller-deployed M1_MC_C3_SOLVE_BINDING.json and run PBS verifier V4
-            bdir = v5_man.parent
+            bdir = v6_man.parent
             bind_obj = {
                 "standalone_contract": "CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_V1",
                 "job_id": "C3_B45K_RIKS_SOLVE_V4",
@@ -172,13 +182,13 @@ class TestB45KV4BindingClosure(unittest.TestCase):
                 "external_predecessor_attempt_verification_sha256": "1AF7C7F879DE983FA684C8FB389AA4A859BEA743B18FDD0896CDBBDAE850D338",
                 "external_predecessor_submission_receipt_sha256": "A2BD7553AC337C1FA5EBFB20731CEBE265B4DD773895A91AEBC953792E576997",
                 "expected_scientific_review_sha256": self.b45k["scientific_review_sha256"],
-                "authorization_correlation_id": "HND-C22R-B45KV5-20261216-001",
+                "authorization_correlation_id": "HND-C22R-B45KV6-20261216-001",
                 "allowance_id": self.b45k["allowance_id"],
             }
             bind_p = bdir / "M1_MC_C3_SOLVE_BINDING.json"
             bind_p.write_text(json.dumps(bind_obj), encoding="utf-8")
             res = ver.verify(
-                str(bdir), str(v5_man), str(bind_p),
+                str(bdir), str(v6_man), str(bind_p),
                 str(bdir / "PK_C3_B45K_RIKS.inp"), str(bdir / "f42_mixed_uel.for"),
                 str(tmp / self.b45k["scientific_review_path"]),
                 str(bdir / "B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json"),
@@ -189,14 +199,92 @@ class TestB45KV4BindingClosure(unittest.TestCase):
             self.assertTrue(res["ok"], res["reasons"])
             self.assertEqual(res["verifier_sha256"], self.b45k["verifier_sha256"])
 
-            # T06: Duplicate V4 reservation refuses while historical V3 accounting stays intact
+            # Duplicate allowance consumption must fail while historical V3 remains intact
             with self.assertRaises(ValueError):
                 gate.reserve(cmd, root=tmp)
             led = json.loads((tmp / "project_coordination/MODE1_EXECUTION_LEDGER.json").read_text(encoding="utf-8"))
             self.assertEqual(led["allowances"]["B45K_FORWARD_SOLVE_CONDITIONAL_HND-C22R-B45KOUT-20261215-001"]["count"], 1)
             self.assertEqual(led["allowances"][self.b45k["allowance_id"]]["count"], 1)
 
-    def test_t02_consumed_v3_cannot_authorize_v3_or_v4(self) -> None:
+    def test_block01_mandatory_exact_hashes_and_no_aliases(self) -> None:
+        bad_cases = [
+            ("missing_pbs", lambda r: r["execution_authorization"].pop("pbs_sha256")),
+            ("empty_pbs", lambda r: r["execution_authorization"].__setitem__("pbs_sha256", "")),
+            ("wrong_pbs", lambda r: r["execution_authorization"].__setitem__("pbs_sha256", "0" * 64)),
+            ("short_pbs", lambda r: r["execution_authorization"].__setitem__("pbs_sha256", "ABCD")),
+            ("missing_verifier", lambda r: r["execution_authorization"].pop("verifier_sha256")),
+            ("empty_verifier", lambda r: r["execution_authorization"].__setitem__("verifier_sha256", "")),
+            ("wrong_verifier", lambda r: r["execution_authorization"].__setitem__("verifier_sha256", "1" * 64)),
+            ("missing_manifest", lambda r: r["execution_authorization"].pop("manifest_sha256")),
+            ("empty_manifest", lambda r: r["execution_authorization"].__setitem__("manifest_sha256", "")),
+            ("wrong_manifest", lambda r: r["execution_authorization"].__setitem__("manifest_sha256", "2" * 64)),
+            (
+                "alias_only_approved_manifest_sha256",
+                lambda r: (
+                    r["execution_authorization"].__setitem__("approved_manifest_sha256", r["execution_authorization"].pop("manifest_sha256"))
+                ),
+            ),
+            ("bool_max_subs", lambda r: r["execution_authorization"].__setitem__("max_new_pbs_submissions", True)),
+            ("nonzero_retries", lambda r: r["execution_authorization"].__setitem__("automatic_retries", 1)),
+        ]
+        for label, mut in bad_cases:
+            with self.subTest(case=label), tempfile.TemporaryDirectory() as td:
+                tmp, gate, _ = self._build_shadow_root(Path(td), include_review=True, mutate_review=mut)
+                with self.assertRaises(ValueError, msg=f"{label} should have failed"):
+                    gate.validate_manifest(tmp / self.b45k["manifest_path"], root=tmp)
+
+    def test_block02_outer_transport_wrapper_provenance(self) -> None:
+        outer_cases = [
+            ("missing_status", lambda w: w.pop("status")),
+            ("error_status", lambda w: w.__setitem__("status", "ERROR")),
+            ("wrong_handoff_id", lambda w: w.__setitem__("bridge_handoff_id", "HND-C22R-B45KV5-20261216-001")),
+            ("missing_copied_at", lambda w: w.pop("copied_at")),
+            ("stale_copied_at", lambda w: w.__setitem__("copied_at", "2025-12-01T00:00:00Z")),
+            ("naive_copied_at", lambda w: w.__setitem__("copied_at", "2026-12-16T08:40:00")),
+        ]
+        for label, mut in outer_cases:
+            with self.subTest(case=label), tempfile.TemporaryDirectory() as td:
+                tmp, gate, _ = self._build_shadow_root(Path(td), include_review=True, mutate_outer=mut)
+                with self.assertRaises(ValueError, msg=f"{label} should have failed"):
+                    gate.validate_manifest(tmp / self.b45k["manifest_path"], root=tmp)
+
+        with self.subTest(case="bare_inner_json"), tempfile.TemporaryDirectory() as td:
+            tmp, gate, _ = self._build_shadow_root(Path(td), include_review=True, bare_inner=True)
+            with self.assertRaises(ValueError):
+                gate.validate_manifest(tmp / self.b45k["manifest_path"], root=tmp)
+
+        with self.subTest(case="synthetic_flag_rejected"), tempfile.TemporaryDirectory() as td:
+            tmp, gate, _ = self._build_shadow_root(
+                Path(td), include_review=True, mutate_review=lambda r: r.__setitem__("synthetic_test", True)
+            )
+            with self.assertRaises(ValueError):
+                gate.validate_manifest(tmp / self.b45k["manifest_path"], root=tmp)
+
+    def test_block03_alternate_manifest_substitution_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp, gate, _ = self._build_shadow_root(Path(td), include_review=True)
+            bdir = tmp / "models/pandey_kumar_mode1/327_c3_b45k_riks_prep"
+            alt_man = bdir / "C3_B45K_RIKS_SOLVE_AUTHORIZATION_ALT.json"
+            shutil.copy2(bdir / "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json", alt_man)
+            # Even when canonical V6 manifest on disk matches approval, validating an alternate path must fail
+            with self.assertRaises(ValueError):
+                gate.validate_manifest(alt_man, root=tmp)
+            # Direct verify_decision_a_record call without manifest_path must fail closed
+            batch = json.loads((bdir / "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json").read_text(encoding="utf-8"))
+            with self.assertRaises(ValueError):
+                gate.verify_decision_a_record(batch, gate.CASE3_STANDALONE_SOLVE_PINS["B45K_V6"], root=tmp)
+
+    def test_gap05_v6_scientific_review_provenance_clarified(self) -> None:
+        rev6 = json.loads((REPO_ROOT / self.b45k["scientific_review_path"]).read_text(encoding="utf-8"))
+        self.assertEqual(rev6["batch_manifest_sha256"], self.b45k["manifest_sha256_lower"])
+        self.assertEqual(rev6["authorization_correlation_id"], "HND-C22R-B45KV6-20261216-001")
+        self.assertEqual(rev6["predecessor_verification_correlation_id"], "HND-C22R-B45KOUT-20261215-001")
+        trace = rev6["field_level_source_trace"]
+        self.assertIn("C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json", trace["batch_manifest_sha256"])
+        self.assertIn("HND-C22R-B45KV6-20261216-001", trace["authorization_correlation_id"])
+        self.assertNotEqual(sha256_upper(REPO_ROOT / "project_coordination/standalone_solve_fixtures/B45K_V5_STANDALONE_SOLVE_SCIENTIFIC_REVIEW.json"), "0" * 64)
+
+    def test_t02_consumed_v3_cannot_authorize_v3_or_v6(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             tmp, gate, _ = self._build_shadow_root(Path(td), include_review=True)
             v3_man = tmp / "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V3.json"
@@ -213,7 +301,6 @@ class TestB45KV4BindingClosure(unittest.TestCase):
             })
             self.assertIsNotNone(err)
             self.assertIn("already consumed", err.lower())
-            # And V4 review missing fails closed too
             with tempfile.TemporaryDirectory() as td2:
                 tmp2, gate2, _ = self._build_shadow_root(Path(td2), include_review=False)
                 with self.assertRaises(ValueError):
@@ -223,30 +310,36 @@ class TestB45KV4BindingClosure(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             tmp, gate, _ = self._build_shadow_root(Path(td), include_review=True)
             bdir = tmp / "models/pandey_kumar_mode1/327_c3_b45k_riks_prep"
-            # Tamper verifier bytes -> validate_manifest must fail hash pin
-            (bdir / "case3_standalone_solve_binding_v4.py").write_text("# tampered\n", encoding="utf-8")
+            (bdir / "case3_standalone_solve_binding_v5.py").write_text("# tampered\n", encoding="utf-8")
             with self.assertRaises(ValueError):
-                gate.validate_manifest(bdir / "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V5.json", root=tmp)
+                gate.validate_manifest(bdir / "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json", root=tmp)
 
         with tempfile.TemporaryDirectory() as td2:
             tmp2, gate2, _ = self._build_shadow_root(Path(td2), include_review=True)
             bdir2 = tmp2 / "models/pandey_kumar_mode1/327_c3_b45k_riks_prep"
-            # Tamper historical verification correlation -> dependency_error must fail
             vpath = bdir2 / "DC_ATTEMPT_LOCAL_VERIFICATION.json"
             vobj = json.loads(vpath.read_text(encoding="utf-8"))
             vobj["correlation"] = "WRONG_CORR"
             vpath.write_text(json.dumps(vobj), encoding="utf-8")
             with self.assertRaises(ValueError):
                 gate2._verify_b45k_predecessor_evidence(
-                    bdir2 / "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V5.json",
-                    gate2.CASE3_STANDALONE_SOLVE_PINS["B45K_V4"],
-                    json.loads((bdir2 / "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V5.json").read_text())["jobs"][0],
+                    bdir2 / "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json",
+                    gate2.CASE3_STANDALONE_SOLVE_PINS["B45K_V6"],
+                    json.loads((bdir2 / "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json").read_text())["jobs"][0],
                 )
 
-    def test_t08_c07_and_original_verifier_unchanged(self) -> None:
+    def test_t08_c07_and_historical_artifacts_unchanged(self) -> None:
         self.assertEqual(
             sha256_upper(REPO_ROOT / "results/validation/case3_orchestration/agent3_b45k_standalone_solve_v3/deployable/case3_standalone_solve_binding.py"),
             "D0F757A85F1666C2CD9EF0FE7CFF3EEDD5F5D722288440FEC2CF561B6A8C77D0",
+        )
+        self.assertEqual(
+            sha256_upper(REPO_ROOT / "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V5.json"),
+            "BAFB7A2504692AF1452932FFC407767334F249274264878D4F912ACA8D98E660",
+        )
+        self.assertEqual(
+            sha256_upper(REPO_ROOT / "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/submit_C3_B45K_RIKS_SOLVE_V5.pbs"),
+            "94E303067A44E1BA0A311F100BD781725D8405107B87E79CB7F2370F97FA3B3D",
         )
         gate_cand = load_module_from(CAND_DIR / "mode1_execution_gate.py", "gate_c07_check")
         self.assertEqual(gate_cand.CASE3_STANDALONE_SOLVE_PINS["C07"]["verifier_file"], "case3_standalone_solve_binding.py")
@@ -258,7 +351,7 @@ class TestB45KV4BindingClosure(unittest.TestCase):
         self.assertIn("--work-dir \"${STAGE_DIR}\"", pbs_txt)
         self.assertIn("--sta-path \"${STAGE_DIR}/C3_B45K_RIKS_SOLVE.sta\"", pbs_txt)
         self.assertIn("#PBS -N C3_B45K_RIKS_SOLVE_V4", pbs_txt)
-        self.assertIn("case3_standalone_solve_binding_v4.py", pbs_txt)
+        self.assertIn("case3_standalone_solve_binding_v5.py", pbs_txt)
         self.assertNotIn("--sta-path \"${ATTEMPT_DIR}/", pbs_txt)
 
     def test_t10_actual_1428866_sta_replay(self) -> None:

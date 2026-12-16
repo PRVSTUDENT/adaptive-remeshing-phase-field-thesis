@@ -256,22 +256,24 @@ CASE3_STANDALONE_SOLVE_PINS = {
         'verifier_file': CASE3_STANDALONE_SOLVE_VERIFIER_FILE,
         'verifier_sha256': CASE3_STANDALONE_SOLVE_VERIFIER_SHA256,
     },
-    'B45K_V4': {
+    'B45K_V6': {
         'adapter': 'mode1-qualified-batch-v2',
         'job_kind': 'SOLVE',
         'job_id': 'C3_B45K_RIKS_SOLVE_V4',
-        'variant_id': 'C3_B45K_RIKS_V4',
+        'variant_id': 'C3_B45K_RIKS_V6',
         'operation_id': 'B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V4_WATCHDOG_RECOVERY',
         'campaign_id': 'CASE3_FIXED_MESH_RIKS_REFERENCE',
         'remote_run_dir': '/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1',
-        'pbs_file': 'submit_C3_B45K_RIKS_SOLVE_V5.pbs',
-        'pbs_sha256': '94E303067A44E1BA0A311F100BD781725D8405107B87E79CB7F2370F97FA3B3D',
+        'pbs_file': 'submit_C3_B45K_RIKS_SOLVE_V6.pbs',
+        'pbs_sha256': 'DE6D305AED5F0F82F36D1416CAA2323C76F19FE87DF0B450621ECF1AE295157C',
         'pbs_job_name': 'C3_B45K_RIKS_SOLVE_V4',
         'pbs_guard_reservation_id': 'RES-C3B45K-RIKS-SOLVE-V4-B3E249',
-        'authorization_correlation_id': 'HND-C22R-B45KV5-20261216-001',
+        'authorization_correlation_id': 'HND-C22R-B45KV6-20261216-001',
+        'canonical_manifest_relpath': 'models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json',
+        'manifest_sha256': '0BAB3D876DA85046AEB0C34FBCBED2BE2E9AB738A95EC0CE111E2847D0B497DD',
         'predecessor_verification_correlation_id': 'HND-C22R-B45KOUT-20261215-001',
-        'authorization_review_relpath': 'project_coordination/bridge_thesis_review/HND-C22R-B45KV5-20261216-001.validated-response.json',
-        'authorization_schema': 'B45K_V5_SINGLE_EXECUTION_RELEASE_V1',
+        'authorization_review_relpath': 'project_coordination/bridge_thesis_review/HND-C22R-B45KV6-20261216-001.validated-response.json',
+        'authorization_schema': 'B45K_V6_SINGLE_EXECUTION_RELEASE_V1',
         'authorization_operation_id': 'B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V4_WATCHDOG_RECOVERY',
         'external_predecessor_pbs_job_id': '1428728.mmaster02',
         'external_predecessor_reservation': 'RES-C3B45K-RIKS-DC-B3E249',
@@ -303,13 +305,13 @@ CASE3_STANDALONE_SOLVE_PINS = {
         'uel_sha256': 'CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6',
         'job_notifications_sha256': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
         'n2_execution_guard_sha256': 'E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21',
-        'allowance_id': 'B45K_FORWARD_SOLVE_V4_RECOVERY_HND-C22R-B45KV5-20261216-001',
+        'allowance_id': 'B45K_FORWARD_SOLVE_V4_RECOVERY_HND-C22R-B45KV6-20261216-001',
         'allowance_max_submissions': 1,
         'cpus': 1,
         'memory_gb_max': 16,
         'walltime_hours_max': 8,
-        'verifier_file': 'case3_standalone_solve_binding_v4.py',
-        'verifier_sha256': '87983F4BED29DE13FA346CCE9414C5AAFA243311429DE0E8DF37432B9EF54B32',
+        'verifier_file': 'case3_standalone_solve_binding_v5.py',
+        'verifier_sha256': '9C246FB9E2D38174242BADE813038E2932E80E89AC2194B568BB03EE0BC3B82D',
     },
 }
 
@@ -353,7 +355,7 @@ def _require_pinned_files(files, pin, standalone):
             require(files.get(pin[file_key]) == pin[sha_key].lower(),
                     marker + ' ' + label + ' missing or hash mismatch: ' + pin[file_key])
     if 'verifier_file' in pin:
-        require(pin['verifier_file'] in (CASE3_STANDALONE_SOLVE_VERIFIER_FILE, 'case3_standalone_solve_binding_v4.py'),
+        require(pin['verifier_file'] in (CASE3_STANDALONE_SOLVE_VERIFIER_FILE, 'case3_standalone_solve_binding_v5.py'),
                 'Standalone SOLVE verifier file pin mismatch')
         require(files.get(pin['verifier_file']) == pin['verifier_sha256'].lower(),
                 'Standalone SOLVE verifier source hash differs from the pinned verifier')
