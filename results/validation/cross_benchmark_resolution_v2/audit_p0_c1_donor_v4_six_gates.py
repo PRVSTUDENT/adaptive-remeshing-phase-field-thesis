@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import json
 import math
@@ -923,7 +924,10 @@ def audit_odb_and_dat_channels(
     odb_data: Dict[str, Any] | None = None
     odb_summary: Dict[str, Any] = {"present": False, "disposition": "MISSING", "pass": False}
     if odb_path is not None and odb_path.is_file():
-        odb_data = json.loads(odb_path.read_text(encoding="utf-8"))
+        if odb_path.name.endswith(".gz"):
+            odb_data = json.loads(gzip.decompress(odb_path.read_bytes()).decode("utf-8"))
+        else:
+            odb_data = json.loads(odb_path.read_text(encoding="utf-8"))
         u2p = mesh["umat_to_phase"]
         prev_sdv1 = None
         prev_sdv2 = None
@@ -1082,6 +1086,8 @@ def audit_donor_solve(
     sta_path = sta_candidates[0] if sta_candidates else (ev_dir / "missing.sta")
     eb_path = ev_dir / "uel_energy_balance.csv"
     odb_path = ev_dir / "odb_extract.json"
+    if not odb_path.is_file() and (ev_dir / "odb_extract.json.gz").is_file():
+        odb_path = ev_dir / "odb_extract.json.gz"
     if obs_path is None and (ev_dir / "cb_obstacle_v1.txt").is_file():
         obs_path = ev_dir / "cb_obstacle_v1.txt"
 
