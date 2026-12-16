@@ -1,3 +1,21 @@
+## 16 December (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): `HND-C22R-ADAPTINC-R3-20261216-001` Received (`REJECT / DIAGNOSE`, `master_goal_status = OPEN`) — `R3-CRITICAL-01..08` Recorded at `WAIT` Boundary (0 New PBS)
+
+- **Branch & Commit Preservation**: Branch `exp/method-c-adaptive-increment-controller-v1-r3` preserves reviewed code commit `f1f98ae2e17fd7b1c7b0f424686d511c435cedef` (`34/34` regression tests PASS in `36.385s`, `REGRESSION_TEST_REPORT.json`) and archived review `HND-C22R-ADAPTINC-R3-20261216-001.validated-review.json` (`513712889c8866ac5314e29c4a80fe3fdd7d6358`, `48,213` chars).
+- **Accepted R3 Offline Subcomponents (Recorded Evidence Level)**:
+  - 71-step Case 1 strictly admissible virgin donor (`u2 = 0.007798522949218752 mm`, nodal `d_max = 0.5036953219360618`, generalized `RF2 = 0.9832859535074072 kN`, max energy defect `9.997425728357223e-08 <= 1.0e-7 kN*mm`, max generalized reaction imbalance `6.0174e-14 kN`);
+  - Generalized MPC reaction recovery (`f_red = T_u.T @ f_full`) eliminating raw hanging-node reaction imbalance (`2.75e-14 kN` donor, `2.63e-14 kN` `3,035`-elem receiver);
+  - Discarded-branch work exclusion (`in_final_accepted_pass=True`), pre-trial/post-commit obstacle separation, and bit-exact rollback of the inadmissible `FIX-13` fixed-load receiver (`stag_iter=80`, `d_max=1.0`, `dRF=-14.78%`, `dE_el=-14.78%`, `dE_frac=+211.63%`, `0` forward steps).
+- **Independent Review Blockers Recorded (`R3-CRITICAL-01`..`R3-CRITICAL-08`)**:
+  - `R3-CRITICAL-01` (HIGH): `diagnose_fix13_receiver_history_and_stiffness` filters `SPLIT_Q4` instead of actual `Q4_CHILD` mappings in `R3_CASE1_STATE_SNAPSHOTS.json`, omitting all `43` subdivided parents (`172` child quads) and reporting `subdivided_parents_count = 0`.
+  - `R3-CRITICAL-02` (HIGH): `parse_native_evidence_dir_to_trial` returns `converged=True` from non-empty `.sta`/ODB frames without requiring terminal completion, endpoint matching, or coupled acceptance.
+  - `R3-CRITICAL-03` (HIGH): Native snapshot IMIX8 verification is logged rather than fail-closed cross-checked across `.sta`/ODB/`.dat`/CSV/`cb_hold_receipt_v3.manifest`.
+  - `R3-CRITICAL-04` (HIGH): `parse_native_evidence_dir_to_trial` uses Case-1 `RealStaggeredCase1Backend` instead of model-specific constitutive/BC parameters for G0/Case 2/7-hole Case 4.
+  - `R3-CRITICAL-05` (HIGH): `build_case2_and_canon_case4_exp5r1.py` `FIX-13` certificates (`1.0` area fraction) test synthetic Gaussian damage seeds (`amp=0.56`, `d_thresh=0.15`, `H=0`), not physical accepted donors (`d >= 0.50`).
+  - `R3-CRITICAL-06` (MEDIUM): Benchmark geometry checks evaluate positive polygon area rather than signed Jacobian determinants, connectivity, slit separation, and seven void boundaries.
+  - `R3-CRITICAL-07` (HIGH): Newly built Stage-1 DATACHECK manifests (`PK_EXP5R1_PATCH_RESTART_V1_DC`, `PK_C2_C00_EXP5R1_DONOR_DC`, `PK_C4_EXP5R1_SEVENHOLE_DONOR_DC`) emit `Invoke-GuardedSsh.ps1 ... qsub` commands and lack registered live `scripts/hpc/` profiles (`0` submissions authorized; `authorized_new_submissions_by_this_review = 0`).
+  - `R3-CRITICAL-08` (MEDIUM): `transferred_state` top-level `e_elastic_kNmm` (`0.00383409`) and `e_fracture_kNmm` retain donor metadata values whereas `coupled_audit` reports reconstructed transferred values (`0.00382756 kN*mm`).
+- **Required Hold & Resume Condition**: `WAIT` at the passed `2026-12-15` owner code-finalisation boundary recorded in `.agents/scripts/bridge_research_policy.json` until explicit owner authorization reopens bounded R4 offline fixes (`R4-01..R4-06`) and Stage-1 controller registration. Preserve `1429337.mmaster02` (`Q`), `1429182.mmaster02`, `1429183.mmaster02`, `1429277.mmaster02`, `1424916`, frozen `CE8D5EDC`, `EXP_V5_R1`, `FIX-13`, `F1852`, `H15`, and `HOLD_AT_V3`. `EXP-01..EXP-04` remain `BLOCKED`.
+
 ## 16 December: `HND-008` Reconciled (`APPROVE / CONTINUE`); `V10R4-R2` Deployed Live; `PK_C1_C00_EXP5R1_DONOR_V4` Submitted as `1429337.mmaster02` (`Q`); `P0-V4-AUDIT-R01..R05` Closed (`9/9 PASS` + `--selftest PASS`, `master OPEN`, +1 PBS queued)
 
 - **Reconciled `HND-C22R-G0EXP5R1-20261216-008` (`HND-C22R-G0EXP5R1-20261216-008.validated-inner.json` `1FAFF55B...`, `APPROVE / CONTINUE`)**:
