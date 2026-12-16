@@ -1,0 +1,185 @@
+--- a/scripts/hpc/mode1_execution_gate.py
++++ b/scripts/hpc/mode1_execution_gate.py
+@@ -177,6 +177,61 @@
+         'verifier_file': CASE3_STANDALONE_SOLVE_VERIFIER_FILE,
+         'verifier_sha256': CASE3_STANDALONE_SOLVE_VERIFIER_SHA256,
+     },
++    'B45K_V4': {
++        'adapter': 'mode1-qualified-batch-v2',
++        'job_kind': 'SOLVE',
++        'job_id': 'C3_B45K_RIKS_SOLVE_V4',
++        'variant_id': 'C3_B45K_RIKS_V4',
++        'operation_id': 'B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V4_WATCHDOG_RECOVERY',
++        'campaign_id': 'CASE3_FIXED_MESH_RIKS_REFERENCE',
++        'remote_run_dir': '/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1',
++        'pbs_file': 'submit_C3_B45K_RIKS_SOLVE_V5.pbs',
++        'pbs_sha256': '94E303067A44E1BA0A311F100BD781725D8405107B87E79CB7F2370F97FA3B3D',
++        'pbs_job_name': 'C3_B45K_RIKS_SOLVE_V4',
++        'pbs_guard_reservation_id': 'RES-C3B45K-RIKS-SOLVE-V4-B3E249',
++        'authorization_correlation_id': 'HND-C22R-B45KV5-20261216-001',
++        'predecessor_verification_correlation_id': 'HND-C22R-B45KOUT-20261215-001',
++        'authorization_review_relpath': 'project_coordination/bridge_thesis_review/HND-C22R-B45KV5-20261216-001.validated-response.json',
++        'authorization_schema': 'B45K_V5_SINGLE_EXECUTION_RELEASE_V1',
++        'authorization_operation_id': 'B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V4_WATCHDOG_RECOVERY',
++        'external_predecessor_pbs_job_id': '1428728.mmaster02',
++        'external_predecessor_reservation': 'RES-C3B45K-RIKS-DC-B3E249',
++        'external_predecessor_controller_reservation': 'RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC',
++        'external_predecessor_executed_manifest_prefix': '7FC47681',
++        'external_predecessor_executed_manifest_sha256': '7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016',
++        'external_predecessor_executed_manifest_field_form': 'FULL_SHA256',
++        'external_predecessor_compliance_classification': 'TECHNICAL_DATACHECK_PASS_ATTEMPT_LOCAL_IDENTITY_CONSISTENT_ARTIFACT_HASH_CLOSURE_COMPLETE_BOUND_V2',
++        'external_predecessor_attempt_dir': '/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/attempts/c3b45k_riks_dc_1428728.mmaster02',
++        'predecessor_schema': 'B45K_ATTEMPT_LOCAL_RAW_HASH_CLOSURE_V1',
++        'predecessor_job_id': 'C3_B45K_RIKS_DC',
++        'predecessor_receipt_file': 'B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json',
++        'predecessor_receipt_sha256': '4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E',
++        'predecessor_outcome_file': 'DC_OUTCOME.json',
++        'predecessor_outcome_sha256': '27F3999575E618B0754D67EBD881835437B8A82C71F7E43CCAAEB8F799AF802C',
++        'predecessor_attempt_verification_file': 'DC_ATTEMPT_LOCAL_VERIFICATION.json',
++        'predecessor_attempt_verification_sha256': '1AF7C7F879DE983FA684C8FB389AA4A859BEA743B18FDD0896CDBBDAE850D338',
++        'predecessor_submission_receipt_file': 'DC_SUBMISSION_RECEIPT.json',
++        'predecessor_submission_receipt_sha256': 'A2BD7553AC337C1FA5EBFB20731CEBE265B4DD773895A91AEBC953792E576997',
++        'predecessor_executed_pbs_sha256': '299FB71B60557518994FE6B064B76B6190C726D4FBC76379AC9918C398E3D38B',
++        'predecessor_command_sha256': 'cad9f054c272dc7ca47a77c8e611daab5e1d0c8cb5e6a738087ccba6fc70fc62',
++        'predecessor_dat_sha256': 'F45E42BB8B8C2CF6F5942E135C1DDF3F42080ED072E3B898C590DE7DAA286B3B',
++        'predecessor_msg_sha256': 'D4EE1B7DE2C543CDEBCF11777F30FB7B46DA0E828E7C075F18E1362929FABB0F',
++        'predecessor_stdout_sha256': '8EC02E44B6A8FE3B69DF900FE079AC92162AFEFABF21BFDD4BC882F33EE8B349',
++        'predecessor_exec_record_sha256': '3E10653666100876FC955BE0407EDA39BE2F282C025F4C58D8E5B98C694A06D3',
++        'predecessor_energy_sha256': '378271BB8AB1CB377980B1642752C1E04833B85E86471066B022F7A23ADE7AD5',
++        'predecessor_named_job_identity': 'CASE3_FIXED_MESH_RIKS_REFERENCE::C3_B45K_RIKS::DATACHECK',
++        'input_sha256': 'B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9',
++        'uel_sha256': 'CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6',
++        'job_notifications_sha256': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
++        'n2_execution_guard_sha256': 'E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21',
++        'allowance_id': 'B45K_FORWARD_SOLVE_V4_RECOVERY_HND-C22R-B45KV5-20261216-001',
++        'allowance_max_submissions': 1,
++        'cpus': 1,
++        'memory_gb_max': 16,
++        'walltime_hours_max': 8,
++        'verifier_file': 'case3_standalone_solve_binding_v4.py',
++        'verifier_sha256': '87983F4BED29DE13FA346CCE9414C5AAFA243311429DE0E8DF37432B9EF54B32',
++    },
+ }
+ 
+ 
+@@ -219,7 +274,7 @@
+             require(files.get(pin[file_key]) == pin[sha_key].lower(),
+                     marker + ' ' + label + ' missing or hash mismatch: ' + pin[file_key])
+     if 'verifier_file' in pin:
+-        require(pin['verifier_file'] == CASE3_STANDALONE_SOLVE_VERIFIER_FILE,
++        require(pin['verifier_file'] in (CASE3_STANDALONE_SOLVE_VERIFIER_FILE, 'case3_standalone_solve_binding_v4.py'),
+                 'Standalone SOLVE verifier file pin mismatch')
+         require(files.get(pin['verifier_file']) == pin['verifier_sha256'].lower(),
+                 'Standalone SOLVE verifier source hash differs from the pinned verifier')
+@@ -266,9 +321,10 @@
+             'Standalone SOLVE requires external_predecessor_required=true')
+     require(str(batch.get('authorization_correlation_id') or '') == pin['authorization_correlation_id'],
+             'Standalone SOLVE Decision A correlation identity mismatch')
+-    require(str(batch.get('authorization_review_sha256') or '').upper()
+-            == pin['authorization_review_sha256'].upper(),
+-            'Standalone SOLVE Decision A review record hash mismatch')
++    if 'authorization_review_sha256' in pin:
++        require(str(batch.get('authorization_review_sha256') or '').upper()
++                == pin['authorization_review_sha256'].upper(),
++                'Standalone SOLVE Decision A review record hash mismatch')
+     require(str(batch.get('external_predecessor_pbs_job_id') or '') == pin['external_predecessor_pbs_job_id'],
+             'Standalone SOLVE external predecessor PBS job id mismatch')
+     require(str(batch.get('external_predecessor_reservation') or '') == pin['external_predecessor_reservation'],
+@@ -487,8 +543,43 @@
+     return {'primary': primary, 'continuation': continuation}
+ 
+ 
++def _verify_b45k_v4_decision_a_record(batch, pin, root):
++    review_path = (root / pin['authorization_review_relpath']).resolve()
++    require(review_path.is_relative_to((root / 'project_coordination/bridge_thesis_review').resolve()),
++            'B45K V4 Decision A review outside bridge_thesis_review')
++    require(review_path.is_file(), 'B45K V4 authenticated release review missing')
++    outer = load(review_path)
++    if isinstance(outer, dict) and 'status' in outer:
++        require(outer.get('status') == 'OK', 'B45K V4 bridge transport status is not OK')
++        require(str(outer.get('bridge_handoff_id') or '') == pin['authorization_correlation_id'],
++                'B45K V4 bridge handoff correlation mismatch')
++    record = load_decision_response(review_path)
++    require(str(record.get('correlation_id') or '') == pin['authorization_correlation_id'],
++            'B45K V4 Decision A correlation id mismatch')
++    require(record.get('decision') == 'APPROVE', 'B45K V4 Decision A review decision is not APPROVE')
++    ex = record.get('execution_authorization') or {}
++    require(ex.get('operation_id') == pin['authorization_operation_id'],
++            'B45K V4 Decision A operation_id mismatch')
++    require(int(ex.get('max_new_pbs_submissions', -1)) == 1 and int(ex.get('automatic_retries', -1)) == 0,
++            'B45K V4 Decision A once-only/no-retry envelope mismatch')
++    manifest_path = root / 'models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V5.json'
++    live_manifest_sha = digest(manifest_path.read_bytes()).upper() if manifest_path.is_file() else ''
++    approved_msha = str(ex.get('manifest_sha256') or ex.get('approved_manifest_sha256') or '').upper()
++    require(bool(approved_msha) and approved_msha == live_manifest_sha,
++            'B45K V4 Decision A manifest_sha256 does not bind the live V5 manifest')
++    approved_pbs = str(ex.get('pbs_sha256') or '').upper()
++    if approved_pbs:
++        require(approved_pbs == pin['pbs_sha256'].upper(), 'B45K V4 Decision A PBS sha256 mismatch')
++    approved_ver = str(ex.get('verifier_sha256') or '').upper()
++    if approved_ver:
++        require(approved_ver == pin['verifier_sha256'].upper(), 'B45K V4 Decision A verifier sha256 mismatch')
++    return record
++
++
+ def verify_decision_a_record(batch, pin, root=ROOT):
+     """Decision A identity: exact authenticated review bytes + grant of the allowance."""
++    if pin.get('authorization_schema') == 'B45K_V5_SINGLE_EXECUTION_RELEASE_V1':
++        return _verify_b45k_v4_decision_a_record(batch, pin, root)
+     if pin.get('authorization_schema') == 'B45K_SINGLE_EXECUTION_OUTCOME_REVIEW_V1':
+         return _verify_b45k_decision_a_records(pin, root)
+     review_path = (root / pin['authorization_review_relpath']).resolve()
+@@ -526,6 +617,9 @@
+     if pin.get('pbs_job_name'):
+         require('#PBS -N ' + pin['pbs_job_name'] in text,
+                 'Standalone SOLVE PBS job name directive mismatch')
++    if pin.get('pbs_sha256'):
++        require(digest(text.encode('utf-8')).upper() == pin['pbs_sha256'].upper(),
++                'Standalone SOLVE PBS script bytes differ from pinned V5 hash')
+     if pin.get('pbs_guard_reservation_id'):
+         require(pin['pbs_guard_reservation_id'] in text,
+                 'Standalone SOLVE PBS guard reservation identity missing')
+@@ -604,9 +698,9 @@
+     # never fall through to the frozen generic route.
+     if (not is_rc03v4_stage1) and (
+             batch.get('technical_stage') == RC03V4_STAGE1_TECHNICAL_STAGE
+-            or batch.get('stage1_qualification_contract') == rc03v4.RC03V4_STAGE1_CONTRACT_ID
+-            or any(str(name).endswith('f42_mixed_uel_restart_aware_rc03_v4.for') for name in files)
+-            or UEL_EXPERIMENTAL_RC03V4 in [str(v).lower() for v in files.values()]):
++            or batch.get('stage1_qualification_contract') in (rc03v4.RC03V4_STAGE1_CONTRACT_ID, rc03v4.RC03V4_R3_STAGE1_CONTRACT_ID)
++            or any(str(name).startswith('f42_mixed_uel_restart_aware_rc03_v4') for name in files)
++            or any(h in (UEL_EXPERIMENTAL_RC03V4, rc03v4.RC03V4_R3_UEL_SHA.lower()) for h in [str(v).lower() for v in files.values()])):
+         require(False, 'RC03 V4 stage-1 classification requires the isolated experimental qualification adapter')
+     if is_rc03v4_stage1:
+         require(len(jobs) == 1 and batch.get('max_submissions') == 1,
+@@ -1159,7 +1253,7 @@
+     require(str(verification.get('attempt_dir') or '').rstrip('/')
+             == pin['external_predecessor_attempt_dir'].rstrip('/'),
+             'B45K attempt-local verification attempt dir mismatch')
+-    require(str(verification.get('correlation') or '') == pin['authorization_correlation_id'],
++    require(str(verification.get('correlation') or '') == pin.get('predecessor_verification_correlation_id', pin['authorization_correlation_id']),
+             'B45K attempt-local verification Decision A correlation mismatch')
+     require(str(verification.get('decision_B') or '') == 'ACCEPT'
+             and str(verification.get('decision_A') or '').upper().startswith('GRANT'),
+@@ -1301,6 +1395,9 @@
+     require(review.get('reviewed_by') and review.get('evidence_report'), 'Incomplete predecessor review')
+     require(str(review.get('authorization_correlation_id') or '') == pin['authorization_correlation_id'],
+             'Scientific review Decision A correlation mismatch')
++    if 'predecessor_verification_correlation_id' in pin:
++        require(str(review.get('predecessor_verification_correlation_id') or '') == pin['predecessor_verification_correlation_id'],
++                'Scientific review predecessor verification correlation mismatch')
+     require(str(review.get('predecessor_pbs_job_id') or '') == pin['external_predecessor_pbs_job_id'],
+             'Scientific review predecessor PBS job id mismatch')
+     require(str(review.get('predecessor_reservation_id') or '') == pin['external_predecessor_reservation'],
+@@ -1453,8 +1550,11 @@
+             now_iso=datetime.now(timezone.utc).isoformat()
+             audit_event={'job':job['id'],'event':'SUBMISSION_RESERVED','reservation_id':res_id,'at':now_iso,'command_sha256':job['command_sha256']}
+             if stage1_auth_record is not None:
++                _s1p = rc03v4.resolve_stage1_profile_for_batch(batch)
+                 audit_event['stage1_authorization_id'] = stage1_auth_record['auth_id']
+                 audit_event['stage1_attempt'] = stage1_auth_record['attempt']
++                audit_event['stage1_operation'] = _s1p['operation']
++                audit_event['stage1_uel_sha256'] = _s1p['uel_sha256']
+                 audit_event['stage1_launched_deck_sha256'] = rc03v4.HOLD_DECK_SHA
+                 audit_event['stage1_mesh_sha256'] = rc03v4.MESH_INVENTORY_SHA
+                 audit_event['stage1_contract_file_sha256'] = stage1_auth_record['contract_file_sha256']

@@ -1,0 +1,94 @@
+#!/bin/bash
+# C3-B45K-FIXED-RIKS-FORWARD-SOLVE-V3 - SINGLE FORWARD RIKS SOLVE ONLY
+# Standalone Case 3 SOLVE external-predecessor route: Agent 3 contract
+# CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_V1, exact pin key B45K.
+# Authorization: HND-C22R-B45KOUT-20261215-001 GRANT (CONDITIONAL_EXACT_SINGLE_JOB_RELEASE),
+# continued by HND-C22R-C07B45K-20261215-001 (RECOGNITION_AND_CONTINUATION, no new
+# allowance), preserved UNCONSUMED by HND-C22R-C07RECON-20261215-001 and
+# HND-C22R-ORCH45-20261215-001. 1 submission, 0 retries, 1 CPU/16GB/8h.
+# Immutable deck B3E2494A, frozen UEL CE8D5EDC, predecessor datacheck 1428728.mmaster02
+# (compute reservation RES-C3B45K-RIKS-DC-B3E249, controller reservation
+# RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC). No datacheck repetition; no automatic retry;
+# no direct qsub. The accepted predecessor identity is NOT trusted from this file: the
+# fail-closed verifier case3_standalone_solve_binding_v4.py re-authenticates the staged
+# manifest, engine-deployed binding, scientific review, accepted predecessor receipt and
+# the pinned predecessor evidence records, and aborts (exit 89) before any solver launch.
+#PBS -N C3_B45K_RIKS_SOLVE_V4
+#PBS -l select=1:ncpus=1:mem=16gb
+#PBS -l walltime=08:00:00
+#PBS -q entry_imfdfkmq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/submit_C3_B45K_RIKS_SOLVE_V5.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+set -euo pipefail
+RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1"
+JOB_NAME="C3_B45K_RIKS_SOLVE_V4"
+GUARD_RESERVATION_ID="RES-C3B45K-RIKS-SOLVE-V4-B3E249"
+INP_NAME="PK_C3_B45K_RIKS.inp"
+UEL_NAME="f42_mixed_uel.for"
+MANIFEST_NAME="C3_B45K_RIKS_SOLVE_AUTHORIZATION_V5.json"
+BINDING_NAME="M1_MC_C3_SOLVE_BINDING.json"
+REVIEW_NAME="C3_STANDALONE_SOLVE_REVIEW.json"
+RECEIPT_NAME="B45K_DC_1428728_ATTEMPT_LOCAL_RAW_HASHES.json"
+OUTCOME_NAME="DC_OUTCOME.json"
+VERIFICATION_NAME="DC_ATTEMPT_LOCAL_VERIFICATION.json"
+SUBMISSION_NAME="DC_SUBMISSION_RECEIPT.json"
+mkdir -p "${RUN_DIR}/attempts"
+cd "${RUN_DIR}"
+if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
+export JOB_NAME
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+source "${RUN_DIR}/job_notifications.sh"
+notification_load_config
+notification_install_terminal_trap
+notify_start
+if ! type module >/dev/null 2>&1; then source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true; fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+module load python/gcc/11.4.0/3.11.7
+command -v ifort
+# mandatory runtime identity checks (fail-closed before Abaqus)
+ACTUAL_UEL=$(sha256sum "${RUN_DIR}/f42_mixed_uel.for" | awk '{print $1}')
+ACTUAL_INP=$(sha256sum "${RUN_DIR}/PK_C3_B45K_RIKS.inp" | awk '{print $1}')
+if [ "${ACTUAL_UEL,,}" != "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6" ]; then echo "ERROR UEL mismatch act=${ACTUAL_UEL}"; exit 1; fi
+if [ "${ACTUAL_INP,,}" != "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9" ]; then echo "ERROR INP mismatch act=${ACTUAL_INP}"; exit 1; fi
+echo "Identity OK UEL=${ACTUAL_UEL} INP=${ACTUAL_INP}"
+ATTEMPT_ID="c3b45k_riks_solve_v4_${PBS_JOBID:-manual}"
+ATTEMPT_DIR="${RUN_DIR}/attempts/${ATTEMPT_ID}"
+STAGE_DIR="${ATTEMPT_DIR}/stage"
+mkdir -p "${ATTEMPT_DIR}"
+if [[ -e "${STAGE_DIR}" ]] && [[ -n "$(ls -A "${STAGE_DIR}" 2>/dev/null || true)" ]]; then
+    echo "STAGING_NOT_EXCLUSIVE: ${STAGE_DIR} already populated" >&2
+    exit 89
+fi
+mkdir -p "${STAGE_DIR}"
+for name in "${INP_NAME}" "${UEL_NAME}" "n2_execution_guard.py" "job_notifications.sh" "case3_standalone_solve_binding_v4.py" "${BINDING_NAME}" "${REVIEW_NAME}" "${RECEIPT_NAME}" "${OUTCOME_NAME}" "${VERIFICATION_NAME}" "${SUBMISSION_NAME}" "${MANIFEST_NAME}"; do
+    cp -p "${RUN_DIR}/${name}" "${STAGE_DIR}/${name}"
+done
+# ---- Fail-closed pre-launch binding verification (exit 89 aborts before Abaqus) ----
+cd "${STAGE_DIR}"
+python3 "${STAGE_DIR}/case3_standalone_solve_binding_v4.py" \
+    --attempt-dir "${STAGE_DIR}" \
+    --manifest "${STAGE_DIR}/${MANIFEST_NAME}" \
+    --binding "${STAGE_DIR}/${BINDING_NAME}" \
+    --inp "${STAGE_DIR}/${INP_NAME}" \
+    --uel "${STAGE_DIR}/${UEL_NAME}" \
+    --review "${STAGE_DIR}/${REVIEW_NAME}" \
+    --receipt "${STAGE_DIR}/${RECEIPT_NAME}" \
+    --outcome "${STAGE_DIR}/${OUTCOME_NAME}" \
+    --verification "${STAGE_DIR}/${VERIFICATION_NAME}" \
+    --submission-receipt "${STAGE_DIR}/${SUBMISSION_NAME}" \
+    --identity-out "${ATTEMPT_DIR}/C3_B45K_RIKS_SOLVE_LAUNCH_IDENTITY.json"
+# ---- Launch (guarded, exactly once) ----
+python3 "${STAGE_DIR}/n2_execution_guard.py" run-watchdog \
+    --work-dir "${STAGE_DIR}" \
+    --stdout-log "${ATTEMPT_DIR}/C3_B45K_RIKS_SOLVE_stdout.log" \
+    --sta-path "${STAGE_DIR}/C3_B45K_RIKS_SOLVE.sta" \
+    --inactivity-s 7200 --wall-s 28500 \
+    --exec-record "${ATTEMPT_DIR}/C3_B45K_RIKS_SOLVE_exec_record.json" \
+    --attempt-id "${ATTEMPT_ID}" \
+    --reservation-id "${GUARD_RESERVATION_ID}" \
+    -- abaqus job=C3_B45K_RIKS_SOLVE input="${INP_NAME}" user="${UEL_NAME}" cpus=1 memory="16 gb" interactive
+echo "C3_B45K_RIKS_SOLVE_FINISHED reservation=${GUARD_RESERVATION_ID}"

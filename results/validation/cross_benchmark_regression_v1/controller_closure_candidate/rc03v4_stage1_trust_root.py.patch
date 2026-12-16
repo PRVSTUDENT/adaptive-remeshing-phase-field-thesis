@@ -1,0 +1,560 @@
+--- a/scripts/hpc/rc03v4_stage1_trust_root.py
++++ b/scripts/hpc/rc03v4_stage1_trust_root.py
+@@ -75,6 +75,47 @@
+ STAGE1_ATTEMPT = 'A6Q-V4-ATTEMPT-0001'
+ STAGE1_AUTH_ID = 'A6Q-V4-AUTHORIZATION-0001'
+ STAGE1_AUTH_ALLOWANCE = 'RC03V4_STAGE1_SINGLE_ATTEMPT_ALLOWANCE'
++
++RC03V4_R3_STAGE1_CONTRACT_ID = 'RC03_V4_R3_STAGE1_EXACT_BINDING_V1'
++RC03V4_R3_UEL_SHA = '83AB2F60CE8F2713CE54F1CB2FE919B356BA72BCCC89FFBE0771DDF804665AB5'
++RC03V4_R3_UEL_ANCHOR = '13EF641127EF45E401139D7514DBA0EFE26F82B6ED63FF657532FD194BF6FC36'
++RC03V4_R3_OPERATION = 'A6_RC03_V4_R3_TRISTATE_STAGE1_DC'
++RC03V4_R3_STAGE_JOB = 'c3_c07q_a1_s1_hold_dc_r3'
++RC03V4_R3_ATTEMPT = 'A6Q-V4-ATTEMPT-R3-0001'
++RC03V4_R3_AUTH_ID = 'A6Q-V4-AUTHORIZATION-R3-0001'
++RC03V4_R3_AUTH_ALLOWANCE = 'RC03V4_STAGE1_R3_CORRECTIVE_ATTEMPT_ALLOWANCE'
++RC03V4_R3_PBS_SOURCE = 'f42_mixed_uel_restart_aware_rc03_v4_r3.for'
++RC03V4_R3_MANIFEST_SHA = '5AF6E91C8D4AC76E2904BE4EA12737CCCC3F22CF71EE9220AEEB53334D0CAEBB'
++
++STAGE1_PROFILES = {
++    RC03V4_STAGE1_CONTRACT_ID: {
++        'contract_id': RC03V4_STAGE1_CONTRACT_ID,
++        'uel_sha256': UEL_SHA,
++        'uel_anchor_sha256': UEL_ANCHOR,
++        'operation': OPERATION,
++        'stage_job': STAGE_JOB[1],
++        'attempt': STAGE1_ATTEMPT,
++        'auth_id': STAGE1_AUTH_ID,
++        'allowance_id': STAGE1_AUTH_ALLOWANCE,
++        'pbs_source': 'f42_mixed_uel_restart_aware_rc03_v4.for',
++        'manifest_sha256': 'D13321FFDC47724E5715760B10DF168F45CD31ACAE2AAD89786075E64D17F049',
++        'scoped_once_only': False,
++    },
++    RC03V4_R3_STAGE1_CONTRACT_ID: {
++        'contract_id': RC03V4_R3_STAGE1_CONTRACT_ID,
++        'uel_sha256': RC03V4_R3_UEL_SHA,
++        'uel_anchor_sha256': RC03V4_R3_UEL_ANCHOR,
++        'operation': RC03V4_R3_OPERATION,
++        'stage_job': RC03V4_R3_STAGE_JOB,
++        'attempt': RC03V4_R3_ATTEMPT,
++        'auth_id': RC03V4_R3_AUTH_ID,
++        'allowance_id': RC03V4_R3_AUTH_ALLOWANCE,
++        'pbs_source': RC03V4_R3_PBS_SOURCE,
++        'manifest_sha256': RC03V4_R3_MANIFEST_SHA,
++        'scoped_once_only': True,
++    },
++}
++
+ 
+ # Exact stage-1 resource envelope (HND-C22R-ORCH55-20261215-001).
+ STAGE1_CPUS = 1
+@@ -195,6 +236,17 @@
+     if not condition:
+         raise ValueError(reason)
+ 
++def resolve_stage1_profile(contract_id=None):
++    cid = str(contract_id or RC03V4_STAGE1_CONTRACT_ID)
++    require(cid in STAGE1_PROFILES, 'RC03 V4 stage-1 unknown contract profile: ' + cid)
++    return STAGE1_PROFILES[cid]
++
++def resolve_stage1_profile_for_batch(batch):
++    cid = (batch or {}).get('stage1_qualification_contract')
++    if not cid:
++        return STAGE1_PROFILES[RC03V4_STAGE1_CONTRACT_ID]
++    return resolve_stage1_profile(cid)
++
+ 
+ def _now_iso():
+     return datetime.now(timezone.utc).isoformat()
+@@ -211,21 +263,23 @@
+         or s.upper() in ('NONE', 'NULL', 'TBD', 'AB' * 32)
+ 
+ 
+-def anchor_of(source_bytes):
++def anchor_of(source_bytes, expected_anchor=None):
+     """Recompute the V4 content anchor from exact source bytes."""
++    import re as _re
+     text = source_bytes.decode('latin-1')
+     zero = '0' * 32
+-    old = UEL_ANCHOR[:32] + "'//\n     1                '" + UEL_ANCHOR[32:]
+-    new = zero + "'//\n     1                '" + zero
+-    if old not in text:
+-        return None
+-    return sha_bytes(text.replace(old, new).encode('latin-1'))
++    candidates = [expected_anchor] if expected_anchor else [UEL_ANCHOR, RC03V4_R3_UEL_ANCHOR]
++    for anc in candidates:
++        pat = _re.compile(anc[:32] + r"'//\s*\n\s*1\s*'" + anc[32:], _re.IGNORECASE)
++        if pat.search(text):
++            return sha_bytes(pat.sub(zero + "'//\n     1                '" + zero, text, count=1).encode('latin-1'))
++    return None
+ 
+ 
+ def verify_source_bytes(source_bytes, expected_sha=UEL_SHA, expected_anchor=UEL_ANCHOR):
+     require(sha_bytes(source_bytes) == expected_sha.upper(),
+             'RC03 V4 experimental UEL source hash mismatch')
+-    anchor = anchor_of(source_bytes)
++    anchor = anchor_of(source_bytes, expected_anchor=expected_anchor)
+     require(anchor is not None and anchor == expected_anchor.upper(),
+             'RC03 V4 experimental UEL content anchor mismatch')
+     return {'uel_sha256': expected_sha.upper(), 'uel_content_anchor_sha256': expected_anchor.upper()}
+@@ -234,18 +288,19 @@
+ # ---------------------------------------------------------------------------
+ # contract file rendering (controller-owned, deterministic)
+ # ---------------------------------------------------------------------------
+-def stage1_descriptor_fields(attempt=STAGE1_ATTEMPT):
++def stage1_descriptor_fields(attempt=STAGE1_ATTEMPT, profile=None):
++    p = profile or STAGE1_PROFILES[RC03V4_STAGE1_CONTRACT_ID]
+     return {
+         'magic': 'A6EXECMODE v3',
+         'mode': 'FRESH',
+-        'job': STAGE_JOB[1],
++        'job': p['stage_job'],
+         'pred': 'NONE',
+         'nphys': NPHYS,
+         'pred_dir': 'NONE',
+         'campaign': CAMPAIGN,
+-        'operation': OPERATION,
+-        'uel_sha256': UEL_SHA,
+-        'uel_anchor_sha256': UEL_ANCHOR,
++        'operation': p['operation'],
++        'uel_sha256': p['uel_sha256'],
++        'uel_anchor_sha256': p['uel_anchor_sha256'],
+         'deck_sha256': HOLD_DECK_SHA,
+         'mesh_sha256': MESH_INVENTORY_SHA,
+         'pred_reservation': 'NONE',
+@@ -258,7 +313,7 @@
+         'attempt': attempt,
+         'auth_sha256': None,
+         'auth_digest_file': 'cb_attempt_auth_v1.sha256',
+-        'auth_id': STAGE1_AUTH_ID,
++        'auth_id': p['auth_id'],
+     }
+ 
+ 
+@@ -283,8 +338,10 @@
+     return out
+ 
+ 
+-def render_stage1_contract_files(attempt=STAGE1_ATTEMPT, auth_id=STAGE1_AUTH_ID):
+-    fields = stage1_descriptor_fields(attempt=attempt)
++def render_stage1_contract_files(attempt=None, auth_id=None, profile=None):
++    p = profile or STAGE1_PROFILES[RC03V4_STAGE1_CONTRACT_ID]
++    fields = stage1_descriptor_fields(attempt=attempt or p['attempt'], profile=p)
++    auth_id = auth_id or p['auth_id']
+     fields['auth_id'] = auth_id
+     auth_bytes = ('\n'.join(auth_lines(fields)) + '\n').encode('ascii')
+     auth_digest = sha_bytes(auth_bytes)
+@@ -475,10 +532,12 @@
+             self.section['consumed'].append(auth_id)
+ 
+     def issue(self, stage, attempt, auth_id, bundle, manifest_sha256=None,
+-              reservation_id=None):
++              reservation_id=None, profile=None):
+         fields = bundle['fields']
+         require(stage in STAGE_JOB, 'Unknown stage')
+-        require(fields['job'] == STAGE_JOB[stage], 'Job does not belong to stage')
++        _p = profile or STAGE1_PROFILES[RC03V4_STAGE1_CONTRACT_ID]
++        _exp_job = _p['stage_job'] if stage == 1 else STAGE_JOB[stage]
++        require(fields['job'] == _exp_job, 'Job does not belong to stage')
+         require(fields['attempt'] == attempt, 'Attempt binding mismatch')
+         for rec in self.section['records']:
+             require(rec.get('auth_id') != auth_id,
+@@ -491,14 +550,14 @@
+             'auth_id': auth_id,
+             'stage': stage,
+             'attempt': attempt,
+-            'job': STAGE_JOB[stage],
++            'job': _exp_job,
+             'manifest_sha256': manifest_sha256,
+-            'uel_sha256': UEL_SHA,
+-            'uel_anchor_sha256': UEL_ANCHOR,
++            'uel_sha256': _p['uel_sha256'] if stage == 1 else UEL_SHA,
++            'uel_anchor_sha256': _p['uel_anchor_sha256'] if stage == 1 else UEL_ANCHOR,
+             'deck_sha256': HOLD_DECK_SHA,
+             'mesh_sha256': MESH_INVENTORY_SHA,
+             'campaign': CAMPAIGN,
+-            'operation': OPERATION,
++            'operation': _p['operation'] if stage == 1 else OPERATION,
+             'auth_file_sha256': sha_bytes(bundle['contract']['cb_attempt_auth_v1.txt']),
+             'auth_file_bytes': len(bundle['contract']['cb_attempt_auth_v1.txt']),
+             'issued_once': True,
+@@ -609,13 +668,15 @@
+         batch.get('operation_id') if operation_id.upper() == CAMPAIGN else None,
+     ], 'campaign identity')
+     operation_values = []
+-    if operation_id.upper() == OPERATION:
++    profile = resolve_stage1_profile_for_batch(batch)
++    expected_op = profile['operation']
++    if operation_id.upper() == expected_op:
+         operation_values.append(batch.get('operation_id'))
+     if batch.get('operation'):
+         operation_values.append(batch.get('operation'))
+     if not operation_values:
+         operation_values.append(batch.get('prepared_by_operation'))
+-    elif str(batch.get('prepared_by_operation') or '').upper() == OPERATION:
++    elif str(batch.get('prepared_by_operation') or '').upper() == expected_op:
+         operation_values.append(batch.get('prepared_by_operation'))
+     operation = _stage1_identity_values(operation_values, 'operation identity')
+     return {
+@@ -645,7 +706,8 @@
+     }
+ 
+ 
+-def verify_stage1_pbs_contract(text):
++def verify_stage1_pbs_contract(text, profile=None):
++    p = profile or STAGE1_PROFILES[RC03V4_STAGE1_CONTRACT_ID]
+     """Fail-closed exact stage-1 PBS contract (ORCH56-INT-06).
+ 
+     The single Abaqus invocation must equal the pinned datacheck argv exactly:
+@@ -659,7 +721,9 @@
+             'RC03 V4 stage-1 PBS script is empty')
+     require('RUN_DIR="%s"' % STAGE1_PBS_RUN_DIR in text,
+             'RC03 V4 stage-1 PBS run directory is not the exact pinned directory')
+-    for directive in STAGE1_PBS_REQUIRED_LINES:
++    req_lines = [('#PBS -N ' + p['stage_job']) if ln == ('#PBS -N ' + STAGE_JOB[1]) else (p['uel_sha256'].lower() if ln == UEL_SHA.lower() else ln) for ln in STAGE1_PBS_REQUIRED_LINES]
++    expected_argv = ['abaqus', 'job=' + p['stage_job'], 'input=' + STAGE1_PBS_INPUT, 'user=' + p['pbs_source'], 'cpus=1', 'memory=16 gb', 'datacheck', 'interactive']
++    for directive in req_lines:
+         require(directive in text,
+                 'RC03 V4 stage-1 PBS contract missing: ' + directive)
+     invocations = []
+@@ -684,7 +748,7 @@
+             require(lowered != forbidden and not lowered.startswith(forbidden + '='),
+                     'RC03 V4 stage-1 PBS carries a prohibited Abaqus argument: '
+                     + token)
+-    require(argv == STAGE1_PBS_ABAQUS_ARGV,
++    require(argv == expected_argv,
+             'RC03 V4 stage-1 PBS Abaqus invocation differs from the pinned '
+             'datacheck argv: ' + repr(argv))
+     require('datacheck' in argv,
+@@ -701,23 +765,22 @@
+             'RC03 V4 stage-1 requires the isolated qualification adapter')
+     require(batch.get('technical_stage') == RC03V4_STAGE1_TECHNICAL_STAGE,
+             'RC03 V4 stage-1 technical stage token mismatch')
+-    require(batch.get('stage1_qualification_contract') == RC03V4_STAGE1_CONTRACT_ID,
+-            'RC03 V4 stage-1 opt-in contract identifier missing or wrong')
++    profile = resolve_stage1_profile(batch.get('stage1_qualification_contract'))
+     require(batch.get('scientific_scope') == 'MODE1', 'RC03 V4 stage-1 scientific scope must be MODE1')
+     require(str(batch.get('batch_name') or '').startswith(('MODE1_', 'M1_')),
+             'RC03 V4 stage-1 batch name outside registered scope')
+     bindings = resolve_stage1_binding_fields(batch)
+     require(bindings['campaign'] == CAMPAIGN, 'RC03 V4 stage-1 campaign identity mismatch')
+-    require(bindings['operation'] == OPERATION, 'RC03 V4 stage-1 operation identity mismatch')
++    require(bindings['operation'] == profile['operation'], 'RC03 V4 stage-1 operation identity mismatch')
+     require(batch.get('stage') == 1, 'RC03 V4 stage-1 manifest must declare stage == 1')
+     require(batch.get('stage_kind') == 'HOLD_DATACHECK',
+             'RC03 V4 stage-1 stage kind must be HOLD_DATACHECK')
+-    require(bindings['stage_job_name'] == STAGE_JOB[1],
++    require(bindings['stage_job_name'] == profile['stage_job'],
+             'RC03 V4 stage-1 stage job name mismatch')
+-    require(str(bindings['uel_sha256'] or '').upper() == UEL_SHA,
+-            'RC03 V4 stage-1 UEL source hash is not the reviewed 92D1A3EC identity')
+-    require(str(bindings['uel_content_anchor_sha256'] or '').upper() == UEL_ANCHOR,
+-            'RC03 V4 stage-1 UEL content anchor is not the reviewed 05301E72 anchor')
++    require(str(bindings['uel_sha256'] or '').upper() == profile['uel_sha256'],
++            'RC03 V4 stage-1 UEL source hash mismatch for contract ' + profile['contract_id'])
++    require(str(bindings['uel_content_anchor_sha256'] or '').upper() == profile['uel_anchor_sha256'],
++            'RC03 V4 stage-1 UEL content anchor mismatch for contract ' + profile['contract_id'])
+     require(str(bindings['source_model_deck_sha256'] or '').upper() == SOURCE_DECK_SHA,
+             'RC03 V4 stage-1 source model deck lineage identity mismatch')
+     require(str(bindings['launched_deck_sha256'] or '').upper() == HOLD_DECK_SHA,
+@@ -802,7 +865,7 @@
+ 
+     # Single exact job.
+     require(len(batch.get('jobs') or []) == 1, 'RC03 V4 stage-1 must contain exactly one job')
+-    require(job.get('id') == STAGE_JOB[1], 'RC03 V4 stage-1 job identity mismatch')
++    require(job.get('id') == profile['stage_job'], 'RC03 V4 stage-1 job identity mismatch')
+     require(job.get('job_kind') == 'DATACHECK', 'RC03 V4 stage-1 job kind must be DATACHECK')
+     require(job.get('cpus') == STAGE1_CPUS, 'RC03 V4 stage-1 resource envelope mismatch: cpus')
+     require(job.get('memory_gb') == STAGE1_MEMORY_GB,
+@@ -830,8 +893,8 @@
+             'RC03 V4 stage-1 original source-model deck may not be the launched input')
+     require(str(files.get(input_name) or '').upper() == HOLD_DECK_SHA,
+             'RC03 V4 stage-1 launched input is not the exact hold-only deck bytes 64450983')
+-    require(str(files.get(uel_name) or '').upper() == UEL_SHA,
+-            'RC03 V4 stage-1 staged UEL is not the exact V4 source bytes 92D1A3EC')
++    require(str(files.get(uel_name) or '').upper() == profile['uel_sha256'],
++            'RC03 V4 stage-1 staged UEL hash mismatch for contract ' + profile['contract_id'])
+     require('job_notifications.sh' in files,
+             'RC03 V4 stage-1 notification helper must be staged and hash-bound')
+     for name, sha in files.items():
+@@ -847,11 +910,11 @@
+         pbs_path = Path(manifest_path).parent / pbs_name
+         require(pbs_path.is_file(),
+                 'RC03 V4 stage-1 PBS script is not staged: ' + pbs_name)
+-        verify_stage1_pbs_contract(pbs_path.read_text(encoding='utf-8-sig'))
++        verify_stage1_pbs_contract(pbs_path.read_text(encoding='utf-8-sig'), profile=profile)
+     return {
+-        'campaign': CAMPAIGN, 'operation': OPERATION, 'stage': 1,
+-        'job': STAGE_JOB[1], 'uel_sha256': UEL_SHA,
+-        'uel_content_anchor_sha256': UEL_ANCHOR,
++        'campaign': CAMPAIGN, 'operation': profile['operation'], 'stage': 1,
++        'job': profile['stage_job'], 'uel_sha256': profile['uel_sha256'],
++        'uel_content_anchor_sha256': profile['uel_anchor_sha256'],
+         'launched_deck_sha256': HOLD_DECK_SHA,
+         'source_model_deck_sha256': SOURCE_DECK_SHA,
+         'canonical_mesh_inventory_sha256': MESH_INVENTORY_SHA,
+@@ -859,15 +922,16 @@
+     }
+ 
+ 
+-def stage1_preflight_binding_expected():
++def stage1_preflight_binding_expected(contract_id=RC03V4_STAGE1_CONTRACT_ID):
++    p = resolve_stage1_profile(contract_id)
+     return {
+         'adapter': RC03V4_STAGE1_ADAPTER,
+         'campaign': CAMPAIGN,
+-        'operation': OPERATION,
++        'operation': p['operation'],
+         'stage': 1,
+-        'job': STAGE_JOB[1],
+-        'uel_sha256': UEL_SHA,
+-        'uel_content_anchor_sha256': UEL_ANCHOR,
++        'job': p['stage_job'],
++        'uel_sha256': p['uel_sha256'],
++        'uel_content_anchor_sha256': p['uel_anchor_sha256'],
+         'launched_deck_sha256': HOLD_DECK_SHA,
+         'source_model_deck_sha256': SOURCE_DECK_SHA,
+         'canonical_mesh_inventory_sha256': MESH_INVENTORY_SHA,
+@@ -879,7 +943,7 @@
+ 
+ 
+ def require_stage1_preflight_proof(batch, proof, dc, files, job):
+-    expected = stage1_preflight_binding_expected()
++    expected = stage1_preflight_binding_expected(batch.get('stage1_qualification_contract') or RC03V4_STAGE1_CONTRACT_ID)
+     require(isinstance(dc, dict) and dc.get('status') == 'RC03V4_STAGE1_READY',
+             'RC03 V4 stage-1 preflight status RC03V4_STAGE1_READY required')
+     require(dc.get('input_sha256') == files.get(job.get('input')),
+@@ -897,7 +961,8 @@
+ def validate_bundle(bundle, ledger, ledger_digest_out_of_band,
+                     ledger_claimed_digest, predecessor=None,
+                     check_ledger_digest=True, allowed_stages=None,
+-                    expected_manifest_sha256=None, expected_job=None):
++                    expected_manifest_sha256=None, expected_job=None,
++                    profile=None):
+     """Return (ok, [reasons]).  Fail-closed: any single failure refuses.
+ 
+     This is the shared implementation of the contract's T0-T5 checks.  The
+@@ -972,16 +1037,16 @@
+                            ' (UEL code 69)')
+ 
+     # ---- 2. identity binding (controller-enforced values) --------------
+-    if c.get('uel_sha256') != UEL_SHA:
+-        reasons.append('T2: descriptor uel_sha256 is not the reviewed V4 source identity')
+-    if c.get('uel_anchor_sha256') != UEL_ANCHOR:
+-        reasons.append('T2: descriptor uel_anchor_sha256 is not the V4 content '
+-                       'anchor (UEL code 65)')
++    _p = profile or STAGE1_PROFILES[RC03V4_STAGE1_CONTRACT_ID]
++    if c.get('uel_sha256') != _p['uel_sha256']:
++        reasons.append('T2: descriptor uel_sha256 mismatch')
++    if c.get('uel_anchor_sha256') != _p['uel_anchor_sha256']:
++        reasons.append('T2: descriptor uel_anchor_sha256 mismatch (UEL code 65)')
+     if c.get('uel_sha256') in (FROZEN_SHA, V3_SHA, V1_SHA):
+         reasons.append('T2: frozen/V3/rejected identity substituted')
+     if c.get('campaign') != CAMPAIGN:
+         reasons.append('T2: campaign identity differs')
+-    if c.get('operation') != OPERATION:
++    if c.get('operation') != _p['operation']:
+         reasons.append('T2: operation identity differs')
+     if c.get('deck_sha256') != HOLD_DECK_SHA:
+         if c.get('deck_sha256') == SOURCE_DECK_SHA:
+@@ -1008,7 +1073,8 @@
+         reasons.append('T2: non-numeric nphys/marker_bytes/hold_step/hold_inc')
+     if c.get('schema') != SCHEMA:
+         reasons.append('T2: schema is not A6CBSTATE_v2 (UEL code 67)')
+-    if c.get('job') != STAGE_JOB[stage]:
++    expected_job_for_stage = _p['stage_job'] if stage == 1 else STAGE_JOB[stage]
++    if c.get('job') != expected_job_for_stage:
+         reasons.append('T2: job name does not belong to this stage')
+     if c.get('mode') != ('RESTART' if stage in RESTART_STAGES else 'FRESH'):
+         reasons.append('T2: mode contradicts the stage kind')
+@@ -1115,8 +1181,8 @@
+ # ---------------------------------------------------------------------------
+ # controller integration: issue / consume / transaction state
+ # ---------------------------------------------------------------------------
+-def expected_reservation_id(manifest_key):
+-    return 'RES-M1C3-N2-%s-%s' % (str(manifest_key).upper()[:12], STAGE_JOB[1])
++def expected_reservation_id(manifest_key, job_name=STAGE_JOB[1]):
++    return 'RES-M1C3-N2-%s-%s' % (str(manifest_key).upper()[:12], job_name)
+ 
+ 
+ def stage1_section(data):
+@@ -1124,20 +1190,39 @@
+ 
+ 
+ def assert_no_prior_stage1_attempt(data, manifest_key=None, batch=None):
++    profile = resolve_stage1_profile_for_batch(batch)
+     ledger = TrustRootLedger.from_gate_ledger_data(data, create=False)
+-    for rec in ledger.records:
+-        if rec.get('stage') == 1 or rec.get('campaign') == CAMPAIGN:
+-            raise ValueError('RC03 V4 stage-1 once-only authorization already issued: '
+-                             + str(rec.get('auth_id')))
+     for txn in ledger.transactions:
+         if txn.get('state') == 'AMBIGUOUS':
+             raise ValueError('Ambiguous prior submission transaction cannot be '
+                              'automatically replayed: ' + str(txn.get('reservation_id')))
+-        if txn.get('reservation_id') or txn.get('manifest_sha256'):
+-            raise ValueError('RC03 V4 stage-1 prior submission transaction exists; '
++    if not profile.get('scoped_once_only'):
++        for rec in ledger.records:
++            if rec.get('stage') == 1 or rec.get('campaign') == CAMPAIGN:
++                raise ValueError('RC03 V4 stage-1 once-only authorization already issued: '
++                                 + str(rec.get('auth_id')))
++        for txn in ledger.transactions:
++            if txn.get('reservation_id') or txn.get('manifest_sha256'):
++                raise ValueError('RC03 V4 stage-1 prior submission transaction exists; '
++                                 'no automatic replay')
++        if ledger.section['consumed']:
++            raise ValueError('RC03 V4 stage-1 reservation/authorization already consumed')
++        return None
++    for rec in ledger.records:
++        if (rec.get('auth_id') == profile['auth_id']
++                or rec.get('attempt') == profile['attempt']
++                or rec.get('job') == profile['stage_job']
++                or rec.get('operation') == profile['operation']):
++            raise ValueError('RC03 V4 corrective stage-1 once-only authorization already issued: '
++                             + str(rec.get('auth_id')))
++    for txn in ledger.transactions:
++        if (txn.get('auth_id') == profile['auth_id']
++                or txn.get('attempt') == profile['attempt']
++                or txn.get('job') == profile['stage_job']):
++            raise ValueError('RC03 V4 corrective stage-1 prior submission transaction exists; '
+                              'no automatic replay')
+-    if ledger.section['consumed']:
+-        raise ValueError('RC03 V4 stage-1 reservation/authorization already consumed')
++    if profile['auth_id'] in ledger.section['consumed']:
++        raise ValueError('RC03 V4 corrective stage-1 reservation/authorization already consumed')
+     return None
+ 
+ 
+@@ -1146,7 +1231,8 @@
+             'RC03 V4 stage-1 adapter identity required')
+     require(batch.get('technical_stage') == RC03V4_STAGE1_TECHNICAL_STAGE,
+             'RC03 V4 stage-1 technical stage identity required')
+-    require(job.get('id') == STAGE_JOB[1], 'RC03 V4 stage-1 job identity required')
++    profile = resolve_stage1_profile_for_batch(batch)
++    require(job.get('id') == profile['stage_job'], 'RC03 V4 stage-1 job identity required')
+     assert_no_prior_stage1_attempt(ledger_data, manifest_key=key, batch=batch)
+     return None
+ 
+@@ -1165,39 +1251,43 @@
+ 
+ 
+ def issue_stage1_authorization(data, manifest_key, batch, job, reservation_id,
+-                               attempt=STAGE1_ATTEMPT, auth_id=STAGE1_AUTH_ID):
++                               attempt=None, auth_id=None):
+     """Atomically issue the single once-only stage-1 authorization.
+ 
+     Called inside gate.reserve() within the existing locked() transaction, so
+     the reservation, named-job consumption, audit event and trust-root
+     authorization issuance are committed together or not at all.
+     """
++    profile = resolve_stage1_profile_for_batch(batch)
++    attempt = attempt or profile['attempt']
++    auth_id = auth_id or profile['auth_id']
+     key = str(manifest_key).lower()
+     require(_is_hex64(key), 'RC03 V4 stage-1 manifest digest must be 64 hex')
+     require(manifest_key is not None and batch.get('adapter') == RC03V4_STAGE1_ADAPTER,
+             'RC03 V4 stage-1 adapter identity required')
+-    require(job.get('id') == STAGE_JOB[1], 'RC03 V4 stage-1 job identity required')
+-    require(reservation_id == expected_reservation_id(key),
++    require(job.get('id') == profile['stage_job'], 'RC03 V4 stage-1 job identity required')
++    require(reservation_id == expected_reservation_id(key, job_name=profile['stage_job']),
+             'RC03 V4 stage-1 reservation identity is not bound to this manifest/job')
+     assert_no_prior_stage1_attempt(data, manifest_key=key, batch=batch)
+     ledger = TrustRootLedger.from_gate_ledger_data(data, create=True)
+-    files, fields = render_stage1_contract_files(attempt=attempt, auth_id=auth_id)
++    files, fields = render_stage1_contract_files(attempt=attempt, auth_id=auth_id, profile=profile)
+     bundle = {'stage': 1, 'contract': files, 'fields': fields}
+     record = ledger.issue(1, attempt, auth_id, bundle,
+-                          manifest_sha256=key, reservation_id=reservation_id)
++                          manifest_sha256=key, reservation_id=reservation_id, profile=profile)
++    record['operation'] = profile['operation']
+     record['bindings']['manifest_sha256'] = key
+     record['bindings']['stage'] = 1
+     record['bindings']['reservation_id'] = reservation_id
+     record['contract_file_sha256'] = {name: sha_bytes(raw) for name, raw in files.items()}
+     record['contract_file_bytes'] = {name: len(raw) for name, raw in files.items()}
+     record['issued_at'] = _now_iso()
+-    record['allowance_id'] = STAGE1_AUTH_ALLOWANCE
++    record['allowance_id'] = profile['allowance_id']
+     ledger.transactions.append({
+         'reservation_id': reservation_id,
+         'manifest_sha256': key,
+         'auth_id': auth_id,
+         'attempt': attempt,
+-        'job': STAGE_JOB[1],
++        'job': profile['stage_job'],
+         'stage': 1,
+         'state': 'AUTHORIZATION_ISSUED',
+         'issued_at': _now_iso(),
+@@ -1329,10 +1419,11 @@
+     except Exception as exc:
+         reasons.append('manifest contract: ' + str(exc))
+         return False, reasons
++    profile = resolve_stage1_profile_for_batch(batch)
+     # Recompute actual source anchor and deck bytes from staged bytes.
+     try:
+         source_bytes = (staged_dir / str(job['user_subroutine'])).read_bytes()
+-        verify_source_bytes(source_bytes)
++        verify_source_bytes(source_bytes, expected_sha=profile['uel_sha256'], expected_anchor=profile['uel_anchor_sha256'])
+     except Exception as exc:
+         reasons.append('staged source: ' + str(exc))
+     try:
+@@ -1355,7 +1446,7 @@
+         return False, reasons
+     # Controller contract bytes must equal the deterministic rendering for the
+     # exact authorized stage-1 attempt.
+-    rendered, rendered_fields = render_stage1_contract_files()
++    rendered, rendered_fields = render_stage1_contract_files(profile=profile)
+     if require_controller_contract_bytes:
+         for fname, raw in rendered.items():
+             if contract.get(fname) != raw:
+@@ -1393,7 +1484,7 @@
+     ok, why = validate_bundle(
+         bundle, ledger, out_of_band_digest, claimed_digest,
+         allowed_stages=(1,), expected_manifest_sha256=manifest_key,
+-        expected_job=STAGE_JOB[1])
++        expected_job=profile['stage_job'], profile=profile)
+     reasons.extend(why)
+     return (len(reasons) == 0), reasons
+ 
+@@ -1427,12 +1518,13 @@
+         require(path.is_file(), 'Staged file missing: ' + str(name))
+         actual_files[str(name)] = sha_file(path).lower()
+     require(len(batch.get('jobs') or []) == 1, 'Exactly one stage-1 job required')
++    profile = resolve_stage1_profile_for_batch(batch)
+     validate_stage1_manifest(batch, actual_files, batch['jobs'][0], manifest_path)
+     data = _ledger_from_root(root)
+     ledger = TrustRootLedger.from_gate_ledger_data(data, create=False)
+     require_no_ambiguity = assert_no_ambiguous_transaction(data)
+-    record = ledger.record_for(STAGE1_AUTH_ID)
+-    require(record is not None, 'No controller-issued stage-1 authorization record')
++    record = ledger.record_for(profile['auth_id'])
++    require(record is not None, 'No controller-issued stage-1 authorization record for ' + profile['auth_id'])
+     require(record.get('stage') == 1, 'Authorization is not for stage 1')
+     require(str(record.get('manifest_sha256') or '').lower() == manifest_key,
+             'Authorization is not bound to this exact stage-1 manifest')
+@@ -1440,12 +1532,12 @@
+             'Authorization is not bound to this exact reservation')
+     require(record.get('status') == 'ISSUED',
+             'Authorization status is not ISSUED (consumed/ambiguous refused)')
+-    txn = ledger.transaction_for(auth_id=STAGE1_AUTH_ID)
++    txn = ledger.transaction_for(auth_id=profile['auth_id'])
+     require(txn is not None and txn.get('state') == 'AUTHORIZATION_ISSUED'
+             and txn.get('reservation_id') == reservation_id
+             and str(txn.get('manifest_sha256') or '').lower() == manifest_key,
+             'Submission transaction does not bind this exact reservation/manifest')
+-    files, fields = render_stage1_contract_files()
++    files, fields = render_stage1_contract_files(profile=profile)
+     for name, raw in files.items():
+         require(record.get('contract_file_sha256', {}).get(name) == sha_bytes(raw),
+                 'Rendered contract file differs from issued digest: ' + name)
+@@ -1455,7 +1547,7 @@
+         path = out_dir / name
+         path.write_bytes(raw)
+         written[name] = {'sha256': sha_bytes(raw), 'bytes': len(raw)}
+-    return {'ok': True, 'auth_id': STAGE1_AUTH_ID, 'attempt': STAGE1_ATTEMPT,
++    return {'ok': True, 'auth_id': profile['auth_id'], 'attempt': profile['attempt'],
+             'reservation_id': reservation_id, 'manifest_sha256': manifest_key,
+             'files': written}
+ 

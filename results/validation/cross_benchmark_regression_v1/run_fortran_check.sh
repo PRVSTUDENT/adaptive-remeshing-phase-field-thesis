@@ -84,17 +84,21 @@ run_suite() {
   printf 'indeterminate_empty_outdir\n' > probe_target.txt
   printf '__EMPTY__\n' > probe_dir.txt
   "${bin}"
+
+  printf 'indeterminate_long_outdir\n' > probe_target.txt
+  printf '/scratchtemp/pr21vyci/runs/%0460d\n' 0 > probe_dir.txt
+  "${bin}"
   chmod 700 blocked_dir
 }
 
-ifort -fPIC -O2 -I. -o test_r2 test_tristate.f f42_mixed_uel_restart_aware_rc03_v4_r2.for
-run_suite "RC03_V4_R2" "./test_r2" "cb_hold_receipt_v2.manifest"
+ifort -fPIC -O2 -I. -o test_r3 test_tristate.f f42_mixed_uel_restart_aware_rc03_v4_r3.for
+run_suite "RC03_V4_R3" "./test_r3" "cb_hold_receipt_v2.manifest"
 
-ifort -fPIC -O2 -I. -o test_exp3 test_tristate.f f42_mixed_uel_committed_obstacle_exp_v3.for
-run_suite "EXP_V3" "./test_exp3" "cb_hold_receipt_v3.manifest"
+ifort -fPIC -O2 -I. -o test_exp4 test_tristate.f f42_mixed_uel_committed_obstacle_exp_v4.for
+run_suite "EXP_V4" "./test_exp4" "cb_hold_receipt_v3.manifest"
 
 rm -f *-std.o *.o libstandardU* standardU*
-/cluster/application/abaqus/2023/Commands/abaqus make library=f42_mixed_uel_restart_aware_rc03_v4_r2.for
+/cluster/application/abaqus/2023/Commands/abaqus make library=f42_mixed_uel_restart_aware_rc03_v4_r3.for
 rm -f *-std.o *.o libstandardU* standardU*
-/cluster/application/abaqus/2023/Commands/abaqus make library=f42_mixed_uel_committed_obstacle_exp_v3.for
+/cluster/application/abaqus/2023/Commands/abaqus make library=f42_mixed_uel_committed_obstacle_exp_v4.for
 echo "TRISTATE_AND_ABAQUS_MAKE_OK"

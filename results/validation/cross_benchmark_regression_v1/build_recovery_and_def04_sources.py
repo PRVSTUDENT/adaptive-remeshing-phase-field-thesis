@@ -21,23 +21,19 @@ def sha256_file(path: Path) -> str:
     return sha256_bytes(path.read_bytes())
 
 
-def patch_inquire_before_old_open(text: str) -> tuple[str, int]:
+def patch_inquire_before_old_open(text: str, receipt_name: str) -> tuple[str, int]:
     """Guard every OPEN(..., STATUS='OLD', ...) with INQUIRE(..., EXIST=LEXIST).
 
     Prevents Abaqus/ifort for_open forrtl severe (29) aborts on missing files.
     """
     patches = [
-        # 1. IRCPT_PRESENT (tri-state INQUIRE(..., EXIST=LEXIST, IOSTAT=IOS); no OPEN needed)
+        # 1. IRCPT_PRESENT (tri-state INQUIRE(..., EXIST=LEXIST, IOSTAT=IOS); validate L_OUTDIR BEFORE substring!)
         (
             "      INTEGER IDUMMY, IOS, L_OUTDIR\n"
             "      CHARACTER*512 OUTDIR_STR, FNAME\n"
-            "      CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)\n",
-            "      INTEGER IDUMMY, IOS, L_OUTDIR\n"
-            "      LOGICAL LEXIST\n"
-            "      CHARACTER*512 OUTDIR_STR, FNAME\n"
-            "      CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)\n",
-        ),
-        (
+            "      CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)\n"
+            "      FNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) //\n"
+            f"     1        '/{receipt_name}'\n"
             "      IRCPT_PRESENT = 0\n"
             "      OPEN(UNIT=94, FILE=TRIM(FNAME), STATUS='OLD', ACTION='READ',\n"
             "     1     IOSTAT=IOS)\n"
@@ -45,8 +41,14 @@ def patch_inquire_before_old_open(text: str) -> tuple[str, int]:
             "        IRCPT_PRESENT = 1\n"
             "        CLOSE(94)\n"
             "      ENDIF\n",
+            "      INTEGER IDUMMY, IOS, L_OUTDIR\n"
+            "      LOGICAL LEXIST\n"
+            "      CHARACTER*512 OUTDIR_STR, FNAME\n"
             "      IRCPT_PRESENT = -1\n"
+            "      CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)\n"
             "      IF (L_OUTDIR .LE. 0 .OR. L_OUTDIR .GT. 480) RETURN\n"
+            "      FNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) //\n"
+            f"     1        '/{receipt_name}'\n"
             "      LEXIST = .FALSE.\n"
             "      IOS = -1\n"
             "      INQUIRE(FILE=TRIM(FNAME), EXIST=LEXIST, IOSTAT=IOS)\n"
@@ -191,12 +193,11 @@ def recompute_and_embed_anchor(text: str) -> tuple[str, str]:
     return updated, anchor
 
 
-def build_rc03_v4_r2() -> dict:
+def build_rc03_v4_r3() -> dict:
     src_path = REPO_ROOT / "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/f42_mixed_uel_restart_aware_rc03_v4.for"
-    out_path = REPO_ROOT / "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/f42_mixed_uel_restart_aware_rc03_v4_r2.for"
+    out_path = REPO_ROOT / "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/f42_mixed_uel_restart_aware_rc03_v4_r3.for"
     text = src_path.read_text(encoding="utf-8")
-    text, count = patch_inquire_before_old_open(text)
-    # Also guard IREAD_HEXFILE
+    text, count = patch_inquire_before_old_open(text, "cb_hold_receipt_v2.manifest")
     old_hex = (
         "      INTEGER IOS\n"
         "      HEX = ' '\n"
@@ -226,7 +227,7 @@ def build_rc03_v4_r2() -> dict:
     out_path.write_bytes(text.encode("utf-8"))
     out_sha = sha256_file(out_path)
     return {
-        "rc03_v4_r2_path": str(out_path.relative_to(REPO_ROOT)).replace("\\", "/"),
+        "rc03_v4_r3_path": str(out_path.relative_to(REPO_ROOT)).replace("\\", "/"),
         "patches_applied": count,
         "anchor_sha256": anchor,
         "uel_sha256": out_sha,
@@ -234,7 +235,7 @@ def build_rc03_v4_r2() -> dict:
     }
 
 
-def build_exp_v3_committed_obstacle() -> dict:
+def build_exp_v4_committed_obstacle() -> dict:
     src_path = (
         REPO_ROOT
         / "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1"
@@ -242,12 +243,10 @@ def build_exp_v3_committed_obstacle() -> dict:
     )
     out_dir = REPO_ROOT / "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / "f42_mixed_uel_committed_obstacle_exp_v3.for"
+    out_path = out_dir / "f42_mixed_uel_committed_obstacle_exp_v4.for"
 
     text = src_path.read_text(encoding="utf-8")
-    text, count = patch_inquire_before_old_open(text)
-
-    # Guard IREAD_HEXFILE
+    text, count = patch_inquire_before_old_open(text, "cb_hold_receipt_v3.manifest")
     old_hex = (
         "      INTEGER IOS\n"
         "      HEX = ' '\n"
@@ -418,76 +417,75 @@ def build_b45k_v4_recovery(rc03_info: dict) -> dict:
     man["corrective_release_status"] = "PENDING_B45KV4_SINGLE_JOB_RELEASE"
     man_v4.write_text(json.dumps(man, indent=2) + "\n", encoding="utf-8")
 
-    # Build RC03 V4 R2 PBS and V4 manifest (preserving R1 and V3 untouched)
+    # Build RC03 V4 R3 PBS and V5 manifest (preserving R1, R2 and V3, V4 untouched)
     s1_dir = REPO_ROOT / "results/validation/case3_orchestration/agent3_stage1_integration_v3"
     s1_pbs_old = s1_dir / "staged/submit_M1_RC03V4_S1_HOLD_DC.pbs"
-    s1_pbs_new = s1_dir / "staged/submit_M1_RC03V4_S1_HOLD_DC_R2.pbs"
+    s1_pbs_new = s1_dir / "staged/submit_M1_RC03V4_S1_HOLD_DC_R3.pbs"
     s1_man_old = s1_dir / "manifest/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V1.json"
-    s1_man_new = s1_dir / "manifest/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V4.json"
+    s1_man_new = s1_dir / "manifest/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V5.json"
 
-    r2_sha_lower = rc03_info["uel_sha256"].lower()
-    r2_sha_upper = rc03_info["uel_sha256"].upper()
-    r2_anch_upper = rc03_info["anchor_sha256"].upper()
+    r3_sha_lower = rc03_info["uel_sha256"].lower()
+    r3_sha_upper = rc03_info["uel_sha256"].upper()
+    r3_anch_upper = rc03_info["anchor_sha256"].upper()
     old_rc03_sha_upper = "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F"
     old_rc03_anch_upper = "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA"
 
     spbs_txt = s1_pbs_old.read_text(encoding="utf-8")
-    spbs_txt = spbs_txt.replace("submit_M1_RC03V4_S1_HOLD_DC.log", "submit_M1_RC03V4_S1_HOLD_DC_R2.log")
-    spbs_txt = spbs_txt.replace("c3_c07q_a1_s1_hold_dc", "c3_c07q_a1_s1_hold_dc_r2")
-    spbs_txt = spbs_txt.replace("f42_mixed_uel_restart_aware_rc03_v4.for", "f42_mixed_uel_restart_aware_rc03_v4_r2.for")
-    spbs_txt = spbs_txt.replace(old_rc03_sha_upper.lower(), r2_sha_lower)
+    spbs_txt = spbs_txt.replace("submit_M1_RC03V4_S1_HOLD_DC.log", "submit_M1_RC03V4_S1_HOLD_DC_R3.log")
+    spbs_txt = spbs_txt.replace("c3_c07q_a1_s1_hold_dc", "c3_c07q_a1_s1_hold_dc_r3")
+    spbs_txt = spbs_txt.replace("f42_mixed_uel_restart_aware_rc03_v4.for", "f42_mixed_uel_restart_aware_rc03_v4_r3.for")
+    spbs_txt = spbs_txt.replace(old_rc03_sha_upper.lower(), r3_sha_lower)
     s1_pbs_new.write_bytes(spbs_txt.encode("utf-8"))
     s1_pbs_new_sha = sha256_file(s1_pbs_new).lower()
 
     sman_txt = s1_man_old.read_text(encoding="utf-8")
-    sman_txt = sman_txt.replace("c3_c07q_a1_s1_hold_dc", "c3_c07q_a1_s1_hold_dc_r2")
-    sman_txt = sman_txt.replace("submit_M1_RC03V4_S1_HOLD_DC.pbs", "submit_M1_RC03V4_S1_HOLD_DC_R2.pbs")
-    sman_txt = sman_txt.replace("f42_mixed_uel_restart_aware_rc03_v4.for", "f42_mixed_uel_restart_aware_rc03_v4_r2.for")
-    sman_txt = sman_txt.replace(old_rc03_sha_upper, r2_sha_upper)
-    sman_txt = sman_txt.replace(old_rc03_anch_upper, r2_anch_upper)
+    sman_txt = sman_txt.replace("c3_c07q_a1_s1_hold_dc", "c3_c07q_a1_s1_hold_dc_r3")
+    sman_txt = sman_txt.replace("submit_M1_RC03V4_S1_HOLD_DC.pbs", "submit_M1_RC03V4_S1_HOLD_DC_R3.pbs")
+    sman_txt = sman_txt.replace("f42_mixed_uel_restart_aware_rc03_v4.for", "f42_mixed_uel_restart_aware_rc03_v4_r3.for")
+    sman_txt = sman_txt.replace(old_rc03_sha_upper, r3_sha_upper)
+    sman_txt = sman_txt.replace(old_rc03_anch_upper, r3_anch_upper)
     sman = json.loads(sman_txt)
-    sman["batch_name"] = "MODE1_RC03V4_R2_STAGE1_HOLD_DC_V4"
-    sman["operation_id"] = "A6_RC03_V4_R2_TRISTATE_IRCPT_CORRECTIVE_STAGE1_DC"
+    sman["batch_name"] = "MODE1_RC03V4_R3_STAGE1_HOLD_DC_V5"
+    sman["operation_id"] = "A6_RC03_V4_R3_TRISTATE_STAGE1_DC"
     sman["predecessor_failure_forensics"] = "results/validation/case3_orchestration/agent3_stage1_integration_v3/STAGE1_FAILURE_FORENSICS_1429020_20261216.json"
-    sman["experimental_identity"]["path"] = rc03_info["rc03_v4_r2_path"]
+    sman["experimental_identity"]["path"] = rc03_info["rc03_v4_r3_path"]
     sman["experimental_identity"]["bytes"] = rc03_info["bytes"]
-    sman["experimental_identity"]["status"] = "CORRECTIVE_CANDIDATE_R2__TRISTATE_INQUIRE_FAIL_CLOSED__PENDING_RC03R2_RELEASE"
-    sman["experimental_identity"]["supersedes_failed_1429020_and_r1"] = {
-        "v4_path": "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/f42_mixed_uel_restart_aware_rc03_v4.for",
+    sman["experimental_identity"]["status"] = "CORRECTIVE_CANDIDATE_R3__ORDERED_LOUTDIR_TRISTATE_INQUIRE__PENDING_RC03R3_RELEASE"
+    sman["experimental_identity"]["supersedes_failed_1429020_r1_and_r2"] = {
         "v4_sha256": old_rc03_sha_upper,
         "failed_pbs_job_id": "1429020.mmaster02",
-        "r1_preserved_path": "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/f42_mixed_uel_restart_aware_rc03_v4_r1.for",
         "r1_sha256": "A9C7E30062440FB850424EC667CBAFA3AA5BBAB53A12F03B8D478D6C33CB3184",
-        "r2_fix": "Tri-state IRCPT_PRESENT (0=confirmed absent IOSTAT==0 & EXIST==.FALSE., 1=present, -1=indeterminate/IOSTAT!=0); no OPEN inside IRCPT_PRESENT; both callers fail-closed on .NE. 0.",
+        "r2_sha256": "A2C12D7C6A65A5BCF60AC2A9636B3E2E79077147CAD13CB9032BF54D0254A10C",
+        "r3_fix": "Validates L_OUTDIR bounds before OUTDIR_STR(1:L_OUTDIR) substring slice + tri-state INQUIRE(IOSTAT=IOS) + no OPEN in IRCPT_PRESENT; callers require .EQ. 0.",
     }
-    sman["input_identity"]["hold_uel"]["path"] = rc03_info["rc03_v4_r2_path"]
+    sman["input_identity"]["hold_uel"]["path"] = rc03_info["rc03_v4_r3_path"]
     sman["input_identity"]["hold_uel"]["bytes"] = rc03_info["bytes"]
     sman["files"] = {
         "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp": sman["files"]["PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp"],
-        "f42_mixed_uel_restart_aware_rc03_v4_r2.for": r2_sha_lower,
-        "submit_M1_RC03V4_S1_HOLD_DC_R2.pbs": s1_pbs_new_sha,
+        "f42_mixed_uel_restart_aware_rc03_v4_r3.for": r3_sha_lower,
+        "submit_M1_RC03V4_S1_HOLD_DC_R3.pbs": s1_pbs_new_sha,
         "job_notifications.sh": sha256_file(REPO_ROOT / "scripts/hpc/notifications/job_notifications.sh").lower(),
     }
-    s1_cmd = 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_a6_v4_stage1/submit_M1_RC03V4_S1_HOLD_DC_R2.pbs"'
-    sman["jobs"][0]["id"] = "c3_c07q_a1_s1_hold_dc_r2"
-    sman["jobs"][0]["user_subroutine"] = "f42_mixed_uel_restart_aware_rc03_v4_r2.for"
-    sman["jobs"][0]["uel_sha256"] = r2_sha_lower
-    sman["jobs"][0]["pbs"] = "submit_M1_RC03V4_S1_HOLD_DC_R2.pbs"
+    s1_cmd = 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_a6_v4_stage1/submit_M1_RC03V4_S1_HOLD_DC_R3.pbs"'
+    sman["jobs"][0]["id"] = "c3_c07q_a1_s1_hold_dc_r3"
+    sman["jobs"][0]["user_subroutine"] = "f42_mixed_uel_restart_aware_rc03_v4_r3.for"
+    sman["jobs"][0]["uel_sha256"] = r3_sha_lower
+    sman["jobs"][0]["pbs"] = "submit_M1_RC03V4_S1_HOLD_DC_R3.pbs"
     sman["jobs"][0]["command"] = s1_cmd
     sman["jobs"][0]["command_sha256"] = hashlib.sha256(" ".join(s1_cmd.strip().split()).encode("utf-8")).hexdigest().lower()
-    sman["status"] = "PROPOSAL_ONLY__PENDING_RC03R2_SINGLE_JOB_RELEASE"
+    sman["status"] = "PROPOSAL_ONLY__PENDING_RC03R3_SINGLE_JOB_RELEASE"
     s1_man_new.write_text(json.dumps(sman, indent=2) + "\n", encoding="utf-8")
 
     return {
         "b45k_pbs_v4_sha256": sha256_file(pbs_v4),
         "b45k_manifest_v4_sha256": sha256_file(man_v4),
-        "rc03_pbs_r2_sha256": sha256_file(s1_pbs_new),
-        "rc03_manifest_v4_sha256": sha256_file(s1_man_new),
+        "rc03_pbs_r3_sha256": sha256_file(s1_pbs_new),
+        "rc03_manifest_v5_sha256": sha256_file(s1_man_new),
     }
 
 
 if __name__ == "__main__":
-    rc03_info = build_rc03_v4_r2()
-    exp_v3_info = build_exp_v3_committed_obstacle()
+    rc03_info = build_rc03_v4_r3()
+    exp_v4_info = build_exp_v4_committed_obstacle()
     b45k_s1_info = build_b45k_v4_recovery(rc03_info)
-    print(json.dumps({"rc03_v4_r2": rc03_info, "exp_v3": exp_v3_info, "manifests": b45k_s1_info}, indent=2))
+    print(json.dumps({"rc03_v4_r3": rc03_info, "exp_v4": exp_v4_info, "manifests": b45k_s1_info}, indent=2))
