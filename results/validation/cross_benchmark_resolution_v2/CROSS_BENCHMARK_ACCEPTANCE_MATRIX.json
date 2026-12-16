@@ -1,0 +1,68 @@
+{
+  "schema": "METHOD_C_CROSS_BENCHMARK_ACCEPTANCE_MATRIX_V2",
+  "updated_utc": "2026-12-16T09:58:00Z",
+  "registered_tolerances": {
+    "irreversibility_min_delta_d": -1e-7,
+    "damage_lower_bound": -1e-7,
+    "damage_upper_bound_excess": 1e-7,
+    "force_continuity_abs_pct": 5.0,
+    "energy_continuity_abs_pct": 5.0,
+    "energy_balance_residual_kNmm": 1e-7
+  },
+  "benchmarks": {
+    "CASE1": {
+      "historical_l1_job": "1429176.mmaster02",
+      "historical_metrics": {
+        "force_discontinuity_pct": 15.2417,
+        "elastic_energy_jump_pct": 15.2423,
+        "fracture_energy_jump_pct": -3.17,
+        "d_min_donor": -0.00411433,
+        "d_max_receiver": 1.00369,
+        "sampled_gp_healing_violations": 14789,
+        "min_dd_receiver": -0.020098,
+        "crack_x_mm": 1.0,
+        "force_drop_pct": 98.83
+      },
+      "root_defects_identified": ["WELDED_SLIT_14_NODES", "CE8D5EDC_NO_OBSTACLE_NO_INIT_DEGRADATION"],
+      "v2_corrections_applied": ["FIX-13 slit_y=0.5 edge isolation (0 welded nodes)", "EXP_V5 457CBAA0 Defects A..E + fresh admissible C00 donor"],
+      "offline_verification": "PASS (3,131 el FIX-13 deck + 100% continuum cert + 132 non-overlapping *EQUATIONs + ablation isolated +15.24% jump)",
+      "native_qualification_status": "PENDING_G0_AND_PK_C1_C00_EXP5_DONOR"
+    },
+    "CASE2": {
+      "historical_l1_job": "1429179.mmaster02",
+      "historical_metrics": {
+        "force_discontinuity_pct": -1.25,
+        "d_max_peak": 1.001145,
+        "d_max_fwd_last": 1.000687,
+        "sampled_gp_healing_violations": 4266,
+        "min_dd_receiver": -0.01321,
+        "donor_1429165_frames_with_healing": "60/98",
+        "crack_x_mm": 1.0,
+        "force_drop_pct": 99.05
+      },
+      "root_defects_identified": ["CE8D5EDC_UPPER_LOWER_OBSTACLE_ABSENT", "DONOR_1429165_INADMISSIBLE_HEALING_FROM_STEP2_FR1"],
+      "v2_corrections_applied": ["EXP_V5 457CBAA0 operative obstacle + atomic commit", "FIX-13 3,212 el off-axis hole refiner", "Step-2 *STATIC, RIKS + *RESTART parity checkpoints"],
+      "offline_verification": "PASS (3,212 el FIX-13 deck + 100% continuum cert + zero slit welds)",
+      "native_qualification_status": "PENDING_G0_AND_P0_THEN_PK_C2_C00_EXP5_DONOR"
+    },
+    "CASE4": {
+      "historical_l1_job": "1429163.mmaster02",
+      "historical_metrics": {
+        "authentic_terminal_inc": 372,
+        "u2_mm": 0.00774617,
+        "peak_rf2_kN": 0.953634,
+        "auth_rf2_inc372_kN": 0.0524805,
+        "authentic_force_drop_pct": 94.5,
+        "frame373_outlier_rf2_kN": 0.0371593,
+        "ligaments_severed": "3/4 (h3-h4, h4-h5, h2-h3 severed; h1-h2 partial)",
+        "sampled_gp_healing_violations": 1198,
+        "min_dd": -0.000362,
+        "exit_status": 1
+      },
+      "root_defects_identified": ["STATIC_SNAPBACK_AT_H1_H2", "F1721_NO_OPERATIVE_OBSTACLE_FIRST_HEAL_FR124", "NODE_10789_EID_642_SOFTENING_INSTABILITY"],
+      "v2_corrections_applied": ["EXP_V5 457CBAA0 DEF-04 + operative obstacle", "Step-2 *STATIC, RIKS", "FIX-13 five-hole slit_y=None refiner (19,970 el)", "F1852 unsmoothed GP peak selection"],
+      "offline_verification": "PASS (13,163 -> 19,970 el FIX-13 + 100% continuum cert + Inc 372/373 diff=0.0)",
+      "native_qualification_status": "PENDING_G0_THEN_PK_C4_EXP5_FIVEHOLE_T1"
+    }
+  }
+}

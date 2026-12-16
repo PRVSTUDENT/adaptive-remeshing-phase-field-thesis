@@ -1,0 +1,65 @@
+{
+  "schema": "METHOD_C_CASE2_RESOLUTION_STATUS_V2",
+  "case_id": "CASE2_OFF_AXIS_HOLE_PLATE",
+  "historical_diagnostic_job": "1429179.mmaster02",
+  "historical_donor_job": "1429165.mmaster02",
+  "task_c2a_donor_history_audit": {
+    "donor_exit_status": 1,
+    "donor_slit_topology_note": "1429165 and 1429179 have open double-node slits (33 pairs, 0 welded before x=0.500), explaining why 1429179 hold achieved -1.25% force continuity.",
+    "donor_transfer_frame_47": {
+      "step": "Step-2",
+      "inc": 235,
+      "u2_mm": 0.007349999621510506,
+      "rf2_kN": 0.703474223613739,
+      "ueb_kNmm": {
+        "E_elastic": 0.0025852617,
+        "E_fracture": 0.00029343714,
+        "E_total": 0.0028786988
+      }
+    },
+    "first_donor_healing": {
+      "step": "Step-2",
+      "frame": 1,
+      "inc": 5,
+      "u2_mm": 0.005049999803304672,
+      "rf2_kN": 0.5472367405891418,
+      "d_max": 0.1732551783323288,
+      "n_viol_1e7": 12,
+      "min_dd": -5.886182188987732e-06
+    },
+    "frames_with_healing": "60 / 98 scanned frames",
+    "terminal_scanned_frame_92": {
+      "inc": 458,
+      "n_viol_1e7": 339,
+      "min_dd": -0.004716455936431885
+    },
+    "receiver_1429179_defects": {
+      "hold_rf2_kN": 0.694659,
+      "force_jump_pct": -1.25,
+      "sampled_healing_violations": 4266,
+      "min_dd": -0.01321,
+      "peak_d_max": 1.001145,
+      "fwd_last_d_max": 1.000687
+    },
+    "donor_admissibility": "INADMISSIBLE_UNDER_STRICT_IRREVERSIBILITY__REGENERATION_REQUIRED"
+  },
+  "task_c2b_and_c_resolution": {
+    "fix13_offline_verification": {
+      "refined_mesh_stats": {
+        "nodes": 3294,
+        "quads": 3144,
+        "tris": 68,
+        "phys_elems": 3212
+      },
+      "continuum_cert_pass_fraction": 1.0
+    },
+    "exp_v5_donor_package_ready": {
+      "job": "PK_C2_C00_EXP5_DONOR",
+      "dc_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_donor/M1_C2_C00_EXP5_DONOR_DC_MANIFEST.json",
+      "solve_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_donor/M1_C2_C00_EXP5_DONOR_MANIFEST.json",
+      "step2_strategy": "*STATIC, RIKS preserving snap-back traversal + *RESTART, WRITE checkpoints for inc252 parity audit",
+      "dependency_lock": "RETAINS_P0_CASE1_BEFORE_P1_CASE2_UNLESS_EXPLICITLY_OVERRIDDEN"
+    }
+  },
+  "strict_native_status": "READY_FOR_REVIEW_P1_AFTER_G0_AND_P0"
+}

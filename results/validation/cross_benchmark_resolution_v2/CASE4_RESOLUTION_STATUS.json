@@ -1,0 +1,66 @@
+{
+  "schema": "METHOD_C_CASE4_RESOLUTION_STATUS_V2",
+  "case_id": "CASE4_FIVE_HOLE_PLATE",
+  "historical_diagnostic_job": "1429163.mmaster02",
+  "source_forensics": "results/validation/cross_benchmark_regression_v1/c4_1429163_f1721_ext_summary.json",
+  "task_c4a_terminal_state_reconciliation": {
+    "frame_372_vs_373_diff": {
+      "max_abs_sdv1": 0.0,
+      "max_abs_sdv2": 0.0,
+      "max_abs_u": 0.0,
+      "max_abs_s": 0.0,
+      "rf2_372_kN": 0.05248047038912773,
+      "rf2_373_kN": 0.03715932369232178,
+      "step_time_both": 0.91539061
+    },
+    "authentic_last_converged_state": {
+      "step": "Step-2",
+      "accepted_increment": 372,
+      "u2_mm": 0.007746171671897173,
+      "rf2_kN": 0.05248047038912773,
+      "peak_rf2_kN": 0.9536341428756714,
+      "authentic_force_drop_pct": 94.49679199374837,
+      "uncommitted_frame373_reported_drop_pct": 96.1033983667527
+    }
+  },
+  "task_c4b_ligament_and_failure_forensics": {
+    "ligament_status_at_inc_372": {
+      "h3_h4": "SEVERED",
+      "h4_h5": "SEVERED",
+      "h2_h3": "SEVERED",
+      "h1_h2": "PARTIALLY_CRACKED_UNSEVERED (1429163 terminated before full separation)"
+    },
+    "first_healing_100_165": {
+      "frame": 124,
+      "frameValue": 0.31,
+      "n_viol_1e7": 8,
+      "min_dd": -1.043081283569336e-07,
+      "worst_eid": 563
+    },
+    "inc_371_to_372_extremes": {
+      "max_dd": 0.0623471736907959,
+      "max_dd_eid": 642,
+      "max_dd_xy": [0.14470745623111725, 0.48170047998428345],
+      "min_dd": -0.00017088651657104492,
+      "min_dd_eid": 8791
+    },
+    "msg_inc373_failure": "5 cutbacks down to dt=3.662e-06; largest phase residual/correction at NODE 10789 (0.1496, 0.4787) beside eid=642 while NODE 2406/7868 (0.905, 0.450) failed force residual (-1.545e-2) during rapid h1-h2 softening under *STATIC displacement control."
+  },
+  "task_c4c_and_d_resolution": {
+    "f1852_unsmoothed_gp_signal_fix": "Enabled on authentic Case 4 coarse donor (raw gp_d_max=0.525213 >= 0.50 triggers damage envelope; slit classification disabled via slit_y=None).",
+    "fix13_offline_verification": {
+      "donor_phys_elems": 13163,
+      "refined_phys_elems": 19970,
+      "continuum_cert_pass_fraction": 1.0,
+      "four_ligament_topology_preserved": true
+    },
+    "exp_v5_fivehole_package_ready": {
+      "job": "PK_C4_EXP5_FIVEHOLE_T1",
+      "l0_mm": 0.008,
+      "dc_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_fivehole/M1_C4_EXP5_FIVEHOLE_T1_DC_MANIFEST.json",
+      "solve_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_fivehole/M1_C4_EXP5_FIVEHOLE_T1_MANIFEST.json",
+      "step2_strategy": "*STATIC, RIKS to traverse h1-h2 ligament snap-back without transplantation from incompatible F1721 run"
+    }
+  },
+  "strict_native_status": "READY_FOR_REVIEW_P2_AFTER_G0"
+}

@@ -1,0 +1,82 @@
+{
+  "adapter": "mode1-qualified-batch-v2",
+  "batch_name": "M1_C2_C00_EXP5_DONOR_DC",
+  "scientific_scope": "MODE1",
+  "technical_stage": "C1-2",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c2_c00_exp5_donor",
+  "max_submissions": 1,
+  "automatic_retry": false,
+  "purpose": "[DC] P1 Case 2 admissible C00 EXP_V5 (457CBAA0) RIKS donor closing historical healing & d_max>1 overshoot (2,906-el off-axis hole)",
+  "acceptance": "Exit 0 or complete fracture past snap-back, 0<=d<=1, zero GP healing (min_dd>=-1e-7), restart parity check, gated on P0 Case 1",
+  "files": {
+    "PK_C2_C00_EXP5_DONOR.inp": "db8925d27c0ceb9434b1d5134aaf5fe1b3b77d75fef7b1f2373f9b8b1e501f0e",
+    "f42_mixed_uel_committed_obstacle_exp_v5.for": "457cbaa00a8d8fc8465a9a8ada605f69df410280da2f9369fc7ab52b565a3e6d",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "cb_exec_mode_v3.txt": "118dd2e7faa5038106238a80fd7dcdf249b8f3b3d1fae0dff814c102ae7ce9c6",
+    "cb_exec_mode_v3.sha256": "27b85c097d06cf712e9bfeeb83cbfcbae0d12c0e788ebc17b4d363de6ef23714",
+    "cb_attempt_auth_v1.txt": "779f0813732beec0c5bf97e982f71853d070838293f43fba24f147e5b179e6db",
+    "cb_attempt_auth_v1.sha256": "00d4fcaf414be0bb4ed9f7ad2e5e6c328f7e1b16cc7b7e694a30a25d56276f32",
+    "cb_obstacle_v1.txt": "7205fb6c8d1f1b0a8ce601b96855e00c241a34d082a4c37fb362ad965fdb42c9",
+    "cb_obstacle_v1.sha256": "6813f65bda124a3412b57aef2da57485818a9bd8f57f310e468f5e331fb1a698",
+    "submit_PK_C2_C00_EXP5_DONOR_DC.pbs": "c0824cbe8a62a0485b54a02e0d19b45d20c2d8d83463f30ecbb483df33969af1"
+  },
+  "jobs": [
+    {
+      "id": "PK_C2_C00_EXP5_DONOR_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "execution_mode": "DATACHECK",
+      "datacheck": "PK_C2_C00_EXP5_DONOR_DC.dat",
+      "input": "PK_C2_C00_EXP5_DONOR.inp",
+      "user_subroutine": "f42_mixed_uel_committed_obstacle_exp_v5.for",
+      "pbs": "submit_PK_C2_C00_EXP5_DONOR_DC.pbs",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c2_c00_exp5_donor/submit_PK_C2_C00_EXP5_DONOR_DC.pbs\"",
+      "command_sha256": "9a96ec4512b65bfc1f13c91e14609767a95d29f0dfe914e23e55d39049e559d8",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "mpi": false,
+      "smp": false,
+      "depends_on": [],
+      "max_submissions": 1,
+      "purpose": "[DC] P1 Case 2 admissible C00 EXP_V5 (457CBAA0) RIKS donor closing historical healing & d_max>1 overshoot (2,906-el off-axis hole)"
+    }
+  ],
+  "uel_source": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5.for",
+  "uel_sha256_upper": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+  "uel_anchor_sha256": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
+  "contract_summary": {
+    "nnode": 3010,
+    "nphys": 2906,
+    "mesh_sha256": "3EDBBE25ADDA175F24092D279E588BB31960244399B2EBE75C4FC7C36C161C0A",
+    "d_lb_digest": "D6FD6D2EFB65F3D1",
+    "conn_digest": "28FF100BA7A75518",
+    "d_lb_max": 0.0,
+    "d_lb_min": 0.0,
+    "contract_files": {
+      "cb_exec_mode_v3.txt": "118dd2e7faa5038106238a80fd7dcdf249b8f3b3d1fae0dff814c102ae7ce9c6",
+      "cb_exec_mode_v3.sha256": "27b85c097d06cf712e9bfeeb83cbfcbae0d12c0e788ebc17b4d363de6ef23714",
+      "cb_attempt_auth_v1.txt": "779f0813732beec0c5bf97e982f71853d070838293f43fba24f147e5b179e6db",
+      "cb_attempt_auth_v1.sha256": "00d4fcaf414be0bb4ed9f7ad2e5e6c328f7e1b16cc7b7e694a30a25d56276f32",
+      "cb_obstacle_v1.txt": "7205fb6c8d1f1b0a8ce601b96855e00c241a34d082a4c37fb362ad965fdb42c9",
+      "cb_obstacle_v1.sha256": "6813f65bda124a3412b57aef2da57485818a9bd8f57f310e468f5e331fb1a698"
+    }
+  },
+  "priority": "P1_CASE2",
+  "source_mesh_inp": "models/pandey_kumar_mode1/292_method_c_case2/PK_METHOD_C_CASE2_COARSE_JOB1.inp",
+  "execution_class": "STRICT_EXP_V5_BASELINE_DONOR",
+  "deck_stats": {
+    "n_nodes": 3010,
+    "n_quads": 2832,
+    "n_tris": 74,
+    "n_phys": 2906,
+    "n_bottom": 51,
+    "n_top": 51,
+    "pin_node": 26,
+    "rp_node": 999999,
+    "n_hanging_equations": 0,
+    "inp_sha256": "db8925d27c0ceb9434b1d5134aaf5fe1b3b77d75fef7b1f2373f9b8b1e501f0e"
+  }
+}

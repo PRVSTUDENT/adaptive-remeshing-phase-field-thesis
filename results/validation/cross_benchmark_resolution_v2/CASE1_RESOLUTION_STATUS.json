@@ -1,0 +1,57 @@
+{
+  "schema": "METHOD_C_CASE1_RESOLUTION_STATUS_V2",
+  "case_id": "CASE1_EDGE_NOTCHED_PLATE",
+  "historical_diagnostic_job": "1429176.mmaster02",
+  "historical_donor_job": "1429164.mmaster02",
+  "task_c1a_ablation_and_root_cause": {
+    "donor_u2_mm": 0.009,
+    "donor_rf2_kN": 1.0387061834335327,
+    "donor_ueb_kNmm": {
+      "E_elastic": 0.0046741541,
+      "E_fracture": 0.00058509093,
+      "E_total": 0.005259245
+    },
+    "donor_d_min": -0.0041143340058624744,
+    "donor_first_healing": {
+      "step": "Step-2",
+      "frame": 51,
+      "inc": 255,
+      "u2_mm": 0.007550000213086605,
+      "n_viol_1e7": 4,
+      "min_dd": -5.166511982679367e-07
+    },
+    "receiver_hold_rf2_kN": 1.1970231533050537,
+    "force_jump_pct": 15.24174712700666,
+    "ablation_2x2_rf2_kN": {
+      "u_rec_d_rec": 1.197019889154386,
+      "u_rec_d_donor": 1.1887635607855527,
+      "u_donor_d_rec": 1.04890529040611,
+      "u_donor_d_donor": 1.0404761556491398
+    },
+    "primary_root_cause": "PK_METHOD_C_CASE1_ADAPTIVE_PHYS.inp welded 14 nodes along x in [0.450, 0.4964] on y=0.500 (19 double pairs + 15 shared single nodes instead of 25 open pairs + 1 tip), artificially shortening the open notch from 0.50 to 0.45 mm and stiffening u_rec (+14.45% at fixed d_donor vs +0.98% for d_rec on u_donor).",
+    "secondary_root_causes": [
+      "CE8D5EDC Step-1 KINC=1 stiffness initialized before phase-field degradation and lacked lower/upper obstacle, yielding d_max=1.003690 > 1 and 14,789 healing violations."
+    ]
+  },
+  "task_c1b_corrected_implementation": {
+    "fix13_offline_verification": {
+      "slit_pairs_preserved": "All slit double-node pairs along x in [0, 0.500) preserved isolated (0 welded nodes)",
+      "refined_mesh_stats": {
+        "nodes": 3241,
+        "quads": 3043,
+        "tris": 88,
+        "phys_elems": 3131,
+        "hanging_equations": 132
+      },
+      "continuum_cert_pass_fraction": 1.0,
+      "status": "OFFLINE_TEMPLATE_VERIFIED_AWAITING_AUTHENTIC_EXP_V5_DONOR"
+    },
+    "exp_v5_donor_package_ready": {
+      "job": "PK_C1_C00_EXP5_DONOR",
+      "dc_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_donor/M1_C1_C00_EXP5_DONOR_DC_MANIFEST.json",
+      "solve_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_donor/M1_C1_C00_EXP5_DONOR_MANIFEST.json",
+      "note": "Historical 1429164 donor is inadmissible for strict qualification (d_min=-0.004114, CE8D5EDC healing); fresh EXP_V5 C00 donor supersedes it natively."
+    }
+  },
+  "strict_native_status": "READY_FOR_REVIEW_P0_DONOR_GENERATION__AFTER_G0"
+}

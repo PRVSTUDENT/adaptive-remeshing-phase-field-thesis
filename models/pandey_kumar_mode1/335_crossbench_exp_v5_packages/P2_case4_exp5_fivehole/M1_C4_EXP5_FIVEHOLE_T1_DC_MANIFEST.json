@@ -1,0 +1,82 @@
+{
+  "adapter": "mode1-qualified-batch-v2",
+  "batch_name": "M1_C4_EXP5_FIVEHOLE_T1_DC",
+  "scientific_scope": "MODE1",
+  "technical_stage": "C1-2",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c4_exp5_fivehole",
+  "max_submissions": 1,
+  "automatic_retry": false,
+  "purpose": "[DC] P2 Case 4 13,163-el five-hole specimen under EXP_V5 (457CBAA0, DEF-04 + committed obstacle) + Step-2 RIKS to sever h1-h2 fourth ligament",
+  "acceptance": "Pass 1429163 Inc 372 barrier, sever all 4 ligaments (h3-h4, h4-h5, h2-h3, h1-h2) from authentic connectivity, >98% RF2 drop, 0<=d<=1, min_dd>=-1e-7",
+  "files": {
+    "PK_C4_EXP5_FIVEHOLE_T1.inp": "fad21c1ac9a2a6a39df73fe7fad9c49b104984e58d0ed3173e1157a8d94dd276",
+    "f42_mixed_uel_committed_obstacle_exp_v5.for": "457cbaa00a8d8fc8465a9a8ada605f69df410280da2f9369fc7ab52b565a3e6d",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "cb_exec_mode_v3.txt": "17f71645a3981ae520e188b0bd7111f58803bd357a5e5a77b6a66eb4057f91ee",
+    "cb_exec_mode_v3.sha256": "b3ae71af1a516a9843e9f104433012cc77a680e4df6e3e303e39b9d61b8364be",
+    "cb_attempt_auth_v1.txt": "cedb8037c4025a2d17ec8758e6b70b76b0e87e50d98f13a767e73f703672006f",
+    "cb_attempt_auth_v1.sha256": "fd79514b2b3eb4f4d37e9bf3828da9e69eb17bb4998e146d5e7eed6788cc2f66",
+    "cb_obstacle_v1.txt": "34a3181b1b1480353e14bb5243973824e477a33413a4fa88317780dc4ca68a94",
+    "cb_obstacle_v1.sha256": "4058a9f297fb1462e4d5d0b4cebfc642098997a5b2a4e79fedf6b32a30c1a132",
+    "submit_PK_C4_EXP5_FIVEHOLE_T1_DC.pbs": "1bf67587efa5d563dfc8c83e7bb35ace9d5bbbbbfeba48b72b17065c9f88ed76"
+  },
+  "jobs": [
+    {
+      "id": "PK_C4_EXP5_FIVEHOLE_T1_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "execution_mode": "DATACHECK",
+      "datacheck": "PK_C4_EXP5_FIVEHOLE_T1_DC.dat",
+      "input": "PK_C4_EXP5_FIVEHOLE_T1.inp",
+      "user_subroutine": "f42_mixed_uel_committed_obstacle_exp_v5.for",
+      "pbs": "submit_PK_C4_EXP5_FIVEHOLE_T1_DC.pbs",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c4_exp5_fivehole/submit_PK_C4_EXP5_FIVEHOLE_T1_DC.pbs\"",
+      "command_sha256": "306db039eaacdfd37699f6c8b59aa2975a1ba25528a6f719d7813609c78d85eb",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "mpi": false,
+      "smp": false,
+      "depends_on": [],
+      "max_submissions": 1,
+      "purpose": "[DC] P2 Case 4 13,163-el five-hole specimen under EXP_V5 (457CBAA0, DEF-04 + committed obstacle) + Step-2 RIKS to sever h1-h2 fourth ligament"
+    }
+  ],
+  "uel_source": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5.for",
+  "uel_sha256_upper": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+  "uel_anchor_sha256": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
+  "contract_summary": {
+    "nnode": 13401,
+    "nphys": 13163,
+    "mesh_sha256": "63BAEE8DB4820BC4884EE24F3767752DA41C0B174BAD46C2923A060FF27EAE6A",
+    "d_lb_digest": "456763C633D5F3FC",
+    "conn_digest": "6944DD99E1627840",
+    "d_lb_max": 0.0,
+    "d_lb_min": 0.0,
+    "contract_files": {
+      "cb_exec_mode_v3.txt": "17f71645a3981ae520e188b0bd7111f58803bd357a5e5a77b6a66eb4057f91ee",
+      "cb_exec_mode_v3.sha256": "b3ae71af1a516a9843e9f104433012cc77a680e4df6e3e303e39b9d61b8364be",
+      "cb_attempt_auth_v1.txt": "cedb8037c4025a2d17ec8758e6b70b76b0e87e50d98f13a767e73f703672006f",
+      "cb_attempt_auth_v1.sha256": "fd79514b2b3eb4f4d37e9bf3828da9e69eb17bb4998e146d5e7eed6788cc2f66",
+      "cb_obstacle_v1.txt": "34a3181b1b1480353e14bb5243973824e477a33413a4fa88317780dc4ca68a94",
+      "cb_obstacle_v1.sha256": "4058a9f297fb1462e4d5d0b4cebfc642098997a5b2a4e79fedf6b32a30c1a132"
+    }
+  },
+  "priority": "P2_CASE4",
+  "source_mesh_inp": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/PK_C4_COMMITTED_EXT_T1.inp",
+  "execution_class": "STRICT_EXP_V5_BASELINE_DONOR",
+  "deck_stats": {
+    "n_nodes": 13401,
+    "n_quads": 12851,
+    "n_tris": 312,
+    "n_phys": 13163,
+    "n_bottom": 52,
+    "n_top": 52,
+    "pin_node": 49,
+    "rp_node": 999999,
+    "n_hanging_equations": 0,
+    "inp_sha256": "fad21c1ac9a2a6a39df73fe7fad9c49b104984e58d0ed3173e1157a8d94dd276"
+  }
+}

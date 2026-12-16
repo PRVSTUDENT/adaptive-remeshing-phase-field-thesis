@@ -1,0 +1,62 @@
+{
+  "schema": "METHOD_C_CROSS_BENCHMARK_SHARED_CORRECTION_STATUS_V2",
+  "created_utc": "2026-12-16T09:58:00Z",
+  "master_goal": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "master_goal_status": "OPEN",
+  "preserved_identities": {
+    "b45k_running_job": "1429182.mmaster02",
+    "rc03_v4_r3_stage1_dc": "1429183.mmaster02",
+    "protected_job": "1424916",
+    "frozen_production_uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v4_preserved_sha256": "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4",
+    "h15_hold_at_v3_f1852_preserved": true,
+    "thresholds_preserved": {
+      "irreversibility_and_bounds_tol": 1e-7,
+      "force_and_energy_continuity_pct": 5.0,
+      "energy_balance_tol_kNmm": 1e-7
+    }
+  },
+  "lane_a_uel_exp_v5": {
+    "source_path": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5.for",
+    "sha256": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+    "anchor_sha256": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
+    "defects_closed_relative_to_exp_v4": {
+      "DEFECT_A": "Removed unconditional SV_H_TRIAL=HIST in JTYPE=2/4 so unconverged Newton overshoot is never written back as trial history before convergence.",
+      "DEFECT_B": "Atomic LOP=2 fail-closed ICOMMIT_NODES guard: all bounds and digest validations execute BEFORE mutating SV_PHASE_COMMITTED/SV_H_COMMITTED/D_LB_N.",
+      "DEFECT_C": "Decoupled SVARS initial history loading (RL_HINIT in COMMON /CB_EXP5_INIT/) from RL_SEEN so JTYPE=2/4 mechanical call order cannot skip history initialization.",
+      "DEFECT_D": "Guarded all remaining GETOUTDIR substring slices (1..480), added INQUIRE checks in ICOPY_TEXT, and added NBADN diagnostic counter.",
+      "DEFECT_E": "In ILOAD_OBSTACLE (RL_STAGE != 2), seeded DN_C/DN_T and SV_PHASE_COMMITTED/TRIAL directly from transferred D_LB_N so Step-1-Hold KINC=1 uses degraded stiffness (1-d)^2+k; tightened ACT_L REL_TOL=1.0D-13."
+    },
+    "offline_and_compile_verification": {
+      "cluster_ifort_check_bounds_and_abaqus_make": "PASS (EXP5_IFORT_AND_ABAQUS_MAKE_OK)",
+      "a6_irr_matrix_v5": "11 passed, 0 failed, 3 not_owned_by_agent_06 (IRR-T01..T09, T13, T14 PASS)",
+      "side_by_side_defect_tests": "test_exp_v5_defects.py 4/4 PASS (EXP_V4 fails A, B, C, E; EXP_V5 passes A..E under -fcheck=bounds)",
+      "native_qualification_status": "PENDING_G0_NATIVE_EXECUTION"
+    }
+  },
+  "lane_b_shared_gate_and_fix13": {
+    "shared_acceptance_gate_v2_resolved": {
+      "path": "results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
+      "sha256": "C4931481BF61D63DF63A78E6DCF8381BB1302FF528DEA4A15E9993E7517582EA",
+      "closed_gaps": ["D1-F01", "D1-F02", "D1-F03", "D1-F04", "D1-F05", "D1-F06", "D1-F07", "D1-F08", "D1-F09", "D1-F10", "SEC6-R05..R12"],
+      "offline_status": "PASS_OFFLINE_REGRESSION_REQUIRES_NATIVE_DATA_FEED"
+    },
+    "donor_space_refiner_v2": {
+      "path": "results/validation/cross_benchmark_resolution_v2/donor_space_refiner_v2.py",
+      "sha256": "D2BB3B02B625802C768D9C3578E27908E4FD88934C08FA28846C3E06EAF0DD16",
+      "capabilities": [
+        "Pure Q4->4Q4 and T3->4T3 conforming 2:1 balanced hierarchical refinement",
+        "Topological edge-key isolation preserving double-node crack slits and multi-hole voids",
+        "Exact isoparametric/affine prolongation of u, d, d_lb and nested-quadrature GP H",
+        "Boundary-safe *EQUATION hanging-node constraints on active DOFs (1, 2, 3)",
+        "Exact parent-child difference-space continuum certification (1.0 pass fraction)"
+      ],
+      "offline_status": "PASS_C1_C2_C4_PHYSICAL_MESHES__PENDING_G0_NATIVE_PATCH"
+    },
+    "shared_deck_and_pkg_builder_v2": {
+      "path": "results/validation/cross_benchmark_resolution_v2/shared_deck_and_pkg_builder_v2.py",
+      "sha256": "26D5983628AF6E8891963204A3C066DBF243CE7A93446276BF6959093DBB18AC",
+      "packages_root": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages"
+    }
+  }
+}

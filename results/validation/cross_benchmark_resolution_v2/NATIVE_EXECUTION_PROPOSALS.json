@@ -1,0 +1,70 @@
+{
+  "schema": "METHOD_C_NATIVE_EXECUTION_PROPOSALS_V2",
+  "updated_utc": "2026-12-16T09:58:00Z",
+  "execution_policy": {
+    "single_rank_serial": true,
+    "max_submissions_per_manifest": 1,
+    "automatic_retry": false,
+    "executor": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "uel_source": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5.for",
+    "uel_sha256": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+    "uel_anchor": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
+    "note": "Each operation pairs a Stage-1 DATACHECK_BOOTSTRAP manifest and a Stage-2 SOLVE manifest (1 CPU, 16 GB). Zero PBS jobs submitted prior to independent review approval and live VerifyOnly."
+  },
+  "dependency_order": [
+    "G0: PK_EXP5_PATCH_EQ_Q1 (DC then SOLVE) -> proves native EXP_V5 + cb_obstacle_v1 + FIX-13 hanging-node *EQUATION + Defect-E KINC=1 degradation",
+    "P0: PK_C1_C00_EXP5_DONOR (DC then SOLVE) -> yields authentic strict Case 1 C00 donor; then swap donor fields into P0_case1_c01_fix13_template and submit fresh Case 1 C01 review",
+    "P1: PK_C2_C00_EXP5_DONOR (DC then SOLVE) -> Case 2 C00 EXP_V5 RIKS closure & restart parity anchor (gated on P0)",
+    "P2: PK_C4_EXP5_FIVEHOLE_T1 (DC then SOLVE) -> Case 4 five-hole EXP_V5 + RIKS 4-ligament closure (independent of Case 1/2 once G0 passes)"
+  ],
+  "operations": [
+    {
+      "op_id": "G0_EXP5_HANGING_PATCH_Q1",
+      "priority": "G0_PREREQUISITE",
+      "job_name": "PK_EXP5_PATCH_EQ_Q1",
+      "resources": {"cpus": 1, "memory_gb": 16, "walltime_hours_dc": 1, "walltime_hours_solve": 1, "queue": "entry_imfdfkmq"},
+      "dc_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/M1_EXP5_PATCH_EQ_Q1_DC_MANIFEST.json",
+      "dc_manifest_sha256": "a7ab321f4b55fd10dd737ac04bbb217c7d68d35352ef06772daeb2e9b3b57a7d",
+      "solve_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/M1_EXP5_PATCH_EQ_Q1_MANIFEST.json",
+      "solve_manifest_sha256": "0db8d910bdf411b9b731dd492d7ea4302841c35d8c000de9115f531b89fe6bc3",
+      "inp_sha256": "3ced4a9b52ee2b5e170b4116bb60a02804586b0797af6ca7cc350796c6325633",
+      "expected_numerical_result": "Datacheck + SOLVE Exit 0 on 10-el 2:1 balanced mesh with 6 hanging *EQUATION terms and nonzero transferred d_lb=0.50; KINC=1 stiffness degraded cleanly; 0 healing; 0<=d<=1."
+    },
+    {
+      "op_id": "P0_CASE1_C00_EXP5_DONOR",
+      "priority": "P0",
+      "job_name": "PK_C1_C00_EXP5_DONOR",
+      "resources": {"cpus": 1, "memory_gb": 16, "walltime_hours_dc": 1, "walltime_hours_solve": 2, "queue": "entry_imfdfkmq"},
+      "dc_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_donor/M1_C1_C00_EXP5_DONOR_DC_MANIFEST.json",
+      "dc_manifest_sha256": "4bc9d00127b4e6f4621d0c2e004078e4aa2a5305d9e8c7f334283ecec3552ab7",
+      "solve_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_donor/M1_C1_C00_EXP5_DONOR_MANIFEST.json",
+      "solve_manifest_sha256": "fa6897244b11b853feb680eed732d7ed0f8ce6add127804116fcf7c083641f7a",
+      "inp_sha256": "d04849e31db2d1b5468b5223d8c85609765df454908bbe1a2ed8cc32be5ddfd5",
+      "expected_numerical_result": "Exit 0 on canonical 2,906-el open-slit Case 1 coarse mesh; eliminates donor d_min=-0.004114 and healing violations; produces strict admissible donor for FIX-13 C01."
+    },
+    {
+      "op_id": "P1_CASE2_C00_EXP5_DONOR",
+      "priority": "P1_GATED_ON_P0",
+      "job_name": "PK_C2_C00_EXP5_DONOR",
+      "resources": {"cpus": 1, "memory_gb": 16, "walltime_hours_dc": 1, "walltime_hours_solve": 4, "queue": "entry_imfdfkmq"},
+      "dc_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_donor/M1_C2_C00_EXP5_DONOR_DC_MANIFEST.json",
+      "dc_manifest_sha256": "4e4fb4dc4aa625dfa9bb1518e43f13428c34a2ef7178ed137507f419d9e11a8e",
+      "solve_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_donor/M1_C2_C00_EXP5_DONOR_MANIFEST.json",
+      "solve_manifest_sha256": "af91dce767d698bdbcc546a3ef5c72c22bc85368398d11ab75457f7762d88bcb",
+      "inp_sha256": "db8925d27c0ceb9434b1d5134aaf5fe1b3b77d75fef7b1f2373f9b8b1e501f0e",
+      "expected_numerical_result": "RIKS snap-back traversal on 2,906-el off-axis hole mesh closing historical 60/98 healing frames and d_max>1 overshoot; supplies admissible C00 donor and restart parity check."
+    },
+    {
+      "op_id": "P2_CASE4_EXP5_FIVEHOLE",
+      "priority": "P2_GATED_ON_G0",
+      "job_name": "PK_C4_EXP5_FIVEHOLE_T1",
+      "resources": {"cpus": 1, "memory_gb": 16, "walltime_hours_dc": 1, "walltime_hours_solve": 4, "queue": "entry_imfdfkmq"},
+      "dc_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_fivehole/M1_C4_EXP5_FIVEHOLE_T1_DC_MANIFEST.json",
+      "dc_manifest_sha256": "599a27502063a2f2ce3e26a6e600bc6bc2226bfae58f519b136b641790ef0eea",
+      "solve_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_fivehole/M1_C4_EXP5_FIVEHOLE_T1_MANIFEST.json",
+      "solve_manifest_sha256": "7909afe461db38245885284ac314d7666b122b4a2c93efbc44ccdc7c3052863c",
+      "inp_sha256": "fad21c1ac9a2a6a39df73fe7fad9c49b104984e58d0ed3173e1157a8d94dd276",
+      "expected_numerical_result": "Traverses Step-2 RIKS past 1429163 Inc 372 barrier to sever all 4 ligaments (h3-h4, h4-h5, h2-h3, h1-h2), >=98% RF2 drop, 0<=d<=1, min_dd>=-1e-7."
+    }
+  ]
+}
