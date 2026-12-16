@@ -1,59 +1,23 @@
 {
-  "schema": "EXP_V5_G0_CONTROLLER_CANDIDATE_SUMMARY_V8",
+  "schema": "EXP_V5_G0_CONTROLLER_CANDIDATE_SUMMARY_V9",
   "hash_basis": "exact_raw_bytes_matching_git_blob_and_Get_FileHash",
-  "baseline_note": "before_live_v7_sha256 reflects the live deployed V7 files approved in HND-C22R-G0EXP5-20261216-006; only the 4 G0-profile files changed for G0 R1 (mode1_execution_gate.py and Invoke-Mode1Execution.ps1 are byte-identical to deployed V7).",
+  "baseline_note": "before_live_v8_sha256 reflects live deployed V8 approved in HND-C22R-G0EXP5R1-20261216-001; ONLY 1 file (scripts/hpc/exp_v5_g0_patch_trust_root.py) changed to fix two real-world native Abaqus 2023 DAT/PBS-log string checks observed on Exit-0 Stage-1 DC 1429275.mmaster02.",
   "deployment_scope_files": [
-    "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+    "scripts/hpc/exp_v5_g0_patch_trust_root.py"
+  ],
+  "unchanged_live_v8_v7_files": [
     "scripts/hpc/preflight_package49_authorization.py",
     "scripts/hpc/Submit-Mode1Batch.ps1",
-    ".agents/scripts/Invoke-GuardedSsh.ps1"
-  ],
-  "unchanged_v7_deployed_files": [
+    ".agents/scripts/Invoke-GuardedSsh.ps1",
     "scripts/hpc/mode1_execution_gate.py",
     "scripts/hpc/Invoke-Mode1Execution.ps1"
   ],
   "exp_v5_g0_patch_trust_root.py": {
     "target_path": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
-    "before_live_v7_sha256": "A0B312408B35101F7B6F7A6A8A36EEB87E560B3581E1C052117D1C864DAEDED8",
-    "after_sha256": "3BBBA2D27C91C15118F0980549E80EB3778EB7A6B7727477C812028AC3F5A43A",
-    "changed_from_v7": true,
+    "before_live_v8_sha256": "3BBBA2D27C91C15118F0980549E80EB3778EB7A6B7727477C812028AC3F5A43A",
+    "after_sha256": "77C04B8141DA175407C6477BC5FDDBDF3BDAC4DA199FF1E2B4C608BB48914C7C",
+    "changed_from_v8": true,
     "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py.patch",
-    "patch_sha256": "F598E4F499933F7C8DCDC9294E1213D3D55EB5A09FA130F86F54D10525E86590"
-  },
-  "preflight_package49_authorization.py": {
-    "target_path": "scripts/hpc/preflight_package49_authorization.py",
-    "before_live_v7_sha256": "6792A8A10C7FAB76713171381F00DFB547AB7EBB8F870E5889EBB52B97B62FE6",
-    "after_sha256": "D349E14C416F20AA02A60313E956597B02139193CB8E61751526D3E9B9654BF8",
-    "changed_from_v7": true,
-    "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/preflight_package49_authorization.py.patch",
-    "patch_sha256": "02EED1348DE4A989C6564A48C1824BEC0D01E5DD47E7FFDFC02D6732533C685B"
-  },
-  "Submit-Mode1Batch.ps1": {
-    "target_path": "scripts/hpc/Submit-Mode1Batch.ps1",
-    "before_live_v7_sha256": "CFC378BA40C4610888694AE39169F3E97A349BB07F353E221F04DC3A0BF301AE",
-    "after_sha256": "8EB4B426ACFC60925F4F1309C059775040BE09EC4539B233AE7393CAE74B7D02",
-    "changed_from_v7": true,
-    "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/Submit-Mode1Batch.ps1.patch",
-    "patch_sha256": "FD4ED22B6B0304B5BB5F45AC5FE386C177F016B5A1931739AD83B46F292C177B"
-  },
-  "Invoke-GuardedSsh.ps1": {
-    "target_path": ".agents/scripts/Invoke-GuardedSsh.ps1",
-    "before_live_v7_sha256": "E0C509361BD36278A4A05CC83050D5C659862A24EF5F6238657F6F37F427EBC5",
-    "after_sha256": "B6BF3201874116CB2B97780437F128DA922C6E4F143D3E2B6863879DE6EB5256",
-    "changed_from_v7": true,
-    "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/Invoke-GuardedSsh.ps1.patch",
-    "patch_sha256": "036FF6F9872A2CCD52C4E91EAB6C69AD11CA87385CB3D901B7D4DAF95B607ED5"
-  },
-  "mode1_execution_gate.py": {
-    "target_path": "scripts/hpc/mode1_execution_gate.py",
-    "before_live_v7_sha256": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
-    "after_sha256": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
-    "changed_from_v7": false
-  },
-  "Invoke-Mode1Execution.ps1": {
-    "target_path": "scripts/hpc/Invoke-Mode1Execution.ps1",
-    "before_live_v7_sha256": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7",
-    "after_sha256": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7",
-    "changed_from_v7": false
+    "patch_sha256": "4572DC324F287B0D994D2A6674461F9B8380ECFB804C2D3C57F9C5F807A69376"
   }
 }

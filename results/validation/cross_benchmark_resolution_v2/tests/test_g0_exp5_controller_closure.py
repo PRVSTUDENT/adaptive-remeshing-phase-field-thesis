@@ -1106,6 +1106,71 @@ class TestG0Exp5R1ControllerClosure(unittest.TestCase):
         self.assertEqual(sv_pf["dc_manifest_sha"], dc_pf["manifest_sha"])
         self.assertEqual(sv_pf["dc_job"], "PK_EXP5R1_PATCH_EQ_Q1_DC")
 
+    def test_r1_real_abaqus_dat_heading_and_pbs_finished_log_without_dc_suffix(self):
+        """Real Abaqus 2023 .dat writes *HEADING (without _DC suffix) and PBS log writes <JOB>_FINISHED without [NOTIFICATION] WARNING."""
+        with tempfile.TemporaryDirectory() as td:
+            troot = Path(td)
+            (troot / "project_coordination").mkdir(parents=True)
+            man_sha = hashlib.sha256(self.r1_dc_man.read_bytes()).hexdigest().lower()
+            man_obj = json.loads(self.r1_dc_man.read_text(encoding="utf-8"))
+            cmd_sha = man_obj["jobs"][0]["command_sha256"]
+            ctrl_res = "RES-M1G0-TEST-R1-DC"
+            pbs_id = "1429275.mmaster02"
+            att_id = f"pk_exp5r1_patch_eq_q1_dc_{pbs_id}"
+            rdir = "/scratchtemp/pr21vyci/runs/mode1_exp5r1_patch_eq_q1_dc"
+            data = {
+                "batches": {man_sha: {"reservations": {"PK_EXP5R1_PATCH_EQ_Q1_DC": ctrl_res}}},
+                "g0_exp5_reservations": {"RES-M1G0-EXP5R1-PATCH-DC-0001": {"manifest_sha256": man_sha, "controller_res_id": ctrl_res}},
+            }
+            (troot / "project_coordination" / "MODE1_BATCH_SUBMISSIONS.json").write_text(
+                json.dumps({man_sha: {"PK_EXP5R1_PATCH_EQ_Q1_DC": {"pbs_job_id": pbs_id, "reservation_id": ctrl_res, "command_sha256": cmd_sha}}}),
+                encoding="utf-8",
+            )
+            # Real Abaqus .dat contains *HEADING without _DC suffix
+            dat_p = troot / "PK_EXP5R1_PATCH_EQ_Q1_DC.dat"
+            dat_p.write_text(" *HEADING\n EXP_V5_R1 Method C PK_EXP5R1_PATCH_EQ_Q1\n ANALYSIS DATACHECK COMPLETE\n", encoding="utf-8")
+            dat_sha = hashlib.sha256(dat_p.read_bytes()).hexdigest().upper()
+            stdout_sha = "A" * 64
+            ex_p = troot / "exec.json"
+            ex_p.write_text(json.dumps({
+                "attempt_id": att_id, "reservation_id": "RES-M1G0-EXP5R1-PATCH-DC-0001",
+                "returncode": 0, "solver_process_exited": True, "descendants_verified_dead": True,
+                "timed_out_reason": None, "stdout_sha256": stdout_sha,
+            }), encoding="utf-8")
+            ex_sha = hashlib.sha256(ex_p.read_bytes()).hexdigest().upper()
+            dg_p = troot / "guard.json"
+            dg_p.write_text(json.dumps({
+                "schema": "PKG312_R2_N2_DATACHECK_RECEIPT_V1", "passed": True, "dc_rc": 0,
+                "solver_process_exited": True, "timed_out_reason": None,
+                "dc_job": "PK_EXP5R1_PATCH_EQ_Q1_DC", "reservation_id": "RES-M1G0-EXP5R1-PATCH-DC-0001",
+                "pbs_job_id": pbs_id, "attempt_id": att_id, "attempt_dir": f"{rdir}/attempts/{att_id}",
+                "dc_dat_path": f"{rdir}/attempts/{att_id}/PK_EXP5R1_PATCH_EQ_Q1_DC.dat",
+                "manifest_sha256": man_sha.upper(), "inp_sha256": man_obj["launched_deck_sha256"],
+                "uel_sha256": man_obj["uel_sha256"], "exec_record_sha256": ex_sha,
+                "stdout_sha256": stdout_sha, "dat_sha256": dat_sha,
+            }), encoding="utf-8")
+            sched_p = troot / "qstat.json"
+            sched_p.write_text(json.dumps({
+                "Job_Id": pbs_id, "Job_Name": "PK_EXP5R1_PATCH_EQ_Q1_DC", "job_state": "F",
+                "Exit_status": 0, "Output_Path": f"mlogin01:{rdir}/submit_PK_EXP5R1_PATCH_EQ_Q1_DC.log",
+            }), encoding="utf-8")
+            # Negative: warning-bearing PBS log MUST still be rejected
+            bad_notif = troot / "bad_submit.log"
+            bad_notif.write_text(f"{pbs_id}\n[NOTIFICATION] WARNING: Telegram API delivery failed\nPK_EXP5R1_PATCH_EQ_Q1_DC_FINISHED\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "notification evidence"):
+                self.trust.record_g0_stage1_terminal_outcome(
+                    dict(data), troot, self.r1_dc_man, pbs_id, 0, dat_p, sched_p, ex_p, bad_notif, dg_p
+                )
+            # Positive: clean warning-free PBS log + real heading-only DAT succeeds
+            good_notif = troot / "good_submit.log"
+            good_notif.write_text(f"{pbs_id}\nPK_EXP5R1_PATCH_EQ_Q1_DC_FINISHED\n", encoding="utf-8")
+            rec = self.trust.record_g0_stage1_terminal_outcome(
+                data, troot, self.r1_dc_man, pbs_id, 0, dat_p, sched_p, ex_p, good_notif, dg_p
+            )
+            self.assertEqual(rec["schema"], "G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3")
+            self.assertEqual(rec["job"], "PK_EXP5R1_PATCH_EQ_Q1_DC")
+            self.assertEqual(rec["pbs_job_id"], pbs_id)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1,0 +1,78 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-G0EXP5R1-20261216-001",
+  "task_id": "METHOD_C_CROSS_BENCHMARK_CBV2_G0_R1_CORRECTIVE",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "8a2a7965d6eeb46d5fe4053f28ac397ce676c91a",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "APPROVE the evidence-driven EXP_V5_R1 corrective implementation, exact four-file V8 controller update and bounded conditional two-stage G0 R1 experiment. The native failure of job 1429252.mmaster02 is supported by committed scheduler, datacheck receipt and Abaqus exception evidence. The failure occurred during Fortran obstacle initialization, before meaningful numerical fracture qualification. Independent comparison of the original EXP_V5 and corrected EXP_V5_R1 source confirms that the changes are restricted to EOF handling, obstacle file-opening order and the corresponding source anchor. Independent comparison of the original and revised input decks confirms that mesh topology, material parameters, hanging-node equations and prescribed loading remain unchanged. The phase-field output request has been corrected from UR3 to U3, and the inactive reference-point DOF-1 boundary condition has been removed. The six candidate controller hashes, revised UEL hash, both manifest hashes and both PBS hashes were independently recomputed and match the request. Proceed directly toward native numerical evidence for Method C. No speculative infrastructure expansion or constitutive reformulation is requested.",
+  "subdecisions": {
+    "1429252_root_cause_and_EXP_V5_R1_corrective_fix": {
+      "decision": "APPROVE",
+      "native_failure_verified_from_repository_evidence": true,
+      "failure_classification": "FORTRAN_RUNTIME_IO_FAILURE_BEFORE_NUMERICAL_QUALIFICATION",
+      "G0_FAIL_01_EOF_ABI_correction": "ACCEPTED_WITHIN_SOURCE_AND_REPORTED_STANDALONE_RUNTIME_SCOPE",
+      "G0_FAIL_02_U3_output_correction": "ACCEPTED_PENDING_NATIVE_OUTPUT_VERIFICATION",
+      "constitutive_changes_detected": false,
+      "mesh_changes_detected": false,
+      "loading_changes_detected": false,
+      "native_corrected_implementation_verified": false,
+      "reason": "The original exception callstack identifies formatted Fortran reading inside ILOAD_OBSTACLE. The corrected source explicitly distinguishes clean EOF, unexpected trailing records and read errors. It also avoids opening the obstacle artifact simultaneously through two Fortran units. The reported compatibility test using Abaqus 2023 libifcoremt.so.5 supports the targeted correction, although the full native Abaqus execution remains necessary."
+    },
+    "V8_4_file_controller_deployment": {
+      "decision": "APPROVE",
+      "deployment_authorized": true,
+      "authorized_changed_file_count": 4,
+      "unchanged_v7_file_count": 2,
+      "conditions": [
+        "Verify actual live V7 hashes before replacement.",
+        "Deploy only the four exact V8 candidate files identified in CANDIDATE_SUMMARY.json.",
+        "Preserve the two unchanged V7 files.",
+        "Retain the historical G0 reservation and failed execution records.",
+        "Do not reset or reuse the consumed historical reservation.",
+        "Retain all existing production safety, resource, notification and once-only execution checks.",
+        "Use only the exact registered G0 R1 profiles for EXP_V5_R1 execution.",
+        "Do not authorize unrelated experimental manifests or generic EXP_V5_R1 execution."
+      ],
+      "reason": "The reviewed changes introduce the distinct corrective G0 R1 profiles without replacing the historical G0 identities. The revised preflight and receipt consumer bind the appropriate profile-specific manifest, UEL, deck, reservation, job name, run directory and predecessor identities."
+    },
+    "conditional_two_stage_G0_R1_execution": {
+      "decision": "APPROVE",
+      "stage1_dc_execution_authorized": true,
+      "stage2_solve_execution_conditionally_authorized": true,
+      "stage2_immediate_submission_authorized": false,
+      "maximum_new_pbs_submissions": 2,
+      "maximum_submissions_per_stage": 1,
+      "automatic_retries": false,
+      "historical_failed_submission_count": 1,
+      "historical_failed_submission_reset_authorized": false,
+      "reason": "This is a distinct, narrowly corrected experiment justified by an observed native runtime failure. It is not a blind retry of the original failed package. The scientific question and numerical acceptance thresholds remain unchanged."
+    }
+  },
+  "blocking_findings": [],
+  "execution_limits": {
+    "controller_deployment_authorized": true,
+    "authorized_changed_deployment_files": 4,
+    "current_authorized_new_pbs_submissions": 2,
+    "immediately_released_pbs_submissions": 1,
+    "conditionally_released_pbs_submissions": 1,
+    "historical_consumed_reservation": "RES-M1G0-EXP5-PATCH-DC-0001",
+    "stage1": {
+      "job": "PK_EXP5R1_PATCH_EQ_Q1_DC",
+      "reservation_id": "RES-M1G0-EXP5R1-PATCH-DC-0001",
+      "manifest_sha256": "D968CD3C3E9630F820A3417F3AFA3F9781C0A24C690A744E73E0E7569CD503CF",
+      "pbs_sha256": "10932A0A84EDE7789C5500B48556D1AAC908341DEE6DCBF6C2F28794D25EAB34"
+    },
+    "stage2": {
+      "job": "PK_EXP5R1_PATCH_EQ_Q1",
+      "reservation_id": "RES-M1G0-EXP5R1-PATCH-SOLVE-0001",
+      "manifest_sha256": "B32504E21E981D44D415C65B8711C65B200C31DE022EDC20637D6E59B4C62B1E",
+      "pbs_sha256": "799FEEDA7742506931266A03F886D7B86FEF5E5D5DD9BAC459F1733D3A449110"
+    },
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1"
+  }
+}

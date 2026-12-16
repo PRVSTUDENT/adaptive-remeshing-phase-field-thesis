@@ -1,0 +1,137 @@
+[BRIDGE_HANDOFF_ID=HND-C22R-G0EXP5R1-20261216-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "correlation_id": "HND-C22R-G0EXP5R1-20261216-001",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "task_id": "METHOD_C_CROSS_BENCHMARK_CBV2_G0_R1_CORRECTIVE",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "predecessor_review_id": "HND-C22R-G0EXP5-20261216-006",
+  "reviewed_commit": "8a2a7965d6eeb46d5fe4053f28ac397ce676c91a",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "github_commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a",
+  "review_type": "G0_1429252_FAILURE_FORENSICS_AND_EXP_V5_R1_G0_R1_BOUNDED_RELEASE",
+  "preserved_baselines": {
+    "b45k_running_job": "1429182.mmaster02 (R, walltime 02:54:55, cput 02:45:07, cpupercent=97, untouched)",
+    "rc03_r3_dc": "1429183.mmaster02 (Exit_status=0)",
+    "failed_g0_stage1_preserved": "1429252.mmaster02 (F, Exit_status=1, 17s wall, RES-M1G0-EXP5-PATCH-DC-0001 permanently consumed, Stage-2 NOT submitted)",
+    "frozen_production_uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v4_preserved": "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4",
+    "exp_v5_preserved_untouched": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+    "historical_g0_dc_manifest_untouched": "D4A766C47148297480F04C0D837EF163426C9313A1B1AD8BEBE47976005DCFA0",
+    "n2_execution_guard_untouched": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+    "live_v7_files_untouched_since_006_deployment": true,
+    "protected_job": "1424916"
+  },
+  "native_1429252_failure_forensics": {
+    "forensics_json_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/results/validation/cross_benchmark_resolution_v2/native_g0_1429252_failure_evidence/G0_1429252_FAILURE_FORENSICS.json",
+    "forensics_json_sha256": "D184010CB254D7F9B2CC617B77C41E97FC3CB91087281071D42305A6EAC841C4",
+    "forensics_md_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/results/validation/cross_benchmark_resolution_v2/native_g0_1429252_failure_evidence/G0_1429252_FAILURE_FORENSICS.md",
+    "dc_guard_receipt_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/results/validation/cross_benchmark_resolution_v2/native_g0_1429252_failure_evidence/G0_EXP5_DATACHECK_RECEIPT.json",
+    "dc_guard_receipt_sha256": "B5C0722A6373B8A7CF54FDF7E8AD264DAD626E039CAE83479726952FB8E60667",
+    "exec_record_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/results/validation/cross_benchmark_resolution_v2/native_g0_1429252_failure_evidence/PK_EXP5_PATCH_EQ_Q1_DC_exec_record.json",
+    "qstat_xf_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/results/validation/cross_benchmark_resolution_v2/native_g0_1429252_failure_evidence/qstat_xf_1429252.txt",
+    "exception_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/results/validation/cross_benchmark_resolution_v2/native_g0_1429252_failure_evidence/PK_EXP5_PATCH_EQ_Q1_DC.00.697516.exception",
+    "summary": "Live V7 deployment ran Stage-1 PK_EXP5_PATCH_EQ_Q1_DC cleanly as 1429252.mmaster02 (Exit_status=1, 17s, Stage-2 correctly blocked). Two verified root causes: (1) FATAL G0-FAIL-01: ifort 2021.13 (intel/2024.2.0) compiles READ(unit,fmt,IOSTAT=IOS) without END= using flags word 0x881208384ff00, causing Abaqus 2023 bundled libifcoremt.so.5 (2021-07-01) to abort with forrtl: severe (24): end-of-file during read on unit 92; objdump -d -r -l matches crash delta 0x12dff to diff=+0 bytes at f42_mixed_uel_committed_obstacle_exp_v5.for:4677 (post-ENDOFOBSTACLE EOF probe) and LD_PRELOAD of Abaqus 2023 libifcoremt.so.5 reproduces RC=24 identically; same latent EOF pattern identified in ICOPY_TEXT:2340 and IREAD_SNAPSHOT:3212, plus simultaneous unit-92/96 open ordering in ILOAD_OBSTACLE:4416-4426. (2) NON-FATAL G0-FAIL-02: Abaqus 2023 .dat warned OUTPUT REQUEST UR3 IS NOT VALID SINCE IT REQUESTS OUTPUT AT A DOF THAT IS NOT ACTIVE (active *USER ELEMENT DOF 3 maps to U3, not UR3) and DEGREE OF FREEDOM 1 IS NOT ACTIVE ON NODE 999999."
+  },
+  "distinct_corrective_revision_g0_r1": {
+    "exp_v5_r1_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+    "exp_v5_r1_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "exp_v5_r1_anchor_sha256": "4668DEFBD1526933F579FEDD738249AECDB662019293216A3D0B80C79824702F",
+    "physics_or_constitutive_changes": "NONE (ONLY END=/ERR= EOF labels in ILOAD_OBSTACLE:4677, ICOPY_TEXT:2340, IREAD_SNAPSHOT:3212; ISHA256_FILE+IREAD_HEXFILE before OPEN(92); recomputed IA6_ANCHOR)",
+    "abq_libifcoremt_abi_proof_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/results/validation/cross_benchmark_resolution_v2/G0_R1_ABQ_LIBIFCOREMT_ABI_PROOF.json",
+    "abq_libifcoremt_abi_proof_sha256": "1329E2608CFB773C12D11C34BC0E73FB6A2DA122DD1DB7B5DED09BB0CB2BF246",
+    "g0_r1_deck_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_hanging_patch_q1/dc/PK_EXP5R1_PATCH_EQ_Q1.inp",
+    "g0_r1_deck_sha256": "6C47B65AC6DF28952EE3565910CD54377CC39FD56ED84550B0078AE7C8BD3875",
+    "g0_r1_dc_manifest_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_hanging_patch_q1/dc/M1_EXP5R1_PATCH_EQ_Q1_DC_MANIFEST.json",
+    "g0_r1_dc_manifest_sha256": "D968CD3C3E9630F820A3417F3AFA3F9781C0A24C690A744E73E0E7569CD503CF",
+    "g0_r1_dc_pbs_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_hanging_patch_q1/dc/submit_PK_EXP5R1_PATCH_EQ_Q1_DC.pbs",
+    "g0_r1_dc_pbs_sha256": "10932A0A84EDE7789C5500B48556D1AAC908341DEE6DCBF6C2F28794D25EAB34",
+    "g0_r1_solve_manifest_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_hanging_patch_q1/solve/M1_EXP5R1_PATCH_EQ_Q1_MANIFEST.json",
+    "g0_r1_solve_manifest_sha256": "B32504E21E981D44D415C65B8711C65B200C31DE022EDC20637D6E59B4C62B1E",
+    "g0_r1_solve_pbs_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_r1_hanging_patch_q1/solve/submit_PK_EXP5R1_PATCH_EQ_Q1.pbs",
+    "g0_r1_solve_pbs_sha256": "799FEEDA7742506931266A03F886D7B86FEF5E5D5DD9BAC459F1733D3A449110",
+    "measurement_contract_v2_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/results/validation/cross_benchmark_resolution_v2/G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.json",
+    "measurement_contract_v2_sha256": "DBB8F55F03AD9E5C171B6DFAC45ECE6C63A4BBFD7D7AD169F6918569EF9D46C5",
+    "controller_v8_candidate_summary_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/CANDIDATE_SUMMARY.json",
+    "controller_v8_candidate_summary_sha256": "412B3A0D54A66C4933AC64DA1EFCA6468EEE230103F063BB0503CC8749224796",
+    "controller_v8_candidate_summary": {
+      "schema": "EXP_V5_G0_CONTROLLER_CANDIDATE_SUMMARY_V8",
+      "hash_basis": "exact_raw_bytes_matching_git_blob_and_Get_FileHash",
+      "baseline_note": "before_live_v7_sha256 reflects the live deployed V7 files approved in HND-C22R-G0EXP5-20261216-006; only the 4 G0-profile files changed for G0 R1 (mode1_execution_gate.py and Invoke-Mode1Execution.ps1 are byte-identical to deployed V7).",
+      "deployment_scope_files": [
+        "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+        "scripts/hpc/preflight_package49_authorization.py",
+        "scripts/hpc/Submit-Mode1Batch.ps1",
+        ".agents/scripts/Invoke-GuardedSsh.ps1"
+      ],
+      "unchanged_v7_deployed_files": [
+        "scripts/hpc/mode1_execution_gate.py",
+        "scripts/hpc/Invoke-Mode1Execution.ps1"
+      ],
+      "exp_v5_g0_patch_trust_root.py": {
+        "target_path": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+        "before_live_v7_sha256": "A0B312408B35101F7B6F7A6A8A36EEB87E560B3581E1C052117D1C864DAEDED8",
+        "after_sha256": "3BBBA2D27C91C15118F0980549E80EB3778EB7A6B7727477C812028AC3F5A43A",
+        "changed_from_v7": true,
+        "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py.patch",
+        "patch_sha256": "F598E4F499933F7C8DCDC9294E1213D3D55EB5A09FA130F86F54D10525E86590"
+      },
+      "preflight_package49_authorization.py": {
+        "target_path": "scripts/hpc/preflight_package49_authorization.py",
+        "before_live_v7_sha256": "6792A8A10C7FAB76713171381F00DFB547AB7EBB8F870E5889EBB52B97B62FE6",
+        "after_sha256": "D349E14C416F20AA02A60313E956597B02139193CB8E61751526D3E9B9654BF8",
+        "changed_from_v7": true,
+        "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/preflight_package49_authorization.py.patch",
+        "patch_sha256": "02EED1348DE4A989C6564A48C1824BEC0D01E5DD47E7FFDFC02D6732533C685B"
+      },
+      "Submit-Mode1Batch.ps1": {
+        "target_path": "scripts/hpc/Submit-Mode1Batch.ps1",
+        "before_live_v7_sha256": "CFC378BA40C4610888694AE39169F3E97A349BB07F353E221F04DC3A0BF301AE",
+        "after_sha256": "8EB4B426ACFC60925F4F1309C059775040BE09EC4539B233AE7393CAE74B7D02",
+        "changed_from_v7": true,
+        "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/Submit-Mode1Batch.ps1.patch",
+        "patch_sha256": "FD4ED22B6B0304B5BB5F45AC5FE386C177F016B5A1931739AD83B46F292C177B"
+      },
+      "Invoke-GuardedSsh.ps1": {
+        "target_path": ".agents/scripts/Invoke-GuardedSsh.ps1",
+        "before_live_v7_sha256": "E0C509361BD36278A4A05CC83050D5C659862A24EF5F6238657F6F37F427EBC5",
+        "after_sha256": "B6BF3201874116CB2B97780437F128DA922C6E4F143D3E2B6863879DE6EB5256",
+        "changed_from_v7": true,
+        "patch_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/Invoke-GuardedSsh.ps1.patch",
+        "patch_sha256": "036FF6F9872A2CCD52C4E91EAB6C69AD11CA87385CB3D901B7D4DAF95B607ED5"
+      },
+      "mode1_execution_gate.py": {
+        "target_path": "scripts/hpc/mode1_execution_gate.py",
+        "before_live_v7_sha256": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+        "after_sha256": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+        "changed_from_v7": false
+      },
+      "Invoke-Mode1Execution.ps1": {
+        "target_path": "scripts/hpc/Invoke-Mode1Execution.ps1",
+        "before_live_v7_sha256": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7",
+        "after_sha256": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7",
+        "changed_from_v7": false
+      }
+    },
+    "controller_v8_patch_urls": {
+      "exp_v5_g0_patch_trust_root": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py.patch",
+      "preflight_package49_authorization": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/preflight_package49_authorization.py.patch",
+      "Submit-Mode1Batch": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/Submit-Mode1Batch.ps1.patch",
+      "Invoke-GuardedSsh": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a2a7965d6eeb46d5fe4053f28ac397ce676c91a/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/Invoke-GuardedSsh.ps1.patch"
+    },
+    "verification_summary": "Cluster exact Abaqus 2023 ifort flags + -check bounds + LD_PRELOAD=/cluster/application/abaqus/2023/linux_a64/code/bin/libifcoremt.so.5 -> RC=0, RL_FAIL=0, A6-EXP_V1: obstacle authenticated (nnode=18, nelem=10), ICOPY_TEXT IERR=0. Offline pytest: 17/17 V2 tests (including EXP_V5_R1 Defects A/B/C/E + G0 R1 cross-profile isolation + PS1 AST=0) + 18/18 D1+V1 tests = 35 passed, 2 subtests passed (0 failed, 0 skipped)."
+  },
+  "request": "Please inspect commit 8a2a7965d6eeb46d5fe4053f28ac397ce676c91a (preserving 1429252.mmaster02 failure forensics & consumed reservation RES-M1G0-EXP5-PATCH-DC-0001 untouched) and return scoped decisions ONLY for: (1) 1429252_root_cause_and_EXP_V5_R1_corrective_fix (END=/ERR= EOF compatibility under Abaqus 2023 libifcoremt.so.5 + hash-before-OPEN(92) + U3 output channel), (2) V8_4_file_controller_deployment (deploying ONLY the 4 updated G0-profile files in CANDIDATE_SUMMARY.json V8 while keeping mode1_execution_gate.py and Invoke-Mode1Execution.ps1 unchanged from approved live V7, preserving B45K_V6, RC03_V4_R3, historical G0, and CE8D5EDC), and (3) conditional_two_stage_G0_R1_execution (Stage-1 PK_EXP5R1_PATCH_EQ_Q1_DC manifest D968CD3C / PBS 10932A0A / RES-M1G0-EXP5R1-PATCH-DC-0001 / 1 CPU / 16 GB / 1h / max_submissions=1 / no_retries, followed strictly conditionally after Exit 0 + zero UR3/N_RP warnings + G0_EXP5_DATACHECK_RECEIPT passed=true + authenticated record_g0_stage1_outcome V3 receipt by Stage-2 PK_EXP5R1_PATCH_EQ_Q1 manifest B32504E2 / PBS 799FEEDA / RES-M1G0-EXP5R1-PATCH-SOLVE-0001 / 1 CPU / 16 GB / 1h / max_submissions=1 / no_retries via scripts/hpc/Invoke-Mode1Execution.ps1). P0/P1/P2 remain DEFERRED pending native G0 R1 results.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Native G0 Stage-1 1429252.mmaster02 exposed an ifort 2021.13 / Abaqus 2023 libifcoremt.so.5 EOF ABI abort at ILOAD_OBSTACLE:4677 and an inactive UR3 output warning (active DOF 3 is U3). EXP_V5_R1 passes under LD_PRELOAD of Abaqus 2023 libifcoremt.so.5 and 35/35 offline tests, but native Abaqus Stage-1 datacheck and Stage-2 KINC=1 degraded stiffness (0.242812 kN vs +100.05% uncracked) + 6 hanging-node *EQUATIONs + U3/SDV1 verification remain unverified until G0 R1 executes.",
+    "expected_numerical_result": "Approval of 1429252 forensics, EXP_V5_R1/U3 fixes, 4-file V8 controller deployment, and bounded conditional Stage-1 PK_EXP5R1_PATCH_EQ_Q1_DC -> Stage-2 PK_EXP5R1_PATCH_EQ_Q1 execution via scripts/hpc/Invoke-Mode1Execution.ps1.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
+
+Return exactly ONE `json fenced JSON object matching the canonical schema and no surrounding prose.

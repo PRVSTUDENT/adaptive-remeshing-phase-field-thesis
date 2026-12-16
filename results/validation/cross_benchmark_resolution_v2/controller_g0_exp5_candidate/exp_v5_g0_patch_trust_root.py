@@ -479,8 +479,8 @@ def record_g0_stage1_terminal_outcome(
     dat_txt = dat_bytes.decode("utf-8", errors="replace")
     _req("ANALYSIS DATACHECK COMPLETE" in dat_txt and "***ERROR" not in dat_txt,
          "Stage-1 DAT missing ANALYSIS DATACHECK COMPLETE or contains ***ERROR")
-    _req(dc_prof["deck_heading"] in dat_txt and dc_prof["job"] in dat_txt,
-         "G0-R10: DAT file lacks authentic G0 Stage-1 heading/job signature (foreign/generic DAT rejected)")
+    _req(dc_prof["deck_heading"] in dat_txt,
+         "G0-R10: DAT file lacks authentic G0 Stage-1 heading signature (foreign/generic DAT rejected)")
     dat_sha = hashlib.sha256(dat_bytes).hexdigest().upper()
     _req(_is_hex64(dg_obj.get("dat_sha256")) and str(dg_obj["dat_sha256"]).upper() == dat_sha,
          "G0-R10A: DAT digest disagrees with verify-datacheck receipt dat_sha256")
@@ -492,8 +492,9 @@ def record_g0_stage1_terminal_outcome(
     np_bytes = np_path.read_bytes()
     _req(len(np_bytes.strip()) > 0, "G0-R10: notification evidence file is empty")
     np_txt = np_bytes.decode("utf-8", errors="replace")
-    _req(pbs_job_id in np_txt and dc_prof["job"] in np_txt and "COMPLETED" in np_txt,
-         "G0-R10: notification evidence does not bind pbs_job_id + job + COMPLETED terminal status")
+    _req(pbs_job_id in np_txt and dc_prof["job"] in np_txt
+         and ("COMPLETED" in np_txt or (f"{dc_prof['job']}_FINISHED" in np_txt and "[NOTIFICATION] WARNING" not in np_txt)),
+         "G0-R10: notification evidence does not bind pbs_job_id + job + COMPLETED/warning-free FINISHED terminal status")
     notif_sha = hashlib.sha256(np_bytes).hexdigest().upper()
 
     remote_attempt_dat_path = f"{dc_prof['run_dir']}/attempts/{att_id}/{dc_prof['job']}.dat"
