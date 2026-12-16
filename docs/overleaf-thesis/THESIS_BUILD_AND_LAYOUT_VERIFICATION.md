@@ -1,0 +1,5 @@
+# Build and layout verification — in progress
+
+The unmodified isolated source was built with `latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../baseline-build main.tex`: exit 0, 69 pages, no undefined references or citations in the final log; 23 overfull and 106 underfull hbox messages. The working revised draft was built with the same options using `../revision-build`: exit 0, 71 pages. All 71 pages were rendered at 40 dpi and reviewed as contact sheets for general layout only. This overview is insufficient to certify figure readability, table legibility, typographic quality or full-resolution page inspection. Several pre-existing tables and figures appear small. The final warning count and full detailed page-level audit remain to be completed after revision.
+
+The latest in-progress build has 71 pages, SHA-256 `0ABDE19DDDE5DACA0664A438F3AF7CF1B4D90194A60E908D5FC267CA6554112E`, 23 overfull and 107 underfull hbox messages, and zero undefined reference or citation messages in the final log. The 40-dpi contact-sheet overview was performed on an earlier draft; the latest changes have not been rendered for review.

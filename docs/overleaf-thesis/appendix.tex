@@ -63,7 +63,7 @@ Each benchmark orchestrator runs Cycle~$0$ through completion inside one worksta
     \texttt{{-}{-}coarse-u2-mm} / \texttt{{-}{-}coarse-u2} & \raggedright $0.0050\,\mathrm{mm}$ (C1/2/4); $0.0500\,\mathrm{mm}$ (C3) & Prescribes Cycle~0 hold displacement $u_2^{(0)}$ before Cycle~1 adaptation. \tabularnewline
     \texttt{{-}{-}load-increment-mm} / \texttt{{-}{-}load-increment} & \raggedright $0.0010$ (C1/2); $0.0100$ (C3); $0.0005\,\mathrm{mm}$ (C4) & Equal per-cycle displacement advance $\Delta u_2$ across adaptive cycles. \tabularnewline
     \texttt{{-}{-}n-adaptive-steps} & \raggedright $6$ (C1/2/4) or $4$ (C3; until termination rule) & Target step granularity / planned adaptive cycle count. \tabularnewline
-    \texttt{{-}{-}cpus <n>} & \raggedright $6$ (C1/2/4 local); $16$ (C3 default CLI) & Number of shared-memory threads passed to Abaqus (\texttt{cpus=<n>}). \tabularnewline
+    \texttt{{-}{-}cpus <n>} & \raggedright Historical defaults $6$ (C1/2/4) and $16$ (C3); use $1$ for current qualified execution & Number of shared-memory threads passed to Abaqus (\texttt{cpus=<n>}). \tabularnewline
     \texttt{{-}{-}dry-run} & Off (C2/C3/C4) & Validates deck templates, paths, and planned cycle schedules without solving. \tabularnewline
     \texttt{{-}{-}resume-cycle <k>} & \texttt{None} (C2/C3/C4) & Resumes incrementally from saved Cycle~$k$ mesh and \texttt{\_state.json} checkpoint. \tabularnewline
     \texttt{{-}{-}extract-odb}, \texttt{{-}{-}uel-path}, \texttt{{-}{-}ref-y} & \texttt{None} (C3) & Runs standalone ODB state extraction, overrides UEL path, or sets tip reference~$y$. \tabularnewline
@@ -77,10 +77,10 @@ Example safe offline plan check on Case~3 without invoking Abaqus solves:
 python models/pandey_kumar_mode1/290_method_c_case3/\
   case3_single_job_orchestrator.py --dry-run
 \end{verbatim}
-And a local Case~1 multi-cycle workstation run overrides target increment and thread count explicitly:
+A historical Case~1 orchestrator can be invoked with a serial setting as shown below. This command does not qualify its historical transfer or obstacle handling for current research acceptance:
 \begin{verbatim}
 python models/pandey_kumar_mode1/291_method_c_case1/\
-  case1_single_job_orchestrator.py --run-dir <local_dir> --cpus 6
+  case1_single_job_orchestrator.py --run-dir <local_dir> --cpus 1
 \end{verbatim}
 Physical fracture sizing inside these scripts is controlled by \texttt{BENCHMARK\_\allowbreak L0\_\allowbreak MM}, \texttt{H\_\allowbreak REF\_\allowbreak MM} ($\hrefine < \lzero/2$), background element size $h_{\mathrm{bg}}$, narrow-band half-width \texttt{BAND\_\allowbreak HALF\_\allowbreak WIDTH\_\allowbreak MM} ($w_{\mathrm{half}}$), ahead/wake margins, and operational stopping thresholds (\texttt{CRACK\_\allowbreak COMPLETION\_\allowbreak X\_\allowbreak MM}, \texttt{CRACK\_\allowbreak COMPLETION\_\allowbreak ARC\_\allowbreak LENGTH\_\allowbreak MM}, and \texttt{LOAD\_\allowbreak DROP\_\allowbreak COMPLETION\_\allowbreak RATIO = 0.05}).
 
