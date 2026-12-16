@@ -838,7 +838,7 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
                         and str(verification.get('attempt_dir') or '').rstrip('/')
                         == standalone_pin['external_predecessor_attempt_dir'].rstrip('/')
                         and str(verification.get('correlation') or '')
-                        == standalone_pin['authorization_correlation_id'],
+                        == standalone_pin.get('predecessor_verification_correlation_id', standalone_pin['authorization_correlation_id']),
                         'External predecessor attempt-local verification identity mismatch')
                 require(verification.get('match') is True
                         and verification.get('datacheck_completed') is True

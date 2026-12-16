@@ -403,6 +403,22 @@ def verify_decision_a_record(batch, pin, root=ROOT, manifest_path=None):
         "(CASE3_STANDALONE_SOLVE_VERIFIER_FILE, 'case3_standalone_solve_binding_v5.py')",
         1,
     )
+    pf_corr_old = (
+        "                and str(verification.get('correlation') or '')\n"
+        "                == standalone_pin['authorization_correlation_id'],"
+    )
+    # Handle exact 24-space indentation in preflight_package49_authorization.py line 840
+    pf_corr_old_24 = (
+        "                        and str(verification.get('correlation') or '')\n"
+        "                        == standalone_pin['authorization_correlation_id'],"
+    )
+    pf_corr_new_24 = (
+        "                        and str(verification.get('correlation') or '')\n"
+        "                        == standalone_pin.get('predecessor_verification_correlation_id', standalone_pin['authorization_correlation_id']),"
+    )
+    pf_norm = pf.replace("\r\n", "\n")
+    assert pf_corr_old_24 in pf_norm, "Could not locate line 840 predecessor correlation check in preflight_package49_authorization.py"
+    pf = pf_norm.replace(pf_corr_old_24, pf_corr_new_24, 1)
     pf_p.write_bytes(pf.encode("utf-8"))
 
     # 4) Update Submit-Mode1Batch.ps1 B45K_V4 -> B45K_V6 pin line cleanly

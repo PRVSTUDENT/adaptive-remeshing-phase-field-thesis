@@ -177,6 +177,15 @@
          if is_rc03v4_stage1:
              validate_rc03v4_stage1_preflight(batch, payload, facts, pbs_text=text)
          for m_auth in re.findall(r'open\(\s*["\']([A-Za-z0-9_.-]+AUTHORIZATION\.json)["\']', text):
+@@ -769,7 +838,7 @@
+                         and str(verification.get('attempt_dir') or '').rstrip('/')
+                         == standalone_pin['external_predecessor_attempt_dir'].rstrip('/')
+                         and str(verification.get('correlation') or '')
+-                        == standalone_pin['authorization_correlation_id'],
++                        == standalone_pin.get('predecessor_verification_correlation_id', standalone_pin['authorization_correlation_id']),
+                         'External predecessor attempt-local verification identity mismatch')
+                 require(verification.get('match') is True
+                         and verification.get('datacheck_completed') is True
 @@ -866,6 +935,7 @@
              }
              continue

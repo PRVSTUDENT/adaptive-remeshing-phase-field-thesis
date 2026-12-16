@@ -367,6 +367,20 @@ class TestB45KV4BindingClosure(unittest.TestCase):
         self.assertEqual(len(accepted), 534)
         self.assertEqual(last_step_inc, (2, 472))
 
+    def test_t11_preflight_line841_accepts_historical_predecessor_correlation(self) -> None:
+        pf = load_module_from(CAND_DIR / "preflight_package49_authorization.py", "pf_b45k_v6_check")
+        pin = pf.CASE3_STANDALONE_SOLVE_PINS["B45K_V6"]
+        self.assertEqual(pin["predecessor_verification_correlation_id"], "HND-C22R-B45KOUT-20261215-001")
+        pf_txt = (CAND_DIR / "preflight_package49_authorization.py").read_text(encoding="utf-8")
+        self.assertIn("standalone_pin.get('predecessor_verification_correlation_id', standalone_pin['authorization_correlation_id'])", pf_txt)
+        vobj = json.loads(
+            (REPO_ROOT / "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/DC_ATTEMPT_LOCAL_VERIFICATION.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            str(vobj.get("correlation") or ""),
+            pin.get("predecessor_verification_correlation_id", pin["authorization_correlation_id"]),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
