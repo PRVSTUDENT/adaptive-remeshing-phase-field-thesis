@@ -175,7 +175,7 @@ def main() -> int:
     )
     DRAFT_PATH.parent.mkdir(parents=True, exist_ok=True)
     DRAFT_PATH.write_text(text, encoding="utf-8")
-    print(f"WROTE {DRAFT_PATH.relative_to(REPO_ROOT)} ({len(text)} chars)")
+    print(f"WROTE {DRAFT_PATH} ({len(text)} chars)")
     return 0
 
 
