@@ -33,6 +33,13 @@ def _load_candidate_gate():
     return mod
 
 
+def _load_candidate_preflight():
+    spec = importlib.util.spec_from_file_location("cand_preflight", str(CAND_DIR / "preflight_package49_authorization.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def _make_mock_proof(gate_mod, mpath: Path, batch: dict, status: str, dat_sha: str | None = None, rcpt_sha: str | None = None):
     files = {name: hashlib.sha256((mpath.parent / name).read_bytes()).hexdigest() for name in batch["files"]}
     key = hashlib.sha256(mpath.read_bytes()).hexdigest()
@@ -447,6 +454,261 @@ class TestG0Exp5ControllerClosure(unittest.TestCase):
             dc_man.write_text(json.dumps(dc_obj), encoding="utf-8")
             with self.assertRaises(Exception):
                 self.gate.validate_manifest(dc_man, troot)
+
+    def test_g0_r11_r12_actual_production_preflight_end_to_end(self):
+        """G0-R11 & G0-R12: Exercise the ACTUAL preflight check(payload) function (zero _make_mock_proof!)
+        for both G0 stages in isolated scratch directories, mocking ONLY external qstat/bash/sendmail/
+        notifications, proving RUN routing, cross-platform Stage-1 receipt transport across deleted
+        Windows harvest path -> Linux remote_attempt_dat_path rehash, identical canonical digest on
+        both sides, controller readiness, and all negative preflight rejections.
+        """
+        import copy
+        pf = _load_candidate_preflight()
+        with tempfile.TemporaryDirectory() as td:
+            troot = Path(td)
+            hpc_dir, tg0 = _build_shadow_repo(troot)
+            tdc_man = tg0 / "dc" / "M1_EXP5_PATCH_EQ_Q1_DC_MANIFEST.json"
+            tsv_man = tg0 / "solve" / "M1_EXP5_PATCH_EQ_Q1_MANIFEST.json"
+            dc_batch = json.loads(tdc_man.read_text(encoding="utf-8"))
+            sv_batch = json.loads(tsv_man.read_text(encoding="utf-8"))
+            dc_man_sha = hashlib.sha256(tdc_man.read_bytes()).hexdigest().lower()
+            sv_man_sha = hashlib.sha256(tsv_man.read_bytes()).hexdigest().lower()
+
+            # Stage files into scratch-style Linux directories AND create a poison sentinel in default RUN
+            scratch_root = troot / "linux_fs"
+            default_bad = scratch_root / "scratch9/pr21vyci/runs/mode1_stage_c1_1_nonmatching_transfer"
+            default_bad.mkdir(parents=True, exist_ok=True)
+            (default_bad / "POISON_SENTINEL.txt").write_text("MUST_NOT_TOUCH\n", encoding="utf-8")
+
+            dc_run_fs = scratch_root / "scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc"
+            sv_run_fs = scratch_root / "scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve"
+            dc_run_fs.mkdir(parents=True, exist_ok=True)
+            sv_run_fs.mkdir(parents=True, exist_ok=True)
+            for src_dir, dst_dir in ((tg0 / "dc", dc_run_fs), (tg0 / "solve", sv_run_fs)):
+                for item in src_dir.iterdir():
+                    if item.is_file():
+                        shutil.copy2(item, dst_dir / item.name)
+
+            fake_home = troot / "fake_home"
+            cfg_file = fake_home / ".config/adaptive-remeshing/notifications.env"
+            cfg_file.parent.mkdir(parents=True, exist_ok=True)
+            cfg_file.write_text("TELEGRAM_BOT_TOKEN=mock\nTELEGRAM_CHAT_ID=mock\n", encoding="utf-8")
+
+            ag_dir = troot / ".agents" / "scripts"
+            ag_dir.mkdir(parents=True, exist_ok=True)
+            log_file = troot / "mock_ssh.log"
+            (troot / ".agents" / "qsub-safety-gate.ps1").write_text(
+                'Write-Output \'{"decision":"allow","reason":"mock"}\'\n', encoding="utf-8"
+            )
+            (ag_dir / "Invoke-GuardedSsh.ps1").write_text(
+                "param([string]$RemoteCommand='',[string]$UploadFile='',[string]$RemotePath='')\n"
+                f"Add-Content -LiteralPath '{log_file}' -Value $RemoteCommand\n"
+                "if($RemoteCommand -match '^qsub '){\n"
+                "  if($RemoteCommand -match 'DC'){'1499901.mmaster02'}else{'1499902.mmaster02'}\n"
+                "} else { 'OK' }\n",
+                encoding="utf-8",
+            )
+
+            class _FakeProc:
+                def __init__(self, rc=0, out=""):
+                    self.returncode = rc
+                    self.stdout = out
+                    self.stderr = ""
+
+            real_sub_run = subprocess.run
+            real_sub_call = subprocess.call
+
+            def _mock_sub_run(cmd, *args, **kwargs):
+                if isinstance(cmd, (list, tuple)) and cmd and cmd[0] == "qstat":
+                    if len(cmd) >= 2 and cmd[1] == "-Qf":
+                        return _FakeProc(0, "Queue: entry_imfdfkmq\nqueue_type = Route\nroute_destinations = normal_imfdfkmq\nenabled = True\nstarted = True\n")
+                    return _FakeProc(0, "Job Id: 1429182.mmaster02\n    job_state = R\n")
+                return real_sub_run(cmd, *args, **kwargs)
+
+            def _mock_sub_call(cmd, *args, **kwargs):
+                if isinstance(cmd, (list, tuple)) and len(cmd) >= 2 and cmd[0] == "bash" and cmd[1] == "-n":
+                    return 0
+                return real_sub_call(cmd, *args, **kwargs)
+
+            def _mock_run_shell(body, expected_status=0):
+                import re as _re
+                m = _re.search(r"export CAPTURE=([^\n]+)", body)
+                if m:
+                    cap_p = Path(m.group(1).strip())
+                    if "notify_submitted PREFLIGHT_TEST" in body:
+                        cap_p.write_text(
+                            "[PREFLIGHT_TEST - SUBMITTED]\n"
+                            "[PREFLIGHT_TEST - STARTED]\n"
+                            "[PREFLIGHT_TEST - COMPLETED]\n"
+                            "[PREFLIGHT_TEST - COMPLETED]\n"
+                            "[PREFLIGHT_TEST - FAILED]\n"
+                            "[PREFLIGHT_TEST - TERMINATED]\n",
+                            encoding="utf-8",
+                        )
+                    elif expected_status == 0:
+                        cap_p.write_text("[PREFLIGHT_TEST - COMPLETED]\n", encoding="utf-8")
+                    elif expected_status == 1:
+                        cap_p.write_text("[PREFLIGHT_TEST - FAILED]\n", encoding="utf-8")
+                    elif expected_status == 143:
+                        cap_p.write_text("[PREFLIGHT_TEST - TERMINATED]\n", encoding="utf-8")
+                    return ""
+                return " /opt/intel/ifort"
+
+            orig_attrs = (
+                pf._remote_fs_path, pf._stat_mode, pf.subprocess.run, pf.subprocess.call,
+                pf.run_shell, pf.shutil.which, pf.Path.home,
+            )
+            try:
+                pf._remote_fs_path = lambda p: scratch_root / p.lstrip("/")
+                pf._stat_mode = lambda p: 0o600
+                pf.subprocess.run = _mock_sub_run
+                pf.subprocess.call = _mock_sub_call
+                pf.run_shell = _mock_run_shell
+                pf.shutil.which = lambda name: "/usr/sbin/sendmail" if name == "sendmail" else None
+                pf.Path.home = classmethod(lambda cls: fake_home)
+
+                def _payload(man_obj, man_name, man_sha):
+                    return {
+                        "files": man_obj["files"],
+                        "manifest_filename": man_name,
+                        "manifest_sha256": man_sha,
+                        "command_sha256": man_obj["jobs"][0]["command_sha256"],
+                        "submission_queue": "entry_imfdfkmq",
+                        "batch": copy.deepcopy(man_obj),
+                    }
+
+                # 1. Stage-1 DC ACTUAL preflight (even BEFORE M1_G0_DC_BINDING.json exists!)
+                dc_payload = _payload(dc_batch, tdc_man.name, dc_man_sha)
+                dc_proof = pf.check(dc_payload)
+                self.assertTrue(dc_proof["passed"])
+                self.assertEqual(dc_proof["datacheck_verified"], "BOOTSTRAP_READY")
+                self.assertEqual(dc_proof["datachecks"]["PK_EXP5_PATCH_EQ_Q1_DC"]["status"], "BOOTSTRAP_READY")
+                self.assertEqual(str(pf.RUN).replace("\\", "/"), str(dc_run_fs).replace("\\", "/"))
+
+                # Feed GENUINE Stage-1 preflight proof into gate.prepare -> reserve -> Submit-Mode1Batch
+                self.assertEqual(self.gate.prepare({"manifest_path": str(tdc_man), "preflight": dc_proof}, root=troot), dc_man_sha)
+                r1 = self.gate.reserve(dc_batch["jobs"][0]["command"], root=troot)
+                self.assertTrue(str(r1).startswith("RES-M1C3-N2-"))
+                ps_dc = subprocess.run(
+                    ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                     str(hpc_dir / "Submit-Mode1Batch.ps1"), "-ManifestPath", str(tdc_man), "-Job", "PK_EXP5_PATCH_EQ_Q1_DC"],
+                    stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True,
+                )
+                self.assertIn("1499901.mmaster02", ps_dc.stdout)
+
+                # Negative Stage-1 preflight checks:
+                # a) Wrong G0 run dir
+                bad_run_p = _payload(dc_batch, tdc_man.name, dc_man_sha)
+                bad_run_p["batch"]["remote_run_dir"] = "/scratchtemp/pr21vyci/runs/mode1_wrong_g0_dir"
+                with self.assertRaises(Exception):
+                    pf.check(bad_run_p)
+                # b) Missing staged file (cb_obstacle_v1.txt)
+                ob_saved = (dc_run_fs / "cb_obstacle_v1.txt").read_bytes()
+                (dc_run_fs / "cb_obstacle_v1.txt").unlink()
+                with self.assertRaises(Exception):
+                    pf.check(dc_payload)
+                (dc_run_fs / "cb_obstacle_v1.txt").write_bytes(ob_saved)
+                # c) Modified manifest hash
+                bad_man_p = _payload(dc_batch, tdc_man.name, "0" * 64)
+                with self.assertRaises(Exception):
+                    pf.check(bad_man_p)
+
+                # 2. Run ACTUAL offline watchdog + verify-datacheck producers in scratch_root
+                prod = run_genuine_g0_producer_offline(scratch_root, tg0 / "dc", dc_man_sha, "1499901.mmaster02")
+
+                # Copy DAT to separate Windows-side harvest path (distinct from Linux scratch_root)
+                win_harvest = troot / "windows_operator_harvest"
+                win_harvest.mkdir(parents=True, exist_ok=True)
+                win_dat = win_harvest / "PK_EXP5_PATCH_EQ_Q1_DC.dat"
+                shutil.copy2(prod["dat_path"], win_dat)
+                local_rcpt = win_harvest / "g0_stage1_terminal_receipt.json"
+
+                # Negative Stage-2 preflight BEFORE receipt staged -> MUST REJECT
+                sv_payload = _payload(sv_batch, tsv_man.name, sv_man_sha)
+                with self.assertRaises(Exception):
+                    pf.check(sv_payload)
+
+                # Record terminal outcome on Windows using Windows local DAT copy
+                rec = self.gate.record_g0_stage1_outcome(
+                    tdc_man, pbs_job_id="1499901.mmaster02", exit_status=0,
+                    dat_path=win_dat, scheduler_terminal_path=prod["sched_path"],
+                    exec_record_path=prod["exec_record_path"],
+                    notification_evidence_path=prod["notification_path"],
+                    dc_guard_receipt_path=prod["dc_guard_receipt_path"],
+                    receipt_out_path=local_rcpt, root=troot,
+                )
+                self.assertEqual(rec["schema"], "G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3")
+                self.assertEqual(
+                    rec["remote_attempt_dat_path"],
+                    "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/attempts/pk_exp5_patch_eq_q1_dc_1499901.mmaster02/PK_EXP5_PATCH_EQ_Q1_DC.dat",
+                )
+
+                # Transport UNCHANGED canonical receipt into Stage-2 remote RUN, then DELETE win_dat to prove Linux never uses it!
+                shutil.copy2(local_rcpt, sv_run_fs / "g0_stage1_terminal_receipt.json")
+                win_dat.unlink()
+
+                # 3. Execute ACTUAL Stage-2 preflight check(sv_payload)
+                sv_proof = pf.check(sv_payload)
+                self.assertTrue(sv_proof["passed"])
+                self.assertEqual(sv_proof["datacheck_verified"], "PASS")
+                sv_dc_entry = sv_proof["datachecks"]["PK_EXP5_PATCH_EQ_Q1"]
+                self.assertEqual(sv_dc_entry["status"], "PASS")
+                self.assertEqual(sv_dc_entry["receipt_sha256"], rec["receipt_sha256"])
+                self.assertEqual(sv_dc_entry["dat_sha256"].upper(), rec["dat_sha256"])
+                self.assertEqual(str(pf.RUN).replace("\\", "/"), str(sv_run_fs).replace("\\", "/"))
+
+                # Feed GENUINE Stage-2 preflight proof into gate.prepare -> status -> reserve -> Submit-Mode1Batch
+                self.assertEqual(self.gate.prepare({"manifest_path": str(tsv_man), "preflight": sv_proof}, root=troot), sv_man_sha)
+                sv_st = self.gate.status(sv_man_sha, root=troot)
+                self.assertEqual(sv_st["ready_jobs"], ["PK_EXP5_PATCH_EQ_Q1"])
+                r2 = self.gate.reserve(sv_batch["jobs"][0]["command"], root=troot)
+                self.assertTrue(str(r2).startswith("RES-M1C3-N2-"))
+                ps_sv = subprocess.run(
+                    ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                     str(hpc_dir / "Submit-Mode1Batch.ps1"), "-ManifestPath", str(tsv_man), "-Job", "PK_EXP5_PATCH_EQ_Q1"],
+                    stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True,
+                )
+                self.assertIn("1499902.mmaster02", ps_sv.stdout)
+
+                # Negative Stage-2 preflight checks (G0-R12):
+                att_dat = prod["attempt_dir"] / "PK_EXP5_PATCH_EQ_Q1_DC.dat"
+                att_dat_orig = att_dat.read_bytes()
+                rcpt_orig_bytes = (sv_run_fs / "g0_stage1_terminal_receipt.json").read_bytes()
+
+                # a) Missing remote attempt DAT (even while top-level RUN_DIR DAT still exists!) -> MUST REJECT
+                att_dat.unlink()
+                with self.assertRaises(Exception):
+                    pf.check(sv_payload)
+                att_dat.write_bytes(att_dat_orig)
+
+                # b) Foreign DAT placed in remote attempt dir -> MUST REJECT
+                att_dat.write_bytes(b"FOREIGN BENCHMARK\nANALYSIS DATACHECK COMPLETE\n")
+                with self.assertRaises(Exception):
+                    pf.check(sv_payload)
+                att_dat.write_bytes(att_dat_orig)
+
+                # c) Altered attempt_id or dat_sha256 in staged receipt -> MUST REJECT
+                bad_rcpt = json.loads(rcpt_orig_bytes.decode("utf-8"))
+                bad_rcpt["attempt_id"] = "pk_exp5_patch_eq_q1_dc_1499999.mmaster02"
+                (sv_run_fs / "g0_stage1_terminal_receipt.json").write_text(json.dumps(bad_rcpt), encoding="utf-8")
+                with self.assertRaises(Exception):
+                    pf.check(sv_payload)
+                (sv_run_fs / "g0_stage1_terminal_receipt.json").write_bytes(rcpt_orig_bytes)
+
+                # d) Replay attempt on terminal recording -> MUST REJECT
+                with self.assertRaises(Exception):
+                    self.gate.record_g0_stage1_outcome(
+                        tdc_man, pbs_job_id="1499901.mmaster02", exit_status=0,
+                        dat_path=prod["dat_path"], scheduler_terminal_path=prod["sched_path"],
+                        exec_record_path=prod["exec_record_path"],
+                        notification_evidence_path=prod["notification_path"],
+                        dc_guard_receipt_path=prod["dc_guard_receipt_path"], root=troot,
+                    )
+            finally:
+                (
+                    pf._remote_fs_path, pf._stat_mode, pf.subprocess.run, pf.subprocess.call,
+                    pf.run_shell, pf.shutil.which, pf.Path.home,
+                ) = orig_attrs
 
 
 if __name__ == "__main__":

@@ -1,0 +1,377 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-G0EXP5-20261216-004",
+  "task_id": "METHOD_C_CROSS_BENCHMARK_CBV2_G0_R3",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "350d592271b1df393e22872f459a75f4ee48f85a",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "APPROVE the G0-R09A finite-coordinate/MPC correction and G0-R10A genuine watchdog-to-terminal-consumer correction within the registered single-level scope. Both previously identified implementation defects have been addressed. Independent SHA-256 recomputation also confirms the actual four candidate controller files, three existing controller baselines, shared acceptance gate, and G0 manifests. However, the production preflight entrypoint still omits the G0 adapter from the remote-directory routing whitelist. Consequently, both G0 stages will inspect the wrong scratch directory before reaching the newly implemented G0-specific checks. Furthermore, the Stage-2 remote preflight consumes a DAT path originating from the Windows-side controller receipt, whereas the genuine preflight executes on Linux. The current regression supplies mocked technical preflight proofs and therefore does not expose these integration defects. No further mathematical or constitutive correction is requested. Correct the actual production preflight routing and cross-platform receipt path handling, reconcile one incorrect handoff hash, and release the original bounded G0 experiment.",
+  "subdecisions": {
+    "G0_R09A_and_G0_R10A_closure_plus_single_level_offline_qualification": {
+      "decision": "APPROVE",
+      "G0_R09A": "CLOSED",
+      "G0_R10A": "CLOSED_WITHIN_WATCHDOG_AND_TERMINAL_RECORDING_SCOPE",
+      "single_level_FIX13_mathematical_prolongation": "APPROVE",
+      "single_level_offline_qualification": "APPROVE_WITHIN_REGISTERED_SCOPE",
+      "qualified_subscope": "SINGLE_LEVEL_INITIAL_CONFORMING_DONOR_ONLY",
+      "repeated_multilevel_refinement": "NOT_QUALIFIED",
+      "native_numerical_qualification": "NOT_YET_ESTABLISHED",
+      "reason": "The finite-coordinate and coefficient validation is implemented. The actual existing watchdog and strict verify-datacheck producers are now used without fabricating absent watchdog fields. The remaining defects concern production preflight integration, not the previously reviewed mathematical prolongation or watchdog producer-consumer interface."
+    },
+    "isolated_controller_g0_exp5_candidate_deployment_to_scripts_hpc": {
+      "decision": "REJECT",
+      "deployment_authorized": false,
+      "reason": "The candidate's production remote preflight does not select the correct G0 working directory. Stage-2 additionally lacks a verified cross-platform predecessor DAT location. The handoff also contains one incorrect Submit-Mode1Batch.ps1 after-hash, although the candidate summary contains the independently verified correct value."
+    },
+    "conditional_two_stage_G0_execution": {
+      "decision": "REJECT",
+      "scientific_experiment_design": "APPROVE",
+      "stage1_dc_execution_authorized": false,
+      "stage2_solve_execution_authorized": false,
+      "new_pbs_submissions_authorized": 0,
+      "reason": "Both stages must pass the actual production preflight through Invoke-Mode1Execution.ps1. The existing offline proof demonstrates terminal recording and controller readiness using mocked preflight evidence, not successful execution of the actual remote preflight path."
+    }
+  },
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Finite mesh coordinate and MPC coefficient validation",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/350d592271b1df393e22872f459a75f4ee48f85a/results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
+      "sha256_independently_recomputed": "B8271E034C5DE9378A83B504EFE55DF6875B0FBC3BD6829B004E825AE34D7E88",
+      "finding": "JSON node coordinates are explicitly checked for finite numerical values. INP node coordinates are checked using math.isfinite. All three hanging-equation coefficients are checked for finiteness before normalization. The previously identified NaN comparison bypass is corrected."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Corrected native Stage-1 PBS script",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/350d592271b1df393e22872f459a75f4ee48f85a/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/dc/submit_PK_EXP5_PATCH_EQ_Q1_DC.pbs",
+      "sha256_independently_recomputed": "9E9C22B31F111CE2A8CB44A0E995040F7A7B2E235C97A3535F25F5F7E45E4FE8",
+      "finding": "The script now invokes the existing verify-datacheck producer after run-watchdog, supplies the executed input and UEL identities, binds the attempt and PBS identifiers, preserves nonzero watchdog and verification exit statuses, and stages the genuine verification receipt."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Corrected G0 terminal consumer",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/350d592271b1df393e22872f459a75f4ee48f85a/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py",
+      "sha256_independently_recomputed": "DAFF77B9BEA2B618535EA992822832C41CB697816D52360D5D4716BC714DD8F2",
+      "finding": "The consumer no longer expects work_dir or dat_sha256 in the watchdog execution record. It obtains attempt-directory and DAT identity from the strict datacheck receipt and cross-checks the actual execution-record hash, stdout digest, manifest, input, UEL, reservation and PBS identities."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Published producer-consumer proof",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/350d592271b1df393e22872f459a75f4ee48f85a/results/validation/cross_benchmark_resolution_v2/G0_R10A_PRODUCER_CONSUMER_PROOF.json",
+      "finding": "The published proof includes the genuine 14-field watchdog output, strict datacheck receipt, terminal recording result and Stage-2 controller readiness. The associated source executes the actual watchdog and verify-datacheck scripts using a harmless mock Abaqus subprocess.",
+      "qualification": "The artifact and test source were directly inspected. The recorded execution itself was not independently reproduced. The PBS identifier 1499901.mmaster02 is an offline mock identifier, not evidence of a native HPC submission."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Production remote preflight implementation",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/350d592271b1df393e22872f459a75f4ee48f85a/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/preflight_package49_authorization.py",
+      "sha256_independently_recomputed": "7A9801BDE2EDDE42395C6FCA38E9109D31694C504CA0262B41548E9C5F63266F",
+      "finding": "The check(payload) function assigns RUN from remote_run_dir only for adapters in an explicit whitelist. That whitelist includes RC03 V4 but does not include G0_EXP5_ADAPTER or mode1-exp-v5-g0-patch-v1. The default RUN therefore remains the unrelated historical nonmatching-transfer directory. Package file checks occur before the later G0-specific branch."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Actual production execution entrypoint",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/350d592271b1df393e22872f459a75f4ee48f85a/scripts/hpc/Invoke-Mode1Execution.ps1",
+      "finding": "The entrypoint uploads the candidate preflight script to the designated scratch directory and executes it through guarded SSH using the manifest payload. It does not override the Python module's RUN variable. Successful remote preflight is required before controller preparation and submission."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Offline controller regression implementation",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/350d592271b1df393e22872f459a75f4ee48f85a/results/validation/cross_benchmark_resolution_v2/tests/test_g0_exp5_controller_closure.py",
+      "finding": "The genuine watchdog and strict datacheck producer are exercised correctly. However, _make_mock_proof supplies BOOTSTRAP_READY and PASS technical preflight records without executing the actual production preflight check(payload) function. The positive regression therefore does not establish production remote-directory routing or Linux-side predecessor DAT accessibility."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Candidate summary",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/350d592271b1df393e22872f459a75f4ee48f85a/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/CANDIDATE_SUMMARY.json",
+      "sha256_independently_recomputed": "3A9C0B72C57347DD513D0BBE5FC3D3302B588BA89CD0596AA0E32DB3BFA3E58B",
+      "finding": "The candidate summary records the correct Submit-Mode1Batch.ps1 after-hash. The request's corresponding field differs from both the summary and independently recomputed file hash."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "artifact": "Regression execution",
+      "finding": "29 passed, 2 subtests passed in 123.68 seconds, zero failures, zero skips and zero PowerShell AST errors.",
+      "qualification": "The complete regression suite was not independently executed. The production preflight gap remains despite the reported passing result."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "artifact": "Live scheduler preservation",
+      "finding": "B45K job 1429182.mmaster02 reportedly remains running and RC03 R3 datacheck 1429183.mmaster02 reportedly completed successfully. No independent live scheduler inspection was performed."
+    }
+  ],
+  "independent_hash_verification": {
+    "method": "SHA-256 recomputed independently over the UTF-8 repository file contents returned at the pinned commit, preserving original LF/CRLF line endings.",
+    "verified_controller_files": [
+      {
+        "file": "mode1_execution_gate.py",
+        "before_sha256": "ABD76623891458830AF9B97088B288C41823CD1B093C24DCBC02494801DA85D3",
+        "after_sha256": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+        "matches_candidate_summary": true,
+        "matches_request": true
+      },
+      {
+        "file": "preflight_package49_authorization.py",
+        "before_sha256": "E69817B4F3CA8612C9A894A4F8B5B3F2F6F1A56B9F75905F50B232B1A706B813",
+        "after_sha256": "7A9801BDE2EDDE42395C6FCA38E9109D31694C504CA0262B41548E9C5F63266F",
+        "matches_candidate_summary": true,
+        "matches_request": true
+      },
+      {
+        "file": "Submit-Mode1Batch.ps1",
+        "before_sha256": "BAB9BFE1774302D53218CCFD86E45FA4E99D7B9FAC031EA3AF5B26CDE6C98212",
+        "after_sha256": "CFC378BA40C4610888694AE39169F3E97A349BB07F353E221F04DC3A0BF301AE",
+        "matches_candidate_summary": true,
+        "matches_request": false,
+        "incorrect_requested_sha256": "CFC378BA40C4610888694AE39169F3E97A7B2E235C97A3535F25F5F7E45E4FE8"
+      },
+      {
+        "file": "exp_v5_g0_patch_trust_root.py",
+        "before_sha256": null,
+        "after_sha256": "DAFF77B9BEA2B618535EA992822832C41CB697816D52360D5D4716BC714DD8F2",
+        "matches_candidate_summary": true,
+        "matches_request": true
+      }
+    ],
+    "verified_package_artifacts": {
+      "g0_dc_manifest_sha256": "D4A766C47148297480F04C0D837EF163426C9313A1B1AD8BEBE47976005DCFA0",
+      "g0_dc_pbs_sha256": "9E9C22B31F111CE2A8CB44A0E995040F7A7B2E235C97A3535F25F5F7E45E4FE8",
+      "g0_solve_manifest_sha256": "F63F3EA5FDDEB1F075A74E771E204951D4AE5B54E61B5EAEE1620241FCB89DDD"
+    },
+    "existing_controller_baseline_hashes_match": true,
+    "all_repository_artifacts_independently_hashed": false
+  },
+  "blocking_findings": [
+    {
+      "id": "G0-R11",
+      "severity": "BLOCKING",
+      "component": "preflight_package49_authorization.py",
+      "classification": "PRODUCTION_PREFLIGHT_REMOTE_DIRECTORY_ROUTING_MISSING_G0_ADAPTER",
+      "source_location": "check(payload), approximately lines 583-588, followed by staged-file verification at approximately lines 612-618.",
+      "finding": "The remote-directory whitelist excludes mode1-exp-v5-g0-patch-v1. The module-level RUN remains /scratch9/pr21vyci/runs/mode1_stage_c1_1_nonmatching_transfer rather than the exact manifest-pinned G0 datacheck or solve directory.",
+      "consequence": "Actual Invoke-Mode1Execution.ps1 preflight will attempt to verify the G0 package in an unrelated directory. The later G0-specific branch cannot correct file checks already performed against that directory.",
+      "required_correction": "Include G0_EXP5_ADAPTER in the validated remote-directory routing branch. Require the exact stage-specific run directory associated with the pinned G0 manifest and preserve existing scratch-path validation.",
+      "required_tests": [
+        "Invoke the actual production preflight check(payload) for the exact G0 Stage-1 manifest with external scheduler and notification calls mocked.",
+        "Verify that Stage-1 resolves the correct dedicated datacheck run directory and returns a genuine BOOTSTRAP_READY technical proof.",
+        "Invoke the same actual preflight implementation for the G0 Stage-2 manifest and verify the distinct solve directory.",
+        "Reject incorrect G0 run directories, missing staged files and modified manifests.",
+        "Retain all existing B45K_V6 and RC03_V4_R3 regression results."
+      ],
+      "completion_check": "Both genuine preflight code paths validate their own pinned package directories and never inspect the unrelated default RUN directory. Do not substitute _make_mock_proof for the technical preflight function under test."
+    },
+    {
+      "id": "G0-R12",
+      "severity": "BLOCKING",
+      "component": "Stage-2 predecessor receipt transport and remote DAT verification",
+      "classification": "CROSS_PLATFORM_DAT_PATH_AND_RECEIPT_STAGING_INCOMPLETE",
+      "finding": "The local controller constructs the canonical terminal receipt using dat_path=str(Path(dat_path).resolve()). The published proof demonstrates a Windows-side harvested DAT path. The Linux-side production preflight subsequently loads g0_stage1_terminal_receipt.json from RUN and attempts Path(rcpt['dat_path']).is_file(). A Windows-local path cannot identify the original Linux remote DAT file.",
+      "additional_finding": "The canonical receipt digest includes dat_path. Replacing the path during upload would change the canonical digest and invalidate the binding to the controller ledger. The current positive regression bypasses this issue using mocked Stage-2 preflight proof.",
+      "required_correction": "Define a platform-independent canonical predecessor identity using the exact remote Stage-1 DAT location and content digest. Retain the Windows-local harvested copy path separately as transport metadata. Ensure the canonical receipt is staged unchanged into the exact Stage-2 preflight directory. On Linux, resolve and rehash the actual Stage-1 DAT from its authenticated attempt directory. Both local and remote verifiers must calculate the same receipt digest.",
+      "required_tests": [
+        "Generate the real watchdog and strict datacheck receipt through the already accepted subprocess-based offline producer.",
+        "Record the terminal outcome through the actual controller API using a local harvested DAT copy.",
+        "Transport the same canonical receipt into an isolated Stage-2 remote-style directory.",
+        "Execute the actual preflight check(payload), mocking only scheduler, notification and external infrastructure calls.",
+        "Verify successful predecessor DAT rehashing using the remote-style path and confirm identical canonical receipt digests on both sides.",
+        "Reject absent predecessor files, foreign DAT, altered digest, changed attempt identity and replay.",
+        "Do not modify canonical receipt fields after recording merely to accommodate transport."
+      ],
+      "completion_check": "Actual Stage-2 preflight returns PASS using the genuine recorded predecessor receipt and matching DAT bytes without relying on an inaccessible Windows path, a blind DAT fallback or a manually manufactured technical proof."
+    },
+    {
+      "id": "G0-R13",
+      "severity": "BLOCKING_FOR_EXACT_DEPLOYMENT_IDENTITY",
+      "component": "Handoff candidate hash",
+      "classification": "REQUEST_HASH_TRANSCRIPTION_MISMATCH",
+      "finding": "The request incorrectly identifies the Submit-Mode1Batch.ps1 after-hash as CFC378BA40C4610888694AE39169F3E97A7B2E235C97A3535F25F5F7E45E4FE8.",
+      "independently_verified_correct_hash": "CFC378BA40C4610888694AE39169F3E97A349BB07F353E221F04DC3A0BF301AE",
+      "required_correction": "Preserve the original handoff unchanged. Use the actual recomputed file hash in the next handoff and reconcile the incorrect request field explicitly.",
+      "completion_check": "The next handoff, candidate summary and actual deployed candidate bytes identify the same four controller files."
+    }
+  ],
+  "accepted_and_not_to_be_reopened": [
+    "G0-R09A finite-coordinate and finite-MPC-coefficient validation.",
+    "G0-R10A genuine watchdog and strict datacheck-receipt producer-consumer compatibility.",
+    "Physical Q4/T3 mesh inventory and integration-point reconstruction within the registered scope.",
+    "Single-level FIX-13 mathematical prolongation.",
+    "EXP_V5 physical formulation and experimental UEL source.",
+    "G0 prescribed-damage analytical stiffness reference.",
+    "Existing G0 physical deck.",
+    "Existing numerical acceptance thresholds.",
+    "Separation of the five-hole diagnostic from the canonical seven-hole thesis case."
+  ],
+  "gaps": [
+    {
+      "status": "MISSING",
+      "description": "Independent execution of the entire regression suite was not performed."
+    },
+    {
+      "status": "MISSING",
+      "description": "Actual production preflight execution with genuine predecessor evidence has not been demonstrated by the supplied offline regression."
+    },
+    {
+      "status": "MISSING",
+      "description": "The native HPC scheduler state was not independently queried."
+    },
+    {
+      "status": "MISSING",
+      "description": "Native Abaqus G0 datacheck, solve, UR3 extraction, initial degraded stiffness, constrained equilibrium, energy balance, irreversibility and restart parity remain unverified."
+    },
+    {
+      "status": "MISSING",
+      "description": "Not every supporting artifact and historical result was independently hashed or reproduced. The hash verification performed in this review is explicitly enumerated."
+    }
+  ],
+  "accepted_scientific_contract": {
+    "experiment_id": "G0_EXP5_HANGING_PATCH_Q1",
+    "classification": "PRESCRIBED_DAMAGE_NATIVE_HANGING_NODE_DIAGNOSTIC",
+    "physical_nodes": 18,
+    "physical_quadrilateral_elements": 10,
+    "material_integration_points": 40,
+    "hanging_nodes": [
+      {
+        "node": 12,
+        "endpoint_nodes": [
+          4,
+          5
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "dofs": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "node": 17,
+        "endpoint_nodes": [
+          5,
+          6
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "dofs": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "hanging_equations": 6,
+    "step1_target_increment": 1,
+    "step1_prescribed_u2_mm": 0.002,
+    "step1_u2_tolerance_mm": 1e-9,
+    "degraded_reference_rf2_kN": 0.24281210812125065,
+    "degraded_rf2_acceptance_band_kN": [
+      0.24038398704003813,
+      0.24524022920246316
+    ],
+    "uncracked_reference_rf2_kN": 0.4857441361603714,
+    "uncracked_above_degraded_percent": 100.04938794807146,
+    "damage_bounds_tolerance": 1e-7,
+    "no_healing_tolerance": 1e-7,
+    "force_continuity_max_percent": 5.0,
+    "energy_continuity_max_percent": 5.0,
+    "energy_balance_tolerance_kNmm": 1e-7,
+    "native_mechanical_residual_tolerance_kN": 1e-7,
+    "case3_offline_mechanical_reference_tolerance_kN": 1e-10,
+    "phase_stationarity_tolerance_kNmm": 1e-6,
+    "mpc_kinematic_tolerance": 1e-12,
+    "history_transfer_minimum_delta_tolerance": -1e-12,
+    "restart_parity": "UNVERIFIED",
+    "physics_changes_required": false,
+    "reference_recomputation_required": false
+  },
+  "execution_limits": {
+    "current_authorized_new_pbs_submissions": 0,
+    "controller_deployment_authorized": false,
+    "future_stage1_candidate": {
+      "job": "PK_EXP5_PATCH_EQ_Q1_DC",
+      "manifest_sha256": "D4A766C47148297480F04C0D837EF163426C9313A1B1AD8BEBE47976005DCFA0",
+      "pbs_sha256": "9E9C22B31F111CE2A8CB44A0E995040F7A7B2E235C97A3535F25F5F7E45E4FE8",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "01:00:00",
+      "max_submissions": 1,
+      "retries": 0,
+      "release_status": "HELD_PENDING_PRODUCTION_PREFLIGHT_INTEGRATION"
+    },
+    "future_stage2_candidate": {
+      "job": "PK_EXP5_PATCH_EQ_Q1",
+      "manifest_sha256": "F63F3EA5FDDEB1F075A74E771E204951D4AE5B54E61B5EAEE1620241FCB89DDD",
+      "pbs_sha256": "8AFFA70004D705F335EF53DF56B1051BCF522D3DE61934CACAA71EE15D3520EE",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "01:00:00",
+      "max_submissions": 1,
+      "retries": 0,
+      "release_status": "HELD_PENDING_PRODUCTION_PREFLIGHT_INTEGRATION_AND_AUTHENTIC_STAGE1_TERMINAL_RECEIPT"
+    },
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "direct_qsub_authorized": false,
+    "automatic_retries_authorized": false
+  },
+  "preservation_requirements": {
+    "production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v4_sha256": "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4",
+    "exp_v5_sha256": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+    "exp_v5_anchor_sha256": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
+    "g0_physical_deck_sha256": "E9FE59F0D4C61C242B03770A3F8CD21675A7FA9C7AC0EC35F8C7AA033EF3A3EA",
+    "n2_execution_guard_sha256": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+    "protected_jobs": [
+      "1424916",
+      "1429182.mmaster02",
+      "1429183.mmaster02"
+    ],
+    "preserve_controller_baselines": [
+      "B45K_V6",
+      "RC03_V4_R3"
+    ],
+    "live_scripts_hpc": "UNCHANGED_PENDING_RELEASE",
+    "p0_case1": "DEFERRED",
+    "p1_case2": "DEFERRED",
+    "p2_case4_seven_hole": "DEFERRED",
+    "threshold_changes_authorized": false,
+    "physics_changes_authorized": false,
+    "additional_benchmarks_authorized": false
+  },
+  "instruction": "The numerical implementation corrections G0-R09A and G0-R10A are accepted. Stop reopening them. The remaining work is production execution integration: correct the missing G0 remote-directory route, make the predecessor receipt usable across Windows and Linux, and reconcile the incorrect handoff hash. Test the actual production preflight instead of providing mocked successful preflight results.",
+  "next_instruction_to_antigravity": "Create CBV2-G0-R4 as a strictly limited production preflight integration correction. Address G0-R11, G0-R12 and G0-R13 only. Add the G0 adapter to the exact validated remote-directory routing branch in preflight_package49_authorization.py. Establish a canonical remote predecessor DAT identity separately from local harvest paths, and stage the unchanged authenticated terminal receipt for Stage-2. Reuse the already accepted genuine watchdog and verify-datacheck producers. Execute the actual candidate preflight check(payload) function for both G0 manifests in isolated scratch-style directories, mocking only external infrastructure such as scheduler, notification and SSH transport. Feed the genuine returned technical proofs into controller preparation and dependency checks; do not construct successful preflight results using _make_mock_proof in this end-to-end regression. Verify that the exact Stage-1 manifest becomes ready, a genuine offline producer-generated terminal receipt is recorded, and actual Stage-2 preflight validates the same predecessor identity and DAT digest. Retain negative tests for wrong run directories, foreign DAT, tampered receipts, missing evidence and replay. Correct the Submit-Mode1Batch.ps1 hash transcription in the new handoff without modifying the historical request. Publish one commit-pinned regression artifact containing actual Stage-1 and Stage-2 preflight outputs, receipt transport identity, controller dependency status, all affected hashes and preserved regression results. Keep the two physical G0 packages unchanged unless a genuine packaging correction is demonstrably necessary. Zero new PBS submissions during this correction, no live controller deployment, no automatic retries and no P0/P1/P2 execution. Resubmit only the production integration closure and original bounded G0 release request. Do not expand the correction into new physics, numerical methods, additional benchmarks or previously accepted mathematical work.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The numerical prolongation and genuine watchdog-to-terminal-receipt corrections are accepted offline. The remaining blocker is whether the actual production preflight can verify the exact stage-specific G0 package directory and authenticated predecessor DAT across Windows/Linux transport. Native G0 stiffness, phase irreversibility, hanging-node constraints and coupled equilibrium remain unmeasured.",
+    "expected_numerical_result": "Complete the production preflight integration without changing physics or consuming PBS submissions. Demonstrate actual BOOTSTRAP_READY Stage-1 preflight, genuine terminal receipt recording, actual PASS Stage-2 preflight and matching canonical predecessor digests. Preserve all existing regressions and establish an exact hash-bound candidate for the original conditional two-stage native experiment.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "completion_assessment": {
+    "G0_R09A_closed": true,
+    "G0_R10A_closed_within_producer_consumer_scope": true,
+    "single_level_offline_qualification_accepted": true,
+    "physical_mesh_inventory_reconstruction_accepted": true,
+    "single_level_mathematical_prolongation_accepted": true,
+    "genuine_watchdog_terminal_consumer_compatible": true,
+    "production_preflight_directory_routing_complete": false,
+    "cross_platform_predecessor_receipt_transport_complete": false,
+    "request_hash_reconciliation_complete": false,
+    "controller_release_complete": false,
+    "native_g0_complete": false,
+    "fixed_load_transfer_continuity_verified_by_this_review": false,
+    "forward_crack_propagation_verified_by_this_review": false,
+    "multiple_remesh_cycles_verified_by_this_review": false,
+    "master_goal_complete": false,
+    "review_scope_complete": true
+  }
+}

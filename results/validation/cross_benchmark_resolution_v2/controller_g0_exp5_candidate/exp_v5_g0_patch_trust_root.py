@@ -118,24 +118,28 @@ def _is_hex64(val: object) -> bool:
 
 def canonical_stage1_receipt_digest(rec: dict) -> str:
     core = {
+        "schema": rec.get("schema"),
         "contract_id": rec.get("contract_id"),
         "manifest_sha256": str(rec.get("manifest_sha256") or "").upper(),
         "reservation_id": rec.get("reservation_id"),
         "controller_res_id": rec.get("controller_res_id"),
         "pbs_job_id": rec.get("pbs_job_id"),
         "job": rec.get("job"),
+        "attempt_id": rec.get("attempt_id"),
         "command_sha256": str(rec.get("command_sha256") or "").upper(),
         "run_dir": rec.get("run_dir"),
         "deck_sha256": str(rec.get("deck_sha256") or "").upper(),
         "uel_sha256": str(rec.get("uel_sha256") or "").upper(),
         "exit_status": rec.get("exit_status"),
         "datacheck_complete": rec.get("datacheck_complete"),
-        "dat_path": rec.get("dat_path"),
+        "remote_attempt_dat_path": rec.get("remote_attempt_dat_path"),
+        "remote_dat_path": rec.get("remote_dat_path"),
         "dat_sha256": str(rec.get("dat_sha256") or "").upper(),
         "exec_record_sha256": str(rec.get("exec_record_sha256") or "").upper(),
         "dc_guard_receipt_sha256": str(rec.get("dc_guard_receipt_sha256") or "").upper(),
         "scheduler_terminal_sha256": str(rec.get("scheduler_terminal_sha256") or "").upper(),
         "notification_evidence_sha256": str(rec.get("notification_evidence_sha256") or "").upper(),
+        "stdout_sha256": str(rec.get("stdout_sha256") or "").upper(),
         "submission_receipt_verified": bool(rec.get("submission_receipt_verified")),
         "scheduler_terminal_verified": bool(rec.get("scheduler_terminal_verified")),
         "notification_verified": bool(rec.get("notification_verified")),
@@ -408,27 +412,31 @@ def record_g0_stage1_terminal_outcome(
          "G0-R10: notification evidence does not bind pbs_job_id + job + COMPLETED terminal status")
     notif_sha = hashlib.sha256(np_bytes).hexdigest().upper()
 
+    remote_attempt_dat_path = f"{dc_prof['run_dir']}/attempts/{att_id}/{dc_prof['job']}.dat"
+    remote_dat_path = f"{dc_prof['run_dir']}/{dc_prof['job']}.dat"
     rec = {
-        "schema": "G0_EXP5_STAGE1_TERMINAL_RECEIPT_V2",
+        "schema": "G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3",
         "contract_id": G0_DC_CONTRACT_ID,
         "manifest_sha256": man_sha,
         "reservation_id": dc_prof["reservation_id"],
         "controller_res_id": ctrl_res_id,
         "pbs_job_id": pbs_job_id,
         "job": dc_prof["job"],
+        "attempt_id": att_id,
         "command_sha256": cmd_sha,
         "run_dir": dc_prof["run_dir"],
         "deck_sha256": G0_DECK_SHA,
         "uel_sha256": EXP_V5_UEL_SHA,
         "exit_status": 0,
         "datacheck_complete": True,
-        "dat_path": str(dpath),
+        "remote_attempt_dat_path": remote_attempt_dat_path,
+        "remote_dat_path": remote_dat_path,
+        "local_harvest_dat_path": str(dpath),
         "dat_sha256": dat_sha,
         "exec_record_sha256": ex_sha,
         "dc_guard_receipt_sha256": dg_sha,
         "scheduler_terminal_sha256": sched_sha,
         "notification_evidence_sha256": notif_sha,
-        "attempt_id": att_id,
         "stdout_sha256": str(ex_obj.get("stdout_sha256") or "").upper(),
         "submission_receipt_verified": True,
         "scheduler_terminal_verified": True,
@@ -466,6 +474,14 @@ def assert_g0_dependency_ready(batch: dict, data: dict, proof: dict | None = Non
              "Stage-1 receipt deck/UEL hash mismatch")
         _req(isinstance(dc_rec.get("pbs_job_id"), str) and bool(re.fullmatch(r"\d+\.mmaster02", dc_rec["pbs_job_id"])),
              "Stage-1 receipt missing valid PBS job id")
+        _req(dc_rec.get("schema") == "G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3",
+             "Stage-1 receipt schema must be G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3")
+        _req(dc_rec.get("run_dir") == dc_prof["run_dir"]
+             and str(dc_rec.get("attempt_id") or "").startswith(f"pk_exp5_patch_eq_q1_dc_{dc_rec['pbs_job_id']}"),
+             "Stage-1 receipt run_dir or attempt_id invalid")
+        _req(dc_rec.get("remote_attempt_dat_path") == f"{dc_prof['run_dir']}/attempts/{dc_rec.get('attempt_id')}/{dc_prof['job']}.dat"
+             and dc_rec.get("remote_dat_path") == f"{dc_prof['run_dir']}/{dc_prof['job']}.dat",
+             "Stage-1 receipt canonical remote DAT paths invalid")
         _req(dc_rec.get("exit_status") == 0 and dc_rec.get("datacheck_complete") is True
              and dc_rec.get("submission_receipt_verified") is True
              and dc_rec.get("scheduler_terminal_verified") is True
@@ -475,7 +491,8 @@ def assert_g0_dependency_ready(batch: dict, data: dict, proof: dict | None = Non
              and _is_hex64(dc_rec.get("exec_record_sha256"))
              and _is_hex64(dc_rec.get("dc_guard_receipt_sha256"))
              and _is_hex64(dc_rec.get("scheduler_terminal_sha256"))
-             and _is_hex64(dc_rec.get("notification_evidence_sha256")),
+             and _is_hex64(dc_rec.get("notification_evidence_sha256"))
+             and _is_hex64(dc_rec.get("stdout_sha256")),
              "Stage-1 receipt missing execution provenance SHA-256 digests")
         _req(str(dc_rec.get("receipt_sha256")).upper() == canonical_stage1_receipt_digest(dc_rec),
              "Stage-1 terminal receipt failed canonical digest integrity check (forged/tampered)")
