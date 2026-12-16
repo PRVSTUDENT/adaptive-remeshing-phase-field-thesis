@@ -1,3 +1,15 @@
+## 16 December 20:40 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): `V11_R1` Deployed (`HND-C22R-ADAPTINC-V11R1-20261216-001` `APPROVE/CONTINUE`); 3 Stage-1 DCs Submitted (`1429358`, `1429359`, `1429361`); Stage-2 SOLVE Deferred to Morning (`master OPEN`, Model: `Gemini 4 Neon (High)`)
+
+- **Approved & Deployed Exact 3-File `V11_R1`** ([V11_R1_LIVE_DEPLOYMENT_RECEIPT.json](results/validation/adaptive_increment_controller_v1/V11_R1_LIVE_DEPLOYMENT_RECEIPT.json), commit `b54d2ebf49708041afedf7b564eaf346a66a6958`):
+  - Reconciled `HND-C22R-ADAPTINC-V11R1-20261216-001` (`APPROVE / CONTINUE`, `HND-C22R-ADAPTINC-V11R1-20261216-001.validated-review.json`).
+  - Deployed `scripts/hpc/exp_v5_g0_patch_trust_root.py` (`2026FD43... -> 607C1D25...`), `scripts/hpc/preflight_package49_authorization.py` (`38C8D88B... -> 1C67608E...`), and `.agents/scripts/Invoke-GuardedSsh.ps1` (`12B9A6CA... -> 90CEFA68...`); verified `Submit-Mode1Batch.ps1` (`5B64C770...`), `mode1_execution_gate.py` (`AE1CE790...`), and `Invoke-Mode1Execution.ps1` (`E82F5850...`) unchanged, `py_compile_ok=true`, PS1 AST `0` errors.
+- **3 Lane B Stage-1 DATACHECKs Submitted Once Each via `scripts/hpc/Invoke-Mode1Execution.ps1` (`STAGED_HASHES_VERIFIED_6`, `SUBMIT_RC=0`, `0` direct `qsub`, `0` retries)**:
+  - `PK_EXP5R1_PATCH_RESTART_V1_DC`: **`1429358.mmaster02`** (`Q` in `normal_imfdfkmq` at `20:40 CET`, 1 CPU / 16 GB / 1h, manifest `7BAEDDA0...`, PBS `53D411A4...`).
+  - `PK_C2_C00_EXP5R1_DONOR_DC`: **`1429359.mmaster02`** (`Q` in `normal_imfdfkmq` at `20:40 CET`, 1 CPU / 16 GB / 1h, manifest `565EC192...`, PBS `1F29EBB5...`).
+  - `PK_C4_EXP5R1_SEVENHOLE_DONOR_DC`: **`1429361.mmaster02`** (`Q` in `normal_imfdfkmq` at `20:40 CET`, 1 CPU / 16 GB / 1h, manifest `72BF83D9...`, PBS `52B37261...`).
+  - Lane A `PK_C1_C00_EXP5R1_DONOR_V4` (`1429337.mmaster02`, monitor-only): `Q` in `normal_imfdfkmq` at `20:40 CET`.
+- **Owner 20:40 CET Amendment (Overnight Scope)**: Stage-2 SOLVE review and Stage-2 SOLVE submission WAIT until tomorrow morning (`0` additional PBS submissions tonight; `0` Stage-2 SOLVE reviews dispatched tonight). Overnight task is strictly monitor-only + evidence harvesting (`Exit_status`, `.dat`/`.sta` banners, warnings/errors, `G0_EXP5_DATACHECK_RECEIPT.json`, `G_CKPT_01..06` if `1429337` completes) + offline Stage-2 SOLVE package/manifest preparation for passing DCs + morning report. `master_goal_status = OPEN`.
+
 ## 16 December (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): `HND-C22R-ADAPTINC-R4-20261216-001` Received (`APPROVE / WAIT`, `master_goal_status = OPEN`, 0 New PBS, Model: `Gemini 4 Neon (High)`)
 
 - **Reviewed Code Commit & Validated Review Archive**:
