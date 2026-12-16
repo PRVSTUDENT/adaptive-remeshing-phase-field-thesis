@@ -1,0 +1,503 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-C2C01-20261216-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "iteration": 63,
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "75e3dd86ce8fb1349fa5c6dd2ab94eec4a5ed10f",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "APPROVE one exact bounded Case 2 C00-to-C01 Level-1 diagnostic SOLVE, conditional on the existing authenticated live controller checks and the explicit receiver-mesh provenance condition below. Independent SHA256 recomputation confirms the manifest, all five manifest-bound files, preflight report and donor extraction record. The experiment is useful for determining whether the Case 3 history-initialized fixed-load reconstruction and Riks continuation workflow can overcome Case 2's historical convergence difficulties. However, the newly recovered Case 2 donor contains 11234 recorded temporal damage-healing violations, and the projected receiver damage peak is substantially lower than the donor raw GP peak. The submitted deck initializes element solution variables but does not directly initialize the transferred nodal displacement and phase-field degrees of freedom. Furthermore, the receiver is an existing dual-corridor mesh, not a newly demonstrated causal F1852 mesh. These limitations preclude strict physical Method C acceptance but permit a carefully controlled prescribed-receiver diagnostic, provided the receiver does not incorporate prohibited future crack-path information. Execute independently of Case 1 completion, Case 3 C07, B45K recovery and RC03 qualification.",
+  "evidence": [
+    {
+      "id": "C2C01-E01",
+      "status": "DIRECTLY_VERIFIED",
+      "subject": "Immutable execution manifest",
+      "path": "models/pandey_kumar_mode1/338_case2_l1_c01_remesh_exec/M1_C2_L1_C01_REMESH_T1_MANIFEST.json",
+      "bytes": 3436,
+      "expected_sha256": "2F701C000DF02D397409B5046265C19B14AD088446AF15A64387C15DD8BA9806",
+      "independently_recomputed_sha256": "2F701C000DF02D397409B5046265C19B14AD088446AF15A64387C15DD8BA9806",
+      "match": true
+    },
+    {
+      "id": "C2C01-E02",
+      "status": "DIRECTLY_VERIFIED",
+      "subject": "Physical input deck",
+      "filename": "PK_C2_L1_C01_REMESH_T1.inp",
+      "bytes": 4183948,
+      "independently_recomputed_sha256": "7263C0D0A2EE7D2F6227E976D7877A139F1358F0D1B14E25196F69C0E2632535",
+      "manifest_match": true,
+      "reported_mesh_inventory": {
+        "physical_nodes": 9892,
+        "physical_elements": 9876,
+        "quadrilaterals": 9590,
+        "triangles": 286,
+        "top_boundary_nodes": 41,
+        "bottom_boundary_nodes": 41
+      },
+      "verified_material_parameters": {
+        "E_GPa": 210.0,
+        "nu": 0.3,
+        "Gc_kN_per_mm": 0.0027,
+        "l0_mm": 0.0075,
+        "residual_stiffness": 1e-07
+      },
+      "finding": "The material parameters and principal displacement boundary conditions agree with the inspected Case 2 C00 donor-generation input. The deck contains explicit phase-element initial solution state variables, a fixed-displacement equilibrium reconstruction step and a subsequent Riks step."
+    },
+    {
+      "id": "C2C01-E03",
+      "status": "DIRECTLY_VERIFIED",
+      "subject": "Frozen production UEL",
+      "filename": "f42_mixed_uel.for",
+      "bytes": 29722,
+      "independently_recomputed_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "manifest_match": true,
+      "operative_damage_obstacle_present": false,
+      "strict_physical_qualification": false
+    },
+    {
+      "id": "C2C01-E04",
+      "status": "DIRECTLY_VERIFIED",
+      "subject": "PBS execution contract",
+      "filename": "submit_PK_C2_L1_C01_REMESH_T1.pbs",
+      "bytes": 1868,
+      "independently_recomputed_sha256": "0CA6939EB78653F26AC13B5D12229B161DC18496E610890D9C99F3C1A86E1B3A",
+      "manifest_match": true,
+      "verified_execution_properties": {
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 4,
+        "internal_wall_limit_seconds": 14100,
+        "accepted_increment_inactivity_seconds": 7200,
+        "queue": "entry_imfdfkmq",
+        "automatic_pbs_rerun": false,
+        "working_directory": "${ATTEMPT_DIR}",
+        "sta_path": "${ATTEMPT_DIR}/PK_C2_L1_C01_REMESH_T1.sta",
+        "guard_reservation_id": "RES-PK_C2_L1_C01_REMESH_T1"
+      },
+      "finding": "The Abaqus working directory and monitored status-file path agree. The B45K nested-directory watchdog defect is absent."
+    },
+    {
+      "id": "C2C01-E05",
+      "status": "DIRECTLY_VERIFIED",
+      "subject": "Supporting execution artifacts",
+      "files": [
+        {
+          "filename": "job_notifications.sh",
+          "bytes": 11258,
+          "independently_recomputed_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+          "manifest_match": true
+        },
+        {
+          "filename": "n2_execution_guard.py",
+          "bytes": 30305,
+          "independently_recomputed_sha256": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+          "manifest_match": true
+        }
+      ]
+    },
+    {
+      "id": "C2C01-E06",
+      "status": "DIRECTLY_VERIFIED_RECORD_CONTENTS",
+      "subject": "Technical preflight and datacheck",
+      "path": "models/pandey_kumar_mode1/338_case2_l1_c01_remesh_exec/M1_C2_L1_C01_REMESH_T1_PREFLIGHT.json",
+      "bytes": 2313,
+      "independently_recomputed_sha256": "D4ABF6DCCAFCCB9F89BEA5BC6D9CD9886FC0F0A058BB81530994E6BB510C73E8",
+      "checked_at": "2026-12-16T07:38:05.120547+00:00",
+      "preflight_passed": true,
+      "datacheck_status": "PASS",
+      "datacheck_verified": "PASS_BOTH",
+      "datacheck_dat_sha256": "0991D4613FEE81F22DACCAC5FE1FE13A334348EB65E7999076E779C309FFB984",
+      "candidate_manifest_sha256": "2F701C000DF02D397409B5046265C19B14AD088446AF15A64387C15DD8BA9806",
+      "authorized_command_sha256": "BCC0A6EF9C7B556E1FE2B81DB6BDB615CF7A0328A757C7F89A82376FAA832EF5",
+      "manifest_file_hashes_match": true,
+      "queue_access_preflight": "PASS",
+      "compiler_environment": "PASS_LOGIN_NODE",
+      "notification_lifecycle_tests": "PASS",
+      "compute_node_notification_delivery": "UNRESOLVED",
+      "qualification_limit": "The repository preflight record was independently retrieved and hashed. The raw remote DAT bytes, actual native datacheck execution and current scheduler state were not independently observed. Retain the existing authenticated live controller checks."
+    },
+    {
+      "id": "C2C01-E07",
+      "status": "DIRECTLY_VERIFIED_RECORD_CONTENTS",
+      "subject": "Case 2 C00 donor extraction",
+      "path": "results/validation/cross_benchmark_regression_v1/c2_1429165_c00_donor.json",
+      "bytes": 1210905,
+      "independently_recomputed_sha256": "01938AD31037C6487D699EB8AAA1AE70B8B3EA784942E76242B156F4D5B9E7A0",
+      "pbs_job_id": "1429165.mmaster02",
+      "physical_elements": 2906,
+      "physical_nodes": 3010,
+      "nodal_displacements_extracted": 3010,
+      "reported_nodal_displacement_coverage": 1.0,
+      "selected_step": "Step-2",
+      "selected_frame": 47,
+      "selected_frame_value": 0.4699999988079071,
+      "u2_mm": 0.007350000087171793,
+      "rf2_rp_kN": 0.7034741044044495,
+      "rf2_bottom_kN": -0.7034749368758639,
+      "reaction_balance_residual_kN": 8.324714144e-07,
+      "raw_damage_min": 1.3251906239020173e-07,
+      "raw_damage_max": 0.8596627116203308,
+      "history_min": 2.4770749895708377e-09,
+      "history_max": 33.8817253112793,
+      "overall_saved_min_delta_d": -0.014732986688613892,
+      "overall_saved_gp_violations_gt_1e7": 11234,
+      "worst_healing_to_registered_tolerance_ratio_approx": 147329.87,
+      "earliest_reported_retained_damage_threshold_crossing": {
+        "step": "Step-2",
+        "frame": 44,
+        "damage_max": 0.508364200592041,
+        "u2_mm": 0.007199999876320362
+      },
+      "scientific_disposition": "FULL_FIELD_DIAGNOSTIC_DONOR_RECOVERED__STRICT_TEMPORAL_IRREVERSIBILITY_FAIL",
+      "qualification_limit": "The extraction record is independently byte-verified, but the original ODB was not independently opened by this reviewer. The selected frame's damage extrema satisfy the bounds, but the recorded chronological healing prevents strict physical donor acceptance."
+    },
+    {
+      "id": "C2C01-E08",
+      "status": "DIRECTLY_VERIFIED_RECORD_CONTENTS",
+      "subject": "Damage and history transfer summary",
+      "donor_raw_gp_damage_max": 0.8596627116203308,
+      "receiver_projected_damage_min": 3.9574365473527186e-07,
+      "receiver_projected_damage_max": 0.5675219378094536,
+      "receiver_history_min": 0.0,
+      "receiver_gp_count": 38646,
+      "expected_receiver_gp_count": 38646,
+      "reported_gp_coverage_complete": true,
+      "peak_signal_difference": -0.2921407738108772,
+      "relative_peak_signal_reduction_percent_approx": 33.98,
+      "finding": "The large reduction from the raw donor GP maximum to the receiver projected nodal maximum is a significant damage-smoothing warning. Because the quantities use different discrete representations, this comparison is not itself a certified pointwise cross-mesh healing measurement.",
+      "required_followup": "Separate GP-to-node projection, spatial transfer, element averaging and subsequent native reconstruction effects. Complete integration-point coverage and nonnegative transferred history do not establish conservative or irreversible transfer."
+    },
+    {
+      "id": "C2C01-E09",
+      "status": "DIRECTLY_VERIFIED",
+      "subject": "Actual native state initialization",
+      "source_paths": [
+        "results/validation/cross_benchmark_regression_v1/level1_c06_workflow_adapter.py",
+        "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+        "models/pandey_kumar_mode1/338_case2_l1_c01_remesh_exec/PK_C2_L1_C01_REMESH_T1.inp"
+      ],
+      "finding": "As in the separately reviewed Case 1 C01 package, the offline adapter computes transferred nodal displacement, damage and GP history, but the actual input deck supplies element initial solution variables and boundary conditions rather than directly initializing the transferred interior displacement and phase-field nodal degrees of freedom. Element-average damage is encoded in the phase-element solution variables.",
+      "verified_classification": "HISTORY_INITIALIZED_FIXED_LOAD_EQUILIBRIUM_RECONSTRUCTION_AND_RIKS_DIAGNOSTIC",
+      "direct_nodal_displacement_initialization_verified": false,
+      "direct_nodal_phase_initialization_verified": false,
+      "authenticated_committed_history_verified": false,
+      "scientific_implication": "The shared legacy workflow can be tested for recovery of equilibrium and subsequent fracture propagation, but the experiment cannot establish that the transferred primary fields are preserved in native Abaqus execution."
+    },
+    {
+      "id": "C2C01-E10",
+      "status": "DIRECTLY_VERIFIED",
+      "subject": "Receiver mesh and causal refinement provenance",
+      "receiver_source_path": "models/pandey_kumar_mode1/292_method_c_case2/PK_METHOD_C_CASE2_ADAPTIVE_PHYS.inp",
+      "receiver_mesh_description": "Method C Case 2 Dual-Corridor Physical Mesh",
+      "primary_refinement_band_mm": {
+        "x_min": 0.45,
+        "x_max": 0.62,
+        "y_min": 0.46,
+        "y_max": 0.62
+      },
+      "secondary_refinement_band_mm": {
+        "x_min": 0.72,
+        "x_max": 0.85,
+        "y_min": 0.58,
+        "y_max": 0.72
+      },
+      "refined_element_size_mm": 0.0035,
+      "background_element_size_mm": 0.025,
+      "finding": "The receiver is a pre-existing dual-corridor mesh with refinement extending toward and around the off-axis hole. Selecting the F1852 damage-envelope driver from the donor signal does not demonstrate that this receiver was generated from that donor's damage field.",
+      "causal_current_donor_mesh_generation_verified": false,
+      "future_crack_path_provenance_verified": false,
+      "release_condition": "Inspect the existing mesh-generation provenance, particularly the secondary refinement band. Confirm that neither corridor was manually seeded from anticipated or subsequently observed future crack paths in violation of the registered causal-refinement policy. If prohibited future-path seeding is present, or its exclusion cannot be established, refuse submission and preserve the unconsumed allowance. Otherwise execute as a prescribed-receiver control, not as evidence of newly generated causal F1852 adaptation."
+    },
+    {
+      "id": "C2C01-E11",
+      "status": "DIRECTLY_VERIFIED",
+      "subject": "Fixed-load reconstruction and Riks continuation",
+      "hold_step": {
+        "name": "Step-1-Hold",
+        "procedure": "STATIC",
+        "reference_point_u2_mm": 0.00735,
+        "constant_hold_amplitude": true,
+        "initial_increment": 1.0,
+        "minimum_increment": 1e-08,
+        "field_output_frequency": 1
+      },
+      "forward_step": {
+        "name": "Step-2-Advance",
+        "procedure": "STATIC_RIKS",
+        "reference_displacement_parameter_mm": 0.01,
+        "initial_arc_increment": 0.002,
+        "minimum_arc_increment": 1e-14,
+        "maximum_arc_increment": 0.05,
+        "specified_maximum_lpf": 1.0,
+        "maximum_increments": 5000,
+        "field_output_frequency": 5
+      },
+      "required_hold_force_window_kN": {
+        "donor": 0.7034741044044495,
+        "lower": 0.668300399184227,
+        "upper": 0.738647809624672
+      },
+      "finding": "The nominal Riks displacement parameter and maximum LPF do not establish that the actual physical displacement reaches 0.010 mm. Measure accepted U2, RF2, LPF where available, and connected crack progression."
+    }
+  ],
+  "cross_benchmark_assessment": {
+    "case1": {
+      "diagnostic_donor_pbs_job_id": "1429164.mmaster02",
+      "recorded_saved_frame_healing_violations": 7887,
+      "minimum_temporal_damage_change": -0.0240127295255661,
+      "c01_diagnostic": "PREVIOUSLY_CONDITIONALLY_APPROVED",
+      "c01_release_correlation": "HND-C22R-C1C01-20261216-001",
+      "actual_c01_submission_status": "NOT_INDEPENDENTLY_OBSERVED"
+    },
+    "case2": {
+      "diagnostic_donor_pbs_job_id": "1429165.mmaster02",
+      "recorded_saved_frame_healing_violations": 11234,
+      "minimum_temporal_damage_change": -0.014732986688613892,
+      "c01_diagnostic": "CONDITIONALLY_APPROVED_BY_CURRENT_RESPONSE"
+    },
+    "case4": {
+      "diagnostic_pbs_job_id": "1429163.mmaster02",
+      "previously_reviewed_terminal_displacement_mm": 0.007746171671897173,
+      "previously_reviewed_force_drop_percent_approx": 96.1,
+      "previously_reviewed_broken_ligaments": 3,
+      "total_ligaments": 4,
+      "previously_reviewed_sampled_healing_violations": 1198,
+      "classification": "SUBSTANTIAL_BUT_INCOMPLETE_SINGLE_MESH_COMMITTED_COUPLING_PROGRESS"
+    },
+    "scientific_conclusions": [
+      "Full-field donor recovery has succeeded for both Case 1 and Case 2 at the level of the published extraction records.",
+      "Both fresh donors exhibit substantial temporal damage healing under the frozen unconstrained UEL.",
+      "The historical Case 2 audit reported 1805 violations and a minimum damage change near -0.00106394. The new record reports 11234 violations and a minimum change near -0.014733. Differences in mesh, sampling and analyzed loading history prevent treating these counts as a controlled quantitative deterioration comparison.",
+      "The recurrence of local healing across Cases 1, 2 and 4 supports the need for one shared operative irreversibility correction rather than separate benchmark-specific fixes.",
+      "The immediate Case 1 and Case 2 C01 diagnostics can establish whether the earlier Case 3 equilibrium reconstruction and Riks continuation improvements generalize to simpler geometries.",
+      "The present evidence does not establish that the shared workflow has eliminated damage healing, achieved operative primary-field transfer or completed a strictly qualified adaptive cycle.",
+      "Case 4's committed-coupling correction has already provided meaningful native propagation improvement, but its remaining ligament and irreversibility defects must not be concealed."
+    ]
+  },
+  "decision_b": {
+    "decision": "APPROVE",
+    "classification": "EXACT_LEVEL1_DIAGNOSTIC_PACKAGE_ACCEPTED_WITH_EXPLICIT_NUMERICAL_LIMITATIONS",
+    "manifest_integrity": "PASS_INDEPENDENT_BYTE_HASH_VERIFICATION",
+    "manifest_bound_files_verified": 5,
+    "manifest_bound_file_hash_mismatches": 0,
+    "donor_extraction_record_integrity": "PASS",
+    "strict_donor_admissibility": "FAIL_TEMPORAL_IRREVERSIBILITY",
+    "operative_nodal_state_initialization": "NOT_ESTABLISHED",
+    "causal_current_donor_mesh_generation": "NOT_ESTABLISHED",
+    "physical_method_c_acceptance": false,
+    "diagnostic_execution_approved": true,
+    "remaining_release_conditions": [
+      "Validate the current unique review transaction and confirm its allowance is unconsumed.",
+      "Refresh existing authenticated live technical preflight.",
+      "Authenticate the current remote staged files and matching native datacheck lineage.",
+      "Confirm exclusive current attempt identity and absence of an already consumed matching reservation.",
+      "Authenticate the existing dual-corridor receiver provenance and establish that the prescribed mesh does not violate the registered prohibition on future crack-path seeding.",
+      "Record why frame 47 was selected rather than the earlier retained threshold-crossing frame 44. If this is a retrospective selected-state experiment rather than a prospectively triggered remesh, label it accordingly.",
+      "Retain the controlled Level-1 history-initialized equilibrium reconstruction and continuation classification."
+    ]
+  },
+  "decision_a": {
+    "decision": "APPROVE",
+    "authorization": "GRANT",
+    "authorization_type": "CONDITIONAL_EXACT_SINGLE_JOB_RELEASE",
+    "operation_id": "METHOD_C_CASE2_LEVEL1_C01_HISTORY_INITIALIZED_CONTINUATION_DIAGNOSTIC_T1",
+    "correlation_id": "HND-C22R-C2C01-20261216-001",
+    "reviewed_commit": "75e3dd86ce8fb1349fa5c6dd2ab94eec4a5ed10f",
+    "authorized_job": {
+      "job_id": "PK_C2_L1_C01_REMESH_T1",
+      "job_kind": "SOLVE",
+      "execution_mode": "SOLVE",
+      "adapter": "mode1-qualified-batch-v2",
+      "scientific_scope": "MODE1",
+      "technical_stage": "C1-2",
+      "diagnostic_classification": "LEVEL1_DIAGNOSTIC_ONLY__NOT_STRICT_QUALIFICATION",
+      "manifest_path": "models/pandey_kumar_mode1/338_case2_l1_c01_remesh_exec/M1_C2_L1_C01_REMESH_T1_MANIFEST.json",
+      "manifest_sha256": "2F701C000DF02D397409B5046265C19B14AD088446AF15A64387C15DD8BA9806",
+      "input_sha256": "7263C0D0A2EE7D2F6227E976D7877A139F1358F0D1B14E25196F69C0E2632535",
+      "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "pbs_sha256": "0CA6939EB78653F26AC13B5D12229B161DC18496E610890D9C99F3C1A86E1B3A",
+      "guard_sha256": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+      "notification_helper_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+      "accepted_datacheck_dat_sha256": "0991D4613FEE81F22DACCAC5FE1FE13A334348EB65E7999076E779C309FFB984",
+      "command_sha256": "BCC0A6EF9C7B556E1FE2B81DB6BDB615CF7A0328A757C7F89A82376FAA832EF5",
+      "diagnostic_donor_pbs_job_id": "1429165.mmaster02",
+      "diagnostic_donor_record_sha256": "01938AD31037C6487D699EB8AAA1AE70B8B3EA784942E76242B156F4D5B9E7A0",
+      "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 4,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "mpi": false,
+      "smp": false,
+      "max_submissions": 1,
+      "automatic_retry": false
+    },
+    "submission_authorized": true,
+    "solve_authorized": true,
+    "datacheck_authorized": false,
+    "controller_deployment_authorized": false,
+    "new_pbs_submissions": 1,
+    "new_native_solves": 1,
+    "automatic_retries": 0,
+    "consumed_at_review": 0,
+    "remaining_at_review": 1,
+    "additional_independent_review_before_submission_required": false,
+    "authorization_scope": "One exact immutable prescribed-receiver diagnostic solve after successful causal-provenance verification and existing live technical checks. No strict physical continuation from an inadmissible donor, IRR-T12 bypass, additional adaptive cycle, source substitution, input modification or second submission is authorized."
+  },
+  "execution_authorization": {
+    "operation_id": "METHOD_C_CASE2_LEVEL1_C01_HISTORY_INITIALIZED_CONTINUATION_DIAGNOSTIC_T1",
+    "submission_authorized": true,
+    "solve_authorized": true,
+    "authorized_job_ids": [
+      "PK_C2_L1_C01_REMESH_T1"
+    ],
+    "maximum_new_pbs_submissions": 1,
+    "new_pbs_submissions": 1,
+    "max_submissions": 1,
+    "new_native_solves": 1,
+    "new_native_datachecks": 0,
+    "automatic_retries": 0,
+    "manual_retries": 0,
+    "production_uel_modifications": 0,
+    "controller_deployments": 0,
+    "new_physical_remesh_candidates": 0,
+    "new_certification_rounds": 0,
+    "authorized_remote_staging": "Exact approved manifest-bound artifacts only, through the existing guarded execution pathway where required.",
+    "resource_limits": {
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 4,
+      "internal_wall_limit_seconds": 14100,
+      "inactivity_limit_seconds": 7200,
+      "queue": "entry_imfdfkmq",
+      "execution": "SERIAL_ONLY"
+    },
+    "once_only_accounting": true,
+    "cumulative_pbs_cap": null,
+    "parallel_independent_execution_permitted": true,
+    "preserve_frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "preserve_protected_job": "1424916",
+    "preserve_policies": [
+      "H15",
+      "HOLD_AT_V3",
+      "F1852",
+      "Combined 1e-7 irreversibility tolerance",
+      "Registered force and energy acceptance definitions",
+      "Serial-only Abaqus UEL",
+      "Finite per-operation execution limits",
+      "Once-only accounting",
+      "One coordinator",
+      "Exactly one PAD consumer"
+    ],
+    "other_job_authorizations_unchanged": true,
+    "case1_c01_release_preserved": "HND-C22R-C1C01-20261216-001"
+  },
+  "acceptance_criteria": {
+    "technical_execution": [
+      "Exactly one authenticated PBS submission for PK_C2_L1_C01_REMESH_T1.",
+      "Record actual scheduler job ID, controller reservation, submission receipt and attempt identity.",
+      "Verify the launched manifest, input deck and frozen UEL identities.",
+      "Preserve chronological STA, MSG, DAT, LOG, ODB and available energy records.",
+      "Record actual terminal solver exit status and any watchdog termination reason."
+    ],
+    "fixed_load_hold": [
+      "Authenticate the terminal Step-1-Hold equilibrium at donor displacement approximately 0.00735 mm.",
+      "Recompute force continuity directly from donor RF2=0.7034741044044495 kN and actual receiver RF2.",
+      "Apply the unchanged absolute relative force-continuity limit of 5 percent.",
+      "Use the acceptable force interval 0.668300399184227 to 0.738647809624672 kN.",
+      "Record reaction-force balance, accepted increments, rejected attempts, cutbacks, raw damage changes and history provenance.",
+      "Compare elastic, fracture and total energy under the registered definitions wherever authentic comparable evidence exists; otherwise mark the corresponding energy assessment unverified.",
+      "Separate changes caused by state projection and transfer from those caused by native fixed-load reconstruction.",
+      "If the hold fails the force-continuity gate, classify any subsequent forward step as failed-transition diagnostic evidence rather than accepted Method C continuation."
+    ],
+    "forward_propagation": [
+      "Measure actual accepted U2 and RF2 beyond the donor state.",
+      "Record accepted increments, rejected attempts, arc-length behavior and LPF where available.",
+      "Measure connected crack extension and deflection toward the off-axis hole using authentic damage fields.",
+      "Distinguish crack growth occurring during the hold from growth during subsequent Riks advancement.",
+      "Track cumulative crack length, crack-hole interaction and subsequent ligament progression.",
+      "Record raw damage extrema, temporal GP healing and available spatial cross-mesh comparisons against the unchanged registered tolerances.",
+      "Compare healing by wake, process zone and bulk where these classifications are reproducible.",
+      "Compare against the historical Case 2 healing audit using equivalent sampling, spatial regions and loading intervals wherever possible.",
+      "Retain TRIAL_PROXY history provenance wherever committed history is not authenticated.",
+      "Assess whether Riks continuation passes the historical displacement-controlled convergence barrier without treating different solver paths as automatically equivalent.",
+      "Do not represent 0.010 mm as an achieved terminal displacement without native evidence.",
+      "Compare available results with the historical Case 2 adaptive campaign and partial fixed-mesh reference at matched displacements."
+    ],
+    "classification_rules": {
+      "successful_level1_diagnostic": "Authenticated native execution establishes acceptable fixed-load force continuity and measurable forward crack propagation on the prescribed receiver, with all numerical limitations disclosed.",
+      "useful_partial_diagnostic": "Authentic hold or forward evidence is recovered, but one or more diagnostic objectives remain incomplete.",
+      "failed_hold_diagnostic": "Fixed-load force discontinuity exceeds the registered limit, the hold does not converge, or authentic equilibrium evidence is unavailable.",
+      "strict_physical_transition_accepted": "NOT_ESTABLISHED_BY_THIS_OPERATION",
+      "complete_fracture_accepted": "REQUIRES_SEPARATE_AUTHENTIC_FORCE_AND_CONNECTIVITY_EVIDENCE",
+      "next_physical_cycle_automatically_authorized": false
+    }
+  },
+  "gaps": [
+    {
+      "id": "C2C01-G01",
+      "severity": "LIVE_EXECUTION_CONDITION",
+      "description": "The recorded technical preflight does not establish current scheduler, reservation or remote artifact state.",
+      "closure": "Refresh the existing authenticated preflight before submission. No new scientific review is required for a passing refresh."
+    },
+    {
+      "id": "C2C01-G02",
+      "severity": "BLOCKING_STRICT_PHYSICAL_ACCEPTANCE",
+      "description": "The new Case 2 donor contains 11234 recorded temporal GP healing violations and a minimum damage change of approximately -0.014733.",
+      "disposition": "Permitted only as explicitly controlled diagnostic evidence. Reuse the shared operative irreversibility correction to establish future strict donor admissibility."
+    },
+    {
+      "id": "C2C01-G03",
+      "severity": "SCIENTIFIC_LIMITATION",
+      "description": "The assembled deck does not establish operative initialization of the transferred interior nodal displacement and phase-field degrees of freedom.",
+      "disposition": "Classify the experiment as history-initialized equilibrium reconstruction rather than exact primary-field transfer."
+    },
+    {
+      "id": "C2C01-G04",
+      "severity": "BLOCKING_CAUSAL_PROVENANCE_CONDITION",
+      "description": "The existing dual-corridor receiver includes a secondary refined region ahead of the initial crack. Its causal generation from the selected donor has not been demonstrated.",
+      "closure": "Inspect the original mesh-generation inputs and provenance. Submission requires positive evidence that prohibited future crack-path seeding was not used. If this condition cannot be established, preserve the unconsumed allowance and prepare one genuinely causal alternative for separate review."
+    },
+    {
+      "id": "C2C01-G05",
+      "severity": "SCIENTIFIC_LIMITATION",
+      "description": "The selected donor frame 47 is later than the earliest reported retained damage-threshold crossing at frame 44.",
+      "closure": "Record the actual selection rationale or explicitly label the experiment as retrospective selected-state reconstruction. Do not claim first-trigger adaptive behavior."
+    },
+    {
+      "id": "C2C01-G06",
+      "severity": "SCIENTIFIC_LIMITATION",
+      "description": "The submitted two-step deck advances automatically after a converged hold without an independent native force-continuity interlock.",
+      "disposition": "Permitted for this controlled diagnostic only. Failure of the hold acceptance gate invalidates subsequent forward evidence as accepted physical continuation."
+    },
+    {
+      "id": "C2C01-G07",
+      "severity": "SCIENTIFIC_LIMITATION",
+      "description": "The approximately 33.98 percent reduction between donor GP peak damage and receiver projected nodal peak indicates substantial representation or transfer smoothing.",
+      "closure": "Quantify the separate projection, interpolation and element-averaging contributions. Do not interpret a later recovery of global maximum damage as proof of irreversibility."
+    },
+    {
+      "id": "C2C01-G08",
+      "severity": "EVIDENCE_LIMITATION",
+      "description": "Raw remote ODB and DAT files, live scheduler records and native solver execution were not independently accessed by this reviewer.",
+      "closure": "Preserve authenticated controller checks and terminal artifact extraction. Repository byte verification must not be relabeled direct native execution verification."
+    }
+  ],
+  "instruction": "EXECUTE the exact approved Case 2 Level-1 diagnostic immediately once the existing live technical gates and the explicit dual-corridor causal-provenance condition pass. Do not wait for Case 1 completion or Case 3 C07. No additional review is required for the identical approved diagnostic package after these conditions are established. Continue the independent Case 4 late-ligament diagnosis and shared numerical correction workstreams.",
+  "next_instruction_to_antigravity": "Immediately execute METHOD_C_CASE2_LEVEL1_C01_HISTORY_INITIALIZED_CONTINUATION_DIAGNOSTIC_T1 through the existing coordinator and single PAD consumer. Register the exact single-job allowance for PK_C2_L1_C01_REMESH_T1 with consumed=0 and maximum=1. Authenticate manifest 2F701C00 and its five independently verified manifest-bound files, the accepted input-bound datacheck 0991D461 and donor record 01938AD3. Perform one narrow existing-evidence check of the historical dual-corridor receiver provenance and the frame-47 selection rationale. Pay particular attention to the secondary refinement band at x=0.72-0.85 mm and y=0.58-0.72 mm. Selecting the damage-envelope driver alone is not causal mesh-generation evidence. If prohibited future crack-path seeding is present or its exclusion cannot be established, refuse submission, preserve the unconsumed allowance and route one scientifically justified causal alternative for separate review. Otherwise record the prescribed-receiver diagnostic limitations without modifying the approved artifact bytes, refresh VerifyOnly and the existing authenticated live preflight, confirm exclusive attempt identity and submit once through scripts/hpc/Invoke-Mode1Execution.ps1. Do not request another review for this identical approved package after its conditions pass. Do not repeat a valid matching datacheck. Capture the actual PBS job ID and reservation receipt and consume the allowance exactly once. Reconcile the separately approved Case 1 C01 diagnostic and execute it independently if outstanding and its conditions pass. Cases 1 and 2 may run concurrently under their distinct allowances. On each terminal result, harvest immediately without waiting for the other. For Case 2, calculate force continuity against donor RF2=0.7034741044044495 kN, separately measure hold-stage and Riks-stage crack progression, and quantify damage smoothing, local healing, history and energy behavior. Use the existing chronological fix register to identify which FIX-01 through FIX-07 improvements are actually exercised in native execution, which exist only as offline calculations, and which defects remain. Prepare a single comparative Case 1 and Case 2 C01 results matrix using matched numerical definitions rather than independent case-specific implementations. If either diagnostic fails, recover the exact failure mechanism before proposing another run. If it succeeds diagnostically, prepare the next causal transition only from its authenticated donor evidence and under a separately applicable bounded review. Do not automatically proceed to C02 or assume five historical cycles guarantee completion. Continue the previously bounded Case 4 late-ligament investigation, B45K recovery, RC03 correction and shared operative irreversibility work independently. Prioritize reuse of the common numerical operators because the fresh Case 1, Case 2 and Case 4 evidence now demonstrates recurring healing across multiple benchmarks. Do not reduce the 1e-7 tolerance or substitute global maximum damage for spatial irreversibility. Preserve frozen CE8D5EDC, H15, HOLD_AT_V3, F1852, protected job 1424916 and all historical transaction records. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the Case 3 history-initialized fixed-load reconstruction and Riks continuation workflow achieves acceptable force continuity and connected crack deflection on the Case 2 prescribed receiver remains experimentally unresolved. The new Case 2 donor has substantial temporal healing, the receiver projected damage peak is reduced, and causal dual-corridor provenance and operative primary-field initialization are not established.",
+    "expected_numerical_result": "One authenticated Case 2 C01 diagnostic PBS submission after successful causal-provenance and live controller checks, followed by measured hold force continuity, Riks crack propagation, temporal healing, energy behavior and computational costs. Execute the independently approved Case 1 diagnostic concurrently where permitted, compare both benchmarks against their historical results and reuse shared corrections without weakening strict physical acceptance requirements.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
