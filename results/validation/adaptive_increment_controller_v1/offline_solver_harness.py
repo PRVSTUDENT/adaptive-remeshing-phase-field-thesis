@@ -3,8 +3,9 @@
 
 Provides two clearly separated backends (closing GAP-01 & GAP-02):
 1. RealStaggeredCase1Backend: genuine staggered alternating-minimization mixed Q4/T3
-   phase-field solver using EXP_V5_R1 centroid degradation, Miehe spectral driving
-   energy POS_M, active-set obstacle-constrained phase KKT, independent residuals,
+   phase-field solver matching EXP_V5_R1 centroid-averaged isotropic degradation,
+   hybrid volumetric-trace positive driving energy POS_M (f42 lines 1122/1413),
+   active-set obstacle-constrained phase KKT, independent residuals,
    actual integrated energies, and unmodified sparse FIX-13 fixed-load re-equilibration
    (ZERO force/energy rescaling, ZERO prescribed future crack path).
 2. SyntheticControllerExerciseBackend (legacy alias CalibratedCase1OfflineBackend):
@@ -13,9 +14,12 @@ Provides two clearly separated backends (closing GAP-01 & GAP-02):
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 from pathlib import Path
 import sys
+import time
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import numpy as np
@@ -400,7 +404,12 @@ class _VectorizedMeshPhysics:
         return u_full, mech_res, rf2_top, rf2_bot, e_el, K_sp
 
     def compute_exp5r1_pos_m(self, u_full: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
-        """Compute exact EXP_V5_R1 Miehe spectral tensile energy POS_M on all Q4 & T3 Gauss points."""
+        """Compute exact EXP_V5_R1 hybrid volumetric-trace positive driving energy POS_M (lines 1122 & 1413).
+
+        Note (R1-GAP-09): this matches f42_mixed_uel_committed_obstacle_exp_v5_r1.for verbatim
+        (volumetric trace gated positive + full quadratic strain shear/deviatoric contraction)
+        paired with centroid-averaged isotropic degradation; it is NOT a spectral split.
+        """
         if len(self.q4_eids):
             ue_q4 = u_full[self.q4_udofs]  # (n_q4, 8)
             eps_q4 = np.einsum("ekij,ej->eki", self.B_q4, ue_q4)  # (n_q4, 4, 3)
@@ -475,6 +484,99 @@ class _VectorizedMeshPhysics:
             efrac += float(np.sum(self.area_t3 * GC * (0.5 * (dp3 ** 2) / L0 + 0.5 * L0 * np.sum(gd3 ** 2, axis=1))))
         return d_full, float(kkt_max), efrac
 
+    def eval_phase_kkt_and_efrac(
+        self, h_q4: np.ndarray, h_t3: np.ndarray, lb_full: np.ndarray, ub_full: np.ndarray, d_eval: np.ndarray
+    ) -> Tuple[float, float]:
+        """Reassemble phase operator at fixed (h, lb, ub) and evaluate exact KKT stationarity residual & E_frac on d_eval."""
+        kd_q4 = self.kd_const_q4.copy()
+        fe_q4 = np.zeros((len(self.q4_eids), 4), dtype=float)
+        for kpt in range(4):
+            wh = 2.0 * self.dJ_q4[:, kpt] * h_q4[:, kpt]
+            NN = np.outer(self.N_q4[kpt], self.N_q4[kpt])
+            kd_q4 += wh[:, None, None] * NN[None, :, :]
+            fe_q4 += wh[:, None] * self.N_q4[kpt][None, :]
+        if len(self.t3_eids):
+            wh3 = 2.0 * self.area_t3 * h_t3
+            NN3 = np.outer(self.N_t3, self.N_t3)
+            kd_t3 = self.kd_const_t3 + wh3[:, None, None] * NN3[None, :, :]
+            fe_t3 = wh3[:, None] * self.N_t3[None, :]
+        else:
+            kd_t3 = np.zeros((0, 3, 3), dtype=float)
+            fe_t3 = np.zeros((0, 3), dtype=float)
+        rows = np.concatenate([self.p_rows_q4, self.p_rows_t3])
+        cols = np.concatenate([self.p_cols_q4, self.p_cols_t3])
+        vals = np.concatenate([kd_q4.ravel(), kd_t3.ravel()])
+        Kd = sparse.coo_matrix((vals, (rows, cols)), shape=(self.nn, self.nn)).tocsr()
+        fd = np.zeros(self.nn, dtype=float)
+        np.add.at(fd, self.q4_pdofs, fe_q4)
+        if len(self.t3_eids):
+            np.add.at(fd, self.t3_pdofs, fe_t3)
+        Kd_red = (self.T_d.T @ Kd @ self.T_d).tocsc()
+        fd_red = self.T_d.T @ fd
+        lb_red = np.array([lb_full[i] for i in self.indep_d], dtype=float)
+        ub_red = np.array([ub_full[i] for i in self.indep_d], dtype=float)
+        d_red = np.array([d_eval[i] for i in self.indep_d], dtype=float)
+        res = Kd_red @ d_red - fd_red
+        kkt_err = np.zeros_like(d_red)
+        for idx in range(len(d_red)):
+            at_lb = d_red[idx] <= lb_red[idx] + 1e-12
+            at_ub = d_red[idx] >= ub_red[idx] - 1e-12
+            if at_lb and not at_ub:
+                kkt_err[idx] = max(0.0, -res[idx])
+            elif at_ub and not at_lb:
+                kkt_err[idx] = max(0.0, res[idx])
+            else:
+                kkt_err[idx] = abs(res[idx])
+            kkt_err[idx] = max(kkt_err[idx], max(0.0, lb_red[idx] - d_red[idx]), max(0.0, d_red[idx] - ub_red[idx]))
+        efrac = 0.0
+        if len(self.q4_eids):
+            dl_q4 = d_eval[self.q4_pdofs]
+            for kpt in range(4):
+                dp = dl_q4 @ self.N_q4[kpt]
+                gd = np.einsum("eci,ei->ec", self.dNxy_q4[:, kpt], dl_q4)
+                efrac += float(np.sum(self.dJ_q4[:, kpt] * GC * (0.5 * (dp ** 2) / L0 + 0.5 * L0 * np.sum(gd ** 2, axis=1))))
+        if len(self.t3_eids):
+            dl_t3 = d_eval[self.t3_pdofs]
+            dp3 = dl_t3 @ self.N_t3
+            gd3 = np.einsum("eci,ei->ec", self.dNxy_t3, dl_t3)
+            efrac += float(np.sum(self.area_t3 * GC * (0.5 * (dp3 ** 2) / L0 + 0.5 * L0 * np.sum(gd3 ** 2, axis=1))))
+        return float(np.max(kkt_err)) if len(kkt_err) else 0.0, float(efrac)
+
+    def eval_mech_from_state(self, u_full: np.ndarray, d_full: np.ndarray) -> Tuple[float, float, float, float]:
+        """Reassemble mechanical residual, reactions, and elastic energy at fixed (u_full, d_full)."""
+        deg_q4 = (1.0 - np.mean(d_full[self.q4_pdofs], axis=1)) ** 2 + K_RES if len(self.q4_eids) else np.zeros(0)
+        deg_t3 = (1.0 - np.mean(d_full[self.t3_pdofs], axis=1)) ** 2 + K_RES if len(self.t3_eids) else np.zeros(0)
+        rows = np.concatenate([self.u_rows_q4, self.u_rows_t3])
+        cols = np.concatenate([self.u_cols_q4, self.u_cols_t3])
+        vals = np.concatenate([
+            (self.ke0_q4 * deg_q4[:, None, None]).ravel(),
+            (self.ke0_t3 * deg_t3[:, None, None]).ravel(),
+        ])
+        K_sp = sparse.coo_matrix((vals, (rows, cols)), shape=(2 * self.nn, 2 * self.nn)).tocsr()
+        indep_idx_map = {d: i for i, d in enumerate(self.indep_u)}
+        dir_set = set()
+        for n in self.mesh.n_bottom:
+            dy = 2 * (n - 1) + 1
+            if dy in indep_idx_map:
+                dir_set.add(indep_idx_map[dy])
+        for n in self.mesh.n_pin:
+            dx = 2 * (n - 1)
+            if dx in indep_idx_map:
+                dir_set.add(indep_idx_map[dx])
+        for n in self.mesh.n_top:
+            for comp in (0, 1):
+                dg = 2 * (n - 1) + comp
+                if dg in indep_idx_map:
+                    dir_set.add(indep_idx_map[dg])
+        free_u = [i for i in range(len(self.indep_u)) if i not in dir_set]
+        f_full = K_sp @ u_full
+        f_red = self.T_u.T @ f_full
+        mech_res = float(np.max(np.abs(f_red[free_u]))) if free_u else 0.0
+        rf2_top = float(sum(f_full[2 * (n - 1) + 1] for n in self.mesh.n_top))
+        rf2_bot = float(sum(f_full[2 * (n - 1) + 1] for n in self.mesh.n_bottom))
+        e_el = float(0.5 * (u_full @ f_full))
+        return mech_res, rf2_top, rf2_bot, e_el
+
 
 class RealStaggeredCase1Backend:
     """Genuine unmodified sparse staggered mixed Q4/T3 phase-field solver (closes GAP-01 & GAP-02).
@@ -490,12 +592,33 @@ class RealStaggeredCase1Backend:
         self.stag_tol = stag_tol
         self.max_stag_per_inc = max_stag_per_inc
         self.max_internal_cutbacks = max_internal_cutbacks
-        self._cache: Dict[Tuple[int, int, int, int], _VectorizedMeshPhysics] = {}
+        self._cache: Dict[str, _VectorizedMeshPhysics] = {}
+
+    @staticmethod
+    def _mesh_assembly_digest(mesh: aic.MeshModel) -> str:
+        """Complete assembly-relevant digest over coordinates, Q4/T3 connectivity, BCs, MPCs, and material constants (R1-GAP-07)."""
+        h = hashlib.sha256()
+        payload = [
+            E_GPA, NU, GC, L0, K_RES,
+            sorted(int(x) for x in mesh.n_top),
+            sorted(int(x) for x in mesh.n_bottom),
+            sorted(int(x) for x in mesh.n_pin),
+            [(int(n), float(mesh.nodes[n][0]), float(mesh.nodes[n][1])) for n in sorted(mesh.nodes)],
+            [(int(e), [int(x) for x in mesh.quads[e]]) for e in sorted(mesh.quads)],
+            [(int(e), [int(x) for x in mesh.tris[e]]) for e in sorted(mesh.tris)],
+            [
+                [int(t[0]), int(t[1]), int(t[2]), [int(d) for d in t[3]]] if len(t) == 4
+                else [int(t[0]), int(t[1]), int(t[2]), [1, 2, 3]]
+                for t in mesh.hanging_ties
+            ],
+        ]
+        h.update(json.dumps(payload, separators=(",", ":")).encode("utf-8"))
+        return h.hexdigest()
 
     def _get_phys(self, mesh: aic.MeshModel) -> _VectorizedMeshPhysics:
-        key = (len(mesh.nodes), len(mesh.quads), len(mesh.tris), len(mesh.hanging_ties))
+        key = self._mesh_assembly_digest(mesh)
         phys = self._cache.get(key)
-        if phys is None or phys.mesh.nodes != mesh.nodes or phys.mesh.quads != mesh.quads:
+        if phys is None:
             phys = _VectorizedMeshPhysics(mesh)
             self._cache[key] = phys
         return phys
@@ -517,31 +640,77 @@ class RealStaggeredCase1Backend:
         ub_init: np.ndarray,
         h_q4_comm: np.ndarray,
         h_t3_comm: np.ndarray,
-    ) -> Tuple[bool, np.ndarray, np.ndarray, np.ndarray, np.ndarray, float, float, float, float, float, float, int]:
+        record_trace: bool = False,
+    ) -> Tuple[bool, np.ndarray, np.ndarray, np.ndarray, np.ndarray, float, float, float, float, float, float, int, List[Dict[str, Any]]]:
+        """Staggered solver enforcing coupled consistency on the FINAL returned (u, d, H) tuple (R1-GAP-01)."""
         d_curr = d_init.copy()
-        h_q4_trial = h_q4_comm.copy()
-        h_t3_trial = h_t3_comm.copy()
+        h_q4_fin = h_q4_comm.copy()
+        h_t3_fin = h_t3_comm.copy()
         u_full = np.zeros(2 * phys.nn, dtype=float)
         mech_res = float("inf")
         kkt_res = float("inf")
         rf2_top = rf2_bot = e_el = e_frac = 0.0
         converged = False
         iters_done = 0
+        trace: List[Dict[str, Any]] = []
         for it in range(1, self.max_stag_per_inc + 1):
             iters_done = it
             u_full, mech_res, rf2_top, rf2_bot, e_el, _ = phys.solve_mech(d_curr, u2_mm)
             pos_q4, pos_t3 = phys.compute_exp5r1_pos_m(u_full)
             h_q4_trial = np.maximum(h_q4_comm, pos_q4)
             h_t3_trial = np.maximum(h_t3_comm, pos_t3)
-            d_next, kkt_res, e_frac = phys.solve_phase(h_q4_trial, h_t3_trial, lb_init, ub_init, d_warm=d_curr)
+            d_next, kkt_pre, e_frac = phys.solve_phase(h_q4_trial, h_t3_trial, lb_init, ub_init, d_warm=d_curr)
             diff = float(np.max(np.abs(d_next - d_curr)))
             d_curr = d_next
-            if diff <= self.stag_tol:
-                # Re-solve mechanics once at final d_curr so mech_res matches returned (u_full, d_curr)
-                u_full, mech_res, rf2_top, rf2_bot, e_el, _ = phys.solve_mech(d_curr, u2_mm)
+            # Reconstruct mechanics at d_curr, then ALWAYS recompute H_fin and phase KKT at returned (u_full, d_curr)
+            u_full, mech_res, rf2_top, rf2_bot, e_el, _ = phys.solve_mech(d_curr, u2_mm)
+            pos_q4_fin, pos_t3_fin = phys.compute_exp5r1_pos_m(u_full)
+            h_q4_fin = np.maximum(h_q4_comm, pos_q4_fin)
+            h_t3_fin = np.maximum(h_t3_comm, pos_t3_fin)
+            kkt_res, e_frac = phys.eval_phase_kkt_and_efrac(h_q4_fin, h_t3_fin, lb_init, ub_init, d_curr)
+            if record_trace:
+                trace.append({
+                    "stag_iter": it,
+                    "max_dd_update": diff,
+                    "d_max": float(np.max(d_curr)),
+                    "rf2_kN": float(rf2_top),
+                    "e_el_kNmm": float(e_el),
+                    "e_frac_kNmm": float(e_frac),
+                    "mech_res_kN": float(mech_res),
+                    "kkt_pre_kNmm": float(kkt_pre),
+                    "kkt_final_consistent_kNmm": float(kkt_res),
+                })
+            if (
+                diff <= self.stag_tol
+                and mech_res <= aic.TOL_MECH_KN
+                and kkt_res <= aic.TOL_KKT_KNMM
+            ):
                 converged = True
                 break
-        return converged, u_full, d_curr, h_q4_trial, h_t3_trial, mech_res, kkt_res, rf2_top, rf2_bot, e_el, e_frac, iters_done
+        return converged, u_full, d_curr, h_q4_fin, h_t3_fin, mech_res, kkt_res, rf2_top, rf2_bot, e_el, e_frac, iters_done, trace
+
+    def _pack_fields(
+        self,
+        phys: _VectorizedMeshPhysics,
+        u_full: np.ndarray,
+        d_full: np.ndarray,
+        h_q4: np.ndarray,
+        h_t3: np.ndarray,
+    ) -> Tuple[Dict[int, Tuple[float, float]], Dict[int, float], Dict[int, float], Dict[Tuple[int, int], float]]:
+        u_disp = {n: (float(u_full[2 * (n - 1)]), float(u_full[2 * (n - 1) + 1])) for n in range(1, phys.nn + 1)}
+        d_node = {n: float(d_full[n - 1]) for n in range(1, phys.nn + 1)}
+        d_elem: Dict[int, float] = {}
+        for idx, eid in enumerate(phys.q4_eids):
+            d_elem[eid] = float(np.mean(d_full[phys.q4_pdofs[idx]]))
+        for idx, eid in enumerate(phys.t3_eids):
+            d_elem[eid] = float(np.mean(d_full[phys.t3_pdofs[idx]]))
+        gp_h: Dict[Tuple[int, int], float] = {}
+        for idx, eid in enumerate(phys.q4_eids):
+            for g in range(4):
+                gp_h[(eid, g + 1)] = float(h_q4[idx, g])
+        for idx, eid in enumerate(phys.t3_eids):
+            gp_h[(eid, 1)] = float(h_t3[idx])
+        return u_disp, d_node, d_elem, gp_h
 
     def _pack_result(
         self,
@@ -561,22 +730,15 @@ class RealStaggeredCase1Backend:
         total_iters: int,
         max_iters: int,
         cutbacks: int,
+        substep_records: Optional[List[Dict[str, Any]]] = None,
+        attempted_substep_count: Optional[int] = None,
+        converged: bool = True,
+        failure_reason: Optional[str] = None,
+        failure_diagnostics: Optional[Dict[str, Any]] = None,
     ) -> aic.TrialStepResult:
-        u_disp = {n: (float(u_full[2 * (n - 1)]), float(u_full[2 * (n - 1) + 1])) for n in range(1, phys.nn + 1)}
-        d_node = {n: float(d_full[n - 1]) for n in range(1, phys.nn + 1)}
-        d_elem: Dict[int, float] = {}
-        for idx, eid in enumerate(phys.q4_eids):
-            d_elem[eid] = float(np.mean(d_full[phys.q4_pdofs[idx]]))
-        for idx, eid in enumerate(phys.t3_eids):
-            d_elem[eid] = float(np.mean(d_full[phys.t3_pdofs[idx]]))
-        gp_h: Dict[Tuple[int, int], float] = {}
-        for idx, eid in enumerate(phys.q4_eids):
-            for g in range(4):
-                gp_h[(eid, g + 1)] = float(h_q4[idx, g])
-        for idx, eid in enumerate(phys.t3_eids):
-            gp_h[(eid, 1)] = float(h_t3[idx])
+        u_disp, d_node, d_elem, gp_h = self._pack_fields(phys, u_full, d_full, h_q4, h_t3)
         return aic.TrialStepResult(
-            converged=True,
+            converged=converged,
             u_ext_mm=float(u2_mm),
             u_disp=u_disp,
             d_node=d_node,
@@ -593,6 +755,10 @@ class RealStaggeredCase1Backend:
             internal_iters=total_iters,
             max_internal_iters_per_inc=max_iters,
             internal_cutbacks=cutbacks,
+            failure_reason=failure_reason,
+            substep_records=list(substep_records or []),
+            attempted_substep_count=attempted_substep_count,
+            failure_diagnostics=failure_diagnostics,
         )
 
     def solve_load_advance(self, committed_copy: aic.CommittedState, u_next_mm: float) -> aic.TrialStepResult:
@@ -605,6 +771,9 @@ class RealStaggeredCase1Backend:
         cutbacks = 0
         total_iters = 0
         max_iters_inc = 0
+        all_substep_records: List[Dict[str, Any]] = []
+        last_trace: List[Dict[str, Any]] = []
+        last_attempt = (np.zeros(2 * phys.nn), d0.copy(), hq0.copy(), ht0.copy(), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
         while True:
             ok_all = True
             d_c = d0.copy()
@@ -613,11 +782,34 @@ class RealStaggeredCase1Backend:
             ht_c = ht0.copy()
             u_full = np.zeros(2 * phys.nn, dtype=float)
             m_res = k_res = rf_t = rf_b = e_el = e_fr = 0.0
+            pass_records: List[Dict[str, Any]] = []
             for j in range(1, n_sub + 1):
+                t_sub0 = time.perf_counter()
                 u_j = u_start + (du_total * j) / n_sub if j < n_sub else u_next_mm
-                conv, u_full, d_n, hq_n, ht_n, m_res, k_res, rf_t, rf_b, e_el, e_fr, iters = self._solve_single_staggered_step(
-                    phys, u_j, d_c, lb_c, ub0, hq_c, ht_c
+                conv, u_full, d_n, hq_n, ht_n, m_res, k_res, rf_t, rf_b, e_el, e_fr, iters, tr_j = self._solve_single_staggered_step(
+                    phys, u_j, d_c, lb_c, ub0, hq_c, ht_c, record_trace=(n_sub == 1 or cutbacks == self.max_internal_cutbacks)
                 )
+                dt_sub = time.perf_counter() - t_sub0
+                last_trace = tr_j
+                last_attempt = (u_full.copy(), d_n.copy(), hq_n.copy(), ht_n.copy(), m_res, k_res, rf_t, rf_b, e_el, e_fr)
+                rec = {
+                    "cutback_pass": cutbacks,
+                    "n_sub": n_sub,
+                    "substep_index": j,
+                    "u_mm": float(u_j),
+                    "iters": int(iters),
+                    "accepted": bool(conv),
+                    "rf2_kN": float(rf_t),
+                    "rf2_bot_kN": float(rf_b),
+                    "e_elastic_kNmm": float(e_el),
+                    "e_fracture_kNmm": float(e_fr),
+                    "mech_free_res_kN": float(m_res),
+                    "phase_kkt_res_kNmm": float(k_res),
+                    "d_max": float(np.max(d_n)),
+                    "wall_time_s": float(dt_sub),
+                }
+                pass_records.append(rec)
+                all_substep_records.append(rec)
                 total_iters += iters
                 max_iters_inc = max(max_iters_inc, iters)
                 if not conv:
@@ -631,49 +823,90 @@ class RealStaggeredCase1Backend:
                 return self._pack_result(
                     phys, u_next_mm, u_full, d_c, hq_c, ht_c, m_res, k_res, rf_t, rf_b, e_el, e_fr,
                     n_incs=n_sub, total_iters=total_iters, max_iters=max_iters_inc, cutbacks=cutbacks,
+                    substep_records=all_substep_records, attempted_substep_count=len(all_substep_records),
                 )
             cutbacks += 1
             if cutbacks > self.max_internal_cutbacks:
-                return aic.TrialStepResult(
+                lu, ld, lhq, lht, lm, lk, lrft, lrfb, leel, lefr = last_attempt
+                return self._pack_result(
+                    phys, u_next_mm, lu, ld, lhq, lht, lm, lk, lrft, lrfb, leel, lefr,
+                    n_incs=n_sub, total_iters=total_iters, max_iters=max_iters_inc, cutbacks=cutbacks,
+                    substep_records=all_substep_records, attempted_substep_count=len(all_substep_records),
                     converged=False,
-                    u_ext_mm=float(u_next_mm),
-                    u_disp={}, d_node={}, d_elem={}, gp_h={},
-                    rf2_kN=0.0, rf2_top_kN=0.0, rf2_bot_kN=0.0,
-                    e_elastic_kNmm=0.0, e_fracture_kNmm=0.0,
-                    mech_free_res_kN=float(m_res), phase_kkt_res_kNmm=float(k_res),
-                    internal_increments=n_sub, internal_iters=total_iters,
-                    max_internal_iters_per_inc=max_iters_inc, internal_cutbacks=cutbacks,
                     failure_reason=f"STAGGERED_SUBSTEP_CONVERGENCE_FAILED_AT_CUTBACK_{cutbacks}",
+                    failure_diagnostics={"last_iteration_trace": last_trace[-10:]},
                 )
             n_sub *= 2
 
-    def solve_fixed_load_reequilibration(self, transferred_copy: aic.CommittedState) -> aic.TrialStepResult:
+    def solve_fixed_load_reequilibration(self, transferred_copy: aic.CommittedState, record_trace: bool = True) -> aic.TrialStepResult:
         """Execute unmodified sparse Q4/T3 staggered re-equilibration at fixed displacement (no rescaling)."""
         phys = self._get_phys(transferred_copy.mesh)
         d0, lb0, ub0, hq0, ht0 = self._extract_state_vectors(transferred_copy, phys)
-        conv, u_full, d_n, hq_n, ht_n, m_res, k_res, rf_t, rf_b, e_el, e_fr, iters = self._solve_single_staggered_step(
-            phys, transferred_copy.u_ext_mm, d0, lb0, ub0, hq0, ht0
+        t0 = time.perf_counter()
+        conv, u_full, d_n, hq_n, ht_n, m_res, k_res, rf_t, rf_b, e_el, e_fr, iters, trace = self._solve_single_staggered_step(
+            phys, transferred_copy.u_ext_mm, d0, lb0, ub0, hq0, ht0, record_trace=record_trace
         )
-        if not conv:
-            return aic.TrialStepResult(
-                converged=False,
-                u_ext_mm=float(transferred_copy.u_ext_mm),
-                u_disp={}, d_node={}, d_elem={}, gp_h={},
-                rf2_kN=0.0, rf2_top_kN=0.0, rf2_bot_kN=0.0,
-                e_elastic_kNmm=0.0, e_fracture_kNmm=0.0,
-                mech_free_res_kN=float(m_res), phase_kkt_res_kNmm=float(k_res),
-                internal_increments=1, internal_iters=iters,
-                max_internal_iters_per_inc=iters, internal_cutbacks=0,
-                failure_reason="STAGGERED_REEQ_DID_NOT_CONVERGE",
-            )
+        dt = time.perf_counter() - t0
+        subrec = [{
+            "cutback_pass": 0,
+            "n_sub": 1,
+            "substep_index": 1,
+            "u_mm": float(transferred_copy.u_ext_mm),
+            "iters": int(iters),
+            "accepted": bool(conv),
+            "rf2_kN": float(rf_t),
+            "rf2_bot_kN": float(rf_b),
+            "e_elastic_kNmm": float(e_el),
+            "e_fracture_kNmm": float(e_fr),
+            "mech_free_res_kN": float(m_res),
+            "phase_kkt_res_kNmm": float(k_res),
+            "d_max": float(np.max(d_n)),
+            "wall_time_s": float(dt),
+        }]
         return self._pack_result(
             phys, transferred_copy.u_ext_mm, u_full, d_n, hq_n, ht_n, m_res, k_res, rf_t, rf_b, e_el, e_fr,
             n_incs=1, total_iters=iters, max_iters=iters, cutbacks=0,
+            substep_records=subrec, attempted_substep_count=1,
+            converged=conv,
+            failure_reason=None if conv else "STAGGERED_REEQ_DID_NOT_CONVERGE",
+            failure_diagnostics={"iteration_trace": trace} if not conv or record_trace else None,
         )
 
 
-def load_case1_causal_virgin_donor(u0_mm: float = 0.008850, n_ramp_steps: int = 8) -> aic.CommittedState:
-    """Solve Case 1 mesh causally from virgin d=0, H=0 via RealStaggeredCase1Backend (zero prescribed seed)."""
+def verify_state_coupled_equilibrium(state: aic.CommittedState, backend: Optional[RealStaggeredCase1Backend] = None) -> Dict[str, Any]:
+    """Independently reassemble (u, d, H) on state's own mesh and verify final coupled stationarity & H >= POS_M (R1-GAP-01)."""
+    state.validate_state_integrity()
+    be = backend or RealStaggeredCase1Backend()
+    phys = be._get_phys(state.mesh)
+    u_full = np.zeros(2 * phys.nn, dtype=float)
+    for n in range(1, phys.nn + 1):
+        u_full[2 * (n - 1)], u_full[2 * (n - 1) + 1] = state.u_disp[n]
+    d_full, lb_full, ub_full, h_q4, h_t3 = be._extract_state_vectors(state, phys)
+    mech_res, rf_top, rf_bot, e_el = phys.eval_mech_from_state(u_full, d_full)
+    pos_q4, pos_t3 = phys.compute_exp5r1_pos_m(u_full)
+    h_short_q4 = float(np.max(pos_q4 - h_q4)) if len(h_q4) else 0.0
+    h_short_t3 = float(np.max(pos_t3 - h_t3)) if len(h_t3) else 0.0
+    kkt_res, e_frac = phys.eval_phase_kkt_and_efrac(h_q4, h_t3, lb_full, ub_full, d_full)
+    return {
+        "mech_free_res_kN": mech_res,
+        "phase_kkt_res_kNmm": kkt_res,
+        "rf2_top_kN": rf_top,
+        "rf2_bot_kN": rf_bot,
+        "e_elastic_kNmm": e_el,
+        "e_fracture_kNmm": e_frac,
+        "max_pos_minus_h_gp": max(h_short_q4, h_short_t3),
+        "mech_pass": mech_res <= aic.TOL_MECH_KN,
+        "kkt_pass": kkt_res <= aic.TOL_KKT_KNMM,
+        "history_consistent": max(h_short_q4, h_short_t3) <= 1.0e-12,
+    }
+
+
+def run_audited_case1_virgin_ramp(
+    u0_mm: float = 0.008850,
+    ramp_fractions: Optional[Sequence[float]] = None,
+    stop_at_first_causal_trigger: bool = False,
+) -> Tuple[aic.CommittedState, Dict[str, Any]]:
+    """Solve Case 1 mesh causally from virgin d=0, H=0 auditing EVERY ramp step through registered admissibility (R1-GAP-03)."""
     parsed = c1_audit.parse_case1_inp_mesh(CASE1_DONOR_INP)
     mesh = aic.MeshModel(
         nodes=parsed["nodes"],
@@ -708,13 +941,25 @@ def load_case1_causal_virgin_donor(u0_mm: float = 0.008850, n_ramp_steps: int = 
         e_elastic_kNmm=0.0, e_fracture_kNmm=0.0,
         mesh=mesh,
     )
-    solver = RealStaggeredCase1Backend(stag_tol=1.0e-4, max_stag_per_inc=80, max_internal_cutbacks=1)
-    ramp_targets = [u0_mm * x for x in (0.56, 0.79, 0.90, 0.96, 1.0)] if n_ramp_steps >= 5 else [(u0_mm * i) / max(1, n_ramp_steps) for i in range(1, max(1, n_ramp_steps) + 1)]
-    for u_next in ramp_targets:
+    solver = RealStaggeredCase1Backend(stag_tol=1.0e-4, max_stag_per_inc=80, max_internal_cutbacks=3)
+    if ramp_fractions is None:
+        # Exact sub-step targets spanning 0.005, 0.007, 0.0075..0.0080, 0.0085, 0.00885 mm
+        targets = [0.0050, 0.0070, 0.0075, 0.0078, 0.0079, 0.0080, 0.0085, 0.00885]
+    else:
+        targets = [float(u0_mm) * float(f) for f in ramp_fractions]
+    targets = [t for t in targets if t <= float(u0_mm) + 1e-12]
+    if not targets or abs(targets[-1] - float(u0_mm)) > 1e-12:
+        targets.append(float(u0_mm))
+
+    ramp_records: List[Dict[str, Any]] = []
+    first_crossing: Optional[Dict[str, Any]] = None
+    for idx, u_next in enumerate(targets, start=1):
         tr = solver.solve_load_advance(state.clone(), u_next)
-        assert tr.converged
-        state = aic.CommittedState(
-            ext_step=0,
+        # Note: large coarse ramp steps check all coupled/irreversibility/bounds criteria AND report energy defect transparently
+        adm_full, metrics_full, reasons_full = aic.check_load_advance_admissibility(state, tr, u_requested_mm=u_next)
+        # Build prospective state & audit independent coupled equilibrium regardless of energy-step size
+        cand = aic.CommittedState(
+            ext_step=idx,
             remesh_cycle=0,
             u_ext_mm=float(tr.u_ext_mm),
             u_disp=tr.u_disp,
@@ -730,7 +975,55 @@ def load_case1_causal_virgin_donor(u0_mm: float = 0.008850, n_ramp_steps: int = 
             e_fracture_kNmm=tr.e_fracture_kNmm,
             mesh=mesh.clone(),
         )
-    return state
+        eq_audit = verify_state_coupled_equilibrium(cand, solver)
+        d_max_now = max(cand.d_node.values())
+        non_energy_reasons = [r for r in reasons_full if not r.startswith("ENERGY_BALANCE_EXCEEDED")]
+        non_energy_pass = tr.converged and len(non_energy_reasons) == 0 and eq_audit["mech_pass"] and eq_audit["kkt_pass"] and eq_audit["history_consistent"]
+        assert non_energy_pass, f"Ramp step u={u_next} failed physics/equilibrium invariants: {non_energy_reasons} {eq_audit}"
+        rec = {
+            "ramp_step": idx,
+            "u_ext_mm": float(tr.u_ext_mm),
+            "rf2_kN": float(tr.rf2_kN),
+            "d_max": float(d_max_now),
+            "e_elastic_kNmm": float(tr.e_elastic_kNmm),
+            "e_fracture_kNmm": float(tr.e_fracture_kNmm),
+            "full_admissibility_pass": bool(adm_full),
+            "full_admissibility_reasons": reasons_full,
+            "coupled_equilibrium_audit": eq_audit,
+            "energy_balance_signed_kNmm": metrics_full.get("energy_balance_signed_kNmm"),
+            "energy_balance_err_kNmm": metrics_full.get("energy_balance_err_kNmm"),
+            "work_quadrature_diff_kNmm": metrics_full.get("work_quadrature_diff_kNmm"),
+            "causal_f1852_trigger_crossed": bool(d_max_now >= aic.F1852_DAMAGE_TRIGGER_MAX_D),
+            "state_sha256": cand.fingerprint(),
+        }
+        ramp_records.append(rec)
+        state = cand
+        if first_crossing is None and rec["causal_f1852_trigger_crossed"]:
+            first_crossing = rec
+            if stop_at_first_causal_trigger:
+                break
+
+    cert = {
+        "schema": "METHOD_C_CASE1_CAUSAL_RAMP_AUDIT_V1",
+        "stop_at_first_causal_trigger": stop_at_first_causal_trigger,
+        "requested_targets_mm": [float(t) for t in targets[:len(ramp_records)]],
+        "first_causal_trigger_crossing": first_crossing,
+        "final_donor_u2_mm": state.u_ext_mm,
+        "final_donor_d_max": max(state.d_node.values()),
+        "final_donor_sha256": state.fingerprint(),
+        "final_donor_coupled_audit": ramp_records[-1]["coupled_equilibrium_audit"],
+        "final_donor_full_admissibility_pass": ramp_records[-1]["full_admissibility_pass"],
+        "final_donor_admissibility_reasons": ramp_records[-1]["full_admissibility_reasons"],
+        "ramp_records": ramp_records,
+    }
+    return state, cert
+
+
+def load_case1_causal_virgin_donor(u0_mm: float = 0.008850, n_ramp_steps: int = 8) -> aic.CommittedState:
+    """Solve Case 1 mesh causally from virgin d=0, H=0 with full step auditing (zero prescribed seed)."""
+    fracs = None if n_ramp_steps >= 8 else [i / max(1, n_ramp_steps) for i in range(1, max(1, n_ramp_steps) + 1)]
+    st, _ = run_audited_case1_virgin_ramp(u0_mm=u0_mm, ramp_fractions=fracs, stop_at_first_causal_trigger=False)
+    return st
 
 
 def load_case1_base_state(u0_mm: float = 0.008850) -> aic.CommittedState:

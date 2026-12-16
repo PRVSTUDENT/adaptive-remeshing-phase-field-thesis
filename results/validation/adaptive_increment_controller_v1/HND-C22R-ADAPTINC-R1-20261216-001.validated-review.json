@@ -1,0 +1,476 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ADAPTINC-R1-20261216-001",
+  "task_id": "METHOD_C_ADAPTIVE_INCREMENT_CONTROLLER_EXPERIMENT_V1_R1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_branch": "exp/method-c-adaptive-increment-controller-v1-r1",
+  "reviewed_commit": "255df997af79db8ebf8514a65d7606ed46f36f39",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "review_summary": "R1 constitutes substantial and scientifically meaningful progress over the rejected V1 implementation. Direct inspection confirms that the physical comparison now uses independently assembled sparse mechanical and phase-field systems instead of prescribed crack evolution and artificially aligned force and energy outputs. The synthetic and computed numerical experiments are appropriately separated. The reported failure outcomes are credible numerical diagnostics and must be preserved. In particular, the adaptive controller reportedly accepts 52 external load advances while all three fixed-increment strategies reject their first advance. However, the adaptive strategy reaches only 7.14375% of the requested displacement interval, rejects all three attempted remeshing transitions, and ultimately exhausts its minimum increment. Moreover, source inspection reveals remaining defects in committed-state phase residual consistency, native restart authentication, donor qualification, rejected-trial evidence retention, internal work integration and refinement failure handling. Reject the claim of complete GAP-01 through GAP-12 closure, not the publication of genuine unsuccessful numerical experiments. Native Lane B execution remains blocked. Prioritize a small targeted diagnosis rather than another broad controller redesign or a repeat of the complete four-strategy campaign.",
+  "review_scope": {
+    "commit_pinned_source_inspection": "PASS",
+    "removal_of_artificial_force_and_energy_rescaling": "PASS_FOR_INSPECTED_PHYSICAL_BACKEND",
+    "synthetic_experiment_reclassification": "PASS",
+    "genuine_sparse_finite_element_computation": "PASS_AS_OFFLINE_NUMERICAL_EXPERIMENT",
+    "fully_consistent_committed_coupled_equilibrium": "NOT_ESTABLISHED",
+    "initial_donor_physical_qualification": "NOT_ESTABLISHED",
+    "regression_tests": "REPORTED_PASS_20_OF_20",
+    "complete_transactional_state_preservation": "SUBSTANTIALLY_IMPROVED_BUT_NOT_FULLY_ESTABLISHED",
+    "native_restart_authentication": "FAIL",
+    "physical_four_strategy_comparison": "ACCEPTABLE_AS_PARTIAL_FAILURE_DIAGNOSTIC_ONLY",
+    "successful_genuine_remeshing": "NOT_DEMONSTRATED",
+    "native_hpc_release": "NOT_AUTHORIZED"
+  },
+  "evidence": [
+    {
+      "id": "EV-R1-01",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The specified commit was retrieved successfully. Its returned changed-file inventory contains sixteen experimental controller, test, documentation and evidence files. No production UEL, FIX-13 refiner or live execution controller appears in the returned changed-file inventory.",
+      "source": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/255df997af79db8ebf8514a65d7606ed46f36f39"
+    },
+    {
+      "id": "EV-R1-02",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "RealStaggeredCase1Backend constructs sparse mechanical equilibrium, history-dependent phase-field systems and integrated elastic and fracture energies. The inspected physical load-advance and fixed-load re-equilibration paths do not overwrite the returned reaction or energy values with donor-aligned values. This resolves the principal circular-evidence defect in V1.",
+      "source": "results/validation/adaptive_increment_controller_v1/offline_solver_harness.py",
+      "source_location": "Lines 360-478 and 511-674"
+    },
+    {
+      "id": "EV-R1-03",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The implementation explicitly separates SyntheticControllerExerciseBackend from RealStaggeredCase1Backend. Synthetic outcomes are not presented in the inspected physical comparison JSON as genuine finite element outputs.",
+      "source": "results/validation/adaptive_increment_controller_v1/offline_solver_harness.py"
+    },
+    {
+      "id": "EV-R1-04",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The committed physical comparison artifact records zero successful remeshing operations across all four strategies. The adaptive strategy reports 52 accepted load advances, three rejected load trials, three rejected remeshing transitions, and final status MIN_INCREMENT_EXHAUSTED. The final accepted displacement is 0.0089214375 mm.",
+      "source": "results/validation/adaptive_increment_controller_v1/PHYSICAL_FOUR_STRATEGY_CASE1_COMPARISON.json"
+    },
+    {
+      "id": "EV-R1-05",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The accepted adaptive trajectory contains 52 recorded accepted advances. Its maximum reported accepted energy defect is 9.089527239935788e-8 kNmm and its maximum reported phase KKT residual is 2.168404344971009e-19 kNmm. The phase residual is nevertheless subject to the committed-state consistency defect identified below.",
+      "source": "results/validation/adaptive_increment_controller_v1/PHYSICAL_FOUR_STRATEGY_CASE1_COMPARISON.json"
+    },
+    {
+      "id": "EV-R1-06",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The physical comparison PNG was retrieved and visually inspected. It depicts only the accepted adaptive trajectory in its force-displacement panel, while the bar chart correctly indicates zero accepted advances for the three fixed strategies and 52 accepted versus 55 attempted load advances for the adaptive strategy. The figure does not depict a successful remeshing operation.",
+      "source": "results/validation/adaptive_increment_controller_v1/fig_physical_case1_four_strategy_raw.png"
+    },
+    {
+      "id": "EV-R1-07",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The committed regression report records twenty tests, zero failures, zero errors and zero skipped tests. The six additional adversarial test methods are present in the retrieved source. Independent test execution was not performed.",
+      "source": "results/validation/adaptive_increment_controller_v1/REGRESSION_TEST_REPORT.json"
+    },
+    {
+      "id": "EV-R1-08",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The committed-state fingerprint now includes IEEE-754 floating-point representations, coordinates, boundary node sets, refinement levels, parent maps, hanging-node constraints and slit metadata. Remeshing preparation is now executed using an isolated clone and a pre-preparation state fingerprint. These are substantive corrections to V1.",
+      "source": "results/validation/adaptive_increment_controller_v1/adaptive_increment_controller.py"
+    },
+    {
+      "id": "EV-R1-09",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Native restart authentication remains insufficient. The adversarial test constructs a temporary file containing only a restart_parity PASS claim, supplies invented UEL, input and donor hashes, and explicitly expects the function to return authenticated success when those caller-supplied values agree. This demonstrates file-content integrity checking, not independent restart qualification or authenticated scientific approval.",
+      "source": "results/validation/adaptive_increment_controller_v1/tests/test_adaptive_increment_controller_v1_r1_adversarial.py",
+      "source_location": "Lines 136-174"
+    },
+    {
+      "id": "EV-R1-10",
+      "status": "REPORTED_ONLY",
+      "finding": "The RC03 dependency note reports that Case 3 B45K job 1429182 terminated following the 28500-second watchdog limit, preserving a last converged displacement of 0.10781812 mm, reaction of 1.5670853 kN and an available 36 GB ODB. The note was retrieved and inspected, but the live scheduler, watchdog log, ODB and raw HPC files were not independently accessed.",
+      "source": "results/validation/adaptive_increment_controller_v1/RC03_NATIVE_RESTART_DEPENDENCY_NOTE.md"
+    }
+  ],
+  "previous_gap_resolution": [
+    {
+      "id": "GAP-01",
+      "status": "CLOSED_FOR_INSPECTED_OFFLINE_PHYSICAL_PATH",
+      "finding": "Artificial reaction and energy alignment has been removed from the inspected physical backend."
+    },
+    {
+      "id": "GAP-02",
+      "status": "PARTIALLY_CLOSED",
+      "finding": "Actual sparse finite element solves replace prescribed damage progression. Final coupled history and phase stationarity remain inconsistent because of the last mechanical reconstruction."
+    },
+    {
+      "id": "GAP-03",
+      "status": "SUBSTANTIALLY_CORRECTED",
+      "finding": "Previously missing physical mesh attributes and signed floating-point zeros are included. Exact keyset validation and the precise distinction between canonical semantic equality and literal byte identity remain necessary."
+    },
+    {
+      "id": "GAP-04",
+      "status": "SUBSTANTIALLY_CORRECTED",
+      "finding": "Requested endpoint, positive load advancement and overshoot checks are present. Initial-state validity and complete controller configuration validation remain incomplete."
+    },
+    {
+      "id": "GAP-05",
+      "status": "OPEN_CRITICAL",
+      "finding": "Caller-controlled approval flags, hashes and a matching local evidence file can still unlock the authentication function without independently authenticated restart evidence."
+    },
+    {
+      "id": "GAP-06",
+      "status": "SUBSTANTIALLY_CORRECTED",
+      "finding": "Remesh preparation and re-equilibration are isolated and exception-protected. Load-advance exceptions and failure evidence retention require further attention."
+    },
+    {
+      "id": "GAP-07",
+      "status": "PARTIALLY_CLOSED",
+      "finding": "Exact Gauss-point coverage, nonnegative residual checks and finite certification checks are meaningful improvements. The near-zero absolute energy threshold is a proposed experimental policy requiring explicit justification."
+    },
+    {
+      "id": "GAP-08",
+      "status": "SUBSTANTIALLY_CORRECTED",
+      "finding": "Measured maximum internal iteration counts have been introduced. The physical backend provides these counts."
+    },
+    {
+      "id": "GAP-09",
+      "status": "PARTIALLY_CLOSED",
+      "finding": "Accepted and attempted cost counters are now separated. Actual attempted internal substep counts and complete per-substep work records are not fully retained."
+    },
+    {
+      "id": "GAP-10",
+      "status": "OPEN_NUMERICAL",
+      "finding": "The corrected experiment permits multiple remeshing cycles but accepts none. Increasing a configured maximum does not establish a successful multi-cycle demonstration."
+    },
+    {
+      "id": "GAP-11",
+      "status": "CLOSED_FOR_CURRENT_HANDOFF",
+      "finding": "The current handoff and regression report consistently specify twenty tests."
+    },
+    {
+      "id": "GAP-12",
+      "status": "PARTIALLY_CLOSED",
+      "finding": "Commit-pinned evidence, explicit classifications and a physical comparison figure are available. Original artifact byte hashes, complete numerical replay, raw rejected-state fields and state-specific receiver evidence remain incompletely verified."
+    }
+  ],
+  "physical_four_strategy_assessment": {
+    "classification": "GENUINE_OFFLINE_FINITE_ELEMENT_FAILURE_DIAGNOSTIC_WITH_PARTIAL_ADAPTIVE_CONTINUATION",
+    "requested_interval_mm": [
+      0.00885,
+      0.00985
+    ],
+    "requested_advance_mm": 0.001,
+    "common_initial_state": {
+      "displacement_mm": 0.00885,
+      "reaction_kN": 1.0735645744326883,
+      "maximum_damage": 0.7537277800468323,
+      "physical_elements": 2906,
+      "physical_nodes": 2988,
+      "qualification": "CAUSALLY_COMPUTED_OFFLINE_STATE_NOT_FULLY_AUDITED_ADMISSIBLE_DONOR"
+    },
+    "strategies": {
+      "Original_5_Advances": {
+        "nominal_increment_mm": 0.0002,
+        "accepted_external_advances": 0,
+        "rejected_load_trials": 1,
+        "attempted_internal_iterations": 160,
+        "target_reached": false,
+        "termination": "STAGGERED_SUBSTEP_CONVERGENCE_FAILED_AT_CUTBACK_2"
+      },
+      "Experiment_A_20_Advances": {
+        "nominal_increment_mm": 0.00005,
+        "accepted_external_advances": 0,
+        "rejected_load_trials": 1,
+        "energy_defect_kNmm": 4.338e-7,
+        "energy_defect_to_tolerance_ratio": 4.338,
+        "target_reached": false,
+        "termination": "ENERGY_BALANCE_EXCEEDED"
+      },
+      "Experiment_B_50_Advances": {
+        "nominal_increment_mm": 0.00002,
+        "accepted_external_advances": 0,
+        "rejected_load_trials": 1,
+        "energy_defect_kNmm": 1.246e-7,
+        "energy_defect_to_tolerance_ratio": 1.246,
+        "target_reached": false,
+        "termination": "ENERGY_BALANCE_EXCEEDED"
+      },
+      "Experiment_C_Convergence_Adaptive": {
+        "initial_increment_mm": 0.00005,
+        "minimum_increment_mm": 0.000001,
+        "accepted_external_advances": 52,
+        "rejected_load_trials": 3,
+        "attempted_load_trials": 55,
+        "accepted_remesh_cycles": 0,
+        "rejected_remesh_cycles": 3,
+        "accepted_internal_iterations": 677,
+        "attempted_internal_iterations": 1067,
+        "final_displacement_mm": 0.0089214375,
+        "actual_advance_mm": 0.0000714375,
+        "requested_interval_completed_pct": 7.14375,
+        "final_reaction_kN": 1.0729048069788252,
+        "final_maximum_damage": 0.8190822721422589,
+        "final_physical_elements": 2906,
+        "last_rejected_increment_mm": 0.000001,
+        "last_rejected_energy_defect_kNmm": 1.468e-7,
+        "last_rejected_energy_defect_to_tolerance_ratio": 1.468,
+        "wall_time_s": 201.13572049999493,
+        "target_reached": false,
+        "termination": "MIN_INCREMENT_EXHAUSTED"
+      }
+    },
+    "interpretation": "Adaptive incrementation enables partial continuation beyond the point at which the three specified fixed-increment controllers stop. This is a useful diagnostic outcome. However, the comparison does not demonstrate completed crack propagation, successful remeshing, mesh independence, reduced computational cost or native Abaqus performance improvement. The increase in maximum damage does not independently establish a connected advancing crack front.",
+    "comparison_fairness": "The fixed strategies intentionally stop at their first rejected external advance, whereas the adaptive strategy is permitted to retry with smaller increments. Furthermore, the adaptive strategy alone is configured to suppress subsequent remeshing after three rejected transitions. These policy differences must be disclosed. The results characterize four configured controller policies, not an isolated comparison of increment size alone.",
+    "thesis_usage": "Permitted as a clearly scoped offline experimental investigation with genuine numerical failures and partial same-mesh continuation. Do not present the 52 accepted load advances as 52 adaptive remeshing cycles or as independently qualified native phase-field propagation."
+  },
+  "remaining_gaps": [
+    {
+      "id": "R1-GAP-01",
+      "severity": "CRITICAL",
+      "title": "Final mechanical reconstruction invalidates the previously evaluated history and phase stationarity",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "In _solve_single_staggered_step, mechanics is solved at d_curr, history is evaluated from that displacement, and the phase subproblem returns d_next. Once max|d_next-d_curr| <= 1e-4, mechanics is solved again using d_next. The method then returns the newly reconstructed displacement and the history and KKT residual from the preceding displacement without recomputing POS_M, committed history consistency or the phase residual. Consequently, the reported KKT residual does not necessarily describe the final returned coupled state.",
+      "source_location": "offline_solver_harness.py, lines 511-544",
+      "required_correction": "After the final mechanical solve, recompute the driving energy and admissible history from the final returned displacement. Reassemble and independently evaluate the phase KKT residual at the actual returned damage and history. Continue staggered iteration if any registered final-state equilibrium, stationarity or history-consistency criterion fails. A small staggered field-update norm is not a substitute for these final-state checks.",
+      "acceptance_check": "Every accepted state is independently reassembled using its own returned displacement, damage, history, obstacle and mesh. Mechanical and phase residuals satisfy the existing registered tolerances on that same committed state."
+    },
+    {
+      "id": "R1-GAP-02",
+      "severity": "CRITICAL",
+      "title": "Native restart guard still permits fabricated scientific approval",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The guard verifies that a local file matches a supplied hash and optionally checks caller-supplied configuration pins. All approval and provenance values originate from the same untrusted certificate. The adversarial test explicitly demonstrates success using a locally fabricated PASS file and arbitrary repeated-character hashes. The expected configuration pins are optional, and the evidence file is not parsed or validated as an applicable independently approved parity record.",
+      "source_location": "adaptive_increment_controller.py, lines 286-323; tests/test_adaptive_increment_controller_v1_r1_adversarial.py, lines 136-174",
+      "required_correction": "Until authentic configuration-specific native restart evidence is available, make native execution unconditionally fail closed. Subsequently require independently obtained authoritative configuration pins, validated evidence content, applicable approval provenance and the exact UEL, deck, donor and restart identity. Rename integrity-only checks so that they do not claim authentication.",
+      "acceptance_check": "A fabricated local file containing PASS, invented hashes, optional or absent authoritative pins, unrelated certificates and self-issued approval flags cannot enable native execution."
+    },
+    {
+      "id": "R1-GAP-03",
+      "severity": "HIGH",
+      "title": "Initial donor ramp bypasses the controller's admissibility checks",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "load_case1_causal_virgin_donor accepts each ramp target using only assert tr.converged and directly constructs a new CommittedState. It does not invoke check_load_advance_admissibility, independently verify final committed-state phase stationarity or record cumulative work and all registered donor checks. It also delays evaluation of refinement eligibility until after the completed ramp.",
+      "source_location": "offline_solver_harness.py, lines 675-735",
+      "required_correction": "Publish the actual ramp targets, accepted internal states and residual/energy/irreversibility audits. Validate the starting donor before using it as a physical comparison anchor. Evaluate the registered causal indicator at each qualified accepted state rather than unconditionally delaying refinement until 0.008850 mm.",
+      "acceptance_check": "The starting donor has a reproducible admissibility certificate with complete state evidence, and the first observed causal trigger crossing is identified from actual qualified ramp records."
+    },
+    {
+      "id": "R1-GAP-04",
+      "severity": "HIGH",
+      "title": "Energy-defect diagnosis must distinguish constitutive inconsistency from numerical quadrature error",
+      "status": "DIRECTLY_VERIFIED_IMPLEMENTATION_WITH_INFERRED_CAUSES",
+      "finding": "The controller evaluates external work using a single trapezoid between external endpoints, even when the backend executes multiple internal substeps. In addition, the inspected POS_M implementation uses a positive volumetric-trace term plus the full quadratic strain contraction, while mechanics uses isotropic element-average degradation. This hybrid formulation does not automatically derive from one common variational potential. Therefore, the observed energy defect cannot yet be attributed solely to increment size, nonlinear solver failure or insufficient remeshing.",
+      "source_location": "adaptive_increment_controller.py, lines 445-451; offline_solver_harness.py, lines 360-478 and 598-648",
+      "required_correction": "Retain accepted internal substep reactions and energies, calculate chronological external work, and report the signed energy defect. Independently distinguish the contribution of external work quadrature, the final coupled-state inconsistency, phase irreversibility, history driving and the hybrid constitutive formulation. Compare POS_M and stiffness degradation directly with the frozen EXP_V5_R1 implementation. Do not change the registered energy tolerance or alter the production constitutive equations.",
+      "acceptance_check": "The last rejected step can be reconstructed from raw states and signed work/energy terms, with a reproducible diagnosis rather than an assumed explanation."
+    },
+    {
+      "id": "R1-GAP-05",
+      "severity": "HIGH",
+      "title": "Rejected physical trial outputs are discarded",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "For a rejected load advance, the controller retains reasons but omits computed metrics from the history event. For failed staggered re-equilibration, the backend replaces reaction, energy and field outputs with zeros and empty dictionaries. The physical trajectory consequently contains null reaction, damage, residual and energy metrics for rejected transitions. This prevents independent investigation of the three failed remeshing attempts.",
+      "source_location": "adaptive_increment_controller.py, lines 808-849 and 953-978; offline_solver_harness.py, lines 634-673 and 997-1014",
+      "required_correction": "Preserve actual last attempted fields, iteration traces, raw residuals, reaction and integrated energy values in separate rejected-trial diagnostic artifacts. Never commit them as accepted states. Explicitly classify unavailable quantities rather than replacing computed values with zeros.",
+      "acceptance_check": "Every failed receiver attempt has an authenticated donor, receiver mesh, transferred state, attempted numerical solution and reproducible failure classification."
+    },
+    {
+      "id": "R1-GAP-06",
+      "severity": "HIGH",
+      "title": "Refinement failures silently disable further causal remeshing",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The adaptive physical comparison sets max_remesh_rejections=3. Once this count is reached, the controller continues load advancement without evaluating subsequent refinement requirements. All 52 accepted advances therefore remain on the original 2906-element mesh despite substantial damage localization. This is a controlled same-mesh fallback, not a successfully operating damage-driven adaptive remeshing algorithm.",
+      "source_location": "adaptive_increment_controller.py, lines 870-872; offline_solver_harness.py, lines 987-993",
+      "required_correction": "Introduce an explicit classification such as REMESH_REQUIRED_BUT_UNRESOLVED. Preserve optional same-mesh continuation as a separately identified diagnostic policy, not as fulfillment of the Method C spatial-adaptivity requirement. Record mesh-resolution adequacy and whether the causal trigger remains active.",
+      "acceptance_check": "A failed required refinement cannot be silently transformed into an apparently successful adaptive remeshing continuation."
+    },
+    {
+      "id": "R1-GAP-07",
+      "severity": "MEDIUM",
+      "title": "Incomplete finite element cache identity",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "_get_phys indexes cached assembly objects by counts of nodes, quads, triangles and hanging-node ties, then compares only node coordinates and quadrilateral connectivity. Meshes with different triangular connectivity, boundary conditions or hanging-node constraint definitions but equal counts may reuse stale assembly objects.",
+      "source_location": "offline_solver_harness.py, lines 495-501",
+      "required_correction": "Use a deterministic complete assembly-relevant mesh identity including all connectivity, coordinates, boundary sets, hanging-node relations and applicable constitutive settings. Add equal-count mutation regression tests.",
+      "acceptance_check": "Changing triangular connectivity, boundary conditions or hanging-node definitions forces the correct matrix reconstruction."
+    },
+    {
+      "id": "R1-GAP-08",
+      "severity": "MEDIUM",
+      "title": "Attempted computational work counters remain incomplete",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The physical backend accumulates total nonlinear iterations across cutback attempts, but reports internal_increments using the current subdivision count rather than the actual number of all attempted substeps. The controller therefore does not have enough information to calculate complete internal-substep work accounting. The physical trajectory also omits individual attempted-substep records.",
+      "required_correction": "Record each attempted internal substep, its displacement, iteration count, acceptance status and measured time. Separate successful internal increments, attempted substeps, repeated subdivision attempts and failed nonlinear solves.",
+      "acceptance_check": "Aggregate computational work can be reproduced by summing the complete attempted-operation ledger."
+    },
+    {
+      "id": "R1-GAP-09",
+      "severity": "MEDIUM",
+      "title": "Constitutive terminology and provenance require correction",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "compute_exp5r1_pos_m is documented as computing Miehe spectral tensile energy, but the actual expression retains the complete quadratic strain contraction and gates only the volumetric trace term. It is not the conventional principal-strain spectral positive-energy split.",
+      "source_location": "offline_solver_harness.py, lines 402-426",
+      "required_correction": "Use the exact hybrid constitutive terminology already established for the project. Verify the offline POS_M expression, shear convention, quadrature and degradation convention directly against EXP_V5_R1 before claiming native constitutive equivalence.",
+      "acceptance_check": "The mathematical specification, code comments and thesis clearly distinguish the implemented hybrid driving energy from a conventional spectral split."
+    },
+    {
+      "id": "R1-GAP-10",
+      "severity": "MEDIUM",
+      "title": "Complete bit-exact rollback claim remains broader than demonstrated",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The fingerprint is considerably improved. However, it hashes nodal and elemental field values by expected mesh IDs rather than serializing complete dictionary keysets, and normalizes some constraint representations. Unchecked extra dictionary entries or equivalent normalized representations are not necessarily distinguishable. Load-advance exceptions are also not handled inside the same explicit diagnostic rollback mechanism used for remeshing.",
+      "required_correction": "Validate exact field keysets before fingerprinting and commitment. Define the fingerprint as a canonical validated physical-state digest unless literal byte identity is established. Add adversarial tests for additional field keys, malformed constraints and load-solver exceptions.",
+      "acceptance_check": "Every invalid state representation is rejected or uniquely represented, and controlled load-solver failures preserve and report the authoritative state."
+    }
+  ],
+  "causal_refinement_assessment": {
+    "registered_damage_trigger": 0.5,
+    "initial_comparison_damage": 0.7537277800468323,
+    "reported_trigger_observations": [
+      {
+        "displacement_mm": 0.005,
+        "maximum_damage": 0.183662
+      },
+      {
+        "displacement_mm": 0.007,
+        "maximum_damage": 0.386383
+      },
+      {
+        "displacement_mm": 0.008,
+        "maximum_damage": 0.538843
+      },
+      {
+        "displacement_mm": 0.0085,
+        "maximum_damage": 0.642202
+      },
+      {
+        "displacement_mm": 0.00885,
+        "maximum_damage": 0.753728
+      }
+    ],
+    "observation_status": "REPORTED_ONLY",
+    "source_level_discrepancy": "The committed ramp code uses fractions 0.56, 0.79, 0.90, 0.96 and 1.0 of 0.008850 mm, corresponding to actual requested targets 0.004956, 0.0069915, 0.007965, 0.008496 and 0.008850 mm. The dependency note lists rounded values instead. The exact numerical ramp record must be published before identifying the trigger crossing precisely.",
+    "finding": "The available evidence supports investigating earlier refinement. It does not establish that earlier refinement necessarily resolves the re-equilibration or energy defects.",
+    "recommended_priority": "Identify the first fully admissible donor state satisfying the causal trigger and diagnose one fixed-displacement receiver transition from that state. Do not manually prescribe future crack corridors."
+  },
+  "figure_review": {
+    "physical_comparison_figure": {
+      "status": "VISUALLY_INSPECTED",
+      "verdict": "ACCEPT_WITH_CORRECTIONS_AS_PARTIAL_OFFLINE_FAILURE_DIAGNOSTIC",
+      "findings": [
+        "The plotted accepted adaptive reaction is consistent with the approximately 1.073 kN reported response.",
+        "The bar chart correctly differentiates zero accepted fixed-strategy advances from the 52 accepted adaptive advances.",
+        "The force-displacement panel displays only the short accepted interval and omits the full requested interval, common donor marker and all fixed-strategy rejection markers.",
+        "The figure does not show the three failed remeshing transitions.",
+        "The nearly flat reaction curve at the chosen vertical scale does not visibly communicate the actual small reaction changes.",
+        "The phrase accepted versus attempted work should be replaced by accepted versus attempted load trials because the bars count advances rather than total computational work."
+      ],
+      "required_correction": "Add the common starting donor, requested terminal displacement, attained interval fraction, terminal rejection marker and three failed remeshing markers. Include an increment-size or energy-defect panel with the registered tolerance. Label the result as partial same-mesh continuation with zero accepted remeshes. Retain the original figure as historical evidence."
+    },
+    "synthetic_comparison_figure": {
+      "status": "NOT_VISUALLY_INSPECTED_IN_THIS_REVIEW",
+      "required_classification": "SYNTHETIC_CONTROLLER_BENCHMARK_NOT_PHYSICAL_SOLVER_VALIDATION"
+    },
+    "state_specific_mesh_damage_images": {
+      "status": "MISSING_FROM_INSPECTED_PHYSICAL_EVIDENCE",
+      "required_correction": "Publish the initial donor mesh and damage field, terminal accepted same-mesh state, and actual receiver mesh and transferred damage for the first failed re-equilibration. Use topology-aware plotting and distinguish rejected trial fields from accepted physical states."
+    }
+  },
+  "lane_a_b45k_assessment": {
+    "job_id": "1429182.mmaster02",
+    "status": "REPORTED_WATCHDOG_TERMINATION",
+    "reported_peak_reaction_kN": 4.313802,
+    "reported_peak_displacement_mm": 0.055787187,
+    "reported_last_converged_displacement_mm": 0.10781812,
+    "reported_last_converged_reaction_kN": 1.5670853,
+    "reported_last_converged_total_energy_kNmm": 0.18895166,
+    "reported_last_accepted_step": 2,
+    "reported_last_accepted_increment": 1834,
+    "reported_odb_available": true,
+    "independent_verification": "DEPENDENCY_NOTE_INSPECTED_RAW_HPC_EVIDENCE_NOT_INDEPENDENTLY_RETRIEVED",
+    "interpretation": "This potentially supplies valuable partial fixed-reference evidence over much of the prospective Case 3 C02-C06 displacement interval. Watchdog termination must be distinguished from demonstrated nonlinear convergence failure.",
+    "comparison_restriction": "The B45K terminal displacement is below the C06 terminal displacement of 0.11001029 mm. Do not directly compare their terminal forces as a matched-displacement result. Preserve chronological RIKS branches and explicitly identify comparable loading states. Do not extrapolate B45K beyond the last converged record.",
+    "recommended_next_step": "Independently recover the existing chronological force-displacement and energy records, exact watchdog evidence, configuration provenance and selected ODB fields using read-only access. Prepare a partial same-displacement comparison for the thesis after independent review. This remains a separate Lane A operation.",
+    "new_pbs_resubmission_authorized": false
+  },
+  "native_campaign_assessment": {
+    "eligible_for_immediate_submission_count": 0,
+    "confirmed_submitted_lane_b_jobs": 0,
+    "maximum_new_pbs_submissions_authorized_by_this_review": 0,
+    "operations": [
+      {
+        "operation_id": "EXP-01",
+        "decision": "BLOCKED",
+        "reason": "Case 1 donor 1429337 qualification remains unverified, the R1 final committed-state numerical inconsistency remains unresolved, and EXP_V5_R1 native restart parity is unqualified."
+      },
+      {
+        "operation_id": "EXP-02",
+        "decision": "BLOCKED",
+        "reason": "The historical Case 2 donor is inadmissible under the registered irreversibility criterion. A compatible EXP_V5_R1 donor, numerical qualification and native restart parity remain necessary."
+      },
+      {
+        "operation_id": "EXP-03",
+        "decision": "BLOCKED",
+        "reason": "The canonical seven-hole EXP_V5_R1 donor, compatible deck, multi-front FIX-13 adapter and restart configuration remain unqualified."
+      },
+      {
+        "operation_id": "EXP-04",
+        "decision": "BLOCKED",
+        "reason": "Shares the Case 1 donor and native restart dependencies. Any future comparison must distinguish differences in increment policy from differences in mesh policy."
+      }
+    ],
+    "release_strategy": "Prioritize a minimal qualified Case 1 experiment. Do not require completion of Cases 2 and 4 or unrelated B45K post-processing before considering its independent release. RC03 evidence from a different UEL implementation cannot automatically qualify EXP_V5_R1."
+  },
+  "master_goal_status": "OPEN",
+  "master_goal_acceptance_evidence": {
+    "actual_offline_sparse_fracture_computation": "DEMONSTRATED_AT_SOURCE_LEVEL_WITH_REPORTED_RUNTIME_EVIDENCE",
+    "adaptive_load_increment_control": "PARTIAL_NUMERICAL_DEMONSTRATION",
+    "independently_qualified_committed_donor": "MISSING",
+    "consistent_final_coupled_equilibrium": "UNQUALIFIED",
+    "fixed_load_remesh_transfer_continuity": "NOT_DEMONSTRATED_IN_R1_PHYSICAL_CAMPAIGN",
+    "complete_validated_state_rollback": "PARTIAL_OFFLINE_EVIDENCE",
+    "connected_forward_crack_propagation": "NOT_ESTABLISHED",
+    "multiple_successful_genuine_remeshing_cycles": "MISSING",
+    "native_restart_parity": "UNQUALIFIED",
+    "native_adaptive_increment_campaign": "NOT_SUBMITTED",
+    "equal_endpoint_computational_efficiency_comparison": "MISSING",
+    "master_goal_completion": false
+  },
+  "next_instruction_to_antigravity": "Preserve commit 255df997af79db8ebf8514a65d7606ed46f36f39 and all genuine R1 numerical failure evidence. Do not repeat the complete four-strategy campaign. Because the owner-directed code finalisation deadline of 15 December 2026 has passed, first respect the applicable owner research-freeze authorization; this review is not permission to extend that deadline or reopen production development. If isolated experimental corrections remain explicitly owner-authorized, create one bounded Case 1 R2 diagnostic operation on an isolated branch derived from R1. First correct the final committed-state history and phase residual inconsistency identified in R1-GAP-01 and make the native restart guard unconditionally fail closed until authentic independently reviewed restart evidence exists. Preserve the exact existing numerical thresholds and frozen constitutive model. Correct assembly cache identity and retain actual rejected-trial states and internal substep records. Reexecute the twenty existing regression tests and add targeted tests for final committed-state equilibrium, fabricated matching restart certificates, equal-count mesh mutations, initial donor admissibility, rejected diagnostic retention and internal work accounting. Then perform only one focused physical diagnostic: reconstruct the Case 1 ramp through the actual first admissible causal damage-trigger crossing, validate the donor, and attempt one topology-preserving FIX-13 receiver transition at unchanged displacement. Retain separate donor, transferred and re-equilibrated states, mechanical residuals, final-state phase KKT residuals, history consistency, pointwise damage irreversibility, hanging-node compatibility, actual reactions, integrated elastic/fracture energies and complete signed work evidence. If the receiver fails, identify its precise failure from the raw iteration trace and stop without committing it. If the receiver passes every registered criterion, attempt one bounded forward load advance with a proposed displacement increment of 0.0000125 mm and at most three cutback attempts without violating the registered minimum increment. Independently diagnose the R1 minimum-increment energy failure using chronological internal work integration and consistent final-state evaluation; do not assume that reducing the increment or refining earlier resolves a potentially nonvariational hybrid energy defect. Do not relax energy, damage, history or residual tolerances, prescribe future crack growth, rescale forces or energies, or present a same-mesh fallback as successful spatial adaptivity. Limit this operation to one donor-ramp reconstruction, one receiver preparation/re-equilibration transaction, at most one subsequent accepted external advance, at most three attempted cutbacks and an aggregate local wall-time limit of 45 minutes. Keep native EXP-01 through EXP-04 blocked. Run zero new PBS submissions and zero automatic native retries. Preserve CE8D5EDC, EXP_V5_R1, FIX-13, F1852, H15, HOLD_AT_V3, the live execution controller and all existing jobs. In parallel, Lane A may recover already-existing B45K and donor evidence through authorized read-only procedures, without changing its independent execution state. Publish a commit-pinned R2 handoff containing regression logs, raw iteration traces, authenticated state artifacts, corrected plots, exact hashes and a classified numerical outcome. If the owner research freeze prohibits further experimental changes, preserve this review and R1 evidence, perform no modifications, and return a blocked status. Do not initiate another broad development cycle merely to obtain favorable plots.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The remaining coupled-state history inconsistency, incomplete work integration, late donor refinement trigger and unobserved receiver iteration failure prevent attribution of R1's energy and re-equilibration failures to a unique cause. Native restart parity remains unqualified.",
+    "expected_numerical_result": "One bounded reproducible Case 1 diagnostic containing consistent final-state residuals, an audited causal donor, an unmodified fixed-displacement FIX-13 receiver attempt, complete signed energy/work diagnostics, and either one fully admissible subsequent load advance or an exact fail-closed numerical diagnosis. All existing thresholds remain unchanged and no PBS jobs are submitted.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "execution_authorization": {
+    "review_authorizes_hpc": false,
+    "review_authorizes_native_restart": false,
+    "review_authorizes_production_changes": false,
+    "review_extends_owner_research_deadline": false,
+    "maximum_new_pbs_submissions": 0,
+    "maximum_automatic_hpc_retries": 0,
+    "maximum_offline_diagnostic_wall_time_minutes": 45,
+    "offline_scope": "ONE_ISOLATED_CASE1_DIAGNOSTIC_SUBJECT_TO_EXISTING_OWNER_AUTHORIZATION",
+    "protected_assets_must_remain_unchanged": true,
+    "lane_a_and_lane_b_must_remain_independent": true,
+    "native_campaign_requires_separate_independent_release": true
+  },
+  "review_limitations": {
+    "independent_commit_retrieval_performed": true,
+    "independent_source_inspection_performed": true,
+    "physical_comparison_json_inspected": true,
+    "physical_comparison_image_visually_inspected": true,
+    "independent_regression_execution_performed": false,
+    "independent_full_physical_solver_replay_performed": false,
+    "independent_artifact_sha256_recomputation_performed": false,
+    "synthetic_comparison_image_visually_inspected": false,
+    "live_scheduler_inspection_performed": false,
+    "raw_hpc_odb_inspection_performed": false,
+    "authoritative_policy_byte_hash_recomputation_performed": false,
+    "decision_basis": "Directly inspected implementation defects and committed numerical evidence are sufficient to reject complete R1 qualification. Reported runtime results are not represented as independently reproduced simulations.",
+    "important_scope_distinction": "The rejection does not invalidate the value of R1's genuine negative numerical results. Those results are suitable for transparent thesis discussion as partial offline evidence, subject to the stated numerical and provenance limitations."
+  },
+  "finished": true
+}

@@ -155,22 +155,30 @@ class TestAdaptiveIncrementControllerR1Adversarial(unittest.TestCase):
             self.assertFalse(ok)
             self.assertIn("NATIVE_ROLLBACK_UNQUALIFIED", msg)
 
-            # Wrong UEL pin MUST fail closed
-            ok2, msg2 = aic.verify_native_rollback_qualification(True, good_cert, expected_uel_sha256="F" * 64)
+            # Wrong UEL pin MUST fail file-integrity helper
+            ok2, msg2 = aic.check_restart_certificate_integrity(good_cert, expected_uel_sha256="F" * 64)
             self.assertFalse(ok2)
             self.assertIn("UEL_SHA256_MISMATCH", msg2)
 
-            # Wrong evidence hash MUST fail closed
+            # Wrong evidence hash MUST fail file-integrity helper
             bad_ev = dict(good_cert, evidence_sha256="1" * 64)
-            ok3, msg3 = aic.verify_native_rollback_qualification(True, bad_ev)
+            ok3, msg3 = aic.check_restart_certificate_integrity(bad_ev)
             self.assertFalse(ok3)
             self.assertIn("EVIDENCE_SHA256_MISMATCH", msg3)
 
-            # Exact authenticated pin + matching disk file passes
+            # 1) File-integrity helper alone checks disk SHA-256 & pin matching WITHOUT granting execution approval
+            ok_fmt, msg_fmt = aic.check_restart_certificate_integrity(
+                good_cert, expected_uel_sha256="A" * 64, expected_inp_sha256="B" * 64, expected_donor_sha256="C" * 64
+            )
+            self.assertTrue(ok_fmt, msg_fmt)
+            self.assertIn("NOT_SCIENTIFIC_AUTH", msg_fmt)
+
+            # 2) Real qualification guard MUST FAIL CLOSED unconditionally even with fabricated PASS file & pins (R1-GAP-02)
             ok4, msg4 = aic.verify_native_rollback_qualification(
                 True, good_cert, expected_uel_sha256="A" * 64, expected_inp_sha256="B" * 64, expected_donor_sha256="C" * 64
             )
-            self.assertTrue(ok4, msg4)
+            self.assertFalse(ok4)
+            self.assertIn("NATIVE_ROLLBACK_UNQUALIFIED", msg4)
 
     def test_gap06_remesh_preparation_exception_and_mutation_rolled_back(self) -> None:
         st = _make_mini_state()

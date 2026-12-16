@@ -25,7 +25,12 @@ Every load-advance trial or remesh transition operates strictly on a deep copy $
 2. If $\Delta u^{\mathrm{next}} < \Delta u_{\min}$ while $u_{\mathrm{rem}} > 10^{-12}$, the controller terminates fail-closed with `MIN_INCREMENT_EXHAUSTED` preserving $\mathcal{S}_k$.
 
 ### Explicit Native Rollback Classification
-Within-run Abaqus retry rollback (`EXP_V5_R1` `LOP=1` `ITRIAL_RESET`) operates only inside one running job, whereas native cross-run Abaqus `*RESTART, READ` rollback remains **UNQUALIFIED** pending `EXP_V5_R1`/`RC03` native restart parity. Requests asserting native cross-run rollback without a verified native restart-parity certificate fail closed with `NATIVE_ROLLBACK_UNQUALIFIED`.
+Within-run Abaqus retry rollback (`EXP_V5_R1` `LOP=1` `ITRIAL_RESET`) operates only inside one running job, whereas native cross-run Abaqus `*RESTART, READ` rollback remains **UNQUALIFIED** pending `EXP_V5_R1` native restart parity. `verify_native_rollback_qualification` enforces an empty authoritative allowlist (`AUTHORITATIVE_NATIVE_RESTART_ALLOWLIST = {}`) and unconditionally fails closed (`NATIVE_ROLLBACK_UNQUALIFIED`) against fabricated local certificates or arbitrary caller hashes.
+
+### Hybrid Driving-Energy Formulation Provenance (R1-GAP-09)
+The offline physical backend reproduces the exact `EXP_V5_R1` (`40D3803C...`) hybrid driving-energy split in `f42_mixed_uel_committed_obstacle_exp_v5_r1.for` (lines 1122–1123 & 1413–1414):
+$$\psi_M^+(\boldsymbol{\varepsilon}) = \frac{1}{2} C_{12}^0 \langle \mathrm{tr}(\boldsymbol{\varepsilon}) \rangle_+^2 + C_{33}^0 (\varepsilon_{11}^2 + \varepsilon_{22}^2 + 2 \varepsilon_{12}^2), \qquad g(d_{\mathrm{elem}}) = (1 - \bar{d}_{\mathrm{elem}})^2 + k,$$
+paired with element-centroid isotropic stiffness degradation rather than a principal-strain spectral split. Because $\psi_M^+$ and centroid degradation are hybrid-coupled rather than derived from one common variational potential, signed work–energy discrepancies decompose into external work quadrature ($\Delta W_{\mathrm{ext}}^{\mathrm{int}} - \Delta W_{\mathrm{ext}}^{\mathrm{outer}}$), staggered final-state equilibrium residual, irreversibility dissipation, and the hybrid constitutive residual.
 
 ## 4. Registered Admissibility Gates (Unchanged Tolerances)
 
@@ -36,15 +41,16 @@ A candidate trial state $\mathcal{T}$ produced from $\mathcal{S}_k$ over displac
 4. **Damage Bounds & Obstacle**: $-10^{-7} \le d_i \le 1 + 10^{-7}$ and $d_i \ge d_i^{\mathrm{LB}} - 10^{-7}$ for all nodes $i$.
 5. **Pointwise Damage Irreversibility**: $\min_i (d_i^{\mathrm{trial}} - d_i^{(k)}) \ge -10^{-7}$ (not global max damage).
 6. **GP History Monotonicity**: $\min_q (H_q^{\mathrm{trial}} - H_q^{(k)}) \ge -10^{-12}$ (all active Q4/T3 points).
-7. **Work-Energy Accounting**:
-   $$\Delta W_{\mathrm{ext}} = \frac{1}{2}\left(R_{F,k} + R_F^{\mathrm{trial}}\right)(u^{\mathrm{trial}} - u_k^{\mathrm{ext}}), \quad \left| (E_{\mathrm{el}}^{\mathrm{trial}} + E_{\mathrm{frac}}^{\mathrm{trial}} - E_{\mathrm{el},k} - E_{\mathrm{frac},k}) - \Delta W_{\mathrm{ext}} \right| \le 10^{-7}\text{ kN}\cdot\text{mm}.$$
+7. **Chronological Work–Energy Accounting**:
+   When a backend provides accepted internal substeps $\{(u_{k,j}, R_{F,k,j})\}_{j=1}^{M_k^{\mathrm{int}}}$, chronological external work is integrated piecewise over accepted substeps and compared directly with single-trapezoid endpoint work:
+   $$\Delta W_{\mathrm{ext}}^{\mathrm{int}} = \sum_{j=1}^{M_k^{\mathrm{int}}} \frac{1}{2}\left(R_{F,k,j-1} + R_{F,k,j}\right)(u_{k,j} - u_{k,j-1}), \quad \left| (E_{\mathrm{el}}^{\mathrm{trial}} + E_{\mathrm{frac}}^{\mathrm{trial}} - E_{\mathrm{el},k} - E_{\mathrm{frac},k}) - \Delta W_{\mathrm{ext}} \right| \le 10^{-7}\text{ kN}\cdot\text{mm}.$$
 
 **Matched-Load Continuity Distinction**: Across a genuine nonzero load advance ($\Delta u > 0$), force & energy continuity thresholds ($\pm 5\%$) are **NOT** applied because $\Delta R_F$ is physical response. Across a **matched-load remesh & fixed-load re-equilibration transition** ($\Delta u = 0$), the controller additionally enforces:
 - 100% hierarchical parent-child continuum certification (`certify_hierarchical_continuum_preservation == CERTIFIED`, area fraction `1.0`),
 - Fixed-load re-equilibration at held $u_{k+1}^{\mathrm{ext}}$ satisfying Gates 1–7, AND
 - $\left| (R_{F,\mathrm{re\text{-}eq}} - R_{F,\mathrm{don}}) / R_{F,\mathrm{don}} \right| \times 100 \le 5.0\%$, $\left| (E_{\mathrm{el},\mathrm{re\text{-}eq}} - E_{\mathrm{el},\mathrm{don}}) / E_{\mathrm{el},\mathrm{don}} \right| \times 100 \le 5.0\%$, $\left| (E_{\mathrm{frac},\mathrm{re\text{-}eq}} - E_{\mathrm{frac},\mathrm{don}}) / E_{\mathrm{frac},\mathrm{don}} \right| \times 100 \le 5.0\%$.
 
-If a conditional remesh fails re-equilibration or any matched-load gate, the remesh transaction rolls back to the already-committed pre-remesh state $\mathcal{S}_{k+1}$ (`REMESH_REJECTED_ROLLED_BACK`).
+If a conditional remesh fails re-equilibration or any matched-load gate, the remesh transaction rolls back to the already-committed pre-remesh state $\mathcal{S}_{k+1}$ (`REMESH_ROLLED_BACK`), retains raw failed receiver diagnostics in `rejected_diagnostics`, and explicitly flags `remesh_required_but_unresolved` if subsequent same-mesh fallback policy defers further remeshing while $d_{\max} \ge 0.50$.
 
 ## 5. Convergence-Controlled External Step Adaptation
 
