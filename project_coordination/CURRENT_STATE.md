@@ -7,6 +7,18 @@
 - **D4 watchdog STA binding correction: APPROVE** (P0). In progress; no deployment, no PBS, registered 7200 s / 28500 s limits unchanged.
 - No approval implies another. The next native Stage 1 and B45K releases are PROPOSALS only and each requires fresh job-specific authorization; none was submitted by this session.
 
+## 16 December: Controller Closure Deployed; B45K V6 SOLVE (`1429182`, RUNNING) & RC03 V4 R3 Stage-1 DC (`1429183`, Exit 0) Executed (master OPEN; +2 PBS)
+
+- **Reconciled `HND-C22R-B45KV5-20261216-001` (`REJECT / DIAGNOSE`) & Closed All Gaps (`B45KV5-BLOCK-01..03`, `GAP-04..06`)**:
+  - Preserved `V3/V4/V5` (`BAFB7A25...`, `94E30306...`, `87983F4B...`, `D0F757A8...`), archived relayed `REJECT` in `HND-C22R-B45KV5-20261216-001.user-pasted-response.json`, and cleared pending `bridge_request.ready`.
+  - Created non-circular `B45K_V6` successor (`C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json` `0BAB3D87...`, `submit_C3_B45K_RIKS_SOLVE_V6.pbs` `DE6D305A...`, `case3_standalone_solve_binding_v5.py` `9C246FB9...`, `B45K_V6_STANDALONE_SOLVE_SCIENTIFIC_REVIEW.json` `F931A109...`) and closed `BLOCK-01..03` + line-841 `predecessor_verification_correlation_id` in isolated candidates (`16/16` tests pass, `PS1_PARSE_ERRORS=0`).
+- **Approved Coordinated Deployment & Independent Execution Releases (`HND-C22R-B45KV6`, `HND-C22R-B45KV6PF`, `HND-C22R-RC03R3` all `APPROVE`)**:
+  - Deployed exact 4 approved controller files to `scripts/hpc/`: `rc03v4_stage1_trust_root.py` (`A114B44B -> B04F183B`), `mode1_execution_gate.py` (`D13E766A -> ABD76623`), `preflight_package49_authorization.py` (`4F50C89F -> E69817B4`), `Submit-Mode1Batch.ps1` (`3A66B214 -> BAB9BFE1`); re-ran `16/16` unit tests + live `PS1_PARSE_ERRORS=0` cleanly.
+- **Native Execution Outcomes**:
+  - **RC03 V4 R3 Stage-1 Hold Datacheck (`1429183.mmaster02`, `c3_c07q_a1_s1_hold_dc_r3`)**: Passed `VerifyOnly`, submitted via `Invoke-Mode1Execution.ps1`, and completed **`job_state=F`, `Exit_status=0` (`00:00:16` wall, `00:00:11` cput, `386032kb`)** with **`ANALYSIS DATACHECK COMPLETE`** and **`Abaqus JOB c3_c07q_a1_s1_hold_dc_r3 COMPLETED`** (resolving the `1429020` `forrtl severe (29)` abort under tri-state `INQUIRE` + bounds guard `83AB2F60...`). Datacheck only; Stage 2/restart remains separately gated.
+  - **B45K V6 Fixed-Mesh RIKS Reference (`1429182.mmaster02`, `C3_B45K_RIKS_SOLVE_V4`)**: Passed `VerifyOnly`, submitted via `Invoke-Mode1Execution.ps1`, passed `case3_standalone_solve_binding_v5.py`, and is actively **RUNNING (`R`)** on `normal_imfdfkmq` (at Step 1 inc 28, `C3_B45K_RIKS_SOLVE.sta` updating cleanly inside `stage/`, `569 MB` ODB, `2,600 B` `uel_energy_balance.csv`). Next: harvest `1429182.mmaster02` upon completion and submit outcome for scientific review.
+- **Session**: `sessions/2026-12-16_gemini-antigravity_b45kv6_rc03r3_exec.md`.
+
 ## 16 December: Native Cross-Benchmark Execution (Cases 1, 2, 4) Complete & B45K V5 PAD Transport Blocked (master OPEN; 5 new PBS harvested)
 
 - **Case 4 `PK_C4_COMMITTED_EXT_T1` (`1429163.mmaster02`, `F`, `Exit_status=1`, `00:17:15`, 2.77 GB)** harvested in `results/validation/cross_benchmark_regression_v1/c4_1429163_f1721_ext_summary.json`: advanced F1721 committed-state coupling past historical barriers (`0.00580 mm`, `0.006451 mm`) to Step-2 increment `373` (`u2=0.007746 mm`, `RF2=0.037159 kN`, **96.10% drop** from peak `0.953634 kN`), breaking **3 of 4 ligaments** (`h3-h4`, `h4-h5`, `h2-h3`; `h1-h2` unbroken) with `1,198` sampled GP healing violations (`min dd=-0.000362`, `d_max=1.0`).

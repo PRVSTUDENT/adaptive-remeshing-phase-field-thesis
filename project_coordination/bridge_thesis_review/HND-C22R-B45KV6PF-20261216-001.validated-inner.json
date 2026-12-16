@@ -1,0 +1,361 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-B45KV6PF-20261216-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "iteration": 65,
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "3743dff60442a4ddfef4b79c7e83c33e1e05380a",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Independent raw-byte comparison confirms that the amended preflight_package49_authorization.py differs from the previously approved candidate by exactly the requested single-line replacement at line 841. Its independently recomputed SHA-256 matches E69817B4F3CA8612C9A894A4F8B5B3F2F6F1A56B9F75905F50B232B1A706B813. The amendment correctly distinguishes historical predecessor verification from fresh execution authorization and preserves the surrounding predecessor identity, outcome and hash checks. All three other controller candidates and the B45K V6 manifest, PBS and verifier retain their previously approved identities. Coordinated deployment is approved subject to the existing safeguards. Continue under the original unconsumed B45K V6 single-job allowance; this amendment does not allocate another allowance.",
+  "subdecisions": {
+    "preflight_line841_amendment": "APPROVED",
+    "exact_single_line_change": "DIRECTLY_VERIFIED",
+    "historical_predecessor_correlation": "DIRECTLY_VERIFIED",
+    "unchanged_B45K_V6_artifacts": "DIRECTLY_VERIFIED",
+    "coordinated_controller_deployment": "APPROVED_CONDITIONAL_EXACT_BYTES",
+    "original_B45K_V6_execution_release": "PRESERVED_CONDITIONAL",
+    "additional_execution_allowance": "NOT_GRANTED",
+    "RC03_R3_execution": "NOT_AUTHORIZED",
+    "fixed_mesh_reference_qualification": "OPEN",
+    "method_c_scientific_completion": "NOT_ESTABLISHED"
+  },
+  "evidence": {
+    "directly_verified": [
+      {
+        "id": "B45KV6PF-E01",
+        "artifact": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/preflight_package49_authorization.py",
+        "previous_commit": "811094309b3666e6bf6ed86df686e6a8f503c6da",
+        "amended_commit": "3743dff60442a4ddfef4b79c7e83c33e1e05380a",
+        "changed_line": 841,
+        "previous_expression": "== standalone_pin['authorization_correlation_id'],",
+        "amended_expression": "== standalone_pin.get('predecessor_verification_correlation_id', standalone_pin['authorization_correlation_id']),",
+        "previous_line_count": 1057,
+        "amended_line_count": 1057,
+        "changed_line_count": 1,
+        "exact_raw_byte_replacement_verified": true,
+        "finding": "Applying only the stated replacement to the previously reviewed raw bytes reproduces the amended candidate exactly. No additional content or line-ending changes were detected.",
+        "verdict": "PASS"
+      },
+      {
+        "id": "B45KV6PF-E02",
+        "artifact": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/DC_ATTEMPT_LOCAL_VERIFICATION.json",
+        "sha256": "1AF7C7F879DE983FA684C8FB389AA4A859BEA743B18FDD0896CDBBDAE850D338",
+        "pbs_job_id": "1428728.mmaster02",
+        "correlation": "HND-C22R-B45KOUT-20261215-001",
+        "match": true,
+        "datacheck_completed": true,
+        "datacheck_repeated": false,
+        "error_lines": 0,
+        "decision_B": "ACCEPT",
+        "finding": "The staged historical verification record contains the historical predecessor correlation rather than the fresh V6 execution-release correlation. The corrected comparison is therefore appropriate and agrees with the pinned predecessor identity.",
+        "verdict": "PASS"
+      },
+      {
+        "id": "B45KV6PF-E03",
+        "artifact": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/preflight_package49_authorization.py",
+        "finding": "The surrounding checks still require matching predecessor job and attempt-directory identities, accepted completed datacheck outcome, completion banners, compute reservation, successful verification, zero datacheck errors and matching executed deck/UEL hashes. The amendment does not remove these checks.",
+        "verdict": "PASS"
+      },
+      {
+        "id": "B45KV6PF-E04",
+        "artifact": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/mode1_execution_gate.py",
+        "finding": "The execution gate already implements the same predecessor_verification_correlation_id lookup with fallback to authorization_correlation_id for contracts that do not define a separate historical verification identity. The amended technical preflight now follows the same contract semantics.",
+        "verdict": "PASS"
+      },
+      {
+        "id": "B45KV6PF-E05",
+        "artifact": "results/validation/cross_benchmark_regression_v1/test_b45k_v4_binding_closure.py",
+        "test": "test_t11_preflight_line841_accepts_historical_predecessor_correlation",
+        "finding": "The added regression imports the candidate preflight module, checks the historical correlation pin, checks the amended source expression and compares the authentic staged verification record against the expected predecessor correlation.",
+        "verdict": "PASS_SOURCE_INSPECTION",
+        "limitation": "This regression verifies the corrected expression and record identity but does not execute the complete remote technical preflight branch. A successful live VerifyOnly remains mandatory."
+      }
+    ],
+    "independent_raw_byte_hash_verification": {
+      "method": "Retrieved commit-pinned GitHub contents in base64 form, decoded exact raw bytes and independently recomputed SHA-256. The hashing implementation reproduced the standard SHA-256 test vector for abc. The amended preflight file was additionally compared byte-for-byte against the previous candidate after applying only the requested replacement.",
+      "verified_current_artifact_count": 8,
+      "matching_current_artifact_count": 8,
+      "mismatching_artifact_count": 0,
+      "artifacts": {
+        "preflight_package49_authorization.py": {
+          "bytes": 71036,
+          "previous_sha256": "6CF2C3E6710D20371C1B5A444C76671D40487A1E0C85A8D5290E9C2BC56FAB1A",
+          "amended_sha256": "E69817B4F3CA8612C9A894A4F8B5B3F2F6F1A56B9F75905F50B232B1A706B813",
+          "match": true
+        },
+        "mode1_execution_gate.py": {
+          "bytes": 117217,
+          "sha256": "ABD76623891458830AF9B97088B288C41823CD1B093C24DCBC02494801DA85D3",
+          "match": true,
+          "previous_approval_preserved": true
+        },
+        "rc03v4_stage1_trust_root.py": {
+          "bytes": 77679,
+          "sha256": "B04F183B30A22A428F4804C1472D29101840FDB5E9C6467AF6BFF5272494E52F",
+          "match": true,
+          "previous_approval_preserved": true
+        },
+        "Submit-Mode1Batch.ps1": {
+          "bytes": 29325,
+          "sha256": "BAB9BFE1774302D53218CCFD86E45FA4E99D7B9FAC031EA3AF5B26CDE6C98212",
+          "match": true,
+          "previous_approval_preserved": true
+        },
+        "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json": {
+          "bytes": 35533,
+          "sha256": "0BAB3D876DA85046AEB0C34FBCBED2BE2E9AB738A95EC0CE111E2847D0B497DD",
+          "match": true,
+          "previous_approval_preserved": true
+        },
+        "submit_C3_B45K_RIKS_SOLVE_V6.pbs": {
+          "bytes": 5207,
+          "sha256": "DE6D305AED5F0F82F36D1416CAA2323C76F19FE87DF0B450621ECF1AE295157C",
+          "match": true,
+          "previous_approval_preserved": true
+        },
+        "case3_standalone_solve_binding_v5.py": {
+          "bytes": 45574,
+          "sha256": "9C246FB9E2D38174242BADE813038E2932E80E89AC2194B568BB03EE0BC3B82D",
+          "match": true,
+          "previous_approval_preserved": true
+        },
+        "DC_ATTEMPT_LOCAL_VERIFICATION.json": {
+          "bytes": 1403,
+          "sha256": "1AF7C7F879DE983FA684C8FB389AA4A859BEA743B18FDD0896CDBBDAE850D338",
+          "match": true
+        }
+      }
+    },
+    "reported_only": [
+      "The preceding live VerifyOnly stopped fail-closed at the original line 841.",
+      "Zero PBS submissions were made during the failed technical preflight.",
+      "The live scripts/hpc controller files were restored to their pre-deployment baseline.",
+      "The original B45K V6 execution allowance remains unconsumed.",
+      "Sixteen regression tests completed successfully in 6.030 seconds.",
+      "PowerShell AST validation returned PS1_PARSE_ERRORS=0."
+    ]
+  },
+  "gaps": [
+    {
+      "id": "B45KV6PF-GAP-01",
+      "severity": "MANDATORY_PRE_EXECUTION_CHECK",
+      "finding": "The actual live controller rollback state, scheduler state and original allowance consumption status were not independently accessible.",
+      "required_action": "Verify the live baseline hashes, reconcile the genuine original V6 authorization and this amendment, and confirm the original allowance has not been consumed before deployment or reservation."
+    },
+    {
+      "id": "B45KV6PF-GAP-02",
+      "severity": "MANDATORY_PRE_EXECUTION_CHECK",
+      "finding": "The new regression establishes source-level consistency with the historical verification record but is not an end-to-end remote preflight execution.",
+      "required_action": "Repeat the deployed regression suites, PowerShell AST validation and genuine live VerifyOnly. Preserve the actual technical preflight output. Confirm that the corrected historical predecessor correlation is accepted without weakening any other verification condition."
+    },
+    {
+      "id": "B45KV6PF-GAP-03",
+      "severity": "AUTHORIZATION_PRESERVATION",
+      "finding": "The V6 manifest and execution gate remain pinned to HND-C22R-B45KV6-20261216-001, not the current amendment correlation.",
+      "required_action": "Archive this response as a separate controller-deployment amendment. Do not overwrite, regenerate, substitute or re-correlate the original validated execution authorization. Do not create a second allowance."
+    },
+    {
+      "id": "B45KV6PF-GAP-04",
+      "severity": "SCIENTIFIC_OPEN",
+      "finding": "The amendment addresses a controller correlation mismatch only. It establishes no new numerical fracture result.",
+      "required_action": "Obtain and assess the actual B45K fixed-mesh RIKS outcome before claiming reference qualification or advancing Method C scientific acceptance."
+    }
+  ],
+  "controller_deployment_authorization": {
+    "status": "APPROVED_CONDITIONAL_EXACT_DEPLOYMENT",
+    "amendment_correlation_id": "HND-C22R-B45KV6PF-20261216-001",
+    "original_release_correlation_id": "HND-C22R-B45KV6-20261216-001",
+    "source_commit": "3743dff60442a4ddfef4b79c7e83c33e1e05380a",
+    "source_directory": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/",
+    "target_directory": "scripts/hpc/",
+    "deployment_mode": "COORDINATED_BYTE_IDENTICAL_REPLACEMENT",
+    "approved_files": [
+      {
+        "file": "rc03v4_stage1_trust_root.py",
+        "expected_before_sha256": "A114B44B85D97B0D9C9348014A0604F4711D1A622D307ECE730C362F8D9C2DE4",
+        "approved_after_sha256": "B04F183B30A22A428F4804C1472D29101840FDB5E9C6467AF6BFF5272494E52F"
+      },
+      {
+        "file": "mode1_execution_gate.py",
+        "expected_before_sha256": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+        "approved_after_sha256": "ABD76623891458830AF9B97088B288C41823CD1B093C24DCBC02494801DA85D3"
+      },
+      {
+        "file": "preflight_package49_authorization.py",
+        "expected_before_sha256": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+        "superseded_candidate_sha256": "6CF2C3E6710D20371C1B5A444C76671D40487A1E0C85A8D5290E9C2BC56FAB1A",
+        "approved_after_sha256": "E69817B4F3CA8612C9A894A4F8B5B3F2F6F1A56B9F75905F50B232B1A706B813",
+        "approved_after_bytes": 71036
+      },
+      {
+        "file": "Submit-Mode1Batch.ps1",
+        "expected_before_sha256": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+        "approved_after_sha256": "BAB9BFE1774302D53218CCFD86E45FA4E99D7B9FAC031EA3AF5B26CDE6C98212"
+      }
+    ],
+    "conditions": [
+      "Reconcile both genuine bridge transactions through the existing single PAD consumer.",
+      "Confirm the declared live baseline identities before replacement.",
+      "Preserve exact backups and historical review records.",
+      "Deploy all four approved controller files as a coordinated set.",
+      "Verify exact deployed after-hashes.",
+      "Verify that remote technical preflight uses the amended E69817B4 candidate rather than the superseded 6CF2C3E6 candidate.",
+      "Repeat both regression suites and PowerShell AST validation against the deployed set.",
+      "Retain RC03 R3 execution isolation.",
+      "Stop on unexpected drift or unresolved transaction ambiguity."
+    ]
+  },
+  "execution_authorization": {
+    "status": "PRESERVED_CONDITIONAL_EXACT_SINGLE_JOB_RELEASE",
+    "authorization_type": "CONTINUATION_OF_EXISTING_ALLOWANCE_NOT_NEW_GRANT",
+    "operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V4_WATCHDOG_RECOVERY",
+    "manifest_sha256": "0BAB3D876DA85046AEB0C34FBCBED2BE2E9AB738A95EC0CE111E2847D0B497DD",
+    "pbs_sha256": "DE6D305AED5F0F82F36D1416CAA2323C76F19FE87DF0B450621ECF1AE295157C",
+    "verifier_sha256": "9C246FB9E2D38174242BADE813038E2932E80E89AC2194B568BB03EE0BC3B82D",
+    "max_new_pbs_submissions": 1,
+    "automatic_retries": 0,
+    "authorization_correlation_id": "HND-C22R-B45KV6-20261216-001",
+    "deployment_amendment_correlation_id": "HND-C22R-B45KV6PF-20261216-001",
+    "allowance_id": "B45K_FORWARD_SOLVE_V4_RECOVERY_HND-C22R-B45KV6-20261216-001",
+    "additional_allowances_granted": 0,
+    "additional_submission_budget": 0,
+    "original_allowance_maximum": 1,
+    "original_allowance_consumed": 0,
+    "original_allowance_remaining": 1,
+    "allowance_consumption_verification": "REPORTED_ONLY_LIVE_LEDGER_RECONCILIATION_REQUIRED",
+    "job_id": "C3_B45K_RIKS_SOLVE_V4",
+    "variant_id": "C3_B45K_RIKS_V6",
+    "contract_key": "B45K_V6",
+    "job_kind": "SOLVE",
+    "manifest_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json",
+    "pbs_file": "submit_C3_B45K_RIKS_SOLVE_V6.pbs",
+    "verifier_file": "case3_standalone_solve_binding_v5.py",
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "max_forward_solves": 1,
+    "max_additional_datachecks": 0,
+    "max_RC03_R3_submissions": 0,
+    "resources": {
+      "cpus": 1,
+      "memory_gb_max": 16,
+      "walltime_hours_max": 8,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "rerunnable": false,
+      "smp": false,
+      "mpi": false
+    },
+    "predecessor": {
+      "pbs_job_id": "1428728.mmaster02",
+      "verification_correlation_id": "HND-C22R-B45KOUT-20261215-001",
+      "verification_sha256": "1AF7C7F879DE983FA684C8FB389AA4A859BEA743B18FDD0896CDBBDAE850D338",
+      "receipt_sha256": "4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E",
+      "repeat_datacheck": false
+    },
+    "required_pre_submission_conditions": [
+      "Original V6 validated execution authorization remains genuine, intact and applicable.",
+      "This separate amendment is genuinely captured and reconciled.",
+      "All four controller after-hashes match the amended approved set.",
+      "Deployed regression suites and PowerShell AST validation pass.",
+      "Fresh live VerifyOnly succeeds using the amended preflight implementation.",
+      "Historical predecessor verification is accepted under HND-C22R-B45KOUT-20261215-001.",
+      "Fresh execution authorization remains bound to HND-C22R-B45KV6-20261216-001.",
+      "Exact local and remote scientific and execution artifact identities match.",
+      "Historical consumed allowance remains consumed.",
+      "Original V6 allowance remains unconsumed and has no conflicting reservation.",
+      "Live scheduler resources, notifications and watchdog checks pass.",
+      "All original V6 release conditions remain satisfied."
+    ],
+    "stop_on_any_failed_condition": true,
+    "grant_scope": "Continuation of the previously granted single B45K V6 forward solve. The combined original approval and this amendment permit at most one total PBS submission under the same allowance, not one submission per review."
+  },
+  "preservation_requirements": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "physical_deck_sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+    "physical_element_count": 45009,
+    "accepted_datacheck": "1428728.mmaster02",
+    "historical_failed_solve": "1428866.mmaster02",
+    "protected_job": "1424916",
+    "preserve_H15": true,
+    "preserve_HOLD_AT_V3": true,
+    "preserve_F1852": true,
+    "preserve_original_V6_validated_response": true,
+    "preserve_historical_consumed_allowances": true,
+    "preserve_force_and_no_healing_thresholds": true,
+    "allow_physics_modification": false,
+    "allow_historical_artifact_rewrite": false,
+    "allow_additional_unreviewed_controller_changes": false
+  },
+  "required_post_execution_evidence": {
+    "execution": [
+      "Actual PBS job ID and exact terminal exit status",
+      "Original V6 allowance consumption record",
+      "Attempt-local launch identity and execution receipt",
+      "Executed deck, UEL, manifest, PBS and verifier hashes",
+      "Amended preflight identity and successful live preflight receipt",
+      "Chronological STA, MSG, DAT and stdout records",
+      "Watchdog termination classification"
+    ],
+    "scientific": [
+      "Authentic chronological reaction-force versus displacement trajectory",
+      "Peak reaction and corresponding displacement",
+      "Post-peak load reduction and residual reaction",
+      "Authentic damage contours and crack evolution",
+      "Connectivity assessment for both Case 3 ligaments",
+      "Unclipped damage bounds",
+      "Damage and history irreversibility audits with sampling conventions",
+      "Available elastic and fracture energy histories",
+      "Converged increment counts, iterations and cutbacks",
+      "Measured computational cost"
+    ],
+    "comparison_rules": [
+      "Use only physically equivalent internally generated reference simulations for quantitative validation.",
+      "Do not calculate validation errors against literature results obtained with different phase-field formulations.",
+      "Do not treat REF-B or another constitutive UEL formulation as an equivalent-model reference.",
+      "Distinguish successful solver termination from physical fracture qualification.",
+      "Do not claim adaptive state-transfer validation from a fixed-mesh solve alone."
+    ]
+  },
+  "next_instruction_to_antigravity": "Apply the approved one-line preflight amendment through the existing guarded research workflow. Archive this response separately under HND-C22R-B45KV6PF-20261216-001 while preserving the original validated V6 execution authorization HND-C22R-B45KV6-20261216-001 byte-identically. Reconcile both transactions through the single PAD consumer and verify the actual original allowance remains unconsumed. Check the live baseline hashes, preserve backups, deploy the four coordinated controller files with the amended preflight SHA-256 E69817B4F3CA8612C9A894A4F8B5B3F2F6F1A56B9F75905F50B232B1A706B813, and verify all deployed identities. Repeat the regression suites and PowerShell AST validation. Ensure the actual remote preflight uses the amended bytes. Run genuine fresh VerifyOnly against the unchanged canonical B45K V6 manifest. Confirm that predecessor verification HND-C22R-B45KOUT-20261215-001 is accepted while execution authorization remains bound to HND-C22R-B45KV6-20261216-001. If all existing technical, scientific, scheduler, notification and once-only conditions pass, proceed directly with exactly one B45K forward SOLVE through scripts/hpc/Invoke-Mode1Execution.ps1 under the original preserved allowance. No new authorization manifest, additional allowance, repeated datacheck, direct qsub, automatic retry, physics modification or RC03 R3 execution is permitted. Once the actual solver outcome is available, harvest and publish the authentic execution and numerical evidence for independent scientific review. If any remaining preflight failure occurs, preserve its exact output and stop at that boundary rather than weakening checks or blindly resubmitting. The immediate objective remains obtaining the actual equivalent-model Case 3 fixed-mesh post-peak reference, not further speculative controller redesign.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The previously reviewed B45K V6 execution was blocked by a technical preflight comparison that incorrectly required a historical datacheck verification to carry the fresh execution authorization correlation. The independently verified single-line amendment resolves this source-level mismatch. Live technical qualification and the authentic fixed-mesh post-peak numerical response remain outstanding.",
+    "expected_numerical_result": "Complete the corrected live technical preflight and execute the single preserved B45K fixed-mesh RIKS forward solve under frozen CE8D5EDC. Obtain the actual chronological equilibrium trajectory, damage evolution, both-ligament connectivity, numerical admissibility and measured computational cost, or identify the exact remaining failure from authentic attempt-local evidence.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": [
+    "Eight current commit-pinned artifacts were independently retrieved and their raw-byte SHA-256 identities recomputed; all eight matched.",
+    "The previous preflight candidate was independently retrieved and compared against the amended candidate. Exactly the requested single-line replacement accounts for the complete byte difference.",
+    "The historical predecessor verification record was directly inspected and its hash independently verified.",
+    "The reported sixteen regression tests and PowerShell AST validation were not independently executed in this review environment.",
+    "The new T11 regression verifies source and record consistency rather than the complete remote preflight execution.",
+    "Live Windows controller state, remote scratch files, scheduler state, PAD transaction ownership and allowance consumption were not independently observed.",
+    "No new numerical simulation was performed during this review.",
+    "The approval is conditional on the preserved original authorization and all required live execution checks."
+  ],
+  "completion_assessment": {
+    "single_line_amendment_verified": true,
+    "amended_preflight_hash_verified": true,
+    "other_controller_hashes_preserved": true,
+    "B45K_V6_manifest_pbs_verifier_preserved": true,
+    "historical_predecessor_correlation_verified": true,
+    "coordinated_deployment_approved": true,
+    "original_single_job_release_preserved": true,
+    "additional_allowance_granted": false,
+    "live_preflight_pass_independently_verified": false,
+    "B45K_forward_solve_completed": false,
+    "fixed_mesh_reference_qualified": false,
+    "strict_fixed_load_transfer_qualified": false,
+    "damage_irreversibility_qualified": false,
+    "irreversible_forward_propagation_qualified": false,
+    "multiple_adaptive_remeshing_cycles_qualified": false,
+    "master_goal_complete": false
+  }
+}

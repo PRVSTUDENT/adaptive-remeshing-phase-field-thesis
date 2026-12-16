@@ -1,0 +1,368 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-B45KV6-20261216-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "iteration": 64,
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "811094309b3666e6bf6ed86df686e6a8f503c6da",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Independent commit-pinned source inspection and raw-byte SHA-256 recomputation establish that the V6 candidate addresses the three previously identified B45K controller defects at the structural validation level. The mandatory execution authorization fields, exact canonical manifest binding, outer transport envelope checks and targeted negative regressions are present. All nine independently retrieved candidate artifacts match their declared SHA-256 identities. The corrected B45K fixed-mesh RIKS reference experiment is approved for exactly one conditional execution following successful deployment, genuine bridge transaction reconciliation and live technical preflight. This approval does not establish numerical convergence, physical severance, state-transfer qualification or Method C completion. RC03 R3 execution remains outside this authorization.",
+  "subdecisions": {
+    "B45KV5-BLOCK-01": "CLOSED",
+    "B45KV5-BLOCK-02": "STRUCTURAL_VALIDATION_CLOSED_LIVE_TRANSACTION_VERIFICATION_REQUIRED",
+    "B45KV5-BLOCK-03": "CLOSED",
+    "B45KV5-GAP-04": "ACCEPTED_REGRESSION_SOURCE_INSPECTED",
+    "B45KV5-GAP-05": "CLOSED",
+    "B45KV5-GAP-06": "REPORTED_RECONCILED_LIVE_CONFIRMATION_REQUIRED",
+    "B45K_V6_controller_deployment": "APPROVED_CONDITIONAL_EXACT_BYTES",
+    "B45K_V6_single_job_execution": "GRANTED_CONDITIONAL",
+    "historical_datacheck_reuse": "APPROVED",
+    "RC03_R3_execution": "NOT_AUTHORIZED_BY_THIS_REVIEW",
+    "frozen_production_uel_modification": "NOT_AUTHORIZED",
+    "method_c_scientific_completion": "NOT_ESTABLISHED"
+  },
+  "evidence": {
+    "directly_verified": [
+      {
+        "id": "B45KV6-E01",
+        "artifact": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/mode1_execution_gate.py",
+        "finding": "The _require_hex64_exact helper requires non-empty 64-character hexadecimal hashes and equality against the expected identity. The manifest_sha256, pbs_sha256 and verifier_sha256 authorization fields are mandatory. The previous optional hash comparisons and manifest-hash alias have been removed. The execution operation and exact integer submission/retry limits are also checked.",
+        "verdict": "PASS"
+      },
+      {
+        "id": "B45KV6-E02",
+        "artifact": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/mode1_execution_gate.py",
+        "finding": "The V6 authorization function requires the canonical validated-response file, outer status OK, matching bridge handoff identity, timezone-aware copied_at timestamp, non-empty response payload, matching inner protocol/task/goal/correlation identities, OPEN master goal, APPROVE decision and absence of explicit synthetic-fixture markers. Bare inner JSON is rejected.",
+        "verdict": "PASS_STRUCTURAL_VALIDATION"
+      },
+      {
+        "id": "B45KV6-E03",
+        "artifact": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/mode1_execution_gate.py",
+        "finding": "The actual candidate manifest path is passed from validate_manifest into the Decision A verifier. The verifier requires the resolved candidate path to equal the canonical V6 path, both raw-byte hashes to equal the pinned manifest identity, and the parsed batch to equal the decoded manifest contents. Reserve revalidates the manifest before consuming the allowance.",
+        "verdict": "PASS"
+      },
+      {
+        "id": "B45KV6-E04",
+        "artifact": "results/validation/cross_benchmark_regression_v1/test_b45k_v4_binding_closure.py",
+        "finding": "The regression source now includes explicit negative cases for missing, empty and incorrect authorization hashes, alias-only manifest authorization, Boolean submission count, nonzero retries, invalid outer transport status, mismatched handoff identity, stale or timezone-naive timestamps, bare inner JSON, explicitly marked synthetic fixtures, alternate manifest paths and missing manifest_path arguments. Historical consumption and duplicate submission checks remain represented.",
+        "verdict": "PASS_SOURCE_INSPECTION"
+      },
+      {
+        "id": "B45KV6-E05",
+        "artifact": "project_coordination/standalone_solve_fixtures/B45K_V6_STANDALONE_SOLVE_SCIENTIFIC_REVIEW.json",
+        "finding": "The revised field-level provenance explicitly distinguishes the historical datacheck acceptance HND-C22R-B45KOUT-20261215-001 from the fresh execution release HND-C22R-B45KV6-20261216-001. The record binds the new V6 manifest and does not claim forward convergence or reference accuracy.",
+        "verdict": "PASS"
+      },
+      {
+        "id": "B45KV6-E06",
+        "artifact": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/submit_C3_B45K_RIKS_SOLVE_V6.pbs",
+        "finding": "The compute job retains one CPU, 16 GB memory, eight-hour walltime and non-rerunnable PBS configuration. The staged V6 manifest and V5 verifier are invoked before Abaqus. Both the watchdog work directory and STA path correctly reference STAGE_DIR, resolving the previously reported watchdog directory mismatch.",
+        "verdict": "PASS"
+      },
+      {
+        "id": "B45KV6-E07",
+        "artifact": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/Submit-Mode1Batch.ps1",
+        "finding": "The B45K_V6 standalone contract is registered. The submission path retains guarded reservation, scientific review verification, predecessor binding deployment and submission receipt handling.",
+        "verdict": "PASS_SOURCE_INSPECTION"
+      },
+      {
+        "id": "B45KV6-E08",
+        "artifact": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/preflight_package49_authorization.py",
+        "finding": "The V6 contract is represented in the technical preflight pins, including the fresh authorization correlation, historical predecessor verification correlation and versioned verifier identity.",
+        "verdict": "PASS_SOURCE_INSPECTION"
+      },
+      {
+        "id": "B45KV6-E09",
+        "artifact": "scripts/hpc/Invoke-Mode1Execution.ps1",
+        "finding": "The registered execution entrypoint supports technical preflight, VerifyOnly, manifest preparation and guarded submission through Submit-Mode1Batch.ps1. The approved experiment must continue through this entrypoint rather than direct scheduler submission.",
+        "verdict": "PASS_SOURCE_INSPECTION"
+      }
+    ],
+    "independent_raw_byte_hash_verification": {
+      "method": "Retrieved exact commit-pinned GitHub file contents in base64 form, decoded the raw bytes and independently recomputed SHA-256. The hashing implementation reproduced the standard SHA-256 test vector for abc before processing repository artifacts.",
+      "verified_artifact_count": 9,
+      "matching_artifact_count": 9,
+      "mismatching_artifact_count": 0,
+      "status": "DIRECTLY_VERIFIED",
+      "artifacts": {
+        "C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json": {
+          "bytes": 35533,
+          "sha256": "0BAB3D876DA85046AEB0C34FBCBED2BE2E9AB738A95EC0CE111E2847D0B497DD",
+          "match": true
+        },
+        "submit_C3_B45K_RIKS_SOLVE_V6.pbs": {
+          "bytes": 5207,
+          "sha256": "DE6D305AED5F0F82F36D1416CAA2323C76F19FE87DF0B450621ECF1AE295157C",
+          "match": true
+        },
+        "staged_case3_standalone_solve_binding_v5.py": {
+          "bytes": 45574,
+          "sha256": "9C246FB9E2D38174242BADE813038E2932E80E89AC2194B568BB03EE0BC3B82D",
+          "match": true
+        },
+        "B45K_V6_STANDALONE_SOLVE_SCIENTIFIC_REVIEW.json": {
+          "bytes": 5779,
+          "sha256": "F931A1093EFF8987E71965E88F9700FD32155013AA124C46EC2D32582332939F",
+          "match": true
+        },
+        "candidate_rc03v4_stage1_trust_root.py": {
+          "bytes": 77679,
+          "sha256": "B04F183B30A22A428F4804C1472D29101840FDB5E9C6467AF6BFF5272494E52F",
+          "match": true
+        },
+        "candidate_mode1_execution_gate.py": {
+          "bytes": 117217,
+          "sha256": "ABD76623891458830AF9B97088B288C41823CD1B093C24DCBC02494801DA85D3",
+          "match": true
+        },
+        "candidate_preflight_package49_authorization.py": {
+          "bytes": 70973,
+          "sha256": "6CF2C3E6710D20371C1B5A444C76671D40487A1E0C85A8D5290E9C2BC56FAB1A",
+          "match": true
+        },
+        "candidate_Submit-Mode1Batch.ps1": {
+          "bytes": 29325,
+          "sha256": "BAB9BFE1774302D53218CCFD86E45FA4E99D7B9FAC031EA3AF5B26CDE6C98212",
+          "match": true
+        },
+        "candidate_case3_standalone_solve_binding_v5.py": {
+          "bytes": 45574,
+          "sha256": "9C246FB9E2D38174242BADE813038E2932E80E89AC2194B568BB03EE0BC3B82D",
+          "match": true
+        }
+      }
+    },
+    "reported_only": [
+      "Fifteen controller regression tests passed in 5.490 seconds with UNITTEST_EXIT=0.",
+      "PowerShell AST validation returned PS1_PARSE_ERRORS=0.",
+      "The previous V5 rejection was archived and its pending transaction reconciled.",
+      "No PBS submissions were consumed during V6 preparation.",
+      "The live scripts/hpc controller files remain unchanged.",
+      "The accepted predecessor datacheck and historical solver artifacts remain preserved."
+    ]
+  },
+  "gaps": [
+    {
+      "id": "B45KV6-GAP-01",
+      "severity": "MANDATORY_PRE_EXECUTION_CHECK",
+      "finding": "The outer bridge envelope checks establish structural validity and a lower timestamp bound, not cryptographic authorship or complete transaction freshness by themselves. A correctly formatted synthetic record without explicit synthetic flags could satisfy structural checks. The timestamp check also does not independently establish ordering against the actual request publication time.",
+      "required_action": "Use the existing single PAD consumer to verify genuine response capture, exact pending-request identity, original rules/policy context and transaction chronology. Confirm copied_at is after the actual request publication and is not future-dated. Do not construct, rewrite or promote a synthetic test response into the live validated-response path. If genuine transaction reconciliation cannot be established, stop before reservation.",
+      "disposition": "Conditional execution safeguard; no additional controller redesign required for this bounded operation if genuine transaction validation succeeds."
+    },
+    {
+      "id": "B45KV6-GAP-02",
+      "severity": "MANDATORY_PRE_EXECUTION_CHECK",
+      "finding": "The coordinated deployment includes RC03 R3 controller support. Installing these technical capabilities does not independently grant permission to execute the RC03 R3 operation.",
+      "required_action": "Keep RC03 R3 execution explicitly blocked pending its separate independent review and exact authorization. Do not prepare, reserve, submit or consume its corrective allowance under this B45K response. If the controller cannot keep that operation isolated, withhold coordinated deployment until isolation is established.",
+      "disposition": "No RC03 R3 execution grant."
+    },
+    {
+      "id": "B45KV6-GAP-03",
+      "severity": "PROVENANCE_CAUTION",
+      "finding": "Some inherited nested manifest descriptions and PBS comments still refer to historical V3/B45K authorization details, including historical unconsumed allowance descriptions. The operative top-level V6 fields correctly identify the fresh release and the consumed historical allowance.",
+      "required_action": "Treat inherited descriptions as historical metadata only. Determine current authorization exclusively from the V6 review, operative contract pins and durable live ledger. Do not restore or reuse any historical consumed allowance. Record the distinction in the execution receipt without rewriting the approved manifest or PBS bytes.",
+      "disposition": "Nonblocking provided live allowance reconciliation succeeds."
+    },
+    {
+      "id": "B45KV6-GAP-04",
+      "severity": "SCIENTIFIC_OPEN",
+      "finding": "B45K has not yet produced a complete qualified fixed-mesh post-peak reference under frozen CE8D5EDC. Passing software regressions and accepted datacheck evidence do not establish numerical convergence or complete ligament fracture.",
+      "required_action": "Execute the approved bounded forward solve and harvest authentic numerical evidence before making reference-qualification claims."
+    }
+  ],
+  "controller_deployment_authorization": {
+    "status": "APPROVED_CONDITIONAL_EXACT_DEPLOYMENT",
+    "source_commit": "811094309b3666e6bf6ed86df686e6a8f503c6da",
+    "source_directory": "results/validation/cross_benchmark_regression_v1/controller_closure_candidate/",
+    "target_directory": "scripts/hpc/",
+    "deployment_mode": "COORDINATED_BYTE_IDENTICAL_REPLACEMENT_WITH_BEFORE_AFTER_VERIFICATION",
+    "approved_files": [
+      {
+        "file": "rc03v4_stage1_trust_root.py",
+        "expected_before_sha256": "A114B44B85D97B0D9C9348014A0604F4711D1A622D307ECE730C362F8D9C2DE4",
+        "approved_after_sha256": "B04F183B30A22A428F4804C1472D29101840FDB5E9C6467AF6BFF5272494E52F"
+      },
+      {
+        "file": "mode1_execution_gate.py",
+        "expected_before_sha256": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+        "approved_after_sha256": "ABD76623891458830AF9B97088B288C41823CD1B093C24DCBC02494801DA85D3"
+      },
+      {
+        "file": "preflight_package49_authorization.py",
+        "expected_before_sha256": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+        "approved_after_sha256": "6CF2C3E6710D20371C1B5A444C76671D40487A1E0C85A8D5290E9C2BC56FAB1A"
+      },
+      {
+        "file": "Submit-Mode1Batch.ps1",
+        "expected_before_sha256": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+        "approved_after_sha256": "BAB9BFE1774302D53218CCFD86E45FA4E99D7B9FAC031EA3AF5B26CDE6C98212"
+      }
+    ],
+    "versioned_compute_verifier": {
+      "file": "case3_standalone_solve_binding_v5.py",
+      "sha256": "9C246FB9E2D38174242BADE813038E2932E80E89AC2194B568BB03EE0BC3B82D",
+      "deployment_scope": "Exact B45K V6 staged verifier; preserve the historical C07 and V3 verifier files."
+    },
+    "conditions": [
+      "Verify the genuine bridge transaction before applying the release.",
+      "Verify all live before-hashes against the declared identities and stop on unexpected drift.",
+      "Preserve byte-identical backups of the existing controller files.",
+      "Install the reviewed controller set without partial deployment or unreviewed code modifications.",
+      "Verify all deployed after-hashes against independently recomputed candidate identities.",
+      "Repeat both controller regression suites and PowerShell AST validation against the deployed set.",
+      "Preserve historical manifests, verifiers, authorization records and consumed allowances.",
+      "Keep RC03 R3 and all unrelated experimental execution operations outside this release."
+    ]
+  },
+  "execution_authorization": {
+    "status": "GRANTED_CONDITIONAL_EXACT_SINGLE_JOB_RELEASE",
+    "authorization_type": "CONDITIONAL_SINGLE_EXECUTION",
+    "operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V4_WATCHDOG_RECOVERY",
+    "manifest_sha256": "0BAB3D876DA85046AEB0C34FBCBED2BE2E9AB738A95EC0CE111E2847D0B497DD",
+    "pbs_sha256": "DE6D305AED5F0F82F36D1416CAA2323C76F19FE87DF0B450621ECF1AE295157C",
+    "verifier_sha256": "9C246FB9E2D38174242BADE813038E2932E80E89AC2194B568BB03EE0BC3B82D",
+    "max_new_pbs_submissions": 1,
+    "automatic_retries": 0,
+    "authorization_correlation_id": "HND-C22R-B45KV6-20261216-001",
+    "allowance_id": "B45K_FORWARD_SOLVE_V4_RECOVERY_HND-C22R-B45KV6-20261216-001",
+    "job_id": "C3_B45K_RIKS_SOLVE_V4",
+    "variant_id": "C3_B45K_RIKS_V6",
+    "contract_key": "B45K_V6",
+    "job_kind": "SOLVE",
+    "manifest_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json",
+    "pbs_file": "submit_C3_B45K_RIKS_SOLVE_V6.pbs",
+    "verifier_file": "case3_standalone_solve_binding_v5.py",
+    "scientific_review_sha256": "F931A1093EFF8987E71965E88F9700FD32155013AA124C46EC2D32582332939F",
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "max_forward_solves": 1,
+    "max_additional_datachecks": 0,
+    "resources": {
+      "cpus": 1,
+      "memory_gb_max": 16,
+      "walltime_hours_max": 8,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "rerunnable": false,
+      "smp": false,
+      "mpi": false
+    },
+    "predecessor": {
+      "pbs_job_id": "1428728.mmaster02",
+      "reservation_id": "RES-C3B45K-RIKS-DC-B3E249",
+      "controller_reservation_id": "RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC",
+      "executed_manifest_sha256": "7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016",
+      "receipt_sha256": "4D204188DA6FF44F1A7EDC0AE11C9542CFE2336AE5D8F9C9C6A40BB6A8FADA4E",
+      "verification_correlation_id": "HND-C22R-B45KOUT-20261215-001",
+      "repeat_datacheck": false
+    },
+    "required_pre_submission_conditions": [
+      "Genuine current bridge response validated and consumed exactly once.",
+      "All approved controller deployment conditions satisfied.",
+      "Fresh VerifyOnly passes for the canonical V6 manifest.",
+      "Exact local and remote manifest, PBS, verifier, physical deck, UEL and predecessor evidence hashes verified.",
+      "Historical job 1428866.mmaster02 reconciled as consumed and not active.",
+      "Fresh B45K V6 allowance verified unconsumed in the durable ledger.",
+      "Current scheduler state and resource availability verified.",
+      "No conflicting active or ambiguous B45K attempt exists.",
+      "Required notification and watchdog checks pass.",
+      "Submission uses only the registered guarded execution entrypoint."
+    ],
+    "stop_on_any_failed_condition": true,
+    "grant_scope": "One B45K fixed-mesh reference forward SOLVE only. No additional datacheck, RC03 R3 job, adaptive production campaign or automatic retry is authorized."
+  },
+  "preservation_requirements": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "physical_deck_sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+    "physical_element_count": 45009,
+    "protected_job": "1424916",
+    "preserve_H15": true,
+    "preserve_HOLD_AT_V3": true,
+    "preserve_F1852": true,
+    "preserve_force_and_no_healing_thresholds": true,
+    "preserve_historical_consumed_allowances": true,
+    "allow_physics_modification": false,
+    "allow_historical_artifact_rewrite": false,
+    "allow_unreviewed_controller_modification": false
+  },
+  "required_post_execution_evidence": {
+    "scheduler_and_execution": [
+      "Actual PBS job ID and exact terminal exit status",
+      "Reservation and submission receipt",
+      "Attempt-local launch identity verification result",
+      "Executed manifest, PBS, deck, UEL and verifier hashes",
+      "Watchdog execution record and termination classification",
+      "Chronological STA, MSG, DAT and stdout records"
+    ],
+    "numerical": [
+      "Authentic ODB output",
+      "Chronological reaction-force versus displacement history without sorting away RIKS reversals",
+      "Peak force and corresponding displacement",
+      "Post-peak load reduction and residual reaction",
+      "Step-1 reaction at U2=0.050 mm compared against the registered diagnostic reference",
+      "Crack trajectory and both-ligament connectivity from authentic SDV fields",
+      "Damage minimum and maximum",
+      "Pointwise damage and history irreversibility audits with sampling conventions disclosed",
+      "Elastic and fracture energy histories",
+      "Converged increment count, cutbacks and equilibrium iterations",
+      "Measured solver walltime, CPU time and memory evidence"
+    ],
+    "scientific_interpretation": [
+      "Distinguish numerical solver completion from physical fracture qualification.",
+      "Require both force reduction and authentic connectivity evidence before claiming complete severance.",
+      "Do not interpret the historical REF-B UEL substitution as an equal-model reference.",
+      "Do not claim that a completed B45K fixed-mesh solve establishes adaptive state-transfer validity.",
+      "Preserve partial numerical results and exact failure evidence if the solve terminates unsuccessfully."
+    ]
+  },
+  "research_priority": {
+    "primary": "Acquire the missing Case 3 fixed-mesh RIKS reference under frozen production physics.",
+    "secondary": "Following separate qualification, resolve the shared damage irreversibility mechanism affecting Cases 1, 2, 3 and 4.",
+    "cross_benchmark_priority_after_shared_correction": [
+      "Case 2: qualify donor state, damage bounds, irreversibility and transfer continuity.",
+      "Case 1: resolve the additional force discontinuity and state reconstruction problem.",
+      "Case 4: resolve incomplete ligament fracture and solver termination under matched physical conditions."
+    ],
+    "scope_discipline": "Do not initiate additional speculative controller redesigns or cross-benchmark HPC campaigns under this release. The immediate scientific objective is obtaining the actual B45K numerical reference."
+  },
+  "next_instruction_to_antigravity": "Proceed with the approved B45K V6 operation. First reconcile this genuine response through the existing single PAD consumer using the exact pending transaction and original rules/policy context. Verify actual transaction freshness and prohibit synthetic response promotion. Confirm that RC03 R3 remains execution-isolated. Verify and preserve the live controller before-hashes, deploy the four coordinated controller files byte-identically from the reviewed commit, verify the approved after-hashes and rerun the regression suites and PowerShell AST validation against the deployed set. Stage the exact V6 manifest, V6 PBS, V5 verifier and bound predecessor/scientific evidence without modifying their approved bytes. Reconcile the consumed historical allowance and verify that the fresh V6 allowance remains unconsumed. Execute fresh VerifyOnly against the canonical V6 manifest and verify actual remote hashes, scheduler resources, notifications and watchdog configuration. If all conditions pass, submit exactly one C3_B45K_RIKS_SOLVE_V4 job through scripts/hpc/Invoke-Mode1Execution.ps1 using the approved V6 manifest, one CPU, 16 GB and eight-hour walltime. Do not repeat datacheck 1428728, issue direct qsub, retry automatically, modify frozen CE8D5EDC, submit RC03 R3 or launch unrelated experiments. After the solve terminates, harvest the specified authentic attempt-local execution and numerical evidence, reconcile the consumed allowance and publish a commit-pinned outcome package containing reaction-displacement curves, damage contours, both-ligament connectivity, energy and irreversibility diagnostics, mesh identity and measured cost. Submit that outcome for independent scientific review. If any pre-submission condition fails or submission status becomes ambiguous, stop at that exact boundary, preserve all evidence and reconcile the existing transaction without blind replay.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The authentic Case 3 fixed-mesh B45K post-peak equilibrium path, convergence behavior and complete both-ligament fracture remain unresolved. The corrected watchdog path and reviewed V6 controller binding now permit a bounded reference experiment without changing numerical physics.",
+    "expected_numerical_result": "Obtain the authentic fixed-mesh RIKS reaction-displacement trajectory under frozen CE8D5EDC, establish whether both ligaments fracture with the required force and connectivity evidence, and quantify numerical admissibility and computational cost. If unsuccessful, isolate the exact numerical or execution failure from preserved attempt-local artifacts.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": [
+    "Nine commit-pinned candidate artifacts were retrieved and their raw-byte SHA-256 hashes independently recomputed; all nine matched.",
+    "The relevant controller source, manifest, PBS, scientific review and regression definitions were directly inspected.",
+    "The reported fifteen regression tests and PowerShell AST validation were not independently executed in this review environment.",
+    "Live Windows controller files, current scheduler state, remote scratch files and PAD transaction ownership were not independently observed.",
+    "The structural bridge envelope validation is not equivalent to a cryptographic signature or independent proof of genuine response capture.",
+    "Inherited historical manifest metadata and PBS comments require careful interpretation; the fresh authorization and durable ledger govern execution.",
+    "The deployment approval covers exact technical controller installation, while the execution approval is restricted to the single named B45K operation.",
+    "No new fracture simulation or numerical result was generated during this review."
+  ],
+  "completion_assessment": {
+    "B45K_V6_artifact_identity_verified": true,
+    "B45K_V6_controller_structural_closure_accepted": true,
+    "B45K_V6_conditional_execution_granted": true,
+    "live_pre_execution_conditions_verified": false,
+    "fixed_mesh_reference_qualified": false,
+    "strict_fixed_load_transfer_qualified": false,
+    "damage_irreversibility_qualified": false,
+    "irreversible_forward_propagation_qualified": false,
+    "multiple_adaptive_remeshing_cycles_qualified": false,
+    "case1_strictly_qualified": false,
+    "case2_strictly_qualified": false,
+    "case3_strictly_qualified": false,
+    "case4_strictly_qualified": false,
+    "master_goal_complete": false
+  }
+}
