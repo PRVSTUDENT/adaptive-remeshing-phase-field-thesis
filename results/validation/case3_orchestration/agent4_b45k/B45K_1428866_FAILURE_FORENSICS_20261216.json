@@ -1,0 +1,52 @@
+{
+  "record": "B45K_1428866_FAILURE_FORENSICS_20261216",
+  "created_at_utc": "2026-12-16T06:00:00Z",
+  "pbs_job_id": "1428866.mmaster02",
+  "job_name": "C3_B45K_RIKS_SOLVE",
+  "reservation_id": "RES-M1C3-N2-C1473DC70A94-C3_B45K_RIKS_SOLVE",
+  "guard_reservation_id": "RES-C3B45K-RIKS-SOLVE-B3E249",
+  "terminal_scheduler_record": {
+    "job_state": "F",
+    "Exit_status": 247,
+    "exec_host": "mnode098/0",
+    "stime": "2026-12-16T02:44:00+01:00",
+    "obittime": "2026-12-16T04:44:18+01:00",
+    "walltime_elapsed": "02:00:11",
+    "cput_used": "01:54:08",
+    "mem_used_kb": 16777216,
+    "cpupercent": 97
+  },
+  "watchdog_exec_record": {
+    "returncode": -9,
+    "wall_s": 7207.964652299881,
+    "timed_out_reason": "UNIQUE_ACCEPTED_INCREMENT_INACTIVITY_EXCEEDED_7200.000s",
+    "unique_accepted_increments_observed": 0
+  },
+  "recovered_solver_progress": {
+    "source_sta_path_remote": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/attempts/c3b45k_riks_solve_1428866.mmaster02/stage/C3_B45K_RIKS_SOLVE.sta",
+    "local_sta_copy": "results/validation/case3_orchestration/agent4_b45k/1428866_C3_B45K_RIKS_SOLVE.sta",
+    "local_energy_csv_copy": "results/validation/case3_orchestration/agent4_b45k/1428866_uel_energy_balance.csv",
+    "step1_completed_increments": 10,
+    "step1_end_time": 0.200,
+    "step2_riks_accepted_increment_reached": 472,
+    "step2_lpf_reached": 0.0145,
+    "energy_rows_recorded": 535,
+    "last_energy_step2_inc": 472,
+    "last_elastic_energy": 0.052571711,
+    "last_fracture_energy": 0.083450967,
+    "last_total_energy": 0.13602268,
+    "diagnosis": "SOLVER_ACTIVELY_ADVANCING_KILLED_BY_WATCHDOG_PATH_MISMATCH"
+  },
+  "root_cause": {
+    "file": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/submit_C3_B45K_RIKS_SOLVE.pbs",
+    "line": 88,
+    "buggy_argument": "--sta-path \"${ATTEMPT_DIR}/C3_B45K_RIKS_SOLVE.sta\"",
+    "actual_abaqus_sta_path": "${STAGE_DIR}/C3_B45K_RIKS_SOLVE.sta",
+    "mechanism": "n2_execution_guard.py monitored an absent .sta path outside stage/, observed zero unique increments over 7200s, and SIGKILLed the actively progressing Abaqus/Standard solver at walltime 7207.96s (Exit 247)."
+  },
+  "minimal_isolated_correction": {
+    "pbs_v4_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/submit_C3_B45K_RIKS_SOLVE_V4.pbs",
+    "manifest_v4_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V4.json",
+    "fix": "Set --sta-path \"${STAGE_DIR}/C3_B45K_RIKS_SOLVE.sta\" matching --work-dir \"${STAGE_DIR}\"; keep CE8D5EDC, B3E2494A, 1 CPU, 16 GB, 8 h, automatic_retry=false."
+  }
+}
