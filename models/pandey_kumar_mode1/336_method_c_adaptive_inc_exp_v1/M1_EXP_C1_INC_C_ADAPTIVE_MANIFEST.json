@@ -16,9 +16,12 @@
   "strategy": {
     "mode": "CONVERGENCE_ADAPTIVE",
     "nominal_external_advances": null,
-    "du_init_mm": 0.0001,
-    "du_min_mm": 2e-05,
+    "du_init_mm": 5e-05,
+    "du_min_mm": 1e-06,
     "du_max_mm": 0.0002,
+    "shrink_factor": 0.5,
+    "growth_factor": 1.25,
+    "easy_streak_required": 3,
     "conditional_fix13_remeshing": true,
     "remesh_trigger_max_d": 0.5,
     "fixed_load_reequilibration_required_after_remesh": true

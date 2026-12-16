@@ -26,6 +26,8 @@ import offline_solver_harness as osh  # noqa: E402
 
 EXP_V5_R1_PATH = REPO_ROOT / "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for"
 CASE1_INP_PATH = osh.CASE1_DONOR_INP
+CASE2_INP_PATH = REPO_ROOT / "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_donor/PK_C2_C00_EXP5_DONOR.inp"
+CASE4_7HOLE_INP_PATH = REPO_ROOT / "models/pandey_kumar_mode1/218_f1726_seven_hole_study/PK_F1726_SEVEN_HOLE_COARSE.inp"
 
 
 def _sha256(p: Path) -> str:
@@ -35,12 +37,14 @@ def _sha256(p: Path) -> str:
 def generate_proposed_manifests() -> list[Path]:
     PKG_DIR.mkdir(parents=True, exist_ok=True)
     uel_sha = _sha256(EXP_V5_R1_PATH)
-    inp_sha = _sha256(CASE1_INP_PATH)
+    c1_inp_sha = _sha256(CASE1_INP_PATH)
+    c2_inp_sha = _sha256(CASE2_INP_PATH)
+    c4_inp_sha = _sha256(CASE4_7HOLE_INP_PATH)
     specs = [
         ("M1_EXP_C1_INC_ORIG_5_MANIFEST.json", "PK_C1_INC_ORIG_5", "UNIFORM", 5, 0.00020, 0.00020, 0.00020),
         ("M1_EXP_C1_INC_A_20_MANIFEST.json", "PK_C1_INC_A_20", "UNIFORM", 20, 0.00005, 0.00005, 0.00005),
         ("M1_EXP_C1_INC_B_50_MANIFEST.json", "PK_C1_INC_B_50", "UNIFORM", 50, 0.00002, 0.00002, 0.00002),
-        ("M1_EXP_C1_INC_C_ADAPTIVE_MANIFEST.json", "PK_C1_INC_C_ADAPTIVE", "CONVERGENCE_ADAPTIVE", None, 0.00010, 0.00002, 0.00020),
+        ("M1_EXP_C1_INC_C_ADAPTIVE_MANIFEST.json", "PK_C1_INC_C_ADAPTIVE", "CONVERGENCE_ADAPTIVE", None, 0.00005, 0.000001, 0.00020),
     ]
     paths: list[Path] = []
     for fname, job, mode, ext_count, du_init, du_min, du_max in specs:
@@ -62,6 +66,9 @@ def generate_proposed_manifests() -> list[Path]:
                 "du_init_mm": du_init,
                 "du_min_mm": du_min,
                 "du_max_mm": du_max,
+                "shrink_factor": 0.5,
+                "growth_factor": 1.25 if mode == "CONVERGENCE_ADAPTIVE" else 1.0,
+                "easy_streak_required": 3 if mode == "CONVERGENCE_ADAPTIVE" else None,
                 "conditional_fix13_remeshing": True,
                 "remesh_trigger_max_d": aic.F1852_DAMAGE_TRIGGER_MAX_D,
                 "fixed_load_reequilibration_required_after_remesh": True,
@@ -70,7 +77,7 @@ def generate_proposed_manifests() -> list[Path]:
                 "uel_path": str(EXP_V5_R1_PATH.relative_to(REPO_ROOT)).replace("\\", "/"),
                 "uel_sha256": uel_sha,
                 "base_inp_path": str(CASE1_INP_PATH.relative_to(REPO_ROOT)).replace("\\", "/"),
-                "base_inp_sha256": inp_sha,
+                "base_inp_sha256": c1_inp_sha,
                 "frozen_production_uel_preserved": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
             },
             "proposed_resources_when_authorized": {
@@ -95,6 +102,219 @@ def generate_proposed_manifests() -> list[Path]:
         p = PKG_DIR / fname
         p.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
         paths.append(p)
+
+    # Section-5 Native Experimental Campaign Operations (EXP-01 .. EXP-04)
+    exp_specs = [
+        {
+            "filename": "M1_EXP01_C1_ADAPTIVE_MANIFEST.json",
+            "operation_id": "EXP-01",
+            "job_name": "PK_C1_ADAPT_INC_EXP01",
+            "case_id": "CASE1_STRAIGHT_NOTCH",
+            "strategy_label": "Adaptive increment",
+            "mode": "CONVERGENCE_ADAPTIVE",
+            "interval_u2_mm": [0.008850, 0.009850],
+            "interval_justification": (
+                "Matches PK_C1_C00_EXP5R1_DONOR_V3.inp Step-1 hold at u2=0.008850 mm (queued 1429337.mmaster02) "
+                "through Step-2 active fracture window up to 0.009850 mm (span 0.0010 mm)."
+            ),
+            "params": {
+                "du_init_mm": 0.00005,
+                "du_max_mm": 0.0002,
+                "du_min_mm": 0.000001,
+                "reduction_factor": 0.5,
+                "growth_factor": 1.25,
+                "easy_streak_required": 3,
+                "parameter_classification": "PROPOSED_EXPERIMENTAL_SETTINGS_NOT_VALIDATED_UNIVERSAL",
+            },
+            "base_inp_path": str(CASE1_INP_PATH.relative_to(REPO_ROOT)).replace("\\", "/"),
+            "base_inp_sha256": c1_inp_sha,
+            "donor_status": "BLOCKED_ON_QUEUED_1429337_AND_G_CKPT_01_TO_06_AUDIT",
+            "blockers": [
+                "Case 1 C00 EXP_V5_R1 donor 1429337.mmaster02 is currently queued (Q) and has not yet completed G_CKPT_01..06 qualification (historical 1429164 inadmissible: d_min=-0.004114).",
+                "Cross-run Abaqus *RESTART checkpoint restoration remains UNQUALIFIED_PENDING_EXP5R1_RC03_NATIVE_RESTART_PARITY.",
+                "Requires separate independent review release before Invoke-Mode1Execution.ps1 invocation.",
+            ],
+        },
+        {
+            "filename": "M1_EXP02_C2_ADAPTIVE_MANIFEST.json",
+            "operation_id": "EXP-02",
+            "job_name": "PK_C2_ADAPT_INC_EXP02",
+            "case_id": "CASE2_OFF_AXIS_HOLE",
+            "strategy_label": "Adaptive increment",
+            "mode": "CONVERGENCE_ADAPTIVE",
+            "interval_u2_mm": [0.005000, 0.007350],
+            "interval_justification": (
+                "Derived from PK_C2_C00_EXP5_DONOR.inp Step-1 ramp end u2=0.005000 mm and Case 2 historical healing onset "
+                "at u2=0.005050 mm (Step-2 Frame 1 Inc 5 of 1429165) up to the historical transfer checkpoint u2=0.007350 mm "
+                "(before snap-back region inc 86-90; span 0.002350 mm)."
+            ),
+            "params": {
+                "du_init_mm": 0.00005,
+                "du_max_mm": 0.00015,
+                "du_min_mm": 0.000001,
+                "reduction_factor": 0.5,
+                "growth_factor": 1.25,
+                "easy_streak_required": 3,
+                "parameter_classification": "PROPOSED_CASE2_DONOR_ALIGNED_SETTINGS",
+            },
+            "base_inp_path": str(CASE2_INP_PATH.relative_to(REPO_ROOT)).replace("\\", "/"),
+            "base_inp_sha256": c2_inp_sha,
+            "donor_status": "BLOCKED_HISTORICAL_1429165_INADMISSIBLE_NO_EXP5R1_C2_DONOR_EXECUTED",
+            "blockers": [
+                "Historical Case 2 donor 1429165 was ruled INADMISSIBLE_UNDER_STRICT_IRREVERSIBILITY__REGENERATION_REQUIRED (60/98 frames healed).",
+                "P1_case2_c00_exp5_donor (PK_C2_C00_EXP5_DONOR.inp, DB8925D2) was packaged for older EXP_V5 (457CBAA0), not updated/datachecked/solved under EXP_V5_R1 (40D3803C).",
+                "Cross-run restart parity UNVERIFIED under CROSS_BENCHMARK_ACCEPTANCE_MATRIX.json.",
+            ],
+        },
+        {
+            "filename": "M1_EXP03_C4_7HOLE_ADAPTIVE_MANIFEST.json",
+            "operation_id": "EXP-03",
+            "job_name": "PK_C4_7HOLE_ADAPT_INC_EXP03",
+            "case_id": "CASE4_CANONICAL_SEVEN_HOLE_PLATE",
+            "strategy_label": "Adaptive increment",
+            "mode": "CONVERGENCE_ADAPTIVE",
+            "interval_u2_mm": [0.005000, 0.007000],
+            "interval_justification": (
+                "Derived from canonical seven-hole deck PK_F1726_SEVEN_HOLE_COARSE.inp (098B954F, 2,566 phys elems: 2,465 quads + 101 tris) "
+                "Step-1 elastic end u2=0.0050 mm through Step-2 localization window u2=0.0070 mm (coarse ODB terminated at u2=0.00655773 mm, "
+                "rf2=0.80640 kN, upper corridor max_d=0.47602)."
+            ),
+            "params": {
+                "du_init_mm": 0.000025,
+                "du_max_mm": 0.0001,
+                "du_min_mm": 0.000001,
+                "reduction_factor": 0.5,
+                "growth_factor": 1.25,
+                "easy_streak_required": 3,
+                "parameter_classification": "PROPOSED_SEVEN_HOLE_LOCALIZATION_SETTINGS",
+            },
+            "base_inp_path": str(CASE4_7HOLE_INP_PATH.relative_to(REPO_ROOT)).replace("\\", "/"),
+            "base_inp_sha256": c4_inp_sha,
+            "donor_status": "BLOCKED_NO_EXP5R1_SEVEN_HOLE_DECK_OR_DONOR_OR_FIX13_ADAPTER",
+            "blockers": [
+                "PK_F1726_SEVEN_HOLE_COARSE.inp targets legacy f1720_direct_coupling_uel.for (VARIABLES=18) and has not been ported/datachecked for EXP_V5_R1 (40D3803C).",
+                "No EXP_V5_R1 canonical seven-hole C00 donor exists (five-hole PK_C4_EXP5_FIVEHOLE_T1 is diagnostic only and explicitly excluded).",
+                "Seven-hole multi-front void-isolation FIX-13 adapter and cross-run restart parity are not yet qualified.",
+            ],
+        },
+        {
+            "filename": "M1_EXP04_C1_FIXED_FINE_MANIFEST.json",
+            "operation_id": "EXP-04",
+            "job_name": "PK_C1_FIXED_FINE_EXP04",
+            "case_id": "CASE1_STRAIGHT_NOTCH",
+            "strategy_label": "Fixed fine-increment control",
+            "mode": "UNIFORM",
+            "interval_u2_mm": [0.008850, 0.009850],
+            "interval_justification": (
+                "Identical Case 1 Step-2 interval [0.008850, 0.009850] mm paired directly with EXP-01 at fixed fine step "
+                "du = 0.00005 mm (20 external advances)."
+            ),
+            "params": {
+                "nominal_external_advances": 20,
+                "du_init_mm": 0.00005,
+                "du_max_mm": 0.00005,
+                "du_min_mm": 0.00005,
+                "reduction_factor": 1.0,
+                "growth_factor": 1.0,
+                "easy_streak_required": None,
+                "parameter_classification": "FIXED_FINE_CONTROL_PAIRED_WITH_EXP01",
+            },
+            "base_inp_path": str(CASE1_INP_PATH.relative_to(REPO_ROOT)).replace("\\", "/"),
+            "base_inp_sha256": c1_inp_sha,
+            "donor_status": "BLOCKED_ON_QUEUED_1429337_AND_G_CKPT_01_TO_06_AUDIT",
+            "blockers": [
+                "Shares Case 1 EXP_V5_R1 donor dependency on queued 1429337.mmaster02 and G_CKPT_01..06 qualification.",
+                "Cross-run Abaqus *RESTART checkpoint restoration remains UNQUALIFIED_PENDING_EXP5R1_RC03_NATIVE_RESTART_PARITY.",
+                "Requires separate independent review release before Invoke-Mode1Execution.ps1 invocation.",
+            ],
+        },
+    ]
+
+    summary_ops = []
+    for sp in exp_specs:
+        doc = {
+            "schema": "METHOD_C_NATIVE_EXP_OPERATION_MANIFEST_V1",
+            "operation_id": sp["operation_id"],
+            "job_name": sp["job_name"],
+            "case_id": sp["case_id"],
+            "strategy": sp["strategy_label"],
+            "mode": sp["mode"],
+            "branch": "exp/method-c-adaptive-increment-controller-v1",
+            "release_eligibility": "BLOCKED_PENDING_DONOR_AND_RESTART_QUALIFICATION",
+            "max_new_pbs_submissions_requested_after_unblock": 1,
+            "submitted_pbs_submissions": 0,
+            "automatic_retry": False,
+            "interval_u2_mm": sp["interval_u2_mm"],
+            "interval_justification": sp["interval_justification"],
+            "increment_parameters": sp["params"],
+            "conditional_fix13_remeshing": True,
+            "remesh_trigger_max_d": aic.F1852_DAMAGE_TRIGGER_MAX_D,
+            "fixed_load_reequilibration_required_after_remesh": True,
+            "immutable_physics_pins": {
+                "uel_path": str(EXP_V5_R1_PATH.relative_to(REPO_ROOT)).replace("\\", "/"),
+                "uel_sha256": uel_sha,
+                "base_inp_path": sp["base_inp_path"],
+                "base_inp_sha256": sp["base_inp_sha256"],
+                "frozen_production_uel_preserved": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+            },
+            "target_resources": {
+                "cpus": 1,
+                "memory_gb": 16,
+                "walltime_hours": 2,
+                "execution_mode": "serial",
+                "max_submissions": 1,
+                "automatic_resubmission": False,
+            },
+            "donor_qualification_status": sp["donor_status"],
+            "native_cross_run_rollback": aic.NATIVE_ROLLBACK_STATUS,
+            "exact_blockers": sp["blockers"],
+            "proposed_execution_command_when_unblocked_and_approved": (
+                f"powershell -NoProfile -ExecutionPolicy Bypass -File scripts/hpc/Invoke-Mode1Execution.ps1 "
+                f"-ManifestPath models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/{sp['filename']}"
+            ),
+            "stopping_conditions": [
+                "Complete target u2 interval cleanly, OR",
+                "Fail closed on MIN_INCREMENT_EXHAUSTED, non-convergence, residual/KKT breach, bound/irreversibility/history breach, or >5% matched-load discontinuity with bit-exact state preservation (zero automatic retry).",
+            ],
+            "required_numerical_evidence": [
+                "Complete force-displacement curve",
+                "Accepted and rejected external advances",
+                "Actual increment-size evolution",
+                "Mechanical residual evolution",
+                "Constrained phase residual evolution",
+                "Damage bounds and healing violations",
+                "History irreversibility",
+                "Work-energy balance",
+                "Mesh evolution",
+                "Number of genuine remeshing cycles",
+                "Crack-tip progression",
+                "Total CPU and wall time",
+                "Comparison against corresponding existing Method C trajectory",
+            ],
+        }
+        p = PKG_DIR / sp["filename"]
+        p.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+        paths.append(p)
+        summary_ops.append({
+            "operation_id": sp["operation_id"],
+            "job_name": sp["job_name"],
+            "case_id": sp["case_id"],
+            "strategy": sp["strategy_label"],
+            "manifest": str(p.relative_to(REPO_ROOT)).replace("\\", "/"),
+            "manifest_sha256": _sha256(p),
+            "donor_status": sp["donor_status"],
+            "submitted_now": False,
+            "blockers": sp["blockers"],
+        })
+
+    camp_sum = THIS_DIR / "NATIVE_EXPERIMENTAL_CAMPAIGN_SUMMARY.json"
+    camp_sum.write_text(json.dumps({
+        "schema": "METHOD_C_ADAPTIVE_INC_CAMPAIGN_SUMMARY_V1",
+        "eligible_for_immediate_submission_count": 0,
+        "submitted_pbs_ids": [],
+        "operations": summary_ops,
+    }, indent=2) + "\n", encoding="utf-8")
+    paths.append(camp_sum)
     return paths
 
 

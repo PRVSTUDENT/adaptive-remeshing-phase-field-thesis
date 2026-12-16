@@ -1,0 +1,72 @@
+{
+  "schema": "METHOD_C_NATIVE_EXP_OPERATION_MANIFEST_V1",
+  "operation_id": "EXP-03",
+  "job_name": "PK_C4_7HOLE_ADAPT_INC_EXP03",
+  "case_id": "CASE4_CANONICAL_SEVEN_HOLE_PLATE",
+  "strategy": "Adaptive increment",
+  "mode": "CONVERGENCE_ADAPTIVE",
+  "branch": "exp/method-c-adaptive-increment-controller-v1",
+  "release_eligibility": "BLOCKED_PENDING_DONOR_AND_RESTART_QUALIFICATION",
+  "max_new_pbs_submissions_requested_after_unblock": 1,
+  "submitted_pbs_submissions": 0,
+  "automatic_retry": false,
+  "interval_u2_mm": [
+    0.005,
+    0.007
+  ],
+  "interval_justification": "Derived from canonical seven-hole deck PK_F1726_SEVEN_HOLE_COARSE.inp (098B954F, 2,566 phys elems: 2,465 quads + 101 tris) Step-1 elastic end u2=0.0050 mm through Step-2 localization window u2=0.0070 mm (coarse ODB terminated at u2=0.00655773 mm, rf2=0.80640 kN, upper corridor max_d=0.47602).",
+  "increment_parameters": {
+    "du_init_mm": 2.5e-05,
+    "du_max_mm": 0.0001,
+    "du_min_mm": 1e-06,
+    "reduction_factor": 0.5,
+    "growth_factor": 1.25,
+    "easy_streak_required": 3,
+    "parameter_classification": "PROPOSED_SEVEN_HOLE_LOCALIZATION_SETTINGS"
+  },
+  "conditional_fix13_remeshing": true,
+  "remesh_trigger_max_d": 0.5,
+  "fixed_load_reequilibration_required_after_remesh": true,
+  "immutable_physics_pins": {
+    "uel_path": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+    "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "base_inp_path": "models/pandey_kumar_mode1/218_f1726_seven_hole_study/PK_F1726_SEVEN_HOLE_COARSE.inp",
+    "base_inp_sha256": "098B954F04495456671B6C1C54DCD31D3DC2D7A7CE56EF6CADC60490D0FFCF73",
+    "frozen_production_uel_preserved": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "target_resources": {
+    "cpus": 1,
+    "memory_gb": 16,
+    "walltime_hours": 2,
+    "execution_mode": "serial",
+    "max_submissions": 1,
+    "automatic_resubmission": false
+  },
+  "donor_qualification_status": "BLOCKED_NO_EXP5R1_SEVEN_HOLE_DECK_OR_DONOR_OR_FIX13_ADAPTER",
+  "native_cross_run_rollback": "UNQUALIFIED_PENDING_EXP5R1_RC03_NATIVE_RESTART_PARITY",
+  "exact_blockers": [
+    "PK_F1726_SEVEN_HOLE_COARSE.inp targets legacy f1720_direct_coupling_uel.for (VARIABLES=18) and has not been ported/datachecked for EXP_V5_R1 (40D3803C).",
+    "No EXP_V5_R1 canonical seven-hole C00 donor exists (five-hole PK_C4_EXP5_FIVEHOLE_T1 is diagnostic only and explicitly excluded).",
+    "Seven-hole multi-front void-isolation FIX-13 adapter and cross-run restart parity are not yet qualified."
+  ],
+  "proposed_execution_command_when_unblocked_and_approved": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/hpc/Invoke-Mode1Execution.ps1 -ManifestPath models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP03_C4_7HOLE_ADAPTIVE_MANIFEST.json",
+  "stopping_conditions": [
+    "Complete target u2 interval cleanly, OR",
+    "Fail closed on MIN_INCREMENT_EXHAUSTED, non-convergence, residual/KKT breach, bound/irreversibility/history breach, or >5% matched-load discontinuity with bit-exact state preservation (zero automatic retry)."
+  ],
+  "required_numerical_evidence": [
+    "Complete force-displacement curve",
+    "Accepted and rejected external advances",
+    "Actual increment-size evolution",
+    "Mechanical residual evolution",
+    "Constrained phase residual evolution",
+    "Damage bounds and healing violations",
+    "History irreversibility",
+    "Work-energy balance",
+    "Mesh evolution",
+    "Number of genuine remeshing cycles",
+    "Crack-tip progression",
+    "Total CPU and wall time",
+    "Comparison against corresponding existing Method C trajectory"
+  ]
+}

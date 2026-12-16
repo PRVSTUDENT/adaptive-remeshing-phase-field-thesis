@@ -31,19 +31,22 @@ class TestAdaptiveIncrementControllerV1(unittest.TestCase):
         cfg = aic.ControllerConfig(
             mode="CONVERGENCE_ADAPTIVE",
             du_init=5.0e-5,
-            du_min=1.0e-5,
+            du_min=1.0e-6,
             du_max=2.0e-4,
-            easy_streak_required=2,
+            grow_factor=1.25,
+            shrink_factor=0.5,
+            easy_dd_max=0.08,
+            easy_streak_required=3,
             remesh_enabled=False,
         )
-        res = aic.AdaptiveIncrementController(cfg).run(st, st.u_ext_mm + 0.0010, backend)
+        res = aic.AdaptiveIncrementController(cfg).run(st, st.u_ext_mm + 0.0015, backend)
         self.assertEqual(res["status"], "COMPLETED")
         self.assertEqual(res["rejected_load_trials"], 0)
-        self.assertAlmostEqual(res["u_final_mm"], st.u_ext_mm + 0.0010, places=11)
+        self.assertAlmostEqual(res["u_final_mm"], st.u_ext_mm + 0.0015, places=11)
         dus = [h["du_mm"] for h in res["history"] if h["kind"] == "LOAD_ADVANCE_ACCEPTED"]
-        # Should grow beyond initial 5e-5 up toward 2e-4
+        # Should grow beyond initial 5e-5 up toward 2e-4 after 3-step easy streaks
         self.assertGreater(max(dus), 1.0e-4)
-        self.assertLess(len(dus), 15)
+        self.assertLess(len(dus), 20)
 
     def test_02_difficult_convergence_shrinks_and_separates_internal_external(self) -> None:
         st = self.base_state.clone()
@@ -253,6 +256,48 @@ class TestAdaptiveIncrementControllerV1(unittest.TestCase):
             strats["Experiment_C_Convergence_Adaptive"]["external_advances_accepted"],
             strats["Experiment_B_50_Advances"]["external_advances_accepted"],
         )
+
+    def test_13_phase_kkt_residual_failure_rejected_and_rolled_back(self) -> None:
+        st = self.base_state.clone()
+        init_hash = st.fingerprint()
+
+        def inject_kkt(_prev: aic.CommittedState, _u: float, tr: aic.TrialStepResult) -> aic.TrialStepResult:
+            tr.phase_kkt_res_kNmm = 5.0e-5  # Exceeds registered 1e-6 kN*mm KKT limit
+            return tr
+
+        backend = osh.CalibratedCase1OfflineBackend(st, softening_center_mm=0.020, fault_injector=inject_kkt)
+        cfg = aic.ControllerConfig(
+            mode="CONVERGENCE_ADAPTIVE",
+            du_init=5.0e-5,
+            du_min=1.0e-6,
+            max_consecutive_rejections=2,
+            remesh_enabled=False,
+        )
+        res = aic.AdaptiveIncrementController(cfg).run(st, st.u_ext_mm + 0.0001, backend)
+        self.assertEqual(res["status"], "MAX_CONSECUTIVE_REJECTIONS_EXHAUSTED")
+        self.assertEqual(res["committed_state_sha256"], init_hash)
+        self.assertTrue(any("PHASE_KKT_EXCEEDED" in r for r in res["rollback_events"][0]["reasons"]))
+        self.assertTrue(all(ev["bit_exact_rollback"] for ev in res["rollback_events"]))
+
+    def test_14_section3_exact_streak3_growth_1p25_and_min_1e6(self) -> None:
+        cfg_default = aic.ControllerConfig(remesh_enabled=False)
+        self.assertAlmostEqual(cfg_default.du_init, 5.0e-5)
+        self.assertAlmostEqual(cfg_default.du_max, 2.0e-4)
+        self.assertAlmostEqual(cfg_default.du_min, 1.0e-6)
+        self.assertAlmostEqual(cfg_default.shrink_factor, 0.5)
+        self.assertAlmostEqual(cfg_default.grow_factor, 1.25)
+        self.assertEqual(cfg_default.easy_streak_required, 3)
+
+        st = self.base_state.clone()
+        backend = osh.CalibratedCase1OfflineBackend(st, softening_center_mm=0.020)
+        res = aic.AdaptiveIncrementController(cfg_default).run(st, st.u_ext_mm + 0.00035, backend)
+        self.assertEqual(res["status"], "COMPLETED")
+        dus = [h["du_mm"] for h in res["history"] if h["kind"] == "LOAD_ADVANCE_ACCEPTED"]
+        # First 3 steps at 5e-5, 4th step grows by 1.25 -> 6.25e-5
+        self.assertAlmostEqual(dus[0], 5.0e-5, places=11)
+        self.assertAlmostEqual(dus[1], 5.0e-5, places=11)
+        self.assertAlmostEqual(dus[2], 5.0e-5, places=11)
+        self.assertAlmostEqual(dus[3], 6.25e-5, places=11)
 
 
 if __name__ == "__main__":

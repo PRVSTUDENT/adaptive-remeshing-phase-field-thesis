@@ -202,18 +202,20 @@ class SolverBackend(Protocol):
 
 @dataclass
 class ControllerConfig:
+    """Proposed experimental controller settings (not validated universal parameters)."""
+
     mode: str = "CONVERGENCE_ADAPTIVE"  # "UNIFORM" or "CONVERGENCE_ADAPTIVE"
     du_init: float = 5.0e-5
-    du_min: float = 1.0e-5
+    du_min: float = 1.0e-6
     du_max: float = 2.0e-4
-    grow_factor: float = 1.5
-    shrink_factor: float = 0.6
+    grow_factor: float = 1.25
+    shrink_factor: float = 0.5
     cutback_factor: float = 0.5
     easy_iters_max: int = 4
     tight_iters_min: int = 8
     easy_dd_max: float = 0.05
     tight_dd_min: float = 0.12
-    easy_streak_required: int = 2
+    easy_streak_required: int = 3
     max_external_steps: int = 500
     max_consecutive_rejections: int = 20
     allow_cutback_on_uniform: bool = False

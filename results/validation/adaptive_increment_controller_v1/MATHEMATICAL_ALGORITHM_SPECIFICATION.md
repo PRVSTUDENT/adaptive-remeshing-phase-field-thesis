@@ -60,3 +60,15 @@ Tail clamping ensures exact arrival at $u_{\mathrm{target}}$ (including splittin
 Only AFTER $\mathcal{S}_{k+1}$ is committed: evaluate `should_remesh(S_{k+1})` strictly from accepted $\mathcal{S}_{k+1}$ fields:
 - Active damage trigger (`max(d_{k+1}) >= 0.50` F1852 envelope) AND unrefined candidate set $\Omega_{\mathrm{mark}}(\mathcal{S}_{k+1}) = \text{select\_causal\_refinement\_eids}(\mathcal{S}_{k+1}) \neq \emptyset$ (bounded by `max_remesh_cycles` and `allowed_max_level`), reusing `donor_space_refiner_v2.py` (`FIX-13`).
 - Trial state is NEVER used to mark elements or alter committed $\mathcal{S}_k$.
+
+## 7. Proposed Case 1 Experimental Settings (Not Universal Parameters)
+
+For the Case 1 experimental campaign (`EXP-01`), the initial controller parameterisation is:
+- $\Delta u_{\mathrm{init}} = 5.0 \times 10^{-5}\text{ mm}$ ($0.00005\text{ mm}$)
+- $\Delta u_{\max} = 2.0 \times 10^{-4}\text{ mm}$ ($0.0002\text{ mm}$)
+- $\Delta u_{\min} = 1.0 \times 10^{-6}\text{ mm}$ ($0.000001\text{ mm}$)
+- Reduction factor $\gamma_{\mathrm{shrink}} = \gamma_{\mathrm{cut}} = 0.5$
+- Growth factor $\gamma_{\mathrm{grow}} = 1.25$ triggered after $p_{\mathrm{grow}} = 3$ consecutive easy accepted advances.
+
+These values are proposed experimental settings for Case 1 over `[0.00885, 0.00985] mm`, not validated universal parameters across benchmarks. Case 2 and canonical seven-hole Case 4 intervals and initial step sizes are justified individually against their respective donor step transitions and snap-back/localization scales.
+

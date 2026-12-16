@@ -1,0 +1,73 @@
+{
+  "schema": "METHOD_C_NATIVE_EXP_OPERATION_MANIFEST_V1",
+  "operation_id": "EXP-04",
+  "job_name": "PK_C1_FIXED_FINE_EXP04",
+  "case_id": "CASE1_STRAIGHT_NOTCH",
+  "strategy": "Fixed fine-increment control",
+  "mode": "UNIFORM",
+  "branch": "exp/method-c-adaptive-increment-controller-v1",
+  "release_eligibility": "BLOCKED_PENDING_DONOR_AND_RESTART_QUALIFICATION",
+  "max_new_pbs_submissions_requested_after_unblock": 1,
+  "submitted_pbs_submissions": 0,
+  "automatic_retry": false,
+  "interval_u2_mm": [
+    0.00885,
+    0.00985
+  ],
+  "interval_justification": "Identical Case 1 Step-2 interval [0.008850, 0.009850] mm paired directly with EXP-01 at fixed fine step du = 0.00005 mm (20 external advances).",
+  "increment_parameters": {
+    "nominal_external_advances": 20,
+    "du_init_mm": 5e-05,
+    "du_max_mm": 5e-05,
+    "du_min_mm": 5e-05,
+    "reduction_factor": 1.0,
+    "growth_factor": 1.0,
+    "easy_streak_required": null,
+    "parameter_classification": "FIXED_FINE_CONTROL_PAIRED_WITH_EXP01"
+  },
+  "conditional_fix13_remeshing": true,
+  "remesh_trigger_max_d": 0.5,
+  "fixed_load_reequilibration_required_after_remesh": true,
+  "immutable_physics_pins": {
+    "uel_path": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+    "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "base_inp_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor_v4/solve/PK_C1_C00_EXP5R1_DONOR_V3.inp",
+    "base_inp_sha256": "FC10EA02B48E24043FC2F7D5D4A94B293A0284A5771D24C26012A7F6E70AFF24",
+    "frozen_production_uel_preserved": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "target_resources": {
+    "cpus": 1,
+    "memory_gb": 16,
+    "walltime_hours": 2,
+    "execution_mode": "serial",
+    "max_submissions": 1,
+    "automatic_resubmission": false
+  },
+  "donor_qualification_status": "BLOCKED_ON_QUEUED_1429337_AND_G_CKPT_01_TO_06_AUDIT",
+  "native_cross_run_rollback": "UNQUALIFIED_PENDING_EXP5R1_RC03_NATIVE_RESTART_PARITY",
+  "exact_blockers": [
+    "Shares Case 1 EXP_V5_R1 donor dependency on queued 1429337.mmaster02 and G_CKPT_01..06 qualification.",
+    "Cross-run Abaqus *RESTART checkpoint restoration remains UNQUALIFIED_PENDING_EXP5R1_RC03_NATIVE_RESTART_PARITY.",
+    "Requires separate independent review release before Invoke-Mode1Execution.ps1 invocation."
+  ],
+  "proposed_execution_command_when_unblocked_and_approved": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/hpc/Invoke-Mode1Execution.ps1 -ManifestPath models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP04_C1_FIXED_FINE_MANIFEST.json",
+  "stopping_conditions": [
+    "Complete target u2 interval cleanly, OR",
+    "Fail closed on MIN_INCREMENT_EXHAUSTED, non-convergence, residual/KKT breach, bound/irreversibility/history breach, or >5% matched-load discontinuity with bit-exact state preservation (zero automatic retry)."
+  ],
+  "required_numerical_evidence": [
+    "Complete force-displacement curve",
+    "Accepted and rejected external advances",
+    "Actual increment-size evolution",
+    "Mechanical residual evolution",
+    "Constrained phase residual evolution",
+    "Damage bounds and healing violations",
+    "History irreversibility",
+    "Work-energy balance",
+    "Mesh evolution",
+    "Number of genuine remeshing cycles",
+    "Crack-tip progression",
+    "Total CPU and wall time",
+    "Comparison against corresponding existing Method C trajectory"
+  ]
+}

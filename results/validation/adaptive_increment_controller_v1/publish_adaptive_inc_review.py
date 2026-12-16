@@ -10,12 +10,12 @@ REPO_ROOT = Path(r"D:\Master thesis\Adaptive remeshing")
 OUT_DIR = REPO_ROOT / "results" / "validation" / "adaptive_increment_controller_v1"
 MANIFEST_DIR = REPO_ROOT / "models" / "pandey_kumar_mode1" / "336_method_c_adaptive_inc_exp_v1"
 DRAFT_PATH = Path(
-    r"C:\Users\pruth\.gemini\antigravity-cli\brain\c68035a0-28a0-48d2-8d91-20afbb6718b2\scratch\HND-C22R-ADAPTINC-20261216-001.request-draft.txt"
+    r"C:\Users\pruth\.gemini\antigravity-cli\brain\c68035a0-28a0-48d2-8d91-20afbb6718b2\scratch\HND-C22R-ADAPTINC-20261216-002.request-draft.txt"
 )
 RULES_PATH = REPO_ROOT / ".agents" / "scripts" / "bridge_rules.txt"
 POLICY_PATH = REPO_ROOT / ".agents" / "scripts" / "bridge_research_policy.json"
 
-HND_ID = "HND-C22R-ADAPTINC-20261216-001"
+HND_ID = "HND-C22R-ADAPTINC-20261216-002"
 TASK_ID = "METHOD_C_ADAPTIVE_INCREMENT_CONTROLLER_EXPERIMENT_V1"
 GOAL_ID = "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1"
 BRANCH = "exp/method-c-adaptive-increment-controller-v1"
@@ -32,6 +32,7 @@ DELIVERABLE_PATHS = [
     "results/validation/adaptive_increment_controller_v1/FOUR_STRATEGY_OFFLINE_COMPARISON.json",
     "results/validation/adaptive_increment_controller_v1/ROLLBACK_INTEGRITY_EVIDENCE.json",
     "results/validation/adaptive_increment_controller_v1/REGRESSION_TEST_REPORT.json",
+    "results/validation/adaptive_increment_controller_v1/NATIVE_EXPERIMENTAL_CAMPAIGN_SUMMARY.json",
     "results/validation/adaptive_increment_controller_v1/fig_adaptive_inc_four_strategy_comparison.png",
     "results/validation/adaptive_increment_controller_v1/ARTIFACT_HASHES_SHA256.json",
     "results/validation/adaptive_increment_controller_v1/publish_adaptive_inc_review.py",
@@ -39,6 +40,10 @@ DELIVERABLE_PATHS = [
     "models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP_C1_INC_A_20_MANIFEST.json",
     "models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP_C1_INC_B_50_MANIFEST.json",
     "models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP_C1_INC_C_ADAPTIVE_MANIFEST.json",
+    "models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP01_C1_ADAPTIVE_MANIFEST.json",
+    "models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP02_C2_ADAPTIVE_MANIFEST.json",
+    "models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP03_C4_7HOLE_ADAPTIVE_MANIFEST.json",
+    "models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP04_C1_FIXED_FINE_MANIFEST.json",
 ]
 
 
@@ -66,6 +71,7 @@ def main() -> int:
     rollback = json.loads((OUT_DIR / "ROLLBACK_INTEGRITY_EVIDENCE.json").read_text(encoding="utf-8"))
     reg = json.loads((OUT_DIR / "REGRESSION_TEST_REPORT.json").read_text(encoding="utf-8"))
     inv = json.loads((OUT_DIR / "CAPABILITY_AND_GAP_INVENTORY.json").read_text(encoding="utf-8"))
+    camp = json.loads((OUT_DIR / "NATIVE_EXPERIMENTAL_CAMPAIGN_SUMMARY.json").read_text(encoding="utf-8"))
 
     deliverable_hashes = {
         rel: {
@@ -82,7 +88,7 @@ def main() -> int:
         "correlation_id": HND_ID,
         "task_id": TASK_ID,
         "goal_id": GOAL_ID,
-        "title": "Method C Experimental Adaptive Increment Controller V1 — Offline Implementation, Rollback Proof & Proposed Case 1 Four-Strategy Manifests",
+        "title": "Method C Experimental Adaptive Increment Controller V1 — Section 3 Params, 14/14 Tests, Rollback Proof & EXP-01..EXP-04 Native Proposals",
         "canonical_rules_sha256": sha256_upper(RULES_PATH),
         "canonical_policy_sha256": sha256_upper(POLICY_PATH),
         "reviewed_branch": BRANCH,
@@ -92,7 +98,7 @@ def main() -> int:
             "new_pbs_submissions": 0,
             "automatic_retries": 0,
             "live_controller_or_uel_modified": False,
-            "native_cross_run_checkpoint_restoration": inv.get("native_rollback_qualification"),
+            "native_cross_run_checkpoint_restoration": inv["native_checkpoint_restoration_verdict"]["status"],
             "preserved_production_assets": [
                 "frozen CE8D5EDC",
                 "EXP_V5_R1 (40D3803C)",
@@ -124,12 +130,12 @@ def main() -> int:
             "scenarios": [s["scenario"] for s in rollback["scenarios"]],
         },
         "four_strategy_offline_comparison": comp,
+        "proposed_native_campaign_exp01_to_exp04": camp,
         "request": (
             f"Please perform an independent structured review of commit {commit} on isolated branch {BRANCH} implementing {TASK_ID} purely offline. "
-            "All 12 unit regression tests passed (0 failures, 0 errors, 0 skipped), bit-exact SHA-256 trial/remesh rollback succeeded across all four adversarial rollback scenarios, "
-            "and cross-run native Abaqus checkpoint restoration is explicitly classified UNQUALIFIED_PENDING_EXP5R1_RC03_NATIVE_RESTART_PARITY rather than simulated. "
-            "The offline Case 1 0.001 mm four-strategy comparison exercises FIX-13 hierarchical prolongation + mixed Q4/T3 re-equilibration while keeping matched-load continuity gates exclusive to remesh events and preserving all registered tolerances unchanged. "
-            "Zero PBS jobs were submitted or requested for immediate launch; advise APPROVE or specific corrections required before any future native P0 Case 1 donor completion and subsequent single-step manifest consideration."
+            "Controller parameters match the updated Case 1 experimental specification (du_init=0.00005, du_max=0.0002, du_min=0.000001, shrink=0.5, growth=1.25 after 3 consecutive easy steps, conditional FIX-13 remesh). "
+            "All 14 regression tests (including phase KKT failure, 3-streak growth, damage healing, history decrease, bounds, NaN, min-increment exhaustion, rejected remesh rollback, FIX-13 sparse re-equilibration, and NATIVE_ROLLBACK_UNQUALIFIED guard) passed 14/14, and bit-exact SHA-256 rollback succeeded across all adversarial scenarios. "
+            "All four native operation manifests (EXP-01 Case 1 adaptive, EXP-02 Case 2 adaptive, EXP-03 Case 4 canonical 7-hole adaptive, EXP-04 Case 1 fixed fine control) are prepared at 0 new PBS submissions with explicit donor and RC03 cross-run restart parity blockers identified. Zero jobs are submitted or requested for immediate launch without prerequisite donor qualification."
         ),
         "research_contract": {
             "goal_id": GOAL_ID,

@@ -430,7 +430,7 @@ class CalibratedCase1OfflineBackend(RealMixedReeqBackend):
 
         e_frac_new = committed_copy.e_fracture_kNmm + max(0.0, 0.22 * dw_outer)
         e_el_new = committed_copy.e_elastic_kNmm + dw_outer - (e_frac_new - committed_copy.e_fracture_kNmm)
-        iters = (9 * n_sub) if in_soft else 3
+        iters = ((9 * n_sub) if du > 3.5e-5 else (4 * n_sub)) if in_soft else 3
         cuts = 1 if (in_soft and du > 6.0e-5) else 0
         trial = aic.TrialStepResult(
             converged=True,
@@ -502,7 +502,7 @@ def run_four_strategy_comparison(base_state: Optional[aic.CommittedState] = None
         base_state,
         softening_center_mm=0.00928,
         softening_width_mm=0.00008,
-        step_fail_du_thresh_mm=0.00009,
+        step_fail_du_thresh_mm=0.000075,
     )
     strategies = {
         "Original_5_Advances": aic.ControllerConfig(
@@ -518,8 +518,8 @@ def run_four_strategy_comparison(base_state: Optional[aic.CommittedState] = None
             allow_cutback_on_uniform=False, remesh_enabled=True, max_remesh_cycles=1, allowed_max_level=1,
         ),
         "Experiment_C_Convergence_Adaptive": aic.ControllerConfig(
-            mode="CONVERGENCE_ADAPTIVE", du_init=0.00010, du_min=0.00002, du_max=0.00020,
-            grow_factor=1.5, shrink_factor=0.6, easy_streak_required=1,
+            mode="CONVERGENCE_ADAPTIVE", du_init=0.00005, du_min=0.000001, du_max=0.00020,
+            grow_factor=1.25, shrink_factor=0.5, easy_streak_required=3,
             remesh_enabled=True, max_remesh_cycles=1, allowed_max_level=1,
         ),
     }

@@ -1,0 +1,67 @@
+{
+  "schema": "METHOD_C_ADAPTIVE_INC_CAMPAIGN_SUMMARY_V1",
+  "eligible_for_immediate_submission_count": 0,
+  "submitted_pbs_ids": [],
+  "operations": [
+    {
+      "operation_id": "EXP-01",
+      "job_name": "PK_C1_ADAPT_INC_EXP01",
+      "case_id": "CASE1_STRAIGHT_NOTCH",
+      "strategy": "Adaptive increment",
+      "manifest": "models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP01_C1_ADAPTIVE_MANIFEST.json",
+      "manifest_sha256": "EBB6E8F55EAADD85DFFDFA7F14B350B7E62F35669F4995AA84E948FC5510CF57",
+      "donor_status": "BLOCKED_ON_QUEUED_1429337_AND_G_CKPT_01_TO_06_AUDIT",
+      "submitted_now": false,
+      "blockers": [
+        "Case 1 C00 EXP_V5_R1 donor 1429337.mmaster02 is currently queued (Q) and has not yet completed G_CKPT_01..06 qualification (historical 1429164 inadmissible: d_min=-0.004114).",
+        "Cross-run Abaqus *RESTART checkpoint restoration remains UNQUALIFIED_PENDING_EXP5R1_RC03_NATIVE_RESTART_PARITY.",
+        "Requires separate independent review release before Invoke-Mode1Execution.ps1 invocation."
+      ]
+    },
+    {
+      "operation_id": "EXP-02",
+      "job_name": "PK_C2_ADAPT_INC_EXP02",
+      "case_id": "CASE2_OFF_AXIS_HOLE",
+      "strategy": "Adaptive increment",
+      "manifest": "models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP02_C2_ADAPTIVE_MANIFEST.json",
+      "manifest_sha256": "364C2CBC11E7AFBEE9768761663046E493C8144D0AF70F2D8BA42E92AB06FEA1",
+      "donor_status": "BLOCKED_HISTORICAL_1429165_INADMISSIBLE_NO_EXP5R1_C2_DONOR_EXECUTED",
+      "submitted_now": false,
+      "blockers": [
+        "Historical Case 2 donor 1429165 was ruled INADMISSIBLE_UNDER_STRICT_IRREVERSIBILITY__REGENERATION_REQUIRED (60/98 frames healed).",
+        "P1_case2_c00_exp5_donor (PK_C2_C00_EXP5_DONOR.inp, DB8925D2) was packaged for older EXP_V5 (457CBAA0), not updated/datachecked/solved under EXP_V5_R1 (40D3803C).",
+        "Cross-run restart parity UNVERIFIED under CROSS_BENCHMARK_ACCEPTANCE_MATRIX.json."
+      ]
+    },
+    {
+      "operation_id": "EXP-03",
+      "job_name": "PK_C4_7HOLE_ADAPT_INC_EXP03",
+      "case_id": "CASE4_CANONICAL_SEVEN_HOLE_PLATE",
+      "strategy": "Adaptive increment",
+      "manifest": "models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP03_C4_7HOLE_ADAPTIVE_MANIFEST.json",
+      "manifest_sha256": "D20CC8AB387CCB688D6F9CB11FE49C4DDB71D158B2270C2E49666AB13B528703",
+      "donor_status": "BLOCKED_NO_EXP5R1_SEVEN_HOLE_DECK_OR_DONOR_OR_FIX13_ADAPTER",
+      "submitted_now": false,
+      "blockers": [
+        "PK_F1726_SEVEN_HOLE_COARSE.inp targets legacy f1720_direct_coupling_uel.for (VARIABLES=18) and has not been ported/datachecked for EXP_V5_R1 (40D3803C).",
+        "No EXP_V5_R1 canonical seven-hole C00 donor exists (five-hole PK_C4_EXP5_FIVEHOLE_T1 is diagnostic only and explicitly excluded).",
+        "Seven-hole multi-front void-isolation FIX-13 adapter and cross-run restart parity are not yet qualified."
+      ]
+    },
+    {
+      "operation_id": "EXP-04",
+      "job_name": "PK_C1_FIXED_FINE_EXP04",
+      "case_id": "CASE1_STRAIGHT_NOTCH",
+      "strategy": "Fixed fine-increment control",
+      "manifest": "models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP04_C1_FIXED_FINE_MANIFEST.json",
+      "manifest_sha256": "0E7D9670B08CC01677A41892805CA55FB155533A692CD58D84912F7916E8A19D",
+      "donor_status": "BLOCKED_ON_QUEUED_1429337_AND_G_CKPT_01_TO_06_AUDIT",
+      "submitted_now": false,
+      "blockers": [
+        "Shares Case 1 EXP_V5_R1 donor dependency on queued 1429337.mmaster02 and G_CKPT_01..06 qualification.",
+        "Cross-run Abaqus *RESTART checkpoint restoration remains UNQUALIFIED_PENDING_EXP5R1_RC03_NATIVE_RESTART_PARITY.",
+        "Requires separate independent review release before Invoke-Mode1Execution.ps1 invocation."
+      ]
+    }
+  ]
+}

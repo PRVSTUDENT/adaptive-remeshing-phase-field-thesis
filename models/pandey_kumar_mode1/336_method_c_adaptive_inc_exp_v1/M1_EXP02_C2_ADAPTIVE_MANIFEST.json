@@ -1,0 +1,72 @@
+{
+  "schema": "METHOD_C_NATIVE_EXP_OPERATION_MANIFEST_V1",
+  "operation_id": "EXP-02",
+  "job_name": "PK_C2_ADAPT_INC_EXP02",
+  "case_id": "CASE2_OFF_AXIS_HOLE",
+  "strategy": "Adaptive increment",
+  "mode": "CONVERGENCE_ADAPTIVE",
+  "branch": "exp/method-c-adaptive-increment-controller-v1",
+  "release_eligibility": "BLOCKED_PENDING_DONOR_AND_RESTART_QUALIFICATION",
+  "max_new_pbs_submissions_requested_after_unblock": 1,
+  "submitted_pbs_submissions": 0,
+  "automatic_retry": false,
+  "interval_u2_mm": [
+    0.005,
+    0.00735
+  ],
+  "interval_justification": "Derived from PK_C2_C00_EXP5_DONOR.inp Step-1 ramp end u2=0.005000 mm and Case 2 historical healing onset at u2=0.005050 mm (Step-2 Frame 1 Inc 5 of 1429165) up to the historical transfer checkpoint u2=0.007350 mm (before snap-back region inc 86-90; span 0.002350 mm).",
+  "increment_parameters": {
+    "du_init_mm": 5e-05,
+    "du_max_mm": 0.00015,
+    "du_min_mm": 1e-06,
+    "reduction_factor": 0.5,
+    "growth_factor": 1.25,
+    "easy_streak_required": 3,
+    "parameter_classification": "PROPOSED_CASE2_DONOR_ALIGNED_SETTINGS"
+  },
+  "conditional_fix13_remeshing": true,
+  "remesh_trigger_max_d": 0.5,
+  "fixed_load_reequilibration_required_after_remesh": true,
+  "immutable_physics_pins": {
+    "uel_path": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+    "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "base_inp_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_donor/PK_C2_C00_EXP5_DONOR.inp",
+    "base_inp_sha256": "DB8925D27C0CEB9434B1D5134AAF5FE1B3B77D75FEF7B1F2373F9B8B1E501F0E",
+    "frozen_production_uel_preserved": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "target_resources": {
+    "cpus": 1,
+    "memory_gb": 16,
+    "walltime_hours": 2,
+    "execution_mode": "serial",
+    "max_submissions": 1,
+    "automatic_resubmission": false
+  },
+  "donor_qualification_status": "BLOCKED_HISTORICAL_1429165_INADMISSIBLE_NO_EXP5R1_C2_DONOR_EXECUTED",
+  "native_cross_run_rollback": "UNQUALIFIED_PENDING_EXP5R1_RC03_NATIVE_RESTART_PARITY",
+  "exact_blockers": [
+    "Historical Case 2 donor 1429165 was ruled INADMISSIBLE_UNDER_STRICT_IRREVERSIBILITY__REGENERATION_REQUIRED (60/98 frames healed).",
+    "P1_case2_c00_exp5_donor (PK_C2_C00_EXP5_DONOR.inp, DB8925D2) was packaged for older EXP_V5 (457CBAA0), not updated/datachecked/solved under EXP_V5_R1 (40D3803C).",
+    "Cross-run restart parity UNVERIFIED under CROSS_BENCHMARK_ACCEPTANCE_MATRIX.json."
+  ],
+  "proposed_execution_command_when_unblocked_and_approved": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/hpc/Invoke-Mode1Execution.ps1 -ManifestPath models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP02_C2_ADAPTIVE_MANIFEST.json",
+  "stopping_conditions": [
+    "Complete target u2 interval cleanly, OR",
+    "Fail closed on MIN_INCREMENT_EXHAUSTED, non-convergence, residual/KKT breach, bound/irreversibility/history breach, or >5% matched-load discontinuity with bit-exact state preservation (zero automatic retry)."
+  ],
+  "required_numerical_evidence": [
+    "Complete force-displacement curve",
+    "Accepted and rejected external advances",
+    "Actual increment-size evolution",
+    "Mechanical residual evolution",
+    "Constrained phase residual evolution",
+    "Damage bounds and healing violations",
+    "History irreversibility",
+    "Work-energy balance",
+    "Mesh evolution",
+    "Number of genuine remeshing cycles",
+    "Crack-tip progression",
+    "Total CPU and wall time",
+    "Comparison against corresponding existing Method C trajectory"
+  ]
+}
