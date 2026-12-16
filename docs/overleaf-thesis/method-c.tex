@@ -237,15 +237,15 @@ In the separate Case~2 investigation, donor healing was observed by $u_2\simeq0.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.93\textwidth,trim=0 0 478 0,clip]{figures/fig_ch4_cases12_rf_curves.pdf}
-  \caption{Case~1 load--displacement responses: fixed \texttt{*STATIC}, narrow-band adaptive and final-band adaptive runs. The inset shows the low-force tail.}
+  \includegraphics[width=0.93\textwidth]{figures/fig_ch4_case1_response.pdf}
+  \caption{Case~1 load--displacement responses: fixed \texttt{*STATIC}, narrow-band adaptive and final-band adaptive runs.}
   \label{fig:ch4-cases12-rf}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.93\textwidth,trim=478 0 0 0,clip]{figures/fig_ch4_cases12_rf_curves.pdf}
-  \caption{Case~2 load--displacement responses: stalled fixed \texttt{*STATIC}, completed fixed \texttt{RIKS}, narrow-band adaptive and final-band adaptive runs. The inset shows the low-force tail.}
+  \includegraphics[width=0.93\textwidth]{figures/fig_ch4_case2_response.pdf}
+  \caption{Case~2 load--displacement responses: stalled fixed \texttt{*STATIC}, completed fixed \texttt{RIKS}, narrow-band adaptive and final-band adaptive runs. The cross denotes the fixed \texttt{*STATIC} termination.}
   \label{fig:ch4-case2-rf}
 \end{figure}
 
@@ -314,13 +314,13 @@ In the separate Case~2 investigation, donor healing was observed by $u_2\simeq0.
 \subsection{Case 3: prospective incremental transitions C02--C06}
 \label{sec:MethodC-Case3-Prospective}
 
-A five-transition prospective chain on Case~3 (C02--C06; PBS solver jobs \texttt{1428628}, \texttt{1428658}, \texttt{1428684}, \texttt{1428697}, \texttt{1428721}) was accepted on 14--15 December 2026 through the corrected transfer workflow. Each solve was preceded by a datacheck with $0$ errors (jobs \texttt{1428624}, \texttt{1428637}, \texttt{1428677}, \texttt{1428696}, \texttt{1428704}), terminated with the Abaqus verdict \emph{THE ANALYSIS HAS COMPLETED SUCCESSFULLY}, and was recorded as \texttt{COMPLETED\_\allowbreak WITH\_\allowbreak QUALIFIED\_\allowbreak ADVANCEMENT}. This chain is separate from the $60$-cycle run \texttt{1425070} reported above. It starts from the historical Cycle-1 accepted state at $u_2 = 0.060010\,\mathrm{mm}$ and advances in $0.010\,\mathrm{mm}$ steps along the post-peak descending branch to $u_2 = 0.110010\,\mathrm{mm}$; no cycle reached crack severance or complete fracture.
+A five-transition prospective chain on Case~3 (C02--C06; PBS solver jobs \texttt{1428628}, \texttt{1428658}, \texttt{1428684}, \texttt{1428697}, \texttt{1428721}) was recorded on 14--15 December 2026 through the corrected transfer workflow. The reported acceptance is limited to the solver and recorded scalar diagnostics; it does not establish full-field physical admissibility. Each solve was preceded by a datacheck with $0$ errors (jobs \texttt{1428624}, \texttt{1428637}, \texttt{1428677}, \texttt{1428696}, \texttt{1428704}), terminated with the Abaqus verdict \emph{THE ANALYSIS HAS COMPLETED SUCCESSFULLY}, and was recorded as \texttt{COMPLETED\_\allowbreak WITH\_\allowbreak QUALIFIED\_\allowbreak ADVANCEMENT}. This chain is separate from the $60$-cycle run \texttt{1425070} reported above. It starts from the historical Cycle-1 accepted state at $u_2 = 0.060010\,\mathrm{mm}$ and advances in $0.010\,\mathrm{mm}$ steps along the post-peak descending branch to $u_2 = 0.110010\,\mathrm{mm}$; no cycle reached crack severance or complete fracture.
 
 \paragraph*{Evidence basis.} Every value quoted in this subsection is taken from the committed offline evidence pack \texttt{results/\allowbreak validation/\allowbreak case3\_\allowbreak orchestration/\allowbreak thesis\_\allowbreak c02\_\allowbreak c06\_\allowbreak pack/} (\texttt{THESIS\_\allowbreak SECTION\_\allowbreak C02\_\allowbreak C06.\allowbreak md}, the \texttt{C02\_\allowbreak C06\_*.csv} tables and \texttt{PACK\_\allowbreak SHA256SUMS.\allowbreak txt}), built from the local authentic \texttt{.dat}, \texttt{.sta}, \texttt{.inp} and receipt files of these five solves; all $25$ local solve-evidence files were re-hashed and match the SHA-256 values recorded in their solve receipts. Quantities that are not available locally are labelled NOT AVAILABLE and are not estimated.
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Case~3 prospective accepted transitions C02--C06: receiver-mesh class, physical element count, Step-2 accepted increments (cutback re-attempts), hold/terminal response and matched-load continuity $\Delta_{\mathrm{ml}} = (\abs{\rf_2}_{\mathrm{hold}} - \abs{\rf_2}_{\mathrm{donor,term}})/\abs{\rf_2}_{\mathrm{donor,term}}$ evaluated at near-matched $u_2$ from direct printed points (no interpolation). $^{a}$C02 donor is a historical cross-campaign record and its deviation is corroboration only; $^{b}$terminal tip NOT AVAILABLE (NA-03).}
+  \captionabove{Case~3 prospective solver transitions C02--C06: receiver-mesh class, physical element count, Step-2 accepted increments (cutback re-attempts), hold/terminal response and matched-load continuity $\Delta_{\mathrm{ml}} = (\abs{\rf_2}_{\mathrm{hold}} - \abs{\rf_2}_{\mathrm{donor,term}})/\abs{\rf_2}_{\mathrm{donor,term}}$ evaluated at near-matched $u_2$ from direct printed points (no interpolation). $^{a}$C02 donor is a historical cross-campaign record and its deviation is corroboration only; $^{b}$terminal tip NOT AVAILABLE (NA-03).}
   \label{tab:ch4-c02c06-response}
   \begingroup
   \setlength{\tabcolsep}{2.5pt}
@@ -368,12 +368,12 @@ comparing the receiver Step-1-hold terminal reaction at the prescribed hold disp
   \label{fig:ch4-c02c06-mesh}
 \end{figure}
 
-\textbf{Observation (UEL energy continuity).} Archived C02--C04 energy logs were subsequently recovered from their recorded solver-attempt directories and hash-checked on retrieval. Their $484$, $445$, and $516$ rows comprise one Step-1 hold and $483$, $444$, and $515$ Step-2 records, respectively. Comparing each donor terminal total stored energy to the next receiver hold gives $-0.979\%$ (C02$\to$C03), $-0.931\%$ (C03$\to$C04), and $-0.875\%$ (C04$\to$C05). These direct recorded-energy comparisons remain subject to independent review; they are not incremental work--energy balances or evidence of pointwise irreversibility. The earlier evidence pack contained only C05 and C06 energy logs ($187$ and $270$ rows). For C05 the Step-1 hold and Step-2 terminal energies are $(E_{\mathrm{elastic}}, E_{\mathrm{fracture}}, E_{\mathrm{total}}) = (0.096927, 0.095230, 0.192157)$ and $(0.096009, 0.110820, 0.206829)\,\mathrm{kN\cdot mm}$; for C06 they are $(0.093916, 0.111982, 0.205898)$ and $(0.096574, 0.123591, 0.220166)\,\mathrm{kN\cdot mm}$ (Figure~\ref{fig:ch4-c02c06-energy}). Relative to the C05 terminal state, the C06 Step-1 hold changes are $\Delta E_{\mathrm{elastic}} = -2.18\%$, $\Delta E_{\mathrm{fracture}} = +1.05\%$ and $\Delta E_{\mathrm{total}} = -0.45\%$, all within $\pm 5\%$.
+\textbf{Observation (UEL energy continuity).} Archived C02--C04 energy logs were subsequently recovered from their recorded solver-attempt directories and hash-checked on retrieval. Their $484$, $445$, and $516$ rows comprise one Step-1 hold and $483$, $444$, and $515$ Step-2 records, respectively. Comparing receiver hold to the preceding donor terminal gives elastic/fracture/total changes of $-1.163/-0.613/-0.979\%$ (C02$\to$C03), $-1.844/+0.411/-0.931\%$ (C03$\to$C04), and $-1.477/-0.253/-0.875\%$ (C04$\to$C05). These direct recorded-energy comparisons remain subject to independent review; they are not incremental work--energy balances or evidence of pointwise irreversibility. The earlier evidence pack contained only C05 and C06 energy logs ($187$ and $270$ rows). For C05 the Step-1 hold and Step-2 terminal energies are $(E_{\mathrm{elastic}}, E_{\mathrm{fracture}}, E_{\mathrm{total}}) = (0.096927, 0.095230, 0.192157)$ and $(0.096009, 0.110820, 0.206829)\,\mathrm{kN\cdot mm}$; for C06 they are $(0.093916, 0.111982, 0.205898)$ and $(0.096574, 0.123591, 0.220166)\,\mathrm{kN\cdot mm}$ (Figure~\ref{fig:ch4-c02c06-energy}). Relative to the C05 terminal state, the C06 Step-1 hold changes are $\Delta E_{\mathrm{elastic}} = -2.18\%$, $\Delta E_{\mathrm{fracture}} = +1.05\%$ and $\Delta E_{\mathrm{total}} = -0.45\%$, all within $\pm 5\%$.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.90\textwidth]{figures/fig_ch4_case3_c02c06_energy.pdf}
-  \caption{Case~3 C02--C06 recorded elastic, fracture and total energy. Circles denote Step-1 hold records; lines show each Step-2 history against its own normalized step time, with no interpolation across transfers. The lower panel compares receiver hold to the previous cycle terminal total energy. These recorded-energy differences are not an incremental work--energy balance and C02--C04 comparisons await independent review.}
+  \caption{Case~3 C02--C06 recorded elastic, fracture and total energy. Circles denote Step-1 hold records; lines show each Step-2 history against its own normalized step time, with no interpolation across transfers. The lower panel compares elastic, fracture and total energy at receiver hold to the previous cycle terminal. These recorded-energy differences are not an incremental work--energy balance and C02--C04 comparisons await independent review.}
   \label{fig:ch4-c02c06-energy}
 \end{figure}
 
@@ -425,12 +425,12 @@ Recorded terminal crack-tip coordinates exist for C04, C05 and C06: $(26.1553, 6
 
 \textbf{Cross-campaign corroboration.} The historical record \texttt{rp\_\allowbreak history\_\allowbreak all\_\allowbreak cycles.\allowbreak json} derives from a separate HPC Method C Case~3 campaign and is not part of the prospective job chain. Its Cycle~2, 3 and 4 terminal states reproduce the prospective C02, C03 and C04 terminals to $\le 3\times 10^{-7}\,\mathrm{kN}$ in $\rf_2$ and $\le 3\times 10^{-9}\,\mathrm{mm}$ in $u_2$, and its Cycle-2 Step-1 hold ($3.6377654\,\mathrm{kN}$) matches the prospective C02 hold ($3.6377653\,\mathrm{kN}$). Its Cycle~5 and 6 terminals differ from prospective C05 and C06 ($1.8954$ vs.\ $1.9194\,\mathrm{kN}$ at $u_2 = 0.1000044$ vs.\ $0.10004\,\mathrm{mm}$; $1.7440$ vs.\ $1.7557\,\mathrm{kN}$ at $u_2 = 0.1100003$ vs.\ $0.1100103\,\mathrm{mm}$), consistent with the recorded change of receiver class at C05 (first fresh mesh); the difference is reported here without interpretation.
 
-\textbf{Limitations and disclosure.} This chain supports only a \textbf{partial} Method C demonstration: five solver transitions with accepted Step-2 histories with near-matched scalar force continuity and a complete C05$\to$C06 energy comparison, not satisfaction of all Method C acceptance criteria. Four exclusions bound the evidence:
+\textbf{Limitations and disclosure.} This chain supports only a \textbf{partial} Method C demonstration: five solver transitions with accepted Step-2 histories, near-matched scalar force screens and recorded component-energy comparisons, not satisfaction of all Method C acceptance criteria. Four exclusions bound the evidence:
 \begin{enumerate}
   \item \textbf{C07 transfer failure:} The subsequent C07 transfer was rejected after a registered $10^{-7}$ common-coordinate damage-monotonicity audit reported minimum $\Delta \damage = -0.0815$ at donor phase nodes ($5{,}257$ violations) and $-0.0402$ at receiver quad Gauss points ($21{,}616$ violations); receiver phase nodes passed (minimum $-1.2\times 10^{-10}$), and the element-mean minimum of $-0.11998$ is classified as a non-equivalent informational quantity. A local triangle history assignment defect was also identified (element $16256$, $0.0 \to 84.183140\,\mathrm{MPa}$), but correcting that single triangle does not resolve the thousands of common-coordinate violations. C07 physical release was therefore rejected and a constrained offline transfer correction was required instead. These audit values are taken from the independent ORCH50 review record (reported-only, not independently reproduced here).
   \item \textbf{Missing fields and topology evidence:} No local ODB damage fields exist for C02--C05, no per-increment damage series exists for any cycle, and the C02/C03 terminal tips are absent (NA-01--NA-03); a C07 severance-reference geometry inconsistency (hole-centre $x = 38.0$ versus generator $36.5\,\mathrm{mm}$, NA-12) also remains unresolved.
   \item \textbf{Incomplete energy and history evidence:} Recovered C02--C04 energy logs permit further descriptive total-energy comparisons, pending independent review; transferred Gauss-point history is classified as a trial proxy in the generation records rather than independently recovered committed history (NA-09), and the exact fresh-mesh generator script for C05/C06 is not archived locally (NA-11).
-  \item \textbf{No complete fracture and no converged reference:} The sequence stops at C06 ($u_2 = 0.11001029\,\mathrm{mm}$, tip $(32.2249, 65.7640)\,\mathrm{mm}$, not severed), and no converged matched-displacement B45K reference is available yet (NA-10, NA-13), so accuracy and computational speedup cannot be inferred from the element-count reduction.
+  \item \textbf{No complete fracture and no converged reference:} The sequence stops at C06 ($u_2 = 0.11001029\,\mathrm{mm}$, tip $(32.2249, 65.7640)\,\mathrm{mm}$, not severed), and no qualified matched-displacement B45K reference is available (NA-10, NA-13). A read-only scheduler record for B45K job \texttt{1429182} reports exit status $247$; its physical progress and solver termination require separate evidence review. Accuracy and computational speedup cannot be inferred from element-count reduction.
 \end{enumerate}
 
 \subsection{Separate offline equilibrium and continuation investigation}
@@ -485,7 +485,12 @@ The corrected native datacheck and solve completed, and sampled nodal and recons
   \caption{Native patch diagnostic, continued: reconstructed nodal phase field (left), and reported lagged residuals and energy diagnostics (right). These checks do not establish equilibrium of the newly committed coupled state or full-run work--energy acceptance. The committed-state mechanical residual was $0.0589071\,\mathrm{kN}$ against a $10^{-7}\,\mathrm{kN}$ tolerance, and the full-run work--energy check failed; the smaller plotted residual is lagged. The displayed nodal field is a reconstruction from output, not proof of crack propagation.}
   \label{fig:ch4-g0-bottom}
 \end{figure}
-\clearpage
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/fig_g0_residual_comparison.pdf}
+  \caption{Reported free-degree-of-freedom mechanical residuals for the G0 patch: the lagged subproblem and the state recomputed with committed damage. The latter exceeds the $10^{-7}\,\mathrm{kN}$ tolerance. These are reported audit quantities, not an independent replay of the full calculation.}
+  \label{fig:ch4-g0-residual}
+\end{figure}
 \paragraph*{Subsequent Case 1 datacheck.} A later Case~1 donor preparation using the experimental formulation completed native datacheck job \texttt{1429325} with recorded scheduler exit status zero. The archived terminal receipt binds the checked input and experimental UEL to their SHA-256 hashes (prefixes \texttt{FC10EA02} and \texttt{40D3803C}); it reports datacheck completion. This evidence establishes input checking for that attempt only. It does not establish a converged donor equilibrium, admissible state transfer, or forward crack growth. The frozen production UEL and the experimental formulation are distinct. Source: \texttt{project\_coordination/p0\_c1\_v3\_stage1\_terminal\_receipt.json}.
 
 \section{Representative computational cost analysis}

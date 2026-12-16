@@ -21,3 +21,7 @@ Working PDF overwritten in place: `main-layout-revision-in-progress.pdf`; SHA-25
 ## Independent-review pass, 16 December 2026
 
 Updated same working PDF SHA-256: `3d4927a09d84bc4c44a05b902a159f7ee06995bce8ed8a0116dce0e235a79ca8` (82 A4 pages). The LaTeX build completed with exit 0; final log text search found no overfull boxes, undefined references or citations. MiKTeX reports user/administrator updates out of sync. Changed response and energy figures were individually rendered and inspected; a new full-page visual audit was not completed. Earlier per-page notes refer to the prior 81-page PDF and must not be used as current pagination.
+
+## Third-pass build
+
+Working PDF SHA-256 `5d2070bb7f771b5bb3301e715110bf865d9026bb2ecc9b9033566ba73f8b39a4`; 82 A4 pages; latexmk exit 0. Final log search found no overfull boxes, undefined references or citations. MiKTeX reports user/administrator updates out of sync. The separate Case 1/2 plots, updated energy plot and residual panel were rendered and individually inspected; other pages have not all been re-inspected at high resolution. Earlier page audit entries describe prior builds and pagination.

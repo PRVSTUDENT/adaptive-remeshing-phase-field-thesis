@@ -110,6 +110,23 @@ def main():
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_PDF, bbox_inches="tight")
     plt.close(fig)
+    # Standalone vector figures: preserve input record order, including RIKS reversals.
+    for case, series in [(1, [(p_c1n, '#526575', ':', 'Fixed STATIC 1425082'),
+                              (p_c1m_n, '#e67e22', '--', 'Narrow adaptive 1425061'),
+                              (p_c1m_f, '#0f4c81', '-', 'Final-band adaptive 1425914')]),
+                         (2, [(p_c2s, '#526575', ':', 'Fixed STATIC 1425097'),
+                              (p_c2r, '#c0392b', '-.', 'Fixed RIKS 1425704'),
+                              (p_c2m_n, '#e67e22', '--', 'Narrow adaptive 1425064'),
+                              (p_c2m_f, '#0f4c81', '-', 'Final-band adaptive 1425915')])]:
+        fig, ax = plt.subplots(figsize=(7.1, 4.7), constrained_layout=True)
+        for points, color, style, label in series:
+            ax.plot(points[:,0], points[:,1], color=color, linestyle=style, lw=2, label=label)
+        if case == 2:
+            ax.scatter([p_c2s[-1,0]],[p_c2s[-1,1]],marker='X',s=55,color='#526575',zorder=5,label='Fixed STATIC termination')
+        ax.set(xlim=(0,.0108 if case==1 else .0097), ylim=(-.02,1.08 if case==1 else .88),
+               xlabel=r'Displacement $u_2$ (mm)', ylabel=r'Reaction magnitude $|R_2|$ (kN)')
+        ax.grid(True); ax.legend(loc='upper right', fontsize=9)
+        fig.savefig(OUT_PDF.parent / f'fig_ch4_case{case}_response.pdf'); plt.close(fig)
     print("WROTE:", OUT_PDF)
 
 

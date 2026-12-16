@@ -26,3 +26,9 @@ Outstanding: authenticate the remaining adaptive-curve raw histories, verify all
 ## Independent-review pass
 
 `figures/case3_c05_c06_energy_uel.csv`: SHA-256 `ee2593551c3797bc6738922c61e0dbf5689aa5938532a0636a0787c418238971`; copied from `results/validation/case3_orchestration/thesis_c02_c06_pack/C02_C06_UEL_ENERGY_BALANCE.csv`. `generate_ch4_energy_histories.py` combines it with the previously documented C02-C04 logs, preserves within-cycle order and uses normalized within-cycle step time only for the horizontal display. The lower panel is derived directly from receiver-hold and preceding terminal values; it is not external-work balance. Plot SHA-256 `68b6f71fd85ab9066ad4214718a5e85d0e5d41c9982f65e528f1da7f34457271`.
+
+## Third-pass figure changes
+
+The C02-C06 source CSVs already documented here are plotted by `figures/generate_ch4_energy_histories.py`. The lower panel now computes elastic, fracture and total changes separately; current PDF figure SHA-256 `4f3493c07eac87a97b2280b49f3ed2e3736b954662b9689213deff4ca9c01599`.
+The Case 1 and 2 individual vector responses are generated from the same historical JSON bundle, preserving record order and the previously documented uncertainty about raw adaptive-curve reconciliation.
+The G0 residual comparison (`fig_g0_residual_comparison.pdf`, SHA-256 `a54e2f743e52b86a57d782f0d2d44759c4cc8a7fee57f6b6facdfa7b20ece9c9`) charts values previously reported in the thesis; it does not independently replay the numerical audit.

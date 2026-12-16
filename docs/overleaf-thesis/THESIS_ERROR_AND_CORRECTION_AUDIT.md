@@ -28,3 +28,13 @@ The claim matrix and numerical inventory are initial subsets, not exhaustive inv
 - Contours generated through Delaunay interpolation are explicitly identified as element-average visualization; topology-aware treatment near crack flanks and holes remains unverified. C06 nodal percentages are explicitly mesh-density dependent.
 - G0 residual and full-run energy failure remain reported-only in the audit; caption now makes their failures prominent. No new numerical replay or validation is claimed.
 - Remaining requests: raw adaptive curve reconciliation, topology-aware damage-contour rebuild, full claim and bibliography audit, complete high-resolution per-page inspection, further methodology illustrations and independent review of new figure data. The review does not justify replacing missing evidence with schematic data.
+
+## Independent re-review and third-pass corrections
+
+- Preserved Equation 4.1 unchanged; outer absolute-value gate was already correct.
+- Case 3 historical boundary arrival no longer implies validated physical severance. Prospective C02-C06 acceptance is explicitly limited to recorded solver and scalar checks.
+- Historical donor displacement near 0.060 mm is distinguished from C02 terminal reaction 3.0287 kN at 0.070009 mm; C06 ends at 0.110010 mm / 1.7557 kN. Case 4 five-cycle historical run is C00-C04, with Cycle 1 mesh reused at C02-C04. Case 2 fixed RIKS reaches low force, but its missing ODB prevents spatial-path verification.
+- Direct CSV recalculation (elastic, fracture, total; receiver hold relative to preceding donor terminal): C02-C03 -1.163%, -0.613%, -0.979%; C03-C04 -1.844%, +0.411%, -0.931%; C04-C05 -1.477%, -0.253%, -0.875%; C05-C06 -2.180%, +1.049%, -0.450%. Records are descriptive and not work-energy balance or proof of local irreversibility.
+- The Case 1 and Case 2 curves have separate vector figures. Adaptive-curve source reconciliation remains incomplete. G0 plotted residual values are reported audit quantities, not a new independent reproduction.
+- Guarded read-only `qstat -xf 1429182.mmaster02`: job C3_B45K_RIKS_SOLVE_V4, state F, PBS Exit_status 247, end 16 December 2026 17:46 cluster time. The scheduler record alone does not establish physical progress or the precise solver cause; no matched-displacement reference qualification is claimed.
+- Outstanding: topology-aware contour rebuild, all raw adaptive histories and quantitative claims, bibliography, comprehensive page inspection, independent scientific review and author-completed declaration and AI disclosure. No new Abaqus/PBS jobs were initiated.

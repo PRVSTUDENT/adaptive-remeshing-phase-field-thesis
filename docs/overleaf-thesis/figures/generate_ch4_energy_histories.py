@@ -34,10 +34,14 @@ axs[0].set_xlabel('Solver cycle (step time normalized within each cycle)')
 axs[0].legend(ncol=3,fontsize=9); axs[0].grid(alpha=.25)
 transitions=[]; deltas=[]
 for a,b in zip(list(allrows)[:-1], list(allrows)[1:]):
-    old=float(allrows[a][-1]['E_total_kNmm']); new=float(allrows[b][0]['E_total_kNmm'])
-    transitions.append(a+' to '+b); deltas.append(100*(new-old)/old)
-axs[1].bar(transitions,deltas,color='#557a95'); axs[1].axhline(0,color='black',lw=.8)
-axs[1].set_ylabel('Total change (%)'); axs[1].grid(axis='y',alpha=.25)
-for i,x in enumerate(deltas): axs[1].text(i,x-.04,f'{x:.3f}%',ha='center',va='top',fontsize=8)
-axs[1].set_ylim(min(-1.3,min(deltas)-.25),.25)
+    transitions.append(a+' to '+b)
+    deltas.append([100*(float(allrows[b][0][key])-float(allrows[a][-1][key]))/
+                   float(allrows[a][-1][key]) for key in keys])
+for j,(label,color) in enumerate(zip(['Elastic','Fracture','Total'],colors)):
+    positions=[i+(j-1)*.23 for i in range(len(transitions))]
+    axs[1].bar(positions,[row[j] for row in deltas],width=.22,color=color,label=label)
+axs[1].axhline(0,color='black',lw=.8)
+axs[1].set_xticks(range(len(transitions)), transitions)
+axs[1].set_ylabel('Hold change (%)'); axs[1].grid(axis='y',alpha=.25)
+axs[1].legend(ncol=3,fontsize=8,loc='lower right')
 fig.tight_layout(); fig.savefig(here/'fig_ch4_case3_c02c06_energy.pdf'); print('rows', {k:len(v) for k,v in allrows.items()}, 'deltas',deltas)
