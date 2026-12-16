@@ -1,0 +1,51 @@
+{
+  "schema": "METHOD_C_ADAPTIVE_INC_PROPOSED_MANIFEST_V1",
+  "execution_status": "PROPOSED_OFFLINE_ONLY_ZERO_PBS",
+  "max_new_pbs_submissions": 0,
+  "automatic_retry": false,
+  "native_dependency": "REQUIRES_AUTHENTIC_P0_DONOR_1429337_AND_INDEPENDENT_REVIEW_APPROVAL",
+  "native_cross_run_rollback": "UNQUALIFIED_PENDING_EXP5R1_RC03_NATIVE_RESTART_PARITY",
+  "job_name": "PK_C1_INC_A_20",
+  "case_id": "CASE1_EDGE_NOTCHED_PLATE",
+  "branch": "exp/method-c-adaptive-increment-controller-v1",
+  "interval_u2_mm": [
+    0.00885,
+    0.00985
+  ],
+  "interval_span_mm": 0.001,
+  "strategy": {
+    "mode": "UNIFORM",
+    "nominal_external_advances": 20,
+    "du_init_mm": 5e-05,
+    "du_min_mm": 5e-05,
+    "du_max_mm": 5e-05,
+    "conditional_fix13_remeshing": true,
+    "remesh_trigger_max_d": 0.5,
+    "fixed_load_reequilibration_required_after_remesh": true
+  },
+  "immutable_physics_pins": {
+    "uel_path": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+    "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "base_inp_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r1_donor_v4/solve/PK_C1_C00_EXP5R1_DONOR_V3.inp",
+    "base_inp_sha256": "FC10EA02B48E24043FC2F7D5D4A94B293A0284A5771D24C26012A7F6E70AFF24",
+    "frozen_production_uel_preserved": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "proposed_resources_when_authorized": {
+    "queue": "normal_imfdfkmq",
+    "ncpus": 1,
+    "mem": "16gb",
+    "walltime": "02:00:00",
+    "execution_mode": "serial"
+  },
+  "registered_acceptance_thresholds": {
+    "mech_free_dof_res_kN": 1e-07,
+    "global_rf_balance_kN": 1e-07,
+    "phase_kkt_res_kNmm": 1e-06,
+    "damage_bounds_tol": 1e-07,
+    "pointwise_irreversibility_tol": 1e-07,
+    "history_monotonicity_tol": -1e-12,
+    "work_energy_balance_kNmm": 1e-07,
+    "matched_load_force_continuity_pct": 5.0,
+    "matched_load_energy_continuity_pct": 5.0
+  }
+}

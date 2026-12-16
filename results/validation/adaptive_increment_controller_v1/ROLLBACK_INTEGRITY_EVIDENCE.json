@@ -1,0 +1,117 @@
+{
+  "schema": "METHOD_C_ROLLBACK_INTEGRITY_EVIDENCE_V1",
+  "native_cross_run_rollback": "UNQUALIFIED_PENDING_EXP5R1_RC03_NATIVE_RESTART_PARITY",
+  "base_state_sha256": "B22A663E94F1BEC4588359D400D4D1BCACAE574B2374F6BB79FDEDAA7620FC4E",
+  "all_rollbacks_bit_exact": true,
+  "scenarios": [
+    {
+      "scenario": "transient_mech_residual_violation",
+      "status": "COMPLETED",
+      "rollback_events": [
+        {
+          "event_type": "LOAD_TRIAL_ROLLED_BACK",
+          "at_ext_step": 0,
+          "u_from_mm": 0.00885,
+          "u_attempted_mm": 0.00895,
+          "du_attempted_mm": 0.0001,
+          "reasons": [
+            "MECH_RESIDUAL_EXCEEDED:5.000e-05>1.0e-07"
+          ],
+          "pre_sha256": "B22A663E94F1BEC4588359D400D4D1BCACAE574B2374F6BB79FDEDAA7620FC4E",
+          "post_rollback_sha256": "B22A663E94F1BEC4588359D400D4D1BCACAE574B2374F6BB79FDEDAA7620FC4E",
+          "bit_exact_rollback": true
+        }
+      ]
+    },
+    {
+      "scenario": "pointwise_damage_healing_global_max_up",
+      "status": "MAX_CONSECUTIVE_REJECTIONS_EXHAUSTED",
+      "committed_sha_preserved": true,
+      "rollback_events": [
+        {
+          "event_type": "LOAD_TRIAL_ROLLED_BACK",
+          "at_ext_step": 0,
+          "u_from_mm": 0.00885,
+          "u_attempted_mm": 0.0089,
+          "du_attempted_mm": 5e-05,
+          "reasons": [
+            "DAMAGE_BOUNDS_VIOLATED:[-1.000e-04,8.202e-01]",
+            "OBSTACLE_VIOLATED:min_lb_slack=-1.000e-04,max_ub_excess=-1.798e-01",
+            "DAMAGE_HEALING:min_dd=-1.000e-04,nodes=1"
+          ],
+          "pre_sha256": "B22A663E94F1BEC4588359D400D4D1BCACAE574B2374F6BB79FDEDAA7620FC4E",
+          "post_rollback_sha256": "B22A663E94F1BEC4588359D400D4D1BCACAE574B2374F6BB79FDEDAA7620FC4E",
+          "bit_exact_rollback": true
+        },
+        {
+          "event_type": "LOAD_TRIAL_ROLLED_BACK",
+          "at_ext_step": 0,
+          "u_from_mm": 0.00885,
+          "u_attempted_mm": 0.008875000000000001,
+          "du_attempted_mm": 2.5e-05,
+          "reasons": [
+            "DAMAGE_BOUNDS_VIOLATED:[-1.000e-04,8.077e-01]",
+            "OBSTACLE_VIOLATED:min_lb_slack=-1.000e-04,max_ub_excess=-1.923e-01",
+            "DAMAGE_HEALING:min_dd=-1.000e-04,nodes=1"
+          ],
+          "pre_sha256": "B22A663E94F1BEC4588359D400D4D1BCACAE574B2374F6BB79FDEDAA7620FC4E",
+          "post_rollback_sha256": "B22A663E94F1BEC4588359D400D4D1BCACAE574B2374F6BB79FDEDAA7620FC4E",
+          "bit_exact_rollback": true
+        }
+      ]
+    },
+    {
+      "scenario": "gp_history_decrease",
+      "status": "MAX_CONSECUTIVE_REJECTIONS_EXHAUSTED",
+      "committed_sha_preserved": true,
+      "rollback_events": [
+        {
+          "event_type": "LOAD_TRIAL_ROLLED_BACK",
+          "at_ext_step": 0,
+          "u_from_mm": 0.00885,
+          "u_attempted_mm": 0.0089,
+          "du_attempted_mm": 5e-05,
+          "reasons": [
+            "HISTORY_DECREASE:min_dH=-1.000e-08,gps=1"
+          ],
+          "pre_sha256": "B22A663E94F1BEC4588359D400D4D1BCACAE574B2374F6BB79FDEDAA7620FC4E",
+          "post_rollback_sha256": "B22A663E94F1BEC4588359D400D4D1BCACAE574B2374F6BB79FDEDAA7620FC4E",
+          "bit_exact_rollback": true
+        },
+        {
+          "event_type": "LOAD_TRIAL_ROLLED_BACK",
+          "at_ext_step": 0,
+          "u_from_mm": 0.00885,
+          "u_attempted_mm": 0.008875000000000001,
+          "du_attempted_mm": 2.5e-05,
+          "reasons": [
+            "HISTORY_DECREASE:min_dH=-1.000e-08,gps=1"
+          ],
+          "pre_sha256": "B22A663E94F1BEC4588359D400D4D1BCACAE574B2374F6BB79FDEDAA7620FC4E",
+          "post_rollback_sha256": "B22A663E94F1BEC4588359D400D4D1BCACAE574B2374F6BB79FDEDAA7620FC4E",
+          "bit_exact_rollback": true
+        }
+      ]
+    },
+    {
+      "scenario": "rejected_remesh_force_jump_rollback",
+      "status": "COMPLETED",
+      "mesh_nodes_preserved": true,
+      "rollback_events": [
+        {
+          "event_type": "REMESH_ROLLED_BACK",
+          "at_ext_step": 1,
+          "u_ext_mm": 0.0089,
+          "reasons": [
+            "REEQ_GLOBAL_RF_EXCEEDED:1.210e-01",
+            "FORCE_CONTINUITY_EXCEEDED:+10.0000%_gt_5.0%",
+            "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+5.1561%"
+          ],
+          "pre_sha256": "1004FAB402AB52A1FB7417073C90702DB63C29CA991D664E7DE7711FB1F8D3A3",
+          "post_rollback_sha256": "1004FAB402AB52A1FB7417073C90702DB63C29CA991D664E7DE7711FB1F8D3A3",
+          "bit_exact_rollback": true
+        }
+      ]
+    }
+  ]
+}
