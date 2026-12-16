@@ -1,0 +1,77 @@
+{
+  "record": "D2_DESIGN_QUALIFICATION",
+  "operation_id": "METHOD_C_DONOR_SPACE_HIERARCHICAL_DESIGN_QUALIFICATION_V1",
+  "authority": "project_coordination/async_multi_agent/ORCH61_VALIDATED_REVIEW_OUTCOME_20261216.json",
+  "decision": "APPROVE",
+  "scope": "bounded offline design and manufactured property qualification only",
+  "new_pbs_submissions": 0,
+  "physical_receiver_mesh_candidates": 0,
+  "additional_orch57_certification_rounds": 0,
+  "coarsening_authorized": false,
+  "deployment_authorized": false,
+  "frozen_uel_touched": false,
+  "exp_v1_touched": false,
+  "job_1424916_touched": false,
+  "deliverables": {
+    "reference_operators": "results/validation/donor_space_hierarchical_refinement_v1/d2_qualification/d2_reference_operators.py",
+    "fixtures": "results/validation/donor_space_hierarchical_refinement_v1/d2_qualification/test_d2_manufactured_fixtures.py",
+    "design_document": "results/validation/donor_space_hierarchical_refinement_v1/d2_qualification/D2_DESIGN_DOCUMENT.md"
+  },
+  "test_result": {
+    "command": "python -m pytest d2_qualification/test_d2_manufactured_fixtures.py -q",
+    "passed": 9,
+    "failed": 0,
+    "python": "3.13.5",
+    "pytest": "9.1.1"
+  },
+  "measured": {
+    "q4_prolongation_max_abs_error": 2.220446049250313e-16,
+    "t3_prolongation_max_abs_error": 2.220446049250313e-16,
+    "two_cycle_errors": [2.220446049250313e-16, 2.220446049250313e-16],
+    "history_parent_gp": [0.20, 0.55, 0.61, 0.90],
+    "history_mean": 0.565,
+    "history_max": 0.9,
+    "history_max_minus_mean": 0.335,
+    "quadrature_distorted_q4_2x2": 0.2353532,
+    "quadrature_distorted_q4_6x6": 1.192508,
+    "quadrature_relative_difference": 0.8026
+  },
+  "required_fixtures": {
+    "distorted_valid_q4_parent": "PASS",
+    "t3_affine_subdivision": "PASS",
+    "mixed_q4_t3_interface": "PASS",
+    "nonconforming_edge_compatible_hanging_u_and_d": "PASS",
+    "multiple_marked_fronts_case4": "PASS",
+    "two_consecutive_manufactured_cycles": "PASS",
+    "quadrature_and_history_counterexamples": "PASS (quantified bias reported)",
+    "inadmissible_donor_refused": "PASS"
+  },
+  "findings_resolved": {
+    "D2-F01": "history labelled with declared reconstruction class, never exact",
+    "D2-F02": "child GPs mapped to parent reference; non-coincident locations reconstructed by policy",
+    "D2-F03": "bias quantified: max overstates mean by 0.335; mean understates max by 0.335",
+    "D2-F04": "312 conformal operator is zero-hanging-node by construction; mixed interfaces refine in own space",
+    "D2-F05": "constrained system checks own bound, exact tie and master bounds together; bounds propagated to fixed point",
+    "D2-F06": "coarsening disabled; no coarsening operator implemented",
+    "D2-F07": "inadmissible and healing donors refused before prolongation",
+    "D2-F08": "child geometry is parent-map images only; no CAD re-projection"
+  },
+  "defects_found_and_corrected_in_reference": [
+    "constrained_system_feasible initially checked master bounds but not that the slave value equals the master combination; corrected and covered by the obstacle fixture."
+  ],
+  "error_budget_allocation": {
+    "primary_field_prolongation_roundoff": 1e-14,
+    "history_reconstruction": "declared per class, not silently charged",
+    "quadrature_difference": "reported separately (measured up to ~80% of a quadratic functional on distorted Q4)",
+    "hanging_obstacle_consistency": 0,
+    "registered_total_irreversibility_budget": 1e-7,
+    "registered_total_changed": false
+  },
+  "unresolved": [
+    "No physical receiver mesh generated (not authorized).",
+    "History reconstruction is a declared approximation, not exact.",
+    "Quadrature energy error on distorted Q4 is large and not yet bounded by a certified rule.",
+    "Committed-history provenance remains TRIAL_PROXY in the 290 lineage.",
+    "Reference operators are offline design code, not integrated into any orchestrator."
+  ]
+}
