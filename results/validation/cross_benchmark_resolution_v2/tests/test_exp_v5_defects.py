@@ -92,12 +92,12 @@ def make_mode_and_obstacle(jobdir: Path, anchor: str, for_path: Path, d_lb_nodes
 def compile_and_run(for_path: Path, exe_path: Path, cmd: str, d_lb_nodes: list[float]) -> str:
     with tempfile.TemporaryDirectory() as td:
         jobdir = Path(td)
-        res_a = subprocess.run([str(exe_path), "anchor"], capture_output=True, text=True, check=True)
+        res_a = subprocess.run([str(exe_path), "anchor"], stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True)
         anchor = [ln.split("=", 1)[1].strip() for ln in res_a.stdout.splitlines() if ln.startswith("ANCHOR=")][0]
         make_mode_and_obstacle(jobdir, anchor, for_path, d_lb_nodes)
         env = os.environ.copy()
         env["A6_JOBDIR"] = str(jobdir)
-        res = subprocess.run([str(exe_path), cmd], capture_output=True, text=True, env=env)
+        res = subprocess.run([str(exe_path), cmd], stdin=subprocess.DEVNULL, capture_output=True, text=True, env=env)
         if res.returncode != 0:
             u7 = (jobdir / "fort.7").read_text(encoding="utf-8", errors="replace") if (jobdir / "fort.7").is_file() else ""
             raise RuntimeError(f"cmd={cmd} rc={res.returncode}\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}\nFORT.7:\n{u7}")
@@ -124,15 +124,15 @@ class TestExpV5Defects(unittest.TestCase):
                 obj = cls.bdir / onm
                 rc = subprocess.run(
                     [GFORTRAN] + B_OPT + ["-O2", "-I", str(STUBS.parent)] + fl + ["-c", str(src), "-o", str(obj)],
-                    capture_output=True, text=True
+                    stdin=subprocess.DEVNULL, capture_output=True, text=True
                 )
                 if rc.returncode != 0:
                     raise RuntimeError(f"compile failed {src}:\n{rc.stderr}\n{rc.stdout}")
                 objs.append(str(obj))
             rc = subprocess.run([GCC] + objs + ["-o", str(exe), "-lgfortran", "-lquadmath", "-lm"],
-                                capture_output=True, text=True)
+                                stdin=subprocess.DEVNULL, capture_output=True, text=True)
             if rc.returncode != 0:
-                rc = subprocess.run([GFORTRAN] + objs + ["-o", str(exe)], capture_output=True, text=True)
+                rc = subprocess.run([GFORTRAN] + objs + ["-o", str(exe)], stdin=subprocess.DEVNULL, capture_output=True, text=True)
             if rc.returncode != 0:
                 raise RuntimeError(f"link failed {fn}:\n{rc.stderr}\n{rc.stdout}")
             cls.exes[lbl] = exe

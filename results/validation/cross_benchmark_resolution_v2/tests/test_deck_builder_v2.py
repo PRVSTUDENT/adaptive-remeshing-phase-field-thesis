@@ -33,13 +33,14 @@ class TestDeckAndPackageBuilderV2(unittest.TestCase):
                 self.assertEqual(man["jobs"][0]["cpus"], 1)
                 self.assertFalse(man["jobs"][0]["mpi"])
                 self.assertFalse(man["jobs"][0]["smp"])
-                # Every manifest.files hash matches exact on-disk file
+                m_dir = mpath.parent
+                # Every manifest.files hash matches exact on-disk file relative to manifest dir
                 for fn, expected_sha in man["files"].items():
-                    fp = pkg_dir / fn
+                    fp = m_dir / fn
                     self.assertTrue(fp.is_file(), f"Missing {fp}")
                     self.assertEqual(hashlib.sha256(fp.read_bytes()).hexdigest().lower(), expected_sha)
                 # PBS notification + watchdog + cb_* staging directives
-                pbs_txt = (pkg_dir / m_info["pbs"]).read_text(encoding="utf-8")
+                pbs_txt = (m_dir / m_info["pbs"]).read_text(encoding="utf-8")
                 self.assertIn("#PBS -m abe", pbs_txt)
                 self.assertIn("job_notifications.sh", pbs_txt)
                 self.assertIn("notification_install_terminal_trap", pbs_txt)
@@ -48,17 +49,37 @@ class TestDeckAndPackageBuilderV2(unittest.TestCase):
                 self.assertIn("cpus=1", pbs_txt)
                 # Verify sidecar .sha256 files match content bytes
                 for stem in ("cb_exec_mode_v3", "cb_attempt_auth_v1", "cb_obstacle_v1"):
-                    raw_sha = hashlib.sha256((pkg_dir / f"{stem}.txt").read_bytes()).hexdigest().upper()
-                    sidecar = (pkg_dir / f"{stem}.sha256").read_text(encoding="ascii").strip().upper()
+                    raw_sha = hashlib.sha256((m_dir / f"{stem}.txt").read_bytes()).hexdigest().upper()
+                    sidecar = (m_dir / f"{stem}.sha256").read_text(encoding="ascii").strip().upper()
                     self.assertEqual(raw_sha, sidecar)
+
+        # CBV2-BLOCK-09: Verify G0 DC and SOLVE have distinct separated directories, jobs, contracts, run_dirs & reservations
+        g0 = self.summary["packages"]["G0"]["manifests"]
+        dc_dir = (REPO_ROOT / g0["dc"]["manifest"]).parent
+        sv_dir = (REPO_ROOT / g0["solve"]["manifest"]).parent
+        self.assertNotEqual(dc_dir, sv_dir)
+        self.assertNotEqual(g0["dc"]["job_id"], g0["solve"]["job_id"])
+        self.assertNotEqual(g0["dc"]["attempt_id"], g0["solve"]["attempt_id"])
+        self.assertNotEqual(g0["dc"]["auth_id"], g0["solve"]["auth_id"])
+        self.assertNotEqual(g0["dc"]["reservation_id"], g0["solve"]["reservation_id"])
+        self.assertNotEqual(g0["dc"]["run_dir"], g0["solve"]["run_dir"])
+        self.assertIn("job=PK_EXP5_PATCH_EQ_Q1_DC", (dc_dir / "cb_exec_mode_v3.txt").read_text())
+        self.assertIn("job=PK_EXP5_PATCH_EQ_Q1\n", (sv_dir / "cb_exec_mode_v3.txt").read_text())
 
     def test_g0_and_p0_template_equations_zero_conflicts_and_slit_isolated(self):
         for sub_dir, job in [
-            ("G0_exp5_hanging_patch_q1", "PK_EXP5_PATCH_EQ_Q1"),
+            ("G0_exp5_hanging_patch_q1/dc", "PK_EXP5_PATCH_EQ_Q1"),
+            ("G0_exp5_hanging_patch_q1/solve", "PK_EXP5_PATCH_EQ_Q1"),
             ("P0_case1_c01_fix13_template", "PK_C1_C01_EXP5_FIX13_TEMPLATE"),
         ]:
             pkg_dir = builder.OUT_PKG_ROOT / sub_dir
-            inp_lines = (pkg_dir / f"{job}.inp").read_text(encoding="utf-8").splitlines()
+            inp_txt = (pkg_dir / f"{job}.inp").read_text(encoding="utf-8")
+            if "G0_exp5_hanging_patch_q1" in sub_dir:
+                self.assertIn("*NSET, NSET=N_PHYS", inp_txt)
+                self.assertIn("U, UR", inp_txt)
+                self.assertIn("U1, U2, UR3", inp_txt)
+                self.assertNotIn("FREQUENCY=5", inp_txt)
+            inp_lines = inp_txt.splitlines()
             # Parse *BOUNDARY fixed DOFs and *EQUATION first (dependent) DOFs
             eq_deps = set()
             i = 0

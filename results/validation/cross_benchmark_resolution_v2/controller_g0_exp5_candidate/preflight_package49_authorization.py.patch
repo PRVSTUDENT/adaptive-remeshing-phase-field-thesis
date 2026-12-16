@@ -1,0 +1,34 @@
+--- a/scripts/hpc/preflight_package49_authorization.py
++++ b/scripts/hpc/preflight_package49_authorization.py
+@@ -54,6 +54,9 @@
+ RC03V4_R3_STAGE_JOB = 'c3_c07q_a1_s1_hold_dc_r3'
+ RC03V4_CONTRACT_FILES = ['cb_exec_mode_v3.txt', 'cb_exec_mode_v3.sha256',
+                          'cb_attempt_auth_v1.txt', 'cb_attempt_auth_v1.sha256']
++G0_EXP5_ADAPTER = 'mode1-exp-v5-g0-patch-v1'
++G0_EXP5_UEL_SHA = '457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D'
++G0_EXP5_DC_DAT_PATH = Path('/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/PK_EXP5_PATCH_EQ_Q1_DC.dat')
+ 
+ 
+ def rc03v4_stage1_preflight_binding(contract_id=RC03V4_STAGE1_CONTRACT_ID):
+@@ -694,6 +697,21 @@
+             verify_standalone_pbs_contract(text, standalone_pin)
+             if standalone_pin.get('pbs_sha256'):
+                 require(hashlib.sha256(text.encode('utf-8')).hexdigest().upper() == standalone_pin['pbs_sha256'].upper(), 'Standalone SOLVE PBS hash mismatch')
++        if batch.get('adapter') == G0_EXP5_ADAPTER:
++            require(job['input'] in facts and facts.get('f42_mixed_uel_committed_obstacle_exp_v5.for', '').upper() == G0_EXP5_UEL_SHA,
++                    'EXP_V5 G0 staged input or UEL mismatch')
++            if job.get('job_kind') == 'DATACHECK':
++                datachecks[job['id']] = {'status': 'BOOTSTRAP_READY', 'job_kind': 'DATACHECK', 'input_sha256': facts[job['input']], 'dat_sha256': None}
++                continue
++            dc_p = RUN / job['datacheck']
++            if not dc_p.is_file():
++                dc_p = G0_EXP5_DC_DAT_PATH
++            require(dc_p.is_file(), 'G0 Stage-1 DAT missing: ' + str(dc_p))
++            dc_bytes = dc_p.read_bytes()
++            dc_txt = dc_bytes.decode(errors='replace')
++            require('ANALYSIS DATACHECK COMPLETE' in dc_txt and '***ERROR' not in dc_txt, 'G0 Stage-1 datacheck incomplete/error')
++            datachecks[job['id']] = {'status': 'PASS', 'job_kind': 'SOLVE', 'input_sha256': facts[job['input']], 'dat_sha256': hashlib.sha256(dc_bytes).hexdigest()}
++            continue
+         if is_rc03v4_stage1:
+             validate_rc03v4_stage1_preflight(batch, payload, facts, pbs_text=text)
+         for m_auth in re.findall(r'open\(\s*["\']([A-Za-z0-9_.-]+AUTHORIZATION\.json)["\']', text):

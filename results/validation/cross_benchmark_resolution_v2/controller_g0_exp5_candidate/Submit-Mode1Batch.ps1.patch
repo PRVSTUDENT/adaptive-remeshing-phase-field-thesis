@@ -1,0 +1,15 @@
+--- a/scripts/hpc/Submit-Mode1Batch.ps1
++++ b/scripts/hpc/Submit-Mode1Batch.ps1
+@@ -49,6 +49,12 @@
+  $rc03v4Stage1Binding=@{stage1_contract=$rc03v4Contract;stage=1;job=$rc03P.job;launched_deck_sha256='64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E';source_model_deck_sha256='684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366';uel_sha256=$rc03P.uel;mesh_sha256='A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97'}
+ }elseif($batch.PSObject.Properties['adapter'] -and ([string]$batch.adapter) -eq 'mode1-rc03v4-stage1-qualification-v1'){
+  throw 'RC03 V4 stage-1 contract identifier missing'
++}
++$g0Exp5Pred=$false
++if($batch.PSObject.Properties['adapter'] -and ([string]$batch.adapter) -eq 'mode1-exp-v5-g0-patch-v1'){
++ $g0Exp5Uel = ([string]$batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5.for'].Value).ToUpperInvariant()
++ if($g0Exp5Uel -cne '457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D'){throw 'EXP_V5 G0 UEL hash mismatch'}
++ $g0Exp5Pred=$true
+ }
+ $standalonePred=$false
+ $standaloneContract=$null

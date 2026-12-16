@@ -1,8 +1,9 @@
 {
   "schema": "METHOD_C_CROSS_BENCHMARK_SHARED_CORRECTION_STATUS_V2",
-  "created_utc": "2026-12-16T09:58:00Z",
+  "created_utc": "2026-12-16T11:20:00Z",
   "master_goal": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
   "master_goal_status": "OPEN",
+  "reconciled_review": "HND-C22R-CROSSBENCH-V2-20261216-001",
   "preserved_identities": {
     "b45k_running_job": "1429182.mmaster02",
     "rc03_v4_r3_stage1_dc": "1429183.mmaster02",
@@ -37,26 +38,50 @@
   "lane_b_shared_gate_and_fix13": {
     "shared_acceptance_gate_v2_resolved": {
       "path": "results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
-      "sha256": "C4931481BF61D63DF63A78E6DCF8381BB1302FF528DEA4A15E9993E7517582EA",
-      "closed_gaps": ["D1-F01", "D1-F02", "D1-F03", "D1-F04", "D1-F05", "D1-F06", "D1-F07", "D1-F08", "D1-F09", "D1-F10", "SEC6-R05..R12"],
-      "offline_status": "PASS_OFFLINE_REGRESSION_REQUIRES_NATIVE_DATA_FEED"
+      "sha256": "18DB1E5CED282484E22F5C64D601DFE5BE48D722850C892B8B38394CDA19D799",
+      "closed_gaps": [
+        "D1-F01..F10", "SEC6-R05..R12",
+        "CBV2-BLOCK-01 (bounded residuals + mandatory MPC check when has_hanging_nodes=True)",
+        "CBV2-BLOCK-02 (authenticated reaction_history_artifact_path JSON payload + provenance check)",
+        "CBV2-BLOCK-03 (mandatory expected_mesh_pair_count > 0, explicit pair IDs, recomputed min_delta_d)",
+        "CBV2-BLOCK-04 (non-empty fracture_connectivity with stage awareness + authenticated restart/causal JSONs)",
+        "CBV2-BLOCK-05 (hold u2 parity, non-negative irreversibility budget, non-double-counted energy balance, distinct force mode)"
+      ],
+      "offline_status": "CLOSED_ALL_BLOCKERS_PASS_OFFLINE_REQUIRES_NATIVE_DATA_FEED"
     },
     "donor_space_refiner_v2": {
       "path": "results/validation/cross_benchmark_resolution_v2/donor_space_refiner_v2.py",
-      "sha256": "D2BB3B02B625802C768D9C3578E27908E4FD88934C08FA28846C3E06EAF0DD16",
-      "capabilities": [
-        "Pure Q4->4Q4 and T3->4T3 conforming 2:1 balanced hierarchical refinement",
-        "Topological edge-key isolation preserving double-node crack slits and multi-hole voids",
-        "Exact isoparametric/affine prolongation of u, d, d_lb and nested-quadrature GP H",
-        "Boundary-safe *EQUATION hanging-node constraints on active DOFs (1, 2, 3)",
-        "Exact parent-child difference-space continuum certification (1.0 pass fraction)"
+      "sha256": "FF1880DA6EBC4E66D931B4E1DCDE8225109F08CF4893405626D30F8C8B0EEBE6",
+      "qualification_scope": "SINGLE_LEVEL_INITIAL_CONFORMING_DONOR_ONLY",
+      "repeated_multi_cycle_qualified": false,
+      "closed_gaps": [
+        "CBV2-BLOCK-06 (removed T3 pass stub, added barycentric T3 prolongation error + Q4 min-Jacobian checks + live continuum certification)",
+        "CBV2-BLOCK-07 (scoped strictly to single-level initial conforming donor; refuses repeated mixed-level nonconforming calls fail-closed)"
       ],
-      "offline_status": "PASS_C1_C2_C4_PHYSICAL_MESHES__PENDING_G0_NATIVE_PATCH"
+      "offline_status": "PASS_C1_C2_C4_SINGLE_LEVEL__PENDING_G0_NATIVE_PATCH"
     },
     "shared_deck_and_pkg_builder_v2": {
       "path": "results/validation/cross_benchmark_resolution_v2/shared_deck_and_pkg_builder_v2.py",
-      "sha256": "26D5983628AF6E8891963204A3C066DBF243CE7A93446276BF6959093DBB18AC",
-      "packages_root": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages"
+      "sha256": "2EF22A3F13645FC71940C39E8D99B8314A3D0F47C0BB3D6C5D80AAFDB7849601",
+      "packages_root": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages",
+      "closed_gaps": [
+        "CBV2-BLOCK-08 (separated G0/dc and G0/solve subdirs with distinct job_id, attempt_id, auth_id, reservation_id, run_dir, cb_*)",
+        "CBV2-BLOCK-10 (added *NSET, NSET=N_PHYS + *NODE OUTPUT UR + *NODE PRINT UR3 + *RESTART in G0 deck)"
+      ]
+    },
+    "g0_patch_reference": {
+      "script_path": "results/validation/cross_benchmark_resolution_v2/g0_patch_reference.py",
+      "script_sha256": "E6895C03997555B0C076DC262DBAD79788AECFC6E79D453AA3AD706E7DF71970",
+      "json_path": "results/validation/cross_benchmark_resolution_v2/g0_patch_reference.json",
+      "json_sha256": "09EDD01529360A26C5E3B99ACD212769A932F089EEC91BCB5BA4F1A05C6FEEE5",
+      "degraded_rf2_kN": 0.24281210812125065,
+      "uncracked_counter_rf2_kN": 0.4857441361603714
+    },
+    "isolated_controller_g0_exp5_candidate": {
+      "dir": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate",
+      "deployed_to_live_scripts_hpc": false,
+      "closed_gaps": ["CBV2-BLOCK-09 (isolated G0 trust root & exact preflight/gate/PS1 bindings preserving CE8D5EDC, B45K_V6, RC03_V4_R3)"],
+      "candidate_summary_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/CANDIDATE_SUMMARY.json"
     }
   }
 }

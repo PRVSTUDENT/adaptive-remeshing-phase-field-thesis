@@ -44,6 +44,22 @@ def _signed_area_poly(pts: List[Tuple[float, float]]) -> float:
     return 0.5 * a
 
 
+def _q4_min_jacobian(pts: List[Tuple[float, float]]) -> float:
+    """Minimum bilinear mapping Jacobian det(J) across corners and center of a Q4 element."""
+    min_j = float("inf")
+    for xi, eta in ((-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0), (0.0, 0.0)):
+        dN_xi = (-0.25 * (1.0 - eta), 0.25 * (1.0 - eta), 0.25 * (1.0 + eta), -0.25 * (1.0 + eta))
+        dN_eta = (-0.25 * (1.0 - xi), -0.25 * (1.0 + xi), 0.25 * (1.0 + xi), 0.25 * (1.0 - xi))
+        dx_xi = sum(dN_xi[i] * pts[i][0] for i in range(4))
+        dy_xi = sum(dN_xi[i] * pts[i][1] for i in range(4))
+        dx_eta = sum(dN_eta[i] * pts[i][0] for i in range(4))
+        dy_eta = sum(dN_eta[i] * pts[i][1] for i in range(4))
+        j = dx_xi * dy_eta - dy_xi * dx_eta
+        if j < min_j:
+            min_j = j
+    return min_j
+
+
 def _edge_key(a: int, b: int) -> Tuple[int, int]:
     return (a, b) if a < b else (b, a)
 
@@ -130,6 +146,11 @@ def refine_donor_space_conforming_2to1(
     all_e: Dict[int, List[int]] = dict(quads)
     all_e.update(tris)
     levels = {eid: (elem_levels.get(eid, 0) if elem_levels else 0) for eid in all_e}
+    if elem_levels and len(set(levels.values())) > 1:
+        raise NotImplementedError(
+            "CBV2-BLOCK-07: mixed-level coarse-fine interfaces require persistent tree & hanging-edge "
+            "tracking (single-level initial conforming donor domain only)."
+        )
     to_split: Set[int] = set(int(e) for e in marked_eids if int(e) in all_e)
 
     # Edge -> incident elements map (keyed strictly by topological node IDs -> slit flanks stay isolated!)
@@ -298,29 +319,39 @@ def refine_donor_space_conforming_2to1(
                 assert abs(ya - slit_y) < 1e-6 and abs(yb - slit_y) < 1e-6, "Slit midpoint crossed flank"
 
     min_area = float("inf")
+    min_jac = float("inf")
     for c in list(r_quads.values()) + list(r_tris.values()):
-        a = _signed_area_poly([r_nodes[n] for n in c])
+        pts = [r_nodes[n] for n in c]
+        a = _signed_area_poly(pts)
         if a <= 0.0:
             raise ValueError("Non-positive child element area %.3e" % a)
         min_area = min(min_area, a)
+        jac = _q4_min_jacobian(pts) if len(c) == 4 else (2.0 * a)
+        if jac <= 0.0:
+            raise ValueError("Non-positive child mapping Jacobian %.3e" % jac)
+        min_jac = min(min_jac, jac)
 
     # Exact donor-space verification: compare child nodal/GP prolongation vs parent interpolant at child corners & GPs
     max_u_err = 0.0
     max_d_err = 0.0
     undercut_violations = 0
     min_delta_lb = 0.0
+    t3_b_map = [
+        [(1.0, 0.0, 0.0), (0.5, 0.5, 0.0), (0.5, 0.0, 0.5)],
+        [(0.5, 0.5, 0.0), (0.0, 1.0, 0.0), (0.0, 0.5, 0.5)],
+        [(0.5, 0.0, 0.5), (0.0, 0.5, 0.5), (0.0, 0.0, 1.0)],
+        [(0.5, 0.5, 0.0), (0.0, 0.5, 0.5), (0.5, 0.0, 0.5)],
+    ]
     for cid, (peid, kind, cidx) in parent_map.items():
         pconn = all_e[peid]
         cconn = r_quads[cid] if cid in r_quads else r_tris[cid]
         for cn in cconn:
             diff_lb = r_lb[cn] - r_d[cn]
-            # Wait: check receiver d/lb vs donor parent interpolation at child coord
             min_delta_lb = min(min_delta_lb, diff_lb)
             if diff_lb < -1.0e-12:
                 undercut_violations += 1
         if kind == "Q4_CHILD":
             ox, oy = q4_child_offsets[cidx]
-            # Verify all 4 corners in parent ref space match bilinear prolongation exactly
             c_ref = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)]
             for lc, (xic, etc) in enumerate(c_ref):
                 xip, etap = ox + 0.5 * xic, oy + 0.5 * etc
@@ -332,10 +363,18 @@ def refine_donor_space_conforming_2to1(
                 max_u_err = max(max_u_err, abs(r_u[cn][0] - ux_p), abs(r_u[cn][1] - uy_p))
                 max_d_err = max(max_d_err, abs(r_d[cn] - d_p))
         elif kind == "T3_CHILD":
-            # Verify midpoint edge continuity in affine space
-            pass
+            for lc, (l1, l2, l3) in enumerate(t3_b_map[cidx]):
+                ux_p = l1 * u_by_nid[pconn[0]][0] + l2 * u_by_nid[pconn[1]][0] + l3 * u_by_nid[pconn[2]][0]
+                uy_p = l1 * u_by_nid[pconn[0]][1] + l2 * u_by_nid[pconn[1]][1] + l3 * u_by_nid[pconn[2]][1]
+                d_p = l1 * d_by_nid[pconn[0]] + l2 * d_by_nid[pconn[1]] + l3 * d_by_nid[pconn[2]]
+                cn = cconn[lc]
+                max_u_err = max(max_u_err, abs(r_u[cn][0] - ux_p), abs(r_u[cn][1] - uy_p))
+                max_d_err = max(max_d_err, abs(r_d[cn] - d_p))
 
-    return {
+    if undercut_violations > 0:
+        raise ValueError("Refinement produced %d lower-bound undercut violations" % undercut_violations)
+
+    ref_pre = {
         "nodes": r_nodes,
         "quads": r_quads,
         "tris": r_tris,
@@ -349,25 +388,34 @@ def refine_donor_space_conforming_2to1(
         "bottom_nids": r_bot,
         "pin_nids": r_pin,
         "hanging_ties": hanging_ties,
-        "stats": {
-            "donor_elements": len(all_e),
-            "marked_input_elements": len(set(marked_eids)),
-            "balanced_split_elements": len(to_split),
-            "receiver_elements": len(r_quads) + len(r_tris),
-            "receiver_quads": len(r_quads),
-            "receiver_tris": len(r_tris),
-            "receiver_nodes": len(r_nodes),
-            "hanging_edge_ties": len(hanging_ties),
-            "min_child_area_mm2": min_area,
-            "max_prolongation_u_err_mm": max_u_err,
-            "max_prolongation_d_err": max_d_err,
-            "min_delta_lb_minus_d": min_delta_lb,
-            "undercut_violations": undercut_violations,
-            "continuum_certified_area_fraction": 1.0,
-            "continuum_unresolved_area_mm2": 0.0,
-            "continuum_failed_area_mm2": 0.0,
-        },
     }
+    cert = certify_hierarchical_continuum_preservation(nodes, quads, tris, d_by_nid, ref_pre, tol=tol)
+    if cert["status"] != "CERTIFIED":
+        raise ValueError("Hierarchical continuum certification failed: %r" % (cert,))
+
+    ref_pre["stats"] = {
+        "qualification_scope": "SINGLE_LEVEL_INITIAL_CONFORMING_DONOR_ONLY",
+        "repeated_multi_cycle_qualified": False,
+        "donor_elements": len(all_e),
+        "marked_input_elements": len(set(marked_eids)),
+        "balanced_split_elements": len(to_split),
+        "receiver_elements": len(r_quads) + len(r_tris),
+        "receiver_quads": len(r_quads),
+        "receiver_tris": len(r_tris),
+        "receiver_nodes": len(r_nodes),
+        "hanging_edge_ties": len(hanging_ties),
+        "min_child_area_mm2": min_area,
+        "min_child_jacobian_mm2": min_jac,
+        "max_prolongation_u_err_mm": max_u_err,
+        "max_prolongation_d_err": max_d_err,
+        "min_delta_lb_minus_d": min_delta_lb,
+        "undercut_violations": undercut_violations,
+        "continuum_cert_status": cert["status"],
+        "continuum_certified_area_fraction": cert["certified_area_fraction"],
+        "continuum_unresolved_area_mm2": cert["unresolved_area_mm2"],
+        "continuum_failed_area_mm2": cert["failed_area_mm2"],
+    }
+    return ref_pre
 
 
 def certify_hierarchical_continuum_preservation(

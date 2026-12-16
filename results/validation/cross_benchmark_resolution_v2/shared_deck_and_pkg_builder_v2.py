@@ -120,6 +120,8 @@ def write_exp_v5_contract_files(
     *,
     campaign_id: str,
     operation_id: str,
+    attempt_id: Optional[str] = None,
+    auth_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Emit EXP_V5 A6EXECMODE v3 + A6ATTEMPTAUTH v1 + A6OBSTACLE v1 + SHA-256 sidecars."""
     nn, nphys = _validate_mesh_contiguous(nodes, quads, tris)
@@ -193,8 +195,8 @@ def write_exp_v5_contract_files(
         "receipt_sha256": "NONE",
         "schema": mod.SCHEMA,
         "marker_bytes": mod.MRKB,
-        "attempt": f"{job_name}-ATTEMPT-0001",
-        "auth_id": f"{job_name}-AUTH-0001",
+        "attempt": attempt_id or f"{job_name}-ATTEMPT-0001",
+        "auth_id": auth_id or f"{job_name}-AUTH-0001",
         "auth_sha256": None,
         "auth_digest_file": mod.AUTH_SHA,
     }
@@ -258,6 +260,8 @@ def write_3layer_exp_v5_deck(
     u2_step1: float = 0.0050,
     u2_step2: float = 0.0100,
     job_label: str = "EXP5_MODEL",
+    include_nodal_phase_output: bool = False,
+    output_freq_step2: int = 5,
 ) -> Dict[str, Any]:
     """Write Abaqus 3-layer Method C input deck using EXP_V5 (457CBAA0...) conventions."""
     nn, num_phys = _validate_mesh_contiguous(nodes, quads, tris)
@@ -354,6 +358,8 @@ def write_3layer_exp_v5_deck(
 
     _write_wrapped_nset(lines, "N_BOTTOM", bottom_nids)
     _write_wrapped_nset(lines, "N_TOP", top_nids)
+    if include_nodal_phase_output:
+        _write_wrapped_nset(lines, "N_PHYS", list(range(1, nn + 1)))
     lines.extend([f"*NSET, NSET=N_PIN\n{pin_nid}", f"*NSET, NSET=N_RP\n{rp_nid}"])
 
     prop_line = f"{l0_mm:.4f}, {gc_kn_mm:.6f}, {e_gpa:.1f}, {nu:.2f}, {k_res:.1e}, {num_phys_f:.1f}"
@@ -428,22 +434,24 @@ def write_3layer_exp_v5_deck(
             "*OUTPUT, FIELD, FREQUENCY=1",
             "*NODE OUTPUT, NSET=N_RP\nU, RF",
             "*NODE OUTPUT, NSET=N_BOTTOM\nRF",
-            "*NODE OUTPUT\nU",
+            "*NODE OUTPUT, NSET=N_PHYS\nU, UR" if include_nodal_phase_output else "*NODE OUTPUT\nU",
             "*ELEMENT OUTPUT, ELSET=umatelem\nS, MISESERI, MISESAVG, EVOL, SDV",
             "*NODE PRINT, FREQ=1, NSET=N_RP\nU2, RF2",
+            *(["*NODE PRINT, FREQ=1, NSET=N_PHYS\nU1, U2, UR3"] if include_nodal_phase_output else []),
             "*END STEP",
             "*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=5000",
             "*STATIC, RIKS",
             "0.002, 1.0, 1.0e-14, 0.02, 1.0",
             "*BOUNDARY, OP=MOD",
             f"N_RP, 2, 2, {u2_step2:.6f}",
-            "*RESTART, WRITE, FREQUENCY=5",
-            "*OUTPUT, FIELD, FREQUENCY=5",
+            f"*RESTART, WRITE, FREQUENCY={1 if include_nodal_phase_output else 5}",
+            f"*OUTPUT, FIELD, FREQUENCY={output_freq_step2}",
             "*NODE OUTPUT, NSET=N_RP\nU, RF",
             "*NODE OUTPUT, NSET=N_BOTTOM\nRF",
-            "*NODE OUTPUT\nU",
+            "*NODE OUTPUT, NSET=N_PHYS\nU, UR" if include_nodal_phase_output else "*NODE OUTPUT\nU",
             "*ELEMENT OUTPUT, ELSET=umatelem\nS, MISESERI, MISESAVG, EVOL, SDV",
             "*NODE PRINT, FREQ=1, NSET=N_RP\nU2, RF2",
+            *(["*NODE PRINT, FREQ=1, NSET=N_PHYS\nU1, U2, UR3"] if include_nodal_phase_output else []),
             "*END STEP",
         ])
     elif step_mode in ("DONOR_STATIC", "DONOR_STATIC_TO_RIKS"):
@@ -727,8 +735,7 @@ def _extract_boundary_sets(
 
 
 def build_g0_hanging_patch(uel_path: Path) -> Dict[str, Any]:
-    """Gate G0: 2:1 balanced 4->13-el patch with hanging *EQUATION (1,2,3) & nonzero d_lb=0.50."""
-    # Coarse 2x2 unit square -> mark bottom two elements (1,2) for 2:1 split -> 13 Q4 elements
+    """Gate G0: 2:1 balanced 4->10-el patch with hanging *EQUATION (1,2,3), DOF-3 UR output, and separated DC/SOLVE packages."""
     c_nodes = {
         1: (0.0, 0.0), 2: (0.5, 0.0), 3: (1.0, 0.0),
         4: (0.0, 0.5), 5: (0.5, 0.5), 6: (1.0, 0.5),
@@ -740,7 +747,6 @@ def build_g0_hanging_patch(uel_path: Path) -> Dict[str, Any]:
         3: [4, 5, 8, 7],
         4: [5, 6, 9, 8],
     }
-    # Pre-damaged transferred band along bottom-left edge (0..0.5, 0..0.5)
     d_nodal = {1: 0.50, 2: 0.50, 3: 0.0, 4: 0.50, 5: 0.50, 6: 0.0, 7: 0.0, 8: 0.0, 9: 0.0}
     u_nodal = {n: (0.0, 0.002 * xy[1]) for n, xy in c_nodes.items()}
     gp_h = {(eid, gp): (0.25 if eid <= 2 else 0.0) for eid in range(1, 5) for gp in range(1, 5)}
@@ -762,32 +768,197 @@ def build_g0_hanging_patch(uel_path: Path) -> Dict[str, Any]:
     assert cert["status"] == "CERTIFIED" and cert["certified_area_fraction"] == 1.0
 
     r_bot, r_top, r_pin = _extract_boundary_sets(ref["nodes"], 1.0)
-    pkg_dir = OUT_PKG_ROOT / "G0_exp5_hanging_patch_q1"
-    job = "PK_EXP5_PATCH_EQ_Q1"
-    inp = pkg_dir / f"{job}.inp"
-    dstats = write_3layer_exp_v5_deck(
-        inp, ref["nodes"], ref["quads"], ref["tris"],
-        bottom_nids=r_bot, top_nids=r_top, pin_nid=r_pin,
-        rp_coords=(0.5, 1.0), l0_mm=0.05, gc_kn_mm=0.0027,
-        fix_top_u1=True, hanging_ties=ref["hanging_ties"],
-        d_by_nid=ref["d_by_nid"], gp_h_by_elem=ref["gp_h_by_elem"],
-        step_mode="HOLD_AND_RIKS", u2_step1=0.0020, u2_step2=0.0080, job_label=job,
-    )
-    csum = write_exp_v5_contract_files(
-        pkg_dir, job, dstats["inp_sha256"].upper(),
-        ref["nodes"], ref["quads"], ref["tris"], ref["lb_by_nid"],
-        campaign_id="CROSSBENCH_EXP_V5_G0",
-        operation_id="EXP5_HANGING_NODE_AND_DEFECT_E_NATIVE_PATCH_Q1",
-    )
-    mans = build_package_manifests(
-        pkg_dir, job, "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1",
-        inp, uel_path, 1,
-        "Gate G0: native Abaqus EXP_V5 (457CBAA0) 2:1 FIX-13 hanging-node *EQUATION + nonzero d_lb=0.50 Defect-E qualification patch",
-        "DC + SOLVE Exit 0, RL_ARMED=0, KINC=1 hold stiffness reflects d_lb=0.50, zero healing (min_dd>=-1e-7), 0<=d<=1",
-        csum,
-        {"gate_id": "G0", "priority": "P0_PREREQUISITE", "execution_class": "STRICT_NATIVE_QUALIFICATION_PATCH", "deck_stats": dstats, "continuum_cert": cert["certified_area_fraction"]},
-    )
-    return {"package_id": "G0_exp5_hanging_patch_q1", "job": job, "pkg_dir": str(pkg_dir.relative_to(REPO_ROOT)).replace("\\", "/"), "deck_stats": dstats, "manifests": mans}
+    root_dir = OUT_PKG_ROOT / "G0_exp5_hanging_patch_q1"
+    if root_dir.exists():
+        shutil.rmtree(root_dir)
+    root_dir.mkdir(parents=True, exist_ok=True)
+
+    base_job = "PK_EXP5_PATCH_EQ_Q1"
+    ref_json_path = HERE / "g0_patch_reference.json"
+    ref_summary = json.loads(ref_json_path.read_text(encoding="utf-8")) if ref_json_path.is_file() else {}
+
+    role_specs = [
+        {
+            "role": "dc",
+            "dir": root_dir / "dc",
+            "job_id": f"{base_job}_DC",
+            "job_kind": "DATACHECK",
+            "exec_mode": "DATACHECK",
+            "stage": 1,
+            "stage_kind": "HOLD_DATACHECK",
+            "contract_id": "EXP_V5_G0_PATCH_DC_EXACT_BINDING_V1",
+            "operation_id": "G0_EXP5_HANGING_PATCH_Q1_DC",
+            "attempt_id": "G0-EXP5-PATCH-DC-0001",
+            "auth_id": "G0-EXP5-PATCH-DC-AUTH-0001",
+            "res_id": "RES-M1G0-EXP5-PATCH-DC-0001",
+            "run_dir": "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc",
+            "pbs_name": f"submit_{base_job}_DC.pbs",
+            "manifest_name": "M1_EXP5_PATCH_EQ_Q1_DC_MANIFEST.json",
+            "datacheck": True,
+            "depends_on": [],
+            "criteria": [
+                "AC-G0-1: Separate Stage-1 datacheck Exit 0 & ANALYSIS DATACHECK COMPLETE with EXP_V5 457CBAA0",
+                "AC-G0-2: Distinct cb_exec_mode_v3 / cb_attempt_auth_v1 / cb_obstacle_v1 bound to PK_EXP5_PATCH_EQ_Q1_DC",
+                "AC-G0-3: Validate *NODE OUTPUT U, UR + *NODE PRINT UR3 + FREQUENCY=1 + *RESTART, WRITE",
+            ],
+        },
+        {
+            "role": "solve",
+            "dir": root_dir / "solve",
+            "job_id": base_job,
+            "job_kind": "SOLVE",
+            "exec_mode": "SOLVE",
+            "stage": 2,
+            "stage_kind": "PATCH_SOLVE",
+            "contract_id": "EXP_V5_G0_PATCH_SOLVE_EXACT_BINDING_V1",
+            "operation_id": "G0_EXP5_HANGING_PATCH_Q1_SOLVE",
+            "attempt_id": "G0-EXP5-PATCH-SOLVE-0001",
+            "auth_id": "G0-EXP5-PATCH-SOLVE-AUTH-0001",
+            "res_id": "RES-M1G0-EXP5-PATCH-SOLVE-0001",
+            "run_dir": "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve",
+            "pbs_name": f"submit_{base_job}.pbs",
+            "manifest_name": "M1_EXP5_PATCH_EQ_Q1_MANIFEST.json",
+            "datacheck": False,
+            "depends_on": [],
+            "criteria": [
+                "AC-G0-4: Stage-2 SOLVE Exit 0 after verified Stage-1 PK_EXP5_PATCH_EQ_Q1_DC acceptance",
+                "AC-G0-5: KINC=1 degraded RF2 within +/-1% of analytical reference 0.242812 kN (vs uncracked 0.485744 kN)",
+                "AC-G0-6: Every accepted increment (FREQ=1) verifies 0<=UR3<=1, min_dd>=-1e-7, D_LB_N obstacle, hanging *EQUATION parity",
+            ],
+        },
+    ]
+
+    manifests_out: Dict[str, Any] = {}
+    dstats: Dict[str, Any] = {}
+    dc_man_sha = None
+    for rs in role_specs:
+        rdir: Path = rs["dir"]
+        rdir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(REPO_ROOT / NOTIF_SH_REL, rdir / "job_notifications.sh")
+        shutil.copy2(REPO_ROOT / GUARD_PY_REL, rdir / "n2_execution_guard.py")
+        shutil.copy2(uel_path, rdir / uel_path.name)
+
+        inp = rdir / f"{base_job}.inp"
+        dstats = write_3layer_exp_v5_deck(
+            inp, ref["nodes"], ref["quads"], ref["tris"],
+            bottom_nids=r_bot, top_nids=r_top, pin_nid=r_pin,
+            rp_coords=(0.5, 1.0), l0_mm=0.05, gc_kn_mm=0.0027,
+            fix_top_u1=True, hanging_ties=ref["hanging_ties"],
+            d_by_nid=ref["d_by_nid"], gp_h_by_elem=ref["gp_h_by_elem"],
+            step_mode="HOLD_AND_RIKS", u2_step1=0.0020, u2_step2=0.0080, job_label=base_job,
+            include_nodal_phase_output=True, output_freq_step2=1,
+        )
+        csum = write_exp_v5_contract_files(
+            rdir, rs["job_id"], dstats["inp_sha256"].upper(),
+            ref["nodes"], ref["quads"], ref["tris"], ref["lb_by_nid"],
+            campaign_id="CROSSBENCH_EXP_V5_G0",
+            operation_id=rs["operation_id"],
+            attempt_id=rs["attempt_id"],
+            auth_id=rs["auth_id"],
+        )
+        pbs_p = rdir / rs["pbs_name"]
+        write_exp_v5_pbs(
+            pbs_p, base_job, rs["run_dir"], inp.name, uel_path.name,
+            walltime_hours=1, reservation_id=rs["res_id"], datacheck=rs["datacheck"],
+            solve_job_for_dc=(base_job if rs["datacheck"] else None),
+        )
+        files = {
+            inp.name: sha256_file_lower(inp),
+            uel_path.name: sha256_file_lower(rdir / uel_path.name),
+            "job_notifications.sh": sha256_file_lower(rdir / "job_notifications.sh"),
+            "n2_execution_guard.py": sha256_file_lower(rdir / "n2_execution_guard.py"),
+            pbs_p.name: sha256_file_lower(pbs_p),
+        }
+        files.update(csum["contract_files"])
+        cmd = (
+            f'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 '
+            f'-RemoteCommand "qsub -q entry_imfdfkmq {rs["run_dir"]}/{pbs_p.name}"'
+        )
+        cmd_sha = sha256_str_lower(" ".join(cmd.strip().split()))
+        man: Dict[str, Any] = {
+            "adapter": "mode1-exp-v5-g0-patch-v1",
+            "batch_name": f"M1_{rs['job_id'].removeprefix('PK_')}",
+            "scientific_scope": "MODE1",
+            "technical_stage": "G0_EXP5_PATCH_EQ_Q1_QUALIFICATION",
+            "campaign_id": "CROSSBENCH_EXP_V5_G0",
+            "operation_id": rs["operation_id"],
+            "g0_qualification_contract": rs["contract_id"],
+            "stage": rs["stage"],
+            "stage_kind": rs["stage_kind"],
+            "stage_job_name": rs["job_id"],
+            "remote_run_dir": rs["run_dir"],
+            "max_submissions": 1,
+            "automatic_retry": False,
+            "purpose": f"Gate G0 [{rs['role'].upper()}]: EXP_V5 (457CBAA0) 2:1 FIX-13 hanging *EQUATION + nonzero d_lb=0.50 patch",
+            "acceptance": "; ".join(rs["criteria"]),
+            "acceptance_criteria": rs["criteria"],
+            "uel_source": EXP_V5_REL,
+            "uel_sha256": EXP_V5_SHA256,
+            "uel_content_anchor_sha256": EXP_V5_ANCHOR,
+            "launched_deck_sha256": dstats["inp_sha256"].upper(),
+            "canonical_mesh_sha256": csum["mesh_sha256"],
+            "nphys": dstats["n_phys"],
+            "nnode": dstats["n_nodes"],
+            "schema": "A6CBSTATE_v3",
+            "marker_bytes": 4,
+            "attempt_id": rs["attempt_id"],
+            "auth_id": rs["auth_id"],
+            "reservation_id": rs["res_id"],
+            "analytical_kinc1_reference": ref_summary,
+            "contract_summary": csum,
+            "files": files,
+            "jobs": [
+                {
+                    "id": rs["job_id"],
+                    "job_kind": rs["job_kind"],
+                    "execution_mode": rs["exec_mode"],
+                    "datacheck": f"{base_job}_DC.dat",
+                    "input": inp.name,
+                    "user_subroutine": uel_path.name,
+                    "pbs": pbs_p.name,
+                    "command": cmd,
+                    "command_sha256": cmd_sha,
+                    "cpus": 1,
+                    "memory_gb": 16,
+                    "walltime_hours": 1,
+                    "queue": "entry_imfdfkmq",
+                    "execution": "single-rank serial",
+                    "mpi": False,
+                    "smp": False,
+                    "depends_on": rs["depends_on"],
+                    "max_submissions": 1,
+                    "purpose": f"Gate G0 [{rs['role'].upper()}]: {rs['job_id']}",
+                }
+            ],
+        }
+        if rs["role"] == "solve":
+            man["predecessor_dc_job_id"] = f"{base_job}_DC"
+            man["predecessor_dc_manifest_sha256"] = dc_man_sha
+        mpath = rdir / rs["manifest_name"]
+        mpath.write_text(json.dumps(man, indent=2) + "\n", encoding="utf-8")
+        msha = sha256_file_lower(mpath)
+        if rs["role"] == "dc":
+            dc_man_sha = msha
+        manifests_out[rs["role"]] = {
+            "manifest": str(mpath.relative_to(REPO_ROOT)).replace("\\", "/"),
+            "manifest_sha256": msha,
+            "pbs": pbs_p.name,
+            "pbs_sha256": files[pbs_p.name],
+            "command_sha256": cmd_sha,
+            "job_id": rs["job_id"],
+            "run_dir": rs["run_dir"],
+            "attempt_id": rs["attempt_id"],
+            "auth_id": rs["auth_id"],
+            "reservation_id": rs["res_id"],
+        }
+
+    return {
+        "package_id": "G0_exp5_hanging_patch_q1",
+        "job": base_job,
+        "pkg_dir": str(root_dir.relative_to(REPO_ROOT)).replace("\\", "/"),
+        "deck_stats": dstats,
+        "manifests": manifests_out,
+    }
 
 
 def build_donor_package_from_coarse(

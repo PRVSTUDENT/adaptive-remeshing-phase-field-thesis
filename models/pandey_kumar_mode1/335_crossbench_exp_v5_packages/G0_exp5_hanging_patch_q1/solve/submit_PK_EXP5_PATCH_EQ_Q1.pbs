@@ -5,12 +5,12 @@
 #PBS -q entry_imfdfkmq
 #PBS -j oe
 #PBS -r n
-#PBS -o /scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1/submit_PK_EXP5_PATCH_EQ_Q1.log
+#PBS -o /scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve/submit_PK_EXP5_PATCH_EQ_Q1.log
 #PBS -m abe
 #PBS -M pr21vyci@mailserver.tu-freiberg.de
 
 set -euo pipefail
-RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1"
+RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve"
 mkdir -p "${RUN_DIR}/attempts"
 cd "${RUN_DIR}"
 if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
@@ -36,5 +36,5 @@ for CF in cb_exec_mode_v3.txt cb_exec_mode_v3.sha256 cb_attempt_auth_v1.txt cb_a
     cp -p "${RUN_DIR}/${CF}" "${ATTEMPT_DIR}/${CF}"
 done
 cd "${ATTEMPT_DIR}"
-python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_stdout.log" --sta-path "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1.sta" --inactivity-s 7200 --wall-s 3300 --exec-record "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "RES-PK_EXP5_PATCH_EQ_Q1-SOLVE" -- abaqus job=PK_EXP5_PATCH_EQ_Q1 input="PK_EXP5_PATCH_EQ_Q1.inp" user="f42_mixed_uel_committed_obstacle_exp_v5.for" cpus=1 memory="16 gb" interactive
+python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_stdout.log" --sta-path "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1.sta" --inactivity-s 7200 --wall-s 3300 --exec-record "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "RES-M1G0-EXP5-PATCH-SOLVE-0001" -- abaqus job=PK_EXP5_PATCH_EQ_Q1 input="PK_EXP5_PATCH_EQ_Q1.inp" user="f42_mixed_uel_committed_obstacle_exp_v5.for" cpus=1 memory="16 gb" interactive
 echo "PK_EXP5_PATCH_EQ_Q1_FINISHED"

@@ -1,0 +1,120 @@
+{
+  "adapter": "mode1-exp-v5-g0-patch-v1",
+  "batch_name": "M1_EXP5_PATCH_EQ_Q1_DC",
+  "scientific_scope": "MODE1",
+  "technical_stage": "G0_EXP5_PATCH_EQ_Q1_QUALIFICATION",
+  "campaign_id": "CROSSBENCH_EXP_V5_G0",
+  "operation_id": "G0_EXP5_HANGING_PATCH_Q1_DC",
+  "g0_qualification_contract": "EXP_V5_G0_PATCH_DC_EXACT_BINDING_V1",
+  "stage": 1,
+  "stage_kind": "HOLD_DATACHECK",
+  "stage_job_name": "PK_EXP5_PATCH_EQ_Q1_DC",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc",
+  "max_submissions": 1,
+  "automatic_retry": false,
+  "purpose": "Gate G0 [DC]: EXP_V5 (457CBAA0) 2:1 FIX-13 hanging *EQUATION + nonzero d_lb=0.50 patch",
+  "acceptance": "AC-G0-1: Separate Stage-1 datacheck Exit 0 & ANALYSIS DATACHECK COMPLETE with EXP_V5 457CBAA0; AC-G0-2: Distinct cb_exec_mode_v3 / cb_attempt_auth_v1 / cb_obstacle_v1 bound to PK_EXP5_PATCH_EQ_Q1_DC; AC-G0-3: Validate *NODE OUTPUT U, UR + *NODE PRINT UR3 + FREQUENCY=1 + *RESTART, WRITE",
+  "acceptance_criteria": [
+    "AC-G0-1: Separate Stage-1 datacheck Exit 0 & ANALYSIS DATACHECK COMPLETE with EXP_V5 457CBAA0",
+    "AC-G0-2: Distinct cb_exec_mode_v3 / cb_attempt_auth_v1 / cb_obstacle_v1 bound to PK_EXP5_PATCH_EQ_Q1_DC",
+    "AC-G0-3: Validate *NODE OUTPUT U, UR + *NODE PRINT UR3 + FREQUENCY=1 + *RESTART, WRITE"
+  ],
+  "uel_source": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5.for",
+  "uel_sha256": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+  "uel_content_anchor_sha256": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
+  "launched_deck_sha256": "E9FE59F0D4C61C242B03770A3F8CD21675A7FA9C7AC0EC35F8C7AA033EF3A3EA",
+  "canonical_mesh_sha256": "8209275C8D95D4AD1A07F2B7855C634521598823AA14E312480764BE45CD2D09",
+  "nphys": 10,
+  "nnode": 18,
+  "schema": "A6CBSTATE_v3",
+  "marker_bytes": 4,
+  "attempt_id": "G0-EXP5-PATCH-DC-0001",
+  "auth_id": "G0-EXP5-PATCH-DC-AUTH-0001",
+  "reservation_id": "RES-M1G0-EXP5-PATCH-DC-0001",
+  "analytical_kinc1_reference": {
+    "schema": "G0_PK_EXP5_PATCH_EQ_Q1_ANALYTICAL_REFERENCE_V1",
+    "degraded_kinc1_reference": {
+      "degraded": true,
+      "u2_hold_mm": 0.002,
+      "rf2_kN": 0.24281210812125065,
+      "elastic_energy_kNmm": 0.00024281210812125066,
+      "external_work_kNmm": 0.00024281210812125066,
+      "energy_balance_diff_kNmm": 0.0,
+      "free_mech_res_inf_kN": 9.71445146547012e-17,
+      "mpc_kinematic_res_inf_mm": 0.0,
+      "d_lb_max": 0.5,
+      "hanging_ties_count": 2
+    },
+    "uncracked_d0_counter_reference": {
+      "degraded": false,
+      "u2_hold_mm": 0.002,
+      "rf2_kN": 0.4857441361603714,
+      "elastic_energy_kNmm": 0.0004857441361603712,
+      "external_work_kNmm": 0.00048574413616037137,
+      "energy_balance_diff_kNmm": 1.6263032587282567e-19,
+      "free_mech_res_inf_kN": 1.6653345369377348e-16,
+      "mpc_kinematic_res_inf_mm": 0.0,
+      "d_lb_max": 0.0,
+      "hanging_ties_count": 2
+    },
+    "degraded_to_uncracked_stiffness_ratio": 0.4998765606119119,
+    "acceptance_band_rf2_kN": [
+      0.24038398704003813,
+      0.24524022920246316
+    ],
+    "note": "Discriminates EXP_V5 (uses D_LB_N at KINC=1) from Defect-E uncracked KINC=1 stiffness (~+70% higher RF2)."
+  },
+  "contract_summary": {
+    "nnode": 18,
+    "nphys": 10,
+    "mesh_sha256": "8209275C8D95D4AD1A07F2B7855C634521598823AA14E312480764BE45CD2D09",
+    "d_lb_digest": "D0BA01339D6B8AED",
+    "conn_digest": "AD3E4D5B94200FEB",
+    "d_lb_max": 0.5,
+    "d_lb_min": 0.0,
+    "contract_files": {
+      "cb_exec_mode_v3.txt": "2174f02f3b7530e5b39b0892d5ae8f8cbc6b06395b75b0b6a7f863f936fc7f0a",
+      "cb_exec_mode_v3.sha256": "7923d9d953a90646bc2b090d860f73aea12103458a1a55ed4f7c40c5fb4e8e26",
+      "cb_attempt_auth_v1.txt": "02e9ace89581d55fa7c36d8e7a59f9026928fe490b11db0557668e105aab6857",
+      "cb_attempt_auth_v1.sha256": "e16c3dc0603a3d48f48f11bb1e4bf85f48568dccb282f68baa0d751ab01f7194",
+      "cb_obstacle_v1.txt": "ce6aedeb653cc449e04145419cac09633090c31c780249dc3bbf679a9e5635c5",
+      "cb_obstacle_v1.sha256": "13087331fd2d05ff891b465a183073a3ae54cd4ecf58cb1575dea51dcec5cb2b"
+    }
+  },
+  "files": {
+    "PK_EXP5_PATCH_EQ_Q1.inp": "e9fe59f0d4c61c242b03770a3f8cd21675a7fa9c7ac0ec35f8c7aa033ef3a3ea",
+    "f42_mixed_uel_committed_obstacle_exp_v5.for": "457cbaa00a8d8fc8465a9a8ada605f69df410280da2f9369fc7ab52b565a3e6d",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_PK_EXP5_PATCH_EQ_Q1_DC.pbs": "2d64b332b8026e604ec51901524c14bf39eb42e8d773570d4014782b95bd5605",
+    "cb_exec_mode_v3.txt": "2174f02f3b7530e5b39b0892d5ae8f8cbc6b06395b75b0b6a7f863f936fc7f0a",
+    "cb_exec_mode_v3.sha256": "7923d9d953a90646bc2b090d860f73aea12103458a1a55ed4f7c40c5fb4e8e26",
+    "cb_attempt_auth_v1.txt": "02e9ace89581d55fa7c36d8e7a59f9026928fe490b11db0557668e105aab6857",
+    "cb_attempt_auth_v1.sha256": "e16c3dc0603a3d48f48f11bb1e4bf85f48568dccb282f68baa0d751ab01f7194",
+    "cb_obstacle_v1.txt": "ce6aedeb653cc449e04145419cac09633090c31c780249dc3bbf679a9e5635c5",
+    "cb_obstacle_v1.sha256": "13087331fd2d05ff891b465a183073a3ae54cd4ecf58cb1575dea51dcec5cb2b"
+  },
+  "jobs": [
+    {
+      "id": "PK_EXP5_PATCH_EQ_Q1_DC",
+      "job_kind": "DATACHECK",
+      "execution_mode": "DATACHECK",
+      "datacheck": "PK_EXP5_PATCH_EQ_Q1_DC.dat",
+      "input": "PK_EXP5_PATCH_EQ_Q1.inp",
+      "user_subroutine": "f42_mixed_uel_committed_obstacle_exp_v5.for",
+      "pbs": "submit_PK_EXP5_PATCH_EQ_Q1_DC.pbs",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/submit_PK_EXP5_PATCH_EQ_Q1_DC.pbs\"",
+      "command_sha256": "96179591b8d111597683db632ee9d6930f210f8fd767c0848d8c92066d7c382c",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "mpi": false,
+      "smp": false,
+      "depends_on": [],
+      "max_submissions": 1,
+      "purpose": "Gate G0 [DC]: PK_EXP5_PATCH_EQ_Q1_DC"
+    }
+  ]
+}

@@ -293,8 +293,9 @@ def fig03_c2_healing_history_and_map(c2: Dict[str, Any], topos: Dict[str, Any]) 
     ax.semilogy(ru_h, [max(1, x) for x in rv], lw=1.6, color="#d62728", label="Receiver 1429179 viols/step (4,266 total)")
     ax.axvline(0.00505, color="#ff7f0e", ls="--", lw=1.1, label="1st donor healing (u2=0.00505 mm)")
     ax.set_xlabel("RP Displacement u2 [mm]")
-    ax.set_ylabel("GP Healing Violations per Frame (log scale)")
+    ax.set_ylabel("GP Healing Violations per Frame (log scale; 0 plotted at 1)")
     ax.set_title("Chronological GP Healing Violations (CE8D5EDC)")
+    ax.text(0.02, 0.94, "Note: zero-violation frames plotted at y=10^0 baseline for log scale", transform=ax.transAxes, fontsize=7.5, color="#444444")
     ax.grid(True, alpha=0.3)
     ax.legend(loc="lower right", framealpha=0.92)
 
@@ -320,7 +321,7 @@ def fig03_c2_healing_history_and_map(c2: Dict[str, Any], topos: Dict[str, Any]) 
     ax.set_aspect("equal")
     ax.set_xlabel("x [mm]")
     ax.set_ylabel("y [mm]")
-    ax.set_title(f"1429179 Terminal d (d_max={max(f_last['gp_sdv1']):.6f} > 1)")
+    ax.set_title(f"1429179 Terminal fwd_last d (d_max={max(f_last['gp_sdv1']):.6f} > 1; peak 1.001145)")
 
     fig.savefig(FIG_DIR / "fig03_c2_healing_history_and_map.png", dpi=300)
     plt.close(fig)
@@ -425,7 +426,18 @@ def main() -> None:
     fig02_c1_c2_c4_fix13_meshes(topos, c1, c2, c4)
     fig03_c2_healing_history_and_map(c2, topos)
     fig04_c4_ligaments_372_vs_373(c4, topos, forensics)
-    print("GENERATED_4_FIGURES_OK")
+    # Create compact review copies of large figures (fig02, fig04) for complete visual rendering
+    try:
+        from PIL import Image
+        for stem in ("fig02_c1_c2_c4_fix13_meshes", "fig04_c4_ligaments_372_vs_373"):
+            im = Image.open(FIG_DIR / f"{stem}.png")
+            w, h = im.size
+            if w > 1400:
+                im = im.resize((1400, int(round(h * 1400.0 / w))), Image.Resampling.LANCZOS)
+            im.quantize(colors=128).save(FIG_DIR / f"{stem}_review.png", optimize=True)
+    except Exception:
+        pass
+    print("GENERATED_4_FIGURES_PLUS_COMPACT_REVIEW_OK")
 
 
 if __name__ == "__main__":

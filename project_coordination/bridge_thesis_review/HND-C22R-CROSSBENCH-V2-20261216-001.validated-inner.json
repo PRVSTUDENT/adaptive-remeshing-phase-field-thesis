@@ -1,0 +1,628 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-CROSSBENCH-V2-20261216-001",
+  "task_id": "METHOD_C_CROSS_BENCHMARK_RESOLUTION_V2",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "84216b84037e25335424afe5c9ea0ae2f6464cae",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "The cross-benchmark investigation has made substantial scientific progress. Case 1 now has a specific mesh-topology defect explaining most of its force discontinuity: fourteen incorrectly connected slit nodes restrict crack opening and produce excessive stiffness. Case 2 damage healing is established before remeshing, demonstrating that state transfer alone cannot resolve its irreversibility problem. Case 4 terminal evidence has been corrected to the last accepted increment 372, with 94.50% load reduction and three fractured ligaments. EXP_V5 and donor-space hierarchical refinement are promising corrective developments. However, the proposed shared acceptance gate still admits incomplete or invalid numerical evidence, the refiner overstates general continuum certification, and the G0 execution manifests use a production adapter that is incompatible with the proposed experimental UEL. Approve the scientific direction and bounded offline refinement work, but reject live integration and the current native execution packages pending targeted corrections. Do not reopen unrelated numerical investigations or interrupt the running B45K reference.",
+  "subdecisions": {
+    "shared_acceptance_gate_v2_resolved_integration": {
+      "decision": "REJECT",
+      "reason": "Concrete false-acceptance paths remain in equilibrium residual validation, evidence authentication, pointwise coverage and fracture-connectivity checks."
+    },
+    "fix13_donor_space_refiner_offline_qualification": {
+      "decision": "APPROVE",
+      "scope": "Bounded offline single-level nested Q4/T3 refinement development and regression testing only.",
+      "full_physical_qualification": false,
+      "multiple_cycle_qualification": false,
+      "native_hanging_node_qualification": false,
+      "reason": "Parent-space-preserving refinement is scientifically appropriate and directly addresses the previously identified nonmatching-mesh transfer problem. The implementation must not yet advertise unconditional continuum certification."
+    },
+    "exp_v5_scientific_direction": {
+      "decision": "APPROVE",
+      "scope": "Preserve the isolated experimental source and proceed toward bounded native qualification.",
+      "native_physical_qualification": false,
+      "production_deployment_authorized": false
+    },
+    "G0_PK_EXP5_PATCH_EQ_Q1": {
+      "decision": "REJECT",
+      "scientific_experiment": "ACCEPTED_IN_PRINCIPLE",
+      "execution_release": "WITHHELD_PENDING_TARGETED_PACKAGE_CORRECTION",
+      "max_new_pbs_submissions": 0,
+      "reason": "The current generic production adapter requires the frozen UEL identity, whereas the G0 manifests stage EXP_V5. The datacheck and solve also share static contract identities despite having different Abaqus job identities."
+    },
+    "P0_PK_C1_C00_EXP5_DONOR": {
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "scientific_priority": "HIGH",
+      "execution_release": "WITHHELD_PENDING_G0",
+      "max_new_pbs_submissions": 0,
+      "reason": "A fresh admissible donor is necessary. It must use the natively qualified experimental formulation and a verified open-slit mesh."
+    },
+    "P1_PK_C2_C00_EXP5_DONOR": {
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "dependency_status": "BLOCKED_PENDING_G0_AND_P0",
+      "execution_release": "NOT_GRANTED",
+      "max_new_pbs_submissions": 0,
+      "reason": "Preserve the registered Case 1 to Case 2 dependency. The existing Case 2 donor contains healing before transfer and cannot serve as a strict admissible donor."
+    },
+    "P2_PK_C4_EXP5_FIVEHOLE_T1": {
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "dependency_status": "BLOCKED_PENDING_G0_AND_PACKAGE_QUALIFICATION",
+      "execution_release": "NOT_GRANTED",
+      "max_new_pbs_submissions": 0,
+      "reason": "The committed-obstacle correction is relevant to the remaining ligament failure, but native qualification and exact execution-package verification remain outstanding. A fixed-mesh fracture run is not an adaptive transfer demonstration."
+    },
+    "case1_inadmissible_c01_preview_execution": "PROHIBITED",
+    "B45K_running_reference": "PRESERVE_UNCHANGED",
+    "RC03_R3_stage1_datacheck": "REPORTED_TECHNICAL_COMPLETION_PRESERVED",
+    "master_goal_completion": "NOT_ESTABLISHED"
+  },
+  "evidence": {
+    "case1_force_discontinuity": {
+      "verification_status": "DIRECTLY_INSPECTED_FORENSIC_RECORD_AND_FIGURE",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/c1_c2_c4_deep_forensics_report.json",
+      "figure": "results/validation/cross_benchmark_resolution_v2/figures/fig01_c1_slit_defect_and_ablation.png",
+      "donor_force_kN": 1.0387061834335327,
+      "receiver_force_kN": 1.1970231533050537,
+      "force_jump_percent": 15.24174712700666,
+      "matched_displacement_mm": 0.009,
+      "incorrectly_welded_slit_nodes_reported": 14,
+      "affected_slit_interval_mm": [
+        0.45,
+        0.4964
+      ],
+      "intended_notch_tip_mm": 0.5,
+      "controlled_ablation": [
+        {
+          "displacement_field": "Donor",
+          "damage_field": "Donor",
+          "recomputed_receiver_force_kN": 1.0404761556491398,
+          "approximate_difference_percent": 0.17
+        },
+        {
+          "displacement_field": "Donor",
+          "damage_field": "Receiver",
+          "recomputed_receiver_force_kN": 1.04890529040611,
+          "approximate_difference_percent": 0.98
+        },
+        {
+          "displacement_field": "Receiver",
+          "damage_field": "Donor",
+          "recomputed_receiver_force_kN": 1.1887635607855527,
+          "approximate_difference_percent": 14.45
+        },
+        {
+          "displacement_field": "Receiver",
+          "damage_field": "Receiver",
+          "recomputed_receiver_force_kN": 1.197019889154386,
+          "approximate_difference_percent": 15.24
+        }
+      ],
+      "donor_minimum_damage": -0.0041143340058624744,
+      "interpretation": "The inspected figure shows the defective receiver mesh with shared nodes joining the two notch faces near the intended crack tip, the displacement-damage ablation, and a corrected hierarchical receiver preserving separate slit flanks. The ablation strongly implicates the displacement field and artificial crack-face connectivity as the principal source of the force increase. Damage smoothing is not the dominant explanation in this particular comparison.",
+      "qualification_caution": "The swapped-field ablation states are not demonstrated equilibrium solutions. The donor-displacement ablation cases have anomalously large recomputed elastic energies, approximately 0.230 to 0.236 kN mm compared with the authentic donor value of 0.004674 kN mm. This indicates kinematic inconsistency in those artificial states and prevents treating their near-matching forces as successful physical state transfer. The topology diagnosis is accepted; corrected native equilibrium remains unverified.",
+      "required_solution": "Preserve the complete open notch using topological node identities, regenerate an admissible donor, transfer authentic displacement and damage fields, and demonstrate fixed-displacement equilibrium with preserved force, energy and history."
+    },
+    "case2_damage_irreversibility": {
+      "verification_status": "DIRECTLY_INSPECTED_FORENSIC_RECORD_AND_FIGURE",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/c1_c2_c4_deep_forensics_report.json",
+      "figure": "results/validation/cross_benchmark_resolution_v2/figures/fig03_c2_healing_history_and_map.png",
+      "donor_job": "1429165.mmaster02",
+      "receiver_job": "1429179.mmaster02",
+      "first_donor_healing": {
+        "step": "Step-2",
+        "frame": 1,
+        "accepted_increment_reported": 5,
+        "displacement_mm": 0.005049999803304672,
+        "violations": 12,
+        "minimum_damage_change": -0.000005885958671569824
+      },
+      "donor_frames_scanned": 98,
+      "donor_frames_with_healing": 60,
+      "receiver_hold_force_difference_percent": -1.25,
+      "receiver_sampled_healing_violations": 4266,
+      "maximum_damage_over_sampled_run": 1.001145,
+      "terminal_maximum_damage": 1.0006872415542603,
+      "interpretation": "The first observed healing occurs in the donor before remeshing. Therefore, a better interpolation procedure alone cannot repair the full problem. The current formulation needs operative damage constraints and correct committed-state evolution. The receiver achieves encouraging force continuity and macroscopic crack propagation, but violates damage admissibility.",
+      "figure_caution": "The logarithmic healing plot displays a baseline at one. Verify whether zero counts were replaced by one solely for plotting, and label that convention explicitly. The displayed terminal damage maximum must remain distinct from the maximum over the sampled simulation history.",
+      "required_solution": "Generate a new admissible donor under the qualified experimental formulation, enforce lower and upper damage constraints, and verify chronological pointwise irreversibility before adaptive transfer."
+    },
+    "case4_terminal_state_and_convergence": {
+      "verification_status": "DIRECTLY_INSPECTED_FORENSIC_RECORD",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/c1_c2_c4_deep_forensics_report.json",
+      "historical_job": "1429163.mmaster02",
+      "last_accepted_increment": 372,
+      "failed_increment": 373,
+      "accepted_terminal_displacement_mm": 0.007746171671897173,
+      "accepted_terminal_force_kN": 0.05248047038912773,
+      "peak_force_kN": 0.9536341428756714,
+      "corrected_force_reduction_percent": 94.4967945,
+      "previously_reported_force_kN": 0.03715932369232178,
+      "previously_reported_force_reduction_percent": 96.10,
+      "frame_372_373_field_comparison": {
+        "max_abs_sdv1_difference": 0,
+        "max_abs_sdv2_difference": 0,
+        "max_abs_displacement_difference": 0,
+        "max_abs_stress_difference": 0
+      },
+      "ligament_status": {
+        "h1-h2": "REPORTED_INTACT",
+        "h2-h3": "REPORTED_FRACTURED",
+        "h3-h4": "REPORTED_FRACTURED",
+        "h4-h5": "REPORTED_FRACTURED"
+      },
+      "first_observed_healing_frame": 124,
+      "termination": "TOO MANY ATTEMPTS MADE FOR THIS INCREMENT",
+      "interpretation": "The previous concern regarding frame 373 has been substantiated. Identical damage, displacement and stress fields between frames 372 and 373 coexist with different recorded reactions, while increment 373 is unsuccessful in the solver history. Use the accepted increment 372 as the terminal equilibrium state and do not claim the lower unqualified reaction from frame 373 as an accepted physical result. The remaining ligament and repeated nonlinear cutbacks are concrete investigation targets.",
+      "required_solution": "Qualify the committed-state damage obstacle, verify the remaining ligament's local equilibrium and active-set behaviour, and use an appropriate continuation procedure without artificially weakening the specimen."
+    },
+    "exp_v5_source_inspection": {
+      "artifact": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5.for",
+      "declared_sha256": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+      "declared_anchor_sha256": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
+      "directly_verified": [
+        "A separate RL_HINIT array is declared and initialized.",
+        "History initialization is explicitly guarded by RL_HINIT rather than relying solely on the earlier element-call ordering.",
+        "The LOP=2 callback calls ICOMMIT_NODES before mutating the committed element history and energy arrays.",
+        "The callback returns before the subsequent element-state commit if RL_FAIL or RL_ARMED records failure.",
+        "Trial history, phase and energy channels are reset from their committed counterparts at the increment lifecycle boundary."
+      ],
+      "reported_only": [
+        "All five identified EXP_V4 defects have been closed.",
+        "Intel Fortran bounds-check execution passed.",
+        "Abaqus make passed.",
+        "Agent-6 irreversibility matrix passed 11 of 11 tests.",
+        "Side-by-side EXP_V4 versus EXP_V5 defect regressions passed."
+      ],
+      "qualification_status": "SOURCE_LEVEL_PROGRESS_NATIVE_PHYSICAL_EFFECTIVENESS_NOT_ESTABLISHED"
+    },
+    "hierarchical_refinement": {
+      "artifact": "results/validation/cross_benchmark_resolution_v2/donor_space_refiner_v2.py",
+      "declared_sha256": "D2BB3B02B625802C768D9C3578E27908E4FD88934C08FA28846C3E06EAF0DD16",
+      "directly_verified": [
+        "Midpoints are keyed by parent-edge node identities rather than coordinates.",
+        "The implementation subdivides Q4 elements into four Q4 children and T3 elements into four T3 children.",
+        "Displacement and nodal damage values are interpolated in the parent approximation space.",
+        "Hanging-node equations are generated for displacement and phase-field degrees of freedom according to boundary classification.",
+        "The separate certifier evaluates Q4 parent-child damage differences at corners and interior reference points.",
+        "The separate certifier evaluates T3 parent-child damage differences using barycentric weights."
+      ],
+      "reported_mesh_counts": {
+        "case1": {
+          "donor_elements": 2906,
+          "receiver_elements": 3131
+        },
+        "case2": {
+          "donor_elements": 2906,
+          "receiver_elements": 3212
+        },
+        "case4": {
+          "donor_elements": 13163,
+          "receiver_elements": 19970
+        }
+      },
+      "scientific_assessment": "The nested approximation-space approach is sound for verified single-level parent-child refinement. Exact nodal prolongation provides a substantially stronger basis for preserving an existing discrete phase field than unrelated mesh regeneration. However, the current implementation does not establish all conditions required for a general multiple-cycle mesh-transfer certificate."
+    },
+    "native_G0_package": {
+      "verification_status": "DIRECTLY_INSPECTED_SOURCE_AND_MANIFEST_CONTENT",
+      "job_name": "PK_EXP5_PATCH_EQ_Q1",
+      "physical_elements": 10,
+      "physical_nodes": 18,
+      "hanging_node_equations": 6,
+      "maximum_initial_damage_lower_bound": 0.5,
+      "datacheck_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/M1_EXP5_PATCH_EQ_Q1_DC_MANIFEST.json",
+      "solve_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/M1_EXP5_PATCH_EQ_Q1_MANIFEST.json",
+      "declared_resources": {
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours_per_job": 1,
+        "queue": "entry_imfdfkmq",
+        "execution": "single-rank serial"
+      },
+      "directly_verified_positive_findings": [
+        "The datacheck PBS invokes Abaqus with explicit datacheck arguments.",
+        "The solve PBS invokes a physical analysis separately.",
+        "Both scripts use attempt-local working directories.",
+        "Both watchdog STA paths refer to their actual attempt-local working directories.",
+        "The input deck includes separate displacement and phase-field UEL layers and the stated hanging-node equations.",
+        "The intended patch exercises nonzero initial damage and subsequent RIKS loading."
+      ],
+      "qualification_status": "SCIENTIFICALLY_USEFUL_PATCH_TECHNICAL_RELEASE_BLOCKED"
+    },
+    "figure_review": {
+      "fig01": {
+        "status": "VISUALLY_INSPECTED",
+        "finding": "The notch welding, controlled force ablation and corrected open-slit mesh are clearly shown."
+      },
+      "fig02": {
+        "status": "RETRIEVED_ENCODED_CONTENT_VISUAL_INSPECTION_INCOMPLETE",
+        "finding": "The large image could not be visually rendered within the review tool limits. No independent visual acceptance is claimed."
+      },
+      "fig03": {
+        "status": "VISUALLY_INSPECTED",
+        "finding": "The donor healing history, post-transfer healing, force response and terminal off-axis-hole damage field are consistent with the inspected forensic summary."
+      },
+      "fig04": {
+        "status": "RETRIEVED_ENCODED_CONTENT_VISUAL_INSPECTION_INCOMPLETE",
+        "finding": "The associated frame-comparison and convergence findings were inspected in the forensic JSON, but the complete image was not independently rendered."
+      }
+    },
+    "regression_results": {
+      "status": "REPORTED_ONLY",
+      "unittest_passed": 15,
+      "D1_pytest_passed": 11,
+      "total_reported_passed": 26,
+      "independent_execution_performed": false
+    }
+  },
+  "gaps": [
+    {
+      "id": "CBV2-BLOCK-01",
+      "severity": "BLOCKING_SHARED_GATE_INTEGRATION",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
+      "function": "_evaluate_section6_extensions",
+      "finding": "Mechanical and phase stationarity residuals are checked only against upper thresholds. Negative residual norms can satisfy these comparisons. In addition, mpc_kinematic_inf defaults to 0.0 when missing, allowing an unmeasured hanging-node compatibility residual to appear successful.",
+      "required_correction": "Require every residual norm to be finite, nonnegative and within its applicable registered tolerance. Require explicit measured MPC residual evidence whenever hanging-node equations exist. Missing residual evidence must not become zero.",
+      "required_regressions": [
+        "Negative mechanical residual rejects.",
+        "Negative phase residual rejects.",
+        "Missing MPC residual for a hanging-node mesh rejects.",
+        "Nonfinite residual rejects.",
+        "Genuine zero residual with bound evidence passes."
+      ]
+    },
+    {
+      "id": "CBV2-BLOCK-02",
+      "severity": "BLOCKING_SHARED_GATE_INTEGRATION",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
+      "functions": [
+        "_load_json_payload_if_json",
+        "_check_json_scalar",
+        "evaluate_shared_acceptance_gate_v2_resolved"
+      ],
+      "finding": "Artifact rehashing establishes file identity but does not establish numerical provenance. _check_json_scalar silently returns when a required payload key is absent. Non-JSON artifacts can also bypass payload comparisons. Force values are recomputed from caller-supplied scalars without an independently authenticated reaction-history artifact. Therefore, arbitrary hashed files or incomplete JSON can accompany self-consistent but unsupported numerical claims.",
+      "required_correction": "Require typed evidence schemas containing mandatory numerical fields and matching case, mesh, step, increment and source identities. Derive force, energy, bounds and history quantities from authenticated artifact contents rather than only from the caller's summary. Do not accept missing required payload values or unrelated hashed files.",
+      "required_regressions": [
+        "Hash-correct empty JSON rejects.",
+        "Hash-correct unrelated artifact rejects.",
+        "Missing required numerical payload key rejects.",
+        "Incorrect case or increment identity rejects.",
+        "Force summary inconsistent with authenticated reaction history rejects."
+      ]
+    },
+    {
+      "id": "CBV2-BLOCK-03",
+      "severity": "BLOCKING_SHARED_GATE_INTEGRATION",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
+      "finding": "Pointwise coverage can be asserted as 1.0 while expected_mesh_pair_count is optional and n_pairs only needs to match the supplied list length. A selectively supplied nonhealing subset can therefore satisfy the implemented coverage checks. Pair identifiers may also default to list indices instead of authentic material-point or parent-child identities.",
+      "required_correction": "Derive the complete expected material-point inventory from the authenticated donor and receiver meshes and state files. Require exact pair membership, unique authentic identifiers and complete coverage. Recompute the minimum damage change from the resulting authenticated pairs.",
+      "required_regressions": [
+        "One benign pair claiming full coverage of a larger mesh rejects.",
+        "Missing expected material point rejects.",
+        "Unknown material-point identity rejects.",
+        "Duplicated material-point identity rejects.",
+        "Omission of a known healing point rejects."
+      ]
+    },
+    {
+      "id": "CBV2-BLOCK-04",
+      "severity": "BLOCKING_SHARED_GATE_INTEGRATION",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
+      "function": "_evaluate_section6_extensions",
+      "finding": "Fracture connectivity accepts any dictionary whose connectivity_method is not the explicitly rejected global_max_proxy value. An empty dictionary can satisfy the non-Case-4 branch. For Case 4, the implementation checks the presence of four ligament keys but not their values, supporting evidence or the required completion classification. Restart, rollback and causal-refinement checks also depend on caller-provided Boolean assertions.",
+      "required_correction": "Separate transition acceptance from complete-fracture acceptance. Require an authenticated connectivity method, actual mesh and damage evidence, valid ligament classifications and explicit completion criteria appropriate to the current operation. Bind restart, rollback and causal-refinement assertions to real verified evidence rather than accepting bare Boolean declarations.",
+      "required_regressions": [
+        "Empty connectivity dictionary rejects.",
+        "Missing connectivity method rejects.",
+        "Case 4 dictionary containing four null ligament values rejects.",
+        "Incomplete fracture cannot pass a complete-fracture gate.",
+        "A physically valid intermediate transition does not require premature complete fracture.",
+        "Unsubstantiated restart and rollback assertions reject."
+      ]
+    },
+    {
+      "id": "CBV2-BLOCK-05",
+      "severity": "REQUIRED_SHARED_GATE_CORRECTION",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
+      "finding": "The matched-displacement error is optional. The irreversibility error-budget terms can be negative, allowing one error contribution to cancel another. The raw energy terms are not completely bound to their authenticated payload and component consistency is not fully established.",
+      "required_correction": "Require donor and receiver displacement evidence and recompute the hold mismatch. Require nonnegative error-budget contributions and preserve the total registered tolerance. Verify the definitions and consistency of elastic, fracture, total internal energy and external work so that fracture energy is neither omitted nor counted twice. Bind all relevant terms to authenticated chronological energy evidence. Preserve the existing force and energy thresholds.",
+      "additional_requirement": "Provide an explicit distinction between near-zero-force completion handling and force-continuity acceptance. Do not revive the unproductive late-cycle continuation behaviour."
+    },
+    {
+      "id": "CBV2-BLOCK-06",
+      "severity": "BLOCKING_FULL_REFINER_QUALIFICATION",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/donor_space_refiner_v2.py",
+      "function": "refine_donor_space_conforming_2to1",
+      "finding": "The returned statistics unconditionally declare continuum_certified_area_fraction=1.0, continuum_unresolved_area_mm2=0.0 and continuum_failed_area_mm2=0.0 even though the same function separately computes undercut_violations and prolongation errors. The T3 verification branch in the initial refinement audit contains pass rather than a completed check.",
+      "required_correction": "Remove unconditional certification values. Produce the certificate only from the verified parent-child difference-field certifier after all geometric, topological, finite-value and lower-bound preconditions pass. Reject any undercut or unverified parent relationship. Retain the single-level nested-space method."
+    },
+    {
+      "id": "CBV2-BLOCK-07",
+      "severity": "BLOCKING_GENERAL_REPEATED_REFINEMENT_QUALIFICATION",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/donor_space_refiner_v2.py",
+      "finding": "The refiner builds adjacency using matching complete topological edge keys. This is appropriate for the inspected initial conforming donor meshes, but previously refined coarse-fine interfaces contain partial edges and existing hanging-node constraints. The presented algorithm does not establish preservation of those interfaces over subsequent refinement calls. Positive signed polygon area also does not by itself prove a positive Q4 mapping Jacobian everywhere.",
+      "required_correction": "Restrict the current approval to the verified initial conforming donor and single-level refinement domain. Before claiming general repeated adaptive refinement, preserve persistent refinement-tree and hanging-edge topology, verify complete interface adjacency, enforce final 2:1 balance, carry existing constraints, and check element-map Jacobians and mesh coverage. Add a manufactured two- or three-cycle coarse-fine interface regression.",
+      "scope_control": "Do not delay the small G0 native hanging-node experiment until a completely generalized remeshing library has been developed. The broader refiner limitation must instead remain explicitly outside G0's qualification claim."
+    },
+    {
+      "id": "CBV2-BLOCK-08",
+      "severity": "BLOCKING_NATIVE_G0_RELEASE",
+      "artifacts": [
+        "scripts/hpc/mode1_execution_gate.py",
+        "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/M1_EXP5_PATCH_EQ_Q1_DC_MANIFEST.json",
+        "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/M1_EXP5_PATCH_EQ_Q1_MANIFEST.json"
+      ],
+      "finding": "Both G0 manifests declare adapter mode1-qualified-batch-v2 and technical_stage C1-2, but stage only the experimental EXP_V5 UEL. The inspected execution controller's generic production branch requires f42_mixed_uel.for to match FROZEN_UEL CE8D5EDC. No dedicated EXP_V5 identity was found in the inspected registered experimental adapter checks. The proposed packages therefore do not establish an admissible existing guarded execution route.",
+      "required_correction": "Prepare the narrowest isolated experimental adapter or already supported exact experimental registration compatible with EXP_V5. Bind the exact experimental UEL, deck, PBS, operation and once-only resource limits. Preserve production and B45K/RC03 controller protections. Demonstrate local validation of both proposed G0 manifests and negative rejection of unauthorized experimental sources. Do not rename EXP_V5 to f42_mixed_uel.for or substitute its hash into the production constant."
+    },
+    {
+      "id": "CBV2-BLOCK-09",
+      "severity": "BLOCKING_NATIVE_G0_RELEASE",
+      "artifacts": [
+        "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/cb_exec_mode_v3.txt",
+        "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/cb_attempt_auth_v1.txt",
+        "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/submit_PK_EXP5_PATCH_EQ_Q1_DC.pbs",
+        "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/submit_PK_EXP5_PATCH_EQ_Q1.pbs"
+      ],
+      "finding": "The static descriptor and authorization records both identify job PK_EXP5_PATCH_EQ_Q1, whereas the datacheck invokes Abaqus job PK_EXP5_PATCH_EQ_Q1_DC. The same static attempt and authorization records are copied into both separate execution directories. The watchdog reservation identifiers are also hardcoded. The package does not establish that the descriptor, actual native job and durable controller reservation are correctly bound for each execution.",
+      "required_correction": "Generate separate correctly bound datacheck and solve execution contracts through the existing guarded reservation mechanism or an independently reviewed equivalent. Verify actual job, attempt, operation, UEL, input, mesh and reservation identities. Do not reuse the datacheck execution identity as the physical solve identity. Preserve exact historical records."
+    },
+    {
+      "id": "CBV2-BLOCK-10",
+      "severity": "REQUIRED_NATIVE_G0_EVIDENCE_DESIGN",
+      "artifact": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/PK_EXP5_PATCH_EQ_Q1.inp",
+      "finding": "The patch requests U, RF and overlay-element SDV output, but the inspected deck does not establish an authentic output mechanism for nodal phase-field DOF3 or complete active-set and committed-state evidence. The forward field-output frequency is five, so checking only the ODB fields cannot demonstrate absence of healing at every accepted increment.",
+      "required_correction": "Before execution, identify the native output and committed-state instrumentation that will measure the operative nodal damage obstacle, raw damage bounds, accepted-increment history, active-set state, rollback and hanging-node compatibility. Include an analytically or numerically justified first-increment stiffness reference for the nonzero initial damage patch. Do not use element means or sparsely sampled SDVs as substitutes for authentic nodal-state qualification."
+    },
+    {
+      "id": "CBV2-GAP-11",
+      "severity": "REQUIRED_REVIEW_EVIDENCE",
+      "finding": "The full FIG02 and FIG04 images were not visually rendered during independent review. Exact raw-byte SHA-256 values were not independently recomputed, and the reported 26 tests were not independently executed. The P0, P1 and P2 individual manifests and PBS bodies were not completely inspected.",
+      "required_correction": "Publish compact review-sized copies of the large figures alongside unchanged full-resolution originals. Include explicit exact-byte manifests, PBS scripts, contract files and artifact identities for the next operation only. Preserve the remaining proposals for later bounded review rather than requiring a large repeated review of the entire campaign."
+    }
+  ],
+  "scientific_status": {
+    "case1": {
+      "main_problem": "Incorrect notch-face connectivity and inadmissible donor state.",
+      "root_cause_progress": "SUBSTANTIALLY_ADVANCED",
+      "mesh_topology_correction": "OFFLINE_EVIDENCE_SUPPORTS_CORRECTION",
+      "force_continuity_resolved_natively": false,
+      "damage_bounds_resolved_natively": false,
+      "damage_irreversibility_resolved_natively": false,
+      "remaining_action": "Generate an admissible donor and qualify the open-slit adaptive transfer under the corrected experimental formulation."
+    },
+    "case2": {
+      "main_problem": "Damage healing occurs before remeshing and persists during continuation.",
+      "root_cause_progress": "PRE_TRANSFER_HEALING_LOCALIZED_IN_HISTORY",
+      "historical_force_continuity": "PASS_FORCE_ONLY",
+      "damage_bounds_resolved_natively": false,
+      "damage_irreversibility_resolved_natively": false,
+      "remaining_action": "Qualify the operative damage obstacle, regenerate an admissible donor and preserve the successful RIKS continuation strategy where compatible."
+    },
+    "case4": {
+      "main_problem": "Nonlinear convergence failure during fracture of the remaining ligament, with pre-existing damage healing.",
+      "root_cause_progress": "LAST_ACCEPTED_STATE_AND_FAILURE_REGION_IDENTIFIED",
+      "corrected_accepted_load_reduction_percent": 94.50,
+      "fractured_ligaments": 3,
+      "total_ligaments": 4,
+      "complete_fracture_established": false,
+      "remaining_action": "Use the qualified committed-obstacle formulation and investigate the final ligament without imposing a predetermined crack path."
+    },
+    "case3": {
+      "B45K_reference_job": "1429182.mmaster02",
+      "B45K_status": "REPORTED_RUNNING_AT_REQUEST_SNAPSHOT",
+      "RC03_stage1_job": "1429183.mmaster02",
+      "RC03_stage1_status": "REPORTED_EXIT_0",
+      "physical_restart_qualified": false,
+      "strict_adaptive_continuation_qualified": false
+    }
+  },
+  "supervisor_report_updates": {
+    "report_purpose": "Communicate actual numerical and physical issues without internal implementation identifiers obscuring the explanation.",
+    "mandatory_updates": [
+      {
+        "case": "Case 1",
+        "problem": "The refined mesh accidentally reconnects the original crack faces.",
+        "evidence": "Fourteen shared slit nodes between x=0.450 and 0.4964 mm; reaction increases from 1.038706 to 1.197023 kN at the same applied displacement.",
+        "possible_solution": "Preserve separate crack-face nodes during hierarchical mesh refinement and re-equilibrate the transferred state.",
+        "status": "Specific defect identified; offline corrected mesh available; native validation pending."
+      },
+      {
+        "case": "Case 2",
+        "problem": "Damage decreases during loading even before remeshing.",
+        "evidence": "Healing first observed at u2=0.00505 mm; 60 of 98 scanned donor frames contain healing.",
+        "possible_solution": "Enforce irreversible damage evolution using a committed lower damage bound and physical upper bound.",
+        "status": "Experimental correction developed; native qualification pending."
+      },
+      {
+        "case": "Case 4",
+        "problem": "The final ligament does not fracture before the nonlinear solver exhausts its increment attempts.",
+        "evidence": "Last accepted increment 372; accepted force reduction 94.50%; three of four ligaments fractured.",
+        "possible_solution": "Qualify the committed-state damage constraints and investigate the local convergence failure near the remaining ligament.",
+        "status": "Termination state corrected; physical solution pending."
+      }
+    ],
+    "presentation_rules": [
+      "Replace the earlier Case 4 96.10% accepted-force claim with 94.50%.",
+      "Use descriptive problem names rather than unexplained internal issue codes.",
+      "Clearly distinguish mechanical convergence, phase-field convergence, force continuity, energy consistency and damage irreversibility.",
+      "Do not include unnecessary historical cycles 24 through 60 in the supervisor-facing discussion.",
+      "Keep archived historical evidence unchanged.",
+      "Do not use literature models with different phase-field formulations as quantitative reference solutions.",
+      "Describe offline corrections as proposed or partially verified until native scientific acceptance is established."
+    ]
+  },
+  "execution_authorization": {
+    "status": "NOT_GRANTED_FOR_CURRENT_CROSSBENCHMARK_PACKAGES",
+    "max_new_pbs_submissions": 0,
+    "automatic_retries": 0,
+    "production_uel_modification_authorized": false,
+    "live_shared_gate_integration_authorized": false,
+    "live_experimental_controller_deployment_authorized": false,
+    "offline_corrective_work_authorized": true,
+    "existing_B45K_authorization_affected": false,
+    "existing_RC03_R3_consumed_authorization_affected": false,
+    "note": "The proposed operation identities below are retained for preparation and subsequent review. They are not execution grants."
+  },
+  "preserved_proposal_identities": {
+    "G0": {
+      "job_name": "PK_EXP5_PATCH_EQ_Q1",
+      "datacheck_manifest_sha256": "A7AB321F4B55FD10DD737AC04BBB217C7D68D35352EF06772DAEB2E9B3B57A7D",
+      "solve_manifest_sha256": "0DB8D910BDF411B9B731DD492D7EA4302841C35D8C000DE9115F531B89FE6BC3",
+      "input_sha256": "3CED4A9B52EE2B5E170B4116BB60A02804586B0797AF6CA7CC350796C6325633",
+      "proposed_datachecks": 1,
+      "proposed_solves": 1,
+      "proposed_resources": "1 CPU, 16 GB, one hour per operation",
+      "status": "SUPERSEDING_CORRECTED_PACKAGES_REQUIRED"
+    },
+    "P0": {
+      "job_name": "PK_C1_C00_EXP5_DONOR",
+      "datacheck_manifest_sha256": "4BC9D00127B4E6F4621D0C2E004078E4AA2A5305D9E8C7F334283ECEC3552AB7",
+      "solve_manifest_sha256": "FA6897244B11B853FEB680EED732D7ED0F8CE6ADD127804116FCF7C083641F7A",
+      "input_sha256": "D04849E31DB2D1B5468B5223D8C85609765DF454908BBE1A2ED8CC32BE5DDfD5",
+      "status": "DEFERRED_PENDING_G0"
+    },
+    "P1": {
+      "job_name": "PK_C2_C00_EXP5_DONOR",
+      "datacheck_manifest_sha256": "4E4FB4DC4AA625DFA9BB1518E43F13428C34A2EF7178ED137507F419D9E11A8E",
+      "solve_manifest_sha256": "AF91DCE767D698BDC BCC546A3EF5C72C22BC85368398D11AB75457F7762D88BCB",
+      "input_sha256": "DB8925D27C0CEB9434B1D5134AAF5FE1B3B77D75FEF7B1F2373F9B8B1E501F0E",
+      "status": "DEFERRED_PENDING_G0_AND_P0"
+    },
+    "P2": {
+      "job_name": "PK_C4_EXP5_FIVEHOLE_T1",
+      "datacheck_manifest_sha256": "599A27502063A2F2CE3E26A6E600BC6BC2226BFAE58F519B136B641790EF0EEA",
+      "solve_manifest_sha256": "7909AFE461DB38245885284AC314D7666B122B4A2C93EFBC44CCDC7C3052863C",
+      "input_sha256": "FAD21C1AC9A2A6A39DF73FE7FAD9C49B104984E58D0ED3173E1157A8D94DD276",
+      "status": "DEFERRED_PENDING_G0_AND_SEPARATE_PACKAGE_REVIEW"
+    },
+    "identity_verification_status": "DECLARED_IDENTITIES_NOT_INDEPENDENTLY_REHASHED",
+    "identity_handling": "Use the canonical repository manifest records as the authoritative source and recompute exact raw-byte identities before any future release. These transcribed proposal identifiers must not be used as live authorization pins."
+  },
+  "next_bounded_operation": {
+    "operation_id": "CROSSBENCH_V2_G0_TARGETED_RELEASE_CORRECTION",
+    "execution_class": "OFFLINE_CORRECTION_AND_REGRESSION_ONLY",
+    "max_new_pbs_submissions": 0,
+    "lanes": [
+      {
+        "lane": "A",
+        "priority": "P0",
+        "task": "Preserve EXP_V5 and prepare an observable native G0 qualification patch.",
+        "completion_check": "Exact nodal damage, committed-state, initial stiffness, active-set and hanging-node evidence requirements are defined and implemented. Native experiment remains unexecuted."
+      },
+      {
+        "lane": "B",
+        "priority": "P0",
+        "task": "Correct the identified shared acceptance gate false-acceptance paths.",
+        "completion_check": "Every listed negative regression rejects, all legitimate positive fixtures still pass, and numerical tolerances remain unchanged."
+      },
+      {
+        "lane": "C",
+        "priority": "P0",
+        "task": "Correct the exact G0 experimental execution binding.",
+        "completion_check": "Both corrected manifests pass local guarded validation with distinct authentic execution contracts, correct predecessor dependency and exact experimental UEL binding. Unauthorized substitutions and duplicate reservations reject."
+      },
+      {
+        "lane": "D",
+        "priority": "P1",
+        "task": "Correct the single-level refiner certification output and test repeated-interface limitations.",
+        "completion_check": "No unconditional continuum certificate remains. Actual single-level qualification is explicitly scoped. Manufactured nonconforming-interface regressions document or close the multiple-cycle limitation."
+      }
+    ],
+    "scope_discipline": "The immediate next native experiment should be the small G0 patch, not another large multi-benchmark campaign. Do not require completion of every general-purpose refiner development before reviewing this bounded patch. Conversely, do not claim full adaptive qualification from a successful patch."
+  },
+  "future_G0_acceptance_contract": {
+    "technical": [
+      "Successful separately bound native datacheck.",
+      "Successful physical solve with authentic accepted increments.",
+      "No fatal lifecycle, Fortran bounds or contract errors.",
+      "Exact executed input and experimental UEL identities.",
+      "Actual native callback and committed-state evidence."
+    ],
+    "numerical": [
+      "First-increment stiffness consistent with the prescribed nonzero initial damage state and an independently defined reference.",
+      "Mechanical equilibrium within the applicable registered tolerance.",
+      "Constrained phase-field stationarity within the applicable registered tolerance.",
+      "Raw damage bounds within 1e-7.",
+      "No accepted-state damage decrease beyond 1e-7.",
+      "Verified lower and upper damage obstacle enforcement.",
+      "Correct committed-state update and rejected-trial rollback.",
+      "Measured hanging-node compatibility for displacement and phase-field DOFs.",
+      "Consistent energy evolution and complete evidence coverage."
+    ],
+    "qualification_boundary": "A successful G0 patch would establish the tested small-patch native mechanism only. It would not by itself prove authentic restart restoration, complete physical donor admissibility, cross-mesh equilibrium or multiple adaptive cycles."
+  },
+  "preservation_requirements": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "preserve_exp_v4": true,
+    "preserve_exp_v5_reviewed_source": true,
+    "protected_job": "1424916",
+    "running_B45K_job": "1429182.mmaster02",
+    "completed_RC03_R3_datacheck": "1429183.mmaster02",
+    "preserve_H15": true,
+    "preserve_HOLD_AT_V3": true,
+    "preserve_F1852": true,
+    "preserve_Method_A": true,
+    "preserve_historical_artifacts": true,
+    "preserve_consumed_allowances": true,
+    "preserve_force_continuity_percent": 5,
+    "preserve_energy_continuity_percent": 5,
+    "preserve_damage_tolerance": 1e-7,
+    "preserve_no_healing_tolerance": 1e-7,
+    "preserve_energy_balance_tolerance_kNmm": 1e-7,
+    "allow_direct_qsub": false,
+    "allow_automatic_retries": false,
+    "allow_unreviewed_production_physics_changes": false
+  },
+  "next_instruction_to_antigravity": "Preserve the significant Case 1, Case 2 and Case 4 forensic results. Update the supervisor-facing scientific issue register immediately: Case 1's dominant force error is associated with fourteen incorrectly connected slit nodes and displacement-field stiffening; Case 2 healing starts before remeshing; Case 4's last accepted increment is 372 with 94.50% reaction reduction, not 96.10%. Do not classify these issues as physically resolved yet. Continue one bounded offline corrective cycle with zero PBS submissions. Close CBV2-BLOCK-01 through BLOCK-05 in the shared acceptance gate using targeted negative regressions, without weakening any existing criteria. Close BLOCK-06 in the hierarchical refiner and explicitly restrict its present offline qualification to the demonstrated single-level nested-space domain; address BLOCK-07 through manufactured repeated-refinement tests without delaying the bounded G0 experiment unnecessarily. Prioritize BLOCK-08 and BLOCK-09: the G0 manifests currently use a generic production adapter incompatible with EXP_V5 and reuse static solve-job execution identities for the datacheck. Prepare a narrowly scoped exact experimental registration and separate properly bound DC/SOLVE contracts, preserving CE8D5EDC and the already deployed B45K/RC03 protections. Resolve BLOCK-10 by defining and implementing actual accepted-state nodal damage, initial stiffness, active-set and hanging-node compatibility evidence. Preserve the reviewed EXP_V5 source unless a concrete newly identified source defect requires a separately versioned correction. Run the existing 26 reported regressions plus all targeted new negative tests, demonstrate guarded local manifest validation, recompute exact artifact SHA-256 identities, publish compact FIG02/FIG04 review copies and commit the corrected G0 package. Submit a fresh uniquely correlated independent review requesting only the corrected G0 datacheck and conditional subsequent solve, with one CPU, 16 GB, one hour per operation and one submission per manifest. Do not request the entire downstream campaign again before G0 has produced native evidence. Continue harvesting the already authorized B45K reference independently and prepare the separately gated RC03 Stage-2 scientific proposal. Following successful G0 qualification, regenerate the Case 1 admissible donor, then proceed through the registered Case 2 dependency. Prepare Case 4 independently for execution after its applicable prerequisites and separate review pass. Never execute the inadmissible historical Case 1 receiver preview. Do not treat successful fixed-mesh fracture, solver termination, force continuity or manufactured refinement tests as strict Method C completion.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The latest forensic investigation identifies concrete Case 1 notch-connectivity errors, pre-transfer Case 2 damage healing and the exact Case 4 terminal convergence barrier. EXP_V5 is promising but native damage-obstacle and hanging-node behaviour remain unqualified. The current shared gate contains false-acceptance paths and the proposed G0 manifests are not compatible with the inspected production execution adapter.",
+    "expected_numerical_result": "Produce a narrowly corrected and independently reviewable G0 qualification package with exact experimental execution binding, separate datacheck and solve identities, authenticated numerical evidence, targeted fail-closed regression coverage and explicitly scoped hierarchical refinement certification. The subsequent bounded native experiment should establish whether EXP_V5 enforces admissible damage evolution while satisfying mechanical equilibrium, constrained phase-field stationarity and hanging-node compatibility.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": [
+    "Commit-pinned shared acceptance-gate source, hierarchical refiner source, selected EXP_V5 lifecycle source, forensic JSON, G0 manifests, input deck, PBS scripts and execution contract files were directly inspected.",
+    "The relevant existing execution-controller UEL and adapter restrictions were directly inspected.",
+    "Figures 01 and 03 were independently rendered and visually inspected.",
+    "Figures 02 and 04 were retrieved in encoded form but could not be completely rendered for independent visual inspection within the available tool limits.",
+    "Exact raw-byte SHA-256 recomputation was not performed in this review. Declared artifact identities are not independently verified hashes.",
+    "The reported 26 regression tests and cluster compiler checks were not independently executed.",
+    "Raw ODB files were not independently reprocessed; the numerical findings originate from the inspected forensic artifacts.",
+    "The full P0, P1 and P2 individual execution packages were not independently inspected because their prerequisite G0 release is blocked.",
+    "The reported native Case 4 accepted-state correction is strongly supported by the archived forensic record, but independent reconstruction of the raw simulation database remains outside this review.",
+    "Live scheduler resources, remote files, controller deployment, transaction ownership and allowance consumption were not independently observed.",
+    "No new simulations were launched and no repository files were modified during this review."
+  ],
+  "completion_assessment": {
+    "case1_specific_mesh_defect_identified": true,
+    "case1_force_error_mechanism_substantially_isolated": true,
+    "case1_corrected_native_transfer_qualified": false,
+    "case2_pre_transfer_healing_identified": true,
+    "case2_admissible_donor_qualified": false,
+    "case4_terminal_state_corrected_in_forensic_record": true,
+    "case4_complete_ligament_fracture_qualified": false,
+    "exp_v5_source_level_progress_accepted": true,
+    "exp_v5_native_damage_obstacle_qualified": false,
+    "fix13_bounded_offline_development_approved": true,
+    "fix13_general_repeated_refinement_qualified": false,
+    "shared_acceptance_gate_integration_approved": false,
+    "G0_current_package_execution_authorized": false,
+    "P0_execution_authorized": false,
+    "P1_execution_authorized": false,
+    "P2_execution_authorized": false,
+    "strict_fixed_displacement_transfer_qualified": false,
+    "irreversible_forward_propagation_qualified": false,
+    "multiple_adaptive_remeshing_cycles_qualified": false,
+    "master_goal_complete": false
+  }
+}

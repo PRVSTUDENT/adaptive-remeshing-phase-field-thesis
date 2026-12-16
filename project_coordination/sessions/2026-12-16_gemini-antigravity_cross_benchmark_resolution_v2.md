@@ -23,6 +23,14 @@
    - `scripts/generate_figures_v2.py` generated & visually verified 4 PNGs (`fig01`..`fig04`).
    - Full regression suite run after final edits: **`15/15` `unittest` (`118.05s`) + `11/11` `pytest` (`0.72s`) = `26/26` PASS** (`0` failed, `0` skipped, `0` new PBS).
 
-## 3. Next Steps
-1. Commit and push governed resolution_v2 artifacts and coordination ledgers (`origin agy/gap-f1640-10-r1-implementation`).
-2. Submit scoped independent PAD review packet (`Invoke-ChatGPTBridge.ps1`) with commit-pinned URLs for Gate G0 -> P0 -> P1 -> P2 execution release; immediately execute approved `G0`/`P0`/`P2` manifests via `scripts/hpc/Invoke-Mode1Execution.ps1` without disturbing `1429182`.
+## 3. Reconciliation of `HND-C22R-CROSSBENCH-V2-20261216-001` & Closure of `CBV2-BLOCK-01..10` + `GAP-11`
+- Archived validated reply `HND-C22R-CROSSBENCH-V2-20261216-001.validated-inner.json` (`REJECT / DIAGNOSE`, `master_goal_status = OPEN`).
+- Closed `CBV2-BLOCK-01..05` in `shared_acceptance_gate_v2_resolved.py` (`18DB1E5C...`): bounded `[0, tol]` checks, mandatory `mpc_kinematic_inf`, authenticated JSON provenance & force continuity, explicit pair IDs + recomputed `min_delta_d`, stage-aware non-empty connectivity + restart/causal JSON authentication, hold `u2` parity & energy balance.
+- Closed `CBV2-BLOCK-06..07` in `donor_space_refiner_v2.py` (`FF1880DA...`): exact `T3_CHILD` barycentric prolongation check, Q4 Jacobian check, live continuum certifier call, fail-closed refusal on repeated mixed-level nonconforming cycles, scoped to `SINGLE_LEVEL_INITIAL_CONFORMING_DONOR_ONLY`.
+- Closed `CBV2-BLOCK-08..10`: separated `G0_exp5_hanging_patch_q1/dc/` and `solve/` subdirs, added `*NSET N_PHYS` + `*NODE OUTPUT U, UR` + `*NODE PRINT UR3` + `*RESTART`, solved analytical `G0` patch reference (`g0_patch_reference.json` `09EDD015...`: `RF2 = 0.24281211 kN` vs uncracked `0.48574414 kN`), and built isolated `controller_g0_exp5_candidate/` (`CANDIDATE_SUMMARY.json` raw-byte hashes matching `git cat-file blob` & `Get-FileHash`; live `scripts/hpc/` untouched).
+- Closed `CBV2-GAP-11`: regenerated compact review PNGs (`fig02_..._review.png` `384 KB`, `fig04_..._review.png` `128 KB`) and `fig03` `y=10^0` baseline note.
+
+## 4. Next Steps
+1. Commit and push governed resolution_v2 closure package (`origin agy/gap-f1640-10-r1-implementation`).
+2. Dispatch focused Gate `G0` independent review (`HND-C22R-G0EXP5-20261216-001`) via `Invoke-ChatGPTBridge.ps1` requesting ONLY `shared_acceptance_gate_v2_resolved` + single-level `FIX-13` qualification, `controller_g0_exp5_candidate/` deployment, and `PK_EXP5_PATCH_EQ_Q1_DC` -> conditional `PK_EXP5_PATCH_EQ_Q1` (`P0/P1/P2` deferred).
+3. Upon independent approval, deploy approved candidate files to `scripts/hpc/`, upload `G0/dc/`, verify `-VerifyOnly`, and submit `PK_EXP5_PATCH_EQ_Q1_DC` via `scripts/hpc/Invoke-Mode1Execution.ps1` while preserving `1429182`.
