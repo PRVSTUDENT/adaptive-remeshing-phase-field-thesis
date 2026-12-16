@@ -201,16 +201,17 @@ class TestG0Exp5ControllerClosure(unittest.TestCase):
         cls.gate = _load_candidate_gate()
 
     def test_ps1_ast_zero_errors_and_b45k_rc03_preserved(self):
-        ps1 = CAND_DIR / "Submit-Mode1Batch.ps1"
-        cmd = (
-            "[System.Management.Automation.Language.Parser]::ParseFile("
-            f"'{ps1}', [ref]$null, [ref]$e) | Out-Null; Write-Output $e.Count"
-        )
-        res = subprocess.run(
-            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", cmd],
-            stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True,
-        )
-        self.assertEqual(int(res.stdout.strip().splitlines()[-1]), 0)
+        for ps1_name in ("Submit-Mode1Batch.ps1", "Invoke-Mode1Execution.ps1", "Invoke-GuardedSsh.ps1"):
+            ps1 = CAND_DIR / ps1_name
+            cmd = (
+                "[System.Management.Automation.Language.Parser]::ParseFile("
+                f"'{ps1}', [ref]$null, [ref]$e) | Out-Null; Write-Output $e.Count"
+            )
+            res = subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", cmd],
+                stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True,
+            )
+            self.assertEqual(int(res.stdout.strip().splitlines()[-1]), 0, ps1_name)
 
         b45k_man = REPO_ROOT / "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION_V6.json"
         rc03_man = REPO_ROOT / "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V5.json"
@@ -709,6 +710,325 @@ class TestG0Exp5ControllerClosure(unittest.TestCase):
                     pf._remote_fs_path, pf._stat_mode, pf.subprocess.run, pf.subprocess.call,
                     pf.run_shell, pf.shutil.which, pf.Path.home,
                 ) = orig_attrs
+
+    def test_g0_r14_production_entrypoint_and_actual_guarded_ssh_end_to_end(self):
+        """G0-R14: Exercise the ACTUAL Invoke-Mode1Execution.ps1 entrypoint and ACTUAL
+        Invoke-GuardedSsh.ps1 upload/command validation (mocking ONLY external scp.exe/ssh.exe
+        network binaries via compiled PATH shims and external Linux qstat/bash/sendmail/ifort).
+        """
+        with tempfile.TemporaryDirectory() as td:
+            res = run_g0_r14_production_entrypoint_e2e(Path(td), self.gate)
+            self.assertTrue(res["guarded_upload_validation"]["stage1_preflight_allowed"])
+            self.assertTrue(res["guarded_upload_validation"]["stage2_preflight_allowed"])
+            self.assertTrue(res["guarded_upload_validation"]["stage2_receipt_allowed"])
+            self.assertTrue(res["guarded_upload_validation"]["legacy_scratch9_allowed"])
+            for neg_k, neg_v in res["guarded_upload_validation"]["negative_rejections"].items():
+                self.assertTrue(neg_v["rejected"], (neg_k, neg_v))
+            self.assertEqual(res["stage1_entrypoint"]["datacheck_verified"], "BOOTSTRAP_READY")
+            self.assertEqual(res["stage1_entrypoint"]["pbs_job_id"], "1499901.mmaster02")
+            self.assertEqual(res["stage2_entrypoint"]["datacheck_verified"], "PASS")
+            self.assertEqual(res["stage2_entrypoint"]["pbs_job_id"], "1499902.mmaster02")
+            self.assertTrue(res["receipt_transport"]["canonical_digests_identical"])
+            self.assertTrue(res["receipt_transport"]["uploaded_receipt_bytes_identical"])
+            self.assertTrue(res["stage2_once_only_second_call_blocked"])
+
+
+def _compile_net_shim(csc_exe: Path, out_exe: Path, py_exe: str, handler_py: Path, mode: str) -> None:
+    cs_src = out_exe.with_suffix(".cs")
+    cs_src.write_text(
+        "using System;\n"
+        "using System.Diagnostics;\n"
+        "using System.Text;\n"
+        "class Program {\n"
+        "  static int Main(string[] args) {\n"
+        "    var sb = new StringBuilder();\n"
+        f"    sb.Append(\"\\\"{str(handler_py).replace(chr(92), chr(92)*2)}\\\" {mode}\");\n"
+        "    foreach (var a in args) {\n"
+        "      sb.Append(' ');\n"
+        "      sb.Append(Convert.ToBase64String(Encoding.UTF8.GetBytes(a)));\n"
+        "    }\n"
+        f"    var psi = new ProcessStartInfo(\"{py_exe.replace(chr(92), chr(92)*2)}\", sb.ToString());\n"
+        "    psi.UseShellExecute = false;\n"
+        "    var p = Process.Start(psi);\n"
+        "    p.WaitForExit();\n"
+        "    return p.ExitCode;\n"
+        "  }\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    subprocess.run(
+        [str(csc_exe), "/nologo", "/optimize+", f"/out:{out_exe}", str(cs_src)],
+        stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True,
+    )
+
+
+def run_g0_r14_production_entrypoint_e2e(troot: Path, gate_mod=None) -> dict:
+    """Reusable G0-R14 runner exercising ACTUAL Invoke-Mode1Execution.ps1 + Invoke-GuardedSsh.ps1
+    + preflight_package49_authorization.py + mode1_execution_gate.py + Submit-Mode1Batch.ps1 +
+    n2_execution_guard.py with ONLY external scp.exe/ssh.exe and Linux qstat/sendmail mocked.
+    """
+    import os
+    import sys
+
+    if gate_mod is None:
+        gate_mod = _load_candidate_gate()
+
+    hpc_dir, tg0 = _build_shadow_repo(troot)
+    shutil.copy2(CAND_DIR / "Invoke-Mode1Execution.ps1", hpc_dir / "Invoke-Mode1Execution.ps1")
+    ag_dir = troot / ".agents" / "scripts"
+    ag_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(CAND_DIR / "Invoke-GuardedSsh.ps1", ag_dir / "Invoke-GuardedSsh.ps1")
+
+    # Wire qsub-safety-gate.ps1 directly to shadow mode1_execution_gate.py --command64 (real reserve()!)
+    (troot / ".agents" / "qsub-safety-gate.ps1").write_text(
+        "$raw = ($input | Out-String).Trim()\n"
+        "$obj = $raw | ConvertFrom-Json\n"
+        "$b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes([string]$obj.toolCall.args.CommandLine))\n"
+        f"$py = '{sys.executable}'\n"
+        f"$gate = '{hpc_dir / 'mode1_execution_gate.py'}'\n"
+        "& $py $gate --command64 $b64\n",
+        encoding="utf-8",
+    )
+
+    scratch_root = troot / "linux_fs"
+    dc_run_fs = scratch_root / "scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc"
+    sv_run_fs = scratch_root / "scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve"
+    dc_run_fs.mkdir(parents=True, exist_ok=True)
+    sv_run_fs.mkdir(parents=True, exist_ok=True)
+    for src_dir, dst_dir in ((tg0 / "dc", dc_run_fs), (tg0 / "solve", sv_run_fs)):
+        for item in src_dir.iterdir():
+            if item.is_file():
+                shutil.copy2(item, dst_dir / item.name)
+
+    fake_home = troot / "fake_home"
+    (fake_home / ".ssh").mkdir(parents=True, exist_ok=True)
+    fake_cfg = fake_home / ".ssh" / "codex_config"
+    fake_cfg.write_text("Host tu_freiberg\n  HostName mock.local\n", encoding="utf-8")
+    cfg_notif = fake_home / ".config/adaptive-remeshing/notifications.env"
+    cfg_notif.parent.mkdir(parents=True, exist_ok=True)
+    cfg_notif.write_text("TELEGRAM_BOT_TOKEN=mock\nTELEGRAM_CHAT_ID=mock\n", encoding="utf-8")
+
+    transport_log = troot / "mock_net_transport.jsonl"
+    handler_py = troot / "mock_net_transport.py"
+    handler_py.write_text(
+        "import base64, gzip, importlib.util, json, os, re, shutil, subprocess, sys\n"
+        "from pathlib import Path\n"
+        f"SCRATCH = Path(r'{scratch_root}')\n"
+        f"FAKE_HOME = Path(r'{fake_home}')\n"
+        f"LOG = Path(r'{transport_log}')\n"
+        "mode = sys.argv[1]\n"
+        "args = [base64.b64decode(a).decode('utf-8') for a in sys.argv[2:]]\n"
+        "with LOG.open('a', encoding='utf-8') as lf:\n"
+        "    lf.write(json.dumps({'mode': mode, 'args': args}) + '\\n')\n"
+        "if mode == 'scp':\n"
+        "    src = Path(args[-2])\n"
+        "    dst_spec = args[-1]\n"
+        "    _, rpath = dst_spec.split(':', 1)\n"
+        "    dst = SCRATCH / rpath.lstrip('/')\n"
+        "    dst.parent.mkdir(parents=True, exist_ok=True)\n"
+        "    shutil.copy2(src, dst)\n"
+        "    sys.exit(0)\n"
+        "if mode == 'ssh':\n"
+        "    rcmd = args[-1]\n"
+        "    m_t = re.match(r'^timeout\\s+--preserve-status\\s+\\d+s\\s+(.*)$', rcmd, re.S)\n"
+        "    inner = m_t.group(1) if m_t else rcmd\n"
+        "    if inner.startswith('qsub '):\n"
+        "        print('1499901.mmaster02' if '_DC.pbs' in inner else '1499902.mmaster02')\n"
+        "        sys.exit(0)\n"
+        "    m_pf = re.match(r'^python3\\s+(/scratchtemp/\\S+/preflight_package49_authorization\\.py)\\s+(\\S+)$', inner)\n"
+        "    if m_pf:\n"
+        "        pf_path = SCRATCH / m_pf.group(1).lstrip('/')\n"
+        "        data = base64.b64decode(m_pf.group(2), validate=True)\n"
+        "        payload = json.loads(gzip.decompress(data) if data.startswith(b'\\x1f\\x8b') else data)\n"
+        "        spec = importlib.util.spec_from_file_location('staged_pf', str(pf_path))\n"
+        "        pf = importlib.util.module_from_spec(spec)\n"
+        "        spec.loader.exec_module(pf)\n"
+        "        class _P:\n"
+        "            def __init__(self, rc, out): self.returncode, self.stdout, self.stderr = rc, out, ''\n"
+        "        pf._remote_fs_path = lambda p: SCRATCH / p.lstrip('/')\n"
+        "        pf._stat_mode = lambda p: 0o600\n"
+        "        pf.shutil.which = lambda n: '/usr/sbin/sendmail' if n == 'sendmail' else None\n"
+        "        pf.Path.home = classmethod(lambda cls: FAKE_HOME)\n"
+        "        pf.subprocess.call = lambda cmd, *a, **k: 0 if (isinstance(cmd, (list, tuple)) and cmd[:2] == ['bash', '-n']) else 1\n"
+        "        def _sr(cmd, *a, **k):\n"
+        "            if isinstance(cmd, (list, tuple)) and cmd and cmd[0] == 'qstat':\n"
+        "                if len(cmd) >= 2 and cmd[1] == '-Qf':\n"
+        "                    return _P(0, 'Queue: entry_imfdfkmq\\nqueue_type = Route\\nroute_destinations = normal_imfdfkmq\\nenabled = True\\nstarted = True\\n')\n"
+        "                return _P(0, 'Job Id: 1429182.mmaster02\\n    job_state = R\\n')\n"
+        "            raise RuntimeError(f'unexpected cmd {cmd!r}')\n"
+        "        pf.subprocess.run = _sr\n"
+        "        def _rs(body, expected_status=0):\n"
+        "            mc = re.search(r'export CAPTURE=([^\\n]+)', body)\n"
+        "            if mc:\n"
+        "                cp = Path(mc.group(1).strip())\n"
+        "                if 'notify_submitted PREFLIGHT_TEST' in body:\n"
+        "                    cp.write_text('[PREFLIGHT_TEST - SUBMITTED]\\n[PREFLIGHT_TEST - STARTED]\\n[PREFLIGHT_TEST - COMPLETED]\\n[PREFLIGHT_TEST - COMPLETED]\\n[PREFLIGHT_TEST - FAILED]\\n[PREFLIGHT_TEST - TERMINATED]\\n', encoding='utf-8')\n"
+        "                elif expected_status == 0: cp.write_text('[PREFLIGHT_TEST - COMPLETED]\\n', encoding='utf-8')\n"
+        "                elif expected_status == 1: cp.write_text('[PREFLIGHT_TEST - FAILED]\\n', encoding='utf-8')\n"
+        "                elif expected_status == 143: cp.write_text('[PREFLIGHT_TEST - TERMINATED]\\n', encoding='utf-8')\n"
+        "                return ''\n"
+        "            return '/opt/intel/ifort'\n"
+        "        pf.run_shell = _rs\n"
+        "        try:\n"
+        "            print(json.dumps(pf.check(payload)))\n"
+        "            sys.exit(0)\n"
+        "        except Exception as exc:\n"
+        "            print(json.dumps({'passed': False, 'reason': str(exc)}))\n"
+        "            sys.exit(1)\n"
+        "    m_py = re.match(r\"^python3\\s+-c\\s+'import base64,(?:pathlib,)?sys;exec\\(base64\\.b64decode\\(sys\\.argv\\.pop\\(1\\)\\)\\)'\\s+(\\S+)\\s+(\\S+)\\s+(\\S+)$\", inner)\n"
+        "    if m_py:\n"
+        "        dst = SCRATCH / m_py.group(2).lstrip('/')\n"
+        "        dst.parent.mkdir(parents=True, exist_ok=True)\n"
+        "        dst.write_bytes(base64.b64decode(m_py.group(3)))\n"
+        "        print('STAGED_OK')\n"
+        "        sys.exit(0)\n"
+        "    if 'notify_mode1_submitted.sh' in inner:\n"
+        "        print('NOTIFY_SUBMITTED_OK')\n"
+        "        sys.exit(0)\n"
+        "    print('MOCK_SSH_OK')\n"
+        "    sys.exit(0)\n"
+        "sys.exit(2)\n",
+        encoding="utf-8",
+    )
+
+    csc = Path(r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe")
+    fake_bin = troot / "fake_bin"
+    fake_bin.mkdir(parents=True, exist_ok=True)
+    _compile_net_shim(csc, fake_bin / "scp.exe", sys.executable, handler_py, "scp")
+    _compile_net_shim(csc, fake_bin / "ssh.exe", sys.executable, handler_py, "ssh")
+
+    env = dict(os.environ)
+    env["PATH"] = str(fake_bin) + os.pathsep + env.get("PATH", "")
+    env["USERPROFILE"] = str(fake_home)
+    env.pop("ADAPTIVE_REMESHING_OFFLINE_MODE", None)
+    env.pop("OFFLINE_RESEARCH_ONLY", None)
+
+    guarded_ps1 = ag_dir / "Invoke-GuardedSsh.ps1"
+    pf_local = hpc_dir / "preflight_package49_authorization.py"
+
+    def _run_upload(src_file: Path, remote_dest: str, extra_env: dict | None = None):
+        e = dict(env)
+        if extra_env:
+            e.update(extra_env)
+        return subprocess.run(
+            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(guarded_ps1),
+             "-UploadFile", str(src_file), "-RemotePath", remote_dest, "-ConfigPath", str(fake_cfg)],
+            cwd=str(troot), env=e, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+        )
+
+    # 1. Direct actual Invoke-GuardedSsh.ps1 upload validation (positive & negative)
+    u_dc = _run_upload(pf_local, "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/preflight_package49_authorization.py")
+    u_sv = _run_upload(pf_local, "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve/preflight_package49_authorization.py")
+    dummy_rcpt = troot / "project_coordination" / "dummy_rcpt_check.json"
+    dummy_rcpt.write_text("{}\n", encoding="utf-8")
+    u_rcpt = _run_upload(dummy_rcpt, "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve/g0_stage1_terminal_receipt.json")
+    (sv_run_fs / "g0_stage1_terminal_receipt.json").unlink(missing_ok=True)
+    dummy_rcpt.unlink()
+    u_leg = _run_upload(pf_local, "/scratch9/pr21vyci/runs/mode1_legacy_case/preflight_package49_authorization.py")
+
+    outside_dir = troot.parent / f"outside_ws_{troot.name}"
+    outside_dir.mkdir(parents=True, exist_ok=True)
+    outside_file = outside_dir / "escape.txt"
+    outside_file.write_text("nope\n", encoding="utf-8")
+    try:
+        neg_cases = {
+            "unrelated_scratchtemp_dir": _run_upload(pf_local, "/scratchtemp/pr21vyci/runs/mode1_unrelated/preflight_package49_authorization.py"),
+            "unregistered_file_in_g0_dc": _run_upload(pf_local, "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/evil.sh"),
+            "stage2_receipt_blocked_in_stage1_dir": _run_upload(pf_local, "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/g0_stage1_terminal_receipt.json"),
+            "path_traversal": _run_upload(pf_local, "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/../mode1_other/preflight_package49_authorization.py"),
+            "outside_workspace_file": _run_upload(outside_file, "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/preflight_package49_authorization.py"),
+            "offline_mode_blocked": _run_upload(pf_local, "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/preflight_package49_authorization.py", {"ADAPTIVE_REMESHING_OFFLINE_MODE": "1"}),
+        }
+    finally:
+        shutil.rmtree(outside_dir, ignore_errors=True)
+
+    # 2. Actual Invoke-Mode1Execution.ps1 Stage-1 DC end-to-end
+    tdc_man = tg0 / "dc" / "M1_EXP5_PATCH_EQ_Q1_DC_MANIFEST.json"
+    tsv_man = tg0 / "solve" / "M1_EXP5_PATCH_EQ_Q1_MANIFEST.json"
+    dc_man_sha = hashlib.sha256(tdc_man.read_bytes()).hexdigest().lower()
+    dc_pf_report = tg0 / "dc" / "stage1_preflight_proof.json"
+    sv_pf_report = tg0 / "solve" / "stage2_preflight_proof.json"
+    exec_ps1 = hpc_dir / "Invoke-Mode1Execution.ps1"
+
+    p_dc = subprocess.run(
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(exec_ps1),
+         "-ManifestPath", str(tdc_man), "-PreflightReport", str(dc_pf_report)],
+        cwd=str(troot), env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True,
+    )
+    dc_proof_out = json.loads(dc_pf_report.read_text(encoding="utf-8"))
+
+    # 3. Genuine offline Stage-1 execution (n2_execution_guard.py) + Windows harvest -> V3 receipt -> delete Windows harvest
+    prod = run_genuine_g0_producer_offline(scratch_root, tg0 / "dc", dc_man_sha, "1499901.mmaster02")
+    win_harvest = troot / "windows_operator_harvest"
+    win_harvest.mkdir(parents=True, exist_ok=True)
+    win_dat = win_harvest / "PK_EXP5_PATCH_EQ_Q1_DC.dat"
+    shutil.copy2(prod["dat_path"], win_dat)
+    local_rcpt = troot / "project_coordination" / "g0_stage1_terminal_receipt.json"
+    rec = gate_mod.record_g0_stage1_outcome(
+        tdc_man, pbs_job_id="1499901.mmaster02", exit_status=0,
+        dat_path=win_dat, scheduler_terminal_path=prod["sched_path"],
+        exec_record_path=prod["exec_record_path"], notification_evidence_path=prod["notification_path"],
+        dc_guard_receipt_path=prod["dc_guard_receipt_path"], receipt_out_path=local_rcpt, root=troot,
+    )
+    win_dat.unlink()
+    local_rcpt_sha = hashlib.sha256(local_rcpt.read_bytes()).hexdigest().upper()
+
+    # 4. Actual Invoke-Mode1Execution.ps1 Stage-2 SOLVE end-to-end (stages unchanged V3 receipt via Invoke-GuardedSsh!)
+    p_sv = subprocess.run(
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(exec_ps1),
+         "-ManifestPath", str(tsv_man), "-PreflightReport", str(sv_pf_report)],
+        cwd=str(troot), env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True,
+    )
+    sv_proof_out = json.loads(sv_pf_report.read_text(encoding="utf-8"))
+    uploaded_rcpt_sha = hashlib.sha256((sv_run_fs / "g0_stage1_terminal_receipt.json").read_bytes()).hexdigest().upper()
+
+    # 5. Once-only verification: second Invoke-Mode1Execution.ps1 on Stage-2 MUST emit NO_NEW_JOB_READY
+    p_sv2 = subprocess.run(
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(exec_ps1),
+         "-ManifestPath", str(tsv_man)],
+        cwd=str(troot), env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True,
+    )
+    subs = json.loads((troot / "project_coordination" / "MODE1_BATCH_SUBMISSIONS.json").read_text(encoding="utf-8"))
+    sv_man_sha = hashlib.sha256(tsv_man.read_bytes()).hexdigest().lower()
+
+    return {
+        "guarded_upload_validation": {
+            "stage1_preflight_allowed": u_dc.returncode == 0 and "GUARDED_UPLOAD_COMPLETE" in u_dc.stdout,
+            "stage2_preflight_allowed": u_sv.returncode == 0 and "GUARDED_UPLOAD_COMPLETE" in u_sv.stdout,
+            "stage2_receipt_allowed": u_rcpt.returncode == 0 and "GUARDED_UPLOAD_COMPLETE" in u_rcpt.stdout,
+            "legacy_scratch9_allowed": u_leg.returncode == 0 and "GUARDED_UPLOAD_COMPLETE" in u_leg.stdout,
+            "negative_rejections": {
+                k: {"rejected": v.returncode != 0, "exit_code": v.returncode, "err_snippet": (v.stderr or v.stdout).strip()[:160]}
+                for k, v in neg_cases.items()
+            },
+        },
+        "stage1_entrypoint": {
+            "stdout": p_dc.stdout.strip(),
+            "datacheck_verified": dc_proof_out["datacheck_verified"],
+            "pbs_job_id": subs[dc_man_sha]["PK_EXP5_PATCH_EQ_Q1_DC"]["pbs_job_id"],
+            "proof_datachecks": dc_proof_out["datachecks"],
+        },
+        "receipt_transport": {
+            "schema": rec["schema"],
+            "local_receipt_file_sha256": local_rcpt_sha,
+            "remote_staged_receipt_file_sha256": uploaded_rcpt_sha,
+            "uploaded_receipt_bytes_identical": local_rcpt_sha == uploaded_rcpt_sha,
+            "controller_canonical_receipt_sha256": rec["receipt_sha256"],
+            "remote_preflight_receipt_sha256": sv_proof_out["datachecks"]["PK_EXP5_PATCH_EQ_Q1"]["receipt_sha256"],
+            "canonical_digests_identical": rec["receipt_sha256"] == sv_proof_out["datachecks"]["PK_EXP5_PATCH_EQ_Q1"]["receipt_sha256"],
+            "dat_sha256": rec["dat_sha256"],
+            "remote_attempt_dat_path": rec["remote_attempt_dat_path"],
+            "windows_local_harvest_deleted_before_stage2": True,
+        },
+        "stage2_entrypoint": {
+            "stdout": p_sv.stdout.strip(),
+            "datacheck_verified": sv_proof_out["datacheck_verified"],
+            "pbs_job_id": subs[sv_man_sha]["PK_EXP5_PATCH_EQ_Q1"]["pbs_job_id"],
+            "proof_datachecks": sv_proof_out["datachecks"],
+        },
+        "stage2_once_only_second_call_stdout": p_sv2.stdout.strip(),
+        "stage2_once_only_second_call_blocked": "NO_NEW_JOB_READY" in p_sv2.stdout,
+    }
 
 
 if __name__ == "__main__":

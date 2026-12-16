@@ -1,0 +1,29 @@
+--- a/scripts/hpc/Invoke-Mode1Execution.ps1
++++ b/scripts/hpc/Invoke-Mode1Execution.ps1
+@@ -1,10 +1,10 @@
+ [CmdletBinding()]
+-param([string]$ManifestPath='', [switch]$VerifyOnly, [switch]$DryRun, [switch]$PrepareOnly, [switch]$AutoQueue, [string]$PreflightReport='', [switch]$StopAfterPreflight)
++param([string]$ManifestPath='', [switch]$VerifyOnly, [switch]$DryRun, [switch]$PrepareOnly, [switch]$AutoQueue, [string]$PreflightReport='', [switch]$StopAfterPreflight, [string]$G0Stage1ReceiptPath='')
+ $ErrorActionPreference='Stop'
+ if ($env:ADAPTIVE_REMESHING_OFFLINE_MODE -eq '1' -or $env:OFFLINE_RESEARCH_ONLY -eq '1') {
+     throw 'BLOCKED_OFFLINE_MODE: HPC submission and remote execution are disabled during offline research maintenance.'
+ }
+-$repo='D:\Master thesis\Adaptive remeshing'
++$repo=if($PSScriptRoot -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\models\pandey_kumar_mode1'))){[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))}else{'D:\Master thesis\Adaptive remeshing'}
+ if(-not $ManifestPath){$ManifestPath=Join-Path $repo 'models/pandey_kumar_mode1/49_method_c_stage_c1_1_nonmatching_transfer/METHOD_C_STAGE_C1_1_AUTHORIZATION.json'}
+ $ManifestPath=[IO.Path]::GetFullPath($ManifestPath)
+ if(-not $ManifestPath.StartsWith((Join-Path $repo 'models/pandey_kumar_mode1/'),[StringComparison]::OrdinalIgnoreCase)){throw 'Manifest outside active Mode-I scope'}
+@@ -48,6 +48,13 @@
+     try{
+         $syncOut=& powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -UploadFile (Join-Path $repo 'scripts/hpc/preflight_package49_authorization.py') -RemotePath $preflightScript
+         if($LASTEXITCODE -ne 0){throw "Technical preflight deploy failed: $syncOut"}
++        if($batch.adapter -eq 'mode1-exp-v5-g0-patch-v1' -and $batch.stage -eq 2){
++            $rcptLocal = if($G0Stage1ReceiptPath){[IO.Path]::GetFullPath($G0Stage1ReceiptPath)}else{Join-Path $repo 'project_coordination/g0_stage1_terminal_receipt.json'}
++            if(-not (Test-Path -LiteralPath $rcptLocal -PathType Leaf)){throw "G0 Stage-2 missing authenticated local Stage-1 terminal receipt: $rcptLocal"}
++            $rcptRemote = ($batch.remote_run_dir.TrimEnd('/') + '/g0_stage1_terminal_receipt.json')
++            $rcptSyncOut=& powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -UploadFile $rcptLocal -RemotePath $rcptRemote
++            if($LASTEXITCODE -ne 0){throw "G0 Stage-2 Stage-1 terminal receipt upload failed: $rcptSyncOut"}
++        }
+     }finally{Pop-Location}
+ }
+ $remote="python3 $preflightScript $data64"

@@ -1,0 +1,91 @@
+[BRIDGE_HANDOFF_ID=HND-C22R-G0EXP5-20261216-005]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "correlation_id": "HND-C22R-G0EXP5-20261216-005",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "task_id": "METHOD_C_CROSS_BENCHMARK_CBV2_G0_R4",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "predecessor_review_id": "HND-C22R-G0EXP5-20261216-004",
+  "reviewed_commit": "3549e4dd02fd55ed21b94a01ad13e3884aa0d252",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "github_commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/3549e4dd02fd55ed21b94a01ad13e3884aa0d252",
+  "review_type": "CBV2_G0_R4_PRODUCTION_PREFLIGHT_INTEGRATION_AND_G0_RELEASE",
+  "preserved_baselines": {
+    "b45k_running_job": "1429182.mmaster02 (R, walltime 02:18:14, cput 02:10:06, cpupercent=97, untouched)",
+    "rc03_r3_dc": "1429183.mmaster02 (Exit_status=0)",
+    "frozen_production_uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v4_preserved": "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4",
+    "exp_v5_untouched": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+    "g0_physical_deck_untouched": "E9FE59F0D4C61C242B03770A3F8CD21675A7FA9C7AC0EC35F8C7AA033EF3A3EA",
+    "g0_dc_manifest_unchanged": "D4A766C47148297480F04C0D837EF163426C9313A1B1AD8BEBE47976005DCFA0",
+    "g0_dc_pbs_unchanged": "9E9C22B31F111CE2A8CB44A0E995040F7A7B2E235C97A3535F25F5F7E45E4FE8",
+    "g0_solve_manifest_unchanged": "F63F3EA5FDDEB1F075A74E771E204951D4AE5B54E61B5EAEE1620241FCB89DDD",
+    "g0_solve_pbs_unchanged": "8AFFA70004D705F335EF53DF56B1051BCF522D3DE61934CACAA71EE15D3520EE",
+    "n2_execution_guard_untouched": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+    "live_scripts_hpc_untouched": true,
+    "protected_job": "1424916"
+  },
+  "cbv2_g0_r4_closures": {
+    "G0_R11_production_preflight_remote_routing": {
+      "preflight_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3549e4dd02fd55ed21b94a01ad13e3884aa0d252/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/preflight_package49_authorization.py",
+      "preflight_before_sha256": "E69817B4F3CA8612C9A894A4F8B5B3F2F6F1A56B9F75905F50B232B1A706B813",
+      "preflight_after_sha256": "6792A8A10C7FAB76713171381F00DFB547AB7EBB8F870E5889EBB52B97B62FE6",
+      "preflight_patch_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3549e4dd02fd55ed21b94a01ad13e3884aa0d252/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/preflight_package49_authorization.py.patch",
+      "preflight_patch_sha256": "916259F2CD55B7006B4F5CBD6C68B03E8B85E30039A03067EB3AF46D37243CD3",
+      "summary": "Added G0_EXP5_ADAPTER (mode1-exp-v5-g0-patch-v1) to check(payload) remote_run_dir whitelist with stage-exact directory binding (/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc for DATACHECK, /scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve for SOLVE), moved G0 datachecks construction cleanly into the second job loop after datachecks={} (eliminating NameError/overwrite), and exempted runtime-staged M1_G0_DC_BINDING.json from pre-submission PBS dependency scanning while retaining all other dependency checks."
+    },
+    "G0_R12_cross_platform_stage1_receipt_and_remote_dat_rehash": {
+      "trust_root_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3549e4dd02fd55ed21b94a01ad13e3884aa0d252/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py",
+      "trust_root_sha256": "A0B312408B35101F7B6F7A6A8A36EEB87E560B3581E1C052117D1C864DAEDED8",
+      "integration_proof_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3549e4dd02fd55ed21b94a01ad13e3884aa0d252/results/validation/cross_benchmark_resolution_v2/G0_R11_R12_PREFLIGHT_INTEGRATION_PROOF.json",
+      "integration_proof_sha256": "EFEFAB0EB9EB143AD3CCD0E79AAA171D46D25E86CE97189483790401AB0820A1",
+      "test_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3549e4dd02fd55ed21b94a01ad13e3884aa0d252/results/validation/cross_benchmark_resolution_v2/tests/test_g0_exp5_controller_closure.py",
+      "test_sha256": "1C5D85535A45371E818984CBF7C1F4C0232CB74050B73982DA563CD6B5344287",
+      "summary": "Upgraded canonical Stage-1 receipt to G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3 binding platform-independent POSIX remote_attempt_dat_path and remote_dat_path plus attempt_id and stdout_sha256 inside canonical_stage1_receipt_digest while keeping local_harvest_dat_path strictly outside the canonical digest. Stage-2 preflight reads unchanged staged g0_stage1_terminal_receipt.json from Stage-2 RUN, recomputes the identical canonical digest, rehashes both PK_EXP5_PATCH_EQ_Q1_DC.dat and G0_EXP5_DATACHECK_RECEIPT.json directly inside the authenticated Stage-1 remote attempt directory, and passed end-to-end actual preflight.check(payload) after deleting the Windows local harvest DAT copy."
+    },
+    "G0_R13_candidate_hash_reconciliation": {
+      "historical_handoff_004_preserved_unchanged": true,
+      "previous_typo_in_004": "CFC378BA40C4610888694AE39169F3E97A7B2E235C97A3535F25F5F7E45E4FE8",
+      "verified_Submit_Mode1Batch_after_sha256": "CFC378BA40C4610888694AE39169F3E97A349BB07F353E221F04DC3A0BF301AE",
+      "candidate_summary_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3549e4dd02fd55ed21b94a01ad13e3884aa0d252/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/CANDIDATE_SUMMARY.json",
+      "candidate_summary_sha256": "CDF0705C66C8632208A85BE23A038A88FD12B2988EE682B1A501F782E186F8C9",
+      "exact_4_controller_files": {
+        "schema": "EXP_V5_G0_CONTROLLER_CANDIDATE_SUMMARY_V6",
+        "hash_basis": "exact_raw_bytes_matching_git_blob_and_Get_FileHash",
+        "mode1_execution_gate.py": {
+          "before_sha256": "ABD76623891458830AF9B97088B288C41823CD1B093C24DCBC02494801DA85D3",
+          "after_sha256": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+          "patch_sha256": "1B6244E2D2D09DAAC6A3813D5EE6F801E25BF91EEF311FA509404719A0E05D6B"
+        },
+        "preflight_package49_authorization.py": {
+          "before_sha256": "E69817B4F3CA8612C9A894A4F8B5B3F2F6F1A56B9F75905F50B232B1A706B813",
+          "after_sha256": "6792A8A10C7FAB76713171381F00DFB547AB7EBB8F870E5889EBB52B97B62FE6",
+          "patch_sha256": "916259F2CD55B7006B4F5CBD6C68B03E8B85E30039A03067EB3AF46D37243CD3"
+        },
+        "Submit-Mode1Batch.ps1": {
+          "before_sha256": "BAB9BFE1774302D53218CCFD86E45FA4E99D7B9FAC031EA3AF5B26CDE6C98212",
+          "after_sha256": "CFC378BA40C4610888694AE39169F3E97A349BB07F353E221F04DC3A0BF301AE",
+          "patch_sha256": "1791832EFA9F5C7C576EDCC68382E7FAA7E2406D02E78A2E9F7FA12F1C768DC7"
+        },
+        "exp_v5_g0_patch_trust_root.py": {
+          "before_sha256": null,
+          "after_sha256": "A0B312408B35101F7B6F7A6A8A36EEB87E560B3581E1C052117D1C864DAEDED8"
+        }
+      }
+    },
+    "regression_log": "pytest results/validation/cross_benchmark_resolution_v2/tests/ results/validation/shared_acceptance_gate_v2_d1_corrective/test_authenticated_gate.py results/validation/cross_benchmark_regression_v1/test_cross_benchmark_regression_v1.py -v -> 30 passed, 2 subtests passed in 120.77s (0 failed, 0 skipped, PS1 AST errors = 0, actual preflight.check(payload) end-to-end + all G0-R11/G0-R12 negative rejections PASS)."
+  },
+  "request": "Please inspect commit 3549e4dd02fd55ed21b94a01ad13e3884aa0d252 closing G0-R11, G0-R12, and G0-R13 (with G0-R09A, G0-R10A, single-level FIX-13, EXP_V5, G0 design, and both physical G0 packages already accepted/unchanged) and return scoped decisions ONLY for: (1) G0_R11_R12_R13_production_preflight_integration_closure, (2) isolated_controller_g0_exp5_candidate_deployment_to_scripts_hpc (exact 4 files in CANDIDATE_SUMMARY.json V6 preserving B45K_V6, RC03_V4_R3, and CE8D5EDC), and (3) conditional_two_stage_G0_execution (PK_EXP5_PATCH_EQ_Q1_DC manifest D4A766C4 / PBS 9E9C22B3 / 1 CPU / 16 GB / 1h / max_submissions=1 / no_retries, followed only after authenticated record_g0_stage1_outcome V3 receipt and unchanged receipt staging by PK_EXP5_PATCH_EQ_Q1 manifest F63F3EA5 / PBS 8AFFA700 / 1 CPU / 16 GB / 1h / max_submissions=1 / no_retries via scripts/hpc/Invoke-Mode1Execution.ps1). P0/P1/P2 remain DEFERRED.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "CBV2-G0-R4 closes production preflight routing (G0-R11), cross-platform Stage-1 receipt transport (G0-R12), and hash reconciliation (G0-R13) offline with 30 passed, 2 subtests passed in 120.77s; native Abaqus execution of PK_EXP5_PATCH_EQ_Q1_DC and PK_EXP5_PATCH_EQ_Q1 verifying DOF-3 UR3 output, 6 hanging *EQUATIONs, and KINC=1 degraded stiffness (0.242812 kN vs +100.05% uncracked) remains unverified until executed.",
+    "expected_numerical_result": "Approval of G0-R11..R13 closure, exact 4-file controller deployment to scripts/hpc/, and bounded conditional Stage-1 PK_EXP5_PATCH_EQ_Q1_DC -> Stage-2 PK_EXP5_PATCH_EQ_Q1 execution via scripts/hpc/Invoke-Mode1Execution.ps1.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
+
+Return exactly ONE ```json fenced JSON object matching the canonical schema and no surrounding prose.

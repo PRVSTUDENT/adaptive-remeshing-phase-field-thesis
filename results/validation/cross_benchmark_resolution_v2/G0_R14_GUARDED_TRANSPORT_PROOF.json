@@ -1,0 +1,135 @@
+{
+  "schema": "G0_R14_GUARDED_TRANSPORT_PROOF_V1",
+  "description": "Actual offline execution of Invoke-Mode1Execution.ps1 + Invoke-GuardedSsh.ps1 + preflight_package49_authorization.py + mode1_execution_gate.py + Submit-Mode1Batch.ps1 + n2_execution_guard.py with ONLY external scp.exe/ssh.exe binaries and Linux qstat/sendmail mocked.",
+  "revised_deployment_scope_6_files": {
+    "schema": "EXP_V5_G0_CONTROLLER_CANDIDATE_SUMMARY_V7",
+    "hash_basis": "exact_raw_bytes_matching_git_blob_and_Get_FileHash",
+    "deployment_scope_files": [
+      "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+      "scripts/hpc/mode1_execution_gate.py",
+      "scripts/hpc/preflight_package49_authorization.py",
+      "scripts/hpc/Submit-Mode1Batch.ps1",
+      "scripts/hpc/Invoke-Mode1Execution.ps1",
+      ".agents/scripts/Invoke-GuardedSsh.ps1"
+    ],
+    "mode1_execution_gate.py": {
+      "target_path": "scripts/hpc/mode1_execution_gate.py",
+      "before_head_sha256": "ABD76623891458830AF9B97088B288C41823CD1B093C24DCBC02494801DA85D3",
+      "after_sha256": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+      "patch_sha256": "1B6244E2D2D09DAAC6A3813D5EE6F801E25BF91EEF311FA509404719A0E05D6B"
+    },
+    "preflight_package49_authorization.py": {
+      "target_path": "scripts/hpc/preflight_package49_authorization.py",
+      "before_head_sha256": "E69817B4F3CA8612C9A894A4F8B5B3F2F6F1A56B9F75905F50B232B1A706B813",
+      "after_sha256": "6792A8A10C7FAB76713171381F00DFB547AB7EBB8F870E5889EBB52B97B62FE6",
+      "patch_sha256": "916259F2CD55B7006B4F5CBD6C68B03E8B85E30039A03067EB3AF46D37243CD3"
+    },
+    "Submit-Mode1Batch.ps1": {
+      "target_path": "scripts/hpc/Submit-Mode1Batch.ps1",
+      "before_head_sha256": "BAB9BFE1774302D53218CCFD86E45FA4E99D7B9FAC031EA3AF5B26CDE6C98212",
+      "after_sha256": "CFC378BA40C4610888694AE39169F3E97A349BB07F353E221F04DC3A0BF301AE",
+      "patch_sha256": "1791832EFA9F5C7C576EDCC68382E7FAA7E2406D02E78A2E9F7FA12F1C768DC7"
+    },
+    "Invoke-Mode1Execution.ps1": {
+      "target_path": "scripts/hpc/Invoke-Mode1Execution.ps1",
+      "before_head_sha256": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+      "after_sha256": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7",
+      "patch_sha256": "5FBC808D7CCDE194A858EB6D5A3E00675B5E7913AAF01A6D40F18AD413A53F89"
+    },
+    "Invoke-GuardedSsh.ps1": {
+      "target_path": ".agents/scripts/Invoke-GuardedSsh.ps1",
+      "before_head_sha256": "5B3B3515E7DA5720F3041EB781BC98F5DB60BB006AA9221C92832ADC65A2FF17",
+      "after_sha256": "E0C509361BD36278A4A05CC83050D5C659862A24EF5F6238657F6F37F427EBC5",
+      "patch_sha256": "5939A2A309522A2F97B725DB97EEE9A569A95D316A3384A92C81B0A318A70DF7",
+      "preexisting_uncommitted_working_tree_sha256": "9F6AD37248B422AA42CF3EE6AAB8B75D5817E8CC7C47B76E6E559E92CE189FDB",
+      "note": "Replaces overly broad uncommitted scratchtemp regex (9F6AD372...) with strictly narrowed G0 dc/solve allowlist derived from committed HEAD (5B3B3515...)."
+    },
+    "exp_v5_g0_patch_trust_root.py": {
+      "target_path": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+      "before_head_sha256": null,
+      "after_sha256": "A0B312408B35101F7B6F7A6A8A36EEB87E560B3581E1C052117D1C864DAEDED8"
+    }
+  },
+  "end_to_end_results": {
+    "guarded_upload_validation": {
+      "stage1_preflight_allowed": true,
+      "stage2_preflight_allowed": true,
+      "stage2_receipt_allowed": true,
+      "legacy_scratch9_allowed": true,
+      "negative_rejections": {
+        "unrelated_scratchtemp_dir": {
+          "rejected": true,
+          "exit_code": 1,
+          "err_snippet": "FAIL_CLOSED_UNSAFE_UPLOAD: explicit workspace file and bounded Mode-I scratch destination required\nAt <SHADOW_ROOT>\\.agents\\scri"
+        },
+        "unregistered_file_in_g0_dc": {
+          "rejected": true,
+          "exit_code": 1,
+          "err_snippet": "FAIL_CLOSED_UNSAFE_UPLOAD: explicit workspace file and bounded Mode-I scratch destination required\nAt <SHADOW_ROOT>\\.agents\\scri"
+        },
+        "stage2_receipt_blocked_in_stage1_dir": {
+          "rejected": true,
+          "exit_code": 1,
+          "err_snippet": "FAIL_CLOSED_UNSAFE_UPLOAD: explicit workspace file and bounded Mode-I scratch destination required\nAt <SHADOW_ROOT>\\.agents\\scri"
+        },
+        "path_traversal": {
+          "rejected": true,
+          "exit_code": 1,
+          "err_snippet": "FAIL_CLOSED_UNSAFE_UPLOAD: explicit workspace file and bounded Mode-I scratch destination required\nAt <SHADOW_ROOT>\\.agents\\scri"
+        },
+        "outside_workspace_file": {
+          "rejected": true,
+          "exit_code": 1,
+          "err_snippet": "FAIL_CLOSED_UNSAFE_UPLOAD: explicit workspace file and bounded Mode-I scratch destination required\nAt <SHADOW_ROOT>\\.agents\\scri"
+        },
+        "offline_mode_blocked": {
+          "rejected": true,
+          "exit_code": 72,
+          "err_snippet": "FAIL_CLOSED_OFFLINE_MODE: Cluster SSH and remote execution are disabled during offline mode."
+        }
+      }
+    },
+    "stage1_entrypoint": {
+      "stdout": "TECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_READY; active jobs=1; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nSTAGED_OK\nSTAGED_OK\nSTAGED_OK\nSTAGED_OK\nSTAGED_OK\nSTAGED_OK\nSTAGED_OK\nSTAGED_OK\n1499901.mmaster02\nNOTIFY_SUBMITTED_OK",
+      "datacheck_verified": "BOOTSTRAP_READY",
+      "pbs_job_id": "1499901.mmaster02",
+      "proof_datachecks": {
+        "PK_EXP5_PATCH_EQ_Q1_DC": {
+          "status": "BOOTSTRAP_READY",
+          "job_kind": "DATACHECK",
+          "input_sha256": "e9fe59f0d4c61c242b03770a3f8cd21675a7fa9c7ac0ec35f8c7aa033ef3a3ea",
+          "dat_sha256": null
+        }
+      }
+    },
+    "receipt_transport": {
+      "schema": "G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3",
+      "local_receipt_file_sha256": "A644164F488FDA9A523ABEC3E085572C90320CCC3F7D173C7D024CF0A300C05C",
+      "remote_staged_receipt_file_sha256": "A644164F488FDA9A523ABEC3E085572C90320CCC3F7D173C7D024CF0A300C05C",
+      "uploaded_receipt_bytes_identical": true,
+      "controller_canonical_receipt_sha256": "4BE1E8CB983FB734B3A62250463E04F0F675241E46764EEF8271F82BD752DF0D",
+      "remote_preflight_receipt_sha256": "4BE1E8CB983FB734B3A62250463E04F0F675241E46764EEF8271F82BD752DF0D",
+      "canonical_digests_identical": true,
+      "dat_sha256": "FC272842760BE7D4B0134E8810FA67D7D37E656A9E5E5368E2226B6CFD5955D9",
+      "remote_attempt_dat_path": "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/attempts/pk_exp5_patch_eq_q1_dc_1499901.mmaster02/PK_EXP5_PATCH_EQ_Q1_DC.dat",
+      "windows_local_harvest_deleted_before_stage2": true
+    },
+    "stage2_entrypoint": {
+      "stdout": "TECHNICAL_PREFLIGHT_PASS: datachecks=PASS; active jobs=1; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nSTAGED_OK\nSTAGED_OK\nSTAGED_OK\nSTAGED_OK\nSTAGED_OK\nSTAGED_OK\nSTAGED_OK\n1499902.mmaster02\nNOTIFY_SUBMITTED_OK",
+      "datacheck_verified": "PASS",
+      "pbs_job_id": "1499902.mmaster02",
+      "proof_datachecks": {
+        "PK_EXP5_PATCH_EQ_Q1": {
+          "status": "PASS",
+          "job_kind": "SOLVE",
+          "input_sha256": "e9fe59f0d4c61c242b03770a3f8cd21675a7fa9c7ac0ec35f8c7aa033ef3a3ea",
+          "remote_attempt_dat_path": "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/attempts/pk_exp5_patch_eq_q1_dc_1499901.mmaster02/PK_EXP5_PATCH_EQ_Q1_DC.dat",
+          "dat_sha256": "fc272842760be7d4b0134e8810fa67d7d37e656a9e5e5368e2226b6cfd5955d9",
+          "receipt_sha256": "4BE1E8CB983FB734B3A62250463E04F0F675241E46764EEF8271F82BD752DF0D"
+        }
+      }
+    },
+    "stage2_once_only_second_call_stdout": "TECHNICAL_PREFLIGHT_PASS: datachecks=PASS; active jobs=1; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNO_NEW_JOB_READY: previously submitted jobs preserved; evaluate scientific dependencies",
+    "stage2_once_only_second_call_blocked": true
+  }
+}

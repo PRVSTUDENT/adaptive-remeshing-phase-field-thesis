@@ -1,0 +1,315 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-G0EXP5-20261216-005",
+  "task_id": "METHOD_C_CROSS_BENCHMARK_CBV2_G0_R4",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "3549e4dd02fd55ed21b94a01ad13e3884aa0d252",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "G0-R11, the canonical receipt and remote DAT verification corrections of G0-R12, and G0-R13 are accepted within their demonstrated offline implementation scopes. All four candidate controller hashes, all three existing controller baseline hashes, the integration proof, regression test source, candidate summary and canonical bridge policy hashes were independently recomputed and match the request. The actual Python preflight implementation now correctly supports both G0 stages. However, inspection of the unchanged production execution entrypoint and guarded SSH wrapper exposes one remaining deterministic execution blocker: Invoke-Mode1Execution.ps1 uploads the preflight script to /scratchtemp/pr21vyci/runs/, whereas Invoke-GuardedSsh.ps1 permits upload destinations only under /scratch9/pr21vyci/runs/. Both G0 stages will therefore fail before executing the corrected Python preflight. The regression does not exercise this restriction because the actual guarded SSH wrapper is replaced by a permissive mock. No further mathematical, constitutive or physical-package changes are required.",
+  "subdecisions": {
+    "G0_R11_R12_R13_production_preflight_integration_closure": {
+      "decision": "REJECT",
+      "G0_R11": "CLOSED",
+      "G0_R12_canonical_receipt_identity": "CLOSED",
+      "G0_R12_remote_DAT_and_guard_receipt_rehash": "CLOSED_WITHIN_OFFLINE_PREFLIGHT_SCOPE",
+      "G0_R12_unchanged_receipt_transport": "OFFLINE_FILESYSTEM_TRANSPORT_ACCEPTED",
+      "G0_R13": "CLOSED",
+      "actual_python_preflight_integration": "APPROVE",
+      "production_entrypoint_transport_integration": "BLOCKED_BY_G0_R14",
+      "reason": "The requested Python-level corrections are implemented correctly. Production transport remains blocked by the actual guarded upload destination restriction."
+    },
+    "isolated_controller_g0_exp5_candidate_deployment_to_scripts_hpc": {
+      "decision": "REJECT",
+      "candidate_file_identity_verified": true,
+      "exact_four_file_candidate_accepted_offline": true,
+      "deployment_authorized": false,
+      "reason": "The exact four candidate files are verified, but deploying them alone does not establish an executable production route. The unchanged guarded SSH upload wrapper rejects the required scratchtemp destination."
+    },
+    "conditional_two_stage_G0_execution": {
+      "decision": "REJECT",
+      "scientific_experiment_design": "APPROVE",
+      "physical_packages": "PREVIOUSLY_ACCEPTED_UNCHANGED",
+      "stage1_dc_execution_authorized": false,
+      "stage2_solve_execution_authorized": false,
+      "new_pbs_submissions_authorized": 0,
+      "reason": "Both stages encounter the guarded upload rejection before actual remote preflight. Resolve this deterministic transport defect before releasing the unchanged bounded native experiment."
+    }
+  },
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Corrected production Python preflight implementation",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3549e4dd02fd55ed21b94a01ad13e3884aa0d252/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/preflight_package49_authorization.py",
+      "sha256_independently_recomputed": "6792A8A10C7FAB76713171381F00DFB547AB7EBB8F870E5889EBB52B97B62FE6",
+      "finding": "G0_EXP5_ADAPTER is included in the remote-directory routing whitelist. Stage-specific directories are explicitly required. The datachecks dictionary is populated in the correct job loop. The runtime-generated M1_G0_DC_BINDING.json dependency is appropriately excluded from pre-submission staged-file validation."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Corrected Stage-1 terminal receipt and dependency implementation",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3549e4dd02fd55ed21b94a01ad13e3884aa0d252/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py",
+      "sha256_independently_recomputed": "A0B312408B35101F7B6F7A6A8A36EEB87E560B3581E1C052117D1C864DAEDED8",
+      "finding": "V3 binds the canonical remote DAT paths, attempt identity and stdout digest. The local harvest DAT path is outside the canonical digest. Stage-2 controller readiness verifies the predecessor ledger identity, submission receipt PBS identity and matching preflight DAT and receipt digests."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Published offline preflight integration proof",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3549e4dd02fd55ed21b94a01ad13e3884aa0d252/results/validation/cross_benchmark_resolution_v2/G0_R11_R12_PREFLIGHT_INTEGRATION_PROOF.json",
+      "sha256_independently_recomputed": "EFEFAB0EB9EB143AD3CCD0E79AAA171D46D25E86CE97189483790401AB0820A1",
+      "finding": "The artifact records BOOTSTRAP_READY for Stage-1 and PASS for Stage-2. Both controller and remote preflight report canonical receipt digest 1AFCB3609C66BB7F6CFB15DC50461A15E1378C249AC56E469464B5439E7601BB.",
+      "qualification": "These are published offline test outputs. The mock PBS identifier 1499901.mmaster02 is not evidence of native HPC execution."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Actual production preflight regression source",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3549e4dd02fd55ed21b94a01ad13e3884aa0d252/results/validation/cross_benchmark_resolution_v2/tests/test_g0_exp5_controller_closure.py",
+      "sha256_independently_recomputed": "1C5D85535A45371E818984CBF7C1F4C0232CB74050B73982DA563CD6B5344287",
+      "finding": "The new test executes actual preflight.check(payload) for both stages and feeds its returned proofs into controller preparation and reservation. It stages the unchanged receipt with shutil.copy2 and removes the local harvested DAT before Stage-2 preflight. Negative tests cover incorrect directories, missing files, foreign DAT, modified receipt identity and replay.",
+      "limitation": "The test does not execute Invoke-Mode1Execution.ps1. At approximately lines 503-512, it replaces Invoke-GuardedSsh.ps1 with a permissive mock that returns OK for non-qsub operations. Consequently, the real upload destination validation is not exercised."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Actual production execution entrypoint",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3549e4dd02fd55ed21b94a01ad13e3884aa0d252/scripts/hpc/Invoke-Mode1Execution.ps1#L44-L57",
+      "finding": "For a manifest with remote_run_dir beginning /scratchtemp/pr21vyci/, the entrypoint constructs the remote preflight script path under that directory and invokes Invoke-GuardedSsh.ps1 with -UploadFile and -RemotePath. This upload is mandatory before remote Python preflight."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Actual guarded SSH upload restriction",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3549e4dd02fd55ed21b94a01ad13e3884aa0d252/.agents/scripts/Invoke-GuardedSsh.ps1#L33-L42",
+      "finding": "The Upload parameter-set validation requires RemotePath to match ^/scratch9/pr21vyci/runs/(?:mode1_)?[a-z0-9_/]+/[A-Za-z0-9_.\\-/]+$. Neither registered G0 scratchtemp directory matches this expression. The wrapper throws FAIL_CLOSED_UNSAFE_UPLOAD before starting scp.exe."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Candidate summary V6",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3549e4dd02fd55ed21b94a01ad13e3884aa0d252/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/CANDIDATE_SUMMARY.json",
+      "sha256_independently_recomputed": "CDF0705C66C8632208A85BE23A038A88FD12B2988EE682B1A501F782E186F8C9",
+      "finding": "All four candidate after-hashes and three existing baseline before-hashes match independently computed repository contents. The Submit-Mode1Batch.ps1 transcription error is reconciled."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "artifact": "Regression execution",
+      "finding": "30 passed, 2 subtests passed in 120.77 seconds, zero failures, zero skips and zero PowerShell AST errors.",
+      "qualification": "The regression source and published integration proof were independently inspected. The complete suite was not independently rerun."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "artifact": "Scheduler preservation",
+      "finding": "B45K job 1429182.mmaster02 reportedly remains running with 97 percent CPU utilization. RC03 R3 datacheck 1429183.mmaster02 reportedly completed with Exit_status=0. Protected job 1424916 remains untouched.",
+      "qualification": "No independent live scheduler query was performed."
+    }
+  ],
+  "independent_hash_verification": {
+    "method": "SHA-256 independently recomputed over commit-pinned UTF-8 repository contents with original line endings preserved. The independent hash implementation was checked against the standard SHA-256 abc test vector.",
+    "verified_controller_files": [
+      {
+        "file": "mode1_execution_gate.py",
+        "before_sha256": "ABD76623891458830AF9B97088B288C41823CD1B093C24DCBC02494801DA85D3",
+        "after_sha256": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+        "matches_request": true
+      },
+      {
+        "file": "preflight_package49_authorization.py",
+        "before_sha256": "E69817B4F3CA8612C9A894A4F8B5B3F2F6F1A56B9F75905F50B232B1A706B813",
+        "after_sha256": "6792A8A10C7FAB76713171381F00DFB547AB7EBB8F870E5889EBB52B97B62FE6",
+        "patch_sha256": "916259F2CD55B7006B4F5CBD6C68B03E8B85E30039A03067EB3AF46D37243CD3",
+        "matches_request": true
+      },
+      {
+        "file": "Submit-Mode1Batch.ps1",
+        "before_sha256": "BAB9BFE1774302D53218CCFD86E45FA4E99D7B9FAC031EA3AF5B26CDE6C98212",
+        "after_sha256": "CFC378BA40C4610888694AE39169F3E97A349BB07F353E221F04DC3A0BF301AE",
+        "matches_request": true
+      },
+      {
+        "file": "exp_v5_g0_patch_trust_root.py",
+        "before_sha256": null,
+        "after_sha256": "A0B312408B35101F7B6F7A6A8A36EEB87E560B3581E1C052117D1C864DAEDED8",
+        "matches_request": true
+      }
+    ],
+    "canonical_rules_hash_matches": true,
+    "canonical_policy_hash_matches": true,
+    "existing_controller_baseline_hashes_match": true,
+    "all_repository_artifacts_independently_hashed": false
+  },
+  "blocking_findings": [
+    {
+      "id": "G0-R14",
+      "severity": "BLOCKING",
+      "classification": "PRODUCTION_GUARDED_UPLOAD_DESTINATION_INCOMPATIBLE_WITH_G0_SCRATCHTEMP_ROUTE",
+      "components": [
+        "scripts/hpc/Invoke-Mode1Execution.ps1",
+        ".agents/scripts/Invoke-GuardedSsh.ps1"
+      ],
+      "finding": "The actual production execution entrypoint requests a guarded upload into scratchtemp, but the guarded upload implementation allows only scratch9 destinations.",
+      "stage1_rejected_destination": "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/preflight_package49_authorization.py",
+      "stage2_rejected_destination": "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve/preflight_package49_authorization.py",
+      "expected_failure": "FAIL_CLOSED_UNSAFE_UPLOAD",
+      "consequence": "Neither G0 stage can reach the now-correct Python preflight through the mandatory production entrypoint. This failure occurs before PBS submission and is unrelated to Abaqus convergence or the EXP_V5 formulation.",
+      "required_correction": "Develop a narrowly scoped, independently reviewable correction to the guarded transport integration for the two exact registered G0 scratchtemp directories. Preserve all existing upload safety checks, workspace restrictions, path-traversal rejection, offline-mode rejection, bounded timeouts and legacy scratch9 behavior. Do not circumvent the guarded wrapper or broadly authorize arbitrary scratchtemp writes.",
+      "required_tests": [
+        "Execute the actual guarded upload validation against both exact G0 preflight script destinations, with only external scp transport mocked.",
+        "Demonstrate rejection of unrelated scratchtemp destinations, path traversal, files outside the permitted workspace and offline-mode execution.",
+        "Exercise the actual Invoke-Mode1Execution.ps1 entrypoint for both manifests in an isolated offline regression environment.",
+        "Use the corrected real Python preflight and genuine offline watchdog-to-terminal-receipt producer already accepted in R4.",
+        "Demonstrate unchanged authenticated V3 receipt staging into the exact Stage-2 directory through the selected guarded transport mechanism.",
+        "Return actual BOOTSTRAP_READY and PASS proofs through the production entrypoint, preserving identical canonical receipt and DAT digests.",
+        "Retain the existing B45K_V6 and RC03_V4_R3 regression checks and all once-only submission restrictions."
+      ],
+      "completion_check": "Both exact G0 manifests traverse the actual production entrypoint and actual guarded destination-validation implementation successfully under isolated external-infrastructure mocks. No permissive replacement of the wrapper under test and no manufactured successful technical proof are accepted."
+    }
+  ],
+  "accepted_and_not_to_be_reopened": [
+    "G0-R09A finite-coordinate and finite-MPC-coefficient validation.",
+    "G0-R10A genuine watchdog and strict datacheck receipt producer-consumer compatibility.",
+    "G0-R11 exact stage-specific Python preflight routing.",
+    "G0-R12 canonical V3 receipt identity and remote attempt DAT rehashing.",
+    "G0-R13 candidate hash reconciliation.",
+    "Single-level FIX-13 mathematical prolongation for initially conforming donors.",
+    "Previously accepted EXP_V5 physical formulation.",
+    "Previously accepted G0 prescribed-damage analytical stiffness reference.",
+    "Previously accepted physical G0 decks, manifests and PBS scripts.",
+    "Registered numerical acceptance thresholds."
+  ],
+  "gaps": [
+    {
+      "status": "MISSING",
+      "description": "Successful traversal of the actual guarded upload validation by both registered G0 scratchtemp destinations."
+    },
+    {
+      "status": "MISSING",
+      "description": "End-to-end integration evidence exercising the actual Invoke-Mode1Execution.ps1 entrypoint rather than direct calls to the individual Python and submission components."
+    },
+    {
+      "status": "MISSING",
+      "description": "Independent execution of the complete regression suite and live scheduler inspection."
+    },
+    {
+      "status": "MISSING",
+      "description": "Native Abaqus G0 datacheck and solve results, UR3 extraction, initial degraded stiffness, hanging-node consistency, native residuals, damage irreversibility, energy balance and restart parity."
+    }
+  ],
+  "accepted_scientific_contract": {
+    "experiment_id": "G0_EXP5_HANGING_PATCH_Q1",
+    "classification": "PRESCRIBED_DAMAGE_NATIVE_HANGING_NODE_DIAGNOSTIC",
+    "physical_nodes": 18,
+    "physical_quadrilateral_elements": 10,
+    "material_integration_points": 40,
+    "hanging_equations": 6,
+    "step1_target_increment": 1,
+    "step1_prescribed_u2_mm": 0.002,
+    "step1_u2_tolerance_mm": 1e-9,
+    "degraded_reference_rf2_kN": 0.24281210812125065,
+    "degraded_rf2_acceptance_band_kN": [
+      0.24038398704003813,
+      0.24524022920246316
+    ],
+    "uncracked_reference_rf2_kN": 0.4857441361603714,
+    "damage_bounds_tolerance": 1e-7,
+    "no_healing_tolerance": 1e-7,
+    "force_continuity_max_percent": 5.0,
+    "energy_continuity_max_percent": 5.0,
+    "energy_balance_tolerance_kNmm": 1e-7,
+    "native_mechanical_residual_tolerance_kN": 1e-7,
+    "case3_offline_mechanical_reference_tolerance_kN": 1e-10,
+    "phase_stationarity_tolerance_kNmm": 1e-6,
+    "mpc_kinematic_tolerance": 1e-12,
+    "history_transfer_minimum_delta_tolerance": -1e-12,
+    "restart_parity": "UNVERIFIED",
+    "physics_changes_required": false,
+    "reference_recomputation_required": false,
+    "repeated_multilevel_refinement": "NOT_QUALIFIED"
+  },
+  "execution_limits": {
+    "current_authorized_new_pbs_submissions": 0,
+    "controller_deployment_authorized": false,
+    "guarded_transport_live_modification_authorized": false,
+    "future_stage1_candidate": {
+      "job": "PK_EXP5_PATCH_EQ_Q1_DC",
+      "manifest_sha256": "D4A766C47148297480F04C0D837EF163426C9313A1B1AD8BEBE47976005DCFA0",
+      "pbs_sha256": "9E9C22B31F111CE2A8CB44A0E995040F7A7B2E235C97A3535F25F5F7E45E4FE8",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "01:00:00",
+      "max_submissions": 1,
+      "retries": 0,
+      "release_status": "HELD_PENDING_G0_R14"
+    },
+    "future_stage2_candidate": {
+      "job": "PK_EXP5_PATCH_EQ_Q1",
+      "manifest_sha256": "F63F3EA5FDDEB1F075A74E771E204951D4AE5B54E61B5EAEE1620241FCB89DDD",
+      "pbs_sha256": "8AFFA70004D705F335EF53DF56B1051BCF522D3DE61934CACAA71EE15D3520EE",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "01:00:00",
+      "max_submissions": 1,
+      "retries": 0,
+      "release_status": "HELD_PENDING_G0_R14_AND_AUTHENTICATED_STAGE1_TERMINAL_RECEIPT_V3"
+    },
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "direct_qsub_authorized": false,
+    "automatic_retries_authorized": false
+  },
+  "preservation_requirements": {
+    "production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v4_sha256": "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4",
+    "exp_v5_sha256": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+    "exp_v5_anchor_sha256": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
+    "g0_physical_deck_sha256": "E9FE59F0D4C61C242B03770A3F8CD21675A7FA9C7AC0EC35F8C7AA033EF3A3EA",
+    "n2_execution_guard_sha256": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+    "protected_jobs": [
+      "1424916",
+      "1429182.mmaster02",
+      "1429183.mmaster02"
+    ],
+    "preserve_controller_baselines": [
+      "B45K_V6",
+      "RC03_V4_R3"
+    ],
+    "live_scripts_hpc": "UNCHANGED_PENDING_RELEASE",
+    "live_guarded_ssh_wrapper": "UNCHANGED_PENDING_REVIEW",
+    "p0_case1": "DEFERRED",
+    "p1_case2": "DEFERRED",
+    "p2_case4_seven_hole": "DEFERRED",
+    "threshold_changes_authorized": false,
+    "physics_changes_authorized": false,
+    "additional_benchmarks_authorized": false
+  },
+  "instruction": "Accept the completed R4 Python preflight and canonical receipt corrections. Do not reopen the numerical implementation. Correct only the remaining guarded transport incompatibility between the actual production execution entrypoint and the scratchtemp upload destination restriction. Preserve all operational safety controls.",
+  "next_instruction_to_antigravity": "Create CBV2-G0-R5 addressing only G0-R14. Starting from commit 3549e4dd02fd55ed21b94a01ad13e3884aa0d252, inspect scripts/hpc/Invoke-Mode1Execution.ps1 lines 44-57 and .agents/scripts/Invoke-GuardedSsh.ps1 lines 33-42. Prepare an isolated candidate correction enabling the exact registered G0 scratchtemp preflight-script destinations through the existing guarded transport architecture, without broadening unrelated upload authority or bypassing safety checks. Include a bounded unchanged V3 receipt staging procedure for Stage-2. Exercise the actual production entrypoint and actual guarded upload validation in the isolated regression, mocking external network, scheduler, compiler, notification and solver infrastructure only. Do not replace the wrapper under test with a permissive mock. Demonstrate both successful registered destinations and rejection of unauthorized destinations. Preserve the existing four verified controller files unless a directly necessary integration change is demonstrated. Publish a commit-pinned transport integration proof with exact before/after hashes for every proposed deployment file, actual entrypoint outputs, actual guarded validation outcomes, unchanged receipt transport digest, controller readiness and regression results. Since this newly identified defect requires consideration of a component outside the previous exact four-file deployment scope, explicitly enumerate the revised deployment scope for independent approval. Zero new PBS submissions, zero retries, no live deployment, no direct qsub and no P0/P1/P2 execution during R5. Resubmit only G0-R14 closure, exact deployment scope and the original conditional two-stage G0 release request. Do not introduce further physics, solver, mesh, numerical threshold or benchmark changes.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The Python-level G0 preflight routing, canonical predecessor receipt identity and remote DAT verification are accepted offline. Native numerical qualification remains blocked by a deterministic incompatibility between the production entrypoint scratchtemp upload destination and the actual guarded SSH upload validation.",
+    "expected_numerical_result": "Resolve the guarded transport incompatibility offline and demonstrate that both exact G0 manifests traverse the actual production entrypoint, yielding BOOTSTRAP_READY for Stage-1 and authenticated PASS for Stage-2 without altering the physical experiment or consuming PBS submissions. Subsequent native execution must measure the registered degraded reaction reference, phase-field admissibility, hanging-node constraints and residual criteria.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "completion_assessment": {
+    "G0_R09A_closed": true,
+    "G0_R10A_closed_within_producer_consumer_scope": true,
+    "G0_R11_closed": true,
+    "G0_R12_canonical_receipt_identity_closed": true,
+    "G0_R12_offline_remote_DAT_rehash_closed": true,
+    "G0_R13_closed": true,
+    "exact_candidate_hashes_verified": true,
+    "existing_controller_baseline_hashes_verified": true,
+    "actual_python_preflight_integration_accepted": true,
+    "offline_receipt_transport_accepted": true,
+    "G0_R14_guarded_production_transport_closed": false,
+    "production_entrypoint_integration_complete": false,
+    "controller_release_complete": false,
+    "native_g0_complete": false,
+    "fixed_load_transfer_continuity_verified_by_this_review": false,
+    "forward_crack_propagation_verified_by_this_review": false,
+    "multiple_remesh_cycles_verified_by_this_review": false,
+    "master_goal_complete": false,
+    "review_scope_complete": true
+  }
+}

@@ -1,0 +1,20 @@
+--- a/.agents/scripts/Invoke-GuardedSsh.ps1
++++ b/.agents/scripts/Invoke-GuardedSsh.ps1
+@@ -32,11 +32,15 @@
+     exit 72
+ }
+ if ($PSCmdlet.ParameterSetName -eq 'Upload') {
+-    $root = [IO.Path]::GetFullPath('D:\Master thesis\Adaptive remeshing').TrimEnd('\') + '\'
++    $repoBase = if ($PSScriptRoot -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\models\pandey_kumar_mode1'))) { [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..')) } else { 'D:\Master thesis\Adaptive remeshing' }
++    $root = [IO.Path]::GetFullPath($repoBase).TrimEnd('\') + '\'
+     $source = [IO.Path]::GetFullPath($UploadFile)
++    $isLegacyScratch9 = ($RemotePath -match '^/scratch9/pr21vyci/runs/(?:mode1_)?[a-z0-9_/]+/[A-Za-z0-9_.\-/]+$')
++    $isG0DcUpload = ($RemotePath -match '^/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/(?:preflight_package49_authorization\.py|PK_EXP5_PATCH_EQ_Q1\.inp|f42_mixed_uel_committed_obstacle_exp_v5\.for|job_notifications\.sh|n2_execution_guard\.py|submit_PK_EXP5_PATCH_EQ_Q1_DC\.pbs|M1_EXP5_PATCH_EQ_Q1_DC_MANIFEST\.json|cb_exec_mode_v3\.(?:txt|sha256)|cb_attempt_auth_v1\.(?:txt|sha256)|cb_obstacle_v1\.(?:txt|sha256))$')
++    $isG0SolveUpload = ($RemotePath -match '^/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve/(?:preflight_package49_authorization\.py|g0_stage1_terminal_receipt\.json|PK_EXP5_PATCH_EQ_Q1\.inp|f42_mixed_uel_committed_obstacle_exp_v5\.for|job_notifications\.sh|n2_execution_guard\.py|submit_PK_EXP5_PATCH_EQ_Q1\.pbs|M1_EXP5_PATCH_EQ_Q1_MANIFEST\.json|cb_exec_mode_v3\.(?:txt|sha256)|cb_attempt_auth_v1\.(?:txt|sha256)|cb_obstacle_v1\.(?:txt|sha256))$')
+     if (-not $source.StartsWith($root, [StringComparison]::OrdinalIgnoreCase) -or
+         -not (Test-Path -LiteralPath $source -PathType Leaf) -or
+-        $RemotePath -notmatch '^/scratch9/pr21vyci/runs/(?:mode1_)?[a-z0-9_/]+/[A-Za-z0-9_.\-/]+$' -or
++        -not ($isLegacyScratch9 -or $isG0DcUpload -or $isG0SolveUpload) -or
+         $RemotePath.Contains('..') -or -not (Test-Path -LiteralPath $ConfigPath)) {
+         throw 'FAIL_CLOSED_UNSAFE_UPLOAD: explicit workspace file and bounded Mode-I scratch destination required'
+     }
