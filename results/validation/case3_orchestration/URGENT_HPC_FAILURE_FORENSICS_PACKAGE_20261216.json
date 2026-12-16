@@ -1,0 +1,113 @@
+{
+  "record": "URGENT_HPC_FAILURE_FORENSICS_PACKAGE_20261216",
+  "created_at_utc": "2026-12-16",
+  "master_goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "master_goal_status": "OPEN",
+  "source_commit_at_start": "59244ce894832219525a97f45a410d02d3feb0a0",
+  "execution_constraints": {
+    "new_pbs_submissions": 0,
+    "automatic_retries": 0,
+    "production_uel_modifications": 0,
+    "unreviewed_deployments": 0,
+    "job_1424916_preserved": true,
+    "h15_hold_at_v3_f1852_and_thresholds_preserved": true,
+    "single_coordinator": true,
+    "single_pad_consumer": true
+  },
+  "jobs": {
+    "1428866.mmaster02": {
+      "job_name": "C3_B45K_RIKS_SOLVE",
+      "host": "mnode098/0",
+      "started_cet": "2026-12-16T02:44:00",
+      "ended_cet": "2026-12-16T04:44:18",
+      "exit_status": 247,
+      "exit_status_decoded": "256-9 (SIGKILL delivered to the wrapped process group)",
+      "resources_used_cput": "01:54:08",
+      "resources_used_walltime": "02:00:11",
+      "classification": "WATCHDOG_PATH_DEFECT_TERMINATED_PROGRESSING_SOLVER",
+      "numerical_failure_demonstrated": false,
+      "unique_accepted_increments_actual": 534,
+      "unique_accepted_increments_recorded": 0,
+      "last_accepted_increment": {
+        "step": 2,
+        "increment": 472
+      },
+      "sta_was_still_growing_before_kill": true,
+      "forensics_report": "results/validation/case3_orchestration/agent4_b45k/FORENSICS_1428866_WATCHDOG_20261216.md",
+      "forensics_record": "results/validation/case3_orchestration/agent4_b45k/FORENSICS_1428866_WATCHDOG_20261216.json"
+    },
+    "1429020.mmaster02": {
+      "job_name": "c3_c07q_a1_s1_hold_dc",
+      "host": "mnode098/1",
+      "started_cet": "2026-12-16T02:44:01",
+      "ended_cet": "2026-12-16T02:44:26",
+      "exit_status": 1,
+      "resources_used_walltime": "00:00:18",
+      "classification": "NATIVE_UEL_UEXTERNALDB_CALLBACK_FAIL_OPEN_ABORT",
+      "first_authoritative_fatal": "forrtl: severe (29): file not found, unit 94, file /scratchtemp/pr21vyci/runs/mode1_a6_v4_stage1/cb_hold_receipt_v2.manifest",
+      "failure_stage": "native UEL/UEXTERNALDB callback execution (sub-failure: runtime open() abort inside IRCPT_PRESENT)",
+      "acceptance_criteria": {
+        "AC1-1": "FAIL",
+        "AC1-2": "PASS",
+        "AC1-3": "NOT_REACHED",
+        "AC1-4": "PASS",
+        "AC1-5": "NOT_REACHED"
+      },
+      "deployed_uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+      "deployed_uel_identity": "RC03 V4 base experimental source (EXPERIMENTAL_CANDIDATE__OFFLINE_TESTED__NOT_QUALIFIED_FOR_EXECUTION), not EXP_V1 (AB5267E1)",
+      "frozen_production_uel_unchanged": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "forensics_report": "results/validation/case3_orchestration/agent3_stage1_integration_v3/STAGE1_FAILURE_FORENSICS_1429020_20261216.md",
+      "forensics_record": "results/validation/case3_orchestration/agent3_stage1_integration_v3/STAGE1_FAILURE_FORENSICS_1429020_20261216.json"
+    }
+  },
+  "p0a_watchdog_defect": {
+    "status": "CONFIRMED",
+    "deployed_pbs_sha256": "706F0FD08C60B2C200C1F3544095B9738F74A050BDF24BF2F1595EAE7F48D250",
+    "repository_pbs_sha256": "706F0FD08C60B2C200C1F3544095B9738F74A050BDF24BF2F1595EAE7F48D250",
+    "deployed_equals_repository": true,
+    "deployed_guard_sha256": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+    "work_dir_argument": "${STAGE_DIR}",
+    "sta_path_argument": "${ATTEMPT_DIR}/C3_B45K_RIKS_SOLVE.sta",
+    "actual_sta_location": "${STAGE_DIR}/C3_B45K_RIKS_SOLVE.sta",
+    "monitored_path_existed": false,
+    "registered_inactivity_threshold_s": 7200,
+    "threshold_changed": false,
+    "root_cause_code": "parse_unique_accepted_sta_increments() returns [] for a missing file (lines 56-59); the inactivity timer is never refreshed and the same reason string is produced for a path defect and a genuine stall (lines 171-184)",
+    "solver_progressing_not_stalled": true,
+    "isolated_correction_proposal": "results/validation/case3_orchestration/watchdog_sta_path_defect_v1/n2_watchdog_sta_resolution_corrected.py",
+    "regression_tests": "results/validation/case3_orchestration/watchdog_sta_path_defect_v1/test_watchdog_sta_resolution.py",
+    "regression_result": "8 passed offline (pytest 9.1.1, Python 3.13.5); covers nested work directories, missing STA paths, duplicate increments, rejected increments, genuine inactivity, growing increments and exec-record fields",
+    "shared_engine_audit": {
+      "method": "static scan of every tracked *.pbs invoking run-watchdog, comparing the shell variable used for --work-dir against the one used for --sta-path",
+      "result": "Most scripts use ATTEMPT_DIR for both (consistent). STAGE_DIR work-dir with ATTEMPT_DIR sta-path occurs in 4 scripts: models/pandey_kumar_mode1/327_c3_b45k_riks_prep/submit_C3_B45K_RIKS_SOLVE.pbs (the failed job), results/validation/case3_orchestration/agent3_b45k_standalone_solve_v3/fixtures/submit_C3_B45K_RIKS_SOLVE.pbs, results/validation/case3_orchestration/agent3_standalone_solve_v1/fixtures/submit_C3_PROSP_C07_SOLVE.pbs and models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/submit_C3_PROSP_C07_DC.pbs",
+      "scope": "STATIC_ONLY; historical PBS scripts that no longer run are not corrected. Only the deployed B45K SOLVE path is demonstrated to have caused a terminal kill."
+    }
+  },
+  "p0b_stage1_failure": {
+    "status": "MECHANISM_IDENTIFIED",
+    "mechanism_class": "d_something_else: fail-open defect in IRCPT_PRESENT triggered by the contractually required absence of the stage-2 receipt",
+    "not_a_missing_staged_input": true,
+    "not_a_path_defect": true,
+    "not_a_contract_violation": true,
+    "exp_v1_rc03v4_frozen_uel_modified": false,
+    "unresolved": "Why the Intel runtime aborted despite IOSTAT=IOS was proved only as what and where, not why. No reproducer was run and no further PBS work was done."
+  },
+  "p1_orch61": {
+    "status": "PREPARATION_IN_PROGRESS",
+    "authored_decisions_separated": [
+      "shared acceptance-gate integration",
+      "donor-space-preserving hierarchical refinement",
+      "Stage 1 failure correction",
+      "B45K watchdog or numerical failure correction"
+    ],
+    "orch60_evidence_reconciled": true,
+    "new_pbs_requested": 0
+  },
+  "unresolved_items": [
+    "Whether the B45K Riks solve would have converged near the observed arc-length collapse (1.742E-07) is unknown; the job was killed before any numerical verdict.",
+    "PBS accounting figures for 1428866/1429020 can no longer be re-read (historical records purged from qstat); the recorded values are preserved from the coordinator snapshot.",
+    "The identity of the surviving descendant process at kill time is not recoverable (the guard records no PIDs).",
+    "The exact reason the Intel runtime aborted despite IOSTAT=IOS in IRCPT_PRESENT is not established.",
+    "No corrective execution is authorized; the two historical submission allowances are consumed."
+  ]
+}

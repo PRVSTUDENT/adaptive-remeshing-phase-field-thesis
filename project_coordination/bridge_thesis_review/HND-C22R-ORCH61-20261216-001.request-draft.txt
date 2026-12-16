@@ -1,0 +1,173 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH61-20261216-001",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+ "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "iteration": 61,
+ "executor_model": "muse-ember-1.1",
+ "review_type": "MASTER_ORCHESTRATION_FOUR_SEPARATE_DECISIONS_PLUS_OVERNIGHT_FAILURE_EVIDENCE",
+ "reviewed_commit": "59244ce894832219525a97f45a410d02d3feb0a0",
+ "pinned_base": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/59244ce894832219525a97f45a410d02d3feb0a0/",
+ "predecessor": {
+  "handoff_id": "HND-C22R-ORCH60-20261215-001",
+  "decision": "INSUFFICIENT_EVIDENCE",
+  "action": "DIAGNOSE",
+  "reason": "reviewed commit 761efde36 was not yet pushed when ORCH60 ran",
+  "reconciliation": "project_coordination/async_multi_agent/ORCH60_EVIDENCE_PUBLICATION_RECONCILIATION.json",
+  "reconciliation_outcome": "Commit 761efde36 published on origin/agy/gap-f1640-10-r1-implementation; 31 indexed artifacts verified byte-identically; package index F188995E reproduced from original bytes; commit-pinned raw fetch HTTP 200; no unresolved discrepancy.",
+  "orch60_decision_preserved": true
+ },
+ "request": "Decision B (accept/reject with gaps) for EACH of the four items below, independently. One approval must not authorize another. Then issue Decision A: at most one bounded next operation per approved item, with explicit finite limits. No new PBS is requested in this review.",
+ "research_contract": {
+  "method": "METHOD_C",
+  "operation": "independent_review",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "PLANNED",
+  "numerical_uncertainty": "Shared acceptance-gate V2 semantics and fixtures are independently unverified; donor-space hierarchical refinement is mathematically motivated but unimplemented and unqualified; Stage 1 aborted in a native UEL callback; B45K was terminated by a watchdog path defect with the solver progressing, so no numerical verdict on the Riks solve exists.",
+  "expected_numerical_result": "Four separate decisions on: (1) bounded integration of the fail-closed shared acceptance gate V2; (2) continuation of the donor-space-preserving hierarchical refinement design; (3) an isolated correction of the Stage 1 IRCPT_PRESENT fail-open defect; (4) an isolated correction of the watchdog STA-path resolution. Each decision names its own finite limit and its own acceptance criteria."
+ },
+ "evidence": {
+  "hpc_failures_authenticated_this_morning": {
+   "1428866": {
+    "job_name": "C3_B45K_RIKS_SOLVE",
+    "host": "mnode098/0",
+    "started_cet": "2026-12-16T02:44:00",
+    "ended_cet": "2026-12-16T04:44:18",
+    "exit_status": 247,
+    "decoded": "256-9 (SIGKILL to process group)",
+    "cput": "01:54:08",
+    "walltime": "02:00:11",
+    "cpupercent": 97,
+    "exec_record_timed_out_reason": "UNIQUE_ACCEPTED_INCREMENT_INACTIVITY_EXCEEDED_7200.000s",
+    "exec_record_unique_accepted_increments": 0,
+    "actual_unique_accepted_increments_in_sta": 534,
+    "last_accepted": "step 2 inc 472",
+    "sta_mtime_vs_kill": "STA still growing ~5 s before the 04:44:05 deadline",
+    "dat_last_increment": "INCREMENT 472 SUMMARY, LPF 1.4534E-02, arc 0.802, d_arc 1.742E-07",
+    "msg": "INCREMENT 473 STARTS. ATTEMPT NUMBER 1; 0 ERROR lines; 12 cutbacks",
+    "independent_corroboration": "uel_energy_balance.csv has exactly 534 data rows, last 2,472",
+    "watchdog_returncode": -9,
+    "classification": "WATCHDOG_PATH_DEFECT; solver progressing; numerical failure NOT demonstrated",
+    "arc_length_observation": "d_arc collapsed 2.0E-03 -> 1.7E-07 while arc saturated at 0.802 and LPF rose with 33 rejected attempts; consistent with near-limit-point/ill-conditioning but NOT proven"
+   },
+   "1429020": {
+    "job_name": "c3_c07q_a1_s1_hold_dc",
+    "host": "mnode098/1",
+    "started_cet": "2026-12-16T02:44:01",
+    "ended_cet": "2026-12-16T02:44:26",
+    "exit_status": 1,
+    "walltime": "00:00:18",
+    "first_authoritative_fatal": "forrtl: severe (29): file not found, unit 94, file /scratchtemp/pr21vyci/runs/mode1_a6_v4_stage1/cb_hold_receipt_v2.manifest",
+    "signal": 6,
+    "error_category": "ELEMENT LOOP",
+    "failure_stage": "native UEL/UEXTERNALDB callback execution (IRCPT_PRESENT runtime open abort)",
+    "rejected_alternatives": "compile/link clean; input processor completed (END OF USER INPUT PROCESSING, 49005 elements/16365 nodes); identity checks passed; controller contract authenticated against the ORCH59 reservation record",
+    "ac1_individual": {
+     "AC1-1": "FAIL (datacheck did not complete)",
+     "AC1-2": "PASS (authenticated mode line, uel/anchor, campaign/attempt, descriptor path)",
+     "AC1-3": "NOT_REACHED (only LOP=0 occurred; no stage receipt)",
+     "AC1-4": "PASS (no receipt, snapshot or .tmp forms present, as the contract requires)",
+     "AC1-5": "NOT_REACHED (no controller stage receipt)"
+    },
+    "mechanism": "fail-open defect in IRCPT_PRESENT: the stage-2 publication token is contractually ABSENT at stage 1 (external_predecessor_required=false, AC1-4) but unit 94 is opened STATUS='OLD', aborting despite IOSTAT=IOS",
+    "deployed_uel": "92D1A3EC...F34F = RC03 V4 base experimental (EXPERIMENTAL_CANDIDATE__OFFLINE_TESTED__NOT_QUALIFIED_FOR_EXECUTION); not EXP_V1 AB5267E1",
+    "frozen_production_uel": "CE8D5EDC... unchanged and re-hashed"
+   }
+  },
+  "package_index": {
+   "forensics_package": "results/validation/case3_orchestration/URGENT_HPC_FAILURE_FORENSICS_PACKAGE_20261216.json",
+   "b45k_report": "results/validation/case3_orchestration/agent4_b45k/FORENSICS_1428866_WATCHDOG_20261216.md",
+   "b45k_record": "results/validation/case3_orchestration/agent4_b45k/FORENSICS_1428866_WATCHDOG_20261216.json",
+   "stage1_report": "results/validation/case3_orchestration/agent3_stage1_integration_v3/STAGE1_FAILURE_FORENSICS_1429020_20261216.md",
+   "stage1_record": "results/validation/case3_orchestration/agent3_stage1_integration_v3/STAGE1_FAILURE_FORENSICS_1429020_20261216.json"
+  },
+  "shared_acceptance_gate_v2": {
+   "spec": "results/validation/shared_acceptance_gate_v2/SHARED_ACCEPTANCE_GATE_SPEC_V2.json",
+   "implementation": "results/validation/shared_acceptance_gate_v2/shared_acceptance_gate_v2.py",
+   "fixtures": "results/validation/shared_acceptance_gate_v2/GATE_REGRESSION_FIXTURES_V2.json",
+   "registered_tolerance": 1e-7,
+   "fail_closed": true,
+   "reported_fixture_result": "4 passed / 18 subtests",
+   "integration_authorized_by_orch60": false,
+   "required_review_properties": [
+    "Reject pointwise healing despite increasing global maximum damage.",
+    "Reject nonfinite field, force and energy quantities.",
+    "Reject damage outside registered bounds.",
+    "Reject incomplete domain coverage, uncertified intersections and unresolved continuum evidence.",
+    "Reject unauthenticated history provenance.",
+    "Bind acceptance inputs to exact donor, receiver, mesh, source, step and increment identities.",
+    "Preserve the total combined 1e-7 irreversibility error budget without counting each contribution as an extra allowance.",
+    "Preserve registered energy definitions and thresholds.",
+    "Handle near-zero donor reaction forces through a registered acceptance definition, not a silent pass.",
+    "Do not replace evidence authentication with caller-supplied PASS flags."
+   ]
+  },
+  "donor_space_hierarchical_refinement_v1": {
+   "proposal": "results/validation/donor_space_hierarchical_refinement_v1/DONOR_SPACE_HIERARCHICAL_REFINEMENT_PROPOSAL_V1.md",
+   "prolongation_check": "results/validation/donor_space_hierarchical_refinement_v1/PROLONGATION_EXACTNESS_CHECK_V1.json",
+   "reported": {
+    "Q4_subdivision_max_error": 2.22e-16,
+    "T3_affine_subdivision_max_error": 2.22e-16,
+    "Q4_to_T3_split_max_error": 0.4
+   },
+   "orch60_disposition": "RECOMMENDED_FOR_SEPARATELY_REVIEWED_SUCCESSOR_DESIGN",
+   "implementation_authorized": false,
+   "conditions_to_address": [
+    "Child mappings must be restrictions of the parent isoparametric mapping for exact Q4 prolongation.",
+    "A generic Q4-to-T3 conversion does not preserve the bilinear donor space.",
+    "Hanging-node constraints must preserve displacement and damage compatibility under global obstacle enforcement.",
+    "Exact prolongation of primary variables does not preserve integration-point history.",
+    "Refined quadrature changes computed energies; quadrature error must be separated from artificial damage and physical dissipation.",
+    "The donor state must itself be admissible; exact prolongation preserves defects as well as valid fields.",
+    "Post-prolongation equilibrium must preserve irreversibility relative to the accepted donor.",
+    "Crack-wake preservation must not seed future crack paths.",
+    "The proposal must distinguish native Abaqus remeshing, external hierarchical refinement and a hybrid; external refinement must not be presented as native remeshing."
+   ]
+  },
+  "source_integrity": {
+   "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+   "capacity_variant_sha256": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114",
+   "relationship": "differ only in three N_CAPACITY 150000->200000 declarations",
+   "record": "results/validation/source_integrity_v1/SOURCE_INTEGRITY_D9C47D11_VS_CE8D5EDC.json",
+   "disposition": "preserve both; do not overwrite, normalize, substitute or deploy either"
+  }
+ },
+ "four_separate_decisions": [
+  {
+   "id": "D1_SHARED_ACCEPTANCE_GATE_INTEGRATION",
+   "question": "Approve bounded integration of shared acceptance-gate V2 into the case3 orchestrators after independent inspection of the pinned implementation and all 18 fixtures?",
+   "current_authorization": false,
+   "finite_limit_if_approved": "One integration operation, offline, no PBS, no threshold change, preserving 1e-7 total budget.",
+   "acceptance_criteria": "All listed review properties independently reproduced; historical gate defect (terminal_d_max >= donor_d_max - 1e-4) remains documented as the replaced behavior; no caller-supplied PASS path."
+  },
+  {
+   "id": "D2_DONOR_SPACE_HIERARCHICAL_REFINEMENT",
+   "question": "Approve continuation of the donor-space-preserving hierarchical refinement design as the priority successor to nonmatching projection, with the listed conditions resolved in a reviewed design document?",
+   "current_authorization": false,
+   "finite_limit_if_approved": "Offline design and prolongation/hanging-node checks only; no mesh generation for production, no PBS.",
+   "acceptance_criteria": "Exact restriction-compatible child mappings; history-transfer treatment specified; admissibility and irreversibility relative to the donor defined; native vs external clearly distinguished."
+  },
+  {
+   "id": "D3_STAGE1_FAILURE_CORRECTION",
+   "question": "Approve an isolated correction of the IRCPT_PRESENT fail-open defect so that an absent stage-2 receipt at stage 1 is handled explicitly rather than aborting in a native callback (with regression tests)?",
+   "current_authorization": false,
+   "finite_limit_if_approved": "One bounded source correction plus offline regression tests; no deployment, no PBS.",
+   "acceptance_criteria": "AC1-4 absence path returns a defined status; no IOSTAT bypass; frozen production UEL untouched; EXP_V1/RC03 V4 changed only under explicit approval."
+  },
+  {
+   "id": "D4_WATCHDOG_STA_PATH_RESOLUTION",
+   "question": "Approve the isolated corrected watchdog (deterministic STA resolution, STA_MISSING distinguished from inactivity, unchanged 7200 s threshold) for integration into the shared execution guard?",
+   "current_authorization": false,
+   "finite_limit_if_approved": "One shared-guard correction plus the 8 offline regression tests; no threshold change, no PBS.",
+   "acceptance_criteria": "All 8 tests pass; a missing STA path yields WATCHDOG_STA_UNRESOLVED, never an inactivity claim; genuine inactivity still terminates; duplicate/rejected increments still ignored."
+  }
+ ],
+ "evidence_gaps_declared": [
+  "Whether the B45K Riks solve would have converged near the arc-length collapse is unknown - the job was killed before any numerical verdict.",
+  "The exact reason the Intel runtime aborted despite IOSTAT=IOS is not established; the forensics prove what and where, not why.",
+  "PBS accounting for the two finished jobs can no longer be re-read from qstat; recorded values are preserved from the coordinator snapshot.",
+  "The identity of the surviving descendant process at kill time is not recoverable (no PIDs recorded)."
+ ],
+ "master_goal_status": "OPEN"
+}

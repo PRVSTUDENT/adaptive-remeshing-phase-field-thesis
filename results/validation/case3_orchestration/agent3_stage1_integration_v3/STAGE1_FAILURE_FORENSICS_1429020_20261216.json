@@ -1,0 +1,217 @@
+{
+  "record": "STAGE1_FAILURE_FORENSICS_1429020_20261216",
+  "agent": "AGENT_03",
+  "mode": "READ_ONLY_FORENSICS",
+  "pbs": {
+    "job_id": "1429020.mmaster02",
+    "job_name": "c3_c07q_a1_s1_hold_dc",
+    "queue": "normal_imfdfkmq",
+    "exec_host": "mnode098/1",
+    "stime": "Wed Dec 16 02:44:01",
+    "obittime": "02:44:26",
+    "exit_status": 1,
+    "walltime": "00:00:18",
+    "mem": "491636kb",
+    "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_a6_v4_stage1"
+  },
+  "first_authoritative_fatal_error": {
+    "message": "forrtl: severe (29): file not found, unit 94, file /scratchtemp/pr21vyci/runs/mode1_a6_v4_stage1/cb_hold_receipt_v2.manifest",
+    "preceding_line": "forrtl: No such file or directory",
+    "signal": 6,
+    "signal_meaning": "Aborted",
+    "error_category": "ELEMENT LOOP",
+    "procedure_type": 0,
+    "context": "ELEMENT LOOP",
+    "phase": "std",
+    "source": "submit_M1_RC03V4_S1_HOLD_DC.log, c3_c07q_a1_s1_hold_dc.msg, c3_c07q_a1_s1_hold_dc.00.677367.exception",
+    "callstack": [
+      "libc.so.6 abort",
+      "libifcoremt.so.5 for__issue_diagnostic",
+      "libifcoremt.so.5 for__io_return",
+      "libifcoremt.so.5 for_open",
+      "libstandardU.so ircpt_present",
+      "libstandardU.so uexternaldb",
+      "libABQSMAStaCore.so openfs (openfs.f:196)",
+      "libABQSMAStaCore.so std_main",
+      "standard _Z7ABQmainiPPc",
+      "standard main"
+    ],
+    "single_fatal_event": true,
+    "a6_fatal_line_present": false
+  },
+  "stage_classification": {
+    "primary": "native UEL/UEXTERNALDB callback execution",
+    "sub_failure": "runtime open() abort inside the presence probe IRCPT_PRESENT",
+    "rejected": {
+      "runtime_environment_or_module_init": "not the cause: Abaqus 2023 (6.23-1) started, modules loaded, licenses checked out",
+      "source_or_input_identity_checks": "passed: Identity OK UEL=92d1a3ec... INP=64450983...",
+      "controller_contract_validation": "passed: cb_exec_mode_v3.txt authenticated, mode=1 FRESH, pred=NONE, nphys=16335, mrk=4, descriptor path resolved",
+      "fortran_compilation_linking": "passed: ifort 2021.13.0 remarks only; GNU ld 2.30-128.el8_10 clean",
+      "abaqus_input_processing": "passed: 'End Analysis Input File Processor' at 02:44:17, .dat ends with END OF USER INPUT PROCESSING and a problem-size block (49005 elements, 16365 nodes)"
+    },
+    "evidence_for_primary": [
+      "the abort frame is ircpt_present called from uexternaldb",
+      "the .msg journal shows a completed A6-MODE authentication immediately before the abort, with no A6-FATAL line",
+      "openfs.f:196 is the Abaqus/Standard call site of UEXTERNALDB"
+    ]
+  },
+  "unit_94_finding": {
+    "file": "/scratchtemp/pr21vyci/runs/mode1_a6_v4_stage1/cb_hold_receipt_v2.manifest",
+    "source_path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for",
+    "source_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "deployed_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "exact_statement": {
+      "line": 1476,
+      "routine": "IRCPT_PRESENT",
+      "code": "OPEN(UNIT=94, FILE=TRIM(FNAME), STATUS='OLD', ACTION='READ', IOSTAT=IOS)",
+      "file_expression": "FNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) // '/cb_hold_receipt_v2.manifest'",
+      "file_expression_line": 1473,
+      "outdir_origin": "CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR) at line 1472"
+    },
+    "all_unit_94_sites_in_source": [
+      {"line": 1476, "routine": "IRCPT_PRESENT", "mode": "read probe", "file": "GETOUTDIR/cb_hold_receipt_v2.manifest", "iostat": true},
+      {"line": 1573, "routine": "IAUTH_MODE", "mode": "read", "file": "GETOUTDIR/cb_exec_mode_v3.txt", "iostat": true},
+      {"line": 1862, "routine": "IAUTH_SCAN", "mode": "read", "file": "OUTDIR_STR/cb_attempt_auth_v1.txt", "iostat": true},
+      {"line": 2355, "routine": "IWRITE_RECEIPT", "mode": "write (REPLACE)", "file": "RECF", "iostat": true},
+      {"line": 2433, "routine": "IREAD_RECEIPT", "mode": "read", "file": "RECF", "iostat": true},
+      {"line": 2960, "routine": "IRESTORE_STATE", "mode": "assigns", "file": "RSTDIR/cb_hold_receipt_v2.manifest", "iostat": null}
+    ],
+    "expected_origin": "CREATED_BY_PRECEDING_STAGE_2_SOLVE",
+    "copied_into_run_dir_for_stage1": false,
+    "generated_at_runtime_in_stage1": false,
+    "contract_expectation": "MUST BE ABSENT at stage 1 (AC1-4); external_predecessor_required=false",
+    "observed_present": false,
+    "observed_tmp_present": false,
+    "path_resolution_correct": true,
+    "path_resolution_evidence": "GETOUTDIR served cb_exec_mode_v3.txt and cb_attempt_auth_v1.txt successfully from the same directory that appears in the forrtl message"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC1-1",
+      "text": "the datacheck completes; .dat and .msg contain no error and no 'A6-FATAL' line; the user-subroutine compile/link is clean.",
+      "classification": "FAIL",
+      "evidence": "Datacheck did not complete: forrtl severe (29) then signal 6, ERROR CATEGORY: ELEMENT LOOP, 'Abaqus/Analysis exited with errors'. Compile/link were clean and no A6-FATAL line exists, but completion is violated."
+    },
+    {
+      "id": "AC1-2",
+      "text": "IF UEXTERNALDB is invoked, the journal contains the authenticated mode line, binding lines and resolved descriptor path line.",
+      "classification": "PASS",
+      "evidence": "UEXTERNALDB was invoked (callstack). .msg contains 'A6-MODE: authenticated mode= 1 job= c3_c07q_a1_s1_hold_dc pred= NONE nphys= 16335 mrk= 4', 'uel=92D1A3EC... anchor=05301E72...', 'campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001' and 'resolved descriptor path= /scratchtemp/pr21vyci/runs/mode1_a6_v4_stage1/cb_exec_mode_v3.txt'.",
+      "note": "The criterion concerns journal content and is satisfied; the job nevertheless failed afterwards."
+    },
+    {
+      "id": "AC1-3",
+      "text": "the log/receipt records whether UEXTERNALDB was invoked at all and the ordered LOP list observed (LOP in {0,1,3}), or the literal token UEXTERNALDB_NOT_INVOKED_IN_DATACHECK.",
+      "classification": "NOT_REACHED",
+      "evidence": "UEXTERNALDB ran at LOP=0 only; no LOP=1 or LOP=3 event occurred before the abort. No explicit LOP-list line is emitted by the source. The NOT_INVOKED token is inapplicable because it was invoked. No controller stage receipt exists."
+    },
+    {
+      "id": "AC1-4",
+      "text": "NO snapshot and NO receipt are produced by a datacheck; cb_committed_state_v2.bin, cb_hold_receipt_v2.manifest and their .tmp forms must be absent.",
+      "classification": "PASS",
+      "evidence": "ls -la of the run dir shows cb_hold_receipt_v2.manifest, cb_hold_receipt_v2.manifest.tmp, cb_committed_state_v2.bin and cb_committed_state_v2.bin.tmp all absent. No 'A6-SNAPSHOT:' line in .msg.",
+      "note": "This criterion is met; the probe that aborted was attempting to confirm exactly this absence."
+    },
+    {
+      "id": "AC1-5",
+      "text": "the controller records in the stage receipt the sha256 of the FOUR contract files, of the TWO staged files and the Abaqus release/precision/compiler identification.",
+      "classification": "NOT_REACHED",
+      "evidence": "No stage receipt was produced; the job aborted before any controller post-processing. The values are independently verifiable (four contract digests, .for=92D1A3EC..., .inp=64450983..., Abaqus 2023 build 2022_09_28-20.11.55 183150, ifort 2021.13.0) but are not recorded in a receipt, which does not exist."
+    }
+  ],
+  "acceptance_summary": {
+    "PASS": 2,
+    "FAIL": 1,
+    "NOT_REACHED": 2,
+    "NOT_TESTED": 0,
+    "failed_ids": ["AC1-1"]
+  },
+  "failure_mechanism": {
+    "classification": "d_other",
+    "classification_label": "fail-open defect in the presence probe IRCPT_PRESENT of the experimental UEL, triggered by the contractually required absence of the stage-2 receipt token",
+    "is_missing_staged_input_manifest": false,
+    "is_path_resolution_defect": false,
+    "is_runtime_contract_violation": false,
+    "rejection_reasons": {
+      "a_missing_staged_input_manifest": "cb_hold_receipt_v2.manifest is not a staged input - it is the stage-2 publication token, and stage 1 requires it to be absent. Every required staged input is present and digest-verified.",
+      "b_path_resolution_defect": "GETOUTDIR resolved the correct directory; the descriptor and authorisation were opened successfully from the same path. The reported path is the intended path.",
+      "c_runtime_contract_violation": "The controller honoured the contract: the four contract files are present with exactly the reserved sha256 values."
+    },
+    "chain": [
+      "run dir contains no cb_hold_receipt_v2.manifest (correct by contract for stage 1)",
+      "UEXTERNALDB LOP=0 ran IAUTH_MODE which authenticated successfully",
+      "RL_MODE=1 (FRESH) so IRCPT_PRESENT(0) was called",
+      "IRCPT_PRESENT built GETOUTDIR//'/cb_hold_receipt_v2.manifest' and executed OPEN(UNIT=94, STATUS='OLD', IOSTAT=IOS)",
+      "the file does not exist and the Intel runtime aborted (forrtl severe 29 -> abort -> signal 6) instead of returning non-zero IOS",
+      "the IF (IOS .EQ. 0) guard never ran; IRCPT_PRESENT never returned 0; RL_STAGE never advanced to 1; no UEL evaluation occurred"
+    ]
+  },
+  "controllers_and_inputs": {
+    "contract_files_deployed_and_recorded": {
+      "cb_exec_mode_v3.txt": {"deployed": "0F94D7B0A95F4852BEBA0230A30A8591BDD5139AD9111F277532E542511970BB", "recorded": "0F94D7B0A95F4852BEBA0230A30A8591BDD5139AD9111F277532E542511970BB", "match": true},
+      "cb_exec_mode_v3.sha256": {"deployed": "5D18E290A27A96E7EC2C7A92D3C11EE8F40ED5B4F2600737935C917221376F6A", "recorded": "5D18E290A27A96E7EC2C7A92D3C11EE8F40ED5B4F2600737935C917221376F6A", "match": true},
+      "cb_attempt_auth_v1.txt": {"deployed": "9346B43F1C7543AFC921D29AF678396858BD008DE40B63F8A0F40898B7A0D546", "recorded": "9346B43F1C7543AFC921D29AF678396858BD008DE40B63F8A0F40898B7A0D546", "match": true},
+      "cb_attempt_auth_v1.sha256": {"deployed": "7921D16D5A25215987927AE7901061EA4376F6A6AC9DDBF475348EBBBE211140", "recorded": "7921D16D5A25215987927AE7901061EA4376F6A6AC9DDBF475348EBBBE211140", "match": true}
+    },
+    "launched_deck": {"sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E", "recorded": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E", "match": true},
+    "launch_manifest_v2": {"path": "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V2.json", "sha256": "D13321FFDC47724E5715760B10DF168F45CD31ACAE2AAD89786075E64D17F049", "deployed_sha256": "D13321FFDC47724E5715760B10DF168F45CD31ACAE2AAD89786075E64D17F049", "match": true},
+    "pbs_script_sha256": "AAAA42AB98C9DCEAFA9297BEF507BF9FB6B9B6E4B5B23A97384A7481250C15A2",
+    "submission_receipt": "results/validation/case3_orchestration/agent3_stage1_integration_v3/deployment_20261215/STAGE1_SUBMISSION_RECEIPT_ORCH59.json",
+    "attempt_id": "A6Q-V4-ATTEMPT-0001",
+    "authorization_id": "A6Q-V4-AUTHORIZATION-0001",
+    "stage1_pbs_allowance_remaining": 0
+  },
+  "uel_identity": {
+    "deployed_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "deployed_bytes": 115132,
+    "deployed_lines": 3220,
+    "variant": "RC03_V4_BASE_EXPERIMENTAL",
+    "identity_label": "RC03_V4_EXPERIMENTAL_IDENTITY__SINGLE_IDENTITY_FOR_ALL_FOUR_STAGES__UNCHANGED",
+    "status": "EXPERIMENTAL_CANDIDATE__OFFLINE_TESTED__NOT_QUALIFIED_FOR_EXECUTION",
+    "is_exp_v1": false,
+    "exp_v1_output": {
+      "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/restart_variant_rc03_v4_exp_obstacle_v1/f42_mixed_uel_operative_damage_obstacle_exp_v1.for",
+      "sha256": "AB5267E10D46B7BB35705BF78BA1D6149C68EEBB69D465E79B75C52D4D523832",
+      "bytes": 170035,
+      "lines": 4649,
+      "identity_label": "RC03_OPERATIVE_DAMAGE_OBSTACLE_EXP_V1",
+      "patch_count": 30,
+      "receipt_literal": "cb_hold_receipt_v3.manifest"
+    },
+    "deployed_receipt_literal": "cb_hold_receipt_v2.manifest",
+    "frozen_production_uel": {
+      "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "bytes": 29722,
+      "status": "FROZEN_PRODUCTION__UNMODIFIED__NOT_SUBSTITUTED"
+    },
+    "identity_source_record": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_IRR_EXP_OBSTACLE_V1/A6_IRR_EXP_OBSTACLE_V1_SOURCE_IDENTITY.json",
+    "anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "modified_by_this_forensics": false
+  },
+  "environment": {
+    "abaqus_version": "2023",
+    "abaqus_build": "2022_09_28-20.11.55 183150",
+    "abaqus_release_id": "6.23-1",
+    "compiler": "Intel ifort 2021.13.0 (Intel 2024.2 toolchain)",
+    "linker": "GNU ld 2.30-128.el8_10",
+    "modules": "gcc/11.4.0:tbb/.latest:compiler-rt/.latest:compiler/.latest:ifort/.latest:intel/2024.2.0:abaqus/2023"
+  },
+  "unresolved": [
+    "Why the Intel runtime aborted despite IOSTAT=IOS on OPEN(UNIT=94, STATUS='OLD'). No local reproducer was run and no further PBS work was done.",
+    "Whether ABAQUS/Standard's IO layer promotes the Fortran open error before returning to the user IOSTAT; the callstack shows for__io_return directly under for_open with ircpt_present as the user frame.",
+    "Whether any offline test covers IRCPT_PRESENT with an absent file. Repository searches found no test references; the .for files are not indexed by the grep tool (verified by negative control), so findstr was used.",
+    "Stage-1 PBS allowance is exhausted; any re-run needs new authorisation and is out of scope.",
+    "AC1-3 and AC1-5 cannot be evaluated without a completed run and a controller stage receipt."
+  ],
+  "constraints_honoured": {
+    "new_pbs_submissions": 0,
+    "retries": 0,
+    "qdel_or_qmove": 0,
+    "remote_modifications": 0,
+    "artifacts_preserved": true,
+    "touched_jobs_1424916_H15_HOLD_AT_V3_F1852": false,
+    "exp_v1_rc03_v4_frozen_production_uel_modified": false,
+    "ssh_access": "guarded wrapper only (Invoke-GuardedSsh.ps1), read-only commands"
+  }
+}
