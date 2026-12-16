@@ -25,3 +25,7 @@ Updated same working PDF SHA-256: `3d4927a09d84bc4c44a05b902a159f7ee06995bce8ed8
 ## Third-pass build
 
 Working PDF SHA-256 `5d2070bb7f771b5bb3301e715110bf865d9026bb2ecc9b9033566ba73f8b39a4`; 82 A4 pages; latexmk exit 0. Final log search found no overfull boxes, undefined references or citations. MiKTeX reports user/administrator updates out of sync. The separate Case 1/2 plots, updated energy plot and residual panel were rendered and individually inspected; other pages have not all been re-inspected at high resolution. Earlier page audit entries describe prior builds and pagination.
+
+## Final-pass working build - verification incomplete
+
+The same working PDF SHA-256 `67bb1a384c7e9a5261936bccf920af1bba33243da601088cde3f71c19b755c8f`, 91 A4 pages, compiled with latexmk exit 0. Final log search found no overfull boxes, undefined references or citations; underfull boxes and the MiKTeX update warning remain. All 91 final pages were rendered at 80 dpi. Contact-sheet inspection covered the preceding 90-page build and selected changed pages; individual high-resolution inspection of all 91 final pages was not completed. Earlier per-page notes are for older pagination. Printed page 46 is no longer nearly empty and G0 figures precede section 4.5.

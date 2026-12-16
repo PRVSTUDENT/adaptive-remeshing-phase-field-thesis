@@ -32,3 +32,7 @@ Outstanding: authenticate the remaining adaptive-curve raw histories, verify all
 The C02-C06 source CSVs already documented here are plotted by `figures/generate_ch4_energy_histories.py`. The lower panel now computes elastic, fracture and total changes separately; current PDF figure SHA-256 `4f3493c07eac87a97b2280b49f3ed2e3736b954662b9689213deff4ca9c01599`.
 The Case 1 and 2 individual vector responses are generated from the same historical JSON bundle, preserving record order and the previously documented uncertainty about raw adaptive-curve reconciliation.
 The G0 residual comparison (`fig_g0_residual_comparison.pdf`, SHA-256 `a54e2f743e52b86a57d782f0d2d44759c4cc8a7fee57f6b6facdfa7b20ece9c9`) charts values previously reported in the thesis; it does not independently replay the numerical audit.
+
+## B45K retained but unqualified
+
+Read-only retrieval of `/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/attempts/c3b45k_riks_solve_v4_1429182.mmaster02/stage/C3_B45K_RIKS_SOLVE.dat`: remote and local SHA-256 `4c65b464335461b038d72408c410f768426f22700e1414c0805366c011a212d4`. `figures/extract_reference_curve.py` extracted 1896 printed reference-point rows in source order into `figures/case3_b45k_1429182_unqualified.csv` (SHA-256 `c6dd7c3fe568abca99383573f924fdbbfc86fac5a86fd17d740484f06385c7d4`). The last printed RP row agrees with Step-2 increment 1834 in the `.sta`; this is not yet a qualified reference and has not been added to the thesis comparison plots.

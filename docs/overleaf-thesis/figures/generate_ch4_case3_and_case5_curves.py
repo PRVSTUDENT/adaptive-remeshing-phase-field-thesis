@@ -56,7 +56,7 @@ def make_case3():
         metrics={row['cycle']:row for row in data['per_cycle_metrics']}
         x=metrics[cyc-1]['terminal_u2_mm']; y=metrics[cyc]['gate']['step1_reequilibration_rf2_kn']
         ax.scatter([x],[y],marker='x',s=55,linewidths=1.8,color='#a42124',zorder=8)
-        ax.annotate(label,(x,y),xytext=offset,textcoords='offset points',fontsize=8,
+        ax.annotate(label,(x,y),xytext=offset,textcoords='offset points',fontsize=9.5,
                     color='#9e2424',arrowprops={'arrowstyle':'-','color':'#9e2424','lw':.7})
     ax.axvline(.258518,color="#7f8c8d",ls=":",lw=1.0,label="Adaptive resume boundary")
     ax.set(xlim=(0,.295),ylim=(-.05,5.5),xlabel=r"Displacement $u_2$ (mm)",ylabel=r"Reaction magnitude $|R_2|$ (kN)")

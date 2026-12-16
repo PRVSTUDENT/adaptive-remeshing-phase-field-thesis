@@ -87,3 +87,7 @@ The previous 82-page rendering was inspected at contact-sheet scale for every pa
 | 79 | B.3. Secondary variants, detailed Case 1 telemetry, and run inventory                           | Repaginated; detailed visual review pending. |
 | 80 | 70 | Repaginated; detailed visual review pending. |
 | 81 | Bibliography                                                                                 71 | Repaginated; detailed visual review pending. |
+
+## Current final-pass status
+
+A complete per-page high-resolution visual audit of the 91-page current build remains pending. All pages were rendered; the previous build was inspected at contact-sheet scale, which cannot verify small annotations or clipping. Earlier page numbers in this file refer to earlier versions.
