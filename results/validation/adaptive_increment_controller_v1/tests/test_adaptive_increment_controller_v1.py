@@ -243,15 +243,16 @@ class TestAdaptiveIncrementControllerV1(unittest.TestCase):
         self.assertEqual(res["external_advances_accepted"], 0)
 
     def test_12_four_strategy_case1_comparison_and_artifacts(self) -> None:
-        comp = osh.run_four_strategy_comparison(self.base_state)
+        comp = osh.run_synthetic_controller_exercise(self.base_state)
+        self.assertEqual(comp["classification"], "SYNTHETIC_CONTROLLER_BENCHMARK_NOT_PHYSICAL_SOLVER_VALIDATION")
         strats = comp["strategies"]
-        # Original 5-step fails on excessive softening step without cutback; adaptive completes with fewer steps than B
+        # Synthetic harness verifies step sizing & rollback separation with remesh decoupled
         self.assertEqual(strats["Original_5_Advances"]["status"], "UNIFORM_ADVANCE_REJECTED")
         self.assertEqual(strats["Experiment_A_20_Advances"]["status"], "COMPLETED")
         self.assertEqual(strats["Experiment_B_50_Advances"]["status"], "COMPLETED")
         self.assertEqual(strats["Experiment_C_Convergence_Adaptive"]["status"], "COMPLETED")
         self.assertTrue(strats["Experiment_C_Convergence_Adaptive"]["target_reached"])
-        self.assertEqual(strats["Experiment_C_Convergence_Adaptive"]["remesh_cycles_accepted"], 1)
+        self.assertEqual(strats["Experiment_C_Convergence_Adaptive"]["remesh_cycles_accepted"], 0)
         self.assertLess(
             strats["Experiment_C_Convergence_Adaptive"]["external_advances_accepted"],
             strats["Experiment_B_50_Advances"]["external_advances_accepted"],

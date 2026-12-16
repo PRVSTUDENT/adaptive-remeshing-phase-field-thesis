@@ -405,8 +405,8 @@ def make_comparison_figure(comp: dict, out_png: Path) -> None:
 
     fig, axes = plt.subplots(1, 2, figsize=(12.2, 5.0))
     fig.suptitle(
-        "Case 1 Four-Strategy Comparison Over 0.001 mm Window ([0.00885, 0.00985] mm, Offline FE Harness)",
-        fontsize=11.5, fontweight="bold", y=0.98,
+        "SYNTHETIC Controller Exercise (NOT Physical Solver Validation): [0.00885, 0.00985] mm",
+        fontsize=11.0, fontweight="bold", y=0.98,
     )
     x = range(len(names))
     w = 0.36
@@ -444,29 +444,101 @@ def make_comparison_figure(comp: dict, out_png: Path) -> None:
     plt.close(fig)
 
 
+def make_physical_comparison_figure(phys_comp: dict, out_png: Path) -> None:
+    strats = phys_comp["strategies"]
+    keys = [
+        ("Original_5_Advances", "Original (5 unif)", "#7f8c8d", "-"),
+        ("Experiment_A_20_Advances", "Exp A (20 unif)", "#1b6ca8", "--"),
+        ("Experiment_B_50_Advances", "Exp B (50 unif)", "#2e9f6b", "-."),
+        ("Experiment_C_Convergence_Adaptive", "Exp C (Adaptive)", "#c0392b", "-"),
+    ]
+    fig, axes = plt.subplots(1, 2, figsize=(12.4, 5.1))
+    fig.suptitle(
+        "Genuine Unmodified Sparse Staggered Q4/T3 Case 1 Outcomes (Raw Solver, Zero Rescaling)",
+        fontsize=11.2, fontweight="bold", y=0.98,
+    )
+    for k, label, col, ls in keys:
+        traj = strats[k]["trajectory"]
+        us = [t["u_mm"] for t in traj if t.get("rf2_kN") is not None]
+        fs = [t["rf2_kN"] for t in traj if t.get("rf2_kN") is not None]
+        if us:
+            axes[0].plot(us, fs, marker="o", ms=3.5, lw=1.6, color=col, ls=ls, label=f"{label}: {strats[k]['status']}")
+    axes[0].axhline(0.0, color="#aaaaaa", lw=0.7)
+    axes[0].set_xlabel("Top Displacement u2 [mm]")
+    axes[0].set_ylabel("Raw Reaction Force RF2 [kN]")
+    axes[0].set_title("(a) Accepted Unmodified RF2(u2) Trajectory", fontsize=10.0, fontweight="bold")
+    axes[0].grid(True, ls="--", alpha=0.4)
+    axes[0].legend(fontsize=7.6)
+
+    names = [lbl.replace(" (", "\n(") for _, lbl, _, _ in keys]
+    ext_acc = [strats[k]["external_advances_accepted"] for k, _, _, _ in keys]
+    att_trials = [strats[k]["attempted_load_trials"] for k, _, _, _ in keys]
+    x = range(len(keys))
+    w = 0.36
+    b1 = axes[1].bar([i - w / 2 for i in x], ext_acc, width=w, color="#1b6ca8", label="Accepted External Advances")
+    b2 = axes[1].bar([i + w / 2 for i in x], att_trials, width=w, color="#d9822b", label="Attempted Load Trials (Incl. Rejected)")
+    short_status = {
+        "UNIFORM_ADVANCE_REJECTED": "REJECTED\n(uniform step 1)",
+        "MIN_INCREMENT_EXHAUSTED": "MIN_INC\nEXHAUSTED",
+        "TARGET_REACHED": "TARGET\nREACHED",
+    }
+    ymax = max(max(ext_acc), max(att_trials), 5)
+    for i, (k, _, _, _) in enumerate(keys):
+        st = strats[k]["status"]
+        lbl = short_status.get(st, st.replace("_", "\n"))
+        axes[1].text(
+            i,
+            max(ext_acc[i], att_trials[i]) + 1.5,
+            f"{lbl}\nd_max={strats[k]['final_d_max']:.3f}",
+            ha="center",
+            va="bottom",
+            fontsize=7.3,
+            linespacing=1.15,
+        )
+    axes[1].set_xticks(list(x))
+    axes[1].set_xticklabels(names)
+    axes[1].set_ylabel("Count")
+    axes[1].set_title("(b) Accepted vs Attempted Work & Terminal Status", fontsize=10.0, fontweight="bold")
+    axes[1].set_ylim(0, ymax * 1.48)
+    axes[1].grid(axis="y", ls="--", alpha=0.4)
+    axes[1].legend(fontsize=7.8, loc="upper left")
+
+    plt.tight_layout(rect=[0, 0, 1, 0.94])
+    fig.savefig(out_png, dpi=180)
+    plt.close(fig)
+
+
 def main() -> int:
     base_state = osh.load_case1_base_state(u0_mm=0.008850)
-    comp = osh.run_four_strategy_comparison(base_state)
+    synth_comp = osh.run_synthetic_controller_exercise(base_state)
     comp_json = THIS_DIR / "FOUR_STRATEGY_OFFLINE_COMPARISON.json"
-    comp_json.write_text(json.dumps(comp, indent=2) + "\n", encoding="utf-8")
+    comp_json.write_text(json.dumps(synth_comp, indent=2) + "\n", encoding="utf-8")
+    synth_json = THIS_DIR / "SYNTHETIC_FOUR_STRATEGY_CONTROLLER_EXERCISE.json"
+    synth_json.write_text(json.dumps(synth_comp, indent=2) + "\n", encoding="utf-8")
+
+    phys_comp = osh.run_real_physical_case1_comparison()
+    phys_json = THIS_DIR / "PHYSICAL_FOUR_STRATEGY_CASE1_COMPARISON.json"
+    phys_json.write_text(json.dumps(phys_comp, indent=2) + "\n", encoding="utf-8")
 
     rb = collect_rollback_evidence(base_state)
     rb_json = THIS_DIR / "ROLLBACK_INTEGRITY_EVIDENCE.json"
     rb_json.write_text(json.dumps(rb, indent=2) + "\n", encoding="utf-8")
 
     fig_p = THIS_DIR / "fig_adaptive_inc_four_strategy_comparison.png"
-    make_comparison_figure(comp, fig_p)
+    make_comparison_figure(synth_comp, fig_p)
+    fig_phys = THIS_DIR / "fig_physical_case1_four_strategy_raw.png"
+    make_physical_comparison_figure(phys_comp, fig_phys)
 
     manifest_paths = generate_proposed_manifests()
 
-    # Run unittest suite programmatically and capture measured result counts
+    # Run BOTH V1 and R1 adversarial unittest suites programmatically
     loader = unittest.TestLoader()
     suite = loader.discover(str(THIS_DIR / "tests"), pattern="test_*.py")
     runner = unittest.TextTestRunner(verbosity=2)
     res = runner.run(suite)
     assert res.wasSuccessful(), "Unit tests did not all pass!"
     test_rep = {
-        "schema": "METHOD_C_ADAPTIVE_INC_REGRESSION_REPORT_V1",
+        "schema": "METHOD_C_ADAPTIVE_INC_REGRESSION_REPORT_V1_R1",
         "tests_run": res.testsRun,
         "failures": len(res.failures),
         "errors": len(res.errors),
@@ -480,14 +552,19 @@ def main() -> int:
         THIS_DIR / "CAPABILITY_AND_GAP_INVENTORY.json",
         THIS_DIR / "CAPABILITY_AND_GAP_INVENTORY.md",
         THIS_DIR / "MATHEMATICAL_ALGORITHM_SPECIFICATION.md",
+        THIS_DIR / "RC03_NATIVE_RESTART_DEPENDENCY_NOTE.md",
         THIS_DIR / "adaptive_increment_controller.py",
         THIS_DIR / "offline_solver_harness.py",
         THIS_DIR / "generate_deliverables_and_evidence.py",
         THIS_DIR / "tests/test_adaptive_increment_controller_v1.py",
+        THIS_DIR / "tests/test_adaptive_increment_controller_v1_r1_adversarial.py",
         comp_json,
+        synth_json,
+        phys_json,
         rb_json,
         test_json,
         fig_p,
+        fig_phys,
         *manifest_paths,
     ]
     hashes = {
@@ -495,8 +572,8 @@ def main() -> int:
         for p in tracked
     }
     hash_json = THIS_DIR / "ARTIFACT_HASHES_SHA256.json"
-    hash_json.write_text(json.dumps({"schema": "METHOD_C_ADAPTIVE_INC_HASHES_V1", "files": hashes}, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"comparison": comp["strategies"], "all_rollbacks_bit_exact": rb["all_rollbacks_bit_exact"], "tests": test_rep, "file_count": len(hashes)}, indent=2))
+    hash_json.write_text(json.dumps({"schema": "METHOD_C_ADAPTIVE_INC_HASHES_V1_R1", "files": hashes}, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"physical": {k: v["status"] for k, v in phys_comp["strategies"].items()}, "synthetic": {k: v["status"] for k, v in synth_comp["strategies"].items()}, "all_rollbacks_bit_exact": rb["all_rollbacks_bit_exact"], "tests": test_rep, "file_count": len(hashes)}, indent=2))
     return 0
 
 

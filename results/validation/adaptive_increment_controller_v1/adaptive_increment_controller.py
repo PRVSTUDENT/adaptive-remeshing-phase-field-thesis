@@ -11,7 +11,9 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import struct
 import sys
+import time
 from typing import Any, Callable, Dict, List, Optional, Protocol, Sequence, Tuple
 
 THIS_DIR = Path(__file__).resolve().parent
@@ -37,13 +39,19 @@ F1852_DAMAGE_TRIGGER_MAX_D = 0.50
 NATIVE_ROLLBACK_STATUS = "UNQUALIFIED_PENDING_EXP5R1_RC03_NATIVE_RESTART_PARITY"
 
 
-def _canon_float(v: float) -> str:
+def _float_bits_hex(v: float) -> str:
+    """Serialize IEEE-754 double bit pattern exactly without collapsing -0.0 and +0.0."""
     fv = float(v)
     if not math.isfinite(fv):
         return f"NONFINITE:{fv!r}"
-    if fv == 0.0:
-        fv = 0.0
-    return fv.hex()
+    return struct.pack(">d", fv).hex()
+
+
+def expected_gp_keys(mesh: "MeshModel") -> set[Tuple[int, int]]:
+    """Return the exact active Gauss-point keyset (4 per Q4, 1 per T3)."""
+    keys = {(int(eid), g) for eid in mesh.quads for g in (1, 2, 3, 4)}
+    keys.update((int(eid), 1) for eid in mesh.tris)
+    return keys
 
 
 @dataclass
@@ -135,37 +143,49 @@ class CommittedState:
         )
 
     def fingerprint(self) -> str:
-        """Exact SHA-256 over committed state arrays, energies, reactions, and mesh topology."""
+        """Complete deterministic SHA-256 over all mesh geometry/topology/MPCs, fields, history, and IEEE-754 float bits."""
         h = hashlib.sha256()
         meta = [
             self.ext_step,
             self.remesh_cycle,
-            _canon_float(self.u_ext_mm),
-            _canon_float(self.rf2_kN),
-            _canon_float(self.rf2_top_kN),
-            _canon_float(self.rf2_bot_kN),
-            _canon_float(self.e_elastic_kNmm),
-            _canon_float(self.e_fracture_kNmm),
+            _float_bits_hex(self.u_ext_mm),
+            _float_bits_hex(self.rf2_kN),
+            _float_bits_hex(self.rf2_top_kN),
+            _float_bits_hex(self.rf2_bot_kN),
+            _float_bits_hex(self.e_elastic_kNmm),
+            _float_bits_hex(self.e_fracture_kNmm),
             self.cumulative_internal_incs,
             self.cumulative_internal_iters,
             self.cumulative_internal_cutbacks,
-            sorted(self.mesh.nodes),
+            sorted(int(x) for x in self.mesh.n_top),
+            sorted(int(x) for x in self.mesh.n_bottom),
+            sorted(int(x) for x in self.mesh.n_pin),
+            None if self.mesh.slit_y is None else _float_bits_hex(self.mesh.slit_y),
+            None if self.mesh.slit_a0 is None else _float_bits_hex(self.mesh.slit_a0),
             [(eid, self.mesh.quads[eid]) for eid in sorted(self.mesh.quads)],
             [(eid, self.mesh.tris[eid]) for eid in sorted(self.mesh.tris)],
             [(eid, self.mesh.elem_levels.get(eid, 0)) for eid in sorted(self.mesh.elem_levels)],
+            [(int(k), [int(v[0]), str(v[1]), int(v[2])]) for k, v in sorted(self.mesh.parent_map.items())],
+            [
+                [int(t[0]), int(t[1]), int(t[2]), [int(d) for d in t[3]]] if len(t) == 4
+                else [int(t[0]), int(t[1]), int(t[2]), [1, 2, 3]]
+                for t in self.mesh.hanging_ties
+            ],
         ]
         h.update(json.dumps(meta, separators=(",", ":")).encode("utf-8"))
         for nid in sorted(self.mesh.nodes):
+            x, y = self.mesh.nodes[nid]
             u1, u2 = self.u_disp[nid]
             row = (
-                f"{nid}:{_canon_float(u1)}:{_canon_float(u2)}:"
-                f"{_canon_float(self.d_node[nid])}:{_canon_float(self.d_lb[nid])}:{_canon_float(self.d_ub[nid])};"
+                f"{nid}:{_float_bits_hex(x)}:{_float_bits_hex(y)}:"
+                f"{_float_bits_hex(u1)}:{_float_bits_hex(u2)}:"
+                f"{_float_bits_hex(self.d_node[nid])}:{_float_bits_hex(self.d_lb[nid])}:{_float_bits_hex(self.d_ub[nid])};"
             )
             h.update(row.encode("utf-8"))
         for eid in sorted(list(self.mesh.quads) + list(self.mesh.tris)):
-            h.update(f"E{eid}:{_canon_float(self.d_elem[eid])};".encode("utf-8"))
+            h.update(f"E{eid}:{_float_bits_hex(self.d_elem[eid])};".encode("utf-8"))
         for (eid, gp) in sorted(self.gp_h):
-            h.update(f"H{eid}.{gp}:{_canon_float(self.gp_h[(eid, gp)])};".encode("utf-8"))
+            h.update(f"H{eid}.{gp}:{_float_bits_hex(self.gp_h[(eid, gp)])};".encode("utf-8"))
         return h.hexdigest().upper()
 
 
@@ -189,7 +209,15 @@ class TrialStepResult:
     internal_increments: int
     internal_iters: int
     internal_cutbacks: int
+    max_internal_iters_per_inc: Optional[int] = None
     failure_reason: Optional[str] = None
+
+    def resolved_max_iters_per_inc(self) -> int:
+        if self.max_internal_iters_per_inc is not None:
+            return int(self.max_internal_iters_per_inc)
+        if int(self.internal_increments) <= 1:
+            return int(self.internal_iters)
+        return int(math.ceil(int(self.internal_iters) / int(self.internal_increments)))
 
 
 class SolverBackend(Protocol):
@@ -227,26 +255,72 @@ class ControllerConfig:
     remesh_halo_rings: int = 1
     allowed_max_level: int = 2
     rollback_on_rejected_remesh: bool = True
+    max_remesh_rejections: Optional[int] = None
     require_native_rollback: bool = False
     native_parity_certificate: Optional[Dict[str, Any]] = None
+    expected_uel_sha256: Optional[str] = None
+    expected_inp_sha256: Optional[str] = None
+    expected_donor_sha256: Optional[str] = None
+
+    def validate(self) -> None:
+        nums = (
+            self.du_init, self.du_min, self.du_max,
+            self.grow_factor, self.shrink_factor, self.cutback_factor,
+            self.easy_dd_max, self.tight_dd_min,
+            self.remesh_trigger_max_d, self.remesh_d_thresh, self.remesh_h_frac_thresh,
+        )
+        if not all(math.isfinite(float(x)) for x in nums):
+            raise ValueError("NONFINITE_CONTROLLER_CONFIG")
+        if self.du_min <= 0.0 or self.du_init < self.du_min - 1e-15 or self.du_max < self.du_init - 1e-15:
+            raise ValueError("INVALID_STEP_BOUNDS_CONFIG")
+        if not (0.0 < self.shrink_factor < 1.0) or not (0.0 < self.cutback_factor < 1.0) or self.grow_factor < 1.0:
+            raise ValueError("INVALID_ADAPTATION_FACTORS_CONFIG")
+        if self.easy_streak_required < 1 or self.max_external_steps < 1 or self.max_consecutive_rejections < 1:
+            raise ValueError("INVALID_DISCRETE_LIMITS_CONFIG")
+
+
+def _is_sha256_hex(s: Any) -> bool:
+    return isinstance(s, str) and len(s) == 64 and all(c in "0123456789abcdefABCDEF" for c in s)
 
 
 def verify_native_rollback_qualification(
     require_native_rollback: bool,
     parity_certificate: Optional[Dict[str, Any]],
+    expected_uel_sha256: Optional[str] = None,
+    expected_inp_sha256: Optional[str] = None,
+    expected_donor_sha256: Optional[str] = None,
 ) -> Tuple[bool, str]:
-    """Fail-closed check for cross-run Abaqus checkpoint restoration qualification."""
+    """Fail-closed check for cross-run Abaqus checkpoint restoration qualification (GAP-05 hardened)."""
     if not require_native_rollback:
         return True, f"PYTHON_TRANSACTIONAL_ROLLBACK_ACTIVE__NATIVE_STATUS={NATIVE_ROLLBACK_STATUS}"
-    if (
-        isinstance(parity_certificate, dict)
-        and parity_certificate.get("native_restart_verified") is True
-        and parity_certificate.get("restart_parity") == "PASS"
-        and isinstance(parity_certificate.get("evidence_sha256"), str)
-        and len(parity_certificate["evidence_sha256"]) == 64
-    ):
-        return True, "AUTHENTICATED_NATIVE_RESTART_PARITY_VERIFIED"
-    return False, f"NATIVE_ROLLBACK_UNQUALIFIED: {NATIVE_ROLLBACK_STATUS}"
+    if not isinstance(parity_certificate, dict):
+        return False, f"NATIVE_ROLLBACK_UNQUALIFIED: {NATIVE_ROLLBACK_STATUS}"
+    if parity_certificate.get("rc03_review_decision") != "APPROVE":
+        return False, f"NATIVE_ROLLBACK_UNQUALIFIED: MISSING_RC03_APPROVE ({NATIVE_ROLLBACK_STATUS})"
+    if parity_certificate.get("native_restart_verified") is not True or parity_certificate.get("restart_parity") != "PASS":
+        return False, f"NATIVE_ROLLBACK_UNQUALIFIED: RESTART_PARITY_NOT_PASS ({NATIVE_ROLLBACK_STATUS})"
+    ev_sha = parity_certificate.get("evidence_sha256")
+    ev_path_raw = parity_certificate.get("evidence_path")
+    uel_sha = parity_certificate.get("uel_sha256")
+    inp_sha = parity_certificate.get("inp_sha256")
+    donor_sha = parity_certificate.get("donor_sha256")
+    if not (_is_sha256_hex(ev_sha) and _is_sha256_hex(uel_sha) and _is_sha256_hex(inp_sha) and _is_sha256_hex(donor_sha)):
+        return False, f"NATIVE_ROLLBACK_UNQUALIFIED: INVALID_PROVENANCE_SHA256 ({NATIVE_ROLLBACK_STATUS})"
+    if expected_uel_sha256 and str(uel_sha).upper() != expected_uel_sha256.upper():
+        return False, "NATIVE_ROLLBACK_UNQUALIFIED: UEL_SHA256_MISMATCH"
+    if expected_inp_sha256 and str(inp_sha).upper() != expected_inp_sha256.upper():
+        return False, "NATIVE_ROLLBACK_UNQUALIFIED: INP_SHA256_MISMATCH"
+    if expected_donor_sha256 and str(donor_sha).upper() != expected_donor_sha256.upper():
+        return False, "NATIVE_ROLLBACK_UNQUALIFIED: DONOR_SHA256_MISMATCH"
+    if not isinstance(ev_path_raw, str) or not ev_path_raw:
+        return False, "NATIVE_ROLLBACK_UNQUALIFIED: MISSING_EVIDENCE_PATH"
+    ev_path = Path(ev_path_raw)
+    if not ev_path.is_file():
+        return False, "NATIVE_ROLLBACK_UNQUALIFIED: EVIDENCE_FILE_NOT_FOUND"
+    actual_sha = hashlib.sha256(ev_path.read_bytes()).hexdigest().upper()
+    if actual_sha != str(ev_sha).upper():
+        return False, "NATIVE_ROLLBACK_UNQUALIFIED: EVIDENCE_SHA256_MISMATCH"
+    return True, "AUTHENTICATED_NATIVE_RESTART_PARITY_VERIFIED"
 
 
 def _all_trial_values_finite(trial: TrialStepResult, node_ids: Sequence[int], elem_ids: Sequence[int]) -> Tuple[bool, Optional[str]]:
@@ -289,6 +363,13 @@ def _check_damage_bounds_and_obstacle(
     max_d = max(d_node.values())
     min_lb_slack = min(d_node[n] - d_lb[n] for n in d_node)
     max_ub_excess = max(d_node[n] - d_ub[n] for n in d_node)
+    lb_ub_bad = any(
+        (not math.isfinite(d_lb[n])) or (not math.isfinite(d_ub[n]))
+        or d_lb[n] < -TOL_DAMAGE_BOUND or d_ub[n] > 1.0 + TOL_DAMAGE_BOUND or d_lb[n] > d_ub[n] + TOL_DAMAGE_BOUND
+        for n in d_node
+    )
+    if lb_ub_bad:
+        reasons.append("INVALID_OBSTACLE_BOUNDS")
     if min_d < -TOL_DAMAGE_BOUND or max_d > 1.0 + TOL_DAMAGE_BOUND:
         reasons.append(f"DAMAGE_BOUNDS_VIOLATED:[{min_d:.3e},{max_d:.3e}]")
     if min_lb_slack < -TOL_IRREV or max_ub_excess > TOL_DAMAGE_BOUND:
@@ -304,8 +385,10 @@ def _check_damage_bounds_and_obstacle(
 def check_load_advance_admissibility(
     prev: CommittedState,
     trial: TrialStepResult,
+    u_requested_mm: Optional[float] = None,
+    u_target_mm: Optional[float] = None,
 ) -> Tuple[bool, Dict[str, Any], List[str]]:
-    """Evaluate convergence, equilibrium, bounds, pointwise irreversibility, history, and work-energy.
+    """Evaluate convergence, endpoint, equilibrium, bounds, pointwise irreversibility, history, and work-energy.
 
     Force/energy continuity (+/-5%) is NOT enforced across nonzero external displacement increments.
     """
@@ -321,16 +404,27 @@ def check_load_advance_admissibility(
         reasons.append(str(fin_err))
         return False, {}, reasons
 
-    if set(trial.gp_h) != set(prev.gp_h):
+    if set(trial.gp_h) != expected_gp_keys(prev.mesh) or set(trial.gp_h) != set(prev.gp_h):
         reasons.append("GP_KEYSET_MISMATCH")
         return False, {}, reasons
 
-    if trial.mech_free_res_kN > TOL_MECH_KN:
+    if trial.u_ext_mm <= prev.u_ext_mm + 1.0e-15:
+        reasons.append(f"NON_ADVANCING_LOAD:prev={prev.u_ext_mm:.9f},trial={trial.u_ext_mm:.9f}")
+    if u_requested_mm is not None and abs(trial.u_ext_mm - u_requested_mm) > 1.0e-12:
+        reasons.append(f"LOAD_ENDPOINT_MISMATCH:requested={u_requested_mm:.9f},trial={trial.u_ext_mm:.9f}")
+    if u_target_mm is not None and trial.u_ext_mm > u_target_mm + 1.0e-12:
+        reasons.append(f"LOAD_TARGET_OVERSHOOT:target={u_target_mm:.9f},trial={trial.u_ext_mm:.9f}")
+
+    if trial.mech_free_res_kN < 0.0:
+        reasons.append(f"NEGATIVE_MECH_RESIDUAL:{trial.mech_free_res_kN:.3e}")
+    elif trial.mech_free_res_kN > TOL_MECH_KN:
         reasons.append(f"MECH_RESIDUAL_EXCEEDED:{trial.mech_free_res_kN:.3e}>{TOL_MECH_KN:.1e}")
     rf_balance = abs(trial.rf2_top_kN + trial.rf2_bot_kN)
     if rf_balance > TOL_GLOBAL_RF_KN:
         reasons.append(f"GLOBAL_RF_BALANCE_EXCEEDED:{rf_balance:.3e}>{TOL_GLOBAL_RF_KN:.1e}")
-    if trial.phase_kkt_res_kNmm > TOL_KKT_KNMM:
+    if trial.phase_kkt_res_kNmm < 0.0:
+        reasons.append(f"NEGATIVE_PHASE_KKT:{trial.phase_kkt_res_kNmm:.3e}")
+    elif trial.phase_kkt_res_kNmm > TOL_KKT_KNMM:
         reasons.append(f"PHASE_KKT_EXCEEDED:{trial.phase_kkt_res_kNmm:.3e}>{TOL_KKT_KNMM:.1e}")
 
     b_reasons, b_metrics = _check_damage_bounds_and_obstacle(trial.d_node, prev.d_lb, prev.d_ub)
@@ -373,6 +467,7 @@ def check_load_advance_admissibility(
         "energy_balance_err_kNmm": float(energy_err),
         "internal_increments": int(trial.internal_increments),
         "internal_iters": int(trial.internal_iters),
+        "max_internal_iters_per_inc": int(trial.resolved_max_iters_per_inc()),
         "internal_cutbacks": int(trial.internal_cutbacks),
     }
     return len(reasons) == 0, metrics, reasons
@@ -386,8 +481,17 @@ def check_matched_load_remesh_admissibility(
 ) -> Tuple[bool, Dict[str, Any], List[str]]:
     """Enforce registered +/-5% force/energy continuity, equilibrium, continuum cert & irreversibility at held load."""
     reasons: List[str] = []
-    if cert_report.get("status") != "CERTIFIED" or abs(float(cert_report.get("certified_area_fraction", 0.0)) - 1.0) > 1e-12:
-        reasons.append(f"CONTINUUM_CERT_FAILED:{cert_report.get('status')}")
+    area_frac_raw = cert_report.get("certified_area_fraction", 0.0)
+    try:
+        area_frac = float(area_frac_raw)
+    except (TypeError, ValueError):
+        area_frac = float("nan")
+    if (
+        cert_report.get("status") != "CERTIFIED"
+        or (not math.isfinite(area_frac))
+        or abs(area_frac - 1.0) > 1e-12
+    ):
+        reasons.append(f"CONTINUUM_CERT_FAILED:{cert_report.get('status')}:{area_frac_raw}")
     if not re_eq.converged:
         reasons.append(re_eq.failure_reason or "RE_EQUILIBRATION_DID_NOT_CONVERGE")
         return False, {"continuum_cert": cert_report}, reasons
@@ -399,15 +503,23 @@ def check_matched_load_remesh_admissibility(
         reasons.append(str(fin_err))
         return False, {"continuum_cert": cert_report}, reasons
 
+    if set(re_eq.gp_h) != expected_gp_keys(transferred_state.mesh) or set(re_eq.gp_h) != set(transferred_state.gp_h):
+        reasons.append("REEQ_GP_KEYSET_MISMATCH")
+        return False, {"continuum_cert": cert_report}, reasons
+
     if abs(re_eq.u_ext_mm - donor.u_ext_mm) > 1.0e-12:
         reasons.append(f"MATCHED_LOAD_DRIFT:donor={donor.u_ext_mm:.9f},re_eq={re_eq.u_ext_mm:.9f}")
 
-    if re_eq.mech_free_res_kN > TOL_MECH_KN:
+    if re_eq.mech_free_res_kN < 0.0:
+        reasons.append(f"REEQ_NEGATIVE_MECH_RESIDUAL:{re_eq.mech_free_res_kN:.3e}")
+    elif re_eq.mech_free_res_kN > TOL_MECH_KN:
         reasons.append(f"REEQ_MECH_RESIDUAL_EXCEEDED:{re_eq.mech_free_res_kN:.3e}")
     rf_balance = abs(re_eq.rf2_top_kN + re_eq.rf2_bot_kN)
     if rf_balance > TOL_GLOBAL_RF_KN:
         reasons.append(f"REEQ_GLOBAL_RF_EXCEEDED:{rf_balance:.3e}")
-    if re_eq.phase_kkt_res_kNmm > TOL_KKT_KNMM:
+    if re_eq.phase_kkt_res_kNmm < 0.0:
+        reasons.append(f"REEQ_NEGATIVE_PHASE_KKT:{re_eq.phase_kkt_res_kNmm:.3e}")
+    elif re_eq.phase_kkt_res_kNmm > TOL_KKT_KNMM:
         reasons.append(f"REEQ_PHASE_KKT_EXCEEDED:{re_eq.phase_kkt_res_kNmm:.3e}")
 
     b_reasons, b_metrics = _check_damage_bounds_and_obstacle(re_eq.d_node, transferred_state.d_lb, transferred_state.d_ub)
@@ -430,13 +542,26 @@ def check_matched_load_remesh_admissibility(
         if abs(force_pct) > TOL_FORCE_CONTINUITY_PCT:
             reasons.append(f"FORCE_CONTINUITY_EXCEEDED:{force_pct:+.4f}%_gt_{TOL_FORCE_CONTINUITY_PCT}%")
 
-    # Matched-load energy continuity <= 5% (elastic & fracture)
-    el_pct = ((re_eq.e_elastic_kNmm - donor.e_elastic_kNmm) / donor.e_elastic_kNmm * 100.0) if abs(donor.e_elastic_kNmm) > 1.0e-12 else 0.0
-    fr_pct = ((re_eq.e_fracture_kNmm - donor.e_fracture_kNmm) / donor.e_fracture_kNmm * 100.0) if abs(donor.e_fracture_kNmm) > 1.0e-12 else 0.0
-    if abs(el_pct) > TOL_ENERGY_CONTINUITY_PCT:
-        reasons.append(f"ELASTIC_ENERGY_CONTINUITY_EXCEEDED:{el_pct:+.4f}%")
-    if abs(fr_pct) > TOL_ENERGY_CONTINUITY_PCT:
-        reasons.append(f"FRACTURE_ENERGY_CONTINUITY_EXCEEDED:{fr_pct:+.4f}%")
+    # Matched-load energy continuity <= 5% (with fail-closed near-zero donor criterion GAP-07)
+    if abs(donor.e_elastic_kNmm) <= 1.0e-12:
+        el_abs = abs(re_eq.e_elastic_kNmm - donor.e_elastic_kNmm)
+        el_pct = 0.0 if el_abs <= TOL_ENERGY_BALANCE_KNMM else float("inf")
+        if el_abs > TOL_ENERGY_BALANCE_KNMM:
+            reasons.append(f"NEAR_ZERO_ELASTIC_ENERGY_JUMP:{el_abs:.3e}>{TOL_ENERGY_BALANCE_KNMM:.1e}")
+    else:
+        el_pct = (re_eq.e_elastic_kNmm - donor.e_elastic_kNmm) / donor.e_elastic_kNmm * 100.0
+        if abs(el_pct) > TOL_ENERGY_CONTINUITY_PCT:
+            reasons.append(f"ELASTIC_ENERGY_CONTINUITY_EXCEEDED:{el_pct:+.4f}%")
+
+    if abs(donor.e_fracture_kNmm) <= 1.0e-12:
+        fr_abs = abs(re_eq.e_fracture_kNmm - donor.e_fracture_kNmm)
+        fr_pct = 0.0 if fr_abs <= TOL_ENERGY_BALANCE_KNMM else float("inf")
+        if fr_abs > TOL_ENERGY_BALANCE_KNMM:
+            reasons.append(f"NEAR_ZERO_FRACTURE_ENERGY_JUMP:{fr_abs:.3e}>{TOL_ENERGY_BALANCE_KNMM:.1e}")
+    else:
+        fr_pct = (re_eq.e_fracture_kNmm - donor.e_fracture_kNmm) / donor.e_fracture_kNmm * 100.0
+        if abs(fr_pct) > TOL_ENERGY_CONTINUITY_PCT:
+            reasons.append(f"FRACTURE_ENERGY_CONTINUITY_EXCEEDED:{fr_pct:+.4f}%")
 
     metrics = {
         **b_metrics,
@@ -559,26 +684,29 @@ class AdaptiveIncrementController:
         if u_rem <= self.cfg.du_min + 1.0e-15:
             return min(du_curr, u_rem)
         du = min(du_curr, u_rem, self.cfg.du_max)
+        rem_after = u_rem - du
+        if abs(rem_after) <= 1.0e-12:
+            return u_rem
         # Avoid leaving a tiny sub-minimum tail when two balanced steps can finish >= du_min
-        if 0.0 < (u_rem - du) < (self.cfg.du_min - 1.0e-12) and u_rem >= 2.0 * self.cfg.du_min - 1.0e-12:
+        if 1.0e-12 < rem_after < (self.cfg.du_min - 1.0e-12) and u_rem >= 2.0 * self.cfg.du_min - 1.0e-12:
             du = max(self.cfg.du_min, 0.5 * u_rem)
         return du
 
     def _adapt_du_after_accept(self, du_used: float, trial: TrialStepResult, max_dd: float, easy_streak: int) -> Tuple[float, int]:
         if self.cfg.mode != "CONVERGENCE_ADAPTIVE":
             return du_used, 0
-        avg_or_peak_iters = trial.internal_iters / max(1, trial.internal_increments)
+        max_iters = trial.resolved_max_iters_per_inc()
         is_difficult = (
             trial.internal_cutbacks > 0
-            or avg_or_peak_iters >= self.cfg.tight_iters_min
-            or max_dd >= self.cfg.tight_dd_min
+            or max_iters > self.cfg.tight_iters_min
+            or max_dd > self.cfg.tight_dd_min
         )
         if is_difficult:
             du_next = max(self.cfg.du_min, du_used * self.cfg.shrink_factor)
             return du_next, 0
         is_easy = (
             trial.internal_cutbacks == 0
-            and avg_or_peak_iters <= self.cfg.easy_iters_max
+            and max_iters <= self.cfg.easy_iters_max
             and max_dd <= self.cfg.easy_dd_max
         )
         if is_easy:
@@ -617,8 +745,18 @@ class AdaptiveIncrementController:
         solver: SolverBackend,
     ) -> Dict[str, Any]:
         """Run transactional external adaptive loop until u_target_mm or fail-closed stop."""
+        t_wall0 = time.perf_counter()
+        t_cpu0 = time.process_time()
+        self.cfg.validate()
+        if (not math.isfinite(float(u_target_mm))) or float(u_target_mm) <= initial_state.u_ext_mm + 1.0e-12:
+            raise ValueError(f"INVALID_TARGET_U2:{u_target_mm!r}<=start:{initial_state.u_ext_mm!r}")
+
         ok_nat, nat_msg = verify_native_rollback_qualification(
-            self.cfg.require_native_rollback, self.cfg.native_parity_certificate
+            self.cfg.require_native_rollback,
+            self.cfg.native_parity_certificate,
+            expected_uel_sha256=self.cfg.expected_uel_sha256,
+            expected_inp_sha256=self.cfg.expected_inp_sha256,
+            expected_donor_sha256=self.cfg.expected_donor_sha256,
         )
         if not ok_nat:
             return {
@@ -630,6 +768,13 @@ class AdaptiveIncrementController:
                 "rejected_load_trials": 0,
                 "remesh_cycles_accepted": 0,
                 "remesh_cycles_rejected": 0,
+                "attempted_load_trials": 0,
+                "attempted_remesh_transitions": 0,
+                "attempted_internal_increments": 0,
+                "attempted_internal_iters": 0,
+                "attempted_internal_cutbacks": 0,
+                "wall_time_s": time.perf_counter() - t_wall0,
+                "cpu_time_s": time.process_time() - t_cpu0,
                 "rollback_events": [],
                 "history": [],
             }
@@ -643,6 +788,11 @@ class AdaptiveIncrementController:
         rejected_load_trials = 0
         remesh_accepted = 0
         remesh_rejected = 0
+        attempted_load_trials = 0
+        attempted_remesh_transitions = 0
+        attempted_internal_incs = 0
+        attempted_internal_iters = 0
+        attempted_internal_cutbacks = 0
         status = "RUNNING"
 
         while committed.u_ext_mm < u_target_mm - 1.0e-12:
@@ -657,8 +807,14 @@ class AdaptiveIncrementController:
 
             u_next = committed.u_ext_mm + du_try
             pre_hash = committed.fingerprint()
+            attempted_load_trials += 1
             trial = solver.solve_load_advance(committed.clone(), u_next)
-            admissible, metrics, reasons = check_load_advance_admissibility(committed, trial)
+            attempted_internal_incs += max(0, int(trial.internal_increments))
+            attempted_internal_iters += max(0, int(trial.internal_iters))
+            attempted_internal_cutbacks += max(0, int(trial.internal_cutbacks))
+            admissible, metrics, reasons = check_load_advance_admissibility(
+                committed, trial, u_requested_mm=u_next, u_target_mm=u_target_mm
+            )
             post_trial_hash = committed.fingerprint()
             assert post_trial_hash == pre_hash, "Committed state mutated during trial!"
 
@@ -711,18 +867,61 @@ class AdaptiveIncrementController:
             })
             du_curr, easy_streak = self._adapt_du_after_accept(du_try, trial, metrics["max_dd_pointwise"], easy_streak)
 
-            # Decoupled remeshing evaluated strictly from committed state S_{k+1}
-            want_remesh, prep, remesh_note = evaluate_causal_refinement_and_transfer(committed, self.cfg)
+            # Decoupled remeshing evaluated & prepared inside full transaction guard (GAP-06)
+            if self.cfg.max_remesh_rejections is not None and remesh_rejected >= self.cfg.max_remesh_rejections:
+                continue
+            pre_remesh_hash = committed.fingerprint()
+            want_remesh = False
+            prep = None
+            remesh_note = ""
+            prep_exc: Optional[str] = None
+            try:
+                want_remesh, prep, remesh_note = evaluate_causal_refinement_and_transfer(committed.clone(), self.cfg)
+            except Exception as exc:
+                prep_exc = f"REMESH_PREP_EXCEPTION:{type(exc).__name__}:{exc}"
+            post_prep_hash = committed.fingerprint()
+            assert post_prep_hash == pre_remesh_hash, "Pre-remesh committed state mutated during preparation!"
+
+            if prep_exc is not None:
+                attempted_remesh_transitions += 1
+                remesh_rejected += 1
+                rollback_events.append({
+                    "event_type": "REMESH_ROLLED_BACK",
+                    "at_ext_step": committed.ext_step,
+                    "u_ext_mm": committed.u_ext_mm,
+                    "reasons": [prep_exc],
+                    "pre_sha256": pre_remesh_hash,
+                    "post_rollback_sha256": post_prep_hash,
+                    "bit_exact_rollback": pre_remesh_hash == post_prep_hash,
+                })
+                history.append({
+                    "kind": "REMESH_AND_REEQ_REJECTED",
+                    "u_ext_mm": committed.u_ext_mm,
+                    "reasons": [prep_exc],
+                    "note": "Exception isolated in remesh preparation transaction",
+                })
+                if not self.cfg.rollback_on_rejected_remesh:
+                    status = "REMESH_GATE_FAILED"
+                    break
+                continue
+
             if want_remesh and prep is not None:
+                attempted_remesh_transitions += 1
                 transferred_state, cert_report, marked_eids = prep
-                pre_remesh_hash = committed.fingerprint()
-                re_eq = solver.solve_fixed_load_reequilibration(transferred_state.clone())
-                rm_ok, rm_metrics, rm_reasons = check_matched_load_remesh_admissibility(
-                    committed, transferred_state, re_eq, cert_report
-                )
+                try:
+                    re_eq = solver.solve_fixed_load_reequilibration(transferred_state.clone())
+                    attempted_internal_incs += max(0, int(re_eq.internal_increments))
+                    attempted_internal_iters += max(0, int(re_eq.internal_iters))
+                    attempted_internal_cutbacks += max(0, int(re_eq.internal_cutbacks))
+                    rm_ok, rm_metrics, rm_reasons = check_matched_load_remesh_admissibility(
+                        committed, transferred_state, re_eq, cert_report
+                    )
+                except Exception as exc:
+                    re_eq = None
+                    rm_ok, rm_metrics, rm_reasons = False, {}, [f"REEQ_SOLVER_EXCEPTION:{type(exc).__name__}:{exc}"]
                 post_rm_check_hash = committed.fingerprint()
                 assert post_rm_check_hash == pre_remesh_hash, "Pre-remesh committed state mutated!"
-                if rm_ok:
+                if rm_ok and re_eq is not None:
                     remesh_accepted += 1
                     committed = CommittedState(
                         ext_step=committed.ext_step,
@@ -791,6 +990,13 @@ class AdaptiveIncrementController:
             "cumulative_internal_increments": committed.cumulative_internal_incs - initial_state.cumulative_internal_incs,
             "cumulative_internal_iters": committed.cumulative_internal_iters - initial_state.cumulative_internal_iters,
             "cumulative_internal_cutbacks": committed.cumulative_internal_cutbacks - initial_state.cumulative_internal_cutbacks,
+            "attempted_load_trials": attempted_load_trials,
+            "attempted_remesh_transitions": attempted_remesh_transitions,
+            "attempted_internal_increments": attempted_internal_incs,
+            "attempted_internal_iters": attempted_internal_iters,
+            "attempted_internal_cutbacks": attempted_internal_cutbacks,
+            "wall_time_s": time.perf_counter() - t_wall0,
+            "cpu_time_s": time.process_time() - t_cpu0,
             "final_n_nodes": len(committed.mesh.nodes),
             "final_n_elems": len(committed.mesh.quads) + len(committed.mesh.tris),
             "committed_state_sha256": committed.fingerprint(),

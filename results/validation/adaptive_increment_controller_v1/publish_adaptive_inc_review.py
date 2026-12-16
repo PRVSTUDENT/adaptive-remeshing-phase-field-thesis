@@ -10,30 +10,34 @@ REPO_ROOT = Path(r"D:\Master thesis\Adaptive remeshing")
 OUT_DIR = REPO_ROOT / "results" / "validation" / "adaptive_increment_controller_v1"
 MANIFEST_DIR = REPO_ROOT / "models" / "pandey_kumar_mode1" / "336_method_c_adaptive_inc_exp_v1"
 DRAFT_PATH = Path(
-    r"C:\Users\pruth\.gemini\antigravity-cli\brain\c68035a0-28a0-48d2-8d91-20afbb6718b2\scratch\HND-C22R-ADAPTINC-20261216-002.request-draft.txt"
+    r"C:\Users\pruth\.gemini\antigravity-cli\brain\c68035a0-28a0-48d2-8d91-20afbb6718b2\scratch\HND-C22R-ADAPTINC-R1-20261216-001.request-draft.txt"
 )
 RULES_PATH = REPO_ROOT / ".agents" / "scripts" / "bridge_rules.txt"
 POLICY_PATH = REPO_ROOT / ".agents" / "scripts" / "bridge_research_policy.json"
 
-HND_ID = "HND-C22R-ADAPTINC-20261216-002"
-TASK_ID = "METHOD_C_ADAPTIVE_INCREMENT_CONTROLLER_EXPERIMENT_V1"
+HND_ID = "HND-C22R-ADAPTINC-R1-20261216-001"
+TASK_ID = "METHOD_C_ADAPTIVE_INCREMENT_CONTROLLER_EXPERIMENT_V1_R1"
 GOAL_ID = "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1"
-BRANCH = "exp/method-c-adaptive-increment-controller-v1"
+BRANCH = "exp/method-c-adaptive-increment-controller-v1-r1"
 GITHUB_BLOB_PREFIX = "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob"
 
 DELIVERABLE_PATHS = [
     "results/validation/adaptive_increment_controller_v1/CAPABILITY_AND_GAP_INVENTORY.json",
     "results/validation/adaptive_increment_controller_v1/CAPABILITY_AND_GAP_INVENTORY.md",
     "results/validation/adaptive_increment_controller_v1/MATHEMATICAL_ALGORITHM_SPECIFICATION.md",
+    "results/validation/adaptive_increment_controller_v1/RC03_NATIVE_RESTART_DEPENDENCY_NOTE.md",
     "results/validation/adaptive_increment_controller_v1/adaptive_increment_controller.py",
     "results/validation/adaptive_increment_controller_v1/offline_solver_harness.py",
     "results/validation/adaptive_increment_controller_v1/tests/test_adaptive_increment_controller_v1.py",
+    "results/validation/adaptive_increment_controller_v1/tests/test_adaptive_increment_controller_v1_r1_adversarial.py",
     "results/validation/adaptive_increment_controller_v1/generate_deliverables_and_evidence.py",
-    "results/validation/adaptive_increment_controller_v1/FOUR_STRATEGY_OFFLINE_COMPARISON.json",
+    "results/validation/adaptive_increment_controller_v1/SYNTHETIC_FOUR_STRATEGY_CONTROLLER_EXERCISE.json",
+    "results/validation/adaptive_increment_controller_v1/PHYSICAL_FOUR_STRATEGY_CASE1_COMPARISON.json",
     "results/validation/adaptive_increment_controller_v1/ROLLBACK_INTEGRITY_EVIDENCE.json",
     "results/validation/adaptive_increment_controller_v1/REGRESSION_TEST_REPORT.json",
     "results/validation/adaptive_increment_controller_v1/NATIVE_EXPERIMENTAL_CAMPAIGN_SUMMARY.json",
     "results/validation/adaptive_increment_controller_v1/fig_adaptive_inc_four_strategy_comparison.png",
+    "results/validation/adaptive_increment_controller_v1/fig_physical_case1_four_strategy_raw.png",
     "results/validation/adaptive_increment_controller_v1/ARTIFACT_HASHES_SHA256.json",
     "results/validation/adaptive_increment_controller_v1/publish_adaptive_inc_review.py",
     "models/pandey_kumar_mode1/336_method_c_adaptive_inc_exp_v1/M1_EXP_C1_INC_ORIG_5_MANIFEST.json",
@@ -67,7 +71,8 @@ def main() -> int:
         ["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"], text=True
     ).strip()
 
-    comp = json.loads((OUT_DIR / "FOUR_STRATEGY_OFFLINE_COMPARISON.json").read_text(encoding="utf-8"))
+    synth_comp = json.loads((OUT_DIR / "SYNTHETIC_FOUR_STRATEGY_CONTROLLER_EXERCISE.json").read_text(encoding="utf-8"))
+    phys_comp = json.loads((OUT_DIR / "PHYSICAL_FOUR_STRATEGY_CASE1_COMPARISON.json").read_text(encoding="utf-8"))
     rollback = json.loads((OUT_DIR / "ROLLBACK_INTEGRITY_EVIDENCE.json").read_text(encoding="utf-8"))
     reg = json.loads((OUT_DIR / "REGRESSION_TEST_REPORT.json").read_text(encoding="utf-8"))
     inv = json.loads((OUT_DIR / "CAPABILITY_AND_GAP_INVENTORY.json").read_text(encoding="utf-8"))
@@ -82,17 +87,20 @@ def main() -> int:
         for rel in DELIVERABLE_PATHS
     }
 
-    png_rel = "results/validation/adaptive_increment_controller_v1/fig_adaptive_inc_four_strategy_comparison.png"
+    png_synth_rel = "results/validation/adaptive_increment_controller_v1/fig_adaptive_inc_four_strategy_comparison.png"
+    png_phys_rel = "results/validation/adaptive_increment_controller_v1/fig_physical_case1_four_strategy_raw.png"
+    n_tests = int(reg["tests_run"])
     payload = {
         "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
         "correlation_id": HND_ID,
         "task_id": TASK_ID,
         "goal_id": GOAL_ID,
-        "title": "Method C Experimental Adaptive Increment Controller V1 — Section 3 Params, 14/14 Tests, Rollback Proof & EXP-01..EXP-04 Native Proposals",
+        "title": "Method C Experimental Adaptive Increment Controller V1 R1 — Closing GAP-01..GAP-12 with Raw Staggered Q4/T3 Outputs & 20/20 Tests",
         "canonical_rules_sha256": sha256_upper(RULES_PATH),
         "canonical_policy_sha256": sha256_upper(POLICY_PATH),
         "reviewed_branch": BRANCH,
         "reviewed_commit": commit,
+        "supersedes_rejected_review": "HND-C22R-ADAPTINC-20261216-002 (commit 3d9c945d3f7a909ff7d6bd30388f7ac19f446b7a)",
         "scope_and_execution_restriction": {
             "offline_only": True,
             "new_pbs_submissions": 0,
@@ -107,20 +115,28 @@ def main() -> int:
                 "H15",
                 "HOLD_AT_V3",
                 "protected job 1424916",
-                "running B45K 1429182.mmaster02",
+                "Case 3 B45K 1429182.mmaster02 (F Exit_status=247 at 17:46:01 CET)",
                 "queued Case 1 V4 donor 1429337.mmaster02",
             ],
         },
         "deliverables_and_sha256": deliverable_hashes,
         "image_manifest": [
             {
-                "id": "FIG-ADAPTINC-01",
-                "state_and_load": "Case 1 offline 4-strategy comparison over u2 in [0.008850, 0.009850] mm",
-                "repository_path": png_rel,
-                "github_blob_url": f"{GITHUB_BLOB_PREFIX}/{commit}/{png_rel}",
+                "id": "FIG-ADAPTINC-R1-PHYS",
+                "state_and_load": "Case 1 genuine unmodified sparse staggered Q4/T3 raw outcomes over u2 in [0.008850, 0.009850] mm",
+                "repository_path": png_phys_rel,
+                "github_blob_url": f"{GITHUB_BLOB_PREFIX}/{commit}/{png_phys_rel}",
                 "source_revision": commit,
-                "sha256": sha256_upper(REPO_ROOT / png_rel),
-            }
+                "sha256": sha256_upper(REPO_ROOT / png_phys_rel),
+            },
+            {
+                "id": "FIG-ADAPTINC-R1-SYNTH",
+                "state_and_load": "SYNTHETIC software-controller verification exercise (NOT physical solver validation)",
+                "repository_path": png_synth_rel,
+                "github_blob_url": f"{GITHUB_BLOB_PREFIX}/{commit}/{png_synth_rel}",
+                "source_revision": commit,
+                "sha256": sha256_upper(REPO_ROOT / png_synth_rel),
+            },
         ],
         "regression_test_summary": reg,
         "rollback_integrity_summary": {
@@ -129,27 +145,31 @@ def main() -> int:
             "scenario_count": len(rollback["scenarios"]),
             "scenarios": [s["scenario"] for s in rollback["scenarios"]],
         },
-        "four_strategy_offline_comparison": comp,
+        "physical_four_strategy_case1_comparison": {
+            k: {sk: sv for sk, sv in v.items() if sk != "trajectory"}
+            for k, v in phys_comp["strategies"].items()
+        },
+        "synthetic_controller_exercise_reclassified": synth_comp,
         "proposed_native_campaign_exp01_to_exp04": camp,
         "request": (
-            f"Please perform an independent structured review of commit {commit} on isolated branch {BRANCH} implementing {TASK_ID} purely offline. "
-            "Controller parameters match the updated Case 1 experimental specification (du_init=0.00005, du_max=0.0002, du_min=0.000001, shrink=0.5, growth=1.25 after 3 consecutive easy steps, conditional FIX-13 remesh). "
-            "All 14 regression tests (including phase KKT failure, 3-streak growth, damage healing, history decrease, bounds, NaN, min-increment exhaustion, rejected remesh rollback, FIX-13 sparse re-equilibration, and NATIVE_ROLLBACK_UNQUALIFIED guard) passed 14/14, and bit-exact SHA-256 rollback succeeded across all adversarial scenarios. "
-            "All four native operation manifests (EXP-01 Case 1 adaptive, EXP-02 Case 2 adaptive, EXP-03 Case 4 canonical 7-hole adaptive, EXP-04 Case 1 fixed fine control) are prepared at 0 new PBS submissions with explicit donor and RC03 cross-run restart parity blockers identified. Zero jobs are submitted or requested for immediate launch without prerequisite donor qualification."
+            f"Please perform an independent structured review of commit {commit} on isolated R1 branch {BRANCH} closing HND-C22R-ADAPTINC-20261216-002 GAP-01..GAP-12 offline. "
+            "Force/energy rescaling (_AlignedComparisonBackend) is removed completely; V1 calibrated runs are explicitly reclassified as SYNTHETIC_CONTROLLER_BENCHMARK_NOT_PHYSICAL_SOLVER_VALIDATION; "
+            "a genuine unmodified sparse staggered mixed Q4/T3 solver (RealStaggeredCase1Backend) starting from a causal virgin ramp u2=0.008850 mm (no prescribed corridor) reports raw unmodified outcomes. "
+            f"Complete IEEE-754 state fingerprinting, endpoint/overshoot validation, hardened RC03/EXP_V5_R1 restart guards, transaction-protected remesh prep, exact GP keysets, near-zero energy continuity checks, max_internal_iters_per_inc, and separated attempted vs accepted counters all pass {n_tests}/{n_tests} regression tests. "
+            "Zero PBS jobs are submitted; EXP-01..EXP-04 remain blocked pending donor and RC03 restart qualification."
         ),
         "research_contract": {
             "goal_id": GOAL_ID,
             "method": "METHOD_C",
             "operation": "method_c_phase3_forward_propagation",
             "numerical_uncertainty": (
-                "Offline sparse Q4/T3 mixed re-equilibration and calibrated trial-increment harness confirm controller state-isolation, "
-                "bit-exact rollback, and FIX-13 prolongation on Case 1 geometry; native Abaqus EXP_V5_R1 multi-step continuity across "
-                "all four external-advance schedules and cross-run restart parity remain unverified until Case 1 donor 1429337.mmaster02 "
-                "and RC03 restart qualification complete."
+                "Unmodified sparse staggered Q4/T3 tests capture genuine physical convergence limits, raw reaction forces, "
+                "integrated energies, and failure behavior on the Case 1 mesh without rescaling; native EXP_V5_R1 Abaqus continuity "
+                "and cross-run restart parity remain unverified until Case 1 donor 1429337.mmaster02 and RC03 parity complete."
             ),
             "expected_numerical_result": (
-                "Independent verification of the isolated adaptive increment controller implementation, 12/12 regression tests, "
-                "bit-exact rollback integrity, and offline four-strategy manifests with zero interference to running B45K 1429182 or queued Case 1 donor 1429337."
+                f"Independent verification of R1 GAP-01..GAP-12 closure on isolated branch {BRANCH}, {n_tests}/{n_tests} passing regression tests, "
+                "authentic unmodified sparse staggered Case 1 diagnostics (accepting genuine failure/limits if encountered), and bit-exact IEEE-754 rollback with 0 PBS submissions."
             ),
             "indicator_type": "DAMAGE_ENVELOPE",
             "indicator_role": "METHOD_C_DRIVER",

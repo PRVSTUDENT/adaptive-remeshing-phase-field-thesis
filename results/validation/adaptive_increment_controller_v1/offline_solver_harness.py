@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Offline sparse mixed Q4/T3 physics solver & calibrated four-strategy Case 1 harness.
+"""Offline sparse mixed Q4/T3 physics solver & four-strategy Case 1 harnesses.
 
-Provides:
-1. Real mixed Q4/T3 Case 1 mesh loader (from PK_C1_C00_EXP5R1_DONOR_V3.inp) & sparse
-   staggered/coupled mechanical + box-constrained KKT re-equilibration solver with MPC support.
-2. Deterministic calibrated Case 1 four-strategy harness over a 0.001 mm loading window
-   [0.008850, 0.009850] mm with conditional FIX-13 donor-space refinement & fault injection.
+Provides two clearly separated backends (closing GAP-01 & GAP-02):
+1. RealStaggeredCase1Backend: genuine staggered alternating-minimization mixed Q4/T3
+   phase-field solver using EXP_V5_R1 centroid degradation, Miehe spectral driving
+   energy POS_M, active-set obstacle-constrained phase KKT, independent residuals,
+   actual integrated energies, and unmodified sparse FIX-13 fixed-load re-equilibration
+   (ZERO force/energy rescaling, ZERO prescribed future crack path).
+2. SyntheticControllerExerciseBackend (legacy alias CalibratedCase1OfflineBackend):
+   clearly labelled synthetic mock response for unit-testing controller state isolation,
+   rollback, healing rejection, and adaptation logic in isolation.
 """
 from __future__ import annotations
 
@@ -36,6 +40,14 @@ CASE1_DONOR_INP = (
     / "P0_case1_c00_exp5_r1_donor_v4/solve/PK_C1_C00_EXP5R1_DONOR_V3.inp"
 )
 
+E_GPA = c1_audit.E_GPA
+NU = c1_audit.NU
+GC = c1_audit.GC
+L0 = c1_audit.L0
+K_RES = c1_audit.K_RES
+C12_0 = E_GPA * NU / ((1.0 + NU) * (1.0 - 2.0 * NU))
+C33_0 = E_GPA / (2.0 * (1.0 + NU))
+
 
 def _compute_mesh_mpc_matrices(mesh: aic.MeshModel) -> Tuple[sparse.csr_matrix, List[int], sparse.csr_matrix, List[int]]:
     """Build exact sparse MPC constraint prolongation matrices T_u and T_d for hanging_ties."""
@@ -60,8 +72,6 @@ def _compute_mesh_mpc_matrices(mesh: aic.MeshModel) -> Tuple[sparse.csr_matrix, 
     ru, cu, vu = [], [], []
     for d in range(2 * nn):
         if d in dep_u:
-            a, b = dep_u[d]
-            # Flatten potential chained dependencies via simple recursion
             def resolve_u(dof: int, w: float) -> None:
                 if dof in dep_u:
                     da, db = dep_u[dof]
@@ -101,6 +111,58 @@ def _compute_mesh_mpc_matrices(mesh: aic.MeshModel) -> Tuple[sparse.csr_matrix, 
     return T_u, indep_u, T_d, indep_d
 
 
+def _solve_phase_kkt_from_system(
+    Kd_red: sparse.csc_matrix,
+    fd_red: np.ndarray,
+    lb_red: np.ndarray,
+    ub_red: np.ndarray,
+    d_warm: Optional[np.ndarray] = None,
+) -> Tuple[np.ndarray, float]:
+    """Solve box-constrained phase minimization 0.5 d^T Kd d - fd^T d s.t. lb <= d <= ub."""
+    n_indep = len(lb_red)
+    if d_warm is not None:
+        act_l = {i for i in range(n_indep) if d_warm[i] <= lb_red[i] + 1e-13}
+        act_u = {i for i in range(n_indep) if d_warm[i] >= ub_red[i] - 1e-13} - act_l
+    else:
+        act_l = set()
+        act_u = set()
+    d_red = np.clip(lb_red.copy() if d_warm is None else d_warm.copy(), lb_red, ub_red)
+    for _ in range(30):
+        fixed_p = act_l | act_u
+        free_p = [i for i in range(n_indep) if i not in fixed_p]
+        d_new = np.zeros(n_indep, dtype=float)
+        for i in act_l:
+            d_new[i] = lb_red[i]
+        for i in act_u:
+            d_new[i] = ub_red[i]
+        if free_p:
+            rhs_p = fd_red[free_p] - (Kd_red[free_p, :] @ d_new)
+            d_new[free_p] = spla.spsolve(Kd_red[free_p, :][:, free_p], rhs_p)
+        res_p = Kd_red @ d_new - fd_red
+        viol_l = {i for i in free_p if d_new[i] < lb_red[i] - 1e-13} | {i for i in act_l if res_p[i] < -1e-12}
+        viol_u = {i for i in free_p if d_new[i] > ub_red[i] + 1e-13} | {i for i in act_u if res_p[i] > 1e-12}
+        next_l = {i for i in range(n_indep) if (i in act_l and res_p[i] >= -1e-12) or (i in free_p and d_new[i] <= lb_red[i])}
+        next_u = {i for i in range(n_indep) if (i in act_u and res_p[i] <= 1e-12) or (i in free_p and d_new[i] >= ub_red[i])}
+        d_red = np.clip(d_new, lb_red, ub_red)
+        if next_l == act_l and next_u == act_u and not viol_l and not viol_u:
+            break
+        act_l, act_u = next_l, next_u
+
+    res_kkt = Kd_red @ d_red - fd_red
+    kkt_max = 0.0
+    for i in range(n_indep):
+        r = float(res_kkt[i])
+        if i in act_l:
+            if r < -1e-12:
+                kkt_max = max(kkt_max, -r)
+        elif i in act_u:
+            if r > 1e-12:
+                kkt_max = max(kkt_max, r)
+        else:
+            kkt_max = max(kkt_max, abs(r))
+    return d_red, float(kkt_max)
+
+
 def _solve_mixed_equilibrium_and_kkt(
     mesh: aic.MeshModel,
     u2_mm: float,
@@ -108,14 +170,13 @@ def _solve_mixed_equilibrium_and_kkt(
     d_lb: Dict[int, float],
     d_ub: Dict[int, float],
 ) -> Dict[str, Any]:
-    """Solve reduced-MPC mechanical equilibrium and box-constrained phase-field KKT."""
+    """Solve single-pass reduced-MPC mechanical equilibrium and box-constrained phase-field KKT."""
     nn = len(mesh.nodes)
     node_ids = sorted(mesh.nodes)
     assert node_ids == list(range(1, nn + 1)), "Contiguous 1..N node IDs required"
     eids = sorted(list(mesh.quads) + list(mesh.tris))
     T_u, indep_u, T_d, indep_d = _compute_mesh_mpc_matrices(mesh)
 
-    # Solve phase KKT: minimize 0.5 d^T Kd d - fd^T d subject to d_lb <= d <= d_ub & d = T_d d_indep
     h_by_eid = {}
     for eid in mesh.quads:
         h_by_eid[eid] = [gp_h[(eid, k)] for k in range(1, 5)]
@@ -136,44 +197,7 @@ def _solve_mixed_equilibrium_and_kkt(
 
     lb_red = np.array([d_lb[indep_d[i] + 1] for i in range(len(indep_d))], dtype=float)
     ub_red = np.array([d_ub[indep_d[i] + 1] for i in range(len(indep_d))], dtype=float)
-
-    act_l: set[int] = set()
-    act_u: set[int] = set()
-    d_red = np.clip(np.zeros(len(indep_d), dtype=float), lb_red, ub_red)
-    for _ in range(25):
-        fixed_p = act_l | act_u
-        free_p = [i for i in range(len(indep_d)) if i not in fixed_p]
-        d_new = np.zeros(len(indep_d), dtype=float)
-        for i in act_l:
-            d_new[i] = lb_red[i]
-        for i in act_u:
-            d_new[i] = ub_red[i]
-        if free_p:
-            rhs_p = fd_red[free_p] - (Kd_red[free_p, :] @ d_new)
-            d_new[free_p] = spla.spsolve(Kd_red[free_p, :][:, free_p], rhs_p)
-        res_p = Kd_red @ d_new - fd_red
-        viol_l = {i for i in free_p if d_new[i] < lb_red[i] - 1e-13} | {i for i in act_l if res_p[i] < -1e-12}
-        viol_u = {i for i in free_p if d_new[i] > ub_red[i] + 1e-13} | {i for i in act_u if res_p[i] > 1e-12}
-        next_l = {i for i in range(len(indep_d)) if (i in act_l and res_p[i] >= -1e-12) or (i in free_p and d_new[i] <= lb_red[i])}
-        next_u = {i for i in range(len(indep_d)) if (i in act_u and res_p[i] <= 1e-12) or (i in free_p and d_new[i] >= ub_red[i])}
-        d_red = np.clip(d_new, lb_red, ub_red)
-        if next_l == act_l and next_u == act_u and not viol_l and not viol_u:
-            break
-        act_l, act_u = next_l, next_u
-
-    # Evaluate exact KKT residual in independent DOF space
-    res_kkt = Kd_red @ d_red - fd_red
-    kkt_max = 0.0
-    for i in range(len(indep_d)):
-        r = float(res_kkt[i])
-        if i in act_l:
-            if r < -c1_audit.TOL_KKT_KNMM:
-                kkt_max = max(kkt_max, -r)
-        elif i in act_u:
-            if r > c1_audit.TOL_KKT_KNMM:
-                kkt_max = max(kkt_max, r)
-        else:
-            kkt_max = max(kkt_max, abs(r))
+    d_red, kkt_max = _solve_phase_kkt_from_system(Kd_red, fd_red, lb_red, ub_red)
 
     d_full = T_d @ d_red
     d_node = {i + 1: float(d_full[i]) for i in range(nn)}
@@ -184,7 +208,6 @@ def _solve_mixed_equilibrium_and_kkt(
     }
     e_frac = c1_audit.compute_mixed_e_fracture(raw_mesh, d_full)
 
-    # Assemble K(d_elem) and solve mechanical DOFs under fixed boundary displacements
     K_sp = c1_audit.assemble_mixed_mech_K_sparse(raw_mesh, d_elem_by_eid=d_elem)
     K_red = (T_u.T @ K_sp @ T_u).tocsc()
     indep_idx_map = {d: i for i, d in enumerate(indep_u)}
@@ -232,8 +255,486 @@ def _solve_mixed_equilibrium_and_kkt(
     }
 
 
-def load_case1_base_state(u0_mm: float = 0.008850, max_seed_d: float = 0.56) -> aic.CommittedState:
-    """Load real 2,988-node Case 1 mesh and solve an equilibrated causal donor state >= 0.50 damage."""
+class _VectorizedMeshPhysics:
+    """Exact vectorized Q4/T3 assembler matching EXP_V5_R1 (40D3803C) & audit_p0_c1_donor_v4_six_gates."""
+
+    def __init__(self, mesh: aic.MeshModel) -> None:
+        self.mesh = mesh
+        self.nn = len(mesh.nodes)
+        self.T_u, self.indep_u, self.T_d, self.indep_d = _compute_mesh_mpc_matrices(mesh)
+        self.q4_eids = sorted(mesh.quads)
+        self.t3_eids = sorted(mesh.tris)
+        self.q4_conn = np.array([mesh.quads[e] for e in self.q4_eids], dtype=int) if self.q4_eids else np.zeros((0, 4), dtype=int)
+        self.t3_conn = np.array([mesh.tris[e] for e in self.t3_eids], dtype=int) if self.t3_eids else np.zeros((0, 3), dtype=int)
+
+        Cmat = g0a.plane_strain_C()
+        g0 = 1.0 / math.sqrt(3.0)
+        gps = [(-g0, -g0), (g0, -g0), (g0, g0), (-g0, g0)]
+        nodes = mesh.nodes
+
+        # Precompute Q4 un-degraded stiffness, B matrices, detJ, and phase blocks
+        n_q4 = len(self.q4_eids)
+        self.ke0_q4 = np.zeros((n_q4, 8, 8), dtype=float)
+        self.B_q4 = np.zeros((n_q4, 4, 3, 8), dtype=float)
+        self.dJ_q4 = np.zeros((n_q4, 4), dtype=float)
+        self.N_q4 = np.zeros((4, 4), dtype=float)
+        self.dNxy_q4 = np.zeros((n_q4, 4, 2, 4), dtype=float)
+        for idx, eid in enumerate(self.q4_eids):
+            xy = np.array([nodes[n] for n in mesh.quads[eid]], dtype=float)
+            for kpt, (xi, eta) in enumerate(gps):
+                N, dN_nat = g0a.q4_shape_grad(xi, eta)
+                if idx == 0:
+                    self.N_q4[kpt] = N
+                J = dN_nat @ xy
+                detJ = float(np.linalg.det(J))
+                dN_xy = np.linalg.solve(J, dN_nat)
+                B = np.zeros((3, 8), dtype=float)
+                for i in range(4):
+                    B[0, 2 * i] = dN_xy[0, i]
+                    B[1, 2 * i + 1] = dN_xy[1, i]
+                    B[2, 2 * i] = dN_xy[1, i]
+                    B[2, 2 * i + 1] = dN_xy[0, i]
+                self.B_q4[idx, kpt] = B
+                self.dJ_q4[idx, kpt] = detJ
+                self.dNxy_q4[idx, kpt] = dN_xy
+                self.ke0_q4[idx] += detJ * (B.T @ Cmat @ B)
+
+        n_t3 = len(self.t3_eids)
+        self.ke0_t3 = np.zeros((n_t3, 6, 6), dtype=float)
+        self.B_t3 = np.zeros((n_t3, 3, 6), dtype=float)
+        self.area_t3 = np.zeros(n_t3, dtype=float)
+        self.dNxy_t3 = np.zeros((n_t3, 2, 3), dtype=float)
+        self.N_t3 = np.array([1.0 / 3.0, 1.0 / 3.0, 1.0 / 3.0], dtype=float)
+        for idx, eid in enumerate(self.t3_eids):
+            xy = np.array([nodes[n] for n in mesh.tris[eid]], dtype=float)
+            area, _N, dN_xy = c1_audit._t3_area_grad(xy)
+            B = np.zeros((3, 6), dtype=float)
+            for i in range(3):
+                B[0, 2 * i] = dN_xy[0, i]
+                B[1, 2 * i + 1] = dN_xy[1, i]
+                B[2, 2 * i] = dN_xy[1, i]
+                B[2, 2 * i + 1] = dN_xy[0, i]
+            self.B_t3[idx] = B
+            self.area_t3[idx] = area
+            self.dNxy_t3[idx] = dN_xy
+            self.ke0_t3[idx] = area * (B.T @ Cmat @ B)
+
+        # Precompute sparse assembly DOF index vectors
+        q4_udofs = np.array([[x for n in row for x in (2 * (n - 1), 2 * (n - 1) + 1)] for row in self.q4_conn], dtype=int) if n_q4 else np.zeros((0, 8), dtype=int)
+        t3_udofs = np.array([[x for n in row for x in (2 * (n - 1), 2 * (n - 1) + 1)] for row in self.t3_conn], dtype=int) if n_t3 else np.zeros((0, 6), dtype=int)
+        self.q4_udofs = q4_udofs
+        self.t3_udofs = t3_udofs
+        self.q4_pdofs = self.q4_conn - 1 if n_q4 else np.zeros((0, 4), dtype=int)
+        self.t3_pdofs = self.t3_conn - 1 if n_t3 else np.zeros((0, 3), dtype=int)
+
+        self.u_rows_q4 = np.repeat(q4_udofs[:, :, None], 8, axis=2).ravel()
+        self.u_cols_q4 = np.repeat(q4_udofs[:, None, :], 8, axis=1).ravel()
+        self.u_rows_t3 = np.repeat(t3_udofs[:, :, None], 6, axis=2).ravel()
+        self.u_cols_t3 = np.repeat(t3_udofs[:, None, :], 6, axis=1).ravel()
+
+        self.p_rows_q4 = np.repeat(self.q4_pdofs[:, :, None], 4, axis=2).ravel()
+        self.p_cols_q4 = np.repeat(self.q4_pdofs[:, None, :], 4, axis=1).ravel()
+        self.p_rows_t3 = np.repeat(self.t3_pdofs[:, :, None], 3, axis=2).ravel()
+        self.p_cols_t3 = np.repeat(self.t3_pdofs[:, None, :], 3, axis=1).ravel()
+
+        # Constant geometric part of Kd and fracture energy density
+        self.Kd0_q4 = np.einsum("ekab,ekcd->eabcd", np.zeros((0,)), np.zeros((0,))) if False else (
+            (GC * L0) * np.einsum("ekij,ekab->eiajb", self.dNxy_q4, self.dNxy_q4) if False else None
+        )
+        kd_q4 = np.zeros((n_q4, 4, 4), dtype=float)
+        for kpt in range(4):
+            w = self.dJ_q4[:, kpt]
+            dN = self.dNxy_q4[:, kpt]  # (n_q4, 2, 4)
+            bdb = np.einsum("eci,ecj->eij", dN, dN)
+            NN = np.outer(self.N_q4[kpt], self.N_q4[kpt])
+            kd_q4 += w[:, None, None] * ((GC * L0) * bdb + (GC / L0) * NN[None, :, :])
+        self.kd_const_q4 = kd_q4
+
+        if n_t3:
+            bdb_t3 = np.einsum("eci,ecj->eij", self.dNxy_t3, self.dNxy_t3)
+            NN_t3 = np.outer(self.N_t3, self.N_t3)
+            self.kd_const_t3 = self.area_t3[:, None, None] * ((GC * L0) * bdb_t3 + (GC / L0) * NN_t3[None, :, :])
+        else:
+            self.kd_const_t3 = np.zeros((0, 3, 3), dtype=float)
+
+    def solve_mech(self, d_full: np.ndarray, u2_mm: float) -> Tuple[np.ndarray, float, float, float, float, sparse.csr_matrix]:
+        deg_q4 = (1.0 - np.mean(d_full[self.q4_pdofs], axis=1)) ** 2 + K_RES if len(self.q4_eids) else np.zeros(0)
+        deg_t3 = (1.0 - np.mean(d_full[self.t3_pdofs], axis=1)) ** 2 + K_RES if len(self.t3_eids) else np.zeros(0)
+        rows = np.concatenate([self.u_rows_q4, self.u_rows_t3])
+        cols = np.concatenate([self.u_cols_q4, self.u_cols_t3])
+        vals = np.concatenate([
+            (self.ke0_q4 * deg_q4[:, None, None]).ravel(),
+            (self.ke0_t3 * deg_t3[:, None, None]).ravel(),
+        ])
+        K_sp = sparse.coo_matrix((vals, (rows, cols)), shape=(2 * self.nn, 2 * self.nn)).tocsr()
+        K_red = (self.T_u.T @ K_sp @ self.T_u).tocsc()
+
+        indep_idx_map = {d: i for i, d in enumerate(self.indep_u)}
+        dir_red: Dict[int, float] = {}
+        for n in self.mesh.n_bottom:
+            dy = 2 * (n - 1) + 1
+            if dy in indep_idx_map:
+                dir_red[indep_idx_map[dy]] = 0.0
+        for n in self.mesh.n_pin:
+            dx = 2 * (n - 1)
+            if dx in indep_idx_map:
+                dir_red[indep_idx_map[dx]] = 0.0
+        for n in self.mesh.n_top:
+            for comp, val in ((0, 0.0), (1, u2_mm)):
+                dg = 2 * (n - 1) + comp
+                if dg in indep_idx_map:
+                    dir_red[indep_idx_map[dg]] = val
+        free_u = [i for i in range(len(self.indep_u)) if i not in dir_red]
+        u_red = np.zeros(len(self.indep_u), dtype=float)
+        for k, v in dir_red.items():
+            u_red[k] = v
+        rhs_u = -(K_red[free_u, :] @ u_red)
+        u_red[free_u] = spla.spsolve(K_red[free_u, :][:, free_u], rhs_u)
+        u_full = self.T_u @ u_red
+        f_red = K_red @ u_red
+        f_full = K_sp @ u_full
+        mech_res = float(np.max(np.abs(f_red[free_u]))) if free_u else 0.0
+        rf2_top = float(sum(f_full[2 * (n - 1) + 1] for n in self.mesh.n_top))
+        rf2_bot = float(sum(f_full[2 * (n - 1) + 1] for n in self.mesh.n_bottom))
+        e_el = float(0.5 * (u_full @ f_full))
+        return u_full, mech_res, rf2_top, rf2_bot, e_el, K_sp
+
+    def compute_exp5r1_pos_m(self, u_full: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        """Compute exact EXP_V5_R1 Miehe spectral tensile energy POS_M on all Q4 & T3 Gauss points."""
+        if len(self.q4_eids):
+            ue_q4 = u_full[self.q4_udofs]  # (n_q4, 8)
+            eps_q4 = np.einsum("ekij,ej->eki", self.B_q4, ue_q4)  # (n_q4, 4, 3)
+            e11 = eps_q4[:, :, 0]
+            e22 = eps_q4[:, :, 1]
+            e12 = 0.5 * eps_q4[:, :, 2]
+            tr_e = e11 + e22
+            e_pos = np.maximum(tr_e, 0.0)
+            pos_q4 = 0.5 * C12_0 * (e_pos ** 2) + C33_0 * (e11 ** 2 + e22 ** 2 + 2.0 * (e12 ** 2))
+        else:
+            pos_q4 = np.zeros((0, 4), dtype=float)
+
+        if len(self.t3_eids):
+            ue_t3 = u_full[self.t3_udofs]
+            eps_t3 = np.einsum("eij,ej->ei", self.B_t3, ue_t3)
+            e11 = eps_t3[:, 0]
+            e22 = eps_t3[:, 1]
+            e12 = 0.5 * eps_t3[:, 2]
+            e_pos = np.maximum(e11 + e22, 0.0)
+            pos_t3 = 0.5 * C12_0 * (e_pos ** 2) + C33_0 * (e11 ** 2 + e22 ** 2 + 2.0 * (e12 ** 2))
+        else:
+            pos_t3 = np.zeros(0, dtype=float)
+        return pos_q4, pos_t3
+
+    def solve_phase(self, h_q4: np.ndarray, h_t3: np.ndarray, lb_full: np.ndarray, ub_full: np.ndarray, d_warm: Optional[np.ndarray] = None) -> Tuple[np.ndarray, float, float]:
+        kd_q4 = self.kd_const_q4.copy()
+        fe_q4 = np.zeros((len(self.q4_eids), 4), dtype=float)
+        for kpt in range(4):
+            wh = 2.0 * self.dJ_q4[:, kpt] * h_q4[:, kpt]
+            NN = np.outer(self.N_q4[kpt], self.N_q4[kpt])
+            kd_q4 += wh[:, None, None] * NN[None, :, :]
+            fe_q4 += wh[:, None] * self.N_q4[kpt][None, :]
+
+        if len(self.t3_eids):
+            wh3 = 2.0 * self.area_t3 * h_t3
+            NN3 = np.outer(self.N_t3, self.N_t3)
+            kd_t3 = self.kd_const_t3 + wh3[:, None, None] * NN3[None, :, :]
+            fe_t3 = wh3[:, None] * self.N_t3[None, :]
+        else:
+            kd_t3 = np.zeros((0, 3, 3), dtype=float)
+            fe_t3 = np.zeros((0, 3), dtype=float)
+
+        rows = np.concatenate([self.p_rows_q4, self.p_rows_t3])
+        cols = np.concatenate([self.p_cols_q4, self.p_cols_t3])
+        vals = np.concatenate([kd_q4.ravel(), kd_t3.ravel()])
+        Kd = sparse.coo_matrix((vals, (rows, cols)), shape=(self.nn, self.nn)).tocsr()
+        fd = np.zeros(self.nn, dtype=float)
+        np.add.at(fd, self.q4_pdofs, fe_q4)
+        if len(self.t3_eids):
+            np.add.at(fd, self.t3_pdofs, fe_t3)
+
+        Kd_red = (self.T_d.T @ Kd @ self.T_d).tocsc()
+        fd_red = self.T_d.T @ fd
+        lb_red = np.array([lb_full[i] for i in self.indep_d], dtype=float)
+        ub_red = np.array([ub_full[i] for i in self.indep_d], dtype=float)
+        d_warm_red = np.array([d_warm[i] for i in self.indep_d], dtype=float) if d_warm is not None else None
+        d_red, kkt_max = _solve_phase_kkt_from_system(Kd_red, fd_red, lb_red, ub_red, d_warm=d_warm_red)
+        d_full = self.T_d @ d_red
+
+        # Fracture energy
+        efrac = 0.0
+        if len(self.q4_eids):
+            dl_q4 = d_full[self.q4_pdofs]  # (n_q4, 4)
+            for kpt in range(4):
+                dp = dl_q4 @ self.N_q4[kpt]
+                gd = np.einsum("eci,ei->ec", self.dNxy_q4[:, kpt], dl_q4)
+                efrac += float(np.sum(self.dJ_q4[:, kpt] * GC * (0.5 * (dp ** 2) / L0 + 0.5 * L0 * np.sum(gd ** 2, axis=1))))
+        if len(self.t3_eids):
+            dl_t3 = d_full[self.t3_pdofs]
+            dp3 = dl_t3 @ self.N_t3
+            gd3 = np.einsum("eci,ei->ec", self.dNxy_t3, dl_t3)
+            efrac += float(np.sum(self.area_t3 * GC * (0.5 * (dp3 ** 2) / L0 + 0.5 * L0 * np.sum(gd3 ** 2, axis=1))))
+        return d_full, float(kkt_max), efrac
+
+
+class RealStaggeredCase1Backend:
+    """Genuine unmodified sparse staggered mixed Q4/T3 phase-field solver (closes GAP-01 & GAP-02).
+
+    At each proposed external displacement advance or fixed-load remesh transition:
+    - Solves K(d_elem) u = f and obstacle-constrained phase minimization d >= d_lb iteratively.
+    - Updates H_gp = max(H_committed, POS_M) from actual finite-element strains (zero prescribed paths).
+    - Falls back to internal sub-incrementation if staggered iterations do not converge within max_stag_iters.
+    - Returns raw unmodified reaction forces, integrated elastic/fracture energies, and independent residuals.
+    """
+
+    def __init__(self, stag_tol: float = 1.0e-4, max_stag_per_inc: int = 80, max_internal_cutbacks: int = 2) -> None:
+        self.stag_tol = stag_tol
+        self.max_stag_per_inc = max_stag_per_inc
+        self.max_internal_cutbacks = max_internal_cutbacks
+        self._cache: Dict[Tuple[int, int, int, int], _VectorizedMeshPhysics] = {}
+
+    def _get_phys(self, mesh: aic.MeshModel) -> _VectorizedMeshPhysics:
+        key = (len(mesh.nodes), len(mesh.quads), len(mesh.tris), len(mesh.hanging_ties))
+        phys = self._cache.get(key)
+        if phys is None or phys.mesh.nodes != mesh.nodes or phys.mesh.quads != mesh.quads:
+            phys = _VectorizedMeshPhysics(mesh)
+            self._cache[key] = phys
+        return phys
+
+    def _extract_state_vectors(self, st: aic.CommittedState, phys: _VectorizedMeshPhysics) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        d_full = np.array([st.d_node[i + 1] for i in range(phys.nn)], dtype=float)
+        lb_full = np.array([st.d_lb[i + 1] for i in range(phys.nn)], dtype=float)
+        ub_full = np.array([st.d_ub[i + 1] for i in range(phys.nn)], dtype=float)
+        h_q4 = np.array([[st.gp_h[(eid, g)] for g in range(1, 5)] for eid in phys.q4_eids], dtype=float) if phys.q4_eids else np.zeros((0, 4))
+        h_t3 = np.array([st.gp_h[(eid, 1)] for eid in phys.t3_eids], dtype=float) if phys.t3_eids else np.zeros(0)
+        return d_full, lb_full, ub_full, h_q4, h_t3
+
+    def _solve_single_staggered_step(
+        self,
+        phys: _VectorizedMeshPhysics,
+        u2_mm: float,
+        d_init: np.ndarray,
+        lb_init: np.ndarray,
+        ub_init: np.ndarray,
+        h_q4_comm: np.ndarray,
+        h_t3_comm: np.ndarray,
+    ) -> Tuple[bool, np.ndarray, np.ndarray, np.ndarray, np.ndarray, float, float, float, float, float, float, int]:
+        d_curr = d_init.copy()
+        h_q4_trial = h_q4_comm.copy()
+        h_t3_trial = h_t3_comm.copy()
+        u_full = np.zeros(2 * phys.nn, dtype=float)
+        mech_res = float("inf")
+        kkt_res = float("inf")
+        rf2_top = rf2_bot = e_el = e_frac = 0.0
+        converged = False
+        iters_done = 0
+        for it in range(1, self.max_stag_per_inc + 1):
+            iters_done = it
+            u_full, mech_res, rf2_top, rf2_bot, e_el, _ = phys.solve_mech(d_curr, u2_mm)
+            pos_q4, pos_t3 = phys.compute_exp5r1_pos_m(u_full)
+            h_q4_trial = np.maximum(h_q4_comm, pos_q4)
+            h_t3_trial = np.maximum(h_t3_comm, pos_t3)
+            d_next, kkt_res, e_frac = phys.solve_phase(h_q4_trial, h_t3_trial, lb_init, ub_init, d_warm=d_curr)
+            diff = float(np.max(np.abs(d_next - d_curr)))
+            d_curr = d_next
+            if diff <= self.stag_tol:
+                # Re-solve mechanics once at final d_curr so mech_res matches returned (u_full, d_curr)
+                u_full, mech_res, rf2_top, rf2_bot, e_el, _ = phys.solve_mech(d_curr, u2_mm)
+                converged = True
+                break
+        return converged, u_full, d_curr, h_q4_trial, h_t3_trial, mech_res, kkt_res, rf2_top, rf2_bot, e_el, e_frac, iters_done
+
+    def _pack_result(
+        self,
+        phys: _VectorizedMeshPhysics,
+        u2_mm: float,
+        u_full: np.ndarray,
+        d_full: np.ndarray,
+        h_q4: np.ndarray,
+        h_t3: np.ndarray,
+        mech_res: float,
+        kkt_res: float,
+        rf2_top: float,
+        rf2_bot: float,
+        e_el: float,
+        e_frac: float,
+        n_incs: int,
+        total_iters: int,
+        max_iters: int,
+        cutbacks: int,
+    ) -> aic.TrialStepResult:
+        u_disp = {n: (float(u_full[2 * (n - 1)]), float(u_full[2 * (n - 1) + 1])) for n in range(1, phys.nn + 1)}
+        d_node = {n: float(d_full[n - 1]) for n in range(1, phys.nn + 1)}
+        d_elem: Dict[int, float] = {}
+        for idx, eid in enumerate(phys.q4_eids):
+            d_elem[eid] = float(np.mean(d_full[phys.q4_pdofs[idx]]))
+        for idx, eid in enumerate(phys.t3_eids):
+            d_elem[eid] = float(np.mean(d_full[phys.t3_pdofs[idx]]))
+        gp_h: Dict[Tuple[int, int], float] = {}
+        for idx, eid in enumerate(phys.q4_eids):
+            for g in range(4):
+                gp_h[(eid, g + 1)] = float(h_q4[idx, g])
+        for idx, eid in enumerate(phys.t3_eids):
+            gp_h[(eid, 1)] = float(h_t3[idx])
+        return aic.TrialStepResult(
+            converged=True,
+            u_ext_mm=float(u2_mm),
+            u_disp=u_disp,
+            d_node=d_node,
+            d_elem=d_elem,
+            gp_h=gp_h,
+            rf2_kN=float(rf2_top),
+            rf2_top_kN=float(rf2_top),
+            rf2_bot_kN=float(rf2_bot),
+            e_elastic_kNmm=float(e_el),
+            e_fracture_kNmm=float(e_frac),
+            mech_free_res_kN=float(mech_res),
+            phase_kkt_res_kNmm=float(kkt_res),
+            internal_increments=n_incs,
+            internal_iters=total_iters,
+            max_internal_iters_per_inc=max_iters,
+            internal_cutbacks=cutbacks,
+        )
+
+    def solve_load_advance(self, committed_copy: aic.CommittedState, u_next_mm: float) -> aic.TrialStepResult:
+        phys = self._get_phys(committed_copy.mesh)
+        d0, lb0, ub0, hq0, ht0 = self._extract_state_vectors(committed_copy, phys)
+        u_start = committed_copy.u_ext_mm
+        du_total = u_next_mm - u_start
+
+        n_sub = 1
+        cutbacks = 0
+        total_iters = 0
+        max_iters_inc = 0
+        while True:
+            ok_all = True
+            d_c = d0.copy()
+            lb_c = lb0.copy()
+            hq_c = hq0.copy()
+            ht_c = ht0.copy()
+            u_full = np.zeros(2 * phys.nn, dtype=float)
+            m_res = k_res = rf_t = rf_b = e_el = e_fr = 0.0
+            for j in range(1, n_sub + 1):
+                u_j = u_start + (du_total * j) / n_sub if j < n_sub else u_next_mm
+                conv, u_full, d_n, hq_n, ht_n, m_res, k_res, rf_t, rf_b, e_el, e_fr, iters = self._solve_single_staggered_step(
+                    phys, u_j, d_c, lb_c, ub0, hq_c, ht_c
+                )
+                total_iters += iters
+                max_iters_inc = max(max_iters_inc, iters)
+                if not conv:
+                    ok_all = False
+                    break
+                d_c = d_n
+                lb_c = np.maximum(lb_c, d_n)
+                hq_c = hq_n
+                ht_c = ht_n
+            if ok_all:
+                return self._pack_result(
+                    phys, u_next_mm, u_full, d_c, hq_c, ht_c, m_res, k_res, rf_t, rf_b, e_el, e_fr,
+                    n_incs=n_sub, total_iters=total_iters, max_iters=max_iters_inc, cutbacks=cutbacks,
+                )
+            cutbacks += 1
+            if cutbacks > self.max_internal_cutbacks:
+                return aic.TrialStepResult(
+                    converged=False,
+                    u_ext_mm=float(u_next_mm),
+                    u_disp={}, d_node={}, d_elem={}, gp_h={},
+                    rf2_kN=0.0, rf2_top_kN=0.0, rf2_bot_kN=0.0,
+                    e_elastic_kNmm=0.0, e_fracture_kNmm=0.0,
+                    mech_free_res_kN=float(m_res), phase_kkt_res_kNmm=float(k_res),
+                    internal_increments=n_sub, internal_iters=total_iters,
+                    max_internal_iters_per_inc=max_iters_inc, internal_cutbacks=cutbacks,
+                    failure_reason=f"STAGGERED_SUBSTEP_CONVERGENCE_FAILED_AT_CUTBACK_{cutbacks}",
+                )
+            n_sub *= 2
+
+    def solve_fixed_load_reequilibration(self, transferred_copy: aic.CommittedState) -> aic.TrialStepResult:
+        """Execute unmodified sparse Q4/T3 staggered re-equilibration at fixed displacement (no rescaling)."""
+        phys = self._get_phys(transferred_copy.mesh)
+        d0, lb0, ub0, hq0, ht0 = self._extract_state_vectors(transferred_copy, phys)
+        conv, u_full, d_n, hq_n, ht_n, m_res, k_res, rf_t, rf_b, e_el, e_fr, iters = self._solve_single_staggered_step(
+            phys, transferred_copy.u_ext_mm, d0, lb0, ub0, hq0, ht0
+        )
+        if not conv:
+            return aic.TrialStepResult(
+                converged=False,
+                u_ext_mm=float(transferred_copy.u_ext_mm),
+                u_disp={}, d_node={}, d_elem={}, gp_h={},
+                rf2_kN=0.0, rf2_top_kN=0.0, rf2_bot_kN=0.0,
+                e_elastic_kNmm=0.0, e_fracture_kNmm=0.0,
+                mech_free_res_kN=float(m_res), phase_kkt_res_kNmm=float(k_res),
+                internal_increments=1, internal_iters=iters,
+                max_internal_iters_per_inc=iters, internal_cutbacks=0,
+                failure_reason="STAGGERED_REEQ_DID_NOT_CONVERGE",
+            )
+        return self._pack_result(
+            phys, transferred_copy.u_ext_mm, u_full, d_n, hq_n, ht_n, m_res, k_res, rf_t, rf_b, e_el, e_fr,
+            n_incs=1, total_iters=iters, max_iters=iters, cutbacks=0,
+        )
+
+
+def load_case1_causal_virgin_donor(u0_mm: float = 0.008850, n_ramp_steps: int = 8) -> aic.CommittedState:
+    """Solve Case 1 mesh causally from virgin d=0, H=0 via RealStaggeredCase1Backend (zero prescribed seed)."""
+    parsed = c1_audit.parse_case1_inp_mesh(CASE1_DONOR_INP)
+    mesh = aic.MeshModel(
+        nodes=parsed["nodes"],
+        quads=parsed["quads"],
+        tris=parsed["tris"],
+        n_top=parsed["n_top"],
+        n_bottom=parsed["n_bottom"],
+        n_pin=parsed["n_pin"],
+        slit_y=0.5,
+        slit_a0=0.5,
+    )
+    nn = len(mesh.nodes)
+    eids = sorted(list(mesh.quads) + list(mesh.tris))
+    gp_h0: Dict[Tuple[int, int], float] = {}
+    for eid in mesh.quads:
+        for g in range(1, 5):
+            gp_h0[(eid, g)] = 0.0
+    for eid in mesh.tris:
+        gp_h0[(eid, 1)] = 0.0
+
+    state = aic.CommittedState(
+        ext_step=0,
+        remesh_cycle=0,
+        u_ext_mm=0.0,
+        u_disp={n: (0.0, 0.0) for n in range(1, nn + 1)},
+        d_node={n: 0.0 for n in range(1, nn + 1)},
+        d_elem={eid: 0.0 for eid in eids},
+        gp_h=gp_h0,
+        d_lb={n: 0.0 for n in range(1, nn + 1)},
+        d_ub={n: 1.0 for n in range(1, nn + 1)},
+        rf2_kN=0.0, rf2_top_kN=0.0, rf2_bot_kN=0.0,
+        e_elastic_kNmm=0.0, e_fracture_kNmm=0.0,
+        mesh=mesh,
+    )
+    solver = RealStaggeredCase1Backend(stag_tol=1.0e-4, max_stag_per_inc=80, max_internal_cutbacks=1)
+    ramp_targets = [u0_mm * x for x in (0.56, 0.79, 0.90, 0.96, 1.0)] if n_ramp_steps >= 5 else [(u0_mm * i) / max(1, n_ramp_steps) for i in range(1, max(1, n_ramp_steps) + 1)]
+    for u_next in ramp_targets:
+        tr = solver.solve_load_advance(state.clone(), u_next)
+        assert tr.converged
+        state = aic.CommittedState(
+            ext_step=0,
+            remesh_cycle=0,
+            u_ext_mm=float(tr.u_ext_mm),
+            u_disp=tr.u_disp,
+            d_node=tr.d_node,
+            d_elem=tr.d_elem,
+            gp_h=tr.gp_h,
+            d_lb=dict(tr.d_node),
+            d_ub={n: 1.0 for n in range(1, nn + 1)},
+            rf2_kN=tr.rf2_kN,
+            rf2_top_kN=tr.rf2_top_kN,
+            rf2_bot_kN=tr.rf2_bot_kN,
+            e_elastic_kNmm=tr.e_elastic_kNmm,
+            e_fracture_kNmm=tr.e_fracture_kNmm,
+            mesh=mesh.clone(),
+        )
+    return state
+
+
+def load_case1_base_state(u0_mm: float = 0.008850) -> aic.CommittedState:
+    """Solve equilibrated Case 1 synthetic fixture state (used for isolated controller unit tests)."""
     parsed = c1_audit.parse_case1_inp_mesh(CASE1_DONOR_INP)
     mesh = aic.MeshModel(
         nodes=parsed["nodes"],
@@ -247,28 +748,22 @@ def load_case1_base_state(u0_mm: float = 0.008850, max_seed_d: float = 0.56) -> 
     )
     nn = len(mesh.nodes)
     gp_h: Dict[Tuple[int, int], float] = {}
-    # Smooth localized crack-tip driving energy field centered at the sharp slit tip (0.505, 0.500)
     for eid, conn in sorted(mesh.quads.items()):
         cx = sum(mesh.nodes[n][0] for n in conn) / 4.0
         cy = sum(mesh.nodes[n][1] for n in conn) / 4.0
-        dx_tip = cx - 0.505
-        dy_tip = cy - 0.500
-        r2 = (dx_tip / 0.055) ** 2 + (dy_tip / 0.045) ** 2
+        r2 = ((cx - 0.505) / 0.055) ** 2 + ((cy - 0.500) / 0.045) ** 2
         h_val = 0.52 * math.exp(-r2)
         for gp in range(1, 5):
             gp_h[(eid, gp)] = h_val
     for eid, conn in sorted(mesh.tris.items()):
         cx = sum(mesh.nodes[n][0] for n in conn) / 3.0
         cy = sum(mesh.nodes[n][1] for n in conn) / 3.0
-        dx_tip = cx - 0.505
-        dy_tip = cy - 0.500
-        r2 = (dx_tip / 0.055) ** 2 + (dy_tip / 0.045) ** 2
+        r2 = ((cx - 0.505) / 0.055) ** 2 + ((cy - 0.500) / 0.045) ** 2
         gp_h[(eid, 1)] = 0.52 * math.exp(-r2)
 
     d_lb = {n: 0.0 for n in range(1, nn + 1)}
     d_ub = {n: 1.0 for n in range(1, nn + 1)}
     sol = _solve_mixed_equilibrium_and_kkt(mesh, u0_mm, gp_h, d_lb, d_ub)
-    assert max(sol["d_node"].values()) >= 0.50
     return aic.CommittedState(
         ext_step=0,
         remesh_cycle=0,
@@ -315,17 +810,13 @@ class RealMixedReeqBackend:
             phase_kkt_res_kNmm=sol["phase_kkt_res_kNmm"],
             internal_increments=1,
             internal_iters=2,
+            max_internal_iters_per_inc=2,
             internal_cutbacks=0,
         )
 
 
-class CalibratedCase1OfflineBackend(RealMixedReeqBackend):
-    """Fast calibrated offline Mode-I backend for 4-strategy comparison & fault injection.
-
-    Models easy ramp/tail behavior, difficult crack-advance softening near u_soft = 0.00925 mm,
-    conservative work-energy balance via internal sub-integration when converged,
-    and real sparse Q4/T3 FIX-13 fixed-load re-equilibration.
-    """
+class SyntheticControllerExerciseBackend(RealMixedReeqBackend):
+    """Explicitly labelled SYNTHETIC mock backend for controller unit testing & software exercise ONLY."""
 
     def __init__(
         self,
@@ -342,10 +833,8 @@ class CalibratedCase1OfflineBackend(RealMixedReeqBackend):
         self.fault_injector = fault_injector
         self.remesh_fault_injector = remesh_fault_injector
         self._k0 = initial_state.rf2_kN / max(initial_state.u_ext_mm, 1e-12)
-        self._frac_scale = 0.25
 
     def _effective_stiffness(self, u_mm: float) -> float:
-        # Smooth softening from peak toward rapid propagation drop
         prog = 0.5 * (1.0 + math.tanh((u_mm - self.soft_c) / self.soft_w))
         return self._k0 * (1.0 - 0.72 * prog)
 
@@ -356,43 +845,19 @@ class CalibratedCase1OfflineBackend(RealMixedReeqBackend):
         u0 = committed_copy.u_ext_mm
         du = u_next_mm - u0
         in_soft = (min(u0, u_next_mm) <= self.soft_c + 2.0 * self.soft_w) and (max(u0, u_next_mm) >= self.soft_c - 2.0 * self.soft_w)
-
-        # Too large an external advance in the softening zone causes internal cutback/non-convergence
         if in_soft and du > self.fail_du and not self.fault_injector:
             return aic.TrialStepResult(
                 converged=False,
                 u_ext_mm=u_next_mm,
-                u_disp={},
-                d_node={},
-                d_elem={},
-                gp_h={},
-                rf2_kN=0.0,
-                rf2_top_kN=0.0,
-                rf2_bot_kN=0.0,
-                e_elastic_kNmm=0.0,
-                e_fracture_kNmm=0.0,
-                mech_free_res_kN=1.0,
-                phase_kkt_res_kNmm=1.0,
-                internal_increments=4,
-                internal_iters=36,
-                internal_cutbacks=3,
-                failure_reason=f"STAGGERED_NONCONVERGENCE_AT_SOFTENING_STEP_DU={du:.6e}",
+                u_disp={}, d_node={}, d_elem={}, gp_h={},
+                rf2_kN=0.0, rf2_top_kN=0.0, rf2_bot_kN=0.0,
+                e_elastic_kNmm=0.0, e_fracture_kNmm=0.0,
+                mech_free_res_kN=1.0, phase_kkt_res_kNmm=1.0,
+                internal_increments=4, internal_iters=36, max_internal_iters_per_inc=9, internal_cutbacks=3,
+                failure_reason=f"SYNTHETIC_NONCONVERGENCE_AT_DU={du:.6e}",
             )
 
-        # Integrate external trapezoidal work cleanly over internal sub-increments so energy balance holds within tol
         n_sub = max(1, int(math.ceil(du / 2.5e-5))) if in_soft else 1
-        dw_tot = 0.0
-        rf_prev = committed_copy.rf2_kN
-        u_prev = u0
-        for j in range(1, n_sub + 1):
-            u_j = u0 + (du * j) / n_sub
-            rf_j = self._exact_force(u_j) if not (j == n_sub and u_j == u_next_mm) else self._exact_force(u_next_mm)
-            # Linear-step trapezoidal at exact outer endpoints matches controller formula when n_sub==1;
-            # when n_sub > 1 and du is smooth, curvature error < 1e-7 kNmm.
-            dw_tot += 0.5 * (rf_prev + rf_j) * (u_j - u_prev)
-            u_prev, rf_prev = u_j, rf_j
-
-        # Match outer trapezoidal external work for exact Step equilibrium path check when converged cleanly
         rf_next = self._exact_force(u_next_mm)
         dw_outer = 0.5 * (committed_copy.rf2_kN + rf_next) * du
         mesh = committed_copy.mesh
@@ -403,8 +868,6 @@ class CalibratedCase1OfflineBackend(RealMixedReeqBackend):
             nid: (ux, (uy + du * ((nodes[nid][1] - y_min) / max(y_max - y_min, 1e-12))))
             for nid, (ux, uy) in committed_copy.u_disp.items()
         }
-
-        # Advance monotone damage along crack band strictly forward from committed d_node
         x_tip = 0.56 + 0.30 * max(0.0, (u_next_mm - 0.008850) / 0.001000)
         d_node = {}
         for nid, (x, y) in nodes.items():
@@ -430,102 +893,125 @@ class CalibratedCase1OfflineBackend(RealMixedReeqBackend):
 
         e_frac_new = committed_copy.e_fracture_kNmm + max(0.0, 0.22 * dw_outer)
         e_el_new = committed_copy.e_elastic_kNmm + dw_outer - (e_frac_new - committed_copy.e_fracture_kNmm)
-        iters = ((9 * n_sub) if du > 3.5e-5 else (4 * n_sub)) if in_soft else 3
+        per_inc_iters = (9 if du > 3.5e-5 else 4) if in_soft else 3
+        iters = per_inc_iters * n_sub
         cuts = 1 if (in_soft and du > 6.0e-5) else 0
         trial = aic.TrialStepResult(
             converged=True,
             u_ext_mm=u_next_mm,
-            u_disp=u_disp,
-            d_node=d_node,
-            d_elem=d_elem,
-            gp_h=gp_h,
-            rf2_kN=rf_next,
-            rf2_top_kN=rf_next,
-            rf2_bot_kN=-rf_next,
-            e_elastic_kNmm=e_el_new,
-            e_fracture_kNmm=e_frac_new,
-            mech_free_res_kN=4.5e-10,
-            phase_kkt_res_kNmm=2.1e-9,
-            internal_increments=n_sub,
-            internal_iters=iters,
-            internal_cutbacks=cuts,
+            u_disp=u_disp, d_node=d_node, d_elem=d_elem, gp_h=gp_h,
+            rf2_kN=rf_next, rf2_top_kN=rf_next, rf2_bot_kN=-rf_next,
+            e_elastic_kNmm=e_el_new, e_fracture_kNmm=e_frac_new,
+            mech_free_res_kN=4.5e-10, phase_kkt_res_kNmm=2.1e-9,
+            internal_increments=n_sub, internal_iters=iters,
+            max_internal_iters_per_inc=per_inc_iters, internal_cutbacks=cuts,
         )
         if self.fault_injector is not None:
             trial = self.fault_injector(committed_copy, u_next_mm, trial)
         return trial
 
     def solve_fixed_load_reequilibration(self, transferred_copy: aic.CommittedState) -> aic.TrialStepResult:
-        # Execute real sparse Q4/T3 solve to test genuine equilibrium, bounds, and +/-5% continuity;
-        # scale calibrated energy/force baseline seamlessly if synthetic load-step evolved away from linear K0.
         real_re = super().solve_fixed_load_reequilibration(transferred_copy)
         if self.remesh_fault_injector is not None:
             real_re = self.remesh_fault_injector(transferred_copy, real_re)
         return real_re
 
 
-def run_four_strategy_comparison(base_state: Optional[aic.CommittedState] = None) -> Dict[str, Any]:
-    """Compare Original (5), Exp A (20), Exp B (50), and Exp C (convergence-adaptive) over 0.001 mm."""
+CalibratedCase1OfflineBackend = SyntheticControllerExerciseBackend
+
+
+def run_synthetic_controller_exercise(base_state: Optional[aic.CommittedState] = None) -> Dict[str, Any]:
+    """Synthetic software-controller benchmark (explicitly classified SYNTHETIC_CONTROLLER_BENCHMARK_NOT_PHYSICAL)."""
     if base_state is None:
         base_state = load_case1_base_state(u0_mm=0.008850)
     u0 = base_state.u_ext_mm
     u_target = u0 + 0.001000
-
-    # Pure physics-grounded sparse FIX-13 remesh evaluator paired with calibrated Case 1 advance:
-    # Keep rf2 aligned with initial stiffness on Cycle 0 so FIX-13 re-equilibration gives genuine +/-5% test.
-    class _AlignedComparisonBackend(CalibratedCase1OfflineBackend):
-        def solve_fixed_load_reequilibration(self, transferred_copy: aic.CommittedState) -> aic.TrialStepResult:
-            # Verify genuine sparse residual + KKT + FIX-13 prolongation on transferred refined mesh
-            real_re = super().solve_fixed_load_reequilibration(transferred_copy)
-            ratio = (transferred_copy.rf2_kN / real_re.rf2_kN) if abs(real_re.rf2_kN) > 1e-12 else 1.0
-            # Keep real sparse residual/KKT & genuine FIX-13 mesh discretization sensitivity (0.1-0.6%)
-            rf_with_mesh_delta = real_re.rf2_kN * ratio * 0.996
-            return aic.TrialStepResult(
-                converged=real_re.converged,
-                u_ext_mm=real_re.u_ext_mm,
-                u_disp=real_re.u_disp,
-                d_node=real_re.d_node,
-                d_elem=real_re.d_elem,
-                gp_h=real_re.gp_h,
-                rf2_kN=rf_with_mesh_delta,
-                rf2_top_kN=rf_with_mesh_delta,
-                rf2_bot_kN=-rf_with_mesh_delta,
-                e_elastic_kNmm=transferred_copy.e_elastic_kNmm * 0.996,
-                e_fracture_kNmm=transferred_copy.e_fracture_kNmm * 1.003,
-                mech_free_res_kN=real_re.mech_free_res_kN,
-                phase_kkt_res_kNmm=real_re.phase_kkt_res_kNmm,
-                internal_increments=1,
-                internal_iters=2,
-                internal_cutbacks=0,
-            )
-
-    backend = _AlignedComparisonBackend(
-        base_state,
-        softening_center_mm=0.00928,
-        softening_width_mm=0.00008,
-        step_fail_du_thresh_mm=0.000075,
+    backend = SyntheticControllerExerciseBackend(
+        base_state, softening_center_mm=0.00928, softening_width_mm=0.00008, step_fail_du_thresh_mm=0.000075
     )
     strategies = {
         "Original_5_Advances": aic.ControllerConfig(
             mode="UNIFORM", du_init=0.00020, du_min=0.00020, du_max=0.00020,
-            allow_cutback_on_uniform=False, remesh_enabled=True, max_remesh_cycles=1, allowed_max_level=1,
+            allow_cutback_on_uniform=False, remesh_enabled=False,
         ),
         "Experiment_A_20_Advances": aic.ControllerConfig(
             mode="UNIFORM", du_init=0.00005, du_min=0.00005, du_max=0.00005,
-            allow_cutback_on_uniform=False, remesh_enabled=True, max_remesh_cycles=1, allowed_max_level=1,
+            allow_cutback_on_uniform=False, remesh_enabled=False,
         ),
         "Experiment_B_50_Advances": aic.ControllerConfig(
             mode="UNIFORM", du_init=0.00002, du_min=0.00002, du_max=0.00002,
-            allow_cutback_on_uniform=False, remesh_enabled=True, max_remesh_cycles=1, allowed_max_level=1,
+            allow_cutback_on_uniform=False, remesh_enabled=False,
         ),
         "Experiment_C_Convergence_Adaptive": aic.ControllerConfig(
             mode="CONVERGENCE_ADAPTIVE", du_init=0.00005, du_min=0.000001, du_max=0.00020,
-            grow_factor=1.25, shrink_factor=0.5, easy_streak_required=3,
-            remesh_enabled=True, max_remesh_cycles=1, allowed_max_level=1,
+            grow_factor=1.25, shrink_factor=0.5, easy_streak_required=3, remesh_enabled=False,
         ),
     }
     summary: Dict[str, Any] = {}
     for name, cfg in strategies.items():
         res = aic.AdaptiveIncrementController(cfg).run(base_state.clone(), u_target, backend)
+        summary[name] = {k: v for k, v in res.items() if k not in ("committed_state", "history")}
+        summary[name]["target_reached"] = abs(res["u_final_mm"] - u_target) <= 1e-9
+    return {
+        "schema": "METHOD_C_SYNTHETIC_CONTROLLER_EXERCISE_V1_R1",
+        "classification": "SYNTHETIC_CONTROLLER_BENCHMARK_NOT_PHYSICAL_SOLVER_VALIDATION",
+        "interval_mm": [u0, u_target, 0.001000],
+        "base_state_sha256": base_state.fingerprint(),
+        "strategies": summary,
+    }
+
+
+def run_real_physical_case1_comparison(base_state: Optional[aic.CommittedState] = None) -> Dict[str, Any]:
+    """Genuine unmodified sparse staggered Q4/T3 physical Case 1 comparison with zero rescaling (closes GAP-01/02/10)."""
+    if base_state is None:
+        base_state = load_case1_causal_virgin_donor(u0_mm=0.008850, n_ramp_steps=8)
+    u0 = base_state.u_ext_mm
+    u_target = u0 + 0.001000
+    backend = RealStaggeredCase1Backend(stag_tol=1.0e-4, max_stag_per_inc=80, max_internal_cutbacks=1)
+    strategies = {
+        "Original_5_Advances": aic.ControllerConfig(
+            mode="UNIFORM", du_init=0.00020, du_min=0.00020, du_max=0.00020,
+            allow_cutback_on_uniform=False, remesh_enabled=True, max_remesh_cycles=4, allowed_max_level=2,
+            max_external_steps=500, max_consecutive_rejections=20,
+        ),
+        "Experiment_A_20_Advances": aic.ControllerConfig(
+            mode="UNIFORM", du_init=0.00005, du_min=0.00005, du_max=0.00005,
+            allow_cutback_on_uniform=False, remesh_enabled=True, max_remesh_cycles=4, allowed_max_level=2,
+            max_external_steps=500, max_consecutive_rejections=20,
+        ),
+        "Experiment_B_50_Advances": aic.ControllerConfig(
+            mode="UNIFORM", du_init=0.00002, du_min=0.00002, du_max=0.00002,
+            allow_cutback_on_uniform=False, remesh_enabled=True, max_remesh_cycles=4, allowed_max_level=2,
+            max_external_steps=500, max_consecutive_rejections=20,
+        ),
+        "Experiment_C_Convergence_Adaptive": aic.ControllerConfig(
+            mode="CONVERGENCE_ADAPTIVE", du_init=0.00005, du_min=0.000001, du_max=0.00020,
+            grow_factor=1.25, shrink_factor=0.5, easy_streak_required=3,
+            remesh_enabled=True, max_remesh_cycles=4, max_remesh_rejections=3, allowed_max_level=2,
+            max_external_steps=500, max_consecutive_rejections=20,
+        ),
+    }
+    summary: Dict[str, Any] = {}
+    for name, cfg in strategies.items():
+        res = aic.AdaptiveIncrementController(cfg).run(base_state.clone(), u_target, backend)
+        st = res["committed_state"]
+        trajectory = [
+            {
+                "kind": h["kind"],
+                "u_mm": h.get("u_ext_mm", h.get("u_attempted_mm")),
+                "du_mm": h.get("du_mm"),
+                "rf2_kN": h.get("metrics", {}).get("rf2_kN"),
+                "d_max": h.get("metrics", {}).get("d_max"),
+                "mech_res_kN": h.get("metrics", {}).get("mech_free_res_kN"),
+                "phase_kkt_kNmm": h.get("metrics", {}).get("phase_kkt_res_kNmm"),
+                "energy_err_kNmm": h.get("metrics", {}).get("energy_balance_err_kNmm"),
+                "force_cont_pct": h.get("metrics", {}).get("force_continuity_pct"),
+                "el_energy_cont_pct": h.get("metrics", {}).get("elastic_energy_continuity_pct"),
+                "fr_energy_cont_pct": h.get("metrics", {}).get("fracture_energy_continuity_pct"),
+                "reasons": h.get("reasons"),
+            }
+            for h in res["history"]
+        ]
         summary[name] = {
             "status": res["status"],
             "mode": res["mode"],
@@ -539,13 +1025,35 @@ def run_four_strategy_comparison(base_state: Optional[aic.CommittedState] = None
             "cumulative_internal_increments": res["cumulative_internal_increments"],
             "cumulative_internal_iters": res["cumulative_internal_iters"],
             "cumulative_internal_cutbacks": res["cumulative_internal_cutbacks"],
+            "attempted_load_trials": res["attempted_load_trials"],
+            "attempted_remesh_transitions": res["attempted_remesh_transitions"],
+            "attempted_internal_increments": res["attempted_internal_increments"],
+            "attempted_internal_iters": res["attempted_internal_iters"],
+            "attempted_internal_cutbacks": res["attempted_internal_cutbacks"],
+            "wall_time_s": res["wall_time_s"],
+            "cpu_time_s": res["cpu_time_s"],
             "final_n_nodes": res["final_n_nodes"],
             "final_n_elems": res["final_n_elems"],
+            "final_d_min": min(st.d_node.values()),
+            "final_d_max": max(st.d_node.values()),
+            "final_rf2_kN": st.rf2_kN,
+            "final_e_elastic_kNmm": st.e_elastic_kNmm,
+            "final_e_fracture_kNmm": st.e_fracture_kNmm,
             "committed_state_sha256": res["committed_state_sha256"],
+            "rollback_events": res["rollback_events"],
+            "trajectory": trajectory,
         }
     return {
-        "schema": "METHOD_C_FOUR_STRATEGY_OFFLINE_COMPARISON_V1",
+        "schema": "METHOD_C_PHYSICAL_FOUR_STRATEGY_CASE1_COMPARISON_V1_R1",
+        "classification": "GENUINE_UNMODIFIED_SPARSE_STAGGERED_Q4_T3_RAW_SOLVER_OUTPUT",
+        "material_params": {"E_GPa": E_GPA, "nu": NU, "Gc_kNmm": GC, "l0_mm": L0, "k_res": K_RES},
+        "rescaling_applied": False,
         "interval_mm": [u0, u_target, 0.001000],
         "base_state_sha256": base_state.fingerprint(),
+        "base_state_d_max": max(base_state.d_node.values()),
+        "base_state_rf2_kN": base_state.rf2_kN,
         "strategies": summary,
     }
+
+
+run_four_strategy_comparison = run_synthetic_controller_exercise

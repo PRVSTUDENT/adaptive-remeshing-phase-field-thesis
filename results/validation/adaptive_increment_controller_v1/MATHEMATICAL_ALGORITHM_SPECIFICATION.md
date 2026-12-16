@@ -49,7 +49,7 @@ If a conditional remesh fails re-equilibration or any matched-load gate, the rem
 ## 5. Convergence-Controlled External Step Adaptation
 
 After an accepted load advance (evaluated from $\mathcal{S}_{k+1}$ only):
-- **Easy step**: internal cutbacks $C_k^{\mathrm{int}} = 0$, max internal iterations per increment $I_k^{\max} \le I_{\mathrm{easy}}$, and $\max|\Delta d_k| \le \Delta d_{\mathrm{easy}}$; after $p_{\mathrm{grow}}$ consecutive easy steps, expand $\Delta u_{k+1} = \min(\Delta u_{\max}, \gamma_{\mathrm{grow}} \Delta u_k)$.
+- **Easy step**: internal cutbacks $C_k^{\mathrm{int}} = 0$, measured maximum internal iterations per increment $I_k^{\max} \le I_{\mathrm{easy}}$, and $\max|\Delta d_k| \le \Delta d_{\mathrm{easy}}$; after $p_{\mathrm{grow}}$ consecutive easy steps, expand $\Delta u_{k+1} = \min(\Delta u_{\max}, \gamma_{\mathrm{grow}} \Delta u_k)$.
 - **Difficult step**: $C_k^{\mathrm{int}} > 0$ or $I_k^{\max} > I_{\mathrm{tight}}$ or $\max|\Delta d_k| > \Delta d_{\mathrm{tight}}$; tighten $\Delta u_{k+1} = \max(\Delta u_{\min}, \gamma_{\mathrm{shrink}} \Delta u_k)$ and reset easy streak to $0$.
 - **Otherwise**: retain $\Delta u_{k+1} = \Delta u_k$.
 
