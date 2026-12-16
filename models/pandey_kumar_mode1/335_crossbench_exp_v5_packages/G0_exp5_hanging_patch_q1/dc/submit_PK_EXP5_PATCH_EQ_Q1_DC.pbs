@@ -36,6 +36,16 @@ for CF in cb_exec_mode_v3.txt cb_exec_mode_v3.sha256 cb_attempt_auth_v1.txt cb_a
     cp -p "${RUN_DIR}/${CF}" "${ATTEMPT_DIR}/${CF}"
 done
 cd "${ATTEMPT_DIR}"
-python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC_stdout.log" --sta-path "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC.sta" --inactivity-s 1800 --wall-s 3300 --exec-record "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "RES-M1G0-EXP5-PATCH-DC-0001" -- abaqus job=PK_EXP5_PATCH_EQ_Q1_DC input="PK_EXP5_PATCH_EQ_Q1.inp" user="f42_mixed_uel_committed_obstacle_exp_v5.for" cpus=1 memory="16 gb" datacheck interactive
+WD_RC=0
+python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC_stdout.log" --sta-path "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC.sta" --inactivity-s 1800 --wall-s 3300 --exec-record "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "RES-M1G0-EXP5-PATCH-DC-0001" -- abaqus job=PK_EXP5_PATCH_EQ_Q1_DC input="PK_EXP5_PATCH_EQ_Q1.inp" user="f42_mixed_uel_committed_obstacle_exp_v5.for" cpus=1 memory="16 gb" datacheck interactive || WD_RC=$?
+if [[ -f "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC_exec_record.json" ]]; then cp -p "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC_exec_record.json" "${RUN_DIR}/PK_EXP5_PATCH_EQ_Q1_DC_exec_record.json"; fi
 if [[ -f "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC.dat" ]]; then cp -p "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC.dat" "${RUN_DIR}/PK_EXP5_PATCH_EQ_Q1_DC.dat"; fi
+if [[ ! -f "${RUN_DIR}/M1_G0_DC_BINDING.json" ]]; then echo "MISSING_M1_G0_DC_BINDING" >&2; exit 89; fi
+cp -p "${RUN_DIR}/M1_G0_DC_BINDING.json" "${ATTEMPT_DIR}/M1_G0_DC_BINDING.json"
+G0_MAN_SHA="$(python3 -c 'import json,sys; print(str(json.load(open(sys.argv[1],encoding="utf-8"))["manifest_sha256"]).upper())' "${ATTEMPT_DIR}/M1_G0_DC_BINDING.json")"
+VD_RC=0
+python3 "${RUN_DIR}/n2_execution_guard.py" verify-datacheck --attempt-id "${ATTEMPT_ID}" --reservation-id "RES-M1G0-EXP5-PATCH-DC-0001" --attempt-dir "${ATTEMPT_DIR}" --dc-job "PK_EXP5_PATCH_EQ_Q1_DC" --dc-dat "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC.dat" --dc-msg "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC.msg" --dc-stdout "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC_stdout.log" --attempt-inp "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1.inp" --attempt-uel "${ATTEMPT_DIR}/f42_mixed_uel_committed_obstacle_exp_v5.for" --manifest-sha256 "${G0_MAN_SHA}" --exec-record "${ATTEMPT_DIR}/PK_EXP5_PATCH_EQ_Q1_DC_exec_record.json" --expected-inp-sha256 "E9FE59F0D4C61C242B03770A3F8CD21675A7FA9C7AC0EC35F8C7AA033EF3A3EA" --expected-uel-sha256 "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D" --pbs-job-id "${PBS_JOBID:-manual}" --binding-json "${ATTEMPT_DIR}/M1_G0_DC_BINDING.json" --receipt-out "${ATTEMPT_DIR}/G0_EXP5_DATACHECK_RECEIPT.json" || VD_RC=$?
+if [[ -f "${ATTEMPT_DIR}/G0_EXP5_DATACHECK_RECEIPT.json" ]]; then cp -p "${ATTEMPT_DIR}/G0_EXP5_DATACHECK_RECEIPT.json" "${RUN_DIR}/G0_EXP5_DATACHECK_RECEIPT.json"; fi
+if [[ "${WD_RC}" -ne 0 ]]; then exit "${WD_RC}"; fi
+if [[ "${VD_RC}" -ne 0 ]]; then exit "${VD_RC}"; fi
 echo "PK_EXP5_PATCH_EQ_Q1_DC_FINISHED"

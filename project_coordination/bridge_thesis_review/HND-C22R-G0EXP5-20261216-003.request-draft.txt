@@ -1,0 +1,82 @@
+[BRIDGE_HANDOFF_ID=HND-C22R-G0EXP5-20261216-003]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "correlation_id": "HND-C22R-G0EXP5-20261216-003",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "task_id": "METHOD_C_CROSS_BENCHMARK_CBV2_G0_R2",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "predecessor_review_id": "HND-C22R-G0EXP5-20261216-002",
+  "reviewed_commit": "1e101973c286df7a1158aebcd035c91197686be9",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "github_commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/1e101973c286df7a1158aebcd035c91197686be9",
+  "review_type": "CBV2_G0_R2_G0_R09_AND_G0_R10_CLOSURE_AND_G0_DEPLOYMENT_RELEASE",
+  "preserved_baselines": {
+    "b45k_running_job": "1429182.mmaster02 (R, walltime 01:56:07, cput 01:48:45, cpupercent=97, untouched)",
+    "rc03_r3_dc": "1429183.mmaster02 (Exit_status=0)",
+    "frozen_production_uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v4_preserved": "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4",
+    "exp_v5_untouched": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D (anchor 71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B)",
+    "g0_reference_unchanged": "0.24281210812125065 kN vs uncracked 0.4857441361603714 kN (+100.0494%)",
+    "thresholds_unchanged": "1e-7 bounds/no-healing, +/-5% force/energy continuity, 1e-7 kN*mm balance, 1e-7 kN gate mech (vs 1e-10 kN Case 3 offline ref), 1e-6 phase stationarity, 1e-12 MPC, 1.0% G0 KINC=1 band",
+    "live_scripts_hpc_untouched": true,
+    "protected_job": "1424916"
+  },
+  "cbv2_g0_r2_closures": {
+    "G0_R09_physical_mesh_and_mpc_reconstruction": {
+      "gate_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
+      "gate_sha256": "982E27E490EF6FD34B373A47B0445DB570ED85252DCA34CD402D3ECF618BA4B9",
+      "examples_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/G0_R09_MESH_INVENTORY_EXAMPLES.json",
+      "examples_sha256": "F79CB89C8B7B6DD581A0807D3035CAC6A7EB53FB2B03ADA67A067F44B71FCFB9",
+      "test_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/tests/test_lane_b_gate_and_refiner.py",
+      "test_sha256": "2D2E1CDD14FD18BED5DCA869D8A601A9879F2C5342E7E347F8292A948F8290C0",
+      "summary": "Replaced _derive_mesh_metadata with _reconstruct_physical_mesh_and_mpcs: reconstructs exact e{eid}_gp{k} inventory from raw U1/Q4+U3/T3 connectivity (summary-only JSONs rejected); detects geometric T-junctions directly from physical element vertices (excluding RP/vis overlays); reconstructs expected DOF-1/2/3 MPCs and matches every parsed equation (mid, ea, eb, dof, 1.0, -0.5, -0.5). Verified on real PK_EXP5_PATCH_EQ_Q1.inp (40 GPs, 6 MPCs, 0 errors) and all 7 required G0-R09 negative/positive tests."
+    },
+    "G0_R10_authenticated_stage1_terminal_provenance": {
+      "candidate_summary_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/CANDIDATE_SUMMARY.json",
+      "candidate_summary_sha256": "DD5E6135DCD2AE539D3FE5A7FD2D2F74A884C8A517842A4F61B88C7309BE4658",
+      "trust_root_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py",
+      "trust_root_sha256": "37ACD34CA1856774EC4C7CA43DABA7A421B9EB0F98F51EFA0FE524136725B888",
+      "mode1_execution_gate": {
+        "before_sha256": "ABD76623891458830AF9B97088B288C41823CD1B093C24DCBC02494801DA85D3",
+        "after_sha256": "EC243300B0D75A09BCAF71094EF284E4818EADB0B408048E1E37333FC080E32B",
+        "patch_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/mode1_execution_gate.py.patch",
+        "patch_sha256": "39A8237E8429F0D418982CEE85D686DCAB6916645DEFF99E7FFB1D1A4D610E51"
+      },
+      "preflight_package49_authorization": {
+        "before_sha256": "E69817B4F3CA8612C9A894A4F8B5B3F2F6F1A56B9F75905F50B232B1A706B813",
+        "after_sha256": "41DCCFD7768663A9F5C46964D777E8F954137410BE2EAA502CA1EBD54FAE0C85",
+        "patch_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/preflight_package49_authorization.py.patch",
+        "patch_sha256": "4BB1586166B71BDF4AACE43C1FABDF50C043457E4E56B2D1734A6BB975924981"
+      },
+      "Submit_Mode1Batch": {
+        "before_sha256": "BAB9BFE1774302D53218CCFD86E45FA4E99D7B9FAC031EA3AF5B26CDE6C98212",
+        "after_sha256": "1BE821A7013DD7C46D998A3776AAD14A2546DA3683664C678273E289E7EE33B7",
+        "patch_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/Submit-Mode1Batch.ps1.patch",
+        "patch_sha256": "1B3BE35BA0F40D0858344F0B2C25817958D624696088A0A8B1D3C6CD51AC8EA0"
+      },
+      "test_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/tests/test_g0_exp5_controller_closure.py",
+      "test_sha256": "92298C4AAC679213D767CA45F66C243240F5CD3E5FDB6EFA12297C9AFB46C23F",
+      "summary": "record_g0_stage1_terminal_outcome reuses production MODE1_BATCH_SUBMISSIONS.json (pbs_job_id + reservation_id + command_sha256), harvested qstat -xf terminal JSON (job_state=F, Exit_status=0, PK_EXP5_PATCH_EQ_Q1_DC, run_dir), watchdog exec_record (dat_sha256, attempt_id, work_dir, returncode=0), DAT heading/job origin, and mandatory COMPLETED notification payload; prohibits overwrite/replay; cross-checked identically in Stage-2 preflight & dependency_error. Fixed G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT midnode IDs (12 & 17, 7D2653EE...)."
+    },
+    "regression_log": "pytest results/validation/cross_benchmark_resolution_v2/tests/ results/validation/shared_acceptance_gate_v2_d1_corrective/test_authenticated_gate.py results/validation/cross_benchmark_regression_v1/test_cross_benchmark_regression_v1.py -v -> 29 passed, 2 subtests passed in 115.38s (0 failed, 0 skipped, PS1 AST errors = 0)."
+  },
+  "image_manifest": [
+    {"id": "fig01", "path": "results/validation/cross_benchmark_resolution_v2/figures/fig01_c1_slit_defect_and_ablation.png", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/figures/fig01_c1_slit_defect_and_ablation.png", "sha256": "750D252AF5CB5AB8B24FB470565057512FDAD88ECE17C9BE9E7E6DE909FD0015"},
+    {"id": "fig02_review", "path": "results/validation/cross_benchmark_resolution_v2/figures/fig02_c1_c2_c4_fix13_meshes_review.png", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/figures/fig02_c1_c2_c4_fix13_meshes_review.png", "sha256": "D295CF269D4726545C191DFB3B59B6A5960CA078694F85BB8BCEB3FFBAF807C7"},
+    {"id": "fig03", "path": "results/validation/cross_benchmark_resolution_v2/figures/fig03_c2_healing_history_and_map.png", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/figures/fig03_c2_healing_history_and_map.png", "sha256": "357727A6CE666D0955BD4BBDEC58805D6E68650CC453854A30A98A3FF941EF14"},
+    {"id": "fig04_review", "path": "results/validation/cross_benchmark_resolution_v2/figures/fig04_c4_ligaments_372_vs_373_review.png", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/figures/fig04_c4_ligaments_372_vs_373_review.png", "sha256": "7E6EA71C7211150FC35272DF690B6353C80F93B01550E6A9B5FDC7E280855939"}
+  ],
+  "request": "Please inspect commit 1e101973c286df7a1158aebcd035c91197686be9 closing G0-R09 and G0-R10 and return scoped decisions ONLY for: (1) G0_R09_and_G0_R10_closure_plus_single_level_offline_qualification, (2) isolated_controller_g0_exp5_candidate_deployment_to_scripts_hpc (4 files preserving B45K_V6, RC03_V4_R3, and CE8D5EDC), and (3) conditional_two_stage_G0_execution (PK_EXP5_PATCH_EQ_Q1_DC 1 CPU/16 GB/1h max_submissions=1 no_retries, followed only after authenticated record_g0_stage1_outcome terminal receipt by PK_EXP5_PATCH_EQ_Q1 1 CPU/16 GB/1h max_submissions=1 no_retries via scripts/hpc/Invoke-Mode1Execution.ps1). P0/P1/P2 remain DEFERRED.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "CBV2-G0-R2 closes G0-R09 and G0-R10 offline (29 passed, 2 subtests passed in 115.38s); native Abaqus execution of PK_EXP5_PATCH_EQ_Q1_DC and PK_EXP5_PATCH_EQ_Q1 verifying native DOF-3 UR3 output, 6 hanging *EQUATIONs, and KINC=1 degraded stiffness (0.242812 kN vs +100.05% uncracked) remains unverified until executed.",
+    "expected_numerical_result": "Approval of G0-R09/G0-R10 closure, isolated controller deployment to scripts/hpc/, and bounded conditional Stage-1 PK_EXP5_PATCH_EQ_Q1_DC -> Stage-2 PK_EXP5_PATCH_EQ_Q1 execution via scripts/hpc/Invoke-Mode1Execution.ps1.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
+
+Return exactly ONE ```json fenced JSON object matching the canonical schema and no surrounding prose.

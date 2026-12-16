@@ -3,7 +3,7 @@
 1. **Abaqus Phase-Field DOF-3 Output Mapping**:
    - The deck activates nodal DOF 3 (`*USER ELEMENT ... / 3`) for phase field `d` on physical nodes `N_PHYS` (`1..18`) while `N_RP (999999)` owns only DOFs `1, 2`.
    - Native extraction uses `*NODE OUTPUT, NSET=N_PHYS / U, UR` and `*NODE PRINT, FREQ=1, NSET=N_PHYS / U1, U2, UR3`, mapping active DOF 3 to `UR3` (`Odb`/`DAT`) at every accepted increment (`FREQ=1`).
-   - Stage-1 datacheck verifies input syntax only; Stage-2 harvest MUST independently extract and verify all 18 `N_PHYS` nodal `UR3` values and 40 GP `SDV1` values.
+   - Stage-1 datacheck verifies input syntax only; Stage-2 harvest MUST independently extract and verify all 18 `N_PHYS` nodal `UR3` values and 40 GP `SDV1` values (comparing nodal `UR3` and GP `SDV1` via bilinear Q4 shape-function interpolation `N(xi_g, eta_g) * UR3_elem`, without presuming equality to arithmetic GP averages).
 
 2. **Test Scope Distinction & First Accepted Increment**:
    - **Step-1 KINC=1 Prescribed-Damage Stiffness Check**: Selects the accepted Step-1 increment with `N_RP U2 == 0.0020 mm` (`|U2 - 0.002| <= 1e-9`) and checks `RF2` against `g0_patch_reference.json` (`0.24281211 kN`, `±1%` band `[0.24038399, 0.24524023] kN`), vs uncracked Defect-E `0.48574414 kN` (`+100.05%` higher).

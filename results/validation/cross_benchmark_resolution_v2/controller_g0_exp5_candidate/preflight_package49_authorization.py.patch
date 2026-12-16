@@ -6,16 +6,16 @@
                           'cb_attempt_auth_v1.txt', 'cb_attempt_auth_v1.sha256']
 +G0_EXP5_ADAPTER = 'mode1-exp-v5-g0-patch-v1'
 +G0_EXP5_UEL_SHA = '457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D'
-+G0_EXP5_DC_MANIFEST_SHA = '1FC8D3892774BD9CE36B06C2802E1172CB88F9668B842C17B3F34184D18C8C5A'
-+G0_EXP5_SOLVE_MANIFEST_SHA = 'AB90BFFDBF85700067DBBA3495F45EA11B467D50085358A24BA68E708756AE0C'
-+G0_EXP5_DC_PBS_SHA = '2D64B332B8026E604EC51901524C14BF39EB42E8D773570D4014782B95BD5605'
++G0_EXP5_DC_MANIFEST_SHA = 'D4A766C47148297480F04C0D837EF163426C9313A1B1AD8BEBE47976005DCFA0'
++G0_EXP5_SOLVE_MANIFEST_SHA = 'F63F3EA5FDDEB1F075A74E771E204951D4AE5B54E61B5EAEE1620241FCB89DDD'
++G0_EXP5_DC_PBS_SHA = '9E9C22B31F111CE2A8CB44A0E995040F7A7B2E235C97A3535F25F5F7E45E4FE8'
 +G0_EXP5_SOLVE_PBS_SHA = '8AFFA70004D705F335EF53DF56B1051BCF522D3DE61934CACAA71EE15D3520EE'
 +G0_EXP5_NOTIF_SHA = '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11'
 +G0_EXP5_WATCHDOG_SHA = 'E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21'
  
  
  def rc03v4_stage1_preflight_binding(contract_id=RC03V4_STAGE1_CONTRACT_ID):
-@@ -694,6 +702,79 @@
+@@ -694,6 +702,81 @@
              verify_standalone_pbs_contract(text, standalone_pin)
              if standalone_pin.get('pbs_sha256'):
                  require(hashlib.sha256(text.encode('utf-8')).hexdigest().upper() == standalone_pin['pbs_sha256'].upper(), 'Standalone SOLVE PBS hash mismatch')
@@ -46,6 +46,7 @@
 +                    and re.fullmatch(r'\d+\.mmaster02', str(rcpt.get('pbs_job_id') or ''))
 +                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('dat_sha256') or ''))
 +                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('exec_record_sha256') or ''))
++                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('dc_guard_receipt_sha256') or ''))
 +                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('scheduler_terminal_sha256') or ''))
 +                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('notification_evidence_sha256') or ''))
 +                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('receipt_sha256') or '')),
@@ -66,6 +67,7 @@
 +                'dat_path': rcpt.get('dat_path'),
 +                'dat_sha256': str(rcpt.get('dat_sha256') or '').upper(),
 +                'exec_record_sha256': str(rcpt.get('exec_record_sha256') or '').upper(),
++                'dc_guard_receipt_sha256': str(rcpt.get('dc_guard_receipt_sha256') or '').upper(),
 +                'scheduler_terminal_sha256': str(rcpt.get('scheduler_terminal_sha256') or '').upper(),
 +                'notification_evidence_sha256': str(rcpt.get('notification_evidence_sha256') or '').upper(),
 +                'submission_receipt_verified': bool(rcpt.get('submission_receipt_verified')),

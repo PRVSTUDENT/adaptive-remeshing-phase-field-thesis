@@ -7,7 +7,7 @@
     "uel_active_phase_dof": 3,
     "abaqus_output_request": "*NSET, NSET=N_PHYS (1..18) + *NODE OUTPUT, NSET=N_PHYS / U, UR + *NODE PRINT, FREQ=1, NSET=N_PHYS / U1, U2, UR3",
     "rp_exclusion_reason": "N_RP (999999) owns mechanical DOFs (1, 2) only; UR3 on physical nodes 1..18 is the standard Abaqus output channel mapped to rotational DOF 3 used here for phase field d.",
-    "extraction_verification_rule": "Stage-1 datacheck verifies keyword compilation; Stage-2 post-processing MUST verify non-NaN U1, U2, UR3 for ALL 18 nodes in N_PHYS from both .odb and .dat at every accepted increment (FREQ=1) and confirm UR3(1..18) against SDV1 GP averages and D_LB_N obstacle bounds."
+    "extraction_verification_rule": "Stage-1 datacheck verifies keyword compilation; Stage-2 post-processing MUST verify non-NaN U1, U2, UR3 for ALL 18 nodes in N_PHYS from both .odb and .dat at every accepted increment (FREQ=1), compare GP SDV1 against bilinear Q4 shape-function interpolation of nodal UR3 (not elementwise arithmetic averages), and verify D_LB_N obstacle bounds."
   },
   "first_accepted_increment_identification": {
     "step": 1,

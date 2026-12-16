@@ -64,37 +64,128 @@ def _build_shadow_repo(troot: Path):
     return hpc_dir, tg0
 
 
-def _write_authentic_stage1_evidence(ev_dir: Path, pbs_id: str = "1499901.mmaster02"):
-    ev_dir.mkdir(parents=True, exist_ok=True)
-    dat_p = ev_dir / "PK_EXP5_PATCH_EQ_Q1_DC.dat"
-    dat_b = b"Abaqus 2023\n*HEADING: EXP_V5 Method C PK_EXP5_PATCH_EQ_Q1\nJob: PK_EXP5_PATCH_EQ_Q1_DC\nANALYSIS DATACHECK COMPLETE\n"
-    dat_p.write_bytes(dat_b)
-    dat_sha = hashlib.sha256(dat_b).hexdigest().upper()
+def run_genuine_g0_producer_offline(
+    scratch_root: Path,
+    dc_dir: Path,
+    manifest_sha256: str,
+    pbs_id: str = "1499901.mmaster02",
+    override_run_rel: str | None = None,
+) -> dict:
+    """G0-R10A: Run the ACTUAL pinned dc/n2_execution_guard.py (run-watchdog + verify-datacheck)
+    using a harmless local mock Abaqus subprocess, without synthesizing absent fields.
+    """
+    run_rel = override_run_rel or "scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc"
+    run_dir = scratch_root / run_rel
+    attempt_id = f"pk_exp5_patch_eq_q1_dc_{pbs_id}"
+    attempt_dir = run_dir / "attempts" / attempt_id
+    attempt_dir.mkdir(parents=True, exist_ok=True)
 
-    sched_p = ev_dir / "qstat_xf_terminal.json"
+    guard_py = dc_dir / "n2_execution_guard.py"
+    shutil.copy2(dc_dir / "PK_EXP5_PATCH_EQ_Q1.inp", attempt_dir / "PK_EXP5_PATCH_EQ_Q1.inp")
+    shutil.copy2(
+        dc_dir / "f42_mixed_uel_committed_obstacle_exp_v5.for",
+        attempt_dir / "f42_mixed_uel_committed_obstacle_exp_v5.for",
+    )
+    inp_sha = hashlib.sha256((attempt_dir / "PK_EXP5_PATCH_EQ_Q1.inp").read_bytes()).hexdigest().upper()
+    uel_sha = hashlib.sha256((attempt_dir / "f42_mixed_uel_committed_obstacle_exp_v5.for").read_bytes()).hexdigest().upper()
+
+    bind_path = attempt_dir / "M1_G0_DC_BINDING.json"
+    bind_path.write_text(json.dumps({
+        "reservation_id": "RES-M1G0-EXP5-PATCH-DC-0001",
+        "manifest_sha256": manifest_sha256.upper(),
+        "job_id": "PK_EXP5_PATCH_EQ_Q1_DC",
+        "dc_job": "PK_EXP5_PATCH_EQ_Q1_DC",
+        "inp_sha256": inp_sha,
+        "uel_sha256": uel_sha,
+    }), encoding="utf-8")
+
+    mock_abq = attempt_dir / "mock_abaqus_dc.py"
+    mock_abq.write_text(
+        "from pathlib import Path\n"
+        "Path('PK_EXP5_PATCH_EQ_Q1_DC.dat').write_text("
+        "'Abaqus 2023\\n*HEADING: EXP_V5 Method C PK_EXP5_PATCH_EQ_Q1\\n"
+        "Job: PK_EXP5_PATCH_EQ_Q1_DC\\nANALYSIS DATACHECK COMPLETE\\n', encoding='utf-8')\n"
+        "Path('PK_EXP5_PATCH_EQ_Q1_DC.msg').write_text("
+        "'Abaqus 2023\\nFor use by TU Bergakademie Freiberg\\n', encoding='utf-8')\n"
+        "print('Checked out license from Flexnet server license.tu-freiberg.de.')\n"
+        "print('Abaqus JOB PK_EXP5_PATCH_EQ_Q1_DC COMPLETED')\n",
+        encoding="utf-8",
+    )
+
+    stdout_log = attempt_dir / "PK_EXP5_PATCH_EQ_Q1_DC_stdout.log"
+    sta_path = attempt_dir / "PK_EXP5_PATCH_EQ_Q1_DC.sta"
+    exec_rec_path = attempt_dir / "PK_EXP5_PATCH_EQ_Q1_DC_exec_record.json"
+    dc_rcpt_path = attempt_dir / "G0_EXP5_DATACHECK_RECEIPT.json"
+
+    import sys as _sys
+    wd_res = subprocess.run(
+        [
+            _sys.executable, str(guard_py), "run-watchdog",
+            "--work-dir", str(attempt_dir),
+            "--stdout-log", str(stdout_log),
+            "--sta-path", str(sta_path),
+            "--inactivity-s", "120", "--wall-s", "300",
+            "--no-sta-watchdog",
+            "--exec-record", str(exec_rec_path),
+            "--attempt-id", attempt_id,
+            "--reservation-id", "RES-M1G0-EXP5-PATCH-DC-0001",
+            "--", _sys.executable, str(mock_abq),
+        ],
+        cwd=str(attempt_dir), stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True,
+    )
+
+    vd_res = subprocess.run(
+        [
+            _sys.executable, str(guard_py), "verify-datacheck",
+            "--attempt-id", attempt_id,
+            "--reservation-id", "RES-M1G0-EXP5-PATCH-DC-0001",
+            "--attempt-dir", str(attempt_dir),
+            "--dc-job", "PK_EXP5_PATCH_EQ_Q1_DC",
+            "--dc-dat", str(attempt_dir / "PK_EXP5_PATCH_EQ_Q1_DC.dat"),
+            "--dc-msg", str(attempt_dir / "PK_EXP5_PATCH_EQ_Q1_DC.msg"),
+            "--dc-stdout", str(stdout_log),
+            "--attempt-inp", str(attempt_dir / "PK_EXP5_PATCH_EQ_Q1.inp"),
+            "--attempt-uel", str(attempt_dir / "f42_mixed_uel_committed_obstacle_exp_v5.for"),
+            "--manifest-sha256", manifest_sha256.upper(),
+            "--exec-record", str(exec_rec_path),
+            "--expected-inp-sha256", inp_sha,
+            "--expected-uel-sha256", uel_sha,
+            "--pbs-job-id", pbs_id,
+            "--binding-json", str(bind_path),
+            "--receipt-out", str(dc_rcpt_path),
+        ],
+        cwd=str(attempt_dir), stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True,
+    )
+
+    # Emulate PBS tail copy into RUN_DIR for DAT (just like submit_PK_EXP5_PATCH_EQ_Q1_DC.pbs)
+    dat_harvest = run_dir / "PK_EXP5_PATCH_EQ_Q1_DC.dat"
+    shutil.copy2(attempt_dir / "PK_EXP5_PATCH_EQ_Q1_DC.dat", dat_harvest)
+    dat_sha = hashlib.sha256(dat_harvest.read_bytes()).hexdigest().upper()
+
+    sched_p = run_dir / "qstat_xf_terminal.json"
     sched_p.write_text(json.dumps({
         "Job_Id": pbs_id,
         "Job_Name": "PK_EXP5_PATCH_EQ_Q1_DC",
         "job_state": "F",
         "Exit_status": 0,
-        "Output_Path": f"mmaster02:/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/submit_PK_EXP5_PATCH_EQ_Q1_DC.log",
+        "Output_Path": "mmaster02:/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/submit_PK_EXP5_PATCH_EQ_Q1_DC.log",
     }), encoding="utf-8")
+    notif_p = run_dir / "notification_terminal.log"
+    notif_p.write_text(f"[COMPLETED] job={pbs_id} name=PK_EXP5_PATCH_EQ_Q1_DC exit=0\n", encoding="utf-8")
 
-    ex_p = ev_dir / "PK_EXP5_PATCH_EQ_Q1_DC_exec_record.json"
-    ex_p.write_text(json.dumps({
-        "reservation_id": "RES-M1G0-EXP5-PATCH-DC-0001",
-        "attempt_id": f"pk_exp5_patch_eq_q1_dc_{pbs_id}",
-        "work_dir": f"/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/attempts/pk_exp5_patch_eq_q1_dc_{pbs_id}",
-        "returncode": 0,
+    return {
+        "run_dir": run_dir,
+        "attempt_dir": attempt_dir,
+        "attempt_id": attempt_id,
+        "dat_path": dat_harvest,
         "dat_sha256": dat_sha,
-    }), encoding="utf-8")
-
-    notif_p = ev_dir / "notification_terminal.log"
-    notif_p.write_text(
-        f"[COMPLETED] job={pbs_id} name=PK_EXP5_PATCH_EQ_Q1_DC exit=0\n",
-        encoding="utf-8",
-    )
-    return dat_p, dat_sha, sched_p, ex_p, notif_p
+        "sched_path": sched_p,
+        "exec_record_path": exec_rec_path,
+        "dc_guard_receipt_path": dc_rcpt_path,
+        "notification_path": notif_p,
+        "watchdog_stdout": wd_res.stdout,
+        "verify_dc_stdout": vd_res.stdout,
+    }
 
 
 class TestG0Exp5ControllerClosure(unittest.TestCase):
@@ -160,35 +251,65 @@ class TestG0Exp5ControllerClosure(unittest.TestCase):
             self.assertIn("1499901.mmaster02", ps_dc.stdout)
 
             ev_dir = troot / "stage1_harvest"
-            dat_p, dat_sha, sched_p, ex_p, notif_p = _write_authentic_stage1_evidence(ev_dir, "1499901.mmaster02")
+            prod = run_genuine_g0_producer_offline(ev_dir, tg0 / "dc", dc_key, "1499901.mmaster02")
+            dat_p = prod["dat_path"]
+            dat_sha = prod["dat_sha256"]
+            sched_p = prod["sched_path"]
+            ex_p = prod["exec_record_path"]
+            dg_p = prod["dc_guard_receipt_path"]
+            notif_p = prod["notification_path"]
 
-            # G0-R10 adversarial checks (MUST reject before genuine recording, leaving Stage-2 blocked!):
+            # Assert real run-watchdog schema has NO fabricated work_dir or dat_sha256 fields!
+            ex_obj = json.loads(ex_p.read_text(encoding="utf-8"))
+            self.assertNotIn("work_dir", ex_obj)
+            self.assertNotIn("dat_sha256", ex_obj)
+            dg_obj = json.loads(dg_p.read_text(encoding="utf-8"))
+            self.assertEqual(dg_obj["schema"], "PKG312_R2_N2_DATACHECK_RECEIPT_V1")
+            self.assertTrue(dg_obj["passed"])
+
+            # Verify Submit-Mode1Batch.ps1 staged M1_G0_DC_BINDING.json via Invoke-GuardedSsh
+            ssh_log = log_file.read_text(encoding="utf-8")
+            self.assertIn("M1_G0_DC_BINDING.json", ssh_log)
+
+            # G0-R10 / G0-R10A adversarial checks (MUST reject before genuine recording, leaving Stage-2 blocked!):
+            # 0) Missing strict verify-datacheck receipt (even with valid exec_record)
+            with self.assertRaises(Exception):
+                self.gate.record_g0_stage1_outcome(
+                    tdc_man, pbs_job_id="1499901.mmaster02", exit_status=0,
+                    dat_path=dat_p, scheduler_terminal_path=sched_p,
+                    exec_record_path=ex_p, notification_evidence_path=notif_p,
+                    dc_guard_receipt_path=None, root=troot,
+                )
+
             # 1) Valid-looking PBS ID unrelated to MODE1_BATCH_SUBMISSIONS.json
             with self.assertRaises(Exception):
                 self.gate.record_g0_stage1_outcome(
                     tdc_man, pbs_job_id="1999999.mmaster02", exit_status=0,
                     dat_path=dat_p, scheduler_terminal_path=sched_p,
-                    exec_record_path=ex_p, notification_evidence_path=notif_p, root=troot,
+                    exec_record_path=ex_p, notification_evidence_path=notif_p,
+                    dc_guard_receipt_path=dg_p, root=troot,
                 )
 
-            # 2) Scheduler terminal not finished (job_state != 'F' / wrong run dir)
+            # 2) Scheduler terminal not finished (job_state != 'F')
             sched_bad = ev_dir / "qstat_bad.json"
             sched_bad.write_text(json.dumps({"Job_Id": "1499901.mmaster02", "Job_Name": "PK_EXP5_PATCH_EQ_Q1_DC", "job_state": "R", "Exit_status": 0, "Output_Path": "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/log"}), encoding="utf-8")
             with self.assertRaises(Exception):
                 self.gate.record_g0_stage1_outcome(
                     tdc_man, pbs_job_id="1499901.mmaster02", exit_status=0,
                     dat_path=dat_p, scheduler_terminal_path=sched_bad,
-                    exec_record_path=ex_p, notification_evidence_path=notif_p, root=troot,
+                    exec_record_path=ex_p, notification_evidence_path=notif_p,
+                    dc_guard_receipt_path=dg_p, root=troot,
                 )
 
-            # 3) Locally manufactured generic DAT without G0 Stage-1 heading signature (even matching completion phrase)
+            # 3) Locally manufactured generic DAT without G0 Stage-1 heading signature
             dat_mfg = ev_dir / "mfg.dat"
             dat_mfg.write_bytes(b"FOREIGN BENCHMARK\nANALYSIS DATACHECK COMPLETE\n")
             with self.assertRaises(Exception):
                 self.gate.record_g0_stage1_outcome(
                     tdc_man, pbs_job_id="1499901.mmaster02", exit_status=0,
                     dat_path=dat_mfg, scheduler_terminal_path=sched_p,
-                    exec_record_path=ex_p, notification_evidence_path=notif_p, root=troot,
+                    exec_record_path=ex_p, notification_evidence_path=notif_p,
+                    dc_guard_receipt_path=dg_p, root=troot,
                 )
 
             # 4) Unrelated / empty notification evidence
@@ -198,7 +319,34 @@ class TestG0Exp5ControllerClosure(unittest.TestCase):
                 self.gate.record_g0_stage1_outcome(
                     tdc_man, pbs_job_id="1499901.mmaster02", exit_status=0,
                     dat_path=dat_p, scheduler_terminal_path=sched_p,
-                    exec_record_path=ex_p, notification_evidence_path=notif_empty, root=troot,
+                    exec_record_path=ex_p, notification_evidence_path=notif_empty,
+                    dc_guard_receipt_path=dg_p, root=troot,
+                )
+
+            # 5) Mismatched exec_record digest vs verify-datacheck receipt
+            ex_tamper = ev_dir / "exec_record_tampered.json"
+            ex_mod = dict(ex_obj, wall_s=float(ex_obj.get("wall_s", 0.1)) + 1.0)
+            ex_tamper.write_text(json.dumps(ex_mod, indent=2), encoding="utf-8")
+            with self.assertRaises(Exception):
+                self.gate.record_g0_stage1_outcome(
+                    tdc_man, pbs_job_id="1499901.mmaster02", exit_status=0,
+                    dat_path=dat_p, scheduler_terminal_path=sched_p,
+                    exec_record_path=ex_tamper, notification_evidence_path=notif_p,
+                    dc_guard_receipt_path=dg_p, root=troot,
+                )
+
+            # 6) Incorrect attempt_dir (run outside reserved G0 run_dir/attempts/)
+            bad_prod = run_genuine_g0_producer_offline(
+                ev_dir / "wrong_dir", tg0 / "dc", dc_key, "1499901.mmaster02",
+                override_run_rel="scratchtemp/other/runs/unrelated_dc",
+            )
+            with self.assertRaises(Exception):
+                self.gate.record_g0_stage1_outcome(
+                    tdc_man, pbs_job_id="1499901.mmaster02", exit_status=0,
+                    dat_path=bad_prod["dat_path"], scheduler_terminal_path=sched_p,
+                    exec_record_path=bad_prod["exec_record_path"],
+                    notification_evidence_path=notif_p,
+                    dc_guard_receipt_path=bad_prod["dc_guard_receipt_path"], root=troot,
                 )
 
             # Stage-2 remains blocked for every invalid attempt above
@@ -213,19 +361,20 @@ class TestG0Exp5ControllerClosure(unittest.TestCase):
                 tdc_man, pbs_job_id="1499901.mmaster02", exit_status=0,
                 dat_path=dat_p, scheduler_terminal_path=sched_p,
                 exec_record_path=ex_p, notification_evidence_path=notif_p,
-                receipt_out_path=rcpt_out, root=troot,
+                dc_guard_receipt_path=dg_p, receipt_out_path=rcpt_out, root=troot,
             )
             self.assertEqual(rec["dat_sha256"], dat_sha)
             self.assertTrue(rec["submission_receipt_verified"])
             self.assertTrue(rec["scheduler_terminal_verified"])
             self.assertTrue(rec["notification_verified"])
 
-            # 5) Overwrite / replay attempt after Stage-1 already recorded MUST FAIL
+            # 7) Overwrite / replay attempt after Stage-1 already recorded MUST FAIL
             with self.assertRaises(Exception):
                 self.gate.record_g0_stage1_outcome(
                     tdc_man, pbs_job_id="1499901.mmaster02", exit_status=0,
                     dat_path=dat_p, scheduler_terminal_path=sched_p,
-                    exec_record_path=ex_p, notification_evidence_path=notif_p, root=troot,
+                    exec_record_path=ex_p, notification_evidence_path=notif_p,
+                    dc_guard_receipt_path=dg_p, root=troot,
                 )
 
             # 6) Recomputing receipt_sha256 after tampering pbs_job_id fails Stage-2 MODE1_BATCH_SUBMISSIONS cross-check

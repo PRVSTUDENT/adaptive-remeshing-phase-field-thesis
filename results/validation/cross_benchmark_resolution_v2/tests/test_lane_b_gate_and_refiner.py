@@ -447,6 +447,48 @@ class TestLaneBGateAndRefiner(unittest.TestCase):
             _swap_receiver_mesh(r, nc_dir, "sumonly", Path(mp), ms, eq_hang_count=3)
         assert_rejects(nc_base, mut_summary_only_mesh, "UNAUTHENTICATED_EVIDENCE")
 
+        # G0-R09A: Non-finite MPC weights (NaN, +Inf, -Inf) and non-finite coordinates fail closed
+        for label, bad_w in [("nan", float("nan")), ("pinf", float("inf")), ("ninf", float("-inf"))]:
+            def _mut_nonfinite_eq(r, _w=bad_w, _lbl=label):
+                bad_m = copy.deepcopy(nc_mesh_src)
+                bad_m["equations"][0]["w_a"] = _w
+                raw_txt = json.dumps(bad_m, indent=2)
+                mp_p = nc_dir / f"m_nonfin_{_lbl}.json"
+                mp_p.write_text(raw_txt, encoding="utf-8")
+                ms = hashlib.sha256(mp_p.read_bytes()).hexdigest()
+                _swap_receiver_mesh(r, nc_dir, f"nonfin_{_lbl}", mp_p, ms, eq_hang_count=3)
+            assert_rejects(nc_base, _mut_nonfinite_eq, "EQUILIBRIUM_GATE_FAIL")
+
+        def _mut_nonfinite_node(r):
+            bad_m = copy.deepcopy(nc_mesh_src)
+            first_nid = sorted(bad_m["nodes"].keys())[0]
+            bad_m["nodes"][first_nid] = [float("nan"), 0.0]
+            mp_p = nc_dir / "m_nonfin_node.json"
+            mp_p.write_text(json.dumps(bad_m, indent=2), encoding="utf-8")
+            ms = hashlib.sha256(mp_p.read_bytes()).hexdigest()
+            _swap_receiver_mesh(r, nc_dir, "nonfin_node", mp_p, ms, eq_hang_count=3)
+        assert_rejects(nc_base, _mut_nonfinite_node, "UNAUTHENTICATED_EVIDENCE")
+
+        g0_inp_raw = g0_inp.read_text(encoding="utf-8")
+        self.assertIn("4, 1, -0.5", g0_inp_raw)
+        for tag, bad_str in [("nan", "NaN"), ("pinf", "Inf"), ("ninf", "-Inf")]:
+            bad_inp = nc_dir / f"bad_eq_{tag}.inp"
+            bad_inp.write_text(
+                g0_inp_raw.replace("4, 1, -0.5", f"4, 1, {bad_str}", 1),
+                encoding="utf-8",
+            )
+            bm = gate_r._reconstruct_physical_mesh_and_mpcs(str(bad_inp))
+            self.assertGreater(len(bm["mpc_errors"]), 0, (tag, bm))
+
+        self.assertIn("1, 0.0000000000e+00, 0.0000000000e+00", g0_inp_raw)
+        bad_node_inp = nc_dir / "bad_node_nan.inp"
+        bad_node_inp.write_text(
+            g0_inp_raw.replace("1, 0.0000000000e+00, 0.0000000000e+00", "1, NaN, 0.0000000000e+00", 1),
+            encoding="utf-8",
+        )
+        bnm = gate_r._reconstruct_physical_mesh_and_mpcs(str(bad_node_inp))
+        self.assertFalse(bnm["known"], bnm)
+
         # G0-R01..R03 negative tests:
         base_dir = TMP_SCRATCH / "neg_base"
         base_dir.mkdir(parents=True, exist_ok=True)

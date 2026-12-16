@@ -37,14 +37,15 @@
   "lane_b_shared_gate_and_fix13": {
     "shared_acceptance_gate_v2_resolved": {
       "path": "results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
-      "sha256": "982E27E490EF6FD34B373A47B0445DB570ED85252DCA34CD402D3ECF618BA4B9",
+      "sha256": "B8271E034C5DE9378A83B504EFE55DF6875B0FBC3BD6829B004E825AE34D7E88",
       "mesh_inventory_examples_path": "results/validation/cross_benchmark_resolution_v2/G0_R09_MESH_INVENTORY_EXAMPLES.json",
       "mesh_inventory_examples_sha256": "F79CB89C8B7B6DD581A0807D3035CAC6A7EB53FB2B03ADA67A067F44B71FCFB9",
       "closed_gaps": [
         "D1-F01..F10", "SEC6-R05..R12", "CBV2-BLOCK-01..05", "G0-R01..R03",
-        "G0-R09 (independent physical U1/Q4+U3/T3 GP ID reconstruction & geometric T-junction MPC verification excluding RP/vis overlays)"
+        "G0-R09 (independent physical U1/Q4+U3/T3 GP ID reconstruction & geometric T-junction MPC verification excluding RP/vis overlays)",
+        "G0-R09A (finite-number checks on JSON & INP node coordinates and MPC weights rejecting NaN/+Inf/-Inf)"
       ],
-      "offline_status": "CLOSED_G0_R09_PASS_OFFLINE"
+      "offline_status": "CLOSED_G0_R09_R09A_PASS_OFFLINE"
     },
     "donor_space_refiner_v2": {
       "path": "results/validation/cross_benchmark_resolution_v2/donor_space_refiner_v2.py",
@@ -59,7 +60,7 @@
     },
     "shared_deck_and_pkg_builder_v2": {
       "path": "results/validation/cross_benchmark_resolution_v2/shared_deck_and_pkg_builder_v2.py",
-      "sha256": "F4516E7589C41FDF7C4DC18085FBA1EAAFAE1466CF8B8D3E5F505373FEEA776D"
+      "sha256": "A531E07805112181908A50EF4518291E32796591CDE623217236201EE9D0F8E0"
     },
     "g0_patch_reference": {
       "script_path": "results/validation/cross_benchmark_resolution_v2/g0_patch_reference.py",
@@ -72,19 +73,22 @@
     },
     "g0_measurement_and_acceptance_contract": {
       "json_path": "results/validation/cross_benchmark_resolution_v2/G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.json",
-      "json_sha256": "7D2653EEBCB4F9A0CEDF760180AFE54495C87AB8E8192F6859E109FCDEE7DB59",
+      "json_sha256": "4B76DFA945F76CF54404735A98F23443EC51C6503B6A7830A700E8B8C4977D57",
       "md_path": "results/validation/cross_benchmark_resolution_v2/G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.md",
-      "md_sha256": "CBBC66E46CEBC40F320118F3659B99DC0C2B8DAF62FCAFF0786EB1013C2E5F69"
+      "md_sha256": "0AEE57C4BEF4E578F06F66A475C6EE583E8F8C6BE49F4202C99C0F787CF3B863"
     },
     "isolated_controller_g0_exp5_candidate": {
       "dir": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate",
       "deployed_to_live_scripts_hpc": false,
       "closed_gaps": [
         "G0-R05..R07",
-        "G0-R10 (bound record_g0_stage1_terminal_outcome to MODE1_BATCH_SUBMISSIONS.json + scheduler terminal qstat -xf record + watchdog exec_record + DAT origin + notification payload; overwrite/replay prohibited)"
+        "G0-R10 (bound record_g0_stage1_terminal_outcome to MODE1_BATCH_SUBMISSIONS.json + scheduler terminal qstat -xf record + DAT origin + notification payload; overwrite/replay prohibited)",
+        "G0-R10A (real n2_execution_guard.py run-watchdog + verify-datacheck PKG312_R2_N2_DATACHECK_RECEIPT_V1 producer-consumer compatibility proven via subprocess offline regression)"
       ],
+      "producer_consumer_proof_path": "results/validation/cross_benchmark_resolution_v2/G0_R10A_PRODUCER_CONSUMER_PROOF.json",
+      "producer_consumer_proof_sha256": "91A1709A32065157FA1455E9444AF3A75246BBE2D800BA4F3BB0EC19049E0A63",
       "candidate_summary_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/CANDIDATE_SUMMARY.json",
-      "candidate_summary_sha256": "DD5E6135DCD2AE539D3FE5A7FD2D2F74A884C8A517842A4F61B88C7309BE4658"
+      "candidate_summary_sha256": "3A9C0B72C57347DD513D0BBE5FC3D3302B588BA89CD0596AA0E32DB3BFA3E58B"
     }
   }
 }

@@ -529,6 +529,9 @@ def write_exp_v5_pbs(
     *,
     datacheck: bool,
     solve_job_for_dc: Optional[str] = None,
+    emit_verify_datacheck: bool = False,
+    expected_inp_sha256: Optional[str] = None,
+    expected_uel_sha256: Optional[str] = None,
 ) -> str:
     dc_flag = "datacheck " if datacheck else ""
     inact_s = 1800 if datacheck else 7200
@@ -581,6 +584,18 @@ def write_exp_v5_pbs(
         "done",
         'cd "${ATTEMPT_DIR}"',
         (
+            f'WD_RC=0\n'
+            f'python3 "${{RUN_DIR}}/n2_execution_guard.py" run-watchdog '
+            f'--work-dir "${{ATTEMPT_DIR}}" '
+            f'--stdout-log "${{ATTEMPT_DIR}}/{abq_job}_stdout.log" '
+            f'--sta-path "${{ATTEMPT_DIR}}/{abq_job}.sta" '
+            f'--inactivity-s {inact_s} --wall-s {wall_s} '
+            f'--exec-record "${{ATTEMPT_DIR}}/{abq_job}_exec_record.json" '
+            f'--attempt-id "${{ATTEMPT_ID}}" '
+            f'--reservation-id "{reservation_id}" '
+            f'-- abaqus job={abq_job} input="{inp_name}" user="{uel_name}" cpus=1 memory="16 gb" {dc_flag}interactive || WD_RC=$?'
+            if (datacheck and emit_verify_datacheck)
+            else
             f'python3 "${{RUN_DIR}}/n2_execution_guard.py" run-watchdog '
             f'--work-dir "${{ATTEMPT_DIR}}" '
             f'--stdout-log "${{ATTEMPT_DIR}}/{abq_job}_stdout.log" '
@@ -592,7 +607,39 @@ def write_exp_v5_pbs(
             f'-- abaqus job={abq_job} input="{inp_name}" user="{uel_name}" cpus=1 memory="16 gb" {dc_flag}interactive'
         ),
     ]
-    if stage_dc_copy:
+    if datacheck and emit_verify_datacheck and solve_job_for_dc:
+        assert expected_inp_sha256 and expected_uel_sha256, "verify-datacheck requires expected inp and uel sha256"
+        lines.extend([
+            f'if [[ -f "${{ATTEMPT_DIR}}/{abq_job}_exec_record.json" ]]; then cp -p "${{ATTEMPT_DIR}}/{abq_job}_exec_record.json" "${{RUN_DIR}}/{abq_job}_exec_record.json"; fi',
+            stage_dc_copy,
+            'if [[ ! -f "${RUN_DIR}/M1_G0_DC_BINDING.json" ]]; then echo "MISSING_M1_G0_DC_BINDING" >&2; exit 89; fi',
+            'cp -p "${RUN_DIR}/M1_G0_DC_BINDING.json" "${ATTEMPT_DIR}/M1_G0_DC_BINDING.json"',
+            'G0_MAN_SHA="$(python3 -c \'import json,sys; print(str(json.load(open(sys.argv[1],encoding="utf-8"))["manifest_sha256"]).upper())\' "${ATTEMPT_DIR}/M1_G0_DC_BINDING.json")"',
+            'VD_RC=0',
+            (
+                f'python3 "${{RUN_DIR}}/n2_execution_guard.py" verify-datacheck '
+                f'--attempt-id "${{ATTEMPT_ID}}" '
+                f'--reservation-id "{reservation_id}" '
+                f'--attempt-dir "${{ATTEMPT_DIR}}" '
+                f'--dc-job "{abq_job}" '
+                f'--dc-dat "${{ATTEMPT_DIR}}/{abq_job}.dat" '
+                f'--dc-msg "${{ATTEMPT_DIR}}/{abq_job}.msg" '
+                f'--dc-stdout "${{ATTEMPT_DIR}}/{abq_job}_stdout.log" '
+                f'--attempt-inp "${{ATTEMPT_DIR}}/{inp_name}" '
+                f'--attempt-uel "${{ATTEMPT_DIR}}/{uel_name}" '
+                f'--manifest-sha256 "${{G0_MAN_SHA}}" '
+                f'--exec-record "${{ATTEMPT_DIR}}/{abq_job}_exec_record.json" '
+                f'--expected-inp-sha256 "{expected_inp_sha256.upper()}" '
+                f'--expected-uel-sha256 "{expected_uel_sha256.upper()}" '
+                f'--pbs-job-id "${{PBS_JOBID:-manual}}" '
+                f'--binding-json "${{ATTEMPT_DIR}}/M1_G0_DC_BINDING.json" '
+                f'--receipt-out "${{ATTEMPT_DIR}}/G0_EXP5_DATACHECK_RECEIPT.json" || VD_RC=$?'
+            ),
+            'if [[ -f "${ATTEMPT_DIR}/G0_EXP5_DATACHECK_RECEIPT.json" ]]; then cp -p "${ATTEMPT_DIR}/G0_EXP5_DATACHECK_RECEIPT.json" "${RUN_DIR}/G0_EXP5_DATACHECK_RECEIPT.json"; fi',
+            'if [[ "${WD_RC}" -ne 0 ]]; then exit "${WD_RC}"; fi',
+            'if [[ "${VD_RC}" -ne 0 ]]; then exit "${VD_RC}"; fi',
+        ])
+    elif stage_dc_copy:
         lines.append(stage_dc_copy)
     lines.extend([f'echo "{abq_job}_FINISHED"', ""])
     pbs_path.write_bytes("\n".join(lines).encode("utf-8"))
@@ -862,6 +909,9 @@ def build_g0_hanging_patch(uel_path: Path) -> Dict[str, Any]:
             pbs_p, base_job, rs["run_dir"], inp.name, uel_path.name,
             walltime_hours=1, reservation_id=rs["res_id"], datacheck=rs["datacheck"],
             solve_job_for_dc=(base_job if rs["datacheck"] else None),
+            emit_verify_datacheck=bool(rs["datacheck"]),
+            expected_inp_sha256=dstats["inp_sha256"].upper(),
+            expected_uel_sha256=EXP_V5_SHA256,
         )
         files = {
             inp.name: sha256_file_lower(inp),

@@ -1,0 +1,315 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-G0EXP5-20261216-003",
+  "task_id": "METHOD_C_CROSS_BENCHMARK_CBV2_G0_R2",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "1e101973c286df7a1158aebcd035c91197686be9",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "CBV2-G0-R2 materially improves physical mesh reconstruction, exact integration-point identification, hanging-node MPC verification and Stage-1 execution provenance. The principal mathematical approach is accepted. However, independent inspection of the actual pinned G0 PBS script and its watchdog producer reveals a concrete producer-consumer incompatibility: the new controller requires work_dir and dat_sha256 fields in the watchdog execution record, but the actual run-watchdog implementation does not emit either field. The positive regression fixture manually supplies these fields, thereby concealing a deterministic failure of the real Stage-1 terminal recording path. Releasing the current package would risk consuming the single authorized datacheck submission without enabling Stage-2. Correct this specific incompatibility offline before native release. A separate small finite-number validation defect remains in the shared MPC gate.",
+  "subdecisions": {
+    "G0_R09_and_G0_R10_closure_plus_single_level_offline_qualification": {
+      "decision": "REJECT",
+      "G0_R09_independent_physical_mesh_inventory": "APPROVE",
+      "G0_R09_geometric_hanging_node_reconstruction": "APPROVE_WITHIN_REGISTERED_SINGLE_LEVEL_2_TO_1_SCOPE",
+      "G0_R09_complete_fail_closed_MPC_validation": "REJECT_PENDING_FINITE_COEFFICIENT_CHECK",
+      "G0_R10_submission_reservation_binding": "APPROVE",
+      "G0_R10_terminal_record_producer_consumer_compatibility": "REJECT",
+      "single_level_FIX13_mathematical_prolongation": "APPROVE",
+      "single_level_offline_qualification": "PARTIAL_APPROVAL",
+      "qualified_subscope": "SINGLE_LEVEL_INITIAL_CONFORMING_DONOR_ONLY",
+      "repeated_multilevel_refinement": "NOT_QUALIFIED",
+      "reason": "The previous metadata-only reconstruction defect is substantially corrected. The new implementation reconstructs element-specific GP identities and derives expected constraints from physical element connectivity and geometry. Nevertheless, nonfinite MPC coefficients can evade the comparison checks, and the actual native watchdog output cannot satisfy the new terminal consumer."
+    },
+    "isolated_controller_g0_exp5_candidate_deployment_to_scripts_hpc": {
+      "decision": "REJECT",
+      "deployment_authorized": false,
+      "reason": "The pinned candidate controller is incompatible with the actual pinned native Stage-1 execution-record schema. The reported mocked execution regression does not exercise the genuine watchdog output producer."
+    },
+    "conditional_two_stage_G0_execution": {
+      "decision": "REJECT",
+      "scientific_experiment_design": "APPROVE",
+      "stage1_dc_execution_authorized": false,
+      "stage2_solve_execution_authorized": false,
+      "new_pbs_submissions_authorized": 0,
+      "reason": "Preserve the single-submission datacheck allowance until the deterministic terminal-record incompatibility is corrected and the genuine producer-to-consumer path has passed offline regression. No scientific or physical redesign of G0 is requested."
+    }
+  },
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Shared acceptance gate V2 physical reconstruction",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
+      "finding": "The _reconstruct_physical_mesh_and_mpcs implementation rejects summary-only mesh JSON, reads physical Q4/T3 connectivity, constructs exact e{eid}_gp{k} material-point identities, identifies geometric midpoint T-junctions and compares expected versus actual hanging-node equations. This is a material correction of G0-R09."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "G0 terminal consumer",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py",
+      "finding": "record_g0_stage1_terminal_outcome now binds the controller reservation to MODE1_BATCH_SUBMISSIONS.json, validates scheduler job identity and completion, requires watchdog execution evidence and notification content, and rejects duplicate terminal recording. However, it explicitly requires ex_obj.get('work_dir') to contain the G0 run directory and ex_obj.get('dat_sha256') to match the DAT digest."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Actual pinned Stage-1 watchdog producer",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/dc/n2_execution_guard.py",
+      "finding": "The actual run-watchdog execution record contains attempt_id, reservation_id, pid, returncode, launch_epoch, exit_epoch, wall_s, solver_process_exited, process_tree_terminated, descendants_verified_dead, timed_out_reason, unique_accepted_increments_observed, stdout_log_path and stdout_sha256. It does not contain work_dir or dat_sha256. A separate existing datacheck-receipt producer does include attempt_dir, dc_dat_path, dat_sha256, exec_record_sha256, manifest_sha256, inp_sha256 and uel_sha256."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Actual pinned Stage-1 PBS execution script",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/dc/submit_PK_EXP5_PATCH_EQ_Q1_DC.pbs",
+      "finding": "The PBS script invokes run-watchdog with --work-dir, --exec-record, --attempt-id and --reservation-id, then copies the DAT into RUN_DIR. It does not invoke the separate strict datacheck-receipt producer. Passing --work-dir into the watchdog does not cause work_dir to be serialized into its execution record."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Positive controller regression fixture",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/tests/test_g0_exp5_controller_closure.py",
+      "finding": "_write_authentic_stage1_evidence manually constructs an execution-record JSON containing work_dir and dat_sha256. Those are precisely the two fields absent from the real watchdog producer. Consequently, the positive mocked regression demonstrates compatibility with the synthetic fixture but not compatibility with the actual native package."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Production submission receipt implementation",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/scripts/hpc/Submit-Mode1Batch.ps1",
+      "finding": "The production submission path writes pbs_job_id, reservation_id, submitted_at and command_sha256 into MODE1_BATCH_SUBMISSIONS.json. Reusing these production records is appropriate and should be retained."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Corrected G0 measurement contract",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1e101973c286df7a1158aebcd035c91197686be9/results/validation/cross_benchmark_resolution_v2/G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.json",
+      "finding": "The contract now identifies hanging midnodes 12 and 17, with interpolation endpoints 4/5 and 5/6 respectively. It retains all six DOF constraints, the unchanged degraded-force reference, separate residual tolerances and explicit UNVERIFIED restart parity."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "artifact": "Regression execution",
+      "finding": "29 passed, 2 subtests passed in 115.38 seconds, zero failures, zero skips and zero PowerShell AST errors. These results were not independently reproduced. The identified fixture mismatch explains why passing tests do not establish native terminal-record compatibility."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "artifact": "Preserved baselines",
+      "finding": "B45K job 1429182.mmaster02 remains running, RC03 R3 datacheck 1429183.mmaster02 completed successfully, and CE8D5EDC, EXP_V4, EXP_V5 and existing live controller files remain preserved according to the handoff. No independent live scheduler query was performed."
+    }
+  ],
+  "blocking_findings": [
+    {
+      "id": "G0-R10A",
+      "severity": "BLOCKING",
+      "classification": "DETERMINISTIC_NATIVE_EXECUTION_RECORD_SCHEMA_MISMATCH",
+      "component": "G0 Stage-1 watchdog producer and terminal-outcome consumer",
+      "root_cause": "The controller consumes two fields that the pinned actual watchdog does not serialize. The regression fixture invents these fields instead of obtaining them from the genuine producer.",
+      "expected_native_failure": {
+        "first_failure": "G0-R10: watchdog exec_record reservation/attempt/work_dir/returncode mismatch",
+        "subsequent_failure_if_first_check_is_bypassed": "G0-R10: DAT digest disagrees with watchdog exec_record dat_sha256",
+        "classification": "STATICALLY_DEMONSTRATED_PRODUCER_CONSUMER_INCOMPATIBILITY",
+        "native_execution_performed": false
+      },
+      "required_correction": "Prefer reusing the existing strict datacheck-receipt producer in n2_execution_guard.py, which already records DAT, execution-record, input, UEL, manifest and attempt-directory provenance. Integrate its genuine output into the G0 Stage-1 terminal recording path. Alternatively, implement a narrowly scoped compatible G0 producer with equivalent checks. Do not remove the required execution-provenance checks or fabricate missing watchdog fields.",
+      "required_provenance": [
+        "Exact controller reservation and PBS job identity.",
+        "Exact Stage-1 attempt directory.",
+        "Pinned executed manifest, input deck and experimental UEL identity.",
+        "Genuine watchdog execution record and stdout digest.",
+        "Successful solver termination without watchdog timeout.",
+        "DAT digest generated from the actual reserved attempt directory.",
+        "Matching terminal scheduler observation and notification."
+      ],
+      "required_regression": [
+        "Execute the actual pinned watchdog producer offline using a harmless mock solver subprocess.",
+        "Exercise the actual production datacheck-receipt generation path if selected.",
+        "Feed the generated records into the real record_g0_stage1_outcome API.",
+        "Prove that the successful predecessor receipt enables the exact Stage-2 manifest.",
+        "Do not manually insert work_dir, dat_sha256 or other provenance fields into the watchdog output.",
+        "Verify that foreign DAT, mismatched execution-record digest, incorrect attempt directory, failed scheduler status and replay remain rejected."
+      ],
+      "completion_check": "A genuine offline producer-generated positive execution record and its associated datacheck receipt are accepted through the same terminal API intended for native use, without synthetic schema additions or weakened authentication."
+    },
+    {
+      "id": "G0-R09A",
+      "severity": "BLOCKING_FOR_FULL_SHARED_GATE_QUALIFICATION",
+      "classification": "NONFINITE_MPC_COEFFICIENTS_NOT_REJECTED",
+      "component": "_reconstruct_physical_mesh_and_mpcs",
+      "finding": "The MPC coefficient validation evaluates abs(wm) < 1e-12 and abs(wa/wm + 0.5) > 1e-9 and abs(wb/wm + 0.5) > 1e-9 without first requiring all three coefficients to be finite. For NaN values, these comparisons can all evaluate false, allowing an invalid equation to be inserted into actual_eqs and potentially match the expected inventory.",
+      "required_correction": "Require finite coordinates and finite MPC coefficients before geometric calculations or coefficient normalization. Reject NaN and positive or negative infinity. Preserve the existing valid midpoint interpolation and native MPC residual tolerances.",
+      "required_regression": [
+        "Reject JSON or INP hanging equations containing NaN.",
+        "Reject equations containing positive or negative infinity.",
+        "Reject nonfinite physical node coordinates.",
+        "Retain successful reconstruction of the genuine G0 mesh with 40 integration points and six hanging-node equations."
+      ],
+      "completion_check": "All nonfinite inputs fail closed and the valid registered G0 and single-level FIX-13 examples continue to pass."
+    }
+  ],
+  "nonblocking_observations": [
+    {
+      "id": "G0-N01",
+      "finding": "The corrected G0 measurement contract should compare nodal UR3 and integration-point SDV1 through the actual element interpolation operator, not presume equality between individual nodal values and GP averages.",
+      "disposition": "Include the precise comparison definition in post-processing. Native output mapping remains a test objective rather than a verified result."
+    },
+    {
+      "id": "G0-N02",
+      "finding": "The current geometric reconstruction is scoped to the registered planar single-level 2:1 refinement topology. It must not be interpreted as general multilevel refinement, arbitrary nonconforming-interface or coarsening qualification.",
+      "disposition": "Keep the existing scope restriction; do not broaden the present correction."
+    }
+  ],
+  "gaps": [
+    {
+      "status": "MISSING",
+      "description": "Independent execution of the complete regression suite was not performed. The current review relies on directly retrieved source inspection and deterministic analysis of the producer-consumer mismatch."
+    },
+    {
+      "status": "MISSING",
+      "description": "All reported SHA-256 values were not independently recomputed from raw repository bytes."
+    },
+    {
+      "status": "MISSING",
+      "description": "The four referenced PNG files were not independently visually inspected in this focused review."
+    },
+    {
+      "status": "MISSING",
+      "description": "No native G0 Abaqus datacheck or solve has been independently observed. Native UR3 output, degraded initial stiffness, six MPC residuals, damage irreversibility, energy balance and restart parity remain unverified."
+    }
+  ],
+  "accepted_scientific_contract": {
+    "experiment_id": "G0_EXP5_HANGING_PATCH_Q1",
+    "classification": "PRESCRIBED_DAMAGE_NATIVE_HANGING_NODE_DIAGNOSTIC",
+    "physical_nodes": 18,
+    "physical_quadrilateral_elements": 10,
+    "material_integration_points": 40,
+    "hanging_nodes": [
+      {
+        "node": 12,
+        "endpoint_nodes": [
+          4,
+          5
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "dofs": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "node": 17,
+        "endpoint_nodes": [
+          5,
+          6
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "dofs": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "hanging_equations": 6,
+    "step1_target_increment": 1,
+    "step1_prescribed_u2_mm": 0.002,
+    "step1_u2_tolerance_mm": 1e-9,
+    "degraded_reference_rf2_kN": 0.24281210812125065,
+    "degraded_rf2_acceptance_band_kN": [
+      0.24038398704003813,
+      0.24524022920246316
+    ],
+    "uncracked_reference_rf2_kN": 0.4857441361603714,
+    "uncracked_above_degraded_percent": 100.04938794807146,
+    "damage_bounds_tolerance": 1e-7,
+    "no_healing_tolerance": 1e-7,
+    "force_continuity_max_percent": 5.0,
+    "energy_continuity_max_percent": 5.0,
+    "energy_balance_tolerance_kNmm": 1e-7,
+    "native_mechanical_residual_tolerance_kN": 1e-7,
+    "case3_offline_mechanical_reference_tolerance_kN": 1e-10,
+    "phase_stationarity_tolerance_kNmm": 1e-6,
+    "mpc_kinematic_tolerance": 1e-12,
+    "history_transfer_minimum_delta_tolerance": -1e-12,
+    "restart_parity": "UNVERIFIED",
+    "physics_changes_required": false,
+    "reference_recomputation_required": false
+  },
+  "execution_limits": {
+    "current_authorized_new_pbs_submissions": 0,
+    "controller_deployment_authorized": false,
+    "future_stage1_candidate": {
+      "job": "PK_EXP5_PATCH_EQ_Q1_DC",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "01:00:00",
+      "max_submissions": 1,
+      "retries": 0,
+      "release_status": "HELD_PENDING_PRODUCER_CONSUMER_COMPATIBILITY_CORRECTION"
+    },
+    "future_stage2_candidate": {
+      "job": "PK_EXP5_PATCH_EQ_Q1",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "01:00:00",
+      "max_submissions": 1,
+      "retries": 0,
+      "release_status": "HELD_PENDING_CONTROLLER_RELEASE_AND_GENUINE_STAGE1_TERMINAL_RECEIPT"
+    },
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "direct_qsub_authorized": false,
+    "automatic_retries_authorized": false
+  },
+  "preservation_requirements": {
+    "production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v4_sha256": "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4",
+    "exp_v5_sha256": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+    "exp_v5_anchor_sha256": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
+    "protected_jobs": [
+      "1424916",
+      "1429182.mmaster02",
+      "1429183.mmaster02"
+    ],
+    "preserve_controller_baselines": [
+      "B45K_V6",
+      "RC03_V4_R3"
+    ],
+    "live_scripts_hpc": "UNCHANGED_PENDING_RELEASE",
+    "five_hole_diagnostic": "CASE4_FIVEHOLE_DIAGNOSTIC",
+    "canonical_thesis_case4": "SEVEN_HOLE_SPECIMEN",
+    "p0_case1": "DEFERRED",
+    "p1_case2": "DEFERRED",
+    "p2_case4_seven_hole": "DEFERRED",
+    "threshold_changes_authorized": false,
+    "physics_changes_authorized": false,
+    "additional_benchmarks_authorized": false
+  },
+  "instruction": "Do not spend the remaining G0 datacheck allowance on a package whose successful native execution cannot satisfy its own terminal evidence consumer. Correct the actual watchdog-to-receipt interface and nonfinite MPC validation offline. Preserve all accepted mathematical and physical decisions.",
+  "next_instruction_to_antigravity": "Create CBV2-G0-R3 as a minimal corrective package addressing G0-R10A and G0-R09A only. First inspect the actual pinned dc/n2_execution_guard.py run-watchdog producer, its existing strict datacheck-receipt function and the exact Stage-1 PBS invocation. Reuse the genuine datacheck-receipt mechanism to establish the required attempt-directory, DAT, input, UEL, manifest and watchdog provenance. Do not manually manufacture absent watchdog fields in production or tests. If the G0 PBS or staged support files require modification, regenerate the affected package manifests, command hashes, trust-root pins and candidate hashes consistently; preserve the physical deck, EXP_V5 source and analytical reference. Add one actual subprocess-based offline producer-to-consumer positive regression and retain the existing terminal adversarial regressions. Add finite-number checks for physical mesh coordinates and MPC coefficients with NaN/Inf regressions. Run the existing 29-test and two-subtest baseline plus the targeted additions. Publish the exact producer-output schema, generated positive execution record, datacheck receipt, terminal recording result, Stage-2 dependency result, regression log and affected before/after hashes at one pinned commit. Preserve all existing jobs, B45K_V6, RC03_V4_R3, frozen production UEL and EXP_V4/V5. Zero new PBS submissions during this correction; no live deployment; no automatic retries; no P0/P1/P2 execution. Resubmit a narrowly focused review of the actual producer-consumer compatibility and finite MPC validation, followed by the unchanged isolated deployment and original conditional two-stage G0 release request. Do not reopen already accepted mathematical prolongation, physical mesh inventory construction, analytical reference or numerical tolerances.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The current native Stage-1 watchdog output lacks fields required by the terminal evidence consumer, so a successful datacheck cannot presently establish the mandatory Stage-2 predecessor receipt through the intended execution path. Nonfinite MPC coefficients can additionally evade the shared gate validation. Native G0 numerical behavior remains untested.",
+    "expected_numerical_result": "Demonstrate actual offline producer-to-consumer compatibility using the pinned watchdog and genuine datacheck-receipt generation path, reject nonfinite mesh and MPC inputs, preserve all existing regression passes and physical thresholds, and establish a review-ready controller candidate for the original bounded native G0 execution without consuming any PBS submissions.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "completion_assessment": {
+    "physical_mesh_inventory_reconstruction_accepted": true,
+    "single_level_mathematical_prolongation_accepted": true,
+    "submission_reservation_binding_accepted": true,
+    "finite_mpc_validation_complete": false,
+    "native_terminal_producer_consumer_compatible": false,
+    "offline_correction_complete": false,
+    "controller_release_complete": false,
+    "native_g0_complete": false,
+    "fixed_load_transfer_continuity_verified_by_this_review": false,
+    "forward_crack_propagation_verified_by_this_review": false,
+    "multiple_remesh_cycles_verified_by_this_review": false,
+    "master_goal_complete": false,
+    "review_scope_complete": true
+  }
+}

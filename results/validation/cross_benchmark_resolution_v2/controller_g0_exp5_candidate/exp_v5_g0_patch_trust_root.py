@@ -59,7 +59,7 @@ G0_CONTRACT_FILES = (
 G0_PROFILES = {
     G0_DC_CONTRACT_ID: {
         "contract_id": G0_DC_CONTRACT_ID,
-        "manifest_sha256": "1FC8D3892774BD9CE36B06C2802E1172CB88F9668B842C17B3F34184D18C8C5A",
+        "manifest_sha256": "D4A766C47148297480F04C0D837EF163426C9313A1B1AD8BEBE47976005DCFA0",
         "stage": 1,
         "stage_kind": "HOLD_DATACHECK",
         "job": "PK_EXP5_PATCH_EQ_Q1_DC",
@@ -71,7 +71,7 @@ G0_PROFILES = {
         "reservation_id": "RES-M1G0-EXP5-PATCH-DC-0001",
         "run_dir": "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc",
         "pbs": "submit_PK_EXP5_PATCH_EQ_Q1_DC.pbs",
-        "pbs_sha256": "2D64B332B8026E604EC51901524C14BF39EB42E8D773570D4014782B95BD5605",
+        "pbs_sha256": "9E9C22B31F111CE2A8CB44A0E995040F7A7B2E235C97A3535F25F5F7E45E4FE8",
         "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/submit_PK_EXP5_PATCH_EQ_Q1_DC.pbs"',
         "cb_exec_mode_sha256": "2174F02F3B7530E5B39B0892D5AE8F8CBC6B06395B75B0B6A7F863F936FC7F0A",
         "cb_attempt_auth_sha256": "02E9ACE89581D55FA7C36D8E7A59F9026928FE490B11DB0557668E105AAB6857",
@@ -79,7 +79,7 @@ G0_PROFILES = {
     },
     G0_SOLVE_CONTRACT_ID: {
         "contract_id": G0_SOLVE_CONTRACT_ID,
-        "manifest_sha256": "AB90BFFDBF85700067DBBA3495F45EA11B467D50085358A24BA68E708756AE0C",
+        "manifest_sha256": "F63F3EA5FDDEB1F075A74E771E204951D4AE5B54E61B5EAEE1620241FCB89DDD",
         "stage": 2,
         "stage_kind": "PATCH_SOLVE",
         "job": "PK_EXP5_PATCH_EQ_Q1",
@@ -133,6 +133,7 @@ def canonical_stage1_receipt_digest(rec: dict) -> str:
         "dat_path": rec.get("dat_path"),
         "dat_sha256": str(rec.get("dat_sha256") or "").upper(),
         "exec_record_sha256": str(rec.get("exec_record_sha256") or "").upper(),
+        "dc_guard_receipt_sha256": str(rec.get("dc_guard_receipt_sha256") or "").upper(),
         "scheduler_terminal_sha256": str(rec.get("scheduler_terminal_sha256") or "").upper(),
         "notification_evidence_sha256": str(rec.get("notification_evidence_sha256") or "").upper(),
         "submission_receipt_verified": bool(rec.get("submission_receipt_verified")),
@@ -277,12 +278,14 @@ def record_g0_stage1_terminal_outcome(
     scheduler_terminal_path: Path,
     exec_record_path: Path,
     notification_evidence_path: Path,
+    dc_guard_receipt_path: Path | None = None,
     receipt_out_path: Path | None = None,
 ) -> dict:
-    """G0-R10: Authenticate Stage-1 PK_EXP5_PATCH_EQ_Q1_DC terminal outcome against existing
-    production controller submission receipt (MODE1_BATCH_SUBMISSIONS.json), scheduler terminal
-    record (qstat -xf), watchdog exec_record, DAT provenance, and notification payload.
-    Overwrite/replay once recorded is strictly prohibited.
+    """G0-R10 / G0-R10A: Authenticate Stage-1 PK_EXP5_PATCH_EQ_Q1_DC terminal outcome against
+    existing production controller submission receipt (MODE1_BATCH_SUBMISSIONS.json), scheduler
+    terminal record (qstat -xf), real run-watchdog exec_record, strict n2_execution_guard
+    verify-datacheck receipt (PKG312_R2_N2_DATACHECK_RECEIPT_V1), DAT provenance, and
+    notification payload. Overwrite/replay once recorded is strictly prohibited.
     """
     dc_prof = G0_PROFILES[G0_DC_CONTRACT_ID]
     existing_dc = (data.get("g0_exp5_stage1_dc") or {}).get(dc_prof["job"])
@@ -332,17 +335,55 @@ def record_g0_stage1_terminal_outcome(
          "G0-R10: scheduler terminal record Job_Name / run_dir mismatch")
     sched_sha = _sha256_upper(sched_p)
 
-    # 3. Watchdog execution record + DAT origin provenance
+    # 3. Genuine run-watchdog execution record + strict n2_execution_guard verify-datacheck receipt + DAT provenance
     _req(exec_record_path is not None, "G0-R10: exec_record_path is mandatory")
     ex_p = Path(exec_record_path).resolve()
     _req(ex_p.is_file(), f"Missing watchdog exec_record: {ex_p}")
     ex_obj = json.loads(ex_p.read_text(encoding="utf-8"))
     _req(ex_obj.get("reservation_id") == dc_prof["reservation_id"]
-         and ex_obj.get("returncode") == 0 and not isinstance(ex_obj.get("returncode"), bool)
+         and isinstance(ex_obj.get("returncode"), int)
+         and not isinstance(ex_obj.get("returncode"), bool)
+         and ex_obj.get("returncode") == 0
+         and ex_obj.get("solver_process_exited") is True
+         and ex_obj.get("descendants_verified_dead") is True
+         and ex_obj.get("timed_out_reason") is None
          and pbs_job_id in str(ex_obj.get("attempt_id") or "")
-         and dc_prof["run_dir"] in str(ex_obj.get("work_dir") or ""),
-         "G0-R10: watchdog exec_record reservation/attempt/work_dir/returncode mismatch")
+         and _is_hex64(ex_obj.get("stdout_sha256")),
+         "G0-R10A: watchdog exec_record reservation/attempt/returncode/process/stdout mismatch")
     ex_sha = _sha256_upper(ex_p)
+
+    _req(dc_guard_receipt_path is not None, "G0-R10A: dc_guard_receipt_path (G0_EXP5_DATACHECK_RECEIPT.json) is mandatory")
+    dg_p = Path(dc_guard_receipt_path).resolve()
+    _req(dg_p.is_file(), f"G0-R10A: Missing strict verify-datacheck receipt: {dg_p}")
+    dg_obj = json.loads(dg_p.read_text(encoding="utf-8"))
+    _req(dg_obj.get("schema") == "PKG312_R2_N2_DATACHECK_RECEIPT_V1"
+         and dg_obj.get("passed") is True
+         and isinstance(dg_obj.get("dc_rc"), int)
+         and not isinstance(dg_obj.get("dc_rc"), bool)
+         and dg_obj.get("dc_rc") == 0
+         and dg_obj.get("solver_process_exited") is True
+         and dg_obj.get("timed_out_reason") is None
+         and dg_obj.get("dc_job") == dc_prof["job"]
+         and dg_obj.get("reservation_id") == dc_prof["reservation_id"]
+         and dg_obj.get("pbs_job_id") == pbs_job_id
+         and dg_obj.get("attempt_id") == ex_obj.get("attempt_id")
+         and str(dg_obj.get("manifest_sha256") or "").upper() == man_sha
+         and str(dg_obj.get("inp_sha256") or "").upper() == G0_DECK_SHA
+         and str(dg_obj.get("uel_sha256") or "").upper() == EXP_V5_UEL_SHA,
+         "G0-R10A: verify-datacheck receipt schema/status/job/reservation/manifest/input/UEL mismatch")
+
+    att_id = str(dg_obj.get("attempt_id") or "")
+    att_norm = str(dg_obj.get("attempt_dir") or "").replace("\\", "/").rstrip("/")
+    att_dat_norm = str(dg_obj.get("dc_dat_path") or "").replace("\\", "/")
+    expected_att_suffix = f"{dc_prof['run_dir']}/attempts/{att_id}"
+    _req(att_norm.endswith(expected_att_suffix) and att_dat_norm == f"{att_norm}/{dc_prof['job']}.dat",
+         "G0-R10A: verify-datacheck receipt attempt_dir or dc_dat_path outside reserved attempt directory")
+    _req(str(dg_obj.get("exec_record_sha256") or "").upper() == ex_sha,
+         "G0-R10A: verify-datacheck receipt exec_record_sha256 disagrees with watchdog exec_record")
+    _req(_is_hex64(dg_obj.get("stdout_sha256"))
+         and str(dg_obj.get("stdout_sha256") or "").upper() == str(ex_obj.get("stdout_sha256") or "").upper(),
+         "G0-R10A: verify-datacheck stdout_sha256 disagrees with watchdog exec_record stdout_sha256")
+    dg_sha = _sha256_upper(dg_p)
 
     dpath = Path(dat_path).resolve()
     _req(dpath.is_file(), f"Missing Stage-1 DAT file: {dpath}")
@@ -353,8 +394,8 @@ def record_g0_stage1_terminal_outcome(
     _req(G0_DECK_HEADING in dat_txt and dc_prof["job"] in dat_txt,
          "G0-R10: DAT file lacks authentic G0 Stage-1 heading/job signature (foreign/generic DAT rejected)")
     dat_sha = hashlib.sha256(dat_bytes).hexdigest().upper()
-    _req(_is_hex64(ex_obj.get("dat_sha256")) and str(ex_obj["dat_sha256"]).upper() == dat_sha,
-         "G0-R10: DAT digest disagrees with watchdog exec_record dat_sha256")
+    _req(_is_hex64(dg_obj.get("dat_sha256")) and str(dg_obj["dat_sha256"]).upper() == dat_sha,
+         "G0-R10A: DAT digest disagrees with verify-datacheck receipt dat_sha256")
 
     # 4. Mandatory notification payload verification
     _req(notification_evidence_path is not None, "G0-R10: notification_evidence_path is mandatory")
@@ -384,8 +425,11 @@ def record_g0_stage1_terminal_outcome(
         "dat_path": str(dpath),
         "dat_sha256": dat_sha,
         "exec_record_sha256": ex_sha,
+        "dc_guard_receipt_sha256": dg_sha,
         "scheduler_terminal_sha256": sched_sha,
         "notification_evidence_sha256": notif_sha,
+        "attempt_id": att_id,
+        "stdout_sha256": str(ex_obj.get("stdout_sha256") or "").upper(),
         "submission_receipt_verified": True,
         "scheduler_terminal_verified": True,
         "notification_verified": True,
@@ -429,6 +473,7 @@ def assert_g0_dependency_ready(batch: dict, data: dict, proof: dict | None = Non
              f"G0 Stage-2 SOLVE blocked until Stage-1 {pred_job} completes authenticated submission/scheduler/notification/DAT checks")
         _req(_is_hex64(dc_rec.get("dat_sha256")) and _is_hex64(dc_rec.get("receipt_sha256"))
              and _is_hex64(dc_rec.get("exec_record_sha256"))
+             and _is_hex64(dc_rec.get("dc_guard_receipt_sha256"))
              and _is_hex64(dc_rec.get("scheduler_terminal_sha256"))
              and _is_hex64(dc_rec.get("notification_evidence_sha256")),
              "Stage-1 receipt missing execution provenance SHA-256 digests")

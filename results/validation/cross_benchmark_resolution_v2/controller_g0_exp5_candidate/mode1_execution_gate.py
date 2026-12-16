@@ -1678,6 +1678,7 @@ def record_g0_stage1_outcome(
     scheduler_terminal_path,
     exec_record_path,
     notification_evidence_path,
+    dc_guard_receipt_path=None,
     receipt_out_path=None,
     root=ROOT,
 ):
@@ -1694,6 +1695,7 @@ def record_g0_stage1_outcome(
             scheduler_terminal_path=Path(scheduler_terminal_path),
             exec_record_path=Path(exec_record_path),
             notification_evidence_path=Path(notification_evidence_path),
+            dc_guard_receipt_path=Path(dc_guard_receipt_path) if dc_guard_receipt_path else None,
             receipt_out_path=Path(receipt_out_path) if receipt_out_path else None,
         )
         save_ledger(data, root)
@@ -1717,7 +1719,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--prepare',action='store_true');parser.add_argument('--command64');parser.add_argument('--status')
     parser.add_argument('--record-g0-stage1-outcome',action='store_true')
     parser.add_argument('--g0-manifest');parser.add_argument('--g0-pbs-job-id');parser.add_argument('--g0-exit-status',type=int)
-    parser.add_argument('--g0-dat-path');parser.add_argument('--g0-scheduler-terminal');parser.add_argument('--g0-exec-record');parser.add_argument('--g0-notification-evidence');parser.add_argument('--g0-receipt-out')
+    parser.add_argument('--g0-dat-path');parser.add_argument('--g0-scheduler-terminal');parser.add_argument('--g0-exec-record');parser.add_argument('--g0-notification-evidence');parser.add_argument('--g0-dc-receipt');parser.add_argument('--g0-receipt-out')
     args=parser.parse_args()
     try:
         if args.prepare:
@@ -1732,7 +1734,7 @@ def main():
             rec = record_g0_stage1_outcome(
                 args.g0_manifest, args.g0_pbs_job_id, args.g0_exit_status,
                 args.g0_dat_path, args.g0_scheduler_terminal, args.g0_exec_record,
-                args.g0_notification_evidence, args.g0_receipt_out, root=ROOT
+                args.g0_notification_evidence, args.g0_dc_receipt, args.g0_receipt_out, root=ROOT
             )
             print(json.dumps({'recorded': True, 'receipt_sha256': rec['receipt_sha256'], 'dat_sha256': rec['dat_sha256']}))
         elif args.status:print(json.dumps(status(args.status)))

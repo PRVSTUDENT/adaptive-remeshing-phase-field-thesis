@@ -270,6 +270,9 @@ def _reconstruct_physical_mesh_and_mpcs(mesh_path):
                 info["error"] = "mesh JSON must contain physical quads and/or tris connectivity"
                 return info
             for k, xy in m["nodes"].items():
+                if not isinstance(xy, (list, tuple)) or len(xy) != 2 or not (_is_finite_number(xy[0]) and _is_finite_number(xy[1])):
+                    info["error"] = "non-finite physical node coordinate at node %s: %r" % (k, xy)
+                    return info
                 nodes[int(k)] = (float(xy[0]), float(xy[1]))
             for k, c in (m.get("quads") or {}).items():
                 if len(c) != 4:
@@ -350,7 +353,11 @@ def _reconstruct_physical_mesh_and_mpcs(mesh_path):
                 if sec == "NODE":
                     parts = [p.strip() for p in s.split(",") if p.strip()]
                     if len(parts) >= 3:
-                        nodes[int(parts[0])] = (float(parts[1]), float(parts[2]))
+                        x_v, y_v = float(parts[1]), float(parts[2])
+                        if not (math.isfinite(x_v) and math.isfinite(y_v)):
+                            info["error"] = "non-finite INP node coordinate at node %s" % parts[0]
+                            return info
+                        nodes[int(parts[0])] = (x_v, y_v)
                 elif sec == "ELEM":
                     parts = [int(p.strip()) for p in s.split(",") if p.strip()]
                     if cur_el == "Q4" and len(parts) == 5:
@@ -473,6 +480,9 @@ def _reconstruct_physical_mesh_and_mpcs(mesh_path):
     actual_eqs = set()
     seen_eq_keys = set()
     for (mid, dm, wm, a, da, wa, b, db, wb) in parsed_eq_triplets:
+        if not (math.isfinite(wm) and math.isfinite(wa) and math.isfinite(wb)):
+            bad_eq_msgs.append("G0-R09A: non-finite hanging equation weights for node %r: (%r, %r, %r)" % (mid, wm, wa, wb))
+            continue
         if dm != da or dm != db or dm not in (1, 2, 3):
             bad_eq_msgs.append("equation DOF mismatch (%d: %d,%d,%d)" % (mid, dm, da, db))
             continue
