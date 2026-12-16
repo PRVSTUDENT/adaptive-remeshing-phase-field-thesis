@@ -42,8 +42,17 @@ class TestNativeLaneBAndBenchmarks(unittest.TestCase):
             n_top={7, 8, 9}, n_bottom={1, 2, 3, 10, 15}, n_pin={1},
             hanging_ties=[(12, 4, 5, [1, 2, 3]), (17, 5, 6, [1, 2, 3])],
         )
-        tr = nad.parse_native_evidence_dir_to_trial(ev_dir, mesh)
-        self.assertTrue(tr.converged)
+        tr = nad.parse_native_evidence_dir_to_trial(
+            ev_dir,
+            mesh,
+            inp_path=g0_inp,
+            obstacle_path=g0_inp.parent / "cb_obstacle_v1.txt",
+            expected_job_name="PK_EXP5R1_PATCH_EQ_Q1",
+            expected_u2_mm=0.00802334,
+            expected_step=2,
+            expected_inc=55,
+        )
+        self.assertTrue(tr.converged, msg=f"reason={tr.failure_reason}, diag={tr.failure_diagnostics}")
         self.assertGreater(tr.internal_increments, 50)
         self.assertEqual(len(tr.d_node), 18)
         self.assertEqual(len(tr.gp_h), 40)

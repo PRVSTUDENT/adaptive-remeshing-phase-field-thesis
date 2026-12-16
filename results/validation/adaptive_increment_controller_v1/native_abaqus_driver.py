@@ -8,6 +8,7 @@ scripts/hpc/, frozen UEL CE8D5EDC, or EXP_V5_R1 Fortran source.
 from __future__ import annotations
 
 import csv
+from dataclasses import dataclass
 import hashlib
 import importlib.util
 import json
@@ -365,64 +366,325 @@ def _parse_energy_csv(csv_path: Path) -> List[Dict[str, float]]:
     return out
 
 
+def _failed_native_trial(
+    reason: str,
+    *,
+    u_ext_mm: float = 0.0,
+    internal_increments: int = 0,
+    internal_iters: int = 0,
+    internal_cutbacks: int = 0,
+    diagnostics: Optional[Dict[str, Any]] = None,
+) -> aic.TrialStepResult:
+    return aic.TrialStepResult(
+        converged=False,
+        u_ext_mm=float(u_ext_mm),
+        u_disp={},
+        d_node={},
+        d_elem={},
+        gp_h={},
+        rf2_kN=0.0,
+        rf2_top_kN=0.0,
+        rf2_bot_kN=0.0,
+        e_elastic_kNmm=0.0,
+        e_fracture_kNmm=0.0,
+        mech_free_res_kN=float("inf"),
+        phase_kkt_res_kNmm=float("inf"),
+        internal_increments=internal_increments,
+        internal_iters=internal_iters,
+        internal_cutbacks=internal_cutbacks,
+        failure_reason=reason,
+        failure_diagnostics=diagnostics or {},
+    )
+
+
+@dataclass(frozen=True)
+class ModelPhysicsSpec:
+    """Authenticated model-specific constitutive & boundary specification parsed from .inp (R4-04)."""
+    e_gpa: float
+    nu: float
+    gc_kn_mm: float
+    l0_mm: float
+    k_res: float
+    fix_top_u1: bool
+    source_inp: Optional[str] = None
+
+
+def load_model_physics_spec_from_inp(inp_path: Path) -> ModelPhysicsSpec:
+    """Parse exact E_GPa, nu, Gc, l0, k_res and top U1 BC flag from an Abaqus EXP_V5_R1 .inp deck."""
+    lines = inp_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    props: Optional[List[float]] = None
+    in_bnd = False
+    fix_top_u1 = False
+    for i, ln in enumerate(lines):
+        up = ln.strip().upper()
+        if up.startswith("*UEL PROPERTY"):
+            for j in range(i + 1, min(i + 6, len(lines))):
+                raw = lines[j].strip()
+                if not raw or raw.startswith("*"):
+                    continue
+                vals = [float(tok.strip()) for tok in raw.split(",") if tok.strip()]
+                if len(vals) >= 5:
+                    props = vals[:5]
+                    break
+            if props is not None:
+                continue
+        if up.startswith("*BOUNDARY"):
+            in_bnd = True
+            continue
+        if up.startswith("*"):
+            in_bnd = False
+            continue
+        if in_bnd and "N_TOP" in up:
+            toks = [t.strip() for t in up.split(",")]
+            if len(toks) >= 2 and toks[1] in ("1", "1-1"):
+                fix_top_u1 = True
+    if props is None:
+        raise ValueError(f"Could not parse *UEL PROPERTY constants from {inp_path}")
+    # EXP_V5_R1 PROPS(1..5) exact Fortran order: (E_L0, E_GC, E_MOD, E_NU, E_K)
+    l0_mm, gc_kn_mm, e_gpa, nu, k_res = (float(props[i]) for i in range(5))
+    if not (1.0 <= e_gpa <= 10000.0 and 0.0 < nu < 0.5 and gc_kn_mm > 0.0 and l0_mm > 0.0 and k_res > 0.0):
+        raise ValueError(
+            f"Unphysical EXP_V5_R1 *UEL PROPERTY order in {inp_path}: "
+            f"(l0={l0_mm}, gc={gc_kn_mm}, E={e_gpa}, nu={nu}, k={k_res})"
+        )
+    return ModelPhysicsSpec(
+        e_gpa=e_gpa,
+        nu=nu,
+        gc_kn_mm=gc_kn_mm,
+        l0_mm=l0_mm,
+        k_res=k_res,
+        fix_top_u1=fix_top_u1,
+        source_inp=str(inp_path),
+    )
+
+
+def _parse_msg_accepted_commits(msg_path: Path) -> List[Tuple[int, int, int, int, float, float]]:
+    pat = re.compile(
+        r"A6-EXP_V1:\s*accepted increment committed,\s*step=\s*(\d+)\s*inc=\s*(\d+)\s*"
+        r"nnode=\s*(\d+)\s*nelem=\s*(\d+)\s*d_lb_viol=\s*([+-]?\S+)\s*d_ub_viol=\s*([+-]?\S+)"
+    )
+    out: List[Tuple[int, int, int, int, float, float]] = []
+    for ln in msg_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = pat.search(ln)
+        if m:
+            out.append((
+                int(m.group(1)),
+                int(m.group(2)),
+                int(m.group(3)),
+                int(m.group(4)),
+                float(m.group(5)),
+                float(m.group(6)),
+            ))
+    return out
+
+
 def parse_native_evidence_dir_to_trial(
     evidence_dir: Path,
     mesh: aic.MeshModel,
     *,
     prev_state: Optional[aic.CommittedState] = None,
+    physics_spec: Optional[ModelPhysicsSpec] = None,
+    inp_path: Optional[Path] = None,
+    obstacle_path: Optional[Path] = None,
+    expected_job_name: Optional[str] = None,
+    expected_u2_mm: Optional[float] = None,
+    expected_u2_tol_mm: float = 5.0e-5,
+    expected_step: Optional[int] = None,
+    expected_inc: Optional[int] = None,
+    require_msg_commits: bool = True,
+    enforce_coupled_gates: bool = True,
 ) -> aic.TrialStepResult:
-    """Parse real cluster EXP_V5_R1 evidence directory (.sta, .msg, .dat, odb_extract.json, uel_energy_balance.csv, .bin) into TrialStepResult."""
+    """Fail-closed parser & authenticator for cluster EXP_V5_R1 native output (closes R4-03 & R4-04)."""
+    u_fallback = float(prev_state.u_ext_mm) if prev_state else 0.0
+    if physics_spec is None:
+        if inp_path is not None and inp_path.is_file():
+            physics_spec = load_model_physics_spec_from_inp(inp_path)
+        else:
+            cand_inps = sorted(evidence_dir.glob("*.inp"))
+            if cand_inps:
+                physics_spec = load_model_physics_spec_from_inp(cand_inps[0])
+    if physics_spec is None:
+        return _failed_native_trial("MISSING_MODEL_PHYSICS_SPEC", u_ext_mm=u_fallback)
+
     bin_path = evidence_dir / "cb_committed_state_v3.bin"
     rcpt_path = evidence_dir / "cb_hold_receipt_v3.manifest"
     csv_path = evidence_dir / "uel_energy_balance.csv"
     odb_path = evidence_dir / "odb_extract.json"
     dat_files = sorted(evidence_dir.glob("*.dat"))
     sta_files = sorted(evidence_dir.glob("*.sta"))
+    msg_files = sorted(evidence_dir.glob("*.msg"))
     if not (bin_path.is_file() and rcpt_path.is_file() and csv_path.is_file() and odb_path.is_file() and dat_files and sta_files):
-        raise FileNotFoundError(f"Incomplete native evidence directory: {evidence_dir}")
+        return _failed_native_trial(f"INCOMPLETE_NATIVE_EVIDENCE_DIR:{evidence_dir.name}", u_ext_mm=u_fallback)
 
-    snap = g0_audit.parse_fortran_snapshot_bin(bin_path)
+    exec_records = sorted(evidence_dir.glob("*_exec_record.json"))
+    if exec_records:
+        try:
+            er = json.loads(exec_records[0].read_text(encoding="utf-8"))
+        except Exception as exc:
+            return _failed_native_trial(f"MALFORMED_EXEC_RECORD:{exc}", u_ext_mm=u_fallback)
+        if int(er.get("returncode", -1)) != 0:
+            return _failed_native_trial(
+                f"EXEC_RECORD_NONZERO_RC:{er.get('returncode')}",
+                u_ext_mm=u_fallback,
+                diagnostics={"exec_record": er},
+            )
+
+    dat_txt = dat_files[0].read_text(encoding="utf-8", errors="replace")
+    sta_txt = sta_files[0].read_text(encoding="utf-8", errors="replace")
+    if "ANALYSIS COMPLETE" not in dat_txt:
+        return _failed_native_trial("DAT_MISSING_ANALYSIS_COMPLETE_BANNER", u_ext_mm=u_fallback)
+    if "THE ANALYSIS HAS COMPLETED SUCCESSFULLY" not in sta_txt:
+        return _failed_native_trial("STA_MISSING_COMPLETED_SUCCESSFULLY_BANNER", u_ext_mm=u_fallback)
+    if "***ERROR" in dat_txt:
+        return _failed_native_trial("DAT_CONTAINS_ABAQUS_ERROR", u_ext_mm=u_fallback)
+
+    try:
+        snap = g0_audit.parse_fortran_snapshot_bin(bin_path)
+    except Exception as exc:
+        return _failed_native_trial(f"SNAPSHOT_PARSE_ERROR:{exc}", u_ext_mm=u_fallback)
+    if not bool(snap.get("imix8_digest_verified")):
+        return _failed_native_trial("SNAPSHOT_IMIX8_DIGEST_MISMATCH", u_ext_mm=u_fallback)
+
     rcpt = g0_audit.parse_receipt_manifest(rcpt_path)
+    if str(snap.get("digest")) != str(rcpt.get("digest")):
+        return _failed_native_trial("RECEIPT_SNAPSHOT_DIGEST_MISMATCH", u_ext_mm=u_fallback)
+    if expected_job_name is not None and rcpt.get("hold_job") != expected_job_name:
+        return _failed_native_trial(
+            f"JOB_NAME_MISMATCH:{rcpt.get('hold_job')}!={expected_job_name}", u_ext_mm=u_fallback
+        )
+
+    nn = len(mesh.nodes)
+    nphys = len(mesh.quads) + len(mesh.tris)
+    if int(snap.get("nnode", -1)) != nn or int(snap.get("nphys_decl", -1)) != nphys:
+        return _failed_native_trial(
+            f"SNAPSHOT_TOPOLOGY_COUNT_MISMATCH:({snap.get('nnode')},{snap.get('nphys_decl')})!=({nn},{nphys})",
+            u_ext_mm=u_fallback,
+        )
+
     ueb_rows = _parse_energy_csv(csv_path)
     odb = json.loads(odb_path.read_text(encoding="utf-8"))
     sta_rows = _parse_sta_rows(sta_files[0])
     dat_incs = g0_audit.parse_dat_increments(dat_files[0])
 
-    all_frames = [
-        fr
-        for stp in odb.get("steps", [])
-        for fr in stp.get("frames", [])
-        if int(fr.get("increment", 0)) > 0
-    ]
-    if not sta_rows or not all_frames:
-        return aic.TrialStepResult(
-            converged=False, u_ext_mm=prev_state.u_ext_mm if prev_state else 0.0,
-            u_disp={}, d_node={}, d_elem={}, gp_h={},
-            rf2_kN=0.0, rf2_top_kN=0.0, rf2_bot_kN=0.0, e_elastic_kNmm=0.0, e_fracture_kNmm=0.0,
-            mech_free_res_kN=float("inf"), phase_kkt_res_kNmm=float("inf"),
-            internal_increments=0, internal_iters=0, internal_cutbacks=0,
-            failure_reason="EMPTY_STA_OR_ODB_FRAMES",
+    all_frames: List[Tuple[int, Dict[str, Any]]] = []
+    for s_idx, stp in enumerate(odb.get("steps", []), start=1):
+        for fr in stp.get("frames", []):
+            if int(fr.get("increment", 0)) > 0:
+                all_frames.append((s_idx, fr))
+    if not sta_rows or not all_frames or not ueb_rows:
+        return _failed_native_trial("EMPTY_STA_ODB_OR_ENERGY_CSV", u_ext_mm=u_fallback)
+    if len(all_frames) != len(sta_rows):
+        return _failed_native_trial(
+            f"ODB_STA_FRAME_COUNT_MISMATCH:{len(all_frames)}!={len(sta_rows)}",
+            u_ext_mm=u_fallback,
+            internal_increments=len(sta_rows),
         )
+    for (s_idx, fr), sr in zip(all_frames, sta_rows):
+        if s_idx != int(sr["step"]) or int(fr["increment"]) != int(sr["inc"]):
+            return _failed_native_trial(
+                f"ODB_STA_STEP_INC_MISMATCH:odb=({s_idx},{fr.get('increment')})!=sta=({sr['step']},{sr['inc']})",
+                u_ext_mm=u_fallback,
+                internal_increments=len(sta_rows),
+            )
 
-    last_fr = all_frames[-1]
+    if require_msg_commits:
+        if not msg_files:
+            return _failed_native_trial("MISSING_MSG_FILE_FOR_COMMIT_AUDIT", u_ext_mm=u_fallback)
+        msg_commits = _parse_msg_accepted_commits(msg_files[0])
+        if len(msg_commits) != len(sta_rows):
+            return _failed_native_trial(
+                f"MSG_COMMIT_COUNT_MISMATCH:{len(msg_commits)}!={len(sta_rows)}",
+                u_ext_mm=u_fallback,
+                internal_increments=len(sta_rows),
+            )
+        for (_, _, _, _, dlv, duv) in msg_commits:
+            if dlv > aic.TOL_IRREV or duv > aic.TOL_IRREV:
+                return _failed_native_trial(
+                    f"MSG_OBSTACLE_VIOLATION:d_lb_viol={dlv},d_ub_viol={duv}", u_ext_mm=u_fallback
+                )
+    else:
+        msg_commits = _parse_msg_accepted_commits(msg_files[0]) if msg_files else []
+
+    _, last_fr = all_frames[-1]
+    last_sr = sta_rows[-1]
     rp_key = next(iter(last_fr["rp_u"]))
     u2_end = float(last_fr["rp_u"][rp_key][1])
+    if expected_step is not None and int(last_sr["step"]) != int(expected_step):
+        return _failed_native_trial(
+            f"TERMINAL_STEP_MISMATCH:{last_sr['step']}!={expected_step}", u_ext_mm=u2_end
+        )
+    if expected_inc is not None and int(last_sr["inc"]) != int(expected_inc):
+        return _failed_native_trial(
+            f"TERMINAL_INC_MISMATCH:{last_sr['inc']}!={expected_inc}", u_ext_mm=u2_end
+        )
+    if expected_u2_mm is not None and abs(u2_end - float(expected_u2_mm)) > float(expected_u2_tol_mm):
+        return _failed_native_trial(
+            f"TERMINAL_U2_MISMATCH:{u2_end:.8f}!={float(expected_u2_mm):.8f}", u_ext_mm=u2_end
+        )
+
+    # Monotonic u2 across chronological accepted frames
+    prev_u = -float("inf")
+    for _, fr in all_frames:
+        uk = float(fr["rp_u"][next(iter(fr["rp_u"]))][1])
+        if uk + 1.0e-12 < prev_u:
+            return _failed_native_trial("NON_MONOTONIC_NATIVE_U2_FRAMES", u_ext_mm=u2_end)
+        prev_u = uk
+
     rf2_top = float(last_fr["rp_rf"][rp_key][1])
     rf2_bot = float(sum(float(v[1]) for v in last_fr["bot_rf"].values()))
     last_ueb = ueb_rows[-1]
     e_el = float(last_ueb["E_elastic_kNmm"])
     e_fr = float(last_ueb["E_fracture_kNmm"])
 
-    nn = len(mesh.nodes)
     u_fr = last_fr["phys_u"]
     u_disp = {n: (float(u_fr[str(n)][0]), float(u_fr[str(n)][1])) for n in range(1, nn + 1)}
 
-    # Use terminal .dat table U3 (authoritative nodal phase DOF 3) or 64-bit snapshot DN_C if matched
-    latest_key = max(dat_incs) if dat_incs else None
-    if latest_key is not None and len(dat_incs[latest_key].get("phys", {})) == nn:
-        d_node = {n: float(dat_incs[latest_key]["phys"][n][2]) for n in range(1, nn + 1)}
+    # Authoritative terminal nodal U3 from .dat + chronological pre-trial obstacle reconstruction (R4-03 / R2-GAP-04)
+    term_key = (int(last_sr["step"]), int(last_sr["inc"]))
+    if term_key not in dat_incs or len(dat_incs[term_key].get("phys", {})) != nn:
+        return _failed_native_trial(f"DAT_MISSING_TERMINAL_U3_TABLE:{term_key}", u_ext_mm=u2_end)
+    d_node = {n: float(dat_incs[term_key]["phys"][n][2]) for n in range(1, nn + 1)}
+
+    if prev_state is not None:
+        d_lb_running = dict(prev_state.d_lb)
+        pre_trial_source = "PREV_STATE_AND_CHRONOLOGICAL_DAT"
+    elif obstacle_path is not None and obstacle_path.is_file():
+        d_lb_running, _ = g0_audit.parse_obstacle_txt(obstacle_path)
+        pre_trial_source = "EXPLICIT_OBSTACLE_FILE_AND_CHRONOLOGICAL_DAT"
+    elif (evidence_dir / "cb_obstacle_v1.txt").is_file():
+        d_lb_running, _ = g0_audit.parse_obstacle_txt(evidence_dir / "cb_obstacle_v1.txt")
+        pre_trial_source = "CB_OBSTACLE_V1_AND_CHRONOLOGICAL_DAT"
     else:
-        d_node = {n: float(snap["dn_c"][n]) for n in range(1, nn + 1)}
+        return _failed_native_trial("MISSING_AUTHENTICATED_PRE_TRIAL_OBSTACLE", u_ext_mm=u2_end)
+
+    # Ratchet d_lb across every strictly earlier accepted .dat increment and check pointwise irreversibility
+    for sr_prev in sta_rows[:-1]:
+        pk = (int(sr_prev["step"]), int(sr_prev["inc"]))
+        if pk in dat_incs and len(dat_incs[pk].get("phys", {})) == nn:
+            for n in range(1, nn + 1):
+                dv = float(dat_incs[pk]["phys"][n][2])
+                if not (dv == dv) or dv < -aic.TOL_IRREV or dv > 1.0 + aic.TOL_IRREV:
+                    return _failed_native_trial(
+                        f"NATIVE_INTERMEDIATE_BOUNDS_VIOLATED:{pk},node={n},val={dv}", u_ext_mm=u2_end
+                    )
+                if dv < d_lb_running[n] - aic.TOL_IRREV:
+                    return _failed_native_trial(
+                        f"NATIVE_INTERMEDIATE_HEALING:{pk},node={n},val={dv},lb={d_lb_running[n]}",
+                        u_ext_mm=u2_end,
+                    )
+                if dv > d_lb_running[n]:
+                    d_lb_running[n] = dv
+    d_lb_check = dict(d_lb_running)
+
+    for n in range(1, nn + 1):
+        val = d_node[n]
+        if not (val == val) or val < -aic.TOL_IRREV or val > 1.0 + aic.TOL_IRREV:
+            return _failed_native_trial(f"NATIVE_DAMAGE_BOUNDS_VIOLATED:node={n},val={val}", u_ext_mm=u2_end)
+        if val < d_lb_check[n] - aic.TOL_IRREV:
+            return _failed_native_trial(
+                f"NATIVE_OBSTACLE_OR_HEALING_VIOLATION:node={n},val={val},lb={d_lb_check[n]}",
+                u_ext_mm=u2_end,
+            )
 
     d_elem: Dict[int, float] = {}
     for eid, conn in mesh.quads.items():
@@ -430,36 +692,38 @@ def parse_native_evidence_dir_to_trial(
     for eid, conn in mesh.tris.items():
         d_elem[eid] = sum(d_node[n] for n in conn) / 3.0
 
-    # Committed GP history from ODB SDV2 (UMAT layer uses +2*nphys offset; map sorted UMAT EIDs 1:1 to physical 1..nphys)
     sdv2_rows = last_fr["sdvs"]["SDV2"]
     by_umat: Dict[int, Dict[int, float]] = {}
     for ueid, gpt, val in sdv2_rows:
         by_umat.setdefault(int(ueid), {})[int(gpt)] = float(val)
     sorted_ueids = sorted(by_umat)
     all_phys = sorted(list(mesh.quads) + list(mesh.tris))
+    if len(sorted_ueids) != len(all_phys):
+        return _failed_native_trial(
+            f"ODB_SDV2_ELEM_COUNT_MISMATCH:{len(sorted_ueids)}!={len(all_phys)}", u_ext_mm=u2_end
+        )
     gp_h: Dict[Tuple[int, int], float] = {}
-    if len(sorted_ueids) == len(all_phys):
-        for eid, ueid in zip(all_phys, sorted_ueids):
-            n_gp = 4 if eid in mesh.quads else 1
-            for g in range(1, n_gp + 1):
-                gp_h[(eid, g)] = float(by_umat[ueid][g])
-    else:
-        for eid in all_phys:
-            n_gp = 4 if eid in mesh.quads else 1
-            for g in range(1, n_gp + 1):
-                gp_h[(eid, g)] = float(snap["sv_h_committed"][eid][g - 1])
+    for eid, ueid in zip(all_phys, sorted_ueids):
+        n_gp = 4 if eid in mesh.quads else 1
+        for g in range(1, n_gp + 1):
+            gp_h[(eid, g)] = float(by_umat[ueid][g])
 
-    # Evaluate true coupled residuals at final parsed state using _VectorizedMeshPhysics
+    # Evaluate true model-specific coupled residuals (R4-04)
     tmp_state = aic.CommittedState(
         ext_step=1, remesh_cycle=0, u_ext_mm=u2_end, u_disp=u_disp, d_node=d_node,
-        d_elem=d_elem, gp_h=gp_h,
-        d_lb=dict(prev_state.d_lb) if prev_state else {n: float(snap["d_lb_n"][n]) for n in range(1, nn + 1)},
-        d_ub={n: 1.0 for n in range(1, nn + 1)},
+        d_elem=d_elem, gp_h=gp_h, d_lb=d_lb_check, d_ub={n: 1.0 for n in range(1, nn + 1)},
         rf2_kN=rf2_top, rf2_top_kN=rf2_top, rf2_bot_kN=rf2_bot,
         e_elastic_kNmm=e_el, e_fracture_kNmm=e_fr, mesh=mesh.clone(),
     )
-    be_check = osh.RealStaggeredCase1Backend()
-    eq = osh.verify_state_coupled_equilibrium(tmp_state, be_check, trial_obstacle_lb=tmp_state.d_lb)
+    be_check = osh.RealStaggeredCase1Backend(
+        e_gpa=physics_spec.e_gpa,
+        nu=physics_spec.nu,
+        gc_kn_mm=physics_spec.gc_kn_mm,
+        l0_mm=physics_spec.l0_mm,
+        k_res=physics_spec.k_res,
+        fix_top_u1=physics_spec.fix_top_u1,
+    )
+    eq = osh.verify_state_coupled_equilibrium(tmp_state, be_check, trial_obstacle_lb=d_lb_check)
 
     total_iters = sum(int(r["total_iter"]) for r in sta_rows)
     max_it_inc = max(int(r["total_iter"]) for r in sta_rows)
@@ -469,15 +733,48 @@ def parse_native_evidence_dir_to_trial(
             "cutback_pass": 0,
             "n_sub": len(all_frames),
             "substep_index": i + 1,
+            "step": int(sr["step"]),
+            "inc": int(sr["inc"]),
             "u_mm": float(fr["rp_u"][next(iter(fr["rp_u"]))][1]),
-            "iters": int(sta_rows[i]["total_iter"]) if i < len(sta_rows) else 1,
+            "iters": int(sr["total_iter"]),
             "accepted": True,
             "pass_completed": True,
             "in_final_accepted_pass": True,
             "rf2_kN": float(fr["rp_rf"][next(iter(fr["rp_rf"]))][1]),
         }
-        for i, fr in enumerate(all_frames)
+        for i, ((_, fr), sr) in enumerate(zip(all_frames, sta_rows))
     ]
+    e_el_diff = abs(e_el - float(eq["e_elastic_kNmm"]))
+    e_fr_diff = abs(e_fr - float(eq["e_fracture_kNmm"]))
+    rf_diff = abs(rf2_top - float(eq["rf2_top_kN"]))
+    e_el_parity_pass = e_el_diff <= 1.0e-6 * max(1.0, abs(e_el))
+    e_fr_parity_pass = e_fr_diff <= 1.0e-6 * max(1.0, abs(e_fr))
+    rf_parity_pass = rf_diff <= 1.0e-5 * max(1.0, abs(rf2_top))
+    if enforce_coupled_gates and (
+        not eq["mech_pass"]
+        or not eq["kkt_pass"]
+        or not eq["global_rf_pass"]
+        or not e_el_parity_pass
+        or not e_fr_parity_pass
+        or not rf_parity_pass
+    ):
+        return _failed_native_trial(
+            f"COUPLED_RESIDUAL_GATE_FAILED:mech={eq['mech_pass']},kkt={eq['kkt_pass']},"
+            f"rf={eq['global_rf_pass']},eel_par={e_el_parity_pass},efr_par={e_fr_parity_pass},rf_par={rf_parity_pass}",
+            u_ext_mm=u2_end,
+            internal_increments=len(sta_rows),
+            internal_iters=total_iters,
+            internal_cutbacks=total_cuts,
+            diagnostics={
+                "coupled_audit": eq,
+                "physics_spec": physics_spec.__dict__,
+                "native_vs_recomputed_diffs": {
+                    "e_el_diff_kNmm": e_el_diff,
+                    "e_fr_diff_kNmm": e_fr_diff,
+                    "rf2_top_diff_kN": rf_diff,
+                },
+            },
+        )
     return aic.TrialStepResult(
         converged=True,
         u_ext_mm=u2_end,
@@ -501,7 +798,12 @@ def parse_native_evidence_dir_to_trial(
         failure_diagnostics={
             "native_receipt_digest": rcpt.get("digest"),
             "native_snap_step": snap.get("step"),
+            "native_snap_inc": snap.get("inc"),
             "imix8_digest_verified": bool(snap.get("imix8_digest_verified")),
+            "msg_commit_count": len(msg_commits),
+            "pre_trial_obstacle_source": pre_trial_source,
+            "physics_spec": physics_spec.__dict__,
+            "coupled_audit": eq,
         },
     )
 
@@ -615,17 +917,25 @@ class NativeAbaqusBackend:
                 expected_uel_sha256=EXP_V5_R1_SHA256,
             )
             if mode == "RESTART":
-                # Stage predecessor Abaqus restart files (.res,.mdl,.stt,.prt,.odb) and pass oldjob=<pred_job>
+                # Stage & SHA-256 verify predecessor Abaqus restart files + committed state before launching Abaqus
+                pred_hashes = restart_read.get("pred_file_sha256", {}) if restart_read else {}
                 ptxt = pbs_p.read_text(encoding="utf-8")
-                stage_pred = (
-                    f'PRED_DIR="{pred_dir}"\n'
-                    f'PRED_JOB="{pred_job}"\n'
-                    f'for EXT in res mdl stt prt odb abq pac sel; do\n'
-                    f'    if [[ -f "${{PRED_DIR}}/${{PRED_JOB}}.${{EXT}}" ]]; then cp -p "${{PRED_DIR}}/${{PRED_JOB}}.${{EXT}}" "${{ATTEMPT_DIR}}/${{PRED_JOB}}.${{EXT}}"; fi\n'
-                    f'done\n'
-                    f'cp -p "${{PRED_DIR}}/cb_hold_receipt_v3.manifest" "${{ATTEMPT_DIR}}/cb_hold_receipt_v3.manifest"\n'
-                    f'cp -p "${{PRED_DIR}}/cb_committed_state_v3.bin" "${{ATTEMPT_DIR}}/cb_committed_state_v3.bin"\n'
-                )
+                chk_lines = [
+                    f'PRED_DIR="{pred_dir}"',
+                    f'PRED_JOB="{pred_job}"',
+                    'if [[ ! -f "${RUN_DIR}/M1_G0_DC_BINDING.json" ]] && [[ ! -f "${ATTEMPT_DIR}/M1_G0_DC_BINDING.json" ]]; then echo "MISSING_M1_G0_DC_BINDING_PRELAUNCH" >&2; exit 89; fi'
+                    if is_dc else '# Stage-2 restart pre-check',
+                    'for EXT in res mdl stt prt odb abq pac sel; do',
+                    '    if [[ -f "${PRED_DIR}/${PRED_JOB}.${EXT}" ]]; then cp -p "${PRED_DIR}/${PRED_JOB}.${EXT}" "${ATTEMPT_DIR}/${PRED_JOB}.${EXT}"; fi',
+                    'done',
+                    'cp -p "${PRED_DIR}/cb_hold_receipt_v3.manifest" "${ATTEMPT_DIR}/cb_hold_receipt_v3.manifest"',
+                    'cp -p "${PRED_DIR}/cb_committed_state_v3.bin" "${ATTEMPT_DIR}/cb_committed_state_v3.bin"',
+                ]
+                for fname, fhex in sorted(pred_hashes.items()):
+                    chk_lines.append(
+                        f'if [[ "$(sha256sum "${{ATTEMPT_DIR}}/{fname}" | awk \'{{print $1}}\')" != "{fhex.lower()}" ]]; then echo "PRED_SHA_MISMATCH:{fname}" >&2; exit 87; fi'
+                    )
+                stage_pred = "\n".join(chk_lines) + "\n"
                 ptxt = ptxt.replace('cd "${ATTEMPT_DIR}"\n', stage_pred + 'cd "${ATTEMPT_DIR}"\n')
                 ptxt = ptxt.replace(
                     f'input="{inp_path.name}" ',
@@ -641,34 +951,63 @@ class NativeAbaqusBackend:
                 pbs_name: pbs_sha,
             }
             files.update(csum["contract_files"])
-            cmd = (
+            man_name = f"M1_{jid}_MANIFEST.json"
+            try:
+                man_rel = str((sdir / man_name).relative_to(REPO_ROOT)).replace("\\", "/")
+            except ValueError:
+                man_rel = str(sdir / man_name).replace("\\", "/")
+            qsub_cmd = (
                 f'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 '
                 f'-RemoteCommand "qsub -q entry_imfdfkmq {rdir_stage}/{pbs_name}"'
+            )
+            qsub_cmd_sha = hashlib.sha256(qsub_cmd.encode("utf-8")).hexdigest().lower()
+            ctrl_entry = (
+                f'powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hpc\\Invoke-Mode1Execution.ps1 '
+                f'-ManifestPath {man_rel}'
             )
             man = {
                 "adapter": "mode1-exp-v5-g0-patch-v1",
                 "batch_name": f"M1_{jid}",
                 "scientific_scope": "MODE1",
                 "technical_stage": "C1-2",
+                "campaign_id": "METHOD_C_LANE_B_NATIVE_V1",
+                "operation_id": f"{operation_id}_{role.upper()}",
+                "g0_qualification_contract": f"{jid}_EXACT_BINDING_V1",
+                "stage": (1 if is_dc else 2),
+                "stage_kind": ("HOLD_DATACHECK" if is_dc else "PATCH_SOLVE"),
+                "stage_job_name": jid,
                 "remote_run_dir": rdir_stage,
+                "controller_entrypoint": ctrl_entry,
+                "direct_qsub_prohibited": True,
                 "max_submissions": 1,
                 "automatic_retry": False,
                 "uel_source": EXP_V5_R1_REL,
                 "uel_sha256": EXP_V5_R1_SHA256,
+                "uel_content_anchor_sha256": EXP_V5_R1_ANCHOR,
                 "launched_deck_sha256": dstats["inp_sha256"].upper(),
+                "canonical_mesh_sha256": csum["mesh_sha256"],
+                "nphys": csum["nphys"],
+                "nnode": csum["nnode"],
+                "schema": "A6CBSTATE_v3",
+                "marker_bytes": 4,
+                "attempt_id": f"{jid.lower()}-0001",
+                "auth_id": f"{jid}-AUTH-0001",
+                "reservation_id": f"RES-{jid}-0001",
+                "contract_summary": csum,
                 "files": files,
                 "jobs": [{
                     "id": jid, "job_kind": ("DATACHECK" if is_dc else "SOLVE"),
                     "execution_mode": ("DATACHECK" if is_dc else "SOLVE"),
                     "datacheck": f"{job_name}_DC.dat", "input": inp_path.name,
-                    "user_subroutine": self.uel_path.name, "pbs": pbs_name, "command": cmd,
+                    "user_subroutine": self.uel_path.name, "pbs": pbs_name,
+                    "command": qsub_cmd,
+                    "command_sha256": qsub_cmd_sha,
                     "cpus": 1, "memory_gb": 16, "walltime_hours": (1 if is_dc else walltime_hours),
                     "queue": "entry_imfdfkmq", "execution": "single-rank serial", "max_submissions": 1,
                 }],
             }
-            man_name = f"M1_{jid}_MANIFEST.json"
             (sdir / man_name).write_text(json.dumps(man, indent=2) + "\n", encoding="utf-8")
-            out["stages"][role] = {"manifest": str(sdir / man_name), "manifest_sha256": sha256_upper(sdir / man_name), "inp_sha256": dstats["inp_sha256"].upper(), "pbs_sha256": pbs_sha.upper()}
+            out["stages"][role] = {"manifest": man_rel, "manifest_sha256": sha256_upper(sdir / man_name), "inp_sha256": dstats["inp_sha256"].upper(), "pbs_sha256": pbs_sha.upper()}
         return out
 
     def solve_load_advance(self, committed_copy: aic.CommittedState, u_next_mm: float) -> aic.TrialStepResult:
@@ -733,6 +1072,15 @@ def build_g0_r1_restart_parity_package() -> Dict[str, Any]:
     pkg_dir = OUT_PKG_ROOT / "G0_exp5_r1_restart_parity_v1"
     if pkg_dir.exists():
         shutil.rmtree(pkg_dir)
+    pred_file_hashes = {
+        "PK_EXP5R1_PATCH_EQ_Q1.res": "89777FB32FE652AC74CAE09F703DBDB295DE5E273234A7ED41CEF0EDDCE51975",
+        "PK_EXP5R1_PATCH_EQ_Q1.mdl": "D9AECF8E262782A71B2D9203C9AA4F7051D9C94A32F3DF409A61DDA17DE0233D",
+        "PK_EXP5R1_PATCH_EQ_Q1.stt": "E060368BE13A480934CD5E8B289C9A1A95BF1B16A37A16D82BCF2C961766F167",
+        "PK_EXP5R1_PATCH_EQ_Q1.prt": "2DE26ED86A75E64ABC5CCCC70B6839AD4BAD9D765E0A66E210C93A2BD14BC1A1",
+        "PK_EXP5R1_PATCH_EQ_Q1.odb": "95C1DD2772280015E25F8D0596B263BD6B9FA87CE0FA9D43785715810FCCA3B0",
+        "cb_hold_receipt_v3.manifest": sha256_upper(pred_rcpt),
+        "cb_committed_state_v3.bin": sha256_upper(pred_bin),
+    }
     info = drv.build_native_step_package(
         st_g0,
         job_name="PK_EXP5R1_PATCH_RESTART_V1",
@@ -747,6 +1095,7 @@ def build_g0_r1_restart_parity_package() -> Dict[str, Any]:
             "pred_reservation": "RES-M1G0-EXP5R1-PATCH-SOLVE-0001",
             "pred_snapshot_sha256": sha256_upper(pred_bin),
             "pred_receipt_sha256": sha256_upper(pred_rcpt),
+            "pred_file_sha256": pred_file_hashes,
         },
         l0_mm=0.0500,
         walltime_hours=1,
@@ -754,11 +1103,12 @@ def build_g0_r1_restart_parity_package() -> Dict[str, Any]:
     )
     meta = {
         "schema": "EXP_V5_R1_NATIVE_RESTART_PARITY_PACKAGE_V1",
-        "purpose": "Minimum 18-node/10-elem native EXP_V5_R1 A6EXECMODE=2 RESTART parity qualification against 1429277.mmaster02 (~18s walltime, 100% independent of 1429337.mmaster02).",
+        "purpose": "Minimum 18-node/10-elem native EXP_V5_R1 A6EXECMODE=2 RESTART parity qualification against 1429277.mmaster02 (Stage-1 DC checks restart syntax; Stage-2 requires matched uninterrupted *STATIC baseline).",
         "predecessor_job": "1429277.mmaster02",
         "predecessor_reservation": "RES-M1G0-EXP5R1-PATCH-SOLVE-0001",
         "predecessor_receipt_sha256": sha256_upper(pred_rcpt),
         "predecessor_snapshot_sha256": sha256_upper(pred_bin),
+        "predecessor_abaqus_file_sha256": pred_file_hashes,
         "uel_sha256": EXP_V5_R1_SHA256,
         "independent_of_1429337": True,
         "execution_status": "READY_FOR_INDEPENDENT_REVIEW_0_PBS_SUBMITTED",

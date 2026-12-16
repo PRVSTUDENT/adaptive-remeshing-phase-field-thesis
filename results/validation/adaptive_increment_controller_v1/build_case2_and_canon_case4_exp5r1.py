@@ -8,10 +8,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from pathlib import Path
 import shutil
 import sys
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Set, Tuple
+
+import numpy as np
 
 THIS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = THIS_DIR.parents[2]
@@ -28,16 +31,167 @@ import shared_benchmark_adapters as sba  # noqa: E402
 import shared_deck_and_pkg_builder_v2 as bld  # noqa: E402
 
 
+def _audit_mesh_signed_jacobians_and_topology(
+    nodes: Dict[int, Tuple[float, float]],
+    quads: Dict[int, List[int]],
+    tris: Dict[int, List[int]],
+    *,
+    slit_y: float | None,
+    slit_a0: float | None,
+    hanging_ties: List[Any] | None = None,
+) -> Dict[str, Any]:
+    """Verify signed Q4 GP Jacobians > 0, signed T3 areas > 0, aspect ratios, slit isolation, and exact void loops (R3-CRITICAL-06)."""
+    g0 = 1.0 / math.sqrt(3.0)
+    gps = [(-g0, -g0), (g0, -g0), (g0, g0), (-g0, g0)]
+    min_det_j = float("inf")
+    neg_det_j_count = 0
+    min_signed_area = float("inf")
+    total_signed_area = 0.0
+    max_aspect = 0.0
+    slit_crossings = 0
+
+    # Directed edge counts to extract exact geometric boundary loops (outer + holes/slit)
+    edge_count: Dict[Tuple[int, int], int] = {}
+    dir_edges: List[Tuple[int, int]] = []
+
+    def _edge_len(a: int, b: int) -> float:
+        ax, ay = nodes[a]
+        bx, by = nodes[b]
+        return math.hypot(bx - ax, by - ay)
+
+    def _check_slit(conn: List[int]) -> bool:
+        if slit_y is None or slit_a0 is None:
+            return False
+        xs = [nodes[n][0] for n in conn]
+        ys = [nodes[n][1] for n in conn]
+        if max(xs) < slit_a0 - 1e-6 and min(ys) < slit_y - 1e-7 and max(ys) > slit_y + 1e-7:
+            return True
+        return False
+
+    for eid, conn in sorted(quads.items()):
+        xy = np.array([nodes[n] for n in conn], dtype=float)
+        # Signed polygon area via shoelace (CCW positive)
+        s_area = 0.5 * sum(xy[i, 0] * xy[(i + 1) % 4, 1] - xy[(i + 1) % 4, 0] * xy[i, 1] for i in range(4))
+        min_signed_area = min(min_signed_area, float(s_area))
+        total_signed_area += float(s_area)
+        lens = [_edge_len(conn[i], conn[(i + 1) % 4]) for i in range(4)]
+        if min(lens) > 0:
+            max_aspect = max(max_aspect, max(lens) / min(lens))
+        for xi, eta in gps:
+            dN = 0.25 * np.array([
+                [-(1.0 - eta), (1.0 - eta), (1.0 + eta), -(1.0 + eta)],
+                [-(1.0 - xi), -(1.0 + xi), (1.0 + xi), (1.0 - xi)],
+            ], dtype=float)
+            detJ = float(np.linalg.det(dN @ xy))
+            min_det_j = min(min_det_j, detJ)
+            if detJ <= 0.0:
+                neg_det_j_count += 1
+        if _check_slit(conn):
+            slit_crossings += 1
+        for i in range(4):
+            a, b = conn[i], conn[(i + 1) % 4]
+            key = (min(a, b), max(a, b))
+            edge_count[key] = edge_count.get(key, 0) + 1
+            dir_edges.append((a, b))
+
+    for eid, conn in sorted(tris.items()):
+        xy = np.array([nodes[n] for n in conn], dtype=float)
+        s_area = 0.5 * ((xy[1, 0] - xy[0, 0]) * (xy[2, 1] - xy[0, 1]) - (xy[2, 0] - xy[0, 0]) * (xy[1, 1] - xy[0, 1]))
+        min_signed_area = min(min_signed_area, float(s_area))
+        total_signed_area += float(s_area)
+        min_det_j = min(min_det_j, float(2.0 * s_area))
+        if s_area <= 0.0:
+            neg_det_j_count += 1
+        lens = [_edge_len(conn[i], conn[(i + 1) % 3]) for i in range(3)]
+        if min(lens) > 0:
+            max_aspect = max(max_aspect, max(lens) / min(lens))
+        if _check_slit(conn):
+            slit_crossings += 1
+        for i in range(3):
+            a, b = conn[i], conn[(i + 1) % 3]
+            key = (min(a, b), max(a, b))
+            edge_count[key] = edge_count.get(key, 0) + 1
+            dir_edges.append((a, b))
+
+    # Exclude internal 2:1 tied edges (p1,p2), (h,p1), (h,p2) when extracting geometric exterior & void boundaries
+    tied_edges: Set[Tuple[int, int]] = set()
+    for tie in hanging_ties or []:
+        h_n, p1, p2 = int(tie[0]), int(tie[1]), int(tie[2])
+        for a, b in ((p1, p2), (h_n, p1), (h_n, p2)):
+            tied_edges.add((min(a, b), max(a, b)))
+
+    bnd_edges = [
+        (a, b) for (a, b) in dir_edges
+        if edge_count[(min(a, b), max(a, b))] == 1 and (min(a, b), max(a, b)) not in tied_edges
+    ]
+    adj: Dict[int, List[int]] = {}
+    for a, b in bnd_edges:
+        adj.setdefault(a, []).append(b)
+        adj.setdefault(b, []).append(a)
+    visited: Set[int] = set()
+    hole_loops: List[Dict[str, Any]] = []
+    outer_bbox_loops = 0
+    for start in sorted(adj):
+        if start in visited:
+            continue
+        comp: List[int] = []
+        stack = [start]
+        visited.add(start)
+        while stack:
+            u = stack.pop()
+            comp.append(u)
+            for v in adj.get(u, []):
+                if v not in visited:
+                    visited.add(v)
+                    stack.append(v)
+        xs = [nodes[n][0] for n in comp]
+        ys = [nodes[n][1] for n in comp]
+        xmin, xmax, ymin, ymax = min(xs), max(xs), min(ys), max(ys)
+        touches_outer = (xmin <= 1e-6 or xmax >= 1.0 - 1e-6 or ymin <= 1e-6 or ymax >= 1.0 - 1e-6)
+        if touches_outer:
+            outer_bbox_loops += 1
+        else:
+            cx, cy = 0.5 * (xmin + xmax), 0.5 * (ymin + ymax)
+            radii = [math.hypot(nodes[n][0] - cx, nodes[n][1] - cy) for n in comp]
+            hole_loops.append({
+                "n_boundary_nodes": len(comp),
+                "center_x_mm": round(cx, 6),
+                "center_y_mm": round(cy, 6),
+                "mean_radius_mm": round(sum(radii) / len(radii), 6),
+                "radius_spread_mm": round(max(radii) - min(radii), 6),
+            })
+    hole_loops.sort(key=lambda h: (h["center_x_mm"], h["center_y_mm"]))
+    return {
+        "n_quads": len(quads),
+        "n_tris": len(tris),
+        "min_signed_gp_detJ": float(min_det_j),
+        "nonpositive_jacobian_count": int(neg_det_j_count),
+        "min_signed_elem_area_mm2": float(min_signed_area),
+        "total_signed_domain_area_mm2": float(total_signed_area),
+        "max_edge_aspect_ratio": float(max_aspect),
+        "slit_crossing_elements": int(slit_crossings),
+        "outer_boundary_components": int(outer_bbox_loops),
+        "interior_void_loop_count": len(hole_loops),
+        "interior_void_loops": hole_loops,
+    }
+
+
 def _verify_fix13_on_benchmark(
     mesh: Dict[str, Any],
     *,
     slit_y: float | None,
     slit_a0: float | None,
     seed_points: List[Tuple[float, float, float]],
+    expected_interior_voids: int,
     fix_top_u1: bool,
 ) -> Dict[str, Any]:
-    """Run causal FIX-13 refinement + 100% continuum cert using synthetic local near-tip/ligament seed (offline geometry check)."""
+    """Run offline synthetic geometry & signed-Jacobian FIX-13 prolongation check (NOT physical F1852 donor qualification)."""
     nodes, quads, tris = mesh["nodes"], mesh["quads"], mesh["tris"]
+    coarse_geom = _audit_mesh_signed_jacobians_and_topology(nodes, quads, tris, slit_y=slit_y, slit_a0=slit_a0)
+    assert coarse_geom["nonpositive_jacobian_count"] == 0, coarse_geom
+    assert coarse_geom["slit_crossing_elements"] == 0, coarse_geom
+    assert coarse_geom["interior_void_loop_count"] == expected_interior_voids, coarse_geom
+
     bot, top, pin = bld._extract_boundary_sets(nodes, 1.0)
     d_nodal: Dict[int, float] = {}
     for nid, (x, y) in nodes.items():
@@ -63,19 +217,29 @@ def _verify_fix13_on_benchmark(
     assert cert["status"] == "CERTIFIED" and cert["certified_area_fraction"] == 1.0, cert
     assert ref["stats"]["undercut_violations"] == 0
 
-    # Verify zero elongated/void-bridging elements against coarse mesh bbox holes
-    areas = []
-    for eid, conn in ref["quads"].items():
-        pts = [ref["nodes"][n] for n in conn]
-        x, y = [p[0] for p in pts], [p[1] for p in pts]
-        a = 0.5 * abs(sum(x[i] * y[(i + 1) % 4] - x[(i + 1) % 4] * y[i] for i in range(4)))
-        areas.append(a)
-    for eid, conn in ref["tris"].items():
-        pts = [ref["nodes"][n] for n in conn]
-        x, y = [p[0] for p in pts], [p[1] for p in pts]
-        a = 0.5 * abs((x[1] - x[0]) * (y[2] - y[0]) - (x[2] - x[0]) * (y[1] - y[0]))
-        areas.append(a)
+    ref_geom = _audit_mesh_signed_jacobians_and_topology(
+        ref["nodes"], ref["quads"], ref["tris"],
+        slit_y=slit_y, slit_a0=slit_a0, hanging_ties=ref["hanging_ties"],
+    )
+    assert ref_geom["nonpositive_jacobian_count"] == 0, ref_geom
+    assert ref_geom["slit_crossing_elements"] == 0, ref_geom
+    assert ref_geom["interior_void_loop_count"] == expected_interior_voids, ref_geom
+    assert abs(ref_geom["total_signed_domain_area_mm2"] - coarse_geom["total_signed_domain_area_mm2"]) <= 1.0e-9, (
+        coarse_geom["total_signed_domain_area_mm2"], ref_geom["total_signed_domain_area_mm2"]
+    )
+    # Check every coarse interior void center remains preserved with zero void-bridging elements inside any hole
+    void_bridging_elems = 0
+    for h in coarse_geom["interior_void_loops"]:
+        hx, hy, hr = h["center_x_mm"], h["center_y_mm"], h["mean_radius_mm"]
+        for conn in list(ref["quads"].values()) + list(ref["tris"].values()):
+            cx = sum(ref["nodes"][n][0] for n in conn) / len(conn)
+            cy = sum(ref["nodes"][n][1] for n in conn) / len(conn)
+            if math.hypot(cx - hx, cy - hy) < 0.85 * hr:
+                void_bridging_elems += 1
+    assert void_bridging_elems == 0, f"Void-bridging elements detected: {void_bridging_elems}"
+
     return {
+        "classification": "SYNTHETIC_GEOMETRY_AND_SIGNED_JACOBIAN_PROLONGATION_TEST_NOT_PHYSICAL_DONOR",
         "coarse_nodes": len(nodes),
         "coarse_elems": len(quads) + len(tris),
         "marked_eids": len(marked),
@@ -84,8 +248,13 @@ def _verify_fix13_on_benchmark(
         "hanging_ties": len(ref["hanging_ties"]),
         "continuum_cert_status": cert["status"],
         "certified_area_fraction": cert["certified_area_fraction"],
-        "min_elem_area_mm2": min(areas),
         "max_abs_prolongation_delta_d": cert["max_abs_delta_d"],
+        "coarse_geometry_audit": coarse_geom,
+        "refined_geometry_audit": ref_geom,
+        "domain_area_conservation_diff_mm2": abs(
+            ref_geom["total_signed_domain_area_mm2"] - coarse_geom["total_signed_domain_area_mm2"]
+        ),
+        "void_bridging_elements": int(void_bridging_elems),
     }
 
 
@@ -168,21 +337,45 @@ def _build_two_stage_exp5_r1_donor_pkg(
             pbs_name: pbs_sha,
         }
         files.update(csum["contract_files"])
-        cmd = (
+        mpath = sdir / f"M1_{jid}_MANIFEST.json"
+        mpath_rel = str(mpath.relative_to(REPO_ROOT)).replace("\\", "/")
+        qsub_cmd = (
             f'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 '
             f'-RemoteCommand "qsub -q entry_imfdfkmq {rdir}/{pbs_name}"'
+        )
+        qsub_cmd_sha = hashlib.sha256(qsub_cmd.encode("utf-8")).hexdigest().lower()
+        ctrl_entry = (
+            f'powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hpc\\Invoke-Mode1Execution.ps1 '
+            f'-ManifestPath {mpath_rel}'
         )
         man = {
             "adapter": "mode1-exp-v5-g0-patch-v1",
             "batch_name": f"M1_{jid}",
             "scientific_scope": "MODE1",
             "technical_stage": "C1-2",
+            "campaign_id": campaign_id,
+            "operation_id": f"{campaign_id}_{role.upper()}",
+            "g0_qualification_contract": f"{jid}_EXACT_BINDING_V1",
+            "stage": (1 if is_dc else 2),
+            "stage_kind": ("HOLD_DATACHECK" if is_dc else "DONOR_SOLVE"),
+            "stage_job_name": jid,
             "remote_run_dir": rdir,
+            "controller_entrypoint": ctrl_entry,
+            "direct_qsub_prohibited": True,
             "max_submissions": 1,
             "automatic_retry": False,
             "uel_source": nad.EXP_V5_R1_REL,
             "uel_sha256": nad.EXP_V5_R1_SHA256,
+            "uel_content_anchor_sha256": nad.EXP_V5_R1_ANCHOR,
             "launched_deck_sha256": dstats["inp_sha256"].upper(),
+            "canonical_mesh_sha256": csum["mesh_sha256"],
+            "nphys": csum["nphys"],
+            "nnode": csum["nnode"],
+            "schema": "A6CBSTATE_v3",
+            "marker_bytes": 4,
+            "attempt_id": f"{jid.lower()}-0001",
+            "auth_id": f"{jid}-AUTH-0001",
+            "reservation_id": f"RES-{jid}-0001",
             "deck_stats": dstats,
             "contract_summary": csum,
             "files": files,
@@ -190,12 +383,13 @@ def _build_two_stage_exp5_r1_donor_pkg(
                 "id": jid, "job_kind": ("DATACHECK" if is_dc else "SOLVE"),
                 "execution_mode": ("DATACHECK" if is_dc else "SOLVE"),
                 "datacheck": f"{job_base}_DC.dat", "input": inp_p.name,
-                "user_subroutine": uel_path.name, "pbs": pbs_name, "command": cmd,
+                "user_subroutine": uel_path.name, "pbs": pbs_name,
+                "command": qsub_cmd,
+                "command_sha256": qsub_cmd_sha,
                 "cpus": 1, "memory_gb": 16, "walltime_hours": (1 if is_dc else walltime_h),
                 "queue": "entry_imfdfkmq", "execution": "single-rank serial", "max_submissions": 1,
             }],
         }
-        mpath = sdir / f"M1_{jid}_MANIFEST.json"
         mpath.write_text(json.dumps(man, indent=2) + "\n", encoding="utf-8")
         out["stages"][role] = {
             "manifest": str(mpath.relative_to(REPO_ROOT)).replace("\\", "/"),
@@ -221,6 +415,7 @@ def main() -> int:
         sba.load_physical_mesh(REPO_ROOT / c2_rel),
         slit_y=0.5, slit_a0=0.5,
         seed_points=[(0.505, 0.500, 0.055)],
+        expected_interior_voids=1,
         fix_top_u1=True,
     )
     c2_pkg["fix13_offline_adapter_verification"] = c2_fix13
@@ -240,6 +435,7 @@ def main() -> int:
         sba.load_physical_mesh(REPO_ROOT / c4_rel),
         slit_y=None, slit_a0=None,
         seed_points=[(0.25, 0.40, 0.055), (0.60, 0.55, 0.055), (0.75, 0.50, 0.055)],
+        expected_interior_voids=7,
         fix_top_u1=False,
     )
     c4_pkg["fix13_sevenhole_multifront_verification"] = c4_fix13

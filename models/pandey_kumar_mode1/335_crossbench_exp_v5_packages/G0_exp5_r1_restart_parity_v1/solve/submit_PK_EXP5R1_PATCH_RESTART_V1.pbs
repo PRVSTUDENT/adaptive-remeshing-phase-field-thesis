@@ -37,11 +37,19 @@ for CF in cb_exec_mode_v3.txt cb_exec_mode_v3.sha256 cb_attempt_auth_v1.txt cb_a
 done
 PRED_DIR="/scratchtemp/pr21vyci/runs/mode1_exp5r1_patch_eq_q1_solve/attempts/pk_exp5r1_patch_eq_q1_1429277.mmaster02"
 PRED_JOB="PK_EXP5R1_PATCH_EQ_Q1"
+# Stage-2 restart pre-check
 for EXT in res mdl stt prt odb abq pac sel; do
     if [[ -f "${PRED_DIR}/${PRED_JOB}.${EXT}" ]]; then cp -p "${PRED_DIR}/${PRED_JOB}.${EXT}" "${ATTEMPT_DIR}/${PRED_JOB}.${EXT}"; fi
 done
 cp -p "${PRED_DIR}/cb_hold_receipt_v3.manifest" "${ATTEMPT_DIR}/cb_hold_receipt_v3.manifest"
 cp -p "${PRED_DIR}/cb_committed_state_v3.bin" "${ATTEMPT_DIR}/cb_committed_state_v3.bin"
+if [[ "$(sha256sum "${ATTEMPT_DIR}/PK_EXP5R1_PATCH_EQ_Q1.mdl" | awk '{print $1}')" != "d9aecf8e262782a71b2d9203c9aa4f7051d9c94a32f3df409a61dda17de0233d" ]]; then echo "PRED_SHA_MISMATCH:PK_EXP5R1_PATCH_EQ_Q1.mdl" >&2; exit 87; fi
+if [[ "$(sha256sum "${ATTEMPT_DIR}/PK_EXP5R1_PATCH_EQ_Q1.odb" | awk '{print $1}')" != "95c1dd2772280015e25f8d0596b263bd6b9fa87ce0fa9d43785715810fcca3b0" ]]; then echo "PRED_SHA_MISMATCH:PK_EXP5R1_PATCH_EQ_Q1.odb" >&2; exit 87; fi
+if [[ "$(sha256sum "${ATTEMPT_DIR}/PK_EXP5R1_PATCH_EQ_Q1.prt" | awk '{print $1}')" != "2de26ed86a75e64abc5cccc70b6839ad4bad9d765e0a66e210c93a2bd14bc1a1" ]]; then echo "PRED_SHA_MISMATCH:PK_EXP5R1_PATCH_EQ_Q1.prt" >&2; exit 87; fi
+if [[ "$(sha256sum "${ATTEMPT_DIR}/PK_EXP5R1_PATCH_EQ_Q1.res" | awk '{print $1}')" != "89777fb32fe652ac74cae09f703dbdb295de5e273234a7ed41cef0eddce51975" ]]; then echo "PRED_SHA_MISMATCH:PK_EXP5R1_PATCH_EQ_Q1.res" >&2; exit 87; fi
+if [[ "$(sha256sum "${ATTEMPT_DIR}/PK_EXP5R1_PATCH_EQ_Q1.stt" | awk '{print $1}')" != "e060368be13a480934cd5e8b289c9a1a95bf1b16a37a16d82bcf2c961766f167" ]]; then echo "PRED_SHA_MISMATCH:PK_EXP5R1_PATCH_EQ_Q1.stt" >&2; exit 87; fi
+if [[ "$(sha256sum "${ATTEMPT_DIR}/cb_committed_state_v3.bin" | awk '{print $1}')" != "441ee2aff6bbbe2e70d97ab6fe61ea7c042cdfd5ddd5bf11298d90b433afe26e" ]]; then echo "PRED_SHA_MISMATCH:cb_committed_state_v3.bin" >&2; exit 87; fi
+if [[ "$(sha256sum "${ATTEMPT_DIR}/cb_hold_receipt_v3.manifest" | awk '{print $1}')" != "8ffb44cdcb7173156e37eea65c1c298ede6a75a9931eb719fd08ec313b3b912d" ]]; then echo "PRED_SHA_MISMATCH:cb_hold_receipt_v3.manifest" >&2; exit 87; fi
 cd "${ATTEMPT_DIR}"
 python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/PK_EXP5R1_PATCH_RESTART_V1_stdout.log" --sta-path "${ATTEMPT_DIR}/PK_EXP5R1_PATCH_RESTART_V1.sta" --inactivity-s 7200 --wall-s 3300 --exec-record "${ATTEMPT_DIR}/PK_EXP5R1_PATCH_RESTART_V1_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "RES-PK_EXP5R1_PATCH_RESTART_V1-0001" -- abaqus job=PK_EXP5R1_PATCH_RESTART_V1 input="PK_EXP5R1_PATCH_RESTART_V1.inp" oldjob="PK_EXP5R1_PATCH_EQ_Q1" user="f42_mixed_uel_committed_obstacle_exp_v5_r1.for" cpus=1 memory="16 gb" interactive
 echo "PK_EXP5R1_PATCH_RESTART_V1_FINISHED"

@@ -263,16 +263,34 @@ def _solve_mixed_equilibrium_and_kkt(
 class _VectorizedMeshPhysics:
     """Exact vectorized Q4/T3 assembler matching EXP_V5_R1 (40D3803C) & audit_p0_c1_donor_v4_six_gates."""
 
-    def __init__(self, mesh: aic.MeshModel) -> None:
+    def __init__(
+        self,
+        mesh: aic.MeshModel,
+        *,
+        e_gpa: float = E_GPA,
+        nu: float = NU,
+        gc_kn_mm: float = GC,
+        l0_mm: float = L0,
+        k_res: float = K_RES,
+        fix_top_u1: bool = True,
+    ) -> None:
         self.mesh = mesh
         self.nn = len(mesh.nodes)
+        self.e_gpa = float(e_gpa)
+        self.nu = float(nu)
+        self.gc = float(gc_kn_mm)
+        self.l0 = float(l0_mm)
+        self.k_res = float(k_res)
+        self.fix_top_u1 = bool(fix_top_u1)
+        self.c12_0 = self.e_gpa * self.nu / ((1.0 + self.nu) * (1.0 - 2.0 * self.nu))
+        self.c33_0 = self.e_gpa / (2.0 * (1.0 + self.nu))
         self.T_u, self.indep_u, self.T_d, self.indep_d = _compute_mesh_mpc_matrices(mesh)
         self.q4_eids = sorted(mesh.quads)
         self.t3_eids = sorted(mesh.tris)
         self.q4_conn = np.array([mesh.quads[e] for e in self.q4_eids], dtype=int) if self.q4_eids else np.zeros((0, 4), dtype=int)
         self.t3_conn = np.array([mesh.tris[e] for e in self.t3_eids], dtype=int) if self.t3_eids else np.zeros((0, 3), dtype=int)
 
-        Cmat = g0a.plane_strain_C()
+        Cmat = g0a.plane_strain_C(e_gpa=self.e_gpa, nu=self.nu)
         g0 = 1.0 / math.sqrt(3.0)
         gps = [(-g0, -g0), (g0, -g0), (g0, g0), (-g0, g0)]
         nodes = mesh.nodes
@@ -352,19 +370,19 @@ class _VectorizedMeshPhysics:
             dN = self.dNxy_q4[:, kpt]  # (n_q4, 2, 4)
             bdb = np.einsum("eci,ecj->eij", dN, dN)
             NN = np.outer(self.N_q4[kpt], self.N_q4[kpt])
-            kd_q4 += w[:, None, None] * ((GC * L0) * bdb + (GC / L0) * NN[None, :, :])
+            kd_q4 += w[:, None, None] * ((self.gc * self.l0) * bdb + (self.gc / self.l0) * NN[None, :, :])
         self.kd_const_q4 = kd_q4
 
         if n_t3:
             bdb_t3 = np.einsum("eci,ecj->eij", self.dNxy_t3, self.dNxy_t3)
             NN_t3 = np.outer(self.N_t3, self.N_t3)
-            self.kd_const_t3 = self.area_t3[:, None, None] * ((GC * L0) * bdb_t3 + (GC / L0) * NN_t3[None, :, :])
+            self.kd_const_t3 = self.area_t3[:, None, None] * ((self.gc * self.l0) * bdb_t3 + (self.gc / self.l0) * NN_t3[None, :, :])
         else:
             self.kd_const_t3 = np.zeros((0, 3, 3), dtype=float)
 
     def solve_mech(self, d_full: np.ndarray, u2_mm: float) -> Tuple[np.ndarray, float, float, float, float, sparse.csr_matrix]:
-        deg_q4 = (1.0 - np.mean(d_full[self.q4_pdofs], axis=1)) ** 2 + K_RES if len(self.q4_eids) else np.zeros(0)
-        deg_t3 = (1.0 - np.mean(d_full[self.t3_pdofs], axis=1)) ** 2 + K_RES if len(self.t3_eids) else np.zeros(0)
+        deg_q4 = (1.0 - np.mean(d_full[self.q4_pdofs], axis=1)) ** 2 + self.k_res if len(self.q4_eids) else np.zeros(0)
+        deg_t3 = (1.0 - np.mean(d_full[self.t3_pdofs], axis=1)) ** 2 + self.k_res if len(self.t3_eids) else np.zeros(0)
         rows = np.concatenate([self.u_rows_q4, self.u_rows_t3])
         cols = np.concatenate([self.u_cols_q4, self.u_cols_t3])
         vals = np.concatenate([
@@ -384,8 +402,9 @@ class _VectorizedMeshPhysics:
             dx = 2 * (n - 1)
             if dx in indep_idx_map:
                 dir_red[indep_idx_map[dx]] = 0.0
+        top_comps = ((0, 0.0), (1, u2_mm)) if self.fix_top_u1 else ((1, u2_mm),)
         for n in self.mesh.n_top:
-            for comp, val in ((0, 0.0), (1, u2_mm)):
+            for comp, val in top_comps:
                 dg = 2 * (n - 1) + comp
                 if dg in indep_idx_map:
                     dir_red[indep_idx_map[dg]] = val
@@ -420,7 +439,7 @@ class _VectorizedMeshPhysics:
             e12 = 0.5 * eps_q4[:, :, 2]
             tr_e = e11 + e22
             e_pos = np.maximum(tr_e, 0.0)
-            pos_q4 = 0.5 * C12_0 * (e_pos ** 2) + C33_0 * (e11 ** 2 + e22 ** 2 + 2.0 * (e12 ** 2))
+            pos_q4 = 0.5 * self.c12_0 * (e_pos ** 2) + self.c33_0 * (e11 ** 2 + e22 ** 2 + 2.0 * (e12 ** 2))
         else:
             pos_q4 = np.zeros((0, 4), dtype=float)
 
@@ -431,7 +450,7 @@ class _VectorizedMeshPhysics:
             e22 = eps_t3[:, 1]
             e12 = 0.5 * eps_t3[:, 2]
             e_pos = np.maximum(e11 + e22, 0.0)
-            pos_t3 = 0.5 * C12_0 * (e_pos ** 2) + C33_0 * (e11 ** 2 + e22 ** 2 + 2.0 * (e12 ** 2))
+            pos_t3 = 0.5 * self.c12_0 * (e_pos ** 2) + self.c33_0 * (e11 ** 2 + e22 ** 2 + 2.0 * (e12 ** 2))
         else:
             pos_t3 = np.zeros(0, dtype=float)
         return pos_q4, pos_t3
@@ -478,12 +497,12 @@ class _VectorizedMeshPhysics:
             for kpt in range(4):
                 dp = dl_q4 @ self.N_q4[kpt]
                 gd = np.einsum("eci,ei->ec", self.dNxy_q4[:, kpt], dl_q4)
-                efrac += float(np.sum(self.dJ_q4[:, kpt] * GC * (0.5 * (dp ** 2) / L0 + 0.5 * L0 * np.sum(gd ** 2, axis=1))))
+                efrac += float(np.sum(self.dJ_q4[:, kpt] * self.gc * (0.5 * (dp ** 2) / self.l0 + 0.5 * self.l0 * np.sum(gd ** 2, axis=1))))
         if len(self.t3_eids):
             dl_t3 = d_full[self.t3_pdofs]
             dp3 = dl_t3 @ self.N_t3
             gd3 = np.einsum("eci,ei->ec", self.dNxy_t3, dl_t3)
-            efrac += float(np.sum(self.area_t3 * GC * (0.5 * (dp3 ** 2) / L0 + 0.5 * L0 * np.sum(gd3 ** 2, axis=1))))
+            efrac += float(np.sum(self.area_t3 * self.gc * (0.5 * (dp3 ** 2) / self.l0 + 0.5 * self.l0 * np.sum(gd3 ** 2, axis=1))))
         return d_full, float(kkt_max), efrac
 
     def eval_phase_kkt_and_efrac(
@@ -536,18 +555,18 @@ class _VectorizedMeshPhysics:
             for kpt in range(4):
                 dp = dl_q4 @ self.N_q4[kpt]
                 gd = np.einsum("eci,ei->ec", self.dNxy_q4[:, kpt], dl_q4)
-                efrac += float(np.sum(self.dJ_q4[:, kpt] * GC * (0.5 * (dp ** 2) / L0 + 0.5 * L0 * np.sum(gd ** 2, axis=1))))
+                efrac += float(np.sum(self.dJ_q4[:, kpt] * self.gc * (0.5 * (dp ** 2) / self.l0 + 0.5 * self.l0 * np.sum(gd ** 2, axis=1))))
         if len(self.t3_eids):
             dl_t3 = d_eval[self.t3_pdofs]
             dp3 = dl_t3 @ self.N_t3
             gd3 = np.einsum("eci,ei->ec", self.dNxy_t3, dl_t3)
-            efrac += float(np.sum(self.area_t3 * GC * (0.5 * (dp3 ** 2) / L0 + 0.5 * L0 * np.sum(gd3 ** 2, axis=1))))
+            efrac += float(np.sum(self.area_t3 * self.gc * (0.5 * (dp3 ** 2) / self.l0 + 0.5 * self.l0 * np.sum(gd3 ** 2, axis=1))))
         return float(np.max(kkt_err)) if len(kkt_err) else 0.0, float(efrac)
 
     def eval_mech_from_state(self, u_full: np.ndarray, d_full: np.ndarray) -> Tuple[float, float, float, float]:
         """Reassemble mechanical residual, reactions, and elastic energy at fixed (u_full, d_full)."""
-        deg_q4 = (1.0 - np.mean(d_full[self.q4_pdofs], axis=1)) ** 2 + K_RES if len(self.q4_eids) else np.zeros(0)
-        deg_t3 = (1.0 - np.mean(d_full[self.t3_pdofs], axis=1)) ** 2 + K_RES if len(self.t3_eids) else np.zeros(0)
+        deg_q4 = (1.0 - np.mean(d_full[self.q4_pdofs], axis=1)) ** 2 + self.k_res if len(self.q4_eids) else np.zeros(0)
+        deg_t3 = (1.0 - np.mean(d_full[self.t3_pdofs], axis=1)) ** 2 + self.k_res if len(self.t3_eids) else np.zeros(0)
         rows = np.concatenate([self.u_rows_q4, self.u_rows_t3])
         cols = np.concatenate([self.u_cols_q4, self.u_cols_t3])
         vals = np.concatenate([
@@ -565,8 +584,9 @@ class _VectorizedMeshPhysics:
             dx = 2 * (n - 1)
             if dx in indep_idx_map:
                 dir_set.add(indep_idx_map[dx])
+        top_comps = (0, 1) if self.fix_top_u1 else (1,)
         for n in self.mesh.n_top:
-            for comp in (0, 1):
+            for comp in top_comps:
                 dg = 2 * (n - 1) + comp
                 if dg in indep_idx_map:
                     dir_set.add(indep_idx_map[dg])
@@ -581,8 +601,8 @@ class _VectorizedMeshPhysics:
 
     def eval_reaction_definitions(self, u_full: np.ndarray, d_full: np.ndarray) -> Dict[str, float]:
         """Return both generalized reduced reactions (T_u^T f_full) and unreduced nodal vector sums for R2-GAP-02 audit."""
-        deg_q4 = (1.0 - np.mean(d_full[self.q4_pdofs], axis=1)) ** 2 + K_RES if len(self.q4_eids) else np.zeros(0)
-        deg_t3 = (1.0 - np.mean(d_full[self.t3_pdofs], axis=1)) ** 2 + K_RES if len(self.t3_eids) else np.zeros(0)
+        deg_q4 = (1.0 - np.mean(d_full[self.q4_pdofs], axis=1)) ** 2 + self.k_res if len(self.q4_eids) else np.zeros(0)
+        deg_t3 = (1.0 - np.mean(d_full[self.t3_pdofs], axis=1)) ** 2 + self.k_res if len(self.t3_eids) else np.zeros(0)
         rows = np.concatenate([self.u_rows_q4, self.u_rows_t3])
         cols = np.concatenate([self.u_cols_q4, self.u_cols_t3])
         vals = np.concatenate([
@@ -619,18 +639,35 @@ class RealStaggeredCase1Backend:
     - Returns raw unmodified reaction forces, integrated elastic/fracture energies, and independent residuals.
     """
 
-    def __init__(self, stag_tol: float = 1.0e-4, max_stag_per_inc: int = 80, max_internal_cutbacks: int = 2) -> None:
+    def __init__(
+        self,
+        stag_tol: float = 1.0e-4,
+        max_stag_per_inc: int = 80,
+        max_internal_cutbacks: int = 2,
+        *,
+        e_gpa: float = E_GPA,
+        nu: float = NU,
+        gc_kn_mm: float = GC,
+        l0_mm: float = L0,
+        k_res: float = K_RES,
+        fix_top_u1: bool = True,
+    ) -> None:
         self.stag_tol = stag_tol
         self.max_stag_per_inc = max_stag_per_inc
         self.max_internal_cutbacks = max_internal_cutbacks
+        self.e_gpa = float(e_gpa)
+        self.nu = float(nu)
+        self.gc_kn_mm = float(gc_kn_mm)
+        self.l0_mm = float(l0_mm)
+        self.k_res = float(k_res)
+        self.fix_top_u1 = bool(fix_top_u1)
         self._cache: Dict[str, _VectorizedMeshPhysics] = {}
 
-    @staticmethod
-    def _mesh_assembly_digest(mesh: aic.MeshModel) -> str:
+    def _mesh_assembly_digest(self, mesh: aic.MeshModel) -> str:
         """Complete assembly-relevant digest over coordinates, Q4/T3 connectivity, BCs, MPCs, and material constants (R1-GAP-07)."""
         h = hashlib.sha256()
         payload = [
-            E_GPA, NU, GC, L0, K_RES,
+            self.e_gpa, self.nu, self.gc_kn_mm, self.l0_mm, self.k_res, self.fix_top_u1,
             sorted(int(x) for x in mesh.n_top),
             sorted(int(x) for x in mesh.n_bottom),
             sorted(int(x) for x in mesh.n_pin),
@@ -650,7 +687,15 @@ class RealStaggeredCase1Backend:
         key = self._mesh_assembly_digest(mesh)
         phys = self._cache.get(key)
         if phys is None:
-            phys = _VectorizedMeshPhysics(mesh)
+            phys = _VectorizedMeshPhysics(
+                mesh,
+                e_gpa=self.e_gpa,
+                nu=self.nu,
+                gc_kn_mm=self.gc_kn_mm,
+                l0_mm=self.l0_mm,
+                k_res=self.k_res,
+                fix_top_u1=self.fix_top_u1,
+            )
             self._cache[key] = phys
         return phys
 
@@ -1105,26 +1150,43 @@ def diagnose_fix13_receiver_history_and_stiffness(
             })
     shortfalls.sort(key=lambda r: r["shortfall"], reverse=True)
 
-    # Parent vs child centroid stiffness comparison for subdivided parents
-    sub_children: Dict[int, List[float]] = {}
+    # Count how many positive raw shortfalls live in subdivided children vs copied elements
+    n_shortfall_in_children = sum(
+        1 for s in shortfalls
+        if transferred.mesh.parent_map.get(s["eid"], (s["eid"], "Q4_COPY", 0))[1] in ("SPLIT_Q4", "Q4_CHILD", "T3_CHILD")
+    )
+
+    # Parent vs child centroid stiffness comparison across ALL subdivided parents (R4-01: Q4_CHILD / SPLIT_Q4 / T3_CHILD)
+    sub_children: Dict[int, List[Tuple[int, float]]] = {}
     for ceid, info in transferred.mesh.parent_map.items():
         peid, kind, _ = info
-        if kind == "SPLIT_Q4":
-            sub_children.setdefault(int(peid), []).append(float(transferred.d_elem[int(ceid)]))
+        if kind in ("SPLIT_Q4", "Q4_CHILD", "T3_CHILD"):
+            sub_children.setdefault(int(peid), []).append((int(ceid), float(transferred.d_elem[int(ceid)])))
     stiffness_shifts = []
-    for peid, cd_list in sorted(sub_children.items()):
+    n_subdivided_children = 0
+    for peid, ch_pairs in sorted(sub_children.items()):
         dp = float(donor.d_elem[peid])
         gp_par = (1.0 - dp) ** 2 + K_RES
+        n_subdivided_children += len(ch_pairs)
+        cd_list = [cd for _, cd in ch_pairs]
         gp_ch = [(1.0 - cd) ** 2 + K_RES for cd in cd_list]
         stiffness_shifts.append({
             "parent_eid": peid,
+            "child_eids": [ceid for ceid, _ in ch_pairs],
+            "n_children": len(ch_pairs),
             "parent_d_elem": dp,
+            "child_d_elem_min": min(cd_list),
+            "child_d_elem_max": max(cd_list),
             "parent_deg": gp_par,
             "child_min_deg": min(gp_ch),
             "child_max_deg": max(gp_ch),
             "max_rel_deg_shift_pct": max(abs(gc - gp_par) / gp_par * 100.0 for gc in gp_ch),
         })
     stiffness_shifts.sort(key=lambda r: r["max_rel_deg_shift_pct"], reverse=True)
+
+    # Evaluate pre-reeq transferred energies & generalized reactions consistently (R4-02)
+    rxn_raw = phys_t.eval_reaction_definitions(u_t, d_t)
+    kkt_raw, efrac_raw = phys_t.eval_phase_kkt_and_efrac(hq_t, ht_t, lb_t, ub_t, d_t)
 
     # Non-committed fixed-damage mechanical solve (hold d = d_transferred, solve K(d_transferred) u = f)
     u_fixed_d, mech_fixed_d, rft_fd, rfb_fd, eel_fd, _ = phys_t.solve_mech(d_t, transferred.u_ext_mm)
@@ -1134,12 +1196,80 @@ def diagnose_fix13_receiver_history_and_stiffness(
     ht_fd = np.maximum(ht_t, pos_t3_fd)
     kkt_fd_h_old, _ = phys_t.eval_phase_kkt_and_efrac(hq_t, ht_t, lb_t, ub_t, d_t)
     kkt_fd_h_new, _ = phys_t.eval_phase_kkt_and_efrac(hq_fd, ht_fd, lb_t, ub_t, d_t)
+
+    # Mechanism-isolation breakdown (R4-06): raw prolongation vs fixed-d strain redistribution
+    fd_shortfalls: List[Dict[str, Any]] = []
+    for idx, eid in enumerate(phys_t.q4_eids):
+        p_info = transferred.mesh.parent_map.get(eid)
+        kind = p_info[1] if p_info else "Q4_COPY"
+        for g in range(4):
+            sf_fd = float(pos_q4_fd[idx, g] - hq_t[idx, g])
+            if sf_fd > 0.0:
+                fd_shortfalls.append({
+                    "eid": int(eid), "type": "Q4", "gp": g + 1, "kind": kind,
+                    "parent_eid": int(p_info[0]) if p_info else int(eid),
+                    "d_elem": float(transferred.d_elem[eid]),
+                    "h_transferred": float(hq_t[idx, g]),
+                    "pos_m_raw_u": float(pos_q4_raw[idx, g]),
+                    "pos_m_fixed_d": float(pos_q4_fd[idx, g]),
+                    "delta_pos_m_from_mech_solve": float(pos_q4_fd[idx, g] - pos_q4_raw[idx, g]),
+                    "shortfall_after_fixed_d": sf_fd,
+                })
+    for idx, eid in enumerate(phys_t.t3_eids):
+        p_info = transferred.mesh.parent_map.get(eid)
+        kind = p_info[1] if p_info else "T3_COPY"
+        sf_fd = float(pos_t3_fd[idx] - ht_t[idx])
+        if sf_fd > 0.0:
+            fd_shortfalls.append({
+                "eid": int(eid), "type": "T3", "gp": 1, "kind": kind,
+                "parent_eid": int(p_info[0]) if p_info else int(eid),
+                "d_elem": float(transferred.d_elem[eid]),
+                "h_transferred": float(ht_t[idx]),
+                "pos_m_raw_u": float(pos_t3_raw[idx]),
+                "pos_m_fixed_d": float(pos_t3_fd[idx]),
+                "delta_pos_m_from_mech_solve": float(pos_t3_fd[idx] - pos_t3_raw[idx]),
+                "shortfall_after_fixed_d": sf_fd,
+            })
+    fd_shortfalls.sort(key=lambda r: r["shortfall_after_fixed_d"], reverse=True)
+    max_u_shift_mm = float(np.max(np.abs(u_fixed_d - u_t))) if len(u_t) else 0.0
+
     return {
         "n_positive_shortfall_gps_raw_u": len(shortfalls),
+        "n_positive_shortfall_gps_in_subdivided_children_raw_u": n_shortfall_in_children,
         "max_raw_pos_minus_h": shortfalls[0]["shortfall"] if shortfalls else 0.0,
         "top_10_raw_shortfall_gps": shortfalls[:10],
         "subdivided_parents_count": len(stiffness_shifts),
+        "subdivided_children_count": n_subdivided_children,
         "top_5_parent_child_stiffness_shifts": stiffness_shifts[:5],
+        "all_parent_child_stiffness_shifts": stiffness_shifts,
+        "transferred_energy_separation": {
+            "inherited_donor_e_elastic_kNmm": float(donor.e_elastic_kNmm),
+            "inherited_donor_e_fracture_kNmm": float(donor.e_fracture_kNmm),
+            "evaluated_transferred_e_elastic_kNmm": float(rxn_raw["e_elastic_kNmm"]),
+            "evaluated_transferred_e_fracture_kNmm": float(efrac_raw),
+            "raw_phase_kkt_res_kNmm": float(kkt_raw),
+        },
+        "mechanism_isolation": {
+            "stage1_history_sampling_and_interpolation_shortfall": {
+                "positive_gp_count": len(shortfalls),
+                "positive_gp_in_subdivided_children": n_shortfall_in_children,
+                "max_pos_m_minus_h_raw": shortfalls[0]["shortfall"] if shortfalls else 0.0,
+            },
+            "stage2_parent_child_centroid_stiffness_heterogeneity": {
+                "subdivided_parents": len(stiffness_shifts),
+                "subdivided_children": n_subdivided_children,
+                "max_rel_deg_shift_pct": stiffness_shifts[0]["max_rel_deg_shift_pct"] if stiffness_shifts else 0.0,
+            },
+            "stage3_fixed_d_strain_redistribution": {
+                "max_abs_du_mm_on_fixed_d_solve": max_u_shift_mm,
+                "positive_gp_count_after_fixed_d": len(fd_shortfalls),
+                "positive_gp_in_children_after_fixed_d": sum(
+                    1 for s in fd_shortfalls if s["kind"] in ("SPLIT_Q4", "Q4_CHILD", "T3_CHILD")
+                ),
+                "max_pos_m_minus_h_after_fixed_d": fd_shortfalls[0]["shortfall_after_fixed_d"] if fd_shortfalls else 0.0,
+                "top_5_fixed_d_shortfall_gps": fd_shortfalls[:5],
+            },
+        },
         "fixed_damage_mechanical_solve": {
             "mech_free_res_kN": mech_fixed_d,
             "rf2_generalized_top_kN": rft_fd,
@@ -1164,6 +1294,9 @@ def export_replayable_state_dict(state: aic.CommittedState) -> Dict[str, Any]:
         "ext_step": state.ext_step,
         "remesh_cycle": state.remesh_cycle,
         "u_ext_mm": state.u_ext_mm,
+        "cumulative_internal_incs": state.cumulative_internal_incs,
+        "cumulative_internal_iters": state.cumulative_internal_iters,
+        "cumulative_internal_cutbacks": state.cumulative_internal_cutbacks,
         "rf2_kN": state.rf2_kN,
         "rf2_top_kN": state.rf2_top_kN,
         "rf2_bot_kN": state.rf2_bot_kN,
