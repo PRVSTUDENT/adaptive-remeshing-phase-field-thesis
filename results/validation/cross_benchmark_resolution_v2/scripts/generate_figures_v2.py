@@ -107,7 +107,8 @@ def fig01_c1_slit_defect_and_ablation(
     cd_d = {n: min(1.0, max(0.0, v)) for n, v in sba.gp_damage_to_nodal({"nodes": cd_nodes, "quads": cd_quads, "tris": cd_tris}, cd_gpd).items()}
     marked = refiner.select_causal_refinement_eids(cd_nodes, cd_quads, cd_tris, cd_d, cd_gph, d_thresh=0.15, halo_rings=1)
     fix13 = refiner.refine_donor_space_conforming_2to1(
-        cd_nodes, cd_quads, cd_tris, marked, cd_d, cd_u, cd_d, cd_gph, slit_y=0.5, slit_a0=0.5
+        cd_nodes, cd_quads, cd_tris, marked, cd_d, cd_u, cd_d, cd_gph,
+        elem_levels={eid: 0 for eid in {**cd_quads, **cd_tris}}, slit_y=0.5, slit_a0=0.5,
     )
 
     _, welds_r = _find_slit_tip_and_welds(r_nodes)
@@ -197,7 +198,10 @@ def fig02_c1_c2_c4_fix13_meshes(topos: Dict[str, Any], c1: Dict[str, Any], c2: D
     c1_d = {n: min(1.0, max(0.0, v)) for n, v in sba.gp_damage_to_nodal(c1_m, c1_gpd).items()}
     c1_u = {n: (0.0, 0.0) for n in c1_m["nodes"]}
     m1 = refiner.select_causal_refinement_eids(c1_m["nodes"], c1_m["quads"], c1_m["tris"], c1_d, c1_gph, d_thresh=0.15, halo_rings=1)
-    r1 = refiner.refine_donor_space_conforming_2to1(c1_m["nodes"], c1_m["quads"], c1_m["tris"], m1, c1_d, c1_u, c1_d, c1_gph, slit_y=0.5, slit_a0=0.5)
+    r1 = refiner.refine_donor_space_conforming_2to1(
+        c1_m["nodes"], c1_m["quads"], c1_m["tris"], m1, c1_d, c1_u, c1_d, c1_gph,
+        elem_levels={eid: 0 for eid in {**c1_m["quads"], **c1_m["tris"]}}, slit_y=0.5, slit_a0=0.5,
+    )
     specs.append(("Case 1 Edge-Notched Plate", c1_m, r1, (0.35, 0.85, 0.30, 0.70)))
 
     # Case 2
@@ -208,7 +212,10 @@ def fig02_c1_c2_c4_fix13_meshes(topos: Dict[str, Any], c1: Dict[str, Any], c2: D
     c2_d = {n: min(1.0, max(0.0, v)) for n, v in sba.gp_damage_to_nodal(c2_m, c2_gpd).items()}
     c2_u = {n: (0.0, 0.0) for n in c2_m["nodes"]}
     m2 = refiner.select_causal_refinement_eids(c2_m["nodes"], c2_m["quads"], c2_m["tris"], c2_d, c2_gph, d_thresh=0.15, halo_rings=1)
-    r2 = refiner.refine_donor_space_conforming_2to1(c2_m["nodes"], c2_m["quads"], c2_m["tris"], m2, c2_d, c2_u, c2_d, c2_gph, slit_y=0.5, slit_a0=0.5)
+    r2 = refiner.refine_donor_space_conforming_2to1(
+        c2_m["nodes"], c2_m["quads"], c2_m["tris"], m2, c2_d, c2_u, c2_d, c2_gph,
+        elem_levels={eid: 0 for eid in {**c2_m["quads"], **c2_m["tris"]}}, slit_y=0.5, slit_a0=0.5,
+    )
     specs.append(("Case 2 Off-Axis Hole Plate", c2_m, r2, (0.35, 0.85, 0.30, 0.75)))
 
     # Case 4
@@ -230,8 +237,11 @@ def fig02_c1_c2_c4_fix13_meshes(topos: Dict[str, Any], c1: Dict[str, Any], c2: D
     c4_d = {n: min(1.0, max(0.0, v)) for n, v in sba.gp_damage_to_nodal(c4_m, gp_d4).items()}
     c4_u = {n: (0.0, 0.0) for n in c4_nodes}
     m4 = refiner.select_causal_refinement_eids(c4_nodes, c4_quads, c4_tris, c4_d, gp_h4, d_thresh=0.15, halo_rings=1)
-    r4 = refiner.refine_donor_space_conforming_2to1(c4_nodes, c4_quads, c4_tris, m4, c4_d, c4_u, c4_d, gp_h4, slit_y=None)
-    specs.append(("Case 4 Five-Hole Specimen", c4_m, r4, (0.05, 0.88, 0.28, 0.68)))
+    r4 = refiner.refine_donor_space_conforming_2to1(
+        c4_nodes, c4_quads, c4_tris, m4, c4_d, c4_u, c4_d, gp_h4,
+        elem_levels={eid: 0 for eid in {**c4_quads, **c4_tris}}, slit_y=None,
+    )
+    specs.append(("Five-Hole Diagnostic Specimen (not 7-hole)", c4_m, r4, (0.05, 0.88, 0.28, 0.68)))
 
     fig, axes = plt.subplots(3, 2, figsize=(11.5, 13.0), constrained_layout=True)
     for row, (title, don_m, ref_m, zoom_box) in enumerate(specs):

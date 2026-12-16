@@ -69,7 +69,20 @@ ALLOWED_CONNECTIVITY_METHODS = (
     "ligament_graph",
 )
 ALLOWED_OPERATION_SCOPES = ("INTERMEDIATE_TRANSITION", "COMPLETE_FRACTURE")
-ALLOWED_LIGAMENT_STATES = ("INTACT", "PARTIAL", "SEVERED")
+FIVEHOLE_DECK_SHA256 = "B4F87114A2200EB5DA0A3BC31872AAE9E664E2402DDA84B773C296FDD2BD0455"
+SEVENHOLE_REQUIRED_EDGES = (
+    "left_edge-h1",
+    "h1-h2",
+    "h1-h3",
+    "h2-h4",
+    "h3-h4",
+    "h3-h5",
+    "h4-h6",
+    "h5-h6",
+    "h5-h7",
+    "h6-h7",
+    "h7-right_edge",
+)
 _HEX64 = re.compile(r"^[0-9A-Fa-f]{64}$")
 
 
@@ -152,6 +165,9 @@ def _load_required_json_artifact(issues, claimed, artifact_path, section, label)
         return None
 
 
+ALLOWED_LIGAMENT_STATES = ("INTACT", "PARTIAL", "SEVERED")
+
+
 def _require_json_field(issues, payload, key, expected_val, section, label, tol=1e-12):
     if payload is None:
         return
@@ -160,6 +176,12 @@ def _require_json_field(issues, payload, key, expected_val, section, label, tol=
                "%s missing required JSON payload key '%s'" % (label, key), section)
         return
     pv = payload[key]
+    if isinstance(pv, bool) != isinstance(expected_val, bool):
+        _issue(issues, "PAYLOAD_MISMATCH",
+               "%s.%s type mismatch: claimed=%r (%s) vs payload=%r (%s)"
+               % (label, key, expected_val, type(expected_val).__name__, pv, type(pv).__name__),
+               section)
+        return
     if _is_finite_number(pv) and _is_finite_number(expected_val):
         if abs(float(pv) - float(expected_val)) > tol:
             _issue(issues, "PAYLOAD_MISMATCH",
@@ -172,15 +194,109 @@ def _require_json_field(issues, payload, key, expected_val, section, label, tol=
 
 
 def _check_payload_provenance(issues, payload, ident, section, label):
+    """G0-R01: Mandatory typed provenance check on every authenticated JSON payload."""
     if payload is None or not isinstance(ident, dict):
         return
-    for k in ("case_id", "step", "increment"):
-        if k in payload:
-            _require_json_field(issues, payload, k, ident.get(k), section, label)
-    if "receiver_mesh_sha256" in payload and ident.get("receiver_mesh_sha256"):
-        if str(payload["receiver_mesh_sha256"]).upper() != str(ident["receiver_mesh_sha256"]).upper():
+    for k in ("case_id", "cycle_id"):
+        val = payload.get(k)
+        exp = ident.get(k)
+        if not isinstance(val, str) or not val.strip():
             _issue(issues, "IDENTITY_MISMATCH",
-                   "%s receiver_mesh_sha256 disagrees with identity" % label, section)
+                   "%s missing required string provenance '%s'" % (label, k), section)
+        elif val != exp:
+            _issue(issues, "IDENTITY_MISMATCH",
+                   "%s.%s=%r disagrees with identity=%r" % (label, k, val, exp), section)
+    for k in ("step", "increment"):
+        val = payload.get(k)
+        exp = ident.get(k)
+        if not _is_strict_int(val):
+            _issue(issues, "IDENTITY_MISMATCH",
+                   "%s missing required strict integer provenance '%s'" % (label, k), section)
+        elif not _is_strict_int(exp) or val != exp:
+            _issue(issues, "IDENTITY_MISMATCH",
+                   "%s.%s=%r disagrees with identity=%r" % (label, k, val, exp), section)
+    for hkey in ("donor_mesh_sha256", "receiver_mesh_sha256"):
+        val = payload.get(hkey)
+        exp = ident.get(hkey)
+        if not _valid_hash(val):
+            _issue(issues, "IDENTITY_MISMATCH",
+                   "%s missing/malformed provenance '%s'" % (label, hkey), section)
+        elif not _valid_hash(exp) or str(val).upper() != str(exp).upper():
+            _issue(issues, "IDENTITY_MISMATCH",
+                   "%s.%s disagrees with identity" % (label, hkey), section)
+
+
+def _derive_mesh_metadata(mesh_path):
+    """Independently inspect receiver mesh (.json or Abaqus .inp) for GP count & hanging equations."""
+    info = {"known": False, "gp_count": None, "expected_pair_ids": None,
+            "has_hanging_nodes": None, "hanging_equation_count": 0, "n_holes": None}
+    if not mesh_path or not isinstance(mesh_path, str) or not os.path.isfile(mesh_path):
+        return info
+    low = mesh_path.lower()
+    if low.endswith(".json"):
+        try:
+            with open(mesh_path, "r", encoding="utf-8") as fh:
+                m = json.load(fh)
+            if not isinstance(m, dict):
+                return info
+            if isinstance(m.get("expected_pair_ids"), list):
+                ids = list(m["expected_pair_ids"])
+                info["expected_pair_ids"] = ids
+                info["gp_count"] = len(ids)
+                info["known"] = True
+            elif _is_strict_int(m.get("n_quads")) and _is_strict_int(m.get("n_tris")):
+                info["gp_count"] = 4 * m["n_quads"] + m["n_tris"]
+                info["known"] = True
+            elif isinstance(m.get("quads"), dict) and isinstance(m.get("tris"), dict):
+                info["gp_count"] = 4 * len(m["quads"]) + len(m["tris"])
+                info["known"] = True
+            if "hanging_ties" in m or "hanging_edge_ties" in m:
+                ht = m.get("hanging_edge_ties")
+                if not _is_strict_int(ht) and isinstance(m.get("hanging_ties"), list):
+                    ht = len(m["hanging_ties"])
+                if _is_strict_int(ht):
+                    info["hanging_equation_count"] = int(ht)
+                    info["has_hanging_nodes"] = (int(ht) > 0)
+            if _is_strict_int(m.get("n_holes")):
+                info["n_holes"] = int(m["n_holes"])
+        except Exception:
+            pass
+    elif low.endswith(".inp"):
+        try:
+            with open(mesh_path, "r", encoding="utf-8", errors="replace") as fh:
+                lines = fh.readlines()
+            n_q, n_t, hang_eq = 0, 0, 0
+            cur_el = None
+            in_eq = False
+            for raw in lines:
+                s = raw.strip()
+                if not s or s.startswith("**"):
+                    continue
+                if s.startswith("*"):
+                    up = s.upper()
+                    cur_el = None
+                    in_eq = up.startswith("*EQUATION")
+                    if up.startswith("*ELEMENT"):
+                        if "TYPE=U1" in up:
+                            cur_el = "Q4"
+                        elif "TYPE=U3" in up:
+                            cur_el = "T3"
+                    continue
+                if cur_el == "Q4":
+                    n_q += 1
+                elif cur_el == "T3":
+                    n_t += 1
+                elif in_eq and "N_RP" not in s.upper() and s.strip() != "3" and len(s.split(",")) >= 6:
+                    # Physical 3-node hanging tie line: mid, dof, 1.0, a, dof, -0.5, b, dof, -0.5
+                    hang_eq += 1
+            if n_q + n_t > 0:
+                info["gp_count"] = 4 * n_q + n_t
+                info["known"] = True
+                info["hanging_equation_count"] = hang_eq
+                info["has_hanging_nodes"] = (hang_eq > 0)
+        except Exception:
+            pass
+    return info
 
 
 def _check_nonneg_residual(issues, eq, key, max_tol, checks_name="equilibrium"):
@@ -293,23 +409,30 @@ def evaluate_shared_acceptance_gate_v2_resolved(
                        "damage bounds violated: d_min=%.12g d_max=%.12g violation=%.3e > %.3e"
                        % (dmin, dmax, bvio, DAMAGE_TOLERANCE), "damage_field")
 
-        # CBV2-BLOCK-05: non-negative finite irreversibility budget
+        # CBV2-BLOCK-05 / G0-R02: mandatory non-negative finite irreversibility budget
         budget = df.get("irreversibility_budget")
-        if budget is not None:
-            bkeys = ("projection", "enforcement", "serialization", "evaluation")
-            if not isinstance(budget, dict) or not all(_is_finite_number(budget.get(k)) for k in bkeys):
-                _issue(issues, "MISSING_EVIDENCE", "irreversibility_budget incomplete", "damage_field")
-            elif any(float(budget[k]) < 0.0 for k in bkeys):
-                _issue(issues, "IRREVERSIBILITY_BUDGET_INVALID",
-                       "irreversibility_budget terms must be non-negative: %r" % (budget,), "damage_field")
-            else:
-                btot = sum(float(budget[k]) for k in bkeys)
-                if btot > DAMAGE_TOLERANCE + 1e-16:
-                    _issue(issues, "IRREVERSIBILITY_BUDGET_EXCEEDED",
-                           "combined error budget %.3e > %.3e" % (btot, DAMAGE_TOLERANCE), "damage_field")
+        bkeys = ("projection", "enforcement", "serialization", "evaluation")
+        if not isinstance(budget, dict) or not all(_is_finite_number(budget.get(k)) for k in bkeys):
+            _issue(issues, "MISSING_EVIDENCE", "damage_field.irreversibility_budget is mandatory and must include all 4 numeric terms", "damage_field")
+        elif any(float(budget[k]) < 0.0 for k in bkeys):
+            _issue(issues, "IRREVERSIBILITY_BUDGET_INVALID",
+                   "irreversibility_budget terms must be non-negative: %r" % (budget,), "damage_field")
+        else:
+            btot = sum(float(budget[k]) for k in bkeys)
+            if df_payload is not None:
+                p_bud = df_payload.get("irreversibility_budget")
+                if not isinstance(p_bud, dict):
+                    _issue(issues, "PAYLOAD_MISMATCH", "damage_field payload missing irreversibility_budget", "damage_field")
+                else:
+                    for bk in bkeys:
+                        _require_json_field(issues, p_bud, bk, float(budget[bk]), "damage_field", "damage_field.irreversibility_budget")
+            if btot > DAMAGE_TOLERANCE + 1e-16:
+                _issue(issues, "IRREVERSIBILITY_BUDGET_EXCEEDED",
+                       "combined error budget %.3e > %.3e" % (btot, DAMAGE_TOLERANCE), "damage_field")
 
-        # CBV2-BLOCK-03: strict complete material-point pointwise inventory
+        # CBV2-BLOCK-03 / G0-R02: strict independently reconstructed material-point inventory
         pw = df.get("pointwise")
+        mesh_meta = _derive_mesh_metadata(ident.get("receiver_mesh_artifact_path"))
         if not isinstance(pw, dict):
             _issue(issues, "MISSING_EVIDENCE", "damage_field.pointwise missing", "damage_field")
         else:
@@ -318,6 +441,14 @@ def evaluate_shared_acceptance_gate_v2_resolved(
             min_dd = pw.get("min_delta_d")
             n_expected = pw.get("n_pairs")
             exp_mesh_pairs = pw.get("expected_mesh_pair_count")
+            inv_payload = None
+            if pw.get("inventory_artifact_path") is not None or pw.get("inventory_sha256") is not None:
+                inv_payload = _load_required_json_artifact(
+                    issues, pw.get("inventory_sha256"), pw.get("inventory_artifact_path"),
+                    "damage_field", "damage_field.pointwise.inventory"
+                )
+                _check_payload_provenance(issues, inv_payload, ident, "damage_field", "pointwise.inventory")
+
             if not isinstance(pairs, list) or not pairs:
                 _issue(issues, "MISSING_EVIDENCE", "pointwise per-pair evidence missing", "damage_field")
             if not _is_finite_number(cov) or float(cov) != 1.0:
@@ -330,6 +461,23 @@ def evaluate_shared_acceptance_gate_v2_resolved(
                 _issue(issues, "POINTWISE_SUMMARY_MISMATCH",
                        "pointwise pairs=%d n_pairs=%r expected_mesh_pair_count=%r mismatch"
                        % (len(pairs or []), n_expected, exp_mesh_pairs), "damage_field")
+
+            if inv_payload is not None:
+                if not isinstance(inv_payload.get("expected_pair_ids"), list) or not inv_payload["expected_pair_ids"]:
+                    _issue(issues, "MISSING_EVIDENCE", "pointwise inventory artifact missing expected_pair_ids", "damage_field")
+                elif _is_strict_int(exp_mesh_pairs) and len(inv_payload["expected_pair_ids"]) != exp_mesh_pairs:
+                    _issue(issues, "POINTWISE_INVENTORY_MISMATCH",
+                           "inventory artifact count=%d disagrees with expected_mesh_pair_count=%d"
+                           % (len(inv_payload["expected_pair_ids"]), exp_mesh_pairs), "damage_field")
+            elif mesh_meta["known"]:
+                if _is_strict_int(exp_mesh_pairs) and mesh_meta["gp_count"] != exp_mesh_pairs:
+                    _issue(issues, "POINTWISE_INVENTORY_MISMATCH",
+                           "mesh-derived GP count=%d disagrees with claimed expected_mesh_pair_count=%d"
+                           % (mesh_meta["gp_count"], exp_mesh_pairs), "damage_field")
+            else:
+                _issue(issues, "UNAUTHENTICATED_EVIDENCE",
+                       "cannot independently reconstruct material-point inventory from receiver_mesh_artifact_path or inventory artifact",
+                       "damage_field")
 
             recomputed = []
             seen_ids = set()
@@ -355,18 +503,26 @@ def evaluate_shared_acceptance_gate_v2_resolved(
                     recomputed.append(float(p["receiver"]) - float(p["donor"]))
 
                 exp_ids = pw.get("expected_pair_ids")
-                if exp_ids is not None:
-                    if not isinstance(exp_ids, list) or len(exp_ids) != len(set(exp_ids)):
-                        _issue(issues, "MISSING_EVIDENCE",
-                               "expected_pair_ids must be a list of unique ids", "damage_field")
-                    elif not bad_pair:
-                        exp_set = set(exp_ids)
-                        missing_ids = exp_set - seen_ids
-                        extra_ids = seen_ids - exp_set
-                        if missing_ids or extra_ids:
+                if not isinstance(exp_ids, list) or not exp_ids or len(exp_ids) != len(set(exp_ids)) \
+                        or not all(isinstance(x, str) and x.strip() for x in exp_ids):
+                    _issue(issues, "MISSING_EVIDENCE",
+                           "pointwise.expected_pair_ids is mandatory list of unique string IDs", "damage_field")
+                elif not bad_pair:
+                    exp_set = set(exp_ids)
+                    missing_ids = exp_set - seen_ids
+                    extra_ids = seen_ids - exp_set
+                    if missing_ids or extra_ids:
+                        _issue(issues, "POINTWISE_INVENTORY_MISMATCH",
+                               "pair inventory mismatch: missing=%d extra=%d"
+                               % (len(missing_ids), len(extra_ids)), "damage_field")
+                    if inv_payload is not None and isinstance(inv_payload.get("expected_pair_ids"), list):
+                        if set(inv_payload["expected_pair_ids"]) != seen_ids:
                             _issue(issues, "POINTWISE_INVENTORY_MISMATCH",
-                                   "pair inventory mismatch: missing=%d extra=%d"
-                                   % (len(missing_ids), len(extra_ids)), "damage_field")
+                                   "pairs disagree with authenticated inventory artifact", "damage_field")
+                    elif mesh_meta.get("expected_pair_ids") is not None:
+                        if set(mesh_meta["expected_pair_ids"]) != seen_ids:
+                            _issue(issues, "POINTWISE_INVENTORY_MISMATCH",
+                                   "pairs disagree with authenticated mesh expected_pair_ids", "damage_field")
 
                 if bad_pair:
                     if not any(i["category"] in ("MISSING_EVIDENCE", "DUPLICATE_PAIR_ID") and i.get("section") == "damage_field" for i in issues):
@@ -623,12 +779,15 @@ def _evaluate_section6_extensions(record, ident, issues, checks, required):
                 _issue(issues, "HISTORY_TRANSFER_FAIL",
                        "R05 history transfer check failed: %r" % (ht,), "history_transfer")
             else:
+                _require_json_field(issues, ht_payload, "gp_coverage_fraction", float(cov), "history_transfer", "history_transfer")
+                _require_json_field(issues, ht_payload, "conservative_lb_pass", True, "history_transfer", "history_transfer")
                 _require_json_field(issues, ht_payload, "h_min", float(hmin), "history_transfer", "history_transfer")
                 _require_json_field(issues, ht_payload, "min_delta_h", float(mdh), "history_transfer", "history_transfer")
             checks["history_transfer"] = ht
 
-    # CBV2-BLOCK-01: finite NON-NEGATIVE residuals + mandatory MPC for hanging nodes
+    # CBV2-BLOCK-01 / G0-R01: finite NON-NEGATIVE residuals + full artifact authentication + derived hanging nodes
     eq = record.get("equilibrium")
+    mesh_meta_eq = _derive_mesh_metadata((ident or {}).get("receiver_mesh_artifact_path"))
     if eq is not None or required:
         if not isinstance(eq, dict):
             _issue(issues, "MISSING_EVIDENCE", "equilibrium missing/invalid", "equilibrium")
@@ -638,25 +797,44 @@ def _evaluate_section6_extensions(record, ident, issues, checks, required):
                 "equilibrium", "equilibrium.evidence"
             )
             _check_payload_provenance(issues, eq_payload, ident, "equilibrium", "equilibrium")
-            ok = all([
-                _check_nonneg_residual(issues, eq, "phase_stationarity_inf", PHASE_STATIONARITY_MAX),
-                _check_nonneg_residual(issues, eq, "mech_free_dof_inf", MECH_RESIDUAL_MAX),
-                _check_nonneg_residual(issues, eq, "dirichlet_rf_inf", MECH_RESIDUAL_MAX),
-                _check_nonneg_residual(issues, eq, "rp_coupling_inf", MECH_RESIDUAL_MAX),
-            ])
-            has_hanging = eq.get("has_hanging_nodes", True)
+            res_checks = [
+                ("phase_stationarity_inf", PHASE_STATIONARITY_MAX),
+                ("mech_free_dof_inf", MECH_RESIDUAL_MAX),
+                ("dirichlet_rf_inf", MECH_RESIDUAL_MAX),
+                ("rp_coupling_inf", MECH_RESIDUAL_MAX),
+            ]
+            ok = True
+            for rkey, rtol in res_checks:
+                rok = _check_nonneg_residual(issues, eq, rkey, rtol)
+                ok = rok and ok
+                if rok:
+                    _require_json_field(issues, eq_payload, rkey, float(eq[rkey]), "equilibrium", "equilibrium")
+
+            has_hanging = eq.get("has_hanging_nodes")
             if not isinstance(has_hanging, bool):
-                _issue(issues, "EQUILIBRIUM_GATE_FAIL", "equilibrium.has_hanging_nodes must be bool", "equilibrium")
+                _issue(issues, "EQUILIBRIUM_GATE_FAIL", "equilibrium.has_hanging_nodes is mandatory bool", "equilibrium")
                 ok = False
-            elif has_hanging:
-                ok = _check_nonneg_residual(issues, eq, "mpc_kinematic_inf", MPC_KINEMATIC_MAX) and ok
-                if _is_finite_number(eq.get("mpc_kinematic_inf")):
-                    _require_json_field(issues, eq_payload, "mpc_kinematic_inf", float(eq["mpc_kinematic_inf"]), "equilibrium", "equilibrium")
-            if ok and _is_finite_number(eq.get("phase_stationarity_inf")):
-                _require_json_field(issues, eq_payload, "phase_stationarity_inf", float(eq["phase_stationarity_inf"]), "equilibrium", "equilibrium")
+            else:
+                if mesh_meta_eq.get("has_hanging_nodes") is True and not has_hanging:
+                    _issue(issues, "EQUILIBRIUM_GATE_FAIL",
+                           "equilibrium.has_hanging_nodes=false contradicts authenticated mesh hanging equations", "equilibrium")
+                    ok = False
+                if isinstance(eq_payload, dict) and _is_strict_int(eq_payload.get("hanging_equation_count")):
+                    if eq_payload["hanging_equation_count"] > 0 and not has_hanging:
+                        _issue(issues, "EQUILIBRIUM_GATE_FAIL",
+                               "equilibrium.has_hanging_nodes=false contradicts payload hanging_equation_count>0", "equilibrium")
+                        ok = False
+                    if mesh_meta_eq.get("has_hanging_nodes") is not None and eq_payload["hanging_equation_count"] != mesh_meta_eq["hanging_equation_count"]:
+                        _issue(issues, "PAYLOAD_MISMATCH",
+                               "eq payload hanging_equation_count=%d != mesh=%d"
+                               % (eq_payload["hanging_equation_count"], mesh_meta_eq["hanging_equation_count"]), "equilibrium")
+                if has_hanging:
+                    ok = _check_nonneg_residual(issues, eq, "mpc_kinematic_inf", MPC_KINEMATIC_MAX) and ok
+                    if _is_finite_number(eq.get("mpc_kinematic_inf")):
+                        _require_json_field(issues, eq_payload, "mpc_kinematic_inf", float(eq["mpc_kinematic_inf"]), "equilibrium", "equilibrium")
             checks["equilibrium"] = eq
 
-    # CBV2-BLOCK-04: authenticated restart_and_rollback & causal_refinement
+    # CBV2-BLOCK-04 / G0-R02: authenticated restart_and_rollback & causal_refinement
     rr = record.get("restart_and_rollback")
     if rr is not None or required:
         if not isinstance(rr, dict):
@@ -675,6 +853,7 @@ def _evaluate_section6_extensions(record, ident, issues, checks, required):
             else:
                 _require_json_field(issues, rr_payload, "restart_parity_pass", True, "restart_and_rollback", "restart_and_rollback")
                 _require_json_field(issues, rr_payload, "rollback_verified", True, "restart_and_rollback", "restart_and_rollback")
+                _require_json_field(issues, rr_payload, "trial_contamination_detected", False, "restart_and_rollback", "restart_and_rollback")
             checks["restart_and_rollback"] = rr
 
     cr = record.get("causal_refinement")
@@ -694,9 +873,11 @@ def _evaluate_section6_extensions(record, ident, issues, checks, required):
                        "R11 causal refinement verification failed", "causal_refinement")
             else:
                 _require_json_field(issues, cr_payload, "donor_cutoff_only", True, "causal_refinement", "causal_refinement")
+                _require_json_field(issues, cr_payload, "future_corridor_seeded", False, "causal_refinement", "causal_refinement")
+                _require_json_field(issues, cr_payload, "mesh_changed_physically", True, "causal_refinement", "causal_refinement")
             checks["causal_refinement"] = cr
 
-    # CBV2-BLOCK-04: authenticated fracture_connectivity separated by operation_scope
+    # CBV2-BLOCK-04 / G0-R02 / G0-R03: authenticated fracture_connectivity separating 5-hole vs 7-hole Case 4
     fc = record.get("fracture_connectivity")
     if fc is not None or required:
         if not isinstance(fc, dict) or not fc:
@@ -721,23 +902,83 @@ def _evaluate_section6_extensions(record, ident, issues, checks, required):
             _require_json_field(issues, fc_payload, "operation_scope", scope, "fracture_connectivity", "fracture_connectivity")
 
             cid_upper = str((ident or {}).get("case_id", "")).upper()
-            if cid_upper.startswith("CASE_4") or cid_upper.startswith("CASE4"):
+            rec_mesh_sha = str((ident or {}).get("receiver_mesh_sha256", "")).upper()
+            don_mesh_sha = str((ident or {}).get("donor_mesh_sha256", "")).upper()
+            if cid_upper in ("CASE4_FIVEHOLE_DIAGNOSTIC", "CASE_4_FIVEHOLE_DIAGNOSTIC", "CASE4_FIVEHOLE"):
+                if not _is_strict_int(fc.get("n_holes")) or fc.get("n_holes") != 5:
+                    _issue(issues, "GEOMETRY_IDENTITY_MISMATCH",
+                           "CASE4_FIVEHOLE_DIAGNOSTIC requires n_holes=5", "fracture_connectivity")
+                _require_json_field(issues, fc_payload, "n_holes", 5, "fracture_connectivity", "fracture_connectivity")
                 ligs = fc.get("ligaments")
                 req_ligs = ("h1-h2", "h2-h3", "h3-h4", "h4-h5")
                 if not isinstance(ligs, dict) or not all(
                     isinstance(ligs.get(k), str) and ligs.get(k) in ALLOWED_LIGAMENT_STATES for k in req_ligs
                 ):
                     _issue(issues, "FRACTURE_CONNECTIVITY_FAIL",
-                           "Case 4 requires all 4 ligaments (h1-h2..h4-h5) with valid state in %r" % (ALLOWED_LIGAMENT_STATES,),
+                           "Five-hole diagnostic requires all 4 ligaments (h1-h2..h4-h5)", "fracture_connectivity")
+                else:
+                    p_ligs = (fc_payload or {}).get("ligaments") if isinstance(fc_payload, dict) else None
+                    if not isinstance(p_ligs, dict):
+                        _issue(issues, "PAYLOAD_MISMATCH", "connectivity payload missing ligaments", "fracture_connectivity")
+                    else:
+                        for lk in req_ligs:
+                            _require_json_field(issues, p_ligs, lk, ligs[lk], "fracture_connectivity", "fracture_connectivity.ligaments")
+                    if scope == "COMPLETE_FRACTURE" and not all(ligs[k] == "SEVERED" for k in req_ligs):
+                        _issue(issues, "FRACTURE_CONNECTIVITY_FAIL",
+                               "Five-hole COMPLETE_FRACTURE requires all 4 ligaments SEVERED: %r" % (ligs,),
+                               "fracture_connectivity")
+            elif cid_upper.startswith("CASE_4") or cid_upper.startswith("CASE4") or cid_upper.startswith("CASE_5_SEVEN") or cid_upper.startswith("CASE5_SEVEN"):
+                # Thesis Case 4 = Seven-Hole Plate (must NEVER accept five-hole geometry/4-ligament shortcut)
+                if FIVEHOLE_DECK_SHA256 in (rec_mesh_sha, don_mesh_sha):
+                    _issue(issues, "GEOMETRY_IDENTITY_MISMATCH",
+                           "G0-R03: five-hole geometry cannot satisfy thesis Case 4 seven-hole benchmark", "fracture_connectivity")
+                if not _is_strict_int(fc.get("n_holes")) or fc.get("n_holes") != 7:
+                    _issue(issues, "GEOMETRY_IDENTITY_MISMATCH",
+                           "G0-R03: thesis Case 4 requires n_holes=7 (seven-hole plate)", "fracture_connectivity")
+                _require_json_field(issues, fc_payload, "n_holes", 7, "fracture_connectivity", "fracture_connectivity")
+                if mesh_meta_eq.get("n_holes") is not None and mesh_meta_eq["n_holes"] != 7:
+                    _issue(issues, "GEOMETRY_IDENTITY_MISMATCH",
+                           "G0-R03: mesh n_holes=%s disagrees with seven-hole Case 4" % mesh_meta_eq["n_holes"],
                            "fracture_connectivity")
-                elif scope == "COMPLETE_FRACTURE" and not all(ligs[k] == "SEVERED" for k in req_ligs):
+                lgraph = fc.get("ligament_graph")
+                if not isinstance(lgraph, dict) or not all(
+                    isinstance(lgraph.get(e), str) and lgraph.get(e) in ALLOWED_LIGAMENT_STATES
+                    for e in SEVENHOLE_REQUIRED_EDGES
+                ):
                     _issue(issues, "FRACTURE_CONNECTIVITY_FAIL",
-                           "Case 4 COMPLETE_FRACTURE requires all 4 ligaments SEVERED: %r" % (ligs,),
+                           "G0-R03: seven-hole Case 4 requires full ligament_graph covering %r" % (SEVENHOLE_REQUIRED_EDGES,),
                            "fracture_connectivity")
+                else:
+                    p_lg = (fc_payload or {}).get("ligament_graph") if isinstance(fc_payload, dict) else None
+                    if not isinstance(p_lg, dict):
+                        _issue(issues, "PAYLOAD_MISMATCH", "connectivity payload missing ligament_graph", "fracture_connectivity")
+                    else:
+                        for ek in SEVENHOLE_REQUIRED_EDGES:
+                            _require_json_field(issues, p_lg, ek, lgraph[ek], "fracture_connectivity", "fracture_connectivity.ligament_graph")
+                    if scope == "COMPLETE_FRACTURE":
+                        # Verify connected path of SEVERED ligaments from left_edge to right_edge
+                        adj = {}
+                        for edge, st in lgraph.items():
+                            if st == "SEVERED" and "-" in edge:
+                                u_n, v_n = edge.split("-", 1)
+                                adj.setdefault(u_n, set()).add(v_n)
+                                adj.setdefault(v_n, set()).add(u_n)
+                        seen_n, stack = set(), ["left_edge"]
+                        while stack:
+                            cur = stack.pop()
+                            if cur in seen_n:
+                                continue
+                            seen_n.add(cur)
+                            stack.extend(adj.get(cur, set()) - seen_n)
+                        if "right_edge" not in seen_n:
+                            _issue(issues, "FRACTURE_CONNECTIVITY_FAIL",
+                                   "G0-R03: seven-hole COMPLETE_FRACTURE lacks boundary-to-boundary SEVERED ligament path",
+                                   "fracture_connectivity")
             elif scope == "COMPLETE_FRACTURE":
                 if fc.get("reaches_right_boundary") is not True:
                     _issue(issues, "FRACTURE_CONNECTIVITY_FAIL",
                            "COMPLETE_FRACTURE requires reaches_right_boundary=True", "fracture_connectivity")
+                _require_json_field(issues, fc_payload, "reaches_right_boundary", True, "fracture_connectivity", "fracture_connectivity")
             checks["fracture_connectivity"] = fc
 
 
@@ -749,6 +990,8 @@ def _result(issues, checks):
         "issues": issues,
         "checks": checks,
         "tolerance": DAMAGE_TOLERANCE,
+        "mech_residual_max_kN": MECH_RESIDUAL_MAX,
+        "threshold_note": "Shared native gate mechanical residual limit is 1e-7 kN (distinct from earlier Case 3 offline solver mechanical tolerance 1e-10 kN).",
         "global_max_is_diagnostic_only": True,
-        "evidence_authentication": "disk rehash + typed JSON schema + identity binding + CBV2-BLOCK-01..05",
+        "evidence_authentication": "disk rehash + typed JSON schema + identity binding + CBV2-BLOCK-01..05 + G0-R01..R03",
     }

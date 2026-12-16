@@ -1,0 +1,39 @@
+{
+  "schema": "G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT_V1",
+  "target_operation": "G0_EXP5_HANGING_PATCH_Q1",
+  "deck_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/dc/PK_EXP5_PATCH_EQ_Q1.inp",
+  "deck_sha256": "E9FE59F0D4C61C242B03770A3F8CD21675A7FA9C7AC0EC35F8C7AA033EF3A3EA",
+  "phase_field_dof_output_mapping": {
+    "uel_active_phase_dof": 3,
+    "abaqus_output_request": "*NSET, NSET=N_PHYS (1..18) + *NODE OUTPUT, NSET=N_PHYS / U, UR + *NODE PRINT, FREQ=1, NSET=N_PHYS / U1, U2, UR3",
+    "rp_exclusion_reason": "N_RP (999999) owns mechanical DOFs (1, 2) only; UR3 on physical nodes 1..18 is the standard Abaqus output channel mapped to rotational DOF 3 used here for phase field d.",
+    "extraction_verification_rule": "Stage-1 datacheck verifies keyword compilation; Stage-2 post-processing MUST verify non-NaN U1, U2, UR3 for ALL 18 nodes in N_PHYS from both .odb and .dat at every accepted increment (FREQ=1) and confirm UR3(1..18) against SDV1 GP averages and D_LB_N obstacle bounds."
+  },
+  "first_accepted_increment_identification": {
+    "step": 1,
+    "prescribed_u2_mm": 0.002,
+    "selection_rule": "Select the unique accepted Step-1 increment in .sta (Step=1, Inc=1, Attempt converging) with N_RP U2 == 0.0020 mm (|U2 - 0.002| <= 1e-9 mm).",
+    "test_scope_distinction": "Step-1 KINC=1 RF2 comparison against g0_patch_reference.json validates ONLY prescribed-damage initial mechanical stiffness under transferred D_LB_N=0.50 (discriminating Defect E). Step-2 RIKS checks coupled forward phase-field propagation separately."
+  },
+  "acceptance_criteria_and_independent_recomputation": {
+    "degraded_kinc1_rf2_band_kN": [0.24038398704003813, 0.24524022920246316],
+    "degraded_reference_rf2_kN": 0.24281210812125065,
+    "uncracked_counter_reference_rf2_kN": 0.4857441361603714,
+    "uncracked_above_degraded_percent": 100.05,
+    "hanging_node_equations_count": 6,
+    "hanging_node_tie_equations": [
+      "midnode 6 (DOFs 1, 2, 3) = 0.5*(node 4 + node 8)",
+      "midnode 11 (DOFs 1, 2, 3) = 0.5*(node 10 + node 14)"
+    ],
+    "mpc_residual_recomputation": "Independently evaluate |phi_mid - 0.5*(phi_a + phi_b)| across all 6 tied (node, dof) pairs; max <= 1e-12.",
+    "damage_bounds_and_irreversibility": "Audit all 18 physical nodes (UR3) and all 40 GPs (SDV1) across EVERY accepted increment: -1e-7 <= d <= 1+1e-7, d_i - D_LB_N_i >= -1e-7, and min_{k>k0}(d(t_k) - d(t_{k-1})) >= -1e-7.",
+    "separate_residuals": {
+      "mechanical_free_dof_inf_max_kN": 1e-7,
+      "earlier_case3_offline_solver_mech_tol_note_kN": 1e-10,
+      "note_on_threshold_distinction": "Shared native gate mechanical tolerance is 1e-7 kN; earlier Case 3 offline solver tolerance is 1e-10 kN. Both are preserved separately and never silently substituted.",
+      "phase_stationarity_inf_max_kNmm": 1e-6,
+      "energy_balance_tol_kNmm": 1e-7
+    },
+    "restart_classification": "PK_EXP5_PATCH_EQ_Q1 writes *RESTART, WRITE, FREQUENCY=1 only. Restart parity remains UNVERIFIED until an explicit uninterrupted-vs-restarted run pair is executed and compared."
+  }
+}

@@ -762,6 +762,7 @@ def build_g0_hanging_patch(uel_path: Path) -> Dict[str, Any]:
         top_nids=set(top),
         bottom_nids=set(bot),
         pin_nids={pin},
+        elem_levels={eid: 0 for eid in c_quads},
         slit_y=None,
     )
     cert = refiner.certify_hierarchical_continuum_preservation(c_nodes, c_quads, {}, d_nodal, ref)
@@ -1024,7 +1025,8 @@ def build_c1_c01_fix13_template(uel_path: Path) -> Dict[str, Any]:
     ref = refiner.refine_donor_space_conforming_2to1(
         nodes, quads, tris, marked,
         d_by_nid=d_clip, u_by_nid=u_nodal, lb_by_nid=d_clip, gp_h_by_elem=gp_h,
-        top_nids=set(top), bottom_nids=set(bot), pin_nids={pin}, slit_y=0.5, slit_a0=0.5,
+        top_nids=set(top), bottom_nids=set(bot), pin_nids={pin},
+        elem_levels={eid: 0 for eid in {**quads, **tris}}, slit_y=0.5, slit_a0=0.5,
     )
     cert = refiner.certify_hierarchical_continuum_preservation(nodes, quads, tris, d_clip, ref)
     assert cert["certified_area_fraction"] == 1.0

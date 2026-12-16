@@ -1,9 +1,12 @@
 {
   "schema": "METHOD_C_CROSS_BENCHMARK_SHARED_CORRECTION_STATUS_V2",
-  "created_utc": "2026-12-16T11:20:00Z",
+  "created_utc": "2026-12-16T11:40:00Z",
   "master_goal": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
   "master_goal_status": "OPEN",
-  "reconciled_review": "HND-C22R-CROSSBENCH-V2-20261216-001",
+  "reconciled_reviews": [
+    "HND-C22R-CROSSBENCH-V2-20261216-001 (REJECT / DIAGNOSE -> CBV2-BLOCK-01..10 & GAP-11 closed)",
+    "HND-C22R-G0EXP5-20261216-001 (REJECT / DIAGNOSE; approved mathematical Q4/T3 prolongation formulation -> CBV2-G0-R1 closing G0-R01..R08)"
+  ],
   "preserved_identities": {
     "b45k_running_job": "1429182.mmaster02",
     "rc03_v4_r3_stage1_dc": "1429183.mmaster02",
@@ -14,20 +17,15 @@
     "thresholds_preserved": {
       "irreversibility_and_bounds_tol": 1e-7,
       "force_and_energy_continuity_pct": 5.0,
-      "energy_balance_tol_kNmm": 1e-7
+      "energy_balance_tol_kNmm": 1e-7,
+      "shared_gate_mech_residual_max_kN": 1e-7,
+      "case3_offline_solver_mech_tol_note_kN": 1e-10
     }
   },
   "lane_a_uel_exp_v5": {
     "source_path": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5.for",
     "sha256": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
     "anchor_sha256": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
-    "defects_closed_relative_to_exp_v4": {
-      "DEFECT_A": "Removed unconditional SV_H_TRIAL=HIST in JTYPE=2/4 so unconverged Newton overshoot is never written back as trial history before convergence.",
-      "DEFECT_B": "Atomic LOP=2 fail-closed ICOMMIT_NODES guard: all bounds and digest validations execute BEFORE mutating SV_PHASE_COMMITTED/SV_H_COMMITTED/D_LB_N.",
-      "DEFECT_C": "Decoupled SVARS initial history loading (RL_HINIT in COMMON /CB_EXP5_INIT/) from RL_SEEN so JTYPE=2/4 mechanical call order cannot skip history initialization.",
-      "DEFECT_D": "Guarded all remaining GETOUTDIR substring slices (1..480), added INQUIRE checks in ICOPY_TEXT, and added NBADN diagnostic counter.",
-      "DEFECT_E": "In ILOAD_OBSTACLE (RL_STAGE != 2), seeded DN_C/DN_T and SV_PHASE_COMMITTED/TRIAL directly from transferred D_LB_N so Step-1-Hold KINC=1 uses degraded stiffness (1-d)^2+k; tightened ACT_L REL_TOL=1.0D-13."
-    },
     "offline_and_compile_verification": {
       "cluster_ifort_check_bounds_and_abaqus_make": "PASS (EXP5_IFORT_AND_ABAQUS_MAKE_OK)",
       "a6_irr_matrix_v5": "11 passed, 0 failed, 3 not_owned_by_agent_06 (IRR-T01..T09, T13, T14 PASS)",
@@ -38,50 +36,55 @@
   "lane_b_shared_gate_and_fix13": {
     "shared_acceptance_gate_v2_resolved": {
       "path": "results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
-      "sha256": "18DB1E5CED282484E22F5C64D601DFE5BE48D722850C892B8B38394CDA19D799",
+      "sha256": "8C136D1B3216773F6B785A180F0AD510E5F75B47BB3717B217AA6CD252A5B05C",
       "closed_gaps": [
-        "D1-F01..F10", "SEC6-R05..R12",
-        "CBV2-BLOCK-01 (bounded residuals + mandatory MPC check when has_hanging_nodes=True)",
-        "CBV2-BLOCK-02 (authenticated reaction_history_artifact_path JSON payload + provenance check)",
-        "CBV2-BLOCK-03 (mandatory expected_mesh_pair_count > 0, explicit pair IDs, recomputed min_delta_d)",
-        "CBV2-BLOCK-04 (non-empty fracture_connectivity with stage awareness + authenticated restart/causal JSONs)",
-        "CBV2-BLOCK-05 (hold u2 parity, non-negative irreversibility budget, non-double-counted energy balance, distinct force mode)"
+        "D1-F01..F10", "SEC6-R05..R12", "CBV2-BLOCK-01..05",
+        "G0-R01 (mandatory typed provenance on all payloads, all 4+1 equilibrium residuals authenticated, bool/string rejection, mesh-derived hanging nodes)",
+        "G0-R02 (independent mesh/inventory GP reconstruction, mandatory expected_pair_ids & irreversibility_budget, full restart/causal/connectivity cross-checking)",
+        "G0-R03 (separated CASE4_FIVEHOLE_DIAGNOSTIC 5-hole 4-ligament from canonical CASE4 seven-hole n_holes=7 boundary-to-boundary ligament_graph, blocking 5-hole B4F87114 under Case 4)"
       ],
-      "offline_status": "CLOSED_ALL_BLOCKERS_PASS_OFFLINE_REQUIRES_NATIVE_DATA_FEED"
+      "offline_status": "CLOSED_G0_R01_R02_R03_PASS_OFFLINE"
     },
     "donor_space_refiner_v2": {
       "path": "results/validation/cross_benchmark_resolution_v2/donor_space_refiner_v2.py",
-      "sha256": "FF1880DA6EBC4E66D931B4E1DCDE8225109F08CF4893405626D30F8C8B0EEBE6",
+      "sha256": "FB4BA34B045D5867B0B76E27D8E9C79CDD8C4DB1CC5EAE04387763AD5C89AF10",
       "qualification_scope": "SINGLE_LEVEL_INITIAL_CONFORMING_DONOR_ONLY",
       "repeated_multi_cycle_qualified": false,
       "closed_gaps": [
-        "CBV2-BLOCK-06 (removed T3 pass stub, added barycentric T3 prolongation error + Q4 min-Jacobian checks + live continuum certification)",
-        "CBV2-BLOCK-07 (scoped strictly to single-level initial conforming donor; refuses repeated mixed-level nonconforming calls fail-closed)"
+        "CBV2-BLOCK-06..07",
+        "G0-R04 (removed all GP history 0.0 defaults, mandatory exact GP inventory & elem_levels, donor coordinates/u/d/lb & area/Jacobian validation, element-vertex T-junction detector, min_delta_h >= -1e-12 check)"
       ],
       "offline_status": "PASS_C1_C2_C4_SINGLE_LEVEL__PENDING_G0_NATIVE_PATCH"
     },
     "shared_deck_and_pkg_builder_v2": {
       "path": "results/validation/cross_benchmark_resolution_v2/shared_deck_and_pkg_builder_v2.py",
-      "sha256": "2EF22A3F13645FC71940C39E8D99B8314A3D0F47C0BB3D6C5D80AAFDB7849601",
-      "packages_root": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages",
-      "closed_gaps": [
-        "CBV2-BLOCK-08 (separated G0/dc and G0/solve subdirs with distinct job_id, attempt_id, auth_id, reservation_id, run_dir, cb_*)",
-        "CBV2-BLOCK-10 (added *NSET, NSET=N_PHYS + *NODE OUTPUT UR + *NODE PRINT UR3 + *RESTART in G0 deck)"
-      ]
+      "sha256": "F4516E7589C41FDF7C4DC18085FBA1EAAFAE1466CF8B8D3E5F505373FEEA776D"
     },
     "g0_patch_reference": {
       "script_path": "results/validation/cross_benchmark_resolution_v2/g0_patch_reference.py",
-      "script_sha256": "E6895C03997555B0C076DC262DBAD79788AECFC6E79D453AA3AD706E7DF71970",
+      "script_sha256": "E6AD789C3F39F6FDCA5A64D29AA13ADF7D145A1759C9568D974E0796D9E296F3",
       "json_path": "results/validation/cross_benchmark_resolution_v2/g0_patch_reference.json",
-      "json_sha256": "09EDD01529360A26C5E3B99ACD212769A932F089EEC91BCB5BA4F1A05C6FEEE5",
+      "json_sha256": "852AA252BB50E905CEC927BF5BACDFFB4CC55E6E0DA38C1C23599A1B44B9D338",
       "degraded_rf2_kN": 0.24281210812125065,
-      "uncracked_counter_rf2_kN": 0.4857441361603714
+      "uncracked_counter_rf2_kN": 0.4857441361603714,
+      "uncracked_above_degraded_percent": 100.04938794807146
+    },
+    "g0_measurement_and_acceptance_contract": {
+      "json_path": "results/validation/cross_benchmark_resolution_v2/G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.json",
+      "json_sha256": "32AB1D93D4CAC1E97423CF81F07F1F3A847A2FA3E064EF0105080BE13431DDBF",
+      "md_path": "results/validation/cross_benchmark_resolution_v2/G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.md",
+      "md_sha256": "3B9B928BFB0DECFF865927A357623E252A63D54C0DC576806442F9F575067E95"
     },
     "isolated_controller_g0_exp5_candidate": {
       "dir": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate",
       "deployed_to_live_scripts_hpc": false,
-      "closed_gaps": ["CBV2-BLOCK-09 (isolated G0 trust root & exact preflight/gate/PS1 bindings preserving CE8D5EDC, B45K_V6, RC03_V4_R3)"],
-      "candidate_summary_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/CANDIDATE_SUMMARY.json"
+      "closed_gaps": [
+        "G0-R05 (real record_g0_stage1_outcome API & CLI + canonical Stage-1 receipt digest binding in trust root and gate)",
+        "G0-R06 (Submit-Mode1Batch.ps1 wired $g0Exp5Pred routing + PS trust verification + real mocked PS1 execution tests)",
+        "G0-R07 (pinned exact DC/SOLVE manifest, PBS, sidecar, notification & watchdog hashes + obstacle content check; removed G0_EXP5_DC_DAT_PATH blind fallback)"
+      ],
+      "candidate_summary_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/CANDIDATE_SUMMARY.json",
+      "candidate_summary_sha256": "257E1F3B11008265D977D575C63752AE652E39920A92202D48FAAC6949A3D28D"
     }
   }
 }

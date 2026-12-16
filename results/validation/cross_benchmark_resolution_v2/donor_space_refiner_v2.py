@@ -132,24 +132,75 @@ def refine_donor_space_conforming_2to1(
 
     Fail-closed on inadmissible donor inputs (negative or >1+1e-7 damage, negative H).
     """
-    tol = 1.0e-7
-    for nid, dv in d_by_nid.items():
-        if not math.isfinite(dv) or dv < -tol or dv > 1.0 + tol:
-            raise ValueError("Inadmissible donor nodal d[%s]=%r outside [-1e-7, 1+1e-7]" % (nid, dv))
-    for nid, lbv in lb_by_nid.items():
-        if not math.isfinite(lbv) or lbv < 0.0 or lbv > 1.0:
-            raise ValueError("Inadmissible donor nodal lb[%s]=%r outside [0, 1]" % (nid, lbv))
-    for k, hv in gp_h_by_elem.items():
-        if not math.isfinite(hv) or hv < 0.0:
-            raise ValueError("Inadmissible donor GP H[%r]=%r < 0" % (k, hv))
-
     all_e: Dict[int, List[int]] = dict(quads)
     all_e.update(tris)
-    levels = {eid: (elem_levels.get(eid, 0) if elem_levels else 0) for eid in all_e}
-    if elem_levels and len(set(levels.values())) > 1:
+    if not all_e:
+        raise ValueError("G0-R04: empty donor element inventory")
+
+    def _is_num(v: Any) -> bool:
+        return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v))
+
+    for nid in nodes:
+        xy = nodes[nid]
+        if len(xy) != 2 or not (_is_num(xy[0]) and _is_num(xy[1])):
+            raise ValueError("G0-R04: non-finite/malformed donor node coord[%s]=%r" % (nid, xy))
+        if nid not in u_by_nid or len(u_by_nid[nid]) != 2 or not (_is_num(u_by_nid[nid][0]) and _is_num(u_by_nid[nid][1])):
+            raise ValueError("G0-R04: missing/non-finite donor displacement u[%s]" % (nid,))
+        if nid not in d_by_nid or not _is_num(d_by_nid[nid]):
+            raise ValueError("G0-R04: missing/non-finite donor damage d[%s]" % (nid,))
+        if nid not in lb_by_nid or not _is_num(lb_by_nid[nid]):
+            raise ValueError("G0-R04: missing/non-finite donor lower bound lb[%s]" % (nid,))
+
+    for eid, conn in all_e.items():
+        for n in conn:
+            if n not in nodes:
+                raise ValueError("G0-R04: element %s references unknown node %s" % (eid, n))
+        pts = [(float(nodes[n][0]), float(nodes[n][1])) for n in conn]
+        a_don = _signed_area_poly(pts)
+        if a_don <= 0.0:
+            raise ValueError("G0-R04: non-positive donor element %s area %.3e" % (eid, a_don))
+        if len(conn) == 4 and _q4_min_jacobian(pts) <= 0.0:
+            raise ValueError("G0-R04: non-positive donor Q4 element %s Jacobian" % (eid,))
+
+    tol = 1.0e-7
+    for nid, dv in d_by_nid.items():
+        if float(dv) < -tol or float(dv) > 1.0 + tol:
+            raise ValueError("Inadmissible donor nodal d[%s]=%r outside [-1e-7, 1+1e-7]" % (nid, dv))
+    for nid, lbv in lb_by_nid.items():
+        if float(lbv) < 0.0 or float(lbv) > 1.0:
+            raise ValueError("Inadmissible donor nodal lb[%s]=%r outside [0, 1]" % (nid, lbv))
+
+    expected_gp_keys: Set[Tuple[int, int]] = set()
+    for eid, conn in all_e.items():
+        n_gp = 4 if len(conn) == 4 else 1
+        for k in range(1, n_gp + 1):
+            expected_gp_keys.add((eid, k))
+    provided_gp_keys = set(gp_h_by_elem.keys())
+    if provided_gp_keys != expected_gp_keys:
+        missing_gp = sorted(expected_gp_keys - provided_gp_keys)
+        extra_gp = sorted(provided_gp_keys - expected_gp_keys)
+        raise ValueError(
+            "G0-R04: donor committed GP history keys mismatch (missing=%d sample=%r, extra=%d sample=%r)"
+            % (len(missing_gp), missing_gp[:4], len(extra_gp), extra_gp[:4])
+        )
+    for k, hv in gp_h_by_elem.items():
+        if not _is_num(hv) or float(hv) < 0.0:
+            raise ValueError("Inadmissible donor GP H[%r]=%r < 0 or non-finite" % (k, hv))
+
+    if not isinstance(elem_levels, dict) or set(elem_levels.keys()) != set(all_e.keys()):
+        raise ValueError(
+            "G0-R04: mandatory complete elem_levels metadata required (got keys=%s vs %d elements)"
+            % (None if elem_levels is None else len(elem_levels), len(all_e))
+        )
+    levels = {}
+    for eid, lv in elem_levels.items():
+        if not isinstance(lv, int) or isinstance(lv, bool) or lv < 0:
+            raise ValueError("G0-R04: invalid elem_levels[%s]=%r" % (eid, lv))
+        levels[eid] = lv
+    if any(lv != 0 for lv in levels.values()):
         raise NotImplementedError(
-            "CBV2-BLOCK-07: mixed-level coarse-fine interfaces require persistent tree & hanging-edge "
-            "tracking (single-level initial conforming donor domain only)."
+            "CBV2-BLOCK-07 / G0-R04: mixed-level or already-refined donor interfaces require persistent "
+            "tree tracking (single-level initial conforming level-0 donor domain only)."
         )
     to_split: Set[int] = set(int(e) for e in marked_eids if int(e) in all_e)
 
@@ -159,6 +210,37 @@ def refine_donor_space_conforming_2to1(
         k = len(conn)
         for i in range(k):
             edge_to_elems[_edge_key(conn[i], conn[(i + 1) % k])].append(eid)
+
+    # G0-R04 geometric conformity check: detect existing un-conformed coarse-fine T-junctions
+    # where another element vertex (ignoring unreferenced RP/dummy nodes) lies strictly on a single-incident edge.
+    node_coords = {int(n): (float(nodes[n][0]), float(nodes[n][1])) for n in nodes}
+    elem_vertex_nids = {int(n) for c in all_e.values() for n in c}
+    for (ea, eb), inc in edge_to_elems.items():
+        if len(inc) != 1:
+            continue
+        x1, y1 = node_coords[ea]
+        x2, y2 = node_coords[eb]
+        dx, dy = x2 - x1, y2 - y1
+        l2 = dx * dx + dy * dy
+        if l2 <= 0.0:
+            raise ValueError("G0-R04: zero-length donor edge (%s, %s)" % (ea, eb))
+        minx, maxx = (x1, x2) if x1 < x2 else (x2, x1)
+        miny, maxy = (y1, y2) if y1 < y2 else (y2, y1)
+        pad = 1.0e-9 * max(1.0, math.sqrt(l2))
+        for nid in elem_vertex_nids:
+            px, py = node_coords[nid]
+            if nid == ea or nid == eb:
+                continue
+            if px < minx - pad or px > maxx + pad or py < miny - pad or py > maxy + pad:
+                continue
+            cross = abs(dx * (py - y1) - dy * (px - x1))
+            if cross <= 1.0e-10 * math.sqrt(l2):
+                t = ((px - x1) * dx + (py - y1) * dy) / l2
+                if 1.0e-5 < t < 1.0 - 1.0e-5:
+                    raise ValueError(
+                        "G0-R04: disguised nonconforming coarse-fine T-junction detected: "
+                        "node %d lies on interior of edge (%d, %d)" % (nid, ea, eb)
+                    )
 
     # Enforce 2:1 balance invariant across shared topological edges
     changed = True
@@ -209,17 +291,22 @@ def refine_donor_space_conforming_2to1(
     # Child GP coordinates mapped to parent reference coordinates for exact nested quadrature H prolongation
     q4_child_offsets = [(-0.5, -0.5), (0.5, -0.5), (0.5, 0.5), (-0.5, 0.5)]
 
-    def interp_parent_q4_h(parent_eid: int, xi_p: float, eta_p: float) -> float:
+    def interp_parent_q4_h(parent_eid: int, xi_p: float, eta_p: float) -> Tuple[float, float]:
         # Parent GPs live at (+/- g0, +/- g0) with g0 = 1/sqrt(3)
         g0 = 0.577350269189626
         sx = xi_p / g0
         sy = eta_p / g0
         N = _q4_shape(sx, sy)
-        h_gps = [float(gp_h_by_elem.get((parent_eid, k), 0.0)) for k in range(1, 5)]
-        val = sum(N[i] * h_gps[i] for i in range(4))
-        # Clamp within parent GP min/max so bilinear extrapolation near element corner never goes negative
-        val = max(min(h_gps), min(max(h_gps), val))
-        return max(0.0, val)
+        h_gps = [float(gp_h_by_elem[(parent_eid, k)]) for k in range(1, 5)]
+        raw_val = sum(N[i] * h_gps[i] for i in range(4))
+        # Clamp only from below (>= min(h_gps) >= 0) so corner extrapolation cannot produce
+        # spurious negative H while never reducing parent-interpolated values downward.
+        safe_raw = max(0.0, raw_val)
+        clamped = max(min(h_gps), safe_raw)
+        return clamped, safe_raw
+
+    min_delta_h = 0.0
+    max_abs_h_clamp = 0.0
 
     for eid in sorted(all_e.keys()):
         conn = all_e[eid]
@@ -230,11 +317,15 @@ def refine_donor_space_conforming_2to1(
             if len(conn) == 4:
                 r_quads[cid] = list(conn)
                 for k in range(1, 5):
-                    r_gp_h[(cid, k)] = max(0.0, float(gp_h_by_elem.get((eid, k), 0.0)))
+                    hv = max(0.0, float(gp_h_by_elem[(eid, k)]))
+                    r_gp_h[(cid, k)] = hv
+                    min_delta_h = min(min_delta_h, r_gp_h[(cid, k)] - float(gp_h_by_elem[(eid, k)]))
                 parent_map[cid] = (eid, "Q4_COPY", 0)
             else:
                 r_tris[cid] = list(conn)
-                r_gp_h[(cid, 1)] = max(0.0, float(gp_h_by_elem.get((eid, 1), 0.0)))
+                hv = max(0.0, float(gp_h_by_elem[(eid, 1)]))
+                r_gp_h[(cid, 1)] = hv
+                min_delta_h = min(min_delta_h, r_gp_h[(cid, 1)] - float(gp_h_by_elem[(eid, 1)]))
                 parent_map[cid] = (eid, "T3_COPY", 0)
             r_levels[cid] = lvl
         elif len(conn) == 4:
@@ -263,7 +354,10 @@ def refine_donor_space_conforming_2to1(
                 r_levels[cid] = lvl + 1
                 parent_map[cid] = (eid, "Q4_CHILD", cidx)
                 for kpt, (xic, etc) in enumerate(zip(XG4, YG4), start=1):
-                    r_gp_h[(cid, kpt)] = interp_parent_q4_h(eid, ox + 0.5 * xic, oy + 0.5 * etc)
+                    hv, hraw = interp_parent_q4_h(eid, ox + 0.5 * xic, oy + 0.5 * etc)
+                    r_gp_h[(cid, kpt)] = hv
+                    min_delta_h = min(min_delta_h, hv - hraw)
+                    max_abs_h_clamp = max(max_abs_h_clamp, abs(hv - hraw))
         else:
             n0, n1, n2 = conn
             m01 = get_edge_mid(n0, n1)
@@ -275,14 +369,18 @@ def refine_donor_space_conforming_2to1(
                 [m20, m12, n2],
                 [m01, m12, m20],
             ]
-            h_p = max(0.0, float(gp_h_by_elem.get((eid, 1), 0.0)))
+            h_p = max(0.0, float(gp_h_by_elem[(eid, 1)]))
             for cidx, cconn in enumerate(children):
                 cid = next_eid
                 next_eid += 1
                 r_tris[cid] = cconn
                 r_levels[cid] = lvl + 1
                 r_gp_h[(cid, 1)] = h_p
+                min_delta_h = min(min_delta_h, h_p - float(gp_h_by_elem[(eid, 1)]))
                 parent_map[cid] = (eid, "T3_CHILD", cidx)
+
+    if min_delta_h < -1.0e-12:
+        raise ValueError("G0-R04: history interpolation decreased parent GP reference (min_delta_h=%.3e)" % min_delta_h)
 
     # Identify hanging edge midpoints & classify boundary sets cleanly
     r_top = set(top_nids or set())
@@ -409,6 +507,9 @@ def refine_donor_space_conforming_2to1(
         "max_prolongation_u_err_mm": max_u_err,
         "max_prolongation_d_err": max_d_err,
         "min_delta_lb_minus_d": min_delta_lb,
+        "min_delta_h": min_delta_h,
+        "max_abs_h_clamp": max_abs_h_clamp,
+        "history_preservation_verified": True,
         "undercut_violations": undercut_violations,
         "continuum_cert_status": cert["status"],
         "continuum_certified_area_fraction": cert["certified_area_fraction"],

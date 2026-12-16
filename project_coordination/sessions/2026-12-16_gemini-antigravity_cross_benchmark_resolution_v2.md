@@ -30,7 +30,12 @@
 - Closed `CBV2-BLOCK-08..10`: separated `G0_exp5_hanging_patch_q1/dc/` and `solve/` subdirs, added `*NSET N_PHYS` + `*NODE OUTPUT U, UR` + `*NODE PRINT UR3` + `*RESTART`, solved analytical `G0` patch reference (`g0_patch_reference.json` `09EDD015...`: `RF2 = 0.24281211 kN` vs uncracked `0.48574414 kN`), and built isolated `controller_g0_exp5_candidate/` (`CANDIDATE_SUMMARY.json` raw-byte hashes matching `git cat-file blob` & `Get-FileHash`; live `scripts/hpc/` untouched).
 - Closed `CBV2-GAP-11`: regenerated compact review PNGs (`fig02_..._review.png` `384 KB`, `fig04_..._review.png` `128 KB`) and `fig03` `y=10^0` baseline note.
 
-## 4. Next Steps
-1. Commit and push governed resolution_v2 closure package (`origin agy/gap-f1640-10-r1-implementation`).
-2. Dispatch focused Gate `G0` independent review (`HND-C22R-G0EXP5-20261216-001`) via `Invoke-ChatGPTBridge.ps1` requesting ONLY `shared_acceptance_gate_v2_resolved` + single-level `FIX-13` qualification, `controller_g0_exp5_candidate/` deployment, and `PK_EXP5_PATCH_EQ_Q1_DC` -> conditional `PK_EXP5_PATCH_EQ_Q1` (`P0/P1/P2` deferred).
-3. Upon independent approval, deploy approved candidate files to `scripts/hpc/`, upload `G0/dc/`, verify `-VerifyOnly`, and submit `PK_EXP5_PATCH_EQ_Q1_DC` via `scripts/hpc/Invoke-Mode1Execution.ps1` while preserving `1429182`.
+## 4. `CBV2-G0-R1` Offline Closure After `HND-C22R-G0EXP5-20261216-001` (`REJECT / DIAGNOSE`)
+- Archived validated reply `HND-C22R-G0EXP5-20261216-001.validated-inner.json` (approving mathematical Q4/T3 prolongation formulation; identifying `G0-R01..R08`). Preserved running `1429182` (`walltime=01:44:06`), `1429183`, `CE8D5EDC`, `EXP_V4`, `EXP_V5` (`457CBAA0...`), and live `scripts/hpc/*`.
+- Closed `G0-R01..R03` in `shared_acceptance_gate_v2_resolved.py` (`8C136D1B...`), `G0-R04` in `donor_space_refiner_v2.py` (`FB4BA34B...`), `G0-R05..R07` in isolated `controller_g0_exp5_candidate/` (`CANDIDATE_SUMMARY.json` `257E1F3B...`, genuine `record_g0_stage1_outcome` + mocked `Submit-Mode1Batch.ps1` end-to-end tests), and `G0-R08` in `g0_patch_reference.json` (`852AA252...`, `+100.05%` annotation fix) + `G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.json/.md` + updated `fig02_..._review.png` (`Five-Hole Diagnostic Specimen (not 7-hole)`).
+- Full regression re-run after final code/JSON/figure edits: **`29 passed, 2 subtests passed in 122.02s`** (`0 failed, 0 skipped`, `0` PBS submitted).
+
+## 5. Next Steps
+1. Commit and push governed `CBV2-G0-R1` offline closure (`origin agy/gap-f1640-10-r1-implementation`).
+2. Dispatch focused Gate `G0` independent review (`HND-C22R-G0EXP5-20261216-002`) via `Invoke-ChatGPTBridge.ps1` (`P0/P1/P2` deferred).
+3. Upon approval, deploy approved candidate files to `scripts/hpc/`, run `-VerifyOnly`, and execute `PK_EXP5_PATCH_EQ_Q1_DC` via `Invoke-Mode1Execution.ps1`.

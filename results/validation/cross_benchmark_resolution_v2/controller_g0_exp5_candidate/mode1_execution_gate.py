@@ -1532,7 +1532,7 @@ def dependency_error(batch,key,job,root=ROOT,proof=None,record=None):
         return None
     if batch.get('adapter') == G0_EXP5_ADAPTER:
         try:
-            g0exp5.assert_g0_dependency_ready(batch, read_ledger(root))
+            g0exp5.assert_g0_dependency_ready(batch, read_ledger(root), proof=proof)
         except (ValueError, KeyError, TypeError) as error:
             return 'EXP_V5 G0 dependency/reservation invalid: ' + str(error)
         return None
@@ -1670,6 +1670,23 @@ def reserve(command,root=ROOT):
         raise ValueError('No matching technically qualified manifest; run Invoke-Mode1Execution.ps1')
 
 
+def record_g0_stage1_outcome(manifest_path, pbs_job_id, exit_status, dat_path, notification_evidence_path=None, receipt_out_path=None, root=ROOT):
+    """Genuine controller API recording & authenticating Stage-1 G0 terminal outcome."""
+    with locked(root):
+        data = read_ledger(root)
+        rec = g0exp5.record_g0_stage1_terminal_outcome(
+            data,
+            manifest_path=Path(manifest_path),
+            pbs_job_id=pbs_job_id,
+            exit_status=exit_status,
+            dat_path=Path(dat_path),
+            notification_evidence_path=Path(notification_evidence_path) if notification_evidence_path else None,
+            receipt_out_path=Path(receipt_out_path) if receipt_out_path else None,
+        )
+        save_ledger(data, root)
+        return rec
+
+
 def status(key,root=ROOT):
     data=read_ledger(root);record=data['batches'][key];batch,actual,_=validate_manifest(record['manifest_path'],root)
     require(actual==key,'Manifest changed; refresh preflight')
@@ -1685,6 +1702,9 @@ def status(key,root=ROOT):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--prepare',action='store_true');parser.add_argument('--command64');parser.add_argument('--status')
+    parser.add_argument('--record-g0-stage1-outcome',action='store_true')
+    parser.add_argument('--g0-manifest');parser.add_argument('--g0-pbs-job-id');parser.add_argument('--g0-exit-status',type=int)
+    parser.add_argument('--g0-dat-path');parser.add_argument('--g0-notification-evidence');parser.add_argument('--g0-receipt-out')
     args=parser.parse_args()
     try:
         if args.prepare:
@@ -1695,6 +1715,12 @@ def main():
                 request=json.loads(incoming)
             except json.JSONDecodeError as error:raise ValueError('Invalid technical preflight JSON transport') from error
             print(json.dumps({'manifest_sha256':prepare(request)}))
+        elif args.record_g0_stage1_outcome:
+            rec = record_g0_stage1_outcome(
+                args.g0_manifest, args.g0_pbs_job_id, args.g0_exit_status,
+                args.g0_dat_path, args.g0_notification_evidence, args.g0_receipt_out, root=ROOT
+            )
+            print(json.dumps({'recorded': True, 'receipt_sha256': rec['receipt_sha256'], 'dat_sha256': rec['dat_sha256']}))
         elif args.status:print(json.dumps(status(args.status)))
         elif args.command64:
             res_id=reserve(base64.b64decode(args.command64,validate=True).decode());print(json.dumps({'decision':'allow','reservation_id':res_id}))

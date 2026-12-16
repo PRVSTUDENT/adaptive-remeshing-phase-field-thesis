@@ -1,6 +1,6 @@
 {
   "schema": "METHOD_C_NATIVE_EXECUTION_PROPOSALS_V2",
-  "updated_utc": "2026-12-16T11:20:00Z",
+  "updated_utc": "2026-12-16T11:40:00Z",
   "execution_policy": {
     "single_rank_serial": true,
     "max_submissions_per_manifest": 1,
@@ -11,73 +11,54 @@
     "uel_anchor": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
     "controller_candidate_dir": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate",
     "controller_candidate_deployed": false,
-    "note": "Focused review request HND-C22R-G0EXP5-20261216-001 requests ONLY Gate G0 (controller deployment + Stage-1 DC PK_EXP5_PATCH_EQ_Q1_DC + conditional Stage-2 SOLVE PK_EXP5_PATCH_EQ_Q1 after DC Exit 0). P0, P1, and P2 remain explicitly DEFERRED pending G0 outcome."
+    "note": "Focused review request HND-C22R-G0EXP5-20261216-002 (CBV2-G0-R1) requests ONLY Gate G0 (controller deployment + Stage-1 DC PK_EXP5_PATCH_EQ_Q1_DC + conditional Stage-2 SOLVE PK_EXP5_PATCH_EQ_Q1 after authenticated Stage-1 terminal outcome). P0, P1, and P2 (seven-hole thesis Case 4) remain explicitly DEFERRED pending G0 outcome."
   },
   "dependency_order": [
-    "G0 (ACTIVE REVIEW REQUEST): PK_EXP5_PATCH_EQ_Q1_DC (DC) -> conditional PK_EXP5_PATCH_EQ_Q1 (SOLVE) -> proves native EXP_V5 + cb_obstacle_v1 + FIX-13 hanging-node *EQUATION + Defect-E KINC=1 degradation against analytical reference 0.242812 kN",
+    "G0 (ACTIVE REVIEW REQUEST CBV2-G0-R1): PK_EXP5_PATCH_EQ_Q1_DC (DC) -> record_g0_stage1_outcome -> PK_EXP5_PATCH_EQ_Q1 (SOLVE) -> proves native EXP_V5 + cb_obstacle_v1 + FIX-13 hanging-node *EQUATION + Defect-E KINC=1 degradation against analytical reference 0.242812 kN",
     "P0 (DEFERRED PENDING G0): PK_C1_C00_EXP5_DONOR -> Case 1 C00 EXP_V5 donor + single-level FIX-13 C01 transition",
     "P1 (DEFERRED PENDING G0 & P0): PK_C2_C00_EXP5_DONOR -> Case 2 C00 EXP_V5 RIKS closure & restart parity anchor",
-    "P2 (DEFERRED PENDING G0): PK_C4_EXP5_FIVEHOLE_T1 -> Case 4 five-hole EXP_V5 + RIKS 4-ligament closure"
+    "P2 (DEFERRED PENDING G0): Case 4 seven-hole native EXP_V5 campaign (separate from five-hole diagnostic)"
   ],
   "operations": [
     {
       "op_id": "G0_EXP5_HANGING_PATCH_Q1",
-      "review_status": "REQUESTED_FOR_APPROVAL_NOW",
+      "review_status": "REQUESTED_FOR_APPROVAL_UNDER_CBV2_G0_R1",
       "priority": "G0_PREREQUISITE",
       "resources": {"cpus": 1, "memory_gb": 16, "walltime_hours_dc": 1, "walltime_hours_solve": 1, "queue": "entry_imfdfkmq"},
       "dc_job_name": "PK_EXP5_PATCH_EQ_Q1_DC",
       "dc_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/dc/M1_EXP5_PATCH_EQ_Q1_DC_MANIFEST.json",
-      "dc_manifest_sha256": "77CF66E354A9E8B907E4326FA0B025CA724F7C7E4CA0833080AB639CD1B2B4A2",
+      "dc_manifest_sha256": "1FC8D3892774BD9CE36B06C2802E1172CB88F9668B842C17B3F34184D18C8C5A",
       "dc_pbs": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/dc/submit_PK_EXP5_PATCH_EQ_Q1_DC.pbs",
       "dc_pbs_sha256": "2D64B332B8026E604EC51901524C14BF39EB42E8D773570D4014782B95BD5605",
       "solve_job_name": "PK_EXP5_PATCH_EQ_Q1",
       "solve_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/solve/M1_EXP5_PATCH_EQ_Q1_MANIFEST.json",
-      "solve_manifest_sha256": "F1AB32D9F51E6CEFF63B32BE8CB5F17C3FB204131256B349B551B1BC3ED14752",
+      "solve_manifest_sha256": "AB90BFFDBF85700067DBBA3495F45EA11B467D50085358A24BA68E708756AE0C",
       "solve_pbs": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/solve/submit_PK_EXP5_PATCH_EQ_Q1.pbs",
       "solve_pbs_sha256": "8AFFA70004D705F335EF53DF56B1051BCF522D3DE61934CACAA71EE15D3520EE",
       "inp_sha256": "E9FE59F0D4C61C242B03770A3F8CD21675A7FA9C7AC0EC35F8C7AA033EF3A3EA",
       "analytical_reference_json": "results/validation/cross_benchmark_resolution_v2/g0_patch_reference.json",
-      "analytical_reference_sha256": "09EDD01529360A26C5E3B99ACD212769A932F089EEC91BCB5BA4F1A05C6FEEE5",
-      "expected_numerical_result": "Separated Stage-1 DC Exit 0 followed conditionally by Stage-2 SOLVE Exit 0 on 10-el 2:1 balanced mesh with 6 hanging *EQUATION terms, N_PHYS U/UR/UR3 output and *RESTART; KINC=1 RF2 matches analytical degraded reference 0.242812 kN (+/-1% -> [0.240384, 0.245240] kN, discriminating against Defect-E 0.485744 kN); 0 healing; 0<=d<=1."
+      "analytical_reference_sha256": "852AA252BB50E905CEC927BF5BACDFFB4CC55E6E0DA38C1C23599A1B44B9D338",
+      "measurement_contract_json": "results/validation/cross_benchmark_resolution_v2/G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.json",
+      "measurement_contract_sha256": "32AB1D93D4CAC1E97423CF81F07F1F3A847A2FA3E064EF0105080BE13431DDBF",
+      "expected_numerical_result": "Separated Stage-1 DC Exit 0 + authenticated g0_stage1_terminal_receipt.json followed by Stage-2 SOLVE Exit 0 matching degraded reference 0.242812 kN (+/-1% -> [0.240384, 0.245240] kN, uncracked +100.05% higher), 6 hanging *EQUATIONs <=1e-12, N_PHYS UR3 audit, 0 healing, 0<=d<=1."
     },
     {
       "op_id": "P0_CASE1_C00_EXP5_DONOR",
       "review_status": "DEFERRED_PENDING_G0_NATIVE_OUTCOME",
       "priority": "P0",
-      "job_name": "PK_C1_C00_EXP5_DONOR",
-      "resources": {"cpus": 1, "memory_gb": 16, "walltime_hours_dc": 1, "walltime_hours_solve": 2, "queue": "entry_imfdfkmq"},
-      "dc_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_donor/M1_C1_C00_EXP5_DONOR_DC_MANIFEST.json",
-      "dc_manifest_sha256": "4bc9d00127b4e6f4621d0c2e004078e4aa2a5305d9e8c7f334283ecec3552ab7",
-      "solve_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_donor/M1_C1_C00_EXP5_DONOR_MANIFEST.json",
-      "solve_manifest_sha256": "fa6897244b11b853feb680eed732d7ed0f8ce6add127804116fcf7c083641f7a",
-      "inp_sha256": "d04849e31db2d1b5468b5223d8c85609765df454908bbe1a2ed8cc32be5ddfd5",
-      "expected_numerical_result": "Exit 0 on canonical 2,906-el open-slit Case 1 coarse mesh; eliminates donor d_min=-0.004114 and healing violations; produces strict admissible donor for FIX-13 C01."
+      "job_name": "PK_C1_C00_EXP5_DONOR"
     },
     {
       "op_id": "P1_CASE2_C00_EXP5_DONOR",
       "review_status": "DEFERRED_PENDING_G0_AND_P0",
       "priority": "P1_GATED_ON_P0",
-      "job_name": "PK_C2_C00_EXP5_DONOR",
-      "resources": {"cpus": 1, "memory_gb": 16, "walltime_hours_dc": 1, "walltime_hours_solve": 4, "queue": "entry_imfdfkmq"},
-      "dc_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_donor/M1_C2_C00_EXP5_DONOR_DC_MANIFEST.json",
-      "dc_manifest_sha256": "4e4fb4dc4aa625dfa9bb1518e43f13428c34a2ef7178ed137507f419d9e11a8e",
-      "solve_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_donor/M1_C2_C00_EXP5_DONOR_MANIFEST.json",
-      "solve_manifest_sha256": "af91dce767d698bdbcc546a3ef5c72c22bc85368398d11ab75457f7762d88bcb",
-      "inp_sha256": "db8925d27c0ceb9434b1d5134aaf5fe1b3b77d75fef7b1f2373f9b8b1e501f0e",
-      "expected_numerical_result": "RIKS snap-back traversal on 2,906-el off-axis hole mesh closing historical 60/98 healing frames and d_max>1 overshoot; supplies admissible C00 donor and restart parity check."
+      "job_name": "PK_C2_C00_EXP5_DONOR"
     },
     {
-      "op_id": "P2_CASE4_EXP5_FIVEHOLE",
-      "review_status": "DEFERRED_PENDING_G0_NATIVE_OUTCOME",
+      "op_id": "P2_CASE4_SEVENHOLE",
+      "review_status": "DEFERRED_PENDING_G0_AND_SEVENHOLE_SPEC",
       "priority": "P2_GATED_ON_G0",
-      "job_name": "PK_C4_EXP5_FIVEHOLE_T1",
-      "resources": {"cpus": 1, "memory_gb": 16, "walltime_hours_dc": 1, "walltime_hours_solve": 4, "queue": "entry_imfdfkmq"},
-      "dc_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_fivehole/M1_C4_EXP5_FIVEHOLE_T1_DC_MANIFEST.json",
-      "dc_manifest_sha256": "599a27502063a2f2ce3e26a6e600bc6bc2226bfae58f519b136b641790ef0eea",
-      "solve_manifest": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_fivehole/M1_C4_EXP5_FIVEHOLE_T1_MANIFEST.json",
-      "solve_manifest_sha256": "7909afe461db38245885284ac314d7666b122b4a2c93efbc44ccdc7c3052863c",
-      "inp_sha256": "fad21c1ac9a2a6a39df73fe7fad9c49b104984e58d0ed3173e1157a8d94dd276",
-      "expected_numerical_result": "Traverses Step-2 RIKS past 1429163 Inc 372 barrier to sever all 4 ligaments (h3-h4, h4-h5, h2-h3, h1-h2), >=98% RF2 drop, 0<=d<=1, min_dd>=-1e-7."
+      "note": "Thesis Case 4 = Seven-Hole Plate (five-hole PK_C4_EXP5_FIVEHOLE_T1 retained strictly as FIVE_HOLE_DIAGNOSTIC)."
     }
   ]
 }

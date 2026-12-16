@@ -1,0 +1,345 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-G0EXP5-20261216-001",
+  "task_id": "METHOD_C_CROSS_BENCHMARK_CBV2_CLOSURE_G0",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "reviewed_commit": "6bbf1e1c3a1730a4d798ec23f41c8e4e53c537e3",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Commit-pinned source files were successfully retrieved and independently inspected. Significant improvements are present in the shared acceptance gate, donor-space refinement, isolated EXP_V5 controller adapter and G0 reference calculation. However, the claim that all CBV2 blockers are closed is not supported by the implementation. Remaining defects concern evidence authentication, material-point inventory completeness, Case 4 geometry identity, committed-history transfer and the actual controller transition between G0 datacheck and solve. These defects must be corrected before deployment or native execution. The reported 28 passing tests are acknowledged as reported evidence, not independently reproduced results.",
+  "subdecisions": [
+    {
+      "scope": "shared_acceptance_gate_v2_resolved_and_single_level_fix13_offline_qualification",
+      "decision": "REJECT",
+      "qualified_subscope": {
+        "decision": "APPROVE",
+        "scope": "Mathematical formulation of single-level Q4/T3 parent-child displacement and damage prolongation on a valid initially conforming donor mesh",
+        "limitations": [
+          "This approval concerns the inspected interpolation formulation only.",
+          "It does not qualify committed-history transfer.",
+          "It does not qualify repeated nonconforming refinement.",
+          "It does not qualify native Abaqus hanging-node enforcement.",
+          "It does not constitute complete FIX-13 implementation acceptance."
+        ]
+      },
+      "blockers": [
+        "G0-R01",
+        "G0-R02",
+        "G0-R03",
+        "G0-R04"
+      ]
+    },
+    {
+      "scope": "isolated_controller_g0_exp5_candidate_deployment_to_scripts_hpc",
+      "decision": "REJECT",
+      "deployment_authorized": false,
+      "blockers": [
+        "G0-R05",
+        "G0-R06",
+        "G0-R07"
+      ]
+    },
+    {
+      "scope": "Gate_G0_bounded_native_execution",
+      "decision": "REJECT",
+      "stage_1_datacheck_authorized": false,
+      "stage_2_solve_authorized": false,
+      "max_new_submissions": 0,
+      "blockers": [
+        "G0-R05",
+        "G0-R06",
+        "G0-R07",
+        "G0-R08"
+      ],
+      "future_review_scope": {
+        "stage_1": {
+          "job": "PK_EXP5_PATCH_EQ_Q1_DC",
+          "cpus": 1,
+          "memory_gb": 16,
+          "walltime_hours": 1,
+          "max_submissions": 1,
+          "automatic_retry": false
+        },
+        "stage_2": {
+          "job": "PK_EXP5_PATCH_EQ_Q1",
+          "cpus": 1,
+          "memory_gb": 16,
+          "walltime_hours": 1,
+          "max_submissions": 1,
+          "automatic_retry": false,
+          "dependency": "Authenticated Stage-1 terminal outcome and exact datacheck artifact binding"
+        }
+      },
+      "future_review_scope_is_execution_authorization": false
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV01",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6bbf1e1c3a1730a4d798ec23f41c8e4e53c537e3/results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
+      "finding": "The implementation adds finite nonnegative residual validation, artifact hashing, JSON parsing, pointwise damage difference recomputation, force continuity checks and stage-aware connectivity checks. Nevertheless, several critical values are not mandatorily authenticated against their corresponding artifacts."
+    },
+    {
+      "id": "EV02",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/donor_space_refiner_v2.py",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6bbf1e1c3a1730a4d798ec23f41c8e4e53c537e3/results/validation/cross_benchmark_resolution_v2/donor_space_refiner_v2.py",
+      "finding": "Exact Q4 and T3 parent-child interpolation, positive Jacobian checks and an invoked continuum difference-field certifier are implemented. The explicit limitation to single-level initially conforming donors is scientifically appropriate. Missing integration-point history entries still default to zero, and incomplete level metadata can defeat the intended repeated-refinement refusal."
+    },
+    {
+      "id": "EV03",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6bbf1e1c3a1730a4d798ec23f41c8e4e53c537e3/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py",
+      "finding": "The adapter restricts EXP_V5 identity, deck identity, stage names, declared resources and distinct reservation identities. The Stage-2 dependency nevertheless trusts an insufficiently authenticated Stage-1 ledger record."
+    },
+    {
+      "id": "EV04",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/mode1_execution_gate.py.patch",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6bbf1e1c3a1730a4d798ec23f41c8e4e53c537e3/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/mode1_execution_gate.py.patch",
+      "finding": "The patch adds manifest validation, preflight validation, dependency checks and reservation recording. No corresponding authenticated G0 Stage-1 terminal-outcome recording implementation is present in the inspected patch."
+    },
+    {
+      "id": "EV05",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/tests/test_g0_exp5_controller_closure.py",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6bbf1e1c3a1730a4d798ec23f41c8e4e53c537e3/results/validation/cross_benchmark_resolution_v2/tests/test_g0_exp5_controller_closure.py",
+      "finding": "The positive DC-to-SOLVE test manually inserts exit_status=0 and datacheck_complete=True into g0_exp5_stage1_dc. It does not demonstrate that the actual execution controller produces and authenticates this record following a real terminal event."
+    },
+    {
+      "id": "EV06",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/Submit-Mode1Batch.ps1",
+      "finding": "The candidate sets g0Exp5Pred after checking the EXP_V5 hash. The inspected specialized submission branch does not include g0Exp5Pred among its routing predicates. An AST parse with zero errors cannot establish functional integration."
+    },
+    {
+      "id": "EV07",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/cross_benchmark_resolution_v2/g0_patch_reference.json",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6bbf1e1c3a1730a4d798ec23f41c8e4e53c537e3/results/validation/cross_benchmark_resolution_v2/g0_patch_reference.json",
+      "finding": {
+        "reference_type": "Independent linear-elastic finite-element calculation with prescribed damage",
+        "hold_displacement_mm": 0.002,
+        "degraded_rf2_kN": 0.24281210812125065,
+        "uncracked_rf2_kN": 0.4857441361603714,
+        "degraded_to_uncracked_ratio": 0.4998765606119119,
+        "acceptance_band_kN": [
+          0.24038398704003813,
+          0.24524022920246316
+        ],
+        "reference_elastic_energy_kNmm": 0.00024281210812125066,
+        "interpretation": "The reference provides a useful discriminator for degraded first-increment stiffness. It is not a complete coupled nonlinear phase-field reference, native residual measurement or restart-parity result."
+      }
+    },
+    {
+      "id": "EV08",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/dc/PK_EXP5_PATCH_EQ_Q1.inp",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6bbf1e1c3a1730a4d798ec23f41c8e4e53c537e3/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/G0_exp5_hanging_patch_q1/dc/PK_EXP5_PATCH_EQ_Q1.inp",
+      "finding": "The deck contains 18 physical nodes, 10 physical quadrilateral elements, two hanging nodes, six hanging-node equations, a fixed-displacement hold, a Riks continuation step and increment-frequency-one output and restart writing."
+    },
+    {
+      "id": "EV09",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "G0 Stage-1 and Stage-2 manifests and PBS scripts",
+      "finding": "Separate native datacheck and solve packages exist. The inspected PBS scripts request one CPU, 16 GB, one hour and disabled scheduler rerun. Both use EXP_V5 with distinct run directories. These are appropriate candidate execution limits but do not establish controller readiness."
+    },
+    {
+      "id": "EV10",
+      "classification": "REPORTED_ONLY",
+      "artifact": "Regression execution summary",
+      "finding": "28 tests and 2 subtests passed in 117.91 seconds, with zero reported failures or skips and zero PowerShell AST errors. The test execution was not independently reproduced."
+    },
+    {
+      "id": "EV11",
+      "classification": "MISSING",
+      "artifact": "Independent raw-byte SHA-256 verification and figure inspection",
+      "finding": "Commit-pinned textual contents were retrieved, but all supplied raw-byte SHA-256 hashes were not independently recomputed and the four figure-manifest images were not inspected. No visual or hash-verification acceptance is claimed."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G0-R01",
+      "severity": "BLOCKING",
+      "scope": "Shared acceptance gate authentication",
+      "location": "shared_acceptance_gate_v2_resolved.py, lines 174-183 and 630-657",
+      "finding": "Payload provenance is checked only when the corresponding keys happen to exist. The equilibrium artifact is required to match phase_stationarity_inf and conditionally mpc_kinematic_inf, but mech_free_dof_inf, dirichlet_rf_inf and rp_coupling_inf are not matched against the authenticated artifact. A favorable record can therefore disagree with its supposedly authoritative mechanical evidence. The has_hanging_nodes flag is also not derived from authenticated mesh topology.",
+      "required_correction": "Require typed case, cycle, step, increment, donor identity and receiver identity provenance for every relevant payload. Authenticate every residual consumed by the acceptance decision. Derive hanging-node existence from authenticated connectivity and equation inventories. Reject missing, contradictory, nonfinite or incorrectly typed payload values.",
+      "required_negative_tests": [
+        "Mechanical residual in record passes while authenticated payload fails.",
+        "Payload omits case or checkpoint identity.",
+        "Payload belongs to a different adaptive cycle.",
+        "Record declares has_hanging_nodes=false despite authenticated hanging equations.",
+        "Boolean or numeric-string substitution for numeric residual."
+      ]
+    },
+    {
+      "id": "G0-R02",
+      "severity": "BLOCKING",
+      "scope": "Complete material-point inventory and physical evidence",
+      "location": "shared_acceptance_gate_v2_resolved.py, pointwise damage inventory, restart, causal refinement and connectivity sections",
+      "finding": "expected_mesh_pair_count is supplied by the acceptance record rather than independently reconstructed from mesh evidence. expected_pair_ids remains optional. Consequently, a mutually consistent but incomplete list can appear complete. Restart trial-contamination status, future-corridor status and physical connectivity outcomes are also not all cross-checked against the authenticated JSON payloads.",
+      "required_correction": "Construct the required material-point identity inventory from authenticated mesh, element formulation, quadrature and parent-child mapping evidence. Require exact inventory equality, not merely an internally consistent count. Authenticate every decisive restart, rollback, causal-refinement and fracture-connectivity value. Make the irreversibility error-budget requirements explicit and mandatory wherever the registered certification protocol requires them.",
+      "required_negative_tests": [
+        "Incomplete one-pair inventory declares its own expected count as one.",
+        "Correct pair count with incorrect material-point identities.",
+        "Artifact reports trial contamination while record reports none.",
+        "Artifact reports an intact ligament while record reports severed.",
+        "Artifact reports future-path seeding while record denies it."
+      ]
+    },
+    {
+      "id": "G0-R03",
+      "severity": "BLOCKING",
+      "scope": "Case 4 benchmark identity",
+      "location": "shared_acceptance_gate_v2_resolved.py, lines 723-735",
+      "finding": "Case 4 is hard-coded to the four inter-hole ligaments h1-h2 through h4-h5. The user has explicitly identified thesis Case 4 as the seven-hole plate. The five-hole diagnostic must not be relabelled as seven-hole evidence. The current gate could incorrectly accept a complete-fracture claim using the wrong geometry and ligament inventory.",
+      "required_correction": "Bind benchmark identity to the authenticated geometry and mesh manifest. Separate the five-hole diagnostic identifier from the intended seven-hole Case 4 identifier. Define the actual seven-hole connectivity graph from its geometry and registered fracture criterion rather than assuming a linear chain or merely increasing the number of labels. Preserve existing five-hole evidence separately.",
+      "required_negative_tests": [
+        "Seven-hole Case 4 record containing a five-hole geometry hash.",
+        "Seven-hole Case 4 record with an incomplete ligament graph.",
+        "Five-hole diagnostic incorrectly submitted as seven-hole Case 4."
+      ],
+      "execution_implication": "P2 Case 4 remains deferred. No seven-hole numerical result is inferred from the five-hole campaign."
+    },
+    {
+      "id": "G0-R04",
+      "severity": "BLOCKING",
+      "scope": "FIX-13 committed-history completeness and refinement-domain enforcement",
+      "location": "donor_space_refiner_v2.py, donor validation, parent GP interpolation and refinement-level initialization",
+      "finding": "The implementation validates history values that exist but uses dictionary defaults of zero for missing parent integration-point entries. Missing authentic committed history can therefore silently become zero history. Clamped Q4 history interpolation is not by itself a proof of history irreversibility. The mixed-level refusal is conditional on supplied elem_levels; absent or incomplete metadata can conceal a nonconforming donor.",
+      "required_correction": "Require exactly the expected committed-history keys for every Q4 and T3 donor element. Reject missing and unexpected entries rather than defaulting to zero. Verify finite displacement, complete nodal fields, geometry, element orientation, admissible history and lower bounds before refinement. Require authentic refinement-tree or initial-conformity metadata. Demonstrate the registered history-preservation criterion independently of exact damage prolongation.",
+      "required_negative_tests": [
+        "Missing one Q4 committed GP history entry.",
+        "Missing T3 committed history entry.",
+        "Nonfinite displacement component.",
+        "Mixed-level donor supplied without level metadata.",
+        "Existing coarse-fine interface disguised as an initial conforming donor.",
+        "History interpolation decreases the relevant committed-history reference beyond its allowed tolerance."
+      ]
+    },
+    {
+      "id": "G0-R05",
+      "severity": "BLOCKING",
+      "scope": "Authenticated Stage-1 terminal transition",
+      "location": "exp_v5_g0_patch_trust_root.py, lines 161-193; mode1_execution_gate.py.patch; test_g0_exp5_controller_closure.py",
+      "finding": "Stage-2 dependency currently accepts a dictionary containing exit_status=0 and datacheck_complete=True. It does not require the exact Stage-1 executed manifest hash, scheduler job identity, controller reservation, UEL and deck hashes, terminal receipt digest and authenticated DAT digest. The regression test manufactures this ledger entry directly rather than exercising the actual terminal-outcome recording path.",
+      "required_correction": "Implement a G0-specific terminal receipt recording and verification path using the existing authenticated controller architecture. Bind the real Stage-1 scheduler identity, exact executed manifest, consumed reservation, deck, UEL, terminal exit status, notification evidence and DAT artifact. Stage-2 preparation and reservation must validate this complete receipt and the matching datacheck digest.",
+      "required_negative_tests": [
+        "Manually inserted two-field completion dictionary.",
+        "Exit 0 associated with another scheduler job.",
+        "Correct job name with wrong executed manifest.",
+        "Stale or substituted DAT artifact.",
+        "Missing or mismatched consumed reservation.",
+        "Stage-2 preflight digest differs from the accepted Stage-1 terminal receipt."
+      ],
+      "acceptance_test": "The positive mock integration test must traverse the actual terminal-event recording interface without direct completion-ledger injection."
+    },
+    {
+      "id": "G0-R06",
+      "severity": "BLOCKING",
+      "scope": "PowerShell submission routing and isolated deployment",
+      "location": "controller_g0_exp5_candidate/Submit-Mode1Batch.ps1 and associated patch",
+      "finding": "g0Exp5Pred is initialized and set, but the inspected specialized execution branch does not include it among the routing conditions. Functional preparation and submission integration for the G0 adapter are therefore not demonstrated by the AST check.",
+      "required_correction": "Trace the complete invocation from Invoke-Mode1Execution.ps1 through preparation, preflight, reservation, staging, submission receipt and terminal handling for each G0 stage. Add explicit G0 routing wherever necessary. Test the actual PowerShell control flow with a mocked scheduler transport. Verify that legacy adapters retain their original routes and protections.",
+      "required_negative_tests": [
+        "G0 adapter falls through the ordinary legacy submission route.",
+        "G0 SOLVE reaches scheduler dispatch without authenticated Stage-1 completion.",
+        "EXP_V5 appears under a generic production adapter.",
+        "Existing RC03 or B45K contract behavior changes following candidate integration."
+      ]
+    },
+    {
+      "id": "G0-R07",
+      "severity": "BLOCKING",
+      "scope": "Exact execution-package trust binding",
+      "location": "exp_v5_g0_patch_trust_root.py and preflight_package49_authorization.py.patch",
+      "finding": "The adapter pins the UEL and deck, but its inspected G0-specific validation checks several remaining execution artifacts through self-consistent manifests or substring checks. The Stage-2 remote preflight can fall back to a named Stage-1 DAT file without proving that the file belongs to the exact accepted terminal receipt. Manifest-level resource declarations alone do not authenticate the effective executed PBS instructions.",
+      "required_correction": "Pin the exact reviewed Stage-1 and Stage-2 manifest identities and executable PBS hashes in the approved trust contract. Verify exact sidecar contents and identities, obstacle payload completeness, mesh identity, scheduler resources, Abaqus invocation, watchdog and notification script hashes. Eliminate unauthenticated DAT fallback acceptance. Verify raw-byte hashes before and after any later approved deployment.",
+      "required_negative_tests": [
+        "Modified PBS resource request with unchanged declared manifest resources.",
+        "Modified PBS command with matching job-name substring.",
+        "Rehashed but altered obstacle sidecar.",
+        "Stale DAT at the expected scratch path.",
+        "Wrong deck or UEL under a valid-looking receipt."
+      ]
+    },
+    {
+      "id": "G0-R08",
+      "severity": "BLOCKING_FOR_NATIVE_QUALIFICATION",
+      "scope": "G0 physical measurement and acceptance contract",
+      "location": "PK_EXP5_PATCH_EQ_Q1.inp and g0_patch_reference.py",
+      "finding": "The deck activates phase-field degree of freedom 3 while requesting UR and UR3 output. The actual Abaqus mapping from the active phase DOF to the requested native output channel requires explicit verification. A successful datacheck alone would not demonstrate that the extracted quantity is the physical phase field. Restart writing also does not establish restart parity. The reference script calculates prescribed-damage mechanical equilibrium rather than the full coupled phase-field solution.",
+      "required_correction": "Document the exact phase-field DOF-to-output mapping and establish an extraction audit for all physical nodes. Distinguish the prescribed-damage first-increment stiffness test from the coupled forward-propagation test. Define how the actual first accepted increment at 0.002 mm will be identified and how the mechanical, damage and MPC residuals will be reconstructed independently. Classify restart parity as unverified unless a genuine uninterrupted-versus-restarted comparison is performed.",
+      "reference_note": "The uncracked reference is approximately 100.05 percent higher than the degraded reference, not approximately 70 percent higher as stated in the reference annotation. Correct the annotation without altering the numerical reference values.",
+      "required_acceptance_evidence": [
+        "Correct phase-field output identity for every physical node.",
+        "Correct accepted Step-1 increment identity and prescribed displacement.",
+        "RF2 within the registered 0.24038398704003813 to 0.24524022920246316 kN band for the prescribed-damage stiffness test.",
+        "All six hanging-node equations independently evaluated.",
+        "Complete accepted-increment damage bounds and irreversibility audit.",
+        "Separate mechanical, constrained damage and energy residual measurements.",
+        "Explicit restart-writing versus actual restart-parity classification."
+      ]
+    }
+  ],
+  "preserved_thresholds": {
+    "damage_bounds_tolerance": 1e-7,
+    "damage_no_healing_tolerance": 1e-7,
+    "force_continuity_max_percent": 5.0,
+    "energy_continuity_max_percent": 5.0,
+    "energy_balance_tolerance_kNmm": 1e-7,
+    "g0_reference_force_tolerance_percent": 1.0,
+    "inspected_shared_gate_mechanical_residual_max_kN": 1e-7,
+    "inspected_shared_gate_phase_stationarity_max_kNmm": 1e-6,
+    "inspected_shared_gate_mpc_kinematic_max": 1e-12,
+    "threshold_instruction": "Preserve every registered threshold. Document the distinction between the shared native gate mechanical tolerance of 1e-7 and the earlier Case 3 offline solver mechanical tolerance of 1e-10 kN. Do not silently substitute one for the other."
+  },
+  "protected_assets": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v4_sha256": "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4",
+    "exp_v5_sha256": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+    "exp_v5_anchor_sha256": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
+    "protected_job": "1424916",
+    "b45k_job": "1429182.mmaster02",
+    "rc03_r3_dc_job": "1429183.mmaster02",
+    "instruction": "Preserve all protected sources, existing jobs, receipts, historical results and authorization records. Do not cancel, modify, resubmit or interfere with these jobs. Their live scheduler status was not independently inspected."
+  },
+  "deferred_operations": {
+    "P0_case1": "DEFERRED",
+    "P1_case2": "DEFERRED",
+    "P2_case4_seven_holes": "DEFERRED",
+    "controller_live_deployment": "NOT_AUTHORIZED",
+    "G0_stage1_DC": "NOT_AUTHORIZED",
+    "G0_stage2_SOLVE": "NOT_AUTHORIZED",
+    "multi_cycle_FIX13_qualification": "NOT_ESTABLISHED",
+    "method_c_completion": "NOT_ESTABLISHED"
+  },
+  "execution_budget": {
+    "local_offline_correction": true,
+    "mocked_controller_integration_tests": true,
+    "new_pbs_submissions": 0,
+    "automatic_retries": false,
+    "live_controller_modification": false,
+    "live_scheduler_modification": false,
+    "production_uel_modification": false,
+    "exp_v5_uel_modification": false
+  },
+  "next_instruction_to_antigravity": "Perform one bounded offline corrective package, CBV2-G0-R1, based on reviewed commit 6bbf1e1c3a1730a4d798ec23f41c8e4e53c537e3. Close G0-R01 through G0-R08 in isolated candidate files only. Prioritize the shared acceptance gate evidence bindings, exact material-point inventory, correct seven-hole Case 4 identity, missing-history rejection, authenticated Stage-1 terminal receipt creation and verification, functional PowerShell routing, exact execution-package trust binding and native measurement contract. Add the specified adversarial regressions and an end-to-end mocked DC-to-SOLVE controller test that exercises the real terminal-event recording interface without manually inserting completion records. Preserve the existing G0 numerical reference and all frozen UEL hashes. Run the existing 28-test regression suite plus all new tests, report exact pass/fail/skip counts, verify raw-byte SHA-256 hashes, publish the patch and test evidence at a new commit, and return a focused independent review packet. Include the four commit-pinned figures for visual inspection and clearly identify five-hole versus seven-hole evidence. Zero PBS submissions, zero live controller deployment, zero scheduler mutations and no automatic retries. Resume native execution consideration only after an independent review confirms closure of all blocking findings.",
+  "instruction": "Execute CBV2-G0-R1 offline only. Correct the eight identified review findings, run adversarial and genuine mocked controller integration tests, preserve every protected baseline, publish commit-pinned evidence and request independent review. Do not deploy the candidate or submit either G0 job.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The shared gate can accept incompletely authenticated numerical evidence, the refiner can silently replace missing committed history with zero, and the isolated G0 controller has not demonstrated an authenticated native Stage-1 terminal transition. Native phase-field output identity, constrained equilibrium and restart parity remain unverified.",
+    "expected_numerical_result": "An isolated CBV2-G0-R1 candidate that rejects all specified contradictory and incomplete evidence, preserves authentic committed history, distinguishes the seven-hole Case 4 geometry from the five-hole diagnostic, authenticates the complete Stage-1 terminal receipt before Stage-2 reservation, and passes the existing and new mocked integration regressions without consuming any PBS submission.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

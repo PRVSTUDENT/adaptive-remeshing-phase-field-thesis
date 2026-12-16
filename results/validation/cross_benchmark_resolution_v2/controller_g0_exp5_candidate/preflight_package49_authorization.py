@@ -56,7 +56,12 @@ RC03V4_CONTRACT_FILES = ['cb_exec_mode_v3.txt', 'cb_exec_mode_v3.sha256',
                          'cb_attempt_auth_v1.txt', 'cb_attempt_auth_v1.sha256']
 G0_EXP5_ADAPTER = 'mode1-exp-v5-g0-patch-v1'
 G0_EXP5_UEL_SHA = '457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D'
-G0_EXP5_DC_DAT_PATH = Path('/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/PK_EXP5_PATCH_EQ_Q1_DC.dat')
+G0_EXP5_DC_MANIFEST_SHA = '1FC8D3892774BD9CE36B06C2802E1172CB88F9668B842C17B3F34184D18C8C5A'
+G0_EXP5_SOLVE_MANIFEST_SHA = 'AB90BFFDBF85700067DBBA3495F45EA11B467D50085358A24BA68E708756AE0C'
+G0_EXP5_DC_PBS_SHA = '2D64B332B8026E604EC51901524C14BF39EB42E8D773570D4014782B95BD5605'
+G0_EXP5_SOLVE_PBS_SHA = '8AFFA70004D705F335EF53DF56B1051BCF522D3DE61934CACAA71EE15D3520EE'
+G0_EXP5_NOTIF_SHA = '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11'
+G0_EXP5_WATCHDOG_SHA = 'E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21'
 
 
 def rc03v4_stage1_preflight_binding(contract_id=RC03V4_STAGE1_CONTRACT_ID):
@@ -700,17 +705,59 @@ def check(payload):
         if batch.get('adapter') == G0_EXP5_ADAPTER:
             require(job['input'] in facts and facts.get('f42_mixed_uel_committed_obstacle_exp_v5.for', '').upper() == G0_EXP5_UEL_SHA,
                     'EXP_V5 G0 staged input or UEL mismatch')
+            require(facts.get('job_notifications.sh', '').upper() == G0_EXP5_NOTIF_SHA
+                    and facts.get('n2_execution_guard.py', '').upper() == G0_EXP5_WATCHDOG_SHA,
+                    'EXP_V5 G0 notification or watchdog script hash mismatch')
+            pbs_raw_sha = hashlib.sha256(pbs_path.read_bytes()).hexdigest().upper()
             if job.get('job_kind') == 'DATACHECK':
+                require(payload.get('manifest_sha256', '').upper() == G0_EXP5_DC_MANIFEST_SHA
+                        and pbs_raw_sha == G0_EXP5_DC_PBS_SHA,
+                        'EXP_V5 G0 Stage-1 DC manifest or PBS hash mismatch')
                 datachecks[job['id']] = {'status': 'BOOTSTRAP_READY', 'job_kind': 'DATACHECK', 'input_sha256': facts[job['input']], 'dat_sha256': None}
                 continue
-            dc_p = RUN / job['datacheck']
-            if not dc_p.is_file():
-                dc_p = G0_EXP5_DC_DAT_PATH
-            require(dc_p.is_file(), 'G0 Stage-1 DAT missing: ' + str(dc_p))
+            require(payload.get('manifest_sha256', '').upper() == G0_EXP5_SOLVE_MANIFEST_SHA
+                    and pbs_raw_sha == G0_EXP5_SOLVE_PBS_SHA,
+                    'EXP_V5 G0 Stage-2 SOLVE manifest or PBS hash mismatch')
+            rcpt_path = RUN / 'g0_stage1_terminal_receipt.json'
+            require(rcpt_path.is_file(), 'G0 Stage-2 missing authenticated g0_stage1_terminal_receipt.json (no blind DAT fallback)')
+            rcpt = json.loads(rcpt_path.read_text(encoding='utf-8'))
+            require(str(rcpt.get('manifest_sha256') or '').upper() == G0_EXP5_DC_MANIFEST_SHA
+                    and rcpt.get('exit_status') == 0 and rcpt.get('datacheck_complete') is True
+                    and re.fullmatch(r'\d+\.mmaster02', str(rcpt.get('pbs_job_id') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('dat_sha256') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('receipt_sha256') or '')),
+                    'G0 Stage-1 terminal receipt incomplete/invalid')
+            _rcpt_core = {
+                'contract_id': rcpt.get('contract_id'),
+                'manifest_sha256': str(rcpt.get('manifest_sha256') or '').upper(),
+                'reservation_id': rcpt.get('reservation_id'),
+                'pbs_job_id': rcpt.get('pbs_job_id'),
+                'job': rcpt.get('job'),
+                'deck_sha256': str(rcpt.get('deck_sha256') or '').upper(),
+                'uel_sha256': str(rcpt.get('uel_sha256') or '').upper(),
+                'exit_status': rcpt.get('exit_status'),
+                'datacheck_complete': rcpt.get('datacheck_complete'),
+                'dat_path': rcpt.get('dat_path'),
+                'dat_sha256': str(rcpt.get('dat_sha256') or '').upper(),
+                'notification_verified': bool(rcpt.get('notification_verified')),
+            }
+            _expected_rcpt_sha = hashlib.sha256(json.dumps(_rcpt_core, sort_keys=True, separators=(',', ':')).encode('utf-8')).hexdigest().upper()
+            require(str(rcpt['receipt_sha256']).upper() == _expected_rcpt_sha, 'G0 Stage-1 terminal receipt digest tampered/invalid')
+            dc_p = Path(str(rcpt.get('dat_path') or ''))
+            require(dc_p.is_file(), 'G0 Stage-1 DAT from terminal receipt missing: ' + str(dc_p))
             dc_bytes = dc_p.read_bytes()
+            dc_sha = hashlib.sha256(dc_bytes).hexdigest()
+            require(dc_sha.upper() == str(rcpt['dat_sha256']).upper(),
+                    'G0 Stage-1 DAT hash disagrees with authenticated terminal receipt')
             dc_txt = dc_bytes.decode(errors='replace')
             require('ANALYSIS DATACHECK COMPLETE' in dc_txt and '***ERROR' not in dc_txt, 'G0 Stage-1 datacheck incomplete/error')
-            datachecks[job['id']] = {'status': 'PASS', 'job_kind': 'SOLVE', 'input_sha256': facts[job['input']], 'dat_sha256': hashlib.sha256(dc_bytes).hexdigest()}
+            datachecks[job['id']] = {
+                'status': 'PASS',
+                'job_kind': 'SOLVE',
+                'input_sha256': facts[job['input']],
+                'dat_sha256': dc_sha,
+                'receipt_sha256': str(rcpt['receipt_sha256']),
+            }
             continue
         if is_rc03v4_stage1:
             validate_rc03v4_stage1_preflight(batch, payload, facts, pbs_text=text)

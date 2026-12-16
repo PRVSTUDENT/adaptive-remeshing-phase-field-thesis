@@ -70,7 +70,8 @@ def solve_g0_patch_reference(degraded: bool = True) -> Dict[str, Any]:
     top = {7, 8, 9}
     ref = refiner.refine_donor_space_conforming_2to1(
         c_nodes, c_quads, {}, {1, 2}, d_coarse, u_zero, d_coarse, gp_h,
-        top_nids=top, bottom_nids=bot, pin_nids={1}, slit_y=None,
+        top_nids=top, bottom_nids=bot, pin_nids={1},
+        elem_levels={eid: 0 for eid in c_quads}, slit_y=None,
     )
     nodes = ref["nodes"]
     quads = ref["quads"]
@@ -196,8 +197,13 @@ def main() -> None:
         "degraded_kinc1_reference": deg,
         "uncracked_d0_counter_reference": uncr,
         "degraded_to_uncracked_stiffness_ratio": ratio,
+        "uncracked_above_degraded_percent": 100.0 * (uncr["rf2_kN"] / deg["rf2_kN"] - 1.0),
         "acceptance_band_rf2_kN": [deg["rf2_kN"] * 0.99, deg["rf2_kN"] * 1.01],
-        "note": "Discriminates EXP_V5 (uses D_LB_N at KINC=1) from Defect-E uncracked KINC=1 stiffness (~+70% higher RF2).",
+        "note": (
+            "Prescribed-damage linear-elastic KINC=1 stiffness reference (not a full coupled nonlinear "
+            "phase-field reference). Discriminates EXP_V5 (uses D_LB_N at KINC=1) from Defect-E "
+            "uncracked KINC=1 stiffness (uncracked RF2 is approximately 100.05% higher than degraded RF2)."
+        ),
     }
     (V2_RES / "g0_patch_reference.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
