@@ -226,76 +226,277 @@ def _check_payload_provenance(issues, payload, ident, section, label):
                    "%s.%s disagrees with identity" % (label, hkey), section)
 
 
-def _derive_mesh_metadata(mesh_path):
-    """Independently inspect receiver mesh (.json or Abaqus .inp) for GP count & hanging equations."""
-    info = {"known": False, "gp_count": None, "expected_pair_ids": None,
-            "has_hanging_nodes": None, "hanging_equation_count": 0, "n_holes": None}
+def _reconstruct_physical_mesh_and_mpcs(mesh_path):
+    """G0-R09: Independently reconstruct physical U1/Q4 + U3/T3 GP inventory, geometric T-junctions,
+    expected hanging-node MPCs, and actual *EQUATION / JSON equation matches from raw mesh topology.
+    Rejects summary-only metadata (expected_pair_ids / n_quads / n_tris without connectivity).
+    """
+    info = {
+        "known": False,
+        "error": None,
+        "gp_count": 0,
+        "expected_pair_ids": [],
+        "has_hanging_nodes": False,
+        "hanging_equation_count": 0,
+        "expected_equations": set(),
+        "actual_equations": set(),
+        "mpc_errors": [],
+        "n_holes": None,
+    }
     if not mesh_path or not isinstance(mesh_path, str) or not os.path.isfile(mesh_path):
+        info["error"] = "missing receiver_mesh_artifact_path"
         return info
+
+    nodes = {}
+    quads = {}
+    tris = {}
+    top_nids = set()
+    bot_nids = set()
+    rp_nids = set()
+    parsed_eq_triplets = []
+    bad_eq_msgs = []
     low = mesh_path.lower()
+
     if low.endswith(".json"):
         try:
             with open(mesh_path, "r", encoding="utf-8") as fh:
                 m = json.load(fh)
-            if not isinstance(m, dict):
+            if not isinstance(m, dict) or not isinstance(m.get("nodes"), dict):
+                info["error"] = "mesh JSON must contain physical nodes dictionary (summary-only disallowed)"
                 return info
-            if isinstance(m.get("expected_pair_ids"), list):
-                ids = list(m["expected_pair_ids"])
-                info["expected_pair_ids"] = ids
-                info["gp_count"] = len(ids)
-                info["known"] = True
-            elif _is_strict_int(m.get("n_quads")) and _is_strict_int(m.get("n_tris")):
-                info["gp_count"] = 4 * m["n_quads"] + m["n_tris"]
-                info["known"] = True
-            elif isinstance(m.get("quads"), dict) and isinstance(m.get("tris"), dict):
-                info["gp_count"] = 4 * len(m["quads"]) + len(m["tris"])
-                info["known"] = True
-            if "hanging_ties" in m or "hanging_edge_ties" in m:
-                ht = m.get("hanging_edge_ties")
-                if not _is_strict_int(ht) and isinstance(m.get("hanging_ties"), list):
-                    ht = len(m["hanging_ties"])
-                if _is_strict_int(ht):
-                    info["hanging_equation_count"] = int(ht)
-                    info["has_hanging_nodes"] = (int(ht) > 0)
+            has_q = isinstance(m.get("quads"), dict)
+            has_t = isinstance(m.get("tris"), dict)
+            if not (has_q or has_t):
+                info["error"] = "mesh JSON must contain physical quads and/or tris connectivity"
+                return info
+            for k, xy in m["nodes"].items():
+                nodes[int(k)] = (float(xy[0]), float(xy[1]))
+            for k, c in (m.get("quads") or {}).items():
+                if len(c) != 4:
+                    info["error"] = "quad element %s does not have 4 nodes" % k
+                    return info
+                quads[int(k)] = [int(x) for x in c]
+            for k, c in (m.get("tris") or {}).items():
+                if len(c) != 3:
+                    info["error"] = "tri element %s does not have 3 nodes" % k
+                    return info
+                tris[int(k)] = [int(x) for x in c]
+            if isinstance(m.get("nsets"), dict):
+                top_nids = set(int(x) for x in (m["nsets"].get("N_TOP") or []))
+                bot_nids = set(int(x) for x in (m["nsets"].get("N_BOTTOM") or []))
+                rp_nids = set(int(x) for x in (m["nsets"].get("N_RP") or []))
+            if "equations" in m:
+                if not isinstance(m["equations"], list):
+                    bad_eq_msgs.append("mesh JSON equations must be a list")
+                else:
+                    for item in m["equations"]:
+                        if isinstance(item, dict):
+                            try:
+                                mid = int(item["mid"])
+                                a = int(item["a"])
+                                b = int(item["b"])
+                                dof = int(item["dof"])
+                                wm = float(item.get("w_mid", 1.0))
+                                wa = float(item.get("w_a", -0.5))
+                                wb = float(item.get("w_b", -0.5))
+                                parsed_eq_triplets.append((mid, dof, wm, a, dof, wa, b, dof, wb))
+                            except Exception as exc:
+                                bad_eq_msgs.append("malformed JSON equation %r: %r" % (item, exc))
+                        elif isinstance(item, (list, tuple)) and len(item) >= 4:
+                            mid, a, b, dof = int(item[0]), int(item[1]), int(item[2]), int(item[3])
+                            wm = float(item[4]) if len(item) > 4 else 1.0
+                            wa = float(item[5]) if len(item) > 5 else -0.5
+                            wb = float(item[6]) if len(item) > 6 else -0.5
+                            parsed_eq_triplets.append((mid, dof, wm, a, dof, wa, b, dof, wb))
+                        else:
+                            bad_eq_msgs.append("malformed JSON equation entry %r" % (item,))
             if _is_strict_int(m.get("n_holes")):
                 info["n_holes"] = int(m["n_holes"])
-        except Exception:
-            pass
+        except Exception as exc:
+            info["error"] = "mesh JSON parse failed: %r" % (exc,)
+            return info
     elif low.endswith(".inp"):
         try:
             with open(mesh_path, "r", encoding="utf-8", errors="replace") as fh:
                 lines = fh.readlines()
-            n_q, n_t, hang_eq = 0, 0, 0
+            sec = None
             cur_el = None
-            in_eq = False
+            cur_nset = None
+            eq_state = None
             for raw in lines:
                 s = raw.strip()
                 if not s or s.startswith("**"):
                     continue
                 if s.startswith("*"):
                     up = s.upper()
+                    sec = None
                     cur_el = None
-                    in_eq = up.startswith("*EQUATION")
-                    if up.startswith("*ELEMENT"):
+                    cur_nset = None
+                    eq_state = None
+                    if up.startswith("*NODE") and "OUTPUT" not in up and "PRINT" not in up:
+                        sec = "NODE"
+                    elif up.startswith("*ELEMENT") and "OUTPUT" not in up:
                         if "TYPE=U1" in up:
-                            cur_el = "Q4"
+                            sec, cur_el = "ELEM", "Q4"
                         elif "TYPE=U3" in up:
-                            cur_el = "T3"
+                            sec, cur_el = "ELEM", "T3"
+                    elif up.startswith("*NSET"):
+                        m_ns = re.search(r"NSET\s*=\s*([A-Za-z0-9_]+)", up)
+                        if m_ns and m_ns.group(1) in ("N_TOP", "N_BOTTOM", "N_RP"):
+                            sec, cur_nset = "NSET", m_ns.group(1)
+                    elif up.startswith("*EQUATION"):
+                        sec, eq_state = "EQ", {"nterms": None, "tokens": []}
                     continue
-                if cur_el == "Q4":
-                    n_q += 1
-                elif cur_el == "T3":
-                    n_t += 1
-                elif in_eq and "N_RP" not in s.upper() and s.strip() != "3" and len(s.split(",")) >= 6:
-                    # Physical 3-node hanging tie line: mid, dof, 1.0, a, dof, -0.5, b, dof, -0.5
-                    hang_eq += 1
-            if n_q + n_t > 0:
-                info["gp_count"] = 4 * n_q + n_t
-                info["known"] = True
-                info["hanging_equation_count"] = hang_eq
-                info["has_hanging_nodes"] = (hang_eq > 0)
-        except Exception:
-            pass
+                if sec == "NODE":
+                    parts = [p.strip() for p in s.split(",") if p.strip()]
+                    if len(parts) >= 3:
+                        nodes[int(parts[0])] = (float(parts[1]), float(parts[2]))
+                elif sec == "ELEM":
+                    parts = [int(p.strip()) for p in s.split(",") if p.strip()]
+                    if cur_el == "Q4" and len(parts) == 5:
+                        quads[parts[0]] = parts[1:]
+                    elif cur_el == "T3" and len(parts) == 4:
+                        tris[parts[0]] = parts[1:]
+                elif sec == "NSET":
+                    for p in s.split(","):
+                        ps = p.strip()
+                        if ps and ps.lstrip("-").isdigit():
+                            if cur_nset == "N_TOP":
+                                top_nids.add(int(ps))
+                            elif cur_nset == "N_BOTTOM":
+                                bot_nids.add(int(ps))
+                            elif cur_nset == "N_RP":
+                                rp_nids.add(int(ps))
+                elif sec == "EQ" and eq_state is not None:
+                    parts = [p.strip() for p in s.split(",") if p.strip()]
+                    if eq_state["nterms"] is None:
+                        eq_state["nterms"] = int(parts[0])
+                    else:
+                        eq_state["tokens"].extend(parts)
+                        if len(eq_state["tokens"]) >= 3 * eq_state["nterms"]:
+                            nt = eq_state["nterms"]
+                            toks = eq_state["tokens"]
+                            if nt == 2:
+                                n0, n1 = int(toks[0]), int(toks[3])
+                                if (n0 in rp_nids) or (n1 in rp_nids) or (999999 in (n0, n1)):
+                                    pass  # Rigid bar tie to RP node (excluded from hanging-node MPCs)
+                                else:
+                                    bad_eq_msgs.append("unexpected 2-term non-RP equation %r" % (toks,))
+                            elif nt == 3:
+                                parsed_eq_triplets.append((
+                                    int(toks[0]), int(toks[1]), float(toks[2]),
+                                    int(toks[3]), int(toks[4]), float(toks[5]),
+                                    int(toks[6]), int(toks[7]), float(toks[8]),
+                                ))
+                            else:
+                                bad_eq_msgs.append("unsupported %d-term physical equation" % nt)
+        except Exception as exc:
+            info["error"] = "mesh INP parse failed: %r" % (exc,)
+            return info
+    else:
+        info["error"] = "unsupported receiver_mesh_artifact_path extension (require physical .inp or .json mesh)"
+        return info
+
+    all_e = dict(quads)
+    all_e.update(tris)
+    if not all_e or not nodes:
+        info["error"] = "receiver mesh contains no physical U1/Q4 or U3/T3 elements or nodes"
+        return info
+
+    # Exclude RP / unreferenced nodes explicitly
+    elem_verts = set()
+    for eid, conn in all_e.items():
+        for n in conn:
+            if n not in nodes:
+                info["error"] = "element %s references missing node %s" % (eid, n)
+                return info
+            elem_verts.add(n)
+
+    if not top_nids and elem_verts:
+        max_y = max(nodes[n][1] for n in elem_verts)
+        top_nids = {n for n in elem_verts if abs(nodes[n][1] - max_y) <= 1e-7}
+    if not bot_nids and elem_verts:
+        min_y = min(nodes[n][1] for n in elem_verts)
+        bot_nids = {n for n in elem_verts if abs(nodes[n][1] - min_y) <= 1e-7}
+
+    # Exact material-point IDs reconstructed from physical elements + registered Gauss rule
+    exp_ids = ["e%d_gp%d" % (eid, k) for eid in sorted(quads) for k in range(1, 5)]
+    exp_ids.extend("e%d_gp1" % eid for eid in sorted(tris))
+    info["expected_pair_ids"] = exp_ids
+    info["gp_count"] = len(exp_ids)
+
+    # Geometric T-junction detection on physical edges (excluding RP/unreferenced nodes)
+    edge_to_elems = {}
+    for eid, conn in all_e.items():
+        nv = len(conn)
+        for i in range(nv):
+            a, b = conn[i], conn[(i + 1) % nv]
+            ek = (a, b) if a < b else (b, a)
+            edge_to_elems.setdefault(ek, []).append(eid)
+
+    expected_eqs = set()
+    for (ea, eb), inc in sorted(edge_to_elems.items()):
+        if len(inc) != 1:
+            continue
+        x1, y1 = nodes[ea]
+        x2, y2 = nodes[eb]
+        dx, dy = x2 - x1, y2 - y1
+        l2 = dx * dx + dy * dy
+        if l2 <= 0.0:
+            bad_eq_msgs.append("zero-length edge (%d, %d)" % (ea, eb))
+            continue
+        seg_l = math.sqrt(l2)
+        minx, maxx = (x1, x2) if x1 < x2 else (x2, x1)
+        miny, maxy = (y1, y2) if y1 < y2 else (y2, y1)
+        pad = 1e-7 * max(1.0, seg_l)
+        for mid in sorted(elem_verts):
+            if mid == ea or mid == eb:
+                continue
+            px, py = nodes[mid]
+            if px < minx - pad or px > maxx + pad or py < miny - pad or py > maxy + pad:
+                continue
+            cross = abs(dx * (py - y1) - dy * (px - x1))
+            if cross <= 1e-9 * seg_l:
+                t = ((px - x1) * dx + (py - y1) * dy) / l2
+                if 1e-4 < t < 1.0 - 1e-4:
+                    if abs(t - 0.5) > 1e-4:
+                        bad_eq_msgs.append("non-2:1 T-junction midpoint node %d at t=%.6g on (%d, %d)" % (mid, t, ea, eb))
+                    if mid in top_nids and ea in top_nids and eb in top_nids:
+                        dofs = (3,)
+                    elif mid in bot_nids and ea in bot_nids and eb in bot_nids:
+                        dofs = (1, 3)
+                    else:
+                        dofs = (1, 2, 3)
+                    for d in dofs:
+                        expected_eqs.add((mid, ea, eb, d))
+
+    actual_eqs = set()
+    seen_eq_keys = set()
+    for (mid, dm, wm, a, da, wa, b, db, wb) in parsed_eq_triplets:
+        if dm != da or dm != db or dm not in (1, 2, 3):
+            bad_eq_msgs.append("equation DOF mismatch (%d: %d,%d,%d)" % (mid, dm, da, db))
+            continue
+        if (mid, dm) in seen_eq_keys:
+            bad_eq_msgs.append("duplicate hanging equation for node %d dof %d" % (mid, dm))
+            continue
+        seen_eq_keys.add((mid, dm))
+        if abs(wm) < 1e-12 or abs((wa / wm) + 0.5) > 1e-9 or abs((wb / wm) + 0.5) > 1e-9:
+            bad_eq_msgs.append("wrong hanging equation weights for node %d dof %d: (%.6g, %.6g, %.6g)" % (mid, dm, wm, wa, wb))
+            continue
+        ea, eb = (a, b) if a < b else (b, a)
+        actual_eqs.add((mid, ea, eb, dm))
+
+    if expected_eqs != actual_eqs:
+        missing_eq = sorted(expected_eqs - actual_eqs)
+        extra_eq = sorted(actual_eqs - expected_eqs)
+        bad_eq_msgs.append("MPC inventory mismatch (missing=%r, extra=%r)" % (missing_eq[:6], extra_eq[:6]))
+
+    info["expected_equations"] = expected_eqs
+    info["actual_equations"] = actual_eqs
+    info["hanging_equation_count"] = len(expected_eqs)
+    info["has_hanging_nodes"] = (len(expected_eqs) > 0)
+    info["mpc_errors"] = bad_eq_msgs
+    info["known"] = True
     return info
 
 
@@ -430,9 +631,9 @@ def evaluate_shared_acceptance_gate_v2_resolved(
                 _issue(issues, "IRREVERSIBILITY_BUDGET_EXCEEDED",
                        "combined error budget %.3e > %.3e" % (btot, DAMAGE_TOLERANCE), "damage_field")
 
-        # CBV2-BLOCK-03 / G0-R02: strict independently reconstructed material-point inventory
+        # CBV2-BLOCK-03 / G0-R02 / G0-R09: independently reconstructed physical element-GP inventory
         pw = df.get("pointwise")
-        mesh_meta = _derive_mesh_metadata(ident.get("receiver_mesh_artifact_path"))
+        mesh_meta = _reconstruct_physical_mesh_and_mpcs(ident.get("receiver_mesh_artifact_path"))
         if not isinstance(pw, dict):
             _issue(issues, "MISSING_EVIDENCE", "damage_field.pointwise missing", "damage_field")
         else:
@@ -441,13 +642,6 @@ def evaluate_shared_acceptance_gate_v2_resolved(
             min_dd = pw.get("min_delta_d")
             n_expected = pw.get("n_pairs")
             exp_mesh_pairs = pw.get("expected_mesh_pair_count")
-            inv_payload = None
-            if pw.get("inventory_artifact_path") is not None or pw.get("inventory_sha256") is not None:
-                inv_payload = _load_required_json_artifact(
-                    issues, pw.get("inventory_sha256"), pw.get("inventory_artifact_path"),
-                    "damage_field", "damage_field.pointwise.inventory"
-                )
-                _check_payload_provenance(issues, inv_payload, ident, "damage_field", "pointwise.inventory")
 
             if not isinstance(pairs, list) or not pairs:
                 _issue(issues, "MISSING_EVIDENCE", "pointwise per-pair evidence missing", "damage_field")
@@ -462,22 +656,14 @@ def evaluate_shared_acceptance_gate_v2_resolved(
                        "pointwise pairs=%d n_pairs=%r expected_mesh_pair_count=%r mismatch"
                        % (len(pairs or []), n_expected, exp_mesh_pairs), "damage_field")
 
-            if inv_payload is not None:
-                if not isinstance(inv_payload.get("expected_pair_ids"), list) or not inv_payload["expected_pair_ids"]:
-                    _issue(issues, "MISSING_EVIDENCE", "pointwise inventory artifact missing expected_pair_ids", "damage_field")
-                elif _is_strict_int(exp_mesh_pairs) and len(inv_payload["expected_pair_ids"]) != exp_mesh_pairs:
-                    _issue(issues, "POINTWISE_INVENTORY_MISMATCH",
-                           "inventory artifact count=%d disagrees with expected_mesh_pair_count=%d"
-                           % (len(inv_payload["expected_pair_ids"]), exp_mesh_pairs), "damage_field")
-            elif mesh_meta["known"]:
-                if _is_strict_int(exp_mesh_pairs) and mesh_meta["gp_count"] != exp_mesh_pairs:
-                    _issue(issues, "POINTWISE_INVENTORY_MISMATCH",
-                           "mesh-derived GP count=%d disagrees with claimed expected_mesh_pair_count=%d"
-                           % (mesh_meta["gp_count"], exp_mesh_pairs), "damage_field")
-            else:
+            if not mesh_meta["known"]:
                 _issue(issues, "UNAUTHENTICATED_EVIDENCE",
-                       "cannot independently reconstruct material-point inventory from receiver_mesh_artifact_path or inventory artifact",
-                       "damage_field")
+                       "G0-R09: cannot reconstruct physical GP inventory from receiver_mesh_artifact_path (%s)"
+                       % (mesh_meta.get("error"),), "damage_field")
+            elif _is_strict_int(exp_mesh_pairs) and mesh_meta["gp_count"] != exp_mesh_pairs:
+                _issue(issues, "POINTWISE_INVENTORY_MISMATCH",
+                       "G0-R09: physical mesh GP count=%d disagrees with claimed expected_mesh_pair_count=%d"
+                       % (mesh_meta["gp_count"], exp_mesh_pairs), "damage_field")
 
             recomputed = []
             seen_ids = set()
@@ -515,14 +701,12 @@ def evaluate_shared_acceptance_gate_v2_resolved(
                         _issue(issues, "POINTWISE_INVENTORY_MISMATCH",
                                "pair inventory mismatch: missing=%d extra=%d"
                                % (len(missing_ids), len(extra_ids)), "damage_field")
-                    if inv_payload is not None and isinstance(inv_payload.get("expected_pair_ids"), list):
-                        if set(inv_payload["expected_pair_ids"]) != seen_ids:
+                    if mesh_meta["known"]:
+                        mesh_id_set = set(mesh_meta["expected_pair_ids"])
+                        if seen_ids != mesh_id_set or exp_set != mesh_id_set:
                             _issue(issues, "POINTWISE_INVENTORY_MISMATCH",
-                                   "pairs disagree with authenticated inventory artifact", "damage_field")
-                    elif mesh_meta.get("expected_pair_ids") is not None:
-                        if set(mesh_meta["expected_pair_ids"]) != seen_ids:
-                            _issue(issues, "POINTWISE_INVENTORY_MISMATCH",
-                                   "pairs disagree with authenticated mesh expected_pair_ids", "damage_field")
+                                   "G0-R09: pair identities disagree with physical U1/Q4+U3/T3 mesh inventory",
+                                   "damage_field")
 
                 if bad_pair:
                     if not any(i["category"] in ("MISSING_EVIDENCE", "DUPLICATE_PAIR_ID") and i.get("section") == "damage_field" for i in issues):
@@ -785,9 +969,9 @@ def _evaluate_section6_extensions(record, ident, issues, checks, required):
                 _require_json_field(issues, ht_payload, "min_delta_h", float(mdh), "history_transfer", "history_transfer")
             checks["history_transfer"] = ht
 
-    # CBV2-BLOCK-01 / G0-R01: finite NON-NEGATIVE residuals + full artifact authentication + derived hanging nodes
+    # CBV2-BLOCK-01 / G0-R01 / G0-R09: residuals + full authentication + geometric T-junction MPC verification
     eq = record.get("equilibrium")
-    mesh_meta_eq = _derive_mesh_metadata((ident or {}).get("receiver_mesh_artifact_path"))
+    mesh_meta_eq = _reconstruct_physical_mesh_and_mpcs((ident or {}).get("receiver_mesh_artifact_path"))
     if eq is not None or required:
         if not isinstance(eq, dict):
             _issue(issues, "MISSING_EVIDENCE", "equilibrium missing/invalid", "equilibrium")
@@ -815,19 +999,23 @@ def _evaluate_section6_extensions(record, ident, issues, checks, required):
                 _issue(issues, "EQUILIBRIUM_GATE_FAIL", "equilibrium.has_hanging_nodes is mandatory bool", "equilibrium")
                 ok = False
             else:
-                if mesh_meta_eq.get("has_hanging_nodes") is True and not has_hanging:
-                    _issue(issues, "EQUILIBRIUM_GATE_FAIL",
-                           "equilibrium.has_hanging_nodes=false contradicts authenticated mesh hanging equations", "equilibrium")
+                if not mesh_meta_eq["known"]:
+                    _issue(issues, "UNAUTHENTICATED_EVIDENCE",
+                           "G0-R09: cannot verify geometric hanging nodes without physical mesh", "equilibrium")
                     ok = False
-                if isinstance(eq_payload, dict) and _is_strict_int(eq_payload.get("hanging_equation_count")):
-                    if eq_payload["hanging_equation_count"] > 0 and not has_hanging:
-                        _issue(issues, "EQUILIBRIUM_GATE_FAIL",
-                               "equilibrium.has_hanging_nodes=false contradicts payload hanging_equation_count>0", "equilibrium")
+                else:
+                    for m_err in mesh_meta_eq.get("mpc_errors", []):
+                        _issue(issues, "EQUILIBRIUM_GATE_FAIL", "G0-R09: " + m_err, "equilibrium")
                         ok = False
-                    if mesh_meta_eq.get("has_hanging_nodes") is not None and eq_payload["hanging_equation_count"] != mesh_meta_eq["hanging_equation_count"]:
-                        _issue(issues, "PAYLOAD_MISMATCH",
-                               "eq payload hanging_equation_count=%d != mesh=%d"
-                               % (eq_payload["hanging_equation_count"], mesh_meta_eq["hanging_equation_count"]), "equilibrium")
+                    if mesh_meta_eq["has_hanging_nodes"] and not has_hanging:
+                        _issue(issues, "EQUILIBRIUM_GATE_FAIL",
+                               "G0-R09: equilibrium.has_hanging_nodes=false contradicts geometric T-junctions in physical mesh", "equilibrium")
+                        ok = False
+                    if isinstance(eq_payload, dict) and _is_strict_int(eq_payload.get("hanging_equation_count")):
+                        if eq_payload["hanging_equation_count"] != mesh_meta_eq["hanging_equation_count"]:
+                            _issue(issues, "PAYLOAD_MISMATCH",
+                                   "eq payload hanging_equation_count=%d != geometric expected %d"
+                                   % (eq_payload["hanging_equation_count"], mesh_meta_eq["hanging_equation_count"]), "equilibrium")
                 if has_hanging:
                     ok = _check_nonneg_residual(issues, eq, "mpc_kinematic_inf", MPC_KINEMATIC_MAX) and ok
                     if _is_finite_number(eq.get("mpc_kinematic_inf")):

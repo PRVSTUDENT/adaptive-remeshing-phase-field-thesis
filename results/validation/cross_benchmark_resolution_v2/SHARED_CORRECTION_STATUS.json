@@ -1,11 +1,12 @@
 {
   "schema": "METHOD_C_CROSS_BENCHMARK_SHARED_CORRECTION_STATUS_V2",
-  "created_utc": "2026-12-16T11:40:00Z",
+  "created_utc": "2026-12-16T11:52:00Z",
   "master_goal": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
   "master_goal_status": "OPEN",
   "reconciled_reviews": [
     "HND-C22R-CROSSBENCH-V2-20261216-001 (REJECT / DIAGNOSE -> CBV2-BLOCK-01..10 & GAP-11 closed)",
-    "HND-C22R-G0EXP5-20261216-001 (REJECT / DIAGNOSE; approved mathematical Q4/T3 prolongation formulation -> CBV2-G0-R1 closing G0-R01..R08)"
+    "HND-C22R-G0EXP5-20261216-001 (REJECT / DIAGNOSE; approved Q4/T3 prolongation -> CBV2-G0-R1 closing G0-R01..R08)",
+    "HND-C22R-G0EXP5-20261216-002 (REJECT / DIAGNOSE; approved mathematical FIX-13 & G0 experiment design -> CBV2-G0-R2 closing G0-R09 & G0-R10)"
   ],
   "preserved_identities": {
     "b45k_running_job": "1429182.mmaster02",
@@ -36,14 +37,14 @@
   "lane_b_shared_gate_and_fix13": {
     "shared_acceptance_gate_v2_resolved": {
       "path": "results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
-      "sha256": "8C136D1B3216773F6B785A180F0AD510E5F75B47BB3717B217AA6CD252A5B05C",
+      "sha256": "982E27E490EF6FD34B373A47B0445DB570ED85252DCA34CD402D3ECF618BA4B9",
+      "mesh_inventory_examples_path": "results/validation/cross_benchmark_resolution_v2/G0_R09_MESH_INVENTORY_EXAMPLES.json",
+      "mesh_inventory_examples_sha256": "F79CB89C8B7B6DD581A0807D3035CAC6A7EB53FB2B03ADA67A067F44B71FCFB9",
       "closed_gaps": [
-        "D1-F01..F10", "SEC6-R05..R12", "CBV2-BLOCK-01..05",
-        "G0-R01 (mandatory typed provenance on all payloads, all 4+1 equilibrium residuals authenticated, bool/string rejection, mesh-derived hanging nodes)",
-        "G0-R02 (independent mesh/inventory GP reconstruction, mandatory expected_pair_ids & irreversibility_budget, full restart/causal/connectivity cross-checking)",
-        "G0-R03 (separated CASE4_FIVEHOLE_DIAGNOSTIC 5-hole 4-ligament from canonical CASE4 seven-hole n_holes=7 boundary-to-boundary ligament_graph, blocking 5-hole B4F87114 under Case 4)"
+        "D1-F01..F10", "SEC6-R05..R12", "CBV2-BLOCK-01..05", "G0-R01..R03",
+        "G0-R09 (independent physical U1/Q4+U3/T3 GP ID reconstruction & geometric T-junction MPC verification excluding RP/vis overlays)"
       ],
-      "offline_status": "CLOSED_G0_R01_R02_R03_PASS_OFFLINE"
+      "offline_status": "CLOSED_G0_R09_PASS_OFFLINE"
     },
     "donor_space_refiner_v2": {
       "path": "results/validation/cross_benchmark_resolution_v2/donor_space_refiner_v2.py",
@@ -71,20 +72,19 @@
     },
     "g0_measurement_and_acceptance_contract": {
       "json_path": "results/validation/cross_benchmark_resolution_v2/G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.json",
-      "json_sha256": "32AB1D93D4CAC1E97423CF81F07F1F3A847A2FA3E064EF0105080BE13431DDBF",
+      "json_sha256": "7D2653EEBCB4F9A0CEDF760180AFE54495C87AB8E8192F6859E109FCDEE7DB59",
       "md_path": "results/validation/cross_benchmark_resolution_v2/G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.md",
-      "md_sha256": "3B9B928BFB0DECFF865927A357623E252A63D54C0DC576806442F9F575067E95"
+      "md_sha256": "CBBC66E46CEBC40F320118F3659B99DC0C2B8DAF62FCAFF0786EB1013C2E5F69"
     },
     "isolated_controller_g0_exp5_candidate": {
       "dir": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate",
       "deployed_to_live_scripts_hpc": false,
       "closed_gaps": [
-        "G0-R05 (real record_g0_stage1_outcome API & CLI + canonical Stage-1 receipt digest binding in trust root and gate)",
-        "G0-R06 (Submit-Mode1Batch.ps1 wired $g0Exp5Pred routing + PS trust verification + real mocked PS1 execution tests)",
-        "G0-R07 (pinned exact DC/SOLVE manifest, PBS, sidecar, notification & watchdog hashes + obstacle content check; removed G0_EXP5_DC_DAT_PATH blind fallback)"
+        "G0-R05..R07",
+        "G0-R10 (bound record_g0_stage1_terminal_outcome to MODE1_BATCH_SUBMISSIONS.json + scheduler terminal qstat -xf record + watchdog exec_record + DAT origin + notification payload; overwrite/replay prohibited)"
       ],
       "candidate_summary_path": "results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/CANDIDATE_SUMMARY.json",
-      "candidate_summary_sha256": "257E1F3B11008265D977D575C63752AE652E39920A92202D48FAAC6949A3D28D"
+      "candidate_summary_sha256": "DD5E6135DCD2AE539D3FE5A7FD2D2F74A884C8A517842A4F61B88C7309BE4658"
     }
   }
 }

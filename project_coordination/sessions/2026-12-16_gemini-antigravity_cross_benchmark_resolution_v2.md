@@ -35,7 +35,12 @@
 - Closed `G0-R01..R03` in `shared_acceptance_gate_v2_resolved.py` (`8C136D1B...`), `G0-R04` in `donor_space_refiner_v2.py` (`FB4BA34B...`), `G0-R05..R07` in isolated `controller_g0_exp5_candidate/` (`CANDIDATE_SUMMARY.json` `257E1F3B...`, genuine `record_g0_stage1_outcome` + mocked `Submit-Mode1Batch.ps1` end-to-end tests), and `G0-R08` in `g0_patch_reference.json` (`852AA252...`, `+100.05%` annotation fix) + `G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.json/.md` + updated `fig02_..._review.png` (`Five-Hole Diagnostic Specimen (not 7-hole)`).
 - Full regression re-run after final code/JSON/figure edits: **`29 passed, 2 subtests passed in 122.02s`** (`0 failed, 0 skipped`, `0` PBS submitted).
 
-## 5. Next Steps
-1. Commit and push governed `CBV2-G0-R1` offline closure (`origin agy/gap-f1640-10-r1-implementation`).
-2. Dispatch focused Gate `G0` independent review (`HND-C22R-G0EXP5-20261216-002`) via `Invoke-ChatGPTBridge.ps1` (`P0/P1/P2` deferred).
-3. Upon approval, deploy approved candidate files to `scripts/hpc/`, run `-VerifyOnly`, and execute `PK_EXP5_PATCH_EQ_Q1_DC` via `Invoke-Mode1Execution.ps1`.
+## 5. `CBV2-G0-R2` Offline Closure After `HND-C22R-G0EXP5-20261216-002` (`REJECT / DIAGNOSE`)
+- Archived validated reply `HND-C22R-G0EXP5-20261216-002.validated-inner.json` (approving mathematical `FIX-13` prolongation + `G0` experiment design; specifying `G0-R09` & `G0-R10`). Preserved `1429182` (`walltime=01:56:07`), `1429183`, `CE8D5EDC`, `EXP_V4`, `EXP_V5`, `scripts/hpc/*`.
+- Closed `G0-R09` in `shared_acceptance_gate_v2_resolved.py` (`982E27E4...`) + `G0_R09_MESH_INVENTORY_EXAMPLES.json` (`F79CB89C...`): physical Q4/T3 GP ID reconstruction (`40` GPs, `6` MPCs on real `PK_EXP5_PATCH_EQ_Q1.inp`) + geometric T-junction MPC verification + all 7 adversarial tests.
+- Closed `G0-R10` in isolated `controller_g0_exp5_candidate/` (`CANDIDATE_SUMMARY.json` `DD5E6135...`, `37ACD34C`, `EC243300`, `41DCCFD7`, `1BE821A7`): bound `record_g0_stage1_terminal_outcome` to `MODE1_BATCH_SUBMISSIONS.json` + scheduler terminal JSON + watchdog `exec_record` + DAT heading + notification payload + overwrite prohibition; updated `G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT` (`12`/`17` midnodes).
+- Full regression re-run after final edits: **`29 passed, 2 subtests passed in 115.38s`** (`0 failed, 0 skipped`, `0` PBS submitted).
+
+## 6. Next Steps
+1. Commit and push `CBV2-G0-R2` (`origin agy/gap-f1640-10-r1-implementation`) and dispatch focused review `HND-C22R-G0EXP5-20261216-003` (`G0-R09/G0-R10`, offline qualification, controller deployment, and conditional `G0` DC -> SOLVE).
+2. Upon approval, deploy approved candidate files to `scripts/hpc/`, run `-VerifyOnly`, and execute `PK_EXP5_PATCH_EQ_Q1_DC` via `Invoke-Mode1Execution.ps1`.

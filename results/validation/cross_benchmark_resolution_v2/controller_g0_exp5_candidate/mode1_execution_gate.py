@@ -1532,7 +1532,7 @@ def dependency_error(batch,key,job,root=ROOT,proof=None,record=None):
         return None
     if batch.get('adapter') == G0_EXP5_ADAPTER:
         try:
-            g0exp5.assert_g0_dependency_ready(batch, read_ledger(root), proof=proof)
+            g0exp5.assert_g0_dependency_ready(batch, read_ledger(root), proof=proof, root=root)
         except (ValueError, KeyError, TypeError) as error:
             return 'EXP_V5 G0 dependency/reservation invalid: ' + str(error)
         return None
@@ -1670,17 +1670,30 @@ def reserve(command,root=ROOT):
         raise ValueError('No matching technically qualified manifest; run Invoke-Mode1Execution.ps1')
 
 
-def record_g0_stage1_outcome(manifest_path, pbs_job_id, exit_status, dat_path, notification_evidence_path=None, receipt_out_path=None, root=ROOT):
+def record_g0_stage1_outcome(
+    manifest_path,
+    pbs_job_id,
+    exit_status,
+    dat_path,
+    scheduler_terminal_path,
+    exec_record_path,
+    notification_evidence_path,
+    receipt_out_path=None,
+    root=ROOT,
+):
     """Genuine controller API recording & authenticating Stage-1 G0 terminal outcome."""
     with locked(root):
         data = read_ledger(root)
         rec = g0exp5.record_g0_stage1_terminal_outcome(
             data,
+            root=Path(root),
             manifest_path=Path(manifest_path),
             pbs_job_id=pbs_job_id,
             exit_status=exit_status,
             dat_path=Path(dat_path),
-            notification_evidence_path=Path(notification_evidence_path) if notification_evidence_path else None,
+            scheduler_terminal_path=Path(scheduler_terminal_path),
+            exec_record_path=Path(exec_record_path),
+            notification_evidence_path=Path(notification_evidence_path),
             receipt_out_path=Path(receipt_out_path) if receipt_out_path else None,
         )
         save_ledger(data, root)
@@ -1704,7 +1717,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--prepare',action='store_true');parser.add_argument('--command64');parser.add_argument('--status')
     parser.add_argument('--record-g0-stage1-outcome',action='store_true')
     parser.add_argument('--g0-manifest');parser.add_argument('--g0-pbs-job-id');parser.add_argument('--g0-exit-status',type=int)
-    parser.add_argument('--g0-dat-path');parser.add_argument('--g0-notification-evidence');parser.add_argument('--g0-receipt-out')
+    parser.add_argument('--g0-dat-path');parser.add_argument('--g0-scheduler-terminal');parser.add_argument('--g0-exec-record');parser.add_argument('--g0-notification-evidence');parser.add_argument('--g0-receipt-out')
     args=parser.parse_args()
     try:
         if args.prepare:
@@ -1718,7 +1731,8 @@ def main():
         elif args.record_g0_stage1_outcome:
             rec = record_g0_stage1_outcome(
                 args.g0_manifest, args.g0_pbs_job_id, args.g0_exit_status,
-                args.g0_dat_path, args.g0_notification_evidence, args.g0_receipt_out, root=ROOT
+                args.g0_dat_path, args.g0_scheduler_terminal, args.g0_exec_record,
+                args.g0_notification_evidence, args.g0_receipt_out, root=ROOT
             )
             print(json.dumps({'recorded': True, 'receipt_sha256': rec['receipt_sha256'], 'dat_sha256': rec['dat_sha256']}))
         elif args.status:print(json.dumps(status(args.status)))

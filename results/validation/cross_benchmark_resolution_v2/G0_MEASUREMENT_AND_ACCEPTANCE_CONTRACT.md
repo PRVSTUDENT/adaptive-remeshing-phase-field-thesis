@@ -11,6 +11,6 @@
    - **Restart Classification**: `*RESTART, WRITE, FREQUENCY=1` provides restart files; actual restart parity remains `UNVERIFIED` until a dedicated uninterrupted-vs-restarted parity run executes.
 
 3. **Independent Audits & Preserved Tolerances**:
-   - **6 Hanging-Node `*EQUATION`s**: Verify `|phi_mid - 0.5*(phi_a + phi_b)| <= 1e-12` on nodes `6` (`4,8`) and `11` (`10,14`) across DOFs `1, 2, 3`.
+   - **6 Hanging-Node `*EQUATION`s**: Verify `|phi_mid - 0.5*(phi_a + phi_b)| <= 1e-12` on nodes `12` (`4,5`) and `17` (`5,6`) across DOFs `1, 2, 3`.
    - **Bounds & Irreversibility**: Verify `-1e-7 <= d <= 1+1e-7`, `d - D_LB_N >= -1e-7`, and `min(d_k - d_{k-1}) >= -1e-7` over all accepted increments.
    - **Residuals**: Report mechanical (`1e-7 kN` shared native gate; distinct from `1e-10 kN` Case 3 offline solver reference), constrained phase stationarity (`<= 1e-6 kN*mm`), and energy balance (`<= 1e-7 kN*mm`) separately.

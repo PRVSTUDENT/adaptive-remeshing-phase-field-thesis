@@ -723,22 +723,36 @@ def check(payload):
             rcpt = json.loads(rcpt_path.read_text(encoding='utf-8'))
             require(str(rcpt.get('manifest_sha256') or '').upper() == G0_EXP5_DC_MANIFEST_SHA
                     and rcpt.get('exit_status') == 0 and rcpt.get('datacheck_complete') is True
+                    and rcpt.get('submission_receipt_verified') is True
+                    and rcpt.get('scheduler_terminal_verified') is True
+                    and rcpt.get('notification_verified') is True
                     and re.fullmatch(r'\d+\.mmaster02', str(rcpt.get('pbs_job_id') or ''))
                     and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('dat_sha256') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('exec_record_sha256') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('scheduler_terminal_sha256') or ''))
+                    and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('notification_evidence_sha256') or ''))
                     and re.fullmatch(r'[0-9A-Fa-f]{64}', str(rcpt.get('receipt_sha256') or '')),
-                    'G0 Stage-1 terminal receipt incomplete/invalid')
+                    'G0 Stage-1 terminal receipt incomplete/unauthenticated')
             _rcpt_core = {
                 'contract_id': rcpt.get('contract_id'),
                 'manifest_sha256': str(rcpt.get('manifest_sha256') or '').upper(),
                 'reservation_id': rcpt.get('reservation_id'),
+                'controller_res_id': rcpt.get('controller_res_id'),
                 'pbs_job_id': rcpt.get('pbs_job_id'),
                 'job': rcpt.get('job'),
+                'command_sha256': str(rcpt.get('command_sha256') or '').upper(),
+                'run_dir': rcpt.get('run_dir'),
                 'deck_sha256': str(rcpt.get('deck_sha256') or '').upper(),
                 'uel_sha256': str(rcpt.get('uel_sha256') or '').upper(),
                 'exit_status': rcpt.get('exit_status'),
                 'datacheck_complete': rcpt.get('datacheck_complete'),
                 'dat_path': rcpt.get('dat_path'),
                 'dat_sha256': str(rcpt.get('dat_sha256') or '').upper(),
+                'exec_record_sha256': str(rcpt.get('exec_record_sha256') or '').upper(),
+                'scheduler_terminal_sha256': str(rcpt.get('scheduler_terminal_sha256') or '').upper(),
+                'notification_evidence_sha256': str(rcpt.get('notification_evidence_sha256') or '').upper(),
+                'submission_receipt_verified': bool(rcpt.get('submission_receipt_verified')),
+                'scheduler_terminal_verified': bool(rcpt.get('scheduler_terminal_verified')),
                 'notification_verified': bool(rcpt.get('notification_verified')),
             }
             _expected_rcpt_sha = hashlib.sha256(json.dumps(_rcpt_core, sort_keys=True, separators=(',', ':')).encode('utf-8')).hexdigest().upper()
@@ -750,7 +764,9 @@ def check(payload):
             require(dc_sha.upper() == str(rcpt['dat_sha256']).upper(),
                     'G0 Stage-1 DAT hash disagrees with authenticated terminal receipt')
             dc_txt = dc_bytes.decode(errors='replace')
-            require('ANALYSIS DATACHECK COMPLETE' in dc_txt and '***ERROR' not in dc_txt, 'G0 Stage-1 datacheck incomplete/error')
+            require('ANALYSIS DATACHECK COMPLETE' in dc_txt and '***ERROR' not in dc_txt
+                    and 'EXP_V5 Method C PK_EXP5_PATCH_EQ_Q1' in dc_txt,
+                    'G0 Stage-1 datacheck incomplete, error, or foreign DAT')
             datachecks[job['id']] = {
                 'status': 'PASS',
                 'job_kind': 'SOLVE',

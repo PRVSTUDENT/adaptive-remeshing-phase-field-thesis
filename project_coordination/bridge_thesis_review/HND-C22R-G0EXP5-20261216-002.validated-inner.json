@@ -1,0 +1,254 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-G0EXP5-20261216-002",
+  "task_id": "METHOD_C_CROSS_BENCHMARK_CBV2_G0_R1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "a2e15137e3d615762006cfec0806605e5e16017b",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "The pinned commit exists and demonstrates substantial corrective progress. The prescribed-damage G0 reference and its measurement contract are scientifically appropriate for the intended diagnostic. However, two remaining implementation defects prevent unconditional qualification of the shared acceptance gate and deployment of the isolated controller. In particular, hashing a caller-supplied terminal receipt does not establish that its PBS job actually executed or completed, and the shared gate's claimed independent mesh inventory reconstruction still relies on potentially incomplete metadata. These are narrowly scoped blockers rather than a rejection of the underlying Method C formulation.",
+  "subdecisions": {
+    "shared_acceptance_gate_v2_resolved_and_single_level_fix13_offline_qualification": {
+      "decision": "REJECT",
+      "shared_acceptance_gate_v2_resolved": "REJECT_PENDING_FOCUSED_CORRECTION",
+      "single_level_fix13_mathematical_prolongation": "APPROVE",
+      "single_level_fix13_complete_implementation_qualification": "INSUFFICIENT_EVIDENCE",
+      "qualified_subscope": "SINGLE_LEVEL_INITIAL_CONFORMING_DONOR_ONLY",
+      "repeated_multilevel_refinement": "NOT_QUALIFIED",
+      "reason": "The shared gate contains improved typed provenance, residual validation and irreversibility-budget checks. Nevertheless, _derive_mesh_metadata accepts JSON expected_pair_ids directly or derives only an integration-point count from summary metadata. Its INP branch detects existing hanging equations rather than independently detecting geometric hanging nodes. An omitted MPC can therefore potentially escape the intended mesh-derived hanging-node requirement. A count of material points is also not equivalent to independent reconstruction of their identities."
+    },
+    "isolated_controller_g0_exp5_candidate_deployment_to_scripts_hpc": {
+      "decision": "REJECT",
+      "deployment_authorized": false,
+      "reason": "The candidate introduces useful exact manifest and PBS pins, removes the blind DAT fallback and provides a canonical terminal receipt digest. However, record_g0_stage1_terminal_outcome does not independently bind the supplied PBS job ID, exit status and DAT artifact to an authenticated scheduler submission and terminal event. The notification evidence is optional and its existence is treated as verification without validating its contents."
+    },
+    "Gate_G0_bounded_native_execution": {
+      "decision": "REJECT",
+      "scientific_experiment_design": "APPROVE",
+      "stage1_dc_execution_authorized": false,
+      "stage2_solve_execution_authorized": false,
+      "new_pbs_submissions_authorized": 0,
+      "reason": "The G0 experiment is a suitable native diagnostic, but the controller release prerequisite has not yet been satisfied. Retain the exact two-stage experiment without changing its numerical parameters or increasing its execution budget."
+    }
+  },
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Pinned GitHub commit",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/a2e15137e3d615762006cfec0806605e5e16017b",
+      "finding": "The commit resolves through GitHub and contains CBV2-G0-R1 corrective changes, updated manifest bindings and supporting coordination records."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "shared_acceptance_gate_v2_resolved.py",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a2e15137e3d615762006cfec0806605e5e16017b/results/validation/cross_benchmark_resolution_v2/shared_acceptance_gate_v2_resolved.py",
+      "finding": "Typed case/cycle/step/increment provenance checks, donor/receiver mesh digest comparisons, finite numeric validation, mandatory irreversibility budgets and material-point coverage checks are implemented. The mesh metadata derivation remains insufficiently independent for the claimed qualification."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "exp_v5_g0_patch_trust_root.py",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a2e15137e3d615762006cfec0806605e5e16017b/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/exp_v5_g0_patch_trust_root.py",
+      "finding": "The terminal recording function verifies the manifest, reservation existence, PBS identifier syntax, caller-provided exit status and DAT completion text. It subsequently constructs a receipt digest. These checks do not independently establish scheduler provenance or bind the DAT artifact to the actual reserved submission."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "preflight_package49_authorization.py.patch",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a2e15137e3d615762006cfec0806605e5e16017b/results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/preflight_package49_authorization.py.patch",
+      "finding": "Stage-2 preflight requires a terminal receipt, recomputes its canonical digest, rehashes the referenced DAT and checks completion text. This materially improves integrity but inherits the terminal receipt producer's missing scheduler-event authentication."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.json",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a2e15137e3d615762006cfec0806605e5e16017b/results/validation/cross_benchmark_resolution_v2/G0_MEASUREMENT_AND_ACCEPTANCE_CONTRACT.json",
+      "finding": "The contract separates initial prescribed-damage mechanical stiffness from subsequent coupled propagation, defines the 18-node and 40-Gauss-point inventory, specifies all six hanging-node constraints and correctly leaves restart parity unverified."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "G0 analytical reference numerical consistency",
+      "finding": "The documented degraded RF2 reference of 0.24281210812125065 kN and uncracked reference of 0.4857441361603714 kN imply approximately 100.0494 percent greater uncracked reaction force. The stated one-percent acceptance interval is numerically consistent with the degraded reference.",
+      "qualification": "Arithmetic consistency verified; independent native Abaqus confirmation remains missing."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "artifact": "Regression execution",
+      "finding": "29 passed and 2 subtests passed in 122.02 seconds, with zero failures and zero skips. The result appears in the handoff and repository coordination changes but was not independently reproduced during this review."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "artifact": "Running and frozen baselines",
+      "finding": "B45K job 1429182.mmaster02, RC03 R3 datacheck job 1429183.mmaster02, production UEL CE8D5EDC, EXP_V4, EXP_V5 and protected job 1424916 are reported preserved. No live scheduler inspection was performed."
+    }
+  ],
+  "blocking_findings": [
+    {
+      "id": "G0-R09",
+      "severity": "BLOCKING",
+      "component": "Shared acceptance gate V2",
+      "classification": "INDEPENDENT_MESH_INVENTORY_AND_MPC_DETECTION_INCOMPLETE",
+      "finding": "The JSON branch of _derive_mesh_metadata trusts expected_pair_ids, n_quads/n_tris or hanging-tie metadata. The INP branch counts physical element records and existing EQUATION records without reconstructing the geometric coarse-fine interface. Consequently, the metadata being verified can partly determine its own acceptance criteria.",
+      "required_correction": "Derive exact material-point identities from physical U1/Q4 and U3/T3 element connectivity and registered quadrature rules. Independently detect geometric T-junctions from physical nodes and element edges, reconstruct expected hanging-node constraints and compare the actual EQUATION inventory with that independently derived inventory. Reject omitted, duplicate, malformed and incorrectly weighted constraints. Exclude RP nodes and visualization elements explicitly.",
+      "required_adversarial_tests": [
+        "Nonconforming physical mesh with all hanging EQUATION records removed.",
+        "Nonconforming physical mesh accompanied by false zero-hanging-node metadata.",
+        "Correct Gauss-point count with incorrect element or integration-point identities.",
+        "Correct count but duplicated or omitted material-point identities.",
+        "Missing phase-field DOF-3 constraint at a genuine hanging node.",
+        "Incorrect hanging-node interpolation coefficient or endpoint identity.",
+        "Valid conforming and valid single-level nonconforming meshes continue to pass."
+      ],
+      "completion_check": "Every negative case fails closed and every valid reference case passes without changing existing numerical thresholds."
+    },
+    {
+      "id": "G0-R10",
+      "severity": "BLOCKING",
+      "component": "G0 Stage-1 terminal outcome recording",
+      "classification": "TERMINAL_RECEIPT_INTEGRITY_WITHOUT_EXECUTION_PROVENANCE",
+      "finding": "record_g0_stage1_terminal_outcome accepts a syntactically valid PBS identifier, caller-supplied Exit 0 and a local DAT containing ANALYSIS DATACHECK COMPLETE. It checks reservation existence but does not independently establish that this PBS identifier belongs to the exact reserved submission or that the DAT originates from that submission. Optional notification evidence is marked verified after checking file existence and computing its hash.",
+      "required_correction": "Reuse the existing authenticated submission and terminal-observation mechanisms from the production controller. Require the exact reservation-to-PBS-job binding, a genuine terminal scheduler observation, the matching executed manifest and run directory, and DAT provenance from the reserved run. Validate notification evidence contents against the same job and terminal event. Prevent replacement or replay of an already accepted terminal outcome. Preserve canonical receipt digest checks as integrity protection, not as a substitute for execution provenance.",
+      "required_adversarial_tests": [
+        "Valid-looking PBS identifier unrelated to the reserved submission.",
+        "Exit 0 supplied without authenticated terminal scheduler evidence.",
+        "DAT copied from a different completed datacheck.",
+        "Locally manufactured DAT containing the completion phrase.",
+        "Unrelated or empty notification evidence file.",
+        "Terminal receipt overwrite using another PBS identifier.",
+        "Recomputed receipt digest after modification of execution identity.",
+        "Genuine matching reservation, submission, terminal event and DAT produce one accepted receipt.",
+        "Stage-2 remains blocked for every invalid or missing predecessor event."
+      ],
+      "completion_check": "The real controller API and mocked PowerShell end-to-end execution path pass the positive scenario and reject all mismatched, replayed or unauthenticated terminal evidence."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G0-E01",
+      "status": "MISSING",
+      "description": "Complete independent byte-level SHA-256 verification of every referenced artifact was not performed. The supplied hashes remain reported pins rather than independently recomputed hashes."
+    },
+    {
+      "id": "G0-E02",
+      "status": "MISSING",
+      "description": "Complete independent inspection of all four PNG files, all FIX-13 implementation branches, both full regression suites and every controller patch hunk was not achieved. The available GitHub source retrieval was sufficient to identify the two blocking defects but not to certify the entire candidate."
+    },
+    {
+      "id": "G0-E03",
+      "status": "MISSING",
+      "description": "Native Abaqus DOF-3 output representation remains to be demonstrated. UR3 must be treated as the proposed extraction channel, not an already verified mapping. Datacheck alone does not establish that all 18 physical-node phase-field values can be recovered correctly."
+    },
+    {
+      "id": "G0-E04",
+      "status": "MISSING",
+      "description": "Native fixed-load equilibrium, independent mechanical and phase residuals, MPC satisfaction, irreversibility, energy balance, forward propagation and restart parity are not established by the reported offline software tests."
+    },
+    {
+      "id": "G0-E05",
+      "status": "MISSING",
+      "description": "The regression suite was not executed in the independent reviewer environment. No claim of independent 29-test reproduction is made."
+    }
+  ],
+  "accepted_scientific_contract": {
+    "experiment_id": "G0_EXP5_HANGING_PATCH_Q1",
+    "classification": "PRESCRIBED_DAMAGE_NATIVE_HANGING_NODE_DIAGNOSTIC",
+    "physical_nodes": 18,
+    "physical_quadrilateral_elements": 10,
+    "material_integration_points": 40,
+    "hanging_nodes": 2,
+    "hanging_equations": 6,
+    "step1_target_increment": 1,
+    "step1_prescribed_u2_mm": 0.002,
+    "step1_u2_tolerance_mm": 1e-9,
+    "degraded_reference_rf2_kN": 0.24281210812125065,
+    "degraded_rf2_acceptance_band_kN": [
+      0.24038398704003813,
+      0.24524022920246316
+    ],
+    "uncracked_reference_rf2_kN": 0.4857441361603714,
+    "uncracked_above_degraded_percent": 100.04938794807146,
+    "damage_bounds_tolerance": 1e-7,
+    "no_healing_tolerance": 1e-7,
+    "force_continuity_max_percent": 5.0,
+    "energy_continuity_max_percent": 5.0,
+    "energy_balance_tolerance_kNmm": 1e-7,
+    "native_mechanical_residual_tolerance_kN": 1e-7,
+    "case3_offline_mechanical_reference_tolerance_kN": 1e-10,
+    "phase_stationarity_tolerance_kNmm": 1e-6,
+    "mpc_kinematic_tolerance": 1e-12,
+    "history_transfer_minimum_delta_tolerance": -1e-12,
+    "restart_parity": "UNVERIFIED",
+    "interpretation": "Passing the KINC=1 degraded-force band would establish evidence for correct initial transferred-damage mechanical stiffness in this patch test. It would not by itself establish coupled equilibrium, successful restart, general adaptive propagation or completion of Method C."
+  },
+  "execution_limits": {
+    "current_authorized_new_pbs_submissions": 0,
+    "future_stage1_candidate": {
+      "job": "PK_EXP5_PATCH_EQ_Q1_DC",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "01:00:00",
+      "max_submissions": 1,
+      "retries": 0,
+      "release_status": "HELD_PENDING_INDEPENDENT_REVIEW"
+    },
+    "future_stage2_candidate": {
+      "job": "PK_EXP5_PATCH_EQ_Q1",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "01:00:00",
+      "max_submissions": 1,
+      "retries": 0,
+      "release_status": "HELD_PENDING_CONTROLLER_APPROVAL_AND_GENUINE_STAGE1_TERMINAL_RECEIPT"
+    },
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "direct_qsub_authorized": false,
+    "automatic_retries_authorized": false,
+    "controller_deployment_authorized": false
+  },
+  "preservation_requirements": {
+    "production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v4_sha256": "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4",
+    "exp_v5_sha256": "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D",
+    "exp_v5_anchor_sha256": "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B",
+    "protected_jobs": [
+      "1424916",
+      "1429182.mmaster02",
+      "1429183.mmaster02"
+    ],
+    "preserve_controller_baselines": [
+      "B45K_V6",
+      "RC03_V4_R3"
+    ],
+    "live_scripts_hpc": "UNCHANGED_PENDING_RELEASE",
+    "five_hole_diagnostic": "CASE4_FIVEHOLE_DIAGNOSTIC",
+    "canonical_thesis_case4": "SEVEN_HOLE_SPECIMEN",
+    "p0_case1": "DEFERRED",
+    "p1_case2": "DEFERRED",
+    "p2_case4_seven_hole": "DEFERRED",
+    "threshold_changes_authorized": false,
+    "physics_changes_authorized": false,
+    "additional_benchmarks_authorized": false
+  },
+  "instruction": "Perform one narrowly scoped offline correction of G0-R09 and G0-R10. Do not reopen the EXP_V5 constitutive implementation, mathematical FIX-13 prolongation formulation, G0 analytical reference or registered numerical tolerances. Do not deploy the candidate controller or submit native jobs.",
+  "next_instruction_to_antigravity": "Create CBV2-G0-R2 as a focused corrective package containing only the independent mesh/material-point/MPC inventory correction and authenticated Stage-1 terminal-event binding correction, together with their adversarial tests. Reuse existing production-controller submission and terminal evidence mechanisms rather than introducing a parallel authorization architecture. Run the existing 29-test regression baseline plus the new targeted tests, including the actual record_g0_stage1_outcome API and mocked PowerShell execution route. Independently verify all candidate before/after hashes and preserve B45K_V6, RC03_V4_R3, CE8D5EDC, EXP_V4, EXP_V5, F1852 and all protected jobs. Publish the exact corrective diff, regression log, machine-readable mesh inventory examples, reservation-to-PBS-terminal binding evidence and updated candidate summary at one commit-pinned revision. Resubmit a focused independent review requesting only closure of G0-R09/G0-R10, single-level offline qualification, isolated controller deployment and the original conditional two-stage G0 execution. Maximum new PBS submissions during this correction is zero. No automatic retries, no live controller deployment, no P0/P1/P2 execution and no threshold or physics modifications. Resume the native G0 experiment only after the focused independent review establishes both blockers are closed and the authenticated execution gate permits the exact bounded jobs.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The remaining uncertainty concerns whether material-point coverage and hanging-node constraints are independently derived from physical mesh topology and whether a Stage-1 terminal receipt is authenticated against the actual reserved native execution rather than caller-supplied evidence. Native EXP_V5 G0 behavior remains unverified.",
+    "expected_numerical_result": "Complete offline closure of G0-R09 and G0-R10 with all existing and new adversarial regressions passing, no changes to physical parameters or acceptance thresholds, no new PBS submissions, and a review-ready controller candidate that securely preserves the conditional native G0 sequence.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "completion_assessment": {
+    "offline_correction_complete": false,
+    "controller_release_complete": false,
+    "native_g0_complete": false,
+    "fixed_load_transfer_continuity_verified": false,
+    "forward_crack_propagation_verified_by_this_review": false,
+    "multiple_remesh_cycles_verified_by_this_review": false,
+    "master_goal_complete": false,
+    "review_scope_complete": true
+  }
+}

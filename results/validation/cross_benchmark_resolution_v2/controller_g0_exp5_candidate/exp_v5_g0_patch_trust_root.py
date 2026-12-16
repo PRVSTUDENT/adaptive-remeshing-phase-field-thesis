@@ -6,7 +6,9 @@ NOT deployed to live scripts/hpc/ pending independent review.
 
 Narrowly pins exclusively the small G0 native patch (PK_EXP5_PATCH_EQ_Q1_DC
 and PK_EXP5_PATCH_EQ_Q1) using isolated EXP_V5 (457CBAA0..., anchor 71DCF4AD...),
-authenticates exact Stage-1 -> Stage-2 terminal receipts and DAT digests, and
+authenticates Stage-1 -> Stage-2 binding against production controller
+submission receipts (MODE1_BATCH_SUBMISSIONS.json), scheduler terminal observation
+(qstat -xf), watchdog exec_record, DAT provenance, and notification payload, and
 preserves FROZEN_UEL CE8D5EDC, B45K_V6, and RC03_V4_R3 completely untouched.
 """
 from __future__ import annotations
@@ -33,6 +35,7 @@ FROZEN_SHA = "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
 EXP_V4_SHA = "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4"
 
 G0_DECK_SHA = "E9FE59F0D4C61C242B03770A3F8CD21675A7FA9C7AC0EC35F8C7AA033EF3A3EA"
+G0_DECK_HEADING = "EXP_V5 Method C PK_EXP5_PATCH_EQ_Q1"
 G0_MESH_SHA = "8209275C8D95D4AD1A07F2B7855C634521598823AA14E312480764BE45CD2D09"
 G0_DLB_DIGEST = "D0BA01339D6B8AED"
 G0_CONN_DIGEST = "AD3E4D5B94200FEB"
@@ -118,14 +121,22 @@ def canonical_stage1_receipt_digest(rec: dict) -> str:
         "contract_id": rec.get("contract_id"),
         "manifest_sha256": str(rec.get("manifest_sha256") or "").upper(),
         "reservation_id": rec.get("reservation_id"),
+        "controller_res_id": rec.get("controller_res_id"),
         "pbs_job_id": rec.get("pbs_job_id"),
         "job": rec.get("job"),
+        "command_sha256": str(rec.get("command_sha256") or "").upper(),
+        "run_dir": rec.get("run_dir"),
         "deck_sha256": str(rec.get("deck_sha256") or "").upper(),
         "uel_sha256": str(rec.get("uel_sha256") or "").upper(),
         "exit_status": rec.get("exit_status"),
         "datacheck_complete": rec.get("datacheck_complete"),
         "dat_path": rec.get("dat_path"),
         "dat_sha256": str(rec.get("dat_sha256") or "").upper(),
+        "exec_record_sha256": str(rec.get("exec_record_sha256") or "").upper(),
+        "scheduler_terminal_sha256": str(rec.get("scheduler_terminal_sha256") or "").upper(),
+        "notification_evidence_sha256": str(rec.get("notification_evidence_sha256") or "").upper(),
+        "submission_receipt_verified": bool(rec.get("submission_receipt_verified")),
+        "scheduler_terminal_verified": bool(rec.get("scheduler_terminal_verified")),
         "notification_verified": bool(rec.get("notification_verified")),
     }
     return hashlib.sha256(json.dumps(core, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest().upper()
@@ -258,27 +269,80 @@ def validate_g0_preflight(batch: dict, proof: dict, dc_entry: dict, files: dict,
 
 def record_g0_stage1_terminal_outcome(
     data: dict,
+    root: Path,
     manifest_path: Path,
     pbs_job_id: str,
     exit_status: int,
     dat_path: Path,
-    notification_evidence_path: Path | None = None,
+    scheduler_terminal_path: Path,
+    exec_record_path: Path,
+    notification_evidence_path: Path,
     receipt_out_path: Path | None = None,
 ) -> dict:
-    """Authenticate and record genuine Stage-1 PK_EXP5_PATCH_EQ_Q1_DC terminal outcome in controller ledger."""
+    """G0-R10: Authenticate Stage-1 PK_EXP5_PATCH_EQ_Q1_DC terminal outcome against existing
+    production controller submission receipt (MODE1_BATCH_SUBMISSIONS.json), scheduler terminal
+    record (qstat -xf), watchdog exec_record, DAT provenance, and notification payload.
+    Overwrite/replay once recorded is strictly prohibited.
+    """
     dc_prof = G0_PROFILES[G0_DC_CONTRACT_ID]
+    existing_dc = (data.get("g0_exp5_stage1_dc") or {}).get(dc_prof["job"])
+    _req(existing_dc is None, "G0-R10: Stage-1 terminal outcome already recorded; overwrite or replay prohibited")
+
     mpath = Path(manifest_path).resolve()
     _req(mpath.is_file(), f"Missing G0 Stage-1 manifest: {mpath}")
     man_sha = _sha256_upper(mpath)
     _req(man_sha == dc_prof["manifest_sha256"], "Executed Stage-1 manifest hash mismatch")
+    man_obj = json.loads(mpath.read_text(encoding="utf-8"))
+    cmd_sha = str(man_obj["jobs"][0].get("command_sha256") or "").upper()
 
+    # 1. Production controller reservation & batch submission receipt binding (MODE1_BATCH_SUBMISSIONS.json)
     res_entry = (data.get("g0_exp5_reservations") or {}).get(dc_prof["reservation_id"])
     _req(isinstance(res_entry, dict) and str(res_entry.get("manifest_sha256") or "").upper() == man_sha,
          f"No matching controller reservation {dc_prof['reservation_id']} for Stage-1 terminal event")
+    ctrl_res_id = str(res_entry.get("controller_res_id") or "")
+    batch_rec = (data.get("batches") or {}).get(man_sha.lower()) or (data.get("batches") or {}).get(man_sha) or {}
+    _req(isinstance(batch_rec, dict) and (batch_rec.get("reservations") or {}).get(dc_prof["job"]) == ctrl_res_id,
+         "Batch ledger reservation disagrees with G0 Stage-1 reservation")
+
     _req(isinstance(pbs_job_id, str) and bool(re.fullmatch(r"\d+\.mmaster02", pbs_job_id)),
          f"Invalid Stage-1 PBS job ID: {pbs_job_id!r}")
+    sub_path = Path(root) / "project_coordination" / "MODE1_BATCH_SUBMISSIONS.json"
+    _req(sub_path.is_file(), f"G0-R10: Missing production controller MODE1_BATCH_SUBMISSIONS.json at {sub_path}")
+    sub_all = json.loads(sub_path.read_text(encoding="utf-8"))
+    sub_job = ((sub_all.get(man_sha.lower()) or sub_all.get(man_sha) or {}).get(dc_prof["job"]))
+    _req(isinstance(sub_job, dict)
+         and sub_job.get("pbs_job_id") == pbs_job_id
+         and sub_job.get("reservation_id") == ctrl_res_id
+         and str(sub_job.get("command_sha256") or "").upper() == cmd_sha,
+         "G0-R10: PBS job ID / reservation / command_sha256 not bound in MODE1_BATCH_SUBMISSIONS.json")
+
+    # 2. Scheduler terminal observation binding (qstat -xf harvested JSON)
     _req(isinstance(exit_status, int) and not isinstance(exit_status, bool) and exit_status == 0,
          f"Stage-1 did not exit 0: {exit_status!r}")
+    _req(scheduler_terminal_path is not None, "G0-R10: scheduler_terminal_path is mandatory")
+    sched_p = Path(scheduler_terminal_path).resolve()
+    _req(sched_p.is_file(), f"Missing scheduler terminal record: {sched_p}")
+    sched_obj = json.loads(sched_p.read_text(encoding="utf-8"))
+    _req(sched_obj.get("Job_Id") == pbs_job_id or sched_obj.get("pbs_job_id") == pbs_job_id,
+         "G0-R10: scheduler terminal record Job_Id mismatch")
+    _req(sched_obj.get("job_state") == "F" and sched_obj.get("Exit_status") == 0
+         and not isinstance(sched_obj.get("Exit_status"), bool),
+         "G0-R10: scheduler terminal record not completed Exit_status=0 (job_state=F)")
+    _req(sched_obj.get("Job_Name") == dc_prof["job"] and dc_prof["run_dir"] in str(sched_obj.get("Output_Path") or sched_obj.get("run_dir") or ""),
+         "G0-R10: scheduler terminal record Job_Name / run_dir mismatch")
+    sched_sha = _sha256_upper(sched_p)
+
+    # 3. Watchdog execution record + DAT origin provenance
+    _req(exec_record_path is not None, "G0-R10: exec_record_path is mandatory")
+    ex_p = Path(exec_record_path).resolve()
+    _req(ex_p.is_file(), f"Missing watchdog exec_record: {ex_p}")
+    ex_obj = json.loads(ex_p.read_text(encoding="utf-8"))
+    _req(ex_obj.get("reservation_id") == dc_prof["reservation_id"]
+         and ex_obj.get("returncode") == 0 and not isinstance(ex_obj.get("returncode"), bool)
+         and pbs_job_id in str(ex_obj.get("attempt_id") or "")
+         and dc_prof["run_dir"] in str(ex_obj.get("work_dir") or ""),
+         "G0-R10: watchdog exec_record reservation/attempt/work_dir/returncode mismatch")
+    ex_sha = _sha256_upper(ex_p)
 
     dpath = Path(dat_path).resolve()
     _req(dpath.is_file(), f"Missing Stage-1 DAT file: {dpath}")
@@ -286,32 +350,45 @@ def record_g0_stage1_terminal_outcome(
     dat_txt = dat_bytes.decode("utf-8", errors="replace")
     _req("ANALYSIS DATACHECK COMPLETE" in dat_txt and "***ERROR" not in dat_txt,
          "Stage-1 DAT missing ANALYSIS DATACHECK COMPLETE or contains ***ERROR")
+    _req(G0_DECK_HEADING in dat_txt and dc_prof["job"] in dat_txt,
+         "G0-R10: DAT file lacks authentic G0 Stage-1 heading/job signature (foreign/generic DAT rejected)")
     dat_sha = hashlib.sha256(dat_bytes).hexdigest().upper()
+    _req(_is_hex64(ex_obj.get("dat_sha256")) and str(ex_obj["dat_sha256"]).upper() == dat_sha,
+         "G0-R10: DAT digest disagrees with watchdog exec_record dat_sha256")
 
-    notif_verified = False
-    notif_sha = None
-    if notification_evidence_path is not None:
-        np_path = Path(notification_evidence_path).resolve()
-        _req(np_path.is_file(), f"Missing notification evidence path: {np_path}")
-        notif_sha = _sha256_upper(np_path)
-        notif_verified = True
+    # 4. Mandatory notification payload verification
+    _req(notification_evidence_path is not None, "G0-R10: notification_evidence_path is mandatory")
+    np_path = Path(notification_evidence_path).resolve()
+    _req(np_path.is_file(), f"Missing notification evidence path: {np_path}")
+    np_bytes = np_path.read_bytes()
+    _req(len(np_bytes.strip()) > 0, "G0-R10: notification evidence file is empty")
+    np_txt = np_bytes.decode("utf-8", errors="replace")
+    _req(pbs_job_id in np_txt and dc_prof["job"] in np_txt and "COMPLETED" in np_txt,
+         "G0-R10: notification evidence does not bind pbs_job_id + job + COMPLETED terminal status")
+    notif_sha = hashlib.sha256(np_bytes).hexdigest().upper()
 
     rec = {
-        "schema": "G0_EXP5_STAGE1_TERMINAL_RECEIPT_V1",
+        "schema": "G0_EXP5_STAGE1_TERMINAL_RECEIPT_V2",
         "contract_id": G0_DC_CONTRACT_ID,
         "manifest_sha256": man_sha,
         "reservation_id": dc_prof["reservation_id"],
-        "controller_res_id": res_entry.get("controller_res_id"),
+        "controller_res_id": ctrl_res_id,
         "pbs_job_id": pbs_job_id,
         "job": dc_prof["job"],
+        "command_sha256": cmd_sha,
+        "run_dir": dc_prof["run_dir"],
         "deck_sha256": G0_DECK_SHA,
         "uel_sha256": EXP_V5_UEL_SHA,
         "exit_status": 0,
         "datacheck_complete": True,
         "dat_path": str(dpath),
         "dat_sha256": dat_sha,
-        "notification_verified": notif_verified,
+        "exec_record_sha256": ex_sha,
+        "scheduler_terminal_sha256": sched_sha,
         "notification_evidence_sha256": notif_sha,
+        "submission_receipt_verified": True,
+        "scheduler_terminal_verified": True,
+        "notification_verified": True,
         "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
     }
     rec["receipt_sha256"] = canonical_stage1_receipt_digest(rec)
@@ -326,7 +403,7 @@ def record_g0_stage1_terminal_outcome(
     return rec
 
 
-def assert_g0_dependency_ready(batch: dict, data: dict, proof: dict | None = None) -> None:
+def assert_g0_dependency_ready(batch: dict, data: dict, proof: dict | None = None, root: Path | None = None) -> None:
     prof = resolve_g0_profile(batch)
     res_map = data.setdefault("g0_exp5_reservations", {})
     _req(prof["reservation_id"] not in res_map,
@@ -345,12 +422,26 @@ def assert_g0_dependency_ready(batch: dict, data: dict, proof: dict | None = Non
              "Stage-1 receipt deck/UEL hash mismatch")
         _req(isinstance(dc_rec.get("pbs_job_id"), str) and bool(re.fullmatch(r"\d+\.mmaster02", dc_rec["pbs_job_id"])),
              "Stage-1 receipt missing valid PBS job id")
-        _req(dc_rec.get("exit_status") == 0 and dc_rec.get("datacheck_complete") is True,
-             f"G0 Stage-2 SOLVE blocked until Stage-1 {pred_job} completes Exit 0 datacheck")
-        _req(_is_hex64(dc_rec.get("dat_sha256")) and _is_hex64(dc_rec.get("receipt_sha256")),
-             "Stage-1 receipt missing dat_sha256 or receipt_sha256")
+        _req(dc_rec.get("exit_status") == 0 and dc_rec.get("datacheck_complete") is True
+             and dc_rec.get("submission_receipt_verified") is True
+             and dc_rec.get("scheduler_terminal_verified") is True
+             and dc_rec.get("notification_verified") is True,
+             f"G0 Stage-2 SOLVE blocked until Stage-1 {pred_job} completes authenticated submission/scheduler/notification/DAT checks")
+        _req(_is_hex64(dc_rec.get("dat_sha256")) and _is_hex64(dc_rec.get("receipt_sha256"))
+             and _is_hex64(dc_rec.get("exec_record_sha256"))
+             and _is_hex64(dc_rec.get("scheduler_terminal_sha256"))
+             and _is_hex64(dc_rec.get("notification_evidence_sha256")),
+             "Stage-1 receipt missing execution provenance SHA-256 digests")
         _req(str(dc_rec.get("receipt_sha256")).upper() == canonical_stage1_receipt_digest(dc_rec),
              "Stage-1 terminal receipt failed canonical digest integrity check (forged/tampered)")
+        if root is not None:
+            sub_path = Path(root) / "project_coordination" / "MODE1_BATCH_SUBMISSIONS.json"
+            _req(sub_path.is_file(), "MODE1_BATCH_SUBMISSIONS.json missing during Stage-2 dependency check")
+            sub_all = json.loads(sub_path.read_text(encoding="utf-8"))
+            dk = dc_prof["manifest_sha256"]
+            sub_job = ((sub_all.get(dk.lower()) or sub_all.get(dk) or {}).get(pred_job))
+            _req(isinstance(sub_job, dict) and sub_job.get("pbs_job_id") == dc_rec["pbs_job_id"],
+                 "G0 Stage-2 dependency: Stage-1 receipt pbs_job_id disagrees with MODE1_BATCH_SUBMISSIONS.json")
         if proof is not None:
             dc_pf = (proof.get("datachecks") or {}).get(prof["job"], {})
             _req(str(dc_pf.get("dat_sha256") or "").upper() == str(dc_rec["dat_sha256"]).upper(),
@@ -386,7 +477,6 @@ def main() -> int:
         lpath = Path(args.root) / "project_coordination" / "MODE1_EXECUTION_LEDGER.json"
         _req(lpath.is_file(), "MODE1_EXECUTION_LEDGER.json missing for G0 PS routing")
         data = json.loads(lpath.read_text(encoding="utf-8"))
-        # Verify reservation WAS created for current manifest & if stage 2 verify authenticated Stage-1 receipt
         res_map = data.get("g0_exp5_reservations") or {}
         rrec = res_map.get(prof["reservation_id"])
         _req(isinstance(rrec, dict) and str(rrec.get("manifest_sha256") or "").upper() == prof["manifest_sha256"],
@@ -394,7 +484,7 @@ def main() -> int:
         if prof["stage"] == 2:
             shadow = dict(data)
             shadow["g0_exp5_reservations"] = {}
-            assert_g0_dependency_ready(batch, shadow)
+            assert_g0_dependency_ready(batch, shadow, root=Path(args.root))
         print(json.dumps({"ok": True, "stage": prof["stage"], "job": prof["job"], "reservation_id": prof["reservation_id"]}))
         return 0
     return 1
