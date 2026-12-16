@@ -1,0 +1,506 @@
+﻿{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-G0EXP5R1-20261216-007",
+  "task_id": "METHOD_C_CBV2_P0_1429325_DC_PASS_V3_PREQSUB_ABORT_AND_V4_SOLVE_RELEASE",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "f77fd0e1fed4f6c4f2a098deea3b0fa85edf9df7",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Native Stage-1 datacheck job 1429325.mmaster02 is accepted. The scheduler terminal record, native DAT and MSG, watchdog execution record, genuine datacheck receipt and terminal receipt independently reproduce their submitted hashes. The previous wrapper CLI defect has been resolved, and another datacheck is neither scientifically necessary nor authorized. The V4 donor retains the exact previously qualified deck, EXP_V5_R1 numerical source and obstacle. Reusing the authenticated 1429325 datacheck is appropriate. However, the proposed V10R4 controller contains a deterministic production-ordering defect that would prevent a fresh V4 execution from reaching the intended pre-reservation staging operation. Submit-Mode1Batch.ps1 moves --verify-ps-routing before qsub-safety-gate.ps1, while the unchanged implementation of --verify-ps-routing still requires an existing active reservation for that exact manifest. The ordinary production entrypoint prepares the manifest but does not reserve the job before calling Submit-Mode1Batch.ps1. The submitted positive regression hides this defect by manually calling gate.reserve before executing Submit-Mode1Batch.ps1. The negative staging test can also pass for the wrong reason because it does not prove that the simulated upload failure was actually reached. These findings are directly established from the pinned source code. Correct this narrow ordering issue offline, retain the successful datacheck, and return a corrected exact-hash controller candidate. Do not spend another PBS submission on a known controller defect. The numerical model must remain unchanged.",
+  "independent_verification": {
+    "repository_access": "SUCCESS",
+    "verification_method": [
+      "Commit-pinned retrieval of native datacheck artifacts and terminal receipt.",
+      "Direct inspection of the production execution ledger and submission inventory.",
+      "Independent SHA-256 recomputation of selected native evidence and all four principal V10R4 candidate controller files.",
+      "Independent SHA-256 recomputation of the V4 manifest, PBS script, input deck, UEL and obstacle.",
+      "Direct inspection of the V10R4 Submit-Mode1Batch.ps1 patch.",
+      "Direct inspection of the trust-root reservation and dependency functions.",
+      "Direct inspection of the unchanged production entrypoint.",
+      "Direct inspection of the complete V4 regression test source.",
+      "Independent verification that the previously visually inspected mesh figure remains byte-identical."
+    ],
+    "verified_native_evidence_hashes": {
+      "qstat_xf_1429325.txt": "B5ECA6FD1AD1F5DE5FE77665EA929B7762BE60828B2A1600F3580361CAD71D4F",
+      "G0_EXP5_DATACHECK_RECEIPT.json": "228D8BA35A441FB9DB35C76C9640FA426B35C3A6AFEAF328DA9191C7B8059EA2",
+      "PK_C1_C00_EXP5R1_DONOR_V3_DC.dat": "D79F6A2501C0C4DA1B2E2A95EB4A9D738AB93E8A7DFED7865D348A692648F97F",
+      "PK_C1_C00_EXP5R1_DONOR_V3_DC.msg": "A261011B43BDD4AEEA33032A4B32324E1FEEA4DE34203EB597425216E8DA6B1C",
+      "PK_C1_C00_EXP5R1_DONOR_V3_DC_exec_record.json": "D401149E1E094F00F9C4ED2E48CD0067D3A2BF547196B1D66469E7F92AA9AF41",
+      "p0_c1_v3_stage1_terminal_receipt.json": "6019B858733DE78ED03F4EDAF739C4FC57CF39E04C59F6173F8EB212B2111E09"
+    },
+    "verified_v4_package_hashes": {
+      "P0_V4_SOLVE_MANIFEST": "3B5981F153C942B00C55BCB7CD5FFB065C4FBD9D456B009CFE58137A482766A8",
+      "P0_V4_SOLVE_PBS": "5DF9EB1120F76B30A6FD257AA697BAD9ECDE45D31163E9006F302316FE914267",
+      "P0_V4_SOLVE_DECK": "FC10EA02B48E24043FC2F7D5D4A94B293A0284A5771D24C26012A7F6E70AFF24",
+      "P0_V4_SOLVE_UEL": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+      "P0_V4_SOLVE_OBSTACLE": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
+      "test_p0_case1_exp5r1_v4_candidate.py": "ED0FCFABF72350AC0E58C94757E5D477E822562710A8D5D9C6B1CA51839FE848",
+      "fig02_c1_c2_c4_fix13_meshes_review.png": "D295CF269D4726545C191DFB3B59B6A5960CA078694F85BB8BCEB3FFBAF807C7"
+    },
+    "verified_candidate_controller_hashes": {
+      "Submit-Mode1Batch.ps1": "31F9FC7DD1B9219A20FE49CE7044A745C42001B723B2C6A87A95B2D08BC1CFDC",
+      "exp_v5_g0_patch_trust_root.py": "F53F8CA329FA90002D5CD4435FCE1D33A0872C713216EA7D8689E8A2FA2DB6CC",
+      "preflight_package49_authorization.py": "38C8D88BE086B394691E71AF365C897443B7470EF822CD7B6FDD8A885A2A81F8",
+      "Invoke-GuardedSsh.ps1": "12B9A6CAF65BB3C878646476D64E6ED8FC5B46B021E9FBDAFA8635AB47752DDA"
+    },
+    "verification_limitations": {
+      "native_core_evidence_directly_inspected": true,
+      "native_core_selected_hashes_independently_recomputed": true,
+      "all_four_candidate_controller_hashes_independently_recomputed": true,
+      "all_four_patch_hashes_independently_recomputed": false,
+      "all_v4_package_sidecar_hashes_independently_recomputed": false,
+      "canonical_terminal_receipt_digest_independently_recomputed": false,
+      "v4_regressions_independently_executed": false,
+      "live_windows_workstation_independently_inspected": false,
+      "live_scheduler_independently_queried": false,
+      "native_v4_solve_executed": false,
+      "judgment": "The principal evidence identities and source-level ordering defect are independently established. The reported regression results are not represented as independently reproduced test results. The absence of a V3 solve submission receipt is directly observed in the archived submission inventory, but scheduler-wide absence of that job and the exact Windows exception remain subject to the supplied forensic report and live reconciliation."
+    }
+  },
+  "evidence": [
+    "The archived scheduler record confirms job 1429325.mmaster02 completed with Exit_status=0, one CPU, one run, 17 seconds walltime and 11 seconds CPU time.",
+    "The native watchdog record reports returncode=0, no timeout, solver_process_exited=true and verified termination of descendants.",
+    "The actual DAT contains ANALYSIS DATACHECK COMPLETE and eight warnings concerning unsupported ELEMENT OUTPUT requests for user elements.",
+    "The actual MSG authenticates the obstacle for 2988 physical nodes and 2906 physical elements using the unchanged expected obstacle digest.",
+    "The genuine PKG312_R2_N2_DATACHECK_RECEIPT_V1 reports passed=true and binds the V3 attempt, reservation, scheduler job, exact deck, exact UEL, DAT, MSG, stdout and execution record.",
+    "The Stage-1 terminal receipt identifies the same scheduler job, V3 manifest, reservation, deck, UEL, DAT and receipt-producer identities.",
+    "The production submission inventory contains the genuine 1429325 Stage-1 submission.",
+    "The production execution ledger records one reserved V3 solve attempt and its exact controller reservation identity.",
+    "No V3 solve submission receipt was found in the inspected archived submission inventory.",
+    "The V4 solve manifest explicitly reuses the authenticated V3 Stage-1 predecessor.",
+    "The V4 deck, UEL and obstacle independently reproduce their previously approved numerical identities.",
+    "The V10R4 Submit-Mode1Batch.ps1 patch moves the trust-root routing check and contract-file staging before the reservation gate.",
+    "The V10R4 trust-root CLI still requires an active exact reservation before --verify-ps-routing can return success.",
+    "The positive V4 regression explicitly pre-reserves the job in Python before invoking Submit-Mode1Batch.ps1, while substituting a mock qsub-safety-gate.ps1 that returns allow without creating the reservation.",
+    "The unchanged Invoke-Mode1Execution.ps1 calls prepare and status before invoking Submit-Mode1Batch.ps1. It does not perform that manual Python pre-reservation."
+  ],
+  "native_1429325_stage1_review": {
+    "decision": "APPROVE",
+    "classification": "ACCEPTED_NATIVE_DATACHECK_AND_ARCHIVED_TERMINAL_RECEIPT_CHAIN",
+    "pbs_job_id": "1429325.mmaster02",
+    "job_name": "PK_C1_C00_EXP5R1_DONOR_V3_DC",
+    "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V3-DC-0001",
+    "controller_reservation_id": "RES-M1C3-N2-2DFF8484DA9B-PK_C1_C00_EXP5R1_DONOR_V3_DC",
+    "scheduler_exit_status": 0,
+    "abaqus_returncode": 0,
+    "datacheck_complete": true,
+    "scheduler_walltime_seconds": 17,
+    "scheduler_cpu_seconds": 11,
+    "scheduler_memory_kb": 265668,
+    "scheduler_ncpus": 1,
+    "run_count": 1,
+    "watchdog_walltime_seconds": 14.003523349761963,
+    "accepted_solution_increments": 0,
+    "obstacle_authentication": {
+      "status": "DIRECTLY_VERIFIED",
+      "physical_nodes": 2988,
+      "physical_elements": 2906,
+      "artifact_sha256": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3"
+    },
+    "warnings": {
+      "dat_warning_count": 8,
+      "classification": "ELEMENT_OUTPUT_NOT_SUPPORTED_FOR_USER_ELEMENTS",
+      "ur3_inactive_dof_warnings": 0,
+      "nrp_dof1_warnings": 0,
+      "forrtl_runtime_errors": "REPORTED_ZERO",
+      "judgment": "The eight element-output warnings are disclosed and do not invalidate datacheck acceptance. Actual physical-node and overlay output availability must still be verified during the donor audit."
+    },
+    "terminal_receipt": {
+      "schema": "G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3",
+      "file_sha256": "6019B858733DE78ED03F4EDAF739C4FC57CF39E04C59F6173F8EB212B2111E09",
+      "canonical_digest_field": "720FBBD2E5105C91C104EDF531DDA9B5EF4FD9616E0C275CF2FA3EC7875DA2B8",
+      "producer_receipt_schema": "PKG312_R2_N2_DATACHECK_RECEIPT_V1",
+      "producer_receipt_passed": true,
+      "selected_native_artifact_hash_bindings": "VERIFIED",
+      "ledger_submission_identity": "VERIFIED"
+    },
+    "reuse_for_physically_identical_v4_solve": "APPROVED_IN_PRINCIPLE_SUBJECT_TO_CORRECTED_CONTROLLER_AND_LIVE_DEPENDENCY_GATE",
+    "additional_datacheck_required": false,
+    "additional_datacheck_authorized": false,
+    "scientific_donor_admissibility": "NOT_ESTABLISHED",
+    "judgment": "The V2 wrapper CLI failure is now resolved by genuine native V3 execution. Preserve this successful Stage-1 result permanently. Do not recreate, rewrite or consume another datacheck reservation."
+  },
+  "v3_solve_abort_review": {
+    "classification": "RESERVED_ATTEMPT_WITHOUT_RECORDED_PBS_SUBMISSION",
+    "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V3-SOLVE-0001",
+    "controller_reservation_id": "RES-M1C3-N2-5E5842D18EAD-PK_C1_C00_EXP5R1_DONOR_V3",
+    "ledger_attempts": 1,
+    "ledger_reservation_present": true,
+    "archived_submission_receipt_present": false,
+    "reported_pbs_jobs_created": 0,
+    "live_scheduler_absence_independently_verified": false,
+    "reported_failure": "Windows CreateProcess Access is denied during guarded contract-file staging after reservation and before qsub.",
+    "windows_exception_log_directly_inspected": false,
+    "failure_classification": "REPORTED_PRE_QSUB_INFRASTRUCTURE_FAILURE_SUPPORTED_BY_LEDGER_AND_SOURCE_ORDERING",
+    "numerical_solver_failure": false,
+    "reservation_reset_authorized": false,
+    "v3_solve_replay_authorized": false,
+    "judgment": "The archived ledger supports the reported distinction between reservation consumption and actual PBS submission. Preserve the consumed reservation and reconcile scheduler absence through the approved read-only cluster interface before any subsequent execution. The specific cause of Windows access denial has not been independently established; reducing unnecessary process launches is reasonable, but no access-control bypass, policy disabling or security restriction circumvention is authorized."
+  },
+  "v4_numerical_package_review": {
+    "decision": "APPROVE",
+    "classification": "PHYSICAL_INPUT_IDENTITY_ACCEPTED_EXECUTION_NOT_RELEASED",
+    "deck_sha256": "FC10EA02B48E24043FC2F7D5D4A94B293A0284A5771D24C26012A7F6E70AFF24",
+    "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "obstacle_sha256": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
+    "canonical_mesh_sha256": "9F983914FB4026A3FE62D04E1F46D2846353E7DE38433CF6FFCFFF4247D0A8F0",
+    "physical_nodes": 2988,
+    "physical_elements": 2906,
+    "q4_elements": 2818,
+    "t3_elements": 88,
+    "active_q4_material_history_points": 11272,
+    "active_t3_material_history_points": 88,
+    "active_material_history_points": 11360,
+    "serialized_history_storage_slots": 11624,
+    "additional_t3_storage_slots": 264,
+    "selected_checkpoint_step": 1,
+    "selected_checkpoint_displacement_mm": 0.00885,
+    "nominal_fixed_displacement_hold_increments": 50,
+    "physical_source_changes_required": false,
+    "additional_datacheck_required": false,
+    "judgment": "The V4 solve can legitimately reuse the V3 datacheck because the actual numerical inputs are byte-identical. The current blocker is controller sequencing, not the physical package. Preserve the V4 manifest, PBS, deck, UEL, obstacle and execution sidecars if the correction can be confined to the controller and tests."
+  },
+  "v10r4_controller_review": {
+    "decision": "REJECT",
+    "classification": "DETERMINISTIC_PRE_RESERVATION_ROUTING_ORDER_DEFECT",
+    "reported_v4_regression_result": "4 passed in 10.12 seconds",
+    "reported_v3_regression_result": "3 passed",
+    "reported_g0_regression_result": "10 passed",
+    "independent_regression_execution": false,
+    "accepted_design_improvements": [
+      "Reduce unnecessary guarded SSH process launches.",
+      "Batch the small contract files into one remote operation.",
+      "Keep the large obstacle on the bounded guarded upload path.",
+      "Perform fallible contract staging before consuming a submission reservation.",
+      "Reuse the genuine successful Stage-1 datacheck.",
+      "Preserve exact manifest and predecessor binding."
+    ],
+    "blocking_implementation_defect": {
+      "source_1": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v4/Submit-Mode1Batch.ps1",
+      "source_2": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v4/exp_v5_g0_patch_trust_root.py",
+      "source_3": "scripts/hpc/Invoke-Mode1Execution.ps1",
+      "actual_new_sequence": [
+        "Invoke-Mode1Execution prepares the manifest.",
+        "Invoke-Mode1Execution obtains ready jobs through status.",
+        "Invoke-Mode1Execution invokes Submit-Mode1Batch.ps1.",
+        "Submit-Mode1Batch prepares the notification helper.",
+        "Submit-Mode1Batch invokes --verify-ps-routing.",
+        "The trust-root attempts to find the V4 reservation in g0_exp5_reservations.",
+        "The new reservation does not yet exist.",
+        "The trust-root raises the missing-active-reservation error.",
+        "Contract-file staging and qsub-safety-gate reservation are not reached."
+      ],
+      "direct_source_expression": "_req(isinstance(rrec, dict) and str(rrec.get(\"manifest_sha256\") or \"\").upper() == prof[\"manifest_sha256\"], f\"G0 reservation {prof['reservation_id']} not active in ledger\")",
+      "expected_fresh_v4_failure": "G0 reservation RES-M1P0-C1-C00-EXP5R1-V4-SOLVE-0001 not active in ledger",
+      "classification": "SOURCE_PROVEN_PREDICTED_FAILURE_NOT_A_NEW_NATIVE_OBSERVATION",
+      "judgment": "A command requiring an already active reservation cannot be moved ahead of the reservation-producing operation without separating its pre-reservation and post-reservation responsibilities."
+    },
+    "test_false_positive_analysis": {
+      "test": "test_v10r4_staging_runs_before_reservation_and_positive_stage2_with_real_1429325_receipt",
+      "negative_case": {
+        "finding": "Case A asserts only a nonzero process exit and absence of the gate-called log.",
+        "problem": "A failure at the preceding missing-reservation routing check satisfies both assertions even when the intended simulated UploadFile failure is never reached.",
+        "required_assertion": "Prove the guarded UploadFile mock was actually invoked, prove the exact simulated upload error was returned, prove that the reservation gate was never invoked, and compare the actual before/after ledger state."
+      },
+      "positive_case": {
+        "finding": "Case B calls gate.reserve before invoking Submit-Mode1Batch.ps1.",
+        "problem": "The manually created reservation satisfies the premature --verify-ps-routing requirement. The mock reservation gate then returns allow without exercising the real once-only reservation operation.",
+        "required_assertion": "Start with a qualified but unreserved V4 manifest. Execute the real production entrypoint and real reservation logic exactly once, with only external SSH, scheduler and notification infrastructure mocked."
+      },
+      "g0_backward_compatibility_case": {
+        "finding": "The small-contract G0 R1 test initializes a synthetic existing reservation before invoking Submit-Mode1Batch.ps1.",
+        "problem": "It checks the batched serialization and SSH-call pattern but does not establish fresh G0 reservation lifecycle compatibility.",
+        "required_assertion": "Retain the byte-level serialization test and additionally exercise the fresh unreserved lifecycle."
+      }
+    },
+    "batching_clarification": {
+      "status": "NONBLOCKING_IMPLEMENTATION_QUALIFICATION",
+      "finding": "The new Python batch writer uses a sequence of individual os.replace operations. Each file replacement is atomic, but the complete multi-file set is not a single atomic transaction.",
+      "required_action": "Describe this as batched per-file atomic replacement rather than an atomic multi-file transaction. Ensure partial staging failure leaves no consumed reservation and verify the complete staged set before the submission gate. Also check the total encoded command length rather than relying solely on each individual file being below 8192 bytes."
+    }
+  },
+  "gaps": [
+    {
+      "id": "P0-V4-R01",
+      "severity": "BLOCKING_CONTROLLER_DEPLOYMENT_AND_NATIVE_EXECUTION",
+      "finding": "Pre-reservation --verify-ps-routing requires a reservation that can only be created later by qsub-safety-gate.ps1.",
+      "required_correction": "Separate read-only pre-reservation validation from post-reservation authorization validation. Before staging, verify exact manifest identity, dependency eligibility and absence of conflicting or consumed reservations without creating one. After successful staging and real reservation creation, execute the existing active-reservation routing check before qsub. Preserve all exact-binding, dependency and duplicate-rejection requirements.",
+      "prohibited_shortcuts": [
+        "Do not manually pre-reserve the V4 job.",
+        "Do not remove the active-reservation validation.",
+        "Do not replace the real reservation gate with a permissive mock in production.",
+        "Do not reset or reuse the consumed V3 reservation.",
+        "Do not submit directly through qsub.",
+        "Do not authorize execution merely because the package hashes match."
+      ]
+    },
+    {
+      "id": "P0-V4-R02",
+      "severity": "BLOCKING_REGRESSION_QUALIFICATION",
+      "finding": "The current negative test can pass without reaching its intended failure injection, and the positive test conceals the source-level ordering defect through manual pre-reservation.",
+      "required_correction": "Exercise the fresh unreserved production lifecycle from Invoke-Mode1Execution.ps1 through Submit-Mode1Batch.ps1 and the actual qsub-safety-gate reservation logic. Mock external infrastructure only. Assert exact execution order, intended failure location, unchanged ledger on staging failure, one genuine local reservation on successful staging, one mock scheduler submission and duplicate rejection."
+    },
+    {
+      "id": "P0-V4-R03",
+      "severity": "MANDATORY_BEFORE_NATIVE_EXECUTION",
+      "finding": "The exact Windows Access-denied exception is reported but the underlying workstation restriction or resource failure is not independently established.",
+      "required_correction": "Recover the original exception trace and relevant process-launch diagnostics where available. Confirm that the approved guarded SSH mechanism remains operational under the existing workstation policy. Demonstrate the corrected staging operation through a non-submitting live verification. If access remains denied, stop and resolve the legitimate permission or infrastructure issue. Do not bypass security restrictions."
+    },
+    {
+      "id": "P0-V4-R04",
+      "severity": "MANDATORY_BEFORE_NATIVE_EXECUTION",
+      "finding": "The revised implementation stages files before reservation, but complete remote-byte verification must remain bound to the subsequently authorized package.",
+      "required_correction": "Verify all staged contract-file hashes after batching and large-file upload. Demonstrate the handling of partial batch failure and total command-length bounds. Keep the actual reservation and qsub operation downstream of successful verification. Preserve the existing fresh preflight, exact command and authenticated predecessor conditions."
+    }
+  ],
+  "image_review": {
+    "path": "results/validation/cross_benchmark_resolution_v2/figures/fig02_c1_c2_c4_fix13_meshes_review.png",
+    "sha256": "D295CF269D4726545C191DFB3B59B6A5960CA078694F85BB8BCEB3FFBAF807C7",
+    "status": "CURRENT_COMMIT_HASH_VERIFIED_PREVIOUS_VISUAL_INSPECTION_REUSED",
+    "classification": "UNCHANGED_HISTORICAL_OFFLINE_MESH_EVIDENCE",
+    "judgment": "The figure remains consistent with the previously inspected canonical and FIX-13 offline mesh comparison. It is not a native donor damage result and cannot establish successful state transfer or crack propagation."
+  },
+  "next_bounded_operation": {
+    "operation_id": "P0_C1_V10R4_PRE_RESERVATION_ORDERING_CLOSEOUT_R2",
+    "execution_scope": "OFFLINE_CONTROLLER_CORRECTION_AND_NON_SUBMITTING_VERIFICATION_ONLY",
+    "retain_existing_v4_solve_manifest": true,
+    "retain_existing_v4_solve_pbs": true,
+    "retain_existing_v4_numerical_package": true,
+    "retain_authenticated_1429325_stage1_datacheck": true,
+    "preferred_minimal_changed_candidate_files": [
+      "Submit-Mode1Batch.ps1",
+      "exp_v5_g0_patch_trust_root.py"
+    ],
+    "preserve_accepted_v4_profile_additions": [
+      "preflight_package49_authorization.py",
+      "Invoke-GuardedSsh.ps1"
+    ],
+    "required_lifecycle": [
+      "Exact manifest and dependency validation.",
+      "Read-only pre-reservation eligibility check.",
+      "Notification helper preparation.",
+      "Bounded contract-file staging.",
+      "Complete staged-byte verification.",
+      "Actual once-only reservation through qsub-safety-gate.ps1.",
+      "Post-reservation exact-routing verification.",
+      "Exactly one guarded mock scheduler submission.",
+      "Submission receipt registration.",
+      "Duplicate and ambiguous-operation rejection."
+    ],
+    "mandatory_offline_tests": [
+      {
+        "test": "Fresh V4 positive production lifecycle",
+        "initial_state": "Qualified exact V4 manifest with authenticated 1429325 predecessor and no V4 reservation.",
+        "acceptance": "Actual production entrypoint, actual prepare/status, actual reservation gate and actual trust-root checks complete in correct order; exactly one mock submission receipt is recorded. No manual gate.reserve call before Submit-Mode1Batch."
+      },
+      {
+        "test": "Large obstacle upload failure",
+        "initial_state": "Fresh unreserved exact V4 manifest.",
+        "acceptance": "The UploadFile mock is reached and deliberately fails. The exact injected error is observed. No reservation or submission is created. Existing ledger records remain unchanged."
+      },
+      {
+        "test": "Small contract batch failure",
+        "initial_state": "Fresh unreserved exact V4 manifest.",
+        "acceptance": "The batch-write operation is reached and fails deliberately. No reservation is consumed and no submission occurs."
+      },
+      {
+        "test": "Remote staged-byte mismatch",
+        "initial_state": "Fresh unreserved exact V4 manifest.",
+        "acceptance": "A deliberately altered staged contract file is detected before reservation. No qsub is reached."
+      },
+      {
+        "test": "Post-reservation routing protection",
+        "initial_state": "Authentic dependency and exactly one newly created reservation.",
+        "acceptance": "Correct reservation passes; missing, foreign, altered or mismatched reservation fails closed. No submission is permitted without the active exact reservation."
+      },
+      {
+        "test": "Duplicate execution rejection",
+        "initial_state": "Already reserved or mock-submitted V4 manifest.",
+        "acceptance": "No second reservation or submission occurs. Existing receipt and ledger records are preserved."
+      },
+      {
+        "test": "Authenticated predecessor controls",
+        "initial_state": "Fresh unreserved V4 manifest.",
+        "acceptance": "The genuine 1429325 terminal receipt passes. Foreign, altered, incorrectly bound or missing predecessor evidence fails."
+      },
+      {
+        "test": "Small-file G0 R1 backward compatibility",
+        "initial_state": "Isolated fresh mock ledger with no pre-created reservation.",
+        "acceptance": "The actual fresh production lifecycle completes with the correct batched file bytes, exact reservation semantics and one mock submission."
+      }
+    ],
+    "completion_requirements": [
+      "Publish the corrected isolated candidate and exact source hashes.",
+      "Publish actual test results including failure-injection reachability and production-order assertions.",
+      "Publish a compact machine-readable lifecycle trace showing where reservation creation occurs.",
+      "Preserve the native 1429325 receipt and original consumed V3 solve reservation.",
+      "Demonstrate non-submitting workstation staging verification using the existing approved guarded mechanism.",
+      "Return one exact-hash review request for the single V4 solve."
+    ],
+    "new_pbs_submissions_authorized": 0,
+    "native_datacheck_reruns_authorized": 0,
+    "live_controller_deployment_authorized": false,
+    "automatic_retries_authorized": 0
+  },
+  "execution_authorization": {
+    "decision": "REJECT_CURRENT_V10R4_DEPLOYMENT_AND_NATIVE_RELEASE",
+    "requested_operation": "P0_CASE1_C00_ADMISSIBLE_DONOR_V4_SINGLE_JOB_SOLVE_REUSING_1429325",
+    "current_v4_controller_deployment_authorized": false,
+    "current_v4_solve_submission_authorized": false,
+    "reuse_1429325_datacheck_accepted": true,
+    "current_native_submission_allowance": 0,
+    "future_proposed_release_after_independent_closeout": {
+      "job_id": "PK_C1_C00_EXP5R1_DONOR_V4",
+      "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V4-SOLVE-0001",
+      "manifest_sha256": "3B5981F153C942B00C55BCB7CD5FFB065C4FBD9D456B009CFE58137A482766A8",
+      "pbs_sha256": "5DF9EB1120F76B30A6FD257AA697BAD9ECDE45D31163E9006F302316FE914267",
+      "predecessor_pbs_job_id": "1429325.mmaster02",
+      "predecessor_terminal_receipt_file_sha256": "6019B858733DE78ED03F4EDAF739C4FC57CF39E04C59F6173F8EB212B2111E09",
+      "entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+      "receipt_flag": "-G0Stage1ReceiptPath project_coordination/p0_c1_v3_stage1_terminal_receipt.json",
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 2,
+        "execution": "single-rank serial",
+        "queue": "entry_imfdfkmq",
+        "smp": false,
+        "mpi": false
+      },
+      "proposed_max_submissions": 1,
+      "automatic_retry": false,
+      "authorization_status": "NOT_RELEASED_BY_THIS_REVIEW"
+    },
+    "receiver_remeshing_execution_authorized": false,
+    "adaptive_state_transfer_execution_authorized": false,
+    "receiver_hold_execution_authorized": false,
+    "forward_adaptive_propagation_execution_authorized": false
+  },
+  "retained_native_checkpoint_acceptance_contract": {
+    "checkpoint": {
+      "step": 1,
+      "terminal_step_time": 1.0,
+      "target_displacement_mm": 0.00885,
+      "displacement_tolerance_mm": 1e-9,
+      "accepted_increment": "DETERMINE_FROM_GENUINE_NATIVE_RECORD",
+      "nominal_hold_increments": 50
+    },
+    "G_CKPT_01": {
+      "name": "Newly committed mechanical equilibrium",
+      "mechanical_residual_tolerance_kN": 1e-7,
+      "global_reaction_equilibrium_tolerance_kN": 1e-7,
+      "requirement": "Evaluate the actual mechanical operator using newly committed damage and the exact checkpoint displacement field. Report lagged and committed-state residuals separately."
+    },
+    "G_CKPT_02": {
+      "name": "Committed constrained phase-field stationarity",
+      "phase_stationarity_tolerance_kNmm": 1e-6,
+      "requirement": "Evaluate the mixed Q4/T3 phase operator using committed history and actual obstacle constraints. Verify primal feasibility, stationarity and active-bound signs."
+    },
+    "G_CKPT_03": {
+      "name": "Damage and history admissibility",
+      "damage_bounds_tolerance": 1e-7,
+      "damage_irreversibility_tolerance": 1e-7,
+      "minimum_committed_history_difference": -1e-12,
+      "requirement": "Audit every accepted increment using sufficiently precise evidence. Distinguish element-average SDV1, nodal damage, reconstructed integration-point damage and full committed history."
+    },
+    "G_CKPT_04": {
+      "name": "Authenticated committed-state snapshot",
+      "physical_nodes": 2988,
+      "active_material_history_points": 11360,
+      "allocated_history_slots": 11624,
+      "additional_t3_storage_slots": 264,
+      "requirement": "Authenticate the snapshot, manifest, IMIX8 digests and complete matching checkpoint identity. Use four active material history points per Q4 and one per T3."
+    },
+    "G_CKPT_05": {
+      "name": "Causal damage trigger and incomplete fracture",
+      "minimum_maximum_nodal_damage": 0.5,
+      "reaction_screen_kN": 0.2,
+      "requirement": "Establish the damage trigger and incomplete-fracture condition from the authentic selected checkpoint and its spatial crack geometry. Do not use later fields."
+    },
+    "G_CKPT_06": {
+      "name": "Incremental and cumulative energy accounting",
+      "energy_balance_tolerance_kNmm": 1e-7,
+      "requirement": "Distinguish ramp, fixed-displacement hold and continuation. Measure accumulated external work, elastic energy, fracture energy and genuine balance error. The elastic identity alone is not sufficient."
+    },
+    "transfer_admission_rule": "All six gates must pass using authentic and sufficiently precise evidence. Any FAIL, UNVERIFIED or MISSING mandatory gate prohibits adaptive transfer.",
+    "numerical_acceptance_status": "NOT_YET_MEASURED"
+  },
+  "preservation_requirements": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "exp_v5_r1_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "protected_job": "1424916",
+    "preserve_b45k_job": "1429182.mmaster02",
+    "b45k_reported_status": "RUNNING_WALLTIME_06_11_17_CPU_97_PERCENT_UNTOUCHED",
+    "b45k_live_status_independently_verified": false,
+    "preserve_rc03_r3_datacheck": "1429183.mmaster02",
+    "preserve_native_datacheck": "1429325.mmaster02",
+    "preserve_consumed_reservations": [
+      "RES-M1G0-EXP5-PATCH-DC-0001",
+      "RES-M1G0-EXP5R1-PATCH-DC-0001",
+      "RES-M1G0-EXP5R1-PATCH-SOLVE-0001",
+      "RES-M1P0-C1-C00-EXP5R1-V2-DC-0001",
+      "RES-M1P0-C1-C00-EXP5R1-V3-DC-0001",
+      "RES-M1P0-C1-C00-EXP5R1-V3-SOLVE-0001",
+      "RES-M1C3-N2-5E5842D18EAD-PK_C1_C00_EXP5R1_DONOR_V3"
+    ],
+    "preserve_unconsumed_v4_reservation": "RES-M1P0-C1-C00-EXP5R1-V4-SOLVE-0001",
+    "preserve_other_assets": [
+      "B45K_V6",
+      "RC03_V4_R3",
+      "H15",
+      "HOLD_AT_V3",
+      "F1852",
+      "FIX-13",
+      "Canonical Case 1 geometry",
+      "All registered physical acceptance thresholds",
+      "Successful V3 datacheck evidence and terminal receipt",
+      "Original V3 solve abort evidence",
+      "Original V10R4 candidate and regression results as historical evidence",
+      "Independent thesis revision worktree",
+      "Original thesis PDF backup"
+    ],
+    "scheduler_job_interference_authorized": false,
+    "production_uel_modification_authorized": false,
+    "exp_v5_r1_modification_authorized": false,
+    "numerical_package_modification_authorized": false,
+    "thesis_revision_interference_authorized": false
+  },
+  "qualification_status": {
+    "p0_v3_stage1_native_datacheck": "ACCEPTED",
+    "p0_v3_wrapper_cli_correction": "NATIVELY_QUALIFIED",
+    "p0_v3_stage1_receipt": "ACCEPTED_ARCHIVED_EVIDENCE_SCOPE",
+    "p0_v3_solve_reservation": "CONSUMED_PRESERVED",
+    "p0_v3_solve_execution": "NOT_RECORDED_AS_SUBMITTED",
+    "p0_v4_physical_package_identity": "ACCEPTED",
+    "p0_v4_predecessor_datacheck_reuse": "ACCEPTED_IN_PRINCIPLE",
+    "v10r4_pre_reservation_staging_design": "ACCEPTED_IN_PRINCIPLE",
+    "v10r4_current_routing_implementation": "FAIL",
+    "v10r4_fresh_unreserved_production_lifecycle": "NOT_QUALIFIED",
+    "v10r4_current_deployment": "NOT_AUTHORIZED",
+    "p0_v4_native_solve": "NOT_AUTHORIZED",
+    "p0_native_donor_admissibility": "UNVERIFIED",
+    "p0_newly_committed_mechanical_equilibrium": "UNVERIFIED",
+    "p0_committed_phase_stationarity": "UNVERIFIED",
+    "p0_damage_irreversibility": "UNVERIFIED",
+    "p0_incremental_energy_balance": "UNVERIFIED",
+    "g0_r1_post_commit_step1_equilibrium": "FAIL_PRESERVED",
+    "g0_r1_full_run_energy_balance": "FAIL_PRESERVED",
+    "fix13_native_case1_transfer": "NOT_AUTHORIZED",
+    "method_c_completion": "NOT_ACHIEVED"
+  },
+  "next_instruction_to_antigravity": "Execute P0_C1_V10R4_PRE_RESERVATION_ORDERING_CLOSEOUT_R2 as one narrowly bounded offline correction. The genuine native datacheck 1429325 is accepted and must not be repeated. Preserve the V4 numerical package, exact deck, UEL, obstacle, loading schedule and successful predecessor receipt. Correct the deterministic ordering defect: the V10R4 Submit-Mode1Batch.ps1 invokes --verify-ps-routing before qsub-safety-gate.ps1, but the trust-root still requires an active reservation. Introduce a separate read-only pre-reservation validation that checks exact package identity, predecessor eligibility and absence of conflicting reservations without creating one. Perform contract staging and verify all staged hashes. Then invoke the real once-only reservation gate and retain the existing active-reservation routing validation before qsub. Do not weaken the existing trust-root checks. Correct the regression harness so the positive path starts with an unreserved V4 manifest and enters through the real Invoke-Mode1Execution.ps1, without manually calling gate.reserve before Submit-Mode1Batch.ps1 and without mocking away the actual reservation logic. For each injected staging failure, assert that the intended failure operation was actually reached, identify the exact failure, and verify unchanged reservation and submission records. Preserve the real 1429325 predecessor, negative receipt controls, duplicate rejection and G0 backward compatibility. Check total encoded command length and distinguish per-file atomic replacement from a multi-file transaction. Recover the original Windows exception trace where available and conduct non-submitting guarded staging verification within the existing workstation permissions. If access remains denied, report and resolve the legitimate infrastructure or permission issue without bypassing restrictions. Publish the corrected isolated candidate, updated hashes, actual regression results and production lifecycle trace. Keep the existing V4 execution package hashes unchanged wherever possible. Return one exact-hash independent review handoff requesting only the single V4 donor solve, one CPU, 16 GB, two hours, serial, one submission maximum and zero retries. This correction authorizes zero PBS submissions, zero datacheck reruns, zero live controller deployments, zero UEL modifications, zero physical parameter changes and zero interference with protected jobs. Do not reopen G0 or introduce unrelated controller redesign.",
+  "instruction": "ACCEPT the native 1429325 datacheck and preserve its authenticated receipt. REJECT the current V10R4 deployment because the proposed pre-reservation routing check requires an already existing reservation. Fix this specific sequencing defect and its misleading regression coverage. No new datacheck, numerical modification or native solve is authorized in this review.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The canonical Case 1 numerical package has successfully completed native datacheck, but donor execution has not occurred. The immediate blocker is a source-proven controller reservation-ordering defect, not a measured physical failure. Once corrected, the authenticated donor experiment must determine newly committed mechanical equilibrium, constrained phase stationarity, damage and history admissibility, causal refinement suitability and genuine energy balance.",
+    "expected_numerical_result": "Complete the narrow offline controller correction without changing the existing V4 numerical inputs or repeating datacheck. Demonstrate a fresh unreserved production lifecycle with verified staging, exactly one genuine local mock-execution reservation, one mock scheduler submission and fail-closed negative controls. Publish exact hashes for subsequent release of the single Case 1 donor solve and retain the six-gate checkpoint audit at 0.008850 mm.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

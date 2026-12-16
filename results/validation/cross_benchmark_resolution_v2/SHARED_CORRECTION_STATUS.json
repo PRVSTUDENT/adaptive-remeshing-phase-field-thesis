@@ -12,7 +12,8 @@
     "HND-C22R-G0EXP5R1-20261216-003 (REJECT / DIAGNOSE -> G0-R1-AUDIT-01..06 reconciled)",
     "HND-C22R-G0EXP5R1-20261216-004 (ACCEPTED G0 R1 reconciled audit; 4 offline readiness items P0-R01..R04 + G0-R1-CLASSIFICATION-07)",
     "HND-C22R-G0EXP5R1-20261216-005 (APPROVE V10R2 + P0 V2 conditional; V2 DC 1429286 Abaqus rc=0 before argparse exit 2)",
-    "HND-C22R-G0EXP5R1-20261216-006 (APPROVE V10R3 + P0 V3 conditional; V3 DC 1429325.mmaster02 PASSED Exit_status=0; V3 SOLVE pre-qsub Access denied)"
+    "HND-C22R-G0EXP5R1-20261216-006 (APPROVE V10R3 + P0 V3 conditional; V3 DC 1429325.mmaster02 PASSED Exit_status=0; V3 SOLVE pre-qsub Access denied)",
+    "HND-C22R-G0EXP5R1-20261216-007 (APPROVE 1429325 DC + V4 numerical package; REJECT V10R4 ordering defect P0-V4-R01..R04 -> closed in isolated V10R4-R2)"
   ],
   "preserved_identities": {
     "b45k_running_job": "1429182.mmaster02",
@@ -80,7 +81,7 @@
     },
     "restart_parity": "UNVERIFIED",
     "repeated_multilevel_refinement": "NOT_QUALIFIED",
-    "native_qualification_status": "V10R3_DEPLOYED__1429325_V3_DC_PASSED_EXIT0__V3_SOLVE_PRE_QSUB_ACCESS_DENIED__P0_V4_AND_V10R4_READY",
+    "native_qualification_status": "V10R3_DEPLOYED__1429325_DC_ACCEPTED_BY_HND007__V4_SOLVE_AND_V10R4_R2_READY_PENDING_HND008",
     "g0_r1_independent_review_decision": "ACCEPTED_AS_EVIDENCE_QUALIFIED_PATCH_INVESTIGATION",
     "g0_r1_accepting_review_correlation_id": "HND-C22R-G0EXP5R1-20261216-004",
     "g0_r1_accepting_review_sha256": "C0889EE7A735A73ED2F1DB5FFB03CA61ED77482F2D7CBD62E90AAD6A93C9DBC2",
@@ -148,7 +149,25 @@
       "package_summary_sha256": "93E49241C19698CB932D3FB5BFF2CE0F1169761A7FC1C94653D4956EE63A8137",
       "controller_v10r4_summary_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v4/CANDIDATE_SUMMARY.json",
       "controller_v10r4_summary_sha256": "63439D84E400371A08E3EFB8CF121A3567F5367FB5DC8BFEB8163B7C70172A4D",
+      "status": "PRESERVED_HISTORICAL_CANDIDATE_REJECTED_BY_HND007_SUPERSEDED_BY_V10R4_R2",
       "reuses_stage1_dc_job": "1429325.mmaster02",
+      "deployed_live": false
+    },
+    "p0_case1_v10r4_r2_controller_closeout": {
+      "controller_v10r4_r2_summary_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v4_r2/CANDIDATE_SUMMARY.json",
+      "controller_v10r4_r2_summary_sha256": "97A7F7E099ED0E4EF2A4240CFD525146CAD1E64343FDC3F995F05198999FEF42",
+      "lifecycle_trace_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v4_r2/P0_V4_R2_LIFECYCLE_TRACE.json",
+      "lifecycle_trace_sha256": "459FF3B59D53D7B3D9794291E3D1EE2B3D040CD6A4AA566F6ADA02C8C264D6EC",
+      "workstation_ssh_diag_path": "results/validation/cross_benchmark_resolution_v2/controller_p0_case1_candidate_v4_r2/P0_V4_R03_WORKSTATION_SSH_DIAGNOSTIC.json",
+      "workstation_ssh_diag_sha256": "4588067A84490704CFDC187195A3D3189C1D2E176CCADCEA02CBCC55BC2833A8",
+      "v10r4_r2_lifecycle_tests": "8/8 PASSED in 51.44s via REAL Invoke-Mode1Execution.ps1 + qsub-safety-gate.ps1 (no manual gate.reserve)",
+      "closes_hnd007_findings": [
+        "P0-V4-R01",
+        "P0-V4-R02",
+        "P0-V4-R03",
+        "P0-V4-R04"
+      ],
+      "preserves_unchanged_p0_v4_solve_package": true,
       "deployed_live": false
     }
   },

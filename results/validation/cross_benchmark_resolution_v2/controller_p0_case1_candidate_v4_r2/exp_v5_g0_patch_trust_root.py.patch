@@ -1,0 +1,120 @@
+--- a/scripts/hpc/exp_v5_g0_patch_trust_root.py
++++ b/scripts/hpc/exp_v5_g0_patch_trust_root.py
+@@ -33,6 +33,7 @@
+ P0_C1_R1_V2_SOLVE_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_V2_SOLVE_EXACT_BINDING_V1"
+ P0_C1_R1_V3_DC_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_V3_DC_EXACT_BINDING_V1"
+ P0_C1_R1_V3_SOLVE_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_V3_SOLVE_EXACT_BINDING_V1"
++P0_C1_R1_V4_SOLVE_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_V4_SOLVE_EXACT_BINDING_V1"
+ 
+ EXP_V5_FILENAME = "f42_mixed_uel_committed_obstacle_exp_v5.for"
+ EXP_V5_UEL_SHA = "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D"
+@@ -330,6 +331,43 @@
+         "predecessor_contract_id": P0_C1_R1_V3_DC_CONTRACT_ID,
+         "abaqus_mode_flag": "interactive",
+     },
++    P0_C1_R1_V4_SOLVE_CONTRACT_ID: {
++        "contract_id": P0_C1_R1_V4_SOLVE_CONTRACT_ID,
++        "manifest_sha256": "3B5981F153C942B00C55BCB7CD5FFB065C4FBD9D456B009CFE58137A482766A8",
++        "technical_stage": "C1-2",
++        "campaign_id": "CROSSBENCH_EXP_V5_R1_P0_CASE1_V4",
++        "stage": 2,
++        "stage_kind": "DONOR_SOLVE",
++        "job": "PK_C1_C00_EXP5R1_DONOR_V4",
++        "job_kind": "SOLVE",
++        "execution_mode": "SOLVE",
++        "operation": "P0_C1_C00_EXP5R1_DONOR_V4_SOLVE",
++        "attempt_id": "P0-C1-C00-EXP5R1-V4-SOLVE-0001",
++        "auth_id": "P0-C1-C00-EXP5R1-V4-SOLVE-AUTH-0001",
++        "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V4-SOLVE-0001",
++        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v4_solve",
++        "pbs": "submit_PK_C1_C00_EXP5R1_DONOR_V4.pbs",
++        "pbs_sha256": "5DF9EB1120F76B30A6FD257AA697BAD9ECDE45D31163E9006F302316FE914267",
++        "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v4_solve/submit_PK_C1_C00_EXP5R1_DONOR_V4.pbs"',
++        "cb_exec_mode_sha256": "4BCF4E5B9E3CA1523E8CBA781DF6BF2B5B388E84D2BBDC5F062C5F25CDAEA852",
++        "cb_attempt_auth_sha256": "9BF2D87FD6FF784B76712B7A41574232E5531646DEAC9B5D14380EC455737E11",
++        "uel_filename": EXP_V5_R1_FILENAME,
++        "uel_sha256": EXP_V5_R1_UEL_SHA,
++        "uel_anchor_sha256": EXP_V5_R1_ANCHOR_SHA,
++        "deck_filename": "PK_C1_C00_EXP5R1_DONOR_V3.inp",
++        "deck_sha256": "FC10EA02B48E24043FC2F7D5D4A94B293A0284A5771D24C26012A7F6E70AFF24",
++        "deck_heading": "EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR_V3",
++        "mesh_sha256": "9F983914FB4026A3FE62D04E1F46D2846353E7DE38433CF6FFCFFF4247D0A8F0",
++        "d_lb_digest": "EFBF2E29EC1089B9",
++        "conn_digest": "BC3A71AE5B72C41A",
++        "nphys": 2906,
++        "nnode": 2988,
++        "walltime_hours": 2,
++        "obst_txt_sha256": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
++        "predecessor_job": "PK_C1_C00_EXP5R1_DONOR_V3_DC",
++        "predecessor_contract_id": P0_C1_R1_V3_DC_CONTRACT_ID,
++        "abaqus_mode_flag": "interactive",
++    },
+ }
+ 
+ _HEX64 = re.compile(r"^[0-9A-Fa-f]{64}$")
+@@ -782,13 +820,56 @@
+     }
+ 
+ 
++def verify_pre_reservation_readonly(manifest_path: Path, job_id: str, root: Path) -> dict:
++    """Read-only pre-reservation validation for G0/P0 packages; creates NO reservation."""
++    mpath = manifest_path.resolve()
++    batch = json.loads(mpath.read_text(encoding="utf-8"))
++    files = batch.get("files") or {}
++    jobs = [j for j in batch.get("jobs", []) if j.get("id") == job_id]
++    _req(len(jobs) == 1, "Job missing/ambiguous in G0 manifest")
++    prof = validate_g0_manifest(batch, files, jobs[0], mpath)
++
++    lpath = Path(root) / "project_coordination" / "MODE1_EXECUTION_LEDGER.json"
++    _req(lpath.is_file(), "MODE1_EXECUTION_LEDGER.json missing for pre-reservation validation")
++    data = json.loads(lpath.read_text(encoding="utf-8"))
++
++    ctrl_res_id = f"RES-M1C3-N2-{prof['manifest_sha256'][:12]}-{prof['job']}"
++    ctrl_res_map = data.get("reservations") or {}
++    _req(ctrl_res_id not in ctrl_res_map, f"Conflicting or consumed controller reservation: {ctrl_res_id}")
++
++    sub_path = Path(root) / "project_coordination" / "MODE1_BATCH_SUBMISSIONS.json"
++    if sub_path.is_file():
++        sub_all = json.loads(sub_path.read_text(encoding="utf-8"))
++        dk = prof["manifest_sha256"]
++        existing_sub = ((sub_all.get(dk.lower()) or sub_all.get(dk) or {}).get(prof["job"]))
++        _req(existing_sub is None, f"Submission receipt already exists for {prof['job']} ({dk[:12]})")
++
++    # assert_g0_dependency_ready verifies prof['reservation_id'] is NOT in g0_exp5_reservations
++    # and, for Stage 2, authenticates the Stage-1 terminal receipt & MODE1_BATCH_SUBMISSIONS binding.
++    shadow_data = json.loads(json.dumps(data))
++    assert_g0_dependency_ready(batch, shadow_data, root=Path(root))
++    return {
++        "ok": True,
++        "mode": "pre_reservation_read_only",
++        "stage": prof["stage"],
++        "job": prof["job"],
++        "reservation_id": prof["reservation_id"],
++        "controller_reservation_id": ctrl_res_id,
++    }
++
++
+ def main() -> int:
+     parser = argparse.ArgumentParser()
++    parser.add_argument("--verify-pre-reservation", action="store_true")
+     parser.add_argument("--verify-ps-routing", action="store_true")
+     parser.add_argument("--manifest", required=True)
+     parser.add_argument("--job", required=True)
+     parser.add_argument("--root", required=True)
+     args = parser.parse_args()
++    if args.verify_pre_reservation:
++        out = verify_pre_reservation_readonly(Path(args.manifest), args.job, Path(args.root))
++        print(json.dumps(out))
++        return 0
+     if args.verify_ps_routing:
+         mpath = Path(args.manifest).resolve()
+         batch = json.loads(mpath.read_text(encoding="utf-8"))
+@@ -807,7 +888,7 @@
+             shadow = dict(data)
+             shadow["g0_exp5_reservations"] = {}
+             assert_g0_dependency_ready(batch, shadow, root=Path(args.root))
+-        print(json.dumps({"ok": True, "stage": prof["stage"], "job": prof["job"], "reservation_id": prof["reservation_id"]}))
++        print(json.dumps({"ok": True, "mode": "post_reservation_active", "stage": prof["stage"], "job": prof["job"], "reservation_id": prof["reservation_id"]}))
+         return 0
+     return 1
+ 

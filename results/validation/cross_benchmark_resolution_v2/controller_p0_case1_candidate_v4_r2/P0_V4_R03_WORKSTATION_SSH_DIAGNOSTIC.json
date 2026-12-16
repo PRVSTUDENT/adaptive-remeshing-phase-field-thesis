@@ -1,0 +1,21 @@
+{
+  "schema": "P0_V4_R03_WORKSTATION_SSH_DIAGNOSTIC_V1",
+  "live_guarded_ssh_sha256": "C0FD4B2A57E2F2B0C985595FF164444A44EEC6CD5F8F25A24D26D8E0AC83D1BA",
+  "ps1_ast_checks": {
+    "Submit-Mode1Batch.ps1": {
+      "returncode": 0,
+      "errors": 0
+    },
+    "Invoke-GuardedSsh.ps1": {
+      "returncode": 0,
+      "errors": 0
+    }
+  },
+  "non_submitting_ssh_connectivity_ok": true,
+  "non_submitting_guarded_upload_ok": true,
+  "non_submitting_python3_hash_verify_ok": true,
+  "remote_cb_exec_mode_v3_sha256": "b79dcedaca1a00397d96dbb9c3f4b4d1d3a348cb276b46a070a9aa381600136b",
+  "v3_solve_attempts_dir_absent": true,
+  "scheduler_qstat_u_snapshot": "GUARDED_WORKSTATION_OK\nmlogin01.cluster\n\nmmaster02: \n                                                            Req'd  Req'd   Elap\nJob ID          Username Queue    Jobname    SessID NDS TSK Memory Time  S Time\n--------------- -------- -------- ---------- ------ --- --- ------ ----- - -----\n1429182.mmaste* pr21vyci normal_* C3_B45K_R* 691145   1   1   16gb 08:00 R 06:36\ntotal 812\ndrwxr-xr-x  2 pr21vyci t2-dg-role_student   4096 Dec 16 15:52 .\ndrwxr-xr-x 44 pr21vyci t2-dg-role_student   4096 Dec 16 15:48 ..\n-rw-r--r--  1 pr21vyci t2-dg-role_student   6400 Dec 16 15:49 M1_P0_C1_C00_EXP5R1_DONOR_V3_MANIFEST.json\n-rw-r--r--  1 pr21vyci t2-dg-role_student 365385 Dec 16 15:49 PK_C1_C00_EXP5R1_DONOR_V3.inp\n-rw-r--r--  1 pr21vyci t2-dg-role_student     65 Dec 16 15:48 cb_attempt_auth_v1.sha256\n-rw-r--r--  1 pr21vyci t2-dg-role_student    664 Dec 16 15:48 cb_attempt_auth_v1.txt\n-rw-r--r--  1 pr21vyci t2-dg-role_student     65 Dec 16 15:48 cb_exec_mode_v3.sha256\n-rw-r--r--  1 pr21vyci t2-dg-role_student    767 Dec 16 15:48 cb_exec_mode_v3.txt\n-rw-r--r--  1 pr21vyci t2-dg-role_student     65 Dec 16 15:49 cb_obstacle_v1.sha256\n-rw-r--r--  1 pr21vyci t2-dg-role_student 104996 Dec 16 15:49 cb_obstacle_v1.txt\n-rw-r--r--  1 pr21vyci t2-dg-role_student 174421 Dec 16 15:49 f42_mixed_uel_committed_obstacle_exp_v5_r1.for\n-rw-r--r--  1 pr21vyci t2-dg-role_student   2200 Dec 16 15:53 g0_stage1_terminal_receipt.json\n-rw-r--r--  1 pr21vyci t2-dg-role_student  11258 Dec 16 15:49 job_notifications.sh\n-rw-r--r--  1 pr21vyci t2-dg-role_student  30305 Dec 16 15:49 n2_execution_guard.py\n-rw-r--r--  1 pr21vyci t2-dg-role_student    470 Dec 16 15:52 notify_mode1_submitted.sh\n-rw-r--r--  1 pr21vyci t2-dg-role_student  85601 Dec 16 15:53 preflight_package49_authorization.py\n-rw-r--r--  1 pr21vyci t2-dg-role_student   2222 Dec 16 15:49 submit_PK_C1_C00_EXP5R1_DONOR_V3.pbs",
+  "root_cause_note": "Transient Windows CreateProcess Access-denied / PowerShell OSError [Errno 22] mitigated deterministically in V10R4-R2 by (a) [Diagnostics.ProcessStartInfo] in Invoke-G0TrustRootPy, (b) reducing SSH child spawns via bounded <16384-char batched per-file os.replace, and (c) staging+SHA256 verification before qsub-safety-gate reservation. No workstation security restriction bypassed."
+}
