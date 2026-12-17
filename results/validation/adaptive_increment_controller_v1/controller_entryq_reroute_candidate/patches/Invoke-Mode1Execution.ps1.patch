@@ -1,0 +1,13 @@
+--- a/scripts/hpc/Invoke-Mode1Execution.ps1
++++ b/scripts/hpc/Invoke-Mode1Execution.ps1
+@@ -13,7 +13,9 @@
+  if([IO.Path]::GetFileName($property.Name) -cne $property.Name){throw 'Unsafe filename'}
+  if((Get-FileHash (Join-Path (Split-Path -Parent $ManifestPath) $property.Name)).Hash.ToLowerInvariant() -cne $property.Value){throw "Candidate hash mismatch: $($property.Name)"}
+ }
+-$selectedQueue = 'entry_imfdfkmq'
++$hasEntryq = @($batch.jobs | Where-Object { $_.queue -ceq 'entryq' }).Count
++if($hasEntryq -gt 0 -and $hasEntryq -ne @($batch.jobs).Count){throw 'Mixed entryq and non-entryq queues in one batch prohibited'}
++$selectedQueue = if($hasEntryq -gt 0){'entryq'}else{'entry_imfdfkmq'}
+ if($AutoQueue){
+     $py = (Get-Command python -ErrorAction SilentlyContinue).Source
+     if(-not $py){$py='C:\Users\pruth\AppData\Local\Programs\Python\Python313\python.exe'}
