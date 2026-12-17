@@ -1,0 +1,36 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-NORMAL-R3-C2R-20261217-004",
+    "task_id":  "NORMAL_BASELINES_R3_20261217",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch":  "exp/normal-baselines-20261217",
+    "commit_sha":  "47e90913eb498d1eef1a8016a5efef83f0741e16",
+    "model_used":  "Codex GPT-6 (exact variant not exposed)",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "normal_baseline_resolution_and_comparison",
+                              "numerical_uncertainty":  "Whether a 50024-element fixed mesh and R3 can traverse Case 2 snap-through and reach force or path completion with the proposed RIKS continuation.",
+                              "expected_numerical_result":  "One exact Case 2 DC then on authenticated exit-zero receipt one 12-hour solve. Evaluate actual terminal RF2 and crack path; no claim of completion.",
+                              "indicator_type":  "SYNTHETIC_TEST",
+                              "indicator_role":  "SCHEMA_PLACEHOLDER_NO_INDICATOR_USED",
+                              "causal_evidence_status":  "PLANNED"
+                          },
+    "request":  "Review this exact Case 2 package for bounded DC then conditional SOLVE. R3 regression passed all 50 matched increments at printed precision. Case 2 rebuilt because historical mesh violated h \u003c= l0/2. Current mesh has 50024 elements, maximum edge .0034028783 \u003c .00375 mm in declared crack-region box, polygon geometry and signed-element quality pass. Step 1 cosine to .0050 mm; Step 2 RIKS; no automatic force stop. Prior scientific review approved the baseline approach; evaluate these exact files and risks. Return exactly one json-fenced JSON response with no surrounding prose; master goal OPEN.",
+    "evidence":  {
+                     "report":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/47e90913eb498d1eef1a8016a5efef83f0741e16/project_coordination/OVERNIGHT_NORMAL_BASELINES_20261217.md",
+                     "regression":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/47e90913eb498d1eef1a8016a5efef83f0741e16/project_coordination/NORMAL_BASELINES_R3_REGRESSION_1429964.json",
+                     "mesh":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/47e90913eb498d1eef1a8016a5efef83f0741e16/project_coordination/NORMAL_BASELINES_R3_REFINED_MESH_AUDIT_20261217.json",
+                     "geometry":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/47e90913eb498d1eef1a8016a5efef83f0741e16/project_coordination/NORMAL_BASELINES_R3_CASE2R_POLYGON_20261217.json",
+                     "quality":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/47e90913eb498d1eef1a8016a5efef83f0741e16/project_coordination/NORMAL_BASELINES_R3_CASE2R_QUALITY_20261217.json",
+                     "dc_manifest":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/47e90913eb498d1eef1a8016a5efef83f0741e16/models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_candidates_refined/case2/dc/M1_PK_NORM_R3_CASE2R_EQ_DC_MANIFEST.json",
+                     "solve_manifest":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/47e90913eb498d1eef1a8016a5efef83f0741e16/models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_candidates_refined/case2/solve/M1_PK_NORM_R3_CASE2R_EQ_MANIFEST.json",
+                     "source_sha256":  "0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A",
+                     "deck_sha256":  "287A20493BD0E8957441BD771BC667496DD352E7D6DBA5B09E7CC1D139563060",
+                     "dc_manifest_sha256":  "8C0B9848114E2CE5BA89D0EF972368DCFB647E90A5651F4E9FDE3DC04337B8D4",
+                     "solve_manifest_sha256":  "04D9087D3BA759B5AF6104F9BF410C47CA707538E4CF4B801E903F1A44954EE4",
+                     "preflight":  "Exact DC technical preflight PASS. DC 1 CPU 16 GB 1 hour; SOLVE 1 CPU 16 GB 12 hours. Compute-node notification delivery unresolved.",
+                     "indicator_clarification":  "Schema placeholder only; no sizing indicator used."
+                 }
+}
