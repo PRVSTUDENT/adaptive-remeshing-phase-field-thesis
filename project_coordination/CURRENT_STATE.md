@@ -1,3 +1,15 @@
+## 17 December 22:30 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): HND-022 APPROVE/CONTINUE (`commandcode-deepseek-v4.1-flash`) — Case 2 C08 `1429959` Exit 0 reaches hole-rim re-nucleation + severance (RF2 0.4895 -> 0.0232 kN, -95.3%); Case 4 V7C `1429962` Exit 0 audit G5 PASS (max_d 1.0); flank-aware slit fix + Case 1 C01-C03 (`1429967`,`1429973`,`1429975`) all Exit 0 with ROLLBACK-ON-GATE-BREACH hold gates PASS. Master OPEN.
+
+- **Owner protocol (21:57 CET)** `project_coordination/PROTOCOL_ROLLBACK_ON_GATE_BREACH_20261217.md`: every Method C cycle must pass hold RF2 continuity within +/-5% vs donor or be REJECTED (rollback + halve load, max 3, record REJECTED_GATE_BREACH); healing/non-convergence same path. Motivating event: Case 2 C06 1429954 hold RF2 -12.14% accepted; noted in continuation report.
+- **Case 2 C08** (1429958 DC Ex0 -> 1429959 SOLVE Ex0 26:36): u2 0.0073->0.0120 (1000 inc dt 0.001); hold RF2 -0.03% PASS; Step-2 RF2 peaks 0.5406 @inc271 then collapses to 0.0232 kN (-95.3%); d>=0.5 clusters: 53 nodes (x 0.5-0.606) + 36 nodes (x 0.748-1.0 from far hole rim (0.75,0.65) to right edge) -> far-side re-nucleation + severance; heal 0.
+- **Case 4 V7C** (1429961 DC Ex0 -> 1429962 SOLVE Ex0 29:05): audit `G_CKPT_AUDIT_1429962_C4_V7C_COSINE_HOLD.json`: G1 PASS 4.18e-8; G2 FAIL 5.958e-6>1e-6; G3 PASS; G4 PASS; G5 PASS max_d 1.0 (x_tip 0.774); G6 FAIL overall (ramp inc 3.784e-5, cum -2.516e-4; hold inc 2.90e-10/cum 1.84e-9 PASS). V7 1429960 DC Ex1 preserved.
+- **Flank-aware interpolation fix** (HND-022 approved): `pilot._interpolate_nodal_state_nonmatching` computes on-slit flank ownership from incident elements and passes `side_override` to `cand._locate_host_donor_element`; Case 1 POS_M 31.76->0.152, H 2010->38.28; Case 2 transfer sums identical; 69-test suite pass.
+- **Case 1 loop** (early trigger inc288 max_d 0.3748, 1.25x conforming, NOLS-hold protocol):
+  - C01 1429966/1429967 Ex0 3:33 (2953 el, 0 ties, u2 0.006934->0.007234, max_d 0.3748->0.4107->0.4423, hold RF2 -0.232%, heal 0, gate PASS, RF2_end 0.9250 kN)
+  - C02 1429972/1429973 Ex0 3:00 (3085 el, 0 ties, u2 0.007234->0.007534, max_d ->0.4548->0.4921, hold RF2 -0.206%, heal 0, gate PASS, RF2_end 0.9548 kN)
+  - C03 1429974/1429975 Ex0 2:00 (3431 el, 0 ties, box 0.51-0.57/0.46-0.54, u2 0.007534->0.007834, max_d ->0.4952->0.5479, hold RF2 -0.050%, heal 0, gate PASS, RF2_end 0.9845 kN; first d>=0.5 node (0.5,0.5))
+- **Next**: HND-023 final handoff; master OPEN.
+
 ## 17 December 22:20 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): HND-021 second shift (`commandcode-deepseek-v4.1-flash`) — HND-021 RESPONSE APPROVE/CONTINUE received (20:46); overnight jobs submitted (Case 2 C08 1429959, Case 4 V7C 1429962); Case 1 loop BLOCKED on duplicated slit-flank interpolation defect. `2` active overnight PBS; `master OPEN`.
 
 - **HND-021**: request published 20:45, validated response 20:46 `APPROVE / CONTINUE`, commit `e6d3e284` verified; NOLS-hold accepted as DECLARED PROTOCOL (not diagnostic); master OPEN.

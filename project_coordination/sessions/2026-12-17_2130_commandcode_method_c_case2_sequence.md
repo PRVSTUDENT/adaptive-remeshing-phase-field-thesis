@@ -55,3 +55,12 @@
 - Case 1 loop attempted offline: BLOCKED on duplicated slit-flank node interpolation (`CASE1_LOOP_BLOCKER_20261217.json`); offline candidate `P0_case1_c01_exp5_r2_r125_nols_u00693_entryq` built but NOT deployed.
 - Commits: `8aba34d0a` (C08/V7/V7B/V7C), `96ff89df4` (V7C package + receipts + overnight record), `0e86789ed` (Case 1 blocker + offline C1 candidate).
 - Overnight jobs record: `project_coordination/OVERNIGHT_JOBS_20261217.md` (harvest/audit commands included).
+
+
+## Third block (22:00-22:30 CET) — HND-022 APPROVE, protocol update, C08/V7C results, Case 1 C01-C03
+- Owner protocol ROLLBACK-ON-GATE-BREACH active (21:57 CET).
+- C08 1429959 Ex0: re-nucleation past hole (36 nodes x 0.748-1.0) + RF2 collapse 0.4895->0.0232 kN (-95.3%); gate PASS.
+- V7C 1429962 Ex0: G5 PASS (max_d 1.0), G1/G3/G4 PASS, G2 FAIL 5.958e-6, G6 ramp FAIL.
+- Flank-aware fix (HND-022 approved): POS_M 31.76->0.152, H 2010->38.28, Case 2 identical, 69 tests pass.
+- Case 1 C01-C03 Exit 0 (1429967, 1429973, 1429975): hold RF2 -0.232%, -0.206%, -0.050% all PASS; max_d 0.375->0.442->0.492->0.548; RF2_end 0.925->0.955->0.984 kN; tip (0.5,0.5).
+- Commits: 4cff03496, f77733b4e, 05f90ddbd. Next: HND-023 handoff.
