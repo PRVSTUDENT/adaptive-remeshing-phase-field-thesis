@@ -1,0 +1,17 @@
+# Offline Failure Diagnoses — 2026-12-17 `entryq -> shortq` Execution Campaign
+
+All four active rerouted `_EQ` chains (`1429446`–`1429449`, `1429451`, `1429453`) executed immediately on `shortq` (`mnode001/004/008/010`), eliminating the `normal_imfdfkmq` queue bottleneck, and all four stalled originals (`1429337`, `1429358`, `1429359`, `1429361`) were cleanly removed via `qdel`. Zero new HPC submissions or blind retries were performed after terminal failures.
+
+## 1. Case 1 C00 Donor V4 (`1429446.mmaster02`, `Exit_status=1`)
+- **Observed convergence & output**: Converged cleanly across Step 1 increments `1..400` (`step_time=0.800`, verified `.dat` `N_RP 999999` `U2 = 0.0083000 mm`, `RF2 = 1.0316313 kN`, `max d = 0.5870` at node `97`, `E_el = 4.2812698e-3`, `E_frac = 2.6446536e-4 kN*mm`), publishing `cb_committed_state_v3.bin` (`409800` bytes / `2906` recs, manifest `90DE5FAE...`). *(Correction: `0.007080 mm` in the prior note was `0.800 * 0.008850`; the piecewise `RAMP_HOLD_C1_DONOR` evaluates to `0.0083000 mm` as directly verified in `.dat`.)*
+- **Failure mechanism**: At `Inc 401`, monolithic coupled Newton diverged after `5` cutbacks (`dt = 7.813e-6`) with `LARGEST SCALED RESIDUAL FORCE 49.4 AT NODE 350 DOF 3` (`TOO MANY ATTEMPTS MADE FOR THIS INCREMENT`) at unstable brittle crack nucleation short of the `0.008850 mm` hold target.
+- **Offline options for review**: Evaluate whether an earlier pre-instability donor hold (`<= 0.0082 mm` / existing `409800`-byte `inc=400` snapshot) or Abaqus solver line-search/time-incrementation controls in a reviewed V5 deck are preferred.
+
+## 2. G0 Restart Parity V1 Stage-1 DATACHECK (`1429447.mmaster02`, `Exit_status=1`, `dc_rc=1`)
+- **Failure mechanism**: `PK_EXP5R1_PATCH_RESTART_V1.inp` line 18 requests `MISESERI` under `*ELEMENT OUTPUT, ELSET=umatelem` in a `*RESTART, READ` step, triggering Abaqus fatal error: `***ERROR: ERROR INDICATOR OUTPUT IS NOT AVAILABLE IN A RESTART ANALYSIS`.
+- **Disposition & offline fix**: Stage-2 SOLVE kept blocked/unregistered. Offline V2 candidate deck must remove `MISESERI` from `*ELEMENT OUTPUT` in the `*RESTART, READ` step (subject to separate bridge review and V2 DATACHECK).
+
+## 3. Case 2 (`1429451.mmaster02`, `42s`) & Case 4 Seven-Hole (`1429453.mmaster02`, `51s`) Stage-2 SOLVEs (`Exit_status=1`)
+- **Observed convergence & snapshots**: Both passed Stage-1 DATACHECK (`1429448`, `1429449`) and in Stage-2 SOLVE converged **Step 1 (`*STATIC`, `inc=1..20`, `U2 = 0.0050000 mm`) in `1` iteration per increment**, publishing Step-1 snapshots (`1429451`: `cb_committed_state_v3.bin` `410504` bytes, `RF2 = 0.54831437 kN`, `max d = 0.2288`, manifest `F55203D0...`; `1429453`: `363480` bytes, `RF2 = 0.68213840 kN`, `max d = 0.1786`, manifest `A8427A8B...`).
+- **Failure mechanism**: Both entered **Step 2 (`*STATIC, RIKS`)** already past peak load (`RF2` softening at `Step 2 Inc 1`: `0.5483 -> 0.5468 kN` in Case 2; `0.6821 -> 0.6797 kN` in Case 4). At **`Step 2 Inc 2`**, displacement-controlled `*STATIC, RIKS` reversed arc-length `LPF` negative (`-2.830e-5` / `-8.684e-5`) and diverged on phase-field `DOF 3` (`LARGEST SCALED RESIDUAL FORCE 1.336E+03 AT NODE 217` / `3.275E+03 AT NODE 19`).
+- **Offline options for review**: Preserve Step-1 checkpoints (`u2 = 0.0050000 mm`); for full Step-2 post-peak continuation, replace `*STATIC, RIKS` under prescribed displacement with small-increment monotonic `*STATIC` displacement control in a reviewed V2 package.

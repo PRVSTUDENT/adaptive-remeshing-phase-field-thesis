@@ -1,0 +1,83 @@
+{
+  "schema": "METHOD_C_ENTRYQ_FAILURE_DIAGNOSES_20261217_V1",
+  "date_cet": "2026-12-17",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "uel_sha256_frozen": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "uel_exp_v5_r1_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+  "diagnoses": {
+    "P0_C1_DONOR_V4_EQ": {
+      "pbs_job_id": "1429446.mmaster02",
+      "queue": "shortq (via entryq)",
+      "exec_host": "mnode001/4",
+      "exit_status": 1,
+      "walltime": "00:04:26",
+      "cput": "00:03:41",
+      "mem_kb": 1423420,
+      "converged_extent": {
+        "step": 1,
+        "increments": "1..400",
+        "step_time": 0.8,
+        "rp_node_999999_u2_mm": 0.0083,
+        "rp_node_999999_rf2_kn": 1.0316313,
+        "max_nodal_u3_damage": 0.587,
+        "max_nodal_u3_node": 97,
+        "E_elastic_kNmm": 0.0042812698,
+        "E_fracture_kNmm": 0.00026446536,
+        "snapshot_file_bytes": 409800,
+        "snapshot_nrec": 2906,
+        "cb_hold_receipt_manifest_sha256": "90DE5FAE0BE33F0266BB2E57D62BA6E4046910C43AB047E6D9CE0C78B3A8D328"
+      },
+      "failure_mechanism": "Step 1 Inc 401 diverged after 5 automatic cutbacks (dt down to 7.813e-6) under *STATIC monolithic coupled Newton before reaching the 0.008850 mm Step-1 hold target: LARGEST SCALED RESIDUAL FORCE 49.4 AT NODE 350 DOF 3 (phase-field damage DOF) at unstable crack nucleation.",
+      "note_on_u2_correction": "Prior summary figure 0.007080 mm was an unweighted linear product (0.8*0.008850); verified PK_C1_C00_EXP5R1_DONOR_V4_EQ.dat N_RP 999999 printout and piecewise RAMP_HOLD_C1_DONOR both establish exact Step 1 Inc 400 U2 = 0.0083000 mm (RF2 = 1.0316313 kN).",
+      "offline_candidate_remediation": [
+        "No blind retry. Options for future bridge review: (A) re-examine whether an earlier converged pre-nucleation hold displacement below 0.008300 mm (e.g. 0.0080-0.0082 mm) or an existing 409800-byte snapshot satisfies Method C Case 1 donor needs; or (B) add Abaqus *CONTROLS line-search/time-incrementation parameters in a new deck revision while keeping frozen/EXP_V5_R1 Fortran unchanged."
+      ]
+    },
+    "G0_EXP5R1_PATCH_RESTART_V1_EQ_DC": {
+      "pbs_job_id": "1429447.mmaster02",
+      "queue": "shortq (via entryq)",
+      "exec_host": "mnode004/5",
+      "exit_status": 1,
+      "dc_rc": 1,
+      "walltime": "00:00:26",
+      "failure_mechanism": "PK_EXP5R1_PATCH_RESTART_V1.inp line 18 requests MISESERI under *ELEMENT OUTPUT, ELSET=umatelem inside a *RESTART, READ step, which Abaqus/Standard 2023 rejects at DATACHECK with '***ERROR: ERROR INDICATOR OUTPUT IS NOT AVAILABLE IN A RESTART ANALYSIS'.",
+      "offline_candidate_remediation": [
+        "Stage-2 SOLVE kept blocked/unregistered. Offline V2 candidate deck must omit MISESERI from the *RESTART, READ step *ELEMENT OUTPUT list (retaining S, EVOL, SDV / MISESAVG if validated by V2 DATACHECK) and undergo independent bridge review before any V2 DATACHECK submission."
+      ]
+    },
+    "P1_C2_DONOR_EQ_SOLVE": {
+      "pbs_job_id": "1429451.mmaster02",
+      "queue": "shortq (via entryq)",
+      "exec_host": "mnode001/4",
+      "exit_status": 1,
+      "walltime": "00:00:42",
+      "cput": "00:00:35",
+      "mem_kb": 366644,
+      "converged_extent": {
+        "step1_hold": "Converged cleanly Step 1 Inc 1..20 (1 iteration each) to N_RP U2 = 0.0050000 mm (RF2 = 0.54831437 kN, max U3 damage = 0.2288 at node 127, E_el = 1.3707831e-3, E_frac = 2.8891710e-5 kN*mm). Published cb_committed_state_v3.bin (410504 bytes, nrec=2906, step=1, inc=20) and cb_hold_receipt_v3.manifest (F55203D0...).",
+        "step2_inc1": "Accepted Step 2 Inc 1 (*STATIC, RIKS, 2 iterations, LPF=0.001973, N_RP U2=0.0050098645 mm, RF2=0.54677378 kN, E_el=1.3696313e-3, E_frac=3.5523401e-5 kN*mm)."
+      },
+      "failure_mechanism": "Step 2 uses *STATIC, RIKS with displacement-controlled *BOUNDARY, OP=MOD N_RP 0.010000 immediately past peak load (RF2 already softening 0.5483 -> 0.5468 -> 0.5440 kN). At Step 2 Inc 2, Riks arc-length LPF reversed negative (-2.830e-5) across 5 cutbacks and diverged on phase-field DOF 3 (LARGEST SCALED RESIDUAL FORCE 1.336E+03 AT NODE 217 DOF 3; TOO MANY ATTEMPTS MADE FOR THIS INCREMENT).",
+      "offline_candidate_remediation": [
+        "Note Step 1 Inc 20 (u2=0.005000 mm) already produced an authentic cb_committed_state_v3.bin (410504 bytes) checkpoint; for Step 2 continuation beyond u2=0.0050 mm in a future V2 deck, replace *STATIC, RIKS with small-increment monotonic *STATIC displacement control with appropriate step controls."
+      ]
+    },
+    "P2_C4_SEVENHOLE_DONOR_EQ_SOLVE": {
+      "pbs_job_id": "1429453.mmaster02",
+      "queue": "shortq (via entryq)",
+      "exec_host": "mnode004/5",
+      "exit_status": 1,
+      "walltime": "00:00:51",
+      "cput": "00:00:36",
+      "mem_kb": 427388,
+      "converged_extent": {
+        "step1_hold": "Converged cleanly Step 1 Inc 1..20 (1 iteration each) to N_RP U2 = 0.0050000 mm (RF2 = 0.68213840 kN, max U3 damage = 0.1786 at node 71, E_el = 1.7053340e-3, E_frac = 4.5984841e-5 kN*mm). Published cb_committed_state_v3.bin (363480 bytes, nrec=2566, step=1, inc=20) and cb_hold_receipt_v3.manifest (A8427A8B...).",
+        "step2_inc1": "Accepted Step 2 Inc 1 (*STATIC, RIKS, 2 iterations, LPF=0.001920, N_RP U2=0.0050134404 mm, RF2=0.67965903 kN, E_el=1.7037150e-3, E_frac=5.6850003e-5 kN*mm)."
+      },
+      "failure_mechanism": "Identical mechanism to Case 2 (1429451): past peak load at Step 2 Inc 1 (RF2 softening 0.6821 -> 0.6797 -> 0.6750 kN), Step 2 Inc 2 *STATIC, RIKS LPF reversed negative (-8.684e-5) across 5 cutbacks and diverged on phase-field DOF 3 (LARGEST SCALED RESIDUAL FORCE 3.275E+03 AT NODE 19 DOF 3; TOO MANY ATTEMPTS MADE FOR THIS INCREMENT).",
+      "offline_candidate_remediation": [
+        "Same offline finding as Case 2: Step 1 Inc 20 (u2=0.005000 mm) published cb_committed_state_v3.bin (363480 bytes); Step 2 post-peak *STATIC, RIKS displacement-controlled step must be replaced with stabilized/small-increment *STATIC displacement control in a reviewed V2 candidate if full Step 2 continuation is required."
+      ]
+    }
+  }
+}

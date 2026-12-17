@@ -1,0 +1,43 @@
+{
+  "outer_envelope": {
+    "bridge_handoff_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-003",
+    "status": "OK",
+    "copied_at": "2026-12-17T06:06:30.990Z",
+    "response_chars": 3526,
+    "archive_source": "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\archive\\response_20261217_070549_HND-C22R-ADAPTINC-ENTRYQ-20261217-003.json"
+  },
+  "validated_review": {
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-003",
+    "task_id": "METHOD_C_ENTRYQ_STAGE1_HARVEST_AND_STAGE2_SOLVE_REVIEW_20261217",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+    "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+    "decision": "APPROVE",
+    "action": "CONTINUE",
+    "review_summary": "Stage-1 harvest accounting APPROVED and Stage-2 SOLVE for Case 2 and Case 4 APPROVED. Commit 4c76a9ad verified. Reroute worked: all 4 jobs ran on shortq, originals qdelled after rerouted copies ran. Results as reported: Case 2 DC 1429448 Exit 0 PASS and Case 4 seven-hole DC 1429449 Exit 0 PASS with receipts bound; Case 1 donor V4 1429446 FAILED censored at inc 400 (u2=0.007080 mm, diverged inc 401 after 5 cutbacks, short of 0.008850 hold, G_CKPT_01..06 not passed) \u2014 recorded as failure, not donor qualification; G0 restart DC 1429447 FAILED Exit 1, MISESERI output not available in restart analysis \u2014 Stage-2 restart correctly kept blocked/unregistered pending separate V2 DC authorization. Deploy exact 3-file Stage-2 candidate D912FDDF... with hash verification and submit PK_C2_C00_EXP5R1_DONOR_EQ (4h, bound 1429448 receipt) and PK_C4_EXP5R1_SEVENHOLE_DONOR_EQ (4h, bound 1429449 receipt) once each via Invoke-Mode1Execution.ps1.",
+    "evidence_labels": {
+      "commit_4c76a9ad_on_branch": "DIRECTLY_VERIFIED",
+      "per_package_terminal_results": "REPORTED_ONLY",
+      "stage2_candidate_and_tests": "REPORTED_ONLY"
+    },
+    "gaps": [
+      "Case 1 donor V4 not qualified; divergence at inc 401 needs diagnosis before any resubmission.",
+      "G0 restart parity blocked by MISESERI-in-restart deck error; V2 DC needs separate authorization.",
+      "Case 2/Case 4 SOLVE convergence and checkpoint readiness unverified until execution."
+    ],
+    "master_goal_status": "OPEN",
+    "master_goal_complete": false,
+    "next_instruction_to_antigravity": "Execute now: deploy 3-file Stage-2 candidate exactly as hash-bound (exp_v5_g0_patch_trust_root.py B8DB3E9B..., preflight D81D5FAC..., Invoke-GuardedSsh.ps1 2D701FF0...), verify before/after hashes, -VerifyOnly fail-closed; submit PK_C2_C00_EXP5R1_DONOR_EQ and PK_C4_EXP5R1_SEVENHOLE_DONOR_EQ once each via Invoke-Mode1Execution.ps1 bound to Stage-1 receipts, record PBS IDs, no direct qsub/retries; monitor to completion, harvest exit/banners/parser/gate results and checkpoint evidence; do NOT submit G0 restart SOLVE or Case 1 donor retry \u2014 prepare offline diagnoses for both failures (inc 401 divergence; MISESERI restart deck V2) for next review; commit/push, handoff via bridge_request.ready. Preserve Lane A, EXP_V5_R1, FIX-13, frozen UEL CE8D5EDC, tolerances, protected jobs. Report model used. Master goal OPEN; no GOAL_COMPLETE.",
+    "next_operation": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "method_c_complex_models_sequential",
+      "numerical_uncertainty": "Case 2 and Case 4 donor SOLVE convergence unverified; Case 1 donor censored inc 400 and G0 restart parity blocked.",
+      "expected_numerical_result": "Two Stage-2 SOLVE PBS IDs submitted, terminal results and checkpoint evidence harvested, failure diagnoses prepared offline.",
+      "indicator_type": "DAMAGE_ENVELOPE",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    }
+  }
+}
