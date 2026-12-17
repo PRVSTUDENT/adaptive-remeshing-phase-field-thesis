@@ -1,0 +1,41 @@
+# Overnight HPC jobs — HND-021 second shift (2026-12-17, coordinator `deepseek-v4.1-flash`)
+
+All submissions through `scripts/hpc/Invoke-Mode1Execution.ps1` with the guarded SSH wrapper and once-only accounting. Queue `entryq` (routes to `shortq`, <=12 h). Frozen UEL `CE8D5EDC...` untouched; Method C UEL `f42_mixed_uel_committed_obstacle_exp_v5_r2.for` = `3DCE168B...E35`.
+
+## Submitted jobs (independent, no local monitoring required)
+
+### 1. Case 2 post-hole continuation C08 (u2 0.0073 -> 0.0120, 1000 increments dt=0.001)
+- Package: `models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c08_exp5_r2_r125_nols_u0073_entryq/`
+- DC: **1429958.mmaster02** Exit 0 (25 s) — receipt `project_coordination/p1_c2_c08_r125_nols_stage1_terminal_receipt.json` (receipt_sha256 `B07D649D...`).
+- SOLVE: **1429959.mmaster02** submitted (walltime 8 h, 1 CPU, 16 GB; run dir `/scratchtemp/pr21vyci/runs/mode1_c2_c08_r125_nols_u0073_entryq_solve`).
+- Recipe: donor 1429956 terminal (u2=0.0073, max_d=1.0, tip arrested at hole rim), same 1.25^3 conforming Q4+T3 mesh (box x 0.50-0.635, y 0.45-0.60; 3310 el; 0 hanging ties; hole untouched), Step-1 Hold 0.0073 (NOLS-hold declared protocol), Step-2 Advance to u2=0.012 (1000 incs, du~4.7e-6/inc, LINE SEARCH=0). Target: re-nucleation / severance past the hole.
+- Harvest after completion:
+  ```
+  python results/validation/adaptive_increment_controller_v1/harvest_c2_nols_cycle.py --pbs-id 1429959.mmaster02 --job PK_C2_C08_R125_NOLS_U0073_EQ --run-dir /scratchtemp/pr21vyci/runs/mode1_c2_c08_r125_nols_u0073_entryq_solve --ev-dir scratchpad/c2_nols_ev/ev_1429959 --pkg-solve-dir models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c08_exp5_r2_r125_nols_u0073_entryq/solve --out-json scratchpad/c2_nols_ev/ev_1429959_harvest_summary.json
+  ```
+  then append a `cycle 8` entry to `compute_c2_r125_cycle_metrics.py` (ev_dir `scratchpad/c2_nols_ev/ev_1429959`, inp `.../PK_C2_C08_R125_NOLS_U0073.inp`) and re-run it.
+
+### 2. Case 4 Seven-Hole V7C cosine donor crossing max_d >= 0.50 (u2_hold 0.00650, dt 0.0005 -> 2000 increments)
+- Package: `models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/`
+- DC: **1429961.mmaster02** Exit 0 (26 s) — receipt `project_coordination/p2_c4_v7c_cosine_stage1_terminal_receipt.json` (receipt_sha256 `42062A98...`).
+- SOLVE: **1429962.mmaster02** submitted (walltime 4 h, 1 CPU, 16 GB; run dir `/scratchtemp/pr21vyci/runs/mode1_c4_exp5r2_sevenhole_v7c_entryq_solve`).
+- Deck: V6 smooth C2 cosine amplitude `RAMP_HOLD_C4_V7C_COSINE` unchanged in shape; `*BOUNDARY` magnitude 0.006350 -> 0.006500 mm; `*STATIC` dt 0.001 -> 0.0005 (finer near-peak increments); identical mesh (2688 nodes / 2566 elem), UEL `3DCE168B...`, gates unchanged. Target: donor crossing `max_d >= 0.50` (V6 terminal 0.49566).
+- Harvest + audit after completion:
+  ```
+  python results/validation/adaptive_increment_controller_v1/harvest_c2_nols_cycle.py --pbs-id 1429962.mmaster02 --job PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C_EQ --run-dir /scratchtemp/pr21vyci/runs/mode1_c4_exp5r2_sevenhole_v7c_entryq_solve --ev-dir scratchpad/c2_nols_ev/ev_1429962 --pkg-solve-dir models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve --out-json scratchpad/c2_nols_ev/ev_1429962_harvest_summary.json
+  ```
+  then run the six-gate audit (same call as `audit_1429890_c4_v6.py`, with
+  `ev_dir=scratchpad/c2_nols_ev/ev_1429962`, `inp=.../PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C.inp`,
+  `obs=.../cb_obstacle_v1.txt`, `qstat=ev/qstat_xf_job.json`, `expected_step=1, expected_step_time=1.0, expected_u2_mm=0.00650, require_step2=False`, output `G_CKPT_AUDIT_1429962_C4_V7C_COSINE_HOLD.json`).
+
+## Not submitted (honest gap)
+- **Job 3b — normal refined baseline Cases 1 and 4 with cosine ramp (to severance or RF2 < 5% peak, <=12 h shortq)**: NOT SUBMITTED tonight. The available normal area-refined decks (`models/computational_cost_analysis/case1/normal/PK_COST_CASE1_NORMAL.inp` 13.2 MB, `case5/normal/PK_COST_CASE5_NORMAL.inp` 69.7 MB, older `f42_mixed_uel.for`) are large single-file decks whose element connectivity and loading blocks would need a dedicated cosine-ramp re-authoring + manifest/qualification pass; this could not be completed safely inside the remaining window. Retained as the next bounded task.
+
+## Preserved failures / superseded candidates
+- `PK_C4_EXP5R2_SEVENHOLE_DONOR_V7_EQ_DC` **1429960.mmaster02 Exit 1** (27 s): Abaqus datacheck aborted from the UEL with `A6-MODE: attempt authorisation digest mismatch` (the cloned `cb_exec_mode_v3.txt` still declared the V6 `auth_sha256`). Package `P2_case4_exp5_r2_seven_hole_v7_entryq` preserved (not corrected in place).
+- V7B candidate (`P2_case4_exp5_r2_seven_hole_v7b_entryq`, built with corrected auth digest) was never submitted: its upload was rejected by the guarded SSH allowlist because the V7B builder still referenced the shared `..._v7_entryq_dc` run directory. Superseded by V7C (distinct paths).
+- V7C = V7B + distinct `..._v7c_entryq_{dc,solve}` paths; DC 1429961 Exit 0 proves the auth-digest correction.
+
+## Active jobs at handoff time (no local monitoring needed)
+- 1429959.mmaster02 (Case 2 C08 SOLVE, entryq -> shortq, <=8 h)
+- 1429962.mmaster02 (Case 4 V7C SOLVE, entryq -> shortq, <=4 h)
