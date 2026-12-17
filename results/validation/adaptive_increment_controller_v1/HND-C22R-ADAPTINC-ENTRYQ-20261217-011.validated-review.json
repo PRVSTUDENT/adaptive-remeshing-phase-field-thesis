@@ -1,0 +1,41 @@
+{
+  "outer_envelope": {
+    "bridge_handoff_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-011",
+    "status": "OK",
+    "copied_at": "2026-12-17T11:29:35.983Z",
+    "response_chars": 2398
+  },
+  "archive_source": "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\archive\\response_20261217_122858_HND-C22R-ADAPTINC-ENTRYQ-20261217-011.json",
+  "validated_review": {
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-011",
+    "task_id": "METHOD_C_HOLD_EQ_STAGE2_SOLVE_AND_AUDITS_20261217",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+    "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+    "decision": "APPROVE",
+    "action": "CONTINUE",
+    "review_summary": "Execution, audits and root-cause diagnosis APPROVED; commit 491f439a verified. All 3 SOLVEs Exit 1, 0/3 qualified, but Case 1/2 pass G_CKPT_02+05, 0 healing, and failure mechanism proven: RHO_L=1e8 penalty kink vs LINE SEARCH=4 clamping causes Newton two-cycle chatter, active set never latches. Deck-only fix (remove line-search controls, UEL bitwise unchanged) is the correct bounded next step \u2014 preferred over EXP_V5_R2 UEL change. Build Case 2 + Case 1 line-search-off DC/SOLVE packages offline and submit handoff for DC authorization; chain DC->SOLVE same day on pass.",
+    "evidence_labels": {
+      "commit_491f439a_on_branch": "DIRECTLY_VERIFIED",
+      "audits_and_root_cause": "REPORTED_ONLY"
+    },
+    "gaps": [
+      "Line-search removal unverified until pilot execution.",
+      "Case 4 pre-hold max_d 0.468 and G_CKPT_02 fail remain."
+    ],
+    "master_goal_status": "OPEN",
+    "master_goal_complete": false,
+    "next_instruction_to_antigravity": "Continue: build isolated Case 2 V3 and Case 1 V6 line-search-off packages (remove *CONTROLS PARAMETERS=LINE SEARCH only; EXP_V5_R1 40D3803C and frozen UEL CE8D5EDC bitwise unchanged), DC+SOLVE manifests, controller candidate, tests; commit/push, bridge handoff requesting DC submission authorization with same-day SOLVE chain on DC pass. No EXP_V5_R2 UEL edit. Report model used. Master goal OPEN; no GOAL_COMPLETE.",
+    "next_operation": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "method_c_complex_models_sequential",
+      "numerical_uncertainty": "Whether line-search removal lets active set latch and hold complete to t=1.0 is unverified.",
+      "expected_numerical_result": "Case 1/2 line-search-off DC/SOLVE packages ready for authorization and same-day chain.",
+      "indicator_type": "DAMAGE_ENVELOPE",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    }
+  }
+}
