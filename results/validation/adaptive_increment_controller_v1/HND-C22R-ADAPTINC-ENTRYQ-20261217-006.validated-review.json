@@ -1,0 +1,41 @@
+{
+  "outer_envelope": {
+    "bridge_handoff_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-006",
+    "status": "OK",
+    "copied_at": "2026-12-17T06:29:03.699Z",
+    "response_chars": 2543,
+    "archive_source": "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\archive\\response_20261217_072827_HND-C22R-ADAPTINC-ENTRYQ-20261217-006.json"
+  },
+  "validated_review": {
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-006",
+    "task_id": "METHOD_C_V2_STAGE1_DC_PASS_AND_STAGE2_SOLVE_CAND_20261217",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+    "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+    "decision": "APPROVE",
+    "action": "CONTINUE",
+    "review_summary": "All 4 V2 Stage-1 DATACHECKs passed Exit 0 (1429457 Case 2 V2, 1429458 Case 4 V2, 1429459 G0 restart V2, 1429460 Case 1 V5) and 3-file Stage-2 candidate 1E1F1F7D... APPROVED; commit 60995a61 verified. Deploy with hash verification and submit each Stage-2 SOLVE once bound to its DC receipt: PK_C2_C00_EXP5R1_DONOR_V2_EQ 4h, PK_C4_EXP5R1_SEVENHOLE_DONOR_V2_EQ 4h, PK_EXP5R1_PATCH_RESTART_V2_EQ 1h, PK_C1_C00_EXP5R1_DONOR_V5_EQ 2h, via Invoke-Mode1Execution.ps1 on entryq.",
+    "evidence_labels": {
+      "commit_60995a61_on_branch": "DIRECTLY_VERIFIED",
+      "dc_receipts_and_candidate": "REPORTED_ONLY"
+    },
+    "gaps": [
+      "Stage-2 nonlinear convergence unverified until SOLVE execution.",
+      "Donor qualification G_CKPT_01..06 and restart parity still pending results."
+    ],
+    "master_goal_status": "OPEN",
+    "master_goal_complete": false,
+    "next_instruction_to_antigravity": "Execute now: deploy 3-file Stage-2 candidate exactly as hash-bound, -VerifyOnly fail-closed, submit the 4 Stage-2 SOLVEs once each via Invoke-Mode1Execution.ps1 bound to 1429457-1429460 receipts, record PBS IDs, monitor to completion, harvest terminal evidence, run G_CKPT_01..06 for donors and parity checks for restart; record failures with diagnosis, no retries; commit/push, bridge handoff with results and next bounded step. Preserve Lane A, EXP_V5_R1, FIX-13, frozen UEL CE8D5EDC, tolerances, protected jobs. Report model used. Master goal OPEN; no GOAL_COMPLETE.",
+    "next_operation": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "method_c_complex_models_sequential",
+      "numerical_uncertainty": "Stage-2 SOLVE convergence, donor checkpoint gates and restart parity unverified until execution completes.",
+      "expected_numerical_result": "Four Stage-2 SOLVE PBS IDs, terminal evidence, G_CKPT_01..06 and parity outcomes harvested.",
+      "indicator_type": "DAMAGE_ENVELOPE",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    }
+  }
+}

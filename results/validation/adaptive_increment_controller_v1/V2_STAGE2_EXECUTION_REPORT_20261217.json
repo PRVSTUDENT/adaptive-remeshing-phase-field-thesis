@@ -1,0 +1,113 @@
+{
+  "schema": "METHOD_C_V2_STAGE2_EXECUTION_REPORT_20261217_V1",
+  "date_cet": "2026-12-17",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "deployment_receipt": "results/validation/adaptive_increment_controller_v1/controller_v2_remediation_stage2_candidate/V2_STAGE2_LIVE_DEPLOYMENT_RECEIPT.json",
+  "deployment_receipt_sha256": "ED04B33C3B3D8828FEAE2DFFE48845FE4EDE46992DC4BDA7346DC3541DD995B4",
+  "cluster_active_jobs": 0,
+  "jobs": {
+    "G0_RESTART_V2_EQ": {
+      "pbs_job_id": "1429464.mmaster02",
+      "queue": "shortq (via entryq)",
+      "exec_host": "mnode008/4",
+      "exit_status": 0,
+      "overall_pass": true,
+      "walltime": "00:00:21",
+      "cput": "00:00:17",
+      "mem_kb": 281988,
+      "accepted_increments": 12,
+      "predecessor_pbs_job_id": "1429277.mmaster02",
+      "restore_header": {
+        "stage": 2,
+        "records": 10,
+        "fail": 0,
+        "t_step": 1.0,
+        "t_total": 1.0,
+        "E_elas_kNmm": 0.00023779602,
+        "E_frac_kNmm": 0.012966593,
+        "E_tot_kNmm": 0.013204389
+      },
+      "final_state": {
+        "step": 2,
+        "inc": 12,
+        "t_step": 1.0,
+        "t_total": 2.0,
+        "N_RP_U2_mm": 0.00205,
+        "N_RP_RF2_kn": 0.011513258,
+        "E_elas_kNmm": 0.00001180109,
+        "E_frac_kNmm": 0.01298077,
+        "E_tot_kNmm": 0.012992571,
+        "max_U3_damage": 0.9484
+      }
+    },
+    "P0_CASE1_V5_EQ": {
+      "pbs_job_id": "1429465.mmaster02",
+      "queue": "shortq (via entryq)",
+      "exec_host": "mnode008/5",
+      "exit_status": 1,
+      "overall_pass": false,
+      "walltime": "00:08:14",
+      "cput": "00:07:39",
+      "mem_kb": 1198648,
+      "accepted_increments": 456,
+      "max_converged_state": {
+        "step": 1,
+        "inc": 456,
+        "step_time": 0.9015,
+        "N_RP_U2_mm": 0.00885,
+        "N_RP_RF2_kn": 1.0759417,
+        "E_elas_kNmm": 0.0047618417,
+        "E_frac_kNmm": 0.00036290498,
+        "snapshot_file_bytes": 409800,
+        "cb_hold_manifest_sha256": "0D87E520520D631D1D18AA6E678E60604EF71FA81D676AE55313F1320E388BE4"
+      },
+      "failure_point": "Reached exact Case 1 donor hold U2=0.0088500 mm (4 hold increments t=0.9000..0.9015 converged); diverged at Inc 457 after 11 cutbacks (NODE 1261 DOF 3 residual 0.490, LINE SEARCH SCALE FACTOR 5.437e-4), short of 50-inc hold & Step 2."
+    },
+    "P2_CASE4_V2_EQ": {
+      "pbs_job_id": "1429463.mmaster02",
+      "queue": "shortq (via entryq)",
+      "exec_host": "mnode004/5",
+      "exit_status": 1,
+      "overall_pass": false,
+      "walltime": "00:03:21",
+      "cput": "00:01:45",
+      "mem_kb": 441316,
+      "accepted_increments": 81,
+      "max_converged_state": {
+        "step": 2,
+        "inc": 61,
+        "step_time": 0.2695,
+        "N_RP_U2_mm": 0.0068865,
+        "N_RP_RF2_kn": 0.84370022,
+        "E_elas_kNmm": 0.0029155931,
+        "E_frac_kNmm": 0.00028061324,
+        "step1_snapshot_bytes": 363480,
+        "cb_hold_manifest_sha256": "8926B93F8261DAFB1EDF8569F8C8536EDF1F60E24010CDBB6813FA3F2FDEBC46"
+      },
+      "failure_point": "Converged Step 1 (inc 1..20, u2=0.0050 mm) + Step 2 inc 1..61 (vs Inc 1 under Riks) under monotonic *STATIC + line search; diverged at Step 2 Inc 62 after 10 cutbacks (NODE 277 DOF 3 residual 0.229, LINE SEARCH SCALE FACTOR 1.183e-4)."
+    },
+    "P1_CASE2_V2_EQ": {
+      "pbs_job_id": "1429462.mmaster02",
+      "queue": "shortq (via entryq)",
+      "exec_host": "mnode001/4",
+      "exit_status": 1,
+      "overall_pass": false,
+      "walltime": "00:02:12",
+      "cput": "00:02:05",
+      "mem_kb": 367580,
+      "accepted_increments": 24,
+      "max_converged_state": {
+        "step": 2,
+        "inc": 4,
+        "step_time": 0.008,
+        "N_RP_U2_mm": 0.00504,
+        "N_RP_RF2_kn": 0.54647759,
+        "E_elas_kNmm": 0.001377505,
+        "E_frac_kNmm": 0.000037575308,
+        "step1_snapshot_bytes": 410504,
+        "cb_hold_manifest_sha256": "9F3ACD6B8A04B9636547B54143D23F28D7A7E345920CFAEC8221576BA419FDB5"
+      },
+      "failure_point": "Converged Step 1 (inc 1..20, u2=0.0050 mm) + Step 2 inc 1..4 (vs Inc 1 under Riks); diverged at Step 2 Inc 5 after 10 cutbacks (NODE 1228 DOF 3 residual 6.652e-2, LINE SEARCH SCALE FACTOR 1.000e-4)."
+    }
+  }
+}
