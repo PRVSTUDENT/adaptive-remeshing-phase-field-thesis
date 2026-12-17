@@ -71,3 +71,10 @@
 - Case 1 C04: 1429986 DC Ex0 -> 1429987 SOLVE Ex0 (3:18); 4121 el, box 0.52-0.56/0.47-0.53, 0 ties; u2 0.007834->0.008134; max_d 0.5479->0.5524->0.6253; hold RF2 -0.041% gate PASS; heal 0; RF2_end 1.0121 kN.
 - Case 4 first remesh preparation assessment written (G2/G6 donor fails non-blocking but caveated; receiver not built).
 - Commits: 90f2f7f6b (HND-023 response), + C1 C04 & assessment commit.
+
+
+## Fifth block (23:05-23:25 CET) — Case 1 C05; final table
+- Case 1 C05: 1429988 DC Ex0 -> 1429989 SOLVE Ex0 (5:50); 4929 el, box 0.53-0.55/0.48-0.52, 0 ties; u2 0.008134->0.008434; max_d 0.6253->0.6336->0.7815; hold RF2 -0.062% gate PASS; heal 0; tip (0.520,0.498), 10 nodes d>=0.5; RF2_end 1.0330 kN.
+- Case 1 C01-C05 all Exit 0 gate PASS.
+- Final thesis table THESIS_COMPARISON_TABLE_20261217_FINAL.{csv,md} (14 rows).
+- Final commit/push.

@@ -1,3 +1,11 @@
+## 17 December 23:20 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): `commandcode-deepseek-v4.1-flash` final push — Case 1 C05 `1429989` Exit 0 gate PASS (max_d 0.782, tip (0.520,0.498), 10 nodes d>=0.5, RF2 1.033 kN); final thesis table `THESIS_COMPARISON_TABLE_20261217_FINAL.{csv,md}`; master OPEN.
+
+- **Case 1 C05** (1429988 DC Ex0 28s -> 1429989 SOLVE Ex0 5:50): 4929 el (2797 Q4 + 2132 T3; box 0.53-0.55/0.48-0.52; 0 ties); u2 0.008134->0.008434; max_d 0.6253->0.6336->0.7815; hold RF2 -0.062 %, E_el -0.057 %, E_fr +0.933 %; heal 0; RF2_end 1.0330 kN; tip (0.520,0.498), 10 nodes d>=0.5; **gate PASS**.
+- **Case 1 loop C01-C05** all Exit 0 gate PASS (ROLLBACK-ON-GATE-BREACH), 0 hanging ties, NOLS-hold protocol: hold RF2 -0.232/-0.206/-0.050/-0.041/-0.062 %, max_d 0.3748->0.7815, RF2_end 0.925->1.033 kN; severance not reached.
+- **Final thesis table** `THESIS_COMPARISON_TABLE_20261217_FINAL.csv/.md` (14 rows: base HND-020 rows + Case 2 R125 NOLS C01-C08 + Case 1 R125 NOLS C01-C05 + Case 4 V7C).
+- **Case 4 first-remesh preparation** (`C4_FIRST_REMESH_PREPARATION_V7C_DONOR_20261217.md`) assessment only.
+- **No active PBS from this lane; master OPEN.**
+
 ## 17 December 23:00 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): HND-023 APPROVE/CONTINUE (`commandcode-deepseek-v4.1-flash`) — Case 1 C04 `1429987` Exit 0 gate PASS (max_d 0.625, RF2 1.012 kN); Case 4 first-remesh preparation/admissibility assessment from V7C donor written; master OPEN.
 
 - **HND-023** (commit `bbe7de1ed`): request/validated response archived (`90f2f7f6b`): APPROVE / CONTINUE, branch head verified; instruction: continue Case 1 cycles under ROLLBACK-ON-GATE-BREACH toward severance; in parallel prepare Case 4 first remesh cycle from V7C donor (documenting G2/G6 donor fails and why they do/don't block transfer).
