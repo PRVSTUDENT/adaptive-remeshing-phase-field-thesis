@@ -1,0 +1,31 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-014",
+  "task_id": "METHOD_C_EXP_V5_R2_C2_PILOT_CANDIDATE_20261217",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "review_summary": "EXP_V5_R2 C1 Regime-B candidate and Case 2 V4 pilot APPROVED; commit 6d6290db verified. Offline real-mesh benchmarks eliminate period-2 chatter with/without line search, 5/5 tests, gfortran compile pass, frozen UEL preserved. Deploy 4-file DC candidate, submit PK_C2_C00_EXP5R2_DONOR_V4_EQ_DC once; on Exit 0 receipt explicitly authorized to proceed to SOLVE PK_C2_C00_EXP5R2_DONOR_V4_EQ same chain, then G_CKPT_01..06 audit and handoff.",
+  "evidence_labels": {
+    "commit_6d6290db_on_branch": "DIRECTLY_VERIFIED",
+    "candidate_tests": "REPORTED_ONLY"
+  },
+  "gaps": [
+    "Abaqus/ifort hold completion and donor qualification unverified until HPC execution."
+  ],
+  "master_goal_status": "OPEN",
+  "master_goal_complete": false,
+  "next_instruction_to_antigravity": "Execute chain: deploy candidate hash-bound, -VerifyOnly fail-closed, submit DC once via Invoke-Mode1Execution.ps1; if Exit 0 sealed receipt, promote and submit SOLVE once bound to receipt; monitor, harvest, G_CKPT_01..06 audit, bridge handoff. Failure stops chain, diagnosed, no retry. Preserve frozen UEL CE8D5EDC, physics, tolerances. Report model used. Master goal OPEN; no GOAL_COMPLETE.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_complex_models_sequential",
+    "numerical_uncertainty": "R2 hold completion and G_CKPT qualification in Abaqus unverified until pilot execution.",
+    "expected_numerical_result": "DC receipt, SOLVE terminal evidence and G_CKPT_01..06 audit for Case 2 V4 R2 donor.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

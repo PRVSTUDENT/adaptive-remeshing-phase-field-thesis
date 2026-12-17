@@ -54,11 +54,12 @@ if($batch.PSObject.Properties['stage1_qualification_contract'] -and $batch.stage
 $g0Exp5Pred=$false
 $g0LocalTrust=(Join-Path $PSScriptRoot 'exp_v5_g0_patch_trust_root.py')
 $g0TrustPath=if(Test-Path -LiteralPath $g0LocalTrust){$g0LocalTrust}else{Join-Path $repo 'scripts/hpc/exp_v5_g0_patch_trust_root.py'}
-$hasExp5File=$batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5.for'] -or $batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5_r1.for'] -or (@($batch.files.PSObject.Properties | Where-Object { ([string]$_.Value).ToUpperInvariant() -in @('457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D','40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120') }).Count -gt 0)
+$hasExp5File=$batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5.for'] -or $batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5_r1.for'] -or $batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5_r2.for'] -or (@($batch.files.PSObject.Properties | Where-Object { ([string]$_.Value).ToUpperInvariant() -in @('457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D','40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120','3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35') }).Count -gt 0)
 if($batch.PSObject.Properties['adapter'] -and ([string]$batch.adapter) -ceq 'mode1-exp-v5-g0-patch-v1'){
  $g0Exp5Ok = $false
  if($batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5.for'] -and ([string]$batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5.for'].Value).ToUpperInvariant() -ceq '457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D'){$g0Exp5Ok = $true}
  if($batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5_r1.for'] -and ([string]$batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5_r1.for'].Value).ToUpperInvariant() -ceq '40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120'){$g0Exp5Ok = $true}
+ if($batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5_r2.for'] -and ([string]$batch.files.PSObject.Properties['f42_mixed_uel_committed_obstacle_exp_v5_r2.for'].Value).ToUpperInvariant() -ceq '3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35'){$g0Exp5Ok = $true}
  if(-not $g0Exp5Ok){throw 'EXP_V5 G0 UEL hash mismatch'}
  if(-not (Test-Path -LiteralPath $g0TrustPath)){throw 'Missing exp_v5_g0_patch_trust_root.py'}
  $g0Exp5Pred=$true
