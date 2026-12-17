@@ -363,7 +363,9 @@ def _interpolate_nodal_state_nonmatching(
         cy = sum(dst_nodes[n][1] for n in conn) / float(len(conn))
         cx = sum(dst_nodes[n][0] for n in conn) / float(len(conn))
         if cx <= slit_a0 + 1e-5 and cy >= slit_y - 1e-7:
-            upper_slit_nids.update(conn)
+            for n in conn:
+                if dst_nodes[n][1] >= slit_y - 1e-9:
+                    upper_slit_nids.add(n)
 
     # Map each destination node to an incident element connectivity for slit-flank disambiguation
     nid_rep_conn: Dict[int, List[int]] = {}
@@ -377,10 +379,14 @@ def _interpolate_nodal_state_nonmatching(
     lb_dst: Dict[int, float] = {}
     for nid, (gx, gy) in dst_nodes.items():
         r_conn = nid_rep_conn[nid]
+        on_slit_line = abs(gy - slit_y) <= 1e-7
+        r_conn_eff = r_conn if on_slit_line else [nid]
+        upper_eff = upper_slit_nids if on_slit_line else set()
+        slit_a0_eff = (slit_a0 - 1e-3) if (gx >= slit_a0 - 1e-7 and not on_slit_line) else slit_a0
         _, host_conn, xi, eta, _, _ = cand._locate_host_donor_element(
-            nid, 1, gx, gy, r_conn, src_mesh.nodes,
+            nid, 1, gx, gy, r_conn_eff, src_mesh.nodes,
             bins_u, bboxes_u, bins_l, bboxes_l,
-            upper_slit_nids, slit_y, slit_a0, bin_size,
+            upper_eff, slit_y, slit_a0_eff, bin_size,
             containment_tol=1.0e-5, fallback_containment_tol=0.25,
         )
         if len(host_conn) == 4:

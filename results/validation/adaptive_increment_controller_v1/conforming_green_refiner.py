@@ -1,0 +1,524 @@
+#!/usr/bin/env python3
+"""Priority-1 Conforming Red-Green (Q4 + T3) Adaptive Refiner for Method C.
+
+Eliminates all hanging-node *EQUATION constraints (0 DOF-1/2/3 ties) by:
+1. Enforcing 2:1 level balance across shared edges on a persistent M0 quadtree/tri-tree,
+2. Promoting any unsplit element touching >= 2 split edges (Red-Green >=2 rule) so every
+   remaining unsplit boundary element has at most 1 hanging edge,
+3. Closing 1-hanging-edge Q4 -> 3 CCW T3s and T3 -> 2 CCW T3s (all natively supported
+   by EXP_V5_R2 JTYPE=1/2/3/4),
+4. Snapping newly created circular-hole boundary midpoints back onto exact circular arcs
+   (with positivity check on all incident Q4 Jacobians and T3 areas).
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+import math
+from pathlib import Path
+import sys
+from typing import Any, Callable, Dict, Iterable, List, Optional, Set, Tuple
+
+THIS_DIR = Path(__file__).resolve().parent
+REPO_ROOT = THIS_DIR.parents[2]
+V2_DIR = REPO_ROOT / "results/validation/cross_benchmark_resolution_v2"
+for _p in (str(REPO_ROOT), str(THIS_DIR), str(V2_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import donor_space_refiner_v2 as ref2  # noqa: E402
+import isolated_hole_snapback_and_mitigation as hsm  # noqa: E402
+import isolated_transfer_driver_v2 as itd2  # noqa: E402
+import offline_solver_harness as osh  # noqa: E402
+import transfer_gap_tg06_posm_candidate as cand  # noqa: E402
+import adaptive_increment_controller as aic  # noqa: E402
+
+
+def _ek(a: int, b: int) -> Tuple[int, int]:
+    return (a, b) if a < b else (b, a)
+
+
+def _signed_area(pts: List[Tuple[float, float]]) -> float:
+    return ref2._signed_area_poly(pts)
+
+
+def _min_jac(nodes: Dict[int, Tuple[float, float]], conn: List[int]) -> float:
+    pts = [nodes[n] for n in conn]
+    a = _signed_area(pts)
+    if a <= 0.0:
+        return a
+    if len(conn) == 4:
+        return min(a, ref2._q4_min_jacobian(pts))
+    return 2.0 * a
+
+
+def verify_mesh_strictly_conforming(
+    nodes: Dict[int, Tuple[float, float]],
+    quads: Dict[int, List[int]],
+    tris: Dict[int, List[int]],
+    *,
+    plate_bounds: Tuple[float, float, float, float] = (0.0, 1.0, 0.0, 1.0),
+    slit_y: float = 0.50,
+    slit_a0: float = 0.50,
+    circles: Optional[List[Dict[str, Any]]] = None,
+) -> Dict[str, Any]:
+    """Fail-closed topological check: 0 hanging nodes, 0 non-manifold edges, all J>0."""
+    edge_to_elems: Dict[Tuple[int, int], List[int]] = defaultdict(list)
+    all_e: Dict[int, List[int]] = {}
+    min_q4_jac = float("inf")
+    min_t3_area = float("inf")
+    for eid, c in quads.items():
+        all_e[eid] = c
+        j = _min_jac(nodes, c)
+        min_q4_jac = min(min_q4_jac, j)
+        if j <= 0.0:
+            raise ValueError(f"Conforming check: Q4 {eid} non-positive Jacobian {j:.3e}")
+        for i in range(4):
+            edge_to_elems[_ek(c[i], c[(i + 1) % 4])].append(eid)
+    for eid, c in tris.items():
+        all_e[eid] = c
+        a = _signed_area([nodes[n] for n in c])
+        min_t3_area = min(min_t3_area, a)
+        if a <= 0.0:
+            raise ValueError(f"Conforming check: T3 {eid} non-positive area {a:.3e}")
+        for i in range(3):
+            edge_to_elems[_ek(c[i], c[(i + 1) % 3])].append(eid)
+
+    nonmanifold = sum(1 for inc in edge_to_elems.values() if len(inc) > 2)
+    if nonmanifold > 0:
+        raise ValueError(f"Conforming check: {nonmanifold} non-manifold edges (deg > 2)")
+
+    # Every degree-1 edge must lie on outer plate boundary, slit flank, or detected circular hole.
+    # Also check no vertex lies strictly in the interior of any degree-1 edge (no disguised T-junctions).
+    xmin, xmax, ymin, ymax = plate_bounds
+    verts = sorted({n for c in all_e.values() for n in c})
+    deg1_edges = [ek for ek, inc in edge_to_elems.items() if len(inc) == 1]
+    tjunc = 0
+    for ea, eb in deg1_edges:
+        x1, y1 = nodes[ea]
+        x2, y2 = nodes[eb]
+        dx, dy = x2 - x1, y2 - y1
+        l2 = dx * dx + dy * dy
+        lx = math.sqrt(l2)
+        minx, maxx = (x1, x2) if x1 < x2 else (x2, x1)
+        miny, maxy = (y1, y2) if y1 < y2 else (y2, y1)
+        pad = 1.0e-8 * max(1.0, lx)
+        for nid in verts:
+            if nid == ea or nid == eb:
+                continue
+            px, py = nodes[nid]
+            if px < minx - pad or px > maxx + pad or py < miny - pad or py > maxy + pad:
+                continue
+            cross = abs(dx * (py - y1) - dy * (px - x1))
+            if cross <= 1.0e-9 * lx:
+                t = ((px - x1) * dx + (py - y1) * dy) / l2
+                if 1.0e-4 < t < 1.0 - 1.0e-4:
+                    tjunc += 1
+    if tjunc > 0:
+        raise ValueError(f"Conforming check: {tjunc} T-junction vertices on degree-1 edges")
+
+    # Classify degree-1 edges off outer boundary / slit / holes -> any leftover deg-1 interior edge is a crack/crack-hole
+    interior_unexpected = 0
+    circs = circles or []
+    for ea, eb in deg1_edges:
+        x1, y1 = nodes[ea]; x2, y2 = nodes[eb]
+        on_outer = (
+            (abs(x1 - xmin) < 1e-6 and abs(x2 - xmin) < 1e-6)
+            or (abs(x1 - xmax) < 1e-6 and abs(x2 - xmax) < 1e-6)
+            or (abs(y1 - ymin) < 1e-6 and abs(y2 - ymin) < 1e-6)
+            or (abs(y1 - ymax) < 1e-6 and abs(y2 - ymax) < 1e-6)
+        )
+        on_slit = max(abs(y1 - slit_y), abs(y2 - slit_y)) <= 2.0e-3 and max(x1, x2) <= slit_a0 + 1.0e-4
+        on_hole = any(
+            abs(math.hypot(x1 - c["cx"], y1 - c["cy"]) - c["r"]) < 2.5e-4
+            and abs(math.hypot(x2 - c["cx"], y2 - c["cy"]) - c["r"]) < 2.5e-4
+            for c in circs
+        )
+        if not (on_outer or on_slit or on_hole):
+            interior_unexpected += 1
+    if interior_unexpected > 0:
+        raise ValueError(f"Conforming check: {interior_unexpected} unexpected interior deg-1 edges")
+
+    return {
+        "conforming_q4_t3": True,
+        "hanging_ties": 0,
+        "t_junctions": 0,
+        "unexpected_interior_deg1": 0,
+        "min_q4_jacobian": min_q4_jac if quads else None,
+        "min_t3_area": min_t3_area if tris else None,
+        "n_nodes": len(nodes),
+        "n_quads": len(quads),
+        "n_tris": len(tris),
+    }
+
+
+def refine_multilevel_red_green_from_base(
+    base_nodes: Dict[int, Tuple[float, float]],
+    base_quads: Dict[int, List[int]],
+    base_tris: Dict[int, List[int]],
+    *,
+    bottom_nids: Iterable[int],
+    top_nids: Iterable[int],
+    pin_nids: Iterable[int],
+    marked_eids_by_level: List[Set[int]] = (),
+    level_predicates: Optional[List[Callable[[float, float], bool]]] = None,
+    slit_y: float = 0.50,
+    slit_a0: float = 0.50,
+) -> Dict[str, Any]:
+    """Perform multi-level Red-Green conforming refinement starting from conforming M0.
+
+    Supports either:
+    - level_predicates=[pred_lvl0_to_1, pred_lvl1_to_2, ...]: predicates (cx, cy) -> bool evaluated on active
+      elements at level l (or explicit marked_eids_by_level[0] for level 0->1 plus predicates for higher levels).
+    Enforces 2:1 balance, >=2 split-edge Red promotion across levels, and circular arc snap-back on
+    every hole edge BEFORE building green closure triangles.
+    """
+    circles_m0 = hsm.detect_circular_hole_boundaries(
+        base_nodes, base_quads, base_tris, slit_y=slit_y, slit_a0=slit_a0
+    )
+    hole_edge_circle: Dict[Tuple[int, int], Dict[str, Any]] = {}
+    base_ec: Dict[Tuple[int, int], int] = defaultdict(int)
+    for conn in list(base_quads.values()) + list(base_tris.values()):
+        k = len(conn)
+        for i in range(k):
+            base_ec[_ek(conn[i], conn[(i + 1) % k])] += 1
+    bn_map: Dict[int, Dict[str, Any]] = {}
+    for c in circles_m0:
+        for bn in c["boundary_nids"]:
+            bn_map[bn] = c
+    for (ea, eb), cnt in base_ec.items():
+        if cnt == 1 and ea in bn_map and eb in bn_map and bn_map[ea] is bn_map[eb]:
+            hole_edge_circle[_ek(ea, eb)] = bn_map[ea]
+
+    nodes: Dict[int, Tuple[float, float]] = {int(k): (float(v[0]), float(v[1])) for k, v in base_nodes.items()}
+    r_top: Set[int] = set(int(x) for x in top_nids)
+    r_bot: Set[int] = set(int(x) for x in bottom_nids)
+    r_pin: Set[int] = set(int(x) for x in pin_nids)
+
+    active_quads: Dict[int, List[int]] = {int(e): list(c) for e, c in base_quads.items()}
+    active_tris: Dict[int, List[int]] = {int(e): list(c) for e, c in base_tris.items()}
+    levels: Dict[int, int] = {e: 0 for e in list(active_quads) + list(active_tris)}
+    next_nid = max(nodes) + 1
+    next_eid = max(levels) + 1
+
+    # Edge -> midpoint (for currently split edges) and edge -> circle propagation
+    edge_mid: Dict[Tuple[int, int], int] = {}
+
+    def _split_edge_midpoint(a: int, b: int) -> int:
+        nonlocal next_nid
+        ek = _ek(a, b)
+        if ek in edge_mid:
+            return edge_mid[ek]
+        nid = next_nid
+        next_nid += 1
+        xa, ya = nodes[a]
+        xb, yb = nodes[b]
+        mx, my = 0.5 * (xa + xb), 0.5 * (ya + yb)
+        if ek in hole_edge_circle:
+            c = hole_edge_circle[ek]
+            dx, dy = mx - c["cx"], my - c["cy"]
+            dist = math.hypot(dx, dy)
+            if dist > 1e-12:
+                mx = c["cx"] + c["r"] * (dx / dist)
+                my = c["cy"] + c["r"] * (dy / dist)
+            # Child sub-edges remain on the same circular hole arc
+            hole_edge_circle[_ek(a, nid)] = c
+            hole_edge_circle[_ek(b, nid)] = c
+        nodes[nid] = (mx, my)
+        if a in r_top and b in r_top:
+            r_top.add(nid)
+        if a in r_bot and b in r_bot:
+            r_bot.add(nid)
+        edge_mid[ek] = nid
+        return nid
+
+    def _active_all() -> Dict[int, List[int]]:
+        d = dict(active_quads)
+        d.update(active_tris)
+        return d
+
+    def _split_one_elem_red(eid: int) -> List[int]:
+        nonlocal next_eid, next_nid
+        lvl = levels.pop(eid)
+        children: List[int] = []
+        if eid in active_quads:
+            n0, n1, n2, n3 = active_quads.pop(eid)
+            m01 = _split_edge_midpoint(n0, n1)
+            m12 = _split_edge_midpoint(n1, n2)
+            m23 = _split_edge_midpoint(n2, n3)
+            m30 = _split_edge_midpoint(n3, n0)
+            mc = next_nid
+            next_nid += 1
+            nodes[mc] = (
+                0.25 * (nodes[n0][0] + nodes[n1][0] + nodes[n2][0] + nodes[n3][0]),
+                0.25 * (nodes[n0][1] + nodes[n1][1] + nodes[n2][1] + nodes[n3][1]),
+            )
+            for cconn in (
+                [n0, m01, mc, m30],
+                [m01, n1, m12, mc],
+                [mc, m12, n2, m23],
+                [m30, mc, m23, n3],
+            ):
+                cid = next_eid
+                next_eid += 1
+                active_quads[cid] = cconn
+                levels[cid] = lvl + 1
+                children.append(cid)
+        else:
+            n0, n1, n2 = active_tris.pop(eid)
+            m01 = _split_edge_midpoint(n0, n1)
+            m12 = _split_edge_midpoint(n1, n2)
+            m20 = _split_edge_midpoint(n2, n0)
+            for cconn in (
+                [n0, m01, m20],
+                [m01, n1, m12],
+                [m20, m12, n2],
+                [m01, m12, m20],
+            ):
+                cid = next_eid
+                next_eid += 1
+                active_tris[cid] = cconn
+                levels[cid] = lvl + 1
+                children.append(cid)
+        return children
+
+    def _run_red_pass(initial_mark: Set[int], max_lvl: int) -> None:
+        # Maintain invariant across active elements:
+        # 1) No unsplit edge can hold nested split (2:1 level constraint): before splitting an element e
+        #    at level L along edge (a,b) whose midpoint m_ab DOES NOT exist yet only if a coarse neighbor exists;
+        #    if (a,b) is ALREADY split only by a coarser neighbor? No, a coarse neighbor at level L-1 shares edge (A,B)
+        #    where a or b is mid(A,B)! So find any unsplit active element whose edge (A,B) has midpoint a or b -> split it first!
+        # Let's build edge->elem map and parent-edge check cleanly:
+        # An element e at level L CANNOT split edge (u, v) if either u or v is an edge midpoint of an edge (A, B) belonging
+        # to a still-active coarser element (level L-1)! We must split that coarse element FIRST!
+        mid_to_parent_edge: Dict[int, Tuple[int, int]] = {m: ek for ek, m in edge_mid.items()}
+
+        pending: Set[int] = {e for e in initial_mark if e in levels and levels[e] < max_lvl}
+        while pending:
+            # First split coarsest level pending elements (guarantees 2:1!)
+            min_l = min(levels[e] for e in pending)
+            batch = sorted(e for e in pending if levels[e] == min_l)
+            pending.difference_update(batch)
+
+            all_e = _active_all()
+            edge_elems: Dict[Tuple[int, int], List[int]] = defaultdict(list)
+            for ae, conn in all_e.items():
+                k = len(conn)
+                for i in range(k):
+                    edge_elems[_ek(conn[i], conn[(i + 1) % k])].append(ae)
+
+            # Check if any batch element touches an active coarser neighbor sharing a parent edge
+            blocked = False
+            mid_to_parent_edge = {m: ek for ek, m in edge_mid.items()}
+            for e in batch:
+                if e not in levels:
+                    continue
+                conn = all_e[e]
+                for i in range(len(conn)):
+                    u, v = conn[i], conn[(i + 1) % len(conn)]
+                    for endp in (u, v):
+                        if endp in mid_to_parent_edge:
+                            pek = mid_to_parent_edge[endp]
+                            for nb in edge_elems.get(pek, []):
+                                if nb != e and levels.get(nb, 999) < levels[e]:
+                                    pending.add(nb)
+                                    pending.add(e)
+                                    blocked = True
+            if blocked:
+                continue
+
+            for e in batch:
+                if e in levels and levels[e] < max_lvl:
+                    _split_one_elem_red(e)
+
+            # Red-Green >= 2 rule: ANY remaining active element that has >= 2 split edges MUST be split RED!
+            all_e2 = _active_all()
+            for ae, conn in all_e2.items():
+                k = len(conn)
+                split_cnt = sum(1 for i in range(k) if _ek(conn[i], conn[(i + 1) % k]) in edge_mid)
+                if split_cnt >= 2:
+                    pending.add(ae)
+
+    n_passes = max(len(marked_eids_by_level), len(level_predicates or []))
+    for l_idx in range(n_passes):
+        seeds: Set[int] = set()
+        if l_idx < len(marked_eids_by_level):
+            seeds.update(int(e) for e in marked_eids_by_level[l_idx])
+        if level_predicates and l_idx < len(level_predicates) and level_predicates[l_idx] is not None:
+            pred = level_predicates[l_idx]
+            for eid, conn in _active_all().items():
+                if levels[eid] == l_idx:
+                    cx = sum(nodes[n][0] for n in conn) / len(conn)
+                    cy = sum(nodes[n][1] for n in conn) / len(conn)
+                    if pred(cx, cy):
+                        seeds.add(eid)
+        _run_red_pass(seeds, max_lvl=l_idx + 1)
+
+    # Final Red-Green check & Green T3 closure on 1-hanging-edge elements
+    final_quads: Dict[int, List[int]] = {}
+    final_tris: Dict[int, List[int]] = {}
+    green_q4_count = 0
+    green_t3_count = 0
+    out_eid = 1
+
+    for eid in sorted(active_quads):
+        conn = active_quads[eid]
+        split_edges = [i for i in range(4) if _ek(conn[i], conn[(i + 1) % 4]) in edge_mid]
+        if len(split_edges) == 0:
+            final_quads[out_eid] = list(conn)
+            out_eid += 1
+        elif len(split_edges) == 1:
+            s = split_edges[0]
+            rot = conn[s:] + conn[:s]
+            n0, n1, n2, n3 = rot
+            m = edge_mid[_ek(n0, n1)]
+            # 3 CCW green T3s filling [n0, n1, n2, n3] with split edge (n0, n1)
+            for tri_conn in ([n0, m, n3], [m, n2, n3], [m, n1, n2]):
+                assert _signed_area([nodes[n] for n in tri_conn]) > 0.0, f"Bad green Q4->T3 {tri_conn}"
+                final_tris[out_eid] = tri_conn
+                out_eid += 1
+            green_q4_count += 1
+        else:
+            raise RuntimeError(f"Unexpected Q4 {eid} with {len(split_edges)} split edges after RED closure")
+
+    for eid in sorted(active_tris):
+        conn = active_tris[eid]
+        split_edges = [i for i in range(3) if _ek(conn[i], conn[(i + 1) % 3]) in edge_mid]
+        if len(split_edges) == 0:
+            final_tris[out_eid] = list(conn)
+            out_eid += 1
+        elif len(split_edges) == 1:
+            s = split_edges[0]
+            rot = conn[s:] + conn[:s]
+            n0, n1, n2 = rot
+            m = edge_mid[_ek(n0, n1)]
+            for tri_conn in ([n0, m, n2], [m, n1, n2]):
+                assert _signed_area([nodes[n] for n in tri_conn]) > 0.0, f"Bad green T3->T3 {tri_conn}"
+                final_tris[out_eid] = tri_conn
+                out_eid += 1
+            green_t3_count += 1
+        else:
+            raise RuntimeError(f"Unexpected T3 {eid} with {len(split_edges)} split edges after RED closure")
+
+    # Compact contiguous node re-numbering 1..nn (safety guard for Abaqus / A6OBSTACLE)
+    used_nids = sorted({n for c in list(final_quads.values()) + list(final_tris.values()) for n in c})
+    if used_nids != list(range(1, len(used_nids) + 1)):
+        nmap = {old: idx + 1 for idx, old in enumerate(used_nids)}
+        nodes = {nmap[old]: nodes[old] for old in used_nids}
+        final_quads = {eid: [nmap[n] for n in c] for eid, c in final_quads.items()}
+        final_tris = {eid: [nmap[n] for n in c] for eid, c in final_tris.items()}
+        r_top = {nmap[n] for n in r_top if n in nmap}
+        r_bot = {nmap[n] for n in r_bot if n in nmap}
+        r_pin = {nmap[n] for n in r_pin if n in nmap}
+
+    # Verify strict conformity + intact hole interiors
+    conf_cert = verify_mesh_strictly_conforming(
+        nodes, final_quads, final_tris, slit_y=slit_y, slit_a0=slit_a0, circles=circles_m0
+    )
+    hole_checks = []
+    for c in circles_m0:
+        min_r = min(math.hypot(nodes[n][0] - c["cx"], nodes[n][1] - c["cy"]) for n in nodes)
+        hole_checks.append({
+            "cx": c["cx"], "cy": c["cy"], "r": c["r"],
+            "min_node_radius_mm": min_r,
+            "hole_interior_untouched": min_r >= c["r"] - 1.0e-7,
+        })
+        if not hole_checks[-1]["hole_interior_untouched"]:
+            raise ValueError(f"Hole interior violated after green closure: min_r={min_r:.8f} < {c['r']:.6f}")
+
+    return {
+        "nodes": nodes,
+        "quads": final_quads,
+        "tris": final_tris,
+        "top_nids": r_top,
+        "bottom_nids": r_bot,
+        "pin_nids": r_pin,
+        "hanging_ties": [],
+        "elem_levels": {},  # Mixed green-closed conforming mesh; subsequent cycles re-mark from M0 predicates!
+        "parent_map": {},
+        "conformity": conf_cert,
+        "green_q4_split_count": green_q4_count,
+        "green_t3_split_count": green_t3_count,
+        "hole_checks": hole_checks,
+        "max_level_reached": max(levels.values()) if levels else 0,
+    }
+
+
+def transfer_donor_state_to_conforming_mesh(
+    donor: aic.CommittedState,
+    ref_out: Dict[str, Any],
+    *,
+    slit_y: float = 0.50,
+    slit_a0: float = 0.50,
+) -> Tuple[aic.CommittedState, Dict[str, Any]]:
+    """Interpolate (u, d, d_lb) onto a conforming Q4+T3 receiver mesh and apply GAP-TG-06 + POS_M lift."""
+    import isolated_case2_integrated_multicycle_pilot as pilot  # noqa: E402
+
+    r_nodes = ref_out["nodes"]
+    r_quads = ref_out["quads"]
+    r_tris = ref_out["tris"]
+    u_init, d_init, lb_init = pilot._interpolate_nodal_state_nonmatching(
+        donor.mesh,
+        r_nodes,
+        r_quads,
+        r_tris,
+        donor.u_disp,
+        donor.d_node,
+        donor.d_lb,
+        slit_y=slit_y,
+        slit_a0=slit_a0,
+    )
+    donor_dict = itd2._mesh_to_transfer_dict(donor.mesh)
+
+    r_mesh = aic.MeshModel(
+        nodes=r_nodes,
+        quads=r_quads,
+        tris=r_tris,
+        n_top=set(ref_out["top_nids"]),
+        n_bottom=set(ref_out["bottom_nids"]),
+        n_pin=set(ref_out["pin_nids"]),
+        elem_levels={},
+        parent_map={},
+        hanging_ties=[],
+        slit_y=slit_y,
+        slit_a0=slit_a0,
+    )
+    tr_mech = cand.transfer_and_project_receiver_state(
+        donor_mesh=donor_dict,
+        donor_history_dict=donor.gp_h,
+        receiver_mesh=itd2._mesh_to_transfer_dict(r_mesh),
+        receiver_u_nodal=u_init,
+        receiver_d_nodal=d_init,
+        limiter_mode="convex_clamp",
+        slit_y=slit_y,
+        slit_a0=slit_a0,
+        bin_size=0.01,
+        E_GPa=osh.E_GPA,
+        nu=osh.NU,
+        Gc=osh.GC,
+        l0=osh.L0,
+        k_res=osh.K_RES,
+    )
+    tr = aic.CommittedState(
+        ext_step=donor.ext_step,
+        remesh_cycle=donor.remesh_cycle + 1,
+        u_ext_mm=donor.u_ext_mm,
+        u_disp=u_init,
+        d_node=d_init,
+        d_elem={
+            eid: sum(d_init[n] for n in (r_quads.get(eid) or r_tris[eid])) / (4.0 if eid in r_quads else 3.0)
+            for eid in list(r_quads) + list(r_tris)
+        },
+        gp_h=dict(tr_mech["consistent_history_dict"]),
+        d_lb=lb_init,
+        d_ub={nid: 1.0 for nid in r_nodes},
+        rf2_kN=donor.rf2_kN,
+        rf2_top_kN=donor.rf2_top_kN,
+        rf2_bot_kN=donor.rf2_bot_kN,
+        e_elastic_kNmm=donor.e_elastic_kNmm,
+        e_fracture_kNmm=donor.e_fracture_kNmm,
+        mesh=r_mesh,
+        cumulative_internal_incs=donor.cumulative_internal_incs,
+        cumulative_internal_iters=donor.cumulative_internal_iters,
+        cumulative_internal_cutbacks=donor.cumulative_internal_cutbacks,
+    )
+    return tr, tr_mech
