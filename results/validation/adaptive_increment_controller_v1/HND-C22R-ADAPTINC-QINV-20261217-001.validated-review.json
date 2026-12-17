@@ -1,0 +1,50 @@
+{
+  "outer_transport_envelope": {
+    "bridge_handoff_id": "HND-C22R-ADAPTINC-QINV-20261217-001",
+    "status": "OK",
+    "copied_at": "2026-12-17T05:24:59.305Z",
+    "response_chars": 3653,
+    "transport": "USER_RELAYED_OUTER_JSON_AFTER_PAD_ECHO40S_VALIDATED_BY_READ_BRIDGE_VALIDATED_REPLY",
+    "archive_source_file": "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\archive\\response_user_relayed_20261217_062502_HND-C22R-ADAPTINC-QINV-20261217-001.json",
+    "archive_source_sha256": "4C90335659C4914CABCAB89270C92A8A10B5146EFEF920000482EEE18A5B2CB0"
+  },
+  "validated_inner_review": {
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-QINV-20261217-001",
+    "task_id": "METHOD_C_QUEUE_INVESTIGATION_AND_MORNING_REPORT_20261217",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+    "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+    "decision": "APPROVE",
+    "action": "WAIT",
+    "review_summary": "Step 3 stop APPROVED. Commit 2ba89cf5 verified on exp/method-c-adaptive-increment-controller-v1-r3. Queue investigation accepted as reported and consistent with owner qstat/pbsnodes output: normal_imfdfkmq and short_imfdfkmq both bound to fat nodes mnode097-106 with 0 free CPUs, short additionally from_route_only with routing to normal first; normal_imfdcpuq nodes free but ACL t2-dl-rights-hpc_hw_schwarze not held by pr21vyci. Correctly stopped with 0 new PBS, 0 qdel/qmove, 0 duplicates; jobs 1429337/1429358/1429359/1429361 remain queued untouched, estimated start 28 Dec. Protected 1429182 observed finished Exit 247, monitor-only, untouched. Informational alternatives entryq->shortq (12h, authorized via t2-dl-rights-hpc_user, general nodes free) and testq (4h, direct, empty) noted but not whitelisted in live controller; using either requires owner authorization plus controller whitelist expansion and independent review. DATACHECK, donor qualification, restart parity remain pending.",
+    "evidence_labels": {
+      "commit_2ba89cf5_on_branch": "DIRECTLY_VERIFIED",
+      "queue_placement_and_acl_findings": "REPORTED_ONLY",
+      "job_queue_status_and_estimates": "REPORTED_ONLY",
+      "protected_1429182_exit_247": "REPORTED_ONLY",
+      "datacheck_results": "MISSING"
+    },
+    "gaps": [
+      "All 4 jobs queued with estimated start 28 Dec in normal_imfdfkmq; no DATACHECK or donor evidence exists yet.",
+      "entryq->shortq and testq are authorized for pr21vyci per investigation but not whitelisted in live controller; reroute needs owner decision, whitelist change, queue-variant packages and review.",
+      "Stage-2 SOLVE remains deferred pending Stage-1 DATACHECK pass and owner decision."
+    ],
+    "master_goal_status": "OPEN",
+    "master_goal_complete": false,
+    "next_instruction_to_antigravity": "WAIT for explicit owner decision between: (A) authorize queue-variant packages plus live controller queue-whitelist expansion for entryq->shortq (preferred, 12h) or testq (4h), subject to independent bridge review before any submission, including owner decision on retaining or deleting stalled jobs 1429337/1429358/1429359/1429361 once rerouted copies run; or (B) wait in normal_imfdfkmq / request admin access. Until then: monitor queued jobs only, 0 new PBS, no qdel/qmove/direct qsub, no duplicates, offline Stage-2 preparation only. Preserve Lane A, EXP_V5_R1, FIX-13, frozen UEL CE8D5EDC, tolerances, protected jobs. Report model used. Master goal OPEN; do not emit GOAL_COMPLETE.",
+    "next_operation": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "wait",
+      "numerical_uncertainty": "DATACHECK admissibility, donor qualification and restart parity unverified; all jobs queued until estimated 28 Dec in normal_imfdfkmq unless owner authorizes reroute.",
+      "expected_numerical_result": "Owner chooses reroute via entryq->shortq/testq with review-gated whitelist expansion, or waiting; no new PBS until that decision.",
+      "indicator_type": "DAMAGE_ENVELOPE",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    }
+  },
+  "reviewed_commit_sha": "2ba89cf562095761fec8fc89ab5614a8316754d3",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "model_used": "Gemini 4 Hydrogen (High)"
+}
