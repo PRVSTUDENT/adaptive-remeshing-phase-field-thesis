@@ -1,0 +1,40 @@
+{
+  "outer_envelope": {
+    "bridge_handoff_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-010",
+    "status": "OK",
+    "copied_at": "2026-12-17T08:58:55.474Z",
+    "response_chars": 2186
+  },
+  "archive_source": "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\archive\\response_20261217_095818_HND-C22R-ADAPTINC-ENTRYQ-20261217-010.json",
+  "validated_review": {
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-010",
+    "task_id": "METHOD_C_HOLD_EQ_STAGE1_DC_PASS_AND_STAGE2_CAND_20261217",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+    "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+    "decision": "APPROVE",
+    "action": "CONTINUE",
+    "review_summary": "All 3 hold-equilibrated Stage-1 DCs passed Exit 0 (1429495 Case 1 V6, 1429496 Case 2 V3, 1429497 Case 4 V3) and Stage-2 candidate D865AF09... APPROVED; commit e4bd67db verified. Deploy hash-bound, submit 3 SOLVEs once each bound to DC receipts, then native G_CKPT_01..06 audit on snapshots.",
+    "evidence_labels": {
+      "commit_e4bd67db_on_branch": "DIRECTLY_VERIFIED",
+      "dc_receipts_and_candidate": "REPORTED_ONLY"
+    },
+    "gaps": [
+      "SOLVE convergence and donor qualification unverified until execution and audit."
+    ],
+    "master_goal_status": "OPEN",
+    "master_goal_complete": false,
+    "next_instruction_to_antigravity": "Execute now: deploy Stage-2 candidate hash-bound, -VerifyOnly fail-closed, submit PK_C1_C00_EXP5R1_DONOR_V6_EQ 2h, PK_C2_C00_EXP5R1_DONOR_V3_EQ 2h, PK_C4_EXP5R1_SEVENHOLE_DONOR_V3_EQ 4h once each via Invoke-Mode1Execution.ps1 bound to 1429495-1429497 receipts, record PBS IDs, monitor, harvest, run G_CKPT_01..06 audits, bridge handoff with results; failures diagnosed, no retries. Preserve EXP_V5_R1, FIX-13, frozen UEL CE8D5EDC, tolerances. Report model used. Master goal OPEN; no GOAL_COMPLETE.",
+    "next_operation": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "method_c_complex_models_sequential",
+      "numerical_uncertainty": "Hold-equilibrated SOLVE convergence and G_CKPT qualification unverified until execution.",
+      "expected_numerical_result": "Three SOLVE PBS IDs, terminal evidence and G_CKPT_01..06 audit outcomes.",
+      "indicator_type": "DAMAGE_ENVELOPE",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    }
+  }
+}
