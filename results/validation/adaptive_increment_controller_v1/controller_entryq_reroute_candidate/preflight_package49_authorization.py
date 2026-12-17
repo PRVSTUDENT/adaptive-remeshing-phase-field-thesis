@@ -735,7 +735,31 @@ def run_shell(body, expected_status=0):
 
 
 def _count_effective_active_jobs(qstat_stdout, allow_stalled_reroute_exclusion=False):
-    stanzas = re.split(r'(?=^Job Id:\s*)', qstat_stdout, flags=re.MULTILINE)
+    source_text = qstat_stdout
+    if 'Job Id:' not in source_text:
+        # PBSPro overrides -f with compact table when -u is passed; query exact job IDs via qselect.
+        try:
+            qs = subprocess.run(['qselect', '-u', 'pr21vyci'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=20)
+            if qs.returncode == 0:
+                jids = [ln.strip() for ln in qs.stdout.splitlines() if ln.strip()]
+                if not jids:
+                    return 0, 0
+                qf = subprocess.run(['qstat', '-f'] + jids, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=20)
+                if qf.returncode == 0 and 'Job Id:' in qf.stdout:
+                    source_text = qf.stdout
+        except FileNotFoundError:
+            pass
+    stanzas = []
+    cur = []
+    for line in source_text.splitlines():
+        if line.startswith('Job Id:'):
+            if cur:
+                stanzas.append('\n'.join(cur))
+            cur = [line]
+        elif cur:
+            cur.append(line)
+    if cur:
+        stanzas.append('\n'.join(cur))
     total = 0
     effective = 0
     for stanza in stanzas:
@@ -752,8 +776,7 @@ def _count_effective_active_jobs(qstat_stdout, allow_stalled_reroute_exclusion=F
             continue
         effective += 1
     if total == 0:
-        # Fallback if synthetic test fixture omits Job Id: header.
-        total = len(re.findall(r'\bjob_state\s*=\s*[Q R H T W E S B]\b', qstat_stdout))
+        total = len(re.findall(r'\bjob_state\s*=\s*[Q R H T W E S B]\b', source_text))
         effective = total
     return total, effective
 
@@ -775,7 +798,7 @@ def _user_in_acl_groups(query_stdout):
     m = re.search(r'acl_groups\s*=\s*([\s\S]*?)(?:\n\s*[A-Za-z_]+(?:\.[A-Za-z_]+)?\s*=|$)', query_stdout)
     if not m:
         return False
-    allowed = {tok.strip() for tok in re.split(r'[,\s]+', m.group(1).strip()) if tok.strip()}
+    allowed = {tok.strip() for tok in m.group(1).replace(',', ' ').split() if tok.strip()}
     return bool(held & allowed)
 
 

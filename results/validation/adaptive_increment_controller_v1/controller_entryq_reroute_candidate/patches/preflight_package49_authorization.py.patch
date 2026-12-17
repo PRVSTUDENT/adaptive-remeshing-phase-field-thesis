@@ -25,12 +25,36 @@
  
  
  def rc03v4_stage1_preflight_binding(contract_id=RC03V4_STAGE1_CONTRACT_ID):
-@@ -717,6 +734,51 @@
+@@ -717,6 +734,74 @@
          return result.stdout.strip()
  
  
 +def _count_effective_active_jobs(qstat_stdout, allow_stalled_reroute_exclusion=False):
-+    stanzas = re.split(r'(?=^Job Id:\s*)', qstat_stdout, flags=re.MULTILINE)
++    source_text = qstat_stdout
++    if 'Job Id:' not in source_text:
++        # PBSPro overrides -f with compact table when -u is passed; query exact job IDs via qselect.
++        try:
++            qs = subprocess.run(['qselect', '-u', 'pr21vyci'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=20)
++            if qs.returncode == 0:
++                jids = [ln.strip() for ln in qs.stdout.splitlines() if ln.strip()]
++                if not jids:
++                    return 0, 0
++                qf = subprocess.run(['qstat', '-f'] + jids, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=20)
++                if qf.returncode == 0 and 'Job Id:' in qf.stdout:
++                    source_text = qf.stdout
++        except FileNotFoundError:
++            pass
++    stanzas = []
++    cur = []
++    for line in source_text.splitlines():
++        if line.startswith('Job Id:'):
++            if cur:
++                stanzas.append('\n'.join(cur))
++            cur = [line]
++        elif cur:
++            cur.append(line)
++    if cur:
++        stanzas.append('\n'.join(cur))
 +    total = 0
 +    effective = 0
 +    for stanza in stanzas:
@@ -47,8 +71,7 @@
 +            continue
 +        effective += 1
 +    if total == 0:
-+        # Fallback if synthetic test fixture omits Job Id: header.
-+        total = len(re.findall(r'\bjob_state\s*=\s*[Q R H T W E S B]\b', qstat_stdout))
++        total = len(re.findall(r'\bjob_state\s*=\s*[Q R H T W E S B]\b', source_text))
 +        effective = total
 +    return total, effective
 +
@@ -70,14 +93,14 @@
 +    m = re.search(r'acl_groups\s*=\s*([\s\S]*?)(?:\n\s*[A-Za-z_]+(?:\.[A-Za-z_]+)?\s*=|$)', query_stdout)
 +    if not m:
 +        return False
-+    allowed = {tok.strip() for tok in re.split(r'[,\s]+', m.group(1).strip()) if tok.strip()}
++    allowed = {tok.strip() for tok in m.group(1).replace(',', ' ').split() if tok.strip()}
 +    return bool(held & allowed)
 +
 +
  def check(payload):
      global RUN
      if payload.get('batch', {}).get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', 'mode1-rc03v4-stage1-qualification-v1', G0_EXP5_ADAPTER):
-@@ -735,26 +797,49 @@
+@@ -735,26 +820,49 @@
      # Live scheduler capacity is a technical resource check, not an approval.
      active=subprocess.run(['qstat','-f','-u','pr21vyci'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,universal_newlines=True,timeout=20)
      require(active.returncode==0,'Cannot verify live scheduler capacity')
@@ -130,7 +153,7 @@
      for name, digest in payload['files'].items():
          require(Path(name).name == name, 'Invalid package filename')
          path = RUN / name
-@@ -833,7 +918,8 @@
+@@ -833,7 +941,8 @@
                            'export OPENBLAS_NUM_THREADS=1', 'export OMP_NUM_THREADS=1',
                            'notification_install_terminal_trap', 'notify_start']
          else:
