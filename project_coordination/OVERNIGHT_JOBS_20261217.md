@@ -48,3 +48,10 @@ The Case 2 conforming ratio-cavity transfer operator cannot yet be applied to th
 Full record: `results/validation/adaptive_increment_controller_v1/CASE1_LOOP_BLOCKER_20261217.json`.
 Offline-built (unsubmitted) candidate: `models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c01_exp5_r2_r125_nols_u00693_entryq/` (NOT deployed).
 Resume condition: flank-aware interpolation for duplicated slit nodes (or a 0-tie conforming closure of FIX-13), verify POS_M outliers gone / SP E_fr small, then rebuild and submit DC->SOLVE.
+
+
+## Results after completion (2026-12-17 ~22:00 CET)
+- **1429959.mmaster02 (Case 2 C08) Exit 0, walltime 00:26:36**: Step-1 Hold 10 inc RF2 −0.03% vs donor; Step-2 1000 inc to u2=0.0120; RF2 peaks 0.54056 at inc 271 then collapses to 0.02320 kN (−95.3%); two d>=0.5 clusters (53 nodes original crack to hole rim; 36 nodes from far hole rim (0.75,0.65) to right edge x=1.0) -> re-nucleation past hole + severance; healing 0. Harvested: `scratchpad/c2_nols_ev/ev_1429959`; metrics in `C2_R125_NOLS_CYCLE_METRICS.json` (C08_R125_NOLS_POSTHOLE).
+- **1429962.mmaster02 (Case 4 V7C) Exit 0, walltime 00:29:05**: six-gate audit `G_CKPT_AUDIT_1429962_C4_V7C_COSINE_HOLD.json`: G1 PASS 4.18e-8; G2 FAIL 5.958e-6; G3 PASS; G4 PASS; **G5 PASS max_d 1.0 (x_tip 0.774)**; G6 FAIL (ramp inc 3.784e-5, cum −2.516e-4; hold inc 2.90e-10, cum 1.84e-9 PASS). Harvested: `scratchpad/c2_nols_ev/ev_1429962`.
+- **Case 1 C01 (1429966 DC / 1429967 SOLVE Exit 0, 3:33)**: after flank-aware interpolation fix; metrics `C1_C01_CYCLE_METRICS.json`; hold RF2 −0.232% gate PASS.
+- New protocol (owner-approved 21:57 CET): `project_coordination/PROTOCOL_ROLLBACK_ON_GATE_BREACH_20261217.md` — every re-equilibration hold must pass ±5% RF2 continuity vs donor or be REJECTED (rollback + halve load, record REJECTED_GATE_BREACH).

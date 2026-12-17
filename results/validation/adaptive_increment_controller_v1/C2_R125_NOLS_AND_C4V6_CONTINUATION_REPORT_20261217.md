@@ -69,3 +69,23 @@ C01–C03 jobs were submitted by AGY before quota exhaustion; this session harve
 - `free-explorer` (stealth/crux-alpha:free): Case 2 conforming-loop state digest; Case 4 V6 / G_CKPT audit digest; energy-consistent H prototype integration recon.
 - `free-worker` (reflection/beam-contributor:free): defined but not used.
 - One `free-explorer` task (legacy test analysis) was killed after stalling (no shell tool); pytest analysis was executed by the coordinator.
+
+
+## 7. ROLLBACK-ON-GATE-BREACH protocol (owner-approved 17 Dec 2026 21:57 CET)
+
+The owner approved the **ROLLBACK-ON-GATE-BREACH** protocol (`project_coordination/PROTOCOL_ROLLBACK_ON_GATE_BREACH_20261217.md`), effective immediately for all Method C cycles (Case 1, Case 4, Case 2 continuation).
+
+**Motivating event**: Case 2 C06 (PBS 1429954, SOLVE Exit 0) converged with `max_d=1.0`, no Abaqus cutback, but its Step-1 Hold (68 increments) ended at **RF2 −12.14 % vs donor** (gate ±5 %); the framework accepted it and continued to C07. This must not recur.
+
+Rule: after every re-equilibration hold check RF2 continuity vs donor end state; if |jump| > 5 % REJECT the cycle, roll back to the previous accepted cycle state, retry with half the load advance and remesh at that earlier state (max 3 halvings; then preserve all attempts, report as a physical snap event with evidence and request review before continuing); healing > 0 or non-convergence follow the same rollback path; record every rejected attempt in cycle metrics labelled `REJECTED_GATE_BREACH` with jump %, tip position and retry lineage; never delete rejected evidence.
+
+Status under the protocol: C07 (1429956) hold RF2 −0.10 % PASS; C08 (1429959) hold RF2 −0.05 % PASS; Case 1 C01 (1429967) hold RF2 −0.23 % PASS (`C1_C01_CYCLE_METRICS.json`). C06 remains recorded as the motivating historical event (not retroactively retried).
+
+## 8. Second-shift outcomes (after HND-021 APPROVE / CONTINUE; HND-022 APPROVE)
+
+- **Case 2 C08 post-hole continuation — 1429958 DC Exit 0 -> 1429959 SOLVE Exit 0 (26:36)**: u2 0.0073 -> 0.0120 (1000 inc, dt=0.001); Step-1 Hold 10 inc, RF2 0.48949 vs donor 0.48966 (−0.03 %, PASS), max_d 1.0; Step-2 RF2 rises to max 0.54056 at inc 271 then collapses to **0.02320 kN (−95.3 % vs donor)**. Terminal d>=0.5: 89 nodes in 2 components: 53 nodes (x 0.5-0.606, original crack to hole rim) and 36 nodes (x 0.748-1.0, y 0.614-0.665, from the far hole rim (0.75,0.65) to the right edge x=1.0) -> **re-nucleation on the far side of the hole and ligament severance (Exit 0, 0 healing)**.
+- **Case 4 V7C cosine donor — 1429961 DC Exit 0 -> 1429962 SOLVE Exit 0 (29:05)** (`G_CKPT_AUDIT_1429962_C4_V7C_COSINE_HOLD.json`): overall FAIL: G1 PASS (4.18e-8), G2 FAIL (max_phase_kkt_residual 5.958e-6 > 1e-6), G3 PASS, G4 PASS, **G5 PASS (max_dn_c 1.0 >= 0.50; x_tip 0.774)** (V6 was 0.4957 FAIL), G6 FAIL overall (ramp inc 3.784e-5 / cum −2.516e-4; hold inc 2.90e-10 / cum 1.84e-9 PASS). Preserved V7 1429960 DC Exit 1 (`A6-MODE: attempt authorisation digest mismatch` from cloned stale `auth_sha256`); V7B never submitted.
+- **Case 1 loop unblocked (flank-aware interpolation fix, HND-022 approved bounded shared-engine change)**: `pilot._interpolate_nodal_state_nonmatching` now derives on-slit node flank ownership from incident element centroids and passes `side_override='U'|'L'` into `cand._locate_host_donor_element`, overriding the `gy >= slit_y` rule for duplicated slit-flank nodes. Regression: Case 1 inc-288 POS_M max 0.152 (was 31.76), consistent-H sum 38.28 (was 2010.5), max_d stays 0.397 (no snap); Case 2 C03->C04 transfer sums bit-identical (33.6129/33.4848/33.5914); 69-test suite pass (18 deselected).
+- **Case 1 C01 — 1429966 DC Exit 0 -> 1429967 SOLVE Exit 0 (3:33)** (`C1_C01_CYCLE_METRICS.json`): donor 1429623 Step-1 Inc 288 (u2=0.006934, max_d 0.3748); 1.25x conforming Q4+T3 (2953 elems: 2797 Q4 + 156 T3; 3001 nodes; 0 ties); u2 0.006934 -> 0.007234 (60 inc, NOLS-hold declared protocol); max_d 0.3748 -> 0.4107 -> 0.4423; hold RF2 −0.232 %, E_el −0.223 %, E_fr +5.753 %; healing 0; tip (max-d node) (0.5,0.5); RF2 end 0.9250 kN; **gate PASS**.
+- Normal-baseline job 3b (Cases 1 & 4 cosine-ramp 12 h) NOT SUBMITTED (documented in OVERNIGHT_JOBS_20261217.md).
+- Model usage: `deepseek-v4.1-flash` coordinator sole writer (all builds, HPC chain, fixes, audits, reports); subagents not used in this shift beyond prior explorer/auditor.

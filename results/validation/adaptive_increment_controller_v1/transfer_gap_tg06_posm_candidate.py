@@ -136,15 +136,24 @@ def _locate_host_donor_element(
     bin_size: float,
     containment_tol: float,
     fallback_containment_tol: float,
+    side_override: Optional[str] = None,
 ) -> Tuple[int, List[int], float, float, float, bool]:
     """
     Finds the unique host donor element containing (gx, gy), preserving FIX-13
     slit-flank isolation and performing unclipped same-flank fallback search
     when spatial-bin containment misses boundary points.
+
+    side_override: optional 'U' or 'L' flank ownership for a point exactly on the slit line
+    (duplicated slit-flank nodes); overrides the geometric y>=slit_y rule.
     """
     is_in_slit = gx <= slit_a0 + 1e-5
     if is_in_slit:
-        is_upper = (gy >= slit_y - 1e-7) or any(n in upper_slit_nids for n in r_conn)
+        if side_override == "U":
+            is_upper = True
+        elif side_override == "L":
+            is_upper = False
+        else:
+            is_upper = (gy >= slit_y - 1e-7) or any(n in upper_slit_nids for n in r_conn)
         target_bins_list = [bins_upper if is_upper else bins_lower]
         target_fallback_list = [bboxes_upper if is_upper else bboxes_lower]
     else:

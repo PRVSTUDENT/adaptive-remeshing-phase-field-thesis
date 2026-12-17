@@ -369,10 +369,25 @@ def _interpolate_nodal_state_nonmatching(
 
     # Map each destination node to an incident element connectivity for slit-flank disambiguation
     nid_rep_conn: Dict[int, List[int]] = {}
+    # Flank ownership of on-slit destination nodes from incident element centroids
+    # (needed for duplicated slit-flank nodes: y==slit_y alone cannot distinguish upper/lower)
+    nid_side_counts: Dict[int, List[int]] = {}
     for conn in list(dst_quads.values()) + list(dst_tris.values()):
+        cy = sum(dst_nodes[n][1] for n in conn) / float(len(conn))
+        up = 1 if cy >= slit_y - 1e-7 else 0
         for n in conn:
             if n not in nid_rep_conn:
                 nid_rep_conn[n] = conn
+            cnt = nid_side_counts.setdefault(n, [0, 0])
+            cnt[0 if up else 1] += 1
+    nid_side_override: Dict[int, Optional[str]] = {}
+    for n, cnt in nid_side_counts.items():
+        if cnt[0] > 0 and cnt[1] == 0:
+            nid_side_override[n] = "U"
+        elif cnt[1] > 0 and cnt[0] == 0:
+            nid_side_override[n] = "L"
+        else:
+            nid_side_override[n] = None
 
     u_dst: Dict[int, Tuple[float, float]] = {}
     d_dst: Dict[int, float] = {}
@@ -383,11 +398,13 @@ def _interpolate_nodal_state_nonmatching(
         r_conn_eff = r_conn if on_slit_line else [nid]
         upper_eff = upper_slit_nids if on_slit_line else set()
         slit_a0_eff = (slit_a0 - 1e-3) if (gx >= slit_a0 - 1e-7 and not on_slit_line) else slit_a0
+        side_override = nid_side_override.get(nid) if on_slit_line else None
         _, host_conn, xi, eta, _, _ = cand._locate_host_donor_element(
             nid, 1, gx, gy, r_conn_eff, src_mesh.nodes,
             bins_u, bboxes_u, bins_l, bboxes_l,
             upper_eff, slit_y, slit_a0_eff, bin_size,
             containment_tol=1.0e-5, fallback_containment_tol=0.25,
+            side_override=side_override,
         )
         if len(host_conn) == 4:
             xi_c = max(-1.0, min(1.0, float(xi)))
