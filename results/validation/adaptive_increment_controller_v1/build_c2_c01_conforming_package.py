@@ -81,6 +81,7 @@ def build_conforming_cycle_packages(
     step2_print_freq: int = 2,
     step2_line_search: bool = False,
     step2_extrapolation: str = "NO",
+    step1_line_search: bool = True,
     walltime_solve_h: int = 2,
     hypothesis: str = "",
 ) -> Dict[str, Any]:
@@ -168,7 +169,7 @@ def build_conforming_cycle_packages(
         "*CONTROLS, PARAMETERS=TIME INCREMENTATION",
         "20, 20, 25, 35, 30, 4, 50, 10",
         "*CONTROLS, PARAMETERS=LINE SEARCH",
-        "4",
+        ("4" if step1_line_search else "0"),
         "*BOUNDARY",
         "N_BOTTOM, 2, 2, 0.0",
         "N_PIN, 1, 1, 0.0",

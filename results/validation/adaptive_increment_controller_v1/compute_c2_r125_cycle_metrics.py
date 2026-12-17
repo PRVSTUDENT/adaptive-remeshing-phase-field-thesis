@@ -67,6 +67,18 @@ CYCLES = [
         "inp": str(PKG_BASE / "P1_case2_c04_exp5_r2_r125_nols_u0061_entryq/solve/PK_C2_C04_R125_NOLS_U0061.inp"),
         "pkg_summary": str(PKG_BASE / "P1_case2_c04_exp5_r2_r125_nols_u0061_entryq/PACKAGE_BUILD_SUMMARY.json"),
     },
+    {
+        "cycle": 5, "label": "C05C_R125_NOLS_HOLD_DIAGNOSTIC", "pbs_job_id": "1429912.mmaster02", "dc_job_id": "1429911.mmaster02",
+        "ev_dir": str(ROOT / "scratchpad/c2_nols_ev/ev_1429912"),
+        "inp": str(PKG_BASE / "P1_case2_c05c_exp5_r2_r125_nols_u0064_entryq/solve/PK_C2_C05C_R125_NOLS_U0064.inp"),
+        "pkg_summary": str(PKG_BASE / "P1_case2_c05c_exp5_r2_r125_nols_u0064_entryq/PACKAGE_BUILD_SUMMARY.json"),
+    },
+    {
+        "cycle": 6, "label": "C06_R125_NOLS_HOLD_DIAGNOSTIC", "pbs_job_id": "1429954.mmaster02", "dc_job_id": "1429953.mmaster02",
+        "ev_dir": str(ROOT / "scratchpad/c2_nols_ev/ev_1429954"),
+        "inp": str(PKG_BASE / "P1_case2_c06_exp5_r2_r125_nols_u0067_entryq/solve/PK_C2_C06_R125_NOLS_U0067.inp"),
+        "pkg_summary": str(PKG_BASE / "P1_case2_c06_exp5_r2_r125_nols_u0067_entryq/PACKAGE_BUILD_SUMMARY.json"),
+    },
 ]
 
 
