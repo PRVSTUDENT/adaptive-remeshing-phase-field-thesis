@@ -1,0 +1,102 @@
+{
+  "adapter": "mode1-exp-v5-g0-patch-v1",
+  "batch_name": "M1_P0_C1_C00_EXP5R1_DONOR_V5_EQ_DC",
+  "scientific_scope": "MODE1",
+  "technical_stage": "C1-2",
+  "campaign_id": "CROSSBENCH_EXP_V5_R1_P0_CASE1_V5",
+  "operation_id": "P0_C1_C00_EXP5R1_DONOR_V5_EQ_DC",
+  "g0_qualification_contract": "EXP_V5_R1_P0_C1_C00_V5_ENTRYQ_DC_EXACT_BINDING_V1",
+  "execution_authorization_status": "ISOLATED_V2_STAGE1_DC_CANDIDATE_PENDING_BRIDGE_REVIEW",
+  "donor_checkpoint_acceptance_contract": {
+    "path": "results/validation/cross_benchmark_resolution_v2/P0_CASE1_DONOR_CHECKPOINT_ACCEPTANCE_CONTRACT.json",
+    "sha256": "1449ba326043c9d6f2e228aee7b17bd5db8f7fb126d31995acda440046300e18",
+    "selected_checkpoint_step": 1,
+    "selected_checkpoint_u2_mm": 0.00885,
+    "equilibration_hold_increments": 50
+  },
+  "stage": 1,
+  "stage_kind": "HOLD_DATACHECK",
+  "stage_job_name": "PK_C1_C00_EXP5R1_DONOR_V5_EQ_DC",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v5_entryq_dc",
+  "max_submissions": 1,
+  "automatic_retry": false,
+  "geometry_and_physics_provenance": {
+    "canonical_source_deck": "models/pandey_kumar_mode1/291_method_c_case1/PK_METHOD_C_CASE1_COARSE_JOB1.inp",
+    "canonical_source_sha256": "6E671AB2444A478AEC0129EBF3B3EE44CC91FFC049FF18639CA3733B7AA8DD6A",
+    "specimen": "Canonical Case 1 straight edge-notched 1.0 x 1.0 mm plate, 0.5 mm open slit at y = 0.5 mm, NO hole",
+    "mesh": "2,988 nodes, 2,818 Q4 + 88 T3 = 2,906 physical elements (0 hanging equations, 11,360 active material history points)",
+    "material": "E = 210.0 GPa, nu = 0.30, Gc = 0.0027 kN/mm, l0 = 0.0075 mm, k = 1e-7",
+    "loading": "Step-1 RAMP_HOLD_C1_DONOR (0->0.0050->0.008850 mm + 50-inc hold at 0.008850 mm); Step-2 0.008850->0.010000 mm"
+  },
+  "purpose": "P0 Case 1 C00 Admissible Donor V3 [DC]: fixes 1429286 verify-datacheck CLI while keeping EXP_V5_R1 40D3803C & mesh/BC/loading unchanged",
+  "acceptance_criteria": [
+    "AC-P0C1V3-DC-1: Exit_status=0, ANALYSIS DATACHECK COMPLETE, A6-EXP_V1 authenticated (2988/2906), zero UR3/N_RP/forrtl errors, PKG312_R2_N2_DATACHECK_RECEIPT_V1 passed=true"
+  ],
+  "acceptance": "Stage-1 DC Exit 0 + G0_EXP5_DATACHECK_RECEIPT passed=true",
+  "uel_source": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+  "uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+  "uel_content_anchor_sha256": "4668DEFBD1526933F579FEDD738249AECDB662019293216A3D0B80C79824702F",
+  "launched_deck_sha256": "EA6A2D3807A01B89475389AAFD4C0DECE9573BD3056564F7CDE0D6A5BCE93CAF",
+  "canonical_mesh_sha256": "9F983914FB4026A3FE62D04E1F46D2846353E7DE38433CF6FFCFFF4247D0A8F0",
+  "nphys": 2906,
+  "nnode": 2988,
+  "schema": "A6CBSTATE_v3",
+  "marker_bytes": 4,
+  "attempt_id": "P0-C1-C00-EXP5R1-V5-EQ-DC-0001",
+  "auth_id": "P0-C1-C00-EXP5R1-V5-EQ-DC-AUTH-0001",
+  "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V5-EQ-DC-0001",
+  "contract_summary": {
+    "nnode": 2988,
+    "nphys": 2906,
+    "mesh_sha256": "9F983914FB4026A3FE62D04E1F46D2846353E7DE38433CF6FFCFFF4247D0A8F0",
+    "d_lb_digest": "EFBF2E29EC1089B9",
+    "conn_digest": "BC3A71AE5B72C41A",
+    "d_lb_max": 0.0,
+    "d_lb_min": 0.0,
+    "contract_files": {
+      "cb_exec_mode_v3.txt": "68ab7c50f0024cc01d6b19de18b59945ff4fd70da0502e3e6d4a69055e4e63fa",
+      "cb_exec_mode_v3.sha256": "5c532ce1ede344e40142a553519307b5726ef66ede2dcc83a3c1f8d258d56a38",
+      "cb_attempt_auth_v1.txt": "db2387c5680f96b4fc6550c037a3408bdcf3d1ccf06116ab5161b79f5ec05fc1",
+      "cb_attempt_auth_v1.sha256": "170e333ef4498946902d550debcef46dbff8c51456b4322d1df3454fcea746e9",
+      "cb_obstacle_v1.txt": "21930ac3681d5f0a721e0c7a9bc2a429248094e48e2b9764bde942f290c1f0f3",
+      "cb_obstacle_v1.sha256": "d22b16b7d3f608c2d8498398265cdb03b2c300ed383b6d82e29f952106259056"
+    }
+  },
+  "files": {
+    "PK_C1_C00_EXP5R1_DONOR_V5.inp": "ea6a2d3807a01b89475389aafd4c0dece9573bd3056564f7cde0d6a5bce93caf",
+    "f42_mixed_uel_committed_obstacle_exp_v5_r1.for": "40d3803c6ec6a7757b567a3a3466eefdad4832b59eab67077128242271ffc120",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_PK_C1_C00_EXP5R1_DONOR_V5_EQ_DC.pbs": "651cf0bbc96299b7e54fc5be47d20f55bd23aca4bd187d609f14c820b3f67c98",
+    "cb_exec_mode_v3.txt": "68ab7c50f0024cc01d6b19de18b59945ff4fd70da0502e3e6d4a69055e4e63fa",
+    "cb_exec_mode_v3.sha256": "5c532ce1ede344e40142a553519307b5726ef66ede2dcc83a3c1f8d258d56a38",
+    "cb_attempt_auth_v1.txt": "db2387c5680f96b4fc6550c037a3408bdcf3d1ccf06116ab5161b79f5ec05fc1",
+    "cb_attempt_auth_v1.sha256": "170e333ef4498946902d550debcef46dbff8c51456b4322d1df3454fcea746e9",
+    "cb_obstacle_v1.txt": "21930ac3681d5f0a721e0c7a9bc2a429248094e48e2b9764bde942f290c1f0f3",
+    "cb_obstacle_v1.sha256": "d22b16b7d3f608c2d8498398265cdb03b2c300ed383b6d82e29f952106259056"
+  },
+  "jobs": [
+    {
+      "id": "PK_C1_C00_EXP5R1_DONOR_V5_EQ_DC",
+      "job_kind": "DATACHECK",
+      "execution_mode": "DATACHECK",
+      "datacheck": "PK_C1_C00_EXP5R1_DONOR_V5_EQ_DC.dat",
+      "input": "PK_C1_C00_EXP5R1_DONOR_V5.inp",
+      "user_subroutine": "f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+      "pbs": "submit_PK_C1_C00_EXP5R1_DONOR_V5_EQ_DC.pbs",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v5_entryq_dc/submit_PK_C1_C00_EXP5R1_DONOR_V5_EQ_DC.pbs\"",
+      "command_sha256": "f240de74a9bb4e3817d26e508077a7abd0e88abb705adbc691ec40ea7b7c2a5a",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entryq",
+      "execution": "single-rank serial",
+      "mpi": false,
+      "smp": false,
+      "depends_on": [],
+      "max_submissions": 1,
+      "purpose": "[P0_CASE1_V5] Add Abaqus *CONTROLS (TIME INCREMENTATION 20,20,25,35,30,4,50,10; LINE SEARCH 4) and dt_min=1e-11 addressing 1429446 Inc 401 5-iter premature divergence abort at U2=0.0083000 mm (LARGEST SCALED RESIDUAL FORCE 49.4 AT NODE 350 DOF 3); mesh/material/RAMP_HOLD_C1_DONOR/0.008850/tolerances/EXP_V5_R1 unchanged."
+    }
+  ],
+  "remediation_note": "Add Abaqus *CONTROLS (TIME INCREMENTATION 20,20,25,35,30,4,50,10; LINE SEARCH 4) and dt_min=1e-11 addressing 1429446 Inc 401 5-iter premature divergence abort at U2=0.0083000 mm (LARGEST SCALED RESIDUAL FORCE 49.4 AT NODE 350 DOF 3); mesh/material/RAMP_HOLD_C1_DONOR/0.008850/tolerances/EXP_V5_R1 unchanged."
+}
