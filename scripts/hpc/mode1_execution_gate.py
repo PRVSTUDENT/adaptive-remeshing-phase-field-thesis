@@ -871,13 +871,15 @@ def validate_manifest(path, root=ROOT):
             # HPC campaign reconciliation (Decision A B0758A7F, owner Dec15):
             # generic adapter admits qualified multicore Python diagnostics;
             # Abaqus UEL execution stays single-rank serial (NOT SMP/MPI safe).
+            allowed_queues = ('entry_imfdfkmq', 'entryq') if is_g0_exp5 else ('entry_imfdfkmq',)
             require(job['cpus'] in (1, 8, 16, 32, 64) and type(job['memory_gb']) is int and 1<=job['memory_gb']<=64 and type(job['walltime_hours']) is int and 1<=job['walltime_hours']<=12,'Resource bounds exceeded')
-            require(job['execution'] in ('single-rank serial', 'shared-memory SMP') and job['queue']=='entry_imfdfkmq','Serial/SMP routing required (Abaqus UEL: serial only)')
+            require(job['execution'] in ('single-rank serial', 'shared-memory SMP') and job['queue'] in allowed_queues,'Serial/SMP routing required (Abaqus UEL: serial only)')
             if job.get('job_kind') == 'SOLVE' and files.get('f42_mixed_uel.for') == FROZEN_UEL:
                 require(job['cpus']==1 and job['execution']=='single-rank serial','Abaqus UEL SOLVE must remain single-rank serial')
         require(job['max_submissions']==1 and job.get('purpose') and job.get('input') in files,'Bound input/purpose/once-only limit required')
         require(re.fullmatch(r'submit_(?:M1_)?[A-Za-z0-9_]+[.]pbs',job['pbs']) and job['pbs'] in files,'Unbound/unsafe PBS script')
-        expected='powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq '+run+'/'+job['pbs']+'"'
+        sub_q = job['queue'] if (is_g0_exp5 and job['queue'] in ('entry_imfdfkmq', 'entryq')) else 'entry_imfdfkmq'
+        expected='powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q '+sub_q+' '+run+'/'+job['pbs']+'"'
         require(job['command']==expected and digest(canonical(expected).encode())==job['command_sha256'],'Command differs from exact guarded manifest')
         require(set(job.get('depends_on',[]))<=seen,'Unknown or cyclic predecessor')
         seen.add(job['id'])

@@ -1,0 +1,68 @@
+{
+  "schema": "METHOD_C_ENTRYQ_STAGE2_SOLVE_CANDIDATE_V1",
+  "owner_authorization": "2026-12-17 06:27 CET Option A same-day Stage-2 advancement for passing DATACHECKs pending bridge APPROVE",
+  "live_controller_modified": false,
+  "blocked_failed_dc": "PK_EXP5R1_PATCH_RESTART_V1_EQ_DC (1429447.mmaster02 Exit_status=1: Abaqus ERROR INDICATOR OUTPUT IS NOT AVAILABLE IN A RESTART ANALYSIS) -> G0 Restart Stage-2 SOLVE remains UNREGISTERED/BLOCKED",
+  "candidate_files": {
+    "exp_v5_g0_patch_trust_root.py": {
+      "live_relpath": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+      "live_before_sha256": "F5E170157F472AE4EE2D3A5D5534ACD49C752C68EE52043AA9301934B885B83E",
+      "candidate_relpath": "results/validation/adaptive_increment_controller_v1/controller_entryq_stage2_solve_candidate/exp_v5_g0_patch_trust_root.py",
+      "candidate_after_sha256": "B8DB3E9B1D1C516918A451DFD1454CADB25E36DC9EF9070E6B88D54D55FA8083",
+      "patch_relpath": "results/validation/adaptive_increment_controller_v1/controller_entryq_stage2_solve_candidate/patches/exp_v5_g0_patch_trust_root.py.patch",
+      "patch_sha256": "B072D420FDDB45E30610FD9768A7CAC64165A5FA09C33626DF79CA9A3C231F94"
+    },
+    "preflight_package49_authorization.py": {
+      "live_relpath": "scripts/hpc/preflight_package49_authorization.py",
+      "live_before_sha256": "F53FDBFC936E6CE63032A68A2FD7A48B3C3BB9C8FF2B7E1D88A473DDFA91C562",
+      "candidate_relpath": "results/validation/adaptive_increment_controller_v1/controller_entryq_stage2_solve_candidate/preflight_package49_authorization.py",
+      "candidate_after_sha256": "D81D5FAC8A0D10858FC6B9305B08E31C307EC4C97006F1D565C008CB5D2E7CD5",
+      "patch_relpath": "results/validation/adaptive_increment_controller_v1/controller_entryq_stage2_solve_candidate/patches/preflight_package49_authorization.py.patch",
+      "patch_sha256": "B7FA1A7877AFEF3F131C989F48C075E99E60E6D8125F652A6F22F161BC0AFB5B"
+    },
+    "Invoke-GuardedSsh.ps1": {
+      "live_relpath": ".agents/scripts/Invoke-GuardedSsh.ps1",
+      "live_before_sha256": "802E57B7A300FB077F6829FA802BA5A1508626BF2BB49BA8E144320D5A598D11",
+      "candidate_relpath": "results/validation/adaptive_increment_controller_v1/controller_entryq_stage2_solve_candidate/Invoke-GuardedSsh.ps1",
+      "candidate_after_sha256": "2D701FF0FB9C1B87760D31B924A58AE81F54120EE97272054667D89CD9AE4E1A",
+      "patch_relpath": "results/validation/adaptive_increment_controller_v1/controller_entryq_stage2_solve_candidate/patches/Invoke-GuardedSsh.ps1.patch",
+      "patch_sha256": "3FCA090E74CC3C8EA656BC13336A28DC02B278D3DC3262ED04BE2C217AE81DDB"
+    }
+  },
+  "stage2_solve_packages": [
+    {
+      "contract_id": "PK_C2_C00_EXP5R1_DONOR_ENTRYQ_EXACT_BINDING_V1",
+      "job": "PK_C2_C00_EXP5R1_DONOR_EQ",
+      "pbs": "submit_PK_C2_C00_EXP5R1_DONOR_EQ.pbs",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c2_c00_exp5r1_donor_entryq_solve",
+      "reservation_id": "RES-PK_C2_C00_EXP5R1_DONOR_EQ-0001",
+      "walltime_hours": 4,
+      "manifest_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r1_donor_entryq/solve/M1_PK_C2_C00_EXP5R1_DONOR_EQ_MANIFEST.json",
+      "manifest_sha256": "5D4ADDBA81BC0B435211B9FBDD8970D3993BE3AC31A9EE659432782CBDACEB2A",
+      "pbs_sha256": "D85CCEE0121EAEE01C91476EF1AA376A3E32574E2DC624936A0FEF2AF676F609",
+      "dc_pbs_job_id": "1429448.mmaster02",
+      "dc_contract_id": "PK_C2_C00_EXP5R1_DONOR_ENTRYQ_DC_EXACT_BINDING_V1",
+      "dc_receipt_path": "project_coordination/p1_c2_eq_stage1_terminal_receipt.json",
+      "dc_receipt_sha256": "54DD839E8A7407F352F19D5C2B57EF778667E3F894E5D0EEDB1EFDCED511EB7D",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_c2_c00_exp5r1_donor_entryq_solve/submit_PK_C2_C00_EXP5R1_DONOR_EQ.pbs\"",
+      "command_sha256": "53b60fe3337049e270757ad21f6515c2d057ee6a94b0a05ec861e9e145342065"
+    },
+    {
+      "contract_id": "PK_C4_EXP5R1_SEVENHOLE_DONOR_ENTRYQ_EXACT_BINDING_V1",
+      "job": "PK_C4_EXP5R1_SEVENHOLE_DONOR_EQ",
+      "pbs": "submit_PK_C4_EXP5R1_SEVENHOLE_DONOR_EQ.pbs",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c4_exp5r1_sevenhole_entryq_solve",
+      "reservation_id": "RES-PK_C4_EXP5R1_SEVENHOLE_DONOR_EQ-0001",
+      "walltime_hours": 4,
+      "manifest_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r1_seven_hole_entryq/solve/M1_PK_C4_EXP5R1_SEVENHOLE_DONOR_EQ_MANIFEST.json",
+      "manifest_sha256": "AC6A6DF441501F0F411C73E31E1935426E85247B76BCD1D9FBE25B1148601D47",
+      "pbs_sha256": "19A5766886FA4C758B03B358833255D536A6E8D21A8F38C83925A16A7C8907F2",
+      "dc_pbs_job_id": "1429449.mmaster02",
+      "dc_contract_id": "PK_C4_EXP5R1_SEVENHOLE_DONOR_ENTRYQ_DC_EXACT_BINDING_V1",
+      "dc_receipt_path": "project_coordination/p2_c4_eq_stage1_terminal_receipt.json",
+      "dc_receipt_sha256": "7DE3E46511B328995D861F17333FB2BE4EC00D69BF6153BBAAA58EACEB62DC7E",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_c4_exp5r1_sevenhole_entryq_solve/submit_PK_C4_EXP5R1_SEVENHOLE_DONOR_EQ.pbs\"",
+      "command_sha256": "ce59398a10df1ddc9305e4dedd578510f470f3aa4e1beec3a04b29f8c6cf9a4c"
+    }
+  ]
+}

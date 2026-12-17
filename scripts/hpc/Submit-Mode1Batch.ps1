@@ -9,7 +9,8 @@ $candidates=@($batch.jobs|Where-Object {$_.id -ceq $Job})
 if($candidates.Count -ne 1){throw 'Job absent or ambiguous'}
 $j=$candidates[0];$run=$batch.remote_run_dir
 if($run -notmatch '^/scratch(?:9|temp)/pr21vyci/runs/mode1_[a-z0-9_/]+$' -or $run.Contains('..') -or $j.pbs -notmatch '^submit_(?:M1_)?[A-Za-z0-9_]+\.pbs$'){throw 'Unsafe execution path'}
-$remote='qsub -q entry_imfdfkmq '+$run+'/'+$j.pbs
+$submitQueue=if($j.queue -ceq 'entryq' -and $batch.PSObject.Properties['adapter'] -and ([string]$batch.adapter) -ceq 'mode1-exp-v5-g0-patch-v1'){'entryq'}else{'entry_imfdfkmq'}
+$remote='qsub -q '+$submitQueue+' '+$run+'/'+$j.pbs
 $expected='powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "'+$remote+'"'
 if($j.command -cne $expected){throw 'Command outside exact guarded adapter'}
 if($DryRun){Write-Output "DRY_RUN: $Job; exact command, atomic gate, PBS receipt, dual-channel SUBMITTED; no remote execution";return}
@@ -319,8 +320,9 @@ try{
  $entries|Add-Member -NotePropertyName $Job -NotePropertyValue @{pbs_job_id=$id;reservation_id=$resId;submitted_at=[DateTimeOffset]::UtcNow.ToString('o');command_sha256=$j.command_sha256}
  $tmp=$receipt+'.tmp';[IO.File]::WriteAllText($tmp,($all|ConvertTo-Json -Depth 20),[Text.UTF8Encoding]::new($false));Move-Item -LiteralPath $tmp -Destination $receipt -Force
  $name=[IO.Path]::GetFileNameWithoutExtension($j.pbs).Replace('submit_','')
- Add-Content -LiteralPath (Join-Path $repo 'project_coordination/HPC_JOB_LEDGER.csv') -Value "$id,$name,$run,,entry_imfdfkmq,$([DateTimeOffset]::UtcNow.ToString('o')),SUBMITTED,,STANDING_MODE1_V2_ACCEPTED_ONCE,$($batch.files.PSObject.Properties[$j.input].Value)"
+ Add-Content -LiteralPath (Join-Path $repo 'project_coordination/HPC_JOB_LEDGER.csv') -Value "$id,$name,$run,,$submitQueue,$([DateTimeOffset]::UtcNow.ToString('o')),SUBMITTED,,STANDING_MODE1_V2_ACCEPTED_ONCE,$($batch.files.PSObject.Properties[$j.input].Value)"
  if($traceFile){Add-Content -LiteralPath $traceFile -Value '6_RECEIPT_RECORDED'}
- & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "bash $run/notify_mode1_submitted.sh $run $id $name"
+ $notifyCmd=if($submitQueue -ceq 'entryq'){"bash $run/notify_mode1_submitted.sh $run $id $name entryq"}else{"bash $run/notify_mode1_submitted.sh $run $id $name"}
+ & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $notifyCmd
  if($LASTEXITCODE -ne 0){throw "PBS accepted $id; notification failed; preserve job and retry notification only"}
 }finally{Pop-Location}

@@ -190,7 +190,24 @@ G0_EXP5_PREFLIGHT_PROFILES = {
         'manifest_sha': '72BF83D97D887B595D828D2B3347B7266439209A8CC17C9BB34C9A5708600BE3',
         'pbs_sha': '52B372617F52E6CD33450CAADB7024094F705A528FF6C65E4C2D8436845A8415',
     },
+    'EXP_V5_R1_P0_C1_C00_V4_ENTRYQ_SOLVE_EXACT_BINDING_V1': {"stage": 2, "job_kind": "SOLVE", "job": "PK_C1_C00_EXP5R1_DONOR_V4_EQ", "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v4_entryq_solve", "uel_file": "f42_mixed_uel_committed_obstacle_exp_v5_r1.for", "uel_sha": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120", "manifest_sha": "2D182B13AD062F2289BEF212EB0FF469FB5162BA8EFFEEF1F5CE041BC4B79B82", "pbs_sha": "9DFD97559873F8187B2D611B369D6470CFAB4C1AD1400437311F86E1F8EF45FC", "queue": "entryq", "walltime_hours": 2, "dc_contract_id": "EXP_V5_R1_P0_C1_C00_V3_DC_EXACT_BINDING_V1", "dc_reservation_id": "RES-M1P0-C1-C00-EXP5R1-V3-DC-0001", "dc_job": "PK_C1_C00_EXP5R1_DONOR_V3_DC", "dc_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v3_dc", "dc_manifest_sha": "2DFF8484DA9BBB05F16E22DA2EBDB6AF08AE39B4EC0B9FAC1E55A98727E51585", "dc_attempt_prefix": "pk_c1_c00_exp5r1_donor_v3_dc_", "deck_heading": "EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR_V3"},
+    'PK_EXP5R1_PATCH_RESTART_V1_ENTRYQ_DC_EXACT_BINDING_V1': {"stage": 1, "job_kind": "DATACHECK", "job": "PK_EXP5R1_PATCH_RESTART_V1_EQ_DC", "run_dir": "/scratchtemp/pr21vyci/runs/mode1_exp5r1_restart_parity_v1_entryq_dc", "uel_file": "f42_mixed_uel_committed_obstacle_exp_v5_r1.for", "uel_sha": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120", "manifest_sha": "15E0918AABC3F4AE5E3EDD8E650540ECF3F97CB709AF89F1959E0C973A83EAED", "pbs_sha": "A443DC2C7DC2CC06920101B122C841435D835C8CB660153DB74CEF6F934F370C", "queue": "entryq", "walltime_hours": 1},
+    'PK_C2_C00_EXP5R1_DONOR_ENTRYQ_DC_EXACT_BINDING_V1': {"stage": 1, "job_kind": "DATACHECK", "job": "PK_C2_C00_EXP5R1_DONOR_EQ_DC", "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c2_c00_exp5r1_donor_entryq_dc", "uel_file": "f42_mixed_uel_committed_obstacle_exp_v5_r1.for", "uel_sha": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120", "manifest_sha": "1F204CCC09CFE74522354EFD407A764E630950B99BFB130C07151854E0F8BF2B", "pbs_sha": "DACF99FD5F44C7C3C80FA6D26A1A8E9ADE071AE69B11F63C41B4252D705EE3C4", "queue": "entryq", "walltime_hours": 1},
+    'PK_C4_EXP5R1_SEVENHOLE_DONOR_ENTRYQ_DC_EXACT_BINDING_V1': {"stage": 1, "job_kind": "DATACHECK", "job": "PK_C4_EXP5R1_SEVENHOLE_DONOR_EQ_DC", "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c4_exp5r1_sevenhole_entryq_dc", "uel_file": "f42_mixed_uel_committed_obstacle_exp_v5_r1.for", "uel_sha": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120", "manifest_sha": "5A973A37318992D4F69EF79D14AF45EB7587A038A784D3DA76DE4188B2827335", "pbs_sha": "DA75674BED38366BE82E14D862A830035DA9363C1D1DA57D7C1064854787866B", "queue": "entryq", "walltime_hours": 1},
 }
+
+STALLED_NORMAL_IMFD_JOB_IDS = frozenset({
+    '1429337.mmaster02',
+    '1429358.mmaster02',
+    '1429359.mmaster02',
+    '1429361.mmaster02',
+})
+STALLED_NORMAL_IMFD_REROUTE_CONTRACTS = frozenset({
+    'EXP_V5_R1_P0_C1_C00_V4_ENTRYQ_SOLVE_EXACT_BINDING_V1',
+    'PK_EXP5R1_PATCH_RESTART_V1_ENTRYQ_DC_EXACT_BINDING_V1',
+    'PK_C2_C00_EXP5R1_DONOR_ENTRYQ_DC_EXACT_BINDING_V1',
+    'PK_C4_EXP5R1_SEVENHOLE_DONOR_ENTRYQ_DC_EXACT_BINDING_V1',
+})
 
 
 def rc03v4_stage1_preflight_binding(contract_id=RC03V4_STAGE1_CONTRACT_ID):
@@ -717,6 +734,74 @@ def run_shell(body, expected_status=0):
         return result.stdout.strip()
 
 
+def _count_effective_active_jobs(qstat_stdout, allow_stalled_reroute_exclusion=False):
+    source_text = qstat_stdout
+    if 'Job Id:' not in source_text:
+        # PBSPro overrides -f with compact table when -u is passed; query exact job IDs via qselect.
+        try:
+            qs = subprocess.run(['qselect', '-u', 'pr21vyci'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=20)
+            if qs.returncode == 0:
+                jids = [ln.strip() for ln in qs.stdout.splitlines() if ln.strip()]
+                if not jids:
+                    return 0, 0
+                qf = subprocess.run(['qstat', '-f'] + jids, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=20)
+                if qf.returncode == 0 and 'Job Id:' in qf.stdout:
+                    source_text = qf.stdout
+        except FileNotFoundError:
+            pass
+    stanzas = []
+    cur = []
+    for line in source_text.splitlines():
+        if line.startswith('Job Id:'):
+            if cur:
+                stanzas.append('\n'.join(cur))
+            cur = [line]
+        elif cur:
+            cur.append(line)
+    if cur:
+        stanzas.append('\n'.join(cur))
+    total = 0
+    effective = 0
+    for stanza in stanzas:
+        jm = re.search(r'^Job Id:\s*(\S+)', stanza, flags=re.MULTILINE)
+        sm = re.search(r'\bjob_state\s*=\s*([QRHTWESB])\b', stanza)
+        if not jm or not sm:
+            continue
+        jid = jm.group(1)
+        state = sm.group(1)
+        qm = re.search(r'\bqueue\s*=\s*(\S+)', stanza)
+        qname = qm.group(1) if qm else ''
+        total += 1
+        if allow_stalled_reroute_exclusion and jid in STALLED_NORMAL_IMFD_JOB_IDS and state == 'Q' and qname == 'normal_imfdfkmq':
+            continue
+        effective += 1
+    if total == 0:
+        total = len(re.findall(r'\bjob_state\s*=\s*[Q R H T W E S B]\b', source_text))
+        effective = total
+    return total, effective
+
+
+def _parse_pbs_walltime_seconds(text):
+    m = re.search(r'resources_max\.walltime\s*=\s*(\d+):(\d{2}):(\d{2})', text)
+    if not m:
+        return None
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3))
+
+
+def _user_in_acl_groups(query_stdout):
+    if 'acl_group_enable = True' not in query_stdout:
+        return True
+    grps = subprocess.run(['id', '-Gn'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=15)
+    if grps.returncode != 0:
+        return False
+    held = set(grps.stdout.split())
+    m = re.search(r'acl_groups\s*=\s*([\s\S]*?)(?:\n\s*[A-Za-z_]+(?:\.[A-Za-z_]+)?\s*=|$)', query_stdout)
+    if not m:
+        return False
+    allowed = {tok.strip() for tok in m.group(1).replace(',', ' ').split() if tok.strip()}
+    return bool(held & allowed)
+
+
 def check(payload):
     global RUN
     if payload.get('batch', {}).get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', 'mode1-rc03v4-stage1-qualification-v1', G0_EXP5_ADAPTER):
@@ -735,26 +820,49 @@ def check(payload):
     # Live scheduler capacity is a technical resource check, not an approval.
     active=subprocess.run(['qstat','-f','-u','pr21vyci'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,universal_newlines=True,timeout=20)
     require(active.returncode==0,'Cannot verify live scheduler capacity')
-    active_count=len(re.findall(r'\bjob_state\s*=\s*[Q R H T W E S B]\b',active.stdout))
+    g0_contract_id = str(payload.get('batch', {}).get('g0_qualification_contract') or '')
+    is_g0_exp5_entryq = (
+        payload.get('batch', {}).get('adapter') == G0_EXP5_ADAPTER
+        and g0_contract_id in G0_EXP5_PREFLIGHT_PROFILES
+        and G0_EXP5_PREFLIGHT_PROFILES[g0_contract_id].get('queue') == 'entryq'
+    )
+    allow_stalled_reroute = is_g0_exp5_entryq and g0_contract_id in STALLED_NORMAL_IMFD_REROUTE_CONTRACTS
+    total_active_count, active_count = _count_effective_active_jobs(active.stdout, allow_stalled_reroute_exclusion=allow_stalled_reroute)
     is_case3_mc = payload.get('batch', {}).get('adapter') in ('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')
     is_python_cn = payload.get('batch', {}).get('adapter') in ('mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1')
     if is_case3_mc:
         require(active_count == 0, 'Case 3 single-job scheduler exclusivity violated: active PBS job present')
     else:
         require(active_count < 4,'Four-job project resource limit reached; preserve running jobs')
+        if allow_stalled_reroute:
+            require(total_active_count < 8, 'Reroute total scheduler ceiling (>=8) reached')
     facts = {}
     queue = payload.get('submission_queue', 'entry_imfdfkmq')
-    require(queue in ('normal_imfdfkmq', 'entry_imfdfkmq'), 'Unapproved queue')
+    allowed_queues = ('entryq',) if is_g0_exp5_entryq else ('normal_imfdfkmq', 'entry_imfdfkmq')
+    require(queue in allowed_queues, 'Unapproved queue')
     query = subprocess.run(['qstat', '-Qf', queue], stdout=subprocess.PIPE,
                            stderr=subprocess.PIPE, universal_newlines=True, timeout=20)
     require(query.returncode == 0, 'Queue query failed')
     require('from_route_only = True' not in query.stdout,
-            'Direct submission prohibited: use authorized entry_imfdfkmq routing queue')
+            'Direct submission prohibited: use authorized routing queue')
     for key in ('enabled', 'started'):
         require(re.search(r'\b' + key + r'\s*=\s*True', query.stdout), 'Queue not ' + key)
     if queue == 'entry_imfdfkmq':
         require('queue_type = Route' in query.stdout and
                 'normal_imfdfkmq' in query.stdout, 'Routing destination mismatch')
+    elif queue == 'entryq':
+        require('queue_type = Route' in query.stdout and
+                re.search(r'\bshortq\b', query.stdout), 'entryq routing destination shortq missing')
+        require(_user_in_acl_groups(query.stdout), 'User lacks ACL group access for entryq')
+        sq = subprocess.run(['qstat', '-Qf', 'shortq'], stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, universal_newlines=True, timeout=20)
+        require(sq.returncode == 0, 'shortq query failed')
+        require('queue_type = Execution' in sq.stdout and
+                re.search(r'\benabled\s*=\s*True', sq.stdout) and
+                re.search(r'\bstarted\s*=\s*True', sq.stdout), 'shortq execution queue not active')
+        max_wt_s = _parse_pbs_walltime_seconds(sq.stdout)
+        require(max_wt_s is not None and max_wt_s >= 12 * 3600, 'shortq max walltime below 12h')
+        require(_user_in_acl_groups(sq.stdout), 'User lacks ACL group access for shortq')
     for name, digest in payload['files'].items():
         require(Path(name).name == name, 'Invalid package filename')
         path = RUN / name
@@ -833,7 +941,8 @@ def check(payload):
                           'export OPENBLAS_NUM_THREADS=1', 'export OMP_NUM_THREADS=1',
                           'notification_install_terminal_trap', 'notify_start']
         else:
-            directives = ['#PBS -q entry_imfdfkmq', '#PBS -m abe',
+            exp_pbs_q = 'entryq' if is_g0_exp5_entryq else 'entry_imfdfkmq'
+            directives = ['#PBS -q ' + exp_pbs_q, '#PBS -m abe',
                           '#PBS -M pr21vyci@mailserver.tu-freiberg.de',
                           select_directive,
                           '#PBS -l walltime='+('00:30:00' if is_rc03v4_stage1 else str(job['walltime_hours']).zfill(2)+':00:00'),
