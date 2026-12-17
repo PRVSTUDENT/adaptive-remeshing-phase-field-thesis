@@ -1,0 +1,62 @@
+--- a/f42_mixed_uel_committed_obstacle_exp_v5_r1.for
++++ b/f42_mixed_uel_committed_obstacle_exp_v5_r2.for
+@@ -3954,8 +3954,9 @@
+       COMMON /CB_OBS_V/ OB_VIO
+       DOUBLE PRECISION UL(4), RL(4), AL(4,4)
+       INTEGER PHYSIDX, NLOC, KSTEP, KINC
+-      DOUBLE PRECISION RHO_L, RHO_U, FIXV(4), C_V, C_U
+-      PARAMETER (RHO_L=1.0D8, RHO_U=1.0D8)
++      DOUBLE PRECISION RHO_L, RHO_U, EPS_REG, FIXV(4), C_V, C_U
++      DOUBLE PRECISION P_V, DP_V, P_U, DP_U
++      PARAMETER (RHO_L=1.0D8, RHO_U=1.0D8, EPS_REG=1.0D-7)
+       INTEGER I, J, K, NID(4), CFIX(4)
+ 
+       IF (OB_ACTIVE .NE. 1 .OR. OB_LOADED .NE. 1) THEN
+@@ -4021,18 +4022,32 @@
+           FIXV(I) = D_UB_N(NID(I))
+         ENDIF
+       ENDDO
+-C     ---- regime (B): inactive / transition semismooth obstacle -----
++C     ---- regime (B): C1 quadratic-linear transition obstacle --------
+       DO I=1, NLOC
+         IF (CFIX(I) .EQ. 0) THEN
+           C_V = D_LB_N(NID(I)) - UL(I)
+           IF (C_V .GT. 0.D0) THEN
+-            RL(I) = RL(I) + RHO_L*C_V
+-            AL(I,I) = AL(I,I) + RHO_L
++            IF (C_V .LT. EPS_REG) THEN
++              P_V  = 0.5D0*(RHO_L/EPS_REG)*C_V*C_V
++              DP_V = (RHO_L/EPS_REG)*C_V
++            ELSE
++              P_V  = RHO_L*(C_V - 0.5D0*EPS_REG)
++              DP_V = RHO_L
++            ENDIF
++            RL(I)   = RL(I) + P_V
++            AL(I,I) = AL(I,I) + DP_V
+           ENDIF
+           C_U = UL(I) - D_UB_N(NID(I))
+           IF (C_U .GT. 0.D0) THEN
+-            RL(I) = RL(I) - RHO_U*C_U
+-            AL(I,I) = AL(I,I) + RHO_U
++            IF (C_U .LT. EPS_REG) THEN
++              P_U  = 0.5D0*(RHO_U/EPS_REG)*C_U*C_U
++              DP_U = (RHO_U/EPS_REG)*C_U
++            ELSE
++              P_U  = RHO_U*(C_U - 0.5D0*EPS_REG)
++              DP_U = RHO_U
++            ENDIF
++            RL(I)   = RL(I) - P_U
++            AL(I,I) = AL(I,I) + DP_U
+           ENDIF
+         ENDIF
+       ENDDO
+@@ -4788,7 +4803,7 @@
+ C     content hash of the compiled source and cannot be satisfied by any
+ C     other build (frozen CE8D5EDC, RC-03 V4 92D1A3EC or r5 E72E00D3).
+       CHARACTER*64 OUT
+-      OUT = '4668DEFBD1526933F579FEDD738249AE'//
+-     1      'CDB662019293216A3D0B80C79824702F'
++      OUT = '22520AA46EF696D38076959E1EDDCB4A'//
++     1      '6323CFADC55179C69F65E5B34624C111'
+       RETURN
+       END

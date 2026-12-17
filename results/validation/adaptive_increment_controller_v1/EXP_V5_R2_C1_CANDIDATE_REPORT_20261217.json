@@ -1,0 +1,86 @@
+{
+  "schema": "METHOD_C_EXP_V5_R2_OFFLINE_CANDIDATE_REPORT_V1",
+  "generated_utc": "2026-12-17T12:42:00Z",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "prior_review": "HND-C22R-ADAPTINC-ENTRYQ-20261217-013",
+  "model": "Gemini 4 Hydrogen (High)",
+  "execution_state": {
+    "live_controller_modified": false,
+    "new_pbs_submitted": 0,
+    "active_pbs_jobs": 0
+  },
+  "design_selection_empirical_comparison": {
+    "sweep_script": "sweep_pdas_rel.py",
+    "pdas_c1_sweep_results": [
+      "rel=1e-08 eps=1e-07 LS=False -> s1:OK(it=7,R=1.7e-11,KKT=2.3e-10) | s2:OK(it=5,R=1.7e-21,KKT=1.3e-09) | s3:OK(it=6,R=6.2e-10,KKT=2.3e-10)",
+      "rel=1e-08 eps=1e-07 LS=True  -> s1:FAIL(it=25,R=2.0e-07,KKT=1.7e-08)",
+      "rel=1e-08 eps=1e-08 LS=False -> s1:OK(it=6,R=2.0e-08,KKT=2.3e-10) | s2:OK(it=4,R=2.5e-08,KKT=1.3e-09) | s3:OK(it=6,R=6.2e-10,KKT=2.3e-10)",
+      "rel=1e-08 eps=1e-08 LS=True  -> s1:OK(it=24,R=3.9e-08,KKT=1.7e-08) | s2:OK(it=8,R=3.8e-09,KKT=1.1e-09) | s3:OK(it=5,R=6.1e-09,KKT=3.5e-10)",
+      "rel=1e-07 eps=1e-07 LS=False -> s1:OK(it=5,R=6.5e-08,KKT=1.7e-08) | s2:OK(it=5,R=2.5e-21,KKT=1.3e-09) | s3:OK(it=6,R=6.2e-10,KKT=3.5e-10)",
+      "rel=1e-07 eps=1e-07 LS=True  -> s1:FAIL(it=25,R=3.8e-04,KKT=2.9e-07)",
+      "rel=1e-07 eps=1e-08 LS=False -> s1:OK(it=5,R=1.5e-06,KKT=1.7e-08) | s2:OK(it=4,R=2.5e-08,KKT=1.3e-09) | s3:OK(it=6,R=6.2e-10,KKT=3.5e-10)",
+      "rel=1e-07 eps=1e-08 LS=True  -> s1:FAIL(it=25,R=3.8e-04,KKT=2.9e-07)"
+    ],
+    "real_mesh_multi_inc_hold_benchmark": [
+      "R1_orig                LS=False -> s1:FAIL(it=25,R=8.7e+02,al=0,e=-1)",
+      "R1_orig                LS=True  -> s1:FAIL(it=25,R=5.6e+00,al=0,e=-1)",
+      "R2_C1_eps1e7           LS=False -> s1:OK(it=14,R=6.0e-06,al=408,e=0) | s2:OK(it=14,R=6.0e-06,al=1274,e=0) | s3:OK(it=17,R=6.3e-06,al=2419,e=0)",
+      "R2_C1_eps1e7           LS=True  -> s1:OK(it=15,R=6.0e-06,al=188,e=0) | s2:OK(it=18,R=6.0e-06,al=1180,e=0) | s3:OK(it=14,R=1.9e-05,al=2229,e=0)",
+      "R2_PDAS_act0_eps1e7    LS=False -> s1:OK(it=7,R=6.2e-11,al=1547,e=0) | s2:OK(it=5,R=8.4e-09,al=1380,e=0) | s3:OK(it=4,R=1.9e-08,al=2566,e=0)",
+      "R2_PDAS_act0_eps1e7    LS=True  -> s1:FAIL(it=25,R=2.0e-07,al=1468,e=-1)"
+    ],
+    "chosen_formulation": "Pure C1 quadratic-linear Regime (B) transition (EPS_REG=1.0D-7, RHO_L=1.0D8, RHO_U=1.0D8) with consistent tangent DP_V/DP_U and zero mid-increment ACT_L changes",
+    "selection_rationale": "PDAS+C1 failed 3/4 release-hysteresis combinations under LS=True (and took 24 iters at rel=1e-8/eps=1e-8), whereas pure C1 Regime (B) preserves exact increment-level Abaqus Newton consistency, passes across both LS=False and LS=True, and touches only IENFORCE + IA6_ANCHOR (62 diff lines total)."
+  },
+  "uel_r2_provenance": {
+    "filename": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+    "sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+    "anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+    "base_uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "diff_patch": "results/validation/adaptive_increment_controller_v1/controller_exp_v5_r2_c2_dc_candidate/patches/f42_exp_v5_r1_to_r2.patch",
+    "diff_patch_sha256": "9E48067DD8ECEF4A36EE45E8614EC59E30D1AFD7F0868E9CDEFEA6D2F746E58E",
+    "gfortran_compile_check": "PASS (x86_64-w64-mingw32-gfortran.exe -O2 -c, 0 errors)",
+    "abi_and_physics_preserved": [
+      "UEXTERNALDB, UEL, ITRIAL_RESET, ICOMMIT_NODES, ILOAD_OBSTACLE untouched byte-for-byte",
+      "A6CBSTATE_v3 snapshot binary ABI and ENF_TOL=3.0D-8 untouched",
+      "Case 2 physical parameters (E=210 GPa, nu=0.3, Gc=0.0027 kN/mm, l0=0.0075 mm, k=1e-7) and *CONTROLS LINE SEARCH=4 preserved"
+    ]
+  },
+  "unit_test_verification": {
+    "command": "py -m pytest -v results/validation/adaptive_increment_controller_v1/tests/test_exp_v5_r2_candidate.py",
+    "result": "5 passed in 3.72s (0 failed, 0 skipped)",
+    "tests": [
+      "test_c1_continuity_and_consistent_tangent_finite_diff",
+      "test_smooth_state_regression_parity_vs_r1 (max abs diff == 0.0)",
+      "test_reproduces_r1_period2_chatter_and_proves_r2_resolution (R1 fails for both LS=False/True; R2 resolves 3 hold steps for both LS=False/True with gap>=-ENF_TOL and KKT<=1e-6)",
+      "test_exp_v5_r2_fortran_minimal_diff_physics_abi_and_gfortran",
+      "test_case2_v4_packages_candidate_and_stage2_roundtrip"
+    ]
+  },
+  "case2_v4_pilot_packages": {
+    "stage1_dc": {
+      "job_id": "PK_C2_C00_EXP5R2_DONOR_V4_EQ_DC",
+      "contract_id": "PK_C2_C00_EXP5R2_DONOR_V4_ENTRYQ_DC_EXACT_BINDING_V1",
+      "manifest_relpath": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/dc/M1_PK_C2_C00_EXP5R2_DONOR_V4_EQ_DC_MANIFEST.json",
+      "manifest_sha256": "D6437F7D7E6182122D32C76AD52CDFF1206842A34B5231C2D0903E53A99A6870",
+      "pbs_sha256": "1CAFFE5847792D2A599BBF2251B662C19B6A7FA37C5C6FF7B4893E72B3B216C1",
+      "deck_sha256": "67E4331A5073C9F6A229D50755FB95E6F2F43394301F535FFE5120F4151A41A2",
+      "queue": "entryq",
+      "walltime_hours": 1
+    },
+    "offline_stage2_solve": {
+      "job_id": "PK_C2_C00_EXP5R2_DONOR_V4_EQ",
+      "contract_id": "PK_C2_C00_EXP5R2_DONOR_V4_ENTRYQ_EXACT_BINDING_V1",
+      "manifest_relpath": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/M1_PK_C2_C00_EXP5R2_DONOR_V4_EQ_MANIFEST.json",
+      "manifest_sha256": "8C072E3D60C1819806CAD3DCB6E1BE5E3DAFC290FEE00683470CEB7FFB02690C",
+      "pbs_sha256": "CF3D3A30186209DEF994D00AC18B539DB40AFFA4B4ACA4988F36F6B28889760A",
+      "deck_sha256": "67E4331A5073C9F6A229D50755FB95E6F2F43394301F535FFE5120F4151A41A2",
+      "queue": "entryq",
+      "walltime_hours": 2,
+      "unregistered_in_stage1_candidate": true
+    },
+    "controller_candidate_summary": "results/validation/adaptive_increment_controller_v1/controller_exp_v5_r2_c2_dc_candidate/CANDIDATE_SUMMARY.json",
+    "controller_candidate_summary_sha256": "D62C2A8B70934C2301D203B45955CA1CD5C33A309DF544DC0E832E36D62333EC"
+  }
+}
