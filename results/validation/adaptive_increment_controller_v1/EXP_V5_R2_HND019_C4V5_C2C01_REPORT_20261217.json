@@ -1,0 +1,96 @@
+{
+  "schema": "EXP_V5_R2_HND019_REPORT_V1",
+  "date": "2026-12-17",
+  "agent": "gemini-antigravity",
+  "model": "Gemini 4 Hydrogen (High)",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "predecessor_handoff": "HND-C22R-ADAPTINC-ENTRYQ-20261217-018",
+  "predecessor_review_sha256": "D878E6018AD7FD4C235DEEA024E9FF1EC2A502BC4494A1C8D03B22DC39FF9374",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "exp_v5_r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "stage1_datachecks": {
+    "1429649.mmaster02": {
+      "job_name": "PK_C4_EXP5R2_SEVENHOLE_DONOR_V5_EQ_DC",
+      "node": "mnode004/6",
+      "queue": "shortq",
+      "walltime_s": 28,
+      "exit_status": 0,
+      "receipt_file": "project_coordination/p2_c4_v5_r2_eq_stage1_terminal_receipt.json",
+      "receipt_file_sha256": "6C1DD5B09BB5F766A1774EAB48D1A8A73D41F18A279456A965C0F6827A1CB19F",
+      "status": "DIRECTLY_VERIFIED"
+    },
+    "1429650.mmaster02": {
+      "job_name": "PK_C2_C01_EXP5R2_EARLY_U0055_EQ_DC",
+      "node": "mnode007/5",
+      "queue": "shortq",
+      "walltime_s": 23,
+      "exit_status": 0,
+      "receipt_file": "project_coordination/p1_c2_c01_early_u0055_r2_eq_stage1_terminal_receipt.json",
+      "receipt_file_sha256": "7E306CC30D4912C9B17E5B4B271AE2180EADDF91A98657EA574D28DCF45D9E14",
+      "status": "DIRECTLY_VERIFIED"
+    }
+  },
+  "stage2_solves": {
+    "1429651.mmaster02": {
+      "job_name": "PK_C4_EXP5R2_SEVENHOLE_DONOR_V5_EQ",
+      "node": "mnode004/1",
+      "queue": "shortq",
+      "walltime": "00:13:12",
+      "cput": "00:11:58",
+      "mem_kb": 2168248,
+      "exit_status": 0,
+      "increments": 1024,
+      "cutbacks": 4,
+      "snapshot_sha256": "D0420C4DF9004664ED6AC9DF0AFD3A5FD58CA89373BB709BA9786B9F73560B1E",
+      "audit_file": "results/validation/adaptive_increment_controller_v1/G_CKPT_AUDIT_1429651_C4_V5_R2_HOLD.json",
+      "audit_file_sha256": "26B0C661F564388C9162402072934A730A859AC38C9B0180B49A6C30F7C34C08",
+      "overall_pass": false,
+      "g_ckpt_01": {"disposition": "FAIL", "max_free_res_kN": 1.5185519264271363e-7, "global_rf2_sum_kN": 1.72869485393079e-8},
+      "g_ckpt_02": {"disposition": "FAIL", "max_kkt_kNmm": 2.208149904605903e-6, "active_lower": 1505, "sign_viol": 0.0},
+      "g_ckpt_03": {"disposition": "PASS", "sta_accepted": 1024, "dat_healing": 0, "odb_healing": 0},
+      "g_ckpt_04": {"disposition": "PASS", "dn_vs_dat": 4.966779987292114e-9, "odb_sdv2_diff": 7.075513536181077e-9},
+      "g_ckpt_05": {"disposition": "FAIL", "max_dn_c": 0.4955466143653061, "rf2_ckpt_kN": 0.80379475},
+      "g_ckpt_06": {
+        "disposition": "FAIL",
+        "exceedance_count_gt_1e7": 3,
+        "exceedances": [
+          {"inc": 202, "t": 0.202, "err_kNmm": 1.066742e-6},
+          {"inc": 204, "t": 0.204, "err_kNmm": 1.507753e-7},
+          {"inc": 925, "t": 0.901558, "err_kNmm": 1.007000e-7}
+        ]
+      },
+      "peak_pt": {"inc": 923, "t": 0.8995575904846191, "u2_mm": 0.006349146831780672, "rf2_kN": 0.8056349158287048, "max_sdv1": 0.37388142943382263},
+      "end_pt": {"inc": 1024, "t": 1.0, "u2_mm": 0.00634999992325902, "rf2_kN": 0.8037947416305542, "max_sdv1": 0.38976362347602844},
+      "status": "DIRECTLY_VERIFIED"
+    },
+    "1429653.mmaster02": {
+      "job_name": "PK_C2_C01_EXP5R2_EARLY_U0055_EQ",
+      "node": "mnode007/5",
+      "queue": "shortq",
+      "walltime": "00:00:26",
+      "cput": "00:00:19",
+      "mem_kb": 303832,
+      "exit_status": 1,
+      "failure_summary_file": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c01_exp5_r2_early_u0055_entryq/solve/evidence/1429653.mmaster02/FAILURE_SUMMARY_1429653.json",
+      "failure_summary_sha256": "14AB3409E7E62EB53530E0467A394B5021D0DCE05E3C821DC732B00BB7EBFD20",
+      "inc1_committed": {"t": 0.1, "rf2_kN": 0.5847777128219604, "max_sdv1": 0.34391969442367554, "d_lb_viol": 3.1090408e-11},
+      "inc2_fatal": {"t": 0.2, "rf2_kN": 0.5830274224281311, "max_sdv1": 0.37932923436164856, "d_lb_violation": 3.126888429433317e-8, "enforcement_tolerance": 3.0e-8, "code": 80},
+      "root_cause": "hanging_*EQUATION_x_IENFORCE_ACT_L_conflict",
+      "hanging_tie_consistency_diff": 0.0,
+      "violators_that_are_hanging_tie_parents": "9/9",
+      "offline_no_tie_counterfactual": {
+        "status": "INFERRED_OFFLINE",
+        "inc1_max_viol": 3.813951932052362e-11,
+        "inc2_max_viol": 2.2167719049281942e-12,
+        "inc3_max_viol": 2.5056970387460353e-12,
+        "inc4_max_viol": 2.2314095016184865e-13,
+        "all_below_3e8": true
+      },
+      "status": "DIRECTLY_VERIFIED"
+    }
+  },
+  "figure": {
+    "path": "results/validation/adaptive_increment_controller_v1/figures/fig_hnd019_c4v5_1429651_c2c01_1429653.png",
+    "sha256": "C1FD54C3BD89FE2FC79DC08729AA90E5626206CD00EE552595A57D5D993D5348"
+  }
+}
