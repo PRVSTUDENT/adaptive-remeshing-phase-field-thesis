@@ -1,0 +1,40 @@
+{
+  "schema": "LANE_B_V11_LIVE_DEPLOYMENT_RECEIPT_V1",
+  "deployed_at_cet": "2026-12-16T20:23:00+01:00",
+  "owner_authorization_timestamp_cet": "2026-12-16T20:21:00+01:00",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "reviewed_code_commit": "8675031a2d1f5b46a5ed50abad5091b3ed8c6b0f",
+  "independent_review_handoff": "HND-C22R-ADAPTINC-R4-20261216-001",
+  "model_used": "Gemini 4 Neon (High)",
+  "backup_dir": "results/validation/adaptive_increment_controller_v1/predeployment_backup_v11",
+  "deployed_files": [
+    {
+      "target": "scripts/hpc/exp_v5_g0_patch_trust_root.py",
+      "before_sha256": "2026FD431C05D9FCD8DB5D6E6D513941D102436AA1C21C4D1FC07C8F40C589D8",
+      "after_sha256": "D7F5E7E83A84671EEE1D723A7E4CFA6AA23C7B1312C711B32F9415AD42079E4F"
+    },
+    {
+      "target": "scripts/hpc/preflight_package49_authorization.py",
+      "before_sha256": "38C8D88BE086B394691E71AF365C897443B7470EF822CD7B6FDD8A885A2A81F8",
+      "after_sha256": "19EAF94450367AB7C736A7D43198CD23D1AF8E447F3D218102C25BDE11AB2546"
+    },
+    {
+      "target": ".agents/scripts/Invoke-GuardedSsh.ps1",
+      "before_sha256": "12B9A6CAF65BB3C878646476D64E6ED8FC5B46B021E9FBDAFA8635AB47752DDA",
+      "after_sha256": "90CEFA6828887BD85CAAFE207B2D8A37E24CC7606C61614A75BCF3351091260D",
+      "note": "Bounded 3-line Stage-1 DC upload allowlist extension required by Submit-Mode1Batch.ps1:173 (-UploadFile for >8KB cb_obstacle_v1.txt and remote package staging); PS1 AST 0 errors; zero weakening of fail-closed checks."
+    }
+  ],
+  "unchanged_live_files_verified": {
+    "scripts/hpc/Submit-Mode1Batch.ps1": "5B64C770BC00570E5A0DA562F50AC9FBA8A5EF388FEBF6138A0306C29B4F7AF1",
+    "scripts/hpc/mode1_execution_gate.py": "AE1CE79047AE807E208BEDC7FAA6E31B6C0349374E3AA5DE402734607276E756",
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "E82F5850CA6FF545C273516D0C741E7DBA4EE497C4C3B51AAA65735B458EDDA7"
+  },
+  "py_compile_ok": true,
+  "stage1_dc_profiles_registered": [
+    "PK_EXP5R1_PATCH_RESTART_V1_DC_EXACT_BINDING_V1",
+    "PK_C2_C00_EXP5R1_DONOR_DC_EXACT_BINDING_V1",
+    "PK_C4_EXP5R1_SEVENHOLE_DONOR_DC_EXACT_BINDING_V1"
+  ],
+  "stage2_solve_profiles_registered": []
+}

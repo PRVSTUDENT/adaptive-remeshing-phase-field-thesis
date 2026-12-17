@@ -137,6 +137,8 @@ def build_conforming_cycle_packages(
     ]
     if step2_line_search:
         step2_lines.extend(["*CONTROLS, PARAMETERS=LINE SEARCH", "4"])
+    else:
+        step2_lines.extend(["*CONTROLS, PARAMETERS=LINE SEARCH", "0"])
     step2_lines.extend([
         "*BOUNDARY, OP=MOD",
         f"N_RP, 2, 2, {u2_adv:.6f}",

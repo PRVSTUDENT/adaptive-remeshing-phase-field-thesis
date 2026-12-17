@@ -1,12 +1,22 @@
 ﻿{
-    "active": false,
-    "agent": "gemini-antigravity",
-    "session_id": "2026-12-17_0615_gemini-antigravity_queue_investigation_and_morning_report",
-    "released_at_utc": "2026-12-17T05:26:00Z",
-    "task_id": "METHOD_C_QUEUE_INVESTIGATION_AND_MORNING_REPORT_20261217",
+    "active": true,
+    "agent": "commandcode-deepseek-v4.1-flash",
+    "session_id": "2026-12-17_1900_commandcode_method_c_case2_sequence",
+    "claimed_at_utc": "2026-12-17T18:55:00Z",
+    "claim_note": "Coordinator takeover from quota-exhausted AGY after HND-020 (commit a43cfc3a): continue the approved Case 2 smaller-step sequence toward hole breach (C04+), verify the Case 4 V6 cosine G_CKPT audit, energy-consistent H projection flag A/B, legacy test cleanup; hourly commits; final bridge handoff before 23:30 Europe/Berlin.",
+    "task_id": "METHOD_C_CASE2_SMALLER_STEP_SEQUENCE_AND_C4_V6_AUDIT_20261217",
     "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "started_at_utc": "2026-12-17T18:55:00Z",
+    "starting_commit": "a43cfc3a08716a9b576ad5735becbf5f4ad38ef1",
     "master_goal_status": "OPEN",
     "cumulative_pbs_submissions": 148,
-    "last_session_report": "project_coordination/sessions/2026-12-17_0615_gemini-antigravity_queue_investigation_and_morning_report.md",
-    "notes": "Step 3 stop enforced (short_imfdfkmq restricted to saturated mnode097-106; normal_imfdcpuq requires t2-dl-rights-hpc_hw_schwarze absent from id pr21vyci). Zero new PBS, zero qdel/qmove, zero duplicates. Awaiting owner queue/SOLVE decision."
+    "write_scope": [
+        "results/validation/adaptive_increment_controller_v1/**",
+        "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/**",
+        "scripts/hpc/**",
+        ".agents/scripts/Invoke-GuardedSsh.ps1",
+        "project_coordination/**",
+        ".commandcode/agents/**"
+    ],
+    "notes": "Coordinator/single writer. Live scripts/hpc/ and .agents/scripts/Invoke-GuardedSsh.ps1 are modified only through the reviewed deploy_stage_live path already approved in HND-020. Preserves frozen UEL CE8D5EDC, EXP_V5_R2 3DCE168B, physics, thresholds, and all evidence. Subagents pinned to free models (free-explorer=stealth/crux-alpha:free, free-auditor=stealth/glyph-cluster:free, free-worker=reflection/beam-contributor:free) are read-only except free-worker on disjoint files."
 }

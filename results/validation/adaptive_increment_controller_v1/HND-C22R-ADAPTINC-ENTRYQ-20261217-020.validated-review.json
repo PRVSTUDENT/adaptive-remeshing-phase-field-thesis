@@ -1,0 +1,32 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-020",
+  "task_id": "METHOD_C_IMPROVEMENTS_PRIORITIES_1_TO_6_20261217",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "review_summary": "Priorities 1-6 APPROVED; commit a43cfc3a verified. Milestone: two full conforming Abaqus remesh cycles Exit 0, 0 ties, 0 healing, crack deflecting toward hole rim 0.111->0.068 mm. C03 post-peak hold failure and C02 hold energy jump recorded honestly. Cosine ramp eliminates G6 spikes offline; 1.25x ratio recommended; damped late-load transfer correctly rejected by evidence. Next: smaller-du2 + 1.25x Case 2 sequence and Case 4 V6 cosine DC->SOLVE chain.",
+  "evidence_labels": {
+    "commit_a43cfc3a_on_branch": "DIRECTLY_VERIFIED",
+    "priorities_1_to_6": "REPORTED_ONLY"
+  },
+  "gaps": [
+    "C03 completion and full severance unproven; hold continuity exceeds 5% at C02.",
+    "Legacy test failures need cleanup or explicit retirement."
+  ],
+  "master_goal_status": "OPEN",
+  "master_goal_complete": false,
+  "next_instruction_to_antigravity": "Execute: (1) Case 2 restart sequence from C01 state with smaller du2 steps (0.005501->0.005650->0.005800->onward) and 1.25x refinement ratio, remeshing before max_d=1.0, each cycle DC once then SOLVE on Exit 0 receipt, per-cycle continuity/healing/tip metrics, continue toward hole breach/severance; NOLS C03 only as labelled diagnostic if smaller-step path stalls. (2) Case 4 V6 cosine donor DC once, SOLVE on Exit 0, G_CKPT audit verifying G6<1e-7. Commit/push, pinned figures, bridge handoff with model used. Preserve frozen UEL, physics, tolerances. Master goal OPEN; no GOAL_COMPLETE.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_complex_models_sequential",
+    "numerical_uncertainty": "Cycle completion beyond C02 and cosine-ramp G6 in Abaqus unverified.",
+    "expected_numerical_result": "Smaller-step Case 2 cycle receipts/metrics and Case 4 V6 G_CKPT audit.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

@@ -1,0 +1,897 @@
+#!/usr/bin/env python
+"""EXP_V5 G0 Patch Exact Experimental Qualification Adapter and Trust Root.
+
+ISOLATED CANDIDATE under results/validation/cross_benchmark_resolution_v2/controller_g0_exp5_candidate/.
+NOT deployed to live scripts/hpc/ pending independent review.
+
+Narrowly pins exclusively the small G0 native patch (PK_EXP5_PATCH_EQ_Q1_DC
+and PK_EXP5_PATCH_EQ_Q1) using isolated EXP_V5 (457CBAA0..., anchor 71DCF4AD...),
+authenticates Stage-1 -> Stage-2 binding against production controller
+submission receipts (MODE1_BATCH_SUBMISSIONS.json), scheduler terminal observation
+(qstat -xf), watchdog exec_record, DAT provenance, and notification payload, and
+preserves FROZEN_UEL CE8D5EDC, B45K_V6, and RC03_V4_R3 completely untouched.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+G0_ADAPTER = "mode1-exp-v5-g0-patch-v1"
+G0_TECHNICAL_STAGE = "G0_EXP5_PATCH_EQ_Q1_QUALIFICATION"
+G0_CAMPAIGN = "CROSSBENCH_EXP_V5_G0"
+
+G0_DC_CONTRACT_ID = "EXP_V5_G0_PATCH_DC_EXACT_BINDING_V1"
+G0_SOLVE_CONTRACT_ID = "EXP_V5_G0_PATCH_SOLVE_EXACT_BINDING_V1"
+G0_R1_DC_CONTRACT_ID = "EXP_V5_R1_G0_PATCH_DC_EXACT_BINDING_V1"
+G0_R1_SOLVE_CONTRACT_ID = "EXP_V5_R1_G0_PATCH_SOLVE_EXACT_BINDING_V1"
+P0_C1_R1_V2_DC_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_V2_DC_EXACT_BINDING_V1"
+P0_C1_R1_V2_SOLVE_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_V2_SOLVE_EXACT_BINDING_V1"
+P0_C1_R1_V3_DC_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_V3_DC_EXACT_BINDING_V1"
+P0_C1_R1_V3_SOLVE_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_V3_SOLVE_EXACT_BINDING_V1"
+P0_C1_R1_V4_SOLVE_CONTRACT_ID = "EXP_V5_R1_P0_C1_C00_V4_SOLVE_EXACT_BINDING_V1"
+
+EXP_V5_FILENAME = "f42_mixed_uel_committed_obstacle_exp_v5.for"
+EXP_V5_UEL_SHA = "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D"
+EXP_V5_ANCHOR_SHA = "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B"
+EXP_V5_R1_FILENAME = "f42_mixed_uel_committed_obstacle_exp_v5_r1.for"
+EXP_V5_R1_UEL_SHA = "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120"
+EXP_V5_R1_ANCHOR_SHA = "4668DEFBD1526933F579FEDD738249AECDB662019293216A3D0B80C79824702F"
+FROZEN_SHA = "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+EXP_V4_SHA = "69C6F15BE9C9D6DD13BC79AD3C0C8A90BBFC74660897EFE4863EDD8E8C1655B4"
+
+G0_DECK_SHA = "E9FE59F0D4C61C242B03770A3F8CD21675A7FA9C7AC0EC35F8C7AA033EF3A3EA"
+G0_DECK_HEADING = "EXP_V5 Method C PK_EXP5_PATCH_EQ_Q1"
+G0_R1_DECK_FILENAME = "PK_EXP5R1_PATCH_EQ_Q1.inp"
+G0_R1_DECK_SHA = "6C47B65AC6DF28952EE3565910CD54377CC39FD56ED84550B0078AE7C8BD3875"
+G0_R1_DECK_HEADING = "EXP_V5_R1 Method C PK_EXP5R1_PATCH_EQ_Q1"
+G0_MESH_SHA = "8209275C8D95D4AD1A07F2B7855C634521598823AA14E312480764BE45CD2D09"
+G0_DLB_DIGEST = "D0BA01339D6B8AED"
+G0_CONN_DIGEST = "AD3E4D5B94200FEB"
+G0_NOTIF_SHA = "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11"
+G0_WATCHDOG_SHA = "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21"
+G0_OBST_TXT_SHA = "CE6AEDEB653CC449E04145419CAC09633090C31C780249DC3BBF679A9E5635C5"
+G0_R1_OBST_TXT_SHA = "7CE81BFEC451C6A0E968C3FED5371F04B5D4FF91CC85F48996BF82256FA3A6F8"
+G0_NPHYS = 10
+G0_NNODE = 18
+G0_SCHEMA = "A6CBSTATE_v3"
+G0_MARKER_BYTES = 4
+
+G0_CONTRACT_FILES = (
+    "cb_exec_mode_v3.txt",
+    "cb_exec_mode_v3.sha256",
+    "cb_attempt_auth_v1.txt",
+    "cb_attempt_auth_v1.sha256",
+    "cb_obstacle_v1.txt",
+    "cb_obstacle_v1.sha256",
+)
+
+G0_PROFILES = {
+    G0_DC_CONTRACT_ID: {
+        "contract_id": G0_DC_CONTRACT_ID,
+        "manifest_sha256": "D4A766C47148297480F04C0D837EF163426C9313A1B1AD8BEBE47976005DCFA0",
+        "stage": 1,
+        "stage_kind": "HOLD_DATACHECK",
+        "job": "PK_EXP5_PATCH_EQ_Q1_DC",
+        "job_kind": "DATACHECK",
+        "execution_mode": "DATACHECK",
+        "operation": "G0_EXP5_HANGING_PATCH_Q1_DC",
+        "attempt_id": "G0-EXP5-PATCH-DC-0001",
+        "auth_id": "G0-EXP5-PATCH-DC-AUTH-0001",
+        "reservation_id": "RES-M1G0-EXP5-PATCH-DC-0001",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc",
+        "pbs": "submit_PK_EXP5_PATCH_EQ_Q1_DC.pbs",
+        "pbs_sha256": "9E9C22B31F111CE2A8CB44A0E995040F7A7B2E235C97A3535F25F5F7E45E4FE8",
+        "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_dc/submit_PK_EXP5_PATCH_EQ_Q1_DC.pbs"',
+        "cb_exec_mode_sha256": "2174F02F3B7530E5B39B0892D5AE8F8CBC6B06395B75B0B6A7F863F936FC7F0A",
+        "cb_attempt_auth_sha256": "02E9ACE89581D55FA7C36D8E7A59F9026928FE490B11DB0557668E105AAB6857",
+        "uel_filename": EXP_V5_FILENAME,
+        "uel_sha256": EXP_V5_UEL_SHA,
+        "uel_anchor_sha256": EXP_V5_ANCHOR_SHA,
+        "deck_filename": "PK_EXP5_PATCH_EQ_Q1.inp",
+        "deck_sha256": G0_DECK_SHA,
+        "deck_heading": G0_DECK_HEADING,
+        "obst_txt_sha256": G0_OBST_TXT_SHA,
+        "attempt_prefix": "pk_exp5_patch_eq_q1_dc_",
+        "abaqus_mode_flag": "datacheck",
+    },
+    G0_SOLVE_CONTRACT_ID: {
+        "contract_id": G0_SOLVE_CONTRACT_ID,
+        "manifest_sha256": "F63F3EA5FDDEB1F075A74E771E204951D4AE5B54E61B5EAEE1620241FCB89DDD",
+        "stage": 2,
+        "stage_kind": "PATCH_SOLVE",
+        "job": "PK_EXP5_PATCH_EQ_Q1",
+        "job_kind": "SOLVE",
+        "execution_mode": "SOLVE",
+        "operation": "G0_EXP5_HANGING_PATCH_Q1_SOLVE",
+        "attempt_id": "G0-EXP5-PATCH-SOLVE-0001",
+        "auth_id": "G0-EXP5-PATCH-SOLVE-AUTH-0001",
+        "reservation_id": "RES-M1G0-EXP5-PATCH-SOLVE-0001",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve",
+        "pbs": "submit_PK_EXP5_PATCH_EQ_Q1.pbs",
+        "pbs_sha256": "8AFFA70004D705F335EF53DF56B1051BCF522D3DE61934CACAA71EE15D3520EE",
+        "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_exp5_patch_eq_q1_solve/submit_PK_EXP5_PATCH_EQ_Q1.pbs"',
+        "cb_exec_mode_sha256": "70637F1BB0EEF3CA17FD59FBCA6637C37CBB942014DDEB33ED6CF97FD10A8FDC",
+        "cb_attempt_auth_sha256": "B9991ABE10AA19CC39BF3114C31AFC4B3D3AAB94034DCD69CECFD2FF245B2F0D",
+        "uel_filename": EXP_V5_FILENAME,
+        "uel_sha256": EXP_V5_UEL_SHA,
+        "uel_anchor_sha256": EXP_V5_ANCHOR_SHA,
+        "deck_filename": "PK_EXP5_PATCH_EQ_Q1.inp",
+        "deck_sha256": G0_DECK_SHA,
+        "deck_heading": G0_DECK_HEADING,
+        "obst_txt_sha256": G0_OBST_TXT_SHA,
+        "predecessor_job": "PK_EXP5_PATCH_EQ_Q1_DC",
+        "predecessor_contract_id": G0_DC_CONTRACT_ID,
+        "abaqus_mode_flag": "interactive",
+    },
+    G0_R1_DC_CONTRACT_ID: {
+        "contract_id": G0_R1_DC_CONTRACT_ID,
+        "manifest_sha256": "D968CD3C3E9630F820A3417F3AFA3F9781C0A24C690A744E73E0E7569CD503CF",
+        "stage": 1,
+        "stage_kind": "HOLD_DATACHECK",
+        "job": "PK_EXP5R1_PATCH_EQ_Q1_DC",
+        "job_kind": "DATACHECK",
+        "execution_mode": "DATACHECK",
+        "operation": "G0_EXP5_R1_HANGING_PATCH_Q1_DC",
+        "attempt_id": "G0-EXP5R1-PATCH-DC-0001",
+        "auth_id": "G0-EXP5R1-PATCH-DC-AUTH-0001",
+        "reservation_id": "RES-M1G0-EXP5R1-PATCH-DC-0001",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_exp5r1_patch_eq_q1_dc",
+        "pbs": "submit_PK_EXP5R1_PATCH_EQ_Q1_DC.pbs",
+        "pbs_sha256": "10932A0A84EDE7789C5500B48556D1AAC908341DEE6DCBF6C2F28794D25EAB34",
+        "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_exp5r1_patch_eq_q1_dc/submit_PK_EXP5R1_PATCH_EQ_Q1_DC.pbs"',
+        "cb_exec_mode_sha256": "BDE6BE53169FC574DE16EEC3640B25E9D7EF358B55F6F4F91771D8FCA087A7E3",
+        "cb_attempt_auth_sha256": "FA002A0678B95B09B6298054E4AB342C36B81E0992679ED60A87348A7CA8F9D6",
+        "uel_filename": EXP_V5_R1_FILENAME,
+        "uel_sha256": EXP_V5_R1_UEL_SHA,
+        "uel_anchor_sha256": EXP_V5_R1_ANCHOR_SHA,
+        "deck_filename": G0_R1_DECK_FILENAME,
+        "deck_sha256": G0_R1_DECK_SHA,
+        "deck_heading": G0_R1_DECK_HEADING,
+        "obst_txt_sha256": G0_R1_OBST_TXT_SHA,
+        "attempt_prefix": "pk_exp5r1_patch_eq_q1_dc_",
+        "abaqus_mode_flag": "datacheck",
+    },
+    G0_R1_SOLVE_CONTRACT_ID: {
+        "contract_id": G0_R1_SOLVE_CONTRACT_ID,
+        "manifest_sha256": "B32504E21E981D44D415C65B8711C65B200C31DE022EDC20637D6E59B4C62B1E",
+        "stage": 2,
+        "stage_kind": "PATCH_SOLVE",
+        "job": "PK_EXP5R1_PATCH_EQ_Q1",
+        "job_kind": "SOLVE",
+        "execution_mode": "SOLVE",
+        "operation": "G0_EXP5_R1_HANGING_PATCH_Q1_SOLVE",
+        "attempt_id": "G0-EXP5R1-PATCH-SOLVE-0001",
+        "auth_id": "G0-EXP5R1-PATCH-SOLVE-AUTH-0001",
+        "reservation_id": "RES-M1G0-EXP5R1-PATCH-SOLVE-0001",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_exp5r1_patch_eq_q1_solve",
+        "pbs": "submit_PK_EXP5R1_PATCH_EQ_Q1.pbs",
+        "pbs_sha256": "799FEEDA7742506931266A03F886D7B86FEF5E5D5DD9BAC459F1733D3A449110",
+        "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_exp5r1_patch_eq_q1_solve/submit_PK_EXP5R1_PATCH_EQ_Q1.pbs"',
+        "cb_exec_mode_sha256": "8BEE255114E9E3B4786680634DA6154C3BDD2C985E49AEC26E4E5B48C9C50522",
+        "cb_attempt_auth_sha256": "56C7797895E0816DD9C1F0D6C6C45E155F79DEDAF0982D284227162E5A43B67D",
+        "uel_filename": EXP_V5_R1_FILENAME,
+        "uel_sha256": EXP_V5_R1_UEL_SHA,
+        "uel_anchor_sha256": EXP_V5_R1_ANCHOR_SHA,
+        "deck_filename": G0_R1_DECK_FILENAME,
+        "deck_sha256": G0_R1_DECK_SHA,
+        "deck_heading": G0_R1_DECK_HEADING,
+        "obst_txt_sha256": G0_R1_OBST_TXT_SHA,
+        "predecessor_job": "PK_EXP5R1_PATCH_EQ_Q1_DC",
+        "predecessor_contract_id": G0_R1_DC_CONTRACT_ID,
+        "abaqus_mode_flag": "interactive",
+    },
+    P0_C1_R1_V2_DC_CONTRACT_ID: {
+        "contract_id": P0_C1_R1_V2_DC_CONTRACT_ID,
+        "manifest_sha256": "84CFF4E506A180F3943D0CD69A5712FD54A512E36C4EE46744393826576DBF02",
+        "technical_stage": "C1-2",
+        "campaign_id": "CROSSBENCH_EXP_V5_R1_P0_CASE1_V2",
+        "stage": 1,
+        "stage_kind": "HOLD_DATACHECK",
+        "job": "PK_C1_C00_EXP5R1_DONOR_V2_DC",
+        "job_kind": "DATACHECK",
+        "execution_mode": "DATACHECK",
+        "operation": "P0_C1_C00_EXP5R1_DONOR_V2_DC",
+        "attempt_id": "P0-C1-C00-EXP5R1-V2-DC-0001",
+        "auth_id": "P0-C1-C00-EXP5R1-V2-DC-AUTH-0001",
+        "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V2-DC-0001",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_dc",
+        "pbs": "submit_PK_C1_C00_EXP5R1_DONOR_V2_DC.pbs",
+        "pbs_sha256": "93F1CCA2E1BA859EC57996BF4CB6DEEB1220C822E89D406E384DC1A9A1C850D9",
+        "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_dc/submit_PK_C1_C00_EXP5R1_DONOR_V2_DC.pbs"',
+        "cb_exec_mode_sha256": "111C556B494590C3BE08190E1EA94C80A1DCFC8779A42358F63B66A18A3D23CE",
+        "cb_attempt_auth_sha256": "15441EE6815A8A719C6472BD1B5FFD491A763E1D70284918F1E4EB8CF58FA892",
+        "uel_filename": EXP_V5_R1_FILENAME,
+        "uel_sha256": EXP_V5_R1_UEL_SHA,
+        "uel_anchor_sha256": EXP_V5_R1_ANCHOR_SHA,
+        "deck_filename": "PK_C1_C00_EXP5R1_DONOR_V2.inp",
+        "deck_sha256": "B34C933B4EC2C2CE744BFD3EDF034D20BE92E73C0188C799695E5B129C40C7CF",
+        "deck_heading": "EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR_V2",
+        "mesh_sha256": "9F983914FB4026A3FE62D04E1F46D2846353E7DE38433CF6FFCFFF4247D0A8F0",
+        "d_lb_digest": "EFBF2E29EC1089B9",
+        "conn_digest": "BC3A71AE5B72C41A",
+        "nphys": 2906,
+        "nnode": 2988,
+        "walltime_hours": 1,
+        "obst_txt_sha256": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
+        "attempt_prefix": "pk_c1_c00_exp5r1_donor_v2_dc_",
+        "abaqus_mode_flag": "datacheck",
+    },
+    P0_C1_R1_V2_SOLVE_CONTRACT_ID: {
+        "contract_id": P0_C1_R1_V2_SOLVE_CONTRACT_ID,
+        "manifest_sha256": "AE19859E3067A3D6941D55A06B57EC1DB108D37F850C25B22923386152E2D2F9",
+        "technical_stage": "C1-2",
+        "campaign_id": "CROSSBENCH_EXP_V5_R1_P0_CASE1_V2",
+        "stage": 2,
+        "stage_kind": "DONOR_SOLVE",
+        "job": "PK_C1_C00_EXP5R1_DONOR_V2",
+        "job_kind": "SOLVE",
+        "execution_mode": "SOLVE",
+        "operation": "P0_C1_C00_EXP5R1_DONOR_V2_SOLVE",
+        "attempt_id": "P0-C1-C00-EXP5R1-V2-SOLVE-0001",
+        "auth_id": "P0-C1-C00-EXP5R1-V2-SOLVE-AUTH-0001",
+        "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V2-SOLVE-0001",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_solve",
+        "pbs": "submit_PK_C1_C00_EXP5R1_DONOR_V2.pbs",
+        "pbs_sha256": "E889D6768761C9E11205942219321AFBC165B1B07E4732EAE35ABDA8AABB3E86",
+        "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v2_solve/submit_PK_C1_C00_EXP5R1_DONOR_V2.pbs"',
+        "cb_exec_mode_sha256": "6F1389F6D7A165C9322AAD8F8B29EB5EBCC80216EAD144575BBCCEA76252FB88",
+        "cb_attempt_auth_sha256": "A43687F73ED871FDB9528222FE352F6E5D835732165F1129F4B30853118503C7",
+        "uel_filename": EXP_V5_R1_FILENAME,
+        "uel_sha256": EXP_V5_R1_UEL_SHA,
+        "uel_anchor_sha256": EXP_V5_R1_ANCHOR_SHA,
+        "deck_filename": "PK_C1_C00_EXP5R1_DONOR_V2.inp",
+        "deck_sha256": "B34C933B4EC2C2CE744BFD3EDF034D20BE92E73C0188C799695E5B129C40C7CF",
+        "deck_heading": "EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR_V2",
+        "mesh_sha256": "9F983914FB4026A3FE62D04E1F46D2846353E7DE38433CF6FFCFFF4247D0A8F0",
+        "d_lb_digest": "EFBF2E29EC1089B9",
+        "conn_digest": "BC3A71AE5B72C41A",
+        "nphys": 2906,
+        "nnode": 2988,
+        "walltime_hours": 2,
+        "obst_txt_sha256": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
+        "predecessor_job": "PK_C1_C00_EXP5R1_DONOR_V2_DC",
+        "predecessor_contract_id": P0_C1_R1_V2_DC_CONTRACT_ID,
+        "abaqus_mode_flag": "interactive",
+    },
+    P0_C1_R1_V3_DC_CONTRACT_ID: {
+        "contract_id": P0_C1_R1_V3_DC_CONTRACT_ID,
+        "manifest_sha256": "2DFF8484DA9BBB05F16E22DA2EBDB6AF08AE39B4EC0B9FAC1E55A98727E51585",
+        "technical_stage": "C1-2",
+        "campaign_id": "CROSSBENCH_EXP_V5_R1_P0_CASE1_V3",
+        "stage": 1,
+        "stage_kind": "HOLD_DATACHECK",
+        "job": "PK_C1_C00_EXP5R1_DONOR_V3_DC",
+        "job_kind": "DATACHECK",
+        "execution_mode": "DATACHECK",
+        "operation": "P0_C1_C00_EXP5R1_DONOR_V3_DC",
+        "attempt_id": "P0-C1-C00-EXP5R1-V3-DC-0001",
+        "auth_id": "P0-C1-C00-EXP5R1-V3-DC-AUTH-0001",
+        "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V3-DC-0001",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v3_dc",
+        "pbs": "submit_PK_C1_C00_EXP5R1_DONOR_V3_DC.pbs",
+        "pbs_sha256": "555FEAA540999F9ACB37D3D6CF918AA1ED9F132A3F739784B6828F946F15F702",
+        "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v3_dc/submit_PK_C1_C00_EXP5R1_DONOR_V3_DC.pbs"',
+        "cb_exec_mode_sha256": "10B759F69A4D343567BD07891FD138477028F7AE17C7A0FB310CABE72BBB6AD9",
+        "cb_attempt_auth_sha256": "0E199FECC484F18B010689517ECB5D69A3F455F590DC3558F9610B04A49AC0A1",
+        "uel_filename": EXP_V5_R1_FILENAME,
+        "uel_sha256": EXP_V5_R1_UEL_SHA,
+        "uel_anchor_sha256": EXP_V5_R1_ANCHOR_SHA,
+        "deck_filename": "PK_C1_C00_EXP5R1_DONOR_V3.inp",
+        "deck_sha256": "FC10EA02B48E24043FC2F7D5D4A94B293A0284A5771D24C26012A7F6E70AFF24",
+        "deck_heading": "EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR_V3",
+        "mesh_sha256": "9F983914FB4026A3FE62D04E1F46D2846353E7DE38433CF6FFCFFF4247D0A8F0",
+        "d_lb_digest": "EFBF2E29EC1089B9",
+        "conn_digest": "BC3A71AE5B72C41A",
+        "nphys": 2906,
+        "nnode": 2988,
+        "walltime_hours": 1,
+        "obst_txt_sha256": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
+        "attempt_prefix": "pk_c1_c00_exp5r1_donor_v3_dc_",
+        "abaqus_mode_flag": "datacheck",
+    },
+    P0_C1_R1_V3_SOLVE_CONTRACT_ID: {
+        "contract_id": P0_C1_R1_V3_SOLVE_CONTRACT_ID,
+        "manifest_sha256": "5E5842D18EAD25A0C5ED0F23D9B2071AD503E0994F9AB098EA80D11315C5F432",
+        "technical_stage": "C1-2",
+        "campaign_id": "CROSSBENCH_EXP_V5_R1_P0_CASE1_V3",
+        "stage": 2,
+        "stage_kind": "DONOR_SOLVE",
+        "job": "PK_C1_C00_EXP5R1_DONOR_V3",
+        "job_kind": "SOLVE",
+        "execution_mode": "SOLVE",
+        "operation": "P0_C1_C00_EXP5R1_DONOR_V3_SOLVE",
+        "attempt_id": "P0-C1-C00-EXP5R1-V3-SOLVE-0001",
+        "auth_id": "P0-C1-C00-EXP5R1-V3-SOLVE-AUTH-0001",
+        "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V3-SOLVE-0001",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v3_solve",
+        "pbs": "submit_PK_C1_C00_EXP5R1_DONOR_V3.pbs",
+        "pbs_sha256": "F8416F26F743A4FD19E0F5DC96EC1456B374734B784030C40B4B271D890B606D",
+        "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v3_solve/submit_PK_C1_C00_EXP5R1_DONOR_V3.pbs"',
+        "cb_exec_mode_sha256": "DADC644D545AC9B804D2B7B67A7D8DED187B516947D2C3635DEF8D35CA3180EF",
+        "cb_attempt_auth_sha256": "89590C271415FF3F6736AEEE4A0C0C093A31198725CDC8C3040B64B34D73A257",
+        "uel_filename": EXP_V5_R1_FILENAME,
+        "uel_sha256": EXP_V5_R1_UEL_SHA,
+        "uel_anchor_sha256": EXP_V5_R1_ANCHOR_SHA,
+        "deck_filename": "PK_C1_C00_EXP5R1_DONOR_V3.inp",
+        "deck_sha256": "FC10EA02B48E24043FC2F7D5D4A94B293A0284A5771D24C26012A7F6E70AFF24",
+        "deck_heading": "EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR_V3",
+        "mesh_sha256": "9F983914FB4026A3FE62D04E1F46D2846353E7DE38433CF6FFCFFF4247D0A8F0",
+        "d_lb_digest": "EFBF2E29EC1089B9",
+        "conn_digest": "BC3A71AE5B72C41A",
+        "nphys": 2906,
+        "nnode": 2988,
+        "walltime_hours": 2,
+        "obst_txt_sha256": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
+        "predecessor_job": "PK_C1_C00_EXP5R1_DONOR_V3_DC",
+        "predecessor_contract_id": P0_C1_R1_V3_DC_CONTRACT_ID,
+        "abaqus_mode_flag": "interactive",
+    },
+    P0_C1_R1_V4_SOLVE_CONTRACT_ID: {
+        "contract_id": P0_C1_R1_V4_SOLVE_CONTRACT_ID,
+        "manifest_sha256": "3B5981F153C942B00C55BCB7CD5FFB065C4FBD9D456B009CFE58137A482766A8",
+        "technical_stage": "C1-2",
+        "campaign_id": "CROSSBENCH_EXP_V5_R1_P0_CASE1_V4",
+        "stage": 2,
+        "stage_kind": "DONOR_SOLVE",
+        "job": "PK_C1_C00_EXP5R1_DONOR_V4",
+        "job_kind": "SOLVE",
+        "execution_mode": "SOLVE",
+        "operation": "P0_C1_C00_EXP5R1_DONOR_V4_SOLVE",
+        "attempt_id": "P0-C1-C00-EXP5R1-V4-SOLVE-0001",
+        "auth_id": "P0-C1-C00-EXP5R1-V4-SOLVE-AUTH-0001",
+        "reservation_id": "RES-M1P0-C1-C00-EXP5R1-V4-SOLVE-0001",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v4_solve",
+        "pbs": "submit_PK_C1_C00_EXP5R1_DONOR_V4.pbs",
+        "pbs_sha256": "5DF9EB1120F76B30A6FD257AA697BAD9ECDE45D31163E9006F302316FE914267",
+        "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v4_solve/submit_PK_C1_C00_EXP5R1_DONOR_V4.pbs"',
+        "cb_exec_mode_sha256": "4BCF4E5B9E3CA1523E8CBA781DF6BF2B5B388E84D2BBDC5F062C5F25CDAEA852",
+        "cb_attempt_auth_sha256": "9BF2D87FD6FF784B76712B7A41574232E5531646DEAC9B5D14380EC455737E11",
+        "uel_filename": EXP_V5_R1_FILENAME,
+        "uel_sha256": EXP_V5_R1_UEL_SHA,
+        "uel_anchor_sha256": EXP_V5_R1_ANCHOR_SHA,
+        "deck_filename": "PK_C1_C00_EXP5R1_DONOR_V3.inp",
+        "deck_sha256": "FC10EA02B48E24043FC2F7D5D4A94B293A0284A5771D24C26012A7F6E70AFF24",
+        "deck_heading": "EXP_V5_R1 Method C PK_C1_C00_EXP5R1_DONOR_V3",
+        "mesh_sha256": "9F983914FB4026A3FE62D04E1F46D2846353E7DE38433CF6FFCFFF4247D0A8F0",
+        "d_lb_digest": "EFBF2E29EC1089B9",
+        "conn_digest": "BC3A71AE5B72C41A",
+        "nphys": 2906,
+        "nnode": 2988,
+        "walltime_hours": 2,
+        "obst_txt_sha256": "21930AC3681D5F0A721E0C7A9BC2A429248094E48E2B9764BDE942F290C1F0F3",
+        "predecessor_job": "PK_C1_C00_EXP5R1_DONOR_V3_DC",
+        "predecessor_contract_id": P0_C1_R1_V3_DC_CONTRACT_ID,
+        "abaqus_mode_flag": "interactive",
+    },
+}
+
+_HEX64 = re.compile(r"^[0-9A-Fa-f]{64}$")
+
+
+def _req(cond: bool, msg: str) -> None:
+    if not cond:
+        raise ValueError(msg)
+
+
+def _sha256_upper(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest().upper()
+
+
+def _is_hex64(val: object) -> bool:
+    return isinstance(val, str) and bool(_HEX64.match(val))
+
+
+def canonical_stage1_receipt_digest(rec: dict) -> str:
+    core = {
+        "schema": rec.get("schema"),
+        "contract_id": rec.get("contract_id"),
+        "manifest_sha256": str(rec.get("manifest_sha256") or "").upper(),
+        "reservation_id": rec.get("reservation_id"),
+        "controller_res_id": rec.get("controller_res_id"),
+        "pbs_job_id": rec.get("pbs_job_id"),
+        "job": rec.get("job"),
+        "attempt_id": rec.get("attempt_id"),
+        "command_sha256": str(rec.get("command_sha256") or "").upper(),
+        "run_dir": rec.get("run_dir"),
+        "deck_sha256": str(rec.get("deck_sha256") or "").upper(),
+        "uel_sha256": str(rec.get("uel_sha256") or "").upper(),
+        "exit_status": rec.get("exit_status"),
+        "datacheck_complete": rec.get("datacheck_complete"),
+        "remote_attempt_dat_path": rec.get("remote_attempt_dat_path"),
+        "remote_dat_path": rec.get("remote_dat_path"),
+        "dat_sha256": str(rec.get("dat_sha256") or "").upper(),
+        "exec_record_sha256": str(rec.get("exec_record_sha256") or "").upper(),
+        "dc_guard_receipt_sha256": str(rec.get("dc_guard_receipt_sha256") or "").upper(),
+        "scheduler_terminal_sha256": str(rec.get("scheduler_terminal_sha256") or "").upper(),
+        "notification_evidence_sha256": str(rec.get("notification_evidence_sha256") or "").upper(),
+        "stdout_sha256": str(rec.get("stdout_sha256") or "").upper(),
+        "submission_receipt_verified": bool(rec.get("submission_receipt_verified")),
+        "scheduler_terminal_verified": bool(rec.get("scheduler_terminal_verified")),
+        "notification_verified": bool(rec.get("notification_verified")),
+    }
+    return hashlib.sha256(json.dumps(core, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest().upper()
+
+
+def resolve_g0_profile(batch: dict) -> dict:
+    cid = str(batch.get("g0_qualification_contract") or "")
+    _req(cid in G0_PROFILES, f"Unknown or missing EXP_V5 G0 contract: {cid!r}")
+    return dict(G0_PROFILES[cid])
+
+
+def _validate_obstacle_contents(
+    obst_txt: str,
+    expected_anchor_sha: str = EXP_V5_ANCHOR_SHA,
+    *,
+    nphys: int = G0_NPHYS,
+    nnode: int = G0_NNODE,
+    mesh_sha: str = G0_MESH_SHA,
+    dlb_digest: str = G0_DLB_DIGEST,
+    conn_digest: str = G0_CONN_DIGEST,
+) -> None:
+    lines = [ln.strip() for ln in obst_txt.splitlines() if ln.strip()]
+    _req(lines and lines[0] == "A6OBSTACLE v1", "cb_obstacle_v1 header mismatch")
+    _req(f"uel_anchor={expected_anchor_sha}" in lines, "cb_obstacle_v1 uel_anchor mismatch")
+    _req(f"nphys={nphys}" in lines and f"nnode={nnode}" in lines, "cb_obstacle_v1 nphys/nnode mismatch")
+    _req(f"mesh_sha256={mesh_sha}" in lines, "cb_obstacle_v1 mesh_sha256 mismatch")
+    _req(f"d_lb_digest={dlb_digest}" in lines and f"conn_digest={conn_digest}" in lines,
+         "cb_obstacle_v1 d_lb/conn digest mismatch")
+    try:
+        i_lb0, i_lb1 = lines.index("BEGIND_LB"), lines.index("ENDOFD_LB")
+        i_c0, i_c1 = lines.index("BEGINCONN"), lines.index("ENDOFCONN")
+    except ValueError as exc:
+        raise ValueError("cb_obstacle_v1 missing BEGIND_LB/BEGINCONN delimiters") from exc
+    _req(i_lb1 - i_lb0 - 1 == nnode, f"cb_obstacle_v1 must declare {nnode} D_LB nodes")
+    _req(i_c1 - i_c0 - 1 == nphys, f"cb_obstacle_v1 must declare {nphys} CONN elements")
+
+
+def validate_g0_manifest(batch: dict, files: dict, job: dict, manifest_path: Path) -> dict:
+    prof = resolve_g0_profile(batch)
+    _req(_sha256_upper(manifest_path) == prof["manifest_sha256"],
+         f"EXP_V5 G0 manifest SHA-256 not pinned ({prof['contract_id']})")
+    _req(batch.get("adapter") == G0_ADAPTER, "EXP_V5 G0 adapter required")
+    exp_stage = prof.get("technical_stage", G0_TECHNICAL_STAGE)
+    exp_camp = prof.get("campaign_id", G0_CAMPAIGN)
+    exp_mesh = prof.get("mesh_sha256", G0_MESH_SHA)
+    exp_nphys = int(prof.get("nphys", G0_NPHYS))
+    exp_nnode = int(prof.get("nnode", G0_NNODE))
+    exp_wall_h = int(prof.get("walltime_hours", 1))
+    _req(batch.get("technical_stage") == exp_stage, "EXP_V5 G0 technical_stage mismatch")
+    _req(batch.get("campaign_id") == exp_camp, "EXP_V5 G0 campaign_id mismatch")
+    _req(batch.get("operation_id") == prof["operation"], "EXP_V5 G0 operation_id mismatch")
+    _req(batch.get("stage") == prof["stage"] and batch.get("stage_kind") == prof["stage_kind"],
+         "EXP_V5 G0 stage mismatch")
+    _req(batch.get("stage_job_name") == prof["job"], "EXP_V5 G0 stage_job_name mismatch")
+    _req(batch.get("remote_run_dir") == prof["run_dir"], "EXP_V5 G0 remote_run_dir mismatch")
+    _req(batch.get("max_submissions") == 1 and batch.get("automatic_retry") is False,
+         "EXP_V5 G0 requires one-shot execution with automatic_retry=false")
+    _req(str(batch.get("uel_sha256") or "").upper() == prof["uel_sha256"], "EXP_V5 G0 uel_sha256 mismatch")
+    _req(str(batch.get("uel_content_anchor_sha256") or "").upper() == prof["uel_anchor_sha256"],
+         "EXP_V5 G0 uel_content_anchor_sha256 mismatch")
+    _req(str(batch.get("launched_deck_sha256") or "").upper() == prof["deck_sha256"], "EXP_V5 G0 deck sha256 mismatch")
+    _req(str(batch.get("canonical_mesh_sha256") or "").upper() == exp_mesh, "EXP_V5 G0 mesh sha256 mismatch")
+    _req(int(batch.get("nphys", -1)) == exp_nphys and int(batch.get("nnode", -1)) == exp_nnode,
+         "EXP_V5 G0 nphys/nnode mismatch")
+    _req(batch.get("schema") == G0_SCHEMA and int(batch.get("marker_bytes", -1)) == G0_MARKER_BYTES,
+         "EXP_V5 G0 ABI mismatch")
+    _req(batch.get("attempt_id") == prof["attempt_id"]
+         and batch.get("auth_id") == prof["auth_id"]
+         and batch.get("reservation_id") == prof["reservation_id"],
+         "EXP_V5 G0 attempt/auth/reservation binding mismatch")
+
+    _req(job.get("id") == prof["job"] and job.get("job_kind") == prof["job_kind"]
+         and job.get("execution_mode") == prof["execution_mode"]
+         and job.get("pbs") == prof["pbs"],
+         "EXP_V5 G0 job definition mismatch")
+    _req(job.get("command") == prof["command"], "EXP_V5 G0 exact qsub command mismatch")
+    _req(job.get("cpus") == 1 and job.get("memory_gb") == 16 and job.get("walltime_hours") == exp_wall_h
+         and job.get("execution") == "single-rank serial"
+         and job.get("queue") == "entry_imfdfkmq"
+         and job.get("mpi", False) is False and job.get("smp", False) is False,
+         "EXP_V5 G0 resource limits violated")
+    _req(job.get("user_subroutine") == prof["uel_filename"]
+         and str(files.get(prof["uel_filename"], "")).upper() == prof["uel_sha256"],
+         f"EXP_V5 G0 staged UEL must match pinned {prof['uel_filename']} ({prof['uel_sha256'][:8]})")
+    _req(job.get("input") == prof["deck_filename"]
+         and str(files.get(job["input"], "")).upper() == prof["deck_sha256"], "EXP_V5 G0 staged input deck sha mismatch")
+    _req(str(files.get("job_notifications.sh", "")).upper() == G0_NOTIF_SHA,
+         "EXP_V5 G0 job_notifications.sh sha mismatch")
+    _req(str(files.get("n2_execution_guard.py", "")).upper() == G0_WATCHDOG_SHA,
+         "EXP_V5 G0 n2_execution_guard.py sha mismatch")
+    _req(str(files.get(prof["pbs"], "")).upper() == prof["pbs_sha256"],
+         "EXP_V5 G0 pinned PBS sha mismatch")
+
+    mdir = manifest_path.parent
+    for cf in G0_CONTRACT_FILES:
+        _req(cf in files, f"Missing G0 contract file in manifest.files: {cf}")
+        _req((mdir / cf).is_file(), f"Missing G0 contract file on disk: {cf}")
+    _req(_sha256_upper(mdir / "cb_exec_mode_v3.txt") == prof["cb_exec_mode_sha256"],
+         "G0 pinned cb_exec_mode_v3.txt hash mismatch")
+    _req(_sha256_upper(mdir / "cb_attempt_auth_v1.txt") == prof["cb_attempt_auth_sha256"],
+         "G0 pinned cb_attempt_auth_v1.txt hash mismatch")
+    _req(_sha256_upper(mdir / "cb_obstacle_v1.txt") == prof["obst_txt_sha256"],
+         "G0 pinned cb_obstacle_v1.txt hash mismatch")
+    for stem in ("cb_exec_mode_v3", "cb_attempt_auth_v1", "cb_obstacle_v1"):
+        _req(_sha256_upper(mdir / f"{stem}.txt") == (mdir / f"{stem}.sha256").read_text(encoding="ascii").strip().upper(),
+             f"G0 sidecar digest mismatch for {stem}")
+
+    _validate_obstacle_contents(
+        (mdir / "cb_obstacle_v1.txt").read_text(encoding="ascii"),
+        prof["uel_anchor_sha256"],
+        nphys=exp_nphys,
+        nnode=exp_nnode,
+        mesh_sha=exp_mesh,
+        dlb_digest=prof.get("d_lb_digest", G0_DLB_DIGEST),
+        conn_digest=prof.get("conn_digest", G0_CONN_DIGEST),
+    )
+    exec_txt = (mdir / "cb_exec_mode_v3.txt").read_text(encoding="ascii")
+    auth_txt = (mdir / "cb_attempt_auth_v1.txt").read_text(encoding="ascii")
+    _req(f"\njob={prof['job']}\n" in exec_txt, f"cb_exec_mode_v3 job does not match {prof['job']}")
+    _req(f"\nattempt={prof['attempt_id']}\n" in exec_txt, "cb_exec_mode_v3 attempt mismatch")
+    _req(f"\noperation={prof['operation']}\n" in exec_txt, "cb_exec_mode_v3 operation mismatch")
+    _req(f"\nuel_sha256={prof['uel_sha256']}\n" in exec_txt, "cb_exec_mode_v3 UEL sha mismatch")
+    _req(f"\nauth_id={prof['auth_id']}\n" in auth_txt and f"\njob={prof['job']}\n" in auth_txt,
+         "cb_attempt_auth_v1 job/auth mismatch")
+
+    pbs_path = mdir / prof["pbs"]
+    _req(_sha256_upper(pbs_path) == prof["pbs_sha256"], "PBS raw bytes do not match pinned SHA-256")
+    pbs_txt = pbs_path.read_text(encoding="utf-8")
+    for req_line in (
+        "#PBS -l select=1:ncpus=1:mem=16gb",
+        f"#PBS -l walltime={exp_wall_h:02d}:00:00",
+        "#PBS -q entry_imfdfkmq",
+        "#PBS -r n",
+        f'--reservation-id "{prof["reservation_id"]}"',
+        f'abaqus job={prof["job"]} input="{prof["deck_filename"]}" user="{prof["uel_filename"]}" cpus=1 memory="16 gb"',
+    ):
+        _req(req_line in pbs_txt, f"PBS missing required pinned directive/command: {req_line}")
+    return prof
+
+
+def validate_g0_preflight(batch: dict, proof: dict, dc_entry: dict, files: dict, job: dict) -> None:
+    prof = resolve_g0_profile(batch)
+    if prof["stage"] == 1:
+        _req(dc_entry.get("status") in ("BOOTSTRAP_READY", "PASS")
+             and str(dc_entry.get("input_sha256") or "").lower() == str(files[job["input"]]).lower(),
+             "EXP_V5 G0 Stage-1 datacheck input mismatch")
+    else:
+        _req(dc_entry.get("status") == "PASS"
+             and str(dc_entry.get("input_sha256") or "").lower() == str(files[job["input"]]).lower()
+             and _is_hex64(dc_entry.get("dat_sha256"))
+             and _is_hex64(dc_entry.get("receipt_sha256")),
+             "EXP_V5 G0 Stage-2 SOLVE requires completed authenticated Stage-1 DAT and terminal receipt digests")
+
+
+def record_g0_stage1_terminal_outcome(
+    data: dict,
+    root: Path,
+    manifest_path: Path,
+    pbs_job_id: str,
+    exit_status: int,
+    dat_path: Path,
+    scheduler_terminal_path: Path,
+    exec_record_path: Path,
+    notification_evidence_path: Path,
+    dc_guard_receipt_path: Path | None = None,
+    receipt_out_path: Path | None = None,
+) -> dict:
+    """G0-R10 / G0-R10A: Authenticate Stage-1 PK_EXP5_PATCH_EQ_Q1_DC terminal outcome against
+    existing production controller submission receipt (MODE1_BATCH_SUBMISSIONS.json), scheduler
+    terminal record (qstat -xf), real run-watchdog exec_record, strict n2_execution_guard
+    verify-datacheck receipt (PKG312_R2_N2_DATACHECK_RECEIPT_V1), DAT provenance, and
+    notification payload. Overwrite/replay once recorded is strictly prohibited.
+    """
+    mpath = Path(manifest_path).resolve()
+    _req(mpath.is_file(), f"Missing G0 Stage-1 manifest: {mpath}")
+    man_obj = json.loads(mpath.read_text(encoding="utf-8"))
+    dc_prof = resolve_g0_profile(man_obj)
+    _req(dc_prof["stage"] == 1, f"record_g0_stage1_terminal_outcome requires a Stage-1 DC manifest, got stage={dc_prof['stage']}")
+    existing_dc = (data.get("g0_exp5_stage1_dc") or {}).get(dc_prof["job"])
+    _req(existing_dc is None, "G0-R10: Stage-1 terminal outcome already recorded; overwrite or replay prohibited")
+
+    man_sha = _sha256_upper(mpath)
+    _req(man_sha == dc_prof["manifest_sha256"], "Executed Stage-1 manifest hash mismatch")
+    cmd_sha = str(man_obj["jobs"][0].get("command_sha256") or "").upper()
+
+    # 1. Production controller reservation & batch submission receipt binding (MODE1_BATCH_SUBMISSIONS.json)
+    res_entry = (data.get("g0_exp5_reservations") or {}).get(dc_prof["reservation_id"])
+    _req(isinstance(res_entry, dict) and str(res_entry.get("manifest_sha256") or "").upper() == man_sha,
+         f"No matching controller reservation {dc_prof['reservation_id']} for Stage-1 terminal event")
+    ctrl_res_id = str(res_entry.get("controller_res_id") or "")
+    batch_rec = (data.get("batches") or {}).get(man_sha.lower()) or (data.get("batches") or {}).get(man_sha) or {}
+    _req(isinstance(batch_rec, dict) and (batch_rec.get("reservations") or {}).get(dc_prof["job"]) == ctrl_res_id,
+         "Batch ledger reservation disagrees with G0 Stage-1 reservation")
+
+    _req(isinstance(pbs_job_id, str) and bool(re.fullmatch(r"\d+\.mmaster02", pbs_job_id)),
+         f"Invalid Stage-1 PBS job ID: {pbs_job_id!r}")
+    sub_path = Path(root) / "project_coordination" / "MODE1_BATCH_SUBMISSIONS.json"
+    _req(sub_path.is_file(), f"G0-R10: Missing production controller MODE1_BATCH_SUBMISSIONS.json at {sub_path}")
+    sub_all = json.loads(sub_path.read_text(encoding="utf-8"))
+    sub_job = ((sub_all.get(man_sha.lower()) or sub_all.get(man_sha) or {}).get(dc_prof["job"]))
+    _req(isinstance(sub_job, dict)
+         and sub_job.get("pbs_job_id") == pbs_job_id
+         and sub_job.get("reservation_id") == ctrl_res_id
+         and str(sub_job.get("command_sha256") or "").upper() == cmd_sha,
+         "G0-R10: PBS job ID / reservation / command_sha256 not bound in MODE1_BATCH_SUBMISSIONS.json")
+
+    # 2. Scheduler terminal observation binding (qstat -xf harvested JSON)
+    _req(isinstance(exit_status, int) and not isinstance(exit_status, bool) and exit_status == 0,
+         f"Stage-1 did not exit 0: {exit_status!r}")
+    _req(scheduler_terminal_path is not None, "G0-R10: scheduler_terminal_path is mandatory")
+    sched_p = Path(scheduler_terminal_path).resolve()
+    _req(sched_p.is_file(), f"Missing scheduler terminal record: {sched_p}")
+    sched_obj = json.loads(sched_p.read_text(encoding="utf-8"))
+    _req(sched_obj.get("Job_Id") == pbs_job_id or sched_obj.get("pbs_job_id") == pbs_job_id,
+         "G0-R10: scheduler terminal record Job_Id mismatch")
+    _req(sched_obj.get("job_state") == "F" and sched_obj.get("Exit_status") == 0
+         and not isinstance(sched_obj.get("Exit_status"), bool),
+         "G0-R10: scheduler terminal record not completed Exit_status=0 (job_state=F)")
+    _req(sched_obj.get("Job_Name") == dc_prof["job"] and dc_prof["run_dir"] in str(sched_obj.get("Output_Path") or sched_obj.get("run_dir") or ""),
+         "G0-R10: scheduler terminal record Job_Name / run_dir mismatch")
+    sched_sha = _sha256_upper(sched_p)
+
+    # 3. Genuine run-watchdog execution record + strict n2_execution_guard verify-datacheck receipt + DAT provenance
+    _req(exec_record_path is not None, "G0-R10: exec_record_path is mandatory")
+    ex_p = Path(exec_record_path).resolve()
+    _req(ex_p.is_file(), f"Missing watchdog exec_record: {ex_p}")
+    ex_obj = json.loads(ex_p.read_text(encoding="utf-8"))
+    _req(ex_obj.get("reservation_id") == dc_prof["reservation_id"]
+         and isinstance(ex_obj.get("returncode"), int)
+         and not isinstance(ex_obj.get("returncode"), bool)
+         and ex_obj.get("returncode") == 0
+         and ex_obj.get("solver_process_exited") is True
+         and ex_obj.get("descendants_verified_dead") is True
+         and ex_obj.get("timed_out_reason") is None
+         and pbs_job_id in str(ex_obj.get("attempt_id") or "")
+         and _is_hex64(ex_obj.get("stdout_sha256")),
+         "G0-R10A: watchdog exec_record reservation/attempt/returncode/process/stdout mismatch")
+    ex_sha = _sha256_upper(ex_p)
+
+    _req(dc_guard_receipt_path is not None, "G0-R10A: dc_guard_receipt_path (G0_EXP5_DATACHECK_RECEIPT.json) is mandatory")
+    dg_p = Path(dc_guard_receipt_path).resolve()
+    _req(dg_p.is_file(), f"G0-R10A: Missing strict verify-datacheck receipt: {dg_p}")
+    dg_obj = json.loads(dg_p.read_text(encoding="utf-8"))
+    _req(dg_obj.get("schema") == "PKG312_R2_N2_DATACHECK_RECEIPT_V1"
+         and dg_obj.get("passed") is True
+         and isinstance(dg_obj.get("dc_rc"), int)
+         and not isinstance(dg_obj.get("dc_rc"), bool)
+         and dg_obj.get("dc_rc") == 0
+         and dg_obj.get("solver_process_exited") is True
+         and dg_obj.get("timed_out_reason") is None
+         and dg_obj.get("dc_job") == dc_prof["job"]
+         and dg_obj.get("reservation_id") == dc_prof["reservation_id"]
+         and dg_obj.get("pbs_job_id") == pbs_job_id
+         and dg_obj.get("attempt_id") == ex_obj.get("attempt_id")
+         and str(dg_obj.get("manifest_sha256") or "").upper() == man_sha
+         and str(dg_obj.get("inp_sha256") or "").upper() == dc_prof["deck_sha256"]
+         and str(dg_obj.get("uel_sha256") or "").upper() == dc_prof["uel_sha256"],
+         "G0-R10A: verify-datacheck receipt schema/status/job/reservation/manifest/input/UEL mismatch")
+
+    att_id = str(dg_obj.get("attempt_id") or "")
+    att_norm = str(dg_obj.get("attempt_dir") or "").replace("\\", "/").rstrip("/")
+    att_dat_norm = str(dg_obj.get("dc_dat_path") or "").replace("\\", "/")
+    expected_att_suffix = f"{dc_prof['run_dir']}/attempts/{att_id}"
+    _req(att_norm.endswith(expected_att_suffix) and att_dat_norm == f"{att_norm}/{dc_prof['job']}.dat",
+         "G0-R10A: verify-datacheck receipt attempt_dir or dc_dat_path outside reserved attempt directory")
+    _req(str(dg_obj.get("exec_record_sha256") or "").upper() == ex_sha,
+         "G0-R10A: verify-datacheck receipt exec_record_sha256 disagrees with watchdog exec_record")
+    _req(_is_hex64(dg_obj.get("stdout_sha256"))
+         and str(dg_obj.get("stdout_sha256") or "").upper() == str(ex_obj.get("stdout_sha256") or "").upper(),
+         "G0-R10A: verify-datacheck stdout_sha256 disagrees with watchdog exec_record stdout_sha256")
+    dg_sha = _sha256_upper(dg_p)
+
+    dpath = Path(dat_path).resolve()
+    _req(dpath.is_file(), f"Missing Stage-1 DAT file: {dpath}")
+    dat_bytes = dpath.read_bytes()
+    dat_txt = dat_bytes.decode("utf-8", errors="replace")
+    _req("ANALYSIS DATACHECK COMPLETE" in dat_txt and "***ERROR" not in dat_txt,
+         "Stage-1 DAT missing ANALYSIS DATACHECK COMPLETE or contains ***ERROR")
+    _req(dc_prof["deck_heading"] in dat_txt,
+         "G0-R10: DAT file lacks authentic G0 Stage-1 heading signature (foreign/generic DAT rejected)")
+    dat_sha = hashlib.sha256(dat_bytes).hexdigest().upper()
+    _req(_is_hex64(dg_obj.get("dat_sha256")) and str(dg_obj["dat_sha256"]).upper() == dat_sha,
+         "G0-R10A: DAT digest disagrees with verify-datacheck receipt dat_sha256")
+
+    # 4. Mandatory notification payload verification
+    _req(notification_evidence_path is not None, "G0-R10: notification_evidence_path is mandatory")
+    np_path = Path(notification_evidence_path).resolve()
+    _req(np_path.is_file(), f"Missing notification evidence path: {np_path}")
+    np_bytes = np_path.read_bytes()
+    _req(len(np_bytes.strip()) > 0, "G0-R10: notification evidence file is empty")
+    np_txt = np_bytes.decode("utf-8", errors="replace")
+    _req(pbs_job_id in np_txt and dc_prof["job"] in np_txt
+         and ("COMPLETED" in np_txt or (f"{dc_prof['job']}_FINISHED" in np_txt and "[NOTIFICATION] WARNING" not in np_txt)),
+         "G0-R10: notification evidence does not bind pbs_job_id + job + COMPLETED/warning-free FINISHED terminal status")
+    notif_sha = hashlib.sha256(np_bytes).hexdigest().upper()
+
+    remote_attempt_dat_path = f"{dc_prof['run_dir']}/attempts/{att_id}/{dc_prof['job']}.dat"
+    remote_dat_path = f"{dc_prof['run_dir']}/{dc_prof['job']}.dat"
+    rec = {
+        "schema": "G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3",
+        "contract_id": dc_prof["contract_id"],
+        "manifest_sha256": man_sha,
+        "reservation_id": dc_prof["reservation_id"],
+        "controller_res_id": ctrl_res_id,
+        "pbs_job_id": pbs_job_id,
+        "job": dc_prof["job"],
+        "attempt_id": att_id,
+        "command_sha256": cmd_sha,
+        "run_dir": dc_prof["run_dir"],
+        "deck_sha256": dc_prof["deck_sha256"],
+        "uel_sha256": dc_prof["uel_sha256"],
+        "exit_status": 0,
+        "datacheck_complete": True,
+        "remote_attempt_dat_path": remote_attempt_dat_path,
+        "remote_dat_path": remote_dat_path,
+        "local_harvest_dat_path": str(dpath),
+        "dat_sha256": dat_sha,
+        "exec_record_sha256": ex_sha,
+        "dc_guard_receipt_sha256": dg_sha,
+        "scheduler_terminal_sha256": sched_sha,
+        "notification_evidence_sha256": notif_sha,
+        "stdout_sha256": str(ex_obj.get("stdout_sha256") or "").upper(),
+        "submission_receipt_verified": True,
+        "scheduler_terminal_verified": True,
+        "notification_verified": True,
+        "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+    }
+    rec["receipt_sha256"] = canonical_stage1_receipt_digest(rec)
+
+    if receipt_out_path is not None:
+        rp = Path(receipt_out_path).resolve()
+        rp.parent.mkdir(parents=True, exist_ok=True)
+        rp.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+        rec["receipt_path"] = str(rp)
+
+    data.setdefault("g0_exp5_stage1_dc", {})[dc_prof["job"]] = rec
+    return rec
+
+
+def assert_g0_dependency_ready(batch: dict, data: dict, proof: dict | None = None, root: Path | None = None) -> None:
+    prof = resolve_g0_profile(batch)
+    res_map = data.setdefault("g0_exp5_reservations", {})
+    _req(prof["reservation_id"] not in res_map,
+         f"Duplicate G0 reservation prohibited: {prof['reservation_id']}")
+    if prof["stage"] == 2:
+        pred_job = prof["predecessor_job"]
+        dc_prof = G0_PROFILES[prof["predecessor_contract_id"]]
+        dc_rec = (data.get("g0_exp5_stage1_dc") or {}).get(pred_job)
+        _req(isinstance(dc_rec, dict), f"Missing Stage-1 terminal receipt record for {pred_job}")
+        _req(dc_rec.get("contract_id") == dc_prof["contract_id"],
+             "Stage-1 receipt contract_id mismatch")
+        _req(str(dc_rec.get("manifest_sha256") or "").upper() == dc_prof["manifest_sha256"],
+             "Stage-1 receipt executed manifest hash mismatch")
+        _req(dc_rec.get("reservation_id") == dc_prof["reservation_id"],
+             "Stage-1 receipt reservation_id mismatch")
+        _req(str(dc_rec.get("deck_sha256") or "").upper() == prof["deck_sha256"]
+             and str(dc_rec.get("uel_sha256") or "").upper() == prof["uel_sha256"],
+             "Stage-1 receipt deck/UEL hash mismatch")
+        _req(isinstance(dc_rec.get("pbs_job_id"), str) and bool(re.fullmatch(r"\d+\.mmaster02", dc_rec["pbs_job_id"])),
+             "Stage-1 receipt missing valid PBS job id")
+        _req(dc_rec.get("schema") == "G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3",
+             "Stage-1 receipt schema must be G0_EXP5_STAGE1_TERMINAL_RECEIPT_V3")
+        _req(dc_rec.get("run_dir") == dc_prof["run_dir"]
+             and str(dc_rec.get("attempt_id") or "").startswith(f"{dc_prof['attempt_prefix']}{dc_rec['pbs_job_id']}"),
+             "Stage-1 receipt run_dir or attempt_id invalid")
+        _req(dc_rec.get("remote_attempt_dat_path") == f"{dc_prof['run_dir']}/attempts/{dc_rec.get('attempt_id')}/{dc_prof['job']}.dat"
+             and dc_rec.get("remote_dat_path") == f"{dc_prof['run_dir']}/{dc_prof['job']}.dat",
+             "Stage-1 receipt canonical remote DAT paths invalid")
+        _req(dc_rec.get("exit_status") == 0 and dc_rec.get("datacheck_complete") is True
+             and dc_rec.get("submission_receipt_verified") is True
+             and dc_rec.get("scheduler_terminal_verified") is True
+             and dc_rec.get("notification_verified") is True,
+             f"G0 Stage-2 SOLVE blocked until Stage-1 {pred_job} completes authenticated submission/scheduler/notification/DAT checks")
+        _req(_is_hex64(dc_rec.get("dat_sha256")) and _is_hex64(dc_rec.get("receipt_sha256"))
+             and _is_hex64(dc_rec.get("exec_record_sha256"))
+             and _is_hex64(dc_rec.get("dc_guard_receipt_sha256"))
+             and _is_hex64(dc_rec.get("scheduler_terminal_sha256"))
+             and _is_hex64(dc_rec.get("notification_evidence_sha256"))
+             and _is_hex64(dc_rec.get("stdout_sha256")),
+             "Stage-1 receipt missing execution provenance SHA-256 digests")
+        _req(str(dc_rec.get("receipt_sha256")).upper() == canonical_stage1_receipt_digest(dc_rec),
+             "Stage-1 terminal receipt failed canonical digest integrity check (forged/tampered)")
+        if root is not None:
+            sub_path = Path(root) / "project_coordination" / "MODE1_BATCH_SUBMISSIONS.json"
+            _req(sub_path.is_file(), "MODE1_BATCH_SUBMISSIONS.json missing during Stage-2 dependency check")
+            sub_all = json.loads(sub_path.read_text(encoding="utf-8"))
+            dk = dc_prof["manifest_sha256"]
+            sub_job = ((sub_all.get(dk.lower()) or sub_all.get(dk) or {}).get(pred_job))
+            _req(isinstance(sub_job, dict) and sub_job.get("pbs_job_id") == dc_rec["pbs_job_id"],
+                 "G0 Stage-2 dependency: Stage-1 receipt pbs_job_id disagrees with MODE1_BATCH_SUBMISSIONS.json")
+        if proof is not None:
+            dc_pf = (proof.get("datachecks") or {}).get(prof["job"], {})
+            _req(str(dc_pf.get("dat_sha256") or "").upper() == str(dc_rec["dat_sha256"]).upper(),
+                 "Stage-2 preflight dat_sha256 disagrees with authenticated Stage-1 terminal receipt")
+            _req(str(dc_pf.get("receipt_sha256") or "").upper() == str(dc_rec["receipt_sha256"]).upper(),
+                 "Stage-2 preflight receipt_sha256 disagrees with authenticated Stage-1 terminal receipt")
+
+
+def record_g0_reservation(data: dict, batch: dict, manifest_key: str, res_id: str) -> None:
+    prof = resolve_g0_profile(batch)
+    data.setdefault("g0_exp5_reservations", {})[prof["reservation_id"]] = {
+        "manifest_sha256": manifest_key,
+        "controller_res_id": res_id,
+        "job": prof["job"],
+        "stage": prof["stage"],
+    }
+
+
+def verify_pre_reservation_readonly(manifest_path: Path, job_id: str, root: Path) -> dict:
+    """Read-only pre-reservation validation for G0/P0 packages; creates NO reservation."""
+    mpath = manifest_path.resolve()
+    batch = json.loads(mpath.read_text(encoding="utf-8"))
+    files = batch.get("files") or {}
+    jobs = [j for j in batch.get("jobs", []) if j.get("id") == job_id]
+    _req(len(jobs) == 1, "Job missing/ambiguous in G0 manifest")
+    prof = validate_g0_manifest(batch, files, jobs[0], mpath)
+
+    lpath = Path(root) / "project_coordination" / "MODE1_EXECUTION_LEDGER.json"
+    _req(lpath.is_file(), "MODE1_EXECUTION_LEDGER.json missing for pre-reservation validation")
+    data = json.loads(lpath.read_text(encoding="utf-8"))
+
+    ctrl_res_id = f"RES-M1C3-N2-{prof['manifest_sha256'][:12]}-{prof['job']}"
+    ctrl_res_map = data.get("reservations") or {}
+    _req(ctrl_res_id not in ctrl_res_map, f"Conflicting or consumed controller reservation: {ctrl_res_id}")
+
+    sub_path = Path(root) / "project_coordination" / "MODE1_BATCH_SUBMISSIONS.json"
+    if sub_path.is_file():
+        sub_all = json.loads(sub_path.read_text(encoding="utf-8"))
+        dk = prof["manifest_sha256"]
+        existing_sub = ((sub_all.get(dk.lower()) or sub_all.get(dk) or {}).get(prof["job"]))
+        _req(existing_sub is None, f"Submission receipt already exists for {prof['job']} ({dk[:12]})")
+
+    # assert_g0_dependency_ready verifies prof['reservation_id'] is NOT in g0_exp5_reservations
+    # and, for Stage 2, authenticates the Stage-1 terminal receipt & MODE1_BATCH_SUBMISSIONS binding.
+    shadow_data = json.loads(json.dumps(data))
+    assert_g0_dependency_ready(batch, shadow_data, root=Path(root))
+    return {
+        "ok": True,
+        "mode": "pre_reservation_read_only",
+        "stage": prof["stage"],
+        "job": prof["job"],
+        "reservation_id": prof["reservation_id"],
+        "controller_reservation_id": ctrl_res_id,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verify-pre-reservation", action="store_true")
+    parser.add_argument("--verify-ps-routing", action="store_true")
+    parser.add_argument("--manifest", required=True)
+    parser.add_argument("--job", required=True)
+    parser.add_argument("--root", required=True)
+    args = parser.parse_args()
+    if args.verify_pre_reservation:
+        out = verify_pre_reservation_readonly(Path(args.manifest), args.job, Path(args.root))
+        print(json.dumps(out))
+        return 0
+    if args.verify_ps_routing:
+        mpath = Path(args.manifest).resolve()
+        batch = json.loads(mpath.read_text(encoding="utf-8"))
+        files = batch.get("files") or {}
+        jobs = [j for j in batch.get("jobs", []) if j.get("id") == args.job]
+        _req(len(jobs) == 1, "Job missing/ambiguous in G0 manifest")
+        prof = validate_g0_manifest(batch, files, jobs[0], mpath)
+        lpath = Path(args.root) / "project_coordination" / "MODE1_EXECUTION_LEDGER.json"
+        _req(lpath.is_file(), "MODE1_EXECUTION_LEDGER.json missing for G0 PS routing")
+        data = json.loads(lpath.read_text(encoding="utf-8"))
+        res_map = data.get("g0_exp5_reservations") or {}
+        rrec = res_map.get(prof["reservation_id"])
+        _req(isinstance(rrec, dict) and str(rrec.get("manifest_sha256") or "").upper() == prof["manifest_sha256"],
+             f"G0 reservation {prof['reservation_id']} not active in ledger")
+        if prof["stage"] == 2:
+            shadow = dict(data)
+            shadow["g0_exp5_reservations"] = {}
+            assert_g0_dependency_ready(batch, shadow, root=Path(args.root))
+        print(json.dumps({"ok": True, "mode": "post_reservation_active", "stage": prof["stage"], "job": prof["job"], "reservation_id": prof["reservation_id"]}))
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
