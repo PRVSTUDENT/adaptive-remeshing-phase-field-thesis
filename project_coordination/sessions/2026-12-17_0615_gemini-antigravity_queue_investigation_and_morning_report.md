@@ -24,4 +24,5 @@
 
 - `results/validation/adaptive_increment_controller_v1/QUEUE_INVESTIGATION_20261217_0615.json` (`04161C8CD6732CA98E1EE6C1BDE21A5C15D947EF15EA284FE2767310DB04D9F0`)
 - `results/validation/adaptive_increment_controller_v1/MORNING_REPORT_20261217.md` (`0F5A6B08B32C5ACE9AE5B29385A448A669E82651A8DA358C12A625751C8AAFBF`)
+- **Bridge Handoff (`HND-C22R-ADAPTINC-QINV-20261217-001`, commit `2ba89cf562095761fec8fc89ab5614a8316754d3`)**: Published via `Invoke-ChatGPTBridge.ps1` (`24,068` chars, `request_20261217_062215_HND-C22R-ADAPTINC-QINV-20261217-001.txt` SHA-256 `B3C0E51D...`, all 3 GitHub URLs verified `HTTP 200`). PAD returned a `48,138`-byte UTF-16LE clipboard echo at `40s` (`BRIDGE_RESPONSE_INVALID_TRANSPORT_JSON`); rejected fail-closed and preserved as `bridge_response.ready.consumed-20261217_062255_echo40s_utf16le_HND-C22R-ADAPTINC-QINV-20261217-001` (`5A9BFFF2...`) with `0` resends.
 - **Next Decision**: Owner chooses whether to authorize `entryq -> shortq` (or `testq`) queue-variant packages + controller whitelist update + disposition (`qdel` vs retain) of stalled `normal_imfdfkmq` jobs, OR wait in `normal_imfdfkmq`.
