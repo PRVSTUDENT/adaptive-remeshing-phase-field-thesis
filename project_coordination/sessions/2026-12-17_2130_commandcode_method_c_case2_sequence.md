@@ -64,3 +64,10 @@
 - Flank-aware fix (HND-022 approved): POS_M 31.76->0.152, H 2010->38.28, Case 2 identical, 69 tests pass.
 - Case 1 C01-C03 Exit 0 (1429967, 1429973, 1429975): hold RF2 -0.232%, -0.206%, -0.050% all PASS; max_d 0.375->0.442->0.492->0.548; RF2_end 0.925->0.955->0.984 kN; tip (0.5,0.5).
 - Commits: 4cff03496, f77733b4e, 05f90ddbd. Next: HND-023 handoff.
+
+
+## Fourth block (22:40-23:00 CET) — HND-023 APPROVE; Case 1 C04; Case 4 remesh preparation
+- HND-023 APPROVE/CONTINUE archived (commit 90f2f7f6b).
+- Case 1 C04: 1429986 DC Ex0 -> 1429987 SOLVE Ex0 (3:18); 4121 el, box 0.52-0.56/0.47-0.53, 0 ties; u2 0.007834->0.008134; max_d 0.5479->0.5524->0.6253; hold RF2 -0.041% gate PASS; heal 0; RF2_end 1.0121 kN.
+- Case 4 first remesh preparation assessment written (G2/G6 donor fails non-blocking but caveated; receiver not built).
+- Commits: 90f2f7f6b (HND-023 response), + C1 C04 & assessment commit.
