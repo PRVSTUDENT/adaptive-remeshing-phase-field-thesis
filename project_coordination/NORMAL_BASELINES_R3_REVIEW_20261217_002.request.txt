@@ -1,0 +1,37 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-NORMAL-R3-C01-20261217-002",
+    "task_id":  "NORMAL_BASELINES_R3_20261217",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch":  "exp/normal-baselines-20261217",
+    "commit_sha":  "b1b0048431b43ecd3d1aa2ba01f314a5dc8c7761",
+    "model_used":  "Codex GPT-6 (exact variant not exposed)",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "normal_baseline_resolution_and_comparison",
+                              "numerical_uncertainty":  "Whether increasing array capacity preserves C01 RF2 and maximum damage to the precision of matched authentic Abaqus outputs and whether memory remains adequate; no numerical parity has yet been measured.",
+                              "expected_numerical_result":  "One unique R3 C01 datacheck and, after an authenticated passing DC receipt, one R3 C01 solve compared with R2 job 1429893 at matching increments; stop on mismatch and withhold all benchmark runs until review.",
+                              "indicator_type":  "SYNTHETIC_TEST",
+                              "indicator_role":  "SCHEMA_PLACEHOLDER_NO_INDICATOR_USED",
+                              "causal_evidence_status":  "PLANNED"
+                          },
+    "request":  "Review the revised exact registration and packages after correcting isolated run paths to the required mode1_ prefix and adding the exact R3 source hash to the branch-local submit wrapper. Source, deck, obstacle values, physics and numerical controls are unchanged from prior approved HND-NORMAL-R3-C01-20261217-001. Validate whether its bounded C01 DC and conditional SOLVE remain suitable. Use the prior proposed matched-increment RF2 relative 1e-6 and max_d absolute 1e-7 comparison; stop on mismatch. Request exactly one json-fenced JSON response with no surrounding prose and master goal OPEN.",
+    "evidence":  {
+                     "indicator_clarification":  "SYNTHETIC_TEST is a required transport-schema placeholder; this is a real existing C01 physical case and no sizing indicator is used in the regression.",
+                     "report":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b1b0048431b43ecd3d1aa2ba01f314a5dc8c7761/project_coordination/OVERNIGHT_NORMAL_BASELINES_20261217.md",
+                     "source":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b1b0048431b43ecd3d1aa2ba01f314a5dc8c7761/models/pandey_kumar_mode1/normal_baseline_20261217/f42_mixed_uel_committed_obstacle_exp_v5_r3.for",
+                     "final_diff":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b1b0048431b43ecd3d1aa2ba01f314a5dc8c7761/models/pandey_kumar_mode1/normal_baseline_20261217/EXP_V5_R2_TO_R3_WITH_ANCHOR.diff",
+                     "dc_manifest":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b1b0048431b43ecd3d1aa2ba01f314a5dc8c7761/models/pandey_kumar_mode1/normal_baseline_20261217/regression_c2_c01/dc/M1_PK_C2_R3_C01_REG_EQ_DC_MANIFEST.json",
+                     "solve_manifest":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b1b0048431b43ecd3d1aa2ba01f314a5dc8c7761/models/pandey_kumar_mode1/normal_baseline_20261217/regression_c2_c01/solve/M1_PK_C2_R3_C01_REG_EQ_MANIFEST.json",
+                     "source_sha256":  "0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A",
+                     "dc_manifest_sha256":  "0888868D765992C88E77DE77DF7BAB507625F505F472D407D46C1CEA96E13DFE",
+                     "solve_manifest_sha256":  "7A9F8B4DF790228C3A6525D0320601FA1F8EE24450E895BAE382F54018A6DAB0",
+                     "reference":  "1429892 DC, 1429893 SOLVE, source R2 3DCE168B; original DAT and ODB available in its exact cluster attempt directory",
+                     "compile":  "gfortran 13.3.0 -O2 -c exit 0 with ABA_PARAM.INC implicit-type stub; standalone compile only",
+                     "verification":  "Offline exact manifest validation and complete controller validate_manifest PASS for both. PowerShell parser PASS for guard and submit wrappers. DC candidate staged and Invoke-Mode1Execution -VerifyOnly TECHNICAL_PREFLIGHT_PASS: bootstrap ready, active user jobs 2, login notification verified, compute delivery UNRESOLVED. No submission yet.",
+                     "missing":  "New R3 solver result, regression comparison, production baseline packages, scientific approval and authentic datacheck receipts; no new PBS submissions.",
+                     "prior_review":  "HND-NORMAL-R3-C01-20261217-001 APPROVE for predecessor commit e748ce309; matching revised review requested"
+                 }
+}
