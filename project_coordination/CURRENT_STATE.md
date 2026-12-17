@@ -1,3 +1,14 @@
+## 17 December 09:57 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): ALL 3 Hold-Equilibrated Stage-1 DATACHECKs PASS (`1429495`–`1429497 Exit_status=0`, `22s–26s`); Stage-2 SOLVE Candidate Prepared (`D865AF09...`, `2/2 PASS`; `0` Active PBS Pending `HND-010`, `master OPEN`, Model: `Gemini 4 Neon (High)`)
+
+- **Reconciled `HND-C22R-ADAPTINC-ENTRYQ-20261217-009` (`APPROVE / CONTINUE`, `A2F0B19B...`) & Deployed Stage-1 DC Candidate (`HOLD_EQ_STAGE1_LIVE_DEPLOYMENT_RECEIPT.json` `39F04A3C...`)**:
+  - Deployed exact hash-bound 3-file candidate (`exp_v5_g0_patch_trust_root.py` `FDFA52C1 -> 0DAF9265`, `preflight_package49_authorization.py` `1140ACAE -> C0587BB1`, `.agents/scripts/Invoke-GuardedSsh.ps1` `BE88368C -> 2E6617AE`), `py_compile=True`, PS1 AST `0` errors.
+  - Staged all 3 packages (`39/39` files), passed live `-VerifyOnly` on all 3 manifests, and submitted each once via `scripts/hpc/Invoke-Mode1Execution.ps1` (`STAGED_HASHES_VERIFIED_6`, `0` retries):
+    1. **`PK_C1_C00_EXP5R1_DONOR_V6_EQ_DC` (`1429495.mmaster02`, `u2_hold=0.008600 mm`)**: `shortq` on `mnode004/5`, `26s` (`cput=19s`, `272768kb`), **`Exit_status = 0` PASS** (`ANALYSIS DATACHECK COMPLETE`, `0` errors) -> sealed receipt `project_coordination/p0_c1_v6_eq_stage1_terminal_receipt.json` (`15057732...`, canonical `820081B6...`).
+    2. **`PK_C2_C00_EXP5R1_DONOR_V3_EQ_DC` (`1429496.mmaster02`, `u2_hold=0.006950 mm`)**: `shortq` on `mnode008/4`, `22s` (`cput=16s`, `273428kb`), **`Exit_status = 0` PASS** -> sealed receipt `project_coordination/p1_c2_v3_eq_stage1_terminal_receipt.json` (`FC234833...`, canonical `9C7A0F1A...`).
+    3. **`PK_C4_EXP5R1_SEVENHOLE_DONOR_V3_EQ_DC` (`1429497.mmaster02`, `u2_hold=0.006520 mm`)**: `shortq` on `mnode004/5`, `23s` (`cput=19s`, `261656kb`), **`Exit_status = 0` PASS** -> sealed receipt `project_coordination/p2_c4_v3_eq_stage1_terminal_receipt.json` (`DD1DE497...`, canonical `EFF5B364...`).
+- **Isolated 3-File Hold-Eq Stage-2 SOLVE Candidate Built & Verified (`controller_hold_eq_stage2_candidate/CANDIDATE_SUMMARY.json` `D865AF09...`, `2/2 PASS` in `0.651s`, `0` Live Edits Beyond Stage-1 Deploy)**:
+  - Registers `PK_C1_C00_EXP5R1_DONOR_V6_EQ` (`2h`), `PK_C2_C00_EXP5R1_DONOR_V3_EQ` (`2h`), and `PK_C4_EXP5R1_SEVENHOLE_DONOR_V3_EQ` (`4h`) on `entryq -> shortq` bound strictly to sealed Stage-1 receipts `1429495`–`1429497`. `0` active PBS jobs. Next: commit/push and submit `HND-C22R-ADAPTINC-ENTRYQ-20261217-010` for Stage-2 SOLVE authorization.
+
 ## 17 December 09:47 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): Offline Real-Snapshot Transfer (`1429465` -> FIX-13) Verified & Hold-Equilibrated Donor Packages (`Case 1 V6`, `Case 2 V3`, `Case 4 V3`) Built (`12/12 PASS`; `0` Live Edits, `0` New PBS Pending `HND-009`, `master OPEN`, Model: `Gemini 4 Neon (High)`)
 
 - **Reconciled `HND-C22R-ADAPTINC-ENTRYQ-20261217-008` (`APPROVE / CONTINUE`, `0C250521...`)**:
