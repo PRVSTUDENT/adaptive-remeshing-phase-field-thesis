@@ -1,0 +1,798 @@
+{
+  "schema": "CASE2_INTEGRATED_MULTICYCLE_PILOT_AND_C01_PKG_V1",
+  "live_controller_modified": false,
+  "new_pbs_submitted": 0,
+  "driver_crossover_clarification": {
+    "native_abaqus_miseseri_evidence": {
+      "job_id": "1423235.mmaster02",
+      "telemetry_relpath": "results/validation/f1730_case2_recovery_evidence/f1730_case2_recovery_telemetry.json",
+      "telemetry_sha256": "CF1299BADB90B98694DC61D6583FB594E9F41B745C13709A2BE59D5B743A99B9",
+      "miseseri_max": 1357.8486328125,
+      "contrast_damaged_vs_bulk": 12.67212298204583,
+      "contrast_boundary_ligament_vs_bulk": 8.495970619361495,
+      "distinction_note": "Native Abaqus MISESERI is only produced by Abaqus *ELEMENT OUTPUT MISESERI on linear/recovery steps; offline Python Track A/B uses an explicit offline ZZ-style recovered Mises error proxy when max_d < 0.50 and never labels proxy values as native Abaqus MISESERI."
+    },
+    "branch_rule": "max_d < 0.50 -> RECOVERED_STRESS_FALLBACK; max_d >= 0.50 -> DAMAGE_ENVELOPE (F1852)"
+  },
+  "track_a_1429595_inc190_causal_cycle1": {
+    "donor_meta": {
+      "source_job_id": "1429595.mmaster02",
+      "causal_prefix_step": 1,
+      "causal_prefix_inc": 190,
+      "causal_prefix_t": 0.3799999952316284,
+      "held_out_future_t_range": [
+        0.382,
+        1.0
+      ],
+      "source_inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/PK_C2_C00_EXP5R2_DONOR_V4.inp",
+      "source_inp_sha256": "67E4331A5073C9F6A229D50755FB95E6F2F43394301F535FFE5120F4151A41A2",
+      "odb_extract_sha256": "35936206619C75751043145E503B71A8B9C5AFB6586259107C399FCFFDAE7CC2",
+      "dat_sha256": "919DD3FAE51950E5FF0B19DC657656173064DFC298B79C37A7D34CA71F16EDCB",
+      "u2_mm": 0.0055014286,
+      "dat_rp_rf2_kN": 0.59005453,
+      "discrete_rf2_top_kN": 0.5900127863060287,
+      "discrete_rf2_bot_kN": -0.5900270540356872,
+      "donor_max_d": 0.30448127,
+      "donor_max_H": 0.3373525142669678,
+      "donor_e_elastic_kNmm": 0.001622846618888378,
+      "donor_e_fracture_kNmm": 5.448025293844554e-05
+    },
+    "selector": {
+      "branch": "RECOVERED_STRESS_FALLBACK_OFFLINE_ZZ_PROXY",
+      "max_d_at_eval": 0.30448127,
+      "threshold_d": 0.5,
+      "zz_max_proxy": 0.017628626059056542,
+      "zz_median_proxy": 4.85396605517103e-05,
+      "marked_count": 118
+    },
+    "driver_branch": "RECOVERED_STRESS_FALLBACK_OFFLINE_ZZ_PROXY",
+    "continuum_cert_status": "CERTIFIED",
+    "certified_area_fraction": 1.0,
+    "arc_snapback": {
+      "snapped_node_count": 31,
+      "rejected_jacobian_count": 0,
+      "min_q4_jacobian": 2.1816061694173567e-06,
+      "min_t3_area": 2.6859836264381265e-05,
+      "circle_checks": [
+        {
+          "cx": 0.65,
+          "cy": 0.65,
+          "nominal_r": 0.1,
+          "fit_r": 0.09999999717370803,
+          "min_receiver_node_r": 0.09999996871859511,
+          "hole_interior_untouched": true
+        }
+      ],
+      "snapped_nodes_sample": [
+        {
+          "nid": 3019,
+          "chord_r": 0.0994869535988605,
+          "snapped_r": 0.09999999717370803,
+          "shift_mm": 0.0005130435748475208
+        },
+        {
+          "nid": 3031,
+          "chord_r": 0.09948691573872281,
+          "snapped_r": 0.099999997173708,
+          "shift_mm": 0.0005130814349851871
+        },
+        {
+          "nid": 3040,
+          "chord_r": 0.09948691415493506,
+          "snapped_r": 0.09999999717370804,
+          "shift_mm": 0.0005130830187729781
+        },
+        {
+          "nid": 3047,
+          "chord_r": 0.09948692880331107,
+          "snapped_r": 0.099999997173708,
+          "shift_mm": 0.0005130683703969326
+        },
+        {
+          "nid": 3057,
+          "chord_r": 0.09948693318743608,
+          "snapped_r": 0.09999999717370797,
+          "shift_mm": 0.0005130639862718933
+        }
+      ]
+    },
+    "pre_reeq_posm_lifted": 6305,
+    "receiver_elems": 3260,
+    "receiver_nodes": 3439,
+    "hanging_ties": 105,
+    "single_pass": {
+      "converged": true,
+      "admissible": false,
+      "reasons": [
+        "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+8.4178%"
+      ],
+      "iters": 2,
+      "rf2_kN": 0.5829743062523776,
+      "rf2_pct_vs_donor": -1.192936867981777,
+      "e_el_pct_vs_donor": -1.18624014884073,
+      "e_fr_pct_vs_donor": 8.417751104053005,
+      "max_d": 0.4076374782694846,
+      "d_healing_viol": 0,
+      "h_healing_viol": 0,
+      "kkt_res": 6.776263578034403e-21
+    },
+    "coupled": {
+      "converged": true,
+      "admissible": false,
+      "reasons": [
+        "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+27.7304%"
+      ],
+      "iters": 14,
+      "rf2_kN": 0.5793406761084932,
+      "rf2_pct_vs_donor": -1.8087930372410828,
+      "e_el_pct_vs_donor": -1.8021380581883548,
+      "e_fr_pct_vs_donor": 27.730366740683095,
+      "max_d": 0.6019708938556771,
+      "d_healing_viol": 0,
+      "h_healing_viol": 0,
+      "kkt_res": 1.8192536583741352e-09
+    },
+    "abaqus_cycle1_packages": {
+      "dc": {
+        "key": "P1_CASE2_C01_EARLY_U0055_R2",
+        "stage": 1,
+        "stage_kind": "HOLD_DATACHECK",
+        "technical_stage": "C1-2",
+        "campaign_id": "CROSSBENCH_EXP_V5_R2_P1_CASE2_C01_EARLY_U0055",
+        "trust_const": "LANE_B_P1_CASE2_C01_EARLY_U0055_R2_ENTRYQ_DC_CONTRACT_ID",
+        "contract_id": "PK_C2_C01_EXP5R2_EARLY_U0055_EQ_DC_EXACT_BINDING_V1",
+        "job_id": "PK_C2_C01_EXP5R2_EARLY_U0055_EQ_DC",
+        "operation_id": "CROSSBENCH_EXP_V5_R2_P1_C2_C01_EARLY_U0055_DC",
+        "attempt_id": "pk_c2_c01_exp5r2_early_u0055_eq_dc-0001",
+        "auth_id": "PK_C2_C01_EXP5R2_EARLY_U0055_EQ_DC-AUTH-0001",
+        "reservation_id": "RES-PK_C2_C01_EXP5R2_EARLY_U0055_EQ_DC-0001",
+        "attempt_prefix": "pk_c2_c01_exp5r2_early_u0055_eq_dc_",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c2_c01_exp5r2_early_u0055_entryq_dc",
+        "pbs": "submit_PK_C2_C01_EXP5R2_EARLY_U0055_EQ_DC.pbs",
+        "pbs_sha256": "0AE189A263F706FFE5A2A7ABEAC6968C298F24691B25D015FEA9F4D02EAA1BB9",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_c2_c01_exp5r2_early_u0055_entryq_dc/submit_PK_C2_C01_EXP5R2_EARLY_U0055_EQ_DC.pbs\"",
+        "cb_exec_mode_sha256": "CFF7414DCEC37E1CC384362756B6BA68566F05F34DB81245C8D657645FF60518",
+        "cb_attempt_auth_sha256": "F340BB83AAB9CBF9CB88D2D8860B714C190B06482B46BA8F59F37D91D6090888",
+        "uel_filename": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+        "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+        "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+        "deck_filename": "PK_C2_C01_EXP5R2_EARLY_U0055.inp",
+        "deck_sha256_upper": "7A4336F07FCC95B2499FA1C2DAE93C09E0698D2396E1F4479058CE41DB19D96A",
+        "deck_heading": "EXP_V5_R2 Method C PK_C2_C01_EXP5R2_EARLY_U0055",
+        "mesh_sha256": "A302432ECAA8F8CA432F840DDC3C7382FA60E83B2FE590F8321DD58E87C86E15",
+        "d_lb_digest": "FA5DE1ED8ADDDA05",
+        "conn_digest": "4A5E86BAEAFFE62D",
+        "nphys": 3260,
+        "nnode": 3439,
+        "walltime_hours": 1,
+        "obst_txt_sha256": "5A00AA297AE14200470AE23F7A326655613F53B20A339A5F02577A398D6F5F1C",
+        "manifest_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c01_exp5_r2_early_u0055_entryq/dc/M1_PK_C2_C01_EXP5R2_EARLY_U0055_EQ_DC_MANIFEST.json",
+        "manifest_sha256": "8DD394E6D7E342ACC7B31BD05B8F2BA9211C7FF1B6A336A951878C05D49E36ED",
+        "ssh_guard_var": "$isLaneBC2C01EarlyU0055DcUpload",
+        "u2_hold_mm": 0.0055014286,
+        "step2_target_u2_mm": 0.0085,
+        "n_quads": 3183,
+        "n_tris": 77,
+        "n_hanging_ties": 105
+      },
+      "solve": {
+        "key": "P1_CASE2_C01_EARLY_U0055_R2",
+        "stage": 2,
+        "stage_kind": "NONMATCHING_TRANSFER_SOLVE",
+        "technical_stage": "C1-2",
+        "campaign_id": "CROSSBENCH_EXP_V5_R2_P1_CASE2_C01_EARLY_U0055",
+        "trust_const": "LANE_B_P1_CASE2_C01_EARLY_U0055_R2_ENTRYQ_SOLVE_CONTRACT_ID",
+        "contract_id": "PK_C2_C01_EXP5R2_EARLY_U0055_EQ_EXACT_BINDING_V1",
+        "job_id": "PK_C2_C01_EXP5R2_EARLY_U0055_EQ",
+        "operation_id": "CROSSBENCH_EXP_V5_R2_P1_C2_C01_EARLY_U0055_SOLVE",
+        "attempt_id": "pk_c2_c01_exp5r2_early_u0055_eq-0001",
+        "auth_id": "PK_C2_C01_EXP5R2_EARLY_U0055_EQ-AUTH-0001",
+        "reservation_id": "RES-PK_C2_C01_EXP5R2_EARLY_U0055_EQ-0001",
+        "attempt_prefix": "pk_c2_c01_exp5r2_early_u0055_eq_",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c2_c01_exp5r2_early_u0055_entryq_solve",
+        "pbs": "submit_PK_C2_C01_EXP5R2_EARLY_U0055_EQ.pbs",
+        "pbs_sha256": "3790A1DFCD78B205DB5EB10AF8DD05F4282E39808B1E02AA43199629AC4D1091",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_c2_c01_exp5r2_early_u0055_entryq_solve/submit_PK_C2_C01_EXP5R2_EARLY_U0055_EQ.pbs\"",
+        "cb_exec_mode_sha256": "CD5C7673477893DE8C81B989BFDDBDF5790F55C1CFCD51D9F3ECD700B5323104",
+        "cb_attempt_auth_sha256": "9BC07563CF3A6C8F5D167A652A58988CF582DE04283EBBA01AEE1D5D5CCC7BDC",
+        "uel_filename": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+        "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+        "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+        "deck_filename": "PK_C2_C01_EXP5R2_EARLY_U0055.inp",
+        "deck_sha256_upper": "7A4336F07FCC95B2499FA1C2DAE93C09E0698D2396E1F4479058CE41DB19D96A",
+        "deck_heading": "EXP_V5_R2 Method C PK_C2_C01_EXP5R2_EARLY_U0055",
+        "mesh_sha256": "A302432ECAA8F8CA432F840DDC3C7382FA60E83B2FE590F8321DD58E87C86E15",
+        "d_lb_digest": "FA5DE1ED8ADDDA05",
+        "conn_digest": "4A5E86BAEAFFE62D",
+        "nphys": 3260,
+        "nnode": 3439,
+        "walltime_hours": 4,
+        "obst_txt_sha256": "5A00AA297AE14200470AE23F7A326655613F53B20A339A5F02577A398D6F5F1C",
+        "manifest_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c01_exp5_r2_early_u0055_entryq/solve/M1_PK_C2_C01_EXP5R2_EARLY_U0055_EQ_MANIFEST.json",
+        "manifest_sha256": "AB061E7C7EC176B6F60299E550C4A8BE6B0E15E8A185227D5166BA908FE0ED3F",
+        "ssh_guard_var": "$isLaneBC2C01EarlyU0055SolveUpload",
+        "u2_hold_mm": 0.0055014286,
+        "step2_target_u2_mm": 0.0085,
+        "n_quads": 3183,
+        "n_tris": 77,
+        "n_hanging_ties": 105
+      }
+    }
+  },
+  "track_b_offline_multicycle_forward_propagation": {
+    "coarse_reference_curve": [
+      {
+        "u2_mm": 0.002,
+        "rf2_kN": 0.22656230562482332,
+        "max_d": 0.03597280697946051,
+        "e_fr_kNmm": 9.124794449676371e-07,
+        "n_elems": 2906,
+        "censored": false
+      },
+      {
+        "u2_mm": 0.004,
+        "rf2_kN": 0.44230276302132077,
+        "max_d": 0.15052707929844408,
+        "e_fr_kNmm": 1.484268970022853e-05,
+        "n_elems": 2906,
+        "censored": false
+      },
+      {
+        "u2_mm": 0.005,
+        "rf2_kN": 0.5424165830206453,
+        "max_d": 0.24534459939702316,
+        "e_fr_kNmm": 3.688260271222769e-05,
+        "n_elems": 2906,
+        "censored": false
+      },
+      {
+        "u2_mm": 0.0055,
+        "rf2_kN": 0.5897343008963811,
+        "max_d": 0.3057894352747103,
+        "e_fr_kNmm": 5.472431377247776e-05,
+        "n_elems": 2906,
+        "censored": false
+      },
+      {
+        "u2_mm": 0.0058,
+        "rf2_kN": 0.6170643364496964,
+        "max_d": 0.34767762922305556,
+        "e_fr_kNmm": 6.837921072544011e-05,
+        "n_elems": 2906,
+        "censored": false
+      },
+      {
+        "u2_mm": 0.00595,
+        "rf2_kN": 0.6303942441393736,
+        "max_d": 0.3705656172878864,
+        "e_fr_kNmm": 7.618964960710839e-05,
+        "n_elems": 2906,
+        "censored": false
+      },
+      {
+        "u2_mm": 0.0061,
+        "rf2_kN": 0.6434811510033988,
+        "max_d": 0.39496358245261237,
+        "e_fr_kNmm": 8.473565467249061e-05,
+        "n_elems": 2906,
+        "censored": false
+      },
+      {
+        "u2_mm": 0.0063,
+        "rf2_kN": 0.6605175969492545,
+        "max_d": 0.43036402867550294,
+        "e_fr_kNmm": 9.741200931577979e-05,
+        "n_elems": 2906,
+        "censored": false
+      },
+      {
+        "u2_mm": 0.00655,
+        "rf2_kN": 0.681058818550176,
+        "max_d": 0.4807056651299768,
+        "e_fr_kNmm": 0.00011566734727056147,
+        "n_elems": 2906,
+        "censored": false
+      },
+      {
+        "u2_mm": 0.00685,
+        "rf2_kN": 0.7043212670915794,
+        "max_d": 0.5551613231760619,
+        "e_fr_kNmm": 0.00014214055709698754,
+        "n_elems": 2906,
+        "censored": false
+      },
+      {
+        "u2_mm": 0.00715,
+        "rf2_kN": 0.7249145141182004,
+        "max_d": 0.6699013558798245,
+        "e_fr_kNmm": 0.0001775755307640564,
+        "n_elems": 2906,
+        "censored": false
+      },
+      {
+        "u2_mm": 0.0074,
+        "rf2_kN": 0.6497946641356598,
+        "max_d": 0.9936292148508258,
+        "e_fr_kNmm": 0.000459091740591973,
+        "n_elems": 2906,
+        "censored": false
+      }
+    ],
+    "adaptive_multicycle_curve": [
+      {
+        "phase": "LOAD_ADVANCE",
+        "remesh_cycle": 0,
+        "u2_mm": 0.002,
+        "rf2_kN": 0.22656230562482332,
+        "max_d": 0.03597280697946051,
+        "e_fr_kNmm": 9.124794449676371e-07,
+        "n_elems": 2906,
+        "driver_branch": "RECOVERED_STRESS_FALLBACK_OFFLINE_ZZ_PROXY",
+        "tip": {
+          "max_d": 0.03597280697946051,
+          "n_nodes_ge_thr": 0,
+          "tip_x": 0.5,
+          "tip_y": 0.4990000129,
+          "dist_to_hole_rim_mm": 0.1128403065779604
+        }
+      },
+      {
+        "phase": "LOAD_ADVANCE",
+        "remesh_cycle": 0,
+        "u2_mm": 0.004,
+        "rf2_kN": 0.44230276302132077,
+        "max_d": 0.15052707929844408,
+        "e_fr_kNmm": 1.484268970022853e-05,
+        "n_elems": 2906,
+        "driver_branch": "RECOVERED_STRESS_FALLBACK_OFFLINE_ZZ_PROXY",
+        "tip": {
+          "max_d": 0.15052707929844408,
+          "n_nodes_ge_thr": 0,
+          "tip_x": 0.5,
+          "tip_y": 0.4990000129,
+          "dist_to_hole_rim_mm": 0.1128403065779604
+        }
+      },
+      {
+        "phase": "LOAD_ADVANCE",
+        "remesh_cycle": 0,
+        "u2_mm": 0.005,
+        "rf2_kN": 0.5424165830206453,
+        "max_d": 0.24534459939702316,
+        "e_fr_kNmm": 3.688260271222769e-05,
+        "n_elems": 2906,
+        "driver_branch": "RECOVERED_STRESS_FALLBACK_OFFLINE_ZZ_PROXY",
+        "tip": {
+          "max_d": 0.24534459939702316,
+          "n_nodes_ge_thr": 0,
+          "tip_x": 0.5,
+          "tip_y": 0.4990000129,
+          "dist_to_hole_rim_mm": 0.1128403065779604
+        }
+      },
+      {
+        "phase": "LOAD_ADVANCE",
+        "remesh_cycle": 0,
+        "u2_mm": 0.0055,
+        "rf2_kN": 0.5897343008963811,
+        "max_d": 0.3057894352747103,
+        "e_fr_kNmm": 5.472431377247776e-05,
+        "n_elems": 2906,
+        "driver_branch": "RECOVERED_STRESS_FALLBACK_OFFLINE_ZZ_PROXY",
+        "tip": {
+          "max_d": 0.3057894352747103,
+          "n_nodes_ge_thr": 0,
+          "tip_x": 0.5,
+          "tip_y": 0.4990000129,
+          "dist_to_hole_rim_mm": 0.1128403065779604
+        }
+      },
+      {
+        "phase": "REMESH_CYCLE_1_POST_REEQ",
+        "remesh_cycle": 1,
+        "u2_mm": 0.0055,
+        "rf2_kN": 0.57919043038422,
+        "max_d": 0.6022575393254804,
+        "e_fr_kNmm": 6.958991620342052e-05,
+        "n_elems": 3260,
+        "driver_branch": "DAMAGE_ENVELOPE",
+        "tip": {
+          "max_d": 0.6022575393254804,
+          "n_nodes_ge_thr": 3,
+          "tip_closest_hole_xy": [
+            0.5,
+            0.5009999871
+          ],
+          "tip_max_x_xy": [
+            0.5,
+            0.5009999871
+          ],
+          "dist_to_hole_rim_mm": 0.11142611911540201
+        }
+      },
+      {
+        "phase": "LOAD_ADVANCE",
+        "remesh_cycle": 1,
+        "u2_mm": 0.0058,
+        "rf2_kN": 0.6054784239790894,
+        "max_d": 0.7179144486723453,
+        "e_fr_kNmm": 8.483082283586582e-05,
+        "n_elems": 3260,
+        "driver_branch": "DAMAGE_ENVELOPE",
+        "tip": {
+          "max_d": 0.7179144486723453,
+          "n_nodes_ge_thr": 3,
+          "tip_closest_hole_xy": [
+            0.5,
+            0.5009999871
+          ],
+          "tip_max_x_xy": [
+            0.5,
+            0.5009999871
+          ],
+          "dist_to_hole_rim_mm": 0.11142611911540201
+        }
+      },
+      {
+        "phase": "REMESH_CYCLE_2_POST_REEQ",
+        "remesh_cycle": 2,
+        "u2_mm": 0.0058,
+        "rf2_kN": 0.6050428105629964,
+        "max_d": 0.7199167143452788,
+        "e_fr_kNmm": 8.557586080889603e-05,
+        "n_elems": 3392,
+        "driver_branch": "DAMAGE_ENVELOPE",
+        "tip": {
+          "max_d": 0.7199167143452788,
+          "n_nodes_ge_thr": 3,
+          "tip_closest_hole_xy": [
+            0.5,
+            0.5009999871
+          ],
+          "tip_max_x_xy": [
+            0.5,
+            0.5009999871
+          ],
+          "dist_to_hole_rim_mm": 0.11142611911540201
+        }
+      },
+      {
+        "phase": "LOAD_ADVANCE",
+        "remesh_cycle": 2,
+        "u2_mm": 0.00586,
+        "rf2_kN": 0.6090678494827682,
+        "max_d": 0.7940323370450759,
+        "e_fr_kNmm": 9.209590578163453e-05,
+        "n_elems": 3392,
+        "driver_branch": "DAMAGE_ENVELOPE",
+        "tip": {
+          "max_d": 0.7940323370450759,
+          "n_nodes_ge_thr": 3,
+          "tip_closest_hole_xy": [
+            0.5,
+            0.5009999871
+          ],
+          "tip_max_x_xy": [
+            0.5,
+            0.5009999871
+          ],
+          "dist_to_hole_rim_mm": 0.11142611911540201
+        }
+      },
+      {
+        "phase": "LOAD_ADVANCE",
+        "remesh_cycle": 2,
+        "u2_mm": 0.00592,
+        "rf2_kN": 0.566088824003735,
+        "max_d": 1.0,
+        "e_fr_kNmm": 0.00020993825576445135,
+        "n_elems": 3392,
+        "driver_branch": "DAMAGE_ENVELOPE",
+        "tip": {
+          "max_d": 1.0,
+          "n_nodes_ge_thr": 14,
+          "tip_closest_hole_xy": [
+            0.5365353227,
+            0.5041940808
+          ],
+          "tip_max_x_xy": [
+            0.5365353227,
+            0.5041940808
+          ],
+          "dist_to_hole_rim_mm": 0.08475280530630663
+        }
+      }
+    ],
+    "cycles": [
+      {
+        "cycle": 1,
+        "u2_mm": 0.0055,
+        "allowed_max_level": 1,
+        "selector": {
+          "branch": "RECOVERED_STRESS_FALLBACK_OFFLINE_ZZ_PROXY",
+          "max_d_at_eval": 0.3057894352747103,
+          "threshold_d": 0.5,
+          "zz_max_proxy": 0.01761483118843198,
+          "zz_median_proxy": 4.852802711279147e-05,
+          "marked_count": 118,
+          "base_marked_cumulative": 118,
+          "base_marked_added": 118
+        },
+        "driver_branch_before": "RECOVERED_STRESS_FALLBACK_OFFLINE_ZZ_PROXY",
+        "driver_branch_after": "DAMAGE_ENVELOPE",
+        "crossover_0p50_occurred": true,
+        "donor_elems": 2906,
+        "receiver_elems": 3260,
+        "receiver_quads": 3183,
+        "receiver_tris": 77,
+        "hanging_ties": 105,
+        "continuum_cert": "CERTIFIED",
+        "certified_area_fraction": 1.0,
+        "arc_snapback": {
+          "snapped_node_count": 31,
+          "rejected_jacobian_count": 0,
+          "min_q4_jacobian": 2.1816061694173567e-06,
+          "min_t3_area": 2.6859836264381265e-05,
+          "circle_checks": [
+            {
+              "cx": 0.65,
+              "cy": 0.65,
+              "nominal_r": 0.1,
+              "fit_r": 0.09999999717370803,
+              "min_receiver_node_r": 0.09999996871859511,
+              "hole_interior_untouched": true
+            }
+          ],
+          "snapped_nodes_sample": [
+            {
+              "nid": 3019,
+              "chord_r": 0.0994869535988605,
+              "snapped_r": 0.09999999717370803,
+              "shift_mm": 0.0005130435748475208
+            },
+            {
+              "nid": 3031,
+              "chord_r": 0.09948691573872281,
+              "snapped_r": 0.099999997173708,
+              "shift_mm": 0.0005130814349851871
+            },
+            {
+              "nid": 3040,
+              "chord_r": 0.09948691415493506,
+              "snapped_r": 0.09999999717370804,
+              "shift_mm": 0.0005130830187729781
+            },
+            {
+              "nid": 3047,
+              "chord_r": 0.09948692880331107,
+              "snapped_r": 0.099999997173708,
+              "shift_mm": 0.0005130683703969326
+            },
+            {
+              "nid": 3057,
+              "chord_r": 0.09948693318743608,
+              "snapped_r": 0.09999999717370797,
+              "shift_mm": 0.0005130639862718933
+            }
+          ]
+        },
+        "pre_reeq_posm_lifted": 956,
+        "donor_metrics": {
+          "rf2_kN": 0.5897343008963811,
+          "max_d": 0.3057894352747103,
+          "e_el_kNmm": 0.0016217693274649199,
+          "e_fr_kNmm": 5.472431377247776e-05,
+          "tip": {
+            "max_d": 0.3057894352747103,
+            "n_nodes_ge_thr": 0,
+            "tip_x": 0.5,
+            "tip_y": 0.4990000129,
+            "dist_to_hole_rim_mm": 0.1128403065779604
+          }
+        },
+        "single_pass": {
+          "converged": true,
+          "admissible": false,
+          "reasons": [
+            "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+8.1070%"
+          ],
+          "iters": 2,
+          "rf2_kN": 0.5827894723784424,
+          "rf2_pct_vs_donor": -1.1776199056732497,
+          "e_el_pct_vs_donor": -1.1776199056636296,
+          "e_fr_pct_vs_donor": 8.106964562437483,
+          "max_d": 0.40857607869825324,
+          "d_healing_viol": 0,
+          "h_healing_viol": 0,
+          "kkt_res": 6.776263578034403e-21
+        },
+        "coupled": {
+          "converged": true,
+          "admissible": false,
+          "reasons": [
+            "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+27.1645%"
+          ],
+          "iters": 14,
+          "rf2_kN": 0.57919043038422,
+          "rf2_pct_vs_donor": -1.787901856163816,
+          "e_el_pct_vs_donor": -1.7879018561591842,
+          "e_fr_pct_vs_donor": 27.164529632565344,
+          "max_d": 0.6022575393254804,
+          "d_healing_viol": 0,
+          "h_healing_viol": 0,
+          "kkt_res": 1.8083147833411646e-09
+        },
+        "post_tip": {
+          "max_d": 0.6022575393254804,
+          "n_nodes_ge_thr": 3,
+          "tip_closest_hole_xy": [
+            0.5,
+            0.5009999871
+          ],
+          "tip_max_x_xy": [
+            0.5,
+            0.5009999871
+          ],
+          "dist_to_hole_rim_mm": 0.11142611911540201
+        }
+      },
+      {
+        "cycle": 2,
+        "u2_mm": 0.0058,
+        "allowed_max_level": 1,
+        "selector": {
+          "branch": "DAMAGE_ENVELOPE",
+          "max_d_at_eval": 0.7179144486723453,
+          "threshold_d": 0.5,
+          "marked_count": 0,
+          "base_marked_cumulative": 162,
+          "base_marked_added": 44
+        },
+        "driver_branch_before": "DAMAGE_ENVELOPE",
+        "driver_branch_after": "DAMAGE_ENVELOPE",
+        "crossover_0p50_occurred": false,
+        "donor_elems": 3260,
+        "receiver_elems": 3392,
+        "receiver_quads": 3312,
+        "receiver_tris": 80,
+        "hanging_ties": 106,
+        "continuum_cert": "CERTIFIED",
+        "certified_area_fraction": 1.0,
+        "arc_snapback": {
+          "snapped_node_count": 31,
+          "rejected_jacobian_count": 0,
+          "min_q4_jacobian": 2.1816061694173567e-06,
+          "min_t3_area": 1.6542765621796462e-05,
+          "circle_checks": [
+            {
+              "cx": 0.65,
+              "cy": 0.65,
+              "nominal_r": 0.1,
+              "fit_r": 0.09999999717370803,
+              "min_receiver_node_r": 0.09999996871859511,
+              "hole_interior_untouched": true
+            }
+          ],
+          "snapped_nodes_sample": [
+            {
+              "nid": 3022,
+              "chord_r": 0.0994869535988605,
+              "snapped_r": 0.09999999717370803,
+              "shift_mm": 0.0005130435748475208
+            },
+            {
+              "nid": 3034,
+              "chord_r": 0.09948691573872281,
+              "snapped_r": 0.099999997173708,
+              "shift_mm": 0.0005130814349851871
+            },
+            {
+              "nid": 3052,
+              "chord_r": 0.09948691415493506,
+              "snapped_r": 0.09999999717370804,
+              "shift_mm": 0.0005130830187729781
+            },
+            {
+              "nid": 3059,
+              "chord_r": 0.09948692880331107,
+              "snapped_r": 0.099999997173708,
+              "shift_mm": 0.0005130683703969326
+            },
+            {
+              "nid": 3069,
+              "chord_r": 0.09948693318743608,
+              "snapped_r": 0.09999999717370797,
+              "shift_mm": 0.0005130639862718933
+            }
+          ]
+        },
+        "pre_reeq_posm_lifted": 1475,
+        "donor_metrics": {
+          "rf2_kN": 0.6054784239790894,
+          "max_d": 0.7179144486723453,
+          "e_el_kNmm": 0.0017558874295392818,
+          "e_fr_kNmm": 8.483082283586582e-05,
+          "tip": {
+            "max_d": 0.7179144486723453,
+            "n_nodes_ge_thr": 3,
+            "tip_closest_hole_xy": [
+              0.5,
+              0.5009999871
+            ],
+            "tip_max_x_xy": [
+              0.5,
+              0.5009999871
+            ],
+            "dist_to_hole_rim_mm": 0.11142611911540201
+          }
+        },
+        "single_pass": {
+          "converged": true,
+          "admissible": true,
+          "reasons": [],
+          "iters": 2,
+          "rf2_kN": 0.6052186326631398,
+          "rf2_pct_vs_donor": -0.04290678340645968,
+          "e_el_pct_vs_donor": -0.042906783407376865,
+          "e_fr_pct_vs_donor": 0.2651617299632914,
+          "max_d": 0.7179862738558488,
+          "d_healing_viol": 0,
+          "h_healing_viol": 0,
+          "kkt_res": 2.0328790734103208e-20
+        },
+        "coupled": {
+          "converged": true,
+          "admissible": true,
+          "reasons": [],
+          "iters": 9,
+          "rf2_kN": 0.6050428105629964,
+          "rf2_pct_vs_donor": -0.07194532436518976,
+          "e_el_pct_vs_donor": -0.0719453243637379,
+          "e_fr_pct_vs_donor": 0.8782632870032802,
+          "max_d": 0.7199167143452788,
+          "d_healing_viol": 0,
+          "h_healing_viol": 0,
+          "kkt_res": 4.00835765104648e-09
+        },
+        "post_tip": {
+          "max_d": 0.7199167143452788,
+          "n_nodes_ge_thr": 3,
+          "tip_closest_hole_xy": [
+            0.5,
+            0.5009999871
+          ],
+          "tip_max_x_xy": [
+            0.5,
+            0.5009999871
+          ],
+          "dist_to_hole_rim_mm": 0.11142611911540201
+        }
+      }
+    ],
+    "final_state_summary": {
+      "u2_mm": 0.00592,
+      "remesh_cycles_completed": 2,
+      "rf2_kN": 0.566088824003735,
+      "max_d": 1.0,
+      "e_fr_kNmm": 0.00020993825576445135,
+      "n_elems": 3392,
+      "tip": {
+        "max_d": 1.0,
+        "n_nodes_ge_thr": 14,
+        "tip_closest_hole_xy": [
+          0.5365353227,
+          0.5041940808
+        ],
+        "tip_max_x_xy": [
+          0.5365353227,
+          0.5041940808
+        ],
+        "dist_to_hole_rim_mm": 0.08475280530630663
+      }
+    }
+  },
+  "figure": {
+    "relpath": "results/validation/adaptive_increment_controller_v1/figures/fig_case2_integrated_multicycle_pilot.png",
+    "sha256": "05535E590F730E823FE6266D6AE66B01043961B7A32B5294EC3644C00055E016"
+  }
+}
