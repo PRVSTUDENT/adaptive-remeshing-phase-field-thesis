@@ -1,0 +1,40 @@
+{
+  "outer_envelope": {
+    "bridge_handoff_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-012",
+    "status": "OK",
+    "copied_at": "2026-12-17T11:34:21.881Z",
+    "response_chars": 2313
+  },
+  "archive_source": "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\archive\\response_20261217_123344_HND-C22R-ADAPTINC-ENTRYQ-20261217-012.json",
+  "validated_review": {
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-012",
+    "task_id": "METHOD_C_HOLD_EQ_NOLS_PACKAGES_AND_CAND_20261217",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+    "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+    "decision": "APPROVE",
+    "action": "CONTINUE",
+    "review_summary": "NOLS packages APPROVED; commit 87d3f871 verified. Surgical deck diff only removes line-search controls, UEL bitwise unchanged, 11/11 tests. Deploy Stage-1 DC candidate DC74C428..., submit both DCs once; on verified Exit 0 DC receipts, explicitly authorized to promote and submit bound Stage-2 SOLVEs same chain without waiting for another review, then G_CKPT_01..06 audits and handoff.",
+    "evidence_labels": {
+      "commit_87d3f871_on_branch": "DIRECTLY_VERIFIED",
+      "packages_and_tests": "REPORTED_ONLY"
+    },
+    "gaps": [
+      "Active-set latching and hold completion unverified until SOLVE."
+    ],
+    "master_goal_status": "OPEN",
+    "master_goal_complete": false,
+    "next_instruction_to_antigravity": "Execute chain now: deploy candidate hash-bound, submit PK_C2_C00_EXP5R1_DONOR_V3_NOLS_EQ_DC and PK_C1_C00_EXP5R1_DONOR_V6_NOLS_EQ_DC once each via Invoke-Mode1Execution.ps1; if both Exit 0 with sealed receipts, promote Stage-2 candidate and submit PK_C2_C00_EXP5R1_DONOR_V3_NOLS_EQ and PK_C1_C00_EXP5R1_DONOR_V6_NOLS_EQ once each bound to receipts; monitor, harvest, run G_CKPT_01..06, bridge handoff. Any DC failure stops its chain, diagnosed, no retry. Preserve EXP_V5_R1, frozen UEL CE8D5EDC, tolerances. Report model used. Master goal OPEN; no GOAL_COMPLETE.",
+    "next_operation": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "method_c_complex_models_sequential",
+      "numerical_uncertainty": "Whether line-search removal completes hold and qualifies donors is unverified until SOLVE and audit.",
+      "expected_numerical_result": "DC receipts, SOLVE terminal evidence and G_CKPT_01..06 outcomes for Case 1/2 NOLS donors.",
+      "indicator_type": "DAMAGE_ENVELOPE",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    }
+  }
+}
