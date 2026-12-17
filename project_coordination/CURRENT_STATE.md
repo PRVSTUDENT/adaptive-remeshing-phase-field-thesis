@@ -1,3 +1,22 @@
+## 17 December 21:30 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): HND-020 continuation (`commandcode-deepseek-v4.1-flash`) — Case 2 R125 NOLS smaller-step sequence C01-C07 Exit 0 reaching hole-rim breach (`C06 1429954`, rim 0.0000 mm) with C05/C05B Step-1 Hold failures preserved; Case 4 V6 cosine `1429890` Exit 0 G_CKPT audit (G2/G5/G6-cum fail, G6-inc pass 8.09e-8); H-projection flag A/B; 18 legacy tests retired. `0` Active PBS, `master OPEN`.
+
+- **Commits**: `e4db9558a` (C01-C04 & V6 audit), `274126670` (C05/C05B fails, C05C NOLS-hold Exit 0, C06 hole-rim breach), `3da178c21` (C07 arrest at rim, failure evidence, H flag A/B, test retirement, figures, report, table), CP4 (manifest/session/coordination).
+- **Case 2 sequence** (`C2_R125_NOLS_CYCLE_METRICS.json`, 1.25^3 conforming Q4+T3, 0 ties, hole untouched, Step-2 NOLS diagnostic, Step-1 NOLS-hold diagnostic from C05C):
+  - C01 1429892/1429893 (2983 el; 0.005501->0.005650; max_d 0.3987; RF2_hold -0.26%, heal 0)
+  - C02 1429894/1429895 (3204 el; 0.005650->0.005800; max_d 0.4152; RF2_hold -0.24%)
+  - C03 1429900/1429901 (3211 el; 0.005800->0.006100; max_d 0.5422; tip (0.5070,0.5030), rim 0.1051 mm)
+  - C04 1429905/1429906 (3234 el; 0.006100->0.006400; max_d 1.0; tip (0.5484,0.5147), rim 0.0692 mm; RF2_end 0.5838 kN)
+  - C05 1429907 DC Ex0 / 1429908 SOLVE Ex1 (1:57) Step-1 Hold LS-pinning failure (donor max_d 1.0)
+  - C05B 1429909 DC Ex0 / 1429910 SOLVE Ex1 (2:04) same failure with causal pre-1.0 cutoff donor (Inc 14, max_d 0.9860)
+  - C05C 1429911/1429912 Ex0 (4:05, 3249 el; Step-1 LS 0 diagnostic; u2 0.0064->0.0067; hold RF2 -1.86%, E_fr +9.88%, heal 0; tip (0.5891,0.5409), rim 0.0250 mm)
+  - C06 1429953/1429954 Ex0 (7:16, 3233 el; 0.0067->0.0070; 68-inc hold RF2 -12.14%, E_fr +35.26%, 1 frame min_dd -2.98e-8; **tip at hole rim (0.5888,0.5709), rim dist 0.0000 mm; connected d>=0.5 cluster (52 nodes) includes 2 rim nodes -> hole breach**)
+  - C07 1429955/1429956 Ex0 (2:46, 3310 el; 0.0070->0.0073; hold RF2 -0.10%, E_fr +3.59%, heal 0; tip stays at rim -> arrest, no severance)
+- **Case 4 V6 cosine** (`G_CKPT_AUDIT_1429890_C4_V6_COSINE_HOLD.json`): DC 1429888 Ex0 / SOLVE 1429890 Ex0 (1000/1000, 00:11:47); overall FAIL: G1 PASS 4.38e-8, G2 FAIL 2.208e-6>1e-6, G3 PASS, G4 PASS, G5 FAIL max_d 0.4957<0.50, G6 FAIL overall (ramp inc 8.09e-8 PASS, ramp cum 1.697e-6 FAIL, hold PASS); independent free-auditor rerun matched.
+- **Priority 5 H flag A/B** (`PRIORITY5_CASE2_FLAG_AB_REPORT_20261217.json`): single-pass E_fr jump 1.181%->0.674% (C03->C04), 3.106%->2.395% (C02->C03), coupled 4.274%->3.737%; 0 healing; flag default off.
+- **Legacy tests**: `LEGACY_TEST_RETIREMENT_20261217.json` + `tests/conftest.py` retire 18 superseded candidate tests; suite 69 passed, 18 deselected.
+- **Evidence**: `C2_R125_NOLS_AND_C4V6_CONTINUATION_REPORT_20261217.md`, figures `fig_c2_r125_nols_sequence.png/.pdf`, `fig_c2_r125_nols_crack_meshes.png/.pdf`, `THESIS_COMPARISON_TABLE_20261217_UPDATED.{csv,md}`, `EVIDENCE_MANIFEST_20261217.json`.
+- **Next**: bridge handoff `HND-C22R-ADAPTINC-SEQ-20261217-021`; master OPEN.
+
 ## 17 December 17:45 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): Method C Improvements Priorities 1–6 Executed (`C01_R2 1429847` & `C02 1429873` Conforming Q4+T3 `Exit=0` With Real Forward Crack Deflection Toward Hole; `C03 1429886` Hold Failure Diagnosed; Offline Priorities 2–5 & Priority 6 Thesis Table Complete; `0` Active PBS Pending `HND-020`, `master OPEN`, Model: `Gemini 4 Hydrogen (High)`)
 
 - **Reconciled `HND-C22R-ADAPTINC-ENTRYQ-20261217-019` (`APPROVE / CONTINUE`)**: Implemented Priorities 1–6 in priority order using frozen `EXP_V5_R2` (`3DCE168B...`), preserving frozen UEL `CE8D5EDC...`, physics, tolerances, and all gates (`0` Gc scaling, `0` unapproved PBS beyond the Case 2 conforming loop):

@@ -1,9 +1,11 @@
 ﻿{
-    "active": true,
+    "active": false,
     "agent": "commandcode-deepseek-v4.1-flash",
     "session_id": "2026-12-17_1900_commandcode_method_c_case2_sequence",
     "claimed_at_utc": "2026-12-17T18:55:00Z",
+    "released_at_utc": "2026-12-17T20:50:00Z",
     "claim_note": "Coordinator takeover from quota-exhausted AGY after HND-020 (commit a43cfc3a): continue the approved Case 2 smaller-step sequence toward hole breach (C04+), verify the Case 4 V6 cosine G_CKPT audit, energy-consistent H projection flag A/B, legacy test cleanup; hourly commits; final bridge handoff before 23:30 Europe/Berlin.",
+    "release_summary": "Completed: Case 2 R125 NOLS C04 1429906 Ex0, C05 1429908 Ex1 & C05B 1429910 Ex1 preserved (Step-1 Hold LINE SEARCH pinning), C05C 1429912 Ex0 (NOLS-hold diagnostic), C06 1429954 Ex0 reaches hole rim (rim 0.0000 mm), C07 1429956 Ex0 arrest at rim; Case 4 V6 cosine 1429890 Ex0 with G_CKPT audit (overall FAIL, G6 incremental pass 8.09e-8, cumulative fail 1.697e-6); Priority 5 H-projection flag + Case 2 A/B; 18 legacy tests explicitly retired (69 passed, 18 deselected); figures, updated thesis table, continuation report, evidence manifest; commits e4db9558a, 274126670, 3da178c21, CP4; bridge handoff HND-C22R-ADAPTINC-SEQ-20261217-021 prepared. Master goal OPEN.",
     "task_id": "METHOD_C_CASE2_SMALLER_STEP_SEQUENCE_AND_C4_V6_AUDIT_20261217",
     "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
     "started_at_utc": "2026-12-17T18:55:00Z",
@@ -18,5 +20,5 @@
         "project_coordination/**",
         ".commandcode/agents/**"
     ],
-    "notes": "Coordinator/single writer. Live scripts/hpc/ and .agents/scripts/Invoke-GuardedSsh.ps1 are modified only through the reviewed deploy_stage_live path already approved in HND-020. Preserves frozen UEL CE8D5EDC, EXP_V5_R2 3DCE168B, physics, thresholds, and all evidence. Subagents pinned to free models (free-explorer=stealth/crux-alpha:free, free-auditor=stealth/glyph-cluster:free, free-worker=reflection/beam-contributor:free) are read-only except free-worker on disjoint files."
+    "notes": "Coordinator/single writer. Live scripts/hpc/ and .agents/scripts/Invoke-GuardedSsh.ps1 were modified only through the reviewed deploy_stage_live path approved in HND-020 (C04-C07 + Stage-2 deployments). Preserved frozen UEL CE8D5EDC and EXP_V5_R2 3DCE168B. Subagents pinned to free models."
 }
