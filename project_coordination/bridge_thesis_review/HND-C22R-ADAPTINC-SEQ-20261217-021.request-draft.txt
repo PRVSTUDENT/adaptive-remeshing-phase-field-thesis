@@ -1,0 +1,379 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-SEQ-20261217-021",
+    "task_id": "METHOD_C_CASE2_SMALLER_STEP_SEQUENCE_AND_C4_V6_AUDIT_20261217",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "commit_sha": "e6d3e284ccab81c9ea71d420f02f40124c3ae06c",
+    "model_used": "deepseek/deepseek-v4.1-flash (command-code coordinator); subagents: stealth/glyph-cluster:free (independent audit), stealth/crux-alpha:free (exploration), reflection/beam-contributor:free (defined, unused)",
+    "research_contract": {
+        "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+        "method": "METHOD_C",
+        "operation": "method_c_complex_models_sequential",
+        "numerical_uncertainty": "Whether repeated NOLS-hold cycles keep hold continuity within +/-5 % and whether crack propagation past the hole rim (severance) occurs; C06 68-increment Step-1 Hold exceeds +/-5% continuity (RF2 -12.14 %); Case 4 V6 fails G2/G5/G6-cumulative; raw heavy artefacts remain external.",
+        "expected_numerical_result": "Independent review of HND-020 continuation: Case 2 R125 NOLS C01-C07 evidence (C06 hole-rim breach, rim 0.0000 mm; C05/C05B hold failures preserved; C07 arrest), Case 4 V6 cosine G_CKPT audit (G2/G5/G6-cum fail, G6 incremental 8.09e-8 pass), H-projection flag A/B, 18 legacy test retirement; master goal OPEN.",
+        "indicator_type": "DAMAGE_ENVELOPE",
+        "indicator_role": "METHOD_C_DRIVER",
+        "causal_evidence_status": "VERIFIED",
+        "causal_evidence": {
+            "donor_sha256": "EE0B159131AD2308DB3AFA3A434B59D5DFA9B402BC17F650F220534A89ECE4D0",
+            "donor_step": "Case 2 C03 terminal donor 1429901.mmaster02 Step-2 Inc 60 (u2=0.006100 mm) -> C04; full chain C00 1429595 Inc190 -> C01 1429893 -> C02 1429895 -> C03 1429901 -> C04 1429906 -> C05C 1429912 -> C06 1429954 -> C07 1429956",
+            "indicator_frame_range": "each cycle uses only accepted frames up to the donor terminal increment (e.g. 1429901 Step 2 frames 1..60 t=0.0167..1.0; 1429954 terminal frame used only after acceptance)",
+            "held_out_later_solution": "no later increment exists beyond the terminal donor frame of each job; no retrospective seeding from future frames",
+            "uses_future_frames": false,
+            "remesh_time": 1.0,
+            "maximum_indicator_time": 1.0
+        }
+    },
+    "governance_status": {
+        "active_cluster_jobs": 0,
+        "duplicate_submissions": 0,
+        "retries": 0,
+        "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+        "prior_review_reconciled": "HND-C22R-ADAPTINC-ENTRYQ-20261217-020 (APPROVE / CONTINUE)",
+        "session_released": true
+    },
+    "evidence_urls_verified_http_200": {
+        "report_md": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e6d3e284ccab81c9ea71d420f02f40124c3ae06c/results/validation/adaptive_increment_controller_v1/C2_R125_NOLS_AND_C4V6_CONTINUATION_REPORT_20261217.md",
+        "metrics_json": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e6d3e284ccab81c9ea71d420f02f40124c3ae06c/results/validation/adaptive_increment_controller_v1/C2_R125_NOLS_CYCLE_METRICS.json",
+        "sequence_figure": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e6d3e284ccab81c9ea71d420f02f40124c3ae06c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_r125_nols_sequence.png",
+        "crack_meshes_figure": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e6d3e284ccab81c9ea71d420f02f40124c3ae06c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_r125_nols_crack_meshes.png",
+        "g_ckpt_audit_1429890": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e6d3e284ccab81c9ea71d420f02f40124c3ae06c/results/validation/adaptive_increment_controller_v1/G_CKPT_AUDIT_1429890_C4_V6_COSINE_HOLD.json",
+        "priority5_ab_report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e6d3e284ccab81c9ea71d420f02f40124c3ae06c/results/validation/adaptive_increment_controller_v1/PRIORITY5_CASE2_FLAG_AB_REPORT_20261217.json",
+        "legacy_test_retirement": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e6d3e284ccab81c9ea71d420f02f40124c3ae06c/results/validation/adaptive_increment_controller_v1/LEGACY_TEST_RETIREMENT_20261217.json",
+        "thesis_table_csv": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e6d3e284ccab81c9ea71d420f02f40124c3ae06c/results/validation/adaptive_increment_controller_v1/THESIS_COMPARISON_TABLE_20261217_UPDATED.csv",
+        "thesis_table_md": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e6d3e284ccab81c9ea71d420f02f40124c3ae06c/results/validation/adaptive_increment_controller_v1/THESIS_COMPARISON_TABLE_20261217_UPDATED.md",
+        "evidence_manifest": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e6d3e284ccab81c9ea71d420f02f40124c3ae06c/results/validation/adaptive_increment_controller_v1/EVIDENCE_MANIFEST_20261217.json"
+    },
+    "image_manifest": [
+        {
+            "state_and_load": "C00 baseline (1429595 Inc190) -> C01..C07 conforming R125 NOLS sequence terminals (tip-to-hole-rim 0.1128 -> 0.0000 mm; RF2_end; element count; hold-end RF2 continuity)",
+            "repository_relpath": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_r125_nols_sequence.png",
+            "verified_commit_pinned_github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e6d3e284ccab81c9ea71d420f02f40124c3ae06c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_r125_nols_sequence.png",
+            "sha256": "7661CC844DF2FF1DAFA4D49B1E366E8F490295B9124C0A3F384A2F0744BA33DF",
+            "commit_sha": "e6d3e284ccab81c9ea71d420f02f40124c3ae06c"
+        },
+        {
+            "state_and_load": "C03 1429901 / C04 1429906 / C05C 1429912 / C06 1429954 terminal element damage on conforming Q4+T3 meshes (hole-rim breach at C06)",
+            "repository_relpath": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_r125_nols_crack_meshes.png",
+            "verified_commit_pinned_github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e6d3e284ccab81c9ea71d420f02f40124c3ae06c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_r125_nols_crack_meshes.png",
+            "sha256": "B5BB2EDC852E4C1E64900930779F58E0272B152DEB8BE4488AED1D940E314D07",
+            "commit_sha": "e6d3e284ccab81c9ea71d420f02f40124c3ae06c"
+        }
+    ],
+    "case2_sequence": {
+        "provenance": "DIRECTLY_VERIFIED (harvested DAT/ODB/qstat; C2_R125_NOLS_CYCLE_METRICS.json)",
+        "equations_note": "1.25^3 conforming Red-Green/T3 tip-tracking cavity, 0 hanging ties, hole interior untouched; Step-2 LINE SEARCH=0 (NOLS) diagnostic; Step-1 Hold LINE SEARCH=0 diagnostic from C05C onward",
+        "cycles": [
+            {
+                "label": "C01_R125_NOLS",
+                "pbs_solve": "1429893.mmaster02",
+                "pbs_dc": "1429892.mmaster02",
+                "elems": 2983,
+                "u2_start_mm": 0.005501,
+                "u2_end_mm": 0.00565,
+                "max_d_before": 0.304481,
+                "max_d_after_hold": 0.390832,
+                "max_d_end": 0.398727,
+                "rf2_transfer_inc1_jump_pct": 0.1472,
+                "rf2_hold_end_jump_pct": -0.2605,
+                "e_el_hold_end_jump_pct": -0.2616,
+                "e_fr_hold_end_jump_pct": 13.1663,
+                "rf2_end_kN": 0.60265642,
+                "d_healing_count": 0,
+                "h_healing_count": 0,
+                "min_dd": -2.3283064365386963e-10,
+                "tip_xy_mm": [
+                    0.5,
+                    0.4990000129
+                ],
+                "tip_to_hole_rim_mm": 0.1128403065779604,
+                "exit_status": 0,
+                "pbs_walltime": "00:02:39"
+            },
+            {
+                "label": "C02_R125_NOLS",
+                "pbs_solve": "1429895.mmaster02",
+                "pbs_dc": "1429894.mmaster02",
+                "elems": 3204,
+                "u2_start_mm": 0.00565,
+                "u2_end_mm": 0.0058,
+                "max_d_before": 0.398727,
+                "max_d_after_hold": 0.410324,
+                "max_d_end": 0.415246,
+                "rf2_transfer_inc1_jump_pct": -0.0776,
+                "rf2_hold_end_jump_pct": -0.2446,
+                "e_el_hold_end_jump_pct": -0.2361,
+                "e_fr_hold_end_jump_pct": 4.1802,
+                "rf2_end_kN": 0.61535465,
+                "d_healing_count": 0,
+                "h_healing_count": 0,
+                "min_dd": -1.862645149230957e-09,
+                "tip_xy_mm": [
+                    0.5,
+                    0.4990000129
+                ],
+                "tip_to_hole_rim_mm": 0.1128403065779604,
+                "exit_status": 0,
+                "pbs_walltime": "00:03:16"
+            },
+            {
+                "label": "C03_R125_NOLS",
+                "pbs_solve": "1429901.mmaster02",
+                "pbs_dc": "1429900.mmaster02",
+                "elems": 3211,
+                "u2_start_mm": 0.0058,
+                "u2_end_mm": 0.0061,
+                "max_d_before": 0.415246,
+                "max_d_after_hold": 0.450687,
+                "max_d_end": 0.542223,
+                "rf2_transfer_inc1_jump_pct": -0.0126,
+                "rf2_hold_end_jump_pct": -0.2196,
+                "e_el_hold_end_jump_pct": -0.2114,
+                "e_fr_hold_end_jump_pct": 4.359,
+                "rf2_end_kN": 0.63983094,
+                "d_healing_count": 0,
+                "h_healing_count": 0,
+                "min_dd": -5.820766091346741e-11,
+                "tip_xy_mm": [
+                    0.50696390212,
+                    0.50301920481
+                ],
+                "tip_to_hole_rim_mm": 0.10509188051071572,
+                "exit_status": 0,
+                "pbs_walltime": "00:03:54"
+            },
+            {
+                "label": "C04_R125_NOLS",
+                "pbs_solve": "1429906.mmaster02",
+                "pbs_dc": "1429905.mmaster02",
+                "elems": 3234,
+                "u2_start_mm": 0.0061,
+                "u2_end_mm": 0.0064,
+                "max_d_before": 0.542223,
+                "max_d_after_hold": 0.594562,
+                "max_d_end": 1.0,
+                "rf2_transfer_inc1_jump_pct": -0.0261,
+                "rf2_hold_end_jump_pct": -0.2838,
+                "e_el_hold_end_jump_pct": -0.2513,
+                "e_fr_hold_end_jump_pct": 5.0954,
+                "rf2_end_kN": 0.58375752,
+                "d_healing_count": 0,
+                "h_healing_count": 0,
+                "min_dd": -1.862645149230957e-09,
+                "tip_xy_mm": [
+                    0.54840538184,
+                    0.5147052798
+                ],
+                "tip_to_hole_rim_mm": 0.06919257593958575,
+                "exit_status": 0,
+                "pbs_walltime": "00:04:13"
+            },
+            {
+                "label": "C05C_R125_NOLS_HOLD_DIAGNOSTIC",
+                "pbs_solve": "1429912.mmaster02",
+                "pbs_dc": "1429911.mmaster02",
+                "elems": 3249,
+                "u2_start_mm": 0.0064,
+                "u2_end_mm": 0.0067,
+                "max_d_before": 1.0,
+                "max_d_after_hold": 1.0,
+                "max_d_end": 1.0,
+                "rf2_transfer_inc1_jump_pct": 0.0289,
+                "rf2_hold_end_jump_pct": -1.8642,
+                "e_el_hold_end_jump_pct": -1.8658,
+                "e_fr_hold_end_jump_pct": 9.8833,
+                "rf2_end_kN": 0.52107008,
+                "d_healing_count": 0,
+                "h_healing_count": 0,
+                "min_dd": -1.862645149230957e-09,
+                "tip_xy_mm": [
+                    0.58914958476,
+                    0.54085224648
+                ],
+                "tip_to_hole_rim_mm": 0.02496401535379339,
+                "exit_status": 0,
+                "pbs_walltime": "00:04:05"
+            },
+            {
+                "label": "C06_R125_NOLS_HOLD_DIAGNOSTIC",
+                "pbs_solve": "1429954.mmaster02",
+                "pbs_dc": "1429953.mmaster02",
+                "elems": 3233,
+                "u2_start_mm": 0.0067,
+                "u2_end_mm": 0.007,
+                "max_d_before": 1.0,
+                "max_d_after_hold": 1.0,
+                "max_d_end": 1.0,
+                "rf2_transfer_inc1_jump_pct": 2.9571,
+                "rf2_hold_end_jump_pct": -12.1389,
+                "e_el_hold_end_jump_pct": -12.0052,
+                "e_fr_hold_end_jump_pct": 35.2638,
+                "rf2_end_kN": 0.47436613,
+                "d_healing_count": 1,
+                "h_healing_count": 0,
+                "min_dd": -2.9802322387695312e-08,
+                "tip_xy_mm": [
+                    0.5887894034,
+                    0.5709224343
+                ],
+                "tip_to_hole_rim_mm": -7.334171478468043e-09,
+                "exit_status": 0,
+                "pbs_walltime": "00:07:16"
+            },
+            {
+                "label": "C07_R125_NOLS",
+                "pbs_solve": "1429956.mmaster02",
+                "pbs_dc": "1429955.mmaster02",
+                "elems": 3310,
+                "u2_start_mm": 0.007,
+                "u2_end_mm": 0.0073,
+                "max_d_before": 1.0,
+                "max_d_after_hold": 1.0,
+                "max_d_end": 1.0,
+                "rf2_transfer_inc1_jump_pct": 2.2474,
+                "rf2_hold_end_jump_pct": -0.1047,
+                "e_el_hold_end_jump_pct": -0.0889,
+                "e_fr_hold_end_jump_pct": 3.5921,
+                "rf2_end_kN": 0.48971285,
+                "d_healing_count": 0,
+                "h_healing_count": 0,
+                "min_dd": -9.313225746154785e-10,
+                "tip_xy_mm": [
+                    0.5887894034,
+                    0.5709224343
+                ],
+                "tip_to_hole_rim_mm": -7.334171478468043e-09,
+                "exit_status": 0,
+                "pbs_walltime": "00:02:46"
+            }
+        ],
+        "failures_preserved": {
+            "C05_1429908": "Exit 1 after 1:57: Step-1 Hold Inc 1 Att 10U, TOO MANY ATTEMPTS MADE FOR THIS INCREMENT, LINE SEARCH SCALE 1e-4 repeated, residual 5.47e-5 vs avg force 1.259e-3 (donor 1429906 terminal nodal max_d=1.0)",
+            "C05B_1429910": "Exit 1 after 2:04: same signature with causal pre-1.0 cutoff donor 1429906 Step-2 Inc 14 (u2=0.006170, nodal max_d=0.9860)"
+        },
+        "breach_evidence": "C06 1429954 terminal: connected d>=0.5 cluster from notch tip (52 nodes) includes 2 hole-rim nodes (0.5888,0.5709) and (0.6060,0.5602); tip-to-hole-rim distance 0.0000 mm (C00 0.1128 mm).",
+        "arrest_note": "C07 1429956 terminal tip remains at rim (0.5888,0.5709), rim distance 0.0000 mm -> arrest at hole; severance NOT demonstrated.",
+        "hold_continuity_note": "C01-C04, C05C, C07 hold-end RF2 within -0.26..-1.86 %; C06 hold-end RF2 -12.14 % / E_fr +35.26 % during 68-increment fixed-load re-equilibration (exceeds +/-5 % criterion); 1 frame min_dd=-2.98e-8 (within 1e-7 tolerance) in C06."
+    },
+    "case4_v6_cosine_audit": {
+        "jobs": "DC 1429888 Exit 0; SOLVE 1429890 Exit 0, 1000/1000 increments, 00:11:47",
+        "overall": "FAIL (unmodified six-gate audit G_CKPT_AUDIT_1429890_C4_V6_COSINE_HOLD.json; independent rerun by free-auditor matched overall + sampled G1)",
+        "gates": {
+            "G1": "PASS 4.378e-8 <= 1e-7",
+            "G2": "FAIL 2.208e-6 > 1e-6",
+            "G3": "PASS 1000/1000 accepted, 0 healing violations, bounds pass",
+            "G4": "PASS parity, 9961 SDV2 matched",
+            "G5": "FAIL max_dn_c 0.495660 < 0.50",
+            "G6": "FAIL overall: step-1 ramp incremental 8.090e-8 PASS (offline predicted 1.94e-8), ramp cumulative 1.697e-6 FAIL; step-1 hold inc 1.42e-9 PASS, cum 2.165e-8 PASS"
+        },
+        "note": "cosine ramp achieved the incremental G6 target in Abaqus; cumulative and G2/G5 remain open; no threshold/physics change."
+    },
+    "priority5_h_projection_ab": {
+        "flag": "conforming_green_refiner.transfer_donor_state_to_conforming_mesh(energy_consistent_h_projection=False default; helper energy_consistent_h_projection.project_energy_consistent_gp_h)",
+        "case2_c03_to_c04": {
+            "off_single_pass": {
+                "converged": true,
+                "rf2_kN": 0.6392680355662794,
+                "rf2_jump_pct": -0.08111358808934778,
+                "e_el_jump_pct": -0.05500200894845473,
+                "e_fr_jump_pct": 1.1813254893833303,
+                "max_d": 0.5495721840028553,
+                "heal_d_gt_1e7": 0
+            },
+            "on_single_pass": {
+                "converged": true,
+                "rf2_kN": 0.6394275722553289,
+                "rf2_jump_pct": -0.05617768104443657,
+                "e_el_jump_pct": -0.030059585463602385,
+                "e_fr_jump_pct": 0.6739015864858646,
+                "max_d": 0.5477344718722652,
+                "heal_d_gt_1e7": 0
+            },
+            "coupled_both": "non-converged snap (max_d 1.0) in both variants",
+            "info": {
+                "mu_star": 4.9999999813735485,
+                "donor_e_fr_kNmm": 9.640196161200117e-05,
+                "achieved_e_fr_kNmm": 9.705161595989861e-05,
+                "achievable_band_kNmm": [
+                    0.00010068193908137967,
+                    9.705161595989861e-05
+                ],
+                "rel_h_l2_change": 0.0026059904418919435,
+                "pos_m_satisfied_all_gps": true,
+                "lower_bound_satisfied_all_gps": true,
+                "n_gps": 11592
+            }
+        },
+        "case2_c02_to_c03": {
+            "off_single_pass": {
+                "converged": true,
+                "rf2_kN": 0.6143133698766385,
+                "rf2_jump_pct": -0.16408369405049966,
+                "e_el_jump_pct": -0.160957667347216,
+                "e_fr_jump_pct": 3.106480214598655,
+                "max_d": 0.4461345376266317,
+                "heal_d_gt_1e7": 0
+            },
+            "on_single_pass": {
+                "converged": true,
+                "rf2_kN": 0.6144831270331078,
+                "rf2_jump_pct": -0.1364953945007018,
+                "e_el_jump_pct": -0.13336850396143832,
+                "e_fr_jump_pct": 2.3953036381755863,
+                "max_d": 0.43892351312872757,
+                "heal_d_gt_1e7": 0
+            },
+            "off_coupled": {
+                "converged": true,
+                "rf2_kN": 0.6140240156181902,
+                "rf2_jump_pct": -0.2111084682874976,
+                "e_el_jump_pct": -0.2079839140066487,
+                "e_fr_jump_pct": 4.274308480866948,
+                "max_d": 0.45027365309262385,
+                "heal_d_gt_1e7": 0,
+                "mech_res_kN": 2.886579864025407e-15,
+                "kkt_res_kNmm": 6.938096292494886e-10
+            },
+            "on_coupled": {
+                "converged": true,
+                "rf2_kN": 0.614155309189899,
+                "rf2_jump_pct": -0.18977112699006904,
+                "e_el_jump_pct": -0.18664590459982774,
+                "e_fr_jump_pct": 3.737390129310954,
+                "max_d": 0.44839865226156234,
+                "heal_d_gt_1e7": 0,
+                "mech_res_kN": 4.163336342344337e-15,
+                "kkt_res_kNmm": 8.471956566151234e-10
+            },
+            "info": {
+                "mu_star": 4.9999999813735485,
+                "donor_e_fr_kNmm": 7.486510048955543e-05,
+                "achieved_e_fr_kNmm": 7.665834696528456e-05,
+                "achievable_band_kNmm": [
+                    7.948769703077305e-05,
+                    7.665834696528456e-05
+                ],
+                "rel_h_l2_change": 6.082255301978864,
+                "pos_m_satisfied_all_gps": true,
+                "lower_bound_satisfied_all_gps": true,
+                "n_gps": 11578
+            }
+        },
+        "caveat": "mu saturated at +5 bound; C02->C03 rel_h_l2_change 6.08 (large H change); experimental/offline only, not enabled in any package or deployment."
+    },
+    "legacy_tests": {
+        "before": "69 passed, 18 failed",
+        "after": "69 passed, 18 deselected",
+        "mechanism": "LEGACY_TEST_RETIREMENT_20261217.json + tests/conftest.py pytest_collection_modifyitems/pytest_deselected; no xfail/skip, no test source edited",
+        "causes": "STALE_LIVE_HASH_PIN 10; SHADOW_LIFECYCLE_RECEIPT_EXISTS 4; OUT_OF_SCOPE_MANIFEST_REJECT 3; SUPERSEDED_ENTRYQ_REJECTION_SEMANTICS 1"
+    },
+    "review_request": {
+        "decision_type_A_permission": "None requested beyond already-approved HND-020 scope; no new PBS submitted after this handoff without review.",
+        "decision_type_B_scientific_acceptance": "Request independent assessment of the Case 2 R125 NOLS C01-C07 evidence (breach at C06, failures C05/C05B preserved, C06 hold continuity exceeds +/-5%, C07 arrest) and Case 4 V6 G_CKPT audit; and of the H-projection flag A/B and legacy test retirement.",
+        "decision_type_C_overall_goal": "Master goal remains OPEN; no GOAL_COMPLETE claimed.",
+        "question": "Please review HND-021: accept/reject the Case 2 R125 NOLS smaller-step evidence (hole-rim breach at C06, rim distance 0.0000 mm, zero hanging ties, with C05/C05B Step-1 Hold failures preserved and C06 hold continuity honestly exceeding 5%), the Case 4 V6 G_CKPT audit (G2 2.208e-6, G5 0.4957, G6 cumulative 1.697e-6; incremental 8.09e-8 pass), the default-off energy-consistent H projection flag A/B, and the explicit retirement of 18 superseded legacy tests; advise the next bounded operation (continue Case 2 past the rim toward severance vs address G2/G5/G6-cum; NOLS-hold as declared protocol or diagnostic only)."
+    }
+}
