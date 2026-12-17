@@ -1,0 +1,31 @@
+{
+  "schema": "METHOD_C_CASE1_LOOP_BLOCKER_V1",
+  "date": "2026-12-17",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "instruction": "HND-021 second shift A: Case 1 multi-cycle loop (proven recipe: early trigger 0.30-0.40, 1.25x, smaller du2, conforming, NOLS-hold declared protocol)",
+  "status": "BLOCKED_IDENTIFIED_DEFECT_IN_TRANSFER_INTERPOLATION_FOR_DUPLICATED_SLIT_NODES",
+  "evidence_status": "DIRECTLY_VERIFIED (offline probes)",
+  "blocker": {
+    "summary": "The Case 2 conforming ratio-cavity transfer operator (conforming_green_refiner.transfer_donor_state_to_conforming_mesh -> pilot._interpolate_nodal_state_nonmatching) assigns the wrong slit-flank displacement to duplicated flank nodes of the Case 1 donor mesh, creating a spurious notch-mouth opening and huge POS_M history lift.",
+    "case1_donor": "1429623.mmaster02 Step-1 Inc 288 (u2=0.006934 mm, nodal max_d=0.37481, gp max_d=0.22996, RF2=0.8943 kN, E_el=3.1003e-3, E_fr=1.2471e-4); snapshot parity validated against isolated_case1_1429623_fix13_transfer.load_real_1429623_donor_state at Inc 500 (d diff 4.9e-9, u diff 0.0, H diff 1.2e-8).",
+    "mesh_finding": {
+      "case1_donor_mesh": "2988 nodes, 2906 elements (2818 Q4 + 88 T3); 25 duplicated-coordinate node groups along y=0.50 for x in [0.0, 0.48] (true slit flanks, e.g. (0,0.5): node 85 u=(-0.0010269,-0.0005165) vs node 2988 u=(-0.0007852,0.0090130))",
+      "case2_receiver_mesh": "C03 receiver (3211 elements) has 0 duplicated-coordinate groups; the Case 2 slit is zero-width, so the geometric slit-side disambiguation of _interpolate_nodal_state_nonmatching works there"
+    },
+    "observed_consequence": {
+      "receiver_node_85": "given donor upper-flank u (-0.0007852, 0.0089574) (from donor node 2988) instead of its own donor node 85 (-0.0010269,-0.0005165)",
+      "element_12_mouth": "receiver element 12 (centroid 0.0101,0.4899) mixes upper-flank u (u2=0.008957) and lower-flank u (u2=-0.000517) -> spurious opening ~0.0095 mm across 0.02 mm",
+      "pos_m_outliers": "86 GPs with POS_M > 10 (max 31.76 at element 12); transferred consistent-H sum 2010.5 vs 81.05 for the validated FIX-13 receiver",
+      "single_pass_reequilibration": "rf2 jump -2.07% (Inc 500 donor) / -1.67% (Inc 288 donor) but E_fr jump +812%..+2006% and max_d snaps to 1.0 at every tested cutoff (inc 288/330/380/430/470/500) -- NOT a physical snap, an artifact of the spurious mouth opening",
+      "fix13_reference": "aic.evaluate_causal_refinement_and_transfer(validated 1429623 state) -> SP rf2 jump -1.22%, E_fr jump +3.3% (consistent with Priority-5 reported 3.67%); but that receiver carries 36 hanging ties and therefore is rejected by bc1.build_conforming_cycle_packages (assert hanging_ties==0)"
+    },
+    "root_cause": "_interpolate_nodal_state_nonmatching selects donor source by geometric slit side (slit_y/slit_a0), not by node identity / flank ownership; for duplicated flank nodes with identical coordinates this can pick the opposite flank.",
+    "required_fix_scope": "flank-aware (node-identity / duplicate-aware) interpolation in pilot._interpolate_nodal_state_nonmatching for duplicated slit nodes (or a 0-tie conforming closure of the FIX-13 receiver), then re-build the Case 1 C01 1.25x conforming package; no physics/tolerance change.",
+    "no_hpc_submitted": true,
+    "artifacts": [
+      "results/validation/adaptive_increment_controller_v1/build_c1_c01_r125_nols_package.py",
+      "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c01_exp5_r2_r125_nols_u00693_entryq/ (built offline; NOT deployed, NOT submitted)"
+    ],
+    "resume_condition": "after flank-aware interpolation fix is implemented and verified (POS_M outliers gone, SP E_fr jump small, max_d stable), rebuild C1_C01 package, deploy DC via deploy_stage_live, DC once -> SOLVE on Exit 0 receipt."
+  }
+}

@@ -39,3 +39,12 @@ All submissions through `scripts/hpc/Invoke-Mode1Execution.ps1` with the guarded
 ## Active jobs at handoff time (no local monitoring needed)
 - 1429959.mmaster02 (Case 2 C08 SOLVE, entryq -> shortq, <=8 h)
 - 1429962.mmaster02 (Case 4 V7C SOLVE, entryq -> shortq, <=4 h)
+
+
+## Case 1 multi-cycle loop (HND-021 item A) — BLOCKED, no HPC submitted
+
+The Case 2 conforming ratio-cavity transfer operator cannot yet be applied to the Case 1 donor (1429623) because the Case 1 mesh has **duplicated slit-flank nodes** (25 duplicate coordinates at y=0.50, x 0..0.48) and `pilot._interpolate_nodal_state_nonmatching` picks the wrong flank's displacement at coincident coordinates. Observed on the planned C01 cutoff (1429623 Step-1 Inc 288, u2=0.006934, nodal max_d=0.3748): receiver node 85 at (0,0.5) receives the upper-flank u instead of its own; element 12 at the notch mouth mixes upper and lower flank u -> spurious opening; POS_M reaches 31.76; consistent-H sum 2010.5 vs 81.05 for the validated FIX-13 receiver; single-pass re-equilibration snaps max_d to 1.0 (+812..+2006 % E_fr) at every cutoff tested (inc 288/330/380/430/470/500). The validated FIX-13 receiver gives sensible numbers (SP rf2 -1.22 %, E_fr +3.3 %) but carries 36 hanging ties and is rejected by the 0-hanging-tie conforming builder.
+
+Full record: `results/validation/adaptive_increment_controller_v1/CASE1_LOOP_BLOCKER_20261217.json`.
+Offline-built (unsubmitted) candidate: `models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c01_exp5_r2_r125_nols_u00693_entryq/` (NOT deployed).
+Resume condition: flank-aware interpolation for duplicated slit nodes (or a 0-tie conforming closure of FIX-13), verify POS_M outliers gone / SP E_fr small, then rebuild and submit DC->SOLVE.
