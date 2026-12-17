@@ -1,0 +1,298 @@
+{
+  "schema": "METHOD_C_PBS_QUEUE_INVESTIGATION_V1",
+  "recorded_at_cet": "2026-12-17T06:22:00+01:00",
+  "agent": "gemini-antigravity",
+  "model_used": "Gemini 4 Hydrogen (High)",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "base_commit": "6a057f6747ccdce85eb215dc7adbc8174474e3ed",
+  "user_identity": {
+    "username": "pr21vyci",
+    "uid": 50839,
+    "gid": 103,
+    "primary_group": "t2-dg-role_student",
+    "raw_id_output": "uid=50839(pr21vyci) gid=103(t2-dg-role_student) groups=103(t2-dg-role_student),623(t2-dg-role-hpc_hw_kieferams),605(t2-dg-role-hpc_teaching),601(t2-dg-role-hpc_user),102(t2-dg-role_staff),723(t2-dl-rights-hpc_hw_kieferams),745(t2-dl-rights-hpc_gaussian),645(t2-dg-role-hpc_gaussian),705(t2-dl-rights-hpc_teaching),701(t2-dl-rights-hpc_user)",
+    "has_t2_dl_rights_hpc_hw_kieferams": true,
+    "has_t2_dl_rights_hpc_user": true,
+    "has_t2_dl_rights_hpc_hw_schwarze": false
+  },
+  "investigated_queues": {
+    "normal_imfdfkmq": {
+      "queue_type": "Execution",
+      "priority": 1000,
+      "enabled": true,
+      "started": true,
+      "from_route_only": true,
+      "route_sources": [
+        "entry_imfdfkmq"
+      ],
+      "acl_group_enable": true,
+      "acl_groups": [
+        "t1-dl-rights-hpc_administratoren",
+        "t2-dl-rights-hpc_hw_kieferams"
+      ],
+      "pr21vyci_authorized": true,
+      "resources_max_walltime": "336:00:00",
+      "resources_max_mem": null,
+      "default_chunk_Qlist": "normal_imfdfkmq",
+      "state_count": "Transit:0 Queued:7 Held:4 Waiting:0 Running:9 Exiting:0 Begun:0",
+      "resources_assigned": {
+        "mem": "637534208kb",
+        "mpiprocs": 128,
+        "ncpus": 144,
+        "nodect": 9
+      },
+      "eligible_nodes": [
+        "mnode097",
+        "mnode098",
+        "mnode099",
+        "mnode100",
+        "mnode101",
+        "mnode102",
+        "mnode103",
+        "mnode104",
+        "mnode105",
+        "mnode106"
+      ],
+      "node_architecture": "extension2 fat nodes (16 CPUs, 784570368kb / ~748gb RAM each)",
+      "node_availability_at_check": {
+        "mnode097": "job-busy/offline, 16/16 ncpus assigned (job 1425157.mmaster02), 0 free CPUs",
+        "mnode098": "job-busy, 16/16 ncpus assigned (job 1429276.mmaster02), 0 free CPUs",
+        "mnode099": "job-busy, 16/16 ncpus assigned (job 1428636.mmaster02), 0 free CPUs",
+        "mnode100": "job-busy, 16/16 ncpus assigned (job 1428602.mmaster02), 0 free CPUs",
+        "mnode101": "job-busy, 16/16 ncpus assigned (job 1429234.mmaster02), 0 free CPUs",
+        "mnode102": "job-busy, 16/16 ncpus assigned (job 1429239.mmaster02), 0 free CPUs",
+        "mnode103": "job-busy, 16/16 ncpus assigned (job 1429236.mmaster02), 0 free CPUs",
+        "mnode104": "job-busy, 16/16 ncpus assigned (job 1427376.mmaster02), 0 free CPUs",
+        "mnode105": "job-busy, 16/16 ncpus assigned (job 1429237.mmaster02), 0 free CPUs",
+        "mnode106": "offline, 0/16 ncpus assigned, unavailable"
+      },
+      "raw_qmgr_output": "Queue normal_imfdfkmq\n    queue_type = Execution\n    Priority = 1000\n    total_jobs = 20\n    state_count = Transit:0 Queued:7 Held:4 Waiting:0 Running:9 Exiting:0 Begun:0 \n    from_route_only = True\n    resources_max.walltime = 336:00:00\n    acl_group_enable = True\n    acl_groups = t1-dl-rights-hpc_administratoren,\n\tt2-dl-rights-hpc_hw_kieferams\n    default_chunk.Qlist = normal_imfdfkmq\n    resources_assigned.mem = 637534208kb\n    resources_assigned.mpiprocs = 128\n    resources_assigned.ncpus = 144\n    resources_assigned.nodect = 9\n    enabled = True\n    started = True"
+    },
+    "short_imfdfkmq": {
+      "queue_type": "Execution",
+      "priority": 50,
+      "enabled": true,
+      "started": true,
+      "from_route_only": true,
+      "route_sources": [
+        "entry_imfdfkmq"
+      ],
+      "acl_group_enable": true,
+      "acl_groups": [
+        "t1-dl-rights-hpc_administratoren",
+        "t2-dl-rights-hpc_hw_kieferams",
+        "t2-dl-rights-hpc_user"
+      ],
+      "pr21vyci_authorized": true,
+      "resources_max_walltime": "12:00:00",
+      "resources_max_mem": null,
+      "default_chunk_Qlist": "short_imfdfkmq",
+      "state_count": "Transit:0 Queued:0 Held:0 Waiting:0 Running:0 Exiting:0 Begun:0",
+      "eligible_nodes": [
+        "mnode097",
+        "mnode098",
+        "mnode099",
+        "mnode100",
+        "mnode101",
+        "mnode102",
+        "mnode103",
+        "mnode104",
+        "mnode105",
+        "mnode106"
+      ],
+      "usable_under_step2_criteria": false,
+      "disqualification_reasons": [
+        "PLACEMENT_RESTRICTION: default_chunk.Qlist=short_imfdfkmq maps exclusively to the exact same 10 full fat nodes mnode097-mnode106 (0 free CPUs on mnode097-105; mnode106 offline); zero general nodes have short_imfdfkmq in Qlist.",
+        "ROUTING_ORDER_RESTRICTION: from_route_only=True prevents direct qsub -q short_imfdfkmq, and sole route queue entry_imfdfkmq lists route_destinations=normal_imfdfkmq,short_imfdfkmq so pr21vyci (member of t2-dl-rights-hpc_hw_kieferams) is always routed to normal_imfdfkmq first."
+      ],
+      "raw_qmgr_output": "Queue short_imfdfkmq\n    queue_type = Execution\n    Priority = 50\n    total_jobs = 0\n    state_count = Transit:0 Queued:0 Held:0 Waiting:0 Running:0 Exiting:0 Begun:0 \n    from_route_only = True\n    resources_max.walltime = 12:00:00\n    acl_group_enable = True\n    acl_groups = t1-dl-rights-hpc_administratoren,\n\tt2-dl-rights-hpc_hw_kieferams,\n\tt2-dl-rights-hpc_user\n    default_chunk.Qlist = short_imfdfkmq\n    resources_assigned.mem = 0gb\n    resources_assigned.mpiprocs = 0\n    resources_assigned.ncpus = 0\n    resources_assigned.nodect = 0\n    enabled = True\n    started = True"
+    },
+    "normal_imfdcpuq": {
+      "queue_type": "Execution",
+      "priority": 1000,
+      "enabled": true,
+      "started": true,
+      "from_route_only": true,
+      "route_sources": [
+        "entry_imfdq"
+      ],
+      "acl_group_enable": false,
+      "route_source_acl_group_enable": true,
+      "route_source_acl_groups": [
+        "t2-dl-rights-hpc_hw_schwarze"
+      ],
+      "pr21vyci_authorized": false,
+      "resources_max_walltime": null,
+      "server_resources_max_walltime": "504:00:00",
+      "resources_max_mem": null,
+      "default_chunk_Qlist": "normal_imfdcpuq",
+      "state_count": "Transit:0 Queued:0 Held:0 Waiting:0 Running:0 Exiting:0 Begun:0",
+      "eligible_nodes": [
+        "mnode089",
+        "mnode090",
+        "mnode091",
+        "mnode092",
+        "mnode093",
+        "mnode094",
+        "mnode095",
+        "mnode096"
+      ],
+      "node_architecture": "main general CPU nodes (40 CPUs, 190016512kb / ~181gb RAM each; mnode090, mnode091, mnode093, mnode094 free 40/40 CPUs)",
+      "usable_under_step2_criteria": false,
+      "disqualification_reasons": [
+        "ACL_RESTRICTION: from_route_only=True prohibits direct qsub -q normal_imfdcpuq, and sole route queue entry_imfdq enforces acl_group_enable=True with acl_groups=t2-dl-rights-hpc_hw_schwarze. id pr21vyci confirms pr21vyci does NOT belong to t2-dl-rights-hpc_hw_schwarze."
+      ],
+      "raw_qmgr_output": "Queue normal_imfdcpuq\n    queue_type = Execution\n    Priority = 1000\n    total_jobs = 0\n    state_count = Transit:0 Queued:0 Held:0 Waiting:0 Running:0 Exiting:0 Begun:0 \n    from_route_only = True\n    default_chunk.Qlist = normal_imfdcpuq\n    enabled = True\n    started = True"
+    }
+  },
+  "route_queues_checked": {
+    "entry_imfdfkmq": {
+      "queue_type": "Route",
+      "acl_groups": [
+        "t1-dl-rights-hpc_administratoren",
+        "t2-dl-rights-hpc_hw_kieferams",
+        "t2-dl-rights-hpc_user"
+      ],
+      "route_destinations": [
+        "normal_imfdfkmq",
+        "short_imfdfkmq"
+      ],
+      "resources_max_walltime": "336:00:00",
+      "pr21vyci_authorized": true
+    },
+    "entry_imfdq": {
+      "queue_type": "Route",
+      "acl_groups": [
+        "t2-dl-rights-hpc_hw_schwarze"
+      ],
+      "route_destinations": [
+        "normal_imfdcpuq"
+      ],
+      "pr21vyci_authorized": false
+    }
+  },
+  "informational_cluster_alternatives_not_submitted": {
+    "entryq_to_shortq": {
+      "entryq_acl_groups": [
+        "localtestuser",
+        "t1-dl-rights-hpc_administratoren",
+        "t2-dl-rights-hpc_longtermuser",
+        "t2-dl-rights-hpc_supporter",
+        "t2-dl-rights-hpc_user"
+      ],
+      "pr21vyci_authorized": true,
+      "shortq_from_route_only": true,
+      "shortq_resources_max_walltime": "12:00:00",
+      "shortq_resources_max_ncpus": 2100,
+      "shortq_resources_assigned_ncpus": 1221,
+      "shortq_state_count": "Transit:0 Queued:1 Held:75 Waiting:0 Running:14 Exiting:0 Begun:0",
+      "sample_free_nodes": [
+        "mnode027 (40/40 CPUs, 181gb)",
+        "mnode044 (40/40 CPUs, 181gb)",
+        "mnode088 (40/40 CPUs, 181gb)",
+        "mnode090 (40/40 CPUs, 181gb)",
+        "mnode091 (40/40 CPUs, 181gb)",
+        "mnode093 (40/40 CPUs, 181gb)",
+        "mnode094 (40/40 CPUs, 181gb)",
+        "mfatnode005 (64/64 CPUs, 748gb)"
+      ],
+      "controller_status": "NOT_WHITELISTED_IN_LIVE_CONTROLLER (requires owner authorization + controller whitelist/package update)"
+    },
+    "testq": {
+      "queue_type": "Execution",
+      "from_route_only": false,
+      "acl_groups": [
+        "t1-dl-rights-hpc_administratoren",
+        "t2-dl-rights-hpc_longtermuser",
+        "t2-dl-rights-hpc_supporter",
+        "t2-dl-rights-hpc_testuser",
+        "t2-dl-rights-hpc_user"
+      ],
+      "pr21vyci_authorized": true,
+      "resources_max_walltime": "04:00:00",
+      "resources_max_ncpus": 540,
+      "state_count": "Transit:0 Queued:0 Held:0 Waiting:0 Running:0 Exiting:0 Begun:0",
+      "eligible_free_nodes": [
+        "mfatnode005 (64/64 CPUs, 748gb)",
+        "mfatnode002 (37/40 CPUs, 248gb)"
+      ],
+      "controller_status": "NOT_WHITELISTED_IN_LIVE_CONTROLLER (requires owner authorization + controller whitelist/package update)"
+    }
+  },
+  "monitored_jobs_snapshot": {
+    "queued_jobs_untouched": [
+      {
+        "pbs_job_id": "1429337.mmaster02",
+        "lane": "Lane A",
+        "job_name": "PK_C1_C00_EXP5R1_DONOR_V4",
+        "job_state": "Q",
+        "queue": "normal_imfdfkmq",
+        "submit_args": "-q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c1_c00_exp5r1_donor_v4_solve/submit_PK_C1_C00_EXP5R1_DONOR_V4.pbs",
+        "resources": "1 CPU / 16gb / 02:00:00",
+        "eligible_time": "13:42:51",
+        "estimated_exec_vnode": "(mnode100[0]:ncpus=1:mem=16777216kb)",
+        "estimated_start_time": "Mon Dec 28 14:34:22 2026",
+        "comment": "Not Running: Placement set is too small: Insufficient amount of resource: Qlist (normal_imfdfkmq != adminq,gpuq,longq,mediumq,shortq,normal_imfdcpuq,testq,normal_stofatq,qpulongq,gpulongq,teachingq)"
+      },
+      {
+        "pbs_job_id": "1429358.mmaster02",
+        "lane": "Lane B",
+        "job_name": "PK_EXP5R1_PATCH_RESTART_V1_DC",
+        "job_state": "Q",
+        "queue": "normal_imfdfkmq",
+        "submit_args": "-q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_exp5r1_restart_parity_v1_dc/submit_PK_EXP5R1_PATCH_RESTART_V1_DC.pbs",
+        "resources": "1 CPU / 16gb / 01:00:00",
+        "eligible_time": "09:45:41",
+        "estimated_exec_vnode": "(mnode100[0]:ncpus=1:mem=16777216kb)",
+        "estimated_start_time": "Mon Dec 28 14:34:22 2026",
+        "comment": "Not Running: Placement set is too small: Insufficient amount of resource: Qlist (normal_imfdfkmq != ...)"
+      },
+      {
+        "pbs_job_id": "1429359.mmaster02",
+        "lane": "Lane B",
+        "job_name": "PK_C2_C00_EXP5R1_DONOR_DC",
+        "job_state": "Q",
+        "queue": "normal_imfdfkmq",
+        "submit_args": "-q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c2_c00_exp5r1_donor_dc/submit_PK_C2_C00_EXP5R1_DONOR_DC.pbs",
+        "resources": "1 CPU / 16gb / 01:00:00",
+        "eligible_time": "09:45:19",
+        "estimated_exec_vnode": "(mnode100[0]:ncpus=1:mem=16777216kb)",
+        "estimated_start_time": "Mon Dec 28 14:34:22 2026",
+        "comment": "Not Running: Placement set is too small: Insufficient amount of resource: Qlist (normal_imfdfkmq != ...)"
+      },
+      {
+        "pbs_job_id": "1429361.mmaster02",
+        "lane": "Lane B",
+        "job_name": "PK_C4_EXP5R1_SEVENHOLE_DONOR_DC",
+        "job_state": "Q",
+        "queue": "normal_imfdfkmq",
+        "submit_args": "-q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c4_exp5r1_sevenhole_dc/submit_PK_C4_EXP5R1_SEVENHOLE_DONOR_DC.pbs",
+        "resources": "1 CPU / 16gb / 01:00:00",
+        "eligible_time": "09:44:59",
+        "estimated_exec_vnode": "(mnode100[0]:ncpus=1:mem=16777216kb)",
+        "estimated_start_time": "Mon Dec 28 14:34:22 2026",
+        "comment": "Not Running: Placement set is too small: Insufficient amount of resource: Qlist (normal_imfdfkmq != ...)"
+      }
+    ],
+    "protected_job_observed": {
+      "pbs_job_id": "1429182.mmaster02",
+      "job_name": "C3_B45K_RIKS_SOLVE_V4",
+      "job_state": "F",
+      "exit_status": 247,
+      "exec_host": "mnode098/0",
+      "resources_used_walltime": "07:55:10",
+      "resources_used_cput": "07:33:46",
+      "resources_used_mem": "16777216kb",
+      "obittime": "Wed Dec 16 17:46:01 2026",
+      "action_taken": "MONITOR_ONLY_UNTOUCHED"
+    }
+  },
+  "actions_taken": {
+    "new_pbs_submissions": 0,
+    "qdel_calls": 0,
+    "qmove_calls": 0,
+    "direct_qsub_calls": 0,
+    "queue_variant_packages_created": 0,
+    "duplication_status": "NO_DUPLICATES_CREATED"
+  }
+}
