@@ -47,3 +47,11 @@
 1. Independent review of HND-C22R-ADAPTINC-SEQ-20261217-021 (bridge handoff).
 2. If approved and time permits: continue Case 2 at the hole rim toward severance (smaller du2 or mesh adapt), preserve ±5% hold-continuity honesty; consider NOLS-hold as declared protocol vs diagnostic.
 3. Case 4 V6: G2/G5/G6 cumulative remain open; no threshold/physics change.
+
+
+## Second shift (21:00-22:20 CET) — HND-021 APPROVE/CONTINUE executed
+- HND-021 request/response: `HND-C22R-ADAPTINC-SEQ-20261217-021` APPROVE/CONTINUE (commit `e6d3e284` verified; commit `e5f1e011` archived response).
+- Submitted overnight: Case 2 C08 (DC 1429958 Exit 0; SOLVE 1429959), Case 4 V7C (DC 1429961 Exit 0; SOLVE 1429962). Preserved V7 DC failure 1429960 (stale auth_sha256 in cloned cb_exec_mode_v3 -> UEL abort). V7B never submitted. Normal-baseline job 3b NOT SUBMITTED (documented gap).
+- Case 1 loop attempted offline: BLOCKED on duplicated slit-flank node interpolation (`CASE1_LOOP_BLOCKER_20261217.json`); offline candidate `P0_case1_c01_exp5_r2_r125_nols_u00693_entryq` built but NOT deployed.
+- Commits: `8aba34d0a` (C08/V7/V7B/V7C), `96ff89df4` (V7C package + receipts + overnight record), `0e86789ed` (Case 1 blocker + offline C1 candidate).
+- Overnight jobs record: `project_coordination/OVERNIGHT_JOBS_20261217.md` (harvest/audit commands included).

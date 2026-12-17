@@ -1,3 +1,14 @@
+## 17 December 22:20 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): HND-021 second shift (`commandcode-deepseek-v4.1-flash`) — HND-021 RESPONSE APPROVE/CONTINUE received (20:46); overnight jobs submitted (Case 2 C08 1429959, Case 4 V7C 1429962); Case 1 loop BLOCKED on duplicated slit-flank interpolation defect. `2` active overnight PBS; `master OPEN`.
+
+- **HND-021**: request published 20:45, validated response 20:46 `APPROVE / CONTINUE`, commit `e6d3e284` verified; NOLS-hold accepted as DECLARED PROTOCOL (not diagnostic); master OPEN.
+- **Overnight jobs** (`project_coordination/OVERNIGHT_JOBS_20261217.md`, commit `8aba34d0a`/`96ff89df4`):
+  - Case 2 C08: 1429958 DC Exit 0 -> **1429959 SOLVE** submitted (u2 0.0073->0.0120, 1000 inc, dt=0.001, NOLS-hold, 8 h).
+  - Case 4 V7C cosine donor: 1429961 DC Exit 0 -> **1429962 SOLVE** submitted (u2_hold 0.00650, dt 0.0005 -> 2000 inc, 4 h).
+  - Preserved: V7 1429960 DC Exit 1 (cloned `cb_exec_mode_v3.txt` stale `auth_sha256` -> UEL digest mismatch; fixed in V7C); V7B never submitted (SSH allowlist path mismatch).
+  - Normal refined baseline job 3b (Cases 1 & 4 cosine ramp, 12 h) NOT SUBMITTED — documented gap.
+- **Case 1 loop BLOCKED** (`CASE1_LOOP_BLOCKER_20261217.json`): Case 1 donor mesh (1429623) has 25 duplicated slit-flank coordinates at y=0.50 x<=0.48; `pilot._interpolate_nodal_state_nonmatching` assigns the wrong flank u at coincident coords -> POS_M outliers 31.76 at notch mouth, H sum 2010 vs 81 (FIX-13), SP snaps max_d to 1.0 (+812..2006% E_fr) at all cutoffs tried; FIX-13 receiver has 36 hanging ties (rejected by 0-tie conforming builder). No HPC submitted for Case 1.
+- **Next**: HND-022 handoff; on review: flank-aware duplicated-slit-node interpolation (shared-engine change, needs declared regression scope) then Case 1 C01; harvest C08/V7C when complete.
+
 ## 17 December 21:30 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): HND-020 continuation (`commandcode-deepseek-v4.1-flash`) — Case 2 R125 NOLS smaller-step sequence C01-C07 Exit 0 reaching hole-rim breach (`C06 1429954`, rim 0.0000 mm) with C05/C05B Step-1 Hold failures preserved; Case 4 V6 cosine `1429890` Exit 0 G_CKPT audit (G2/G5/G6-cum fail, G6-inc pass 8.09e-8); H-projection flag A/B; 18 legacy tests retired. `0` Active PBS, `master OPEN`.
 
 - **Commits**: `e4db9558a` (C01-C04 & V6 audit), `274126670` (C05/C05B fails, C05C NOLS-hold Exit 0, C06 hole-rim breach), `3da178c21` (C07 arrest at rim, failure evidence, H flag A/B, test retirement, figures, report, table), CP4 (manifest/session/coordination).
