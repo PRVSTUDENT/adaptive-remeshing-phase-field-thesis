@@ -76,10 +76,22 @@ def main():
                          'manifest': path.name}
     marker = '\ndef _req(cond: bool, msg: str) -> None:'
     txt = TRUST.read_text(encoding='utf-8')
+    comment = '\n# Exact R3 capacity-regression contracts, scoped to this worktree.\n'
+    if comment in txt:
+        start, end = txt.index(comment), txt.index(marker)
+        txt = txt[:start] + txt[end:]
     txt = insert_once(txt, marker, '\n# Exact R3 capacity-regression contracts, scoped to this worktree.\nG0_PROFILES.update(' + pprint.pformat(profiles, width=110, sort_dicts=True) + ')\n')
     ptxt = PREFLIGHT.read_text(encoding='utf-8')
+    comment = '\n# Exact R3 capacity-regression preflight pins.\n'
+    end_marker = '\ndef rc03v4_stage1_preflight_binding('
+    if comment in ptxt:
+        start, end = ptxt.index(comment), ptxt.index(end_marker)
+        ptxt = ptxt[:start] + ptxt[end:]
     ptxt = insert_once(ptxt, '\ndef rc03v4_stage1_preflight_binding(', '\n# Exact R3 capacity-regression preflight pins.\nG0_EXP5_PREFLIGHT_PROFILES.update(' + pprint.pformat(profiles_pf, width=110, sort_dicts=True) + ')\n')
     guard = GUARD.read_text(encoding='utf-8')
+    guard = ''.join(line for line in guard.splitlines(keepends=True)
+                    if not line.lstrip().startswith(('$isNormalR3DcUpload =', '$isNormalR3SolveUpload =')))
+    guard = guard.replace(' -or $isNormalR3DcUpload -or $isNormalR3SolveUpload', '')
     lines = []
     for kind in ('dc', 'solve'):
         rec = records[kind]

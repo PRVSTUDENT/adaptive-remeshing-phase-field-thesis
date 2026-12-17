@@ -5,12 +5,12 @@
 #PBS -q entryq
 #PBS -j oe
 #PBS -r n
-#PBS -o /scratchtemp/pr21vyci/runs/normal_baseline_r3_c2_c01_reg_entryq_solve/submit_PK_C2_R3_C01_REG_EQ.log
+#PBS -o /scratchtemp/pr21vyci/runs/mode1_normal_baseline_r3_c2_c01_reg_entryq_solve/submit_PK_C2_R3_C01_REG_EQ.log
 #PBS -m abe
 #PBS -M pr21vyci@mailserver.tu-freiberg.de
 
 set -euo pipefail
-RUN_DIR="/scratchtemp/pr21vyci/runs/normal_baseline_r3_c2_c01_reg_entryq_solve"
+RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_normal_baseline_r3_c2_c01_reg_entryq_solve"
 mkdir -p "${RUN_DIR}/attempts"
 cd "${RUN_DIR}"
 if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi

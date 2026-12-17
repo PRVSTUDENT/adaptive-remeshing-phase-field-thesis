@@ -22,6 +22,12 @@ assert hashlib.sha256(dest.read_bytes()).hexdigest() == '0f8649330769c1be515f526
 spec = importlib.util.spec_from_file_location('trust', root / 'scripts/hpc/exp_v5_g0_patch_trust_root.py')
 trust = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(trust)
+spec_pf = importlib.util.spec_from_file_location('preflight', root / 'scripts/hpc/preflight_package49_authorization.py')
+preflight = importlib.util.module_from_spec(spec_pf)
+spec_pf.loader.exec_module(preflight)
+spec_gate = importlib.util.spec_from_file_location('gate', root / 'scripts/hpc/mode1_execution_gate.py')
+gate = importlib.util.module_from_spec(spec_gate)
+spec_gate.loader.exec_module(gate)
 base = dest.parent / 'regression_c2_c01'
 for stage in ('dc', 'solve'):
     paths = list((base / stage).glob('*_MANIFEST.json'))
@@ -30,5 +36,13 @@ for stage in ('dc', 'solve'):
     for name, digest in man['files'].items():
         assert hashlib.sha256((paths[0].parent / name).read_bytes()).hexdigest() == digest
     trust.validate_g0_manifest(man, man['files'], man['jobs'][0], paths[0])
+    gate.validate_manifest(paths[0], root=root)
+    pf = preflight.G0_EXP5_PREFLIGHT_PROFILES[man['g0_qualification_contract']]
+    assert pf['manifest_sha'] == hashlib.sha256(paths[0].read_bytes()).hexdigest().upper()
+    assert pf['uel_sha'] == man['uel_sha256'] and pf['job'] == man['jobs'][0]['id']
+    if stage == 'solve':
+        dc = list((base / 'dc').glob('*_MANIFEST.json'))[0]
+        assert pf['dc_manifest_sha'] == hashlib.sha256(dc.read_bytes()).hexdigest().upper()
+        assert man['predecessor_dc_manifest_sha256'] == hashlib.sha256(dc.read_bytes()).hexdigest()
     print(stage, 'exact manifest validation PASS')
 print('capacity/anchor-only source audit PASS')

@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / 'models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c01_exp5_r2_r125_nols_u0055_entryq'
@@ -32,18 +33,25 @@ def write(path, content):
 
 def run():
     if DST.exists():
-        raise RuntimeError('Refusing to overwrite an existing candidate')
+        if sys.argv[1:] != ['--refresh'] or not (DST / 'PREPARATION_SUMMARY.json').is_file():
+            raise RuntimeError('Refusing to overwrite an existing candidate without --refresh')
+        summary = json.loads((DST / 'PREPARATION_SUMMARY.json').read_text(encoding='utf-8'))
+        if summary['status'] != 'CANDIDATE_ONLY_NOT_QUALIFIED':
+            raise RuntimeError('Refusing to change an executed or qualified candidate')
+        for folder in (DST / 'dc', DST / 'solve'):
+            if list(folder.glob('*receipt*')) or (folder / 'evidence').exists():
+                raise RuntimeError('Refusing to overwrite candidate with execution evidence')
     assert sha(R3).upper() == R3_SHA
     dc_sha = None
     summaries = {}
     for kind in ('dc', 'solve'):
         source = SRC / kind
         target = DST / kind
-        target.mkdir(parents=True)
+        target.mkdir(parents=True, exist_ok=True)
         suffix = '_DC' if kind == 'dc' else ''
         old_job, job = OLD + suffix, NEW + suffix
         old_run = f'/scratchtemp/pr21vyci/runs/mode1_c2_c01_r125_nols_u0055_entryq_{kind}'
-        run_dir = f'/scratchtemp/pr21vyci/runs/normal_baseline_r3_c2_c01_reg_entryq_{kind}'
+        run_dir = f'/scratchtemp/pr21vyci/runs/mode1_normal_baseline_r3_c2_c01_reg_entryq_{kind}'
         old_manifest = source / f'M1_{old_job}_MANIFEST.json'
         man = json.loads(old_manifest.read_text(encoding='utf-8'))
         replacements = [(old_run, run_dir), (OLD_CAMPAIGN, NEW_CAMPAIGN),
