@@ -1,3 +1,15 @@
+## 17 December 07:38 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): ALL 4 V2 Stage-1 DATACHECKs PASS (`1429457`–`1429460 Exit_status=0`); Stage-2 SOLVE Candidate Prepared for All 4 Chains (`1E1F1F7D...`, `2/2 PASS`; `0` Active PBS Pending `HND-006`, `master OPEN`, Model: `Gemini 4 Hydrogen (High)`)
+
+- **Reconciled `HND-C22R-ADAPTINC-ENTRYQ-20261217-005` (`APPROVE / CONTINUE`, `02F8AD7D...`) & Deployed V2 Stage-1 Candidate (`V2_STAGE1_LIVE_DEPLOYMENT_RECEIPT.json` `6F4BECB3...`)**:
+  - Deployed exact hash-bound 3-file candidate (`exp_v5_g0_patch_trust_root.py` `B8DB3E9B -> 316FC1CA`, `preflight_package49_authorization.py` `D81D5FAC -> 2FD9DB53`, `.agents/scripts/Invoke-GuardedSsh.ps1` `2D701FF0 -> F5DFAC35`), `py_compile_ok=True`, `ps1_ast_errors=0`.
+  - Live `-VerifyOnly` passed on all 4 V2 Stage-1 DCs, then submitted each once via `scripts/hpc/Invoke-Mode1Execution.ps1` (`STAGED_HASHES_VERIFIED_6`):
+    1. **`PK_C2_C00_EXP5R1_DONOR_V2_EQ_DC` (`1429457.mmaster02`)**: `shortq` on `mnode001/4`, `21s`, **`Exit_status = 0` PASS** (`dc_passed = true`) -> sealed receipt `project_coordination/p1_c2_v2_eq_stage1_terminal_receipt.json` (`20CB19D7...`).
+    2. **`PK_C4_EXP5R1_SEVENHOLE_DONOR_V2_EQ_DC` (`1429458.mmaster02`)**: `shortq` on `mnode004/5`, `23s`, **`Exit_status = 0` PASS** (`dc_passed = true`) -> sealed receipt `project_coordination/p2_c4_v2_eq_stage1_terminal_receipt.json` (`39515D05...`).
+    3. **`PK_EXP5R1_PATCH_RESTART_V2_EQ_DC` (`1429459.mmaster02`)**: `shortq` on `mnode008/4`, `21s`, **`Exit_status = 0` PASS** (`dc_passed = true`) -> sealed receipt `project_coordination/g0_restart_v2_eq_stage1_terminal_receipt.json` (`B429BE31...`; removing `MISESERI` resolved the `*RESTART, READ` fatal DATACHECK error cleanly).
+    4. **`PK_C1_C00_EXP5R1_DONOR_V5_EQ_DC` (`1429460.mmaster02`)**: `shortq` on `mnode001/4`, `21s`, **`Exit_status = 0` PASS** (`dc_passed = true`) -> sealed receipt `project_coordination/p0_c1_v5_eq_stage1_terminal_receipt.json` (`C6C270A9...`).
+- **Isolated 3-File V2 Stage-2 SOLVE Candidate Built & Verified (`controller_v2_remediation_stage2_candidate/CANDIDATE_SUMMARY.json` `1E1F1F7D...`, `2/2 PASS` in `2.810s`, `0` Live Edits Until `HND-006`)**:
+  - Registers `PK_C2_C00_EXP5R1_DONOR_V2_EQ` (`4h`), `PK_C4_EXP5R1_SEVENHOLE_DONOR_V2_EQ` (`4h`), `PK_EXP5R1_PATCH_RESTART_V2_EQ` (`1h`), and `PK_C1_C00_EXP5R1_DONOR_V5_EQ` (`2h`) bound strictly to sealed Stage-1 receipts `1429457`–`1429460`. Next: commit/push and submit `HND-C22R-ADAPTINC-ENTRYQ-20261217-006` for immediate Stage-2 SOLVE execution.
+
 ## 17 December 07:30 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): Isolated V2 Remediation Packages & Stage-1 DC Candidate Prepared Offline (`3/3 PASS`; `0` Live Edits, `0` New PBS Pending `HND-005` `APPROVE`, `master OPEN`, Model: `Gemini 4 Hydrogen (High)`)
 
 - **Reconciled `HND-C22R-ADAPTINC-ENTRYQ-20261217-004` (`APPROVE / CONTINUE`, `080595F2...`)**:

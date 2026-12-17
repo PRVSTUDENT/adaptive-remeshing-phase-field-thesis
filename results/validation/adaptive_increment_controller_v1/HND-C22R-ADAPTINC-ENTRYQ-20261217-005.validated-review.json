@@ -1,0 +1,41 @@
+{
+  "outer_envelope": {
+    "bridge_handoff_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-005",
+    "status": "OK",
+    "copied_at": "2026-12-17T06:21:13.266Z",
+    "response_chars": 2746,
+    "archive_source": "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\archive\\response_20261217_072036_HND-C22R-ADAPTINC-ENTRYQ-20261217-005.json"
+  },
+  "validated_review": {
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-ENTRYQ-20261217-005",
+    "task_id": "METHOD_C_V2_REMEDIATION_OFFLINE_PACKAGES_20261217",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+    "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+    "decision": "APPROVE",
+    "action": "CONTINUE",
+    "review_summary": "V2 remediation packages and 3-file Stage-1 DC candidate A419D3A1... APPROVED; commit 1a514440 verified. Remediations are bounded solver-control changes only: Case 2/4 Step 2 RIKS replaced by monotonic *STATIC with line search, G0 restart V2 MISESERI removed, Case 1 V5 line-search controls with dt_min 1e-11 and INC=4000; physics, mesh, tolerances, EXP_V5_R1 unchanged as reported. Deploy candidate with before/after hash verification, -VerifyOnly fail-closed, submit each of the 4 Stage-1 DCs once via Invoke-Mode1Execution.ps1 on entryq; Stage-2 SOLVEs remain gated until respective DC pass plus Stage-2 review, same-day chain.",
+    "evidence_labels": {
+      "commit_1a514440_on_branch": "DIRECTLY_VERIFIED",
+      "candidate_tests_and_decks": "REPORTED_ONLY"
+    },
+    "gaps": [
+      "V2 solver-control fixes unverified until DC and SOLVE execution.",
+      "No qualified donors or restart parity yet."
+    ],
+    "master_goal_status": "OPEN",
+    "master_goal_complete": false,
+    "next_instruction_to_antigravity": "Execute now: deploy 3-file candidate exactly as hash-bound, verify hashes, submit PK_C2_C00_EXP5R1_DONOR_V2_EQ_DC, PK_C4_EXP5R1_SEVENHOLE_DONOR_V2_EQ_DC, PK_EXP5R1_PATCH_RESTART_V2_EQ_DC, PK_C1_C00_EXP5R1_DONOR_V5_EQ_DC once each via Invoke-Mode1Execution.ps1, record PBS IDs, monitor to completion, harvest receipts; for each passing DC prepare Stage-2 SOLVE registration candidate and submit one bridge handoff requesting Stage-2 authorization same day; record failures with diagnosis, no retries. Preserve Lane A, EXP_V5_R1, FIX-13, frozen UEL CE8D5EDC, tolerances, protected jobs. Report model used. Master goal OPEN; no GOAL_COMPLETE.",
+    "next_operation": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "method_c_complex_models_sequential",
+      "numerical_uncertainty": "V2 monotonic STATIC, restart deck fix and Case 1 controls unverified until DATACHECK and SOLVE execution.",
+      "expected_numerical_result": "Four Stage-1 DC PBS IDs and terminal receipts harvested; passing chains advanced to Stage-2 SOLVE review.",
+      "indicator_type": "DAMAGE_ENVELOPE",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    }
+  }
+}
