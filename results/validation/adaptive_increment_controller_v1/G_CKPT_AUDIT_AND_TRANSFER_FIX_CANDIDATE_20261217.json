@@ -1,0 +1,326 @@
+{
+  "schema": "METHOD_C_G_CKPT_AUDIT_AND_TRANSFER_FIX_CANDIDATE_20261217",
+  "generated_date": "2026-12-17",
+  "model_used": "Gemini 4 Neon (High)",
+  "new_pbs_submissions": 0,
+  "live_code_edits": 0,
+  "master_goal_status": "OPEN",
+  "six_gate_audits": {
+    "1429465_P0_CASE1_V5": {
+      "overall_scientific_disposition": "FAIL",
+      "overall_pass": false,
+      "checkpoint": {
+        "step": 1,
+        "inc": 456,
+        "step_time": 0.9015000000000003,
+        "u2_mm": 0.00885,
+        "rf2_kN": 1.0761224,
+        "expected_step": 1,
+        "expected_step_time": 0.9015,
+        "expected_u2_mm": 0.00885,
+        "is_step1_terminal_sta_inc": true,
+        "identity_pass": true
+      },
+      "specimen_counts": {
+        "nnode": 2988,
+        "n_q4": 2818,
+        "n_t3": 88,
+        "nphys": 2906,
+        "active_physical_history_points": 11360,
+        "allocated_snapshot_history_slots": 11624,
+        "additional_t3_storage_slots": 264
+      },
+      "audit_invocation_note": "Native audit raised KeyError(1) because DAT N_PHYS uses FREQUENCY=5 and snapshot checkpoint landed on Step 1 Inc 456 (len(dat_phys)==0). Nodal U1/U2/U3 for (1,456) were sourced from odb_extract.json.gz (32-bit float ODB frame, 2988 nodes); float32 rounding floor applies to G_CKPT_01 and dat_u3_diff.",
+      "G_CKPT_01": {
+        "disposition": "FAIL",
+        "sv_phase_vs_dn_c_max_diff": 5.551115123125783e-17,
+        "max_abs_free_dof_residual_kN": 0.0003692094070464236,
+        "global_rf2_sum_kN": -8.130350579671486e-06,
+        "top_sum_rf2_vs_dat_rp_diff_kN": 1.0139216451987565e-05,
+        "dat_rounding_floor_kN": 8.924507179124521e-08
+      },
+      "G_CKPT_02": {
+        "disposition": "FAIL",
+        "max_phase_kkt_residual_kNmm": 1.1288451480766317e-06,
+        "tolerance_kNmm": 1e-06,
+        "worst_lower_active_sign_violation_kNmm": 0.0,
+        "worst_upper_active_sign_violation_kNmm": 0.0,
+        "active_lower_nodes": 0,
+        "active_upper_nodes": 0
+      },
+      "G_CKPT_03": {
+        "disposition": "FAIL",
+        "sta_accepted_count": 456,
+        "sta_vs_msg_exact_100pct": true,
+        "dat_error_count": 0,
+        "dat_u3_healing_violations": 0,
+        "dat_gp_healing_violations": 0,
+        "dat_freq5_pass": false,
+        "dat_freq5_missing_expected": [],
+        "odb_accepted_frames": 457,
+        "odb_exact_sta_coverage": false,
+        "odb_sdv1_healing_violations": 0,
+        "odb_sdv2_healing_violations": 0,
+        "odb_max_sdv1": 0.5041002631187439
+      },
+      "G_CKPT_04": {
+        "disposition": "FAIL",
+        "imix8_digest_verified": true,
+        "receipt_manifest_digest_verified": true,
+        "receipt_matches_snapshot": true,
+        "obstacle_conn_digest_match": true,
+        "obstacle_artifact_digest_match": true,
+        "checkpoint_identity_pass": true,
+        "max_dn_c_vs_dat_u3_diff": null,
+        "t3_storage_slots_strict_zero": true,
+        "odb_matched_count": 11360,
+        "odb_sdv2_max_abs_diff": 2.2591440274055685e-08,
+        "odb_parity_pass": true
+      },
+      "G_CKPT_05": {
+        "disposition": "PASS",
+        "min_dn_c": -5.644476093231302e-15,
+        "max_dn_c": 0.7265399706680855,
+        "rf2_ckpt_kN": 1.0761224,
+        "x_tip_d_ge_05_mm": 0.504068255
+      },
+      "G_CKPT_06": {
+        "disposition": "FAIL",
+        "row_count": 456,
+        "exact_sta_coverage": true,
+        "step1_ramp_max_inc_err_kNmm": 1.0379275955990294e-06,
+        "step1_ramp_cum_err_kNmm": 6.628471205544911e-07,
+        "step1_hold_count": 3,
+        "step1_hold_max_u2_dev_mm": 1.3262033485283986e-10,
+        "step1_hold_u2_constant_pass": true,
+        "step1_hold_max_inc_err_kNmm": 4.1351999999997974e-07,
+        "step1_hold_cum_err_kNmm": 3.9806000000017217e-07,
+        "step2_count": 0,
+        "step2_max_inc_err_kNmm": null,
+        "step2_cum_err_kNmm": null
+      }
+    },
+    "1429462_P1_CASE2_V2": {
+      "overall_scientific_disposition": "FAIL",
+      "overall_pass": false,
+      "checkpoint": {
+        "step": 1,
+        "inc": 20,
+        "step_time": 1.0,
+        "u2_mm": 0.005,
+        "rf2_kN": 0.54831437,
+        "expected_step": 1,
+        "expected_step_time": 1.0,
+        "expected_u2_mm": 0.005,
+        "is_step1_terminal_sta_inc": true,
+        "identity_pass": true
+      },
+      "specimen_counts": {
+        "nnode": 3010,
+        "n_q4": 2832,
+        "n_t3": 74,
+        "nphys": 2906,
+        "active_physical_history_points": 11402,
+        "allocated_snapshot_history_slots": 11624,
+        "additional_t3_storage_slots": 222
+      },
+      "audit_invocation_note": "native_unmodified_audit_donor_solve",
+      "G_CKPT_01": {
+        "disposition": "FAIL",
+        "sv_phase_vs_dn_c_max_diff": 1.3877787807814457e-17,
+        "max_abs_free_dof_residual_kN": 0.000833830636019578,
+        "global_rf2_sum_kN": -0.00043651179387538264,
+        "top_sum_rf2_vs_dat_rp_diff_kN": 0.0014527896820361041,
+        "dat_rounding_floor_kN": 8.878125448801683e-08
+      },
+      "G_CKPT_02": {
+        "disposition": "FAIL",
+        "max_phase_kkt_residual_kNmm": 2.1456716956866447e-06,
+        "tolerance_kNmm": 1e-06,
+        "worst_lower_active_sign_violation_kNmm": 0.0,
+        "worst_upper_active_sign_violation_kNmm": 0.0,
+        "active_lower_nodes": 0,
+        "active_upper_nodes": 0
+      },
+      "G_CKPT_03": {
+        "disposition": "FAIL",
+        "sta_accepted_count": 24,
+        "sta_vs_msg_exact_100pct": true,
+        "dat_error_count": 0,
+        "dat_u3_healing_violations": 0,
+        "dat_gp_healing_violations": 0,
+        "dat_freq5_pass": false,
+        "dat_freq5_missing_expected": [
+          [
+            2,
+            4
+          ]
+        ],
+        "odb_accepted_frames": 25,
+        "odb_exact_sta_coverage": false,
+        "odb_sdv1_healing_violations": 0,
+        "odb_sdv2_healing_violations": 0,
+        "odb_max_sdv1": 0.16876479983329773
+      },
+      "G_CKPT_04": {
+        "disposition": "PASS",
+        "imix8_digest_verified": true,
+        "receipt_manifest_digest_verified": true,
+        "receipt_matches_snapshot": true,
+        "obstacle_conn_digest_match": true,
+        "obstacle_artifact_digest_match": true,
+        "checkpoint_identity_pass": true,
+        "max_dn_c_vs_dat_u3_diff": 4.707025519357089e-09,
+        "t3_storage_slots_strict_zero": true,
+        "odb_matched_count": 11402,
+        "odb_sdv2_max_abs_diff": 7.260856693669382e-09,
+        "odb_parity_pass": true
+      },
+      "G_CKPT_05": {
+        "disposition": "FAIL",
+        "min_dn_c": 1.7150306610337742e-08,
+        "max_dn_c": 0.20547841529297448,
+        "rf2_ckpt_kN": 0.54831437,
+        "x_tip_d_ge_05_mm": null
+      },
+      "G_CKPT_06": {
+        "disposition": "FAIL",
+        "row_count": 24,
+        "exact_sta_coverage": true,
+        "step1_ramp_max_inc_err_kNmm": 1.5010518638735454e-07,
+        "step1_ramp_cum_err_kNmm": 8.904259493796359e-07,
+        "step1_hold_count": 2,
+        "step1_hold_max_u2_dev_mm": 0.00025000015273690234,
+        "step1_hold_u2_constant_pass": false,
+        "step1_hold_max_inc_err_kNmm": 1.9441336584504441e-07,
+        "step1_hold_cum_err_kNmm": 3.7421246624623657e-07,
+        "step2_count": 4,
+        "step2_max_inc_err_kNmm": 6.167940477965752e-06,
+        "step2_cum_err_kNmm": 6.447042769626302e-06
+      }
+    },
+    "1429463_P2_CASE4_V2": {
+      "overall_scientific_disposition": "FAIL",
+      "overall_pass": false,
+      "checkpoint": {
+        "step": 1,
+        "inc": 20,
+        "step_time": 1.0,
+        "u2_mm": 0.005,
+        "rf2_kN": 0.6821384,
+        "expected_step": 1,
+        "expected_step_time": 1.0,
+        "expected_u2_mm": 0.005,
+        "is_step1_terminal_sta_inc": true,
+        "identity_pass": true
+      },
+      "specimen_counts": {
+        "nnode": 2688,
+        "n_q4": 2465,
+        "n_t3": 101,
+        "nphys": 2566,
+        "active_physical_history_points": 9961,
+        "allocated_snapshot_history_slots": 10264,
+        "additional_t3_storage_slots": 303
+      },
+      "audit_invocation_note": "native_unmodified_audit_donor_solve",
+      "G_CKPT_01": {
+        "disposition": "FAIL",
+        "sv_phase_vs_dn_c_max_diff": 1.3877787807814457e-17,
+        "max_abs_free_dof_residual_kN": 0.0005227105700994217,
+        "global_rf2_sum_kN": -1.6912491771936544e-05,
+        "top_sum_rf2_vs_dat_rp_diff_kN": 0.0007483335920885903,
+        "dat_rounding_floor_kN": 1.199168826855206e-07
+      },
+      "G_CKPT_02": {
+        "disposition": "FAIL",
+        "max_phase_kkt_residual_kNmm": 1.1375497677255027e-06,
+        "tolerance_kNmm": 1e-06,
+        "worst_lower_active_sign_violation_kNmm": 0.0,
+        "worst_upper_active_sign_violation_kNmm": 0.0,
+        "active_lower_nodes": 0,
+        "active_upper_nodes": 0
+      },
+      "G_CKPT_03": {
+        "disposition": "FAIL",
+        "sta_accepted_count": 81,
+        "sta_vs_msg_exact_100pct": true,
+        "dat_error_count": 0,
+        "dat_u3_healing_violations": 0,
+        "dat_gp_healing_violations": 0,
+        "dat_freq5_pass": false,
+        "dat_freq5_missing_expected": [
+          [
+            2,
+            61
+          ]
+        ],
+        "odb_accepted_frames": 82,
+        "odb_exact_sta_coverage": false,
+        "odb_sdv1_healing_violations": 0,
+        "odb_sdv2_healing_violations": 0,
+        "odb_max_sdv1": 0.4153364896774292
+      },
+      "G_CKPT_04": {
+        "disposition": "PASS",
+        "imix8_digest_verified": true,
+        "receipt_manifest_digest_verified": true,
+        "receipt_matches_snapshot": true,
+        "obstacle_conn_digest_match": true,
+        "obstacle_artifact_digest_match": true,
+        "checkpoint_identity_pass": true,
+        "max_dn_c_vs_dat_u3_diff": 4.877354214949392e-09,
+        "t3_storage_slots_strict_zero": true,
+        "odb_matched_count": 9961,
+        "odb_sdv2_max_abs_diff": 1.8467119708431845e-09,
+        "odb_parity_pass": true
+      },
+      "G_CKPT_05": {
+        "disposition": "FAIL",
+        "min_dn_c": 0.00036932822275570986,
+        "max_dn_c": 0.1588325589222127,
+        "rf2_ckpt_kN": 0.6821384,
+        "x_tip_d_ge_05_mm": null
+      },
+      "G_CKPT_06": {
+        "disposition": "FAIL",
+        "row_count": 81,
+        "exact_sta_coverage": true,
+        "step1_ramp_max_inc_err_kNmm": 2.494496205260495e-07,
+        "step1_ramp_cum_err_kNmm": 1.4492444398504604e-06,
+        "step1_hold_count": 2,
+        "step1_hold_max_u2_dev_mm": 0.00025000015273690234,
+        "step1_hold_u2_constant_pass": false,
+        "step1_hold_max_inc_err_kNmm": 3.290175064438617e-07,
+        "step1_hold_cum_err_kNmm": 6.359194882825207e-07,
+        "step2_count": 61,
+        "step2_max_inc_err_kNmm": 9.616848727913739e-06,
+        "step2_cum_err_kNmm": 7.368563363057811e-06
+      }
+    }
+  },
+  "transfer_fix_candidate": {
+    "isolated_module": "results/validation/adaptive_increment_controller_v1/transfer_gap_tg06_posm_candidate.py",
+    "isolated_module_sha256": "A2E5B9498D51406BEDDCC0BCFFB960EFDD15D521A581EB881C3D78BE45330A99",
+    "regression_tests": "results/validation/adaptive_increment_controller_v1/tests/test_transfer_gap_tg06_posm_candidate.py",
+    "regression_tests_sha256": "3D276729E0E7041C31D81B7F653443F966E61220BC47A76EDE2595237E3A8B28",
+    "regression_tests_result": "8/8 PASS (0.003s)",
+    "untouched_live_targets_sha256": {
+      "f42_mixed_uel_committed_obstacle_exp_v5_r1.for": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+      "case3_single_job_orchestrator.py": "18491F569BEC8DCB488816622FBB6886666533548DE06A2A4A957C2F6F414DC1",
+      "isoparametric_gp_transfer.py": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1"
+    },
+    "defects_fixed_in_isolated_candidate": [
+      "GAP-TG-06: Removed /3 divisor on 1-GP triangular donor history; strict (eid,1)/(eid,0) read",
+      "GAP-TG-06: Replaced unweighted 4-GP quad average on triangular receivers with inverse isoparametric (xi,eta) + M_k(xi,eta) + convex_clamp",
+      "GAP-TG-06: Removed premature bbox clipping in same-flank fallback search while preserving FIX-13 slit isolation (cross_flank_violations==0)",
+      "GAP-TG-06: Fail-closed KeyError/ValueError on missing/invalid/unresolved keys (removed silent 0.0 fallback)",
+      "Consistency correction: Implemented exact Q4 (4-GP) and T3 (1-GP) receiver POS_M(eps) matching f42_mixed_uel plane-strain split, H_consistent := max(H_transferred, POS_M_receiver), and explicit elastic/AT2-fracture/history/total energy accounting"
+    ]
+  },
+  "audit_json_sha256": {
+    "G_CKPT_AUDIT_1429465_C1_V5.json": "FC6CFEFFE363BC565D9BB97F697D2A97789D87C8C9EEBA55BFE68F6E75836C50",
+    "G_CKPT_AUDIT_1429462_C2_V2_STEP1.json": "0D00BDCAD4805425CB18234B73A01CA9896C5C2B9C7B69E49D93CA6C663D5FAB",
+    "G_CKPT_AUDIT_1429463_C4_V2_STEP1.json": "8BB60347B0A394233BE1ACFF29C835ADA0A6FDC8AA0F505FF9805A5E6A81958D"
+  }
+}
