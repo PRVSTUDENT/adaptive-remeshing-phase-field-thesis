@@ -1,3 +1,17 @@
+## 17 December 14:06 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): `1429595.mmaster02` (`EXP_V5_R2` Case 2 V4) COMPLETED `500/500` Incs (`Exit_status=0`, `07:19`, `0` Cutbacks) & Native Audit **`G_CKPT_01..05 PASS`** (`G2=4.59e-11`, `0` Healing; `G6 FAIL` Strictly Preserved on Staggered `inc 102/452`; `0` Active PBS Pending `HND-015`, `master OPEN`, Model: `Gemini 4 Hydrogen (High)`)
+
+- **VPN Reconnected -> Terminal Harvest & Native `G_CKPT_01..06` Audit Complete (`EXP_V5_R2_C2_V4_EXECUTION_AND_AUDITS_20261217.{json,md}` `C20F59B0...` / `66C1D87E...`, `0` Active Cluster Jobs)**:
+  - **`1429595.mmaster02` (`PK_C2_C00_EXP5R2_DONOR_V4_EQ`, `mnode004/6`, `shortq`, `00:07:19` wall / `00:06:31` cput / `1322600kb`, `F Exit_status=0`)**: Completed ALL `500/500` increments (`t=1.00`, `0` cutbacks, `0` additional line-search evaluations, `THE ANALYSIS HAS COMPLETED SUCCESSFULLY`, snapshot `8612C668...` `410504 B`), proving `EXP_V5_R2` $C^1$ Regime-B (`EPS_REG=1.0D-7`) eliminated the period-2 chatter that stalled `1429500` (`Inc 456`) and `1429588` (`Inc 102`).
+  - **Unmodified `G_CKPT_01..06` Audit (`G_CKPT_AUDIT_1429595_C2_V4_R2_HOLD.json` `77DE36A0...`) — `5/6` PASS (`overall=FAIL` strictly on `G_CKPT_06`)**:
+    - `Checkpoint`: `PASS` (`Step 1, Inc 500, t=1.0, u2=0.006950 mm, rf2=0.71156698 kN`).
+    - **`G_CKPT_01 PASS`**: `max_abs_free_dof_residual_kN = 5.4342e-08 <= 1e-7`, `global_rf2_sum_kN = -7.3510e-08 <= 1e-7`.
+    - **`G_CKPT_02 PASS`**: `max_phase_kkt_residual_kNmm = 4.5879e-11` (`21,796x` below `1e-6`), `668` active lower nodes, `0.0` sign viols.
+    - **`G_CKPT_03 PASS`**: `sta=500`, `odb=500`, **`0` DAT healing viols**, **`0` ODB healing viols**.
+    - **`G_CKPT_04 PASS`**: `dat_u3=4.935e-09`, `odb_sdv2=2.526e-08` (`11,402` GPs, `222` zero T3 slots).
+    - **`G_CKPT_05 PASS`**: `max_dn_c=0.585488 >= 0.50`, `x_tip_d_ge_05_mm=0.50 mm`.
+    - **`G_CKPT_06 FAIL`** (strictly preserved): `50/50` hold incs settled (`hold_u2_constant_pass=true 1.65e-10 mm`, `hold_last_inc dE_el=1.00e-10, dE_frac=5.00e-11`); `498/500` incs `<= 1e-7`, while `2/500` staggered transition increments exceeded `1e-7` (`inc=102 t=0.204 dW-dEtot=+1.181e-6` at `20x` ramp knee; `inc=452 t=0.904 dW-dEtot=+3.754e-7` at hold knee decaying `454: 7.71e-8 -> 500: ~1e-10`), matching `1429465`'s known one-pass staggered release signature (`1.038e-6 / 4.135e-7`).
+  - Next: commit/push and submit `HND-C22R-ADAPTINC-ENTRYQ-20261217-015` for decision on `1429595` (`G_CKPT_01..05 PASS`, staggered `G6` disposition) and next rollout (`Case 1 V6` / `Case 4 7-hole` `EXP_V5_R2` donors + `Case 2` FIX-13 transfer pilot).
+
 ## 17 December 13:56 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): `1429594.mmaster02` (`EXP_V5_R2` Stage-1 DC) PASS `Exit_status=0` & `1429595.mmaster02` (`EXP_V5_R2` Case 2 V4 SOLVE) Running at `Inc 295 (t=0.590)` Before Local `eduVPN` Disconnect (`0` Retries, `master OPEN`, Model: `Gemini 4 Hydrogen (High)`)
 
 - **Reconciled `HND-C22R-ADAPTINC-ENTRYQ-20261217-014` (`APPROVE / CONTINUE`, `E24CE1F8...`)**:
