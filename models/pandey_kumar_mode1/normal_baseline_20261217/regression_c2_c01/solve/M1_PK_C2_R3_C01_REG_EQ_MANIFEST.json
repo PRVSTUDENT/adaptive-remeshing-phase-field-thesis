@@ -1,0 +1,139 @@
+{
+    "adapter":  "mode1-exp-v5-g0-patch-v1",
+    "batch_name":  "M1_PK_C2_R3_C01_REG_EQ",
+    "scientific_scope":  "MODE1",
+    "technical_stage":  "C1-2",
+    "campaign_id":  "NORMAL_BASELINE_R3_C2_C01_REGRESSION",
+    "operation_id":  "NORMAL_BASELINE_R3_C2_C01_REGRESSION_SOLVE",
+    "g0_qualification_contract":  "NORMAL_BASELINE_R3_C2_C01_REG_SOLVE_V1",
+    "stage":  2,
+    "stage_kind":  "NONMATCHING_TRANSFER_SOLVE",
+    "stage_job_name":  "PK_C2_R3_C01_REG_EQ",
+    "remote_run_dir":  "/scratchtemp/pr21vyci/runs/normal_baseline_r3_c2_c01_reg_entryq_solve",
+    "controller_entrypoint":  "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath models\\pandey_kumar_mode1\\normal_baseline_20261217\\regression_c2_c01\\solve\\M1_PK_C2_R3_C01_REG_EQ_MANIFEST.json",
+    "direct_qsub_prohibited":  true,
+    "purpose":  "R3 capacity regression against R2 C01 1429893; compare RF2 and max_d at matched states.",
+    "acceptance":  "Stage-2 SOLVE Exit 0 + ANALYSIS COMPLETE + fail-closed parser/IMIX8/coupled equilibrium/bounds/irreversibility PASS",
+    "acceptance_criteria":  [
+                                "Stage-2 SOLVE Exit 0 + ANALYSIS COMPLETE + fail-closed parser/IMIX8/coupled equilibrium/bounds/irreversibility PASS"
+                            ],
+    "max_submissions":  1,
+    "automatic_retry":  false,
+    "uel_source":  "models/pandey_kumar_mode1/normal_baseline_20261217/f42_mixed_uel_committed_obstacle_exp_v5_r3.for",
+    "uel_sha256":  "0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A",
+    "uel_content_anchor_sha256":  "E76B563DAF3817B7392A6194A6CF56056EB9032C0F78C352BF2E13AD715953B5",
+    "launched_deck_sha256":  "083BE44EDF287C050E3FE05B3E447E66CE911C36EB8DDDEB5E945B0868A79121",
+    "canonical_mesh_sha256":  "14C60A224F9A1E81DA958B9DCB58A53807DEFC2266C2B92762FC8F40D126744E",
+    "nphys":  2983,
+    "nnode":  3033,
+    "schema":  "A6CBSTATE_v3",
+    "marker_bytes":  4,
+    "attempt_id":  "pk_c2_r3_c01_reg_eq-0001",
+    "auth_id":  "PK_C2_R3_C01_REG_EQ-AUTH-0001",
+    "reservation_id":  "RES-PK_C2_R3_C01_REG_EQ-0001",
+    "deck_stats":  {
+                       "n_nodes":  3033,
+                       "n_quads":  2801,
+                       "n_tris":  182,
+                       "n_phys":  2983,
+                       "n_bottom":  51,
+                       "n_top":  51,
+                       "pin_node":  26,
+                       "rp_node":  999999,
+                       "n_hanging_equations":  0,
+                       "conforming_red_green":  true,
+                       "green_q4_split_count":  0,
+                       "green_t3_split_count":  109,
+                       "inp_sha256":  "083be44edf287c050e3fe05b3e447e66ce911c36eb8dddeb5e945b0868a79121",
+                       "restart_read":  false
+                   },
+    "contract_summary":  {
+                             "mode":  "FRESH",
+                             "nnode":  3033,
+                             "nphys":  2983,
+                             "mesh_sha256":  "14C60A224F9A1E81DA958B9DCB58A53807DEFC2266C2B92762FC8F40D126744E",
+                             "d_lb_digest":  "8B03BBC349A471B8",
+                             "conn_digest":  "1D8CF9ABC2D800D7",
+                             "d_lb_max":  0.3044812699975285,
+                             "d_lb_min":  2.1966176000000013E-08,
+                             "contract_files":  {
+                                                    "cb_exec_mode_v3.txt":  "ccb801452137c8f3649bb1b62789fb3becddd21b7a8fcdbb647705154c9a94ab",
+                                                    "cb_exec_mode_v3.sha256":  "c6ce7255f05f4b2829d5c74460c5a92e2dcf1473b4c530be81fac1b4c1fbc27b",
+                                                    "cb_attempt_auth_v1.txt":  "adee15c277c6a9b5b59d0f461ff86e30a96e8b71d36160be6c544d39b9be0827",
+                                                    "cb_attempt_auth_v1.sha256":  "59b51845b6fde67e3db03f63c8a6ab6591b852796e768a34ba20451ae9ce379a",
+                                                    "cb_obstacle_v1.txt":  "a63def7aa63a7cd5d92bb18ae33c5c8414ebcc6e517089419526a5967153591e",
+                                                    "cb_obstacle_v1.sha256":  "287849ff8be251783b42b20b00565a000a4765fc487bc5f7d1c6a452a3fad40b"
+                                                }
+                         },
+    "files":  {
+                  "PK_C2_C01_R125_NOLS_U0055.inp":  "083be44edf287c050e3fe05b3e447e66ce911c36eb8dddeb5e945b0868a79121",
+                  "f42_mixed_uel_committed_obstacle_exp_v5_r3.for":  "0f8649330769c1be515f52684cdd27e36ea668cb244dab68810298c7abb24e4a",
+                  "job_notifications.sh":  "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+                  "n2_execution_guard.py":  "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+                  "submit_PK_C2_R3_C01_REG_EQ.pbs":  "5a73a84e19b39c0455dd79da518d5e879138cdcc180604d0c8921bb44bae8e01",
+                  "cb_exec_mode_v3.txt":  "ccb801452137c8f3649bb1b62789fb3becddd21b7a8fcdbb647705154c9a94ab",
+                  "cb_exec_mode_v3.sha256":  "c6ce7255f05f4b2829d5c74460c5a92e2dcf1473b4c530be81fac1b4c1fbc27b",
+                  "cb_attempt_auth_v1.txt":  "adee15c277c6a9b5b59d0f461ff86e30a96e8b71d36160be6c544d39b9be0827",
+                  "cb_attempt_auth_v1.sha256":  "59b51845b6fde67e3db03f63c8a6ab6591b852796e768a34ba20451ae9ce379a",
+                  "cb_obstacle_v1.txt":  "a63def7aa63a7cd5d92bb18ae33c5c8414ebcc6e517089419526a5967153591e",
+                  "cb_obstacle_v1.sha256":  "287849ff8be251783b42b20b00565a000a4765fc487bc5f7d1c6a452a3fad40b"
+              },
+    "jobs":  [
+                 {
+                     "id":  "PK_C2_R3_C01_REG_EQ",
+                     "job_kind":  "SOLVE",
+                     "execution_mode":  "SOLVE",
+                     "datacheck":  "PK_C2_R3_C01_REG_EQ_DC.dat",
+                     "input":  "PK_C2_C01_R125_NOLS_U0055.inp",
+                     "user_subroutine":  "f42_mixed_uel_committed_obstacle_exp_v5_r3.for",
+                     "pbs":  "submit_PK_C2_R3_C01_REG_EQ.pbs",
+                     "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/normal_baseline_r3_c2_c01_reg_entryq_solve/submit_PK_C2_R3_C01_REG_EQ.pbs\"",
+                     "command_sha256":  "5247c34b1da60007881c9220767e0c319d4834200d2477c6599d7ed57154c44d",
+                     "cpus":  1,
+                     "memory_gb":  16,
+                     "walltime_hours":  2,
+                     "queue":  "entryq",
+                     "execution":  "single-rank serial",
+                     "mpi":  false,
+                     "smp":  false,
+                     "depends_on":  [
+
+                                    ],
+                     "max_submissions":  1,
+                     "purpose":  "R3 capacity regression against R2 C01 1429893; compare RF2 and max_d at matched states."
+                 }
+             ],
+    "execution_authorization_status":  "CANDIDATE_ONLY_PENDING_REGISTRATION_AND_SCIENTIFIC_REVIEW",
+    "predecessor_dc_job_id":  "PK_C2_R3_C01_REG_EQ_DC",
+    "predecessor_dc_manifest_sha256":  "1726ea5e3db027eff43e35608bc8b54cc3520961b9dc214bf6e05395f59e9ab1",
+    "transfer_provenance":  {
+                                "donor_job":  "1429595.mmaster02",
+                                "donor_step":  1,
+                                "donor_inc":  190,
+                                "donor_t":  0.3799999952316284,
+                                "donor_u2_mm":  0.0055014286,
+                                "step2_target_u2_mm":  0.00565,
+                                "step2_mode":  "MONOTONIC_STATIC_DT_0.025_LINE_SEARCH_0",
+                                "conforming_check":  {
+                                                         "conforming_q4_t3":  true,
+                                                         "hanging_ties":  0,
+                                                         "t_junctions":  0,
+                                                         "unexpected_interior_deg1":  0,
+                                                         "min_q4_jacobian":  1.9401305851793551E-05,
+                                                         "min_t3_area":  9.67764959099171E-06,
+                                                         "n_nodes":  3033,
+                                                         "n_quads":  2801,
+                                                         "n_tris":  182
+                                                     },
+                                "hole_checks":  [
+                                                    {
+                                                        "cx":  0.6500000044387225,
+                                                        "cy":  0.6499999978725232,
+                                                        "r":  0.09999999717370803,
+                                                        "min_node_radius_mm":  0.09999996871859511,
+                                                        "hole_interior_untouched":  true
+                                                    }
+                                                ],
+                                "gap_tg_06_posm_gps_lifted":  5795
+                            }
+}

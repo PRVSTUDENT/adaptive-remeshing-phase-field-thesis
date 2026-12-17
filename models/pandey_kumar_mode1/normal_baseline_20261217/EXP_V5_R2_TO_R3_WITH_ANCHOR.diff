@@ -1,0 +1,156 @@
+--- EXP_V5_R2.for
++++ EXP_V5_R3.for
+@@ -229,7 +229,7 @@
+ C ======================================================================
+       SUBROUTINE UEXTERNALDB(LOP,LRESTART,TIME,DTIME,KSTEP,KINC)
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER(N_CAPACITY=150000)
++      PARAMETER(N_CAPACITY=400000)
+       PARAMETER(N_NODE_CAP=200000)
+ 
+       DOUBLE PRECISION SV_PHASE_COMMITTED(N_CAPACITY)
+@@ -576,7 +576,7 @@
+      4     PERIOD)
+       INCLUDE 'ABA_PARAM.INC'
+       PARAMETER(ZERO=0.D0,ONE=1.D0,TWO=2.D0,THREE=3.D0,FOUR=4.D0,
+-     1 HALF=0.5D0,SIX=6.D0,N_CAPACITY=150000)
++     1 HALF=0.5D0,SIX=6.D0,N_CAPACITY=400000)
+       PARAMETER(N_NODE_CAP=200000)
+ 
+       DIMENSION RHS(MLVARX,1),AMATRX(NDOFEL,NDOFEL),
+@@ -1460,7 +1460,7 @@
+      3 NDI,NSHR,NTENS,NSTATV,PROPS,NPROPS,COORDS,DROT,PNEWDT,
+      4 CELENT,DFGRD0,DFGRD1,NOEL,NPT,LAYER,KSPT,KSTEP,KINC)
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER(N_CAPACITY=150000)
++      PARAMETER(N_CAPACITY=400000)
+       CHARACTER*80 CMNAME
+       DIMENSION STRESS(NTENS),STATEV(NSTATV),DDSDDE(NTENS,NTENS),
+      1 STRAN(NTENS),DSTRAN(NTENS),TIME(2),PREDEF(1),DPRED(1),
+@@ -1559,7 +1559,7 @@
+ C     RC03: deterministic initialisation of EVERY process-local state
+ C     array.  Nothing is left to retained or compiler-defined memory.
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER (N_CAPACITY=150000)
++      PARAMETER (N_CAPACITY=400000)
+       PARAMETER (N_NODE_CAP=200000)
+       DOUBLE PRECISION SV_PHASE_COMMITTED(N_CAPACITY)
+       DOUBLE PRECISION SV_PHASE_TRIAL(N_CAPACITY)
+@@ -1675,7 +1675,7 @@
+ C     RC03-G: measure the sequential-unformatted record marker size of
+ C     the ACTIVE Fortran build instead of assuming 4 bytes.
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER (N_CAPACITY=150000)
++      PARAMETER (N_CAPACITY=400000)
+       INTEGER RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD, RL_MRKB,
+      1        RL_NEVAL, RL_LASTK, RL_SBYTES
+       COMMON /CB_RLC2/ RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD,
+@@ -1781,7 +1781,7 @@
+ C     binding mismatch, 67 schema mismatch, 68 authorisation digest
+ C     mismatch, 69 authorisation binding mismatch.
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER (N_CAPACITY=150000)
++      PARAMETER (N_CAPACITY=400000)
+       INTEGER RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD, RL_MRKB,
+      1        RL_NEVAL, RL_LASTK, RL_SBYTES
+       COMMON /CB_RLC2/ RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD,
+@@ -2404,7 +2404,7 @@
+ C     The payload is re-read and re-validated BEFORE the receipt manifest
+ C     is written.
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER (N_CAPACITY=150000)
++      PARAMETER (N_CAPACITY=400000)
+       PARAMETER (N_NODE_CAP=200000)
+       DOUBLE PRECISION SV_PHASE_COMMITTED(N_CAPACITY)
+       DOUBLE PRECISION SV_PHASE_TRIAL(N_CAPACITY)
+@@ -2733,7 +2733,7 @@
+ C     nodal inventory size, the committed nodal obstacle digest and the
+ C     digest of the obstacle artifact the payload was built from.
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER (N_CAPACITY=150000)
++      PARAMETER (N_CAPACITY=400000)
+       PARAMETER (N_NODE_CAP=200000)
+       INTEGER RL_STAGE, RL_NREC, RL_FAIL, RL_ARMED, RL_MAXIDX,
+      1        RL_WSTEP, RL_WINC, RL_SNAPSTEP, RL_SNAPDONE, RL_NWRITE
+@@ -2834,7 +2834,7 @@
+       SUBROUTINE IREAD_RECEIPT(RECF, IERR)
+ C     EXP_V1 / RC03-F: read and authenticate the immutable hold receipt.
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER (N_CAPACITY=150000)
++      PARAMETER (N_CAPACITY=400000)
+       CHARACTER*512 RECF
+       INTEGER IERR
+       INTEGER RC_NREC, RC_NPHYS, RC_STEP, RC_INC, RC_BYTES, RC_MRK,
+@@ -3029,7 +3029,7 @@
+ C     30 nodal payload integrity, 41 node count, 42 nodal payload
+ C     read, 43 connectivity.
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER (N_CAPACITY=150000)
++      PARAMETER (N_CAPACITY=400000)
+       PARAMETER (N_NODE_CAP=200000)
+       DOUBLE PRECISION SV_PHASE_COMMITTED(N_CAPACITY)
+       DOUBLE PRECISION SV_PHASE_TRIAL(N_CAPACITY)
+@@ -3466,7 +3466,7 @@
+ C     read, to the actually resolved restoration paths and to the
+ C     committed nodal payload.
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER (N_CAPACITY=150000)
++      PARAMETER (N_CAPACITY=400000)
+       PARAMETER (N_NODE_CAP=200000)
+       CHARACTER*512 RSTDIR, SNAPF
+       INTEGER IERR
+@@ -3598,7 +3598,7 @@
+ C     called here (the Abaqus 2024 subroutine reference states that
+ C     UEXTERNALDB must not call XIT).
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER (N_CAPACITY=150000)
++      PARAMETER (N_CAPACITY=400000)
+       INTEGER RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD, RL_MRKB,
+      1        RL_NEVAL, RL_LASTK, RL_SBYTES
+       COMMON /CB_RLC2/ RL_MODE, RL_MODEOK, RL_LOP4, RL_NPHYSD,
+@@ -3929,7 +3929,7 @@
+ C     in UN_E(PHYSIDX,1..NLOC), so the accepted-increment audit uses the
+ C     unconstrained residual and the exact nodal iterate.
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER (N_CAPACITY=150000)
++      PARAMETER (N_CAPACITY=400000)
+       PARAMETER (N_NODE_CAP=200000)
+ 
+       DOUBLE PRECISION D_LB_N(N_NODE_CAP), D_UB_N(N_NODE_CAP),
+@@ -4087,7 +4087,7 @@
+ C     D_LB_N and the committed active set are NEVER rolled back and NEVER
+ C     increased here.
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER (N_CAPACITY=150000)
++      PARAMETER (N_CAPACITY=400000)
+       PARAMETER (N_NODE_CAP=200000)
+ 
+       DOUBLE PRECISION D_LB_N(N_NODE_CAP), D_UB_N(N_NODE_CAP),
+@@ -4149,7 +4149,7 @@
+ C     coverage, 82 incomplete element coverage, 83 inconsistent duplicate
+ C     nodal contribution, 84 non-finite nodal phase, 90 obstacle absent.
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER (N_CAPACITY=150000)
++      PARAMETER (N_CAPACITY=400000)
+       PARAMETER (N_NODE_CAP=200000)
+ 
+       DOUBLE PRECISION D_LB_N(N_NODE_CAP), D_UB_N(N_NODE_CAP),
+@@ -4342,7 +4342,7 @@
+ C     range, 110 element identity, 111 node count per element type,
+ C     112 connectivity digest, 113 obstacle digest, 114 truncated.
+       INCLUDE 'ABA_PARAM.INC'
+-      PARAMETER (N_CAPACITY=150000)
++      PARAMETER (N_CAPACITY=400000)
+       PARAMETER (N_NODE_CAP=200000)
+ 
+       DOUBLE PRECISION D_LB_N(N_NODE_CAP), D_UB_N(N_NODE_CAP),
+@@ -4803,7 +4803,7 @@
+ C     content hash of the compiled source and cannot be satisfied by any
+ C     other build (frozen CE8D5EDC, RC-03 V4 92D1A3EC or r5 E72E00D3).
+       CHARACTER*64 OUT
+-      OUT = '22520AA46EF696D38076959E1EDDCB4A'//
+-     1      '6323CFADC55179C69F65E5B34624C111'
++      OUT = 'E76B563DAF3817B7392A6194A6CF5605'//
++     1      '6EB9032C0F78C352BF2E13AD715953B5'
+       RETURN
+       END
