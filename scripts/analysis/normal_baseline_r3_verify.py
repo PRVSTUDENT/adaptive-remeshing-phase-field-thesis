@@ -46,3 +46,11 @@ for stage in ('dc', 'solve'):
         assert man['predecessor_dc_manifest_sha256'] == hashlib.sha256(dc.read_bytes()).hexdigest()
     print(stage, 'exact manifest validation PASS')
 print('capacity/anchor-only source audit PASS')
+for case in ('case2', 'case4', 'case3'):
+    for stage in ('dc', 'solve'):
+        path = next((dest.parent / 'benchmark_candidates' / case / stage).glob('*_MANIFEST.json'))
+        gate.validate_manifest(path, root=root)
+        man = json.loads(path.read_text(encoding='utf-8'))
+        pf = preflight.G0_EXP5_PREFLIGHT_PROFILES[man['g0_qualification_contract']]
+        assert pf['manifest_sha'] == hashlib.sha256(path.read_bytes()).hexdigest().upper()
+        print(case, stage, 'controller manifest PASS', flush=True)
