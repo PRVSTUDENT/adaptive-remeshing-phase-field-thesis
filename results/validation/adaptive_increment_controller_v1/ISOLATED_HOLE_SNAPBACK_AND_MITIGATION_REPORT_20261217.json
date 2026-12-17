@@ -1,0 +1,1006 @@
+{
+  "schema": "ISOLATED_HOLE_ARC_SNAPBACK_AND_MITIGATION_STUDY_V1",
+  "live_code_edits": 0,
+  "new_pbs_submitted": 0,
+  "case2_hole_detection": [
+    {
+      "cx": 0.6500000044387225,
+      "cy": 0.6499999978725232,
+      "r": 0.09999999717370803,
+      "max_fit_err_mm": 3.444513636818858e-08,
+      "n_boundary_nodes": 31
+    }
+  ],
+  "case2_1429595_snapback_comparison": {
+    "without_snapback": {
+      "tag": "c2_1429595_snap_off",
+      "marked_parents": 87,
+      "receiver_elems": 3167,
+      "hanging_ties": 57,
+      "continuum_cert_status": "CERTIFIED",
+      "certified_area_fraction": 1.0,
+      "arc_snapback": null,
+      "pre_reeq_posm_lifted": 1371,
+      "single_pass": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+8.9622%"
+        ],
+        "iters": 2,
+        "rf2_kN": 0.6990240203977981,
+        "rf2_pct_vs_donor": -1.7627133183045172,
+        "e_el_pct_vs_donor": -1.762721194063357,
+        "e_fr_pct_vs_donor": 8.962172736397179,
+        "max_d": 0.7294665164915798,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 3.3881317890172014e-20
+      },
+      "coupled": {
+        "converged": false,
+        "admissible": false,
+        "reasons": [
+          "STAGGERED_REEQ_DID_NOT_CONVERGE"
+        ],
+        "iters": 80,
+        "rf2_kN": 0.5681127726882111,
+        "rf2_pct_vs_donor": -20.160315397538668,
+        "e_el_pct_vs_donor": -20.160321798349795,
+        "e_fr_pct_vs_donor": 229.86241941915767,
+        "max_d": 1.0,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 3.8273048445944214e-06
+      }
+    },
+    "with_snapback": {
+      "tag": "c2_1429595_snap_on",
+      "marked_parents": 87,
+      "receiver_elems": 3167,
+      "hanging_ties": 57,
+      "continuum_cert_status": "CERTIFIED",
+      "certified_area_fraction": 1.0,
+      "arc_snapback": {
+        "snapped_node_count": 14,
+        "rejected_jacobian_count": 0,
+        "min_q4_jacobian": 2.1816061694173567e-06,
+        "min_t3_area": 1.6542765621796462e-05,
+        "circle_checks": [
+          {
+            "cx": 0.65,
+            "cy": 0.65,
+            "nominal_r": 0.1,
+            "fit_r": 0.09999999717370803,
+            "min_receiver_node_r": 0.09999996871859511,
+            "hole_interior_untouched": true
+          }
+        ],
+        "snapped_nodes_sample": [
+          {
+            "nid": 3022,
+            "chord_r": 0.0994869535988605,
+            "snapped_r": 0.09999999717370803,
+            "shift_mm": 0.0005130435748475208
+          },
+          {
+            "nid": 3034,
+            "chord_r": 0.09948691573872281,
+            "snapped_r": 0.099999997173708,
+            "shift_mm": 0.0005130814349851871
+          },
+          {
+            "nid": 3048,
+            "chord_r": 0.09948691415493506,
+            "snapped_r": 0.09999999717370804,
+            "shift_mm": 0.0005130830187729781
+          },
+          {
+            "nid": 3062,
+            "chord_r": 0.09948694099904554,
+            "snapped_r": 0.09999999717370806,
+            "shift_mm": 0.0005130561746625112
+          },
+          {
+            "nid": 3068,
+            "chord_r": 0.09948693205629816,
+            "snapped_r": 0.09999999717370804,
+            "shift_mm": 0.0005130651174098838
+          }
+        ]
+      },
+      "pre_reeq_posm_lifted": 1369,
+      "single_pass": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+8.6507%"
+        ],
+        "iters": 2,
+        "rf2_kN": 0.6984252235028447,
+        "rf2_pct_vs_donor": -1.84686519365805,
+        "e_el_pct_vs_donor": -1.8468730626713743,
+        "e_fr_pct_vs_donor": 8.650652665109483,
+        "max_d": 0.729466516491578,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 2.710505431213761e-20
+      },
+      "coupled": {
+        "converged": false,
+        "admissible": false,
+        "reasons": [
+          "STAGGERED_REEQ_DID_NOT_CONVERGE"
+        ],
+        "iters": 80,
+        "rf2_kN": 0.5625233431792857,
+        "rf2_pct_vs_donor": -20.94582544158975,
+        "e_el_pct_vs_donor": -20.945831779430605,
+        "e_fr_pct_vs_donor": 239.3129410483308,
+        "max_d": 1.0,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 8.812758258252515e-06
+      }
+    }
+  },
+  "case4_sevenhole_snapback_geometry": {
+    "detected_holes_count": 7,
+    "holes": [
+      {
+        "cx": 0.6500000060000001,
+        "cy": 0.35000000790165187,
+        "r": 0.05000000451369812,
+        "max_fit_err_mm": 2.251369630307254e-08,
+        "n_boundary_nodes": 16
+      },
+      {
+        "cx": 0.15000000052858775,
+        "cy": 0.39999999964310073,
+        "r": 0.10000000004943939,
+        "max_fit_err_mm": 1.3500443332703504e-08,
+        "n_boundary_nodes": 31
+      },
+      {
+        "cx": 0.5000000060572336,
+        "cy": 0.5499999993407566,
+        "r": 0.10000000337513655,
+        "max_fit_err_mm": 3.240395984871469e-08,
+        "n_boundary_nodes": 31
+      },
+      {
+        "cx": 0.8499999993915566,
+        "cy": 0.5000000031041992,
+        "r": 0.09999999938122779,
+        "max_fit_err_mm": 3.103709261820242e-08,
+        "n_boundary_nodes": 31
+      },
+      {
+        "cx": 0.2999999969999985,
+        "cy": 0.5999999939999987,
+        "r": 0.05000000594876282,
+        "max_fit_err_mm": 2.3948761904146743e-08,
+        "n_boundary_nodes": 16
+      },
+      {
+        "cx": 0.7000000009283072,
+        "cy": 0.5999999939999998,
+        "r": 0.05000000728998144,
+        "max_fit_err_mm": 2.6632059210718317e-08,
+        "n_boundary_nodes": 16
+      },
+      {
+        "cx": 0.3999999920983489,
+        "cy": 0.35000000790165214,
+        "r": 0.049999997402373396,
+        "max_fit_err_mm": 1.1138092032014768e-08,
+        "n_boundary_nodes": 16
+      }
+    ],
+    "rim_parents_marked": 196,
+    "before_min_r_per_hole": [
+      {
+        "cx": 0.65,
+        "cy": 0.35,
+        "fit_r": 0.05,
+        "min_r_before": 0.049039256825441996
+      },
+      {
+        "cx": 0.15,
+        "cy": 0.4,
+        "fit_r": 0.1,
+        "min_r_before": 0.0994869243474168
+      },
+      {
+        "cx": 0.5,
+        "cy": 0.55,
+        "fit_r": 0.1,
+        "min_r_before": 0.09948691794959105
+      },
+      {
+        "cx": 0.85,
+        "cy": 0.5,
+        "fit_r": 0.1,
+        "min_r_before": 0.09948691203796171
+      },
+      {
+        "cx": 0.3,
+        "cy": 0.6,
+        "fit_r": 0.05,
+        "min_r_before": 0.04903925953751539
+      },
+      {
+        "cx": 0.7,
+        "cy": 0.6,
+        "fit_r": 0.05,
+        "min_r_before": 0.0490392570153317
+      },
+      {
+        "cx": 0.4,
+        "cy": 0.35,
+        "fit_r": 0.05,
+        "min_r_before": 0.04903925574819759
+      }
+    ],
+    "after_snapback": {
+      "snapped_node_count": 157,
+      "rejected_jacobian_count": 0,
+      "min_q4_jacobian": 8.904458084843683e-06,
+      "min_t3_area": 2.9077756159234802e-05,
+      "circle_checks": [
+        {
+          "cx": 0.65,
+          "cy": 0.35,
+          "nominal_r": 0.05,
+          "fit_r": 0.05000000451369812,
+          "min_receiver_node_r": 0.04999998200000182,
+          "hole_interior_untouched": true
+        },
+        {
+          "cx": 0.15,
+          "cy": 0.4,
+          "nominal_r": 0.1,
+          "fit_r": 0.10000000004943939,
+          "min_receiver_node_r": 0.09999999003485709,
+          "hole_interior_untouched": true
+        },
+        {
+          "cx": 0.5,
+          "cy": 0.55,
+          "nominal_r": 0.1,
+          "fit_r": 0.10000000337513655,
+          "min_receiver_node_r": 0.0999999709711767,
+          "hole_interior_untouched": true
+        },
+        {
+          "cx": 0.85,
+          "cy": 0.5,
+          "nominal_r": 0.1,
+          "fit_r": 0.09999999938122779,
+          "min_receiver_node_r": 0.09999997358161809,
+          "hole_interior_untouched": true
+        },
+        {
+          "cx": 0.3,
+          "cy": 0.6,
+          "nominal_r": 0.05,
+          "fit_r": 0.05000000594876282,
+          "min_receiver_node_r": 0.049999982000000914,
+          "hole_interior_untouched": true
+        },
+        {
+          "cx": 0.7,
+          "cy": 0.6,
+          "nominal_r": 0.05,
+          "fit_r": 0.05000000728998144,
+          "min_receiver_node_r": 0.04999998200000145,
+          "hole_interior_untouched": true
+        },
+        {
+          "cx": 0.4,
+          "cy": 0.35,
+          "nominal_r": 0.05,
+          "fit_r": 0.049999997402373396,
+          "min_receiver_node_r": 0.04999998647648512,
+          "hole_interior_untouched": true
+        }
+      ],
+      "snapped_nodes_sample": [
+        {
+          "nid": 2696,
+          "chord_r": 0.0994869314029364,
+          "snapped_r": 0.0999999993812278,
+          "shift_mm": 0.0005130679782914149
+        },
+        {
+          "nid": 2705,
+          "chord_r": 0.04903927418515465,
+          "snapped_r": 0.05000000728998144,
+          "shift_mm": 0.0009607331048267915
+        },
+        {
+          "nid": 2711,
+          "chord_r": 0.0490392722174107,
+          "snapped_r": 0.05000000728998141,
+          "shift_mm": 0.0009607350725707134
+        },
+        {
+          "nid": 2719,
+          "chord_r": 0.04903927889522115,
+          "snapped_r": 0.05000000728998143,
+          "shift_mm": 0.0009607283947602724
+        },
+        {
+          "nid": 2724,
+          "chord_r": 0.09948694293215357,
+          "snapped_r": 0.10000000337513655,
+          "shift_mm": 0.0005130604429829734
+        }
+      ]
+    }
+  },
+  "mitigation_option_a_footprint_sweep_at_1429595": [
+    {
+      "tag": "baseline_d015_h010_halo1",
+      "marked_parents": 87,
+      "receiver_elems": 3167,
+      "hanging_ties": 57,
+      "continuum_cert_status": "CERTIFIED",
+      "certified_area_fraction": 1.0,
+      "arc_snapback": {
+        "snapped_node_count": 14,
+        "rejected_jacobian_count": 0,
+        "min_q4_jacobian": 2.1816061694173567e-06,
+        "min_t3_area": 1.6542765621796462e-05,
+        "circle_checks": [
+          {
+            "cx": 0.65,
+            "cy": 0.65,
+            "nominal_r": 0.1,
+            "fit_r": 0.09999999717370803,
+            "min_receiver_node_r": 0.09999996871859511,
+            "hole_interior_untouched": true
+          }
+        ],
+        "snapped_nodes_sample": [
+          {
+            "nid": 3022,
+            "chord_r": 0.0994869535988605,
+            "snapped_r": 0.09999999717370803,
+            "shift_mm": 0.0005130435748475208
+          },
+          {
+            "nid": 3034,
+            "chord_r": 0.09948691573872281,
+            "snapped_r": 0.099999997173708,
+            "shift_mm": 0.0005130814349851871
+          },
+          {
+            "nid": 3048,
+            "chord_r": 0.09948691415493506,
+            "snapped_r": 0.09999999717370804,
+            "shift_mm": 0.0005130830187729781
+          },
+          {
+            "nid": 3062,
+            "chord_r": 0.09948694099904554,
+            "snapped_r": 0.09999999717370806,
+            "shift_mm": 0.0005130561746625112
+          },
+          {
+            "nid": 3068,
+            "chord_r": 0.09948693205629816,
+            "snapped_r": 0.09999999717370804,
+            "shift_mm": 0.0005130651174098838
+          }
+        ]
+      },
+      "pre_reeq_posm_lifted": 1369,
+      "single_pass": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+8.6507%"
+        ],
+        "iters": 2,
+        "rf2_kN": 0.6984252235028447,
+        "rf2_pct_vs_donor": -1.84686519365805,
+        "e_el_pct_vs_donor": -1.8468730626713743,
+        "e_fr_pct_vs_donor": 8.650652665109483,
+        "max_d": 0.729466516491578,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 2.710505431213761e-20
+      },
+      "coupled": {
+        "converged": false,
+        "admissible": false,
+        "reasons": [
+          "STAGGERED_REEQ_DID_NOT_CONVERGE"
+        ],
+        "iters": 80,
+        "rf2_kN": 0.5625233431792857,
+        "rf2_pct_vs_donor": -20.94582544158975,
+        "e_el_pct_vs_donor": -20.945831779430605,
+        "e_fr_pct_vs_donor": 239.3129410483308,
+        "max_d": 1.0,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 8.812758258252515e-06
+      }
+    },
+    {
+      "tag": "tighter_d025_h025_halo0",
+      "marked_parents": 11,
+      "receiver_elems": 2939,
+      "hanging_ties": 18,
+      "continuum_cert_status": "CERTIFIED",
+      "certified_area_fraction": 1.0,
+      "arc_snapback": {
+        "snapped_node_count": 3,
+        "rejected_jacobian_count": 0,
+        "min_q4_jacobian": 2.1816061694173567e-06,
+        "min_t3_area": 5.347223010029878e-05,
+        "circle_checks": [
+          {
+            "cx": 0.65,
+            "cy": 0.65,
+            "nominal_r": 0.1,
+            "fit_r": 0.09999999717370803,
+            "min_receiver_node_r": 0.09999996871859511,
+            "hole_interior_untouched": true
+          }
+        ],
+        "snapped_nodes_sample": [
+          {
+            "nid": 3011,
+            "chord_r": 0.0994869535988605,
+            "snapped_r": 0.09999999717370803,
+            "shift_mm": 0.0005130435748475208
+          },
+          {
+            "nid": 3023,
+            "chord_r": 0.09948691573872281,
+            "snapped_r": 0.099999997173708,
+            "shift_mm": 0.0005130814349851871
+          },
+          {
+            "nid": 3044,
+            "chord_r": 0.09948693972632053,
+            "snapped_r": 0.09999999717370807,
+            "shift_mm": 0.0005130574473875303
+          }
+        ]
+      },
+      "pre_reeq_posm_lifted": 984,
+      "single_pass": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+7.3679%"
+        ],
+        "iters": 2,
+        "rf2_kN": 0.7010287769715112,
+        "rf2_pct_vs_donor": -1.4809750081577568,
+        "e_el_pct_vs_donor": -1.4809829065048898,
+        "e_fr_pct_vs_donor": 7.36793683049003,
+        "max_d": 0.7294248465950388,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 2.0328790734103208e-20
+      },
+      "coupled": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FORCE_CONTINUITY_EXCEEDED:-11.1735%_gt_5.0%",
+          "ELASTIC_ENERGY_CONTINUITY_EXCEEDED:-11.1735%",
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+117.5985%"
+        ],
+        "iters": 51,
+        "rf2_kN": 0.632059993222027,
+        "rf2_pct_vs_donor": -11.173497702056425,
+        "e_el_pct_vs_donor": -11.173504823347432,
+        "e_fr_pct_vs_donor": 117.59849883532299,
+        "max_d": 1.0,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 1.2903630408414037e-08
+      }
+    },
+    {
+      "tag": "tip_only_d040_h050_halo0",
+      "marked_parents": 5,
+      "receiver_elems": 2921,
+      "hanging_ties": 9,
+      "continuum_cert_status": "CERTIFIED",
+      "certified_area_fraction": 1.0,
+      "arc_snapback": {
+        "snapped_node_count": 0,
+        "rejected_jacobian_count": 0,
+        "min_q4_jacobian": 2.1816061694173567e-06,
+        "min_t3_area": 5.347223010029878e-05,
+        "circle_checks": [
+          {
+            "cx": 0.65,
+            "cy": 0.65,
+            "nominal_r": 0.1,
+            "fit_r": 0.09999999717370803,
+            "min_receiver_node_r": 0.09999996871859511,
+            "hole_interior_untouched": true
+          }
+        ],
+        "snapped_nodes_sample": []
+      },
+      "pre_reeq_posm_lifted": 957,
+      "single_pass": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+6.9609%"
+        ],
+        "iters": 2,
+        "rf2_kN": 0.7020108926299298,
+        "rf2_pct_vs_donor": -1.3429534600058917,
+        "e_el_pct_vs_donor": -1.3429613694229887,
+        "e_fr_pct_vs_donor": 6.9608985265346295,
+        "max_d": 0.7287318154349811,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 1.3552527156068805e-20
+      },
+      "coupled": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FORCE_CONTINUITY_EXCEEDED:-9.8706%_gt_5.0%",
+          "ELASTIC_ENERGY_CONTINUITY_EXCEEDED:-9.8706%",
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+111.3488%"
+        ],
+        "iters": 60,
+        "rf2_kN": 0.6413309559233223,
+        "rf2_pct_vs_donor": -9.870603675347343,
+        "e_el_pct_vs_donor": -9.870610901095223,
+        "e_fr_pct_vs_donor": 111.34878686731842,
+        "max_d": 1.0,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 2.38426628029623e-08
+      }
+    },
+    {
+      "tag": "apex_d052_h080_halo0",
+      "marked_parents": 5,
+      "receiver_elems": 2921,
+      "hanging_ties": 9,
+      "continuum_cert_status": "CERTIFIED",
+      "certified_area_fraction": 1.0,
+      "arc_snapback": {
+        "snapped_node_count": 0,
+        "rejected_jacobian_count": 0,
+        "min_q4_jacobian": 2.1816061694173567e-06,
+        "min_t3_area": 5.347223010029878e-05,
+        "circle_checks": [
+          {
+            "cx": 0.65,
+            "cy": 0.65,
+            "nominal_r": 0.1,
+            "fit_r": 0.09999999717370803,
+            "min_receiver_node_r": 0.09999996871859511,
+            "hole_interior_untouched": true
+          }
+        ],
+        "snapped_nodes_sample": []
+      },
+      "pre_reeq_posm_lifted": 957,
+      "single_pass": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+6.9609%"
+        ],
+        "iters": 2,
+        "rf2_kN": 0.7020108926299298,
+        "rf2_pct_vs_donor": -1.3429534600058917,
+        "e_el_pct_vs_donor": -1.3429613694229887,
+        "e_fr_pct_vs_donor": 6.9608985265346295,
+        "max_d": 0.7287318154349811,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 1.3552527156068805e-20
+      },
+      "coupled": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FORCE_CONTINUITY_EXCEEDED:-9.8706%_gt_5.0%",
+          "ELASTIC_ENERGY_CONTINUITY_EXCEEDED:-9.8706%",
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+111.3488%"
+        ],
+        "iters": 60,
+        "rf2_kN": 0.6413309559233223,
+        "rf2_pct_vs_donor": -9.870603675347343,
+        "e_el_pct_vs_donor": -9.870610901095223,
+        "e_fr_pct_vs_donor": 111.34878686731842,
+        "max_d": 1.0,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 2.38426628029623e-08
+      }
+    }
+  ],
+  "mitigation_option_b_earlier_remesh_load_sweep": [
+    {
+      "tag": "earlier_u2_0.00550",
+      "marked_parents": 39,
+      "receiver_elems": 3023,
+      "hanging_ties": 39,
+      "continuum_cert_status": "CERTIFIED",
+      "certified_area_fraction": 1.0,
+      "arc_snapback": {
+        "snapped_node_count": 8,
+        "rejected_jacobian_count": 0,
+        "min_q4_jacobian": 2.1816061694173567e-06,
+        "min_t3_area": 5.347223010029878e-05,
+        "circle_checks": [
+          {
+            "cx": 0.65,
+            "cy": 0.65,
+            "nominal_r": 0.1,
+            "fit_r": 0.09999999717370803,
+            "min_receiver_node_r": 0.09999996871859511,
+            "hole_interior_untouched": true
+          }
+        ],
+        "snapped_nodes_sample": [
+          {
+            "nid": 3016,
+            "chord_r": 0.0994869535988605,
+            "snapped_r": 0.09999999717370803,
+            "shift_mm": 0.0005130435748475208
+          },
+          {
+            "nid": 3028,
+            "chord_r": 0.09948691573872281,
+            "snapped_r": 0.099999997173708,
+            "shift_mm": 0.0005130814349851871
+          },
+          {
+            "nid": 3039,
+            "chord_r": 0.09948693205629816,
+            "snapped_r": 0.09999999717370804,
+            "shift_mm": 0.0005130651174098838
+          },
+          {
+            "nid": 3053,
+            "chord_r": 0.0994869278827486,
+            "snapped_r": 0.099999997173708,
+            "shift_mm": 0.0005130692909593947
+          },
+          {
+            "nid": 3079,
+            "chord_r": 0.09948693972632053,
+            "snapped_r": 0.09999999717370807,
+            "shift_mm": 0.0005130574473875303
+          }
+        ]
+      },
+      "pre_reeq_posm_lifted": 487,
+      "single_pass": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+7.8031%"
+        ],
+        "iters": 2,
+        "rf2_kN": 0.5837752431299077,
+        "rf2_pct_vs_donor": -1.0104648411014612,
+        "e_el_pct_vs_donor": -1.010464841096376,
+        "e_fr_pct_vs_donor": 7.8030540235313115,
+        "max_d": 0.40857488098274114,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 1.0164395367051604e-20
+      },
+      "coupled": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+26.6775%"
+        ],
+        "iters": 14,
+        "rf2_kN": 0.580206299823682,
+        "rf2_pct_vs_donor": -1.6156430206309542,
+        "e_el_pct_vs_donor": -1.6156430206285644,
+        "e_fr_pct_vs_donor": 26.67750610580248,
+        "max_d": 0.6026410642546922,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 1.785988256581655e-09
+      },
+      "donor_u2_mm": 0.0055,
+      "donor_max_d": 0.3057894352747103,
+      "donor_rf2_kN": 0.5897343008963811,
+      "donor_e_fr_kNmm": 5.472431377247776e-05
+    },
+    {
+      "tag": "earlier_u2_0.00610",
+      "marked_parents": 60,
+      "receiver_elems": 3086,
+      "hanging_ties": 50,
+      "continuum_cert_status": "CERTIFIED",
+      "certified_area_fraction": 1.0,
+      "arc_snapback": {
+        "snapped_node_count": 11,
+        "rejected_jacobian_count": 0,
+        "min_q4_jacobian": 2.1816061694173567e-06,
+        "min_t3_area": 5.347223010029878e-05,
+        "circle_checks": [
+          {
+            "cx": 0.65,
+            "cy": 0.65,
+            "nominal_r": 0.1,
+            "fit_r": 0.09999999717370803,
+            "min_receiver_node_r": 0.09999996871859511,
+            "hole_interior_untouched": true
+          }
+        ],
+        "snapped_nodes_sample": [
+          {
+            "nid": 3016,
+            "chord_r": 0.0994869535988605,
+            "snapped_r": 0.09999999717370803,
+            "shift_mm": 0.0005130435748475208
+          },
+          {
+            "nid": 3028,
+            "chord_r": 0.09948691573872281,
+            "snapped_r": 0.099999997173708,
+            "shift_mm": 0.0005130814349851871
+          },
+          {
+            "nid": 3047,
+            "chord_r": 0.09948694099904554,
+            "snapped_r": 0.09999999717370806,
+            "shift_mm": 0.0005130561746625112
+          },
+          {
+            "nid": 3053,
+            "chord_r": 0.09948693205629816,
+            "snapped_r": 0.09999999717370804,
+            "shift_mm": 0.0005130651174098838
+          },
+          {
+            "nid": 3069,
+            "chord_r": 0.09948693689249442,
+            "snapped_r": 0.09999999717370801,
+            "shift_mm": 0.0005130602812135945
+          }
+        ]
+      },
+      "pre_reeq_posm_lifted": 650,
+      "single_pass": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+8.1934%"
+        ],
+        "iters": 2,
+        "rf2_kN": 0.6353709663320982,
+        "rf2_pct_vs_donor": -1.2603377948283734,
+        "e_el_pct_vs_donor": -1.2603377948301973,
+        "e_fr_pct_vs_donor": 8.193370888301224,
+        "max_d": 0.5181875756540312,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 1.3552527156068805e-20
+      },
+      "coupled": {
+        "converged": false,
+        "admissible": false,
+        "reasons": [
+          "STAGGERED_REEQ_DID_NOT_CONVERGE"
+        ],
+        "iters": 80,
+        "rf2_kN": 0.5725655264652828,
+        "rf2_pct_vs_donor": -11.020601083055503,
+        "e_el_pct_vs_donor": -11.020601083055112,
+        "e_fr_pct_vs_donor": 189.48758065759856,
+        "max_d": 0.9998391525101715,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 5.160292381447217e-07
+      },
+      "donor_u2_mm": 0.0061,
+      "donor_max_d": 0.3949703354726341,
+      "donor_rf2_kN": 0.6434810005850109,
+      "donor_e_fr_kNmm": 8.47361596156458e-05
+    },
+    {
+      "tag": "earlier_u2_0.00650",
+      "marked_parents": 69,
+      "receiver_elems": 3113,
+      "hanging_ties": 54,
+      "continuum_cert_status": "CERTIFIED",
+      "certified_area_fraction": 1.0,
+      "arc_snapback": {
+        "snapped_node_count": 13,
+        "rejected_jacobian_count": 0,
+        "min_q4_jacobian": 2.1816061694173567e-06,
+        "min_t3_area": 5.347223010029878e-05,
+        "circle_checks": [
+          {
+            "cx": 0.65,
+            "cy": 0.65,
+            "nominal_r": 0.1,
+            "fit_r": 0.09999999717370803,
+            "min_receiver_node_r": 0.09999996871859511,
+            "hole_interior_untouched": true
+          }
+        ],
+        "snapped_nodes_sample": [
+          {
+            "nid": 3016,
+            "chord_r": 0.0994869535988605,
+            "snapped_r": 0.09999999717370803,
+            "shift_mm": 0.0005130435748475208
+          },
+          {
+            "nid": 3028,
+            "chord_r": 0.09948691573872281,
+            "snapped_r": 0.099999997173708,
+            "shift_mm": 0.0005130814349851871
+          },
+          {
+            "nid": 3047,
+            "chord_r": 0.09948694099904554,
+            "snapped_r": 0.09999999717370806,
+            "shift_mm": 0.0005130561746625112
+          },
+          {
+            "nid": 3053,
+            "chord_r": 0.09948693205629816,
+            "snapped_r": 0.09999999717370804,
+            "shift_mm": 0.0005130651174098838
+          },
+          {
+            "nid": 3069,
+            "chord_r": 0.09948693689249442,
+            "snapped_r": 0.09999999717370801,
+            "shift_mm": 0.0005130602812135945
+          }
+        ]
+      },
+      "pre_reeq_posm_lifted": 725,
+      "single_pass": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+8.3717%"
+        ],
+        "iters": 2,
+        "rf2_kN": 0.6670736819426113,
+        "rf2_pct_vs_donor": -1.4697828494279046,
+        "e_el_pct_vs_donor": -1.469782849435169,
+        "e_fr_pct_vs_donor": 8.371695039475705,
+        "max_d": 0.6057389353997696,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 2.0328790734103208e-20
+      },
+      "coupled": {
+        "converged": false,
+        "admissible": false,
+        "reasons": [
+          "STAGGERED_REEQ_DID_NOT_CONVERGE"
+        ],
+        "iters": 80,
+        "rf2_kN": 0.58819002978064,
+        "rf2_pct_vs_donor": -13.121304394266634,
+        "e_el_pct_vs_donor": -13.121304394269593,
+        "e_fr_pct_vs_donor": 183.24072289783783,
+        "max_d": 1.0,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 4.4121178715406236e-08
+      },
+      "donor_u2_mm": 0.0065,
+      "donor_max_d": 0.46998174180867264,
+      "donor_rf2_kN": 0.6770244715113145,
+      "donor_e_fr_kNmm": 0.00011177626658592705
+    },
+    {
+      "tag": "earlier_u2_0.00695",
+      "marked_parents": 87,
+      "receiver_elems": 3167,
+      "hanging_ties": 57,
+      "continuum_cert_status": "CERTIFIED",
+      "certified_area_fraction": 1.0,
+      "arc_snapback": {
+        "snapped_node_count": 14,
+        "rejected_jacobian_count": 0,
+        "min_q4_jacobian": 2.1816061694173567e-06,
+        "min_t3_area": 1.6542765621796462e-05,
+        "circle_checks": [
+          {
+            "cx": 0.65,
+            "cy": 0.65,
+            "nominal_r": 0.1,
+            "fit_r": 0.09999999717370803,
+            "min_receiver_node_r": 0.09999996871859511,
+            "hole_interior_untouched": true
+          }
+        ],
+        "snapped_nodes_sample": [
+          {
+            "nid": 3022,
+            "chord_r": 0.0994869535988605,
+            "snapped_r": 0.09999999717370803,
+            "shift_mm": 0.0005130435748475208
+          },
+          {
+            "nid": 3034,
+            "chord_r": 0.09948691573872281,
+            "snapped_r": 0.099999997173708,
+            "shift_mm": 0.0005130814349851871
+          },
+          {
+            "nid": 3048,
+            "chord_r": 0.09948691415493506,
+            "snapped_r": 0.09999999717370804,
+            "shift_mm": 0.0005130830187729781
+          },
+          {
+            "nid": 3062,
+            "chord_r": 0.09948694099904554,
+            "snapped_r": 0.09999999717370806,
+            "shift_mm": 0.0005130561746625112
+          },
+          {
+            "nid": 3068,
+            "chord_r": 0.09948693205629816,
+            "snapped_r": 0.09999999717370804,
+            "shift_mm": 0.0005130651174098838
+          }
+        ]
+      },
+      "pre_reeq_posm_lifted": 858,
+      "single_pass": {
+        "converged": true,
+        "admissible": false,
+        "reasons": [
+          "FRACTURE_ENERGY_CONTINUITY_EXCEEDED:+8.6867%"
+        ],
+        "iters": 2,
+        "rf2_kN": 0.698446947196612,
+        "rf2_pct_vs_donor": -1.8504829026915304,
+        "e_el_pct_vs_donor": -1.8504829026943646,
+        "e_fr_pct_vs_donor": 8.686744877391714,
+        "max_d": 0.7300488252238598,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 5.421010862427522e-20
+      },
+      "coupled": {
+        "converged": false,
+        "admissible": false,
+        "reasons": [
+          "STAGGERED_REEQ_DID_NOT_CONVERGE"
+        ],
+        "iters": 80,
+        "rf2_kN": 0.562118618807068,
+        "rf2_pct_vs_donor": -21.008071967721005,
+        "e_el_pct_vs_donor": -21.008071967720706,
+        "e_fr_pct_vs_donor": 240.32915527005198,
+        "max_d": 1.0,
+        "d_healing_viol": 0,
+        "h_healing_viol": 0,
+        "kkt_res": 9.19834584417814e-06
+      },
+      "donor_u2_mm": 0.00695,
+      "donor_max_d": 0.5860088091477023,
+      "donor_rf2_kN": 0.7116152660273918,
+      "donor_e_fr_kNmm": 0.00015250792254983727
+    }
+  ]
+}
