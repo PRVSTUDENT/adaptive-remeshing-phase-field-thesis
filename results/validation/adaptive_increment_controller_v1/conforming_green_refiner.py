@@ -449,8 +449,13 @@ def transfer_donor_state_to_conforming_mesh(
     *,
     slit_y: float = 0.50,
     slit_a0: float = 0.50,
+    energy_consistent_h_projection: bool = False,
 ) -> Tuple[aic.CommittedState, Dict[str, Any]]:
-    """Interpolate (u, d, d_lb) onto a conforming Q4+T3 receiver mesh and apply GAP-TG-06 + POS_M lift."""
+    """Interpolate (u, d, d_lb) onto a conforming Q4+T3 receiver mesh and apply GAP-TG-06 + POS_M lift.
+
+    If energy_consistent_h_projection is True, the baseline POS_M-lift history is replaced by the
+    Priority-5 constrained adjoint-KKT H projection (experimental, off by default).
+    """
     import isolated_case2_integrated_multicycle_pilot as pilot  # noqa: E402
 
     r_nodes = ref_out["nodes"]
@@ -521,4 +526,12 @@ def transfer_donor_state_to_conforming_mesh(
         cumulative_internal_iters=donor.cumulative_internal_iters,
         cumulative_internal_cutbacks=donor.cumulative_internal_cutbacks,
     )
+    if energy_consistent_h_projection:
+        import energy_consistent_h_projection as echp  # noqa: E402
+
+        gp_h_opt, info = echp.project_energy_consistent_gp_h(donor, tr, tr_mech)
+        tr.gp_h = dict(gp_h_opt)
+        tr_mech = dict(tr_mech)
+        tr_mech["consistent_history_dict"] = dict(gp_h_opt)
+        tr_mech["energy_consistent_h_projection_info"] = info
     return tr, tr_mech

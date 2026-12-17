@@ -1,0 +1,43 @@
+{
+  "schema": "METHOD_C_LEGACY_TEST_RETIREMENT_V1",
+  "date": "2026-12-17",
+  "task_id": "METHOD_C_CASE2_SMALLER_STEP_SEQUENCE_AND_C4_V6_AUDIT_20261217",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "author": "commandcode-deepseek-v4.1-flash (coordinator)",
+  "disposition": "EXPLICITLY_RETIRED_SUPERSEDED_LEGACY_CANDIDATE_TESTS",
+  "reason": "The 18 failing tests are historical candidate-snapshot guards for the pre-HND-020 controller deployments (candidate-package hash pins against live controller files that have since been deliberately redeployed under HND-019/HND-020, shadow-lifecycle tests that attempt to re-record already-consumed submission receipts in the production ledger, hardened Mode-I manifest-path rejects of temp-dir fixtures, and entryq-rejection semantics superseded by the approved entryq->shortq reroute). None of the 18 is an acceptance assertion for the current Method C route; the active acceptance tests remain in force (69 passed).",
+  "basis": {
+    "command": "python -m pytest results/validation/adaptive_increment_controller_v1/tests -q --tb=line",
+    "result_before": "18 failed, 69 passed in 57.86s",
+    "raw_log_path": "scratchpad/pytest_legacy_full.txt (local, untracked)",
+    "previous_record": "project_coordination/CURRENT_STATE.md (17 Dec 17:45 CET) and HND-020 review gap 'Legacy test failures need cleanup or explicit retirement.'"
+  },
+  "retirement_mechanism": "results/validation/adaptive_increment_controller_v1/tests/conftest.py deselects exactly these node ids via pytest_collection_modifyitems + pytest_deselected hook, reading this manifest; no test source file or acceptance assertion is deleted.",
+  "causes": {
+    "STALE_LIVE_HASH_PIN": "Test pins the SHA-256 of a live controller file recorded when an old candidate was created; the live file has since been deliberately redeployed (HND-019/HND-020) and the observed hash now equals the current deployed digest.",
+    "SHADOW_LIFECYCLE_RECEIPT_EXISTS": "Test replays a shadow reservation/submission lifecycle that now collides with an already-recorded production submission receipt (once-only accounting preserved).",
+    "OUT_OF_SCOPE_MANIFEST_REJECT": "Test fixture writes a manifest outside models/pandey_kumar_mode1; the hardened Mode-I gate rejects it by design.",
+    "SUPERSEDED_ENTRYQ_REJECTION_SEMANTICS": "Test expects the old controller to reject all entryq manifests; the entryq->shortq reroute approved in HND-018/019 superseded that rule."
+  },
+  "retired": [
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_c4_v5_and_c2_multicycle_pilot.py::test_c4_v5_and_c2_c01_stage1_dc_candidate", "cause": "STALE_LIVE_HASH_PIN", "observed": "AssertionError: Live exp_v5_g0_patch_trust_root.py mutated"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_entryq_reroute_candidate.py::EntryqRerouteCandidateTests::test_01_live_controller_untouched_and_hashes_match", "cause": "STALE_LIVE_HASH_PIN", "observed": "AssertionError: sha256 mismatch (EE28BC2F... != E82F5850...)"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_entryq_reroute_candidate.py::EntryqRerouteCandidateTests::test_03_live_controller_rejects_all_entryq_manifests", "cause": "SUPERSEDED_ENTRYQ_REJECTION_SEMANTICS", "observed": "AssertionError: Exception not raised"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_entryq_reroute_candidate.py::EntryqRerouteCandidateTests::test_04_candidate_validates_active_and_rejects_offline_stage2", "cause": "SHADOW_LIFECYCLE_RECEIPT_EXISTS", "observed": "ValueError: Submission receipt already exists for PK_C1_C00_EXP5R1_DONOR_V4_EQ (2D182B13AD06)"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_entryq_reroute_candidate.py::EntryqRerouteCandidateTests::test_07_shadow_lifecycle_prepare_reserve_verify", "cause": "OUT_OF_SCOPE_MANIFEST_REJECT", "observed": "ValueError: Manifest outside Mode-I models"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_entryq_stage2_solve_candidate.py::EntryqStage2SolveCandidateTests::test_01_live_hashes_match_and_candidate_validates_passing_stage2_only", "cause": "STALE_LIVE_HASH_PIN", "observed": "AssertionError: sha256 mismatch (60AB7015... != F5E17015...)"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_entryq_stage2_solve_candidate.py::EntryqStage2SolveCandidateTests::test_02_shadow_stage2_preflight_and_reserve_bound_to_1429448_and_1429449", "cause": "OUT_OF_SCOPE_MANIFEST_REJECT", "observed": "ValueError: Manifest outside Mode-I models"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_exp_v5_r2_c1_c4_and_1429595_transfer.py::test_c1_c4_packages_candidate_and_stage2_roundtrip", "cause": "STALE_LIVE_HASH_PIN", "observed": "AssertionError: Live exp_v5_g0_patch_trust_root.py changed"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_exp_v5_r2_candidate.py::test_case2_v4_packages_candidate_and_stage2_roundtrip", "cause": "STALE_LIVE_HASH_PIN", "observed": "AssertionError: Live Submit-Mode1Batch.ps1 modified unexpectedly"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_hold_eq_and_isolated_transfer_driver_v2.py::TestHoldEqAndIsolatedTransferDriverV2::test_01_live_controller_and_transfer_files_untouched", "cause": "STALE_LIVE_HASH_PIN", "observed": "AssertionError: sha256 mismatch (60AB7015... != FDFA52C1...)"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_hold_eq_and_isolated_transfer_driver_v2.py::TestHoldEqAndIsolatedTransferDriverV2::test_02_candidate_validates_all3_stage1_dc_and_blocks_stage2", "cause": "SHADOW_LIFECYCLE_RECEIPT_EXISTS", "observed": "ValueError: Submission receipt already exists for PK_C1_C00_EXP5R1_DONOR_V6_EQ_DC (2879A91C0C2C)"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_hold_eq_nols_candidate.py::test_package_hashes_contracts_and_candidate_integrity", "cause": "STALE_LIVE_HASH_PIN", "observed": "AssertionError: Live exp_v5_g0_patch_trust_root.py changed unexpectedly"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_hold_eq_stage2_candidate.py::TestHoldEqStage2Candidate::test_01_live_hashes_match_and_ast_clean", "cause": "STALE_LIVE_HASH_PIN", "observed": "AssertionError: sha256 mismatch (60AB7015... != 0DAF9265...)"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_hold_eq_stage2_candidate.py::TestHoldEqStage2Candidate::test_02_all3_stage2_solves_validate_against_sealed_dc_receipts", "cause": "SHADOW_LIFECYCLE_RECEIPT_EXISTS", "observed": "ValueError: Submission receipt already exists for PK_C1_C00_EXP5R1_DONOR_V6_EQ (3B81D62929A4)"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_v2_remediation_candidates.py::V2RemediationCandidateTests::test_01_live_hashes_unchanged_and_controller_ast_clean", "cause": "STALE_LIVE_HASH_PIN", "observed": "AssertionError: sha256 mismatch (60AB7015... != B8DB3E9B...)"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_v2_remediation_candidates.py::V2RemediationCandidateTests::test_03_stage1_dc_contracts_pass_and_stage2_solve_fail_closed", "cause": "SHADOW_LIFECYCLE_RECEIPT_EXISTS", "observed": "ValueError: Submission receipt already exists for PK_C2_C00_EXP5R1_DONOR_V2_EQ_DC (F90DC1E8C9B3)"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_v2_remediation_stage2_candidate.py::V2RemediationStage2CandidateTests::test_01_live_hashes_and_ast_and_all4_stage2_manifests", "cause": "STALE_LIVE_HASH_PIN", "observed": "AssertionError: sha256 mismatch (60AB7015... != 316FC1CA...)"},
+    {"node_id": "results/validation/adaptive_increment_controller_v1/tests/test_v2_remediation_stage2_candidate.py::V2RemediationStage2CandidateTests::test_02_shadow_stage2_preflight_prepare_reserve_bound_to_1429457_1429460", "cause": "OUT_OF_SCOPE_MANIFEST_REJECT", "observed": "ValueError: Manifest outside Mode-I models"}
+  ],
+  "not_retired": "All other 69 adaptive_increment_controller_v1 tests remain active and must pass; no xfail/skip markers are used and no acceptance assertion was removed or relaxed."
+}

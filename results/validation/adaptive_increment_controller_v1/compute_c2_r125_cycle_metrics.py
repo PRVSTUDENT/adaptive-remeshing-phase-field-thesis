@@ -79,6 +79,12 @@ CYCLES = [
         "inp": str(PKG_BASE / "P1_case2_c06_exp5_r2_r125_nols_u0067_entryq/solve/PK_C2_C06_R125_NOLS_U0067.inp"),
         "pkg_summary": str(PKG_BASE / "P1_case2_c06_exp5_r2_r125_nols_u0067_entryq/PACKAGE_BUILD_SUMMARY.json"),
     },
+    {
+        "cycle": 7, "label": "C07_R125_NOLS", "pbs_job_id": "1429956.mmaster02", "dc_job_id": "1429955.mmaster02",
+        "ev_dir": str(ROOT / "scratchpad/c2_nols_ev/ev_1429956"),
+        "inp": str(PKG_BASE / "P1_case2_c07_exp5_r2_r125_nols_u0070_entryq/solve/PK_C2_C07_R125_NOLS_U0070.inp"),
+        "pkg_summary": str(PKG_BASE / "P1_case2_c07_exp5_r2_r125_nols_u0070_entryq/PACKAGE_BUILD_SUMMARY.json"),
+    },
 ]
 
 
