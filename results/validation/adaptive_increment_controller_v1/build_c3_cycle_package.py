@@ -81,6 +81,16 @@ def main() -> int:
     )
     marked = set(int(e) for e in marked)
     marked_before_area = len(marked)
+    zz_top_added = 0
+    if branch == "DAMAGE_ENVELOPE":
+        zz_err = pilot.compute_offline_zz_mises_error_proxy(
+            donor_state.mesh, donor_state.u_disp, donor_state.d_elem
+        )
+        top_k = max(50, int(round(a.zz_top_frac * len(zz_err))))
+        top_zz = {int(e) for e in sorted(zz_err, key=lambda e: zz_err[e], reverse=True)[:top_k]}
+        zz_top_added = len(top_zz - marked)
+        marked = (marked | top_zz)
+        marked = {e for e in marked if float(donor_state.d_elem.get(e, 0.0)) < 0.60}
     if a.a_min_refine > 0.0:
         marked = {e for e in marked if _elem_area(donor_state, e) > a.a_min_refine}
     donor_meta["trigger_branch"] = (
@@ -89,6 +99,7 @@ def main() -> int:
     donor_meta["marking"] = {
         **extra,
         "marked_before_area_filter": marked_before_area,
+        "zz_top_added": zz_top_added,
         "marked_count": len(marked),
         "a_min_refine_mm2": a.a_min_refine,
         "allowed_max_level": a.allowed_max_level,
