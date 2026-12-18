@@ -1,0 +1,30 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-NORMAL-R3-METHODA-C1-20261218-001",
+    "task_id":  "NORMAL_BASELINE_METHOD_A_R3_20261218",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch":  "exp/normal-baselines-20261217",
+    "commit_sha":  "8d0f36b425070b45de4dd6c1a97037f5d4695343",
+    "model_used":  "Codex GPT-6 (exact variant not exposed)",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "normal_baseline_resolution_and_comparison",
+                              "numerical_uncertainty":  "F1852 unchanged Case 1 mesh may stall during static snap-through; other cases have polygon differences and Case 3 historical Gc rounding.",
+                              "expected_numerical_result":  "Review one Case 1 DC and conditional solve and advise on disclosed geometry limitations for the remaining cases.",
+                              "indicator_type":  "SYNTHETIC_TEST",
+                              "indicator_role":  "SCHEMA_PLACEHOLDER_NO_INDICATOR_USED",
+                              "causal_evidence_status":  "PLANNED"
+                          },
+    "request":  "Review owner-approved Method A R3 Case 1 rerun before any submission: exact unchanged 20193-element F1852 damage-envelope mesh, physical boundary matches Method C within 1e-7 mm, E210 nu.3 Gc.0027 l0.0075 k1e-7 thickness1, same supports; exact donor ramp to .0086 and hold, then static continuation to observed C08 .009734. Not a replay of adaptive holds. Deck 38F881C00136C0662B9FCAD840B44D22A2C1EBFAE6D715EABCFDD41310A794C7, DC manifest 8F3500DEF16CC907145CED85B45DC10135B27767C67DAF111F1B3B770A5A6B5E, solve manifest 913EF2B1F0B82584A9E058CC8773091F987B4221FF7BC5F1D2949BE79AA95176. R3 capacity-only from R2 plus authorized source anchors; parity passed. Three local tests pass. One DC 1h then only on authenticated Exit0 one solve 12h, entryq, 1 CPU/16 GB. Owner says no job-count limit; existing four-job project checks remain unchanged pending reconciliation. The source audit finds Case 3 old Gc .0023 vs donor .00228, missing explicit RP U1; unchanged F1852 polygons differ from coarse Method C polygons for Cases 2/3/4 by maximum adapted-vertex distances .0009999871/.09607284/.0009607338 mm. Advise whether these cases may be compared with transparent geometry disclosure; no submission requested for them yet. All other results MISSING. Master OPEN. Return exactly one json-fenced JSON response with no surrounding prose.",
+    "evidence":  {
+                     "report":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8d0f36b425070b45de4dd6c1a97037f5d4695343/project_coordination/OVERNIGHT_NORMAL_BASELINES_20261217.md",
+                     "source_audit":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8d0f36b425070b45de4dd6c1a97037f5d4695343/project_coordination/NORMAL_BASELINES_METHOD_A_SOURCE_AUDIT_V2_20261218.json",
+                     "geometry_audit":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8d0f36b425070b45de4dd6c1a97037f5d4695343/project_coordination/NORMAL_BASELINES_METHOD_A_GEOMETRY_AUDIT_20261218.json",
+                     "candidate":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8d0f36b425070b45de4dd6c1a97037f5d4695343/models/pandey_kumar_mode1/normal_baseline_20261217/method_a_r3/case1/candidate/PK_NORMAL_R3_CASE1.inp",
+                     "audit":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8d0f36b425070b45de4dd6c1a97037f5d4695343/models/pandey_kumar_mode1/normal_baseline_20261217/method_a_r3/case1/candidate/CANDIDATE_AUDIT.json",
+                     "label":  "R3 capacity-only from R2 plus authorized anchors; parity passed; Method C R2 where identified",
+                     "indicator_clarification":  "Schema placeholder only; no sizing indicator used"
+                 }
+}

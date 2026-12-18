@@ -1,0 +1,40 @@
+#!/bin/bash
+#PBS -N PK_NORM_R3_METHODA2_EQ
+#PBS -l select=1:ncpus=1:mem=16gb
+#PBS -l walltime=12:00:00
+#PBS -q entryq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda2_solve/submit_PK_NORM_R3_METHODA2_EQ.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+set -euo pipefail
+RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda2_solve"
+mkdir -p "${RUN_DIR}/attempts"
+cd "${RUN_DIR}"
+if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
+export JOB_NAME="PK_NORM_R3_METHODA2_EQ"
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+source "${RUN_DIR}/job_notifications.sh"
+notification_load_config
+notification_install_terminal_trap
+notify_start
+if ! type module >/dev/null 2>&1; then
+    source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
+fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+module load python/gcc/11.4.0/3.11.7
+command -v ifort
+ATTEMPT_ID="pk_norm_r3_methoda2_eq_${PBS_JOBID:-manual}"
+ATTEMPT_DIR="${RUN_DIR}/attempts/${ATTEMPT_ID}"
+mkdir -p "${ATTEMPT_DIR}"
+cp -p "${RUN_DIR}/PK_NORMAL_R3_METHODA2.inp" "${ATTEMPT_DIR}/PK_NORMAL_R3_METHODA2.inp"
+cp -p "${RUN_DIR}/f42_mixed_uel_committed_obstacle_exp_v5_r3.for" "${ATTEMPT_DIR}/f42_mixed_uel_committed_obstacle_exp_v5_r3.for"
+for CF in cb_exec_mode_v3.txt cb_exec_mode_v3.sha256 cb_attempt_auth_v1.txt cb_attempt_auth_v1.sha256 cb_obstacle_v1.txt cb_obstacle_v1.sha256; do
+    cp -p "${RUN_DIR}/${CF}" "${ATTEMPT_DIR}/${CF}"
+done
+cd "${ATTEMPT_DIR}"
+python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/PK_NORM_R3_METHODA2_EQ_stdout.log" --sta-path "${ATTEMPT_DIR}/PK_NORM_R3_METHODA2_EQ.sta" --inactivity-s 7200 --wall-s 42900 --exec-record "${ATTEMPT_DIR}/PK_NORM_R3_METHODA2_EQ_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "RES-PK_NORM_R3_METHODA2_EQ-0001" -- abaqus job=PK_NORM_R3_METHODA2_EQ input="PK_NORMAL_R3_METHODA2.inp" user="f42_mixed_uel_committed_obstacle_exp_v5_r3.for" cpus=1 memory="16 gb" interactive
+echo "PK_NORM_R3_METHODA2_EQ_FINISHED"
