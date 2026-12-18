@@ -1,0 +1,30 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-NORMAL-R3-C1-MATCHED-20261218-001",
+    "task_id":  "NORMAL_BASELINE_CASE1_MATCHED_20261218",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch":  "exp/normal-baselines-20261217",
+    "commit_sha":  "c75c9177ef3c3c768df6964220cff7fa228ee4f4",
+    "model_used":  "Codex GPT-6 (exact variant not exposed)",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "normal_baseline_resolution_and_comparison",
+                              "numerical_uncertainty":  "Whether exact donor displacement ramp on highly refined fixed mesh can traverse snap-through and reach comparable endpoints; no terminal results yet.",
+                              "expected_numerical_result":  "Independent review exact matching and added static continuation; if acceptable permit one DC and conditional one solve; measure full RP history and damage.",
+                              "indicator_type":  "SYNTHETIC_TEST",
+                              "indicator_role":  "SCHEMA_PLACEHOLDER_NO_INDICATOR_USED",
+                              "causal_evidence_status":  "PLANNED"
+                          },
+    "request":  "Before any submission review owner-approved matched Case1 candidate. Historical 1425082 30056 mesh and donor1429623 agree E210 GPa nu.3 Gc.0027 l0.0075 k1e-7 thickness1, bottom U2 pin U1 top U1 and RP tied U2. Historic loading differs (0.005 then .008401); candidate replaces it with exact donor tabular ramp to .0086 and hold, then proposed static continuation to observed adaptive C08 endpoint .009734; not an exact replay of adaptive repeated holds. Historical prefix comments still describe original loading, executable step definitions supersede. Source deck 7F852D7A7E6A1568E0FD7015C2196BBEADC0CD6658255FC12DD7912AB4382F0F; donor 1F228A229A0F5B1B6341FDFD39C762FF5EDEC6A27FEFC990202416011E46AFDD; candidate 93738FA42643726BAE6451CF26B03D8B8ADED677F599041324B174B178290890; 1073 crack-band cells max edge .0033623 \u003c l0/2 .00375mm. R3 capacity-only from R2 plus authorized anchors; parity passed, Method C R2 formulation identical. DC/solve manifest hashes 3E08F84E057A85A119A55514DE136CB78E00C3B174D53991DECEF14774004FBC and 4079B721392D1847683F4157AFCD177D36648A86AA5B89956113CB968C7B2FC7. All 41 tests passed; static fixed mesh may stall, no blind retry. Review proposed one DC1h then one solve12h only after authenticated DC Exit0, 1CPU16GB entryq shortq. Inspect mesh image and audit. Method C full 929 accepted rows donor inc288 + C01-C08 peak 1.0329588; complete cost ratio missing. Master OPEN. Return exactly one json-fenced JSON response with no surrounding prose.",
+    "evidence":  {
+                     "report":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c75c9177ef3c3c768df6964220cff7fa228ee4f4/project_coordination/OVERNIGHT_NORMAL_BASELINES_20261217.md",
+                     "candidate":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c75c9177ef3c3c768df6964220cff7fa228ee4f4/models/pandey_kumar_mode1/normal_baseline_20261217/case1_matched/candidate/PK_NORMAL_R3_CASE1.inp",
+                     "audit":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c75c9177ef3c3c768df6964220cff7fa228ee4f4/models/pandey_kumar_mode1/normal_baseline_20261217/case1_matched/candidate/CANDIDATE_AUDIT.json",
+                     "mesh_image":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c75c9177ef3c3c768df6964220cff7fa228ee4f4/results/validation/normal_baseline_20261218/case1_matched_mesh_comparison.png",
+                     "methodc_curve":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c75c9177ef3c3c768df6964220cff7fa228ee4f4/project_coordination/NORMAL_BASELINES_C1_METHODC_FULL_HISTORY_20261218.csv",
+                     "label":  "R3 capacity-only from R2 plus authorized anchor literals; parity passed; Method C R2 identical formulation.",
+                     "indicator_clarification":  "Schema placeholder only; no sizing indicator used."
+                 }
+}
