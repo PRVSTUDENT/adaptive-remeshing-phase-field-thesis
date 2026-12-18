@@ -18,13 +18,13 @@ import autonomous_driver_v1 as core  # noqa: E402
 
 cfg = core.load_case_config(case_id="case2")
 
-OUT_DIR = REPO / "models" / "pandey_kumar_mode1" / "336_autonomous_driver_v1" / "P1_case2_singlejob_v2_entryq"
+OUT_DIR = REPO / "models" / "pandey_kumar_mode1" / "336_autonomous_driver_v1" / "P1_case2_singlejob_v3_entryq"
 BUNDLE_NAME = "AUTODRV_C2_BUNDLE.tar.gz"
-PBS_NAME = "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V2.pbs"
-MANIFEST_NAME = "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V2_MANIFEST.json"
-JOB_NAME = "PK_AUTODRV_C2_SINGLEJOB_EQ_V2"
-RUN_DIR = "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v2_entryq"
-CONTRACT_ID = "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V2"
+PBS_NAME = "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V3.pbs"
+MANIFEST_NAME = "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V3_MANIFEST.json"
+JOB_NAME = "PK_AUTODRV_C2_SINGLEJOB_EQ_V3"
+RUN_DIR = "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v3_entryq"
+CONTRACT_ID = "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V3"
 
 # Clean output dir
 if OUT_DIR.exists():
@@ -137,7 +137,9 @@ try:
     _drv = _tmp / "results/validation/adaptive_increment_controller_v1"
     _smoke = subprocess.run(
         [sys.executable, "-c",
-         f"import sys; sys.path.insert(0, r'{_drv}'); import autonomous_driver_v1, autonomous_driver_abaqus; print('BUNDLE_IMPORT_OK')"],
+         f"import sys; sys.path.insert(0, r'{_drv}'); import autonomous_driver_abaqus as ad; "
+         f"ob=ad.build_obstacle_text({{1:(0.0,0.0),2:(1.0,0.0),3:(1.0,1.0),4:(0.0,1.0)}}, {{1:[1,2,3,4]}}, {{}}, {{}}); "
+         f"print('BUNDLE_IMPORT_OK', len(ob['text']))"],
         cwd=str(_tmp), capture_output=True, text=True)
     import_smoke_ok = ("BUNDLE_IMPORT_OK" in _smoke.stdout)
     import_smoke_err = _smoke.stderr[-2000:]
@@ -158,19 +160,19 @@ command_sha = hashlib.sha256(command.encode("utf-8")).hexdigest().lower()
 
 manifest = {
     "adapter": "mode1-autonomous-driver-v1",
-    "batch_name": "M1_AUTODRV_C2_SINGLEJOB_EQ_V2",
+    "batch_name": "M1_AUTODRV_C2_SINGLEJOB_EQ_V3",
     "scientific_scope": "MODE1",
     "technical_stage": "AUTONOMOUS_DRIVER_V1",
-    "campaign_id": "AUTODRV_V1_CASE2_V2",
-    "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN_V2",
+    "campaign_id": "AUTODRV_V1_CASE2_V3",
+    "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN_V3",
     "g0_qualification_contract": CONTRACT_ID,
     "stage": 1,
     "stage_kind": "AUTONOMOUS_SINGLE_JOB",
     "stage_job_name": JOB_NAME,
     "remote_run_dir": RUN_DIR,
-    "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v2_entryq/" + MANIFEST_NAME,
+    "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v3_entryq/" + MANIFEST_NAME,
     "direct_qsub_prohibited": True,
-    "purpose": "Corrected Case 2 single-job autonomous driver run (V2; closes missing bundle import modules found in failed job 1430205).",
+    "purpose": "Corrected Case 2 single-job autonomous driver run (V3; closes A6 obstacle asset closure found in failed job 1430208).",
     "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
     "acceptance_criteria": ["AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"],
     "max_submissions": 1,
