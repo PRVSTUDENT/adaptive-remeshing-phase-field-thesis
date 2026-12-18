@@ -61,7 +61,7 @@ The single-allocation 12-cycle run is comparable to the recorded 8-cycle sequenc
 ## 5. Tests and evidence
 
 - Targeted suite re-run on the branch: `python -m pytest results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_v1.py results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_abaqus_offline.py -q` -> **23 passed in 12.21 s** (`AUTONOMOUS_DRIVER_V1_STAGE_A_TEST_RUN_20261218.txt`).
-- Harvested **100 files** byte-exact under `results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/`: all 7 driver manifest files verified against `manifest.json` hashes, PBS log, `qstat -xf` record, donor metadata, and per-cycle `prepare_meta.json`, hold receipts, attempt auth/exec-mode, energy balance, `.sta`, stdout logs.
+- Harvested **100 files** locally byte-exact under `results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/`: all 7 driver manifest files verified against `manifest.json` hashes, PBS log, `qstat -xf` record, donor metadata, and per-cycle `prepare_meta.json`, hold receipts, attempt auth/exec-mode, energy balance, `.sta`, stdout logs. **74 files are committed**; 26 `.sta`/`*_stdout.log` files are excluded by repository `.gitignore` (`*.sta`, `*.log`) and retained locally only; the critical PBS log `submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V3.log` was force-added for reviewer access.
 - Aggregated audit JSON: `AUTONOMOUS_DRIVER_V1_STAGE_A_RESULTS_20261218.json` (contains full per-cycle table, comparison, cost, file hashes, test hash).
 - Recorded metrics source: `results/validation/adaptive_increment_controller_v1/C2_R125_NOLS_CYCLE_METRICS.json`.
 
