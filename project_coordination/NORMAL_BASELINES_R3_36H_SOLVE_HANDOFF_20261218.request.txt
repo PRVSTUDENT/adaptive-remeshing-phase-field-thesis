@@ -1,0 +1,39 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-NORMAL-R3-C4-36H-SOLVE-20261218-001",
+    "task_id":  "NORMAL_BASELINES_36H_G0_20261218",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch":  "exp/normal-baselines-20261217",
+    "commit_sha":  "6d1e64285c62dac1ee0825df75a24b3af80ce973",
+    "model_used":  "Codex GPT-6 (exact variant not exposed)",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "normal_baseline_resolution_and_comparison",
+                              "numerical_uncertainty":  "Whether the unchanged benchmark will reach completion under the extended walltime; no result is inferred from datacheck submission.",
+                              "expected_numerical_result":  "Independent review of once-only DC and conditional 36-hour solve; preserve failed baseline and current jobs.",
+                              "indicator_type":  "SYNTHETIC_TEST",
+                              "indicator_role":  "SCHEMA_PLACEHOLDER_NO_INDICATOR_USED",
+                              "causal_evidence_status":  "PLANNED"
+                          },
+    "request":  "Case 4 DC 1430042 finished Exit0; authenticated receipt CCC8D2DF1E94E109528F7049A295BD0B4DA7BCAE049D2F7FC61A00462ADA2ED2. Case4 solve 1430043 submitted once and directly verified running mediumq via entryq, 36h, 1 CPU/16GB; internal watchdog 35h55m. Gate commits 713cf73c4 and 6d1e64285, 39 tests passed. Original identical Case4 deck and capacity-only EXP_V5_R3 UEL; parity versus R2 passed; Method C R2 formulation identical. Case3 1429990 still running, harvest on terminal and resubmit only after no severance. Case2 correction 1429992 running untouched. Master OPEN. Return exactly one json-fenced JSON response with no surrounding prose.",
+    "evidence":  {
+                     "report":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3aabfcb44abe7b3d35866a2013fa7341c16721d3/project_coordination/OVERNIGHT_NORMAL_BASELINES_20261217.md",
+                     "case4_curve":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3aabfcb44abe7b3d35866a2013fa7341c16721d3/project_coordination/NORMAL_BASELINES_R3_CASE4_1429968_TERMINAL_CURVE_20261218.json",
+                     "case4_damage":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3aabfcb44abe7b3d35866a2013fa7341c16721d3/project_coordination/NORMAL_BASELINES_R3_CASE4_1429968_DAMAGE_20261218.json",
+                     "case4_contacts":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3aabfcb44abe7b3d35866a2013fa7341c16721d3/project_coordination/NORMAL_BASELINES_R3_CASE4_1429968_CONTACTS_20261218.json",
+                     "watchdog":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3aabfcb44abe7b3d35866a2013fa7341c16721d3/models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/1429968_terminal/exec_record.json",
+                     "scheduler":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3aabfcb44abe7b3d35866a2013fa7341c16721d3/models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/1429968_terminal/qstat.json",
+                     "extractor":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3aabfcb44abe7b3d35866a2013fa7341c16721d3/scripts/analysis/normal_baseline_odb_components.py",
+                     "contacts_script":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3aabfcb44abe7b3d35866a2013fa7341c16721d3/scripts/analysis/normal_baseline_boundary_contacts.py",
+                     "odb_sha256":  "4556BA6BDC778123FDDBE31523B5DF98A413A1E3D441574FBEAC9244CF7A23B7",
+                     "regression":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3aabfcb44abe7b3d35866a2013fa7341c16721d3/project_coordination/NORMAL_BASELINES_R3_REGRESSION_1429964.json",
+                     "label":  "EXP_V5_R3 capacity-only from R2 plus authorized anchor literals; parity passed; Method C R2 same formulation.",
+                     "indicator_clarification":  "Schema placeholder only; no sizing indicator used.",
+                     "gate_commits":  [
+                                          "713cf73c4",
+                                          "6d1e64285"
+                                      ]
+                 }
+}
