@@ -1,24 +1,22 @@
 ﻿{
     "active": false,
-    "agent": "commandcode-deepseek-v4.1-flash",
-    "session_id": "2026-12-17_1900_commandcode_method_c_case2_sequence",
-    "claimed_at_utc": "2026-12-17T18:55:00Z",
-    "released_at_utc": "2026-12-17T20:50:00Z",
-    "claim_note": "Coordinator takeover from quota-exhausted AGY after HND-020 (commit a43cfc3a): continue the approved Case 2 smaller-step sequence toward hole breach (C04+), verify the Case 4 V6 cosine G_CKPT audit, energy-consistent H projection flag A/B, legacy test cleanup; hourly commits; final bridge handoff before 23:30 Europe/Berlin.",
-    "release_summary": "Completed: Case 2 R125 NOLS C04 1429906 Ex0, C05 1429908 Ex1 & C05B 1429910 Ex1 preserved (Step-1 Hold LINE SEARCH pinning), C05C 1429912 Ex0 (NOLS-hold diagnostic), C06 1429954 Ex0 reaches hole rim (rim 0.0000 mm), C07 1429956 Ex0 arrest at rim; Case 4 V6 cosine 1429890 Ex0 with G_CKPT audit (overall FAIL, G6 incremental pass 8.09e-8, cumulative fail 1.697e-6); Priority 5 H-projection flag + Case 2 A/B; 18 legacy tests explicitly retired (69 passed, 18 deselected); figures, updated thesis table, continuation report, evidence manifest; commits e4db9558a, 274126670, 3da178c21, CP4; bridge handoff HND-C22R-ADAPTINC-SEQ-20261217-021 prepared. Master goal OPEN.",
-    "task_id": "METHOD_C_CASE2_SMALLER_STEP_SEQUENCE_AND_C4_V6_AUDIT_20261217",
+    "agent": "gemini-antigravity",
+    "session_id": "2026-12-18_0620_gemini-antigravity_method_c_c1_severance_c4_cycles",
+    "claimed_at_utc": "2026-12-18T05:20:00Z",
+    "released_at_utc": "2026-12-18T11:50:00Z",
+    "claim_note": "Goal: Case 1 C06+ to severance under PROTOCOL_ROLLBACK_ON_GATE_BREACH_20261217.md, then Case 4 first cycles from V7C donor (1429962) with bridge handoffs after each priority block. Branch exp/method-c-adaptive-increment-controller-v1-r3 ONLY.",
+    "task_id": "METHOD_C_CASE1_SEVERANCE_AND_CASE4_CYCLES_20261218",
     "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-    "started_at_utc": "2026-12-17T18:55:00Z",
-    "starting_commit": "a43cfc3a08716a9b576ad5735becbf5f4ad38ef1",
+    "started_at_utc": "2026-12-18T05:20:00Z",
+    "starting_commit": "2744754ce99dfbbace587b865ab58ed2b99d77d2",
     "master_goal_status": "OPEN",
-    "cumulative_pbs_submissions": 148,
+    "cumulative_pbs_submissions": 166,
     "write_scope": [
         "results/validation/adaptive_increment_controller_v1/**",
         "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/**",
         "scripts/hpc/**",
         ".agents/scripts/Invoke-GuardedSsh.ps1",
-        "project_coordination/**",
-        ".commandcode/agents/**"
+        "project_coordination/**"
     ],
-    "notes": "Coordinator/single writer. Live scripts/hpc/ and .agents/scripts/Invoke-GuardedSsh.ps1 were modified only through the reviewed deploy_stage_live path approved in HND-020 (C04-C07 + Stage-2 deployments). Preserved frozen UEL CE8D5EDC and EXP_V5_R2 3DCE168B. Subagents pinned to free models."
+    "notes": "Single writer on exp/method-c-adaptive-increment-controller-v1-r3. Do not touch exp/normal-baselines-20261217, benchmark files, or Codex's OVERNIGHT_NORMAL_BASELINES file. Model: Gemini 4 Hydrogen (High)."
 }
