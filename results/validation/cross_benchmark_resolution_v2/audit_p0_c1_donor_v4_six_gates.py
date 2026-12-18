@@ -246,6 +246,9 @@ def parse_case1_inp_mesh(inp_path: Path) -> Dict[str, Any]:
         "n_bottom": set(nsets.get("N_BOTTOM", [])),
         "n_top": set(nsets.get("N_TOP", [])),
         "n_pin": set(nsets.get("N_PIN", [])),
+        "n_lower_hole": set(nsets.get("N_LOWER_HOLE", [])),
+        "n_upper_hole": set(nsets.get("N_UPPER_HOLE", [])),
+        "nsets": nsets,
         "top_rp_ties": sorted(set(top_rp_ties)),
     }
 
