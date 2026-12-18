@@ -64,21 +64,57 @@ G0_EXP5_NOTIF_SHA = '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C6
 G0_EXP5_WATCHDOG_SHA = 'E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21'
 AUTODRV_ADAPTER = 'mode1-autonomous-driver-v1'
 AUTODRV_CONTRACT_ID = 'AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V5'
-AUTODRV_PROFILE = {
-    'job': 'PK_AUTODRV_C2_SINGLEJOB_EQ_V5',
-    'job_kind': 'SOLVE',
-    'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v5_entryq',
-    'manifest_filename': 'M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V5_MANIFEST.json',
-    'manifest_sha': 'D389E2FB33590FEBBD612DD5D9FA7763671F42DEC958AA4D84D901C21C3E9A35',
-    'pbs': 'submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V5.pbs',
-    'pbs_sha': '3AD6C6F8BA2348EDC642C2381D276C4CE9047061D03A7E05E81F75C9325D3566',
-    'bundle_filename': 'AUTODRV_C2_BUNDLE.tar.gz',
-    'bundle_sha': '8A770581949660DA182DF9CB5986A4DE2C30B5E9C421CAA59E0F7E0612BB7BA7',
-    'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
-    'command_sha': 'A1B6F02D86E30866BE6EC5EB8F8A421CEC10947F49CF0399C155CD4833B68AE8',
-    'walltime_hours': 12,
-    'queue': 'entryq',
+AUTODRV_PROFILES = {
+    'AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V5': {
+        'job': 'PK_AUTODRV_C2_SINGLEJOB_EQ_V5',
+        'job_kind': 'SOLVE',
+        'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v5_entryq',
+        'manifest_filename': 'M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V5_MANIFEST.json',
+        'manifest_sha': 'D389E2FB33590FEBBD612DD5D9FA7763671F42DEC958AA4D84D901C21C3E9A35',
+        'pbs': 'submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V5.pbs',
+        'pbs_sha': '3AD6C6F8BA2348EDC642C2381D276C4CE9047061D03A7E05E81F75C9325D3566',
+        'bundle_filename': 'AUTODRV_C2_BUNDLE.tar.gz',
+        'bundle_sha': '8A770581949660DA182DF9CB5986A4DE2C30B5E9C421CAA59E0F7E0612BB7BA7',
+        'config_filename': 'case2_v5.json',
+        'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
+        'command_sha': 'A1B6F02D86E30866BE6EC5EB8F8A421CEC10947F49CF0399C155CD4833B68AE8',
+        'walltime_hours': 12,
+        'queue': 'entryq',
+    },
+    'AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V1': {
+        'job': 'PK_AUTODRV_C1_SINGLEJOB_EQ_V1',
+        'job_kind': 'SOLVE',
+        'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v1_entryq',
+        'manifest_filename': 'M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V1_MANIFEST.json',
+        'manifest_sha': '9F6085F686A909FEA91DDF3236E24C888F48AB71F4D0EA5907084285ACDD5D64',
+        'pbs': 'submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V1.pbs',
+        'pbs_sha': 'B29888C0BC6F40C988A32773D140C2BE1F28B7D1F1F90735A4CBFF80535B494F',
+        'bundle_filename': 'AUTODRV_C1_BUNDLE.tar.gz',
+        'bundle_sha': '6D2CC5E53AC90F1D69813FA54C0CDF702F1E47823B0975B12A745772DB0C34E4',
+        'config_filename': 'case1_v1.json',
+        'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
+        'command_sha': '1AF38F5F03D1C6CB914EE50169154C8A333CD93CE01B04E199ECFA03E6E6C48E',
+        'walltime_hours': 12,
+        'queue': 'entryq',
+    },
+    'AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V1': {
+        'job': 'PK_AUTODRV_C4_SINGLEJOB_EQ_V1',
+        'job_kind': 'SOLVE',
+        'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c4_singlejob_v1_entryq',
+        'manifest_filename': 'M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V1_MANIFEST.json',
+        'manifest_sha': '34606DBCEAA019D3CD1C3DE39B16723D1E8B0139FE2433290657F264D12736AC',
+        'pbs': 'submit_PK_AUTODRV_C4_SINGLEJOB_EQ_V1.pbs',
+        'pbs_sha': 'D48EC6149668C4D03396A49E76F26606CE805C1DB3486EEBC0CAE1D23F980540',
+        'bundle_filename': 'AUTODRV_C4_BUNDLE.tar.gz',
+        'bundle_sha': '4AD28B251316D553F1A6CE8351115A91854B387E3E1A1088471F62897DEF1AE4',
+        'config_filename': 'case4_v1.json',
+        'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
+        'command_sha': '2145305F92A17BE1E56507F7D5DEBE070AEFDEEF781767144E4272C8AC918166',
+        'walltime_hours': 12,
+        'queue': 'entryq',
+    },
 }
+AUTODRV_PROFILE = AUTODRV_PROFILES[AUTODRV_CONTRACT_ID]
 
 G0_EXP5_PREFLIGHT_PROFILES = {
     'EXP_V5_G0_PATCH_DC_EXACT_BINDING_V1': {
@@ -918,16 +954,19 @@ def _user_in_acl_groups(query_stdout):
 
 def check(payload):
     global RUN
+    ad_cid = str((payload.get('batch') or {}).get('g0_qualification_contract') or '')
+    ad_profile = AUTODRV_PROFILES.get(ad_cid) if (payload.get('batch') or {}).get('adapter') == AUTODRV_ADAPTER else None
     if payload.get('batch', {}).get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', 'mode1-rc03v4-stage1-qualification-v1', G0_EXP5_ADAPTER, AUTODRV_ADAPTER):
         target=payload['batch'].get('remote_run_dir','')
         require(re.fullmatch(r'/scratch(?:9|temp)/pr21vyci/runs/mode1_[a-z0-9_/]+',target) and '..' not in target, 'Unsafe Mode-I scratch path')
         if payload.get('batch', {}).get('adapter') == AUTODRV_ADAPTER:
+            require(ad_profile is not None, 'Unknown AUTODRV contract: ' + ad_cid)
             ad_jobs = payload.get('batch', {}).get('jobs') or []
-            require(len(ad_jobs) == 1 and ad_jobs[0].get('id') == AUTODRV_PROFILE['job']
-                    and ad_jobs[0].get('job_kind') == AUTODRV_PROFILE['job_kind'],
+            require(len(ad_jobs) == 1 and ad_jobs[0].get('id') == ad_profile['job']
+                    and ad_jobs[0].get('job_kind') == ad_profile['job_kind'],
                     'AUTODRV job mismatch for contract')
-            require(target == AUTODRV_PROFILE['run_dir'], 'AUTODRV remote_run_dir mismatch')
-            require(str(payload.get('manifest_sha256') or '').upper() == AUTODRV_PROFILE['manifest_sha'],
+            require(target == ad_profile['run_dir'], 'AUTODRV remote_run_dir mismatch')
+            require(str(payload.get('manifest_sha256') or '').upper() == ad_profile['manifest_sha'],
                     'AUTODRV manifest sha mismatch')
         if payload.get('batch', {}).get('adapter') == G0_EXP5_ADAPTER:
             g0_cid = str(payload.get('batch', {}).get('g0_qualification_contract') or '')
@@ -1065,8 +1104,8 @@ def check(payload):
                           'notification_install_terminal_trap', 'notify_start']
             if is_autodrv:
                 directives += ['module load gcc/11.4.0 intel/2024.2.0 abaqus/2023',
-                               'tar -xzf', 'AUTODRV_C2_BUNDLE.tar.gz', '--mode real',
-                               '--repo-root', '--config', 'case2_v5.json', '--run-dir', '--resume']
+                               'tar -xzf', ad_profile['bundle_filename'], '--mode real',
+                               '--repo-root', '--config', ad_profile['config_filename'], '--run-dir', '--resume']
         else:
             exp_pbs_q = 'entryq' if is_g0_exp5_entryq else 'entry_imfdfkmq'
             directives = ['#PBS -q ' + exp_pbs_q, '#PBS -m abe',
@@ -1100,10 +1139,10 @@ def check(payload):
                     'EXP_V5 G0 manifest or PBS hash mismatch for contract ' + g0_cid)
         if batch.get('adapter') == AUTODRV_ADAPTER:
             pbs_raw_sha = hashlib.sha256(pbs_path.read_bytes()).hexdigest().upper()
-            require(payload.get('manifest_sha256', '').upper() == AUTODRV_PROFILE['manifest_sha']
-                    and pbs_raw_sha == AUTODRV_PROFILE['pbs_sha']
-                    and facts.get(job['input'], '').lower() == AUTODRV_PROFILE['bundle_sha'].lower()
-                    and facts.get('job_notifications.sh', '').lower() == AUTODRV_PROFILE['notif_sha'].lower(),
+            require(payload.get('manifest_sha256', '').upper() == ad_profile['manifest_sha']
+                    and pbs_raw_sha == ad_profile['pbs_sha']
+                    and facts.get(job['input'], '').lower() == ad_profile['bundle_sha'].lower()
+                    and facts.get('job_notifications.sh', '').lower() == ad_profile['notif_sha'].lower(),
                     'AUTODRV manifest/PBS/bundle/notif hash mismatch')
         if is_rc03v4_stage1:
             validate_rc03v4_stage1_preflight(batch, payload, facts, pbs_text=text)
@@ -1360,9 +1399,9 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
             }
             continue
         if batch.get('adapter') == AUTODRV_ADAPTER:
-            require(job['id'] == AUTODRV_PROFILE['job'] and job.get('input') in facts, 'Unbound AUTODRV bundle')
-            require(facts.get(job['input'], '').lower() == AUTODRV_PROFILE['bundle_sha'].lower()
-                    and facts.get('job_notifications.sh', '').lower() == AUTODRV_PROFILE['notif_sha'].lower(),
+            require(job['id'] == ad_profile['job'] and job.get('input') in facts, 'Unbound AUTODRV bundle')
+            require(facts.get(job['input'], '').lower() == ad_profile['bundle_sha'].lower()
+                    and facts.get('job_notifications.sh', '').lower() == ad_profile['notif_sha'].lower(),
                     'AUTODRV staged bundle/notification hash mismatch')
             datachecks[job['id']] = {
                 'status': 'AUTODRV_ENV_PASS',
@@ -1371,7 +1410,7 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
                 'pbs_syntax': 'PASS',
                 'dsh_check': 'PASS',
                 'notification_evidence': True,
-                'contract_id': AUTODRV_CONTRACT_ID,
+                'contract_id': ad_cid,
                 'manifest_sha256': payload['manifest_sha256'].upper(),
                 'pbs_sha256': hashlib.sha256((RUN / job['pbs']).read_bytes()).hexdigest().upper(),
             }

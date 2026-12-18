@@ -1320,6 +1320,8 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v1.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v1.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v4.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v5.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3.json",

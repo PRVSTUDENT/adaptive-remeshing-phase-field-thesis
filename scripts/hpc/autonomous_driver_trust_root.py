@@ -8,7 +8,7 @@ ADAPTER = "mode1-autonomous-driver-v1"
 CONTRACT_ID = "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V5"
 TECHNICAL_STAGE = "AUTONOMOUS_DRIVER_V1"
 
-PROFILE = {
+V5_PROFILE = {
     "contract_id": CONTRACT_ID,
     "adapter": ADAPTER,
     "technical_stage": TECHNICAL_STAGE,
@@ -26,6 +26,7 @@ PROFILE = {
     "manifest_sha256": "D389E2FB33590FEBBD612DD5D9FA7763671F42DEC958AA4D84D901C21C3E9A35",
     "bundle_filename": "AUTODRV_C2_BUNDLE.tar.gz",
     "bundle_sha256": "8A770581949660DA182DF9CB5986A4DE2C30B5E9C421CAA59E0F7E0612BB7BA7",
+    "config_filename": "case2_v5.json",
     "uel_filename": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
     "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
     "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
@@ -42,6 +43,63 @@ PROFILE = {
     "smp": False,
 }
 
+def _variant_profile(contract_id, campaign_id, operation_id, job, run_dir, pbs, pbs_sha256,
+                     manifest_filename, manifest_sha256, bundle_filename, bundle_sha256,
+                     config_filename, command_sha256):
+    prof = dict(V5_PROFILE)
+    prof.update({
+        "contract_id": contract_id,
+        "campaign_id": campaign_id,
+        "operation_id": operation_id,
+        "job": job,
+        "run_dir": run_dir,
+        "pbs": pbs,
+        "pbs_sha256": pbs_sha256,
+        "manifest_filename": manifest_filename,
+        "manifest_sha256": manifest_sha256,
+        "bundle_filename": bundle_filename,
+        "bundle_sha256": bundle_sha256,
+        "config_filename": config_filename,
+        "command": V5_PROFILE["command"].split('qsub -q entryq ', 1)[0] + 'qsub -q entryq ' + run_dir + '/' + pbs + '"',
+        "command_sha256": command_sha256,
+    })
+    return prof
+
+
+PROFILES = {
+    CONTRACT_ID: V5_PROFILE,
+    "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V1": _variant_profile(
+        "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V1",
+        "AUTODRV_V1_CASE1_V1",
+        "AUTODRV_V1_CASE1_SINGLEJOB_RUN_V1",
+        "PK_AUTODRV_C1_SINGLEJOB_EQ_V1",
+        "/scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v1_entryq",
+        "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V1.pbs",
+        "B29888C0BC6F40C988A32773D140C2BE1F28B7D1F1F90735A4CBFF80535B494F",
+        "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V1_MANIFEST.json",
+        "9F6085F686A909FEA91DDF3236E24C888F48AB71F4D0EA5907084285ACDD5D64",
+        "AUTODRV_C1_BUNDLE.tar.gz",
+        "6D2CC5E53AC90F1D69813FA54C0CDF702F1E47823B0975B12A745772DB0C34E4",
+        "case1_v1.json",
+        "1AF38F5F03D1C6CB914EE50169154C8A333CD93CE01B04E199ECFA03E6E6C48E",
+    ),
+    "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V1": _variant_profile(
+        "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V1",
+        "AUTODRV_V1_CASE4_V1",
+        "AUTODRV_V1_CASE4_SINGLEJOB_RUN_V1",
+        "PK_AUTODRV_C4_SINGLEJOB_EQ_V1",
+        "/scratchtemp/pr21vyci/runs/mode1_autodrv_c4_singlejob_v1_entryq",
+        "submit_PK_AUTODRV_C4_SINGLEJOB_EQ_V1.pbs",
+        "D48EC6149668C4D03396A49E76F26606CE805C1DB3486EEBC0CAE1D23F980540",
+        "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V1_MANIFEST.json",
+        "34606DBCEAA019D3CD1C3DE39B16723D1E8B0139FE2433290657F264D12736AC",
+        "AUTODRV_C4_BUNDLE.tar.gz",
+        "4AD28B251316D553F1A6CE8351115A91854B387E3E1A1088471F62897DEF1AE4",
+        "case4_v1.json",
+        "2145305F92A17BE1E56507F7D5DEBE070AEFDEEF781767144E4272C8AC918166",
+    ),
+}
+PROFILE = V5_PROFILE
 _UEL_SHA = PROFILE["uel_sha256"]
 _UEL_ANCHOR = PROFILE["uel_anchor_sha256"]
 
@@ -68,41 +126,42 @@ def validate_adapter_manifest(batch, files, job, manifest_path=None):
         raise ValueError("AUTODRV technical stage mismatch")
     if batch.get("scientific_scope") != "MODE1":
         raise ValueError("AUTODRV scientific scope must be MODE1")
-    if batch.get("campaign_id") != PROFILE["campaign_id"]:
-        raise ValueError("AUTODRV campaign identity mismatch")
-    if batch.get("operation_id") != PROFILE["operation_id"]:
-        raise ValueError("AUTODRV operation identity mismatch")
     cid = batch.get("g0_qualification_contract") or batch.get("contract_id")
-    if cid != CONTRACT_ID:
+    prof = PROFILES.get(cid)
+    if prof is None:
         raise ValueError("AUTODRV qualification contract mismatch")
+    if batch.get("campaign_id") != prof["campaign_id"]:
+        raise ValueError("AUTODRV campaign identity mismatch")
+    if batch.get("operation_id") != prof["operation_id"]:
+        raise ValueError("AUTODRV operation identity mismatch")
     if batch.get("stage") != 1:
         raise ValueError("AUTODRV stage must be 1")
-    if batch.get("stage_kind") != PROFILE["stage_kind"]:
+    if batch.get("stage_kind") != prof["stage_kind"]:
         raise ValueError("AUTODRV stage kind mismatch")
     if batch.get("max_submissions") != 1:
         raise ValueError("AUTODRV max_submissions must be 1")
     if batch.get("automatic_retry") is not False:
         raise ValueError("AUTODRV automatic_retry must be false")
-    if batch.get("remote_run_dir") != PROFILE["run_dir"]:
+    if batch.get("remote_run_dir") != prof["run_dir"]:
         raise ValueError("AUTODRV remote run dir mismatch")
     jobs = batch.get("jobs") or []
     if len(jobs) != 1 or jobs[0] is not job:
         # allow job identity comparison separately
         if len(jobs) != 1:
             raise ValueError("AUTODRV requires exactly one job")
-    if job.get("id") != PROFILE["job"]:
+    if job.get("id") != prof["job"]:
         raise ValueError("AUTODRV job identity mismatch")
-    if job.get("job_kind") != PROFILE["job_kind"]:
+    if job.get("job_kind") != prof["job_kind"]:
         raise ValueError("AUTODRV job kind mismatch")
-    if job.get("execution_mode") != PROFILE["execution_mode"]:
+    if job.get("execution_mode") != prof["execution_mode"]:
         raise ValueError("AUTODRV execution mode mismatch")
-    for key, expected in (("cpus", PROFILE["cpus"]), ("memory_gb", PROFILE["memory_gb"]),
-                          ("walltime_hours", PROFILE["walltime_hours"])):
+    for key, expected in (("cpus", prof["cpus"]), ("memory_gb", prof["memory_gb"]),
+                          ("walltime_hours", prof["walltime_hours"])):
         if job.get(key) != expected:
             raise ValueError("AUTODRV resource mismatch: " + key)
-    if job.get("queue") != PROFILE["queue"]:
+    if job.get("queue") != prof["queue"]:
         raise ValueError("AUTODRV queue mismatch")
-    if job.get("execution") != PROFILE["execution"]:
+    if job.get("execution") != prof["execution"]:
         raise ValueError("AUTODRV execution mode mismatch")
     if job.get("mpi", False) is not False or job.get("smp", False) is not False:
         raise ValueError("AUTODRV must be serial only")
@@ -112,34 +171,34 @@ def validate_adapter_manifest(batch, files, job, manifest_path=None):
         raise ValueError("AUTODRV job must have no dependencies")
     if not job.get("purpose"):
         raise ValueError("AUTODRV job purpose required")
-    if job.get("input") != PROFILE["bundle_filename"]:
+    if job.get("input") != prof["bundle_filename"]:
         raise ValueError("AUTODRV job input must be bundle filename")
-    if PROFILE["bundle_filename"] not in files:
+    if prof["bundle_filename"] not in files:
         raise ValueError("AUTODRV bundle not staged")
-    if not _placeholder(PROFILE["bundle_sha256"]) and not _upper_eq(files.get(PROFILE["bundle_filename"]), PROFILE["bundle_sha256"]):
+    if not _placeholder(prof["bundle_sha256"]) and not _upper_eq(files.get(prof["bundle_filename"]), prof["bundle_sha256"]):
         raise ValueError("AUTODRV bundle hash mismatch")
-    if PROFILE["pbs"] not in files:
+    if prof["pbs"] not in files:
         raise ValueError("AUTODRV PBS not staged")
-    if not _placeholder(PROFILE["pbs_sha256"]) and not _upper_eq(files.get(PROFILE["pbs"]), PROFILE["pbs_sha256"]):
+    if not _placeholder(prof["pbs_sha256"]) and not _upper_eq(files.get(prof["pbs"]), prof["pbs_sha256"]):
         raise ValueError("AUTODRV PBS hash mismatch")
-    if PROFILE["notification_helper_filename"] not in files:
+    if prof["notification_helper_filename"] not in files:
         raise ValueError("AUTODRV notification helper not staged")
-    if not _placeholder(PROFILE["notification_helper_sha256"]) and not _upper_eq(files.get(PROFILE["notification_helper_filename"]), PROFILE["notification_helper_sha256"]):
+    if not _placeholder(prof["notification_helper_sha256"]) and not _upper_eq(files.get(prof["notification_helper_filename"]), prof["notification_helper_sha256"]):
         raise ValueError("AUTODRV notification helper hash mismatch")
     # command exact guarded qsub
-    expected_command = PROFILE["command"]
+    expected_command = prof["command"]
     if job.get("command") != expected_command:
         raise ValueError("AUTODRV command mismatch")
-    if not _placeholder(PROFILE["command_sha256"]):
+    if not _placeholder(prof["command_sha256"]):
         import hashlib
-        if str(job.get("command_sha256") or "").lower() != str(PROFILE["command_sha256"]).lower():
+        if str(job.get("command_sha256") or "").lower() != str(prof["command_sha256"]).lower():
             raise ValueError("AUTODRV command sha mismatch")
     # manifest sha if provided
-    if not _placeholder(PROFILE["manifest_sha256"]) and manifest_path is not None:
+    if not _placeholder(prof["manifest_sha256"]) and manifest_path is not None:
         try:
             data = open(manifest_path, "rb").read()
             import hashlib as _h
-            if _h.sha256(data).hexdigest().upper() != PROFILE["manifest_sha256"].upper():
+            if _h.sha256(data).hexdigest().upper() != prof["manifest_sha256"].upper():
                 raise ValueError("AUTODRV manifest sha mismatch")
         except OSError:
             raise ValueError("AUTODRV manifest unreadable")
@@ -166,12 +225,12 @@ def validate_adapter_manifest(batch, files, job, manifest_path=None):
                 "notification_install_terminal_trap",
                 "notify_start",
                 "tar -xzf",
-                "AUTODRV_C2_BUNDLE.tar.gz",
+                prof["bundle_filename"],
                 "${RUN_DIR}/bundle",
                 "--mode real",
                 "--repo-root",
                 "--config",
-                "case2_v5.json",
+                prof["config_filename"],
                 "--run-dir",
                 "--resume",
             ]
@@ -186,6 +245,10 @@ def validate_adapter_manifest(batch, files, job, manifest_path=None):
 def validate_adapter_preflight(proof, batch, files, job):
     if not isinstance(proof, dict):
         raise ValueError("AUTODRV preflight proof invalid")
+    cid = (batch.get("g0_qualification_contract") or batch.get("contract_id")) if isinstance(batch, dict) else None
+    prof = PROFILES.get(cid)
+    if prof is None:
+        raise ValueError("AUTODRV qualification contract mismatch")
     if proof.get("passed") is not True:
         raise ValueError("AUTODRV preflight not passed")
     if proof.get("pbs_email_verified") is not True:
@@ -208,10 +271,10 @@ def validate_adapter_preflight(proof, batch, files, job):
     env = dc.get("python_env")
     if "PYOK" not in str(env or "").upper():
         raise ValueError("AUTODRV python_env missing PYOK")
-    if not _upper_eq(proof.get("candidate_manifest_sha256"), PROFILE["manifest_sha256"]):
+    if not _upper_eq(proof.get("candidate_manifest_sha256"), prof["manifest_sha256"]):
         raise ValueError("AUTODRV preflight manifest sha mismatch")
     if not _is_hex64(proof.get("authorized_command_sha256")) or not _upper_eq(
-            proof.get("authorized_command_sha256"), PROFILE["command_sha256"]):
+            proof.get("authorized_command_sha256"), prof["command_sha256"]):
         raise ValueError("AUTODRV preflight command sha mismatch")
     # DSH check fields
     dsh_ok = (

@@ -116,8 +116,9 @@ class TestAutonomousDriverCase2V5(unittest.TestCase):
         self.assertEqual(summary["bundle_sha256"].upper(), pf.AUTODRV_PROFILE["bundle_sha"])
         self.assertEqual(summary["command_sha256"].upper(), pf.AUTODRV_PROFILE["command_sha"])
         src = PREFLIGHT_PATH.read_text(encoding="utf-8")
-        self.assertIn("'--config', 'case2_v5.json'", src)
+        self.assertIn("'--config', ad_profile['config_filename']", src)
         self.assertIn("AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V5", src)
+        self.assertEqual(pf.AUTODRV_PROFILES[pf.AUTODRV_CONTRACT_ID]["config_filename"], "case2_v5.json")
 
 
 if __name__ == "__main__":
