@@ -30,6 +30,7 @@ module purge
 module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
 module load python/gcc/11.4.0/3.11.7
 export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
 command -v ifort
 command -v abaqus
 mkdir -p "${RUN_DIR}/bundle"

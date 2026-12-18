@@ -92,6 +92,8 @@ for ln in lines:
         )
     else:
         out_lines.append(ln)
+        if ln.strip() == "export OMP_NUM_THREADS=1":
+            out_lines.append("export OPENBLAS_NUM_THREADS=1")
 pbs_text = "\n".join(out_lines)
 # ensure LF
 pbs_text = pbs_text.replace("\r\n", "\n")
@@ -188,15 +190,8 @@ manifest = {
 }
 
 manifest_path = OUT_DIR / MANIFEST_NAME
-# two-pass: write manifest, compute sha
 manifest_text = json.dumps(manifest, indent=2, sort_keys=True) + "\n"
 manifest_path.write_bytes(manifest_text.encode("utf-8"))
-manifest_sha = sha256_file(manifest_path)
-
-# Update manifest with its own sha? Not included in files. But store manifest sha in a sidecar? The profile wants manifest_sha256. We'll print.
-# Also update manifest to include manifest_sha256 field? Task says manifest has g0 contract; not necessarily self sha. Add field for coordinator.
-manifest["manifest_sha256"] = manifest_sha.upper()
-manifest_path.write_bytes((json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8"))
 manifest_sha = sha256_file(manifest_path)
 
 # BUILD_SUMMARY
