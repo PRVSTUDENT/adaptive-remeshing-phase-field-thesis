@@ -1,0 +1,40 @@
+{
+  "schema": "C3_CYCLE_ATTEMPT_REJECTION_V1",
+  "cycle": 6,
+  "attempt": 1,
+  "label": "C3_C06_ATTEMPT1_1430226_REJECTED",
+  "status": "REJECTED_NONCONVERGENCE_STEP1_HOLD",
+  "dc_pbs_job_id": "1430225.mmaster02",
+  "solve_pbs_job_id": "1430226.mmaster02",
+  "solve_exit_status": 1,
+  "solve_walltime": "00:08:19",
+  "solve_cput": "00:08:15",
+  "sta_completed_successfully": false,
+  "package": "P3_case3_c06_exp5_r2_conf_u060735_entryq",
+  "donor": {
+    "job": "1430224.mmaster02",
+    "step": 2,
+    "inc": 80,
+    "u2_mm": 0.054735,
+    "rf2_discrete_kN": 3.90997,
+    "max_d": 1.0
+  },
+  "intended_advance": {
+    "u2_adv_mm": 0.060735,
+    "advance_mm": 0.006,
+    "n_inc": 80
+  },
+  "failure": {
+    "step": 1,
+    "inc": 1,
+    "attempts": 10,
+    "attempt_marker": "U",
+    "message": "***NOTE: THE SOLUTION APPEARS TO BE DIVERGING. CONVERGENCE IS JUDGED UNLIKELY. ***ERROR: TOO MANY ATTEMPTS MADE FOR THIS INCREMENT",
+    "symptom": "Step-1 hold Newton diverges in phase DOF3; residual at node 7757 DOF3 reached 207 kN-scaled; max phase increment 1.00 at node 16181 (new node at (11.232,69.925), adjacent IC d_cell 0.97-0.99); attempts cut dt from 0.1 to 3.815e-07 all failed",
+    "root_cause_hypothesis": "red-green refinement/balance insertion created new nodes inside heavily damaged tip zone (d~0.97), making NOLS hold Newton diverge; verified via deck IC around node 16181 and STA/msg"
+  },
+  "action": "ROLLBACK_TO_C05_TERMINAL; retry C06B with halved advance (+0.003 -> 0.057735) and marked-element neighbor-damage guard (<0.3) to avoid new nodes in high-d zone",
+  "retry": "C06B package P3_case3_c06b_exp5_r2_conf_u057735_entryq, DC 1430229, SOLVE 1430230",
+  "evidence_dir": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c06_exp5_r2_conf_u060735_entryq/solve/evidence/1430226.mmaster02",
+  "model_used": "DeepSeek V4.1 Flash (latest)"
+}

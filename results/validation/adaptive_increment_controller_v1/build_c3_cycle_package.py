@@ -53,6 +53,7 @@ def main() -> int:
     ap.add_argument("--allowed-max-level", type=int, default=1)
     ap.add_argument("--a-min-refine", type=float, default=0.0)
     ap.add_argument("--skip-coupled80", action="store_true")
+    ap.add_argument("--max-neighbor-d-elem", type=float, default=2.0)
     ap.add_argument("--pkg-dir-name", required=True)
     ap.add_argument("--deck-name", required=True)
     ap.add_argument("--job-base", required=True)
@@ -94,6 +95,22 @@ def main() -> int:
         marked = {e for e in marked if float(donor_state.d_elem.get(e, 0.0)) < 0.60}
     if a.a_min_refine > 0.0:
         marked = {e for e in marked if _elem_area(donor_state, e) > a.a_min_refine}
+    marked_before_neighbor = len(marked)
+    if a.max_neighbor_d_elem < 1.99:
+        from collections import defaultdict
+        node2elems = defaultdict(list)
+        for eid, conn in list(donor_state.mesh.quads.items()) + list(donor_state.mesh.tris.items()):
+            for n in conn:
+                node2elems[int(n)].append(int(eid))
+
+        def _neighbor_dmax(eid: int) -> float:
+            conn = donor_state.mesh.quads.get(eid) or donor_state.mesh.tris[eid]
+            touched = set()
+            for n in conn:
+                touched.update(node2elems[int(n)])
+            return max((float(donor_state.d_elem[f]) for f in touched), default=0.0)
+
+        marked = {e for e in marked if _neighbor_dmax(e) < a.max_neighbor_d_elem}
     donor_meta["trigger_branch"] = (
         f"{branch} (prefix {source_job} step{a.step} inc{a.inc}, max_d={donor_meta['donor_max_d']:.4f})"
     )
@@ -101,6 +118,8 @@ def main() -> int:
         **extra,
         "marked_before_area_filter": marked_before_area,
         "zz_top_added": zz_top_added,
+        "marked_before_neighbor_filter": marked_before_neighbor,
+        "max_neighbor_d_elem": a.max_neighbor_d_elem,
         "marked_count": len(marked),
         "a_min_refine_mm2": a.a_min_refine,
         "allowed_max_level": a.allowed_max_level,
