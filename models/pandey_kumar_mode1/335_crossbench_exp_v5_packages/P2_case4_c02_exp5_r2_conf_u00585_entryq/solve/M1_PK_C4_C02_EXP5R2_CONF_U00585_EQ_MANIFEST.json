@@ -1,0 +1,211 @@
+{
+  "adapter": "mode1-exp-v5-g0-patch-v1",
+  "batch_name": "M1_PK_C4_C02_EXP5R2_CONF_U00585_EQ",
+  "scientific_scope": "MODE1",
+  "technical_stage": "C1-2",
+  "campaign_id": "CROSSBENCH_EXP_V5_R2_P2_C4_C02_CONF_U00585",
+  "operation_id": "CROSSBENCH_EXP_V5_R2_P2_C4_C02_CONF_U00585_SOLVE",
+  "g0_qualification_contract": "PK_C4_C02_EXP5R2_CONF_U00585_EQ_EXACT_BINDING_V1",
+  "stage": 2,
+  "stage_kind": "NONMATCHING_TRANSFER_SOLVE",
+  "stage_job_name": "PK_C4_C02_EXP5R2_CONF_U00585_EQ",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c4_c02_exp5r2_conf_u00585_entryq_solve",
+  "controller_entrypoint": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P2_case4_c02_exp5_r2_conf_u00585_entryq\\solve\\M1_PK_C4_C02_EXP5R2_CONF_U00585_EQ_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "purpose": "Case 4 (Seven-Hole) Cycle-2: C01 causal prefix 1430001 Step-2 Inc-20 (u2=0.005850 mm, max_d=0.4112); conforming Q4+T3 receiver (5622 el, 0 ties, 7/7 holes untouched), flank-aware transfer (slit_y=-1, l0=0.0080 mm), NOLS-hold at 0.005850 + Step-2 Advance du2=+0.000350 -> 0.006200 mm (70 incs); gate: ROLLBACK-ON-GATE-BREACH.",
+  "acceptance": "Stage-2 SOLVE Exit 0 + ANALYSIS COMPLETE + fail-closed parser/IMIX8/coupled equilibrium/bounds/irreversibility PASS",
+  "acceptance_criteria": [
+    "Stage-2 SOLVE Exit 0 + ANALYSIS COMPLETE + fail-closed parser/IMIX8/coupled equilibrium/bounds/irreversibility PASS"
+  ],
+  "max_submissions": 1,
+  "automatic_retry": false,
+  "uel_source": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_content_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "launched_deck_sha256": "738841F8F568982722677F90F090CCC29D40A6AE477AF5E499290D0A7472ED19",
+  "canonical_mesh_sha256": "207BDE062689EDCB5B4B7EE90D0F770E9B35ABC235325F349126D187193F8152",
+  "nphys": 5622,
+  "nnode": 5200,
+  "schema": "A6CBSTATE_v3",
+  "marker_bytes": 4,
+  "attempt_id": "pk_c4_c02_exp5r2_conf_u00585_eq-0001",
+  "auth_id": "PK_C4_C02_EXP5R2_CONF_U00585_EQ-AUTH-0001",
+  "reservation_id": "RES-PK_C4_C02_EXP5R2_CONF_U00585_EQ-0001",
+  "deck_stats": {
+    "n_nodes": 5200,
+    "n_quads": 4155,
+    "n_tris": 1467,
+    "n_phys": 5622,
+    "n_bottom": 52,
+    "n_top": 53,
+    "pin_node": 114,
+    "rp_node": 999999,
+    "n_hanging_equations": 0,
+    "conforming_red_green": true,
+    "green_q4_split_count": 235,
+    "green_t3_split_count": 56,
+    "inp_sha256": "738841f8f568982722677f90f090ccc29d40a6ae477af5e499290d0a7472ed19",
+    "restart_read": false
+  },
+  "contract_summary": {
+    "mode": "FRESH",
+    "nnode": 5200,
+    "nphys": 5622,
+    "mesh_sha256": "207BDE062689EDCB5B4B7EE90D0F770E9B35ABC235325F349126D187193F8152",
+    "d_lb_digest": "CB0D8B203CD6F2D0",
+    "conn_digest": "2515BD69CF9594CE",
+    "d_lb_max": 0.41117678999999885,
+    "d_lb_min": 0.00045650301,
+    "contract_files": {
+      "cb_exec_mode_v3.txt": "83c8b76f30221a9df33bdb93511922e1738fa230fec6341414458a60138a0870",
+      "cb_exec_mode_v3.sha256": "e000b339eede0f7844436a3be49cba2a65c7ec0606cdab2eb66a9494d9aa5107",
+      "cb_attempt_auth_v1.txt": "ced2ba55a777607e1f4dd2cf497c96092837e0d7fc8a95f82a1b11d1a72fe06f",
+      "cb_attempt_auth_v1.sha256": "11b1a6a80c43d4b38e3cb8c818192d5c713776209457fce2720bfdc05557f8c5",
+      "cb_obstacle_v1.txt": "9e5d1f1e52ba2abe967bd9222a5f5b23b4a62ff2189dc7a3a11f2dbf98b08afe",
+      "cb_obstacle_v1.sha256": "731de46e8675c52d23ac65c4522b3023a4361d84c9c3e27b011acce24ccd6e37"
+    }
+  },
+  "files": {
+    "PK_C4_C02_EXP5R2_CONF_U00585.inp": "738841f8f568982722677f90f090ccc29d40a6ae477af5e499290d0a7472ed19",
+    "f42_mixed_uel_committed_obstacle_exp_v5_r2.for": "3dce168bb5658db6d8a2a150dd84772459b91e7ff4abb806834942fd24cf8e35",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_PK_C4_C02_EXP5R2_CONF_U00585_EQ.pbs": "3050517fb657382a5ba62177cc1681d0a99a83076981039cc840f67009fc6172",
+    "cb_exec_mode_v3.txt": "83c8b76f30221a9df33bdb93511922e1738fa230fec6341414458a60138a0870",
+    "cb_exec_mode_v3.sha256": "e000b339eede0f7844436a3be49cba2a65c7ec0606cdab2eb66a9494d9aa5107",
+    "cb_attempt_auth_v1.txt": "ced2ba55a777607e1f4dd2cf497c96092837e0d7fc8a95f82a1b11d1a72fe06f",
+    "cb_attempt_auth_v1.sha256": "11b1a6a80c43d4b38e3cb8c818192d5c713776209457fce2720bfdc05557f8c5",
+    "cb_obstacle_v1.txt": "9e5d1f1e52ba2abe967bd9222a5f5b23b4a62ff2189dc7a3a11f2dbf98b08afe",
+    "cb_obstacle_v1.sha256": "731de46e8675c52d23ac65c4522b3023a4361d84c9c3e27b011acce24ccd6e37"
+  },
+  "jobs": [
+    {
+      "id": "PK_C4_C02_EXP5R2_CONF_U00585_EQ",
+      "job_kind": "SOLVE",
+      "execution_mode": "SOLVE",
+      "datacheck": "PK_C4_C02_EXP5R2_CONF_U00585_EQ_DC.dat",
+      "input": "PK_C4_C02_EXP5R2_CONF_U00585.inp",
+      "user_subroutine": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+      "pbs": "submit_PK_C4_C02_EXP5R2_CONF_U00585_EQ.pbs",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_c4_c02_exp5r2_conf_u00585_entryq_solve/submit_PK_C4_C02_EXP5R2_CONF_U00585_EQ.pbs\"",
+      "command_sha256": "ff7a3a5f50a5c06e40a954ee218894b5db1e811329a4e1dd6b35d3f3d40e5e7b",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 2,
+      "queue": "entryq",
+      "execution": "single-rank serial",
+      "mpi": false,
+      "smp": false,
+      "depends_on": [],
+      "max_submissions": 1,
+      "purpose": "Case 4 (Seven-Hole) Cycle-2: C01 causal prefix 1430001 Step-2 Inc-20 (u2=0.005850 mm, max_d=0.4112); conforming Q4+T3 receiver (5622 el, 0 ties, 7/7 holes untouched), flank-aware transfer (slit_y=-1, l0=0.0080 mm), NOLS-hold at 0.005850 + Step-2 Advance du2=+0.000350 -> 0.006200 mm (70 incs); gate: ROLLBACK-ON-GATE-BREACH."
+    }
+  ],
+  "queue_reroute_note": "Offline Stage-2 SOLVE queue-variant targeting entryq->shortq; deferred until Stage-1 _EQ_DC pass and bridge review APPROVE.",
+  "execution_authorization_status": "NON_EXECUTABLE_OFFLINE_EXP_V5_R2_STAGE2_SOLVE_PENDING_DC_PASS",
+  "remediation_note": "Case 4 (Seven-Hole) Cycle-2: C01 causal prefix 1430001 Step-2 Inc-20 (u2=0.005850 mm, max_d=0.4112); conforming Q4+T3 receiver (5622 el, 0 ties, 7/7 holes untouched), flank-aware transfer (slit_y=-1, l0=0.0080 mm), NOLS-hold at 0.005850 + Step-2 Advance du2=+0.000350 -> 0.006200 mm (70 incs); gate: ROLLBACK-ON-GATE-BREACH.",
+  "predecessor_dc_job_id": "PK_C4_C02_EXP5R2_CONF_U00585_EQ_DC",
+  "predecessor_dc_manifest_sha256": "a37166d94c71b8dc2f971e282e8ce68c37260d36211f4b36071b87a222d76aa8",
+  "hold_equilibration_design": {
+    "u2_hold_mm": 0.00695,
+    "u2_knee_mm": 0.005,
+    "dt_step": 0.002,
+    "t_hold_start": 0.9,
+    "hold_increments": 50,
+    "dat_n_phys_freq": 1,
+    "step1_only": true,
+    "expected_max_d_offline": 0.58602,
+    "expected_rf2_kN_offline": 0.711614,
+    "calibration_note": "Calibrated offline via RealStaggeredCase1Backend: u2_hold=0.006950 mm converges in 16 staggered iters (max_d=0.58602 in [0.50,0.99), RF2=0.711614 kN pre-peak, mech=3.00e-15 kN, kkt=6.87e-9 kN*mm). Step-1 only ramp (0->0.0050->0.006950) + 50-inc constant-u2 hold (t=0.90..1.00, dt=0.002) + N_PHYS FREQ=1."
+  },
+  "exp_v5_r2_design": {
+    "base_uel": "f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+    "base_uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "new_uel": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+    "new_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+    "new_uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+    "frozen_uel_preserved_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "regime_b_transition": "C1 quadratic-linear penalty onset on 0 < C_V < EPS_REG with EPS_REG=1.0D-7 and consistent tangent DP_V/DP_U",
+    "source_deck": "PK_C2_C00_EXP5R1_DONOR_V3.inp",
+    "source_deck_sha256": "544D15624794B4823EFD41E6ABE81D50ACF1DCEC7CC6545B700D5F3487DB80F9"
+  },
+  "transfer_provenance": {
+    "donor_job": "1430001.mmaster02",
+    "donor_step": 2,
+    "donor_inc": 20,
+    "donor_t": 0.5,
+    "donor_u2_mm": 0.00585,
+    "step2_target_u2_mm": 0.0062,
+    "step2_mode": "MONOTONIC_STATIC_DT_0.014285714285714285_LINE_SEARCH_4",
+    "conforming_check": {
+      "conforming_q4_t3": true,
+      "hanging_ties": 0,
+      "t_junctions": 0,
+      "unexpected_interior_deg1": 0,
+      "min_q4_jacobian": 2.0187833394298704e-06,
+      "min_t3_area": 4.059096499045567e-06,
+      "n_nodes": 5200,
+      "n_quads": 4155,
+      "n_tris": 1467
+    },
+    "hole_checks": [
+      {
+        "cx": 0.65,
+        "cy": 0.35,
+        "nominal_r": 0.05,
+        "fit_r": 0.05000000451324959,
+        "min_receiver_node_r": 0.04999998199990079,
+        "hole_interior_untouched": true
+      },
+      {
+        "cx": 0.15,
+        "cy": 0.4,
+        "nominal_r": 0.1,
+        "fit_r": 0.10000000004921443,
+        "min_receiver_node_r": 0.09999999003519691,
+        "hole_interior_untouched": true
+      },
+      {
+        "cx": 0.5,
+        "cy": 0.55,
+        "nominal_r": 0.1,
+        "fit_r": 0.10000000337499555,
+        "min_receiver_node_r": 0.09999997097082754,
+        "hole_interior_untouched": true
+      },
+      {
+        "cx": 0.85,
+        "cy": 0.5,
+        "nominal_r": 0.1,
+        "fit_r": 0.09999999938131994,
+        "min_receiver_node_r": 0.0999999735814908,
+        "hole_interior_untouched": true
+      },
+      {
+        "cx": 0.3,
+        "cy": 0.6,
+        "nominal_r": 0.05,
+        "fit_r": 0.050000005948573525,
+        "min_receiver_node_r": 0.04999998199977332,
+        "hole_interior_untouched": true
+      },
+      {
+        "cx": 0.7,
+        "cy": 0.6,
+        "nominal_r": 0.05,
+        "fit_r": 0.050000007290134096,
+        "min_receiver_node_r": 0.04999998199980527,
+        "hole_interior_untouched": true
+      },
+      {
+        "cx": 0.4,
+        "cy": 0.35,
+        "nominal_r": 0.05,
+        "fit_r": 0.049999997402225736,
+        "min_receiver_node_r": 0.049999986476173645,
+        "hole_interior_untouched": true
+      }
+    ],
+    "gap_tg_06_posm_gps_lifted": 5434
+  }
+}
