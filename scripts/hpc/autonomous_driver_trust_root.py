@@ -5,34 +5,34 @@ Fail-closed validation helpers used by scripts/hpc/mode1_execution_gate.py and
 scripts/hpc/preflight_package49_authorization.py.  No live/shared file edits.
 """
 ADAPTER = "mode1-autonomous-driver-v1"
-CONTRACT_ID = "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V3"
+CONTRACT_ID = "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V4"
 TECHNICAL_STAGE = "AUTONOMOUS_DRIVER_V1"
 
 PROFILE = {
     "contract_id": CONTRACT_ID,
     "adapter": ADAPTER,
     "technical_stage": TECHNICAL_STAGE,
-    "campaign_id": "AUTODRV_V1_CASE2_V3",
-    "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN_V3",
+    "campaign_id": "AUTODRV_V1_CASE2_V4",
+    "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN_V4",
     "stage": 1,
     "stage_kind": "AUTONOMOUS_SINGLE_JOB",
-    "job": "PK_AUTODRV_C2_SINGLEJOB_EQ_V3",
+    "job": "PK_AUTODRV_C2_SINGLEJOB_EQ_V4",
     "job_kind": "SOLVE",
     "execution_mode": "SOLVE",
-    "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v3_entryq",
-    "pbs": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V3.pbs",
-    "pbs_sha256": "2940EFF38D650209F06D63105EF46BAE44B2ED438BDD6595D1A0E0007B796B00",
-    "manifest_filename": "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V3_MANIFEST.json",
-    "manifest_sha256": "10804FC59C55B5D9456B5F7B6E3255416BBF6893C93AE3FFB7AD1A8C0E90633A",
+    "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v4_entryq",
+    "pbs": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V4.pbs",
+    "pbs_sha256": "41EF1BE1F62C93ACF708C599F02C046EC6836999FE5B9381E2BFE776D75E919A",
+    "manifest_filename": "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V4_MANIFEST.json",
+    "manifest_sha256": "48DA29064AF1698BC1689AB8FD391521263EA1CD3A4FF7E7F92F78A6D68671C2",
     "bundle_filename": "AUTODRV_C2_BUNDLE.tar.gz",
-    "bundle_sha256": "D77C1B715F697B966203403467C0CF7755188E0B973A0F862C15418E0D083A7D",
+    "bundle_sha256": "2F86F7DB5004E6C5BF1EF9606EF746C9F99E07DFDDEA3CB31AEBB9ED47E96045",
     "uel_filename": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
     "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
     "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
     "walltime_hours": 12,
     "queue": "entryq",
-    "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v3_entryq/submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V3.pbs"',
-    "command_sha256": "6F548AB1865C3723C4884D50C4128672E2953F959C01B5D1ECA14CC213271763",
+    "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v4_entryq/submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V4.pbs"',
+    "command_sha256": "94516E539DA047EF7B2A42B5012D30CAA66F868876D335C8AF0E61590ECBA40B",
     "notification_helper_filename": "job_notifications.sh",
     "notification_helper_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
     "cpus": 1,
@@ -170,7 +170,8 @@ def validate_adapter_manifest(batch, files, job, manifest_path=None):
                 "${RUN_DIR}/bundle",
                 "--mode real",
                 "--repo-root",
-                "--case case2",
+                "--config",
+                "case2_v4.json",
                 "--run-dir",
                 "--resume",
             ]

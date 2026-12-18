@@ -63,19 +63,19 @@ G0_EXP5_SOLVE_PBS_SHA = '8AFFA70004D705F335EF53DF56B1051BCF522D3DE61934CACAA71EE
 G0_EXP5_NOTIF_SHA = '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11'
 G0_EXP5_WATCHDOG_SHA = 'E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21'
 AUTODRV_ADAPTER = 'mode1-autonomous-driver-v1'
-AUTODRV_CONTRACT_ID = 'AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V3'
+AUTODRV_CONTRACT_ID = 'AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V4'
 AUTODRV_PROFILE = {
-    'job': 'PK_AUTODRV_C2_SINGLEJOB_EQ_V3',
+    'job': 'PK_AUTODRV_C2_SINGLEJOB_EQ_V4',
     'job_kind': 'SOLVE',
-    'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v3_entryq',
-    'manifest_filename': 'M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V3_MANIFEST.json',
-    'manifest_sha': '10804FC59C55B5D9456B5F7B6E3255416BBF6893C93AE3FFB7AD1A8C0E90633A',
-    'pbs': 'submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V3.pbs',
-    'pbs_sha': '2940EFF38D650209F06D63105EF46BAE44B2ED438BDD6595D1A0E0007B796B00',
+    'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v4_entryq',
+    'manifest_filename': 'M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V4_MANIFEST.json',
+    'manifest_sha': '48DA29064AF1698BC1689AB8FD391521263EA1CD3A4FF7E7F92F78A6D68671C2',
+    'pbs': 'submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V4.pbs',
+    'pbs_sha': '41EF1BE1F62C93ACF708C599F02C046EC6836999FE5B9381E2BFE776D75E919A',
     'bundle_filename': 'AUTODRV_C2_BUNDLE.tar.gz',
-    'bundle_sha': 'D77C1B715F697B966203403467C0CF7755188E0B973A0F862C15418E0D083A7D',
+    'bundle_sha': '2F86F7DB5004E6C5BF1EF9606EF746C9F99E07DFDDEA3CB31AEBB9ED47E96045',
     'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
-    'command_sha': '6F548AB1865C3723C4884D50C4128672E2953F959C01B5D1ECA14CC213271763',
+    'command_sha': '94516E539DA047EF7B2A42B5012D30CAA66F868876D335C8AF0E61590ECBA40B',
     'walltime_hours': 12,
     'queue': 'entryq',
 }
@@ -1066,7 +1066,7 @@ def check(payload):
             if is_autodrv:
                 directives += ['module load gcc/11.4.0 intel/2024.2.0 abaqus/2023',
                                'tar -xzf', 'AUTODRV_C2_BUNDLE.tar.gz', '--mode real',
-                               '--repo-root', '--case case2', '--run-dir', '--resume']
+                               '--repo-root', '--config', 'case2_v4.json', '--run-dir', '--resume']
         else:
             exp_pbs_q = 'entryq' if is_g0_exp5_entryq else 'entry_imfdfkmq'
             directives = ['#PBS -q ' + exp_pbs_q, '#PBS -m abe',

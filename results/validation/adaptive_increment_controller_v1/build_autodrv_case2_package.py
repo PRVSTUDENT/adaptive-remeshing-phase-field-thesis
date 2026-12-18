@@ -16,15 +16,15 @@ CORE = None
 sys.path.insert(0, str(DRV_DIR))
 import autonomous_driver_v1 as core  # noqa: E402
 
-cfg = core.load_case_config(case_id="case2")
+cfg = core.load_case_config(path=HERE / "autonomous_driver_configs" / "case2_v4.json")
 
-OUT_DIR = REPO / "models" / "pandey_kumar_mode1" / "336_autonomous_driver_v1" / "P1_case2_singlejob_v3_entryq"
+OUT_DIR = REPO / "models" / "pandey_kumar_mode1" / "336_autonomous_driver_v1" / "P1_case2_singlejob_v4_entryq"
 BUNDLE_NAME = "AUTODRV_C2_BUNDLE.tar.gz"
-PBS_NAME = "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V3.pbs"
-MANIFEST_NAME = "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V3_MANIFEST.json"
-JOB_NAME = "PK_AUTODRV_C2_SINGLEJOB_EQ_V3"
-RUN_DIR = "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v3_entryq"
-CONTRACT_ID = "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V3"
+PBS_NAME = "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V4.pbs"
+MANIFEST_NAME = "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V4_MANIFEST.json"
+JOB_NAME = "PK_AUTODRV_C2_SINGLEJOB_EQ_V4"
+RUN_DIR = "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v4_entryq"
+CONTRACT_ID = "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V4"
 
 # Clean output dir
 if OUT_DIR.exists():
@@ -88,7 +88,9 @@ for ln in lines:
         out_lines.append('tar -xzf "${RUN_DIR}/' + BUNDLE_NAME + '" -C "${RUN_DIR}/bundle"')
         out_lines.append(
             'python3 "${BUNDLE_ROOT}/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py" '
-            'run --mode real --repo-root "${BUNDLE_ROOT}" --case case2 --run-dir "${RUN_DIR}" --resume'
+            'run --mode real --repo-root "${BUNDLE_ROOT}" '
+            '--config "${BUNDLE_ROOT}/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v4.json" '
+            '--run-dir "${RUN_DIR}" --resume'
         )
     else:
         out_lines.append(ln)
@@ -124,7 +126,7 @@ uel_sha = sha256_file(uel_src).upper()
 driver_files = [
     "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py",
     "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py",
-    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2.json",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v4.json",
 ]
 driver_hashes = {rel: sha256_file(REPO / rel) for rel in driver_files}
 
@@ -160,19 +162,22 @@ command_sha = hashlib.sha256(command.encode("utf-8")).hexdigest().lower()
 
 manifest = {
     "adapter": "mode1-autonomous-driver-v1",
-    "batch_name": "M1_AUTODRV_C2_SINGLEJOB_EQ_V3",
+    "batch_name": "M1_AUTODRV_C2_SINGLEJOB_EQ_V4",
     "scientific_scope": "MODE1",
     "technical_stage": "AUTONOMOUS_DRIVER_V1",
-    "campaign_id": "AUTODRV_V1_CASE2_V3",
-    "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN_V3",
+    "campaign_id": "AUTODRV_V1_CASE2_V4",
+    "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN_V4",
     "g0_qualification_contract": CONTRACT_ID,
     "stage": 1,
     "stage_kind": "AUTONOMOUS_SINGLE_JOB",
     "stage_job_name": JOB_NAME,
     "remote_run_dir": RUN_DIR,
-    "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v3_entryq/" + MANIFEST_NAME,
+    "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v4.json",
+    "config_max_cycles": 40,
+    "config_u2_advance_mm": 0.0003,
+    "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v4_entryq/" + MANIFEST_NAME,
     "direct_qsub_prohibited": True,
-    "purpose": "Corrected Case 2 single-job autonomous driver run (V3; closes A6 obstacle asset closure found in failed job 1430208).",
+    "purpose": "Case 2 single-job autonomous driver V4 severance continuation after Stage A (job 1430209): fresh full run, max_cycles=40 (Stage A 12), u2_advance 0.0003 mm unchanged, gates/tolerances/physics unchanged; projected u2_end 0.017468 mm >= 0.0125 mm.",
     "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
     "acceptance_criteria": ["AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"],
     "max_submissions": 1,
