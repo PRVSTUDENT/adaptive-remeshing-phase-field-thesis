@@ -198,7 +198,7 @@ def choose_causal_prefix(rows: List[Dict[str, Any]], target: float = 0.35, lo: f
     return cands[0]
 
 
-def run_c3_offline_checks(donor_state: aic.CommittedState, tr_state: aic.CommittedState) -> Dict[str, Any]:
+def run_c3_offline_checks(donor_state: aic.CommittedState, tr_state: aic.CommittedState, *, include_coupled80: bool = True) -> Dict[str, Any]:
     prev = (osh.L0, osh.GC, osh.E_GPA, osh.NU)
     prev6 = (sixg.L0, sixg.GC, sixg.E_GPA, sixg.NU, sixg.K_RES)
     osh.L0, osh.GC, osh.E_GPA, osh.NU = C3_L0, C3_GC, C3_E, C3_NU
@@ -206,7 +206,7 @@ def run_c3_offline_checks(donor_state: aic.CommittedState, tr_state: aic.Committ
     try:
         sp = osh.RealMixedReeqBackend().solve_fixed_load_reequilibration(tr_state.clone())
         r10 = osh.RealStaggeredCase1Backend(max_stag_per_inc=10, l0_mm=C3_L0, gc_kn_mm=C3_GC).solve_fixed_load_reequilibration(tr_state.clone())
-        cp = osh.RealStaggeredCase1Backend(max_stag_per_inc=80, l0_mm=C3_L0, gc_kn_mm=C3_GC).solve_fixed_load_reequilibration(tr_state.clone())
+        cp = osh.RealStaggeredCase1Backend(max_stag_per_inc=80, l0_mm=C3_L0, gc_kn_mm=C3_GC).solve_fixed_load_reequilibration(tr_state.clone()) if include_coupled80 else None
     finally:
         osh.L0, osh.GC, osh.E_GPA, osh.NU = prev
         sixg.L0, sixg.GC, sixg.E_GPA, sixg.NU, sixg.K_RES = prev6
@@ -228,7 +228,7 @@ def run_c3_offline_checks(donor_state: aic.CommittedState, tr_state: aic.Committ
             "kkt_res_kNmm": float(res.phase_kkt_res_kNmm),
         }
 
-    return {
+    out = {
         "l0_mm": C3_L0, "gc_kn_mm": C3_GC,
         "donor_elems": len(donor_state.mesh.quads) + len(donor_state.mesh.tris),
         "receiver_elems": len(tr_state.mesh.quads) + len(tr_state.mesh.tris),
@@ -237,5 +237,9 @@ def run_c3_offline_checks(donor_state: aic.CommittedState, tr_state: aic.Committ
         "receiver_nodes": len(tr_state.mesh.nodes),
         "single_pass": _pack(sp),
         "staggered_10inc_proxy": _pack(r10),
-        "coupled_80iter": _pack(cp),
     }
+    if cp is not None:
+        out["coupled_80iter"] = _pack(cp)
+    else:
+        out["coupled_80iter"] = "SKIPPED_PER_CYCLE_PREFLIGHT_AUTHORITATIVE_GATE_IS_ABAQUS_SOLVE"
+    return out

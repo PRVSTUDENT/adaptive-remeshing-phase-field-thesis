@@ -52,6 +52,7 @@ def main() -> int:
     ap.add_argument("--zz-top-frac", type=float, default=0.04)
     ap.add_argument("--allowed-max-level", type=int, default=1)
     ap.add_argument("--a-min-refine", type=float, default=0.0)
+    ap.add_argument("--skip-coupled80", action="store_true")
     ap.add_argument("--pkg-dir-name", required=True)
     ap.add_argument("--deck-name", required=True)
     ap.add_argument("--job-base", required=True)
@@ -130,7 +131,7 @@ def main() -> int:
         donor_state, ref_out, slit_y=c3.C3_SLIT_Y, slit_a0=c3.C3_SLIT_A0, l0_mm=c3.C3_L0
     )
     tr_state.remesh_cycle = a.cycle
-    chk = c3.run_c3_offline_checks(donor_state, tr_state)
+    chk = c3.run_c3_offline_checks(donor_state, tr_state, include_coupled80=(not a.skip_coupled80))
     print("C3 CONFORMITY:", json.dumps(conf))
     print("C3 HOLE_CHECKS:", json.dumps([{k: v for k, v in h.items() if k != "boundary_nids"} for h in snap_info["circle_checks"]]))
     print("C3 OFFLINE_REEQ:", json.dumps(chk, indent=2))
