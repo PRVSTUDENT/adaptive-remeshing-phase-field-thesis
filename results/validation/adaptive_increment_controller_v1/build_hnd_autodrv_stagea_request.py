@@ -120,7 +120,7 @@ def main() -> int:
         ),
         "model_usage": {
             "coordinator_sole_writer": "DeepSeek V4.1 Flash (latest, high effort)",
-            "free_auditor": "stealth/glyph-cluster:free read-only audit of Stage A harvest, manifest hashes, qstat record, comparison numbers and test log (this turn).",
+            "free_auditor": "stealth/glyph-cluster:free read-only audit launched twice this turn (full and focused prompts); both runs stalled without returning a final result in the wait window and were stopped. Coordinator independently verified all 7 driver manifest SHA256s, qstat record, cycle totals, tip/mesh parity and JSON validity via script (all PASS); no free-auditor approval is claimed.",
             "free_worker": "not used this turn (harvest/analysis performed by coordinator; no disjoint implementation task).",
         },
         "stage_a_result": {
