@@ -1,0 +1,39 @@
+{
+  "schema": "METHOD_C_CYCLE_REJECTION_RECORD_V1",
+  "case": "CASE4_SEVEN_HOLE",
+  "cycle": 4,
+  "attempt": 1,
+  "label": "C4_C04_CONF_U00690",
+  "status": "REJECTED_STEP1_HOLD_CONV_FAIL",
+  "protocol": "PROTOCOL_ROLLBACK_ON_GATE_BREACH_20261217",
+  "dc_pbs_job_id": "1430015.mmaster02",
+  "pbs_job_id": "1430016.mmaster02",
+  "donor_job_id": "1430008.mmaster02",
+  "donor_cutoff_inc": 160,
+  "u2_start_mm": 0.0069,
+  "u2_end_target_mm": 0.0079,
+  "ev_dir": "scratchpad/c2_nols_ev/ev_1430016",
+  "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_c04_exp5_r2_conf_u00690_entryq/solve/PK_C4_C04_EXP5R2_CONF_U00690.inp",
+  "elems": 7510,
+  "n_nodes": 6339,
+  "walltime": "00:02:47",
+  "exit_status": 1,
+  "sta_completed_successfully": false,
+  "offline_checks": {
+    "single_pass_rf2_jump_pct": -0.2924,
+    "staggered_10inc_rf2_jump_pct": -1.9047,
+    "coupled_80iter_rf2_jump_pct": -48.7712
+  },
+  "failure_diagnosis": {
+    "step": 1,
+    "cutbacks": 10,
+    "total_iters": 210,
+    "dt_min": 3.815e-7,
+    "trigger_iteration": 16,
+    "active_set_jump_node": 3139,
+    "active_set_jump_xy_mm": [0.2390607745, 0.5923452675],
+    "scaled_residual_at_jump": 33500.0,
+    "cause": "Step-1 Hold active-set snap-through at Hole 1-Hole 2 ligament just below critical load (consistent with offline coupled_80iter = -48.77%)."
+  },
+  "rollback_action": "Preserved C4_C04 Attempt 1 untouched; rolled back donor cutoff to C03 Step-2 Inc-140 (u2=0.006800 mm) where offline coupled_80iter=-2.17% -> Attempt 2 P2_case4_c04b_exp5_r2_conf_u00680_entryq."
+}
