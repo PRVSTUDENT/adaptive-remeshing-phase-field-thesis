@@ -1,0 +1,38 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-NORMAL-R3-C2-CORRECT-20261218-001",
+    "task_id":  "NORMAL_BENCHMARK_HARVEST_20261218",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch":  "exp/normal-baselines-20261217",
+    "commit_sha":  "e1f583f4d4cb023e202a57f5cdb28f12b1c35425",
+    "model_used":  "Codex GPT-6 (exact variant not exposed)",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "normal_baseline_resolution_and_comparison",
+                              "numerical_uncertainty":  "Whether fourfold smaller initial and tenfold smaller maximum RIKS arc length resolves the observed increment-65 divergence without changing material, UEL, tolerances or gates; may still stall or exceed 12h.",
+                              "expected_numerical_result":  "One exact datacheck then on authenticated Exit 0 one 12h solve; pass beyond the prior failed Step 2 increment 65, measure RF2 and damage path; no guaranteed severance.",
+                              "indicator_type":  "SYNTHETIC_TEST",
+                              "indicator_role":  "SCHEMA_PLACEHOLDER_NO_INDICATOR_USED",
+                              "causal_evidence_status":  "PLANNED"
+                          },
+    "request":  "Review this overnight interim harvest, comparison, and ONE bounded Case 2 correction, BEFORE any new submission. Both Case 4 and Case 3 jobs remain running; no duplication. The correction changes only initial RIKS arc .0002 to .00005 and maximum .001 to .0001; other controls, physics, material and gates unchanged. Candidate DC/SOLVE exact pins below; registration and technical preflight remain required. State whether scientific correction is APPROVE or REJECT and explain evidence limitations. Master OPEN. Return exactly one json-fenced JSON response with no surrounding prose.",
+    "evidence":  {
+                     "report":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e1f583f4d4cb023e202a57f5cdb28f12b1c35425/project_coordination/OVERNIGHT_NORMAL_BASELINES_20261217.md",
+                     "case2_failure_msg":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e1f583f4d4cb023e202a57f5cdb28f12b1c35425/models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_candidates_refined/case2/solve/evidence/1429970/message_tail.txt",
+                     "case2_failure_sta":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e1f583f4d4cb023e202a57f5cdb28f12b1c35425/models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_candidates_refined/case2/solve/evidence/1429970/status_tail.txt",
+                     "original_deck":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e1f583f4d4cb023e202a57f5cdb28f12b1c35425/models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_candidates_refined/case2/PK_NORMAL_R3_CASE2.inp",
+                     "candidate_deck":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e1f583f4d4cb023e202a57f5cdb28f12b1c35425/models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_candidates_refined/case2_correction/PK_NORMAL_R3_CASE2.inp",
+                     "dc_manifest":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e1f583f4d4cb023e202a57f5cdb28f12b1c35425/models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_candidates_refined/case2_correction/dc/M1_PK_NORM_R3_CASE2R2_EQ_DC_MANIFEST.json",
+                     "solve_manifest":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e1f583f4d4cb023e202a57f5cdb28f12b1c35425/models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_candidates_refined/case2_correction/solve/M1_PK_NORM_R3_CASE2R2_EQ_MANIFEST.json",
+                     "deck_sha256":  "929C466D44F5D4E2BBD83D72E2995BF4A2E7047AE5BE1A51B180567FC38717B3",
+                     "dc_manifest_sha256":  "D3DBD9D50DE6ABB7BC606976DB017607306A7B0E724528274B26A41A702D78D0",
+                     "solve_manifest_sha256":  "D6D8C436B898A9FB66A3C50958979A5F8AE48C80CDD3C728A3E52A7F1FAF1F76",
+                     "uel_sha256":  "0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A",
+                     "regression":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e1f583f4d4cb023e202a57f5cdb28f12b1c35425/project_coordination/NORMAL_BASELINES_R3_REGRESSION_1429964.json",
+                     "result":  "Case2 failed in RIKS inc65 after 5 cutbacks and reversal, zero LS; prior 86 accepted states peak 0.536232 kN and last 0.535172 kN; no severance. Interim Case4 peak 0.737708 kN; Case3 4.231911 kN; both running.",
+                     "scope":  "One DC 1h then only upon authenticated Exit0 one SOLVE 12h; 1 CPU/16GB, entryq-shortq, no retries. Scientific failure mechanism unproven; max steps reduced, total 1, min 1e-14 and max LPF 1 unchanged.",
+                     "indicator_clarification":  "Schema placeholder only; no sizing indicator used."
+                 }
+}
