@@ -84,11 +84,13 @@ def build_conforming_cycle_packages(
     step1_line_search: bool = True,
     walltime_solve_h: int = 2,
     hypothesis: str = "",
+    l0_mm: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Write isolated EXP_V5_R2 DC + SOLVE packages for a conforming Q4+T3 receiver cycle."""
     assert len(tr_state.mesh.hanging_ties) == 0, "Conforming receiver must have 0 hanging ties"
     pkg_root = PKG_BASE / pkg_dir_name
     u2_hold = float(tr_state.u_ext_mm)
+    eff_l0 = osh.L0 if l0_mm is None else float(l0_mm)
 
     tmp_deck = pkg_root / "dc" / deck_name
     (pkg_root / "dc").mkdir(parents=True, exist_ok=True)
@@ -101,7 +103,7 @@ def build_conforming_cycle_packages(
         top_nids=sorted(tr_state.mesh.n_top),
         pin_nid=min(tr_state.mesh.n_pin),
         rp_coords=(0.5, 1.0),
-        l0_mm=osh.L0,
+        l0_mm=eff_l0,
         gc_kn_mm=osh.GC,
         e_gpa=osh.E_GPA,
         nu=osh.NU,

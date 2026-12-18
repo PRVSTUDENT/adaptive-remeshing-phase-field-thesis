@@ -450,6 +450,7 @@ def transfer_donor_state_to_conforming_mesh(
     slit_y: float = 0.50,
     slit_a0: float = 0.50,
     energy_consistent_h_projection: bool = False,
+    l0_mm: Optional[float] = None,
 ) -> Tuple[aic.CommittedState, Dict[str, Any]]:
     """Interpolate (u, d, d_lb) onto a conforming Q4+T3 receiver mesh and apply GAP-TG-06 + POS_M lift.
 
@@ -500,7 +501,7 @@ def transfer_donor_state_to_conforming_mesh(
         E_GPa=osh.E_GPA,
         nu=osh.NU,
         Gc=osh.GC,
-        l0=osh.L0,
+        l0=(osh.L0 if l0_mm is None else float(l0_mm)),
         k_res=osh.K_RES,
     )
     tr = aic.CommittedState(
