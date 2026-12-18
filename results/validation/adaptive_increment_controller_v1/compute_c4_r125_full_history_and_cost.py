@@ -95,6 +95,12 @@ def main() -> int:
             "pkg": "P2_case4_c05_exp5_r2_conf_u00770_entryq", "cutoff": (2, 300),
             "ev": ROOT / "scratchpad/c2_nols_ev/ev_1430158", "accepted": True,
         },
+        {
+            "cycle": 6, "label": "C4_C06", "elems": 8201,
+            "dc_pbs": "1430161.mmaster02", "solve_pbs": "1430162.mmaster02",
+            "pkg": "P2_case4_c06_exp5_r2_conf_u00920_entryq", "cutoff": (2, 330),
+            "ev": ROOT / "scratchpad/c2_nols_ev/ev_1430162", "accepted": True,
+        },
     ]
 
     csv_rows: List[Dict[str, Any]] = []
@@ -178,8 +184,8 @@ def main() -> int:
         "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
         "stages": cost_rows,
         "totals": {
-            "accepted_cycles_count": 5,
-            "rejected_attempts_count": 1,
+            "accepted_cycles_count": sum(1 for r in cost_rows if r["accepted"]),
+            "rejected_attempts_count": sum(1 for r in cost_rows if not r["accepted"]),
             "total_dc_wall_sec": round(total_dc_wall, 1),
             "total_dc_cput_sec": round(total_dc_cput, 1),
             "accepted_solve_wall_sec": round(accepted_solve_wall, 1),
@@ -194,7 +200,7 @@ def main() -> int:
 
     # Plot stitched load-displacement + element progression
     fig, ax1 = plt.subplots(figsize=(9.5, 5.2), dpi=200)
-    colors = {0: "#7f7f7f", 1: "#1f77b4", 2: "#ff7f0e", 3: "#2ca02c", 4: "#9467bd", 5: "#d62728"}
+    colors = {0: "#7f7f7f", 1: "#1f77b4", 2: "#ff7f0e", 3: "#2ca02c", 4: "#9467bd", 5: "#d62728", 6: "#17becf"}
     for cyc in sorted({r["cycle"] for r in csv_rows}):
         sub = [r for r in csv_rows if r["cycle"] == cyc and r["phase"] != "HOLD"]
         if not sub:
@@ -206,7 +212,7 @@ def main() -> int:
     ax1.axhline(0.05 * 0.76344023, color="k", ls="--", lw=0.9, label="5% peak threshold (0.0382 kN)")
     ax1.set_xlabel("Applied vertical displacement u2 (um)")
     ax1.set_ylabel("Reaction force RF2 (kN)")
-    ax1.set_title("Method C Case 4 (Seven-Hole): causal stitched load-displacement curve (V7C -> C05)")
+    ax1.set_title("Method C Case 4 (Seven-Hole): causal stitched load-displacement curve (V7C -> C06)")
     ax1.grid(alpha=0.25)
     ax1.legend(loc="best", fontsize=8.5)
     fig.tight_layout()
