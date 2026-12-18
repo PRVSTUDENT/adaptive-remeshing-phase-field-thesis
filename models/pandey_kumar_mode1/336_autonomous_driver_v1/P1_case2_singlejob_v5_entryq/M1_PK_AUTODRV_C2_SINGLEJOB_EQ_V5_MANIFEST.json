@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C2_SINGLEJOB_EQ_V5",
+  "campaign_id": "AUTODRV_V1_CASE2_V5",
+  "config_max_cycles": 40,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v5.json",
+  "config_u2_advance_mm": 0.0003,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v5_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V5_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "32b8a250b5ae1906a0911f614b18a25a9d67b8ee2e5d22ab01daf73b502b5f0d",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v5.json": "ec1fc578b3c88308443c70272c36a47bac37b427660c38899a3a4c3165fcea19",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "3785a31875014daf2a16232d194270ab23b93f1eccb261695ef1e316a3bb98f9"
+  },
+  "files": {
+    "AUTODRV_C2_BUNDLE.tar.gz": "8a770581949660da182df9cb5986a4de2c30b5e9c421caa59e0f7e0612bb7ba7",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V5.pbs": "3ad6c6f8ba2348edc642c2381d276c4ce9047061d03a7e05e81f75c9325d3566"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V5",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v5_entryq/submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V5.pbs\"",
+      "command_sha256": "a1b6f02d86e30866be6ec5eb8f8a421cec10947f49cf0399c155cd4833b68ae8",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_SINGLEJOB_EQ_V5",
+      "input": "AUTODRV_C2_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 16,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V5.pbs",
+      "purpose": "Autonomous Method C Case 2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 12
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN_V5",
+  "purpose": "Case 2 single-job autonomous driver V5 severance continuation after V4 (job 1430223, 16 accepted cycles then cycle-17 mesh-selection-induced Step-1 hold failure): fresh full run, max_cycles=40, u2_advance 0.0003 mm unchanged, gates/tolerances/physics unchanged; corridor y-band fix preserves 3310-el mesh near collapse.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v5_entryq",
+  "resources": {
+    "memory_gb_max": 16,
+    "ncpus": 1,
+    "walltime_hours_max": 12
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V5",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

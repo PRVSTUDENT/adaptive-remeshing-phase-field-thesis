@@ -571,8 +571,8 @@ def select_cavity_eids(base_st: aic.CommittedState, donor_st: aic.CommittedState
     x_lo = max(x_min_lim, base_x - wake_back)
     x_hi = min(x_max_lim, front_x + tip_ahead)
     if include_wake and damaged:
-        y_lo = min(min(ys), tip_y - half_h)
-        y_hi = max(max(ys), tip_y + half_h)
+        y_lo = min(ys) - half_h
+        y_hi = max(ys) + half_h
     else:
         y_lo = tip_y - half_h
         y_hi = tip_y + half_h
@@ -1321,6 +1321,7 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v4.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v5.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4.json",
         "results/validation/adaptive_increment_controller_v1/adaptive_increment_controller.py",

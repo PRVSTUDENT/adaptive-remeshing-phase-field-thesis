@@ -69,46 +69,26 @@ class TestAutonomousDriverCase2V4(unittest.TestCase):
             data = tf.extractfile(rel).read()
         self.assertEqual(data, (REPO_ROOT / rel).read_bytes())
 
-    def test_03_manifest_files_and_trust_root_profile_match(self) -> None:
+    def test_03_manifest_files_preserved_historically(self) -> None:
         manifest_path = V4_DIR / "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V4_MANIFEST.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        summary = json.loads((V4_DIR / "BUILD_SUMMARY.json").read_text(encoding="utf-8"))
-        files = {}
         for name, expected in manifest["files"].items():
             actual = _sha_upper(V4_DIR / name)
             self.assertEqual(actual.lower(), expected.lower(), msg=name)
-            files[name] = actual.lower()
         job = manifest["jobs"][0]
-        tr = _load_module("autonomous_driver_trust_root_v4_test", TRUST_PATH)
-        self.assertEqual(tr.CONTRACT_ID, "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V4")
-        self.assertEqual(manifest["g0_qualification_contract"], tr.CONTRACT_ID)
-        self.assertEqual(tr.PROFILE["job"], "PK_AUTODRV_C2_SINGLEJOB_EQ_V4")
-        self.assertEqual(tr.PROFILE["manifest_sha256"], _sha_upper(manifest_path))
-        self.assertEqual(tr.PROFILE["pbs_sha256"], summary["pbs_sha256"].upper())
-        self.assertEqual(tr.PROFILE["bundle_sha256"], summary["bundle_sha256"].upper())
-        self.assertEqual(tr.PROFILE["command_sha256"], summary["command_sha256"].upper())
-        self.assertTrue(tr.validate_adapter_manifest(manifest, files, job, manifest_path))
-        pbs_text = (V4_DIR / manifest["jobs"][0]["pbs"]).read_text(encoding="utf-8")
+        self.assertEqual(manifest["g0_qualification_contract"], "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V4")
+        pbs_text = (V4_DIR / job["pbs"]).read_text(encoding="utf-8")
         self.assertIn("--config", pbs_text)
         self.assertIn("case2_v4.json", pbs_text)
         self.assertIn("--mode real", pbs_text)
         self.assertIn("--resume", pbs_text)
 
-    def test_04_preflight_profile_and_pbs_directives_registered_for_v4(self) -> None:
-        pf = _load_module("preflight_package49_auth_v4_test", PREFLIGHT_PATH)
-        manifest_path = V4_DIR / "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V4_MANIFEST.json"
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        summary = json.loads((V4_DIR / "BUILD_SUMMARY.json").read_text(encoding="utf-8"))
-        self.assertEqual(pf.AUTODRV_CONTRACT_ID, "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V4")
-        self.assertEqual(pf.AUTODRV_PROFILE["job"], "PK_AUTODRV_C2_SINGLEJOB_EQ_V4")
-        self.assertEqual(manifest["remote_run_dir"], pf.AUTODRV_PROFILE["run_dir"])
-        self.assertEqual(_sha_upper(manifest_path), pf.AUTODRV_PROFILE["manifest_sha"])
-        self.assertEqual(summary["pbs_sha256"].upper(), pf.AUTODRV_PROFILE["pbs_sha"])
-        self.assertEqual(summary["bundle_sha256"].upper(), pf.AUTODRV_PROFILE["bundle_sha"])
-        self.assertEqual(summary["command_sha256"].upper(), pf.AUTODRV_PROFILE["command_sha"])
-        src = PREFLIGHT_PATH.read_text(encoding="utf-8")
-        self.assertIn("'--config', 'case2_v4.json'", src)
-        self.assertIn("AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V4", src)
+    def test_04_v4_config_preserved_and_bundle_contains_it(self) -> None:
+        cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs/case2_v4.json")
+        self.assertEqual(cfg["cycle"]["max_cycles"], 40)
+        rel = "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v4.json"
+        with tarfile.open(V4_DIR / "AUTODRV_C2_BUNDLE.tar.gz", "r:gz") as tf:
+            self.assertIn(rel, set(tf.getnames()))
 
 
 if __name__ == "__main__":
