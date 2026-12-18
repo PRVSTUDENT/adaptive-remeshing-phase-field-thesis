@@ -38,8 +38,23 @@
     "solver.sta": "68346034F51F0988BB0D0F4C5A68358CB6632908C3E894950B18DBCF0BDC7837",
     "solver.msg": "E8479D9D5385A24CDE8F63A7DC85644A89071C7392D45A322A55808B90F61B29"
   },
-  "damage_path": "PENDING_EXTRACTION",
-  "notes": "ODB retrieved and hash-verified against the cluster copy. Damage components and crack path require Abaqus Python extraction from this stable ODB; SDV1 element-mean threshold 0.5 with shared-edge connectivity, exact frame and load to be recorded.",
+  "damage_path": {
+    "status": "EXTRACTED",
+    "method": "element-average SDV1 >= 0.5, shared-edge adjacency, visualization layer only",
+    "frame": "Step-2 frame index 25, increment 500, frame value 1.0",
+    "max_element_mean_damage": 1.0,
+    "damaged_elements": 2101,
+    "component_count": 1,
+    "largest_component_nodes": 2145,
+    "boundary_contact": "the single component shares 31 nodes with the 5.0 mm outer/notch loop, i.e. the damage band is rooted at the initial notch",
+    "damage_json": "project_coordination/NORMAL_BASELINES_R3_CASE1_1430160_DAMAGE_20261218.json",
+    "damage_json_sha256": "7CD1223D3821F18C09E7D580C480A87EDF0877413271FFD180E15B74F331F64C",
+    "contacts_json": "project_coordination/NORMAL_BASELINES_R3_CASE1_1430160_CONTACTS_20261218.json",
+    "contacts_json_sha256": "ED26969ECEBE9F0AFF42D81C3A4960DD50928CC8B6280BB7459F8B5023E84DAD",
+    "deck_sha256": "93738FA42643726BAE6451CF26B03D8B8ADED677F599041324B174B178290890",
+    "limitation": "Thresholded element extent plus node contact only. Severance rests primarily on the reaction dropping to 0.25% of peak, not on this geometric evidence alone."
+  },
+  "notes": "ODB retrieved and hash-verified against the cluster copy, then read with Abaqus Python (local Abaqus 2023). Damage topology extracted at the final saved frame, which coincides with the last accepted increment 500. The extraction script warns that element-average SDV1 extent is not by itself a geometric crack tip or severance proof; the force criterion is the primary evidence.",
   "uel": "EXP_V5_R3 capacity-only from R2 plus authorized source anchors; R2/R3 50-state parity passed",
   "model_used": "commandcode-deepseek-v4.1-flash (harvest executor); prior submissions Codex GPT-6",
   "master_goal_status": "OPEN"
