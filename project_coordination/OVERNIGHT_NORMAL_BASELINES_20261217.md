@@ -340,3 +340,42 @@ Cluster jobs continue; nothing needs to run locally for them to progress.
 - Compute-node notification delivery remains **UNRESOLVED**; login-node delivery passed.
 
 Model attribution: this session's coordinator is `commandcode-deepseek-v4.1-flash`. All submissions and harvests described above were executed in this session; the packages themselves were reviewed and authored earlier by Codex GPT-6. Master OPEN, no GOAL_COMPLETE.
+
+## Late-session additions before the workstation was switched off
+
+**Method A Case 1 completed and harvested.** `1430211.mmaster02` F/Exit 0 on shortq, wall 03:23:11, CPU 03:22:20, 1366 accepted printed states; the solver status file ends with `THE ANALYSIS HAS COMPLETED SUCCESSFULLY`. Peak RF2 `0.81833535 kN` at u2 `0.006512 mm`; terminal `0.0039016826 kN` at `0.009734 mm`, i.e. 0.48% of peak, so this run severs. DAT SHA-256 `C6B01B12...`, STA `8F22F1E0...`. Results: `NORMAL_BASELINES_METHOD_A_C1_1430211_TERMINAL_20261218.json` and `..._CURVE_20261218.csv/.json`.
+
+**Case 1 is now the first case with both workflows complete**, so the strict comparator grants metrics:
+
+| Comparison | Peak error | Normalized L2 | Common interval | Solve cost ratio |
+|---|---:|---:|---|---:|
+| Method A vs normal | **+3.16%** | **41.73%** | 0.0-0.009734 mm | 0.605 |
+| Method C vs normal | +30.22% | 54.44% | 0.0-0.009734 mm | MISSING |
+
+The 0.605 ratio compares only single solves (12,191 s vs 20,137 s) and excludes F1852 mesh construction; it is not a total workflow cost ratio. Outputs `NORMAL_BASELINES_THREE_WAY_20261218_PARTIAL2.json` and the readable `..._PARTIAL.md`.
+
+**Damage topology extracted for all three complete runs** with local Abaqus 2023 Python, at Step-2 frame 25 increment 500, element-average SDV1 >= 0.5 with shared-edge adjacency:
+
+| Run | ODB bytes / SHA-256 | Damaged elements | Components | Boundary contact |
+|---|---|---:|---:|---|
+| Normal C1 1430160 | 541,783,960 / `36CC37D8...` | 2101 | 1 | 31 nodes on notch loop |
+| Method A C1 1430211 | 581,179,844 / `2A26DAF4...` | 934 | 1 | 18 nodes on notch loop |
+| Method A C2 1430215 | 399,918,192 / `CD64257A...` | 1500 | 2 | notch loop (20, 4) and hole boundary (10, 9) |
+
+Normal and Method A Case 1 share the same notch-rooted single-band topology on meshes of different density. Method A Case 2 spans notch to hole. The two-component split in Case 2 is a thresholding outcome, not proof of a physical gap. Consolidated record `NORMAL_BASELINES_DAMAGE_TOPOLOGY_20261218.json`.
+
+**Progress of the five jobs still running at 22:35 Berlin** (read-only `.sta` tails; walltime at that moment):
+
+| Job | State | Wall | Last accepted | Note |
+|---|---|---|---:|---|
+| 1430043 normal C4 36h | R mediumq | 09:42:38 | step 2 inc 260 | RF2 `-4.697e-05 kN` |
+| 1430156 normal C3 36h | R mediumq | 09:09:09 | step 2 inc 181 | RF2 `-2.157e-05 kN` |
+| 1430217 Method A C3 | R shortq | 03:39:07 | step 2 inc 163 | |
+| 1430218 Method A C4 | R shortq | 03:39:12 | step 2 inc 403 | |
+| 1430228 normal C2 36h | R mediumq | 01:28:42 | step 2 inc 168 | |
+
+The two 36h benchmark runs have already passed the increments where their 12 h predecessors were killed and now print reactions of order `1e-5 kN`. **Caution:** a negative near-zero reaction is consistent with loss of load capacity but does not by itself establish severance, because RIKS arc reversal can also produce signed reactions. The terminal harvest must decide, using the same extraction and contradiction checks already used for the other runs.
+
+**Still MISSING at switch-off:** terminal results for the five running jobs, the Case 2 36h terminal, the Case 3/4 36h terminals, Method A Cases 3 and 4 terminals, Method C Case 3, any complete total-workflow cost accounting, and the bridge review of this session's results. No duplicate, cancelled or moved jobs; the only new submissions are 1430227 and 1430228.
+
+**Bridge status:** no guarded bridge handoff was published in this session. The request needs the human PAD paste step against a live browser, which was not available; rather than emit an unverifiable handoff the transaction was left unstarted. This record is therefore **not** independently reviewed. Master OPEN.
