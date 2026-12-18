@@ -49,6 +49,21 @@ Damage JSON `7CD1223D...`, contacts JSON `ED26969E...`, ODB `36CC37D8...`.
 This is corroborating geometry only. Case 1 severance rests primarily on the
 reaction falling to 0.25% of peak.
 
+## Method A Case 2 damage topology (complete)
+
+Same frame convention: Step-2 frame 25, increment 500. Element-average
+SDV1 >= 0.5 with shared-edge adjacency gives **1,500 damaged elements in two
+thresholded components** (max element-average damage 1.0). Both components
+touch the notch loop (20 and 4 shared nodes) **and** the circular hole boundary
+(10 and 9 shared nodes), so the damage path spans **notch to hole**. The split
+into two components is a thresholding outcome, not evidence of a physical gap.
+
+ODB `CD64257A...` (399,918,192 bytes), damage JSON `D0380342...`, contacts JSON
+`ECD3135A...`.
+
+Severance for Method A Case 2 rests primarily on the reaction falling to 0.12%
+of peak. Consolidated record: `NORMAL_BASELINES_DAMAGE_TOPOLOGY_20261218.json`.
+
 ## Disclosures that must travel with this table
 
 1. **Case 2 Method C C06 force-continuity gate breach.** The cycle-to-cycle
