@@ -1,0 +1,5 @@
+# Normal baseline harvest session — 18 December 2026
+
+Agent: Codex GPT-6 (exact variant not exposed). Isolated benchmark worktree, branch exp/normal-baselines-20261217; Method C lane read only. Master goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 OPEN.
+
+Snapshot extraction and partial comparison, bridge review, evidence hashes, correction receipt, current scheduler states, exact harvest commands and limitations are in `project_coordination/OVERNIGHT_NORMAL_BASELINES_20261217.md`. Two original solves and the once-only reviewed correction solve are still running; final exit states, terminal curves, damage components and crack paths are MISSING. Return after terminal receipts; do not duplicate jobs. Preserve the Case 2 failure and gate-breach qualifications. The ODB component extractor passed a synthetic smoke only and needs actual production ODB validation.
