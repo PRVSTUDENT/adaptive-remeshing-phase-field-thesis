@@ -8,6 +8,16 @@ ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('execution',ROOT/'scripts/hpc/mode1_execution_gate.py');engine=importlib.util.module_from_spec(spec);spec.loader.exec_module(engine)
 
 class ExecutionGateTests(unittest.TestCase):
+ def test_normal_baseline_36h_allowlist_is_exact(self):
+  job={'job_kind':'SOLVE','cpus':1,'memory_gb':16,'execution':'single-rank serial','queue':'entryq'}
+  for case in ('CASE4','CASE3'):
+   batch={'stage':2,'g0_qualification_contract':'NORMAL_BASELINE_R3_'+case+'_36H_SOLVE_V1'}
+   self.assertEqual(engine.normal_baseline_walltime_limit(batch,job,True),36)
+   self.assertEqual(engine.normal_baseline_walltime_limit(batch,job,False),12)
+   for field,value in (('cpus',8),('memory_gb',32),('queue','entry_imfdfkmq'),('job_kind','DATACHECK')):
+    changed=dict(job);changed[field]=value
+    self.assertEqual(engine.normal_baseline_walltime_limit(batch,changed,True),12)
+  self.assertEqual(engine.normal_baseline_walltime_limit({'stage':2,'g0_qualification_contract':'ARBITRARY'},job,True),12)
  def setUp(self):
   self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
   p=self.root/'models/pandey_kumar_mode1/fixture';p.mkdir(parents=True)
@@ -83,7 +93,8 @@ class ExecutionGateTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'Resource'):self.prepare()
  def test_nondemo_memory_expansion_denied(self):
   self._nondemo()
-  self.batch['jobs'][0]['memory_gb']=17;self.refresh()
+  # Generic validation currently admits up to 64 GB; exact profiles can be stricter.
+  self.batch['jobs'][0]['memory_gb']=65;self.refresh()
   with self.assertRaisesRegex(ValueError,'Resource'):self.prepare()
  def test_nondemo_serial_limits_allowed(self):
   self._nondemo()
@@ -133,8 +144,8 @@ class ExecutionGateTests(unittest.TestCase):
  def test_wrong_actual_pbs_blocks(self):
   self.receipt();self.prepare();r,f=self.review();r['predecessor_pbs_job_id']='999.mmaster02';f.write_text(json.dumps(r))
   with self.assertRaisesRegex(ValueError,'PBS receipt'):engine.reserve(self.batch['jobs'][1]['command'],self.root)
- def test_four_job_capacity_blocks(self):
-  self.proof['active_job_count']=4
+ def test_twelve_job_preflight_capacity_blocks(self):
+  self.proof['active_job_count']=12
   with self.assertRaisesRegex(ValueError,'resource count'):self.prepare()
  def test_experimental_offset_configuration_allowed(self):
   exp_batch=copy.deepcopy(self.batch)

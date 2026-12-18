@@ -56,6 +56,21 @@ _G0EXP5_SPEC.loader.exec_module(g0exp5)
 G0_EXP5_ADAPTER = g0exp5.G0_ADAPTER
 G0_EXP5_TECHNICAL_STAGE = g0exp5.G0_TECHNICAL_STAGE
 
+# Owner-approved benchmark walltime exception; exact G0 contracts remain
+# independently hash-pinned by the trust root and preflight.
+NORMAL_BASELINE_36H_SOLVE_CONTRACTS = frozenset({
+    'NORMAL_BASELINE_R3_CASE4_36H_SOLVE_V1',
+    'NORMAL_BASELINE_R3_CASE3_36H_SOLVE_V1',
+})
+
+def normal_baseline_walltime_limit(batch, job, is_g0_exp5):
+    if (is_g0_exp5 and batch.get('g0_qualification_contract') in NORMAL_BASELINE_36H_SOLVE_CONTRACTS
+            and batch.get('stage') == 2 and job.get('job_kind') == 'SOLVE'
+            and job.get('cpus') == 1 and job.get('memory_gb') == 16
+            and job.get('execution') == 'single-rank serial' and job.get('queue') == 'entryq'):
+        return 36
+    return 12
+
 # ---------------------------------------------------------------------------
 # Case 3 STANDALONE SOLVE external-predecessor qualification
 # (Agent 3, CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_BINDING_V1, iter42
@@ -872,7 +887,7 @@ def validate_manifest(path, root=ROOT):
             # generic adapter admits qualified multicore Python diagnostics;
             # Abaqus UEL execution stays single-rank serial (NOT SMP/MPI safe).
             allowed_queues = ('entry_imfdfkmq', 'entryq') if is_g0_exp5 else ('entry_imfdfkmq',)
-            require(job['cpus'] in (1, 8, 16, 32, 64) and type(job['memory_gb']) is int and 1<=job['memory_gb']<=64 and type(job['walltime_hours']) is int and 1<=job['walltime_hours']<=12,'Resource bounds exceeded')
+            require(job['cpus'] in (1, 8, 16, 32, 64) and type(job['memory_gb']) is int and 1<=job['memory_gb']<=64 and type(job['walltime_hours']) is int and 1<=job['walltime_hours']<=normal_baseline_walltime_limit(batch, job, is_g0_exp5),'Resource bounds exceeded')
             require(job['execution'] in ('single-rank serial', 'shared-memory SMP') and job['queue'] in allowed_queues,'Serial/SMP routing required (Abaqus UEL: serial only)')
             if job.get('job_kind') == 'SOLVE' and files.get('f42_mixed_uel.for') == FROZEN_UEL:
                 require(job['cpus']==1 and job['execution']=='single-rank serial','Abaqus UEL SOLVE must remain single-rank serial')
