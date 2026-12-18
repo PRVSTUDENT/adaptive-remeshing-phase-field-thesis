@@ -1,0 +1,113 @@
+{
+  "peak": {
+    "u2_mm": 0.00605,
+    "rf2_kn": 0.76344023,
+    "source": "C01 1430001",
+    "step": 2,
+    "increment": 40
+  },
+  "terminal": {
+    "u2_mm": 0.0125,
+    "rf2_kn": 0.0019040848,
+    "source": "C06 1430162",
+    "step": 2,
+    "increment": 330
+  },
+  "total_rows": 1962,
+  "evidence": [
+    {
+      "source": "1429962 donor",
+      "dat_sha256": "7E84A7E8D04103681E5D5CD95F4BBBC05EB9FC558131E92182A621556E8DAC54",
+      "sta_sha256": "F78D711454D41F9E46A446C678D3C2045F5AF011AADEA93E755F2223227B11AC",
+      "accepted_states": 733,
+      "cutoff": "Step-1 inc 733"
+    },
+    {
+      "source": "1430001",
+      "metrics_sha256": "6FD0709B28A0998185756702F22BBCEB1502E8FB590411139EC7EB100826C8AE",
+      "dat_sha256": "90060A4CE67200D686D27CB0B5D083300405A70FB186CD908860CC7456E5A849",
+      "sta_sha256": "9EC6A30705CF5980D46F78D63C0111807A5616B19BBCD21ECA07B2EC97ACC3B0",
+      "accepted_states": 50,
+      "gate": "PASS"
+    },
+    {
+      "source": "1430003",
+      "metrics_sha256": "6FD0709B28A0998185756702F22BBCEB1502E8FB590411139EC7EB100826C8AE",
+      "dat_sha256": "FB5EB10CDBBCB69C6350D053AE340787D8002EED6044A741638B98F0054320BD",
+      "sta_sha256": "664E57333AD3FA35EA82CCFB91D4A34D194E9C262549837AB2B76E2DB62B3089",
+      "accepted_states": 80,
+      "gate": "PASS"
+    },
+    {
+      "source": "1430008",
+      "metrics_sha256": "6FD0709B28A0998185756702F22BBCEB1502E8FB590411139EC7EB100826C8AE",
+      "dat_sha256": "1F0DADB3A894EE7F7A59AE473C90179EE4AD956D2DA50D37991D0DC5311B9173",
+      "sta_sha256": "22E41875607CB11B4973299A417A3800E5225B72CDC86168A11C028DF364C316",
+      "accepted_states": 210,
+      "gate": "PASS"
+    },
+    {
+      "source": "1430152",
+      "metrics_sha256": "6FD0709B28A0998185756702F22BBCEB1502E8FB590411139EC7EB100826C8AE",
+      "dat_sha256": "EC23A705C390F5DB8CABBAE2FB388B87CE841B9CBCD26047A4120553DA9B985A",
+      "sta_sha256": "600AF7A972C93924103EAD60269FEF6850B4E5CDEF9DE26286053BE92BFF61CD",
+      "accepted_states": 230,
+      "gate": "PASS"
+    },
+    {
+      "source": "1430158",
+      "metrics_sha256": "6FD0709B28A0998185756702F22BBCEB1502E8FB590411139EC7EB100826C8AE",
+      "dat_sha256": "0F8B4C2F5CB659AF5B9892AA3E2C4DB7C46D02F02FEA9751573D253D3A4B8F37",
+      "sta_sha256": "F8C572591CE37C1CA57E2E8C4B04C8C77864D6A80B21CF5C8D801B557468FAD3",
+      "accepted_states": 310,
+      "gate": "PASS"
+    },
+    {
+      "source": "1430162",
+      "metrics_sha256": "6FD0709B28A0998185756702F22BBCEB1502E8FB590411139EC7EB100826C8AE",
+      "dat_sha256": "7B87E952BCF21BE945D8BEA38C1C849306436E4CAD18FE61344DC6785CFD935E",
+      "sta_sha256": "D44030B4DDEEBE6B19846D2B6E7A66A4B9C6C2AE64707B84B8E2AD2DD48D69DD",
+      "accepted_states": 348,
+      "gate": "PASS"
+    }
+  ],
+  "notes": [
+    "Donor truncated at inc733 before adaptive branch; holds retained chronologically",
+    "Source inputs are read-only; accepted increments cross-checked against STA and cycle endpoints",
+    "Full cost including remesh, transfer and rejected attempts is MISSING",
+    "Method C R2; comparator uses EXP_V5_R3 capacity-only from R2 plus authorized anchors; parity passed",
+    "Model Codex GPT-6 (exact variant not exposed); master OPEN",
+    "Cycle-to-cycle backward transitions are retained; concatenation is not a continuous monotonic trajectory and naive L2 is invalid"
+  ],
+  "displacement_reversals": [
+    {
+      "from_source": "C01 1430001",
+      "to_source": "C02 1430003",
+      "from_u2_mm": 0.00605,
+      "to_u2_mm": 0.00585,
+      "delta_u2_mm": -0.00019999999999999966
+    },
+    {
+      "from_source": "C02 1430003",
+      "to_source": "C03 1430008",
+      "from_u2_mm": 0.0062,
+      "to_u2_mm": 0.0061,
+      "delta_u2_mm": -9.99999999999994e-05
+    },
+    {
+      "from_source": "C03 1430008",
+      "to_source": "C04 1430152",
+      "from_u2_mm": 0.0071,
+      "to_u2_mm": 0.0068,
+      "delta_u2_mm": -0.0003000000000000008
+    },
+    {
+      "from_source": "C04 1430152",
+      "to_source": "C05 1430158",
+      "from_u2_mm": 0.0079,
+      "to_u2_mm": 0.0077,
+      "delta_u2_mm": -0.00020000000000000052
+    }
+  ],
+  "continuous_monotonic_path": false
+}
