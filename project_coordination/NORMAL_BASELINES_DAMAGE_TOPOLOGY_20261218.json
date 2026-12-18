@@ -1,0 +1,48 @@
+{
+  "purpose": "Damage topology for the two terminal runs that completed in this session, extracted with Abaqus Python from hash-verified ODBs.",
+  "tool": "scripts/analysis/normal_baseline_odb_components.py and normal_baseline_boundary_contacts.py",
+  "method": "element-average SDV1 >= 0.5 in the visualization layer, adjacency by shared edge, then node contact against the deck boundary loops",
+  "entries": {
+    "normal_case1_1430160": {
+      "odb_sha256": "36CC37D85C37149F61628F2C2FA8E1DAD7E829265C0846FC159AD55FEB1A05E5",
+      "deck_sha256": "93738FA42643726BAE6451CF26B03D8B8ADED677F599041324B174B178290890",
+      "frame": "Step-2 frame index 25, increment 500",
+      "max_element_mean_damage": 1.0,
+      "damaged_elements": 2101,
+      "component_count": 1,
+      "component_nodes": 2145,
+      "boundary_contacts": [
+        {"loop": "outer_or_notch_boundary", "component": 0, "shared_nodes": 31}
+      ],
+      "interpretation": "One connected damage band rooted at the initial notch; no contact with a remote boundary because Case 1 has no hole.",
+      "damage_json_sha256": "7CD1223D3821F18C09E7D580C480A87EDF0877413271FFD180E15B74F331F64C",
+      "contacts_json_sha256": "ED26969ECEBE9F0AFF42D81C3A4960DD50928CC8B6280BB7459F8B5023E84DAD"
+    },
+    "method_a_case2_1430215": {
+      "odb_sha256": "CD64257AE4486BA3CC17BAB9B7F3A346EA65547D979FFE852ED546173047155F",
+      "odb_bytes": 399918192,
+      "deck_sha256": "EC995BCB670C3DB2CBE9CA7DEA8E7EB8877CCB7984BECEB79D96FF4C14071D4E",
+      "frame": "Step-2 frame index 25, increment 500",
+      "max_element_mean_damage": 1.0,
+      "damaged_elements": 1500,
+      "component_count": 2,
+      "boundary_contacts": [
+        {"loop": "outer_or_notch_boundary", "component": 0, "shared_nodes": 20},
+        {"loop": "outer_or_notch_boundary", "component": 1, "shared_nodes": 4},
+        {"loop": "hole_boundary", "component": 0, "shared_nodes": 10},
+        {"loop": "hole_boundary", "component": 1, "shared_nodes": 9}
+      ],
+      "interpretation": "Both thresholded components touch the notch loop and the circular hole boundary, so the damage path spans notch to hole. The split into two components is a thresholding outcome, not evidence of a physical gap.",
+      "damage_json_sha256": "D038034221CFE7728E7FE5AC3D1FC8825567C8D49610346A2052E1959EBC9851",
+      "contacts_json_sha256": "ECD3135ACAB1797F7678AC2EE99931D22EDEA1AAAB375505494E64F849FF66C2"
+    }
+  },
+  "limitations": [
+    "Thresholded element-average extent is not a geometric crack tip.",
+    "Node contact with a boundary loop does not by itself prove a connected crack or structural severance.",
+    "Severance verdicts rest primarily on the reaction dropping to 0.25% and 0.12% of peak respectively.",
+    "Element-average SDV1 at 0.5 is a declared threshold, not a physical criterion."
+  ],
+  "model_used": "commandcode-deepseek-v4.1-flash",
+  "master_goal_status": "OPEN"
+}
