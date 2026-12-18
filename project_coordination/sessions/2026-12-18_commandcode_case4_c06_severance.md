@@ -32,6 +32,12 @@
      (total `104.30 min` incl. C06 and preserved C04 Attempt 1 rollback),
      `C4_R125_NOLS_SEVERANCE_REPORT_20261218.md`, and all three C4 figures.
 
+## Bridge Handoff
+- `HND-C22R-ADAPTINC-C4SEV-20261218-028` published once via guarded `Invoke-ChatGPTBridge.ps1` (PAD, DryRun PASS, 24,120 chars) at `13:30:43`; response received after 40 s.
+- Raw response preserved at `project_coordination/bridge_thesis_review/HND-C22R-ADAPTINC-C4SEV-20261218-028.raw-response.json` (`sha256 70D35980EC09E45C460E29B0876F9D8D08DDC0BB9C5F6871715AEA4BEF13CFF6`). Bridge strict validation failed with `BRIDGE_CAUSAL_PROVENANCE_REQUIRED` because `next_operation.causal_evidence` omitted `donor_sha256`/`donor_step`/`indicator_frame_range`/`held_out_later_solution` (same schema gap as HND-027); response was NOT resent, and handshake files were reconciled/archived.
+- Reply content: `decision APPROVE / action CONTINUE`, `master_goal_status OPEN`, `master_goal_complete false`; summary confirms Case 4 COMPLETE (C06 severance 0.25% peak, hold -0.1974%, healing 0, 7/7 holes untouched) and commits `a594d796` verified.
+- Per owner instruction, execution STOPS here: Case 3 strategy and single-job autonomous driver are owner decisions for next session; neither was started.
+
 ## Next
 - Case 3 strategy and single-job autonomous driver are owner decisions (not started).
 - Master goal remains OPEN; no GOAL_COMPLETE.
