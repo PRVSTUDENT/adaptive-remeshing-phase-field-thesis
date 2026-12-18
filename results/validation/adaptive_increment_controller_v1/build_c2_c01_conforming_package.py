@@ -90,6 +90,11 @@ def build_conforming_cycle_packages(
     e_gpa: Optional[float] = None,
     nu: Optional[float] = None,
     fix_bottom_u1_all: bool = False,
+    step1_ramp: bool = False,
+    step1_dt: float = 0.1,
+    step2_inc_max: int = 1000,
+    step2_field_freq: int = 1,
+    step2_restart_freq: int = 5,
 ) -> Dict[str, Any]:
     """Write isolated EXP_V5_R2 DC + SOLVE packages for a conforming Q4+T3 receiver cycle."""
     assert len(tr_state.mesh.hanging_ties) == 0, "Conforming receiver must have 0 hanging ties"
@@ -140,7 +145,7 @@ def build_conforming_cycle_packages(
     )
     extrap_kw = f", EXTRAPOLATION={step2_extrapolation}" if step2_extrapolation else ""
     step2_lines = [
-        f"*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=1000{extrap_kw}",
+        f"*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC={int(step2_inc_max)}{extrap_kw}",
         "*STATIC",
         f"{step2_dt}, 1.0, 1.0e-10, {step2_dt}",
         "*CONTROLS, PARAMETERS=TIME INCREMENTATION",
@@ -153,8 +158,8 @@ def build_conforming_cycle_packages(
     step2_lines.extend([
         "*BOUNDARY, OP=MOD",
         f"N_RP, 2, 2, {u2_adv:.6f}",
-        "*RESTART, WRITE, FREQUENCY=5",
-        "*OUTPUT, FIELD, FREQUENCY=1",
+        *([f"*RESTART, WRITE, FREQUENCY={int(step2_restart_freq)}"] if int(step2_restart_freq) > 0 else []),
+        f"*OUTPUT, FIELD, FREQUENCY={int(step2_field_freq)}",
         "*NODE OUTPUT, NSET=N_RP",
         "U, RF",
         "*NODE OUTPUT, NSET=N_BOTTOM",
@@ -172,10 +177,10 @@ def build_conforming_cycle_packages(
     ])
     new_steps = "\n".join([
         "*AMPLITUDE, NAME=CONST_HOLD",
-        "0.0, 1.0, 1.0, 1.0",
+        ("0.0, 0.0, 1.0, 1.0" if step1_ramp else "0.0, 1.0, 1.0, 1.0"),
         "*STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=200",
         "*STATIC",
-        "0.1, 1.0, 1.0e-9, 0.1",
+        f"{step1_dt}, 1.0, 1.0e-9, {step1_dt}",
         "*CONTROLS, PARAMETERS=TIME INCREMENTATION",
         "20, 20, 25, 35, 30, 4, 50, 10",
         "*CONTROLS, PARAMETERS=LINE SEARCH",

@@ -54,6 +54,13 @@ def main() -> int:
     ap.add_argument("--a-min-refine", type=float, default=0.0)
     ap.add_argument("--skip-coupled80", action="store_true")
     ap.add_argument("--max-neighbor-d-elem", type=float, default=2.0)
+    ap.add_argument("--step1-line-search", action="store_true")
+    ap.add_argument("--same-mesh", action="store_true")
+    ap.add_argument("--step1-ramp", action="store_true")
+    ap.add_argument("--step1-dt", type=float, default=0.1)
+    ap.add_argument("--step2-inc-max", type=int, default=1000)
+    ap.add_argument("--step2-field-freq", type=int, default=1)
+    ap.add_argument("--step2-restart-freq", type=int, default=5)
     ap.add_argument("--pkg-dir-name", required=True)
     ap.add_argument("--deck-name", required=True)
     ap.add_argument("--job-base", required=True)
@@ -111,6 +118,8 @@ def main() -> int:
             return max((float(donor_state.d_elem[f]) for f in touched), default=0.0)
 
         marked = {e for e in marked if _neighbor_dmax(e) < a.max_neighbor_d_elem}
+    if a.same_mesh:
+        marked = set()
     donor_meta["trigger_branch"] = (
         f"{branch} (prefix {source_job} step{a.step} inc{a.inc}, max_d={donor_meta['donor_max_d']:.4f})"
     )
@@ -121,6 +130,7 @@ def main() -> int:
         "marked_before_neighbor_filter": marked_before_neighbor,
         "max_neighbor_d_elem": a.max_neighbor_d_elem,
         "marked_count": len(marked),
+        "same_mesh": bool(a.same_mesh),
         "a_min_refine_mm2": a.a_min_refine,
         "allowed_max_level": a.allowed_max_level,
     }
@@ -175,10 +185,12 @@ def main() -> int:
         donor_meta=donor_meta,
         u2_adv=float(a.u2_adv),
         step2_dt=1.0 / float(a.n_inc),
-        step2_print_freq=1,
+        step2_print_freq=int(a.step2_field_freq),
+        step2_field_freq=int(a.step2_field_freq),
+        step2_restart_freq=int(a.step2_restart_freq),
         step2_line_search=False,
         step2_extrapolation="NO",
-        step1_line_search=False,
+        step1_line_search=bool(a.step1_line_search),
         walltime_solve_h=int(a.walltime_h),
         l0_mm=c3.C3_L0,
         gc_kn_mm=c3.C3_GC,
@@ -186,12 +198,16 @@ def main() -> int:
         nu=c3.C3_NU,
         rp_coords=(20.0, 100.0),
         fix_bottom_u1_all=True,
+        step1_ramp=bool(a.step1_ramp),
+        step1_dt=float(a.step1_dt),
+        step2_inc_max=int(a.step2_inc_max),
         hypothesis=(
             f"Case 3 Method C Cycle-{a.cycle}: causal prefix {source_job} Step-{a.step} Inc-{a.inc} "
             f"(u2={donor_state.u_ext_mm:.6f} mm, max_d={donor_meta['donor_max_d']:.4f}); conforming Q4+T3 "
             f"red-green receiver (0 hanging ties, 3/3 holes untouched), flank-aware transfer "
             f"(slit_y=70, slit_a0=10, l0=0.285 mm), NOLS-hold at {donor_state.u_ext_mm:.6f} + Step-2 advance "
-            f"to {a.u2_adv:.6f} mm ({a.n_inc} increments); gate: ROLLBACK-ON-GATE-BREACH (+/-5% hold RF2, healing=0)."
+            f"to {a.u2_adv:.6f} mm ({a.n_inc} increments); gate: ROLLBACK-ON-GATE-BREACH (+/-5% hold RF2, healing=0). "
+            + ("Step-1 line search=4 enabled as technical globalization correction after C06/C06B NOLS Newton divergence." if a.step1_line_search else "NOLS-hold protocol.")
         ),
     )
     summary = {
@@ -209,6 +225,12 @@ def main() -> int:
         "u2_hold_mm": donor_state.u_ext_mm,
         "u2_adv_mm": a.u2_adv,
         "n_step2_inc": a.n_inc,
+        "step1_line_search": bool(a.step1_line_search),
+        "step1_ramp": bool(a.step1_ramp),
+        "step1_dt": float(a.step1_dt),
+        "step2_inc_max": int(a.step2_inc_max),
+        "step2_field_freq": int(a.step2_field_freq),
+        "step2_restart_freq": int(a.step2_restart_freq),
         "l0_mm": c3.C3_L0,
         "gc_kn_mm": c3.C3_GC,
         "conformity": conf,

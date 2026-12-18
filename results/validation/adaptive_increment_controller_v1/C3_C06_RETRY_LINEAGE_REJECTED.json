@@ -1,0 +1,38 @@
+{
+  "schema": "C3_C06_RETRY_LINEAGE_REJECTED_V1",
+  "cycle": 6,
+  "donor": "C05 terminal 1430224 Step-2 Inc80 u2=0.054735 max_d=1.0 (126 nodes d>=0.9, 26 d~1)",
+  "reason_all": "Step-1 Hold Newton divergence in phase DOF3; inherited from saturated transferred damage field; cutbacks ineffective for constant-amplitude Step1; ramp/line-search/same-mesh/neighbor filter all failed at Step1 inc1",
+  "attempts": [
+    {
+      "label": "C06B_NOLS_NEIGHBOR_GUARD",
+      "solve_pbs": "1430230.mmaster02",
+      "package": "P3_case3_c06b_exp5_r2_conf_u057735_entryq",
+      "u2_adv_mm": 0.057735,
+      "status": "REJECTED_NONCONVERGENCE_STEP1_HOLD"
+    },
+    {
+      "label": "C06C_LINE_SEARCH",
+      "solve_pbs": "1430232.mmaster02",
+      "package": "P3_case3_c06c_exp5_r2_conf_u057735_entryq",
+      "u2_adv_mm": 0.057735,
+      "status": "REJECTED_NONCONVERGENCE_STEP1_HOLD"
+    },
+    {
+      "label": "C06D_SAME_MESH_NOLS",
+      "solve_pbs": "1430236.mmaster02",
+      "package": "P3_case3_c06d_exp5_r2_u057735_sm_entryq",
+      "u2_adv_mm": 0.057735,
+      "status": "REJECTED_NONCONVERGENCE_STEP1_HOLD"
+    },
+    {
+      "label": "C06E_STEP1_RAMP",
+      "solve_pbs": "1430238.mmaster02",
+      "package": "P3_case3_c06e_exp5_r2_conf_u057735_entryq",
+      "u2_adv_mm": 0.057735,
+      "status": "REJECTED_NONCONVERGENCE_STEP1_HOLD"
+    }
+  ],
+  "fallback": "C06L long continuation from proven C04 terminal donor (ev_1430221 Step-2 Inc120) with identical C05 receiver 17288 elements and hold, long Step-2 advance to u2=0.300000; DC 1430239 Exit 0; SOLVE 1430240 running",
+  "model_used": "DeepSeek V4.1 Flash (latest)"
+}
