@@ -48,7 +48,7 @@ def summarize(specification):
             if isinstance(r,(int,float)) and isinstance(o,(int,float)) and r>0 and o>=0: comp['cost_ratio']=o/r
             rows[name]['vs_normal']=comp
         out[case]=rows
-    return {'cases':out,'model_used':'Codex GPT-6 (exact variant not exposed)',
+    return {'cases':out,'model_used':'commandcode-deepseek-v4.1-flash (comparison executed in this session); benchmark packages authored earlier by Codex GPT-6 (exact variant not exposed)',
       'uel_disclosure':'Normal and Method A EXP_V5_R3 capacity-only from R2 plus authorized anchors; R2/R3 parity passed. Method C R2 where identified.',
       'limitations':['Cost ratio requires complete measured total costs including remesh/transfer/rejected attempts.',
                      'Geometry differences and post-breach results require explicit scientific caveats.',

@@ -1,0 +1,85 @@
+{
+  "cases": {
+    "1": {
+      "normal": {
+        "curve": "project_coordination/NORMAL_BASELINES_R3_CASE1_1430160_TERMINAL_CURVE_20261218.csv",
+        "status": "complete",
+        "physical_elements": 30056,
+        "complete_total_wall_seconds": 20137.5,
+        "notes": [
+          "1430160 F/Exit 0, 1000 accepted increments, exec record returncode 0",
+          "terminal 0.25% of peak: severed",
+          "wall seconds from exec record, single solve only"
+        ]
+      },
+      "method_c": {
+        "curve": "project_coordination/NORMAL_BASELINES_C1_METHODC_FULL_HISTORY_20261218.csv",
+        "status": "complete",
+        "physical_elements": 4929,
+        "notes": [
+          "chronological donor plus C01-C08 accepted history including hold points",
+          "physical element count varies per cycle: 2906 at C01 to 4929 at C05",
+          "total cost MISSING: remesh, transfer and rejected attempts not fully accounted"
+        ]
+      },
+      "method_a": {
+        "status": "RUNNING",
+        "notes": ["1430211.mmaster02 in progress at the checkpoint; no terminal result"]
+      }
+    },
+    "2": {
+      "normal": {
+        "curve": "project_coordination/NORMAL_BASELINES_R3_CASE2_1429992_CURVE_20261218.csv",
+        "status": "incomplete_wall_limited",
+        "physical_elements": 50024,
+        "notes": [
+          "1429992 F/Exit 247: PBS wall limit 11:55:11, 1676 accepted increments",
+          "terminal 82.4% of peak: not severed",
+          "36-hour identical-deck rerun 1430228 running; this curve is superseded once it terminates"
+        ]
+      },
+      "method_a": {
+        "curve": "project_coordination/NORMAL_BASELINES_METHOD_A_C2_1430215_CURVE_20261218.csv",
+        "status": "complete",
+        "physical_elements": 17280,
+        "complete_total_wall_seconds": 6149,
+        "notes": [
+          "1430215 F/Exit 0, 1089 accepted increments, terminal 0.12% of peak: severed",
+          "F1852 adapted mesh; polygon differs from the Method C coarse polygon by up to 0.0009999871 mm"
+        ]
+      },
+      "method_c": {
+        "curve": "project_coordination/NORMAL_BASELINES_C2_METHODC_L2_ALIGNED_20261218.csv",
+        "status": "complete_with_gate_breach",
+        "physical_elements": 3310,
+        "notes": [
+          "donor 1429595 plus C01-C08; C06 exceeded the force-continuity gate",
+          "post-breach terminal cannot support a gate-qualified severance claim",
+          "L2-aligned view drops donor increment 190 for a 4.286e-7 mm displacement mismatch"
+        ]
+      }
+    },
+    "3": {
+      "normal": {
+        "status": "RUNNING",
+        "notes": ["1430156.mmaster02 36h in progress; prior 12h partial peak 4.2319109 kN at u2 0.054704788 mm"]
+      },
+      "method_a": {"status": "RUNNING", "notes": ["1430217.mmaster02 in progress"]},
+      "method_c": {"status": "MISSING", "notes": ["current R2 Case 3 sequence active in the parallel lane; no comparable curve in this branch"]}
+    },
+    "4": {
+      "normal": {
+        "status": "RUNNING",
+        "notes": ["1430043.mmaster02 36h in progress; prior 12h partial peak 0.74059965 kN at u2 0.0058325145 mm"]
+      },
+      "method_a": {"status": "RUNNING", "notes": ["1430218.mmaster02 in progress"]},
+      "method_c": {
+        "status": "complete_causal_branch",
+        "notes": [
+          "1,822-row causal path; peak 0.74828066 kN at 0.0056496543 mm, terminal 0.0019040848 kN at 0.0125 mm",
+          "cost must include abandoned work"
+        ]
+      }
+    }
+  }
+}
