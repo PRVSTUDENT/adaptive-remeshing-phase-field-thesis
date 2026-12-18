@@ -1,0 +1,1355 @@
+{
+  "schema": "AUTONOMOUS_DRIVER_V1_STAGE_A_RESULT_V1",
+  "task_id": "AUTONOMOUS_DRIVER_BUILD_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "stage": "STAGE_A_CASE2_SINGLE_JOB_PBS_VALIDATION",
+  "branch": "exp/autonomous-driver-v1",
+  "model_used": "DeepSeek V4.1 Flash (latest)",
+  "master_goal_status": "OPEN",
+  "master_goal_complete": false,
+  "generated_at_utc": "2026-12-18T17:04:41.956645+00:00",
+  "pbs_execution": {
+    "job_id": "1430209.mmaster02",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V3",
+    "adapter": "mode1-autonomous-driver-v1",
+    "manifest_sha256": "10804fc59c55b5d9456b5f7b6e3255416bbf6893c93ae3ffb7ad1a8c0e90633a",
+    "pbs_sha256": "2940eff38d650209f06d63105ef46bae44b2ed438bdd6595d1a0e0007b796b00",
+    "bundle_sha256": "d77c1b715f697b966203403467c0cf7755188e0b973a0f862c15418e0d083a7d",
+    "command_sha256": "6f548ab1865c3723c4884d50c4128672e2953f959c01b5d1eca14cc213271763",
+    "uel_sha256": "3dce168bb5658db6d8a2a150dd84772459b91e7ff4abb806834942fd24cf8e35",
+    "queue_submitted": "entryq",
+    "queue_executed": "shortq",
+    "resources": {
+      "memory_gb_max": 16,
+      "ncpus": 1,
+      "walltime_hours_max": 12
+    },
+    "preflight_passed": true,
+    "telegram_notification_contract": "PASS_LOGIN_NODE",
+    "compute_node_delivery": "UNRESOLVED",
+    "pbs_fields": {
+      "Job_Name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V3",
+      "resources_used.cput": "01:01:32",
+      "resources_used.mem": "6086932kb",
+      "resources_used.walltime": "01:03:48",
+      "job_state": "F",
+      "queue": "shortq",
+      "ctime": "Fri Dec 18 16:34:10 2026",
+      "exec_host": "mnode004/7*0",
+      "Resource_List.mem": "16gb",
+      "Resource_List.ncpus": "1",
+      "Resource_List.walltime": "12:00:00",
+      "stime": "Fri Dec 18 16:34:16 2026",
+      "obittime": "Fri Dec 18 17:38:12 2026",
+      "run_count": "1",
+      "Exit_status": "0"
+    },
+    "pbs_log_tail": [
+      "{\"accepted_cycles\": 12, \"case_id\": \"case2\", \"final_rf2_kN\": 0.43110372, \"final_rf2_pct_of_peak\": 67.3206, \"interrupted_attempts_count\": 0, \"mode\": \"real\", \"peak_rf2_kN\": 0.64037381, \"rejected_attempts_count\": 0, \"severance_achieved\": false, \"status\": \"STOPPED_MAX_CYCLES\", \"termination_reason\": \"ACCEPTED_CYCLES_REACHED_MAX_CYCLES\"}",
+      "PK_AUTODRV_C2_SINGLEJOB_EQ_V3_FINISHED"
+    ]
+  },
+  "recorded_failures_preserved": [
+    {
+      "job_id": "1430205.mmaster02",
+      "version": "V1",
+      "outcome": "Exit 1 missing bundle closure module (isolated_case2_1429595_fix13_transfer.py)"
+    },
+    {
+      "job_id": "1430208.mmaster02",
+      "version": "V2",
+      "outcome": "Exit 1 missing A6 obstacle builder asset"
+    }
+  ],
+  "driver_outputs": {
+    "run_summary": {
+      "accepted_cycles": 12,
+      "attempts_total_rows": 13,
+      "case_id": "case2",
+      "config_sha256": "EA23AE2687BABFD7D22E9B953BB1F62685B372BDE6281165480EA7D5D967A4F0",
+      "donor_attempt_id": "cycle12_att01_h0",
+      "donor_u2_mm": 0.009068,
+      "driver_version": "1.0.0",
+      "final_rf2_kN": 0.43110372,
+      "final_rf2_pct_of_peak": 67.3206,
+      "interrupted_attempts_count": 0,
+      "last_accepted_cycle": 12,
+      "last_accepted_label": "AUTOC2_CYCLE12_ATT01_H0",
+      "mode": "real",
+      "peak_rf2_kN": 0.64037381,
+      "phase": "terminal",
+      "rejected_attempts_count": 0,
+      "schema": "AUTONOMOUS_DRIVER_RUN_SUMMARY_V1",
+      "severance_achieved": false,
+      "severance_threshold_kN": 0.032018691,
+      "status": "STOPPED_MAX_CYCLES",
+      "termination_reason": "ACCEPTED_CYCLES_REACHED_MAX_CYCLES"
+    },
+    "checkpoint": {
+      "status": "STOPPED_MAX_CYCLES",
+      "phase": "terminal",
+      "accepted_cycles": 12,
+      "current_cycle": 12,
+      "in_progress": null,
+      "resume_epoch": 0,
+      "saved_at_utc": "2026-12-18T16:38:04Z",
+      "cumulative_solver_wall_sec": 3505.8446374610066,
+      "base_donor": {
+        "attempt_id": "coarse_donor",
+        "e_elastic_kNmm": 0.0016045128763182046,
+        "e_fracture_kNmm": 5.311382008725327e-05,
+        "elems": 2906,
+        "ev_rel": "donor/coarse_donor",
+        "hanging_ties": 0,
+        "inp_rel": "donor/coarse_donor/AUTOC2_C00_COARSE.inp",
+        "label": "C00_DONOR",
+        "max_d": 0.30013503,
+        "n_nodes": 3010,
+        "q4": 2832,
+        "rf2_kN": 0.58695434,
+        "state_loader": {
+          "attempt_id": "coarse_donor",
+          "ev_rel": "donor/coarse_donor",
+          "inc": 184,
+          "inp_rel": "donor/coarse_donor/AUTOC2_C00_COARSE.inp",
+          "kind": "coarse_cutoff",
+          "source_job_id": "AUTOC2_C00_COARSE",
+          "step": 1
+        },
+        "t3": 74,
+        "u2_mm": 0.005468
+      },
+      "final_donor": {
+        "attempt_id": "cycle12_att01_h0",
+        "e_elastic_kNmm": 0.001950741557051982,
+        "e_fracture_kNmm": 0.0014673473943342872,
+        "elems": 3310,
+        "ev_rel": "attempts/cycle12_att01_h0",
+        "hanging_ties": 0,
+        "inp_rel": "attempts/cycle12_att01_h0/AUTOC2_CYCLE12_ATT01_H0.inp",
+        "label": "AUTOC2_CYCLE12_ATT01_H0",
+        "max_d": 1.0,
+        "n_nodes": 3184,
+        "q4": 2776,
+        "rf2_kN": 0.43110372,
+        "state_loader": {
+          "attempt_id": "cycle12_att01_h0",
+          "ev_rel": "attempts/cycle12_att01_h0",
+          "inc": 60,
+          "inp_rel": "attempts/cycle12_att01_h0/AUTOC2_CYCLE12_ATT01_H0.inp",
+          "kind": "terminal",
+          "source_job_id": "AUTOC2_CYCLE12_ATT01_H0",
+          "step": 2
+        },
+        "t3": 534,
+        "u2_mm": 0.009068
+      }
+    },
+    "config_sha256": "EA23AE2687BABFD7D22E9B953BB1F62685B372BDE6281165480EA7D5D967A4F0",
+    "manifest_verified_files": {
+      "checkpoint.json": {
+        "bytes": 2175,
+        "sha256": "388FCC7CFC42CF5C8782AED05AEB17FC443C5059DCFE917CA9AAE73082FBC805"
+      },
+      "config_snapshot.json": {
+        "bytes": 3434,
+        "sha256": "43A9F3C7C820960292CD2607A177C7319C760D24EC053003E06CA6B8A60A4D3A"
+      },
+      "cost_accounting.json": {
+        "bytes": 6655,
+        "sha256": "DC28169CEE3DBF7FFD1EC4E4B9233D2029E13246B3DBD81153DCAB3DFD28C4B7"
+      },
+      "driver.log.jsonl": {
+        "bytes": 15485,
+        "sha256": "FB4F50BC64F5C30934055DC025CD494D696F6956009121FBEB81756E24DAFC41"
+      },
+      "full_history.csv": {
+        "bytes": 7663,
+        "sha256": "A16BDAF130769D0B7AE8D59BE13564960970DBB12C3E9EE0928F79AE53411786"
+      },
+      "full_history.json": {
+        "bytes": 29306,
+        "sha256": "042DDD17B46CC097B11E1C7F4D57E9197A1FE198A2E254B6CBC79A6FB3B8E97A"
+      },
+      "run_summary.json": {
+        "bytes": 764,
+        "sha256": "97193E2E880A7C4E80A21FF3DE262D7A834A45792CA835672F7C81158175F38F"
+      }
+    },
+    "history_rows_total": 13,
+    "coarse_donor_row": {
+      "attempt_id": "coarse_donor",
+      "u2_end_mm": 0.005468,
+      "rf2_end_kN": 0.58695434,
+      "max_d_end": 0.300135,
+      "elems": 2906,
+      "q4": 2832,
+      "t3": 74,
+      "n_nodes": 3010,
+      "hanging_ties": 0,
+      "solver_wall_sec": 488.736955,
+      "exit_status": 0,
+      "solver_status": "SOLVED"
+    },
+    "cycles": [
+      {
+        "cycle": 1,
+        "attempt_id": "cycle01_att01_h0",
+        "label": "AUTOC2_CYCLE01_ATT01_H0",
+        "u2_start_mm": 0.005468,
+        "u2_end_mm": 0.005768,
+        "elems": 3048,
+        "q4": 2776,
+        "t3": 272,
+        "n_nodes": 3053,
+        "hanging_ties": 0,
+        "max_d_before": 0.300135,
+        "max_d_after_hold": 0.389192,
+        "max_d_end": 0.406557,
+        "rf2_transfer_inc1_jump_pct": 0.1603,
+        "rf2_hold_end_jump_pct": -0.2579,
+        "e_el_hold_end_jump_pct": -0.2443,
+        "e_fr_hold_end_jump_pct": 13.808,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "min_dd": -5.820766091346741e-11,
+        "min_dh": 0.0,
+        "rf2_end_kN": 0.61360678,
+        "e_el_end_kNmm": 0.001769421752474886,
+        "e_fr_end_kNmm": 7.182078115547701e-05,
+        "nodes_d_ge_0p5": 0,
+        "tip_x_mm": 0.5,
+        "tip_y_mm": 0.4990000129,
+        "tip_to_hole_rim_mm": 0.1128403065779604,
+        "holes_detected": 1,
+        "holes_untouched": true,
+        "sta_completed_successfully": true,
+        "exit_status": 0,
+        "solver_status": "SOLVED",
+        "accepted": true,
+        "status": "ACCEPTED",
+        "rf2_pct_of_peak": 100.0,
+        "severance_reached": false,
+        "solver_wall_sec": 233.296296,
+        "driver_wall_sec": 249.947472,
+        "cumulative_solver_wall_sec": 722.033,
+        "pbs_walltime": "00:03:53"
+      },
+      {
+        "cycle": 2,
+        "attempt_id": "cycle02_att01_h0",
+        "label": "AUTOC2_CYCLE02_ATT01_H0",
+        "u2_start_mm": 0.005768,
+        "u2_end_mm": 0.006068,
+        "elems": 3156,
+        "q4": 2776,
+        "t3": 380,
+        "n_nodes": 3107,
+        "hanging_ties": 0,
+        "max_d_before": 0.406557,
+        "max_d_after_hold": 0.407434,
+        "max_d_end": 0.417395,
+        "rf2_transfer_inc1_jump_pct": -0.0165,
+        "rf2_hold_end_jump_pct": -0.1335,
+        "e_el_hold_end_jump_pct": -0.1211,
+        "e_fr_hold_end_jump_pct": 2.6215,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "min_dd": -7.275957614183426e-12,
+        "min_dh": 0.0,
+        "rf2_end_kN": 0.64037381,
+        "e_el_end_kNmm": 0.0019426421484162282,
+        "e_fr_end_kNmm": 8.650238036310304e-05,
+        "nodes_d_ge_0p5": 0,
+        "tip_x_mm": 0.5,
+        "tip_y_mm": 0.4990000129,
+        "tip_to_hole_rim_mm": 0.1128403065779604,
+        "holes_detected": 1,
+        "holes_untouched": true,
+        "sta_completed_successfully": true,
+        "exit_status": 0,
+        "solver_status": "SOLVED",
+        "accepted": true,
+        "status": "ACCEPTED",
+        "rf2_pct_of_peak": 100.0,
+        "severance_reached": false,
+        "solver_wall_sec": 175.033985,
+        "driver_wall_sec": 191.639361,
+        "cumulative_solver_wall_sec": 897.067,
+        "pbs_walltime": "00:02:55"
+      },
+      {
+        "cycle": 3,
+        "attempt_id": "cycle03_att01_h0",
+        "label": "AUTOC2_CYCLE03_ATT01_H0",
+        "u2_start_mm": 0.006068,
+        "u2_end_mm": 0.006368,
+        "elems": 3310,
+        "q4": 2776,
+        "t3": 534,
+        "n_nodes": 3184,
+        "hanging_ties": 0,
+        "max_d_before": 0.417395,
+        "max_d_after_hold": 1.0,
+        "max_d_end": 1.0,
+        "rf2_transfer_inc1_jump_pct": -0.1032,
+        "rf2_hold_end_jump_pct": -3.9731,
+        "e_el_hold_end_jump_pct": -4.5415,
+        "e_fr_hold_end_jump_pct": 82.1391,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "min_dd": -4.656612873077393e-10,
+        "min_dh": 0.0,
+        "rf2_end_kN": 0.57631891,
+        "e_el_end_kNmm": 0.0018317378779991933,
+        "e_fr_end_kNmm": 0.00033757722424168906,
+        "nodes_d_ge_0p5": 19,
+        "tip_x_mm": 0.54967281727,
+        "tip_y_mm": 0.51521032557,
+        "tip_to_hole_rim_mm": 0.0680291639194941,
+        "holes_detected": 1,
+        "holes_untouched": true,
+        "sta_completed_successfully": true,
+        "exit_status": 0,
+        "solver_status": "SOLVED",
+        "accepted": true,
+        "status": "ACCEPTED",
+        "rf2_pct_of_peak": 89.9973,
+        "severance_reached": false,
+        "solver_wall_sec": 326.854111,
+        "driver_wall_sec": 346.020907,
+        "cumulative_solver_wall_sec": 1223.921,
+        "pbs_walltime": "00:05:27"
+      },
+      {
+        "cycle": 4,
+        "attempt_id": "cycle04_att01_h0",
+        "label": "AUTOC2_CYCLE04_ATT01_H0",
+        "u2_start_mm": 0.006368,
+        "u2_end_mm": 0.006668,
+        "elems": 3310,
+        "q4": 2776,
+        "t3": 534,
+        "n_nodes": 3184,
+        "hanging_ties": 0,
+        "max_d_before": 1.0,
+        "max_d_after_hold": 1.0,
+        "max_d_end": 1.0,
+        "rf2_transfer_inc1_jump_pct": -0.1828,
+        "rf2_hold_end_jump_pct": -1.4411,
+        "e_el_hold_end_jump_pct": -1.4274,
+        "e_fr_hold_end_jump_pct": 7.2037,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "min_dd": -2.9103830456733704e-11,
+        "min_dh": 0.0,
+        "rf2_end_kN": 0.52434313,
+        "e_el_end_kNmm": 0.0017441785318201286,
+        "e_fr_end_kNmm": 0.000566360803135296,
+        "nodes_d_ge_0p5": 40,
+        "tip_x_mm": 0.58532215809,
+        "tip_y_mm": 0.53797465245,
+        "tip_to_hole_rim_mm": 0.02935571780108237,
+        "holes_detected": 1,
+        "holes_untouched": true,
+        "sta_completed_successfully": true,
+        "exit_status": 0,
+        "solver_status": "SOLVED",
+        "accepted": true,
+        "status": "ACCEPTED",
+        "rf2_pct_of_peak": 81.8808,
+        "severance_reached": false,
+        "solver_wall_sec": 306.900593,
+        "driver_wall_sec": 325.012954,
+        "cumulative_solver_wall_sec": 1530.822,
+        "pbs_walltime": "00:05:07"
+      },
+      {
+        "cycle": 5,
+        "attempt_id": "cycle05_att01_h0",
+        "label": "AUTOC2_CYCLE05_ATT01_H0",
+        "u2_start_mm": 0.006668,
+        "u2_end_mm": 0.006968,
+        "elems": 3310,
+        "q4": 2776,
+        "t3": 534,
+        "n_nodes": 3184,
+        "hanging_ties": 0,
+        "max_d_before": 1.0,
+        "max_d_after_hold": 1.0,
+        "max_d_end": 1.0,
+        "rf2_transfer_inc1_jump_pct": -0.2359,
+        "rf2_hold_end_jump_pct": -1.7437,
+        "e_el_hold_end_jump_pct": -1.6705,
+        "e_fr_hold_end_jump_pct": 4.7878,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "min_dd": -1.862645149230957e-09,
+        "min_dh": 0.0,
+        "rf2_end_kN": 0.47361052,
+        "e_el_end_kNmm": 0.0016497812201482238,
+        "e_fr_end_kNmm": 0.0007758638285961543,
+        "nodes_d_ge_0p5": 48,
+        "tip_x_mm": 0.5887894034,
+        "tip_y_mm": 0.5709224343,
+        "tip_to_hole_rim_mm": -7.334171478468043e-09,
+        "holes_detected": 1,
+        "holes_untouched": true,
+        "sta_completed_successfully": true,
+        "exit_status": 0,
+        "solver_status": "SOLVED",
+        "accepted": true,
+        "status": "ACCEPTED",
+        "rf2_pct_of_peak": 73.9584,
+        "severance_reached": false,
+        "solver_wall_sec": 327.993618,
+        "driver_wall_sec": 345.961077,
+        "cumulative_solver_wall_sec": 1858.816,
+        "pbs_walltime": "00:05:28"
+      },
+      {
+        "cycle": 6,
+        "attempt_id": "cycle06_att01_h0",
+        "label": "AUTOC2_CYCLE06_ATT01_H0",
+        "u2_start_mm": 0.006968,
+        "u2_end_mm": 0.007268,
+        "elems": 3310,
+        "q4": 2776,
+        "t3": 534,
+        "n_nodes": 3184,
+        "hanging_ties": 0,
+        "max_d_before": 1.0,
+        "max_d_after_hold": 1.0,
+        "max_d_end": 1.0,
+        "rf2_transfer_inc1_jump_pct": -0.0168,
+        "rf2_hold_end_jump_pct": -0.0442,
+        "e_el_hold_end_jump_pct": -0.0275,
+        "e_fr_hold_end_jump_pct": 0.0607,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "min_dd": -5.820766091346741e-11,
+        "min_dh": 0.0,
+        "rf2_end_kN": 0.48891868,
+        "e_el_end_kNmm": 0.0017764177374348508,
+        "e_fr_end_kNmm": 0.0007941350987937583,
+        "nodes_d_ge_0p5": 48,
+        "tip_x_mm": 0.5887894034,
+        "tip_y_mm": 0.5709224343,
+        "tip_to_hole_rim_mm": -7.334171478468043e-09,
+        "holes_detected": 1,
+        "holes_untouched": true,
+        "sta_completed_successfully": true,
+        "exit_status": 0,
+        "solver_status": "SOLVED",
+        "accepted": true,
+        "status": "ACCEPTED",
+        "rf2_pct_of_peak": 76.3489,
+        "severance_reached": false,
+        "solver_wall_sec": 216.544133,
+        "driver_wall_sec": 235.284188,
+        "cumulative_solver_wall_sec": 2075.36,
+        "pbs_walltime": "00:03:37"
+      },
+      {
+        "cycle": 7,
+        "attempt_id": "cycle07_att01_h0",
+        "label": "AUTOC2_CYCLE07_ATT01_H0",
+        "u2_start_mm": 0.007268,
+        "u2_end_mm": 0.007568,
+        "elems": 3310,
+        "q4": 2776,
+        "t3": 534,
+        "n_nodes": 3184,
+        "hanging_ties": 0,
+        "max_d_before": 1.0,
+        "max_d_after_hold": 1.0,
+        "max_d_end": 1.0,
+        "rf2_transfer_inc1_jump_pct": -0.0176,
+        "rf2_hold_end_jump_pct": -0.048,
+        "e_el_hold_end_jump_pct": -0.0306,
+        "e_fr_hold_end_jump_pct": 0.0703,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "min_dd": -4.656612873077393e-10,
+        "min_dh": 0.0,
+        "rf2_end_kN": 0.50360462,
+        "e_el_end_kNmm": 0.0019052845287744597,
+        "e_fr_end_kNmm": 0.0008145924753747691,
+        "nodes_d_ge_0p5": 48,
+        "tip_x_mm": 0.5887894034,
+        "tip_y_mm": 0.5709224343,
+        "tip_to_hole_rim_mm": -7.334171478468043e-09,
+        "holes_detected": 1,
+        "holes_untouched": true,
+        "sta_completed_successfully": true,
+        "exit_status": 0,
+        "solver_status": "SOLVED",
+        "accepted": true,
+        "status": "ACCEPTED",
+        "rf2_pct_of_peak": 78.6423,
+        "severance_reached": false,
+        "solver_wall_sec": 191.678274,
+        "driver_wall_sec": 209.870849,
+        "cumulative_solver_wall_sec": 2267.038,
+        "pbs_walltime": "00:03:12"
+      },
+      {
+        "cycle": 8,
+        "attempt_id": "cycle08_att01_h0",
+        "label": "AUTOC2_CYCLE08_ATT01_H0",
+        "u2_start_mm": 0.007568,
+        "u2_end_mm": 0.007868,
+        "elems": 3310,
+        "q4": 2776,
+        "t3": 534,
+        "n_nodes": 3184,
+        "hanging_ties": 0,
+        "max_d_before": 1.0,
+        "max_d_after_hold": 1.0,
+        "max_d_end": 1.0,
+        "rf2_transfer_inc1_jump_pct": -0.0187,
+        "rf2_hold_end_jump_pct": -0.0553,
+        "e_el_hold_end_jump_pct": -0.0371,
+        "e_fr_hold_end_jump_pct": 0.0882,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "min_dd": -9.313225746154785e-10,
+        "min_dh": 0.0,
+        "rf2_end_kN": 0.51748195,
+        "e_el_end_kNmm": 0.002035356560871746,
+        "e_fr_end_kNmm": 0.0008380440742846147,
+        "nodes_d_ge_0p5": 48,
+        "tip_x_mm": 0.5887894034,
+        "tip_y_mm": 0.5709224343,
+        "tip_to_hole_rim_mm": -7.334171478468043e-09,
+        "holes_detected": 1,
+        "holes_untouched": true,
+        "sta_completed_successfully": true,
+        "exit_status": 0,
+        "solver_status": "SOLVED",
+        "accepted": true,
+        "status": "ACCEPTED",
+        "rf2_pct_of_peak": 80.8094,
+        "severance_reached": false,
+        "solver_wall_sec": 181.700624,
+        "driver_wall_sec": 200.000474,
+        "cumulative_solver_wall_sec": 2448.739,
+        "pbs_walltime": "00:03:02"
+      },
+      {
+        "cycle": 9,
+        "attempt_id": "cycle09_att01_h0",
+        "label": "AUTOC2_CYCLE09_ATT01_H0",
+        "u2_start_mm": 0.007868,
+        "u2_end_mm": 0.008168,
+        "elems": 3310,
+        "q4": 2776,
+        "t3": 534,
+        "n_nodes": 3184,
+        "hanging_ties": 0,
+        "max_d_before": 1.0,
+        "max_d_after_hold": 1.0,
+        "max_d_end": 1.0,
+        "rf2_transfer_inc1_jump_pct": -0.0205,
+        "rf2_hold_end_jump_pct": -0.0762,
+        "e_el_hold_end_jump_pct": -0.0558,
+        "e_fr_hold_end_jump_pct": 0.1366,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "min_dd": -2.3283064365386963e-10,
+        "min_dh": 0.0,
+        "rf2_end_kN": 0.53010533,
+        "e_el_end_kNmm": 0.002164420887906186,
+        "e_fr_end_kNmm": 0.000866348504567479,
+        "nodes_d_ge_0p5": 49,
+        "tip_x_mm": 0.5887894034,
+        "tip_y_mm": 0.5709224343,
+        "tip_to_hole_rim_mm": -7.334171478468043e-09,
+        "holes_detected": 1,
+        "holes_untouched": true,
+        "sta_completed_successfully": true,
+        "exit_status": 0,
+        "solver_status": "SOLVED",
+        "accepted": true,
+        "status": "ACCEPTED",
+        "rf2_pct_of_peak": 82.7806,
+        "severance_reached": false,
+        "solver_wall_sec": 219.459888,
+        "driver_wall_sec": 240.642669,
+        "cumulative_solver_wall_sec": 2668.198,
+        "pbs_walltime": "00:03:39"
+      },
+      {
+        "cycle": 10,
+        "attempt_id": "cycle10_att01_h0",
+        "label": "AUTOC2_CYCLE10_ATT01_H0",
+        "u2_start_mm": 0.008168,
+        "u2_end_mm": 0.008468,
+        "elems": 3310,
+        "q4": 2776,
+        "t3": 534,
+        "n_nodes": 3184,
+        "hanging_ties": 0,
+        "max_d_before": 1.0,
+        "max_d_after_hold": 1.0,
+        "max_d_end": 1.0,
+        "rf2_transfer_inc1_jump_pct": -0.0245,
+        "rf2_hold_end_jump_pct": -0.1281,
+        "e_el_hold_end_jump_pct": -0.1045,
+        "e_fr_hold_end_jump_pct": 0.2606,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "min_dd": -9.313225746154785e-10,
+        "min_dh": 0.0,
+        "rf2_end_kN": 0.53986108,
+        "e_el_end_kNmm": 0.0022848854848788835,
+        "e_fr_end_kNmm": 0.0009062691948789593,
+        "nodes_d_ge_0p5": 51,
+        "tip_x_mm": 0.5887894034,
+        "tip_y_mm": 0.5709224343,
+        "tip_to_hole_rim_mm": -7.334171478468043e-09,
+        "holes_detected": 1,
+        "holes_untouched": true,
+        "sta_completed_successfully": true,
+        "exit_status": 0,
+        "solver_status": "SOLVED",
+        "accepted": true,
+        "status": "ACCEPTED",
+        "rf2_pct_of_peak": 84.3041,
+        "severance_reached": false,
+        "solver_wall_sec": 271.192362,
+        "driver_wall_sec": 291.180586,
+        "cumulative_solver_wall_sec": 2939.391,
+        "pbs_walltime": "00:04:31"
+      },
+      {
+        "cycle": 11,
+        "attempt_id": "cycle11_att01_h0",
+        "label": "AUTOC2_CYCLE11_ATT01_H0",
+        "u2_start_mm": 0.008468,
+        "u2_end_mm": 0.008768,
+        "elems": 3310,
+        "q4": 2776,
+        "t3": 534,
+        "n_nodes": 3184,
+        "hanging_ties": 0,
+        "max_d_before": 1.0,
+        "max_d_after_hold": 1.0,
+        "max_d_end": 1.0,
+        "rf2_transfer_inc1_jump_pct": -0.0389,
+        "rf2_hold_end_jump_pct": -0.2558,
+        "e_el_hold_end_jump_pct": -0.2336,
+        "e_fr_hold_end_jump_pct": 0.5769,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "min_dd": -2.3283064365386963e-10,
+        "min_dh": 0.0,
+        "rf2_end_kN": 0.52201983,
+        "e_el_end_kNmm": 0.0022799596582725777,
+        "e_fr_end_kNmm": 0.0010593210540051216,
+        "nodes_d_ge_0p5": 54,
+        "tip_x_mm": 0.5887894034,
+        "tip_y_mm": 0.5709224343,
+        "tip_to_hole_rim_mm": -7.334171478468043e-09,
+        "holes_detected": 1,
+        "holes_untouched": true,
+        "sta_completed_successfully": true,
+        "exit_status": 0,
+        "solver_status": "SOLVED",
+        "accepted": true,
+        "status": "ACCEPTED",
+        "rf2_pct_of_peak": 81.518,
+        "severance_reached": false,
+        "solver_wall_sec": 310.899853,
+        "driver_wall_sec": 329.514024,
+        "cumulative_solver_wall_sec": 3250.291,
+        "pbs_walltime": "00:05:11"
+      },
+      {
+        "cycle": 12,
+        "attempt_id": "cycle12_att01_h0",
+        "label": "AUTOC2_CYCLE12_ATT01_H0",
+        "u2_start_mm": 0.008768,
+        "u2_end_mm": 0.009068,
+        "elems": 3310,
+        "q4": 2776,
+        "t3": 534,
+        "n_nodes": 3184,
+        "hanging_ties": 0,
+        "max_d_before": 1.0,
+        "max_d_after_hold": 1.0,
+        "max_d_end": 1.0,
+        "rf2_transfer_inc1_jump_pct": -0.3869,
+        "rf2_hold_end_jump_pct": -4.1903,
+        "e_el_hold_end_jump_pct": -4.2318,
+        "e_fr_hold_end_jump_pct": 7.7921,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "min_dd": -5.820766091346741e-11,
+        "min_dh": 0.0,
+        "rf2_end_kN": 0.43110372,
+        "e_el_end_kNmm": 0.001950741557051982,
+        "e_fr_end_kNmm": 0.0014673473943342872,
+        "nodes_d_ge_0p5": 60,
+        "tip_x_mm": 0.5887894034,
+        "tip_y_mm": 0.5709224343,
+        "tip_to_hole_rim_mm": -7.334171478468043e-09,
+        "holes_detected": 1,
+        "holes_untouched": true,
+        "sta_completed_successfully": true,
+        "exit_status": 0,
+        "solver_status": "SOLVED",
+        "accepted": true,
+        "status": "ACCEPTED",
+        "rf2_pct_of_peak": 67.3206,
+        "severance_reached": false,
+        "solver_wall_sec": 255.553945,
+        "driver_wall_sec": 273.662481,
+        "cumulative_solver_wall_sec": 3505.845,
+        "pbs_walltime": "00:04:16"
+      }
+    ],
+    "cost_totals": {
+      "accepted_cycle_attempts_count": 12,
+      "accepted_solver_wall_sec": 3017.108,
+      "coarse_donor_count": 1,
+      "coarse_donor_solver_wall_sec": 488.737,
+      "interrupted_attempts_count": 0,
+      "interrupted_solver_wall_sec": 0.0,
+      "rejected_attempts_count": 0,
+      "rejected_gate_breach_count": 0,
+      "rejected_nonconvergence_count": 0,
+      "rejected_postprocess_failed_count": 0,
+      "rejected_solver_wall_sec": 0.0,
+      "total_driver_wall_min": 63.71,
+      "total_driver_wall_sec": 3822.417996,
+      "total_solver_wall_min_incl_rejected": 58.43,
+      "total_solver_wall_sec_incl_rejected": 3505.845
+    }
+  },
+  "comparison_vs_recorded_C2_R125_NOLS": {
+    "known_answer_landmarks": {
+      "recorded_loop_reached_hole_rim_at": "C06 (tip (0.5887894034, 0.5709224343), rim -7.334e-09 mm)",
+      "driver_reached_hole_rim_at_cycle": 5,
+      "driver_cycle5_tip": [
+        0.5887894034,
+        0.5709224343
+      ],
+      "tip_coordinates_exact_match_recorded_C06_C07_C08": true,
+      "final_mesh_matches_recorded_C07_C08_discretization": true,
+      "driver_final_mesh": {
+        "elems": 3310,
+        "q4": 2776,
+        "t3": 534,
+        "n_nodes": 3184,
+        "hanging_ties": 0
+      },
+      "recorded_C07_mesh": {
+        "elems": 3310,
+        "q4": 2776,
+        "t3": 534,
+        "n_nodes": 3184,
+        "hanging_ties": 0
+      },
+      "final_tip_exact_match_recorded_C07_C08": true,
+      "driver_nodes_d_ge_0p5_by_cycle": [
+        0,
+        0,
+        19,
+        40,
+        48,
+        48,
+        48,
+        48,
+        49,
+        51,
+        54,
+        60
+      ]
+    },
+    "gate_decisions": {
+      "driver_all_accepted": true,
+      "driver_accepted_cycles": 12,
+      "driver_rejected_attempts": 0,
+      "driver_max_abs_rf2_hold_end_jump_pct": 4.1903,
+      "driver_max_abs_rf2_hold_end_jump_cycle": 12,
+      "driver_hold_gate_pct": 5.0,
+      "driver_d_healing_total": 0,
+      "driver_h_healing_total": 0,
+      "driver_all_sta_complete_exit0": true,
+      "driver_all_holes_untouched": true,
+      "driver_holes_detected_all": [
+        1
+      ],
+      "recorded_accepted_cycles": 7,
+      "recorded_rejected_attempts": 1,
+      "recorded_rejected_C06": {
+        "label": "C06_R125_NOLS_HOLD_DIAGNOSTIC",
+        "rf2_hold_end_jump_pct": -12.1389,
+        "d_healing_count": 1,
+        "rejection_under_protocol": "ROLLBACK-ON-GATE-BREACH: rejected; halve advance; retry (C07) accepted"
+      },
+      "recorded_accepted_max_abs_rf2_hold_end_jump_pct": 1.8642,
+      "recorded_max_abs_hold_including_rejected": 12.1389
+    },
+    "severance": {
+      "driver_severance_achieved": false,
+      "driver_status": "STOPPED_MAX_CYCLES",
+      "driver_termination_reason": "ACCEPTED_CYCLES_REACHED_MAX_CYCLES",
+      "driver_final_u2_mm": 0.009068,
+      "driver_peak_rf2_kN": 0.64037381,
+      "driver_final_rf2_kN": 0.43110372,
+      "driver_final_pct_of_peak": 67.3206,
+      "driver_severance_threshold_kN": 0.032018691,
+      "recorded_severance_achieved": true,
+      "recorded_final_rf2_kN": 0.023199412,
+      "recorded_final_pct_of_peak": 3.625865920144468,
+      "recorded_final_u2_mm": 0.012,
+      "recorded_peak_rf2_kN": 0.63983094,
+      "driver_stopped_at_max_cycles": 12,
+      "driver_last_u2_minus_recorded_signature": -0.0029320000000000006,
+      "driver_cycles_needed_at_0p0003_step_to_recorded_u2_approx": 21.8
+    },
+    "cost": {
+      "driver_pbs_walltime": "01:03:48",
+      "driver_pbs_cput": "01:01:32",
+      "driver_pbs_mem_kb": "6086932kb",
+      "driver_pbs_job_state": "F",
+      "driver_pbs_exit_status": "0",
+      "driver_pbs_queue": "shortq",
+      "driver_pbs_run_count": "1",
+      "driver_total_driver_wall_sec": 3822.417996,
+      "driver_total_driver_wall_min": 63.71,
+      "driver_total_solver_wall_sec_incl_rejected": 3505.845,
+      "driver_total_solver_wall_min_incl_rejected": 58.43,
+      "driver_accepted_solver_wall_sec": 3017.108,
+      "driver_coarse_donor_solver_wall_sec": 488.737,
+      "driver_driver_overhead_sec": 316.573,
+      "driver_avg_accepted_cycle_solver_wall_sec": 251.426,
+      "recorded_accepted_cycles_solver_wall_sec": 2849.0,
+      "recorded_accepted_cycles_solver_wall_min": 47.48,
+      "recorded_rejected_C06_wall_sec": 436.0,
+      "recorded_all_cycles_solver_wall_sec": 3285.0,
+      "recorded_avg_accepted_cycle_wall_sec": 407.0,
+      "note": "Recorded cycles were separate PBS jobs (each DC + solve, C08 26:36 dominated by 1000-inc sweep); driver runs all 12 cycles inline in one PBS job with driver overhead 316.6 s (8.3%)."
+    }
+  },
+  "tests": {
+    "command": "python -m pytest results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_v1.py results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_abaqus_offline.py -q",
+    "result": "23 passed in 12.21s",
+    "log": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/AUTONOMOUS_DRIVER_V1_STAGE_A_TEST_RUN_20261218.txt",
+    "test_log_sha256": "20A1B2DBB47AADA5938EB9833A38AB4B90B4E3942CF5689E41DFCDC622BB2F50"
+  },
+  "validation_conclusion": {
+    "single_job_execution": "PASS: one PBS job 1430209.mmaster02 Exit_status=0, real Abaqus donor + 12 inline adaptive cycles, no per-cycle qsub.",
+    "gate_behavior": "PASS: 12/12 cycles accepted under hold +/-5% RF2 gate, 0 healing, holes 1/1 untouched, all cycles Abaqus Exit0.",
+    "known_answer_mechanics": "PASS: reached hole rim by cycle 5 with recorded-loop tip coordinate (0.5887894034, 0.5709224343); final 3310-element (2776 Q4 + 534 T3) 3184-node mesh matches recorded C07/C08 discretization exactly with 0 hanging ties.",
+    "severance": "NOT REACHED in this job: stopped at configured max_cycles=12, u2=0.009068 mm, RF2 0.431104 kN = 67.32% of peak 0.640374 kN; recorded C08 severance was 0.023199 kN = 3.63% peak at u2=0.0120 mm after 8 cycles with one gate rejection and 1000-inc final sweep.",
+    "cost": "PASS: whole 12-cycle run inside one 1-CPU/16GB PBS allocation, wall 01:03:48 (0.9416x recorded 8-cycle sequence solve-only 54.75 min despite 12 cycles), solver wall 58.43 min including 8.15 min coarse donor; driver overhead 316.6 s (8.3%).",
+    "checkpoint_resume": "Checkpoint written after each attempt and terminal state persisted; job invoked with --resume (resume_epoch=0, in_progress=null; no interruption). Resume paths covered by offline tests; no mid-run interruption occurred in Stage A.",
+    "remaining_gap": "Severance not yet demonstrated under the fixed 0.0003 mm/cycle, max_cycles=12 driver config; either raise max_cycles/continue from checkpoint (cycles 13+) or use adaptive/larger post-rim advance within the gate to reach u2 ~0.0120 mm where recorded collapse occurred."
+  },
+  "harvested_files": [
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle01_att01_h0/AUTOC2_CYCLE01_ATT01_H0.sta",
+      "bytes": 5058,
+      "sha256": "6CA1A5A6F759AD61BCE9EF7177FB6CC9483E799277B8FC864EF5F45BF753DE35"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle01_att01_h0/AUTOC2_CYCLE01_ATT01_H0_stdout.log",
+      "bytes": 3835,
+      "sha256": "B590EC12DCFD522984F9DF47D8BAB7AFFE32365FEE7DE3D49E1E1B43FA9C65AF"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle01_att01_h0/cb_attempt_auth_v1.txt",
+      "bytes": 641,
+      "sha256": "2DEB425D1CC24335C0C0241F272C2ECC1776332B9662774EE44D8FA3E21ACFD7"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle01_att01_h0/cb_exec_mode_v3.txt",
+      "bytes": 746,
+      "sha256": "B592D6554557F2F5B93A05D2F4A7621D8BFCC4601E1F57CB4074E980502F71D1"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle01_att01_h0/cb_hold_receipt_v3.manifest",
+      "bytes": 714,
+      "sha256": "94C36949F6A6E210E73C1BE1B39FFCDA0DEC09FB411BAFD519194142A68876D9"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle01_att01_h0/prepare_meta.json",
+      "bytes": 2794,
+      "sha256": "6AC14E2ED1ADFF7D2A0961B4666E8F8F7A5E43A4D34FC47A17E370E43A5DD913"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle01_att01_h0/uel_energy_balance.csv",
+      "bytes": 6868,
+      "sha256": "1CAD29774BF0EFFCD6F148A6AD8991E3069EFF9343FCA69E556B1D5CACFF114F"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle02_att01_h0/AUTOC2_CYCLE02_ATT01_H0.sta",
+      "bytes": 5058,
+      "sha256": "46089EB50052B1D04767DB55220DEB2DA57F75880EC38C197011066F1DBD4902"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle02_att01_h0/AUTOC2_CYCLE02_ATT01_H0_stdout.log",
+      "bytes": 3835,
+      "sha256": "194D340C074D2AAC37734668B3A2A0DEBBCCA3C077BB154B95AA905872949230"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle02_att01_h0/cb_attempt_auth_v1.txt",
+      "bytes": 641,
+      "sha256": "688B186224FFC70FC4DB33F026D83C9048C796DA5C53D61469C04E98E4B97DCE"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle02_att01_h0/cb_exec_mode_v3.txt",
+      "bytes": 746,
+      "sha256": "201226393A64544E758EB475AA39BE1FF508641C8AC4B381A1C5D3472E2931BB"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle02_att01_h0/cb_hold_receipt_v3.manifest",
+      "bytes": 714,
+      "sha256": "41EE4CE21D0A84232F21869FCA750D362392E0AB5B327678BBA7646C6A3ADC8D"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle02_att01_h0/prepare_meta.json",
+      "bytes": 2793,
+      "sha256": "49C12EA4F6E870E5243729F229BB82E9D8341FBD3FF63F78A3FC6DAB235F6CA8"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle02_att01_h0/uel_energy_balance.csv",
+      "bytes": 6868,
+      "sha256": "6C7A293D850301BDA80A5698C590F98BD62A1F2D208305024487E6043DE018B9"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle03_att01_h0/AUTOC2_CYCLE03_ATT01_H0.sta",
+      "bytes": 5058,
+      "sha256": "4E826268EDBFE44F07686B5017990868550022B19D24FB54F966D1A0990576EB"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle03_att01_h0/AUTOC2_CYCLE03_ATT01_H0_stdout.log",
+      "bytes": 3835,
+      "sha256": "CC2921AD02724F191C17D86BEFEC5B212A1E6B091587A481BBB92FDA9426298F"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle03_att01_h0/cb_attempt_auth_v1.txt",
+      "bytes": 641,
+      "sha256": "58F4FB3C2DA134CF3CC2AFCE5C99A2EF5BF89F03909242DD64A8C97F437B95EC"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle03_att01_h0/cb_exec_mode_v3.txt",
+      "bytes": 746,
+      "sha256": "2B522D5249BA4244D201537CAE521EFA90B29E5576B82A86C76A9326296EE9A4"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle03_att01_h0/cb_hold_receipt_v3.manifest",
+      "bytes": 714,
+      "sha256": "886F5EB51B3E6CD6BD3B3232868260B1CA8C1763E2937FE6F2A8796166C16721"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle03_att01_h0/prepare_meta.json",
+      "bytes": 2820,
+      "sha256": "ACEBD0648BE4290BABFF4402BB260F89A59390DEE9A2DC1796EB4D599835566C"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle03_att01_h0/uel_energy_balance.csv",
+      "bytes": 6868,
+      "sha256": "66358B3210A2D99E79AB110C1A8DFA82DCE4F0E8B17EDCD3630B7CAB969D866F"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle04_att01_h0/AUTOC2_CYCLE04_ATT01_H0.sta",
+      "bytes": 5058,
+      "sha256": "582208ED26D1F428110C45F74230C9851F1578AE308E281540A596239F8DA3CD"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle04_att01_h0/AUTOC2_CYCLE04_ATT01_H0_stdout.log",
+      "bytes": 3835,
+      "sha256": "E5EAE7385D043EE8C2E8A0FB46EB6AFC3843EDF77414A0FED78B22647100AFA5"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle04_att01_h0/cb_attempt_auth_v1.txt",
+      "bytes": 641,
+      "sha256": "71F6C185357E042CD7FE11237AE2329248DB5B1185912B881CF844A1DAC11C72"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle04_att01_h0/cb_exec_mode_v3.txt",
+      "bytes": 746,
+      "sha256": "EBAC5D2E71B93C39C72038D2416471B7963FEEA5B3C0E1447124EE86396938C5"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle04_att01_h0/cb_hold_receipt_v3.manifest",
+      "bytes": 714,
+      "sha256": "D085E53AA12B8019E2229AF55A95DD6B8E0FA106C0ECF50A8C168B1886F2C278"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle04_att01_h0/prepare_meta.json",
+      "bytes": 2794,
+      "sha256": "4BD3BE2D0711A83F7A232E95496C4FB036BE22C2ED28CD2F71684FDC6AEE9535"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle04_att01_h0/uel_energy_balance.csv",
+      "bytes": 6868,
+      "sha256": "3A5B22167A9FA85958EB2E52BAA84467E5C4E191F0EAE6D9A19F34569692830B"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle05_att01_h0/AUTOC2_CYCLE05_ATT01_H0.sta",
+      "bytes": 5058,
+      "sha256": "B0CA6D4DCC63FB877EBAD7D2D1B72F93C61E35A98C8F54A9F4BB85FCC0D01C54"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle05_att01_h0/AUTOC2_CYCLE05_ATT01_H0_stdout.log",
+      "bytes": 3835,
+      "sha256": "5B20EA1066F2CEDDC917B9B7EC19DE3694DE3A035F26128AAC0248BD27A39BD5"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle05_att01_h0/cb_attempt_auth_v1.txt",
+      "bytes": 641,
+      "sha256": "DAA7662D84761C444475D659862F22ADE278F62C911EF833605052AF147F0F39"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle05_att01_h0/cb_exec_mode_v3.txt",
+      "bytes": 746,
+      "sha256": "8681CC039BA3465CCFEB57DE92744A6AF3A514C46469A0169003ED3637C66D50"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle05_att01_h0/cb_hold_receipt_v3.manifest",
+      "bytes": 714,
+      "sha256": "AB9899AFD6DA2A9BC40236DBFA485B159B29940D09C42A32C215877387C956B2"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle05_att01_h0/prepare_meta.json",
+      "bytes": 2803,
+      "sha256": "949CBEB7A4032A756792250BE4BA8C8EE2B4E1C0BD29ADB97B62B1BF6B905ADA"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle05_att01_h0/uel_energy_balance.csv",
+      "bytes": 6868,
+      "sha256": "AB2C3B582F1ECDC5CEABBA805CAF507CC5F0EB2A46828EE28675B508D86BDF76"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle06_att01_h0/AUTOC2_CYCLE06_ATT01_H0.sta",
+      "bytes": 5058,
+      "sha256": "F691A381815C28872A2BDE969A3B3656EB5C0A53A62F7B3B17A19D67D308FEAE"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle06_att01_h0/AUTOC2_CYCLE06_ATT01_H0_stdout.log",
+      "bytes": 3835,
+      "sha256": "1859A348294ADD689C85ED6966B0280C3453118D66766D15C5D6FB14D2609887"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle06_att01_h0/cb_attempt_auth_v1.txt",
+      "bytes": 641,
+      "sha256": "4AFE1C38BCEB1C71731F0A19BA755484FDF5FB2381A6EBC9255475B78FCE8200"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle06_att01_h0/cb_exec_mode_v3.txt",
+      "bytes": 746,
+      "sha256": "B1DD158E54CB150DF4EA10E98E1F395109A596A47EC29C2677B7EBF87CD2B564"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle06_att01_h0/cb_hold_receipt_v3.manifest",
+      "bytes": 714,
+      "sha256": "C569BF42F5BC854CB87816A624F469519AA2648195D76431FBD3EA522AEFF378"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle06_att01_h0/prepare_meta.json",
+      "bytes": 2803,
+      "sha256": "5ACDCE58195FA0E69600A3D1B6922FF9752C1B54243C7B1F52E3DCE86A6923EB"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle06_att01_h0/uel_energy_balance.csv",
+      "bytes": 6868,
+      "sha256": "2CE8FCCCB526A2067F646502EF7A34EEB325EEA3DE25B3545D8C517F3ECC043A"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle07_att01_h0/AUTOC2_CYCLE07_ATT01_H0.sta",
+      "bytes": 5058,
+      "sha256": "108B4FBCDA16C4F148EA7AF7A07609FF65A4E53D4707BA4130D9F6030377EAE2"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle07_att01_h0/AUTOC2_CYCLE07_ATT01_H0_stdout.log",
+      "bytes": 3835,
+      "sha256": "43AE4D74CB06BFBA6A0681E598CCED05C7020EE354D59A13BF9C262707A55285"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle07_att01_h0/cb_attempt_auth_v1.txt",
+      "bytes": 641,
+      "sha256": "70D5BB33AE43337168B0E4FF04D7EDCF0ED6EC5757944BD1F9DDC8CE0A3BDBAD"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle07_att01_h0/cb_exec_mode_v3.txt",
+      "bytes": 746,
+      "sha256": "19625377BE369FDA1128FD6760960AB920AB13B1B5EB06578319056585F82364"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle07_att01_h0/cb_hold_receipt_v3.manifest",
+      "bytes": 714,
+      "sha256": "555F34A4006815FAA181D9CED205ABD3AFD11180123F7D7F291DF98D54A00299"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle07_att01_h0/prepare_meta.json",
+      "bytes": 2794,
+      "sha256": "EDA19286C74CE3B927B71CE6F883B0E4C4728C9E812E83B3B2AA46681950ED47"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle07_att01_h0/uel_energy_balance.csv",
+      "bytes": 6868,
+      "sha256": "C9F2C8CD36DFD485788C175E0593F14B85D21A9FB898B57FE08506F34F7A36EF"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle08_att01_h0/AUTOC2_CYCLE08_ATT01_H0.sta",
+      "bytes": 5058,
+      "sha256": "C067FA836324C7E84796631F095A85666AF783583FBDD2700BA524B4ACA24884"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle08_att01_h0/AUTOC2_CYCLE08_ATT01_H0_stdout.log",
+      "bytes": 3835,
+      "sha256": "0B1D54357AF5A7C1B974AE983F62FF77B02712E2A5F447FDF0386C9F9FF7B524"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle08_att01_h0/cb_attempt_auth_v1.txt",
+      "bytes": 641,
+      "sha256": "2EED006B55445B4583CCA37122156DDAB21BD38D72C192C7774B6067F389CAC1"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle08_att01_h0/cb_exec_mode_v3.txt",
+      "bytes": 746,
+      "sha256": "44219C08CA628B733D70AB96A777F79404E8C5BF7BAA8B74924F81354281D414"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle08_att01_h0/cb_hold_receipt_v3.manifest",
+      "bytes": 714,
+      "sha256": "4BD80BAD80367056B58EDB6C7588FD3B400313626A9F861A1E03F4D4B52C5AED"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle08_att01_h0/prepare_meta.json",
+      "bytes": 2794,
+      "sha256": "B46312BE7761CE4C7DB2E5C9E99E0504C8FA0FF856699DBA8349187B691EFE6A"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle08_att01_h0/uel_energy_balance.csv",
+      "bytes": 6868,
+      "sha256": "2C8167FA335D5C30F5C89271A4FC17A9783DEC1C752278DF8FB8024AB0AFD0DA"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle09_att01_h0/AUTOC2_CYCLE09_ATT01_H0.sta",
+      "bytes": 6063,
+      "sha256": "E0DF44C7133967626E1E18F2CEE08F2BDD584A4B262BD4333695207E43540384"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle09_att01_h0/AUTOC2_CYCLE09_ATT01_H0_stdout.log",
+      "bytes": 3835,
+      "sha256": "6C92C00F0ADF41074EF0727E9B0C9BFD87E4CED9303C7B275D4767F180704333"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle09_att01_h0/cb_attempt_auth_v1.txt",
+      "bytes": 641,
+      "sha256": "9EA0D33D3E0B09734D55BD6F5EB36AA9FDF78D63952C5672A1771264B2A61B61"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle09_att01_h0/cb_exec_mode_v3.txt",
+      "bytes": 746,
+      "sha256": "031AFE96D6F82E043C6A7A33DFEA0ED75F3BE6262E4531333A7694760A2B4ACD"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle09_att01_h0/cb_hold_receipt_v3.manifest",
+      "bytes": 714,
+      "sha256": "2C49BC048852931B372B4C51E801709A084B39F96AD70B203B7C502DB62E7C56"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle09_att01_h0/prepare_meta.json",
+      "bytes": 2794,
+      "sha256": "BD81182BBEB281391DFC689920C84C61D056274E3446247FD65E49914EA31FD9"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle09_att01_h0/uel_energy_balance.csv",
+      "bytes": 8129,
+      "sha256": "50234CB8A85FF1596AE4FC5F1276C187ABAB94AC033890D013447561B748C8FC"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle10_att01_h0/AUTOC2_CYCLE10_ATT01_H0.sta",
+      "bytes": 5795,
+      "sha256": "A9CF7FF3B265F45C5D0237F3B5B6FC92B3D0C2AECC839CFFE4D6BD82FF6D208F"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle10_att01_h0/AUTOC2_CYCLE10_ATT01_H0_stdout.log",
+      "bytes": 3835,
+      "sha256": "28584EB8128B3729BECFA3EFAED0121700E941BA6F203F83F29CD334B422E981"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle10_att01_h0/cb_attempt_auth_v1.txt",
+      "bytes": 641,
+      "sha256": "AC78A0FC848F3FD2AEB8AEED1402D8CD13A87700BEE5EEF688DBAE14C1A82F39"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle10_att01_h0/cb_exec_mode_v3.txt",
+      "bytes": 746,
+      "sha256": "C2FA0EBC549A1ACF1A21CE1E0116C88B6505058640D65F3479AD49756E2A8C45"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle10_att01_h0/cb_hold_receipt_v3.manifest",
+      "bytes": 714,
+      "sha256": "9D48689BB5DEBC332755F8A60171FED8FBAFB0934E4742F7B8DB3A66E054441D"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle10_att01_h0/prepare_meta.json",
+      "bytes": 2796,
+      "sha256": "C7FF77FD4DAD84C22D66B421D9EF0C51F26C3506B6D112FCC84198085EE1FFC4"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle10_att01_h0/uel_energy_balance.csv",
+      "bytes": 7838,
+      "sha256": "1B6AA67CA298134969F9A4B1274298A4B093DBF2FB3A817A41025F56A91E8729"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle11_att01_h0/AUTOC2_CYCLE11_ATT01_H0.sta",
+      "bytes": 5058,
+      "sha256": "DF1C183E8FD26D938BE82D1124BE1C662BD3608CE8F69558BE1B56C2DE201B40"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle11_att01_h0/AUTOC2_CYCLE11_ATT01_H0_stdout.log",
+      "bytes": 3835,
+      "sha256": "0B9345C3ACABE0902146E626F14E92FFBEC181E66A2FEC8F07A00F4530E193F2"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle11_att01_h0/cb_attempt_auth_v1.txt",
+      "bytes": 641,
+      "sha256": "62CBCC3195CD1613E07952BF651B9723B16FD618250C8F599C80915857A74343"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle11_att01_h0/cb_exec_mode_v3.txt",
+      "bytes": 746,
+      "sha256": "7FA380D5A7CD4FD4422CC134EEBB6CDBBAC09A30A7655A63C55D165B8A397899"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle11_att01_h0/cb_hold_receipt_v3.manifest",
+      "bytes": 714,
+      "sha256": "A4378B62178AD9C40EDAD0328A9AA8F0E15B3E810A0FB4C3215CAA0CE38F855B"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle11_att01_h0/prepare_meta.json",
+      "bytes": 2796,
+      "sha256": "0E8847AE6EA10AFBF1FE75E9124BD4EDE851EA5F8F51F07886987AA93F2B70A9"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle11_att01_h0/uel_energy_balance.csv",
+      "bytes": 6868,
+      "sha256": "7A2B60DD418CDAC9ABC9B5B9D360D025300A43EE5AB4D4F05B6CD1C060E7873A"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle12_att01_h0/AUTOC2_CYCLE12_ATT01_H0.sta",
+      "bytes": 5058,
+      "sha256": "28C3219A18A3C983B3CC0B1B7484A6654080D9FE5E573CE34EEA3B894ADE7E9F"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle12_att01_h0/AUTOC2_CYCLE12_ATT01_H0_stdout.log",
+      "bytes": 3835,
+      "sha256": "E5C74C583024B1E25B55D81197C77C1FDEFABD72A21597178959BF7AA666F2C5"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle12_att01_h0/cb_attempt_auth_v1.txt",
+      "bytes": 641,
+      "sha256": "868CB0DC9ED849884824B76575A0C7419CBD70671ADE25DFDF86FFAC26A13170"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle12_att01_h0/cb_exec_mode_v3.txt",
+      "bytes": 746,
+      "sha256": "121E027C5910528B19EF1C0A8E67D96CDA32703C203746E2F76A2FAD1BCB15B2"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle12_att01_h0/cb_hold_receipt_v3.manifest",
+      "bytes": 714,
+      "sha256": "30B98237DF5C752510FB2DD45848BDD5EF38506F5ADA11D2C231EE4A031FC4CF"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle12_att01_h0/prepare_meta.json",
+      "bytes": 2795,
+      "sha256": "E5063F549CAD5CA668367988F1859DB6A02CCB5D35A5D68B55C55764FA281ACA"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/attempts/cycle12_att01_h0/uel_energy_balance.csv",
+      "bytes": 6868,
+      "sha256": "D77FAFC0CF6755991DFFFBEB90B2CDB7821B5142021F364FB2BDFB22055654EB"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/checkpoint.json",
+      "bytes": 2175,
+      "sha256": "388FCC7CFC42CF5C8782AED05AEB17FC443C5059DCFE917CA9AAE73082FBC805"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/config_snapshot.json",
+      "bytes": 3434,
+      "sha256": "43A9F3C7C820960292CD2607A177C7319C760D24EC053003E06CA6B8A60A4D3A"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/cost_accounting.json",
+      "bytes": 6655,
+      "sha256": "DC28169CEE3DBF7FFD1EC4E4B9233D2029E13246B3DBD81153DCAB3DFD28C4B7"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/donor/coarse_donor/AUTOC2_C00_COARSE.sta",
+      "bytes": 33868,
+      "sha256": "93DDC68D7A957260D75FCA1047F3CF5FD325973BECB108C5A7424D898A54EF46"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/donor/coarse_donor/AUTOC2_C00_COARSE_stdout.log",
+      "bytes": 3823,
+      "sha256": "80396D2F13E09F88F504D6C31A5D778697FCCC63216A8CD268961DD4C12F4DE5"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/donor/coarse_donor/cb_attempt_auth_v1.txt",
+      "bytes": 630,
+      "sha256": "E2BA629FD5AF26B5F8CDE74DDA003968B8A7377399CAFDBA19C48C9A26E7ACA1"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/donor/coarse_donor/cb_exec_mode_v3.txt",
+      "bytes": 741,
+      "sha256": "374B8B919C8EBDF4EAA7C4949390D86EC2363D9569CB75CC9A2D17C7E9F0858A"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/donor/coarse_donor/cb_hold_receipt_v3.manifest",
+      "bytes": 694,
+      "sha256": "92853D34536F89E4F451356C232EE52AD0A5FC4A30FFE76AB8EBDC233A4317F0"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/donor/coarse_donor/uel_energy_balance.csv",
+      "bytes": 48578,
+      "sha256": "3A6B1C8B8E5960A725D3E73CD7502861701C4A8D118882C8A52754321798A621"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/driver.log.jsonl",
+      "bytes": 15485,
+      "sha256": "FB4F50BC64F5C30934055DC025CD494D696F6956009121FBEB81756E24DAFC41"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/full_history.csv",
+      "bytes": 7663,
+      "sha256": "A16BDAF130769D0B7AE8D59BE13564960970DBB12C3E9EE0928F79AE53411786"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/full_history.json",
+      "bytes": 29306,
+      "sha256": "042DDD17B46CC097B11E1C7F4D57E9197A1FE198A2E254B6CBC79A6FB3B8E97A"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/manifest.json",
+      "bytes": 1136,
+      "sha256": "FCF6A9E22897AB2266EA144ED30885B77D9BDC264DA121FBD958FCE2529C7CF7"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/qstat_xf_1430209.mmaster02.txt",
+      "bytes": 2367,
+      "sha256": "B33175BBC2D5A54EA38F9687CC355213FA1756C52D22FAB3BDA18F1F09FA447B"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/run_summary.json",
+      "bytes": 764,
+      "sha256": "97193E2E880A7C4E80A21FF3DE262D7A834A45792CA835672F7C81158175F38F"
+    },
+    {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v3/submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V3.log",
+      "bytes": 492,
+      "sha256": "3B4E984DBBF19B75F3113F3C71F7CF2926F6FF88949FD19A3B6063C15E57C9E0"
+    }
+  ],
+  "harvested_file_count": 100
+}
