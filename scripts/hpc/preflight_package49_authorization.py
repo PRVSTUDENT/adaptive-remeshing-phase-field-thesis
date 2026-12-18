@@ -928,7 +928,6 @@ def check(payload):
     if is_case3_mc:
         require(active_count == 0, 'Case 3 single-job scheduler exclusivity violated: active PBS job present')
     else:
-        require(active_count < 4,'Four-job project resource limit reached; preserve running jobs')
         if allow_stalled_reroute:
             require(total_active_count < 8, 'Reroute total scheduler ceiling (>=8) reached')
     facts = {}

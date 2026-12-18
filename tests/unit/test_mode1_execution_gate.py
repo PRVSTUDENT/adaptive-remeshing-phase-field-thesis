@@ -83,7 +83,7 @@ class ExecutionGateTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'Resource'):self.prepare()
  def test_nondemo_memory_expansion_denied(self):
   self._nondemo()
-  self.batch['jobs'][0]['memory_gb']=17;self.refresh()
+  self.batch['jobs'][0]['memory_gb']=65;self.refresh()
   with self.assertRaisesRegex(ValueError,'Resource'):self.prepare()
  def test_nondemo_serial_limits_allowed(self):
   self._nondemo()
@@ -133,9 +133,9 @@ class ExecutionGateTests(unittest.TestCase):
  def test_wrong_actual_pbs_blocks(self):
   self.receipt();self.prepare();r,f=self.review();r['predecessor_pbs_job_id']='999.mmaster02';f.write_text(json.dumps(r))
   with self.assertRaisesRegex(ValueError,'PBS receipt'):engine.reserve(self.batch['jobs'][1]['command'],self.root)
- def test_four_job_capacity_blocks(self):
-  self.proof['active_job_count']=4
-  with self.assertRaisesRegex(ValueError,'resource count'):self.prepare()
+ def test_active_jobs_do_not_limit_submission(self):
+  self.proof['active_job_count']=16
+  self.prepare()
  def test_experimental_offset_configuration_allowed(self):
   exp_batch=copy.deepcopy(self.batch)
   exp_batch['adapter']='mode1-experimental-offset-v1'

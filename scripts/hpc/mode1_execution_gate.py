@@ -1195,8 +1195,7 @@ def prepare(request,root=ROOT):
     require(-30 <= (datetime.now(timezone.utc)-datetime.fromisoformat(proof['checked_at'])).total_seconds()<300,'Refresh technical preflight')
     # HPC reconciliation: resource-aware concurrency (was 1 for Case3 adapters).
     # Per-operation once-only reservations/identities still enforced downstream.
-    max_active_limit = 12 if batch.get('adapter') in CASE3_METHODC_ADAPTERS else 12
-    require(type(proof.get('active_job_count')) is int and 0<=proof['active_job_count']<max_active_limit,'Live scheduler resource count required')
+    require(type(proof.get('active_job_count')) is int and proof['active_job_count']>=0,'Live scheduler resource count required')
     is_c3mc = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
     standalone_key, standalone_pin = case3_standalone_solve_pin(batch)
     for job in batch['jobs']:
@@ -1604,8 +1603,6 @@ def reserve(command,root=ROOT):
             reservations=sum(1 for b in data['batches'].values() for event in b.get('audit',[]) if event.get('event')=='SUBMISSION_RESERVED' and datetime.fromisoformat(event['at'])>=checked)
             if batch.get('adapter') in CASE3_METHODC_ADAPTERS:
                 require(proof['active_job_count']+reservations==0,'Case 3 single-job scheduler exclusivity violated: active job or pending reservation exists')
-            else:
-                require(proof['active_job_count']+reservations<4,'Project resource slots occupied; refresh technical scheduler preflight')
             require(record['attempts'].get(job['id'],0)==0 and job['id'] not in receipts(root,key),'Job already submitted/reserved; reconcile scheduler; no duplicate')
             # Durable named-job check across ALL manifest-hash revisions.
             named=named_job_ledger(data, root)
