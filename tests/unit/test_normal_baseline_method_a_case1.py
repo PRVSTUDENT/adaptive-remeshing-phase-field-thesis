@@ -31,7 +31,7 @@ def test_parallel_exception_is_exact_in_both_checks():
         spec=importlib.util.spec_from_file_location('method_a_'+name,ROOT/'scripts/hpc'/f'{name}.py')
         mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); modules.append(mod)
     gate,preflight=modules
-    for cid in ('NORMAL_BASELINE_R3_METHODA1_DC_V1','NORMAL_BASELINE_R3_METHODA1_SOLVE_V1'):
+    for cid in (f'NORMAL_BASELINE_R3_METHODA{case}_{stage}_V1' for case in (1,2,3,4) for stage in ('DC','SOLVE')):
         assert gate.method_a_parallel_approved({'adapter':gate.G0_EXP5_ADAPTER,'g0_qualification_contract':cid})
         assert preflight.method_a_parallel_approved(preflight.G0_EXP5_ADAPTER,cid)
         assert not gate.method_a_parallel_approved({'adapter':'unrelated','g0_qualification_contract':cid})

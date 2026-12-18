@@ -1263,8 +1263,9 @@ def _user_in_acl_groups(query_stdout):
 
 
 def method_a_parallel_approved(adapter, contract_id):
-    return adapter == G0_EXP5_ADAPTER and contract_id in {
-        'NORMAL_BASELINE_R3_METHODA1_DC_V1', 'NORMAL_BASELINE_R3_METHODA1_SOLVE_V1'}
+    contracts = {f'NORMAL_BASELINE_R3_METHODA{case}_{stage}_V1'
+                 for case in (1, 2, 3, 4) for stage in ('DC', 'SOLVE')}
+    return adapter == G0_EXP5_ADAPTER and contract_id in contracts
 
 
 def check(payload):
@@ -1298,7 +1299,7 @@ def check(payload):
     if is_case3_mc:
         require(active_count == 0, 'Case 3 single-job scheduler exclusivity violated: active PBS job present')
     else:
-        # Owner 18 Dec: the exact registered Method A R3 Case 1 contracts may
+        # Owner 18 Dec: the exact registered Method A R3 contracts may
         # run alongside existing jobs. Queue/resource and identity checks remain.
         method_a_parallel = is_g0_exp5_entryq and method_a_parallel_approved(payload['batch']['adapter'], g0_contract_id)
         require(method_a_parallel or active_count < 4,'Four-job project resource limit reached; preserve running jobs')

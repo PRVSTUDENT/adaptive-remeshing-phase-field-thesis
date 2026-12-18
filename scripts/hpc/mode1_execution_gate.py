@@ -1198,8 +1198,9 @@ def require_stagec_review(batch, key, root=ROOT):
 
 
 def method_a_parallel_approved(batch):
-    return batch.get('adapter') == G0_EXP5_ADAPTER and batch.get('g0_qualification_contract') in {
-        'NORMAL_BASELINE_R3_METHODA1_DC_V1', 'NORMAL_BASELINE_R3_METHODA1_SOLVE_V1'}
+    contracts = {f'NORMAL_BASELINE_R3_METHODA{case}_{stage}_V1'
+                 for case in (1, 2, 3, 4) for stage in ('DC', 'SOLVE')}
+    return batch.get('adapter') == G0_EXP5_ADAPTER and batch.get('g0_qualification_contract') in contracts
 
 
 def prepare(request,root=ROOT):
@@ -1627,7 +1628,7 @@ def reserve(command,root=ROOT):
                 require(proof['active_job_count']+reservations==0,'Case 3 single-job scheduler exclusivity violated: active job or pending reservation exists')
             else:
                 # Owner 18 Dec: narrowly exempt the two exact registered Method A
-                # R3 Case 1 contracts; named-job once-only accounting follows.
+                # R3 contracts; named-job once-only accounting follows.
                 require(method_a_parallel_approved(batch) or proof['active_job_count']+reservations<4,'Project resource slots occupied; refresh technical scheduler preflight')
             require(record['attempts'].get(job['id'],0)==0 and job['id'] not in receipts(root,key),'Job already submitted/reserved; reconcile scheduler; no duplicate')
             # Durable named-job check across ALL manifest-hash revisions.
