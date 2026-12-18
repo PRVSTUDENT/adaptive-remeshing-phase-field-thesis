@@ -52,7 +52,15 @@ One PBS allocation (1 CPU serial) runs the entire loop with **no agent between c
      (Hold inc 1 / Hold end / Step-2 end RF2/E_el/E_fr jumps vs donor, min `dd`/`dh` healing counts,
      tip rule per case, hole detection/untouched check);
    - **hold gate**: `|RF2 hold-end jump| <= 5.0 %`, `d_healing_count == 0`, `h_healing_count == 0`,
-     expected holes detected & untouched; non-convergence/exit≠0/missing outputs rejected on the same path;
+     expected holes detected & untouched; missing hole evidence for a with-holes case is rejected fail-closed
+     (`MISSING_HOLE_UNTOUCHED_EVIDENCE`) except a declared `--mode replay` recorded-metric-limited exemption
+     (the recorded Case 2 metrics JSON has no hole field; replay records `holes_status_source =
+     NOT_PRESENT_IN_RECORDED_METRICS_JSON`, real mode always computes hole clearance on the receiver mesh);
+     solver non-convergence (`exit!=0`/STA incomplete/missing outputs) is `REJECTED_NONCONVERGENCE`, and
+     post-processing failures (ODB extraction/measurement/state load after a completed solve) are classified
+     separately as `REJECTED_POSTPROCESS_FAILED` with `failure_phase`/`failure_reason`; both follow the same
+     rollback path. Case 3 real-mode execution is fail-closed (`REAL_EXECUTION_BLOCKED:case3:...`) until
+     pin-hole BC/deck parameterization is implemented;
    - **accept**: update peak RF2, accept state as next donor; if `RF2_end <= 5 % × peak` → `COMPLETED_SEVERANCE`;
      if accepted cycles reach `max_cycles` → `STOPPED_MAX_CYCLES`; otherwise advance cycle, reset halving.
    - **reject (ROLLBACK-ON-GATE-BREACH)**: donor unchanged (previous accepted state), preserve rejected attempt
@@ -71,7 +79,13 @@ One PBS allocation (1 CPU serial) runs the entire loop with **no agent between c
    `run_summary.json`, `manifest.json` (file hashes).
 5. **CLI**: `run --mode {dry-run,replay,real} --config/--case --run-dir [--resume]`,
    `emit-pbs-template` (writes an offline PBS launcher template with dual-channel notification directives and
-   `module load gcc/11.4.0 intel/2024.2.0 abaqus/2023 python/gcc/11.4.0/3.11.7`; never submits).
+   `module load gcc/11.4.0 intel/2024.2.0 abaqus/2023 python/gcc/11.4.0/3.11.7`; never submits). The template
+   invokes the driver from a `BUNDLE_ROOT` that **preserves repository-relative paths** (default
+   `RUN_DIR/bundle`), because existing cycle modules and configs resolve imports/decks/UEL relative to their
+   own repository depth (`THIS_DIR.parents[2]`); `bundle_source_manifest` lists every source/UEL/coarse-deck
+   file to stage under `BUNDLE_ROOT`, and `job_notifications.sh` goes in `RUN_DIR`.
+   Determinism boundary: dry-run/replay use `DeterministicClock` and are byte-identical across fresh runs;
+   real mode records genuine UTC/monotonic walltimes while keeping the same log-event order and seq format.
 6. **Backends**: `AbaqusBackend` (real, lazy import); `ReplaySolverBackend` (Case 2 recorded per-cycle metrics);
    `MockSolverBackend` (scripted unit-test responses); `DryRunBackend` (deterministic synthetic 3-cycle
    severance exercise, no Abaqus; non-physical).
@@ -86,19 +100,21 @@ One PBS allocation (1 CPU serial) runs the entire loop with **no agent between c
 |---|---|---|---|---|---|---|---|
 | case1 | 0.0075 | ratio_cavity_base 1.25 (max power 1), ahead band | 0.0003 | 60 | `P0_case1_c00_exp5_r2_donor_v7_entryq/.../PK_C1_C00_EXP5R2_DONOR_V7.inp` | max_d ≥ 0.37 (1429623 Inc 288) | configured; validate after Case 2 |
 | case2 | 0.0075 | ratio_cavity_base 1.25^min(cycle,3), wake+tip corridor x≤0.635, hole clearance 0.01 | 0.0003 | 60 | `P1_case2_c00_exp5_r2_donor_v4_entryq/.../PK_C2_C00_EXP5R2_DONOR_V4.inp` | max_d ≥ 0.30 (1429595 Inc 190) | primary known-answer validation |
-| case3 | 0.285 | ratio_cavity_base 1.25 (provisional) | 0.3625 | 100 | `290_method_c_case3/PK_METHOD_C_CASE3_COARSE_JOB1.inp` | last_frame (pending strategy) | **config only** — pin-hole BC deck parameterization pending; validate LAST |
+| case3 | 0.285 | ratio_cavity_base 1.25 (provisional) | 0.3625 | 100 | `290_method_c_case3/PK_METHOD_C_CASE3_COARSE_JOB1.inp` | last_frame (pending strategy) | **config only + real-mode fail-closed** (`REAL_EXECUTION_BLOCKED:case3`) pending pin-hole BC deck parameterization; validate LAST |
 | case4 | 0.0080 | red_green_current (F1852 marker, d_elem<0.60, top-150 ZZ, area>4e-5, arc snapback) | 0.0004 | 40 | `P2_case4_exp5_r2_seven_hole_v7c_entryq/.../PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C.inp` | max_d ≥ 0.30 (1429962 Inc 733) | configured; parallel with Case 1 after Case 2 |
 
 ## 4. Test and offline verification evidence
 
-- **New tests**: `22 passed in 9.84s` (test_autonomous_driver_v1.py + test_autonomous_driver_abaqus_offline.py).
-  Covered: config pin/fail-closed validation; gate classification on all 8 recorded Case 2 cycles; full replay
-  loop; deterministic logging (two fresh runs byte-identical); max-3-halving rollback + preserved rejected
-  attempts; retry-accept + advance reset; non-convergence rollback; checkpoint/resume interrupted attempt and
-  terminal no-op; fail-closed changed-config resume; dry-run CLI artifacts + manifest; replay CLI;
-  offline PBS template (no qsub); contract byte-parity; obstacle byte-parity; pinned UEL/frozen hashes;
-  causal cutoff rules; synthetic-state prepare paths for Cases 1/2/4; synthetic measurement wrapper
-  (incl. healing detection).
+- **New tests**: `23 passed in 11.54s` (test_autonomous_driver_v1.py + test_autonomous_driver_abaqus_offline.py)
+  after incorporating the free-auditor findings and the PBS bundle-root staging fix.
+  Covered: config pin/fail-closed validation; gate classification on all 8 recorded Case 2 cycles; strict
+  missing-hole-evidence rejection + explicit replay exemption; post-process failure status/reason separation;
+  full replay loop; deterministic logging (two fresh runs byte-identical); max-3-halving rollback + preserved
+  rejected attempts; retry-accept + advance reset; non-convergence rollback; Case 3 real-mode fail-closed;
+  checkpoint/resume interrupted attempt and terminal no-op; fail-closed changed-config resume; dry-run CLI
+  artifacts + manifest; replay CLI; offline PBS template (no qsub; bundle-root layout); contract byte-parity;
+  obstacle byte-parity; pinned UEL/frozen hashes; causal cutoff rules; synthetic-state prepare paths for
+  Cases 1/2/4; synthetic measurement wrapper (incl. healing detection).
 - **Case 2 replay vs recorded metrics** (`C2_R125_NOLS_CYCLE_METRICS.json`): `COMPLETED_SEVERANCE`,
   7 accepted cycles, 1 rejected attempt. Recorded `C06` (`-12.1389 %` hold RF2, `d_healing_count=1`) is
   classified `REJECTED_GATE_BREACH` (reasons `RF2_HOLD_JUMP_-12.1389PCT_OUTSIDE_PM5PCT;DAMAGE_HEALING_COUNT_1`);
@@ -115,24 +131,53 @@ One PBS allocation (1 CPU serial) runs the entire loop with **no agent between c
     holes untouched: Case 2 (3018 el, 1/1 hole), Case 4 (3275 el, 7/7 holes), Case 1 (2980 el, 0 holes);
   - `bundle_source_manifest` all-present for all four configs (lists every Python source + UEL + coarse deck
     + notification script to stage for the single PBS job).
-- **Full existing suite**: 90 passed / 1 failed earlier and 89 passed / 2 failed on a second run — both
-  failures are pre-existing/unrelated environment issues in this clean worktree:
-  1. `test_exp_v5_r2_candidate.py::test_exp_v5_r2_fortran_minimal_diff_physics_abi_and_gfortran` needs
-     `models/pandey_kumar_mode1/155_c5_candidate_mesh/f42_mixed_uel.for`, an untracked fixture present only in
-     the original worktree, absent from this fresh worktree;
-  2. `test_entryq_reroute_candidate.py::EntryqRerouteCandidateTests::test_08_ps1_ast_syntax_valid` hit a
-     transient Windows `OSError: [WinError 6] The handle is invalid` spawning PowerShell (passed in the first
-     full run; no live/candidate PS1 file was modified by this build).
-  None of the 22 new tests failed in any run.
+- **Full existing suite**: latest run **91 passed / 1 failed / 18 deselected in 53.29 s**; the sole failure is
+  the pre-existing/unrelated missing-fixture test `test_exp_v5_r2_candidate.py::test_exp_v5_r2_fortran_minimal_diff_physics_abi_and_gfortran`
+  (`models/pandey_kumar_mode1/155_c5_candidate_mesh/f42_mixed_uel.for` is an untracked fixture present only in
+  the original worktree, absent from this fresh worktree). An earlier run also saw a transient Windows
+  `OSError: [WinError 6] The handle is invalid` spawning PowerShell in
+  `test_entryq_reroute_candidate.py::test_08_ps1_ast_syntax_valid` (passed in the first and latest runs; no
+  live/candidate PS1 file was modified by this build).
+- **Free-auditor independent verification** (`free-auditor`, `stealth/glyph-cluster:free`, read-only, 19 turns /
+  52 tool uses, ~7.8 min): re-ran new tests (`22 passed` at the audited commit before the final audit fixes;
+  0 failed), independently verified both UEL/frozen hashes and `git status`/`diff` scope compliance (no live
+  `scripts/hpc` edits, no frozen UEL edits, no existing cycle-code edits). Audit findings and resolutions:
+  1. **Case 3 real-mode not fail-closed (High)** — fixed: `AutonomousDriver` now raises
+     `REAL_EXECUTION_BLOCKED:case3:CASE3_PINHOLE_BC_DECK_PARAMETERIZATION_PENDING` in `mode=real`; covered by
+     `test_14`.
+  2. **Missing hole-untouched evidence silently accepted (High)** — fixed: gate rejects missing hole evidence
+     with `MISSING_HOLE_UNTOUCHED_EVIDENCE` in real/dry/mock modes; only `mode=replay` passes an explicit
+     recorded-metric-limited exemption (`allow_missing_hole_evidence=True`) with status source recorded as
+     `NOT_PRESENT_IN_RECORDED_METRICS_JSON`; strict behavior covered in `test_03`.
+  3. **Post-processing failure conflated with solver non-convergence (Medium)** — fixed: backend returns
+     `solver_status=POSTPROCESS_FAILED` with `failure_phase` (`ODB_EXTRACTION`/`MEASUREMENT`/`STATE_LOAD`) and
+     `failure_reason`; gate emits `REJECTED_POSTPROCESS_FAILED` and separate cost counter; covered by `test_03`
+     and `test_14`; coarse-donor postprocess failures likewise separated.
+  4. **ODB extraction preflight (Medium)** — added explicit `ODB_MISSING:<job>.odb` fail-closed check before
+     `abaqus python` extraction; remaining cluster Abaqus/ODB environment assumptions documented below.
+  5. **Deterministic logging claim boundary (Medium)** — documented: byte-identical determinism verified for
+     dry-run/replay; real mode uses real walltime/UTC with the same deterministic event order/seq format.
+  6. **PBS template environment-specifics (Low)** — defaults retained (project cluster queue/e-mail/module
+     names) and marked as offline template; runtime module availability must be confirmed at PBS qualification.
+  7. **Evidence untracked at audit snapshot (Low)** — resolved by committing the evidence artifacts in this
+     branch (commit `1e8e40b9e`); audit itself ran before that commit became visible in its worktree view.
+  8. **Pre-existing missing-fixture test failure (Low)** — unrelated to this build; recorded below.
+  A separate coordinator check also fixed the PBS launcher to invoke the driver from a repository-layout-
+  preserving `BUNDLE_ROOT` so existing module `REPO_ROOT` resolution/imports/deck-relative paths work on the
+  compute node.
 
 ## 5. Free subagent usage (reported per handoff)
 
 - `free-explorer` (`stealth/crux-alpha:free`): one read-only exploration for the existing cycle-code interface
   map; it ran 17 turns / 45 tool uses and terminated early with an error, returning **no usable final summary**.
   Its work was not relied upon; the coordinator verified all interfaces directly.
-- `free-auditor` (`stealth/glyph-cluster:free`): launched read-only independent audit of the new driver,
-  tests, hashes, git status and requirement compliance. (Result appended in the handoff/coordination record
-  once delivered; coordinator validates any findings before closure.)
+- `free-auditor` (`stealth/glyph-cluster:free`): completed read-only independent audit (19 turns, 52 tool uses):
+  re-ran new tests (`22 passed`, 0 failed at the audited pre-fix commit), verified UEL/frozen hashes and git
+  diff scope (only `ACTIVE_SESSION.json` modified; no `scripts/hpc`/frozen-UEL/cycle-code edits), and returned
+  an audit opinion: **PASS for offline/replay/dry-run build scope; REJECT for ready-for-real-run** pending
+  Case 3 real-mode guard, missing-hole-evidence gate strictness, and post-processing failure separation. All
+  three blocking/major findings (plus ODB preflight and determinism-boundary documentation) were addressed in
+  the final commit and re-tested; findings/resolutions are listed in section 4.
 - `free-worker` (`reflection/beam-contributor:free`): not used — no disjoint implementation file remained;
   coordinator is sole writer for shared driver/config/test files.
 
@@ -142,31 +187,44 @@ One PBS allocation (1 CPU serial) runs the entire loop with **no agent between c
    `measure_attempt` against authentic Abaqus ODB/DAT are unexercised offline. Deck/contract/obstacle byte
    parity, state loader formulas, adaptive receiver generation, and a synthetic `measure_attempt` fixture
    were verified; authentic end-to-end qualification is the next approved step.
-2. **Case 3** is config-only: the current cycle deck writer implements top-displacement Mode-I BCs
-   (`N_TOP/N_BOTTOM/N_PIN/N_RP`). Case 3 (pin-hole pull, 65×120 mm, three voids) needs BC/deck
-   parameterization and a coarse donor package before real execution; per validation order it is LAST.
+2. **Case 3** is config-only and real-mode fail-closed: the current cycle deck writer implements
+   top-displacement Mode-I BCs (`N_TOP/N_BOTTOM/N_PIN/N_RP`) and `AutonomousDriver` rejects `mode=real` for
+   Case 3 until pin-hole pull BCs, a coarse donor package and config parameterization exist; per validation
+   order it is LAST.
 3. **Cluster Python environment**: existing cycle modules import `numpy`, `scipy`, `matplotlib` (matplotlib at
    `pilot` import time). The staged bundle manifest covers repo Python files/UEL/deck; the PBS
    `module load python/gcc/11.4.0/3.11.7` environment must provide those packages or the bundle must add them.
 4. **Replay hole field**: `C2_R125_NOLS_CYCLE_METRICS.json` does not contain an explicit hole-untouched field;
-   replay records `holes_status_source = NOT_PRESENT_IN_RECORDED_METRICS_JSON` and does not fabricate a
-   True/False value; the real backend always computes hole detection/untouched on the receiver mesh.
+   `--mode replay` uses the declared recorded-metric-limited exemption and records
+   `holes_status_source = NOT_PRESENT_IN_RECORDED_METRICS_JSON` instead of fabricating a value; **real/dry/mock
+   modes are strict** and reject missing hole evidence (`MISSING_HOLE_UNTOUCHED_EVIDENCE`); the real backend
+   always computes hole detection/untouched on the receiver mesh.
 5. **Recorded loop parity**: Case 2 recorded cycles were built by manual per-cycle scripts; the driver uses a
    generalizable adaptive corridor (`max_d`-driven) and `1.25^min(cycle,3)` from base M0, so the single-job
    Case 2 validation is expected to match the recorded **gate/decision/severance behavior and metric magnitude**,
    not necessarily identical element counts per cycle. Any discrepancy will be reported, not tuned silently.
+6. **Post-processing failures**: extraction/measurement/state-load failures after a completed Abaqus solve are
+   classified `REJECTED_POSTPROCESS_FAILED` with `failure_phase`/`failure_reason` and roll back via the same
+   halving path (preserving solver evidence). Broad exception capture in the real backend is fail-closed by
+   design so a parse/programming failure cannot masquerade as a successful cycle; reviewers may prefer
+   narrower exception classes once authenticated outputs exist.
+7. **Determinism boundary**: byte-identical logs/artifacts are verified for dry-run and replay with
+   `DeterministicClock`; real mode records real UTC/wall times (same event order/seq format, not byte-identical
+   across runs). PBS template defaults (email/queue/modules) are project-cluster specific and must be
+   re-validated when the validation job is staged.
 
 ## 7. Post-review PBS validation plan (NOT STARTED — 0 PBS now)
 
 Stop-and-review boundary: **no PBS submission occurs until independent review approves the next stage.**
 
 1. **Case 2 single-job known-answer validation**: stage the source bundle from `bundle_source_manifest`
-   + configs + coarse donor deck/UEL + `job_notifications.sh`; emit PBS via `emit-pbs-template` (1 CPU,
-   16 GB, dual-channel notifications, `entryq`); run `autonomous_driver_v1.py run --mode real --resume` in
-   one allocation (no per-cycle qsub). Acceptance: coarse donor cutoff found; conforming receiver 0 ties;
-   hold gate/rollback behaves per protocol; full-history/cost/log/checkpoint artifacts produced; terminal
-   state compared quantitatively to recorded Case 2 cycle metrics (including C06-style gate breach handling
-   and final severance behaviour). Resume verified by a checkpointed restart test.
+   (preserving repo-relative paths under `BUNDLE_ROOT`; e.g. `<run_dir>/bundle`) + `job_notifications.sh` in
+   `RUN_DIR`; emit PBS via `emit-pbs-template` (1 CPU, 16 GB, dual-channel notifications, `entryq`); run
+   `autonomous_driver_v1.py run --mode real --resume` in one allocation (no per-cycle qsub). Acceptance: coarse
+   donor cutoff found; conforming receiver 0 ties; hold gate/rollback behaves per protocol; full-history/cost/
+   log/checkpoint artifacts produced; terminal state compared quantitatively to recorded Case 2 cycle metrics
+   (including C06-style gate breach handling and final severance behaviour). Resume verified by a checkpointed
+   restart test.
 2. **Cases 1 + 4 in parallel** single-job runs (independent arrays/jobs), each with its own config/bundle and
    same artifact audit.
 3. **Case 3 last**, after parameterizing pin-hole BCs/coarse donor and config review.

@@ -119,7 +119,9 @@ class TestAutonomousDriverCore(unittest.TestCase):
         self.assertEqual(len(backend.cycles), 8)
         for idx, rec in enumerate(backend.cycles):
             metrics = backend._record_to_metrics(rec, idx)
-            decision = drv.evaluate_gate(cfg, metrics, donor)
+            # recorded metrics JSON lacks an explicit hole field; replay mode uses the declared
+            # recorded-metric-limited exemption. Real mode is strict (checked below).
+            decision = drv.evaluate_gate(cfg, metrics, donor, allow_missing_hole_evidence=True)
             self.assertEqual(metrics["rf2_hold_end_jump_pct"], rec["rf2_hold_end_jump_pct"])
             self.assertEqual(metrics["d_healing_count"], rec["d_healing_count"])
             self.assertEqual(metrics["u2_start_mm"], rec["u2_start_mm"])
@@ -139,8 +141,21 @@ class TestAutonomousDriverCore(unittest.TestCase):
                 self.assertEqual(rec["h_healing_count"], 0)
             donor = {"rf2_kN": rec["rf2_end_kN"]}
 
+        # strict (real-mode default): missing hole-untouched evidence for a with-holes case fails closed
+        good_rec = backend._record_to_metrics(backend.cycles[0], 0)
+        strict_missing = drv.evaluate_gate(cfg, good_rec, donor)
+        self.assertFalse(strict_missing["accepted"])
+        self.assertIn("MISSING_HOLE_UNTOUCHED_EVIDENCE", ";".join(strict_missing["reasons"]))
+        # post-processing failure is classified separately from solver non-convergence
+        post = dict(good_rec, solver_status="POSTPROCESS_FAILED",
+                    failure_phase="MEASUREMENT", failure_reason="MEASUREMENT_FAILED:test")
+        d_post = drv.evaluate_gate(cfg, post, donor)
+        self.assertFalse(d_post["accepted"])
+        self.assertEqual(d_post["status"], drv.REJECTED_POSTPROCESS_FAILED)
+        self.assertIn("POSTPROCESS_FAILURE:MEASUREMENT:MEASUREMENT_FAILED:test", d_post["reasons"][0])
+
         # non-convergence and hole violation classification (synthetic mutations of a passing record)
-        good = backend._record_to_metrics(backend.cycles[0], 0)
+        good = dict(backend._record_to_metrics(backend.cycles[0], 0), holes_untouched=True, holes_detected=1)
         bad_conv = dict(good, exit_status=1, sta_completed_successfully=False,
                         solver_status="SOLVER_FAILED", missing_outputs=True)
         d_conv = drv.evaluate_gate(cfg, bad_conv, donor)
@@ -527,7 +542,9 @@ class TestAutonomousDriverCore(unittest.TestCase):
     def test_13_emit_pbs_template_offline_only(self) -> None:
         out = self.tmp / "submit_AUTOC2_TEST.pbs"
         rc = drv.main(["emit-pbs-template", "--case", "case2", "--run-dir", "/scratchtemp/pr21vyci/runs/autodrv_c2",
-                       "--job-name", "AUTOC2_TEST", "--walltime", "12:00:00", "--out", str(out)])
+                       "--job-name", "AUTOC2_TEST", "--walltime", "12:00:00",
+                       "--bundle-root", "/scratchtemp/pr21vyci/runs/autodrv_c2/bundle",
+                       "--out", str(out)])
         self.assertEqual(rc, 0)
         txt = out.read_text(encoding="utf-8")
         for needle in (
@@ -535,10 +552,64 @@ class TestAutonomousDriverCore(unittest.TestCase):
             "#PBS -q entryq", "#PBS -m abe", "#PBS -M pr21vyci@mailserver.tu-freiberg.de",
             "job_notifications.sh", "notification_install_terminal_trap", "notify_start",
             "module load gcc/11.4.0 intel/2024.2.0 abaqus/2023", "module load python/gcc/11.4.0/3.11.7",
-            "autonomous_driver_v1.py", "--mode real", "--resume", "AUTOC2_TEST_FINISHED",
+            "BUNDLE_ROOT=\"/scratchtemp/pr21vyci/runs/autodrv_c2/bundle\"",
+            "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py",
+            "autonomous_driver_configs/case2.json",
+            "--mode real", "--repo-root \"${BUNDLE_ROOT}\"", "--resume", "AUTOC2_TEST_FINISHED",
         ):
             self.assertIn(needle, txt)
         self.assertNotIn("qsub ", txt.split("# Generated OFFLINE", 1)[1])
+        # default bundle root falls back to RUN_DIR/bundle
+        txt_default = drv.emit_pbs_template("case4", "/scratch/r", "J")  # type: ignore[arg-type]
+        self.assertIn('BUNDLE_ROOT="/scratch/r/bundle"', txt_default)
+        self.assertIn("autonomous_driver_configs/case4.json", txt_default)
+
+    # ---- 11: Case 3 real-mode fail-closed + postprocess failure classification/rollback
+    def test_14_case3_real_mode_blocked_and_postprocess_rollback(self) -> None:
+        cfg3 = drv.load_case_config(case_id="case3")
+        clock = drv.DeterministicClock()
+        backend3 = drv.MockSolverBackend(cfg3, [], clock=clock)
+        with self.assertRaises(ValueError) as ctx:
+            drv.AutonomousDriver(cfg3, self.tmp / "c3_real_block", backend3, clock=clock, mode="real")
+        self.assertIn("REAL_EXECUTION_BLOCKED:case3", str(ctx.exception))
+        # non-real modes remain usable for config/test tooling
+        cfg3_dry = json.loads(json.dumps({k: v for k, v in cfg3.items() if not k.startswith("_")}))
+        cfg3_dry["cycle"]["max_cycles"] = 1
+        b3dry = drv.MockSolverBackend(cfg3_dry, [{"metrics": {"rf2_hold_end_jump_pct": -0.2}}], clock=clock)
+        d3dry = drv.AutonomousDriver(cfg3_dry, self.tmp / "c3_dry", b3dry, clock=clock, mode="dry-run")
+        self.assertEqual(d3dry.run(resume=False)["status"], drv.STATUS_STOPPED_MAX_CYCLES)
+
+        # post-processing failure -> REJECTED_POSTPROCESS_FAILED -> same rollback path -> retry accepted
+        cfg = self._cfg_with_max_cycles(1)
+        script = [
+            {"metrics": {"solver_status": "POSTPROCESS_FAILED", "failure_phase": "MEASUREMENT",
+                         "failure_reason": "MEASUREMENT_FAILED:test", "missing_outputs": True,
+                         "exit_status": 0, "sta_completed_successfully": True},
+             "solver_wall_sec": 3.0},
+            {"metrics": {"rf2_hold_end_jump_pct": -0.15, "rf2_end_kN": 0.600,
+                         "u2_end_mm": 0.005651}, "solver_wall_sec": 9.0},
+        ]
+        backend = drv.MockSolverBackend(cfg, script, clock=clock)
+        out = self.tmp / "postprocess"
+        driver = drv.AutonomousDriver(cfg, out, backend, clock=clock, mode="dry-run")
+        summary = driver.run(resume=False)
+        self.assertEqual(summary["status"], drv.STATUS_STOPPED_MAX_CYCLES)
+        rows = [r for r in driver.history if r["kind"] == "CYCLE_ATTEMPT"]
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["status"], drv.REJECTED_POSTPROCESS_FAILED)
+        self.assertEqual(rows[0]["failure_phase"], "MEASUREMENT")
+        self.assertIn("POSTPROCESS_FAILURE:MEASUREMENT:MEASUREMENT_FAILED:test", rows[0]["rejection_reason"])
+        self.assertFalse(rows[0]["accepted"])
+        self.assertEqual(rows[1]["status"], drv.ACCEPTED_STATUS)
+        self.assertEqual(rows[1]["halving_level"], 1)
+        self.assertAlmostEqual(rows[1]["advance_mm"], 0.00015, places=12)
+        self.assertEqual(rows[1]["retry_of_attempt_id"], rows[0]["attempt_id"])
+        cost = json.loads((out / "cost_accounting.json").read_text(encoding="utf-8"))
+        self.assertEqual(cost["totals"]["rejected_postprocess_failed_count"], 1)
+        self.assertEqual(cost["totals"]["rejected_nonconvergence_count"], 0)
+        self.assertEqual(cost["totals"]["rejected_gate_breach_count"], 0)
+        self.assertEqual(cost["totals"]["rejected_attempts_count"], 1)
+        self.assertAlmostEqual(cost["totals"]["rejected_solver_wall_sec"], 3.0, places=3)
 
 
 if __name__ == "__main__":

@@ -952,7 +952,10 @@ class AbaqusBackend:
 
     def _default_extract_odb(self, adir: Path, job: str, cfg: Dict[str, Any]) -> Path:
         exe = str(cfg["solver"].get("abaqus_executable", "abaqus"))
-        odb_path = (adir / f"{job}.odb").as_posix()
+        odb_file = adir / f"{job}.odb"
+        if not odb_file.is_file():
+            raise RuntimeError(f"ODB_MISSING:{odb_file.name}")
+        odb_path = odb_file.as_posix()
         out_path = (adir / "odb_extract.json.gz").as_posix()
         script = adir / f"_extract_odb_{job}.py"
         code = (
@@ -1065,25 +1068,26 @@ class AbaqusBackend:
         sta_ok = self._sta_completed(adir, job)
         solver_wall = float(solver.get("wall_sec", 0.0))
 
-        def _fail(reason: str) -> Dict[str, Any]:
+        def _fail(reason: str, failure_phase: str) -> Dict[str, Any]:
+            status = "SOLVER_FAILED" if failure_phase == "SOLVER" else "POSTPROCESS_FAILED"
             metrics = {
-                "solver_status": "SOLVER_FAILED", "failure_reason": reason,
+                "solver_status": status, "failure_phase": failure_phase, "failure_reason": reason,
                 "exit_status": int(solver.get("returncode", -1)),
                 "sta_completed_successfully": bool(sta_ok),
                 "label": job, "pbs_walltime": _hms_string(solver_wall),
             }
-            return {"attempt_id": "coarse_donor", "solver_status": "SOLVER_FAILED",
+            return {"attempt_id": "coarse_donor", "solver_status": status,
                     "metrics": metrics, "state": None, "solver_wall_sec": solver_wall,
                     "attempt_dir_rel": attempt_dir_rel}
 
         if int(solver.get("returncode", -1)) != 0 or solver.get("timed_out") or not sta_ok:
             reason = "TIMED_OUT" if solver.get("timed_out") else (
                 "NONZERO_EXIT" if int(solver.get("returncode", -1)) != 0 else "STA_NOT_COMPLETED")
-            return _fail(reason)
+            return _fail(reason, "SOLVER")
         try:
             self.extractor(adir, job, cfg)
         except Exception as exc:  # noqa: BLE001
-            return _fail(f"ODB_EXTRACTION_FAILED:{exc}")
+            return _fail(f"ODB_EXTRACTION_FAILED:{exc}", "ODB_EXTRACTION")
         try:
             dat_incs, odb = read_dat_and_odb(adir, job)
             sel = select_causal_cutoff(dat_incs, odb, cfg)
@@ -1091,7 +1095,7 @@ class AbaqusBackend:
                 adir / deck_name, adir, cfg, step=sel["step"], inc=sel["inc"],
                 source_job_id=job, attempt_id="coarse_donor")
         except Exception as exc:  # noqa: BLE001
-            return _fail(f"COARSE_DONOR_STATE_LOAD_FAILED:{exc}")
+            return _fail(f"COARSE_DONOR_STATE_LOAD_FAILED:{exc}", "STATE_LOAD")
         self._states["coarse_donor"] = st
         self._metas["coarse_donor"] = meta
         inp_rel = f"{attempt_dir_rel}/{deck_name}"
@@ -1256,39 +1260,40 @@ class AbaqusBackend:
         sta_ok = self._sta_completed(adir, job)
         attempt_dir_rel = prep["attempt_dir_rel"]
 
-        def _fail(reason: str) -> Dict[str, Any]:
+        def _fail(reason: str, failure_phase: str) -> Dict[str, Any]:
+            status = "SOLVER_FAILED" if failure_phase == "SOLVER" else "POSTPROCESS_FAILED"
             metrics = {
-                "solver_status": "SOLVER_FAILED", "failure_reason": reason,
+                "solver_status": status, "failure_phase": failure_phase, "failure_reason": reason,
                 "exit_status": int(solver.get("returncode", -1)),
                 "sta_completed_successfully": bool(sta_ok),
                 "label": job, "pbs_walltime": _hms_string(solver_wall),
                 "missing_outputs": True,
             }
-            return {"attempt_id": attempt_id, "solver_status": "SOLVER_FAILED",
+            return {"attempt_id": attempt_id, "solver_status": status,
                     "metrics": metrics, "state": None, "solver_wall_sec": solver_wall,
                     "attempt_dir_rel": attempt_dir_rel}
 
         if int(solver.get("returncode", -1)) != 0 or solver.get("timed_out") or not sta_ok:
             reason = "TIMED_OUT" if solver.get("timed_out") else (
                 "NONZERO_EXIT" if int(solver.get("returncode", -1)) != 0 else "STA_NOT_COMPLETED")
-            return _fail(reason)
+            return _fail(reason, "SOLVER")
         try:
             self.extractor(adir, job, cfg)
         except Exception as exc:  # noqa: BLE001
-            return _fail(f"ODB_EXTRACTION_FAILED:{exc}")
+            return _fail(f"ODB_EXTRACTION_FAILED:{exc}", "ODB_EXTRACTION")
         try:
             metrics = measure_attempt(adir, job, adir / deck_name, cfg, request["donor_state"])
         except Exception as exc:  # noqa: BLE001
-            return _fail(f"MEASUREMENT_FAILED:{exc}")
+            return _fail(f"MEASUREMENT_FAILED:{exc}", "MEASUREMENT")
         if metrics.get("missing_outputs"):
-            return _fail(str(metrics.get("failure_reason", "INCOMPLETE_OUTPUT")))
+            return _fail(str(metrics.get("failure_reason", "INCOMPLETE_OUTPUT")), "MEASUREMENT")
         try:
             tstep = int(metrics["terminal_step"]); tinc = int(metrics["terminal_inc"])
             new_st, new_meta = load_state_from_outputs(
                 adir / deck_name, adir, cfg, step=tstep, inc=tinc,
                 source_job_id=job, attempt_id=attempt_id)
         except Exception as exc:  # noqa: BLE001
-            return _fail(f"STATE_LOAD_FAILED:{exc}")
+            return _fail(f"STATE_LOAD_FAILED:{exc}", "STATE_LOAD")
         self._states[attempt_id] = new_st
         self._metas[attempt_id] = new_meta
         inp_rel = f"{attempt_dir_rel}/{deck_name}"

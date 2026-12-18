@@ -1,4 +1,17 @@
 {
+  "audit_and_fixes": {
+    "auditor_model": "free-auditor (stealth/glyph-cluster:free)",
+    "auditor_verdict_before_fixes": "PASS for offline/replay/dry-run build scope; REJECT for ready-for-real-run (blocking issues below); no scientific approval implied.",
+    "findings_fixed": [
+      "Case 3 real-mode not fail-closed -> AutonomousDriver raises REAL_EXECUTION_BLOCKED:case3 in mode=real; test_14.",
+      "Missing hole-untouched evidence silently accepted -> strict gate rejects MISSING_HOLE_UNTOUCHED_EVIDENCE in real/dry/mock; only --mode replay uses explicit recorded-metric-limited exemption; test_03.",
+      "Post-processing failure conflated with solver non-convergence -> solver_status=POSTPROCESS_FAILED with failure_phase/failure_reason, gate status REJECTED_POSTPROCESS_FAILED, separate cost counter; test_03/test_14; coarse-donor postprocess separated.",
+      "ODB extraction preflight -> explicit ODB_MISSING check added in _default_extract_odb.",
+      "Deterministic logging boundary documented (deterministic clock only dry-run/replay; real uses true UTC/walltime with deterministic event order/seq format).",
+      "PBS launcher staging -> emit-pbs-template now invokes driver from repository-layout-preserving BUNDLE_ROOT (default RUN_DIR/bundle) with --repo-root; test_13.",
+      "Evidence committed in branch (auditor snapshot predated commit); pre-existing missing-fixture failure documented as unrelated."
+    ]
+  },
   "base_commit": "86d100d4c3cfaffa140b7332b497bca71ae8ddf6",
   "branch": "exp/autonomous-driver-v1",
   "case2_replay_validation": {
@@ -12,6 +25,7 @@
       "rejected_attempts_count": 1,
       "rejected_gate_breach_count": 1,
       "rejected_nonconvergence_count": 0,
+      "rejected_postprocess_failed_count": 0,
       "rejected_solver_wall_sec": 436.0,
       "total_driver_wall_min": 0.07,
       "total_driver_wall_sec": 4.5,
@@ -109,6 +123,7 @@
       "rejected_attempts_count": 0,
       "rejected_gate_breach_count": 0,
       "rejected_nonconvergence_count": 0,
+      "rejected_postprocess_failed_count": 0,
       "rejected_solver_wall_sec": 0.0,
       "total_driver_wall_min": 0.03,
       "total_driver_wall_sec": 2.0,
@@ -129,14 +144,14 @@
   },
   "files": [
     {
-      "bytes": 73940,
+      "bytes": 76965,
       "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py",
-      "sha256": "17D7A10E745FF8947C7A02D21D4565CB3BE461419F6A08EC0A545088FB884797"
+      "sha256": "3785A31875014DAF2A16232D194270AB23B93F1ECCB261695EF1E316A3BB98F9"
     },
     {
-      "bytes": 65294,
+      "bytes": 65784,
       "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py",
-      "sha256": "909C0C1E165D76553E927899264DC97109750FF9958B98FBA7A2B61A479E2D69"
+      "sha256": "98C6459B6770B1834E3497D298C2935B8F9A4ED94D8B9FEC4044BDD74C89434C"
     },
     {
       "bytes": 2667,
@@ -159,9 +174,9 @@
       "sha256": "BFCADCDC6FFA997621E9365C0C82259B1F2558371619E2203C1E1554C79533F3"
     },
     {
-      "bytes": 31345,
+      "bytes": 36334,
       "path": "results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_v1.py",
-      "sha256": "A7BD3F2E4BC9A4C47A16B945403541F45BFD358951FB07D399F2B3084F9581C6"
+      "sha256": "EAEF38AC3B6AC5E709850220B17C452F5DBF9EF1D49A2C538BE2A2FA55910875"
     },
     {
       "bytes": 21565,
@@ -169,14 +184,19 @@
       "sha256": "2903AE9796065FE6621D2B5CA476A7A5EBBE210D0E3C8DE45866027D4BA3C60B"
     },
     {
-      "bytes": 257,
-      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/AUTONOMOUS_DRIVER_V1_TEST_RUN_NEW_20261218.txt",
-      "sha256": "4A3E21C45C8E8F948C9EF271E510E37F141BC7C7C4891C366D2A073127677C2F"
+      "bytes": 21772,
+      "path": "results/validation/adaptive_increment_controller_v1/AUTONOMOUS_DRIVER_V1_BUILD_REPORT_20261218.md",
+      "sha256": "17846B67D88B054158890E749F5A6B9D3CAC1DFB8BF7AAFCC11DF72AB80D5751"
     },
     {
-      "bytes": 3554,
+      "bytes": 258,
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/AUTONOMOUS_DRIVER_V1_TEST_RUN_NEW_20261218.txt",
+      "sha256": "3B926595437E083A5E73971FC6BDF26BB13F52897EB82C2E91BCD70FED440182"
+    },
+    {
+      "bytes": 1178,
       "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/AUTONOMOUS_DRIVER_V1_TEST_RUN_FULL_SUITE_20261218.txt",
-      "sha256": "D386273D8ABB67F5BBE5BD993D16A1A194C69CB39E7D7685CFEC0536B635B782"
+      "sha256": "473DD7B5D5520F175F2BC93C0D2B669306D74275E1E10686505983A2879ABC62"
     },
     {
       "bytes": 1456,
@@ -189,9 +209,9 @@
       "sha256": "2D50C50B6C7BA632A92B97572912B9354618E6D5BEF1681F79558EEF4A12D77A"
     },
     {
-      "bytes": 4641,
+      "bytes": 4685,
       "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_replay/cost_accounting.json",
-      "sha256": "9C37F61065EF93CCD0F38ED40043595306D38E217E5B1C53A90CC3E54EE74AAD"
+      "sha256": "129B5543B1E89E1FBF9BD1DA1A24808B74777AB2FCCEC0C4A6579120F6B6E60A"
     },
     {
       "bytes": 10780,
@@ -199,19 +219,19 @@
       "sha256": "F8D4386482B473710702873182AD72CDA37E3A2F2B95CAFD0F488FCB8C4E89CE"
     },
     {
-      "bytes": 6489,
+      "bytes": 6536,
       "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_replay/full_history.csv",
-      "sha256": "4E90890F4D0FDB429AFA0399998296A0B6C8FE5D305BD751247FEAFDF7095A78"
+      "sha256": "9EA2506A08CA09BAB0ABAFA120D0657967A5E9C1114AAFACCA7685EC841A82B9"
     },
     {
-      "bytes": 20954,
+      "bytes": 21485,
       "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_replay/full_history.json",
-      "sha256": "25D877FBEB5AC46260204CD94574E9AB0590D8BD577C42F8002A17147EB4E41F"
+      "sha256": "5B956FA68AA6CAFDC57D3B7B5C40C9F1CE10C52F71C1A53112B64F5EC2B71A87"
     },
     {
       "bytes": 1139,
       "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_replay/manifest.json",
-      "sha256": "13F890DE887EE71B702E5EE7026F1D471FC0FE82C1B4ACA178A614D12A2F166E"
+      "sha256": "3E670848C9A2261820511EC333106DDA5B5A115A1CF7238796125F21F9965B7E"
     },
     {
       "bytes": 767,
@@ -229,9 +249,9 @@
       "sha256": "2B06FAF6FB48B9750078743D657DB6146FC74F5B83B233A8AB44FC3F71D3FEC3"
     },
     {
-      "bytes": 2391,
+      "bytes": 2435,
       "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_dry_run/cost_accounting.json",
-      "sha256": "A12CFBF77837BB8A6DFFF9760D6A0093A36954DFA70279F44CFA54570E7D28A1"
+      "sha256": "78E63D8D7FAAB6677B201EEBFC03DFB04C6A98A4D9B5E0003F9CA64C10B042F1"
     },
     {
       "bytes": 4484,
@@ -239,19 +259,19 @@
       "sha256": "FE3DAE771E09CB331D80929F7CC1522B8045FCB752C3AAC09F089F3340488A3F"
     },
     {
-      "bytes": 2237,
+      "bytes": 2274,
       "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_dry_run/full_history.csv",
-      "sha256": "AFF3AE86B419A31A68B021EB7F118C085968DDEBA90EA3AA6A1DAE5AACE48167"
+      "sha256": "FEB7C1F1C28EE9BA515055B7844778CA91CA1F6C70F31A085260729DF92AADC0"
     },
     {
-      "bytes": 8187,
+      "bytes": 8423,
       "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_dry_run/full_history.json",
-      "sha256": "84D80B41A33AB484DA43C6BF847DFC6F31F45663FAC56B5157F4F7FB11C49FEC"
+      "sha256": "41714A9FE7D9FDF480FE85D8C41B5B13002CE757E90194ECEC467560672800C0"
     },
     {
       "bytes": 1138,
       "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_dry_run/manifest.json",
-      "sha256": "5C282559134A1BECBDEB3DA254C25014A027CD06C085FE8261892B2610A83B47"
+      "sha256": "A9A820C47F5B0AF437E1D2DC1AFCFFFD6D1B9647F9018FCE847DDADC17191989"
     },
     {
       "bytes": 756,
@@ -262,7 +282,7 @@
   "master_goal_status": "OPEN",
   "model_usage": {
     "coordinator_sole_writer": "DeepSeek V4.1 Flash (latest)",
-    "free_auditor": "stealth/glyph-cluster:free launched for independent read-only audit of build/tests/hashes; result appended separately when received.",
+    "free_auditor": "stealth/glyph-cluster:free completed read-only audit (19 turns / 52 tool uses): re-ran new tests (22 passed at audited pre-fix commit), verified UEL/frozen hashes and git scope; verdict PASS for offline/replay/dry-run build scope, REJECT for ready-for-real-run pending Case 3 real-mode guard, missing-hole gate strictness, and postprocess failure separation. All high/medium findings fixed and re-tested (23 passed).",
     "free_explorer": "stealth/crux-alpha:free attempted once for read-only cycle-code interface mapping; terminated early with error and no usable final summary.",
     "free_worker": "not used (no disjoint-file implementation task remained; coordinator is sole writer for shared files)."
   },
@@ -292,11 +312,11 @@
   "schema": "AUTONOMOUS_DRIVER_V1_BUILD_EVIDENCE_V1",
   "task_id": "AUTONOMOUS_DRIVER_BUILD_V1",
   "tests": {
-    "full_suite_result": "90 passed, 1 failed, 18 deselected earlier; second run 89 passed, 2 failed, 18 deselected due to transient WinError 6 on pre-existing test_entryq_reroute_candidate::test_08_ps1_ast_syntax_valid (see test run log). Pre-existing unrelated failure: test_exp_v5_r2_candidate::test_exp_v5_r2_fortran_minimal_diff_physics_abi_and_gfortran because untracked fixture models/pandey_kumar_mode1/155_c5_candidate_mesh/f42_mixed_uel.for is absent in this clean worktree (present only in original worktree). Zero failures in the 22 new tests.",
+    "full_suite_result": "91 passed, 1 failed, 18 deselected in 53.29s (latest run after audit fixes; full log in evidence/AUTONOMOUS_DRIVER_V1_TEST_RUN_FULL_SUITE_20261218.txt). Sole failure is pre-existing/unrelated: test_exp_v5_r2_candidate::test_exp_v5_r2_fortran_minimal_diff_physics_abi_and_gfortran requires untracked fixture models/pandey_kumar_mode1/155_c5_candidate_mesh/f42_mixed_uel.for absent in this clean worktree. An earlier run also saw a transient Windows WinError 6 in test_entryq_reroute_candidate::test_08_ps1_ast_syntax_valid (passed in the first and latest runs). Zero failures in the 23 new tests.",
     "new_test_files": [
       "results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_v1.py",
       "results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_abaqus_offline.py"
     ],
-    "new_tests_result": "22 passed in 9.84s (full log in evidence/AUTONOMOUS_DRIVER_V1_TEST_RUN_NEW_20261218.txt)"
+    "new_tests_result": "23 passed in 11.54s (full log in evidence/AUTONOMOUS_DRIVER_V1_TEST_RUN_NEW_20261218.txt)"
   }
 }

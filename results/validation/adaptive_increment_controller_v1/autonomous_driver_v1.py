@@ -80,7 +80,13 @@ TERMINAL_STATUSES = {
 ACCEPTED_STATUS = "ACCEPTED"
 REJECTED_GATE_BREACH = "REJECTED_GATE_BREACH"
 REJECTED_NONCONVERGENCE = "REJECTED_NONCONVERGENCE"
+REJECTED_POSTPROCESS_FAILED = "REJECTED_POSTPROCESS_FAILED"
+REJECTED_STATUSES = (REJECTED_GATE_BREACH, REJECTED_NONCONVERGENCE, REJECTED_POSTPROCESS_FAILED)
 INTERRUPTED_STATUS = "INTERRUPTED"
+# Cases whose real-mode geometry/BC deck parameterization is not yet implemented (fail-closed).
+REAL_BLOCKED_CASE_REASONS = {
+    "case3": "CASE3_PINHOLE_BC_DECK_PARAMETERIZATION_PENDING",
+}
 
 CHECKPOINT_SCHEMA = "AUTONOMOUS_DRIVER_CHECKPOINT_V1"
 HISTORY_SCHEMA = "AUTONOMOUS_DRIVER_FULL_HISTORY_V1"
@@ -102,6 +108,7 @@ CSV_COLUMNS = [
     "nodes_d_ge_0p5", "tip_x_mm", "tip_y_mm", "tip_to_hole_rim_mm",
     "holes_detected", "holes_untouched", "holes_status_source",
     "sta_completed_successfully", "exit_status", "solver_status",
+    "failure_phase", "failure_reason",
     "peak_rf2_kN", "rf2_pct_of_peak", "severance_reached",
     "solver_wall_sec", "driver_wall_sec", "cumulative_solver_wall_sec",
     "pbs_walltime", "replay_record_index", "source_inp", "source_ev_dir",
@@ -300,17 +307,26 @@ class DriverLogger:
 
 
 # ---- Gate evaluation (PROTOCOL_ROLLBACK_ON_GATE_BREACH_20261217, unchanged) ------
-def evaluate_gate(cfg: Dict[str, Any], metrics: Dict[str, Any], donor_state: Dict[str, Any]) -> Dict[str, Any]:
+def evaluate_gate(cfg: Dict[str, Any], metrics: Dict[str, Any], donor_state: Dict[str, Any],
+                  *, allow_missing_hole_evidence: bool = False) -> Dict[str, Any]:
     """Pure gate decision. Never mutates inputs.
 
-    Rule: |RF2 hold jump vs donor| <= 5%, d/h healing == 0 (plus expected holes
-    untouched where recorded); solver non-convergence follows the same rollback path.
-    Returns {"accepted": bool, "status": ..., "reasons": [...]}.
+    Rule: |RF2 hold jump vs donor| <= 5%, d/h healing == 0, expected holes untouched.
+    Solver non-convergence and post-processing failures follow the same rollback path.
+    Hole evidence is fail-closed: for cases expecting holes, a missing/unknown
+    holes_untouched metric is rejected unless the caller explicitly declares a
+    recorded-metric-limited replay exemption (--mode replay only).
     """
     del donor_state  # donor used only for provenance; jumps are precomputed in metrics
     cyc = cfg["cycle"]
     reasons: List[str] = []
     solver_status = metrics.get("solver_status") or "SOLVED"
+    failure_phase = metrics.get("failure_phase")
+    failure_reason = metrics.get("failure_reason")
+    if solver_status == "POSTPROCESS_FAILED":
+        detail = ":".join(str(x) for x in (failure_phase, failure_reason) if x)
+        reasons.append(f"POSTPROCESS_FAILURE{(':' + detail) if detail else ''}")
+        return {"accepted": False, "status": REJECTED_POSTPROCESS_FAILED, "reasons": reasons}
     exit_status = metrics.get("exit_status")
     sta = metrics.get("sta_completed_successfully")
     solver_failed = (
@@ -321,8 +337,8 @@ def evaluate_gate(cfg: Dict[str, Any], metrics: Dict[str, Any], donor_state: Dic
     )
     if solver_failed:
         reason = "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE"
-        if metrics.get("failure_reason"):
-            reason = f"{reason}:{metrics['failure_reason']}"
+        if failure_reason:
+            reason = f"{reason}:{failure_reason}"
         reasons.append(reason)
         return {"accepted": False, "status": REJECTED_NONCONVERGENCE, "reasons": reasons}
 
@@ -344,6 +360,8 @@ def evaluate_gate(cfg: Dict[str, Any], metrics: Dict[str, Any], donor_state: Dic
         untouched = metrics.get("holes_untouched")
         if untouched is False:
             reasons.append("HOLE_INTERIOR_TOUCHED")
+        elif untouched is None and not allow_missing_hole_evidence:
+            reasons.append("MISSING_HOLE_UNTOUCHED_EVIDENCE")
     if reasons:
         return {"accepted": False, "status": REJECTED_GATE_BREACH, "reasons": reasons}
     return {"accepted": True, "status": ACCEPTED_STATUS, "reasons": []}
@@ -676,6 +694,9 @@ class AutonomousDriver:
         self.backend = backend
         self.clock = clock if clock is not None else SystemClock()
         self.mode = mode
+        if self.mode == "real" and self.case_id in REAL_BLOCKED_CASE_REASONS:
+            raise ValueError(
+                f"REAL_EXECUTION_BLOCKED:{self.case_id}:{REAL_BLOCKED_CASE_REASONS[self.case_id]}")
         self.logger = DriverLogger(self.run_dir / "driver.log.jsonl", self.clock)
 
         # state machine variables (persisted in checkpoint)
@@ -863,9 +884,10 @@ class AutonomousDriver:
             "totals": {
                 "coarse_donor_count": sum(1 for r in rows if r.get("kind") == "COARSE_DONOR"),
                 "accepted_cycle_attempts_count": sum(1 for r in rows if r.get("kind") != "COARSE_DONOR" and r.get("status") == ACCEPTED_STATUS),
-                "rejected_attempts_count": sum(1 for r in rows if r.get("kind") != "COARSE_DONOR" and r.get("status") in (REJECTED_GATE_BREACH, REJECTED_NONCONVERGENCE)),
+                "rejected_attempts_count": sum(1 for r in rows if r.get("kind") != "COARSE_DONOR" and r.get("status") in REJECTED_STATUSES),
                 "rejected_gate_breach_count": sum(1 for r in rows if r.get("status") == REJECTED_GATE_BREACH),
                 "rejected_nonconvergence_count": sum(1 for r in rows if r.get("status") == REJECTED_NONCONVERGENCE),
+                "rejected_postprocess_failed_count": sum(1 for r in rows if r.get("status") == REJECTED_POSTPROCESS_FAILED),
                 "interrupted_attempts_count": sum(1 for r in rows if r.get("status") == INTERRUPTED_STATUS),
                 "coarse_donor_solver_wall_sec": round(coarse_solver, 3),
                 "accepted_solver_wall_sec": round(accepted_solver, 3),
@@ -901,7 +923,7 @@ class AutonomousDriver:
             "phase": self.phase,
             "accepted_cycles": self.accepted_cycles,
             "attempts_total_rows": len(self.history),
-            "rejected_attempts_count": sum(1 for r in self.history if r.get("status") in (REJECTED_GATE_BREACH, REJECTED_NONCONVERGENCE)),
+            "rejected_attempts_count": sum(1 for r in self.history if r.get("status") in REJECTED_STATUSES),
             "interrupted_attempts_count": sum(1 for r in self.history if r.get("status") == INTERRUPTED_STATUS),
             "peak_rf2_kN": round(self.peak_rf2_kN, 9),
             "final_rf2_kN": None if final_rf2 is None else round(final_rf2, 9),
@@ -997,6 +1019,8 @@ class AutonomousDriver:
             "sta_completed_successfully": metrics.get("sta_completed_successfully"),
             "exit_status": metrics.get("exit_status"),
             "solver_status": metrics.get("solver_status"),
+            "failure_phase": metrics.get("failure_phase"),
+            "failure_reason": metrics.get("failure_reason"),
             "peak_rf2_kN": None, "rf2_pct_of_peak": None, "severance_reached": False,
             "solver_wall_sec": round(solver_wall, 6),
             "driver_wall_sec": round(float(driver_wall_sec), 6),
@@ -1041,21 +1065,27 @@ class AutonomousDriver:
         driver_wall = self.clock.monotonic() - t0
         metrics = result.get("metrics") or {}
         state = result.get("state") or {}
-        solved = (result.get("solver_status") or metrics.get("solver_status") or "SOLVED") == "SOLVED"
+        solver_status = result.get("solver_status") or metrics.get("solver_status") or "SOLVED"
+        solved = solver_status == "SOLVED"
         if not solved:
+            failed_status = REJECTED_POSTPROCESS_FAILED if solver_status == "POSTPROCESS_FAILED" else REJECTED_NONCONVERGENCE
+            detail = metrics.get("failure_reason") or solver_status
+            if metrics.get("failure_phase"):
+                detail = f"{metrics.get('failure_phase')}:{detail}"
+            reason = ("POSTPROCESS_FAILURE:" if failed_status == REJECTED_POSTPROCESS_FAILED
+                      else "COARSE_DONOR_SOLVE_FAILED:") + str(detail)
             row = self._make_row(
                 kind="COARSE_DONOR", cycle=0, attempt_index=0, attempt_id="coarse_donor",
                 halving_level=0, advance_mm=None, target_u2_mm=None,
                 request={}, result=result,
-                decision={"accepted": False, "status": REJECTED_NONCONVERGENCE,
-                          "reasons": ["COARSE_DONOR_SOLVE_FAILED"]},
+                decision={"accepted": False, "status": failed_status, "reasons": [reason]},
                 driver_wall_sec=driver_wall,
             )
             self._set_peak_fields(row, accepted=False)
             self._append_history(row)
             self.in_progress = None
             self.status = STATUS_FAILED_COARSE_DONOR
-            self.termination_reason = "COARSE_DONOR_SOLVE_FAILED"
+            self.termination_reason = reason
             self.logger.event("coarse_donor_failed", attempt_id="coarse_donor", reasons=row["rejection_reasons"])
             self._save_checkpoint()
             return
@@ -1128,7 +1158,9 @@ class AutonomousDriver:
             for r in reversed(self.history):
                 if r.get("kind") == "COARSE_DONOR":
                     break
-                if r.get("cycle") == c and r.get("status") in (REJECTED_GATE_BREACH, REJECTED_NONCONVERGENCE, INTERRUPTED_STATUS):
+                if r.get("cycle") == c and r.get("status") in (
+                        REJECTED_GATE_BREACH, REJECTED_NONCONVERGENCE,
+                        REJECTED_POSTPROCESS_FAILED, INTERRUPTED_STATUS):
                     request["retry_of_attempt_id"] = r.get("attempt_id")
                     break
                 if r.get("cycle") == c and r.get("status") == ACCEPTED_STATUS:
@@ -1153,7 +1185,8 @@ class AutonomousDriver:
         result = self.backend.run_cycle_attempt(self.cfg, self.run_dir, request)
         driver_wall = self.clock.monotonic() - t0
         metrics = result.get("metrics") or {}
-        decision = evaluate_gate(self.cfg, metrics, self.donor)
+        decision = evaluate_gate(self.cfg, metrics, self.donor,
+                                 allow_missing_hole_evidence=(self.mode == "replay"))
         self.logger.event(
             "cycle_attempt_solver_done", attempt_id=attempt_id,
             solver_status=result.get("solver_status") or metrics.get("solver_status"),
@@ -1385,8 +1418,18 @@ class AutonomousDriver:
 
 
 # ---- PBS template emission (offline artifact; never submits) -----------------------
-def emit_pbs_template(case_id: str, run_dir: str, job_name: str, walltime: str = "12:00:00") -> str:
-    cfg_path = f"{run_dir}/configs/{case_id}.json"
+def emit_pbs_template(case_id: str, run_dir: str, job_name: str, walltime: str = "12:00:00",
+                      bundle_root: Optional[str] = None) -> str:
+    """Emit an offline PBS launcher template.
+
+    The staged source bundle must preserve repository-relative paths under bundle_root
+    (e.g. bundle_root/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py
+    and bundle_root/models/.../coarse_donor_deck.inp) so module REPO_ROOT resolution, imports,
+    config deck_rel/uel_rel paths and UEL verification all work on the compute node.
+    """
+    b_root = bundle_root or f"{run_dir}/bundle"
+    driver_rel = "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py"
+    cfg_rel = f"results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/{case_id}.json"
     lines = [
         "#!/bin/bash",
         f"#PBS -N {job_name}",
@@ -1400,10 +1443,11 @@ def emit_pbs_template(case_id: str, run_dir: str, job_name: str, walltime: str =
         "#PBS -M pr21vyci@mailserver.tu-freiberg.de",
         "",
         "# Generated OFFLINE by autonomous_driver_v1.emit_pbs_template; NOT submitted/registered.",
-        "# The staged run_dir must contain the driver source bundle, job_notifications.sh, configs/,",
-        "# the UEL f42_mixed_uel_committed_obstacle_exp_v5_r2.for (3DCE168B...), and the coarse donor deck.",
+        "# The staged BUNDLE_ROOT must preserve repository-relative paths (bundle_source_manifest lists",
+        "# every source/UEL/coarse-deck file); RUN_DIR must contain job_notifications.sh.",
         "set -euo pipefail",
         f'RUN_DIR="{run_dir}"',
+        f'BUNDLE_ROOT="{b_root}"',
         'cd "${RUN_DIR}"',
         'if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi',
         f'export JOB_NAME="{job_name}"',
@@ -1420,9 +1464,10 @@ def emit_pbs_template(case_id: str, run_dir: str, job_name: str, walltime: str =
         "module load python/gcc/11.4.0/3.11.7",
         "export OMP_NUM_THREADS=1",
         "command -v ifort",
-        'command -v abaqus',
-        f'python3 "${{RUN_DIR}}/autonomous_driver_v1.py" run --mode real --config "${{RUN_DIR}}/configs/{case_id}.json" '
-        f'--run-dir "${{RUN_DIR}}/autonomous_run_{job_name}" --resume',
+        "command -v abaqus",
+        f'python3 "${{BUNDLE_ROOT}}/{driver_rel}" run --mode real '
+        f'--config "${{BUNDLE_ROOT}}/{cfg_rel}" '
+        f'--run-dir "${{RUN_DIR}}/autonomous_run_{job_name}" --repo-root "${{BUNDLE_ROOT}}" --resume',
         f'echo "{job_name}_FINISHED"',
         "",
     ]
@@ -1470,7 +1515,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
 
 
 def _cmd_emit_pbs(args: argparse.Namespace) -> int:
-    text = emit_pbs_template(args.case, args.run_dir, args.job_name, args.walltime)
+    text = emit_pbs_template(args.case, args.run_dir, args.job_name, args.walltime,
+                             bundle_root=(args.bundle_root or None))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(text.encode("utf-8"))
@@ -1498,6 +1544,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--run-dir", required=True)
     p.add_argument("--job-name", required=True)
     p.add_argument("--walltime", default="12:00:00")
+    p.add_argument("--bundle-root", default="", help="staged repo-relative source bundle root (default RUN_DIR/bundle)")
     p.add_argument("--out", required=True)
     p.set_defaults(func=_cmd_emit_pbs)
     return ap
