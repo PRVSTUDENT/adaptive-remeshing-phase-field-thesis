@@ -14,7 +14,7 @@ gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 BASE = ROOT / 'models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_36h'
 
-@pytest.mark.parametrize('case', ['case4', 'case3'])
+@pytest.mark.parametrize('case', ['case4', 'case3', 'case2'])
 def test_complete_solve_manifest(case):
     folder = BASE / case / 'solve'
     manifest = next(folder.glob('*_MANIFEST.json'))
@@ -41,3 +41,29 @@ def test_unrelated_pinned_36h_profile_rejected():
     finally:
         gate.g0exp5.G0_PROFILES.pop(other_id, None)
         path.unlink()
+
+def test_case2_36h_dc_and_solve_walltime_binding():
+    # The 36-hour exception must apply to the exact SOLVE contract only; the
+    # paired 1-hour datacheck and any foreign contract keep the 12-hour limit.
+    solve_manifest = next((BASE / 'case2' / 'solve').glob('*_MANIFEST.json'))
+    solve_batch = json.loads(solve_manifest.read_text(encoding='utf-8'))
+    solve_job = solve_batch['jobs'][0]
+    assert gate.normal_baseline_walltime_limit(solve_batch, solve_job, True) == 36
+
+    dc_manifest = next((BASE / 'case2' / 'dc').glob('*_MANIFEST.json'))
+    dc_batch = json.loads(dc_manifest.read_text(encoding='utf-8'))
+    dc_job = dc_batch['jobs'][0]
+    assert gate.normal_baseline_walltime_limit(dc_batch, dc_job, True) == 12
+
+    foreign = copy.deepcopy(solve_batch)
+    foreign['g0_qualification_contract'] = 'NORMAL_BASELINE_R3_CASE2R2_SOLVE_V1'
+    assert gate.normal_baseline_walltime_limit(foreign, solve_job, True) == 12
+
+
+def test_case2_36h_package_is_deck_identical_to_correction():
+    correction = ROOT / 'models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_candidates_refined/case2_correction'
+    for kind in ('dc', 'solve'):
+        new = BASE / 'case2' / kind / 'PK_NORMAL_R3_CASE2.inp'
+        old = correction / kind / 'PK_NORMAL_R3_CASE2.inp'
+        assert hashlib.sha256(new.read_bytes()).hexdigest() == hashlib.sha256(old.read_bytes()).hexdigest() == \
+            '929c466d44f5d4e2bbd83d72e2995bf4a2e7047ae5be1a51b180567fc38717b3'
