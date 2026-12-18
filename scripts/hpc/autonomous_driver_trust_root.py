@@ -5,34 +5,34 @@ Fail-closed validation helpers used by scripts/hpc/mode1_execution_gate.py and
 scripts/hpc/preflight_package49_authorization.py.  No live/shared file edits.
 """
 ADAPTER = "mode1-autonomous-driver-v1"
-CONTRACT_ID = "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V1"
+CONTRACT_ID = "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V2"
 TECHNICAL_STAGE = "AUTONOMOUS_DRIVER_V1"
 
 PROFILE = {
     "contract_id": CONTRACT_ID,
     "adapter": ADAPTER,
     "technical_stage": TECHNICAL_STAGE,
-    "campaign_id": "AUTODRV_V1_CASE2",
-    "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN",
+    "campaign_id": "AUTODRV_V1_CASE2_V2",
+    "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN_V2",
     "stage": 1,
     "stage_kind": "AUTONOMOUS_SINGLE_JOB",
-    "job": "PK_AUTODRV_C2_SINGLEJOB_EQ",
+    "job": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2",
     "job_kind": "SOLVE",
     "execution_mode": "SOLVE",
-    "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_entryq",
-    "pbs": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ.pbs",
-    "pbs_sha256": "1AC2C428F3D444D4DF458EF2AAC8193BEBA70DFBDE046F49D4A28DD2E5948FB5",
-    "manifest_filename": "M1_AUTODRV_C2_SINGLEJOB_EQ_MANIFEST.json",
-    "manifest_sha256": "13AA2201A3734A9006AEECB795E4DFF762BB18A5461C9A88EDC4B3825DCB0EFE",
+    "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v2_entryq",
+    "pbs": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V2.pbs",
+    "pbs_sha256": "C23270D2E269E5F18EE9FEFB04953442A2894A4BE1697A6EEBFF28BEBA35538A",
+    "manifest_filename": "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V2_MANIFEST.json",
+    "manifest_sha256": "5872F3EF0C913585431EA87143E0424E766B37E59F0B0FF9CF6FC65BDC7A1011",
     "bundle_filename": "AUTODRV_C2_BUNDLE.tar.gz",
-    "bundle_sha256": "7ACAD0C2023164A43B118014F4ABA318559386EE3BAF53C1A64A1A993F2A43D0",
+    "bundle_sha256": "32AC720A3E128F166A39A489AB836CABC16520FC90E1CC9434253CE237189B58",
     "uel_filename": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
     "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
     "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
     "walltime_hours": 12,
     "queue": "entryq",
-    "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_entryq/submit_PK_AUTODRV_C2_SINGLEJOB_EQ.pbs"',
-    "command_sha256": "85CE6735882017C87D4CD75B905FF34117D7F66FF1C817DA4F175070FEAA0EBC",
+    "command": 'powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v2_entryq/submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V2.pbs"',
+    "command_sha256": "8EBD500DEB4F98627C09CAE45BACD7DD289903C746CA47314C4621DC58CAAD6F",
     "notification_helper_filename": "job_notifications.sh",
     "notification_helper_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
     "cpus": 1,
