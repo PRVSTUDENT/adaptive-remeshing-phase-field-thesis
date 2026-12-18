@@ -28,6 +28,17 @@ import isolated_case2_integrated_multicycle_pilot as pilot  # noqa: E402
 import isolated_hole_snapback_and_mitigation as hsm  # noqa: E402
 
 
+def _elem_area(state, eid: int) -> float:
+    conn = state.mesh.quads.get(eid) or state.mesh.tris[eid]
+    pts = [state.mesh.nodes[n] for n in conn]
+    s = 0.0
+    for i in range(len(pts)):
+        x1, y1 = pts[i]
+        x2, y2 = pts[(i + 1) % len(pts)]
+        s += x1 * y2 - x2 * y1
+    return 0.5 * abs(s)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cycle", type=int, required=True)
@@ -40,6 +51,7 @@ def main() -> int:
     ap.add_argument("--n-inc", type=int, default=50)
     ap.add_argument("--zz-top-frac", type=float, default=0.04)
     ap.add_argument("--allowed-max-level", type=int, default=1)
+    ap.add_argument("--a-min-refine", type=float, default=0.0)
     ap.add_argument("--pkg-dir-name", required=True)
     ap.add_argument("--deck-name", required=True)
     ap.add_argument("--job-base", required=True)
@@ -68,10 +80,19 @@ def main() -> int:
         donor_state, allowed_max_level=a.allowed_max_level, zz_top_frac=a.zz_top_frac
     )
     marked = set(int(e) for e in marked)
+    marked_before_area = len(marked)
+    if a.a_min_refine > 0.0:
+        marked = {e for e in marked if _elem_area(donor_state, e) > a.a_min_refine}
     donor_meta["trigger_branch"] = (
         f"{branch} (prefix {source_job} step{a.step} inc{a.inc}, max_d={donor_meta['donor_max_d']:.4f})"
     )
-    donor_meta["marking"] = {**extra, "marked_count": len(marked), "allowed_max_level": a.allowed_max_level}
+    donor_meta["marking"] = {
+        **extra,
+        "marked_before_area_filter": marked_before_area,
+        "marked_count": len(marked),
+        "a_min_refine_mm2": a.a_min_refine,
+        "allowed_max_level": a.allowed_max_level,
+    }
 
     ref_out = cgr.refine_multilevel_red_green_from_base(
         donor_state.mesh.nodes, donor_state.mesh.quads, donor_state.mesh.tris,
