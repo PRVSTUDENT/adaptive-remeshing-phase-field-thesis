@@ -17,6 +17,6 @@ with output.open('w',newline='',encoding='utf-8') as f:
     w=csv.writer(f); w.writerow(['u2_mm','rf2_kn','step','increment']); w.writerow([0,0,0,0])
     for r in rows: w.writerow([r['u2'],r['rf2'],r['step'],r['increment']])
 peak=max(rows,key=lambda x:abs(x['rf2']))
-result={'source_sha256':hashlib.sha256(dat.read_bytes()).hexdigest().upper(),'status_sha256':hashlib.sha256(sta.read_bytes()).hexdigest().upper(),'printed_accepted_states':len(rows),'peak':peak,'terminal':rows[-1],'status':'PARTIAL_SOLVER_FAILURE','crack_path':'MISSING','note':'Accepted increments cross-checked against STA. DAT printed precision; completion and crack path not inferred.'}
+result={'source_sha256':hashlib.sha256(dat.read_bytes()).hexdigest().upper(),'status_sha256':hashlib.sha256(sta.read_bytes()).hexdigest().upper(),'printed_accepted_states':len(rows),'peak':peak,'terminal':rows[-1],'status':sys.argv[5] if len(sys.argv)>5 else 'PARTIAL_SOLVER_FAILURE','crack_path':'MISSING','note':'Accepted increments cross-checked against STA. DAT printed precision; completion and crack path not inferred.'}
 meta.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(result))
