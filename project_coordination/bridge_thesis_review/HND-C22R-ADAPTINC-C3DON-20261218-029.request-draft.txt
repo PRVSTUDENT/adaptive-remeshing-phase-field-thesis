@@ -1,0 +1,74 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-C3DON-20261218-029",
+    "task_id": "METHOD_C_CASE3_STEP_BY_STEP_V1_DONOR_QUALIFICATION",
+    "title": "Case 3 R2 cosine donor 1430172 qualified: causal prefix Step-1 Inc 589 max_d 0.3501",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "commit_sha": "14c90b01b240fb5d0fa9d3583f113e367d84820a",
+    "model_used": "DeepSeek V4.1 Flash (latest)",
+    "research_contract": {
+        "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+        "method": "METHOD_C",
+        "operation": "method_c_complex_models_sequential",
+        "numerical_uncertainty": "Case 3 donor 1430172 is a single 4671-element (4542 Q4 + 129 T3) Abaqus coupled run with l0=0.285 mm, Gc=0.00228 kN/mm, E=210 GPa, nu=0.30, k=1e-7, R2 UEL 3DCE168B and a C2 cosine ramp to u2=0.048 mm at t=0.90. The selected causal prefix is Step-1 Inc 589 (t=0.5890, u2=0.044734943 mm, max_d=0.350136 at notch tip (10,70), gp SDV1 max=0.315097); only Inc 1..589 is used. Physical uncertainty is limited to the 4671-element discretization and l0=0.285 mm length scale; future frame trajectory (Inc 590..1000) is held out and was not used for qualification selection beyond confirming the selected prefix lies in 0.30-0.40.",
+        "expected_numerical_result": "Donor SOLVE 1430172.mmaster02 Exit 0 (wall 00:21:15, cpu 00:19:00, 1000/1000 inc, STA success); causal prefix Step-1 Inc 589: u2=0.044734943 mm, dat RP RF2=3.542386 kN, discrete nodal RF2 top=3.542320 kN / bottom=-3.542335 kN, max_d=0.350136, gp SDV1 max=0.315097, E_el=0.079233 kNmm, E_fr=0.001038 kNmm; 4812 nodes, 4671 elements, 3 conforming holes at (20,100) r5, (36.5,51) r10, (20,20) r5; 0 old checkpoints reused. Next: build Cycle-1 conforming Q4+T3 red-green receiver from this prefix under hold gate |RF2 jump|<=5%, healing=0, rollback-on-gate-breach, 1 CPU/16 GB controller-only submission.",
+        "indicator_type": "METHOD_C_COMBINED_DRIVER",
+        "indicator_role": "METHOD_C_DRIVER",
+        "causal_evidence_status": "VERIFIED",
+        "causal_evidence": {
+            "donor_sha256": "8997414F29DFC6B21891E25413A97FF2C554287AA1F4170F0536AE1995F70DA1",
+            "donor_step": "Case 3 R2 UEL 3DCE168B cosine donor 1430172.mmaster02 Step-1 Inc 589 (t=0.5890, u2=0.044734943 mm, max_d=0.350136 at notch tip (10,70)); only Step-1 Inc 1..589 used as causal prefix",
+            "indicator_frame_range": "Case 3 donor 1430172 Step-1 Inc 1..589 (selected prefix max_d 0.3501); held-out donor Inc 590..1000 (terminal max_d 0.4535)",
+            "held_out_later_solution": "1430172 Step-1 Inc 590..1000 (u2 0.0449..0.0480 mm, max_d 0.3504..0.4535) reserved for evaluation and excluded from the prefix/transfer; Cycle-1 receiver will use only prefix data.",
+            "uses_future_frames": false,
+            "remesh_time": 0.5889999866485596,
+            "maximum_indicator_time": 0.5889999866485596
+        }
+    },
+    "governance_status": {
+        "owner_decision_20261218": "Case 3 step-by-step Method C protocol active; no HPC job-count limit; controller-only once-only accounting and integrity/datacheck gates preserved.",
+        "frozen_uel_untouched": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+        "case3_peak_reference_kN": 4.231911,
+        "severance_threshold_5pct_kN": 0.21159555,
+        "protocol_active": "ROLLBACK-ON-GATE-BREACH: reject, roll back, halve advance, max 3 halvings then review; preserve rejected evidence.",
+        "master_goal_status": "OPEN"
+    },
+    "image_manifest": [
+        {
+            "case_id": "Case 3 donor causal-prefix damage contour (Step-1 Inc 589)",
+            "state_or_load": "1430172.mmaster02 Step-1 Inc 589, u2=0.044735 mm, max_d=0.3501, full plate + notch-tip/hole zoom",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c3_donor_prefix_damage_inc589.png",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/14c90b01b240fb5d0fa9d3583f113e367d84820a/results/validation/adaptive_increment_controller_v1/figures/fig_c3_donor_prefix_damage_inc589.png",
+            "commit": "14c90b01b240fb5d0fa9d3583f113e367d84820a",
+            "source_mesh_revision": "14c90b01b240fb5d0fa9d3583f113e367d84820a",
+            "sha256": "72825AE549DD600FE86D552A73C2A580C3F931E9938088BDD4531BF9644BE307"
+        }
+    ],
+    "evidence_urls": {
+        "case3_donor_qualification_summary": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/14c90b01b240fb5d0fa9d3583f113e367d84820a/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/DONOR_QUALIFICATION_SUMMARY.json",
+        "case3_donor_build_summary": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/14c90b01b240fb5d0fa9d3583f113e367d84820a/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/PACKAGE_BUILD_SUMMARY.json",
+        "case3_donor_dc_receipt": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/14c90b01b240fb5d0fa9d3583f113e367d84820a/project_coordination/p3_c3_c00_exp5r2_donor_v1_stage1_terminal_receipt.json",
+        "case3_donor_solve_exec_record": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/14c90b01b240fb5d0fa9d3583f113e367d84820a/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/solve/evidence/1430172.mmaster02/PK_C3_C00_EXP5R2_DONOR_V1_EQ_exec_record.json",
+        "case3_donor_solve_sta": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/14c90b01b240fb5d0fa9d3583f113e367d84820a/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/solve/evidence/1430172.mmaster02/PK_C3_C00_EXP5R2_DONOR_V1_EQ.sta",
+        "case3_donor_solve_qstat": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/14c90b01b240fb5d0fa9d3583f113e367d84820a/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/solve/evidence/1430172.mmaster02/qstat_xf.txt",
+        "fig_case3_donor_prefix_damage": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/14c90b01b240fb5d0fa9d3583f113e367d84820a/results/validation/adaptive_increment_controller_v1/figures/fig_c3_donor_prefix_damage_inc589.png"
+    },
+    "case3_donor_summary": {
+        "donor_DC_1430168": "PK_C3_C00_EXP5R2_DONOR_V1_EQ_DC Exit 0 (30 s), datacheck passed=true; receipt sealed.",
+        "donor_SOLVE_1430172": "PK_C3_C00_EXP5R2_DONOR_V1_EQ Exit 0, walltime 00:21:15, cput 00:19:00, 1000/1000 increments, STA completed successfully, terminal u2=0.048 mm, terminal RF2=3.7836177 kN, terminal max_d=0.45348327.",
+        "causal_prefix": "Step-1 Inc 589, t=0.5890, u2=0.044734943 mm, dat RP RF2=3.542386 kN, discrete top RF2=3.5423198 kN, bottom=-3.5423353 kN, nodal max_d=0.35013646 at (10,70), gp max SDV1=0.31509748; only Inc 1..589 used.",
+        "mesh": "4812 nodes, 4671 elements (4542 Q4 + 129 T3), 3 holes conforming: (20,100) r5, (36.5,51) r10, (20,20) r5; notch x=0..10 at y=70; l0=0.285, Gc=0.00228, E=210 GPa, nu=0.30, k=1e-7; R2 UEL 3DCE168B.",
+        "energy": "E_elastic=0.07923286 kNmm, E_fracture=0.00103834 kNmm at prefix.",
+        "next": "Build and qualify Cycle-1 conforming Q4+T3 red-green receiver from Inc 589; insert transferred u/d/H into Cycle-1 DC; submit via controller only; DC once then SOLVE on Exit 0; gate hold |RF2 jump|<=5%, healing=0; rollback-on-gate-breach."
+    },
+    "requested_review": {
+        "decision_type_A_permission": "Continue the authorized Case 3 step-by-step Method C protocol with Cycle-1 conforming red-green transfer from the qualified donor prefix (Inc 589) under the same hold/healing/rollback gates via controller only.",
+        "decision_type_B_scientific_acceptance": "Review Case 3 donor 1430172 qualification: R2 UEL 3DCE168B, cosine ramp, early-trigger causal prefix max_d 0.3501 at notch tip, discrete/dat RF2 agreement, 3 conforming holes, and complete evidence.",
+        "decision_type_C_overall_goal": "Master goal remains OPEN; Case 3 step-by-step Method C is not yet severed; continue red-green cycles until RF2 <5% benchmark peak (0.211596 kN) or preserved rollback/severance review.",
+        "question": "Case 3 donor 1430172 qualified (Exit 0; prefix Step-1 Inc 589 u2=0.044735 mm, max_d=0.3501 at (10,70), RF2=3.542386 kN, 4812 nodes/4671 el, 3 conforming holes, R2 UEL 3DCE168B). Please review and confirm continuation with Cycle-1 conforming red-green transfer (1.25x/red-green, flank-aware transfer, NOLS-hold, hold gate |RF2 jump|<=5%, healing=0, rollback-on-gate-breach, controller-only). Master OPEN.",
+        "model_used": "DeepSeek V4.1 Flash (latest)"
+    }
+}

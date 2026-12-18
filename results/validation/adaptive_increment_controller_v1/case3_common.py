@@ -61,7 +61,15 @@ def parse_c3_mesh(inp: Path) -> Dict[str, Any]:
     return m
 
 
-def load_c3_frame(ev_dir: Path, donor_inp: Path, step: int, inc: int) -> Tuple[aic.CommittedState, Dict[str, Any], List[Dict[str, Any]]]:
+def load_c3_frame(
+    ev_dir: Path,
+    donor_inp: Path,
+    step: int,
+    inc: int,
+    *,
+    source_job_id: str = C3_DONOR_JOB,
+    remesh_cycle: int = 0,
+) -> Tuple[aic.CommittedState, Dict[str, Any], List[Dict[str, Any]]]:
     ev_dir = Path(ev_dir)
     mesh_raw = parse_c3_mesh(Path(donor_inp))
     nphys = len(mesh_raw["quads"]) + len(mesh_raw["tris"])
@@ -133,7 +141,7 @@ def load_c3_frame(ev_dir: Path, donor_inp: Path, step: int, inc: int) -> Tuple[a
         raise RuntimeError(f"Expected 3 Case 3 holes, got {len(circles)}")
     dmax_n = max(d_node, key=lambda n: d_node[n])
     st = aic.CommittedState(
-        ext_step=inc, remesh_cycle=0, u_ext_mm=u2_mm,
+        ext_step=inc, remesh_cycle=remesh_cycle, u_ext_mm=u2_mm,
         u_disp=dat_u, d_node=d_node, d_elem=d_elem, gp_h=gp_h,
         d_lb=dict(d_node), d_ub={n: 1.0 for n in d_node},
         rf2_kN=rf2_top_disc, rf2_top_kN=rf2_top_disc, rf2_bot_kN=rf2_bot_disc,
@@ -143,7 +151,7 @@ def load_c3_frame(ev_dir: Path, donor_inp: Path, step: int, inc: int) -> Tuple[a
         cumulative_internal_iters=0, cumulative_internal_cutbacks=0,
     )
     meta = {
-        "source_job_id": C3_DONOR_JOB,
+        "source_job_id": source_job_id,
         "causal_prefix_step": step,
         "causal_prefix_inc": inc,
         "causal_prefix_t": float(fr_sel.get("frame_value", 0.0)),
@@ -192,13 +200,16 @@ def choose_causal_prefix(rows: List[Dict[str, Any]], target: float = 0.35, lo: f
 
 def run_c3_offline_checks(donor_state: aic.CommittedState, tr_state: aic.CommittedState) -> Dict[str, Any]:
     prev = (osh.L0, osh.GC, osh.E_GPA, osh.NU)
+    prev6 = (sixg.L0, sixg.GC, sixg.E_GPA, sixg.NU, sixg.K_RES)
     osh.L0, osh.GC, osh.E_GPA, osh.NU = C3_L0, C3_GC, C3_E, C3_NU
+    sixg.L0, sixg.GC, sixg.E_GPA, sixg.NU, sixg.K_RES = C3_L0, C3_GC, C3_E, C3_NU, C3_KRES
     try:
         sp = osh.RealMixedReeqBackend().solve_fixed_load_reequilibration(tr_state.clone())
         r10 = osh.RealStaggeredCase1Backend(max_stag_per_inc=10, l0_mm=C3_L0, gc_kn_mm=C3_GC).solve_fixed_load_reequilibration(tr_state.clone())
         cp = osh.RealStaggeredCase1Backend(max_stag_per_inc=80, l0_mm=C3_L0, gc_kn_mm=C3_GC).solve_fixed_load_reequilibration(tr_state.clone())
     finally:
         osh.L0, osh.GC, osh.E_GPA, osh.NU = prev
+        sixg.L0, sixg.GC, sixg.E_GPA, sixg.NU, sixg.K_RES = prev6
 
     def _pack(res: aic.TrialStepResult) -> Dict[str, Any]:
         h_d = sum(1 for n in tr_state.d_node if res.d_node[n] < tr_state.d_node[n] - 1e-7)
