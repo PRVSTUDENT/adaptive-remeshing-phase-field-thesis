@@ -13,7 +13,7 @@ packages were authored earlier by Codex GPT-6.
 | Case | Workflow | Status | Peak RF2 kN @ u2 mm | Terminal RF2 kN @ u2 mm | Terminal/peak | Physical elements | Wall |
 |---|---|---|---:|---:|---:|---:|---:|
 | 1 | Normal R3 (1430160) | complete, severed | 0.79323279 @ 0.0062445714 | 0.0019597322 @ 0.009734 | 0.25% | 30,056 | 20,137 s |
-| 1 | Method A R3 (1430211) | RUNNING | — | — | — | 20,193 | — |
+| 1 | Method A R3 (1430211) | complete, severed | 0.81833535 @ 0.006512 | 0.0039016826 @ 0.009734 | 0.48% | 20,193 | 12,191 s |
 | 1 | Method C R2 donor+C01–C08 | complete | 1.0329588 @ 0.008434 | 0.012029663 @ 0.009734 | 1.16% | 2,906→4,929 | cost MISSING |
 | 2 | Normal R3 (1429992) | wall-limited, not severed | 0.54471624 @ 0.0051608363 | 0.44907182 @ 0.0055291159 | 82.4% | 50,024 | 42,911 s |
 | 2 | Normal R3 36 h (1430228) | RUNNING | — | — | — | 50,024 | — |
@@ -28,13 +28,20 @@ packages were authored earlier by Codex GPT-6.
 
 ## Computed errors versus normal
 
-| Case | Comparison | Peak error | Normalized L2 | Common interval |
-|---|---|---:|---:|---|
-| 1 | Method C vs normal | **+30.22%** | **54.44%** | 0.0–0.009734 mm |
-| 1 | Method A vs normal | not computable | not computable | Method A still running |
-| 2 | Method A vs normal | not computable | not computable | normal is wall-limited; strict comparator refuses a non-complete reference |
-| 2 | Method C vs normal | not computable | not computable | normal is wall-limited; Method C also carries the C06 breach |
-| 3, 4 | all | not computable | not computable | normal and Method A have no terminal result yet |
+| Case | Comparison | Peak error | Normalized L2 | Common interval | Cost ratio (solve only) |
+|---|---|---:|---:|---|---:|
+| 1 | Method A vs normal | **+3.16%** | **41.73%** | 0.0–0.009734 mm | **0.605** |
+| 1 | Method C vs normal | **+30.22%** | **54.44%** | 0.0–0.009734 mm | cost MISSING |
+| 2 | Method A vs normal | not computable | not computable | normal is wall-limited; strict comparator refuses a non-complete reference | — |
+| 2 | Method C vs normal | not computable | not computable | normal is wall-limited; Method C also carries the C06 breach | — |
+| 3, 4 | all | not computable | not computable | normal and Method A have no terminal result yet | — |
+
+Case 1 is the only case with two complete workflows on both sides. Method A
+reproduces the normal peak to +3.16% but still departs 41.73% in normalized
+curve shape; Method C departs far more on both counts (+30.22% peak). The 0.605
+cost ratio is **single-solve only** (12,191 s vs 20,137 s) and excludes the
+construction of the F1852 adapted mesh, so it must not be read as a total
+workflow cost ratio.
 
 ## Case 1 damage topology (normal, complete)
 
