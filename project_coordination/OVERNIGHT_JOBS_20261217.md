@@ -55,3 +55,14 @@ Resume condition: flank-aware interpolation for duplicated slit nodes (or a 0-ti
 - **1429962.mmaster02 (Case 4 V7C) Exit 0, walltime 00:29:05**: six-gate audit `G_CKPT_AUDIT_1429962_C4_V7C_COSINE_HOLD.json`: G1 PASS 4.18e-8; G2 FAIL 5.958e-6; G3 PASS; G4 PASS; **G5 PASS max_d 1.0 (x_tip 0.774)**; G6 FAIL (ramp inc 3.784e-5, cum −2.516e-4; hold inc 2.90e-10, cum 1.84e-9 PASS). Harvested: `scratchpad/c2_nols_ev/ev_1429962`.
 - **Case 1 C01 (1429966 DC / 1429967 SOLVE Exit 0, 3:33)**: after flank-aware interpolation fix; metrics `C1_C01_CYCLE_METRICS.json`; hold RF2 −0.232% gate PASS.
 - New protocol (owner-approved 21:57 CET): `project_coordination/PROTOCOL_ROLLBACK_ON_GATE_BREACH_20261217.md` — every re-equilibration hold must pass ±5% RF2 continuity vs donor or be REJECTED (rollback + halve load, record REJECTED_GATE_BREACH).
+
+## 2026-12-18 Continuation (Gemini 4 Hydrogen (High), branch `exp/method-c-adaptive-increment-controller-v1-r3`)
+- **Case 1 C06 (`u2 0.008434 -> 0.008734`, conforming Q4+T3 box `0.535-0.555/0.485-0.515`, 6735 el = 2797 Q4 + 3938 T3, 0 ties)**:
+  - DC: **1429994.mmaster02** Exit 0 (`00:00:24` wall, `00:00:13` cput, `mnode012/10`) — receipt `project_coordination/p0_c1_c06_r125_nols_stage1_terminal_receipt.json` (`receipt_sha256 D79FCCE3...`).
+  - SOLVE: **1429995.mmaster02** Exit 0 (`00:05:55` wall, `00:05:45` cput, `mnode012/10`): harvested `scratchpad/c2_nols_ev/ev_1429995`; metrics `C1_C06_CYCLE_METRICS.json`: hold RF2 `-0.4562 %`, E_el `-0.4658 %`, E_fr `+5.9966 %`, heal 0, max_d `0.7815 -> 0.8285 -> 1.0`, RF2_end `0.871036 kN`, tip `(0.60858, 0.50192)` (`1345` nodes `d>=0.5`), **gate PASS**.
+- **Case 1 C07 (`u2 0.008734 -> 0.009134`, conforming Q4+T3 ahead-of-tip box `0.62-0.70/0.46-0.54`, 6780 el = 2778 Q4 + 4002 T3, 0 ties, 80 incs)**:
+  - DC: **1429996.mmaster02** Exit 0 (`00:00:17` wall, `00:00:13` cput, `mnode012/10`) — receipt `project_coordination/p0_c1_c07_r125_nols_stage1_terminal_receipt.json` (`receipt_sha256 DCAD9A3C...`).
+  - SOLVE: **1429997.mmaster02** Exit 0 (`00:07:46` wall, `00:07:32` cput, `mnode021/8`): harvested `scratchpad/c2_nols_ev/ev_1429997`; metrics `C1_C07_CYCLE_METRICS.json`: hold RF2 `-1.3927 %`, E_el `-1.3465 %`, E_fr `+4.5999 %`, heal 0, max_d `1.0 -> 1.0`, RF2_end `0.655295 kN`, tip `(0.73398, 0.49892)` (`1364` nodes `d>=0.5`), **gate PASS**.
+- **Case 1 C08 (`u2 0.009134 -> 0.009734`, conforming Q4+T3 ahead-of-tip box `0.76-0.94/0.46-0.54`, 6897 el = 2727 Q4 + 4170 T3, 0 ties, 120 incs)**:
+  - DC: **1429998.mmaster02** Exit 0 (`00:00:18` wall, `00:00:13` cput, `mnode012/10`) — receipt `project_coordination/p0_c1_c08_r125_nols_stage1_terminal_receipt.json` (`receipt_sha256 E1F5AD2D...`).
+  - SOLVE: **1429999.mmaster02** submitted (`PK_C1_C08_R125_NOLS_U00973_EQ`, walltime 2 h, 1 CPU, 16 GB; run dir `/scratchtemp/pr21vyci/runs/mode1_c1_c08_r125_nols_u00973_entryq_solve`).
