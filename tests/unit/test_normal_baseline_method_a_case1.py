@@ -23,3 +23,19 @@ def test_method_a_case1_mesh_and_registered_manifests():
         gate.validate_manifest(path,ROOT)
         manifest=json.loads(path.read_text(encoding='utf-8'))
         assert manifest['jobs'][0]['walltime_hours']==(1 if kind=='dc' else 12)
+
+
+def test_parallel_exception_is_exact_in_both_checks():
+    modules=[]
+    for name in ('mode1_execution_gate','preflight_package49_authorization'):
+        spec=importlib.util.spec_from_file_location('method_a_'+name,ROOT/'scripts/hpc'/f'{name}.py')
+        mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); modules.append(mod)
+    gate,preflight=modules
+    for cid in ('NORMAL_BASELINE_R3_METHODA1_DC_V1','NORMAL_BASELINE_R3_METHODA1_SOLVE_V1'):
+        assert gate.method_a_parallel_approved({'adapter':gate.G0_EXP5_ADAPTER,'g0_qualification_contract':cid})
+        assert preflight.method_a_parallel_approved(preflight.G0_EXP5_ADAPTER,cid)
+        assert not gate.method_a_parallel_approved({'adapter':'unrelated','g0_qualification_contract':cid})
+        assert not preflight.method_a_parallel_approved('unrelated',cid)
+    for cid in ('NORMAL_BASELINE_R3_CASE1_SOLVE_V1','ARBITRARY'):
+        assert not gate.method_a_parallel_approved({'adapter':gate.G0_EXP5_ADAPTER,'g0_qualification_contract':cid})
+        assert not preflight.method_a_parallel_approved(preflight.G0_EXP5_ADAPTER,cid)

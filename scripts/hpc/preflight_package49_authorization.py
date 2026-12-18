@@ -1176,6 +1176,11 @@ def _user_in_acl_groups(query_stdout):
     return bool(held & allowed)
 
 
+def method_a_parallel_approved(adapter, contract_id):
+    return adapter == G0_EXP5_ADAPTER and contract_id in {
+        'NORMAL_BASELINE_R3_METHODA1_DC_V1', 'NORMAL_BASELINE_R3_METHODA1_SOLVE_V1'}
+
+
 def check(payload):
     global RUN
     if payload.get('batch', {}).get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', 'mode1-rc03v4-stage1-qualification-v1', G0_EXP5_ADAPTER):
@@ -1207,7 +1212,10 @@ def check(payload):
     if is_case3_mc:
         require(active_count == 0, 'Case 3 single-job scheduler exclusivity violated: active PBS job present')
     else:
-        require(active_count < 4,'Four-job project resource limit reached; preserve running jobs')
+        # Owner 18 Dec: the exact registered Method A R3 Case 1 contracts may
+        # run alongside existing jobs. Queue/resource and identity checks remain.
+        method_a_parallel = is_g0_exp5_entryq and method_a_parallel_approved(payload['batch']['adapter'], g0_contract_id)
+        require(method_a_parallel or active_count < 4,'Four-job project resource limit reached; preserve running jobs')
         if allow_stalled_reroute:
             require(total_active_count < 8, 'Reroute total scheduler ceiling (>=8) reached')
     facts = {}
