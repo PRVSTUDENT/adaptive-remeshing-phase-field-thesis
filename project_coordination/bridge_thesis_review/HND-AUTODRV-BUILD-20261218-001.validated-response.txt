@@ -1,0 +1,79 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-AUTODRV-BUILD-20261218-001",
+
+  "task_id": "AUTONOMOUS_DRIVER_BUILD_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "review_summary": "Driver build APPROVED commit 19281f1c verified; 23 tests, Case 2 replay C06 rollback + severance, free-auditor findings fixed, Case 3 fail-closed. Stage A Case 2 single-job validation approved.",
+
+  "evidence_labels": {
+
+    "branch_head_19281f1c": "DIRECTLY_VERIFIED",
+
+    "tests_replay": "REPORTED_ONLY"
+
+  },
+
+  "gaps": [
+
+    "Real Abaqus backend unexecuted; Case 3 pin-hole BC pending."
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "master_goal_complete": false,
+
+  "next_instruction_to_antigravity": "Stage A: submit ONE Case 2 single-job PBS validation (1 CPU/16GB, walltime sufficient e.g. 12h shortq, bundle staging, notifications). No per-cycle qsub, no duplicates. Harvest severance/gate decisions vs recorded metrics, checkpoint/resume evidence, full history+cost. Handoff at completion/failure; fix loop only on Case 2 until validated, then request Stage B approval. Report models incl free subagents. Master OPEN; no GOAL_COMPLETE.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "method_c_complex_models_sequential",
+
+    "numerical_uncertainty": "Real backend execution unverified.",
+
+    "expected_numerical_result": "Case 2 autonomous severance in one job.",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING",
+
+    "causal_evidence": {
+
+      "donor_sha256": "MISSING_OFFLINE_BUILD",
+
+      "donor_step": "Case 2 recorded metrics replay",
+
+      "indicator_frame_range": "C01-C08 recorded",
+
+      "held_out_later_solution": "Stage A PBS validation",
+
+      "uses_future_frames": false,
+
+      "remesh_time": 1.0,
+
+      "maximum_indicator_time": 1.0
+
+    }
+
+  }
+
+}

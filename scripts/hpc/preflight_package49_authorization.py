@@ -62,6 +62,24 @@ G0_EXP5_DC_PBS_SHA = '9E9C22B31F111CE2A8CB44A0E995040F7A7B2E235C97A3535F25F5F7E4
 G0_EXP5_SOLVE_PBS_SHA = '8AFFA70004D705F335EF53DF56B1051BCF522D3DE61934CACAA71EE15D3520EE'
 G0_EXP5_NOTIF_SHA = '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11'
 G0_EXP5_WATCHDOG_SHA = 'E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21'
+AUTODRV_ADAPTER = 'mode1-autonomous-driver-v1'
+AUTODRV_CONTRACT_ID = 'AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V1'
+AUTODRV_PROFILE = {
+    'job': 'PK_AUTODRV_C2_SINGLEJOB_EQ',
+    'job_kind': 'SOLVE',
+    'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_entryq',
+    'manifest_filename': 'M1_AUTODRV_C2_SINGLEJOB_EQ_MANIFEST.json',
+    'manifest_sha': 'D09121CFFB0E1214C02776023F6A08C8B50CC638C782075B72E44B4B472E069C',
+    'pbs': 'submit_PK_AUTODRV_C2_SINGLEJOB_EQ.pbs',
+    'pbs_sha': '8004D9EB50AB2D2DA93F7D139B1602895A4B4C3A506169B3784BADC58CD46BEF',
+    'bundle_filename': 'AUTODRV_C2_BUNDLE.tar.gz',
+    'bundle_sha': '7ACAD0C2023164A43B118014F4ABA318559386EE3BAF53C1A64A1A993F2A43D0',
+    'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
+    'command_sha': '85CE6735882017C87D4CD75B905FF34117D7F66FF1C817DA4F175070FEAA0EBC',
+    'walltime_hours': 12,
+    'queue': 'entryq',
+}
+
 G0_EXP5_PREFLIGHT_PROFILES = {
     'EXP_V5_G0_PATCH_DC_EXACT_BINDING_V1': {
         'stage': 1, 'job_kind': 'DATACHECK', 'job': 'PK_EXP5_PATCH_EQ_Q1_DC',
@@ -900,9 +918,17 @@ def _user_in_acl_groups(query_stdout):
 
 def check(payload):
     global RUN
-    if payload.get('batch', {}).get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', 'mode1-rc03v4-stage1-qualification-v1', G0_EXP5_ADAPTER):
+    if payload.get('batch', {}).get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', 'mode1-rc03v4-stage1-qualification-v1', G0_EXP5_ADAPTER, AUTODRV_ADAPTER):
         target=payload['batch'].get('remote_run_dir','')
         require(re.fullmatch(r'/scratch(?:9|temp)/pr21vyci/runs/mode1_[a-z0-9_/]+',target) and '..' not in target, 'Unsafe Mode-I scratch path')
+        if payload.get('batch', {}).get('adapter') == AUTODRV_ADAPTER:
+            ad_jobs = payload.get('batch', {}).get('jobs') or []
+            require(len(ad_jobs) == 1 and ad_jobs[0].get('id') == AUTODRV_PROFILE['job']
+                    and ad_jobs[0].get('job_kind') == AUTODRV_PROFILE['job_kind'],
+                    'AUTODRV job mismatch for contract')
+            require(target == AUTODRV_PROFILE['run_dir'], 'AUTODRV remote_run_dir mismatch')
+            require(str(payload.get('manifest_sha256') or '').upper() == AUTODRV_PROFILE['manifest_sha'],
+                    'AUTODRV manifest sha mismatch')
         if payload.get('batch', {}).get('adapter') == G0_EXP5_ADAPTER:
             g0_cid = str(payload.get('batch', {}).get('g0_qualification_contract') or '')
             require(g0_cid in G0_EXP5_PREFLIGHT_PROFILES, 'Unknown EXP_V5 G0 contract: ' + g0_cid)
@@ -926,6 +952,7 @@ def check(payload):
     total_active_count, active_count = _count_effective_active_jobs(active.stdout, allow_stalled_reroute_exclusion=allow_stalled_reroute)
     is_case3_mc = payload.get('batch', {}).get('adapter') in ('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')
     is_python_cn = payload.get('batch', {}).get('adapter') in ('mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1')
+    is_autodrv = payload.get('batch', {}).get('adapter') == AUTODRV_ADAPTER
     if is_case3_mc:
         require(active_count == 0, 'Case 3 single-job scheduler exclusivity violated: active PBS job present')
     else:
@@ -933,7 +960,7 @@ def check(payload):
             require(total_active_count < 8, 'Reroute total scheduler ceiling (>=8) reached')
     facts = {}
     queue = payload.get('submission_queue', 'entry_imfdfkmq')
-    allowed_queues = ('entryq',) if is_g0_exp5_entryq else ('normal_imfdfkmq', 'entry_imfdfkmq')
+    allowed_queues = ('entryq',) if (is_g0_exp5_entryq or is_autodrv) else ('normal_imfdfkmq', 'entry_imfdfkmq')
     require(queue in allowed_queues, 'Unapproved queue')
     query = subprocess.run(['qstat', '-Qf', queue], stdout=subprocess.PIPE,
                            stderr=subprocess.PIPE, universal_newlines=True, timeout=20)
@@ -1026,8 +1053,9 @@ def check(payload):
             select_directive = '#PBS -l select=1:ncpus=1:mem='+str(job['memory_gb'])+'gb'
         else:
             select_directive = '#PBS -l select=1:ncpus='+str(cpus)+':mpiprocs=1:ompthreads='+str(cpus)+':mem='+str(job['memory_gb'])+'gb'
-        if is_python_cn:
-            directives = ['#PBS -q entry_imfdfkmq', '#PBS -m abe',
+        if is_python_cn or is_autodrv:
+            exp_pbs_q = 'entryq' if is_autodrv else 'entry_imfdfkmq'
+            directives = ['#PBS -q ' + exp_pbs_q, '#PBS -m abe',
                           '#PBS -M pr21vyci@mailserver.tu-freiberg.de',
                           select_directive,
                           '#PBS -l walltime='+('00:30:00' if is_rc03v4_stage1 else str(job['walltime_hours']).zfill(2)+':00:00'),
@@ -1035,6 +1063,10 @@ def check(payload):
                           'module load python/gcc/11.4.0/3.11.7',
                           'export OPENBLAS_NUM_THREADS=1', 'export OMP_NUM_THREADS=1',
                           'notification_install_terminal_trap', 'notify_start']
+            if is_autodrv:
+                directives += ['module load gcc/11.4.0 intel/2024.2.0 abaqus/2023',
+                               'tar -xzf', 'AUTODRV_C2_BUNDLE.tar.gz', '--mode real',
+                               '--repo-root', '--case case2', '--run-dir', '--resume']
         else:
             exp_pbs_q = 'entryq' if is_g0_exp5_entryq else 'entry_imfdfkmq'
             directives = ['#PBS -q ' + exp_pbs_q, '#PBS -m abe',
@@ -1066,6 +1098,13 @@ def check(payload):
                     and payload.get('manifest_sha256', '').upper() == g0_pf['manifest_sha']
                     and pbs_raw_sha == g0_pf['pbs_sha'],
                     'EXP_V5 G0 manifest or PBS hash mismatch for contract ' + g0_cid)
+        if batch.get('adapter') == AUTODRV_ADAPTER:
+            pbs_raw_sha = hashlib.sha256(pbs_path.read_bytes()).hexdigest().upper()
+            require(payload.get('manifest_sha256', '').upper() == AUTODRV_PROFILE['manifest_sha']
+                    and pbs_raw_sha == AUTODRV_PROFILE['pbs_sha']
+                    and facts.get(job['input'], '').lower() == AUTODRV_PROFILE['bundle_sha'].lower()
+                    and facts.get('job_notifications.sh', '').lower() == AUTODRV_PROFILE['notif_sha'].lower(),
+                    'AUTODRV manifest/PBS/bundle/notif hash mismatch')
         if is_rc03v4_stage1:
             validate_rc03v4_stage1_preflight(batch, payload, facts, pbs_text=text)
         for m_auth in re.findall(r'open\(\s*["\']([A-Za-z0-9_.-]+AUTHORIZATION\.json)["\']', text):
@@ -1087,13 +1126,15 @@ def check(payload):
 
     python_env = None
     prefix = 'export NOTIFICATION_CONFIG=' + str(cfg) + '\nsource ' + str(helper) + '\n'
-    if is_python_cn:
+    if is_python_cn or is_autodrv:
+        _ad_mods = 'gcc/11.4.0 intel/2024.2.0 abaqus/2023 python/gcc/11.4.0/3.11.7' if is_autodrv else 'python/gcc/11.4.0/3.11.7'
+        _ad_extra = ' && command -v ifort && command -v abaqus' if is_autodrv else ''
         python_env_out = run_shell('''if ! type module >/dev/null 2>&1; then
     source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
 fi
 module purge
-module load python/gcc/11.4.0/3.11.7
-python3 -c 'import numpy, scipy, matplotlib; print("PYOK", numpy.__version__, scipy.__version__, matplotlib.__version__)'
+module load ''' + _ad_mods + '''
+python3 -c 'import numpy, scipy, matplotlib; print("PYOK", numpy.__version__, scipy.__version__, matplotlib.__version__)' ''' + _ad_extra + '''
 ''')
         require('PYOK' in python_env_out, 'Python environment verification failed (numpy/scipy/matplotlib unavailable)')
         python_env = {'versions': python_env_out.strip().split()[-3:], 'raw': python_env_out.strip()}
@@ -1316,6 +1357,23 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
                 'input_sha256': facts[job['input']], 'dat_sha256': None,
                 'rc03v4_stage1_binding': rc03v4_binding,
                 'contract_files': list(RC03V4_CONTRACT_FILES),
+            }
+            continue
+        if batch.get('adapter') == AUTODRV_ADAPTER:
+            require(job['id'] == AUTODRV_PROFILE['job'] and job.get('input') in facts, 'Unbound AUTODRV bundle')
+            require(facts.get(job['input'], '').lower() == AUTODRV_PROFILE['bundle_sha'].lower()
+                    and facts.get('job_notifications.sh', '').lower() == AUTODRV_PROFILE['notif_sha'].lower(),
+                    'AUTODRV staged bundle/notification hash mismatch')
+            datachecks[job['id']] = {
+                'status': 'AUTODRV_ENV_PASS',
+                'input_sha256': facts[job['input']],
+                'python_env': python_env or {},
+                'pbs_syntax': 'PASS',
+                'dsh_check': 'PASS',
+                'notification_evidence': True,
+                'contract_id': AUTODRV_CONTRACT_ID,
+                'manifest_sha256': payload['manifest_sha256'].upper(),
+                'pbs_sha256': hashlib.sha256((RUN / job['pbs']).read_bytes()).hexdigest().upper(),
             }
             continue
         if batch.get('adapter') == G0_EXP5_ADAPTER:

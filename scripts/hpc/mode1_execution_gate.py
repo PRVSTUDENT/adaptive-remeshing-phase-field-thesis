@@ -54,6 +54,11 @@ _G0EXP5_SPEC = _rc03v4_importlib_util.spec_from_file_location('exp_v5_g0_patch_t
 g0exp5 = _rc03v4_importlib_util.module_from_spec(_G0EXP5_SPEC)
 _G0EXP5_SPEC.loader.exec_module(g0exp5)
 G0_EXP5_ADAPTER = g0exp5.G0_ADAPTER
+_AUTODRV_TRUST_PATH = Path(__file__).resolve().parent / 'autonomous_driver_trust_root.py'
+_AUTODRV_SPEC = _rc03v4_importlib_util.spec_from_file_location('autonomous_driver_trust_root', _AUTODRV_TRUST_PATH)
+autodrv = _rc03v4_importlib_util.module_from_spec(_AUTODRV_SPEC)
+_AUTODRV_SPEC.loader.exec_module(autodrv)
+AUTODRV_ADAPTER = autodrv.ADAPTER
 G0_EXP5_TECHNICAL_STAGE = g0exp5.G0_TECHNICAL_STAGE
 
 # ---------------------------------------------------------------------------
@@ -720,8 +725,8 @@ def validate_manifest(path, root=ROOT):
     path=Path(path).resolve()
     require(path.is_relative_to((root/'models/pandey_kumar_mode1').resolve()), 'Manifest outside Mode-I models')
     batch=load(path)
-    require(batch.get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-uel-trace-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', RC03V4_STAGE1_ADAPTER, G0_EXP5_ADAPTER) and batch.get('scientific_scope') in ('MODE1', 'FIVE_HOLE'), 'Qualified manifest required')
-    require(batch.get('technical_stage') in ('C1-0','C1-1','C1-2','CASE3_METHOD_C_N2','MODE1_BASELINE','EXPERIMENTAL_OFFSET','CONTINUUM_PREANALYSIS','UEL_TRACE','EXPERIMENTAL_IRREVERSIBLE','STAGGERED_SOLVER','FIVE_HOLE_AMOR','FIVE_HOLE_ADAPTED','FIVE_HOLE_CAUSAL_PILOT','PYTHON_COUPLED_NEWTON', RC03V4_STAGE1_TECHNICAL_STAGE, G0_EXP5_TECHNICAL_STAGE), 'Outside active scientific stages')
+    require(batch.get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-uel-trace-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1', RC03V4_STAGE1_ADAPTER, G0_EXP5_ADAPTER, AUTODRV_ADAPTER) and batch.get('scientific_scope') in ('MODE1', 'FIVE_HOLE'), 'Qualified manifest required')
+    require(batch.get('technical_stage') in ('C1-0','C1-1','C1-2','CASE3_METHOD_C_N2','MODE1_BASELINE','EXPERIMENTAL_OFFSET','CONTINUUM_PREANALYSIS','UEL_TRACE','EXPERIMENTAL_IRREVERSIBLE','STAGGERED_SOLVER','FIVE_HOLE_AMOR','FIVE_HOLE_ADAPTED','FIVE_HOLE_CAUSAL_PILOT','PYTHON_COUPLED_NEWTON', RC03V4_STAGE1_TECHNICAL_STAGE, G0_EXP5_TECHNICAL_STAGE, autodrv.TECHNICAL_STAGE), 'Outside active scientific stages')
     require(batch.get('automatic_retry') is False, 'Blind automatic retries disallowed')
     jobs=batch['jobs']
     require(1 <= len(jobs)==batch['max_submissions'] <= 2, 'Batch must contain 1-2 named jobs')
@@ -756,6 +761,7 @@ def validate_manifest(path, root=ROOT):
             or any(h in (UEL_EXPERIMENTAL_RC03V4, rc03v4.RC03V4_R3_UEL_SHA.lower()) for h in [str(v).lower() for v in files.values()])):
         require(False, 'RC03 V4 stage-1 classification requires the isolated experimental qualification adapter')
     is_g0_exp5 = (batch.get('adapter') == G0_EXP5_ADAPTER)
+    is_autodrv = (batch.get('adapter') == AUTODRV_ADAPTER)
     if (not is_g0_exp5) and (
             batch.get('technical_stage') == G0_EXP5_TECHNICAL_STAGE
             or batch.get('g0_qualification_contract') in tuple(g0exp5.G0_PROFILES)
@@ -772,6 +778,12 @@ def validate_manifest(path, root=ROOT):
             g0exp5.validate_g0_manifest(batch, files, jobs[0], path)
         except (ValueError, KeyError, TypeError) as _g0e:
             require(False, str(_g0e))
+    elif is_autodrv:
+        require(len(jobs) == 1 and batch.get('max_submissions') == 1, 'Autonomous driver requires exactly one job')
+        try:
+            autodrv.validate_adapter_manifest(batch, files, jobs[0], path)
+        except (ValueError, KeyError, TypeError) as _ade:
+            require(False, str(_ade))
     elif is_trace:
         require(batch.get('diagnostic_kind')=='NONINVASIVE_HISTORY_CALL_TRACE' and batch.get('hypothesis'), 'Reviewed trace hypothesis required')
         require(files.get('f42_experimental_offset_uel.for')==EXPERIMENTAL_OFFSET_UEL and files.get('job_notifications.sh'), 'Pinned trace parent/notifications required')
@@ -871,14 +883,14 @@ def validate_manifest(path, root=ROOT):
             # HPC campaign reconciliation (Decision A B0758A7F, owner Dec15):
             # generic adapter admits qualified multicore Python diagnostics;
             # Abaqus UEL execution stays single-rank serial (NOT SMP/MPI safe).
-            allowed_queues = ('entry_imfdfkmq', 'entryq') if is_g0_exp5 else ('entry_imfdfkmq',)
+            allowed_queues = ('entry_imfdfkmq', 'entryq') if (is_g0_exp5 or is_autodrv) else ('entry_imfdfkmq',)
             require(job['cpus'] in (1, 8, 16, 32, 64) and type(job['memory_gb']) is int and 1<=job['memory_gb']<=64 and type(job['walltime_hours']) is int and 1<=job['walltime_hours']<=12,'Resource bounds exceeded')
             require(job['execution'] in ('single-rank serial', 'shared-memory SMP') and job['queue'] in allowed_queues,'Serial/SMP routing required (Abaqus UEL: serial only)')
             if job.get('job_kind') == 'SOLVE' and files.get('f42_mixed_uel.for') == FROZEN_UEL:
                 require(job['cpus']==1 and job['execution']=='single-rank serial','Abaqus UEL SOLVE must remain single-rank serial')
         require(job['max_submissions']==1 and job.get('purpose') and job.get('input') in files,'Bound input/purpose/once-only limit required')
         require(re.fullmatch(r'submit_(?:M1_)?[A-Za-z0-9_]+[.]pbs',job['pbs']) and job['pbs'] in files,'Unbound/unsafe PBS script')
-        sub_q = job['queue'] if (is_g0_exp5 and job['queue'] in ('entry_imfdfkmq', 'entryq')) else 'entry_imfdfkmq'
+        sub_q = job['queue'] if ((is_g0_exp5 or is_autodrv) and job['queue'] in ('entry_imfdfkmq', 'entryq')) else 'entry_imfdfkmq'
         expected='powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q '+sub_q+' '+run+'/'+job['pbs']+'"'
         require(job['command']==expected and digest(canonical(expected).encode())==job['command_sha256'],'Command differs from exact guarded manifest')
         require(set(job.get('depends_on',[]))<=seen,'Unknown or cyclic predecessor')
@@ -1224,6 +1236,11 @@ def prepare(request,root=ROOT):
                 g0exp5.validate_g0_preflight(batch, proof, dc, files, job)
             except (ValueError, KeyError, TypeError) as _g0pe:
                 require(False, str(_g0pe))
+        elif batch.get('adapter') == AUTODRV_ADAPTER:
+            try:
+                autodrv.validate_adapter_preflight(proof, batch, files, job)
+            except (ValueError, KeyError, TypeError) as _adpe:
+                require(False, str(_adpe))
         elif batch.get('adapter') in ('mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1'):
             require(dc.get('status')=='PYTHON_ENV_PASS' and dc.get('input_sha256')==files[job['input']], 'Python environment verification required')
             require(all(dc.get('dependency_hashes',{}).get(d)==files[d] for d in job.get('dependency_files',[])), 'Python dependency source-hash mismatch')
@@ -1536,6 +1553,8 @@ def dependency_error(batch,key,job,root=ROOT,proof=None,record=None):
             g0exp5.assert_g0_dependency_ready(batch, read_ledger(root), proof=proof, root=root)
         except (ValueError, KeyError, TypeError) as error:
             return 'EXP_V5 G0 dependency/reservation invalid: ' + str(error)
+        return None
+    if batch.get('adapter') == AUTODRV_ADAPTER:
         return None
     if not job.get('depends_on'):return None
     try:

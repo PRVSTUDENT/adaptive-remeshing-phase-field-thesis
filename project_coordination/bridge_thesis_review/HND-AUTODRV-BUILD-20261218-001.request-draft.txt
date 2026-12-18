@@ -1,0 +1,214 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-AUTODRV-BUILD-20261218-001",
+    "task_id": "AUTONOMOUS_DRIVER_BUILD_V1",
+    "title": "Autonomous Method C single-job driver v1 offline build + tests (0 PBS; review before PBS validation)",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch": "exp/autonomous-driver-v1",
+    "base_branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "base_commit": "86d100d4c3cfaffa140b7332b497bca71ae8ddf6",
+    "commit_sha": "19281f1c6beb7949ec9f3babbea09a16b07551bc",
+    "model_used": "DeepSeek V4.1 Flash (latest)",
+    "research_contract": {
+        "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+        "method": "METHOD_C",
+        "operation": "method_c_autonomous_driver_build",
+        "numerical_uncertainty": "Offline software build only (0 PBS, no solver execution): the single-job autonomous Method C driver wraps existing cycle modules with EXP_V5_R2 UEL 3DCE168B and frozen CE8D5EDC untouched. Verified offline: gate/replay vs recorded Case 2 cycle metrics (C06 -12.1389% rejected/rollback, C08 3.63% peak severance), A6 contract/obstacle byte parity, synthetic-state receiver prepare for Cases 1/2/4 (0 ties, expected holes untouched), synthetic measurement fixture, strict missing-hole gate and separate post-processing failure classification, Case 3 real-mode fail-closed, free-auditor independent verification. Unverified until approved PBS validation: inline Abaqus subprocess execution/extraction and authentic ODB/DAT measurement; Case 3 pin-hole BC deck parameterization is pending (config only, real mode blocked).",
+        "expected_numerical_result": "Review of offline build + tests + free-auditor audit resolutions and approval decision for the next bounded stage: Case 2 single-job PBS known-answer validation first, then Cases 1+4 in parallel, then Case 3. No new PBS job is requested in this handoff; 0 PBS submitted; total PBS remains 166 (accounting only).",
+        "indicator_type": "METHOD_C_COMBINED_DRIVER",
+        "indicator_role": "METHOD_C_DRIVER",
+        "causal_evidence_status": "MISSING"
+    },
+    "governance_status": {
+        "task": "TASK 2 \u2014 AUTONOMOUS_DRIVER_BUILD_V1 (offline, 0 PBS until validation approved)",
+        "model_used": "DeepSeek V4.1 Flash (latest)",
+        "pbs_submissions_this_task": 0,
+        "cumulative_pbs_submissions_accounting_only": 166,
+        "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+        "r2_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+        "tolerances_unchanged": "hold gate +/-5% RF2; healing==0; max 3 halvings; severance RF2<=5% peak",
+        "live_hpc_scripts_modified": false,
+        "live_gate_modified": false,
+        "protocol_active": "ROLLBACK-ON-GATE-BREACH (owner-approved 2026-12-17 21:57 CET)",
+        "prior_review_reconciled": "HND-C22R-ADAPTINC-C4SEV-20261218-028 (raw APPROVE / CONTINUE; master OPEN)",
+        "master_goal_status": "OPEN"
+    },
+    "image_manifest": [],
+    "image_manifest_note": "No mesh/damage images regenerated: this is an offline software build (0 PBS) with no physics, UEL, framework or gate change. Genuine single-job meshes/figures will be generated only after the approved PBS validation runs. Evidence consists of commit-pinned source/tests/replay/dry-run artifacts listed in evidence_urls and evidence_manifest.",
+    "model_usage": {
+        "coordinator_sole_writer": "DeepSeek V4.1 Flash (latest)",
+        "free_auditor": "stealth/glyph-cluster:free completed read-only audit (19 turns / 52 tool uses): re-ran new tests (22 passed at audited pre-fix commit), verified UEL/frozen hashes and git scope; verdict PASS for offline/replay/dry-run build scope, REJECT for ready-for-real-run pending Case 3 real-mode guard, missing-hole gate strictness, and postprocess failure separation. All high/medium findings fixed and re-tested (23 passed).",
+        "free_explorer": "stealth/crux-alpha:free attempted once for read-only cycle-code interface mapping; terminated early with error and no usable final summary.",
+        "free_worker": "not used (no disjoint-file implementation task remained; coordinator is sole writer for shared files)."
+    },
+    "audit_and_fixes": {
+        "auditor_model": "free-auditor (stealth/glyph-cluster:free)",
+        "auditor_verdict_before_fixes": "PASS for offline/replay/dry-run build scope; REJECT for ready-for-real-run (blocking issues below); no scientific approval implied.",
+        "findings_fixed": [
+            "Case 3 real-mode not fail-closed -> AutonomousDriver raises REAL_EXECUTION_BLOCKED:case3 in mode=real; test_14.",
+            "Missing hole-untouched evidence silently accepted -> strict gate rejects MISSING_HOLE_UNTOUCHED_EVIDENCE in real/dry/mock; only --mode replay uses explicit recorded-metric-limited exemption; test_03.",
+            "Post-processing failure conflated with solver non-convergence -> solver_status=POSTPROCESS_FAILED with failure_phase/failure_reason, gate status REJECTED_POSTPROCESS_FAILED, separate cost counter; test_03/test_14; coarse-donor postprocess separated.",
+            "ODB extraction preflight -> explicit ODB_MISSING check added in _default_extract_odb.",
+            "Deterministic logging boundary documented (deterministic clock only dry-run/replay; real uses true UTC/walltime with deterministic event order/seq format).",
+            "PBS launcher staging -> emit-pbs-template now invokes driver from repository-layout-preserving BUNDLE_ROOT (default RUN_DIR/bundle) with --repo-root; test_13.",
+            "Evidence committed in branch (auditor snapshot predated commit); pre-existing missing-fixture failure documented as unrelated."
+        ]
+    },
+    "evidence_urls": {
+        "driver_core": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py",
+        "driver_abaqus_backend": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py",
+        "config_case1": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1.json",
+        "config_case2": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2.json",
+        "config_case3": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3.json",
+        "config_case4": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4.json",
+        "tests_core": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_v1.py",
+        "tests_abaqus_offline": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_abaqus_offline.py",
+        "build_report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/AUTONOMOUS_DRIVER_V1_BUILD_REPORT_20261218.md",
+        "evidence_manifest": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/AUTONOMOUS_DRIVER_V1_EVIDENCE_20261218.json",
+        "test_run_new": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/AUTONOMOUS_DRIVER_V1_TEST_RUN_NEW_20261218.txt",
+        "test_run_full_suite": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/AUTONOMOUS_DRIVER_V1_TEST_RUN_FULL_SUITE_20261218.txt",
+        "case2_replay_summary": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_replay/run_summary.json",
+        "case2_replay_history_csv": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_replay/full_history.csv",
+        "case2_replay_history_json": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_replay/full_history.json",
+        "case2_replay_cost": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_replay/cost_accounting.json",
+        "case2_replay_log": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_replay/driver.log.jsonl",
+        "case2_dry_run_summary": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_dry_run/run_summary.json",
+        "case2_dry_run_cost": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_dry_run/cost_accounting.json",
+        "case2_recorded_metrics": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/results/validation/adaptive_increment_controller_v1/C2_R125_NOLS_CYCLE_METRICS.json",
+        "rollback_protocol": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/19281f1c6beb7949ec9f3babbea09a16b07551bc/project_coordination/PROTOCOL_ROLLBACK_ON_GATE_BREACH_20261217.md"
+    },
+    "evidence_sha256": {
+        "driver_core": "3785A31875014DAF2A16232D194270AB23B93F1ECCB261695EF1E316A3BB98F9",
+        "driver_abaqus_backend": "98C6459B6770B1834E3497D298C2935B8F9A4ED94D8B9FEC4044BDD74C89434C",
+        "config_case1": "CD7BE8A886FBD122CFFC3FEAB0E2EB8019CCDC7C95BE052598D8BDE2F17124DC",
+        "config_case2": "5902948F6F5A7FCF0CA2D1A3D952B639CC149C6F765D8A510C68DE389FF799D8",
+        "config_case3": "E0C8D25DF9D67ADEFD39FBADCF12949A5E6E81E0BE6BE250E3274AFB405E5ED6",
+        "config_case4": "BFCADCDC6FFA997621E9365C0C82259B1F2558371619E2203C1E1554C79533F3",
+        "tests_core": "EAEF38AC3B6AC5E709850220B17C452F5DBF9EF1D49A2C538BE2A2FA55910875",
+        "tests_abaqus_offline": "2903AE9796065FE6621D2B5CA476A7A5EBBE210D0E3C8DE45866027D4BA3C60B",
+        "build_report": "17846B67D88B054158890E749F5A6B9D3CAC1DFB8BF7AAFCC11DF72AB80D5751",
+        "evidence_manifest": "D91EA55707D947F22A2465CE5E75FD3FFCB331732269907F947F8788EA646F6E",
+        "test_run_new": "3B926595437E083A5E73971FC6BDF26BB13F52897EB82C2E91BCD70FED440182",
+        "test_run_full_suite": "473DD7B5D5520F175F2BC93C0D2B669306D74275E1E10686505983A2879ABC62",
+        "case2_replay_summary": "BE738C2C5569617141196D540AC383D909E9F679B8073F8D51905C9E2E3BBB5F",
+        "case2_replay_history_csv": "9EA2506A08CA09BAB0ABAFA120D0657967A5E9C1114AAFACCA7685EC841A82B9",
+        "case2_replay_history_json": "5B956FA68AA6CAFDC57D3B7B5C40C9F1CE10C52F71C1A53112B64F5EC2B71A87",
+        "case2_replay_cost": "129B5543B1E89E1FBF9BD1DA1A24808B74777AB2FCCEC0C4A6579120F6B6E60A",
+        "case2_replay_log": "F8D4386482B473710702873182AD72CDA37E3A2F2B95CAFD0F488FCB8C4E89CE",
+        "case2_dry_run_summary": "E4E3EF5D3C64709BAF13A6DF6C1B4E10A75E6519DF57A0747159E590B3D4D08C",
+        "case2_dry_run_cost": "78E63D8D7FAAB6677B201EEBFC03DFB04C6A98A4D9B5E0003F9CA64C10B042F1",
+        "case2_recorded_metrics": "1599BCBDB26A27DF1A8341134FEFDE21D88EB54F3BB4500AFCF85BF7C00BAB31",
+        "rollback_protocol": "9FAC6C7096E9B5392D45E4A566DA1CAA44F40ED7FF53136DFDADA155D9F4FF1E"
+    },
+    "build_summary": {
+        "deliverables": [
+            "autonomous_driver_v1.py (state machine, gate, rollback, checkpoint/resume, history+cost, deterministic JSONL log, replay/mock/dry-run backends, CLI)",
+            "autonomous_driver_abaqus.py (real Abaqus backend: state loader, adaptive mark/remesh/transfer, EXP_V5_R2 deck + A6 contracts, inline subprocess solver/ODB extraction/measurement, bundle source manifest)",
+            "autonomous_driver_configs/case1..case4.json (pinned E=210, nu=0.3, k=1e-7, Gc=0.0027/0.00228(C3), l0=0.0075/0.0075/0.285/0.0080, hold gate 5%, max halvings 3, severance 5%, holes 0/1/3/7)",
+            "tests/test_autonomous_driver_v1.py + tests/test_autonomous_driver_abaqus_offline.py (23 tests)",
+            "AUTONOMOUS_DRIVER_V1_BUILD_REPORT_20261218.md + autonomous_driver_v1_evidence/ (manifest, replay + dry-run examples, test logs)"
+        ],
+        "single_job_loop": "One PBS allocation (1 CPU serial, no qsub): coarse donor Abaqus solve -> causal cutoff -> loop[mark -> remesh (existing conforming refiner/cavity) -> transfer (FIX-13/GAP-TG-06/POS_M) -> EXP_V5_R2 deck + fresh A6 contracts -> inline Abaqus solve -> ODB extraction -> metrics -> hold-gate -> accept/rollback+advance] -> severance. No agent between cycles. PBS launcher invokes driver from a repository-layout-preserving BUNDLE_ROOT (bundle_source_manifest).",
+        "rollback": "Internal ROLLBACK-ON-GATE-BREACH: donor unchanged on rejection, preserve rejected evidence, halve advance (target=donor.u2+advance/2), retry up to max_halvings=3; after 4th attempt stop STOPPED_PHYSICAL_SNAP_EVENT for review; non-convergence and post-processing failures follow the same path with distinct statuses REJECTED_NONCONVERGENCE / REJECTED_POSTPROCESS_FAILED.",
+        "gate_strictness": "Hold gate: |RF2 hold-end jump|<=5%, d/h healing==0, expected holes detected & untouched. Missing hole-untouched evidence for a with-holes case is rejected fail-closed (MISSING_HOLE_UNTOUCHED_EVIDENCE) in real/dry/mock modes; only --mode replay uses an explicit recorded-metric-limited exemption (C2 metrics JSON lacks the field; status source recorded NOT_PRESENT_IN_RECORDED_METRICS_JSON). Case 3 real mode is fail-closed (REAL_EXECUTION_BLOCKED:case3) until pin-hole BC/deck parameterization exists.",
+        "checkpoint_resume": "Atomic checkpoint before each solver call and after each attempt; interrupted in-progress attempt recorded as INTERRUPTED row, evidence preserved, same attempt spec rerun in fresh _rN dir without consuming a halving; terminal resume no-op; config/mode mismatch fails closed.",
+        "outputs": "config_snapshot.json, checkpoint.json, driver.log.jsonl (seq-monotonic), full_history.json/.csv (incl. rejected+interrupted), cost_accounting.json (incl. rejected walltime), run_summary.json, manifest.json",
+        "tests_new": "23 passed in 11.54s (full log in evidence/AUTONOMOUS_DRIVER_V1_TEST_RUN_NEW_20261218.txt)",
+        "tests_full_suite": "91 passed, 1 failed, 18 deselected in 53.29s (latest run after audit fixes; full log in evidence/AUTONOMOUS_DRIVER_V1_TEST_RUN_FULL_SUITE_20261218.txt). Sole failure is pre-existing/unrelated: test_exp_v5_r2_candidate::test_exp_v5_r2_fortran_minimal_diff_physics_abi_and_gfortran requires untracked fixture models/pandey_kumar_mode1/155_c5_candidate_mesh/f42_mixed_uel.for absent in this clean worktree. An earlier run also saw a transient Windows WinError 6 in test_entryq_reroute_candidate::test_08_ps1_ast_syntax_valid (passed in the first and latest runs). Zero failures in the 23 new tests.",
+        "case2_replay": {
+            "status": "COMPLETED_SEVERANCE",
+            "accepted_cycles": 7,
+            "rejected_attempts_count": 1,
+            "peak_rf2_kN": 0.63983094,
+            "final_rf2_kN": 0.023199412,
+            "final_rf2_pct_of_peak": 3.6259,
+            "severance_achieved": true,
+            "rejected_record": {
+                "label": "C06_R125_NOLS_HOLD_DIAGNOSTIC",
+                "rf2_hold_end_jump_pct": -12.1389,
+                "d_healing_count": 1,
+                "status": "REJECTED_GATE_BREACH",
+                "reasons": "RF2_HOLD_JUMP_-12.1389PCT_OUTSIDE_PM5PCT;DAMAGE_HEALING_COUNT_1"
+            },
+            "retry_after_halving": {
+                "cycle": 6,
+                "attempt_index": 2,
+                "halving_level": 1,
+                "advance_mm": 0.00015,
+                "target_u2_mm": 0.00685,
+                "label_consumed": "C07_R125_NOLS",
+                "accepted": true
+            },
+            "cost_totals": {
+                "accepted_cycle_attempts_count": 7,
+                "accepted_solver_wall_sec": 2849.0,
+                "coarse_donor_count": 1,
+                "coarse_donor_solver_wall_sec": 0.0,
+                "interrupted_attempts_count": 0,
+                "interrupted_solver_wall_sec": 0.0,
+                "rejected_attempts_count": 1,
+                "rejected_gate_breach_count": 1,
+                "rejected_nonconvergence_count": 0,
+                "rejected_postprocess_failed_count": 0,
+                "rejected_solver_wall_sec": 436.0,
+                "total_driver_wall_min": 0.07,
+                "total_driver_wall_sec": 4.5,
+                "total_solver_wall_min_incl_rejected": 54.75,
+                "total_solver_wall_sec_incl_rejected": 3285.0
+            }
+        },
+        "dry_run": {
+            "status": "COMPLETED_SEVERANCE",
+            "accepted_cycles": 3,
+            "peak_rf2_kN": 0.590013,
+            "final_rf2_kN": 0.02360052,
+            "final_rf2_pct_of_peak": 4.0,
+            "note": "synthetic deterministic backend, no Abaqus, non-physical"
+        },
+        "offline_geometry_and_contracts": {
+            "case1_prepare_synthetic": "1.25x conforming T3 cavity on authentic 2906-el coarse mesh with synthetic damage: 0 hanging ties, 0 holes expected.",
+            "case2_prepare_synthetic": "1.25x conforming T3 cavity on authentic 2906-el coarse mesh with synthetic damage: 0 hanging ties, 1/1 hole untouched, EXP_V5_R2 deck + A6 contracts written.",
+            "case4_prepare_synthetic": "conforming red-green Q4+T3 on authentic 2566-el coarse mesh with synthetic damage: 0 hanging ties, 7/7 holes untouched.",
+            "contract_parity": "A6 auth/exec text byte-identical to qualified Case 2 C01 package; A6 obstacle byte-identical to qualified Case 2 coarse donor obstacle.",
+            "solver_execution": "NOT RUN (0 PBS offline build; real backend subprocess/extraction/measurement await approved PBS validation)."
+        },
+        "invariants": {
+            "exp_v5_r2_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+            "exp_v5_r2_uel_sample_sha256_observed": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+            "exp_v5_r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+            "exp_v5_r2_uel_untouched": true,
+            "frozen_uel_sample_sha256_observed": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+            "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+            "frozen_uel_untouched": true,
+            "hold_gate_pct": 5.0,
+            "live_gate_modified": false,
+            "live_hpc_scripts_modified": false,
+            "max_halvings": 3,
+            "severance_rf2_fraction_of_peak": 0.05
+        },
+        "honest_gaps": [
+            "0 PBS offline build: real Abaqus subprocess/extraction and authentic ODB/DAT measurement unexecuted; next stage is approved PBS validation.",
+            "Case 3 config-only AND real-mode fail-closed (REAL_EXECUTION_BLOCKED:case3): cycle deck writer implements top-displacement Mode-I BCs; pin-hole pull BCs and coarse donor package pending; validate Case 3 last.",
+            "Cluster python 3.11.7 module must provide numpy/scipy/matplotlib imported by existing cycle modules; PBS launcher requires a BUNDLE_ROOT preserving repo-relative paths (bundle_source_manifest) and job_notifications.sh in RUN_DIR.",
+            "Case 2 recorded metrics JSON lacks explicit hole-untouched field; replay uses declared recorded-metric-limited exemption (NOT_PRESENT_IN_RECORDED_METRICS_JSON); real/dry/mock strict fail-closed and real backend checks receiver holes.",
+            "Deterministic logging byte-identical only in dry-run/replay (DeterministicClock); real mode uses real UTC/walltime with deterministic event order/seq format.",
+            "Post-processing failures after a completed solve are REJECTED_POSTPROCESS_FAILED (failure_phase/failure_reason, separate cost counter) and follow rollback; real backend broad exception capture is fail-closed by design.",
+            "Pre-existing unrelated full-suite failure: missing untracked fixture 155_c5_candidate_mesh/f42_mixed_uel.for in clean worktree; latest run 91 passed / 1 failed / 18 deselected; earlier transient WinError 6 on test_entryq_reroute_candidate::test_08 did not recur in latest run; 23 new tests passed in all runs."
+        ],
+        "validation_plan_after_approval": [
+            "Stage A: Case 2 single-job known-answer PBS validation (1 CPU, 16 GB, dual-channel notifications, no per-cycle qsub) via staged bundle_source_manifest + emit-pbs-template; compare gate/decision/severance behavior and metrics to recorded Case 2 cycle metrics; verify checkpointed resume.",
+            "Stage B: Cases 1 and 4 single-job runs in parallel.",
+            "Stage C: Case 3 after pin-hole BC/coarse donor parameterization and config review."
+        ],
+        "stop_boundary": "STOP for independent review before any PBS validation submission; 0 PBS executed; master goal OPEN; no GOAL_COMPLETE."
+    },
+    "requested_review": {
+        "decision_type_A_permission": "No execution requested in this handoff (0 PBS; STOP for review). After independent APPROVE, proceed only in the stated validation order: Case 2 single-job known-answer first, then Cases 1+4 parallel, then Case 3. Any new PBS job remains subject to the reviewed validation scope.",
+        "decision_type_B_scientific_acceptance": "Review offline autonomous driver build/tests/evidence: single-job loop, per-cycle checkpoint/resume, internal rollback-on-gate-breach (halve, max 3, preserve rejected), full history+cost incl. rejected attempts, deterministic logging boundary, per-case configs with frozen physics/tolerances, replay vs Case 2 recorded metrics (C06 gate breach + rollback, C08 severance), dry-run, contract/obstacle parity, free-auditor findings/resolutions (Case 3 real-mode block, strict missing-hole gate, separate postprocess failure classification), PBS bundle-root staging layout, and that frozen CE8D5EDC / EXP_V5_R2 3DCE168B and gates were not changed (no live scripts/hpc edits).",
+        "decision_type_C_overall_goal": "Master goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 remains OPEN. This subtask (TASK 2) stops at build-complete pending review; autonomous driver PBS validation and Case 3 strategy are next.",
+        "question": "Autonomous Method C single-job driver v1 offline build is complete at commit 19281f1c6 on branch exp/autonomous-driver-v1 from r3 HEAD 86d100d4c: 0 PBS, frozen CE8D5EDC and EXP_V5_R2 3DCE168B untouched, tolerances unchanged, 23 new tests passed (Case 2 recorded-metrics replay: C06 -12.14% rejected -> halve 0.0003->0.00015 mm -> retry accepted, C08 0.0232 kN = 3.63% peak severance; dry-run COMPLETED_SEVERANCE; A6 contract/obstacle byte parity; synthetic-state receiver prepare Cases 1/2/4 with 0 ties and expected holes untouched). free-auditor (stealth/glyph-cluster:free) verified hashes/scope and its high/medium findings (Case 3 real-mode block, strict missing-hole gate + explicit replay exemption, separate REJECTED_POSTPROCESS_FAILED) were fixed, re-tested, and documented; PBS template stages a repo-relative BUNDLE_ROOT. Case 3 is config-only and real-mode blocked pending pin-hole BC parameterization. Please review build/tests/evidence and decide on the bounded next stage (Case 2 single-job approved validation -> Cases 1+4 -> Case 3). Master OPEN; no GOAL_COMPLETE.",
+        "model_used": "DeepSeek V4.1 Flash (latest)"
+    }
+}
