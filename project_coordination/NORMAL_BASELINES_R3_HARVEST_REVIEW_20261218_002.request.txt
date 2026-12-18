@@ -1,0 +1,33 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-NORMAL-R3-HARVEST-20261218-002",
+    "task_id":  "NORMAL_BENCHMARK_HARVEST_20261218",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch":  "exp/normal-baselines-20261217",
+    "commit_sha":  "fab29629dddeeae5d00f4c069eb8e51f236263e1",
+    "model_used":  "Codex GPT-6 (exact variant not exposed)",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "normal_baseline_resolution_and_comparison",
+                              "numerical_uncertainty":  "Final solver exit statuses, RF2 peaks and terminal fracture paths remain unknown because all three jobs are still running.",
+                              "expected_numerical_result":  "Review provisional harvest, new correction receipt and concrete next operation after terminal scheduler states; no new submissions.",
+                              "indicator_type":  "SYNTHETIC_TEST",
+                              "indicator_role":  "SCHEMA_PLACEHOLDER_NO_INDICATOR_USED",
+                              "causal_evidence_status":  "PLANNED"
+                          },
+    "request":  "Review this post-harvest and correction-submission handoff. Provisional results and comparison are in the report. Case2 correction DC passed and solve is running; original Case3 and Case4 are running. No duplicate or new submission, no gate changes. Identify evidence or comparison corrections and next bounded operation. Master OPEN. Return exactly one json-fenced JSON response with no surrounding prose.",
+    "evidence":  {
+                     "report":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fab29629dddeeae5d00f4c069eb8e51f236263e1/project_coordination/OVERNIGHT_NORMAL_BASELINES_20261217.md",
+                     "comparison":  "Report includes explicit noncomparability, case3 paper peak non-reproduction and C06 gate breach",
+                     "case2_correction_dc_receipt":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fab29629dddeeae5d00f4c069eb8e51f236263e1/project_coordination/NORMAL_BASELINES_R3_CASE2_CORRECTION_DC_1429991_RECEIPT.json",
+                     "case2_review":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fab29629dddeeae5d00f4c069eb8e51f236263e1/project_coordination/NORMAL_BASELINES_R3_CASE2_CORRECTION_REVIEW_20261218_001.response.json",
+                     "case4_curve":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fab29629dddeeae5d00f4c069eb8e51f236263e1/project_coordination/NORMAL_BASELINES_R3_CASE4_1429968_CURVE_20261218.json",
+                     "case3_curve":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fab29629dddeeae5d00f4c069eb8e51f236263e1/project_coordination/NORMAL_BASELINES_R3_CASE3_1429990_CURVE_20261218.json",
+                     "odb_extractor":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fab29629dddeeae5d00f4c069eb8e51f236263e1/scripts/analysis/normal_baseline_odb_components.py",
+                     "status":  "Case4, Case3, Case2 correction SOLVEs R at last check; 12h limit. Exits and terminal ODB damage components MISSING. ODB component script synthetic smoke only.",
+                     "uel":  "EXP_V5_R3 capacity-only from R2 plus authorized two metadata anchor literals; 50-matched-state parity PASS; Method C remains R2, same formulation.",
+                     "indicator_clarification":  "Schema placeholder only; no sizing indicator used."
+                 }
+}
