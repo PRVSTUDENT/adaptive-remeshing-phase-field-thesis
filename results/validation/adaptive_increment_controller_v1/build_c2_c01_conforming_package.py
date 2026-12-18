@@ -85,12 +85,20 @@ def build_conforming_cycle_packages(
     walltime_solve_h: int = 2,
     hypothesis: str = "",
     l0_mm: Optional[float] = None,
+    rp_coords: Tuple[float, float] = (0.5, 1.0),
+    gc_kn_mm: Optional[float] = None,
+    e_gpa: Optional[float] = None,
+    nu: Optional[float] = None,
+    fix_bottom_u1_all: bool = False,
 ) -> Dict[str, Any]:
     """Write isolated EXP_V5_R2 DC + SOLVE packages for a conforming Q4+T3 receiver cycle."""
     assert len(tr_state.mesh.hanging_ties) == 0, "Conforming receiver must have 0 hanging ties"
     pkg_root = PKG_BASE / pkg_dir_name
     u2_hold = float(tr_state.u_ext_mm)
     eff_l0 = osh.L0 if l0_mm is None else float(l0_mm)
+    eff_gc = osh.GC if gc_kn_mm is None else float(gc_kn_mm)
+    eff_e = osh.E_GPA if e_gpa is None else float(e_gpa)
+    eff_nu = osh.NU if nu is None else float(nu)
 
     tmp_deck = pkg_root / "dc" / deck_name
     (pkg_root / "dc").mkdir(parents=True, exist_ok=True)
@@ -102,11 +110,11 @@ def build_conforming_cycle_packages(
         bottom_nids=sorted(tr_state.mesh.n_bottom),
         top_nids=sorted(tr_state.mesh.n_top),
         pin_nid=min(tr_state.mesh.n_pin),
-        rp_coords=(0.5, 1.0),
+        rp_coords=rp_coords,
         l0_mm=eff_l0,
-        gc_kn_mm=osh.GC,
-        e_gpa=osh.E_GPA,
-        nu=osh.NU,
+        gc_kn_mm=eff_gc,
+        e_gpa=eff_e,
+        nu=eff_nu,
         k_res=osh.K_RES,
         fix_top_u1=True,
         hanging_ties=[],
@@ -174,6 +182,7 @@ def build_conforming_cycle_packages(
         ("4" if step1_line_search else "0"),
         "*BOUNDARY",
         "N_BOTTOM, 2, 2, 0.0",
+        *(["N_BOTTOM, 1, 1, 0.0"] if fix_bottom_u1_all else []),
         "N_PIN, 1, 1, 0.0",
         "N_TOP, 1, 1, 0.0",
         "N_RP, 1, 1, 0.0",
