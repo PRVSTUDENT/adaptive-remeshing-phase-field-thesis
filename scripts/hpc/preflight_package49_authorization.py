@@ -554,6 +554,36 @@ G0_EXP5_PREFLIGHT_PROFILES.update({'NORMAL_BASELINE_R3_CASE1_DC_V1': {'job': 'PK
                                        'uel_sha': '0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A',
                                        'walltime_hours': 12}})
 
+# Exact R3 fixed benchmark preflight pins.
+G0_EXP5_PREFLIGHT_PROFILES.update({'NORMAL_BASELINE_R3_METHODA1_DC_V1': {'job': 'PK_NORM_R3_METHODA1_EQ_DC',
+                                       'job_kind': 'DATACHECK',
+                                       'manifest_sha': '8F3500DEF16CC907145CED85B45DC10135B27767C67DAF111F1B3B770A5A6B5E',
+                                       'pbs_sha': 'FE0FFFB3979A422827CD47A25835BCDA17E13E921F3BFFB45384C8F9E6826126',
+                                       'queue': 'entryq',
+                                       'run_dir': '/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda1_dc',
+                                       'stage': 1,
+                                       'uel_file': 'f42_mixed_uel_committed_obstacle_exp_v5_r3.for',
+                                       'uel_sha': '0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A',
+                                       'walltime_hours': 1},
+ 'NORMAL_BASELINE_R3_METHODA1_SOLVE_V1': {'dc_attempt_prefix': 'pk_norm_r3_methoda1_eq_dc_',
+                                          'dc_contract_id': 'NORMAL_BASELINE_R3_METHODA1_DC_V1',
+                                          'dc_job': 'PK_NORM_R3_METHODA1_EQ_DC',
+                                          'dc_manifest_sha': '8F3500DEF16CC907145CED85B45DC10135B27767C67DAF111F1B3B770A5A6B5E',
+                                          'dc_reservation_id': 'RES-PK_NORM_R3_METHODA1_EQ_DC-0001',
+                                          'dc_run_dir': '/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda1_dc',
+                                          'deck_heading': 'Method A Adapted Phase-Field Model: '
+                                                          'PK_F1859_J2_C1',
+                                          'job': 'PK_NORM_R3_METHODA1_EQ',
+                                          'job_kind': 'SOLVE',
+                                          'manifest_sha': '913EF2B1F0B82584A9E058CC8773091F987B4221FF7BC5F1D2949BE79AA95176',
+                                          'pbs_sha': '92F72FDEFE848D8835F9DC552043181404376EB9A871368C7D60526994A04B01',
+                                          'queue': 'entryq',
+                                          'run_dir': '/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda1_solve',
+                                          'stage': 2,
+                                          'uel_file': 'f42_mixed_uel_committed_obstacle_exp_v5_r3.for',
+                                          'uel_sha': '0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A',
+                                          'walltime_hours': 12}})
+
 def rc03v4_stage1_preflight_binding(contract_id=RC03V4_STAGE1_CONTRACT_ID):
     is_r3 = (contract_id == RC03V4_R3_STAGE1_CONTRACT_ID)
     return {

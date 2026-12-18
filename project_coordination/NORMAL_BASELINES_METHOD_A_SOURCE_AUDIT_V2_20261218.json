@@ -1,0 +1,258 @@
+{
+  "model_used": "Codex GPT-6 (exact variant not exposed)",
+  "master_goal_status": "OPEN",
+  "uel": "EXP_V5_R3 capacity-only from R2 plus authorized source hash anchors; parity passed",
+  "limitations": [
+    "Historical Method C Case 3 donor is not the newer R2 lane.",
+    "Card comparison alone does not establish boundary geometry equivalence or severance.",
+    "Adaptive holds and transfers are not replicated by a single fixed mesh."
+  ],
+  "cases": {
+    "1": {
+      "requested_case": 1,
+      "physical_mesh": "models/pandey_kumar_mode1/282_f1852_driver_selection/case1/PK_ADAPT_CASE_1_PHYS.inp",
+      "physical_sha256": "1AEAF9000153193B6A9CEBCD07F55F5E0B4768B672C048216A168364DAFFF379",
+      "solve_deck": "models/pandey_kumar_mode1/286_f1859_four_benchmark_reference_comparison/job2_adaptive_case1/PK_F1859_J2_C1.inp",
+      "solve_sha256": "B2CA3FF2891D667B0E3FB5A77DE54739878F7BCDF7409130E5B2F6796D7A7F18",
+      "method_c_reference": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/PK_C1_C00_EXP5R2_DONOR_V7.inp",
+      "method_c_reference_sha256": "1F228A229A0F5B1B6341FDFD39C762FF5EDEC6A27FEFC990202416011E46AFDD",
+      "nodes": 20223,
+      "elements": 20193,
+      "max_coordinate_rounding_delta_mm": 0.0,
+      "connectivity_equal": true,
+      "f1852_driver": "CONSTRUCTED_DAMAGE_ENVELOPE",
+      "historical_cards": {
+        "properties": [
+          "*UEL PROPERTY, ELSET=PHASE_QUAD\n0.0075, 0.0027, 210.0, 0.30, 1.0e-07, 20193.0",
+          "*UEL PROPERTY, ELSET=DISP_QUAD\n0.0075, 0.0027, 210.0, 0.30, 1.0e-07, 20193.0",
+          "*UEL PROPERTY, ELSET=PHASE_TRI\n0.0075, 0.0027, 210.0, 0.30, 1.0e-07, 20193.0",
+          "*UEL PROPERTY, ELSET=DISP_TRI\n0.0075, 0.0027, 210.0, 0.30, 1.0e-07, 20193.0"
+        ],
+        "thickness": [
+          "*SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT\n1.0"
+        ],
+        "amplitudes": [],
+        "boundaries": [
+          "*BOUNDARY\nN_BOTTOM, 2, 2, 0.0\nN_PIN, 1, 1, 0.0\nN_TOP, 1, 1, 0.0\nN_RP, 2, 2, 0.0050",
+          "*BOUNDARY\nN_RP, 2, 2, 0.0100"
+        ],
+        "steps": [
+          "*STEP, NAME=Step-1, NLGEOM=NO, INC=10000",
+          "*STATIC\n0.02, 1.0, 1.0e-7, 0.02",
+          "*STEP, NAME=Step-2, NLGEOM=NO, INC=20000",
+          "*STATIC\n0.002, 1.0, 1.0e-8, 0.002"
+        ]
+      },
+      "method_c_cards": {
+        "properties": [
+          "*UEL PROPERTY, ELSET=PHASE_QUAD\n0.0075, 0.002700, 210.0, 0.30, 1.0e-07, 2906.0",
+          "*UEL PROPERTY, ELSET=DISP_QUAD\n0.0075, 0.002700, 210.0, 0.30, 1.0e-07, 2906.0",
+          "*UEL PROPERTY, ELSET=PHASE_TRI\n0.0075, 0.002700, 210.0, 0.30, 1.0e-07, 2906.0",
+          "*UEL PROPERTY, ELSET=DISP_TRI\n0.0075, 0.002700, 210.0, 0.30, 1.0e-07, 2906.0"
+        ],
+        "thickness": [
+          "*SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT\n1.0"
+        ],
+        "amplitudes": [
+          "*AMPLITUDE, NAME=RAMP_HOLD_C1_V6\n0.0, 0.0, 0.20, 0.5813953488372093, 0.90, 1.0, 1.0, 1.0"
+        ],
+        "boundaries": [
+          "*BOUNDARY\nN_BOTTOM, 2, 2, 0.0\nN_PIN, 1, 1, 0.0\nN_TOP, 1, 1, 0.0",
+          "*BOUNDARY, AMPLITUDE=RAMP_HOLD_C1_V6\nN_RP, 2, 2, 0.008600"
+        ],
+        "steps": [
+          "*STEP, NAME=Step-1, NLGEOM=NO, INC=4000",
+          "*STATIC\n0.002, 1.0, 1.0e-11, 0.002"
+        ]
+      },
+      "pin_boundary_audit": {}
+    },
+    "2": {
+      "requested_case": 2,
+      "physical_mesh": "models/pandey_kumar_mode1/282_f1852_driver_selection/case2/PK_ADAPT_CASE_2_PHYS.inp",
+      "physical_sha256": "B08E73DD55DC77DF7A436ECE745C928C645F8BDF3DC18558A848509365038EF8",
+      "solve_deck": "models/pandey_kumar_mode1/286_f1859_four_benchmark_reference_comparison/job2_adaptive_case2/PK_F1859_J2_C2.inp",
+      "solve_sha256": "EDEC3DA4AA359151EECCC87C927039AFF7926B4466AD05C771E558B03BC39100",
+      "method_c_reference": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/PK_C2_C00_EXP5R2_DONOR_V4.inp",
+      "method_c_reference_sha256": "67E4331A5073C9F6A229D50755FB95E6F2F43394301F535FFE5120F4151A41A2",
+      "nodes": 17390,
+      "elements": 17280,
+      "max_coordinate_rounding_delta_mm": 0.0,
+      "connectivity_equal": true,
+      "f1852_driver": "CONSTRUCTED_DAMAGE_ENVELOPE",
+      "historical_cards": {
+        "properties": [
+          "*UEL PROPERTY, ELSET=PHASE_QUAD\n0.0075, 0.0027, 210.0, 0.30, 1.0e-07, 17280.0",
+          "*UEL PROPERTY, ELSET=DISP_QUAD\n0.0075, 0.0027, 210.0, 0.30, 1.0e-07, 17280.0",
+          "*UEL PROPERTY, ELSET=PHASE_TRI\n0.0075, 0.0027, 210.0, 0.30, 1.0e-07, 17280.0",
+          "*UEL PROPERTY, ELSET=DISP_TRI\n0.0075, 0.0027, 210.0, 0.30, 1.0e-07, 17280.0"
+        ],
+        "thickness": [
+          "*SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT\n1.0"
+        ],
+        "amplitudes": [],
+        "boundaries": [
+          "*BOUNDARY\nN_BOTTOM, 2, 2, 0.0\nN_PIN, 1, 1, 0.0\nN_TOP, 1, 1, 0.0\nN_RP, 2, 2, 0.0050",
+          "*BOUNDARY\nN_RP, 2, 2, 0.0120"
+        ],
+        "steps": [
+          "*STEP, NAME=Step-1, NLGEOM=NO, INC=10000",
+          "*STATIC\n0.02, 1.0, 1.0e-7, 0.02",
+          "*STEP, NAME=Step-2, NLGEOM=NO, INC=20000",
+          "*STATIC\n0.002, 1.0, 1.0e-8, 0.002"
+        ]
+      },
+      "method_c_cards": {
+        "properties": [
+          "*UEL PROPERTY, ELSET=PHASE_QUAD\n0.0075, 0.002700, 210.0, 0.30, 1.0e-07, 2906.0",
+          "*UEL PROPERTY, ELSET=DISP_QUAD\n0.0075, 0.002700, 210.0, 0.30, 1.0e-07, 2906.0",
+          "*UEL PROPERTY, ELSET=PHASE_TRI\n0.0075, 0.002700, 210.0, 0.30, 1.0e-07, 2906.0",
+          "*UEL PROPERTY, ELSET=DISP_TRI\n0.0075, 0.002700, 210.0, 0.30, 1.0e-07, 2906.0"
+        ],
+        "thickness": [
+          "*SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT\n1.0"
+        ],
+        "amplitudes": [
+          "*AMPLITUDE, NAME=RAMP_HOLD_C2_V3\n0.0, 0.0, 0.20, 0.7194244604316548, 0.90, 1.0, 1.0, 1.0"
+        ],
+        "boundaries": [
+          "*BOUNDARY\nN_BOTTOM, 2, 2, 0.0\nN_PIN, 1, 1, 0.0\nN_TOP, 1, 1, 0.0",
+          "*BOUNDARY, AMPLITUDE=RAMP_HOLD_C2_V3\nN_RP, 2, 2, 0.006950"
+        ],
+        "steps": [
+          "*STEP, NAME=Step-1, NLGEOM=NO, INC=4000",
+          "*STATIC\n0.002, 1.0, 1.0e-11, 0.002"
+        ]
+      },
+      "pin_boundary_audit": {}
+    },
+    "3": {
+      "requested_case": 3,
+      "physical_mesh": "models/pandey_kumar_mode1/282_f1852_driver_selection/case3/PK_ADAPT_CASE_3_PHYS.inp",
+      "physical_sha256": "82B984A46A038FCC605505B96F850894E3FBA58B1DDC5234C029631035EBAF4C",
+      "solve_deck": "models/pandey_kumar_mode1/286_f1859_four_benchmark_reference_comparison/job2_adaptive_case3/PK_F1859_J2_C3.inp",
+      "solve_sha256": "DDDC337F311F90EBD130882D2D1CD9AD4F3F1EDF59C95F3DD25009727ACCC14A",
+      "method_c_reference": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n0_resolved_donor/PK_C3_N0_RES_DONOR.inp",
+      "method_c_reference_sha256": "A3C1D8E3D9C82D42EEF9B6AA1EBAC929FC01093EEF0ABF375432342A500C53C7",
+      "nodes": 45021,
+      "elements": 45009,
+      "max_coordinate_rounding_delta_mm": 0.0,
+      "connectivity_equal": true,
+      "f1852_driver": "CONSTRUCTED_DAMAGE_ENVELOPE",
+      "historical_cards": {
+        "properties": [
+          "*UEL PROPERTY, ELSET=PHASE_QUAD\n0.2850, 0.0023, 210.0, 0.30, 1.0e-07, 45009.0",
+          "*UEL PROPERTY, ELSET=DISP_QUAD\n0.2850, 0.0023, 210.0, 0.30, 1.0e-07, 45009.0",
+          "*UEL PROPERTY, ELSET=PHASE_TRI\n0.2850, 0.0023, 210.0, 0.30, 1.0e-07, 45009.0",
+          "*UEL PROPERTY, ELSET=DISP_TRI\n0.2850, 0.0023, 210.0, 0.30, 1.0e-07, 45009.0"
+        ],
+        "thickness": [
+          "*SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT\n1.0"
+        ],
+        "amplitudes": [],
+        "boundaries": [
+          "*BOUNDARY\nN_LOWER_HOLE, 1, 2, 0.0\nN_UPPER_HOLE, 1, 1, 0.0\nN_RP, 2, 2, 0.0500",
+          "*BOUNDARY\nN_RP, 2, 2, 1.5000"
+        ],
+        "steps": [
+          "*STEP, NAME=Step-1, NLGEOM=NO, INC=10000",
+          "*STATIC\n0.02, 1.0, 1.0e-7, 0.02",
+          "*STEP, NAME=Step-2, NLGEOM=NO, INC=20000",
+          "*STATIC\n0.002, 1.0, 1.0e-8, 0.002"
+        ]
+      },
+      "method_c_cards": {
+        "properties": [
+          "*UEL PROPERTY, ELSET=COMB_QUAD\n0.2850000000, 0.0022800000, 210.000000, 0.300000, 1.000000e-07, 10643.0, 2.0",
+          "*UEL PROPERTY, ELSET=COMB_TRI\n0.2850000000, 0.0022800000, 210.000000, 0.300000, 1.000000e-07, 10643.0, 2.0",
+          "*UEL PROPERTY, ELSET=CONSTR_U5\n0.2850000000, 0.0022800000, 210.000000, 0.300000, 1.000000e-07, 10643.0, 2.0, 31929.0,"
+        ],
+        "thickness": [
+          "*SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT\n1.0"
+        ],
+        "amplitudes": [],
+        "boundaries": [
+          "*BOUNDARY\nN_LOWER_HOLE, 1, 2, 0.0\nN_UPPER_HOLE, 1, 1, 0.0\nN_RP, 1, 1, 0.0\nN_RP, 2, 2, 0.0480000000",
+          "*BOUNDARY\nN_LOWER_HOLE, 1, 2, 0.0\nN_UPPER_HOLE, 1, 1, 0.0\nN_RP, 1, 1, 0.0\nN_RP, 2, 2, 0.0650000000"
+        ],
+        "steps": [
+          "*STEP, NAME=Step-1, NLGEOM=NO, INC=100, UNSYMM=YES",
+          "*STATIC\n0.05, 1.0, 1.0E-06, 0.05",
+          "*STEP, NAME=Step-2, NLGEOM=NO, INC=400, UNSYMM=YES",
+          "*STATIC, RIKS\n0.02, 1.0, 1.0E-08, 0.02, 1.0, 999999, 2, 0.0535000000"
+        ]
+      },
+      "pin_boundary_audit": {
+        "N_LOWER_HOLE": {
+          "selected": 184,
+          "not_on_mesh_boundary": 0,
+          "nonboundary_node_ids": []
+        },
+        "N_UPPER_HOLE": {
+          "selected": 138,
+          "not_on_mesh_boundary": 0,
+          "nonboundary_node_ids": []
+        }
+      }
+    },
+    "5": {
+      "requested_case": 4,
+      "physical_mesh": "models/pandey_kumar_mode1/282_f1852_driver_selection/case5/PK_GEN_ADAPT_CASE_5_PHYS.inp",
+      "physical_sha256": "03D94042902BFF3052BC230B5B2F72DDAE2C717CF88E68E741A8AE6E141D9B0E",
+      "solve_deck": "models/pandey_kumar_mode1/286_f1859_four_benchmark_reference_comparison/job2_adaptive_case5/PK_F1859_J2_C5.inp",
+      "solve_sha256": "7FFA6E7ED7F80B30D77CB81F9081CFBD5EEC29739DC491050D62D5E43204466C",
+      "method_c_reference": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v6_cosine_entryq/solve/PK_C4_EXP5R2_SEVENHOLE_DONOR_V6_COSINE.inp",
+      "method_c_reference_sha256": "7626FEC2F8CD14C56D111D520530575D65E2DB9D96E3983E6ED89C79E27234C7",
+      "nodes": 15814,
+      "elements": 15411,
+      "max_coordinate_rounding_delta_mm": 0.0,
+      "connectivity_equal": true,
+      "f1852_driver": "NATIVE_ABAQUS_STRESS_RECOVERY_ERROR",
+      "historical_cards": {
+        "properties": [
+          "*UEL PROPERTY, ELSET=PHASE_QUAD\n0.0080, 0.0027, 210.0, 0.30, 1.0e-07, 15411.0",
+          "*UEL PROPERTY, ELSET=DISP_QUAD\n0.0080, 0.0027, 210.0, 0.30, 1.0e-07, 15411.0",
+          "*UEL PROPERTY, ELSET=PHASE_TRI\n0.0080, 0.0027, 210.0, 0.30, 1.0e-07, 15411.0",
+          "*UEL PROPERTY, ELSET=DISP_TRI\n0.0080, 0.0027, 210.0, 0.30, 1.0e-07, 15411.0"
+        ],
+        "thickness": [
+          "*SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT\n1.0"
+        ],
+        "amplitudes": [],
+        "boundaries": [
+          "*BOUNDARY\nN_BOTTOM, 2, 2, 0.0\nN_PIN, 1, 1, 0.0\nN_TOP, 1, 1, 0.0\nN_RP, 2, 2, 0.0050",
+          "*BOUNDARY\nN_RP, 2, 2, 0.0100"
+        ],
+        "steps": [
+          "*STEP, NAME=Step-1, NLGEOM=NO, INC=10000",
+          "*STATIC\n0.02, 1.0, 1.0e-7, 0.02",
+          "*STEP, NAME=Step-2, NLGEOM=NO, INC=20000",
+          "*STATIC\n0.002, 1.0, 1.0e-8, 0.002"
+        ]
+      },
+      "method_c_cards": {
+        "properties": [
+          "*UEL PROPERTY, ELSET=PHASE_QUAD\n0.0080, 0.002700, 210.0, 0.30, 1.0e-07, 2566.0",
+          "*UEL PROPERTY, ELSET=DISP_QUAD\n0.0080, 0.002700, 210.0, 0.30, 1.0e-07, 2566.0",
+          "*UEL PROPERTY, ELSET=PHASE_TRI\n0.0080, 0.002700, 210.0, 0.30, 1.0e-07, 2566.0",
+          "*UEL PROPERTY, ELSET=DISP_TRI\n0.0080, 0.002700, 210.0, 0.30, 1.0e-07, 2566.0"
+        ],
+        "thickness": [
+          "*SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT\n1.0"
+        ],
+        "amplitudes": [
+          "*AMPLITUDE, NAME=RAMP_HOLD_C4_V6_COSINE, DEFINITION=TABULAR\n0.000000, 0.000000000000, 0.005000, 0.020554577951, 0.010000, 0.041109155903, 0.015000, 0.061663733854\n0.020000, 0.082218311806, 0.025000, 0.102772889757, 0.030000, 0.123327467709, 0.035000, 0.143882045660\n0.040000, 0.164436623612, 0.045000, 0.184991201563, 0.050000, 0.205545779515, 0.055000, 0.226100357466\n0.060000, 0.246654935418, 0.065000, 0.267209513369, 0.070000, 0.287764091321, 0.075000, 0.308318669272\n0.080000, 0.328873247223, 0.085000, 0.349427825175, 0.090000, 0.369982403126, 0.095000, 0.390536981078\n0.100000, 0.411091559029, 0.105000, 0.431646136981, 0.110000, 0.452200714932, 0.115000, 0.472755292884\n0.120000, 0.493309870835, 0.125000, 0.513864448787, 0.130000, 0.534419026738, 0.135000, 0.554973604690\n0.140000, 0.575528182641, 0.145000, 0.596082760593, 0.150000, 0.616637338544, 0.155000, 0.637152603127\n0.160000, 0.657433149542, 0.165000, 0.677250039161, 0.170000, 0.696385750123, 0.175000, 0.714639533451\n0.180000, 0.731832356149, 0.185000, 0.747811309594, 0.190000, 0.762453374654, 0.195000, 0.775668450824\n0.200000, 0.787401574803, 0.205000, 0.797634273870, 0.210000, 0.806385020746, 0.215000, 0.813708778733\n0.220000, 0.819695648334, 0.225000, 0.824468648682, 0.230000, 0.828180688401, 0.235000, 0.831010800484\n0.240000, 0.833159733912, 0.245000, 0.834845010543, 0.250000, 0.836295569006, 0.255000, 0.837706814101\n0.260000, 0.839118059196, 0.265000, 0.840529304291, 0.270000, 0.841940549386, 0.275000, 0.843351794480\n0.280000, 0.844763039575, 0.285000, 0.846174284670, 0.290000, 0.847585529765, 0.295000, 0.848996774859\n0.300000, 0.850408019954, 0.305000, 0.851819265049, 0.310000, 0.853230510144, 0.315000, 0.854641755238\n0.320000, 0.856053000333, 0.325000, 0.857464245428, 0.330000, 0.858875490523, 0.335000, 0.860286735618\n0.340000, 0.861697980712, 0.345000, 0.863109225807, 0.350000, 0.864520470902, 0.355000, 0.865931715997\n0.360000, 0.867342961091, 0.365000, 0.868754206186, 0.370000, 0.870165451281, 0.375000, 0.871576696376\n0.380000, 0.872987941470, 0.385000, 0.874399186565, 0.390000, 0.875810431660, 0.395000, 0.877221676755\n0.400000, 0.878632921850, 0.405000, 0.880044166944, 0.410000, 0.881455412039, 0.415000, 0.882866657134\n0.420000, 0.884277902229, 0.425000, 0.885689147323, 0.430000, 0.887100392418, 0.435000, 0.888511637513\n0.440000, 0.889922882608, 0.445000, 0.891334127703, 0.450000, 0.892745372797, 0.455000, 0.894156617892\n0.460000, 0.895567862987, 0.465000, 0.896979108082, 0.470000, 0.898390353176, 0.475000, 0.899801598271\n0.480000, 0.901212843366, 0.485000, 0.902624088461, 0.490000, 0.904035333555, 0.495000, 0.905446578650\n0.500000, 0.906857823745, 0.505000, 0.908269068840, 0.510000, 0.909680313935, 0.515000, 0.911091559029\n0.520000, 0.912502804124, 0.525000, 0.913914049219, 0.530000, 0.915325294314, 0.535000, 0.916736539408\n0.540000, 0.918147784503, 0.545000, 0.919559029598, 0.550000, 0.920970274693, 0.555000, 0.922381519788\n0.560000, 0.923792764882, 0.565000, 0.925204009977, 0.570000, 0.926615255072, 0.575000, 0.928026500167\n0.580000, 0.929437745261, 0.585000, 0.930848990356, 0.590000, 0.932260235451, 0.595000, 0.933671480546\n0.600000, 0.935082725640, 0.605000, 0.936493970735, 0.610000, 0.937905215830, 0.615000, 0.939316460925\n0.620000, 0.940727706020, 0.625000, 0.942138951114, 0.630000, 0.943550196209, 0.635000, 0.944961441304\n0.640000, 0.946372686399, 0.645000, 0.947783931493, 0.650000, 0.949195176588, 0.655000, 0.950606421683\n0.660000, 0.952017666778, 0.665000, 0.953428911873, 0.670000, 0.954840156967, 0.675000, 0.956251402062\n0.680000, 0.957662647157, 0.685000, 0.959073892252, 0.690000, 0.960485137346, 0.695000, 0.961896382441\n0.700000, 0.963307627536, 0.705000, 0.964718872631, 0.710000, 0.966130117725, 0.715000, 0.967541362820\n0.720000, 0.968952607915, 0.725000, 0.970363853010, 0.730000, 0.971775098105, 0.735000, 0.973186343199\n0.740000, 0.974597588294, 0.745000, 0.976008833389, 0.750000, 0.977420078484, 0.755000, 0.978831323578\n0.760000, 0.980242568673, 0.765000, 0.981652334212, 0.770000, 0.983053244743, 0.775000, 0.984436556619\n0.780000, 0.985793747501, 0.785000, 0.987116623540, 0.790000, 0.988397422416, 0.795000, 0.989628910952\n0.800000, 0.990804476079, 0.805000, 0.991918207995, 0.810000, 0.992964974489, 0.815000, 0.993940485477\n0.820000, 0.994841346957, 0.825000, 0.995665103684, 0.830000, 0.996410270054, 0.835000, 0.997076348779\n0.840000, 0.997663837146, 0.845000, 0.998174220762, 0.850000, 0.998609954868, 0.855000, 0.998974433469\n0.860000, 0.999271946647, 0.865000, 0.999507626616, 0.870000, 0.999687383174, 0.875000, 0.999817829393\n0.880000, 0.999906198449, 0.885000, 0.999960252661, 0.890000, 0.999988185881, 0.895000, 0.999998520444\n0.900000, 1.000000000000, 1.000000, 1.000000000000"
+        ],
+        "boundaries": [
+          "*BOUNDARY\nN_BOTTOM, 2, 2, 0.0\nN_PIN, 1, 1, 0.0\nN_TOP, 1, 1, 0.0",
+          "*BOUNDARY, AMPLITUDE=RAMP_HOLD_C4_V6_COSINE\nN_RP, 2, 2, 0.006350"
+        ],
+        "steps": [
+          "*STEP, NAME=Step-1, NLGEOM=NO, INC=6000",
+          "*STATIC\n0.001, 1.0, 1.0e-11, 0.001"
+        ]
+      },
+      "pin_boundary_audit": {}
+    }
+  }
+}
