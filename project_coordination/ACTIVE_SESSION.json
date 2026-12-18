@@ -1,22 +1,20 @@
 ﻿{
-    "active": false,
-    "agent": "gemini-antigravity",
-    "session_id": "2026-12-18_0620_gemini-antigravity_method_c_c1_severance_c4_cycles",
-    "claimed_at_utc": "2026-12-18T05:20:00Z",
-    "released_at_utc": "2026-12-18T11:50:00Z",
-    "claim_note": "Goal: Case 1 C06+ to severance under PROTOCOL_ROLLBACK_ON_GATE_BREACH_20261217.md, then Case 4 first cycles from V7C donor (1429962) with bridge handoffs after each priority block. Branch exp/method-c-adaptive-increment-controller-v1-r3 ONLY.",
-    "task_id": "METHOD_C_CASE1_SEVERANCE_AND_CASE4_CYCLES_20261218",
-    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-    "started_at_utc": "2026-12-18T05:20:00Z",
-    "starting_commit": "2744754ce99dfbbace587b865ab58ed2b99d77d2",
+    "active": true,
+    "agent": "commandcode-deepseek-v4.1-flash",
+    "session_id": "2026-12-18_1330_commandcode_autonomous_driver_v1",
+    "claimed_at_utc": "2026-12-18T12:30:00Z",
+    "claim_note": "TASK 2 GOAL AUTONOMOUS_DRIVER_BUILD_V1 (offline, 0 PBS until validation approved): build single-job autonomous Method C driver wrapping existing cycle code on branch exp/autonomous-driver-v1 (worktree from exp/method-c-adaptive-increment-controller-v1-r3 HEAD 86d100d4c). Tests vs Case 2 recorded cycle metrics (mock/replay), dry-run; stop for review before PBS validation; bridge handoff at build-complete. Frozen UEL CE8D5EDC and EXP_V5_R2 3DCE168B unchanged; no live gate/physics edits.",
+    "task_id": "AUTONOMOUS_DRIVER_BUILD_V1",
+    "goal_id": "AUTONOMOUS_DRIVER_BUILD_V1",
+    "started_at_utc": "2026-12-18T12:30:00Z",
+    "starting_commit": "86d100d4c3cfaffa140b7332b497bca71ae8ddf6",
     "master_goal_status": "OPEN",
     "cumulative_pbs_submissions": 166,
     "write_scope": [
         "results/validation/adaptive_increment_controller_v1/**",
-        "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/**",
-        "scripts/hpc/**",
-        ".agents/scripts/Invoke-GuardedSsh.ps1",
-        "project_coordination/**"
+        "models/pandey_kumar_mode1/336_autonomous_driver_v1/**",
+        "project_coordination/**",
+        "docs/validation/AUTONOMOUS_DRIVER_V1_*"
     ],
-    "notes": "Single writer on exp/method-c-adaptive-increment-controller-v1-r3. Do not touch exp/normal-baselines-20261217, benchmark files, or Codex's OVERNIGHT_NORMAL_BASELINES file. Model: Gemini 4 Hydrogen (High)."
+    "notes": "Coordinator/sole writer. Model: DeepSeek V4.1 Flash (latest) high effort. Free subagents for read-only exploration/audits only. Preserve .commandcode/taste/ dirty path. No PBS submissions; master OPEN."
 }

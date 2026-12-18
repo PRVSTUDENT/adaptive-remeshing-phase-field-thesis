@@ -1,0 +1,56 @@
+﻿..............................................................F.....F... [ 79%]
+...................                                                      [100%]
+================================== FAILURES ===================================
+__________ EntryqRerouteCandidateTests.test_08_ps1_ast_syntax_valid ___________
+
+self = <test_entryq_reroute_candidate.EntryqRerouteCandidateTests testMethod=test_08_ps1_ast_syntax_valid>
+
+    def test_08_ps1_ast_syntax_valid(self) -> None:
+        for fname in ("Invoke-Mode1Execution.ps1", "Submit-Mode1Batch.ps1", "Invoke-GuardedSsh.ps1"):
+            fpath = CAND_DIR / fname
+            ps_cmd = (
+                f"$err=$null;[void][System.Management.Automation.Language.Parser]::ParseFile('{fpath}',[ref]$null,[ref]$err);"
+                "if($err -and $err.Count -gt 0){$err|ForEach-Object{$_.Message};exit 1}"
+            )
+>           proc = subprocess.run(["powershell", "-NoProfile", "-Command", ps_cmd], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_entryq_reroute_candidate.py:407:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\pruth\AppData\Local\Programs\Python\Python313\Lib\subprocess.py:554: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\pruth\AppData\Local\Programs\Python\Python313\Lib\subprocess.py:1005: in __init__
+    errread, errwrite) = self._get_handles(stdin, stdout, stderr)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\pruth\AppData\Local\Programs\Python\Python313\Lib\subprocess.py:1381: in _get_handles
+    p2cread = self._make_inheritable(p2cread)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: None args: ['powershell', '-NoProfile', '-Command', "$er...>
+handle = 2848
+
+    def _make_inheritable(self, handle):
+        """Return a duplicate of handle, which is inheritable"""
+>       h = _winapi.DuplicateHandle(
+            _winapi.GetCurrentProcess(), handle,
+            _winapi.GetCurrentProcess(), 0, 1,
+            _winapi.DUPLICATE_SAME_ACCESS)
+E       OSError: [WinError 6] The handle is invalid
+
+C:\Users\pruth\AppData\Local\Programs\Python\Python313\Lib\subprocess.py:1432: OSError
+________ test_exp_v5_r2_fortran_minimal_diff_physics_abi_and_gfortran _________
+
+    def test_exp_v5_r2_fortran_minimal_diff_physics_abi_and_gfortran() -> None:
+>       assert FROZEN_UEL_PATH.is_file() and _sha_upper(FROZEN_UEL_PATH) == FROZEN_UEL_SHA
+E       AssertionError: assert (False)
+E        +  where False = is_file()
+E        +    where is_file = WindowsPath('D:/Master thesis/autonomous-driver-v1/models/pandey_kumar_mode1/155_c5_candidate_mesh/f42_mixed_uel.for').is_file
+
+tests\test_exp_v5_r2_candidate.py:320: AssertionError
+LEGACY_TEST_RETIREMENT: 18 superseded candidate tests explicitly retired (see LEGACY_TEST_RETIREMENT_20261217.json); active acceptance suite unchanged.
+=========================== short test summary info ===========================
+FAILED tests/test_entryq_reroute_candidate.py::EntryqRerouteCandidateTests::test_08_ps1_ast_syntax_valid
+FAILED tests/test_exp_v5_r2_candidate.py::test_exp_v5_r2_fortran_minimal_diff_physics_abi_and_gfortran
+2 failed, 89 passed, 18 deselected in 58.93s

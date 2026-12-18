@@ -1,0 +1,104 @@
+{
+  "config": {
+    "case_id": "case2",
+    "coarse_donor": {
+      "campaign_id": "AUTONOMOUS_DRIVER_V1_CASE2",
+      "causal_cutoff": {
+        "expected_from_recorded": {
+          "elems": 2906,
+          "max_d": 0.30448127,
+          "rf2_end_kN": 0.5900127863060287,
+          "source": "1429595.mmaster02 Step-1 Inc 190 causal prefix",
+          "u2_mm": 0.0055014286
+        },
+        "fallback": "last_frame",
+        "rule": "max_d_threshold",
+        "scan": "chronological_first_crossing",
+        "threshold": 0.3
+      },
+      "deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/PK_C2_C00_EXP5R2_DONOR_V4.inp",
+      "job_base": "AUTOC2_C00_COARSE",
+      "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+    },
+    "cycle": {
+      "hold_gate_pct": 5.0,
+      "max_cycles": 12,
+      "max_halvings": 3,
+      "refinement": {
+        "cavity": {
+          "corridor_x_max_mm": 0.635,
+          "corridor_x_min_mm": 0.5,
+          "corridor_y_max_mm": 0.6,
+          "corridor_y_min_mm": 0.45,
+          "damage_node_threshold": 0.15,
+          "half_height_mm": 0.05,
+          "hole_clearance_mm": 0.01,
+          "include_damage_wake": true,
+          "min_elem_area_mm2": 0.0,
+          "mode": "damage_corridor",
+          "notes": "Adaptive tip/wake corridor selected from current donor damage; x<=0.635 plus hole clearance keeps the cavity clear of the off-axis hole rim (recorded loop used 0.50..0.635).",
+          "tip_ahead_mm": 0.085,
+          "wake_back_mm": 0.002
+        },
+        "ratio": 1.25,
+        "ratio_max_power": 3,
+        "ratio_power_rule": "min(cycle, ratio_max_power)",
+        "strategy": "ratio_cavity_base"
+      },
+      "severance": {
+        "rf2_fraction_of_peak": 0.05
+      },
+      "step1_line_search": false,
+      "step2_extrapolation": "NO",
+      "step2_line_search": false,
+      "step2_num_increments": 60,
+      "u2_advance_mm": 0.0003,
+      "wall_budget_sec": 39600.0
+    },
+    "geometry": {
+      "expected_holes": 1,
+      "hole_center": [
+        0.65,
+        0.65
+      ],
+      "hole_radius": 0.1,
+      "hole_radius_check_tol_mm": 1.5e-05,
+      "notch_root_x_mm": 0.5,
+      "plate_bounds": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "slit_a0": 0.5,
+      "slit_y": 0.5,
+      "tip_d_threshold": 0.5,
+      "tip_rule": "closest_hole_toward"
+    },
+    "l0_mm": 0.0075,
+    "material": {
+      "E_gpa": 210.0,
+      "gc_kn_mm": 0.0027,
+      "k_res": 1e-07,
+      "nu": 0.3,
+      "provenance": "Frozen benchmark constants (G0-03); unchanged by driver."
+    },
+    "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
+    "solver": {
+      "abaqus_executable": "abaqus",
+      "backend": "abaqus",
+      "cpus": 1,
+      "inactivity_timeout_sec": 7200.0,
+      "job_prefix": "AUTOC2",
+      "memory_gb": 16,
+      "notes": "Single rank serial inside one PBS allocation; no qsub per cycle.",
+      "per_attempt_timeout_sec": 14400.0
+    },
+    "status": "CONFIGURED_PRIMARY_KNOWN_ANSWER_VALIDATION_CASE",
+    "title": "Pandey & Kumar (2025) Sec 4.4 Plate with an Off-Axis Hole"
+  },
+  "config_sha256": "EA23AE2687BABFD7D22E9B953BB1F62685B372BDE6281165480EA7D5D967A4F0",
+  "driver_version": "1.0.0",
+  "mode": "replay",
+  "schema": "AUTONOMOUS_DRIVER_CONFIG_SNAPSHOT_V1"
+}

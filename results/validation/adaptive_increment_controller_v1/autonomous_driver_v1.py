@@ -1,0 +1,1513 @@
+#!/usr/bin/env python3
+"""Single-job autonomous Method C adaptive driver (AUTONOMOUS_DRIVER_BUILD_V1).
+
+Wraps existing Method C cycle physics code unchanged (EXP_V5_R2 UEL
+3DCE168B... and frozen CE8D5EDC... untouched; tolerances unchanged). One PBS job
+runs: coarse donor solve -> causal cutoff -> loop[mark -> remesh -> transfer ->
+deck/contracts -> Abaqus solve -> metrics -> hold-gate -> accept/rollback +
+advance] -> severance. No agent between cycles.
+
+Features:
+  * per-cycle checkpoint/resume (atomic checkpoint after each attempt);
+  * internal ROLLBACK-ON-GATE-BREACH (halve load advance, max 3 halvings,
+    preserve rejected attempts, then STOPPED_PHYSICAL_SNAP_EVENT);
+  * full history + cost accounting including rejected attempts;
+  * per-case JSON configuration with frozen physics/tolerance validation;
+  * deterministic JSONL logging;
+  * backends: real (autonomous_driver_abaqus.AbaqusBackend), replay of Case 2
+    recorded metrics, mock and dry-run backends (no PBS / no Abaqus).
+
+This module has no heavy physics imports; it is importable in unit tests and on
+the cluster. The real Abaqus backend lives in autonomous_driver_abaqus.py and is
+imported lazily by the CLI.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as _dt
+import hashlib
+import json
+import math
+import os
+import re
+import sys
+import time
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+
+DRIVER_VERSION = "1.0.0"
+THIS_DIR = Path(__file__).resolve().parent
+REPO_ROOT = THIS_DIR.parents[2]
+CONFIG_DIR = THIS_DIR / "autonomous_driver_configs"
+DEFAULT_C2_METRICS = THIS_DIR / "C2_R125_NOLS_CYCLE_METRICS.json"
+
+# ---- Pinned immutable scientific identifiers (must never be changed by the driver) ----
+EXP_V5_R2_UEL_FILENAME = "f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+EXP_V5_R2_UEL_SHA256 = "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35"
+EXP_V5_R2_ANCHOR_SHA256 = "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111"
+FROZEN_UEL_SHA256 = "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+PINNED_E_GPA = 210.0
+PINNED_NU = 0.30
+PINNED_GC_KN_MM = 0.0027
+PINNED_GC_CASE3_KN_MM = 0.00228
+PINNED_K_RES = 1.0e-7
+TOL_FORCE_CONTINUITY_PCT = 5.0
+SEVERANCE_RF2_FRACTION = 0.05
+MAX_HALVINGS = 3
+PINNED_L0_BY_CASE = {
+    "case1": 0.0075,
+    "case2": 0.0075,
+    "case3": 0.285,
+    "case4": 0.0080,
+}
+EXPECTED_HOLES_BY_CASE = {"case1": 0, "case2": 1, "case3": 3, "case4": 7}
+
+# Status constants
+STATUS_RUNNING = "RUNNING"
+STATUS_COMPLETED_SEVERANCE = "COMPLETED_SEVERANCE"
+STATUS_STOPPED_MAX_CYCLES = "STOPPED_MAX_CYCLES"
+STATUS_STOPPED_PHYSICAL_SNAP_EVENT = "STOPPED_PHYSICAL_SNAP_EVENT"
+STATUS_PAUSED_WALL_BUDGET = "PAUSED_WALL_BUDGET"
+STATUS_FAILED_COARSE_DONOR = "FAILED_COARSE_DONOR"
+STATUS_FAILED_CONFIG = "FAILED_CONFIG"
+TERMINAL_STATUSES = {
+    STATUS_COMPLETED_SEVERANCE,
+    STATUS_STOPPED_MAX_CYCLES,
+    STATUS_STOPPED_PHYSICAL_SNAP_EVENT,
+    STATUS_FAILED_COARSE_DONOR,
+}
+ACCEPTED_STATUS = "ACCEPTED"
+REJECTED_GATE_BREACH = "REJECTED_GATE_BREACH"
+REJECTED_NONCONVERGENCE = "REJECTED_NONCONVERGENCE"
+INTERRUPTED_STATUS = "INTERRUPTED"
+
+CHECKPOINT_SCHEMA = "AUTONOMOUS_DRIVER_CHECKPOINT_V1"
+HISTORY_SCHEMA = "AUTONOMOUS_DRIVER_FULL_HISTORY_V1"
+COST_SCHEMA = "AUTONOMOUS_DRIVER_COST_ACCOUNTING_V1"
+SUMMARY_SCHEMA = "AUTONOMOUS_DRIVER_RUN_SUMMARY_V1"
+MANIFEST_SCHEMA = "AUTONOMOUS_DRIVER_MANIFEST_V1"
+
+CSV_COLUMNS = [
+    "seq", "kind", "cycle", "attempt_index", "attempt_id", "halving_level", "label",
+    "accepted", "status", "rejection_reason", "rejection_reasons",
+    "parent_donor_attempt_id", "retry_of_attempt_id", "donor_attempt_id",
+    "advance_mm", "target_u2_mm", "u2_start_mm", "u2_end_mm",
+    "max_d_before", "max_d_after_hold", "max_d_end",
+    "rf2_transfer_inc1_jump_pct", "rf2_hold_end_jump_pct",
+    "e_el_hold_end_jump_pct", "e_fr_hold_end_jump_pct",
+    "d_healing_count", "h_healing_count", "min_dd", "min_dh",
+    "rf2_end_kN", "e_el_end_kNmm", "e_fr_end_kNmm",
+    "elems", "q4", "t3", "n_nodes", "hanging_ties",
+    "nodes_d_ge_0p5", "tip_x_mm", "tip_y_mm", "tip_to_hole_rim_mm",
+    "holes_detected", "holes_untouched", "holes_status_source",
+    "sta_completed_successfully", "exit_status", "solver_status",
+    "peak_rf2_kN", "rf2_pct_of_peak", "severance_reached",
+    "solver_wall_sec", "driver_wall_sec", "cumulative_solver_wall_sec",
+    "pbs_walltime", "replay_record_index", "source_inp", "source_ev_dir",
+    "cutoff_step", "cutoff_inc", "cutoff_t", "cutoff_rule",
+    "cutoff_max_d", "cutoff_trigger_value",
+    "interrupted", "resume_epoch",
+]
+
+
+# ---- Small utilities -------------------------------------------------------------
+def sha256_upper_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest().upper()
+
+
+def sha256_upper_file(path: Path) -> str:
+    return sha256_upper_bytes(Path(path).read_bytes())
+
+
+def sha256_lower_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest().lower()
+
+
+def atomic_write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(text.replace("\r\n", "\n").encode("utf-8"))
+    os.replace(tmp, path)
+
+
+def canonical_json(obj: Any) -> str:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"))
+
+
+def config_sha256(cfg: Dict[str, Any]) -> str:
+    return sha256_upper_bytes(canonical_json(cfg).encode("utf-8"))
+
+
+def parse_hms_sec(text: str) -> float:
+    parts = [float(x) for x in str(text).strip().split(":")]
+    if len(parts) == 3:
+        return parts[0] * 3600.0 + parts[1] * 60.0 + parts[2]
+    if len(parts) == 2:
+        return parts[0] * 60.0 + parts[1]
+    return parts[0] if parts else 0.0
+
+
+def _clean_float(value: Any) -> Optional[float]:
+    if value is None:
+        return None
+    try:
+        f = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(f):
+        return None
+    return f
+
+
+def _round_or_none(value: Any, ndigits: int = 6) -> Optional[float]:
+    f = _clean_float(value)
+    return None if f is None else round(f, ndigits)
+
+
+# ---- Clocks (deterministic for tests / dry-run, system for real) -----------------
+class SystemClock:
+    def utc_now(self) -> str:
+        return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def monotonic(self) -> float:
+        return time.monotonic()
+
+
+class DeterministicClock:
+    """Fixed-step logical clock so dry-run/replay logs and histories are byte-identical."""
+
+    def __init__(self, start_utc: str = "2026-12-18T00:00:00Z", utc_step_sec: float = 1.0,
+                 mono_step_sec: float = 0.5) -> None:
+        t = _dt.datetime.strptime(start_utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_dt.timezone.utc)
+        self._utc = t
+        self._utc_step = float(utc_step_sec)
+        self._mono = 0.0
+        self._mono_step = float(mono_step_sec)
+
+    def utc_now(self) -> str:
+        s = self._utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+        self._utc = self._utc + _dt.timedelta(seconds=self._utc_step)
+        return s
+
+    def monotonic(self) -> float:
+        v = self._mono
+        self._mono += self._mono_step
+        return v
+
+
+# ---- Per-case configuration load/validation --------------------------------------
+def config_path_for_case(case_id: str) -> Path:
+    if case_id not in PINNED_L0_BY_CASE:
+        raise ValueError(f"Unknown case_id: {case_id!r}")
+    return CONFIG_DIR / f"{case_id}.json"
+
+
+def validate_case_config(raw: Dict[str, Any]) -> None:
+    """Fail-closed validation: frozen physics and registered tolerances must match."""
+    errs: List[str] = []
+    if raw.get("schema") != "AUTONOMOUS_DRIVER_CASE_CONFIG_V1":
+        errs.append(f"schema must be AUTONOMOUS_DRIVER_CASE_CONFIG_V1, got {raw.get('schema')!r}")
+    case_id = raw.get("case_id")
+    if case_id not in PINNED_L0_BY_CASE:
+        errs.append(f"case_id invalid: {case_id!r}")
+    else:
+        l0 = _clean_float(raw.get("l0_mm"))
+        if l0 is None or abs(l0 - PINNED_L0_BY_CASE[case_id]) > 1e-12:
+            errs.append(f"l0_mm must equal pinned {PINNED_L0_BY_CASE[case_id]} for {case_id}, got {raw.get('l0_mm')!r}")
+    mat = raw.get("material") or {}
+    if _clean_float(mat.get("E_gpa")) != PINNED_E_GPA:
+        errs.append(f"material.E_gpa must stay {PINNED_E_GPA}")
+    if _clean_float(mat.get("nu")) != PINNED_NU:
+        errs.append(f"material.nu must stay {PINNED_NU}")
+    if _clean_float(mat.get("k_res")) != PINNED_K_RES:
+        errs.append(f"material.k_res must stay {PINNED_K_RES}")
+    exp_gc = PINNED_GC_CASE3_KN_MM if case_id == "case3" else PINNED_GC_KN_MM
+    if _clean_float(mat.get("gc_kn_mm")) != exp_gc:
+        errs.append(f"material.gc_kn_mm must stay {exp_gc} for {case_id}")
+    cyc = raw.get("cycle") or {}
+    if _clean_float(cyc.get("hold_gate_pct")) != TOL_FORCE_CONTINUITY_PCT:
+        errs.append(f"cycle.hold_gate_pct must stay {TOL_FORCE_CONTINUITY_PCT}")
+    if int(cyc.get("max_halvings", -1)) != MAX_HALVINGS:
+        errs.append(f"cycle.max_halvings must stay {MAX_HALVINGS}")
+    sev = cyc.get("severance") or {}
+    if _clean_float(sev.get("rf2_fraction_of_peak")) != SEVERANCE_RF2_FRACTION:
+        errs.append(f"cycle.severance.rf2_fraction_of_peak must stay {SEVERANCE_RF2_FRACTION}")
+    adv = _clean_float(cyc.get("u2_advance_mm"))
+    if adv is None or adv <= 0:
+        errs.append("cycle.u2_advance_mm must be > 0")
+    if int(cyc.get("max_cycles", 0)) < 1:
+        errs.append("cycle.max_cycles must be >= 1")
+    if int(cyc.get("step2_num_increments", 0)) < 1:
+        errs.append("cycle.step2_num_increments must be >= 1")
+    ref = cyc.get("refinement") or {}
+    if ref.get("strategy") not in ("ratio_cavity_base", "red_green_current"):
+        errs.append("cycle.refinement.strategy must be ratio_cavity_base or red_green_current")
+    if _clean_float(ref.get("ratio")) is None or float(ref.get("ratio", 0)) <= 1.0:
+        errs.append("cycle.refinement.ratio must be > 1.0")
+    geom = raw.get("geometry") or {}
+    exp_h = EXPECTED_HOLES_BY_CASE.get(case_id)
+    if exp_h is not None and int(geom.get("expected_holes", -1)) != exp_h:
+        errs.append(f"geometry.expected_holes must be {exp_h} for {case_id}")
+    if not raw.get("coarse_donor", {}).get("deck_rel"):
+        errs.append("coarse_donor.deck_rel missing")
+    if errs:
+        raise ValueError("Invalid autonomous driver config: " + "; ".join(errs))
+
+
+def load_case_config(path: Optional[Path] = None, case_id: Optional[str] = None) -> Dict[str, Any]:
+    if path is None:
+        if case_id is None:
+            raise ValueError("Provide path or case_id")
+        path = config_path_for_case(case_id)
+    p = Path(path)
+    if not p.is_absolute():
+        cand = REPO_ROOT / p
+        p = cand if cand.is_file() else (THIS_DIR / p)
+    raw = json.loads(p.read_text(encoding="utf-8"))
+    validate_case_config(raw)
+    raw = dict(raw)
+    raw["_config_path"] = str(p.as_posix())
+    return raw
+
+
+# ---- Logging ----------------------------------------------------------------------
+class DriverLogger:
+    def __init__(self, path: Path, clock: Any) -> None:
+        self.path = Path(path)
+        self.clock = clock
+        self.seq = 0
+
+    def event(self, name: str, **fields: Any) -> Dict[str, Any]:
+        self.seq += 1
+        rec: Dict[str, Any] = {"seq": self.seq, "utc": self.clock.utc_now(), "event": name}
+        for k in sorted(fields):
+            v = fields[k]
+            if isinstance(v, Path):
+                v = v.as_posix()
+            rec[k] = v
+        line = json.dumps(rec, sort_keys=True, separators=(",", ":"))
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("a", encoding="utf-8", newline="\n") as fh:
+            fh.write(line + "\n")
+        return rec
+
+    @staticmethod
+    def line_count(path: Path) -> int:
+        if not path.is_file():
+            return 0
+        return sum(1 for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip())
+
+
+# ---- Gate evaluation (PROTOCOL_ROLLBACK_ON_GATE_BREACH_20261217, unchanged) ------
+def evaluate_gate(cfg: Dict[str, Any], metrics: Dict[str, Any], donor_state: Dict[str, Any]) -> Dict[str, Any]:
+    """Pure gate decision. Never mutates inputs.
+
+    Rule: |RF2 hold jump vs donor| <= 5%, d/h healing == 0 (plus expected holes
+    untouched where recorded); solver non-convergence follows the same rollback path.
+    Returns {"accepted": bool, "status": ..., "reasons": [...]}.
+    """
+    del donor_state  # donor used only for provenance; jumps are precomputed in metrics
+    cyc = cfg["cycle"]
+    reasons: List[str] = []
+    solver_status = metrics.get("solver_status") or "SOLVED"
+    exit_status = metrics.get("exit_status")
+    sta = metrics.get("sta_completed_successfully")
+    solver_failed = (
+        solver_status != "SOLVED"
+        or (exit_status is not None and int(exit_status) != 0)
+        or (sta is False)
+        or metrics.get("missing_outputs") is True
+    )
+    if solver_failed:
+        reason = "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE"
+        if metrics.get("failure_reason"):
+            reason = f"{reason}:{metrics['failure_reason']}"
+        reasons.append(reason)
+        return {"accepted": False, "status": REJECTED_NONCONVERGENCE, "reasons": reasons}
+
+    jump = _clean_float(metrics.get("rf2_hold_end_jump_pct"))
+    if jump is None:
+        reasons.append("MISSING_RF2_HOLD_END_JUMP")
+    elif abs(jump) > float(cyc["hold_gate_pct"]) + 1e-12:
+        reasons.append(f"RF2_HOLD_JUMP_{jump:+.4f}PCT_OUTSIDE_PM{float(cyc['hold_gate_pct']):g}PCT")
+    if int(metrics.get("d_healing_count") or 0) > 0:
+        reasons.append(f"DAMAGE_HEALING_COUNT_{int(metrics['d_healing_count'])}")
+    if int(metrics.get("h_healing_count") or 0) > 0:
+        reasons.append(f"HISTORY_HEALING_COUNT_{int(metrics['h_healing_count'])}")
+
+    exp_holes = int(cfg["geometry"].get("expected_holes", 0))
+    if exp_holes > 0:
+        detected = metrics.get("holes_detected")
+        if detected is not None and int(detected) != exp_holes:
+            reasons.append(f"HOLE_COUNT_{int(detected)}_NE_EXPECTED_{exp_holes}")
+        untouched = metrics.get("holes_untouched")
+        if untouched is False:
+            reasons.append("HOLE_INTERIOR_TOUCHED")
+    if reasons:
+        return {"accepted": False, "status": REJECTED_GATE_BREACH, "reasons": reasons}
+    return {"accepted": True, "status": ACCEPTED_STATUS, "reasons": []}
+
+
+# ---- Backends ---------------------------------------------------------------------
+class ReplaySolverBackend:
+    """Replay recorded Case 2 per-cycle metrics through the driver decision engine."""
+
+    def __init__(self, cfg: Dict[str, Any], metrics_json: Path, clock: Any = None) -> None:
+        self.cfg = cfg
+        self.clock = clock
+        self.path = Path(metrics_json)
+        data = json.loads(self.path.read_text(encoding="utf-8"))
+        self.schema = data.get("schema")
+        self.cycles: List[Dict[str, Any]] = list(data.get("cycles", []))
+        self.baseline: Dict[str, Any] = dict(data.get("baseline_c00", {}))
+        self.cursor = 0
+
+    def run_coarse_donor(self, cfg: Dict[str, Any], run_dir: Path) -> Dict[str, Any]:
+        b = self.baseline
+        state = {
+            "attempt_id": "coarse_donor",
+            "label": "C00_DONOR_REPLAY",
+            "u2_mm": float(b["u2_mm"]),
+            "rf2_kN": float(b["rf2_end_kN"]),
+            "e_elastic_kNmm": float(b["e_el_end_kNmm"]),
+            "e_fracture_kNmm": float(b["e_fr_end_kNmm"]),
+            "max_d": float(b["max_d"]),
+            "elems": int(b.get("elems", 0)),
+            "q4": int(b.get("q4", 0)),
+            "t3": int(b.get("t3", 0)),
+            "n_nodes": int(b.get("n_nodes", 0)),
+            "hanging_ties": int(b.get("hanging_ties", 0)),
+            "state_loader": None,
+        }
+        metrics = {
+            "solver_status": "SOLVED",
+            "exit_status": 0,
+            "sta_completed_successfully": True,
+            "u2_mm": state["u2_mm"],
+            "rf2_kN": state["rf2_kN"],
+            "e_elastic_kNmm": state["e_elastic_kNmm"],
+            "e_fracture_kNmm": state["e_fracture_kNmm"],
+            "max_d": state["max_d"],
+            "elems": state["elems"], "q4": state["q4"], "t3": state["t3"], "n_nodes": state["n_nodes"],
+            "cutoff_step": 1, "cutoff_inc": 190,
+            "cutoff_t": None, "cutoff_rule": "REPLAY_RECORDED_CASE2_BASELINE_C00",
+            "cutoff_max_d": state["max_d"], "cutoff_trigger_value": 0.30,
+            "replay_record_index": -1,
+        }
+        return {
+            "attempt_id": "coarse_donor",
+            "solver_status": "SOLVED",
+            "metrics": metrics,
+            "state": state,
+            "solver_wall_sec": 0.0,
+            "attempt_dir_rel": "donor/replay_coarse_donor",
+        }
+
+    def _record_to_metrics(self, rec: Dict[str, Any], idx: int) -> Dict[str, Any]:
+        exit_status = int(rec.get("exit_status", 0))
+        sta = bool(rec.get("sta_completed_successfully", True))
+        solver_status = "SOLVED" if (exit_status == 0 and sta) else "SOLVER_FAILED"
+        tip = rec.get("tip_xy_mm")
+        tip_x = float(tip[0]) if isinstance(tip, (list, tuple)) and len(tip) >= 2 and tip[0] is not None else None
+        tip_y = float(tip[1]) if isinstance(tip, (list, tuple)) and len(tip) >= 2 and tip[1] is not None else None
+        nodes_ge = rec.get("n_nodes_ge_0.5", rec.get("nodes_d_ge_0p5"))
+        holes_untouched = rec.get("holes_untouched")
+        holes_source = rec.get("holes_status_source")
+        if holes_untouched is None:
+            holes_source = "NOT_PRESENT_IN_RECORDED_METRICS_JSON"
+        return {
+            "solver_status": solver_status,
+            "exit_status": exit_status,
+            "sta_completed_successfully": sta,
+            "label": rec.get("label"),
+            "u2_start_mm": rec.get("u2_start_mm"),
+            "u2_end_mm": rec.get("u2_end_mm"),
+            "target_u2_mm": rec.get("u2_end_mm"),
+            "max_d_before": rec.get("max_d_before"),
+            "max_d_after_hold": rec.get("max_d_after_hold"),
+            "max_d_end": rec.get("max_d_end"),
+            "rf2_transfer_inc1_jump_pct": rec.get("rf2_transfer_inc1_jump_pct"),
+            "rf2_hold_end_jump_pct": rec.get("rf2_hold_end_jump_pct"),
+            "e_el_hold_end_jump_pct": rec.get("e_el_hold_end_jump_pct"),
+            "e_fr_hold_end_jump_pct": rec.get("e_fr_hold_end_jump_pct"),
+            "d_healing_count": int(rec.get("d_healing_count", 0)),
+            "h_healing_count": int(rec.get("h_healing_count", 0)),
+            "min_dd": rec.get("min_dd"),
+            "min_dh": rec.get("min_dh"),
+            "rf2_end_kN": rec.get("rf2_end_kN"),
+            "e_el_end_kNmm": rec.get("e_el_end_kNmm"),
+            "e_fr_end_kNmm": rec.get("e_fr_end_kNmm"),
+            "elems": rec.get("elems"), "q4": rec.get("q4"), "t3": rec.get("t3"),
+            "n_nodes": rec.get("n_nodes"),
+            "hanging_ties": rec.get("hanging_ties"),
+            "nodes_d_ge_0p5": nodes_ge,
+            "tip_xy_mm": tip,
+            "tip_x_mm": tip_x, "tip_y_mm": tip_y,
+            "tip_source": rec.get("tip_source"),
+            "tip_max_x_xy_mm": rec.get("tip_max_x_xy_mm"),
+            "tip_to_hole_rim_mm": rec.get("tip_to_hole_rim_mm"),
+            "n_frames_post_hold": rec.get("n_frames_post_hold"),
+            "holes_detected": rec.get("holes_detected"),
+            "holes_untouched": holes_untouched,
+            "holes_status_source": holes_source,
+            "pbs_walltime": rec.get("pbs_walltime"),
+            "replay_record_index": idx,
+            "source_inp": rec.get("inp"),
+            "source_ev_dir": None,
+        }
+
+    def run_cycle_attempt(self, cfg: Dict[str, Any], run_dir: Path, request: Dict[str, Any]) -> Dict[str, Any]:
+        if self.cursor >= len(self.cycles):
+            raise RuntimeError(f"ReplaySolverBackend exhausted after {self.cursor} recorded cycles")
+        idx = self.cursor
+        rec = self.cycles[idx]
+        self.cursor += 1
+        metrics = self._record_to_metrics(rec, idx)
+        wall = parse_hms_sec(rec.get("pbs_walltime", "00:00:00")) if rec.get("pbs_walltime") else 0.0
+        state = {
+            "attempt_id": request["attempt_id"],
+            "label": rec.get("label"),
+            "u2_mm": float(metrics["u2_end_mm"]),
+            "rf2_kN": float(metrics["rf2_end_kN"]),
+            "e_elastic_kNmm": float(metrics["e_el_end_kNmm"]),
+            "e_fracture_kNmm": float(metrics["e_fr_end_kNmm"]),
+            "max_d": float(metrics["max_d_end"]),
+            "elems": int(metrics.get("elems") or 0),
+            "q4": int(metrics.get("q4") or 0),
+            "t3": int(metrics.get("t3") or 0),
+            "n_nodes": int(metrics.get("n_nodes") or 0),
+            "hanging_ties": int(metrics.get("hanging_ties") or 0),
+            "state_loader": None,
+        }
+        return {
+            "attempt_id": request["attempt_id"],
+            "solver_status": metrics["solver_status"],
+            "metrics": metrics,
+            "state": state,
+            "solver_wall_sec": wall,
+            "attempt_dir_rel": "attempts/replay_%s" % (rec.get("label") or f"rec{idx}"),
+        }
+
+
+class MockSolverBackend:
+    """Scripted mock backend for unit tests (no Abaqus, deterministic)."""
+
+    def __init__(self, cfg: Dict[str, Any], cycle_script: Sequence[Any],
+                 coarse_state: Optional[Dict[str, Any]] = None, clock: Any = None,
+                 coarse_wall_sec: float = 5.0, write_evidence_dirs: bool = True) -> None:
+        self.cfg = cfg
+        self.cycle_script = list(cycle_script)
+        self.coarse_state = dict(coarse_state or self.default_mock_donor_state(cfg))
+        self.clock = clock
+        self.cursor = 0
+        self.coarse_wall_sec = float(coarse_wall_sec)
+        self.write_evidence_dirs = bool(write_evidence_dirs)
+        self.requests: List[Dict[str, Any]] = []
+
+    @staticmethod
+    def default_mock_donor_state(cfg: Dict[str, Any]) -> Dict[str, Any]:
+        return {
+            "attempt_id": "coarse_donor",
+            "label": "C00_DONOR_MOCK",
+            "u2_mm": 0.005501,
+            "rf2_kN": 0.590013,
+            "e_elastic_kNmm": 0.00162285,
+            "e_fracture_kNmm": 5.4480e-5,
+            "max_d": 0.3045,
+            "elems": 2906, "q4": 2801, "t3": 105, "n_nodes": 3010, "hanging_ties": 0,
+            "state_loader": None,
+        }
+
+    def run_coarse_donor(self, cfg: Dict[str, Any], run_dir: Path) -> Dict[str, Any]:
+        st = dict(self.coarse_state)
+        metrics = {
+            "solver_status": "SOLVED", "exit_status": 0, "sta_completed_successfully": True,
+            "u2_mm": st["u2_mm"], "rf2_kN": st["rf2_kN"],
+            "e_elastic_kNmm": st["e_elastic_kNmm"], "e_fracture_kNmm": st["e_fracture_kNmm"],
+            "max_d": st["max_d"], "elems": st["elems"], "q4": st["q4"], "t3": st["t3"],
+            "n_nodes": st["n_nodes"],
+            "cutoff_step": 1, "cutoff_inc": 190, "cutoff_t": 0.38,
+            "cutoff_rule": "max_d_threshold", "cutoff_max_d": st["max_d"],
+            "cutoff_trigger_value": 0.30,
+        }
+        return {
+            "attempt_id": "coarse_donor", "solver_status": "SOLVED", "metrics": metrics,
+            "state": st, "solver_wall_sec": self.coarse_wall_sec,
+            "attempt_dir_rel": "donor/mock_coarse_donor",
+        }
+
+    def _normalize(self, request: Dict[str, Any], item: Dict[str, Any]) -> Dict[str, Any]:
+        donor = request["donor_state"]
+        cfg = self.cfg
+        metric_over = item.get("metrics", item)
+        m = dict(metric_over)
+        hold_jump = float(m.get("rf2_hold_end_jump_pct", -0.2))
+        m.setdefault("rf2_transfer_inc1_jump_pct", 0.0)
+        m.setdefault("rf2_hold_end_jump_pct", hold_jump)
+        m.setdefault("e_el_hold_end_jump_pct", hold_jump)
+        m.setdefault("e_fr_hold_end_jump_pct", abs(hold_jump) * 0.5)
+        m.setdefault("d_healing_count", 0)
+        m.setdefault("h_healing_count", 0)
+        m.setdefault("min_dd", 0.0)
+        m.setdefault("min_dh", 0.0)
+        m.setdefault("exit_status", 0)
+        m.setdefault("sta_completed_successfully", True)
+        m.setdefault("solver_status", "SOLVED")
+        m.setdefault("u2_start_mm", donor["u2_mm"])
+        m.setdefault("u2_end_mm", request["target_u2_mm"])
+        m.setdefault("max_d_before", donor["max_d"])
+        m.setdefault("max_d_after_hold", donor["max_d"])
+        m.setdefault("max_d_end", donor["max_d"])
+        m.setdefault("rf2_end_kN", donor["rf2_kN"])
+        m.setdefault("e_el_end_kNmm", donor["e_elastic_kNmm"] * (1.0 + float(m["e_el_hold_end_jump_pct"]) / 100.0))
+        m.setdefault("e_fr_end_kNmm", donor["e_fracture_kNmm"] * (1.0 + float(m["e_fr_hold_end_jump_pct"]) / 100.0))
+        m.setdefault("elems", donor["elems"] + 20)
+        m.setdefault("q4", donor["q4"])
+        m.setdefault("t3", donor["t3"] + 20)
+        m.setdefault("n_nodes", donor["n_nodes"] + 10)
+        m.setdefault("hanging_ties", 0)
+        m.setdefault("nodes_d_ge_0p5", 0)
+        m.setdefault("tip_xy_mm", [0.5, 0.5])
+        m.setdefault("tip_x_mm", m["tip_xy_mm"][0])
+        m.setdefault("tip_y_mm", m["tip_xy_mm"][1])
+        m.setdefault("tip_to_hole_rim_mm", None)
+        exp_h = int(cfg["geometry"].get("expected_holes", 0))
+        m.setdefault("holes_detected", exp_h if exp_h else None)
+        m.setdefault("holes_untouched", True if exp_h else None)
+        m.setdefault("holes_status_source", "MOCK")
+        m.setdefault("n_frames_post_hold", 50)
+        m.setdefault("label", item.get("label") or f"MOCK_CYCLE_{request['cycle']}_ATT{request['attempt_index']}")
+        m.setdefault("pbs_walltime", None)
+        m.setdefault("replay_record_index", None)
+        m.setdefault("source_inp", None)
+        m.setdefault("source_ev_dir", None)
+        return m
+
+    def run_cycle_attempt(self, cfg: Dict[str, Any], run_dir: Path, request: Dict[str, Any]) -> Dict[str, Any]:
+        self.requests.append(dict(request))
+        if self.cursor >= len(self.cycle_script):
+            raise RuntimeError(f"MockSolverBackend script exhausted at attempt {request['attempt_id']}")
+        item = self.cycle_script[self.cursor]
+        self.cursor += 1
+        if callable(item):
+            item = item(request)
+        if not isinstance(item, dict):
+            raise TypeError(f"Mock script item must be dict or callable returning dict, got {type(item)!r}")
+        if item.get("raise"):
+            if self.write_evidence_dirs:
+                adir = Path(run_dir) / "attempts" / request["attempt_id"]
+                adir.mkdir(parents=True, exist_ok=True)
+                (adir / "interrupted_partial.json").write_text(
+                    json.dumps({"attempt_id": request["attempt_id"], "interrupted": True,
+                                "reason": str(item["raise"])}, indent=2, sort_keys=True) + "\n",
+                    encoding="utf-8")
+            raise RuntimeError(str(item["raise"]))
+        metrics = self._normalize(request, item)
+        wall = float(item.get("solver_wall_sec", 10.0))
+        if self.write_evidence_dirs:
+            adir = Path(run_dir) / "attempts" / request["attempt_id"]
+            adir.mkdir(parents=True, exist_ok=True)
+            (adir / "mock_evidence.json").write_text(
+                json.dumps({"attempt_id": request["attempt_id"], "mock": True, "metrics": metrics},
+                           indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        state = {
+            "attempt_id": request["attempt_id"],
+            "label": metrics["label"],
+            "u2_mm": float(metrics["u2_end_mm"]),
+            "rf2_kN": float(metrics["rf2_end_kN"]),
+            "e_elastic_kNmm": float(metrics["e_el_end_kNmm"]),
+            "e_fracture_kNmm": float(metrics["e_fr_end_kNmm"]),
+            "max_d": float(metrics["max_d_end"]),
+            "elems": int(metrics.get("elems") or 0),
+            "q4": int(metrics.get("q4") or 0),
+            "t3": int(metrics.get("t3") or 0),
+            "n_nodes": int(metrics.get("n_nodes") or 0),
+            "hanging_ties": int(metrics.get("hanging_ties") or 0),
+            "state_loader": None,
+        }
+        return {
+            "attempt_id": request["attempt_id"],
+            "solver_status": metrics["solver_status"],
+            "metrics": metrics,
+            "state": state,
+            "solver_wall_sec": wall,
+            "attempt_dir_rel": f"attempts/{request['attempt_id']}",
+        }
+
+
+class DryRunBackend(MockSolverBackend):
+    """Deterministic no-Abaqus backend for --mode dry-run: accepts 3 synthetic cycles
+    (RF2 0.59 -> 0.472 -> 0.236 -> 0.0236 kN = 4% of initial peak) and reaches
+    COMPLETED_SEVERANCE. Clearly synthetic; never physical evidence."""
+
+    def __init__(self, cfg: Dict[str, Any], clock: Any = None) -> None:
+        super().__init__(cfg, cycle_script=[], clock=clock, write_evidence_dirs=True)
+        self._n = 0
+
+    def run_cycle_attempt(self, cfg: Dict[str, Any], run_dir: Path, request: Dict[str, Any]) -> Dict[str, Any]:
+        self._n += 1
+        donor_rf2 = float(request["donor_state"]["rf2_kN"])
+        factor = {1: 0.8, 2: 0.5, 3: 0.1}.get(self._n, 0.99)
+        rf2_end = donor_rf2 * factor
+        item = {
+            "solver_wall_sec": 1.0 * self._n,
+            "metrics": {
+                "rf2_end_kN": rf2_end,
+                "max_d_end": min(1.0, float(request["donor_state"]["max_d"]) + 0.05),
+                "nodes_d_ge_0p5": self._n,
+            },
+            "label": f"DRYRUN_C{request['cycle']:02d}_A{request['attempt_index']:02d}",
+        }
+        self.cycle_script.append(item)
+        return super().run_cycle_attempt(cfg, run_dir, request)
+
+
+# ---- Driver state machine ---------------------------------------------------------
+class AutonomousDriver:
+    def __init__(self, cfg: Dict[str, Any], run_dir: Path, backend: Any,
+                 clock: Any = None, mode: str = "dry-run") -> None:
+        validate_case_config(cfg)
+        self.cfg = cfg
+        self.case_id = cfg["case_id"]
+        self.config_sha = config_sha256({k: v for k, v in cfg.items() if not k.startswith("_")})
+        self.run_dir = Path(run_dir).resolve()
+        self.run_dir.mkdir(parents=True, exist_ok=True)
+        self.backend = backend
+        self.clock = clock if clock is not None else SystemClock()
+        self.mode = mode
+        self.logger = DriverLogger(self.run_dir / "driver.log.jsonl", self.clock)
+
+        # state machine variables (persisted in checkpoint)
+        self.phase = "init"
+        self.status = STATUS_RUNNING
+        self.donor: Optional[Dict[str, Any]] = None
+        self.base_donor: Optional[Dict[str, Any]] = None
+        self.accepted_cycles = 0
+        self.current_cycle = 1
+        self.attempt_index = 1
+        self.halving_level = 0
+        self.current_advance_mm = float(cfg["cycle"]["u2_advance_mm"])
+        self.rejected_streak_in_cycle = 0
+        self.peak_rf2_kN = 0.0
+        self.in_progress: Optional[Dict[str, Any]] = None
+        self.resume_epoch = 0
+        self.log_seq = 0
+        self.history: List[Dict[str, Any]] = []
+        self.history_seq = 0
+        self.cumulative_solver_wall_sec = 0.0
+        self.termination_reason: Optional[str] = None
+        self.driver_started_monotonic = self.clock.monotonic()
+
+    # -- paths
+    @property
+    def checkpoint_path(self) -> Path:
+        return self.run_dir / "checkpoint.json"
+
+    @property
+    def history_json_path(self) -> Path:
+        return self.run_dir / "full_history.json"
+
+    @property
+    def history_csv_path(self) -> Path:
+        return self.run_dir / "full_history.csv"
+
+    @property
+    def cost_json_path(self) -> Path:
+        return self.run_dir / "cost_accounting.json"
+
+    @property
+    def summary_json_path(self) -> Path:
+        return self.run_dir / "run_summary.json"
+
+    @property
+    def manifest_json_path(self) -> Path:
+        return self.run_dir / "manifest.json"
+
+    @property
+    def config_snapshot_path(self) -> Path:
+        return self.run_dir / "config_snapshot.json"
+
+    # -- checkpoint
+    def _checkpoint_payload(self) -> Dict[str, Any]:
+        return {
+            "schema": CHECKPOINT_SCHEMA,
+            "driver_version": DRIVER_VERSION,
+            "case_id": self.case_id,
+            "mode": self.mode,
+            "config_sha256": self.config_sha,
+            "status": self.status,
+            "phase": self.phase,
+            "accepted_cycles": self.accepted_cycles,
+            "current_cycle": self.current_cycle,
+            "attempt_index": self.attempt_index,
+            "halving_level": self.halving_level,
+            "current_advance_mm": self.current_advance_mm,
+            "rejected_streak_in_cycle": self.rejected_streak_in_cycle,
+            "donor": self.donor,
+            "base_donor": self.base_donor,
+            "peak_rf2_kN": self.peak_rf2_kN,
+            "in_progress": self.in_progress,
+            "resume_epoch": self.resume_epoch,
+            "log_seq": self.logger.seq,
+            "history_rows": len(self.history),
+            "history_seq": self.history_seq,
+            "cumulative_solver_wall_sec": self.cumulative_solver_wall_sec,
+            "termination_reason": self.termination_reason,
+            "saved_at_utc": self.clock.utc_now(),
+        }
+
+    def _save_checkpoint(self) -> None:
+        atomic_write_text(self.checkpoint_path, json.dumps(self._checkpoint_payload(), indent=2, sort_keys=True) + "\n")
+
+    def _load_checkpoint(self) -> Dict[str, Any]:
+        cp = json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
+        if cp.get("schema") != CHECKPOINT_SCHEMA:
+            raise ValueError("checkpoint schema mismatch")
+        if cp.get("case_id") != self.case_id:
+            raise ValueError(f"checkpoint case_id {cp.get('case_id')!r} != {self.case_id!r}")
+        if cp.get("config_sha256") != self.config_sha:
+            raise ValueError("checkpoint config_sha256 mismatch (config changed since checkpoint)")
+        if cp.get("mode") != self.mode:
+            raise ValueError(f"checkpoint mode {cp.get('mode')!r} != {self.mode!r}")
+        self.phase = cp["phase"]
+        self.status = cp["status"]
+        self.donor = cp.get("donor")
+        self.base_donor = cp.get("base_donor")
+        self.accepted_cycles = int(cp["accepted_cycles"])
+        self.current_cycle = int(cp["current_cycle"])
+        self.attempt_index = int(cp["attempt_index"])
+        self.halving_level = int(cp["halving_level"])
+        self.current_advance_mm = float(cp["current_advance_mm"])
+        self.rejected_streak_in_cycle = int(cp["rejected_streak_in_cycle"])
+        self.peak_rf2_kN = float(cp["peak_rf2_kN"])
+        self.in_progress = cp.get("in_progress")
+        self.resume_epoch = int(cp.get("resume_epoch", 0))
+        self.log_seq = int(cp.get("log_seq", 0))
+        self.cumulative_solver_wall_sec = float(cp.get("cumulative_solver_wall_sec", 0.0))
+        self.termination_reason = cp.get("termination_reason")
+        return cp
+
+    # -- history & outputs
+    def _append_history(self, row: Dict[str, Any]) -> None:
+        self.history_seq += 1
+        row = dict(row)
+        row["seq"] = self.history_seq
+        self.history.append(row)
+        self._write_history_and_cost()
+
+    def _row_csv(self, row: Dict[str, Any]) -> Dict[str, Any]:
+        out: Dict[str, Any] = {}
+        for k in CSV_COLUMNS:
+            v = row.get(k)
+            if isinstance(v, bool):
+                v = "true" if v else "false"
+            elif isinstance(v, (list, tuple)):
+                v = ";".join(str(x) for x in v)
+            elif v is None:
+                v = ""
+            out[k] = v
+        return out
+
+    def _write_history_and_cost(self) -> None:
+        atomic_write_text(
+            self.history_json_path,
+            json.dumps({"schema": HISTORY_SCHEMA, "case_id": self.case_id, "rows": self.history},
+                       indent=2, sort_keys=True) + "\n",
+        )
+        tmp_csv = self.history_csv_path.with_name(self.history_csv_path.name + ".tmp")
+        with tmp_csv.open("w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=CSV_COLUMNS)
+            w.writeheader()
+            for row in self.history:
+                w.writerow(self._row_csv(row))
+        os.replace(tmp_csv, self.history_csv_path)
+        cost = self._build_cost_accounting()
+        atomic_write_text(self.cost_json_path, json.dumps(cost, indent=2, sort_keys=True) + "\n")
+
+    def _build_cost_accounting(self) -> Dict[str, Any]:
+        rows = list(self.history)
+        cost_rows = []
+        accepted_solver = rejected_solver = interrupted_solver = coarse_solver = 0.0
+        total_driver = 0.0
+        for r in rows:
+            sw = float(r.get("solver_wall_sec") or 0.0)
+            dw = float(r.get("driver_wall_sec") or 0.0)
+            total_driver += dw
+            status = r.get("status")
+            if r.get("kind") == "COARSE_DONOR":
+                coarse_solver += sw
+            elif status == ACCEPTED_STATUS:
+                accepted_solver += sw
+            elif status == INTERRUPTED_STATUS:
+                interrupted_solver += sw
+            else:
+                rejected_solver += sw
+            cost_rows.append({
+                "seq": r.get("seq"), "kind": r.get("kind"),
+                "cycle": r.get("cycle"), "attempt_index": r.get("attempt_index"),
+                "attempt_id": r.get("attempt_id"), "label": r.get("label"),
+                "status": status, "accepted": r.get("accepted"),
+                "halving_level": r.get("halving_level"),
+                "u2_target_mm": r.get("target_u2_mm"), "u2_end_mm": r.get("u2_end_mm"),
+                "elems": r.get("elems"),
+                "solver_wall_sec": round(sw, 6), "driver_wall_sec": round(dw, 6),
+                "pbs_walltime": r.get("pbs_walltime"),
+            })
+        total_solver = accepted_solver + rejected_solver + interrupted_solver + coarse_solver
+        total_driver = round(total_driver, 6)
+        return {
+            "schema": COST_SCHEMA,
+            "case_id": self.case_id, "mode": self.mode, "driver_version": DRIVER_VERSION,
+            "rows": cost_rows,
+            "totals": {
+                "coarse_donor_count": sum(1 for r in rows if r.get("kind") == "COARSE_DONOR"),
+                "accepted_cycle_attempts_count": sum(1 for r in rows if r.get("kind") != "COARSE_DONOR" and r.get("status") == ACCEPTED_STATUS),
+                "rejected_attempts_count": sum(1 for r in rows if r.get("kind") != "COARSE_DONOR" and r.get("status") in (REJECTED_GATE_BREACH, REJECTED_NONCONVERGENCE)),
+                "rejected_gate_breach_count": sum(1 for r in rows if r.get("status") == REJECTED_GATE_BREACH),
+                "rejected_nonconvergence_count": sum(1 for r in rows if r.get("status") == REJECTED_NONCONVERGENCE),
+                "interrupted_attempts_count": sum(1 for r in rows if r.get("status") == INTERRUPTED_STATUS),
+                "coarse_donor_solver_wall_sec": round(coarse_solver, 3),
+                "accepted_solver_wall_sec": round(accepted_solver, 3),
+                "rejected_solver_wall_sec": round(rejected_solver, 3),
+                "interrupted_solver_wall_sec": round(interrupted_solver, 3),
+                "total_solver_wall_sec_incl_rejected": round(total_solver, 3),
+                "total_solver_wall_min_incl_rejected": round(total_solver / 60.0, 2),
+                "total_driver_wall_sec": total_driver,
+                "total_driver_wall_min": round(total_driver / 60.0, 2),
+            },
+        }
+
+    def _build_summary(self) -> Dict[str, Any]:
+        last_acc = None
+        for r in reversed(self.history):
+            if r.get("status") == ACCEPTED_STATUS and r.get("kind") != "COARSE_DONOR":
+                last_acc = r
+                break
+        final_rf2 = None
+        if self.donor is not None:
+            final_rf2 = float(self.donor["rf2_kN"])
+        pct = None
+        if final_rf2 is not None and self.peak_rf2_kN > 0:
+            pct = round(100.0 * final_rf2 / self.peak_rf2_kN, 4)
+        return {
+            "schema": SUMMARY_SCHEMA,
+            "driver_version": DRIVER_VERSION,
+            "case_id": self.case_id,
+            "mode": self.mode,
+            "config_sha256": self.config_sha,
+            "status": self.status,
+            "termination_reason": self.termination_reason,
+            "phase": self.phase,
+            "accepted_cycles": self.accepted_cycles,
+            "attempts_total_rows": len(self.history),
+            "rejected_attempts_count": sum(1 for r in self.history if r.get("status") in (REJECTED_GATE_BREACH, REJECTED_NONCONVERGENCE)),
+            "interrupted_attempts_count": sum(1 for r in self.history if r.get("status") == INTERRUPTED_STATUS),
+            "peak_rf2_kN": round(self.peak_rf2_kN, 9),
+            "final_rf2_kN": None if final_rf2 is None else round(final_rf2, 9),
+            "final_rf2_pct_of_peak": pct,
+            "severance_achieved": self.status == STATUS_COMPLETED_SEVERANCE,
+            "severance_threshold_kN": round(self.peak_rf2_kN * float(self.cfg["cycle"]["severance"]["rf2_fraction_of_peak"]), 9),
+            "last_accepted_cycle": None if last_acc is None else last_acc.get("cycle"),
+            "last_accepted_label": None if last_acc is None else last_acc.get("label"),
+            "donor_attempt_id": None if self.donor is None else self.donor.get("attempt_id"),
+            "donor_u2_mm": None if self.donor is None else self.donor.get("u2_mm"),
+        }
+
+    def _finalize(self) -> Dict[str, Any]:
+        self._write_history_and_cost()
+        summary = self._build_summary()
+        atomic_write_text(self.summary_json_path, json.dumps(summary, indent=2, sort_keys=True) + "\n")
+        files = {}
+        for p in (self.config_snapshot_path, self.history_csv_path, self.history_json_path,
+                  self.cost_json_path, self.summary_json_path, self.checkpoint_path, self.logger.path):
+            if p.is_file():
+                files[p.name] = {"bytes": p.stat().st_size, "sha256": sha256_upper_file(p)}
+        manifest = {
+            "schema": MANIFEST_SCHEMA,
+            "driver_version": DRIVER_VERSION,
+            "case_id": self.case_id, "mode": self.mode,
+            "status": self.status,
+            "files": files,
+        }
+        atomic_write_text(self.manifest_json_path, json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+        return summary
+
+    # -- row builder
+    def _make_row(self, *, kind: str, cycle: int, attempt_index: int, attempt_id: str,
+                  halving_level: int, advance_mm: Optional[float], target_u2_mm: Optional[float],
+                  request: Dict[str, Any], result: Optional[Dict[str, Any]], decision: Optional[Dict[str, Any]],
+                  driver_wall_sec: float, interrupted: bool = False, resume_epoch: int = 0) -> Dict[str, Any]:
+        metrics = (result or {}).get("metrics") or {}
+        state = (result or {}).get("state") or {}
+        donor = request.get("donor_state") or {}
+        accepted = None if interrupted else (bool(decision["accepted"]) if decision else None)
+        status = INTERRUPTED_STATUS if interrupted else (decision["status"] if decision else "UNKNOWN")
+        reasons = ["INTERRUPTED_BEFORE_COMMIT_FOUND_AT_RESUME"] if interrupted else (list(decision["reasons"]) if decision else [])
+        solver_wall = 0.0 if interrupted else float((result or {}).get("solver_wall_sec") or 0.0)
+        self.cumulative_solver_wall_sec += solver_wall
+        tip_xy = metrics.get("tip_xy_mm")
+        tip_x = metrics.get("tip_x_mm")
+        tip_y = metrics.get("tip_y_mm")
+        if (tip_x is None or tip_y is None) and isinstance(tip_xy, (list, tuple)) and len(tip_xy) >= 2:
+            tip_x, tip_y = tip_xy[0], tip_xy[1]
+        rf2_hold = metrics.get("rf2_hold_end_jump_pct")
+        rf2_end = metrics.get("rf2_end_kN")
+        if rf2_end is None:
+            rf2_end = metrics.get("rf2_kN", state.get("rf2_kN"))
+        if kind == "COARSE_DONOR":
+            rf2_hold = None
+        row = {
+            "kind": kind, "cycle": cycle, "attempt_index": attempt_index, "attempt_id": attempt_id,
+            "halving_level": halving_level,
+            "label": metrics.get("label") or state.get("label") or attempt_id,
+            "accepted": accepted, "status": status,
+            "rejection_reason": ";".join(reasons) if reasons else "",
+            "rejection_reasons": reasons,
+            "parent_donor_attempt_id": donor.get("attempt_id") if donor else None,
+            "retry_of_attempt_id": request.get("retry_of_attempt_id"),
+            "donor_attempt_id": donor.get("attempt_id") if donor else None,
+            "advance_mm": advance_mm, "target_u2_mm": target_u2_mm,
+            "u2_start_mm": _round_or_none(metrics.get("u2_start_mm"), 8),
+            "u2_end_mm": _round_or_none(metrics.get("u2_end_mm", metrics.get("u2_mm")), 8),
+            "max_d_before": _round_or_none(metrics.get("max_d_before"), 6),
+            "max_d_after_hold": _round_or_none(metrics.get("max_d_after_hold"), 6),
+            "max_d_end": _round_or_none(metrics.get("max_d_end", metrics.get("max_d")), 6),
+            "rf2_transfer_inc1_jump_pct": _round_or_none(metrics.get("rf2_transfer_inc1_jump_pct"), 4),
+            "rf2_hold_end_jump_pct": _round_or_none(rf2_hold, 4),
+            "e_el_hold_end_jump_pct": _round_or_none(metrics.get("e_el_hold_end_jump_pct"), 4),
+            "e_fr_hold_end_jump_pct": _round_or_none(metrics.get("e_fr_hold_end_jump_pct"), 4),
+            "d_healing_count": metrics.get("d_healing_count"),
+            "h_healing_count": metrics.get("h_healing_count"),
+            "min_dd": metrics.get("min_dd"), "min_dh": metrics.get("min_dh"),
+            "rf2_end_kN": rf2_end,
+            "e_el_end_kNmm": metrics.get("e_el_end_kNmm", metrics.get("e_elastic_kNmm")),
+            "e_fr_end_kNmm": metrics.get("e_fr_end_kNmm", metrics.get("e_fracture_kNmm")),
+            "elems": metrics.get("elems", state.get("elems")),
+            "q4": metrics.get("q4", state.get("q4")),
+            "t3": metrics.get("t3", state.get("t3")),
+            "n_nodes": metrics.get("n_nodes", state.get("n_nodes")),
+            "hanging_ties": metrics.get("hanging_ties", state.get("hanging_ties")),
+            "nodes_d_ge_0p5": metrics.get("nodes_d_ge_0p5"),
+            "tip_x_mm": tip_x, "tip_y_mm": tip_y,
+            "tip_to_hole_rim_mm": metrics.get("tip_to_hole_rim_mm"),
+            "holes_detected": metrics.get("holes_detected"),
+            "holes_untouched": metrics.get("holes_untouched"),
+            "holes_status_source": metrics.get("holes_status_source"),
+            "sta_completed_successfully": metrics.get("sta_completed_successfully"),
+            "exit_status": metrics.get("exit_status"),
+            "solver_status": metrics.get("solver_status"),
+            "peak_rf2_kN": None, "rf2_pct_of_peak": None, "severance_reached": False,
+            "solver_wall_sec": round(solver_wall, 6),
+            "driver_wall_sec": round(float(driver_wall_sec), 6),
+            "cumulative_solver_wall_sec": round(self.cumulative_solver_wall_sec, 3),
+            "pbs_walltime": metrics.get("pbs_walltime"),
+            "replay_record_index": metrics.get("replay_record_index"),
+            "source_inp": metrics.get("source_inp"),
+            "source_ev_dir": metrics.get("source_ev_dir"),
+            "cutoff_step": metrics.get("cutoff_step"),
+            "cutoff_inc": metrics.get("cutoff_inc"),
+            "cutoff_t": _round_or_none(metrics.get("cutoff_t"), 6),
+            "cutoff_rule": metrics.get("cutoff_rule"),
+            "cutoff_max_d": _round_or_none(metrics.get("cutoff_max_d"), 6),
+            "cutoff_trigger_value": metrics.get("cutoff_trigger_value"),
+            "interrupted": bool(interrupted),
+            "resume_epoch": resume_epoch,
+            "attempt_dir_rel": (result or {}).get("attempt_dir_rel"),
+        }
+        return row
+
+    def _set_peak_fields(self, row: Dict[str, Any], accepted: bool) -> None:
+        rf2 = _clean_float(row.get("rf2_end_kN"))
+        if accepted and rf2 is not None:
+            self.peak_rf2_kN = max(self.peak_rf2_kN, rf2)
+        row["peak_rf2_kN"] = round(self.peak_rf2_kN, 9)
+        if rf2 is not None and self.peak_rf2_kN > 0:
+            row["rf2_pct_of_peak"] = round(100.0 * rf2 / self.peak_rf2_kN, 4)
+            frac = float(self.cfg["cycle"]["severance"]["rf2_fraction_of_peak"])
+            row["severance_reached"] = bool(accepted and (rf2 <= frac * self.peak_rf2_kN + 1e-15))
+        else:
+            row["rf2_pct_of_peak"] = None
+            row["severance_reached"] = False
+
+    # -- core phases
+    def _run_coarse_donor(self) -> None:
+        self.phase = "coarse_donor"
+        self.in_progress = {"attempt_id": "coarse_donor", "kind": "COARSE_DONOR"}
+        self._save_checkpoint()
+        self.logger.event("coarse_donor_start", case_id=self.case_id, mode=self.mode)
+        t0 = self.clock.monotonic()
+        result = self.backend.run_coarse_donor(self.cfg, self.run_dir)
+        driver_wall = self.clock.monotonic() - t0
+        metrics = result.get("metrics") or {}
+        state = result.get("state") or {}
+        solved = (result.get("solver_status") or metrics.get("solver_status") or "SOLVED") == "SOLVED"
+        if not solved:
+            row = self._make_row(
+                kind="COARSE_DONOR", cycle=0, attempt_index=0, attempt_id="coarse_donor",
+                halving_level=0, advance_mm=None, target_u2_mm=None,
+                request={}, result=result,
+                decision={"accepted": False, "status": REJECTED_NONCONVERGENCE,
+                          "reasons": ["COARSE_DONOR_SOLVE_FAILED"]},
+                driver_wall_sec=driver_wall,
+            )
+            self._set_peak_fields(row, accepted=False)
+            self._append_history(row)
+            self.in_progress = None
+            self.status = STATUS_FAILED_COARSE_DONOR
+            self.termination_reason = "COARSE_DONOR_SOLVE_FAILED"
+            self.logger.event("coarse_donor_failed", attempt_id="coarse_donor", reasons=row["rejection_reasons"])
+            self._save_checkpoint()
+            return
+        donor_state = dict(state)
+        self.donor = donor_state
+        self.base_donor = dict(donor_state)
+        self.peak_rf2_kN = float(donor_state["rf2_kN"])
+        row = self._make_row(
+            kind="COARSE_DONOR", cycle=0, attempt_index=0, attempt_id="coarse_donor",
+            halving_level=0, advance_mm=None, target_u2_mm=float(donor_state["u2_mm"]),
+            request={}, result=result,
+            decision={"accepted": True, "status": ACCEPTED_STATUS, "reasons": []},
+            driver_wall_sec=driver_wall,
+        )
+        # coarse donor row uses single-state fields (no hold/advance steps)
+        row["u2_end_mm"] = _round_or_none(donor_state.get("u2_mm"), 8)
+        row["rf2_end_kN"] = donor_state.get("rf2_kN")
+        row["e_el_end_kNmm"] = donor_state.get("e_elastic_kNmm")
+        row["e_fr_end_kNmm"] = donor_state.get("e_fracture_kNmm")
+        row["max_d_end"] = _round_or_none(donor_state.get("max_d"), 6)
+        row["elems"] = donor_state.get("elems", row.get("elems"))
+        row["q4"] = donor_state.get("q4", row.get("q4"))
+        row["t3"] = donor_state.get("t3", row.get("t3"))
+        row["n_nodes"] = donor_state.get("n_nodes", row.get("n_nodes"))
+        row["hanging_ties"] = donor_state.get("hanging_ties", row.get("hanging_ties"))
+        row["cutoff_step"] = metrics.get("cutoff_step", row.get("cutoff_step"))
+        row["cutoff_inc"] = metrics.get("cutoff_inc", row.get("cutoff_inc"))
+        row["cutoff_t"] = _round_or_none(metrics.get("cutoff_t", row.get("cutoff_t")), 6)
+        row["cutoff_rule"] = metrics.get("cutoff_rule", row.get("cutoff_rule"))
+        row["cutoff_max_d"] = _round_or_none(metrics.get("cutoff_max_d"), 6)
+        row["cutoff_trigger_value"] = metrics.get("cutoff_trigger_value")
+        self._set_peak_fields(row, accepted=True)
+        self._append_history(row)
+        self.in_progress = None
+        self.phase = "cycle_loop"
+        self._save_checkpoint()
+        self.logger.event(
+            "coarse_donor_done", attempt_id="coarse_donor", u2_mm=donor_state["u2_mm"],
+            rf2_kN=donor_state["rf2_kN"], max_d=donor_state["max_d"],
+            elems=donor_state.get("elems"), cutoff_step=row.get("cutoff_step"),
+            cutoff_inc=row.get("cutoff_inc"), cutoff_rule=row.get("cutoff_rule"),
+        )
+
+    def _wall_budget_exhausted(self) -> bool:
+        budget = _clean_float(self.cfg["cycle"].get("wall_budget_sec"))
+        if budget is None or budget <= 0:
+            return False
+        return (self.clock.monotonic() - self.driver_started_monotonic) >= budget
+
+    def _run_cycle_attempt(self) -> str:
+        """Execute one cycle attempt. Returns 'accepted', 'rejected', 'stopped', 'paused'."""
+        c = self.current_cycle
+        a = self.attempt_index
+        h = self.halving_level
+        adv = float(self.current_advance_mm)
+        target = float(self.donor["u2_mm"]) + adv
+        suffix = "" if self.resume_epoch == 0 else f"_r{self.resume_epoch}"
+        attempt_id = f"cycle{c:02d}_att{a:02d}_h{h}{suffix}"
+        request = {
+            "cycle": c, "attempt_index": a, "halving_level": h,
+            "advance_mm": adv, "target_u2_mm": target,
+            "attempt_id": attempt_id,
+            "donor_state": dict(self.donor),
+            "base_donor_state": dict(self.base_donor) if self.base_donor is not None else None,
+            "resume_epoch": self.resume_epoch,
+            "retry_of_attempt_id": None,
+        }
+        if self.history:
+            # lineage: link to previous rejected attempt in same cycle if any
+            for r in reversed(self.history):
+                if r.get("kind") == "COARSE_DONOR":
+                    break
+                if r.get("cycle") == c and r.get("status") in (REJECTED_GATE_BREACH, REJECTED_NONCONVERGENCE, INTERRUPTED_STATUS):
+                    request["retry_of_attempt_id"] = r.get("attempt_id")
+                    break
+                if r.get("cycle") == c and r.get("status") == ACCEPTED_STATUS:
+                    break
+        self.in_progress = {
+            "attempt_id": attempt_id, "kind": "CYCLE_ATTEMPT",
+            "cycle": c, "attempt_index": a, "halving_level": h,
+            "advance_mm": adv, "target_u2_mm": target,
+            "donor_attempt_id": self.donor.get("attempt_id"),
+            "retry_of_attempt_id": request["retry_of_attempt_id"],
+            "resume_epoch": self.resume_epoch,
+            "started_utc": self.clock.utc_now(),
+        }
+        self._save_checkpoint()
+        self.logger.event(
+            "cycle_attempt_start", attempt_id=attempt_id, cycle=c, attempt_index=a,
+            halving_level=h, advance_mm=adv, target_u2_mm=target,
+            donor_attempt_id=self.donor.get("attempt_id"),
+            retry_of_attempt_id=request["retry_of_attempt_id"], resume_epoch=self.resume_epoch,
+        )
+        t0 = self.clock.monotonic()
+        result = self.backend.run_cycle_attempt(self.cfg, self.run_dir, request)
+        driver_wall = self.clock.monotonic() - t0
+        metrics = result.get("metrics") or {}
+        decision = evaluate_gate(self.cfg, metrics, self.donor)
+        self.logger.event(
+            "cycle_attempt_solver_done", attempt_id=attempt_id,
+            solver_status=result.get("solver_status") or metrics.get("solver_status"),
+            solver_wall_sec=result.get("solver_wall_sec"),
+            exit_status=metrics.get("exit_status"),
+        )
+        self.logger.event(
+            "cycle_attempt_metrics", attempt_id=attempt_id,
+            rf2_hold_end_jump_pct=metrics.get("rf2_hold_end_jump_pct"),
+            e_el_hold_end_jump_pct=metrics.get("e_el_hold_end_jump_pct"),
+            e_fr_hold_end_jump_pct=metrics.get("e_fr_hold_end_jump_pct"),
+            d_healing_count=metrics.get("d_healing_count"),
+            h_healing_count=metrics.get("h_healing_count"),
+            rf2_end_kN=metrics.get("rf2_end_kN"),
+            max_d_end=metrics.get("max_d_end"),
+            elems=metrics.get("elems", (result.get("state") or {}).get("elems")),
+            holes_untouched=metrics.get("holes_untouched"),
+            nodes_d_ge_0p5=metrics.get("nodes_d_ge_0p5"),
+        )
+        row = self._make_row(
+            kind="CYCLE_ATTEMPT", cycle=c, attempt_index=a, attempt_id=attempt_id,
+            halving_level=h, advance_mm=adv, target_u2_mm=target,
+            request=request, result=result, decision=decision,
+            driver_wall_sec=driver_wall, resume_epoch=self.resume_epoch,
+        )
+        self.in_progress = None
+        if decision["accepted"]:
+            new_state = result.get("state")
+            if not new_state:
+                raise RuntimeError("Backend accepted attempt but returned no next donor state")
+            self.peak_rf2_kN = max(self.peak_rf2_kN, float(new_state["rf2_kN"]))
+            self._set_peak_fields(row, accepted=True)
+            self.donor = dict(new_state)
+            self.accepted_cycles += 1
+            self._append_history(row)
+            self._save_checkpoint()
+            self.logger.event(
+                "gate_decision", attempt_id=attempt_id, accepted=True, status=decision["status"],
+                reasons=[], peak_rf2_kN=row["peak_rf2_kN"], rf2_pct_of_peak=row["rf2_pct_of_peak"],
+                severance_reached=row["severance_reached"], elems=row["elems"],
+            )
+            self.logger.event("attempt_accepted", attempt_id=attempt_id, cycle=c, attempt_index=a,
+                              accepted_cycles=self.accepted_cycles)
+            if row["severance_reached"]:
+                self.status = STATUS_COMPLETED_SEVERANCE
+                self.termination_reason = "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK"
+                self.phase = "terminal"
+                self._save_checkpoint()
+                self.logger.event(
+                    "severance_reached", attempt_id=attempt_id, cycle=c,
+                    rf2_end_kN=row["rf2_end_kN"], peak_rf2_kN=row["peak_rf2_kN"],
+                    rf2_pct_of_peak=row["rf2_pct_of_peak"],
+                    threshold_kN=round(self.peak_rf2_kN * float(self.cfg["cycle"]["severance"]["rf2_fraction_of_peak"]), 9),
+                )
+                return "stopped"
+            if self.accepted_cycles >= int(self.cfg["cycle"]["max_cycles"]):
+                self.status = STATUS_STOPPED_MAX_CYCLES
+                self.termination_reason = "ACCEPTED_CYCLES_REACHED_MAX_CYCLES"
+                self.phase = "terminal"
+                self._save_checkpoint()
+                self.logger.event("stop_max_cycles", attempt_id=attempt_id, accepted_cycles=self.accepted_cycles)
+                return "stopped"
+            # advance to next cycle
+            self.current_cycle = c + 1
+            self.attempt_index = 1
+            self.halving_level = 0
+            self.current_advance_mm = float(self.cfg["cycle"]["u2_advance_mm"])
+            self.rejected_streak_in_cycle = 0
+            self._save_checkpoint()
+            return "accepted"
+        # rejected -> rollback path
+        self._set_peak_fields(row, accepted=False)
+        self._append_history(row)
+        self.rejected_streak_in_cycle += 1
+        self.logger.event(
+            "gate_decision", attempt_id=attempt_id, accepted=False, status=decision["status"],
+            reasons=decision["reasons"], rf2_hold_end_jump_pct=row["rf2_hold_end_jump_pct"],
+            d_healing_count=row["d_healing_count"], h_healing_count=row["h_healing_count"],
+        )
+        self.logger.event("attempt_rejected", attempt_id=attempt_id, cycle=c, attempt_index=a,
+                          status=decision["status"], reasons=decision["reasons"])
+        max_h = int(self.cfg["cycle"]["max_halvings"])
+        if h < max_h:
+            new_adv = adv / 2.0
+            self.halving_level = h + 1
+            self.current_advance_mm = new_adv
+            self.attempt_index = a + 1
+            self._save_checkpoint()
+            self.logger.event(
+                "rollback_halve", attempt_id=attempt_id, cycle=c,
+                previous_advance_mm=adv, new_advance_mm=new_adv,
+                halving_level=self.halving_level, donor_attempt_id=self.donor.get("attempt_id"),
+                new_target_u2_mm=float(self.donor["u2_mm"]) + new_adv,
+            )
+            return "rejected"
+        # max halvings exhausted -> preserve all attempts, physical snap event, stop for review
+        self.status = STATUS_STOPPED_PHYSICAL_SNAP_EVENT
+        self.termination_reason = (
+            f"GATE_BREACH_AFTER_{max_h + 1}_ATTEMPTS_MAX_HALVINGS_{max_h}_PRESERVE_FOR_REVIEW"
+        )
+        self.phase = "terminal"
+        self._save_checkpoint()
+        self.logger.event(
+            "stop_physical_snap_event", attempt_id=attempt_id, cycle=c,
+            halvings_used=max_h, attempts_in_cycle=max_h + 1,
+            last_reasons=decision["reasons"],
+        )
+        return "stopped"
+
+    def _resume_reconcile_interrupted(self) -> None:
+        if not self.in_progress:
+            return
+        ip = dict(self.in_progress)
+        self.logger.event("resume_interrupted_attempt", **{k: ip.get(k) for k in (
+            "attempt_id", "kind", "cycle", "attempt_index", "halving_level", "advance_mm",
+            "target_u2_mm", "donor_attempt_id")})
+        if ip.get("kind") == "COARSE_DONOR":
+            row = self._make_row(
+                kind="COARSE_DONOR", cycle=0, attempt_index=0, attempt_id="coarse_donor",
+                halving_level=0, advance_mm=None, target_u2_mm=None,
+                request={}, result=None, decision=None, driver_wall_sec=0.0,
+                interrupted=True, resume_epoch=0,
+            )
+            self._set_peak_fields(row, accepted=False)
+            self._append_history(row)
+            self.in_progress = None
+            self.phase = "init"
+            self._save_checkpoint()
+            self.logger.event("resume_rerun_coarse_donor")
+            return
+        request = {"donor_state": self.donor or {}, "retry_of_attempt_id": ip.get("retry_of_attempt_id")}
+        row = self._make_row(
+            kind="CYCLE_ATTEMPT", cycle=int(ip.get("cycle", self.current_cycle)),
+            attempt_index=int(ip.get("attempt_index", self.attempt_index)),
+            attempt_id=str(ip.get("attempt_id", "interrupted")),
+            halving_level=int(ip.get("halving_level", self.halving_level)),
+            advance_mm=ip.get("advance_mm"), target_u2_mm=ip.get("target_u2_mm"),
+            request=request, result=None, decision=None,
+            driver_wall_sec=0.0, interrupted=True, resume_epoch=int(ip.get("resume_epoch", 0)),
+        )
+        self._set_peak_fields(row, accepted=False)
+        self._append_history(row)
+        self.resume_epoch += 1
+        self.in_progress = None
+        self._save_checkpoint()
+        self.logger.event("resume_rerun_same_attempt_spec",
+                          cycle=self.current_cycle, attempt_index=self.attempt_index,
+                          halving_level=self.halving_level, resume_epoch=self.resume_epoch)
+
+    def run(self, resume: bool = False) -> Dict[str, Any]:
+        if self.checkpoint_path.is_file():
+            if not resume:
+                raise RuntimeError(
+                    "checkpoint.json exists; pass resume=True (or --resume) instead of overwriting evidence")
+            self._load_checkpoint()
+            existing_lines = DriverLogger.line_count(self.logger.path)
+            if existing_lines < self.log_seq:
+                raise RuntimeError(
+                    f"driver.log.jsonl has {existing_lines} lines but checkpoint log_seq={self.log_seq}")
+            # every event writes exactly one line starting at seq=1; the log may legitimately
+            # contain events written after the last checkpoint save (e.g. crash after start log)
+            self.logger.seq = existing_lines
+            if self.history_json_path.is_file():
+                self.history = list(json.loads(self.history_json_path.read_text(encoding="utf-8")).get("rows", []))
+                self.history_seq = len(self.history)
+            self.logger.event("driver_resumed", case_id=self.case_id, mode=self.mode,
+                              status=self.status, phase=self.phase,
+                              accepted_cycles=self.accepted_cycles,
+                              current_cycle=self.current_cycle,
+                              attempt_index=self.attempt_index, halving_level=self.halving_level,
+                              history_rows=len(self.history))
+            if self.status in TERMINAL_STATUSES:
+                self.logger.event("driver_resume_terminal_noop", status=self.status)
+                self._write_history_and_cost()
+                return self._build_summary()
+            self._resume_reconcile_interrupted()
+            if self.phase == "coarse_donor":
+                self.phase = "init"
+            if self.phase == "cycle_loop" and self.donor is None:
+                raise RuntimeError("checkpoint cycle_loop phase without committed donor")
+        else:
+            if resume:
+                resume = False  # auto-resume with no checkpoint -> fresh start
+            # fresh start: ensure no stale outputs are silently mixed in
+            for p in (self.history_json_path, self.history_csv_path, self.cost_json_path,
+                      self.summary_json_path, self.manifest_json_path):
+                if p.exists():
+                    raise RuntimeError(f"stale output {p.name} present without checkpoint.json; use a clean run_dir")
+            snapshot = {
+                "schema": "AUTONOMOUS_DRIVER_CONFIG_SNAPSHOT_V1",
+                "driver_version": DRIVER_VERSION, "mode": self.mode,
+                "config_sha256": self.config_sha,
+                "config": {k: v for k, v in self.cfg.items() if not k.startswith("_")},
+            }
+            atomic_write_text(self.config_snapshot_path, json.dumps(snapshot, indent=2, sort_keys=True) + "\n")
+            self.logger.event("driver_start", driver_version=DRIVER_VERSION, case_id=self.case_id,
+                              mode=self.mode, config_sha256=self.config_sha)
+            self._save_checkpoint()
+
+        if self.phase == "init":
+            self._run_coarse_donor()
+            if self.status in TERMINAL_STATUSES:
+                self._finalize()
+                return self._build_summary()
+
+        while self.status not in TERMINAL_STATUSES:
+            if self.phase == "cycle_loop" and self._wall_budget_exhausted():
+                self.status = STATUS_PAUSED_WALL_BUDGET
+                self.termination_reason = "WALL_BUDGET_EXHAUSTED_RESUME_REQUIRED"
+                self.logger.event("pause_wall_budget", accepted_cycles=self.accepted_cycles,
+                                  current_cycle=self.current_cycle)
+                self._save_checkpoint()
+                return self._finalize()
+            outcome = self._run_cycle_attempt()
+            if outcome in ("stopped", "paused"):
+                break
+            if self._wall_budget_exhausted():
+                self.status = STATUS_PAUSED_WALL_BUDGET
+                self.termination_reason = "WALL_BUDGET_EXHAUSTED_RESUME_REQUIRED"
+                self.logger.event("pause_wall_budget", accepted_cycles=self.accepted_cycles,
+                                  current_cycle=self.current_cycle)
+                self._save_checkpoint()
+                return self._finalize()
+
+        self.logger.event("driver_stop", status=self.status, termination_reason=self.termination_reason,
+                          accepted_cycles=self.accepted_cycles, peak_rf2_kN=self.peak_rf2_kN,
+                          donor_attempt_id=None if self.donor is None else self.donor.get("attempt_id"))
+        return self._finalize()
+
+
+# ---- PBS template emission (offline artifact; never submits) -----------------------
+def emit_pbs_template(case_id: str, run_dir: str, job_name: str, walltime: str = "12:00:00") -> str:
+    cfg_path = f"{run_dir}/configs/{case_id}.json"
+    lines = [
+        "#!/bin/bash",
+        f"#PBS -N {job_name}",
+        "#PBS -l select=1:ncpus=1:mem=16gb",
+        f"#PBS -l walltime={walltime}",
+        "#PBS -q entryq",
+        "#PBS -j oe",
+        "#PBS -r n",
+        f"#PBS -o {run_dir}/submit_{job_name}.log",
+        "#PBS -m abe",
+        "#PBS -M pr21vyci@mailserver.tu-freiberg.de",
+        "",
+        "# Generated OFFLINE by autonomous_driver_v1.emit_pbs_template; NOT submitted/registered.",
+        "# The staged run_dir must contain the driver source bundle, job_notifications.sh, configs/,",
+        "# the UEL f42_mixed_uel_committed_obstacle_exp_v5_r2.for (3DCE168B...), and the coarse donor deck.",
+        "set -euo pipefail",
+        f'RUN_DIR="{run_dir}"',
+        'cd "${RUN_DIR}"',
+        'if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi',
+        f'export JOB_NAME="{job_name}"',
+        'export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"',
+        'source "${RUN_DIR}/job_notifications.sh"',
+        "notification_load_config",
+        "notification_install_terminal_trap",
+        "notify_start",
+        "if ! type module >/dev/null 2>&1; then",
+        "    source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true",
+        "fi",
+        "module purge",
+        "module load gcc/11.4.0 intel/2024.2.0 abaqus/2023",
+        "module load python/gcc/11.4.0/3.11.7",
+        "export OMP_NUM_THREADS=1",
+        "command -v ifort",
+        'command -v abaqus',
+        f'python3 "${{RUN_DIR}}/autonomous_driver_v1.py" run --mode real --config "${{RUN_DIR}}/configs/{case_id}.json" '
+        f'--run-dir "${{RUN_DIR}}/autonomous_run_{job_name}" --resume',
+        f'echo "{job_name}_FINISHED"',
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def build_replay_backend(cfg: Dict[str, Any], metrics_json: Path, clock: Any = None) -> ReplaySolverBackend:
+    return ReplaySolverBackend(cfg, metrics_json, clock=clock)
+
+
+# ---- CLI ---------------------------------------------------------------------------
+def _cmd_run(args: argparse.Namespace) -> int:
+    if args.config:
+        cfg = load_case_config(path=Path(args.config))
+    else:
+        cfg = load_case_config(case_id=args.case)
+    deterministic = bool(args.deterministic_clock) or args.mode in ("dry-run", "replay")
+    clock = DeterministicClock(args.fixed_start_utc) if deterministic else SystemClock()
+    if args.mode == "dry-run":
+        backend: Any = DryRunBackend(cfg, clock=clock)
+    elif args.mode == "replay":
+        if args.metrics_json:
+            mj = Path(args.metrics_json)
+            if not mj.is_absolute():
+                for cand_base in (Path.cwd(), THIS_DIR, REPO_ROOT):
+                    cand = cand_base / mj
+                    if cand.is_file():
+                        mj = cand
+                        break
+        else:
+            mj = DEFAULT_C2_METRICS
+        backend = ReplaySolverBackend(cfg, mj, clock=clock)
+    elif args.mode == "real":
+        from autonomous_driver_abaqus import AbaqusBackend  # lazy heavy import
+        backend = AbaqusBackend(cfg, repo_root=Path(args.repo_root) if args.repo_root else REPO_ROOT, clock=clock)
+    else:
+        raise SystemExit(f"unknown mode {args.mode}")
+    driver = AutonomousDriver(cfg, Path(args.run_dir), backend, clock=clock, mode=args.mode)
+    summary = driver.run(resume=bool(args.resume))
+    print(json.dumps({k: summary.get(k) for k in (
+        "status", "termination_reason", "case_id", "mode", "accepted_cycles",
+        "rejected_attempts_count", "interrupted_attempts_count", "peak_rf2_kN",
+        "final_rf2_kN", "final_rf2_pct_of_peak", "severance_achieved")}, sort_keys=True))
+    return 0 if summary["status"] in TERMINAL_STATUSES else 3
+
+
+def _cmd_emit_pbs(args: argparse.Namespace) -> int:
+    text = emit_pbs_template(args.case, args.run_dir, args.job_name, args.walltime)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(text.encode("utf-8"))
+    print(json.dumps({"written": out.as_posix(), "bytes": len(text.encode("utf-8"))}))
+    return 0
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(description="Single-job autonomous Method C adaptive driver")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="run autonomous driver loop (dry-run/replay/real)")
+    r.add_argument("--mode", choices=("dry-run", "replay", "real"), default="dry-run")
+    g = r.add_mutually_exclusive_group(required=True)
+    g.add_argument("--config", help="path to per-case JSON config")
+    g.add_argument("--case", choices=tuple(sorted(PINNED_L0_BY_CASE)), help="case id shortcut")
+    r.add_argument("--run-dir", required=True)
+    r.add_argument("--resume", action="store_true", help="resume from checkpoint if present (else fresh)")
+    r.add_argument("--metrics-json", default="", help="recorded metrics JSON for --mode replay")
+    r.add_argument("--deterministic-clock", action="store_true")
+    r.add_argument("--fixed-start-utc", default="2026-12-18T00:00:00Z")
+    r.add_argument("--repo-root", default="")
+    r.set_defaults(func=_cmd_run)
+    p = sub.add_parser("emit-pbs-template", help="write offline PBS launcher template (never submits)")
+    p.add_argument("--case", required=True, choices=tuple(sorted(PINNED_L0_BY_CASE)))
+    p.add_argument("--run-dir", required=True)
+    p.add_argument("--job-name", required=True)
+    p.add_argument("--walltime", default="12:00:00")
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=_cmd_emit_pbs)
+    return ap
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    ap = build_arg_parser()
+    args = ap.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
