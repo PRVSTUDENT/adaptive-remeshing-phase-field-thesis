@@ -1,0 +1,99 @@
+{
+    "adapter":  "mode1-exp-v5-g0-patch-v1",
+    "batch_name":  "M1_PK_NORM_R3_CASE1_EQ",
+    "scientific_scope":  "MODE1",
+    "technical_stage":  "C1-2",
+    "campaign_id":  "NORMAL_BASELINE_R3_CASE1",
+    "operation_id":  "NORMAL_BASELINE_R3_CASE1_SOLVE",
+    "g0_qualification_contract":  "NORMAL_BASELINE_R3_CASE1_SOLVE_V1",
+    "stage":  2,
+    "stage_kind":  "NORMAL_BASELINE_SOLVE",
+    "stage_job_name":  "PK_NORM_R3_CASE1_EQ",
+    "remote_run_dir":  "/scratchtemp/pr21vyci/runs/mode1_normal_r3_case1_solve",
+    "controller_entrypoint":  "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath models\\pandey_kumar_mode1\\normal_baseline_20261217\\case1_matched\\candidate\\solve\\M1_PK_NORM_R3_CASE1_EQ_MANIFEST.json",
+    "direct_qsub_prohibited":  true,
+    "purpose":  "Matched Case 1 refined fixed mesh, R3 capacity-only UEL, donor tabular ramp and hold, then static displacement continuation; severance unproven.",
+    "acceptance":  "Stage-2 SOLVE Exit 0 + ANALYSIS COMPLETE + fail-closed parser/IMIX8/coupled equilibrium/bounds/irreversibility PASS",
+    "acceptance_criteria":  [
+                                "Stage-2 SOLVE Exit 0 + ANALYSIS COMPLETE + fail-closed parser/IMIX8/coupled equilibrium/bounds/irreversibility PASS"
+                            ],
+    "max_submissions":  1,
+    "automatic_retry":  false,
+    "uel_source":  "models/pandey_kumar_mode1/normal_baseline_20261217/f42_mixed_uel_committed_obstacle_exp_v5_r3.for",
+    "uel_sha256":  "0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A",
+    "uel_content_anchor_sha256":  "E76B563DAF3817B7392A6194A6CF56056EB9032C0F78C352BF2E13AD715953B5",
+    "launched_deck_sha256":  "93738FA42643726BAE6451CF26B03D8B8ADED677F599041324B174B178290890",
+    "canonical_mesh_sha256":  "EFC7E2B2F6CF0D145B2C54449EFB8F788EFF1DCFCDE5324FC1A381307E949677",
+    "nphys":  30056,
+    "nnode":  26958,
+    "schema":  "A6CBSTATE_v3",
+    "marker_bytes":  4,
+    "attempt_id":  "pk_norm_r3_case1_eq-0001",
+    "auth_id":  "PK_NORM_R3_CASE1_EQ-AUTH-0001",
+    "reservation_id":  "RES-PK_NORM_R3_CASE1_EQ-0001",
+    "deck_stats":  {
+                       "n_nodes":  26958,
+                       "n_phys":  30056,
+                       "inp_sha256":  "93738fa42643726bae6451cf26b03d8b8aded677f599041324b174b178290890",
+                       "restart_read":  false
+                   },
+    "contract_summary":  {
+                             "mode":  "FRESH",
+                             "nnode":  26958,
+                             "nphys":  30056,
+                             "mesh_sha256":  "EFC7E2B2F6CF0D145B2C54449EFB8F788EFF1DCFCDE5324FC1A381307E949677",
+                             "d_lb_digest":  "6F104C78043D7C76",
+                             "conn_digest":  "ACD04CFF66E7F2B8",
+                             "d_lb_max":  0.0,
+                             "d_lb_min":  0.0,
+                             "contract_files":  {
+                                                    "cb_exec_mode_v3.txt":  "4dc009b4c234cdc69c652d5c4df19de2e42df47bbf964c9c08f7271cf0daceb7",
+                                                    "cb_exec_mode_v3.sha256":  "cbc3b3b7b6d9b1ea8bc81ddb423ae6dfe57d31e80b3e35a7c6cf040b5fea988a",
+                                                    "cb_attempt_auth_v1.txt":  "48adb94eb8380ff99a6f5577fdbf8fa877cb7ac220608b3a3405a6f88d340974",
+                                                    "cb_attempt_auth_v1.sha256":  "402b08ee9880e978b39baef957d8d8c92912d1a6bc6f5ce400649b4388996a69",
+                                                    "cb_obstacle_v1.txt":  "a3e839c13cc16aebd6ca71eb8b6053e80d30cbc627d7536caee0f5a06d34d6e4",
+                                                    "cb_obstacle_v1.sha256":  "9a191fa51904915a76115d6e76651dcbcc91e8717a338bb6eba53646b5aeb367"
+                                                }
+                         },
+    "files":  {
+                  "PK_NORMAL_R3_CASE1.inp":  "93738fa42643726bae6451cf26b03d8b8aded677f599041324b174b178290890",
+                  "f42_mixed_uel_committed_obstacle_exp_v5_r3.for":  "0f8649330769c1be515f52684cdd27e36ea668cb244dab68810298c7abb24e4a",
+                  "job_notifications.sh":  "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+                  "n2_execution_guard.py":  "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+                  "submit_PK_NORM_R3_CASE1_EQ.pbs":  "979b3632ebfa17c67e90e0dbcac9d0d88f2b6f9bb1b5558a46d4b1f0f1ee23e6",
+                  "cb_exec_mode_v3.txt":  "4dc009b4c234cdc69c652d5c4df19de2e42df47bbf964c9c08f7271cf0daceb7",
+                  "cb_exec_mode_v3.sha256":  "cbc3b3b7b6d9b1ea8bc81ddb423ae6dfe57d31e80b3e35a7c6cf040b5fea988a",
+                  "cb_attempt_auth_v1.txt":  "48adb94eb8380ff99a6f5577fdbf8fa877cb7ac220608b3a3405a6f88d340974",
+                  "cb_attempt_auth_v1.sha256":  "402b08ee9880e978b39baef957d8d8c92912d1a6bc6f5ce400649b4388996a69",
+                  "cb_obstacle_v1.txt":  "a3e839c13cc16aebd6ca71eb8b6053e80d30cbc627d7536caee0f5a06d34d6e4",
+                  "cb_obstacle_v1.sha256":  "9a191fa51904915a76115d6e76651dcbcc91e8717a338bb6eba53646b5aeb367"
+              },
+    "jobs":  [
+                 {
+                     "id":  "PK_NORM_R3_CASE1_EQ",
+                     "job_kind":  "SOLVE",
+                     "execution_mode":  "SOLVE",
+                     "datacheck":  "PK_NORM_R3_CASE1_EQ_DC.dat",
+                     "input":  "PK_NORMAL_R3_CASE1.inp",
+                     "user_subroutine":  "f42_mixed_uel_committed_obstacle_exp_v5_r3.for",
+                     "pbs":  "submit_PK_NORM_R3_CASE1_EQ.pbs",
+                     "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_normal_r3_case1_solve/submit_PK_NORM_R3_CASE1_EQ.pbs\"",
+                     "command_sha256":  "d12b978d427843c21ab519a5559fc1c517a668f801f17ac912f2bbbbb6938845",
+                     "cpus":  1,
+                     "memory_gb":  16,
+                     "walltime_hours":  12,
+                     "queue":  "entryq",
+                     "execution":  "single-rank serial",
+                     "mpi":  false,
+                     "smp":  false,
+                     "depends_on":  [
+
+                                    ],
+                     "max_submissions":  1,
+                     "purpose":  "Matched Case 1 refined fixed mesh, R3 capacity-only UEL, donor tabular ramp and hold, then static displacement continuation; severance unproven."
+                 }
+             ],
+    "execution_authorization_status":  "CANDIDATE_ONLY_PENDING_SCIENTIFIC_AND_TECHNICAL_QUALIFICATION",
+    "predecessor_dc_job_id":  "PK_NORM_R3_CASE1_EQ_DC",
+    "predecessor_dc_manifest_sha256":  "3e08f84e057a85a119a55514de136cb78e00c3b174d53991decef14774004fbc"
+}
