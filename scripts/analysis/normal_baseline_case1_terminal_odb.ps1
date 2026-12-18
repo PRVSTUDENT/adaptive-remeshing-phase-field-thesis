@@ -26,7 +26,11 @@ $chunk=33554432
 $stream=[IO.File]::Open($target,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
 try {
     for($i=0; [Int64]$i*$chunk -lt $size; $i++){
-        $data=& powershell -NoProfile -ExecutionPolicy Bypass -File $guard -TimeoutSeconds 120 -RemoteCommand "dd if=$remote bs=$chunk skip=$i count=1 status=none | base64 -w 0"
+        # Python receives the explicit file, offset and count; no stdin consumer
+        # or nested shell is used. Guarded SSH still enforces the timeout.
+        $offset=[Int64]$i*$chunk
+        $read="python3 -c 'import sys,base64;f=open(sys.argv[1],chr(114)+chr(98));f.seek(int(sys.argv[2]));sys.stdout.buffer.write(base64.b64encode(f.read(int(sys.argv[3]))))' $remote $offset $chunk"
+        $data=& powershell -NoProfile -ExecutionPolicy Bypass -File $guard -TimeoutSeconds 120 -RemoteCommand $read
         if($LASTEXITCODE -ne 0){throw "ODB chunk $i retrieval failed"}
         $bytes=[Convert]::FromBase64String(($data -join ''))
         $want=[Math]::Min([Int64]$chunk,$size-[Int64]$i*$chunk)
