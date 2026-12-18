@@ -1,0 +1,5 @@
+# Case 4 terminal baseline harvest — 18 December 2026
+
+Agent Codex GPT-6 (exact variant not exposed); separate branch exp/normal-baselines-20261217; Method C lane read only; master goal OPEN.
+
+The full terminal result, stable ODB hash, saved SDV1 damage components, exact hole-boundary contacts, published image and commit-pinned manifest, scheduler evidence, comparison update and validated bridge review are in `project_coordination/OVERNIGHT_NORMAL_BASELINES_20261217.md`. The Case 4 job stopped at its internal wall watchdog with nonzero exit; a thresholded hole-to-hole damage bridge exists, but global severance is not demonstrated. Other normal solves remain running; preserve once-only accounting and harvest only once terminal. The locally transferred ODB is intentionally untracked, not committed. No new submissions this session.
