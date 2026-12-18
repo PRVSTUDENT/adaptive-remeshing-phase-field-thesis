@@ -1,0 +1,31 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-NORMAL-R3-METHODA-234-20261218-001",
+    "task_id":  "NORMAL_BASELINE_METHOD_A_R3_20261218",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch":  "exp/normal-baselines-20261217",
+    "commit_sha":  "d2888204cb216506deb7207c4cc9cc0d03232718",
+    "model_used":  "Codex GPT-6 (exact variant not exposed)",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "normal_baseline_resolution_and_comparison",
+                              "numerical_uncertainty":  "F1852 meshes have polygon differences from Method C, static snap-through may stall, and Case 3 current R2 severance endpoint is missing.",
+                              "expected_numerical_result":  "Independent review exact three bounded rerun candidates, one DC and conditional solve per case, then full force and path evidence.",
+                              "indicator_type":  "SYNTHETIC_TEST",
+                              "indicator_role":  "SCHEMA_PLACEHOLDER_NO_INDICATOR_USED",
+                              "causal_evidence_status":  "PLANNED"
+                          },
+    "request":  "Review owner-approved Method A R3 reruns before submission, exact three candidates and manifests linked. Case2/Case3/Case4 unchanged F1852 meshes 17280/45009/15411 elements, native polygon differences from Method C vertex-to-segment maxima .0009999871/.09607284/.0009607338 mm. Current donor ramps copied exactly: C2 R2 C00 V4 to .00695; C3 R2 C00 V1 cosine to .048; C4 R2 V7C cosine to .0065. E210 nu.3 thickness1 k1e-7; l0/Gc .0075/.0027, .285/.00228, .008/.0027. Case3 prior F1859 rounded Gc .0023 corrected and lower/upper physical support sets matched by loading mode including explicit RP U1; polygons still differ. Continuations static to .012 C2 (R2 C08 post gate breach), .271923 C3 (historical frozen UEL reported endpoint, current R2 endpoint missing), .0125 C4 (other lane R2 C06 metric); not replaying intermediate adaptive holds, severance unproven, may stall. Deck SHA256 C2 EC995BCB670C3DB2CBE9CA7DEA8E7EB8877CCB7984BECEB79D96FF4C14071D4E C3 09CF66658387B9F3EB10B99BF36FC3F0EDE476E2BF8B7187A9F017E53ECFA1A3 C4 31E2A5A693AFB3BEBBDCCDD1CE9FEB30840BDE6E070E0BB58A2C3893CF3D0BB9. All 39 gate/candidate tests pass. R3 capacity-only from R2 plus authorized anchors; parity passed. Bounded one DC 1h then only authenticated Exit0 one solve 12h per case, 1 CPU/16 GB entryq; no blind retries. Branch-only concurrency exception commit d2888204c covers exact 8 Method A contracts; other checks unchanged. Case1 DC1430210 Exit0 and solve1430211 R shortq. Evidence other numerical facts are reported not independently verified. Master OPEN. Return exactly one json-fenced JSON response with no surrounding prose.",
+    "evidence":  {
+                     "report":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d2888204cb216506deb7207c4cc9cc0d03232718/project_coordination/OVERNIGHT_NORMAL_BASELINES_20261217.md",
+                     "geometry":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d2888204cb216506deb7207c4cc9cc0d03232718/project_coordination/NORMAL_BASELINES_METHOD_A_GEOMETRY_AUDIT_20261218.json",
+                     "case2":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d2888204cb216506deb7207c4cc9cc0d03232718/models/pandey_kumar_mode1/normal_baseline_20261217/method_a_r3/case2/candidate/CANDIDATE_AUDIT.json",
+                     "case3":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d2888204cb216506deb7207c4cc9cc0d03232718/models/pandey_kumar_mode1/normal_baseline_20261217/method_a_r3/case3/candidate/CANDIDATE_AUDIT.json",
+                     "case4":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d2888204cb216506deb7207c4cc9cc0d03232718/models/pandey_kumar_mode1/normal_baseline_20261217/method_a_r3/case4/candidate/CANDIDATE_AUDIT.json",
+                     "case3_repair":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d2888204cb216506deb7207c4cc9cc0d03232718/project_coordination/NORMAL_BASELINES_METHOD_A_CASE3_REPAIR_20261218.json",
+                     "label":  "R3 capacity-only from R2 plus authorized anchor literals; parity passed",
+                     "indicator_clarification":  "Schema placeholder only; no sizing indicator used"
+                 }
+}

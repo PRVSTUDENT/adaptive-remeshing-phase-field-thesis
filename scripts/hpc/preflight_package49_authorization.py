@@ -1190,7 +1190,13 @@ def run_shell(body, expected_status=0):
         script.write_text('set -euo pipefail\n' + body)
         result = subprocess.run(['bash', str(script)], stdout=subprocess.PIPE,
                                 stderr=subprocess.PIPE, universal_newlines=True, timeout=75)
-        require(result.returncode == expected_status, 'Notification transport/lifecycle check failed')
+        # Report only the failing stage, never shell output (which may contain
+        # notification credentials). This does not relax the qualification.
+        stage = ('module_setup' if 'module load ' in body else
+                 'notification_transport' if 'notification_send_telegram_once' in body else
+                 'terminal_trap' if 'notification_install_terminal_trap' in body else
+                 'notification_lifecycle')
+        require(result.returncode == expected_status, 'Notification transport/lifecycle check failed: ' + stage)
         return result.stdout.strip()
 
 
