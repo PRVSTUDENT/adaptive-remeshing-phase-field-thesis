@@ -3751,7 +3751,13 @@ def validate_g0_manifest(batch: dict, files: dict, job: dict, manifest_path: Pat
     exp_queue = str(prof.get("queue", "entry_imfdfkmq"))
     _req(exp_queue in ("entry_imfdfkmq", "entryq"), "EXP_V5 G0 unapproved queue")
     if exp_queue == "entryq":
-        _req(1 <= exp_wall_h <= 12, "EXP_V5 G0 entryq->shortq walltime must be <= 12h")
+        # Owner-approved exact resubmission contracts only. Manifest hashes,
+        # exact resources, receipt dependencies and all other pins apply below.
+        limit = 36 if prof["contract_id"] in (
+            "NORMAL_BASELINE_R3_CASE4_36H_SOLVE_V1",
+            "NORMAL_BASELINE_R3_CASE3_36H_SOLVE_V1",
+        ) else 12
+        _req(1 <= exp_wall_h <= limit, "EXP_V5 G0 entryq walltime exceeds contract limit")
     _req(batch.get("technical_stage") == exp_stage, "EXP_V5 G0 technical_stage mismatch")
     _req(batch.get("campaign_id") == exp_camp, "EXP_V5 G0 campaign_id mismatch")
     _req(batch.get("operation_id") == prof["operation"], "EXP_V5 G0 operation_id mismatch")
