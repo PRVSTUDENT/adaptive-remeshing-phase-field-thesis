@@ -75,6 +75,7 @@ try:
             centroids.append([sum(p[0] for p in pts)/len(pts),
                               sum(p[1] for p in pts)/len(pts), avg[key]])
         components.append({'elements':len(group),'nodes':len(nodes),
+                           'node_labels':[[k[0], k[1]] for k in sorted(nodes)],
                            'bounds_mm':[min(p[0] for p in xy),max(p[0] for p in xy),
                                         min(p[1] for p in xy),max(p[1] for p in xy)],
                            'max_element_mean_damage':max(avg[k] for k in group),
@@ -87,7 +88,8 @@ try:
             if not chunk: break
             h.update(chunk)
     result={'odb_sha256':h.hexdigest().upper(),'odb_path':odb_path,'step':step_name,
-            'frame_index':len(step.frames)-1,'frame_value':frame.frameValue,
+            'frame_index':len(step.frames)-1,'increment_number':frame.incrementNumber,
+            'frame_value':frame.frameValue,
             'field':mode,'threshold_element_mean':0.5,'adjacency':'shared edge',
             'nphys_declared':nphys,'visual_elements_with_values':len(avg),
             'max_element_mean_damage':max(avg.values()),'damaged_elements':len(marked),
