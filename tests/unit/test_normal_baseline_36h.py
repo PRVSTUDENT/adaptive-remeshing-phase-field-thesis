@@ -60,6 +60,19 @@ def test_case2_36h_dc_and_solve_walltime_binding():
     assert gate.normal_baseline_walltime_limit(foreign, solve_job, True) == 12
 
 
+def test_case2_36h_concurrency_exemption_is_exact_contract_only():
+    # The owner's no-job-count-limit instruction is reconciled narrowly: only
+    # the two exact registered Case 2 36h contracts may exceed four active jobs.
+    for cid in ('NORMAL_BASELINE_R3_CASE2R2_36H_DC_V1', 'NORMAL_BASELINE_R3_CASE2R2_36H_SOLVE_V1'):
+        assert gate.benchmark_36h_parallel_approved(
+            {'adapter': gate.G0_EXP5_ADAPTER, 'g0_qualification_contract': cid})
+        assert not gate.benchmark_36h_parallel_approved(
+            {'adapter': 'unrelated', 'g0_qualification_contract': cid})
+    for cid in ('NORMAL_BASELINE_R3_CASE2R2_SOLVE_V1', 'NORMAL_BASELINE_R3_CASE3_36H_SOLVE_V1'):
+        assert not gate.benchmark_36h_parallel_approved(
+            {'adapter': gate.G0_EXP5_ADAPTER, 'g0_qualification_contract': cid})
+
+
 def test_case2_36h_package_is_deck_identical_to_correction():
     correction = ROOT / 'models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_candidates_refined/case2_correction'
     for kind in ('dc', 'solve'):

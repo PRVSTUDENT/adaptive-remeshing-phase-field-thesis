@@ -1204,6 +1204,14 @@ def method_a_parallel_approved(batch):
     return batch.get('adapter') == G0_EXP5_ADAPTER and batch.get('g0_qualification_contract') in contracts
 
 
+def benchmark_36h_parallel_approved(batch):
+    # Owner 18 Dec instruction: no job-count limit for the reviewed normal
+    # baselines. Only these exact registered contracts may run alongside four
+    # active jobs; queue, resource, identity and once-only checks are unchanged.
+    return batch.get('adapter') == G0_EXP5_ADAPTER and batch.get('g0_qualification_contract') in {
+        'NORMAL_BASELINE_R3_CASE2R2_36H_DC_V1', 'NORMAL_BASELINE_R3_CASE2R2_36H_SOLVE_V1'}
+
+
 def prepare(request,root=ROOT):
     batch,key,files=validate_manifest(request['manifest_path'],root)
     if batch.get('adapter') == 'mode1-python-coupled-newton-v1':
@@ -1219,7 +1227,8 @@ def prepare(request,root=ROOT):
     # Per-operation once-only reservations/identities still enforced downstream.
     max_active_limit = 12 if batch.get('adapter') in CASE3_METHODC_ADAPTERS else 12
     require(type(proof.get('active_job_count')) is int and 0<=proof['active_job_count'] and
-            (method_a_parallel_approved(batch) or proof['active_job_count']<max_active_limit),'Live scheduler resource count required')
+            (method_a_parallel_approved(batch) or benchmark_36h_parallel_approved(batch)
+             or proof['active_job_count']<max_active_limit),'Live scheduler resource count required')
     is_c3mc = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
     standalone_key, standalone_pin = case3_standalone_solve_pin(batch)
     for job in batch['jobs']:
@@ -1630,7 +1639,7 @@ def reserve(command,root=ROOT):
             else:
                 # Owner 18 Dec: narrowly exempt the two exact registered Method A
                 # R3 contracts; named-job once-only accounting follows.
-                require(method_a_parallel_approved(batch) or proof['active_job_count']+reservations<4,'Project resource slots occupied; refresh technical scheduler preflight')
+                require(method_a_parallel_approved(batch) or benchmark_36h_parallel_approved(batch) or proof['active_job_count']+reservations<4,'Project resource slots occupied; refresh technical scheduler preflight')
             require(record['attempts'].get(job['id'],0)==0 and job['id'] not in receipts(root,key),'Job already submitted/reserved; reconcile scheduler; no duplicate')
             # Durable named-job check across ALL manifest-hash revisions.
             named=named_job_ledger(data, root)
