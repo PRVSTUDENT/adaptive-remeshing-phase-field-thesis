@@ -9,7 +9,7 @@ $candidates=@($batch.jobs|Where-Object {$_.id -ceq $Job})
 if($candidates.Count -ne 1){throw 'Job absent or ambiguous'}
 $j=$candidates[0];$run=$batch.remote_run_dir
 if($run -notmatch '^/scratch(?:9|temp)/pr21vyci/runs/mode1_[a-z0-9_/]+$' -or $run.Contains('..') -or $j.pbs -notmatch '^submit_(?:M1_)?[A-Za-z0-9_]+\.pbs$'){throw 'Unsafe execution path'}
-$submitQueue=if($j.queue -ceq 'entryq' -and $batch.PSObject.Properties['adapter'] -and ([string]$batch.adapter) -ceq 'mode1-exp-v5-g0-patch-v1'){'entryq'}else{'entry_imfdfkmq'}
+$submitQueue=if($j.queue -ceq 'entryq' -and $batch.PSObject.Properties['adapter'] -and ([string]$batch.adapter) -in @('mode1-exp-v5-g0-patch-v1','mode1-autonomous-driver-v1')){'entryq'}else{'entry_imfdfkmq'}
 $remote='qsub -q '+$submitQueue+' '+$run+'/'+$j.pbs
 $expected='powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "'+$remote+'"'
 if($j.command -cne $expected){throw 'Command outside exact guarded adapter'}
