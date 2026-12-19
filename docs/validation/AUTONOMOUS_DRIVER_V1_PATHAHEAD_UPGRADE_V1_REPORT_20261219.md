@@ -90,7 +90,13 @@ Read-only guarded `qstat -u pr21vyci` at closeout:
 - Fix in `autonomous_driver_abaqus.py`: clamp `tr_state.d_lb[n]=0.0` together with `d_node[n]=0.0` for every BC-collar node. Added targeted regression test `test_06b_bc_collar_clamps_damage_and_lower_bound_consistently` (damage near top boundary so collar nodes have nonzero transferred damage); upgrade suite **8/8 PASS**.
 - Corrected packages built (`build_autodrv_pathahead_v4_packages.py`, old packages preserved): `P0_case1_singlejob_v4_pathahead_entryq`, `P2_case4_singlejob_v4_pathahead_entryq`, `P3_case3_singlejob_v3_pathahead_entryq`; profiles and guarded-upload allowlist updated; not yet submitted (await terminal review/handoff).
 
-## 9. Next
+## 9. V3 Case 4 terminal failure and harvest
 
-1. Monitor `1430376`/`1430271` to terminal; harvest `1430376` (V3 Case 4) with per-cycle images and publish terminal bridge handoff including the V3 Case 1 failure evidence and corrected V4/V3 proposal.
+- `1430376.mmaster02` (`PK_AUTODRV_C4_SINGLEJOB_EQ_V3`) terminated F/Exit 0 (`wall 00:26:09`, `cput 00:23:12`, `mem 5,581,512 kb`) with `STOPPED_PHYSICAL_SNAP_EVENT` at cycle 1 (4/4 attempts `NONZERO_EXIT`, same `A6-FATAL: EXP_V1 operative bound violation` from the BC-collar `d_lb` inconsistency fixed in V4). Coarse donor succeeded: `u2=0.00565`, `max_d=0.300068`, Inc 733, `2566 el`, RF2 `0.74828 kN`. Harvested to `autonomous_driver_v1_evidence/case4_real_v3/` (26 files) with 4 per-cycle mesh+damage PNGs.
+- Per-cycle mesh+damage images exist for both V3 Case 1 (`case1_real_v3`) and V3 Case 4 (`case4_real_v3`) under `figures/cycle_mesh_damage/`; they are pre-solve transferred mesh+damage snapshots because cycle-1 solver aborted at the first increment.
+- Corrected packages with the fixed driver: `P0_case1_singlejob_v4_pathahead_entryq` (`2646B37D…`), `P2_case4_singlejob_v4_pathahead_entryq` (`F7FBFE41…`), `P3_case3_singlejob_v3_pathahead_entryq` (`1BF2F3F6…`); profiles and guarded-upload allowlist updated; tests 8/8 PASS.
+
+## 10. Next
+
+1. Review terminal handoff `HND-AUTODRV-PATHAHEAD-V3-TERMINAL-20261219-001` (failure evidence, per-cycle images, corrected V4/V3 proposal) and monitor/harvest `1430271` if terminal.
 2. Keep Master Goal **OPEN**.
