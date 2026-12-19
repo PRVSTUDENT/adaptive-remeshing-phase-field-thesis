@@ -1,14 +1,18 @@
 <# Verify, retrieve and hash one terminal Method A ODB without stdin pipes. #>
 param([Parameter(Mandatory=$true)][ValidateSet(1,2,3,4)][int]$Case,
-      [Parameter(Mandatory=$true)][ValidatePattern('^[0-9]+\.mmaster02$')][string]$PbsId)
+      [Parameter(Mandatory=$true)][ValidatePattern('^[0-9]+\.mmaster02$')][string]$PbsId,
+      [switch]$Longq)
 $ErrorActionPreference='Stop'
 Set-Location ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..')))
-$guard='.\.agents\scripts\Invoke-GuardedSsh.ps1';$number=$PbsId.Split('.')[0];$job="PK_NORM_R3_METHODA${Case}_EQ"
+$guard='.\.agents\scripts\Invoke-GuardedSsh.ps1';$number=$PbsId.Split('.')[0]
+if($Longq -and $Case -ne 3){throw 'Longq variant is registered only for Case 3'}
+$job=if($Longq){"PK_NORM_R3_METHODA${Case}_LONGQ_EQ"}else{"PK_NORM_R3_METHODA${Case}_EQ"}
+$run=if($Longq){"mode1_normal_r3_methoda${Case}_longq_solve"}else{"mode1_normal_r3_methoda${Case}_solve"}
 $q=& powershell -NoProfile -ExecutionPolicy Bypass -File $guard -TimeoutSeconds 30 -RemoteCommand "qstat -xf -F json $PbsId"
 if($LASTEXITCODE -ne 0){throw 'Scheduler query failed'}
 $j=(($q -join "`n")|ConvertFrom-Json).Jobs.$PbsId
 if(-not $j -or $j.job_state -ne 'F' -or $j.Job_Name -ne $job){throw 'Exact named job is not terminal'}
-$remote="/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda${Case}_solve/attempts/$($job.ToLowerInvariant())_$PbsId/$job.odb"
+$remote="/scratchtemp/pr21vyci/runs/$run/attempts/$($job.ToLowerInvariant())_$PbsId/$job.odb"
 & powershell -NoProfile -ExecutionPolicy Bypass -File $guard -TimeoutSeconds 30 -RemoteCommand "test -f $remote"
 if($LASTEXITCODE -ne 0){throw 'Terminal ODB missing'}
 $sizeText=& powershell -NoProfile -ExecutionPolicy Bypass -File $guard -TimeoutSeconds 30 -RemoteCommand "stat -c %s $remote"
