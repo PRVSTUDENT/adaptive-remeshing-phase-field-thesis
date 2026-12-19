@@ -1,0 +1,150 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-VIDEOS-20261219-034",
+    "task_id": "METHOD_C_CASE_VIDEOS_V1",
+    "title": "4 synchronized 1920x640 H.264 Method C severance videos + poster PNGs (Cases 1-4, 0 HPC)",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "commit_sha": "28d15344d82596641c6aa64352ddea31da02a8e5",
+    "model_used": "Gemini Helium (High)",
+    "prior_review_reconciled": "HND-C22R-ADAPTINC-DONPREP-20261219-033 (APPROVE / WAIT)",
+    "research_contract": {
+        "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+        "method": "METHOD_C",
+        "operation": "method_c_complex_models_sequential",
+        "numerical_uncertainty": "Visualization-only deliverable using existing authentic Abaqus ODB extracts and .dat histories (0 new HPC, 0 fabricated frames, 0 missing cycles). Scientific caveats displayed directly on each video: Case 1 +30.22% peak vs Normal 1430160; Case 2 *C06 (1429954) pre-protocol -12.14% hold breach (1 frame -2.98e-8); Case 3 causal spine excludes off-spine C05 and discloses C06L +26.86% peak overshoot vs partial benchmark 4.2319 kN (C06L/C07D saved every 10/5 increments in ODB, while Col 1 curve draws every .dat increment); Case 4 V7C donor G2/G6 terminal notes (Inc733 pre-peak).",
+        "expected_numerical_result": "4 separate 1920x640 H.264 (yuv420p, 12 fps, faststart) MP4 videos (2.57 MB total) + 4 poster PNGs, each showing synchronized 1x3 panels (RF2-u2 progressive curve from (0,0) | conforming Q4+T3 mesh | SDV1 damage contour 0-1 colorbar) with per-frame cycle/job/step/inc/u2/RF2/elements/max_d readout. All 4 posters visually inspected with zero overlaps.",
+        "indicator_type": "METHOD_C_COMBINED_DRIVER",
+        "indicator_role": "METHOD_C_DRIVER",
+        "causal_evidence_status": "VERIFIED",
+        "causal_evidence": {
+            "donor_sha256": "DF2775536F70B5314CC4C8F30619F1E0BD17AD9D75303ACACD1E46587FCA7DDD",
+            "donor_step": "Visualizes authentic causal donor-to-severance spines across Cases 1-4 (0 new solves).",
+            "indicator_frame_range": "C1: C00(288)->C08(120); C2: C00(190)->C08(1000); C3: C00(589)->C07D(150); C4: V7C(733)->C06(330)",
+            "held_out_later_solution": "None executed (0 HPC visualization only).",
+            "uses_future_frames": false,
+            "remesh_time": 1.0,
+            "maximum_indicator_time": 1.0
+        }
+    },
+    "governance_status": {
+        "new_hpc_submissions": 0,
+        "active_cluster_jobs_own": 0,
+        "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+        "master_goal_status": "OPEN"
+    },
+    "image_manifest": [
+        {
+            "case_id": "Case 1 poster (terminal severed frame, 1920x640)",
+            "state_or_load": "terminal u2=0.009734 mm, RF2=0.0120297 kN; 154 ODB states",
+            "path": "results/validation/adaptive_increment_controller_v1/videos/case1_method_c_poster.png",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/28d15344d82596641c6aa64352ddea31da02a8e5/results/validation/adaptive_increment_controller_v1/videos/case1_method_c_poster.png",
+            "commit": "28d15344d82596641c6aa64352ddea31da02a8e5",
+            "source_mesh_revision": "28d15344d82596641c6aa64352ddea31da02a8e5",
+            "sha256": "3572270584F87C95F04C5812726B0D3253A8DA2D6D82B81812C9A7B3C3CEABEC"
+        },
+        {
+            "case_id": "Case 2 poster (terminal severed frame, 1920x640)",
+            "state_or_load": "terminal u2=0.012 mm, RF2=0.0231994 kN; 154 ODB states",
+            "path": "results/validation/adaptive_increment_controller_v1/videos/case2_method_c_poster.png",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/28d15344d82596641c6aa64352ddea31da02a8e5/results/validation/adaptive_increment_controller_v1/videos/case2_method_c_poster.png",
+            "commit": "28d15344d82596641c6aa64352ddea31da02a8e5",
+            "source_mesh_revision": "28d15344d82596641c6aa64352ddea31da02a8e5",
+            "sha256": "ACD10AD69ED88E556ED1DA55701AE88729B65A9A6BCDF0CD1CFD6B36C0A2388B"
+        },
+        {
+            "case_id": "Case 3 poster (terminal severed frame, 1920x640)",
+            "state_or_load": "terminal u2=0.45 mm, RF2=0.1386353 kN; 144 ODB states",
+            "path": "results/validation/adaptive_increment_controller_v1/videos/case3_method_c_poster.png",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/28d15344d82596641c6aa64352ddea31da02a8e5/results/validation/adaptive_increment_controller_v1/videos/case3_method_c_poster.png",
+            "commit": "28d15344d82596641c6aa64352ddea31da02a8e5",
+            "source_mesh_revision": "28d15344d82596641c6aa64352ddea31da02a8e5",
+            "sha256": "EAC2AE5C9A34D8DC271AFCACD21A280348D2B697D88C4D02286AAED9BE99EF84"
+        },
+        {
+            "case_id": "Case 4 poster (terminal severed frame, 1920x640)",
+            "state_or_load": "terminal u2=0.0125 mm, RF2=0.0019041 kN; 154 ODB states",
+            "path": "results/validation/adaptive_increment_controller_v1/videos/case4_method_c_poster.png",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/28d15344d82596641c6aa64352ddea31da02a8e5/results/validation/adaptive_increment_controller_v1/videos/case4_method_c_poster.png",
+            "commit": "28d15344d82596641c6aa64352ddea31da02a8e5",
+            "source_mesh_revision": "28d15344d82596641c6aa64352ddea31da02a8e5",
+            "sha256": "62143A6E7486C1103D1CBBE2FD22BFCA7FE19F00424A4EECF19A872E1E7EBB93"
+        }
+    ],
+    "video_manifest": [
+        {
+            "case": 1,
+            "path": "results/validation/adaptive_increment_controller_v1/videos/case1_method_c_severance_1920x640.mp4",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/28d15344d82596641c6aa64352ddea31da02a8e5/results/validation/adaptive_increment_controller_v1/videos/case1_method_c_severance_1920x640.mp4",
+            "sha256": "445B598849218925F040BBBF7E1CC5D9392D1593CD33E4C493556963A847A93A",
+            "bytes": 689431,
+            "codec": "h264",
+            "resolution": "1920x640",
+            "fps": "12/1",
+            "duration_s": 17.58,
+            "total_video_frames": 211,
+            "unique_authentic_odb_states": 154,
+            "missing_odb_cycles": [],
+            "caveat": "EXP_V5_R2 | Donor 2,906 el (h/l0=2.82) | All 8 cycles PASS | 0/0 healing"
+        },
+        {
+            "case": 2,
+            "path": "results/validation/adaptive_increment_controller_v1/videos/case2_method_c_severance_1920x640.mp4",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/28d15344d82596641c6aa64352ddea31da02a8e5/results/validation/adaptive_increment_controller_v1/videos/case2_method_c_severance_1920x640.mp4",
+            "sha256": "2DA14FACD23E5F34D4F7C686238454E7EA21E2D507CFBE10B8A3B562328A1149",
+            "bytes": 596628,
+            "codec": "h264",
+            "resolution": "1920x640",
+            "fps": "12/1",
+            "duration_s": 17.58,
+            "total_video_frames": 211,
+            "unique_authentic_odb_states": 154,
+            "missing_odb_cycles": [],
+            "caveat": "EXP_V5_R2 | *C06 (1429954) hold -12.14% (>5% gate, 1 frame -2.98e-8)"
+        },
+        {
+            "case": 3,
+            "path": "results/validation/adaptive_increment_controller_v1/videos/case3_method_c_severance_1920x640.mp4",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/28d15344d82596641c6aa64352ddea31da02a8e5/results/validation/adaptive_increment_controller_v1/videos/case3_method_c_severance_1920x640.mp4",
+            "sha256": "1ED896F79735EB8981576F8DAB0EF7FF57EF49A596BDAB24F6A785F58F6CEAFF",
+            "bytes": 615218,
+            "codec": "h264",
+            "resolution": "1920x640",
+            "fps": "12/1",
+            "duration_s": 15.92,
+            "total_video_frames": 191,
+            "unique_authentic_odb_states": 144,
+            "missing_odb_cycles": [],
+            "caveat": "EXP_V5_R2 | Causal spine (C05 off-spine excl.) | *C06L overshoot +26.86%"
+        },
+        {
+            "case": 4,
+            "path": "results/validation/adaptive_increment_controller_v1/videos/case4_method_c_severance_1920x640.mp4",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/28d15344d82596641c6aa64352ddea31da02a8e5/results/validation/adaptive_increment_controller_v1/videos/case4_method_c_severance_1920x640.mp4",
+            "sha256": "3D1F25F05CB9332A347B7913CB976965F2C30E7B537520881D9F6C952B630933",
+            "bytes": 658177,
+            "codec": "h264",
+            "resolution": "1920x640",
+            "fps": "12/1",
+            "duration_s": 16.75,
+            "total_video_frames": 201,
+            "unique_authentic_odb_states": 154,
+            "missing_odb_cycles": [],
+            "caveat": "EXP_V5_R2 | V7C donor G2/G6 terminal notes (Inc733 pre-peak) | C04B rollback"
+        }
+    ],
+    "evidence_urls": {
+        "render_script": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/28d15344d82596641c6aa64352ddea31da02a8e5/results/validation/adaptive_increment_controller_v1/render_method_c_case_videos.py",
+        "videos_manifest": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/28d15344d82596641c6aa64352ddea31da02a8e5/results/validation/adaptive_increment_controller_v1/videos/METHOD_C_CASE_VIDEOS_MANIFEST_20261219.json",
+        "session_report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/28d15344d82596641c6aa64352ddea31da02a8e5/project_coordination/sessions/2026-12-19_1003_gemini-antigravity_method_c_case_videos.md"
+    },
+    "requested_review": {
+        "decision_type_A_permission": "0 new HPC executed or requested.",
+        "decision_type_B_scientific_acceptance": "Inspect the 4 commit-pinned poster PNGs and MP4 manifest (codec/resolution/hashes/authentic ODB counts/missing_odb_cycles=[]/caveats).",
+        "decision_type_C_overall_goal": "Master goal remains OPEN awaiting benchmark/Method A terminations (1430156/1430043/1430228/1430273) or owner go.",
+        "question": "Please review the 4 synchronized 1920x640 H.264 Method C severance videos and poster PNGs at commit 28d15344d (0 HPC, 0 missing cycles, all caveats displayed on-screen). Confirm acceptance and whether to release ACTIVE_SESSION.json cleanly awaiting benchmark completions or owner go. Master OPEN; no GOAL_COMPLETE.",
+        "model_used": "Gemini Helium (High)"
+    }
+}
