@@ -446,7 +446,7 @@ Snapshot `models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/ch
 | `1430228.mmaster02` | Normal C2 36 h (`PK_NORM_R3_CASE2R2_36H_EQ`) | `mediumq` | `R` | 15:37:44 | Step 2 Inc 2334 (`LPF 0.151`, RF2 `9.485e-5 kN`) | 36:00:00 |
 | `1430273.mmaster02` | Method A C3 168 h (`PK_NORM_R3_METHODA3_LONGQ_EQ`) | `longq` | `Q` | — | Queued; estimated start `11:20:45` (comment: `Insufficient amount of resource: mem`) | 168:00:00 |
 
-Re-check at ~11:15 CET: same states; elapsed walls 24:00:08 / 23:26:18 / 15:45:48; `1430273` still `Q` (estimated start `11:20:45`). Low/negative reactions in the running 36 h solves are consistent with loss of load capacity but do not by themselves establish severance (RIKS reversal can give signed reactions); terminal harvest must decide. No duplicate, cancellation or move.
+Re-check at ~10:52 CET: same states; elapsed walls 24:02:08 / 23:28:18 / 15:47:48; `1430273` still `Q` (estimated start `11:20:45`). Low/negative reactions in the running 36 h solves are consistent with loss of load capacity but do not by themselves establish severance (RIKS reversal can give signed reactions); terminal harvest must decide. No duplicate, cancellation or move.
 
 ## Method A Case 4 `1430218.mmaster02` harvest verification (DIRECTLY_VERIFIED by two independent free-auditor subagents + coordinator)
 
