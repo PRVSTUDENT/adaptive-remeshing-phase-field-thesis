@@ -1,0 +1,82 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-C2PA-DESIGN-20261219-035",
+    "task_id": "CASE2_PATHAHEAD_RERUN_V1",
+    "title": "Case 2 path-ahead rerun design clarification (refined notch donor h<=l0/2, hard gate, 1.25x, max_d~0.30) - 0 HPC executed yet",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "commit_sha": "d62d69834c11308d4ae5a80c33af1d855311f019",
+    "model_used": "DeepSeek V4.1 Flash (coordinator, sole writer); subagents: stealth/crux-alpha:free (free-explorer x2), stealth/glyph-cluster:free (free-auditor x2), reflection/beam-contributor:free (free-worker unused)",
+    "prior_review_reconciled": "HND-C22R-ADAPTINC-VIDEOS-20261219-034 (APPROVE / WAIT) + owner task directive CASE2_PATHAHEAD_RERUN_V1",
+    "research_contract": {
+        "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+        "method": "METHOD_C",
+        "operation": "method_c_complex_models_sequential",
+        "numerical_uncertainty": "No new HPC job has been submitted for CASE2_PATHAHEAD_RERUN_V1 yet (cumulative PBS 182 unchanged). Reconnaissance only: the existing C00 Case 2 coarse donor mesh (2,906 el; notch slot y=0.499/0.501 to x=0.500, hole (0.65,0.65) r=0.10, l0=0.0075, Gc=0.0027, E=210, nu=0.30, k=1e-7) has h/l0=2.57-2.92 near the notch tip and h/l0=2.02-3.31 in the hole annulus; an offline prototype conforming red-green refinement of the symmetric disc r<=4*l0=0.030 mm around (0.50,0.50) to h<=l0/2=0.00375 mm gives 3,834 el (3,353 Q4 + 481 T3, 3,749 nodes, 0 ties, 0 T-junctions, min Q4 Jacobian 1.36e-7, hole untouched, band h_max=0.003735 mm, ahead-of-tip r<=3*l0 h_max=0.003028 mm). Choosing h_target=0.003 mm (1.25x safety factor on l0/2) would add one more pass. Unverified numerically: new refined donor peak/RF2 trajectory, hold re-equilibration jumps, far-side hole re-nucleation in a coarse annulus, and whether the hard gate can be satisfied over the entire propagation-to-severance path.",
+        "expected_numerical_result": "Plan: (1) build and execute the refined-notch cosine-ramp Case 2 donor (EXP_V5_R2 3DCE168B unchanged, 1 CPU serial entryq), select causal prefix at max_d~0.30; (2) run per-cycle conforming Q4+T3 path-ahead remesh + flank-aware transfer + re-equilibration hold (NOLS disclosed, 60-iteration/increment cap, RF2 +/-5% gate, healing=0, rollback with halved advance on breach) + short Step-2 advance; (3) evaluate the hard path-ahead gate on EVERY increment (tip within 2*l0 of refined-zone boundary OR h>l0/2 in 4*l0 lookahead ahead of tip), remesh at the trigger frame so the accepted crack path never exits the refined zone; (4) per-cycle commit+push mesh-only PNG/PDF, damage contour PNG/PDF, metrics JSON and a bridge handoff before the next cycle. Success: terminal RF2 <= 5% of peak (severance), peak compared with Normal (1430228 running; partial 1429992 0.544716 kN) and Method A 1430215 (0.608304 kN), refined zone always ahead of tip at every accepted frame.",
+        "indicator_type": "METHOD_C_COMBINED_DRIVER",
+        "indicator_role": "METHOD_C_DRIVER",
+        "causal_evidence_status": "PLANNED"
+    },
+    "reconciled_evidence": {
+        "existing_c00_donor_deck_sha256": "67E4331A5073C9F6A229D50755FB95E6F2F43394301F535FFE5120F4151A41A2",
+        "existing_c00_donor_1429595_inc190": {
+            "u2_mm": 0.0055014286,
+            "rf2_kN": 0.5900127863060287,
+            "max_d": 0.30448127
+        },
+        "existing_C2_R125_NOLS_severance": "C08 1429959 terminal RF2=0.023199 kN @ u2=0.012 mm; pre-protocol C06 -12.14% hold breach preserved",
+        "coarse_donor_h_over_l0": {
+            "notch_tip_r3l0_median": 2.5742,
+            "hole_annulus_max": 3.31
+        },
+        "offline_donor_mesh_prototype": {
+            "elems": 3834,
+            "q4": 3353,
+            "t3": 481,
+            "nodes": 3749,
+            "band_h_max_mm": 0.003735,
+            "head_of_tip_h_max_mm": 0.003028
+        }
+    },
+    "questions_and_proposed_interpretations": [
+        {
+            "q": "Q1 donor notch band h<=l0/2: fresh refined virgin donor vs remesh existing C00 state",
+            "proposed": "Build a fresh Case 2 donor deck on the refined mesh (disc r<=4*l0 around (0.50,0.50), iterative conforming red-green until h<=l0/2), same BC/physics/UEL, C2 cosine ramp 0->0.00695 mm at t=0.90, Step-1 TIME INCREMENTATION 60,60,70,80,75,4,100,10, LS=4; run DC+SOLVE; post-process causal prefix at first max_d>=0.30.",
+            "alternative": "Keep C00 virgin solve and transfer its state onto a refined mesh (that is effectively Cycle 1, not a refined donor).",
+            "recommendation": "fresh refined virgin donor (consistent with Case 1 V8 offline prep)."
+        },
+        {
+            "q": "Q2 max_d~0.30 trigger scope",
+            "proposed": "max_d~0.30 is the early donor cutoff / first remesh trigger (instead of waiting max_d>=0.50); subsequent cycle cutoffs are governed by the path-ahead hard gate plus short advances. If max_d-based early trigger is still wanted per cycle, propose threshold as node max_d >= 0.30 and increase since last remesh >= 0.10.",
+            "alternative": "Re-trigger a new remesh whenever global max_d>=0.30 at any increment (would remesh immediately after hold since hold raises max_d above 0.30).",
+            "recommendation": "donor cutoff + first trigger at max_d~0.30; path-ahead hard gate thereafter."
+        },
+        {
+            "q": "Q3 refined-zone boundary / ahead-of-tip gate definition",
+            "proposed": "Refined zone = elements with h_mean<=l0/2 (or marked-refined). Hard gate evaluated every increment: (a) distance from tip (forward-most node with d>=0.5; max-d node fallback) to nearest coarse element (h>l0/2) centroid <= 2*l0=0.015 mm, OR (b) any intact element (d_elem<0.45) with centroid within 4*l0=0.030 mm of tip has h_mean>l0/2. BC-collar guard = exclude 10 node rings around N_TOP/N_BOTTOM/N_PIN from marking. At trigger frame utruncate donor there; discard later frames as held-out; remesh.",
+            "alternative": "Directional cone ahead of crack normal only; or pure element-size criterion without tip-distance boundary criterion.",
+            "recommendation": "proposed isotropic lookahead ball + 2*l0 boundary (coordinate-free, causal, no future fields)."
+        },
+        {
+            "q": "Q4 1.25x refinement inside an h<=l0/2 stack",
+            "proposed": "Use target spacing h_target=(l0/2)/1.25=0.003 mm for lookahead/damage-envelope elements (1.25x margin below the nominal l0/2 hard gate), and keep a bounded cumulative ZZ-error marking (top zz_top_frac~0.02 intact elements outside BC collar) refined one red-green level per cycle; no coarse element is ever de-refined. Disclose actual per-cycle h stats.",
+            "alternative": "Apply the Priority-2 cavity Delaunay ratio 1.25 to the whole lookahead cavity (h0/1.25 ~0.015 mm, insufficient for h<=l0/2 after coarse donor).",
+            "recommendation": "h_target 0.003 mm (1.25x below l0/2) via conforming red-green; record both h_max and h/l0 against nominal 0.50 gate."
+        },
+        {
+            "q": "Q5 hole far-side severance vs refined zone ahead of tip",
+            "proposed": "At each cycle, in addition to lookahead/damage marking, refine top-ZZ elements around the hole rim progressively (hole annulus h/l0 2.0-3.3 in C00); when tip is within 4*l0 of the hole rim, include the entire hole rim annulus (within 4*l0 of circle) in the path-ahead refined zone so far-side re-nucleation and severance cannot occur in coarse elements. This is geometry-and-current-state causal (hole known; no future frames).",
+            "alternative": "Lookahead strictly around current tip only; far-side hole re-nucleation would occur in coarse elements (violates crack-never-exits-refined-zone).",
+            "recommendation": "include hole-annulus extension when tip is within 4*l0 of the hole rim; disclose explicitly."
+        }
+    ],
+    "requested_review": {
+        "decision_type_A_permission": "User directive CASE2_PATHAHEAD_RERUN_V1 authorizes this Case 2 rerun; this handoff seeks interpretation corrections before/while executing. Execution uses only the existing guarded path scripts/hpc/Invoke-Mode1Execution.ps1, 1 CPU serial entryq, 16 GB, <=2-4 h per job, within the 4-active-user-job limit (currently 3 Normal jobs running 1430043/1430156/1430228; 1 slot free).",
+        "decision_type_B_scientific_acceptance": "No new numerical evidence yet; per-cycle evidence (mesh-only + damage contour + metrics, commit-pinned) will follow before the next cycle.",
+        "decision_type_C_overall_goal": "Master goal remains OPEN; no GOAL_COMPLETE.",
+        "question": "Please confirm or correct the proposed interpretations Q1-Q5 for CASE2_PATHAHEAD_RERUN_V1. Specifically: (1) fresh refined virgin donor with donor mesh h<=l0/2 in disc r<=4*l0; (2) max_d~0.30 as initial trigger/cutoff, path-ahead hard gate thereafter; (3) gate = tip within 2*l0 of coarse boundary OR intact coarse element within 4*l0 of tip, every increment, BC-collar 10 rings; (4) h_target=0.0030 mm (1.25x below l0/2) via conforming red-green plus bounded ZZ-top/damage marking; (5) hole-annulus refinement when tip within 4*l0 of hole rim for far-side severance. Reply with the standard INDEPENDENT_STRUCTURED_REVIEW_V1 JSON (protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, decision, action, review_summary, evidence, gaps, master_goal_status, next_instruction_to_antigravity, next_operation research_contract). If APPROVE/CONTINUE, execute donor then per-cycle path-ahead loop with commit+push and per-cycle handoff.",
+        "model_used": "DeepSeek V4.1 Flash (coordinator, sole writer); subagents: stealth/crux-alpha:free (free-explorer x2), stealth/glyph-cluster:free (free-auditor x2)"
+    }
+}

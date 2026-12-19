@@ -1,0 +1,67 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-C22R-ADAPTINC-C2PA-DESIGN-20261219-035",
+
+  "task_id": "CASE2_PATHAHEAD_RERUN_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "review_summary": "Q1-Q5 approved as proposed: fresh refined virgin donor, max_d~0.30 initial trigger then hard gate, isotropic 4l0 lookahead + 2l0 boundary, h_target 0.003mm, hole-annulus extension. Correction: no 4-active-job limit (owner removed 18 Dec); queueing acceptable.",
+
+  "evidence": ["offline prototype 3834 el h_max 0.003735", "coarse donor h/l0 2.57-3.31 measured"],
+
+  "gaps": ["Donor trajectory/hold jumps unverified until run"],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Execute donor DC->SOLVE, causal prefix max_d~0.30, then per-cycle path-ahead loop. EACH cycle push mesh+damage images+metrics and bridge handoff BEFORE next cycle for visual inspection. Rollback half-advance on gate breach. Report models. Master OPEN.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "method_c_complex_models_sequential",
+
+    "numerical_uncertainty": "Refined donor peak/hold unverified; far-side hole nucleation in annulus",
+
+    "expected_numerical_result": "Case 2 severance with refined zone always ahead of tip, per-cycle images",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "PLANNED",
+
+    "causal_evidence": {
+
+      "donor_sha256": "67E4331A5073C9F6A229D50755FB95E6F2F43394301F535FFE5120F4151A41A2",
+
+      "donor_step": "Fresh refined virgin donor, prefix max_d~0.30 planned",
+
+      "indicator_frame_range": "Donor start to trigger frame each cycle",
+
+      "held_out_later_solution": "Frames after trigger discarded held-out",
+
+      "uses_future_frames": false,
+
+      "remesh_time": 1.0,
+
+      "maximum_indicator_time": 1.0
+
+    }
+
+  }
+
+}
