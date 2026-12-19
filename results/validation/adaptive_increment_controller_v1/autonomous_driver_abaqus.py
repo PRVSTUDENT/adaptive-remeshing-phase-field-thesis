@@ -292,10 +292,16 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
     amp_extra: List[str] = []
     if ramp == "cosine":
         amp_extra.append("*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR")
+        # *BOUNDARY multiplies the total prescribed value by the amplitude; start
+        # the table at u2_hold/u2_target so Step-2 continues from the hold value
+        # instead of dropping to zero, then follow a cosine ramp to u2_target.
+        hold_frac = (float(u2_hold) / float(u2_target)) if float(u2_target) != 0.0 else 0.0
+        hold_frac = max(0.0, min(1.0, hold_frac))
         for i in range(n_ramp_pts):
             t_i = i / float(n_ramp_pts - 1)
             a_i = 0.5 * (1.0 - math.cos(math.pi * t_i))
-            amp_extra.append(f"{t_i:.10f}, {a_i:.10f}")
+            amp_val = hold_frac + (1.0 - hold_frac) * a_i
+            amp_extra.append(f"{t_i:.10f}, {amp_val:.10f}")
     else:
         amp_extra.append("*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR")
         amp_extra.append("0.0, 0.0, 1.0, 1.0")

@@ -48,3 +48,12 @@
 - Confirmed corrected Case4 V5 `1430392.mmaster02` is already recorded in HPC_JOB_LEDGER, MODE1_BATCH_SUBMISSIONS and MODE1_EXECUTION_LEDGER and running in shortq; **no duplicate submitted**.
 - `1430390.mmaster02` Case1 V5 running shortq: accepted cycles 1–4, 0 healing, peak RF2 `0.91349 kN`, cycle4 `max_d=1.0`, `4408 el`; cycle5 running. `1430392` Case4 V5 and `1430388` Case3 MQ36 running coarse donor.
 - No new PBS (cumulative 181). Master OPEN.
+- Bridge `HND-AUTODRV-V5-MONITOR-20261219-001` validated APPROVE/CONTINUE (38 s): confirmed Case4 V5 single submission; Case1 V5 cycles 1–4 accepted with 0 healing; next monitor to terminal. Validated response saved.
+
+## AUTODRV_V5_COSINE_AMPLITUDE_DEFECT_V1 (13:55 CET)
+- **Defect found during monitoring**: `DRIVER_PATHAHEAD_UPGRADE_V1` Step-2 cosine `*AMPLITUDE` table starts at 0, so Abaqus scales `N_RP,2,2,u2_target` to 0 at Step-2 start and unloads from `u2_hold` before reloading.
+- **Direct evidence** (1430390 cycle04): Step-1 RP `u2=7.196e-3, RF2=9.129775e-1` (DAT line 511); Step-2 inc50 RP `u2=3.748e-3, RF2=4.731761e-1` (line 243298 = 0.5×0.007496). `cycle05_att01_h0` failed, rollback h1 chose `donor_cutoff_inc=50` → `u2_hold=0.003748`, target `0.003898`, accepted at 53.87% peak; cycle6 target `0.004198` accepted 58.02% peak (non-monotonic vs cycles 1–4 at 0.0072–0.0075).
+- **Scope**: `case1_v3.json`, `case4_v3.json`, `case3_v2.json` all use cosine, so 1430390/1430392/1430388 frozen bundles affected. No new PBS; no `qdel` (requires explicit authorization).
+- **Fix applied offline**: `autonomous_driver_abaqus.write_cycle_deck` amplitude table now starts at `u2_hold/u2_target` and follows `hold_frac+(1-hold_frac)*0.5*(1-cos(pi*t))` to 1.0; regression test updated. Tests: pathahead 8/8, offline 9/9, broader 23/23 = 40/40 PASS.
+- **Report**: `docs/validation/AUTONOMOUS_DRIVER_V1_COSINE_STEP2_AMPLITUDE_DEFECT_20261219.md`.
+- **Status**: Master OPEN; next decision: authorize/decline `qdel` and authorize V6 package rebuild from fixed driver.

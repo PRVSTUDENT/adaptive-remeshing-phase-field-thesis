@@ -1,0 +1,197 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-AUTODRV-V5-MONITOR-20261219-001",
+  "task_id": "AUTODRV_V5_MONITOR_V1",
+  "title": "AUTODRV_V5_MONITOR_V1: Case4 V4 terminal harvested with per-cycle images; corrected Case4 V5 already submitted once as 1430392; Case1 V5 cycles 1-4 accepted (0 healing); Case3 MQ36 coarse donor",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76",
+  "model_used": "Command Code coordinator (resumed DeepSeek-authored session)",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_complex_models_sequential",
+    "numerical_uncertainty": "V5 severance is unverified: Case1 V5 1430390 has only 4 accepted cycles so far, Case4 V5 1430392 and Case3 V3 MQ36 1430388 are still in coarse donor, and Case4 V4 failed pre-fix with MEASUREMENT_FAILED:114.",
+    "expected_numerical_result": "Verify Case4 V4 terminal harvest and its 5 commit-pinned per-cycle images, confirm corrected Case4 V5 1430392 is already recorded once with no duplicate submission, and record current V5/MQ36 monitoring state with Master OPEN.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "governance_status": {
+    "task": "AUTODRV_V5_MONITOR_V1",
+    "model_used": "Command Code coordinator (resumed DeepSeek-authored session)",
+    "pbs_submissions_this_turn": 0,
+    "pbs_submission_note": "No new PBS submitted this turn. Corrected Case4 V5 1430392.mmaster02 was already submitted once in the interrupted prior turn (recorded in HPC_JOB_LEDGER.csv, MODE1_BATCH_SUBMISSIONS.json and MODE1_EXECUTION_LEDGER.json); duplicate prevented. 1430390/1430388 continue running.",
+    "cumulative_pbs_submissions_accounting_only": 181,
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+    "r2_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+    "tolerances_unchanged": "hold gate +/-5% RF2; healing==0; max 3 halvings; severance RF2<=5% peak",
+    "master_goal_status": "OPEN"
+  },
+  "terminal_harvests": {
+    "1430382.mmaster02": {
+      "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V4",
+      "state": "F Exit0 shortq terminal",
+      "walltime": "00:36:07",
+      "cput": "00:32:53",
+      "mem": "5843332kb",
+      "result": "coarse donor accepted; cycle1 four halved attempts rejected pre-fix MEASUREMENT_FAILED:114; 0 accepted cycles",
+      "evidence_dir": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4",
+      "images": 5,
+      "image_note": "4 per-cycle attempt PNGs plus 1 composite; all commit-pinned URLs verified HTTP 200 at fcc252d95"
+    }
+  },
+  "submissions_and_identities": {
+    "case4_v5_corrected": {
+      "pbs_job_id": "1430392.mmaster02",
+      "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V5",
+      "state": "R shortq 12:00:00 via entryq; driver started 12:12:15Z; coarse donor running",
+      "submitted_at_utc": "2026-12-19T12:11:51Z",
+      "package": "P2_case4_singlejob_v5_pathahead_entryq",
+      "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P2_case4_singlejob_v5_pathahead_entryq/M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V5_MANIFEST.json",
+      "manifest_sha256": "62DAAAF742C80291E20E55F148F2312B133C3E493BE32927C533B7F575E1EF51",
+      "bundle_sha256": "AF3ECE6F80BB1C18715A3821D0EB72A42F45A6C73C6112BA624B08F92B29C76B",
+      "pbs_sha256": "4DAA4352D19DC1CFCA2C019D960E3B7C45C96D874C35DD3A0FE2B36BF9FCE9B0",
+      "command_sha256": "417D4FB4",
+      "duplicate_check": "single record only in HPC_JOB_LEDGER.csv line 1041 and MODE1_BATCH_SUBMISSIONS.json; execution ledger reservation recorded once; no duplicate submitted"
+    },
+    "case1_v5": {
+      "pbs_job_id": "1430390.mmaster02",
+      "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V5",
+      "state": "R shortq 12:00:00 via entryq",
+      "package": "P0_case1_singlejob_v5_pathahead_entryq",
+      "manifest_sha256": "0E8F034D34B2C113EBDF60D89B34A6364079179F196ACC572D8866EF63340497",
+      "bundle_sha256": "6B5E19FE70DF49F069DD7E1C15D01C8F8CE35297F94C5DA69C49BC86D9C3D0FC"
+    }
+  },
+  "monitoring_status": {
+    "1430390.mmaster02": {
+      "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V5",
+      "queue_state": "R shortq, 00:20 elapsed at snapshot",
+      "driver_version": "1.1.0",
+      "accepted_cycles": 4,
+      "rejected_cycles": 0,
+      "healing_count": 0,
+      "peak_rf2_kN": 0.91348783,
+      "cycle_details": "cycles 1-4 all accepted first-try h0; cycle4 max_d_end=1.0, nodes_d_ge_0p5=87, elems=4408, rf2_end=0.90995421 kN, hold jump -0.4128%; path-ahead guards passed; cycle5 started 12:24:41Z target_u2=0.007796 mm",
+      "measurement_failure": "none observed in V5"
+    },
+    "1430392.mmaster02": {
+      "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V5",
+      "queue_state": "R shortq, 00:13 elapsed at snapshot",
+      "phase": "coarse_donor",
+      "driver_start_utc": "2026-12-19T12:12:15Z"
+    },
+    "1430388.mmaster02": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V3_MQ36",
+      "queue_state": "R mediumq, 00:22 elapsed at snapshot (walltime 36:00)",
+      "phase": "coarse_donor",
+      "driver_start_utc": "2026-12-19T12:02:02Z"
+    },
+    "1430383.mmaster02": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V3",
+      "state": "historical terminal F Exit137 OOM shortq at 00:28:04"
+    }
+  },
+  "image_manifest": [
+    {
+      "case_id": "CASE4",
+      "case_dir": "case4_real_v4",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_composite_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_composite_mesh_damage.png",
+      "sha256": "17EDD12D22394EF37B8B129D5069BD46B88667DBDE93AB8A9F11F1C6FE631D37",
+      "mesh_source_revision": "V4 package manifest F7FBFE41... / commit f31551c05",
+      "artifact_kind": "per_cycle_mesh_damage_composite",
+      "phase": "pre_solve_transferred_receiver_mesh_damage",
+      "note": "Harvest 1430382 V4 Case4 cycle-1 attempts; solver Exit0 but pre-fix measurement failed."
+    },
+    {
+      "case_id": "CASE4",
+      "case_dir": "case4_real_v4",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+      "sha256": "9ABD18A62E8EFEAA2B0D32BF186F763B355C597241D010B51879B951E89261EE",
+      "mesh_source_revision": "V4 package manifest F7FBFE41... / commit f31551c05",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "phase": "pre_solve_transferred_receiver_mesh_damage",
+      "note": "Harvest 1430382 V4 Case4 cycle-1 att01 h0; pre-fix measurement failed after solver Exit0."
+    },
+    {
+      "case_id": "CASE4",
+      "case_dir": "case4_real_v4",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att02_h1_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att02_h1_mesh_damage.png",
+      "sha256": "2297C7A79A694AC52A8318091AC74021F5DA8B9CDD5512F8D0F53B7987DAB8D9",
+      "mesh_source_revision": "V4 package manifest F7FBFE41... / commit f31551c05",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "phase": "pre_solve_transferred_receiver_mesh_damage",
+      "note": "Harvest 1430382 V4 Case4 cycle-1 att02 h1; pre-fix measurement failed after solver Exit0."
+    },
+    {
+      "case_id": "CASE4",
+      "case_dir": "case4_real_v4",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att03_h2_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att03_h2_mesh_damage.png",
+      "sha256": "60FAF1934C8FC7AC2B1879E032C9D48D9DAC07CBE91D8CE64F7D4F9632235FEA",
+      "mesh_source_revision": "V4 package manifest F7FBFE41... / commit f31551c05",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "phase": "pre_solve_transferred_receiver_mesh_damage",
+      "note": "Harvest 1430382 V4 Case4 cycle-1 att03 h2; pre-fix measurement failed after solver Exit0."
+    },
+    {
+      "case_id": "CASE4",
+      "case_dir": "case4_real_v4",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att04_h3_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att04_h3_mesh_damage.png",
+      "sha256": "81DBC8C91CB86CAC0FBDA514F7E4EE8B4FCE3B4B263C69240B5131CE19151184",
+      "mesh_source_revision": "V4 package manifest F7FBFE41... / commit f31551c05",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "phase": "pre_solve_transferred_receiver_mesh_damage",
+      "note": "Harvest 1430382 V4 Case4 cycle-1 att04 h3; pre-fix measurement failed after solver Exit0."
+    }
+  ],
+  "image_manifest_note": "Commit-pinned V4 Case4 per-cycle mesh+damage images and composite from terminal harvest 1430382; V5 C1 1430390, V5 C4 1430392 and MQ36 Case3 1430388 images pending terminal harvest.",
+  "model_usage": {
+    "coordinator_sole_writer": "Command Code coordinator (resumed DeepSeek-authored session)",
+    "free_subagents": "none dispatched this turn (direct coordinator verification/monitoring)"
+  },
+  "evidence_urls": {
+    "current_state": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/project_coordination/CURRENT_STATE.md",
+    "hpc_job_ledger": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/project_coordination/HPC_JOB_LEDGER.csv",
+    "mode1_batch_submissions": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/project_coordination/MODE1_BATCH_SUBMISSIONS.json",
+    "case4_harvest_audit": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/harvest_audit.json",
+    "case4_run_summary": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/run_summary.json",
+    "case4_v4_manifest": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/models/pandey_kumar_mode1/336_autonomous_driver_v1/P2_case4_singlejob_v4_pathahead_entryq/M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V4_MANIFEST.json",
+    "case4_v5_manifest": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/models/pandey_kumar_mode1/336_autonomous_driver_v1/P2_case4_singlejob_v5_pathahead_entryq/M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V5_MANIFEST.json",
+    "case1_v5_manifest": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/models/pandey_kumar_mode1/336_autonomous_driver_v1/P0_case1_singlejob_v5_pathahead_entryq/M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V5_MANIFEST.json",
+    "img_0": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_composite_mesh_damage.png",
+    "img_1": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+    "img_2": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att02_h1_mesh_damage.png",
+    "img_3": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att03_h2_mesh_damage.png",
+    "img_4": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fcc252d95a7d726bd2dbbee0b5cb9db991ce6f76/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att04_h3_mesh_damage.png"
+  },
+  "evidence_sha256": {
+    "current_state": "59F1647D98735D5546D828E1EBE5C956AF4520DE35B495A5FFD8A2F57D1FD872",
+    "hpc_job_ledger": "E1BC587A1A5EB014BE99BFA5F94B299CDCF90222C2E88B50604D7A34B9B644B8",
+    "mode1_batch_submissions": "503DC18AA25E5487CC451D313AE771DFE4F85628EB42AFAEC632D33486DC102E",
+    "case4_harvest_audit": "F35DE8A0D7773CD58FB96BE94D4D38EF9F6B8313D58FF222F6ACEBB392EA1D63",
+    "case4_run_summary": "47A69DC063AC7CA3BDC2E8D05E6853B07C8A4513D71BC6EB2013C9D2D310C689",
+    "case4_v4_manifest": "F7FBFE416B4DF7C8092CA1E8BB3355DF2E41F5FE64329E20E9FD8D557D2CBA31",
+    "case4_v5_manifest": "62DAAAF742C80291E20E55F148F2312B133C3E493BE32927C533B7F575E1EF51",
+    "case1_v5_manifest": "0E8F034D34B2C113EBDF60D89B34A6364079179F196ACC572D8866EF63340497",
+    "img_0": "17EDD12D22394EF37B8B129D5069BD46B88667DBDE93AB8A9F11F1C6FE631D37",
+    "img_1": "9ABD18A62E8EFEAA2B0D32BF186F763B355C597241D010B51879B951E89261EE",
+    "img_2": "2297C7A79A694AC52A8318091AC74021F5DA8B9CDD5512F8D0F53B7987DAB8D9",
+    "img_3": "60FAF1934C8FC7AC2B1879E032C9D48D9DAC07CBE91D8CE64F7D4F9632235FEA",
+    "img_4": "81DBC8C91CB86CAC0FBDA514F7E4EE8B4FCE3B4B263C69240B5131CE19151184"
+  },
+  "requested_review": {
+    "decision_type_A_permission": "No new PBS requested; confirm corrected Case4 V5 1430392 was submitted once and is recorded in all ledgers with no duplicate.",
+    "decision_type_B_scientific_acceptance": "Confirm Case4 V4 terminal result and its commit-pinned per-cycle image manifest, and confirm current monitoring status for 1430390/1430392/1430388.",
+    "decision_type_C_overall_goal": "Master goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 remains OPEN.",
+    "question": "AUTODRV_V5_MONITOR_V1: 1430382 V4 Case4 terminal F/Exit0 harvested to case4_real_v4 with 4 per-cycle PNGs plus composite; corrected Case4 V5 1430392 already submitted once (no duplicate); Case1 V5 1430390 accepted cycles 1-4 (0 healing, peak RF2 0.91349 kN, cycle4 max_d=1.0); Case4 V5 1430392 and Case3 MQ36 1430388 are in coarse donor. Please review and provide next bounded operation. Master OPEN; no GOAL_COMPLETE.",
+    "model_used": "Command Code coordinator (resumed DeepSeek-authored session)"
+  }
+}

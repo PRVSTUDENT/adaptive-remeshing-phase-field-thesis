@@ -213,10 +213,24 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             "N_BC_COLLAR, 3, 3, 0.0",
             "*STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=200",
             "*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=1000",
-            "0.5000000000, 0.5000000000",
-            "1.0000000000, 1.0000000000",
         ):
             self.assertIn(needle, deck, msg=needle)
+        amp_block = __import__("re").search(
+            r"\*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR\n([\s\S]*?)\n\*",
+            deck).group(1).splitlines()
+        amp_pairs = [tuple(float(x) for x in ln.split(",")) for ln in amp_block if ln.strip()]
+        self.assertEqual(len(amp_pairs), 25)
+        self.assertAlmostEqual(amp_pairs[0][0], 0.0, places=9)
+        self.assertAlmostEqual(amp_pairs[-1][0], 1.0, places=9)
+        self.assertAlmostEqual(amp_pairs[-1][1], 1.0, places=9)
+        u2_hold = float(pm["u2_hold_mm"])
+        u2_target = float(pm["u2_target_mm"])
+        hold_frac = u2_hold / u2_target
+        self.assertAlmostEqual(amp_pairs[0][1], hold_frac, places=8)
+        self.assertAlmostEqual(amp_pairs[0][1] * u2_target, u2_hold, places=8)
+        self.assertAlmostEqual(amp_pairs[12][1], hold_frac + (1.0 - hold_frac) * 0.5, places=8)
+        amps = [p[1] for p in amp_pairs]
+        self.assertTrue(all(b >= a - 1e-12 for a, b in zip(amps, amps[1:])))
         snap_p = prep["attempt_dir"] / "mesh_damage_snapshot.json"
         self.assertTrue(snap_p.is_file())
         snap = json.loads(snap_p.read_text(encoding="utf-8"))
