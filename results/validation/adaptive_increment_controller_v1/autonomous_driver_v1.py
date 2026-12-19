@@ -399,7 +399,6 @@ def evaluate_gate(cfg: Dict[str, Any], metrics: Dict[str, Any], donor_state: Dic
     holes_untouched metric is rejected unless the caller explicitly declares a
     recorded-metric-limited replay exemption (--mode replay only).
     """
-    del donor_state  # donor used only for provenance; jumps are precomputed in metrics
     cyc = cfg["cycle"]
     reasons: List[str] = []
     solver_status = metrics.get("solver_status") or "SOLVED"
@@ -433,6 +432,15 @@ def evaluate_gate(cfg: Dict[str, Any], metrics: Dict[str, Any], donor_state: Dic
         reasons.append(f"DAMAGE_HEALING_COUNT_{int(metrics['d_healing_count'])}")
     if int(metrics.get("h_healing_count") or 0) > 0:
         reasons.append(f"HISTORY_HEALING_COUNT_{int(metrics['h_healing_count'])}")
+    if metrics.get("u2_step2_monotonic") is False:
+        reasons.append("STEP2_U2_NON_MONOTONIC")
+    step2_drop = _clean_float(metrics.get("u2_step2_drop_mm"))
+    if step2_drop is not None and step2_drop > 1.0e-8:
+        reasons.append(f"STEP2_U2_DROP_{step2_drop:.9g}MM")
+    u2_end = _clean_float(metrics.get("u2_end_mm"))
+    donor_u2 = _clean_float((donor_state or {}).get("u2_mm")) if isinstance(donor_state, dict) else None
+    if u2_end is not None and donor_u2 is not None and u2_end < donor_u2 - 1.0e-8:
+        reasons.append(f"U2_END_{u2_end:.9g}_BELOW_DONOR_{donor_u2:.9g}")
 
     exp_holes = int(cfg["geometry"].get("expected_holes", 0))
     if exp_holes > 0:

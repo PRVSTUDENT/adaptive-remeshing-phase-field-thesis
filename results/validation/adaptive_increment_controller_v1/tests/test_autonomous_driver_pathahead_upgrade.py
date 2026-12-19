@@ -292,6 +292,44 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
         for n, dval in dmap.items():
             self.assertLessEqual(lb[n], dval + 1e-3)
 
+    def test_08_monotonic_u2_gate_and_step2_diagnostics(self) -> None:
+        cfg = _load_cfg("case1_v3.json")
+        donor = {"u2_mm": 0.007496}
+        metrics = {
+            "solver_status": "SOLVED", "exit_status": 0, "sta_completed_successfully": True,
+            "rf2_hold_end_jump_pct": 0.0, "d_healing_count": 0, "h_healing_count": 0,
+            "u2_end_mm": 0.007796, "u2_step2_monotonic": True, "u2_step2_drop_mm": 0.0,
+        }
+        self.assertTrue(core.evaluate_gate(cfg, metrics, donor)["accepted"])
+        bad = dict(metrics, u2_step2_monotonic=False)
+        d = core.evaluate_gate(cfg, bad, donor)
+        self.assertFalse(d["accepted"])
+        self.assertIn("STEP2_U2_NON_MONOTONIC", d["reasons"])
+        bad2 = dict(metrics, u2_step2_drop_mm=1.0e-4)
+        d2 = core.evaluate_gate(cfg, bad2, donor)
+        self.assertFalse(d2["accepted"])
+        self.assertTrue(any(r.startswith("STEP2_U2_DROP_") for r in d2["reasons"]))
+        bad3 = dict(metrics, u2_end_mm=0.003898)
+        d3 = core.evaluate_gate(cfg, bad3, donor)
+        self.assertFalse(d3["accepted"])
+        self.assertTrue(any(r.startswith("U2_END_") and "BELOW_DONOR" in r for r in d3["reasons"]))
+        dat_incs = {
+            (2, 1): {"rp": {"u2": 0.0075}},
+            (2, 2): {"rp": {"u2": 0.0076}},
+            (2, 3): {"rp": {"u2": 0.0077}},
+        }
+        diag = ab._step2_u2_diagnostics(dat_incs, 0.007496)
+        self.assertTrue(diag["u2_step2_monotonic"])
+        self.assertEqual(diag["u2_step2_drop_mm"], 0.0)
+        dat_bad = {
+            (1, 1): {"rp": {"u2": 0.007496}},
+            (2, 1): {"rp": {"u2": 0.003748}},
+            (2, 2): {"rp": {"u2": 0.007496}},
+        }
+        diag_bad = ab._step2_u2_diagnostics(dat_bad, 0.007496)
+        self.assertFalse(diag_bad["u2_step2_monotonic"])
+        self.assertAlmostEqual(diag_bad["u2_step2_drop_mm"], 0.007496 - 0.003748, places=9)
+
     def test_07_rebuilt_stageb_v3_and_case3_v2_packages_match_profiles(self) -> None:
         tr = self._load_mod("tr_upg", REPO_ROOT / "scripts/hpc/autonomous_driver_trust_root.py")
         pf = self._load_mod("pf_upg", REPO_ROOT / "scripts/hpc/preflight_package49_authorization.py")

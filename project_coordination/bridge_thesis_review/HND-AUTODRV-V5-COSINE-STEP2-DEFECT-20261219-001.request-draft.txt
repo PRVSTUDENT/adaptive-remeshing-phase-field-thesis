@@ -1,0 +1,159 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-AUTODRV-V5-COSINE-STEP2-DEFECT-20261219-001",
+  "task_id": "AUTODRV_V5_COSINE_AMPLITUDE_DEFECT_V1",
+  "title": "AUTODRV_V5_COSINE_AMPLITUDE_DEFECT_V1: Step-2 cosine amplitude resets N_RP displacement to zero; V5 runs 1430390/1430392/1430388 affected; offline fix and 40 PASS tests; decision on qdel/V6 needed",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "54380cf1f5f32849742835e16e856f0750594ca3",
+  "model_used": "Command Code coordinator (resumed DeepSeek-authored session)",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_complex_models_sequential",
+    "numerical_uncertainty": "Active V5/MQ36 runs 1430390/1430392/1430388 use defective Step-2 cosine amplitude and cannot support monotonic-load physical claims; corrected V6 packages are not built or submitted; cancellation is not authorized.",
+    "expected_numerical_result": "Confirm the demonstrated Step-2 amplitude defect and offline fix (40 PASS), decide whether to authorize qdel of the affected running jobs and a corrected V6 package build from the fixed driver, while keeping Master OPEN.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "governance_status": {
+    "task": "AUTODRV_V5_COSINE_AMPLITUDE_DEFECT_V1",
+    "model_used": "Command Code coordinator (resumed DeepSeek-authored session)",
+    "pbs_submissions_this_turn": 0,
+    "pbs_submission_note": "No new PBS submitted. No qdel or scheduler change issued; requires explicit authorization. Existing jobs 1430390/1430392/1430388 continue running with frozen V5/MQ36 bundles.",
+    "cumulative_pbs_submissions_accounting_only": 181,
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+    "r2_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+    "tolerances_unchanged": "hold gate +/-5% RF2; healing==0; max 3 halvings; severance RF2<=5% peak",
+    "master_goal_status": "OPEN"
+  },
+  "defect_finding": {
+    "name": "Step-2 cosine amplitude resets prescribed displacement to zero",
+    "affected_configs": ["autonomous_driver_configs/case1_v3.json", "autonomous_driver_configs/case4_v3.json", "autonomous_driver_configs/case3_v2.json"],
+    "affected_jobs": {
+      "1430390.mmaster02": "R shortq; Case1 V5; cycles 1-4 accepted, then cycle5/6 accepted at lower non-monotonic u2 (0.003898/0.004198 mm)",
+      "1430392.mmaster02": "R shortq; Case4 V5; coarse donor",
+      "1430388.mmaster02": "R mediumq; Case3 V3 MQ36; coarse donor"
+    },
+    "mechanism": "write_cycle_deck wrote *AMPLITUDE, NAME=AMP_ADVANCE_COSINE from (0,0) to (1,1) and applied it to *BOUNDARY, OP=MOD, AMPLITUDE=... N_RP,2,2,u2_target. Abaqus multiplies total magnitude by amplitude, so Step-2 starts at u2=0 rather than u2_hold (unload/reload). Rollback halving selected donor Step-2 inc50, which is half of the zero-origin cosine ramp (u2=0.003748=0.5*0.007496).",
+    "direct_evidence": {
+      "deck": "attempts/cycle04_att01_h0/AUTOC1_CYCLE04_ATT01_H0.inp: AMP_ADVANCE_COSINE 0,0 ... 0.5,0.5 ... 1,1; N_RP,2,2,0.007496",
+      "dat_step1_line511": "N_RP U2=7.1960000E-03 RF2=9.1297750E-01",
+      "dat_step2_inc50_line243298": "N_RP U2=3.7480000E-03 RF2=4.7317610E-01 (exact half of 0.007496)",
+      "history_row7": "cycle05_att01_h0 failed NONZERO_EXIT; cycle05_att02_h1 halving_level=1 donor_cutoff_inc=50 u2_start=0.003748 target=0.003898 accepted RF2=0.49210891 kN (53.87% peak)",
+      "history_row8": "cycle06_att01_h0 target=0.004198 accepted RF2=0.52998287 kN (58.02% peak), below cycles1-4 0.0072-0.0075 mm"
+    },
+    "gate_gap": "rf2_hold_end_jump_pct compares Step-1 hold end vs donor state; it does not detect Step-1->Step-2 boundary discontinuity or non-monotonic RP displacement."
+  },
+  "offline_fix": {
+    "file": "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py",
+    "change": "In write_cycle_deck cosine branch, amplitude table starts at hold_frac=u2_hold/u2_target and follows hold_frac+(1-hold_frac)*0.5*(1-cos(pi*t_i)) to 1.0; thus amp(0)*u2_target=u2_hold and amp(1)*u2_target=u2_target.",
+    "regression_test": "tests/test_autonomous_driver_pathahead_upgrade.py parses 25 amplitude pairs and asserts first value=hold_frac, first product=u2_hold, midpoint=hold_frac+(1-hold_frac)/2, final=1, nondecreasing.",
+    "tests": {
+      "test_autonomous_driver_pathahead_upgrade.py": "8 PASS",
+      "test_autonomous_driver_abaqus_offline.py": "9 PASS",
+      "test_autonomous_driver_v1.py + test_autonomous_driver_stageb_cases.py + test_autonomous_driver_case3_pinhole.py": "23 PASS (236.42 s)",
+      "total": "40 PASS"
+    },
+    "no_new_packages_built": true
+  },
+  "image_manifest": [
+    {
+      "case_id": "CASE4",
+      "case_dir": "case4_real_v4",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_composite_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_composite_mesh_damage.png",
+      "sha256": "17EDD12D22394EF37B8B129D5069BD46B88667DBDE93AB8A9F11F1C6FE631D37",
+      "mesh_source_revision": "V4 package manifest F7FBFE41... / commit f31551c05",
+      "artifact_kind": "per_cycle_mesh_damage_composite",
+      "phase": "pre_solve_transferred_receiver_mesh_damage",
+      "note": "Harvest 1430382 V4 Case4 cycle-1 attempts; solver Exit0 but pre-fix measurement failed."
+    },
+    {
+      "case_id": "CASE4",
+      "case_dir": "case4_real_v4",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+      "sha256": "9ABD18A62E8EFEAA2B0D32BF186F763B355C597241D010B51879B951E89261EE",
+      "mesh_source_revision": "V4 package manifest F7FBFE41... / commit f31551c05",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "phase": "pre_solve_transferred_receiver_mesh_damage",
+      "note": "Harvest 1430382 V4 Case4 cycle-1 att01 h0; pre-fix measurement failed after solver Exit0."
+    },
+    {
+      "case_id": "CASE4",
+      "case_dir": "case4_real_v4",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att02_h1_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att02_h1_mesh_damage.png",
+      "sha256": "2297C7A79A694AC52A8318091AC74021F5DA8B9CDD5512F8D0F53B7987DAB8D9",
+      "mesh_source_revision": "V4 package manifest F7FBFE41... / commit f31551c05",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "phase": "pre_solve_transferred_receiver_mesh_damage",
+      "note": "Harvest 1430382 V4 Case4 cycle-1 att02 h1; pre-fix measurement failed after solver Exit0."
+    },
+    {
+      "case_id": "CASE4",
+      "case_dir": "case4_real_v4",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att03_h2_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att03_h2_mesh_damage.png",
+      "sha256": "60FAF1934C8FC7AC2B1879E032C9D48D9DAC07CBE91D8CE64F7D4F9632235FEA",
+      "mesh_source_revision": "V4 package manifest F7FBFE41... / commit f31551c05",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "phase": "pre_solve_transferred_receiver_mesh_damage",
+      "note": "Harvest 1430382 V4 Case4 cycle-1 att03 h2; pre-fix measurement failed after solver Exit0."
+    },
+    {
+      "case_id": "CASE4",
+      "case_dir": "case4_real_v4",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att04_h3_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att04_h3_mesh_damage.png",
+      "sha256": "81DBC8C91CB86CAC0FBDA514F7E4EE8B4FCE3B4B263C69240B5131CE19151184",
+      "mesh_source_revision": "V4 package manifest F7FBFE41... / commit f31551c05",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "phase": "pre_solve_transferred_receiver_mesh_damage",
+      "note": "Harvest 1430382 V4 Case4 cycle-1 att04 h3; pre-fix measurement failed after solver Exit0."
+    }
+  ],
+  "image_manifest_note": "Commit-pinned Case4 V4 images from terminal harvest 1430382 at fix commit; V5/MQ36 images pending terminal harvest and should not be used for monotonic-load claims pending defect resolution.",
+  "model_usage": {
+    "coordinator_sole_writer": "Command Code coordinator (resumed DeepSeek-authored session)",
+    "free_subagents": "none dispatched this turn"
+  },
+  "evidence_urls": {
+    "defect_report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/docs/validation/AUTONOMOUS_DRIVER_V1_COSINE_STEP2_AMPLITUDE_DEFECT_20261219.md",
+    "current_state": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/project_coordination/CURRENT_STATE.md",
+    "session_log": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/project_coordination/sessions/2026-12-19_1015_deepseek_driver_pathahead_upgrade_v1.md",
+    "driver_abaqus_fixed": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py",
+    "test_pathahead_fixed": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_pathahead_upgrade.py",
+    "hpc_job_ledger": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/project_coordination/HPC_JOB_LEDGER.csv",
+    "prior_handoff_response": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/project_coordination/bridge_thesis_review/HND-AUTODRV-V5-MONITOR-20261219-001.validated-response.txt",
+    "img_0": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_composite_mesh_damage.png",
+    "img_1": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+    "img_2": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att02_h1_mesh_damage.png",
+    "img_3": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att03_h2_mesh_damage.png",
+    "img_4": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54380cf1f5f32849742835e16e856f0750594ca3/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v4/figures/cycle_mesh_damage/cycle_01_cycle01_att04_h3_mesh_damage.png"
+  },
+  "evidence_sha256": {
+    "defect_report": "A900B37E4CBB1382F58396A49CBEBFD412D9721504D7D41FF51E3EF7AB47D026",
+    "current_state": "A0682DB7931D5DDC91B8186D2140230995A2618BF44C15CF4F2547C9CB6A5364",
+    "session_log": "B247BA5C460572F6E4451E7777A2391939E246EF6C171A0F0EAFE7A29D4DB913",
+    "driver_abaqus_fixed": "FD46553396DEAE13FE8758B48645EEA49077A26D8BE2F4DF014C4004779A1100",
+    "test_pathahead_fixed": "67543C49927BC667A5C9E55D1B18FDCA3177DF94A70D310B7ADDDA28B572626D",
+    "hpc_job_ledger": "E1BC587A1A5EB014BE99BFA5F94B299CDCF90222C2E88B50604D7A34B9B644B8",
+    "img_0": "17EDD12D22394EF37B8B129D5069BD46B88667DBDE93AB8A9F11F1C6FE631D37",
+    "img_1": "9ABD18A62E8EFEAA2B0D32BF186F763B355C597241D010B51879B951E89261EE",
+    "img_2": "2297C7A79A694AC52A8318091AC74021F5DA8B9CDD5512F8D0F53B7987DAB8D9",
+    "img_3": "60FAF1934C8FC7AC2B1879E032C9D48D9DAC07CBE91D8CE64F7D4F9632235FEA",
+    "img_4": "81DBC8C91CB86CAC0FBDA514F7E4EE8B4FCE3B4B263C69240B5131CE19151184"
+  },
+  "requested_review": {
+    "decision_type_A_permission": "Request explicit authorization or refusal for qdel/cancellation of affected running jobs 1430390/1430392/1430388, and authorization to build (not submit) corrected V6 packages from the fixed driver for Cases 1/4/3 with fresh manifests/profiles; no scheduler change issued.",
+    "decision_type_B_scientific_acceptance": "Confirm the demonstrated Step-2 cosine amplitude defect, direct DAT evidence, affected-job scope, and the offline amplitude-offset fix with 40 PASS tests.",
+    "decision_type_C_overall_goal": "Master goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 remains OPEN.",
+    "question": "AUTODRV_V5_COSINE_AMPLITUDE_DEFECT_V1: DRIVER_PATHAHEAD_UPGRADE_V1 cosine Step-2 amplitude table 0->1 multiplies total N_RP magnitude, resetting u2 at Step-2 start to 0; DAT cycle4 Step1 u2=0.007196 vs Step2 inc50 u2=0.003748=0.5*0.007496; rollback inc50 then produced non-monotonic target 0.003898/0.004198. Affects 1430390 (running cycles), 1430392 and 1430388 (same configs). Fixed offline (amplitude starts u2_hold/u2_target; 40 tests PASS). No qdel or new PBS issued. Please confirm and direct next bounded operation; Master OPEN.",
+    "model_used": "Command Code coordinator (resumed DeepSeek-authored session)"
+  }
+}

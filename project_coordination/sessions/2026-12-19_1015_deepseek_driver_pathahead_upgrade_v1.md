@@ -57,3 +57,10 @@
 - **Fix applied offline**: `autonomous_driver_abaqus.write_cycle_deck` amplitude table now starts at `u2_hold/u2_target` and follows `hold_frac+(1-hold_frac)*0.5*(1-cos(pi*t))` to 1.0; regression test updated. Tests: pathahead 8/8, offline 9/9, broader 23/23 = 40/40 PASS.
 - **Report**: `docs/validation/AUTONOMOUS_DRIVER_V1_COSINE_STEP2_AMPLITUDE_DEFECT_20261219.md`.
 - **Status**: Master OPEN; next decision: authorize/decline `qdel` and authorize V6 package rebuild from fixed driver.
+
+## AUTODRV_V6_SUBMIT_AND_MONOTONIC_GATE_V1 (14:10 CET)
+- **Bridge** `HND-AUTODRV-V5-COSINE-STEP2-DEFECT-20261219-001` validated **APPROVE / CONTINUE** (36 s): defect confirmed by DAT; fix sound 40 PASS; next: qdel 1430390/1430392/1430388, harvest, build+submit V6 Cases1/4 shortq + Case3 mediumq36, add monotonic-u2 gate, per-cycle images, bridge handoff.
+- **qdel/harvest**: terminated `1430390`/`1430392` by qdel (`1430388` already F Exit137 OOM); harvested `case1_real_v5` (58 files, 15 per-cycle images, 13 accepted cycles), `case4_real_v5` (22 files, 3 per-cycle images, 2 accepted cycles), `case3_real_v3_mq36` (13 files, 0 images, 0 cycles). V5 evidence preserved as negative-defect only.
+- **Monotonic-u2 gate**: `_step2_u2_diagnostics` + metrics + gate reasons `STEP2_U2_NON_MONOTONIC`, `STEP2_U2_DROP_*`, `U2_END_*_BELOW_DONOR_*`; test `test_08`; targeted suites **32 PASS** (27.21 s).
+- **V6 packages**: `P0_case1_singlejob_v6_pathahead_entryq` (manifest `5BC9BA6F…`, bundle `C19D1DCB…`, PBS `7C9D7BB1…`, command `B1796894…`), `P2_case4_singlejob_v6_pathahead_entryq` (`D5503E3A…`, `A47C30A2…`, `7A6671AA…`, `BD677F77…`), `P3_case3_singlejob_v4_mediumq36_entryq` (`AC2B4E6F…`, `9CB65A47…`, `F85E6AEF…`, `71184C41…`); profiles + allowlist extended; VerifyOnly PASS and submit preflight proofs saved.
+- **Submissions**: `1430404.mmaster02` C1 V6 R shortq (13:02:44 UTC), `1430405.mmaster02` C4 V6 R shortq (13:03:15 UTC), `1430406.mmaster02` C3 V4 MQ36 R mediumq (13:03:45 UTC). No duplicates; cumulative PBS 184. Master OPEN.

@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE3"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C3_SINGLEJOB_EQ_V4_MQ36",
+  "campaign_id": "AUTODRV_V1_CASE3_V4_MQ36",
+  "config_max_cycles": 30,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v2.json",
+  "config_u2_advance_mm": 0.025,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v4_mediumq36_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V4_MQ36_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "1d1b124b347cafcb69689e68816e98197c7ddbe8b70267f929db3f2f90f762fa",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v2.json": "223a0e3c70fac9545671751b48f7b58e40e257f2fe31ea3a24725b7555762bab",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "1448ab1ceb0d66abd9f7c40924a42a72d4fd91e4678556a0ea05c4457fdfe5d0"
+  },
+  "files": {
+    "AUTODRV_C3_BUNDLE.tar.gz": "9cb65a47520e74849d68c63099d3fe9aa03b6c06cac6014300267d9cda06d807",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V4_MQ36.pbs": "f85e6aef40aba3d641165fa1c5c42562780869bda911def56252a4cb680e5053"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V4_MQ36",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v4_mediumq36_entryq/submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V4_MQ36.pbs\"",
+      "command_sha256": "71184c414789dd554ba89e77d4ac3dec340c0e09f32062dee05ffa6449c6c81a",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C3_SINGLEJOB_EQ_V4_MQ36",
+      "input": "AUTODRV_C3_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 16,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V4_MQ36.pbs",
+      "purpose": "Autonomous Method C case3 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 36
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V4_MQ36",
+  "purpose": "Corrected Case 3 pin-hole BC mediumq36 single-job autonomous driver V4 MQ36: fixes cosine Step-2 amplitude offset and adds monotonic-u2 gate; same driver/config/bundle content as corrected V6 Cases 1/4; walltime 36:00:00 routed entryq->mediumq; gates/tolerances unchanged.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v4_mediumq36_entryq",
+  "resources": {
+    "memory_gb_max": 16,
+    "ncpus": 1,
+    "walltime_hours_max": 36
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V4_MQ36",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

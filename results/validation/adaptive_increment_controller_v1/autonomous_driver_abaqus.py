@@ -569,6 +569,38 @@ def _dat_phys_nodal(phys: Dict[Any, Any], nodes: Dict[int, Tuple[float, float]]
     return u, d
 
 
+def _step2_u2_diagnostics(dat_incs: Dict[Tuple[int, int], Dict[str, Any]],
+                          hold_u2_mm: float) -> Dict[str, Any]:
+    """Summarize Step-2 RP U2 monotonicity from parsed DAT increments."""
+    pts: List[Tuple[int, float]] = []
+    for (st_i, inc_i), rec in dat_incs.items():
+        if int(st_i) != 2:
+            continue
+        rp = rec.get("rp") or {}
+        if rp.get("u2") is None:
+            continue
+        pts.append((int(inc_i), float(rp["u2"])))
+    pts.sort()
+    vals = [v for _, v in pts]
+    if not vals:
+        return {"u2_step2_first_mm": None, "u2_step2_min_mm": None,
+                "u2_step2_drop_mm": None, "u2_step2_monotonic": None}
+    running_max = float(hold_u2_mm)
+    max_drop = 0.0
+    for v in vals:
+        max_drop = max(max_drop, running_max - v)
+        running_max = max(running_max, v)
+    tol = 1.0e-9
+    seq = [float(hold_u2_mm)] + vals
+    monotonic = all(b >= a - tol for a, b in zip(seq, seq[1:]))
+    return {
+        "u2_step2_first_mm": vals[0],
+        "u2_step2_min_mm": min(vals),
+        "u2_step2_drop_mm": max(0.0, max_drop),
+        "u2_step2_monotonic": bool(monotonic),
+    }
+
+
 def load_state_from_outputs(inp_path: Path, ev_dir: Path, cfg: Dict[str, Any], *, step: int, inc: int,
                             source_job_id: str, attempt_id: str,
                             preloaded: Optional[Tuple[Dict[Tuple[int, int], Dict[str, Any]], Dict[str, Any]]] = None
@@ -1404,11 +1436,16 @@ def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
             return None
         return (float(a) / float(b) - 1.0) * 100.0
 
+    u2_step2 = _step2_u2_diagnostics(dat_incs, float(s1_end["u2_mm"]))
     return {
         "missing_outputs": False,
         "label": job,
         "u2_start_mm": s1_1["u2_mm"],
         "u2_end_mm": s2_end["u2_mm"],
+        "u2_step2_first_mm": u2_step2["u2_step2_first_mm"],
+        "u2_step2_min_mm": u2_step2["u2_step2_min_mm"],
+        "u2_step2_drop_mm": u2_step2["u2_step2_drop_mm"],
+        "u2_step2_monotonic": u2_step2["u2_step2_monotonic"],
         "max_d_before": donor_state.get("max_d"),
         "max_d_after_hold": s1_end["max_d_nodal"],
         "max_d_end": s2_end["max_d_nodal"],
