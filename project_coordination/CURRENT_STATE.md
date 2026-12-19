@@ -1,4 +1,7 @@
-## 19 December 10:15 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): `METHOD_C_CASE_VIDEOS_V1` (**0 HPC**) — 4 synchronized `1920×640` H.264 MP4 severance videos + poster PNGs rendered from authentic ODB extracts (`0` missing cycles, `2.57 MB` total MP4s), visually inspected; master **OPEN** pending `HND-034` (`Model: Gemini Helium (High)`).
+## 19 December 10:16 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): **CLEAN PAUSE (`ACTIVE_SESSION.json` released)** per `HND-034` (`APPROVE / WAIT`) — all 4 `1920×640` H.264 Method C severance videos + posters accepted (`0` HPC, `0` missing cycles); master **OPEN** (`Model: Gemini Helium (High)`).
+
+- **`HND-034` reconciled (`APPROVE / WAIT`, `34s` PAD round-trip)**: Saved in `HND-C22R-ADAPTINC-VIDEOS-20261219-034.raw-response.txt`. All 4 MP4 videos (`2.57 MB` total) + posters (`28d15344d`) accepted with on-screen caveats.
+- **Session released cleanly (`active=false`)**. Resume on benchmark/Method A termination (`1430156/1430043/1430228/1430273`) or explicit owner go for verification runs. Master goal remains **OPEN**.
 
 - **Pipeline**: `results/validation/adaptive_increment_controller_v1/render_method_c_case_videos.py` -> `videos/METHOD_C_CASE_VIDEOS_MANIFEST_20261219.json`.
 - **Videos (`1920×640`, H.264 `yuv420p`, `12 fps`, `1×3`: `RF2–u2` | Q4+T3 mesh | `SDV1` `0–1` contour)**:

@@ -19,4 +19,6 @@ Manifest: `results/validation/adaptive_increment_controller_v1/videos/METHOD_C_C
 
 - Every video renders `1×3` synchronized panels (`RF2–u2` progressive curve from `(0,0)` with peak & `5%` threshold | conforming Q4+T3 mesh with element counts & holes/notch | `SDV1` damage contour `0–1` colorbar) with per-frame `cycle / job / step / inc / u2 / RF2 / elements / max d` readout.
 - All 4 poster PNGs were visually inspected (crisp, zero overlap, accurate geometry/holes/colorbar).
+- **`HND-C22R-ADAPTINC-VIDEOS-20261219-034`** returned **`APPROVE / WAIT`** (`34s` PAD round-trip, saved in `HND-C22R-ADAPTINC-VIDEOS-20261219-034.raw-response.txt`).
+- `ACTIVE_SESSION.json` released cleanly (`active: false`); resume on benchmark/Method A termination or owner go.
 - Master goal `METHOD_C_NORMAL_BASELINE_RESOLUTION_V1` remains **OPEN**.
