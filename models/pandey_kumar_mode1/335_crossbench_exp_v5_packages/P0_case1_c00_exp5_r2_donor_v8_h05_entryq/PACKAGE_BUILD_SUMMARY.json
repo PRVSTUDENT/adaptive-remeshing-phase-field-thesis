@@ -1,0 +1,177 @@
+{
+  "schema": "CASE1_DONOR_V8_H05_OFFLINE_PREP_V1",
+  "generated_by_model": "Gemini Helium (High)",
+  "status": "OFFLINE_PREP_ONLY_DO_NOT_SUBMIT",
+  "submission_gate": "REQUIRES_FRAMEWORK_VALIDATION_AND_OWNER_GO",
+  "hpc_submissions": 0,
+  "physics": {
+    "E_GPa": 210.0,
+    "nu": 0.3,
+    "Gc_kNmm": 0.0027,
+    "l0_mm": 0.0075,
+    "k_res": 1e-07
+  },
+  "uel_r2_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "frozen_baseline_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "refinement_design": {
+    "notch_tip_mm": [
+      0.5,
+      0.5
+    ],
+    "band_half_x_mm": 0.03,
+    "band_half_y_mm": 0.025,
+    "uses_future_crack_corridor": false,
+    "h_target_mm": 0.00375,
+    "passes": [
+      {
+        "pass": 1,
+        "marked": 3,
+        "total_elems": 2934,
+        "q4": 2822,
+        "t3": 112,
+        "n_nodes": 3004,
+        "roi": {
+          "n_elems": 11,
+          "h_mean_min_mm": 0.010148,
+          "h_mean_median_mm": 0.010974,
+          "h_mean_max_mm": 0.022236,
+          "h_max_edge_max_mm": 0.023868,
+          "max_h_over_l0_mean": 2.9648,
+          "median_h_over_l0_mean": 1.4632,
+          "bfm_gc_eff_at_median": 1.7316
+        }
+      },
+      {
+        "pass": 2,
+        "marked": 13,
+        "total_elems": 3011,
+        "q4": 2867,
+        "t3": 144,
+        "n_nodes": 3065,
+        "roi": {
+          "n_elems": 39,
+          "h_mean_min_mm": 0.004887,
+          "h_mean_median_mm": 0.005367,
+          "h_mean_max_mm": 0.022236,
+          "h_max_edge_max_mm": 0.024264,
+          "max_h_over_l0_mean": 2.9648,
+          "median_h_over_l0_mean": 0.7156,
+          "bfm_gc_eff_at_median": 1.3578
+        }
+      },
+      {
+        "pass": 3,
+        "marked": 53,
+        "total_elems": 3257,
+        "q4": 3059,
+        "t3": 198,
+        "n_nodes": 3284,
+        "roi": {
+          "n_elems": 133,
+          "h_mean_min_mm": 0.002399,
+          "h_mean_median_mm": 0.002659,
+          "h_mean_max_mm": 0.022236,
+          "h_max_edge_max_mm": 0.023868,
+          "max_h_over_l0_mean": 2.9648,
+          "median_h_over_l0_mean": 0.3546,
+          "bfm_gc_eff_at_median": 1.1773
+        }
+      },
+      {
+        "pass": 4,
+        "marked": 23,
+        "total_elems": 3367,
+        "q4": 3051,
+        "t3": 316,
+        "n_nodes": 3335,
+        "roi": {
+          "n_elems": 152,
+          "h_mean_min_mm": 0.002264,
+          "h_mean_median_mm": 0.002635,
+          "h_mean_max_mm": 0.022236,
+          "h_max_edge_max_mm": 0.023868,
+          "max_h_over_l0_mean": 2.9648,
+          "median_h_over_l0_mean": 0.3513,
+          "bfm_gc_eff_at_median": 1.1756
+        }
+      }
+    ]
+  },
+  "mesh_comparison": {
+    "base_v7_donor": {
+      "elems": 2906,
+      "nodes": 2988,
+      "roi_3l0": {
+        "n_elems": 4,
+        "h_mean_min_mm": 0.02014,
+        "h_mean_median_mm": 0.021447,
+        "h_mean_max_mm": 0.021916,
+        "h_max_edge_max_mm": 0.02552,
+        "max_h_over_l0_mean": 2.9222,
+        "median_h_over_l0_mean": 2.8596,
+        "bfm_gc_eff_at_median": 2.4298
+      }
+    },
+    "refined_v8_h05_donor": {
+      "elems": 3367,
+      "q4": 3051,
+      "t3": 316,
+      "nodes": 3335,
+      "slit_flank_nodes": 50,
+      "conformity": {
+        "conforming_q4_t3": true,
+        "hanging_ties": 0,
+        "t_junctions": 0,
+        "unexpected_interior_deg1": 0,
+        "min_q4_jacobian": 1.1696909171282192e-06,
+        "min_t3_area": 1.8711945029697974e-06,
+        "n_nodes": 3335,
+        "n_quads": 3051,
+        "n_tris": 316
+      },
+      "roi_3l0_full": {
+        "n_elems": 152,
+        "h_mean_min_mm": 0.002264,
+        "h_mean_median_mm": 0.002635,
+        "h_mean_max_mm": 0.022236,
+        "h_max_edge_max_mm": 0.023868,
+        "max_h_over_l0_mean": 2.9648,
+        "median_h_over_l0_mean": 0.3513,
+        "bfm_gc_eff_at_median": 1.1756
+      },
+      "roi_3l0_ahead_x_ge_0p5": {
+        "n_elems": 124,
+        "h_mean_min_mm": 0.002264,
+        "h_mean_median_mm": 0.002612,
+        "h_mean_max_mm": 0.003053,
+        "max_h_over_l0": 0.4071,
+        "median_h_over_l0": 0.3482,
+        "bfm_gc_eff_at_median": 1.1741,
+        "note": "All elements ahead of notch tip (x>=0.50, r<=3*l0) satisfy h_mean <= l0/2 = 0.00375 mm. Wake-side slit elements (x<0.50) intentionally kept unsplit to avoid zero-thickness slit T-junctions."
+      }
+    }
+  },
+  "early_trigger_and_success_criterion": {
+    "early_trigger_max_d": 0.3,
+    "expected_trigger_u2_note": "Below Normal 1430160 peak u2=0.006245 mm",
+    "normal_reference_job": "1430160.mmaster02",
+    "normal_peak_rf2_kN": 0.79323279,
+    "success_band_5pct_kN": [
+      0.753571,
+      0.832894
+    ],
+    "gate_protocol": "ROLLBACK-ON-GATE-BREACH (|hold RF2 jump| <= 5%, healing == 0, 0 ties)"
+  },
+  "packages": {
+    "dc": {
+      "manifest": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P0_case1_c00_exp5_r2_donor_v8_h05_entryq\\dc\\M1_PK_C1_C00_EXP5R2_DONOR_V8_H05_EQ_DC_MANIFEST.json",
+      "manifest_sha256": "A6ACC6FAA84600741768BF751D32AD6D1B4A4044C884D5DFC8C2E03B14F5965F",
+      "deck_sha256": "A8D571A0B807BD18A4954F7CADD25A9F8E082BC595E61C03E0B9502C0177D610"
+    },
+    "solve": {
+      "manifest": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P0_case1_c00_exp5_r2_donor_v8_h05_entryq\\solve\\M1_PK_C1_C00_EXP5R2_DONOR_V8_H05_EQ_MANIFEST.json",
+      "manifest_sha256": "F95E16A610187A580FF374A75AB44B88BEF940CBDC5C4E78EFC3540CE370FF3D",
+      "deck_sha256": "A8D571A0B807BD18A4954F7CADD25A9F8E082BC595E61C03E0B9502C0177D610"
+    }
+  }
+}

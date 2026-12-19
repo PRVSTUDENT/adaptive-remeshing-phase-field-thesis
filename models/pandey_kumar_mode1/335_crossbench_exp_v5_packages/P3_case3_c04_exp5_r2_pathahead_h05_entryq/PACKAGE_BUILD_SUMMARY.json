@@ -1,0 +1,145 @@
+{
+  "schema": "CASE3_PATHAHEAD_H05_OFFLINE_PREP_V1",
+  "generated_by_model": "Gemini Helium (High)",
+  "status": "OFFLINE_PREP_ONLY_DO_NOT_SUBMIT",
+  "submission_gate": "REQUIRES_FRAMEWORK_VALIDATION_AND_OWNER_GO",
+  "hpc_submissions": 0,
+  "donor_job_id": "1430221.mmaster02",
+  "donor_cutoff_step": 2,
+  "donor_cutoff_inc": 120,
+  "u2_hold_mm": 0.052235,
+  "u2_adv_mm": 0.062235,
+  "delta_u2_mm": 0.01,
+  "n_step2_inc": 100,
+  "step1_time_controls": "60,60,70,80,75,4,100,10",
+  "path_ahead_rule": {
+    "h_over_l0_limit": 0.5,
+    "d_front": 0.2,
+    "d_max_intact": 0.45,
+    "lookahead_l0": 4.0,
+    "exclude_bc_rings": 10,
+    "zz_top_frac_pass1": 0.0,
+    "uses_future_frames": false
+  },
+  "trigger_before": {
+    "should_remesh": true,
+    "uses_future_frames": false,
+    "max_h_over_l0_in_lookahead": 1.5265,
+    "marked_lookahead_count": 137,
+    "marked_zz_coarse_count": 0
+  },
+  "trigger_after": {
+    "should_remesh": true,
+    "uses_future_frames": false,
+    "max_h_over_l0_in_lookahead": 0.8026,
+    "marked_lookahead_count": 3,
+    "note": "Reduced coarse lookahead elements from 137 -> 3 (97.8% cleared). The 3 remaining transition triangles entered the d>=0.20 front after real flank-aware transfer shifted the boundary slightly."
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "marked": 137,
+      "elems": 14316,
+      "q4": 7786,
+      "t3": 6530,
+      "prev_max_h_over_l0_la": 1.5265
+    },
+    {
+      "pass": 2,
+      "marked": 171,
+      "elems": 15278,
+      "q4": 8448,
+      "t3": 6830,
+      "prev_max_h_over_l0_la": 0.8082
+    },
+    {
+      "pass": 3,
+      "marked": 6,
+      "elems": 15320,
+      "q4": 8442,
+      "t3": 6878,
+      "prev_max_h_over_l0_la": 0.5253
+    }
+  ],
+  "conformity": {
+    "conforming_q4_t3": true,
+    "hanging_ties": 0,
+    "t_junctions": 0,
+    "unexpected_interior_deg1": 0,
+    "min_q4_jacobian": 0.00018336669055440488,
+    "min_t3_area": 0.00038520733124869366,
+    "n_nodes": 12293,
+    "n_quads": 8442,
+    "n_tris": 6878
+  },
+  "hole_checks": [
+    {
+      "cx": 19.999999999998053,
+      "cy": 100.00000003761363,
+      "r": 5.000001095567193,
+      "hole_interior_untouched": true
+    },
+    {
+      "cx": 36.5000002797549,
+      "cy": 51.00000000002305,
+      "r": 10.00000016708784,
+      "hole_interior_untouched": true
+    },
+    {
+      "cx": 19.999999999998312,
+      "cy": 20.000000000070315,
+      "r": 5.000000322054184,
+      "hole_interior_untouched": true
+    }
+  ],
+  "offline_reeq_checks": {
+    "l0_mm": 0.285,
+    "gc_kn_mm": 0.00228,
+    "donor_elems": 13524,
+    "receiver_elems": 15320,
+    "receiver_q4": 8442,
+    "receiver_t3": 6878,
+    "receiver_nodes": 12293,
+    "single_pass": {
+      "converged": true,
+      "iters": 2,
+      "rf2_kN": 3.9603638902686216,
+      "rf2_jump_pct": -0.14759890311654145,
+      "e_el_jump_pct": -0.09445036531483542,
+      "e_fr_jump_pct": 1.525832503066149,
+      "max_d": 1.0,
+      "heal_d_gt_1e7": 0,
+      "heal_h_gt_1e10": 0,
+      "mech_res_kN": 8.526512829121202e-14,
+      "kkt_res_kNmm": 3.469446951953614e-17
+    },
+    "staggered_10inc_proxy": {
+      "converged": false,
+      "iters": 10,
+      "rf2_kN": 3.9101953731813737,
+      "rf2_jump_pct": -1.4124945110532083,
+      "e_el_jump_pct": -1.3600192404981892,
+      "e_fr_jump_pct": 27.050422723625832,
+      "max_d": 1.0,
+      "heal_d_gt_1e7": 0,
+      "heal_h_gt_1e10": 0,
+      "mech_res_kN": 5.595524044110789e-14,
+      "kkt_res_kNmm": 0.00013845022501899132
+    },
+    "coupled_80iter": "SKIPPED_PER_CYCLE_PREFLIGHT_AUTHORITATIVE_GATE_IS_ABAQUS_SOLVE"
+  },
+  "packages": {
+    "dc": {
+      "manifest": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P3_case3_c04_exp5_r2_pathahead_h05_entryq\\dc\\M1_PK_C3_C04_PA_H05_U062235_EQ_DC_MANIFEST.json",
+      "manifest_sha256": "35027D73740657E13C69583144DDBA67C933E1F1B21B41CAB6A6EA2CEC66F742",
+      "deck_sha256": "4E575EDEE6653BBAB320FC024FDB6A73C445DD2AC6A0EB619D17FEB65547E52A",
+      "operation_id": "CB_R2_P3_C3_C04_PAH05_DC"
+    },
+    "solve": {
+      "manifest": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P3_case3_c04_exp5_r2_pathahead_h05_entryq\\solve\\M1_PK_C3_C04_PA_H05_U062235_EQ_MANIFEST.json",
+      "manifest_sha256": "6F352AEE94060EEA02595321FA7BA658DBFF43AC8B17F5F32AF14C11488B89F3",
+      "deck_sha256": "4E575EDEE6653BBAB320FC024FDB6A73C445DD2AC6A0EB619D17FEB65547E52A",
+      "operation_id": "CB_R2_P3_C3_C04_PAH05_SOLVE"
+    }
+  }
+}
