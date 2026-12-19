@@ -45,8 +45,10 @@ V5_PROFILE = {
 
 def _variant_profile(contract_id, campaign_id, operation_id, job, run_dir, pbs, pbs_sha256,
                      manifest_filename, manifest_sha256, bundle_filename, bundle_sha256,
-                     config_filename, command_sha256):
+                     config_filename, command_sha256, walltime_hours=None):
     prof = dict(V5_PROFILE)
+    if walltime_hours is not None:
+        prof["walltime_hours"] = int(walltime_hours)
     prof.update({
         "contract_id": contract_id,
         "campaign_id": campaign_id,
@@ -233,6 +235,22 @@ PROFILES = {
         "case3_v2.json",
         "F1915158159A385BFB623955EC96BEB7DAFD8D97D2B90FDB1F11619F87730B05",
     ),
+    "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V3_MQ36": _variant_profile(
+        "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V3_MQ36",
+        "AUTODRV_V1_CASE3_V3_MQ36",
+        "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V3_MQ36",
+        "PK_AUTODRV_C3_SINGLEJOB_EQ_V3_MQ36",
+        "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v3_mediumq36_entryq",
+        "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V3_MQ36.pbs",
+        "7BFCC0B46BAE44F48436E8D9C0375BCC9F9114059B293788057F7250062FBA1D",
+        "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V3_MQ36_MANIFEST.json",
+        "F63242CBE319ADBFD34FF17A67129C7079253530D5BA7965CC70AD15AF343398",
+        "AUTODRV_C3_BUNDLE.tar.gz",
+        "0D1A2861F458D5A8F923143A85FE921B687315425CD88AFBB059345D4198DD4A",
+        "case3_v2.json",
+        "99E70F657B7F2BEB4400131E279DE163295100DA2F4F20EDB23A169FB374A834",
+        walltime_hours=36,
+    ),
 }
 PROFILE = V5_PROFILE
 _UEL_SHA = PROFILE["uel_sha256"]
@@ -349,7 +367,7 @@ def validate_adapter_manifest(batch, files, job, manifest_path=None):
             required_substrings = [
                 "#PBS -q entryq",
                 "#PBS -l select=1:ncpus=1:mem=16gb",
-                "#PBS -l walltime=12:00:00",
+                f"#PBS -l walltime={int(prof['walltime_hours']):02d}:00:00",
                 "#PBS -m abe",
                 "pr21vyci@mailserver.tu-freiberg.de",
                 "#PBS -r n",

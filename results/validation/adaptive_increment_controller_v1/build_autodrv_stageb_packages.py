@@ -94,11 +94,13 @@ def build_one(spec):
     shutil.copyfile(notif_src, notif_dst)
     notif_sha = sha256_file(notif_dst)
 
+    walltime_str = spec.get("walltime", "12:00:00")
+    walltime_hours = int(spec.get("walltime_hours", 12))
     base_pbs = core.emit_pbs_template(
         case_id=spec["case_id"],
         run_dir=spec["run_dir"],
         job_name=spec["job_name"],
-        walltime="12:00:00",
+        walltime=walltime_str,
         bundle_root="$RUN_DIR/bundle",
     )
     config_rel = "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/" + spec["config_name"]
@@ -201,7 +203,7 @@ def build_one(spec):
             "command_sha256": command_sha,
             "cpus": 1,
             "memory_gb": 16,
-            "walltime_hours": 12,
+            "walltime_hours": walltime_hours,
             "queue": "entryq",
             "execution": "single-rank serial",
             "mpi": False,
@@ -210,7 +212,7 @@ def build_one(spec):
             "max_submissions": 1,
             "purpose": "Autonomous Method C " + spec["case_id"] + " single job.",
         }],
-        "resources": {"ncpus": 1, "memory_gb_max": 16, "walltime_hours_max": 12},
+        "resources": {"ncpus": 1, "memory_gb_max": 16, "walltime_hours_max": walltime_hours},
     }
     manifest_path = out_dir / spec["manifest_name"]
     manifest_path.write_bytes((json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8"))

@@ -300,6 +300,9 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             ("case3", "case3_v2.json", "P3_case3_singlejob_v3_pathahead_entryq",
              "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V3_MANIFEST.json", "AUTODRV_C3_BUNDLE.tar.gz",
              "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V3"),
+            ("case3", "case3_v2.json", "P3_case3_singlejob_v3_mediumq36_entryq",
+             "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V3_MQ36_MANIFEST.json", "AUTODRV_C3_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V3_MQ36"),
         ]
         for case, cfg_name, pkg_dir, manifest_name, bundle, contract in cases:
             cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / cfg_name)
