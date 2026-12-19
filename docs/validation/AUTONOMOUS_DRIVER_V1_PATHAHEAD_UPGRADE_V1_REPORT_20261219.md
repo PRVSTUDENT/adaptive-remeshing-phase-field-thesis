@@ -107,7 +107,7 @@ Read-only guarded `qstat -u pr21vyci` at closeout:
 - Root cause: `N_PIN=25` (also `N_BOTTOM` + BC-collar DOF3 fixed) has all DOFs constrained, so Abaqus omits node 25 from `*NODE PRINT N_PHYS` DAT output (24→26); measurement assumed every node present (KeyError 25). Fixed with `_dat_phys_nodal()` defaulting omitted fully constrained nodes to zero displacement/damage in both `measure_attempt` and `load_state_from_outputs`; regression tests PASS (offline 9/9).
 - `1430271.mmaster02` (old V2 Case 1) terminal F/Exit 0 (`02:05:07`, `13.38 GB`): harvested to `case1_real_v2`; `STOPPED_PHYSICAL_SNAP_EVENT`, 5 accepted / 8 rejected, final RF2 37.02% peak, max hold jump 4.82%.
 - Corrected Case 1 V5 package built/registered/VerifyOnly PASS and submitted as `1430390.mmaster02` (R shortq).
-- Monitoring: `1430382` V4 C4 still rolling back (pre-fix `MEASUREMENT_FAILED:114`); `1430383` C3 V3 shortq terminal Exit 137 OOM; `1430388` C3 V3 MQ36 running mediumq.
+- Monitoring: `1430382` V4 C4 terminal later in turn (F/Exit0 `00:36:07`, 0 accepted/4 rejected `MEASUREMENT_FAILED:114`), harvested to `case4_real_v4` with 4 per-cycle PNGs + composite; corrected Case 4 V5 package `P2_case4_singlejob_v5_pathahead_entryq` (manifest `62DAAAF7…`, bundle `AF3ECE6F…`) built/registered and submitted as `1430392.mmaster02` (R shortq) per validated bridge next operation; `1430383` C3 V3 shortq terminal Exit 137 OOM; `1430388` C3 V3 MQ36 running mediumq; `1430390` C1 V5 running shortq.
 
 ## 12. Next
 

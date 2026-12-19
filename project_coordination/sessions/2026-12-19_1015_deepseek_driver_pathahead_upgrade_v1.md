@@ -36,7 +36,8 @@
 ## AUTODRV_V4_TERMINAL_FIX_V1
 - Harvested 1430381 (case1_real_v4, 4 per-cycle PNGs; MEASUREMENT_FAILED:25) and 1430271 (case1_real_v2, 5 accepted/8 rejected, 37.02% peak).
 - Root cause: fully constrained N_PIN node 25 omitted from Abaqus DAT N_PHYS (24→26); fixed `_dat_phys_nodal()` zero-default + regression test; offline 9/9 PASS.
-- Built/submitted Case 1 V5 `1430390.mmaster02` (R shortq). Monitoring: 1430382 R (pre-fix measurement rollbacks), 1430383 terminal Exit137 OOM, 1430388 R mediumq. Cumulative PBS 180. Master OPEN.
+- Built/submitted Case 1 V5 `1430390.mmaster02` (R shortq). Monitoring: 1430382 terminal F/Exit0 same pre-fix `MEASUREMENT_FAILED:114`, harvested `case4_real_v4` with 4 per-cycle PNGs + composite; per validated bridge next operation built/submitted corrected Case 4 V5 `1430392.mmaster02` (R shortq). `1430383` terminal Exit137 OOM; `1430388` R mediumq. Cumulative PBS 181. Master OPEN.
+- Bridge `HND-AUTODRV-V4-TERMINAL-FIX-20261219-001` validated APPROVE/CONTINUE/OPEN.
 
 ## Models
 - Coordinator: DeepSeek.
