@@ -2,7 +2,8 @@
 param([Parameter(Mandatory=$true)][ValidateSet(2,3,4)][int]$Case,
       [Parameter(Mandatory=$true)][ValidatePattern('^[0-9]+\.mmaster02$')][string]$PbsId,
       [string]$ManifestOverride='',
-      [string]$EvidenceName='')
+      [string]$EvidenceName='',
+      [switch]$Longq)
 $ErrorActionPreference='Stop'
 Set-Location ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..')))
 $manifests=@{
@@ -10,10 +11,17 @@ $manifests=@{
  3='models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_36h/case3/solve/M1_PK_NORM_R3_CASE3_36H_EQ_MANIFEST.json';
  4='models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_36h/case4/solve/M1_PK_NORM_R3_CASE4_36H_EQ_MANIFEST.json'
 }
+if($Longq){
+ $manifests=@{
+  2='models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_longq/case2/solve/M1_PK_NORM_R3_CASE2R2_LONGQ_EQ_MANIFEST.json';
+  3='models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_longq/case3/solve/M1_PK_NORM_R3_CASE3_LONGQ_EQ_MANIFEST.json';
+  4='models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_longq/case4/solve/M1_PK_NORM_R3_CASE4_LONGQ_EQ_MANIFEST.json'
+ }
+}
 $manifestPath = if($ManifestOverride){$ManifestOverride}else{$manifests[$Case]}
 $manifest=Get-Content $manifestPath -Raw|ConvertFrom-Json
 $job=$manifest.jobs[0].id;$run=$manifest.remote_run_dir
-if($run -notmatch '^/scratchtemp/pr21vyci/runs/mode1_normal_r3_case(2r2|2r2_36h|3_36h|4_36h)_solve$'){throw 'Unregistered run directory'}
+if($run -notmatch '^/scratchtemp/pr21vyci/runs/mode1_normal_r3_case(2r2|2r2_36h|2r2_longq|3_36h|3_longq|4_36h|4_longq)_solve$'){throw 'Unregistered run directory'}
 $guard='.\.agents\scripts\Invoke-GuardedSsh.ps1';$number=$PbsId.Split('.')[0]
 $q=& powershell -NoProfile -ExecutionPolicy Bypass -File $guard -TimeoutSeconds 30 -RemoteCommand "qstat -xf -F json $PbsId"
 if($LASTEXITCODE -ne 0){throw 'Scheduler query failed'}

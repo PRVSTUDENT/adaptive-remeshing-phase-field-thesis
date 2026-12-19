@@ -66,6 +66,9 @@ NORMAL_BASELINE_36H_SOLVE_CONTRACTS = frozenset({
 
 NORMAL_BASELINE_LONGQ_SOLVE_CONTRACTS = frozenset({
     'NORMAL_BASELINE_R3_METHODA3_LONGQ_SOLVE_V1',
+    'NORMAL_BASELINE_R3_CASE4_LONGQ_SOLVE_V1',
+    'NORMAL_BASELINE_R3_CASE3_LONGQ_SOLVE_V1',
+    'NORMAL_BASELINE_R3_CASE2R2_LONGQ_SOLVE_V1',
 })
 
 def normal_baseline_walltime_limit(batch, job, is_g0_exp5):
@@ -1217,7 +1220,10 @@ def benchmark_36h_parallel_approved(batch):
     # baselines. Only these exact registered contracts may run alongside four
     # active jobs; queue, resource, identity and once-only checks are unchanged.
     return batch.get('adapter') == G0_EXP5_ADAPTER and batch.get('g0_qualification_contract') in {
-        'NORMAL_BASELINE_R3_CASE2R2_36H_DC_V1', 'NORMAL_BASELINE_R3_CASE2R2_36H_SOLVE_V1'}
+        'NORMAL_BASELINE_R3_CASE2R2_36H_DC_V1', 'NORMAL_BASELINE_R3_CASE2R2_36H_SOLVE_V1',
+        'NORMAL_BASELINE_R3_CASE4_LONGQ_DC_V1', 'NORMAL_BASELINE_R3_CASE4_LONGQ_SOLVE_V1',
+        'NORMAL_BASELINE_R3_CASE3_LONGQ_DC_V1', 'NORMAL_BASELINE_R3_CASE3_LONGQ_SOLVE_V1',
+        'NORMAL_BASELINE_R3_CASE2R2_LONGQ_DC_V1', 'NORMAL_BASELINE_R3_CASE2R2_LONGQ_SOLVE_V1'}
 
 
 def prepare(request,root=ROOT):

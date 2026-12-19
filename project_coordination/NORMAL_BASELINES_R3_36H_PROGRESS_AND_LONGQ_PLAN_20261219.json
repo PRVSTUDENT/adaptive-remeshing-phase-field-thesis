@@ -1,0 +1,308 @@
+{
+  "task": "NORMAL_BASELINES_36H_PROGRESS_ESTIMATE_AND_LONGQ_PLAN",
+  "date": "2026-12-19",
+  "generated_at_cet": "2026-12-19T16:05:00+01:00",
+  "models": {
+    "coordinator": "commandcode-deepseek-v4.1-flash",
+    "subagents": "free-auditor / free-explorer as reported in session"
+  },
+  "master_goal_status": "OPEN",
+  "snapshot_provenance": {
+    "partial_harvest_script": "scripts/analysis/normal_baseline_partial_harvest.ps1",
+    "previous_checkpoint": "models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/checkpoint_20261219_1045/qstat.json",
+    "note": "Rates use walltime deltas between 10:45 CET snapshot and 16:02 CET partial snapshot; provisional, solver rate can change."
+  },
+  "jobs": {
+    "case4": {
+      "pbs": "1430043.mmaster02",
+      "case": "case4",
+      "state": "R",
+      "queue": "mediumq",
+      "requested_walltime_hours": 36,
+      "start_cet": "2026-12-18 10:49:47",
+      "partial_snapshot": "NORMAL_BASELINES_R3_CASE4_1430043_PARTIAL_20261219_1600.json",
+      "partial_curve": "NORMAL_BASELINES_R3_CASE4_1430043_CURVE_PARTIAL_20261219_1600.json",
+      "partial_state_hashes": {
+        "solver.dat": "560C8150C867F75D5AB66E86F7C0632DC6AEE8E0E425BEBF2696189A894EFD0F",
+        "solver.sta": "403541E5B3969B2DCB1A1752407F52FDE8B2FCEC664E8B82DECEE6A001F8F636",
+        "qstat.json": "13A16963BA355555878B9399F57186D5808C4A7EE93439E52E7F68E304F26FAD"
+      },
+      "snapshot_walltime": "29:11:28",
+      "snapshot_walltime_hours": 29.1911,
+      "step1_end_u2_mm": 0.00545,
+      "step2_target_u2_mm": 0.010105,
+      "latest_accepted": {
+        "step": 2,
+        "increment": 900,
+        "u2": 0.006672122,
+        "rf2": 0.10726258
+      },
+      "peak_so_far": {
+        "step": 2,
+        "increment": 252,
+        "u2": 0.0058325145,
+        "rf2": 0.74059965
+      },
+      "printed_accepted_states": 922,
+      "lpf_now": 0.26254,
+      "previous_checkpoint_10_45_cet": {
+        "pbs": "1430043.mmaster02",
+        "wall": "23:52:06",
+        "lpf": 0.189,
+        "inc": 689
+      },
+      "d_wall_hours": 5.3228,
+      "d_lpf": 0.07354,
+      "lpf_rate_per_hour": 0.01381603,
+      "increment_rate_per_hour": 39.64,
+      "lpf_per_increment": 0.00034853,
+      "remaining_lpf": 0.73746,
+      "remaining_wall_hours_to_36h_pbs_limit": 6.8089,
+      "remaining_wall_hours_to_35h55m_watchdog": 6.7256,
+      "estimated_hours_to_lpf1_at_current_rate": 53.38,
+      "estimated_remaining_increments_at_current_rate": 2116.0,
+      "estimated_watchdog_kill_cet": "2026-12-19 22:44:47",
+      "pbs_wall_limit_cet": "2026-12-19 22:49:47",
+      "projected_lpf_at_watchdog": 0.35546,
+      "projected_u2_at_watchdog_mm": 0.007105,
+      "conclusion": "WILL_HIT_36H_WALL"
+    },
+    "case3": {
+      "pbs": "1430156.mmaster02",
+      "case": "case3",
+      "state": "R",
+      "queue": "mediumq",
+      "requested_walltime_hours": 36,
+      "start_cet": "2026-12-18 11:23:04",
+      "partial_snapshot": "NORMAL_BASELINES_R3_CASE3_1430156_PARTIAL_20261219_1600.json",
+      "partial_curve": "NORMAL_BASELINES_R3_CASE3_1430156_CURVE_PARTIAL_20261219_1600.json",
+      "partial_state_hashes": {
+        "solver.dat": "BCB3435753FFA8908583F1B2FCC94E34A87C9B42EC694FA74714844BF7ED1C28",
+        "solver.sta": "EFD3ADBAD71F29B481B531C48B69581E752AE58B899D9974845FB3A931AEBBAC",
+        "qstat.json": "DE386FABF3B52C6632E2BE64E67ADD3F4FE19DFC31AA6CF2CB2DC78676D47C49"
+      },
+      "snapshot_walltime": "28:39:33",
+      "snapshot_walltime_hours": 28.6592,
+      "step1_end_u2_mm": 0.045,
+      "step2_target_u2_mm": 0.345606,
+      "latest_accepted": {
+        "step": 2,
+        "increment": 585,
+        "u2": 0.054870985,
+        "rf2": 1.9303782
+      },
+      "peak_so_far": {
+        "step": 2,
+        "increment": 60,
+        "u2": 0.054704788,
+        "rf2": 4.2319109
+      },
+      "printed_accepted_states": 607,
+      "lpf_now": 0.032837,
+      "previous_checkpoint_10_45_cet": {
+        "pbs": "1430156.mmaster02",
+        "wall": "23:18:16",
+        "lpf": 0.0282,
+        "inc": 445
+      },
+      "d_wall_hours": 5.3547,
+      "d_lpf": 0.004637,
+      "lpf_rate_per_hour": 0.00086596,
+      "increment_rate_per_hour": 26.15,
+      "lpf_per_increment": 3.312e-05,
+      "remaining_lpf": 0.967163,
+      "remaining_wall_hours_to_36h_pbs_limit": 7.3408,
+      "remaining_wall_hours_to_35h55m_watchdog": 7.2575,
+      "estimated_hours_to_lpf1_at_current_rate": 1116.87,
+      "estimated_remaining_increments_at_current_rate": 29201.0,
+      "estimated_watchdog_kill_cet": "2026-12-19 23:18:04",
+      "pbs_wall_limit_cet": "2026-12-19 23:23:04",
+      "projected_lpf_at_watchdog": 0.03912,
+      "projected_u2_at_watchdog_mm": 0.05676,
+      "conclusion": "WILL_HIT_36H_WALL"
+    },
+    "case2": {
+      "pbs": "1430228.mmaster02",
+      "case": "case2",
+      "state": "R",
+      "queue": "mediumq",
+      "requested_walltime_hours": 36,
+      "start_cet": "2026-12-18 19:03:45",
+      "partial_snapshot": "NORMAL_BASELINES_R3_CASE2_1430228_PARTIAL_20261219_1600.json",
+      "partial_curve": "NORMAL_BASELINES_R3_CASE2_1430228_CURVE_PARTIAL_20261219_1600.json",
+      "partial_state_hashes": {
+        "solver.dat": "BE87F2C599CD28BFACF7ADFCFB76FC57F8CAD8491BD1832E77B6394DBDA7078C",
+        "solver.sta": "2218062F106F156EBE09E7D187E2F46858DA30A7A1E059859DE2EF424195AF27",
+        "qstat.json": "47BF52404F1C3D8C3DAACF1D2AD6B59EEF3072442274C1DD4C9D5FB930F75F70"
+      },
+      "snapshot_walltime": "20:57:33",
+      "snapshot_walltime_hours": 20.9592,
+      "step1_end_u2_mm": 0.005,
+      "step2_target_u2_mm": 0.009395,
+      "latest_accepted": {
+        "step": 2,
+        "increment": 4106,
+        "u2": 0.0063976935,
+        "rf2": 0.43845853
+      },
+      "peak_so_far": {
+        "step": 2,
+        "increment": 400,
+        "u2": 0.0051608363,
+        "rf2": 0.54471624
+      },
+      "printed_accepted_states": 4128,
+      "lpf_now": 0.318019,
+      "previous_checkpoint_10_45_cet": {
+        "pbs": "1430228.mmaster02",
+        "wall": "15:37:44",
+        "lpf": 0.151,
+        "inc": 2334
+      },
+      "d_wall_hours": 5.3303,
+      "d_lpf": 0.167019,
+      "lpf_rate_per_hour": 0.03133401,
+      "increment_rate_per_hour": 332.44,
+      "lpf_per_increment": 9.425e-05,
+      "remaining_lpf": 0.681981,
+      "remaining_wall_hours_to_36h_pbs_limit": 15.0408,
+      "remaining_wall_hours_to_35h55m_watchdog": 14.9575,
+      "estimated_hours_to_lpf1_at_current_rate": 21.76,
+      "estimated_remaining_increments_at_current_rate": 7236.0,
+      "estimated_watchdog_kill_cet": "2026-12-20 06:58:45",
+      "pbs_wall_limit_cet": "2026-12-20 07:03:45",
+      "projected_lpf_at_watchdog": 0.7867,
+      "projected_u2_at_watchdog_mm": 0.008458,
+      "conclusion": "WILL_HIT_36H_WALL"
+    }
+  },
+  "method_a_longq": {
+    "pbs": "1430273.mmaster02",
+    "contract": "NORMAL_BASELINE_R3_METHODA3_LONGQ_SOLVE_V1",
+    "state": "Q",
+    "queue": "longq",
+    "requested_walltime_hours": 168,
+    "estimated_start_cet": "2026-12-19 22:51:45",
+    "note": "DC 1430270 F/Exit 0; queued since 06:14; estimated start slipped from 11:20 to 22:51; queue snapshot 123 queued / 113 running."
+  },
+  "queue_limits": {
+    "mediumq": "resources_max.walltime=36:00:00 (enabled, started)",
+    "longq": "resources_max.walltime=168:00:00 (enabled, started; entryq routes to it)"
+  },
+  "resubmission_plan": {
+    "status": "CANDIDATE_ONLY_PENDING_INDEPENDENT_REVIEW",
+    "no_duplicate_statement": "The three running 36h jobs remain untouched; longq packages use distinct job names, run directories, contracts and reservations. No job submitted in this preparation.",
+    "packages_root": "models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_longq",
+    "contracts": {
+      "case4": [
+        "NORMAL_BASELINE_R3_CASE4_LONGQ_DC_V1",
+        "NORMAL_BASELINE_R3_CASE4_LONGQ_SOLVE_V1"
+      ],
+      "case3": [
+        "NORMAL_BASELINE_R3_CASE3_LONGQ_DC_V1",
+        "NORMAL_BASELINE_R3_CASE3_LONGQ_SOLVE_V1"
+      ],
+      "case2": [
+        "NORMAL_BASELINE_R3_CASE2R2_LONGQ_DC_V1",
+        "NORMAL_BASELINE_R3_CASE2R2_LONGQ_SOLVE_V1"
+      ]
+    },
+    "per_case_sequence": "1h datacheck (entryq -> shortq) then, ONLY on authentic F/Exit 0 and sealed DC receipt, one 168h solve (entryq -> longq, 1 CPU / 16 GB, watchdog --wall-s 604500). Max 6 new PBS submissions total; no automatic retry.",
+    "packages": {
+      "case4": {
+        "case": "case4_longq",
+        "status": "CANDIDATE_ONLY",
+        "source_package": "models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_36h/case4",
+        "source_solve_pbs": "1430043",
+        "deck_sha256": "8441950543460c9c4830b8577987ba266f07ee3c3d21412419b4c178cea70459",
+        "uel_sha256": "0f8649330769c1be515f52684cdd27e36ea668cb244dab68810298c7abb24e4a",
+        "disclosure": "Byte-identical deck/UEL/obstacle/notifications/guard to the 36h job; only identity, run dir, contract and 168h walltime/watchdog changed.",
+        "stages": {
+          "dc": {
+            "manifest": "models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_longq/case4/dc/M1_PK_NORM_R3_CASE4_LONGQ_EQ_DC_MANIFEST.json",
+            "sha256": "10d611af69f14a66a687f556baf2014520d052a7550903008ce29e807af2e3a3",
+            "job": "PK_NORM_R3_CASE4_LONGQ_EQ_DC",
+            "run_dir": "/scratchtemp/pr21vyci/runs/mode1_normal_r3_case4_longq_dc",
+            "pbs": "submit_PK_NORM_R3_CASE4_LONGQ_EQ_DC.pbs",
+            "pbs_sha256": "3e8e8dd1b2bc1df34f61fae937b68a925d9c52de41f3109730655baf287d9485",
+            "walltime_hours": 1
+          },
+          "solve": {
+            "manifest": "models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_longq/case4/solve/M1_PK_NORM_R3_CASE4_LONGQ_EQ_MANIFEST.json",
+            "sha256": "ef907ef62d73ce37db80e0d3fb7786acb2d82bf1d562dc2e1acca6dba32d3462",
+            "job": "PK_NORM_R3_CASE4_LONGQ_EQ",
+            "run_dir": "/scratchtemp/pr21vyci/runs/mode1_normal_r3_case4_longq_solve",
+            "pbs": "submit_PK_NORM_R3_CASE4_LONGQ_EQ.pbs",
+            "pbs_sha256": "f090c4e5285622ce28639c91b841552000b489db7a308af9b5ead0ed750f6bb3",
+            "walltime_hours": 168
+          }
+        }
+      },
+      "case3": {
+        "case": "case3_longq",
+        "status": "CANDIDATE_ONLY",
+        "source_package": "models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_36h/case3",
+        "source_solve_pbs": "1430156",
+        "deck_sha256": "e95556c55bcf2ac15d6af2ca2850556fba6246de9761ab146135d1fc15cf50c1",
+        "uel_sha256": "0f8649330769c1be515f52684cdd27e36ea668cb244dab68810298c7abb24e4a",
+        "disclosure": "Byte-identical deck/UEL/obstacle/notifications/guard to the 36h job; only identity, run dir, contract and 168h walltime/watchdog changed.",
+        "stages": {
+          "dc": {
+            "manifest": "models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_longq/case3/dc/M1_PK_NORM_R3_CASE3_LONGQ_EQ_DC_MANIFEST.json",
+            "sha256": "9273276d28e0720dcd92240e9b886483b3edbe01321bd0dde6443764febda6ed",
+            "job": "PK_NORM_R3_CASE3_LONGQ_EQ_DC",
+            "run_dir": "/scratchtemp/pr21vyci/runs/mode1_normal_r3_case3_longq_dc",
+            "pbs": "submit_PK_NORM_R3_CASE3_LONGQ_EQ_DC.pbs",
+            "pbs_sha256": "0c78cb239113756263589b062785c0b1c6a069b74a5127c44debb59755e2d3bc",
+            "walltime_hours": 1
+          },
+          "solve": {
+            "manifest": "models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_longq/case3/solve/M1_PK_NORM_R3_CASE3_LONGQ_EQ_MANIFEST.json",
+            "sha256": "77e92875271a68c2f9782bba6927329df55a444337f4ae1795cb5cc2562c0088",
+            "job": "PK_NORM_R3_CASE3_LONGQ_EQ",
+            "run_dir": "/scratchtemp/pr21vyci/runs/mode1_normal_r3_case3_longq_solve",
+            "pbs": "submit_PK_NORM_R3_CASE3_LONGQ_EQ.pbs",
+            "pbs_sha256": "bb72276a9389bc9d840bd078dccd177e07ed4209a37e5ebedd6b70ef7c7f7e71",
+            "walltime_hours": 168
+          }
+        }
+      },
+      "case2": {
+        "case": "case2_longq",
+        "status": "CANDIDATE_ONLY",
+        "source_package": "models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_36h/case2",
+        "source_solve_pbs": "1430228",
+        "deck_sha256": "929c466d44f5d4e2bbd83d72e2995bf4a2e7047ae5be1a51b180567fc38717b3",
+        "uel_sha256": "0f8649330769c1be515f52684cdd27e36ea668cb244dab68810298c7abb24e4a",
+        "disclosure": "Byte-identical deck/UEL/obstacle/notifications/guard to the 36h job; only identity, run dir, contract and 168h walltime/watchdog changed.",
+        "stages": {
+          "dc": {
+            "manifest": "models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_longq/case2/dc/M1_PK_NORM_R3_CASE2R2_LONGQ_EQ_DC_MANIFEST.json",
+            "sha256": "2348905285119a360db995fbda616bc7b9f122f864e042013e9c4a2d28316778",
+            "job": "PK_NORM_R3_CASE2R2_LONGQ_EQ_DC",
+            "run_dir": "/scratchtemp/pr21vyci/runs/mode1_normal_r3_case2r2_longq_dc",
+            "pbs": "submit_PK_NORM_R3_CASE2R2_LONGQ_EQ_DC.pbs",
+            "pbs_sha256": "e1f717b0cb1f665e19c46a78afff2a1101a84f97c3f99ef027d99207f5b12163",
+            "walltime_hours": 1
+          },
+          "solve": {
+            "manifest": "models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_longq/case2/solve/M1_PK_NORM_R3_CASE2R2_LONGQ_EQ_MANIFEST.json",
+            "sha256": "230c2275644d2e4bd023b230a843e784ce270039e7ba4d3a7f26f76643a29a26",
+            "job": "PK_NORM_R3_CASE2R2_LONGQ_EQ",
+            "run_dir": "/scratchtemp/pr21vyci/runs/mode1_normal_r3_case2r2_longq_solve",
+            "pbs": "submit_PK_NORM_R3_CASE2R2_LONGQ_EQ.pbs",
+            "pbs_sha256": "3e8624135be07ec5d0c75d34e49874bc9c7c8477d45ee4eb5f7f3b0c73f36af4",
+            "walltime_hours": 168
+          }
+        }
+      }
+    },
+    "disclosure": "Deck, UEL EXP_V5_R3, obstacle, notifications and n2 guard are byte-identical to the 36h packages; only job identity, run directory, contract id, manifest purpose and solve walltime/watchdog changed.",
+    "registration_tests": "tests/unit/test_normal_baseline_r3_longq.py (new) + existing normal-baseline and gate tests: 66 passed."
+  },
+  "next_actions": [
+    "Await terminal watchdog for 1430043 (~22:45 CET), 1430156 (~23:18 CET), 1430228 (~06:59 CET Dec 20); terminal harvest first, confirm partial/terminal state.",
+    "Submit independent guarded bridge review of the longq packages and plan before any longq submission.",
+    "If approved, submit each longq DC then conditional SOLVE once via Invoke-Mode1Execution.ps1; never duplicate running jobs."
+  ]
+}
