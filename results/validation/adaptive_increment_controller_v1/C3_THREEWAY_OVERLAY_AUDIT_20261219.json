@@ -1,0 +1,127 @@
+{
+  "schema": "CASE3_THREEWAY_OVERLAY_AUDIT_V1",
+  "generated_by_model": "Gemini Helium (High)",
+  "hpc_submissions": 0,
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "uel_disclosure": {
+    "normal_and_method_a": "EXP_V5_R3 (0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A; capacity-only from R2, 50-state parity PASS)",
+    "method_c": "EXP_V5_R2 (3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35)",
+    "frozen_baseline_untouched": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "source_artifacts": {
+    "normal_1430156_dat": {
+      "path": "scratchpad\\c2_nols_ev\\case3_overlay_refs\\1430156_dat.dat",
+      "sha256": "6DC60037C9C2A6D81029EAB626722F127EEABD0ECFCD48BF774EBBFE73D0920E"
+    },
+    "normal_1430156_sta": {
+      "path": "scratchpad\\c2_nols_ev\\case3_overlay_refs\\1430156_sta.sta",
+      "sha256": "C814774FDB378204500D45728ADCFC27D0676F23CD7C6D60CB21C2E443083114"
+    },
+    "method_a_1430217_dat": {
+      "path": "scratchpad\\c2_nols_ev\\case3_overlay_refs\\1430217_dat.dat",
+      "sha256": "864FAF674B103B8AFC4ABE4B7C5A42F35A61D26169ABFE288903B7CB4F3AC379"
+    },
+    "method_a_1430217_sta": {
+      "path": "scratchpad\\c2_nols_ev\\case3_overlay_refs\\1430217_sta.sta",
+      "sha256": "405BB04763C07C48B616F4C96EEF4347A5B2757D03009DCC0FE0237A4B12834D"
+    },
+    "method_c_full_history_csv": {
+      "path": "results\\validation\\adaptive_increment_controller_v1\\C3_R125_NOLS_FULL_HISTORY.csv",
+      "sha256": "83AD4B05136867E514CD2B0CB742AEF5F3A6F459F13DAD9D96C8D7C5E4315EFA"
+    }
+  },
+  "curves": {
+    "normal_r3_1430156": {
+      "job_state": "R",
+      "queue": "mediumq",
+      "walltime_snapshot": "20:55:45",
+      "walltime_limit": "36:00:00",
+      "elems": 220566,
+      "sta_last_step_inc": [
+        2,
+        396
+      ],
+      "formulation_note": "Cosine ramp + Riks arc-length (live snap-back in progress)",
+      "n_points_incl_origin": 419,
+      "peak_u2_mm": 0.054704788,
+      "peak_rf2_kN": 4.2319109,
+      "peak_step": 2,
+      "peak_inc": 60,
+      "peak_label": "",
+      "end_u2_mm": 0.053774283,
+      "end_rf2_kN": 2.4367437,
+      "max_u2_mm": 0.055794528,
+      "end_step": 2,
+      "end_inc": 396,
+      "end_rf2_pct_of_own_peak": 57.58,
+      "end_rf2_pct_of_bench_partial_peak": 57.58
+    },
+    "method_a_r3_1430217": {
+      "job_state": "F",
+      "exit_status": 247,
+      "queue": "shortq",
+      "walltime": "11:55:12",
+      "elems": 45009,
+      "sta_last_step_inc": [
+        2,
+        1032
+      ],
+      "status_note": "Wall-limited partial (superseded by queued 168h longq 1430273.mmaster02)",
+      "n_points_incl_origin": 2033,
+      "peak_u2_mm": 0.067481301,
+      "peak_rf2_kN": 4.7236657,
+      "peak_step": 2,
+      "peak_inc": 87,
+      "peak_label": "",
+      "end_u2_mm": 0.2150519,
+      "end_rf2_kN": 0.87690961,
+      "max_u2_mm": 0.2150519,
+      "end_step": 2,
+      "end_inc": 1032,
+      "end_rf2_pct_of_own_peak": 18.564,
+      "end_rf2_pct_of_bench_partial_peak": 20.721
+    },
+    "method_c_r2_causal_c00_c07d": {
+      "donor_job": "1430172.mmaster02",
+      "final_job": "1430277.mmaster02",
+      "elems_range": "4671 -> 20833",
+      "status_note": "SEVERED (C07D Exit 0, hold -1.4485%, 0/0 healing, 3/3 holes untouched)",
+      "n_points_incl_origin": 1450,
+      "peak_u2_mm": 0.0869221,
+      "peak_rf2_kN": 5.3685537,
+      "peak_step": 2,
+      "peak_inc": 42,
+      "peak_label": "C3_C06L",
+      "end_u2_mm": 0.45,
+      "end_rf2_kN": 0.13863531,
+      "max_u2_mm": 0.45,
+      "end_step": 2,
+      "end_inc": 150,
+      "end_rf2_pct_of_own_peak": 2.582,
+      "end_rf2_pct_of_bench_partial_peak": 3.276
+    }
+  },
+  "peak_comparisons_and_caveat": {
+    "benchmark_partial_1429990_peak_kN": 4.231911,
+    "severance_threshold_5pct_kN": 0.21159555000000002,
+    "method_c_vs_bench_partial_1429990_pct": 26.859,
+    "method_c_vs_normal_1430156_live_peak_pct": 26.859,
+    "method_a_vs_normal_1430156_live_peak_pct": 11.62,
+    "peak_overshoot_caveat": "Method C C06L observed peak is 5.3685537 kN at u2=0.0869221 mm (+26.86% vs 1429990 partial peak 4.231911 kN; +26.86% vs live 1430156 peak 4.2319109 kN). Earlier prose/HND-030 cited rounded 5.363 kN (+26.7%) at u2=0.0853 mm; exact FULL_HISTORY CSV peak row is S2 Inc 42 = 5.36855370 kN at u2=0.08692210 mm (+26.86%). Do NOT claim peak accuracy.",
+    "formal_error_metrics_vs_normal": "NOT COMPUTABLE (Normal 1430156 still running; Method A 1430217 wall-limited)"
+  },
+  "outputs": {
+    "png": {
+      "path": "results\\validation\\adaptive_increment_controller_v1\\figures\\fig_c3_threeway_rf2_u2_overlay.png",
+      "sha256": "7CEF880B9CD1BED49D07ECF3E4BE7C84C20A1BEDB02534D6D86B3E631D5EA97B"
+    },
+    "pdf": {
+      "path": "results\\validation\\adaptive_increment_controller_v1\\figures\\fig_c3_threeway_rf2_u2_overlay.pdf",
+      "sha256": "8A51F44440D5DEA17224C68292475BFEE9A60672B9A4CBFD97969D57EC6F39B0"
+    },
+    "csv": {
+      "path": "results\\validation\\adaptive_increment_controller_v1\\C3_THREEWAY_OVERLAY_DATA.csv",
+      "sha256": "460292FBBAC4DAD6F880C5C3A2167F24A5B7027E6172CD353A4D3546959FA90A"
+    }
+  }
+}
