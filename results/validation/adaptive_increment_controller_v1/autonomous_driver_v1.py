@@ -989,7 +989,7 @@ class AutonomousDriver:
             "parent_donor_attempt_id": donor.get("attempt_id") if donor else None,
             "retry_of_attempt_id": request.get("retry_of_attempt_id"),
             "donor_attempt_id": donor.get("attempt_id") if donor else None,
-            "advance_mm": advance_mm, "target_u2_mm": target_u2_mm,
+            "advance_mm": advance_mm, "target_u2_mm": metrics.get("u2_target_mm", target_u2_mm),
             "u2_start_mm": _round_or_none(metrics.get("u2_start_mm"), 8),
             "u2_end_mm": _round_or_none(metrics.get("u2_end_mm", metrics.get("u2_mm")), 8),
             "max_d_before": _round_or_none(metrics.get("max_d_before"), 6),

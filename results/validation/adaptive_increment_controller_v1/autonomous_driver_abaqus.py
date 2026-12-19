@@ -367,6 +367,36 @@ def read_dat_and_odb(adir: Path, job: str) -> Tuple[Dict[Tuple[int, int], Dict[s
     return dat_incs, odb
 
 
+def select_coarse_cutoff_from_dat(dat_incs: Dict[Tuple[int, int], Dict[str, Any]],
+                                  cfg: Dict[str, Any]) -> Tuple[int, int]:
+    rule_cfg = cfg["coarse_donor"]["causal_cutoff"]
+    rule = str(rule_cfg.get("rule", "max_d_threshold"))
+    fallback = str(rule_cfg.get("fallback", "last_frame"))
+    cands: List[Tuple[int, int, float]] = []
+    for (si, inc), rec in dat_incs.items():
+        if int(inc) <= 0:
+            continue
+        phys = rec.get("phys") or {}
+        if not phys:
+            continue
+        max_d = max(float(v[2]) for v in phys.values())
+        cands.append((int(si), int(inc), max_d))
+    cands.sort()
+    if not cands:
+        raise RuntimeError("no coarse-donor DAT cutoff candidates (missing N_PHYS frames)")
+    if rule == "last_frame":
+        return cands[-1][0], cands[-1][1]
+    if rule == "max_d_threshold":
+        thr = float(rule_cfg.get("threshold"))
+        hit = next((c for c in cands if c[2] >= thr - 1e-12), None)
+        if hit is not None:
+            return hit[0], hit[1]
+        if fallback == "last_frame":
+            return cands[-1][0], cands[-1][1]
+        raise RuntimeError(f"max_d_threshold {thr} never reached and fallback={fallback!r}")
+    raise ValueError(f"Unknown causal_cutoff rule {rule!r}")
+
+
 def find_odb_frame(odb: Dict[str, Any], step_1based: int, inc: int) -> Dict[str, Any]:
     for si, st in enumerate(odb.get("steps", []), start=1):
         if si != step_1based:
@@ -429,13 +459,40 @@ def select_causal_cutoff(dat_incs: Dict[Tuple[int, int], Dict[str, Any]], odb: D
     }
 
 
+def compute_rollback_donor_inc(donor_summary: Dict[str, Any], halving_level: int) -> Optional[Tuple[int, int]]:
+    """Protocol rollback-on-gate-breach: when halving_level >= 1 on a previous cycle donor,
+    step back to an earlier Step-2 increment (midpoint / quarter / eighth) instead of
+    re-holding the identical post-snap donor end state."""
+    h = int(halving_level or 0)
+    if h <= 0 or not isinstance(donor_summary, dict):
+        return None
+    loader = donor_summary.get("state_loader")
+    if not isinstance(loader, dict):
+        return None
+    if loader.get("kind") != "terminal":
+        return None
+    step = int(loader.get("step", 0))
+    orig_inc = int(loader.get("inc", 0))
+    if step != 2 or orig_inc <= 1:
+        return None
+    rb_inc = max(1, int(round(orig_inc / float(2 ** h))))
+    if rb_inc >= orig_inc:
+        rb_inc = orig_inc - 1
+    return step, rb_inc
+
+
 def load_state_from_outputs(inp_path: Path, ev_dir: Path, cfg: Dict[str, Any], *, step: int, inc: int,
-                            source_job_id: str, attempt_id: str) -> Tuple[aic.CommittedState, Dict[str, Any]]:
+                            source_job_id: str, attempt_id: str,
+                            preloaded: Optional[Tuple[Dict[Tuple[int, int], Dict[str, Any]], Dict[str, Any]]] = None
+                            ) -> Tuple[aic.CommittedState, Dict[str, Any]]:
     """Generic donor-state loader (same fields as recorded cycle builders)."""
     mesh_raw = sixg.parse_case1_inp_mesh(inp_path)
     nodes = mesh_raw["nodes"]; quads = mesh_raw["quads"]; tris = mesh_raw["tris"]
     nphys = len(quads) + len(tris)
-    dat_incs, odb = read_dat_and_odb(ev_dir, source_job_id)
+    if preloaded is not None:
+        dat_incs, odb = preloaded
+    else:
+        dat_incs, odb = read_dat_and_odb(ev_dir, source_job_id)
     frame = find_odb_frame(odb, step, inc)
     if (step, inc) not in dat_incs:
         raise ValueError(f"DAT missing increment ({step},{inc})")
@@ -672,8 +729,20 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     max_d_el = float(rg.get("max_elem_d_elem", 0.60))
     amin = float(rg.get("min_elem_area_mm2", 0.0))
     cand_eids = {e for e in marked if donor_st.d_elem[e] < max_d_el} | top_zz
+    slit_nodes: set[int] = set()
+    if sy >= 0.0 and sa > 0.0:
+        slit_nodes = {
+            int(n) for n, xy in donor_st.mesh.nodes.items()
+            if abs(float(xy[1]) - sy) < 1.0e-6 and float(xy[0]) <= sa + 1.0e-6
+        }
+    def _touches_slit(eid: int) -> bool:
+        if not slit_nodes:
+            return False
+        conn = donor_st.mesh.quads.get(eid) or donor_st.mesh.tris.get(eid) or ()
+        return any(int(n) in slit_nodes for n in conn)
     marked_final = sorted(e for e in cand_eids if _elem_area(donor_st.mesh, e) > amin
-                          and donor_st.d_elem[e] < max_d_el)
+                          and donor_st.d_elem[e] < max_d_el
+                          and not _touches_slit(e))
     circles = hsm.detect_circular_hole_boundaries(
         donor_st.mesh.nodes, donor_st.mesh.quads, donor_st.mesh.tris,
         plate_bounds=pb, slit_y=sy, slit_a0=sa,
@@ -958,6 +1027,17 @@ class AbaqusBackend:
         odb_path = odb_file.as_posix()
         out_path = (adir / "odb_extract.json.gz").as_posix()
         script = adir / f"_extract_odb_{job}.py"
+
+        cutoff_step = cutoff_inc = None
+        coarse_job = str(cfg.get("coarse_donor", {}).get("job_base", ""))
+        if str(job) == coarse_job:
+            dat_path = adir / f"{job}.dat"
+            if dat_path.is_file():
+                dat_incs = g0a.parse_dat_increments(dat_path)
+                cutoff_step, cutoff_inc = select_coarse_cutoff_from_dat(dat_incs, cfg)
+                del dat_incs
+        limited = cutoff_step is not None and cutoff_inc is not None
+
         code = (
             "import gzip, json\n"
             "from odbAccess import openOdb\n"
@@ -965,8 +1045,11 @@ class AbaqusBackend:
             "asm = odb.rootAssembly\n"
             "inst = asm.instances[list(asm.instances.keys())[0]]\n"
             "n_rp = asm.nodeSets['N_RP'] if 'N_RP' in asm.nodeSets else inst.nodeSets['N_RP']\n"
+            f"LIMITED = {limited!r}\n"
+            f"CUTOFF_STEP = {cutoff_step!r}\n"
+            f"CUTOFF_INC = {cutoff_inc!r}\n"
             "steps_out = []\n"
-            "for sname, step in odb.steps.items():\n"
+            "for si, (sname, step) in enumerate(odb.steps.items(), start=1):\n"
             "    frames_out = []\n"
             "    for fi, fr in enumerate(step.frames):\n"
             "        inc = int(fr.incrementNumber)\n"
@@ -976,22 +1059,24 @@ class AbaqusBackend:
             "        rf_rp = fr.fieldOutputs['RF'].getSubset(region=n_rp).values\n"
             "        rec['rp_u'] = {int(v.nodeLabel): [float(x) for x in v.data] for v in u_rp}\n"
             "        rec['rp_rf'] = {int(v.nodeLabel): [float(x) for x in v.data] for v in rf_rp}\n"
+            "        collect_sdvs = (not LIMITED) or (si == CUTOFF_STEP and inc == CUTOFF_INC)\n"
             "        sdvs = {}\n"
-            "        for k in ('SDV1', 'SDV2'):\n"
-            "            if k in fr.fieldOutputs:\n"
-            "                fo = fr.fieldOutputs[k]\n"
-            "                blks = fo.bulkDataBlocks\n"
-            "                if blks:\n"
-            "                    rows = []\n"
-            "                    for blk in blks:\n"
-            "                        els = blk.elementLabels.tolist()\n"
-            "                        ips = blk.integrationPoints.tolist() if blk.integrationPoints is not None else [1] * len(els)\n"
-            "                        das = blk.data[:, 0].tolist() if getattr(blk.data, 'ndim', 1) == 2 else blk.data.tolist()\n"
-            "                        rows.extend([[int(e), int(p), float(d)] for e, p, d in zip(els, ips, das)])\n"
-            "                    sdvs[k] = rows\n"
-            "                else:\n"
-            "                    vals = fo.values\n"
-            "                    sdvs[k] = [[int(v.elementLabel), int(getattr(v, 'integrationPoint', 1) or 1), float(v.data)] for v in vals]\n"
+            "        if collect_sdvs:\n"
+            "            for k in ('SDV1', 'SDV2'):\n"
+            "                if k in fr.fieldOutputs:\n"
+            "                    fo = fr.fieldOutputs[k]\n"
+            "                    blks = fo.bulkDataBlocks\n"
+            "                    if blks:\n"
+            "                        rows = []\n"
+            "                        for blk in blks:\n"
+            "                            els = blk.elementLabels.tolist()\n"
+            "                            ips = blk.integrationPoints.tolist() if blk.integrationPoints is not None else [1] * len(els)\n"
+            "                            das = blk.data[:, 0].tolist() if getattr(blk.data, 'ndim', 1) == 2 else blk.data.tolist()\n"
+            "                            rows.extend([[int(e), int(p), float(d)] for e, p, d in zip(els, ips, das)])\n"
+            "                        sdvs[k] = rows\n"
+            "                    else:\n"
+            "                        vals = fo.values\n"
+            "                        sdvs[k] = [[int(v.elementLabel), int(getattr(v, 'integrationPoint', 1) or 1), float(v.data)] for v in vals]\n"
             "        rec['sdvs'] = sdvs\n"
             "        frames_out.append(rec)\n"
             "    steps_out.append({'step_name': sname, 'frames': frames_out})\n"
@@ -1017,21 +1102,25 @@ class AbaqusBackend:
         txt = sta.read_text(encoding="utf-8", errors="replace")
         return "THE ANALYSIS HAS COMPLETED SUCCESSFULLY" in txt
 
-    def _get_committed_state(self, run_dir: Path, summary: Dict[str, Any], cfg: Dict[str, Any]
+    def _get_committed_state(self, run_dir: Path, summary: Dict[str, Any], cfg: Dict[str, Any],
+                             *, override_step_inc: Optional[Tuple[int, int]] = None
                              ) -> Tuple[aic.CommittedState, Dict[str, Any]]:
         aid = str(summary.get("attempt_id"))
-        if aid in self._states:
-            return self._states[aid], self._metas[aid]
+        cache_key = aid if override_step_inc is None else f"{aid}@s{override_step_inc[0]}i{override_step_inc[1]}"
+        if cache_key in self._states:
+            return self._states[cache_key], self._metas[cache_key]
         loader = summary.get("state_loader")
         if not loader:
             raise RuntimeError(f"No state_loader for donor {aid!r}; cannot reconstruct committed state")
         inp = run_dir / str(loader["inp_rel"])
         ev = run_dir / str(loader["ev_rel"])
+        step = int(override_step_inc[0]) if override_step_inc is not None else int(loader["step"])
+        inc = int(override_step_inc[1]) if override_step_inc is not None else int(loader["inc"])
         st, meta = load_state_from_outputs(
-            inp, ev, cfg, step=int(loader["step"]), inc=int(loader["inc"]),
+            inp, ev, cfg, step=step, inc=inc,
             source_job_id=str(loader.get("source_job_id", aid)), attempt_id=aid)
-        self._states[aid] = st
-        self._metas[aid] = meta
+        self._states[cache_key] = st
+        self._metas[cache_key] = meta
         return st, meta
 
     def _new_coarse_dir(self, run_dir: Path) -> Path:
@@ -1093,7 +1182,8 @@ class AbaqusBackend:
             sel = select_causal_cutoff(dat_incs, odb, cfg)
             st, meta = load_state_from_outputs(
                 adir / deck_name, adir, cfg, step=sel["step"], inc=sel["inc"],
-                source_job_id=job, attempt_id="coarse_donor")
+                source_job_id=job, attempt_id="coarse_donor", preloaded=(dat_incs, odb))
+            del dat_incs, odb
         except Exception as exc:  # noqa: BLE001
             return _fail(f"COARSE_DONOR_STATE_LOAD_FAILED:{exc}", "STATE_LOAD")
         self._states["coarse_donor"] = st
@@ -1134,8 +1224,22 @@ class AbaqusBackend:
         adir.mkdir(parents=True, exist_ok=True)
         donor_summary = request["donor_state"]
         base_summary = request.get("base_donor_state") or donor_summary
-        donor_st, donor_meta = self._get_committed_state(run_dir, donor_summary, cfg)
+        halving_level = int(request.get("halving_level") or 0)
+        rb_step_inc = compute_rollback_donor_inc(donor_summary, halving_level)
+        donor_st, donor_meta = self._get_committed_state(
+            run_dir, donor_summary, cfg, override_step_inc=rb_step_inc)
         base_st, base_meta = self._get_committed_state(run_dir, base_summary, cfg)
+        if rb_step_inc is not None:
+            effective_donor_summary = dict(donor_summary)
+            effective_donor_summary.update({
+                "u2_mm": float(donor_meta["u2_mm"]),
+                "rf2_kN": float(donor_meta["dat_rp_rf2_kN"]),
+                "e_elastic_kNmm": float(donor_meta["donor_e_elastic_kNmm"]),
+                "e_fracture_kNmm": float(donor_meta["donor_e_fracture_kNmm"]),
+                "max_d": float(donor_meta["donor_max_d"]),
+            })
+        else:
+            effective_donor_summary = donor_summary
 
         ref_cfg = cfg["cycle"]["refinement"]
         geom = cfg["geometry"]
@@ -1192,7 +1296,10 @@ class AbaqusBackend:
             raise RuntimeError("Receiver transfer produced hanging ties (must be 0)")
 
         u2_hold = float(donor_st.u_ext_mm)
-        u2_target = float(request["target_u2_mm"])
+        if rb_step_inc is not None:
+            u2_target = u2_hold + float(request["advance_mm"])
+        else:
+            u2_target = float(request["target_u2_mm"])
         if not (u2_target > u2_hold):
             raise ValueError(f"target u2 {u2_target} must exceed hold u2 {u2_hold}")
         n_incs = int(cfg["cycle"]["step2_num_increments"])
@@ -1219,6 +1326,9 @@ class AbaqusBackend:
             "attempt_index": request.get("attempt_index"),
             "halving_level": request.get("halving_level"),
             "donor_attempt_id": donor_summary.get("attempt_id"),
+            "donor_rollback_halving": halving_level if rb_step_inc is not None else 0,
+            "donor_cutoff_step": int(donor_meta["causal_prefix_step"]),
+            "donor_cutoff_inc": int(donor_meta["causal_prefix_inc"]),
             "base_donor_attempt_id": base_summary.get("attempt_id"),
             "job": job, "deck_name": deck_name,
             "u2_hold_mm": u2_hold, "u2_target_mm": u2_target,
@@ -1243,6 +1353,9 @@ class AbaqusBackend:
             "attempt_id": attempt_id, "attempt_dir": adir, "attempt_dir_rel": adir.relative_to(run_dir).as_posix(),
             "job": job, "deck_name": deck_name, "uel_name": uel_dst.name,
             "u2_hold_mm": u2_hold, "u2_target_mm": u2_target,
+            "effective_donor_state": effective_donor_summary,
+            "donor_cutoff_step": int(donor_meta["causal_prefix_step"]),
+            "donor_cutoff_inc": int(donor_meta["causal_prefix_inc"]),
             "tr_state": tr_state, "ref_out": ref_out, "prep_meta": prep_meta,
             "deck_meta": deck_meta, "contracts": contracts,
         }
@@ -1282,11 +1395,14 @@ class AbaqusBackend:
         except Exception as exc:  # noqa: BLE001
             return _fail(f"ODB_EXTRACTION_FAILED:{exc}", "ODB_EXTRACTION")
         try:
-            metrics = measure_attempt(adir, job, adir / deck_name, cfg, request["donor_state"])
+            metrics = measure_attempt(adir, job, adir / deck_name, cfg, prep["effective_donor_state"])
         except Exception as exc:  # noqa: BLE001
             return _fail(f"MEASUREMENT_FAILED:{exc}", "MEASUREMENT")
         if metrics.get("missing_outputs"):
             return _fail(str(metrics.get("failure_reason", "INCOMPLETE_OUTPUT")), "MEASUREMENT")
+        metrics["u2_target_mm"] = float(prep["u2_target_mm"])
+        metrics["cutoff_step"] = int(prep["donor_cutoff_step"])
+        metrics["cutoff_inc"] = int(prep["donor_cutoff_inc"])
         try:
             tstep = int(metrics["terminal_step"]); tinc = int(metrics["terminal_inc"])
             new_st, new_meta = load_state_from_outputs(
@@ -1321,7 +1437,9 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v1.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v2.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v1.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v2.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v4.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v5.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3.json",

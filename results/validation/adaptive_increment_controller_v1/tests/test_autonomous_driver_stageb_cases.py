@@ -25,20 +25,22 @@ PREFLIGHT_PATH = REPO_ROOT / "scripts/hpc/preflight_package49_authorization.py"
 
 CASES = {
     "case1": {
-        "config": "case1_v1.json",
-        "pkg": "P0_case1_singlejob_v1_entryq",
-        "manifest": "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V1_MANIFEST.json",
-        "contract": "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V1",
+        "config": "case1_v2.json",
+        "pkg": "P0_case1_singlejob_v2_entryq",
+        "manifest": "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V2_MANIFEST.json",
+        "contract": "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V2",
         "bundle": "AUTODRV_C1_BUNDLE.tar.gz",
         "recorded_final_u2": 0.009734,
+        "allow_refinement_upgrade": True,
     },
     "case4": {
-        "config": "case4_v1.json",
-        "pkg": "P2_case4_singlejob_v1_entryq",
-        "manifest": "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V1_MANIFEST.json",
-        "contract": "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V1",
+        "config": "case4_v2.json",
+        "pkg": "P2_case4_singlejob_v2_entryq",
+        "manifest": "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V2_MANIFEST.json",
+        "contract": "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V2",
         "bundle": "AUTODRV_C4_BUNDLE.tar.gz",
         "recorded_final_u2": 0.0125,
+        "allow_refinement_upgrade": False,
     },
 }
 
@@ -55,6 +57,52 @@ def _sha_upper(path: Path) -> str:
 
 
 class TestAutonomousDriverStageBCases(unittest.TestCase):
+    def test_00_coarse_cutoff_selection_from_dat(self) -> None:
+        cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs/case4_v2.json")
+        dat_incs = {
+            (1, 1): {"phys": {1: [0.0, 0.0, 0.10]}},
+            (1, 2): {"phys": {1: [0.0, 0.0, 0.35]}},
+            (1, 3): {"phys": {1: [0.0, 0.0, 0.50]}},
+        }
+        self.assertEqual(ab.select_coarse_cutoff_from_dat(dat_incs, cfg), (1, 2))
+
+    def test_00b_protocol_rollback_donor_inc_halving(self) -> None:
+        donor = {"attempt_id": "cycle07_att01_h0", "state_loader": {"kind": "terminal", "step": 2, "inc": 100}}
+        self.assertIsNone(ab.compute_rollback_donor_inc(donor, 0))
+        self.assertEqual(ab.compute_rollback_donor_inc(donor, 1), (2, 50))
+        self.assertEqual(ab.compute_rollback_donor_inc(donor, 2), (2, 25))
+        self.assertEqual(ab.compute_rollback_donor_inc(donor, 3), (2, 12))
+        coarse = {"attempt_id": "coarse_donor", "state_loader": {"kind": "coarse_cutoff", "step": 1, "inc": 285}}
+        self.assertIsNone(ab.compute_rollback_donor_inc(coarse, 1))
+
+    def test_00c_slit_safe_red_green_on_case1_coarse_mesh(self) -> None:
+        import adaptive_increment_controller as aic
+        import audit_p0_c1_donor_v4_six_gates as sixg
+        cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs/case1_v2.json")
+        m = sixg.parse_case1_inp_mesh(REPO_ROOT / cfg["coarse_donor"]["deck_rel"])
+        nodes, quads, tris = m["nodes"], m["quads"], m["tris"]
+        mm = aic.MeshModel(
+            nodes=nodes, quads=quads, tris=tris,
+            n_top=set(m["n_top"]), n_bottom=set(m["n_bottom"]), n_pin=set(m["n_pin"]),
+            elem_levels={e: 0 for e in list(quads) + list(tris)},
+            parent_map={}, hanging_ties=[], slit_y=0.5, slit_a0=0.5,
+        )
+        # Non-trivial displacement/damage field around notch tip (0.5, 0.5)
+        u_disp = {n: (0.0, 0.007 * xy[1]) for n, xy in nodes.items()}
+        d_node = {n: (0.6 if (abs(xy[0] - 0.5) < 0.05 and abs(xy[1] - 0.5) < 0.04) else 0.0) for n, xy in nodes.items()}
+        d_elem = {e: sum(d_node[n] for n in conn) / len(conn) for e, conn in list(quads.items()) + list(tris.items())}
+        st = aic.CommittedState(
+            ext_step=1, remesh_cycle=0, u_ext_mm=0.007, u_disp=u_disp, d_node=d_node, d_elem=d_elem,
+            gp_h={}, d_lb=dict(d_node), d_ub={n: 1.0 for n in nodes},
+            rf2_kN=0.9, rf2_top_kN=0.9, rf2_bot_kN=-0.9, e_elastic_kNmm=0.003, e_fracture_kNmm=0.0001,
+            mesh=mm, cumulative_internal_incs=1, cumulative_internal_iters=0, cumulative_internal_cutbacks=0,
+        )
+        ref_out, info = ab.build_red_green_receiver(st, cfg, cycle=1)
+        self.assertTrue(ref_out["conformity"]["conforming_q4_t3"])
+        self.assertEqual(ref_out["conformity"]["hanging_ties"], 0)
+        self.assertGreater(info["marked_eids_count"], 0)
+        self.assertGreater(len(ref_out["quads"]) + len(ref_out["tris"]), len(quads) + len(tris))
+
     def test_01_configs_are_minimal_advancement_extensions(self) -> None:
         for case, spec in CASES.items():
             base = json.loads((BASE_DIR / f"autonomous_driver_configs/{case}.json").read_text(encoding="utf-8"))
@@ -69,7 +117,10 @@ class TestAutonomousDriverStageBCases(unittest.TestCase):
             self.assertEqual(v1["material"], base["material"])
             self.assertEqual(v1["geometry"], base["geometry"])
             self.assertEqual(v1["coarse_donor"], base["coarse_donor"])
-            self.assertEqual(v1_disk["cycle"]["refinement"], base["cycle"]["refinement"])
+            if not spec.get("allow_refinement_upgrade"):
+                self.assertEqual(v1_disk["cycle"]["refinement"], base["cycle"]["refinement"])
+            else:
+                self.assertEqual(v1_disk["cycle"]["refinement"]["strategy"], "red_green_current")
             donor_u2 = float(base["coarse_donor"]["causal_cutoff"]["expected_from_recorded"]["u2_mm"])
             projected_end = donor_u2 + 30 * float(base["cycle"]["u2_advance_mm"])
             self.assertGreaterEqual(projected_end, spec["recorded_final_u2"])
