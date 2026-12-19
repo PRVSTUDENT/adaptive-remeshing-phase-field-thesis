@@ -83,7 +83,7 @@ The validated response returned `APPROVE / CONTINUE` and directed: `qdel affecte
 
 - **qdel**: `1430390` and `1430392` were terminated by `qdel` (`qstat -xf` comment "terminated by pr21vyci@mlogin01.cluster"). `1430388` had already finished naturally `F Exit137` at `00:26:10` (`mem 16777216kb` = OOM during coarse donor). Other-lane jobs untouched.
 - **Harvest**: guarded `harvest_autodrv_run.py` produced:
-  - `case1_real_v5` (1430390): 58 files, 15 per-cycle attempt images; 13 accepted cycles before qdel; history confirms non-monotonic path (`cycle05_att02_h1` target 0.003898 after cycle4 at 0.007496).
+  - `case1_real_v5` (1430390): 58 files, 15 per-cycle attempt images plus 2x2 composite `figures/cycle_mesh_damage/NEGATIVE_DEFECT_V5_composite_cycles01_05h1_10_13_mesh_damage.png`; 13 accepted cycles before qdel; history confirms non-monotonic path (`cycle05_att02_h1` target 0.003898 after cycle4 at 0.007496).
   - `case4_real_v5` (1430392): 22 files, 3 per-cycle attempt images; 2 accepted cycles before qdel; all holes untouched.
   - `case3_real_v3_mq36` (1430388): 13 files, 0 per-cycle images, 0 accepted cycles (OOM during coarse donor).
 - **Monotonic-u2 gate added**: `autonomous_driver_abaqus._step2_u2_diagnostics` summarizes Step-2 RP U2 diagnostics; `measure_attempt` records `u2_step2_first_mm`, `u2_step2_min_mm`, `u2_step2_drop_mm`, `u2_step2_monotonic`; `evaluate_gate` rejects `STEP2_U2_NON_MONOTONIC`, `STEP2_U2_DROP_*MM`, and `U2_END_*_BELOW_DONOR_*` without changing existing 5% / 0-healing / hole gates. Regression test `test_08_monotonic_u2_gate_and_step2_diagnostics`.
