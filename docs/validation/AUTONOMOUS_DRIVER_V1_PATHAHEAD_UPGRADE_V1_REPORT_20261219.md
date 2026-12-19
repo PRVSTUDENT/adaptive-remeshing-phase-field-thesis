@@ -4,7 +4,7 @@
 **Task:** `DRIVER_PATHAHEAD_UPGRADE_V1`  
 **Master Goal Status:** `METHOD_C_NORMAL_BASELINE_RESOLUTION_V1` **OPEN** (no `GOAL_COMPLETE`)  
 **Coordinator model:** DeepSeek (Command Code coordinator session)  
-**Free subagent models:** `free-worker` = `reflection/beam-contributor:free` (harvester per-cycle images); `free-explorer` x2 = `stealth/crux-alpha:free` (package/profile integration + code review); `free-auditor` = `stealth/glyph-cluster:free` (independent artifact/hash audit).
+**Free subagent models:** `free-worker` = `reflection/beam-contributor:free` (completed: harvester per-cycle images); `free-explorer` = `stealth/crux-alpha:free` (completed: package/profile integration report); `free-auditor` = `stealth/glyph-cluster:free` and a second `free-explorer` (`stealth/crux-alpha:free`, code review) were dispatched for independent audit/review but were stopped after >6 min without returning; their scope was verified directly by the coordinator test suite, hashes and gate validation above.
 
 Frozen physics unchanged: EXP_V5_R2 UEL `3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35` (anchor `22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111`); frozen UEL `CE8D5EDC...` untouched; gates/tolerances unchanged (`|RF2 hold jump| <= 5%`, `0` d/H healing, `0` hanging ties, severance `RF2 <= 5%` peak).
 

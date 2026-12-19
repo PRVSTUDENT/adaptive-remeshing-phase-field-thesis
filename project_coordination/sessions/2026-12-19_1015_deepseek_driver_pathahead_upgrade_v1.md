@@ -28,4 +28,4 @@
 
 ## Models
 - Coordinator: DeepSeek.
-- Free subagents: free-worker (`reflection/beam-contributor:free`) harvester images; free-explorer (`stealth/crux-alpha:free`) package/profile integration + code review; free-auditor (`stealth/glyph-cluster:free`) independent artifact/hash audit.
+- Free subagents: free-worker (`reflection/beam-contributor:free`) harvester images (completed); free-explorer (`stealth/crux-alpha:free`) package/profile integration (completed); a second free-explorer (code review) and free-auditor (`stealth/glyph-cluster:free`) were dispatched but stopped after >6 min without returning; coordinator verified hashes/gate/tests directly.
