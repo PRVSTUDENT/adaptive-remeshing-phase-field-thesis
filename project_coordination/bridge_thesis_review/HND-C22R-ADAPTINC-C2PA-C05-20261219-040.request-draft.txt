@@ -1,0 +1,434 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-C2PA-C05-20261219-040",
+    "task_id": "CASE2_PATHAHEAD_RERUN_V1",
+    "title": "Case 2 path-ahead Method C C05_R0 cycle evidence: mesh-only + damage contour + metrics (commit-pinned)",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "commit_sha": "f0e8419bb37933a6c5dac695b8f5f76b60a2567c",
+    "model_used": "DeepSeek V4.1 Flash (coordinator, sole writer); subagents: stealth/crux-alpha:free (free-explorer x2), stealth/glyph-cluster:free (free-auditor x2)",
+    "prior_review_reconciled": "HND-C22R-ADAPTINC-C2PA-C04-20261219-039 (APPROVE / CONTINUE)",
+    "research_contract": {
+        "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+        "method": "METHOD_C",
+        "operation": "method_c_complex_models_sequential",
+        "numerical_uncertainty": "C05_R0: Abaqus Stage-2 exit_status=0, sta_completed=True; hold-end RF2 jump -1.5362% (gate +/-5%), E_el -1.4244%, E_fr 22.0267%, healing d/h 0/0; path-ahead gate trigger frames audited every increment ; accepted chain never exits refined zone=True; held-out tail frames after cutoff=13; normal 1430228 benchmark remains pending; campaign peak vs Normal/Method A provisional.",
+        "expected_numerical_result": "Cycle 5: 23937 el (10357 Q4 + 13580 T3, 0 ties); cutoff Step 2 Inc 27 (u2=0.0057525 mm, RF2=0.5589517 kN, max_d=1.0); trigger={'step': 2, 'inc': 27, 'u2_mm': 0.0057525, 'boundary_trigger': False, 'lookahead_h_trigger': True, 'annulus_trigger': False, 'tip_xy': [0.5307261, 0.5067761], 'tip_to_coarse_edge_mm': 0.0277959, 'max_h_over_l0_lookahead_intact': 0.50938}; accepted chain max h/l0 lookahead=0.50938; campaign peak 0.59529123 kN (1430378.mmaster02); severed(5% peak)=False.",
+        "indicator_type": "METHOD_C_COMBINED_DRIVER",
+        "indicator_role": "METHOD_C_DRIVER",
+        "causal_evidence_status": "VERIFIED",
+        "causal_evidence": {
+            "donor_sha256": "4C3AAB59439470089C1F16A684910A02529F3527BAD3179662676B2C7A92E662",
+            "donor_step": "donor 1430409.mmaster02 step 2 inc 27 (causal cutoff)",
+            "indicator_frame_range": "cycle frames step1..step2 up to cutoff Step 2 Inc 27",
+            "held_out_later_solution": "frames after cutoff discarded held-out, not used in transfer/remesh",
+            "uses_future_frames": false,
+            "remesh_time": 1.0,
+            "maximum_indicator_time": 1.0
+        }
+    },
+    "governance_status": {
+        "new_hpc_submissions": 2,
+        "active_cluster_jobs_own": 0,
+        "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+        "master_goal_status": "OPEN"
+    },
+    "cycle_summary": {
+        "cycle": 5,
+        "label": "C05_R0",
+        "pbs_job_id": "1430409.mmaster02",
+        "dc_pbs_job_id": "1430408.mmaster02",
+        "mesh": {
+            "elems": 23937,
+            "q4": 10357,
+            "t3": 13580,
+            "nodes": 17420,
+            "hanging_ties": 0,
+            "hole_checks": [
+                {
+                    "cx": 0.65,
+                    "cy": 0.65,
+                    "r": 0.1,
+                    "min_node_r_mm": 0.09999996871853645,
+                    "untouched": true
+                }
+            ]
+        },
+        "u2_start_mm": 0.005415,
+        "u2_end_mm": 0.005915,
+        "hold": {
+            "rf2_transfer_inc1_jump_pct": -0.1672,
+            "rf2_hold_end_jump_pct": -1.5362,
+            "e_el_hold_end_jump_pct": -1.4244,
+            "e_fr_hold_end_jump_pct": 22.0267,
+            "healing_d_count": 0,
+            "healing_h_count": 0,
+            "min_dd": -9.313225746154785e-10,
+            "min_dh": 0.0,
+            "rollback_gate_breach": false,
+            "n_frames": 10
+        },
+        "advance": {
+            "n_frames": 40,
+            "rf2_end_kN": 0.55712642,
+            "e_el_end_kNmm": 0.0016451866068451703,
+            "e_fr_end_kNmm": 0.00020369270048412635,
+            "max_d_end": 1.0
+        },
+        "cycle_peak_rf2_kN": 0.56218629,
+        "path_ahead_gate_audit": {
+            "n_frames_audited": 50,
+            "hold_trigger_frame_count": 0,
+            "advance_trigger_frame_count": 14,
+            "first_trigger_frame": {
+                "step": 2,
+                "inc": 27,
+                "u2_mm": 0.0057525,
+                "boundary_trigger": false,
+                "lookahead_h_trigger": true,
+                "annulus_trigger": false,
+                "tip_xy": [
+                    0.5307261,
+                    0.5067761
+                ],
+                "tip_to_coarse_edge_mm": 0.0277959,
+                "max_h_over_l0_lookahead_intact": 0.50938
+            },
+            "cutoff_reason": "first_hard_gate_trigger_frame_still_inside_refined_zone",
+            "cutoff_frame": {
+                "step": 2,
+                "inc": 27,
+                "u2_mm": 0.0057525,
+                "rf2_kN": 0.5589517,
+                "max_d_nodal": 1.0,
+                "tip_xy": [
+                    0.5307261,
+                    0.5067761
+                ],
+                "tip_to_coarse_edge_mm": 0.0277959,
+                "max_h_over_l0_lookahead_intact": 0.50938,
+                "gate_trigger": true,
+                "annulus_active": false,
+                "tip_to_hole_rim_mm": 0.086385
+            },
+            "cutoff_energies": {
+                "step": 2,
+                "inc": 27,
+                "u2_mm": 0.0057525,
+                "rf2_kN": 0.5589517,
+                "e_elastic_kNmm": 0.0016030021372025203,
+                "e_fracture_kNmm": 0.00016437268863016597,
+                "max_d_nodal": 1.0,
+                "max_sdv1": 0.9992333054542542
+            },
+            "accepted_chain_frames": 37,
+            "held_out_tail_frames": 13,
+            "crack_exited_refined_zone_in_accepted_chain": false,
+            "n_accepted_frames_with_tip_edge_distance_le_0": 0,
+            "accepted_chain_min_tip_to_coarse_edge_mm": 0.0277959,
+            "accepted_chain_max_h_over_l0_lookahead_intact": 0.50938,
+            "accepted_chain_max_h_over_l0_within_hard_gate": false,
+            "refined_zone_always_inside_for_accepted_chain": true
+        },
+        "tip_at_cutoff": {
+            "tip_xy_mm": [
+                0.53072609008,
+                0.50677607581
+            ],
+            "tip_closest_hole_xy_mm": [
+                0.52864590567,
+                0.51000858285
+            ],
+            "n_nodes_ge_0.5": 209,
+            "tip_to_hole_rim_mm": 0.086385,
+            "tip_source": "d>=0.50"
+        },
+        "sta_completed_successfully": true,
+        "exit_status": 0,
+        "pbs_walltime": "00:17:29",
+        "pbs_cput": "00:17:12",
+        "campaign": {
+            "peak_rf2_kN": 0.59529123,
+            "peak_label": "1430378.mmaster02",
+            "cycles": [
+                {
+                    "cycle": 1,
+                    "label": "C01_R0",
+                    "pbs_job_id": "1430389.mmaster02",
+                    "dc_pbs_job_id": "1430384.mmaster02",
+                    "elems": 16128,
+                    "q4": 8951,
+                    "t3": 7177,
+                    "u2_start_mm": 0.004415,
+                    "u2_end_mm": 0.004515,
+                    "cutoff_step": 2,
+                    "cutoff_inc": 20,
+                    "cutoff_u2_mm": 0.004515,
+                    "cutoff_rf2_kN": 0.48765763,
+                    "cutoff_max_d": 0.35102192,
+                    "cutoff_tip_xy": [
+                        0.5,
+                        0.5
+                    ],
+                    "cutoff_tip_to_coarse_edge_mm": 0.0467046,
+                    "cycle_peak_rf2_kN": 0.48765763,
+                    "rf2_hold_end_jump_pct": -0.6517,
+                    "e_el_hold_end_jump_pct": -0.5488,
+                    "e_fr_hold_end_jump_pct": 10.7477,
+                    "healing_d": 0,
+                    "healing_h": 0,
+                    "rollback_gate_breach": false,
+                    "gate_trigger_count": 0,
+                    "accepted_chain_never_exits_refined_zone": true,
+                    "refined_zone_always_inside_for_accepted_chain": true,
+                    "refined_zone_h_gate_ok_accepted": true,
+                    "tip_at_cutoff_xy": [
+                        0.5,
+                        0.5
+                    ],
+                    "tip_to_hole_rim_mm": 0.112132,
+                    "n_nodes_ge_0.5": 0,
+                    "sta_completed_successfully": true,
+                    "exit_status": 0,
+                    "pbs_walltime": "00:07:02",
+                    "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_pa_c01_u004515_entryq/solve/PK_C2_PA_C01_U004515.inp",
+                    "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\c2_pa_v1_ev\\ev_1430389"
+                },
+                {
+                    "cycle": 2,
+                    "label": "C02_R0",
+                    "pbs_job_id": "1430393.mmaster02",
+                    "dc_pbs_job_id": "1430391.mmaster02",
+                    "elems": 18097,
+                    "q4": 9864,
+                    "t3": 8233,
+                    "u2_start_mm": 0.004515,
+                    "u2_end_mm": 0.004715,
+                    "cutoff_step": 2,
+                    "cutoff_inc": 30,
+                    "cutoff_u2_mm": 0.004715,
+                    "cutoff_rf2_kN": 0.50642298,
+                    "cutoff_max_d": 0.40170372,
+                    "cutoff_tip_xy": [
+                        0.5,
+                        0.5
+                    ],
+                    "cutoff_tip_to_coarse_edge_mm": 0.0467046,
+                    "cycle_peak_rf2_kN": 0.50642298,
+                    "rf2_hold_end_jump_pct": -0.1722,
+                    "e_el_hold_end_jump_pct": -0.1622,
+                    "e_fr_hold_end_jump_pct": 2.2419,
+                    "healing_d": 0,
+                    "healing_h": 0,
+                    "rollback_gate_breach": false,
+                    "gate_trigger_count": 0,
+                    "accepted_chain_never_exits_refined_zone": true,
+                    "refined_zone_always_inside_for_accepted_chain": true,
+                    "refined_zone_h_gate_ok_accepted": true,
+                    "tip_at_cutoff_xy": [
+                        0.5,
+                        0.5
+                    ],
+                    "tip_to_hole_rim_mm": 0.112132,
+                    "n_nodes_ge_0.5": 0,
+                    "sta_completed_successfully": true,
+                    "exit_status": 0,
+                    "pbs_walltime": "00:05:39",
+                    "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_pa_c02_u004715_entryq/solve/PK_C2_PA_C02_U004715.inp",
+                    "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\c2_pa_v1_ev\\ev_1430393"
+                },
+                {
+                    "cycle": 3,
+                    "label": "C03_R0",
+                    "pbs_job_id": "1430402.mmaster02",
+                    "dc_pbs_job_id": "1430401.mmaster02",
+                    "elems": 19841,
+                    "q4": 10198,
+                    "t3": 9643,
+                    "u2_start_mm": 0.004715,
+                    "u2_end_mm": 0.005015,
+                    "cutoff_step": 2,
+                    "cutoff_inc": 30,
+                    "cutoff_u2_mm": 0.005015,
+                    "cutoff_rf2_kN": 0.53429095,
+                    "cutoff_max_d": 0.5031548,
+                    "cutoff_tip_xy": [
+                        0.5,
+                        0.5
+                    ],
+                    "cutoff_tip_to_coarse_edge_mm": 0.0467046,
+                    "cycle_peak_rf2_kN": 0.53429095,
+                    "rf2_hold_end_jump_pct": -0.0924,
+                    "e_el_hold_end_jump_pct": -0.0769,
+                    "e_fr_hold_end_jump_pct": 2.1838,
+                    "healing_d": 0,
+                    "healing_h": 0,
+                    "rollback_gate_breach": false,
+                    "gate_trigger_count": 0,
+                    "accepted_chain_never_exits_refined_zone": true,
+                    "refined_zone_always_inside_for_accepted_chain": true,
+                    "refined_zone_h_gate_ok_accepted": true,
+                    "tip_at_cutoff_xy": [
+                        0.5,
+                        0.5
+                    ],
+                    "tip_to_hole_rim_mm": 0.112132,
+                    "n_nodes_ge_0.5": 1,
+                    "sta_completed_successfully": true,
+                    "exit_status": 0,
+                    "pbs_walltime": "00:04:42",
+                    "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_pa_c03_u005015_entryq/solve/PK_C2_PA_C03_U005015.inp",
+                    "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\c2_pa_v1_ev\\ev_1430402"
+                },
+                {
+                    "cycle": 4,
+                    "label": "C04_R0",
+                    "pbs_job_id": "1430407.mmaster02",
+                    "dc_pbs_job_id": "1430403.mmaster02",
+                    "elems": 21337,
+                    "q4": 10180,
+                    "t3": 11157,
+                    "u2_start_mm": 0.005015,
+                    "u2_end_mm": 0.005415,
+                    "cutoff_step": 2,
+                    "cutoff_inc": 40,
+                    "cutoff_u2_mm": 0.005415,
+                    "cutoff_rf2_kN": 0.56312783,
+                    "cutoff_max_d": 0.93970426,
+                    "cutoff_tip_xy": [
+                        0.5092722,
+                        0.5020866
+                    ],
+                    "cutoff_tip_to_coarse_edge_mm": 0.0381931,
+                    "cycle_peak_rf2_kN": 0.56312783,
+                    "rf2_hold_end_jump_pct": -0.2256,
+                    "e_el_hold_end_jump_pct": -0.2055,
+                    "e_fr_hold_end_jump_pct": 5.5484,
+                    "healing_d": 0,
+                    "healing_h": 0,
+                    "rollback_gate_breach": false,
+                    "gate_trigger_count": 0,
+                    "accepted_chain_never_exits_refined_zone": true,
+                    "refined_zone_always_inside_for_accepted_chain": true,
+                    "refined_zone_h_gate_ok_accepted": true,
+                    "tip_at_cutoff_xy": [
+                        0.50927220285,
+                        0.50208655
+                    ],
+                    "tip_to_hole_rim_mm": 0.1041634,
+                    "n_nodes_ge_0.5": 56,
+                    "sta_completed_successfully": true,
+                    "exit_status": 0,
+                    "pbs_walltime": "00:11:35",
+                    "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_pa_c04_u005415_entryq/solve/PK_C2_PA_C04_U005415.inp",
+                    "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\c2_pa_v1_ev\\ev_1430407"
+                },
+                {
+                    "cycle": 5,
+                    "label": "C05_R0",
+                    "pbs_job_id": "1430409.mmaster02",
+                    "dc_pbs_job_id": "1430408.mmaster02",
+                    "elems": 23937,
+                    "q4": 10357,
+                    "t3": 13580,
+                    "u2_start_mm": 0.005415,
+                    "u2_end_mm": 0.005915,
+                    "cutoff_step": 2,
+                    "cutoff_inc": 27,
+                    "cutoff_u2_mm": 0.0057525,
+                    "cutoff_rf2_kN": 0.5589517,
+                    "cutoff_max_d": 1.0,
+                    "cutoff_tip_xy": [
+                        0.5307261,
+                        0.5067761
+                    ],
+                    "cutoff_tip_to_coarse_edge_mm": 0.0277959,
+                    "cycle_peak_rf2_kN": 0.56218629,
+                    "rf2_hold_end_jump_pct": -1.5362,
+                    "e_el_hold_end_jump_pct": -1.4244,
+                    "e_fr_hold_end_jump_pct": 22.0267,
+                    "healing_d": 0,
+                    "healing_h": 0,
+                    "rollback_gate_breach": false,
+                    "gate_trigger_count": 14,
+                    "accepted_chain_never_exits_refined_zone": true,
+                    "refined_zone_always_inside_for_accepted_chain": true,
+                    "refined_zone_h_gate_ok_accepted": false,
+                    "tip_at_cutoff_xy": [
+                        0.53072609008,
+                        0.50677607581
+                    ],
+                    "tip_to_hole_rim_mm": 0.086385,
+                    "n_nodes_ge_0.5": 209,
+                    "sta_completed_successfully": true,
+                    "exit_status": 0,
+                    "pbs_walltime": "00:17:29",
+                    "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_pa_c05_u005915_entryq/solve/PK_C2_PA_C05_U005915.inp",
+                    "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\c2_pa_v1_ev\\ev_1430409"
+                }
+            ],
+            "severed_5pct_of_peak": false,
+            "severed_5pct_of_method_a": false,
+            "reference_peaks": {
+                "normal_partial_1429992_kN": 0.54471624,
+                "normal_1430228_kN": null,
+                "method_a_1430215_kN": 0.60830435
+            }
+        }
+    },
+    "image_manifest": [
+        {
+            "case_id": "C05_R0 mesh-only (black/white Q4+T3 edges, full domain + notch-tip zoom)",
+            "state_or_load": "Step 2 Inc 27, u2=0.0057525 mm, RF2=0.5589517 kN; max_d_nodal=1.0",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c05_mesh.png",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f0e8419bb37933a6c5dac695b8f5f76b60a2567c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c05_mesh.png",
+            "commit": "f0e8419bb37933a6c5dac695b8f5f76b60a2567c",
+            "source_mesh_revision": "f0e8419bb37933a6c5dac695b8f5f76b60a2567c",
+            "sha256": "E5E6EA0610E70A147AA47710F038A5E74D552E643A0325196160621D6F5936AE"
+        },
+        {
+            "case_id": "C05_R0 mesh-only PDF",
+            "state_or_load": "Step 2 Inc 27, u2=0.0057525 mm, RF2=0.5589517 kN; max_d_nodal=1.0",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c05_mesh.pdf",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f0e8419bb37933a6c5dac695b8f5f76b60a2567c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c05_mesh.pdf",
+            "commit": "f0e8419bb37933a6c5dac695b8f5f76b60a2567c",
+            "source_mesh_revision": "f0e8419bb37933a6c5dac695b8f5f76b60a2567c",
+            "sha256": "A5FC0BEB13012AD070D0987F3051B6BAF4ABBF41101E56C48A885996CAA78313"
+        },
+        {
+            "case_id": "C05_R0 authentic ODB SDV1 damage contour (full domain + zoom)",
+            "state_or_load": "Step 2 Inc 27, u2=0.0057525 mm, RF2=0.5589517 kN; max_d_nodal=1.0",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c05_damage.png",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f0e8419bb37933a6c5dac695b8f5f76b60a2567c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c05_damage.png",
+            "commit": "f0e8419bb37933a6c5dac695b8f5f76b60a2567c",
+            "source_mesh_revision": "f0e8419bb37933a6c5dac695b8f5f76b60a2567c",
+            "sha256": "F2801A4FD1AFD646C1B43DC872D964197E5449A7708CC5F1D8862123553BFF52"
+        },
+        {
+            "case_id": "C05_R0 damage contour PDF",
+            "state_or_load": "Step 2 Inc 27, u2=0.0057525 mm, RF2=0.5589517 kN; max_d_nodal=1.0",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c05_damage.pdf",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f0e8419bb37933a6c5dac695b8f5f76b60a2567c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c05_damage.pdf",
+            "commit": "f0e8419bb37933a6c5dac695b8f5f76b60a2567c",
+            "source_mesh_revision": "f0e8419bb37933a6c5dac695b8f5f76b60a2567c",
+            "sha256": "C5F90917305E5F5096020C06EAE0C0551671E0973784BC6ED1FC16C83A0EF430"
+        }
+    ],
+    "evidence_urls": {
+        "cycle_metrics": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f0e8419bb37933a6c5dac695b8f5f76b60a2567c/results/validation/adaptive_increment_controller_v1/C2_PA_C05_CYCLE_METRICS.json",
+        "campaign_state": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f0e8419bb37933a6c5dac695b8f5f76b60a2567c/results/validation/adaptive_increment_controller_v1/C2_PA_V1_CAMPAIGN_STATE.json",
+        "donor_analysis": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f0e8419bb37933a6c5dac695b8f5f76b60a2567c/results/validation/adaptive_increment_controller_v1/C2_PA_D0_DONOR_ANALYSIS.json",
+        "gate_module": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f0e8419bb37933a6c5dac695b8f5f76b60a2567c/results/validation/adaptive_increment_controller_v1/path_ahead_gate.py",
+        "cycle_builder": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f0e8419bb37933a6c5dac695b8f5f76b60a2567c/results/validation/adaptive_increment_controller_v1/build_c2_pa_v1_cycle_package.py",
+        "measure_module": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f0e8419bb37933a6c5dac695b8f5f76b60a2567c/results/validation/adaptive_increment_controller_v1/measure_c2_pa_cycle.py"
+    },
+    "requested_review": {
+        "decision_type_A_permission": "No new permission requested; CASE2_PATHAHEAD_RERUN_V1 owner directive authorizes per-cycle guarded execution (entryq/shortq, 1 CPU serial, 16 GB, <=4 h/job).",
+        "decision_type_B_scientific_acceptance": "Inspect commit-pinned C05_R0 mesh-only and damage-contour figures and corroborate with metrics: path-ahead gate checked every increment, cutoff/trigger frame, hold RF2/energy continuity, no healing, accepted chain refined-zone containment.",
+        "decision_type_C_overall_goal": "Master goal remains OPEN; continue to next cycle after review (no GOAL_COMPLETE).",
+        "question": "Please inspect the commit-pinned C05_R0 images and metrics at f0e8419bb37933a6c5dac695b8f5f76b60a2567c and confirm/correct continuation. If APPROVE, next cycle should use the cutoff frame as causal donor; note held-out frames after cutoff and the pending Normal 1430228 comparison. Reply with INDEPENDENT_STRUCTURED_REVIEW_V1 JSON including decision/action/review_summary/master_goal_status and a next_operation research_contract.",
+        "model_used": "DeepSeek V4.1 Flash (coordinator, sole writer); subagents: stealth/crux-alpha:free (free-explorer x2), stealth/glyph-cluster:free (free-auditor x2)"
+    }
+}
