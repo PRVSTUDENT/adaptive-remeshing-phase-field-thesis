@@ -1,0 +1,67 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-AUTODRV-V6-TERMINAL-20261219-001",
+
+  "task_id": "AUTODRV_V5_COSINE_AMPLITUDE_DEFECT_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "review_summary": "Cosine fix verified monotonic. Rollback step-back below donor is bug: half advance must start at donor end u2, target donor+advance/2^h. Case3 OOM reproducible.",
+
+  "evidence": ["commit ed8f4fb2"],
+
+  "gaps": ["severance pending"],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Fix rollback donor step-back (never below accepted u2), regression tests, submit V7 Case1/4 shortq; Case3 request 64GB mediumq or reduce receiver memory, submit. Per-cycle images, bridge handoff. Report models. Master OPEN.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "method_c_complex_models_sequential",
+
+    "numerical_uncertainty": "V7 severance unverified",
+
+    "expected_numerical_result": "V7 severance monotonic",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING",
+
+    "causal_evidence": {
+
+      "donor_sha256": "5F02607286BD93F8FEC077D4D2EB6EC5BB96899259F8A221F1FCCFA50DB12581",
+
+      "donor_step": "V6 report",
+
+      "indicator_frame_range": "planned",
+
+      "held_out_later_solution": "terminal pending",
+
+      "uses_future_frames": false,
+
+      "remesh_time": 1.0,
+
+      "maximum_indicator_time": 1.0
+
+    }
+
+  }
+
+}
