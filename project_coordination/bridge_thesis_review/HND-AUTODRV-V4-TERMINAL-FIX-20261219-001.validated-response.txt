@@ -1,0 +1,67 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-AUTODRV-V4-TERMINAL-FIX-20261219-001",
+
+  "task_id": "AUTODRV_V4_TERMINAL_FIX_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "review_summary": "Root cause accepted: fully constrained node omitted from DAT. Fix sound, V5 1430390 submitted. Case4 pre-fix will fail same way; Case3 shortq OOM noted, mediumq running.",
+
+  "evidence": ["commit 9c130be05", "tests 17/17", "V5 manifest 0E8F034D"],
+
+  "gaps": ["V5 severance pending", "Case3 memory risk"],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Monitor V5 1430390, Case4 1430382, Case3 MQ36 1430388 to terminal; on Case4 terminal submit corrected Case4 V5 with same fix; harvest per-cycle images; bridge handoff. No duplicates. Report models. Master OPEN.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "method_c_complex_models_sequential",
+
+    "numerical_uncertainty": "V5 severance and Case3 memory unverified",
+
+    "expected_numerical_result": "Terminal harvests with per-cycle images",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING",
+
+    "causal_evidence": {
+
+      "donor_sha256": "0E8F034D34B2C113EBDF60D89B34A6364079179F196ACC572D8866EF63340497",
+
+      "donor_step": "V5 manifest",
+
+      "indicator_frame_range": "planned",
+
+      "held_out_later_solution": "terminal pending",
+
+      "uses_future_frames": false,
+
+      "remesh_time": 1.0,
+
+      "maximum_indicator_time": 1.0
+
+    }
+
+  }
+
+}
