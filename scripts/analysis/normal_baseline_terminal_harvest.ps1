@@ -6,7 +6,7 @@ param([Parameter(Mandatory=$true)][ValidateSet(2,3,4)][int]$Case,
 $ErrorActionPreference='Stop'
 Set-Location ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..')))
 $manifests=@{
- 2='models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_candidates_refined/case2_correction/solve/M1_PK_NORM_R3_CASE2R2_EQ_MANIFEST.json';
+ 2='models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_36h/case2/solve/M1_PK_NORM_R3_CASE2R2_36H_EQ_MANIFEST.json';
  3='models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_36h/case3/solve/M1_PK_NORM_R3_CASE3_36H_EQ_MANIFEST.json';
  4='models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_36h/case4/solve/M1_PK_NORM_R3_CASE4_36H_EQ_MANIFEST.json'
 }
@@ -36,7 +36,7 @@ foreach($item in $files){
 $hashes=@{};Get-ChildItem -LiteralPath $ev -File | ForEach-Object {$hashes[$_.Name]=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}
 $summary=[ordered]@{job=$PbsId;case=$Case;state=$scheduler.job_state;exit_status=$scheduler.Exit_status;queue=$scheduler.queue;
  walltime=$scheduler.resources_used.walltime;cpu=$scheduler.resources_used.cput;missing=$missing;source_hashes=$hashes;damage_path='MISSING';
- uel='EXP_V5_R3 capacity-only from R2 plus authorized source anchors; parity passed';model_used='Codex GPT-6 (exact variant not exposed)';master_goal_status='OPEN'}
+ uel='EXP_V5_R3 capacity-only from R2 plus authorized source anchors; parity passed';model_used='Antigravity (Gemini)';master_goal_status='OPEN'}
 $result="project_coordination/NORMAL_BASELINES_R3_CASE${Case}_${number}_TERMINAL_20261218.json"
 [IO.File]::WriteAllText((Join-Path (Get-Location) $result),($summary|ConvertTo-Json -Depth 10),[Text.UTF8Encoding]::new($false))
 if((Test-Path "$ev/solver.dat") -and (Test-Path "$ev/solver.sta")){

@@ -30,7 +30,7 @@ Get-ChildItem -LiteralPath $ev -File | ForEach-Object {$hashes[$_.Name]=(Get-Fil
 $summary=[ordered]@{job=$PbsId;case=$Case;state=$scheduler.job_state;exit_status=$scheduler.Exit_status;queue=$scheduler.queue;
  walltime=$scheduler.resources_used.walltime;cpu=$scheduler.resources_used.cput;missing=$missing;source_hashes=$hashes;
  damage_path='MISSING';uel='EXP_V5_R3 capacity-only from R2 plus authorized source anchors; parity passed';
- model_used='Codex GPT-6 (exact variant not exposed)';master_goal_status='OPEN'}
+ model_used='Antigravity (Gemini)';master_goal_status='OPEN'}
 $result="project_coordination/NORMAL_BASELINES_METHOD_A_C${Case}_${number}_TERMINAL_20261218.json"
 [IO.File]::WriteAllText((Join-Path (Get-Location) $result),($summary|ConvertTo-Json -Depth 10),[Text.UTF8Encoding]::new($false))
 if((Test-Path "$ev/solver.dat") -and (Test-Path "$ev/solver.sta")){

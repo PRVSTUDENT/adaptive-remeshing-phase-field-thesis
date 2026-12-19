@@ -1,0 +1,112 @@
+{
+  "purpose": "Consolidated damage topology for all terminal runs extracted with local Abaqus 2023 Python from hash-verified ODBs through 19 December 2026.",
+  "tool": "scripts/analysis/normal_baseline_odb_components.py and normal_baseline_boundary_contacts.py",
+  "method": "element-average SDV1 >= 0.5 in the visualization layer, adjacency by shared edge, then node contact against the deck boundary loops",
+  "entries": {
+    "normal_case1_1430160": {
+      "status": "complete_severed",
+      "odb_sha256": "36CC37D85C37149F61628F2C2FA8E1DAD7E829265C0846FC159AD55FEB1A05E5",
+      "odb_bytes": 541783960,
+      "deck_sha256": "93738FA42643726BAE6451CF26B03D8B8ADED677F599041324B174B178290890",
+      "frame": "Step-2 frame index 25, increment 500",
+      "max_element_mean_damage": 1.0,
+      "damaged_elements": 2101,
+      "component_count": 1,
+      "component_nodes": 2145,
+      "boundary_contacts": [
+        {"loop": "outer_or_notch_boundary", "component": 0, "shared_nodes": 31}
+      ],
+      "interpretation": "One connected damage band rooted at the initial notch; severance rests primarily on RF2 dropping to 0.25% of peak.",
+      "damage_json_sha256": "7CD1223D3821F18C09E7D580C480A87EDF0877413271FFD180E15B74F331F64C",
+      "contacts_json_sha256": "ED26969ECEBE9F0AFF42D81C3A4960DD50928CC8B6280BB7459F8B5023E84DAD"
+    },
+    "method_a_case1_1430211": {
+      "status": "complete_severed",
+      "odb_sha256": "2A26DAF44391B7721EE142FFC08373C2E6B83498280D5F16827D31C7E30B4691",
+      "odb_bytes": 581179844,
+      "deck_sha256": "38F881C00136C0662B9FCAD840B44D22A2C1EBFAE6D715EABCFDD41310A794C7",
+      "frame": "Step-2 frame index 25, increment 500",
+      "max_element_mean_damage": 1.0,
+      "damaged_elements": 934,
+      "component_count": 1,
+      "boundary_contacts": [
+        {"loop": "outer_or_notch_boundary", "component": 0, "shared_nodes": 18}
+      ],
+      "interpretation": "Single notch-rooted damage band on the 20,193-element F1852 mesh; severance rests primarily on RF2 dropping to 0.48% of peak.",
+      "damage_json_sha256": "D4A49A39CAA10FE265BF6950EAA16E1132D1E43C159F2C8EB121E44D2B0FE1A9",
+      "contacts_json_sha256": "39F518F8096DF01E40C8BEEF4B60919C179ED366AD1E36E2AF939552E15D90C9"
+    },
+    "method_a_case2_1430215": {
+      "status": "complete_severed",
+      "odb_sha256": "CD64257AE4486BA3CC17BAB9B7F3A346EA65547D979FFE852ED546173047155F",
+      "odb_bytes": 399918192,
+      "deck_sha256": "EC995BCB670C3DB2CBE9CA7DEA8E7EB8877CCB7984BECEB79D96FF4C14071D4E",
+      "frame": "Step-2 frame index 25, increment 500",
+      "max_element_mean_damage": 1.0,
+      "damaged_elements": 1500,
+      "component_count": 2,
+      "boundary_contacts": [
+        {"loop": "outer_or_notch_boundary", "component": 0, "shared_nodes": 20},
+        {"loop": "outer_or_notch_boundary", "component": 1, "shared_nodes": 4},
+        {"loop": "hole_boundary", "component": 0, "shared_nodes": 10},
+        {"loop": "hole_boundary", "component": 1, "shared_nodes": 9}
+      ],
+      "interpretation": "Both thresholded components touch the notch loop and circular hole boundary, spanning notch to hole; severance rests primarily on RF2 dropping to 0.12% of peak.",
+      "damage_json_sha256": "D038034221CFE7728E7FE5AC3D1FC8825567C8D49610346A2052E1959EBC9851",
+      "contacts_json_sha256": "ECD3135ACAB1797F7678AC2EE99931D22EDEA1AAAB375505494E64F849FF66C2"
+    },
+    "method_a_case3_1430217": {
+      "status": "incomplete_wall_limited_not_severed",
+      "odb_sha256": "058A70E8880A4368ACAA893F67417F4D322ABD98E3ADBEDBADB4D87B95A8AB6F",
+      "odb_bytes": 1847590912,
+      "deck_sha256": "09CF66658387B9F3EB10B99BF36FC3F0EDE476E2BF8B7187A9F017E53ECFA1A3",
+      "frame": "Step-2 frame index 51, increment 1020 (12 increments before last accepted 1032 prior to 11h55m watchdog)",
+      "max_element_mean_damage": 1.0,
+      "damaged_elements": 1682,
+      "component_count": 2,
+      "boundary_contacts": [
+        {"loop": "outer_or_notch_boundary", "component": 0, "shared_nodes": 3},
+        {"loop": "hole_boundary_central_r10", "component": 0, "shared_nodes": 4},
+        {"loop": "hole_boundary_lower_pin_r5", "component": 1, "shared_nodes": 160}
+      ],
+      "interpretation": "Component 0 (1,193 elements, x=[9.97, 36.60], y=[60.87, 70.48] mm) bridges the notch boundary to the central hole (36.5, 51, r=10); Component 1 (489 elements) surrounds the lower pin hole (20, 20, r=5). Run was wall-limited at 18.56% peak RF2 (not severed).",
+      "damage_json_sha256": "B9E6E346D2B1D885E997030D80CD1CCCAA81FE240DC03DD868270FFC61234568",
+      "contacts_json_sha256": "C00297F41BC2885F573C86E53FA2D751DE463D8D4DC5038AE3E25182E805C184"
+    },
+    "method_a_case4_1430218": {
+      "status": "complete_severed",
+      "odb_sha256": "E1C8D70996DDCC9A2243971BFFF1B68A8214CFD0FF8B38C1479A9040EBC75829",
+      "odb_bytes": 1290602908,
+      "deck_sha256": "31E2A5A693AFB3BEBBDCCDD1CE9FEB30840BDE6E070E0BB58A2C3893CF3D0BB9",
+      "frame": "Step-2 frame index 103, increment 2043 (exact final accepted increment)",
+      "max_element_mean_damage": 1.0,
+      "damaged_elements": 1392,
+      "component_count": 6,
+      "boundary_contacts": [
+        {"loop": "outer_or_notch_boundary", "component": 2, "shared_nodes": 14},
+        {"loop": "outer_or_notch_boundary", "component": 3, "shared_nodes": 14},
+        {"loop": "hole_boundary_1_left_large", "component": 3, "shared_nodes": 13},
+        {"loop": "hole_boundary_1_left_large", "component": 4, "shared_nodes": 7},
+        {"loop": "hole_boundary_2_right_large", "component": 2, "shared_nodes": 13},
+        {"loop": "hole_boundary_2_right_large", "component": 5, "shared_nodes": 11},
+        {"loop": "hole_boundary_3_center_large", "component": 0, "shared_nodes": 14},
+        {"loop": "hole_boundary_3_center_large", "component": 1, "shared_nodes": 11},
+        {"loop": "hole_boundary_4_upper_right_small", "component": 0, "shared_nodes": 12},
+        {"loop": "hole_boundary_4_upper_right_small", "component": 5, "shared_nodes": 12},
+        {"loop": "hole_boundary_5_upper_left_small", "component": 1, "shared_nodes": 13},
+        {"loop": "hole_boundary_5_upper_left_small", "component": 4, "shared_nodes": 11}
+      ],
+      "interpretation": "Six thresholded components form a complete left-edge -> Hole 1 -> Hole 5 -> Hole 3 -> Hole 4 -> Hole 2 -> right-edge chain across the 7-hole plate (two lower small holes untouched), corroborating severance at 0.166% of peak RF2.",
+      "damage_json_sha256": "32A3312B5197803EA3D19456573E9225724898750F0D4469FAB75D93EE0C2E29",
+      "contacts_json_sha256": "B6A7794EC955F2392E6CAD6EC4165327B0502A2FC4FDD4E77634A6BE96A7E037"
+    }
+  },
+  "limitations": [
+    "Thresholded element-average extent is not a geometric crack tip.",
+    "Node contact with a boundary loop does not by itself prove a connected crack or structural severance.",
+    "Severance verdicts rest primarily on the reaction dropping below 5% of peak (0.25%, 0.48%, 0.12%, and 0.166% respectively for complete runs).",
+    "Element-average SDV1 at 0.5 is a declared threshold, not a physical criterion."
+  ],
+  "model_used": "Antigravity (Gemini) (Case 3 and Case 4 extractions); prior Case 1 and Case 2 extractions by commandcode-deepseek-v4.1-flash",
+  "master_goal_status": "OPEN"
+}

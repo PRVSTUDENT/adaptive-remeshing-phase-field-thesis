@@ -1,0 +1,288 @@
+{
+  "cases": {
+    "1": {
+      "normal": {
+        "status": "complete",
+        "elements": 30056,
+        "complete_total_wall_seconds": 20137.5,
+        "peak": {
+          "u2_mm": 0.0062445714,
+          "rf2_kn": 0.79323279
+        },
+        "terminal": {
+          "u2_mm": 0.009734,
+          "rf2_kn": 0.0019597322
+        },
+        "curve_sha256": "0821B08A11C40E3535C7520E3B3D27E548CD4D7DE3FFB4FD44453814D3436A5A",
+        "notes": [
+          "1430160.mmaster02 F/Exit 0, 1000 accepted increments, exec record returncode 0",
+          "terminal 0.25% of peak: severed; ODB damage 2,101 elements in 1 notch-rooted component",
+          "wall seconds from exec record, single solve only"
+        ]
+      },
+      "method_a": {
+        "status": "complete",
+        "elements": 20193,
+        "complete_total_wall_seconds": 12191,
+        "peak": {
+          "u2_mm": 0.006512,
+          "rf2_kn": 0.81833535
+        },
+        "terminal": {
+          "u2_mm": 0.009734,
+          "rf2_kn": 0.0039016826
+        },
+        "curve_sha256": "11CF7103045FF86127C3FCBA35E37984E31627182B893486516856F0031C3898",
+        "notes": [
+          "1430211.mmaster02 F/Exit 0, 1366 accepted printed states, exec record returncode 0",
+          "terminal 0.48% of peak: severed; ODB damage 934 elements in 1 notch-rooted component",
+          "F1852 adapted mesh; polygon matches the Method C coarse polygon within 1e-7 mm",
+          "wall seconds are a single-solve figure, not total workflow cost"
+        ],
+        "vs_normal": {
+          "peak_error_percent": 3.164589300449871,
+          "normalized_l2_error_percent": 41.734456496748166,
+          "cost_ratio": 0.6053879577901924,
+          "reason": "Complete curves; common monotonic displacement range only",
+          "common_u2_interval_mm": [
+            0.0,
+            0.009734
+          ]
+        }
+      },
+      "method_c": {
+        "status": "complete",
+        "elements": 6897,
+        "complete_total_wall_seconds": null,
+        "peak": {
+          "u2_mm": 0.008434,
+          "rf2_kn": 1.0329588
+        },
+        "terminal": {
+          "u2_mm": 0.009734,
+          "rf2_kn": 0.012029663
+        },
+        "curve_sha256": "37993F20A376320981955264E96E33C948049B40D7D7DA3794B3BC28604ACB52",
+        "notes": [
+          "chronological donor 1429623 plus C01-C08 accepted history including hold points (all gate PASS)",
+          "physical element count grows per cycle: 2,906 (donor) -> 4,929 (C05) -> 6,897 (C08)",
+          "terminal 1.16% of peak: severed; total workflow cost MISSING (remesh, transfer, rejected attempts excluded)"
+        ],
+        "vs_normal": {
+          "peak_error_percent": 30.221394403022604,
+          "normalized_l2_error_percent": 54.43926534501351,
+          "cost_ratio": null,
+          "reason": "Complete curves; common monotonic displacement range only",
+          "common_u2_interval_mm": [
+            0.0,
+            0.009734
+          ]
+        }
+      }
+    },
+    "2": {
+      "normal": {
+        "status": "incomplete_wall_limited",
+        "elements": 50024,
+        "complete_total_wall_seconds": null,
+        "peak": {
+          "u2_mm": 0.0051608363,
+          "rf2_kn": 0.54471624
+        },
+        "terminal": {
+          "u2_mm": 0.0055291159,
+          "rf2_kn": 0.44907182
+        },
+        "curve_sha256": "FCDDECF31ECDDCEBAFB8CC0EB88ADBA75D393DA7840F4AB0FBD128201E67FB00",
+        "notes": [
+          "1429992.mmaster02 F/Exit 247: PBS wall limit 11:55:11, 1676 accepted increments",
+          "terminal 82.4% of peak: not severed",
+          "superseded by identical-deck 36h rerun 1430228.mmaster02 RUNNING on mediumq (11h10m elapsed)"
+        ]
+      },
+      "method_a": {
+        "status": "complete",
+        "elements": 17280,
+        "complete_total_wall_seconds": 6149,
+        "peak": {
+          "u2_mm": 0.0059081429,
+          "rf2_kn": 0.60830435
+        },
+        "terminal": {
+          "u2_mm": 0.012,
+          "rf2_kn": 0.00073713403
+        },
+        "curve_sha256": "3CE1750127CD542495E114DD8390E5AB4ABBF11B5F201E08F1A4B91F063033C2",
+        "notes": [
+          "1430215.mmaster02 F/Exit 0, 1089 accepted increments, terminal 0.12% of peak: severed",
+          "ODB damage 1,500 elements in 2 thresholded components spanning notch to circular hole",
+          "F1852 adapted mesh; polygon differs from the Method C coarse polygon by up to 0.0009999871 mm"
+        ],
+        "vs_normal": {
+          "peak_error_percent": null,
+          "normalized_l2_error_percent": null,
+          "cost_ratio": null,
+          "reason": "MISSING comparable complete curves"
+        }
+      },
+      "method_c": {
+        "status": "complete_with_gate_breach",
+        "elements": 3310,
+        "complete_total_wall_seconds": null,
+        "peak": {
+          "u2_mm": 0.0061,
+          "rf2_kn": 0.63983094
+        },
+        "terminal": {
+          "u2_mm": 0.012,
+          "rf2_kn": 0.023199412
+        },
+        "curve_sha256": "3C4094AA3F462264F29878FEE824DA80476F5C48E123E845D39E7737544368E0",
+        "notes": [
+          "donor 1429595 plus C01-C08 (2,906 -> 3,310 elements); C06 exceeded the force-continuity gate (-12.14%)",
+          "post-breach terminal (3.6% of peak) cannot support a gate-qualified severance claim",
+          "L2-aligned view drops donor increment 190 for a 4.286e-7 mm displacement mismatch; total workflow cost MISSING"
+        ],
+        "vs_normal": {
+          "peak_error_percent": null,
+          "normalized_l2_error_percent": null,
+          "cost_ratio": null,
+          "reason": "MISSING comparable complete curves"
+        }
+      }
+    },
+    "3": {
+      "normal": {
+        "status": "RUNNING",
+        "elements": 220566,
+        "complete_total_wall_seconds": null,
+        "peak": null,
+        "terminal": null,
+        "curve_sha256": null,
+        "notes": [
+          "1430156.mmaster02 36h RUNNING on mediumq (18h49m elapsed, Step 2 inc 343)",
+          "prior 12h watchdog-limited 1429990 partial peak 4.2319109 kN at u2 0.054704788 mm, terminal 3.7366782 kN (88.3%, not severed)",
+          "Case 3 Pandey-Kumar paper-peak reproduction remains unverified"
+        ]
+      },
+      "method_a": {
+        "status": "incomplete_wall_limited",
+        "elements": 45009,
+        "complete_total_wall_seconds": null,
+        "peak": {
+          "u2_mm": 0.067481301,
+          "rf2_kn": 4.7236657
+        },
+        "terminal": {
+          "u2_mm": 0.2150519,
+          "rf2_kn": 0.87690961
+        },
+        "curve_sha256": "7B93CFA6B4A6278C3FCEDA83D9554D1B1E30DA7C9C69F081D9A55471AC515485",
+        "notes": [
+          "1430217.mmaster02 F/Exit 247: 11h55m watchdog (42,908.8 s), 2,032 accepted states, terminal 0.876910 kN (18.56% of peak 4.723666 kN): not severed",
+          "ODB damage (Step-2 inc 1020): 1,682 elements in 2 components (notch-to-central-hole band + lower pin-hole bearing zone)",
+          "F1852 adapted mesh; polygon differs from Method C coarse polygon by up to 0.09607284 mm",
+          "superseded by identical-deck 168h longq resubmission 1430273.mmaster02 QUEUED on longq (DC 1430270 F/Exit 0)"
+        ],
+        "vs_normal": {
+          "peak_error_percent": null,
+          "normalized_l2_error_percent": null,
+          "cost_ratio": null,
+          "reason": "MISSING comparable complete curves"
+        }
+      },
+      "method_c": {
+        "status": "incomplete_unsevered",
+        "elements": 17288,
+        "complete_total_wall_seconds": null,
+        "peak": null,
+        "terminal": null,
+        "curve_sha256": null,
+        "notes": [
+          "current R2 parallel lane C01-C06L accepted (4,671 -> 17,288 elements); C06L 1430240 peak 5.3685537 kN at u2 0.0869221 mm, terminal 0.87114154 kN at u2 0.300 mm (20.59% of 4.2319 kN benchmark peak), arrested ~1.84 mm short of central hole",
+          "C07 1430262 (29,695 el) failed F/Exit 1; no severed curve or total workflow cost available"
+        ],
+        "vs_normal": {
+          "peak_error_percent": null,
+          "normalized_l2_error_percent": null,
+          "cost_ratio": null,
+          "reason": "MISSING comparable complete curves"
+        }
+      }
+    },
+    "4": {
+      "normal": {
+        "status": "RUNNING",
+        "elements": 155054,
+        "complete_total_wall_seconds": null,
+        "peak": null,
+        "terminal": null,
+        "curve_sha256": null,
+        "notes": [
+          "1430043.mmaster02 36h RUNNING on mediumq (19h23m elapsed, Step 2 inc 527)",
+          "prior 12h watchdog-limited 1429968 partial peak 0.74059965 kN at u2 0.0058325145 mm, terminal 0.64994805 kN (87.8%, not severed)"
+        ]
+      },
+      "method_a": {
+        "status": "complete",
+        "elements": 15411,
+        "complete_total_wall_seconds": 18921.8,
+        "peak": {
+          "u2_mm": 0.0057239563,
+          "rf2_kn": 0.72589966
+        },
+        "terminal": {
+          "u2_mm": 0.0125,
+          "rf2_kn": 0.0012048268
+        },
+        "curve_sha256": "89EDCD5A563B136FCD3CEB845D3F91BAA28E69285515EFF6C90975152C175118",
+        "notes": [
+          "1430218.mmaster02 F/Exit 0, 4,065 accepted printed states, exec record returncode 0, STA completed successfully",
+          "terminal 0.166% of peak: severed; ODB damage (Step-2 inc 2043) 1,392 elements in 6 components forming complete left-edge -> Hole 1 -> Hole 5 -> Hole 3 -> Hole 4 -> Hole 2 -> right-edge chain",
+          "F1852 adapted mesh; polygon differs from Method C coarse polygon by up to 0.0009607338 mm",
+          "wall seconds from exec record, single solve only"
+        ],
+        "vs_normal": {
+          "peak_error_percent": null,
+          "normalized_l2_error_percent": null,
+          "cost_ratio": null,
+          "reason": "MISSING comparable complete curves"
+        }
+      },
+      "method_c": {
+        "status": "complete",
+        "elements": 8201,
+        "complete_total_wall_seconds": null,
+        "peak": {
+          "u2_mm": 0.0056496543,
+          "rf2_kn": 0.74828066
+        },
+        "terminal": {
+          "u2_mm": 0.0125,
+          "rf2_kn": 0.0019040848
+        },
+        "curve_sha256": "CB190C84CEE27F5AD2882077C9B13A9544A9626D611C23F7C71C0B5133E1E669",
+        "notes": [
+          "1,822-row builder-verified causal path (donor 1429962 inc 733 + C01-C06, all gate PASS; 140 abandoned branch rows excluded)",
+          "physical element count grows per cycle: 2,566 (donor) -> 8,201 (C05/C06)",
+          "causal peak 0.74828066 kN at 0.0056496543 mm (superseded C01 inc 40 branch peak 0.76344023 kN preserved); terminal 0.0019040848 kN at 0.0125 mm (0.25%): severed",
+          "PBS DC+SOLVE wall 6,258 s incl. C04 Attempt 1 rollback; total workflow cost incl. remesh/transfer MISSING"
+        ],
+        "vs_normal": {
+          "peak_error_percent": null,
+          "normalized_l2_error_percent": null,
+          "cost_ratio": null,
+          "reason": "MISSING comparable complete curves"
+        }
+      }
+    }
+  },
+  "model_used": "Antigravity (Gemini) (comparison executed in this session); prior harvests by commandcode-deepseek-v4.1-flash; benchmark packages authored earlier by Codex GPT-6 (exact variant not exposed)",
+  "uel_disclosure": "Normal and Method A EXP_V5_R3 capacity-only from R2 plus authorized anchors; R2/R3 parity passed. Method C R2 where identified.",
+  "limitations": [
+    "Cost ratio requires complete measured total costs including remesh/transfer/rejected attempts.",
+    "Geometry differences and post-breach results require explicit scientific caveats.",
+    "Case 3 paper-peak reproduction remains unverified."
+  ],
+  "master_goal_status": "OPEN"
+}

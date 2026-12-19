@@ -1,0 +1,135 @@
+{
+  "cases": {
+    "1": {
+      "normal": {
+        "curve": "project_coordination/NORMAL_BASELINES_R3_CASE1_1430160_TERMINAL_CURVE_20261218.csv",
+        "status": "complete",
+        "physical_elements": 30056,
+        "complete_total_wall_seconds": 20137.5,
+        "notes": [
+          "1430160.mmaster02 F/Exit 0, 1000 accepted increments, exec record returncode 0",
+          "terminal 0.25% of peak: severed; ODB damage 2,101 elements in 1 notch-rooted component",
+          "wall seconds from exec record, single solve only"
+        ]
+      },
+      "method_a": {
+        "curve": "project_coordination/NORMAL_BASELINES_METHOD_A_C1_1430211_CURVE_20261218.csv",
+        "status": "complete",
+        "physical_elements": 20193,
+        "complete_total_wall_seconds": 12191,
+        "notes": [
+          "1430211.mmaster02 F/Exit 0, 1366 accepted printed states, exec record returncode 0",
+          "terminal 0.48% of peak: severed; ODB damage 934 elements in 1 notch-rooted component",
+          "F1852 adapted mesh; polygon matches the Method C coarse polygon within 1e-7 mm",
+          "wall seconds are a single-solve figure, not total workflow cost"
+        ]
+      },
+      "method_c": {
+        "curve": "project_coordination/NORMAL_BASELINES_C1_METHODC_FULL_HISTORY_20261218.csv",
+        "status": "complete",
+        "physical_elements": 6897,
+        "notes": [
+          "chronological donor 1429623 plus C01-C08 accepted history including hold points (all gate PASS)",
+          "physical element count grows per cycle: 2,906 (donor) -> 4,929 (C05) -> 6,897 (C08)",
+          "terminal 1.16% of peak: severed; total workflow cost MISSING (remesh, transfer, rejected attempts excluded)"
+        ]
+      }
+    },
+    "2": {
+      "normal": {
+        "curve": "project_coordination/NORMAL_BASELINES_R3_CASE2_1429992_CURVE_20261218.csv",
+        "status": "incomplete_wall_limited",
+        "physical_elements": 50024,
+        "notes": [
+          "1429992.mmaster02 F/Exit 247: PBS wall limit 11:55:11, 1676 accepted increments",
+          "terminal 82.4% of peak: not severed",
+          "superseded by identical-deck 36h rerun 1430228.mmaster02 RUNNING on mediumq (11h10m elapsed)"
+        ]
+      },
+      "method_a": {
+        "curve": "project_coordination/NORMAL_BASELINES_METHOD_A_C2_1430215_CURVE_20261218.csv",
+        "status": "complete",
+        "physical_elements": 17280,
+        "complete_total_wall_seconds": 6149,
+        "notes": [
+          "1430215.mmaster02 F/Exit 0, 1089 accepted increments, terminal 0.12% of peak: severed",
+          "ODB damage 1,500 elements in 2 thresholded components spanning notch to circular hole",
+          "F1852 adapted mesh; polygon differs from the Method C coarse polygon by up to 0.0009999871 mm"
+        ]
+      },
+      "method_c": {
+        "curve": "project_coordination/NORMAL_BASELINES_C2_METHODC_L2_ALIGNED_20261218.csv",
+        "status": "complete_with_gate_breach",
+        "physical_elements": 3310,
+        "notes": [
+          "donor 1429595 plus C01-C08 (2,906 -> 3,310 elements); C06 exceeded the force-continuity gate (-12.14%)",
+          "post-breach terminal (3.6% of peak) cannot support a gate-qualified severance claim",
+          "L2-aligned view drops donor increment 190 for a 4.286e-7 mm displacement mismatch; total workflow cost MISSING"
+        ]
+      }
+    },
+    "3": {
+      "normal": {
+        "status": "RUNNING",
+        "physical_elements": 220566,
+        "notes": [
+          "1430156.mmaster02 36h RUNNING on mediumq (18h49m elapsed, Step 2 inc 343)",
+          "prior 12h watchdog-limited 1429990 partial peak 4.2319109 kN at u2 0.054704788 mm, terminal 3.7366782 kN (88.3%, not severed)",
+          "Case 3 Pandey-Kumar paper-peak reproduction remains unverified"
+        ]
+      },
+      "method_a": {
+        "curve": "project_coordination/NORMAL_BASELINES_METHOD_A_C3_1430217_CURVE_20261218.csv",
+        "status": "incomplete_wall_limited",
+        "physical_elements": 45009,
+        "notes": [
+          "1430217.mmaster02 F/Exit 247: 11h55m watchdog (42,908.8 s), 2,032 accepted states, terminal 0.876910 kN (18.56% of peak 4.723666 kN): not severed",
+          "ODB damage (Step-2 inc 1020): 1,682 elements in 2 components (notch-to-central-hole band + lower pin-hole bearing zone)",
+          "F1852 adapted mesh; polygon differs from Method C coarse polygon by up to 0.09607284 mm",
+          "superseded by identical-deck 168h longq resubmission 1430273.mmaster02 QUEUED on longq (DC 1430270 F/Exit 0)"
+        ]
+      },
+      "method_c": {
+        "status": "incomplete_unsevered",
+        "physical_elements": 17288,
+        "notes": [
+          "current R2 parallel lane C01-C06L accepted (4,671 -> 17,288 elements); C06L 1430240 peak 5.3685537 kN at u2 0.0869221 mm, terminal 0.87114154 kN at u2 0.300 mm (20.59% of 4.2319 kN benchmark peak), arrested ~1.84 mm short of central hole",
+          "C07 1430262 (29,695 el) failed F/Exit 1; no severed curve or total workflow cost available"
+        ]
+      }
+    },
+    "4": {
+      "normal": {
+        "status": "RUNNING",
+        "physical_elements": 155054,
+        "notes": [
+          "1430043.mmaster02 36h RUNNING on mediumq (19h23m elapsed, Step 2 inc 527)",
+          "prior 12h watchdog-limited 1429968 partial peak 0.74059965 kN at u2 0.0058325145 mm, terminal 0.64994805 kN (87.8%, not severed)"
+        ]
+      },
+      "method_a": {
+        "curve": "project_coordination/NORMAL_BASELINES_METHOD_A_C4_1430218_CURVE_20261218.csv",
+        "status": "complete",
+        "physical_elements": 15411,
+        "complete_total_wall_seconds": 18921.8,
+        "notes": [
+          "1430218.mmaster02 F/Exit 0, 4,065 accepted printed states, exec record returncode 0, STA completed successfully",
+          "terminal 0.166% of peak: severed; ODB damage (Step-2 inc 2043) 1,392 elements in 6 components forming complete left-edge -> Hole 1 -> Hole 5 -> Hole 3 -> Hole 4 -> Hole 2 -> right-edge chain",
+          "F1852 adapted mesh; polygon differs from Method C coarse polygon by up to 0.0009607338 mm",
+          "wall seconds from exec record, single solve only"
+        ]
+      },
+      "method_c": {
+        "curve": "project_coordination/NORMAL_BASELINES_C4_METHODC_CAUSAL_HISTORY_20261218.csv",
+        "status": "complete",
+        "physical_elements": 8201,
+        "notes": [
+          "1,822-row builder-verified causal path (donor 1429962 inc 733 + C01-C06, all gate PASS; 140 abandoned branch rows excluded)",
+          "physical element count grows per cycle: 2,566 (donor) -> 8,201 (C05/C06)",
+          "causal peak 0.74828066 kN at 0.0056496543 mm (superseded C01 inc 40 branch peak 0.76344023 kN preserved); terminal 0.0019040848 kN at 0.0125 mm (0.25%): severed",
+          "PBS DC+SOLVE wall 6,258 s incl. C04 Attempt 1 rollback; total workflow cost incl. remesh/transfer MISSING"
+        ]
+      }
+    }
+  }
+}
