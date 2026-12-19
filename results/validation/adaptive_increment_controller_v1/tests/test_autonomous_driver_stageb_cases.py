@@ -66,12 +66,12 @@ class TestAutonomousDriverStageBCases(unittest.TestCase):
         }
         self.assertEqual(ab.select_coarse_cutoff_from_dat(dat_incs, cfg), (1, 2))
 
-    def test_00b_protocol_rollback_donor_inc_halving(self) -> None:
+    def test_00b_protocol_rollback_donor_step_back_disabled(self) -> None:
         donor = {"attempt_id": "cycle07_att01_h0", "state_loader": {"kind": "terminal", "step": 2, "inc": 100}}
         self.assertIsNone(ab.compute_rollback_donor_inc(donor, 0))
-        self.assertEqual(ab.compute_rollback_donor_inc(donor, 1), (2, 50))
-        self.assertEqual(ab.compute_rollback_donor_inc(donor, 2), (2, 25))
-        self.assertEqual(ab.compute_rollback_donor_inc(donor, 3), (2, 12))
+        self.assertIsNone(ab.compute_rollback_donor_inc(donor, 1))
+        self.assertIsNone(ab.compute_rollback_donor_inc(donor, 2))
+        self.assertIsNone(ab.compute_rollback_donor_inc(donor, 3))
         coarse = {"attempt_id": "coarse_donor", "state_loader": {"kind": "coarse_cutoff", "step": 1, "inc": 285}}
         self.assertIsNone(ab.compute_rollback_donor_inc(coarse, 1))
 

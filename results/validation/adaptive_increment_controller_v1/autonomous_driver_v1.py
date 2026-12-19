@@ -36,7 +36,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-DRIVER_VERSION = "1.1.0"
+DRIVER_VERSION = "1.2.0"
 DRIVER_UPGRADE_SCHEMA = "DRIVER_PATHAHEAD_UPGRADE_V1"
 # Required feature set for the DRIVER_PATHAHEAD_UPGRADE_V1 revision. Each entry is
 # checked/enforced by validate_case_config + the Abaqus backend prepare metadata.
@@ -1598,7 +1598,7 @@ class AutonomousDriver:
 
 # ---- PBS template emission (offline artifact; never submits) -----------------------
 def emit_pbs_template(case_id: str, run_dir: str, job_name: str, walltime: str = "12:00:00",
-                      bundle_root: Optional[str] = None) -> str:
+                      bundle_root: Optional[str] = None, memory_gb: int = 16) -> str:
     """Emit an offline PBS launcher template.
 
     The staged source bundle must preserve repository-relative paths under bundle_root
@@ -1612,7 +1612,7 @@ def emit_pbs_template(case_id: str, run_dir: str, job_name: str, walltime: str =
     lines = [
         "#!/bin/bash",
         f"#PBS -N {job_name}",
-        "#PBS -l select=1:ncpus=1:mem=16gb",
+        f"#PBS -l select=1:ncpus=1:mem={int(memory_gb)}gb",
         f"#PBS -l walltime={walltime}",
         "#PBS -q entryq",
         "#PBS -j oe",

@@ -45,10 +45,12 @@ V5_PROFILE = {
 
 def _variant_profile(contract_id, campaign_id, operation_id, job, run_dir, pbs, pbs_sha256,
                      manifest_filename, manifest_sha256, bundle_filename, bundle_sha256,
-                     config_filename, command_sha256, walltime_hours=None):
+                     config_filename, command_sha256, walltime_hours=None, memory_gb=None):
     prof = dict(V5_PROFILE)
     if walltime_hours is not None:
         prof["walltime_hours"] = int(walltime_hours)
+    if memory_gb is not None:
+        prof["memory_gb"] = int(memory_gb)
     prof.update({
         "contract_id": contract_id,
         "campaign_id": campaign_id,
@@ -327,6 +329,53 @@ PROFILES = {
         "71184C414789DD554BA89E77D4AC3DEC340C0E09F32062DEE05FFA6449C6C81A",
         walltime_hours=36,
     ),
+    "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V7": _variant_profile(
+        "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V7",
+        "AUTODRV_V1_CASE1_V7",
+        "AUTODRV_V1_CASE1_SINGLEJOB_RUN_V7",
+        "PK_AUTODRV_C1_SINGLEJOB_EQ_V7",
+        "/scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v7_pathahead_entryq",
+        "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V7.pbs",
+        "96584FCE5F17A08EC4F142B27B502F74D01DA91C8D2959F9A3884408650D4047",
+        "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V7_MANIFEST.json",
+        "4AEAF9931F974E9DDE64D384B6A4382F2C22F2149D22E6D1A5D1A6174421A5C3",
+        "AUTODRV_C1_BUNDLE.tar.gz",
+        "11B35AFFF7E66ADF5D8C29F7C25531A11D4EE57D8C826E7EE8A0C4896FAE1AA9",
+        "case1_v3.json",
+        "93822883507E684F3D2D63EDEB10FEA2A0094C098BADA58AC97DC297D9689349",
+    ),
+    "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V7": _variant_profile(
+        "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V7",
+        "AUTODRV_V1_CASE4_V7",
+        "AUTODRV_V1_CASE4_SINGLEJOB_RUN_V7",
+        "PK_AUTODRV_C4_SINGLEJOB_EQ_V7",
+        "/scratchtemp/pr21vyci/runs/mode1_autodrv_c4_singlejob_v7_pathahead_entryq",
+        "submit_PK_AUTODRV_C4_SINGLEJOB_EQ_V7.pbs",
+        "CF9B24CED92107F314882F8A84543635BF17639AE7CE45ED7DD7925801D05634",
+        "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V7_MANIFEST.json",
+        "31565300657A1059C38E1D52086D6E8DECDE5165628775160FA953CB2B14623F",
+        "AUTODRV_C4_BUNDLE.tar.gz",
+        "44100F109BB1694729C706A3F2F5479C259633A9B8D3F28FA73C4C0406C3B149",
+        "case4_v3.json",
+        "A40E90CE2183BB3987634668869640ACF6761866B52807951A3E8B13DA23B553",
+    ),
+    "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V5_MQ64": _variant_profile(
+        "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V5_MQ64",
+        "AUTODRV_V1_CASE3_V5_MQ64",
+        "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V5_MQ64",
+        "PK_AUTODRV_C3_SINGLEJOB_EQ_V5_MQ64",
+        "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v5_mediumq64_entryq",
+        "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V5_MQ64.pbs",
+        "F198A1C41F73552240011940BEF6C4DF4F339AA1A746011E5607AC9379962177",
+        "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V5_MQ64_MANIFEST.json",
+        "2D5F3BE651A5D6ED6214239E03110319C91392F52382D3CD9BDEFA3A17517DEC",
+        "AUTODRV_C3_BUNDLE.tar.gz",
+        "F24C3C8C8F90A8FF8D6ABBDDE3CA5588B8ABFAC1B3CFCE67B72B315119C1AE11",
+        "case3_v2.json",
+        "813AD3DAFD9061F897E3DED867734D3D20828C3C6E7E82BF8A2370BFD7298A54",
+        walltime_hours=36,
+        memory_gb=64,
+    ),
 }
 PROFILE = V5_PROFILE
 _UEL_SHA = PROFILE["uel_sha256"]
@@ -442,7 +491,7 @@ def validate_adapter_manifest(batch, files, job, manifest_path=None):
             text = pbs_path.read_text(encoding="utf-8-sig")
             required_substrings = [
                 "#PBS -q entryq",
-                "#PBS -l select=1:ncpus=1:mem=16gb",
+                f"#PBS -l select=1:ncpus=1:mem={int(prof['memory_gb'])}gb",
                 f"#PBS -l walltime={int(prof['walltime_hours']):02d}:00:00",
                 "#PBS -m abe",
                 "pr21vyci@mailserver.tu-freiberg.de",

@@ -530,25 +530,16 @@ def select_causal_cutoff(dat_incs: Dict[Tuple[int, int], Dict[str, Any]], odb: D
 
 
 def compute_rollback_donor_inc(donor_summary: Dict[str, Any], halving_level: int) -> Optional[Tuple[int, int]]:
-    """Protocol rollback-on-gate-breach: when halving_level >= 1 on a previous cycle donor,
-    step back to an earlier Step-2 increment (midpoint / quarter / eighth) instead of
-    re-holding the identical post-snap donor end state."""
-    h = int(halving_level or 0)
-    if h <= 0 or not isinstance(donor_summary, dict):
-        return None
-    loader = donor_summary.get("state_loader")
-    if not isinstance(loader, dict):
-        return None
-    if loader.get("kind") != "terminal":
-        return None
-    step = int(loader.get("step", 0))
-    orig_inc = int(loader.get("inc", 0))
-    if step != 2 or orig_inc <= 1:
-        return None
-    rb_inc = max(1, int(round(orig_inc / float(2 ** h))))
-    if rb_inc >= orig_inc:
-        rb_inc = orig_inc - 1
-    return step, rb_inc
+    """V7 monotonic rollback: donor step-back is disabled.
+
+    The retry must hold the accepted donor end state (u2_hold = accepted donor u2) and
+    advance by advance_mm/2^h (the driver already halves advance_mm). Stepping the donor
+    state back to an earlier Step-2 increment put u2_hold below the accepted donor end,
+    producing non-monotonic retries. Return None unconditionally so the terminal donor
+    end state is loaded.
+    """
+    del donor_summary, halving_level
+    return None
 
 
 def _dat_phys_nodal(phys: Dict[Any, Any], nodes: Dict[int, Tuple[float, float]]
@@ -1751,21 +1742,12 @@ class AbaqusBackend:
         donor_summary = request["donor_state"]
         base_summary = request.get("base_donor_state") or donor_summary
         halving_level = int(request.get("halving_level") or 0)
-        rb_step_inc = compute_rollback_donor_inc(donor_summary, halving_level)
-        donor_st, donor_meta = self._get_committed_state(
-            run_dir, donor_summary, cfg, override_step_inc=rb_step_inc)
+        # V7 MONOTONIC ROLLBACK: never step the donor state back below the accepted donor
+        # end. Retry holds the accepted donor end u2 and advances by the already-halved
+        # request advance (donor_end + advance/2^h).
+        donor_st, donor_meta = self._get_committed_state(run_dir, donor_summary, cfg)
         base_st, base_meta = self._get_committed_state(run_dir, base_summary, cfg)
-        if rb_step_inc is not None:
-            effective_donor_summary = dict(donor_summary)
-            effective_donor_summary.update({
-                "u2_mm": float(donor_meta["u2_mm"]),
-                "rf2_kN": float(donor_meta["dat_rp_rf2_kN"]),
-                "e_elastic_kNmm": float(donor_meta["donor_e_elastic_kNmm"]),
-                "e_fracture_kNmm": float(donor_meta["donor_e_fracture_kNmm"]),
-                "max_d": float(donor_meta["donor_max_d"]),
-            })
-        else:
-            effective_donor_summary = donor_summary
+        effective_donor_summary = donor_summary
 
         ref_cfg = cfg["cycle"]["refinement"]
         geom = cfg["geometry"]
@@ -1842,10 +1824,12 @@ class AbaqusBackend:
                 tr_state.d_elem[eid] = sum(tr_state.d_node[n] for n in conn) / 3.0
 
         u2_hold = float(donor_st.u_ext_mm)
-        if rb_step_inc is not None:
-            u2_target = u2_hold + float(request["advance_mm"])
-        else:
-            u2_target = float(request["target_u2_mm"])
+        accepted_donor_u2 = donor_summary.get("u2_mm")
+        if accepted_donor_u2 is not None and u2_hold < float(accepted_donor_u2) - 1e-12:
+            raise RuntimeError(
+                f"ROLLBACK_U2_HOLD_BELOW_ACCEPTED_DONOR: hold={u2_hold} "
+                f"accepted_donor={float(accepted_donor_u2)}")
+        u2_target = u2_hold + float(request["advance_mm"])
         if not (u2_target > u2_hold):
             raise ValueError(f"target u2 {u2_target} must exceed hold u2 {u2_hold}")
         n_incs = int(cfg["cycle"]["step2_num_increments"])
@@ -1873,7 +1857,8 @@ class AbaqusBackend:
             "attempt_index": request.get("attempt_index"),
             "halving_level": request.get("halving_level"),
             "donor_attempt_id": donor_summary.get("attempt_id"),
-            "donor_rollback_halving": halving_level if rb_step_inc is not None else 0,
+            "donor_rollback_halving": 0,
+            "rollback_monotonic_donor_end_hold": True,
             "donor_cutoff_step": int(donor_meta["causal_prefix_step"]),
             "donor_cutoff_inc": int(donor_meta["causal_prefix_inc"]),
             "base_donor_attempt_id": base_summary.get("attempt_id"),
@@ -1916,6 +1901,7 @@ class AbaqusBackend:
                 "step2_ramp": deck_meta["deck_stats"].get("step2_ramp"),
                 "rollback_policy": str(((cfg.get("cycle") or {}).get("rollback") or {}).get(
                     "policy", "half_advance")),
+                "rollback_monotonic_donor_end_hold": True,
                 "iteration_cap": (cfg.get("cycle") or {}).get("iteration_cap"),
                 "refinement_ratio": ref_cfg.get("ratio"),
                 "zz_proxy": _json_safe(ref_info.get("zz_proxy")),

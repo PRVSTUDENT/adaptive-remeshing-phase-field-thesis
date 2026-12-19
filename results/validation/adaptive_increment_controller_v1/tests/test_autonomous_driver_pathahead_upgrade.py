@@ -292,6 +292,53 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
         for n, dval in dmap.items():
             self.assertLessEqual(lb[n], dval + 1e-3)
 
+    def test_09_monotonic_rollback_holds_accepted_donor_end_u2(self) -> None:
+        """V7 regression: rollback retries must start at accepted donor end u2 and never
+        step the donor back below it; target = donor_end + advance/2^h."""
+        cfg = _load_cfg("case1_v3.json", notch_root_x_mm=0.56)
+        donor_u2 = 0.007496
+        base_advance = 0.0003
+        for h in (1, 2, 3):
+            advance = base_advance / float(2 ** h)
+            st, meta = _synthetic_state(cfg, center=(0.56, 0.50), d_peak=0.34, width=0.03,
+                                        u2_mm=donor_u2)
+            meta = dict(meta)
+            meta["causal_prefix_step"] = 2
+            meta["causal_prefix_inc"] = 100
+            backend = ab.AbaqusBackend(cfg, repo_root=REPO_ROOT)
+            donor_aid = "cycle05_att01_h0"
+            backend._states[donor_aid] = st
+            backend._metas[donor_aid] = meta
+            summary = ab._state_summary_from_committed(
+                st, meta, attempt_id=donor_aid, label="C05",
+                inp_rel="attempts/cycle05_att01_h0/AUTOC1_CYCLE05_ATT01_H0.inp",
+                ev_rel="attempts/cycle05_att01_h0",
+                loader={"kind": "terminal", "inp_rel": "x", "ev_rel": "y", "step": 2, "inc": 100,
+                        "source_job_id": "synthetic", "attempt_id": donor_aid})
+            self.assertAlmostEqual(float(summary["u2_mm"]), donor_u2, places=12)
+            req = {
+                "cycle": 6, "attempt_index": h + 1, "halving_level": h,
+                "advance_mm": advance, "target_u2_mm": donor_u2 + advance,
+                "attempt_id": f"cycle06_att0{h+1}_h{h}",
+                "donor_state": summary, "base_donor_state": summary,
+            }
+            td = tempfile.TemporaryDirectory(prefix="autodrv_v7_rb_")
+            self.addCleanup(td.cleanup)
+            prep = backend.prepare_cycle_attempt(cfg, Path(td.name), req)
+            pm = prep["prep_meta"]
+            self.assertAlmostEqual(float(pm["u2_hold_mm"]), donor_u2, places=12, msg=f"h={h}")
+            self.assertAlmostEqual(float(pm["u2_target_mm"]), donor_u2 + advance, places=12, msg=f"h={h}")
+            self.assertGreater(float(pm["u2_target_mm"]), float(pm["u2_hold_mm"]))
+            self.assertEqual(int(pm["donor_cutoff_inc"]), 100, msg=f"h={h} step-back must be disabled")
+            self.assertEqual(int(pm["donor_rollback_halving"]), 0)
+            self.assertTrue(pm["rollback_monotonic_donor_end_hold"])
+            deck = (prep["attempt_dir"] / prep["deck_name"]).read_text(encoding="utf-8").replace("\r\n", "\n")
+            amp_block = __import__("re").search(
+                r"\*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR\n([\s\S]*?)\n\*",
+                deck).group(1).splitlines()
+            first = tuple(float(x) for x in amp_block[0].split(","))
+            self.assertAlmostEqual(first[1] * float(pm["u2_target_mm"]), donor_u2, places=8)
+
     def test_08_monotonic_u2_gate_and_step2_diagnostics(self) -> None:
         cfg = _load_cfg("case1_v3.json")
         donor = {"u2_mm": 0.007496}
@@ -361,6 +408,15 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             ("case4", "case4_v3.json", "P2_case4_singlejob_v5_pathahead_entryq",
              "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V5_MANIFEST.json", "AUTODRV_C4_BUNDLE.tar.gz",
              "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V5"),
+            ("case1", "case1_v3.json", "P0_case1_singlejob_v7_pathahead_entryq",
+             "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V7_MANIFEST.json", "AUTODRV_C1_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V7"),
+            ("case4", "case4_v3.json", "P2_case4_singlejob_v7_pathahead_entryq",
+             "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V7_MANIFEST.json", "AUTODRV_C4_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V7"),
+            ("case3", "case3_v2.json", "P3_case3_singlejob_v5_mediumq64_entryq",
+             "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V5_MQ64_MANIFEST.json", "AUTODRV_C3_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V5_MQ64"),
         ]
         for case, cfg_name, pkg_dir, manifest_name, bundle, contract in cases:
             cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / cfg_name)
