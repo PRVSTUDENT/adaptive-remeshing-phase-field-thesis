@@ -1,0 +1,23 @@
+{
+  "schema": "C3_CYCLE_ATTEMPT_REJECTION_V1",
+  "cycle": 7,
+  "attempt": 2,
+  "label": "C3_C07C_1430275_TECH_FAIL_AUTH64",
+  "status": "REJECTED_TECHNICAL_DESCRIPTOR_LENGTH_OVERFLOW",
+  "dc_pbs_job_id": "1430274.mmaster02",
+  "solve_pbs_job_id": "1430275.mmaster02",
+  "solve_exit_status": 1,
+  "solve_walltime": "00:00:20",
+  "solve_cput": "00:00:15",
+  "sta_completed_successfully": false,
+  "package": "P3_case3_c07c_exp5_r2_conf_u045000_entryq",
+  "failure": {
+    "stage": "PRE_SOLVER_UEXTERNALDB_IAUTH_SCAN",
+    "code": 69,
+    "ierr": 2,
+    "message": "A6-MODE: attempt authorisation does not bind the declared descriptor, IERR=2 / A6-FATAL: UEL entered after a recorded lifecycle failure, code=69 stage=0 JELEM=1",
+    "root_cause_verified": "operation field CROSSBENCH_EXP_V5_R2_P3_C3_C07C_C3_C07C_EXP5R2_CONF_U045000_SOLVE was 66 characters (> Fortran CHARACTER*64 limit in EXP_V5_R2 IAUTH_SCAN). Zero physics/solver increments executed."
+  },
+  "fix": "Shortened campaign_id in build_c3_cycle_package.py with assert len(campaign_id)+6 <= 64 and built distinct qualified replacement C07D (P3_case3_c07d_exp5_r2_u0450_entryq).",
+  "model_used": "AGY (Gemini High)"
+}

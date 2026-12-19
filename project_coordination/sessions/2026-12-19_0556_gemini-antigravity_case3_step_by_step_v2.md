@@ -1,8 +1,9 @@
 # Session Report — Case 3 Step-by-Step Continuation V2 (2026-12-19)
 
-- **Agent / Model**: `gemini-antigravity` — `AGY (Gemini High)`
+- **Agent / Model**: `gemini-antigravity` — `AGY` / `Gemini Helium (High)` (resumed closeout after server restart)
 - **Branch**: `exp/method-c-adaptive-increment-controller-v1-r3`
 - **Starting Commit**: `8e746d7414531d3ef802db541d94442d479bd328`
+- **Checkpoint 1 Commit**: `6780c1b39`
 - **Master Goal**: `METHOD_C_NORMAL_BASELINE_RESOLUTION_V1` (**OPEN**; no `GOAL_COMPLETE`)
 - **Protocol**: `project_coordination/PROTOCOL_ROLLBACK_ON_GATE_BREACH_20261217.md` (`|RF2 hold jump| <= 5%`, `healing == 0`, `3/3` holes untouched, severance `|RF2| < 0.21159555 kN` = `5%` of Case 3 benchmark peak `4.231911 kN`), frozen R2 UEL `3DCE168B...`, frozen baseline `CE8D5EDC...` untouched, controller-only HPC submissions via `scripts/hpc/Invoke-Mode1Execution.ps1`.
 
@@ -32,4 +33,14 @@
 - **SOLVE `1430275.mmaster02`** (`PK_C3_C07C_EXP5R2_CONF_U045000_EQ`): submitted via `Invoke-Mode1Execution.ps1` at `2026-12-19T05:55:50Z`, monitoring Step-1 Hold and Step-2 progression.
 
 ## 3. Hourly Checkpoint 1 (2026-12-19 06:58 CET)
-- Preserved C07 rejection, C07C DC receipt, and C07C SOLVE submission committed and pushed to `origin exp/method-c-adaptive-increment-controller-v1-r3`. Master goal remains **OPEN**; no `GOAL_COMPLETE`.
+- Preserved C07 rejection, C07C DC receipt, and C07C SOLVE submission committed (`6780c1b39`) and pushed to `origin exp/method-c-adaptive-increment-controller-v1-r3`.
+
+## 4. C07C Technical Defect Preserved & C07D Full Severance (`1430277.mmaster02`)
+- **C07C (`1430275.mmaster02`)**: Exit 1 in `20s` at pre-solver `IAUTH_SCAN` (`code=69, IERR=2`, 0 increments, `448448 KB`) because the 66-char `operation` string exceeded Fortran `CHARACTER*64`. Preserved in `C3_C07C_1430275_TECH_FAIL_AUTH64.json`; added `<=54`-char `campaign_id` assert in `build_c3_cycle_package.py`.
+- **C07D (`1430276` DC Exit 0 `21s`, receipt `A0E4D885...` -> `1430277` SOLVE Exit 0 `00:38:10`, `0` cutbacks, `160/160` incs)**:
+  - Cleared Step-1 Hold Inc-1 on Attempt 1 in **27 iterations** (confirming root-cause diagnosis of iter-25 abort).
+  - Hold RF2 jump **`-1.4485%`** (`Inc 1 -0.5283%`, `E_el -1.3095%`, `E_fr +0.2245%`), `0/0` healing (`min_dd=-1.86e-9, min_dh=0.0`), `3/3` holes untouched, `0` hanging ties -> **gate PASS**.
+  - Secondary crack re-nucleated on central-hole right rim at Step-2 Inc 30 (`u2=0.330 mm`, secondary peak `RF2=0.8911 kN`), crossed `5%` benchmark threshold (`0.2116 kN`) at Inc 110 (`u2=0.410 mm`, `RF2=0.2070 kN = 4.89%`), ended at `u2=0.450 mm` with **`RF2 = 0.138635 kN` (`3.276%` of benchmark peak `-96.72%`; `2.585%` of observed C06L peak `-97.42%`)**, tip `(60.02, 49.53) mm` (`1,329` nodes `d>=0.5`) -> **FULL SEVERANCE**.
+- **Closeout Deliverables**: `C3_R125_NOLS_CYCLE_METRICS.json`, `C3_R125_NOLS_FULL_HISTORY.csv` (`1,449` rows), `C3_R125_NOLS_COST_ACCOUNTING.json` (`grand_total=288.12 min`, `spine_solve=207.17 min`), `C3_R125_NOLS_SEVERANCE_REPORT_20261219.md`, `fig_c3_r125_nols_{load_disp,sequence,crack_meshes}.{png,pdf}`.
+- **All 4 cases (1, 2, 3, 4) now severed with `0` healing and all holes untouched.** Master goal remains **OPEN** pending independent review (`HND-C22R-ADAPTINC-C3SEV-20261219-030`). No `GOAL_COMPLETE`.
+

@@ -201,11 +201,15 @@ def main() -> int:
 
     job_base = a.job_base
     tag = f"P3_C3_C{a.cycle:02d}{a.tag_suffix}"
+    campaign_id = f"CB_R2_{tag}_{job_base.replace('PK_', '')}"
+    if len(campaign_id) > 54:
+        campaign_id = campaign_id[:54]
+    assert len(campaign_id) + 6 <= 64, f"operation length exceeds Fortran CHARACTER*64: {campaign_id}"
     meta = bc1.build_conforming_cycle_packages(
         pkg_dir_name=a.pkg_dir_name,
         deck_name=a.deck_name,
         job_base=job_base,
-        campaign_id=f"CROSSBENCH_EXP_V5_R2_{tag}_{job_base.replace('PK_', '')}",
+        campaign_id=campaign_id,
         run_dir_base=a.run_dir_base,
         dc_contract_id=f"{job_base}_EQ_DC_EXACT_BINDING_V1",
         solve_contract_id=f"{job_base}_EQ_EXACT_BINDING_V1",
