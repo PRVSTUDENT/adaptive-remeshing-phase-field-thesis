@@ -379,3 +379,44 @@ The two 36h benchmark runs have already passed the increments where their 12 h p
 **Still MISSING at switch-off:** terminal results for the five running jobs, the Case 2 36h terminal, the Case 3/4 36h terminals, Method A Cases 3 and 4 terminals, Method C Case 3, any complete total-workflow cost accounting, and the bridge review of this session's results. No duplicate, cancelled or moved jobs; the only new submissions are 1430227 and 1430228.
 
 **Bridge status:** no guarded bridge handoff was published in this session. The request needs the human PAD paste step against a live browser, which was not available; rather than emit an unverifiable handoff the transaction was left unstarted. This record is therefore **not** independently reviewed. Master OPEN.
+
+
+# 19 December 2026, morning — Terminal Harvest V2 & Method A Case 3 `longq` (168 h) Resubmission
+
+**Model:** Antigravity (Gemini). **Tasks:** `NORMAL_BASELINES_TERMINAL_HARVEST_V2` & `METHOD_A_CASE3_RESUBMIT_LONGQ_V1`. **Master:** `METHOD_C_NORMAL_BASELINE_RESOLUTION_V1` **OPEN** (no `GOAL_COMPLETE`). Starting commit `d4c5633d7` (following `bae01acd5`).
+
+## 1. Method A Case 4 (`1430218.mmaster02`) Terminal Verification & ODB Damage Topology (DIRECTLY_VERIFIED)
+
+- **Solver & Curve Verification:** Confirmed `F / Exit_status=0` on `shortq` (`mnode043/1`), PBS wall `05:15:29` (`18,921.81 s` exec record), CPU `05:12:49`, `4,065` accepted printed states, `solver.sta` ends with `THE ANALYSIS HAS COMPLETED SUCCESSFULLY`, `returncode=0`, `descendants_verified_dead=true`. Peak `RF2 = 0.72589966 kN` @ `u2 = 0.0057239563 mm` (Step 1 Inc 814); terminal `RF2 = 0.0012048268 kN` @ `u2 = 0.0125 mm` (Step 2 Inc 2043, `0.166%` of peak) — **complete & severed**.
+- **Terminal ODB Retrieved & Verified:** `1,290,602,908` bytes, SHA-256 `E1C8D70996DDCC9A2243971BFFF1B68A8214CFD0FF8B38C1479A9040EBC75829` (matches cluster SHA-256).
+- **Damage Topology (`SDV1 >= 0.5`, Step-2 Frame 103 Inc 2043, `15,411/15,411` visual elements):** `1,392` damaged elements in `6` connected components forming a complete left-edge → Hole 1 → Hole 5 → Hole 3 → Hole 4 → Hole 2 → right-edge chain across the 7-hole plate (two lower small holes untouched). Damage JSON `NORMAL_BASELINES_METHOD_A_C4_1430218_DAMAGE_20261219.json` (`32A3312B...`), contacts JSON `NORMAL_BASELINES_METHOD_A_C4_1430218_CONTACTS_20261219.json` (`B6A7794E...`).
+
+## 2. Method A Case 3 (`1430217.mmaster02`) Terminal Harvest & ODB Damage Topology (DIRECTLY_VERIFIED)
+
+- **Watchdog Kill Confirmed:** `F / Exit_status=247` on `shortq` (`mnode017/12`), PBS wall `11:55:12` (`42,908.82 s` exec record, `returncode=-9`, `timed_out_reason=TOTAL_WALL_LIMIT_EXCEEDED_42900.000s`, `descendants_verified_dead=false`), CPU `11:54:11`, no Abaqus numerical error (`solver.msg` interrupted cleanly mid-iteration at Step 2 Inc 1033).
+- **Partial Curve Extracted (`2,032` accepted states cross-checked against STA):** Peak `RF2 = 4.7236657 kN` @ `u2 = 0.067481301 mm` (Step 2 Inc 87); dropped to `1.453 kN` (Inc 400), reloaded to `1.640 kN` (Inc 800), and softened to terminal `RF2 = 0.87690961 kN` @ `u2 = 0.2150519 mm` (Step 2 Inc 1032, `18.56%` of peak) — **incomplete / not severed (wall-limited)**. Source DAT SHA-256 `864FAF674B103B8AFC4ABE4B7C5A42F35A61D26169ABFE288903B7CB4F3AC379`, STA `405BB04763C07C48B616F4C96EEF4347A5B2757D03009DCC0FE0237A4B12834D`. Artifacts: `NORMAL_BASELINES_METHOD_A_C3_1430217_TERMINAL_20261218.json`, `NORMAL_BASELINES_METHOD_A_C3_1430217_CURVE_20261218.csv/.json`.
+- **Terminal ODB Retrieved & Verified:** `1,847,590,912` bytes, SHA-256 `058A70E8880A4368ACAA893F67417F4D322ABD98E3ADBEDBADB4D87B95A8AB6F`.
+- **Damage Topology (`SDV1 >= 0.5`, Step-2 Frame 51 Inc 1020, `45,009/45,009` visual elements):** `1,682` damaged elements in `2` components — Component 0 (`1,193` elements, `x=[9.97, 36.60]`, `y=[60.87, 70.48] mm`) bridges outer/notch loop (`3` nodes) to central hole (`4` nodes); Component 1 (`489` elements) surrounds lower pin hole (`160` nodes). Damage JSON `NORMAL_BASELINES_METHOD_A_C3_1430217_DAMAGE_20261219.json` (`B9E6E346...`), contacts JSON `NORMAL_BASELINES_METHOD_A_C3_1430217_CONTACTS_20261219.json` (`C00297F4...`). Consolidated 5-run topology: `NORMAL_BASELINES_DAMAGE_TOPOLOGY_20261219.json`.
+
+## 3. Method A Case 3 `longq` (168 h) Resubmission (`TASK: METHOD_A_CASE3_RESUBMIT_LONGQ_V1`, DIRECTLY_VERIFIED)
+
+- **Queue Qualification (`qstat -Qf`):** `entryq` (`enabled=True`, `started=True`) routes to `longq` (`queue_type=Execution`, `from_route_only=True`, `enabled=True`, `started=True`, `resources_max.walltime=168:00:00`, no `acl_group_enable`).
+- **Identical-Deck Package & Narrow Gate Extension:** Built `models/pandey_kumar_mode1/normal_baseline_20261217/method_a_r3/case3_longq/{dc,solve}` (`normal_baseline_method_a_case3_longq_packages.py` + `normal_baseline_method_a_case3_longq_register.py`). Deck (`09CF6665...`), UEL `EXP_V5_R3` (`0F864933...`), obstacle (`6ADC2FE8...`), notifications, and execution guard are **byte-identical** to `1430217`. Only job identity, remote run directory, contract ID (`NORMAL_BASELINE_R3_METHODA3_LONGQ_{DC,SOLVE}_V1`), and SOLVE walltime (`168:00:00`, `--wall-s 604500`, `1 CPU / 16 GB`, `entryq`) changed. Gate/trust-root/preflight extensions apply strictly to these two exact contracts (plus live `longq` check in preflight when `walltime_hours > 36`). Full gate + normal-baseline unit suite: **55 passed** (`tests/unit/test_normal_baseline_method_a_case3_longq.py` verifies byte identity, manifest pass, unrelated `168 h` profile rejection, and exact parallel allowlist).
+- **Once-Only Controller Execution:**
+  - **DC `1430270.mmaster02`** (`PK_NORM_R3_METHODA3_LONGQ_EQ_DC`, `entryq -> shortq`, `1 CPU / 16 GB / 1 h`): completed `F / Exit_status=0` in `00:00:29` (`mnode063/0`). Authenticated Stage-1 receipt `NORMAL_BASELINES_R3_METHODA3_LONGQ_DC_1430270_RECEIPT.json` (`RECEIPT_SHA256=9047E47D59C2E1A2CE13846BA7067C37DAA118F2126311A479BA226CE4DA9312`, canonical `0497AED7...`, DAT `831763BC...`).
+  - **SOLVE `1430273.mmaster02`** (`PK_NORM_R3_METHODA3_LONGQ_EQ`, `1 CPU / 16 GB / 168:00:00`, `--wall-s 604500`): live preflight `TECHNICAL_PREFLIGHT_PASS` (`datachecks=PASS`, `longq` verified, login notifications verified, compute delivery `UNRESOLVED`); submitted once via `Invoke-Mode1Execution.ps1`; directly verified routed **`entryq -> longq`**, `job_state=Q`, `walltime=168:00:00`. No `36 h mediumq` fallback required. No duplicates, cancellations, or moves.
+
+## 4. Three-Way Comparison Update & Active Cluster Checkpoint (06:15 CET, 19 Dec 2026)
+
+- **Three-Way Table:** `NORMAL_BASELINES_THREE_WAY_20261219.json` & `NORMAL_BASELINES_THREE_WAY_20261219.md` (input spec `NORMAL_BASELINES_THREE_WAY_INPUT_20261219.json`), plus internal Case 4 Method A vs Method C diagnostic `NORMAL_BASELINES_CASE4_METHODA_VS_METHODC_DIAG_20261219.json` (`+3.08%` peak, `21.25%` normalized L2 over `[0.0, 0.0125] mm`; not a normal-reference validation).
+- **Harvest Tooling Ready for Remaining Jobs:** Updated `normal_baseline_terminal_harvest.ps1` (Case 2 36 h manifest added) and created safe chunked `normal_baseline_terminal_odb.ps1` (Cases 2/3/4 36 h).
+- **Active Cluster Snapshot (`checkpoint_20261219_0615/qstat.json`, SHA-256 `13E49B96F6C12AD51B74D019110D487F8CB92572DFB4E6C7D53FA6138946EEF7`):**
+
+| Job | Workflow | Queue | State | Elapsed Wall | Requested | Latest `.sta` Observation |
+|---|---|---|---|---:|---:|---|
+| `1430043.mmaster02` | Normal C4 36 h | `mediumq` | `R` | `19:24:57` | `36:00:00` | Step 2 Inc `527` (`LPF=0.130`) |
+| `1430156.mmaster02` | Normal C3 36 h | `mediumq` | `R` | `18:51:20` | `36:00:00` | Step 2 Inc `343` (`LPF=0.0307`) |
+| `1430228.mmaster02` | Normal C2 36 h | `mediumq` | `R` | `11:10:39` | `36:00:00` | Step 2 Inc `1658` (`LPF=0.121`) |
+| `1430273.mmaster02` | Method A C3 168 h | `longq` | `Q` | — | `168:00:00` | queued after DC `1430270` F/0 |
+
+**Resume instructions:** Monitor `1430043`, `1430156`, `1430228`, and `1430273` via guarded `qstat -xf -F json`; harvest each ONLY once `job_state == "F"` using `normal_baseline_terminal_harvest.ps1` / `normal_baseline_terminal_odb.ps1` (for `1430043`, `1430156`, `1430228`) or a matching Method A `longq` harvest command for `1430273` (`/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda3_longq_solve/attempts/pk_norm_r3_methoda3_longq_eq_1430273.mmaster02`), extract ODB damage topology, regenerate the three-way table, and submit guarded bridge review when ready. All mandatory disclosures remain in effect. Master goal **OPEN**.

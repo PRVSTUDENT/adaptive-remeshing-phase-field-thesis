@@ -1,21 +1,23 @@
 {
-    "active":  false,
-    "agent":  "commandcode-deepseek-v4.1-flash",
-    "task_id":  "NORMAL_BASELINES_HARVEST_AND_RESUBMIT_V1",
-    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-    "starting_commit":  "71bbead8f2f4db5fa8f94f392e5c1123cfe20c94",
-    "started_at_utc":  "2026-12-18T18:55:00Z",
-    "ended_at_utc":  "2026-12-18T21:45:00Z",
-    "write_scope":  [
-                        "project_coordination/ACTIVE_SESSION.json",
-                        "project_coordination/OVERNIGHT_NORMAL_BASELINES_20261217.md",
-                        "project_coordination/*NORMAL_BASELINES*",
-                        "models/pandey_kumar_mode1/normal_baseline_20261217/*",
-                        "scripts/analysis/*normal_baseline*",
-                        "scripts/hpc/*",
-                        "tests/*normal_baseline*",
-                        ".agents/scripts/Invoke-GuardedSsh.ps1"
-                    ],
-    "master_goal_status":  "OPEN",
-    "notes":  "Harvested 1429992/1430160/1430215/1430211; submitted Case 2 36h DC 1430227 + solve 1430228; extracted damage topology for three complete runs; Case 1 three-way metrics done. Five jobs still running (1430043, 1430156, 1430217, 1430218, 1430228) at workstation switch-off. Resume instructions in OVERNIGHT_NORMAL_BASELINES_20261217.md. No bridge review obtained. Master OPEN."
+    "active": false,
+    "agent": "gemini-antigravity",
+    "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V2",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "starting_commit": "d4c5633d706c093c1484089c3e46d0fc9d3f4a67",
+    "started_at_utc": "2026-12-19T04:58:00Z",
+    "ended_at_utc": "2026-12-19T05:20:00Z",
+    "write_scope": [
+        "project_coordination/ACTIVE_SESSION.json",
+        "project_coordination/OVERNIGHT_NORMAL_BASELINES_20261217.md",
+        "project_coordination/*NORMAL_BASELINES*",
+        "project_coordination/sessions/*",
+        "models/pandey_kumar_mode1/normal_baseline_20261217/*",
+        "results/validation/normal_baseline_20261218/*",
+        "scripts/analysis/*normal_baseline*",
+        "scripts/hpc/*",
+        ".agents/scripts/Invoke-GuardedSsh.ps1",
+        "tests/unit/test_normal_baseline_method_a_case3_longq.py"
+    ],
+    "master_goal_status": "OPEN",
+    "notes": "Model: Antigravity (Gemini). Verified Method A C4 1430218 terminal + extracted ODB damage (6-comp full chain); harvested Method A C3 1430217 watchdog Exit 247 + extracted ODB damage; built/registered/tested (55 passed) and submitted Method A C3 168h longq resubmission (DC 1430270 F/0 -> SOLVE 1430273 Q longq, 168:00:00); updated three-way table with disclosures. Four jobs active/queued: 1430043 (R 19:25), 1430156 (R 18:51), 1430228 (R 11:11), 1430273 (Q longq 168h). Master OPEN."
 }

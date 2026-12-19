@@ -699,6 +699,36 @@ G0_EXP5_PREFLIGHT_PROFILES.update({'NORMAL_BASELINE_R3_CASE2R2_36H_DC_V1': {'job
                                              'uel_sha': '0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A',
                                              'walltime_hours': 36}})
 
+# Exact R3 Method A Case 3 longq (168h) preflight pins.
+G0_EXP5_PREFLIGHT_PROFILES.update({'NORMAL_BASELINE_R3_METHODA3_LONGQ_DC_V1': {'job': 'PK_NORM_R3_METHODA3_LONGQ_EQ_DC',
+                                             'job_kind': 'DATACHECK',
+                                             'manifest_sha': 'EB4DBEAFE6378DDD87E49FB7B7C703048C2E12FDD91DBCC34C27505B773757B2',
+                                             'pbs_sha': '9C6172CAFC484167DD2D1240FCA08A7840EE4E1469052EDC76E41299FB5F187F',
+                                             'queue': 'entryq',
+                                             'run_dir': '/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda3_longq_dc',
+                                             'stage': 1,
+                                             'uel_file': 'f42_mixed_uel_committed_obstacle_exp_v5_r3.for',
+                                             'uel_sha': '0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A',
+                                             'walltime_hours': 1},
+ 'NORMAL_BASELINE_R3_METHODA3_LONGQ_SOLVE_V1': {'dc_attempt_prefix': 'pk_norm_r3_methoda3_longq_eq_dc_',
+                                                'dc_contract_id': 'NORMAL_BASELINE_R3_METHODA3_LONGQ_DC_V1',
+                                                'dc_job': 'PK_NORM_R3_METHODA3_LONGQ_EQ_DC',
+                                                'dc_manifest_sha': 'EB4DBEAFE6378DDD87E49FB7B7C703048C2E12FDD91DBCC34C27505B773757B2',
+                                                'dc_reservation_id': 'RES-PK_NORM_R3_METHODA3_LONGQ_EQ_DC-0001',
+                                                'dc_run_dir': '/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda3_longq_dc',
+                                                'deck_heading': 'Method A Adapted Phase-Field Model: '
+                                                                'PK_F1859_J2_C3',
+                                                'job': 'PK_NORM_R3_METHODA3_LONGQ_EQ',
+                                                'job_kind': 'SOLVE',
+                                                'manifest_sha': 'B5DCEFDFF959C889BC18BB3703FFACF61FAE54A59F15E55F79A2298F8231CAB8',
+                                                'pbs_sha': '00C9CDF084B149E6592E89DCC693EB36A780D9276FD2E30C19B6F477F32CDA60',
+                                                'queue': 'entryq',
+                                                'run_dir': '/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda3_longq_solve',
+                                                'stage': 2,
+                                                'uel_file': 'f42_mixed_uel_committed_obstacle_exp_v5_r3.for',
+                                                'uel_sha': '0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A',
+                                                'walltime_hours': 168}})
+
 def rc03v4_stage1_preflight_binding(contract_id=RC03V4_STAGE1_CONTRACT_ID):
     is_r3 = (contract_id == RC03V4_R3_STAGE1_CONTRACT_ID)
     return {
@@ -1298,8 +1328,10 @@ def _user_in_acl_groups(query_stdout):
 
 
 def method_a_parallel_approved(adapter, contract_id):
-    contracts = {f'NORMAL_BASELINE_R3_METHODA{case}_{stage}_V1'
-                 for case in (1, 2, 3, 4) for stage in ('DC', 'SOLVE')}
+    contracts = ({f'NORMAL_BASELINE_R3_METHODA{case}_{stage}_V1'
+                  for case in (1, 2, 3, 4) for stage in ('DC', 'SOLVE')}
+                 | {'NORMAL_BASELINE_R3_METHODA3_LONGQ_DC_V1',
+                    'NORMAL_BASELINE_R3_METHODA3_LONGQ_SOLVE_V1'})
     return adapter == G0_EXP5_ADAPTER and contract_id in contracts
 
 
@@ -1376,6 +1408,18 @@ def check(payload):
         max_wt_s = _parse_pbs_walltime_seconds(sq.stdout)
         require(max_wt_s is not None and max_wt_s >= 12 * 3600, 'shortq max walltime below 12h')
         require(_user_in_acl_groups(sq.stdout), 'User lacks ACL group access for shortq')
+        req_wt_h = max(int(j.get('walltime_hours', 0)) for j in (payload.get('batch', {}).get('jobs') or [{}]))
+        if req_wt_h > 36:
+            require(re.search(r'\blongq\b', query.stdout), 'entryq routing destination longq missing')
+            lq = subprocess.run(['qstat', '-Qf', 'longq'], stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, universal_newlines=True, timeout=20)
+            require(lq.returncode == 0, 'longq query failed')
+            require('queue_type = Execution' in lq.stdout and
+                    re.search(r'\benabled\s*=\s*True', lq.stdout) and
+                    re.search(r'\bstarted\s*=\s*True', lq.stdout), 'longq execution queue not active')
+            lmax_s = _parse_pbs_walltime_seconds(lq.stdout)
+            require(lmax_s is not None and lmax_s >= req_wt_h * 3600, 'longq max walltime below requested hours')
+            require(_user_in_acl_groups(lq.stdout), 'User lacks ACL group access for longq')
     for name, digest in payload['files'].items():
         require(Path(name).name == name, 'Invalid package filename')
         path = RUN / name

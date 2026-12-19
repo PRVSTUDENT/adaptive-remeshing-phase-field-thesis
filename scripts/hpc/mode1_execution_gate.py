@@ -64,12 +64,18 @@ NORMAL_BASELINE_36H_SOLVE_CONTRACTS = frozenset({
     'NORMAL_BASELINE_R3_CASE2R2_36H_SOLVE_V1',
 })
 
+NORMAL_BASELINE_LONGQ_SOLVE_CONTRACTS = frozenset({
+    'NORMAL_BASELINE_R3_METHODA3_LONGQ_SOLVE_V1',
+})
+
 def normal_baseline_walltime_limit(batch, job, is_g0_exp5):
-    if (is_g0_exp5 and batch.get('g0_qualification_contract') in NORMAL_BASELINE_36H_SOLVE_CONTRACTS
-            and batch.get('stage') == 2 and job.get('job_kind') == 'SOLVE'
+    if (is_g0_exp5 and batch.get('stage') == 2 and job.get('job_kind') == 'SOLVE'
             and job.get('cpus') == 1 and job.get('memory_gb') == 16
             and job.get('execution') == 'single-rank serial' and job.get('queue') == 'entryq'):
-        return 36
+        if batch.get('g0_qualification_contract') in NORMAL_BASELINE_LONGQ_SOLVE_CONTRACTS:
+            return 168
+        if batch.get('g0_qualification_contract') in NORMAL_BASELINE_36H_SOLVE_CONTRACTS:
+            return 36
     return 12
 
 # ---------------------------------------------------------------------------
@@ -1199,8 +1205,10 @@ def require_stagec_review(batch, key, root=ROOT):
 
 
 def method_a_parallel_approved(batch):
-    contracts = {f'NORMAL_BASELINE_R3_METHODA{case}_{stage}_V1'
-                 for case in (1, 2, 3, 4) for stage in ('DC', 'SOLVE')}
+    contracts = ({f'NORMAL_BASELINE_R3_METHODA{case}_{stage}_V1'
+                  for case in (1, 2, 3, 4) for stage in ('DC', 'SOLVE')}
+                 | {'NORMAL_BASELINE_R3_METHODA3_LONGQ_DC_V1',
+                    'NORMAL_BASELINE_R3_METHODA3_LONGQ_SOLVE_V1'})
     return batch.get('adapter') == G0_EXP5_ADAPTER and batch.get('g0_qualification_contract') in contracts
 
 

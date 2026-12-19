@@ -4135,6 +4135,87 @@ G0_PROFILES.update({'NORMAL_BASELINE_R3_CASE2R2_36H_DC_V1': {'abaqus_mode_flag':
                                              'uel_sha256': '0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A',
                                              'walltime_hours': 36}})
 
+# Exact R3 Method A Case 3 longq (168h) profiles; no preflight or dependency checks removed.
+G0_PROFILES.update({'NORMAL_BASELINE_R3_METHODA3_LONGQ_DC_V1': {'abaqus_mode_flag': 'datacheck',
+                                             'attempt_id': 'pk_norm_r3_methoda3_longq_eq_dc-0001',
+                                             'attempt_prefix': 'pk_norm_r3_methoda3_longq_eq_dc_',
+                                             'auth_id': 'PK_NORM_R3_METHODA3_LONGQ_EQ_DC-AUTH-0001',
+                                             'campaign_id': 'NORMAL_BASELINE_R3_METHODA3_LONGQ',
+                                             'cb_attempt_auth_sha256': '5FB893751D7288ED251B7C05DD80B14120F5468151D5494B6069B44BF68884AF',
+                                             'cb_exec_mode_sha256': 'B8EF747A3A1C9FFC8CB6AA428AFD3ECABBA9DA19F37F4A6E36ACCB5AC51C6596',
+                                             'command': 'powershell -NoProfile -ExecutionPolicy Bypass -File '
+                                                        '.\\.agents\\scripts\\Invoke-GuardedSsh.ps1 '
+                                                        '-RemoteCommand "qsub -q entryq '
+                                                        '/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda3_longq_dc/submit_PK_NORM_R3_METHODA3_LONGQ_EQ_DC.pbs"',
+                                             'conn_digest': 'F9AA053A3D7DA21A',
+                                             'contract_id': 'NORMAL_BASELINE_R3_METHODA3_LONGQ_DC_V1',
+                                             'd_lb_digest': '8386C4CDB49FEF9B',
+                                             'deck_filename': 'PK_NORMAL_R3_METHODA3.inp',
+                                             'deck_heading': 'Method A Adapted Phase-Field Model: '
+                                                             'PK_F1859_J2_C3',
+                                             'deck_sha256': '09CF66658387B9F3EB10B99BF36FC3F0EDE476E2BF8B7187A9F017E53ECFA1A3',
+                                             'execution_mode': 'DATACHECK',
+                                             'job': 'PK_NORM_R3_METHODA3_LONGQ_EQ_DC',
+                                             'job_kind': 'DATACHECK',
+                                             'manifest_sha256': 'EB4DBEAFE6378DDD87E49FB7B7C703048C2E12FDD91DBCC34C27505B773757B2',
+                                             'mesh_sha256': '536F1A9C231AE0BD52072A7CE0093FB5A3A17024F7D0698B128B995DA460D790',
+                                             'nnode': 45021,
+                                             'nphys': 45009,
+                                             'obst_txt_sha256': '6ADC2FE8AB5511171518773BB9E90BA552D156F22B92117FDB25797B0F6DD141',
+                                             'operation': 'NORMAL_BASELINE_R3_METHODA3_LONGQ_DC',
+                                             'pbs': 'submit_PK_NORM_R3_METHODA3_LONGQ_EQ_DC.pbs',
+                                             'pbs_sha256': '9C6172CAFC484167DD2D1240FCA08A7840EE4E1469052EDC76E41299FB5F187F',
+                                             'queue': 'entryq',
+                                             'reservation_id': 'RES-PK_NORM_R3_METHODA3_LONGQ_EQ_DC-0001',
+                                             'run_dir': '/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda3_longq_dc',
+                                             'stage': 1,
+                                             'stage_kind': 'NORMAL_BASELINE_DATACHECK',
+                                             'technical_stage': 'C1-2',
+                                             'uel_anchor_sha256': 'E76B563DAF3817B7392A6194A6CF56056EB9032C0F78C352BF2E13AD715953B5',
+                                             'uel_filename': 'f42_mixed_uel_committed_obstacle_exp_v5_r3.for',
+                                             'uel_sha256': '0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A',
+                                             'walltime_hours': 1},
+ 'NORMAL_BASELINE_R3_METHODA3_LONGQ_SOLVE_V1': {'abaqus_mode_flag': 'interactive',
+                                                'attempt_id': 'pk_norm_r3_methoda3_longq_eq-0001',
+                                                'auth_id': 'PK_NORM_R3_METHODA3_LONGQ_EQ-AUTH-0001',
+                                                'campaign_id': 'NORMAL_BASELINE_R3_METHODA3_LONGQ',
+                                                'cb_attempt_auth_sha256': '4F8AB668082FEE6230A797B7531B493E551DB5A07C3D557EBB242A016632CDF0',
+                                                'cb_exec_mode_sha256': '9E5B2D7F1F99E39B5EB9429D6C15FAF58EFD867B90B4436D8F126CA1746EC920',
+                                                'command': 'powershell -NoProfile -ExecutionPolicy Bypass '
+                                                           '-File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 '
+                                                           '-RemoteCommand "qsub -q entryq '
+                                                           '/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda3_longq_solve/submit_PK_NORM_R3_METHODA3_LONGQ_EQ.pbs"',
+                                                'conn_digest': 'F9AA053A3D7DA21A',
+                                                'contract_id': 'NORMAL_BASELINE_R3_METHODA3_LONGQ_SOLVE_V1',
+                                                'd_lb_digest': '8386C4CDB49FEF9B',
+                                                'deck_filename': 'PK_NORMAL_R3_METHODA3.inp',
+                                                'deck_heading': 'Method A Adapted Phase-Field Model: '
+                                                                'PK_F1859_J2_C3',
+                                                'deck_sha256': '09CF66658387B9F3EB10B99BF36FC3F0EDE476E2BF8B7187A9F017E53ECFA1A3',
+                                                'execution_mode': 'SOLVE',
+                                                'job': 'PK_NORM_R3_METHODA3_LONGQ_EQ',
+                                                'job_kind': 'SOLVE',
+                                                'manifest_sha256': 'B5DCEFDFF959C889BC18BB3703FFACF61FAE54A59F15E55F79A2298F8231CAB8',
+                                                'mesh_sha256': '536F1A9C231AE0BD52072A7CE0093FB5A3A17024F7D0698B128B995DA460D790',
+                                                'nnode': 45021,
+                                                'nphys': 45009,
+                                                'obst_txt_sha256': '6ADC2FE8AB5511171518773BB9E90BA552D156F22B92117FDB25797B0F6DD141',
+                                                'operation': 'NORMAL_BASELINE_R3_METHODA3_LONGQ_SOLVE',
+                                                'pbs': 'submit_PK_NORM_R3_METHODA3_LONGQ_EQ.pbs',
+                                                'pbs_sha256': '00C9CDF084B149E6592E89DCC693EB36A780D9276FD2E30C19B6F477F32CDA60',
+                                                'predecessor_contract_id': 'NORMAL_BASELINE_R3_METHODA3_LONGQ_DC_V1',
+                                                'predecessor_job': 'PK_NORM_R3_METHODA3_LONGQ_EQ_DC',
+                                                'queue': 'entryq',
+                                                'reservation_id': 'RES-PK_NORM_R3_METHODA3_LONGQ_EQ-0001',
+                                                'run_dir': '/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda3_longq_solve',
+                                                'stage': 2,
+                                                'stage_kind': 'NORMAL_BASELINE_SOLVE',
+                                                'technical_stage': 'C1-2',
+                                                'uel_anchor_sha256': 'E76B563DAF3817B7392A6194A6CF56056EB9032C0F78C352BF2E13AD715953B5',
+                                                'uel_filename': 'f42_mixed_uel_committed_obstacle_exp_v5_r3.for',
+                                                'uel_sha256': '0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A',
+                                                'walltime_hours': 168}})
+
 def _req(cond: bool, msg: str) -> None:
     if not cond:
         raise ValueError(msg)
@@ -4227,11 +4308,13 @@ def validate_g0_manifest(batch: dict, files: dict, job: dict, manifest_path: Pat
     if exp_queue == "entryq":
         # Owner-approved exact resubmission contracts only. Manifest hashes,
         # exact resources, receipt dependencies and all other pins apply below.
-        limit = 36 if prof["contract_id"] in (
+        limit = 168 if prof["contract_id"] in (
+            "NORMAL_BASELINE_R3_METHODA3_LONGQ_SOLVE_V1",
+        ) else (36 if prof["contract_id"] in (
             "NORMAL_BASELINE_R3_CASE4_36H_SOLVE_V1",
             "NORMAL_BASELINE_R3_CASE2R2_36H_SOLVE_V1",
             "NORMAL_BASELINE_R3_CASE3_36H_SOLVE_V1",
-        ) else 12
+        ) else 12)
         _req(1 <= exp_wall_h <= limit, "EXP_V5 G0 entryq walltime exceeds contract limit")
     _req(batch.get("technical_stage") == exp_stage, "EXP_V5 G0 technical_stage mismatch")
     _req(batch.get("campaign_id") == exp_camp, "EXP_V5 G0 campaign_id mismatch")
