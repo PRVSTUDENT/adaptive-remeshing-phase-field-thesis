@@ -26,6 +26,10 @@
 - `1430272.mmaster02` (Case 4 V2 old design): R shortq, 00:26 elapsed.
 - No duplicate submitted. Supersede recommendation: let running V2 finish & harvest, then submit V3/V2 upgraded packages when slot free; see `docs/validation/AUTONOMOUS_DRIVER_V1_PATHAHEAD_UPGRADE_V1_REPORT_20261219.md`.
 
+## V3 submission + 1430272 harvest
+- `1430272.mmaster02` (Case 4 V2) F/Exit 0 harvested to `autonomous_driver_v1_evidence/case4_real_v2/` (STOPPED_PHYSICAL_SNAP_EVENT, 2 accepted cycles, 65.29% peak).
+- Staged V3 C1/C4 to cluster, added guarded-upload allowlist entries for V3/V2 scratch dirs, VerifyOnly PASS both, submitted `1430375.mmaster02` (`PK_AUTODRV_C1_SINGLEJOB_EQ_V3`) and `1430376.mmaster02` (`PK_AUTODRV_C4_SINGLEJOB_EQ_V3`) via `Invoke-Mode1Execution.ps1`; both R shortq. Cumulative PBS accounting 175. Master OPEN.
+
 ## Models
 - Coordinator: DeepSeek.
 - Free subagents: free-worker (`reflection/beam-contributor:free`) harvester images (completed); free-explorer (`stealth/crux-alpha:free`) package/profile integration (completed); a second free-explorer (code review) and free-auditor (`stealth/glyph-cluster:free`) were dispatched but stopped after >6 min without returning; coordinator verified hashes/gate/tests directly.

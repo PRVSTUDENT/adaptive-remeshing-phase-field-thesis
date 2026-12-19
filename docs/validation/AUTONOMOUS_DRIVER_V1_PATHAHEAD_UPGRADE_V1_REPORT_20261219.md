@@ -73,8 +73,17 @@ Read-only guarded `qstat -u pr21vyci` at closeout:
 
 **No duplicate submission was made.** Recommendation: let the two already-running V2 jobs complete and harvest them (`harvest_autodrv_run.py`), since `qdel` requires explicit authorization and their results are useful evidence. For the **DRIVER_PATHAHEAD_UPGRADE_V1** design, submit the rebuilt **V3 Case 1 / Case 4** packages (and then **Case 3 V2** pin-hole BC package) once a cluster slot is free and V2 has terminated — i.e., treat V3/V2 as the intended superseding design, not a simultaneous duplicate. If V2 finishes and passes severance, record both (V2 as pre-upgrade baseline, V3 as upgraded design) rather than re-submitting V2.
 
-## 7. Next
+## 7. V3 Case 1 + Case 4 submission (2026-12-19 ~11:58 CET)
 
-1. Wait for/harvest `1430271` and `1430272`; verify gates/severance.
-2. Stage/preflight and submit V3 Case 1 + Case 4 (and Case 3 V2 pin-hole BC) via `Invoke-Mode1Execution.ps1` when no duplicate active job exists.
-3. Keep Master Goal **OPEN**.
+- Staged both packages to `/scratchtemp/pr21vyci/runs/mode1_autodrv_c{1,4}_singlejob_v3_pathahead_entryq` (bundle, PBS, job_notifications.sh, manifest) after adding guarded-upload allowlist entries for the V3/V2 scratch dirs in `.agents/scripts/Invoke-GuardedSsh.ps1`.
+- `Invoke-Mode1Execution.ps1 -VerifyOnly` PASS for both (`STAGE_B_C1_V3_PREFLIGHT_PROOF_20261219.json`, `STAGE_B_C4_V3_PREFLIGHT_PROOF_20261219.json`).
+- Submitted via `Invoke-Mode1Execution.ps1` (technical preflight PASS; once-only accounting):
+  - `1430375.mmaster02` — `PK_AUTODRV_C1_SINGLEJOB_EQ_V3` (`RES-M1C3-N2-EC4DFA3403A1-PK_AUTODRV_C1_SINGLEJOB_EQ_V3`, submit proof `STAGE_B_C1_V3_SUBMIT_PREFLIGHT_PROOF_20261219.json`).
+  - `1430376.mmaster02` — `PK_AUTODRV_C4_SINGLEJOB_EQ_V3` (`RES-M1C3-N2-58B25E8E9C83-PK_AUTODRV_C4_SINGLEJOB_EQ_V3`, submit proof `STAGE_B_C4_V3_SUBMIT_PREFLIGHT_PROOF_20261219.json`).
+- Both observed **R** in `shortq`; old-design `1430271` (Case 1 V2) still **R**; `1430272` (Case 4 V2) harvested (`STOPPED_PHYSICAL_SNAP_EVENT`, 65.29% peak).
+- Per-cycle mesh+damage snapshot renderer is wired into `harvest_autodrv_run.py`; terminal harvest of `1430375`/`1430376` will produce `figures/cycle_mesh_damage/cycle_XX_<attempt>_mesh_damage.png` and the terminal bridge handoff will carry the image manifest.
+
+## 8. Next
+
+1. Monitor `1430375`/`1430376` to terminal; harvest with per-cycle mesh+damage images; publish terminal bridge handoff with image manifest.
+2. Keep Master Goal **OPEN**.
