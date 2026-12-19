@@ -83,7 +83,14 @@ Read-only guarded `qstat -u pr21vyci` at closeout:
 - Both observed **R** in `shortq`; old-design `1430271` (Case 1 V2) still **R**; `1430272` (Case 4 V2) harvested (`STOPPED_PHYSICAL_SNAP_EVENT`, 65.29% peak).
 - Per-cycle mesh+damage snapshot renderer is wired into `harvest_autodrv_run.py`; terminal harvest of `1430375`/`1430376` will produce `figures/cycle_mesh_damage/cycle_XX_<attempt>_mesh_damage.png` and the terminal bridge handoff will carry the image manifest.
 
-## 8. Next
+## 8. V3 Case 1 terminal failure and BC-collar fix
 
-1. Monitor `1430375`/`1430376` to terminal; harvest with per-cycle mesh+damage images; publish terminal bridge handoff with image manifest.
+- `1430375.mmaster02` terminated `STOPPED_PHYSICAL_SNAP_EVENT` at cycle 1 (wall `00:07:38`, Exit 0; 4/4 attempts SOLVER `NONZERO_EXIT`). Harvested to `autonomous_driver_v1_evidence/case1_real_v3/` (26 files) with **4 per-cycle mesh+damage PNGs** in `figures/cycle_mesh_damage/`.
+- Abaqus `.msg` root cause: `A6-FATAL: EXP_V1 operative bound violation ... d_lb_violation=0.137405590` at the first increment. The BC-collar clamp set transferred `d_node=0` at 102 collar nodes but left the obstacle lower bound `d_lb` unchanged (transferred values up to ~0.137).
+- Fix in `autonomous_driver_abaqus.py`: clamp `tr_state.d_lb[n]=0.0` together with `d_node[n]=0.0` for every BC-collar node. Added targeted regression test `test_06b_bc_collar_clamps_damage_and_lower_bound_consistently` (damage near top boundary so collar nodes have nonzero transferred damage); upgrade suite **8/8 PASS**.
+- Corrected packages built (`build_autodrv_pathahead_v4_packages.py`, old packages preserved): `P0_case1_singlejob_v4_pathahead_entryq`, `P2_case4_singlejob_v4_pathahead_entryq`, `P3_case3_singlejob_v3_pathahead_entryq`; profiles and guarded-upload allowlist updated; not yet submitted (await terminal review/handoff).
+
+## 9. Next
+
+1. Monitor `1430376`/`1430271` to terminal; harvest `1430376` (V3 Case 4) with per-cycle images and publish terminal bridge handoff including the V3 Case 1 failure evidence and corrected V4/V3 proposal.
 2. Keep Master Goal **OPEN**.

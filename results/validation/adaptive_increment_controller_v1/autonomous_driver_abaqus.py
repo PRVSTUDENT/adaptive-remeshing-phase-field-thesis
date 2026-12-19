@@ -1771,6 +1771,12 @@ class AbaqusBackend:
                 if float(tr_state.d_node.get(n, 0.0)) > 0.0:
                     collar_clamped.append(int(n))
                 tr_state.d_node[n] = 0.0
+                # Keep the obstacle lower bound consistent with the clamped damage;
+                # otherwise the UEL reports d_lb_violation at the first increment.
+                if n in tr_state.d_lb:
+                    tr_state.d_lb[n] = 0.0
+                else:
+                    tr_state.d_lb[n] = 0.0
             for eid, conn in list(tr_state.mesh.quads.items()):
                 tr_state.d_elem[eid] = sum(tr_state.d_node[n] for n in conn) / 4.0
             for eid, conn in list(tr_state.mesh.tris.items()):

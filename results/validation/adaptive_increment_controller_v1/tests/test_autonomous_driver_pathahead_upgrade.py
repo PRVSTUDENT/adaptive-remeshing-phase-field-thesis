@@ -231,6 +231,14 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             r"\*NSET, NSET=N_BC_COLLAR\n([\s\S]*?)\n\*AMPLITUDE", deck).group(1).replace("\n", ",").split(","))
         collar_ids = {int(x.strip()) for x in collar_ids if x.strip()}
         self.assertTrue(all(abs(dmap[n]) <= 1e-9 for n in collar_ids if n in dmap))
+        # Obstacle lower bounds must be consistent with the BC-collar damage clamp.
+        ob = (prep["attempt_dir"] / "cb_obstacle_v1.txt").read_text(encoding="ascii")
+        lb_block = ob.split("BEGIND_LB\n", 1)[1].split("\nENDOFD_LB", 1)[0].splitlines()
+        lb = {int(parts[0]): float(parts[1]) for parts in (ln.split() for ln in lb_block if ln.strip())}
+        for n in collar_ids:
+            self.assertAlmostEqual(lb[n], 0.0, places=12, msg=f"collar node {n} d_lb not clamped")
+        for n, dval in dmap.items():
+            self.assertLessEqual(lb[n], dval + 1e-3, msg=f"node {n} d_lb={lb[n]} > d={dval}")
 
     def test_05_prepare_case1_v3_guards_cosine_collar_snapshot(self) -> None:
         cfg = _load_cfg("case1_v3.json", notch_root_x_mm=0.56)
@@ -243,6 +251,32 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
         prep = self._prepare_upgraded(cfg, center=(0.65, 0.50), u2_hold=0.00565,
                                       target=0.00605, advance=0.0004)
         self._assert_upgraded_prepare(cfg, prep, expected_holes=7)
+
+    def test_06b_bc_collar_clamps_damage_and_lower_bound_consistently(self) -> None:
+        # Synthetic damage near the top BC boundary so collar nodes have nonzero
+        # transferred damage and donor lower bound before clamping.
+        cfg = _load_cfg("case1_v3.json", notch_root_x_mm=0.50)
+        prep = self._prepare_upgraded(cfg, center=(0.50, 0.98), u2_hold=0.0069,
+                                      target=0.0072, advance=0.0003)
+        pm = prep["prep_meta"]
+        self.assertGreater(pm["bc_collar"]["clamped_nonzero_d_nodes"], 0)
+        snap = json.loads((prep["attempt_dir"] / "mesh_damage_snapshot.json").read_text(encoding="utf-8"))
+        dmap = {int(n): float(v) for n, v in snap["d_node"]}
+        deck = (prep["attempt_dir"] / prep["deck_name"]).read_text(encoding="utf-8").replace("\r\n", "\n")
+        collar_ids = set()
+        for line in __import__("re").search(
+                r"\*NSET, NSET=N_BC_COLLAR\n([\s\S]*?)\n\*AMPLITUDE", deck).group(1).replace("\n", ",").split(","):
+            if line.strip():
+                collar_ids.add(int(line.strip()))
+        ob = (prep["attempt_dir"] / "cb_obstacle_v1.txt").read_text(encoding="ascii")
+        lb_block = ob.split("BEGIND_LB\n", 1)[1].split("\nENDOFD_LB", 1)[0].splitlines()
+        lb = {int(p[0]): float(p[1]) for p in (ln.split() for ln in lb_block if ln.strip())}
+        self.assertTrue(any(lb[n] == 0.0 and dmap[n] == 0.0 for n in collar_ids))
+        for n in collar_ids:
+            self.assertEqual(dmap[n], 0.0)
+            self.assertEqual(lb[n], 0.0)
+        for n, dval in dmap.items():
+            self.assertLessEqual(lb[n], dval + 1e-3)
 
     def test_07_rebuilt_stageb_v3_and_case3_v2_packages_match_profiles(self) -> None:
         tr = self._load_mod("tr_upg", REPO_ROOT / "scripts/hpc/autonomous_driver_trust_root.py")
@@ -257,6 +291,15 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             ("case3", "case3_v2.json", "P3_case3_singlejob_v2_pathahead_entryq",
              "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2_MANIFEST.json", "AUTODRV_C3_BUNDLE.tar.gz",
              "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2"),
+            ("case1", "case1_v3.json", "P0_case1_singlejob_v4_pathahead_entryq",
+             "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V4_MANIFEST.json", "AUTODRV_C1_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V4"),
+            ("case4", "case4_v3.json", "P2_case4_singlejob_v4_pathahead_entryq",
+             "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V4_MANIFEST.json", "AUTODRV_C4_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V4"),
+            ("case3", "case3_v2.json", "P3_case3_singlejob_v3_pathahead_entryq",
+             "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V3_MANIFEST.json", "AUTODRV_C3_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V3"),
         ]
         for case, cfg_name, pkg_dir, manifest_name, bundle, contract in cases:
             cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / cfg_name)
