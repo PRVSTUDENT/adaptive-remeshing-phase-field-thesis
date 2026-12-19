@@ -73,6 +73,8 @@ def main() -> int:
     ap.add_argument("--skip-coupled", action="store_true")
     ap.add_argument("--deploy-dc", action="store_true")
     ap.add_argument("--extra-transfer-iters", type=int, default=2)
+    ap.add_argument("--variant", default="")
+    ap.add_argument("--step1-controls", default="")
     a = ap.parse_args()
 
     ev = Path(a.donor_ev)
@@ -98,18 +100,22 @@ def main() -> int:
         raise SystemExit(f"u2_adv {u2_adv} must exceed donor u2 {donor_state.u_ext_mm}")
 
     u_tag = f"{int(round(u2_adv * 1e6)):06d}"
-    tag = f"C2_PA_C{a.cycle:02d}"
-    job_base = a.job_base or f"PK_C2_PA_C{a.cycle:02d}_U{u_tag}"
+    variant = a.variant.strip().upper()
+    cc = f"{a.cycle:02d}{variant}"
+    cc_lower = f"{a.cycle:02d}{variant.lower()}"
+    tag = f"C2_PA_C{cc}"
+    job_base = a.job_base or f"PK_C2_PA_C{cc}_U{u_tag}"
     deck_name = a.deck_name or f"{job_base}.inp"
-    pkg_dir_name = a.pkg_dir_name or f"P1_case2_pa_c{a.cycle:02d}_u{u_tag}_entryq"
-    run_dir_base = a.run_dir_base or f"/scratchtemp/pr21vyci/runs/mode1_c2_pa_c{a.cycle:02d}_u{u_tag}"
-    campaign_id = f"CB_R2_P1_C2_PA_C{a.cycle:02d}"
+    pkg_dir_name = a.pkg_dir_name or f"P1_case2_pa_c{cc_lower}_u{u_tag}_entryq"
+    run_dir_base = a.run_dir_base or f"/scratchtemp/pr21vyci/runs/mode1_c2_pa_c{cc_lower}_u{u_tag}"
+    campaign_id = f"CB_R2_P1_C2_PA_C{cc}"
     dc_contract = f"{job_base}_EQ_DC_EXACT_BINDING_V1"
     sv_contract = f"{job_base}_EQ_EXACT_BINDING_V1"
-    dc_trust = f"LANE_B_P1_C2_PA_C{a.cycle:02d}_DC_CONTRACT_ID"
-    sv_trust = f"LANE_B_P1_C2_PA_C{a.cycle:02d}_SOLVE_CONTRACT_ID"
-    dc_ssh = f"$isLaneBP1C2PaC{a.cycle:02d}DcUpload"
-    sv_ssh = f"$isLaneBP1C2PaC{a.cycle:02d}SolveUpload"
+    dc_trust = f"LANE_B_P1_C2_PA_C{cc}_DC_CONTRACT_ID"
+    sv_trust = f"LANE_B_P1_C2_PA_C{cc}_SOLVE_CONTRACT_ID"
+    dc_ssh = f"$isLaneBP1C2PaC{cc}DcUpload"
+    sv_ssh = f"$isLaneBP1C2PaC{cc}SolveUpload"
+    step1_controls = a.step1_controls or STEP1_CONTROLS
     bnodes = set(donor_state.mesh.n_top) | set(donor_state.mesh.n_bottom) | set(donor_state.mesh.n_pin)
     hole = (c2.HOLE_CX, c2.HOLE_CY, c2.HOLE_R)
 
@@ -179,18 +185,18 @@ def main() -> int:
 
     donor_meta = dict(donor_meta)
     donor_meta["trigger_branch"] = (
-        f"PATH_AHEAD_C{int(a.cycle):02d} (donor {a.donor_job} S{a.donor_step} Inc{a.donor_inc}; "
+        f"PATH_AHEAD_C{cc} (donor {a.donor_job} S{a.donor_step} Inc{a.donor_inc}; "
         f"lookahead={a.lookahead_l0}*l0, boundary={a.boundary_l0}*l0, h_gate=l0/2)"
     )
     if a.donor_label:
         donor_meta["donor_label"] = a.donor_label
 
     hypothesis = (
-        f"CASE2_PATHAHEAD_RERUN_V1 Cycle C{int(a.cycle):02d} (HND-...-035 APPROVE/CONTINUE): donor {a.donor_job} "
+        f"CASE2_PATHAHEAD_RERUN_V1 Cycle C{cc} (HND-...-035 APPROVE/CONTINUE): donor {a.donor_job} "
         f"S{a.donor_step} Inc{a.donor_inc} (u2={donor_state.u_ext_mm:.7f} mm, max_d={donor_meta['donor_max_d']:.4f}); "
         f"conforming Q4+T3 path-ahead receiver {len(tr_state.mesh.quads)+len(tr_state.mesh.tris)} el "
         f"({len(tr_state.mesh.quads)} Q4 + {len(tr_state.mesh.tris)} T3, 0 ties, h_target={a.h_target_ratio*c2.L0_MM:.4f} mm); "
-        f"Step-1 NOLS hold at {donor_state.u_ext_mm:.7f} mm (LINE SEARCH=0 disclosed, controls {STEP1_CONTROLS}), "
+        f"Step-1 NOLS hold at {donor_state.u_ext_mm:.7f} mm (LINE SEARCH=0 disclosed, controls {step1_controls}), "
         f"Step-2 NOLS advance du2=+{u2_adv-donor_state.u_ext_mm:.6f} -> u2_adv={u2_adv:.6f} mm "
         f"({a.n_inc} inc, dt={1.0/a.n_inc:.6f}, EXTRAPOLATION=NO); hard path-ahead gate evaluated every increment."
     )
@@ -227,7 +233,7 @@ def main() -> int:
         fix_bottom_u1_all=False,
         step1_ramp=False,
         step1_dt=0.1,
-        step1_time_controls=STEP1_CONTROLS,
+        step1_time_controls=step1_controls,
         step2_inc_max=1000,
         step2_field_freq=1,
         step2_restart_freq=5,
