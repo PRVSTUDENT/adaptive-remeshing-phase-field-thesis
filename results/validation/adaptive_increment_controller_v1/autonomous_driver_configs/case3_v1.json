@@ -1,0 +1,88 @@
+{
+  "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
+  "case_id": "case3",
+  "title": "Pandey & Kumar (2025) Sec 4.3 Rectangular Notched Plate with Hole and Pin-Hole Pull BCs (V1)",
+  "status": "CONFIGURED_PINHOLE_BC_READY_PENDING_STAGE_B_PASS",
+  "l0_mm": 0.285,
+  "material": {
+    "E_gpa": 210.0,
+    "nu": 0.3,
+    "gc_kn_mm": 0.00228,
+    "k_res": 1e-07,
+    "provenance": "Frozen benchmark constants from configs/remeshing/method_c_case3_notched_plate.json; unchanged by driver."
+  },
+  "geometry": {
+    "bc_mode": "pin_hole_pull",
+    "fix_bottom_u1_all": true,
+    "rp_coords_mm": [20.0, 100.0],
+    "slit_y": 70.0,
+    "slit_a0": 10.0,
+    "slit_thickness_mm": 0.4,
+    "notch_root_x_mm": 10.0,
+    "expected_holes": 3,
+    "hole_radius_check_tol_mm": 1.5e-05,
+    "plate_bounds": [0.0, 65.0, 0.0, 120.0],
+    "voids": [
+      {"name": "central_hole", "x": 36.5, "y": 51.0, "r": 10.0},
+      {"name": "lower_pin_hole", "x": 20.0, "y": 20.0, "r": 5.0},
+      {"name": "upper_pin_hole", "x": 20.0, "y": 100.0, "r": 5.0}
+    ],
+    "tip_rule": "max_x_d_ge_threshold",
+    "tip_d_threshold": 0.5
+  },
+  "coarse_donor": {
+    "deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/solve/PK_C3_C00_EXP5R2_DONOR_V1.inp",
+    "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+    "job_base": "AUTOC3_C00_COARSE",
+    "campaign_id": "AUTONOMOUS_DRIVER_V1_CASE3",
+    "causal_cutoff": {
+      "rule": "max_d_threshold",
+      "threshold": 0.35,
+      "scan": "chronological_first_crossing",
+      "fallback": "last_frame",
+      "expected_from_recorded": {
+        "source": "1430172.mmaster02 (PK_C3_C00_EXP5R2_DONOR_V1_EQ) Step-1 Inc 589 causal prefix",
+        "u2_mm": 0.044735,
+        "max_d": 0.350136,
+        "elems": 4671
+      }
+    }
+  },
+  "cycle": {
+    "refinement": {
+      "strategy": "red_green_current",
+      "ratio": 1.25,
+      "red_green": {
+        "allowed_max_level": 1,
+        "zz_top_frac": 0.04,
+        "zz_top_count": 180,
+        "min_elem_area_mm2": 0.25,
+        "max_elem_d_elem": 0.6,
+        "apply_arc_snapback": true,
+        "notes": "Conforming red-green refinement with 3-hole circular arc snapback and 0.4 mm open-notch verification, matching recorded Case 3 C01-C06L; 0.25 mm^2 area floor keeps single-job element count bounded (~6k-14k) within 16 GB/12h."
+      }
+    },
+    "u2_advance_mm": 0.025,
+    "step2_num_increments": 50,
+    "step1_line_search": false,
+    "step2_line_search": false,
+    "step2_extrapolation": "NO",
+    "max_cycles": 30,
+    "hold_gate_pct": 5.0,
+    "max_halvings": 3,
+    "severance": {
+      "rf2_fraction_of_peak": 0.05
+    },
+    "wall_budget_sec": 39600.0
+  },
+  "solver": {
+    "backend": "abaqus",
+    "abaqus_executable": "abaqus",
+    "cpus": 1,
+    "memory_gb": 16,
+    "per_attempt_timeout_sec": 14400.0,
+    "inactivity_timeout_sec": 7200.0,
+    "job_prefix": "AUTOC3",
+    "notes": "Single rank serial inside one PBS allocation; lower pin hole (N_BOTTOM) fully fixed U1=U2=0, upper pin hole (N_TOP) U1=0 with DOF2 tied to RP 999999 at (20.0, 100.0)."
+  }
+}

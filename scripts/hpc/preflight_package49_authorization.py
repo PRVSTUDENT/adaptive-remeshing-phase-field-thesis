@@ -145,6 +145,22 @@ AUTODRV_PROFILES = {
         'walltime_hours': 12,
         'queue': 'entryq',
     },
+    'AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V1': {
+        'job': 'PK_AUTODRV_C3_SINGLEJOB_EQ_V1',
+        'job_kind': 'SOLVE',
+        'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v1_entryq',
+        'manifest_filename': 'M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V1_MANIFEST.json',
+        'manifest_sha': '906A0D55874F47912EB1606DC4A8B48FF797893C594E7FEFA199BE8C2712B329',
+        'pbs': 'submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V1.pbs',
+        'pbs_sha': 'C3522559E5ED608F23FF8C7DE5A730000F4EB462D47BE8400F03AD94FDA30B4E',
+        'bundle_filename': 'AUTODRV_C3_BUNDLE.tar.gz',
+        'bundle_sha': 'CF70A2715774EF5806921D1FF33BB98BEE80BF574056FAB070C399CB57748315',
+        'config_filename': 'case3_v1.json',
+        'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
+        'command_sha': 'A156109789BDDB11B24FA0BA800AA8AC1BC62AE4647FB1B2FED81974D14A3100',
+        'walltime_hours': 12,
+        'queue': 'entryq',
+    },
 }
 AUTODRV_PROFILE = AUTODRV_PROFILES[AUTODRV_CONTRACT_ID]
 

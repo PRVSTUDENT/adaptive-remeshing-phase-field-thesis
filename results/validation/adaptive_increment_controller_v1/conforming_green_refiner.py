@@ -59,6 +59,7 @@ def verify_mesh_strictly_conforming(
     plate_bounds: Tuple[float, float, float, float] = (0.0, 1.0, 0.0, 1.0),
     slit_y: float = 0.50,
     slit_a0: float = 0.50,
+    slit_thickness: float = 0.0,
     circles: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """Fail-closed topological check: 0 hanging nodes, 0 non-manifold edges, all J>0."""
@@ -127,7 +128,20 @@ def verify_mesh_strictly_conforming(
             or (abs(y1 - ymin) < 1e-6 and abs(y2 - ymin) < 1e-6)
             or (abs(y1 - ymax) < 1e-6 and abs(y2 - ymax) < 1e-6)
         )
-        on_slit = max(abs(y1 - slit_y), abs(y2 - slit_y)) <= 2.0e-3 and max(x1, x2) <= slit_a0 + 1.0e-4
+        half_t = 0.5 * float(slit_thickness)
+        on_slit_flank = (
+            abs(y1 - slit_y) <= half_t + 2.0e-3
+            and abs(y2 - slit_y) <= half_t + 2.0e-3
+            and max(x1, x2) <= slit_a0 + 1.0e-4
+        )
+        on_slit_end = (
+            half_t > 0.0
+            and abs(x1 - slit_a0) <= 2.0e-3
+            and abs(x2 - slit_a0) <= 2.0e-3
+            and min(y1, y2) >= slit_y - half_t - 2.0e-3
+            and max(y1, y2) <= slit_y + half_t + 2.0e-3
+        )
+        on_slit = on_slit_flank or on_slit_end
         on_hole = any(
             abs(math.hypot(x1 - c["cx"], y1 - c["cy"]) - c["r"]) < 2.5e-4
             and abs(math.hypot(x2 - c["cx"], y2 - c["cy"]) - c["r"]) < 2.5e-4
@@ -163,6 +177,9 @@ def refine_multilevel_red_green_from_base(
     level_predicates: Optional[List[Callable[[float, float], bool]]] = None,
     slit_y: float = 0.50,
     slit_a0: float = 0.50,
+    plate_bounds: Tuple[float, float, float, float] = (0.0, 1.0, 0.0, 1.0),
+    slit_thickness: float = 0.0,
+    hole_interior_tol_mm: float = 1.0e-7,
 ) -> Dict[str, Any]:
     """Perform multi-level Red-Green conforming refinement starting from conforming M0.
 
@@ -173,7 +190,7 @@ def refine_multilevel_red_green_from_base(
     every hole edge BEFORE building green closure triangles.
     """
     circles_m0 = hsm.detect_circular_hole_boundaries(
-        base_nodes, base_quads, base_tris, slit_y=slit_y, slit_a0=slit_a0
+        base_nodes, base_quads, base_tris, plate_bounds=plate_bounds, slit_y=slit_y, slit_a0=slit_a0
     )
     hole_edge_circle: Dict[Tuple[int, int], Dict[str, Any]] = {}
     base_ec: Dict[Tuple[int, int], int] = defaultdict(int)
@@ -412,7 +429,8 @@ def refine_multilevel_red_green_from_base(
 
     # Verify strict conformity + intact hole interiors
     conf_cert = verify_mesh_strictly_conforming(
-        nodes, final_quads, final_tris, slit_y=slit_y, slit_a0=slit_a0, circles=circles_m0
+        nodes, final_quads, final_tris, plate_bounds=plate_bounds, slit_y=slit_y, slit_a0=slit_a0,
+        slit_thickness=slit_thickness, circles=circles_m0
     )
     hole_checks = []
     for c in circles_m0:
@@ -420,7 +438,7 @@ def refine_multilevel_red_green_from_base(
         hole_checks.append({
             "cx": c["cx"], "cy": c["cy"], "r": c["r"],
             "min_node_radius_mm": min_r,
-            "hole_interior_untouched": min_r >= c["r"] - 1.0e-7,
+            "hole_interior_untouched": min_r >= c["r"] - float(hole_interior_tol_mm),
         })
         if not hole_checks[-1]["hole_interior_untouched"]:
             raise ValueError(f"Hole interior violated after green closure: min_r={min_r:.8f} < {c['r']:.6f}")

@@ -695,8 +695,17 @@ class AutonomousDriver:
         self.clock = clock if clock is not None else SystemClock()
         self.mode = mode
         if self.mode == "real" and self.case_id in REAL_BLOCKED_CASE_REASONS:
-            raise ValueError(
-                f"REAL_EXECUTION_BLOCKED:{self.case_id}:{REAL_BLOCKED_CASE_REASONS[self.case_id]}")
+            geom = self.cfg.get("geometry") or {}
+            pin_hole_ok = (
+                self.case_id == "case3"
+                and str(geom.get("bc_mode", "")) == "pin_hole_pull"
+                and geom.get("fix_bottom_u1_all") is True
+                and isinstance(geom.get("rp_coords_mm"), list)
+                and len(geom.get("rp_coords_mm")) == 2
+            )
+            if not pin_hole_ok:
+                raise ValueError(
+                    f"REAL_EXECUTION_BLOCKED:{self.case_id}:{REAL_BLOCKED_CASE_REASONS[self.case_id]}")
         self.logger = DriverLogger(self.run_dir / "driver.log.jsonl", self.clock)
 
         # state machine variables (persisted in checkpoint)

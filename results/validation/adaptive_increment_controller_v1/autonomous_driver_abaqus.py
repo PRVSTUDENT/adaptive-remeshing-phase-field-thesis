@@ -223,21 +223,39 @@ def copy_and_verify_uel(adir: Path, uel_src: Path) -> Path:
     return dst
 
 
+def _parse_mesh_for_cfg(inp_path: Path, cfg: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Parse physical mesh and normalize Case 3 pin-hole NSET aliases (N_LOWER_HOLE/N_UPPER_HOLE)."""
+    del cfg
+    m = sixg.parse_case1_inp_mesh(inp_path)
+    if not m.get("n_bottom") and m.get("n_lower_hole"):
+        m["n_bottom"] = set(m["n_lower_hole"])
+    if not m.get("n_top") and m.get("n_upper_hole"):
+        m["n_top"] = set(m["n_upper_hole"])
+    if not m.get("n_pin") and m.get("n_bottom"):
+        m["n_pin"] = {min(m["n_bottom"])}
+    return m
+
+
 # ---- Cycle deck writer (EXP_V5_R2 unmodified physics, hold + advance steps) -------
 def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedState, *,
                      job_base: str, deck_name: str, u2_hold: float, u2_target: float,
                      step2_num_increments: int, step1_line_search: bool,
                      step2_line_search: bool, step2_extrapolation: str) -> Dict[str, Any]:
     """Deck text mirrors build_c2_c01_conforming_package.build_conforming_cycle_packages
-    (EXP_V5_R2 header, CONST_HOLD Step-1 Hold, monotonic *STATIC Step-2 Advance)."""
+    (EXP_V5_R2 header, CONST_HOLD Step-1 Hold, monotonic *STATIC Step-2 Advance; supports
+    Case 3 pin-hole pull BCs via geometry.rp_coords_mm and geometry.fix_bottom_u1_all)."""
     deck_path = adir / deck_name
+    geom = cfg.get("geometry") or {}
+    rp_raw = geom.get("rp_coords_mm", [0.5, 1.0])
+    rp_coords = (float(rp_raw[0]), float(rp_raw[1]))
+    fix_bottom_u1_all = bool(geom.get("fix_bottom_u1_all", False))
     sdb.write_3layer_exp_v5_deck(
         deck_path,
         tr_state.mesh.nodes, tr_state.mesh.quads, tr_state.mesh.tris,
         bottom_nids=sorted(tr_state.mesh.n_bottom),
         top_nids=sorted(tr_state.mesh.n_top),
         pin_nid=min(tr_state.mesh.n_pin),
-        rp_coords=(0.5, 1.0),
+        rp_coords=rp_coords,
         l0_mm=float(cfg["l0_mm"]),
         gc_kn_mm=float(cfg["material"]["gc_kn_mm"]),
         e_gpa=float(cfg["material"]["E_gpa"]),
@@ -294,6 +312,11 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
         "*END STEP",
         "",
     ]
+    bc_lines = (
+        ["N_BOTTOM, 1, 1, 0.0", "N_BOTTOM, 2, 2, 0.0"]
+        if fix_bottom_u1_all
+        else ["N_BOTTOM, 2, 2, 0.0"]
+    )
     new_steps = "\n".join([
         "*AMPLITUDE, NAME=CONST_HOLD",
         "0.0, 1.0, 1.0, 1.0",
@@ -305,7 +328,7 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
         "*CONTROLS, PARAMETERS=LINE SEARCH",
         ("4" if step1_line_search else "0"),
         "*BOUNDARY",
-        "N_BOTTOM, 2, 2, 0.0",
+    ] + bc_lines + [
         "N_PIN, 1, 1, 0.0",
         "N_TOP, 1, 1, 0.0",
         "N_RP, 1, 1, 0.0",
@@ -350,6 +373,8 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
             "step2_extrapolation": step2_extrapolation,
             "u2_hold_mm": float(u2_hold),
             "u2_target_mm": float(u2_target),
+            "rp_coords_mm": [rp_coords[0], rp_coords[1]],
+            "fix_bottom_u1_all": bool(fix_bottom_u1_all),
         },
     }
 
@@ -486,7 +511,7 @@ def load_state_from_outputs(inp_path: Path, ev_dir: Path, cfg: Dict[str, Any], *
                             preloaded: Optional[Tuple[Dict[Tuple[int, int], Dict[str, Any]], Dict[str, Any]]] = None
                             ) -> Tuple[aic.CommittedState, Dict[str, Any]]:
     """Generic donor-state loader (same fields as recorded cycle builders)."""
-    mesh_raw = sixg.parse_case1_inp_mesh(inp_path)
+    mesh_raw = _parse_mesh_for_cfg(inp_path, cfg)
     nodes = mesh_raw["nodes"]; quads = mesh_raw["quads"]; tris = mesh_raw["tris"]
     nphys = len(quads) + len(tris)
     if preloaded is not None:
@@ -718,7 +743,9 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     rg = cfg["cycle"]["refinement"]["red_green"]
     geom = cfg["geometry"]
     sy = float(geom["slit_y"]); sa = float(geom["slit_a0"])
+    slit_t = float(geom.get("slit_thickness_mm", 0.0))
     pb = tuple(float(x) for x in geom.get("plate_bounds", [0.0, 1.0, 0.0, 1.0]))
+    tol = float(geom.get("hole_radius_check_tol_mm", 1.5e-5))
     marked, branch, sel_info = pilot.select_driver_marked_eids(
         donor_st, allowed_max_level=int(rg.get("allowed_max_level", 1)),
         zz_top_frac=float(rg.get("zz_top_frac", 0.02)),
@@ -730,7 +757,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     amin = float(rg.get("min_elem_area_mm2", 0.0))
     cand_eids = {e for e in marked if donor_st.d_elem[e] < max_d_el} | top_zz
     slit_nodes: set[int] = set()
-    if sy >= 0.0 and sa > 0.0:
+    if sy >= 0.0 and sa > 0.0 and slit_t <= 0.0:
         slit_nodes = {
             int(n) for n, xy in donor_st.mesh.nodes.items()
             if abs(float(xy[1]) - sy) < 1.0e-6 and float(xy[0]) <= sa + 1.0e-6
@@ -751,6 +778,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         donor_st.mesh.nodes, donor_st.mesh.quads, donor_st.mesh.tris,
         bottom_nids=donor_st.mesh.n_bottom, top_nids=donor_st.mesh.n_top, pin_nids=donor_st.mesh.n_pin,
         marked_eids_by_level=[marked_final], slit_y=sy, slit_a0=sa,
+        plate_bounds=pb, slit_thickness=slit_t, hole_interior_tol_mm=tol,
     )
     if bool(rg.get("apply_arc_snapback", True)) and circles:
         snap_info = hsm.apply_arc_snapback_on_ref_out(
@@ -758,7 +786,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         ref_out = snap_info["ref_out"]
     conf = cgr.verify_mesh_strictly_conforming(
         ref_out["nodes"], ref_out["quads"], ref_out["tris"],
-        plate_bounds=pb, slit_y=sy, slit_a0=sa, circles=circles)
+        plate_bounds=pb, slit_y=sy, slit_a0=sa, slit_thickness=slit_t, circles=circles)
     tol = float(geom.get("hole_radius_check_tol_mm", 1.5e-5))
     hole_checks = []
     for c in circles:
@@ -792,7 +820,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
 def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
                     donor_state: Dict[str, Any]) -> Dict[str, Any]:
     del adir
-    mesh_raw = sixg.parse_case1_inp_mesh(inp_path)
+    mesh_raw = _parse_mesh_for_cfg(inp_path, cfg)
     nodes = mesh_raw["nodes"]; quads = mesh_raw["quads"]; tris = mesh_raw["tris"]
     nphys = len(quads) + len(tris)
     dat_incs, odb = read_dat_and_odb(Path(inp_path).parent, job)
@@ -1266,9 +1294,10 @@ class AbaqusBackend:
 
         circles = hsm.detect_circular_hole_boundaries(
             ref_out["nodes"], ref_out["quads"], ref_out["tris"], plate_bounds=pb, slit_y=sy, slit_a0=sa)
+        slit_t = float(geom.get("slit_thickness_mm", 0.0))
         conf = cgr.verify_mesh_strictly_conforming(
             ref_out["nodes"], ref_out["quads"], ref_out["tris"],
-            plate_bounds=pb, slit_y=sy, slit_a0=sa, circles=circles)
+            plate_bounds=pb, slit_y=sy, slit_a0=sa, slit_thickness=slit_t, circles=circles)
         if not conf.get("conforming_q4_t3") or int(conf.get("hanging_ties", -1)) != 0:
             raise RuntimeError(f"Receiver mesh failed strict conformity: {conf}")
         tol = float(geom.get("hole_radius_check_tol_mm", 1.5e-5))
@@ -1443,6 +1472,7 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v4.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v5.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v1.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4.json",
         "results/validation/adaptive_increment_controller_v1/adaptive_increment_controller.py",
         "results/validation/adaptive_increment_controller_v1/conforming_green_refiner.py",
