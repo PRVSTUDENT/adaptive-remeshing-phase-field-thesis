@@ -1,0 +1,67 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-AUTODRV-PATHAHEAD-V3-TERMINAL-20261219-001",
+
+  "task_id": "DRIVER_PATHAHEAD_UPGRADE_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "review_summary": "V3 failure root cause accepted: BC-collar d_node/d_lb mismatch, fix + regression test sound. Donors reached max_d 0.30 correctly. Per-cycle images published pre-solve.",
+
+  "evidence": ["commit e7d283a20", "8/8 tests", "V4 manifests 2646B37D/F7FBFE41"],
+
+  "gaps": ["V4 severance unverified"],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Stage/VerifyOnly and submit V4 Case1+Case4 in parallel now, then Case3 V3. Monitor terminal, harvest per-cycle images, bridge handoff. No duplicates. Report models. Master OPEN.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "method_c_complex_models_sequential",
+
+    "numerical_uncertainty": "V4 cycle1 convergence unverified until run",
+
+    "expected_numerical_result": "V4 Case1+4 severance with path-ahead images",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING",
+
+    "causal_evidence": {
+
+      "donor_sha256": "2646B37D56D71BE8718B175CF310E6BD64966EBC54EB31156ADC83BA6363F1D4",
+
+      "donor_step": "V4 Case1 manifest",
+
+      "indicator_frame_range": "planned",
+
+      "held_out_later_solution": "terminal pending",
+
+      "uses_future_frames": false,
+
+      "remesh_time": 1.0,
+
+      "maximum_indicator_time": 1.0
+
+    }
+
+  }
+
+}
