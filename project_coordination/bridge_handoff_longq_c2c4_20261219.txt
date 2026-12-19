@@ -1,0 +1,59 @@
+[BRIDGE_HANDOFF_ID=HND-NORM-LONGQ-C2C4-20261219-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+```json
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-NORM-LONGQ-C2C4-20261219-001",
+  "task_id": "NORM_LONGQ_C2C4_20261219",
+  "title": "Case3 36h benchmark stopped; Case2/Case4 168h longq datachecks pass and longq solves queued",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Unknown; the 168h longq solves are queued and unrun, so no new terminal force, Reaction/energy or crack-path number exists yet. The 36h Case2/Case4 runs are still in flight at 21h35 and 29h49 elapsed and their terminal numbers are unproven.",
+    "expected_numerical_result": "If the 168h walltime removes the watchdog truncation, Case2 and Case4 should reach a later Riks step and a later force minimum than their 36h predecessors; the expected measurable result is the additional completed step index and peak RF magnitude beyond the 36h terminal frame, not a new physical claim.",
+    "indicator_type": "DAMAGE_INFORMED_SIZING",
+    "indicator_role": "PHASE_FIELD_BASELINE_DAMAGE",
+    "causal_evidence_status": "MISSING"
+  },
+  "provenance_note": "No adaptive remeshing, no MISESERI sizing and no image artifacts are produced by this action. These are uniform-mesh R3 normal baselines; the indicator fields above are schema-required descriptors of the phase-field damage variable that drives the solution, not a claim of adaptive sizing or native stress-recovery causality.",
+  "commit_sha": "2924a53ac",
+  "execution_evidence": {
+    "stopped": {
+      "job": "1430156.mmaster02",
+      "name": "PK_NORM_R3_CASE3_36H_EQ",
+      "action": "qdel user-authorized",
+      "elapsed_at_stop": "29h09m of 36h mediumq",
+      "result_claimed": false,
+      "note": "Case3 benchmark dataset frozen; no Case3 longq package submitted by order of the user."
+    },
+    "longq_datachecks": [
+      {"job": "1430585.mmaster02", "name": "PK_NORM_R3_CASE2R2_LONGQ_EQ_DC", "state": "F", "exit_status": 0, "receipt_passed": true, "dat_sha256": "882094510A92C2EE2C4F3388E7CFA81CC7482EE181E50246E5F37B4967DD3DD0", "stage1_receipt_sha256": "DCCF6ADFFC54C15EAE14B3B78AE6436EF083209DD61801999D6B8662F44FB2B5"},
+      {"job": "1430586.mmaster02", "name": "PK_NORM_R3_CASE4_LONGQ_EQ_DC", "state": "F", "exit_status": 0, "receipt_passed": true, "dat_sha256": "33641B653E234657B504525C06852B909E230AC4190A74A8DE93DE2CECD778B8", "stage1_receipt_sha256": "8BBA3311717C66C56FE3ADF920EFF1D25CF9E4FB3DD5F0C1BB6D590A015D8BCF"}
+    ],
+    "longq_solves_queued": [
+      {"job": "1430587.mmaster02", "name": "PK_NORM_R3_CASE2R2_LONGQ_EQ", "queue": "longq", "walltime_hours": 168, "ncpus": 1, "memory_gb": 16, "state": "Q"},
+      {"job": "1430588.mmaster02", "name": "PK_NORM_R3_CASE4_LONGQ_EQ", "queue": "longq", "walltime_hours": 168, "ncpus": 1, "memory_gb": 16, "state": "Q"}
+    ],
+    "unchanged": {
+      "uel_sha256": "0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A",
+      "case2_deck_sha256": "929C466D44F5D4E2BBD83D72E2995BF4A2E7047AE5BE1A51B180567FC38717B3",
+      "case4_deck_sha256": "8441950543460C9C4830B8577987BA266F07EE3C3D21412419B4C178CEA70459",
+      "formulation": "R3 capacity-only, byte-identical decks/UEL/obstacle to the 36h predecessors; single-rank serial; no MPI, no SMP"
+    },
+    "still_running_from_before": [
+      {"job": "1430043.mmaster02", "name": "PK_NORM_R3_CASE4_36H_EQ", "elapsed": "29h49m of 36h"},
+      {"job": "1430228.mmaster02", "name": "PK_NORM_R3_CASE2R2_36H_EQ", "elapsed": "21h35m of 36h"},
+      {"job": "1430273.mmaster02", "name": "PK_NORM_R3_METHODA3_LONGQ_EQ", "queue": "longq", "state": "Q"}
+    ],
+    "unregistered_foreign_jobs_observed": ["1430583.mmaster02 PK_AUTODR* shortq R", "1430584.mmaster02 PK_AUTODR* mediumq Q"],
+    "compute_node_notification_delivery": "UNRESOLVED (login-node submission delivery PASS)"
+  },
+  "request": "Review the stop/submit action and return decision APPROVE, REJECT or INSUFFICIENT_EVIDENCE with master_goal_status OPEN and BOTH next_instruction_to_antigravity AND a top-level next_operation object (goal_id METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, method METHOD_C, operation normal_baseline_resolution, numerical_uncertainty >=12 chars, expected_numerical_result >=12 chars, indicator_type, indicator_role, causal_evidence_status). State explicitly whether the Case3 36h dataset must be retained as a truncated-benchmark reference and whether the two 36h predecessors should be allowed to hit the 36h watchdog while the 168h longq duplicates run concurrently."
+}
+```
+
+This is an execution-status handoff, not a framework revision: there is no new mesh, no image and no numerical result to inspect. The only claims are scheduler facts (PBS ids, terminal states, exit codes), receipt hashes recorded locally under project_coordination/ and models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_longq/, and the unchanged deck/UEL hashes listed above. No Case3 result is claimed after the stop.
+
+Return exactly one json-fenced JSON response object and no surrounding prose.
