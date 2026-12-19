@@ -121,8 +121,9 @@ def main() -> int:
         h_gate_ratio=pag.H_GATE_RATIO, lookahead_l0=a.lookahead_l0, boundary_l0=a.boundary_l0,
         d_front=pag.D_FRONT, d_max_intact=pag.D_MAX_INTACT, d_tip=pag.D_TIP, hole=hole,
     )
-    if gate_donor["trigger"]:
-        raise RuntimeError(f"Donor state already breaches hard gate (remesh should have been at earlier frame): {gate_donor}")
+    donor_at_trigger = bool(gate_donor["trigger"])
+    if donor_at_trigger and (gate_donor.get("tip_to_coarse_edge_mm") is None or gate_donor["tip_to_coarse_edge_mm"] <= 0.0):
+        raise RuntimeError(f"Donor state has exited the refined zone before remesh: {gate_donor}")
 
     t0 = time.time()
     mark_radius_l0 = (a.lookahead_l0 + a.boundary_l0) if a.mark_radius_l0 is None else float(a.mark_radius_l0)
@@ -274,6 +275,7 @@ def main() -> int:
             "max_d_initial_trigger": 0.30,
         },
         "gate_at_donor": gate_donor,
+        "donor_at_trigger": donor_at_trigger,
         "gate_after_transfer": gate_transfer,
         "recipient_refinement": ref_summary,
         "recipient_marking_initial": mark_summary,
