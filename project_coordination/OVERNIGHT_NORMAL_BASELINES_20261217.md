@@ -430,3 +430,40 @@ The two 36h benchmark runs have already passed the increments where their 12 h p
   - Combined CSV (`3,297` rows, dimensional + normalized, all curves starting at `(0,0)`): `results/validation/normal_baseline_20261218/case1_three_way_rf_u2_data.csv`, SHA-256 `AB5D2C42C21405DF1468B687D0E86D921B2C82E8227F8C9B94AF3C07206CBEB0`.
   - Metadata JSON: `results/validation/normal_baseline_20261218/case1_three_way_rf_u2_metadata.json`.
 - **Key Physical Disclosure (flagged prominently in plot & caption):** Method C coarse donor (`1429623`, `2,906` elements, Step-1 Inc `288`: `u2 = 0.006934 mm`, `RF2 = 0.894492 kN`) is **already `+12.77%` above the Normal benchmark peak** (`1430160`, `30,056` elements: `0.793233 kN` @ `0.006245 mm`) *before* adaptive Cycle C01 begins. Method A (`1430211`, `20,193` elements) peaks at `0.818335 kN` @ `0.006512 mm` (`+3.16%`, normalized L2 `41.73%`); Method C (`C01–C08`, `2,906 → 6,897` elements) peaks at `1.032959 kN` @ `0.008434 mm` (`+30.22%`, normalized L2 `54.44%`). All three sever (`0.25% / 0.48% / 1.16%` of peak at `u2 = 0.009734 mm`). Master goal **OPEN**.
+
+# 19 December 2026 — Terminal Harvest V3 (DeepSeek coordinator + free subagents)
+
+**Models (attribution):** Coordinator and sole writer = `commandcode-deepseek-v4.1-flash` (high effort). Independent read-only verification subagents = `free-auditor` (Glyph Cluster) and `free-explorer` (Crux Alpha). Task `NORMAL_BASELINES_TERMINAL_HARVEST_V3`. Session claimed at commit `101306f9b`; master `METHOD_C_NORMAL_BASELINE_RESOLUTION_V1` **OPEN**.
+
+## Active jobs snapshot (DIRECTLY_VERIFIED via guarded `qstat -xf -F json`)
+
+Snapshot `models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/checkpoint_20261219_1045/qstat.json`, SHA-256 `BCEFDABCD17FE45FF1AE0E177C32971EB1A24BC6E9C0DC4F59EBE123C794BE5B`.
+
+| Job | Workflow | Queue | State | Wall (10:42 CET) | Latest `.sta` observed (10:45) | Requested |
+|---|---|---|---|---:|---|---:|
+| `1430043.mmaster02` | Normal C4 36 h (`PK_NORM_R3_CASE4_36H_EQ`) | `mediumq` | `R` | 23:52:06 | Step 2 Inc 689 (`LPF 0.189`, RF2 `7.499e-4 kN`) | 36:00:00 |
+| `1430156.mmaster02` | Normal C3 36 h (`PK_NORM_R3_CASE3_36H_EQ`) | `mediumq` | `R` | 23:18:16 | Step 2 Inc 445 (`LPF 0.0282`, RF2 `-1.526e-5 kN`) | 36:00:00 |
+| `1430228.mmaster02` | Normal C2 36 h (`PK_NORM_R3_CASE2R2_36H_EQ`) | `mediumq` | `R` | 15:37:44 | Step 2 Inc 2334 (`LPF 0.151`, RF2 `9.485e-5 kN`) | 36:00:00 |
+| `1430273.mmaster02` | Method A C3 168 h (`PK_NORM_R3_METHODA3_LONGQ_EQ`) | `longq` | `Q` | — | Queued; estimated start `11:20:45` (comment: `Insufficient amount of resource: mem`) | 168:00:00 |
+
+Re-check at ~11:15 CET: same states; elapsed walls 24:00:08 / 23:26:18 / 15:45:48; `1430273` still `Q` (estimated start `11:20:45`). Low/negative reactions in the running 36 h solves are consistent with loss of load capacity but do not by themselves establish severance (RIKS reversal can give signed reactions); terminal harvest must decide. No duplicate, cancellation or move.
+
+## Method A Case 4 `1430218.mmaster02` harvest verification (DIRECTLY_VERIFIED by two independent free-auditor subagents + coordinator)
+
+Record `project_coordination/NORMAL_BASELINES_V3_1430218_VERIFICATION_20261219.json`. **Verdict PASS.**
+
+- **Text/curve audit (free-auditor, Glyph Cluster):** all five harvested file SHA-256 values match the TERMINAL JSON exactly (`solver.dat` `5527EFC0...1914`, `solver.sta` `D841D5B4...1DB3`, `solver.msg` `6A30A1EB...47E1`, `qstat.json` `28E95284...2062`, `exec_record.json` `2DDE9D11...8A6`). `Job_Name=PK_NORM_R3_METHODA4_EQ`, `F/Exit 0`, `shortq`, wall `05:15:29`, CPU `05:12:49`; exec record `returncode=0`, `timed_out_reason=null`, `descendants_verified_dead=true`, `unique_accepted_increments_observed=4065`, `wall_s=18921.8136`. No `***ERROR` in `.msg`; `.sta` ends `THE ANALYSIS HAS COMPLETED SUCCESSFULLY`. Re-running `normal_baseline_dat_curve.py` reproduced the committed curve CSV/JSON **byte-for-byte** (`CSV 89EDCD5A...5118`, `JSON 969B6BFE...2172`): 4,066 rows incl. origin, peak `0.72589966 kN` @ `0.0057239563 mm` (Step 1 Inc 814), terminal `0.0012048268 kN` @ `0.0125 mm` (Step 2 Inc 2043), ratio 0.165977%.
+- **ODB damage audit (free-auditor, Glyph Cluster):** local ODB SHA-256 matches `E1C8D709...5829` (1,290,602,908 B). Fresh `abaqus python` re-extraction (`normal_baseline_odb_components.py`, NPHYS 15411) reproduced **exactly**: 1,392 damaged elements, 6 components (284/283/253/225/193/154 elements), identical node-label sets, bounds and sorted centroid tuples (Step-2 frame 103, Inc 2043). Boundary-contact rerun reproduced the committed contacts JSON byte-identically: 8 loops; outer/notch ↔ comps 2 & 3; holes 1–5 contacts as reported; holes 6 & 7 untouched. Committed `damage_json_sha256` binding matches (`32A3312B...2E29`). Non-blocking note: rerun damage JSON differs from committed only by absolute `odb_path` and centroid list ordering.
+- **Advisory notes (no data correction required):** the internal `NORMAL_BASELINES_CASE4_METHODA_VS_METHODC_DIAG_20261219.json` uses misleading key names (`normal_peak`/`method_c_peak` for Method A/Method C values); numbers are correct (+3.08% peak, 21.25% L2).
+
+## Three-way table and ledger audit (free-auditor, Glyph Cluster)
+
+**Verdict PASS.** All completed-workflow peak/terminal/element/wall/percentage values in `NORMAL_BASELINES_THREE_WAY_20261219.json/.md` match source curves/hashes; Case 1 Method A vs Normal re-computed `+3.164589%` peak / `41.734456%` L2, cost ratio `0.605388` (=12,191/20,137.5); Case 1 Method C vs Normal `+30.221394%` / `54.439265%`. Comparator gating confirmed: error metrics only for `status=complete`, common monotonic interval only, no extrapolation, reversal refused. **No duplicate submissions:** each of `1430042/1430043/1430155/1430156/1430227/1430228/1430270/1430273` appears exactly once as SUBMITTED in `HPC_JOB_LEDGER.csv` (rows 1000–1017), all `STANDING_MODE1_V2_ACCEPTED_ONCE`. `1430270` DC receipt internal fields consistent (`F/Exit 0`, `datacheck_complete=true`, hashes present; `receipt_sha256` canonical digest not independently recomputed).
+
+## Harvest tooling readiness
+
+- Added `-Longq` switch to `scripts/analysis/normal_baseline_method_a_terminal_harvest.ps1` and `normal_baseline_method_a_terminal_odb.ps1` (commit `eec9c8621`, PowerShell AST 0 errors): Case 3 longq maps to job `PK_NORM_R3_METHODA3_LONGQ_EQ` and run `mode1_normal_r3_methoda3_longq_solve`; default shortq behavior unchanged and checked against the longq solve manifest (`job_match=True run_match=True`).
+- Normal 36 h harvest (`normal_baseline_terminal_harvest.ps1` / `normal_baseline_terminal_odb.ps1`) already covers `1430043` (Case 4), `1430156` (Case 3), `1430228` (Case 2 36h) manifests.
+- Free-explorer tooling audit still running at this checkpoint; its findings will be folded into the next checkpoint.
+
+**Resume:** monitor with guarded `qstat -xf -F json 1430043.mmaster02 1430156.mmaster02 1430228.mmaster02 1430273.mmaster02`; harvest ONLY on `job_state=F` via `normal_baseline_terminal_harvest.ps1 -Case N -PbsId ...` (36 h) or `normal_baseline_method_a_terminal_harvest.ps1 -Case 3 -PbsId 1430273.mmaster02 -Longq`, then `normal_baseline_terminal_odb.ps1` / `normal_baseline_method_a_terminal_odb.ps1 -Case 3 -PbsId 1430273.mmaster02 -Longq`; extract ODB damage; update `NORMAL_BASELINES_THREE_WAY_INPUT_20261219.json` and regenerate a new three-way table with `normal_baseline_three_way_compare.py`. No duplicates. Master **OPEN**.
