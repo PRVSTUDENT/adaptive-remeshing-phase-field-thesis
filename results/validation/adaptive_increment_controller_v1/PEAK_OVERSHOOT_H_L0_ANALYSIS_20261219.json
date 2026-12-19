@@ -1,0 +1,550 @@
+{
+  "schema": "PEAK_OVERSHOOT_H_L0_ANALYSIS_V1",
+  "generated_by_model": "Gemini Helium (High)",
+  "hpc_submissions": 0,
+  "formula_note": "Bourdin-Francfort-Marigo (2008) AT2 regularization numerical toughness factor: Gc_eff = Gc * (1 + h / (2 * l0)). Under linear-elastic fracture mechanics (LEFM) scaling F_peak ~ sqrt(E * Gc_eff / a), the coarse-mesh peak-force multiplier scales as sqrt(1 + h / (2 * l0)). This formula is a first-order analytical estimate for uniform element size h; it is NOT an exact predictor for graded non-uniform Q4+T3 meshes, multi-hole geometries, or finite-size notch effects.",
+  "cases": [
+    {
+      "case": "Case 1",
+      "l0_mm": 0.0075,
+      "roi_desc": "Notch tip (0.50, 0.50), r=3*l0=0.0225 mm",
+      "normal_ref": {
+        "job": "1430160",
+        "status": "complete",
+        "elems": 30056,
+        "peak_kN": 0.79323279,
+        "peak_u2_mm": 0.0062445714
+      },
+      "method_a_ref": {
+        "job": "1430211",
+        "status": "complete",
+        "elems": 20193,
+        "peak_kN": 0.81833535,
+        "peak_u2_mm": 0.006512
+      },
+      "method_c_peak": {
+        "label": "C05 (1429989)",
+        "peak_kN": 1.0329588,
+        "peak_u2_mm": 0.008434,
+        "peak_err_vs_normal_pct": 30.22
+      },
+      "meshes": {
+        "donor_c00": {
+          "path": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P0_case1_c00_exp5_r2_donor_v7_entryq\\solve\\PK_C1_C00_EXP5R2_DONOR_V7.inp",
+          "sha256": "1F228A229A0F5B1B6341FDFD39C762FF5EDEC6A27FEFC990202416011E46AFDD",
+          "total_nodes": 2989,
+          "total_phys_elems": 2906,
+          "n_elems_in_roi": 4,
+          "n_q4_in_roi": 4,
+          "n_t3_in_roi": 0,
+          "roi_center_mm": [
+            0.5,
+            0.5
+          ],
+          "roi_radius_mm": 0.0225,
+          "h_min_mm": 0.02014,
+          "h_median_mm": 0.021156,
+          "h_mean_mm": 0.021092,
+          "h_p90_mm": 0.021776,
+          "bfm_at_median_h": {
+            "h_over_l0": 2.8208,
+            "h_over_2l0": 1.4104,
+            "gc_eff_multiplier": 2.4104,
+            "sqrt_gc_eff_multiplier": 1.5525,
+            "sqrt_peak_overshoot_pct": 55.25
+          },
+          "bfm_at_mean_h": {
+            "h_over_l0": 2.8123,
+            "h_over_2l0": 1.4061,
+            "gc_eff_multiplier": 2.4061,
+            "sqrt_gc_eff_multiplier": 1.5512,
+            "sqrt_peak_overshoot_pct": 55.12
+          },
+          "bfm_at_min_h": {
+            "h_over_l0": 2.6853,
+            "h_over_2l0": 1.3426,
+            "gc_eff_multiplier": 2.3426,
+            "sqrt_gc_eff_multiplier": 1.5306,
+            "sqrt_peak_overshoot_pct": 53.06
+          }
+        },
+        "c01_first_remesh": {
+          "path": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P0_case1_c01_exp5_r2_r125_nols_u00693_entryq\\solve\\PK_C1_C01_R125_NOLS_U00693.inp",
+          "sha256": "07D6420A6CBC28C83FB539071F6C19318D6DB0490C01A23141AC6A6CA18C7FCD",
+          "total_nodes": 3002,
+          "total_phys_elems": 2953,
+          "n_elems_in_roi": 9,
+          "n_q4_in_roi": 2,
+          "n_t3_in_roi": 7,
+          "roi_center_mm": [
+            0.5,
+            0.5
+          ],
+          "roi_radius_mm": 0.0225,
+          "h_min_mm": 0.012301,
+          "h_median_mm": 0.016007,
+          "h_mean_mm": 0.017412,
+          "h_p90_mm": 0.02162,
+          "bfm_at_median_h": {
+            "h_over_l0": 2.1343,
+            "h_over_2l0": 1.0671,
+            "gc_eff_multiplier": 2.0671,
+            "sqrt_gc_eff_multiplier": 1.4378,
+            "sqrt_peak_overshoot_pct": 43.78
+          },
+          "bfm_at_mean_h": {
+            "h_over_l0": 2.3216,
+            "h_over_2l0": 1.1608,
+            "gc_eff_multiplier": 2.1608,
+            "sqrt_gc_eff_multiplier": 1.47,
+            "sqrt_peak_overshoot_pct": 47.0
+          },
+          "bfm_at_min_h": {
+            "h_over_l0": 1.6401,
+            "h_over_2l0": 0.82,
+            "gc_eff_multiplier": 1.82,
+            "sqrt_gc_eff_multiplier": 1.3491,
+            "sqrt_peak_overshoot_pct": 34.91
+          }
+        },
+        "c05_peak_cycle": {
+          "path": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P0_case1_c05_exp5_r2_r125_nols_u00843_entryq\\solve\\PK_C1_C05_R125_NOLS_U00843.inp",
+          "sha256": "935ED1BDAD7BE25316CD8F6B2964C39E939E153D792FE370D86DE913A58A3FFF",
+          "total_nodes": 3990,
+          "total_phys_elems": 4929,
+          "n_elems_in_roi": 46,
+          "n_q4_in_roi": 2,
+          "n_t3_in_roi": 44,
+          "roi_center_mm": [
+            0.5,
+            0.5
+          ],
+          "roi_radius_mm": 0.0225,
+          "h_min_mm": 0.002845,
+          "h_median_mm": 0.004874,
+          "h_mean_mm": 0.006716,
+          "h_p90_mm": 0.011728,
+          "bfm_at_median_h": {
+            "h_over_l0": 0.6499,
+            "h_over_2l0": 0.3249,
+            "gc_eff_multiplier": 1.3249,
+            "sqrt_gc_eff_multiplier": 1.1511,
+            "sqrt_peak_overshoot_pct": 15.11
+          },
+          "bfm_at_mean_h": {
+            "h_over_l0": 0.8955,
+            "h_over_2l0": 0.4478,
+            "gc_eff_multiplier": 1.4478,
+            "sqrt_gc_eff_multiplier": 1.2032,
+            "sqrt_peak_overshoot_pct": 20.32
+          },
+          "bfm_at_min_h": {
+            "h_over_l0": 0.3793,
+            "h_over_2l0": 0.1897,
+            "gc_eff_multiplier": 1.1897,
+            "sqrt_gc_eff_multiplier": 1.0907,
+            "sqrt_peak_overshoot_pct": 9.07
+          }
+        }
+      },
+      "method_c_donor_cutoff": {
+        "rf2_kN": 0.89449213,
+        "u2_mm": 0.0069337143,
+        "above_normal_peak_pct": 12.77
+      }
+    },
+    {
+      "case": "Case 2",
+      "l0_mm": 0.0075,
+      "roi_desc": "Notch tip (0.50, 0.50), r=3*l0=0.0225 mm",
+      "normal_ref": {
+        "job": "1429992 (partial; 1430228 running)",
+        "status": "incomplete_wall_limited",
+        "elems": 50024,
+        "peak_kN": 0.54471624,
+        "peak_u2_mm": 0.0051608363
+      },
+      "method_a_ref": {
+        "job": "1430215",
+        "status": "complete",
+        "elems": 17280,
+        "peak_kN": 0.60830435,
+        "peak_u2_mm": 0.0059081429
+      },
+      "method_c_peak": {
+        "label": "C03 (1429901)",
+        "peak_kN": 0.63983094,
+        "peak_u2_mm": 0.0061,
+        "peak_err_vs_normal_partial_pct": 17.46
+      },
+      "meshes": {
+        "donor_c00": {
+          "path": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P1_case2_c00_exp5_r2_donor_v4_entryq\\solve\\PK_C2_C00_EXP5R2_DONOR_V4.inp",
+          "sha256": "67E4331A5073C9F6A229D50755FB95E6F2F43394301F535FFE5120F4151A41A2",
+          "total_nodes": 3011,
+          "total_phys_elems": 2906,
+          "n_elems_in_roi": 5,
+          "n_q4_in_roi": 5,
+          "n_t3_in_roi": 0,
+          "roi_center_mm": [
+            0.5,
+            0.5
+          ],
+          "roi_radius_mm": 0.0225,
+          "h_min_mm": 0.014299,
+          "h_median_mm": 0.019307,
+          "h_mean_mm": 0.018599,
+          "h_p90_mm": 0.021553,
+          "bfm_at_median_h": {
+            "h_over_l0": 2.5742,
+            "h_over_2l0": 1.2871,
+            "gc_eff_multiplier": 2.2871,
+            "sqrt_gc_eff_multiplier": 1.5123,
+            "sqrt_peak_overshoot_pct": 51.23
+          },
+          "bfm_at_mean_h": {
+            "h_over_l0": 2.4799,
+            "h_over_2l0": 1.2399,
+            "gc_eff_multiplier": 2.2399,
+            "sqrt_gc_eff_multiplier": 1.4966,
+            "sqrt_peak_overshoot_pct": 49.66
+          },
+          "bfm_at_min_h": {
+            "h_over_l0": 1.9066,
+            "h_over_2l0": 0.9533,
+            "gc_eff_multiplier": 1.9533,
+            "sqrt_gc_eff_multiplier": 1.3976,
+            "sqrt_peak_overshoot_pct": 39.76
+          }
+        },
+        "c01_first_remesh": {
+          "path": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P1_case2_c01_exp5_r2_r125_nols_u0055_entryq\\solve\\PK_C2_C01_R125_NOLS_U0055.inp",
+          "sha256": "083BE44EDF287C050E3FE05B3E447E66CE911C36EB8DDDEB5E945B0868A79121",
+          "total_nodes": 3034,
+          "total_phys_elems": 2983,
+          "n_elems_in_roi": 14,
+          "n_q4_in_roi": 2,
+          "n_t3_in_roi": 12,
+          "roi_center_mm": [
+            0.5,
+            0.5
+          ],
+          "roi_radius_mm": 0.0225,
+          "h_min_mm": 0.007379,
+          "h_median_mm": 0.013611,
+          "h_mean_mm": 0.014251,
+          "h_p90_mm": 0.019142,
+          "bfm_at_median_h": {
+            "h_over_l0": 1.8147,
+            "h_over_2l0": 0.9074,
+            "gc_eff_multiplier": 1.9074,
+            "sqrt_gc_eff_multiplier": 1.3811,
+            "sqrt_peak_overshoot_pct": 38.11
+          },
+          "bfm_at_mean_h": {
+            "h_over_l0": 1.9001,
+            "h_over_2l0": 0.95,
+            "gc_eff_multiplier": 1.95,
+            "sqrt_gc_eff_multiplier": 1.3964,
+            "sqrt_peak_overshoot_pct": 39.64
+          },
+          "bfm_at_min_h": {
+            "h_over_l0": 0.9839,
+            "h_over_2l0": 0.492,
+            "gc_eff_multiplier": 1.492,
+            "sqrt_gc_eff_multiplier": 1.2215,
+            "sqrt_peak_overshoot_pct": 22.15
+          }
+        },
+        "c03_peak_cycle": {
+          "path": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P1_case2_c03_exp5_r2_r125_nols_u0058_entryq\\solve\\PK_C2_C03_R125_NOLS_U0058.inp",
+          "sha256": "94122F06059F3D89DD125626A30E773B9033B83E18E3C700E20F411B0E06E837",
+          "total_nodes": 3142,
+          "total_phys_elems": 3211,
+          "n_elems_in_roi": 27,
+          "n_q4_in_roi": 2,
+          "n_t3_in_roi": 25,
+          "roi_center_mm": [
+            0.5,
+            0.5
+          ],
+          "roi_radius_mm": 0.0225,
+          "h_min_mm": 0.005764,
+          "h_median_mm": 0.008439,
+          "h_mean_mm": 0.009895,
+          "h_p90_mm": 0.015328,
+          "bfm_at_median_h": {
+            "h_over_l0": 1.1252,
+            "h_over_2l0": 0.5626,
+            "gc_eff_multiplier": 1.5626,
+            "sqrt_gc_eff_multiplier": 1.25,
+            "sqrt_peak_overshoot_pct": 25.0
+          },
+          "bfm_at_mean_h": {
+            "h_over_l0": 1.3193,
+            "h_over_2l0": 0.6597,
+            "gc_eff_multiplier": 1.6597,
+            "sqrt_gc_eff_multiplier": 1.2883,
+            "sqrt_peak_overshoot_pct": 28.83
+          },
+          "bfm_at_min_h": {
+            "h_over_l0": 0.7685,
+            "h_over_2l0": 0.3842,
+            "gc_eff_multiplier": 1.3842,
+            "sqrt_gc_eff_multiplier": 1.1765,
+            "sqrt_peak_overshoot_pct": 17.65
+          }
+        }
+      }
+    },
+    {
+      "case": "Case 3",
+      "l0_mm": 0.285,
+      "roi_desc": "Notch tip (10.0, 70.0), r=3*l0=0.855 mm",
+      "normal_ref": {
+        "job": "1430156 (running Riks; matches 1429990)",
+        "status": "running_partial",
+        "elems": 220566,
+        "peak_kN": 4.2319109,
+        "peak_u2_mm": 0.054704788
+      },
+      "method_a_ref": {
+        "job": "1430217 (Exit 247; 1430273 queued)",
+        "status": "incomplete_wall_limited",
+        "elems": 45009,
+        "peak_kN": 4.7236657,
+        "peak_u2_mm": 0.067481301
+      },
+      "method_c_peak": {
+        "label": "C06L S2 Inc42 (1430240)",
+        "peak_kN": 5.3685537,
+        "peak_u2_mm": 0.0869221,
+        "peak_err_vs_normal_partial_pct": 26.86
+      },
+      "meshes": {
+        "donor_c00": {
+          "path": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P3_case3_c00_exp5_r2_donor_v1_entryq\\solve\\PK_C3_C00_EXP5R2_DONOR_V1.inp",
+          "sha256": "8997414F29DFC6B21891E25413A97FF2C554287AA1F4170F0536AE1995F70DA1",
+          "total_nodes": 4813,
+          "total_phys_elems": 4671,
+          "n_elems_in_roi": 117,
+          "n_q4_in_roi": 116,
+          "n_t3_in_roi": 1,
+          "roi_center_mm": [
+            10.0,
+            70.0
+          ],
+          "roi_radius_mm": 0.855,
+          "h_min_mm": 0.102961,
+          "h_median_mm": 0.122165,
+          "h_mean_mm": 0.129626,
+          "h_p90_mm": 0.160919,
+          "bfm_at_median_h": {
+            "h_over_l0": 0.4286,
+            "h_over_2l0": 0.2143,
+            "gc_eff_multiplier": 1.2143,
+            "sqrt_gc_eff_multiplier": 1.102,
+            "sqrt_peak_overshoot_pct": 10.2
+          },
+          "bfm_at_mean_h": {
+            "h_over_l0": 0.4548,
+            "h_over_2l0": 0.2274,
+            "gc_eff_multiplier": 1.2274,
+            "sqrt_gc_eff_multiplier": 1.1079,
+            "sqrt_peak_overshoot_pct": 10.79
+          },
+          "bfm_at_min_h": {
+            "h_over_l0": 0.3613,
+            "h_over_2l0": 0.1806,
+            "gc_eff_multiplier": 1.1806,
+            "sqrt_gc_eff_multiplier": 1.0866,
+            "sqrt_peak_overshoot_pct": 8.66
+          }
+        },
+        "c01_first_remesh": {
+          "path": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P3_case3_c01_exp5_r2_conf_u045735_entryq\\solve\\PK_C3_C01_EXP5R2_CONF_U045735.inp",
+          "sha256": "4554484CFDEBBF0811A7FAA5767586C7FEE8CC34F4F2DD2B2989530EEFA31CC6",
+          "total_nodes": 5905,
+          "total_phys_elems": 6006,
+          "n_elems_in_roi": 320,
+          "n_q4_in_roi": 273,
+          "n_t3_in_roi": 47,
+          "roi_center_mm": [
+            10.0,
+            70.0
+          ],
+          "roi_radius_mm": 0.855,
+          "h_min_mm": 0.055743,
+          "h_median_mm": 0.075695,
+          "h_mean_mm": 0.083616,
+          "h_p90_mm": 0.112698,
+          "bfm_at_median_h": {
+            "h_over_l0": 0.2656,
+            "h_over_2l0": 0.1328,
+            "gc_eff_multiplier": 1.1328,
+            "sqrt_gc_eff_multiplier": 1.0643,
+            "sqrt_peak_overshoot_pct": 6.43
+          },
+          "bfm_at_mean_h": {
+            "h_over_l0": 0.2934,
+            "h_over_2l0": 0.1467,
+            "gc_eff_multiplier": 1.1467,
+            "sqrt_gc_eff_multiplier": 1.0708,
+            "sqrt_peak_overshoot_pct": 7.08
+          },
+          "bfm_at_min_h": {
+            "h_over_l0": 0.1956,
+            "h_over_2l0": 0.0978,
+            "gc_eff_multiplier": 1.0978,
+            "sqrt_gc_eff_multiplier": 1.0478,
+            "sqrt_peak_overshoot_pct": 4.78
+          }
+        },
+        "c06l_peak_cycle": {
+          "path": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P3_case3_c06l_exp5_r2_long_u300000_entryq\\solve\\PK_C3_C06L_EXP5R2_LONG_U300000.inp",
+          "sha256": "DF2775536F70B5314CC4C8F30619F1E0BD17AD9D75303ACACD1E46587FCA7DDD",
+          "total_nodes": 13200,
+          "total_phys_elems": 17288,
+          "n_elems_in_roi": 1214,
+          "n_q4_in_roi": 969,
+          "n_t3_in_roi": 245,
+          "roi_center_mm": [
+            10.0,
+            70.0
+          ],
+          "roi_radius_mm": 0.855,
+          "h_min_mm": 0.027669,
+          "h_median_mm": 0.037459,
+          "h_mean_mm": 0.044861,
+          "h_p90_mm": 0.071977,
+          "bfm_at_median_h": {
+            "h_over_l0": 0.1314,
+            "h_over_2l0": 0.0657,
+            "gc_eff_multiplier": 1.0657,
+            "sqrt_gc_eff_multiplier": 1.0323,
+            "sqrt_peak_overshoot_pct": 3.23
+          },
+          "bfm_at_mean_h": {
+            "h_over_l0": 0.1574,
+            "h_over_2l0": 0.0787,
+            "gc_eff_multiplier": 1.0787,
+            "sqrt_gc_eff_multiplier": 1.0386,
+            "sqrt_peak_overshoot_pct": 3.86
+          },
+          "bfm_at_min_h": {
+            "h_over_l0": 0.0971,
+            "h_over_2l0": 0.0485,
+            "gc_eff_multiplier": 1.0485,
+            "sqrt_gc_eff_multiplier": 1.024,
+            "sqrt_peak_overshoot_pct": 2.4
+          }
+        }
+      }
+    },
+    {
+      "case": "Case 4",
+      "l0_mm": 0.008,
+      "roi_desc": "Initiation region (Hole 4 rim proxy, max-d node at C01: 0.7462, 0.5809), r=3*l0=0.024 mm",
+      "normal_ref": {
+        "job": "1429968 (partial; 1430043 running)",
+        "status": "incomplete_wall_limited",
+        "elems": 155054,
+        "peak_kN": 0.74059965,
+        "peak_u2_mm": 0.0058325145
+      },
+      "method_a_ref": {
+        "job": "1430218",
+        "status": "complete",
+        "elems": 15411,
+        "peak_kN": 0.72589966,
+        "peak_u2_mm": 0.0057239563
+      },
+      "method_c_peak": {
+        "label": "V7C donor S1 Inc733 (1429962)",
+        "peak_kN": 0.74828066,
+        "peak_u2_mm": 0.0056496543,
+        "peak_err_vs_normal_partial_pct": 1.04
+      },
+      "meshes": {
+        "donor_c00": {
+          "path": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P2_case4_exp5_r2_seven_hole_v7c_entryq\\solve\\PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C.inp",
+          "sha256": "DDB2924B814341A17163B67D6B74036E778ABEDF4DB789781CB9E20B6C841224",
+          "total_nodes": 2689,
+          "total_phys_elems": 2566,
+          "n_elems_in_roi": 3,
+          "n_q4_in_roi": 3,
+          "n_t3_in_roi": 0,
+          "roi_center_mm": [
+            0.746194,
+            0.580866
+          ],
+          "roi_radius_mm": 0.024,
+          "h_min_mm": 0.016888,
+          "h_median_mm": 0.019267,
+          "h_mean_mm": 0.018799,
+          "h_p90_mm": 0.020047,
+          "bfm_at_median_h": {
+            "h_over_l0": 2.4084,
+            "h_over_2l0": 1.2042,
+            "gc_eff_multiplier": 2.2042,
+            "sqrt_gc_eff_multiplier": 1.4846,
+            "sqrt_peak_overshoot_pct": 48.46
+          },
+          "bfm_at_mean_h": {
+            "h_over_l0": 2.3498,
+            "h_over_2l0": 1.1749,
+            "gc_eff_multiplier": 2.1749,
+            "sqrt_gc_eff_multiplier": 1.4748,
+            "sqrt_peak_overshoot_pct": 47.48
+          },
+          "bfm_at_min_h": {
+            "h_over_l0": 2.111,
+            "h_over_2l0": 1.0555,
+            "gc_eff_multiplier": 2.0555,
+            "sqrt_gc_eff_multiplier": 1.4337,
+            "sqrt_peak_overshoot_pct": 43.37
+          }
+        },
+        "c01_first_remesh": {
+          "path": "models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P2_case4_c01_exp5_r2_conf_u00565_entryq\\solve\\PK_C4_C01_EXP5R2_CONF_U00565.inp",
+          "sha256": "A82C71ECAA33AC88B41726A005D36029F40F6C630CB0D57A5BDFEAB09398A314",
+          "total_nodes": 3679,
+          "total_phys_elems": 3686,
+          "n_elems_in_roi": 11,
+          "n_q4_in_roi": 11,
+          "n_t3_in_roi": 0,
+          "roi_center_mm": [
+            0.746194,
+            0.580866
+          ],
+          "roi_radius_mm": 0.024,
+          "h_min_mm": 0.008074,
+          "h_median_mm": 0.009132,
+          "h_mean_mm": 0.009142,
+          "h_p90_mm": 0.009983,
+          "bfm_at_median_h": {
+            "h_over_l0": 1.1415,
+            "h_over_2l0": 0.5707,
+            "gc_eff_multiplier": 1.5707,
+            "sqrt_gc_eff_multiplier": 1.2533,
+            "sqrt_peak_overshoot_pct": 25.33
+          },
+          "bfm_at_mean_h": {
+            "h_over_l0": 1.1427,
+            "h_over_2l0": 0.5714,
+            "gc_eff_multiplier": 1.5714,
+            "sqrt_gc_eff_multiplier": 1.2535,
+            "sqrt_peak_overshoot_pct": 25.35
+          },
+          "bfm_at_min_h": {
+            "h_over_l0": 1.0092,
+            "h_over_2l0": 0.5046,
+            "gc_eff_multiplier": 1.5046,
+            "sqrt_gc_eff_multiplier": 1.2266,
+            "sqrt_peak_overshoot_pct": 22.66
+          }
+        }
+      }
+    }
+  ]
+}

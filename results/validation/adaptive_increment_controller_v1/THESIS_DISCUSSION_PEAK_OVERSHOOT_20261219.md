@@ -1,0 +1,64 @@
+# Thesis Discussion Draft: Peak-Force Overshoot Mechanism in Sequential Adaptive Phase-Field Remeshing
+
+> **Status**: Separate experimental thesis-draft section (does **not** modify the frozen `MA_AdaptiveRemeshing_Report_2026/` source tree). Written in formal academic English with strict separation of **verified measurements**, **inferred mechanisms**, and **planned verification**. Pending normal-reference completions are labeled explicitly.
+
+## 1. Observed Peak-Force Discrepancies Across Geometries
+
+Sequential adaptive remeshing with conforming state transfer successfully drove all four Mode-I benchmark geometries to structural severance (`|RF_2| < 5%` of peak). However, comparing the maximum reaction forces against the highly refined fixed-mesh references and single-pass pre-refined meshes reveals systematic, geometry-dependent peak-force overshoots (Table 1).
+
+**Table 1.** Verified peak reaction forces, local crack-tip/path mesh ratios $h/l_0$ (median element edge length $h$ inside the specified sampling ball), and first-order Bourdin–Francfort–Marigo (BFM) effective-toughness factors $G_c^{\mathrm{eff}}/G_c = 1 + h/(2l_0)$. All quantities are directly measured from the corresponding Abaqus input decks and solver output histories.
+
+| Case | Geometry & $l_0$ (mm) | Reference Mesh (status) | Ref. Peak $RF_2$ (kN) | Ref. $h/l_0$ | Method C Mesh Stage | Method C Peak $RF_2$ (kN) | Peak Diff. vs. Ref. | Method C $h/l_0$ (region) | $\sqrt{\frac{1+h_C/(2l_0)}{1+h_{\mathrm{ref}}/(2l_0)}}-1$ |
+|---|---|---|---:|---:|---|---:|---:|---:|---:|
+| **Case 1** | $1\times1$ mm edge notch, 0 holes ($0.0075$) | Normal `1430160` (complete, $30{,}056$ el) | `0.793233` @ `0.006245` | `0.400` | Donor `C00` ($2{,}906$ el)<br>Peak `C05` ($4{,}929$ el) | `0.894492` (cutoff)<br>`1.032959` @ `0.008434` | `+12.77%` (pre-C01)<br>**`+30.22%`** | `2.821` (tip)<br>`0.650` (tip) | `+41.73%`<br>`+5.08%` |
+| **Case 2** | $1\times1$ mm notch + 1 hole ($0.0075$) | Method A `1430215` (complete, $17{,}280$ el)<br>Normal `1429992` (partial, $50{,}024$ el) | `0.608304` @ `0.005908`<br>`0.544716` @ `0.005161` | `0.483`<br>— | Donor `C00` ($2{,}906$ el)<br>Peak `C03` ($3{,}211$ el) | —<br>`0.639831` @ `0.006100` | —<br>`+5.18%` (vs MA)<br>`+17.46%` (vs N\*) | `2.574` (tip)<br>`1.125` (tip) | —<br>`+12.19%` (vs MA) |
+| **Case 3** | $65\times120$ mm 3-hole plate ($0.285$) | Normal `1430156` (running Riks\*, $220{,}566$ el)<br>Method A `1430217` (partial, $45{,}009$ el) | `4.231911` @ `0.054705`<br>`4.723666` @ `0.067481` | `0.405` (tip)<br>`0.407` ($x{=}20$)<br>`0.704` (tip)<br>`0.584` ($x{=}20$) | `C06L` tip ($17{,}288$ el)<br>`C06L` path $(18,68)$<br>`C06L` path $(25,65)$ | **`5.368554`** @ `0.086922` | **`+26.86%`** (vs N\*)<br>`+13.65%` (vs MA\*) | `0.131` (tip)<br>**`2.089`** ($x{=}18$)<br>**`2.642`** ($x{=}25$) | **`-5.86%`** (tip only)<br>**`+30.34%`** ($x{=}18$)<br>**`+38.87%`** ($x{=}25$) |
+| **Case 4** | $1\times1$ mm 7-hole plate, no slit ($0.0080$) | Normal `1429968` (partial\*, $155{,}054$ el)<br>Method A `1430218` (complete, $15{,}411$ el) | `0.740600` @ `0.005833`<br>`0.725900` @ `0.005724` | `0.250`<br>`0.268` | Donor `V7C` ($2{,}566$ el)<br>`C01` ($3{,}686$ el) | `0.748281` @ `0.005650` | **`+1.04%`** (vs N\*)<br>`+3.08%` (vs MA) | `2.408` (rim)<br>`1.142` (rim) | `+39.97%`<br>`+13.6%` |
+
+*\*Partial/running references (`1429992`, `1430156`, `1430043`/`1429968`, and `1430217`). Final error metrics versus Normal are **not yet computable** for Cases 2, 3, and 4 until the ongoing 36 h reference analyses (`1430228`, `1430156`, `1430043`) and the queued 168 h pre-refined Case 3 analysis (`1430273`) terminate. Note that for Case 3, the exact CSV/DAT peak of `C06L` is `5.368554 kN` at `u_2 = 0.086922 mm` (`+26.86%` vs. `4.231911 kN`); earlier summary prose quoted the nearby saved increment `S2 Inc 40 = 5.36332 kN` (`+26.7%`) at `u_2 = 0.08527 mm`.*
+
+## 2. Analytical Background: Numerical Effective Toughness
+
+In standard isotropic second-order (AT2) phase-field regularization with finite-element spacing $h$ and regularization length $l_0$, the discrete crack-surface functional overestimates the continuum fracture energy unless $h \ll l_0$. Following the widely used first-order correction introduced by Bourdin, Francfort, and Marigo (2008), the effective discrete fracture toughness scales approximately as:
+
+$$
+G_c^{\mathrm{eff}} \approx G_c \left(1 + \frac{h}{2 l_0}\right).
+$$
+
+Under linear-elastic fracture mechanics (LEFM) scaling for a sharp crack of length $a$ in a body of elastic modulus $E$, the critical load satisfies $F_{\mathrm{peak}} \propto \sqrt{E\, G_c^{\mathrm{eff}} / a}$, yielding the first-order relative peak-force proxy between an adaptive mesh of local spacing $h_C$ and a reference mesh of spacing $h_{\mathrm{ref}}$:
+
+$$
+\frac{F_{\mathrm{peak}, C}}{F_{\mathrm{peak}, \mathrm{ref}}} - 1 \;\approx\; \sqrt{\frac{1 + h_C / (2 l_0)}{1 + h_{\mathrm{ref}} / (2 l_0)}} - 1.
+$$
+
+This expression is a **first-order diagnostic estimate** for uniform element size near a singular crack tip. It is **not** an exact predictive formula for graded quadrilateral/triangular transition meshes, non-uniform damage history fields transferred across refinement cycles, finite-size multi-hole ligaments, or smooth-boundary crack initiation.
+
+## 3. Verified Facts vs. Inferred Mechanisms
+
+### 3.1 Verified Observations
+
+1. **Case 1 (`+30.22%` vs. complete Normal reference):** The coarse donor mesh (`2,906` elements) contained only $4$ elements within $r = 3 l_0$ of the notch tip, giving $h/l_0 = 2.821$ ($G_c^{\mathrm{eff}}/G_c = 2.410$, relative BFM proxy `+41.73%` vs. Normal $h/l_0 = 0.400$). Crucially, the donor curve **already exceeded** the complete Normal peak (`0.793233 kN` at `u_2 = 0.006245 mm`) by **`+12.77%`** (`0.894492 kN` at `u_2 = 0.006934 mm`) *before* Cycle C01 remeshing began. Even after four refinement cycles, the `C05` peak-cycle mesh (`4,929` elements) still exhibited $h/l_0 = 0.650$ near the tip.
+2. **Case 2 (`+17.46%` vs. partial Normal, `+5.18%` vs. complete Method A):** The coarse donor (`2,906` elements) similarly contained only $5$ elements within $r = 3 l_0$ ($h/l_0 = 2.574$), and the `C03` peak-cycle mesh (`3,211` elements) remained above unity ($h/l_0 = 1.125$), yielding a relative BFM proxy of `+12.19%` against Method A (`h/l_0 = 0.483`).
+3. **Case 3 (`+26.86%` vs. live/partial Normal Riks peak):** At the *initial* notch tip `(10.0, 70.0)`, the sequential `C06L` mesh (`17,288` elements) was substantially **finer** than the Normal reference ($h/l_0 = 0.131$ vs. `0.405`), and the curve indeed initiated a local turnover on `C04` (`3.9829 kN` at `u_2 = 0.0515 mm`, `max_d` rising from `0.771` to `1.000`). However, spatial profiling along the curved propagation path reveals a steep coarsening gradient immediately ahead of the refined pocket: $h/l_0$ jumped from `0.131` at `(10, 70)` to `0.736` at `(12.55, 69.8)`, **`2.089`** at `(18, 68)`, **`2.642`** at `(25, 65)`, and `1.228` at the central-hole breach `(32, 60)`, whereas Normal `1430156` maintained a uniform $h/l_0 \approx 0.405\text{–}0.407$ across the entire ligament. Because `C06L` executed a long single-mesh continuation (`u_2 = 0.0522 → 0.300 mm`) without intermediate remeshing ahead of the advancing tip, the relative BFM proxy at `x = 18 mm` is **`+30.34%`** — closely matching the observed `+26.86%` overshoot.
+4. **Case 4 (`+1.04%` vs. partial Normal, `+3.08%` vs. complete Method A):** Although the Case 4 donor (`2,566` elements) had $h/l_0 = 2.408$ in the $r = 3 l_0$ ball around the Hole 4 initiation point, its peak load agreed closely with both Method A (`0.725900 kN`) and partial Normal (`0.740600 kN`). Unlike Cases 1–3, Case 4 has **no sharp initial notch**; fracture initiates from smooth circular-hole stress concentrations under a cosine-ramp schedule.
+5. **Reference mesh resolution & loading differences:** In Case 3, the Normal benchmark (`1430156`) uses Riks arc-length control and exhibits a pronounced snap-back loop (`u_2` peaking at `0.0558 mm` before reversing to `0.0538 mm` at `RF_2 = 2.44 kN`), whereas Method C uses displacement-controlled loading with constant-load re-equilibration holds. Furthermore, the pre-refined Method A Case 3 mesh (`1430217`, `45,009` elements) differs from the coarse Method C polygon by up to `0.096 mm` and has $h/l_0 = 0.584\text{–}0.704$ along the crack path (relative BFM proxy `+3.6%` to `+7.0%` vs. Normal; observed partial peak `+11.62%`).
+
+### 3.2 Inferred Mechanisms (Hypotheses Supported by Evidence, Not Yet Isolated by Controlled Ablation)
+
+1. **Delayed nucleation and history lock-in from coarse donors (Cases 1 and 2):** When a donor analysis operates at $h/l_0 > 2$, the smeared crack band over-regularizes the tip singularity, increasing the apparent fracture toughness and delaying the onset of rapid damage growth (`d → 1`). Because state transfer enforces irreversibility ($H$ and $d$ monotonicity) and begins only after significant load has already accumulated on the coarse mesh, subsequent local refinement cannot retroactively restore the lower continuum peak load that the reference mesh reached earlier.
+2. **Dynamic escape from a localized refinement pocket (Case 3):** In Case 3, the `+26.86%` peak overshoot is **not** explained by notch-tip resolution (`h/l_0 = 0.131` is finer than Normal). Instead, it is consistent with the crack tip propagating out of the refined notch-tip zone into a coarsely discretized curved ligament (`h/l_0 ≈ 2.1–2.6`) during the long unremeshed `C06L` continuation. The resulting sharp rise in local $G_c^{\mathrm{eff}}$ acted as an artificial toughness barrier, elevating the global reaction force from the `C04` local turnover (`3.98 kN`) to the `C06L` global peak (`5.37 kN`). A secondary, unquantified contribution may arise from comparing displacement-controlled propagation against a Riks snap-back trajectory and from minor residual pin-hole discretization differences.
+3. **Why smooth-hole nucleation is less sensitive (Case 4):** Because Case 4 lacks a sharp initial slit, its peak load appears governed predominantly by the elastic net-section stress concentration around the circular holes rather than by an LEFM crack-tip singularity scaled by $\sqrt{G_c^{\mathrm{eff}}}$. Consequently, the coarse local $h/l_0$ at Hole 4 produced only a modest peak difference (`+1.04%` to `+3.08%`) compared with the sharp-notch Cases 1 and 3.
+
+*Caution on claims:* Do **not** claim peak-load accuracy for Case 1 (`+30.22%`) or Case 3 (`+26.86%`) sequential Method C demonstrations. The current evidence establishes automated progressive remeshing, monotonic state transfer, hole preservation, and full ligament severance — **not** converged peak-force prediction relative to uniform $h/l_0 \le 0.4$ references.
+
+## 4. Planned Verification (Post-Framework Validation, Zero HPC Executed Now)
+
+To isolate and quantitatively test the inferred mechanisms above once the active baseline/Method A reference runs terminate, the following controlled studies are recommended as future thesis verification (not yet executed):
+
+1. **Pre-peak donor-refinement convergence test (Case 1):** Repeat the initial Case 1 donor analysis with local notch-tip spacing $h_0/l_0 \in \{2.8, 1.0, 0.5, 0.35\}$ and trigger Cycle C01 strictly at a lower damage threshold (e.g., `max_d ≈ 0.15–0.20`, well below the Normal peak displacement `u_2 = 0.006245 mm`). *Expected signature:* monotonic reduction of the `+30.22%` overshoot toward the complete Normal peak (`0.7932 kN`) as $h_0/l_0 \to 0.4$.
+2. **Short-cycle adaptive continuation ahead of the peak (Case 3):** Replace the single-mesh `C06L` jump (`u_2 = 0.0522 → 0.300 mm`) with shorter displacement steps (`Δu_2 ≤ 0.005–0.010 mm`) and proactive tip-front remeshing to hold $h/l_0 \le 0.5$ throughout the curved path `(10, 70) → (32, 60)`. *Expected signature:* elimination of the artificial toughness barrier behind `x = 12.5 mm` and collapse of the `+26.86%` overshoot toward the completed Normal `1430156` peak.
+3. **Final baseline comparison and paper-peak check:** Upon termination of Normal `1430156` (Case 3), `1430228` (Case 2), `1430043` (Case 4), and Method A `1430273` (Case 3), compute exact common-domain $L^2$ and peak errors across all four geometries and document any remaining normalization/thickness differences relative to the published Pandey–Kumar benchmark curves.
+
+## 5. Companion Diagnostic Figure
+
+See `results/validation/adaptive_increment_controller_v1/figures/fig_peak_overshoot_h_l0_mechanism.png` (and `.pdf`) for the two-panel quantitative diagnostic showing (a) the spatial $h/l_0$ profile along the Case 3 crack path and (b) the cross-case comparison of observed peak deviations against the relative BFM effective-toughness scaling proxy. Supporting data are stored in `PEAK_OVERSHOOT_H_L0_ANALYSIS_20261219.json` and `PEAK_OVERSHOOT_COMBINED_METRICS_20261219.json`.
