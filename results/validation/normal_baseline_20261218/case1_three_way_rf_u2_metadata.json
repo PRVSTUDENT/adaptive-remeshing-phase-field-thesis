@@ -1,0 +1,79 @@
+{
+  "task": "CASE1_THREE_WAY_RF_PLOT_V1",
+  "model_used": "Antigravity (Gemini)",
+  "master_goal_status": "OPEN",
+  "inputs": {
+    "normal_csv": "project_coordination/NORMAL_BASELINES_R3_CASE1_1430160_TERMINAL_CURVE_20261218.csv",
+    "normal_csv_sha256": "0821B08A11C40E3535C7520E3B3D27E548CD4D7DE3FFB4FD44453814D3436A5A",
+    "method_a_csv": "project_coordination/NORMAL_BASELINES_METHOD_A_C1_1430211_CURVE_20261218.csv",
+    "method_a_csv_sha256": "11CF7103045FF86127C3FCBA35E37984E31627182B893486516856F0031C3898",
+    "method_c_csv": "project_coordination/NORMAL_BASELINES_C1_METHODC_FULL_HISTORY_20261218.csv",
+    "method_c_csv_sha256": "37993F20A376320981955264E96E33C948049B40D7D7DA3794B3BC28604ACB52"
+  },
+  "outputs": {
+    "png": "results/validation/normal_baseline_20261218/case1_three_way_rf_u2_overlay.png",
+    "png_sha256": "8C1393F4C874D3058B04E85568A7A9C8B57B9793D55EB39B1335D784E5FA7CEA",
+    "csv": "results/validation/normal_baseline_20261218/case1_three_way_rf_u2_data.csv",
+    "csv_sha256": "AB5D2C42C21405DF1468B687D0E86D921B2C82E8227F8C9B94AF3C07206CBEB0",
+    "csv_rows": 3297
+  },
+  "summary": {
+    "normal_peak": {
+      "u2_mm": 0.0062445714,
+      "rf2_kn": 0.79323279,
+      "source": "1430160",
+      "step": 1,
+      "increment": 221
+    },
+    "normal_terminal": {
+      "u2_mm": 0.009734,
+      "rf2_kn": 0.0019597322,
+      "source": "1430160",
+      "step": 2,
+      "increment": 500
+    },
+    "method_a_peak": {
+      "u2_mm": 0.006512,
+      "rf2_kn": 0.81833535,
+      "source": "1430211",
+      "step": 1,
+      "increment": 247
+    },
+    "method_a_terminal": {
+      "u2_mm": 0.009734,
+      "rf2_kn": 0.0039016826,
+      "source": "1430211",
+      "step": 2,
+      "increment": 500
+    },
+    "method_c_peak": {
+      "u2_mm": 0.008434,
+      "rf2_kn": 1.0329588,
+      "source": "C05 1429989",
+      "step": 2,
+      "increment": 60
+    },
+    "method_c_terminal": {
+      "u2_mm": 0.009734,
+      "rf2_kn": 0.012029663,
+      "source": "C08 1429999",
+      "step": 2,
+      "increment": 120
+    },
+    "method_c_donor_cutoff": {
+      "u2_mm": 0.0069337143,
+      "rf2_kn": 0.89449213,
+      "source": "1429623 donor through inc288",
+      "step": 1,
+      "increment": 288
+    },
+    "method_c_donor_above_normal_peak_percent": 12.765400179687482,
+    "method_a_peak_error_percent": 3.164589300449871,
+    "method_c_peak_error_percent": 30.221394403022604
+  },
+  "disclosures": [
+    "Method C coarse donor (1429623, 2,906 el, Step-1 Inc 288: u2=0.006934 mm, RF2=0.894492 kN) already exceeds Normal 1430160 peak (0.793233 kN @ 0.006245 mm) by +12.77% before Cycle C01 remeshing begins.",
+    "Normal and Method A use EXP_V5_R3 (capacity-only from R2 + 2 approved anchor lines, 50-state parity PASS); Method C uses EXP_V5_R2; frozen CE8D5EDC untouched.",
+    "Total workflow cost ratios remain MISSING (single-solve walltimes exclude remesh/transfer/preparation overhead)."
+  ]
+}

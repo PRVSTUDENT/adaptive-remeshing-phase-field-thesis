@@ -420,3 +420,13 @@ The two 36h benchmark runs have already passed the increments where their 12 h p
 | `1430273.mmaster02` | Method A C3 168 h | `longq` | `Q` | — | `168:00:00` | queued after DC `1430270` F/0 |
 
 **Resume instructions:** Monitor `1430043`, `1430156`, `1430228`, and `1430273` via guarded `qstat -xf -F json`; harvest each ONLY once `job_state == "F"` using `normal_baseline_terminal_harvest.ps1` / `normal_baseline_terminal_odb.ps1` (for `1430043`, `1430156`, `1430228`) or a matching Method A `longq` harvest command for `1430273` (`/scratchtemp/pr21vyci/runs/mode1_normal_r3_methoda3_longq_solve/attempts/pk_norm_r3_methoda3_longq_eq_1430273.mmaster02`), extract ODB damage topology, regenerate the three-way table, and submit guarded bridge review when ready. All mandatory disclosures remain in effect. Master goal **OPEN**.
+
+
+## 5. Case 1 Three-Way $RF_2$ vs. $u_2$ Overlay Figure & Data (`TASK: CASE1_THREE_WAY_RF_PLOT_V1`, DIRECTLY_VERIFIED)
+
+- **Model:** Antigravity (Gemini). **Script:** `scripts/analysis/normal_baseline_case1_three_way_rf_plot.py`.
+- **Outputs:**
+  - PNG (`300 dpi`, visually inspected): `results/validation/normal_baseline_20261218/case1_three_way_rf_u2_overlay.png`, SHA-256 `8C1393F4C874D3058B04E85568A7A9C8B57B9793D55EB39B1335D784E5FA7CEA`.
+  - Combined CSV (`3,297` rows, dimensional + normalized, all curves starting at `(0,0)`): `results/validation/normal_baseline_20261218/case1_three_way_rf_u2_data.csv`, SHA-256 `AB5D2C42C21405DF1468B687D0E86D921B2C82E8227F8C9B94AF3C07206CBEB0`.
+  - Metadata JSON: `results/validation/normal_baseline_20261218/case1_three_way_rf_u2_metadata.json`.
+- **Key Physical Disclosure (flagged prominently in plot & caption):** Method C coarse donor (`1429623`, `2,906` elements, Step-1 Inc `288`: `u2 = 0.006934 mm`, `RF2 = 0.894492 kN`) is **already `+12.77%` above the Normal benchmark peak** (`1430160`, `30,056` elements: `0.793233 kN` @ `0.006245 mm`) *before* adaptive Cycle C01 begins. Method A (`1430211`, `20,193` elements) peaks at `0.818335 kN` @ `0.006512 mm` (`+3.16%`, normalized L2 `41.73%`); Method C (`C01–C08`, `2,906 → 6,897` elements) peaks at `1.032959 kN` @ `0.008434 mm` (`+30.22%`, normalized L2 `54.44%`). All three sever (`0.25% / 0.48% / 1.16%` of peak at `u2 = 0.009734 mm`). Master goal **OPEN**.
