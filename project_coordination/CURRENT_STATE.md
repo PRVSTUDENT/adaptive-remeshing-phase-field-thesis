@@ -1,3 +1,17 @@
+## 19 December 09:29 CET (Lane B `exp/autonomous-driver-v1`): `gemini-antigravity` (Model: Gemini, High effort) — Stage B V2 (`1430271`, `1430272`) queued in `shortq` (`eligible_time ~ 03:15`, `ncpus` wait); harvester/plotting/table tooling, figures, report & registry committed (`44/44` tests PASS); Stage C Case 3 V1 staged & VerifyOnly PASS; master OPEN.
+
+- **Stage B V2 live cluster status (`09:29 CET`)**:
+  - `1430271.mmaster02` (`PK_AUTODRV_C1_SINGLEJOB_EQ_V2`): `Q` in `shortq`, `eligible_time = 03:15:29`, comment `Not Running: Insufficient amount of resource: ncpus` (earlier `mem` wait cleared).
+  - `1430272.mmaster02` (`PK_AUTODRV_C4_SINGLEJOB_EQ_V2`): `Q` in `shortq`, `eligible_time = 03:15:10`, comment `Not Running: Insufficient amount of resource: ncpus`.
+  - Cluster `shortq`: 10 queued / 4 running / 217 held (draining from 14 queued at `07:57 CET`); `mediumq`: 5 running (other lane `1430043`, `1430156`, `1430228` untouched); `longq`: 123 queued / 117 running (`1430273` other lane untouched). Zero duplicate submissions.
+- **Offline deliverables completed & pushed (`424f4c449`, `6ceff1be9`, `ad5460ef9`, `6dc1a9110`)**:
+  - Guarded harvester `results/validation/adaptive_increment_controller_v1/harvest_autodrv_run.py` + `tests/test_harvest_autodrv_run.py` (`3/3` PASS; excludes Abaqus binaries, verifies SHA-256 + gate metrics).
+  - Summary & multi-case plotter `results/validation/adaptive_increment_controller_v1/plot_autodrv_summary.py` + `fig_autodrv_case2_v5_summary.{png,pdf}` and `fig_autodrv_case1_v1_snap_diagnostic.{png,pdf}` (visually inspected).
+  - Comparison table builder `build_autodrv_comparison_table.py` + `AUTONOMOUS_DRIVER_V1_COMPARISON_TABLE.{csv,md}` + `tests/test_plot_autodrv_summary.py` (`2/2` PASS; `5/5` tooling tests PASS alongside `39/39` driver tests).
+  - Consolidated report `docs/validation/AUTONOMOUS_DRIVER_V1_STAGE_A_V5_AND_STAGE_B_V1_REPORT_20261219.md` and `ARTIFACT_REGISTRY.csv` updates (10 new SHA-256 rows).
+- **Stage C readiness**: `P3_case3_singlejob_v1_entryq` remains staged at `/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v1_entryq` and `-VerifyOnly` qualified (`STAGE_C_C3_V1_PREFLIGHT_PROOF_20261219.json`); held until Stage B V2 (`1430271`, `1430272`) completes and passes severance.
+- **Next**: Re-check `1430271`/`1430272`; on completion harvest with `harvest_autodrv_run.py`, plot with `plot_autodrv_summary.py`, rebuild comparison table, verify gates/severance, and if both PASS submit Case 3 V1 once via `Invoke-Mode1Execution.ps1` with a distinct submit preflight proof filename. Master OPEN; no `GOAL_COMPLETE`.
+
 ## 19 December 06:15 CET (Lane B `exp/autonomous-driver-v1`): `gemini-antigravity` (Model: Gemini, High effort) — Verified Case 2 V5 `1430233` already PASS (no duplicate submit); harvested Stage B V1 (`1430241` Case 1 Exit 0 snap stop, `1430242` Case 4 Exit 137 OOM); implemented driver fixes & submitted Stage B V2 parallel (`1430271` Case 1 V2, `1430272` Case 4 V2); master OPEN.
 
 - **Stage A Case 2 V5 verification**: Confirmed `1430233.mmaster02` already submitted (`b07fb849f`), Exit 0, harvested (`case2_real_v5`), and **PASS severance** (`RF2 = 0.03133343 kN = 4.893%` peak <= 5%, 23/23 accepted, 0 rejected, 0 healing, 1/1 hole untouched). Zero duplicate submission.
