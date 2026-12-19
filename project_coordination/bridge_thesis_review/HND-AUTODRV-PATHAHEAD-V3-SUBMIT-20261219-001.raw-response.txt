@@ -1,0 +1,67 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-AUTODRV-PATHAHEAD-V3-SUBMIT-20261219-001",
+
+  "task_id": "DRIVER_PATHAHEAD_UPGRADE_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "review_summary": "Upgrade and V3 submissions 1430375/1430376 accepted; 50/50 tests, old V2 Case4 snap preserved as baseline. Terminal results pending, image manifest correctly empty at submission.",
+
+  "evidence": ["report commit f9db2e902", "manifests EC4DFA34/58B25E8E", "verify proofs pass"],
+
+  "gaps": ["V3 terminal severance/peak/images pending", "free-auditor stopped, coordinator verified"],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Monitor 1430375/1430376 + old 1430271 to terminal, harvest per-cycle mesh+damage images, bridge handoff with image manifest for visual inspection. No duplicates. Report models. Master OPEN.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "method_c_complex_models_sequential",
+
+    "numerical_uncertainty": "V3 severance/peak unverified until terminal harvest",
+
+    "expected_numerical_result": "Terminal harvest with per-cycle images, peak vs Normal/Method A",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING",
+
+    "causal_evidence": {
+
+      "donor_sha256": "EC4DFA3403A18EDFE6520756A48D9885CD1721FA46B880617EC1947CBB750759",
+
+      "donor_step": "V3 Case1 package manifest",
+
+      "indicator_frame_range": "submission only",
+
+      "held_out_later_solution": "terminal run pending",
+
+      "uses_future_frames": false,
+
+      "remesh_time": 1.0,
+
+      "maximum_indicator_time": 1.0
+
+    }
+
+  }
+
+}
