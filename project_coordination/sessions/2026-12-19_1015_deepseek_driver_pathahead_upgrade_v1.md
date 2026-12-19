@@ -30,6 +30,14 @@
 - `1430272.mmaster02` (Case 4 V2) F/Exit 0 harvested to `autonomous_driver_v1_evidence/case4_real_v2/` (STOPPED_PHYSICAL_SNAP_EVENT, 2 accepted cycles, 65.29% peak).
 - Staged V3 C1/C4 to cluster, added guarded-upload allowlist entries for V3/V2 scratch dirs, VerifyOnly PASS both, submitted `1430375.mmaster02` (`PK_AUTODRV_C1_SINGLEJOB_EQ_V3`) and `1430376.mmaster02` (`PK_AUTODRV_C4_SINGLEJOB_EQ_V3`) via `Invoke-Mode1Execution.ps1`; both R shortq. Cumulative PBS accounting 175. Master OPEN.
 
+## CASE3_DRIVER_MEDIUMQ_V1
+- `1430388.mmaster02` `PK_AUTODRV_C3_SINGLEJOB_EQ_V3_MQ36` submitted via entryq: Q mediumq, walltime 36:00:00, package `P3_case3_singlejob_v3_mediumq36_entryq`, identical bundle `0D1A2861…`; shortq `1430383` remains comparison; V4 C1 `1430381`/C4 `1430382` running. Future Case 3 submissions mediumq minimum. Cumulative PBS 179. Master OPEN.
+
+## AUTODRV_V4_TERMINAL_FIX_V1
+- Harvested 1430381 (case1_real_v4, 4 per-cycle PNGs; MEASUREMENT_FAILED:25) and 1430271 (case1_real_v2, 5 accepted/8 rejected, 37.02% peak).
+- Root cause: fully constrained N_PIN node 25 omitted from Abaqus DAT N_PHYS (24→26); fixed `_dat_phys_nodal()` zero-default + regression test; offline 9/9 PASS.
+- Built/submitted Case 1 V5 `1430390.mmaster02` (R shortq). Monitoring: 1430382 R (pre-fix measurement rollbacks), 1430383 terminal Exit137 OOM, 1430388 R mediumq. Cumulative PBS 180. Master OPEN.
+
 ## Models
 - Coordinator: DeepSeek.
 - Free subagents: free-worker (`reflection/beam-contributor:free`) harvester images (completed); free-explorer (`stealth/crux-alpha:free`) package/profile integration (completed); a second free-explorer (code review) and free-auditor (`stealth/glyph-cluster:free`) were dispatched but stopped after >6 min without returning; coordinator verified hashes/gate/tests directly.

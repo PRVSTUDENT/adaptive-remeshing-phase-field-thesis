@@ -288,7 +288,8 @@ class TestAutonomousDriverAbaqusOffline(unittest.TestCase):
         self.assertGreater(pm["receiver"]["elems"], nphys)
 
     # ---- synthetic measurement wrapper test (tiny 2D grid; not physical)
-    def _build_tiny_measure_fixture(self, adir: Path, job: str, *, heal: bool = False):
+    def _build_tiny_measure_fixture(self, adir: Path, job: str, *, heal: bool = False,
+                                    omit_node: int | None = None):
         adir.mkdir(parents=True, exist_ok=True)
         # 2x2 quad grid on unit square
         coords = {
@@ -328,6 +329,8 @@ class TestAutonomousDriverAbaqusOffline(unittest.TestCase):
             out.append("MAXIMUM")
             out.append("NODE SET N_PHYS")
             for n in sorted(coords):
+                if omit_node is not None and int(n) == int(omit_node):
+                    continue
                 out.append(f" {n} 0.0000000E+00 {st['u2'] * coords[n][1]:.7E} {st['d'][n]:.7E}")
             out.append("MAXIMUM")
             return "\n".join(out)
@@ -404,6 +407,21 @@ class TestAutonomousDriverAbaqusOffline(unittest.TestCase):
         self.assertEqual(m2["d_healing_count"], 1)
         self.assertLess(m2["min_dd"], -1.0e-8)
         self.assertFalse(core.evaluate_gate(cfg2, m2, donor)["accepted"])
+
+        # Fully constrained node omitted from Abaqus NODE PRINT (e.g. N_PIN +
+    # N_BOTTOM + BC-collar DOF3): measurement must default it to zero, not KeyError.
+        adir3 = self.tmp / "measure_synth_omit"
+        self._build_tiny_measure_fixture(adir3, job, heal=False, omit_node=5)
+        m3 = ab.measure_attempt(adir3, job, adir3 / f"{job}.inp", cfg, donor)
+        self.assertFalse(m3.get("missing_outputs"))
+        self.assertEqual(m3["elems"], 4)
+        self.assertEqual(m3["terminal_step"], 2)
+        # helper-level check: omitted node has zero u/d, present nodes preserved
+        u, d = ab._dat_phys_nodal({1: (1.0e-3, 2.0e-3, 0.25)}, {1: (0.0, 0.0), 2: (1.0, 0.0)})
+        self.assertEqual(u[1], (1.0e-3, 2.0e-3))
+        self.assertAlmostEqual(d[1], 0.25)
+        self.assertEqual(u[2], (0.0, 0.0))
+        self.assertEqual(d[2], 0.0)
 
 
 def cm_slit(prep: dict) -> float:

@@ -545,6 +545,24 @@ def compute_rollback_donor_inc(donor_summary: Dict[str, Any], halving_level: int
     return step, rb_inc
 
 
+def _dat_phys_nodal(phys: Dict[Any, Any], nodes: Dict[int, Tuple[float, float]]
+                    ) -> Tuple[Dict[int, Tuple[float, float]], Dict[int, float]]:
+    """Convert DAT N_PHYS records to nodal u/d, defaulting omitted nodes to zero.
+
+    Abaqus omits a node from *NODE PRINT when all its active DOFs are constrained
+    (e.g. N_PIN + N_BOTTOM + BC-collar DOF3 all fixed). Those omitted nodes have
+    zero displacement/damage.
+    """
+    u: Dict[int, Tuple[float, float]] = {int(n): (0.0, 0.0) for n in nodes}
+    d: Dict[int, float] = {int(n): 0.0 for n in nodes}
+    for n, v in (phys or {}).items():
+        ni = int(n)
+        if ni in u:
+            u[ni] = (float(v[0]), float(v[1]))
+            d[ni] = max(0.0, min(1.0, float(v[2])))
+    return u, d
+
+
 def load_state_from_outputs(inp_path: Path, ev_dir: Path, cfg: Dict[str, Any], *, step: int, inc: int,
                             source_job_id: str, attempt_id: str,
                             preloaded: Optional[Tuple[Dict[Tuple[int, int], Dict[str, Any]], Dict[str, Any]]] = None
@@ -561,8 +579,7 @@ def load_state_from_outputs(inp_path: Path, ev_dir: Path, cfg: Dict[str, Any], *
     if (step, inc) not in dat_incs:
         raise ValueError(f"DAT missing increment ({step},{inc})")
     d_rec = dat_incs[(step, inc)]
-    dat_u = {int(n): (float(v[0]), float(v[1])) for n, v in d_rec["phys"].items()}
-    d_node = {int(n): max(0.0, min(1.0, float(d_rec["phys"][n][2]))) for n in sorted(nodes)}
+    dat_u, d_node = _dat_phys_nodal(d_rec.get("phys") or {}, nodes)
     u2_mm = float(d_rec["rp"]["u2"])
     dat_rf2 = float(d_rec["rp"]["rf2"])
 
@@ -1280,8 +1297,7 @@ def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
         rec = dat_incs.get((step_i, int(inc_i)))
         if rec is None:
             raise KeyError(f"DAT increment missing for ({step_i},{inc_i})")
-        u = {int(n): (float(v[0]), float(v[1])) for n, v in rec["phys"].items()}
-        d = {int(n): max(0.0, min(1.0, float(rec["phys"][n][2]))) for n in sorted(nodes)}
+        u, d = _dat_phys_nodal(rec.get("phys") or {}, nodes)
         mech = cand.compute_receiver_gp_mechanics_and_energies(
             receiver_mesh=transfer_mesh, u_nodal=u, d_nodal=d,
             E_GPa=osh.E_GPA, nu=osh.NU, Gc=float(cfg["material"]["gc_kn_mm"]),

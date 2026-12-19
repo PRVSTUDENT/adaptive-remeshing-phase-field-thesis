@@ -96,7 +96,20 @@ Read-only guarded `qstat -u pr21vyci` at closeout:
 - Per-cycle mesh+damage images exist for both V3 Case 1 (`case1_real_v3`) and V3 Case 4 (`case4_real_v3`) under `figures/cycle_mesh_damage/`; they are pre-solve transferred mesh+damage snapshots because cycle-1 solver aborted at the first increment.
 - Corrected packages with the fixed driver: `P0_case1_singlejob_v4_pathahead_entryq` (`2646B37D…`), `P2_case4_singlejob_v4_pathahead_entryq` (`F7FBFE41…`), `P3_case3_singlejob_v3_pathahead_entryq` (`1BF2F3F6…`); profiles and guarded-upload allowlist updated; tests 8/8 PASS.
 
-## 10. Next
+## 10. Corrected submissions and Case 3 mediumq 36h (CASE3_DRIVER_MEDIUMQ_V1)
 
-1. Review terminal handoff `HND-AUTODRV-PATHAHEAD-V3-TERMINAL-20261219-001` (failure evidence, per-cycle images, corrected V4/V3 proposal) and monitor/harvest `1430271` if terminal.
+- Corrected submissions after terminal review APPROVE/CONTINUE: `1430381` (C1 V4), `1430382` (C4 V4), `1430383` (C3 V3 pin-hole BC, shortq comparison).
+- `CASE3_DRIVER_MEDIUMQ_V1`: built identical Case 3 V3 package at 36h: `P3_case3_singlejob_v3_mediumq36_entryq` (bundle `0D1A2861…` byte-identical to shortq C3 V3; PBS `36:00:00` via `entryq`; manifest `F63242CB…`; contract `AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V3_MQ36`). Execution gate now permits AUTODRV walltime up to 36h; trust-root/preflight profiles and upload allowlist updated; tests 8/8 PASS; VerifyOnly PASS; submitted `1430388.mmaster02` (Q mediumq, 36:00:00) in parallel with shortq `1430383`; harvest whichever completes with per-cycle images; future Case 3 submissions mediumq minimum.
+
+## 11. AUTODRV_V4_TERMINAL_FIX_V1 (V4 Case 1 measurement fix -> V5)
+
+- `1430381.mmaster02` (V4 Case 1) terminal F/Exit 0 (`00:19:34`): 0 accepted, 4 rejected with `MEASUREMENT_FAILED:25` after solver Exit0. Harvested to `case1_real_v4` with 4 per-cycle PNGs + composite.
+- Root cause: `N_PIN=25` (also `N_BOTTOM` + BC-collar DOF3 fixed) has all DOFs constrained, so Abaqus omits node 25 from `*NODE PRINT N_PHYS` DAT output (24→26); measurement assumed every node present (KeyError 25). Fixed with `_dat_phys_nodal()` defaulting omitted fully constrained nodes to zero displacement/damage in both `measure_attempt` and `load_state_from_outputs`; regression tests PASS (offline 9/9).
+- `1430271.mmaster02` (old V2 Case 1) terminal F/Exit 0 (`02:05:07`, `13.38 GB`): harvested to `case1_real_v2`; `STOPPED_PHYSICAL_SNAP_EVENT`, 5 accepted / 8 rejected, final RF2 37.02% peak, max hold jump 4.82%.
+- Corrected Case 1 V5 package built/registered/VerifyOnly PASS and submitted as `1430390.mmaster02` (R shortq).
+- Monitoring: `1430382` V4 C4 still rolling back (pre-fix `MEASUREMENT_FAILED:114`); `1430383` C3 V3 shortq terminal Exit 137 OOM; `1430388` C3 V3 MQ36 running mediumq.
+
+## 12. Next
+
+1. Monitor `1430390` (C1 V5), `1430382`, `1430388`; harvest terminal results with per-cycle images; apply same omitted-node fix to future C4/C3 packages (V5/V4) as needed.
 2. Keep Master Goal **OPEN**.
