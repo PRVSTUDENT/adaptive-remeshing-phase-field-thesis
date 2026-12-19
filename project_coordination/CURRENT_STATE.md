@@ -1,3 +1,13 @@
+## 19 December 10:15 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): `METHOD_C_CASE_VIDEOS_V1` (**0 HPC**) — 4 synchronized `1920×640` H.264 MP4 severance videos + poster PNGs rendered from authentic ODB extracts (`0` missing cycles, `2.57 MB` total MP4s), visually inspected; master **OPEN** pending `HND-034` (`Model: Gemini Helium (High)`).
+
+- **Pipeline**: `results/validation/adaptive_increment_controller_v1/render_method_c_case_videos.py` -> `videos/METHOD_C_CASE_VIDEOS_MANIFEST_20261219.json`.
+- **Videos (`1920×640`, H.264 `yuv420p`, `12 fps`, `1×3`: `RF2–u2` | Q4+T3 mesh | `SDV1` `0–1` contour)**:
+  - **Case 1**: `case1_method_c_severance_1920x640.mp4` (`0.69 MB`, `17.58 s`, `154` ODB states, `missing: []`) + `case1_method_c_poster.png`
+  - **Case 2**: `case2_method_c_severance_1920x640.mp4` (`0.60 MB`, `17.58 s`, `154` ODB states, `missing: []`, `*C06 -12.14%` breach labeled) + `case2_method_c_poster.png`
+  - **Case 3**: `case3_method_c_severance_1920x640.mp4` (`0.62 MB`, `15.92 s`, `144` ODB states, `missing: []`, causal spine `C05` excl., `C06L +26.86%` overshoot labeled) + `case3_method_c_poster.png`
+  - **Case 4**: `case4_method_c_severance_1920x640.mp4` (`0.66 MB`, `16.75 s`, `154` ODB states, `missing: []`, V7C G2/G6 notes labeled) + `case4_method_c_poster.png`
+- Master goal remains **OPEN**.
+
 ## 19 December 09:06 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): **CLEAN PAUSE (`ACTIVE_SESSION.json` released)** per `HND-033` (`APPROVE / WAIT`) — `DONOR_REFINEMENT_VERIFICATION_PREP_V1` accepted (`0` HPC, both packages sealed `OFFLINE_PREP_ONLY_DO_NOT_SUBMIT`); master **OPEN** (`Model: Gemini Helium (High)`).
 
 - **`HND-033` reconciled (`APPROVE / WAIT`, `38s` PAD round-trip)**: Saved in `HND-C22R-ADAPTINC-DONPREP-20261219-033.raw-response.txt`. Case 1 V8 (`h_max=0.003053<=l0/2`, `124` ROI el vs `4`, wake-side unsplit slit acceptable) and Case 3 path-ahead (`137->3` coarse `97.8%`, SP `-0.1476%`, 10-inc `-1.4125%`, 3 transition tris disclosed) both accepted; `74` regression tests + `6` new tests PASS; `0` HPC.
