@@ -39,7 +39,16 @@ Generated via `results/validation/adaptive_increment_controller_v1/build_cross_c
   - **Case 4** (7 holes, `l0=0.0080`): 6 cycles (`C01–C03, C04B, C05, C06`), 1 rej (`C04-A1`), `8,201` el (`0` ties), causal spine peak `0.748281 kN` (`C01` terminal `0.763440 kN`), end `0.001904 kN` (`0.25%`), hold `-2.71% to -0.20%`, heal `0/0`, `7/7` holes untouched, spine SOLVE `98.37 min`, grand PBS `104.30 min`, **ALL 6 PASS**.
 - **Cost scope note**: All PBS walltimes exclude local Python/Gmsh remeshing, state transfer, and offline re-equilibration check time; Cases 1 and 2 also exclude unindexed donor DC walltimes (`~20–30 s` each).
 
-## 3. Bridge & Next Action
-- Reconciled stale unconsumed `HND-030` request file (user manually relayed response) by archiving to `bridge_request.ready.consumed-20261219_HND030_user_relayed` without byte loss.
-- Committed & pushed artifacts, then prepared & published **`HND-C22R-ADAPTINC-C3OVL-20261219-031`** via `Invoke-ChatGPTBridge.ps1`.
+## 3. Peak-Overshoot Discussion Draft & $h/l_0$ Diagnostic (`HND-031 -> HND-032`)
+- **`HND-031` (`APPROVE / CONTINUE`, `38s` PAD round-trip)**: Accepted Case 3 three-way overlay (`2d530cbed`) and cross-case severance table.
+- **Draft & Figure (commit `fa45abf9e`, `0` new HPC)**:
+  - `results/validation/adaptive_increment_controller_v1/THESIS_DISCUSSION_PEAK_OVERSHOOT_20261219.md` (frozen `MA_AdaptiveRemeshing_Report_2026/` untouched).
+  - `results/validation/adaptive_increment_controller_v1/figures/fig_peak_overshoot_h_l0_mechanism.{png,pdf}`, `PEAK_OVERSHOOT_H_L0_ANALYSIS_20261219.json`, `PEAK_OVERSHOOT_COMBINED_METRICS_20261219.json`.
+  - **Key finding**: Case 3 `C06L` notch tip `(10,70)` is finer than Normal (`h/l0=0.131` vs `0.405`), proving tip resolution alone does not explain `+26.86%`; unremeshed mid-path elements jump to `h/l0=2.089` at `(18,68)` (`+30.34%` BFM vs Normal `0.407`) and `2.642` at `(25,65)` (`+38.87%`). Case 1 donor (`h/l0=2.821`) already exceeded Normal peak by `+12.77%` pre-C01. Case 4 smooth-hole nucleation stayed within `+1.04%` (vs partial Normal) / `+3.08%` (vs complete Method A) despite donor `h/l0=2.408`.
+- **Live Read-Only Benchmark Monitor (`08:23 CET`)**: `1430156` (Normal C3 36h) **R** `20:59:46/36h`, `1430043` (Normal C4 36h) **R** `21:33:32/36h`, `1430228` (Normal C2 36h) **R** `13:19:14/36h`, `1430273` (Method A C3 168h `longq`) **Q** (`est. start Sat Dec 19 11:30`).
+
+## 4. Clean Pause (`HND-032`)
+- **`HND-C22R-ADAPTINC-PEAKDISC-20261219-032`** returned **`APPROVE / WAIT`** (`36s` PAD round-trip, saved in `HND-C22R-ADAPTINC-PEAKDISC-20261219-032.raw-response.txt`).
+- `ACTIVE_SESSION.json` released (`active: false`); zero own active HPC jobs; zero new submissions.
+- Resume only when `1430156`, `1430043`, `1430228`, or `1430273` terminates, or on owner directive.
 - Master goal `METHOD_C_NORMAL_BASELINE_RESOLUTION_V1` remains **OPEN**.

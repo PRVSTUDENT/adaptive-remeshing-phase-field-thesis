@@ -1,4 +1,8 @@
-## 19 December 08:30 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): Thesis-ready peak-overshoot discussion draft + measured $h/l_0$ BFM diagnostic figure completed (`0` new HPC); `HND-031` (`APPROVE/CONTINUE`) reconciled; live benchmark monitoring snapshot recorded; master **OPEN** pending `HND-032` (`Model: Gemini Helium (High)`).
+## 19 December 08:30 CET (Lane B `exp/method-c-adaptive-increment-controller-v1-r3`): **CLEAN PAUSE (`ACTIVE_SESSION.json` released)** per `HND-032` (`APPROVE / WAIT`) — `HND-030/031/032` all approved; `0` new HPC; master **OPEN** awaiting benchmark/Method A terminations (`Model: Gemini Helium (High)`).
+
+- **`HND-032` reconciled (`APPROVE / WAIT`, `36s` PAD round-trip)**: Saved in `HND-C22R-ADAPTINC-PEAKDISC-20261219-032.raw-response.txt`. Case 3 spatial path insight (`h/l0=0.131` notch tip vs `2.09-2.64` unremeshed mid-path), BFM first-order label, verified/inferred/planned separation, and Case 4 smooth-hole exception all accepted.
+- **`HND-031` reconciled (`APPROVE / CONTINUE`, `38s`)**: Case 3 three-way overlay (`2d530cbed`) and cross-case Method C severance table accepted.
+- **Session released cleanly (`active=false`)**. Resume only when `1430156` (Normal C3 36h), `1430043` (Normal C4 36h), `1430228` (Normal C2 36h), or `1430273` (Method A C3 168h `longq`) terminates, or on owner directive. Master goal remains **OPEN**.
 
 - **`HND-031` reconciled**: `APPROVE / CONTINUE` (`38s` PAD round-trip, saved in `HND-C22R-ADAPTINC-C3OVL-20261219-031.raw-response.txt`).
 - **Peak-Overshoot Discussion Draft & Quantitative $h/l_0$ Analysis (`0` HPC)**:
