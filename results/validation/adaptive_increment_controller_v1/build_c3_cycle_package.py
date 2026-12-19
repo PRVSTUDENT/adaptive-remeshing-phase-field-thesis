@@ -58,6 +58,9 @@ def main() -> int:
     ap.add_argument("--same-mesh", action="store_true")
     ap.add_argument("--step1-ramp", action="store_true")
     ap.add_argument("--step1-dt", type=float, default=0.1)
+    ap.add_argument("--step1-time-controls", default="20, 20, 25, 35, 30, 4, 50, 10")
+    ap.add_argument("--zz-only-d-max", type=float, default=-1.0)
+    ap.add_argument("--exclude-bc-rings", type=int, default=0)
     ap.add_argument("--step2-inc-max", type=int, default=1000)
     ap.add_argument("--step2-field-freq", type=int, default=1)
     ap.add_argument("--step2-restart-freq", type=int, default=5)
@@ -66,6 +69,8 @@ def main() -> int:
     ap.add_argument("--job-base", required=True)
     ap.add_argument("--run-dir-base", required=True)
     ap.add_argument("--walltime-h", type=int, default=4)
+    ap.add_argument("--tag-suffix", default="")
+    ap.add_argument("--model-used", default="AGY (Gemini High)")
     ap.add_argument("--deploy-dc", action="store_true")
     a = ap.parse_args()
 
@@ -91,7 +96,16 @@ def main() -> int:
     marked = set(int(e) for e in marked)
     marked_before_area = len(marked)
     zz_top_added = 0
-    if branch == "DAMAGE_ENVELOPE":
+    if a.zz_only_d_max > 0.0:
+        zz_err = pilot.compute_offline_zz_mises_error_proxy(
+            donor_state.mesh, donor_state.u_disp, donor_state.d_elem
+        )
+        top_k = max(50, int(round(a.zz_top_frac * len(zz_err))))
+        top_zz = {int(e) for e in sorted(zz_err, key=lambda e: zz_err[e], reverse=True)[:top_k]}
+        marked = {e for e in top_zz if float(donor_state.d_elem.get(e, 0.0)) < a.zz_only_d_max}
+        branch = f"ZZ_STRESS_ERROR_ACTIVE_INTACT (d_elem<{a.zz_only_d_max:.2f})"
+        zz_top_added = len(marked)
+    elif branch == "DAMAGE_ENVELOPE":
         zz_err = pilot.compute_offline_zz_mises_error_proxy(
             donor_state.mesh, donor_state.u_disp, donor_state.d_elem
         )
@@ -118,6 +132,24 @@ def main() -> int:
             return max((float(donor_state.d_elem[f]) for f in touched), default=0.0)
 
         marked = {e for e in marked if _neighbor_dmax(e) < a.max_neighbor_d_elem}
+    marked_before_bc_excl = len(marked)
+    if a.exclude_bc_rings > 0 and marked:
+        from collections import defaultdict
+        all_el = {**donor_state.mesh.quads, **donor_state.mesh.tris}
+        n2e = defaultdict(list)
+        for eid, conn in all_el.items():
+            for n in conn:
+                n2e[int(n)].append(int(eid))
+        excl_nodes = set(donor_state.mesh.n_top) | set(donor_state.mesh.n_bottom)
+        excl_elems: Set[int] = set()
+        for _ in range(int(a.exclude_bc_rings)):
+            new_e: Set[int] = set()
+            for n in excl_nodes:
+                new_e.update(n2e[int(n)])
+            excl_elems |= new_e
+            for e in new_e:
+                excl_nodes.update(int(x) for x in all_el[e])
+        marked = marked - excl_elems
     if a.same_mesh:
         marked = set()
     donor_meta["trigger_branch"] = (
@@ -128,6 +160,8 @@ def main() -> int:
         "marked_before_area_filter": marked_before_area,
         "zz_top_added": zz_top_added,
         "marked_before_neighbor_filter": marked_before_neighbor,
+        "marked_before_bc_excl": marked_before_bc_excl,
+        "exclude_bc_rings": int(a.exclude_bc_rings),
         "max_neighbor_d_elem": a.max_neighbor_d_elem,
         "marked_count": len(marked),
         "same_mesh": bool(a.same_mesh),
@@ -166,7 +200,7 @@ def main() -> int:
     print("C3 OFFLINE_REEQ:", json.dumps(chk, indent=2))
 
     job_base = a.job_base
-    tag = f"P3_C3_C{a.cycle:02d}"
+    tag = f"P3_C3_C{a.cycle:02d}{a.tag_suffix}"
     meta = bc1.build_conforming_cycle_packages(
         pkg_dir_name=a.pkg_dir_name,
         deck_name=a.deck_name,
@@ -200,6 +234,7 @@ def main() -> int:
         fix_bottom_u1_all=True,
         step1_ramp=bool(a.step1_ramp),
         step1_dt=float(a.step1_dt),
+        step1_time_controls=str(a.step1_time_controls),
         step2_inc_max=int(a.step2_inc_max),
         hypothesis=(
             f"Case 3 Method C Cycle-{a.cycle}: causal prefix {source_job} Step-{a.step} Inc-{a.inc} "
@@ -213,7 +248,9 @@ def main() -> int:
     summary = {
         "schema": "C3_R2_CONFORMING_CYCLE_PACKAGE_SUMMARY_V1",
         "cycle": a.cycle,
-        "model_used": "DeepSeek V4.1 Flash (latest)",
+        "model_used": str(a.model_used),
+        "step1_time_controls": str(a.step1_time_controls),
+        "zz_only_d_max": float(a.zz_only_d_max),
         "ratio_note": (
             f"red-green marked={len(marked)} (zz_top_frac={a.zz_top_frac}); "
             f"elements {chk['donor_elems']} -> {chk['receiver_elems']} "
