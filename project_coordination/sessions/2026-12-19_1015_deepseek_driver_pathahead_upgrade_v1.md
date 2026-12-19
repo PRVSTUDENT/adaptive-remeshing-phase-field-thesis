@@ -42,3 +42,9 @@
 ## Models
 - Coordinator: DeepSeek.
 - Free subagents: free-worker (`reflection/beam-contributor:free`) harvester images (completed); free-explorer (`stealth/crux-alpha:free`) package/profile integration (completed); a second free-explorer (code review) and free-auditor (`stealth/glyph-cluster:free`) were dispatched but stopped after >6 min without returning; coordinator verified hashes/gate/tests directly.
+
+## Resume monitoring snapshot (13:25 CET)
+- Verified `1430382.mmaster02` terminal F/Exit0 (`00:36:07`) and already harvested in `case4_real_v4` with 5 images (4 per-cycle + composite), all commit-pinned URLs HTTP 200 at `f31551c05`.
+- Confirmed corrected Case4 V5 `1430392.mmaster02` is already recorded in HPC_JOB_LEDGER, MODE1_BATCH_SUBMISSIONS and MODE1_EXECUTION_LEDGER and running in shortq; **no duplicate submitted**.
+- `1430390.mmaster02` Case1 V5 running shortq: accepted cycles 1–4, 0 healing, peak RF2 `0.91349 kN`, cycle4 `max_d=1.0`, `4408 el`; cycle5 running. `1430392` Case4 V5 and `1430388` Case3 MQ36 running coarse donor.
+- No new PBS (cumulative 181). Master OPEN.
