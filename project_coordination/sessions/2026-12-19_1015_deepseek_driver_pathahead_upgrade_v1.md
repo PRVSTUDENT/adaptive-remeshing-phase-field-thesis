@@ -1,0 +1,31 @@
+# 2026-12-19 — DRIVER_PATHAHEAD_UPGRADE_V1 (DeepSeek coordinator + free subagents)
+
+- Branch: `exp/autonomous-driver-v1`
+- Master goal: `METHOD_C_NORMAL_BASELINE_RESOLUTION_V1` **OPEN** (no GOAL_COMPLETE)
+- New PBS submissions: **0** (cumulative 173 unchanged)
+
+## Implemented driver upgrade
+- `autonomous_driver_v1.py` (v1.1.0): `DRIVER_PATHAHEAD_UPGRADE_V1` schema validation (12 features), path-ahead gate (`evaluate_path_ahead_guard`), iteration cap (`STATUS_STOPPED_ITERATION_CAP`), rollback policy metadata.
+- `autonomous_driver_abaqus.py`: dynamic path-ahead corridor guard; active-band donor h<=l0/2 guarded refinement loop with iteration cap; cosine Step-2 amplitude; BC-collar (clamped damage + `N_BC_COLLAR` DOF3=0); flank-aware metadata; ZZ proxy stats; per-attempt mesh+damage snapshot writer.
+- Configs: `case1_v3.json`, `case4_v3.json`, `case3_v2.json` (pin-hole BC + collar radius 2.0 mm).
+
+## Packages rebuilt (old V1/V2 dirs untouched)
+- `P0_case1_singlejob_v3_pathahead_entryq` manifest `EC4DFA34…`, bundle `CA0A5628…`, PBS `82E3E6AD…`, command `FE8C87E8…`
+- `P2_case4_singlejob_v3_pathahead_entryq` manifest `58B25E8E…`, bundle `A4586893…`, PBS `0BBFEBF5…`, command `04AFA5E2…`
+- `P3_case3_singlejob_v2_pathahead_entryq` manifest `373C7467…`, bundle `86DC116A…`, PBS `76C2AE9E…`, command `E1433D82…`
+- Profiles added to trust root and preflight; `mode1_execution_gate.validate_manifest` PASS for all three.
+
+## Harvest per-cycle images
+- Harvester discovers `attempts/*/mesh_damage_snapshot.json` and renders `figures/cycle_mesh_damage/cycle_XX_<attempt>_mesh_damage.png`; `harvest_audit.json` records `per_cycle_images`.
+
+## Tests
+- `test_autonomous_driver_pathahead_upgrade.py` 7/7 PASS; fast suites 46/46 PASS; `test_autonomous_driver_case3_pinhole.py` 4/4 PASS (~176 s).
+
+## Queue check (read-only `qstat -u pr21vyci`)
+- `1430271.mmaster02` (Case 1 V2 old design): R shortq, 00:32 elapsed.
+- `1430272.mmaster02` (Case 4 V2 old design): R shortq, 00:26 elapsed.
+- No duplicate submitted. Supersede recommendation: let running V2 finish & harvest, then submit V3/V2 upgraded packages when slot free; see `docs/validation/AUTONOMOUS_DRIVER_V1_PATHAHEAD_UPGRADE_V1_REPORT_20261219.md`.
+
+## Models
+- Coordinator: DeepSeek.
+- Free subagents: free-worker (`reflection/beam-contributor:free`) harvester images; free-explorer (`stealth/crux-alpha:free`) package/profile integration + code review; free-auditor (`stealth/glyph-cluster:free`) independent artifact/hash audit.

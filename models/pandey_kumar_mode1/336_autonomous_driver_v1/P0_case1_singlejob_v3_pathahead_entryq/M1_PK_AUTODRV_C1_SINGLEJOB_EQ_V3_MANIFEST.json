@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE1"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C1_SINGLEJOB_EQ_V3",
+  "campaign_id": "AUTODRV_V1_CASE1_V3",
+  "config_max_cycles": 30,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v3.json",
+  "config_u2_advance_mm": 0.0003,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P0_case1_singlejob_v3_pathahead_entryq/M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V3_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "1a77ca28d856827e8a7441a75e76a983fbf68d57aaf6b715fe174cb78be02cbe",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v3.json": "d93d478e4686b74180be6ce53382f8d010f9a4044966951ae634c4bff992dc99",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "2936e7fab3314dc7f2ed27fb0ae3e34f9d426021310a947c5cd2e73ec05da4b2"
+  },
+  "files": {
+    "AUTODRV_C1_BUNDLE.tar.gz": "ca0a562802e1198d44e8969d073eb86c36c1d79d3545ddc4a5d326d94a562a3e",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V3.pbs": "82e3e6add1c6bcfb710fa466d570251a97e52045d4bb84406cb28d836694f8a7"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V3",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v3_pathahead_entryq/submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V3.pbs\"",
+      "command_sha256": "fe8c87e886777cc81a008a044c2e6c73500378c786d67ce82f7d779309c862aa",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C1_SINGLEJOB_EQ_V3",
+      "input": "AUTODRV_C1_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 16,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V3.pbs",
+      "purpose": "Autonomous Method C case1 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 12
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE1_SINGLEJOB_RUN_V3",
+  "purpose": "Stage B Case 1 single-job autonomous driver V3 (DRIVER_PATHAHEAD_UPGRADE_V1): path-ahead corridor guard, max_d cutoff ~0.30, rollback half-advance + donor step-back, active-band h<=l0/2 refinement iterations capped at 3, EXP_V5_R2 UEL, conforming 1.25x red-green, cosine Step-2 ramp, flank-aware transfer, BC-collar, ZZ proxy, iteration_cap=90; max_cycles=30, u2_advance 0.0003 mm, gates/tolerances unchanged.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v3_pathahead_entryq",
+  "resources": {
+    "memory_gb_max": 16,
+    "ncpus": 1,
+    "walltime_hours_max": 12
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V3",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

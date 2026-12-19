@@ -240,7 +240,8 @@ def _parse_mesh_for_cfg(inp_path: Path, cfg: Optional[Dict[str, Any]] = None) ->
 def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedState, *,
                      job_base: str, deck_name: str, u2_hold: float, u2_target: float,
                      step2_num_increments: int, step1_line_search: bool,
-                     step2_line_search: bool, step2_extrapolation: str) -> Dict[str, Any]:
+                     step2_line_search: bool, step2_extrapolation: str,
+                     bc_collar_nodes: Optional[Sequence[int]] = None) -> Dict[str, Any]:
     """Deck text mirrors build_c2_c01_conforming_package.build_conforming_cycle_packages
     (EXP_V5_R2 header, CONST_HOLD Step-1 Hold, monotonic *STATIC Step-2 Advance; supports
     Case 3 pin-hole pull BCs via geometry.rp_coords_mm and geometry.fix_bottom_u1_all)."""
@@ -285,6 +286,32 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
     )
     step2_dt = 1.0 / float(step2_num_increments)
     extrap_kw = f", EXTRAPOLATION={step2_extrapolation}" if step2_extrapolation else ""
+    ramp = str((cfg.get("cycle") or {}).get("step2_ramp", "linear"))
+    n_ramp_pts = max(5, int((cfg.get("cycle") or {}).get("cosine_ramp_points", 25)))
+    collar_nodes = sorted(set(int(n) for n in (bc_collar_nodes or [])))
+    amp_extra: List[str] = []
+    if ramp == "cosine":
+        amp_extra.append("*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR")
+        for i in range(n_ramp_pts):
+            t_i = i / float(n_ramp_pts - 1)
+            a_i = 0.5 * (1.0 - math.cos(math.pi * t_i))
+            amp_extra.append(f"{t_i:.10f}, {a_i:.10f}")
+    else:
+        amp_extra.append("*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR")
+        amp_extra.append("0.0, 0.0, 1.0, 1.0")
+    step2_bc: List[str] = []
+    if collar_nodes:
+        step2_bc.extend(["*BOUNDARY, OP=MOD", "N_BC_COLLAR, 3, 3, 0.0"])
+    if ramp == "cosine":
+        step2_bc.extend([
+            "*BOUNDARY, OP=MOD, AMPLITUDE=AMP_ADVANCE_COSINE",
+            f"N_RP, 2, 2, {float(u2_target):.6f}",
+        ])
+    else:
+        step2_bc.extend([
+            "*BOUNDARY, OP=MOD",
+            f"N_RP, 2, 2, {float(u2_target):.6f}",
+        ])
     step2_lines = [
         f"*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=1000{extrap_kw}",
         "*STATIC",
@@ -293,8 +320,7 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
         "20, 20, 25, 35, 30, 4, 50, 10",
         "*CONTROLS, PARAMETERS=LINE SEARCH",
         ("4" if step2_line_search else "0"),
-        "*BOUNDARY, OP=MOD",
-        f"N_RP, 2, 2, {float(u2_target):.6f}",
+    ] + step2_bc + [
         "*RESTART, WRITE, FREQUENCY=5",
         "*OUTPUT, FIELD, FREQUENCY=1",
         "*NODE OUTPUT, NSET=N_RP",
@@ -317,9 +343,12 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
         if fix_bottom_u1_all
         else ["N_BOTTOM, 2, 2, 0.0"]
     )
+    if collar_nodes:
+        bc_lines.append("N_BC_COLLAR, 3, 3, 0.0")
     new_steps = "\n".join([
         "*AMPLITUDE, NAME=CONST_HOLD",
         "0.0, 1.0, 1.0, 1.0",
+    ] + amp_extra + [
         "*STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=200",
         "*STATIC",
         "0.1, 1.0, 1.0e-9, 0.1",
@@ -353,7 +382,13 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
     anchor = "*AMPLITUDE, NAME=CONST_HOLD\n"
     if anchor not in raw_txt:
         raise RuntimeError("write_3layer_exp_v5_deck output missing CONST_HOLD anchor")
-    deck_txt = raw_txt[:raw_txt.index(anchor)] + new_steps
+    inject = ""
+    if collar_nodes:
+        nset_lines = ["*NSET, NSET=N_BC_COLLAR"]
+        for i in range(0, len(collar_nodes), 16):
+            nset_lines.append(", ".join(str(n) for n in collar_nodes[i:i + 16]))
+        inject = "\n".join(nset_lines) + "\n"
+    deck_txt = raw_txt[:raw_txt.index(anchor)] + inject + new_steps
     _write_lf(deck_path, deck_txt)
     deck_sha_low = core.sha256_lower_text(deck_txt.replace("\r\n", "\n"))
     return {
@@ -371,6 +406,10 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
             "step1_line_search": bool(step1_line_search),
             "step2_line_search": bool(step2_line_search),
             "step2_extrapolation": step2_extrapolation,
+            "step2_ramp": ramp,
+            "cosine_ramp_points": int(n_ramp_pts) if ramp == "cosine" else None,
+            "bc_collar_enabled": bool(collar_nodes),
+            "bc_collar_node_count": len(collar_nodes),
             "u2_hold_mm": float(u2_hold),
             "u2_target_mm": float(u2_target),
             "rp_coords_mm": [rp_coords[0], rp_coords[1]],
@@ -600,7 +639,7 @@ def load_state_from_outputs(inp_path: Path, ev_dir: Path, cfg: Dict[str, Any], *
 def _state_summary_from_committed(st: aic.CommittedState, meta: Dict[str, Any], *, attempt_id: str,
                                   label: str, inp_rel: str, ev_rel: str,
                                   loader: Dict[str, Any]) -> Dict[str, Any]:
-    del st  # summary uses meta values recorded with the committed state
+    tip_x, tip_y, _max_d = _state_tip(st)
     return {
         "attempt_id": attempt_id,
         "label": label,
@@ -612,6 +651,8 @@ def _state_summary_from_committed(st: aic.CommittedState, meta: Dict[str, Any], 
         "elems": int(meta["elems"]), "q4": int(meta["q4"]), "t3": int(meta["t3"]),
         "n_nodes": int(meta["n_nodes"]),
         "hanging_ties": 0,
+        "tip_x_mm": tip_x,
+        "tip_y_mm": tip_y,
         "inp_rel": inp_rel,
         "ev_rel": ev_rel,
         "state_loader": loader,
@@ -626,29 +667,68 @@ def _elem_area(mesh: aic.MeshModel, eid: int) -> float:
     return abs(float(cgr._signed_area([mesh.nodes[n] for n in conn])))
 
 
-def select_cavity_eids(base_st: aic.CommittedState, donor_st: aic.CommittedState,
-                       cfg: Dict[str, Any], cycle: int) -> Tuple[List[int], Dict[str, Any]]:
-    """Dynamic damage/tip-driven cavity on the base mesh (no future-path seeding)."""
-    cav = cfg["cycle"]["refinement"]["cavity"]
+def element_char_size_mm(mesh: aic.MeshModel, eid: int) -> float:
+    """Characteristic element size h = sqrt(area) in mm."""
+    return math.sqrt(max(_elem_area(mesh, eid), 0.0))
+
+
+def _elem_centroid(mesh: aic.MeshModel, eid: int) -> Tuple[float, float]:
+    conn = mesh.quads.get(eid) or mesh.tris.get(eid) or ()
+    if not conn:
+        return (0.0, 0.0)
+    return (sum(mesh.nodes[n][0] for n in conn) / float(len(conn)),
+            sum(mesh.nodes[n][1] for n in conn) / float(len(conn)))
+
+
+def _state_tip(st: aic.CommittedState) -> Tuple[float, float, Optional[float]]:
+    """Measured crack tip (d>=0.5 max-x node, else max-d node) + tip x/y/max_d."""
+    mesh = st.mesh
+    d = st.d_node
+    if not d:
+        return (None, None, None)
+    thr = 0.5
+    hi = [(val, n) for n, val in d.items() if float(val) >= thr]
+    if hi:
+        _, ntip = max(hi, key=lambda t: mesh.nodes[t[1]][0])
+    else:
+        ntip = max(d, key=lambda n: d[n])
+    return (float(mesh.nodes[ntip][0]), float(mesh.nodes[ntip][1]), float(max(d.values())))
+
+
+def _corridor_cfg(cfg: Dict[str, Any], prefix: str) -> Dict[str, Any]:
+    ref = (cfg.get("cycle") or {}).get("refinement") or {}
+    if prefix == "red_green":
+        src = (ref.get("red_green") or {}).get("corridor")
+        if isinstance(src, dict):
+            return src
+    if isinstance(ref.get("cavity"), dict):
+        return ref["cavity"]
+    return {}
+
+
+def donor_damage_corridor(donor_st: aic.CommittedState, cfg: Dict[str, Any], cycle: int) -> Dict[str, Any]:
+    """Dynamic damage/tip corridor + DRIVER_PATHAHEAD_UPGRADE_V1 ahead guard bounds."""
+    cav = _corridor_cfg(cfg, "red_green")
     geom = cfg["geometry"]
-    m0 = base_st.mesh
-    dmesh = donor_st.mesh
+    l0 = float(cfg["l0_mm"])
+    m = donor_st.mesh
     d_thresh = float(cav.get("damage_node_threshold", 0.15))
     include_wake = bool(cav.get("include_damage_wake", True))
-    damaged = [(dmesh.nodes[n][0], dmesh.nodes[n][1], float(d))
-               for n, d in donor_st.d_node.items() if float(d) >= d_thresh]
+    damaged = [(m.nodes[n][0], m.nodes[n][1], float(d)) for n, d in donor_st.d_node.items()
+               if float(d) >= d_thresh]
     dmax_n = max(donor_st.d_node, key=lambda n: donor_st.d_node[n])
-    tip_x, tip_y = dmesh.nodes[dmax_n]
+    tip_x, tip_y = m.nodes[dmax_n]
     xs = [p[0] for p in damaged] if damaged else [tip_x]
     ys = [p[1] for p in damaged] if damaged else [tip_y]
     front_x = max(xs)
-    x_min_lim = float(cav.get("corridor_x_min_mm", 0.5))
-    x_max_lim = float(cav.get("corridor_x_max_mm", 1.0))
-    y_min_lim = float(cav.get("corridor_y_min_mm", 0.0))
-    y_max_lim = float(cav.get("corridor_y_max_mm", 1.0))
-    tip_ahead = float(cav.get("tip_ahead_mm", 0.085))
-    wake_back = float(cav.get("wake_back_mm", 0.002))
-    half_h = float(cav.get("half_height_mm", 0.05))
+    pb = tuple(float(x) for x in geom.get("plate_bounds", [0.0, 1.0, 0.0, 1.0]))
+    x_min_lim = float(cav.get("corridor_x_min_mm", pb[0]))
+    x_max_lim = float(cav.get("corridor_x_max_mm", pb[1]))
+    y_min_lim = float(cav.get("corridor_y_min_mm", pb[2]))
+    y_max_lim = float(cav.get("corridor_y_max_mm", pb[3]))
+    tip_ahead = float(cav.get("tip_ahead_mm", max(0.085, 12.0 * l0)))
+    wake_back = float(cav.get("wake_back_mm", max(0.002, 0.3 * l0)))
+    half_h = float(cav.get("half_height_mm", max(0.05, 6.0 * l0)))
     base_x = min(xs) if (damaged and include_wake) else tip_x
     x_lo = max(x_min_lim, base_x - wake_back)
     x_hi = min(x_max_lim, front_x + tip_ahead)
@@ -662,14 +742,203 @@ def select_cavity_eids(base_st: aic.CommittedState, donor_st: aic.CommittedState
     y_hi = min(y_max_lim, y_hi)
     if x_hi <= x_lo or y_hi <= y_lo:
         raise RuntimeError(f"Degenerate cavity bounds x=[{x_lo},{x_hi}] y=[{y_lo},{y_hi}]")
-
-    holes: List[Tuple[float, float, float]] = []
+    pockets: List[Dict[str, Any]] = []
     if geom.get("voids"):
         for v in geom["voids"]:
-            holes.append((float(v["x"]), float(v["y"]), float(v["r"])))
+            pockets.append({"x": float(v["x"]), "y": float(v["y"]), "r": float(v["r"])})
     elif geom.get("hole_center") is not None:
-        holes.append((float(geom["hole_center"][0]), float(geom["hole_center"][1]), float(geom["hole_radius"])))
+        pockets.append({"x": float(geom["hole_center"][0]), "y": float(geom["hole_center"][1]),
+                        "r": float(geom["hole_radius"])})
     hole_clear = float(cav.get("hole_clearance_mm", 0.0))
+    guard = cfg.get("path_ahead_guard") or {}
+    guard_info: Dict[str, Any] = {"enabled": bool(guard.get("enabled", False)), "passed": True}
+    if guard.get("enabled"):
+        max_ahead = float(guard["max_ahead_mm"])
+        clamped_hi = min(x_hi, front_x + max_ahead)
+        guard_info.update({
+            "front_x_mm": float(front_x),
+            "tip_x_mm": float(tip_x),
+            "tip_ahead_mm": float(tip_x - front_x),
+            "max_ahead_mm": max_ahead,
+            "corridor_ahead_mm": float(x_hi - front_x),
+            "clamped_ahead_mm": float(clamped_hi - front_x),
+            "clamped": bool(clamped_hi < x_hi - 1e-12),
+        })
+        x_hi = max(x_lo + 1e-9, clamped_hi)
+    info = {
+        "mode": "damage_corridor",
+        "cycle": int(cycle),
+        "damage_node_threshold": d_thresh,
+        "damage_node_count": len(damaged),
+        "include_damage_wake": include_wake,
+        "tip_xy_mm": [float(tip_x), float(tip_y)],
+        "front_x_mm": float(front_x),
+        "corridor_bounds_mm": {"x_lo": float(x_lo), "x_hi": float(x_hi), "y_lo": float(y_lo), "y_hi": float(y_hi)},
+        "hole_clearance_mm": hole_clear,
+        "path_ahead_guard": guard_info,
+    }
+    info["_pockets"] = pockets
+    info["_guard"] = guard
+    return info
+
+
+def h_guard_band_centers(donor_st: aic.CommittedState, tip_xy_mm: Sequence[float]) -> List[Tuple[float, float]]:
+    """Process-zone centers: max-d tip plus all nodes with d >= 0.5 (active crack band)."""
+    centers: List[Tuple[float, float]] = [(float(tip_xy_mm[0]), float(tip_xy_mm[1]))]
+    for n, d in donor_st.d_node.items():
+        if float(d) >= 0.5 and n in donor_st.mesh.nodes:
+            centers.append((float(donor_st.mesh.nodes[n][0]), float(donor_st.mesh.nodes[n][1])))
+    return centers
+
+
+def donor_h_guard_eval(mesh: aic.MeshModel, cfg: Dict[str, Any], cycle: int,
+                       corridor_bounds: Dict[str, float], *, tip_xy_mm: Tuple[float, float],
+                       pockets: Sequence[Dict[str, Any]] = (), hole_clearance: float = 0.0,
+                       excluded_eids: Optional[set] = None,
+                       band_centers: Optional[Sequence[Tuple[float, float]]] = None) -> Dict[str, Any]:
+    """Evaluate donor h<=l0/2 inside the active process-zone band (corridor AND near tip/damaged band)."""
+    hg = cfg.get("donor_h_guard") or {}
+    l0 = float(cfg["l0_mm"])
+    geom = cfg.get("geometry") or {}
+    enabled = bool(hg.get("enabled", False))
+    max_h = float(hg.get("max_h_over_l0", 0.5)) * l0
+    x_lo = float(corridor_bounds["x_lo"]); x_hi = float(corridor_bounds["x_hi"])
+    y_lo = float(corridor_bounds["y_lo"]); y_hi = float(corridor_bounds["y_hi"])
+    radius = float(hg.get("eval_radius_l0_mult", hg.get("tip_radius_l0_mult", 3.0))) * l0
+    sy = float(geom.get("slit_y", -1.0)); sa = float(geom.get("slit_a0", -1.0))
+    slit_t = float(geom.get("slit_thickness_mm", 0.0))
+    slit_line = sy >= 0.0 and sa > 0.0 and slit_t <= 0.0
+    excl = excluded_eids or set()
+    centers = list(band_centers) if band_centers else [(float(tip_xy_mm[0]), float(tip_xy_mm[1]))]
+    band_h: List[float] = []
+    for eid in list(mesh.quads) + list(mesh.tris):
+        if eid in excl:
+            continue
+        conn = mesh.quads.get(eid) or mesh.tris.get(eid) or ()
+        if slit_line and any(abs(float(mesh.nodes[n][1]) - sy) < 1e-6 and
+                             float(mesh.nodes[n][0]) <= sa + 1e-6 for n in conn):
+            continue
+        cx, cy = _elem_centroid(mesh, eid)
+        if not (x_lo - 1e-12 <= cx <= x_hi + 1e-12 and y_lo - 1e-12 <= cy <= y_hi + 1e-12):
+            continue
+        if not any(math.hypot(cx - bx, cy - by) <= radius for bx, by in centers):
+            continue
+        if pockets and hole_clearance > 0.0:
+            if any(math.hypot(cx - p["x"], cy - p["y"]) - p["r"] < hole_clearance - 1e-12 for p in pockets):
+                continue
+        band_h.append((element_char_size_mm(mesh, eid), eid, cx, cy, len(conn)))
+    if not band_h:
+        return {"enabled": enabled, "cycle": int(cycle), "band_elem_count": 0,
+                "max_allowed_h_mm": max_h, "h_max_mm": None,
+                "frac_h_le_l0_half": None, "required_extra_levels": 0, "passed": True}
+    band_h_sorted = sorted(band_h, key=lambda t: t[0], reverse=True)
+    h_max = band_h_sorted[0][0]
+    frac = sum(1 for h, *_ in band_h if h <= max_h + 1e-12) / float(len(band_h))
+    required = 0
+    if h_max > max_h + 1e-12:
+        required = int(math.ceil(math.log2(h_max / max_h)))
+    worst = [
+        {"h": round(float(h), 6), "eid": int(eid), "cx": round(float(cx), 6),
+         "cy": round(float(cy), 6), "n_nodes": int(nn)}
+        for h, eid, cx, cy, nn in band_h_sorted[:5]
+    ]
+    return {
+        "enabled": enabled,
+        "cycle": int(cycle),
+        "l0_mm": l0,
+        "max_allowed_h_mm": float(max_h),
+        "band_elem_count": len(band_h),
+        "h_max_mm": float(h_max),
+        "h_median_mm": float(sorted(h for h, *_ in band_h)[len(band_h) // 2]),
+        "frac_h_le_l0_half": float(frac),
+        "required_extra_levels": int(required),
+        "passed": bool(h_max <= max_h + 1e-12),
+        "worst_elements": worst,
+    }
+
+
+def bc_collar_nodes(mesh: aic.MeshModel, cfg: Dict[str, Any]) -> List[int]:
+    """Select BC-collar nodes (damage DOF3 clamped to 0) for the configured BC regions."""
+    bcc = (cfg.get("geometry") or {}).get("bc_collar") or {}
+    if not bool(bcc.get("enabled", False)):
+        return []
+    radius = float(bcc.get("radius_mm", 0.0))
+    sets = set(str(x) for x in (bcc.get("include_nodesets") or []))
+    base: List[int] = []
+    if "N_TOP" in sets:
+        base.extend(sorted(mesh.n_top))
+    if "N_BOTTOM" in sets:
+        base.extend(sorted(mesh.n_bottom))
+    if "N_PIN" in sets:
+        base.extend(sorted(mesh.n_pin))
+    base.extend(int(n) for n in (bcc.get("explicit_nodes") or []))
+    base_set = sorted(set(n for n in base if n in mesh.nodes))
+    if radius <= 0.0 or not base_set:
+        return base_set
+    collar = set(base_set)
+    base_xy = [mesh.nodes[n] for n in base_set]
+    for nid, (x, y) in mesh.nodes.items():
+        for bx, by in base_xy:
+            if (x - bx) ** 2 + (y - by) ** 2 <= radius * radius + 1e-18:
+                collar.add(int(nid))
+                break
+    return sorted(collar)
+
+
+def write_mesh_damage_snapshot(adir: Path, *, attempt_id: str, cycle: int, attempt_index: int,
+                               phase: str, case_id: str, status: Optional[str],
+                               label: str, u2_mm: Optional[float], rf2_kN: Optional[float],
+                               mesh: aic.MeshModel, d_node: Dict[int, float],
+                               d_elem: Dict[int, float], tip_xy_mm: Optional[Sequence[Any]],
+                               accepted: Optional[bool] = None) -> Path:
+    """Write compact lightweight per-attempt mesh+damage snapshot for harvesting/plotting."""
+    def _r(v: Any, nd: int = 6) -> Optional[float]:
+        if v is None:
+            return None
+        try:
+            f = float(v)
+        except (TypeError, ValueError):
+            return None
+        if not math.isfinite(f):
+            return None
+        return round(f, nd)
+    payload = {
+        "schema": "AUTONOMOUS_DRIVER_MESH_DAMAGE_SNAPSHOT_V1",
+        "attempt_id": attempt_id,
+        "cycle": int(cycle),
+        "attempt_index": int(attempt_index),
+        "phase": phase,
+        "accepted": accepted,
+        "status": status,
+        "label": label,
+        "case_id": case_id,
+        "u2_mm": _r(u2_mm, 8),
+        "rf2_kN": _r(rf2_kN, 6),
+        "max_d": _r(max(d_node.values()) if d_node else None, 6),
+        "tip_xy_mm": (None if not tip_xy_mm or tip_xy_mm[0] is None
+                      else [_r(tip_xy_mm[0], 6), _r(tip_xy_mm[1], 6)]),
+        "nodes": [[int(n), _r(xy[0]), _r(xy[1])] for n, xy in sorted(mesh.nodes.items())],
+        "quads": [[int(e), *[int(c) for c in conn]] for e, conn in sorted(mesh.quads.items())],
+        "tris": [[int(e), *[int(c) for c in conn]] for e, conn in sorted(mesh.tris.items())],
+        "d_node": [[int(n), _r(v, 4)] for n, v in sorted(d_node.items())],
+        "d_elem": [[int(e), _r(v, 4)] for e, v in sorted(d_elem.items())],
+    }
+    path = adir / "mesh_damage_snapshot.json"
+    _write_lf(path, json.dumps(payload, separators=(",", ":"), sort_keys=False) + "\n")
+    return path
+
+
+def select_cavity_eids(base_st: aic.CommittedState, donor_st: aic.CommittedState,
+                       cfg: Dict[str, Any], cycle: int) -> Tuple[List[int], Dict[str, Any]]:
+    """Dynamic damage/tip-driven cavity on the base mesh with path-ahead + h<=l0/2 guards."""
+    cav = cfg["cycle"]["refinement"]["cavity"]
+    m0 = base_st.mesh
+    cinfo = donor_damage_corridor(donor_st, cfg, cycle)
+    bounds = cinfo["corridor_bounds_mm"]
+    x_lo, x_hi = float(bounds["x_lo"]), float(bounds["x_hi"])
+    y_lo, y_hi = float(bounds["y_lo"]), float(bounds["y_hi"])
+    holes = [(p["x"], p["y"], p["r"]) for p in cinfo["_pockets"]]
+    hole_clear = float(cinfo["hole_clearance_mm"])
     min_area = float(cav.get("min_elem_area_mm2", 0.0))
 
     cands = set()
@@ -721,31 +990,46 @@ def select_cavity_eids(base_st: aic.CommittedState, donor_st: aic.CommittedState
     else:
         kept = []
         dropped = 0
-    info = {
-        "mode": "damage_corridor",
-        "cycle": int(cycle),
-        "damage_node_threshold": d_thresh,
-        "damage_node_count": len(damaged),
-        "include_damage_wake": include_wake,
-        "tip_xy_mm": [float(tip_x), float(tip_y)],
-        "front_x_mm": float(front_x),
-        "corridor_bounds_mm": {"x_lo": float(x_lo), "x_hi": float(x_hi), "y_lo": float(y_lo), "y_hi": float(y_hi)},
-        "hole_clearance_mm": hole_clear,
+    guard = cinfo["path_ahead_guard"]
+    if guard.get("enabled"):
+        max_x = max((_elem_centroid(m0, e)[0] for e in kept), default=None)
+        allowed = float(guard["front_x_mm"]) + float(guard["max_ahead_mm"]) + 1e-6
+        if max_x is not None and max_x > allowed:
+            raise RuntimeError(
+                f"PATH_AHEAD_GUARD_VIOLATION: selected x={max_x:.8f} > allowed {allowed:.8f}")
+        guard.update({"max_selected_x_mm": None if max_x is None else float(max_x),
+                      "passed": True})
+    h_guard = donor_h_guard_eval(
+        m0, cfg, cycle, bounds, tip_xy_mm=tuple(cinfo["tip_xy_mm"]),
+        pockets=cinfo["_pockets"], hole_clearance=hole_clear,
+        band_centers=h_guard_band_centers(donor_st, cinfo["tip_xy_mm"]))
+    info = {k: v for k, v in cinfo.items() if not k.startswith("_")}
+    info.update({
         "cavity_eids_count": len(kept),
         "connected_components": len(comps) if cands else 0,
         "dropped_small_components_eids": int(dropped),
-    }
+        "donor_h_guard": h_guard,
+    })
     return kept, info
 
 
 def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                              cycle: int) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """Conforming red-green receiver with path-ahead guard, ZZ proxy, and capped h<=l0/2 iterations."""
     rg = cfg["cycle"]["refinement"]["red_green"]
     geom = cfg["geometry"]
     sy = float(geom["slit_y"]); sa = float(geom["slit_a0"])
     slit_t = float(geom.get("slit_thickness_mm", 0.0))
     pb = tuple(float(x) for x in geom.get("plate_bounds", [0.0, 1.0, 0.0, 1.0]))
     tol = float(geom.get("hole_radius_check_tol_mm", 1.5e-5))
+    cinfo = donor_damage_corridor(donor_st, cfg, cycle)
+    bounds = cinfo["corridor_bounds_mm"]
+    x_lo, x_hi = float(bounds["x_lo"]), float(bounds["x_hi"])
+    y_lo, y_hi = float(bounds["y_lo"]), float(bounds["y_hi"])
+    pockets = cinfo["_pockets"]
+    holes = [(p["x"], p["y"], p["r"]) for p in pockets]
+    hole_clear = float(cinfo["hole_clearance_mm"])
+
     marked, branch, sel_info = pilot.select_driver_marked_eids(
         donor_st, allowed_max_level=int(rg.get("allowed_max_level", 1)),
         zz_top_frac=float(rg.get("zz_top_frac", 0.02)),
@@ -755,34 +1039,149 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     top_zz = set(sorted(zz_err, key=lambda e: zz_err[e], reverse=True)[:n_top_zz])
     max_d_el = float(rg.get("max_elem_d_elem", 0.60))
     amin = float(rg.get("min_elem_area_mm2", 0.0))
-    cand_eids = {e for e in marked if donor_st.d_elem[e] < max_d_el} | top_zz
-    slit_nodes: set[int] = set()
-    if sy >= 0.0 and sa > 0.0 and slit_t <= 0.0:
-        slit_nodes = {
-            int(n) for n, xy in donor_st.mesh.nodes.items()
-            if abs(float(xy[1]) - sy) < 1.0e-6 and float(xy[0]) <= sa + 1.0e-6
-        }
-    def _touches_slit(eid: int) -> bool:
-        if not slit_nodes:
+    hg = cfg.get("donor_h_guard") or {}
+    h_enabled = bool(hg.get("enabled", False))
+    h_allowed = float(hg.get("max_h_over_l0", 0.5)) * float(cfg["l0_mm"])
+    h_radius = float(hg.get("refine_radius_l0_mult",
+                            float(hg.get("tip_radius_l0_mult", 3.0)) + 3.0)) * float(cfg["l0_mm"])
+    band_centers = h_guard_band_centers(donor_st, cinfo["tip_xy_mm"])
+    h_guard_before = donor_h_guard_eval(
+        donor_st.mesh, cfg, cycle, bounds, tip_xy_mm=tuple(cinfo["tip_xy_mm"]),
+        pockets=pockets, hole_clearance=hole_clear, band_centers=band_centers)
+    h_guard_before["note"] = "evaluated on donor mesh active corridor/process-zone band (slit/holes excluded)"
+
+    def _xy_ok(cx: float, cy: float, radius: Optional[float]) -> bool:
+        if not (x_lo - 1e-12 <= cx <= x_hi + 1e-12 and y_lo - 1e-12 <= cy <= y_hi + 1e-12):
             return False
-        conn = donor_st.mesh.quads.get(eid) or donor_st.mesh.tris.get(eid) or ()
-        return any(int(n) in slit_nodes for n in conn)
-    marked_final = sorted(e for e in cand_eids if _elem_area(donor_st.mesh, e) > amin
-                          and donor_st.d_elem[e] < max_d_el
-                          and not _touches_slit(e))
+        if holes and hole_clear > 0.0:
+            if any(math.hypot(cx - hx, cy - hy) - hr < hole_clear - 1e-12 for hx, hy, hr in holes):
+                return False
+        if radius is None:
+            return True
+        return any(math.hypot(cx - bx, cy - by) <= radius for bx, by in band_centers)
+
+    def _slit_node_ids(nodes: Dict[int, Tuple[float, float]]) -> set:
+        if not (sy >= 0.0 and sa > 0.0 and slit_t <= 0.0):
+            return set()
+        return {int(n) for n, xy in nodes.items()
+                if abs(float(xy[1]) - sy) < 1.0e-6 and float(xy[0]) <= sa + 1.0e-6}
+
+    def _touches_slit_cur(mesh: aic.MeshModel, eid: int, slit_ids: set) -> bool:
+        if not slit_ids:
+            return False
+        conn = mesh.quads.get(eid) or mesh.tris.get(eid) or ()
+        return any(int(n) in slit_ids for n in conn)
+
+    # Iteration 1 marked set: pilot damage envelope / ZZ proxy top elements, corridor-restricted.
+    donor_mesh = donor_st.mesh
+    donor_slit_ids = _slit_node_ids(donor_mesh.nodes)
+    cand_eids = {e for e in marked if donor_st.d_elem[e] < max_d_el} | top_zz
+    corridor_filter = (isinstance(rg.get("corridor"), dict)
+                       or bool((cfg.get("path_ahead_guard") or {}).get("enabled")))
+    marked_final = sorted(
+        e for e in cand_eids
+        if _elem_area(donor_mesh, e) > amin
+        and donor_st.d_elem[e] < max_d_el
+        and not _touches_slit_cur(donor_mesh, e, donor_slit_ids)
+        and (not corridor_filter or _xy_ok(*_elem_centroid(donor_mesh, e), None))
+    )
+    guard = cinfo["path_ahead_guard"]
+    if guard.get("enabled"):
+        max_x = max((_elem_centroid(donor_mesh, e)[0] for e in marked_final), default=None)
+        allowed = float(guard["front_x_mm"]) + float(guard["max_ahead_mm"]) + 1e-6
+        if max_x is not None and max_x > allowed:
+            raise RuntimeError(
+                f"PATH_AHEAD_GUARD_VIOLATION: marked x={max_x:.8f} > allowed {allowed:.8f}")
+        guard.update({"marked_max_x_mm": None if max_x is None else float(max_x),
+                      "marked_count": len(marked_final), "passed": True})
+
+    allowed_max_level = int(rg.get("allowed_max_level", 1))
+    max_ref_iter = int(rg.get("max_refinement_iterations", allowed_max_level))
+    iteration_cap = max(1, min(allowed_max_level, max_ref_iter))
+    required = int(h_guard_before.get("required_extra_levels", 0)) if h_enabled else 0
+
+    cur: Dict[str, Any] = {
+        "nodes": donor_mesh.nodes, "quads": donor_mesh.quads, "tris": donor_mesh.tris,
+        "top_nids": set(donor_mesh.n_top), "bottom_nids": set(donor_mesh.n_bottom),
+        "pin_nids": set(donor_mesh.n_pin),
+    }
+    iterations: List[Dict[str, Any]] = []
+    total_green_q4 = 0
+    total_green_t3 = 0
+    for it in range(1, iteration_cap + 1):
+        cur_mesh = aic.MeshModel(
+            nodes=cur["nodes"], quads=cur["quads"], tris=cur["tris"],
+            n_top=set(cur["top_nids"]), n_bottom=set(cur["bottom_nids"]),
+            n_pin=set(cur["pin_nids"]), elem_levels={}, parent_map={}, hanging_ties=[],
+            slit_y=sy, slit_a0=sa,
+        )
+        cur_slit_ids = _slit_node_ids(cur_mesh.nodes)
+        h_target_cur: set = set()
+        if h_enabled:
+            for eid in list(cur_mesh.quads) + list(cur_mesh.tris):
+                cx, cy = _elem_centroid(cur_mesh, eid)
+                if not _xy_ok(cx, cy, h_radius):
+                    continue
+                if element_char_size_mm(cur_mesh, eid) <= h_allowed + 1e-12:
+                    continue
+                if _elem_area(cur_mesh, eid) <= amin:
+                    continue
+                if _touches_slit_cur(cur_mesh, eid, cur_slit_ids):
+                    continue
+                h_target_cur.add(eid)
+        seeds = set(h_target_cur)
+        if it == 1:
+            seeds |= set(marked_final)
+        if not seeds:
+            break
+        ref = cgr.refine_multilevel_red_green_from_base(
+            cur["nodes"], cur["quads"], cur["tris"],
+            bottom_nids=cur["bottom_nids"], top_nids=cur["top_nids"], pin_nids=cur["pin_nids"],
+            marked_eids_by_level=[sorted(seeds)],
+            slit_y=sy, slit_a0=sa, plate_bounds=pb, slit_thickness=slit_t,
+            hole_interior_tol_mm=tol,
+        )
+        total_green_q4 += int(ref.get("green_q4_split_count", 0))
+        total_green_t3 += int(ref.get("green_t3_split_count", 0))
+        cur = ref
+        it_mesh = aic.MeshModel(
+            nodes=cur["nodes"], quads=cur["quads"], tris=cur["tris"],
+            n_top=set(cur["top_nids"]), n_bottom=set(cur["bottom_nids"]),
+            n_pin=set(cur["pin_nids"]), elem_levels={}, parent_map={}, hanging_ties=[],
+            slit_y=sy, slit_a0=sa,
+        )
+        hg_it = donor_h_guard_eval(
+            it_mesh, cfg, cycle, bounds, tip_xy_mm=tuple(cinfo["tip_xy_mm"]),
+            pockets=pockets, hole_clearance=hole_clear, band_centers=band_centers)
+        iterations.append({
+            "iteration": int(it),
+            "seeds": len(seeds),
+            "marked_eids_count": len(marked_final) if it == 1 else 0,
+            "h_target_seeds": len(h_target_cur),
+            "elems_after": len(cur["quads"]) + len(cur["tris"]),
+            "h_max_after_mm": hg_it.get("h_max_mm"),
+            "h_guard_passed": bool(hg_it.get("passed")),
+        })
+        if not h_enabled:
+            break
+        if hg_it.get("passed"):
+            break
+
     circles = hsm.detect_circular_hole_boundaries(
-        donor_st.mesh.nodes, donor_st.mesh.quads, donor_st.mesh.tris,
+        donor_mesh.nodes, donor_mesh.quads, donor_mesh.tris,
         plate_bounds=pb, slit_y=sy, slit_a0=sa,
     )
-    ref_out = cgr.refine_multilevel_red_green_from_base(
-        donor_st.mesh.nodes, donor_st.mesh.quads, donor_st.mesh.tris,
-        bottom_nids=donor_st.mesh.n_bottom, top_nids=donor_st.mesh.n_top, pin_nids=donor_st.mesh.n_pin,
-        marked_eids_by_level=[marked_final], slit_y=sy, slit_a0=sa,
-        plate_bounds=pb, slit_thickness=slit_t, hole_interior_tol_mm=tol,
-    )
+    ref_out: Dict[str, Any] = {
+        "nodes": cur["nodes"], "quads": cur["quads"], "tris": cur["tris"],
+        "top_nids": cur["top_nids"], "bottom_nids": cur["bottom_nids"],
+        "pin_nids": cur["pin_nids"],
+        "green_q4_split_count": total_green_q4,
+        "green_t3_split_count": total_green_t3,
+        "max_level_reached": len(iterations),
+    }
     if bool(rg.get("apply_arc_snapback", True)) and circles:
         snap_info = hsm.apply_arc_snapback_on_ref_out(
-            ref_out, donor_st.mesh.nodes, donor_st.mesh.quads, donor_st.mesh.tris, circles)
+            ref_out, donor_mesh.nodes, donor_mesh.quads, donor_mesh.tris, circles)
         ref_out = snap_info["ref_out"]
     conf = cgr.verify_mesh_strictly_conforming(
         ref_out["nodes"], ref_out["quads"], ref_out["tris"],
@@ -797,21 +1196,61 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         })
     ref_out["conformity"] = conf
     ref_out["hole_checks"] = hole_checks
-    ref_out["green_q4_split_count"] = int(ref_out.get("green_q4_split_count", 0))
-    ref_out["green_t3_split_count"] = int(ref_out.get("green_t3_split_count", 0))
+    ref_out["green_q4_split_count"] = int(total_green_q4)
+    ref_out["green_t3_split_count"] = int(total_green_t3)
+    ref_mesh = aic.MeshModel(
+        nodes=ref_out["nodes"], quads=ref_out["quads"], tris=ref_out["tris"],
+        n_top=set(ref_out["top_nids"]), n_bottom=set(ref_out["bottom_nids"]),
+        n_pin=set(ref_out["pin_nids"]), elem_levels={}, parent_map={}, hanging_ties=[],
+        slit_y=sy, slit_a0=sa,
+    )
+    h_guard_after = donor_h_guard_eval(
+        ref_mesh, cfg, cycle, bounds, tip_xy_mm=tuple(cinfo["tip_xy_mm"]),
+        pockets=pockets, hole_clearance=hole_clear, band_centers=band_centers)
+    if h_enabled and bool(rg.get("enforce_donor_h_le_l0_half", True)) and not h_guard_after["passed"]:
+        raise RuntimeError(
+            "DONOR_H_GUARD_UNSATISFIED: receiver band h_max="
+            f"{h_guard_after['h_max_mm']} > allowed {h_guard_after['max_allowed_h_mm']} "
+            f"(iterations_used={len(iterations)}, required={required}, cap={iteration_cap}, "
+            f"worst={h_guard_after.get('worst_elements')})")
     info = {
         "strategy": "red_green_current",
         "cycle": int(cycle),
         "branch": branch,
         "marked_eids_count": len(marked_final),
-        "same_mesh_continuation": len(marked_final) == 0,
+        "same_mesh_continuation": len(marked_final) == 0 and len(iterations) == 0,
         "zz_top_count": n_top_zz,
         "zz_top_frac": float(rg.get("zz_top_frac", 0.02)),
+        "zz_proxy": {
+            "max": float(max(zz_err.values())) if zz_err else None,
+            "selected_top_count": len(top_zz),
+        },
         "max_elem_d_elem": max_d_el,
         "min_elem_area_mm2": amin,
-        "allowed_max_level": int(rg.get("allowed_max_level", 1)),
+        "allowed_max_level": allowed_max_level,
+        "max_refinement_iterations": max_ref_iter,
+        "refinement_iteration_cap": iteration_cap,
+        "refinement_iterations_used": len(iterations),
+        "refinement_iterations": iterations,
+        "applied_refinement_levels": len(iterations),
+        "max_level_reached": int(ref_out.get("max_level_reached", 0)),
         "apply_arc_snapback": bool(rg.get("apply_arc_snapback", True)),
         "selected_info": sel_info,
+        "path_ahead_guard": guard,
+        "donor_h_guard": {
+            "enabled": h_enabled,
+            "before": h_guard_before,
+            "after": h_guard_after,
+            "l0_mm": float(cfg["l0_mm"]),
+            "max_h_over_l0": float(hg.get("max_h_over_l0", 0.5)),
+            "iteration_cap": iteration_cap,
+            "iterations_used": len(iterations),
+        },
+        "corridor_bounds_mm": {
+            "x_lo": x_lo, "x_hi": x_hi, "y_lo": y_lo, "y_hi": y_hi,
+        },
+        "front_x_mm": cinfo["front_x_mm"],
+        "tip_xy_mm": cinfo["tip_xy_mm"],
     }
     return ref_out, info
 
@@ -1324,6 +1763,19 @@ class AbaqusBackend:
         if len(tr_state.mesh.hanging_ties) != 0:
             raise RuntimeError("Receiver transfer produced hanging ties (must be 0)")
 
+        # BC-collar: clamp damage to zero on configured BC collar nodes (phase DOF3 fixed in deck).
+        collar_nodes = bc_collar_nodes(tr_state.mesh, cfg)
+        collar_clamped: List[int] = []
+        if collar_nodes:
+            for n in collar_nodes:
+                if float(tr_state.d_node.get(n, 0.0)) > 0.0:
+                    collar_clamped.append(int(n))
+                tr_state.d_node[n] = 0.0
+            for eid, conn in list(tr_state.mesh.quads.items()):
+                tr_state.d_elem[eid] = sum(tr_state.d_node[n] for n in conn) / 4.0
+            for eid, conn in list(tr_state.mesh.tris.items()):
+                tr_state.d_elem[eid] = sum(tr_state.d_node[n] for n in conn) / 3.0
+
         u2_hold = float(donor_st.u_ext_mm)
         if rb_step_inc is not None:
             u2_target = u2_hold + float(request["advance_mm"])
@@ -1340,6 +1792,7 @@ class AbaqusBackend:
             step1_line_search=bool(cfg["cycle"].get("step1_line_search", False)),
             step2_line_search=bool(cfg["cycle"].get("step2_line_search", False)),
             step2_extrapolation=str(cfg["cycle"].get("step2_extrapolation", "NO")),
+            bc_collar_nodes=collar_nodes,
         )
         uel_dst = copy_and_verify_uel(adir, self._resolve_repo(cfg["coarse_donor"]["uel_rel"]))
         contracts = write_contract_files(
@@ -1376,8 +1829,52 @@ class AbaqusBackend:
             "contract": _json_safe(contracts),
             "uel_sha256": core.EXP_V5_R2_UEL_SHA256,
             "frozen_uel_sha256_untouched": core.FROZEN_UEL_SHA256,
+            "flank_aware_transfer": {
+                "enabled": True,
+                "slit_y": sy, "slit_a0": sa,
+                "mechanism": "pilot._interpolate_nodal_state_nonmatching on-slit side_override",
+            },
+            "bc_collar": {
+                "enabled": bool(collar_nodes),
+                "node_count": len(collar_nodes),
+                "clamped_nonzero_d_nodes": len(collar_clamped),
+                "radius_mm": float(((geom.get("bc_collar") or {}).get("radius_mm", 0.0))),
+                "include_nodesets": list(((geom.get("bc_collar") or {}).get("include_nodesets") or [])),
+                "phase_dof": 3,
+            },
+            "upgrade": {
+                "schema": cfg.get("upgrade_schema"),
+                "features": (list(core.UPGRADE_FEATURES)
+                             if cfg.get("upgrade_schema") == core.DRIVER_UPGRADE_SCHEMA else []),
+                "path_ahead_guard": _json_safe(ref_info.get("path_ahead_guard")),
+                "donor_h_guard": _json_safe(ref_info.get("donor_h_guard")),
+                "step2_ramp": deck_meta["deck_stats"].get("step2_ramp"),
+                "rollback_policy": str(((cfg.get("cycle") or {}).get("rollback") or {}).get(
+                    "policy", "half_advance")),
+                "iteration_cap": (cfg.get("cycle") or {}).get("iteration_cap"),
+                "refinement_ratio": ref_cfg.get("ratio"),
+                "zz_proxy": _json_safe(ref_info.get("zz_proxy")),
+                "uel_sha256": core.EXP_V5_R2_UEL_SHA256,
+                "conforming_q4_t3": bool(conf.get("conforming_q4_t3")),
+                "hanging_ties": int(conf.get("hanging_ties", 0)),
+                "max_d_cutoff_threshold": ((cfg.get("coarse_donor") or {}).get(
+                    "causal_cutoff") or {}).get("threshold"),
+            },
         }
         _write_lf(adir / "prepare_meta.json", json.dumps(prep_meta, indent=2, sort_keys=True) + "\n")
+        try:
+            tip_x, tip_y, _md = _state_tip(tr_state)
+            donor_rf2 = effective_donor_summary.get("rf2_kN")
+            write_mesh_damage_snapshot(
+                adir, attempt_id=attempt_id, cycle=cycle,
+                attempt_index=int(request.get("attempt_index") or 1),
+                phase="pre_solve", case_id=str(cfg["case_id"]), status="PREPARED",
+                label=job, u2_mm=u2_hold,
+                rf2_kN=float(donor_rf2) if donor_rf2 is not None else None,
+                mesh=tr_state.mesh, d_node=tr_state.d_node, d_elem=tr_state.d_elem,
+                tip_xy_mm=(tip_x, tip_y), accepted=None)
+        except Exception:  # noqa: BLE001
+            pass
         return {
             "attempt_id": attempt_id, "attempt_dir": adir, "attempt_dir_rel": adir.relative_to(run_dir).as_posix(),
             "job": job, "deck_name": deck_name, "uel_name": uel_dst.name,
@@ -1453,6 +1950,18 @@ class AbaqusBackend:
         metrics["label"] = job
         metrics["pbs_walltime"] = _hms_string(solver_wall)
         metrics["source_inp"] = inp_rel
+        try:
+            tip_x, tip_y, _md = _state_tip(new_st)
+            write_mesh_damage_snapshot(
+                adir, attempt_id=attempt_id, cycle=int(request["cycle"]),
+                attempt_index=int(request.get("attempt_index") or 1),
+                phase="post_solve", case_id=str(cfg["case_id"]), status="SOLVED_PENDING_GATE",
+                label=job, u2_mm=metrics.get("u2_end_mm", new_st.u_ext_mm),
+                rf2_kN=metrics.get("rf2_end_kN"), mesh=new_st.mesh,
+                d_node=new_st.d_node, d_elem=new_st.d_elem,
+                tip_xy_mm=(tip_x, tip_y), accepted=None)
+        except Exception:  # noqa: BLE001
+            pass
         return {"attempt_id": attempt_id, "solver_status": "SOLVED", "metrics": metrics,
                 "state": state, "solver_wall_sec": solver_wall, "attempt_dir_rel": attempt_dir_rel}
 
@@ -1469,6 +1978,9 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v2.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v1.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v2.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v3.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v3.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v2.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v4.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v5.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3.json",

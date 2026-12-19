@@ -62,6 +62,11 @@ TOP_LEVEL_ALLOWLIST = [
     "donor/coarse_donor/uel_energy_balance.csv",
 ]
 
+ATTEMPT_LIGHTWEIGHT_GLOBS = [
+    "attempts/*/prepare_meta.json",
+    "attempts/*/mesh_damage_snapshot.json",
+]
+
 
 def _validate_remote_token(value: str, label: str) -> str:
     if not re.fullmatch(r"[A-Za-z0-9._/\-]+", value):
@@ -149,7 +154,8 @@ def discover_remote_lightweight_files(
         f"{remote_dir}/donor/coarse_donor/cb_exec_mode_v3.txt "
         f"{remote_dir}/donor/coarse_donor/cb_hold_receipt_v3.manifest "
         f"{remote_dir}/donor/coarse_donor/uel_energy_balance.csv "
-        f"{remote_dir}/attempts/*/prepare_meta.json 2>/dev/null || true"
+        f"{remote_dir}/attempts/*/prepare_meta.json "
+        f"{remote_dir}/attempts/*/mesh_damage_snapshot.json 2>/dev/null || true"
     )
     raw = run_guarded_ssh(ls_cmd, repo_root=repo_root)
     prefix = remote_dir.rstrip("/") + "/"
@@ -182,6 +188,7 @@ def summarize_harvest(dest_dir: Path, qstat_info: dict[str, Any]) -> dict[str, A
         "run_summary": None,
         "history_metrics": None,
         "file_hashes_sha256": {},
+        "per_cycle_images": [],
     }
 
     rs_path = dest_dir / "run_summary.json"
@@ -251,7 +258,174 @@ def summarize_harvest(dest_dir: Path, qstat_info: dict[str, Any]) -> dict[str, A
             rel = p.relative_to(dest_dir).as_posix()
             summary["file_hashes_sha256"][rel] = sha256_file(p)
 
+    per_cycle_dir = dest_dir / "figures" / "cycle_mesh_damage"
+    if per_cycle_dir.is_dir():
+        summary["per_cycle_images"] = sorted(
+            p.relative_to(dest_dir).as_posix()
+            for p in per_cycle_dir.rglob("*")
+            if p.is_file()
+        )
+
     return summary
+
+
+def _load_snapshot(path: Path) -> dict[str, Any] | None:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(data, dict):
+        return None
+    return data
+
+
+def _snapshot_cycle(data: dict[str, Any], path: Path) -> int:
+    c = data.get("cycle")
+    try:
+        return int(c)
+    except (TypeError, ValueError):
+        # fall back to parsing attempt_id or 0
+        return 0
+
+
+def render_per_cycle_mesh_damage_images(dest_dir: Path, out_dir: Path | None = None) -> list[str]:
+    dest_dir = Path(dest_dir)
+    if out_dir is None:
+        out_dir = dest_dir / "figures" / "cycle_mesh_damage"
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    # Collect snapshot files.
+    snapshot_files = sorted(dest_dir.rglob("mesh_damage_snapshot.json"))
+    entries: list[dict[str, Any]] = []
+    for p in snapshot_files:
+        data = _load_snapshot(p)
+        if data is None:
+            continue
+        entries.append(
+            {
+                "path": p,
+                "data": data,
+                "cycle": _snapshot_cycle(data, p),
+                "attempt_id": str(data.get("attempt_id") or p.parent.name),
+                "phase": str(data.get("phase") or ""),
+            }
+        )
+
+    # Dedup per attempt: prefer post_solve, then last sorted.
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for e in entries:
+        groups.setdefault(e["attempt_id"], []).append(e)
+
+    selected: list[dict[str, Any]] = []
+    for _attempt, cands in groups.items():
+        post = [c for c in cands if c["phase"] == "post_solve"]
+        pool = post if post else cands
+        chosen = sorted(pool, key=lambda c: str(c["path"]))[-1]
+        selected.append(chosen)
+
+    selected.sort(key=lambda e: (e["cycle"], e["attempt_id"]))
+
+    created: list[str] = []
+    for e in selected:
+        data = e["data"]
+        nodes = data.get("nodes")
+        quads = data.get("quads") or []
+        tris = data.get("tris") or []
+        if not nodes or (not quads and not tris):
+            continue
+
+        try:
+            import matplotlib
+
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            from matplotlib.collections import PatchCollection
+            from matplotlib.colors import Normalize
+            from matplotlib.patches import Polygon
+            import numpy as np
+        except Exception:
+            # matplotlib unavailable; cannot render
+            break
+
+        try:
+            node_map: dict[int, tuple[float, float]] = {}
+            for n in nodes:
+                node_map[int(n[0])] = (float(n[1]), float(n[2]))
+            d_map: dict[int, float] = {}
+            for nd in data.get("d_node") or []:
+                d_map[int(nd[0])] = float(nd[1])
+
+            patches = []
+            vals: list[float] = []
+            for q in quads:
+                ids = [int(x) for x in q[1:]]
+                if any(i not in node_map for i in ids):
+                    continue
+                coords = [node_map[i] for i in ids]
+                patches.append(Polygon(coords, closed=True))
+                ds = [d_map.get(i, 0.0) for i in ids]
+                vals.append(float(sum(ds) / len(ds)) if ds else 0.0)
+            for t in tris:
+                ids = [int(x) for x in t[1:]]
+                if any(i not in node_map for i in ids):
+                    continue
+                coords = [node_map[i] for i in ids]
+                patches.append(Polygon(coords, closed=True))
+                ds = [d_map.get(i, 0.0) for i in ids]
+                vals.append(float(sum(ds) / len(ds)) if ds else 0.0)
+
+            if not patches:
+                continue
+
+            fig, ax = plt.subplots(figsize=(6, 6))
+            pc = PatchCollection(
+                patches,
+                array=np.asarray(vals, dtype=float),
+                cmap="viridis",
+                norm=Normalize(vmin=0.0, vmax=1.0),
+                edgecolor="lightgray",
+                linewidth=0.5,
+            )
+            ax.add_collection(pc)
+            fig.colorbar(pc, ax=ax, label="damage")
+
+            tip = data.get("tip_xy_mm")
+            if isinstance(tip, (list, tuple)) and len(tip) >= 2:
+                try:
+                    ax.plot(float(tip[0]), float(tip[1]), marker="*", color="red", markersize=12)
+                except (TypeError, ValueError):
+                    pass
+
+            cycle = e["cycle"]
+            attempt_id = e["attempt_id"]
+            case_id = data.get("case_id")
+            status = data.get("status")
+            u2 = data.get("u2_mm")
+            max_d = data.get("max_d")
+            title = f"{case_id} cycle {cycle} attempt {attempt_id} {status} u2={u2} max_d={max_d}"
+            ax.set_title(title)
+            ax.set_aspect("equal")
+            ax.autoscale_view()
+
+            out_path = out_dir / f"cycle_{cycle:02d}_{attempt_id}_mesh_damage.png"
+            fig.tight_layout()
+            fig.savefig(out_path, dpi=150)
+            plt.close(fig)
+
+            try:
+                rel = out_path.relative_to(dest_dir).as_posix()
+            except ValueError:
+                rel = str(out_path)
+            created.append(rel)
+        except Exception:
+            try:
+                plt.close("all")
+            except Exception:
+                pass
+            continue
+
+    return created
 
 
 def harvest_run(
@@ -304,9 +478,11 @@ def harvest_run(
                 raise RuntimeError(f"Refusing forbidden artifact in tar: {m.name}")
         tf.extractall(dest_dir)
 
+    rendered_images = render_per_cycle_mesh_damage_images(dest_dir)
     audit = summarize_harvest(dest_dir, qstat_info)
     audit["harvested_remote_files"] = rel_files
     audit["archive_bytes"] = len(raw)
+    audit["per_cycle_images_rendered"] = rendered_images
     (dest_dir / "harvest_audit.json").write_text(
         json.dumps(audit, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )

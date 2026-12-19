@@ -1,3 +1,20 @@
+## 19 December 10:15 CET (Lane B `exp/autonomous-driver-v1`): DeepSeek coordinator + free subagents — `DRIVER_PATHAHEAD_UPGRADE_V1` implemented and tested (`50/50` driver/harvester tests PASS); rebuilt Stage B Case1+4 V3 and Case 3 V2 pin-hole BC packages + trust/preflight profiles (`0` new PBS); per-cycle mesh+damage images added to harvest; old-design V2 jobs `1430271`/`1430272` observed **RUNNING** in `shortq` (no duplicate); supersede recommendation recorded; master OPEN.
+
+- **Driver upgrade (`autonomous_driver_v1.py` v1.1.0 + `autonomous_driver_abaqus.py`, schema `DRIVER_PATHAHEAD_UPGRADE_V1`)**:
+  - `path_ahead_guard`: dynamic damage corridor clamped to `max_ahead_mm` (fail-closed `PATH_AHEAD_GUARD_VIOLATION`) + cycle tip regression/jump gate (`evaluate_path_ahead_guard`).
+  - `max_d` cutoff `0.30` (validated 0.28..0.32); `rollback.policy = half_advance` + donor inc step-back; `donor h <= l0/2` guarded active-band refinement loop (iteration-capped, fails closed if unsatisfied); `EXP_V5_R2` UEL (`3DCE168B`) pinned; strict conforming Q4+T3 (`0` ties); cosine Step-2 amplitude `AMP_ADVANCE_COSINE`; flank-aware transfer (`side_override`); BC-collar (`N_BC_COLLAR` phase DOF3=0 + clamped transferred d, Case 3 radius 2.0 mm); `iteration_cap` (`STATUS_STOPPED_ITERATION_CAP`); ZZ error proxy; 1.25x ratio.
+  - Configs: `case1_v3.json`, `case4_v3.json`, `case3_v2.json`.
+- **Rebuilt packages (`build_autodrv_pathahead_packages.py`; old V1/V2 dirs untouched)**:
+  - `P0_case1_singlejob_v3_pathahead_entryq` (`PK_AUTODRV_C1_SINGLEJOB_EQ_V3`, manifest `EC4DFA34…`, bundle `CA0A5628…`, PBS `82E3E6AD…`, command `FE8C87E8…`).
+  - `P2_case4_singlejob_v3_pathahead_entryq` (`PK_AUTODRV_C4_SINGLEJOB_EQ_V3`, manifest `58B25E8E…`, bundle `A4586893…`, PBS `0BBFEBF5…`, command `04AFA5E2…`).
+  - `P3_case3_singlejob_v2_pathahead_entryq` (`PK_AUTODRV_C3_SINGLEJOB_EQ_V2`, manifest `373C7467…`, bundle `86DC116A…`, PBS `76C2AE9E…`, command `E1433D82…`).
+  - New profiles in `scripts/hpc/autonomous_driver_trust_root.py` and `scripts/hpc/preflight_package49_authorization.py`; `mode1_execution_gate.validate_manifest` PASS offline for all three; old profiles preserved.
+- **Harvest per-cycle mesh+damage images**: driver writes `attempts/<id>/mesh_damage_snapshot.json` (pre/post solve, lightweight); `harvest_autodrv_run.py` discovers + renders `figures/cycle_mesh_damage/cycle_XX_<attempt>_mesh_damage.png` and records `per_cycle_images`.
+- **Tests**: `test_autonomous_driver_pathahead_upgrade.py` 7/7, fast suites 46/46, `test_autonomous_driver_case3_pinhole.py` 4/4 (≈176 s).
+- **Queue check (`qstat -u pr21vyci`, read-only)**: `1430271.mmaster02` (C1 V2 old design) R `shortq` 00:32; `1430272.mmaster02` (C4 V2 old design) R `shortq` 00:26; other-lane jobs untouched (`1430043`, `1430156`, `1430228` R; `1430273` Q). **No duplicate submitted.**
+- **Supersede recommendation**: let running V2 finish & harvest; use V3 Case1/Case4 and Case3 V2 as the upgraded design for the next free-slot submissions after V2 terminates (do not re-submit V2 or run V3 alongside it). Report `docs/validation/AUTONOMOUS_DRIVER_V1_PATHAHEAD_UPGRADE_V1_REPORT_20261219.md`.
+- **Models**: Coordinator DeepSeek; free-worker `reflection/beam-contributor:free`; free-explorer `stealth/crux-alpha:free` (×2); free-auditor `stealth/glyph-cluster:free`. Master OPEN; no GOAL_COMPLETE.
+
 ## 19 December 09:29 CET (Lane B `exp/autonomous-driver-v1`): `gemini-antigravity` (Model: Gemini, High effort) — Stage B V2 (`1430271`, `1430272`) queued in `shortq` (`eligible_time ~ 03:15`, `ncpus` wait); harvester/plotting/table tooling, figures, report & registry committed (`44/44` tests PASS); Stage C Case 3 V1 staged & VerifyOnly PASS; master OPEN.
 
 - **Stage B V2 live cluster status (`09:29 CET`)**:

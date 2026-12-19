@@ -36,7 +36,27 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-DRIVER_VERSION = "1.0.0"
+DRIVER_VERSION = "1.1.0"
+DRIVER_UPGRADE_SCHEMA = "DRIVER_PATHAHEAD_UPGRADE_V1"
+# Required feature set for the DRIVER_PATHAHEAD_UPGRADE_V1 revision. Each entry is
+# checked/enforced by validate_case_config + the Abaqus backend prepare metadata.
+UPGRADE_FEATURES = (
+    "path_ahead_guard",
+    "max_d_cutoff_0p30",
+    "rollback_half_advance",
+    "donor_h_le_l0_half",
+    "exp_v5_r2_uel",
+    "conforming_q4_t3",
+    "cosine_ramp",
+    "flank_aware_transfer",
+    "bc_collar",
+    "iteration_cap",
+    "zz_error_proxy",
+    "refinement_ratio_1p25",
+)
+ROLLBACK_ADVANCE_DIVISOR = 2
+ALLOWED_STEP2_RAMPS = ("linear", "cosine")
+ALLOWED_ROLLBACK_POLICIES = ("half_advance",)
 THIS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = THIS_DIR.parents[2]
 CONFIG_DIR = THIS_DIR / "autonomous_driver_configs"
@@ -68,6 +88,7 @@ STATUS_RUNNING = "RUNNING"
 STATUS_COMPLETED_SEVERANCE = "COMPLETED_SEVERANCE"
 STATUS_STOPPED_MAX_CYCLES = "STOPPED_MAX_CYCLES"
 STATUS_STOPPED_PHYSICAL_SNAP_EVENT = "STOPPED_PHYSICAL_SNAP_EVENT"
+STATUS_STOPPED_ITERATION_CAP = "STOPPED_ITERATION_CAP"
 STATUS_PAUSED_WALL_BUDGET = "PAUSED_WALL_BUDGET"
 STATUS_FAILED_COARSE_DONOR = "FAILED_COARSE_DONOR"
 STATUS_FAILED_CONFIG = "FAILED_CONFIG"
@@ -75,6 +96,7 @@ TERMINAL_STATUSES = {
     STATUS_COMPLETED_SEVERANCE,
     STATUS_STOPPED_MAX_CYCLES,
     STATUS_STOPPED_PHYSICAL_SNAP_EVENT,
+    STATUS_STOPPED_ITERATION_CAP,
     STATUS_FAILED_COARSE_DONOR,
 }
 ACCEPTED_STATUS = "ACCEPTED"
@@ -114,6 +136,7 @@ CSV_COLUMNS = [
     "pbs_walltime", "replay_record_index", "source_inp", "source_ev_dir",
     "cutoff_step", "cutoff_inc", "cutoff_t", "cutoff_rule",
     "cutoff_max_d", "cutoff_trigger_value",
+    "path_ahead_guard_passed", "path_ahead_mm",
     "interrupted", "resume_epoch",
 ]
 
@@ -258,8 +281,67 @@ def validate_case_config(raw: Dict[str, Any]) -> None:
         errs.append(f"geometry.expected_holes must be {exp_h} for {case_id}")
     if not raw.get("coarse_donor", {}).get("deck_rel"):
         errs.append("coarse_donor.deck_rel missing")
+    if raw.get("upgrade_schema") == DRIVER_UPGRADE_SCHEMA:
+        _validate_upgrade_config(raw, errs)
     if errs:
         raise ValueError("Invalid autonomous driver config: " + "; ".join(errs))
+
+
+def _validate_upgrade_config(raw: Dict[str, Any], errs: List[str]) -> None:
+    """Fail-closed checks for the DRIVER_PATHAHEAD_UPGRADE_V1 feature set."""
+    cc = (raw.get("coarse_donor") or {}).get("causal_cutoff") or {}
+    if str(cc.get("rule", "")) != "max_d_threshold":
+        errs.append("upgrade: coarse_donor.causal_cutoff.rule must be max_d_threshold")
+    thr = _clean_float(cc.get("threshold"))
+    if thr is None or not (0.28 <= thr <= 0.32):
+        errs.append(f"upgrade: causal_cutoff.threshold must be ~0.30 (0.28..0.32), got {cc.get('threshold')!r}")
+    ref = (raw.get("cycle") or {}).get("refinement") or {}
+    ratio = _clean_float(ref.get("ratio"))
+    if ratio is None or abs(ratio - 1.25) > 1e-12:
+        errs.append(f"upgrade: refinement.ratio must be 1.25, got {ref.get('ratio')!r}")
+    rg = ref.get("red_green") or {}
+    if str(ref.get("strategy")) == "red_green_current":
+        if _clean_float(rg.get("zz_top_frac")) is None or float(rg.get("zz_top_frac", 0.0)) <= 0.0:
+            errs.append("upgrade: red_green.zz_top_frac (ZZ error proxy) must be > 0")
+        if int(rg.get("zz_top_count", 0)) < 1:
+            errs.append("upgrade: red_green.zz_top_count (ZZ error proxy) must be >= 1")
+        if not bool(rg.get("flank_aware", True)):
+            errs.append("upgrade: flank_aware transfer cannot be disabled")
+    rp = (raw.get("cycle") or {}).get("rollback") or {}
+    policy = str(rp.get("policy", (raw.get("cycle") or {}).get("rollback_policy", "half_advance")))
+    if policy not in ALLOWED_ROLLBACK_POLICIES:
+        errs.append(f"upgrade: rollback policy must be one of {ALLOWED_ROLLBACK_POLICIES}, got {policy!r}")
+    ramp = str((raw.get("cycle") or {}).get("step2_ramp", "cosine"))
+    if ramp not in ALLOWED_STEP2_RAMPS:
+        errs.append(f"upgrade: cycle.step2_ramp must be one of {ALLOWED_STEP2_RAMPS}, got {ramp!r}")
+    ic = (raw.get("cycle") or {}).get("iteration_cap")
+    if not isinstance(ic, int) or isinstance(ic, bool) or ic < int((raw.get("cycle") or {}).get("max_cycles", 1)):
+        errs.append(f"upgrade: cycle.iteration_cap must be an int >= max_cycles, got {ic!r}")
+    pah = raw.get("path_ahead_guard") or {}
+    if pah.get("enabled") is not True:
+        errs.append("upgrade: path_ahead_guard.enabled must be true")
+    else:
+        for key in ("max_tip_regression_mm", "max_ahead_mm"):
+            v = _clean_float(pah.get(key))
+            if v is None or v <= 0.0:
+                errs.append(f"upgrade: path_ahead_guard.{key} must be > 0")
+    hg = raw.get("donor_h_guard") or {}
+    if hg.get("enabled") is not True:
+        errs.append("upgrade: donor_h_guard.enabled must be true")
+    else:
+        mh = _clean_float(hg.get("max_h_over_l0"))
+        if mh is None or abs(mh - 0.5) > 1e-12:
+            errs.append(f"upgrade: donor_h_guard.max_h_over_l0 must be 0.5 (h<=l0/2), got {hg.get('max_h_over_l0')!r}")
+    bcc = (raw.get("geometry") or {}).get("bc_collar")
+    if not isinstance(bcc, dict):
+        errs.append("upgrade: geometry.bc_collar configuration block required")
+    elif bool(bcc.get("enabled")):
+        rad = _clean_float(bcc.get("radius_mm", 0.0))
+        if rad is None or rad < 0.0:
+            errs.append("upgrade: geometry.bc_collar.radius_mm must be >= 0")
+        ns = bcc.get("include_nodesets") or []
+        if not ns or any(x not in ("N_TOP", "N_BOTTOM", "N_PIN") for x in ns):
+            errs.append("upgrade: geometry.bc_collar.include_nodesets must be a non-empty subset of N_TOP/N_BOTTOM/N_PIN")
 
 
 def load_case_config(path: Optional[Path] = None, case_id: Optional[str] = None) -> Dict[str, Any]:
@@ -365,6 +447,38 @@ def evaluate_gate(cfg: Dict[str, Any], metrics: Dict[str, Any], donor_state: Dic
     if reasons:
         return {"accepted": False, "status": REJECTED_GATE_BREACH, "reasons": reasons}
     return {"accepted": True, "status": ACCEPTED_STATUS, "reasons": []}
+
+
+def evaluate_path_ahead_guard(cfg: Dict[str, Any], metrics: Dict[str, Any],
+                              donor_state: Dict[str, Any]) -> Dict[str, Any]:
+    """DRIVER_PATHAHEAD_UPGRADE_V1 crack-path-ahead guard.
+
+    Monotonic causal-path guard: a cycle whose measured crack tip regressed behind the
+    donor tip (beyond ``max_tip_regression_mm``) or jumped ahead beyond
+    ``max_tip_jump_mm`` is rejected as a non-physical path event.  Tip evidence is only
+    checked when both donor and attempt report finite tip x coordinates.
+    """
+    guard = (cfg.get("path_ahead_guard") or (cfg.get("cycle") or {}).get("path_ahead_guard") or {})
+    out: Dict[str, Any] = {"enabled": bool(guard.get("enabled", False)), "passed": True,
+                           "reasons": [], "tip_ahead_mm": None, "tip_regression_mm": None}
+    if not out["enabled"]:
+        return out
+    tip_x = _clean_float(metrics.get("tip_x_mm"))
+    donor_tip_x = _clean_float(donor_state.get("tip_x_mm"))
+    if tip_x is None or donor_tip_x is None:
+        out["tip_evidence_missing"] = True
+        return out
+    ahead = float(tip_x) - float(donor_tip_x)
+    out["tip_ahead_mm"] = round(ahead, 8)
+    out["tip_regression_mm"] = round(max(0.0, -ahead), 8)
+    max_reg = _clean_float(guard.get("max_tip_regression_mm"))
+    max_jump = _clean_float(guard.get("max_tip_jump_mm"))
+    if max_reg is not None and ahead < -float(max_reg) - 1e-12:
+        out["reasons"].append(f"PATH_TIP_REGRESSION_{(-ahead):.6f}MM_GT_{float(max_reg):g}MM")
+    if max_jump is not None and ahead > float(max_jump) + 1e-12:
+        out["reasons"].append(f"PATH_TIP_JUMP_{ahead:.6f}MM_GT_{float(max_jump):g}MM")
+    out["passed"] = not out["reasons"]
+    return out
 
 
 # ---- Backends ---------------------------------------------------------------------
@@ -534,6 +648,7 @@ class MockSolverBackend:
             "e_fracture_kNmm": 5.4480e-5,
             "max_d": 0.3045,
             "elems": 2906, "q4": 2801, "t3": 105, "n_nodes": 3010, "hanging_ties": 0,
+            "tip_x_mm": 0.5, "tip_y_mm": 0.5,
             "state_loader": None,
         }
 
@@ -642,6 +757,8 @@ class MockSolverBackend:
             "t3": int(metrics.get("t3") or 0),
             "n_nodes": int(metrics.get("n_nodes") or 0),
             "hanging_ties": int(metrics.get("hanging_ties") or 0),
+            "tip_x_mm": metrics.get("tip_x_mm"),
+            "tip_y_mm": metrics.get("tip_y_mm"),
             "state_loader": None,
         }
         return {
@@ -924,6 +1041,10 @@ class AutonomousDriver:
         return {
             "schema": SUMMARY_SCHEMA,
             "driver_version": DRIVER_VERSION,
+            "upgrade_schema": self.cfg.get("upgrade_schema"),
+            "upgrade_features": list(UPGRADE_FEATURES) if self.cfg.get("upgrade_schema") == DRIVER_UPGRADE_SCHEMA else [],
+            "iteration_cap": self._iteration_cap(),
+            "cycle_attempts_used": self._cycle_attempts_used(),
             "case_id": self.case_id,
             "mode": self.mode,
             "config_sha256": self.config_sha,
@@ -1044,6 +1165,8 @@ class AutonomousDriver:
             "cutoff_rule": metrics.get("cutoff_rule"),
             "cutoff_max_d": _round_or_none(metrics.get("cutoff_max_d"), 6),
             "cutoff_trigger_value": metrics.get("cutoff_trigger_value"),
+            "path_ahead_guard_passed": None,
+            "path_ahead_mm": None,
             "interrupted": bool(interrupted),
             "resume_epoch": resume_epoch,
             "attempt_dir_rel": (result or {}).get("attempt_dir_rel"),
@@ -1144,11 +1267,36 @@ class AutonomousDriver:
             return False
         return (self.clock.monotonic() - self.driver_started_monotonic) >= budget
 
+    def _iteration_cap(self) -> Optional[int]:
+        cap = self.cfg["cycle"].get("iteration_cap")
+        if cap is None:
+            return None
+        try:
+            return int(cap)
+        except (TypeError, ValueError):
+            return None
+
+    def _cycle_attempts_used(self) -> int:
+        return sum(
+            1 for r in self.history
+            if r.get("kind") == "CYCLE_ATTEMPT" and r.get("status") != INTERRUPTED_STATUS
+        )
+
     def _run_cycle_attempt(self) -> str:
         """Execute one cycle attempt. Returns 'accepted', 'rejected', 'stopped', 'paused'."""
         c = self.current_cycle
         a = self.attempt_index
         h = self.halving_level
+        cap = self._iteration_cap()
+        used = self._cycle_attempts_used()
+        if cap is not None and used >= cap:
+            self.status = STATUS_STOPPED_ITERATION_CAP
+            self.termination_reason = "ITERATION_CAP_REACHED_DETERMINISTIC_STOP"
+            self.phase = "terminal"
+            self._save_checkpoint()
+            self.logger.event("stop_iteration_cap", cycle=c, iteration_cap=cap,
+                              attempts_used=used, accepted_cycles=self.accepted_cycles)
+            return "stopped"
         adv = float(self.current_advance_mm)
         target = float(self.donor["u2_mm"]) + adv
         suffix = "" if self.resume_epoch == 0 else f"_r{self.resume_epoch}"
@@ -1196,6 +1344,15 @@ class AutonomousDriver:
         metrics = result.get("metrics") or {}
         decision = evaluate_gate(self.cfg, metrics, self.donor,
                                  allow_missing_hole_evidence=(self.mode == "replay"))
+        pguard = evaluate_path_ahead_guard(self.cfg, metrics, self.donor)
+        if decision["accepted"] and not pguard["passed"]:
+            decision = {"accepted": False, "status": REJECTED_GATE_BREACH,
+                        "reasons": list(pguard["reasons"])}
+        self.logger.event(
+            "path_ahead_guard", attempt_id=attempt_id, enabled=pguard["enabled"],
+            passed=pguard["passed"], tip_ahead_mm=pguard["tip_ahead_mm"],
+            reasons=pguard["reasons"],
+        )
         self.logger.event(
             "cycle_attempt_solver_done", attempt_id=attempt_id,
             solver_status=result.get("solver_status") or metrics.get("solver_status"),
@@ -1221,6 +1378,9 @@ class AutonomousDriver:
             request=request, result=result, decision=decision,
             driver_wall_sec=driver_wall, resume_epoch=self.resume_epoch,
         )
+        if pguard["enabled"]:
+            row["path_ahead_guard_passed"] = bool(pguard["passed"])
+            row["path_ahead_mm"] = pguard["tip_ahead_mm"]
         self.in_progress = None
         if decision["accepted"]:
             new_state = result.get("state")
@@ -1279,13 +1439,15 @@ class AutonomousDriver:
                           status=decision["status"], reasons=decision["reasons"])
         max_h = int(self.cfg["cycle"]["max_halvings"])
         if h < max_h:
-            new_adv = adv / 2.0
+            new_adv = adv / float(ROLLBACK_ADVANCE_DIVISOR)
             self.halving_level = h + 1
             self.current_advance_mm = new_adv
             self.attempt_index = a + 1
             self._save_checkpoint()
             self.logger.event(
                 "rollback_halve", attempt_id=attempt_id, cycle=c,
+                rollback_policy="half_advance",
+                rollback_advance_divisor=ROLLBACK_ADVANCE_DIVISOR,
                 previous_advance_mm=adv, new_advance_mm=new_adv,
                 halving_level=self.halving_level, donor_attempt_id=self.donor.get("attempt_id"),
                 new_target_u2_mm=float(self.donor["u2_mm"]) + new_adv,

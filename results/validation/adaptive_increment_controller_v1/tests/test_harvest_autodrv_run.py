@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import sys
 
 TESTS_DIR = Path(__file__).resolve().parent
@@ -65,3 +66,63 @@ def test_summarize_harvest_on_case2_v5():
     assert hm["all_holes_untouched_accepted"] is True
     assert hm["max_abs_rf2_hold_jump_pct_accepted"] <= 5.0
     assert "run_summary.json" in summary["file_hashes_sha256"]
+
+
+def _make_synthetic_snapshot(dest: Path, cycle: int, attempt_id: str, d_scale: float) -> None:
+    snap_dir = dest / "attempts" / attempt_id
+    snap_dir.mkdir(parents=True, exist_ok=True)
+    nodes = []
+    for j in range(3):
+        for i in range(3):
+            nodes.append([j * 3 + i + 1, float(i), float(j)])
+    quads = []
+    eid = 100
+    for j in range(2):
+        for i in range(2):
+            n1 = j * 3 + i + 1
+            n2 = n1 + 1
+            n3 = (j + 1) * 3 + i + 1
+            n4 = n3 + 1
+            quads.append([eid, n1, n2, n4, n3])
+            eid += 1
+    d_node = [[n[0], (n[0] % 5) * 0.2 * d_scale + 0.1] for n in nodes]
+    snap = {
+        "schema": "AUTONOMOUS_DRIVER_MESH_DAMAGE_SNAPSHOT_V1",
+        "attempt_id": attempt_id,
+        "cycle": cycle,
+        "attempt_index": 1,
+        "accepted": True,
+        "status": "OK",
+        "phase": "post_solve",
+        "label": "synthetic",
+        "case_id": "case1",
+        "u2_mm": 1.0,
+        "rf2_kN": 2.0,
+        "max_d": 0.9,
+        "tip_xy_mm": [1.0, 1.0],
+        "nodes": nodes,
+        "quads": quads,
+        "tris": [],
+        "d_node": d_node,
+        "d_elem": [],
+    }
+    (snap_dir / "mesh_damage_snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+
+
+def test_render_per_cycle_mesh_damage_images(tmp_path):
+    dest = tmp_path / "dest"
+    dest.mkdir()
+    _make_synthetic_snapshot(dest, 1, "cycle01_att01_h0", 1.0)
+    _make_synthetic_snapshot(dest, 2, "cycle02_att01_h0", 0.5)
+
+    result = harv.render_per_cycle_mesh_damage_images(dest)
+    assert len(result) == 2
+
+    out_dir = dest / "figures" / "cycle_mesh_damage"
+    pngs = sorted(out_dir.glob("*.png"))
+    assert len(pngs) == 2
+    assert all(p.stat().st_size > 0 for p in pngs)
+
+    summary = harv.summarize_harvest(dest, {"exit_status": 0})
+    assert "per_cycle_images" in summary
+    assert len(summary["per_cycle_images"]) == 2

@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""Tests for DRIVER_PATHAHEAD_UPGRADE_V1 (path-ahead guard, max_d~0.30,
+rollback half-advance, donor h<=l0/2, R2 UEL, conforming, cosine, flank-aware,
+BC-collar, iteration cap, ZZ, 1.25x)."""
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import math
+import sys
+import tempfile
+from pathlib import Path
+import unittest
+
+THIS_DIR = Path(__file__).resolve().parent
+BASE_DIR = THIS_DIR.parent
+REPO_ROOT = BASE_DIR.parents[2]
+V2_DIR = REPO_ROOT / "results/validation/cross_benchmark_resolution_v2"
+for _p in (str(REPO_ROOT), str(BASE_DIR), str(V2_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import adaptive_increment_controller as aic  # noqa: E402
+import audit_p0_c1_donor_v4_six_gates as sixg  # noqa: E402
+import autonomous_driver_v1 as core  # noqa: E402
+import autonomous_driver_abaqus as ab  # noqa: E402
+
+
+def _sha_upper(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest().upper()
+
+
+def _load_cfg(name: str, **geom_overrides):
+    cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / name)
+    cfg = json.loads(json.dumps({k: v for k, v in cfg.items() if not k.startswith("_")}))
+    for k, v in geom_overrides.items():
+        cfg["geometry"][k] = v
+    return cfg
+
+
+def _synthetic_state(cfg, *, center, d_peak, width, u2_mm):
+    inp = REPO_ROOT / cfg["coarse_donor"]["deck_rel"]
+    mesh = sixg.parse_case1_inp_mesh(inp)
+    cx, cy = center
+    d_node = {}
+    for n, (x, y) in mesh["nodes"].items():
+        r2 = (x - cx) ** 2 + (y - cy) ** 2
+        d_node[n] = min(d_peak, d_peak * math.exp(-r2 / (2.0 * width ** 2)))
+    u_disp = {n: (0.0, u2_mm * y) for n, (x, y) in mesh["nodes"].items()}
+    d_elem = {e: sum(d_node[n] for n in c) / float(len(c))
+              for e, c in list(mesh["quads"].items()) + list(mesh["tris"].items())}
+    gp_h = {}
+    for eid in mesh["quads"]:
+        for g in range(1, 5):
+            gp_h[(eid, g)] = max(1.0e-5, d_elem[eid] * 0.5)
+    for eid in mesh["tris"]:
+        gp_h[(eid, 1)] = max(1.0e-5, d_elem[eid] * 0.5)
+    mm = aic.MeshModel(
+        nodes=mesh["nodes"], quads=mesh["quads"], tris=mesh["tris"],
+        n_top=set(mesh["n_top"]), n_bottom=set(mesh["n_bottom"]), n_pin=set(mesh["n_pin"]),
+        elem_levels={e: 0 for e in list(mesh["quads"]) + list(mesh["tris"])},
+        parent_map={}, hanging_ties=[],
+        slit_y=float(cfg["geometry"]["slit_y"]), slit_a0=float(cfg["geometry"]["slit_a0"]),
+    )
+    st = aic.CommittedState(
+        ext_step=1, remesh_cycle=0, u_ext_mm=u2_mm, u_disp=u_disp, d_node=d_node,
+        d_elem=d_elem, gp_h=gp_h, d_lb=dict(d_node), d_ub={n: 1.0 for n in d_node},
+        rf2_kN=0.59, rf2_top_kN=0.59, rf2_bot_kN=-0.59, e_elastic_kNmm=0.00162,
+        e_fracture_kNmm=5.45e-5, mesh=mm, cumulative_internal_incs=1,
+    )
+    meta = {
+        "source_job_id": "synthetic_test", "attempt_id": "coarse_donor",
+        "causal_prefix_step": 1, "causal_prefix_inc": 1, "causal_prefix_t": 0.3,
+        "u2_mm": u2_mm, "dat_rp_rf2_kN": 0.59, "discrete_rf2_top_kN": 0.59,
+        "donor_max_d": max(d_node.values()), "donor_e_elastic_kNmm": 0.00162,
+        "donor_e_fracture_kNmm": 5.45e-5, "elems": len(mesh["quads"]) + len(mesh["tris"]),
+        "q4": len(mesh["quads"]), "t3": len(mesh["tris"]), "n_nodes": len(mesh["nodes"]),
+    }
+    return st, meta
+
+
+class TestDriverPathAheadUpgrade(unittest.TestCase):
+    def test_01_upgrade_configs_valid_and_carry_required_features(self) -> None:
+        for name in ("case1_v3.json", "case4_v3.json", "case3_v2.json"):
+            raw = json.loads((BASE_DIR / "autonomous_driver_configs" / name).read_text(encoding="utf-8"))
+            cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / name)
+            self.assertEqual(cfg["upgrade_schema"], core.DRIVER_UPGRADE_SCHEMA, msg=name)
+            self.assertEqual(raw["coarse_donor"]["causal_cutoff"]["rule"], "max_d_threshold")
+            self.assertAlmostEqual(raw["coarse_donor"]["causal_cutoff"]["threshold"], 0.30, places=12)
+            self.assertAlmostEqual(raw["cycle"]["refinement"]["ratio"], 1.25, places=12)
+            self.assertEqual(raw["cycle"]["step2_ramp"], "cosine")
+            self.assertEqual(raw["cycle"]["rollback"]["policy"], "half_advance")
+            self.assertGreaterEqual(raw["cycle"]["iteration_cap"], raw["cycle"]["max_cycles"])
+            self.assertTrue(raw["path_ahead_guard"]["enabled"])
+            self.assertTrue(raw["donor_h_guard"]["enabled"])
+            self.assertAlmostEqual(raw["donor_h_guard"]["max_h_over_l0"], 0.5, places=12)
+            self.assertIn("bc_collar", raw["geometry"])
+            self.assertEqual(cfg["material"]["%s" % "E_gpa"], 210.0)
+            self.assertIn("zz_top_count", raw["cycle"]["refinement"]["red_green"])
+            self.assertGreaterEqual(raw["cycle"]["refinement"]["red_green"]["allowed_max_level"], 1)
+        self.assertEqual(len(core.UPGRADE_FEATURES), 12)
+
+    def test_02_upgrade_config_validation_fails_closed(self) -> None:
+        base = json.loads((BASE_DIR / "autonomous_driver_configs/case1_v3.json").read_text(encoding="utf-8"))
+        mutations = [
+            lambda c: c["coarse_donor"]["causal_cutoff"].__setitem__("threshold", 0.37),
+            lambda c: c["cycle"]["refinement"].__setitem__("ratio", 1.1),
+            lambda c: c["cycle"].__setitem__("step2_ramp", "bogus"),
+            lambda c: c["cycle"].__setitem__("iteration_cap", 3),
+            lambda c: c["cycle"].__setitem__("rollback", {"policy": "none"}),
+            lambda c: c["path_ahead_guard"].__setitem__("enabled", False),
+            lambda c: c["path_ahead_guard"].__setitem__("max_ahead_mm", -0.1),
+            lambda c: c["donor_h_guard"].__setitem__("max_h_over_l0", 1.0),
+            lambda c: c["geometry"].__setitem__("bc_collar", {"enabled": True, "radius_mm": 0.0,
+                                                              "include_nodesets": ["N_BAD"]}),
+        ]
+        for mutate in mutations:
+            bad = json.loads(json.dumps(base))
+            mutate(bad)
+            with self.assertRaises(ValueError):
+                core.validate_case_config(bad)
+
+    def test_03_path_ahead_guard_pure_evaluation(self) -> None:
+        cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs/case1_v3.json")
+        donor = {"tip_x_mm": 0.50}
+        self.assertTrue(core.evaluate_path_ahead_guard(cfg, {"tip_x_mm": 0.52}, donor)["passed"])
+        # small regression within tolerance
+        self.assertTrue(core.evaluate_path_ahead_guard(cfg, {"tip_x_mm": 0.49}, donor)["passed"])
+        reg = core.evaluate_path_ahead_guard(cfg, {"tip_x_mm": 0.47}, donor)
+        self.assertFalse(reg["passed"])
+        self.assertIn("PATH_TIP_REGRESSION", reg["reasons"][0])
+        jump = core.evaluate_path_ahead_guard(cfg, {"tip_x_mm": 1.4}, donor)
+        self.assertFalse(jump["passed"])
+        self.assertIn("PATH_TIP_JUMP", jump["reasons"][0])
+        missing = core.evaluate_path_ahead_guard(cfg, {}, donor)
+        self.assertTrue(missing["passed"])
+        self.assertTrue(missing.get("tip_evidence_missing"))
+
+    def test_04_iteration_cap_deterministic_stop(self) -> None:
+        cfg = _load_cfg("case1_v3.json")
+        cfg["cycle"]["max_cycles"] = 3
+        cfg["cycle"]["iteration_cap"] = 3
+        clock = core.DeterministicClock()
+        breach = {"metrics": {"rf2_hold_end_jump_pct": -8.0, "rf2_end_kN": 0.55,
+                              "u2_end_mm": 0.0072, "max_d_end": 0.40,
+                              "tip_x_mm": 0.56, "tip_y_mm": 0.50}, "solver_wall_sec": 1.0}
+        backend = core.MockSolverBackend(cfg, [breach, breach, breach], clock=clock)
+        with tempfile.TemporaryDirectory(prefix="autodrv_cap_") as td:
+            driver = core.AutonomousDriver(cfg, Path(td), backend, clock=clock, mode="dry-run")
+            summary = driver.run(resume=False)
+            self.assertEqual(summary["status"], core.STATUS_STOPPED_ITERATION_CAP)
+            self.assertEqual(summary["iteration_cap"], 3)
+            self.assertEqual(summary["cycle_attempts_used"], 3)
+            self.assertEqual(summary["accepted_cycles"], 0)
+            self.assertEqual(summary["rejected_attempts_count"], 3)
+            self.assertIn(core.DRIVER_UPGRADE_SCHEMA, summary["upgrade_schema"])
+            self.assertEqual(len(summary["upgrade_features"]), 12)
+            events = [json.loads(l)["event"] for l in
+                      (Path(td) / "driver.log.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+            self.assertIn("stop_iteration_cap", events)
+            self.assertIn("path_ahead_guard", events)
+            self.assertIn("rollback_halve", events)
+
+    def _prepare_upgraded(self, cfg, *, center, u2_hold, target, advance, attempt_id="cycle01_att01_h0"):
+        st, meta = _synthetic_state(cfg, center=center, d_peak=0.34, width=0.03, u2_mm=u2_hold)
+        backend = ab.AbaqusBackend(cfg, repo_root=REPO_ROOT)
+        backend._states["coarse_donor"] = st
+        backend._metas["coarse_donor"] = meta
+        summary = ab._state_summary_from_committed(
+            st, meta, attempt_id="coarse_donor", label="C00", inp_rel="x", ev_rel="y",
+            loader={"kind": "synthetic"})
+        req = {"cycle": 1, "attempt_index": 1, "halving_level": 0, "advance_mm": advance,
+               "target_u2_mm": target, "attempt_id": attempt_id,
+               "donor_state": summary, "base_donor_state": summary}
+        td = tempfile.TemporaryDirectory(prefix="autodrv_upg_")
+        self.addCleanup(td.cleanup)
+        prep = backend.prepare_cycle_attempt(cfg, Path(td.name), req)
+        return prep
+
+    def _assert_upgraded_prepare(self, cfg, prep, *, expected_holes: int) -> None:
+        pm = prep["prep_meta"]
+        self.assertTrue(pm["conformity"]["conforming_q4_t3"])
+        self.assertEqual(pm["conformity"]["hanging_ties"], 0)
+        ref = pm["refinement"]
+        self.assertTrue(ref["path_ahead_guard"]["passed"])
+        self.assertGreater(ref["marked_eids_count"], 0)
+        hg = ref["donor_h_guard"]
+        self.assertTrue(hg["enabled"])
+        self.assertTrue(hg["after"]["passed"])
+        self.assertLessEqual(hg["after"]["h_max_mm"], hg["after"]["max_allowed_h_mm"] + 1e-12)
+        self.assertGreaterEqual(hg["after"]["frac_h_le_l0_half"], 1.0)
+        self.assertLessEqual(ref["refinement_iterations_used"], ref["refinement_iteration_cap"])
+        self.assertGreaterEqual(ref["refinement_iterations_used"], 1)
+        self.assertGreaterEqual(ref["zz_proxy"]["selected_top_count"], 1)
+        self.assertTrue(pm["flank_aware_transfer"]["enabled"])
+        bcc = pm["bc_collar"]
+        self.assertTrue(bcc["enabled"])
+        self.assertGreater(bcc["node_count"], 0)
+        self.assertEqual(bcc["phase_dof"], 3)
+        self.assertEqual(pm["deck_stats"]["step2_ramp"], "cosine")
+        self.assertEqual(pm["upgrade"]["schema"], core.DRIVER_UPGRADE_SCHEMA)
+        self.assertEqual(len(pm["upgrade"]["features"]), 12)
+        self.assertEqual(pm["uel_sha256"], core.EXP_V5_R2_UEL_SHA256)
+        self.assertEqual(len(pm["hole_checks"]), expected_holes)
+        if expected_holes:
+            self.assertTrue(all(h["untouched"] for h in pm["hole_checks"]))
+        deck = (prep["attempt_dir"] / prep["deck_name"]).read_text(encoding="utf-8").replace("\r\n", "\n")
+        for needle in (
+            "*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR",
+            "*BOUNDARY, OP=MOD, AMPLITUDE=AMP_ADVANCE_COSINE",
+            "*NSET, NSET=N_BC_COLLAR",
+            "N_BC_COLLAR, 3, 3, 0.0",
+            "*STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=200",
+            "*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=1000",
+            "0.5000000000, 0.5000000000",
+            "1.0000000000, 1.0000000000",
+        ):
+            self.assertIn(needle, deck, msg=needle)
+        snap_p = prep["attempt_dir"] / "mesh_damage_snapshot.json"
+        self.assertTrue(snap_p.is_file())
+        snap = json.loads(snap_p.read_text(encoding="utf-8"))
+        self.assertEqual(snap["schema"], "AUTONOMOUS_DRIVER_MESH_DAMAGE_SNAPSHOT_V1")
+        self.assertEqual(snap["phase"], "pre_solve")
+        self.assertEqual(len(snap["nodes"]), pm["receiver"]["n_nodes"])
+        self.assertEqual(len(snap["quads"]), pm["receiver"]["q4"])
+        self.assertEqual(len(snap["tris"]), pm["receiver"]["t3"])
+        self.assertEqual(len(snap["d_node"]), len(snap["nodes"]))
+        dmap = {int(n): float(v) for n, v in snap["d_node"]}
+        collar_ids = set(__import__("re").search(
+            r"\*NSET, NSET=N_BC_COLLAR\n([\s\S]*?)\n\*AMPLITUDE", deck).group(1).replace("\n", ",").split(","))
+        collar_ids = {int(x.strip()) for x in collar_ids if x.strip()}
+        self.assertTrue(all(abs(dmap[n]) <= 1e-9 for n in collar_ids if n in dmap))
+
+    def test_05_prepare_case1_v3_guards_cosine_collar_snapshot(self) -> None:
+        cfg = _load_cfg("case1_v3.json", notch_root_x_mm=0.56)
+        prep = self._prepare_upgraded(cfg, center=(0.56, 0.50), u2_hold=0.0069,
+                                      target=0.0072, advance=0.0003)
+        self._assert_upgraded_prepare(cfg, prep, expected_holes=0)
+
+    def test_06_prepare_case4_v3_guards_holes_intact(self) -> None:
+        cfg = _load_cfg("case4_v3.json", notch_root_x_mm=0.65)
+        prep = self._prepare_upgraded(cfg, center=(0.65, 0.50), u2_hold=0.00565,
+                                      target=0.00605, advance=0.0004)
+        self._assert_upgraded_prepare(cfg, prep, expected_holes=7)
+
+    def test_07_rebuilt_stageb_v3_and_case3_v2_packages_match_profiles(self) -> None:
+        tr = self._load_mod("tr_upg", REPO_ROOT / "scripts/hpc/autonomous_driver_trust_root.py")
+        pf = self._load_mod("pf_upg", REPO_ROOT / "scripts/hpc/preflight_package49_authorization.py")
+        cases = [
+            ("case1", "case1_v3.json", "P0_case1_singlejob_v3_pathahead_entryq",
+             "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V3_MANIFEST.json", "AUTODRV_C1_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V3"),
+            ("case4", "case4_v3.json", "P2_case4_singlejob_v3_pathahead_entryq",
+             "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V3_MANIFEST.json", "AUTODRV_C4_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V3"),
+            ("case3", "case3_v2.json", "P3_case3_singlejob_v2_pathahead_entryq",
+             "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2_MANIFEST.json", "AUTODRV_C3_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2"),
+        ]
+        for case, cfg_name, pkg_dir, manifest_name, bundle, contract in cases:
+            cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / cfg_name)
+            bm = ab.bundle_source_manifest(cfg, REPO_ROOT)
+            self.assertTrue(bm["all_present"], msg=f"{case}: {bm['missing']}")
+            pkg = REPO_ROOT / "models/pandey_kumar_mode1/336_autonomous_driver_v1" / pkg_dir
+            self.assertTrue((pkg / bundle).is_file(), pkg_dir)
+            rel_cfg = f"results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/{cfg_name}"
+            with __import__("tarfile").open(pkg / bundle, "r:gz") as tf:
+                self.assertIn(rel_cfg, set(tf.getnames()))
+                self.assertEqual(tf.extractfile(rel_cfg).read(), (REPO_ROOT / rel_cfg).read_bytes())
+            manifest_path = pkg / manifest_name
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            summary = json.loads((pkg / "BUILD_SUMMARY.json").read_text(encoding="utf-8"))
+            files = {}
+            for name, expected in manifest["files"].items():
+                actual = _sha_upper(pkg / name)
+                self.assertEqual(actual.lower(), expected.lower(), msg=f"{case}:{name}")
+                files[name] = actual.lower()
+            job = manifest["jobs"][0]
+            self.assertTrue(tr.validate_adapter_manifest(manifest, files, job, manifest_path))
+            prof = tr.PROFILES[contract]
+            self.assertEqual(prof["job"], job["id"])
+            self.assertEqual(prof["manifest_sha256"], _sha_upper(manifest_path))
+            self.assertEqual(prof["pbs_sha256"], summary["pbs_sha256"].upper())
+            self.assertEqual(prof["bundle_sha256"], summary["bundle_sha256"].upper())
+            self.assertEqual(prof["command_sha256"], summary["command_sha256"].upper())
+            self.assertEqual(prof["config_filename"], cfg_name)
+            pf_prof = pf.AUTODRV_PROFILES[contract]
+            self.assertEqual(pf_prof["job"], job["id"])
+            self.assertEqual(pf_prof["manifest_sha"], _sha_upper(manifest_path))
+            self.assertEqual(pf_prof["pbs_sha"], summary["pbs_sha256"].upper())
+            self.assertEqual(pf_prof["bundle_sha"], summary["bundle_sha256"].upper())
+            self.assertEqual(pf_prof["command_sha"], summary["command_sha256"].upper())
+            self.assertEqual(pf_prof["config_filename"], cfg_name)
+            pbs_text = (pkg / job["pbs"]).read_text(encoding="utf-8")
+            self.assertIn("--mode real", pbs_text)
+            self.assertIn(cfg_name, pbs_text)
+
+    @staticmethod
+    def _load_mod(name: str, path: Path):
+        spec = importlib.util.spec_from_file_location(name, path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+
+if __name__ == "__main__":
+    unittest.main()

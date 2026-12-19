@@ -1,0 +1,80 @@
+# Autonomous Driver v1 — DRIVER_PATHAHEAD_UPGRADE_V1 (2026-12-19)
+
+**Branch / worktree:** `exp/autonomous-driver-v1` (`D:\Master thesis\autonomous-driver-v1`)  
+**Task:** `DRIVER_PATHAHEAD_UPGRADE_V1`  
+**Master Goal Status:** `METHOD_C_NORMAL_BASELINE_RESOLUTION_V1` **OPEN** (no `GOAL_COMPLETE`)  
+**Coordinator model:** DeepSeek (Command Code coordinator session)  
+**Free subagent models:** `free-worker` = `reflection/beam-contributor:free` (harvester per-cycle images); `free-explorer` x2 = `stealth/crux-alpha:free` (package/profile integration + code review); `free-auditor` = `stealth/glyph-cluster:free` (independent artifact/hash audit).
+
+Frozen physics unchanged: EXP_V5_R2 UEL `3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35` (anchor `22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111`); frozen UEL `CE8D5EDC...` untouched; gates/tolerances unchanged (`|RF2 hold jump| <= 5%`, `0` d/H healing, `0` hanging ties, severance `RF2 <= 5%` peak).
+
+## 1. Driver upgrades (`DRIVER_PATHAHEAD_UPGRADE_V1`)
+
+Implemented in `results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py` (driver v1.1.0) and `autonomous_driver_abaqus.py`; all 12 requested features are active via `upgrade_schema = DRIVER_PATHAHEAD_UPGRADE_V1` and are fail-closed validated by `validate_case_config`:
+
+| Feature | Implementation |
+|---|---|
+| **path-ahead guard** | `donor_damage_corridor()` clamps the causal corridor ahead of the front to `max_ahead_mm` and rejects selections beyond it (`PATH_AHEAD_GUARD_VIOLATION`); `evaluate_path_ahead_guard()` rejects cycle tip regression `> max_tip_regression_mm` or jump `> max_tip_jump_mm`; corridor follows evolving damage (no hardcoded y-band/future corridor). |
+| **max_d ~ 0.30** | All upgraded configs use `causal_cutoff.rule = max_d_threshold` with `threshold = 0.30` (validated in 0.28..0.32). |
+| **rollback half-advance** | Gate breach halves `u2_advance_mm` (`ROLLBACK_ADVANCE_DIVISOR = 2`, `rollback.policy = half_advance`) and `compute_rollback_donor_inc()` steps the donor back to an earlier Step-2 increment `round(inc / 2^h)`. |
+| **donor h <= l0/2** | `donor_h_guard_eval()` measures element size `h = sqrt(area)` in the active corridor/process-zone band (max-d tip + `d >= 0.5` nodes, radius `eval_radius_l0_mult * l0`); `build_red_green_receiver()` runs a guarded, iteration-capped refinement loop until `h <= 0.5*l0` (fails closed if unsatisfied). |
+| **R2 UEL** | Pinned EXP_V5_R2 (`3DCE168B`) copied and verified before every use; recorded in prepare metadata. |
+| **conforming** | Strict Q4+T3 conformity, `0` hanging ties verified for every receiver. |
+| **cosine** | Step-2 Advance uses a tabular raised-cosine amplitude `AMP_ADVANCE_COSINE` (`0.5*(1-cos(pi*t))`) applied to `N_RP`; `step2_ramp = cosine` (25 points). |
+| **flank-aware** | `pilot._interpolate_nodal_state_nonmatching` on-slit `side_override` retained and recorded (`flank_aware_transfer`). |
+| **BC-collar** | `bc_collar_nodes()` selects `N_TOP`/`N_BOTTOM`/`N_PIN` (+ optional radius collar), clamps transferred `d_node = 0` before deck init, writes `N_BC_COLLAR` NSET and fixes phase DOF 3 = 0 in Step-1 and Step-2. Case 3 uses radius 2.0 mm around pin holes. |
+| **iteration cap** | Driver-level `cycle.iteration_cap` caps total cycle attempts (`STATUS_STOPPED_ITERATION_CAP`) and refinement loop uses `max_refinement_iterations` / `allowed_max_level` cap with iteration trace. |
+| **ZZ** | `pilot.compute_offline_zz_mises_error_proxy` top fraction/count retained (validated > 0) and stats recorded. |
+| **1.25x** | Refinement ratio validated exactly 1.25. |
+
+Backward compatibility: old configs without `upgrade_schema` keep previous behavior (legacy refinement path when no corridor block/guard), so existing V1/V2 packages and tests are unaffected.
+
+## 2. Upgraded configurations
+
+- `case1_v3.json` (Case 1 SENP): threshold 0.30, 1.25x red-green 3-iteration h<=l0/2, cosine, collar radius 0, max_cycles 30, iteration_cap 90.
+- `case4_v3.json` (Case 4 7-hole): same upgrade set, threshold 0.30, 7-hole clearance/snapback, collar radius 0.
+- `case3_v2.json` (Case 3 pin-hole BC): threshold 0.30, pin-hole BCs preserved, BC-collar radius 2.0 mm, 3-hole arc snapback, 1.25x red-green h<=l0/2, cosine, max_cycles 30.
+
+Offline prepare checks (synthetic damage, offline only, not physical):
+- Case 1: 3,750–4,660 el, 3 refinement iterations, `h_max = 0.0028–0.0029 <= 0.00375`, conforming, 0 ties, 102 collar nodes clamped, snapshot written.
+- Case 4: 4,209 el, 3 iterations, `h_max = 0.0030 <= 0.004`, 7/7 holes untouched, 102 collar nodes.
+- Case 3: 6,179 el, 1 iteration, `h_max = 0.106 <= 0.1425`, 3/3 holes untouched, 39 collar nodes (18 clamped).
+
+## 3. Rebuilt packages and profiles
+
+Built with `build_autodrv_pathahead_packages.py` (does not modify existing V1/V2 packages):
+
+| Case | Package dir | Job | Manifest SHA-256 | Bundle SHA-256 | PBS SHA-256 | Command SHA-256 |
+|---|---|---|---|---|---|---|
+| Case 1 V3 | `P0_case1_singlejob_v3_pathahead_entryq` | `PK_AUTODRV_C1_SINGLEJOB_EQ_V3` | `EC4DFA34…50759` | `CA0A5628…2A3E` | `82E3E6AD…F8A7` | `FE8C87E8…62AA` |
+| Case 4 V3 | `P2_case4_singlejob_v3_pathahead_entryq` | `PK_AUTODRV_C4_SINGLEJOB_EQ_V3` | `58B25E8E…18CD` | `A4586893…69F4` | `0BBFEBF5…54FA` | `04AFA5E2…ADBE` |
+| Case 3 V2 | `P3_case3_singlejob_v2_pathahead_entryq` | `PK_AUTODRV_C3_SINGLEJOB_EQ_V2` | `373C7467…85EE6` | `86DC116A…6D9B` | `76C2AE9E…4996` | `E1433D82…CA78` |
+
+Profiles registered in `scripts/hpc/autonomous_driver_trust_root.py` and `scripts/hpc/preflight_package49_authorization.py` (`AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V3`, `AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V3`, `AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2`); old profiles preserved. `mode1_execution_gate.validate_manifest` passes offline for all three manifests.
+
+## 4. Per-cycle mesh + damage images in harvest
+
+- Driver writes lightweight `attempts/<attempt_id>/mesh_damage_snapshot.json` (pre-solve in `prepare_cycle_attempt`, post-solve in `run_cycle_attempt`; schema `AUTONOMOUS_DRIVER_MESH_DAMAGE_SNAPSHOT_V1`; excludes all Abaqus binaries).
+- Guarded harvester (`harvest_autodrv_run.py`) discovers `attempts/*/mesh_damage_snapshot.json`, renders per-cycle mesh+damage PNGs to `figures/cycle_mesh_damage/cycle_XX_<attempt>_mesh_damage.png` (quads+tris filled by element-average damage with colorbar, tip marker), and records `per_cycle_images` in `harvest_audit.json`.
+
+## 5. Tests
+
+- `test_autonomous_driver_pathahead_upgrade.py`: **7/7 PASS** (config validation, fail-closed mutations, path guard, iteration cap, Case 1/4 guard+cosine+collar+snapshot, rebuilt package/profile parity).
+- Fast suites (`test_autonomous_driver_v1.py`, `test_autonomous_driver_abaqus_offline.py`, `test_autonomous_driver_stageb_cases.py`, `test_autonomous_driver_pathahead_upgrade.py`, `test_harvest_autodrv_run.py`, `test_autonomous_driver_case2_v4.py`, `test_autonomous_driver_case2_v5.py`): **46/46 PASS**.
+- `test_autonomous_driver_case3_pinhole.py`: **4/4 PASS** (~176 s; full 4,671-element Case 3 prepare).
+
+## 6. Cluster queue status and supersede recommendation
+
+Read-only guarded `qstat -u pr21vyci` at closeout:
+
+- `1430271.mmaster02` (`PK_AUTODRV_C1_SINGLEJOB_EQ_V2`, **old design V2**): **R** in `shortq`, 00:32 elapsed.
+- `1430272.mmaster02` (`PK_AUTODRV_C4_SINGLEJOB_EQ_V2`, **old design V2**): **R** in `shortq`, 00:26 elapsed.
+- Other-lane jobs untouched (`1430043`, `1430156`, `1430228` running; `1430273` queued).
+
+**No duplicate submission was made.** Recommendation: let the two already-running V2 jobs complete and harvest them (`harvest_autodrv_run.py`), since `qdel` requires explicit authorization and their results are useful evidence. For the **DRIVER_PATHAHEAD_UPGRADE_V1** design, submit the rebuilt **V3 Case 1 / Case 4** packages (and then **Case 3 V2** pin-hole BC package) once a cluster slot is free and V2 has terminated — i.e., treat V3/V2 as the intended superseding design, not a simultaneous duplicate. If V2 finishes and passes severance, record both (V2 as pre-upgrade baseline, V3 as upgraded design) rather than re-submitting V2.
+
+## 7. Next
+
+1. Wait for/harvest `1430271` and `1430272`; verify gates/severance.
+2. Stage/preflight and submit V3 Case 1 + Case 4 (and Case 3 V2 pin-hole BC) via `Invoke-Mode1Execution.ps1` when no duplicate active job exists.
+3. Keep Master Goal **OPEN**.
