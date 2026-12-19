@@ -1,0 +1,83 @@
+﻿{
+  "schema": "C2_PA_CYCLE_ATTEMPT_FAILURE_V1",
+  "task_id": "CASE2_PATHAHEAD_RERUN_V1",
+  "cycle": 8,
+  "attempt": 1,
+  "label": "C08_ATTEMPT1_1430605_REJECTED",
+  "status": "REJECTED_NONCONVERGENCE_STEP1_HOLD",
+  "package": "P1_case2_pa_c08_u006462_entryq",
+  "job_base": "PK_C2_PA_C08_U006462",
+  "dc_pbs_job_id": "1430601.mmaster02",
+  "dc_exit_status": 0,
+  "dc_walltime": "00:00:23",
+  "dc_cput": "00:00:17",
+  "dc_datacheck_complete": true,
+  "dc_dat_sha256": "0A91D27DE7D9F9B28852D2DBD5CCDE30E5631EE08E9AC7C28FDFBB13B8F7E679",
+  "solve_pbs_job_id": "1430605.mmaster02",
+  "solve_exit_status": 1,
+  "solve_walltime": "00:22:20",
+  "solve_cput": "00:22:12",
+  "sta_completed_successfully": false,
+  "donor": {
+    "job": "1430590.mmaster02",
+    "step": 2,
+    "inc": 22,
+    "u2_mm": 0.006162,
+    "rf2_kN": 0.51950898,
+    "max_d": 1.0,
+    "tip_xy": [0.5731837, 0.5210325],
+    "credit": "C07 accepted cutoff (C2_PA_C07_CYCLE_METRICS.json)"
+  },
+  "intended_advance": {
+    "u2_adv_mm": 0.006462,
+    "du2_mm": 0.0003,
+    "n_inc": 30
+  },
+  "receiver": {
+    "elems": 32742,
+    "q4": 10760,
+    "t3": 21982,
+    "nodes": 22035,
+    "hanging_ties": 0,
+    "min_q4_jacobian": 2.281919400015101e-08,
+    "min_t3_area": 6.897236135006146e-08
+  },
+  "failure": {
+    "step": 1,
+    "step_name": "Step-1-Hold",
+    "inc": 1,
+    "attempts": 10,
+    "attempt_marker": "U",
+    "iters_per_attempt": 60,
+    "time_increment_sequence": ["0.100", "0.0250", "0.00625", "0.001563", "0.0003906", "9.766e-05", "2.441e-05", "6.104e-06", "1.526e-06", "3.815e-07"],
+    "message": "***NOTE: THE SOLUTION APPEARS TO BE DIVERGING. CONVERGENCE IS JUDGED UNLIKELY. ***ERROR: TOO MANY ATTEMPTS MADE FOR THIS INCREMENT",
+    "symptom": "Step-1 Hold Inc-1 aborted after 10 cutback attempts x 60 equilibrium iterations. Every attempt reproduced a bit-identical iteration trajectory (residual first 25.0 kN node 3825; last 84.4 node 17235 DOF 3), i.e. the failure is independent of the time increment (dt 0.1 -> 3.815e-7). Iterations 1..12 descend 25.0 -> 5.96e-6; iterations 13..26 show the IENFORCE active-set update transients; iterations 51..59 descend monotonically to 7.153e-6 (node 17224) with correction 4.384e-5; at iteration 60 a single-node active-set spike to 84.4 (node 17235 DOF 3) trips the Abaqus consecutive-divergence / log-convergence-rate check.",
+    "step1_time_incrementation_card": "60, 60, 70, 80, 75, 4, 100, 10",
+    "step2_time_incrementation_card": "20, 20, 25, 35, 30, 4, 50, 10",
+    "line_search": 0,
+    "severe_discontinuity_iters": 0,
+    "negative_eigenvalue_warnings": 0,
+    "element_warnings": 0
+  },
+  "root_cause_identified": "Technical solver-control defect (same class as Case 3 C07-A1 1430262): the Step-1 hold `*CONTROLS, PARAMETERS=TIME INCREMENTATION` window (I_0=60, I_R=60, I_P=70, I_C=80, I_L=75) aborts the strictly-convex EXP_V5_R2 IENFORCE active-set wave at iteration 60 exactly one iteration after the residual had descended to 7.15e-6 (iter 59; compare Case-2 C07 converged at iter 53 at 1.80e-6, C05 at iter 13, C06 at iter 16). A transient single-node active-set spike at iter 60 (84.4 at node 17235) is judged 'diverging' by the check that starts at I_0=60; all 10 cutbacks repeat the same 60-iteration trajectory because the hold is a displacement-controlled fixed point whose start-of-increment residual is state-driven (dt-independent).",
+  "not_attributed_to": [
+    "Mesh/transfer: identical receiver mesh/transfer to the accepted C08 build (single-pass offline fixed-load check converged, RF2 -0.565%; 0 ties; unchanged min Q4 Jacobian / T3 area vs C07).",
+    "Element distortion: 0 element/negative-eigenvalue warnings in .msg/.dat.",
+    "Cutback time-increment size: trajectory identical at dt 0.1 through 3.815e-7.",
+    "Offline coupled check: the offline coupled (PDAS-like) check did not converge for C07 either (-24.5%); C07's Abaqus hold still converged to -2.30%.",
+    "Frozen UEL: EXP_V5_R2 3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35 unchanged (bitwise)."
+  ],
+  "proposed_distinct_correction": {
+    "package_suffix": "r2",
+    "scope": "Identical receiver mesh, transferred state, UEL (3DCE168B...), Step-1 fixed-load hold and Step-2 advance schedule; ONLY the Step-1 `*CONTROLS, PARAMETERS=TIME INCREMENTATION` window widened to 120, 120, 140, 200, 150, 4, 100, 10 (I_0=120, I_R=120, I_P=140, I_C=200, I_L=150; I_G=4, I_S=100, I_A=10 unchanged; convergence tolerances unchanged; LINE SEARCH=0 unchanged). Step-2 controls unchanged.",
+    "rationale": "Same class of premature divergence-check abort documented and accepted on Case 3 C07-A1 (1430262: I_0 20 -> 60). Here the residual at iter 59 is 7.15e-6 with 60-iteration cutoff and the active set is still descending; widening the window allows the transient iter-60 spike to be followed by continued descent to convergence.",
+    "offline_check_plan": "Reuse the already-qualified mesh+transfer+single-pass result; pass --skip-coupled for the R2 build because the coupled offline check is independent of the *CONTROLS card (unchanged mesh/state) and was already recorded non-converged for C07/C08.",
+    "new_submissions_requested": 2
+  },
+  "evidence": {
+    "evidence_dir": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_pa_c08_u006462_entryq/solve/evidence/1430605.mmaster02",
+    "iteration_trace_csv": "results/validation/adaptive_increment_controller_v1/C2_PA_C08_ATTEMPT1_1430605_ITERATIONS.csv",
+    "build_summary": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_pa_c08_u006462_entryq/PACKAGE_BUILD_SUMMARY.json"
+  },
+  "model_used": "Command Code (DeepSeek V4.1 Flash coordinator, sole writer)"
+}

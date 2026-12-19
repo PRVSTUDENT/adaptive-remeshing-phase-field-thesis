@@ -38,6 +38,7 @@ def main() -> int:
     ap.add_argument("--receipt-out", required=True)
     ap.add_argument("--wait-solve-s", type=int, default=5400)
     ap.add_argument("--wait-dc-s", type=int, default=1200)
+    ap.add_argument("--resume-dc-pbs", default="")
     a = ap.parse_args()
     pkg_dir = ROOT / PKG_REL / a.pkg_name
     summary = json.loads((pkg_dir / "PACKAGE_BUILD_SUMMARY.json").read_text(encoding="utf-8"))
@@ -73,18 +74,22 @@ def main() -> int:
         return rec
 
     try:
-        # Stage + verify-only DC
-        step("dc_verify", [sys.executable, str(V1 / "stage_and_submit_cycle.py"),
-                           "--pkg-dir", f"{PKG_REL}/{a.pkg_name}/dc", "--job-base", a.job_base,
-                           "--stage", "dc", "--deck-name", a.deck_name, "--run-dir", dc["run_dir"], "--no-submit"], 600)
-        dc_sub = step("dc_submit", [sys.executable, str(V1 / "stage_and_submit_cycle.py"),
-                                    "--pkg-dir", f"{PKG_REL}/{a.pkg_name}/dc", "--job-base", a.job_base,
-                                    "--stage", "dc", "--deck-name", a.deck_name, "--run-dir", dc["run_dir"]],
-                      600, expect_pbs=True)
-        dc_pbs = dc_sub["pbs_id"]
-        if not dc_pbs:
-            raise RuntimeError("No DC PBS id parsed")
-        log["dc_pbs_id"] = dc_pbs
+        # Stage + verify-only DC (skipped when resuming from an already-submitted DC job)
+        if a.resume_dc_pbs:
+            dc_pbs = a.resume_dc_pbs
+            log["dc_pbs_id"] = dc_pbs
+        else:
+            step("dc_verify", [sys.executable, str(V1 / "stage_and_submit_cycle.py"),
+                               "--pkg-dir", f"{PKG_REL}/{a.pkg_name}/dc", "--job-base", a.job_base,
+                               "--stage", "dc", "--deck-name", a.deck_name, "--run-dir", dc["run_dir"], "--no-submit"], 600)
+            dc_sub = step("dc_submit", [sys.executable, str(V1 / "stage_and_submit_cycle.py"),
+                                        "--pkg-dir", f"{PKG_REL}/{a.pkg_name}/dc", "--job-base", a.job_base,
+                                        "--stage", "dc", "--deck-name", a.deck_name, "--run-dir", dc["run_dir"]],
+                          600, expect_pbs=True)
+            dc_pbs = dc_sub["pbs_id"]
+            if not dc_pbs:
+                raise RuntimeError("No DC PBS id parsed")
+            log["dc_pbs_id"] = dc_pbs
         w = step("dc_wait", [sys.executable, str(V1 / "wait_job.py"), dc_pbs, str(a.wait_dc_s)], a.wait_dc_s + 90)
         jline = [ln for ln in (w["stdout_tail"] or "").splitlines() if ln.strip().startswith("{")]
         dc_info = json.loads(jline[-1]) if jline else {}
