@@ -36,7 +36,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-DRIVER_VERSION = "2.2.0"
+DRIVER_VERSION = "2.3.0"
 DRIVER_UPGRADE_SCHEMA = "DRIVER_PATHAHEAD_UPGRADE_V1"
 # Required feature set for the DRIVER_PATHAHEAD_UPGRADE_V1 revision. Each entry is
 # checked/enforced by validate_case_config + the Abaqus backend prepare metadata.
@@ -135,6 +135,7 @@ CSV_COLUMNS = [
     "e_el_hold_end_jump_pct", "e_fr_hold_end_jump_pct",
     "d_healing_count", "h_healing_count", "min_dd", "min_dh",
     "rf2_end_kN", "e_el_end_kNmm", "e_fr_end_kNmm",
+    "snap_exception_applied", "snap_exception_reasons", "late_stage_active",
     "elems", "q4", "t3", "n_nodes", "hanging_ties",
     "nodes_d_ge_0p5", "tip_x_mm", "tip_y_mm", "tip_to_hole_rim_mm",
     "holes_detected", "holes_untouched", "holes_status_source",
@@ -480,6 +481,61 @@ def is_step1_hold_only_breach(reasons: Sequence[str]) -> bool:
         str(r).startswith("RF2_HOLD_JUMP_") or str(r).startswith("E_EL_HOLD_JUMP_")
         for r in reasons
     )
+
+
+def evaluate_snap_exception(cfg: Dict[str, Any], metrics: Dict[str, Any],
+                            donor_state: Dict[str, Any], peak_rf2_kN: float,
+                            reasons: Sequence[str]) -> Dict[str, Any]:
+    """Opt-in documented snap exception (default disabled).
+
+    Applies only when the sole breach is a Step-1 hold continuity jump AND all
+    strict physics/integrity guards hold:
+      - RF2 below 40% of peak at both hold end and cycle end,
+      - healing count d == 0 and h == 0,
+      - |E_fr hold-end jump| <= 10%,
+      - RF2 falling (hold-end and cycle-end below donor RF2).
+    """
+    sc = cfg.get("cycle", {}).get("snap_exception") or {}
+    out: Dict[str, Any] = {"enabled": bool(sc.get("enabled", False)), "eligible": False,
+                           "criteria": {}, "reasons": []}
+    if not out["enabled"]:
+        return out
+    if not reasons or not all(
+        str(r).startswith(("RF2_HOLD_JUMP_", "E_EL_HOLD_JUMP_")) for r in reasons
+    ):
+        out["reasons"].append("BREACH_NOT_HOLD_JUMP_ONLY")
+        return out
+    thr = float(sc.get("rf2_below_pct_of_peak", 40.0))
+    max_efr = float(sc.get("max_abs_e_fr_hold_jump_pct", 10.0))
+    d_heal = int(metrics.get("d_healing_count") or 0)
+    h_heal = int(metrics.get("h_healing_count") or 0)
+    donor_rf2 = _clean_float((donor_state or {}).get("rf2_kN"))
+    hold_rf2 = _clean_float(metrics.get("rf2_hold_end_kN"))
+    end_rf2 = _clean_float(metrics.get("rf2_end_kN"))
+    e_fr_jump = _clean_float(metrics.get("e_fr_hold_end_jump_pct"))
+    crit = {
+        "rf2_hold_end_pct_peak": (100.0 * hold_rf2 / peak_rf2_kN) if (hold_rf2 is not None and peak_rf2_kN > 0) else None,
+        "rf2_end_pct_peak": (100.0 * end_rf2 / peak_rf2_kN) if (end_rf2 is not None and peak_rf2_kN > 0) else None,
+        "rf2_below_threshold_pct": thr,
+        "d_healing_count": d_heal, "h_healing_count": h_heal,
+        "e_fr_hold_end_jump_pct": e_fr_jump, "max_abs_e_fr_pct": max_efr,
+        "donor_rf2_kN": donor_rf2, "hold_end_rf2_kN": hold_rf2, "end_rf2_kN": end_rf2,
+        "rf2_falling": bool(donor_rf2 is not None and hold_rf2 is not None and end_rf2 is not None
+                            and hold_rf2 < donor_rf2 and end_rf2 < hold_rf2),
+    }
+    out["criteria"] = crit
+    if d_heal != 0 or h_heal != 0:
+        out["reasons"].append("HEALING_NONZERO")
+    if e_fr_jump is None or abs(e_fr_jump) > max_efr:
+        out["reasons"].append("E_FR_JUMP_EXCEEDS_LIMIT")
+    if not crit["rf2_falling"]:
+        out["reasons"].append("RF2_NOT_FALLING")
+    if crit["rf2_hold_end_pct_peak"] is None or crit["rf2_end_pct_peak"] is None:
+        out["reasons"].append("MISSING_RF2_FRACTION")
+    elif max(crit["rf2_hold_end_pct_peak"], crit["rf2_end_pct_peak"]) >= thr:
+        out["reasons"].append("RF2_NOT_BELOW_THRESHOLD")
+    out["eligible"] = not out["reasons"]
+    return out
 
 
 def is_invariant_healing_breach(
@@ -900,6 +956,7 @@ class AutonomousDriver:
         self.attempt_index = 1
         self.halving_level = 0
         self.current_advance_mm = float(cfg["cycle"]["u2_advance_mm"])
+        self.late_stage_active = False
         self.rejected_streak_in_cycle = 0
         self.peak_rf2_kN = 0.0
         self.in_progress: Optional[Dict[str, Any]] = None
@@ -963,6 +1020,7 @@ class AutonomousDriver:
             "attempt_index": self.attempt_index,
             "halving_level": self.halving_level,
             "current_advance_mm": self.current_advance_mm,
+            "late_stage_active": bool(self.late_stage_active),
             "rejected_streak_in_cycle": self.rejected_streak_in_cycle,
             "donor": self.donor,
             "base_donor": self.base_donor,
@@ -999,6 +1057,7 @@ class AutonomousDriver:
         self.attempt_index = int(cp["attempt_index"])
         self.halving_level = int(cp["halving_level"])
         self.current_advance_mm = float(cp["current_advance_mm"])
+        self.late_stage_active = bool(cp.get("late_stage_active", False))
         self.rejected_streak_in_cycle = int(cp["rejected_streak_in_cycle"])
         self.peak_rf2_kN = float(cp["peak_rf2_kN"])
         self.in_progress = cp.get("in_progress")
@@ -1335,6 +1394,9 @@ class AutonomousDriver:
             "rf2_end_kN": rf2_end,
             "e_el_end_kNmm": metrics.get("e_el_end_kNmm", metrics.get("e_elastic_kNmm")),
             "e_fr_end_kNmm": metrics.get("e_fr_end_kNmm", metrics.get("e_fracture_kNmm")),
+            "snap_exception_applied": bool(request.get("_snap_exception_applied", False)),
+            "snap_exception_reasons": list(request.get("_snap_exception_reasons", [])),
+            "late_stage_active": bool(request.get("late_stage_active", False)),
             "elems": metrics.get("elems", state.get("elems")),
             "q4": metrics.get("q4", state.get("q4")),
             "t3": metrics.get("t3", state.get("t3")),
@@ -1506,6 +1568,7 @@ class AutonomousDriver:
         target = float(self.donor["u2_mm"]) + adv
         suffix = "" if self.resume_epoch == 0 else f"_r{self.resume_epoch}"
         attempt_id = f"cycle{c:02d}_att{a:02d}_h{h}{suffix}"
+        late_cfg = (self.cfg.get("cycle") or {}).get("late_stage") or {}
         request = {
             "cycle": c, "attempt_index": a, "halving_level": h,
             "advance_mm": adv, "target_u2_mm": target,
@@ -1514,7 +1577,13 @@ class AutonomousDriver:
             "base_donor_state": dict(self.base_donor) if self.base_donor is not None else None,
             "resume_epoch": self.resume_epoch,
             "retry_of_attempt_id": None,
+            "late_stage_active": bool(self.late_stage_active),
         }
+        if self.late_stage_active and late_cfg.get("enabled", False):
+            request["step2_settle_frac"] = float(late_cfg.get("step2_settle_frac",
+                                                              (self.cfg.get("cycle") or {}).get("step2_settle_frac", 0.0)))
+            request["step2_num_increments"] = int(late_cfg.get("step2_num_increments",
+                                                                (self.cfg.get("cycle") or {}).get("step2_num_increments", 1)))
         if self.history:
             # lineage: link to previous rejected attempt in same cycle if any
             for r in reversed(self.history):
@@ -1553,6 +1622,25 @@ class AutonomousDriver:
         if decision["accepted"] and not pguard["passed"]:
             decision = {"accepted": False, "status": REJECTED_GATE_BREACH,
                         "reasons": list(pguard["reasons"])}
+        snap = evaluate_snap_exception(self.cfg, metrics, self.donor,
+                                       float(self.peak_rf2_kN), decision["reasons"])
+        snap_applied = False
+        if snap["enabled"]:
+            self.logger.event(
+                "snap_exception_evaluated", attempt_id=attempt_id,
+                eligible=snap["eligible"], criteria=snap["criteria"], reasons=snap["reasons"],
+            )
+        if (not decision["accepted"] and decision["status"] == REJECTED_GATE_BREACH
+                and snap.get("eligible")):
+            snap_applied = True
+            request["_snap_exception_applied"] = True
+            request["_snap_exception_reasons"] = list(decision["reasons"])
+            request["_snap_exception_criteria"] = snap["criteria"]
+            self.logger.event(
+                "snap_exception_applied", attempt_id=attempt_id, cycle=c,
+                original_reasons=list(decision["reasons"]), criteria=snap["criteria"],
+            )
+            decision = {"accepted": True, "status": "ACCEPTED_SNAP_EXCEPTION", "reasons": []}
         self.logger.event(
             "path_ahead_guard", attempt_id=attempt_id, enabled=pguard["enabled"],
             passed=pguard["passed"], tip_ahead_mm=pguard["tip_ahead_mm"],
@@ -1596,6 +1684,10 @@ class AutonomousDriver:
         if pguard["enabled"]:
             row["path_ahead_guard_passed"] = bool(pguard["passed"])
             row["path_ahead_mm"] = pguard["tip_ahead_mm"]
+        if snap_applied:
+            row["status"] = "ACCEPTED_SNAP_EXCEPTION"
+            row["snap_exception_applied"] = True
+            row["snap_exception_reasons"] = list(request.get("_snap_exception_reasons", []))
         self.in_progress = None
         if decision["accepted"]:
             new_state = result.get("state")
@@ -1633,13 +1725,33 @@ class AutonomousDriver:
                 self._save_checkpoint()
                 self.logger.event("stop_max_cycles", attempt_id=attempt_id, accepted_cycles=self.accepted_cycles)
                 return "stopped"
-            # advance to next cycle
+            # advance to next cycle (late-stage rule below RF2 threshold)
             self.current_cycle = c + 1
             self.attempt_index = 1
             self.halving_level = 0
-            self.current_advance_mm = float(self.cfg["cycle"]["u2_advance_mm"])
+            late_cfg = (self.cfg.get("cycle") or {}).get("late_stage") or {}
+            late_active = False
+            if late_cfg.get("enabled", False) and self.peak_rf2_kN > 0:
+                pct_peak = 100.0 * float(self.donor["rf2_kN"]) / self.peak_rf2_kN
+                if pct_peak < float(late_cfg.get("rf2_below_pct_of_peak", 50.0)):
+                    late_active = True
+            self.late_stage_active = bool(late_active)
+            if late_active:
+                self.current_advance_mm = float(late_cfg["u2_advance_mm"])
+            else:
+                self.current_advance_mm = float(self.cfg["cycle"]["u2_advance_mm"])
             self.rejected_streak_in_cycle = 0
             self._save_checkpoint()
+            if late_cfg.get("enabled", False):
+                self.logger.event(
+                    "late_stage_selection", attempt_id=attempt_id, cycle=c,
+                    donor_rf2_kN=self.donor.get("rf2_kN"), peak_rf2_kN=self.peak_rf2_kN,
+                    donor_rf2_pct_peak=round(100.0 * float(self.donor["rf2_kN"]) / self.peak_rf2_kN, 4) if self.peak_rf2_kN > 0 else None,
+                    late_stage_active=self.late_stage_active,
+                    next_advance_mm=self.current_advance_mm,
+                    next_step2_settle_frac=(late_cfg.get("step2_settle_frac") if late_active else None),
+                    next_step2_num_increments=(late_cfg.get("step2_num_increments") if late_active else None),
+                )
             return "accepted"
         # rejected -> rollback path
         self._set_peak_fields(row, accepted=False)

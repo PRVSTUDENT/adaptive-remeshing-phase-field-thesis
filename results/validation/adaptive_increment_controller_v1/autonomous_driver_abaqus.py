@@ -1971,11 +1971,18 @@ class AbaqusBackend:
         u2_target = u2_hold + float(request["advance_mm"])
         if not (u2_target > u2_hold):
             raise ValueError(f"target u2 {u2_target} must exceed hold u2 {u2_hold}")
-        n_incs = int(cfg["cycle"]["step2_num_increments"])
+        n_incs = int(request.get("step2_num_increments") or cfg["cycle"]["step2_num_increments"])
+        cfg_deck = cfg
+        cycle_eff = cfg["cycle"]
+        if request.get("step2_settle_frac") is not None:
+            cycle_eff = dict(cfg["cycle"])
+            cycle_eff["step2_settle_frac"] = float(request["step2_settle_frac"])
+            cfg_deck = dict(cfg)
+            cfg_deck["cycle"] = cycle_eff
         job = f"{str(cfg['solver'].get('job_prefix', 'AUTO'))}_{attempt_id.upper()}"
         deck_name = f"{job}.inp"
         deck_meta = write_cycle_deck(
-            adir, cfg, tr_state, job_base=job, deck_name=deck_name,
+            adir, cfg_deck, tr_state, job_base=job, deck_name=deck_name,
             u2_hold=u2_hold, u2_target=u2_target, step2_num_increments=n_incs,
             step1_line_search=bool(cfg["cycle"].get("step1_line_search", False)),
             step2_line_search=bool(cfg["cycle"].get("step2_line_search", False)),
@@ -2038,6 +2045,9 @@ class AbaqusBackend:
             "h_transfer_policy": str(
                 (tr_mech.get("transfer_diagnostics") or {}).get("h_transfer_policy", "donor_local_interpolation_cap")
             ),
+            "late_stage_active": bool(request.get("late_stage_active", False)),
+            "step2_num_increments": int(n_incs),
+            "step2_settle_frac": float(cycle_eff.get("step2_settle_frac", 0.0) or 0.0),
             "d_lb_floor": {
                 "enabled": True,
                 "raised_nodes": int(d_lb_floor_raised),
@@ -2276,6 +2286,7 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v10.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v11.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v12.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v13.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v8.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v9.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v10.json",

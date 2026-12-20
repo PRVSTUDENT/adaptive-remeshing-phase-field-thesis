@@ -465,6 +465,9 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             ("case1", "case1_v12.json", "P0_case1_singlejob_v20_pathahead_entryq",
              "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V20_MANIFEST.json", "AUTODRV_C1_BUNDLE.tar.gz",
              "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V20"),
+            ("case1", "case1_v13.json", "P0_case1_singlejob_v21_pathahead_entryq",
+             "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V21_MANIFEST.json", "AUTODRV_C1_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V21"),
         ]
         for case, cfg_name, pkg_dir, manifest_name, bundle, contract in cases:
             cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / cfg_name)
@@ -1086,6 +1089,59 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
         for n, (vlb, vub) in bounds.items():
             self.assertLessEqual(vlb, vub + 1e-12)
             self.assertGreaterEqual(vlb, dmap[n] - 1e-4, msg=f"node {n} lb floor")
+
+    def test_22_v21_late_stage_and_documented_snap_exception(self) -> None:
+        """V21: late-stage rule below 50% peak (smaller advance, 100 incs, settle 0.45);
+        snap exception eligible ONLY with hold-jump-only breach, RF<40% peak at hold end
+        and cycle end, healing 0, |E_fr jump|<=10%, falling RF."""
+        cfg = _load_cfg("case1_v13.json")
+        self.assertEqual(cfg["cycle"]["late_stage"]["u2_advance_mm"], 0.0000375)
+        self.assertEqual(cfg["cycle"]["late_stage"]["step2_num_increments"], 100)
+        self.assertEqual(cfg["cycle"]["late_stage"]["step2_settle_frac"], 0.45)
+        self.assertTrue(cfg["cycle"]["snap_exception"]["enabled"])
+        m = {
+            "d_healing_count": 0, "h_healing_count": 0,
+            "rf2_hold_end_kN": 0.2976, "rf2_end_kN": 0.090888552,
+            "e_fr_hold_end_jump_pct": 3.6614,
+        }
+        donor = {"rf2_kN": 0.32362511}
+        peak = 0.88753303
+        reasons = ["RF2_HOLD_JUMP_-8.0416PCT_OUTSIDE_PM5PCT"]
+        res = core.evaluate_snap_exception(cfg, m, donor, peak, reasons)
+        self.assertTrue(res["eligible"], res)
+        self.assertFalse(core.evaluate_snap_exception(cfg, dict(m, d_healing_count=1), donor, peak, reasons)["eligible"])
+        self.assertFalse(core.evaluate_snap_exception(cfg, dict(m, h_healing_count=1), donor, peak, reasons)["eligible"])
+        self.assertFalse(core.evaluate_snap_exception(cfg, dict(m, e_fr_hold_end_jump_pct=10.01), donor, peak, reasons)["eligible"])
+        self.assertFalse(core.evaluate_snap_exception(cfg, dict(m, rf2_hold_end_kN=0.40), donor, peak, reasons)["eligible"])
+        self.assertFalse(core.evaluate_snap_exception(cfg, dict(m, rf2_end_kN=0.31), donor, peak, reasons)["eligible"])
+        self.assertFalse(core.evaluate_snap_exception(cfg, m, donor, peak, ["DAMAGE_HEALING_COUNT_1"])["eligible"])
+        # backend applies per-request late-stage settle/increment overrides
+        st, meta = _synthetic_state(cfg, center=(0.56, 0.50), d_peak=0.80, width=0.03, u2_mm=0.00645)
+        meta = dict(meta); meta["causal_prefix_step"] = 2; meta["causal_prefix_inc"] = 80
+        backend = ab.AbaqusBackend(cfg, repo_root=REPO_ROOT)
+        aid = "cycle13_att01_h0"
+        backend._states[aid] = st; backend._metas[aid] = meta
+        summary = ab._state_summary_from_committed(
+            st, meta, attempt_id=aid, label="C13",
+            inp_rel=f"attempts/{aid}/AUTOC1_CYCLE13_ATT01_H0.inp", ev_rel=f"attempts/{aid}",
+            loader={"kind": "terminal", "inp_rel": "x", "ev_rel": "y", "step": 2,
+                    "inc": 80, "source_job_id": "synthetic", "attempt_id": aid})
+        req = {
+            "cycle": 14, "attempt_index": 1, "halving_level": 0,
+            "advance_mm": 0.0000375, "target_u2_mm": 0.0064875,
+            "attempt_id": "cycle14_att01_h0", "donor_state": summary,
+            "base_donor_state": summary, "late_stage_active": True,
+            "step2_settle_frac": 0.45, "step2_num_increments": 100,
+        }
+        td = tempfile.TemporaryDirectory(prefix="autodrv_v21_late_")
+        self.addCleanup(td.cleanup)
+        prep = backend.prepare_cycle_attempt(cfg, Path(td.name), req)
+        pm = prep["prep_meta"]
+        self.assertTrue(pm["late_stage_active"])
+        self.assertEqual(pm["step2_num_increments"], 100)
+        self.assertAlmostEqual(pm["step2_settle_frac"], 0.45, places=12)
+        deck = (prep["attempt_dir"] / prep["deck_name"]).read_text(encoding="utf-8")
+        self.assertIn("0.01, 1.0, 1.0e-10, 0.01", deck)  # Step-2 dt = 1/100
 
     @staticmethod
     def _load_mod(name: str, path: Path):
