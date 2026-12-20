@@ -1,0 +1,93 @@
+{
+  "schema": "C2_PA_CYCLE_ATTEMPT_FAILURE_V1",
+  "task_id": "CASE2_PATHAHEAD_RERUN_V1",
+  "cycle": 13,
+  "attempt": 1,
+  "label": "C13_ATTEMPT1_1430651_REJECTED",
+  "status": "REJECTED_GATE_BREACH",
+  "package": "P1_case2_pa_c13_u008472_entryq",
+  "job_base": "PK_C2_PA_C13_U008472",
+  "dc_pbs_job_id": "1430650.mmaster02",
+  "dc_exit_status": 0,
+  "dc_walltime": "00:00:35",
+  "dc_cput": "00:00:28",
+  "solve_pbs_job_id": "1430651.mmaster02",
+  "solve_exit_status": 0,
+  "solve_walltime": "00:51:34",
+  "solve_cput": "00:51:03",
+  "sta_completed_successfully": true,
+  "donor": {
+    "cycle": 12,
+    "step": 2,
+    "inc": 3,
+    "u2_mm": 0.008072,
+    "rf2_kN": 0.48291966,
+    "max_d": 1.0,
+    "tip_xy": [0.78774328155, 0.642560225],
+    "credit": "C12 accepted cutoff (C2_PA_C12_CYCLE_METRICS.json)"
+  },
+  "intended_advance": {"u2_adv_mm": 0.008472, "du2_mm": 0.0004, "n_inc": 40},
+  "receiver": {
+    "elems": 61075, "q4": 13154, "t3": 47921, "nodes": 37463, "hanging_ties": 0,
+    "hole_untouched": true, "min_node_r_mm": 0.0999999687183642,
+    "offline_single_pass_rf2_jump_pct": -1.9281052499032765
+  },
+  "hold": {
+    "threshold_pct": 5.0,
+    "donor_rf2_kN": 0.48291966,
+    "inc1": {"step": 1, "inc": 1, "u2_mm": 0.008072, "rf2_kN": 0.47827365, "e_elastic_kNmm": 0.001913908027948914, "e_fracture_kNmm": 0.0007862902289821967},
+    "end": {"step": 1, "inc": 10, "u2_mm": 0.008072, "rf2_kN": 0.43699377, "e_elastic_kNmm": 0.001748080724602405, "e_fracture_kNmm": 0.0008871566771885178},
+    "rf2_transfer_inc1_jump_pct": -0.9621,
+    "rf2_hold_end_jump_pct": -9.51,
+    "e_el_hold_end_jump_pct": -9.5561,
+    "e_fr_hold_end_jump_pct": 14.5106,
+    "healing_d_count": 0,
+    "healing_h_count": 0,
+    "min_dd": -4.656612873077393e-10,
+    "min_dh": 0.0,
+    "rollback_gate_breach": true,
+    "rollback_gate_criteria": "|hold-end RF2 jump| <= 5% AND healing d/h == 0"
+  },
+  "hard_gate": {
+    "n_frames_audited": 50,
+    "hold_trigger_frame_count": 3,
+    "advance_trigger_frame_count": 40,
+    "first_trigger_frame": {
+      "step": 1, "inc": 8, "u2_mm": 0.008072,
+      "boundary_trigger": false, "lookahead_h_trigger": true, "annulus_trigger": false,
+      "tip_xy": [0.80648, 0.6411512], "tip_to_coarse_edge_mm": 0.0268072,
+      "max_h_over_l0_lookahead_intact": 0.57473
+    },
+    "cutoff_frame": {"step": 1, "inc": 8, "u2_mm": 0.008072, "rf2_kN": 0.44600021, "tip_xy": [0.80648, 0.6411512]},
+    "cutoff_reason": "first_hard_gate_trigger_frame_still_inside_refined_zone",
+    "accepted_chain_frames": 8,
+    "held_out_tail_frames": 42,
+    "accepted_chain_min_tip_to_coarse_edge_mm": 0.0268072,
+    "accepted_chain_max_h_over_l0_lookahead_intact": 0.57473,
+    "accepted_chain_max_h_over_l0_within_hard_gate": false,
+    "refined_zone_always_inside_for_accepted_chain": true
+  },
+  "tip_trajectory": {
+    "donor_xy": [0.7877433, 0.6425602],
+    "hold_inc8_xy": [0.80648, 0.6411512],
+    "step2_end_xy": [0.9043785, 0.6383278],
+    "n_nodes_ge_0.5_step2_end": 2602
+  },
+  "advance_tail": {
+    "u2_end_mm": 0.008472,
+    "rf2_end_kN": 0.27635918,
+    "e_elastic_end_kNmm": 0.0011537314929642372,
+    "e_fracture_end_kNmm": 0.0013384249373669824
+  },
+  "interpretation": "Fixed-load hold re-equilibration on the refined 61,075-el receiver (donor C12 cutoff S2 Inc3) shows genuine further crack extension at constant u2: tip advances (0.78774,0.64256)->(0.80648,0.64115) by Step-1 Inc8 and E_fr rises +14.5% while RF2 drops -9.51% (inc1 -0.96% intra-gate, breach accumulates during hold). Healing 0/0; sta complete; 0 cutbacks; exit 0. Classified as a fixed-load snap-forward / equilibrium-branch shift revealed by the refined mesh (not healing, not non-convergence); treated as REJECTED_GATE_BREACH per rollback-on-gate-breach protocol; rolled back to accepted C12 state (donor S2 Inc3). All evidence preserved; no duplicate job submitted.",
+  "retry_lineage": {
+    "rollback_to_cycle": 12,
+    "rollback_state": {"step": 2, "inc": 3, "u2_mm": 0.008072, "rf2_kN": 0.48291966},
+    "prescribed_next": "halved load advance du2 +0.0002 (20 inc) -> u2 0.008272 from C12 accepted cutoff",
+    "note": "Hold is fixed-load at donor u2 and independent of the Step-2 advance; receiver mesh/transfer identical (61,075 el), so a halved-advance retry is expected to reproduce the same hold breach. No retry submitted pending Muse decision (HND-C22R-ADAPTINC-C2PA-C13-20261220-049).",
+    "attempts": [
+      {"attempt": 1, "du2_mm": 0.0004, "n_inc": 40, "pbs": "1430651.mmaster02", "hold_rf2_pct": -9.51, "status": "REJECTED_GATE_BREACH"}
+    ]
+  },
+  "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free subagents stealth/crux-alpha:free (free-explorer), stealth/glyph-cluster:free (free-auditor)"
+}
