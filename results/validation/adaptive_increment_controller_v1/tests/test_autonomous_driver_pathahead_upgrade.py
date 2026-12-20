@@ -447,6 +447,9 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             ("case3", "case3_v4.json", "P3_case3_singlejob_v7_mediumq64_entryq",
              "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V7_MQ64_MANIFEST.json", "AUTODRV_C3_BUNDLE.tar.gz",
              "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V7_MQ64"),
+            ("case1", "case1_v9.json", "P0_case1_singlejob_v17_pathahead_entryq",
+             "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V17_MANIFEST.json", "AUTODRV_C1_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V17"),
         ]
         for case, cfg_name, pkg_dir, manifest_name, bundle, contract in cases:
             cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / cfg_name)
@@ -894,6 +897,15 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
         self.assertEqual(cfg["cycle"]["refinement"]["red_green"]["allowed_max_level"], 4)
         self.assertEqual(cfg["cycle"]["refinement"]["red_green"]["max_refinement_iterations"], 5)
         self.assertEqual(cfg["solver"]["memory_gb"], 64)
+
+    def test_18_v17_case1_halved_advance_and_stronger_settle(self) -> None:
+        """V17 Case 1 regression: case1_v9 halves u2_advance to 0.000075 and strengthens
+        settle plateau to 0.40 over 80 increments with early-stop kept."""
+        cfg = _load_cfg("case1_v9.json")
+        self.assertAlmostEqual(cfg["cycle"]["u2_advance_mm"], 0.000075, places=12)
+        self.assertEqual(int(cfg["cycle"]["step2_num_increments"]), 80)
+        self.assertAlmostEqual(cfg["cycle"]["step2_settle_frac"], 0.40, places=12)
+        self.assertTrue(cfg["cycle"]["stop_on_invariant_hold_breach"])
 
     @staticmethod
     def _load_mod(name: str, path: Path):
