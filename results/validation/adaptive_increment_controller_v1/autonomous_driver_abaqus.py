@@ -1908,7 +1908,7 @@ class AbaqusBackend:
 
         tr_state, tr_mech = cgr.transfer_donor_state_to_conforming_mesh(
             donor_st, ref_out, slit_y=sy, slit_a0=sa, l0_mm=float(cfg["l0_mm"]),
-            max_preserving=True)
+            max_preserving=False)
         tr_state.remesh_cycle = cycle
         tr_state.u_ext_mm = float(donor_st.u_ext_mm)
         if len(tr_state.mesh.hanging_ties) != 0:
@@ -2034,6 +2034,10 @@ class AbaqusBackend:
                 "rule": "transferred d or d_lb >= 1-tol pinned as Dirichlet DOF3=1",
             },
             "transfer_max_preserving": bool(tr_mech.get("transfer_max_preserving", False)),
+            "transfer_d_policy": "plain_donor_interpolation",
+            "h_transfer_policy": str(
+                (tr_mech.get("transfer_diagnostics") or {}).get("h_transfer_policy", "donor_local_interpolation_cap")
+            ),
             "d_lb_floor": {
                 "enabled": True,
                 "raised_nodes": int(d_lb_floor_raised),
@@ -2275,6 +2279,7 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v9.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v10.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v11.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v12.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v2.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v3.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v4.json",

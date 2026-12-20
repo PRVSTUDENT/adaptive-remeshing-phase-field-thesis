@@ -459,6 +459,9 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             ("case3", "case3_v5.json", "P3_case3_singlejob_v8_mediumq64_entryq",
              "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V8_MQ64_MANIFEST.json", "AUTODRV_C3_BUNDLE.tar.gz",
              "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V8_MQ64"),
+            ("case4", "case4_v12.json", "P2_case4_singlejob_v20_pathahead_entryq",
+             "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V20_MANIFEST.json", "AUTODRV_C4_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V20"),
         ]
         for case, cfg_name, pkg_dir, manifest_name, bundle, contract in cases:
             cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / cfg_name)
@@ -958,7 +961,9 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
         self.addCleanup(td.cleanup)
         prep = backend.prepare_cycle_attempt(cfg, Path(td.name), req)
         pm = prep["prep_meta"]
-        self.assertTrue(pm["transfer_max_preserving"])
+        self.assertFalse(pm["transfer_max_preserving"])
+        self.assertEqual(pm["transfer_d_policy"], "plain_donor_interpolation")
+        self.assertEqual(pm["h_transfer_policy"], "donor_local_interpolation_cap")
         self.assertTrue(pm["d_lb_floor"]["enabled"])
         self.assertGreaterEqual(int(pm["d_lb_floor"]["raised_nodes"]), 0)
         ob = (prep["attempt_dir"] / "cb_obstacle_v1.txt").read_text(encoding="ascii")
@@ -1012,9 +1017,10 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             frac = ln.split(",")[3].strip().split(".")[1]
             self.assertGreaterEqual(len(frac), 9, msg=ln)
 
-    def test_21_v19_d_only_max_preserving_nodal_floor(self) -> None:
-        """V19: max-preserving is kept ONLY for nodal d (d_lb floor from donor d);
-        receiver nodal d is raised to host-node max d and d_lb >= d, so healing is
+    def test_21_v20_plain_d_interpolation_with_d_lb_floor(self) -> None:
+        """V20: prepare uses plain donor d interpolation (NOT host-node max d),
+        H donor local interpolation cap, and d_lb := max(d_lb, d_transferred) floor;
+        plain interpolation preserves donor weighted d while floor makes healing
         impossible for d by construction."""
         import isolated_case2_integrated_multicycle_pilot as pilot
         nodes = {1: (0.0, 0.0), 2: (1.0, 0.0), 3: (1.0, 1.0), 4: (0.0, 1.0)}
@@ -1034,16 +1040,49 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             mm, dst_nodes, dst_quads, {}, u_src, d_src, lb_src,
             slit_y=-10.0, slit_a0=-10.0, bin_size=1.0, max_preserving=False,
         )
-        _, d_mp, lb_mp = pilot._interpolate_nodal_state_nonmatching(
-            mm, dst_nodes, dst_quads, {}, u_src, d_src, lb_src,
-            slit_y=-10.0, slit_a0=-10.0, bin_size=1.0, max_preserving=True,
-        )
         host_max_d = max(d_src.values())
         for nid in dst_nodes:
-            self.assertGreaterEqual(d_mp[nid], host_max_d - 1e-12)
-            self.assertGreaterEqual(d_mp[nid], d_plain[nid] - 1e-12)
-            self.assertGreaterEqual(lb_mp[nid], d_mp[nid] - 1e-12)
-            self.assertGreaterEqual(lb_mp[nid], lb_plain[nid] - 1e-12)
+            self.assertLess(d_plain[nid], host_max_d - 1e-6)
+            self.assertLessEqual(lb_plain[nid], d_plain[nid] + 1e-12)
+        cfg = _load_cfg("case4_v11.json")
+        st, meta = _synthetic_state(cfg, center=(0.56, 0.50), d_peak=0.80, width=0.03,
+                                    u2_mm=0.00645)
+        meta = dict(meta)
+        meta["causal_prefix_step"] = 2
+        meta["causal_prefix_inc"] = 80
+        backend = ab.AbaqusBackend(cfg, repo_root=REPO_ROOT)
+        aid = "cycle07_att01_h0"
+        backend._states[aid] = st
+        backend._metas[aid] = meta
+        summary = ab._state_summary_from_committed(
+            st, meta, attempt_id=aid, label="C07",
+            inp_rel=f"attempts/{aid}/AUTOC4_CYCLE07_ATT01_H0.inp",
+            ev_rel=f"attempts/{aid}",
+            loader={"kind": "terminal", "inp_rel": "x", "ev_rel": "y", "step": 2,
+                    "inc": 80, "source_job_id": "synthetic", "attempt_id": aid})
+        req = {
+            "cycle": 8, "attempt_index": 1, "halving_level": 0,
+            "advance_mm": 0.0001, "target_u2_mm": 0.00655,
+            "attempt_id": "cycle08_att01_h0",
+            "donor_state": summary, "base_donor_state": summary,
+        }
+        td = tempfile.TemporaryDirectory(prefix="autodrv_v20_plaind_")
+        self.addCleanup(td.cleanup)
+        prep = backend.prepare_cycle_attempt(cfg, Path(td.name), req)
+        pm = prep["prep_meta"]
+        self.assertFalse(pm["transfer_max_preserving"])
+        self.assertEqual(pm["transfer_d_policy"], "plain_donor_interpolation")
+        self.assertEqual(pm["h_transfer_policy"], "donor_local_interpolation_cap")
+        self.assertTrue(pm["d_lb_floor"]["enabled"])
+        snap = json.loads((prep["attempt_dir"] / "mesh_damage_snapshot.json").read_text(encoding="utf-8"))
+        dmap = {int(n): float(v) for n, v in snap["d_node"]}
+        ob = (prep["attempt_dir"] / "cb_obstacle_v1.txt").read_text(encoding="ascii")
+        lb_block = ob.split("BEGIND_LB\n", 1)[1].split("\nENDOFD_LB", 1)[0].splitlines()
+        bounds = {int(p[0]): (float(p[1]), float(p[2])) for p in
+                  (ln.split() for ln in lb_block if ln.strip())}
+        for n, (vlb, vub) in bounds.items():
+            self.assertLessEqual(vlb, vub + 1e-12)
+            self.assertGreaterEqual(vlb, dmap[n] - 1e-4, msg=f"node {n} lb floor")
 
     @staticmethod
     def _load_mod(name: str, path: Path):

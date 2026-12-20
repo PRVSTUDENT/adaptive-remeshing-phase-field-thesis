@@ -415,6 +415,45 @@ class TestTransferGapTg06PosmCandidate(unittest.TestCase):
         rec_integral = float(out["energy_and_consistency_accounting"]["h_integral_transferred"])
         self.assertLessEqual(abs(rec_integral - donor_integral) / donor_integral, 0.02)
 
+    def test_t10_v20_plain_d_transfer_efr_proxy_within_2pct_donor(self) -> None:
+        """V20: plain donor d interpolation (max_preserving=False) with H interpolation
+        cap transfers a nonmatching 2x2 submesh with E_fr proxy within 2% of donor."""
+        donor_mesh = {
+            "nodes": {1: (0.0, 0.0), 2: (1.0, 0.0), 3: (1.0, 1.0), 4: (0.0, 1.0)},
+            "quads": {1: [1, 2, 3, 4]},
+            "tris": {},
+        }
+        rec_nodes = {101: (0.0, 0.0), 102: (0.5, 0.0), 103: (1.0, 0.0),
+                     104: (1.0, 0.5), 105: (0.5, 0.5), 106: (0.0, 0.5),
+                     107: (0.0, 1.0), 108: (0.5, 1.0), 109: (1.0, 1.0)}
+        receiver_mesh = {
+            "nodes": rec_nodes,
+            "quads": {11: [101, 102, 105, 106], 12: [102, 103, 104, 105],
+                      13: [106, 105, 108, 107], 14: [105, 104, 109, 108]},
+            "tris": {},
+        }
+        u_donor = {n: (0.0, 0.0) for n in donor_mesh["nodes"]}
+        d_donor = {n: 0.25 for n in donor_mesh["nodes"]}
+        h_donor = {(1, 1): 0.40, (1, 2): 0.44, (1, 3): 0.46, (1, 4): 0.42}
+        u_rec = {n: (0.0, 0.0) for n in rec_nodes}
+        d_rec = {n: 0.25 for n in rec_nodes}
+        out = cand.transfer_and_project_receiver_state(
+            donor_mesh=donor_mesh, donor_history_dict=h_donor,
+            receiver_mesh=receiver_mesh, receiver_u_nodal=u_rec,
+            receiver_d_nodal=d_rec, slit_y=-10.0, slit_a0=-10.0, bin_size=0.5,
+            bypass_same_mesh_shortcut=True, max_preserving=False,
+        )
+        mech_donor = cand.compute_receiver_gp_mechanics_and_energies(
+            receiver_mesh=donor_mesh, u_nodal=u_donor, d_nodal=d_donor,
+        )
+        donor_efr = float(mech_donor["fracture_energy_at2"])
+        rec_efr = float(out["energy_and_consistency_accounting"]["fracture_energy_at2"])
+        self.assertGreater(donor_efr, 0.0)
+        self.assertLessEqual(abs(rec_efr - donor_efr) / donor_efr, 0.02)
+        self.assertEqual(out["transfer_diagnostics"]["h_transfer_policy"],
+                         "donor_local_interpolation_cap")
+        self.assertFalse(out["transfer_diagnostics"]["max_preserving"])
+
     def test_t8_isolated_candidate_preserves_frozen_uel_and_scope(self) -> None:
         """T8: Confirms frozen EXP_V5_R1 Fortran source hash is intact and candidate scope is isolated."""
         uel_path = (

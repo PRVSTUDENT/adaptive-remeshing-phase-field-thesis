@@ -1,0 +1,39 @@
+#!/bin/bash
+#PBS -N PK_AUTODRV_C4_SINGLEJOB_EQ_V20
+#PBS -l select=1:ncpus=1:mem=16gb
+#PBS -l walltime=12:00:00
+#PBS -q entryq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratchtemp/pr21vyci/runs/mode1_autodrv_c4_singlejob_v20_pathahead_entryq/submit_PK_AUTODRV_C4_SINGLEJOB_EQ_V20.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+# Generated OFFLINE by autonomous_driver_v1.emit_pbs_template; NOT submitted/registered.
+# The staged BUNDLE_ROOT must preserve repository-relative paths (bundle_source_manifest lists
+# every source/UEL/coarse-deck file); RUN_DIR must contain job_notifications.sh.
+set -euo pipefail
+RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_autodrv_c4_singlejob_v20_pathahead_entryq"
+BUNDLE_ROOT="$RUN_DIR/bundle"
+cd "${RUN_DIR}"
+if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
+export JOB_NAME="PK_AUTODRV_C4_SINGLEJOB_EQ_V20"
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+source "${RUN_DIR}/job_notifications.sh"
+notification_load_config
+notification_install_terminal_trap
+notify_start
+if ! type module >/dev/null 2>&1; then
+    source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
+fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+module load python/gcc/11.4.0/3.11.7
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+command -v ifort
+command -v abaqus
+mkdir -p "${RUN_DIR}/bundle"
+tar -xzf "${RUN_DIR}/AUTODRV_C4_BUNDLE.tar.gz" -C "${RUN_DIR}/bundle"
+python3 "${BUNDLE_ROOT}/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py" run --mode real --repo-root "${BUNDLE_ROOT}" --config "${BUNDLE_ROOT}/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v12.json" --run-dir "${RUN_DIR}" --resume
+echo "PK_AUTODRV_C4_SINGLEJOB_EQ_V20_FINISHED"

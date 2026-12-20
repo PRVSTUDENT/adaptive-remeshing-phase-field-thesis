@@ -1,0 +1,67 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-AUTODRV-C4V19R1-TERM-20261220-001",
+
+  "task_id": "AUTODRV_C4_V19R1_TERMINAL_20261220",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "decision": "REJECT",
+
+  "action": "CONTINUE",
+
+  "review_summary": "V19R1 still -5.91% E_fr +104%; d max-preserving is cause. V20 proposal correct.",
+
+  "evidence": ["1430736", "209d59f8"],
+
+  "gaps": ["severance"],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Implement V20 exactly proposed: plain donor d interpolation, d_lb=max(d_lb,d_transferred), H interpolation cap, settle/small advance. E_fr proxy test, submit C4 V20 + monitor C1 V19R1 1430737/C3 1430711, loop until severed+Muse confirms, checkpoint 00:35 not earlier, master OPEN.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "method_c_complex_models_sequential",
+
+    "numerical_uncertainty": "V20 transfer untested",
+
+    "expected_numerical_result": "Severance RF2<=5% peak",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING",
+
+    "causal_evidence": {
+
+      "donor_sha256": "209d59f853e0871230213103dfb42b8ed98e46d6",
+
+      "donor_step": "C4 V19R1 c1 rejected",
+
+      "indicator_frame_range": "pending V20",
+
+      "held_out_later_solution": "pending",
+
+      "uses_future_frames": false,
+
+      "remesh_time": 1.0,
+
+      "maximum_indicator_time": 1.0
+
+    }
+
+  }
+
+}

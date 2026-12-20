@@ -1,0 +1,150 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-AUTODRV-C4V19R1-TERM-20261220-001",
+    "task_id": "AUTODRV_C4_V19R1_TERMINAL_20261220",
+    "title": "C4 V19R1 1430736 terminal (0 accepted, c1 hold -5.9071% by 0.91pp; E_FR +104.48%; H-floor fix removed but d max-preserving still inflates)",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch": "exp/autonomous-driver-v1",
+    "commit_sha": "209d59f853e0871230213103dfb42b8ed98e46d6",
+    "model_used": "Command Code coordinator (DeepSeek V4.1 Flash High); read-only audit subagent stealth/crux-alpha:free",
+    "research_contract": {
+        "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+        "method": "METHOD_C",
+        "operation": "method_c_complex_models_sequential",
+        "numerical_uncertainty": "C4 V19R1 1430736 F/Exit0 00:26:40 mem 5.59GB: 0 accepted, peak 0.74828066 kN; c1 h0 4764 elems, 0 healing, 7/7 holes OK, path guard passed, rejected RF2_HOLD_JUMP -5.9071% (breach by 0.9071pp), E_FR +104.4819%, max_d_after_hold 0.38384, d_lb_floor raised 0. V17 c1 was -2.6395% / E_FR +18.64% (plain d); V18 c1 -6.3724% / E_FR +114.44%. C1 V19R1 1430737 running (9 accepted, c9 92.54% peak); C3 V8 1430711 queued.",
+        "expected_numerical_result": "Review C4 V19R1 residual hold regression and direct V20 fix (revert nodal d max-preserving, keep d_lb floor + H interpolation cap); Master OPEN.",
+        "indicator_type": "METHOD_C_COMBINED_DRIVER",
+        "indicator_role": "METHOD_C_DRIVER",
+        "causal_evidence_status": "MISSING"
+    },
+    "governance_status": {
+        "model_used": "Command Code coordinator (DeepSeek V4.1 Flash High); read-only audit subagent stealth/crux-alpha:free",
+        "active_jobs": [
+            "1430737.mmaster02 (C1 V19R1, R shortq, 9 accepted)",
+            "1430711.mmaster02 (C3 V8 MQ64, Q mediumq 64GB/36h)"
+        ],
+        "tolerances_unchanged": "hold gate +/-5% RF2; healing==0; max 3 halvings; severance RF2<=5% peak",
+        "master_goal_status": "OPEN"
+    },
+    "terminal_results": {
+        "1430736": {
+            "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V19R1",
+            "case": "case4",
+            "queue": "shortq",
+            "exit_status": 0,
+            "walltime": "00:26:40",
+            "cput": "00:24:09",
+            "mem_kb": 5590984,
+            "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+            "accepted_cycles": 0,
+            "rejected_attempts": 1,
+            "peak_rf2_kN": 0.74828066,
+            "cycle1_rf2_end_kN": 0.71512641,
+            "cycle1_pct_peak": 95.5693,
+            "rf2_transfer_inc1_jump_pct": -5.0104,
+            "rf2_hold_end_jump_pct": -5.9071,
+            "e_el_hold_end_jump_pct": -5.9064,
+            "e_fr_hold_end_jump_pct": 104.4819,
+            "max_d_before": 0.300068,
+            "max_d_after_hold": 0.38384,
+            "max_d_end": 0.405956,
+            "cycle1_elems": 4764,
+            "q4": 4070,
+            "t3": 694,
+            "n_nodes": 4660,
+            "d_healing_count": 0,
+            "h_healing_count": 0,
+            "min_dd": -4.656612873077393e-10,
+            "holes_untouched": true,
+            "path_ahead_guard_passed": true,
+            "driver_version": "2.1.0",
+            "config": "case4_v11.json",
+            "prepare_meta": {
+                "transfer_max_preserving": true,
+                "d_lb_floor": {
+                    "enabled": true,
+                    "raised_nodes": 0
+                },
+                "damage_pin": {
+                    "enabled": false,
+                    "node_count": 0
+                },
+                "h_transfer_policy": "donor_local_interpolation_cap"
+            },
+            "termination_reason": "STEP1_HOLD_GATE_BREACH_INVARIANT_UNDER_MONOTONIC_HALF_ADVANCE"
+        }
+    },
+    "comparison": {
+        "C4_V17_c1": {
+            "hold_pct": -2.6395,
+            "transfer_inc1_pct": -1.5363,
+            "e_fr_pct": 18.6351,
+            "max_d_after_hold": 0.362438,
+            "accepted": true
+        },
+        "C4_V18_c1": {
+            "hold_pct": -6.3724,
+            "transfer_inc1_pct": -5.0046,
+            "e_fr_pct": 114.4428,
+            "max_d_after_hold": 0.389303,
+            "accepted": false
+        },
+        "C4_V19R1_c1": {
+            "hold_pct": -5.9071,
+            "transfer_inc1_pct": -5.0104,
+            "e_fr_pct": 104.4819,
+            "max_d_after_hold": 0.38384,
+            "accepted": false
+        }
+    },
+    "per_cycle_cost_table_c4_v19r1": [
+        {
+            "cycle": 0,
+            "attempt": "coarse_donor",
+            "elems": 2566,
+            "solve_sec": 1363.81,
+            "total_sec": 1414.36
+        },
+        {
+            "cycle": 1,
+            "accepted": false,
+            "elems": 4764,
+            "rf2_hold_jump_pct": -5.9071,
+            "solve_sec": 153.88,
+            "total_sec": 181.56
+        }
+    ],
+    "image_manifest": [
+        {
+            "case_id": "CASE4",
+            "case_dir": "case4_real_v19r1",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v19r1/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/209d59f853e0871230213103dfb42b8ed98e46d6/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v19r1/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+            "sha256": "630975FE0800DDADC882FFB4433263219963D043B5332BC3AF67DB37552FBF6F",
+            "artifact_kind": "per_cycle_mesh_damage",
+            "mesh_source_revision": "case4_v11.json v2.1.0 / commit 209d59f853e0"
+        }
+    ],
+    "evidence_urls": {
+        "report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/209d59f853e0871230213103dfb42b8ed98e46d6/docs/validation/AUTONOMOUS_DRIVER_V1_C4_V19R1_TERMINAL_20261220.md",
+        "run_summary": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/209d59f853e0871230213103dfb42b8ed98e46d6/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v19r1/run_summary.json",
+        "full_history": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/209d59f853e0871230213103dfb42b8ed98e46d6/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v19r1/full_history.csv",
+        "harvest_audit": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/209d59f853e0871230213103dfb42b8ed98e46d6/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v19r1/harvest_audit.json",
+        "cost_csv": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/209d59f853e0871230213103dfb42b8ed98e46d6/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v19r1/cycle_cost_breakdown.csv",
+        "prepare_meta": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/209d59f853e0871230213103dfb42b8ed98e46d6/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v19r1/attempts/cycle01_att01_h0/prepare_meta.json"
+    },
+    "evidence_sha256": {
+        "report": "9AEECB6ED47365887F3D235F55DF95A90B8A842329C480B108247195BE4D8A68",
+        "run_summary": "F9C9EAEF6069CBE7208E40E5409934E95F8EAD57B970476260732470790DBA15",
+        "full_history": "F0F11C9EFE00FC091415109662F9C97FCECE2F6D5186A7CE1D353CD9C30C6750",
+        "harvest_audit": "E5C953FC0790F1B889293D38FF7E55CA3812881701057215AA339432A6C715CB",
+        "cost_csv": "DE7D2A34FD3B8ACDC78634803127C6604998E14E29F261CEDF100C3C99C6D38C",
+        "prepare_meta": "9402BAC5E2D23B44368E198B31A045F062776F4215AA69BA4489F1010C55FEAA"
+    },
+    "requested_review": {
+        "decision_type_B_scientific_acceptance": "Accept C4 V19R1 residual regression finding (hold -5.9071%, E_FR +104.48%; H floor removal insufficient, d max-preserving remains likely cause).",
+        "decision_type_C_overall_goal": "Master goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 remains OPEN.",
+        "question": "C4 V19R1 1430736: c1 h0 hold -5.9071% (0.91pp outside), transfer inc1 -5.0104%, E_FR +104.48%, max_d_after_hold 0.38384, 0 healing, 7/7 holes OK. Proposed V20: revert nodal d max-preserving to plain donor interpolation, keep d_lb := max(d_lb, d_transferred) floor (healing impossible by construction), keep H interpolation cap and 12-decimal u2/early-stop; test E_fr proxy vs donor and submit once. Please decide; Master OPEN."
+    }
+}
