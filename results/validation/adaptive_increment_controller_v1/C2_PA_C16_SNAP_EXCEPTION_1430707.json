@@ -1,0 +1,93 @@
+{
+  "schema": "C2_PA_SNAP_EXCEPTION_V1",
+  "task_id": "CASE2_PATHAHEAD_RERUN_V1",
+  "cycle": 16,
+  "attempt": 1,
+  "label": "C16_SNAP_EXCEPTION_1430707",
+  "status": "ACCEPTED_SNAP_EVENT_GATE_EXCEPTION_4_FULL_SEVERANCE_OBSERVED",
+  "package": "P1_case2_pa_c16_u008672_entryq",
+  "job_base": "PK_C2_PA_C16_U008672",
+  "dc_pbs_job_id": "1430706.mmaster02",
+  "dc_exit_status": 0,
+  "solve_pbs_job_id": "1430707.mmaster02",
+  "solve_exit_status": 0,
+  "solve_walltime": "01:12:02",
+  "solve_cput": "01:11:22",
+  "sta_completed_successfully": true,
+  "donor": {
+    "cycle": 15,
+    "step": 1,
+    "inc": 10,
+    "role": "C15 post-snap hold-end (Muse 051 snap exception #3; standing snap-exception protocol)",
+    "u2_mm": 0.008072,
+    "rf2_kN": 0.35362714,
+    "e_elastic_kNmm": 0.0014134362699349866,
+    "e_fracture_kNmm": 0.001093380399722967,
+    "max_d": 1.0
+  },
+  "intended_advance": {"u2_adv_mm": 0.008672, "du2_mm": 0.0006, "n_inc": 60},
+  "receiver": {
+    "elems": 70113, "q4": 13313, "t3": 56800, "nodes": 42068, "hanging_ties": 0,
+    "hole_untouched": true, "min_node_r_mm": 0.0999999687183642,
+    "offline_single_pass_rf2_jump_pct": -2.20641455290586
+  },
+  "hold": {
+    "threshold_pct": 5.0,
+    "donor_rf2_kN": 0.35362714,
+    "inc1": {"step": 1, "inc": 1, "u2_mm": 0.008072, "rf2_kN": 0.34970404, "e_elastic_kNmm": 0.0013977061131931826, "e_fracture_kNmm": 0.0011031734757308781},
+    "end": {"step": 1, "inc": 10, "u2_mm": 0.008072, "rf2_kN": 0.31517041, "e_elastic_kNmm": 0.0012588150741936319, "e_fracture_kNmm": 0.0011900566258136592},
+    "rf2_transfer_inc1_jump_pct": -1.1094,
+    "rf2_hold_end_jump_pct": -10.8749,
+    "e_el_hold_end_jump_pct": -10.9394,
+    "e_fr_hold_end_jump_pct": 8.842,
+    "healing_d_count": 0,
+    "healing_h_count": 0,
+    "min_dd": 0.0,
+    "min_dh": 0.0,
+    "rollback_gate_breach": true,
+    "snap_exception_applied": "standing snap-exception protocol (Muse 051): healing 0/0, converged, E_fr rise, inc1 -1.1094% intra-gate"
+  },
+  "hard_gate": {
+    "n_frames_audited": 70,
+    "hold_trigger_frame_count": 2,
+    "advance_trigger_frame_count": 60,
+    "first_trigger_frame": {
+      "step": 1, "inc": 9, "u2_mm": 0.008072,
+      "boundary_trigger": false, "lookahead_h_trigger": true, "annulus_trigger": false,
+      "tip_xy": [0.87373497, 0.64021703], "tip_to_coarse_edge_mm": 0.0262639,
+      "max_h_over_l0_lookahead_intact": 0.80985
+    },
+    "cutoff_frame": {"step": 1, "inc": 9, "u2_mm": 0.008072, "rf2_kN": 0.3190371, "tip_xy": [0.87373497, 0.64021703]},
+    "cutoff_reason": "first_hard_gate_trigger_frame_still_inside_refined_zone",
+    "accepted_chain_frames": 9,
+    "held_out_tail_frames": 61,
+    "accepted_chain_min_tip_to_coarse_edge_mm": 0.0262639,
+    "accepted_chain_max_h_over_l0_lookahead_intact": 0.80985,
+    "accepted_chain_max_h_over_l0_within_hard_gate": false,
+    "refined_zone_always_inside_for_accepted_chain": true
+  },
+  "tip_trajectory": {
+    "hold_cutoff_xy": [0.873735, 0.640217],
+    "step2_end_xy": [1.0, 0.6700000167],
+    "n_nodes_ge_0.5_step2_end": 3616
+  },
+  "advance_tail": {
+    "u2_end_mm": 0.008672,
+    "rf2_end_kN": 0.00036236913,
+    "e_elastic_end_kNmm": 1.5661252645600653e-06,
+    "e_fracture_end_kNmm": 0.001870792924115331,
+    "max_d_end": 1.0
+  },
+  "severance": {
+    "full_severance_observed": true,
+    "criterion": "RF2 <= 5% of campaign peak (0.59529123 kN -> <= 0.02976456 kN)",
+    "rf2_end_kN": 0.00036236913,
+    "rf2_end_pct_of_peak": 0.0609,
+    "pct_of_normal_partial_peak_0p54471624kN": 0.0665,
+    "tip_xy_mm": [1.0, 0.6700000167],
+    "crack_reached_right_edge": true,
+    "caution": "RF2_end measured at advance end (S2 Inc60, u2=0.008672) after an accepted snap-exception hold; full severance confirmation requested from Muse (HND-C22R-ADAPTINC-C2PA-C16-20261220-052)."
+  },
+  "interpretation": "Fourth fixed-load snap-forward during hold (inc1 -1.1094% intra-gate, hold-end -10.8749%, E_fr +8.842%, healing 0/0, converged, exit 0, 0 cutbacks), documented and continued under Muse 051 standing snap-exception protocol. Advance then ran 60 increments to u2=0.008672 with crack traversing the remaining ligament to the right edge x=1.0: RF2_end=0.00036237 kN (0.0609% of campaign peak 0.59529123 kN; well below 5% severance threshold), tip (1.0,0.67), n_nodes_ge_0.5=3616. Case 2 path-ahead severance observed; awaiting Muse confirmation and then starting Cases 1+4 path-ahead simultaneously per owner queue.",
+  "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free subagents stealth/crux-alpha:free (free-explorer), stealth/glyph-cluster:free (free-auditor)"
+}

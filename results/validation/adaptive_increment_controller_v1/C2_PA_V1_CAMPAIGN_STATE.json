@@ -664,22 +664,65 @@
       "pbs_walltime": "00:48:05",
       "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_pa_c15_u008472_entryq/solve/PK_C2_PA_C15_U008472.inp",
       "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\c2_pa_v1_ev\\ev_1430703"
+    },
+    {
+      "cycle": 16,
+      "label": "C16_R0",
+      "pbs_job_id": "1430707.mmaster02",
+      "dc_pbs_job_id": "1430706.mmaster02",
+      "elems": 70113,
+      "q4": 13313,
+      "t3": 56800,
+      "u2_start_mm": 0.008072,
+      "u2_end_mm": 0.008672,
+      "cutoff_step": 1,
+      "cutoff_inc": 9,
+      "cutoff_u2_mm": 0.008072,
+      "cutoff_rf2_kN": 0.3190371,
+      "cutoff_max_d": 1.0,
+      "cutoff_tip_xy": [
+        0.873735,
+        0.640217
+      ],
+      "cutoff_tip_to_coarse_edge_mm": 0.0262639,
+      "cycle_peak_rf2_kN": 0.34970404,
+      "rf2_hold_end_jump_pct": -10.8749,
+      "e_el_hold_end_jump_pct": -10.9394,
+      "e_fr_hold_end_jump_pct": 8.842,
+      "healing_d": 0,
+      "healing_h": 0,
+      "rollback_gate_breach": true,
+      "gate_trigger_count": 62,
+      "accepted_chain_never_exits_refined_zone": true,
+      "refined_zone_always_inside_for_accepted_chain": true,
+      "refined_zone_h_gate_ok_accepted": false,
+      "tip_at_cutoff_xy": [
+        0.87373496965,
+        0.64021703229
+      ],
+      "tip_to_hole_rim_mm": 0.1239488,
+      "n_nodes_ge_0.5": 2766,
+      "sta_completed_successfully": true,
+      "exit_status": 0,
+      "pbs_walltime": "01:12:02",
+      "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_pa_c16_u008672_entryq/solve/PK_C2_PA_C16_U008672.inp",
+      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\c2_pa_v1_ev\\ev_1430707"
     }
   ],
   "peak_vs_normal_partial_pct": 9.285,
   "peak_vs_method_a_pct": -2.139,
   "latest_cutoff": {
-    "cycle": 15,
+    "cycle": 16,
     "step": 1,
     "inc": 9,
     "u2_mm": 0.008072,
-    "rf2_kN": 0.35755764,
+    "rf2_kN": 0.3190371,
     "max_d": 1.0,
     "tip_xy": [
-      0.853243,
-      0.638392
+      0.873735,
+      0.640217
     ],
-    "tip_to_coarse_edge_mm": 0.0269541,
+    "tip_to_coarse_edge_mm": 0.0262639,
     "gate_trigger_at_cutoff": true
   },
   "severed_5pct_of_peak": false,
@@ -749,6 +792,51 @@
       },
       "note": "Third fixed-load snap-forward accepted as evidenced snap exception #3. Standing protocol: same pattern (healing 0, converged, E_fr rise) documented and continued without stalling per cycle; C16 donor = C15 post-snap hold-end S1 Inc10 (u2=0.008072, RF2=0.35362714).",
       "authorization": "HND-C22R-ADAPTINC-C2PA-C15-20261220-051 APPROVE Option A (PAD 36 s); standing snap-exception protocol"
+    },
+    {
+      "cycle": 16,
+      "attempt": 1,
+      "label": "C16_SNAP_EXCEPTION_1430707",
+      "status": "ACCEPTED_SNAP_EVENT_GATE_EXCEPTION_STANDING_PROTOCOL",
+      "authorization": "Muse 051 standing snap-exception protocol (same pattern: healing 0, converged, E_fr rise -> document + continue)",
+      "hold_rf2_end_jump_pct": -10.8749,
+      "e_fr_hold_end_pct": 8.842,
+      "healing_d_h": [
+        0,
+        0
+      ],
+      "first_trigger": "S1 Inc9 u2=0.008072 lookahead h/l0=0.80985",
+      "donor_state": {
+        "step": 1,
+        "inc": 10,
+        "u2_mm": 0.008072,
+        "rf2_kN": 0.31517041
+      },
+      "note": "Fourth fixed-load snap-forward (inc1 -1.11%, hold-end -10.87%, E_fr +8.84%, healing 0/0, converged); accepted under standing protocol; advance ran to full severance."
     }
-  ]
+  ],
+  "severance_observed": {
+    "cycle": 16,
+    "label": "C16_R0",
+    "pbs_job_id": "1430707.mmaster02",
+    "status": "FULL_SEVERANCE_OBSERVED_PENDING_MUSE_CONFIRMATION",
+    "u2_end_mm": 0.008672,
+    "rf2_end_kN": 0.00036236913,
+    "rf2_end_pct_of_campaign_peak_0p59529123kN": 0.0609,
+    "severance_threshold_5pct_kN": 0.02976456,
+    "tip_xy_mm": [
+      1.0,
+      0.6700000167
+    ],
+    "n_nodes_ge_0.5": 3616,
+    "healing_d_h": [
+      0,
+      0
+    ],
+    "sta_completed_successfully": true,
+    "walltime": "01:12:02",
+    "cput": "01:11:22",
+    "note": "Advance end (S2 Inc60) after accepted snap-exception #4 hold; crack traversed remaining ligament to right edge x=1.0. Confirmation requested HND-C22R-ADAPTINC-C2PA-C16-20261220-052. Reference peaks: Normal partial 0.54471624 kN (+Method A 0.60830435 kN)."
+  },
+  "severed_5pct_of_peak_advance_end_observed": true
 }
