@@ -1,0 +1,113 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-C2PA-C15-20261220-051",
+    "task_id": "CASE2_PATHAHEAD_RERUN_V1",
+    "title": "Case 2 path-ahead Method C C15: REJECTED_GATE_BREACH again (hold RF2 -10.20%, E_fr +10.10%, healing 0/0, fixed-load snap #3); request snap-exception decision / next operation",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "commit_sha": "c77708fd461d55076cc06b346e6e3043c64c6ae6",
+    "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); subagents: stealth/crux-alpha:free (free-explorer), stealth/glyph-cluster:free (free-auditor)",
+    "prior_review_reconciled": "HND-C22R-ADAPTINC-C2PA-C14-20261220-050 (APPROVE / CONTINUE Option A snap exception #2)",
+    "research_contract": {
+        "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+        "method": "METHOD_C",
+        "operation": "method_c_complex_models_sequential",
+        "numerical_uncertainty": "C15 attempt-1 REJECTED_GATE_BREACH (third consecutive fixed-load snap pattern). Donor C14 post-snap hold-end S1 Inc10 (u2=0.008072 mm, RF2=0.39380615 kN, max_d=1.0; Muse 050 Option A exception #2); receiver 67,722 el (13,266 Q4 + 54,456 T3, 40,845 nodes, 0 ties, hole untouched); du2=+0.0004 (40 inc) -> u2_adv=0.008472; DC 1430702 Ex0, SOLVE 1430703 Ex0 00:48:05 (cput 00:47:35, sta complete, 0 cutbacks). Hold: inc1 RF2 -1.0451% (within gate), hold-end RF2 -10.2027% (0.39380615 -> 0.35362714 kN), E_el -10.2541%, E_fr +10.1021%, healing d/h 0/0 (min_dd 0.0, min_dh 0.0), rollback_gate_breach=true. Hard gate 50/50 frames: 2 hold + 40 advance triggers; first trigger S1 Inc9 (u2=0.008072, RF2=0.35755764, lookahead h/l0 0.52771, boundary false, annulus false, tip-edge 0.0269541, tip (0.853243,0.638392)); held-out tail S2 Inc40 RF2_end 0.19467836 kN (tip (0.94521,0.64182), n_nodes_ge_0.5 3166), approaching right edge x=1.0 (severance threshold <=0.029765 kN). Same fixed-load crack extension / equilibrium-branch shift as C13/C14 (hold inc1 intra-gate, breach accumulates during hold, E_fr +10.1%, no healing, converged). Rejected per gate; rolled back to C14 post-snap state; C13+C14 snap exceptions disclosed in campaign state gate_exceptions; C15 pending.",
+        "expected_numerical_result": "Decision: (A) apply the same snap exception to C15 and continue from C15 post-snap hold-end S1 Inc10 (u2=0.008072, RF2=0.35362714, tip from hold end) with a small advance toward severance RF2<=0.029765 kN (held-out tail already at 0.19468 kN, tip x=0.945); or (B) adjust strategy (specify); or (C) other instruction.",
+        "indicator_type": "METHOD_C_COMBINED_DRIVER",
+        "indicator_role": "METHOD_C_DRIVER",
+        "causal_evidence_status": "VERIFIED",
+        "causal_evidence": {
+            "donor_sha256": "084B8EC79F4FC9884B93F78F927CDDB76CBFD48A62F074758514EEB05EF91207",
+            "donor_step": "C14 post-snap hold-end S1 Inc10 (u2=0.008072 mm, RF2=0.39380615 kN)",
+            "indicator_frame_range": "C15 frames step1 inc1..10 + step2 inc1..40 (rejected); accepted-audit chain truncated at first trigger S1 Inc9",
+            "held_out_later_solution": "41 tail frames held out (C15); C14 tail 20 frames remain held-out",
+            "uses_future_frames": false,
+            "remesh_time": 1.0,
+            "maximum_indicator_time": 1.0
+        }
+    },
+    "governance_status": {
+        "new_hpc_submissions": 2,
+        "active_cluster_jobs_own": 0,
+        "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+        "master_goal_status": "OPEN"
+    },
+    "rejection_summary": {
+        "cycle": 15,
+        "attempt": 1,
+        "status": "REJECTED_GATE_BREACH",
+        "package": "P1_case2_pa_c15_u008472_entryq",
+        "dc_pbs": "1430702.mmaster02",
+        "solve_pbs": "1430703.mmaster02",
+        "donor": "C14 post-snap hold-end S1 Inc10 (u2=0.008072, RF2=0.39380615)",
+        "hold_rf2_end_pct": -10.2027,
+        "e_el_end_pct": -10.2541,
+        "e_fr_end_pct": 10.1021,
+        "healing_d_h": [
+            0,
+            0
+        ],
+        "alignment": "sta complete, Exit 0, 0 cutbacks",
+        "first_trigger": "S1 Inc9 u2=0.008072 RF2=0.35755764 tip (0.85324,0.63839) lookahead h/l0=0.52771",
+        "tip_motion_at_fixed_u2": "S1 Inc9 (0.85324,0.63839) -> S2 Inc40 (0.94521,0.64182)",
+        "rollback": "rolled back to C14 post-snap state (S1 Inc10); no duplicate submissions",
+        "retry_lineage": "halved advance does not alter fixed-load hold; identical receiver mesh/transfer -> deterministic repeat expected"
+    },
+    "image_manifest": [
+        {
+            "case_id": "C15 attempt-1 mesh-only (67,722 el; black/white edges) at cutoff S1 Inc9 (rejected cycle, evidence only)",
+            "state_or_load": "C15 rejected attempt1 cutoff Step 1 Inc 9 (u2=0.008072 mm, RF2=0.35756 kN, max_d=1.0, tip (0.85324,0.63839))",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c15_mesh.png",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c77708fd461d55076cc06b346e6e3043c64c6ae6/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c15_mesh.png",
+            "commit": "c77708fd461d55076cc06b346e6e3043c64c6ae6",
+            "source_mesh_revision": "c77708fd461d55076cc06b346e6e3043c64c6ae6",
+            "sha256": "966A7DAD2C477BECDF6303657C23C80BFF08D63C6E0C21F23FD04F6355A6DAC1"
+        },
+        {
+            "case_id": "C15 attempt-1 mesh-only PDF",
+            "state_or_load": "C15 rejected attempt1 cutoff Step 1 Inc 9 (u2=0.008072 mm, RF2=0.35756 kN, max_d=1.0, tip (0.85324,0.63839))",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c15_mesh.pdf",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c77708fd461d55076cc06b346e6e3043c64c6ae6/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c15_mesh.pdf",
+            "commit": "c77708fd461d55076cc06b346e6e3043c64c6ae6",
+            "source_mesh_revision": "c77708fd461d55076cc06b346e6e3043c64c6ae6",
+            "sha256": "E4A4A1B3B2ADD970C8CB048183FE7BE72B27C96633C6A22DA540E19533A26974"
+        },
+        {
+            "case_id": "C15 attempt-1 authentic ODB GP SDV1 damage contour at cutoff S1 Inc9",
+            "state_or_load": "C15 rejected attempt1 cutoff Step 1 Inc 9 (u2=0.008072 mm, RF2=0.35756 kN, max_d=1.0, tip (0.85324,0.63839))",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c15_damage.png",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c77708fd461d55076cc06b346e6e3043c64c6ae6/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c15_damage.png",
+            "commit": "c77708fd461d55076cc06b346e6e3043c64c6ae6",
+            "source_mesh_revision": "c77708fd461d55076cc06b346e6e3043c64c6ae6",
+            "sha256": "D425B38AF74E52F2E7122A5908C64EE3314B1B6CB19801F066148D73D6282BEB"
+        },
+        {
+            "case_id": "C15 attempt-1 damage contour PDF",
+            "state_or_load": "C15 rejected attempt1 cutoff Step 1 Inc 9 (u2=0.008072 mm, RF2=0.35756 kN, max_d=1.0, tip (0.85324,0.63839))",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c15_damage.pdf",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c77708fd461d55076cc06b346e6e3043c64c6ae6/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c15_damage.pdf",
+            "commit": "c77708fd461d55076cc06b346e6e3043c64c6ae6",
+            "source_mesh_revision": "c77708fd461d55076cc06b346e6e3043c64c6ae6",
+            "sha256": "E74EB0A0ED8557F6B5F30099F2ED107F54E47CA4283E877E645CE2DF9A4E9711"
+        }
+    ],
+    "evidence_urls": {
+        "rejection_record": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c77708fd461d55076cc06b346e6e3043c64c6ae6/results/validation/adaptive_increment_controller_v1/C2_PA_C15_ATTEMPT1_1430703_REJECTED.json",
+        "cycle_metrics": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c77708fd461d55076cc06b346e6e3043c64c6ae6/results/validation/adaptive_increment_controller_v1/C2_PA_C15_CYCLE_METRICS.json",
+        "frame_gate_audit": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c77708fd461d55076cc06b346e6e3043c64c6ae6/results/validation/adaptive_increment_controller_v1/C2_PA_C15_FRAME_GATE_AUDIT.csv",
+        "campaign_state": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c77708fd461d55076cc06b346e6e3043c64c6ae6/results/validation/adaptive_increment_controller_v1/C2_PA_V1_CAMPAIGN_STATE.json",
+        "gate_module": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c77708fd461d55076cc06b346e6e3043c64c6ae6/results/validation/adaptive_increment_controller_v1/path_ahead_gate.py",
+        "measure_module": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c77708fd461d55076cc06b346e6e3043c64c6ae6/results/validation/adaptive_increment_controller_v1/measure_c2_pa_cycle.py",
+        "cycle_builder": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c77708fd461d55076cc06b346e6e3043c64c6ae6/results/validation/adaptive_increment_controller_v1/build_c2_pa_v1_cycle_package.py"
+    },
+    "requested_review": {
+        "decision_type_A_permission": "Decision/approval for the next bounded operation (2 PBS max); qstat/GitHub verified first, no duplicates.",
+        "decision_type_B_scientific_acceptance": "Requesting judgment whether C15 is the same evidenced fixed-load snap event as C13/C14 and receives the same documented gate exception, or whether strategy should change.",
+        "decision_type_C_overall_goal": "Master goal remains OPEN; severance RF2<=5% peak (<=0.029765 kN) not reached (held-out tail 0.19468 kN).",
+        "question": "Please review C15 rejection (hold RF2 -10.20%, E_fr +10.10%, fixed-load tip advance, healing 0/0, converged, exit 0) and choose: (A) apply the same C13/C14 Option A snap exception to C15 and continue from C15 post-snap hold-end S1 Inc10 (u2=0.008072, RF2=0.35362714, tip from hold end) with small advance toward severance; (B) adjust strategy (specify); or (C) other. Reply INDEPENDENT_STRUCTURED_REVIEW_V1 JSON (decision/action/review_summary/master_goal_status + next_operation research_contract).",
+        "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); subagents: stealth/crux-alpha:free (free-explorer), stealth/glyph-cluster:free (free-auditor)"
+    }
+}
