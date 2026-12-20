@@ -445,6 +445,11 @@ def build_pathahead_receiver_mesh(profile: CaseProfile, donor_state, *,
                        "elems": len(quads) + len(tris), "q4": len(quads), "t3": len(tris), "nodes": len(nodes),
                        "lookahead_max_h_over_l0": round(max(in_la) / profile.l0_mm, 5) if in_la else None,
                        "lookahead_n_elems": len(in_la)})
+        try:
+            print(f"[mesh] pass {ip}: marked={len(marked)} -> elems={len(quads)+len(tris)} "
+                  f"(q4={len(quads)}, t3={len(tris)}, nodes={len(nodes)})", flush=True)
+        except Exception:
+            pass
 
     circles = detect_circles(profile, nodes, quads, tris)
     _verify_hole_set(profile, circles)
@@ -504,7 +509,9 @@ def run_offline_checks(profile: CaseProfile, donor_state, tr_state, *, include_c
     try:
         if hasattr(osh, "L0"):
             osh.L0 = profile.l0_mm
+        print("[offline] single-pass start", flush=True)
         sp_res = osh.RealMixedReeqBackend().solve_fixed_load_reequilibration(tr_state.clone())
+        print("[offline] single-pass done converged=", bool(sp_res.converged), flush=True)
         sp_heal = sum(1 for n in tr_state.mesh.nodes if sp_res.d_node[n] < tr_state.d_lb[n] - 1e-7)
 
         def _pct(new, old):
@@ -526,7 +533,9 @@ def run_offline_checks(profile: CaseProfile, donor_state, tr_state, *, include_c
             },
         }
         if include_coupled:
+            print("[offline] coupled start", flush=True)
             cp_res = osh.RealStaggeredCase1Backend().solve_fixed_load_reequilibration(tr_state.clone(), record_trace=True)
+            print("[offline] coupled done converged=", bool(cp_res.converged), flush=True)
             cp_heal = sum(1 for n in tr_state.mesh.nodes if cp_res.d_node[n] < tr_state.d_lb[n] - 1e-7)
             out["coupled"] = {
                 "converged": bool(cp_res.converged), "rf2_kN": float(cp_res.rf2_top_kN),

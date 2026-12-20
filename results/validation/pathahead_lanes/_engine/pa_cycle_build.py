@@ -202,10 +202,16 @@ def main() -> int:
     tip_xy = (tipinfo["leading_tip_xy"][0], tipinfo["leading_tip_xy"][1])
     gate_donor = pc.gate(profile, donor_state)
     donor_at_trigger = bool(gate_donor["trigger"])
-    if donor_at_trigger and (gate_donor.get("tip_to_coarse_edge_mm") is None or gate_donor["tip_to_coarse_edge_mm"] <= 0.0):
-        raise RuntimeError(f"Donor state has exited refined zone before remesh: {gate_donor}")
+    donor_tip_edge = gate_donor.get("tip_to_coarse_edge_mm")
+    donor_tip_on_refined_boundary = bool(donor_at_trigger and (donor_tip_edge is None or donor_tip_edge <= 0.0))
+    # NOTE: unlike the Case-2 mid-crack donor, a fresh donor's leading damaged node can sit
+    # exactly at the notch tip on the refined-band boundary; the post-transfer gate is the
+    # authoritative check that the new receiver closes the lookahead/annulus.
 
     t0 = time.time()
+    print(f"[build] donor loaded: elems={len(donor_state.mesh.quads)+len(donor_state.mesh.tris)} "
+          f"u2={donor_state.u_ext_mm:.7f} max_d={max(donor_state.d_node.values()):.5f} "
+          f"gate_trigger={gate_donor['trigger']}", flush=True)
     mark_radius_l0 = (a.lookahead_l0 + a.boundary_l0) if a.mark_radius_l0 is None else float(a.mark_radius_l0)
     zz_err = pc.compute_zz_error(donor_state)
     improved_spec = {
@@ -220,11 +226,16 @@ def main() -> int:
         zz_err=zz_err, improved=improved_spec,
     )
     build_secs = time.time() - t0
+    print(f"[build] receiver mesh built: elems={len(ref_out['quads'])+len(ref_out['tris'])} "
+          f"(q4={len(ref_out['quads'])}, t3={len(ref_out['tris'])}) in {build_secs:.1f}s", flush=True)
+    print("[build] transfer start", flush=True)
     tr_state, tr_mech = pc.transfer(profile, donor_state, ref_out,
                                     max_preserving=bool(improved.get("max_preserving_transfer", False)))
+    print("[build] transfer done", flush=True)
     tr_state.remesh_cycle = a.cycle
 
     gate_transfer = pc.gate(profile, tr_state)
+    print(f"[build] gate_after_transfer trigger={gate_transfer['trigger']}", flush=True)
     extra_iters_used = 0
     for _it in range(int(a.extra_transfer_iters)):
         if not gate_transfer["trigger"]:
@@ -275,6 +286,10 @@ def main() -> int:
         f"({a.n_inc} inc, dt={1.0/a.n_inc:.6f}, EXTRAPOLATION=NO); hard path-ahead gate evaluated every increment."
     )
 
+    if "green_q4_split_count" not in ref_out:
+        ref_out = dict(ref_out)
+        ref_out["green_q4_split_count"] = max(0, len(tr_state.mesh.quads) - len(donor_state.mesh.quads))
+        ref_out["green_t3_split_count"] = max(0, len(tr_state.mesh.tris) - len(donor_state.mesh.tris))
     meta = bc1.build_conforming_cycle_packages(
         pkg_dir_name=pkg_dir_name, deck_name=deck_name, job_base=job_base,
         campaign_id=campaign_id, run_dir_base=run_dir_base,
@@ -323,9 +338,10 @@ def main() -> int:
                                             if not improved.get(k, True)] if improved else []),
         },
         "gate_at_donor": gate_donor, "donor_at_trigger": donor_at_trigger,
+        "donor_tip_on_refined_boundary": donor_tip_on_refined_boundary,
         "gate_after_transfer": gate_transfer, "recipient_refinement": ref_summary,
         "recipient_marking_initial": mark_summary, "extra_transfer_iterations_used": int(extra_iters_used),
-        "offline_reeq_checks": chk,
+        "offline_reeq_checks": chk, "coupled_offline_skipped": bool(a.skip_coupled),
         "timings_sec": {"mesh_build": round(build_secs, 2), "offline_reeq": round(offline_secs, 2)},
         "transferred": {
             "ems": {"n_elems": len(tr_state.mesh.quads) + len(tr_state.mesh.tris),

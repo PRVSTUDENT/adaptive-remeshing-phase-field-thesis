@@ -128,12 +128,9 @@ def main() -> int:
         "deck": dc["deck_filename"],
         "trust_dc": dc["trust_const"], "trust_sv": sv["trust_const"],
         "ssh_dc": dc["ssh_guard_var"], "ssh_sv": sv["ssh_guard_var"],
-        "att_dc": "/".join([dc["attempt_id"].rsplit("-", 1)[0]]) + "_",
-        "att_sv": "/".join([sv["attempt_id"].rsplit("-", 1)[0]]) + "_",
+        "att_dc": dc["attempt_prefix"],
+        "att_sv": sv["attempt_prefix"],
     }
-    # attempt prefixes end with '_' and drop the numeric suffix
-    new["att_dc"] = dc["attempt_prefix"]
-    new["att_sv"] = sv["attempt_prefix"]
     pairs = build_mapping(new)
 
     # 1) guard wrapper
