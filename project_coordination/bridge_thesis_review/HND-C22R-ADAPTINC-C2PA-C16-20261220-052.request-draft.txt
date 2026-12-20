@@ -1,0 +1,150 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-C22R-ADAPTINC-C2PA-C16-20261220-052",
+    "task_id": "CASE2_PATHAHEAD_RERUN_V1",
+    "title": "Case 2 path-ahead Method C C16: snap exception #4 (standing protocol) + FULL SEVERANCE observed (RF2_end 0.000362 kN = 0.061% peak; tip x=1.0); confirmation requested + start Case 1 & Case 4 path-ahead",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "commit_sha": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+    "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); subagents: stealth/crux-alpha:free (free-explorer), stealth/glyph-cluster:free (free-auditor)",
+    "prior_review_reconciled": "HND-C22R-ADAPTINC-C2PA-C15-20261220-051 (APPROVE / CONTINUE snap exception #3 + standing snap-exception protocol)",
+    "research_contract": {
+        "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+        "method": "METHOD_C",
+        "operation": "method_c_complex_models_sequential",
+        "numerical_uncertainty": "C16 (P1_case2_pa_c16_u008672_entryq, PK_C2_PA_C16_U008672) from C15 post-snap hold-end S1 Inc10 (u2=0.008072 mm, RF2=0.35362714 kN, max_d=1.0); receiver 70,113 el (13,313 Q4 + 56,800 T3, 42,068 nodes, 0 ties, hole untouched); du2=+0.0006 (60 inc) -> u2_adv=0.008672; DC 1430706 Ex0, SOLVE 1430707 Ex0 walltime 01:12:02 (cput 01:11:22, sta complete, 0 cutbacks). Hold snap exception #4 (standing protocol): inc1 RF2 -1.1094% intra-gate, hold-end RF2 -10.8749% (0.35362714 -> 0.31517041 kN), E_el -10.9394%, E_fr +8.842%, healing d/h 0/0 (min_dd 0.0, min_dh 0.0); documented/accepted as snap exception #4 (healing 0, converged, E_fr rise). Hard gate 70/70: 2 hold + 60 advance triggers; first trigger S1 Inc9 (u2=0.008072, RF2=0.3190371, lookahead h/l0 0.80985, boundary false, annulus false, tip (0.873735,0.640217), tip-edge 0.0262639); cutoff S1 Inc9, 61 held-out tail frames. ADVANCE END S2 Inc60 u2=0.008672: RF2_end=0.00036237 kN (0.0609% of campaign peak 0.59529123 kN; 5% severance threshold 0.02976456 kN), max_d 1.0, E_el 1.566e-6 kNmm, E_fr 1.8708e-3 kNmm, tip (1.0, 0.670000) at right edge, n_nodes_ge_0.5 3616 -> full severance. Reference comparison (separate from severance classification): campaign peak 0.595291 kN vs Normal accepted peak 0.54471624 kN = +9.285%; vs Method A 0.60830435 kN = -2.139%.",
+        "expected_numerical_result": "Confirm Case 2 path-ahead full severance (RF2_end 0.00036237 kN <= 0.02976456 kN; crack reaches right edge x=1.0) and authorize next operation: start Case 1 + Case 4 path-ahead step-by-step simultaneously per owner queue (fresh refined virgin donors, path-ahead hard gate, BC collar, truncate at trigger, held-out tail, hole-annulus incl. all 7 Case 4 holes, rollback half-advance on >5% hold breach, healing 0, monotonic-u2 check, anti-hardcoding damage-derived ROI only, disjoint folders/worktrees, free read-only subagents, per-cycle images+bridge handoff, loop both cases to severance RF2<=5% peak; report peak vs Normal Case 1 0.793233 kN and Case 4 Normal partial 0.740600 kN (longq pending, disclose) and vs Method A).",
+        "indicator_type": "METHOD_C_COMBINED_DRIVER",
+        "indicator_role": "METHOD_C_DRIVER",
+        "causal_evidence_status": "VERIFIED",
+        "causal_evidence": {
+            "donor_sha256": "04B3B3313D109D733E116981AAB902758B6243EED8E13CD08F742C6D6DB53DF2",
+            "donor_step": "C15 post-snap hold-end S1 Inc10 (u2=0.008072 mm, RF2=0.35362714 kN)",
+            "indicator_frame_range": "C16 step1 inc1..10 + step2 inc1..60 (severance at S2 Inc60); cutoff-audit accepted chain truncated at S1 Inc9 with 61 held-out tail frames",
+            "held_out_later_solution": "61 tail frames held out from donor-audit chain (same converged solve continues to full severance); no future frames used for causal transfer",
+            "uses_future_frames": false,
+            "remesh_time": 1.0,
+            "maximum_indicator_time": 1.0
+        }
+    },
+    "governance_status": {
+        "new_hpc_submissions": 2,
+        "active_cluster_jobs_own": 0,
+        "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+        "master_goal_status": "OPEN"
+    },
+    "severance_summary": {
+        "cycle": 16,
+        "label": "C16_R0",
+        "package": "P1_case2_pa_c16_u008672_entryq",
+        "dc_pbs": "1430706.mmaster02",
+        "solve_pbs": "1430707.mmaster02",
+        "u2_end_mm": 0.008672,
+        "rf2_end_kN": 0.00036236913,
+        "rf2_end_pct_of_peak": 0.0609,
+        "severance_threshold_kN": 0.02976456,
+        "tip_xy_mm": [
+            1.0,
+            0.6700000167
+        ],
+        "n_nodes_ge_0.5": 3616,
+        "healing_d_h": [
+            0,
+            0
+        ],
+        "sta_complete": true,
+        "cutbacks": 0,
+        "snap_exceptions_documented": 4,
+        "reference_comparison_peak": {
+            "method_c_peak_kN": 0.59529123,
+            "normal_partial_peak_kN": 0.54471624,
+            "vs_normal_pct": 9.285,
+            "method_a_peak_kN": 0.60830435,
+            "vs_method_a_pct": -2.139
+        },
+        "disclosure": "C13-C16 four fixed-load snap exceptions disclosed in campaign state gate_exceptions; C13/C14/C15 explicitly approved, C16 accepted under Muse 051 standing snap-exception protocol (healing 0, converged, E_fr rise). Severance observed at advance end S2 Inc60."
+    },
+    "image_manifest": [
+        {
+            "case_id": "C16 cutoff mesh-only (70,113 el; black/white edges) at S1 Inc9 (u2=0.008072, RF2=0.31904 kN, tip (0.87373,0.64022))",
+            "state_or_load": "S1 Inc9 cutoff: u2=0.008072 mm, RF2=0.3190371 kN, max_d=1.0, tip (0.87373,0.64022)",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_mesh.png",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_mesh.png",
+            "commit": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "source_mesh_revision": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "sha256": "65E598645BEFBE917784D8AB74866C4782BD666A872105466380145708DFDA19"
+        },
+        {
+            "case_id": "C16 cutoff mesh-only PDF",
+            "state_or_load": "S1 Inc9 cutoff: u2=0.008072 mm, RF2=0.3190371 kN, max_d=1.0, tip (0.87373,0.64022)",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_mesh.pdf",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_mesh.pdf",
+            "commit": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "source_mesh_revision": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "sha256": "E4ACE172330C1E6B4B5A5FE2C31FCE014A66D3D6EC4C41991BE05D9BB65202B6"
+        },
+        {
+            "case_id": "C16 cutoff authentic ODB GP SDV1 damage contour at S1 Inc9",
+            "state_or_load": "S1 Inc9 cutoff: u2=0.008072 mm, RF2=0.3190371 kN, max_d=1.0, tip (0.87373,0.64022)",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_damage.png",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_damage.png",
+            "commit": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "source_mesh_revision": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "sha256": "F0654D52C4314BA04F9817BFCC9F796C36D0FA7FEEC0084FD225FD7644669F2E"
+        },
+        {
+            "case_id": "C16 cutoff damage contour PDF",
+            "state_or_load": "S1 Inc9 cutoff: u2=0.008072 mm, RF2=0.3190371 kN, max_d=1.0, tip (0.87373,0.64022)",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_damage.pdf",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_damage.pdf",
+            "commit": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "source_mesh_revision": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "sha256": "4181695D39B7C75604458255F0ABBED1A73E26A339DE01C2CA0850E92902CBA8"
+        },
+        {
+            "case_id": "C16 ADVANCE-END SEVERANCE mesh-only at S2 Inc60 (u2=0.008672, RF2=0.000362 kN, tip (1.0,0.6700))",
+            "state_or_load": "S2 Inc60 severance: u2=0.008672 mm, RF2=0.00036237 kN, max_d=1.0, tip (1.0,0.67)",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_end_mesh.png",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_end_mesh.png",
+            "commit": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "source_mesh_revision": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "sha256": "24735168C9BF55DC34156FB269FEFC798C74A569A1538232AABD57D3CCA39870"
+        },
+        {
+            "case_id": "C16 ADVANCE-END SEVERANCE authentic ODB GP SDV1 damage contour at S2 Inc60 (crack reaches right edge x=1.0)",
+            "state_or_load": "S2 Inc60 severance: u2=0.008672 mm, RF2=0.00036237 kN, max_d=1.0, tip (1.0,0.67)",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_end_damage.png",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_end_damage.png",
+            "commit": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "source_mesh_revision": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "sha256": "3A0E9A07F92467C5E456678B57A2EABB14AF89862536C63D03BFE16A9CE942F1"
+        },
+        {
+            "case_id": "C16 advance-end severance damage contour PDF",
+            "state_or_load": "S1 Inc9 cutoff: u2=0.008072 mm, RF2=0.3190371 kN, max_d=1.0, tip (0.87373,0.64022)",
+            "path": "results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_end_damage.pdf",
+            "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/figures/fig_c2_pa_c16_end_damage.pdf",
+            "commit": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "source_mesh_revision": "f72116d06121ee8fe7a18d1c2b936093afdd4e9c",
+            "sha256": "EB36D4628C548042A14BD12348768E917303F7FD5654D8179056062150E23D8D"
+        }
+    ],
+    "evidence_urls": {
+        "snap_exception_record": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/C2_PA_C16_SNAP_EXCEPTION_1430707.json",
+        "cycle_metrics": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/C2_PA_C16_CYCLE_METRICS.json",
+        "frame_gate_audit": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/C2_PA_C16_FRAME_GATE_AUDIT.csv",
+        "campaign_state": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/C2_PA_V1_CAMPAIGN_STATE.json",
+        "gate_module": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/path_ahead_gate.py",
+        "measure_module": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/measure_c2_pa_cycle.py",
+        "cycle_builder": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f72116d06121ee8fe7a18d1c2b936093afdd4e9c/results/validation/adaptive_increment_controller_v1/build_c2_pa_v1_cycle_package.py"
+    },
+    "requested_review": {
+        "decision_type_A_permission": "Requesting authorization to begin the queued Case 1 and Case 4 path-ahead step-by-step reruns simultaneously (separate disjoint folders/worktrees, guarded scripts, once-only accounting, no duplicates).",
+        "decision_type_B_scientific_acceptance": "Requesting scientific confirmation that Case 2 path-ahead demonstrated full severance: RF2_end 0.00036237 kN = 0.061% of peak (<=5%), crack tip at right edge x=1.0, healing 0/0, sta complete, 0 cutbacks; snap exception #4 documented under standing protocol.",
+        "decision_type_C_overall_goal": "Case 2 path-ahead severance observed; master METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 remains OPEN pending Case 1 + Case 4.",
+        "question": "Please confirm Case 2 path-ahead full severance (C16: RF2_end 0.000362 kN = 0.061% peak, tip x=1.0, healing 0/0, converged) and authorize starting Case 1 + Case 4 path-ahead simultaneously per owner queue. Reply with INDEPENDENT_STRUCTURED_REVIEW_V1 JSON (decision/action/review_summary/master_goal_status + next_operation research_contract).",
+        "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); subagents: stealth/crux-alpha:free (free-explorer), stealth/glyph-cluster:free (free-auditor)"
+    }
+}
