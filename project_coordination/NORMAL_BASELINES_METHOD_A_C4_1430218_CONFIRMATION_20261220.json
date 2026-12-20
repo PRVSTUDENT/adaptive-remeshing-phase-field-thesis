@@ -1,0 +1,83 @@
+{
+  "job": "1430218.mmaster02",
+  "case": 4,
+  "run": "Method A Case 4, package method_a_r3/case4, deck PK_NORMAL_R3_METHODA4.inp",
+  "harvest_status": "COMPLETE_EXISTING_EVIDENCE",
+  "harvest_dir": "models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/method_a_case4_1430218",
+  "terminal_summary": "project_coordination/NORMAL_BASELINES_METHOD_A_C4_1430218_TERMINAL_20261218.json",
+  "missing_files": [],
+  "scheduler": {
+    "state": "F",
+    "exit_status": 0,
+    "queue": "shortq",
+    "walltime": "05:15:29",
+    "wall_s": 18921.813638448715,
+    "cput": "05:12:49",
+    "ncpus": 1,
+    "mpi_or_smp": false,
+    "cutbacks": "10 CUTBACKS IN AUTOMATIC INCREMENTATION; 0 ERROR MESSAGES",
+    "memory_reported": "16777216 kb equals the 16 GiB allocation; no independent peak-RSS field exists"
+  },
+  "curve": {
+    "csv": "project_coordination/NORMAL_BASELINES_METHOD_A_C4_1430218_CURVE_20261218.csv",
+    "csv_sha256": "89EDCD5A563B136FCD3CEB845D3F91BAA28E69285515EFF6C90975152C175118",
+    "starts_at_origin": true,
+    "printed_accepted_states": 4065,
+    "peak": {"step": 1, "increment": 814, "u2_mm": 0.0057239563, "rf2_kn": 0.72589966},
+    "terminal": {"step": 2, "increment": 2043, "u2_mm": 0.0125, "rf2_kn": 0.0012048268},
+    "terminal_pct_of_peak": 0.165977044265319,
+    "severed_rule": "RF2_terminal <= 5% of peak RF2",
+    "severed": true,
+    "independent_parse_agreement": "curve CSV == solver.dat reference-point parse == curve JSON == terminal JSON"
+  },
+  "mesh": {
+    "physical_elements": 15411,
+    "nodes": 15814,
+    "element_type": "4-node user element (PHASE_QUAD), 3-layer deck (phase + disp + visualizer)",
+    "deck_sha256": "31e2a5a693afb3bebbdccdd1ce9feb30840bde6e070e0bb58a2c3893cf3d0bb9",
+    "source": "method_a_r3/case4/candidate/CANDIDATE_AUDIT.json and solve/M1_PK_NORM_R3_METHODA4_EQ_MANIFEST.json"
+  },
+  "crack_path_and_topology": {
+    "path": "left edge -> Hole 1 -> Hole 5 -> Hole 3 -> Hole 4 -> Hole 2 -> right edge",
+    "damaged_elements": 1392,
+    "components": 6,
+    "component_sizes": [284, 283, 253, 225, 193, 154],
+    "threshold": "SDV1 element mean >= 0.5, shared-edge adjacency, Step-2 frame 103 / increment 2043",
+    "source": "project_coordination/NORMAL_BASELINES_METHOD_A_C4_1430218_DAMAGE_20261219.json, _CONTACTS_20261219.json, NORMAL_BASELINES_DAMAGE_TOPOLOGY_20261219.json",
+    "caveat": "Thresholded SDV1 extent is not a geometric crack tip; boundary contact alone does not prove a connected crack. Severance rests on the RF2 <= 5% peak rule."
+  },
+  "holes": {
+    "untouched": ["Hole 6", "Hole 7"],
+    "contacted_by_damage": ["Hole 1", "Hole 2", "Hole 3", "Hole 4", "Hole 5"],
+    "boundary_loops": 8,
+    "interior_untouched_claim": "NOT ASSERTED for this run; the geometry audit only shows loop retention with max polygon deviation 0.000960733783279911 mm",
+    "source": "NORMAL_BASELINES_DAMAGE_TOPOLOGY_20261219.json, NORMAL_BASELINES_METHOD_A_GEOMETRY_AUDIT_20261218.json"
+  },
+  "cost": {
+    "single_solve_wall_s": 18921.813638448715,
+    "single_solve_cput_s": 18769.0,
+    "serial": true,
+    "vs_normal_case4": "NOT COMPUTABLE: 1430043 was wall-limited at 36 h and 1430588 is still queued",
+    "vs_method_c_case4": {"peak_diff_pct": 3.083208497438902, "l2_pct": 21.253975985718093, "interval_mm": [0.0, 0.0125]}
+  },
+  "figure": {
+    "png": "figures/normal_baseline_r3/fig_method_a_case4_1430218_curve.png",
+    "png_sha256": "317B69E96F159FD277CB8F3344A5880B49E7F5A28F312DC61E8C26EB78E17AD2",
+    "pdf": "figures/normal_baseline_r3/fig_method_a_case4_1430218_curve.pdf",
+    "pdf_sha256": "5F0C58A6E1DF3F3A6C055D17C7A2EE239AD6A5969A53E0059E05BB61F6FE3A6A",
+    "script": "scripts/analysis/normal_baseline_method_a_c4_1430218_figure.py",
+    "generated_from_committed_csv": true
+  },
+  "queue_state_at_verification": {
+    "1430273_method_a_case3_longq": "R since 14:44 on mnode060, est start 05:35:12 (superseded by actual start)",
+    "1430588_case4_normal_longq": "Q, blocked: Insufficient amount of resource: mem",
+    "1430587_duplicate": "CANCELLED by owner; never harvest"
+  },
+  "provenance": {
+    "harvest_label": "Codex GPT-6 (exact variant not exposed)",
+    "independent_audit": "free-auditor Glyph Cluster",
+    "report_exploration": "free-explorer Crux-alpha",
+    "coordinator_and_writer": "commandcode-deepseek-v4.1-flash",
+    "master_goal_status": "OPEN"
+  }
+}
