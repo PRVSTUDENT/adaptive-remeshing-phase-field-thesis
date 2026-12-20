@@ -1,0 +1,76 @@
+{
+  "cycle": 1,
+  "steps": [
+    {
+      "step": "dc_verify",
+      "rc": 0,
+      "secs": 57.3,
+      "stdout_tail": "STAGED_DC_OK files=13\nVERIFY_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_READY; active jobs=4; login notifications verified; compute delivery=UNRESOLVED\nVERIFY_ONLY: no submission or execution-state change\n\nNO_SUBMIT requested\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "dc_submit",
+      "rc": 0,
+      "secs": 89.5,
+      "stdout_tail": "STAGED_DC_OK files=13\nVERIFY_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_READY; active jobs=4; login notifications verified; compute delivery=UNRESOLVED\nVERIFY_ONLY: no submission or execution-state change\n\nSUBMIT_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_READY; active jobs=4; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\nGUARDED_UPLOAD_COMPLETE\nBATCH_STAGED_5\nSTAGED_HASHES_VERIFIED_6\n1430722.mmaster02\n\n",
+      "stderr_tail": "",
+      "pbs_id": "1430722.mmaster02"
+    },
+    {
+      "step": "dc_wait",
+      "rc": 0,
+      "secs": 36.4,
+      "stdout_tail": "{\"job_id\": \"1430722.mmaster02\", \"job_state\": \"F\", \"Exit_status\": 0, \"walltime\": \"00:00:24\", \"cput\": \"00:00:16\", \"run_count\": 1}\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "dc_seal",
+      "rc": 0,
+      "secs": 5.6,
+      "stdout_tail": "SEALED 1430722.mmaster02 receipt_sha256= 7008D8C8EFB469C07D82DFCAE7B815954F5217A62973B93B56F95147B37B9023 dat_sha256= 430B49829C8E2CEB3D6A6640A45DF5DB8F21483961AB5C06C1F574A9567BC178\nDEPLOYED_STAGE2 PK_C1_PA_C01_U006891_EQ {\"exp_v5_g0_patch_trust_root.py\": \"E2EB32BAE5B1F100403D0574EE0E44C2C1F6EAFE0B6590969DA1D412238BD9FD\", \"preflight_package49_authorization.py\": \"E48191751203BD337EB251C28B9003EC4DC22887C015F8909445AF02B0674ADA\", \"Invoke-GuardedSsh.ps1\": \"EE830B6C1767DFF21A3C841BC11DA17E5D95F8ADCDEFE8F6F362A02494215E99\"}\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "solve_verify",
+      "rc": 0,
+      "secs": 69.5,
+      "stdout_tail": "STAGED_SOLVE_OK files=14\nVERIFY_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=PASS; active jobs=4; login notifications verified; compute delivery=UNRESOLVED\nVERIFY_ONLY: no submission or execution-state change\n\nNO_SUBMIT requested\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "solve_submit",
+      "rc": 0,
+      "secs": 91.8,
+      "stdout_tail": "STAGED_SOLVE_OK files=14\nVERIFY_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=PASS; active jobs=4; login notifications verified; compute delivery=UNRESOLVED\nVERIFY_ONLY: no submission or execution-state change\n\nSUBMIT_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=PASS; active jobs=4; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\nGUARDED_UPLOAD_COMPLETE\nBATCH_STAGED_5\nSTAGED_HASHES_VERIFIED_6\n1430723.mmaster02\n\n",
+      "stderr_tail": "",
+      "pbs_id": "1430723.mmaster02"
+    },
+    {
+      "step": "solve_wait",
+      "rc": 0,
+      "secs": 697.2,
+      "stdout_tail": "{\"job_id\": \"1430723.mmaster02\", \"job_state\": \"F\", \"Exit_status\": 1, \"walltime\": \"00:11:11\", \"cput\": \"00:11:03\", \"run_count\": 1}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "dc_pbs_id": "1430722.mmaster02",
+  "dc_terminal": {
+    "job_id": "1430722.mmaster02",
+    "job_state": "F",
+    "Exit_status": 0,
+    "walltime": "00:00:24",
+    "cput": "00:00:16",
+    "run_count": 1
+  },
+  "solve_pbs_id": "1430723.mmaster02",
+  "solve_terminal": {
+    "job_id": "1430723.mmaster02",
+    "job_state": "F",
+    "Exit_status": 1,
+    "walltime": "00:11:11",
+    "cput": "00:11:03",
+    "run_count": 1
+  },
+  "status": "FAILED",
+  "error": "SOLVE terminal non-zero: {'job_id': '1430723.mmaster02', 'job_state': 'F', 'Exit_status': 1, 'walltime': '00:11:11', 'cput': '00:11:03', 'run_count': 1}"
+}

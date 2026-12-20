@@ -60,7 +60,11 @@ def _improved_profile(lane: str) -> Dict[str, Any]:
     if not lane.startswith("B"):
         return {}
     return {
-        "oriented_band": {"ahead_l0": 4.0, "side_l0": 3.0, "behind_l0": 0.0, "d_min": 0.5},
+        # oriented narrow band to ±3*l0 sides cannot satisfy the UNCHANGED hard gate
+        # (refined h<=l0/2 required inside the full 4*l0 lookahead ball around the tip),
+        # so it is DISABLED for improved lanes and the breach is documented.
+        "oriented_band": None,
+        "oriented_band_disabled_reason": "narrow band (±3*l0 sides) breaches unchanged 4*l0 lookahead hard gate",
         "graded_h": True,
         "annulus_sector_deg": 90.0,
         "zz_top_frac": 0.01,
@@ -150,6 +154,7 @@ def main() -> int:
     ap.add_argument("--extra-transfer-iters", type=int, default=2)
     ap.add_argument("--step1-controls", default="")
     ap.add_argument("--improved-profile", default="")
+    ap.add_argument("--variant", default="")
     a = ap.parse_args()
 
     cfg = LANE_PREFIX[a.lane]
@@ -180,7 +185,8 @@ def main() -> int:
         raise SystemExit(f"u2_adv {u2_adv} must exceed donor u2 {donor_state.u_ext_mm}")
 
     u_tag = f"{int(round(u2_adv * 1e6)):06d}"
-    cc = f"{a.cycle:02d}"
+    variant = a.variant.strip().upper()
+    cc = f"{a.cycle:02d}{variant}"
     cc_lower = cc.lower()
     job_base = a.job_base or f"{cfg['job']}_C{cc}_U{u_tag}"
     deck_name = a.deck_name or f"{job_base}.inp"
@@ -310,7 +316,7 @@ def main() -> int:
                    if k not in ("nodes", "quads", "tris", "top_nids", "bottom_nids", "pin_nids")}
     summary = {
         "schema": "PA_V1_CYCLE_PACKAGE_SUMMARY",
-        "lane": a.lane, "case": cfg["case"], "cycle": int(a.cycle),
+        "lane": a.lane, "case": cfg["case"], "cycle": int(a.cycle), "variant": variant,
         "generated_by_model": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer)",
         "job_base": job_base, "campaign": campaign_id,
         "package": pkg_dir_name, "pkg_dir_name": pkg_dir_name,
@@ -334,8 +340,11 @@ def main() -> int:
             "hole_annulus_extension": bool(profile.holes), "holes": [list(h) for h in profile.holes],
             "uses_future_frames": False, "max_d_initial_trigger": 0.30,
             "improved_profile": improved, "improved_effective": improved_spec if improved else {},
-            "unimplemented_improvements": ([k for k in ("wake_coarsening_implemented", "fewer_t3_closure_implemented")
-                                            if not improved.get(k, True)] if improved else []),
+            "improvements_disabled": ({
+                "oriented_band": improved.get("oriented_band_disabled_reason"),
+                "wake_coarsening": "not_implemented",
+                "fewer_t3_closure": "not_implemented",
+            } if improved else {}),
         },
         "gate_at_donor": gate_donor, "donor_at_trigger": donor_at_trigger,
         "donor_tip_on_refined_boundary": donor_tip_on_refined_boundary,
