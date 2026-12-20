@@ -310,9 +310,9 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
             t_i = u_i * ramp_end_t
             a_i = 0.5 * (1.0 - math.cos(math.pi * u_i))
             amp_val = hold_frac + (1.0 - hold_frac) * a_i
-            amp_extra.append(f"{t_i:.10f}, {amp_val:.10f}")
+            amp_extra.append(f"{t_i:.10f}, {amp_val:.12f}")
         if settle_frac > 0.0:
-            amp_extra.append(f"{1.0:.10f}, {1.0:.10f}")
+            amp_extra.append(f"{1.0:.10f}, {1.0:.12f}")
     else:
         amp_extra.append("*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR")
         amp_extra.append("0.0, 0.0, 1.0, 1.0")
@@ -327,12 +327,12 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
     if ramp == "cosine":
         step2_bc.extend([
             "*BOUNDARY, OP=MOD, AMPLITUDE=AMP_ADVANCE_COSINE",
-            f"N_RP, 2, 2, {float(u2_target):.6f}",
+            f"N_RP, 2, 2, {float(u2_target):.12f}",
         ])
     else:
         step2_bc.extend([
             "*BOUNDARY, OP=MOD",
-            f"N_RP, 2, 2, {float(u2_target):.6f}",
+            f"N_RP, 2, 2, {float(u2_target):.12f}",
         ])
     step2_lines = [
         f"*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=1000{extrap_kw}",
@@ -393,7 +393,7 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
         "N_RP, 1, 1, 0.0",
         "*BOUNDARY, AMPLITUDE=CONST_HOLD",
     ] + hold_bc_lines + [
-        f"N_RP, 2, 2, {float(u2_hold):.6f}",
+        f"N_RP, 2, 2, {float(u2_hold):.12f}",
         "*RESTART, WRITE, FREQUENCY=1",
         "*OUTPUT, FIELD, FREQUENCY=1",
         "*NODE OUTPUT, NSET=N_RP",
@@ -2269,12 +2269,14 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v7.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v8.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v9.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v10.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v8.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v9.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v10.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v2.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v3.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v4.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v5.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v4.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v5.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3.json",
