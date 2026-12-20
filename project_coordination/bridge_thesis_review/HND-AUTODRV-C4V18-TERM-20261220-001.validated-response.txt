@@ -1,0 +1,67 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-AUTODRV-C4V18-TERM-20261220-001",
+
+  "task_id": "AUTODRV_C4_V18_TERMINAL_20261220",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "decision": "REJECT",
+
+  "action": "CONTINUE",
+
+  "review_summary": "C4 V18 regression confirmed: element-max H floor inflated E_FR +114%, hold -6.37%, 0 accepted vs V17 accepted c1. Healing 0 achieved but transfer too aggressive.",
+
+  "evidence": ["1430705 terminal", "commit c8010454"],
+
+  "gaps": ["no severance"],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "V19 fix: max-preserving ONLY for d (nodal d_lb floor from donor d), H by donor interpolation/shape-function sampling NOT host-element max; cap H receiver at donor local interpolated value. Keep settle 0.40, small advance, healing early-stop. Unit test: transferred E_fr proxy within 2% donor, healing impossible for d. Submit C4 V19 shortq + C1 V19; C3 V8 1430711 queued leave. Loop fix/test/submit/harvest/handoff until severed+Muse confirms, per-cycle images+cost, hidden shells <20 lines, report models, checkpoint before PC shutdown ~01:05, master OPEN.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "method_c_complex_models_sequential",
+
+    "numerical_uncertainty": "V19 d-only max-preserve untested",
+
+    "expected_numerical_result": "Hold within 5%, healing 0, severance",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING",
+
+    "causal_evidence": {
+
+      "donor_sha256": "c801045430ed9d709c56ef8b7c8976f6bffc301a",
+
+      "donor_step": "C4 V18 c1 rejected",
+
+      "indicator_frame_range": "pending V19",
+
+      "held_out_later_solution": "pending",
+
+      "uses_future_frames": false,
+
+      "remesh_time": 1.0,
+
+      "maximum_indicator_time": 1.0
+
+    }
+
+  }
+
+}
