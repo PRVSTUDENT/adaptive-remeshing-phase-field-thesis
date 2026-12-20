@@ -1,0 +1,48 @@
+{
+  "case": 2,
+  "review_handoff_id": "HND-NORM-36H-HARVEST-20261220-001",
+  "normal_job": "1430228.mmaster02",
+  "normal_status": "ACCEPTED_NORMAL_REFERENCE_WATCHDOG_EXIT247_DISCLOSED",
+  "normal_peak_kN": 0.54471624,
+  "normal_peak_u2_mm": 0.0051608363,
+  "normal_term_kN": 0.0023476205,
+  "normal_term_u2_mm": 0.008301737,
+  "normal_term_pct_peak": 0.4309804495639785,
+  "normal_riks_reversals": 145,
+  "method_a_job": "1430215.mmaster02",
+  "method_a_peak_kN": 0.60830435,
+  "method_a_peak_u2_mm": 0.0059081429,
+  "method_a_term_kN": 0.00073713403,
+  "method_a_term_u2_mm": 0.012,
+  "method_a_term_pct_peak": 0.12117849066836361,
+  "method_a_vs_normal_peak_diff_pct": 11.673621113260747,
+  "method_a_solve_wall_s": 6149.0,
+  "normal_solve_wall_s": 129312.0,
+  "method_a_vs_normal_single_solve_wall_ratio": 0.0475516580054442,
+  "method_a_vs_normal_single_solve_speedup": 21.02976093673768,
+  "common_u2_grid_interval_mm": [
+    0.0,
+    0.008301737
+  ],
+  "common_u2_grid_points": 9799,
+  "l2_method": "Trapezoidal normalized L2 on union u2 grid over [0, 0.008301737] mm using pointwise upper envelope across all RIKS segments (overlapping snap-back branches resolved by max RF2(u2)). Sensitivity check also computed using strictly forward-advancing u2 subset.",
+  "method_a_vs_normal_l2_upper_envelope_pct": 43.38977464322261,
+  "method_a_vs_normal_l2_forward_u_subset_pct": 43.38977464322261,
+  "method_c_path_ahead_note": {
+    "peak_kN_reported_by_reviewer": 0.595291,
+    "peak_diff_vs_normal_pct": 9.284606605450216,
+    "provenance": "REPORTED_BY_REVIEWER_HND-NORM-36H-HARVEST-20261220-001 (curve CSV not in this branch; L2 vs Method C path-ahead PENDING curve import)"
+  },
+  "method_c_prior_r2_c06_breach": {
+    "peak_kN": 0.63983094,
+    "peak_diff_vs_normal_pct": 17.46132995777765,
+    "gate_status": "C06_FORCE_CONTINUITY_GATE_BREACH_-12.14PCT_NOT_GATE_QUALIFIED"
+  },
+  "disclosures": [
+    "1430228 terminated at 35:55:12 watchdog (Exit 247) after reaching 0.431% of peak and notch->off-axis hole->right outer edge contact band (1581 damaged elems, 2 comps).",
+    "145 RIKS snap-back reversals present; L2 uses disclosed upper-envelope projection (not strict monotonic raw curve).",
+    "Single-solve walltime ratio excludes Method A pre-analysis/remesh generation.",
+    "Case 3 highly-refined benchmark remains ABANDONED; Method A 1430273 is sole Case 3 reference.",
+    "1430587 (Case 2 longq 168h duplicate) remains Q untouched pending explicit owner cancellation decision."
+  ]
+}

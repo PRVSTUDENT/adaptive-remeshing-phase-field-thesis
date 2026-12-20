@@ -1,0 +1,67 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-NORM-36H-HARVEST-20261220-001",
+
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "review_summary": "Case2 1430228 ACCEPTED as normal reference: peak 0.544716 kN, terminal 0.431% peak, topology notch->hole->right edge severed; disclose watchdog Exit247 truncation. Recommend owner-authorized cancellation of identical longq duplicate 1430587 to free memory for 1430588/1430273 — do not cancel until owner confirms. Case4 1430043 partial retained (peak 0.740600, 4.60% unsevered) pending longq. Method A 1430273 remains sole Case3 reference.",
+
+  "evidence": ["commit 359762c3", "Case2 vs Method A peak +11.67%", "longq all Q insufficient mem"],
+
+  "gaps": ["Case4 severance pending longq", "Method A Case3 queued", "L2 needs RIKS-envelope treatment"],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Monitor/harvest 1430588 and 1430273 on terminal. Compute L2 on common u2 grid using monotonic upper envelope of RIKS curve, disclose method; do not refuse L2. Prepare three-way comparison table vs Method C path-ahead peak 0.595291 (+9.3% vs Normal). Await owner decision on cancelling 1430587. Output <20 lines, hidden shells. Report model. Master OPEN.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "normal_baseline_resolution",
+
+    "numerical_uncertainty": "Case4 longq and Method A Case3 queued insufficient mem",
+
+    "expected_numerical_result": "Case4 benchmark severance and Method A Case3 terminal harvest",
+
+    "indicator_type": "DAMAGE_INFORMED_SIZING",
+
+    "indicator_role": "PHASE_FIELD_BASELINE_DAMAGE",
+
+    "causal_evidence_status": "MISSING",
+
+    "causal_evidence": {
+
+      "donor_sha256": "2216B4808D052747C93C636264D89C70D7B553B4255B36BD543DA3936B32C07F",
+
+      "donor_step": "Case2 1430228 terminal harvest",
+
+      "indicator_frame_range": "9172 accepted states",
+
+      "held_out_later_solution": "watchdog truncation disclosed",
+
+      "uses_future_frames": false,
+
+      "remesh_time": 1.0,
+
+      "maximum_indicator_time": 1.0
+
+    }
+
+  }
+
+}

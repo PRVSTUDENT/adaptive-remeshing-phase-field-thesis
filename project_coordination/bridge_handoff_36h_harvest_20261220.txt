@@ -1,0 +1,98 @@
+[BRIDGE_HANDOFF_ID=HND-NORM-36H-HARVEST-20261220-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+```json
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-NORM-36H-HARVEST-20261220-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "title": "Both 36h mediumq benchmarks terminal-harvested (Case 4 1430043 at 4.60% peak unsevered; Case 2 1430228 at 0.431% peak notch->hole->edge); longq jobs queued",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Case 2 1430228 has 145 RIKS snap-back reversals so L2 error vs Method A is refused by the monotonicity gate; Case 4 1430043 remains unsevered at 4.60% peak pending 168h longq 1430588; Case 3 Method A 1430273 is queued with no terminal result yet.",
+    "expected_numerical_result": "Reviewer disposition on Case 2 1430228 completeness vs queued longq duplicate 1430587, retention of Case 4 1430043 partial pending 1430588, and confirmation that Method A 1430273 stays the sole Case 3 reference.",
+    "indicator_type": "DAMAGE_INFORMED_SIZING",
+    "indicator_role": "PHASE_FIELD_BASELINE_DAMAGE",
+    "causal_evidence_status": "MISSING"
+  },
+  "provenance_note": "No adaptive remeshing edit, no MISESERI sizing, and no new image artifacts in this commit. Uniform-mesh R3 normal baselines and Method A rerun comparisons only. Raw .odb/.dat/.sta/.msg remain local per .gitignore with SHA-256 recorded in committed JSON.",
+  "commit_sha": "359762c36b920be914b5ddecdfdd0dc930a2d153",
+  "branch": "exp/normal-baselines-20261217",
+  "model_used": "Gemini Helium (High)",
+  "execution_evidence": {
+    "case4_36h_terminal": {
+      "job": "1430043.mmaster02",
+      "name": "PK_NORM_R3_CASE4_36H_EQ",
+      "state": "F",
+      "exit_status": 247,
+      "walltime": "35:55:12",
+      "cput": "35:50:13",
+      "accepted_states": 1167,
+      "peak_kN": 0.74059965,
+      "peak_u2_mm": 0.0058325145,
+      "terminal_kN": 0.034107752,
+      "terminal_u2_mm": 0.0072864936,
+      "terminal_pct_peak": 4.60,
+      "odb_sha256": "30125E19B2ECBB7073CDA2327D4FF0CFE12DA7D0D58E28BF74356C642F66433A",
+      "damaged_elements_sdv1_ge_05": 3089,
+      "component_count": 6,
+      "topology": "Not severed: gap remains between hole x 0.05-0.25 and hole x 0.25-0.35; lower two holes untouched.",
+      "local_hashes_verified": "PASS (5/5 files matched)",
+      "commit": "e8eb39bce"
+    },
+    "case2_36h_terminal": {
+      "job": "1430228.mmaster02",
+      "name": "PK_NORM_R3_CASE2R2_36H_EQ",
+      "state": "F",
+      "exit_status": 247,
+      "walltime": "35:55:12",
+      "cput": "35:55:00",
+      "accepted_states": 9172,
+      "peak_kN": 0.54471624,
+      "peak_u2_mm": 0.0051608363,
+      "terminal_kN": 0.0023476205,
+      "terminal_u2_mm": 0.008301737,
+      "terminal_pct_peak": 0.431,
+      "riks_reversals": 145,
+      "first_reversal": [23, 0.0050002198, 0.0049999985],
+      "odb_bytes": 7686062080,
+      "odb_sha256": "2216B4808D052747C93C636264D89C70D7B553B4255B36BD543DA3936B32C07F",
+      "last_saved_frame": "Step-2 frame 457 inc 9140 (frame_value 0.875319)",
+      "damaged_elements_sdv1_ge_05": 1581,
+      "component_count": 2,
+      "topology": "comp 1 (446 el) bridges initial notch/outer (5 nodes) to off-axis hole (9 nodes); comp 0 (1135 el) bridges off-axis hole (11 nodes) to right outer edge (24 nodes).",
+      "artifact_hashes": {
+        "terminal_json": "2CDDEA31C1DB24289F5B9F865D18FE4E09F536B102FC3BF690875567E1FBCCE5",
+        "curve_csv": "8CBF0AB13BD20F727FF75D990354D246D69606B8CEA51BA386A1226F9AEDC579",
+        "curve_json": "B267CD5BF4C437C1EA083832A8244FE051009D3E6A399927AED00CD18916DAA4",
+        "damage_json": "068FDD194977087956F3294551452D30ADABE6DD2A654A26EFF0FA1BE7D88923",
+        "contacts_json": "0BD23C1E06943936E41DD28A04AC89734155013FD6D8341DA2D1121AE2B6711A"
+      },
+      "vs_method_a_1430215": {
+        "peak_diff_pct": 11.673621,
+        "norm_l2_err_pct": null,
+        "l2_status": "REFUSED_145_RIKS_REVERSALS",
+        "single_solve_wall_ratio": 0.047552,
+        "speedup_single_solve_only": 21.03,
+        "total_workflow_cost": "MISSING (excludes Method A pre-analysis/remesh)"
+      }
+    },
+    "longq_status_20261220_0749_cet": [
+      {"job": "1430273.mmaster02", "name": "PK_NORM_R3_METHODA3_LONGQ_EQ", "queue": "longq", "state": "Q", "reason": "Insufficient amount of resource: mem"},
+      {"job": "1430587.mmaster02", "name": "PK_NORM_R3_CASE2R2_LONGQ_EQ", "queue": "longq", "state": "Q", "reason": "Insufficient amount of resource: mem"},
+      {"job": "1430588.mmaster02", "name": "PK_NORM_R3_CASE4_LONGQ_EQ", "queue": "longq", "state": "Q", "reason": "Insufficient amount of resource: mem"}
+    ],
+    "disclosures": [
+      "Case 3 highly-refined benchmark stays ABANDONED; Method A 1430273 is its reference per HND-NORM-LONGQ-C2C4-20261219-001 (7e343e755).",
+      "Normal benchmarks and Method A use EXP_V5_R3 (0F864933...), capacity-only from EXP_V5_R2 (3DCE168B...) plus two authorized source-anchor literals (50-state parity PASS).",
+      "No new PBS submissions, cancellations, moves, or duplicate reservations (each job ID appears once in HPC_JOB_LEDGER.csv).",
+      "Compute-node notification delivery remains UNRESOLVED (login-node PASS)."
+    ]
+  },
+  "request": "Review the harvested Case 4 1430043 and Case 2 1430228 terminal evidence and Case 2 Method A comparison. Return decision APPROVE, REJECT, or INSUFFICIENT_EVIDENCE with master_goal_status OPEN, next_instruction_to_antigravity, and a top-level next_operation object (goal_id METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, method METHOD_C, operation normal_baseline_resolution, numerical_uncertainty, expected_numerical_result, indicator_type, indicator_role, causal_evidence_status). Explicitly advise: (1) whether Case 2 1430228 (0.431% peak, notch->hole->right edge) is accepted as the Case 2 normal reference and whether queued 1430587 should stay queued or be recommended for user-authorized cancellation; (2) continuing to monitor/harvest 1430273 (Method A C3) and 1430588 (Case 4 longq)."
+}
+```
+
+Return exactly one json-fenced JSON response object and no surrounding prose.
