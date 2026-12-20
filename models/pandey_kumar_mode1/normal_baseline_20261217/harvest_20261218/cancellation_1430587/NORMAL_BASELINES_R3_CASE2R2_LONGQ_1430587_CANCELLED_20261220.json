@@ -1,0 +1,28 @@
+﻿{
+    "job":  "1430587.mmaster02",
+    "job_name":  "PK_NORM_R3_CASE2R2_LONGQ_EQ",
+    "action":  "OWNER_AUTHORIZED_QDEL",
+    "scope":  "deduplicate Case 2 longq because 1430228 Case 2 normal is accepted",
+    "requested_at_utc":  "2026-12-20T10:23:39Z",
+    "pre_state":  "Q",
+    "post_state":  "F",
+    "confirmed_absent_from_queue":  true,
+    "retained":  [
+                     "1430273.mmaster02",
+                     "1430588.mmaster02"
+                 ],
+    "retained_state":  "Q",
+    "terminal_solve_evidence":  "NONE_JOB_DELETED_BEFORE_START",
+    "source_hashes":  {
+                          "qdel_1430587_terminal.txt":  "CCF4E5D93EB0BC6948C95638720D443BCB7E2E1647E002EED2892444651FCEED",
+                          "pre_qdel.txt":  "D6C0C4E90AD39EB55595CFD7464314B8879165F4CC722413230CE0D922BC5EB2",
+                          "post_qdel.txt":  "F50D45811E58096E17FD9AA1AA4A60A36316D9A9BF20B08BD586C31CDE02ED78",
+                          "qdel_cmd.txt":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                      },
+    "model_used":  "commandcode-deepseek-v4.1-flash",
+    "master_goal_status":  "OPEN",
+    "command":  "qdel 1430587.mmaster02 via Invoke-GuardedSsh.ps1",
+    "qdel_return_code":  0,
+    "qdel_stdout":  "EMPTY (scheduler silent on success)",
+    "terminal_confirmation":  "qstat -xf: state=F, Job_Name=PK_NORM_R3_CASE2R2_LONGQ_EQ, Exit_status null"
+}
