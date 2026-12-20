@@ -117,6 +117,7 @@ def retag(text: str, c: dict) -> str:
 
 def rehash(text: str, c: dict, stage: str) -> str:
     subs = [
+        (r'("uel_anchor_sha256": ")[0-9A-F]{64}', "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111"),
         (r'("manifest_sha(?:256)?": ")[0-9A-F]{64}', c["dc_manifest"] if stage == "dc" else c["sv_manifest"]),
         (r'("pbs_sha(?:256)?": ")[0-9A-F]{64}', c["dc_pbs"] if stage == "dc" else c["sv_pbs"]),
         (r'("mesh_sha256": ")[0-9A-F]{64}', c["mesh"]),
@@ -166,10 +167,23 @@ def main() -> int:
         at = max(pick.values()) + 1
         lines[at:at] = block
         txt = "".join(lines)
-        chain_old = f"-or $isLaneBP1C2PaC{c['pc']}SolveUpload)"
-        if chain_old not in txt:
+        glines = txt.splitlines(keepends=True)
+        ci = next((i for i, ln in enumerate(glines) if "-not ($isLegacyScratch9 -or" in ln), None)
+        if ci is None:
             raise SystemExit("guard chain anchor missing")
-        txt = txt.replace(chain_old, f"-or $isLaneBP1C2PaC{c['pc']}SolveUpload -or $isLaneBP1C2PaC{c['cc']}DcUpload -or $isLaneBP1C2PaC{c['cc']}SolveUpload)", 1)
+        ln = glines[ci]
+        if ln.endswith("\r\n"):
+            core, eol = ln[:-2], "\r\n"
+        elif ln.endswith("\n"):
+            core, eol = ln[:-1], "\n"
+        else:
+            core, eol = ln, ""
+        cut = core.rfind(") -or")
+        if cut < 0:
+            raise SystemExit("guard chain anchor missing")
+        add = f" -or $isLaneBP1C2PaC{c['cc']}DcUpload -or $isLaneBP1C2PaC{c['cc']}SolveUpload"
+        glines[ci] = core[:cut] + add + core[cut:] + eol
+        txt = "".join(glines)
         wr(GUARD, txt)
         print("guard: registered", c["cc"])
 
