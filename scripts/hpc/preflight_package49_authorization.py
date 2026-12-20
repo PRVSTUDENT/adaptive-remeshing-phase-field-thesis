@@ -641,6 +641,22 @@ AUTODRV_PROFILES = {
         'walltime_hours': 12,
         'queue': 'entryq',
     },
+    'AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V15': {
+        'job': 'PK_AUTODRV_C1_SINGLEJOB_EQ_V15',
+        'job_kind': 'SOLVE',
+        'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v15_pathahead_entryq',
+        'manifest_filename': 'M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V15_MANIFEST.json',
+        'manifest_sha': '63807A7E42FC2BDB991849491BAA9D34F5C4A97581D611DE2EA03A8EF9897B06',
+        'pbs': 'submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V15.pbs',
+        'pbs_sha': 'BD493FF34D8B90D91FFF98F3C29DE5D7CBDAEC396EE38D5143DF3F5D2BB27577',
+        'bundle_filename': 'AUTODRV_C1_BUNDLE.tar.gz',
+        'bundle_sha': 'AA850F203E6F9DF104D706D966E92EED1CB56B22C976784F6802FA45401F6088',
+        'config_filename': 'case1_v7.json',
+        'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
+        'command_sha': '5D1A3E5EC4A2312F0DDA16B34C032A19EB252D2D070967B2CC5286FED902F5DC',
+        'walltime_hours': 12,
+        'queue': 'entryq',
+    },
 }
 AUTODRV_PROFILE = AUTODRV_PROFILES[AUTODRV_CONTRACT_ID]
 
