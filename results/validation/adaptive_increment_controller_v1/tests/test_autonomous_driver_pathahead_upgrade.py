@@ -441,6 +441,9 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             ("case4", "case4_v5.json", "P2_case4_singlejob_v13_pathahead_entryq",
              "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V13_MANIFEST.json", "AUTODRV_C4_BUNDLE.tar.gz",
              "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V13"),
+            ("case4", "case4_v9.json", "P2_case4_singlejob_v17_pathahead_entryq",
+             "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V17_MANIFEST.json", "AUTODRV_C4_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V17"),
         ]
         for case, cfg_name, pkg_dir, manifest_name, bundle, contract in cases:
             cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / cfg_name)
@@ -834,6 +837,48 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
         self.assertAlmostEqual(pts[-1][1], 1.0, places=9)
         for (_, a0), (_, a1) in zip(pts, pts[1:]):
             self.assertGreaterEqual(a1 + 1e-12, a0)
+
+    def test_16_v17_halved_advance_and_stronger_settle(self) -> None:
+        """V17 regression: case4_v9 halves advance to 0.0001 and strengthens settle
+        plateau to 0.40 over 80 increments (48 ramp + 32 constant-u2_target increments)."""
+        cfg = _load_cfg("case4_v9.json")
+        self.assertAlmostEqual(cfg["cycle"]["u2_advance_mm"], 0.0001, places=12)
+        self.assertEqual(int(cfg["cycle"]["step2_num_increments"]), 80)
+        self.assertAlmostEqual(cfg["cycle"]["step2_settle_frac"], 0.40, places=12)
+        self.assertTrue(cfg["cycle"]["stop_on_invariant_hold_breach"])
+        st, meta = _synthetic_state(cfg, center=(0.56, 0.50), d_peak=0.80, width=0.03,
+                                    u2_mm=0.00705)
+        meta = dict(meta)
+        meta["causal_prefix_step"] = 2
+        meta["causal_prefix_inc"] = 80
+        backend = ab.AbaqusBackend(cfg, repo_root=REPO_ROOT)
+        aid = "cycle08_att01_h0"
+        backend._states[aid] = st
+        backend._metas[aid] = meta
+        summary = ab._state_summary_from_committed(
+            st, meta, attempt_id=aid, label="C08",
+            inp_rel=f"attempts/{aid}/AUTOC4_CYCLE08_ATT01_H0.inp",
+            ev_rel=f"attempts/{aid}",
+            loader={"kind": "terminal", "inp_rel": "x", "ev_rel": "y", "step": 2,
+                    "inc": 80, "source_job_id": "synthetic", "attempt_id": aid})
+        req = {
+            "cycle": 9, "attempt_index": 1, "halving_level": 0,
+            "advance_mm": 0.0001, "target_u2_mm": 0.00715,
+            "attempt_id": "cycle09_att01_h0",
+            "donor_state": summary, "base_donor_state": summary,
+        }
+        td = tempfile.TemporaryDirectory(prefix="autodrv_v17_settle_")
+        self.addCleanup(td.cleanup)
+        prep = backend.prepare_cycle_attempt(cfg, Path(td.name), req)
+        self.assertAlmostEqual(prep["prep_meta"]["deck_stats"]["step2_settle_frac"], 0.40, places=12)
+        deck = (prep["attempt_dir"] / prep["deck_name"]).read_text(
+            encoding="utf-8").replace("\r\n", "\n")
+        block = deck.split("*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR\n", 1)[1].split("\n*", 1)[0]
+        pts = [tuple(float(x.strip()) for x in ln.split(",")) for ln in block.splitlines() if ln.strip()]
+        self.assertEqual(len(pts), 26)
+        self.assertAlmostEqual(pts[-2][0], 0.60, places=9)
+        self.assertAlmostEqual(pts[-1][0], 1.0, places=9)
+        self.assertAlmostEqual(pts[-1][1], 1.0, places=9)
 
     @staticmethod
     def _load_mod(name: str, path: Path):
