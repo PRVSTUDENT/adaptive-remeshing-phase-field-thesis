@@ -764,6 +764,32 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
         self.assertEqual(crows[2]["d_healing_count"], "1")
         self.assertEqual(crows[3]["halving_level"], "1")
 
+    def test_14_invariant_hold_breach_early_stop(self) -> None:
+        """With stop_on_invariant_hold_breach=true, a pure Step-1 Hold breach stops
+        immediately without wasting h1..h3 on identical Step-1 Hold solves, while mixed
+        or healing breaches still halve normally."""
+        self.assertTrue(core.is_step1_hold_only_breach(["RF2_HOLD_JUMP_-16.4180PCT_OUTSIDE_PM5PCT"]))
+        self.assertTrue(core.is_step1_hold_only_breach(["RF2_HOLD_JUMP_-8.7PCT", "E_EL_HOLD_JUMP_-8.9PCT"]))
+        self.assertFalse(core.is_step1_hold_only_breach(["RF2_HOLD_JUMP_-8.7PCT", "DAMAGE_HEALING_COUNT_1"]))
+        self.assertFalse(core.is_step1_hold_only_breach(["DAMAGE_HEALING_COUNT_1"]))
+        self.assertFalse(core.is_step1_hold_only_breach([]))
+
+        cfg = _load_cfg("case1_v7.json")
+        cfg["cycle"]["stop_on_invariant_hold_breach"] = True
+        script = [{
+            "solver_wall_sec": 100.0,
+            "metrics": {"rf2_end_kN": 0.65, "rf2_hold_end_jump_pct": -9.5,
+                        "d_healing_count": 0, "h_healing_count": 0, "elems": 5835},
+        }]
+        td = tempfile.TemporaryDirectory(prefix="autodrv_early_hold_")
+        self.addCleanup(td.cleanup)
+        backend = core.MockSolverBackend(cfg, cycle_script=script, clock=core.SystemClock())
+        drv = core.AutonomousDriver(cfg, Path(td.name) / "run", backend, clock=core.SystemClock(), mode="replay")
+        summary = drv.run()
+        self.assertEqual(summary["status"], core.STATUS_STOPPED_PHYSICAL_SNAP_EVENT)
+        self.assertEqual(summary["termination_reason"], "STEP1_HOLD_GATE_BREACH_INVARIANT_UNDER_MONOTONIC_HALF_ADVANCE")
+        self.assertEqual(summary["rejected_attempts_count"], 1)
+
     @staticmethod
     def _load_mod(name: str, path: Path):
         spec = importlib.util.spec_from_file_location(name, path)

@@ -468,6 +468,20 @@ def evaluate_gate(cfg: Dict[str, Any], metrics: Dict[str, Any], donor_state: Dic
     return {"accepted": True, "status": ACCEPTED_STATUS, "reasons": []}
 
 
+def is_step1_hold_only_breach(reasons: Sequence[str]) -> bool:
+    """True iff every rejection reason is a Step-1 Hold continuity jump breach.
+
+    With monotonic donor-end hold (no donor step-back), halving Step-2 advance_mm
+    leaves Step-1 Hold identical, so retrying h1..h3 cannot clear a hold-only breach.
+    """
+    if not reasons:
+        return False
+    return all(
+        str(r).startswith("RF2_HOLD_JUMP_") or str(r).startswith("E_EL_HOLD_JUMP_")
+        for r in reasons
+    )
+
+
 def evaluate_path_ahead_guard(cfg: Dict[str, Any], metrics: Dict[str, Any],
                               donor_state: Dict[str, Any]) -> Dict[str, Any]:
     """DRIVER_PATHAHEAD_UPGRADE_V1 crack-path-ahead guard.
@@ -1585,6 +1599,21 @@ class AutonomousDriver:
         self.logger.event("attempt_rejected", attempt_id=attempt_id, cycle=c, attempt_index=a,
                           status=decision["status"], reasons=decision["reasons"])
         max_h = int(self.cfg["cycle"]["max_halvings"])
+        stop_inv = bool((self.cfg.get("cycle") or {}).get("stop_on_invariant_hold_breach", False))
+        if (
+            stop_inv
+            and decision["status"] == REJECTED_GATE_BREACH
+            and is_step1_hold_only_breach(decision["reasons"])
+        ):
+            self.status = STATUS_STOPPED_PHYSICAL_SNAP_EVENT
+            self.termination_reason = "STEP1_HOLD_GATE_BREACH_INVARIANT_UNDER_MONOTONIC_HALF_ADVANCE"
+            self.phase = "terminal"
+            self._save_checkpoint()
+            self.logger.event(
+                "stop_hold_breach_invariant_under_halving", attempt_id=attempt_id, cycle=c,
+                halving_level=h, attempts_in_cycle=a, last_reasons=decision["reasons"],
+            )
+            return "stopped"
         if h < max_h:
             new_adv = adv / float(ROLLBACK_ADVANCE_DIVISOR)
             self.halving_level = h + 1
