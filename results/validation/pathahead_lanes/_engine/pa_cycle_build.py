@@ -1,0 +1,360 @@
+#!/usr/bin/env python3
+"""Build one Method C path-ahead cycle DC+SOLVE package for any lane (A1/A2/B1/B2/B3).
+
+Baseline lanes (A1/A2) use the exact reviewed Case-2 recipe (defaults).
+Improved lanes (B1/B2/B3) pass --improved-profile B which enables:
+  oriented band (ahead 4*l0, sides 3*l0, damage-direction derived),
+  graded h (l0/2 near tip -> l0 -> 2*l0 ROI edge), hole sector annulus (90 deg),
+  reduced ZZ cap (top 1%). wake_coarsening and fewer_t3_closure are NOT yet
+  implemented; they are explicitly recorded as disabled in the summary.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import sys
+import time
+from pathlib import Path
+from typing import Any, Dict, Optional, Tuple
+
+ROOT = Path(r"D:\Master thesis\Adaptive remeshing")
+V1 = ROOT / "results/validation/adaptive_increment_controller_v1"
+V2 = ROOT / "results/validation/cross_benchmark_resolution_v2"
+ENG = ROOT / "results/validation/pathahead_lanes/_engine"
+for _p in (str(ROOT), str(V1), str(V2), str(ENG)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import build_c2_c01_conforming_package as bc1  # noqa: E402
+import pa_common as pc  # noqa: E402
+import pa_gate as pag  # noqa: E402
+
+STEP1_CONTROLS = "60, 60, 70, 80, 75, 4, 100, 10"
+PKG_BASE = pc.PKG_BASE
+
+LANE_PREFIX = {
+    "A1": {"case": "case1", "pkg": "P1_case1_pa", "job": "PK_C1_PA", "trust": "LANE_B_P1_C1_PA",
+           "campaign": "CB_R2_P1_C1_PA", "ssh": "isLaneBP1C1Pa"},
+    "A2": {"case": "case4", "pkg": "P1_case4_pa", "job": "PK_C4_PA", "trust": "LANE_B_P1_C4_PA",
+           "campaign": "CB_R2_P1_C4_PA", "ssh": "isLaneBP1C4Pa"},
+    "B1": {"case": "case1", "pkg": "P1_case1_paimp", "job": "PK_C1_PAIMP", "trust": "LANE_B_P1_C1_PAIMP",
+           "campaign": "CB_R2_P1_C1_PAIMP", "ssh": "isLaneBP1C1PaImp"},
+    "B2": {"case": "case2", "pkg": "P1_case2_paimp", "job": "PK_C2_PAIMP", "trust": "LANE_B_P1_C2_PAIMP",
+           "campaign": "CB_R2_P1_C2_PAIMP", "ssh": "isLaneBP1C2PaImp"},
+    "B3": {"case": "case4", "pkg": "P1_case4_paimp", "job": "PK_C4_PAIMP", "trust": "LANE_B_P1_C4_PAIMP",
+           "campaign": "CB_R2_P1_C4_PAIMP", "ssh": "isLaneBP1C4PaImp"},
+}
+
+
+def _sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest().upper()
+
+
+def _pct(new: float, old: float) -> float:
+    return 100.0 * (new - old) / (abs(old) if abs(old) > 1e-18 else 1.0)
+
+
+def _improved_profile(lane: str) -> Dict[str, Any]:
+    if not lane.startswith("B"):
+        return {}
+    return {
+        "oriented_band": {"ahead_l0": 4.0, "side_l0": 3.0, "behind_l0": 0.0, "d_min": 0.5},
+        "graded_h": True,
+        "annulus_sector_deg": 90.0,
+        "zz_top_frac": 0.01,
+        "max_preserving_transfer": True,
+        "wake_coarsening_implemented": False,
+        "fewer_t3_closure_implemented": False,
+    }
+
+
+def _write_records(pkg: Path, job_base: str, campaign: str, run_dir_base: str, deck_name: str,
+                   lane_cfg: Dict[str, Any], a) -> Dict[str, Any]:
+    dc_dir, sv_dir = pkg / "dc", pkg / "solve"
+    dc_job = f"{job_base}_EQ_DC"
+    sv_job = f"{job_base}_EQ"
+    dc_man_name = f"M1_{dc_job}_MANIFEST.json"
+    sv_man_name = f"M1_{sv_job}_MANIFEST.json"
+    dc_man = json.loads((dc_dir / dc_man_name).read_text(encoding="utf-8"))
+    sv_man = json.loads((sv_dir / sv_man_name).read_text(encoding="utf-8"))
+    recs = {}
+    for kind, d, job, man_name, man, wall in (
+        ("dc", dc_dir, dc_job, dc_man_name, dc_man, 1),
+        ("solve", sv_dir, sv_job, sv_man_name, sv_man, int(a.walltime_h)),
+    ):
+        is_dc = kind == "dc"
+        run_dir = f"{run_dir_base}_dc" if is_dc else f"{run_dir_base}_solve"
+        pbs_name = f"submit_{job}.pbs"
+        contract_id = f"{job}_EXACT_BINDING_V1"
+        trust_const = f"{lane_cfg['trust']}_DC_CONTRACT_ID" if is_dc else f"{lane_cfg['trust']}_SOLVE_CONTRACT_ID"
+        ssh_var = f"${lane_cfg['ssh']}DcUpload" if is_dc else f"${lane_cfg['ssh']}SolveUpload"
+        rec = {
+            "job_id": job, "job_base": job_base, "campaign": campaign,
+            "contract_id": contract_id, "trust_const": trust_const, "ssh_guard_var": ssh_var,
+            "pbs": pbs_name, "manifest_name": man_name,
+            "manifest_rel": (d / man_name).relative_to(ROOT).as_posix(),
+            "manifest_sha256": _sha(d / man_name),
+            "pbs_sha256": _sha(d / pbs_name),
+            "cb_exec_mode_sha256": _sha(d / "cb_exec_mode_v3.txt"),
+            "cb_attempt_auth_sha256": _sha(d / "cb_attempt_auth_v1.txt"),
+            "obst_txt_sha256": _sha(d / "cb_obstacle_v1.txt"),
+            "mesh_sha256": str(man["canonical_mesh_sha256"]).upper(),
+            "deck_sha256_upper": str(man["launched_deck_sha256"]).upper(),
+            "d_lb_digest": str(man["contract_summary"]["d_lb_digest"]).upper(),
+            "conn_digest": str(man["contract_summary"]["conn_digest"]).upper(),
+            "nphys": int(man["nphys"]), "nnode": int(man["nnode"]),
+            "deck_filename": deck_name, "run_dir": run_dir,
+            "attempt_prefix": f"{job.lower()}_",
+            "stage_kind": "NONMATCHING_TRANSFER_DATACHECK" if is_dc else "NONMATCHING_TRANSFER_SOLVE",
+            "walltime_hours": wall, "mode": "FRESH", "stage": 1 if is_dc else 2,
+            "technical_stage": "C1-2",
+            "uel_filename": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+            "uel_sha256": bc1.EXP_V5_R2_UEL_SHA, "uel_anchor_sha256": bc1.EXP_V5_R2_ANCHOR_SHA,
+            "deck_heading": f"EXP_V5_R2 Method C {job_base}",
+            "pbs_sha256_upper": _sha(d / pbs_name),
+        }
+        recs[kind] = rec
+    return recs
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lane", required=True, choices=sorted(LANE_PREFIX))
+    ap.add_argument("--cycle", type=int, required=True)
+    ap.add_argument("--donor-ev", required=True)
+    ap.add_argument("--donor-inp", required=True)
+    ap.add_argument("--donor-step", type=int, required=True)
+    ap.add_argument("--donor-inc", type=int, required=True)
+    ap.add_argument("--donor-job", default="UNKNOWN")
+    ap.add_argument("--donor-label", default="")
+    ap.add_argument("--u2-adv", type=float, default=None)
+    ap.add_argument("--du2", type=float, default=None)
+    ap.add_argument("--n-inc", type=int, default=60)
+    ap.add_argument("--pkg-dir-name", default="")
+    ap.add_argument("--deck-name", default="")
+    ap.add_argument("--job-base", default="")
+    ap.add_argument("--run-dir-base", default="")
+    ap.add_argument("--h-target-ratio", type=float, default=pag.H_TARGET_RATIO)
+    ap.add_argument("--lookahead-l0", type=float, default=pag.LOOKAHEAD_L0)
+    ap.add_argument("--boundary-l0", type=float, default=pag.BOUNDARY_L0)
+    ap.add_argument("--mark-radius-l0", type=float, default=None)
+    ap.add_argument("--zz-top-frac", type=float, default=0.02)
+    ap.add_argument("--d-damage-mark", type=float, default=pag.D_DAMAGE_MARK)
+    ap.add_argument("--bc-rings", type=int, default=pag.EXCLUDE_BC_RINGS)
+    ap.add_argument("--max-passes", type=int, default=6)
+    ap.add_argument("--walltime-h", type=int, default=3)
+    ap.add_argument("--skip-coupled", action="store_true")
+    ap.add_argument("--deploy-dc", action="store_true")
+    ap.add_argument("--extra-transfer-iters", type=int, default=2)
+    ap.add_argument("--step1-controls", default="")
+    ap.add_argument("--improved-profile", default="")
+    a = ap.parse_args()
+
+    cfg = LANE_PREFIX[a.lane]
+    profile = pc.get_profile(cfg["case"])
+    improved = _improved_profile(a.lane) if a.improved_profile else {}
+    if improved and a.zz_top_frac == 0.02:
+        a.zz_top_frac = float(improved.get("zz_top_frac", a.zz_top_frac))
+    ev = Path(a.donor_ev)
+    if not ev.is_absolute():
+        ev = ROOT / ev
+    inp = Path(a.donor_inp)
+    if not inp.is_absolute():
+        inp = ROOT / inp
+
+    donor_state, donor_meta, circles = pc.load_frame(
+        profile, ev, inp, a.donor_step, a.donor_inc,
+        source_job_id=a.donor_job, remesh_cycle=a.cycle - 1,
+    )
+    if a.du2 is not None and a.u2_adv is not None:
+        raise SystemExit("give either --du2 or --u2-adv, not both")
+    if a.du2 is not None:
+        u2_adv = float(donor_state.u_ext_mm) + float(a.du2)
+    elif a.u2_adv is not None:
+        u2_adv = float(a.u2_adv)
+    else:
+        raise SystemExit("one of --du2 / --u2-adv is required")
+    if u2_adv <= donor_state.u_ext_mm:
+        raise SystemExit(f"u2_adv {u2_adv} must exceed donor u2 {donor_state.u_ext_mm}")
+
+    u_tag = f"{int(round(u2_adv * 1e6)):06d}"
+    cc = f"{a.cycle:02d}"
+    cc_lower = cc.lower()
+    job_base = a.job_base or f"{cfg['job']}_C{cc}_U{u_tag}"
+    deck_name = a.deck_name or f"{job_base}.inp"
+    pkg_dir_name = a.pkg_dir_name or f"{cfg['pkg']}_c{cc_lower}_u{u_tag}_entryq"
+    run_dir_base = a.run_dir_base or f"/scratchtemp/pr21vyci/runs/mode1_{cfg['pkg'].replace('P1_', '')}_c{cc_lower}_u{u_tag}"
+    campaign_id = f"{cfg['campaign']}_C{cc}"
+    dc_contract = f"{job_base}_EQ_DC_EXACT_BINDING_V1"
+    sv_contract = f"{job_base}_EQ_EXACT_BINDING_V1"
+    dc_trust = f"{cfg['trust']}_C{cc}_DC_CONTRACT_ID"
+    sv_trust = f"{cfg['trust']}_C{cc}_SOLVE_CONTRACT_ID"
+    dc_ssh = f"${cfg['ssh']}C{cc}DcUpload"
+    sv_ssh = f"${cfg['ssh']}C{cc}SolveUpload"
+    step1_controls = a.step1_controls or STEP1_CONTROLS
+    bnodes = set(donor_state.mesh.n_top) | set(donor_state.mesh.n_bottom) | set(donor_state.mesh.n_pin)
+
+    # gate at donor state (generalized path-ahead gate)
+    tipinfo = pag.locate_tip(donor_state.mesh.nodes, donor_state.d_node, d_thr=pag.D_TIP,
+                            anchor=profile.anchor, holes=profile.holes)
+    tip_xy = (tipinfo["leading_tip_xy"][0], tipinfo["leading_tip_xy"][1])
+    gate_donor = pc.gate(profile, donor_state)
+    donor_at_trigger = bool(gate_donor["trigger"])
+    if donor_at_trigger and (gate_donor.get("tip_to_coarse_edge_mm") is None or gate_donor["tip_to_coarse_edge_mm"] <= 0.0):
+        raise RuntimeError(f"Donor state has exited refined zone before remesh: {gate_donor}")
+
+    t0 = time.time()
+    mark_radius_l0 = (a.lookahead_l0 + a.boundary_l0) if a.mark_radius_l0 is None else float(a.mark_radius_l0)
+    zz_err = pc.compute_zz_error(donor_state)
+    improved_spec = {
+        "oriented_band": improved.get("oriented_band") or None,
+        "graded_h": bool(improved.get("graded_h", False)),
+        "annulus_sector_deg": improved.get("annulus_sector_deg"),
+    }
+    ref_out, mark_summary = pc.build_pathahead_receiver_mesh(
+        profile, donor_state, tip_xy=tip_xy, h_target_ratio=a.h_target_ratio,
+        lookahead_l0=a.lookahead_l0, mark_radius_l0=mark_radius_l0, zz_top_frac=a.zz_top_frac,
+        d_damage_mark=a.d_damage_mark, exclude_bc_rings=a.bc_rings, max_passes=a.max_passes,
+        zz_err=zz_err, improved=improved_spec,
+    )
+    build_secs = time.time() - t0
+    tr_state, tr_mech = pc.transfer(profile, donor_state, ref_out,
+                                    max_preserving=bool(improved.get("max_preserving_transfer", False)))
+    tr_state.remesh_cycle = a.cycle
+
+    gate_transfer = pc.gate(profile, tr_state)
+    extra_iters_used = 0
+    for _it in range(int(a.extra_transfer_iters)):
+        if not gate_transfer["trigger"]:
+            break
+        extra_iters_used += 1
+        tipinfo2 = pag.locate_tip(tr_state.mesh.nodes, tr_state.d_node, d_thr=pag.D_TIP,
+                                 anchor=profile.anchor, holes=profile.holes)
+        tip_xy2 = (tipinfo2["leading_tip_xy"][0], tipinfo2["leading_tip_xy"][1])
+        zz2 = pc.compute_zz_error(tr_state)
+        ref2, mark2 = pc.build_pathahead_receiver_mesh(
+            profile, tr_state, tip_xy=tip_xy2, h_target_ratio=a.h_target_ratio,
+            lookahead_l0=a.lookahead_l0, mark_radius_l0=mark_radius_l0, zz_top_frac=a.zz_top_frac,
+            d_damage_mark=a.d_damage_mark, exclude_bc_rings=a.bc_rings, max_passes=a.max_passes,
+            zz_err=zz2, improved=improved_spec,
+        )
+        donor_map = {
+            n: float(donor_state.d_lb.get(n, donor_state.d_node.get(n, 0.0)))
+            for n in donor_state.mesh.nodes
+        }
+        tr_state, tr_mech = pc.transfer(profile, tr_state, ref2,
+                                        max_preserving=bool(improved.get("max_preserving_transfer", False)))
+        tr_state.remesh_cycle = a.cycle
+        ref_out = ref2
+        mark_summary = mark2
+        gate_transfer = pc.gate(profile, tr_state)
+    if gate_transfer["trigger"]:
+        raise RuntimeError(f"Post-transfer state still breaches hard gate after {a.extra_transfer_iters} extra iterations: {gate_transfer}")
+
+    t1 = time.time()
+    chk = pc.run_offline_checks(profile, donor_state, tr_state, include_coupled=(not a.skip_coupled))
+    offline_secs = time.time() - t1
+
+    donor_meta = dict(donor_meta)
+    donor_meta["trigger_branch"] = (
+        f"PATH_AHEAD_{a.lane}_C{cc} (donor {a.donor_job} S{a.donor_step} Inc{a.donor_inc}; "
+        f"lookahead={a.lookahead_l0}*l0, boundary={a.boundary_l0}*l0, h_gate=l0/2; improved={bool(improved)})"
+    )
+    if a.donor_label:
+        donor_meta["donor_label"] = a.donor_label
+
+    hypothesis = (
+        f"METHOD_C_PATH_AHEAD lane {a.lane} ({cfg['case']}) Cycle C{cc}: donor {a.donor_job} "
+        f"S{a.donor_step} Inc{a.donor_inc} (u2={donor_state.u_ext_mm:.7f} mm, max_d={donor_meta['donor_max_d']:.4f}); "
+        f"conforming Q4+T3 path-ahead receiver {len(tr_state.mesh.quads)+len(tr_state.mesh.tris)} el "
+        f"({len(tr_state.mesh.quads)} Q4 + {len(tr_state.mesh.tris)} T3, 0 ties, h_target={a.h_target_ratio*profile.l0_mm:.4f} mm); "
+        f"Step-1 NOLS hold at {donor_state.u_ext_mm:.7f} mm (LINE SEARCH=0 disclosed, controls {step1_controls}), "
+        f"Step-2 NOLS advance du2=+{u2_adv-donor_state.u_ext_mm:.6f} -> u2_adv={u2_adv:.6f} mm "
+        f"({a.n_inc} inc, dt={1.0/a.n_inc:.6f}, EXTRAPOLATION=NO); hard path-ahead gate evaluated every increment."
+    )
+
+    meta = bc1.build_conforming_cycle_packages(
+        pkg_dir_name=pkg_dir_name, deck_name=deck_name, job_base=job_base,
+        campaign_id=campaign_id, run_dir_base=run_dir_base,
+        dc_contract_id=dc_contract, solve_contract_id=sv_contract,
+        dc_trust_const=dc_trust, solve_trust_const=sv_trust,
+        dc_ssh_var=dc_ssh, solve_ssh_var=sv_ssh,
+        tr_state=tr_state, ref_meta=ref_out, tr_mech=tr_mech, donor_meta=donor_meta,
+        u2_adv=float(u2_adv), step2_dt=1.0 / float(a.n_inc), step2_print_freq=1,
+        step2_line_search=False, step2_extrapolation="NO", step1_line_search=False,
+        walltime_solve_h=int(a.walltime_h), hypothesis=hypothesis,
+        l0_mm=profile.l0_mm, gc_kn_mm=profile.gc_kn_mm, e_gpa=profile.e_gpa, nu=profile.nu,
+        rp_coords=(0.5, 1.0), fix_bottom_u1_all=False,
+        step1_ramp=False, step1_dt=0.1, step1_time_controls=step1_controls,
+        step2_inc_max=1000, step2_field_freq=1, step2_restart_freq=5,
+    )
+
+    ref_summary = {k: v for k, v in ref_out.items()
+                   if k not in ("nodes", "quads", "tris", "top_nids", "bottom_nids", "pin_nids")}
+    summary = {
+        "schema": "PA_V1_CYCLE_PACKAGE_SUMMARY",
+        "lane": a.lane, "case": cfg["case"], "cycle": int(a.cycle),
+        "generated_by_model": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer)",
+        "job_base": job_base, "campaign": campaign_id,
+        "package": pkg_dir_name, "pkg_dir_name": pkg_dir_name,
+        "donor": {
+            "job": a.donor_job, "step": int(a.donor_step), "inc": int(a.donor_inc),
+            "u2_mm": float(donor_state.u_ext_mm), "max_d": donor_meta["donor_max_d"],
+            "rf2_kN": donor_meta["discrete_rf2_top_kN"],
+            "e_elastic_kNmm": donor_meta["donor_e_elastic_kNmm"],
+            "e_fracture_kNmm": donor_meta["donor_e_fracture_kNmm"],
+            "ev_dir": str(ev), "inp": str(inp), "donor_meta": donor_meta,
+        },
+        "advance": {"u2_adv_mm": float(u2_adv), "du2_mm": round(float(u2_adv) - float(donor_state.u_ext_mm), 8),
+                    "n_inc": int(a.n_inc), "step2_dt": 1.0 / float(a.n_inc)},
+        "gate_rule": {
+            "lookahead_l0": a.lookahead_l0, "boundary_l0": a.boundary_l0, "mark_radius_l0": mark_radius_l0,
+            "h_gate_over_l0": pag.H_GATE_RATIO, "h_target_over_l0": a.h_target_ratio,
+            "h_gate_mm": round(pag.H_GATE_RATIO * profile.l0_mm, 7),
+            "h_target_mm": round(a.h_target_ratio * profile.l0_mm, 7),
+            "bc_collar_rings": a.bc_rings, "d_front": pag.D_FRONT, "d_max_intact": pag.D_MAX_INTACT,
+            "d_tip": pag.D_TIP, "d_damage_mark": a.d_damage_mark, "zz_top_frac": a.zz_top_frac,
+            "hole_annulus_extension": bool(profile.holes), "holes": [list(h) for h in profile.holes],
+            "uses_future_frames": False, "max_d_initial_trigger": 0.30,
+            "improved_profile": improved, "improved_effective": improved_spec if improved else {},
+            "unimplemented_improvements": ([k for k in ("wake_coarsening_implemented", "fewer_t3_closure_implemented")
+                                            if not improved.get(k, True)] if improved else []),
+        },
+        "gate_at_donor": gate_donor, "donor_at_trigger": donor_at_trigger,
+        "gate_after_transfer": gate_transfer, "recipient_refinement": ref_summary,
+        "recipient_marking_initial": mark_summary, "extra_transfer_iterations_used": int(extra_iters_used),
+        "offline_reeq_checks": chk,
+        "timings_sec": {"mesh_build": round(build_secs, 2), "offline_reeq": round(offline_secs, 2)},
+        "transferred": {
+            "ems": {"n_elems": len(tr_state.mesh.quads) + len(tr_state.mesh.tris),
+                    "q4": len(tr_state.mesh.quads), "t3": len(tr_state.mesh.tris),
+                    "nodes": len(tr_state.mesh.nodes)},
+            "posm_lifted_gps": tr_mech["energy_and_consistency_accounting"]["num_gps_activated_by_posm"],
+            "energy_consistent_h_projection": False,
+        },
+        "packages": meta,
+    }
+    pkg_root = PKG_BASE / pkg_dir_name
+    (pkg_root / "PACKAGE_BUILD_SUMMARY.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    recs = _write_records(pkg_root, job_base, campaign_id, run_dir_base, deck_name, cfg, a)
+    (pkg_root / "PACKAGE_RECORDS.json").write_text(json.dumps(recs, indent=2) + "\n", encoding="utf-8")
+    print("BUILT PA CYCLE", a.lane, a.cycle, json.dumps({
+        "pkg": pkg_dir_name, "job_base": job_base, "donor_max_d": donor_meta["donor_max_d"], "u2_adv": u2_adv,
+        "elems": len(tr_state.mesh.quads) + len(tr_state.mesh.tris),
+        "q4": len(tr_state.mesh.quads), "t3": len(tr_state.mesh.tris),
+        "gate_donor_trigger": gate_donor["trigger"], "gate_transfer_trigger": gate_transfer["trigger"],
+        "gate_transfer_tip_margin_mm": gate_transfer["tip_to_coarse_edge_mm"],
+        "offline_single_pass_rf2_jump_pct": chk["single_pass"]["rf2_jump_pct"],
+        "dc_manifest": recs["dc"]["manifest_sha256"], "solve_manifest": recs["solve"]["manifest_sha256"],
+        "build_secs": summary["timings_sec"]["mesh_build"], "offline_secs": summary["timings_sec"]["offline_reeq"],
+    }))
+    if a.deploy_dc:
+        h = bc1.deploy_stage_live(meta["dc"], is_stage2=False)
+        print("DEPLOYED PA CYCLE DC:", json.dumps(h))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
