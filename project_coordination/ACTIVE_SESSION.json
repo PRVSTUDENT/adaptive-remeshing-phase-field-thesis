@@ -1,17 +1,17 @@
 ﻿{
     "active": true,
-    "agent": "deepseek-v4.1-flash",
-    "session_id": "2026-12-19_1047_deepseek-v4.1-flash_case2_pathahead_rerun_v1",
-    "claimed_at_utc": "2026-12-19T09:32:00Z",
-    "claimed_by_prior_wrapper": "gemini-antigravity",
+    "agent": "gemini-antigravity",
+    "session_id": "2026-12-20_0610_gemini-antigravity_case2_pathahead_rerun_v1_c09plus",
+    "claimed_at_utc": "2026-12-20T05:10:00Z",
+    "claimed_by_prior_wrapper": "deepseek-v4.1-flash",
     "released_at_utc": null,
-    "claim_note": "CASE2_PATHAHEAD_RERUN_V1: Rerun Case 2 Method C with full 12-point framework stack (EXP_V5_R2 UEL, conforming Q4+T3, donor notch h<=l0/2=0.00375 mm, cosine ramp, early trigger max_d~0.30, path-ahead hard gate: tip<=2*l0 of boundary OR h_ahead>l0/2 in 4*l0 checked every inc, flank-aware transfer, BC collar guard, Step-1 I0/IR=60, rollback-on-gate-breach, NOLS-hold, H-proj default-off). Per-cycle commit+push mesh+damage+metrics + bridge handoff before next cycle.",
+    "claim_note": "Resuming CASE2_PATHAHEAD_RERUN_V1 from harvested C09 (1430618/1430619 Exit 0): finalize C09, publish mesh+damage images, submit bridge handoff, execute reviewer next_instruction, loop cycles until Case 2 severs (RF2 <=5% peak) and reviewer confirms. No hard-coded refinement region/path.",
     "task_id": "CASE2_PATHAHEAD_RERUN_V1",
     "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-    "started_at_utc": "2026-12-19T09:32:00Z",
-    "starting_commit": "d62d69834c11308d4ae5a80c33af1d855311f019",
+    "started_at_utc": "2026-12-20T05:10:00Z",
+    "starting_commit": "7a87062fffbe27b23f3bb70a3d89694ecc6ae090",
     "master_goal_status": "OPEN",
-    "cumulative_pbs_submissions": 196,
+    "cumulative_pbs_submissions": 200,
     "write_scope": [
         "results/validation/adaptive_increment_controller_v1/**",
         "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/**",
@@ -20,12 +20,8 @@
         "project_coordination/**"
     ],
     "models_used_in_session": {
-        "coordinator_sole_writer": "DeepSeek V4.1 Flash",
-        "subagents": [
-            "free-explorer (stealth/crux-alpha:free) x2",
-            "free-auditor (stealth/glyph-cluster:free) x2",
-            "free-worker (reflection/beam-contributor:free) defined, not used"
-        ]
+        "coordinator_sole_writer": "Gemini Helium (High)",
+        "subagents": []
     },
-    "notes": "Single writer on exp/method-c-adaptive-increment-controller-v1-r3. Do NOT touch Agent 2 branch/jobs or Normal baselines. Coordinator: DeepSeek V4.1 Flash; subagents read-only free models reported in session report."
+    "notes": "Single writer on exp/method-c-adaptive-increment-controller-v1-r3. Prior session owner deepseek-v4.1-flash / Command Code Muse paused after C09 job 1430619 harvested; resumed by explicit user directive. Do NOT touch Normal baselines or unrelated jobs."
 }

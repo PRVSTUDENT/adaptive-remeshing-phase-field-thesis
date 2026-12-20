@@ -10,7 +10,10 @@ Definitions (approved HND-C22R-ADAPTINC-C2PA-DESIGN-20261219-035 Q1-Q5):
   - Refinement target is h_target = (l0/2)/1.25 = 0.0030 mm (1.25x safety factor below the gate).
   - BC-collar guard excludes elements within 10 node rings of Dirichlet BC nodes.
   - Hole-annulus extension: when tip is within 4*l0 of the circular hole rim, the entire
-    hole annulus within 4*l0 of the circle is part of the required refined zone.
+    hole annulus within 4*l0 of the circle is part of the required refined zone; the
+    causal marking band carries the same +2*l0 boundary hand-off margin as the tip ball
+    (4*l0 + 2*l0 = 6*l0), so green-closure transition elements cannot leak into the
+    4*l0 gate band.
 All rules use only the current causal state (no future frames, no seeded future crack path).
 """
 from __future__ import annotations
@@ -242,14 +245,33 @@ def evaluate_path_ahead_gate(
     front_eids = [eid for eid in geo if float(d_elem.get(eid, 0.0)) >= d_front]
     front_coarse_intact: Set[int] = set()
     if front_eids:
+        cell = max(lookahead_mm + 1e-11, 1e-12)
+        fgrid: Dict[Tuple[int, int], List[Tuple[float, float]]] = defaultdict(list)
+        for fe in front_eids:
+            fg = geo[fe]
+            fx, fy = fg["cx"], fg["cy"]
+            fgrid[(int(math.floor(fx / cell)), int(math.floor(fy / cell)))].append((fx, fy))
+        r_lim = lookahead_mm + 1e-12
         for eid in coarse_eids:
             if float(d_elem.get(eid, 0.0)) >= d_max_intact:
                 continue
             g = geo[eid]
-            for fe in front_eids:
-                fg = geo[fe]
-                if math.hypot(g["cx"] - fg["cx"], g["cy"] - fg["cy"]) <= lookahead_mm + 1e-12:
-                    front_coarse_intact.add(eid)
+            gx, gy = g["cx"], g["cy"]
+            ix, iy = int(math.floor(gx / cell)), int(math.floor(gy / cell))
+            found = False
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    bucket = fgrid.get((ix + dx, iy + dy))
+                    if not bucket:
+                        continue
+                    for fx, fy in bucket:
+                        if math.hypot(gx - fx, gy - fy) <= r_lim:
+                            front_coarse_intact.add(eid)
+                            found = True
+                            break
+                    if found:
+                        break
+                if found:
                     break
 
     return {
@@ -313,6 +335,7 @@ def select_refinement_marking(
     h_target = float(h_target_ratio) * float(l0_mm)
     lookahead_mm = float(lookahead_l0) * float(l0_mm)
     mark_mm = float(mark_radius_l0 if mark_radius_l0 is not None else (float(lookahead_l0) + BOUNDARY_L0)) * float(l0_mm)
+    annulus_mark_mm = lookahead_mm + float(BOUNDARY_L0) * float(l0_mm)
     bc_excl = bc_collar_elements(nodes, quads, tris, bc_nodes, exclude_bc_rings)
     tipx, tipy = float(tip_xy[0]), float(tip_xy[1])
 
@@ -338,7 +361,7 @@ def select_refinement_marking(
             damage_mark.add(eid)
         if annulus_active and hole is not None:
             r_cent = math.hypot(g["cx"] - hole[0], g["cy"] - hole[1])
-            if abs(r_cent - hole[2]) <= lookahead_mm + 1e-12:
+            if abs(r_cent - hole[2]) <= annulus_mark_mm + 1e-12:
                 annulus_mark.add(eid)
 
     zz_mark: Set[int] = set()
@@ -360,6 +383,7 @@ def select_refinement_marking(
     return {
         "h_target_mm": round(h_target, 7),
         "mark_radius_mm": round(mark_mm, 7),
+        "annulus_mark_band_mm": round(annulus_mark_mm, 7),
         "lookahead_mark_eids": sorted(lookahead_mark),
         "damage_mark_eids": sorted(damage_mark),
         "annulus_mark_eids": sorted(annulus_mark),
