@@ -668,6 +668,102 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             self.assertEqual(deck.count("*CONTROLS, PARAMETERS=LINE SEARCH\n0"), 2)
             self.assertEqual(deck.count("*CONTROLS, PARAMETERS=LINE SEARCH\n4"), 0)
 
+    def test_13_per_cycle_cost_instrumentation(self) -> None:
+        """Per-cycle cost instrumentation logs one row per attempt (incl. rejected/halving)
+        into cycle_cost_breakdown.{json,csv} with cumulative solve/preprocessing/rejected totals."""
+        import csv as _csv
+        td = tempfile.TemporaryDirectory(prefix="autodrv_cost_inst_")
+        self.addCleanup(td.cleanup)
+        tdir = Path(td.name)
+        (tdir / "J1.msg").write_text(
+            " ANALYSIS SUMMARY:\n"
+            " TOTAL OF         110  INCREMENTS\n"
+            "                    2  CUTBACKS IN AUTOMATIC INCREMENTATION\n"
+            "                 1234  ITERATIONS INCLUDING CONTACT ITERATIONS IF PRESENT\n",
+            encoding="utf-8",
+        )
+        st1 = ab.parse_sta_msg_cost_stats(tdir, "J1")
+        self.assertEqual(st1["total_increments"], 110)
+        self.assertEqual(st1["total_cutbacks"], 2)
+        self.assertEqual(st1["total_iterations"], 1234)
+        self.assertEqual(st1["source"], "msg_summary")
+        (tdir / "J2.sta").write_text(
+            "   1     1   1U    0    20    20  0.00       0.00       0.1000\n"
+            "   1     1   2U    0    20    20  0.00       0.00       0.0250\n"
+            "   1     1   3     0    12    12  0.10       0.10       0.0062\n",
+            encoding="utf-8",
+        )
+        st2 = ab.parse_sta_msg_cost_stats(tdir, "J2")
+        self.assertEqual(st2["total_increments"], 1)
+        self.assertEqual(st2["total_cutbacks"], 2)
+        self.assertEqual(st2["total_iterations"], 52)
+        self.assertEqual(st2["source"], "sta_rows")
+
+        cfg = _load_cfg("case1_v6.json")
+        script = [
+            {
+                "solver_wall_sec": 100.0,
+                "preprocessing_wall_sec": 12.0,
+                "postprocess_wall_sec": 3.0,
+                "metrics": {
+                    "rf2_end_kN": 0.85, "rf2_hold_end_jump_pct": -1.2,
+                    "d_healing_count": 0, "h_healing_count": 0,
+                    "elems": 3800, "preprocessing_wall_sec": 12.0,
+                    "postprocess_wall_sec": 3.0,
+                    "total_increments": 110, "total_iterations": 1200, "total_cutbacks": 0,
+                },
+            },
+            {
+                "solver_wall_sec": 90.0,
+                "preprocessing_wall_sec": 15.0,
+                "postprocess_wall_sec": 2.0,
+                "metrics": {
+                    "rf2_end_kN": 0.70, "rf2_hold_end_jump_pct": -8.5,
+                    "d_healing_count": 1, "h_healing_count": 0,
+                    "elems": 5200, "preprocessing_wall_sec": 15.0,
+                    "postprocess_wall_sec": 2.0,
+                    "total_increments": 1, "total_iterations": 200, "total_cutbacks": 10,
+                },
+            },
+            {
+                "solver_wall_sec": 95.0,
+                "preprocessing_wall_sec": 14.0,
+                "postprocess_wall_sec": 4.0,
+                "metrics": {
+                    "rf2_end_kN": 0.03, "rf2_hold_end_jump_pct": -0.9,
+                    "d_healing_count": 0, "h_healing_count": 0,
+                    "elems": 5200, "preprocessing_wall_sec": 14.0,
+                    "postprocess_wall_sec": 4.0,
+                    "total_increments": 110, "total_iterations": 1100, "total_cutbacks": 1,
+                },
+            },
+        ]
+        backend = core.MockSolverBackend(cfg, cycle_script=script, clock=core.SystemClock())
+        run_dir = tdir / "drv_run"
+        drv = core.AutonomousDriver(cfg, run_dir, backend, clock=core.SystemClock(), mode="replay")
+        drv.run()
+        jb = json.loads((run_dir / "cycle_cost_breakdown.json").read_text(encoding="utf-8"))
+        self.assertEqual(jb["schema"], core.COST_BREAKDOWN_SCHEMA)
+        self.assertEqual(len(jb["rows"]), 4)
+        self.assertEqual(jb["totals"]["accepted_cycle_attempts_count"], 2)
+        self.assertEqual(jb["totals"]["rejected_attempts_count"], 1)
+        self.assertAlmostEqual(jb["totals"]["total_preprocessing_sec"], 41.0, places=3)
+        self.assertAlmostEqual(jb["totals"]["rejected_preprocessing_sec"], 15.0, places=3)
+        self.assertAlmostEqual(jb["totals"]["rejected_solve_sec"], 90.0, places=3)
+        self.assertEqual(jb["totals"]["total_increments"], 221)
+        self.assertEqual(jb["totals"]["total_iterations"], 2500)
+        self.assertEqual(jb["totals"]["total_cutbacks"], 11)
+        with (run_dir / "cycle_cost_breakdown.csv").open("r", encoding="utf-8") as fh:
+            crows = list(_csv.DictReader(fh))
+        self.assertEqual(len(crows), 4)
+        self.assertEqual(crows[2]["accepted"], "false")
+        self.assertEqual(crows[2]["halving_level"], "0")
+        self.assertEqual(crows[2]["elems"], "5200")
+        self.assertEqual(crows[2]["iterations"], "200")
+        self.assertEqual(crows[2]["rf2_hold_end_jump_pct"], "-8.5")
+        self.assertEqual(crows[2]["d_healing_count"], "1")
+        self.assertEqual(crows[3]["halving_level"], "1")
+
     @staticmethod
     def _load_mod(name: str, path: Path):
         spec = importlib.util.spec_from_file_location(name, path)

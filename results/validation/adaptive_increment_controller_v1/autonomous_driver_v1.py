@@ -36,7 +36,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-DRIVER_VERSION = "1.7.0"
+DRIVER_VERSION = "1.8.0"
 DRIVER_UPGRADE_SCHEMA = "DRIVER_PATHAHEAD_UPGRADE_V1"
 # Required feature set for the DRIVER_PATHAHEAD_UPGRADE_V1 revision. Each entry is
 # checked/enforced by validate_case_config + the Abaqus backend prepare metadata.
@@ -113,8 +113,17 @@ REAL_BLOCKED_CASE_REASONS = {
 CHECKPOINT_SCHEMA = "AUTONOMOUS_DRIVER_CHECKPOINT_V1"
 HISTORY_SCHEMA = "AUTONOMOUS_DRIVER_FULL_HISTORY_V1"
 COST_SCHEMA = "AUTONOMOUS_DRIVER_COST_ACCOUNTING_V1"
+COST_BREAKDOWN_SCHEMA = "AUTONOMOUS_DRIVER_CYCLE_COST_BREAKDOWN_V1"
 SUMMARY_SCHEMA = "AUTONOMOUS_DRIVER_RUN_SUMMARY_V1"
 MANIFEST_SCHEMA = "AUTONOMOUS_DRIVER_MANIFEST_V1"
+
+CYCLE_COST_COLUMNS = [
+    "seq", "kind", "cycle", "attempt_index", "attempt_id", "halving_level",
+    "status", "accepted", "elems", "increments", "iterations", "cutbacks",
+    "preprocessing_sec", "abaqus_solve_sec", "postprocess_sec", "total_cycle_sec",
+    "rf2_hold_end_jump_pct", "d_healing_count", "h_healing_count",
+    "rejection_reason",
+]
 
 CSV_COLUMNS = [
     "seq", "kind", "cycle", "attempt_index", "attempt_id", "halving_level", "label",
@@ -133,6 +142,8 @@ CSV_COLUMNS = [
     "failure_phase", "failure_reason",
     "peak_rf2_kN", "rf2_pct_of_peak", "severance_reached",
     "solver_wall_sec", "driver_wall_sec", "cumulative_solver_wall_sec",
+    "preprocessing_wall_sec", "postprocess_wall_sec",
+    "total_increments", "total_iterations", "total_cutbacks",
     "pbs_walltime", "replay_record_index", "source_inp", "source_ev_dir",
     "cutoff_step", "cutoff_inc", "cutoff_t", "cutoff_rule",
     "cutoff_max_d", "cutoff_trigger_value",
@@ -872,6 +883,14 @@ class AutonomousDriver:
         return self.run_dir / "cost_accounting.json"
 
     @property
+    def cost_breakdown_json_path(self) -> Path:
+        return self.run_dir / "cycle_cost_breakdown.json"
+
+    @property
+    def cost_breakdown_csv_path(self) -> Path:
+        return self.run_dir / "cycle_cost_breakdown.csv"
+
+    @property
     def summary_json_path(self) -> Path:
         return self.run_dir / "run_summary.json"
 
@@ -979,6 +998,121 @@ class AutonomousDriver:
         os.replace(tmp_csv, self.history_csv_path)
         cost = self._build_cost_accounting()
         atomic_write_text(self.cost_json_path, json.dumps(cost, indent=2, sort_keys=True) + "\n")
+        breakdown = self._build_cycle_cost_breakdown()
+        atomic_write_text(
+            self.cost_breakdown_json_path,
+            json.dumps(breakdown, indent=2, sort_keys=True) + "\n",
+        )
+        tmp_cb = self.cost_breakdown_csv_path.with_name(self.cost_breakdown_csv_path.name + ".tmp")
+        with tmp_cb.open("w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=CYCLE_COST_COLUMNS)
+            w.writeheader()
+            for crow in breakdown["rows"]:
+                out: Dict[str, Any] = {}
+                for k in CYCLE_COST_COLUMNS:
+                    v = crow.get(k)
+                    if isinstance(v, bool):
+                        v = "true" if v else "false"
+                    elif v is None:
+                        v = ""
+                    out[k] = v
+                w.writerow(out)
+        os.replace(tmp_cb, self.cost_breakdown_csv_path)
+
+    def _build_cycle_cost_breakdown(self) -> Dict[str, Any]:
+        rows = list(self.history)
+        crows: List[Dict[str, Any]] = []
+        acc_solve = rej_solve = intr_solve = coarse_solve = 0.0
+        acc_prep = rej_prep = intr_prep = coarse_prep = 0.0
+        acc_post = rej_post = intr_post = coarse_post = 0.0
+        total_cycle = total_rejected_cycle = 0.0
+        total_incs = total_iters = total_cuts = 0
+        has_incs = has_iters = has_cuts = False
+        for r in rows:
+            sw = float(r.get("solver_wall_sec") or 0.0)
+            pw = float(r.get("preprocessing_wall_sec") or 0.0)
+            qw = float(r.get("postprocess_wall_sec") or 0.0)
+            dw = float(r.get("driver_wall_sec") or 0.0)
+            if dw <= 0.0 and (sw > 0.0 or pw > 0.0 or qw > 0.0):
+                dw = sw + pw + qw
+            status = r.get("status")
+            is_coarse = (r.get("kind") == "COARSE_DONOR")
+            total_cycle += dw
+            if is_coarse:
+                coarse_solve += sw; coarse_prep += pw; coarse_post += qw
+            elif status == ACCEPTED_STATUS:
+                acc_solve += sw; acc_prep += pw; acc_post += qw
+            elif status == INTERRUPTED_STATUS:
+                intr_solve += sw; intr_prep += pw; intr_post += qw
+            else:
+                rej_solve += sw; rej_prep += pw; rej_post += qw
+                total_rejected_cycle += dw
+            incs = r.get("total_increments")
+            iters = r.get("total_iterations")
+            cuts = r.get("total_cutbacks")
+            if incs is not None:
+                total_incs += int(incs); has_incs = True
+            if iters is not None:
+                total_iters += int(iters); has_iters = True
+            if cuts is not None:
+                total_cuts += int(cuts); has_cuts = True
+            crows.append({
+                "seq": r.get("seq"),
+                "kind": r.get("kind"),
+                "cycle": r.get("cycle"),
+                "attempt_index": r.get("attempt_index"),
+                "attempt_id": r.get("attempt_id"),
+                "halving_level": r.get("halving_level"),
+                "status": status,
+                "accepted": bool(r.get("accepted")),
+                "elems": r.get("elems"),
+                "increments": incs,
+                "iterations": iters,
+                "cutbacks": cuts,
+                "preprocessing_sec": round(pw, 6),
+                "abaqus_solve_sec": round(sw, 6),
+                "postprocess_sec": round(qw, 6),
+                "total_cycle_sec": round(dw, 6),
+                "rf2_hold_end_jump_pct": r.get("rf2_hold_end_jump_pct"),
+                "d_healing_count": r.get("d_healing_count"),
+                "h_healing_count": r.get("h_healing_count"),
+                "rejection_reason": r.get("rejection_reason") or "",
+            })
+        total_solve = acc_solve + rej_solve + intr_solve + coarse_solve
+        total_prep = acc_prep + rej_prep + intr_prep + coarse_prep
+        total_post = acc_post + rej_post + intr_post + coarse_post
+        denom = total_cycle if total_cycle > 0.0 else None
+        return {
+            "schema": COST_BREAKDOWN_SCHEMA,
+            "case_id": self.case_id,
+            "mode": self.mode,
+            "driver_version": DRIVER_VERSION,
+            "rows": crows,
+            "totals": {
+                "attempt_rows": len(crows),
+                "accepted_cycle_attempts_count": sum(1 for r in crows if r["kind"] != "COARSE_DONOR" and r["accepted"]),
+                "rejected_attempts_count": sum(1 for r in crows if r["kind"] != "COARSE_DONOR" and r["status"] in REJECTED_STATUSES),
+                "coarse_donor_solve_sec": round(coarse_solve, 3),
+                "accepted_solve_sec": round(acc_solve, 3),
+                "rejected_solve_sec": round(rej_solve, 3),
+                "interrupted_solve_sec": round(intr_solve, 3),
+                "total_solve_sec": round(total_solve, 3),
+                "coarse_donor_preprocessing_sec": round(coarse_prep, 3),
+                "accepted_preprocessing_sec": round(acc_prep, 3),
+                "rejected_preprocessing_sec": round(rej_prep, 3),
+                "interrupted_preprocessing_sec": round(intr_prep, 3),
+                "total_preprocessing_sec": round(total_prep, 3),
+                "total_postprocess_sec": round(total_post, 3),
+                "total_rejected_cycle_sec": round(total_rejected_cycle, 3),
+                "total_cycle_sec": round(total_cycle, 3),
+                "total_increments": total_incs if has_incs else None,
+                "total_iterations": total_iters if has_iters else None,
+                "total_cutbacks": total_cuts if has_cuts else None,
+                "solve_share_pct": round(100.0 * total_solve / denom, 2) if denom else None,
+                "preprocessing_share_pct": round(100.0 * total_prep / denom, 2) if denom else None,
+                "rejected_share_pct": round(100.0 * total_rejected_cycle / denom, 2) if denom else None,
+            },
+        }
 
     def _build_cost_accounting(self) -> Dict[str, Any]:
         rows = list(self.history)
@@ -1163,6 +1297,11 @@ class AutonomousDriver:
             "solver_wall_sec": round(solver_wall, 6),
             "driver_wall_sec": round(float(driver_wall_sec), 6),
             "cumulative_solver_wall_sec": round(self.cumulative_solver_wall_sec, 3),
+            "preprocessing_wall_sec": round(float(metrics.get("preprocessing_wall_sec", (result or {}).get("preprocessing_wall_sec")) or 0.0), 6),
+            "postprocess_wall_sec": round(float(metrics.get("postprocess_wall_sec", (result or {}).get("postprocess_wall_sec")) or 0.0), 6),
+            "total_increments": metrics.get("total_increments"),
+            "total_iterations": metrics.get("total_iterations"),
+            "total_cutbacks": metrics.get("total_cutbacks"),
             "pbs_walltime": metrics.get("pbs_walltime"),
             "replay_record_index": metrics.get("replay_record_index"),
             "source_inp": metrics.get("source_inp"),

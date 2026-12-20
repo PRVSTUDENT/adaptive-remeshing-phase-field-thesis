@@ -51,6 +51,8 @@ TOP_LEVEL_ALLOWLIST = [
     "checkpoint.json",
     "config_snapshot.json",
     "cost_accounting.json",
+    "cycle_cost_breakdown.csv",
+    "cycle_cost_breakdown.json",
     "driver.log.jsonl",
     "full_history.csv",
     "full_history.json",

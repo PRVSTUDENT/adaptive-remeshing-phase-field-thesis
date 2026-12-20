@@ -24,6 +24,7 @@ import gzip
 import json
 import math
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -1652,6 +1653,10 @@ class AbaqusBackend:
         txt = sta.read_text(encoding="utf-8", errors="replace")
         return "THE ANALYSIS HAS COMPLETED SUCCESSFULLY" in txt
 
+    @staticmethod
+    def _parse_sta_msg_cost_stats(adir: Path, job: str) -> Dict[str, Any]:
+        return parse_sta_msg_cost_stats(adir, job)
+
     def _get_committed_state(self, run_dir: Path, summary: Dict[str, Any], cfg: Dict[str, Any],
                              *, override_step_inc: Optional[Tuple[int, int]] = None
                              ) -> Tuple[aic.CommittedState, Dict[str, Any]]:
@@ -1684,6 +1689,7 @@ class AbaqusBackend:
 
     # -- coarse donor
     def run_coarse_donor(self, cfg: Dict[str, Any], run_dir: Path) -> Dict[str, Any]:
+        t_prep0 = time.monotonic()
         run_dir = Path(run_dir)
         adir = self._new_coarse_dir(run_dir)
         adir.mkdir(parents=True, exist_ok=True)
@@ -1701,22 +1707,33 @@ class AbaqusBackend:
             adir, cfg, raw_mesh["nodes"], raw_mesh["quads"], raw_mesh["tris"], d_lb, job,
             "coarse_donor-0001", deck_sha_up, str(cfg["coarse_donor"]["campaign_id"]),
         )
+        prep_wall = round(time.monotonic() - t_prep0, 6)
         timeout = float(cfg["solver"].get("per_attempt_timeout_sec") or 0.0)
         solver = self.runner(adir, job, deck_name, uel_dst.name, cfg, timeout)
+        t_post0 = time.monotonic()
         attempt_dir_rel = adir.relative_to(run_dir).as_posix()
         sta_ok = self._sta_completed(adir, job)
         solver_wall = float(solver.get("wall_sec", 0.0))
+        sta_stats = parse_sta_msg_cost_stats(adir, job)
 
         def _fail(reason: str, failure_phase: str) -> Dict[str, Any]:
+            post_wall = round(time.monotonic() - t_post0, 6)
             status = "SOLVER_FAILED" if failure_phase == "SOLVER" else "POSTPROCESS_FAILED"
             metrics = {
                 "solver_status": status, "failure_phase": failure_phase, "failure_reason": reason,
                 "exit_status": int(solver.get("returncode", -1)),
                 "sta_completed_successfully": bool(sta_ok),
                 "label": job, "pbs_walltime": _hms_string(solver_wall),
+                "elems": int(nphys),
+                "preprocessing_wall_sec": prep_wall,
+                "postprocess_wall_sec": post_wall,
+                "total_increments": sta_stats.get("total_increments"),
+                "total_iterations": sta_stats.get("total_iterations"),
+                "total_cutbacks": sta_stats.get("total_cutbacks"),
             }
             return {"attempt_id": "coarse_donor", "solver_status": status,
                     "metrics": metrics, "state": None, "solver_wall_sec": solver_wall,
+                    "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": post_wall,
                     "attempt_dir_rel": attempt_dir_rel}
 
         if int(solver.get("returncode", -1)) != 0 or solver.get("timed_out") or not sta_ok:
@@ -1745,10 +1762,16 @@ class AbaqusBackend:
             loader={"kind": "coarse_cutoff", "inp_rel": inp_rel, "ev_rel": ev_rel,
                     "step": sel["step"], "inc": sel["inc"], "source_job_id": job,
                     "attempt_id": "coarse_donor"})
+        post_wall = round(time.monotonic() - t_post0, 6)
         metrics = {
             "solver_status": "SOLVED", "exit_status": int(solver.get("returncode", 0)),
             "sta_completed_successfully": bool(sta_ok), "label": "C00_DONOR",
             "pbs_walltime": _hms_string(solver_wall),
+            "preprocessing_wall_sec": prep_wall,
+            "postprocess_wall_sec": post_wall,
+            "total_increments": sta_stats.get("total_increments"),
+            "total_iterations": sta_stats.get("total_iterations"),
+            "total_cutbacks": sta_stats.get("total_cutbacks"),
             "u2_mm": float(meta["u2_mm"]), "rf2_kN": float(meta["dat_rp_rf2_kN"]),
             "e_elastic_kNmm": float(meta["donor_e_elastic_kNmm"]),
             "e_fracture_kNmm": float(meta["donor_e_fracture_kNmm"]),
@@ -1762,7 +1785,9 @@ class AbaqusBackend:
             "deck_sha256_upper": deck_sha_up,
         }
         return {"attempt_id": "coarse_donor", "solver_status": "SOLVED", "metrics": metrics,
-                "state": state, "solver_wall_sec": solver_wall, "attempt_dir_rel": attempt_dir_rel}
+                "state": state, "solver_wall_sec": solver_wall,
+                "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": post_wall,
+                "attempt_dir_rel": attempt_dir_rel}
 
     # -- cycle preparation (geometry + transfer + deck + contracts; no solver)
     def prepare_cycle_attempt(self, cfg: Dict[str, Any], run_dir: Path, request: Dict[str, Any]
@@ -2005,17 +2030,23 @@ class AbaqusBackend:
     # -- cycle attempt (prepare + solver + extraction + measurement)
     def run_cycle_attempt(self, cfg: Dict[str, Any], run_dir: Path, request: Dict[str, Any]) -> Dict[str, Any]:
         run_dir = Path(run_dir)
+        t_prep0 = time.monotonic()
         prep = self.prepare_cycle_attempt(cfg, run_dir, request)
+        prep_wall = round(time.monotonic() - t_prep0, 6)
         adir = prep["attempt_dir"]
         job = prep["job"]; deck_name = prep["deck_name"]; uel_name = prep["uel_name"]
         attempt_id = str(request["attempt_id"])
+        recv_elems = int(((prep.get("prep_meta") or {}).get("receiver") or {}).get("elems") or 0)
         timeout = float(cfg["solver"].get("per_attempt_timeout_sec") or 0.0)
         solver = self.runner(adir, job, deck_name, uel_name, cfg, timeout)
+        t_post0 = time.monotonic()
         solver_wall = float(solver.get("wall_sec", 0.0))
         sta_ok = self._sta_completed(adir, job)
+        sta_stats = parse_sta_msg_cost_stats(adir, job)
         attempt_dir_rel = prep["attempt_dir_rel"]
 
         def _fail(reason: str, failure_phase: str) -> Dict[str, Any]:
+            post_wall = round(time.monotonic() - t_post0, 6)
             status = "SOLVER_FAILED" if failure_phase == "SOLVER" else "POSTPROCESS_FAILED"
             metrics = {
                 "solver_status": status, "failure_phase": failure_phase, "failure_reason": reason,
@@ -2023,9 +2054,16 @@ class AbaqusBackend:
                 "sta_completed_successfully": bool(sta_ok),
                 "label": job, "pbs_walltime": _hms_string(solver_wall),
                 "missing_outputs": True,
+                "elems": recv_elems if recv_elems > 0 else None,
+                "preprocessing_wall_sec": prep_wall,
+                "postprocess_wall_sec": post_wall,
+                "total_increments": sta_stats.get("total_increments"),
+                "total_iterations": sta_stats.get("total_iterations"),
+                "total_cutbacks": sta_stats.get("total_cutbacks"),
             }
             return {"attempt_id": attempt_id, "solver_status": status,
                     "metrics": metrics, "state": None, "solver_wall_sec": solver_wall,
+                    "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": post_wall,
                     "attempt_dir_rel": attempt_dir_rel}
 
         if int(solver.get("returncode", -1)) != 0 or solver.get("timed_out") or not sta_ok:
@@ -2078,8 +2116,67 @@ class AbaqusBackend:
                 tip_xy_mm=(tip_x, tip_y), accepted=None)
         except Exception:  # noqa: BLE001
             pass
+        post_wall = round(time.monotonic() - t_post0, 6)
+        metrics["preprocessing_wall_sec"] = prep_wall
+        metrics["postprocess_wall_sec"] = post_wall
+        metrics["total_increments"] = sta_stats.get("total_increments")
+        metrics["total_iterations"] = sta_stats.get("total_iterations")
+        metrics["total_cutbacks"] = sta_stats.get("total_cutbacks")
         return {"attempt_id": attempt_id, "solver_status": "SOLVED", "metrics": metrics,
-                "state": state, "solver_wall_sec": solver_wall, "attempt_dir_rel": attempt_dir_rel}
+                "state": state, "solver_wall_sec": solver_wall,
+                "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": post_wall,
+                "attempt_dir_rel": attempt_dir_rel}
+
+
+def parse_sta_msg_cost_stats(adir: Path, job: str) -> Dict[str, Any]:
+    """Parse lightweight increment/iteration/cutback counts from Abaqus .sta/.msg files.
+
+    Prefers .msg ANALYSIS SUMMARY when present; falls back to summing .sta attempt rows
+    (which also works for non-converged/aborted attempts). Returns None values when files
+    are absent (e.g. mocked offline runs).
+    """
+    adir = Path(adir)
+    sta = adir / f"{job}.sta"
+    msg = adir / f"{job}.msg"
+    out: Dict[str, Any] = {
+        "total_increments": None,
+        "total_iterations": None,
+        "total_cutbacks": None,
+        "source": None,
+    }
+    if msg.is_file():
+        txt = msg.read_text(encoding="utf-8", errors="replace")
+        m_inc = re.search(r"TOTAL OF\s+(\d+)\s+INCREMENTS", txt)
+        m_cut = re.search(r"(\d+)\s+CUTBACKS IN AUTOMATIC INCREMENTATION", txt)
+        m_itr = re.search(r"(\d+)\s+ITERATIONS INCLUDING CONTACT", txt)
+        if m_inc or m_cut or m_itr:
+            out["total_increments"] = int(m_inc.group(1)) if m_inc else None
+            out["total_cutbacks"] = int(m_cut.group(1)) if m_cut else None
+            out["total_iterations"] = int(m_itr.group(1)) if m_itr else None
+            out["source"] = "msg_summary"
+            return out
+    if sta.is_file():
+        accepted_incs = 0
+        cutbacks = 0
+        total_iters = 0
+        saw_row = False
+        row_re = re.compile(r"^\s*(\d+)\s+(\d+)\s+(\d+)(U?)\s+(\d+)\s+(\d+)\s+(\d+)\s+")
+        for line in sta.read_text(encoding="utf-8", errors="replace").splitlines():
+            m = row_re.match(line)
+            if not m:
+                continue
+            saw_row = True
+            if m.group(4) == "U":
+                cutbacks += 1
+            else:
+                accepted_incs += 1
+            total_iters += int(m.group(7))
+        if saw_row:
+            out["total_increments"] = accepted_incs
+            out["total_cutbacks"] = cutbacks
+            out["total_iterations"] = total_iters
+            out["source"] = "sta_rows"
+    return out
 
 
 def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
