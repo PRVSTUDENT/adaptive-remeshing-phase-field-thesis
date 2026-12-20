@@ -301,11 +301,18 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
         # instead of dropping to zero, then follow a cosine ramp to u2_target.
         hold_frac = (float(u2_hold) / float(u2_target)) if float(u2_target) != 0.0 else 0.0
         hold_frac = max(0.0, min(1.0, hold_frac))
+        settle_frac = float((cfg.get("cycle") or {}).get("step2_settle_frac", 0.0) or 0.0)
+        if not (0.0 <= settle_frac < 0.5):
+            raise ValueError(f"step2_settle_frac must be in [0.0, 0.5), got {settle_frac}")
+        ramp_end_t = 1.0 - settle_frac
         for i in range(n_ramp_pts):
-            t_i = i / float(n_ramp_pts - 1)
-            a_i = 0.5 * (1.0 - math.cos(math.pi * t_i))
+            u_i = i / float(n_ramp_pts - 1)
+            t_i = u_i * ramp_end_t
+            a_i = 0.5 * (1.0 - math.cos(math.pi * u_i))
             amp_val = hold_frac + (1.0 - hold_frac) * a_i
             amp_extra.append(f"{t_i:.10f}, {amp_val:.10f}")
+        if settle_frac > 0.0:
+            amp_extra.append(f"{1.0:.10f}, {1.0:.10f}")
     else:
         amp_extra.append("*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR")
         amp_extra.append("0.0, 0.0, 1.0, 1.0")
@@ -438,6 +445,7 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
             "step2_line_search": bool(step2_line_search),
             "step2_extrapolation": step2_extrapolation,
             "step2_ramp": ramp,
+            "step2_settle_frac": float((cfg.get("cycle") or {}).get("step2_settle_frac", 0.0) or 0.0),
             "cosine_ramp_points": int(n_ramp_pts) if ramp == "cosine" else None,
             "bc_collar_enabled": bool(collar_nodes),
             "bc_collar_node_count": len(collar_nodes),
@@ -2201,6 +2209,7 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v6.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v7.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v7.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v8.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v2.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v4.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v5.json",

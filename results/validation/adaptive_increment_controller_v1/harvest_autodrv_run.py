@@ -148,7 +148,8 @@ def discover_remote_lightweight_files(
     # Query top-level files and attempt prepare_meta.json with bounded explicit globs
     ls_cmd = (
         f"ls -1 {remote_dir}/checkpoint.json {remote_dir}/config_snapshot.json "
-        f"{remote_dir}/cost_accounting.json {remote_dir}/driver.log.jsonl "
+        f"{remote_dir}/cost_accounting.json {remote_dir}/cycle_cost_breakdown.csv "
+        f"{remote_dir}/cycle_cost_breakdown.json {remote_dir}/driver.log.jsonl "
         f"{remote_dir}/full_history.csv {remote_dir}/full_history.json "
         f"{remote_dir}/manifest.json {remote_dir}/run_summary.json "
         f"{remote_dir}/submit_*.log "

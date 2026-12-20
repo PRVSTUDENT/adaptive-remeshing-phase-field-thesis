@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE4"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C4_SINGLEJOB_EQ_V16",
+  "campaign_id": "AUTODRV_V1_CASE4_V16",
+  "config_max_cycles": 40,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v8.json",
+  "config_u2_advance_mm": 0.0002,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P2_case4_singlejob_v16_pathahead_entryq/M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V16_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "1c3d103997a64ee82855d6edd9de022d33b130717f66e40549282e87d7eba729",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v8.json": "f4872b9f9f6686bf743eb21866586345317362aa13eb3c7b1514bb0ce74ea059",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "df8ac446aa45d06bb03bee576caf8a044ef16ee5a465baaa32c2c0f737ac0b84"
+  },
+  "files": {
+    "AUTODRV_C4_BUNDLE.tar.gz": "68e314fb806a9288e0170834aa4667681b746a0b1a64be3df59c9c7594579834",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C4_SINGLEJOB_EQ_V16.pbs": "13a08dad6ec54bfac44dc213b616b9ec09f2bbea1cfe8fab090f0a5c735c08eb"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V16",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c4_singlejob_v16_pathahead_entryq/submit_PK_AUTODRV_C4_SINGLEJOB_EQ_V16.pbs\"",
+      "command_sha256": "21e773311b52160a3059efb6401a6a1876fdfcefc84297231b2434b5163fe464",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C4_SINGLEJOB_EQ_V16",
+      "input": "AUTODRV_C4_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 16,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C4_SINGLEJOB_EQ_V16.pbs",
+      "purpose": "Autonomous Method C case4 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 12
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE4_SINGLEJOB_RUN_V16",
+  "purpose": "Stage B Case 4 seven-hole single-job autonomous driver V16 (v1.9.0): adds Step-2 settle plateau (step2_settle_frac=0.25 over 60 incs -> 45 ramp + 15 constant-u2_target staggered settle increments) to eliminate the 1-pass staggered snap-through lag seen in C4 V15 c4->c5 (0.3033->0.2684 kN, -11.52% plateauing in 4 Hold incs despite h<=0.004). Enables stop_on_invariant_hold_breach and carries v1.8.0 per-cycle cost instrumentation. Frozen UEL/gates/tolerances unchanged.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c4_singlejob_v16_pathahead_entryq",
+  "resources": {
+    "memory_gb_max": 16,
+    "ncpus": 1,
+    "walltime_hours_max": 12
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V16",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

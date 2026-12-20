@@ -790,6 +790,51 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
         self.assertEqual(summary["termination_reason"], "STEP1_HOLD_GATE_BREACH_INVARIANT_UNDER_MONOTONIC_HALF_ADVANCE")
         self.assertEqual(summary["rejected_attempts_count"], 1)
 
+    def test_15_step2_settle_plateau_and_cost_harvest(self) -> None:
+        """V16 regression: step2_settle_frac=0.25 ramps cosine over [0, 0.75] then holds
+        flat at amp=1.0 over [0.75, 1.0] so 1-pass staggered solver settles before handoff;
+        also verifies harvest_autodrv_run discovers cycle_cost_breakdown JSON/CSV."""
+        import harvest_autodrv_run as harv  # noqa: E402
+        self.assertIn("cycle_cost_breakdown.json", harv.TOP_LEVEL_ALLOWLIST)
+        self.assertIn("cycle_cost_breakdown.csv", harv.TOP_LEVEL_ALLOWLIST)
+        cfg = _load_cfg("case4_v8.json")
+        self.assertAlmostEqual(cfg["cycle"]["step2_settle_frac"], 0.25, places=12)
+        self.assertTrue(cfg["cycle"]["stop_on_invariant_hold_breach"])
+        st, meta = _synthetic_state(cfg, center=(0.56, 0.50), d_peak=0.80, width=0.03,
+                                    u2_mm=0.00645)
+        meta = dict(meta)
+        meta["causal_prefix_step"] = 2
+        meta["causal_prefix_inc"] = 40
+        backend = ab.AbaqusBackend(cfg, repo_root=REPO_ROOT)
+        backend._states["cycle04_att01_h0"] = st
+        backend._metas["cycle04_att01_h0"] = meta
+        summary = ab._state_summary_from_committed(
+            st, meta, attempt_id="cycle04_att01_h0", label="C04",
+            inp_rel="attempts/cycle04_att01_h0/AUTOC4_CYCLE04_ATT01_H0.inp",
+            ev_rel="attempts/cycle04_att01_h0",
+            loader={"kind": "terminal", "inp_rel": "x", "ev_rel": "y", "step": 2,
+                    "inc": 40, "source_job_id": "synthetic", "attempt_id": "cycle04_att01_h0"})
+        req = {
+            "cycle": 5, "attempt_index": 1, "halving_level": 0,
+            "advance_mm": 0.0002, "target_u2_mm": 0.00665,
+            "attempt_id": "cycle05_att01_h0",
+            "donor_state": summary, "base_donor_state": summary,
+        }
+        td = tempfile.TemporaryDirectory(prefix="autodrv_v16_settle_")
+        self.addCleanup(td.cleanup)
+        prep = backend.prepare_cycle_attempt(cfg, Path(td.name), req)
+        self.assertAlmostEqual(prep["prep_meta"]["deck_stats"]["step2_settle_frac"], 0.25, places=12)
+        deck = (prep["attempt_dir"] / prep["deck_name"]).read_text(encoding="utf-8").replace("\r\n", "\n")
+        block = deck.split("*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR\n", 1)[1].split("\n*", 1)[0]
+        pts = [tuple(float(x.strip()) for x in ln.split(",")) for ln in block.splitlines() if ln.strip()]
+        self.assertEqual(len(pts), 26)
+        self.assertAlmostEqual(pts[-2][0], 0.75, places=9)
+        self.assertAlmostEqual(pts[-2][1], 1.0, places=9)
+        self.assertAlmostEqual(pts[-1][0], 1.0, places=9)
+        self.assertAlmostEqual(pts[-1][1], 1.0, places=9)
+        for (_, a0), (_, a1) in zip(pts, pts[1:]):
+            self.assertGreaterEqual(a1 + 1e-12, a0)
+
     @staticmethod
     def _load_mod(name: str, path: Path):
         spec = importlib.util.spec_from_file_location(name, path)

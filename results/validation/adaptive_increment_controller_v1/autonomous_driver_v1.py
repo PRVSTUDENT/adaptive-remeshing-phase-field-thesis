@@ -36,7 +36,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-DRIVER_VERSION = "1.8.0"
+DRIVER_VERSION = "1.9.0"
 DRIVER_UPGRADE_SCHEMA = "DRIVER_PATHAHEAD_UPGRADE_V1"
 # Required feature set for the DRIVER_PATHAHEAD_UPGRADE_V1 revision. Each entry is
 # checked/enforced by validate_case_config + the Abaqus backend prepare metadata.
