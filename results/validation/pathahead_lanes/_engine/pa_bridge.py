@@ -159,7 +159,8 @@ def main() -> int:
             "decision_type_C_overall_goal": "Master goal remains OPEN; continue to next cycle after review (no GOAL_COMPLETE).",
             "question": (f"Please inspect the commit-pinned {label} images and metrics at {commit} and confirm/correct continuation. If APPROVE, next cycle uses the "
                          "cutoff frame as causal donor; note held-out frames and reference-peak disclosures. Reply with INDEPENDENT_STRUCTURED_REVIEW_V1 JSON "
-                         "including decision/action/review_summary/master_goal_status and a next_operation research_contract."),
+                         "including decision/action/review_summary/master_goal_status and a next_operation research_contract whose expected_numerical_result "
+                         "is a >=12-character phrase such as 'Severance RF2<=5% peak' (short strings are rejected by the strict contract validator)."),
             "model_used": a.model_used,
         },
     }

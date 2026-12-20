@@ -173,6 +173,28 @@ def run_cycle(a, profile) -> int:
     nphys = len(mesh["quads"]) + len(mesh["tris"])
     nn = len(mesh["nodes"])
     bnodes = set(mesh["n_top"]) | set(mesh["n_bottom"]) | set(mesh["n_pin"])
+    # Cache geometry / BC-collar precomputations across frames (identical results,
+    # avoids rebuilding 25k-element polygons and 10-ring BFS on every increment).
+    _geo_cache = {}
+    _og = pag.element_geometry
+    def _cgeo(nodes, quads, tris):
+        key = (id(nodes), id(quads), id(tris))
+        v = _geo_cache.get(key)
+        if v is None:
+            v = _og(nodes, quads, tris)
+            _geo_cache[key] = v
+        return v
+    pag.element_geometry = _cgeo
+    _bc_cache = {}
+    _obc = pag.bc_collar_elements
+    def _cbc(nodes, quads, tris, bc_nodes_in, rings_in):
+        key = (id(nodes), id(quads), id(tris), id(bc_nodes_in), int(rings_in))
+        v = _bc_cache.get(key)
+        if v is None:
+            v = _obc(nodes, quads, tris, bc_nodes_in, rings_in)
+            _bc_cache[key] = v
+        return v
+    pag.bc_collar_elements = _cbc
     dat_incs, frames, odb = _frames(ev)
     ordered = []
     for si, st in enumerate(odb["steps"]):
