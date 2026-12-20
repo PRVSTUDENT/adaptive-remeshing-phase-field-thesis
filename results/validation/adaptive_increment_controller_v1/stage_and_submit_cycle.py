@@ -16,7 +16,12 @@ EXEC = ROOT / "scripts/hpc/Invoke-Mode1Execution.ps1"
 
 
 def _run(cmd: list[str], timeout: int = 600) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT), timeout=timeout)
+    if cmd and str(cmd[0]).lower() in ("powershell", "powershell.exe") and "-WindowStyle" not in cmd:
+        cmd = [cmd[0], "-WindowStyle", "Hidden", *cmd[1:]]
+    return subprocess.run(
+        cmd, capture_output=True, text=True, cwd=str(ROOT), timeout=timeout,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
 
 
 def main() -> int:

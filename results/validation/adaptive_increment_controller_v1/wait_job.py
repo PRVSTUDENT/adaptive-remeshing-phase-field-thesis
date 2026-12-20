@@ -14,9 +14,10 @@ SSH = ROOT / ".agents/scripts/Invoke-GuardedSsh.ps1"
 
 def qstat_xf(job_id: str) -> dict | None:
     r = subprocess.run(
-        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(SSH),
+        ["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-File", str(SSH),
          "-RemoteCommand", f"qstat -xf -F json {job_id}"],
         capture_output=True, text=True, cwd=str(ROOT), timeout=150,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     txt = r.stdout.strip()
     if not txt.startswith("{"):

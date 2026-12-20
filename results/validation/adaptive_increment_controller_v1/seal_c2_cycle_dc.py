@@ -26,9 +26,10 @@ def ssh_exec_py(py_src: str, timeout_s: int = 240) -> str:
     hx = py_src.encode("utf-8").hex()
     cmd = f"python3 -c 'import sys;exec(bytes.fromhex(sys.argv[1]).decode())' {hx}"
     r = subprocess.run(
-        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(GUARDED),
+        ["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-File", str(GUARDED),
          "-TimeoutSeconds", str(timeout_s), "-RemoteCommand", cmd],
         capture_output=True, text=True, timeout=timeout_s + 60,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     if r.returncode != 0:
         raise RuntimeError(f"ssh failed rc={r.returncode}\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}")
