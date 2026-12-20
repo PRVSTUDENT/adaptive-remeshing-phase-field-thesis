@@ -65,8 +65,12 @@ def _improved_profile(lane: str) -> Dict[str, Any]:
         # so it is DISABLED for improved lanes and the breach is documented.
         "oriented_band": None,
         "oriented_band_disabled_reason": "narrow band (±3*l0 sides) breaches unchanged 4*l0 lookahead hard gate",
+        # 90-deg sector annulus works only when no hole annulus is active (B1/B2).
+        # With active multi-hole annuli (B3 Case 4) the unchanged gate requires the full
+        # +/-4*l0 annulus band; sector restriction breaches it, so disable & document.
+        "annulus_sector_deg": None,
+        "annulus_sector_disabled_reason": "90-deg sector breaches unchanged full-annulus hard gate on active Case 4 holes",
         "graded_h": True,
-        "annulus_sector_deg": 90.0,
         "zz_top_frac": 0.01,
         "max_preserving_transfer": True,
         "wake_coarsening_implemented": False,
@@ -342,6 +346,7 @@ def main() -> int:
             "improved_profile": improved, "improved_effective": improved_spec if improved else {},
             "improvements_disabled": ({
                 "oriented_band": improved.get("oriented_band_disabled_reason"),
+                "annulus_sector_deg": improved.get("annulus_sector_disabled_reason"),
                 "wake_coarsening": "not_implemented",
                 "fewer_t3_closure": "not_implemented",
             } if improved else {}),

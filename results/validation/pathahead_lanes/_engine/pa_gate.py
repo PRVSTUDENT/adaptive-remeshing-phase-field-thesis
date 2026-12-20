@@ -383,9 +383,26 @@ def select_refinement_marking(
             continue
         dc = min(math.hypot(pt[0] - tipx, pt[1] - tipy) for pt in g["pts"])
         dval = float(d_elem.get(eid, 0.0))
-        # target h at point: baseline h_target everywhere; graded_h increases with distance from tip
+        in_ann = False
+        if active_holes:
+            for hi in active_holes:
+                hcx, hcy, hr = hl[hi]
+                dx, dy = g["cx"] - hcx, g["cy"] - hcy
+                r_cent = math.hypot(dx, dy)
+                if abs(r_cent - hr) <= annulus_mark_mm + 1e-12:
+                    if annulus_sector_deg is not None:
+                        vx, vy = tipx - hcx, tipy - hcy
+                        ang_el = math.degrees(math.atan2(dy, dx))
+                        ang_tip = math.degrees(math.atan2(vy, vx))
+                        dd = abs((ang_el - ang_tip + 180.0) % 360.0 - 180.0)
+                        if dd > 0.5 * float(annulus_sector_deg) + 1e-9:
+                            continue
+                    in_ann = True
+                    break
+        # target h at point: baseline h_target everywhere; graded_h increases with distance from tip,
+        # EXCEPT active hole-annulus elements which must satisfy the unchanged hard gate h<=l0/2.
         ht = h_target
-        if graded_h:
+        if graded_h and not in_ann:
             r_tip = math.hypot(g["cx"] - tipx, g["cy"] - tipy)
             if r_tip <= 4.0 * l0_mm:
                 ht = 0.5 * l0_mm
@@ -405,23 +422,8 @@ def select_refinement_marking(
             lookahead_mark.add(eid)
         if apply_damage_envelope and dval >= float(d_damage_mark):
             damage_mark.add(eid)
-        if annulus_active_holes := active_holes:
-            for hi in active_holes:
-                hcx, hcy, hr = hl[hi]
-                dx, dy = g["cx"] - hcx, g["cy"] - hcy
-                r_cent = math.hypot(dx, dy)
-                if abs(r_cent - hr) <= annulus_mark_mm + 1e-12:
-                    if annulus_sector_deg is not None:
-                        # sector around tip direction from hole centre
-                        vx, vy = tipx - hcx, tipy - hcy
-                        nv = math.hypot(vx, vy) or 1.0
-                        ang_el = math.degrees(math.atan2(dy, dx))
-                        ang_tip = math.degrees(math.atan2(vy, vx))
-                        dd = abs((ang_el - ang_tip + 180.0) % 360.0 - 180.0)
-                        if dd > 0.5 * float(annulus_sector_deg) + 1e-9:
-                            continue
-                    annulus_mark.add(eid)
-                    break
+        if in_ann:
+            annulus_mark.add(eid)
         if graded_h and g["h_mean"] > h_target + 1e-12 and dc <= mark_mm + 1e-12:
             graded_mark.add(eid)
 
