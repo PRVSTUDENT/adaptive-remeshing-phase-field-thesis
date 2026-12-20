@@ -70,31 +70,23 @@ def _improved_profile(lane: str) -> Dict[str, Any]:
     }
 
 
-def _write_records(pkg: Path, job_base: str, campaign: str, run_dir_base: str, deck_name: str,
-                   lane_cfg: Dict[str, Any], a) -> Dict[str, Any]:
+def _write_records(pkg: Path, job_base: str, campaign: str, deck_name: str,
+                   lane_cfg: Dict[str, Any], a, meta_packages: Dict[str, Any]) -> Dict[str, Any]:
     dc_dir, sv_dir = pkg / "dc", pkg / "solve"
-    dc_job = f"{job_base}_EQ_DC"
-    sv_job = f"{job_base}_EQ"
-    dc_man_name = f"M1_{dc_job}_MANIFEST.json"
-    sv_man_name = f"M1_{sv_job}_MANIFEST.json"
-    dc_man = json.loads((dc_dir / dc_man_name).read_text(encoding="utf-8"))
-    sv_man = json.loads((sv_dir / sv_man_name).read_text(encoding="utf-8"))
     recs = {}
-    for kind, d, job, man_name, man, wall in (
-        ("dc", dc_dir, dc_job, dc_man_name, dc_man, 1),
-        ("solve", sv_dir, sv_job, sv_man_name, sv_man, int(a.walltime_h)),
-    ):
-        is_dc = kind == "dc"
-        run_dir = f"{run_dir_base}_dc" if is_dc else f"{run_dir_base}_solve"
-        pbs_name = f"submit_{job}.pbs"
-        contract_id = f"{job}_EXACT_BINDING_V1"
-        trust_const = f"{lane_cfg['trust']}_DC_CONTRACT_ID" if is_dc else f"{lane_cfg['trust']}_SOLVE_CONTRACT_ID"
-        ssh_var = f"${lane_cfg['ssh']}DcUpload" if is_dc else f"${lane_cfg['ssh']}SolveUpload"
+    for kind, d in (("dc", dc_dir), ("solve", sv_dir)):
+        m = meta_packages[kind]
+        man_name = str(m["manifest_name"])
+        man = json.loads((d / man_name).read_text(encoding="utf-8"))
+        job = str(m["job_id"])
+        pbs_name = str(m["pbs"])
         rec = {
             "job_id": job, "job_base": job_base, "campaign": campaign,
-            "contract_id": contract_id, "trust_const": trust_const, "ssh_guard_var": ssh_var,
+            "contract_id": str(m["contract_id"]),
+            "trust_const": str(m["trust_const"]),
+            "ssh_guard_var": str(m["ssh_guard_var"]),
             "pbs": pbs_name, "manifest_name": man_name,
-            "manifest_rel": (d / man_name).relative_to(ROOT).as_posix(),
+            "manifest_rel": str(m["manifest_rel"]),
             "manifest_sha256": _sha(d / man_name),
             "pbs_sha256": _sha(d / pbs_name),
             "cb_exec_mode_sha256": _sha(d / "cb_exec_mode_v3.txt"),
@@ -105,16 +97,24 @@ def _write_records(pkg: Path, job_base: str, campaign: str, run_dir_base: str, d
             "d_lb_digest": str(man["contract_summary"]["d_lb_digest"]).upper(),
             "conn_digest": str(man["contract_summary"]["conn_digest"]).upper(),
             "nphys": int(man["nphys"]), "nnode": int(man["nnode"]),
-            "deck_filename": deck_name, "run_dir": run_dir,
-            "attempt_prefix": f"{job.lower()}_",
-            "stage_kind": "NONMATCHING_TRANSFER_DATACHECK" if is_dc else "NONMATCHING_TRANSFER_SOLVE",
-            "walltime_hours": wall, "mode": "FRESH", "stage": 1 if is_dc else 2,
+            "deck_filename": deck_name,
+            "run_dir": str(m["run_dir"]),
+            "attempt_prefix": str(m["attempt_prefix"]),
+            "stage_kind": str(m["stage_kind"]),
+            "walltime_hours": int(m["walltime_hours"]),
+            "operation_id": str(m["operation_id"]),
+            "batch_name": str(m["batch_name"]),
+            "attempt_id": str(m["attempt_id"]), "auth_id": str(m["auth_id"]),
+            "reservation_id": str(m["reservation_id"]),
+            "mode": "FRESH", "stage": 1 if kind == "dc" else 2,
             "technical_stage": "C1-2",
-            "uel_filename": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
-            "uel_sha256": bc1.EXP_V5_R2_UEL_SHA, "uel_anchor_sha256": bc1.EXP_V5_R2_ANCHOR_SHA,
-            "deck_heading": f"EXP_V5_R2 Method C {job_base}",
-            "pbs_sha256_upper": _sha(d / pbs_name),
+            "uel_filename": str(m["uel_filename"]),
+            "uel_sha256": str(m["uel_sha256"]).upper(),
+            "uel_anchor_sha256": str(m["uel_anchor_sha256"]).upper(),
+            "deck_heading": str(m["deck_heading"]),
         }
+        if not rec["deck_heading"].startswith("EXP_V5_R2 Method C "):
+            rec["deck_heading"] = f"EXP_V5_R2 Method C {job_base}"
         recs[kind] = rec
     return recs
 
@@ -354,7 +354,7 @@ def main() -> int:
     }
     pkg_root = PKG_BASE / pkg_dir_name
     (pkg_root / "PACKAGE_BUILD_SUMMARY.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    recs = _write_records(pkg_root, job_base, campaign_id, run_dir_base, deck_name, cfg, a)
+    recs = _write_records(pkg_root, job_base, campaign_id, deck_name, cfg, a, meta)
     (pkg_root / "PACKAGE_RECORDS.json").write_text(json.dumps(recs, indent=2) + "\n", encoding="utf-8")
     print("BUILT PA CYCLE", a.lane, a.cycle, json.dumps({
         "pkg": pkg_dir_name, "job_base": job_base, "donor_max_d": donor_meta["donor_max_d"], "u2_adv": u2_adv,
