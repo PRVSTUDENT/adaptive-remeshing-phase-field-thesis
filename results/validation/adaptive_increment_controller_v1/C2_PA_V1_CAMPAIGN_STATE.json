@@ -578,24 +578,111 @@
       "pbs_walltime": "00:51:34",
       "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_pa_c13_u008472_entryq/solve/PK_C2_PA_C13_U008472.inp",
       "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\c2_pa_v1_ev\\ev_1430651"
+    },
+    {
+      "cycle": 14,
+      "label": "C14_R0",
+      "pbs_job_id": "1430700.mmaster02",
+      "dc_pbs_job_id": "1430654.mmaster02",
+      "elems": 64394,
+      "q4": 13151,
+      "t3": 51243,
+      "u2_start_mm": 0.008072,
+      "u2_end_mm": 0.008272,
+      "cutoff_step": 1,
+      "cutoff_inc": 10,
+      "cutoff_u2_mm": 0.008072,
+      "cutoff_rf2_kN": 0.39380615,
+      "cutoff_max_d": 1.0,
+      "cutoff_tip_xy": [
+        0.8331992,
+        0.6423018
+      ],
+      "cutoff_tip_to_coarse_edge_mm": 0.0249598,
+      "cycle_peak_rf2_kN": 0.43251243,
+      "rf2_hold_end_jump_pct": -9.8829,
+      "e_el_hold_end_jump_pct": -9.9051,
+      "e_fr_hold_end_jump_pct": 11.9374,
+      "healing_d": 0,
+      "healing_h": 0,
+      "rollback_gate_breach": true,
+      "gate_trigger_count": 21,
+      "accepted_chain_never_exits_refined_zone": true,
+      "refined_zone_always_inside_for_accepted_chain": true,
+      "refined_zone_h_gate_ok_accepted": false,
+      "tip_at_cutoff_xy": [
+        0.8331992365,
+        0.64230180158
+      ],
+      "tip_to_hole_rim_mm": 0.0833609,
+      "n_nodes_ge_0.5": 2269,
+      "sta_completed_successfully": true,
+      "exit_status": 0,
+      "pbs_walltime": "00:33:27",
+      "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_pa_c14_u008272_entryq/solve/PK_C2_PA_C14_U008272.inp",
+      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\c2_pa_v1_ev\\ev_1430700"
     }
   ],
   "peak_vs_normal_partial_pct": 9.285,
   "peak_vs_method_a_pct": -2.139,
   "latest_cutoff": {
-    "cycle": 13,
+    "cycle": 14,
     "step": 1,
-    "inc": 8,
+    "inc": 10,
     "u2_mm": 0.008072,
-    "rf2_kN": 0.44600021,
+    "rf2_kN": 0.39380615,
     "max_d": 1.0,
     "tip_xy": [
-      0.80648,
-      0.6411512
+      0.8331992,
+      0.6423018
     ],
-    "tip_to_coarse_edge_mm": 0.0268072,
+    "tip_to_coarse_edge_mm": 0.0249598,
     "gate_trigger_at_cutoff": true
   },
   "severed_5pct_of_peak": false,
-  "severed_5pct_of_method_a": false
+  "severed_5pct_of_method_a": false,
+  "gate_exceptions": [
+    {
+      "cycle": 13,
+      "attempt": 1,
+      "label": "C13_ATTEMPT1_1430651_REJECTED",
+      "status": "ACCEPTED_SNAP_EVENT_GATE_EXCEPTION",
+      "authorization": "HND-C22R-ADAPTINC-C2PA-C13-20261220-049 APPROVE Option A (PAD 36 s)",
+      "hold_rf2_end_jump_pct": -9.51,
+      "e_fr_hold_end_pct": 14.5106,
+      "healing_d_h": [
+        0,
+        0
+      ],
+      "first_trigger": "S1 Inc8 u2=0.008072 lookahead h/l0=0.57473",
+      "donor_state": {
+        "step": 1,
+        "inc": 10,
+        "u2_mm": 0.008072,
+        "rf2_kN": 0.43699377
+      },
+      "note": "Fixed-load crack extension / equilibrium-branch shift revealed by refined receiver; healing 0/0; converged; not a transfer defect. Retained as documented gate exception; C14 donor = C13 post-snap hold-end S1 Inc10."
+    },
+    {
+      "cycle": 14,
+      "attempt": 1,
+      "label": "C14_ATTEMPT1_1430700_REJECTED",
+      "status": "REJECTED_GATE_BREACH_SNAP_PENDING_REVIEW",
+      "correlation_id": "HND-C22R-ADAPTINC-C2PA-C14-20261220-050",
+      "hold_rf2_end_jump_pct": -9.8829,
+      "e_fr_hold_end_pct": 11.9374,
+      "healing_d_h": [
+        0,
+        0
+      ],
+      "first_trigger": "S1 Inc10 u2=0.008072 lookahead h/l0=0.71739",
+      "donor_state": {
+        "step": 1,
+        "inc": 10,
+        "u2_mm": 0.008072,
+        "rf2_kN": 0.39380615
+      },
+      "note": "Same fixed-load snap-forward pattern as C13 (inc1 -1.03%, hold-end -9.88%, E_fr +11.94%, healing 0/0, converged); rejected per gate; rolled back to C13 post-snap donor; pending Muse 050."
+    }
+  ]
 }
