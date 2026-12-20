@@ -9,3 +9,4 @@
 - Submitted C1 V16 (`case1_v8.json`, v1.9.0) `1430649.mmaster02` via `Invoke-Mode1Execution.ps1` after terminal; preflight PASS.
 - Free subagent model used: `stealth/crux-alpha:free` (`free-explorer`, read-only audit of C1 V16 manifest/profile/allowlist/config; no blocker). Coordinator is sole writer.
 - Next: monitor `1430645` (C4 V16), `1430648` (C3 V6 MQ64), `1430649` (C1 V16) to terminal; harvest cost+images; bridge handoff each terminal; loop fix/test/submit until severed and Muse confirms.
+- Additional terminal this turn: `1430645` C4 V16 harvested to `case4_real_v16` (40 files, 8 PNGs + composite `C4_V16_composite_cycles04_06_07_08_mesh_damage.png`): 7 accepted cycles, peak `0.74828066 kN`, c7 `0.2193272 kN` (29.31% peak), 0 healing, 7/7 holes untouched; cycle8 solved `0.075738847 kN` (10.12% peak) rejected RF2 hold jump `-27.2790%`; early stop after h0. Report `docs/validation/AUTONOMOUS_DRIVER_V1_C4_V16_TERMINAL_20261220.md`.
