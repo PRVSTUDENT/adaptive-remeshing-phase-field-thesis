@@ -1012,6 +1012,39 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             frac = ln.split(",")[3].strip().split(".")[1]
             self.assertGreaterEqual(len(frac), 9, msg=ln)
 
+    def test_21_v19_d_only_max_preserving_nodal_floor(self) -> None:
+        """V19: max-preserving is kept ONLY for nodal d (d_lb floor from donor d);
+        receiver nodal d is raised to host-node max d and d_lb >= d, so healing is
+        impossible for d by construction."""
+        import isolated_case2_integrated_multicycle_pilot as pilot
+        nodes = {1: (0.0, 0.0), 2: (1.0, 0.0), 3: (1.0, 1.0), 4: (0.0, 1.0)}
+        mm = aic.MeshModel(
+            nodes=nodes, quads={10: [1, 2, 3, 4]}, tris={},
+            n_top={3, 4}, n_bottom={1, 2}, n_pin={1, 2},
+            elem_levels={10: 0}, parent_map={}, hanging_ties=[],
+            slit_y=0.50, slit_a0=0.50,
+        )
+        u_src = {n: (0.0, 0.01 * nodes[n][1]) for n in nodes}
+        d_src = {1: 0.10, 2: 0.90, 3: 0.20, 4: 0.30}
+        lb_src = {1: 0.05, 2: 0.10, 3: 0.05, 4: 0.05}
+        dst_nodes = {101: (0.4, 0.1), 102: (0.6, 0.1),
+                     103: (0.6, 0.9), 104: (0.4, 0.9)}
+        dst_quads = {1: [101, 102, 103, 104]}
+        _, d_plain, lb_plain = pilot._interpolate_nodal_state_nonmatching(
+            mm, dst_nodes, dst_quads, {}, u_src, d_src, lb_src,
+            slit_y=-10.0, slit_a0=-10.0, bin_size=1.0, max_preserving=False,
+        )
+        _, d_mp, lb_mp = pilot._interpolate_nodal_state_nonmatching(
+            mm, dst_nodes, dst_quads, {}, u_src, d_src, lb_src,
+            slit_y=-10.0, slit_a0=-10.0, bin_size=1.0, max_preserving=True,
+        )
+        host_max_d = max(d_src.values())
+        for nid in dst_nodes:
+            self.assertGreaterEqual(d_mp[nid], host_max_d - 1e-12)
+            self.assertGreaterEqual(d_mp[nid], d_plain[nid] - 1e-12)
+            self.assertGreaterEqual(lb_mp[nid], d_mp[nid] - 1e-12)
+            self.assertGreaterEqual(lb_mp[nid], lb_plain[nid] - 1e-12)
+
     @staticmethod
     def _load_mod(name: str, path: Path):
         spec = importlib.util.spec_from_file_location(name, path)

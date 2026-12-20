@@ -357,6 +357,64 @@ class TestTransferGapTg06PosmCandidate(unittest.TestCase):
         self.assertEqual(acct_h["max_h_raise"], 0.0)
         self.assertAlmostEqual(acct_h["h_activation_delta_integral"], 0.0, places=15)
 
+    def test_t9_v19_h_transfer_interpolated_not_element_max(self) -> None:
+        """V19: max_preserving must not floor receiver H to the host-element maximum;
+        H comes from donor local interpolation (capped at the interpolated value) and
+        the transferred E_fr proxy stays within 2% of the donor integral."""
+        donor_mesh = {
+            "nodes": {1: (0.0, 0.0), 2: (1.0, 0.0), 3: (1.0, 1.0), 4: (0.0, 1.0)},
+            "quads": {10: [1, 2, 3, 4]},
+            "tris": {},
+        }
+        donor_h = {(10, 1): 0.10, (10, 2): 0.90, (10, 3): 0.20, (10, 4): 0.30}
+        receiver_mesh = {
+            "nodes": {101: (0.25, 0.25), 102: (0.75, 0.25),
+                      103: (0.75, 0.75), 104: (0.25, 0.75)},
+            "quads": {20: [101, 102, 103, 104]},
+            "tris": {},
+        }
+        res_plain = cand.transfer_gp_history_gap_tg06_fixed(
+            donor_mesh=donor_mesh, donor_history_dict=donor_h,
+            receiver_mesh=receiver_mesh, slit_y=-10.0, slit_a0=-10.0, bin_size=0.5,
+            max_preserving=False,
+        )
+        res_mp = cand.transfer_gp_history_gap_tg06_fixed(
+            donor_mesh=donor_mesh, donor_history_dict=donor_h,
+            receiver_mesh=receiver_mesh, slit_y=-10.0, slit_a0=-10.0, bin_size=0.5,
+            max_preserving=True,
+        )
+        self.assertEqual(res_mp["transferred_history_dict"],
+                         res_plain["transferred_history_dict"])
+        self.assertEqual(res_mp["max_preserving_raised_count"], 0)
+        self.assertEqual(res_mp["h_transfer_policy"], "donor_local_interpolation_cap")
+        vals = list(res_mp["transferred_history_dict"].values())
+        self.assertLess(max(vals), 0.90 - 1e-6)  # never raised to host-element max
+
+        # E_fr proxy = integral of H over the domain; identical mesh bypasses shortcut
+        # through the interpolation path and must stay within 2% of the donor integral.
+        mesh = {
+            "nodes": {1: (0.0, 0.0), 2: (1.0, 0.0), 3: (1.0, 1.0), 4: (0.0, 1.0)},
+            "quads": {1: [1, 2, 3, 4]},
+            "tris": {},
+        }
+        u_nodal = {nid: (0.0, 0.0) for nid in mesh["nodes"]}
+        d_nodal = {nid: 0.25 for nid in mesh["nodes"]}
+        h_dict = {(1, 1): 0.40, (1, 2): 0.44, (1, 3): 0.46, (1, 4): 0.42}
+        out = cand.transfer_and_project_receiver_state(
+            donor_mesh=mesh, donor_history_dict=h_dict, receiver_mesh=mesh,
+            receiver_u_nodal=u_nodal, receiver_d_nodal=d_nodal,
+            slit_y=-10.0, slit_a0=-10.0, bin_size=0.5,
+            bypass_same_mesh_shortcut=True,
+            max_preserving=True,
+        )
+        mech = cand.compute_receiver_gp_mechanics_and_energies(
+            receiver_mesh=mesh, u_nodal=u_nodal, d_nodal=d_nodal,
+        )
+        donor_integral = sum(float(mech["gp_weights"][k]) * h_dict[k]
+                             for k in mech["gp_weights"])
+        rec_integral = float(out["energy_and_consistency_accounting"]["h_integral_transferred"])
+        self.assertLessEqual(abs(rec_integral - donor_integral) / donor_integral, 0.02)
+
     def test_t8_isolated_candidate_preserves_frozen_uel_and_scope(self) -> None:
         """T8: Confirms frozen EXP_V5_R1 Fortran source hash is intact and candidate scope is isolated."""
         uel_path = (

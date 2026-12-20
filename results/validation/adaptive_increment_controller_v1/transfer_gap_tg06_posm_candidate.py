@@ -334,11 +334,10 @@ def transfer_gp_history_gap_tg06_fixed(
     d_nodes, d_quads, d_tris = _normalize_mesh_elements(donor_mesh)
     d_all_donor = {**d_quads, **d_tris}
     r_nodes, r_quads, r_tris = _normalize_mesh_elements(receiver_mesh)
-    donor_elem_max_h: Dict[int, float] = {}
-    for (deid, _g), h_val in donor_history_dict.items():
-        h_f = float(h_val)
-        if deid not in donor_elem_max_h or h_f > donor_elem_max_h[deid]:
-            donor_elem_max_h[deid] = h_f
+    # V19: H is transferred by donor local interpolation / shape-function sampling only.
+    # Receiver H is capped at the donor local interpolated value; it is NEVER raised to
+    # the host-element maximum (the V18 element-max floor inflated E_FR +114% on C4 V18
+    # and broke the Step-1 hold gate).
     max_preserving_raised_count = 0
 
     for (deid, g), h_val in donor_history_dict.items():
@@ -437,11 +436,6 @@ def transfer_gp_history_gap_tg06_fixed(
             clamped_count += 1
         if meta["negative_prevented"]:
             negative_prevented_count += 1
-        if max_preserving and host_eid in donor_elem_max_h:
-            floor_v = donor_elem_max_h[host_eid]
-            if floor_v > h_val:
-                h_val = floor_v
-                max_preserving_raised_count += 1
         return h_val
 
     for r_eid in sorted(r_quads):
@@ -514,6 +508,7 @@ def transfer_gp_history_gap_tg06_fixed(
         "gap_tg_06_fixed": True,
         "max_preserving": bool(max_preserving),
         "max_preserving_raised_count": int(max_preserving_raised_count),
+        "h_transfer_policy": "donor_local_interpolation_cap",
     }
 
 
@@ -868,6 +863,7 @@ def transfer_and_project_receiver_state(
                 "gap_tg_06_fixed",
                 "max_preserving",
                 "max_preserving_raised_count",
+                "h_transfer_policy",
             )
         },
         "energy_and_consistency_accounting": accounting,
