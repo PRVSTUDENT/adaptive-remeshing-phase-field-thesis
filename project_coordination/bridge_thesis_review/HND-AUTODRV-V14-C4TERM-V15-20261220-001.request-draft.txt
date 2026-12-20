@@ -1,0 +1,162 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-AUTODRV-V14-C4TERM-V15-20261220-001",
+    "task_id":  "AUTODRV_V14_PARTIAL_AND_V15_PREP_V1",
+    "title":  "AUTODRV V14 live-verified (C1 c5 ACCEPTED 50.6% peak, c6 -8.71% at 10.9% peak; C4 c3 SOLVED 11206el -16.42%); v1.8.0 cost instrumentation added; C4 V15 submitted 1430628; C1 V15 staged",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch":  "exp/autonomous-driver-v1",
+    "commit_sha":  "319e49b02db26cf6dd1f5f8e75604c3f9f5fc2be",
+    "model_used":  "Gemini Helium (High)",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "method_c_complex_models_sequential",
+                              "numerical_uncertainty":  "V14 Step-1 controls fix verified live: C1 1430621 accepted c5 (8479el, -4.87%, 50.58% peak, 0 heal) and solved c6 h0 (11690el, RF2 0.0962kN=10.9% peak, -8.71% hold jump, now in c6 h1). C4 1430622 Exit0 STOPPED_PHYSICAL_SNAP_EVENT after c3 h0-h3 all solved (11206el, 0 heal, 7/7 holes OK, -16.42% hold jump). Root cause in both: fixed u2_advance let RF2 drop 31-40% on the old mesh before refining. V15 halves u2_advance (C4 0.0002, C1 0.00015) and enables v1.8.0 per-cycle cost instrumentation.",
+                              "expected_numerical_result":  "V15 C4 1430628 and C1 V15 (held until C1 V14 terminal) remesh twice as often during softening, keeping hold jumps within +-5% to RF2\u003c=5% severance, with native cycle_cost_breakdown JSON/CSV.",
+                              "indicator_type":  "METHOD_C_COMBINED_DRIVER",
+                              "indicator_role":  "METHOD_C_DRIVER",
+                              "causal_evidence_status":  "MISSING"
+                          },
+    "governance_status":  {
+                              "model_used":  "Gemini Helium (High)",
+                              "running_jobs":  [
+                                                   "1430621.mmaster02 (C1 V14, R shortq, c6 h1)",
+                                                   "1430628.mmaster02 (C4 V15, v1.8.0 cost instrumentation, submitted)"
+                                               ],
+                              "queued_jobs":  [
+                                                  "1430584.mmaster02 (C3 V5 MQ64, Q mediumq 64gb/36h est 07:05:42 waiting mem)"
+                                              ],
+                              "held_staged":  [
+                                                  "P0_case1_singlejob_v15_pathahead_entryq (VerifyOnly PASS, held until 1430621 terminal)"
+                                              ],
+                              "tolerances_unchanged":  "hold gate +/-5% RF2; healing==0; max 3 halvings; severance RF2\u003c=5% peak",
+                              "master_goal_status":  "OPEN"
+                          },
+    "per_cycle_cost_table_c4_v14":  {
+                                        "totals":  {
+                                                       "total_rejected_cycle_sec":  2458.23,
+                                                       "total_non_solve_prep_post_sec":  281.66,
+                                                       "total_solve_sec":  4462.19,
+                                                       "total_cycle_sec":  4743.85,
+                                                       "note":  "V14 ran v1.7.0 (pre-v1.8.0); native increments/iterations/preprocessing_sec logged starting with V15 (1430628).",
+                                                       "rejected_share_pct":  51.82
+                                                   },
+                                        "rows":  [
+                                                     {
+                                                         "elems":  2566,
+                                                         "total_sec":  1626.74,
+                                                         "accepted":  true,
+                                                         "h_heal":  null,
+                                                         "hold_jump_pct":  null,
+                                                         "attempt":  "coarse_donor",
+                                                         "d_heal":  null,
+                                                         "cycle":  0,
+                                                         "note":  "v1.7.0 pre-v1.8.0 (inc/iter logged from V15+)",
+                                                         "non_solve_sec":  59.32,
+                                                         "solve_sec":  1567.42
+                                                     },
+                                                     {
+                                                         "elems":  4764,
+                                                         "total_sec":  271.22,
+                                                         "accepted":  true,
+                                                         "h_heal":  0,
+                                                         "hold_jump_pct":  -2.6395,
+                                                         "attempt":  "cycle01_att01_h0",
+                                                         "d_heal":  0,
+                                                         "cycle":  1,
+                                                         "non_solve_sec":  21.02,
+                                                         "solve_sec":  250.2
+                                                     },
+                                                     {
+                                                         "elems":  7164,
+                                                         "total_sec":  387.66,
+                                                         "accepted":  true,
+                                                         "h_heal":  0,
+                                                         "hold_jump_pct":  -2.6863,
+                                                         "attempt":  "cycle02_att01_h0",
+                                                         "d_heal":  0,
+                                                         "cycle":  2,
+                                                         "non_solve_sec":  28.27,
+                                                         "solve_sec":  359.39
+                                                     },
+                                                     {
+                                                         "elems":  11206,
+                                                         "total_sec":  632.34,
+                                                         "accepted":  false,
+                                                         "h_heal":  0,
+                                                         "hold_jump_pct":  -16.418,
+                                                         "attempt":  "cycle03_att01_h0",
+                                                         "d_heal":  0,
+                                                         "cycle":  3,
+                                                         "non_solve_sec":  44.54,
+                                                         "solve_sec":  587.81
+                                                     },
+                                                     {
+                                                         "elems":  11206,
+                                                         "total_sec":  619.41,
+                                                         "accepted":  false,
+                                                         "h_heal":  0,
+                                                         "hold_jump_pct":  -16.418,
+                                                         "attempt":  "cycle03_att02_h1",
+                                                         "d_heal":  0,
+                                                         "cycle":  3,
+                                                         "non_solve_sec":  41.88,
+                                                         "solve_sec":  577.53
+                                                     },
+                                                     {
+                                                         "elems":  11206,
+                                                         "total_sec":  623.79,
+                                                         "accepted":  false,
+                                                         "h_heal":  0,
+                                                         "hold_jump_pct":  -16.418,
+                                                         "attempt":  "cycle03_att03_h2",
+                                                         "d_heal":  0,
+                                                         "cycle":  3,
+                                                         "non_solve_sec":  43.45,
+                                                         "solve_sec":  580.34
+                                                     },
+                                                     {
+                                                         "elems":  11206,
+                                                         "total_sec":  582.69,
+                                                         "accepted":  false,
+                                                         "h_heal":  0,
+                                                         "hold_jump_pct":  -16.418,
+                                                         "attempt":  "cycle03_att04_h3",
+                                                         "d_heal":  0,
+                                                         "cycle":  3,
+                                                         "non_solve_sec":  43.2,
+                                                         "solve_sec":  539.5
+                                                     }
+                                                 ]
+                                    },
+    "image_manifest":  [
+                           {
+                               "sha256":  "F5BC3AEFE008430E581DE70DAA30F3E95BF995F64D59FAC759991EB9DB85A36F",
+                               "case_dir":  "case4_real_v14",
+                               "path":  "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v14/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/319e49b02db26cf6dd1f5f8e75604c3f9f5fc2be/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v14/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+                               "case_id":  "CASE4",
+                               "artifact_kind":  "per_cycle_mesh_damage",
+                               "mesh_source_revision":  "C4 V14 commit 319e49b02db26cf6dd1f5f8e75604c3f9f5fc2be"
+                           },
+                           {
+                               "sha256":  "3EE4B2F5B5B41C940510E5D1B68E9C311B9DD4E6E840E706C08A0C6739EB99D7",
+                               "case_dir":  "case4_real_v14",
+                               "path":  "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v14/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/319e49b02db26cf6dd1f5f8e75604c3f9f5fc2be/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v14/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+                               "case_id":  "CASE4",
+                               "artifact_kind":  "per_cycle_mesh_damage",
+                               "mesh_source_revision":  "C4 V14 commit 319e49b02db26cf6dd1f5f8e75604c3f9f5fc2be"
+                           },
+                           {
+                               "sha256":  "6E934EF8DA706937F006EE811EE07BE3D2BCD962AC0D364F6E27B1E2C4BFFFFD",
+                               "case_dir":  "case4_real_v14",
+                               "path":  "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v14/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/319e49b02db26cf6dd1f5f8e75604c3f9f5fc2be/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v14/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+                               "case_id":  "CASE4",
+                               "artifact_kind":  "per_cycle_mesh_damage",
+                               "mesh_source_revision":  "C4 V14 commit 319e49b02db26cf6dd1f5f8e75604c3f9f5fc2be"
+                           }
+                       ]
+}

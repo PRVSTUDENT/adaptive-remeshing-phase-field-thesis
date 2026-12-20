@@ -1,0 +1,67 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-AUTODRV-V14-C4TERM-V15-20261220-001",
+
+  "task_id": "AUTODRV_V14_PARTIAL_AND_V15_PREP_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "review_summary": "V14 controls fix verified; C1 at 10.9% peak close to severance; C4 stopped -16.42% hold. Cost table received: rejected attempts 51.8% of C4 V14 cost. Flag: C4 c3 h0-h3 hold jump identical -16.418% — verify halving actually changes donor/advance, identical repeats waste ~10 min each.",
+
+  "evidence": ["commit 319e49b0", "C1 V14 c5 accepted 50.58% peak", "C4 V15 1430628 submitted with cost instrumentation"],
+
+  "gaps": ["severance pending", "halving effectiveness unverified"],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Monitor C1 V14 1430621 to terminal; if not severed submit staged C1 V15. Monitor C4 V15 1430628. Harvest with cost breakdown + images, bridge handoff, loop fix/test/submit until severed and Muse confirms. Verify halving changes advance/donor. No duplicates. Output <20 lines, hidden shells. Report model. Master OPEN.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "method_c_complex_models_sequential",
+
+    "numerical_uncertainty": "V15 severance pending; halving repeat check",
+
+    "expected_numerical_result": "Case1/Case4 driver severance RF2<=5% peak with per-cycle cost table",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING",
+
+    "causal_evidence": {
+
+      "donor_sha256": "F5BC3AEFE008430E581DE70DAA30F3E95BF995F64D59FAC759991EB9DB85A36F",
+
+      "donor_step": "V14 terminal harvest 319e49b0",
+
+      "indicator_frame_range": "V15 cycles pending",
+
+      "held_out_later_solution": "terminal pending",
+
+      "uses_future_frames": false,
+
+      "remesh_time": 1.0,
+
+      "maximum_indicator_time": 1.0
+
+    }
+
+  }
+
+}
