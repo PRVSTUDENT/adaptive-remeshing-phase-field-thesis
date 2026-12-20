@@ -36,7 +36,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-DRIVER_VERSION = "1.9.0"
+DRIVER_VERSION = "2.0.0"
 DRIVER_UPGRADE_SCHEMA = "DRIVER_PATHAHEAD_UPGRADE_V1"
 # Required feature set for the DRIVER_PATHAHEAD_UPGRADE_V1 revision. Each entry is
 # checked/enforced by validate_case_config + the Abaqus backend prepare metadata.
@@ -480,6 +480,38 @@ def is_step1_hold_only_breach(reasons: Sequence[str]) -> bool:
         str(r).startswith("RF2_HOLD_JUMP_") or str(r).startswith("E_EL_HOLD_JUMP_")
         for r in reasons
     )
+
+
+def is_invariant_healing_breach(
+    reasons: Sequence[str],
+    metrics: Dict[str, Any],
+    *,
+    same_healing_as_prev: bool = False,
+) -> bool:
+    """True iff the breach is hold/healing-only and healing is invariant under halving.
+
+    Step-1-only healing is independent of Step-2 advance; Step-2 healing is treated as
+    invariant only when the previous halved attempt reproduced identical healing counts.
+    """
+    if not reasons:
+        return False
+    inv_prefixes = (
+        "RF2_HOLD_JUMP_", "E_EL_HOLD_JUMP_",
+        "DAMAGE_HEALING_COUNT_", "HISTORY_HEALING_COUNT_",
+    )
+    if not all(str(r).startswith(inv_prefixes) for r in reasons):
+        return False
+    if not any(
+        str(r).startswith(("DAMAGE_HEALING_COUNT_", "HISTORY_HEALING_COUNT_"))
+        for r in reasons
+    ):
+        return False
+    step1_heal = int(metrics.get("d_healing_count_step1") or 0) > 0 or int(
+        metrics.get("h_healing_count_step1") or 0) > 0
+    step2_heal = int(metrics.get("d_healing_count_step2") or 0) > 0 or int(
+        metrics.get("h_healing_count_step2") or 0) > 0
+    step1_only = step1_heal and not step2_heal
+    return bool(step1_only or same_healing_as_prev)
 
 
 def evaluate_path_ahead_guard(cfg: Dict[str, Any], metrics: Dict[str, Any],
@@ -1287,7 +1319,19 @@ class AutonomousDriver:
             "e_fr_hold_end_jump_pct": _round_or_none(metrics.get("e_fr_hold_end_jump_pct"), 4),
             "d_healing_count": metrics.get("d_healing_count"),
             "h_healing_count": metrics.get("h_healing_count"),
+            "d_healing_count_step1": metrics.get("d_healing_count_step1"),
+            "d_healing_count_step2": metrics.get("d_healing_count_step2"),
+            "h_healing_count_step1": metrics.get("h_healing_count_step1"),
+            "h_healing_count_step2": metrics.get("h_healing_count_step2"),
             "min_dd": metrics.get("min_dd"), "min_dh": metrics.get("min_dh"),
+            "min_dd_step": metrics.get("min_dd_step"),
+            "min_dd_inc": metrics.get("min_dd_inc"),
+            "min_dd_elem": metrics.get("min_dd_elem"),
+            "min_dd_gp": metrics.get("min_dd_gp"),
+            "min_dd_xy_mm": metrics.get("min_dd_xy_mm"),
+            "min_dh_elem": metrics.get("min_dh_elem"),
+            "min_dh_gp": metrics.get("min_dh_gp"),
+            "min_dh_xy_mm": metrics.get("min_dh_xy_mm"),
             "rf2_end_kN": rf2_end,
             "e_el_end_kNmm": metrics.get("e_el_end_kNmm", metrics.get("e_elastic_kNmm")),
             "e_fr_end_kNmm": metrics.get("e_fr_end_kNmm", metrics.get("e_fracture_kNmm")),
@@ -1527,6 +1571,16 @@ class AutonomousDriver:
             e_fr_hold_end_jump_pct=metrics.get("e_fr_hold_end_jump_pct"),
             d_healing_count=metrics.get("d_healing_count"),
             h_healing_count=metrics.get("h_healing_count"),
+            d_healing_count_step1=metrics.get("d_healing_count_step1"),
+            d_healing_count_step2=metrics.get("d_healing_count_step2"),
+            h_healing_count_step1=metrics.get("h_healing_count_step1"),
+            h_healing_count_step2=metrics.get("h_healing_count_step2"),
+            min_dd=metrics.get("min_dd"),
+            min_dd_step=metrics.get("min_dd_step"),
+            min_dd_inc=metrics.get("min_dd_inc"),
+            min_dd_elem=metrics.get("min_dd_elem"),
+            min_dd_gp=metrics.get("min_dd_gp"),
+            min_dd_xy_mm=metrics.get("min_dd_xy_mm"),
             rf2_end_kN=metrics.get("rf2_end_kN"),
             max_d_end=metrics.get("max_d_end"),
             elems=metrics.get("elems", (result.get("state") or {}).get("elems")),
@@ -1612,6 +1666,44 @@ class AutonomousDriver:
             self.logger.event(
                 "stop_hold_breach_invariant_under_halving", attempt_id=attempt_id, cycle=c,
                 halving_level=h, attempts_in_cycle=a, last_reasons=decision["reasons"],
+            )
+            return "stopped"
+        same_healing_as_prev = False
+        if a > 1 and len(self.history) >= 2:
+            prev_row = self.history[-2]
+            same_healing_as_prev = bool(
+                prev_row.get("cycle") == c
+                and prev_row.get("kind") == "CYCLE_ATTEMPT"
+                and prev_row.get("d_healing_count") == row.get("d_healing_count")
+                and prev_row.get("h_healing_count") == row.get("h_healing_count")
+                and (
+                    int(row.get("d_healing_count") or 0) > 0
+                    or int(row.get("h_healing_count") or 0) > 0
+                )
+            )
+        if (
+            stop_inv
+            and decision["status"] == REJECTED_GATE_BREACH
+            and is_invariant_healing_breach(
+                decision["reasons"], metrics, same_healing_as_prev=same_healing_as_prev)
+        ):
+            self.status = STATUS_STOPPED_PHYSICAL_SNAP_EVENT
+            self.termination_reason = "STEP1_OR_HEALING_GATE_BREACH_INVARIANT_UNDER_MONOTONIC_HALF_ADVANCE"
+            self.phase = "terminal"
+            self._save_checkpoint()
+            self.logger.event(
+                "stop_healing_breach_invariant_under_halving", attempt_id=attempt_id,
+                cycle=c, halving_level=h, attempts_in_cycle=a,
+                last_reasons=decision["reasons"],
+                same_healing_as_prev=bool(same_healing_as_prev),
+                d_healing_count_step1=metrics.get("d_healing_count_step1"),
+                d_healing_count_step2=metrics.get("d_healing_count_step2"),
+                min_dd=metrics.get("min_dd"),
+                min_dd_step=metrics.get("min_dd_step"),
+                min_dd_inc=metrics.get("min_dd_inc"),
+                min_dd_elem=metrics.get("min_dd_elem"),
+                min_dd_gp=metrics.get("min_dd_gp"),
+                min_dd_xy_mm=metrics.get("min_dd_xy_mm"),
             )
             return "stopped"
         if h < max_h:

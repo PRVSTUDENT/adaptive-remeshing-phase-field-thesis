@@ -656,6 +656,7 @@ def transfer_donor_state_to_conforming_mesh(
     slit_a0: float = 0.50,
     energy_consistent_h_projection: bool = False,
     l0_mm: Optional[float] = None,
+    max_preserving: bool = False,
 ) -> Tuple[aic.CommittedState, Dict[str, Any]]:
     """Interpolate (u, d, d_lb) onto a conforming Q4+T3 receiver mesh and apply GAP-TG-06 + POS_M lift.
 
@@ -677,6 +678,7 @@ def transfer_donor_state_to_conforming_mesh(
         donor.d_lb,
         slit_y=slit_y,
         slit_a0=slit_a0,
+        max_preserving=max_preserving,
     )
     donor_dict = itd2._mesh_to_transfer_dict(donor.mesh)
 
@@ -708,8 +710,13 @@ def transfer_donor_state_to_conforming_mesh(
         Gc=osh.GC,
         l0=(osh.L0 if l0_mm is None else float(l0_mm)),
         k_res=osh.K_RES,
+        max_preserving=max_preserving,
     )
     d_init = {int(n): float(v) for n, v in d_init.items()}
+    lb_init = {int(n): max(float(v), d_init.get(int(n), 0.0)) for n, v in lb_init.items()}
+    if max_preserving:
+        tr_mech = dict(tr_mech)
+        tr_mech["transfer_max_preserving"] = True
 
     tr = aic.CommittedState(
         ext_step=donor.ext_step,

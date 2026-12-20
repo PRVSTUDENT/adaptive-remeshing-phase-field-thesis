@@ -450,6 +450,9 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             ("case1", "case1_v9.json", "P0_case1_singlejob_v17_pathahead_entryq",
              "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V17_MANIFEST.json", "AUTODRV_C1_BUNDLE.tar.gz",
              "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V17"),
+            ("case4", "case4_v10.json", "P2_case4_singlejob_v18_pathahead_entryq",
+             "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V18_MANIFEST.json", "AUTODRV_C4_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V18"),
         ]
         for case, cfg_name, pkg_dir, manifest_name, bundle, contract in cases:
             cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / cfg_name)
@@ -906,6 +909,62 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
         self.assertEqual(int(cfg["cycle"]["step2_num_increments"]), 80)
         self.assertAlmostEqual(cfg["cycle"]["step2_settle_frac"], 0.40, places=12)
         self.assertTrue(cfg["cycle"]["stop_on_invariant_hold_breach"])
+
+    def test_19_v18_max_preserving_transfer_floor_and_healing_early_stop(self) -> None:
+        """V18 regression: Step-1-only healing is invariant; Step-2 healing requires
+        reproduction across a halving; prepare applies max-preserving transfer and
+        d_lb := max(d_lb, transferred d) floor."""
+        self.assertTrue(core.is_invariant_healing_breach(
+            ["DAMAGE_HEALING_COUNT_1"],
+            {"d_healing_count_step1": 1, "d_healing_count_step2": 0}))
+        self.assertFalse(core.is_invariant_healing_breach(
+            ["DAMAGE_HEALING_COUNT_1"],
+            {"d_healing_count_step1": 0, "d_healing_count_step2": 1}))
+        self.assertTrue(core.is_invariant_healing_breach(
+            ["DAMAGE_HEALING_COUNT_1"],
+            {"d_healing_count_step1": 0, "d_healing_count_step2": 1},
+            same_healing_as_prev=True))
+        self.assertFalse(core.is_invariant_healing_breach(
+            ["STEP2_U2_NON_MONOTONIC"], {"d_healing_count_step1": 1}))
+        cfg = _load_cfg("case4_v9.json")
+        st, meta = _synthetic_state(cfg, center=(0.56, 0.50), d_peak=0.80, width=0.03,
+                                    u2_mm=0.00645)
+        meta = dict(meta)
+        meta["causal_prefix_step"] = 2
+        meta["causal_prefix_inc"] = 80
+        backend = ab.AbaqusBackend(cfg, repo_root=REPO_ROOT)
+        aid = "cycle07_att01_h0"
+        backend._states[aid] = st
+        backend._metas[aid] = meta
+        summary = ab._state_summary_from_committed(
+            st, meta, attempt_id=aid, label="C07",
+            inp_rel=f"attempts/{aid}/AUTOC4_CYCLE07_ATT01_H0.inp",
+            ev_rel=f"attempts/{aid}",
+            loader={"kind": "terminal", "inp_rel": "x", "ev_rel": "y", "step": 2,
+                    "inc": 80, "source_job_id": "synthetic", "attempt_id": aid})
+        req = {
+            "cycle": 8, "attempt_index": 1, "halving_level": 0,
+            "advance_mm": 0.0001, "target_u2_mm": 0.00655,
+            "attempt_id": "cycle08_att01_h0",
+            "donor_state": summary, "base_donor_state": summary,
+        }
+        td = tempfile.TemporaryDirectory(prefix="autodrv_v18_floor_")
+        self.addCleanup(td.cleanup)
+        prep = backend.prepare_cycle_attempt(cfg, Path(td.name), req)
+        pm = prep["prep_meta"]
+        self.assertTrue(pm["transfer_max_preserving"])
+        self.assertTrue(pm["d_lb_floor"]["enabled"])
+        self.assertGreaterEqual(int(pm["d_lb_floor"]["raised_nodes"]), 0)
+        ob = (prep["attempt_dir"] / "cb_obstacle_v1.txt").read_text(encoding="ascii")
+        lb_block = ob.split("BEGIND_LB\n", 1)[1].split("\nENDOFD_LB", 1)[0].splitlines()
+        bounds = {int(p[0]): (float(p[1]), float(p[2])) for p in
+                  (ln.split() for ln in lb_block if ln.strip())}
+        snap = json.loads((prep["attempt_dir"] / "mesh_damage_snapshot.json").read_text(encoding="utf-8"))
+        dmap = {int(n): float(v) for n, v in snap["d_node"]}
+        for n, (vlb, vub) in bounds.items():
+            self.assertLessEqual(vlb, vub + 1e-12)
+            self.assertLessEqual(vlb, 1.0 + 1e-12)
+            self.assertGreaterEqual(vlb, dmap[n] - 1e-4, msg=f"node {n} lb floor")
 
     @staticmethod
     def _load_mod(name: str, path: Path):

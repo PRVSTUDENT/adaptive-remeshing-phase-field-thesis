@@ -352,6 +352,7 @@ def _interpolate_nodal_state_nonmatching(
     slit_y: float = 0.50,
     slit_a0: float = 0.50,
     bin_size: float = 0.01,
+    max_preserving: bool = False,
 ) -> Tuple[Dict[int, Tuple[float, float]], Dict[int, float], Dict[int, float]]:
     """Transfer (u, d, d_lb) between arbitrary nonmatching meshes using same-flank host lookup."""
     src_all = {**src_mesh.quads, **src_mesh.tris}
@@ -419,7 +420,11 @@ def _interpolate_nodal_state_nonmatching(
         u1 = sum(w[i] * u_src[host_conn[i]][0] for i in range(len(host_conn)))
         u2 = sum(w[i] * u_src[host_conn[i]][1] for i in range(len(host_conn)))
         dv = max(0.0, min(1.0, sum(w[i] * d_src[host_conn[i]] for i in range(len(host_conn)))))
+        if max_preserving:
+            dv = max(dv, max(float(d_src[host_conn[i]]) for i in range(len(host_conn))))
         lbv = max(0.0, min(dv, sum(w[i] * d_lb_src[host_conn[i]] for i in range(len(host_conn)))))
+        if max_preserving:
+            lbv = max(lbv, dv)
         u_dst[nid] = (float(u1), float(u2))
         d_dst[nid] = float(dv)
         lb_dst[nid] = float(lbv)

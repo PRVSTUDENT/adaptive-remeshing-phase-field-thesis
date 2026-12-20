@@ -1394,23 +1394,56 @@ def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
     prev_d = prev_h = None
     min_dd = min_dh = 0.0
     heal_d = heal_h = 0
+    heal_d_step1 = heal_d_step2 = 0
+    heal_h_step1 = heal_h_step2 = 0
+    min_dd_step = min_dd_inc = min_dd_elem = min_dd_gp = None
+    min_dd_xy = None
+    min_dh_step = min_dh_inc = min_dh_elem = min_dh_gp = None
+    min_dh_xy = None
     n_frames = 0
-    for st in steps:
+    for step_i, st in enumerate(steps, start=1):
         for fr in st.get("frames", []):
-            if int(fr.get("increment", 0)) == 0:
+            inc_i = int(fr.get("increment", 0))
+            if inc_i == 0:
                 continue
             n_frames += 1
             cur_d = {(int(r[0]), int(r[1])): float(r[2]) for r in fr["sdvs"]["SDV1"]}
             cur_h = {(int(r[0]), int(r[1])): float(r[2]) for r in fr["sdvs"]["SDV2"]}
             if prev_d is not None and set(cur_d) == set(prev_d):
-                dd = min(cur_d[k] - prev_d[k] for k in cur_d)
-                dh = min(cur_h[k] - prev_h[k] for k in cur_h)
-                min_dd = min(min_dd, dd)
-                min_dh = min(min_dh, dh)
+                kd = min(cur_d, key=lambda k: cur_d[k] - prev_d[k])
+                dd = cur_d[kd] - prev_d[kd]
+                kh = min(cur_h, key=lambda k: cur_h[k] - prev_h[k])
+                dh = cur_h[kh] - prev_h[kh]
+                if dd < min_dd:
+                    min_dd = dd
+                    min_dd_step, min_dd_inc = step_i, inc_i
+                    min_dd_elem, min_dd_gp = int(kd[0]), int(kd[1])
+                    try:
+                        cx, cy = _elem_centroid(mesh_model, int(kd[0]))
+                        min_dd_xy = [float(cx), float(cy)]
+                    except Exception:
+                        min_dd_xy = None
+                if dh < min_dh:
+                    min_dh = dh
+                    min_dh_step, min_dh_inc = step_i, inc_i
+                    min_dh_elem, min_dh_gp = int(kh[0]), int(kh[1])
+                    try:
+                        cx, cy = _elem_centroid(mesh_model, int(kh[0]))
+                        min_dh_xy = [float(cx), float(cy)]
+                    except Exception:
+                        min_dh_xy = None
                 if dd < -1.0e-8:
                     heal_d += 1
+                    if step_i == 1:
+                        heal_d_step1 += 1
+                    else:
+                        heal_d_step2 += 1
                 if dh < -1.0e-12:
                     heal_h += 1
+                    if step_i == 1:
+                        heal_h_step1 += 1
+                    else:
+                        heal_h_step2 += 1
             prev_d, prev_h = cur_d, cur_h
 
     tip_rule = str(geom.get("tip_rule", "max_x_d_ge_threshold"))
@@ -1489,7 +1522,17 @@ def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
         "rf2_hold_end_kN": s1_end["rf2_kN"],
         "d_healing_count": int(heal_d),
         "h_healing_count": int(heal_h),
+        "d_healing_count_step1": int(heal_d_step1),
+        "d_healing_count_step2": int(heal_d_step2),
+        "h_healing_count_step1": int(heal_h_step1),
+        "h_healing_count_step2": int(heal_h_step2),
         "min_dd": float(min_dd), "min_dh": float(min_dh),
+        "min_dd_step": min_dd_step, "min_dd_inc": min_dd_inc,
+        "min_dd_elem": min_dd_elem, "min_dd_gp": min_dd_gp,
+        "min_dd_xy_mm": min_dd_xy,
+        "min_dh_step": min_dh_step, "min_dh_inc": min_dh_inc,
+        "min_dh_elem": min_dh_elem, "min_dh_gp": min_dh_gp,
+        "min_dh_xy_mm": min_dh_xy,
         "n_frames_post_hold": int(n_frames),
         "rf2_end_kN": s2_end["rf2_kN"],
         "e_el_end_kNmm": s2_end["e_el_kNmm"],
@@ -1864,7 +1907,8 @@ class AbaqusBackend:
         ref_out["hole_checks"] = hole_checks
 
         tr_state, tr_mech = cgr.transfer_donor_state_to_conforming_mesh(
-            donor_st, ref_out, slit_y=sy, slit_a0=sa, l0_mm=float(cfg["l0_mm"]))
+            donor_st, ref_out, slit_y=sy, slit_a0=sa, l0_mm=float(cfg["l0_mm"]),
+            max_preserving=True)
         tr_state.remesh_cycle = cycle
         tr_state.u_ext_mm = float(donor_st.u_ext_mm)
         if len(tr_state.mesh.hanging_ties) != 0:
@@ -1909,6 +1953,14 @@ class AbaqusBackend:
         for _n, _v in list(tr_state.d_lb.items()):
             if float(_v) > 1.0 + 1e-12:
                 raise RuntimeError(f"Transferred obstacle d_lb exceeds upper bound at node {_n}: {_v}")
+        d_lb_floor_raised = 0
+        for _n, _d in list(tr_state.d_node.items()):
+            _dv = max(0.0, min(1.0, float(_d)))
+            _lb = float(tr_state.d_lb.get(_n, 0.0))
+            _new_lb = max(_lb, _dv)
+            if _new_lb > _lb + 1e-15:
+                d_lb_floor_raised += 1
+            tr_state.d_lb[_n] = min(1.0, _new_lb)
 
         u2_hold = float(donor_st.u_ext_mm)
         accepted_donor_u2 = donor_summary.get("u2_mm")
@@ -1980,6 +2032,12 @@ class AbaqusBackend:
                 "value": 1.0,
                 "saturated_tol": cgr.D_SATURATED_TOL,
                 "rule": "transferred d or d_lb >= 1-tol pinned as Dirichlet DOF3=1",
+            },
+            "transfer_max_preserving": bool(tr_mech.get("transfer_max_preserving", False)),
+            "d_lb_floor": {
+                "enabled": True,
+                "raised_nodes": int(d_lb_floor_raised),
+                "rule": "d_lb := max(transferred d_lb, transferred d)",
             },
             "distorted_repair": _json_safe(ref_out.get("distorted_repair")),
             "bc_collar": {
@@ -2213,6 +2271,7 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v9.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v8.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v9.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v10.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v2.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v3.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v4.json",

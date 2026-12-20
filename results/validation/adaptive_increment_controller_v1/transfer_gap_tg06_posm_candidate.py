@@ -325,6 +325,7 @@ def transfer_gp_history_gap_tg06_fixed(
     containment_tol: float = 1e-5,
     fallback_containment_tol: float = 0.05,
     allow_zero_based_tri_key: bool = True,
+    max_preserving: bool = False,
 ) -> Dict[str, Any]:
     """
     Replaces both buggy Case-3 transfer_gp_history and partial tri fallback with one
@@ -333,6 +334,12 @@ def transfer_gp_history_gap_tg06_fixed(
     d_nodes, d_quads, d_tris = _normalize_mesh_elements(donor_mesh)
     d_all_donor = {**d_quads, **d_tris}
     r_nodes, r_quads, r_tris = _normalize_mesh_elements(receiver_mesh)
+    donor_elem_max_h: Dict[int, float] = {}
+    for (deid, _g), h_val in donor_history_dict.items():
+        h_f = float(h_val)
+        if deid not in donor_elem_max_h or h_f > donor_elem_max_h[deid]:
+            donor_elem_max_h[deid] = h_f
+    max_preserving_raised_count = 0
 
     for (deid, g), h_val in donor_history_dict.items():
         if not math.isfinite(float(h_val)) or float(h_val) < 0.0:
@@ -369,7 +376,7 @@ def transfer_gp_history_gap_tg06_fixed(
     ) -> float:
         nonlocal extrapolation_count, clamped_count, negative_prevented_count
         nonlocal max_extrap_dist, fallback_count, tri_host_reads, quad_host_reads
-        nonlocal cross_flank_violations
+        nonlocal cross_flank_violations, max_preserving_raised_count
 
         host_eid, host_conn, xi_c, eta_c, c_dist, used_fallback = _locate_host_donor_element(
             r_eid=r_eid,
@@ -430,6 +437,11 @@ def transfer_gp_history_gap_tg06_fixed(
             clamped_count += 1
         if meta["negative_prevented"]:
             negative_prevented_count += 1
+        if max_preserving and host_eid in donor_elem_max_h:
+            floor_v = donor_elem_max_h[host_eid]
+            if floor_v > h_val:
+                h_val = floor_v
+                max_preserving_raised_count += 1
         return h_val
 
     for r_eid in sorted(r_quads):
@@ -500,6 +512,8 @@ def transfer_gp_history_gap_tg06_fixed(
         "exceptional_mappings": exceptional_mappings,
         "limiter_mode": limiter_mode,
         "gap_tg_06_fixed": True,
+        "max_preserving": bool(max_preserving),
+        "max_preserving_raised_count": int(max_preserving_raised_count),
     }
 
 
@@ -791,6 +805,7 @@ def transfer_and_project_receiver_state(
     Gc: float = DEFAULT_GC_KN_MM,
     l0: float = DEFAULT_L0_MM,
     k_res: float = DEFAULT_K_RES,
+    max_preserving: bool = False,
 ) -> Dict[str, Any]:
     """
     End-to-end isolated candidate pipeline:
@@ -808,6 +823,7 @@ def transfer_and_project_receiver_state(
         slit_a0=slit_a0,
         bin_size=bin_size,
         bypass_same_mesh_shortcut=bypass_same_mesh_shortcut,
+        max_preserving=max_preserving,
     )
     mech = compute_receiver_gp_mechanics_and_energies(
         receiver_mesh=receiver_mesh,
@@ -850,6 +866,8 @@ def transfer_and_project_receiver_state(
                 "exceptional_mappings",
                 "limiter_mode",
                 "gap_tg_06_fixed",
+                "max_preserving",
+                "max_preserving_raised_count",
             )
         },
         "energy_and_consistency_accounting": accounting,
