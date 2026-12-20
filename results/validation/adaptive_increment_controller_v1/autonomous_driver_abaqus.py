@@ -2275,6 +2275,7 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v9.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v10.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v11.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v12.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v8.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v9.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v10.json",

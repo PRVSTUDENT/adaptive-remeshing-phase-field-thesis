@@ -70,7 +70,7 @@ req = {
  "requested_review": {
   "decision_type_B_scientific_acceptance": "Accept C1 V19R1 terminal evidence, cost table, images, and hold -7.37% at c11 finding.",
   "decision_type_C_overall_goal": "Master goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 remains OPEN.",
-  "question": "C1 V19R1 1430737: 10 accepted cycles, c10 0.62736 kN = 73.87% peak, c11 h0 hold -7.3744% E_FR +26.42%, 0 healing, early stop. C4 V20 1430749 submitted (v2.2.0 plain d interpolation + d_lb floor + H cap); C3 V8 1430711 queued. Please direct C1 V20 on v2.2.0 and confirm whether C4/C1 V20 family is next; Master OPEN."}
+  "question": "C1 V19R1 1430737: 10 accepted cycles, c10 0.62736 kN = 73.87% peak, c11 h0 hold -7.3744% E_FR +26.42%, 0 healing, early stop. C4 V20 1430749 submitted (v2.2.0 plain d interpolation + d_lb floor + H cap); C3 V8 1430711 queued. Please direct C1 V20 on v2.2.0 and confirm whether C4/C1 V20 family is next; Master OPEN."}}
 out = ROOT / "project_coordination/bridge_thesis_review" / f"{HID}.request-draft.txt"
 out.write_text("INDEPENDENT_STRUCTURED_REVIEW_V1\n" + json.dumps(req, indent=4) + "\n", encoding="utf-8")
 print("WROTE", out, "images", len(imgs))

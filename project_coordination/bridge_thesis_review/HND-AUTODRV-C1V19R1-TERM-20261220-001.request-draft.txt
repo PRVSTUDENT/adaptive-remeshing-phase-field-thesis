@@ -1,0 +1,276 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-AUTODRV-C1V19R1-TERM-20261220-001",
+    "task_id": "AUTODRV_C1_V19R1_TERMINAL_20261220",
+    "title": "C1 V19R1 1430737 terminal (10 accepted, c10 73.87% peak, c11 h0 hold -7.3744% E_FR +26.42%, 0 healing)",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch": "exp/autonomous-driver-v1",
+    "commit_sha": "678414db897bbb2e7be917d37c68f72881b50ce1",
+    "model_used": "Command Code coordinator (DeepSeek V4.1 Flash High); read-only audit subagent stealth/crux-alpha:free",
+    "research_contract": {
+        "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+        "method": "METHOD_C",
+        "operation": "method_c_complex_models_sequential",
+        "numerical_uncertainty": "C1 V19R1 1430737 F/Exit0 00:55:41 mem 10.04GB: 10 accepted cycles, peak 0.84927277 kN; c10 0.6273599 kN = 73.8702% peak; c11 h0 solved 14334 elems, 0 healing, rejected RF2_HOLD_JUMP -7.3744% (E_FR +26.4172%), RF2 end 0.47389828 kN = 55.80% peak; early-stop after h0. Progress from C1 V18 9 accepted c10 hold -6.02%; c11 still hold breach with d max-preserving. C4 V20 1430749 submitted (v2.2.0 plain d); queued shortq. C3 V8 1430711 queued mediumq.",
+        "expected_numerical_result": "Review C1 V19R1 terminal and direct C1 V20 on v2.2.0 (plain donor d interpolation + d_lb floor + H cap); Master OPEN.",
+        "indicator_type": "METHOD_C_COMBINED_DRIVER",
+        "indicator_role": "METHOD_C_DRIVER",
+        "causal_evidence_status": "MISSING"
+    },
+    "governance_status": {
+        "model_used": "Command Code coordinator (DeepSeek V4.1 Flash High); read-only audit subagent stealth/crux-alpha:free",
+        "active_jobs": [
+            "1430749.mmaster02 (C4 V20, Q shortq)",
+            "1430711.mmaster02 (C3 V8 MQ64, Q mediumq 64GB/36h)"
+        ],
+        "tolerances_unchanged": "hold gate +/-5% RF2; healing==0; max 3 halvings; severance RF2<=5% peak",
+        "master_goal_status": "OPEN"
+    },
+    "terminal_results": {
+        "1430737": {
+            "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V19R1",
+            "case": "case1",
+            "queue": "shortq",
+            "exit_status": 0,
+            "walltime": "00:55:41",
+            "cput": "00:52:51",
+            "mem_kb": 10035824,
+            "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+            "accepted_cycles": 10,
+            "rejected_attempts": 1,
+            "peak_rf2_kN": 0.84927277,
+            "last_accepted_rf2_kN": 0.6273599,
+            "last_accepted_pct_peak": 73.8702,
+            "cycle11_rf2_kN": 0.47389828,
+            "cycle11_pct_peak": 55.8005,
+            "cycle11_elems": 14334,
+            "rf2_hold_end_jump_pct": -7.3744,
+            "e_fr_hold_end_jump_pct": 26.4172,
+            "max_d_end": 1.0,
+            "max_elems_accepted": 10748,
+            "d_healing_accepted": 0,
+            "h_healing_accepted": 0,
+            "max_abs_rf2_hold_jump_pct_accepted": 3.0082,
+            "driver_version": "2.1.0",
+            "config": "case1_v11.json",
+            "termination_reason": "STEP1_HOLD_GATE_BREACH_INVARIANT_UNDER_MONOTONIC_HALF_ADVANCE"
+        }
+    },
+    "per_cycle_cost_table_c1_v19r1": [
+        {
+            "cycle": 0,
+            "attempt": "coarse_donor",
+            "elems": 2906,
+            "solve_sec": 328.73,
+            "total_sec": 342.94
+        },
+        {
+            "cycle": 1,
+            "elems": 3778,
+            "rf2_pct": 99.6042,
+            "solve_sec": 108.36,
+            "total_sec": 130.64
+        },
+        {
+            "cycle": 2,
+            "elems": 4211,
+            "rf2_pct": 99.8986,
+            "solve_sec": 106.15,
+            "total_sec": 128.56
+        },
+        {
+            "cycle": 3,
+            "elems": 4441,
+            "rf2_pct": 100.0,
+            "solve_sec": 118.67,
+            "total_sec": 141.4
+        },
+        {
+            "cycle": 4,
+            "elems": 4829,
+            "rf2_pct": 100.0,
+            "solve_sec": 131.74,
+            "total_sec": 154.77
+        },
+        {
+            "cycle": 5,
+            "elems": 5447,
+            "rf2_pct": 100.0,
+            "solve_sec": 130.84,
+            "total_sec": 155.54
+        },
+        {
+            "cycle": 6,
+            "elems": 6097,
+            "rf2_pct": 100.0,
+            "solve_sec": 148.82,
+            "total_sec": 174.53
+        },
+        {
+            "cycle": 7,
+            "elems": 6654,
+            "rf2_pct": 100.0,
+            "solve_sec": 158.34,
+            "total_sec": 185.27
+        },
+        {
+            "cycle": 8,
+            "elems": 7392,
+            "rf2_pct": 100.0,
+            "solve_sec": 170.71,
+            "total_sec": 198.87
+        },
+        {
+            "cycle": 9,
+            "elems": 8378,
+            "rf2_pct": 92.5382,
+            "solve_sec": 332.09,
+            "total_sec": 362.3
+        },
+        {
+            "cycle": 10,
+            "elems": 10748,
+            "rf2_pct": 73.8702,
+            "solve_sec": 575.41,
+            "total_sec": 615.25
+        },
+        {
+            "cycle": 11,
+            "accepted": false,
+            "elems": 14334,
+            "rf2_hold_jump_pct": -7.3744,
+            "solve_sec": 689.85,
+            "total_sec": 746.27
+        }
+    ],
+    "image_manifest": [
+        {
+            "case_id": "CASE1",
+            "case_dir": "case1_real_v19r1",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/C1_V19R1_composite_cycles01_08_10_11h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/C1_V19R1_composite_cycles01_08_10_11h0_mesh_damage.png",
+            "sha256": "09CDD9B45A0579772F311FF9DEBEFD49A4BD6A972D6820C8DC1FED63F0773E86",
+            "artifact_kind": "per_cycle_mesh_damage_composite",
+            "mesh_source_revision": "case1_v11.json v2.1.0 / commit 678414db897b"
+        },
+        {
+            "case_id": "CASE1",
+            "case_dir": "case1_real_v19r1",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+            "sha256": "C7030A3BE498B04F73C3102D2C52D1D876FD8F03F62909395A162A79E240F5B0",
+            "artifact_kind": "per_cycle_mesh_damage",
+            "mesh_source_revision": "case1_v11.json v2.1.0 / commit 678414db897b"
+        },
+        {
+            "case_id": "CASE1",
+            "case_dir": "case1_real_v19r1",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+            "sha256": "DCB93F18D222AC90FC174F1ABDA97D95FD3ECB5FC5AFEA838715EE68A42987D2",
+            "artifact_kind": "per_cycle_mesh_damage",
+            "mesh_source_revision": "case1_v11.json v2.1.0 / commit 678414db897b"
+        },
+        {
+            "case_id": "CASE1",
+            "case_dir": "case1_real_v19r1",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+            "sha256": "0242085BFF7BA357FB9A7D89F352376A9015675B891B3845C060A9FD1DA40579",
+            "artifact_kind": "per_cycle_mesh_damage",
+            "mesh_source_revision": "case1_v11.json v2.1.0 / commit 678414db897b"
+        },
+        {
+            "case_id": "CASE1",
+            "case_dir": "case1_real_v19r1",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_04_cycle04_att01_h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_04_cycle04_att01_h0_mesh_damage.png",
+            "sha256": "082180D430AEAF11F171C1945BACC8F7367024984A544E86617B5EBD632E508F",
+            "artifact_kind": "per_cycle_mesh_damage",
+            "mesh_source_revision": "case1_v11.json v2.1.0 / commit 678414db897b"
+        },
+        {
+            "case_id": "CASE1",
+            "case_dir": "case1_real_v19r1",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_05_cycle05_att01_h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_05_cycle05_att01_h0_mesh_damage.png",
+            "sha256": "A6B1E64BCB0DAAD437E7F5F9170C88EB21E8AF778A83869FE234AB446B5D3775",
+            "artifact_kind": "per_cycle_mesh_damage",
+            "mesh_source_revision": "case1_v11.json v2.1.0 / commit 678414db897b"
+        },
+        {
+            "case_id": "CASE1",
+            "case_dir": "case1_real_v19r1",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_06_cycle06_att01_h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_06_cycle06_att01_h0_mesh_damage.png",
+            "sha256": "1064A5C39CDF945981162E4541CDC7C17C75F2D52081512130D944D9DE87302D",
+            "artifact_kind": "per_cycle_mesh_damage",
+            "mesh_source_revision": "case1_v11.json v2.1.0 / commit 678414db897b"
+        },
+        {
+            "case_id": "CASE1",
+            "case_dir": "case1_real_v19r1",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_07_cycle07_att01_h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_07_cycle07_att01_h0_mesh_damage.png",
+            "sha256": "F1418A99A9567C6FD655FF3DB4DE0C5AAFCFFFA7422591D14C9B3AEFFB2A0D9B",
+            "artifact_kind": "per_cycle_mesh_damage",
+            "mesh_source_revision": "case1_v11.json v2.1.0 / commit 678414db897b"
+        },
+        {
+            "case_id": "CASE1",
+            "case_dir": "case1_real_v19r1",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_08_cycle08_att01_h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_08_cycle08_att01_h0_mesh_damage.png",
+            "sha256": "FB3FDE2867B42F2AC3C132068C473C18D10A5E6BE6F1569B16F6B2AC2A973F05",
+            "artifact_kind": "per_cycle_mesh_damage",
+            "mesh_source_revision": "case1_v11.json v2.1.0 / commit 678414db897b"
+        },
+        {
+            "case_id": "CASE1",
+            "case_dir": "case1_real_v19r1",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_09_cycle09_att01_h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_09_cycle09_att01_h0_mesh_damage.png",
+            "sha256": "387A1050A41F5AB5C28D9BA56D97A23D823232CB82B9ABBF8FDD76D577116F2D",
+            "artifact_kind": "per_cycle_mesh_damage",
+            "mesh_source_revision": "case1_v11.json v2.1.0 / commit 678414db897b"
+        },
+        {
+            "case_id": "CASE1",
+            "case_dir": "case1_real_v19r1",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_10_cycle10_att01_h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_10_cycle10_att01_h0_mesh_damage.png",
+            "sha256": "55AE5B16AF567D8962EF06D6DDD678A4F9EC055E98DE60E791F6D0CA052BA3D6",
+            "artifact_kind": "per_cycle_mesh_damage",
+            "mesh_source_revision": "case1_v11.json v2.1.0 / commit 678414db897b"
+        },
+        {
+            "case_id": "CASE1",
+            "case_dir": "case1_real_v19r1",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_11_cycle11_att01_h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/figures/cycle_mesh_damage/cycle_11_cycle11_att01_h0_mesh_damage.png",
+            "sha256": "911D06996C58AD22A4F4E2A5D697253F5CA227E17FE5CD6C0C18F0892ACB3AA8",
+            "artifact_kind": "per_cycle_mesh_damage",
+            "mesh_source_revision": "case1_v11.json v2.1.0 / commit 678414db897b"
+        }
+    ],
+    "evidence_urls": {
+        "report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/docs/validation/AUTONOMOUS_DRIVER_V1_C1_V19R1_TERMINAL_20261220.md",
+        "run_summary": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/run_summary.json",
+        "full_history": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/full_history.csv",
+        "harvest_audit": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/harvest_audit.json",
+        "cost_csv": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/678414db897bbb2e7be917d37c68f72881b50ce1/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v19r1/cycle_cost_breakdown.csv"
+    },
+    "evidence_sha256": {
+        "report": "3420889B2AF78038584BB21F0E656955B0A69D66C05AC21C2A222179D7BB23D1",
+        "run_summary": "3A43FA94440BF89FE192E747B661CDF680C51EF5F6901E552731C735A1430CE0",
+        "full_history": "6A31F067065164208D8E178E61E6C6BC2EBC560599AB55D3F27991E0F61B525A",
+        "harvest_audit": "1F42D8D3D479C56B81098E5D924ED77186FBC4C358602E1332FE0DB404DFA167",
+        "cost_csv": "DFF41758CD44FA1F62F84253E4D2CD2ECC797DF12CAD0949E2653530F8ECF133"
+    },
+    "requested_review": {
+        "decision_type_B_scientific_acceptance": "Accept C1 V19R1 terminal evidence, cost table, images, and hold -7.37% at c11 finding.",
+        "decision_type_C_overall_goal": "Master goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 remains OPEN.",
+        "question": "C1 V19R1 1430737: 10 accepted cycles, c10 0.62736 kN = 73.87% peak, c11 h0 hold -7.3744% E_FR +26.42%, 0 healing, early stop. C4 V20 1430749 submitted (v2.2.0 plain d interpolation + d_lb floor + H cap); C3 V8 1430711 queued. Please direct C1 V20 on v2.2.0 and confirm whether C4/C1 V20 family is next; Master OPEN."
+    }
+}
