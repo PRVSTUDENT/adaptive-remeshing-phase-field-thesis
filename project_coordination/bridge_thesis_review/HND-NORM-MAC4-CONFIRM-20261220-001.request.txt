@@ -1,0 +1,96 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent scientific reviewer for the Pandey-Kumar normal-baseline
+resolution (METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, master OPEN).
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-MAC4-CONFIRM-20261220-001",
+  "correlation_id": "HND-NORM-MAC4-CONFIRM-20261220-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "No new numerical run. Method A Case 4 1430218 was already terminal (Exit 0); the open uncertainties are the missing Normal Case 4 curve, since 1430043 was wall-limited and 1430588 is still queued.",
+    "expected_numerical_result": "Reviewer confirms the harvested 1430218 numbers and names the single next operation for the blocked 1430588 memory queue and the running 1430273.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "reviewed_commit": "df883ec5c4f03cbd6a5070b5d220bf0899ea3503",
+  "branch": "exp/normal-baselines-20261217",
+  "decision_requested": "APPROVE | REJECT | INSUFFICIENT_EVIDENCE",
+  "verification": {
+    "no_new_pbs_submitted": true,
+    "harvest_complete_existing_evidence": true,
+    "missing_files": [],
+    "independent_parse_agreement": "curve CSV == solver.dat reference-point parse == curve JSON == terminal JSON",
+    "qstat_verified_at_utc": "2026-12-20"
+  },
+  "confirmed_numbers": {
+    "job": "1430218.mmaster02",
+    "case": 4,
+    "run": "Method A Case 4, PK_NORMAL_R3_METHODA4_EQ",
+    "exit_status": 0,
+    "queue": "shortq",
+    "walltime": "05:15:29",
+    "wall_s": 18921.813638448715,
+    "cput": "05:12:49",
+    "cutbacks": "10; 0 error messages",
+    "peak_rf2_kn": 0.72589966,
+    "peak_u2_mm": 0.0057239563,
+    "peak_step_increment": "step 1, inc 814",
+    "terminal_rf2_kn": 0.0012048268,
+    "terminal_u2_mm": 0.0125,
+    "terminal_pct_of_peak": 0.165977044265319,
+    "severed_rule": "RF2_terminal <= 5% of peak RF2",
+    "severed": true,
+    "physical_elements": 15411,
+    "nodes": 15814,
+    "deck_sha256": "31e2a5a693afb3bebbdccdd1ce9feb30840bde6e070e0bb58a2c3893cf3d0bb9",
+    "crack_path": "left edge -> Hole 1 -> Hole 5 -> Hole 3 -> Hole 4 -> Hole 2 -> right edge",
+    "damaged_elements": 1392,
+    "damaged_components": 6,
+    "holes_untouched": ["Hole 6", "Hole 7"],
+    "holes_contacted": ["Hole 1", "Hole 2", "Hole 3", "Hole 4", "Hole 5"],
+    "interior_untouched_claim": "NOT ASSERTED; only loop retention with max polygon deviation 0.000960733783279911 mm",
+    "cost": "18,921.8 s single serial solve; independent peak memory not recorded (PBS mem equals the 16 GiB allocation)",
+    "vs_normal_case4": "NOT COMPUTABLE: 1430043 wall-limited at 36 h, 1430588 queued",
+    "vs_method_c_case4": {"peak_diff_pct": 3.083208497438902, "l2_pct": 21.253975985718093}
+  },
+  "artifacts": {
+    "confirmation_record": "project_coordination/NORMAL_BASELINES_METHOD_A_C4_1430218_CONFIRMATION_20261220.json",
+    "terminal_summary": "project_coordination/NORMAL_BASELINES_METHOD_A_C4_1430218_TERMINAL_20261218.json",
+    "curve_csv": "project_coordination/NORMAL_BASELINES_METHOD_A_C4_1430218_CURVE_20261218.csv"
+  },
+  "image_manifest": [
+    {
+      "case": "method_a_case4_1430218",
+      "repo_path": "figures/normal_baseline_r3/fig_method_a_case4_1430218_curve.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/df883ec5c4f03cbd6a5070b5d220bf0899ea3503/figures/normal_baseline_r3/fig_method_a_case4_1430218_curve.png",
+      "pdf_path": "figures/normal_baseline_r3/fig_method_a_case4_1430218_curve.pdf",
+      "mesh_or_source_revision": "df883ec5c4f03cbd6a5070b5d220bf0899ea3503",
+      "artifact_sha256": "317B69E96F159FD277CB8F3344A5880B49E7F5A28F312DC61E8C26EB78E17AD2",
+      "url_verified": "HTTP 200",
+      "starts_at_origin": true,
+      "source_data_sha256": "89EDCD5A563B136FCD3CEB845D3F91BAA28E69285515EFF6C90975152C175118"
+    }
+  ],
+  "queue_state": {
+    "1430273_method_a_case3_longq": "R since 14:44 on mnode060 (1 cpu, 16 gb); est start 05:35:12 superseded",
+    "1430588_case4_normal_longq": "Q, scheduler comment: Insufficient amount of resource: mem; no est start",
+    "1430587_duplicate": "CANCELLED by owner before start; never harvest, never resubmit"
+  },
+  "requested_decision": "Confirm the 1430218 harvest numbers and the severed classification, and state one bounded next operation. Master goal stays OPEN.",
+  "constraints_acknowledged": [
+    "No new PBS submission or resubmission.",
+    "Crack path is a thresholded SDV1 extent, not a geometric tip; severance rests on the RF2 rule.",
+    "Do not infer damage_path; the harvest records MISSING by design.",
+    "1430588 must not be resubmitted or requeued by this lane; its memory block is scheduler state."
+  ]
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-MAC4-CONFIRM-20261220-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
