@@ -1,0 +1,126 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-AUTODRV-C4V18-TERM-20261220-001",
+    "task_id": "AUTODRV_C4_V18_TERMINAL_20261220",
+    "title": "C4 V18 1430705 regression terminal (0 accepted, c1 h0 hold -6.3724% and E_FR +114.44% from max-preserving H element-max floor)",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch": "exp/autonomous-driver-v1",
+    "commit_sha": "c801045430ed9d709c56ef8b7c8976f6bffc301a",
+    "model_used": "Command Code coordinator (DeepSeek V4.1 Flash High); read-only audit subagent stealth/crux-alpha:free",
+    "research_contract": {
+        "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+        "method": "METHOD_C",
+        "operation": "method_c_complex_models_sequential",
+        "numerical_uncertainty": "C4 V18 1430705 F/Exit0 00:30:54 mem 5.27GB: 0 accepted cycles, peak 0.74828066 kN (coarse donor); c1 h0 solved 4764 elems, 0 healing, 7/7 holes OK, path guard passed, rejected RF2_HOLD_JUMP -6.3724% with E_FR +114.4428%. Early-stop after h0. Regression vs V17 c1 -2.6395% accepted. C1 V18 1430710 has since terminated (see separate C1 V18 handoff); C3 V8 1430711 remains queued.",
+        "expected_numerical_result": "Review C4 V18 regression and direct corrective V19 transfer/hold fix; Master OPEN.",
+        "indicator_type": "METHOD_C_COMBINED_DRIVER",
+        "indicator_role": "METHOD_C_DRIVER",
+        "causal_evidence_status": "MISSING"
+    },
+    "governance_status": {
+        "model_used": "Command Code coordinator (DeepSeek V4.1 Flash High); read-only audit subagent stealth/crux-alpha:free",
+        "active_jobs": [
+            "1430711.mmaster02 (C3 V8 MQ64, Q mediumq 64GB/36h)"
+        ],
+        "tolerances_unchanged": "hold gate +/-5% RF2; healing==0; max 3 halvings; severance RF2<=5% peak",
+        "master_goal_status": "OPEN"
+    },
+    "terminal_results": {
+        "1430705": {
+            "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V18",
+            "case": "case4",
+            "queue": "shortq",
+            "exit_status": 0,
+            "walltime": "00:30:54",
+            "cput": "00:27:46",
+            "mem_kb": 5273632,
+            "eligible_time": "02:54:53",
+            "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+            "accepted_cycles": 0,
+            "rejected_attempts": 1,
+            "peak_rf2_kN": 0.74828066,
+            "cycle1_rf2_end_kN": 0.71152482,
+            "cycle1_pct_peak": 95.088,
+            "rf2_transfer_inc1_jump_pct": -5.0046,
+            "rf2_hold_end_jump_pct": -6.3724,
+            "e_el_hold_end_jump_pct": -6.3656,
+            "e_fr_hold_end_jump_pct": 114.4428,
+            "max_d_before": 0.300068,
+            "max_d_after_hold": 0.389303,
+            "max_d_end": 0.411205,
+            "cycle1_elems": 4764,
+            "q4": 4070,
+            "t3": 694,
+            "n_nodes": 4660,
+            "d_healing_count": 0,
+            "h_healing_count": 0,
+            "min_dd": -3.725290298461914e-09,
+            "holes_untouched": true,
+            "path_ahead_guard_passed": true,
+            "driver_version": "2.0.0",
+            "config": "case4_v10.json",
+            "prepare_meta": {
+                "transfer_max_preserving": true,
+                "d_lb_floor": {
+                    "enabled": true,
+                    "raised_nodes": 0
+                },
+                "damage_pin": {
+                    "enabled": false,
+                    "node_count": 0
+                }
+            },
+            "termination_reason": "STEP1_HOLD_GATE_BREACH_INVARIANT_UNDER_MONOTONIC_HALF_ADVANCE"
+        }
+    },
+    "per_cycle_cost_table_c4_v18": [
+        {
+            "cycle": 0,
+            "attempt": "coarse_donor",
+            "elems": 2566,
+            "solve_sec": 1570.03,
+            "total_sec": 1630.24
+        },
+        {
+            "cycle": 1,
+            "accepted": false,
+            "elems": 4764,
+            "rf2_hold_jump_pct": -6.3724,
+            "solve_sec": 186.32,
+            "total_sec": 218.76
+        }
+    ],
+    "image_manifest": [
+        {
+            "case_id": "CASE4",
+            "case_dir": "case4_real_v18",
+            "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v18/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c801045430ed9d709c56ef8b7c8976f6bffc301a/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v18/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+            "sha256": "BDA68003E35210ADEBD0F800F2DE9782EF3DC7803BDEE0C60172AE378294B8DE",
+            "artifact_kind": "per_cycle_mesh_damage",
+            "mesh_source_revision": "case4_v10.json v2.0.0 / commit c801045430ed"
+        }
+    ],
+    "evidence_urls": {
+        "report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c801045430ed9d709c56ef8b7c8976f6bffc301a/docs/validation/AUTONOMOUS_DRIVER_V1_C4_V18_TERMINAL_20261220.md",
+        "run_summary": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c801045430ed9d709c56ef8b7c8976f6bffc301a/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v18/run_summary.json",
+        "full_history": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c801045430ed9d709c56ef8b7c8976f6bffc301a/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v18/full_history.csv",
+        "harvest_audit": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c801045430ed9d709c56ef8b7c8976f6bffc301a/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v18/harvest_audit.json",
+        "cost_csv": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c801045430ed9d709c56ef8b7c8976f6bffc301a/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v18/cycle_cost_breakdown.csv",
+        "prepare_meta": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c801045430ed9d709c56ef8b7c8976f6bffc301a/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v18/attempts/cycle01_att01_h0/prepare_meta.json"
+    },
+    "evidence_sha256": {
+        "report": "E604F48C8BA9C459C460D82A7FB0E788E42F0EAB6A6DA3F1403DAF7498CED928",
+        "run_summary": "AC352EB4F13304FB321F586DFCC461C67D7E668C791CDCB28F33D3F7A17CDC06",
+        "full_history": "1C612B856A40FFAEC180A6E6D9E2BC53373318CA5A9BE225E5FF171A1D59C5D3",
+        "harvest_audit": "5A368425C372426EC944C17ACF63DBEEA474939977B68F53F660732C87CF2CE6",
+        "cost_csv": "7B99BB9D569C95B951217F073B5AC961E106D50B9C966D25183CD75CEECC4FB8",
+        "prepare_meta": "1D5C1429BC7EB75C6946616767A1A8CA605449FDFBDFC1F0F0960FA8D6AFCF2E"
+    },
+    "requested_review": {
+        "decision_type_B_scientific_acceptance": "Accept C4 V18 regression finding (max-preserving H element-max floor inflated E_FR +114% and broke hold); review corrective path.",
+        "decision_type_C_overall_goal": "Master goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 remains OPEN.",
+        "question": "C4 V18 1430705 regressed: c1 h0 hold -6.3724%, E_FR +114.4428%, transfer inc1 -5.0046%, max_d 0.300->0.389->0.411, 0 healing, 7/7 holes OK; max-preserving H was implemented as host-element max floor; d_lb floor raised 0 nodes. C1 V18 1430710 terminal (separate handoff); C3 V8 1430711 queued. Please direct corrective C4 V19 transfer/hold fix; Master OPEN."
+    }
+}

@@ -66,7 +66,7 @@ req = {
  "requested_review": {
   "decision_type_B_scientific_acceptance": "Accept C4 V18 regression finding (max-preserving H element-max floor inflated E_FR +114% and broke hold); review corrective path.",
   "decision_type_C_overall_goal": "Master goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 remains OPEN.",
-  "question": "C4 V18 1430705 regressed: c1 h0 hold -6.3724%, E_FR +114.4428%, transfer inc1 -5.0046%, max_d 0.300->0.389->0.411, 0 healing, 7/7 holes OK; max-preserving H was implemented as host-element max floor; d_lb floor raised 0 nodes. C1 V18 1430710 terminal (separate handoff); C3 V8 1430711 queued. Please direct corrective C4 V19 transfer/hold fix; Master OPEN."}
+  "question": "C4 V18 1430705 regressed: c1 h0 hold -6.3724%, E_FR +114.4428%, transfer inc1 -5.0046%, max_d 0.300->0.389->0.411, 0 healing, 7/7 holes OK; max-preserving H was implemented as host-element max floor; d_lb floor raised 0 nodes. C1 V18 1430710 terminal (separate handoff); C3 V8 1430711 queued. Please direct corrective C4 V19 transfer/hold fix; Master OPEN."}}
 out = ROOT / "project_coordination/bridge_thesis_review" / f"{HID}.request-draft.txt"
 out.write_text("INDEPENDENT_STRUCTURED_REVIEW_V1\n" + json.dumps(req, indent=4) + "\n", encoding="utf-8")
 print("WROTE", out, "images", len(imgs))
