@@ -1,0 +1,90 @@
+﻿INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent scientific reviewer for the Pandey-Kumar normal-baseline
+resolution (master goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, status OPEN).
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C2ACCEPT-QDEL-20261220-001",
+  "correlation_id": "HND-NORM-C2ACCEPT-QDEL-20261220-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "No new numerical run is proposed. The accepted Case 2 curve is a 36 h watchdog truncation (Exit 247) at u2=0.008302 mm, so post-peak softening and any final failure load are unmeasured; no indicator or remeshing claim is made.",
+    "expected_numerical_result": "Reviewer confirms the qdel provenance and the 1430228 acceptance, and names one bounded next operation for the 1430588 and 1430273 terminal harvest; no new PBS number is expected.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "reviewed_commit": "1c5d8d8efc9fd1c00d2158493c145a35a2028ad4",
+  "branch": "exp/normal-baselines-20261217",
+  "decision_requested": "APPROVE | REJECT | INSUFFICIENT_EVIDENCE",
+  "events": [
+    {
+      "kind": "OWNER_AUTHORIZED_QDEL",
+      "job": "1430587.mmaster02",
+      "job_name": "PK_NORM_R3_CASE2R2_LONGQ_EQ",
+      "authorization": "owner explicit, duplicate of accepted Case 2; free longq memory",
+      "pre_state": "Q",
+      "post_state": "F",
+      "exit_status": null,
+      "job_name_preserved": true,
+      "absent_from_qstat": true,
+      "terminal_solve_evidence": "NONE_JOB_DELETED_BEFORE_START",
+      "record": "project_coordination/NORMAL_BASELINES_R3_CASE2R2_LONGQ_1430587_CANCELLED_20261220.json",
+      "evidence_dir": "models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/cancellation_1430587"
+    },
+    {
+      "kind": "ACCEPTED_NORMAL_REFERENCE",
+      "case": 2,
+      "job": "1430228.mmaster02",
+      "state": "F",
+      "exit_status": 247,
+      "walltime": "35:55:12",
+      "missing_files": [],
+      "peak_rf2_kn": 0.54471624,
+      "peak_u2_mm": 0.0051608363,
+      "terminal_u2_mm": 0.008301737,
+      "terminal_rf2_kn": 0.0023476205,
+      "path": "notch -> hole -> right edge",
+      "peak_deviation_vs_reference": "0.431%",
+      "disclosure": "PBS 36 h watchdog kill; not a converged completion"
+    }
+  ],
+  "retained_jobs_not_resubmitted": [
+    {"job": "1430273.mmaster02", "job_name": "PK_NORM_R3_METHODA3_LONGQ_EQ", "state": "Q", "role": "sole Case 3 reference"},
+    {"job": "1430588.mmaster02", "job_name": "PK_NORM_R3_CASE4_LONGQ_EQ", "state": "Q", "role": "Case 4 longq solve"}
+  ],
+  "image_manifest": [
+    {
+      "case": "case2_normal_1430228",
+      "repo_path": "figures/normal_baseline_r3/fig_case2_normal_1430228_curve.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1c5d8d8efc9fd1c00d2158493c145a35a2028ad4/figures/normal_baseline_r3/fig_case2_normal_1430228_curve.png",
+      "pdf_path": "figures/normal_baseline_r3/fig_case2_normal_1430228_curve.pdf",
+      "mesh_or_source_revision": "1c5d8d8efc9fd1c00d2158493c145a35a2028ad4",
+      "artifact_sha256": "4B7FEA949ACF6AB0763A2F25154AA43B19D19A7BFC585D32A66F3D18CEC5E101",
+      "url_verified": "HTTP 200",
+      "source_data": "project_coordination/NORMAL_BASELINES_R3_CASE2_1430228_CURVE_20261218.csv"
+    }
+  ],
+  "audit_facts": [
+    "Each of 1430228/1430273/1430588 is reserved exactly once in MODE1_EXECUTION_LEDGER; job names and remote_run_dir match HPC_JOB_LEDGER.",
+    "No evidence dir exists for 1430588; its -Longq harvest target is free.",
+    "1430228 harvest is complete: missing=[] and five source hashes recorded.",
+    "1430587 must never be harvested: it never started and has no solver state."
+  ],
+  "requested_decision": "Confirm the qdel and Case 2 acceptance, and state the single next operation for 1430273/1430588 harvest and analysis. Master goal stays OPEN; no new PBS is requested or authorized here.",
+  "constraints_acknowledged": [
+    "No new PBS submission or resubmission.",
+    "No Case 3 benchmark revives.",
+    "Causal status remains MISSING until authentic evidence exists.",
+    "Do not infer damage_path; harvest records it as MISSING by design."
+  ]
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C2ACCEPT-QDEL-20261220-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
+
