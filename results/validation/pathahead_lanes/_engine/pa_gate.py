@@ -241,14 +241,33 @@ def evaluate_path_ahead_gate(
     front_eids = [eid for eid in geo if float(d_elem.get(eid, 0.0)) >= d_front]
     front_coarse_intact: Set[int] = set()
     if front_eids:
+        cell = max(float(lookahead_mm), 1.0e-9)
+        fgrid: Dict[Tuple[int, int], List[Tuple[float, float]]] = {}
+        for fe in front_eids:
+            fg = geo[fe]
+            fx, fy = fg["cx"], fg["cy"]
+            fgrid.setdefault((int(math.floor(fx / cell)), int(math.floor(fy / cell))), []).append((fx, fy))
+        r_lim = lookahead_mm + 1e-12
         for eid in coarse_eids:
             if float(d_elem.get(eid, 0.0)) >= d_max_intact:
                 continue
             g = geo[eid]
-            for fe in front_eids:
-                fg = geo[fe]
-                if math.hypot(g["cx"] - fg["cx"], g["cy"] - fg["cy"]) <= lookahead_mm + 1e-12:
-                    front_coarse_intact.add(eid)
+            gx, gy = g["cx"], g["cy"]
+            ix, iy = int(math.floor(gx / cell)), int(math.floor(gy / cell))
+            found = False
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    bucket = fgrid.get((ix + dx, iy + dy))
+                    if not bucket:
+                        continue
+                    for fx, fy in bucket:
+                        if math.hypot(gx - fx, gy - fy) <= r_lim:
+                            front_coarse_intact.add(eid)
+                            found = True
+                            break
+                    if found:
+                        break
+                if found:
                     break
 
     return {
