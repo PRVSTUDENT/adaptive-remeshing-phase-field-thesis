@@ -1,0 +1,140 @@
+{
+  "job": "1430273.mmaster02",
+  "case": 3,
+  "run": "Method A Case 3 longq, package method_a_r3/case3_longq, deck PK_NORMAL_R3_METHODA3.inp",
+  "harvest_status": "COMPLETE_EXISTING_EVIDENCE",
+  "harvest_dir": "models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/method_a_case3_1430273",
+  "terminal_summary": "project_coordination/NORMAL_BASELINES_METHOD_A_C3_1430273_TERMINAL_20261218.json",
+  "missing_files": [],
+  "scheduler": {
+    "state": "F",
+    "exit_status": 0,
+    "queue": "longq",
+    "walltime": "09:50:29",
+    "wall_s": 35425.56747674942,
+    "cput": "09:49:05",
+    "ncpus": 1,
+    "mpi_or_smp": false,
+    "started": "2026-12-20 14:44:09 +0100",
+    "ended": "2026-12-21 00:34:46 +0100",
+    "cutbacks": "13 CUTBACKS IN AUTOMATIC INCREMENTATION; 0 ERROR MESSAGES; 0 ANALYSIS WARNINGS",
+    "solver_terminal_line": "THE ANALYSIS HAS BEEN COMPLETED; sta: THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+    "memory_reported": "16777216 kb equals the 16 GiB allocation; no independent peak-RSS field exists (solver.msg MEMORY PEAK line truncated at '2')"
+  },
+  "curve": {
+    "csv": "project_coordination/NORMAL_BASELINES_METHOD_A_C3_1430273_CURVE_20261218.csv",
+    "csv_sha256": "1FA55184D0AB0DEE3DFF1815D2D3C8F3402F5523F74462A424DEC47742809C46",
+    "starts_at_origin": true,
+    "printed_accepted_states": 2299,
+    "peak": {"step": 2, "increment": 87, "u2_mm": 0.067481301, "rf2_kn": 4.7236657},
+    "terminal": {"step": 2, "increment": 1299, "u2_mm": 0.271923, "rf2_kn": 0.0010805383},
+    "terminal_pct_of_peak": 0.022875,
+    "severed_rule": "RF2_terminal <= 5% of peak RF2",
+    "severance_threshold_kn": 0.236183285,
+    "severed": true,
+    "independent_parse_agreement": "curve CSV/JSON generated once by normal_baseline_dat_curve.py from solver.dat + solver.sta; terminal JSON hashes match harvested solver files"
+  },
+  "mesh": {
+    "physical_elements": 45009,
+    "nodes": 45021,
+    "element_type": "4-node user element (PHASE_QUAD), 3-layer deck (phase + disp + visualizer)",
+    "deck_sha256": "09cf66658387b9f3eb10b99bf36fc3f0ede476e2bf8b7187a9f017e53ecfa1a3",
+    "mesh_connectivity_sha256": "536F1A9C231AE0BD52072A7CE0093FB5A3A17024F7D0698B128B995DA460D790",
+    "uel_sha256": "0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A",
+    "source": "method_a_r3/case3_longq/solve/M1_PK_NORM_R3_METHODA3_LONGQ_EQ_MANIFEST.json and method_a_r3/case3/candidate/CANDIDATE_AUDIT.json"
+  },
+  "crack_path_and_topology": {
+    "path": "MISSING",
+    "damaged_elements": null,
+    "components": null,
+    "source": "ODB not retrieved for 1430273 (terminal text harvest only); retrieve via scripts/analysis/normal_baseline_method_a_terminal_odb.ps1 -Case 3 -PbsId 1430273.mmaster02 -Longq",
+    "caveat": "Severance rests on the RF2 <= 5% peak rule; thresholded SDV1 damage/topology requires the ODB."
+  },
+  "comparisons": {
+    "vs_method_a_shortq_1430217": {
+      "job": "1430217.mmaster02",
+      "queue": "shortq",
+      "exit_status": 247,
+      "walltime": "11:55:12",
+      "wall_limited": true,
+      "printed_accepted_states": 2032,
+      "peak_kN": 4.7236657,
+      "peak_u2_mm": 0.067481301,
+      "peak_step_increment": "step 2, inc 87",
+      "peak_diff_pct": 0.0,
+      "terminal_kN": 0.87690961,
+      "terminal_u2_mm": 0.2150519,
+      "terminal_pct_peak": 18.5642,
+      "severed": false,
+      "extension_by_1430273": "u2 0.2150519 -> 0.271923 mm; accepted states 2032 -> 2299; terminal RF2 0.87690961 -> 0.0010805383 kN (18.5642% -> 0.022875% peak); Exit 247 wall-limit -> Exit 0 completed; severance reached only in the longq continuation."
+    },
+    "vs_normal_case3_36h_1430156": {
+      "job": "1430156.mmaster02",
+      "name": "PK_NORM_R3_CASE3_36H_EQ",
+      "action": "qdel user-authorized at 29h09m of 36h mediumq (benchmark dataset frozen/abandoned per HND-NORM-LONGQ-C2C4-20261219-001)",
+      "partial_peak_kN": 4.2319109,
+      "partial_peak_u2_mm": 0.054704788,
+      "latest_kN": 1.9303782,
+      "latest_u2_mm": 0.054870985,
+      "peak_diff_pct_method_a_vs_partial": 11.6202,
+      "caveat": "Truncated 36h benchmark partial (not a completed normal run); Case 3 normal benchmark abandoned; Method A 1430273 is the Case 3 reference per HND-NORM-LONGQ-C2C4-20261219-001.",
+      "severed": false
+    },
+    "vs_method_c_reference_f1859": {
+      "source": "Adaptive remeshing repo results/validation/f1859_four_benchmark_reference_comparison_summary.json (Method C four-benchmark reference comparison; artifact commit 0647b91f2ebb2d9de32a00f74b225797ad9868d2)",
+      "case_3_adaptive_job2": {
+        "job": "F1859_J2_C3 / 1424426.mmaster02",
+        "status": "FAILED Exit 1 - Post-Peak Cutback Limit",
+        "termination": "Minimum time increment limit reached at peak onset (u2=0.056000 mm, RF2=4.311430 kN = 99.67% of peak; did NOT reach severance)",
+        "peak_load_trustworthy": "ONSET_ONLY",
+        "peak_load_kn": 4.3259,
+        "disp_at_peak_mm": 0.05598,
+        "max_damage_global": 0.6709,
+        "solver_walltime_s": 7214.0
+      },
+      "case_3_reference_solve": {
+        "job": "F1859_REF_C3 / 1424422.mmaster02",
+        "status": "FAILED Exit 1 - Early Cutback Limit at 642s",
+        "termination": "Minimum time increment limit reached early near peak onset",
+        "peak_load_trustworthy": "ONSET_ONLY",
+        "peak_load_kn": 4.3333,
+        "disp_at_peak_mm": 0.05625,
+        "solver_walltime_s": 605.0
+      },
+      "method_a_peak_kN": 4.7236657,
+      "method_a_peak_u2_mm": 0.067481301,
+      "peak_diff_pct_vs_adaptive_onset": 9.195,
+      "peak_diff_pct_vs_reference_onset": 9.0085,
+      "post_peak_l2_pct": null,
+      "l2_note": "NOT COMPUTABLE: both Method C runs terminated at peak onset and provide no post-peak trajectory; Method A reached full severance (0.022875% peak), Method C did not reach severance.",
+      "caveat": "Method C f1859 runs are onset-only/failed-early; comparison is peak-onset only, not a completed-run agreement test."
+    }
+  },
+  "cost": {
+    "single_solve_wall_s": 35425.56747674942,
+    "single_solve_cput_s": 35345.0,
+    "serial": true,
+    "vs_normal_case3": "NOT COMPUTABLE: 1430156 was user-stopped at 29h09m and the Case 3 normal benchmark was abandoned",
+    "vs_method_c_case3": "Method C adaptive run elapsed 7276 s wall (7214 s solver) but terminated at peak onset without severance; not a like-for-like completed solve"
+  },
+  "figure": {
+    "png": "figures/normal_baseline_r3/fig_method_a_case3_1430273_curve.png",
+    "png_sha256": "DA99D9FFCDB546435D29F5D62445BF17BBA4FAC6C473A36B015F50F2620C33C2",
+    "pdf": "figures/normal_baseline_r3/fig_method_a_case3_1430273_curve.pdf",
+    "pdf_sha256": "B215819D0DF5949D777CAA7E85B276874F354199B03F7C9865FCC6E6BA977B0F",
+    "script": "scripts/analysis/normal_baseline_method_a_c3_1430273_figure.py",
+    "generated_from_committed_csv": true
+  },
+  "queue_state_at_verification": {
+    "1430588_case4_normal_longq": "R since 2026-12-21 00:35 (wall 00:01 at 00:36 check), running on shortq after entryq",
+    "1430587_duplicate": "CANCELLED by owner; never harvest",
+    "1430273_method_a_case3_longq": "F Exit 0, harvested once by supervisor takeover"
+  },
+  "provenance": {
+    "harvest_label": "Supervisor Agent 4 lane-3 takeover (session model; reported coordinator model DeepSeek V4.1 Flash High; harvest script executed hidden powershell)",
+    "independent_audit": "4th free slot stealth/crux-alpha:free (DEAD_LANE_CONFIRMED before takeover)",
+    "coordinator_and_writer": "Agent 4 supervisor (single writer lane 3 takeover #2)",
+    "model_used": "Agent 4 supervisor takeover (session model; reported coordinator model: DeepSeek V4.1 Flash High); read-only audit subagent stealth/crux-alpha:free",
+    "master_goal_status": "OPEN"
+  }
+}
