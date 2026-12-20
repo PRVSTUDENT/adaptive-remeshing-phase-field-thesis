@@ -1,0 +1,131 @@
+{
+  "config": {
+    "case_id": "case1",
+    "coarse_donor": {
+      "campaign_id": "AUTONOMOUS_DRIVER_V1_CASE1",
+      "causal_cutoff": {
+        "expected_from_recorded": {
+          "note": "Donor coarse mesh h=0.0067..0.0257 mm; receiver refines active corridor until h<=l0/2=0.00375 mm.",
+          "source": "1429623.mmaster02 (PK_C1_C00_EXP5R2_DONOR_V7_EQ) Step-1 chronological first crossing of max_d>=0.30"
+        },
+        "fallback": "last_frame",
+        "rule": "max_d_threshold",
+        "scan": "chronological_first_crossing",
+        "threshold": 0.3
+      },
+      "deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/PK_C1_C00_EXP5R2_DONOR_V7.inp",
+      "job_base": "AUTOC1_C00_COARSE",
+      "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+    },
+    "cycle": {
+      "cosine_ramp_points": 25,
+      "hold_gate_pct": 5.0,
+      "iteration_cap": 90,
+      "max_cycles": 30,
+      "max_halvings": 3,
+      "refinement": {
+        "ratio": 1.25,
+        "red_green": {
+          "allowed_max_level": 3,
+          "apply_arc_snapback": false,
+          "corridor": {
+            "corridor_x_max_mm": 1.0,
+            "corridor_x_min_mm": 0.0,
+            "corridor_y_max_mm": 1.0,
+            "corridor_y_min_mm": 0.0,
+            "damage_node_threshold": 0.15,
+            "half_height_mm": 0.05,
+            "hole_clearance_mm": 0.0,
+            "include_damage_wake": true,
+            "tip_ahead_mm": 0.085,
+            "wake_back_mm": 0.002
+          },
+          "enforce_donor_h_le_l0_half": true,
+          "flank_aware": true,
+          "max_elem_d_elem": 0.6,
+          "max_refinement_iterations": 3,
+          "min_elem_area_mm2": 1e-05,
+          "notes": "DRIVER_PATHAHEAD_UPGRADE_V1: conforming 1.25x red-green with causal damage corridor (path-ahead guard), ZZ error proxy top fraction/count, multi-level refinement until active-band h<=l0/2, slit-safe, 0 hanging ties.",
+          "zz_top_count": 150,
+          "zz_top_frac": 0.02
+        },
+        "strategy": "red_green_current"
+      },
+      "rollback": {
+        "policy": "half_advance"
+      },
+      "severance": {
+        "rf2_fraction_of_peak": 0.05
+      },
+      "step1_line_search": true,
+      "step2_extrapolation": "NO",
+      "step2_line_search": false,
+      "step2_num_increments": 100,
+      "step2_ramp": "cosine",
+      "u2_advance_mm": 0.0003,
+      "wall_budget_sec": 39600.0
+    },
+    "donor_h_guard": {
+      "enabled": true,
+      "max_h_over_l0": 0.5,
+      "tip_radius_l0_mult": 3.0
+    },
+    "geometry": {
+      "bc_collar": {
+        "enabled": true,
+        "include_nodesets": [
+          "N_TOP",
+          "N_BOTTOM",
+          "N_PIN"
+        ],
+        "radius_mm": 0.0
+      },
+      "expected_holes": 0,
+      "hole_radius_check_tol_mm": 1.5e-05,
+      "notch_root_x_mm": 0.5,
+      "plate_bounds": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "slit_a0": 0.5,
+      "slit_y": 0.5,
+      "tip_d_threshold": 0.5,
+      "tip_rule": "max_x_d_ge_threshold"
+    },
+    "l0_mm": 0.0075,
+    "material": {
+      "E_gpa": 210.0,
+      "gc_kn_mm": 0.0027,
+      "k_res": 1e-07,
+      "nu": 0.3,
+      "provenance": "Frozen benchmark constants (G0-03); unchanged by driver."
+    },
+    "path_ahead_guard": {
+      "enabled": true,
+      "max_ahead_mm": 0.085,
+      "max_tip_jump_mm": 0.5,
+      "max_tip_regression_mm": 0.02
+    },
+    "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
+    "solver": {
+      "abaqus_executable": "abaqus",
+      "backend": "abaqus",
+      "cpus": 1,
+      "inactivity_timeout_sec": 7200.0,
+      "job_prefix": "AUTOC1",
+      "memory_gb": 16,
+      "notes": "Single rank serial inside one PBS allocation; no qsub per cycle.",
+      "per_attempt_timeout_sec": 14400.0
+    },
+    "status": "CONFIGURED_PARALLEL_WITH_CASE4_UPGRADED_DRIVER",
+    "title": "Pandey & Kumar (2025) Sec 4.1 Mode-I Edge-Notched Plate (no hole) (Stage B V5 path-ahead upgrade + Step-1 hold line search)",
+    "upgrade_note": "DRIVER_PATHAHEAD_UPGRADE_V1: max_d cutoff ~0.30, rollback half-advance + donor step-back, donor/receiver h<=l0/2 active-band refinement, EXP_V5_R2 UEL (3DCE168B), conforming Q4+T3, cosine Step-2 ramp, flank-aware transfer, BC-collar (phase DOF3=0 on BC nodesets), iteration_cap=90, ZZ proxy, 1.25x ratio. V5 config enables Abaqus line search in the Step-1 Hold step only (Step-2 Advance line search caused slow convergence) to prevent Newton overshoot into the semismooth obstacle penalty near d=1. Frozen gates/tolerances (5%, 0 healing, <=5% severance) unchanged.",
+    "upgrade_schema": "DRIVER_PATHAHEAD_UPGRADE_V1"
+  },
+  "config_sha256": "2354246C82204C6B3688BD2D07A323936909BAC208828DC53982EF5100EF5AB3",
+  "driver_version": "1.6.0",
+  "mode": "real",
+  "schema": "AUTONOMOUS_DRIVER_CONFIG_SNAPSHOT_V1"
+}

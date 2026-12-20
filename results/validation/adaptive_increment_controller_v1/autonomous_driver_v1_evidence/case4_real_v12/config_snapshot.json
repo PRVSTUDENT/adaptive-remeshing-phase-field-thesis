@@ -1,0 +1,133 @@
+{
+  "config": {
+    "case_id": "case4",
+    "coarse_donor": {
+      "campaign_id": "AUTONOMOUS_DRIVER_V1_CASE4",
+      "causal_cutoff": {
+        "expected_from_recorded": {
+          "elems": 2566,
+          "max_d": 0.3001,
+          "source": "1429962.mmaster02 (PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C_EQ) Step-1 Inc 733 causal prefix",
+          "u2_mm": 0.00565
+        },
+        "fallback": "last_frame",
+        "rule": "max_d_threshold",
+        "scan": "chronological_first_crossing",
+        "threshold": 0.3
+      },
+      "deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C.inp",
+      "job_base": "AUTOC4_C00_COARSE",
+      "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+    },
+    "cycle": {
+      "cosine_ramp_points": 25,
+      "hold_gate_pct": 5.0,
+      "iteration_cap": 90,
+      "max_cycles": 30,
+      "max_halvings": 3,
+      "refinement": {
+        "ratio": 1.25,
+        "red_green": {
+          "allowed_max_level": 3,
+          "apply_arc_snapback": true,
+          "corridor": {
+            "corridor_x_max_mm": 1.0,
+            "corridor_x_min_mm": 0.0,
+            "corridor_y_max_mm": 1.0,
+            "corridor_y_min_mm": 0.0,
+            "damage_node_threshold": 0.15,
+            "half_height_mm": 0.05,
+            "hole_clearance_mm": 0.01,
+            "include_damage_wake": true,
+            "tip_ahead_mm": 0.1,
+            "wake_back_mm": 0.002
+          },
+          "enforce_donor_h_le_l0_half": true,
+          "flank_aware": true,
+          "max_elem_d_elem": 0.6,
+          "max_refinement_iterations": 3,
+          "min_elem_area_mm2": 1e-05,
+          "notes": "DRIVER_PATHAHEAD_UPGRADE_V1: conforming 1.25x red-green with causal damage corridor (path-ahead guard), ZZ error proxy top fraction/count, multi-level refinement until active-band h<=l0/2 (0.004 mm), 7-hole clearance + arc snapback, 0 hanging ties, 7/7 holes untouched.",
+          "zz_top_count": 150,
+          "zz_top_frac": 0.02
+        },
+        "strategy": "red_green_current"
+      },
+      "rollback": {
+        "policy": "half_advance"
+      },
+      "severance": {
+        "rf2_fraction_of_peak": 0.05
+      },
+      "step1_line_search": true,
+      "step2_extrapolation": "NO",
+      "step2_line_search": true,
+      "step2_num_increments": 40,
+      "step2_ramp": "cosine",
+      "u2_advance_mm": 0.0004,
+      "wall_budget_sec": 39600.0
+    },
+    "donor_h_guard": {
+      "enabled": true,
+      "max_h_over_l0": 0.5,
+      "tip_radius_l0_mult": 3.0
+    },
+    "geometry": {
+      "bc_collar": {
+        "enabled": true,
+        "include_nodesets": [
+          "N_TOP",
+          "N_BOTTOM",
+          "N_PIN"
+        ],
+        "radius_mm": 0.0
+      },
+      "expected_holes": 7,
+      "hole_radius_check_tol_mm": 1.5e-05,
+      "notch_root_x_mm": 0.5,
+      "plate_bounds": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "slit_a0": -1.0,
+      "slit_y": -1.0,
+      "tip_d_threshold": 0.5,
+      "tip_rule": "max_x_d_ge_threshold"
+    },
+    "l0_mm": 0.008,
+    "material": {
+      "E_gpa": 210.0,
+      "gc_kn_mm": 0.0027,
+      "k_res": 1e-07,
+      "nu": 0.3,
+      "provenance": "Seven-hole crossbench calibrated l0=0.0080 mm; E/nu/Gc/k frozen benchmark constants unchanged by driver."
+    },
+    "path_ahead_guard": {
+      "enabled": true,
+      "max_ahead_mm": 0.1,
+      "max_tip_jump_mm": 0.5,
+      "max_tip_regression_mm": 0.02
+    },
+    "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
+    "solver": {
+      "abaqus_executable": "abaqus",
+      "backend": "abaqus",
+      "cpus": 1,
+      "inactivity_timeout_sec": 7200.0,
+      "job_prefix": "AUTOC4",
+      "memory_gb": 16,
+      "notes": "Single rank serial inside one PBS allocation; no qsub per cycle.",
+      "per_attempt_timeout_sec": 14400.0
+    },
+    "status": "CONFIGURED_PARALLEL_WITH_CASE1_UPGRADED_DRIVER",
+    "title": "Pandey-Kumar crossbench Case 4 (Seven-Hole) conforming loop (Stage B V4 path-ahead upgrade + line search)",
+    "upgrade_note": "DRIVER_PATHAHEAD_UPGRADE_V1: max_d cutoff 0.30, rollback half-advance + donor step-back, donor/receiver h<=l0/2 active-band refinement, EXP_V5_R2 UEL (3DCE168B), conforming Q4+T3, cosine Step-2 ramp, flank-aware transfer, BC-collar (phase DOF3=0 on BC nodesets), iteration_cap=90, ZZ proxy, 1.25x ratio. V4 config enables Abaqus line search in both Hold and Advance steps to prevent Newton overshoot into the semismooth obstacle penalty near d=1. Frozen gates/tolerances (5%, 0 healing, <=5% severance) unchanged.",
+    "upgrade_schema": "DRIVER_PATHAHEAD_UPGRADE_V1"
+  },
+  "config_sha256": "989AFE75C27A335365E3527618F3640A097E87A5CE140CF9C0023C81533EAF9E",
+  "driver_version": "1.5.0",
+  "mode": "real",
+  "schema": "AUTONOMOUS_DRIVER_CONFIG_SNAPSHOT_V1"
+}

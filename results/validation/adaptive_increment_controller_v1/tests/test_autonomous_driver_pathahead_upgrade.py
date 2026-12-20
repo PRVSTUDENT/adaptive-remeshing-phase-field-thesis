@@ -417,6 +417,30 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             ("case3", "case3_v2.json", "P3_case3_singlejob_v5_mediumq64_entryq",
              "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V5_MQ64_MANIFEST.json", "AUTODRV_C3_BUNDLE.tar.gz",
              "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V5_MQ64"),
+            ("case1", "case1_v3.json", "P0_case1_singlejob_v10_pathahead_entryq",
+             "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V10_MANIFEST.json", "AUTODRV_C1_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V10"),
+            ("case4", "case4_v3.json", "P2_case4_singlejob_v10_pathahead_entryq",
+             "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V10_MANIFEST.json", "AUTODRV_C4_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V10"),
+            ("case1", "case1_v3.json", "P0_case1_singlejob_v11_pathahead_entryq",
+             "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V11_MANIFEST.json", "AUTODRV_C1_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V11"),
+            ("case4", "case4_v3.json", "P2_case4_singlejob_v11_pathahead_entryq",
+             "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V11_MANIFEST.json", "AUTODRV_C4_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V11"),
+            ("case1", "case1_v4.json", "P0_case1_singlejob_v12_pathahead_entryq",
+             "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V12_MANIFEST.json", "AUTODRV_C1_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V12"),
+            ("case4", "case4_v4.json", "P2_case4_singlejob_v12_pathahead_entryq",
+             "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V12_MANIFEST.json", "AUTODRV_C4_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V12"),
+            ("case1", "case1_v5.json", "P0_case1_singlejob_v13_pathahead_entryq",
+             "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V13_MANIFEST.json", "AUTODRV_C1_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V13"),
+            ("case4", "case4_v5.json", "P2_case4_singlejob_v13_pathahead_entryq",
+             "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V13_MANIFEST.json", "AUTODRV_C4_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V13"),
         ]
         for case, cfg_name, pkg_dir, manifest_name, bundle, contract in cases:
             cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / cfg_name)
@@ -455,6 +479,194 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             pbs_text = (pkg / job["pbs"]).read_text(encoding="utf-8")
             self.assertIn("--mode real", pbs_text)
             self.assertIn(cfg_name, pbs_text)
+
+    def test_10_v11_saturated_damage_nodes_pinned_as_dirichlet(self) -> None:
+        """V11 regression: nodes with transferred d (or d_lb) at 1.0 have the collapsed
+        obstacle interval [1,1] and are pinned as Dirichlet phase DOF3=1 in the deck."""
+        import conforming_green_refiner as cgr
+        self.assertAlmostEqual(cgr.D_SATURATED_TOL, 1.0e-9, places=15)
+        pinned = cgr.saturated_damage_nodes(
+            {1: 1.0, 2: 1.0 - 1.0e-10, 3: 0.5, 4: 0.0, 5: 0.0},
+            {1: 1.0, 2: 0.4, 3: 0.1, 4: 1.0, 5: 0.0},
+            exclude={4})
+        self.assertEqual(pinned, [1, 2])
+        # Direct repair test: one distorted interior quad among normal quads.
+        nodes = {
+            1: (0.0, 0.0), 2: (1.0, 0.0), 3: (1.0, 1.0), 4: (0.0, 1.0),
+            5: (0.3, 0.3), 6: (0.7, 0.3), 7: (0.7, 0.7), 8: (0.3, 0.7),
+            9: (0.5, 0.25),
+        }
+        quads = {
+            1: [1, 9, 5, 4],
+            2: [9, 2, 6, 5],
+            3: [5, 6, 7, 8],
+        }
+        nodes_before = dict(nodes)
+        info = cgr.repair_distorted_elements(
+            nodes, quads, {}, circles=[], slit_y=0.5, slit_a0=0.5,
+            top_nids={3, 4}, bottom_nids={1, 2}, pin_nids={1, 4},
+            plate_bounds=(0.0, 1.0, 0.0, 1.0),
+        )
+        self.assertIn("distorted_after", info)
+        self.assertEqual(cgr._signed_area([nodes_before[1], nodes_before[9], nodes_before[5], nodes_before[4]]) > 0, True)
+        # Boundary nodes must never move.
+        for n in (1, 2, 3, 4):
+            self.assertEqual(nodes[n], nodes_before[n])
+        # Prepare regression: donor d=1 -> pinned nodes get DOF3=1 boundaries and [1,1] bounds.
+        cfg = _load_cfg("case1_v3.json", notch_root_x_mm=0.56)
+        st, meta = _synthetic_state(cfg, center=(0.56, 0.50), d_peak=1.0, width=0.03,
+                                    u2_mm=0.007496)
+        max_d_syn = max(st.d_node.values())
+        sat_src = [n for n, v in st.d_node.items() if v >= max_d_syn - 1e-12]
+        self.assertGreater(len(sat_src), 0)
+        for n in sat_src:
+            st.d_node[n] = 1.0
+            st.d_lb[n] = 1.0
+        meta = dict(meta)
+        meta["causal_prefix_step"] = 2
+        meta["causal_prefix_inc"] = 100
+        backend = ab.AbaqusBackend(cfg, repo_root=REPO_ROOT)
+        donor_aid = "cycle05_att01_h0"
+        backend._states[donor_aid] = st
+        backend._metas[donor_aid] = meta
+        summary = ab._state_summary_from_committed(
+            st, meta, attempt_id=donor_aid, label="C05",
+            inp_rel="attempts/cycle05_att01_h0/AUTOC1_CYCLE05_ATT01_H0.inp",
+            ev_rel="attempts/cycle05_att01_h0",
+            loader={"kind": "terminal", "inp_rel": "x", "ev_rel": "y", "step": 2, "inc": 100,
+                    "source_job_id": "synthetic", "attempt_id": donor_aid})
+        req = {
+            "cycle": 6, "attempt_index": 1, "halving_level": 0,
+            "advance_mm": 0.0003, "target_u2_mm": 0.007796,
+            "attempt_id": "cycle06_att01_h0",
+            "donor_state": summary, "base_donor_state": summary,
+        }
+        td = tempfile.TemporaryDirectory(prefix="autodrv_v11_pin_")
+        self.addCleanup(td.cleanup)
+        prep = backend.prepare_cycle_attempt(cfg, Path(td.name), req)
+        pm = prep["prep_meta"]
+        dp = pm["damage_pin"]
+        self.assertTrue(dp["enabled"])
+        self.assertGreaterEqual(dp["node_count"], 1)
+        self.assertEqual(dp["phase_dof"], 3)
+        self.assertEqual(dp["value"], 1.0)
+        self.assertEqual(pm["deck_stats"]["damage_pinned_node_count"], dp["node_count"])
+        deck = (prep["attempt_dir"] / prep["deck_name"]).read_text(encoding="utf-8").replace("\r\n", "\n")
+        self.assertIn("*NSET, NSET=N_DAMAGE_PINNED", deck)
+        self.assertEqual(deck.count("N_DAMAGE_PINNED, 3, 3, 1.0"), 2)
+        step2_idx = deck.index("*STEP, NAME=Step-2-Advance")
+        self.assertLess(deck.index("N_DAMAGE_PINNED, 3, 3, 1.0"), step2_idx)
+        self.assertGreater(deck.rindex("N_DAMAGE_PINNED, 3, 3, 1.0"), step2_idx)
+        pin_ids = set()
+        for line in __import__("re").search(
+                r"\*NSET, NSET=N_DAMAGE_PINNED\n([\s\S]*?)\n\*", deck).group(1).replace("\n", ",").split(","):
+            if line.strip():
+                pin_ids.add(int(line.strip()))
+        self.assertEqual(len(pin_ids), dp["node_count"])
+        ob = (prep["attempt_dir"] / "cb_obstacle_v1.txt").read_text(encoding="ascii")
+        lb_block = ob.split("BEGIND_LB\n", 1)[1].split("\nENDOFD_LB", 1)[0].splitlines()
+        bounds = {int(p[0]): (float(p[1]), float(p[2])) for p in
+                  (ln.split() for ln in lb_block if ln.strip())}
+        snap = json.loads((prep["attempt_dir"] / "mesh_damage_snapshot.json").read_text(encoding="utf-8"))
+        dmap = {int(n): float(v) for n, v in snap["d_node"]}
+        for n in pin_ids:
+            self.assertEqual(bounds[n], (1.0, 1.0), msg=f"pinned node {n} bounds")
+            self.assertEqual(dmap[n], 1.0, msg=f"pinned node {n} snapshot d")
+        for n, (vlb, vub) in bounds.items():
+            self.assertLessEqual(vlb, vub + 1e-12, msg=f"node {n} inverted bounds")
+            self.assertGreaterEqual(vlb, 0.0)
+            self.assertLessEqual(vub, 1.0)
+            self.assertLessEqual(vlb, dmap[n] + 1e-3, msg=f"node {n} lb={vlb} > d={dmap[n]}")
+
+    def test_11_v12_v13_line_search_configuration(self) -> None:
+        """V12/V13 regression: v4 enables line search in both steps; v5 enables it only
+        in Step-1 Hold because Step-2 Advance line search causes slow convergence."""
+        combos = (
+            ("case1_v4.json", "AUTOC1", True, True),
+            ("case4_v4.json", "AUTOC4", True, True),
+            ("case1_v5.json", "AUTOC1", True, False),
+            ("case4_v5.json", "AUTOC4", True, False),
+        )
+        for cfg_name, prefix, exp1, exp2 in combos:
+            cfg = _load_cfg(cfg_name, notch_root_x_mm=0.56)
+            self.assertEqual(cfg["cycle"]["step1_line_search"], exp1, msg=cfg_name)
+            self.assertEqual(cfg["cycle"]["step2_line_search"], exp2, msg=cfg_name)
+            st, meta = _synthetic_state(cfg, center=(0.56, 0.50), d_peak=0.99, width=0.03,
+                                        u2_mm=0.007496)
+            meta = dict(meta)
+            meta["causal_prefix_step"] = 2
+            meta["causal_prefix_inc"] = 100
+            backend = ab.AbaqusBackend(cfg, repo_root=REPO_ROOT)
+            donor_aid = "cycle05_att01_h0"
+            backend._states[donor_aid] = st
+            backend._metas[donor_aid] = meta
+            summary = ab._state_summary_from_committed(
+                st, meta, attempt_id=donor_aid, label="C05",
+                inp_rel="attempts/cycle05_att01_h0/" + prefix + "_CYCLE05_ATT01_H0.inp",
+                ev_rel="attempts/cycle05_att01_h0",
+                loader={"kind": "terminal", "inp_rel": "x", "ev_rel": "y", "step": 2,
+                        "inc": 100, "source_job_id": "synthetic", "attempt_id": donor_aid})
+            req = {
+                "cycle": 6, "attempt_index": 1, "halving_level": 0,
+                "advance_mm": 0.0003, "target_u2_mm": 0.007796,
+                "attempt_id": "cycle06_att01_h0",
+                "donor_state": summary, "base_donor_state": summary,
+            }
+            td = tempfile.TemporaryDirectory(prefix="autodrv_v13_ls_")
+            self.addCleanup(td.cleanup)
+            prep = backend.prepare_cycle_attempt(cfg, Path(td.name), req)
+            pm = prep["prep_meta"]
+            self.assertEqual(pm["deck_stats"]["step1_line_search"], exp1, msg=cfg_name)
+            self.assertEqual(pm["deck_stats"]["step2_line_search"], exp2, msg=cfg_name)
+            deck = (prep["attempt_dir"] / prep["deck_name"]).read_text(
+                encoding="utf-8").replace("\r\n", "\n")
+            self.assertEqual(deck.count("*CONTROLS, PARAMETERS=LINE SEARCH\n4"), 1 + int(exp2))
+            self.assertEqual(deck.count("*CONTROLS, PARAMETERS=LINE SEARCH\n0"), 1 - int(exp2))
+
+    def test_12_v14_step1_widened_controls_and_no_linesearch(self) -> None:
+        """V14 regression: v6 disables line search in both steps and widens Step-1
+        TIME INCREMENTATION controls to match proven Case 2 C08_R2 (120,120,140,200,150,4,100,10)."""
+        expected_ctrl = [120, 120, 140, 200, 150, 4, 100, 10]
+        for cfg_name, prefix in (("case1_v6.json", "AUTOC1"), ("case4_v6.json", "AUTOC4")):
+            cfg = _load_cfg(cfg_name, notch_root_x_mm=0.56)
+            self.assertFalse(cfg["cycle"]["step1_line_search"], msg=cfg_name)
+            self.assertFalse(cfg["cycle"]["step2_line_search"], msg=cfg_name)
+            self.assertEqual(cfg["cycle"]["step1_time_inc_controls"], expected_ctrl, msg=cfg_name)
+            st, meta = _synthetic_state(cfg, center=(0.56, 0.50), d_peak=0.99, width=0.03,
+                                        u2_mm=0.007496)
+            meta = dict(meta)
+            meta["causal_prefix_step"] = 2
+            meta["causal_prefix_inc"] = 100
+            backend = ab.AbaqusBackend(cfg, repo_root=REPO_ROOT)
+            donor_aid = "cycle05_att01_h0"
+            backend._states[donor_aid] = st
+            backend._metas[donor_aid] = meta
+            summary = ab._state_summary_from_committed(
+                st, meta, attempt_id=donor_aid, label="C05",
+                inp_rel="attempts/cycle05_att01_h0/" + prefix + "_CYCLE05_ATT01_H0.inp",
+                ev_rel="attempts/cycle05_att01_h0",
+                loader={"kind": "terminal", "inp_rel": "x", "ev_rel": "y", "step": 2,
+                        "inc": 100, "source_job_id": "synthetic", "attempt_id": donor_aid})
+            req = {
+                "cycle": 6, "attempt_index": 1, "halving_level": 0,
+                "advance_mm": 0.0003, "target_u2_mm": 0.007796,
+                "attempt_id": "cycle06_att01_h0",
+                "donor_state": summary, "base_donor_state": summary,
+            }
+            td = tempfile.TemporaryDirectory(prefix="autodrv_v14_ctrl_")
+            self.addCleanup(td.cleanup)
+            prep = backend.prepare_cycle_attempt(cfg, Path(td.name), req)
+            pm = prep["prep_meta"]
+            self.assertFalse(pm["deck_stats"]["step1_line_search"], msg=cfg_name)
+            self.assertFalse(pm["deck_stats"]["step2_line_search"], msg=cfg_name)
+            self.assertEqual(pm["deck_stats"]["step1_time_inc_controls"], expected_ctrl, msg=cfg_name)
+            deck = (prep["attempt_dir"] / prep["deck_name"]).read_text(
+                encoding="utf-8").replace("\r\n", "\n")
+            step2_idx = deck.index("*STEP, NAME=Step-2-Advance")
+            self.assertIn("120, 120, 140, 200, 150, 4, 100, 10", deck[:step2_idx])
+            self.assertIn("20, 20, 25, 35, 30, 4, 50, 10", deck[step2_idx:])
+            self.assertEqual(deck.count("*CONTROLS, PARAMETERS=LINE SEARCH\n0"), 2)
+            self.assertEqual(deck.count("*CONTROLS, PARAMETERS=LINE SEARCH\n4"), 0)
 
     @staticmethod
     def _load_mod(name: str, path: Path):

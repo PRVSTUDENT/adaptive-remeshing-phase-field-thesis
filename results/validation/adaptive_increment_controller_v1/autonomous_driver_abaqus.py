@@ -241,7 +241,9 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
                      job_base: str, deck_name: str, u2_hold: float, u2_target: float,
                      step2_num_increments: int, step1_line_search: bool,
                      step2_line_search: bool, step2_extrapolation: str,
-                     bc_collar_nodes: Optional[Sequence[int]] = None) -> Dict[str, Any]:
+                     bc_collar_nodes: Optional[Sequence[int]] = None,
+                     damage_pinned_nodes: Optional[Sequence[int]] = None,
+                     step1_time_inc_controls: Optional[Sequence[int]] = None) -> Dict[str, Any]:
     """Deck text mirrors build_c2_c01_conforming_package.build_conforming_cycle_packages
     (EXP_V5_R2 header, CONST_HOLD Step-1 Hold, monotonic *STATIC Step-2 Advance; supports
     Case 3 pin-hole pull BCs via geometry.rp_coords_mm and geometry.fix_bottom_u1_all)."""
@@ -289,6 +291,7 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
     ramp = str((cfg.get("cycle") or {}).get("step2_ramp", "linear"))
     n_ramp_pts = max(5, int((cfg.get("cycle") or {}).get("cosine_ramp_points", 25)))
     collar_nodes = sorted(set(int(n) for n in (bc_collar_nodes or [])))
+    pinned_nodes = sorted(set(int(n) for n in (damage_pinned_nodes or [])) - set(collar_nodes))
     amp_extra: List[str] = []
     if ramp == "cosine":
         amp_extra.append("*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR")
@@ -308,6 +311,11 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
     step2_bc: List[str] = []
     if collar_nodes:
         step2_bc.extend(["*BOUNDARY, OP=MOD", "N_BC_COLLAR, 3, 3, 0.0"])
+    if pinned_nodes:
+        step2_bc.extend([
+            "*BOUNDARY, OP=MOD, AMPLITUDE=CONST_HOLD",
+            "N_DAMAGE_PINNED, 3, 3, 1.0",
+        ])
     if ramp == "cosine":
         step2_bc.extend([
             "*BOUNDARY, OP=MOD, AMPLITUDE=AMP_ADVANCE_COSINE",
@@ -351,6 +359,14 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
     )
     if collar_nodes:
         bc_lines.append("N_BC_COLLAR, 3, 3, 0.0")
+    hold_bc_lines = ["N_DAMAGE_PINNED, 3, 3, 1.0"] if pinned_nodes else []
+    s1_ctrl_vals = tuple(int(v) for v in (
+        step1_time_inc_controls if step1_time_inc_controls is not None
+        else (20, 20, 25, 35, 30, 4, 50, 10)
+    ))
+    if len(s1_ctrl_vals) != 8 or any(v < 1 for v in s1_ctrl_vals):
+        raise ValueError(f"step1_time_inc_controls must be 8 positive ints, got {s1_ctrl_vals!r}")
+    s1_ctrl_line = ", ".join(str(v) for v in s1_ctrl_vals)
     new_steps = "\n".join([
         "*AMPLITUDE, NAME=CONST_HOLD",
         "0.0, 1.0, 1.0, 1.0",
@@ -359,7 +375,7 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
         "*STATIC",
         "0.1, 1.0, 1.0e-9, 0.1",
         "*CONTROLS, PARAMETERS=TIME INCREMENTATION",
-        "20, 20, 25, 35, 30, 4, 50, 10",
+        s1_ctrl_line,
         "*CONTROLS, PARAMETERS=LINE SEARCH",
         ("4" if step1_line_search else "0"),
         "*BOUNDARY",
@@ -368,6 +384,7 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
         "N_TOP, 1, 1, 0.0",
         "N_RP, 1, 1, 0.0",
         "*BOUNDARY, AMPLITUDE=CONST_HOLD",
+    ] + hold_bc_lines + [
         f"N_RP, 2, 2, {float(u2_hold):.6f}",
         "*RESTART, WRITE, FREQUENCY=1",
         "*OUTPUT, FIELD, FREQUENCY=1",
@@ -388,12 +405,18 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
     anchor = "*AMPLITUDE, NAME=CONST_HOLD\n"
     if anchor not in raw_txt:
         raise RuntimeError("write_3layer_exp_v5_deck output missing CONST_HOLD anchor")
-    inject = ""
+    inject_parts: List[str] = []
     if collar_nodes:
         nset_lines = ["*NSET, NSET=N_BC_COLLAR"]
         for i in range(0, len(collar_nodes), 16):
             nset_lines.append(", ".join(str(n) for n in collar_nodes[i:i + 16]))
-        inject = "\n".join(nset_lines) + "\n"
+        inject_parts.append("\n".join(nset_lines) + "\n")
+    if pinned_nodes:
+        nset_lines = ["*NSET, NSET=N_DAMAGE_PINNED"]
+        for i in range(0, len(pinned_nodes), 16):
+            nset_lines.append(", ".join(str(n) for n in pinned_nodes[i:i + 16]))
+        inject_parts.append("\n".join(nset_lines) + "\n")
+    inject = "".join(inject_parts)
     deck_txt = raw_txt[:raw_txt.index(anchor)] + inject + new_steps
     _write_lf(deck_path, deck_txt)
     deck_sha_low = core.sha256_lower_text(deck_txt.replace("\r\n", "\n"))
@@ -410,12 +433,15 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
             "step2_dt": step2_dt,
             "step2_num_increments": int(step2_num_increments),
             "step1_line_search": bool(step1_line_search),
+            "step1_time_inc_controls": list(s1_ctrl_vals),
             "step2_line_search": bool(step2_line_search),
             "step2_extrapolation": step2_extrapolation,
             "step2_ramp": ramp,
             "cosine_ramp_points": int(n_ramp_pts) if ramp == "cosine" else None,
             "bc_collar_enabled": bool(collar_nodes),
             "bc_collar_node_count": len(collar_nodes),
+            "damage_pinned_enabled": bool(pinned_nodes),
+            "damage_pinned_node_count": len(pinned_nodes),
             "u2_hold_mm": float(u2_hold),
             "u2_target_mm": float(u2_target),
             "rp_coords_mm": [rp_coords[0], rp_coords[1]],
@@ -1229,6 +1255,13 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         snap_info = hsm.apply_arc_snapback_on_ref_out(
             ref_out, donor_mesh.nodes, donor_mesh.quads, donor_mesh.tris, circles)
         ref_out = snap_info["ref_out"]
+    repair_info = cgr.repair_distorted_elements(
+        ref_out["nodes"], ref_out["quads"], ref_out["tris"], circles=circles,
+        slit_y=sy, slit_a0=sa,
+        top_nids=set(ref_out["top_nids"]), bottom_nids=set(ref_out["bottom_nids"]),
+        pin_nids=set(ref_out["pin_nids"]), plate_bounds=pb,
+    )
+    ref_out["distorted_repair"] = repair_info
     conf = cgr.verify_mesh_strictly_conforming(
         ref_out["nodes"], ref_out["quads"], ref_out["tris"],
         plate_bounds=pb, slit_y=sy, slit_a0=sa, slit_thickness=slit_t, circles=circles)
@@ -1823,6 +1856,27 @@ class AbaqusBackend:
             for eid, conn in list(tr_state.mesh.tris.items()):
                 tr_state.d_elem[eid] = sum(tr_state.d_node[n] for n in conn) / 3.0
 
+        # Saturated damage nodes (transferred d or d_lb at the upper bound 1.0) have a
+        # collapsed admissible interval [1,1]: pin them as Dirichlet phase DOF3=1 in the deck
+        # so the semismooth obstacle penalty does not oscillate across its tangent kink at
+        # the bounds.  Their obstacle bounds stay [1.0, 1.0].
+        pinned_damage_nodes = cgr.saturated_damage_nodes(
+            tr_state.d_node, tr_state.d_lb, exclude=collar_nodes)
+        if pinned_damage_nodes:
+            pinned_set = set(pinned_damage_nodes)
+            for n in pinned_damage_nodes:
+                tr_state.d_node[n] = 1.0
+                tr_state.d_lb[n] = 1.0
+            for eid, conn in list(tr_state.mesh.quads.items()):
+                if any(n in pinned_set for n in conn):
+                    tr_state.d_elem[eid] = sum(tr_state.d_node[n] for n in conn) / 4.0
+            for eid, conn in list(tr_state.mesh.tris.items()):
+                if any(n in pinned_set for n in conn):
+                    tr_state.d_elem[eid] = sum(tr_state.d_node[n] for n in conn) / 3.0
+        for _n, _v in list(tr_state.d_lb.items()):
+            if float(_v) > 1.0 + 1e-12:
+                raise RuntimeError(f"Transferred obstacle d_lb exceeds upper bound at node {_n}: {_v}")
+
         u2_hold = float(donor_st.u_ext_mm)
         accepted_donor_u2 = donor_summary.get("u2_mm")
         if accepted_donor_u2 is not None and u2_hold < float(accepted_donor_u2) - 1e-12:
@@ -1842,6 +1896,8 @@ class AbaqusBackend:
             step2_line_search=bool(cfg["cycle"].get("step2_line_search", False)),
             step2_extrapolation=str(cfg["cycle"].get("step2_extrapolation", "NO")),
             bc_collar_nodes=collar_nodes,
+            damage_pinned_nodes=pinned_damage_nodes,
+            step1_time_inc_controls=(cfg.get("cycle") or {}).get("step1_time_inc_controls"),
         )
         uel_dst = copy_and_verify_uel(adir, self._resolve_repo(cfg["coarse_donor"]["uel_rel"]))
         contracts = write_contract_files(
@@ -1884,6 +1940,15 @@ class AbaqusBackend:
                 "slit_y": sy, "slit_a0": sa,
                 "mechanism": "pilot._interpolate_nodal_state_nonmatching on-slit side_override",
             },
+            "damage_pin": {
+                "enabled": bool(pinned_damage_nodes),
+                "node_count": len(pinned_damage_nodes),
+                "phase_dof": 3,
+                "value": 1.0,
+                "saturated_tol": cgr.D_SATURATED_TOL,
+                "rule": "transferred d or d_lb >= 1-tol pinned as Dirichlet DOF3=1",
+            },
+            "distorted_repair": _json_safe(ref_out.get("distorted_repair")),
             "bc_collar": {
                 "enabled": bool(collar_nodes),
                 "node_count": len(collar_nodes),
@@ -2031,6 +2096,12 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v2.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v3.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v3.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v4.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v4.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v5.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v5.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v6.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v6.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v2.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v4.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v5.json",

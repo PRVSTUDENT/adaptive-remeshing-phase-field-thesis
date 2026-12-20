@@ -33,6 +33,186 @@ import transfer_gap_tg06_posm_candidate as cand  # noqa: E402
 import adaptive_increment_controller as aic  # noqa: E402
 
 
+D_SATURATED_TOL = 1.0e-9
+
+
+def saturated_damage_nodes(
+    d_node: Dict[int, float],
+    d_lb: Optional[Dict[int, float]] = None,
+    *,
+    exclude: Iterable[int] = (),
+    tol: float = D_SATURATED_TOL,
+) -> List[int]:
+    """Nodes already at the damage upper bound (d=1) whose obstacle interval collapses.
+
+    Irreversibility (d >= d_lb) plus the registered bound d <= 1 forces u3 = 1 exactly at
+    these nodes.  They are pinned as Dirichlet DOF3=1 in the cycle deck instead of being
+    left to the semismooth obstacle penalty, which has a tangent kink at the bounds.
+    """
+    excluded = {int(n) for n in exclude}
+    lb = d_lb or {}
+    out: List[int] = []
+    for n in sorted(d_node):
+        ni = int(n)
+        if ni in excluded:
+            continue
+        if float(d_node[n]) >= 1.0 - tol or float(lb.get(ni, 0.0)) >= 1.0 - tol:
+            out.append(ni)
+    return out
+
+
+def repair_distorted_elements(
+    nodes: Dict[int, Tuple[float, float]],
+    quads: Dict[int, List[int]],
+    tris: Dict[int, List[int]],
+    *,
+    circles: List[Dict[str, Any]],
+    slit_y: float,
+    slit_a0: float,
+    top_nids: Set[int],
+    bottom_nids: Set[int],
+    pin_nids: Set[int],
+    plate_bounds: Tuple[float, float, float, float],
+    min_angle_deg: float = 15.0,
+    max_sweeps: int = 8,
+) -> Dict[str, Any]:
+    """Repair distorted interior elements by constrained Laplacian smoothing.
+
+    Only interior free nodes move; plate/slit/circle/BC nodes stay fixed.
+    Moves are accepted only when every incident element keeps positive area and
+    the worst incident minimum angle strictly improves.
+    """
+    import math as _math
+
+    x0b, x1b, y0b, y1b = plate_bounds
+
+    def _tri_angles(pts):
+        ang = []
+        for i in range(3):
+            a = pts[i]
+            b = pts[(i + 1) % 3]
+            c = pts[(i + 2) % 3]
+            ux, uy = b[0] - a[0], b[1] - a[1]
+            vx, vy = c[0] - a[0], c[1] - a[1]
+            nu = _math.hypot(ux, uy)
+            nv = _math.hypot(vx, vy)
+            if nu <= 1e-15 or nv <= 1e-15:
+                ang.append(0.0)
+                continue
+            cs = max(-1.0, min(1.0, (ux * vx + uy * vy) / (nu * nv)))
+            ang.append(_math.degrees(_math.acos(cs)))
+        return ang
+
+    def _elem_min_angle(conn, pts_by_id):
+        if len(conn) == 3:
+            return min(_tri_angles([pts_by_id[n] for n in conn]))
+        # Q4: approximate with both triangles from node 0 and corner angles
+        pts = [pts_by_id[n] for n in conn]
+        return min(
+            min(_tri_angles([pts[0], pts[1], pts[2]])),
+            min(_tri_angles([pts[0], pts[2], pts[3]])),
+        )
+
+    fixed: Set[int] = set(top_nids) | set(bottom_nids) | set(pin_nids)
+    for n, (x, y) in nodes.items():
+        if abs(x - x0b) <= 1e-9 or abs(x - x1b) <= 1e-9 or abs(y - y0b) <= 1e-9 or abs(y - y1b) <= 1e-9:
+            fixed.add(n)
+        if abs(y - slit_y) <= 1e-6 and x <= slit_a0 + 2e-3:
+            fixed.add(n)
+        for c in circles:
+            if abs(_math.hypot(x - c["cx"], y - c["cy"]) - c["r"]) <= 5e-5:
+                fixed.add(n)
+
+    nbrs: Dict[int, Set[int]] = defaultdict(set)
+    incident: Dict[int, List[Tuple[str, int, List[int]]]] = defaultdict(list)
+    for eid, conn in quads.items():
+        for n in conn:
+            incident[n].append(("q", eid, conn))
+        for i in range(4):
+            a, b = conn[i], conn[(i + 1) % 4]
+            nbrs[a].add(b)
+            nbrs[b].add(a)
+    for eid, conn in tris.items():
+        for n in conn:
+            incident[n].append(("t", eid, conn))
+        for i in range(3):
+            a, b = conn[i], conn[(i + 1) % 3]
+            nbrs[a].add(b)
+            nbrs[b].add(a)
+
+    def _is_distorted(conn, pts):
+        if len(conn) == 3:
+            a = _signed_area([pts[n] for n in conn])
+            return a <= 0.0 or _elem_min_angle(conn, pts) < min_angle_deg
+        return _min_jac(pts, conn) <= 0.0 or _elem_min_angle(conn, pts) < min_angle_deg
+
+    repaired_nodes = 0
+    sweeps_used = 0
+    for _ in range(max_sweeps):
+        sweeps_used += 1
+        moved = 0
+        bad_nodes = set()
+        for conn in list(quads.values()) + list(tris.values()):
+            if _is_distorted(conn, nodes):
+                bad_nodes.update(n for n in conn if n not in fixed)
+        for n in sorted(bad_nodes):
+            if n not in nbrs or not nbrs[n]:
+                continue
+            inc = incident[n]
+            old_min = min(_elem_min_angle(c, nodes) for _, _, c in inc)
+            old_bad = sum(1 for _, _, c in inc if _is_distorted(c, nodes))
+            xs = [nodes[m][0] for m in nbrs[n]]
+            ys = [nodes[m][1] for m in nbrs[n]]
+            cand = (sum(xs) / len(xs), sum(ys) / len(ys))
+            if _math.hypot(cand[0] - nodes[n][0], cand[1] - nodes[n][1]) <= 1e-12:
+                continue
+            old_xy = nodes[n]
+
+            def _incident_max_edge_len(pts):
+                mx = 0.0
+                for _, _, c in inc:
+                    k = len(c)
+                    for ii in range(k):
+                        a = c[ii]
+                        b = c[(ii + 1) % k]
+                        mx = max(mx, _math.hypot(pts[a][0] - pts[b][0], pts[a][1] - pts[b][1]))
+                return mx
+
+            def _incident_max_area(pts):
+                mx = 0.0
+                for _, _, c in inc:
+                    pts_c = [pts[k] for k in c]
+                    a = _signed_area(pts_c) if len(c) == 3 else abs(_signed_area(pts_c))
+                    mx = max(mx, a)
+                return mx
+
+            old_max_edge = _incident_max_edge_len(nodes)
+            old_areas = [abs(_signed_area([nodes[k] for k in c])) for _, _, c in inc]
+            nodes[n] = cand
+            new_min = min(_elem_min_angle(c, nodes) for _, _, c in inc)
+            new_bad = sum(1 for _, _, c in inc if _is_distorted(c, nodes))
+            positive = all(
+                (_signed_area([nodes[k] for k in c]) > 0.0 if len(c) == 3 else _min_jac(nodes, c) > 0.0)
+                for _, _, c in inc
+            )
+            new_max_edge = _incident_max_edge_len(nodes)
+            new_areas = [abs(_signed_area([nodes[k] for k in c])) for _, _, c in inc]
+            if positive and new_max_edge <= old_max_edge * 1.03 + 1e-12 and all(
+                na <= oa * 1.03 + 1e-12 for na, oa in zip(new_areas, old_areas)
+            ) and (
+                new_bad < old_bad or (new_bad == old_bad and new_min > old_min + 1e-6)
+            ):
+                moved += 1
+                repaired_nodes += 1
+            else:
+                nodes[n] = old_xy
+        if moved == 0:
+            break
+
+    distorted_after = sum(1 for c in list(quads.values()) + list(tris.values()) if _is_distorted(c, nodes))
+    return {"sweeps_used": sweeps_used, "nodes_moved": repaired_nodes, "distorted_after": distorted_after}
+
+
 def _ek(a: int, b: int) -> Tuple[int, int]:
     return (a, b) if a < b else (b, a)
 
@@ -427,6 +607,12 @@ def refine_multilevel_red_green_from_base(
         r_bot = {nmap[n] for n in r_bot if n in nmap}
         r_pin = {nmap[n] for n in r_pin if n in nmap}
 
+    # Constrained repair of distorted interior elements before verification.
+    repair_info = repair_distorted_elements(
+        nodes, final_quads, final_tris, circles=circles_m0, slit_y=slit_y, slit_a0=slit_a0,
+        top_nids=r_top, bottom_nids=r_bot, pin_nids=r_pin, plate_bounds=plate_bounds,
+    )
+
     # Verify strict conformity + intact hole interiors
     conf_cert = verify_mesh_strictly_conforming(
         nodes, final_quads, final_tris, plate_bounds=plate_bounds, slit_y=slit_y, slit_a0=slit_a0,
@@ -457,6 +643,7 @@ def refine_multilevel_red_green_from_base(
         "green_q4_split_count": green_q4_count,
         "green_t3_split_count": green_t3_count,
         "hole_checks": hole_checks,
+        "distorted_repair": repair_info,
         "max_level_reached": max(levels.values()) if levels else 0,
     }
 
@@ -522,6 +709,8 @@ def transfer_donor_state_to_conforming_mesh(
         l0=(osh.L0 if l0_mm is None else float(l0_mm)),
         k_res=osh.K_RES,
     )
+    d_init = {int(n): float(v) for n, v in d_init.items()}
+
     tr = aic.CommittedState(
         ext_step=donor.ext_step,
         remesh_cycle=donor.remesh_cycle + 1,
