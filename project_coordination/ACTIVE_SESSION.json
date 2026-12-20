@@ -1,18 +1,19 @@
 {
     "active": true,
-    "agent": "commandcode-deepseek",
+    "agent": "gemini-antigravity",
     "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
     "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-    "starting_commit": "101306f9b903e9a20c7750463491950ded37f34b",
-    "started_at_utc": "2026-12-19T09:45:00Z",
+    "starting_commit": "29074bd53ba05b3ae43ec8d768217f35e2a55a63",
+    "started_at_utc": "2026-12-20T05:08:33Z",
     "write_scope": [
         "project_coordination/ACTIVE_SESSION.json",
         "project_coordination/OVERNIGHT_NORMAL_BASELINES_20261217.md",
+        "project_coordination/longq_monitor.txt",
         "project_coordination/sessions/*",
         "project_coordination/NORMAL_BASELINES_*",
         "models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/*",
         "results/validation/normal_baseline_20261218/*"
     ],
     "master_goal_status": "OPEN",
-    "notes": "Model: commandcode-deepseek-v4.1-flash (coordinator). Task NORMAL_BASELINES_TERMINAL_HARVEST_V3: monitor/harvest 1430043 C4, 1430156 C3, 1430228 C2 (36h mediumq) + Method A C3 1430273 (168h longq), verify Method A C4 1430218 harvest, final three-way table when terminals complete. Extended 2026-12-19T23:05Z: also monitor/harvest 1430587 C2 longq + 1430588 C4 longq (168h) via normal_baseline_terminal_harvest.ps1 -Longq; 5-min qstat poller appends to longq_monitor.txt; durable hourly cron 1e868e50 + 01:40 pre-shutdown cron 5f2f9bfd; resume note NORMAL_BASELINES_RESUME_AFTER_SHUTDOWN_20261220.md. No new PBS authorized: last APPROVE forbids a Case3 benchmark. No duplicates. Master OPEN."
+    "notes": "Model: Gemini Helium (High). Resumed after PC shutdown from prior commandcode-deepseek session (29074bd53). Verified qstat/GitHub first; no new PBS, no duplicates. Case 4 36h 1430043 F/Exit 247 (35:55:12) already harvested (hashes verified PASS); Case 2 36h 1430228 R 35:03:18 (Step 2 Inc 8837 t=0.722, watchdog ~07:00 CET); longq queued: 1430273 (Method A C3), 1430587 (C2), 1430588 (C4). Case 3 highly-refined benchmark stays abandoned — Method A is its reference. Master OPEN."
 }
