@@ -1,0 +1,145 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-AUTODRV-V13-TERMINAL-V14-SUBMIT-20261220-001",
+    "task_id":  "AUTODRV_V14_STEP1_CONTROLS_FIX_V1",
+    "title":  "AUTODRV V13 terminal (not severed) + V12 C4 harvest; V14 Step-1 controls fix tested (36/36) and submitted (1430621 C1, 1430622 C4); C3 MQ64 1430584 Q",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch":  "exp/autonomous-driver-v1",
+    "commit_sha":  "b99e66f3b31f1035a7f98e0746073d0060c250df",
+    "model_used":  "Gemini Helium (High)",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "method_c_complex_models_sequential",
+                              "numerical_uncertainty":  "V13 C1 1430616 (Exit 0, 01:24:58) STOPPED_PHYSICAL_SNAP_EVENT 3 accepted cycles (94.48% peak; c4 h0-h3 hold jump -9.9531% after Step-1 line search cutback vs -2.8533% ACCEPTED in V11). V13 C4 1430617 (Exit 0, 00:57:03) STOPPED_PHYSICAL_SNAP_EVENT 2 accepted cycles (60.26% peak, 7/7 holes untouched; c3 h0-h3 aborted at iter 20 with res 4.673e-6 = 0.88% avg). V12 C4 1430613 (Exit 0, 01:47:46) STOPPED_PHYSICAL_SNAP_EVENT 2 accepted cycles (66.10% peak; c3 -27.84% hold jump). V14 severance pending.",
+                              "expected_numerical_result":  "V14 disables line search in both steps and widens Step-1 *CONTROLS TIME INCREMENTATION to 120,120,140,200,150,4,100,10 (matching approved C2 C08_R2 commit 06d76001d) so multi-wave IENFORCE C1 quadratic penalty settlement (0.25^k per wave) converges without aborting at I_0=20.",
+                              "indicator_type":  "METHOD_C_COMBINED_DRIVER",
+                              "indicator_role":  "METHOD_C_DRIVER",
+                              "causal_evidence_status":  "MISSING"
+                          },
+    "governance_status":  {
+                              "task":  "AUTODRV_V14_STEP1_CONTROLS_FIX_V1",
+                              "model_used":  "Gemini Helium (High)",
+                              "pbs_submissions_this_turn":  2,
+                              "submitted_jobs":  [
+                                                     "1430621.mmaster02 (PK_AUTODRV_C1_SINGLEJOB_EQ_V14, R shortq)",
+                                                     "1430622.mmaster02 (PK_AUTODRV_C4_SINGLEJOB_EQ_V14, R shortq)"
+                                                 ],
+                              "queued_jobs":  [
+                                                  "1430584.mmaster02 (PK_AUTODRV_C3_SINGLEJOB_EQ_V5_MQ64, Q mediumq 64gb/36h est 07:04:50)"
+                                              ],
+                              "cumulative_pbs_submissions_accounting_only":  201,
+                              "frozen_uel_sha256":  "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+                              "r2_uel_sha256":  "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+                              "tolerances_unchanged":  "hold gate +/-5% RF2; healing==0; max 3 halvings; severance RF2\u003c=5% peak",
+                              "master_goal_status":  "OPEN"
+                          },
+    "terminal_results":  {
+                             "1430616":  {
+                                             "final_rf2_pct_of_peak":  94.4787,
+                                             "accepted_cycles":  3,
+                                             "version":  "V13",
+                                             "cause":  "Step-1 line search caused Inc-3 cutback (39 incs vs 10 in V11) -\u003e RF2 hold jump -9.9531% (vs -2.8533% accepted in V11), repeated h0-h3",
+                                             "case":  "case1",
+                                             "rejected_attempts":  4,
+                                             "exit_status":  0,
+                                             "status":  "STOPPED_PHYSICAL_SNAP_EVENT",
+                                             "walltime":  "01:24:58"
+                                         },
+                             "1430617":  {
+                                             "final_rf2_pct_of_peak":  60.257,
+                                             "accepted_cycles":  2,
+                                             "version":  "V13",
+                                             "holes_untouched":  true,
+                                             "cause":  "Step-1 Inc-1 hit I_0=20 iter cap at res=4.673e-6 (0.88% avg=5.309e-4) on 10 cutbacks",
+                                             "case":  "case4",
+                                             "rejected_attempts":  4,
+                                             "exit_status":  0,
+                                             "status":  "STOPPED_PHYSICAL_SNAP_EVENT",
+                                             "walltime":  "00:57:03"
+                                         },
+                             "1430613":  {
+                                             "final_rf2_pct_of_peak":  66.102,
+                                             "accepted_cycles":  2,
+                                             "version":  "V12",
+                                             "holes_untouched":  true,
+                                             "cause":  "c2 h0 healing 1, h1 accepted u2=0.00625; c3 hold jump -27.8356%",
+                                             "case":  "case4",
+                                             "rejected_attempts":  5,
+                                             "exit_status":  0,
+                                             "status":  "STOPPED_PHYSICAL_SNAP_EVENT",
+                                             "walltime":  "01:47:46"
+                                         }
+                         },
+    "v14_fix":  {
+                    "driver_version":  "1.7.0",
+                    "configs":  [
+                                    "case1_v6.json",
+                                    "case4_v6.json"
+                                ],
+                    "step1_line_search":  false,
+                    "step2_line_search":  false,
+                    "step1_time_inc_controls":  [
+                                                    120,
+                                                    120,
+                                                    140,
+                                                    200,
+                                                    150,
+                                                    4,
+                                                    100,
+                                                    10
+                                                ],
+                    "step2_time_inc_controls":  [
+                                                    20,
+                                                    20,
+                                                    25,
+                                                    35,
+                                                    30,
+                                                    4,
+                                                    50,
+                                                    10
+                                                ],
+                    "precedent":  "Approved Case 2 C08_R2 commit 06d76001d (HND-C22R-ADAPTINC-C2PA-C08A1-20261219-043 / 044)",
+                    "root_cause_in_uel":  "IENFORCE lines 4027-4036 C1 quadratic obstacle penalty 0.5*(RHO/EPS)*C_V^2 converges at 0.25^k (~12 iters per active-set wave), exhausting I_0=20 on 2-wave settlements (C1 V11 c5 iter 21, C4 V13 c3 iter 20)",
+                    "tests":  "36/36 passed (test_autonomous_driver_pathahead_upgrade.py incl. test_12, abaqus_offline, v1)"
+                },
+    "image_manifest":  [
+                           {
+                               "sha256":  "E7EFCDE849D183D7EFEF918E83CB9BE870D5D4125C3DAD638F3E36875C8FFCC7",
+                               "case_dir":  "case1_real_v13",
+                               "path":  "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v13/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b99e66f3b31f1035a7f98e0746073d0060c250df/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v13/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+                               "case_id":  "CASE1",
+                               "artifact_kind":  "per_cycle_mesh_damage",
+                               "mesh_source_revision":  "V13 commit b99e66f3b31f1035a7f98e0746073d0060c250df"
+                           },
+                           {
+                               "sha256":  "783B7AEBB98BF5DC15366D193431654A43B678CA0E51EFEF6F489D168178AA73",
+                               "case_dir":  "case1_real_v13",
+                               "path":  "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v13/figures/cycle_mesh_damage/cycle_04_cycle04_att01_h0_mesh_damage.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b99e66f3b31f1035a7f98e0746073d0060c250df/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v13/figures/cycle_mesh_damage/cycle_04_cycle04_att01_h0_mesh_damage.png",
+                               "case_id":  "CASE1",
+                               "artifact_kind":  "per_cycle_mesh_damage",
+                               "mesh_source_revision":  "V13 commit b99e66f3b31f1035a7f98e0746073d0060c250df"
+                           },
+                           {
+                               "sha256":  "3EE4B2F5B5B41C940510E5D1B68E9C311B9DD4E6E840E706C08A0C6739EB99D7",
+                               "case_dir":  "case4_real_v13",
+                               "path":  "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v13/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b99e66f3b31f1035a7f98e0746073d0060c250df/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v13/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+                               "case_id":  "CASE4",
+                               "artifact_kind":  "per_cycle_mesh_damage",
+                               "mesh_source_revision":  "V13 commit b99e66f3b31f1035a7f98e0746073d0060c250df"
+                           },
+                           {
+                               "sha256":  "0078BE0DD1A0A36BF5B0C93FF2F77ACAF80B04CD55DB9F40F174C314ECE5C158",
+                               "case_dir":  "case4_real_v13",
+                               "path":  "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v13/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b99e66f3b31f1035a7f98e0746073d0060c250df/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v13/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+                               "case_id":  "CASE4",
+                               "artifact_kind":  "per_cycle_mesh_damage",
+                               "mesh_source_revision":  "V13 commit b99e66f3b31f1035a7f98e0746073d0060c250df"
+                           }
+                       ]
+}

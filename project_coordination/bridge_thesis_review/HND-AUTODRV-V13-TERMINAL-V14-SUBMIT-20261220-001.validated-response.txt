@@ -1,0 +1,67 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-AUTODRV-V13-TERMINAL-V14-SUBMIT-20261220-001",
+
+  "task_id": "AUTODRV_V14_STEP1_CONTROLS_FIX_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "review_summary": "V13 not severed; V14 Step-1 controls widening + line-search off is the correct narrow fix matching approved C08_R2. V14 C1 1430621 / C4 1430622 running, C3 MQ64 queued.",
+
+  "evidence": ["commit b99e66f3", "36/36 tests", "V13 C1 94.48% peak, C4 60.26% peak, holes untouched"],
+
+  "gaps": ["V14 severance pending", "Case 3 driver still queued"],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Monitor V14 1430621/1430622 to terminal, harvest with per-cycle mesh+damage images, bridge handoff. If not severed, diagnose, fix, test, submit next version and loop — do not stop at a failed version; stop only when Muse confirms pass/severance. Verify qstat/GitHub first, no duplicates. Output <20 lines, hidden shells. Report model used. Master OPEN.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "method_c_complex_models_sequential",
+
+    "numerical_uncertainty": "V14 severance pending terminal harvest",
+
+    "expected_numerical_result": "V14 Case1/Case4 severance RF2<=5% peak, healing 0",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING",
+
+    "causal_evidence": {
+
+      "donor_sha256": "E7EFCDE849D183D7EFEF918E83CB9BE870D5D4125C3DAD638F3E36875C8FFCC7",
+
+      "donor_step": "V13 terminal harvest b99e66f3",
+
+      "indicator_frame_range": "V14 cycles pending",
+
+      "held_out_later_solution": "terminal pending",
+
+      "uses_future_frames": false,
+
+      "remesh_time": 1.0,
+
+      "maximum_indicator_time": 1.0
+
+    }
+
+  }
+
+}
