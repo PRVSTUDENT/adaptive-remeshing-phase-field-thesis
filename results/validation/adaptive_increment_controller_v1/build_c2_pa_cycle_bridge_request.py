@@ -33,6 +33,13 @@ def main() -> int:
     ap.add_argument("--label", default="")
     ap.add_argument("--fig-prefix", default="")
     ap.add_argument("--extra-image", action="append", default=[])
+    ap.add_argument(
+        "--model-used",
+        default=(
+            "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); "
+            "subagents: stealth/crux-alpha:free (free-explorer), stealth/glyph-cluster:free (free-auditor)"
+        ),
+    )
     a = ap.parse_args()
 
     commit = a.commit_sha
@@ -109,7 +116,7 @@ def main() -> int:
         "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
         "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
         "commit_sha": commit,
-        "model_used": "DeepSeek V4.1 Flash (coordinator, sole writer); subagents: stealth/crux-alpha:free (free-explorer x2), stealth/glyph-cluster:free (free-auditor x2)",
+        "model_used": a.model_used,
         "prior_review_reconciled": a.prior_review,
         "research_contract": {
             "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
@@ -187,7 +194,7 @@ def main() -> int:
                 "should use the cutoff frame as causal donor; note held-out frames after cutoff and the pending Normal 1430228 comparison. "
                 "Reply with INDEPENDENT_STRUCTURED_REVIEW_V1 JSON including decision/action/review_summary/master_goal_status and a next_operation research_contract."
             ),
-            "model_used": "DeepSeek V4.1 Flash (coordinator, sole writer); subagents: stealth/crux-alpha:free (free-explorer x2), stealth/glyph-cluster:free (free-auditor x2)",
+            "model_used": a.model_used,
         },
     }
     text = "INDEPENDENT_STRUCTURED_REVIEW_V1\n" + json.dumps(req, indent=4) + "\n"
