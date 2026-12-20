@@ -1,0 +1,87 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-AUTODRV-C3V5-TERM-C3V6-20261220-001",
+    "task_id":  "AUTODRV_C3_V6_MQ64_SUBMIT_V1",
+    "title":  "C3 V5 MQ64 (1430584) cleared OOM (20.7/64GB), accepted c1/c2 (3/3 holes OK), hit cap=3 h_guard; C3 V6 MQ64 (1430648, max_iter=5, v1.9.0) submitted; C1 V15 at c8, C4 V16 at c4",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "branch":  "exp/autonomous-driver-v1",
+    "commit_sha":  "11e70b51681a24df76f7f1a0a24a94501f6c78a4",
+    "model_used":  "Gemini Helium (High)",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "method_c_complex_models_sequential",
+                              "numerical_uncertainty":  "C3 V5 MQ64 1430584 Exit 1 at 00:37:20 (20.68GB/64GB): OOM cleared, c1/c2 ACCEPTED (5416-\u003e6878el, 0 heal, 3/3 holes OK, +0.0421% / -2.8972% hold jumps), aborted c3 prep with DONOR_H_GUARD_UNSATISFIED (h_max=0.17075\u003e0.1425, required=4, cap=3). Not severed. C1 V15 1430644 (7 accepted, 6076el, c7 -3.23%, in c8) and C4 V16 1430645 (3 accepted, 9869el, 7/7 holes OK, in c4 snap cycle) still running.",
+                              "expected_numerical_result":  "C3 V6 MQ64 1430648 (allowed_max_level=4, max_refinement_iterations=5, v1.9.0 settle plateau + early stop + native cost CSV, 64GB/36h) passes c3 h_guard and advances toward severance.",
+                              "indicator_type":  "METHOD_C_COMBINED_DRIVER",
+                              "indicator_role":  "METHOD_C_DRIVER",
+                              "causal_evidence_status":  "MISSING"
+                          },
+    "governance_status":  {
+                              "model_used":  "Gemini Helium (High)",
+                              "active_jobs":  [
+                                                  "1430644.mmaster02 (C1 V15, R shortq, 7 acc, in c8)",
+                                                  "1430645.mmaster02 (C4 V16, R shortq, v1.9.0, 3 acc, in c4)",
+                                                  "1430648.mmaster02 (C3 V6 MQ64, 64GB/36h, v1.9.0, submitted)"
+                                              ],
+                              "tolerances_unchanged":  "hold gate +/-5% RF2; healing==0; max 3 halvings; severance RF2\u003c=5% peak",
+                              "master_goal_status":  "OPEN"
+                          },
+    "per_cycle_cost_table_c3_v5":  {
+                                       "rows":  [
+                                                    {
+                                                        "elems":  4671,
+                                                        "accepted":  true,
+                                                        "h_heal":  null,
+                                                        "hold_jump_pct":  null,
+                                                        "attempt":  "coarse_donor",
+                                                        "d_heal":  null,
+                                                        "cycle":  0,
+                                                        "note":  "v1.2.0 pre-v1.8.0 (native cost CSV enabled on C3 V6 1430648)",
+                                                        "solve_sec":  995
+                                                    },
+                                                    {
+                                                        "hold_jump_pct":  0.0421,
+                                                        "cycle":  1,
+                                                        "solve_sec":  247.14,
+                                                        "accepted":  true,
+                                                        "attempt":  "cycle01_att01_h0",
+                                                        "d_heal":  0,
+                                                        "h_heal":  0,
+                                                        "elems":  5416
+                                                    },
+                                                    {
+                                                        "hold_jump_pct":  -2.8972,
+                                                        "cycle":  2,
+                                                        "solve_sec":  427.87,
+                                                        "accepted":  true,
+                                                        "attempt":  "cycle02_att01_h0",
+                                                        "d_heal":  0,
+                                                        "h_heal":  0,
+                                                        "elems":  6878
+                                                    }
+                                                ],
+                                       "note":  "1430584 ran v1.2.0 (pre-v1.8.0); C3 V6 1430648 writes native cycle_cost_breakdown JSON/CSV."
+                                   },
+    "image_manifest":  [
+                           {
+                               "sha256":  "4E93BC1396FE148B1FC7EAB09251CC39C1A7302EBBA1EA9704FB4C36BAA4E9C2",
+                               "case_dir":  "case3_real_v5_mq64",
+                               "path":  "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v5_mq64/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/11e70b51681a24df76f7f1a0a24a94501f6c78a4/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v5_mq64/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+                               "case_id":  "CASE3",
+                               "artifact_kind":  "per_cycle_mesh_damage",
+                               "mesh_source_revision":  "C3 V5 MQ64 commit 11e70b51681a24df76f7f1a0a24a94501f6c78a4"
+                           },
+                           {
+                               "sha256":  "580FE8C06E95BF4EBD77DF9F756002DE36923E1ECB8862476C8323040BE5455B",
+                               "case_dir":  "case3_real_v5_mq64",
+                               "path":  "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v5_mq64/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/11e70b51681a24df76f7f1a0a24a94501f6c78a4/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v5_mq64/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+                               "case_id":  "CASE3",
+                               "artifact_kind":  "per_cycle_mesh_damage",
+                               "mesh_source_revision":  "C3 V5 MQ64 commit 11e70b51681a24df76f7f1a0a24a94501f6c78a4"
+                           }
+                       ]
+}
