@@ -269,7 +269,7 @@
     "normal_partial_kN": 0.793233,
     "normal_longq": "pending",
     "method_a_kN": 0.818335,
-    "method_a_note": "Case1 Method A peak 0.818335 kN provided by Muse 080; comparison recorded in campaign state"
+    "method_a_note": "Case Method A peak 0.818335 kN provided by Muse 080; comparison recorded in campaign state"
   },
   "peak_vs_normal_partial_pct": 0.254,
   "latest_cutoff": {
@@ -291,27 +291,15 @@
   "efficiency_flags": [
     {
       "cycle": 5,
-      "issue": "lookahead trigger fired at Step1 Inc1 (h/l0 0.5095 marginal); cutoff u2 unchanged from C04; wasted cycle cost must be disclosed in A/B accounting",
+      "issue": "lookahead trigger fired at Step1 Inc1 (h/l0 0.5095 marginal); cutoff u2 unchanged from C04; wasted cycle cost disclosed",
       "source": "Muse 080",
-      "remedy": "A1/B1 C06L5 enlarged path-ahead extent lookahead_l0=5.0 (B1 graded_h_inner_l0=5.0), gates unchanged"
+      "remedy": "C06L5 lookahead_l0=5.0 graded_h_inner_l0=5.0"
     },
     {
-      "cycle": 5,
-      "issue": "lookahead trigger fired at Step1 Inc1 (h/l0 0.5095 marginal); cutoff u2 unchanged from C04; wasted cycle cost must be disclosed in A/B accounting",
-      "source": "Muse 080",
-      "remedy": "A1/B1 C06L5 enlarged path-ahead extent lookahead_l0=5.0 (B1 graded_h_inner_l0=5.0), gates unchanged"
-    },
-    {
-      "cycle": 5,
-      "issue": "lookahead trigger fired at Step1 Inc1 (h/l0 0.5095 marginal); cutoff u2 unchanged from C04; wasted cycle cost must be disclosed in A/B accounting",
-      "source": "Muse 080",
-      "remedy": "A1/B1 C06L5 enlarged path-ahead extent lookahead_l0=5.0 (B1 graded_h_inner_l0=5.0), gates unchanged"
-    },
-    {
-      "cycle": 5,
-      "issue": "lookahead trigger fired at Step1 Inc1 (h/l0 0.5095 marginal); cutoff u2 unchanged from C04; wasted cycle cost must be disclosed in A/B accounting",
-      "source": "Muse 080",
-      "remedy": "A1/B1 C06L5 enlarged path-ahead extent lookahead_l0=5.0 (B1 graded_h_inner_l0=5.0), gates unchanged"
+      "cycle": 6,
+      "issue": "enlarged extent L5 still insufficient: trigger S1 inc7 u2 unchanged 0.006791 h/l0 0.59262; tip advanced only 0.601->0.608",
+      "source": "Muse 085",
+      "remedy": "C07L7 lookahead_l0=7.0 graded_h_inner_l0=6.0, gates unchanged"
     }
   ]
 }
