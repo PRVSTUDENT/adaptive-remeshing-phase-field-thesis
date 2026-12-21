@@ -1,0 +1,75 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ADAPTINC-EXTENT-C06L5-20261221-082",
+  "task_id": "METHOD_C_PATHAHEAD_5LANE_EXTENT_C06L5",
+  "title": "Reviewer-directed enlarged path-ahead refined extent for A1/B1 C06L5 (optional graded_h_inner_l0; gates unchanged)",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "commit_sha": "c52f5b1d7bdb7c9e4f6eeeb2a02d012da978a445",
+  "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free read-only subagents: stealth/crux-alpha:free, stealth/glyph-cluster:free, reflection/beam-contributor:free",
+  "prior_review_reconciled": "077 A2 C03R1, 078 B2 C11, 079 B3 C04, 080 B1 C05, 081 A1 C05 all APPROVE/CONTINUE; 080/081 directed enlarged path-ahead extent for B1/A1 C06 to stop marginal inc-1 triggers while keeping gates unchanged.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_pathahead_extent_control",
+    "numerical_uncertainty": "Reviewer 080/081 flagged B1 C05 trigger at Step1 Inc1 with h/l0 0.5095 marginal (cutoff u2 unchanged) and directed enlarging path-ahead refined extent with margin, same gates. Implemented optional graded_h_inner_l0 (default 4.0 preserved for prior cycles) plus CLI --lookahead-l0/--graded-h-inner-l0. Gate constants remain fixed at 4*l0 lookahead and 2*l0 boundary, h_gate=0.5*l0. A1 C06L5 uses lookahead_l0=5.0 (mark radius 7*l0); B1 C06L5 uses lookahead_l0=5.0 and graded_h_inner_l0=5.0 so h<=0.5*l0 within 5*l0 ahead (1*l0 margin beyond 4*l0 gate; outer graded regime unchanged beyond 8*l0). Regression test tests/unit/test_graded_h_inner_radius.py added (default 4.0 leaves 4.5*l0 ring unmarked; inner 5.0 marks it); combined refiner+graded tests 4 passed. No physics, transfer, UEL, or gate changes.",
+    "expected_numerical_result": "Approve A1 C06L5/B1 C06L5 submission and continuation to severance RF2<=5% peak.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "5E5D3CE17935B5289C73A5400EB4241D3EF5DDAD0D8FEE9E3A27B50D65615F43",
+      "donor_step": "A1 C05 cutoff S2 inc9 u2=0.006803625 (B1 C05 cutoff S1 inc1 u2=0.006791 donor sha 22E0603753300F57D3B26ED432A724B58FD69EA240586582F38E31FE5C4FC1AE)",
+      "indicator_frame_range": "accepted C05 donor frames only; C06L5 local receiver mesh build; no C06L5 solver execution yet",
+      "held_out_later_solution": "none used for local C06L5 build; not executed",
+      "uses_future_frames": false,
+      "remesh_time": 1.0,
+      "maximum_indicator_time": 1.0
+    }
+  },
+  "governance_status": {
+    "new_hpc_submissions": 0,
+    "active_cluster_jobs_own": 0,
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+    "master_goal_status": "OPEN"
+  },
+  "cycle_summary": {
+    "A1_C06L5": {
+      "pkg": "P1_case1_pa_c06l5_u008663_entryq",
+      "job_base": "PK_C1_PA_C06L5_U008663",
+      "u2_adv": 0.008663,
+      "elems": 48572,
+      "q4": 28098,
+      "t3": 20474,
+      "offline_single_pass_rf2_jump_pct": -0.650312,
+      "gate_transfer_trigger": false
+    },
+    "B1_C06L5": {
+      "pkg": "P1_case1_paimp_c06l5_u009500_entryq",
+      "job_base": "PK_C1_PAIMP_C06L5_U009500",
+      "u2_adv": 0.0095,
+      "elems": 37156,
+      "q4": 21757,
+      "t3": 15399,
+      "offline_single_pass_rf2_jump_pct": -1.26614,
+      "gate_transfer_trigger": false
+    },
+    "regression": "4 passed: tests/unit/test_graded_h_inner_radius.py + tests/unit/test_conforming_refiner_coincident_slit.py. Default graded_h_inner_l0=4.0 preserves all prior cycles."
+  },
+  "image_manifest": [],
+  "evidence_urls": {
+    "commit": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c52f5b1d7bdb7c9e4f6eeeb2a02d012da978a445",
+    "A1_C06L5_build_log": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c52f5b1d7bdb7c9e4f6eeeb2a02d012da978a445/results/validation/pathahead_lanes/A1/A1_C06L5_BUILD.log",
+    "B1_C06L5_build_log": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c52f5b1d7bdb7c9e4f6eeeb2a02d012da978a445/results/validation/pathahead_lanes/B1/B1_C06L5_BUILD.log",
+    "graded_test": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c52f5b1d7bdb7c9e4f6eeeb2a02d012da978a445/tests/unit/test_graded_h_inner_radius.py"
+  },
+  "requested_review": {
+    "decision_type_A_permission": "Request approval to submit A1 C06L5 and B1 C06L5 guarded DC+SOLVE with enlarged path-ahead refined extent and unchanged gates.",
+    "decision_type_B_scientific_acceptance": "Review optional graded_h_inner_l0/lookahead marking change, regression tests, and local build evidence.",
+    "decision_type_C_overall_goal": "Master goal remains OPEN; A2 C04/B2 C12/B3 C05 already submitted under prior approvals.",
+    "question": "Approve commit-pinned extent change at c52f5b1d7bdb7c9e4f6eeeb2a02d012da978a445 for A1/B1 C06L5 submission? Reply INDEPENDENT_STRUCTURED_REVIEW_V1 JSON with decision/action/master_goal_status and next_operation expected_numerical_result >=12 chars.",
+    "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free subagents: stealth/crux-alpha:free, stealth/glyph-cluster:free, reflection/beam-contributor:free"
+  }
+}

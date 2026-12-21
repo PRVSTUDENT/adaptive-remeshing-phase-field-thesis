@@ -1,51 +1,35 @@
-# SUPERVISOR STATUS — 2026-12-21 10:18 CET
+# SUPERVISOR STATUS — 2026-12-21 12:10 CET
 
-- Branch: `exp/method-c-adaptive-increment-controller-v1-r3` (pushed to origin).
-- Latest committed state before this file: `59f5d46b7`; final status/prebuild commit follows.
-- Master goal: **OPEN**. No lane has yet reached severance RF2 <= 5% of peak.
-- Models actually used: Command Code coordinator/sole writer; free subagents: `stealth/crux-alpha:free` (explorer), `stealth/glyph-cluster:free` (auditor), `reflection/beam-contributor:free` (worker); Muse / muse-ember-1.1 external via PAD bridge.
+- Branch: `exp/method-c-adaptive-increment-controller-v1-r3`; master goal **OPEN** (no lane severed yet).
+- Latest commits before this file: `82b6cbeb7` (077–081 approvals, extent engine hook, Method A records), `c52f5b1d7` (A1/B1 C06L5 prebuild); final status commit follows.
+- Models: Command Code coordinator/sole writer; free subagents `stealth/crux-alpha:free`, `stealth/glyph-cluster:free`, `reflection/beam-contributor:free`; Muse / muse-ember-1.1 via PAD bridge.
 
-## Cluster state (qstat 10:10 CET)
-No lane SOLVEs are running now; all next-cycle packages are prebuilt locally and wait only for required bridge review (see blocker).
-- 1430588.mmaster02 PK_NORM_R3_CASE4_LONGQ_EQ: R longq, elapsed ~9h35m (Agent-3 Case 4 Normal; Case4 peak comparison still partial).
-- Agent-2 external: 1430822 R shortq, 1430835 Q mediumq (no local definitions/duplicates).
+## Bridge reconciliation and reviews
+- 076 pending malformed ready file (raw inner JSON, SHA `7FA0F6B2195B9273F60924E6A490E93BCB6FEDEEA93C9A4E139630F76D25D989`) verified as our B3 C03 response and consumed to `bridge_response.ready.consumed-20261221_111658_reconciled_HND-C22R-ADAPTINC-B3-C03-20261221-076_malformed_inner`; record `...076.CONSUMED_RECONCILIATION.json`.
+- Published/approved sequentially: 077 A2 C03R1 snap accepted, 078 B2 C11, 079 B3 C04, 080 B1 C05, 081 A1 C05, 082 enlarged path-ahead extent (optional graded_h_inner_l0/default 4.0 preserved; A1 lookahead_l0=5.0, B1 lookahead+graded inner=5.0; gates unchanged; 4 regression tests pass).
+- Method A comparisons recorded in campaign states: A1 peak 0.905956 vs 0.818335 = +10.707%; B1 0.795250 vs 0.818335 = -2.821%; A2 0.739393 vs 0.725900 = +1.859%; B3 0.741213 vs 0.725900 = +2.109%. A2/B3 snap exceptions recorded (C03/C03R1).
 
-Consumed/do-not-resubmit: all prior IDs 1430718-1430844 as logged; latest consumed: B3 C04 1430839/1430840, B1 C05 1430841/1430842, A1 C05 1430843/1430844.
+## Active cluster jobs (qstat 12:08 CET, all five lanes running)
+| PBS ID | Job | Lane | State/Elap | Notes |
+|---|---|---|---|---|
+| 1430863.mmaster02 | PK_C4_PA_C04_U006790_EQ | A2 C04 | R 16m | DC 1430862 PASS/sealed; 80,400 el; post-snap smaller advance u2 0.00654->0.00679 |
+| 1430864.mmaster02 | PK_C4_PAIMP_C05_U007290_EQ | B3 C05 | R 16m | DC 1430861 PASS/sealed; 71,363 el; u2 0.00704->0.00729; offline RF2 jump -3.55% noted |
+| 1430867.mmaster02 | PK_C2_PAIMP_C12_U008104_EQ | B2 C12 | R 4m | DC 1430860 PASS/sealed; first SOLVE submit hit transient notification preflight (no PBS), resumed SOLVE 1430867; 25,067 el; u2 0.005604->0.008104 |
+| 1430868.mmaster02 | PK_C1_PAIMP_C06L5_U009500_EQ | B1 C06L5 | R 0m | DC 143084? (log) PASS/sealed; 37,156 el; enlarged extent lookahead_l0=5.0, graded_h_inner_l0=5.0; u2 0.006791->0.0095 |
+| 1430869.mmaster02 | PK_C1_PA_C06L5_U008663_EQ | A1 C06L5 | R 0m | DC PASS/sealed; 48,572 el; baseline+enlarged extent lookahead_l0=5.0; u2 0.006804->0.008663 |
+| 1430588.mmaster02 | PK_NORM_R3_CASE4_LONGQ_EQ | Agent-3 C4 Normal | R longq ~11h33m | pending Case4 Normal peak |
+| 1430835 | PK_AUTODRV | Agent-2 | Q mediumq | external |
 
-## Completed this block (all audited PASS)
-- **B3 C04** (post-snap): 1430839 PASS / 1430840 Exit0 44m25s; 69,031 el; hold RF2 -0.7867%, E_el -0.7185%, E_fr +0.6018%, healing 0/0, rollback_breach false; cutoff S2 inc50 u2=0.00704, RF2 0.230549 kN, tip (1.0,0.4825); campaign peak 0.741213 kN (+0.083% vs Normal partial); severed=false (RF2 31.1% peak); figures/metrics committed `e6c44d1c7`.
-- **B1 C05**: 1430841 PASS / 1430842 Exit0 40m24s; 35,495 el; hold RF2 -2.7147%, E_el -2.721%, E_fr +9.8507%, healing 0/0, rollback false; cutoff S1 inc1 u2=0.006791, RF2 0.715128 kN, tip (0.6013,0.4950); advance terminal u2=0.008091, RF2 0.621774 kN, tip x=0.7130; campaign peak 0.795250 kN (+0.254% vs Normal); severed=false; figures/metrics committed `a642b822a`.
-- **A1 C05**: 1430843 PASS / 1430844 Exit0 48m44s; 44,371 el; hold RF2 -2.6531%, E_el -2.6289%, E_fr +8.29%, healing 0/0, rollback false; cutoff S2 inc9 u2=0.006803625, RF2 0.651628 kN, tip (0.6395,0.4984); advance terminal u2=0.007663, RF2 0.580396 kN, tip x=0.7221; campaign peak 0.905956 kN (+14.21% vs Normal, disclosed); severed=false; figures/metrics committed `59f5d46b7`.
-- Prior in block: A1 C04 (074 APPROVE), B1 C04 (075 APPROVE), B3 C03 snap accepted (076 user-provided response), A2 C03R1 snap candidate (077 pending), B2 C10 (073 APPROVE), B2 C11 (078 pending).
+Consumed/do-not-resubmit PBS IDs include all through 1430862 (DCs 1430860/61/62 and earlier); SOLVE IDs above are active and must not be resubmitted. Drivers will auto-harvest into per-lane ev dirs; check `run_*.log` for `OK ... ev=...` then finalize/commit/figures/handoff per cycle.
 
-## Prebuilt next-cycle packages (LOCAL ONLY; not submitted; waiting required review)
-| Lane | Next pkg / job_base | Elems | Donor cutoff | Advance | Offline checks |
-|---|---|---|---|---|---|
-| A2 C04 | P1_case4_pa_c04_u006790_entryq / PK_C4_PA_C04_U006790 | 80,400 | A2 C03R1 S2 inc50 u2=0.00654 | u2=0.00679 | converged, RF2 -0.05896% |
-| B2 C12 | P1_case2_paimp_c12_u008104_entryq / PK_C2_PAIMP_C12_U008104 | 25,067 | B2 C11 S1 inc7 u2=0.005604 | u2=0.008104 | converged, RF2 -0.33168% |
-| B3 C05 | P1_case4_paimp_c05_u007290_entryq / PK_C4_PAIMP_C05_U007290 | 71,363 | B3 C04 S2 inc50 u2=0.00704 | u2=0.00729 | converged, RF2 -3.5507% (near gate, note) |
-| B1 C06 | P1_case1_paimp_c06_u009500_entryq / PK_C1_PAIMP_C06_U009500 | 37,020 | B1 C05 S1 inc1 u2=0.006791 | u2=0.0095 | converged, RF2 -1.2660% |
-| A1 C06 | P1_case1_pa_c06_u008663_entryq / PK_C1_PA_C06_U008663 | 47,869 | A1 C05 S2 inc9 u2=0.006803625 | u2=0.008663 | converged, RF2 -0.6494% |
+## Per-lane baseline state at checkpoint
+- A1: C05 finalized 44,371 el hold -2.65%, heal 0/0, cutoff S2 inc9 u2=0.006803625, terminal RF2 0.5804, peak 0.905956; C06L5 running 1430869.
+- A2: C03R1 accepted snap exception (hold -8.5613%, heal 0/0, E_fr +17.64%, tip x=1.0, RF2 0.26977=36.5% peak); C04 running 1430863 (80,400 el).
+- B1: C05 35,495 el hold -2.71%, heal 0/0, cutoff S1 inc1 u2=0.006791, terminal RF2 0.6218, tip x=0.713; C06L5 running 1430868.
+- B2: C11 24,415 el hold -1.64%, heal 0/0, cutoff S1 inc7 u2=0.005604, peak 0.583179 (+7.061% Normal, -4.13% Method A), terminal RF2 0.5211; C12 running 1430867.
+- B3: C04 69,031 el hold -0.79%, heal 0/0, cutoff S2 inc50 u2=0.00704, RF2 0.23055=31.1% peak; C05 running 1430864.
 
-## Bridge pending-reconciliation BLOCKER (owner action required)
-- Guarded publisher currently rejects ALL new handoffs with `BRIDGE_PENDING_RECONCILIATION_REQUIRED: C:\Users\pruth\OpenClawPAD\ChatGPTBridge\bridge_response.ready`.
-- Origin: handoff **076 (B3 C03)** delivered raw inner JSON without outer wrapper (outer `bridge_handoff_id` absent -> `BRIDGE_RESPONSE_CORRELATION_MISMATCH`). Original ready file left untouched. Preserved:
-  - `project_coordination/bridge_thesis_review/HND-C22R-ADAPTINC-B3-C03-20261221-076.malformed_outer_ready_preserved.json` SHA256 `7FA0F6B2195B9273F60924E6A490E93BCB6FEDEEA93C9A4E139630F76D25D989`
-  - archive `C:\Users\pruth\OpenClawPAD\ChatGPTBridge\archive\response_20261221_083231_HND-C22R-ADAPTINC-B3-C03-20261221-076.json` SHA256 `B5922DCE23B3A10EA0D6DA238103C2102C05D283AA14D62E55B889D22155A179`
-  - user-provided inner response `...076.user_provided_response.json` (APPROVE/CONTINUE; snap exception accepted)
-  - blocker record `...076.BRIDGE_RECONCILIATION_BLOCKER.json`
-- **Blocked pending handoffs (drafts+dryruns ready, commit-pinned; NOT published):**
-  - 077 A2 C03R1 (commit 97dad5d47; snap exception candidate healing 0/0 converged E_fr +17.64% tip x=1.0)
-  - 078 B2 C11 (commit 9106afcd1)
-  - 079 B3 C04 (commit e6c44d1c7)
-  - 080 B1 C05 (commit a642b822a)
-  - 081 A1 C05 (commit 59f5d46b7)
-- Do not direct-edit/write ready files or fabricate outer wrappers. Owner/supported transaction-owner reconciliation must consume/release the malformed 076 ready file, then publish preserved drafts 077-081 in order with same HIDs. Once approved, register/submit the prebuilt packages above (no new physics/gates changes).
-
-## Severance snapshot (RF2 / campaign peak)
-- A1 C05: 0.5804 / 0.90596 = 64.1% peak.
-- A2 C03R1: 0.26977 / 0.73939 = 36.5% peak.
-- B1 C05: 0.62177 / 0.79525 = 78.2% peak.
-- B2 C11: 0.52111 / 0.58318 = 89.4% peak.
-- B3 C04: 0.23055 / 0.74121 = 31.1% peak.
-All lanes still above 5% severance; continue to severance after reviews unblock.
+## Next actions
+1. Harvest/finalize each active solve when done; audit metrics+figures; commit images; publish next handoff (083+); wait Muse review before next cycle of that lane.
+2. Continue all lanes to severance RF2 <=5% peak; prebuild next packages locally while solves run; check qstat before every submission and never reuse consumed PBS IDs.
+3. Disclose snap exceptions and wasted cycles (B1 C05 inc1 trigger; A1/B1 extent change) in A/B accounting; keep master OPEN until all 5 sever and Muse confirms.
