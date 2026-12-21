@@ -71,7 +71,7 @@ req = {
  "requested_review": {
   "decision_type_B_scientific_acceptance": "Accept C4 V19R1 residual regression finding (hold -5.9071%, E_FR +104.48%; H floor removal insufficient, d max-preserving remains likely cause).",
   "decision_type_C_overall_goal": "Master goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 remains OPEN.",
-  "question": "C4 V19R1 1430736: c1 h0 hold -5.9071% (0.91pp outside), transfer inc1 -5.0104%, E_FR +104.48%, max_d_after_hold 0.38384, 0 healing, 7/7 holes OK. Proposed V20: revert nodal d max-preserving to plain donor interpolation, keep d_lb := max(d_lb, d_transferred) floor (healing impossible by construction), keep H interpolation cap and 12-decimal u2/early-stop; test E_fr proxy vs donor and submit once. Please decide; Master OPEN."}
+  "question": "C4 V19R1 1430736: c1 h0 hold -5.9071% (0.91pp outside), transfer inc1 -5.0104%, E_FR +104.48%, max_d_after_hold 0.38384, 0 healing, 7/7 holes OK. Proposed V20: revert nodal d max-preserving to plain donor interpolation, keep d_lb := max(d_lb, d_transferred) floor (healing impossible by construction), keep H interpolation cap and 12-decimal u2/early-stop; test E_fr proxy vs donor and submit once. Please decide; Master OPEN."}}
 out = ROOT / "project_coordination/bridge_thesis_review" / f"{HID}.request-draft.txt"
 out.write_text("INDEPENDENT_STRUCTURED_REVIEW_V1\n" + json.dumps(req, indent=4) + "\n", encoding="utf-8")
 print("WROTE", out, "images", len(imgs))
