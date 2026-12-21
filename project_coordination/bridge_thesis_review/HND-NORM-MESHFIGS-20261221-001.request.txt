@@ -1,0 +1,127 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent scientific reviewer for the Pandey-Kumar normal-baseline
+resolution (METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, master OPEN).
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-MESHFIGS-20261221-001",
+  "correlation_id": "HND-NORM-MESHFIGS-20261221-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "No new numerical run. The mesh images are parsed directly from the benchmark decks; h is sqrt(element area) in deck units and h/l0 uses the deck-declared l0. Case 3 is an abandoned/partial benchmark and Case 4 is still running.",
+    "expected_numerical_result": "Reviewer confirms the four deck-derived mesh figures and their h statistics, and states one bounded next operation; no new PBS number is expected.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "reviewed_commit": "8423c5be73d72d9e597380aa22efd975d4274aa9",
+  "branch": "exp/normal-baselines-20261217",
+  "decision_requested": "APPROVE | REJECT | INSUFFICIENT_EVIDENCE",
+  "verification": {
+    "no_new_pbs_submitted": true,
+    "source": "actual benchmark decks, never an ODB rerun",
+    "element_quad_tri_counts_match_deck_headers": true,
+    "parsed_nodes_exceed_header_by": 1,
+    "node_delta_explanation": "each deck includes reference node 999999, not counted in the header physical-node total",
+    "url_check": "all four commit-pinned PNG URLs returned HTTP 200",
+    "render_downsampling": "none; every phase-element edge drawn"
+  },
+  "refined_region_definition": "elements with h <= h_p10; zoom = bounding box of that set plus 2% margin",
+  "image_manifest": [
+    {
+      "case": 1,
+      "job": "1430160",
+      "label": "COMPLETED_NORMAL",
+      "repo_path": "figures/normal_baseline_r3/mesh_case1_normal_1430160.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8423c5be73d72d9e597380aa22efd975d4274aa9/figures/normal_baseline_r3/mesh_case1_normal_1430160.png",
+      "pdf_path": "figures/normal_baseline_r3/mesh_case1_normal_1430160.pdf",
+      "artifact_sha256": "17516CB47A15101A358766991030F5A101AAE159889EBC9582842492FD55EFF2",
+      "deck_sha256": "93738fa42643726bae6451cf26b03d8b8aded677f599041324b174b178290890",
+      "elements": 30056,
+      "h_min": 0.0014511279191014002,
+      "h_max": 0.021441923345173915,
+      "h_over_l0_refined_min": 0.19348372254685337,
+      "h_over_l0_refined_median": 0.2632148025877134,
+      "l0": 0.0075
+    },
+    {
+      "case": 2,
+      "job": "1430228",
+      "label": "COMPLETED_NORMAL_36H_WATCHDOG",
+      "repo_path": "figures/normal_baseline_r3/mesh_case2_normal_1430228.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8423c5be73d72d9e597380aa22efd975d4274aa9/figures/normal_baseline_r3/mesh_case2_normal_1430228.png",
+      "pdf_path": "figures/normal_baseline_r3/mesh_case2_normal_1430228.pdf",
+      "artifact_sha256": "D6A1F6B905B99D95DC54AAE9718E386BD03C18CECF0110DA74592ADC8C7341CF",
+      "deck_sha256": "929c466d44f5d4e2bbd83d72e2995bf4a2e7047ae5be1a51b180567fc38717b3",
+      "elements": 50024,
+      "h_min": 0.0012754385111608893,
+      "h_max": 0.021238878905933508,
+      "h_over_l0_refined_min": 0.17005846815478523,
+      "h_over_l0_refined_median": 0.24566714907546086,
+      "l0": 0.0075
+    },
+    {
+      "case": 3,
+      "job": "1430156",
+      "label": "ABANDONED_PARTIAL",
+      "repo_path": "figures/normal_baseline_r3/mesh_case3_normal_1430156_ABANDONED_PARTIAL.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8423c5be73d72d9e597380aa22efd975d4274aa9/figures/normal_baseline_r3/mesh_case3_normal_1430156_ABANDONED_PARTIAL.png",
+      "pdf_path": "figures/normal_baseline_r3/mesh_case3_normal_1430156_ABANDONED_PARTIAL.pdf",
+      "artifact_sha256": "DEBE1A82255E2FFC4B8BD3BF591615D3AD94D5A9187B793E8BA17552D832EF52",
+      "deck_sha256": "e95556c55bcf2ac15d6af2ca2850556fba6246de9761ab146135d1fc15cf50c1",
+      "elements": 220566,
+      "h_min": 0.039900383812010096,
+      "h_max": 2.135510796441646,
+      "h_over_l0_refined_min": 0.14000134670880737,
+      "h_over_l0_refined_median": 0.26783260613665555,
+      "l0": 0.285,
+      "disclosure": "Case 3 normal benchmark user-stopped at 29 h 09 m of 36 h; no completed normal run; Method A 1430273 is the Case 3 reference"
+    },
+    {
+      "case": 4,
+      "job": "1430588",
+      "label": "JOB_RUNNING",
+      "repo_path": "figures/normal_baseline_r3/mesh_case4_normal_1430588_JOB_RUNNING.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8423c5be73d72d9e597380aa22efd975d4274aa9/figures/normal_baseline_r3/mesh_case4_normal_1430588_JOB_RUNNING.png",
+      "pdf_path": "figures/normal_baseline_r3/mesh_case4_normal_1430588_JOB_RUNNING.pdf",
+      "artifact_sha256": "0B4CF3C3F02559AAFE35EA08DB40892BEF37B7D8A261E24130FDFE2F7BFF24A5",
+      "deck_sha256": "8441950543460c9c4830b8577987ba266f07ee3c3d21412419b4c178cea70459",
+      "elements": 155054,
+      "h_min": 0.000814752,
+      "h_max": 0.033378,
+      "h_over_l0_refined_min": 0.101844,
+      "h_over_l0_refined_median": 0.164509,
+      "l0": 0.008,
+      "disclosure": "PBS 1430588 longq 168 h is RUNNING; figure is the deck mesh only, no solution"
+    }
+  ],
+  "queue_state": {
+    "1430588_case4_normal_longq": "RUNNING",
+    "1430273_method_a_case3_longq": "F Exit 0, harvested (reference)",
+    "1430587_duplicate": "CANCELLED by owner; never harvest"
+  },
+  "provenance": {
+    "free_models_used": [
+      "reflection/beam-contributor:free (free-worker; one per case; scripts only, no shell)",
+      "stealth/glyph-cluster:free (free-auditor; read-only audit)",
+      "stealth/crux-alpha:free (free-explorer; read-only exploration)"
+    ],
+    "coordinator": "commandcode-deepseek-v4.1-flash (zoom anchoring, rendering fixes, number verification, commit, handoff)",
+    "artifact_manifest": "project_coordination/NORMAL_BASELINES_MESH_EVIDENCE_20261221.json"
+  },
+  "requested_decision": "Confirm the four deck-derived mesh figures, their h statistics and the ABANDONED/JOB-RUNNING labelling, and state one bounded next operation. Master goal stays OPEN.",
+  "constraints_acknowledged": [
+    "No new PBS submission or resubmission.",
+    "No Case 3 benchmark revival and no coarsening.",
+    "Values are deck-unit values; l0 is taken from each deck header.",
+    "Crack/damage path is not inferred from a mesh figure."
+  ]
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-MESHFIGS-20261221-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
