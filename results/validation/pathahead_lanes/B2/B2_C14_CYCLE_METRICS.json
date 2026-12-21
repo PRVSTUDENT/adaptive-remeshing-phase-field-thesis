@@ -1,0 +1,196 @@
+{
+  "schema": "PA_CYCLE_METRICS",
+  "mode": "cycle",
+  "lane": "B2",
+  "case": "case2",
+  "cycle": 14,
+  "label": "B2_C14L7_case2_improved",
+  "pbs_job_id": "1430902.mmaster02",
+  "dc_pbs_job_id": "1430880.mmaster02",
+  "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\B2_case2_improved\\ev_c14\\ev_1430902",
+  "inp": "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P1_case2_paimp_c14l7_u009104_entryq\\solve\\PK_C2_PAIMP_C14L7_U009104.inp",
+  "inp_sha256": "954125B8AA804DE96596541652D3BCEB4BE2EDA8CF42D02767A7FF36A2E0AC63",
+  "mesh": {
+    "elems": 27923,
+    "q4": 8745,
+    "t3": 19178,
+    "nodes": 18583,
+    "hanging_ties": 0,
+    "hole_checks": [
+      {
+        "cx": 0.65,
+        "cy": 0.65,
+        "r": 0.1,
+        "min_node_r_mm": 0.09999996871873994,
+        "untouched": true
+      }
+    ]
+  },
+  "u2_start_mm": 0.005838,
+  "u2_end_mm": 0.009104,
+  "donor": {
+    "u2_mm": 0.005838375,
+    "rf2_kN": 0.55807109,
+    "e_elastic_kNmm": 0.0016229619952058288,
+    "e_fracture_kNmm": 0.0001873908131336824,
+    "max_d": 1.0
+  },
+  "hold": {
+    "n_frames": 10,
+    "inc1": {
+      "step": 1,
+      "inc": 1,
+      "u2_mm": 0.005838,
+      "rf2_kN": 0.5574863,
+      "e_elastic_kNmm": 0.0016226305848191876,
+      "e_fracture_kNmm": 0.00018740762704975509,
+      "max_d_nodal": 1.0,
+      "max_sdv1": 0.999512791633606
+    },
+    "end": {
+      "step": 1,
+      "inc": 10,
+      "u2_mm": 0.005838,
+      "rf2_kN": 0.54595758,
+      "e_elastic_kNmm": 0.0015928445661145014,
+      "e_fracture_kNmm": 0.0002113904238499573,
+      "max_d_nodal": 1.0,
+      "max_sdv1": 0.9996018409729004
+    },
+    "rf2_transfer_inc1_jump_pct": -0.1048,
+    "rf2_hold_end_jump_pct": -2.1706,
+    "e_el_hold_end_jump_pct": -1.8557,
+    "e_fr_hold_end_jump_pct": 12.8073,
+    "healing_d_count": 1,
+    "healing_h_count": 0,
+    "min_dd": -2.9802322387695312e-08,
+    "min_dh": 0.0,
+    "n_healing_compared_frames": 73,
+    "rollback_gate_breach": true,
+    "rollback_gate_criteria": "|hold-end RF2 jump| <= 5% AND healing d/h == 0"
+  },
+  "advance": {
+    "n_frames": 64,
+    "end": {
+      "step": 2,
+      "inc": 64,
+      "u2_mm": 0.009104,
+      "rf2_kN": 0.52065064,
+      "e_elastic_kNmm": 0.0023395490613581328,
+      "e_fracture_kNmm": 0.0009292268422075975,
+      "max_d_nodal": 1.0,
+      "max_sdv1": 1.0
+    },
+    "rf2_end_kN": 0.52065064,
+    "e_el_end_kNmm": 0.0023395490613581328,
+    "e_fr_end_kNmm": 0.0009292268422075975,
+    "max_d_end": 1.0
+  },
+  "cycle_peak_rf2_kN": 0.59012215,
+  "cycle_peak_frame": {
+    "step": 2,
+    "inc": 25,
+    "u2_mm": 0.0071137812
+  },
+  "tip_at_cutoff": {
+    "tip_xy_mm": [
+      0.55051396786,
+      0.51209811307
+    ],
+    "tip_closest_hole_xy_mm": [
+      0.54917912182,
+      0.51536132395
+    ],
+    "n_nodes_ge_0.5": 545,
+    "tip_to_hole_rim_mm": 0.0700424,
+    "tip_source": "d>=0.50"
+  },
+  "tip_at_step2_end": {
+    "tip_xy_mm": [
+      0.78829468784,
+      0.65339209142
+    ],
+    "tip_closest_hole_xy_mm": [
+      0.574124217,
+      0.5848627687
+    ],
+    "n_nodes_ge_0.5": 1345,
+    "tip_to_hole_rim_mm": 0.0383363,
+    "tip_source": "d>=0.50"
+  },
+  "path_ahead_gate_audit": {
+    "rule": {
+      "lookahead_l0": 4.0,
+      "boundary_l0": 2.0,
+      "h_gate_over_l0": 0.5,
+      "bc_collar_rings": 10,
+      "hole_annulus_extension": true,
+      "holes": [
+        [
+          0.65,
+          0.65,
+          0.1
+        ]
+      ],
+      "checked_every_increment": true
+    },
+    "n_frames_audited": 74,
+    "hold_trigger_frame_count": 0,
+    "advance_trigger_frame_count": 56,
+    "first_trigger_frame": {
+      "step": 2,
+      "inc": 9,
+      "u2_mm": 0.0062972812,
+      "boundary_trigger": false,
+      "lookahead_h_trigger": true,
+      "annulus_trigger": false,
+      "tip_xy": [
+        0.550514,
+        0.5120981
+      ],
+      "tip_to_coarse_edge_mm": 0.0274559,
+      "max_h_over_l0_lookahead_intact": 0.63294
+    },
+    "cutoff_reason": "first_hard_gate_trigger_frame_still_inside_refined_zone",
+    "cutoff_frame": {
+      "step": 2,
+      "inc": 9,
+      "u2_mm": 0.0062972812,
+      "rf2_kN": 0.57236376,
+      "max_d_nodal": 1.0,
+      "tip_xy": [
+        0.550514,
+        0.5120981
+      ],
+      "tip_to_coarse_edge_mm": 0.0274559,
+      "max_h_over_l0_lookahead_intact": 0.63294,
+      "gate_trigger": true,
+      "annulus_active": false,
+      "tip_to_hole_rim_mm": 0.0700424
+    },
+    "cutoff_energies": {
+      "step": 2,
+      "inc": 9,
+      "u2_mm": 0.0062972812,
+      "rf2_kN": 0.57236376,
+      "e_elastic_kNmm": 0.0017924288932556504,
+      "e_fracture_kNmm": 0.00025879067692711203,
+      "max_d_nodal": 1.0,
+      "max_sdv1": 0.9997153282165527
+    },
+    "accepted_chain_frames": 19,
+    "held_out_tail_frames": 55,
+    "crack_exited_refined_zone_in_accepted_chain": false,
+    "n_accepted_frames_with_tip_edge_distance_le_0": 0,
+    "accepted_chain_min_tip_to_coarse_edge_mm": 0.0274559,
+    "accepted_chain_max_h_over_l0_lookahead_intact": 0.63294,
+    "accepted_chain_max_h_over_l0_within_hard_gate": false,
+    "refined_zone_always_inside_for_accepted_chain": true
+  },
+  "sta_completed_successfully": true,
+  "exit_status": 0,
+  "job_state": "F",
+  "pbs_walltime": "00:25:41",
+  "pbs_cput": null,
+  "uel_energy_balance_last_row": "2,    64,  0.20000000E+01,  0.10000000E+01,  0.23700017E-02,  0.92922684E-03,  0.32992285E-02"
+}

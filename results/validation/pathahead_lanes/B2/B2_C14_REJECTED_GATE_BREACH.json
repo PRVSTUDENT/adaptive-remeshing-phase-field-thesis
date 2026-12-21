@@ -1,0 +1,48 @@
+{
+  "schema": "PA_REJECTED_GATE_BREACH_V1",
+  "lane": "B2",
+  "case": "case2",
+  "cycle": 14,
+  "label": "B2_C14L7_case2_improved",
+  "pbs_job_id": "1430902.mmaster02",
+  "dc_pbs_job_id": "1430880.mmaster02",
+  "classification": "REJECTED_GATE_BREACH",
+  "reason": "healing_d=1 (gate requires healing 0/0); rollback_breach=true; hold RF2 -2.1706% within +/-5% but healing breach rejects cycle",
+  "hold_rf2_pct": -2.1706,
+  "hold_e_el_pct": -1.8557,
+  "hold_e_fr_pct": 12.8073,
+  "heal": [
+    1,
+    0
+  ],
+  "rollback_breach": true,
+  "cutoff": {
+    "step": 2,
+    "inc": 9,
+    "u2_mm": 0.0062972812,
+    "rf2_kN": 0.57236376,
+    "max_d_nodal": 1.0,
+    "tip_xy": [
+      0.550514,
+      0.5120981
+    ],
+    "tip_to_coarse_edge_mm": 0.0274559,
+    "max_h_over_l0_lookahead_intact": 0.63294,
+    "gate_trigger": true,
+    "annulus_active": false,
+    "tip_to_hole_rim_mm": 0.0700424
+  },
+  "elems": 27923,
+  "rollback_to": "B2_C13L5 accepted state (u2 cutoff 0.005838375, peak 0.59578681)",
+  "retry": {
+    "label": "B2 C14R1",
+    "pkg": "P1_case2_paimp_c14r1_u008854_entryq",
+    "job_base": "PK_C2_PAIMP_C14R1_U008854",
+    "u2_adv": 0.008854,
+    "advance_halved_from": 0.009104,
+    "donor": "B2 C13L5 cutoff S2 inc5 1430871",
+    "extent": "lookahead_l0=7.0, graded_h_inner_l0=6.0"
+  },
+  "scheduler_outage_note": "B2 C14 harvested during PBS qstat outage from exec_record returncode=0 + .sta completion; provenance in ev_c14/ev_1430902_harvest_summary.json",
+  "evidence_preserved": true
+}
