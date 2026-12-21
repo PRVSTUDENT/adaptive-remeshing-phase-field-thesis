@@ -1,0 +1,55 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the Case 3 band-refined normal benchmark.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C3BAND-SUBMIT-BLOCK-20261221-001",
+  "correlation_id": "HND-NORM-C3BAND-SUBMIT-BLOCK-20261221-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "The 152,876-quad band deck is datacheck-clean but has no guarded package registration, so no PBS job exists tonight and severance remains unproven.",
+    "expected_numerical_result": "One qualified longq run to severance RF2<=5% of peak with damage topology, with a mediumq fallback only if longq cannot start.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "reviewed_commit": "a69d31d618a2c5bc3215e83664dfab7b2bd648f5",
+  "stage": "DATACHECK_PASS_REGISTRATION_PENDING",
+  "datacheck": {
+    "status": "PASS",
+    "evidence": [
+      "dc_local/dcfw.dat: ANALYSIS DATACHECK COMPLETE",
+      "dc_local/dcriks.dat: ANALYSIS DATACHECK COMPLETE",
+      "single UEL runtime termination identical to the production reference deck"
+    ],
+    "decks": {
+      "monotonic": "PK_NORMAL_R3_CASE3_BAND_FRAMEWORK.inp sha F7B83398E128BFBA1D5351B0766C3115F74958B16CA2FDD0ECA1F282C1B5B0E7",
+      "riks": "PK_NORMAL_R3_CASE3_BAND_FRAMEWORK_RIKS.inp sha 254DF4ADF58E363727A9BDA389853FD3B2028CB9B57AC4D591EB1BB1FF211729"
+    },
+    "riks_line": "1.0E-4, 1.0, 1.0E-14, 0.01 targeting u2=0.345606",
+    "mesh": "152876 quads, band y=38-79, h_median 0.1307, l0/2=0.1425"
+  },
+  "submission": {
+    "pbs_submitted": 0,
+    "reason": "Guarded controller profiles pin deck_sha256, deck_heading, nphys, uel_anchor_sha256, cb_attempt_auth_sha256, cb_exec_mode_sha256, d_lb_digest and conn_digest. A band package requires regenerating cb_attempt_auth_v1.txt, cb_exec_mode_v3.txt, the obstacle file, both manifests and the trust-root/preflight profile entries; that pipeline was not executed inside the 00:14-02:00 shutdown window. Direct qsub was refused as a policy bypass.",
+    "queue": {
+      "1430588": "R longq, 23:41 elapsed at 00:30 check; lpf 0.376, inc 1087, 1 cutback",
+      "band_job": "NOT_SUBMITTED",
+      "1430587": "CANCELLED duplicate; untouched"
+    }
+  },
+  "completed_elsewhere": {
+    "odb_1430273": "retrieved 2092816448 bytes sha EDEAA3E0F4DAACE6DA1BC726016EC9100AD63A1E98A232383E6B798B615766E6; damage topology 1776 elements in 2 components; figure mesh_case3_methoda_1430273_damage.png HTTP 200",
+    "mesh_images_cases_1_4": "all four commit-pinned PNGs verified HTTP 200"
+  },
+  "next_operation": "Register NORMAL_BASELINE_R3_CASE3BAND_{DC,SOLVE}_V1 through the longq package generator and register script, VerifyOnly, then submit DC, and on accepted datacheck submit 168h longq first and 36h mediumq second from the same RIKS deck.",
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C3BAND-SUBMIT-BLOCK-20261221-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
