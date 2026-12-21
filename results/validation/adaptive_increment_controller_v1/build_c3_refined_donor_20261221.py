@@ -101,7 +101,7 @@ def main():
     tail = tmpl[ti:]
     # Refresh header line for new deck
     mesh_head = mesh_head.replace("EXP_V5 Method C PK_C3_PA_D0RFD_H05", "EXP_V5_R2 Method C PK_C3_PA_D0RFD_H05")
-    full = mesh_head + "\n" + tail
+    full = mesh_head + tail
     # Verify critical provenance and BC/amplitude retained from coarse C3 donor
     for needle in ("RAMP_HOLD_C3_V1_COSINE", "N_RP, 2, 2, 0.048000", "N_BOTTOM, 1, 1, 0.0",
                    "N_TOP, 1, 1, 0.0", "N_PIN, 1, 1, 0.0", "N_RP, 1, 1, 0.0"):
