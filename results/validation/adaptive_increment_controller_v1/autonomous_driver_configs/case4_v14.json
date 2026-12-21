@@ -1,0 +1,154 @@
+{
+  "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
+  "upgrade_schema": "DRIVER_PATHAHEAD_UPGRADE_V1",
+  "case_id": "case4",
+  "title": "C4 V21RFD refined-donor rerun",
+  "status": "CONFIGURED_PARALLEL_WITH_CASE1_UPGRADED_DRIVER",
+  "l0_mm": 0.008,
+  "material": {
+    "E_gpa": 210.0,
+    "nu": 0.3,
+    "gc_kn_mm": 0.0027,
+    "k_res": 1e-07,
+    "provenance": "Seven-hole crossbench calibrated l0=0.0080 mm; E/nu/Gc/k frozen benchmark constants unchanged by driver."
+  },
+  "geometry": {
+    "slit_y": -1.0,
+    "slit_a0": -1.0,
+    "notch_root_x_mm": 0.5,
+    "expected_holes": 7,
+    "hole_radius_check_tol_mm": 1.5e-05,
+    "plate_bounds": [
+      0.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    "tip_rule": "max_x_d_ge_threshold",
+    "tip_d_threshold": 0.5,
+    "bc_collar": {
+      "enabled": true,
+      "radius_mm": 0.0,
+      "include_nodesets": [
+        "N_TOP",
+        "N_BOTTOM",
+        "N_PIN"
+      ]
+    }
+  },
+  "coarse_donor": {
+    "deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_refined_donor_v21/PK_C4_PA_D0_HOLES2L0.inp",
+    "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+    "job_base": "AUTOC4_C00_COARSE",
+    "campaign_id": "AUTONOMOUS_DRIVER_V1_CASE4",
+    "causal_cutoff": {
+      "rule": "max_d_threshold",
+      "threshold": 0.3,
+      "scan": "chronological_first_crossing",
+      "fallback": "last_frame",
+      "expected_from_recorded": {
+        "source": "1429962.mmaster02 (PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C_EQ) Step-1 Inc 733 causal prefix",
+        "u2_mm": 0.00565,
+        "max_d": 0.3001,
+        "elems": 2566
+      }
+    }
+  },
+  "cycle": {
+    "refinement": {
+      "strategy": "red_green_current",
+      "ratio": 1.25,
+      "red_green": {
+        "allowed_max_level": 3,
+        "max_refinement_iterations": 3,
+        "zz_top_frac": 0.02,
+        "zz_top_count": 150,
+        "min_elem_area_mm2": 1e-05,
+        "max_elem_d_elem": 0.6,
+        "apply_arc_snapback": true,
+        "flank_aware": true,
+        "enforce_donor_h_le_l0_half": true,
+        "corridor": {
+          "include_damage_wake": true,
+          "damage_node_threshold": 0.15,
+          "tip_ahead_mm": 0.1,
+          "wake_back_mm": 0.002,
+          "half_height_mm": 0.05,
+          "corridor_x_min_mm": 0.0,
+          "corridor_x_max_mm": 1.0,
+          "corridor_y_min_mm": 0.0,
+          "corridor_y_max_mm": 1.0,
+          "hole_clearance_mm": 0.01
+        },
+        "notes": "DRIVER_PATHAHEAD_UPGRADE_V1: conforming 1.25x red-green with causal damage corridor (path-ahead guard), ZZ error proxy top fraction/count, multi-level refinement until active-band h<=l0/2 (0.004 mm), 7-hole clearance + arc snapback, 0 hanging ties, 7/7 holes untouched."
+      }
+    },
+    "u2_advance_mm": 0.0001,
+    "step2_num_increments": 80,
+    "step2_settle_frac": 0.4,
+    "stop_on_invariant_hold_breach": true,
+    "step1_line_search": false,
+    "step1_time_inc_controls": [
+      120,
+      120,
+      140,
+      200,
+      150,
+      4,
+      100,
+      10
+    ],
+    "step2_line_search": false,
+    "step2_extrapolation": "NO",
+    "step2_ramp": "cosine",
+    "cosine_ramp_points": 25,
+    "max_cycles": 40,
+    "iteration_cap": 90,
+    "rollback": {
+      "policy": "half_advance"
+    },
+    "hold_gate_pct": 5.0,
+    "max_halvings": 3,
+    "severance": {
+      "rf2_fraction_of_peak": 0.05
+    },
+    "wall_budget_sec": 39600.0,
+    "late_stage": {
+      "enabled": true,
+      "rf2_below_pct_of_peak": 50.0,
+      "u2_advance_mm": 5e-05,
+      "step2_settle_frac": 0.45,
+      "step2_num_increments": 100
+    },
+    "snap_exception": {
+      "enabled": true,
+      "rf2_below_pct_of_peak": 40.0,
+      "require_healing_zero": true,
+      "max_abs_e_fr_hold_jump_pct": 10.0,
+      "require_falling_rf2": true,
+      "disclose": true
+    }
+  },
+  "path_ahead_guard": {
+    "enabled": true,
+    "max_ahead_mm": 0.1,
+    "max_tip_regression_mm": 0.02,
+    "max_tip_jump_mm": 0.5
+  },
+  "donor_h_guard": {
+    "enabled": true,
+    "max_h_over_l0": 0.5,
+    "tip_radius_l0_mult": 3.0
+  },
+  "solver": {
+    "backend": "abaqus",
+    "abaqus_executable": "abaqus",
+    "cpus": 1,
+    "memory_gb": 16,
+    "per_attempt_timeout_sec": 14400.0,
+    "inactivity_timeout_sec": 7200.0,
+    "job_prefix": "AUTOC4",
+    "notes": "Single rank serial inside one PBS allocation; no qsub per cycle."
+  },
+  "upgrade_note": "AUTODRV C4 V21RFD frozen v2.3.0 donor fix: starts from refined donor HOLES2L0 (23362 el; all-7-hole annulus band refined h<=0.4*l0, notch/process zone refined; peak accuracy donor); first remesh trigger causal max_d~0.30 unchanged; path-ahead guard unchanged; late-stage smaller advance/stronger settle below 50% peak and documented snap exception same criteria as C1 V21; frozen UEL/gates/params unchanged."
+}

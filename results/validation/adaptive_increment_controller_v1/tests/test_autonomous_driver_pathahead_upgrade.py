@@ -477,6 +477,18 @@ class TestDriverPathAheadUpgrade(unittest.TestCase):
             ("case3", "case3_v6.json", "P3_case3_singlejob_v21_mediumq64_entryq",
              "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21_MQ64_MANIFEST.json", "AUTODRV_C3_BUNDLE.tar.gz",
              "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V21_MQ64"),
+            ("case1", "case1_v14.json", "P0_case1_singlejob_v21rfd_pathahead_entryq",
+             "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V21RFD_MANIFEST.json", "AUTODRV_C1_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V21RFD"),
+            ("case4", "case4_v14.json", "P2_case4_singlejob_v21rfd_pathahead_entryq",
+             "M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V21RFD_MANIFEST.json", "AUTODRV_C4_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V21RFD"),
+            ("case2", "case2_v7.json", "P1_case2_singlejob_v21rfd_entryq",
+             "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V21RFD_MANIFEST.json", "AUTODRV_C2_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V21RFD"),
+            ("case3", "case3_v7.json", "P3_case3_singlejob_v21rfd_mediumq64_entryq",
+             "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21RFD_MQ64_MANIFEST.json", "AUTODRV_C3_BUNDLE.tar.gz",
+             "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V21RFD_MQ64"),
         ]
         for case, cfg_name, pkg_dir, manifest_name, bundle, contract in cases:
             cfg = core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / cfg_name)
