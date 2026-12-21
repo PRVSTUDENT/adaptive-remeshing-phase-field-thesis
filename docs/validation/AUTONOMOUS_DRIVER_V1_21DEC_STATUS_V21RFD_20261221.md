@@ -1,0 +1,47 @@
+# Autonomous Driver V1 — 21 Dec 2026 Status for Muse Review (frozen v2.3.0 / V21 + refined-donor jobs)
+
+**Timestamp:** 21 Dec 2026 ~08:00 UTC. **Master goal:** OPEN. No running/queued job was stopped for this report.
+
+- Coordinator: Command Code (DeepSeek V4.1 Flash High). **model_used:** `Command Code coordinator (DeepSeek V4.1 Flash High)`; free subagents actually used: `free-explorer (stealth/crux-alpha:free)` for donor-package summaries, driver-fit/bundle check and bridge-publisher inspection; `free-auditor (stealth/glyph-cluster:free)` for read-only C2-coarse, C1-coarse and C1-refined evidence audits. `free-worker (reflection/beam-contributor:free)` was attempted twice for the C3 donor-builder draft but hit its turn limit without writing a file; coordinator then implemented/verified the C3 donor builder. All numbers below were independently re-verified by the coordinator from local evidence/scheduler receipts.
+- Frozen driver: **v2.3.0** (`PLAIN_D_INTERPOLATION + d_lb <= d + H cap + late-stage advance 0.5x / 100 incs / settle 0.45 below 50% peak + opt-in documented snap exception`). Gates unchanged: `|RF2 hold jump| <=5%`, healing `0`, severance `RF2 <=5%` peak.
+
+## Job status table (evidence-based)
+
+| Job ID | Case / package | Donor | Queue | State | Exit | Walltime | Accepted cycles | Peak RF2 | vs Normal | vs Method A | Terminal RF2 (% peak) | Severed <=5% | Healing d/h | Snap exception | Max elems |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---:|
+| `1430814.mmaster02` | C1 V21 coarse (`PK_AUTODRV_C1_SINGLEJOB_EQ_V21`) | coarse V7 (2906 el; 3*l0-band h/l0 max 3.403; no sub-l0 refinement) | shortq | F | 0 | 01:36:46 | 14 | 0.88753303 kN | +16.27% | +12.53% | 0.0035962609 (**0.4052%**) | **YES** | 0/0 | 1 use (c14; hold -8.0416%, hold-end 33.5312% peak <40%, end 0.4052% <40%, E_FR +3.6614% <=10%, falling RF) | 13638 |
+| `1430823.mmaster02` | C2 V21 coarse (`PK_AUTODRV_C2_SINGLEJOB_EQ_V21`) | coarse V4 (2906 el; 3*l0-band h/l0 max 3.342; no sub-l0 refinement) | shortq | F | 0 | 01:25:34 | 32 | 0.64017208 kN | +15.80% | +7.06% | 0.031657276 (**4.9451%**) | **YES** | 0/0 | 0 | 3310 |
+| `1430822.mmaster02` | C4 V21 coarse (`PK_AUTODRV_C4_SINGLEJOB_EQ_V21`) | coarse V7C (2566 el; 3*l0 hole-rim-band h/l0 max 4.098; no sub-l0 refinement) | shortq | **R** | — | 02:12:55 at check | **11** (c11 accepted 07:53:27Z) | 0.74828066 kN | +0.62% | +3.20% | 0.26969971 at c11 (**36.0426%**) | **NO** (running) | 0/0 | 0 | 14111 |
+| `1430834.mmaster02` | C1 V21RFD refined donor (`PK_AUTODRV_C1_SINGLEJOB_EQ_V21RFD`) | refined V8H05 (3367 el; notch r<=0.5*l0 h/l0 max 0.4191, median 0.3408) | shortq | F | 0 | 00:58:06 | 14 (+1 rejected c15) | 0.8856435 kN | +16.02% | +12.29% | last accepted c14 0.8856435 kN (**100.0%**); stopped at c15 | **NO** | 0/0 accepted; c15 rejected d=1, min_dd=-1.4901e-8 | 0 | 4233 |
+| `1430838.mmaster02` | C2 V21RFD refined donor (`PK_AUTODRV_C2_SINGLEJOB_EQ_V21RFD`) | refined H05_COS (3943 el; notch r<=0.5*l0 h/l0 max 0.4177, median 0.3168) | shortq | F | 1 | 00:18:35 | 0 | coarse donor 0.48076205 kN (no cycle peak) | -13.03% (coarse donor vs Normal) | -19.60% (coarse donor vs Method A) | — (failed in c01 prep) | **NO** | 0/0 | 0 | 3943 (coarse donor only) |
+| `1430835.mmaster02` | C3 V21RFD refined donor (`PK_AUTODRV_C3_SINGLEJOB_EQ_V21RFD_MQ64`) | refined C3 PA-D0RFD-H05 (15320 el; notch r<=0.5*l0 h/l0 max 0.1569, median 0.1558) | mediumq | **Q** | — | — | 0 | — | — | — | — | **NO** (queued) | — | 0 | — |
+
+Reference peaks used for % columns (local evidence): **Normal** — C1 0.763347 kN (`docs/validation/METHOD_C_NORMAL_BASELINE_DIAGNOSIS_AND_RESOLUTION.md`); C2 0.552822 kN (area-refined Normal 1425097 peak; RIKS Normal 1425704 completed but peak not located in current evidence — value noted as provisional Normal reference); C3 5.134822 kN (1425098); C4/F1859-Case5 seven-hole 0.743665 kN (1425705). **Method A** — C1 0.788708 kN (`F1859_J2_C1`); C2 0.597955 kN (`F1859_J2_C2`); C3 4.325905 kN (`F1859_J2_C3`); C4/F1859-Case5 0.725083 kN (`F1859_J2_C5`), all from `docs/validation/F1859_FOUR_BENCHMARK_REFERENCE_COMPARISON_REPORT.md`.
+
+## Donor / first-trigger details
+
+- C1 coarse V7 (1430814): first trigger `max_d=0.300894` (cutoff step 1, inc 226, u2 0.006296 mm, rule max_d_threshold). Note coarse mesh has no element centroid within 0.5/1.0*l0 of notch; 3*l0 band max edge h/l0 = 3.403.
+- C2 coarse V4 (1430823): first trigger `max_d=0.300135` (step 1, inc 184, u2 0.005468 mm). 3*l0 band max edge h/l0 = 3.342.
+- C4 coarse V7C (1430822): first trigger `max_d=0.30006766` (step 1, inc 733, u2 0.0056496543 mm). Seven-hole geometry; 3*l0 hole-rim band max edge h/l0 = 4.098.
+- C1 refined V8H05 (1430834): notch r<=0.5*l0 h/l0 max edge 0.4191 (median 0.3408); first trigger `max_d=0.30083195` (step 1, inc 165, u2 0.0058907563 mm).
+- C2 refined H05_COS (1430838): notch r<=0.5*l0 h/l0 max edge 0.4177 (median 0.3168); first trigger `max_d=0.30701973` (step 1, inc 85, u2 0.0044148808 mm).
+- C3 refined PA-D0RFD-H05 (1430835): notch r<=0.5*l0 h/l0 max edge 0.1569 (median 0.1558), r<=1.0*l0 max 0.1573; queued, no trigger yet.
+- Refined-donor audit JSON: `results/validation/adaptive_increment_controller_v1/refined_donor_h_l0_audit.json`; coarse-donor h/l0 audit was read-only verification (no fabricated sub-l0 refinement).
+
+## Terminal details
+
+- **1430814 (C1 V21 coarse) — COMPLETED_SEVERANCE**: 14 accepted, 0 rejected; peak 0.88753303 kN; terminal 0.0035962609 kN = 0.4052% peak; healed 0; documented snap exception at c14 (criteria above); max elems 13638. Evidence dir `case1_real_v21` (14 cycle PNGs + composite, cost CSV, run_summary).
+- **1430823 (C2 V21 coarse) — COMPLETED_SEVERANCE**: 32 accepted, 0 rejected; peak 0.64017208 kN; terminal 0.031657276 kN = 4.9451% peak (threshold 0.032008604 kN); healing 0; snap 0; max elems 3310; 1/1 hole untouched true. Evidence dir `case2_real_v21` (32 cycle PNGs + composite, cost CSV, run_summary).
+- **1430834 (C1 V21RFD) — STOPPED_PHYSICAL_SNAP_EVENT (not severed)**: 14 accepted, 1 rejected. Peak/terminal accepted 0.8856435 kN (c14 = 100% peak). c15 h0 rejected `DAMAGE_HEALING_COUNT_1` (`d_healing_count_step1=1`, `min_dd=-1.4901161193847656e-08`, threshold -1e-8; rf2_end 0.77631597 kN, hold jump -0.0761%); termination `STEP1_OR_HEALING_GATE_BREACH_INVARIANT_UNDER_MONOTONIC_HALF_ADVANCE`. Healing accepted 0/0; snap 0; max elems 4233. Evidence dir `case1_real_v21rfd` (15 cycle PNGs + composite, cost CSV, run_summary).
+- **1430838 (C2 V21RFD) — FAILED Exit 1 (not severed; prep defect)**: coarse donor solved (0.48076205 kN, max_d 0.30701973); 0 accepted cycles; process exited during cycle 1 h0 preparation with `ValueError: Conforming check: 50 unexpected interior deg-1 edges` in `offline_ratio_sweep_2_15_125.py:203 -> conforming_green_refiner.verify_mesh_strictly_conforming` (build_ratio_cavity_mesh). No run_summary emitted; harvest has cost CSV/full_history/harvest_audit; 0 per-cycle images. Needs a general conforming-refiner fix/retry.
+
+## Commit and evidence links
+
+- Evidence commit: `7d38227f915c29169670b2ac72aaa56f0ba0c012` (`exp/autonomous-driver-v1`, pushed to origin). Links use `https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/7d38227f915c29169670b2ac72aaa56f0ba0c012/...`.
+- Finished evidence:
+  - C1 coarse `case1_real_v21`: `run_summary.json`, `cycle_cost_breakdown.csv`, `harvest_audit.json`, 14 per-cycle PNGs + `C1_V21_composite_cycles01_08_13_14h0_mesh_damage.png`.
+  - C2 coarse `case2_real_v21`: `run_summary.json`, `cycle_cost_breakdown.csv`, `harvest_audit.json`, 32 per-cycle PNGs + `C2_V21_composite_cycles01_08_24_32h0_mesh_damage.png`.
+  - C1 refined `case1_real_v21rfd`: `run_summary.json`, `cycle_cost_breakdown.csv`, `harvest_audit.json`, 15 per-cycle PNGs + `C1_V21RFD_composite_cycles01_08_14_15h0_mesh_damage.png`.
+  - C2 refined `case2_real_v21rfd`: `full_history.csv`, `cycle_cost_breakdown.csv`, `harvest_audit.json`, `submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21RFD.log` (no run_summary/images due prep failure).
+- Running/queued jobs: evidence not yet harvested (per instruction progress only): C4 coarse 1430822 (`case4_v13.json`), C3 refined 1430835 (`case3_v7.json`), C2/C1 refined packages from commit `949585464` (donor/config/trust updates).
+- Other jobs visible in qstat (1430588 longq `PK_NORM_R*` Normal baseline; 1430840 shortq `PK_C4_PAI*` other lane) are not frozen v2.3.0 V21 driver jobs and were untouched. C3 V8 `1430711` (pre-freeze obsolete Q) was qdel'd once after verifying Q under owner direction; no result.
