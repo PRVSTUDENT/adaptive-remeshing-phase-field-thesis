@@ -1,0 +1,59 @@
+{
+  "stage": "BUILD_AND_MESH_VERIFICATION",
+  "case": 3,
+  "purpose": "Highly refined band-only Normal benchmark deck for Case 3 with arc-length Step-2, targeting severance.",
+  "geometry": "65 x 120 mm plate; edge slot y=70 to x=10 (0.4 opening); central hole (36.5,51) r=10; pin holes (20,20) r=5 and (20,100) r=5",
+  "band": "full width, y=38..79, h_target 0.14 mm (l0/2=0.1425), 4 mm graded transition, coarse outside",
+  "mesh": {
+    "source": "gmsh 2D, Blossom recombination, 100% quads",
+    "elements": 152876,
+    "nodes": 153674,
+    "band_elements": 138135,
+    "band_h_median": 0.13068731585508372,
+    "band_h_p99": 0.1674780698795436,
+    "band_fraction_le_l0_half": 0.8887971911535817,
+    "outside_h_median": 0.5577591118865911,
+    "phys_inp": "models/pandey_kumar_mode1/normal_baseline_20261217/case3_band_riks/PK_NORMAL_R3_CASE3_BAND_PHYS.inp",
+    "phys_inp_sha256": "adeb12e61b72bcbfc91229d4d99b4f851ac3b816b3a36746c8bae3fb05ab6737",
+    "stats_json": "models/pandey_kumar_mode1/normal_baseline_20261217/case3_band_riks/mesh_stats.json"
+  },
+  "decks": {
+    "riks": {
+      "path": "models/pandey_kumar_mode1/normal_baseline_20261217/case3_band_riks/PK_NORMAL_R3_CASE3_BAND_RIKS.inp",
+      "sha256": "1AA5BEE1434AA2980F60D53EB8FB88AD826BBF201941BD8324A63F072173006D",
+      "step1": "cosine ramp to u2=0.045 (ported verbatim from the abandoned 220k Case 3 benchmark)",
+      "step2": "*STATIC, RIKS 1.0E-4, 1.0, 1.0E-14, 0.01 targeting u2=0.345606 (ported from the abandoned deck; 5th builder field removed for standard 4-field RIKS syntax)"
+    },
+    "static": {
+      "path": "models/pandey_kumar_mode1/normal_baseline_20261217/case3_band_riks/PK_NORMAL_R3_CASE3_BAND_STATIC.inp",
+      "sha256": "3407eaa60875476f6d08cfdecf15b31da0625daa73ac4034e526a5506e707268",
+      "step2": "*STATIC monotonic with 1430273 controls/line search, same target u2=0.345606"
+    }
+  },
+  "physics": {"l0_mm": 0.285, "Gc_kN_per_mm": 0.00228, "E_GPa": 210.0, "nu": 0.30, "k_residual": 1e-07},
+  "uel": {
+    "file": "models/pandey_kumar_mode1/normal_baseline_20261217/f42_mixed_uel_committed_obstacle_exp_v5_r3.for",
+    "sha256": "0f8649330769c1be515f52684cdd27e36ea668cb244dab68810298c7abb24e4a",
+    "formulation": "EXP_V5_R3 capacity-only from R2 plus authorized source anchors"
+  },
+  "verification": {
+    "deck_integrity_check": "PASS (scripts/preprocessing/check_deck_integrity.py)",
+    "pin_hole_sets": {"lower": 36, "upper": 36},
+    "equations": "36 upper-hole DOF2 ties to RP 999999",
+    "figures": [
+      "figures/normal_baseline_r3/mesh_case3_band_riks_152876.png",
+      "figures/normal_baseline_r3/mesh_case3_band_riks_152876.pdf"
+    ],
+    "datacheck": "NOT YET RUN - requires guarded package registration and once-only reservation"
+  },
+  "factual_corrections_for_owner": [
+    "The severed Method A Case 3 run 1430273 used monotonic *STATIC with CONTROLS and LINE SEARCH=4 in BOTH steps; it did NOT use RIKS.",
+    "RIKS exists in the abandoned 220,566-element whole-plate Case 3 benchmark deck (Step-2). The RIKS parameters here are ported from that deck.",
+    "Both variants are therefore provided so the owner can choose; the RIKS deck is the requested primary.",
+    "No reference mesh labelled 'Case 3 Fixed (146,747 el)' exists in this repository; the closest is this 152,876-element band mesh (153,674 nodes).",
+    "Band compliance is 88.9% by sqrt(area) and 63.1% by max-edge length at l0/2=0.1425; strict 100% compliance would require about 178-190k elements, reducing the intended efficiency gain."
+  ],
+  "stage_status": "AWAITING_DATACHECK_AND_ONE_ONLY_RESERVATION",
+  "no_pbs_submitted": true,
+  "master_goal_status": "OPEN"
+}
