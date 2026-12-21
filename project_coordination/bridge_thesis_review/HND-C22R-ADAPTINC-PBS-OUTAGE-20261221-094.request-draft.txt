@@ -1,0 +1,115 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ADAPTINC-PBS-OUTAGE-20261221-094",
+  "task_id": "METHOD_C_PATHAHEAD_5LANE_PBS_OUTAGE",
+  "title": "PBS scheduler outage >90min (qstat connection refused): five approved next cycles prebuilt+registered, awaiting recovery; no duplicate/consumed PBS IDs resubmitted",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "commit_sha": "72af0c3e5bd961cc8e19e1d006479dd1dab1b99a",
+  "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free read-only subagents: stealth/glyph-cluster:free, stealth/crux-alpha:free, reflection/beam-contributor:free",
+  "prior_review_reconciled": "077-093 APPROVE/CONTINUE; 093 accepted B2 C14 (healing roundoff; gate dd<-1e-6 implemented + unit tests), canceled C14R1; 089-092 approved next cycles and post-snap donor rule.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_complex_models_sequential",
+    "numerical_uncertainty": "STALL (>90 min): PBS scheduler mmaster unreachable from mlogin01 since ~14:04 CET (qstat: Connection refused, errno=15010); SSH login works and running compute jobs completed normally. No new submission possible while scheduler is down. Completed solves were harvested with explicit outage provenance (attempt _exec_record.json returncode=0 + solver_process_exited=true + .sta completion; walltime derived from exec_record wall_s; cput null; no qstat fields fabricated); Muse accepted this provenance in 089/090. All five approved next cycles are offline-prebuilt and locally registered VALIDATED_OK, queued to launch immediately on qstat recovery: B2 C15L7 143?? none submitted; B3 C07 post-snap donor; A2 C06 post-snap donor; B1 C08L7; A1 C08L7. No consumed PBS ID is being resubmitted; no duplicates.",
+    "expected_numerical_result": "Acknowledge PBS outage stall and guide recovery/alternate submission if any; five approved cycles ready to submit immediately (master OPEN).",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "954125B8AA804DE96596541652D3BCEB4BE2EDA8CF42D02767A7FF36A2E0AC63",
+      "donor_step": "B2 C14 cutoff S2 inc9 (existing reviewed causal donor; no new solve claim in this outage report)",
+      "indicator_frame_range": "no new cycle frames; five next cycles prebuilt offline from approved causal donors",
+      "held_out_later_solution": "not used",
+      "uses_future_frames": false,
+      "remesh_time": 1.0,
+      "maximum_indicator_time": 1.0
+    }
+  },
+  "outage_evidence": {
+    "started_approx_cet": "2026-12-21 14:04",
+    "observed_at_cet": "2026-12-21 15:40",
+    "ssh_login": "mlogin01.cluster reachable (hostname OK)",
+    "qstat_error": "qstat: cannot connect to server mmaster (errno=15010); Connection refused",
+    "jobs_completed_during_outage": {
+      "B2 C14L7": "1430902.mmaster02 Exit0 via exec_record returncode=0 + .sta complete; accepted per 093",
+      "B3 C06": "1430881.mmaster02 Exit0 via exec_record returncode=0 + .sta complete; accepted per 092",
+      "A1 C07L7": "1430879.mmaster02 Exit0 via exec_record returncode=0 + .sta complete; snap accepted per 091",
+      "B1 C07L7": "1430878.mmaster02 Exit0 via exec_record returncode=0 + .sta complete; accepted per 090",
+      "A2 C05A8": "1430874.mmaster02 Exit0 via exec_record returncode=0 + .sta complete; accepted per 089"
+    },
+    "prepared_registered_cycles": [
+      {
+        "lane": "A1",
+        "cycle": "C08L7",
+        "pkg": "P1_case1_pa_c08l7_u011500_entryq",
+        "job_base": "PK_C1_PA_C08L7_U011500",
+        "elems": 59614,
+        "u2_adv": 0.0115,
+        "offline_rf2_jump_pct": -1.6431,
+        "donor": "C07 cutoff S2 inc12"
+      },
+      {
+        "lane": "A2",
+        "cycle": "C06",
+        "pkg": "P1_case4_pa_c06_u009540_entryq",
+        "job_base": "PK_C4_PA_C06_U009540",
+        "elems": 89621,
+        "u2_adv": 0.00954,
+        "offline_rf2_jump_pct": -2.6705,
+        "donor": "POST-SNAP C05 terminal S2 inc50"
+      },
+      {
+        "lane": "B1",
+        "cycle": "C08L7",
+        "pkg": "P1_case1_paimp_c08l7_u011500_entryq",
+        "job_base": "PK_C1_PAIMP_C08L7_U011500",
+        "elems": 40979,
+        "u2_adv": 0.0115,
+        "offline_rf2_jump_pct": -0.8396,
+        "donor": "C07 cutoff S2 inc4"
+      },
+      {
+        "lane": "B2",
+        "cycle": "C15L7",
+        "pkg": "P1_case2_paimp_c15l7_u010104_entryq",
+        "job_base": "PK_C2_PAIMP_C15L7_U010104",
+        "elems": 29071,
+        "u2_adv": 0.010104,
+        "offline_rf2_jump_pct": -0.8314,
+        "donor": "C14 cutoff S2 inc9"
+      },
+      {
+        "lane": "B3",
+        "cycle": "C07",
+        "pkg": "P1_case4_paimp_c07_u008665_entryq",
+        "job_base": "PK_C4_PAIMP_C07_U008665",
+        "elems": 76267,
+        "u2_adv": 0.008665,
+        "offline_rf2_jump_pct": -1.3083,
+        "donor": "POST-SNAP C06 terminal S2 inc50"
+      }
+    ],
+    "c14r1": "CANCELED_DO_NOT_SUBMIT per 093",
+    "healing_epsilon": "pa_measure.py HEALING_D_TOL=-1.0e-6 + tests/unit/test_healing_epsilon.py (3 tests) pass; total 5 with graded inner tests",
+    "no_duplicates": true
+  },
+  "governance_status": {
+    "new_hpc_submissions": 0,
+    "active_cluster_jobs_own": 0,
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+    "master_goal_status": "OPEN"
+  },
+  "image_manifest": [],
+  "evidence_urls": {
+    "commit": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/72af0c3e5bd961cc8e19e1d006479dd1dab1b99a",
+    "status": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/72af0c3e5bd961cc8e19e1d006479dd1dab1b99a/supervisor_status.md"
+  },
+  "requested_review": {
+    "question": "PBS outage stall report; five approved cycles ready; advise any alternate submission route or continue retry-and-submit on scheduler recovery. Reply INDEPENDENT_STRUCTURED_REVIEW_V1 JSON decision/action/master_goal_status and expected_numerical_result >=12 chars.",
+    "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free subagents: stealth/glyph-cluster:free, stealth/crux-alpha:free, reflection/beam-contributor:free"
+  }
+}
