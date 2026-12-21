@@ -603,7 +603,26 @@
       "exit_status": 0,
       "pbs_walltime": "00:25:41",
       "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_paimp_c14l7_u009104_entryq/solve/PK_C2_PAIMP_C14L7_U009104.inp",
-      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\B2_case2_improved\\ev_c14\\ev_1430902"
+      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\B2_case2_improved\\ev_c14\\ev_1430902",
+      "healing_d_original_metric_count": 1,
+      "min_dd_original": -2.9802322387695312e-08,
+      "rollback_gate_breach_original_metric": true,
+      "gate_reclassification_muse093": {
+        "healing_gate": "dd < -1e-6 all lanes",
+        "effective_healing": "0/0",
+        "accepted": true,
+        "hold_rf2_pct": -2.1706,
+        "e_fr_pct": 12.8073,
+        "cutoff_step": 2,
+        "cutoff_inc": 9,
+        "cutoff_u2_mm": 0.0062972812,
+        "tip_xy": [
+          0.550514,
+          0.5120981
+        ],
+        "source": "Muse 093",
+        "note": "min_dd -2.98e-8 is roundoff; C14 ACCEPTED; do NOT submit C14R1 halved retry; proceed B2 C15."
+      }
     }
   ],
   "peak_rf2_kN": 0.59578681,
@@ -630,5 +649,32 @@
     "gate_trigger_at_cutoff": true
   },
   "severed_5pct_of_peak": false,
-  "severed_5pct_of_method_a": false
+  "severed_5pct_of_method_a": false,
+  "gate_reclassifications": [
+    {
+      "cycle": 14,
+      "source": "Muse 093",
+      "original_healing_d_count": 1,
+      "min_dd": -2.9802322387695312e-08,
+      "healing_tolerance": "dd < -1e-6",
+      "effective_healing": "0/0",
+      "accepted": true,
+      "c14r1_status": "CANCELED_DO_NOT_SUBMIT"
+    }
+  ],
+  "efficiency_flags": [
+    {
+      "cycle": 14,
+      "issue": "peak drift 0.595787 +9.376% vs Normal, improved peak advantage lost; disclose",
+      "source": "Muse 088/093"
+    }
+  ],
+  "canceled_retries": [
+    {
+      "label": "B2 C14R1",
+      "pkg": "P1_case2_paimp_c14r1_u008854_entryq",
+      "status": "CANCELED_DO_NOT_SUBMIT",
+      "reason": "Muse 093 accepted C14 after healing roundoff correction; halved retry not needed"
+    }
+  ]
 }

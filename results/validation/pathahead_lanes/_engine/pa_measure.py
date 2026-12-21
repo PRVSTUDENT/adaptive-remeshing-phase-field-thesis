@@ -33,6 +33,13 @@ REF_PEAKS = {
               "method_a_kN": None, "method_a_note": "to be extracted from Case 4 Method A records"},
 }
 
+# Muse 093 correction: damage roundoff tolerance; healing only when dd < -1e-6.
+HEALING_D_TOL = -1.0e-6
+
+
+def is_damage_healing(dd: float) -> bool:
+    return float(dd) < HEALING_D_TOL
+
 
 def _load_odb(ev: Path) -> Dict[str, Any]:
     return json.loads(gzip.decompress((ev / "odb_extract.json.gz").read_bytes()))
@@ -235,7 +242,7 @@ def run_cycle(a, profile) -> int:
             dh = (min(cur_h[k] - prev_h[k] for k in cur_h)
                   if prev_h is not None and cur_h and set(cur_h) == set(prev_h) else 0.0)
             min_dd = min(min_dd, dd); min_dh = min(min_dh, dh)
-            if dd < -1.0e-8:
+            if is_damage_healing(dd):
                 heal_d += 1
             if dh < -1.0e-12:
                 heal_h += 1

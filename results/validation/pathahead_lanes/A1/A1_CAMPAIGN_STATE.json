@@ -323,7 +323,10 @@
       "exit_status": 0,
       "pbs_walltime": "01:03:02",
       "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case1_pa_c07l7_u010500_entryq/solve/PK_C1_PA_C07L7_U010500.inp",
-      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\A1_case1_baseline\\ev_c07\\ev_1430879"
+      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\A1_case1_baseline\\ev_c07\\ev_1430879",
+      "snap_exception_accepted": true,
+      "snap_exception_source": "Muse 091",
+      "terminal_rf2_kN": 0.34571465
     }
   ],
   "peak_vs_normal_partial_pct": 14.211,
@@ -356,5 +359,30 @@
       "source": "Muse 085",
       "remedy": "C07L7 lookahead_l0=7.0 (baseline graded_h false), gates unchanged"
     }
-  ]
+  ],
+  "snap_exceptions": [
+    {
+      "cycle": 7,
+      "label": "A1_C07L7_case1_baseline",
+      "hold_rf2_pct": -5.1998,
+      "e_el_pct": -5.1592,
+      "e_fr_pct": 9.5227,
+      "healing": "0/0",
+      "converged": "Exit0 60 increments 0 cutbacks",
+      "cutoff_step": 2,
+      "cutoff_inc": 12,
+      "cutoff_u2_mm": 0.008086875,
+      "tip_xy": [
+        0.7329563,
+        0.4955354
+      ],
+      "terminal_rf2_kN": 0.34571465,
+      "terminal_rf2_pct_peak": 38.16,
+      "accepted": true,
+      "marginal_snap": true,
+      "source": "Muse 091",
+      "disclose_in_thesis_table": true
+    }
+  ],
+  "post_snap_donor_rule": "Muse 092: after a hold/advance snap, next donor must be post-snap state (advance terminal or hold-end post-snap), not pre-snap early cutoff. A1 C08 donor C07 cutoff S2 inc12 is after hold-end snap."
 }

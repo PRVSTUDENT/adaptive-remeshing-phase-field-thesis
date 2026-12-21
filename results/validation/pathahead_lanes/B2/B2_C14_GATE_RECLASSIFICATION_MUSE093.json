@@ -1,0 +1,18 @@
+{
+  "schema": "PA_GATE_RECLASSIFICATION_MUSE093_V1",
+  "handoff": "HND-C22R-ADAPTINC-B2-C14-20261221-093",
+  "lane": "B2",
+  "cycle": 14,
+  "pbs_job_id": "1430902.mmaster02",
+  "original_metrics": {
+    "healing_d_count": 1,
+    "min_dd": -2.9802322387695312e-08,
+    "rollback_gate_breach": true,
+    "hold_rf2_pct": -2.1706,
+    "e_fr_pct": 12.8073
+  },
+  "correction": "Muse 093: min_dd -2.98e-8 is roundoff; healing gate is dd < -1e-6 all lanes (disclose). C14 ACCEPTED; effective healing 0/0; do NOT submit C14R1 halved retry; proceed B2 C15 from C14 cutoff S2 inc9 u2=0.0062972812 tip [0.550514,0.5120981].",
+  "code_change": "pa_measure.py HEALING_D_TOL=-1.0e-6, is_damage_healing(); regression tests/unit/test_healing_epsilon.py 3 tests pass",
+  "original_artifacts_preserved": true,
+  "c14r1_status": "CANCELED_DO_NOT_SUBMIT"
+}

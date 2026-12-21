@@ -271,7 +271,12 @@
       "exit_status": 0,
       "pbs_walltime": "00:52:42",
       "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case4_paimp_c06_u007165_entryq/solve/PK_C4_PAIMP_C06_U007165.inp",
-      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\B3_case4_improved\\ev_c06\\ev_1430881"
+      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\B3_case4_improved\\ev_c06\\ev_1430881",
+      "snap_exception_accepted": true,
+      "major_snap": true,
+      "snap_exception_source": "Muse 092",
+      "terminal_rf2_kN": 0.10510723,
+      "terminal_rf2_pct_peak": 14.18
     }
   ],
   "peak_rf2_kN": 0.74121286,
@@ -336,6 +341,32 @@
       "do_not_claim_gate_pass": true,
       "energy_imbalance_disclosure": "Elastic energy drop (-31.3542%) far exceeds fracture energy rise (+7.7583%); disclose in thesis snap table; RF2 hold gate (-5% limit) breached and not passed.",
       "disclose_in_thesis_table": true
+    },
+    {
+      "cycle": 6,
+      "label": "B3_C06_case4_improved",
+      "hold_rf2_pct": -29.8115,
+      "e_el_pct": -28.5662,
+      "e_fr_pct": 6.2174,
+      "healing": "0/0",
+      "converged": "Exit0 60 increments 0 cutbacks",
+      "cutoff_step": 1,
+      "cutoff_inc": 2,
+      "cutoff_u2_mm": 0.00704,
+      "tip_xy": [
+        0.0,
+        0.3925
+      ],
+      "terminal_rf2_kN": 0.10510723,
+      "terminal_rf2_pct_peak": 14.18,
+      "accepted": true,
+      "major_snap": true,
+      "source": "Muse 092",
+      "do_not_claim_gate_pass": true,
+      "donor_flaw_note": "C06 donor was C05 pre-snap cutoff S1 inc2 so snap repeated and u2 stuck 0.00704; B3 C07 MUST use post-snap C06 advance terminal S2 inc50 u2=0.007165 RF2=0.105107 (or hold-end post-snap), NOT S1 inc2 cutoff.",
+      "energy_imbalance_disclosure": "Elastic energy drop (-28.5662%) far exceeds fracture energy rise (+6.2174%); disclose repeated snap + energy imbalance; do not claim gate pass.",
+      "disclose_in_thesis_table": true
     }
-  ]
+  ],
+  "post_snap_donor_rule": "Muse 092: B3 C07 donor MUST be post-snap C06 advance terminal S2 inc50 u2=0.007165 RF2=0.105107 (or hold-end post-snap), not S1 inc2 cutoff; apply post-snap donor rule all lanes."
 }
