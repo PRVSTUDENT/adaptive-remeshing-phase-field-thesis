@@ -1,0 +1,179 @@
+{
+  "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
+  "upgrade_schema": "DRIVER_PATHAHEAD_UPGRADE_V1",
+  "case_id": "case3",
+  "title": "Pandey & Kumar (2025) Sec 4.3 Rectangular Notched Plate with Hole and Pin-Hole Pull BCs (V6 MQ64 / AUTODRV V21 frozen v2.3.0 family: late-stage smaller advance/stronger settle + documented snap exception)",
+  "status": "CONFIGURED_PINHOLE_BC_UPGRADED_DRIVER",
+  "l0_mm": 0.285,
+  "material": {
+    "E_gpa": 210.0,
+    "nu": 0.3,
+    "gc_kn_mm": 0.00228,
+    "k_res": 1e-07,
+    "provenance": "Frozen benchmark constants from configs/remeshing/method_c_case3_notched_plate.json; unchanged by driver."
+  },
+  "geometry": {
+    "bc_mode": "pin_hole_pull",
+    "fix_bottom_u1_all": true,
+    "rp_coords_mm": [
+      20.0,
+      100.0
+    ],
+    "slit_y": 70.0,
+    "slit_a0": 10.0,
+    "slit_thickness_mm": 0.4,
+    "notch_root_x_mm": 10.0,
+    "expected_holes": 3,
+    "hole_radius_check_tol_mm": 1.5e-05,
+    "plate_bounds": [
+      0.0,
+      65.0,
+      0.0,
+      120.0
+    ],
+    "voids": [
+      {
+        "name": "central_hole",
+        "x": 36.5,
+        "y": 51.0,
+        "r": 10.0
+      },
+      {
+        "name": "lower_pin_hole",
+        "x": 20.0,
+        "y": 20.0,
+        "r": 5.0
+      },
+      {
+        "name": "upper_pin_hole",
+        "x": 20.0,
+        "y": 100.0,
+        "r": 5.0
+      }
+    ],
+    "tip_rule": "max_x_d_ge_threshold",
+    "tip_d_threshold": 0.5,
+    "bc_collar": {
+      "enabled": true,
+      "radius_mm": 2.0,
+      "include_nodesets": [
+        "N_TOP",
+        "N_BOTTOM",
+        "N_PIN"
+      ]
+    }
+  },
+  "coarse_donor": {
+    "deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/solve/PK_C3_C00_EXP5R2_DONOR_V1.inp",
+    "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+    "job_base": "AUTOC3_C00_COARSE",
+    "campaign_id": "AUTONOMOUS_DRIVER_V1_CASE3",
+    "causal_cutoff": {
+      "rule": "max_d_threshold",
+      "threshold": 0.3,
+      "scan": "chronological_first_crossing",
+      "fallback": "last_frame",
+      "expected_from_recorded": {
+        "source": "1430172.mmaster02 (PK_C3_C00_EXP5R2_DONOR_V1_EQ) Step-1 chronological first crossing of max_d>=0.30 (recorded 0.35 crossing at Inc 589)",
+        "note": "l0=0.285 mm; receiver refines active corridor until h<=l0/2=0.1425 mm."
+      }
+    }
+  },
+  "cycle": {
+    "refinement": {
+      "strategy": "red_green_current",
+      "ratio": 1.25,
+      "red_green": {
+        "allowed_max_level": 4,
+        "max_refinement_iterations": 5,
+        "zz_top_frac": 0.04,
+        "zz_top_count": 180,
+        "min_elem_area_mm2": 0.015,
+        "max_elem_d_elem": 0.6,
+        "apply_arc_snapback": true,
+        "flank_aware": true,
+        "enforce_donor_h_le_l0_half": true,
+        "corridor": {
+          "include_damage_wake": true,
+          "damage_node_threshold": 0.15,
+          "tip_ahead_mm": 3.0,
+          "wake_back_mm": 0.5,
+          "half_height_mm": 3.0,
+          "corridor_x_min_mm": 0.0,
+          "corridor_x_max_mm": 65.0,
+          "corridor_y_min_mm": 0.0,
+          "corridor_y_max_mm": 120.0,
+          "hole_clearance_mm": 0.5
+        },
+        "notes": "V6 MQ64 fix: allowed_max_level 3->4 and max_refinement_iterations 3->5 after V5 MQ64 1430584 accepted c1/c2 (6878el, 0 healing, 3/3 holes OK) and aborted c3 prep at h_max=0.17075 > 0.1425 (required=4, cap=3)."
+      }
+    },
+    "u2_advance_mm": 0.00625,
+    "step2_num_increments": 100,
+    "step2_settle_frac": 0.45,
+    "stop_on_invariant_hold_breach": true,
+    "step1_line_search": false,
+    "step1_time_inc_controls": [
+      120,
+      120,
+      140,
+      200,
+      150,
+      4,
+      100,
+      10
+    ],
+    "step2_line_search": false,
+    "step2_extrapolation": "NO",
+    "step2_ramp": "cosine",
+    "cosine_ramp_points": 25,
+    "max_cycles": 30,
+    "iteration_cap": 90,
+    "rollback": {
+      "policy": "half_advance"
+    },
+    "hold_gate_pct": 5.0,
+    "max_halvings": 3,
+    "severance": {
+      "rf2_fraction_of_peak": 0.05
+    },
+    "wall_budget_sec": 122400.0,
+    "late_stage": {
+      "enabled": true,
+      "rf2_below_pct_of_peak": 50.0,
+      "u2_advance_mm": 0.003125,
+      "step2_settle_frac": 0.48,
+      "step2_num_increments": 120
+    },
+    "snap_exception": {
+      "enabled": true,
+      "rf2_below_pct_of_peak": 40.0,
+      "require_healing_zero": true,
+      "max_abs_e_fr_hold_jump_pct": 10.0,
+      "require_falling_rf2": true,
+      "disclose": true
+    }
+  },
+  "path_ahead_guard": {
+    "enabled": true,
+    "max_ahead_mm": 3.0,
+    "max_tip_regression_mm": 0.5,
+    "max_tip_jump_mm": 10.0
+  },
+  "donor_h_guard": {
+    "enabled": true,
+    "max_h_over_l0": 0.5,
+    "tip_radius_l0_mult": 3.0
+  },
+  "solver": {
+    "backend": "abaqus",
+    "abaqus_executable": "abaqus",
+    "cpus": 1,
+    "memory_gb": 64,
+    "per_attempt_timeout_sec": 14400.0,
+    "inactivity_timeout_sec": 7200.0,
+    "job_prefix": "AUTOC3",
+    "notes": "Single rank serial inside one 64GB/36h mediumq PBS allocation (1430584 peak mem 20.68GB)."
+  },
+  "upgrade_note": "AUTODRV C3 V6 MQ64 (frozen v2.3.0 family, prepared pending obsolete V8 1430711 replacement): retains base u2_advance=0.00625, 100 incs, settle 0.45, 64GB/36h, max level 4/iter 5; late_stage below 50% peak: u2_advance=0.003125, 120 incs, settle 0.48; snap_exception opt-in same criteria as C1 V21 (hold-jump-only, hold/end RF2<40% peak, healing0, |E_FR|<=10%, falling RF, disclosed). Frozen UEL/gates otherwise unchanged."
+}

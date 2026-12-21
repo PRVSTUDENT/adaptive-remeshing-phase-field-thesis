@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE3"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C3_SINGLEJOB_EQ_V21_MQ64",
+  "campaign_id": "AUTODRV_V1_CASE3_V21_MQ64",
+  "config_max_cycles": 30,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v6.json",
+  "config_u2_advance_mm": 0.00625,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21_mediumq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21_MQ64_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "eb36a8e65ad19bb3d7846010e03b5c739c9742c71691e8c15e2b4274eb2f877e",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v6.json": "d2ec14cbca18ce9ceb4fa00fca275e3e42e28209f23d4948f49a907a45878f50",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "ce0237efebf7da1098225925b2b2c80606f267cc0f67055fa3b23700674404b0"
+  },
+  "files": {
+    "AUTODRV_C3_BUNDLE.tar.gz": "da8285f3a9bd7e5e5a4cd9a3299cef3e85642f2c944bc6aa3dd707e73fff90ff",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21_MQ64.pbs": "190ea606f6e408e50cd3fccac3d5891f15da221d94ce7485fcd1420edc4affee"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V21_MQ64",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v21_mediumq64_entryq/submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21_MQ64.pbs\"",
+      "command_sha256": "08d2895054a6e9836024d348c74a67a5d5000f774c8dfd80ef95ea27c6d22f4f",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21_MQ64",
+      "input": "AUTODRV_C3_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21_MQ64.pbs",
+      "purpose": "Autonomous Method C case3 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 36
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V21_MQ64",
+  "purpose": "Case 3 pin-hole BC mediumq 64GB single-job frozen v2.3.0 family V21 (prepared; not submitted while pre-freeze V8 1430711 is queued): same driver v2.3.0 as C1 V21 severance run; base u2_advance=0.00625, 100 incs, settle 0.45; late_stage below 50% peak: u2_advance=0.003125, 120 incs, settle 0.48; opt-in documented snap exception same strict criteria and disclosure. Frozen UEL/gates unchanged.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v21_mediumq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 36
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21_MQ64",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}
