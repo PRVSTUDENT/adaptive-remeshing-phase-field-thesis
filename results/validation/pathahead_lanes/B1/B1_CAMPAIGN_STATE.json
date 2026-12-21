@@ -217,6 +217,49 @@
       "pbs_walltime": "00:40:24",
       "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case1_paimp_c05_u008091_entryq/solve/PK_C1_PAIMP_C05_U008091.inp",
       "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\B1_case1_improved\\ev_c05\\ev_1430842"
+    },
+    {
+      "cycle": 6,
+      "label": "B1_C06L5_case1_improved",
+      "pbs_job_id": "1430868.mmaster02",
+      "dc_pbs_job_id": "1430865.mmaster02",
+      "elems": 37156,
+      "q4": 21757,
+      "t3": 15399,
+      "u2_start_mm": 0.006791,
+      "u2_end_mm": 0.0095,
+      "cutoff_step": 1,
+      "cutoff_inc": 7,
+      "cutoff_u2_mm": 0.006791,
+      "cutoff_rf2_kN": 0.69616227,
+      "cutoff_max_d": 1.0,
+      "cutoff_tip_xy": [
+        0.6083984,
+        0.5011732
+      ],
+      "cutoff_tip_to_coarse_edge_mm": 0.0263157,
+      "cycle_peak_rf2_kN": 0.71229498,
+      "rf2_hold_end_jump_pct": -3.3913,
+      "e_el_hold_end_jump_pct": -2.7136,
+      "e_fr_hold_end_jump_pct": 9.5344,
+      "healing_d": 0,
+      "healing_h": 0,
+      "rollback_gate_breach": false,
+      "gate_trigger_count": 68,
+      "accepted_chain_never_exits_refined_zone": true,
+      "refined_zone_always_inside_for_accepted_chain": true,
+      "refined_zone_h_gate_ok_accepted": false,
+      "tip_at_cutoff_xy": [
+        0.60839843919,
+        0.50117321859
+      ],
+      "tip_to_hole_rim_mm": null,
+      "n_nodes_ge_0.5": 7946,
+      "sta_completed_successfully": true,
+      "exit_status": 0,
+      "pbs_walltime": "00:42:26",
+      "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case1_paimp_c06l5_u009500_entryq/solve/PK_C1_PAIMP_C06L5_U009500.inp",
+      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\B1_case1_improved\\ev_c06\\ev_1430868"
     }
   ],
   "peak_rf2_kN": 0.79525023,
@@ -230,22 +273,28 @@
   },
   "peak_vs_normal_partial_pct": 0.254,
   "latest_cutoff": {
-    "cycle": 5,
+    "cycle": 6,
     "step": 1,
-    "inc": 1,
+    "inc": 7,
     "u2_mm": 0.006791,
-    "rf2_kN": 0.7151284,
+    "rf2_kN": 0.69616227,
     "max_d": 1.0,
     "tip_xy": [
-      0.6013123,
-      0.4950076
+      0.6083984,
+      0.5011732
     ],
-    "tip_to_coarse_edge_mm": 0.0283334,
+    "tip_to_coarse_edge_mm": 0.0263157,
     "gate_trigger_at_cutoff": true
   },
   "severed_5pct_of_peak": false,
   "peak_vs_method_a_pct": -2.821,
   "efficiency_flags": [
+    {
+      "cycle": 5,
+      "issue": "lookahead trigger fired at Step1 Inc1 (h/l0 0.5095 marginal); cutoff u2 unchanged from C04; wasted cycle cost must be disclosed in A/B accounting",
+      "source": "Muse 080",
+      "remedy": "A1/B1 C06L5 enlarged path-ahead extent lookahead_l0=5.0 (B1 graded_h_inner_l0=5.0), gates unchanged"
+    },
     {
       "cycle": 5,
       "issue": "lookahead trigger fired at Step1 Inc1 (h/l0 0.5095 marginal); cutoff u2 unchanged from C04; wasted cycle cost must be disclosed in A/B accounting",
