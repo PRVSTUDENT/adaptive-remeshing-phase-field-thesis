@@ -328,6 +328,7 @@ def select_refinement_marking(
     # improved-mode hooks (baseline defaults = exact Case 2 recipe)
     annulus_sector_deg: Optional[float] = None,
     graded_h: bool = False,
+    graded_h_inner_l0: float = 4.0,
     oriented_band: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     geo = element_geometry(nodes, quads, tris)
@@ -404,7 +405,7 @@ def select_refinement_marking(
         ht = h_target
         if graded_h and not in_ann:
             r_tip = math.hypot(g["cx"] - tipx, g["cy"] - tipy)
-            if r_tip <= 4.0 * l0_mm:
+            if r_tip <= float(graded_h_inner_l0) * l0_mm:
                 ht = 0.5 * l0_mm
             elif r_tip <= 8.0 * l0_mm:
                 ht = 1.0 * l0_mm

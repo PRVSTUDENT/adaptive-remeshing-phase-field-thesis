@@ -158,6 +158,7 @@ def main() -> int:
     ap.add_argument("--extra-transfer-iters", type=int, default=2)
     ap.add_argument("--step1-controls", default="")
     ap.add_argument("--improved-profile", default="")
+    ap.add_argument("--graded-h-inner-l0", type=float, default=4.0)
     ap.add_argument("--variant", default="")
     a = ap.parse_args()
 
@@ -227,6 +228,7 @@ def main() -> int:
     improved_spec = {
         "oriented_band": improved.get("oriented_band") or None,
         "graded_h": bool(improved.get("graded_h", False)),
+        "graded_h_inner_l0": float(a.graded_h_inner_l0),
         "annulus_sector_deg": improved.get("annulus_sector_deg"),
     }
     ref_out, mark_summary = pc.build_pathahead_receiver_mesh(

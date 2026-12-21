@@ -383,6 +383,7 @@ def build_pathahead_receiver_mesh(profile: CaseProfile, donor_state, *,
                 zz_top_frac=zz_top_frac, apply_damage_envelope=True, apply_zz=True,
                 annulus_sector_deg=imp.get("annulus_sector_deg"),
                 graded_h=bool(imp.get("graded_h", False)),
+                graded_h_inner_l0=float(imp.get("graded_h_inner_l0", 4.0)),
                 oriented_band=imp.get("oriented_band"),
             )
             geo0 = pag.element_geometry(nodes, quads, tris)

@@ -5,8 +5,8 @@
   "reference_peaks": {
     "normal_partial_kN": 0.7406,
     "normal_longq": "pending (disclose)",
-    "method_a_kN": null,
-    "method_a_note": "to be extracted from Case 4 Method A records"
+    "method_a_kN": 0.7259,
+    "method_a_note": "Case4 Method A peak 0.7259 kN provided by Muse 077; comparison recorded in campaign state"
   },
   "donor": {
     "job_id": "1430719.mmaster02",
@@ -150,7 +150,13 @@
       "exit_status": 0,
       "pbs_walltime": "01:02:53",
       "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case4_pa_c03r1_u006540_entryq/solve/PK_C4_PA_C03R1_U006540.inp",
-      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\A2_case4_baseline\\ev_c03r1\\ev_1430832"
+      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\A2_case4_baseline\\ev_c03r1\\ev_1430832",
+      "snap_exception_accepted": true,
+      "snap_exception_hold_rf2_pct": -8.5613,
+      "snap_exception_healing": "0/0",
+      "snap_exception_e_fr_pct": 17.6416,
+      "snap_exception_source": "Muse 077",
+      "snap_exception_note": "Documented snap exception accepted: healing 0/0, converged, E_fr rise disclosed, tip reached right boundary x=1.0."
     }
   ],
   "peak_vs_normal_partial_pct": -0.163,
@@ -168,5 +174,18 @@
     "tip_to_coarse_edge_mm": 0.0575,
     "gate_trigger_at_cutoff": false
   },
-  "severed_5pct_of_peak": false
+  "severed_5pct_of_peak": false,
+  "peak_vs_method_a_pct": 1.859,
+  "snap_exceptions": [
+    {
+      "cycle": 3,
+      "label": "A2_C03R1_case4_baseline",
+      "hold_rf2_pct": -8.5613,
+      "e_fr_pct": 17.6416,
+      "healing": "0/0",
+      "accepted": true,
+      "source": "Muse 077",
+      "disclose_in_thesis_table": true
+    }
+  ]
 }
