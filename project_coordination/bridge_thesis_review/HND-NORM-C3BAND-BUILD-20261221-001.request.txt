@@ -1,0 +1,84 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent scientific reviewer for the Pandey-Kumar normal-baseline
+resolution (METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, master OPEN).
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C3BAND-BUILD-20261221-001",
+  "correlation_id": "HND-NORM-C3BAND-BUILD-20261221-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Deck is built and mesh-verified but not datachecked. Severance is unproven; the RIKS step and the band-compliance distribution are the open numerical risks.",
+    "expected_numerical_result": "A clean datacheck and one authorised 168 h longq run, with a 36 h mediumq duplicate only if the longq cannot start; severance RF2<=5% of peak with topology.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "reviewed_commit": "af617c442b6e7e9cbab8aab29cd8521a7dc49a31",
+  "branch": "exp/normal-baselines-20261217",
+  "decision_requested": "APPROVE | REJECT | INSUFFICIENT_EVIDENCE",
+  "stage": "BUILD_AND_MESH_VERIFICATION",
+  "build": {
+    "case": 3,
+    "band": "y=38..79 full width, h_target 0.14, 4 mm graded transition",
+    "elements": 152876,
+    "nodes": 153674,
+    "quads": 152876,
+    "tris": 0,
+    "band_h_median": 0.13068731585508372,
+    "band_h_p99": 0.1674780698795436,
+    "band_fraction_le_l0_half": 0.8887971911535817,
+    "outside_h_median": 0.5577591118865911,
+    "deck_integrity": "PASS",
+    "datacheck": "NOT RUN",
+    "pbs_submitted": 0
+  },
+  "decks": [
+    {
+      "variant": "RIKS",
+      "path": "models/pandey_kumar_mode1/normal_baseline_20261217/case3_band_riks/PK_NORMAL_R3_CASE3_BAND_RIKS.inp",
+      "sha256": "1AA5BEE1434AA2980F60D53EB8FB88AD826BBF201941BD8324A63F072173006D",
+      "step1": "cosine ramp to u2=0.045 (abandoned benchmark block)",
+      "step2": "*STATIC, RIKS 1.0E-4, 1.0, 1.0E-14, 0.01 to u2=0.345606"
+    },
+    {
+      "variant": "MONOTONIC_STATIC",
+      "path": "models/pandey_kumar_mode1/normal_baseline_20261217/case3_band_riks/PK_NORMAL_R3_CASE3_BAND_STATIC.inp",
+      "sha256": "3407eaa60875476f6d08cfdecf15b31da0625daa73ac4034e526a5506e707268",
+      "step2": "*STATIC with the 1430273 controls and line search, same target"
+    }
+  ],
+  "uel": {
+    "sha256": "0f8649330769c1be515f52684cdd27e36ea668cb244dab68810298c7abb24e4a",
+    "formulation": "EXP_V5_R3 capacity-only"
+  },
+  "image_manifest": [
+    {
+      "repo_path": "figures/normal_baseline_r3/mesh_case3_band_riks_152876.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/af617c442b6e7e9cbab8aab29cd8521a7dc49a31/figures/normal_baseline_r3/mesh_case3_band_riks_152876.png",
+      "pdf_path": "figures/normal_baseline_r3/mesh_case3_band_riks_152876.pdf",
+      "url_verified": "HTTP 200",
+      "artifact_sha256_deck_build": "see BUILD_REPORT.json"
+    }
+  ],
+  "factual_corrections": [
+    "The severed Method A Case 3 run 1430273 used monotonic *STATIC with CONTROLS and LINE SEARCH=4 in both steps; it did not use RIKS.",
+    "RIKS is present in the abandoned 220,566-element whole-plate Case 3 benchmark; the RIKS parameters here come from that deck.",
+    "No 'Case 3 Fixed (146,747 el)' mesh exists in this repository; this build is 152,876 quads."
+  ],
+  "requested_decision": "Approve the band deck build and name the single next gate: guarded datacheck registration and once-only reservation, then 168 h longq first with 36 h mediumq fallback. Master goal stays OPEN.",
+  "constraints_acknowledged": [
+    "No PBS submitted in this stage.",
+    "No Case 3 benchmark revival beyond this deck; no coarsening.",
+    "Band compliance is disclosed, not rounded to 100%.",
+    "Handoff publication deferred while a foreign pending response occupies the bridge."
+  ]
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C3BAND-BUILD-20261221-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
