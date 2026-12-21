@@ -1,0 +1,79 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ADAPTINC-REFINER-SLITFIX-20261221-072",
+  "task_id": "METHOD_C_PATHAHEAD_5LANE_REFINER_FIX",
+  "title": "Case 1 C04 shared refiner conforming-check false-positive fix and local build evidence (commit-pinned)",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "commit_sha": "da5046ef58f5ee2b03afcbfd698c98dbb8605858",
+  "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free read-only subagents: none used",
+  "prior_review_reconciled": "B3 C02 handoff 070 APPROVE/CONTINUE; B2 C09 handoff 071 APPROVE/CONTINUE; A2 C03 attempt1 (1430818) REJECTED_GATE_BREACH recorded and C03R1 halved-advance retry submitted; A2/B2/B3 next cycles in progress.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_pathahead_shared_refiner_check_fix",
+    "numerical_uncertainty": "A1 C04 and B1 C04 local builds previously failed in verify_mesh_strictly_conforming with 3 and 1 T-junction vertices on degree-1 edges. Diagnostic showed every flagged vertex belongs to the opposite coincident zero-thickness slit flank (distinct node IDs, no shared element with the flagged deg-1 edge's endpoints); the mesh is conforming on each flank and pair-wise slit boundaries need not share discretization. The fix is check-only: skip collinear opposite-flank zero-thickness-slit vertices that share no element with either endpoint of the deg-1 edge; genuine shared-endpoint hanging vertices still fail the check. No mesh generation, transfer, UEL, physics, BC, or acceptance-gate change.",
+    "expected_numerical_result": "Approve corrected conforming check for A1 C04/B1 C04 submission and continuation of all 5 lanes to severance RF2<=5% peak.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "DFC9E5720A19985B5E5EFB0C80D8DC2915A0193EBFCF3B0AE1DC02707BEBD6BE",
+      "donor_step": "A1 C03 cutoff S2 inc16 u2=0.006575 (same fix verified locally for B1 C03 cutoff S1 inc9 u2=0.006766)",
+      "indicator_frame_range": "accepted C03 donor frames only; local C04 receiver mesh build; no C04 solver execution yet",
+      "held_out_later_solution": "none used for local C04 build; C04 not yet executed",
+      "uses_future_frames": false,
+      "remesh_time": 1.0,
+      "maximum_indicator_time": 1.0
+    }
+  },
+  "governance_status": {
+    "new_hpc_submissions": 0,
+    "active_cluster_jobs_own": 0,
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+    "master_goal_status": "OPEN"
+  },
+  "cycle_summary": {
+    "diagnostic_hits": "A1 C04: 3 hits on slit flank edges x=0.38-0.41 at y=0.5; flagged vertices 31597/31601/32837 belong to opposite flank elements; no shared element with flagged edges. B1 C04: 1 analogous hit.",
+    "fix_file": "results/validation/adaptive_increment_controller_v1/conforming_green_refiner.py",
+    "tests": "tests/unit/test_conforming_refiner_coincident_slit.py: 2 passed (opposite-flank pass; shared-endpoint genuine hanging vertex still rejected).",
+    "local_build_A1_C04": {
+      "pkg": "P1_case1_pa_c04_u007375_entryq",
+      "job_base": "PK_C1_PA_C04_U007375",
+      "u2_adv": 0.007375,
+      "elems": 41324,
+      "q4": 25946,
+      "t3": 15378,
+      "offline_single_pass_rf2_jump_pct": -0.524602,
+      "gate_transfer_trigger": false
+    },
+    "local_build_B1_C04": {
+      "pkg": "P1_case1_paimp_c04_u007566_entryq",
+      "job_base": "PK_C1_PAIMP_C04_U007566",
+      "u2_adv": 0.007566,
+      "elems": 33729,
+      "q4": 21537,
+      "t3": 12192,
+      "offline_single_pass_rf2_jump_pct": -0.526491,
+      "gate_transfer_trigger": false
+    },
+    "regression_scope": "Check-only change; prior C01-C03 outputs preserved bitwise; no change to refinement selection, mesh nodes/elements produced for any valid mesh, transfer, or physics."
+  },
+  "image_manifest": [],
+  "evidence_urls": {
+    "refiner_diff_commit": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/da5046ef58f5ee2b03afcbfd698c98dbb8605858",
+    "error_log_A1": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/da5046ef58f5ee2b03afcbfd698c98dbb8605858/results/validation/pathahead_lanes/A1/A1_C04_BUILD_REFINER_ERROR.log",
+    "postfix_build_A1": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/da5046ef58f5ee2b03afcbfd698c98dbb8605858/results/validation/pathahead_lanes/A1/A1_C04_BUILD_POSTFIX_OUT.log",
+    "postfix_build_B1": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/da5046ef58f5ee2b03afcbfd698c98dbb8605858/results/validation/pathahead_lanes/B1/B1_C04_BUILD_POSTFIX_OUT.log",
+    "regression_test": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/da5046ef58f5ee2b03afcbfd698c98dbb8605858/tests/unit/test_conforming_refiner_coincident_slit.py"
+  },
+  "requested_review": {
+    "decision_type_A_permission": "Request approval to use the corrected conforming check for A1 C04 and B1 C04 guarded DC+SOLVE submissions (same frozen UEL/physics/gates; no new scope).",
+    "decision_type_B_scientific_acceptance": "Review the check-only diff, regression tests, diagnostic topology evidence, and A1/B1 C04 local build results.",
+    "decision_type_C_overall_goal": "Master goal remains OPEN; all five lanes continue to severance.",
+    "question": "Please review commit-pinned fix at da5046ef58f5ee2b03afcbfd698c98dbb8605858. If APPROVE, reply with INDEPENDENT_STRUCTURED_REVIEW_V1 JSON (decision/action/review_summary/master_goal_status and next_operation research_contract with expected_numerical_result >=12 chars such as 'Severance RF2<=5% peak') authorizing A1 C04 and B1 C04 submission and continuation.",
+    "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free read-only subagents: none used"
+  }
+}
