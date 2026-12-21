@@ -1,0 +1,49 @@
+{
+  "case": "case2",
+  "out": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_broad_refined_donor_v21/PK_C2_BROAD_RFD_D0.inp",
+  "sha256": "6000A4B76A764015779FF659FADA0F0024763AFA1BC66367FC98E2ED093E5FBF",
+  "nodes": 15128,
+  "q4": 14473,
+  "t3": 867,
+  "nphys": 15340,
+  "band_elems": 9182,
+  "band_h_over_l0_max": 0.4862,
+  "band_h_over_l0_frac_le_0p5": 1.0,
+  "passes": [
+    {
+      "pass": 1,
+      "marked": 144,
+      "elems": 3660,
+      "nodes": 3685,
+      "q4": 3405,
+      "t3": 255
+    },
+    {
+      "pass": 2,
+      "marked": 584,
+      "elems": 6186,
+      "nodes": 6133,
+      "q4": 5729,
+      "t3": 457
+    },
+    {
+      "pass": 3,
+      "marked": 2113,
+      "elems": 15340,
+      "nodes": 15128,
+      "q4": 14473,
+      "t3": 867
+    }
+  ],
+  "band_halfwidth_l0": 6.0,
+  "load_target_mm": 0.0048,
+  "load_note": "prefix donor deck truncated at u2=0.004800 after causal max_d~0.30 trigger (u2~0.0044) to avoid post-peak static-snap nonconvergence; extended local run reached peak 0.538588 kN (-1.1% vs Normal 0.544716) before aborting in post-peak softening",
+  "band_definition": "damage/tip-derived broad path-ahead band: distance<=6*l0 to terminal-snapshot damage nodes (d>=0.50) + notch center; no predefined path coordinates",
+  "damage_band_provenance": {
+    "snapshot": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21/attempts/cycle32_att01_h0/mesh_damage_snapshot.json",
+    "snapshot_sha256": "855176F6B3730860B647B43C4BB5A0F6FCFB0882A1F357AF2E9C9223D5AEBA55",
+    "damage_threshold": 0.5,
+    "damage_node_points": 85,
+    "unique_points": 85
+  }
+}

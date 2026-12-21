@@ -163,8 +163,12 @@ class TestAutonomousDriverAbaqusOffline(unittest.TestCase):
         self.assertEqual(sel_last["cutoff_rule"], "last_frame")
 
     def _prepare_synthetic(self, case_id: str, *, d_peak: float, width: float, u2_hold: float,
-                           target_u2: float, advance: float):
-        cfg = core.load_case_config(case_id=case_id)
+                           target_u2: float, advance: float, cfg_name: str | None = None):
+        cfg = (
+            core.load_case_config(path=BASE_DIR / "autonomous_driver_configs" / cfg_name)
+            if cfg_name is not None
+            else core.load_case_config(case_id=case_id)
+        )
         st, meta, mesh, nphys = _synthetic_state_and_meta(
             cfg, d_peak=d_peak, width=width, u2_mm=u2_hold)
         backend = ab.AbaqusBackend(cfg)
@@ -226,8 +230,8 @@ class TestAutonomousDriverAbaqusOffline(unittest.TestCase):
             "*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=1000, EXTRAPOLATION=NO",
             "*CONTROLS, PARAMETERS=TIME INCREMENTATION\n20, 20, 25, 35, 30, 4, 50, 10",
             "*CONTROLS, PARAMETERS=LINE SEARCH\n0",
-            f"N_RP, 2, 2, {prep['u2_hold_mm']:.6f}",
-            f"N_RP, 2, 2, {prep['u2_target_mm']:.6f}",
+            f"N_RP, 2, 2, {prep['u2_hold_mm']:.12f}",
+            f"N_RP, 2, 2, {prep['u2_target_mm']:.12f}",
             "S, MISESERI, MISESAVG, EVOL, SDV",
             "*INITIAL CONDITIONS, TYPE=SOLUTION",
             "** Hanging *EQUATION terms: 0",
@@ -287,9 +291,20 @@ class TestAutonomousDriverAbaqusOffline(unittest.TestCase):
         self.assertLess(pm["receiver"]["elems"], 4000)
         self.assertGreater(pm["receiver"]["elems"], nphys)
 
+    def test_10_prepare_case2_refined_donor_cycle1_offline(self) -> None:
+        cfg, prep, mesh, nphys, out = self._prepare_synthetic(
+            "case2", d_peak=0.32, width=0.035, u2_hold=0.0044148808,
+            target_u2=0.0047148808, advance=0.0003, cfg_name="case2_v7.json")
+        self._assert_common_prepare(cfg, prep, out)
+        self.assertEqual(prep["prep_meta"]["refinement"]["strategy"], "ratio_cavity_base")
+        self.assertEqual(len(prep["prep_meta"]["hole_checks"]), 1)
+        self.assertTrue(prep["prep_meta"]["hole_checks"][0]["untouched"])
+        self.assertEqual(nphys, 3943)
+
     # ---- synthetic measurement wrapper test (tiny 2D grid; not physical)
     def _build_tiny_measure_fixture(self, adir: Path, job: str, *, heal: bool = False,
-                                    omit_node: int | None = None):
+                                    omit_node: int | None = None,
+                                    adv_scale: float | None = None):
         adir.mkdir(parents=True, exist_ok=True)
         # 2x2 quad grid on unit square
         coords = {
@@ -318,7 +333,7 @@ class TestAutonomousDriverAbaqusOffline(unittest.TestCase):
             ("hold", 1): {"u2": 0.005, "rf2": 0.990, "d": dfield(1.0)},
             ("hold", 2): {"u2": 0.005, "rf2": 0.980, "d": dfield(1.05)},
             ("adv", 1): {"u2": 0.006, "rf2": 0.800,
-                         "d": dfield(0.80 if heal else 1.10)},
+                         "d": dfield(adv_scale if adv_scale is not None else (0.80 if heal else 1.10))},
         }
         gps = {"hold1": 1.0, "hold2": 1.0, "adv": 1.0}
 
@@ -405,8 +420,20 @@ class TestAutonomousDriverAbaqusOffline(unittest.TestCase):
         self._build_tiny_measure_fixture(adir2, job, heal=True)
         m2 = ab.measure_attempt(adir2, job, adir2 / f"{job}.inp", cfg, donor)
         self.assertEqual(m2["d_healing_count"], 1)
-        self.assertLess(m2["min_dd"], -1.0e-8)
+        self.assertLess(m2["min_dd"], -1.0e-6)
         self.assertFalse(core.evaluate_gate(cfg2, m2, donor)["accepted"])
+        adir_tiny = self.tmp / "measure_synth_roundoff"
+        self._build_tiny_measure_fixture(
+            adir_tiny, job, heal=False, adv_scale=1.05 - (1.49e-8 / 0.15)
+        )
+        m_tiny = ab.measure_attempt(adir_tiny, job, adir_tiny / f"{job}.inp", cfg, donor)
+        self.assertLess(m_tiny["min_dd"], -1.0e-8)
+        self.assertGreater(m_tiny["min_dd"], -1.0e-6)
+        self.assertEqual(m_tiny["d_healing_count"], 0)
+        m_tiny["solver_status"] = "SOLVED"; m_tiny["exit_status"] = 0
+        m_tiny["sta_completed_successfully"] = True
+        gate_tiny = core.evaluate_gate(cfg2, m_tiny, donor)
+        self.assertFalse(any(r.startswith("DAMAGE_HEALING_COUNT_") for r in gate_tiny.get("reasons", [])))
 
         # Fully constrained node omitted from Abaqus NODE PRINT (e.g. N_PIN +
     # N_BOTTOM + BC-collar DOF3): measurement must default it to zero, not KeyError.

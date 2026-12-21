@@ -39,6 +39,7 @@ from scipy.spatial import cKDTree
 
 THIS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = THIS_DIR.parents[2]
+HEALING_COUNT_DD_MAX = -1.0e-6
 V2_DIR = REPO_ROOT / "results/validation/cross_benchmark_resolution_v2"
 for _p in (str(REPO_ROOT), str(THIS_DIR), str(V2_DIR)):
     if _p not in sys.path:
@@ -1432,7 +1433,7 @@ def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
                         min_dh_xy = [float(cx), float(cy)]
                     except Exception:
                         min_dh_xy = None
-                if dd < -1.0e-8:
+                if dd < HEALING_COUNT_DD_MAX:
                     heal_d += 1
                     if step_i == 1:
                         heal_d_step1 += 1
@@ -2288,6 +2289,7 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v12.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v13.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v14.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v15.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v8.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v9.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v10.json",
@@ -2305,6 +2307,7 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v5.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v6.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v7.json",
+        "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v8.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v1.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4.json",

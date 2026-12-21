@@ -143,23 +143,65 @@ def build_ratio_cavity_mesh(donor_state: aic.CommittedState, cav_eids: Set[int],
     for nid, xy in zip(all_nids[len(loop_nids):], interior_pts):
         nodes[nid] = xy
 
-    tri = Delaunay(np.asarray(all_pts, dtype=float))
+    # Delaunay over a non-convex cavity polygon can omit boundary edges (concave corners),
+    # leaving unmatched degree-1 edges on kept elements. Use a constrained boundary-respecting
+    # triangulation instead: ear-clip the simple polygon, then insert each interior lattice point
+    # by triangle splitting so every original cavity boundary edge remains present.
+    def _cross2(a: Tuple[float, float], b: Tuple[float, float], c: Tuple[float, float]) -> float:
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    def _in_triangle(p: Tuple[float, float], a: Tuple[float, float], b: Tuple[float, float],
+                     c: Tuple[float, float], eps: float = 1.0e-12) -> bool:
+        d1 = _cross2(a, b, p); d2 = _cross2(b, c, p); d3 = _cross2(c, a, p)
+        return d1 >= -eps and d2 >= -eps and d3 >= -eps
+
+    order = list(range(len(poly)))
+    if sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1]
+           for i in range(len(poly))) < 0.0:
+        order.reverse()
+    ear_tris: List[Tuple[int, int, int]] = []
+    while len(order) > 3:
+        found = None
+        m = len(order)
+        for k in range(m):
+            i0, i1, i2 = order[k - 1], order[k], order[(k + 1) % m]
+            a, b, c = poly[i0], poly[i1], poly[i2]
+            if _cross2(a, b, c) <= 1.0e-14:
+                continue
+            if any(_in_triangle(poly[j], a, b, c) for j in order if j not in (i0, i1, i2)):
+                continue
+            found = (k, i0, i1, i2)
+            break
+        if found is None:
+            raise RuntimeError("ratio cavity boundary cannot be ear-clipped (non-simple polygon)")
+        k, i0, i1, i2 = found
+        ear_tris.append((i0, i1, i2))
+        del order[k]
+    if len(order) == 3:
+        ear_tris.append((order[0], order[1], order[2]))
+
     cav_tris_local: List[List[int]] = []
-    for simp in tri.simplices:
-        ia, ib, ic = int(simp[0]), int(simp[1]), int(simp[2])
-        p0, p1, p2 = all_pts[ia], all_pts[ib], all_pts[ic]
-        cx = (p0[0] + p1[0] + p2[0]) / 3.0
-        cy = (p0[1] + p1[1] + p2[1]) / 3.0
-        if not _point_in_poly(cx, cy, poly):
-            continue
-        na, nb, nc = all_nids[ia], all_nids[ib], all_nids[ic]
-        area2 = (p1[0] - p0[0]) * (p2[1] - p0[1]) - (p2[0] - p0[0]) * (p1[1] - p0[1])
-        if area2 < 0.0:
+    for i0, i1, i2 in ear_tris:
+        na, nb, nc = loop_nids[i0], loop_nids[i1], loop_nids[i2]
+        p0, p1, p2 = nodes[na], nodes[nb], nodes[nc]
+        if _cross2(p0, p1, p2) < 0.0:
             nb, nc = nc, nb
         cav_tris_local.append([na, nb, nc])
 
-    # Check if any Delaunay chord on boundary differs from exact boundary edge; if edge swap occurs (nonconvex!),
-    # filter using constrained midpoint check (poly is convex/star-shaped around tip except notch mouth -> verified below).
+    for nid, (px, py) in zip(all_nids[len(loop_nids):], interior_pts):
+        if not _point_in_poly(px, py, poly):
+            continue
+        split_i = None
+        for ti, (a, b, c) in enumerate(cav_tris_local):
+            pa, pb, pc = nodes[a], nodes[b], nodes[c]
+            if _cross2(pa, pb, (px, py)) > 1.0e-14 and _cross2(pb, pc, (px, py)) > 1.0e-14 and _cross2(pc, pa, (px, py)) > 1.0e-14:
+                split_i = ti
+                break
+        if split_i is None:
+            continue
+        a, b, c = cav_tris_local[split_i]
+        cav_tris_local[split_i:split_i + 1] = [[a, b, nid], [b, c, nid], [c, a, nid]]
+
     # Lloyd/Laplacian smooth ONLY interior vertices 4 passes preserving CCW area > 0
     int_nid_set = set(all_nids[len(loop_nids):])
     int_nbrs: Dict[int, Set[int]] = defaultdict(set)

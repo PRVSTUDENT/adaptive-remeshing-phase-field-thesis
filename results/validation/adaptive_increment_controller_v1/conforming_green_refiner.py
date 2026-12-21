@@ -117,7 +117,7 @@ def repair_distorted_elements(
     for n, (x, y) in nodes.items():
         if abs(x - x0b) <= 1e-9 or abs(x - x1b) <= 1e-9 or abs(y - y0b) <= 1e-9 or abs(y - y1b) <= 1e-9:
             fixed.add(n)
-        if abs(y - slit_y) <= 1e-6 and x <= slit_a0 + 2e-3:
+        if abs(y - slit_y) <= 2e-3 and x <= slit_a0 + 2e-3:
             fixed.add(n)
         for c in circles:
             if abs(_math.hypot(x - c["cx"], y - c["cy"]) - c["r"]) <= 5e-5:
@@ -244,11 +244,14 @@ def verify_mesh_strictly_conforming(
 ) -> Dict[str, Any]:
     """Fail-closed topological check: 0 hanging nodes, 0 non-manifold edges, all J>0."""
     edge_to_elems: Dict[Tuple[int, int], List[int]] = defaultdict(list)
+    node_elems: Dict[int, Set[int]] = defaultdict(set)
     all_e: Dict[int, List[int]] = {}
     min_q4_jac = float("inf")
     min_t3_area = float("inf")
     for eid, c in quads.items():
         all_e[eid] = c
+        for n in c:
+            node_elems[n].add(eid)
         j = _min_jac(nodes, c)
         min_q4_jac = min(min_q4_jac, j)
         if j <= 0.0:
@@ -257,6 +260,8 @@ def verify_mesh_strictly_conforming(
             edge_to_elems[_ek(c[i], c[(i + 1) % 4])].append(eid)
     for eid, c in tris.items():
         all_e[eid] = c
+        for n in c:
+            node_elems[n].add(eid)
         a = _signed_area([nodes[n] for n in c])
         min_t3_area = min(min_t3_area, a)
         if a <= 0.0:
@@ -283,6 +288,13 @@ def verify_mesh_strictly_conforming(
         minx, maxx = (x1, x2) if x1 < x2 else (x2, x1)
         miny, maxy = (y1, y2) if y1 < y2 else (y2, y1)
         pad = 1.0e-8 * max(1.0, lx)
+        edge_on_zero_thickness_slit = (
+            slit_thickness <= 1.0e-12
+            and abs(y1 - slit_y) <= 2.0e-3
+            and abs(y2 - slit_y) <= 2.0e-3
+            and max(x1, x2) <= slit_a0 + 1.0e-4
+        )
+        edge_end_elems = node_elems[ea] | node_elems[eb]
         for nid in verts:
             if nid == ea or nid == eb:
                 continue
@@ -293,6 +305,13 @@ def verify_mesh_strictly_conforming(
             if cross <= 1.0e-9 * lx:
                 t = ((px - x1) * dx + (py - y1) * dy) / l2
                 if 1.0e-4 < t < 1.0 - 1.0e-4:
+                    if (
+                        edge_on_zero_thickness_slit
+                        and abs(py - slit_y) <= 2.0e-3
+                        and px <= slit_a0 + 1.0e-4
+                        and not (node_elems[nid] & edge_end_elems)
+                    ):
+                        continue
                     tjunc += 1
     if tjunc > 0:
         raise ValueError(f"Conforming check: {tjunc} T-junction vertices on degree-1 edges")
