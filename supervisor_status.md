@@ -1,35 +1,29 @@
-# SUPERVISOR STATUS — 2026-12-21 12:10 CET
+# SUPERVISOR STATUS — 2026-12-21 15:35 CET
 
-- Branch: `exp/method-c-adaptive-increment-controller-v1-r3`; master goal **OPEN** (no lane severed yet).
-- Latest commits before this file: `82b6cbeb7` (077–081 approvals, extent engine hook, Method A records), `c52f5b1d7` (A1/B1 C06L5 prebuild); final status commit follows.
-- Models: Command Code coordinator/sole writer; free subagents `stealth/crux-alpha:free`, `stealth/glyph-cluster:free`, `reflection/beam-contributor:free`; Muse / muse-ember-1.1 via PAD bridge.
+- Branch `exp/method-c-adaptive-increment-controller-v1-r3`; master goal **OPEN** (no lane severed yet). Latest commit `21623a80c` (+ next commit).
+- **PBS scheduler outage since ~14:04 CET**: SSH login nodes work, `qstat` returns `Connection refused` / `mmaster errno=15010`. Running compute jobs were unaffected and completed; we harvested completed solves via explicit outage provenance (exit from attempt `_exec_record.json` returncode=0 + `.sta` completion; walltime from exec_record wall_s; cput null; no fabricated qstat fields). Muse accepted qstat-less harvest provenance (089/090). We retry qstat with backoff and will submit approved next cycles immediately on recovery; no PBS IDs are re-used.
 
-## Bridge reconciliation and reviews
-- 076 pending malformed ready file (raw inner JSON, SHA `7FA0F6B2195B9273F60924E6A490E93BCB6FEDEEA93C9A4E139630F76D25D989`) verified as our B3 C03 response and consumed to `bridge_response.ready.consumed-20261221_111658_reconciled_HND-C22R-ADAPTINC-B3-C03-20261221-076_malformed_inner`; record `...076.CONSUMED_RECONCILIATION.json`.
-- Published/approved sequentially: 077 A2 C03R1 snap accepted, 078 B2 C11, 079 B3 C04, 080 B1 C05, 081 A1 C05, 082 enlarged path-ahead extent (optional graded_h_inner_l0/default 4.0 preserved; A1 lookahead_l0=5.0, B1 lookahead+graded inner=5.0; gates unchanged; 4 regression tests pass).
-- Method A comparisons recorded in campaign states: A1 peak 0.905956 vs 0.818335 = +10.707%; B1 0.795250 vs 0.818335 = -2.821%; A2 0.739393 vs 0.725900 = +1.859%; B3 0.741213 vs 0.725900 = +2.109%. A2/B3 snap exceptions recorded (C03/C03R1).
+## Reviews 077–093 (all APPROVE/CONTINUE)
+077 A2 C03R1 snap accepted; 078 B2 C11; 079 B3 C04; 080 B1 C05 (extent flag); 081 A1 C05; 082 extended extent lookahead 5/graded inner 5; 083 B2 C12; 084 A2 C04; 085 B1 C06 (extent L7/graded 6); 086 B3 C05 major snap accepted; 087 A1 C06; 088 B2 C13; 089 A2 C05 clean + outage provenance; 090 B1 C07 clean; 091 A1 C07 marginal snap accepted (-5.1998%, heal 0/0, E_fr +9.52%); 092 B3 C06 major snap accepted BUT donor flaw (C05 pre-snap cutoff S1 inc2 repeated snap) → post-snap donor rule all lanes; 093 B2 C14 accepted (healing roundoff; gate dd<-1e-6 implemented + tests); C14R1 CANCELED do-not-submit.
 
-## Active cluster jobs (qstat 12:08 CET, all five lanes running)
-| PBS ID | Job | Lane | State/Elap | Notes |
-|---|---|---|---|---|
-| 1430863.mmaster02 | PK_C4_PA_C04_U006790_EQ | A2 C04 | R 16m | DC 1430862 PASS/sealed; 80,400 el; post-snap smaller advance u2 0.00654->0.00679 |
-| 1430864.mmaster02 | PK_C4_PAIMP_C05_U007290_EQ | B3 C05 | R 16m | DC 1430861 PASS/sealed; 71,363 el; u2 0.00704->0.00729; offline RF2 jump -3.55% noted |
-| 1430867.mmaster02 | PK_C2_PAIMP_C12_U008104_EQ | B2 C12 | R 4m | DC 1430860 PASS/sealed; first SOLVE submit hit transient notification preflight (no PBS), resumed SOLVE 1430867; 25,067 el; u2 0.005604->0.008104 |
-| 1430868.mmaster02 | PK_C1_PAIMP_C06L5_U009500_EQ | B1 C06L5 | R 0m | DC 143084? (log) PASS/sealed; 37,156 el; enlarged extent lookahead_l0=5.0, graded_h_inner_l0=5.0; u2 0.006791->0.0095 |
-| 1430869.mmaster02 | PK_C1_PA_C06L5_U008663_EQ | A1 C06L5 | R 0m | DC PASS/sealed; 48,572 el; baseline+enlarged extent lookahead_l0=5.0; u2 0.006804->0.008663 |
-| 1430588.mmaster02 | PK_NORM_R3_CASE4_LONGQ_EQ | Agent-3 C4 Normal | R longq ~11h33m | pending Case4 Normal peak |
-| 1430835 | PK_AUTODRV | Agent-2 | Q mediumq | external |
+## Completed cycle results (last accepted/recorded)
+- A1 C07L7 1430879: 53,848 el, hold RF2 -5.1998% (marginal snap accepted), heal 0/0, E_fr +9.52%, cutoff S2 inc12 u2=0.008086875, terminal RF2 0.34571 (38.16% peak); peak 0.905956 (+14.211% Normal/+10.707% Method A).
+- A2 C05A8 1430874: 84,313 el, hold -0.4169%, heal 0/0, cutoff S2 inc33 u2=0.007615 tip moved left boundary, terminal RF2 0.12734 (17.22% peak); peak 0.739393.
+- B1 C07L7 1430878: 39,392 el, hold -2.7166%, heal 0/0, cutoff S2 inc4 u2=0.0070228125, terminal RF2 0.56770; peak 0.795250 (+0.254% Normal/-2.821% Method A).
+- B2 C14L7 1430902: 27,923 el, hold -2.1706%, heal min_dd=-2.98e-8 roundoff (effective 0/0; gate dd<-1e-6), E_fr +12.807%, cutoff S2 inc9 u2=0.0062972812; peak 0.595787 (+9.376% Normal); C14R1 canceled.
+- B3 C06 1430881: 73,301 el, hold -29.8115% major snap accepted, heal 0/0, E_fr +6.2174%, repeated S1 inc2 snap due pre-snap donor; cutoff S1 inc2 u2=0.00704, terminal RF2 0.105107 (14.18% peak); peak 0.741213.
 
-Consumed/do-not-resubmit PBS IDs include all through 1430862 (DCs 1430860/61/62 and earlier); SOLVE IDs above are active and must not be resubmitted. Drivers will auto-harvest into per-lane ev dirs; check `run_*.log` for `OK ... ev=...` then finalize/commit/figures/handoff per cycle.
+## Offline-prebuilt next cycles (all approved via reviews above; waiting PBS qstat recovery)
+- B2 C15L7 `P1_case2_paimp_c15l7_u010104_entryq` (29,071 el, offline -0.83%, u2 0.010104, from C14 cutoff S2 inc9) — registered VALIDATED_OK.
+- B3 C07 `P1_case4_paimp_c07_u008665_entryq` (76,267 el, offline -1.31%, u2 0.008665, POST-SNAP donor C06 terminal S2 inc50) — registered VALIDATED_OK.
+- A2 C06 `P1_case4_pa_c06_u009540_entryq` (89,621 el, offline -2.67%, u2 0.00954, POST-SNAP donor C05 terminal S2 inc50) — registered VALIDATED_OK.
+- B1 C08L7 `P1_case1_paimp_c08l7_u011500_entryq` (40,979 el, u2 0.0115, from C07 cutoff S2 inc4) — build offline running, registration pending.
+- A1 C08L7 `P1_case1_pa_c08l7_u011500_entryq` (59,614 el, u2 0.0115, from C07 cutoff S2 inc12) — build offline running, registration pending.
 
-## Per-lane baseline state at checkpoint
-- A1: C05 finalized 44,371 el hold -2.65%, heal 0/0, cutoff S2 inc9 u2=0.006803625, terminal RF2 0.5804, peak 0.905956; C06L5 running 1430869.
-- A2: C03R1 accepted snap exception (hold -8.5613%, heal 0/0, E_fr +17.64%, tip x=1.0, RF2 0.26977=36.5% peak); C04 running 1430863 (80,400 el).
-- B1: C05 35,495 el hold -2.71%, heal 0/0, cutoff S1 inc1 u2=0.006791, terminal RF2 0.6218, tip x=0.713; C06L5 running 1430868.
-- B2: C11 24,415 el hold -1.64%, heal 0/0, cutoff S1 inc7 u2=0.005604, peak 0.583179 (+7.061% Normal, -4.13% Method A), terminal RF2 0.5211; C12 running 1430867.
-- B3: C04 69,031 el hold -0.79%, heal 0/0, cutoff S2 inc50 u2=0.00704, RF2 0.23055=31.1% peak; C05 running 1430864.
+## Snap exceptions to disclose in thesis table
+A1 C07 marginal snap (-5.1998%, E_el -5.1592%, E_fr +9.5227%, heal 0/0); A2 C03R1 snap (-8.5613%, E_fr +17.6416%, heal 0/0); B3 C03 (-8.7383%, E_fr +18.1901%), B3 C05 major (-32.0514%, E_el -31.3542%, E_fr +7.7583%, energy imbalance disclosed, do not claim gate pass), B3 C06 major (-29.8115%, E_el -28.5662%, E_fr +6.2174%, repeated due pre-snap donor, post-snap donor rule applied). B2 C14 original healing_d=1 reclassified accepted under Muse 093 epsilon; preserve original metrics + reclassification record.
 
 ## Next actions
-1. Harvest/finalize each active solve when done; audit metrics+figures; commit images; publish next handoff (083+); wait Muse review before next cycle of that lane.
-2. Continue all lanes to severance RF2 <=5% peak; prebuild next packages locally while solves run; check qstat before every submission and never reuse consumed PBS IDs.
-3. Disclose snap exceptions and wasted cycles (B1 C05 inc1 trigger; A1/B1 extent change) in A/B accounting; keep master OPEN until all 5 sever and Muse confirms.
+1. Retry qstat (backoff); when scheduler returns, launch all five prepared drivers immediately (baseline priority irrelevant if capacity ample; verify no duplicates/consumed IDs).
+2. Continue cycle-by-cycle reviews/figures/handoffs to severance RF2<=5% peak; prebuild offline while scheduler unavailable.
+3. Use free subagents read-only for audits/qstat/image checks; coordinator sole writer/verifier.
