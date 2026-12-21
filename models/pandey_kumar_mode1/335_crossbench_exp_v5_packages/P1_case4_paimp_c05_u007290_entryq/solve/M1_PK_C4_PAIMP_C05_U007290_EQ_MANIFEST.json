@@ -1,0 +1,204 @@
+{
+  "adapter": "mode1-exp-v5-g0-patch-v1",
+  "batch_name": "M1_PK_C4_PAIMP_C05_U007290_EQ",
+  "scientific_scope": "MODE1",
+  "technical_stage": "C1-2",
+  "campaign_id": "CB_R2_P1_C4_PAIMP_C05",
+  "operation_id": "CB_R2_P1_C4_PAIMP_C05_SOLVE",
+  "g0_qualification_contract": "PK_C4_PAIMP_C05_U007290_EQ_EXACT_BINDING_V1",
+  "stage": 2,
+  "stage_kind": "NONMATCHING_TRANSFER_SOLVE",
+  "stage_job_name": "PK_C4_PAIMP_C05_U007290_EQ",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_case4_paimp_c05_u007290_entryq_solve",
+  "controller_entrypoint": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P1_case4_paimp_c05_u007290_entryq\\solve\\M1_PK_C4_PAIMP_C05_U007290_EQ_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "purpose": "METHOD_C_PATH_AHEAD lane B3 (case4) Cycle C05: donor 1430840.mmaster02 S2 Inc50 (u2=0.0070400 mm, max_d=1.0000); conforming Q4+T3 path-ahead receiver 71363 el (34035 Q4 + 37328 T3, 0 ties, h_target=0.0032 mm); Step-1 NOLS hold at 0.0070400 mm (LINE SEARCH=0 disclosed, controls 60, 60, 70, 80, 75, 4, 100, 10), Step-2 NOLS advance du2=+0.000250 -> u2_adv=0.007290 mm (50 inc, dt=0.020000, EXTRAPOLATION=NO); hard path-ahead gate evaluated every increment.",
+  "acceptance": "Stage-2 SOLVE Exit 0 + ANALYSIS COMPLETE + fail-closed parser/IMIX8/coupled equilibrium/bounds/irreversibility PASS",
+  "acceptance_criteria": [
+    "Stage-2 SOLVE Exit 0 + ANALYSIS COMPLETE + fail-closed parser/IMIX8/coupled equilibrium/bounds/irreversibility PASS"
+  ],
+  "max_submissions": 1,
+  "automatic_retry": false,
+  "uel_source": "models/pandey_kumar_mode1/334_crossbench_committed_obstacle_v1/f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_content_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "launched_deck_sha256": "151B8BD3E7DCA8833A6694E20A292876E7394495579FC32F82599635CBBBDE47",
+  "canonical_mesh_sha256": "351C8C26598F0BB5DB2BB6C55F80A3C2A9E51BAE48B2940715589DEF26F2610B",
+  "nphys": 71363,
+  "nnode": 53554,
+  "schema": "A6CBSTATE_v3",
+  "marker_bytes": 4,
+  "attempt_id": "pk_c4_paimp_c05_u007290_eq-0001",
+  "auth_id": "PK_C4_PAIMP_C05_U007290_EQ-AUTH-0001",
+  "reservation_id": "RES-PK_C4_PAIMP_C05_U007290_EQ-0001",
+  "deck_stats": {
+    "n_nodes": 53554,
+    "n_quads": 34035,
+    "n_tris": 37328,
+    "n_phys": 71363,
+    "n_bottom": 51,
+    "n_top": 51,
+    "pin_node": 114,
+    "rp_node": 999999,
+    "n_hanging_equations": 0,
+    "conforming_red_green": true,
+    "green_q4_split_count": 199,
+    "green_t3_split_count": 2133,
+    "inp_sha256": "151b8bd3e7dca8833a6694e20a292876e7394495579fc32f82599635cbbbde47",
+    "restart_read": false
+  },
+  "contract_summary": {
+    "mode": "FRESH",
+    "nnode": 53554,
+    "nphys": 71363,
+    "mesh_sha256": "351C8C26598F0BB5DB2BB6C55F80A3C2A9E51BAE48B2940715589DEF26F2610B",
+    "d_lb_digest": "0E0CDAA8A0EF4DBB",
+    "conn_digest": "AF79026C362CBE66",
+    "d_lb_max": 1.0,
+    "d_lb_min": 0.0,
+    "contract_files": {
+      "cb_exec_mode_v3.txt": "45a7ce3572a51bfb607b9bd0075f0e688694aa6a436c55636988e724f6005cb2",
+      "cb_exec_mode_v3.sha256": "3fc89db7a8e2a29a24f65b50ae827a10f59f986cfe9832430b117e5c78d8c3cf",
+      "cb_attempt_auth_v1.txt": "131b1bbb9020ea380e7fc88e6cfbe8b7fea1f376d0b77acb4f03ab9abad0f5cf",
+      "cb_attempt_auth_v1.sha256": "cb0c751d78c630c3f90340df714ae8d32bb68654082430b82523ad4f750868c3",
+      "cb_obstacle_v1.txt": "bedc0b2775814459030fa560d7f84c1079f33b66ec34cd0b6eb089e1f5174885",
+      "cb_obstacle_v1.sha256": "c1aeac04e0f3bb8a06b80e1d8e80e38ba6ae3a0f441bf45ce6c88bba27c628f5"
+    }
+  },
+  "files": {
+    "PK_C4_PAIMP_C05_U007290.inp": "151b8bd3e7dca8833a6694e20a292876e7394495579fc32f82599635cbbbde47",
+    "f42_mixed_uel_committed_obstacle_exp_v5_r2.for": "3dce168bb5658db6d8a2a150dd84772459b91e7ff4abb806834942fd24cf8e35",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_PK_C4_PAIMP_C05_U007290_EQ.pbs": "d933f41b390107da3ab4e39682d0276470c41ae74377bfea8f7a56e589b57399",
+    "cb_exec_mode_v3.txt": "45a7ce3572a51bfb607b9bd0075f0e688694aa6a436c55636988e724f6005cb2",
+    "cb_exec_mode_v3.sha256": "3fc89db7a8e2a29a24f65b50ae827a10f59f986cfe9832430b117e5c78d8c3cf",
+    "cb_attempt_auth_v1.txt": "131b1bbb9020ea380e7fc88e6cfbe8b7fea1f376d0b77acb4f03ab9abad0f5cf",
+    "cb_attempt_auth_v1.sha256": "cb0c751d78c630c3f90340df714ae8d32bb68654082430b82523ad4f750868c3",
+    "cb_obstacle_v1.txt": "bedc0b2775814459030fa560d7f84c1079f33b66ec34cd0b6eb089e1f5174885",
+    "cb_obstacle_v1.sha256": "c1aeac04e0f3bb8a06b80e1d8e80e38ba6ae3a0f441bf45ce6c88bba27c628f5"
+  },
+  "jobs": [
+    {
+      "id": "PK_C4_PAIMP_C05_U007290_EQ",
+      "job_kind": "SOLVE",
+      "execution_mode": "SOLVE",
+      "datacheck": "PK_C4_PAIMP_C05_U007290_EQ_DC.dat",
+      "input": "PK_C4_PAIMP_C05_U007290.inp",
+      "user_subroutine": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+      "pbs": "submit_PK_C4_PAIMP_C05_U007290_EQ.pbs",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_case4_paimp_c05_u007290_entryq_solve/submit_PK_C4_PAIMP_C05_U007290_EQ.pbs\"",
+      "command_sha256": "65b3227ef88a77eb313b29bdf177b9285beb4fdac0c5584dd6f692c0a801c7b4",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 4,
+      "queue": "entryq",
+      "execution": "single-rank serial",
+      "mpi": false,
+      "smp": false,
+      "depends_on": [],
+      "max_submissions": 1,
+      "purpose": "METHOD_C_PATH_AHEAD lane B3 (case4) Cycle C05: donor 1430840.mmaster02 S2 Inc50 (u2=0.0070400 mm, max_d=1.0000); conforming Q4+T3 path-ahead receiver 71363 el (34035 Q4 + 37328 T3, 0 ties, h_target=0.0032 mm); Step-1 NOLS hold at 0.0070400 mm (LINE SEARCH=0 disclosed, controls 60, 60, 70, 80, 75, 4, 100, 10), Step-2 NOLS advance du2=+0.000250 -> u2_adv=0.007290 mm (50 inc, dt=0.020000, EXTRAPOLATION=NO); hard path-ahead gate evaluated every increment."
+    }
+  ],
+  "queue_reroute_note": "Offline Stage-2 SOLVE queue-variant targeting entryq->shortq; deferred until Stage-1 _EQ_DC pass and bridge review APPROVE.",
+  "execution_authorization_status": "NON_EXECUTABLE_OFFLINE_EXP_V5_R2_STAGE2_SOLVE_PENDING_DC_PASS",
+  "remediation_note": "METHOD_C_PATH_AHEAD lane B3 (case4) Cycle C05: donor 1430840.mmaster02 S2 Inc50 (u2=0.0070400 mm, max_d=1.0000); conforming Q4+T3 path-ahead receiver 71363 el (34035 Q4 + 37328 T3, 0 ties, h_target=0.0032 mm); Step-1 NOLS hold at 0.0070400 mm (LINE SEARCH=0 disclosed, controls 60, 60, 70, 80, 75, 4, 100, 10), Step-2 NOLS advance du2=+0.000250 -> u2_adv=0.007290 mm (50 inc, dt=0.020000, EXTRAPOLATION=NO); hard path-ahead gate evaluated every increment.",
+  "predecessor_dc_job_id": "PK_C4_PAIMP_C05_U007290_EQ_DC",
+  "predecessor_dc_manifest_sha256": "20b67b22bb72495f3e4a05dd6370151222b9e81a538a9a83cd360a1e4c16763b",
+  "hold_equilibration_design": {
+    "u2_hold_mm": 0.00695,
+    "u2_knee_mm": 0.005,
+    "dt_step": 0.002,
+    "t_hold_start": 0.9,
+    "hold_increments": 50,
+    "dat_n_phys_freq": 1,
+    "step1_only": true,
+    "expected_max_d_offline": 0.58602,
+    "expected_rf2_kN_offline": 0.711614,
+    "calibration_note": "Calibrated offline via RealStaggeredCase1Backend: u2_hold=0.006950 mm converges in 16 staggered iters (max_d=0.58602 in [0.50,0.99), RF2=0.711614 kN pre-peak, mech=3.00e-15 kN, kkt=6.87e-9 kN*mm). Step-1 only ramp (0->0.0050->0.006950) + 50-inc constant-u2 hold (t=0.90..1.00, dt=0.002) + N_PHYS FREQ=1."
+  },
+  "exp_v5_r2_design": {
+    "base_uel": "f42_mixed_uel_committed_obstacle_exp_v5_r1.for",
+    "base_uel_sha256": "40D3803C6EC6A7757B567A3A3466EEFDAD4832B59EAB67077128242271FFC120",
+    "new_uel": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+    "new_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+    "new_uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+    "frozen_uel_preserved_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "regime_b_transition": "C1 quadratic-linear penalty onset on 0 < C_V < EPS_REG with EPS_REG=1.0D-7 and consistent tangent DP_V/DP_U",
+    "source_deck": "PK_C2_C00_EXP5R1_DONOR_V3.inp",
+    "source_deck_sha256": "544D15624794B4823EFD41E6ABE81D50ACF1DCEC7CC6545B700D5F3487DB80F9"
+  },
+  "transfer_provenance": {
+    "donor_job": "1430840.mmaster02",
+    "donor_step": 2,
+    "donor_inc": 50,
+    "donor_t": 1.0,
+    "donor_u2_mm": 0.00704,
+    "step2_target_u2_mm": 0.00729,
+    "step2_mode": "MONOTONIC_STATIC_DT_0.02_LINE_SEARCH_4",
+    "conforming_check": {
+      "conforming_q4_t3": true,
+      "hanging_ties": 0,
+      "t_junctions": 0,
+      "unexpected_interior_deg1": 0,
+      "min_q4_jacobian": 2.036584709422143e-08,
+      "min_t3_area": 5.009761017138459e-08,
+      "n_nodes": 53554,
+      "n_quads": 34035,
+      "n_tris": 37328
+    },
+    "hole_checks": [
+      {
+        "cx": 0.6500000059999551,
+        "cy": 0.3500000079023086,
+        "r": 0.05000000451363525,
+        "min_node_r_mm": 0.04999998199995708,
+        "hole_interior_untouched": true
+      },
+      {
+        "cx": 0.15000000052836937,
+        "cy": 0.39999999964303024,
+        "r": 0.10000000004967906,
+        "min_node_r_mm": 0.09999999003503243,
+        "hole_interior_untouched": true
+      },
+      {
+        "cx": 0.5000000060572583,
+        "cy": 0.5499999993406052,
+        "r": 0.10000000337510519,
+        "min_node_r_mm": 0.09999997097121377,
+        "hole_interior_untouched": true
+      },
+      {
+        "cx": 0.8499999993916078,
+        "cy": 0.5000000031043967,
+        "r": 0.09999999938136657,
+        "min_node_r_mm": 0.09999997358160781,
+        "hole_interior_untouched": true
+      },
+      {
+        "cx": 0.2999999970000129,
+        "cy": 0.5999999940000634,
+        "r": 0.05000000594843253,
+        "min_node_r_mm": 0.04999998199993885,
+        "hole_interior_untouched": true
+      },
+      {
+        "cx": 0.7000000009281808,
+        "cy": 0.5999999939999275,
+        "r": 0.050000007289635606,
+        "min_node_r_mm": 0.04999998199992917,
+        "hole_interior_untouched": true
+      },
+      {
+        "cx": 0.3999999920983824,
+        "cy": 0.35000000790161767,
+        "r": 0.04999999740247415,
+        "min_node_r_mm": 0.04999998647646739,
+        "hole_interior_untouched": true
+      }
+    ],
+    "gap_tg_06_posm_gps_lifted": 3779
+  }
+}
