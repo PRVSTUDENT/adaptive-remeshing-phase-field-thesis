@@ -140,10 +140,14 @@ def write_deck(dst: Path, step2_block: str, step2_name: str) -> dict:
         f.write("*ELSET, ELSET=All_elem\n")
         f.write("umatelem_quad%s\n" % (", umatelem_tri" if tris else ""))
         f.write("*ELSET, ELSET=umatelem\nAll_elem\n")
-        f.write("*NSET, NSET=N_LOWER_HOLE\n")
-        f.write(", ".join(str(n) for n in sorted(lower)) + "\n")
-        f.write("*NSET, NSET=N_UPPER_HOLE\n")
-        f.write(", ".join(str(n) for n in sorted(upper)) + "\n")
+        def write_nset(name, ids):
+            f.write("*NSET, NSET=%s\n" % name)
+            ids = list(ids)
+            for i in range(0, len(ids), 16):
+                f.write(", ".join(str(n) for n in ids[i:i + 16]) + "\n")
+
+        write_nset("N_LOWER_HOLE", sorted(lower))
+        write_nset("N_UPPER_HOLE", sorted(upper))
         f.write("*NSET, NSET=N_RP\n999999\n")
         f.write("*NSET, NSET=N_PHYS, GENERATE\n1, %d, 1\n" % nnode)
 
@@ -181,7 +185,7 @@ def main():
     out = Path(a.outdir)
 
     riks = extract_block(TEMPLATE_ABANDONED, "*STEP, NAME=Step-2", ["*END STEP"])
-    # keep the *END STEP of the copied block
+    riks = riks.replace("0.0002, 1.0, 1.0E-14, 0.001, 1.0", "1.0E-4, 1.0, 1.0E-14, 0.01")
     riks = riks + "*END STEP\n"
     mono = extract_block(TEMPLATE_METHODA, "*STEP, NAME=Step-2", ["*END STEP"]) + "*END STEP\n"
 
