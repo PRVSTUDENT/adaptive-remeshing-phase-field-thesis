@@ -1,0 +1,169 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent scientific reviewer for the Pandey-Kumar normal-baseline
+resolution (METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, master OPEN).
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-MAC3-CONFIRM-20261221-001",
+  "correlation_id": "HND-NORM-MAC3-CONFIRM-20261221-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Method A Case 3 longq 1430273 is terminal F Exit 0 (wall 09:50:29) and harvested once; peak RF2 4.7236657 kN, terminal 0.0010805383 kN = 0.022875% peak (severed). No ODB damage/topology was retrieved; Case 4 normal longq 1430588 is running (R).",
+    "expected_numerical_result": "Reviewer confirms the 1430273 harvest numbers, severed classification, and the Method A/C comparison caveats, and names one bounded next operation for Case 3 ODB damage/topology and 1430588 monitoring. Master goal stays OPEN.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "reviewed_commit": "f9e1dfadee6e48fa22455db700d57b355e1fe765",
+  "branch": "exp/normal-baselines-20261217",
+  "decision_requested": "APPROVE | REJECT | INSUFFICIENT_EVIDENCE",
+  "verification": {
+    "no_new_pbs_submitted": true,
+    "harvest_complete_existing_evidence": true,
+    "missing_files": [],
+    "independent_parse_agreement": "curve CSV/JSON generated once by normal_baseline_dat_curve.py from solver.dat + solver.sta; terminal JSON hashes match harvested solver files",
+    "qstat_verified_at_cet": "2026-12-21T00:37 (1430273 F Exit0; 1430588 R)",
+    "harvest_command": "scripts/analysis/normal_baseline_method_a_terminal_harvest.ps1 -Case 3 -PbsId 1430273.mmaster02 -Longq",
+    "harvest_done_by": "Supervisor Agent 4 lane-3 takeover #2 (original Agent 3 idle since 2026-12-20 15:02)"
+  },
+  "confirmed_numbers": {
+    "job": "1430273.mmaster02",
+    "job_name": "PK_NORM_R3_METHODA3_LONGQ_EQ",
+    "case": 3,
+    "run": "Method A Case 3 longq, package method_a_r3/case3_longq, deck PK_NORMAL_R3_METHODA3.inp",
+    "queue": "longq",
+    "state": "F",
+    "exit_status": 0,
+    "walltime": "09:50:29",
+    "wall_s": 35425.56747674942,
+    "cput": "09:49:05",
+    "started_cet": "2026-12-20T14:44:09",
+    "ended_cet": "2026-12-21T00:34:46",
+    "solver_terminal_line": "THE ANALYSIS HAS BEEN COMPLETED; sta: THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+    "cutbacks": "13 CUTBACKS IN AUTOMATIC INCREMENTATION; 0 ERROR MESSAGES; 0 ANALYSIS WARNINGS",
+    "memory_reported": "16777216 kb equals the 16 GiB allocation; no independent peak-RSS field exists",
+    "printed_accepted_states": 2299,
+    "peak_rf2_kn": 4.7236657,
+    "peak_u2_mm": 0.067481301,
+    "peak_step_increment": "step 2, inc 87",
+    "terminal_rf2_kn": 0.0010805383,
+    "terminal_u2_mm": 0.271923,
+    "terminal_step_increment": "step 2, inc 1299",
+    "terminal_pct_of_peak": 0.022875,
+    "severance_threshold_kn": 0.236183285,
+    "severed_rule": "RF2_terminal <= 5% of peak RF2",
+    "severed": true,
+    "physical_elements": 45009,
+    "nodes": 45021,
+    "element_type": "4-node user element (PHASE_QUAD), 3-layer deck",
+    "deck_sha256": "09cf66658387b9f3eb10b99bf36fc3f0ede476e2bf8b7187a9f017e53ecfa1a3",
+    "mesh_connectivity_sha256": "536F1A9C231AE0BD52072A7CE0093FB5A3A17024F7D0698B128B995DA460D790",
+    "uel_sha256": "0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A",
+    "crack_path": "MISSING",
+    "damaged_elements": null,
+    "damaged_components": null,
+    "damage_source": "ODB not retrieved for 1430273; terminal text harvest only; retrieve via scripts/analysis/normal_baseline_method_a_terminal_odb.ps1 -Case 3 -PbsId 1430273.mmaster02 -Longq",
+    "damage_caveat": "Severance rests on the RF2 <= 5% peak rule; thresholded SDV1 damage/topology requires the ODB.",
+    "cost": "35,425.6 s single serial solve; 16 GiB PBS allocation"
+  },
+  "comparisons": {
+    "vs_method_a_shortq_1430217": {
+      "job": "1430217.mmaster02",
+      "queue": "shortq",
+      "exit_status": 247,
+      "walltime": "11:55:12",
+      "wall_limited": true,
+      "printed_accepted_states": 2032,
+      "peak_diff_pct": 0.0,
+      "terminal_rf2_kn": 0.87690961,
+      "terminal_u2_mm": 0.2150519,
+      "terminal_pct_peak": 18.5642,
+      "severed": false,
+      "note": "Same deck/peak (4.7236657 kN at step 2 inc 87); 1430217 was wall-limited at 0.2150519 mm (18.5642% peak, not severed); 1430273 extends to 0.271923 mm / 2299 states / 0.022875% peak and reaches severance."
+    },
+    "vs_abandoned_normal_case3_36h_1430156": {
+      "job": "1430156.mmaster02",
+      "action": "qdel user-authorized at 29h09m of 36h mediumq (Case 3 normal benchmark frozen/abandoned per HND-NORM-LONGQ-C2C4-20261219-001)",
+      "partial_peak_kN": 4.2319109,
+      "partial_peak_u2_mm": 0.054704788,
+      "latest_kN": 1.9303782,
+      "latest_u2_mm": 0.054870985,
+      "peak_diff_pct_method_a_vs_partial": 11.6202,
+      "severed": false,
+      "note": "Truncated benchmark partial; not a completed normal run; Case 3 reference role belongs to Method A 1430273."
+    },
+    "vs_method_c_reference_f1859": {
+      "source": "results/validation/f1859_four_benchmark_reference_comparison_summary.json (artifact commit 0647b91f2ebb2d9de32a00f74b225797ad9868d2)",
+      "case_3_adaptive_job2": {
+        "job": "F1859_J2_C3 / 1424426.mmaster02",
+        "status": "FAILED Exit 1 - Post-Peak Cutback Limit",
+        "termination_detail": "minimum time increment limit at peak onset (u2=0.056000 mm, RF2=4.311430 kN = 99.67% of peak); did NOT reach severance",
+        "peak_load_trustworthy": "ONSET_ONLY",
+        "peak_load_kn": 4.3259,
+        "disp_at_peak_mm": 0.05598,
+        "max_damage_global": 0.6709,
+        "solver_walltime_s": 7214.0
+      },
+      "case_3_reference_solve": {
+        "job": "F1859_REF_C3 / 1424422.mmaster02",
+        "status": "FAILED Exit 1 - Early Cutback Limit at 642s",
+        "peak_load_trustworthy": "ONSET_ONLY",
+        "peak_load_kn": 4.3333,
+        "disp_at_peak_mm": 0.05625,
+        "solver_walltime_s": 605.0
+      },
+      "peak_diff_pct_vs_adaptive_onset": 9.195,
+      "peak_diff_pct_vs_reference_onset": 9.0085,
+      "post_peak_l2_pct": null,
+      "l2_note": "NOT COMPUTABLE: both Method C runs terminated at peak onset and provide no post-peak trajectory; Method A reached full severance (0.022875% peak), Method C did not reach severance.",
+      "caveat": "Method C f1859 runs are onset-only/failed-early; comparison is peak-onset only, not a completed-run agreement test."
+    }
+  },
+  "artifacts": {
+    "confirmation_record": "project_coordination/NORMAL_BASELINES_METHOD_A_C3_1430273_CONFIRMATION_20261221.json",
+    "terminal_summary": "project_coordination/NORMAL_BASELINES_METHOD_A_C3_1430273_TERMINAL_20261218.json",
+    "curve_csv": "project_coordination/NORMAL_BASELINES_METHOD_A_C3_1430273_CURVE_20261218.csv",
+    "curve_csv_sha256": "1FA55184D0AB0DEE3DFF1815D2D3C8F3402F5523F74462A424DEC47742809C46",
+    "curve_json_sha256": "7E9CDA9850C68339F8CBF6B092CA0A7308D7C28B4146F0E98F082092BD710E17",
+    "terminal_json_sha256": "1147F703FCCCA3FA930C8078FD7807C5A7E1590F9D19F87DC532CBD6D0DE6CDA",
+    "harvest_dir": "models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/method_a_case3_1430273",
+    "figure_script": "scripts/analysis/normal_baseline_method_a_c3_1430273_figure.py",
+    "three_way_table": "project_coordination/NORMAL_BASELINES_THREE_WAY_20261221.md",
+    "three_way_table_json": "project_coordination/NORMAL_BASELINES_THREE_WAY_20261221.json"
+  },
+  "image_manifest": [
+    {
+      "case": "method_a_case3_1430273",
+      "repo_path": "figures/normal_baseline_r3/fig_method_a_case3_1430273_curve.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f9e1dfadee6e48fa22455db700d57b355e1fe765/figures/normal_baseline_r3/fig_method_a_case3_1430273_curve.png",
+      "pdf_path": "figures/normal_baseline_r3/fig_method_a_case3_1430273_curve.pdf",
+      "mesh_or_source_revision": "f9e1dfadee6e48fa22455db700d57b355e1fe765",
+      "artifact_sha256": "DA99D9FFCDB546435D29F5D62445BF17BBA4FAC6C473A36B015F50F2620C33C2",
+      "pdf_sha256": "B215819D0DF5949D777CAA7E85B276874F354199B03F7C9865FCC6E6BA977B0F",
+      "url_verified": "HTTP 200",
+      "starts_at_origin": true,
+      "source_data_sha256": "1FA55184D0AB0DEE3DFF1815D2D3C8F3402F5523F74462A424DEC47742809C46"
+    }
+  ],
+  "queue_state": {
+    "1430273_method_a_case3_longq": "F Exit 0; harvested once; no resubmission",
+    "1430588_case4_normal_longq": "R longq (started ~2026-12-21 00:39 CET; wall 00:19 at 00:57 check); monitor continues",
+    "1430587_duplicate": "CANCELLED by owner before start; never harvest, never resubmit"
+  },
+  "requested_decision": "Confirm the 1430273 harvest numbers, severed classification, and comparison caveats (Method A shortq 1430217 extension; abandoned 36h benchmark 1430156; Method C f1859 onset-only 4.3259), and state one bounded next operation (e.g., retrieve 1430273 ODB for damage/topology; continue 1430588 monitoring). Master goal stays OPEN.",
+  "constraints_acknowledged": [
+    "No new PBS submission or resubmission; no qdel.",
+    "1430587 cancelled duplicate never harvested or resubmitted.",
+    "Do not infer damage_path/crack path without ODB; harvest records MISSING by design.",
+    "Method A 1430273 longq is the Case 3 reference; the 36h Case 3 benchmark is abandoned per HND-NORM-LONGQ-C2C4-20261219-001.",
+    "Supervisor Agent 4 lane-3 takeover #2 (single writer) after DEAD_LANE_CONFIRMED by free slot stealth/crux-alpha:free; master OPEN."
+  ]
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-MAC3-CONFIRM-20261221-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
