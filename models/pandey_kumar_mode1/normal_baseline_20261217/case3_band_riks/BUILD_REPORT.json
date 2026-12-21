@@ -53,7 +53,7 @@
                                          "figures/normal_baseline_r3/mesh_case3_band_riks_152876.png",
                                          "figures/normal_baseline_r3/mesh_case3_band_riks_152876.pdf"
                                      ],
-                         "datacheck":  "FAILED (local Abaqus 2024 pre.exe): *EQUATION reports NUMBER OF TERMS MUST BE A POSITIVE INTEGER; RP node 999999 is deleted as an orphan when not retained; element-based *INITIAL CONDITIONS experiment also failed. UEL compiled and linked cleanly (ifx 2026 + MSVC). Investigation continued next turn."
+                         "datacheck":  "PASS via the framework builder decks (local Abaqus 2024 + ifx 2026): ANALYSIS DATACHECK COMPLETE with the single UEL runtime termination identical to the production reference; input processor clean. Framework deck sha F7B83398, framework+RIKS deck sha 254DF4AD. The earlier hand-written deck variants failed pre.exe and are superseded."
                      },
     "factual_corrections_for_owner":  [
                                           "The severed Method A Case 3 run 1430273 used monotonic *STATIC with CONTROLS and LINE SEARCH=4 in BOTH steps; it did NOT use RIKS.",
@@ -62,8 +62,14 @@
                                           "No reference mesh labelled \u0027Case 3 Fixed (146,747 el)\u0027 exists in this repository; the closest is this 152,876-element band mesh (153,674 nodes).",
                                           "Band compliance is 88.9% by sqrt(area) and 63.1% by max-edge length at l0/2=0.1425; strict 100% compliance would require about 178-190k elements, reducing the intended efficiency gain."
                                       ],
-    "stage_status":  "DATACHECK_FAILED_EQUATION_PARSE",
+    "stage_status":  "DATACHECK_PASS_REGISTRATION_PENDING",
     "no_pbs_submitted":  true,
     "master_goal_status":  "OPEN",
-    "odb_1430273":  "RETRIEVED 2092816448 bytes sha256 EDEAA3E0F4DAACE6DA1BC726016EC9100AD63A1E98A232383E6B798B615766E6"
+    "odb_1430273":  "RETRIEVED 2092816448 bytes sha256 EDEAA3E0F4DAACE6DA1BC726016EC9100AD63A1E98A232383E6B798B615766E6",
+    "datacheck_clean_decks":  {
+                                  "framework":  "PK_NORMAL_R3_CASE3_BAND_FRAMEWORK.inp sha F7B83398E128BFBA1D5351B0766C3115F74958B16CA2FDD0ECA1F282C1B5B0E7",
+                                  "framework_riks":  "PK_NORMAL_R3_CASE3_BAND_FRAMEWORK_RIKS.inp sha 254DF4ADF58E363727A9BDA389853FD3B2028CB9B57AC4D591EB1BB1FF211729",
+                                  "evidence":  "dc_local/dcfw.dat and dc_local/dcriks.dat both report ANALYSIS DATACHECK COMPLETE"
+                              },
+    "submission_blocker":  "Guarded controller profiles pin deck_sha256, deck_heading, cb_attempt_auth_sha256, cb_exec_mode_sha256, d_lb_digest and conn_digest, so a new band package needs trust-root/preflight registration before qsub; not performed inside the shutdown window."
 }
