@@ -113,6 +113,14 @@ Reference peaks used for % columns (corrected per Muse 21 Dec 2026): **Normal** 
 - **Submitted once 22 Dec ~13:40:** `1431112` C3 V21RFD4 broad donor (13,655 el; fresh config/bundle, same broad donor and V21 parameters; mediumq 64 GB/36 h, R); `1431113` C2 V21RFDB_R2 red-green receiver (mediumq 64 GB/36 h, R). Old consumed IDs 1431017/1050/1065 never resubmitted. Current running: `1431019` C4 R, `1431112` C3 R, `1431113` C2 R.
 - Master OPEN pending C2/C3/C4 refined severance + Muse final confirmation; per-cycle images exist for finished runs (C1 continuous 21, C3 R2 5, C2 R1 4); commit-pinned evidence to be refreshed with this checkpoint.
 
+## 22 Dec 14:05 CET C4 1431019 timeout failure + 1431120 resubmit
+
+- **1431019 C4 V21RFD harvested once (`case4_real_v21rfd`):** F/Exit 0, mediumq, wall `04:00:07`, cput `03:57:21`, mem `9.70 GB`; `FAILED_COARSE_DONOR` (`COARSE_DONOR_SOLVE_FAILED:SOLVER:TIMED_OUT`): 0 accepted cycles, 1 rejected donor row (`23,362 el`, 651 increments, 4,891 iterations, 7 cutbacks, solver 14,400 s). Solver was converging normally at Step-1 inc651/time 0.873 (11 iterations, time increment 2e-3, `TIME INCREMENT COMPLETED 2.000E-03`) when `solver.per_attempt_timeout_sec=14400` fired; not a nonconvergence/physics failure.
+- **One fix:** new config `case4_v15.json` raises only `solver.per_attempt_timeout_sec` 14,400→28,800 s (8 h) and inactivity timeout 7,200 s within unchanged 11 h driver wall budget / 36 h mediumq walltime; donor, causal cutoff max_d=0.30, path-ahead guard, V21 physics/gates/healing/snap criteria unchanged.
+- **1431120 C4 V21RFD_R1 submitted once:** new job/contract/run_dir/package (`P2_case4_singlejob_v21rfd_r1_pathahead_entryq`), bundle `5FAF146E...`, manifest `A5538A0A...`, pbs `C23E0823...`, config `case4_v15.json`; mediumq 64 GB/36 h; old 1431019 consumed, never resubmitted; local/external donor peak remains `0.73856146 kN` (-0.28% vs Normal 0.740600).
+- Current running/queued: `1431112` C3 V21RFD4 R; `1431113` C2 V21RFDB_R2 R; `1431120` C4 V21RFD_R1 R/Q (active jobs=4 at submit). No duplicates; Master OPEN.
+
+
 
 
 
