@@ -1,22 +1,20 @@
-# SUPERVISOR STATUS — 2026-12-22 11:20 CET
+# SUPERVISOR STATUS — 2026-12-22 15:45 CET
 
-- Branch `exp/method-c-adaptive-increment-controller-v1-r3`; master goal **OPEN**. **A1 and A2 are SEVERED & Muse-confirmed (A1 103, A2 098); both lanes complete. Remaining lanes: B1, B2, B3.**
-- Latest commits: `20a1ca5f6` (103 A1 complete), `0f310dabc` (A1 C09 severance evidence), `67fbe4799`, `845a9e220` (102), `f920021c7` (101), `f32925852` (22 Dec manifest/status), `9ae9c2658` (22 Dec status figure).
-- Disk note: D: was full during B1 C09 harvest (errno 28); old generic scratch caches (~6.8 GB) archived intact to `H:\AdaptiveRemeshingScratchArchive\scratchpad`; D: free ~6.6 GB; B1 harvest failure preserved and B1 re-harvested via outage provenance. No current evidence deleted.
-- PBS running-job cap 3: currently external Agent-2 jobs 1431019 (mediumq R) and 1431050 (mediumq R) plus our **B3 C08 SOLVE 1431075 R**; queued ours: **B2 C17 SOLVE 1431097 Q**, **B1 C10 SOLVE 1431098 Q**, plus external 1431065. qstat verified before every submission; no duplicates/consumed IDs resubmitted.
+- Branch `exp/method-c-adaptive-increment-controller-v1-r3`; master goal **OPEN**. **A1, A2, B3 SEVERED & Muse-confirmed (103, 098, 104) and complete. Remaining lanes: B1, B2.**
+- Latest commits: `32e256d57` (107 B2 C17R1 accepted/tables), `233fa61c4` (B2 C17R1 finalized), `59c65cdc1` (106 + C17R1/C11 prebuilds), `e85419380` (B1 C10), `eec1284c3` (104 B3 complete), `9586d9b03` (B2 C17 failure preserved), `0f310dabc` (A1 C09), `2125ac245` (B3 C08).
+- Disk: D: filled during first B2 C18 build (errno 28); archived 42 older raw ev dirs (completed-lane/old cycle extracts) intact to `H:\AdaptiveRemeshingScratchArchive\pa_lanes\...`; D: free ~11.6 GB; first C18 failure log preserved (`build_B2_C18L7_nospace_fail.log`); rerun built 61,014 elems; no recent donor ev dirs moved.
+- PBS: 2 external Agent-2 mediumq jobs 1431112/1431113 R; our B1 C11 SOLVE 1431119 R (started 15:11, Step-2 inc17 at 15:38, expected ~16:20); B2 C18 registered/driver launched (DC+SOLVE queue).
 
-## Lane state (11:20 CET)
+## Lane state (15:45 CET)
 
-| Lane | Status | Latest accepted cycle | Current in-flight / next |
+| Lane | Status | Latest cycle/evidence | In-flight / next |
 |---|---|---|---|
-| A1 | **COMPLETE / SEVERED confirmed Muse 103** | C09T7 1431074: 76,256 el, hold -99.9585% major snap accepted, heal 0/0, E_fr +143.7048%, 74 contiguous increments 0 cutbacks, terminal/cutoff RF2 0.000211847 kN = 0.0234% campaign peak 0.90595569 (threshold 0.04529778), tip [1.0,0.4375]; wall 00:50:53; audit PASS; no A1 next cycle | — |
-| A2 | **COMPLETE / SEVERED confirmed Muse 098** | C06 1431022: 89,621 el, hold -49.7229% major snap accepted, heal 0/0, E_fr +16.1301%, 60 contiguous increments 0 cutbacks, terminal/cutoff RF2 0.000525823 kN = 0.071% peak 0.73939271 (threshold 0.03696964), tip [0,0.3825]; wall 01:15:38; audit PASS; no A2 next cycle | — |
-| B1 | Active, not severed | C09L7 1431048: 42,723 el, hold -4.255% clean, heal 0/0, E_fr +10.2711%, cutoff S1 inc5 u2 0.007233 RF2 0.66401425, terminal RF2 0.38787574 = 48.78% peak, tip [0.9006,0.5115]; peak 0.795250; audit PASS; handoff 102 APPROVE | **C10L7 SOLVE 1431098 Q** (DC 1431078 sealed normal receipt 1431078; pkg `P1_case1_paimp_c10l7_u013500_entryq`, 44,162 el, u2 0.0135, offline -0.820%) |
-| B2 | Active, not severed | C16L7 1431051: 29,752 el, hold -3.1954% clean, heal 0/0, E_fr +15.1236%, cutoff S2 inc2 u2 0.0064472187 RF2 0.55462064, terminal RF2 0.38753743 = 65.05% peak, tip [0.88195,0.64779]; peak 0.59578681; audit PASS; handoff 101 APPROVE | **C17L7 SOLVE 1431097 Q** (DC 1431077 sealed receipt; pkg `P1_case2_paimp_c17l7_u012104_entryq`, 30,642 el, u2 0.012104, offline -0.922%) |
-| B3 | Active, not severed; nearest to severance | C07 1431020: 76,267 el, hold -53.3474% major snap accepted (099), heal 0/0, E_fr +17.5415%, cutoff S2 inc50 u2 0.008665 terminal RF2 0.060255758 = 8.13% peak (threshold 0.03706064), tip [0,0.385]; audit PASS | **C08 SOLVE 1431075 R** (DC 1431052 sealed; pkg `P1_case4_paimp_c08_u008790_entryq`, 77,895 el, u2 0.00879 post-snap terminal donor, offline -4.76%; progress step2 inc7 at 11:14) |
+| A1 | **COMPLETE / SEVERED (Muse 103)** | C09T7 1431074: 76,256 el, major snap hold -99.9585% accepted, heal 0/0, E_fr +143.70%, 74 contiguous increments, terminal/cutoff RF2 0.000211847 kN = 0.0234% peak, tip [1.0,0.4375], wall 00:50:53 | none |
+| A2 | **COMPLETE / SEVERED (Muse 098)** | C06 1431022: 89,621 el, major snap hold -49.7229% accepted, heal 0/0, terminal/cutoff RF2 0.000525823 kN = 0.071% peak, tip [0,0.3825], 60 contiguous increments, wall 01:15:38 | none |
+| B3 | **COMPLETE / SEVERED (Muse 104)** | C08 1431075: 77,895 el, major snap hold -37.1779% accepted, heal 0/0, E_fr +4.0816%, terminal/cutoff RF2 0.000700199 kN = 0.0945% peak, tip [0,0.385], 60 contiguous increments, wall 00:40:13 | none |
+| B1 | Active, not severed | C09L7 1431048 (42,723 el, hold -4.255%, terminal 0.38788=48.78% peak, accepted 102); **C10L7 1431098** finalized 44,162 el, hold -4.0537% clean, heal 0/0, E_fr +9.1732%, cutoff S2 inc3 u2 0.0075267656 RF2 0.65417939, terminal RF2 0.31357912=39.43% peak, tip [0.9323,0.5148], wall 01:02:18, audit PASS, handoff 106 APPROVE (campaign peak historical 0.79525; cycle peak 0.68357) | **C11L7 SOLVE 1431119 R** (DC 1431117 sealed; pkg `P1_case1_paimp_c11l7_u015500_entryq`, 46,177 el, u2 0.0155, cutoff donor C10 S2 inc3, offline -1.307%; Step-2 inc17 at 15:38) |
+| B2 | Active, not severed | C16L7 1431051 (29,752 el, hold -3.1954%, terminal 0.38754=65.05% peak, 101). C17L7 1431097 **failed numerically Exit1** (10 cutbacks S1 inc1, 0 accepted increments; preserved B2_C17_FAILURE; review 105; cosine-ramp fix implemented). **C17R1L7 1431118 SUCCESS** with 21-pt cosine Step-1 amplitude ramp dt=0.02 (3 early cutbacks then 80 hold inc + 64 advance inc): 30,642 el, hold -4.2704% clean, heal 0/0, E_fr +16.1467%, cutoff S2 inc3 u2 0.0067121719 RF2 0.54591594, terminal RF2 0.3165388=53.13% peak, tip [0.9245,0.6470], wall 01:04:37, audit PASS, handoff 107 APPROVE | **C18L7** built/registered/driver launched: 61,014 el, u2_adv=0.014104, same cosine ramp dt=0.02, L7/graded6, offline -1.145%; DC+SOLVE queue |
 
-## Watchers / automation note
-- After long queue waits, earlier wait_job calls timed out for B1 C09/B2 C16/B3/A1 DCs while jobs remained queued (no resubmission). Replaced with harvest-only watchers (running solves) and DC-watch→seal→SOLVE-resume watchers (B3/A1), with wait windows 12600 s. B1/B2 active drivers have wait-dc 14400 s.
-- B1 C09/B2 C16 completed/harvested; B3 C08 DC and A1 C09 DC completed, sealed normally, Stage-2 deployed, SOLVE submitted.
-- A1/A2 rows/snap/cost tables updated in `docs/validation/PATHAHEAD_5LANE_AB_SNAP_COST_TABLES_20261221.md`; 22 Dec image manifest verified 20/20; 22 Dec status figure committed.
-- Remaining work: harvest/finalize/audit/handoff B3 C08 then B2 C17 then B1 C10 as each finishes; build/submit next cycles until B1/B2/B3 sever RF2<=5% peak and Muse confirms; keep A/B/snap/cost table and checkpoint current.
+## Notes
+- Builder/pa_cycle_build expose optional `--step1-ramp {linear,cosine}` and `--step1-dt`; default behavior unchanged (none/0.1); C17R1/C18 use cosine dt=0.02.
+- A/B/snap/cost tables: `docs/validation/PATHAHEAD_5LANE_AB_SNAP_COST_TABLES_20261221.md` includes B2 C17 rejected cost and C17R1 cosine-recipe result; images per cycle committed.
