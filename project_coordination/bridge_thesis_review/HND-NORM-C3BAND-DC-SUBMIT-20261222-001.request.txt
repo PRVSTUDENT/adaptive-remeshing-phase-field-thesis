@@ -1,0 +1,49 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the Case 3 band-refined normal benchmark.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C3BAND-DC-SUBMIT-20261222-001",
+  "correlation_id": "HND-NORM-C3BAND-DC-SUBMIT-20261222-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Band datacheck is queued, not yet accepted. Severance remains unproven and no longq solve can be submitted until the DC receipt exists.",
+    "expected_numerical_result": "Accepted DATACHECK then a 168h RIKS longq run to severance RF2<=5% of peak with damage topology.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "reviewed_commit": "4d9826293",
+  "stage": "DC_SUBMITTED_QUEUED",
+  "staging_fix": {
+    "root_cause": "package files were never pre-staged into the remote run dir, and generated text artefacts were CRLF so bash -n rejected the PBS",
+    "actions": "package converted to LF, datacheck-proven deck restored byte-exactly (sha 254DF4AD), manifests carry lowercase file hashes, G0/preflight profiles refreshed, both DC and solve packages staged via the guarded upload allowlist",
+    "verify_only": "TECHNICAL_PREFLIGHT_PASS with datachecks=BOOTSTRAP_READY"
+  },
+  "pbs": {
+    "dc": {"id": "1431049.mmaster02", "queue": "shortq", "state": "Q", "requested": "01:00:00"},
+    "solve_longq": {"id": null, "state": "NOT_YET_SUBMITTED", "reason": "awaiting accepted DC receipt"},
+    "solve_mediumq": {"id": null, "state": "NOT_YET_SUBMITTED", "reason": "no 36h band profile registered; longq is primary"}
+  },
+  "queue_check": {
+    "1430588": "R longq 30:11, Case 4 Normal",
+    "1430587": "cancelled duplicate, untouched",
+    "duplicates": "none"
+  },
+  "deck": {
+    "path": "models/pandey_kumar_mode1/normal_baseline_20261217/case3_band_riks/PK_NORMAL_R3_CASE3_BAND_FRAMEWORK_RIKS.inp",
+    "sha256": "254DF4ADF58E363727A9BDA389853FD3B2028CB9B57AC4D591EB1BB1FF211729",
+    "elements": 152876,
+    "step2": "*STATIC, RIKS 1.0E-4, 1.0, 1.0E-14, 0.01 to u2=0.345606"
+  },
+  "next_operation": "Poll 1431049 to F, verify the G0 datacheck receipt, then submit the 168h longq solve from the staged solve package and report its PBS id.",
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C3BAND-DC-SUBMIT-20261222-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
