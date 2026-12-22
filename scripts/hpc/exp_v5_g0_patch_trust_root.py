@@ -4532,14 +4532,14 @@ G0_PROFILES.update({'NORMAL_BASELINE_R3_CASE3_BAND_DC_V1': {'abaqus_mode_flag': 
 
 # CASE3_BAND2 profiles.
 G0_PROFILES.update({'NORMAL_BASELINE_R3_CASE3_BAND2_DC_V1': {'abaqus_mode_flag': 'datacheck',
-                                          'attempt_id': 'pk_norm_r3_case3_band2_eq_dc-0001',
+                                          'attempt_id': 'pk_norm_r3_case3_band2_eq_dc-0002',
                                           'attempt_prefix': 'pk_norm_r3_case3_band2_eq_dc_',
-                                          'auth_id': 'PK_NORM_R3_CASE3_BAND2_EQ_DC-AUTH-0001',
+                                          'auth_id': 'PK_NORM_R3_CASE3_BAND2_EQ_DC-AUTH-0002',
                                           'campaign_id': 'NORMAL_BASELINE_R3_CASE3_BAND2',
                                           'cb_attempt_auth_sha256': 'B6543377E82E0FB2439C7407D4AC7B35A218D5D9C8DC2645B1E4847FABB411BF',
                                           'cb_exec_mode_sha256': '501B8128298445B288282EDEE1DD8324EEC5C2D3C7C1456CC6AA299435E63C4C',
                                           'command': 'powershell -NoProfile -ExecutionPolicy Bypass -File '
-                                                     '.\\.agents\\scripts\\Invoke-GuardedSsh.ps1 '
+                                                     '.\.agents\scripts\Invoke-GuardedSsh.ps1 '
                                                      '-RemoteCommand "qsub -q entryq '
                                                      '/scratchtemp/pr21vyci/runs/mode1_normal_r3_case3_band2_dc/submit_PK_NORM_R3_CASE3_BAND2_EQ_DC.pbs"',
                                           'conn_digest': '7EE6E452AF3FE8D5',
@@ -4547,12 +4547,12 @@ G0_PROFILES.update({'NORMAL_BASELINE_R3_CASE3_BAND2_DC_V1': {'abaqus_mode_flag':
                                           'd_lb_digest': '29DEF782354A15E2',
                                           'deck_filename': 'PK_NORMAL_R3_CASE3.inp',
                                           'deck_heading': 'Method A Adapted Phase-Field Model: '
-                                                          'PK_NORM_R3_CASE3_BAND2_FW',
+                                                          'PK_NORM_R3_CASE3_BAND_FW',
                                           'deck_sha256': '254DF4ADF58E363727A9BDA389853FD3B2028CB9B57AC4D591EB1BB1FF211729',
                                           'execution_mode': 'DATACHECK',
                                           'job': 'PK_NORM_R3_CASE3_BAND2_EQ_DC',
                                           'job_kind': 'DATACHECK',
-                                          'manifest_sha256': 'BF2FF9CC3687EB50884700FD01C7C64AA193F8FE94AD2DF0E4616E8DF203BEA9',
+                                          'manifest_sha256': 'E1DAABA6F828BFCD6EBAB6F8B68D290F98AFBC9427B13B981E56B2693E3106E6',
                                           'mesh_sha256': '7035BF2450D206460EF62940D52610559D7C55B7457C1F49BC6E0158EF9D48C5',
                                           'nnode': 153674,
                                           'nphys': 152876,
@@ -4561,7 +4561,7 @@ G0_PROFILES.update({'NORMAL_BASELINE_R3_CASE3_BAND2_DC_V1': {'abaqus_mode_flag':
                                           'pbs': 'submit_PK_NORM_R3_CASE3_BAND2_EQ_DC.pbs',
                                           'pbs_sha256': 'AC2EAABA7D34D236F2F28996ADE7479D4569C6F0D60AF53B001E2EFB49056ADF',
                                           'queue': 'entryq',
-                                          'reservation_id': 'RES-PK_NORM_R3_CASE3_BAND2_EQ_DC-0001',
+                                          'reservation_id': 'RES-PK_NORM_R3_CASE3_BAND2_EQ_DC-0002',
                                           'run_dir': '/scratchtemp/pr21vyci/runs/mode1_normal_r3_case3_band2_dc',
                                           'stage': 1,
                                           'stage_kind': 'NORMAL_BASELINE_DATACHECK',
@@ -4577,7 +4577,7 @@ G0_PROFILES.update({'NORMAL_BASELINE_R3_CASE3_BAND2_DC_V1': {'abaqus_mode_flag':
                                              'cb_attempt_auth_sha256': '59F6610D073F71CA91931832688EA5483187826EE46C35BC0D7B4D3E530FF4B6',
                                              'cb_exec_mode_sha256': '7125E51F463DEA80605E46692F1A962F0453C73E253BFA29A48B33D50A0BDD35',
                                              'command': 'powershell -NoProfile -ExecutionPolicy Bypass -File '
-                                                        '.\\.agents\\scripts\\Invoke-GuardedSsh.ps1 '
+                                                        '.\.agents\scripts\Invoke-GuardedSsh.ps1 '
                                                         '-RemoteCommand "qsub -q entryq '
                                                         '/scratchtemp/pr21vyci/runs/mode1_normal_r3_case3_band2_solve/submit_PK_NORM_R3_CASE3_BAND2_EQ.pbs"',
                                              'conn_digest': '7EE6E452AF3FE8D5',
@@ -4585,12 +4585,12 @@ G0_PROFILES.update({'NORMAL_BASELINE_R3_CASE3_BAND2_DC_V1': {'abaqus_mode_flag':
                                              'd_lb_digest': '29DEF782354A15E2',
                                              'deck_filename': 'PK_NORMAL_R3_CASE3.inp',
                                              'deck_heading': 'Method A Adapted Phase-Field Model: '
-                                                             'PK_NORM_R3_CASE3_BAND2_FW',
+                                                             'PK_NORM_R3_CASE3_BAND_FW',
                                              'deck_sha256': '254DF4ADF58E363727A9BDA389853FD3B2028CB9B57AC4D591EB1BB1FF211729',
                                              'execution_mode': 'SOLVE',
                                              'job': 'PK_NORM_R3_CASE3_BAND2_EQ',
                                              'job_kind': 'SOLVE',
-                                             'manifest_sha256': '7B58E866E6C2686C8292443FD3D7D45B8468B23891F769A740D6F67959BE1AEE',
+                                             'manifest_sha256': 'DFE7681F449A26B8FB63C99E68DB555B7AD74562D3712B95107574915C10343E',
                                              'mesh_sha256': '7035BF2450D206460EF62940D52610559D7C55B7457C1F49BC6E0158EF9D48C5',
                                              'nnode': 153674,
                                              'nphys': 152876,
