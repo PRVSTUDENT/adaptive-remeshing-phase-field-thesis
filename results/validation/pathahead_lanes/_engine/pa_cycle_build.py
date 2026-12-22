@@ -157,6 +157,8 @@ def main() -> int:
     ap.add_argument("--deploy-dc", action="store_true")
     ap.add_argument("--extra-transfer-iters", type=int, default=2)
     ap.add_argument("--step1-controls", default="")
+    ap.add_argument("--step1-ramp", choices=["", "linear", "cosine"], default="")
+    ap.add_argument("--step1-dt", type=float, default=0.1)
     ap.add_argument("--improved-profile", default="")
     ap.add_argument("--graded-h-inner-l0", type=float, default=4.0)
     ap.add_argument("--variant", default="")
@@ -293,7 +295,7 @@ def main() -> int:
         f"S{a.donor_step} Inc{a.donor_inc} (u2={donor_state.u_ext_mm:.7f} mm, max_d={donor_meta['donor_max_d']:.4f}); "
         f"conforming Q4+T3 path-ahead receiver {len(tr_state.mesh.quads)+len(tr_state.mesh.tris)} el "
         f"({len(tr_state.mesh.quads)} Q4 + {len(tr_state.mesh.tris)} T3, 0 ties, h_target={a.h_target_ratio*profile.l0_mm:.4f} mm); "
-        f"Step-1 NOLS hold at {donor_state.u_ext_mm:.7f} mm (LINE SEARCH=0 disclosed, controls {step1_controls}), "
+        f"Step-1 NOLS hold at {donor_state.u_ext_mm:.7f} mm (LINE SEARCH=0 disclosed, controls {step1_controls}, ramp={a.step1_ramp or 'none'}, step1_dt={a.step1_dt}), "
         f"Step-2 NOLS advance du2=+{u2_adv-donor_state.u_ext_mm:.6f} -> u2_adv={u2_adv:.6f} mm "
         f"({a.n_inc} inc, dt={1.0/a.n_inc:.6f}, EXTRAPOLATION=NO); hard path-ahead gate evaluated every increment."
     )
@@ -314,7 +316,8 @@ def main() -> int:
         walltime_solve_h=int(a.walltime_h), hypothesis=hypothesis,
         l0_mm=profile.l0_mm, gc_kn_mm=profile.gc_kn_mm, e_gpa=profile.e_gpa, nu=profile.nu,
         rp_coords=(0.5, 1.0), fix_bottom_u1_all=False,
-        step1_ramp=False, step1_dt=0.1, step1_time_controls=step1_controls,
+        step1_ramp=(a.step1_ramp == "linear"), step1_ramp_mode=("cosine" if a.step1_ramp == "cosine" else ""),
+        step1_dt=float(a.step1_dt), step1_time_controls=step1_controls,
         step2_inc_max=1000, step2_field_freq=1, step2_restart_freq=5,
     )
 
@@ -336,6 +339,7 @@ def main() -> int:
         },
         "advance": {"u2_adv_mm": float(u2_adv), "du2_mm": round(float(u2_adv) - float(donor_state.u_ext_mm), 8),
                     "n_inc": int(a.n_inc), "step2_dt": 1.0 / float(a.n_inc)},
+        "step1_hold": {"ramp_mode": a.step1_ramp or "none", "dt": float(a.step1_dt), "controls": step1_controls, "line_search": False},
         "gate_rule": {
             "lookahead_l0": a.lookahead_l0, "boundary_l0": a.boundary_l0, "mark_radius_l0": mark_radius_l0,
             "h_gate_over_l0": pag.H_GATE_RATIO, "h_target_over_l0": a.h_target_ratio,

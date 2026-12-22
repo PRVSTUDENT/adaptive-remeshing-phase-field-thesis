@@ -15,6 +15,7 @@ import difflib
 import hashlib
 import importlib.util
 import json
+import math
 from pathlib import Path
 import py_compile
 import shutil
@@ -92,6 +93,7 @@ def build_conforming_cycle_packages(
     fix_bottom_u1_all: bool = False,
     step1_ramp: bool = False,
     step1_dt: float = 0.1,
+    step1_ramp_mode: str = "",
     step1_time_controls: str = "20, 20, 25, 35, 30, 4, 50, 10",
     step2_inc_max: int = 1000,
     step2_field_freq: int = 1,
@@ -176,9 +178,19 @@ def build_conforming_cycle_packages(
         "*END STEP",
         "",
     ])
+    amp_lines: List[str] = []
+    if step1_ramp_mode == "cosine":
+        npts = 21
+        pairs = [f"{i / (npts - 1):.6f}, {0.5 * (1.0 - math.cos(math.pi * i / (npts - 1))):.8f}" for i in range(npts)]
+        amp_lines.append("*AMPLITUDE, NAME=CONST_HOLD, DEFINITION=TABULAR")
+        for k in range(0, len(pairs), 4):
+            amp_lines.append(", ".join(pairs[k:k + 4]))
+    elif step1_ramp:
+        amp_lines.extend(["*AMPLITUDE, NAME=CONST_HOLD", "0.0, 0.0, 1.0, 1.0"])
+    else:
+        amp_lines.extend(["*AMPLITUDE, NAME=CONST_HOLD", "0.0, 1.0, 1.0, 1.0"])
     new_steps = "\n".join([
-        "*AMPLITUDE, NAME=CONST_HOLD",
-        ("0.0, 0.0, 1.0, 1.0" if step1_ramp else "0.0, 1.0, 1.0, 1.0"),
+        *amp_lines,
         "*STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=200",
         "*STATIC",
         f"{step1_dt}, 1.0, 1.0e-9, {step1_dt}",
