@@ -146,7 +146,11 @@ def _locate_host_donor_element(
     side_override: optional 'U' or 'L' flank ownership for a point exactly on the slit line
     (duplicated slit-flank nodes); overrides the geometric y>=slit_y rule.
     """
-    is_in_slit = gx <= slit_a0 + 1e-5
+    at_slit_tip = (
+        abs(gx - slit_a0) <= 1e-5
+        and abs(gy - slit_y) <= 1e-5
+    )
+    is_in_slit = (gx <= slit_a0 + 1e-5) and not at_slit_tip
     if is_in_slit:
         if side_override == "U":
             is_upper = True
