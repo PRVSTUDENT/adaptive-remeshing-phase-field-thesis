@@ -60,6 +60,7 @@ Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.
 | A1 C08L7 | 1431021 | 59,614 | 01:37:37 | null (outage) | -7.4778 | 0/0 | +10.3891 | 0.008513625 / 0.53228908 | snap accepted 097; terminal RF2 0.11723 (12.94% peak) |
 | A2 C06 | 1431022 | 89,621 | 01:15:38 | null (outage) | -49.7229 | 0/0 | +16.1301 | 0.00954 / 0.000525823 | **SEVERED confirmed 098**; major snap accepted; energy imbalance disclosed |
 | B3 C07 | 1431020 | 76,267 | 00:54:21 | null (outage) | -53.3474 | 0/0 | +17.5415 | 0.008665 / 0.060255758 | major snap accepted 099; 8.13% peak; post-snap donor C08 |
+| B2 C17L7 | 1431097 | 30,642 | 00:20:52 | 00:20:46 | n/a | n/a | n/a | 0.0064472187 / 0.55462064 | **REJECTED_NUMERICAL_NONCONVERGENCE** Exit1: step1 hold inc1, force equilibrium not achieved / diverging / 10 cutbacks (1U..10U), 0 accepted increments; no resubmission; review 105 |
 
 ## 5. Prepared next cycles (offline-built, locally registered VALIDATED_OK; awaiting PBS qstat recovery; do not resubmit consumed IDs)
 

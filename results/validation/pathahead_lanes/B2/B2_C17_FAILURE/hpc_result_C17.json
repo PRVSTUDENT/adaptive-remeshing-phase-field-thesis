@@ -1,0 +1,76 @@
+{
+  "cycle": 17,
+  "steps": [
+    {
+      "step": "dc_verify",
+      "rc": 0,
+      "secs": 59.8,
+      "stdout_tail": "STAGED_DC_OK files=13\nVERIFY_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_READY; active jobs=6; login notifications verified; compute delivery=UNRESOLVED\nVERIFY_ONLY: no submission or execution-state change\n\nNO_SUBMIT requested\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "dc_submit",
+      "rc": 0,
+      "secs": 92.8,
+      "stdout_tail": "STAGED_DC_OK files=13\nVERIFY_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_READY; active jobs=6; login notifications verified; compute delivery=UNRESOLVED\nVERIFY_ONLY: no submission or execution-state change\n\nSUBMIT_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_READY; active jobs=6; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\nGUARDED_UPLOAD_COMPLETE\nBATCH_STAGED_5\nSTAGED_HASHES_VERIFIED_6\n1431077.mmaster02\n\n",
+      "stderr_tail": "",
+      "pbs_id": "1431077.mmaster02"
+    },
+    {
+      "step": "dc_wait",
+      "rc": 0,
+      "secs": 3097.0,
+      "stdout_tail": "{\"job_id\": \"1431077.mmaster02\", \"job_state\": \"F\", \"Exit_status\": 0, \"walltime\": \"00:00:21\", \"cput\": \"00:00:16\", \"run_count\": 1}\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "dc_seal",
+      "rc": 0,
+      "secs": 4.8,
+      "stdout_tail": "SEALED 1431077.mmaster02 receipt_sha256= 3C6A5AE9EA8399A92A50ED8B2F68A5AFFE753C4AFAE618EFBAC2C96D61B58DE4 dat_sha256= B2DF802CAE6116AA3FD46A9C5211E85ADEAD8017823B03B5551E462F595AC0FC\nDEPLOYED_STAGE2 PK_C2_PAIMP_C17L7_U012104_EQ {\"exp_v5_g0_patch_trust_root.py\": \"223EBE365F5E5661FF141826C67E06B40013A50F1D0C7CFB9BD127DAE4BDA3D1\", \"preflight_package49_authorization.py\": \"0C1D9729369438DF66F103DFECF32CD800B229007E0F16D2E75F332EF4917BC6\", \"Invoke-GuardedSsh.ps1\": \"24FE1FF820B440E811B729391FC2F7BC890423167DD0F7FC69A3ACD612325FE1\"}\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "solve_verify",
+      "rc": 0,
+      "secs": 94.5,
+      "stdout_tail": "STAGED_SOLVE_OK files=14\nVERIFY_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=PASS; active jobs=4; login notifications verified; compute delivery=UNRESOLVED\nVERIFY_ONLY: no submission or execution-state change\n\nNO_SUBMIT requested\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "solve_submit",
+      "rc": 0,
+      "secs": 123.1,
+      "stdout_tail": "STAGED_SOLVE_OK files=14\nVERIFY_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=PASS; active jobs=4; login notifications verified; compute delivery=UNRESOLVED\nVERIFY_ONLY: no submission or execution-state change\n\nSUBMIT_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=PASS; active jobs=4; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\nGUARDED_UPLOAD_COMPLETE\nBATCH_STAGED_5\nSTAGED_HASHES_VERIFIED_6\n1431097.mmaster02\n\n",
+      "stderr_tail": "",
+      "pbs_id": "1431097.mmaster02"
+    },
+    {
+      "step": "solve_wait",
+      "rc": 0,
+      "secs": 2467.6,
+      "stdout_tail": "{\"job_id\": \"1431097.mmaster02\", \"job_state\": \"F\", \"Exit_status\": 1, \"walltime\": \"00:20:52\", \"cput\": \"00:20:46\", \"run_count\": 1}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "dc_pbs_id": "1431077.mmaster02",
+  "dc_terminal": {
+    "job_id": "1431077.mmaster02",
+    "job_state": "F",
+    "Exit_status": 0,
+    "walltime": "00:00:21",
+    "cput": "00:00:16",
+    "run_count": 1
+  },
+  "solve_pbs_id": "1431097.mmaster02",
+  "solve_terminal": {
+    "job_id": "1431097.mmaster02",
+    "job_state": "F",
+    "Exit_status": 1,
+    "walltime": "00:20:52",
+    "cput": "00:20:46",
+    "run_count": 1
+  },
+  "status": "FAILED",
+  "error": "SOLVE terminal non-zero: {'job_id': '1431097.mmaster02', 'job_state': 'F', 'Exit_status': 1, 'walltime': '00:20:52', 'cput': '00:20:46', 'run_count': 1}"
+}
