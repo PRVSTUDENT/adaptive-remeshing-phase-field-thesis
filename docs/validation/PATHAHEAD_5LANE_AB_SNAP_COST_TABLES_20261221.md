@@ -6,11 +6,11 @@ Status: master goal **OPEN**, no lane severed yet. PBS scheduler outage since ~1
 
 | Lane | Case / recipe | Latest accepted | Elems | Campaign peak RF2 (kN) | vs Normal partial | vs Method A | Cutoff u2 (mm) / RF2 (kN) | Latest terminal RF2 (kN) | % peak at terminal | 5% peak threshold (kN) | Severed? |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| A1 | Case 1 baseline (Case-2 recipe; L7 extent) | C07L7 (1430879, snap) | 53,848 | 0.90595569 | +14.211% | +10.707% | 0.008086875 / 0.58678868 | 0.34571465 | 38.16% | 0.04529778 | No |
+| A1 | Case 1 baseline (Case-2 recipe; L7 extent) | C08L7 (1431021, snap 097) | 59,614 | 0.90595569 | +14.211% | +10.707% | 0.008513625 / 0.53228908 | 0.11723262 | 12.94% | 0.04529778 | No |
 | B1 | Case 1 improved | C08L7 (1431016) | 40,979 | 0.79525023 | +0.254% | -2.821% | 0.0072328594 / 0.679767 | 0.48736071 | 61.28% | 0.03976251 | No |
-| A2 | Case 4 baseline | C05A8 (1430874) | 84,313 | 0.73939271 | -0.163% | +1.859% | 0.007615 / 0.21829630 | 0.12734428 | 17.22% | 0.03696964 | No |
+| A2 | Case 4 baseline | C06 (1431022, SEVERED, snap 098) | 89,621 | 0.73939271 | -0.163% | +1.859% | 0.00954 / 0.000525823 | 0.000525823 | 0.071% | 0.03696964 | **YES (Muse 098 confirmed)** |
 | B2 | Case 2 improved (L7 extent) | C15L7 (1431018) | 29,071 | 0.59578681 | +9.376% | -2.058% | 0.006297 / 0.56306852 | 0.43892604 | 73.67% | 0.02978934 | No |
-| B3 | Case 4 improved | C06 (1430881, major snap) | 73,301 | 0.74121286 | +0.083% | +2.109% | 0.007040 / 0.20877020 | 0.10510723 | 14.18% | 0.03706064 | No |
+| B3 | Case 4 improved | C07 (1431020, major snap 099) | 76,267 | 0.74121286 | +0.083% | +2.109% | 0.008665 / 0.060255758 | 0.060255758 | 8.13% | 0.03706064 | No |
 
 Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.740600 kN (longq pending, disclosed). Method A peaks: Case 1 0.818335 kN; Case 2 0.60830435 kN; Case 4 0.725900 kN. A1 coarse-donor peak +14.211% disclosed; B2 improved-lane peak drift +9.376% vs Normal disclosed (improved peak advantage lost); A2/B3 Case 4 longq comparison pending.
 
@@ -23,6 +23,9 @@ Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.
 | B3 C03 | -8.7383 | -10.0738 | +18.1901 | 0/0 | S2 inc50 u2 0.00679 | tip x=1.0 right boundary | 0.27610836 (cutoff) | Muse 076 (user-provided) | Accepted |
 | B3 C05 | -32.0514 | -31.3542 | +7.7583 | 0/0 | S1 inc2 u2 0.00704 | tip (0.00865, 0.39893) left boundary; crack path traversed seven holes | 0.10674023 [14.40%] | Muse 086 | Accepted MAJOR snap; energy imbalance disclosed; do NOT claim gate pass |
 | B3 C06 | -29.8115 | -28.5662 | +6.2174 | 0/0 | S1 inc2 u2 0.00704 | tip (0.0, 0.3925) left boundary; repeated S1 inc2 due pre-snap donor | 0.10510723 [14.18%] | Muse 092 | Accepted MAJOR snap; donor-selection flaw identified; post-snap donor rule enforced from C07 |
+| A1 C08L7 | -7.4778 | -7.4145 | +10.3891 | 0/0 | S2 inc8 u2 0.008513625 | tip (0.7751, 0.4982); terminal tip [1.0, 0.44] right boundary | 0.11723262 [12.94%] | Muse 097 | Accepted documented snap; E_fr rise > elastic drop; C09 uses post-snap terminal donor |
+| A2 C06 | -49.7229 | -45.7574 | +16.1301 | 0/0 | S2 inc50 u2 0.00954 | tip (0.0, 0.3825); 60 contiguous increments 0 cutbacks | 0.000525823 [0.071%] | Muse 098 | Accepted MAJOR snap + **SEVERED CONFIRMED**; energy imbalance disclosed, not gate pass; A2 lane complete |
+| B3 C07 | -53.3474 | -51.1616 | +17.5415 | 0/0 | S2 inc50 u2 0.008665 | tip (0.0, 0.385); 60 contiguous increments 0 cutbacks | 0.060255758 [8.13%] | Muse 099 | Accepted MAJOR snap; energy imbalance disclosed, not gate pass; continue smaller advance C08 post-snap |
 
 ## 3. Rejections, reclassifications, wasted-cycle and extent cost
 
@@ -52,6 +55,9 @@ Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.
 | B2 C14L7 | 1430902 | 27,923 | 00:25:41 | null (outage) | -2.1706 | 1→effective 0/0 (Muse 093) | +12.8073 | 0.0062972812 / 0.57236376 | reclassified accepted; C14R1 canceled |
 | B3 C05 | 1430864 | 71,363 | 00:56:51 | 00:56:06 | -32.0514 | 0/0 | +7.7583 | 0.00704 / 0.22117744 | major snap accepted |
 | B3 C06 | 1430881 | 73,301 | 00:52:42 | null (outage) | -29.8115 | 0/0 | +6.2174 | 0.00704 / 0.20877020 | repeated major snap; donor flaw corrected |
+| A1 C08L7 | 1431021 | 59,614 | 01:37:37 | null (outage) | -7.4778 | 0/0 | +10.3891 | 0.008513625 / 0.53228908 | snap accepted 097; terminal RF2 0.11723 (12.94% peak) |
+| A2 C06 | 1431022 | 89,621 | 01:15:38 | null (outage) | -49.7229 | 0/0 | +16.1301 | 0.00954 / 0.000525823 | **SEVERED confirmed 098**; major snap accepted; energy imbalance disclosed |
+| B3 C07 | 1431020 | 76,267 | 00:54:21 | null (outage) | -53.3474 | 0/0 | +17.5415 | 0.008665 / 0.060255758 | major snap accepted 099; 8.13% peak; post-snap donor C08 |
 
 ## 5. Prepared next cycles (offline-built, locally registered VALIDATED_OK; awaiting PBS qstat recovery; do not resubmit consumed IDs)
 
@@ -64,3 +70,9 @@ Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.
 | B3 C07 | P1_case4_paimp_c07_u008665_entryq | PK_C4_PAIMP_C07_U008665 | 76,267 | 0.008665 | -1.3083 | POST-SNAP C06 terminal S2 inc50 u2 0.007165 | improved B; post-snap donor rule |
 
 All prepared packages: frozen UEL preserved SHA256 `CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6`, `uel_sha256` `3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35`. Submission blocked only by PBS scheduler `qstat` outage; on recovery submit baseline-first (A1, A2) and B1/B2/B3 immediately after qstat verification, no duplicates.
+
+### 22 Dec 06:58 update
+- **A2 lane complete/severed confirmed (Muse 098):** C06 1431022, terminal RF2 0.000525823 kN = 0.071% peak (Campaign peak 0.73939271). No A2 next cycle.
+- In-flight/overnight-harvested: B1 C08 (1431016) and B2 C15 (1431018) finalized/handoffs 095/096; A1 C08 (1431021) snap accepted 097; B3 C07 (1431020) major snap accepted 099.
+- Submitted and waiting (PBS 3-running-job cap occupied by external jobs): **B1 C09 SOLVE 1431048 Q** (DC 1431046 sealed outage-provenance, receipt 6D60…39E5); **B2 C16 SOLVE 1431051 Q** (DC 1431047 sealed outage-provenance, receipt 6DFA…6FE; first submit transient preflight preserved); **B3 C08 DC 1431052 Q** (pkg `P1_case4_paimp_c08_u008790_entryq`, 77,895 el, u2 0.00879, offline -4.76%); **A1 C09T7** post-snap terminal donor C08 S2 inc64 u2 0.0115, pkg `P1_case1_pa_c09t7_u012000_entryq` (76,256 el, u2 0.012), offline check completed 06:59, registering/submitting.
+- A1 C08 terminal RF2 0.11723262 = 12.94% peak; B1 C08 terminal 0.48736071 = 61.28%; B2 C15 terminal 0.43892604 = 73.67%; B3 C07 terminal 0.060255758 = 8.13% (nearest remaining lane to 5% threshold).
