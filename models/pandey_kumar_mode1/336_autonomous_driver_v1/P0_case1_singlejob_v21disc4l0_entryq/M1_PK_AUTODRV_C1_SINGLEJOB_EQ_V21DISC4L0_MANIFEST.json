@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE1"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0",
+  "campaign_id": "AUTODRV_V1_CASE1_V21DISC4L0",
+  "config_max_cycles": 40,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v16.json",
+  "config_u2_advance_mm": 7.5e-05,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P0_case1_singlejob_v21disc4l0_entryq/M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "77bb97f0aa1e6421b9873e3bae015887b3f11820c3b47c888978618c823aa225",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v16.json": "44ee1e4b610af5b95ea3bb367b0bb3e677de21117015223b8b655ec184889292",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "ce0237efebf7da1098225925b2b2c80606f267cc0f67055fa3b23700674404b0"
+  },
+  "files": {
+    "AUTODRV_C1_BUNDLE.tar.gz": "799d4d2b57748bba8c50e6928b3a881141ba598b0c5eb6d7e4b57c5a746a5ca7",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0.pbs": "76e63a436054bce1d45ce29e0b79e903c00853ef947c0f495d0baac222766cdd"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V21DISC4L0",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v21disc4l0_entryq/submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0.pbs\"",
+      "command_sha256": "8f80a324915ee58d4c63b5191a91cff58f1cb84d9b50241d6773df881c003895",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0",
+      "input": "AUTODRV_C1_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0.pbs",
+      "purpose": "Autonomous Method C case1 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 36
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE1_SINGLEJOB_RUN_V21DISC4L0",
+  "purpose": "C1 frozen v2.3.0/V21 disc-donor single-job run (owner visual approval HND-AUTODRV-DISC4L0-APPROVAL-20261222-001): framework step-0 coarse global mesh + one R=4*l0 disc at notch tip (0.5,0.5), h<=l0/2 inside disc (3718 elems; disc 481; max sqrt-area h/l0=0.409007, max edge/l0=0.425327, 100% <=0.5; no path band); only donor deck changed vs prior frozen V21 config; all V21 cycle physics/gates/healing/snap unchanged; C1/C2 queue shortq/mediumq (submitted mediumq resources 64GB/36h); no C4 submission (held).",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v21disc4l0_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 36
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

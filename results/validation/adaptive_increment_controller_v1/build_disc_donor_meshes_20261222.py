@@ -78,14 +78,14 @@ SPECS = [
         "base": PKG / "P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C.inp",
         "out_dir": PKG / "P2_case4_disc4l0_donor_v21",
         "deck": "PK_C4_DISC4L0_D0.inp", "job": "PK_C4_DISC4L0_D0",
-        # Seven-hole base mesh has no geometric notch or slit. PROVISIONAL centre:
-        # existing C4 coarse-donor cycle-1 damage hotspot (damage-derived, not hardcoded path).
-        "notch_xy": (0.746194005, 0.5808658), "plate": (0.0, 1.0, 0.0, 1.0),
+        # Seven-hole base mesh has no geometric notch/slit: generalized step-0 is annuli-only.
+        # First tip-disc is created later by the damage trigger at initiation.
+        "notch_xy": None, "plate": (0.0, 1.0, 0.0, 1.0),
         "slit_y": -1.0, "slit_a0": -1.0, "slit_thickness": 0.0,
         "holes": C4_HOLES, "annulus_holes": C4_HOLES, "rp": (0.5, 1.0),
         "load_target": None,
-        "disc_basis": "PROVISIONAL: seven-hole coarse mesh has no geometric notch/slit; disc centred on existing C4 coarse-donor initial damage hotspot (0.746194, 0.580866) from 1430822 cycle-01 snapshot; + thin annuli around all 7 holes; owner visual direction required",
-        "provisional": True,
+        "disc_basis": "NO GEOMETRIC NOTCH/SLIT in seven-hole base donor mesh -> generalized step-0 annuli-only; no disc and no hotspot/prior-solution centre; thin annuli at all 7 holes (r+0.5*l0); first tip-disc created by damage trigger at initiation",
+        "provisional": False, "annuli_only": True, "image_name": "case4_annuli_only_mesh.png",
     },
 ]
 
@@ -112,12 +112,15 @@ def refine_step0(spec):
     l0 = float(spec["l0"])
     R = 4.0 * l0
     h_allowed = 0.5 * l0
-    tx, ty = spec["notch_xy"]
+    notch_xy = spec.get("notch_xy")
+    notch_present = notch_xy is not None
+    if notch_present:
+        tx, ty = float(notch_xy[0]), float(notch_xy[1])
     annulus_tol = 2.0e-4
 
     def in_disc_region(conn):
-        # strict: any vertex or centroid inside disc so every disc-overlapping element is refined
-        if math.hypot(tx, ty) < 0:  # unreachable; keep format
+        # generalized step-0: disc only if a geometric notch tip exists
+        if not notch_present:
             return False
         h, _, cx, cy = elem_metrics(nodes_cur, conn)
         if math.hypot(cx - tx, cy - ty) <= R + 1e-12:
@@ -182,8 +185,12 @@ def refine_step0(spec):
         if in_annulus(c):
             ann_elems += 1
             ann_h.append(h_sqrt)
-    if not disc_h or max(disc_h) > h_allowed + 1e-9 or max(disc_h_edge) > h_allowed + 1e-9:
+    if notch_present and (not disc_h or max(disc_h) > h_allowed + 1e-9 or max(disc_h_edge) > h_allowed + 1e-9):
         raise SystemExit(f"{spec['case']}: disc max h_sqrt/l0={max(disc_h)/l0 if disc_h else None} max_edge/l0={max(disc_h_edge)/l0 if disc_h_edge else None} > 0.5")
+    if not notch_present and disc_h:
+        raise SystemExit(f"{spec['case']}: annuli-only case must not refine any disc region")
+    if spec.get("annulus_holes") and (not ann_h or max(ann_h) > h_allowed + 1e-9):
+        raise SystemExit(f"{spec['case']}: annulus max h/l0={max(ann_h)/l0 if ann_h else None} > 0.5")
     hole_checks = []
     for hx, hy, rr in spec["holes"]:
         min_r = min(math.hypot(xy[0] - hx, xy[1] - hy) for xy in nodes_cur.values())
@@ -239,19 +246,21 @@ def refine_step0(spec):
     base_sha = hashlib.sha256(spec["base"].read_bytes()).hexdigest().upper()
     audit = {
         "case": spec["case"], "provisional": bool(spec.get("provisional", False)),
-        "disc_basis": spec["disc_basis"], "disc_center_xy_mm": list(spec["notch_xy"]),
-        "disc_radius_l0": 4.0, "l0_mm": l0,
+        "annuli_only": bool(spec.get("annuli_only", False)),
+        "notch_tip_present": bool(notch_present),
+        "disc_basis": spec["disc_basis"], "disc_center_xy_mm": list(notch_xy) if notch_present else None,
+        "disc_radius_l0": 4.0 if notch_present else None, "l0_mm": l0,
         "h_allowed_over_l0": 0.5, "annulus_width_over_l0": 0.5,
         "base_deck": str(spec["base"].relative_to(REPO)).replace("\\", "/"),
         "base_sha256": base_sha, "base_nphys": base_nphys,
         "out_deck": str(out.relative_to(REPO)).replace("\\", "/"), "out_sha256": sha,
         "nodes": len(nodes_cur), "q4": len(quads_cur), "t3": len(tris_cur), "nphys": nphys,
         "disc_elems": disc_elems,
-        "disc_h_sqrt_area_over_l0_max": round(max(disc_h) / l0, 6),
-        "disc_h_sqrt_area_over_l0_median": round(sorted(disc_h)[len(disc_h)//2] / l0, 6),
-        "disc_h_max_edge_over_l0_max": round(max(disc_h_edge) / l0, 6),
-        "disc_frac_h_le_0p5": round(sum(1 for h in disc_h if h <= h_allowed) / len(disc_h), 6),
-        "disc_frac_h_edge_le_0p5": round(sum(1 for h in disc_h_edge if h <= h_allowed) / len(disc_h_edge), 6),
+        "disc_h_sqrt_area_over_l0_max": round(max(disc_h) / l0, 6) if disc_h else None,
+        "disc_h_sqrt_area_over_l0_median": round(sorted(disc_h)[len(disc_h)//2] / l0, 6) if disc_h else None,
+        "disc_h_max_edge_over_l0_max": round(max(disc_h_edge) / l0, 6) if disc_h_edge else None,
+        "disc_frac_h_le_0p5": round(sum(1 for h in disc_h if h <= h_allowed) / len(disc_h), 6) if disc_h else None,
+        "disc_frac_h_edge_le_0p5": round(sum(1 for h in disc_h_edge if h <= h_allowed) / len(disc_h_edge), 6) if disc_h_edge else None,
         "annulus_elems": ann_elems,
         "annulus_h_over_l0_max": round(max(ann_h) / l0, 6) if ann_h else None,
         "hole_checks": hole_checks, "passes": passes,
@@ -267,7 +276,10 @@ def refine_step0(spec):
 
 
 def plot_case(spec, audit, nodes, quads, tris, out_png):
-    l0 = float(spec["l0"]); R = 4.0 * l0; tx, ty = spec["notch_xy"]
+    l0 = float(spec["l0"])
+    notch_present = spec.get("notch_xy") is not None
+    R = 4.0 * l0 if notch_present else None
+    tx, ty = (spec["notch_xy"] if notch_present else (None, None))
     all_conns = list(quads.values()) + list(tris.values())
     polys = [[nodes[n] for n in c] for c in all_conns]
     vals = []
@@ -280,43 +292,43 @@ def plot_case(spec, audit, nodes, quads, tris, out_png):
     for ax in axes:
         ax.set_aspect("equal")
         ax.set_facecolor("white")
-    # full plate (color h/l0 clipped at 3)
     vmax = max(2.0, min(max(vals), 5.0))
     pc = PolyCollection(polys, array=vals, cmap="viridis", edgecolors="0.15", linewidths=0.10,
                         clim=(0.15, vmax))
     axes[0].add_collection(pc)
     for hx, hy, rr in spec["holes"]:
         axes[0].add_patch(Circle((hx, hy), rr, facecolor="white", edgecolor="black", linewidth=0.8, zorder=5))
-    axes[0].add_patch(Circle((tx, ty), R, fill=False, edgecolor="red", linewidth=1.4, linestyle="--", zorder=8))
-    axes[0].plot([tx], [ty], marker="*", color="red", ms=9, zorder=9)
+    if notch_present:
+        axes[0].add_patch(Circle((tx, ty), R, fill=False, edgecolor="red", linewidth=1.4, linestyle="--", zorder=8))
+        axes[0].plot([tx], [ty], marker="*", color="red", ms=9, zorder=9)
     axes[0].set_xlim(x0 - 0.02 * (x1 - x0), x1 + 0.02 * (x1 - x0))
     axes[0].set_ylim(y0 - 0.02 * (y1 - y0), y1 + 0.02 * (y1 - y0))
     axes[0].set_title(f"{spec['case'].upper()} full plate  (nphys={audit['nphys']})", fontsize=11)
     axes[0].set_xlabel("x [mm]"); axes[0].set_ylabel("y [mm]")
-    # zoom around disc (R + 3*l0 margin), color h/l0 with 0.5 reference vmax <=0.8 good
-    zm = R + 3.0 * l0
     ax = axes[1]
     pc2 = PolyCollection(polys, array=vals, cmap="viridis", edgecolors="0.15", linewidths=0.20,
                          clim=(0.10, max(0.75, min(vmax, 1.0))))
     ax.add_collection(pc2)
     for hx, hy, rr in spec["holes"]:
         ax.add_patch(Circle((hx, hy), rr, facecolor="white", edgecolor="black", linewidth=0.9, zorder=5))
-    ax.add_patch(Circle((tx, ty), R, fill=False, edgecolor="red", linewidth=1.7, linestyle="--", zorder=8))
-    ax.plot([tx], [ty], marker="*", color="red", ms=11, zorder=9)
-    ax.set_xlim(tx - zm, tx + zm); ax.set_ylim(ty - zm, ty + zm)
-    ax.add_patch(Circle((tx, ty), R, fill=False, edgecolor="red", linewidth=1.7, linestyle="--", zorder=8))
-    ax.set_title(f"{spec['case'].upper()} disc zoom R=4*l0  max h/l0(area)={audit['disc_h_sqrt_area_over_l0_max']:.3f}", fontsize=11)
-    ax.set_xlabel("x [mm]")
-    if spec.get("annulus_holes"):
-        title_note = f" + thin {len(spec['annulus_holes'])} hole annulus/annuli"
+    if notch_present:
+        zm = R + 3.0 * l0
+        ax.add_patch(Circle((tx, ty), R, fill=False, edgecolor="red", linewidth=1.7, linestyle="--", zorder=8))
+        ax.plot([tx], [ty], marker="*", color="red", ms=11, zorder=9)
+        ax.set_xlim(tx - zm, tx + zm); ax.set_ylim(ty - zm, ty + zm)
+        ax.set_title(f"{spec['case'].upper()} disc zoom R=4*l0  max h/l0(area)={audit['disc_h_sqrt_area_over_l0_max']:.3f}", fontsize=11)
+        title_note = (f" + thin {len(spec['annulus_holes'])} hole annulus/annuli" if spec.get("annulus_holes") else " (disc only; no path band)")
+        footer = (f"l0={l0} mm; R=4*l0={R:.4g} mm; disc centre={spec['notch_xy']}; black=coarse far field; "
+                  f"h<=l0/2 inside disc={audit['disc_frac_h_le_0p5']*100:.1f}% (max sqrt-area h/l0={audit['disc_h_sqrt_area_over_l0_max']:.3f}, "
+                  f"max-edge h/l0={audit['disc_h_max_edge_over_l0_max']:.3f}){title_note}")
     else:
-        title_note = " (disc only; no path band)"
-    fig.text(0.02, 0.015,
-             f"l0={l0} mm; R=4*l0={R:.4g} mm; disc centre={spec['notch_xy']}; black=coarse far field; "
-             f"h<=l0/2 inside disc={audit['disc_frac_h_le_0p5']*100:.1f}% (max sqrt-area h/l0={audit['disc_h_sqrt_area_over_l0_max']:.3f}, "
-             f"max-edge h/l0={audit['disc_h_max_edge_over_l0_max']:.3f}){title_note}"
-             + ("  [PROVISIONAL C4 centre: no geometric notch in 7-hole mesh]" if spec.get("provisional") else ""),
-             fontsize=8.5)
+        ax.set_xlim(0.05, 0.95); ax.set_ylim(0.05, 0.95)
+        ax.set_title(f"{spec['case'].upper()} ANNULI-ONLY zoom (no notch, no disc)  max annulus h/l0(area)={audit['annulus_h_over_l0_max']:.3f}", fontsize=11)
+        footer = (f"l0={l0} mm; NO geometric notch/slit -> generalized step-0 annuli-only; no disc and no hotspot/prior-solution centre; "
+                  f"thin annuli at {len(spec['annulus_holes'])} holes (r+0.5*l0), max h/l0={audit['annulus_h_over_l0_max']:.3f}; "
+                  f"first tip-disc created by damage trigger at initiation")
+    ax.set_xlabel("x [mm]")
+    fig.text(0.02, 0.015, footer, fontsize=8.5)
     fig.colorbar(pc2, ax=axes, fraction=0.025, pad=0.02, label="sqrt(area) h / l0")
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, bbox_inches="tight")
@@ -325,15 +337,24 @@ def plot_case(spec, audit, nodes, quads, tris, out_png):
 
 def main():
     OUTDIR.mkdir(parents=True, exist_ok=True)
+    selected = {a.lower() for a in sys.argv[1:]}
+    audit_path = OUTDIR / "disc_donor_step0_audit.json"
+    old_audit = {}
+    if audit_path.exists():
+        for d in json.loads(audit_path.read_text(encoding="utf-8")).get("donors", []):
+            old_audit[d["case"]] = d
     audits = []
     for spec in SPECS:
+        if selected and spec["case"] not in selected and spec["case"] in old_audit:
+            audits.append(old_audit[spec["case"]])
+            continue
         audit, nodes, quads, tris = refine_step0(spec)
-        png = OUTDIR / f"{spec['case']}_disc4l0_mesh.png"
+        image_name = spec.get("image_name") or f"{spec['case']}_disc4l0_mesh.png"
+        png = OUTDIR / image_name
         plot_case(spec, audit, nodes, quads, tris, png)
         audit["image"] = str(png.relative_to(REPO)).replace("\\", "/")
         audit["image_sha256"] = hashlib.sha256(png.read_bytes()).hexdigest().upper()
         audits.append(audit)
-    # 2x2 composite
     from PIL import Image
     ims = [Image.open(REPO / a["image"]).convert("RGB") for a in audits]
     w = max(im.width for im in ims); h = max(im.height for im in ims)
@@ -343,19 +364,21 @@ def main():
     comp_path = OUTDIR / "cases1_4_disc4l0_composite.png"
     comp.save(comp_path)
     summary = {
-        "schema": "DISC_DONOR_STEP0_APPROVAL_V1",
-        "status": "AWAITING_OWNER_VISUAL_APPROVAL_NO_SUBMISSION",
+        "schema": "DISC_DONOR_STEP0_APPROVAL_V2_GENERALIZED",
+        "status": "CASES1-3_OWNER_APPROVED; CASE4_OPTION1_ANNULI_ONLY_OWNER_DIRECTED",
         "framework_remesh_routine": "conforming_green_refiner.refine_multilevel_red_green_from_base",
+        "step0_policy": "coarse global base mesh + disc R=4*l0 only at each geometric notch tip if present; thin annulus r+0.5*l0 at every hole; no geometric notch -> annuli-only; no hotspot/prior-solution centre; first tip-disc created later by damage trigger at initiation",
         "disc_radius_l0": 4.0, "disc_h_over_l0_limit": 0.5,
         "composite_image": str(comp_path.relative_to(REPO)).replace("\\", "/"),
         "composite_image_sha256": hashlib.sha256(comp_path.read_bytes()).hexdigest().upper(),
         "donors": audits,
     }
-    (OUTDIR / "disc_donor_step0_audit.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    audit_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"composite": summary["composite_image"], "donors": [
         {"case": a["case"], "nphys": a["nphys"], "disc_elems": a["disc_elems"],
          "disc_h_sqrt_max": a["disc_h_sqrt_area_over_l0_max"], "disc_h_edge_max": a["disc_h_max_edge_over_l0_max"],
-         "annulus_elems": a["annulus_elems"], "provisional": a["provisional"]} for a in audits]}, indent=2))
+         "annulus_elems": a["annulus_elems"], "annulus_h_max": a["annulus_h_over_l0_max"],
+         "annuli_only": a.get("annuli_only")} for a in audits]}, indent=2))
 
 
 if __name__ == "__main__":

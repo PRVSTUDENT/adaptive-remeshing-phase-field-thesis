@@ -1,11 +1,12 @@
 {
-  "schema": "DISC_DONOR_STEP0_APPROVAL_V1",
-  "status": "AWAITING_OWNER_VISUAL_APPROVAL_NO_SUBMISSION",
+  "schema": "DISC_DONOR_STEP0_APPROVAL_V2_GENERALIZED",
+  "status": "CASES1-3_OWNER_APPROVED; CASE4_OPTION1_ANNULI_ONLY_OWNER_DIRECTED",
   "framework_remesh_routine": "conforming_green_refiner.refine_multilevel_red_green_from_base",
+  "step0_policy": "coarse global base mesh + disc R=4*l0 only at each geometric notch tip if present; thin annulus r+0.5*l0 at every hole; no geometric notch -> annuli-only; no hotspot/prior-solution centre; first tip-disc created later by damage trigger at initiation",
   "disc_radius_l0": 4.0,
   "disc_h_over_l0_limit": 0.5,
   "composite_image": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/cases1_4_disc4l0_composite.png",
-  "composite_image_sha256": "AFEC613E2EDF6890876DF736A2E29F82CE3F51B5F04994FEF83FD616DF279D85",
+  "composite_image_sha256": "372D8C7C69622CDA9C592B639A2B236111C62970ED7676E6F3A4A39EEC1CAE5D",
   "donors": [
     {
       "case": "case1",
@@ -267,13 +268,12 @@
     },
     {
       "case": "case4",
-      "provisional": true,
-      "disc_basis": "PROVISIONAL: seven-hole coarse mesh has no geometric notch/slit; disc centred on existing C4 coarse-donor initial damage hotspot (0.746194, 0.580866) from 1430822 cycle-01 snapshot; + thin annuli around all 7 holes; owner visual direction required",
-      "disc_center_xy_mm": [
-        0.746194005,
-        0.5808658
-      ],
-      "disc_radius_l0": 4.0,
+      "provisional": false,
+      "annuli_only": true,
+      "notch_tip_present": false,
+      "disc_basis": "NO GEOMETRIC NOTCH/SLIT in seven-hole base donor mesh -> generalized step-0 annuli-only; no disc and no hotspot/prior-solution centre; thin annuli at all 7 holes (r+0.5*l0); first tip-disc created by damage trigger at initiation",
+      "disc_center_xy_mm": null,
+      "disc_radius_l0": null,
       "l0_mm": 0.008,
       "h_allowed_over_l0": 0.5,
       "annulus_width_over_l0": 0.5,
@@ -281,17 +281,17 @@
       "base_sha256": "DDB2924B814341A17163B67D6B74036E778ABEDF4DB789781CB9E20B6C841224",
       "base_nphys": 2566,
       "out_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_disc4l0_donor_v21/PK_C4_DISC4L0_D0.inp",
-      "out_sha256": "6B29C0BE8EBB5C08A3F26DB19B6CB4B8802623DD2457CC0E89AE0CA13AAB2B6A",
-      "nodes": 10090,
-      "q4": 7548,
-      "t3": 3639,
-      "nphys": 11187,
-      "disc_elems": 397,
-      "disc_h_sqrt_area_over_l0_max": 0.350794,
-      "disc_h_sqrt_area_over_l0_median": 0.275209,
-      "disc_h_max_edge_over_l0_max": 0.359322,
-      "disc_frac_h_le_0p5": 1.0,
-      "disc_frac_h_edge_le_0p5": 1.0,
+      "out_sha256": "7E247D4A556AABD1FB3551344B6F299015D024E55E4763EB16E14C7DA698E808",
+      "nodes": 8668,
+      "q4": 6044,
+      "t3": 3803,
+      "nphys": 9847,
+      "disc_elems": 0,
+      "disc_h_sqrt_area_over_l0_max": null,
+      "disc_h_sqrt_area_over_l0_median": null,
+      "disc_h_max_edge_over_l0_max": null,
+      "disc_frac_h_le_0p5": null,
+      "disc_frac_h_edge_le_0p5": null,
       "annulus_elems": 2458,
       "annulus_h_over_l0_max": 0.408379,
       "hole_checks": [
@@ -348,7 +348,7 @@
       "passes": [
         {
           "pass": 1,
-          "marked": 198,
+          "marked": 196,
           "elems": 4243,
           "nodes": 4192,
           "q4": 3639,
@@ -356,7 +356,7 @@
         },
         {
           "pass": 2,
-          "marked": 370,
+          "marked": 354,
           "elems": 6347,
           "nodes": 5896,
           "q4": 4629,
@@ -364,19 +364,19 @@
         },
         {
           "pass": 3,
-          "marked": 755,
-          "elems": 11171,
-          "nodes": 10081,
-          "q4": 7547,
-          "t3": 3624
+          "marked": 672,
+          "elems": 9831,
+          "nodes": 8659,
+          "q4": 6043,
+          "t3": 3788
         },
         {
           "pass": 4,
           "marked": 2,
-          "elems": 11187,
-          "nodes": 10090,
-          "q4": 7548,
-          "t3": 3639
+          "elems": 9847,
+          "nodes": 8668,
+          "q4": 6044,
+          "t3": 3803
         }
       ],
       "remesh_routine": "conforming_green_refiner.refine_multilevel_red_green_from_base (same routine as autonomous cycle receivers)",
@@ -388,8 +388,8 @@
         "load_target_mm": "base_template"
       },
       "status": "FRAMEWORK_REFINED_DONOR_MESH_BUILT_AWAITING_OWNER_VISUAL_APPROVAL_NO_SUBMISSION",
-      "image": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case4_disc4l0_mesh.png",
-      "image_sha256": "F0057B6728CE276EA6D1EA2A6C5B2199CF949E1151C8E12A873E54CE16B71053"
+      "image": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case4_annuli_only_mesh.png",
+      "image_sha256": "C3DFAB64D3235FEB18551D2E00CCB2B744AEE65D99DD790293509CE6DC78F77F"
     }
   ]
 }
