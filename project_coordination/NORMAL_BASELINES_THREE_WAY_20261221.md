@@ -41,7 +41,7 @@ increments cross-checked against STA, and are reproducible from the committed CS
 | 3 | Method A 168 h vs Normal partial | +11.62% | not computable | partial only | not computable | Normal benchmark abandoned |
 | 4 | Method A vs Method C (internal diagnostic) | +3.08% | 21.25% | [0, 0.0125] mm | not computable | both complete and severed |
 | 2, 3 | Method A vs Normal | not computable | not computable | — | — | Case 2 normal is truncated; Case 3 normal abandoned |
-| 4 | Method A vs Normal | **-1.98%** (0.725900 vs 0.740600 kN) | pending computation | [0, 0.010105] mm | 18,921.8 / 117,522 = 0.161 | both complete and severed |
+| 4 | Method A vs Normal | **-1.88%** (0.725895 vs 0.739806 kN, grid) | **5.28%** | [0, 0.010105413] mm | 18,921.8 / 117,522 = 0.161 | both complete and severed |
 
 ## Mandatory disclosures
 

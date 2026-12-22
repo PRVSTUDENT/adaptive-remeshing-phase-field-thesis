@@ -1,0 +1,77 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the Case 4 Normal benchmark terminal result.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C4LONGQ-TERMINAL-20261222-001",
+  "correlation_id": "HND-NORM-C4LONGQ-TERMINAL-20261222-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "The Case 4 Normal longq run completed at 32.6 h of its 168 h budget; damage topology is not yet extracted, so severance rests on the RF2<=5% peak rule.",
+    "expected_numerical_result": "Case 4 Normal accepted as the completed reference, with Method A -1.98% peak and a pending ODB topology extraction.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "reviewed_commit": "9b79f1f23",
+  "stage": "TERMINAL_HARVESTED",
+  "result": {
+    "job": "1430588.mmaster02",
+    "state": "F",
+    "exit_status": 0,
+    "queue": "longq",
+    "requested_walltime_h": 168,
+    "walltime": "32:38:42",
+    "wall_s": 117522,
+    "cpu": "32:35:12",
+    "missing_files": [],
+    "accepted_states": 1913,
+    "peak": {"step": 2, "increment": 252, "u2_mm": 0.0058325145, "rf2_kn": 0.74059965},
+    "terminal": {"step": 2, "increment": 1891, "u2_mm": 0.010105413, "rf2_kn": 0.00081367231},
+    "terminal_pct_of_peak": 0.10986668843281251,
+    "severed_rule": "RF2_terminal <= 5% of peak RF2",
+    "severed": true,
+    "damage_path": "MISSING"
+  },
+  "comparison_vs_method_a_c4": {
+    "job": "1430218.mmaster02",
+    "peak_kn": 0.72589966,
+    "peak_diff_vs_normal_pct": -1.98,
+    "common_interval_mm": [0.0, 0.010105413],
+    "l2_pct": null,
+    "l2_note": "pending computation from the committed curves",
+    "solve_only_cost_ratio": 0.161
+  },
+  "artifacts": {
+    "terminal": "project_coordination/NORMAL_BASELINES_R3_CASE4_1430588_TERMINAL_20261218.json",
+    "curve_csv": "project_coordination/NORMAL_BASELINES_R3_CASE4_1430588_CURVE_20261218.csv",
+    "three_way": "project_coordination/NORMAL_BASELINES_THREE_WAY_20261221.md",
+    "evidence_dir": "models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/normal_case4_1430588"
+  },
+  "image_manifest": [
+    {
+      "case": "case4_normal_1430588",
+      "repo_path": "figures/normal_baseline_r3/fig_case4_normal_1430588_curve.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/9b79f1f23/figures/normal_baseline_r3/fig_case4_normal_1430588_curve.png",
+      "pdf_path": "figures/normal_baseline_r3/fig_case4_normal_1430588_curve.pdf",
+      "starts_at_origin": true,
+      "url_verified": "HTTP 200",
+      "mesh_or_source_revision": "9b79f1f23"
+    }
+  ],
+  "band_job": {
+    "dc": {"id": "1431049.mmaster02", "state": "Q", "queue": "shortq"},
+    "solve": "staged, unsubmitted pending accepted DC receipt",
+    "follow_up": "cron b4b2dc48 polls every 15 min and submits the 168h solve only on an accepted G0 receipt"
+  },
+  "next_operation": "Accept Case 4 Normal 1430588 as the completed severed reference and state the single next operation: retrieve its ODB damage/topology once, and keep the band DC->solve chain gated.",
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C4LONGQ-TERMINAL-20261222-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
