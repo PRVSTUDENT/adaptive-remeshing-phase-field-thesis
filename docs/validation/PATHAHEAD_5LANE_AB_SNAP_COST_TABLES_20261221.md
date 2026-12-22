@@ -9,7 +9,7 @@ Status: master goal **OPEN**, no lane severed yet. PBS scheduler outage since ~1
 | A1 | Case 1 baseline (Case-2 recipe; L7 extent) | C09T7 (1431074, **SEVERED**, snap 103) | 76,256 | 0.90595569 | +14.211% | +10.707% | 0.012 / 0.00021184743 | 0.00021184743 | 0.0234% | 0.04529778 | **YES (Muse 103 confirmed)** |
 | B1 | Case 1 improved | C09L7 (1431048) | 42,723 | 0.79525023 | +0.254% | -2.821% | 0.007233 / 0.66401425 | 0.38787574 | 48.78% | 0.03976251 | No |
 | A2 | Case 4 baseline | C06 (1431022, SEVERED, snap 098) | 89,621 | 0.73939271 | -0.163% | +1.859% | 0.00954 / 0.000525823 | 0.000525823 | 0.071% | 0.03696964 | **YES (Muse 098 confirmed)** |
-| B2 | Case 2 improved (L7 extent) | C16L7 (1431051) | 29,752 | 0.59578681 | +9.376% | -2.058% | 0.0064472187 / 0.55462064 | 0.38753743 | 65.05% | 0.02978934 | No |
+| B2 | Case 2 improved (L7 extent; cosine Step-1 ramp) | C17R1L7 (1431118) | 30,642 | 0.59578681 | +9.376% | -2.058% | 0.0067121719 / 0.54591594 | 0.3165388 | 53.13% | 0.02978934 | No |
 | B3 | Case 4 improved | C08 (1431075, **SEVERED**, snap 104) | 77,895 | 0.74121286 | +0.083% | +2.109% | 0.00879 / 0.000700199 | 0.000700199 | 0.0945% | 0.03706064 | **YES (Muse 104 confirmed)** |
 
 Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.740600 kN (longq pending, disclosed). Method A peaks: Case 1 0.818335 kN; Case 2 0.60830435 kN; Case 4 0.725900 kN. A1 coarse-donor peak +14.211% disclosed; B2 improved-lane peak drift +9.376% vs Normal disclosed (improved peak advantage lost); A2/B3 Case 4 longq comparison pending.
@@ -61,6 +61,7 @@ Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.
 | A2 C06 | 1431022 | 89,621 | 01:15:38 | null (outage) | -49.7229 | 0/0 | +16.1301 | 0.00954 / 0.000525823 | **SEVERED confirmed 098**; major snap accepted; energy imbalance disclosed |
 | B3 C07 | 1431020 | 76,267 | 00:54:21 | null (outage) | -53.3474 | 0/0 | +17.5415 | 0.008665 / 0.060255758 | major snap accepted 099; 8.13% peak; post-snap donor C08 |
 | B2 C17L7 | 1431097 | 30,642 | 00:20:52 | 00:20:46 | n/a | n/a | n/a | 0.0064472187 / 0.55462064 | **REJECTED_NUMERICAL_NONCONVERGENCE** Exit1: step1 hold inc1, force equilibrium not achieved / diverging / 10 cutbacks (1U..10U), 0 accepted increments; no resubmission; review 105 |
+| B2 C17R1L7 | 1431118 | 30,642 | 01:04:37 | 01:04:08 | -4.2704 | 0/0 | +16.1467 | 0.0067121719 / 0.54591594 | cosine Step-1 ramp (21-pt, dt 0.02, INC200); 3 early cutbacks then 80 hold inc + 64 advance inc; terminal RF2 0.3165388 (53.13% peak) |
 
 ## 5. Prepared next cycles (offline-built, locally registered VALIDATED_OK; awaiting PBS qstat recovery; do not resubmit consumed IDs)
 
