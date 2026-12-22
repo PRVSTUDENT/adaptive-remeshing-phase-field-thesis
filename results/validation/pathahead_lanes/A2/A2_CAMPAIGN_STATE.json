@@ -285,7 +285,12 @@
       "exit_status": 0,
       "pbs_walltime": "01:15:38",
       "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case4_pa_c06_u009540_entryq/solve/PK_C4_PA_C06_U009540.inp",
-      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\A2_case4_baseline\\ev_c06\\ev_1431022"
+      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\A2_case4_baseline\\ev_c06\\ev_1431022",
+      "snap_exception_accepted": true,
+      "major_snap": true,
+      "snap_exception_source": "Muse 098",
+      "terminal_rf2_kN": 0.0005258229,
+      "terminal_rf2_pct_peak": 0.071
     }
   ],
   "peak_vs_normal_partial_pct": -0.163,
@@ -321,9 +326,35 @@
       "accepted": true,
       "source": "Muse 077",
       "disclose_in_thesis_table": true
+    },
+    {
+      "cycle": 6,
+      "label": "A2_C06_case4_baseline",
+      "hold_rf2_pct": -49.7229,
+      "e_el_pct": -45.7574,
+      "e_fr_pct": 16.1301,
+      "healing": "0/0",
+      "converged": "Exit0 60 increments S1 inc1-10 + S2 inc1-50 0 cutbacks",
+      "cutoff_step": 2,
+      "cutoff_inc": 50,
+      "cutoff_u2_mm": 0.00954,
+      "cutoff_rf2_kN": 0.0005258229,
+      "terminal_rf2_kN": 0.0005258229,
+      "terminal_tip_xy": [
+        0.0,
+        0.3825
+      ],
+      "terminal_rf2_pct_peak": 0.071,
+      "severed": true,
+      "accepted": true,
+      "major_snap": true,
+      "source": "Muse 098",
+      "do_not_claim_gate_pass": true,
+      "energy_imbalance_disclosure": "Elastic drop (-45.7574%) exceeds fracture rise (+16.1301%); disclose in snap table; not a gate pass; severance confirmed separately.",
+      "disclose_in_thesis_table": true
     }
   ],
-  "post_snap_donor_rule": "Muse 092: apply post-snap donor rule all lanes; A2 C05A8 advance jumped to left boundary at S2 inc33; A2 C06 donor uses post-snap C05 advance terminal S2 inc50 u2=0.00804 RF2=0.12734428 (not mid-advance cutoff S2 inc33).",
+  "post_snap_donor_rule": "A2 lane complete/severed confirmed Muse 098; no next A2 cycle.",
   "advance_events": [
     {
       "cycle": 5,
@@ -341,5 +372,18 @@
       "hold_gate_passed": true,
       "source": "Muse 089"
     }
-  ]
+  ],
+  "latest_terminal": {
+    "cycle": 6,
+    "u2_mm": 0.00954,
+    "rf2_kN": 0.0005258229,
+    "tip_xy": [
+      0.0,
+      0.3825
+    ],
+    "pct_peak": 0.071
+  },
+  "severed_5pct_peak": true,
+  "severance_confirmed_by_muse": "HND-C22R-ADAPTINC-A2-C06-20261222-098",
+  "lane_complete": true
 }

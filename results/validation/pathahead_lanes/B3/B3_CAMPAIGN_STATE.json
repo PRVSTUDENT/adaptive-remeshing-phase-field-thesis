@@ -319,7 +319,12 @@
       "exit_status": 0,
       "pbs_walltime": "00:54:21",
       "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case4_paimp_c07_u008665_entryq/solve/PK_C4_PAIMP_C07_U008665.inp",
-      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\B3_case4_improved\\ev_c07\\ev_1431020"
+      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\B3_case4_improved\\ev_c07\\ev_1431020",
+      "snap_exception_accepted": true,
+      "major_snap": true,
+      "snap_exception_source": "Muse 099",
+      "terminal_rf2_kN": 0.060255758,
+      "terminal_rf2_pct_peak": 8.132
     }
   ],
   "peak_rf2_kN": 0.74121286,
@@ -382,7 +387,7 @@
       "major_snap": true,
       "source": "Muse 086",
       "do_not_claim_gate_pass": true,
-      "energy_imbalance_disclosure": "Elastic energy drop (-31.3542%) far exceeds fracture energy rise (+7.7583%); disclose in thesis snap table; RF2 hold gate (-5% limit) breached and not passed.",
+      "energy_imbalance_disclosure": "Elastic drop (-31.3542%) exceeds fracture rise (+7.7583%); disclose in snap table; not a gate pass.",
       "disclose_in_thesis_table": true
     },
     {
@@ -406,10 +411,48 @@
       "major_snap": true,
       "source": "Muse 092",
       "do_not_claim_gate_pass": true,
-      "donor_flaw_note": "C06 donor was C05 pre-snap cutoff S1 inc2 so snap repeated and u2 stuck 0.00704; B3 C07 MUST use post-snap C06 advance terminal S2 inc50 u2=0.007165 RF2=0.105107 (or hold-end post-snap), NOT S1 inc2 cutoff.",
-      "energy_imbalance_disclosure": "Elastic energy drop (-28.5662%) far exceeds fracture energy rise (+6.2174%); disclose repeated snap + energy imbalance; do not claim gate pass.",
+      "donor_flaw_note": "C06 donor pre-snap C05 cutoff S1 inc2 repeated snap; post-snap donor rule from C07.",
+      "energy_imbalance_disclosure": "Elastic drop (-28.5662%) exceeds fracture rise (+6.2174%); disclose repeated snap + energy imbalance; not a gate pass.",
+      "disclose_in_thesis_table": true
+    },
+    {
+      "cycle": 7,
+      "label": "B3_C07_case4_improved",
+      "hold_rf2_pct": -53.3474,
+      "e_el_pct": -51.1616,
+      "e_fr_pct": 17.5415,
+      "healing": "0/0",
+      "converged": "Exit0 60 increments S1 inc1-10 + S2 inc1-50 0 cutbacks",
+      "cutoff_step": 2,
+      "cutoff_inc": 50,
+      "cutoff_u2_mm": 0.008665,
+      "cutoff_rf2_kN": 0.060255758,
+      "terminal_rf2_kN": 0.060255758,
+      "terminal_tip_xy": [
+        0.0,
+        0.385
+      ],
+      "terminal_rf2_pct_peak": 8.132,
+      "severed": false,
+      "accepted": true,
+      "major_snap": true,
+      "source": "Muse 099",
+      "do_not_claim_gate_pass": true,
+      "post_snap_donor_note": "C07 donor was post-snap C06 terminal S2 inc50 u2=0.007165",
+      "energy_imbalance_disclosure": "Elastic drop (-51.1616%) exceeds fracture rise (+17.5415%); disclose in snap table; not a gate pass.",
       "disclose_in_thesis_table": true
     }
   ],
-  "post_snap_donor_rule": "Muse 092: B3 C07 donor MUST be post-snap C06 advance terminal S2 inc50 u2=0.007165 RF2=0.105107 (or hold-end post-snap), not S1 inc2 cutoff; apply post-snap donor rule all lanes."
+  "post_snap_donor_rule": "Muse 099: B3 C08 donor post-snap terminal C07 S2 inc50 u2=0.008665 RF2=0.060255758; smaller advance to severance <=0.03706064 kN.",
+  "latest_terminal": {
+    "cycle": 7,
+    "u2_mm": 0.008665,
+    "rf2_kN": 0.060255758,
+    "tip_xy": [
+      0.0,
+      0.385
+    ],
+    "pct_peak": 8.132
+  },
+  "severed_5pct_peak": false
 }
