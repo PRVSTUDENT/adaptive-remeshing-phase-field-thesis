@@ -1,0 +1,392 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-DISC4L0-APPROVAL-20261222-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-AUTODRV-DISC4L0-APPROVAL-20261222-001",
+  "task_id": "AUTODRV_DISC4L0_DONOR_APPROVAL_20261222",
+  "title": "22 Dec 2026 disc-donor step-0 meshes Cases1-4 built/committed; owner visual approval required BEFORE any qsub; qdel 1431112/1431113/1431120 confirmed; no new PBS IDs",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "50dd064dabf3c4a943b41f2f617ae3a1d2fb94fb",
+  "status": "DISC_DONOR_STEP0_MESHES_BUILT_AND_IMAGES_COMMITTED_AWAITING_OWNER_VISUAL_APPROVAL_NO_QSUB",
+  "model_used": "Command Code coordinator; free-auditor (stealth/glyph-cluster:free) partial read-only hash/image/audit check hit turn limit; coordinator independently parsed all four decks and verified counts/metrics/URLs locally (free-subagent offload executed).",
+  "owner_authorized_qdel": {
+    "deleted_ids": [
+      "1431112",
+      "1431113",
+      "1431120"
+    ],
+    "partial_evidence_harvest_commit": "9828d7116f707badead9e033ded3a668d86581b6",
+    "verification_after_qdel": {
+      "1431112": {
+        "state": "F",
+        "exit_status": 271,
+        "queue": "mediumq",
+        "case": "C3"
+      },
+      "1431113": {
+        "state": "F",
+        "exit_status": 271,
+        "queue": "mediumq",
+        "case": "C2"
+      },
+      "1431120": {
+        "state": "F",
+        "exit_status": null,
+        "queue": "mediumq",
+        "case": "C4",
+        "note": "terminated while queued"
+      }
+    },
+    "protected_untouched": [
+      "1431119",
+      "1431132",
+      "1431125",
+      "1431126"
+    ],
+    "current_qstat_observation_20261222_165514_cet": {
+      "1431125": "R longq",
+      "1431126": "R mediumq",
+      "1431133": "R shortq (observed; not touched by this action)",
+      "1431135": "Q shortq (observed; not touched by this action)"
+    }
+  },
+  "new_pbs_ids": [],
+  "qsub_executed": false,
+  "no_qsub_until_owner_visual_approval": true,
+  "requested_owner_action": "Visually inspect the four case mesh images and composite at commit-pinned URLs; explicitly approve/reject disc-only refinement and especially the PROVISIONAL Case 4 disc centre; do not submit any disc-donor job until owner visual approval is explicit.",
+  "framework_step0": {
+    "builder_script": "results/validation/adaptive_increment_controller_v1/build_disc_donor_meshes_20261222.py",
+    "builder_sha256": "96D797A6D9C02073232EADB9465CCC127F9FE908146E2DFE5FD73E360362AD8C",
+    "audit_json": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/disc_donor_step0_audit.json",
+    "audit_sha256": "A72E132FC2ABE8CB90B34C9837394F873705318D225A0939A81BBA1254AEE4B9",
+    "remesh_routine": "conforming_green_refiner.refine_multilevel_red_green_from_base (same routine used by autonomous cycle receivers)",
+    "hand_built_decks": false,
+    "initial_refinement_rule": "coarse global base mesh + one disc radius R=4*l0 at notch/initial damage tip; all disc-overlapping elements refined until both sqrt(area)/l0 <= 0.5 and max edge/l0 <= 0.5; graded transition via conforming red-green closure; Case2 + one thin hole annulus (r+0.5*l0), Case4 + thin annuli for all 7 holes; NO refined future crack path/band",
+    "case4_caveat": "Seven-hole base donor PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C has no geometric notch or slit (outer boundary is complete rectangle, 7 circular holes only). C4 disc is PROVISIONAL, centred on existing coarse-donor cycle-01 damage hotspot (0.746194005, 0.5808658) on small-hole h5 rim; owner direction required. No submission until owner decides."
+  },
+  "donors": [
+    {
+      "case_id": "CASE1",
+      "provisional": false,
+      "disc_basis": "geometric notch tip (0.5, 0.5); zero-gap slit root",
+      "disc_center_xy_mm": [
+        0.5,
+        0.5
+      ],
+      "l0_mm": 0.0075,
+      "disc_radius_l0": 4.0,
+      "h_allow_limit_over_l0": 0.5,
+      "annulus_width_over_l0": 0.5,
+      "nodes": 3684,
+      "q4": 3374,
+      "t3": 344,
+      "nphys": 3718,
+      "disc_elems": 481,
+      "disc_h_sqrt_area_over_l0_max": 0.409007,
+      "disc_h_sqrt_area_over_l0_median": 0.343962,
+      "disc_h_max_edge_over_l0_max": 0.425327,
+      "disc_frac_h_le_0p5": 1.0,
+      "disc_frac_h_edge_le_0p5": 1.0,
+      "annulus_elems": 0,
+      "annulus_h_over_l0_max": null,
+      "hole_checks": [],
+      "out_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_disc4l0_donor_v21/PK_C1_DISC4L0_D0.inp",
+      "out_sha256": "8DB817EE320BFA9B99A4F969007A628BBD2F7F9FAC6F1CE1FBCBA25B34C8B551",
+      "base_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/PK_C1_C00_EXP5R2_DONOR_V7.inp",
+      "base_sha256": "1F228A229A0F5B1B6341FDFD39C762FF5EDEC6A27FEFC990202416011E46AFDD",
+      "remesh_routine": "conforming_green_refiner.refine_multilevel_red_green_from_base (same routine as autonomous cycle receivers)"
+    },
+    {
+      "case_id": "CASE2",
+      "provisional": false,
+      "disc_basis": "geometric notch tip (0.5, 0.5); zero-gap slit root; + thin hole annulus",
+      "disc_center_xy_mm": [
+        0.5,
+        0.5
+      ],
+      "l0_mm": 0.0075,
+      "disc_radius_l0": 4.0,
+      "h_allow_limit_over_l0": 0.5,
+      "annulus_width_over_l0": 0.5,
+      "nodes": 5189,
+      "q4": 4380,
+      "t3": 1088,
+      "nphys": 5468,
+      "disc_elems": 625,
+      "disc_h_sqrt_area_over_l0_max": 0.387871,
+      "disc_h_sqrt_area_over_l0_median": 0.290105,
+      "disc_h_max_edge_over_l0_max": 0.425325,
+      "disc_frac_h_le_0p5": 1.0,
+      "disc_frac_h_edge_le_0p5": 1.0,
+      "annulus_elems": 443,
+      "annulus_h_over_l0_max": 0.44573,
+      "hole_checks": [
+        {
+          "cx": 0.65,
+          "cy": 0.65,
+          "r": 0.1,
+          "min_node_r": 0.09999996492254654,
+          "untouched": true
+        }
+      ],
+      "out_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_disc4l0_donor_v21/PK_C2_DISC4L0_D0.inp",
+      "out_sha256": "435DB609AB2E639BFB55A80F4C3180E54F57DE1DDE1FA6CA0E09C1CBF4CE3300",
+      "base_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/PK_C2_C00_EXP5R2_DONOR_V4.inp",
+      "base_sha256": "67E4331A5073C9F6A229D50755FB95E6F2F43394301F535FFE5120F4151A41A2",
+      "remesh_routine": "conforming_green_refiner.refine_multilevel_red_green_from_base (same routine as autonomous cycle receivers)"
+    },
+    {
+      "case_id": "CASE3",
+      "provisional": false,
+      "disc_basis": "geometric open-notch tip (10, 70); slit thickness 0.4 mm",
+      "disc_center_xy_mm": [
+        10.0,
+        70.0
+      ],
+      "l0_mm": 0.285,
+      "disc_radius_l0": 4.0,
+      "h_allow_limit_over_l0": 0.5,
+      "annulus_width_over_l0": 0.5,
+      "nodes": 5541,
+      "q4": 5057,
+      "t3": 543,
+      "nphys": 5600,
+      "disc_elems": 931,
+      "disc_h_sqrt_area_over_l0_max": 0.456269,
+      "disc_h_sqrt_area_over_l0_median": 0.211934,
+      "disc_h_max_edge_over_l0_max": 0.495656,
+      "disc_frac_h_le_0p5": 1.0,
+      "disc_frac_h_edge_le_0p5": 1.0,
+      "annulus_elems": 0,
+      "annulus_h_over_l0_max": null,
+      "hole_checks": [
+        {
+          "cx": 36.5,
+          "cy": 51.0,
+          "r": 10.0,
+          "min_node_r": 9.99999803911567,
+          "untouched": true
+        },
+        {
+          "cx": 20.0,
+          "cy": 20.0,
+          "r": 5.0,
+          "min_node_r": 4.999999991609843,
+          "untouched": true
+        },
+        {
+          "cx": 20.0,
+          "cy": 100.0,
+          "r": 5.0,
+          "min_node_r": 4.999999194167897,
+          "untouched": true
+        }
+      ],
+      "out_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc4l0_donor_v21/PK_C3_DISC4L0_D0.inp",
+      "out_sha256": "B9DAADE5B916D9049563E9C62515C6CDCF3CCEC7127B9972F9777A14D754CCA2",
+      "base_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/solve/PK_C3_C00_EXP5R2_DONOR_V1.inp",
+      "base_sha256": "8997414F29DFC6B21891E25413A97FF2C554287AA1F4170F0536AE1995F70DA1",
+      "remesh_routine": "conforming_green_refiner.refine_multilevel_red_green_from_base (same routine as autonomous cycle receivers)"
+    },
+    {
+      "case_id": "CASE4",
+      "provisional": true,
+      "disc_basis": "PROVISIONAL: seven-hole coarse mesh has no geometric notch/slit; disc centred on existing C4 coarse-donor initial damage hotspot (0.746194, 0.580866) from 1430822 cycle-01 snapshot; + thin annuli around all 7 holes; owner visual direction required",
+      "disc_center_xy_mm": [
+        0.746194005,
+        0.5808658
+      ],
+      "l0_mm": 0.008,
+      "disc_radius_l0": 4.0,
+      "h_allow_limit_over_l0": 0.5,
+      "annulus_width_over_l0": 0.5,
+      "nodes": 10090,
+      "q4": 7548,
+      "t3": 3639,
+      "nphys": 11187,
+      "disc_elems": 397,
+      "disc_h_sqrt_area_over_l0_max": 0.350794,
+      "disc_h_sqrt_area_over_l0_median": 0.275209,
+      "disc_h_max_edge_over_l0_max": 0.359322,
+      "disc_frac_h_le_0p5": 1.0,
+      "disc_frac_h_edge_le_0p5": 1.0,
+      "annulus_elems": 2458,
+      "annulus_h_over_l0_max": 0.408379,
+      "hole_checks": [
+        {
+          "cx": 0.15,
+          "cy": 0.4,
+          "r": 0.1,
+          "min_node_r": 0.0999999900115805,
+          "untouched": true
+        },
+        {
+          "cx": 0.5,
+          "cy": 0.55,
+          "r": 0.1,
+          "min_node_r": 0.09999997594988123,
+          "untouched": true
+        },
+        {
+          "cx": 0.85,
+          "cy": 0.5,
+          "r": 0.1,
+          "min_node_r": 0.09999997509144085,
+          "untouched": true
+        },
+        {
+          "cx": 0.3,
+          "cy": 0.6,
+          "r": 0.05,
+          "min_node_r": 0.0499999760000015,
+          "untouched": true
+        },
+        {
+          "cx": 0.7,
+          "cy": 0.6,
+          "r": 0.05,
+          "min_node_r": 0.0499999760000015,
+          "untouched": true
+        },
+        {
+          "cx": 0.4,
+          "cy": 0.35,
+          "r": 0.05,
+          "min_node_r": 0.049999982200140174,
+          "untouched": true
+        },
+        {
+          "cx": 0.65,
+          "cy": 0.35,
+          "r": 0.05,
+          "min_node_r": 0.04999997600000042,
+          "untouched": true
+        }
+      ],
+      "out_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_disc4l0_donor_v21/PK_C4_DISC4L0_D0.inp",
+      "out_sha256": "6B29C0BE8EBB5C08A3F26DB19B6CB4B8802623DD2457CC0E89AE0CA13AAB2B6A",
+      "base_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C.inp",
+      "base_sha256": "DDB2924B814341A17163B67D6B74036E778ABEDF4DB789781CB9E20B6C841224",
+      "remesh_routine": "conforming_green_refiner.refine_multilevel_red_green_from_base (same routine as autonomous cycle receivers)"
+    }
+  ],
+  "image_manifest": [
+    {
+      "case_id": "CASE1",
+      "artifact_kind": "step0_disc_donor_mesh_approval",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case1_disc4l0_mesh.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/50dd064dabf3c4a943b41f2f617ae3a1d2fb94fb/results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case1_disc4l0_mesh.png",
+      "sha256": "8A76F2BA8025C23E0F2A0DA1DF668C87C01016231034816161863FFF0B0A4460",
+      "verified_http_status": 200,
+      "mesh_source_revision": "commit 50dd064dabf3c4a943b41f2f617ae3a1d2fb94fb; framework builder build_disc_donor_meshes_20261222.py; remesh routine conforming_green_refiner.refine_multilevel_red_green_from_base",
+      "donor_deck_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_disc4l0_donor_v21/PK_C1_DISC4L0_D0.inp",
+      "donor_deck_sha256": "8DB817EE320BFA9B99A4F969007A628BBD2F7F9FAC6F1CE1FBCBA25B34C8B551",
+      "element_count_nphys": 3718,
+      "nodes": 3684,
+      "q4": 3374,
+      "t3": 344,
+      "disc_elems": 481,
+      "disc_h_sqrt_area_over_l0_max": 0.409007,
+      "disc_h_max_edge_over_l0_max": 0.425327,
+      "disc_frac_h_le_0p5": 1.0,
+      "disc_frac_h_edge_le_0p5": 1.0,
+      "annulus_elems": 0,
+      "annulus_h_over_l0_max": null,
+      "provisional": false
+    },
+    {
+      "case_id": "CASE2",
+      "artifact_kind": "step0_disc_donor_mesh_approval",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case2_disc4l0_mesh.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/50dd064dabf3c4a943b41f2f617ae3a1d2fb94fb/results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case2_disc4l0_mesh.png",
+      "sha256": "9E98E361749B280F553E491D7764F7FF78B7EB4B5572D2A0185CE9A30208391F",
+      "verified_http_status": 200,
+      "mesh_source_revision": "commit 50dd064dabf3c4a943b41f2f617ae3a1d2fb94fb; framework builder build_disc_donor_meshes_20261222.py; remesh routine conforming_green_refiner.refine_multilevel_red_green_from_base",
+      "donor_deck_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_disc4l0_donor_v21/PK_C2_DISC4L0_D0.inp",
+      "donor_deck_sha256": "435DB609AB2E639BFB55A80F4C3180E54F57DE1DDE1FA6CA0E09C1CBF4CE3300",
+      "element_count_nphys": 5468,
+      "nodes": 5189,
+      "q4": 4380,
+      "t3": 1088,
+      "disc_elems": 625,
+      "disc_h_sqrt_area_over_l0_max": 0.387871,
+      "disc_h_max_edge_over_l0_max": 0.425325,
+      "disc_frac_h_le_0p5": 1.0,
+      "disc_frac_h_edge_le_0p5": 1.0,
+      "annulus_elems": 443,
+      "annulus_h_over_l0_max": 0.44573,
+      "provisional": false
+    },
+    {
+      "case_id": "CASE3",
+      "artifact_kind": "step0_disc_donor_mesh_approval",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case3_disc4l0_mesh.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/50dd064dabf3c4a943b41f2f617ae3a1d2fb94fb/results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case3_disc4l0_mesh.png",
+      "sha256": "7DD768FD7F3321ED27D1F2074B552C2C6725BA34F2A6254F8BBAE380D8EA28E2",
+      "verified_http_status": 200,
+      "mesh_source_revision": "commit 50dd064dabf3c4a943b41f2f617ae3a1d2fb94fb; framework builder build_disc_donor_meshes_20261222.py; remesh routine conforming_green_refiner.refine_multilevel_red_green_from_base",
+      "donor_deck_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc4l0_donor_v21/PK_C3_DISC4L0_D0.inp",
+      "donor_deck_sha256": "B9DAADE5B916D9049563E9C62515C6CDCF3CCEC7127B9972F9777A14D754CCA2",
+      "element_count_nphys": 5600,
+      "nodes": 5541,
+      "q4": 5057,
+      "t3": 543,
+      "disc_elems": 931,
+      "disc_h_sqrt_area_over_l0_max": 0.456269,
+      "disc_h_max_edge_over_l0_max": 0.495656,
+      "disc_frac_h_le_0p5": 1.0,
+      "disc_frac_h_edge_le_0p5": 1.0,
+      "annulus_elems": 0,
+      "annulus_h_over_l0_max": null,
+      "provisional": false
+    },
+    {
+      "case_id": "CASE4",
+      "artifact_kind": "step0_disc_donor_mesh_approval",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case4_disc4l0_mesh.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/50dd064dabf3c4a943b41f2f617ae3a1d2fb94fb/results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case4_disc4l0_mesh.png",
+      "sha256": "F0057B6728CE276EA6D1EA2A6C5B2199CF949E1151C8E12A873E54CE16B71053",
+      "verified_http_status": 200,
+      "mesh_source_revision": "commit 50dd064dabf3c4a943b41f2f617ae3a1d2fb94fb; framework builder build_disc_donor_meshes_20261222.py; remesh routine conforming_green_refiner.refine_multilevel_red_green_from_base",
+      "donor_deck_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_disc4l0_donor_v21/PK_C4_DISC4L0_D0.inp",
+      "donor_deck_sha256": "6B29C0BE8EBB5C08A3F26DB19B6CB4B8802623DD2457CC0E89AE0CA13AAB2B6A",
+      "element_count_nphys": 11187,
+      "nodes": 10090,
+      "q4": 7548,
+      "t3": 3639,
+      "disc_elems": 397,
+      "disc_h_sqrt_area_over_l0_max": 0.350794,
+      "disc_h_max_edge_over_l0_max": 0.359322,
+      "disc_frac_h_le_0p5": 1.0,
+      "disc_frac_h_edge_le_0p5": 1.0,
+      "annulus_elems": 2458,
+      "annulus_h_over_l0_max": 0.408379,
+      "provisional": true
+    },
+    {
+      "case_id": "CASES1-4_COMPOSITE",
+      "artifact_kind": "step0_disc_donor_composite_approval",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/cases1_4_disc4l0_composite.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/50dd064dabf3c4a943b41f2f617ae3a1d2fb94fb/results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/cases1_4_disc4l0_composite.png",
+      "sha256": "AFEC613E2EDF6890876DF736A2E29F82CE3F51B5F04994FEF83FD616DF279D85",
+      "verified_http_status": 200,
+      "mesh_source_revision": "commit 50dd064dabf3c4a943b41f2f617ae3a1d2fb94fb"
+    }
+  ],
+  "verification": {
+    "independent_deck_parse": "Coordinator independently parsed all four committed decks: element/node counts and SHA256 match audit JSON; disc overlap counts and max h metrics match; UEL properties count=4 each; boundary sets present; holes untouched all cases; far-field coarse distribution outside disc/annuli retains coarse median h/l0=2.46/2.17/0.84/0.60 for C1/C2/C3/C4 (no path band). C4 annulus_elems audit=2458 includes 77 elements overlapping disc; independent non-disc annulus count=2381 with same max h/l0=0.408379.",
+    "commit_pinned_urls": "All five image URLs verified HTTP 200 at commit 50dd064dabf3c4a943b41f2f617ae3a1d2fb94fb.",
+    "free_auditor": "free-auditor (stealth/glyph-cluster:free) verified audit/deck/image sha256 matches and image files exist; hit turn limit before independent deck parsing, so coordinator completed independent verification.",
+    "audit_status": "AWAITING_OWNER_VISUAL_APPROVAL_NO_SUBMISSION; C4 provisional"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_complex_models_sequential",
+    "numerical_uncertainty": "Step-0 disc-donor meshes built for Cases1-4 using framework conforming red-green refinement: C1 3718 elems/disc481/max h_sqrt/l0=0.409007/max edge/l0=0.425327; C2 5468/625/0.387871/0.425325/annulus443 max0.44573; C3 5600/931/0.456269/0.495656; C4 11187/397/0.350794/0.359322/annulus2458 max0.408379; all 100% disc h<=0.5*l0; C4 disc centre provisional (no geometric notch in seven-hole mesh); no qsub yet; owner visual approval pending.",
+    "expected_numerical_result": "Owner/Muse visual approval or rejection of framework-generated disc-only step-0 donor meshes and Case4 provisional centre; if approved, authorize immediate prep/submission of four disc-donor Cases1-4 runs under same frozen v2.3.0/V21; if rejected, direct sole correction/recenter for rebuild without changing R=4*l0 without owner approval; Master OPEN.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
