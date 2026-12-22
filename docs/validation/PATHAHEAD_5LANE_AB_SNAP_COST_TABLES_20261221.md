@@ -10,7 +10,7 @@ Status: master goal **OPEN**, no lane severed yet. PBS scheduler outage since ~1
 | B1 | Case 1 improved | C09L7 (1431048) | 42,723 | 0.79525023 | +0.254% | -2.821% | 0.007233 / 0.66401425 | 0.38787574 | 48.78% | 0.03976251 | No |
 | A2 | Case 4 baseline | C06 (1431022, SEVERED, snap 098) | 89,621 | 0.73939271 | -0.163% | +1.859% | 0.00954 / 0.000525823 | 0.000525823 | 0.071% | 0.03696964 | **YES (Muse 098 confirmed)** |
 | B2 | Case 2 improved (L7 extent) | C16L7 (1431051) | 29,752 | 0.59578681 | +9.376% | -2.058% | 0.0064472187 / 0.55462064 | 0.38753743 | 65.05% | 0.02978934 | No |
-| B3 | Case 4 improved | C07 (1431020, major snap 099) | 76,267 | 0.74121286 | +0.083% | +2.109% | 0.008665 / 0.060255758 | 0.060255758 | 8.13% | 0.03706064 | No |
+| B3 | Case 4 improved | C08 (1431075, **SEVERED**, snap 104) | 77,895 | 0.74121286 | +0.083% | +2.109% | 0.00879 / 0.000700199 | 0.000700199 | 0.0945% | 0.03706064 | **YES (Muse 104 confirmed)** |
 
 Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.740600 kN (longq pending, disclosed). Method A peaks: Case 1 0.818335 kN; Case 2 0.60830435 kN; Case 4 0.725900 kN. A1 coarse-donor peak +14.211% disclosed; B2 improved-lane peak drift +9.376% vs Normal disclosed (improved peak advantage lost); A2/B3 Case 4 longq comparison pending.
 
@@ -27,6 +27,7 @@ Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.
 | A2 C06 | -49.7229 | -45.7574 | +16.1301 | 0/0 | S2 inc50 u2 0.00954 | tip (0.0, 0.3825); 60 contiguous increments 0 cutbacks | 0.000525823 [0.071%] | Muse 098 | Accepted MAJOR snap + **SEVERED CONFIRMED**; energy imbalance disclosed, not gate pass; A2 lane complete |
 | B3 C07 | -53.3474 | -51.1616 | +17.5415 | 0/0 | S2 inc50 u2 0.008665 | tip (0.0, 0.385); 60 contiguous increments 0 cutbacks | 0.060255758 [8.13%] | Muse 099 | Accepted MAJOR snap; energy imbalance disclosed, not gate pass; continue smaller advance C08 post-snap |
 | A1 C09T7 | -99.9585 | -99.9446 | +143.7048 | 0/0 | S2 inc64 terminal u2 0.012 | tip (1.0, 0.4375); 74 contiguous increments 0 cutbacks; hold start 0.11723262→inc1 0.09240956→end 0.00022111302 | 0.00021184743 [0.0234%] | Muse 103 | Accepted MAJOR snap + **SEVERED CONFIRMED**; energy imbalance disclosed not gate pass; A1 lane complete |
+| B3 C08 | -37.1779 | -40.2904 | +4.0816 | 0/0 | S2 inc50 terminal u2 0.00879 | tip (0.0, 0.385); 60 contiguous increments 0 cutbacks; hold start 0.060255758→inc1 0.059831254→end 0.03785396 | 0.00070019916 [0.0945%] | Muse 104 | Accepted MAJOR snap + **SEVERED CONFIRMED**; energy imbalance disclosed not gate pass; B3 lane complete |
 
 ## 3. Rejections, reclassifications, wasted-cycle and extent cost
 
