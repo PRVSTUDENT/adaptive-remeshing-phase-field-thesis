@@ -21,3 +21,6 @@
 - A/B/snap/cost tables updated: `docs/validation/PATHAHEAD_5LANE_AB_SNAP_COST_TABLES_20261221.md`.
 - Image manifest refresh for new latest cycles in progress (`PATHAHEAD_5LANE_LATEST_IMAGE_MANIFEST_20261222.{json,md}`).
 - Barrier note: PBS running-job limit 3 with three external jobs R; our four submitted cycles (B1 C09 1431048, B2 C16 1431051, B3 C08 DC 1431052, A1 C09T7 driver) will start as slots free. Monitor with qstat; never duplicate consumed IDs.
+
+## 07:52 queue stall note
+A1 C09T7 DC `1431054.mmaster02` Q (pkg `P1_case1_pa_c09t7_u012000_entryq`) added. All four remaining-lane jobs queued behind external running-job cap: B1 C09 1431048 Q, B2 C16 1431051 Q, B3 C08 DC 1431052 Q, A1 C09 DC 1431054 Q. A2 complete/severed 098. 22 Dec status figure committed (`9ae9c2658`); 20/20 image manifest verified.
