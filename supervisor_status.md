@@ -29,3 +29,6 @@
 
 ## Clean stop note (01:43 CET)
 Local qstat-polling drivers stopped cleanly before PC shutdown (PIDs: 7536,10096,14956,31860,30056). No PBS jobs were cancelled. Cluster jobs continue/queue overnight: A1 C08 1431021 R was running; B3 C07 1431020 Q, A2 C06 1431022 Q, B1 C09 DC 1431046 Q, B2 C16 DC 1431047 Q. Next session: verify qstat, harvest any terminal jobs with normal or exec_record/.sta provenance, seal B1/B2 DC receipts and resume SOLVE as applicable; no duplicate/consumed PBS IDs.
+
+## Clean stop note (01:43 CET)
+Local qstat-polling drivers stopped cleanly before PC shutdown (PIDs: ). No PBS jobs were cancelled. Cluster jobs continue/queue overnight: A1 C08 1431021 R was running; B3 C07 1431020 Q, A2 C06 1431022 Q, B1 C09 DC 1431046 Q, B2 C16 DC 1431047 Q. Next session: verify qstat, harvest any terminal jobs with normal or exec_record/.sta provenance, seal B1/B2 DC receipts and resume SOLVE as applicable; no duplicate/consumed PBS IDs.
