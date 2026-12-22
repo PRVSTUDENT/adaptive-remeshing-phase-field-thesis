@@ -6,7 +6,7 @@ Status: master goal **OPEN**, no lane severed yet. PBS scheduler outage since ~1
 
 | Lane | Case / recipe | Latest accepted | Elems | Campaign peak RF2 (kN) | vs Normal partial | vs Method A | Cutoff u2 (mm) / RF2 (kN) | Latest terminal RF2 (kN) | % peak at terminal | 5% peak threshold (kN) | Severed? |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| A1 | Case 1 baseline (Case-2 recipe; L7 extent) | C08L7 (1431021, snap 097) | 59,614 | 0.90595569 | +14.211% | +10.707% | 0.008513625 / 0.53228908 | 0.11723262 | 12.94% | 0.04529778 | No |
+| A1 | Case 1 baseline (Case-2 recipe; L7 extent) | C09T7 (1431074, **SEVERED**, snap 103) | 76,256 | 0.90595569 | +14.211% | +10.707% | 0.012 / 0.00021184743 | 0.00021184743 | 0.0234% | 0.04529778 | **YES (Muse 103 confirmed)** |
 | B1 | Case 1 improved | C08L7 (1431016) | 40,979 | 0.79525023 | +0.254% | -2.821% | 0.0072328594 / 0.679767 | 0.48736071 | 61.28% | 0.03976251 | No |
 | A2 | Case 4 baseline | C06 (1431022, SEVERED, snap 098) | 89,621 | 0.73939271 | -0.163% | +1.859% | 0.00954 / 0.000525823 | 0.000525823 | 0.071% | 0.03696964 | **YES (Muse 098 confirmed)** |
 | B2 | Case 2 improved (L7 extent) | C15L7 (1431018) | 29,071 | 0.59578681 | +9.376% | -2.058% | 0.006297 / 0.56306852 | 0.43892604 | 73.67% | 0.02978934 | No |
@@ -26,6 +26,7 @@ Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.
 | A1 C08L7 | -7.4778 | -7.4145 | +10.3891 | 0/0 | S2 inc8 u2 0.008513625 | tip (0.7751, 0.4982); terminal tip [1.0, 0.44] right boundary | 0.11723262 [12.94%] | Muse 097 | Accepted documented snap; E_fr rise > elastic drop; C09 uses post-snap terminal donor |
 | A2 C06 | -49.7229 | -45.7574 | +16.1301 | 0/0 | S2 inc50 u2 0.00954 | tip (0.0, 0.3825); 60 contiguous increments 0 cutbacks | 0.000525823 [0.071%] | Muse 098 | Accepted MAJOR snap + **SEVERED CONFIRMED**; energy imbalance disclosed, not gate pass; A2 lane complete |
 | B3 C07 | -53.3474 | -51.1616 | +17.5415 | 0/0 | S2 inc50 u2 0.008665 | tip (0.0, 0.385); 60 contiguous increments 0 cutbacks | 0.060255758 [8.13%] | Muse 099 | Accepted MAJOR snap; energy imbalance disclosed, not gate pass; continue smaller advance C08 post-snap |
+| A1 C09T7 | -99.9585 | -99.9446 | +143.7048 | 0/0 | S2 inc64 terminal u2 0.012 | tip (1.0, 0.4375); 74 contiguous increments 0 cutbacks; hold start 0.11723262→inc1 0.09240956→end 0.00022111302 | 0.00021184743 [0.0234%] | Muse 103 | Accepted MAJOR snap + **SEVERED CONFIRMED**; energy imbalance disclosed not gate pass; A1 lane complete |
 
 ## 3. Rejections, reclassifications, wasted-cycle and extent cost
 

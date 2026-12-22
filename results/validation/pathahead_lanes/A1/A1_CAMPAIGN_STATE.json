@@ -416,7 +416,13 @@
       "exit_status": 0,
       "pbs_walltime": "00:50:53",
       "inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case1_pa_c09t7_u012000_entryq/solve/PK_C1_PA_C09T7_U012000.inp",
-      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\A1_case1_baseline\\ev_c09\\ev_1431074"
+      "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\A1_case1_baseline\\ev_c09\\ev_1431074",
+      "snap_exception_accepted": true,
+      "major_snap": true,
+      "snap_exception_source": "Muse 103",
+      "terminal_rf2_kN": 0.00021184743,
+      "terminal_rf2_pct_peak": 0.0234,
+      "severed": true
     }
   ],
   "peak_vs_normal_partial_pct": 14.211,
@@ -498,18 +504,46 @@
       "accepted": true,
       "source": "Muse 097",
       "disclose_in_thesis_table": true
+    },
+    {
+      "cycle": 9,
+      "label": "A1_C09T7_case1_baseline",
+      "hold_rf2_pct": -99.9585,
+      "e_el_pct": -99.9446,
+      "e_fr_pct": 143.7048,
+      "healing": "0/0",
+      "converged": "Exit0 74 increments S1 inc1-10 + S2 inc1-64 0 cutbacks",
+      "cutoff_step": 2,
+      "cutoff_inc": 64,
+      "cutoff_u2_mm": 0.012,
+      "cutoff_rf2_kN": 0.00021184743,
+      "terminal_rf2_kN": 0.00021184743,
+      "terminal_tip_xy": [
+        1.0,
+        0.4375
+      ],
+      "terminal_rf2_pct_peak": 0.0234,
+      "severed": true,
+      "accepted": true,
+      "major_snap": true,
+      "source": "Muse 103",
+      "do_not_claim_gate_pass": true,
+      "energy_imbalance_disclosure": "Elastic collapse (-99.9446%) far exceeds fracture rise (+143.7048% of small E_fr); disclose major snap; not a gate pass; severance confirmed separately.",
+      "disclose_in_thesis_table": true
     }
   ],
-  "post_snap_donor_rule": "Muse 097: A1 C09 donor post-snap terminal C08 S2 inc64 u2=0.0115 RF2=0.11723262, not mid-advance cutoff S2 inc8; smaller advance to severance <=0.04530 kN.",
+  "post_snap_donor_rule": "A1 lane complete/severed confirmed Muse 103; no A1 next cycle.",
   "latest_terminal": {
-    "cycle": 8,
-    "u2_mm": 0.0115,
-    "rf2_kN": 0.11723262,
+    "cycle": 9,
+    "u2_mm": 0.012,
+    "rf2_kN": 0.00021184743,
     "tip_xy": [
       1.0,
-      0.44
+      0.4375
     ],
-    "pct_peak": 12.94
+    "pct_peak": 0.0234
   },
-  "severed_5pct_peak": false
+  "severed_5pct_peak": true,
+  "severance_confirmed_by_muse": "HND-C22R-ADAPTINC-A1-C09T7-20261222-103",
+  "lane_complete": true
 }
