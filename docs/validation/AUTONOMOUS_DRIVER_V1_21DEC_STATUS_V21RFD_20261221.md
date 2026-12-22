@@ -87,5 +87,12 @@ Reference peaks used for % columns (corrected per Muse 21 Dec 2026): **Normal** 
 - **1431065 C3 V21RFD3 submitted once:** new config `case3_v8.json`, package `P3_case3_singlejob_v21rfd3_mediumq64_entryq`, bundle `9453973F...`, manifest `DA8E1719...`, mediumq 64 GB/36 h, Q at 09:35; old job names consumed (1430835, 1431023) never resubmitted. Same frozen v2.3.0/V21 driver/gates/config policy; broad-band donor and all healing/conforming/slit-tip fixes included.
 - **State after submissions:** `1431015` C1 V21RFDB R (17 accepted at 08:09Z, peak `0.75365486`, c17 `0.47422879` = 62.9239% peak, cycle18 running); `1431019` C4 V21RFD Q; `1431050` C2 V21RFDB_R1 Q; `1431065` C3 V21RFD3 Q. No duplicates; other jobs untouched. Master OPEN.
 
+## 22 Dec 11:25 CET C1 wall-budget pause + resume submit
+
+- **1431015 C1 V21RFDB harvested once (`case1_real_v21rfdb`):** F/Exit **3**, mediumq 64 GB, wall `11:28:31`, cput `11:17:57`, mem `54.61 GB`. `PAUSED_WALL_BUDGET` (`WALL_BUDGET_EXHAUSTED_RESUME_REQUIRED`; wall_budget_sec 39,600): **20 accepted cycles, 0 rejected**; peak `0.75365486 kN` (c12; -4.989% vs Normal 0.793233); c20 RF2 `0.1778257 kN` = **23.5951% peak** (c19 40.864% activated late_stage advance 3.75e-5/100 incs/settle0.45); accepted healing d/h **0/0**; snap exceptions **0**; elems 19,679→20,074; 0 hanging ties; termination `WALL_BUDGET_EXHAUSTED_RESUME_REQUIRED` (not severed; wall budget 11h hit).
+- **1431099 C1 V21RFDB_R1 submitted once:** new named job/contract (old 1431015 consumed), **same run_dir/checkpoint** for continuous `--resume`; config `case1_v15.json` unchanged; bundle `B61E3208...`, manifest `AAAB12A6...`, pbs `568DE8D1...`; mediumq 64 GB/36 h, Q at ~11:25; resume continues cycle21 with late_stage active and all fixes; next: monitor/harvest terminal once.
+- Current queue: `1431019` C4 V21RFD R; `1431050` C2 V21RFDB_R1 R; `1431065` C3 V21RFD3 Q; `1431099` C1 V21RFDB_R1 Q. No duplicates/consumed resubmission; Master OPEN.
+
+
 
 
