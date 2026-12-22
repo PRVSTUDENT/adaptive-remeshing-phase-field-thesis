@@ -4,19 +4,23 @@ import copy
 import hashlib
 import importlib.util
 import json
+import os
 import pprint
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PKG = ROOT / "models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_longq/case3_band"
+TAG = os.environ.get("BAND_TAG", "CASE3_BAND")
+TMPL_TAG = os.environ.get("BAND_TMPL", "CASE3_LONGQ")
+CASE_DIR = os.environ.get("BAND_DIR", "case3_band")
+PKG = ROOT / "models/pandey_kumar_mode1/normal_baseline_20261217/benchmark_longq" / CASE_DIR
 TRUST = ROOT / "scripts/hpc/exp_v5_g0_patch_trust_root.py"
 PF = ROOT / "scripts/hpc/preflight_package49_authorization.py"
 GATE = ROOT / "scripts/hpc/mode1_execution_gate.py"
 GUARD = ROOT / ".agents/scripts/Invoke-GuardedSsh.ps1"
 SUBMIT = ROOT / "scripts/hpc/Submit-Mode1Batch.ps1"
-TMPL = "NORMAL_BASELINE_R3_CASE3_LONGQ_{}_V1"
-NEW = "NORMAL_BASELINE_R3_CASE3_BAND_{}_V1"
+TMPL = "NORMAL_BASELINE_R3_" + TMPL_TAG + "_{}_V1"
+NEW = "NORMAL_BASELINE_R3_" + TAG + "_{}_V1"
 
 
 def load(name, path):
@@ -90,17 +94,19 @@ def main():
 
     ttext = TRUST.read_text(encoding="utf-8")
     marker = "\ndef _req(cond: bool, msg: str) -> None:"
-    block_hdr = "# CASE3_BAND (152,876-quad RIKS) profiles."
+    block_hdr = "# %s profiles." % TAG
     new_block = "\n" + block_hdr + "\nG0_PROFILES.update(" + pprint.pformat(profiles, width=110, sort_dicts=True) + ")\n"
     if block_hdr in ttext:
-        ttext = re.sub(r"\n# CASE3_BAND \(152,876-quad RIKS\) profiles\.\nG0_PROFILES\.update\(.*?\)\n(?=\ndef _req)",
+        ttext = re.sub(r"\n# " + re.escape(TAG) + r" profiles\.\nG0_PROFILES\.update\(.*?\)\n(?=\ndef _req)",
                        new_block, ttext, count=1, flags=re.S)
     else:
         assert ttext.count(marker) == 1
         ttext = ttext.replace(marker, new_block + marker, 1)
-    solve_line = '            "NORMAL_BASELINE_R3_CASE3_LONGQ_SOLVE_V1",\n'
-    assert ttext.count(solve_line) == 1
-    ttext = ttext.replace(solve_line, solve_line + '            "NORMAL_BASELINE_R3_CASE3_BAND_SOLVE_V1",\n', 1)
+    tag_solve = '            "NORMAL_BASELINE_R3_%s_SOLVE_V1",\n' % TAG
+    if tag_solve not in ttext:
+        base_line = '            "NORMAL_BASELINE_R3_CASE3_LONGQ_SOLVE_V1",\n'
+        assert ttext.count(base_line) == 1
+        ttext = ttext.replace(base_line, base_line + tag_solve, 1)
 
     ptext = PF.read_text(encoding="utf-8")
     pm = "\ndef rc03v4_stage1_preflight_binding("
@@ -113,28 +119,25 @@ def main():
         ptext = ptext.replace(pm, pblock + pm, 1)
 
     def add_ids(text):
-        if "CASE3_BAND_DC_V1" in text:
+        if TAG + "_DC_V1" in text:
             return text
-        pair = re.compile(r"(?m)^(\s*)'NORMAL_BASELINE_R3_CASE3_LONGQ_DC_V1', "
-                          r"'NORMAL_BASELINE_R3_CASE3_LONGQ_SOLVE_V1',\s*$")
-        new_pair = ("\n" + r"\1'NORMAL_BASELINE_R3_CASE3_BAND_DC_V1', "
-                    "'NORMAL_BASELINE_R3_CASE3_BAND_SOLVE_V1',")
-        out, n = pair.subn(lambda m: m.group(0).rstrip() + m.expand(new_pair), text)
-        if n:
-            return out
-        single = re.compile(r"(?m)^(\s*)'NORMAL_BASELINE_R3_CASE3_LONGQ_(DC|SOLVE)_V1',\s*$")
-        return single.sub(lambda m: m.group(0).rstrip() + "\n" + m.group(1)
-                          + "'NORMAL_BASELINE_R3_CASE3_BAND_" + m.group(2) + "_V1',", text)
+        prev = TAG[:-1] if TAG.endswith("2") else TAG
+        pair = "'NORMAL_BASELINE_R3_%s_DC_V1', 'NORMAL_BASELINE_R3_%s_SOLVE_V1'," % (prev, prev)
+        if pair in text:
+            return text.replace(pair, pair + "\n"
+                                + "        'NORMAL_BASELINE_R3_%s_DC_V1', 'NORMAL_BASELINE_R3_%s_SOLVE_V1'," % (TAG, TAG))
+        return text
 
     ptext = add_ids(ptext)
     gtext_gate = add_ids(GATE.read_text(encoding="utf-8"))
 
     gtext = GUARD.read_text(encoding="utf-8")
-    if "$isCase3BandDcUpload" not in gtext:
+    prefix = "$is" + TAG.title().replace("_", "")
+    if prefix + "DcUpload" not in gtext:
         defs = []
         for kind in ("dc", "solve"):
             r = records[kind]
-            var = "$isCase3Band" + kind.capitalize() + "Upload"
+            var = prefix + kind.capitalize() + "Upload"
             names = ["preflight_package49_authorization.py", r["deck"],
                      "f42_mixed_uel_committed_obstacle_exp_v5_r3.for", "job_notifications.sh",
                      "n2_execution_guard.py", r["pbs"], r["manifest"], "cb_exec_mode_v3.txt",
@@ -149,14 +152,15 @@ def main():
         gtext = gtext.replace(anchor, "".join(defs) + anchor, 1)
         gmarker = " -or $isNormalR3DcUpload -or $isNormalR3SolveUpload"
         assert gtext.count(gmarker) == 1
-        gtext = gtext.replace(gmarker, gmarker + " -or $isCase3BandDcUpload -or $isCase3BandSolveUpload", 1)
+        gtext = gtext.replace(gmarker, gmarker + " -or %sDcUpload -or %sSolveUpload" % (prefix, prefix), 1)
 
     stext = SUBMIT.read_text(encoding="utf-8")
-    if "CASE3_BAND_DC_V1" not in stext:
-        sanchor = ",'NORMAL_BASELINE_R3_CASE2R2_LONGQ_SOLVE_V1'))"
-        assert stext.count(sanchor) == 1
-        stext = stext.replace(sanchor, sanchor[:-2] + ",'NORMAL_BASELINE_R3_CASE3_BAND_DC_V1',"
-                              "'NORMAL_BASELINE_R3_CASE3_BAND_SOLVE_V1'))", 1)
+    if TAG + "_DC_V1" not in stext:
+        prev = TAG[:-1] if TAG.endswith("2") else "CASE3_LONGQ"
+        sanchor = ",'NORMAL_BASELINE_R3_%s_SOLVE_V1'))" % prev
+        if sanchor in stext:
+            stext = stext.replace(sanchor, sanchor[:-2] + ",'NORMAL_BASELINE_R3_%s_DC_V1',"
+                                  "'NORMAL_BASELINE_R3_%s_SOLVE_V1'))" % (TAG, TAG), 1)
 
     for text, path in ((ttext, TRUST), (ptext, PF), (gtext_gate, GATE)):
         compile(text, str(path), "exec")
