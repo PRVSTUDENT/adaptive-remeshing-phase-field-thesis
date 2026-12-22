@@ -120,6 +120,28 @@ Reference peaks used for % columns (corrected per Muse 21 Dec 2026): **Normal** 
 - **1431120 C4 V21RFD_R1 submitted once:** new job/contract/run_dir/package (`P2_case4_singlejob_v21rfd_r1_pathahead_entryq`), bundle `5FAF146E...`, manifest `A5538A0A...`, pbs `C23E0823...`, config `case4_v15.json`; mediumq 64 GB/36 h; old 1431019 consumed, never resubmitted; local/external donor peak remains `0.73856146 kN` (-0.28% vs Normal 0.740600).
 - Current running/queued: `1431112` C3 V21RFD4 R; `1431113` C2 V21RFDB_R2 R; `1431120` C4 V21RFD_R1 R/Q (active jobs=4 at submit). No duplicates; Master OPEN.
 
+## 22 Dec 15:40 CET peak-force answer and complete finished-job harvest table
+
+### Finished-job table (verified from local evidence; qstat 15:39 confirms no newer finished autodrv jobs)
+
+| PBS ID | Case / donor type | Exit / wall | Cycles acc/rej | Peak kN (vs Normal / vs Method A) | Terminal RF2 (% peak) | Healing d/h | Snaps | Max elems | Cost incl. rejected (rows / total sec) |
+|---|---|---:|---:|---:|---:|---|---|---:|---:|
+| `1431015` | C1 V21RFDB broad damage/tip-derived band (19,679 el) | Exit3 / `11:28:31` PAUSED_WALL_BUDGET | 20 / 0 | `0.75365486` (**-4.989%** Normal 0.793233 / **-4.444%** Method A 0.788708) | c20 `0.1778257` = `23.5951%` | 0/0 | 0 | 20074 | 21 / 41304.197 |
+| `1431099` | C1 V21RFDB_R1 continuous resume (same run_dir/config) | Exit0 / `00:34:52` **COMPLETED_SEVERANCE** | **21 / 0** total | `0.75365486` (**-4.989%** / **-4.444%**) | c21 `0.0046252395` = **`0.6137%` SEVERED** | 0/0 | 1 use c21 `RF2_HOLD_JUMP_-9.1109PCT_OUTSIDE_PM5PCT`; hold-end 0.6137% peak <40%, E_FR +2.2865% <=10%, falling, disclosed | 20219 | 22 / 43391.226 (0 rejected) |
+| `1431017` | C2 V21RFDB broad damage/tip band (15,340 el) | Exit1 / `00:32:11` prep fail | 0 / 0 | donor `0.46413677` (**-14.793%** / **-22.379%**) | n/a | n/a | 0 | donor 15340 | 1 / 1897.901 |
+| `1431050` | C2 V21RFDB_R1 (same broad donor; ratio_cavity receiver) | Exit0 / `01:10:57` STOPPED_PHYSICAL_SNAP_EVENT | 0 / **4** nonconv. h0-h3 | donor-only `0.46413677` (**-14.793%** / **-22.379%**) | `100%` donor-only | n/a | 0 | 21658 | 5 / 4249.873 (4 rejected) |
+| `1431023` | C3 V21RFD2 local/path-ahead refined donor (15,320 el, not broad) | Exit0 / `03:36:02` STOPPED_PHYSICAL_SNAP_EVENT | 4 / 1 | `4.0194412` (**-21.722%** Normal 5.134822 / **-14.909%** Method A 4.7237) | c4 `3.2518727` = `80.9036%`; c5 rejected `2.688972` = `66.8992%` hold `-7.5315%` | 0/0 | 0 | 19056 acc / 23210 rej | 6 / 12957.099 (1 rejected) |
+| `1431065` | C3 V21RFD3 broad-band donor (13,655 el) | Exit1 / `00:00:04` missing config in bundle | 0 / 0 | n/a | n/a | n/a | 0 | n/a | 0 / 0 |
+| `1431019` | C4 V21RFD refined (23,362 el, all-7-hole annuli) | Exit0 / `04:00:07` FAILED_COARSE_DONOR | 0 / 1 donor row | n/a cycle; prior local/external donor peak `0.73856146` (**-0.275%** Normal 0.740600 / **+1.859%** Method A 0.725083) | n/a | n/a | 0 | 23362 donor | 1 / 14401.073 (donor timeout; 1 rejected row) |
+
+- **Peak-force question answered (no guessing):**
+  - **C1 PASS:** broad-band refined donor peak `0.75365486 kN` = **-4.989% vs Normal 0.793233** (coarse was `0.887533` = **+11.888%**), **-4.444% vs Method A 0.788708**; C1 terminal = **0.6137% peak, SEVERED** (1431099 continuous resume).
+  - **C2 peak PASS / severance UNFINISHED:** 1431113 R2 broad-band refined donor cycle peak (cycle3, observed 15:34) `0.5457055 kN` = **+0.182% vs Normal 0.544716** (coarse was `0.640172` = **+17.524%**), **-8.738% vs Method A 0.597955**; 5 accepted cycles at last check, 0 healing; running (not terminal, not guessed).
+  - **C4 UNFINISHED (peak preflight PASS):** refined donor peak verified prior local/external check `0.73856146 kN` = **-0.275% vs Normal 0.740600** (coarse `0.748281` = +1.037%), **+1.859% vs Method A 0.725083**; 1431019 produced no cycle peak (donor timeout at 4 h, converging inc651/time0.873); 1431120 R1 queued/running with per-attempt timeout raised to 8 h; no terminal refined result yet.
+  - **C3 FAIL peak discrepancy / UNFINISHED:** broad damage/tip-derived donor 1431112 current 2 accepted cycles peak `4.0421269 kN` = **-14.429% vs Method A 4.7237** (**-21.280% vs Normal 5.134822**) — does **NOT** clear the peak discrepancy; prior C3 R2 `4.0194412` = -14.909% vs Method A (-21.722% vs Normal); prior coarse/path C3 V7 `4.3803378` = -7.269% vs Method A (-14.693% vs Normal). 1431112 running cycle3+ (2 accepted, 0 healing, 0 snaps); not severed.
+- **Conclusion:** broad-band refined donor clears/closes the peak-force discrepancy for C1 (full severance at 0.6137% peak) and C2 (peak +0.18% vs Normal), and donor preflight is close for C4 (-0.28%); it does **NOT** clear C3 (4.042 vs Method A 4.7237 = -14.43%); C3 remains critical path. Current running: `1431112` C3 R4 R (2 accepted, peak 4.0421), `1431113` C2 R2 R (5 accepted, peak .54571), `1431120` C4 R1 Q. No new submissions made in this harvest handoff window.
+
+
 
 
 
