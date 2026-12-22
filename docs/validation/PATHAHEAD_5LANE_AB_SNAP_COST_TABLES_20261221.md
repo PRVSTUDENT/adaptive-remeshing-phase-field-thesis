@@ -7,9 +7,9 @@ Status: master goal **OPEN**, no lane severed yet. PBS scheduler outage since ~1
 | Lane | Case / recipe | Latest accepted | Elems | Campaign peak RF2 (kN) | vs Normal partial | vs Method A | Cutoff u2 (mm) / RF2 (kN) | Latest terminal RF2 (kN) | % peak at terminal | 5% peak threshold (kN) | Severed? |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | A1 | Case 1 baseline (Case-2 recipe; L7 extent) | C09T7 (1431074, **SEVERED**, snap 103) | 76,256 | 0.90595569 | +14.211% | +10.707% | 0.012 / 0.00021184743 | 0.00021184743 | 0.0234% | 0.04529778 | **YES (Muse 103 confirmed)** |
-| B1 | Case 1 improved | C08L7 (1431016) | 40,979 | 0.79525023 | +0.254% | -2.821% | 0.0072328594 / 0.679767 | 0.48736071 | 61.28% | 0.03976251 | No |
+| B1 | Case 1 improved | C09L7 (1431048) | 42,723 | 0.79525023 | +0.254% | -2.821% | 0.007233 / 0.66401425 | 0.38787574 | 48.78% | 0.03976251 | No |
 | A2 | Case 4 baseline | C06 (1431022, SEVERED, snap 098) | 89,621 | 0.73939271 | -0.163% | +1.859% | 0.00954 / 0.000525823 | 0.000525823 | 0.071% | 0.03696964 | **YES (Muse 098 confirmed)** |
-| B2 | Case 2 improved (L7 extent) | C15L7 (1431018) | 29,071 | 0.59578681 | +9.376% | -2.058% | 0.006297 / 0.56306852 | 0.43892604 | 73.67% | 0.02978934 | No |
+| B2 | Case 2 improved (L7 extent) | C16L7 (1431051) | 29,752 | 0.59578681 | +9.376% | -2.058% | 0.0064472187 / 0.55462064 | 0.38753743 | 65.05% | 0.02978934 | No |
 | B3 | Case 4 improved | C07 (1431020, major snap 099) | 76,267 | 0.74121286 | +0.083% | +2.109% | 0.008665 / 0.060255758 | 0.060255758 | 8.13% | 0.03706064 | No |
 
 Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.740600 kN (longq pending, disclosed). Method A peaks: Case 1 0.818335 kN; Case 2 0.60830435 kN; Case 4 0.725900 kN. A1 coarse-donor peak +14.211% disclosed; B2 improved-lane peak drift +9.376% vs Normal disclosed (improved peak advantage lost); A2/B3 Case 4 longq comparison pending.
