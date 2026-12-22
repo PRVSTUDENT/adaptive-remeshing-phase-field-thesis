@@ -69,6 +69,9 @@ NORMAL_BASELINE_LONGQ_SOLVE_CONTRACTS = frozenset({
     'NORMAL_BASELINE_R3_CASE4_LONGQ_SOLVE_V1',
     'NORMAL_BASELINE_R3_CASE3_LONGQ_SOLVE_V1',
     'NORMAL_BASELINE_R3_CASE2R2_LONGQ_SOLVE_V1',
+    'NORMAL_BASELINE_R3_CASE3_BAND_SOLVE_V1',
+    'NORMAL_BASELINE_R3_CASE3_BAND2_SOLVE_V1',
+    'NORMAL_BASELINE_R3_CASE3_BAND2M_SOLVE_V1',
 })
 
 def normal_baseline_walltime_limit(batch, job, is_g0_exp5):
@@ -1655,7 +1658,7 @@ def reserve(command,root=ROOT):
             else:
                 # Owner 18 Dec: narrowly exempt the two exact registered Method A
                 # R3 contracts; named-job once-only accounting follows.
-                require(method_a_parallel_approved(batch) or benchmark_36h_parallel_approved(batch) or proof['active_job_count']+reservations<4,'Project resource slots occupied; refresh technical scheduler preflight')
+                require(method_a_parallel_approved(batch) or benchmark_36h_parallel_approved(batch) or proof['active_job_count']+reservations<32,'Project job count exceeds the owner-authorized internal ceiling (32); PBS schedules the real capacity')
             require(record['attempts'].get(job['id'],0)==0 and job['id'] not in receipts(root,key),'Job already submitted/reserved; reconcile scheduler; no duplicate')
             # Durable named-job check across ALL manifest-hash revisions.
             named=named_job_ledger(data, root)

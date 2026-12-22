@@ -4611,6 +4611,48 @@ G0_PROFILES.update({'NORMAL_BASELINE_R3_CASE3_BAND2_DC_V1': {'abaqus_mode_flag':
                                              'uel_sha256': '0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A',
                                              'walltime_hours': 168}})
 
+# CASE3_BAND2M profile.
+G0_PROFILES.update({'NORMAL_BASELINE_R3_CASE3_BAND2M_SOLVE_V1': {'abaqus_mode_flag': 'interactive',
+                                              'attempt_id': 'pk_norm_r3_case3_band2m_eq-0001',
+                                              'auth_id': 'PK_NORM_R3_CASE3_BAND2M_EQ-AUTH-0001',
+                                              'campaign_id': 'NORMAL_BASELINE_R3_CASE3_BAND2M',
+                                              'cb_attempt_auth_sha256': 'BABE2F88A636CD4CF13CF138AC30A550C855944CF723FDB2D0A70A76862B8303',
+                                              'cb_exec_mode_sha256': 'A2674298BD6A3B6C39FE7FEC1EB01205A9F0C1753BA5C397ADF916DE698206E6',
+                                              'command': 'powershell -NoProfile -ExecutionPolicy Bypass '
+                                                         '-File .\.agents\scripts\Invoke-GuardedSsh.ps1 '
+                                                         '-RemoteCommand "qsub -q entryq '
+                                                         '/scratchtemp/pr21vyci/runs/mode1_normal_r3_case3_band2m_solve/submit_PK_NORM_R3_CASE3_BAND2M_EQ.pbs"',
+                                              'conn_digest': '7EE6E452AF3FE8D5',
+                                              'contract_id': 'NORMAL_BASELINE_R3_CASE3_BAND2M_SOLVE_V1',
+                                              'd_lb_digest': '29DEF782354A15E2',
+                                              'deck_filename': 'PK_NORMAL_R3_CASE3.inp',
+                                              'deck_heading': 'Method A Adapted Phase-Field Model: '
+                                                              'PK_NORM_R3_CASE3_BAND_FW',
+                                              'deck_sha256': '254DF4ADF58E363727A9BDA389853FD3B2028CB9B57AC4D591EB1BB1FF211729',
+                                              'execution_mode': 'SOLVE',
+                                              'job': 'PK_NORM_R3_CASE3_BAND2M_EQ',
+                                              'job_kind': 'SOLVE',
+                                              'manifest_sha256': 'CB068F9767DDD2D39D9437FCB44705220367AA2B86892F2D665166315F609C7F',
+                                              'mesh_sha256': '7035BF2450D206460EF62940D52610559D7C55B7457C1F49BC6E0158EF9D48C5',
+                                              'nnode': 153674,
+                                              'nphys': 152876,
+                                              'obst_txt_sha256': '7C1EBA7A645AAABE9E2AAE42936B7003B906BA421283CD1806DEDDD7E9CD422C',
+                                              'operation': 'NORMAL_BASELINE_R3_CASE3_BAND2M_SOLVE',
+                                              'pbs': 'submit_PK_NORM_R3_CASE3_BAND2M_EQ.pbs',
+                                              'pbs_sha256': '8667048BE65ED00618DAA6B825D08A52B94F73B153BABFFEBA2B4DA5DF08AD45',
+                                              'predecessor_contract_id': 'NORMAL_BASELINE_R3_CASE3_BAND2_DC_V1',
+                                              'predecessor_job': 'PK_NORM_R3_CASE3_BAND2_EQ_DC',
+                                              'queue': 'entryq',
+                                              'reservation_id': 'RES-PK_NORM_R3_CASE3_BAND2M_EQ-0001',
+                                              'run_dir': '/scratchtemp/pr21vyci/runs/mode1_normal_r3_case3_band2m_solve',
+                                              'stage': 2,
+                                              'stage_kind': 'NORMAL_BASELINE_SOLVE',
+                                              'technical_stage': 'C1-2',
+                                              'uel_anchor_sha256': 'E76B563DAF3817B7392A6194A6CF56056EB9032C0F78C352BF2E13AD715953B5',
+                                              'uel_filename': 'f42_mixed_uel_committed_obstacle_exp_v5_r3.for',
+                                              'uel_sha256': '0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A',
+                                              'walltime_hours': 36}})
+
 def _req(cond: bool, msg: str) -> None:
     if not cond:
         raise ValueError(msg)
@@ -4720,6 +4762,8 @@ def validate_g0_manifest(batch: dict, files: dict, job: dict, manifest_path: Pat
             "NORMAL_BASELINE_R3_CASE4_36H_SOLVE_V1",
             "NORMAL_BASELINE_R3_CASE2R2_36H_SOLVE_V1",
             "NORMAL_BASELINE_R3_CASE3_36H_SOLVE_V1",
+            "NORMAL_BASELINE_R3_CASE3_BAND_SOLVE_V1",
+            "NORMAL_BASELINE_R3_CASE3_BAND2M_SOLVE_V1",
         ) else 12)
         _req(1 <= exp_wall_h <= limit, "EXP_V5 G0 entryq walltime exceeds contract limit")
     _req(batch.get("technical_stage") == exp_stage, "EXP_V5 G0 technical_stage mismatch")

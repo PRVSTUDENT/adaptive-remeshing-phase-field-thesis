@@ -1,0 +1,51 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the Case 3 band-refined normal benchmark.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C3BAND-BOTH-20261222-001",
+  "correlation_id": "HND-NORM-C3BAND-BOTH-20261222-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Both band runs are queued, not started. Severance is unproven; the 36h backup may truncate before severance while the 168h run is authoritative.",
+    "expected_numerical_result": "Severance RF2<=5% of peak with damage topology on the 254DF4AD band deck, compared against Method A 4.7237 kN.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "reviewed_commit": "pending-this-commit",
+  "stage": "BOTH_SOLVES_QUEUED",
+  "pbs": {
+    "longq_168h": {"id": "1431125.mmaster02", "queue": "longq", "state": "Q", "job": "PK_NORM_R3_CASE3_BAND2_EQ"},
+    "mediumq_36h": {"id": "1431126.mmaster02", "queue": "mediumq", "state": "Q", "job": "PK_NORM_R3_CASE3_BAND2M_EQ"},
+    "datacheck": {"id": "1431114.mmaster02", "state": "F", "exit": 0, "walltime": "00:00:50"},
+    "duplicates": "none; only these two PK_NORM jobs in qstat"
+  },
+  "owner_cap_change": {
+    "directive": "owner 22 Dec: remove/raise internal four-active-job cap; PBS schedules real capacity",
+    "changes": "preflight 4->32, gate 4->32; walltime allowance sets extended with CASE3_BAND_SOLVE_V1 and CASE3_BAND2M_SOLVE_V1; once-only, integrity, receipt and duplicate gates unchanged"
+  },
+  "evidence": {
+    "deck_sha256": "254DF4ADF58E363727A9BDA389853FD3B2028CB9B57AC4D591EB1BB1FF211729",
+    "elements": 152876,
+    "step2_riks": "1.0E-4, 1.0, 1.0E-14, 0.01 to u2=0.345606",
+    "g0_stage1_receipt_sha256": "106223BF42599C87D2B0C6481C5E69B320AD06D2437E0B954F95E022C111EB23",
+    "local_datacheck": "Abaqus JOB dcfw COMPLETED, zero errors"
+  },
+  "case4_normal": {
+    "job": "1430588.mmaster02",
+    "result": "Exit 0, 32:38:42, peak 0.74059965 kN, terminal 0.00081367231 kN = 0.110% peak, severed",
+    "method_a_vs_normal": {"peak_error_pct": -1.88, "l2_pct": 5.2811, "interval_mm": [0, 0.010105413], "solve_only_cost_ratio": 0.161},
+    "odb_topology": "retrieval retried; report exact status if it failed"
+  },
+  "next_operation": "Monitor 1431125/1431126; when the first starts, qdel the later duplicate only after confirming its start; harvest the terminal run and compare against Method A 4.7237 kN.",
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C3BAND-BOTH-20261222-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}

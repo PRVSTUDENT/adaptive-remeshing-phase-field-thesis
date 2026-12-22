@@ -842,6 +842,26 @@ G0_EXP5_PREFLIGHT_PROFILES.update({'NORMAL_BASELINE_R3_CASE3_BAND2_DC_V1': {'job
                                              'uel_sha': '0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A',
                                              'walltime_hours': 168}})
 
+# CASE3_BAND2M preflight pin.
+G0_EXP5_PREFLIGHT_PROFILES.update({'NORMAL_BASELINE_R3_CASE3_BAND2M_SOLVE_V1': {'dc_attempt_prefix': 'pk_norm_r3_case3_band2_eq_dc_',
+                                              'dc_contract_id': 'NORMAL_BASELINE_R3_CASE3_BAND2_DC_V1',
+                                              'dc_job': 'PK_NORM_R3_CASE3_BAND2_EQ_DC',
+                                              'dc_manifest_sha': 'E1DAABA6F828BFCD6EBAB6F8B68D290F98AFBC9427B13B981E56B2693E3106E6',
+                                              'dc_reservation_id': 'RES-PK_NORM_R3_CASE3_BAND2_EQ_DC-0002',
+                                              'dc_run_dir': '/scratchtemp/pr21vyci/runs/mode1_normal_r3_case3_band2_dc',
+                                              'deck_heading': 'Method A Adapted Phase-Field Model: '
+                                                              'PK_NORM_R3_CASE3_BAND_FW',
+                                              'job': 'PK_NORM_R3_CASE3_BAND2M_EQ',
+                                              'job_kind': 'SOLVE',
+                                              'manifest_sha': 'CB068F9767DDD2D39D9437FCB44705220367AA2B86892F2D665166315F609C7F',
+                                              'pbs_sha': '8667048BE65ED00618DAA6B825D08A52B94F73B153BABFFEBA2B4DA5DF08AD45',
+                                              'queue': 'entryq',
+                                              'run_dir': '/scratchtemp/pr21vyci/runs/mode1_normal_r3_case3_band2m_solve',
+                                              'stage': 2,
+                                              'uel_file': 'f42_mixed_uel_committed_obstacle_exp_v5_r3.for',
+                                              'uel_sha': '0F8649330769C1BE515F52684CDD27E36EA668CB244DAB68810298C7ABB24E4A',
+                                              'walltime_hours': 36}})
+
 def rc03v4_stage1_preflight_binding(contract_id=RC03V4_STAGE1_CONTRACT_ID):
     is_r3 = (contract_id == RC03V4_R3_STAGE1_CONTRACT_ID)
     return {
@@ -1495,7 +1515,7 @@ def check(payload):
         # run alongside existing jobs. Queue/resource and identity checks remain.
         method_a_parallel = is_g0_exp5_entryq and (method_a_parallel_approved(payload['batch']['adapter'], g0_contract_id)
                                                   or benchmark_36h_parallel_approved(payload['batch']['adapter'], g0_contract_id))
-        require(method_a_parallel or active_count < 4,'Four-job project resource limit reached; preserve running jobs')
+        require(method_a_parallel or active_count < 32,'Project job count exceeds the owner-authorized internal ceiling (32); PBS schedules the real capacity')
         if allow_stalled_reroute:
             require(total_active_count < 8, 'Reroute total scheduler ceiling (>=8) reached')
     facts = {}
