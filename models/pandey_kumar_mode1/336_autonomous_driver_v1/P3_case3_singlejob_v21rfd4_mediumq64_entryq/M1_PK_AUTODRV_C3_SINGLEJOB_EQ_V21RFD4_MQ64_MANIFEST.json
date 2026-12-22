@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE3"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C3_SINGLEJOB_EQ_V21RFD4_MQ64",
+  "campaign_id": "AUTODRV_V1_CASE3_V21RFD4_MQ64",
+  "config_max_cycles": 30,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v8.json",
+  "config_u2_advance_mm": 0.00625,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21rfd4_mediumq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21RFD4_MQ64_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "77bb97f0aa1e6421b9873e3bae015887b3f11820c3b47c888978618c823aa225",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v8.json": "49f41c3406aa9f7cfe224145dbc74489a60014a5ea61cc7f94025c148782c5f7",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "ce0237efebf7da1098225925b2b2c80606f267cc0f67055fa3b23700674404b0"
+  },
+  "files": {
+    "AUTODRV_C3_BUNDLE.tar.gz": "fa8d38c94b3810f956593de45ea43293ad2b783789e61e6bc0d3c78af7ad9603",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21RFD4_MQ64.pbs": "480905cfc7bc9505bc5fca2f2246d903a8e2b6fe955f32eed340efabfc9c128c"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V21RFD4_MQ64",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v21rfd4_mediumq64_entryq/submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21RFD4_MQ64.pbs\"",
+      "command_sha256": "046f737335698d23f46bb5eb7f175ea66e23cf4a508d255f48befd349a2726e9",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21RFD4_MQ64",
+      "input": "AUTODRV_C3_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21RFD4_MQ64.pbs",
+      "purpose": "Autonomous Method C case3 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 36
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V21RFD4_MQ64",
+  "purpose": "C3 frozen v2.3.0 V21RFD4 broad refined-donor rerun (new named job replacing 1431065 whose bundle omitted case3_v8.json due bundle_source_manifest hardcoded config list): PK_C3_BROAD_RFD_D0 13,655 el, h<=l0/2 damage/tip-derived band 6*l0 from terminal c4 snapshot d>=0.5 + tip + notch root, no predefined path coords, band max h/l0 0.4971, 3/3 holes untouched; fixes cycle5 corridor hold jump; V21 params/gates unchanged; mediumq 64GB/36h.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v21rfd4_mediumq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 36
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21RFD4_MQ64",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

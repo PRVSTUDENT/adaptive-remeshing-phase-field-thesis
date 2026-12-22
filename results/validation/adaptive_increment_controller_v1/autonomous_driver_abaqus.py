@@ -2344,6 +2344,11 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
         str(cfg["coarse_donor"]["deck_rel"]),
         "scripts/hpc/notifications/job_notifications.sh",
     ]
+    cfg_dir = "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs"
+    for cp in sorted((root / cfg_dir).glob("*.json")):
+        rel = cp.relative_to(root).as_posix()
+        if rel not in rels:
+            rels.append(rel)
     files = []
     missing = []
     for rel in rels:

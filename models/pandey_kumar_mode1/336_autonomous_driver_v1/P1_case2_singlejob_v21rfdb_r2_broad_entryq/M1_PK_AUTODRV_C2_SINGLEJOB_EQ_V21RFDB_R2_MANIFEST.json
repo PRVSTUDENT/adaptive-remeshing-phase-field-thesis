@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C2_SINGLEJOB_EQ_V21RFDB_R2",
+  "campaign_id": "AUTODRV_V1_CASE2_V21RFDB_R2",
+  "config_max_cycles": 40,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v9.json",
+  "config_u2_advance_mm": 0.0003,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v21rfdb_r2_broad_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V21RFDB_R2_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "77bb97f0aa1e6421b9873e3bae015887b3f11820c3b47c888978618c823aa225",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v9.json": "73e0ebf694752ec213619a715b9ef18e226e4a314ce434ce270ff77fc3171e18",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "ce0237efebf7da1098225925b2b2c80606f267cc0f67055fa3b23700674404b0"
+  },
+  "files": {
+    "AUTODRV_C2_BUNDLE.tar.gz": "3a855fe9cc843422c5d84409c9b1b4bff153f84c2f8be4013ab956cc51b178cf",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21RFDB_R2.pbs": "11428d01970b83a46c779666d156e81fc08554cf4eced3a51b8ff5c5dde104b7"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V21RFDB_R2",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21rfdb_r2_broad_entryq/submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21RFDB_R2.pbs\"",
+      "command_sha256": "7a0dd5e1de99afd0c6dcae6f24c4b38cc99c35cbc4e8a1dd87f3de664ed9df35",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21RFDB_R2",
+      "input": "AUTODRV_C2_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21RFDB_R2.pbs",
+      "purpose": "Autonomous Method C case2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 36
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN_V21RFDB_R2",
+  "purpose": "C2 frozen v2.3.0 V21RFDB_R2 broad refined-donor rerun (new named job after 1431050 consumed): 15,340 el damage/tip-derived broad band h<=l0/2 from terminal c32 snapshot (band max h/l0=0.486; hole untouched), no predefined path coords; loading prefix target 0.0048; fixes ratio_cavity ear-clip sliver T3 (min area 1.94e-9 -> red_green_current conforming receiver) that caused Step-1 hold phase-DOF nonconvergence at cycle1; same causal corridor/hole clearance and V21 physics/gates/advance/snap criteria unchanged; slit-tip host lookup + healing/conforming fixes retained; mediumq 64GB/36h.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21rfdb_r2_broad_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 36
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21RFDB_R2",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

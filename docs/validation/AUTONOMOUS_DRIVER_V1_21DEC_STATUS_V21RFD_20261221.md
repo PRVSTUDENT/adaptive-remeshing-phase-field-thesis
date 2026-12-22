@@ -93,6 +93,27 @@ Reference peaks used for % columns (corrected per Muse 21 Dec 2026): **Normal** 
 - **1431099 C1 V21RFDB_R1 submitted once:** new named job/contract (old 1431015 consumed), **same run_dir/checkpoint** for continuous `--resume`; config `case1_v15.json` unchanged; bundle `B61E3208...`, manifest `AAAB12A6...`, pbs `568DE8D1...`; mediumq 64 GB/36 h, Q at ~11:25; resume continues cycle21 with late_stage active and all fixes; next: monitor/harvest terminal once.
 - Current queue: `1431019` C4 V21RFD R; `1431050` C2 V21RFDB_R1 R; `1431065` C3 V21RFD3 Q; `1431099` C1 V21RFDB_R1 Q. No duplicates/consumed resubmission; Master OPEN.
 
+## 22 Dec 13:45 CET harvest report, C1 severance, and resubmissions
+
+### Finished driver-job evidence table (all harvested once)
+
+| PBS ID | Case / package | State (PBS) | Cycles acc/rej | Peak RF2 (vs Normal / vs Method A) | Terminal RF2 (% peak) | Healing d/h | Snap exceptions | Max elems | Cost rows / total sec |
+|---|---|---|---|---:|---:|---|---|---:|---:|
+| `1431015` | C1 V21RFDB broad (`PK_AUTODRV_C1_SINGLEJOB_EQ_V21RFDB`) | F Exit3 mediumq `11:28:31` `PAUSED_WALL_BUDGET` | 20 / 0 | `0.75365486 kN` (**-4.989%** / **-4.444%**) | c20 `0.1778257 kN` = `23.5951%` | 0/0 | 0 | 20074 | 21 / 41304.197 |
+| `1431099` | C1 V21RFDB_R1 resume same run_dir (`..._R1`) | F Exit0 mediumq `00:34:52` **`COMPLETED_SEVERANCE`** | continuous total **21 / 0** | `0.75365486 kN` (c12; **-4.989%** / **-4.444%**) | c21 `0.0046252395 kN` = **`0.6137%` SEVERED** (threshold `0.037682743 kN`) | 0/0 | 1 use: c21 `RF2_HOLD_JUMP_-9.1109PCT_OUTSIDE_PM5PCT` (hold-end 0.6137% peak <40%, E_FR +2.2865% <=10%, falling RF, disclosed; c21 elems 20219) | 20219 | 22 / 43391.226 (solver 39591.89) |
+| `1431017` | C2 V21RFDB broad (`..._V21RFDB`) | F Exit1 mediumq `00:32:11` | 0 / 0 | coarse donor `0.46413677 kN` (**-14.793%** / **-22.379%**) | n/a (cycle1 prep failed: unresolved host at `(0.5,0.5)`, min dist 0.9358004) | n/a | 0 | coarse donor 15340 | 1 / 1897.901 |
+| `1431050` | C2 V21RFDB_R1 (`..._V21RFDB_R1`) | F Exit0 mediumq `01:10:57` `STOPPED_PHYSICAL_SNAP_EVENT` | 0 / **4** (h0–h3 all `NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT`) | donor-only `0.46413677 kN` (**-14.793%** / **-22.379%**) | `0.46413677 kN` = `100%` donor-only | n/a (0 accepted) | 0 | 21658 | 5 / 4249.873 (incl. 4 rejected) |
+| `1431023` | C3 V21RFD2 (`..._V21RFD2_MQ64`) | F Exit0 mediumq `03:36:02` `STOPPED_PHYSICAL_SNAP_EVENT` | 4 / 1 | `4.0194412 kN` (**-21.722%** / **-7.084%**) | c4 `3.2518727 kN` = `80.9036%`; c5 rejected `2.688972 kN` = `66.8992%` (`RF2_HOLD_JUMP_-7.5315PCT_OUTSIDE_PM5PCT`) | 0/0 | 0 | 23210 (rejected c5); max accepted 19056 | 6 / 12957.099 (incl. rejected) |
+| `1431065` | C3 V21RFD3 (`..._V21RFD3_MQ64`) | F Exit1 mediumq `00:00:04` | 0 / 0 | n/a (missing `case3_v8.json` in bundle) | n/a | n/a | 0 | n/a | 0 / 0 |
+| `1431019` | C4 V21RFD refined (`..._V21RFD`) | **R mediumq 64 GB/36 h** (elapsed ~4 h) | coarse donor running (step1 inc640/time0.851 at 13:44; not yet terminal; no cycles) | donor peak prior local/external check `0.73856146 kN` (-0.28% vs Normal 0.740600) | n/a | n/a | n/a | donor 23362 | n/a (running) |
+
+- **C1 result:** continuous 1431015→1431099 autonomous run on frozen v2.3.0/V21 + broad-band refined donor **COMPLETED_SEVERANCE** at 0.6137% peak; 21 accepted cycles, 0 rejected, 0 d/h healing, one disclosed snap exception at c21; cost CSV includes all 22 rows (donor+21 cycles; no rejected); note `cost_accounting.json` internally labels c21 accepted-snap as accepted_cycle_attempts_count=20/rejected solver bucket while row/CSV status is `ACCEPTED_SNAP_EXCEPTION` accepted=true (accounting-only inconsistency, flagged for Muse).
+- **C2 R1 failure root cause:** ratio_cavity_base ear-clip triangulation produced sliver T3 (`min_t3_area=1.939e-9`, `min_q4_jacobian=6.38e-7`); Step-1 hold force equilibrium nonconvergent at inc1 for all h0-h3. **Fix:** `case2_v9.json` switches C2 cycle refinement to shared `red_green_current` with identical causal corridor/hole-clearance and V21 physics/gates/advance; local synthetic receiver check gave conforming mesh, min T3 area `1.034e-6`, 0 hanging ties.
+- **C3 R3 failure root cause:** `bundle_source_manifest` hardcoded config whitelist omitted new configs (`case3_v8.json`, `case2_v9.json`), so 1431065 exited FileNotFoundError after 4 s. **Fix:** bundle_source_manifest now appends all `autonomous_driver_configs/*.json`; both new bundles verified to contain their config.
+- **Submitted once 22 Dec ~13:40:** `1431112` C3 V21RFD4 broad donor (13,655 el; fresh config/bundle, same broad donor and V21 parameters; mediumq 64 GB/36 h, R); `1431113` C2 V21RFDB_R2 red-green receiver (mediumq 64 GB/36 h, R). Old consumed IDs 1431017/1050/1065 never resubmitted. Current running: `1431019` C4 R, `1431112` C3 R, `1431113` C2 R.
+- Master OPEN pending C2/C3/C4 refined severance + Muse final confirmation; per-cycle images exist for finished runs (C1 continuous 21, C3 R2 5, C2 R1 4); commit-pinned evidence to be refreshed with this checkpoint.
+
+
 
 
 

@@ -1,0 +1,158 @@
+{
+  "config": {
+    "case_id": "case1",
+    "coarse_donor": {
+      "campaign_id": "AUTONOMOUS_DRIVER_V1_CASE1",
+      "causal_cutoff": {
+        "expected_from_recorded": {
+          "note": "Donor coarse mesh h=0.0067..0.0257 mm; receiver refines active corridor until h<=l0/2=0.00375 mm.",
+          "source": "1429623.mmaster02 (PK_C1_C00_EXP5R2_DONOR_V7_EQ) Step-1 chronological first crossing of max_d>=0.30"
+        },
+        "fallback": "last_frame",
+        "rule": "max_d_threshold",
+        "scan": "chronological_first_crossing",
+        "threshold": 0.3
+      },
+      "deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_broad_refined_donor_v21/PK_C1_BROAD_RFD_D0.inp",
+      "job_base": "AUTOC1_C00_COARSE",
+      "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+    },
+    "cycle": {
+      "cosine_ramp_points": 25,
+      "hold_gate_pct": 5.0,
+      "iteration_cap": 90,
+      "late_stage": {
+        "enabled": true,
+        "rf2_below_pct_of_peak": 50,
+        "step2_num_increments": 100,
+        "step2_settle_frac": 0.45,
+        "u2_advance_mm": 3.75e-05
+      },
+      "max_cycles": 40,
+      "max_halvings": 3,
+      "refinement": {
+        "ratio": 1.25,
+        "red_green": {
+          "allowed_max_level": 3,
+          "apply_arc_snapback": false,
+          "corridor": {
+            "corridor_x_max_mm": 1.0,
+            "corridor_x_min_mm": 0.0,
+            "corridor_y_max_mm": 1.0,
+            "corridor_y_min_mm": 0.0,
+            "damage_node_threshold": 0.15,
+            "half_height_mm": 0.05,
+            "hole_clearance_mm": 0.0,
+            "include_damage_wake": true,
+            "tip_ahead_mm": 0.085,
+            "wake_back_mm": 0.002
+          },
+          "enforce_donor_h_le_l0_half": true,
+          "flank_aware": true,
+          "max_elem_d_elem": 0.6,
+          "max_refinement_iterations": 3,
+          "min_elem_area_mm2": 1e-05,
+          "notes": "DRIVER_PATHAHEAD_UPGRADE_V1: conforming 1.25x red-green with causal damage corridor (path-ahead guard), ZZ error proxy top fraction/count, multi-level refinement until active-band h<=l0/2, slit-safe, 0 hanging ties.",
+          "zz_top_count": 150,
+          "zz_top_frac": 0.02
+        },
+        "strategy": "red_green_current"
+      },
+      "rollback": {
+        "policy": "half_advance"
+      },
+      "severance": {
+        "rf2_fraction_of_peak": 0.05
+      },
+      "snap_exception": {
+        "disclose": true,
+        "enabled": true,
+        "max_abs_e_fr_hold_jump_pct": 10,
+        "require_falling_rf2": true,
+        "require_healing_zero": true,
+        "rf2_below_pct_of_peak": 40
+      },
+      "step1_line_search": false,
+      "step1_time_inc_controls": [
+        120,
+        120,
+        140,
+        200,
+        150,
+        4,
+        100,
+        10
+      ],
+      "step2_extrapolation": "NO",
+      "step2_line_search": false,
+      "step2_num_increments": 80,
+      "step2_ramp": "cosine",
+      "step2_settle_frac": 0.4,
+      "stop_on_invariant_hold_breach": true,
+      "u2_advance_mm": 7.5e-05,
+      "wall_budget_sec": 39600.0
+    },
+    "donor_h_guard": {
+      "enabled": true,
+      "max_h_over_l0": 0.5,
+      "tip_radius_l0_mult": 3.0
+    },
+    "geometry": {
+      "bc_collar": {
+        "enabled": true,
+        "include_nodesets": [
+          "N_TOP",
+          "N_BOTTOM",
+          "N_PIN"
+        ],
+        "radius_mm": 0.0
+      },
+      "expected_holes": 0,
+      "hole_radius_check_tol_mm": 1.5e-05,
+      "notch_root_x_mm": 0.5,
+      "plate_bounds": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "slit_a0": 0.5,
+      "slit_y": 0.5,
+      "tip_d_threshold": 0.5,
+      "tip_rule": "max_x_d_ge_threshold"
+    },
+    "l0_mm": 0.0075,
+    "material": {
+      "E_gpa": 210.0,
+      "gc_kn_mm": 0.0027,
+      "k_res": 1e-07,
+      "nu": 0.3,
+      "provenance": "Frozen benchmark constants (G0-03); unchanged by driver."
+    },
+    "path_ahead_guard": {
+      "enabled": true,
+      "max_ahead_mm": 0.085,
+      "max_tip_jump_mm": 0.5,
+      "max_tip_regression_mm": 0.02
+    },
+    "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
+    "solver": {
+      "abaqus_executable": "abaqus",
+      "backend": "abaqus",
+      "cpus": 1,
+      "inactivity_timeout_sec": 7200.0,
+      "job_prefix": "AUTOC1",
+      "memory_gb": 16,
+      "notes": "Single rank serial inside one PBS allocation; no qsub per cycle.",
+      "per_attempt_timeout_sec": 14400.0
+    },
+    "status": "CONFIGURED_PARALLEL_WITH_CASE4_UPGRADED_DRIVER",
+    "title": "C1 V21RFDB broad refined-donor rerun",
+    "upgrade_note": "AUTODRV C1 V21RFDB frozen v2.3.0 broad refined donor: damage/tip-derived band distance<=6*l0 to terminal-snapshot c14 damage nodes (d>=0.50)+notch; 19,679 el; band max h/l0=0.411 (all <=0.5*l0); no predefined path coordinates; causal cutoff max_d~0.30; path-ahead guard unchanged; authorized healing epsilon dd<-1e-6 + conforming slit/repair fixes; V21 params unchanged.",
+    "upgrade_schema": "DRIVER_PATHAHEAD_UPGRADE_V1"
+  },
+  "config_sha256": "D0D93B81B03DDD08E0A6DAE7F589D992AC23140EBB05B31D2243BADAC089EABD",
+  "driver_version": "2.3.0",
+  "mode": "real",
+  "schema": "AUTONOMOUS_DRIVER_CONFIG_SNAPSHOT_V1"
+}
