@@ -46,3 +46,26 @@ Reference peaks used for % columns (corrected per Muse 21 Dec 2026): **Normal** 
   - C2 refined `case2_real_v21rfd`: `full_history.csv`, `cycle_cost_breakdown.csv`, `harvest_audit.json`, `submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21RFD.log` (no run_summary/images due prep failure).
 - Running/queued jobs: evidence not yet harvested (per instruction progress only): C4 coarse 1430822 (`case4_v13.json`), C3 refined 1430835 (`case3_v7.json`), C2/C1 refined packages from commit `949585464` (donor/config/trust updates).
 - Other jobs visible in qstat (1430588 longq `PK_NORM_R*` Normal baseline; 1430840 shortq `PK_C4_PAI*` other lane) are not frozen v2.3.0 V21 driver jobs and were untouched. C3 V8 `1430711` (pre-freeze obsolete Q) was qdel'd once after verifying Q under owner direction; no result.
+
+## 21 Dec 23:47–01:45 CET checkpoint update (PBS restored)
+
+- PBS `qstat` recovered ~23:30 CET; PC shutdown planned 02:00 CET, so tonight's refined runs use mediumq 64 GB / 36 h (queued jobs continue overnight).
+
+### Terminal harvests completed once (evidence-based)
+
+- **1430835 C3 V21RFD (old C3 refined job):** state F, Exit 0, mediumq, walltime `00:00:27`, cput `00:00:22`. Driver `FAILED_COARSE_DONOR` (`COARSE_DONOR_SOLVE_FAILED:SOLVER:NONZERO_EXIT`), 0 accepted / 1 rejected, no peak/terminal/healing/snap/max-elem result. Root cause from donor `.dat`: 2 fatal `*EQUATION` input errors from a template-tail blank line. Old job consumed (never resubmitted). Fixed C3 builder (`mesh_head + tail`), rebuilt deck sha `93FC89E7...`, new named V21RFD2 package/job created; local input datacheck reached `END OF USER INPUT PROCESSING` with no input fatal errors. Evidence: `case3_real_v21rfd/`.
+- **1430822 C4 V21 coarse:** harvested once; actual PBS receipt `F`, Exit 0, shortq, walltime `04:39:46`, cput `04:30:05`, host mnode007/2. `COMPLETED_SEVERANCE`: **22 accepted cycles, 0 rejected**; peak `0.74828066 kN` = **+1.04%** vs Normal C4 partial `0.740600` (+3.20% vs Method A `0.725083`); terminal `0.0011300976 kN` = **0.151% of peak** (threshold `0.037414033 kN`); healing d/h **0/0**; **2 snap exceptions**: c21 `RF2_HOLD_JUMP_-43.4195PCT_OUTSIDE_PM5PCT`, c22 `RF2_HOLD_JUMP_-6.0323PCT_OUTSIDE_PM5PCT` (criterion ±5% `PM5PCT`, disclosed in full_history/cost); max elements `17994`; holes untouched. Evidence: `case4_real_v21/` with 22 per-cycle PNGs, composite `C4_V21_composite_cycles01_11_21_22_mesh_damage.png` (commit `d58bc9bfe74fd969e81572b93a5c6f79c1b63c8c`), cost CSV incl. rejected cycles, run summary, actual PBS receipt.
+
+### Tonight's four submitted refined jobs (same frozen v2.3.0 / V21 configuration; broad-band donors C1/C2; refined donors C3/C4)
+
+| PBS ID | Case / package | Queue | State at checkpoint | Next action |
+|---|---|---|---|---|
+| `1431015.mmaster02` | C1 V21RFDB broad refined 19,679 el (damage/tip-derived band, h/l0 max 0.411) | mediumq 64GB/36h | R (running coarse donor; step1 inc398/time0.796 at 01:38, 12 iter/inc, no failure) | monitor; harvest terminal once; check peak vs Normal 0.793233 and severance |
+| `1431017.mmaster02` | C2 V21RFDB broad refined 15,340 el (damage/tip band h/l0 max 0.486, prefix target 0.0048) | mediumq 64GB/36h | Q | wait for start; harvest terminal; verify slit/conforming fix and peak vs Normal 0.544716 |
+| `1431019.mmaster02` | C4 V21RFD refined 23,362 el (donor peak 0.73856146 kN, -0.28% vs Normal) | mediumq 64GB/36h | Q | wait for start; harvest terminal; C4 refined severance required |
+| `1431023.mmaster02` | C3 V21RFD2 refined 15,320 el (fixed donor deck sha 93FC89E7) | mediumq 64GB/36h | Q | wait for start; harvest terminal; verify peak vs Normal 5.134822 and severance |
+
+- Other running/queued jobs from other lanes (1430588 Normal longq R; 1431016/1431018/1431020/1431021/1431022 other-lane shortq) untouched; no duplicates, no consumed IDs resubmitted.
+- Next after overnight: harvest each terminal once; if any refined case not severed, diagnose offline, unit-test, rebuild frozen v2.3.0 package and resubmit; publish per-case Muse handoff via guarded `Invoke-ChatGPTBridge.ps1` (bridge pending response consumed earlier; no direct bridge-file writes); thesis claim still requires all 4 severed on frozen v2.3.0 refined + broad donors and Muse confirmation.
+- Free-subagent offload this checkpoint: `free-auditor (stealth/glyph-cluster:free)` independently audited C3 failure and C4 evidence (coordinator re-verified C4 snaps); `free-worker (reflection/beam-contributor:free)` attempted C4 composite but had no execution tool, so coordinator generated/verified the composite. Earlier free-explorer/free-auditor/free-worker attempts as listed above. All numbers above verified by coordinator from files/receipts.
+
