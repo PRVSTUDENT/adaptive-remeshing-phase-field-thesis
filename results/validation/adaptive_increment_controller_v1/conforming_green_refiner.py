@@ -167,27 +167,6 @@ def repair_distorted_elements(
             if _math.hypot(cand[0] - nodes[n][0], cand[1] - nodes[n][1]) <= 1e-12:
                 continue
             old_xy = nodes[n]
-
-            def _incident_max_edge_len(pts):
-                mx = 0.0
-                for _, _, c in inc:
-                    k = len(c)
-                    for ii in range(k):
-                        a = c[ii]
-                        b = c[(ii + 1) % k]
-                        mx = max(mx, _math.hypot(pts[a][0] - pts[b][0], pts[a][1] - pts[b][1]))
-                return mx
-
-            def _incident_max_area(pts):
-                mx = 0.0
-                for _, _, c in inc:
-                    pts_c = [pts[k] for k in c]
-                    a = _signed_area(pts_c) if len(c) == 3 else abs(_signed_area(pts_c))
-                    mx = max(mx, a)
-                return mx
-
-            old_max_edge = _incident_max_edge_len(nodes)
-            old_areas = [abs(_signed_area([nodes[k] for k in c])) for _, _, c in inc]
             nodes[n] = cand
             new_min = min(_elem_min_angle(c, nodes) for _, _, c in inc)
             new_bad = sum(1 for _, _, c in inc if _is_distorted(c, nodes))
@@ -195,12 +174,8 @@ def repair_distorted_elements(
                 (_signed_area([nodes[k] for k in c]) > 0.0 if len(c) == 3 else _min_jac(nodes, c) > 0.0)
                 for _, _, c in inc
             )
-            new_max_edge = _incident_max_edge_len(nodes)
-            new_areas = [abs(_signed_area([nodes[k] for k in c])) for _, _, c in inc]
-            if positive and new_max_edge <= old_max_edge * 1.03 + 1e-12 and all(
-                na <= oa * 1.03 + 1e-12 for na, oa in zip(new_areas, old_areas)
-            ) and (
-                new_bad < old_bad or (new_bad == old_bad and new_min > old_min + 1e-6)
+            if positive and (
+                new_bad < old_bad or (new_bad == old_bad and new_min > old_min + 1e-4)
             ):
                 moved += 1
                 repaired_nodes += 1

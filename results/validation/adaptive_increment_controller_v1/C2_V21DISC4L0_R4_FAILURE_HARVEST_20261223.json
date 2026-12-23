@@ -1,0 +1,35 @@
+{
+  "schema": "C2_V21DISC4L0_R4_FAILURE_HARVEST_20261223_V1",
+  "job_id": "1431255.mmaster02",
+  "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R4",
+  "pbs_state": "F",
+  "exit_status": 0,
+  "resources_used_walltime": "00:16:33",
+  "checkpoint_status": "STOPPED_PHYSICAL_SNAP_EVENT",
+  "checkpoint_accepted_cycles": 18,
+  "checkpoint_current_cycle": 19,
+  "last_accepted_cycle": 18,
+  "last_accepted_attempt_id": "cycle18_att01_h0_r1",
+  "last_accepted_donor_rf2_kN": 0.32205491,
+  "peak_rf2_kN": 0.54434311,
+  "resume_cycle_from": 18,
+  "cycle19_attempts": [
+    {"attempt": "cycle19_att01_h1_r2", "advance_mm": 0.00015, "solver_status": "SOLVER_FAILED", "exit_status": 1, "reason": "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT", "solver_wall_sec": 274.373},
+    {"attempt": "cycle19_att02_h2_r2", "advance_mm": 7.5e-05, "solver_status": "SOLVER_FAILED", "exit_status": 1, "reason": "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT", "solver_wall_sec": 300.683},
+    {"attempt": "cycle19_att03_h3_r2", "advance_mm": 3.75e-05, "solver_status": "SOLVER_FAILED", "exit_status": 1, "reason": "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT", "solver_wall_sec": 300.243}
+  ],
+  "diagnosis": {
+    "failure_phase": "Step1 increment 1 on all three attempts: 25 iterations per cutback, 10 cutbacks, ***ERROR: TOO MANY ATTEMPTS MADE FOR THIS INCREMENT; solution diverging (largest scaled residual 150 at node5627 DOF3 before termination)",
+    "mesh": "15076 elems (10578 Q4 + 4498 T3), 13094 nodes; multi-hotspot refinement 7354->15076",
+    "quality_old": "conformity min_q4_jacobian 1.323e-7, min_t3_area 9.975e-7; distorted_after 365; Abaqus dat reports 211 distorted elements; refined mesh has 377 elements <15deg and 213 <10deg (donor cycle18 had 75 <15deg and 13 <10deg); old repair_distorted_elements moved 0 nodes because 3% area/edge cap rejected sliver-improving Laplacian moves",
+    "fix": "general repair_distorted_elements acceptance relaxed (positive area/Jacobian + distorted-count reduction or min-angle improvement; no 3% area/edge cap) and multi-hotspot guard_margin_l0_mult 2.0->0.5; local build h guard PASS (h_max 0.003746 mm <=0.00375), 13913 elems, only 3 elements <10deg, min angle 7.9deg"
+  },
+  "resubmission": {
+    "job_id": "1431298.mmaster02",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R5",
+    "config": "case2_v14.json",
+    "resume_from_accepted_cycle": 18,
+    "same_donor_R": "disc4l0 donor / R=4*l0; multi-hotspot d>=0.30 discs + per-hotspot guards; early intervention/cosine/settle/rollback/documented snap unchanged",
+    "status": "SUBMITTED mediumq 64GB/36h"
+  }
+}

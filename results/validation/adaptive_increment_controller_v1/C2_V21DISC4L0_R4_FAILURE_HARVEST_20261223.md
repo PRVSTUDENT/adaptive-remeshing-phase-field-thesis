@@ -1,0 +1,8 @@
+# C2 R4 failure harvest — job 1431255 (23 Dec 2026)
+
+- **PBS:** `1431255.mmaster02` (`PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R4`), mediumq 64 GB/36 h; state **F**, **Exit_status 0**, walltime `00:16:33`.
+- **Checkpoint:** `STOPPED_PHYSICAL_SNAP_EVENT`, accepted cycles **18**, current cycle 19; last accepted `cycle18_att01_h0_r1` (RF2 0.32205491 kN, peak 0.54434311 kN).
+- **Cycle19 attempts:** h1 `cycle19_att01_h1_r2` (advance 1.5e-4), h2 `cycle19_att02_h2_r2` (7.5e-5), h3 `cycle19_att03_h3_r2` (3.75e-5): all **SOLVER_FAILED / exit_status=1**, `NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT`, solver wall 274.4/300.7/300.2 s.
+- **Solver diagnosis:** Abaqus Step-1 increment 1, 25 iterations per cutback, 10 cutbacks, `***ERROR: TOO MANY ATTEMPTS MADE FOR THIS INCREMENT`; solution diverging (residual 150 at node 5627 DOF3).
+- **Mesh-quality diagnosis:** refined receiver 15076 elems (7354→15076), 13094 nodes; conformity `min_q4_jacobian=1.323e-7`, `min_t3_area=9.975e-7`; `distorted_after=365`, DAT reports **211 distorted elements**; quality audit 377 elements <15° / 213 <10° (donor cycle18 had 75 <15° / 13 <10°). Old `repair_distorted_elements` moved 0 nodes because 3% area/edge growth cap rejected sliver-improving Laplacian moves.
+- **Fix in C2 R5 `1431298.mmaster02`:** relaxed constrained-smoothing acceptance in `conforming_green_refiner.py` (positive area/Jacobian + reduced distorted count or improved min angle; no 3% area/edge cap) and multi-hotspot `guard_margin_l0_mult 2.0 -> 0.5`; config `case2_v14.json`, resume from accepted cycle 18, same disc donor/R=4*l0/gates/early intervention/documented snap. Local check: h guard PASS (h_max 0.003746 mm ≤0.00375), 13913 elems, 3 elements <10° (min angle 7.9° vs 4.7°). PBS state **R** mediumq.
