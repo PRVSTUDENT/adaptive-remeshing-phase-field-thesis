@@ -1046,8 +1046,11 @@ class AutonomousDriver:
             raise ValueError(f"checkpoint case_id {cp.get('case_id')!r} != {self.case_id!r}")
         if cp.get("config_sha256") != self.config_sha:
             rb_cfg = (self.cfg.get("cycle") or {}).get("rollback") or {}
-            if not (bool(rb_cfg.get("allow_config_change_on_snap_resume", False))
-                    and cp.get("status") == STATUS_STOPPED_PHYSICAL_SNAP_EVENT):
+            allow_cfg_change = (bool(rb_cfg.get("allow_config_change_on_snap_resume", False))
+                                or bool(rb_cfg.get("allow_config_change_on_resume", False)))
+            status_ok = (cp.get("status") == STATUS_STOPPED_PHYSICAL_SNAP_EVENT
+                         or bool(cp.get("in_progress")))
+            if not (allow_cfg_change and status_ok):
                 raise ValueError("checkpoint config_sha256 mismatch (config changed since checkpoint)")
         if cp.get("mode") != self.mode:
             raise ValueError(f"checkpoint mode {cp.get('mode')!r} != {self.mode!r}")
@@ -1644,6 +1647,38 @@ class AutonomousDriver:
                 original_reasons=list(decision["reasons"]), criteria=snap["criteria"],
             )
             decision = {"accepted": True, "status": "ACCEPTED_SNAP_EXCEPTION", "reasons": []}
+        doc_snap_applied = False
+        doc_cfg = (self.cfg.get("cycle") or {}).get("documented_snap_accept") or {}
+        if (not decision["accepted"] and decision["status"] == REJECTED_GATE_BREACH
+                and bool(doc_cfg.get("enabled", False))):
+            hold_only = bool(decision["reasons"]) and all(
+                str(r).startswith(("RF2_HOLD_JUMP_", "E_EL_HOLD_JUMP_"))
+                for r in decision["reasons"]
+            )
+            d_heal = int(metrics.get("d_healing_count") or 0)
+            h_heal = int(metrics.get("h_healing_count") or 0)
+            donor_rf2 = _clean_float((self.donor or {}).get("rf2_kN"))
+            hold_rf2 = _clean_float(metrics.get("rf2_hold_end_kN"))
+            end_rf2 = _clean_float(metrics.get("rf2_end_kN"))
+            falling = bool(donor_rf2 is not None and hold_rf2 is not None and end_rf2 is not None
+                           and hold_rf2 < donor_rf2 and end_rf2 < hold_rf2)
+            if hold_only and d_heal == 0 and h_heal == 0 and falling:
+                doc_snap_applied = True
+                ocrit = {
+                    "original_reasons": list(decision["reasons"]),
+                    "d_healing_count": d_heal, "h_healing_count": h_heal,
+                    "donor_rf2_kN": donor_rf2, "hold_end_rf2_kN": hold_rf2, "end_rf2_kN": end_rf2,
+                    "rf2_falling": True,
+                }
+                request["_snap_exception_applied"] = True
+                request["_snap_exception_reasons"] = list(decision["reasons"])
+                request["_snap_exception_criteria"] = ocrit
+                request["_documented_snap_accept"] = True
+                self.logger.event(
+                    "documented_snap_accept_applied", attempt_id=attempt_id, cycle=c,
+                    criteria=ocrit,
+                )
+                decision = {"accepted": True, "status": "ACCEPTED_DOCUMENTED_SNAP", "reasons": []}
         self.logger.event(
             "path_ahead_guard", attempt_id=attempt_id, enabled=pguard["enabled"],
             passed=pguard["passed"], tip_ahead_mm=pguard["tip_ahead_mm"],
@@ -1691,6 +1726,12 @@ class AutonomousDriver:
             row["status"] = "ACCEPTED_SNAP_EXCEPTION"
             row["snap_exception_applied"] = True
             row["snap_exception_reasons"] = list(request.get("_snap_exception_reasons", []))
+        if doc_snap_applied:
+            row["status"] = "ACCEPTED_DOCUMENTED_SNAP"
+            row["snap_exception_applied"] = True
+            row["snap_exception_reasons"] = list(request.get("_snap_exception_reasons", []))
+            row["documented_snap_accept"] = True
+            row["documented_snap_criteria"] = request.get("_snap_exception_criteria")
         self.in_progress = None
         if decision["accepted"]:
             new_state = result.get("state")
@@ -1738,13 +1779,30 @@ class AutonomousDriver:
                 pct_peak = 100.0 * float(self.donor["rf2_kN"]) / self.peak_rf2_kN
                 if pct_peak < float(late_cfg.get("rf2_below_pct_of_peak", 50.0)):
                     late_active = True
+            early_cfg = (self.cfg.get("cycle") or {}).get("early_intervention") or {}
+            early_active = False
+            donor_max_d = _clean_float((self.donor or {}).get("max_d"))
+            if (bool(early_cfg.get("enabled", False)) and donor_max_d is not None
+                    and donor_max_d >= float(early_cfg.get("max_d_threshold", 0.20))):
+                early_active = True
             self.late_stage_active = bool(late_active)
             if late_active:
                 self.current_advance_mm = float(late_cfg["u2_advance_mm"])
+            elif early_active:
+                self.current_advance_mm = float(self.cfg["cycle"]["u2_advance_mm"]) * float(
+                    early_cfg.get("advance_scale", 0.5))
             else:
                 self.current_advance_mm = float(self.cfg["cycle"]["u2_advance_mm"])
             self.rejected_streak_in_cycle = 0
             self._save_checkpoint()
+            if early_cfg.get("enabled", False):
+                self.logger.event(
+                    "early_intervention_selection", attempt_id=attempt_id, cycle=c,
+                    donor_max_d=donor_max_d, max_d_threshold=float(early_cfg.get("max_d_threshold", 0.20)),
+                    early_intervention_active=bool(early_active),
+                    next_advance_mm=self.current_advance_mm,
+                    advance_scale=float(early_cfg.get("advance_scale", 0.5)),
+                )
             if late_cfg.get("enabled", False):
                 self.logger.event(
                     "late_stage_selection", attempt_id=attempt_id, cycle=c,
@@ -1916,8 +1974,77 @@ class AutonomousDriver:
                               attempt_index=self.attempt_index, halving_level=self.halving_level,
                               history_rows=len(self.history))
             rb_resume = (self.cfg.get("cycle") or {}).get("rollback") or {}
-            if (
+            restart_flag = bool(rb_resume.get("restart_last_accepted_on_resume", False))
+            can_restart = bool(restart_flag and self.donor is not None and (
                 self.status == STATUS_STOPPED_PHYSICAL_SNAP_EVENT
+                or (self.status == STATUS_RUNNING and self.in_progress is not None)))
+            if can_restart:
+                if self.status == STATUS_RUNNING and self.in_progress is not None:
+                    self._resume_reconcile_interrupted()
+                last_acc = None
+                for r in reversed(self.history):
+                    if r.get("kind") == "CYCLE_ATTEMPT" and r.get("accepted") is True:
+                        last_acc = r
+                        break
+                if last_acc is None or last_acc.get("attempt_id") != self.donor.get("attempt_id"):
+                    raise RuntimeError("snap-resume donor is not last accepted donor")
+                next_cycle = int(last_acc.get("cycle") or 0) + 1
+                existing_idx = [int(r.get("attempt_index") or 0) for r in self.history
+                                if r.get("kind") == "CYCLE_ATTEMPT" and int(r.get("cycle") or 0) == next_cycle]
+                if int(self.current_cycle) == next_cycle:
+                    existing_idx.append(int(self.attempt_index or 0))
+                if self.in_progress and int(self.in_progress.get("cycle") or 0) == next_cycle:
+                    existing_idx.append(int(self.in_progress.get("attempt_index") or 0))
+                next_att = max(existing_idx + [0]) + 1
+                early_cfg = (self.cfg.get("cycle") or {}).get("early_intervention") or {}
+                donor_max_d = _clean_float((self.donor or {}).get("max_d"))
+                early_active = bool(
+                    bool(early_cfg.get("enabled", False)) and donor_max_d is not None
+                    and donor_max_d >= float(early_cfg.get("max_d_threshold", 0.20)))
+                base_adv = float(self.cfg["cycle"]["u2_advance_mm"])
+                new_adv = (base_adv * float(early_cfg.get("advance_scale", 0.5))
+                           if early_active else base_adv)
+                late_cfg = (self.cfg.get("cycle") or {}).get("late_stage") or {}
+                late_active = False
+                if bool(late_cfg.get("enabled", False)) and self.peak_rf2_kN > 0 and self.donor.get("rf2_kN") is not None:
+                    if 100.0 * float(self.donor["rf2_kN"]) / self.peak_rf2_kN < float(late_cfg.get("rf2_below_pct_of_peak", 50.0)):
+                        late_active = True
+                self.current_cycle = next_cycle
+                self.attempt_index = next_att
+                self.halving_level = 1 if early_active else 0
+                self.current_advance_mm = new_adv
+                self.late_stage_active = bool(late_active)
+                self.rejected_streak_in_cycle = sum(
+                    1 for r in self.history
+                    if r.get("kind") == "CYCLE_ATTEMPT" and int(r.get("cycle") or 0) == next_cycle
+                    and r.get("accepted") is not True)
+                old_status = self.status
+                self.status = STATUS_RUNNING
+                self.phase = "cycle_loop"
+                self.termination_reason = None
+                snapshot = {
+                    "schema": "AUTONOMOUS_DRIVER_CONFIG_SNAPSHOT_V1",
+                    "driver_version": DRIVER_VERSION, "mode": self.mode,
+                    "config_sha256": self.config_sha,
+                    "config": {k: v for k, v in self.cfg.items() if not k.startswith("_")},
+                }
+                atomic_write_text(self.config_snapshot_path, json.dumps(snapshot, indent=2, sort_keys=True) + "\n")
+                self._save_checkpoint()
+                self.logger.event(
+                    "restart_last_accepted_early_intervention", previous_status=old_status,
+                    cycle=self.current_cycle, attempt_index=self.attempt_index,
+                    halving_level=self.halving_level, new_advance_mm=new_adv,
+                    base_advance_mm=base_adv, early_intervention_active=early_active,
+                    donor_max_d=donor_max_d, max_d_threshold=float(early_cfg.get("max_d_threshold", 0.20)),
+                    donor_attempt_id=self.donor.get("attempt_id"),
+                    new_target_u2_mm=float(self.donor["u2_mm"]) + new_adv,
+                    late_stage_active=bool(late_active),
+                    new_step2_settle_frac=float((late_cfg.get("step2_settle_frac") if late_active else
+                                                 (self.cfg.get("cycle") or {}).get("step2_settle_frac", 0.0)) or 0.0),
+                )
+            if (
+                not can_restart
+                and self.status == STATUS_STOPPED_PHYSICAL_SNAP_EVENT
                 and bool(rb_resume.get("resume_after_terminal_snap", False))
                 and self.donor is not None
             ):
