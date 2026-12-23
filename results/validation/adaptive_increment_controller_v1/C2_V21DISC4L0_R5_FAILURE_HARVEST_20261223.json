@@ -1,0 +1,20 @@
+{
+  "schema": "C2_V21DISC4L0_R5_FAILURE_HARVEST_20261223_V1",
+  "job_id": "1431298.mmaster02",
+  "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R5",
+  "config": "case2_v14.json",
+  "pbs_state": "F",
+  "exit_status": 0,
+  "resources_used_walltime": "00:10:50",
+  "checkpoint_status": "STOPPED_PHYSICAL_SNAP_EVENT",
+  "accepted_cycles": 18,
+  "current_cycle": 19,
+  "cycle19_attempts": [
+    {"attempt": "cycle19_att01_h1_r3", "advance_mm": 0.00015, "exit_status": 1, "solver_status": "SOLVER_FAILED", "reason": "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT", "solver_wall_sec": 186.002},
+    {"attempt": "cycle19_att02_h2_r3", "advance_mm": 7.5e-05, "exit_status": 1, "solver_status": "SOLVER_FAILED", "reason": "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT", "solver_wall_sec": 185.701},
+    {"attempt": "cycle19_att03_h3_r3", "advance_mm": 3.75e-05, "exit_status": 1, "solver_status": "SOLVER_FAILED", "reason": "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT", "solver_wall_sec": 184.352}
+  ],
+  "mesh": {"elems": 13913, "q4": 9853, "t3": 4060, "nodes": 12148, "min_q4_jacobian": 1.323175710599158e-07, "min_t3_area": 7.657479544620482e-07, "distorted_after": 35, "abaqus_distorted_warning": 26, "h_guard_after_passed": true, "h_max_mm": 0.0037460446088372255},
+  "diagnosis": "R5 improved slivers from 211 to 26 distorted warnings but cycle19 h1/h2/h3 still fail Step-1 increment 1: 10 cutbacks, 200 iterations, ***ERROR: TOO MANY ATTEMPTS MADE FOR THIS INCREMENT; residual still diverging (largest scaled residual 26.8 at node 930 DOF3, correction 7.463e-3 at node 5641); no acceptance. Further C2 resubmission needs Muse/owner direction (e.g., alternative mesh-quality/refinement strategy or donor path); no blind retry.",
+  "evidence_dir": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_r5"
+}

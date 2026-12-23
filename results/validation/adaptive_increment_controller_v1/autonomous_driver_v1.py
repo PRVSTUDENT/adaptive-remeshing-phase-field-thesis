@@ -226,7 +226,7 @@ def donor_state_from_accepted_history_row(row: Dict[str, Any], run_dir: Optional
     step = int(row.get("cutoff_step") if row.get("cutoff_step") is not None else 2)
     inc = int(row.get("cutoff_inc") if row.get("cutoff_inc") is not None else row.get("total_increments"))
     required = {
-        "u2_mm": _clean_float(row.get("u2_end_mm")),
+        "u2_mm": _clean_float(row.get("target_u2_mm") if row.get("target_u2_mm") is not None else row.get("u2_end_mm")),
         "rf2_kN": _clean_float(row.get("rf2_end_kN")),
         "e_elastic_kNmm": _clean_float(row.get("e_el_end_kNmm")),
         "e_fracture_kNmm": _clean_float(row.get("e_fr_end_kNmm")),
