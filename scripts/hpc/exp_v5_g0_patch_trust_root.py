@@ -399,6 +399,7 @@ LANE_B_P1_C2_PAIMP_C18L7_SOLVE_CONTRACT_ID = "PK_C2_PAIMP_C18L7_U014104_EQ_EXACT
 LANE_B_P1_C1_PAIMP_C12L7_SOLVE_CONTRACT_ID = "PK_C1_PAIMP_C12L7_U015750_EQ_EXACT_BINDING_V1"
 LANE_B_P1_C2_PAIMP_C19L7_SOLVE_CONTRACT_ID = "PK_C2_PAIMP_C19L7_U015104_EQ_EXACT_BINDING_V1"
 LANE_B_P1_C2_PAIMP_C19R3L5_SOLVE_CONTRACT_ID = "PK_C2_PAIMP_C19R3L5_U015104_EQ_EXACT_BINDING_V1"
+LANE_B_P1_C2_PAIMP_C19R4L5C_SOLVE_CONTRACT_ID = "PK_C2_PAIMP_C19R4L5C_U015104_EQ_EXACT_BINDING_V1"
 EXP_V5_FILENAME = "f42_mixed_uel_committed_obstacle_exp_v5.for"
 EXP_V5_UEL_SHA = "457CBAA00A8D8FC8465A9A8ADA605F69DF410280DA2F9369FC7AB52B565A3E6D"
 EXP_V5_ANCHOR_SHA = "71DCF4ADAD5A6AC3741A7A3845F27B050FBC5D6F3AEDA7164C314E3F76B6B96B"
@@ -14455,6 +14456,44 @@ G0_PROFILES = {
             "obst_txt_sha256": "703E87AA97D732CCFEF27649898DD5EA19EBF4254B8845BC09351A25AEBE623C",
             "predecessor_job": "PK_C2_PAIMP_C19R3L5_U015104_EQ_DC",
             "predecessor_contract_id": "PK_C2_PAIMP_C19R3L5_U015104_EQ_DC_EXACT_BINDING_V1",
+            "abaqus_mode_flag": "interactive"
+},
+    LANE_B_P1_C2_PAIMP_C19R4L5C_SOLVE_CONTRACT_ID: {
+            "contract_id": "PK_C2_PAIMP_C19R4L5C_U015104_EQ_EXACT_BINDING_V1",
+            "manifest_sha256": "344ECA15BF2B971E399D656CD4294DDDB0BB181FD665804BAF749CD9102E5AFE",
+            "technical_stage": "C1-2",
+            "campaign_id": "CB_R2_P1_C2_PAIMP_C19R4L5C",
+            "stage": 2,
+            "stage_kind": "NONMATCHING_TRANSFER_SOLVE",
+            "job": "PK_C2_PAIMP_C19R4L5C_U015104_EQ",
+            "job_kind": "SOLVE",
+            "execution_mode": "SOLVE",
+            "operation": "CB_R2_P1_C2_PAIMP_C19R4L5C_SOLVE",
+            "attempt_id": "pk_c2_paimp_c19r4l5c_u015104_eq-0001",
+            "auth_id": "PK_C2_PAIMP_C19R4L5C_U015104_EQ-AUTH-0001",
+            "reservation_id": "RES-PK_C2_PAIMP_C19R4L5C_U015104_EQ-0001",
+            "run_dir": "/scratchtemp/pr21vyci/runs/mode1_case2_paimp_c19r4l5c_u015104_entryq_solve",
+            "pbs": "submit_PK_C2_PAIMP_C19R4L5C_U015104_EQ.pbs",
+            "pbs_sha256": "FE99A427DF28A384677E22F2E2A51E4072D7C7304D454D0F4BE465E79BA3FD54",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_case2_paimp_c19r4l5c_u015104_entryq_solve/submit_PK_C2_PAIMP_C19R4L5C_U015104_EQ.pbs\"",
+            "cb_exec_mode_sha256": "CF5628BA09CC75EE274CC75888B2131E5A81F578842959560FD0213C30C3A024",
+            "cb_attempt_auth_sha256": "F0147773535D8A29EE4A9EA8DB7A389D661606C691CF63E48E6B7FBD4D804162",
+            "uel_filename": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+            "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+            "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+            "deck_filename": "PK_C2_PAIMP_C19R4L5C_U015104.inp",
+            "deck_sha256": "DE81808D87C16DF743C9F92B3B4929FB747C95D63E893EB5EC39CA19D8294BE0",
+            "deck_heading": "EXP_V5_R2 Method C PK_C2_PAIMP_C19R4L5C_U015104",
+            "mesh_sha256": "1EB8ED03067CF3453653EC8A4F0212A45C88582D99E74E812078931901ECE0A3",
+            "d_lb_digest": "88335635F771B9B2",
+            "conn_digest": "E19AFE660378F46C",
+            "nphys": 65414,
+            "nnode": 38774,
+            "walltime_hours": 4,
+            "queue": "entryq",
+            "obst_txt_sha256": "A255E5573908AD4F1C9BF9BC00E4DC80C1B2E3800E5190AD0A1E3FBE70B912F5",
+            "predecessor_job": "PK_C2_PAIMP_C19R4L5C_U015104_EQ_DC",
+            "predecessor_contract_id": "PK_C2_PAIMP_C19R4L5C_U015104_EQ_DC_EXACT_BINDING_V1",
             "abaqus_mode_flag": "interactive"
 },
 }
