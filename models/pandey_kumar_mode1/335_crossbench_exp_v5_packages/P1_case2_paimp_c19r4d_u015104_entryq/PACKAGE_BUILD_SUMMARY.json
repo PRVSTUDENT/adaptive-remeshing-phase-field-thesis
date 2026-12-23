@@ -1,0 +1,440 @@
+{
+  "schema": "PA_V1_CYCLE_PACKAGE_SUMMARY",
+  "lane": "B2",
+  "case": "case2",
+  "cycle": 19,
+  "variant": "R4D",
+  "generated_by_model": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer)",
+  "job_base": "PK_C2_PAIMP_C19R4D_U015104",
+  "campaign": "CB_R2_P1_C2_PAIMP_C19R4D",
+  "package": "P1_case2_paimp_c19r4d_u015104_entryq",
+  "pkg_dir_name": "P1_case2_paimp_c19r4d_u015104_entryq",
+  "donor": {
+    "job": "1431133.mmaster02",
+    "step": 2,
+    "inc": 27,
+    "u2_mm": 0.0098305,
+    "max_d": 1.0,
+    "rf2_kN": 0.5671650616178923,
+    "e_elastic_kNmm": 0.002747357763454491,
+    "e_fracture_kNmm": 0.0009304092419749418,
+    "ev_dir": "D:\\Master thesis\\Adaptive remeshing\\scratchpad\\pa_lanes\\B2_case2_improved\\ev_c18\\ev_1431133",
+    "inp": "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P1_case2_paimp_c18l7_u014104_entryq\\solve\\PK_C2_PAIMP_C18L7_U014104.inp",
+    "donor_meta": {
+      "source_job_id": "1431133.mmaster02",
+      "causal_prefix_step": 2,
+      "causal_prefix_inc": 27,
+      "causal_prefix_t": 0.421875,
+      "u2_mm": 0.0098305,
+      "dat_rp_rf2_kN": 0.56837511,
+      "discrete_rf2_top_kN": 0.5671650616178923,
+      "discrete_rf2_bot_kN": -0.5682087461864205,
+      "donor_max_d": 1.0,
+      "donor_max_d_xy_mm": [
+        0.5887894034,
+        0.5709224343
+      ],
+      "donor_gp_max_d": 1.0,
+      "donor_max_H": 150924.03125,
+      "donor_e_elastic_kNmm": 0.002747357763454491,
+      "donor_e_fracture_kNmm": 0.0009304092419749418,
+      "donor_inp": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_paimp_c18l7_u014104_entryq/solve/PK_C2_PAIMP_C18L7_U014104.inp",
+      "donor_inp_sha256": "79D257DA214070683B5DD8EFE263B9BBC811586E8DA7E77EA05422599B317B98",
+      "dat_file": "PK_C2_PAIMP_C18L7_U014104_EQ.dat",
+      "dat_sha256": "B12BC7CB95FF67179409C5FF6549F9D13476C2FC80487B0F1DD8B840A76B5E66",
+      "odb_extract_sha256": "EF003E04A372F8CDFD17C1134928EEA01495D595FD0955B09749D252103FEB25",
+      "dummy_offset_used": 122028,
+      "n_elems": 61014,
+      "n_nodes": 36331,
+      "trigger_branch": "PATH_AHEAD_B2_C19R4D (donor 1431133.mmaster02 S2 Inc27; lookahead=4.0*l0, boundary=2.0*l0, h_gate=l0/2; improved=True)",
+      "donor_label": "B2_C18L7_cutoff_inc27"
+    }
+  },
+  "advance": {
+    "u2_adv_mm": 0.015104,
+    "du2_mm": 0.0052735,
+    "n_inc": 64,
+    "step2_dt": 0.015625
+  },
+  "step1_hold": {
+    "ramp_mode": "cosine",
+    "dt": 0.02,
+    "controls": "60, 60, 70, 80, 75, 4, 100, 10",
+    "line_search": false
+  },
+  "quality_repair": {
+    "smooth_iters_requested": 0,
+    "smooth_relaxation": 0.5,
+    "applied": false
+  },
+  "gate_rule": {
+    "lookahead_l0": 4.0,
+    "boundary_l0": 2.0,
+    "mark_radius_l0": 6.0,
+    "h_gate_over_l0": 0.5,
+    "h_target_over_l0": 0.4,
+    "h_gate_mm": 0.00375,
+    "h_target_mm": 0.003,
+    "bc_collar_rings": 10,
+    "d_front": 0.2,
+    "d_max_intact": 0.45,
+    "d_tip": 0.5,
+    "d_damage_mark": 0.2,
+    "zz_top_frac": 0.01,
+    "hole_annulus_extension": true,
+    "holes": [
+      [
+        0.65,
+        0.65,
+        0.1
+      ]
+    ],
+    "uses_future_frames": false,
+    "max_d_initial_trigger": 0.3,
+    "improved_profile": {
+      "oriented_band": null,
+      "oriented_band_disabled_reason": "narrow band (\u00b13*l0 sides) breaches unchanged 4*l0 lookahead hard gate",
+      "annulus_sector_deg": null,
+      "annulus_sector_disabled_reason": "90-deg sector breaches unchanged full-annulus hard gate on active Case 4 holes",
+      "graded_h": true,
+      "zz_top_frac": 0.01,
+      "max_preserving_transfer": true,
+      "wake_coarsening_implemented": false,
+      "fewer_t3_closure_implemented": false
+    },
+    "improved_effective": {
+      "oriented_band": null,
+      "graded_h": true,
+      "graded_h_inner_l0": 4.0,
+      "annulus_sector_deg": null
+    },
+    "improvements_disabled": {
+      "oriented_band": "narrow band (\u00b13*l0 sides) breaches unchanged 4*l0 lookahead hard gate",
+      "annulus_sector_deg": "90-deg sector breaches unchanged full-annulus hard gate on active Case 4 holes",
+      "wake_coarsening": "not_implemented",
+      "fewer_t3_closure": "not_implemented"
+    }
+  },
+  "gate_at_donor": {
+    "trigger": true,
+    "boundary_trigger": false,
+    "lookahead_h_trigger": true,
+    "annulus_trigger": false,
+    "l0_mm": 0.0075,
+    "h_gate_mm": 0.00375,
+    "h_gate_over_l0": 0.5,
+    "lookahead_mm": 0.03,
+    "boundary_mm": 0.015,
+    "tip_xy": [
+      0.788976,
+      0.6450672
+    ],
+    "tip_node": 24536,
+    "tip_source": "d>=0.50",
+    "tip_max_d": 1.0,
+    "tip_to_coarse_edge_mm": 0.023689,
+    "tip_to_coarse_centroid_mm": 0.0289231,
+    "nearest_coarse_eid": 14354,
+    "tip_to_hole_rim_mm": 0.0390635,
+    "per_hole_tip_to_rim_mm": [
+      0.0390635
+    ],
+    "active_hole_indices": [],
+    "refined_zone_elem_count": 53127,
+    "coarse_elem_count": 6326,
+    "bc_collar_elems_excluded": 1561,
+    "lookahead_ball_elem_count": 1959,
+    "lookahead_intact_elem_count": 1515,
+    "lookahead_coarse_intact_count": 1,
+    "lookahead_coarse_intact_eids": [
+      14358
+    ],
+    "max_h_over_l0_lookahead_intact": 1.29801,
+    "max_h_over_l0_lookahead_all": 1.29801,
+    "active_front_elem_count": 10182,
+    "front_coarse_intact_count": 269,
+    "annulus_active": false,
+    "annulus_coarse_count": 0,
+    "annulus_coarse_eids": [],
+    "max_h_over_l0_annulus": 0.0
+  },
+  "donor_at_trigger": true,
+  "donor_tip_on_refined_boundary": false,
+  "gate_after_transfer": {
+    "trigger": false,
+    "boundary_trigger": false,
+    "lookahead_h_trigger": false,
+    "annulus_trigger": false,
+    "l0_mm": 0.0075,
+    "h_gate_mm": 0.00375,
+    "h_gate_over_l0": 0.5,
+    "lookahead_mm": 0.03,
+    "boundary_mm": 0.015,
+    "tip_xy": [
+      0.788976,
+      0.6450672
+    ],
+    "tip_node": 24536,
+    "tip_source": "d>=0.50",
+    "tip_max_d": 1.0,
+    "tip_to_coarse_edge_mm": 0.0285856,
+    "tip_to_coarse_centroid_mm": 0.0307356,
+    "nearest_coarse_eid": 22148,
+    "tip_to_hole_rim_mm": 0.0390635,
+    "per_hole_tip_to_rim_mm": [
+      0.0390635
+    ],
+    "active_hole_indices": [],
+    "refined_zone_elem_count": 54704,
+    "coarse_elem_count": 8521,
+    "bc_collar_elems_excluded": 1570,
+    "lookahead_ball_elem_count": 2212,
+    "lookahead_intact_elem_count": 1768,
+    "lookahead_coarse_intact_count": 0,
+    "lookahead_coarse_intact_eids": [],
+    "max_h_over_l0_lookahead_intact": 0.3888,
+    "max_h_over_l0_lookahead_all": 0.39926,
+    "active_front_elem_count": 10424,
+    "front_coarse_intact_count": 328,
+    "annulus_active": false,
+    "annulus_coarse_count": 0,
+    "annulus_coarse_eids": [],
+    "max_h_over_l0_annulus": 0.0
+  },
+  "recipient_refinement": {
+    "hanging_ties": [],
+    "conformity": {
+      "conforming_q4_t3": true,
+      "hanging_ties": 0,
+      "t_junctions": 0,
+      "unexpected_interior_deg1": 0,
+      "min_q4_jacobian": 2.281919400015101e-08,
+      "min_t3_area": 2.6623797055869147e-08,
+      "n_nodes": 38356,
+      "n_quads": 11262,
+      "n_tris": 53533
+    },
+    "hole_checks": [
+      {
+        "cx": 0.6500000044387743,
+        "cy": 0.6499999978721569,
+        "r": 0.09999999717304661,
+        "min_node_r_mm": 0.0999999687183958,
+        "hole_interior_untouched": true
+      }
+    ],
+    "passes": [
+      {
+        "pass": 1,
+        "marked": 480,
+        "status": "refined",
+        "elems": 63927,
+        "q4": 11264,
+        "t3": 52663,
+        "nodes": 37923,
+        "lookahead_max_h_over_l0": 1.00268,
+        "lookahead_n_elems": 2040
+      },
+      {
+        "pass": 2,
+        "marked": 144,
+        "status": "refined",
+        "elems": 64475,
+        "q4": 11262,
+        "t3": 53213,
+        "nodes": 38196,
+        "lookahead_max_h_over_l0": 0.50134,
+        "lookahead_n_elems": 2129
+      },
+      {
+        "pass": 3,
+        "marked": 96,
+        "status": "refined",
+        "elems": 64795,
+        "q4": 11262,
+        "t3": 53533,
+        "nodes": 38356,
+        "lookahead_max_h_over_l0": 0.39926,
+        "lookahead_n_elems": 2212
+      },
+      {
+        "pass": 4,
+        "marked": 0,
+        "status": "converged",
+        "elems": 64795,
+        "q4": 11262,
+        "t3": 53533,
+        "nodes": 38356
+      }
+    ],
+    "marking_summary": {
+      "h_target_mm": 0.003,
+      "mark_radius_mm": 0.045,
+      "annulus_mark_band_mm": 0.045,
+      "annulus_active": false,
+      "active_hole_indices": [],
+      "tip_to_hole_rim_mm": 0.0390635,
+      "bc_collar_elems_excluded": 1561,
+      "initial_pass_counts": {
+        "lookahead": 36,
+        "damage": 2,
+        "annulus": 0,
+        "zz_one_level": 444,
+        "graded": 36
+      },
+      "target_parent_count": 36,
+      "improved": {
+        "oriented_band": null,
+        "graded_h": true,
+        "graded_h_inner_l0": 4.0,
+        "annulus_sector_deg": null
+      }
+    },
+    "h_target_mm": 0.003,
+    "tip_xy_used_mm": [
+      0.788976,
+      0.6450672
+    ],
+    "n_elements_refined_total": 720,
+    "lookahead_ball_elems": 2212,
+    "lookahead_h_median_mm": 0.0019283,
+    "lookahead_h_max_mm": 0.0029945,
+    "lookahead_max_h_over_l0": 0.39926,
+    "annulus_elems_after": 0,
+    "annulus_h_max_mm": null,
+    "annulus_max_h_over_l0": null,
+    "green_q4_split_count": 240,
+    "green_t3_split_count": 3541
+  },
+  "recipient_marking_initial": {
+    "h_target_mm": 0.003,
+    "mark_radius_mm": 0.045,
+    "annulus_mark_band_mm": 0.045,
+    "annulus_active": false,
+    "active_hole_indices": [],
+    "tip_to_hole_rim_mm": 0.0390635,
+    "bc_collar_elems_excluded": 1561,
+    "initial_pass_counts": {
+      "lookahead": 36,
+      "damage": 2,
+      "annulus": 0,
+      "zz_one_level": 444,
+      "graded": 36
+    },
+    "target_parent_count": 36,
+    "improved": {
+      "oriented_band": null,
+      "graded_h": true,
+      "graded_h_inner_l0": 4.0,
+      "annulus_sector_deg": null
+    }
+  },
+  "extra_transfer_iterations_used": 0,
+  "offline_reeq_checks": {
+    "donor_elems": 61014,
+    "receiver_elems": 64795,
+    "receiver_q4": 11262,
+    "receiver_t3": 53533,
+    "receiver_nodes": 38356,
+    "single_pass": {
+      "converged": true,
+      "rf2_kN": 0.5454927530186993,
+      "rf2_jump_pct": -3.821164254612349,
+      "e_el_jump_pct": -2.406840130491995,
+      "e_fr_jump_pct": 3.500327253453428,
+      "max_d": 1.0,
+      "heal_d_gt_1e7": 0
+    }
+  },
+  "coupled_offline_skipped": true,
+  "timings_sec": {
+    "mesh_build": 32.5,
+    "offline_reeq": 226.68
+  },
+  "transferred": {
+    "ems": {
+      "n_elems": 64795,
+      "q4": 11262,
+      "t3": 53533,
+      "nodes": 38356
+    },
+    "posm_lifted_gps": 6911,
+    "energy_consistent_h_projection": false
+  },
+  "packages": {
+    "dc": {
+      "trust_const": "LANE_B_P1_C2_PAIMP_C19R4D_DC_CONTRACT_ID",
+      "contract_id": "PK_C2_PAIMP_C19R4D_U015104_EQ_DC_EXACT_BINDING_V1",
+      "manifest_name": "M1_PK_C2_PAIMP_C19R4D_U015104_EQ_DC_MANIFEST.json",
+      "batch_name": "M1_PK_C2_PAIMP_C19R4D_U015104_EQ_DC",
+      "operation_id": "CB_R2_P1_C2_PAIMP_C19R4D_DC",
+      "job_id": "PK_C2_PAIMP_C19R4D_U015104_EQ_DC",
+      "pbs": "submit_PK_C2_PAIMP_C19R4D_U015104_EQ_DC.pbs",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_case2_paimp_c19r4d_u015104_entryq_dc",
+      "attempt_id": "pk_c2_paimp_c19r4d_u015104_eq_dc-0001",
+      "auth_id": "PK_C2_PAIMP_C19R4D_U015104_EQ_DC-AUTH-0001",
+      "reservation_id": "RES-PK_C2_PAIMP_C19R4D_U015104_EQ_DC-0001",
+      "attempt_prefix": "pk_c2_paimp_c19r4d_u015104_eq_dc_",
+      "walltime_hours": 1,
+      "technical_stage": "C1-2",
+      "stage_kind": "NONMATCHING_TRANSFER_DATACHECK",
+      "ssh_guard_var": "$isLaneBP1C2PaImpC19R4DDcUpload",
+      "campaign_id": "CB_R2_P1_C2_PAIMP_C19R4D",
+      "uel_filename": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+      "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+      "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+      "deck_filename": "PK_C2_PAIMP_C19R4D_U015104.inp",
+      "deck_sha256_upper": "1AC3B85ED526A2BA0623D9AE39FEC73029D5999482CA31F6A0A7BDF8C5980907",
+      "deck_heading": "EXP_V5_R2 Method C PK_C2_PAIMP_C19R4D_U015104",
+      "manifest_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_paimp_c19r4d_u015104_entryq/dc/M1_PK_C2_PAIMP_C19R4D_U015104_EQ_DC_MANIFEST.json",
+      "manifest_sha256": "A72A963C111FC0F6F19881138B62D51A79184527E403D01563CBAE67A1BC8E52",
+      "pbs_sha256": "B47FF79F28B2E327D0F834A84B429208EB8BFB34255A6B28E9750299D117BC94",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_case2_paimp_c19r4d_u015104_entryq_dc/submit_PK_C2_PAIMP_C19R4D_U015104_EQ_DC.pbs\"",
+      "cb_exec_mode_sha256": "169FCDE012F232F73DC96CBAFBDE0007ACC13897CC82AEAF4E94B0B7DE6D3A9A",
+      "cb_attempt_auth_sha256": "FF2360B3710EF977C2FF8D519563284169EE47824B3D912191B0C3D9AD76822C",
+      "obst_txt_sha256": "A0AC4DD06BB4C0D9E8C679444A6C4374C5379FD2676EEC6B39B476F9C583479B",
+      "mesh_sha256": "797A000BFAAD746F33628FE83108028699BB3985BACB22018B4946B151C0173B",
+      "d_lb_digest": "29E5C1640A5DEFAB",
+      "conn_digest": "F71C8A7577C84230",
+      "nphys": 64795,
+      "nnode": 38356
+    },
+    "solve": {
+      "trust_const": "LANE_B_P1_C2_PAIMP_C19R4D_SOLVE_CONTRACT_ID",
+      "contract_id": "PK_C2_PAIMP_C19R4D_U015104_EQ_EXACT_BINDING_V1",
+      "manifest_name": "M1_PK_C2_PAIMP_C19R4D_U015104_EQ_MANIFEST.json",
+      "batch_name": "M1_PK_C2_PAIMP_C19R4D_U015104_EQ",
+      "operation_id": "CB_R2_P1_C2_PAIMP_C19R4D_SOLVE",
+      "job_id": "PK_C2_PAIMP_C19R4D_U015104_EQ",
+      "pbs": "submit_PK_C2_PAIMP_C19R4D_U015104_EQ.pbs",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_case2_paimp_c19r4d_u015104_entryq_solve",
+      "attempt_id": "pk_c2_paimp_c19r4d_u015104_eq-0001",
+      "auth_id": "PK_C2_PAIMP_C19R4D_U015104_EQ-AUTH-0001",
+      "reservation_id": "RES-PK_C2_PAIMP_C19R4D_U015104_EQ-0001",
+      "attempt_prefix": "pk_c2_paimp_c19r4d_u015104_eq_",
+      "walltime_hours": 4,
+      "technical_stage": "C1-2",
+      "stage_kind": "NONMATCHING_TRANSFER_SOLVE",
+      "ssh_guard_var": "$isLaneBP1C2PaImpC19R4DSolveUpload",
+      "campaign_id": "CB_R2_P1_C2_PAIMP_C19R4D",
+      "uel_filename": "f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+      "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+      "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+      "deck_filename": "PK_C2_PAIMP_C19R4D_U015104.inp",
+      "deck_sha256_upper": "1AC3B85ED526A2BA0623D9AE39FEC73029D5999482CA31F6A0A7BDF8C5980907",
+      "deck_heading": "EXP_V5_R2 Method C PK_C2_PAIMP_C19R4D_U015104",
+      "manifest_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_paimp_c19r4d_u015104_entryq/solve/M1_PK_C2_PAIMP_C19R4D_U015104_EQ_MANIFEST.json",
+      "manifest_sha256": "76F5EEDA867EA2714CED1E08BA6FA0D666C6D1413FE92197CD051BCF9A52319F",
+      "pbs_sha256": "C853B8A626BEE6FBBBBC426838347043CF60DA97A107808F832940E980611879",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_case2_paimp_c19r4d_u015104_entryq_solve/submit_PK_C2_PAIMP_C19R4D_U015104_EQ.pbs\"",
+      "cb_exec_mode_sha256": "E583A6C001BC24BDF2AA49D8A1243526D3D70EE38161DCBEB9C7917561490A97",
+      "cb_attempt_auth_sha256": "D1B3AE690D2F0DD8D21180FC171EB02328B1FCDBC6905C0FEDC1BDE9D443A456",
+      "obst_txt_sha256": "A0AC4DD06BB4C0D9E8C679444A6C4374C5379FD2676EEC6B39B476F9C583479B",
+      "mesh_sha256": "797A000BFAAD746F33628FE83108028699BB3985BACB22018B4946B151C0173B",
+      "d_lb_digest": "29E5C1640A5DEFAB",
+      "conn_digest": "F71C8A7577C84230",
+      "nphys": 64795,
+      "nnode": 38356
+    }
+  }
+}
