@@ -1,0 +1,39 @@
+{
+  "schema": "C2_V21DISC4L0_R12_TERMINAL_HARVEST_20261223_V1",
+  "case_id": "case2",
+  "job_id": "1431325.mmaster02",
+  "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R12",
+  "config": "case2_v20.json",
+  "queue": "mediumq", "memory_gb": 64, "walltime_hours": 36, "node": "mnode039/1",
+  "pbs_state": "F", "exit_status": 0, "resources_used_walltime": "01:13:59",
+  "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+  "termination_reason": "GATE_BREACH_AFTER_4_ATTEMPTS_MAX_HALVINGS_3_PRESERVE_FOR_REVIEW",
+  "severed": false,
+  "accepted_cycles": 15,
+  "last_accepted_cycle": 15,
+  "last_accepted_attempt_id": "cycle15_att01_h0_r9",
+  "last_accepted_status": "ACCEPTED_DOCUMENTED_SNAP",
+  "last_accepted_rf2_kN": 0.3102266,
+  "last_accepted_rf2_pct_of_peak": 56.991,
+  "hold_end_jump_pct": -6.7962,
+  "d_healing_count": 0, "h_healing_count": 0,
+  "last_accepted_elems": 9347,
+  "u2_end_mm": 0.00771514,
+  "peak_rf2_kN": 0.54434311,
+  "severance_threshold_kN": 0.027217156,
+  "cycle16_attempts": [
+    {"attempt":"cycle16_att01_h0_r9","status":"REJECTED_NONCONVERGENCE","solver_status":"SOLVER_FAILED","elems":12007},
+    {"attempt":"cycle16_att02_h1_r9","status":"REJECTED_NONCONVERGENCE","solver_status":"SOLVER_FAILED","elems":12007},
+    {"attempt":"cycle16_att03_h2_r9","status":"REJECTED_NONCONVERGENCE","solver_status":"SOLVER_FAILED","elems":12007},
+    {"attempt":"cycle16_att04_h3_r9","status":"REJECTED_NONCONVERGENCE","solver_status":"SOLVER_FAILED","elems":12007}
+  ],
+  "cycle16_diag": {"elems":12007,"distorted_after":19,"abaqus_distorted_warning":21,"nodes_moved":0,"pinned_nodes":232,"saturated_tol":0.05,"h_guard_passed":true,"hotspots":2,"hotspot_guards_passed":[true,true]},
+  "note": "R12 cycle8 early multi-hotspot hole-right guard reached accepted c15 (documented snap hold -6.7962% healing0/0, RF2 .3102266 kN=56.991% peak) then c16 h0/h1/h2/h3 SOLVER_FAILED with 12007 elems. Not severed. C2 R9 1431316 remains COMPLETED_SEVERANCE c17 0.2168% peak; R12 exit requires Muse/owner next operation.",
+  "evidence": {
+    "run_summary":"results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_r12/run_summary.json",
+    "full_history":"results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_r12/full_history.json",
+    "cycle15_snapshot":"results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_r12/attempts/cycle15_att01_h0_r9/mesh_damage_snapshot.json",
+    "mesh_only":"results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C2_R12_cycle15_att01_h0_r9_mesh_only.png",
+    "damage_only":"results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C2_R12_cycle15_att01_h0_r9_damage_only.png"
+  }
+}
