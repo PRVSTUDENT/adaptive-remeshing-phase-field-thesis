@@ -1,0 +1,26 @@
+{
+  "stage": "BAND4_MONOTONIC_KILLED_EXTERNALLY",
+  "job": {"pbs": "1431211.mmaster02", "job_name": "PK_NORM_R3_CASE3_BAND4_EQ", "queue": "longq",
+          "state": "F", "exit_status": -20, "start_utc_record": "2026-12-23 05:20:18", "obit": "2026-12-23 15:41:08",
+          "duration_s": 37250, "deck_sha256": "948221A652059650A69824B82742D00B91112D7C567B06229776A915961C3709"},
+  "root_cause": {
+    "abaqus_error": "none; msg has no errors, last message is a normal Newton iteration mid-solve",
+    "external_kill": "PBS Exit_status -20; stdout ends at 'Run standard'; no exec_record.json (wrapper killed hard)",
+    "last_progress_write": "2026-12-23 14:38 (dat/sta/stt); killed 15:41, 63 min after last write",
+    "artifact_note": "attempt .stt reached 75,141,166,288 bytes (75 GB); .odb 4,128,243,712 bytes; scratch filesystem 46% used (not full)",
+    "not_control_failure": "the monotonic Step-2 converged through 217 printed states with no cutbacks/errors; failure is not the earlier RIKS min-increment error"
+  },
+  "partial_curve": {
+    "accepted_states": 217,
+    "peak": {"step": 2, "increment": 85, "u2_mm": 0.07055151, "rf2_kn": 4.820729},
+    "terminal_accepted": {"step": 2, "increment": 167, "u2_mm": 0.077744078, "rf2_kn": 3.0493355},
+    "terminal_pct_of_peak": 63.25,
+    "severed": false,
+    "vs_method_a_peak_4_7236657_kn": "+2.055%",
+    "csv": "project_coordination/NORMAL_BASELINES_R3_CASE3_BAND4_1431211_PARTIAL_CURVE.csv"
+  },
+  "topology": "not harvested: run was killed before completion and not severed; 4.1 GB partial ODB remains on cluster at the 1431211 attempt dir",
+  "no_pbs_submitted": true,
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}

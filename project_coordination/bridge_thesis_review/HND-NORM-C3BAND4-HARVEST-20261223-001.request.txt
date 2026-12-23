@@ -1,0 +1,47 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the Case 3 band-refined normal benchmark.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C3BAND4-HARVEST-20261223-001",
+  "correlation_id": "HND-NORM-C3BAND4-HARVEST-20261223-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "The monotonic band run was killed externally at 217 accepted states before severance; the band benchmark is still not severed.",
+    "expected_numerical_result": "Severance RF2<=5% of peak with damage topology; not yet achieved.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "BAND4_KILLED_EXTERNALLY_PARTIAL_HARVEST",
+  "job": {"pbs": "1431211.mmaster02", "exit_status": -20, "wall_s": 37250, "start": "05:20:18", "obit": "15:41:08"},
+  "root_cause": {
+    "abaqus_error": "none",
+    "detail": "PBS killed the job (signal 20); stdout ends at 'Run standard'; no exec_record.json; last progress write 14:38, killed 15:41 (63 min stalled). Attempt .stt grew to 75 GB; .odb 4.1 GB; scratch 46% used.",
+    "not_the_previous_control_failure": "monotonic Step-2 converged through 217 printed states without errors"
+  },
+  "partial_harvest": {
+    "accepted_states": 217,
+    "peak_rf2_kn": 4.820729,
+    "peak_u2_mm": 0.07055151,
+    "peak_step_increment": "step 2 inc 85",
+    "terminal_accepted_rf2_kn": 3.0493355,
+    "terminal_accepted_u2_mm": 0.077744078,
+    "terminal_pct_of_peak": 63.25,
+    "severed": false,
+    "vs_method_a_peak_4_7236657_kn": "+2.055%",
+    "topology": "not harvested (partial ODB 4.1 GB on cluster)"
+  },
+  "next_operation": "Decide whether to resume/continue from the partial monotonic state or adjust output (.stt size) before another band run; no resubmission made this turn.",
+  "no_pbs_submitted": true,
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C3BAND4-HARVEST-20261223-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
