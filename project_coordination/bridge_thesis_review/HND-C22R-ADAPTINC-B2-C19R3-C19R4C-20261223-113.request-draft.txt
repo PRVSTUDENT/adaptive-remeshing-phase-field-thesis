@@ -1,0 +1,58 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ADAPTINC-B2-C19R3-C19R4C-20261223-113",
+  "task_id": "METHOD_C_PATHAHEAD_5LANE_B2_C19R3_STATUS_C19R4C",
+  "title": "B2 C19R3 1431227 line-search status (Step1 inc133 time .781, inc134 slow) + offline C19R4C cutoff-donor candidate (65,414 el, offline jump -3.822%); request post-snap cutoff donor exception ruling",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "commit_sha": "9de0a586fe05b18ce52f74cc035795b8e2a82811",
+  "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free read-only subagents: stealth/glyph-cluster:free, stealth/crux-alpha:free",
+  "prior_review_reconciled": "112 APPROVE: smoothing first, line-search if offline jump unchanged. A1/A2/B1/B3 complete; only B2 remains. C19R3 line-search built with same donor/gates/physics; C19R4C offline candidate built for contingency.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_complex_models_sequential",
+    "numerical_uncertainty": "B2 C19R3L5 SOLVE 1431227 (same C18 terminal donor S2 inc64 u2=0.014104, 78,206 el, lookahead5, cosine Step-1 dt=0.02, LINE SEARCH=4): started 12:20 CET, still R at 15:24 (elapsed ~2:50? qstat reported 2:27 at 15:10); Step1 progressed to inc133 time .781 dt .02 after early cutbacks (line search enabled recovery, e.g., inc3 attempt3 22 iters, inc9 attempt2 12 iters); inc134 has remained in progress >15 min; walltime 4h ends ~17:37; no accepted failure yet; extended watcher active. Contingency C19R4L5C offline build (NOT submitted): same gates/physics, reduced extent lookahead5/graded5, cosine dt .02, line-search, 65,414 el, donor C18 cutoff S2 inc27 u2=0.0098305 RF2=0.56837511 (post-snap cutoff, NOT terminal), gate_after_transfer false tip_to_coarse 0.0376064, offline single-pass RF2 jump -3.8221%, e_el -2.4078%, e_fr +3.5003% (vs terminal-donor C19/C19R1/C19R2/C19R3 -69.885%); gate max_h_lookahead_intact 0.3888 (resolved from donor cutoff 1.298), tip_to_coarse 0.0376064; offline jump dramatically smaller. This would violate the prior post-snap donor rule (must use advance terminal), hence explicit exception requested. Request ruling: (A) continue waiting for C19R3 to finish/fail (no action now); (B) authorize C19R4C cutoff-donor exception now, registered/submitted queued so it starts if a slot frees or C19R3 ends; (C) other reviewed option. No extra PBS job submitted yet; no duplicates; C19R3 still running.",
+    "expected_numerical_result": "Rule on C19R3 continuation and cutoff-donor C19R4C exception; proceed to B2 severance RF2<=5% peak; master OPEN until B2 confirmed.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "79D257DA214070683B5DD8EFE263B9BBC811586E8DA7E77EA05422599B317B98",
+      "donor_step": "C19R3 donor C18 terminal S2 inc64; C19R4C donor C18 cutoff S2 inc27 (post-snap cutoff)",
+      "indicator_frame_range": "C19R3 accepted frames to S1 inc133; C19R4C offline build only",
+      "held_out_later_solution": "C19R3 Step1 inc134+ and Step2 held out; C19R4C none",
+      "uses_future_frames": false,
+      "remesh_time": 1.0,
+      "maximum_indicator_time": 1.0
+    }
+  },
+  "evidence": {
+    "C19R4C_build_log": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/9de0a586fe05b18ce52f74cc035795b8e2a82811/results/validation/pathahead_lanes/B2/B2_C19R4C_BUILD.log",
+    "C19_failure_dir": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/tree/9de0a586fe05b18ce52f74cc035795b8e2a82811/results/validation/pathahead_lanes/B2/B2_C19_FAILURE",
+    "tables": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/9de0a586fe05b18ce52f74cc035795b8e2a82811/docs/validation/PATHAHEAD_5LANE_AB_SNAP_COST_TABLES_20261221.md"
+  },
+  "governance_status": {
+    "new_hpc_submissions": 0,
+    "active_own_jobs": [
+      "1431227.mmaster02 B2 C19R3 R"
+    ],
+    "pending_unsubmitted": "P1_case2_paimp_c19r4l5c_u015104_entryq",
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+    "master_goal_status": "OPEN"
+  },
+  "image_manifest": [],
+  "lane_state": {
+    "A1": "COMPLETE SEVERED 103",
+    "A2": "COMPLETE SEVERED 098",
+    "B3": "COMPLETE SEVERED 104",
+    "B1": "COMPLETE SEVERED 110",
+    "B2": "latest accepted C18 17.27% peak; C19 failed; C19R3 line-search R at S1 inc133/.781; C19R4C cutoff-donor offline jump -3.82% awaiting exception"
+  },
+  "requested_review": {
+    "question": "Choose A wait for C19R3, B authorize C19R4C post-snap cutoff donor exception/submit queued, C other. CRITICAL RESPONSE SCHEMA: next_operation.research_contract.causal_evidence MUST include donor_sha256(64hex), donor_step, indicator_frame_range, held_out_later_solution, uses_future_frames=false, remesh_time, maximum_indicator_time; else rejected. Reply only INDEPENDENT_STRUCTURED_REVIEW_V1 JSON.",
+    "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free subagents: stealth/glyph-cluster:free, stealth/crux-alpha:free"
+  }
+}
