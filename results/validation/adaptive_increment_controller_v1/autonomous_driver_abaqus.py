@@ -1220,9 +1220,28 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             return False
         return any(math.hypot(cx - bx, cy - by) <= hotspot_refine_radius + 1e-12 for bx, by in hot_xy)
 
+    mh_gradual_cfg = (cfg.get("cycle") or {}).get("refinement", {}).get("multi_hotspot") or {}
+    gradual_ring_count = int(mh_gradual_cfg.get("gradual_ring_count", 0) or 0)
+    gradual_ring_width = float(mh_gradual_cfg.get("gradual_ring_width_l0_mult", 1.0) or 1.0) * float(cfg["l0_mm"])
+    hotspot_outer_radius = hotspot_refine_radius + max(0, gradual_ring_count) * gradual_ring_width
+
+    def _hotspot_distance(cx: float, cy: float) -> float:
+        if not hot_xy:
+            return float("inf")
+        return min(math.hypot(cx - bx, cy - by) for bx, by in hot_xy)
+
+    def _h_allowed_for_point(cx: float, cy: float, base_allowed: float) -> float:
+        if not hot_xy or gradual_ring_count <= 0 or gradual_ring_width <= 0.0:
+            return base_allowed
+        d = _hotspot_distance(cx, cy)
+        if d <= hotspot_refine_radius + 1e-12:
+            return base_allowed
+        ring = int(math.ceil((d - hotspot_refine_radius) / gradual_ring_width))
+        return base_allowed * (2.0 ** min(max(ring, 1), gradual_ring_count))
+
     def _xy_ok(cx: float, cy: float, radius: Optional[float]) -> bool:
         corridor_ok = bool(x_lo - 1e-12 <= cx <= x_hi + 1e-12 and y_lo - 1e-12 <= cy <= y_hi + 1e-12)
-        hotspot_ok = _in_hotspot(cx, cy)
+        hotspot_ok = _hotspot_distance(cx, cy) <= hotspot_outer_radius + 1e-12 if hot_xy else False
         if not (corridor_ok or hotspot_ok):
             return False
         if holes and hole_clear > 0.0:
@@ -1296,7 +1315,8 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                 cx, cy = _elem_centroid(cur_mesh, eid)
                 if not _xy_ok(cx, cy, h_radius):
                     continue
-                if element_char_size_mm(cur_mesh, eid) <= h_allowed + 1e-12:
+                local_h_allowed = _h_allowed_for_point(cx, cy, h_allowed)
+                if element_char_size_mm(cur_mesh, eid) <= local_h_allowed + 1e-12:
                     continue
                 if _elem_area(cur_mesh, eid) <= amin:
                     continue
@@ -1314,7 +1334,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             sel_x = []
             for eid in seeds:
                 cx, cy = _elem_centroid(cur_mesh, eid)
-                if any(math.hypot(cx - ox, cy - oy) <= hotspot_refine_radius + 1e-12 for ox, oy in centers):
+                if any(math.hypot(cx - ox, cy - oy) <= hotspot_outer_radius + 1e-12 for ox, oy in centers):
                     sel_x.append(cx)
             max_sel = max(sel_x) if sel_x else None
             allowed = float(hp["front_x_mm"]) + float(hp["max_ahead_mm"]) + 1e-6
@@ -1440,6 +1460,9 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             "disc_radius_mm": hotspot_info.get("disc_radius_mm"),
             "guard_margin_l0_mult": hotspot_info.get("guard_margin_l0_mult"),
             "refine_radius_mm": hotspot_info.get("refine_radius_mm"),
+            "gradual_ring_count": gradual_ring_count,
+            "gradual_ring_width_l0_mult": float(mh_gradual_cfg.get("gradual_ring_width_l0_mult", 1.0) or 1.0),
+            "hotspot_outer_radius_mm": float(hotspot_outer_radius),
             "hotspot_count": len(hotspot_info.get("hotspots", [])),
             "hotspots": hotspot_info.get("hotspots", []),
             "hotspot_guards": hotspot_guards_latest,

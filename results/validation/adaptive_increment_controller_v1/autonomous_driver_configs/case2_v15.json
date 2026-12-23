@@ -1,0 +1,189 @@
+{
+  "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
+  "case_id": "case2",
+  "title": "C2 V21DISC4L0_R6 cycle16 resume gradual multi-hotspot + sliver repair + line search",
+  "status": "CONFIGURED_PRIMARY_KNOWN_ANSWER_VALIDATION_CASE",
+  "l0_mm": 0.0075,
+  "material": {
+    "E_gpa": 210.0,
+    "nu": 0.3,
+    "gc_kn_mm": 0.0027,
+    "k_res": 1e-07,
+    "provenance": "Frozen benchmark constants (G0-03); unchanged by driver."
+  },
+  "geometry": {
+    "slit_y": 0.5,
+    "slit_a0": 0.5,
+    "notch_root_x_mm": 0.5,
+    "expected_holes": 1,
+    "hole_radius_check_tol_mm": 1.5e-05,
+    "plate_bounds": [
+      0.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    "hole_center": [
+      0.65,
+      0.65
+    ],
+    "hole_radius": 0.1,
+    "tip_rule": "closest_hole_toward",
+    "tip_d_threshold": 0.5
+  },
+  "coarse_donor": {
+    "deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_disc4l0_donor_v21/PK_C2_DISC4L0_D0.inp",
+    "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+    "job_base": "AUTOC2_C00_COARSE",
+    "campaign_id": "AUTONOMOUS_DRIVER_V1_CASE2",
+    "causal_cutoff": {
+      "rule": "max_d_threshold",
+      "threshold": 0.3,
+      "scan": "chronological_first_crossing",
+      "fallback": "last_frame",
+      "expected_from_recorded": {
+        "source": "1429595.mmaster02 Step-1 Inc 190 causal prefix",
+        "u2_mm": 0.0055014286,
+        "max_d": 0.30448127,
+        "rf2_end_kN": 0.5900127863060287,
+        "elems": 2906
+      }
+    }
+  },
+  "cycle": {
+    "refinement": {
+      "strategy": "red_green_current",
+      "ratio": 1.25,
+      "ratio_max_power": 3,
+      "ratio_power_rule": "min(cycle, ratio_max_power)",
+      "cavity": {
+        "mode": "damage_corridor",
+        "include_damage_wake": true,
+        "damage_node_threshold": 0.15,
+        "tip_ahead_mm": 0.085,
+        "wake_back_mm": 0.002,
+        "half_height_mm": 0.05,
+        "corridor_x_min_mm": 0.5,
+        "corridor_x_max_mm": 0.635,
+        "corridor_y_min_mm": 0.45,
+        "corridor_y_max_mm": 0.6,
+        "hole_clearance_mm": 0.01,
+        "min_elem_area_mm2": 0.0,
+        "notes": "Adaptive tip/wake corridor selected from current donor damage; x<=0.635 plus hole clearance keeps the cavity clear of the off-axis hole rim (recorded loop used 0.50..0.635)."
+      },
+      "multi_hotspot": {
+        "enabled": true,
+        "damage_node_threshold": 0.3,
+        "disc_radius_l0_mult": 4.0,
+        "guard_margin_l0_mult": 0.5,
+        "min_hotspot_nodes": 1,
+        "notes": "Muse-directed C2 cycle16 resume: 4*l0 disc + 0.5*l0 guard core h<=0.5l0, two gradual outer rings each 1*l0 wide with targets <=1.0l0 and <=2.0l0; per-hotspot path-ahead guards; h<=l0/2 gate unchanged; no future path seeded.",
+        "gradual_ring_count": 2,
+        "gradual_ring_width_l0_mult": 1.0
+      },
+      "red_green": {
+        "allowed_max_level": 4,
+        "max_refinement_iterations": 4,
+        "zz_top_frac": 0.02,
+        "zz_top_count": 150,
+        "min_elem_area_mm2": 1e-05,
+        "max_elem_d_elem": 0.6,
+        "apply_arc_snapback": true,
+        "flank_aware": true,
+        "enforce_donor_h_le_l0_half": true,
+        "corridor": {
+          "include_damage_wake": true,
+          "damage_node_threshold": 0.15,
+          "tip_ahead_mm": 0.085,
+          "wake_back_mm": 0.002,
+          "half_height_mm": 0.05,
+          "corridor_x_min_mm": 0.5,
+          "corridor_x_max_mm": 0.635,
+          "corridor_y_min_mm": 0.45,
+          "corridor_y_max_mm": 0.6,
+          "hole_clearance_mm": 0.01,
+          "notes": "Ratio-cavity sliver fix: reuse shared conforming red-green receiver strategy with same causal tip/wake corridor and hole clearance; avoids ratio_cavity ear-clip sliver T3 (min area 1.94e-9) that caused Step-1 phase-DOF nonconvergence at cycle1."
+        },
+        "notes": "C2 V21RFDB_R2: shared red_green_current strategy (as C1/C3/C4), slit/hole-safe conforming green closure with repair; h<=l0/2 band enforced. R4 adds mesh-connected multi-hotspot discs."
+      }
+    },
+    "u2_advance_mm": 0.0003,
+    "step2_num_increments": 80,
+    "step1_line_search": true,
+    "step2_line_search": true,
+    "step2_extrapolation": "NO",
+    "max_cycles": 40,
+    "hold_gate_pct": 5.0,
+    "max_halvings": 3,
+    "severance": {
+      "rf2_fraction_of_peak": 0.05
+    },
+    "wall_budget_sec": 39600.0,
+    "step2_settle_frac": 0.49,
+    "step2_ramp": "cosine",
+    "late_stage": {
+      "enabled": true,
+      "rf2_below_pct_of_peak": 50.0,
+      "u2_advance_mm": 0.00015,
+      "step2_settle_frac": 0.49,
+      "step2_num_increments": 100
+    },
+    "snap_exception": {
+      "enabled": true,
+      "rf2_below_pct_of_peak": 40.0,
+      "require_healing_zero": true,
+      "max_abs_e_fr_hold_jump_pct": 10.0,
+      "require_falling_rf2": true,
+      "disclose": true
+    },
+    "cosine_ramp_points": 41,
+    "early_intervention": {
+      "enabled": true,
+      "max_d_threshold": 0.2,
+      "advance_scale": 0.5
+    },
+    "documented_snap_accept": {
+      "enabled": true,
+      "require_healing_zero": true,
+      "require_rf2_falling": true
+    },
+    "rollback": {
+      "policy": "half_advance",
+      "halve_on_step1_hold_breach": true,
+      "resume_after_terminal_snap": true,
+      "restart_last_accepted_on_resume": true,
+      "resume_from_accepted_cycle": 16,
+      "allow_config_change_on_snap_resume": true,
+      "allow_config_change_on_resume": true
+    }
+  },
+  "path_ahead_guard": {
+    "enabled": true,
+    "max_ahead_mm": 0.085,
+    "max_tip_regression_mm": 0.02,
+    "max_tip_jump_mm": 0.5
+  },
+  "donor_h_guard": {
+    "enabled": true,
+    "max_h_over_l0": 0.5,
+    "tip_radius_l0_mult": 3.0
+  },
+  "solver": {
+    "backend": "abaqus",
+    "abaqus_executable": "abaqus",
+    "cpus": 1,
+    "memory_gb": 16,
+    "per_attempt_timeout_sec": 14400.0,
+    "inactivity_timeout_sec": 7200.0,
+    "job_prefix": "AUTOC2",
+    "notes": "Single rank serial inside one PBS allocation; no qsub per cycle."
+  },
+  "v4_change_note": "Fresh full Case 2 single-job run for autonomous severance: max_cycles 12->40, u2_advance_mm 0.0003 unchanged, projected u2_end 0.005468+40*0.0003=0.017468 mm >= 0.0125 mm; gates/tolerances/physics unchanged.",
+  "v5_change_note": "Same as V4 config (max_cycles=40, u2_advance_mm=0.0003, unchanged gates/tolerances/physics); driver corridor y-band fix (damaged-node band +/- half_height) prevents receiver mesh change when max-d node jumps, preserving 3310-el mesh near collapse.",
+  "v6_change_note": "Frozen v2.3.0 family rerun after C1 V21 single-job severance: retains Case 2 base u2_advance_mm=0.0003 and max_cycles=40; aligns cycle protocol to frozen family (80 Step-2 incs, settle_frac=0.40, cosine ramp, 12-decimal u2); late_stage below 50% peak: u2_advance=0.00015, 100 incs, settle 0.45; snap_exception opt-in same criteria as C1 V21 (hold-jump-only, hold/end RF2<40% peak, healing0, |E_FR|<=10%, falling RF, disclosed). Frozen UEL/gates otherwise unchanged.",
+  "v9_change_note": "22 Dec 2026: ratio_cavity_base receiver produced min T3 area 1.939e-9 / nonconvergent Step-1 hold at cycle1 (1431050 R1). Switch C2 cycle refinement to shared red_green_current with identical causal corridor/hole clearance; all V21 physics/gates/advance/snap criteria unchanged.",
+  "upgrade_note": "AUTODRV C2 V21RFDB frozen v2.3.0 broad refined donor: damage/tip-derived band distance<=6*l0 to terminal-snapshot c32 damage nodes (d>=0.50)+notch; 15,340 el; band max h/l0=0.486 (all <=0.5*l0); 1/1 hole untouched; no predefined path coordinates; loading prefix truncated at u2=0.004800 after causal max_d~0.30 trigger (extended local peak 0.538588 kN = -1.1% vs Normal 0.544716); causal cutoff max_d~0.30; path-ahead guard unchanged; authorized healing epsilon dd<-1e-6 + conforming slit/repair fixes; V21 params unchanged. | V21DISC4L0: framework step-0 disc-only donor (R=4*l0 at notch/initial tip, h<=l0/2 inside disc, Case2 thin hole annulus only, no path band); approved visually via HND-AUTODRV-DISC4L0-APPROVAL-20261222-001 (APPROVE Cases1-3, HOLD Case4); donor deck sha256=435DB609AB2E639BFB55A80F4C3180E54F57DE1DDE1FA6CA0E09C1CBF4CE3300; cycle V21 parameters/gates/healing/snap unchanged. | C2 V21DISC4L0_R1 quality repair after 1431139 FAILED_COARSE_DONOR: constrained Laplacian smoothing of sliver triangles, fixed boundaries/slit/hole, positive Jacobians and h<=l0/2 preserved; no geometry/region expansion; same V21 physics/gates. | V21DISC4L0_R3 owner-approved early intervention: trigger max_d>=0.20 halves next advance (.0003->.00015); cosine 41 points + settle 0.49; restart last accepted cycle19; rollback /2,/4,/8 max3; documented snap accept only hold >5% healing0 RF2 falling, then continue post-snap to severance; same quality-repaired disc donor, no wider refinement/gate weakening. | V21DISC4L0_R4 owner-directed: explicit checkpoint-resume from accepted cycle18 (not coarse re-initiation; archive later cycle19); multi-hotspot refinement detects separated d>=0.30 hotspots and refines a 4*l0 disc around each with per-hotspot guard and h<=l0/2; same donor/R=4*l0/gates/early intervention/documented snap. | V21DISC4L0_R5: after R4 1431255 failed cycle19 h1/h2/h3 SOLVER_FAILED NONZERO_EXIT with 211 Abaqus distorted-sliver warnings, general repair_distorted_elements acceptance now permits Laplacian moves that reduce distorted incidence or improve min angle while keeping positive area/Jacobian (no 3% area/edge cap); multi-hotspot guard margin 2*l0->0.5*l0; local verified h guard PASS, h<=l0/2, sliver <10deg 202->3, min angle 4.7->7.9 deg; gates/donor/R=4*l0/early intervention/documented snap unchanged. | V21DISC4L0_R6 Muse-directed: C2 R4/R5 cycle19 solver failures after multi-hotspot refinement; resume accepted cycle16 with gradual multi-hotspot rings (core <=0.5l0, +1*l0 ring <=1.0l0, +2*l0 ring <=2.0l0), relaxed sliver repair, step1/step2 line_search=true; same donor/disc/gates/early intervention/documented snap; local h guard PASS, elems 11739, 1 elem <10deg min angle 7.9deg.",
+  "v13_change_note": "23 Dec 2026: formal checkpoint-resume from accepted cycle18 (cycle19 removed from active history with pre-resume backup) + multi-hotspot d>=0.30 disc refinement (4*l0 per hotspot, per-hotspot guard, h<=l0/2 in disc); gates/advance/early intervention unchanged.",
+  "v14_change_note": "23 Dec 2026 urgent R5: resubmit checkpoint cycle18 multi-hotspot after R4 solver failure; quality repair acceptance + guard halo 0.5*l0; same donor/disc radius/gates.",
+  "v15_change_note": "23 Dec 2026 Muse-directed: cycle16 checkpoint-resume, gradual hotspot refinement rings, line search; same gates/donor/R."
+}
