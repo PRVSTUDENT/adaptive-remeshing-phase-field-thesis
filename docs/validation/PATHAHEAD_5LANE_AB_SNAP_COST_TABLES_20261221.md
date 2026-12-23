@@ -9,7 +9,7 @@ Status: master goal **OPEN**, no lane severed yet. PBS scheduler outage since ~1
 | A1 | Case 1 baseline (Case-2 recipe; L7 extent) | C09T7 (1431074, **SEVERED**, snap 103) | 76,256 | 0.90595569 | +14.211% | +10.707% | 0.012 / 0.00021184743 | 0.00021184743 | 0.0234% | 0.04529778 | **YES (Muse 103 confirmed)** |
 | B1 | Case 1 improved | C12L7 (1431204, **SEVERED**, snap 110) | 69,380 | 0.79525023 | +0.254% | -2.821% | 0.01575 / 0.00016643221 | 0.00016643221 | 0.0209% | 0.03976251 | **YES (Muse 110 confirmed)** |
 | A2 | Case 4 baseline | C06 (1431022, SEVERED, snap 098) | 89,621 | 0.73939271 | -0.163% | +1.859% | 0.00954 / 0.000525823 | 0.000525823 | 0.071% | 0.03696964 | **YES (Muse 098 confirmed)** |
-| B2 | Case 2 improved (L7 extent; cosine Step-1 ramp) | C17R1L7 (1431118) | 30,642 | 0.59578681 | +9.376% | -2.058% | 0.0067121719 / 0.54591594 | 0.3165388 | 53.13% | 0.02978934 | No |
+| B2 | Case 2 improved (L7 extent; cosine Step-1 ramp) | C18L7 (1431133, snap 109) | 61,014 | 0.59578681 | +9.376% | -2.058% | 0.0098305 / 0.56837511 | 0.1028661 | 17.27% | 0.02978934 | No |
 | B3 | Case 4 improved | C08 (1431075, **SEVERED**, snap 104) | 77,895 | 0.74121286 | +0.083% | +2.109% | 0.00879 / 0.000700199 | 0.000700199 | 0.0945% | 0.03706064 | **YES (Muse 104 confirmed)** |
 
 Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.740600 kN (longq pending, disclosed). Method A peaks: Case 1 0.818335 kN; Case 2 0.60830435 kN; Case 4 0.725900 kN. A1 coarse-donor peak +14.211% disclosed; B2 improved-lane peak drift +9.376% vs Normal disclosed (improved peak advantage lost); A2/B3 Case 4 longq comparison pending.
@@ -30,6 +30,7 @@ Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.
 | B3 C08 | -37.1779 | -40.2904 | +4.0816 | 0/0 | S2 inc50 terminal u2 0.00879 | tip (0.0, 0.385); 60 contiguous increments 0 cutbacks; hold start 0.060255758→inc1 0.059831254→end 0.03785396 | 0.00070019916 [0.0945%] | Muse 104 | Accepted MAJOR snap + **SEVERED CONFIRMED**; energy imbalance disclosed not gate pass; B3 lane complete |
 | B1 C11L7 | -5.2720 | -5.1378 | +10.4315 | 0/0 | S1 inc9 cutoff u2 0.007527; terminal S2 inc64 u2 0.0155 | terminal tip [1.0,0.4]; 74 contiguous increments; hold start 0.65417939→inc1 0.65407224→end 0.61969111 | 0.055528787 [6.98%] | Muse 108 | Accepted marginal snap; energy rise exceeds elastic drop; B1 C12 uses post-snap terminal S2 inc64 |
 | B1 C12L7 | -99.9733 | -99.9449 | +457.1648 | 0/0 | S2 inc64 terminal u2 0.01575 | tip [1.0,0.3975]; 74 contiguous increments 0 cutbacks; hold inc1 transient RF2 0.897464 (+44.14%; excluded from campaign peak per Muse 110) → hold end 0.00016617831; E_fr tiny denominator/transient | 0.00016643221 [0.0209% of historical 0.79525023] | Muse 110 | Accepted MAJOR snap + **SEVERED CONFIRMED**; transient hold-inc1 peak disclosed/excluded; B1 lane complete |
+| B2 C18L7 | -5.4327 | -5.3422 | +17.4893 | 0/0 | S2 inc27 u2 0.0098305 cutoff; terminal S2 inc64 u2 0.014104 | tip cutoff [0.7890,0.6451]; terminal tip [0.9973,0.7352]; 155 increments; max_h/l0=1.298 gate flag (38 trigger frames; accepted chain never exited refined zone) | 0.1028661 [17.27%] | Muse 109 | Accepted marginal snap; max_h gate flag disclosed; B2 C19 uses post-snap terminal; C19 NOLS failed, C19R1/R2 offline checks no improvement, C19R3 line-search pending queue |
 
 ## 3. Rejections, reclassifications, wasted-cycle and extent cost
 
@@ -68,6 +69,8 @@ Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.
 | B1 C11L7 | 1431119 | 46,177 | 01:04:49 | 01:04:15 | -5.2720 | 0/0 | +10.4315 | 0.007527 / 0.62262126 | marginal snap accepted 108; terminal RF2 0.0555288 (6.98% peak), tip [1,0.4]; post-snap donor C12 |
 | B1 C12L7 | 1431204 | 69,380 | 00:58:49 | 00:58:08 | -99.9733 | 0/0 | +457.1648 | 0.01575 / 0.00016643221 | **SEVERED confirmed 110**; major snap accepted; hold-inc1 transient peak 0.897464 disclosed/excluded; terminal 0.0209% historical peak |
 | B2 C19L7 | 1431216 | 78,542 | 00:43:22 | 00:43:14 | n/a | n/a | n/a | 0.014104 / 0.1028661 donor | **REJECTED_NUMERICAL_NONCONVERGENCE** Exit1: Step-1 inc1 cosine hold 10 cutbacks (1U..10U 60 iters), 0 accepted increments; offline single-pass RF2 jump -69.885%; distorted 10,139/78,542; preserved; no resubmission; review 111 |
+| B2 C18L7 | 1431133 | 61,014 | 02:13:57 | null (outage) | -5.4327 | 0/0 | +17.4893 | 0.0098305 / 0.56837511 | snap accepted 109; max_h/l0 1.298 gate flag disclosed; terminal RF2 0.1028661 (17.27% peak); post-snap donor C19 |
+| B2 C19R1L5 / C19R2L5 | unsubmitted offline | 78,206 | — | — | — | — | — | 0.014104 / 0.1028661 donor | Offline checks only (no solve): extent5/graded5 lookahead max_h 0.442 fixed but offline jump -69.885% unchanged; Laplacian 0 iters (harmonic interior); C19R3 line-search built/registered |
 
 ## 5. Prepared next cycles (offline-built, locally registered VALIDATED_OK; awaiting PBS qstat recovery; do not resubmit consumed IDs)
 
