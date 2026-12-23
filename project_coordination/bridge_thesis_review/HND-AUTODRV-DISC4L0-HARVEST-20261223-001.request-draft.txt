@@ -1,0 +1,674 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-DISC4L0-HARVEST-20261223-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-AUTODRV-DISC4L0-HARVEST-20261223-001",
+  "task_id": "AUTODRV_DISC4L0_HARVEST_20261223",
+  "title": "23 Dec 2026 disc4l0 V21 harvest: C1 severed 0.514% peak (Normal-5.062% honest FAIL, MethodA PASS, 1 c21 snap); C2 failed donor 0 cycles -> sliver repair R1 1431205 running; C3 peak FAIL 14.2% MethodA stopped snap; C4 peak PASS 2.1% Normal stopped snap; Master OPEN",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "38de345763ff8f4795cd56ccf84fd9296df05c51",
+  "model_used": "Command Code coordinator; free-explorer (stealth/crux-alpha:free) read-only mapped harvest tooling/layout; free-auditor (stealth/glyph-cluster:free) previous-turn partial config/hash audit; coordinator performed guarded harvest, metrics arithmetic, composites, C2 diagnosis/repair verification.",
+  "cases": {
+    "C1": {
+      "job_id": "1431138",
+      "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0",
+      "config": "case1_v16.json",
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_disc4l0_donor_v21/PK_C1_DISC4L0_D0.inp",
+      "status": "COMPLETED_SEVERANCE",
+      "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+      "accepted_cycles": 21,
+      "rejected_cycles": 0,
+      "peak_rf2_kN": 0.75308335,
+      "peak_vs_normal_pct": -5.062,
+      "peak_vs_methodA_pct": -4.517,
+      "peak_5pct_normal_pass": false,
+      "peak_5pct_methodA_pass": true,
+      "final_rf2_kN": 0.00387053,
+      "final_rf2_pct_of_peak": 0.514,
+      "severance_achieved": true,
+      "d_healing_accepted": 0.0,
+      "h_healing_accepted": 0.0,
+      "snap_exceptions": [
+        {
+          "cycle": 21,
+          "attempt_id": "cycle21_att01_h0",
+          "rf2_end_kN": 0.0038705299,
+          "rf2_pct_of_peak": 0.514,
+          "rf2_hold_end_jump_pct": -6.2115,
+          "e_fr_hold_end_jump_pct": 1.9103,
+          "snap_exception_applied": true,
+          "snap_exception_reasons": [
+            "RF2_HOLD_JUMP_-6.2115PCT_OUTSIDE_PM5PCT"
+          ]
+        }
+      ],
+      "rejected_cycles_detail": [],
+      "elements_start_accepted": 4040,
+      "elements_max_accepted": 15051,
+      "elements_max_all_attempts": 15051,
+      "cost_rows": 22,
+      "cost_total_cycle_sec": 7964.269,
+      "cost_solver_sec": 7316.239,
+      "per_cycle_figures": 22,
+      "snapshots": 21,
+      "composite": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/case1_real_v21disc4l0_composite_selected_cycles.png",
+      "qstat": {
+        "cput": "02:08:46",
+        "eligible_time": "00:00:01",
+        "exec_host": "mnode033/1",
+        "exit_status": 0,
+        "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0",
+        "job_state": "F",
+        "mem": "18812292kb",
+        "queue": "mediumq",
+        "vmem": "2578416kb",
+        "walltime": "02:12:50"
+      }
+    },
+    "C2": {
+      "job_id": "1431139",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0",
+      "config": "case2_v10.json",
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_disc4l0_donor_v21/PK_C2_DISC4L0_D0.inp",
+      "status": "FAILED_COARSE_DONOR",
+      "termination_reason": "COARSE_DONOR_SOLVE_FAILED:SOLVER:NONZERO_EXIT",
+      "accepted_cycles": 0,
+      "rejected_cycles": 0,
+      "peak_rf2_kN": 0.0,
+      "peak_vs_normal_pct": null,
+      "peak_vs_methodA_pct": null,
+      "peak_5pct_normal_pass": false,
+      "peak_5pct_methodA_pass": false,
+      "final_rf2_kN": null,
+      "final_rf2_pct_of_peak": null,
+      "severance_achieved": false,
+      "d_healing_accepted": 0,
+      "h_healing_accepted": 0,
+      "snap_exceptions": [],
+      "rejected_cycles_detail": [],
+      "elements_start_accepted": null,
+      "elements_max_accepted": null,
+      "elements_max_all_attempts": null,
+      "cost_rows": 1,
+      "cost_total_cycle_sec": 266.802,
+      "cost_solver_sec": 266.642,
+      "per_cycle_figures": 0,
+      "snapshots": 0,
+      "composite": null,
+      "qstat": {
+        "cput": "00:04:20",
+        "eligible_time": "00:00:01",
+        "exec_host": "mnode018/1",
+        "exit_status": 0,
+        "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0",
+        "job_state": "F",
+        "mem": "1257276kb",
+        "queue": "mediumq",
+        "vmem": "435312kb",
+        "walltime": "00:04:31"
+      },
+      "failure_diagnosis": {
+        "donor_attempt_rejected": 1,
+        "failure_phase": "SOLVER",
+        "failure_reason": "NONZERO_EXIT",
+        "rejection_reason": "COARSE_DONOR_SOLVE_FAILED:SOLVER:NONZERO_EXIT",
+        "donor_elems": 5468,
+        "total_increments": 104,
+        "total_cutbacks": 10,
+        "total_iterations": 325,
+        "solver_wall_sec": 266.641802,
+        "abaqus_msg_errors": [
+          "***ERROR: TOO MANY ATTEMPTS MADE FOR THIS INCREMENT",
+          "***ERROR: THE ANALYSIS HAS BEEN TERMINATED DUE TO PREVIOUS ERRORS. ALL OUTPUT REQUESTS HAVE BEEN WRITTEN FOR THE LAST CONVERGED INCREMENT."
+        ],
+        "abaqus_dat_warning": "40 elements are distorted ... element set WarnElemDistorted (coarse donor deck)",
+        "observed_final_state": "Step-1 inc104 time=0.206; 10 cutbacks; 325 iterations; slow convergence, line-search scale ~1e-2 at damage DOF3 (node 2916), largest damage increment at notch tip node 3193",
+        "one_fix": "Framework constrained Laplacian quality repair of C2 donor mesh (fixed boundaries/slit/hole; positive Jacobians; h<=l0/2 preserved): bad triangles <10deg 40->0; bad <15deg 91->5; 123 nodes moved, max move 0.012973 mm; disc max sqrt-area h/l0=0.454047, max-edge=0.483385; annulus max=0.44573; 1/1 hole untouched",
+        "r1_job": "1431205",
+        "r1_job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R1",
+        "r1_config": "case2_v11.json",
+        "r1_donor_sha256": "68798F0343B904B926F00D8D669A5B7367B1C1620DD8F956E9C3CDAC27F3F4EF"
+      }
+    },
+    "C3": {
+      "job_id": "1431140",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_MQ64",
+      "config": "case3_v9.json",
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc4l0_donor_v21/PK_C3_DISC4L0_D0.inp",
+      "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+      "termination_reason": "STEP1_HOLD_GATE_BREACH_INVARIANT_UNDER_MONOTONIC_HALF_ADVANCE",
+      "accepted_cycles": 4,
+      "rejected_cycles": 1,
+      "peak_rf2_kN": 4.0531747,
+      "peak_vs_normal_pct": -21.065,
+      "peak_vs_methodA_pct": -14.195,
+      "peak_5pct_normal_pass": false,
+      "peak_5pct_methodA_pass": false,
+      "final_rf2_kN": 3.2693796,
+      "final_rf2_pct_of_peak": 80.6622,
+      "severance_achieved": false,
+      "d_healing_accepted": 0.0,
+      "h_healing_accepted": 0.0,
+      "snap_exceptions": [],
+      "rejected_cycles_detail": [
+        {
+          "cycle": 5,
+          "attempt_id": "cycle05_att01_h0",
+          "status": "REJECTED_GATE_BREACH",
+          "rf2_end_kN": 2.7928111,
+          "rf2_pct_of_peak": 68.9043,
+          "rf2_hold_end_jump_pct": -7.1345,
+          "rejection_reason": "RF2_HOLD_JUMP_-7.1345PCT_OUTSIDE_PM5PCT",
+          "rejection_reasons": [
+            "RF2_HOLD_JUMP_-7.1345PCT_OUTSIDE_PM5PCT"
+          ],
+          "elems": 13916
+        }
+      ],
+      "elements_start_accepted": 5882,
+      "elements_max_accepted": 9890,
+      "elements_max_all_attempts": 13916,
+      "cost_rows": 6,
+      "cost_total_cycle_sec": 4686.906,
+      "cost_solver_sec": 3494.869,
+      "per_cycle_figures": 6,
+      "snapshots": 5,
+      "composite": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0/figures/cycle_mesh_damage/case3_real_v21disc4l0_composite_selected_cycles.png",
+      "qstat": {
+        "cput": "01:16:01",
+        "eligible_time": "00:00:01",
+        "exec_host": "mnode018/1",
+        "exit_status": 0,
+        "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_MQ64",
+        "job_state": "F",
+        "mem": "24136248kb",
+        "queue": "mediumq",
+        "vmem": "17450672kb",
+        "walltime": "01:18:11"
+      }
+    },
+    "C4": {
+      "job_id": "1431141",
+      "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0",
+      "config": "case4_v16.json",
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_disc4l0_donor_v21/PK_C4_DISC4L0_D0.inp",
+      "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+      "termination_reason": "STEP1_HOLD_GATE_BREACH_INVARIANT_UNDER_MONOTONIC_HALF_ADVANCE",
+      "accepted_cycles": 5,
+      "rejected_cycles": 1,
+      "peak_rf2_kN": 0.72496766,
+      "peak_vs_normal_pct": -2.111,
+      "peak_vs_methodA_pct": -0.016,
+      "peak_5pct_normal_pass": true,
+      "peak_5pct_methodA_pass": true,
+      "final_rf2_kN": 0.65434022,
+      "final_rf2_pct_of_peak": 90.2578,
+      "severance_achieved": false,
+      "d_healing_accepted": 0.0,
+      "h_healing_accepted": 0.0,
+      "snap_exceptions": [],
+      "rejected_cycles_detail": [
+        {
+          "cycle": 6,
+          "attempt_id": "cycle06_att01_h0",
+          "status": "REJECTED_GATE_BREACH",
+          "rf2_end_kN": 0.50371861,
+          "rf2_pct_of_peak": 69.4815,
+          "rf2_hold_end_jump_pct": -7.301,
+          "rejection_reason": "RF2_HOLD_JUMP_-7.3010PCT_OUTSIDE_PM5PCT",
+          "rejection_reasons": [
+            "RF2_HOLD_JUMP_-7.3010PCT_OUTSIDE_PM5PCT"
+          ],
+          "elems": 15680
+        }
+      ],
+      "elements_start_accepted": 11970,
+      "elements_max_accepted": 14901,
+      "elements_max_all_attempts": 15680,
+      "cost_rows": 7,
+      "cost_total_cycle_sec": 9757.957,
+      "cost_solver_sec": 9292.47,
+      "per_cycle_figures": 7,
+      "snapshots": 6,
+      "composite": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/case4_real_v21disc4l0_annuli_composite_selected_cycles.png",
+      "qstat": {
+        "cput": "02:38:22",
+        "eligible_time": "00:00:01",
+        "exec_host": "mnode018/1",
+        "exit_status": 0,
+        "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0",
+        "job_state": "F",
+        "mem": "20756956kb",
+        "queue": "mediumq",
+        "vmem": "5703700kb",
+        "walltime": "02:42:49"
+      }
+    }
+  },
+  "image_manifest": [
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/case1_real_v21disc4l0_composite_selected_cycles.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/case1_real_v21disc4l0_composite_selected_cycles.png",
+      "sha256": "6AFC856D683890494562AFFE3A8BDD7A938D3A4C01947CA490C2615361BF7C23",
+      "artifact_kind": "per_cycle_mesh_damage_composite",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+      "sha256": "80BFCB3644E00CBF9D4CF93B8481404FA15EA1C4B0826A3C921A266D22213E69",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+      "sha256": "47B7674E2413AF2CCF31C5F9442AA0AAEA2DD815FFCE2E5112A3D09A4FB24105",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+      "sha256": "C79FC6E680F27349519D56D5E26A38C8297D01CCD258E51DC7F821D9C075FB03",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_04_cycle04_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_04_cycle04_att01_h0_mesh_damage.png",
+      "sha256": "4D8BDABD4F87CB047015DF0BD3022378C54FB4625F8D76BBC6C2F2492A006AAA",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_05_cycle05_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_05_cycle05_att01_h0_mesh_damage.png",
+      "sha256": "52735B29D73152FABF48428B6AD39BC54A6EFEF37EF7BFEC5177526C6E7D9986",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_06_cycle06_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_06_cycle06_att01_h0_mesh_damage.png",
+      "sha256": "7C3AE391B9DA952147EFD7AFBC10921E07883EA4F83890811A24EF1A1F4BFEBB",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_07_cycle07_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_07_cycle07_att01_h0_mesh_damage.png",
+      "sha256": "D14486B9173C88C921E76FD2CE4A488769F2237C4A4480E1FE382D2F21670917",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_08_cycle08_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_08_cycle08_att01_h0_mesh_damage.png",
+      "sha256": "3B26B4CF4652536981F8CEF8DA2EB6CDFE102B7DCD4A898336CA48C98F05B2DD",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_09_cycle09_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_09_cycle09_att01_h0_mesh_damage.png",
+      "sha256": "47D4A51E86FEC1718E7E9AE2E1120B776031E1A1700CBED9AA724BD660715F40",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_10_cycle10_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_10_cycle10_att01_h0_mesh_damage.png",
+      "sha256": "339B10C9EED411412B0C39D4CB167DA337ED73BBA59587E70B7992AE088F7B47",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_11_cycle11_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_11_cycle11_att01_h0_mesh_damage.png",
+      "sha256": "B8559A881B80EE987D04738554038B4664C4B019A15C19C68B006B45227675CE",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_12_cycle12_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_12_cycle12_att01_h0_mesh_damage.png",
+      "sha256": "471D9E8E27A8353EB2505FD39AE92504F5FF24C4B619336CC7D232ABF0825891",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_13_cycle13_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_13_cycle13_att01_h0_mesh_damage.png",
+      "sha256": "FEF6EB62E1A93218F569C1595FB2FECD2DDC5B6CD448D35627433BAFBCD1C2EF",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_14_cycle14_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_14_cycle14_att01_h0_mesh_damage.png",
+      "sha256": "D9299A16ADB20E865D7F1328FC6AF8D445D1FE4906B53FFFE3A055F0A1E059EF",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_15_cycle15_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_15_cycle15_att01_h0_mesh_damage.png",
+      "sha256": "61F7D97ED585DBCACD404642E0248439940872102C2A31AD8027CBF8A39DF89D",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_16_cycle16_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_16_cycle16_att01_h0_mesh_damage.png",
+      "sha256": "6F7037F7E6BBE8C04BE766B37C813536EB80C240FF2CE96B4ABB18F505017D38",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_17_cycle17_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_17_cycle17_att01_h0_mesh_damage.png",
+      "sha256": "D960DF1B9389C0F29EB6BBAE844F1937D498E6ADED747A92CC89A2E1960509F3",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_18_cycle18_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_18_cycle18_att01_h0_mesh_damage.png",
+      "sha256": "5727B625996E9E2EA897ABD81749A03836EC703B20819C22E3C97BB59BDCBEF1",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_19_cycle19_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_19_cycle19_att01_h0_mesh_damage.png",
+      "sha256": "CC5A0765B63AFE5C12AFA8F82BA80E729971BD4F3E30E1827D18B0ADD124F078",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_20_cycle20_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_20_cycle20_att01_h0_mesh_damage.png",
+      "sha256": "0289C732950BBD51A480BC25D01F1BEC56B56DE454D109D3EC2610DF2C1DC570",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431138",
+      "case_id": "C1",
+      "case_dir": "case1_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_21_cycle21_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/figures/cycle_mesh_damage/cycle_21_cycle21_att01_h0_mesh_damage.png",
+      "sha256": "557869627A4C620E963558B73919BA123A133C49B1903A8E7F7A8682524D9AA8",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case1_real_v21disc4l0; job 1431138"
+    },
+    {
+      "job_id": "1431140",
+      "case_id": "C3",
+      "case_dir": "case3_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0/figures/cycle_mesh_damage/case3_real_v21disc4l0_composite_selected_cycles.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0/figures/cycle_mesh_damage/case3_real_v21disc4l0_composite_selected_cycles.png",
+      "sha256": "395E3CFC67FBF58DE14FBF295C8733F5A56781410C26051D81A90B22D56C441B",
+      "artifact_kind": "per_cycle_mesh_damage_composite",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case3_real_v21disc4l0; job 1431140"
+    },
+    {
+      "job_id": "1431140",
+      "case_id": "C3",
+      "case_dir": "case3_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+      "sha256": "A33DC7F84C6DB34CC3BEB808EF3D78FFB282D43FCCC7B487B5CF783EB4338BA7",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case3_real_v21disc4l0; job 1431140"
+    },
+    {
+      "job_id": "1431140",
+      "case_id": "C3",
+      "case_dir": "case3_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+      "sha256": "514D4C17277C2D052CBFC18528AD4EFBC8F24B2D22FBFD4C2D531092839EF81C",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case3_real_v21disc4l0; job 1431140"
+    },
+    {
+      "job_id": "1431140",
+      "case_id": "C3",
+      "case_dir": "case3_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+      "sha256": "89AA485ECCBEF6BC92D609486A5812C64B8D7214208778169DA3433B0DCA2E1D",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case3_real_v21disc4l0; job 1431140"
+    },
+    {
+      "job_id": "1431140",
+      "case_id": "C3",
+      "case_dir": "case3_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0/figures/cycle_mesh_damage/cycle_04_cycle04_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0/figures/cycle_mesh_damage/cycle_04_cycle04_att01_h0_mesh_damage.png",
+      "sha256": "3B4D8013F88178C08539CD241480D6C1FEA1E5EE5FB7972098E57E7AD885441A",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case3_real_v21disc4l0; job 1431140"
+    },
+    {
+      "job_id": "1431140",
+      "case_id": "C3",
+      "case_dir": "case3_real_v21disc4l0",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0/figures/cycle_mesh_damage/cycle_05_cycle05_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0/figures/cycle_mesh_damage/cycle_05_cycle05_att01_h0_mesh_damage.png",
+      "sha256": "2FD9F6DF78F6F482B968580FD8E998521E7AEE7B868D880621C1B68A32AB0D53",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case3_real_v21disc4l0; job 1431140"
+    },
+    {
+      "job_id": "1431141",
+      "case_id": "C4",
+      "case_dir": "case4_real_v21disc4l0_annuli",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/case4_real_v21disc4l0_annuli_composite_selected_cycles.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/case4_real_v21disc4l0_annuli_composite_selected_cycles.png",
+      "sha256": "118643FBBB33E38FD332A227E6C2CB67E4F43F15D43C2AF7111DF0BE409ECF80",
+      "artifact_kind": "per_cycle_mesh_damage_composite",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case4_real_v21disc4l0_annuli; job 1431141"
+    },
+    {
+      "job_id": "1431141",
+      "case_id": "C4",
+      "case_dir": "case4_real_v21disc4l0_annuli",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/cycle_01_cycle01_att01_h0_mesh_damage.png",
+      "sha256": "E488662BCE5CDD6DF1A4E731E646ED2896DB140D35D2F3645984505F3147DF92",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case4_real_v21disc4l0_annuli; job 1431141"
+    },
+    {
+      "job_id": "1431141",
+      "case_id": "C4",
+      "case_dir": "case4_real_v21disc4l0_annuli",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/cycle_02_cycle02_att01_h0_mesh_damage.png",
+      "sha256": "4E26CC3331684F37595557416DA611608C9A37EA24CEE06FC50E4CCC28895BFC",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case4_real_v21disc4l0_annuli; job 1431141"
+    },
+    {
+      "job_id": "1431141",
+      "case_id": "C4",
+      "case_dir": "case4_real_v21disc4l0_annuli",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/cycle_03_cycle03_att01_h0_mesh_damage.png",
+      "sha256": "F6808A53AE0FC31322CCECC5F717D483B4CAA4F9044EF9B09D1174C4128BF1A0",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case4_real_v21disc4l0_annuli; job 1431141"
+    },
+    {
+      "job_id": "1431141",
+      "case_id": "C4",
+      "case_dir": "case4_real_v21disc4l0_annuli",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/cycle_04_cycle04_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/cycle_04_cycle04_att01_h0_mesh_damage.png",
+      "sha256": "652262037E160B9C9389F80B2932914BE8C211A2C359BBCBFA4196C0945EA9CF",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case4_real_v21disc4l0_annuli; job 1431141"
+    },
+    {
+      "job_id": "1431141",
+      "case_id": "C4",
+      "case_dir": "case4_real_v21disc4l0_annuli",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/cycle_05_cycle05_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/cycle_05_cycle05_att01_h0_mesh_damage.png",
+      "sha256": "C95AA56E38CDF39485BBF3F8A4A30C3259171E28E7B38E38B737D8E1BD01D558",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case4_real_v21disc4l0_annuli; job 1431141"
+    },
+    {
+      "job_id": "1431141",
+      "case_id": "C4",
+      "case_dir": "case4_real_v21disc4l0_annuli",
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/cycle_06_cycle06_att01_h0_mesh_damage.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_annuli/figures/cycle_mesh_damage/cycle_06_cycle06_att01_h0_mesh_damage.png",
+      "sha256": "E8956C77C652872236246943B358B0537CCCA042F499760104E2DC2383D6A195",
+      "artifact_kind": "per_cycle_mesh_damage",
+      "mesh_source_revision": "driver v2.3.0; harvest commit 38de345763ff8f4795cd56ccf84fd9296df05c51; evidence case4_real_v21disc4l0_annuli; job 1431141"
+    },
+    {
+      "job_id": "donor",
+      "case_id": "C1",
+      "case_dir": "donor_approval",
+      "path": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case1_disc4l0_mesh.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case1_disc4l0_mesh.png",
+      "sha256": "8A76F2BA8025C23E0F2A0DA1DF668C87C01016231034816161863FFF0B0A4460",
+      "artifact_kind": "step0_disc_or_annuli_donor_mesh"
+    },
+    {
+      "job_id": "donor",
+      "case_id": "C2_REPAIRED",
+      "case_dir": "donor_approval",
+      "path": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case2_disc4l0_mesh.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case2_disc4l0_mesh.png",
+      "sha256": "220BCBB3662A3991186029B1E9172972FCB7882FAFD02394A5B2521B4BC3595E",
+      "artifact_kind": "step0_disc_or_annuli_donor_mesh"
+    },
+    {
+      "job_id": "donor",
+      "case_id": "C3",
+      "case_dir": "donor_approval",
+      "path": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case3_disc4l0_mesh.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case3_disc4l0_mesh.png",
+      "sha256": "7DD768FD7F3321ED27D1F2074B552C2C6725BA34F2A6254F8BBAE380D8EA28E2",
+      "artifact_kind": "step0_disc_or_annuli_donor_mesh"
+    },
+    {
+      "job_id": "donor",
+      "case_id": "C4",
+      "case_dir": "donor_approval",
+      "path": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case4_annuli_only_mesh.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case4_annuli_only_mesh.png",
+      "sha256": "C3DFAB64D3235FEB18551D2E00CCB2B744AEE65D99DD790293509CE6DC78F77F",
+      "artifact_kind": "step0_disc_or_annuli_donor_mesh"
+    }
+  ],
+  "report_artifacts": {
+    "harvest_json": "results/validation/adaptive_increment_controller_v1/DISC4L0_V21_HARVEST_20261223.json",
+    "harvest_md": "results/validation/adaptive_increment_controller_v1/DISC4L0_V21_HARVEST_20261223.md",
+    "c2_r1_build": "results/validation/adaptive_increment_controller_v1/C2_V21DISC4L0_R1_PACKAGE_BUILD_20261223.json",
+    "github_blob_urls": {
+      "results/validation/adaptive_increment_controller_v1/DISC4L0_V21_HARVEST_20261223.json": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/DISC4L0_V21_HARVEST_20261223.json",
+      "results/validation/adaptive_increment_controller_v1/DISC4L0_V21_HARVEST_20261223.md": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/DISC4L0_V21_HARVEST_20261223.md",
+      "results/validation/adaptive_increment_controller_v1/C2_V21DISC4L0_R1_PACKAGE_BUILD_20261223.json": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/38de345763ff8f4795cd56ccf84fd9296df05c51/results/validation/adaptive_increment_controller_v1/C2_V21DISC4L0_R1_PACKAGE_BUILD_20261223.json"
+    }
+  },
+  "governance_status": {
+    "master_goal_status": "OPEN",
+    "tolerances_unchanged": "hold gate +/-5% RF2 with opt-in snap exception; healing==0; severance RF2<=5% peak; peak 5% Normal PASS and MethodA comparison reported; no band/wider refinement without owner approval.",
+    "active_jobs": {
+      "1431205": "C2 V21DISC4L0_R1 R mediumq 64GB/36h; quality-repaired donor; submitted 2026-12-23T04:01:57Z after 1431139 consumed"
+    },
+    "c2_one_fix": "Constrained Laplacian sliver repair on C2 donor: fixed boundaries/slit/hole; positive Jacobians; h<=l0/2 preserved; bad tris <10deg 40->0; bad <15deg 91->5; 123 nodes moved max 0.012973 mm; disc max sqrt-area h/l0=0.454047 max-edge=0.483385; annulus max=0.44573; 1/1 hole untouched; same frozen V21 driver/UEL; new job/contract/run_dir R1; no duplicate; 1431139 consumed.",
+    "next_needs": "Monitor/harvest C2 R1 1431205; owner direction for C3/C4 stopped snap events and C1 peak strict Normal 5% miss (do not widen refinement/band without approval); master OPEN."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_complex_models_sequential",
+    "numerical_uncertainty": "Disc4l0 V21 harvest: C1 1431138 COMPLETED_SEVERANCE 21/0 accepted peak 0.75308335 kN (-5.062% vs Normal 0.793233; -4.517% vs MethodA 0.788708; strict Normal 5% FAIL by 0.062pp, MethodA 5% PASS), terminal 0.00387053 kN=0.514% peak, healing0/0, 1 snap c21 -6.2115% disclosed, elements 4040->15051, cost 7964.269 s; C2 1431139 FAILED_COARSE_DONOR 0/0 cycles, donor rejected 1, 5468 elems, cost 266.802 s, one constrained sliver repair fix (bad tris <10deg 40->0, h limits preserved) and R1 1431205 running; C3 1431140 STOPPED_PHYSICAL_SNAP_EVENT 4/1 cycles peak 4.0531747 kN (-21.065% Normal; -14.195% MethodA, FAIL both), terminal c4 80.6622% peak not severed, healing0/0 snaps0, elems5882->9890 (rejected c5 13916), cost4686.906 s incl rejected; C4 1431141 STOPPED_PHYSICAL_SNAP_EVENT 5/1 cycles peak0.72496766 kN (-2.111% Normal; -0.016% MethodA PASS both), terminal c5 90.2578% peak not severed, healing0/0 snaps0, elems11970->14901 (rejected c6 15680), cost9757.957 s incl rejected. No wider refinement/band change without owner approval.",
+    "expected_numerical_result": "Independent Muse/owner review of disc4l0 V21 harvest + C2 quality-repair diagnosis and R1 authorization; confirm honest C1 peak Normal-5% fail (.062pp) while severed at 0.514% peak with disclosed c21 snap; evaluate C3 peak FAIL and C3/C4 STOPPED_PHYSICAL_SNAP_EVENT needing owner direction; monitor C2 R1 1431205; Master OPEN; no C4/C3/C1 wider refinement without explicit owner approval.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "requested_review": {
+    "decision_type_B_scientific_acceptance": "Inspect harvest report, full_history, per-cycle snapshots/composites at commit-pinned links; confirm numbers and honest C1 peak statement; assess C2 donor failure and one-fix quality repair/R1.",
+    "decision_type_C_overall_goal": "Master OPEN until all four severed same frozen V21; direct next_instruction and top-level next_operation; do not authorize wider refinement/band changes automatically.",
+    "question": [
+      "Confirm C1 COMPLETED_SEVERANCE 0.514% peak with c21 snap exception and Normal -5.062% FAIL vs MethodA -4.517% PASS honestly reported.",
+      "Confirm C2 1431139 failure diagnosis (40 distorted slivers; inc104 too many attempts) and quality-repair R1 1431205.",
+      "Direct concrete action for C3 peak FAIL and C3/C4 stopped snap events without wider refinement/band change."
+    ]
+  }
+}
