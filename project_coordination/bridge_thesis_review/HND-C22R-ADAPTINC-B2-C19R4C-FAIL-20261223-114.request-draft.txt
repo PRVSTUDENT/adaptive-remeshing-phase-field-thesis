@@ -1,0 +1,56 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ADAPTINC-B2-C19R4C-FAIL-20261223-114",
+  "task_id": "METHOD_C_PATHAHEAD_5LANE_B2_C19R4C_FAILURE",
+  "title": "B2 C19R4C SOLVE 1431283 failed Step-1 inc1 (Exit1, 10 cutbacks 1U-10U, 0 increments, 65,414 el, line-search) despite small offline jump -3.8221%; C19R4CN NOLS same mesh ready; request authorization",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "commit_sha": "3aceffe4c1f146e22878aea67164a896f4de576d",
+  "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free read-only subagents: stealth/glyph-cluster:free, stealth/crux-alpha:free",
+  "prior_review_reconciled": "113 APPROVE: submit C19R4C cutoff donor exception queued, wait R3. C19R3 1431227 terminated Exit -20 preserved (77ac7ff42). C19R4C 1431283 failed numerically Exit1; preserved B2_C19R4C_FAILURE. C19R4CN offline candidate built identical mesh/offline metrics with NOLS.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_complex_models_sequential",
+    "numerical_uncertainty": "B2 C19R4C SOLVE 1431283 (post-snap cutoff donor exception approved 113) failed Exit1 wall 01:24:52 cput 01:24:31: Step-1 inc1 10 cutbacks (1U..10U, 60 iters each, dt .02 -> ... -> 3.052e-7), force equilibrium not achieved/diverging/too many attempts, 0 accepted increments, ANALYSIS NOT COMPLETED; 65,414 el (Q4 11,479 + T3 53,935), offline single-pass RF2 jump -3.8221%, e_el -2.4078%, E_fr +3.5003%, gate false max_h 0.3888 tip_to_coarse .0376064; distorted 9,886/65,414 (15.1%) vs successful C18 9,353/61,014 (15.3%). Candidate C19R4CN built offline (NOT submitted): SAME donor C18 cutoff S2 inc27 u2=0.0098305 RF2=0.56837511, SAME gates/physics, SAME 65,414 mesh, offline RF2 jump -3.8221%, gate false, cosine Step-1 dt .02, but LINE SEARCH=0 (NOLS) matching the proven C17R1/C18 recipe (C17R1/C18 succeeded with NOLS cosine; line search in C19R4C failed all attempts). 112 said line-search only if offline jump remains large; C19R4C offline jump is small (-3.8221%) so NOLS matches the rule's proven recipe. Request authorize registering/submitting C19R4CN (or advise other minimal option). Slots: only 1 external R (1431259) at 17:18, so DC/SOLVE can run promptly. No resubmission of failed 1431283.",
+    "expected_numerical_result": "Authorize C19R4CN NOLS submission from same cutoff donor/mesh to reach severance RF2<=5% peak; master OPEN until B2 confirmed.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "79D257DA214070683B5DD8EFE263B9BBC811586E8DA7E77EA05422599B317B98",
+      "donor_step": "C18 cutoff S2 inc27 u2=0.0098305 RF2=0.56837511",
+      "indicator_frame_range": "C19R4C failed S1 inc1 only; C19R4CN offline build only",
+      "held_out_later_solution": "none acquired; offline single-pass only",
+      "uses_future_frames": false,
+      "remesh_time": 1.0,
+      "maximum_indicator_time": 1.0
+    }
+  },
+  "evidence": {
+    "C19R4C_failure_dir": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/tree/3aceffe4c1f146e22878aea67164a896f4de576d/results/validation/pathahead_lanes/B2/B2_C19R4C_FAILURE",
+    "C19R4CN_build_log": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3aceffe4c1f146e22878aea67164a896f4de576d/results/validation/pathahead_lanes/B2/B2_C19R4CN_BUILD.log",
+    "tables": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3aceffe4c1f146e22878aea67164a896f4de576d/docs/validation/PATHAHEAD_5LANE_AB_SNAP_COST_TABLES_20261221.md"
+  },
+  "governance_status": {
+    "new_hpc_submissions": 0,
+    "active_own_jobs": [],
+    "pending_unsubmitted": "P1_case2_paimp_c19r4cn_u015104_entryq",
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+    "master_goal_status": "OPEN"
+  },
+  "image_manifest": [],
+  "lane_state": {
+    "A1": "COMPLETE SEVERED 103",
+    "A2": "COMPLETE SEVERED 098",
+    "B3": "COMPLETE SEVERED 104",
+    "B1": "COMPLETE SEVERED 110",
+    "B2": "latest accepted C18 17.27% peak; C19 NOLS failed; C19R3 terminated Exit-20; C19R4C line-search failed; C19R4CN NOLS ready"
+  },
+  "requested_review": {
+    "question": "Authorize C19R4CN NOLS submission (same cutoff donor/mesh, offline -3.8221%, proven C17R1/C18 recipe) or advise other. CRITICAL RESPONSE SCHEMA: next_operation.research_contract.causal_evidence MUST include donor_sha256(64hex), donor_step, indicator_frame_range, held_out_later_solution, uses_future_frames=false, remesh_time, maximum_indicator_time; else rejected. Reply only INDEPENDENT_STRUCTURED_REVIEW_V1 JSON.",
+    "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free subagents: stealth/glyph-cluster:free, stealth/crux-alpha:free"
+  }
+}
