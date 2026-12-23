@@ -207,6 +207,60 @@ def _round_or_none(value: Any, ndigits: int = 6) -> Optional[float]:
     return None if f is None else round(f, ndigits)
 
 
+def donor_state_from_accepted_history_row(row: Dict[str, Any], run_dir: Optional[Path] = None) -> Dict[str, Any]:
+    """Reconstruct a driver donor state dict from an accepted CYCLE_ATTEMPT history row."""
+    if row.get("kind") != "CYCLE_ATTEMPT" or row.get("accepted") is not True:
+        raise ValueError("checkpoint-resume requires an accepted CYCLE_ATTEMPT history row")
+    attempt_id = str(row.get("attempt_id") or "")
+    ev_rel = str(row.get("attempt_dir_rel") or "")
+    inp_rel = str(row.get("source_inp") or "")
+    label = str(row.get("label") or attempt_id.upper())
+    if not attempt_id or not ev_rel or not inp_rel:
+        raise ValueError("accepted history row missing attempt_id/attempt_dir_rel/source_inp")
+    if run_dir is not None:
+        rd = Path(run_dir)
+        if not (rd / ev_rel).is_dir():
+            raise FileNotFoundError(f"checkpoint-resume evidence directory missing: {ev_rel}")
+        if not (rd / inp_rel).is_file():
+            raise FileNotFoundError(f"checkpoint-resume donor INP missing: {inp_rel}")
+    step = int(row.get("cutoff_step") if row.get("cutoff_step") is not None else 2)
+    inc = int(row.get("cutoff_inc") if row.get("cutoff_inc") is not None else row.get("total_increments"))
+    required = {
+        "u2_mm": _clean_float(row.get("u2_end_mm")),
+        "rf2_kN": _clean_float(row.get("rf2_end_kN")),
+        "e_elastic_kNmm": _clean_float(row.get("e_el_end_kNmm")),
+        "e_fracture_kNmm": _clean_float(row.get("e_fr_end_kNmm")),
+        "max_d": _clean_float(row.get("max_d_end")),
+        "tip_x_mm": _clean_float(row.get("tip_x_mm")),
+        "tip_y_mm": _clean_float(row.get("tip_y_mm")),
+    }
+    missing = [k for k, v in required.items() if v is None]
+    if missing:
+        raise ValueError(f"accepted history row missing fields: {missing}")
+    return {
+        "attempt_id": attempt_id,
+        "label": label,
+        "u2_mm": required["u2_mm"],
+        "rf2_kN": required["rf2_kN"],
+        "e_elastic_kNmm": required["e_elastic_kNmm"],
+        "e_fracture_kNmm": required["e_fracture_kNmm"],
+        "elems": int(row.get("elems") or 0),
+        "n_nodes": int(row.get("n_nodes") or 0),
+        "q4": int(row.get("q4") or 0),
+        "t3": int(row.get("t3") or 0),
+        "max_d": required["max_d"],
+        "tip_x_mm": required["tip_x_mm"],
+        "tip_y_mm": required["tip_y_mm"],
+        "hanging_ties": int(row.get("hanging_ties") or 0),
+        "ev_rel": ev_rel,
+        "inp_rel": inp_rel,
+        "state_loader": {
+            "kind": "terminal", "attempt_id": attempt_id, "ev_rel": ev_rel, "inp_rel": inp_rel,
+            "step": step, "inc": inc, "source_job_id": label,
+        },
+    }
+
+
 # ---- Clocks (deterministic for tests / dry-run, system for real) -----------------
 class SystemClock:
     def utc_now(self) -> str:
@@ -1072,6 +1126,84 @@ class AutonomousDriver:
         self.cumulative_solver_wall_sec = float(cp.get("cumulative_solver_wall_sec", 0.0))
         self.termination_reason = cp.get("termination_reason")
         return cp
+
+    def _apply_explicit_checkpoint_resume(self, target_cycle: int, rb_cfg: Dict[str, Any]) -> None:
+        """Formal checkpoint-resume: rebuild donor/history from a chosen accepted cycle (all cases)."""
+        matches = [(i, r) for i, r in enumerate(self.history)
+                   if r.get("kind") == "CYCLE_ATTEMPT" and r.get("accepted") is True
+                   and int(r.get("cycle") or 0) == int(target_cycle)]
+        if not matches:
+            raise RuntimeError(f"resume_from_accepted_cycle={target_cycle}: no accepted CYCLE_ATTEMPT row")
+        idx, row = matches[-1]
+        donor = donor_state_from_accepted_history_row(row, run_dir=self.run_dir)
+        import shutil
+        ts = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        backup_rel = f"pre_resume_backups/cycle{int(target_cycle):02d}_{ts}"
+        backup_dir = self.run_dir / backup_rel
+        backup_dir.mkdir(parents=True, exist_ok=False)
+        for fname in ("checkpoint.json", "full_history.json", "full_history.csv",
+                      "cycle_cost_breakdown.json", "summary.json", "config_snapshot.json",
+                      "driver.log.jsonl"):
+            src = self.run_dir / fname
+            if src.is_file():
+                shutil.copy2(src, backup_dir / fname)
+        old_row_count = len(self.history)
+        prefix = self.history[:idx + 1]
+        self.history = prefix
+        self.history_seq = len(prefix)
+        self._write_history_and_cost()
+        peaks = [p for p in (_clean_float(r.get("peak_rf2_kN")) for r in prefix) if p is not None]
+        self.peak_rf2_kN = max(peaks) if peaks else float(donor["rf2_kN"])
+        early_cfg = (self.cfg.get("cycle") or {}).get("early_intervention") or {}
+        donor_max_d = _clean_float(donor.get("max_d"))
+        early_active = bool(bool(early_cfg.get("enabled", False)) and donor_max_d is not None
+                            and donor_max_d >= float(early_cfg.get("max_d_threshold", 0.20)))
+        base_adv = float(self.cfg["cycle"]["u2_advance_mm"])
+        new_adv = (base_adv * float(early_cfg.get("advance_scale", 0.5))
+                   if early_active else base_adv)
+        late_cfg = (self.cfg.get("cycle") or {}).get("late_stage") or {}
+        late_active = False
+        if bool(late_cfg.get("enabled", False)) and self.peak_rf2_kN > 0 and donor.get("rf2_kN") is not None:
+            if 100.0 * float(donor["rf2_kN"]) / self.peak_rf2_kN < float(late_cfg.get("rf2_below_pct_of_peak", 50.0)):
+                late_active = True
+        old_status = self.status
+        old_resume_epoch = int(self.resume_epoch)
+        self.donor = donor
+        self.accepted_cycles = int(target_cycle)
+        self.current_cycle = int(target_cycle) + 1
+        self.attempt_index = 1
+        self.halving_level = 1 if early_active else 0
+        self.current_advance_mm = new_adv
+        self.late_stage_active = bool(late_active)
+        self.rejected_streak_in_cycle = 0
+        self.in_progress = None
+        self.resume_epoch = old_resume_epoch + 1
+        self.status = STATUS_RUNNING
+        self.phase = "cycle_loop"
+        self.termination_reason = None
+        snapshot = {
+            "schema": "AUTONOMOUS_DRIVER_CONFIG_SNAPSHOT_V1",
+            "driver_version": DRIVER_VERSION, "mode": self.mode,
+            "config_sha256": self.config_sha,
+            "config": {k: v for k, v in self.cfg.items() if not k.startswith("_")},
+        }
+        atomic_write_text(self.config_snapshot_path, json.dumps(snapshot, indent=2, sort_keys=True) + "\n")
+        self._save_checkpoint()
+        self.logger.event(
+            "explicit_checkpoint_resume_from_accepted_cycle",
+            accepted_cycle=int(target_cycle), resume_from_cycle=int(target_cycle),
+            next_cycle=self.current_cycle, attempt_id=f"cycle{self.current_cycle:02d}_att01_"
+            f"h{self.halving_level}_r{self.resume_epoch}",
+            donor_attempt_id=donor.get("attempt_id"), donor_u2_mm=donor.get("u2_mm"),
+            donor_rf2_kN=donor.get("rf2_kN"), donor_max_d=donor_max_d,
+            old_history_rows=old_row_count, kept_history_rows=len(prefix),
+            removed_history_rows=old_row_count - len(prefix), backup_rel=backup_rel,
+            old_status=old_status, new_advance_mm=new_adv, base_advance_mm=base_adv,
+            early_intervention_active=early_active, halving_level=self.halving_level,
+            late_stage_active=bool(late_active), peak_rf2_kN=self.peak_rf2_kN,
+            new_target_u2_mm=float(donor["u2_mm"]) + new_adv,
+            resume_epoch=self.resume_epoch,
+        )
 
     # -- history & outputs
     def _append_history(self, row: Dict[str, Any]) -> None:
@@ -1974,8 +2106,13 @@ class AutonomousDriver:
                               attempt_index=self.attempt_index, halving_level=self.halving_level,
                               history_rows=len(self.history))
             rb_resume = (self.cfg.get("cycle") or {}).get("rollback") or {}
+            explicit_cycle = rb_resume.get("resume_from_accepted_cycle")
+            explicit_applied = False
+            if explicit_cycle is not None:
+                self._apply_explicit_checkpoint_resume(int(explicit_cycle), rb_resume)
+                explicit_applied = True
             restart_flag = bool(rb_resume.get("restart_last_accepted_on_resume", False))
-            can_restart = bool(restart_flag and self.donor is not None and (
+            can_restart = bool((not explicit_applied) and restart_flag and self.donor is not None and (
                 self.status == STATUS_STOPPED_PHYSICAL_SNAP_EVENT
                 or (self.status == STATUS_RUNNING and self.in_progress is not None)))
             if can_restart:
