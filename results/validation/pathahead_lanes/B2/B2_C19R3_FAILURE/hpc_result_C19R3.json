@@ -1,0 +1,68 @@
+{
+  "cycle": 19,
+  "steps": [
+    {
+      "step": "dc_verify",
+      "rc": 0,
+      "secs": 82.8,
+      "stdout_tail": "STAGED_DC_OK files=13\nVERIFY_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_READY; active jobs=4; login notifications verified; compute delivery=UNRESOLVED\nVERIFY_ONLY: no submission or execution-state change\n\nNO_SUBMIT requested\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "dc_submit",
+      "rc": 0,
+      "secs": 116.3,
+      "stdout_tail": "STAGED_DC_OK files=13\nVERIFY_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_READY; active jobs=4; login notifications verified; compute delivery=UNRESOLVED\nVERIFY_ONLY: no submission or execution-state change\n\nSUBMIT_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_READY; active jobs=4; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\nGUARDED_UPLOAD_COMPLETE\nBATCH_STAGED_5\nSTAGED_HASHES_VERIFIED_6\n1431223.mmaster02\n\n",
+      "stderr_tail": "",
+      "pbs_id": "1431223.mmaster02"
+    },
+    {
+      "step": "dc_wait",
+      "rc": 0,
+      "secs": 4173.0,
+      "stdout_tail": "{\"job_id\": \"1431223.mmaster02\", \"job_state\": \"F\", \"Exit_status\": 0, \"walltime\": \"00:00:28\", \"cput\": \"00:00:21\", \"run_count\": 1}\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "dc_seal",
+      "rc": 0,
+      "secs": 8.8,
+      "stdout_tail": "SEALED 1431223.mmaster02 receipt_sha256= E0D4BA71C482B024CE0E02BB2CC9595FE4E8D200391AB92EB742507F8DF2ADD7 dat_sha256= 5291D3693C0A5962B1A116542EC1993BFF79023307BCCAE55783C78322275D56\nDEPLOYED_STAGE2 PK_C2_PAIMP_C19R3L5_U015104_EQ {\"exp_v5_g0_patch_trust_root.py\": \"E884AAA53320CA39C3E0F66A04C4C2E072EE20BEB4327EE82592383ABFA02B0B\", \"preflight_package49_authorization.py\": \"6909D0B80F44AF3A21B37DBD20DDDA4E1C54DCF2232A23274B2003E726C408EE\", \"Invoke-GuardedSsh.ps1\": \"137F49646AE51272FDA55FEC6D34AD4A045129922AA243C65B703D11767C8BDA\"}\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "solve_verify",
+      "rc": 0,
+      "secs": 60.6,
+      "stdout_tail": "STAGED_SOLVE_OK files=14\nVERIFY_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=PASS; active jobs=3; login notifications verified; compute delivery=UNRESOLVED\nVERIFY_ONLY: no submission or execution-state change\n\nNO_SUBMIT requested\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "solve_submit",
+      "rc": 0,
+      "secs": 89.9,
+      "stdout_tail": "STAGED_SOLVE_OK files=14\nVERIFY_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=PASS; active jobs=3; login notifications verified; compute delivery=UNRESOLVED\nVERIFY_ONLY: no submission or execution-state change\n\nSUBMIT_RC 0\nTECHNICAL_PREFLIGHT_PASS: datachecks=PASS; active jobs=3; login notifications verified; compute delivery=UNRESOLVED\nQUALIFIED_EXECUTION_READY: no human authorization required; prior submissions preserved\nNotification helper ready\nGUARDED_UPLOAD_COMPLETE\nBATCH_STAGED_5\nSTAGED_HASHES_VERIFIED_6\n1431227.mmaster02\n\n",
+      "stderr_tail": "",
+      "pbs_id": "1431227.mmaster02"
+    },
+    {
+      "step": "solve_wait",
+      "rc": 2,
+      "secs": 14410.5,
+      "stdout_tail": "{\"job_id\": \"1431227.mmaster02\", \"timeout\": true, \"last_state\": \"R\"}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "dc_pbs_id": "1431223.mmaster02",
+  "dc_terminal": {
+    "job_id": "1431223.mmaster02",
+    "job_state": "F",
+    "Exit_status": 0,
+    "walltime": "00:00:28",
+    "cput": "00:00:21",
+    "run_count": 1
+  },
+  "solve_pbs_id": "1431227.mmaster02",
+  "status": "FAILED",
+  "error": "solve_wait failed rc=2\n{\"job_id\": \"1431227.mmaster02\", \"timeout\": true, \"last_state\": \"R\"}\n\n"
+}
