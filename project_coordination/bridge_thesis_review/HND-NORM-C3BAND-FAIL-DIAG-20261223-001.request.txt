@@ -1,0 +1,61 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the Case 3 band-refined normal benchmark.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C3BAND-FAIL-DIAG-20261223-001",
+  "correlation_id": "HND-NORM-C3BAND-FAIL-DIAG-20261223-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Both band solves terminated at Step-2 increment 204 under RIKS; the mesh and datacheck are valid, but no band run has reached severance. A control change is proposed before any resubmission.",
+    "expected_numerical_result": "Approval of the monotonic *STATIC + LINE SEARCH Step-2 change for the identical 152,876-quad band mesh, then a single 168h longq resubmission.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "BAND_SOLVES_FAILED_CONTROL_FIX_PROPOSED",
+  "jobs": [
+    {"pbs": "1431125.mmaster02", "queue": "longq", "exit_status": 1, "walltime": "09:30:51"},
+    {"pbs": "1431126.mmaster02", "queue": "mediumq", "exit_status": 1, "walltime": "08:04:01"}
+  ],
+  "root_cause": {
+    "error": "TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED",
+    "location": "Step-2 increment 204, attempt 1",
+    "cutbacks": 0,
+    "accepted_increments": 254,
+    "mechanism": "RIKS arc-length with a prescribed N_RP displacement boundary hits a u2 snap-back after the peak: u2 goes 0.076644346 -> 0.074608333 mm while RF2 falls 5.6224065 -> 3.1096827 kN; at increment 204 the required arc increment is below 1.0E-14.",
+    "ruled_out": ["walltime (9.5 h of 168 h; 8.0 h of 36 h)", "memory", "mesh/deck input (datacheck PASS, deck 254DF4AD)", "random divergence (both jobs identical)"]
+  },
+  "partial_harvest": {
+    "accepted_states": 254,
+    "peak_rf2_kn": 5.6224065,
+    "peak_u2_mm": 0.076644346,
+    "peak_step_increment": "step 2 inc 108",
+    "terminal_accepted_rf2_kn": 3.1096827,
+    "terminal_accepted_u2_mm": 0.074608333,
+    "terminal_pct_of_peak": 55.31,
+    "severed": false,
+    "vs_method_a_peak_4_7236657_kn": "+19.03%",
+    "topology": "not harvested (ODB transfer not performed for the failed runs)"
+  },
+  "proposed_exact_change_before_resubmit": {
+    "replace": "*STEP, NAME=Step-2, NLGEOM=NO, INC=20000 ... *STATIC, RIKS 1.0E-4, 1.0, 1.0E-14, 0.01 ... *BOUNDARY, OP=MOD N_RP, 2, 2, 0.345606",
+    "with": "*STEP, NAME=Step-2, NLGEOM=NO, INC=20000; *STATIC .001, 1.0, 1.0e-11, .001; *CONTROLS, PARAMETERS=TIME INCREMENTATION 20, 20, 25, 35, 30, 4, 50, 10; *CONTROLS, PARAMETERS=LINE SEARCH 4; *BOUNDARY, OP=MOD N_RP, 2, 2, 0.345606",
+    "rationale": "1430273 severed on the same physics using monotonic *STATIC with LINE SEARCH=4; the line-search static continuation handles the snap-back that stopped RIKS.",
+    "candidate_deck": "models/pandey_kumar_mode1/normal_baseline_20261217/case3_band_riks/candidate_monotonic_1430273_style.inp",
+    "candidate_sha256": "948221A652059650A69824B82742D00B91112D7C567B06229776A915961C3709",
+    "unchanged": "mesh 152,876 quads, UEL EXP_V5_R3, obstacle, Step-1 cosine ramp",
+    "before_resubmit": "new package identity and descriptors for deck 948221A6, local datacheck, new G0 Stage-1 receipt, then a single 168h longq submission (no mediumq duplicate)"
+  },
+  "not_done": ["no resubmission this turn (control change requires review)", "no mediumq duplicate will be created", "1430587 untouched"],
+  "next_operation": "Approve or reject the monotonic Step-2 change; on approval prepare the 948221A6 package, datacheck, and submit one 168h longq band solve.",
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C3BAND-FAIL-DIAG-20261223-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}

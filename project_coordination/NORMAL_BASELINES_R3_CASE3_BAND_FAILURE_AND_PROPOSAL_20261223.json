@@ -1,0 +1,42 @@
+{
+  "stage": "BAND_BOTH_FAILED_EXIT1_DIAGNOSED",
+  "jobs": [
+    {"pbs": "1431125.mmaster02", "job": "PK_NORM_R3_CASE3_BAND2_EQ", "queue": "longq", "requested_h": 168,
+     "exit_status": 1, "walltime": "09:30:51", "wall_s": 34251},
+    {"pbs": "1431126.mmaster02", "job": "PK_NORM_R3_CASE3_BAND2M_EQ", "queue": "mediumq", "requested_h": 36,
+     "exit_status": 1, "walltime": "08:04:01", "wall_s": 29041}
+  ],
+  "deck": {"sha256": "254DF4ADF58E363727A9BDA389853FD3B2028CB9B57AC4D591EB1BB1FF211729",
+           "elements": 152876, "step2": "*STATIC, RIKS 1.0E-4, 1.0, 1.0E-14, 0.01 to u2=0.345606"},
+  "root_cause": {
+    "error": "TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED",
+    "location": "Step-2 increment 204, attempt 1",
+    "cutbacks": 0,
+    "accepted_increments": 254,
+    "mechanism": "Under RIKS arc-length control with a prescribed N_RP displacement boundary, after the Step-2 peak the solution turned back in u2 (snap-back): peak u2 0.076644346 -> terminal u2 0.074608333 while RF2 fell 5.6224 -> 3.1097 kN. At increment 204 the arc-length solver required an increment below the 1.0E-14 minimum and Abaqus terminated with no cutback attempts. This is a control-formulation limit of RIKS with enforced displacement, not a mesh, memory or walltime failure.",
+    "not_walltime": "terminated at 9.5 h of 168 h and 8.0 h of 36 h",
+    "not_memory": "no memory termination; inputs processed normally",
+    "identical_repeat": "1431125 and 1431126 produced identical peak/terminal values and both failed at increment 204"
+  },
+  "partial_curve": {
+    "accepted_states": 254,
+    "peak": {"step": 2, "increment": 108, "u2_mm": 0.076644346, "rf2_kn": 5.6224065},
+    "terminal_accepted": {"step": 2, "increment": 204, "u2_mm": 0.074608333, "rf2_kn": 3.1096827},
+    "terminal_pct_of_peak": 55.31,
+    "severed": false,
+    "vs_method_a_peak_4_7236657_kn": "+19.03%",
+    "csv_1431125": "project_coordination/NORMAL_BASELINES_R3_CASE3_BAND2_1431125_PARTIAL_CURVE.csv",
+    "csv_1431126": "project_coordination/NORMAL_BASELINES_R3_CASE3_BAND2_1431126_PARTIAL_CURVE.csv"
+  },
+  "proposed_single_change": {
+    "title": "Replace Step-2 RIKS with the 1430273-proven monotonic *STATIC control",
+    "reason": "1430273 reached full severance (0.0229% of peak) on the same physics with monotonic *STATIC, 1e-3 increment, CONTROLS TIME INCREMENTATION and LINE SEARCH=4. The snap-back that killed RIKS is handled by the line-search static continuation.",
+    "candidate_deck": "models/pandey_kumar_mode1/normal_baseline_20261217/case3_band_riks/candidate_monotonic_1430273_style.inp",
+    "candidate_sha256": "948221A652059650A69824B82742D00B91112D7C567B06229776A915961C3709",
+    "exact_change": "Step-2 block only: *STATIC .001, 1.0, 1.0e-11, .001; *CONTROLS, PARAMETERS=TIME INCREMENTATION 20, 20, 25, 35, 30, 4, 50, 10; *CONTROLS, PARAMETERS=LINE SEARCH 4; *BOUNDARY, OP=MOD N_RP, 2, 2, 0.345606. Mesh/UEL/obstacle/Step-1 unchanged.",
+    "required_before_resubmit": "new package identity + descriptors (deck sha 948221A6), local datacheck, new G0 Stage-1 receipt, then longq and mediumq"
+  },
+  "no_pbs_submitted_this_turn": true,
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}
