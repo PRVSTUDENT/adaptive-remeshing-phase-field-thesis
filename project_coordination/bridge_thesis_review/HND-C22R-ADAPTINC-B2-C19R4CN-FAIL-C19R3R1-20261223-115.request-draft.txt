@@ -1,0 +1,57 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-ADAPTINC-B2-C19R4CN-FAIL-C19R3R1-20261223-115",
+  "task_id": "METHOD_C_PATHAHEAD_5LANE_B2_C19R4CN_FAIL_C19R3R1",
+  "title": "B2 C19R4CN NOLS 1431297 failed Exit1 (10U inc1) like C19R4C; C19R4D L4 mesh 64,795 no reduction; request authorize C19R3R1 8h terminal-donor line-search (only recipe that progressed to S1 inc133 .781 before Exit -20)",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "commit_sha": "b085886b8b9b9ff1163265b4c9f436cb8d148861",
+  "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free read-only subagents: stealth/glyph-cluster:free, stealth/crux-alpha:free",
+  "prior_review_reconciled": "114 APPROVE C19R4CN NOLS; failed numerically Exit1 preserved. C19R4C failed; C19R3 terminated Exit -20 after reaching S1 inc133 .781. C19R3R1 8h offline package built.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_complex_models_sequential",
+    "numerical_uncertainty": "B2 C19R4CN NOLS SOLVE 1431297 (cutoff donor C18 S2 inc27, 65,414 el, NOLS cosine dt .02) failed Exit1 wall 00:34:30 cput 00:34:22: Step1 inc1 10 cutbacks (1U..10U 60 iters), 0 accepted increments, ANALYSIS NOT COMPLETED; same mesh and offline jump -3.8221% as C19R4C line-search failed. C19R4D L4/graded4 offline build: 64,795 el (only 619 fewer than 65,414), offline RF2 jump -3.8212%, gate false tip_to_coarse .0285856; not submitted. ONLY recipe with actual Abaqus progress was C19R3 (terminal donor C18 S2 inc64 u2=0.014104, 78,206 el, lookahead5/graded5, cosine dt .02, LINE SEARCH=4): 1431227 reached Step1 inc133 time .781 dt .02 (1-4 iters/inc late) before ending job_state F Exit_status -20 walltime/cput null (interrupted/terminated, not numerical Exit1; preserved B2_C19R3_FAILURE commit 77ac7ff42). C19R3R1 offline package built: identical donor/mesh/gates/physics/line-search, walltime 8h (vs 4h) so Step1 remainder and 64 Step2 increments can finish; 78,206 el, gate_after_transfer false tip_to_coarse .0576898 max_h 0.36899; offline single-pass RF2 jump -69.885% converged. Request authorize registering/submitting C19R3R1 (8h; justified renewal of interrupted 1431227 with extended walltime; same physics and mesh, not blind retry of numerical Exit1). Note 1431227 Exit -20 was a non-numerical termination; full attempt evidence preserved. If Muse prefers an alternative (e.g., same-mesh continuation from C18 terminal, not in builder), rule explicitly. Slots: qstat external 1431259 R only at 17:20, C19R4CN ended 18:05; C19R3R1 can start promptly.",
+    "expected_numerical_result": "Authorize C19R3R1 8h submission to complete hold/advance and reach B2 severance RF2<=5% peak; master OPEN until B2 confirmed.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "79D257DA214070683B5DD8EFE263B9BBC811586E8DA7E77EA05422599B317B98",
+      "donor_step": "C18 terminal S2 inc64 u2=0.014104 RF2=0.1028661",
+      "indicator_frame_range": "C19R3 accepted frames to S1 inc133 .781; C19R3R1 offline build only",
+      "held_out_later_solution": "C19R3 inc134+ held out; no later solution acquired",
+      "uses_future_frames": false,
+      "remesh_time": 1.0,
+      "maximum_indicator_time": 1.0
+    }
+  },
+  "evidence": {
+    "C19R4CN_failure_dir": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/tree/b085886b8b9b9ff1163265b4c9f436cb8d148861/results/validation/pathahead_lanes/B2/B2_C19R4CN_FAILURE",
+    "C19R3R1_build_log": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b085886b8b9b9ff1163265b4c9f436cb8d148861/results/validation/pathahead_lanes/B2/B2_C19R3R1_BUILD.log",
+    "C19R3_failure_dir": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/tree/b085886b8b9b9ff1163265b4c9f436cb8d148861/results/validation/pathahead_lanes/B2/B2_C19R3_FAILURE",
+    "tables": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b085886b8b9b9ff1163265b4c9f436cb8d148861/docs/validation/PATHAHEAD_5LANE_AB_SNAP_COST_TABLES_20261221.md"
+  },
+  "governance_status": {
+    "new_hpc_submissions": 0,
+    "active_own_jobs": [],
+    "pending_unsubmitted": "P1_case2_paimp_c19r3r1l5_u015104_entryq (8h), P1_case2_paimp_c19r4d_u015104_entryq",
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "r2_uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+    "master_goal_status": "OPEN"
+  },
+  "image_manifest": [],
+  "lane_state": {
+    "A1": "COMPLETE SEVERED 103",
+    "A2": "COMPLETE SEVERED 098",
+    "B3": "COMPLETE SEVERED 104",
+    "B1": "COMPLETE SEVERED 110",
+    "B2": "latest accepted C18 17.27% peak; C19 NOLS failed; C19R3 terminated Exit-20 at S1 inc133 .781; C19R4C line-search failed; C19R4CN NOLS failed; C19R3R1 8h ready"
+  },
+  "requested_review": {
+    "question": "Authorize C19R3R1 8h terminal-donor line-search submission (renewal of interrupted 1431227 with 8h walltime) or give alternative. CRITICAL RESPONSE SCHEMA: next_operation.research_contract.causal_evidence MUST include donor_sha256(64hex), donor_step, indicator_frame_range, held_out_later_solution, uses_future_frames=false, remesh_time, maximum_indicator_time; else rejected. Reply only INDEPENDENT_STRUCTURED_REVIEW_V1 JSON.",
+    "model_used": "Command Code (Muse / muse-ember-1.1 coordinator, sole writer); free subagents: stealth/glyph-cluster:free, stealth/crux-alpha:free"
+  }
+}
