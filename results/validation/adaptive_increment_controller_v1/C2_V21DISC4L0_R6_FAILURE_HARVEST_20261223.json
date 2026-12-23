@@ -1,0 +1,22 @@
+{
+  "schema": "C2_V21DISC4L0_R6_FAILURE_HARVEST_20261223_V1",
+  "job_id": "1431312.mmaster02",
+  "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R6",
+  "config": "case2_v15.json",
+  "pbs_state": "F", "exit_status": 0, "resources_used_walltime": "00:19:54",
+  "checkpoint_status": "STOPPED_PHYSICAL_SNAP_EVENT",
+  "accepted_cycles": 16,
+  "latest_accepted_cycle": 16,
+  "latest_accepted_rf2_kN": 0.32205491,
+  "latest_accepted_rf2_pct_of_peak": 59.164,
+  "peak_rf2_kN": 0.54434311,
+  "severed": false,
+  "cycle17_attempts": [
+    {"attempt": "cycle17_att01_h1_r4", "advance_mm": 0.00015, "exit_status": 1, "solver_status": "SOLVER_FAILED", "reason": "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT", "solver_wall_sec": 367.536, "elems": 11743},
+    {"attempt": "cycle17_att02_h2_r4", "advance_mm": 7.5e-05, "exit_status": 1, "solver_status": "SOLVER_FAILED", "reason": "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT", "solver_wall_sec": 365.877, "elems": 11743},
+    {"attempt": "cycle17_att03_h3_r4", "advance_mm": 3.75e-05, "exit_status": 1, "solver_status": "SOLVER_FAILED", "reason": "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT", "solver_wall_sec": 368.582, "elems": 11743}
+  ],
+  "latest_attempt_snapshot": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_r6/attempts/cycle17_att01_h1_r4/mesh_damage_snapshot.json",
+  "latest_attempt_prepare_meta": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_r6/attempts/cycle17_att01_h1_r4/prepare_meta.json",
+  "note": "R6 implemented Muse-directed cycle16 resume with gradual multi-hotspot rings (core 0.5l0, ring1 1.0l0, ring2 2.0l0), relaxed sliver repair, step1/step2 line_search=true; local h guard PASS 11,739 elems; run cycle17 all attempts SOLVER_FAILED; no accepted cycle17; no further resubmit without Muse/owner direction."
+}
