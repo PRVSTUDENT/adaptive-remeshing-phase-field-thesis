@@ -2100,8 +2100,10 @@ class AbaqusBackend:
         # collapsed admissible interval [1,1]: pin them as Dirichlet phase DOF3=1 in the deck
         # so the semismooth obstacle penalty does not oscillate across its tangent kink at
         # the bounds.  Their obstacle bounds stay [1.0, 1.0].
+        damage_pin_cfg = (cfg.get("cycle") or {}).get("damage_pin") or {}
+        damage_pin_tol = float(damage_pin_cfg.get("saturated_tol", cgr.D_SATURATED_TOL))
         pinned_damage_nodes = cgr.saturated_damage_nodes(
-            tr_state.d_node, tr_state.d_lb, exclude=collar_nodes)
+            tr_state.d_node, tr_state.d_lb, exclude=collar_nodes, tol=damage_pin_tol)
         if pinned_damage_nodes:
             pinned_set = set(pinned_damage_nodes)
             for n in pinned_damage_nodes:
@@ -2200,7 +2202,7 @@ class AbaqusBackend:
                 "node_count": len(pinned_damage_nodes),
                 "phase_dof": 3,
                 "value": 1.0,
-                "saturated_tol": cgr.D_SATURATED_TOL,
+                "saturated_tol": damage_pin_tol,
                 "rule": "transferred d or d_lb >= 1-tol pinned as Dirichlet DOF3=1",
             },
             "transfer_max_preserving": bool(tr_mech.get("transfer_max_preserving", False)),
