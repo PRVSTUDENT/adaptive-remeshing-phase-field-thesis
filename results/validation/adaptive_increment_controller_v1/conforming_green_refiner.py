@@ -73,8 +73,8 @@ def repair_distorted_elements(
     bottom_nids: Set[int],
     pin_nids: Set[int],
     plate_bounds: Tuple[float, float, float, float],
-    min_angle_deg: float = 15.0,
-    max_sweeps: int = 8,
+    min_angle_deg: float = 20.0,
+    max_sweeps: int = 12,
 ) -> Dict[str, Any]:
     """Repair distorted interior elements by constrained Laplacian smoothing.
 
