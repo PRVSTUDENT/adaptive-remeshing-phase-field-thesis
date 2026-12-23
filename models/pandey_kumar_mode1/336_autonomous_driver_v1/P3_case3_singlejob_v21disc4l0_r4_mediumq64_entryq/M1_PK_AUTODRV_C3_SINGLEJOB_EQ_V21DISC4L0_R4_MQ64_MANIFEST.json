@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE3"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R4_MQ64",
+  "campaign_id": "AUTODRV_V1_CASE3_V21DISC4L0_R4_MQ64",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v13.json",
+  "config_u2_advance_mm": 0.00625,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc4l0_r4_mediumq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R4_MQ64_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "bd0a07dbb3205db32904d7711f9decd49e71aa1749ce26bdc84dc72231c61888",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v13.json": "85d89e52b6b1630c442011ad3e42f14ecf427bb0486eaffb484d782464090308",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "8715f9f3a071fd1f34554f3ccc9e3c1d9021e9f31219b8e9dd4fc2e307d17e02"
+  },
+  "files": {
+    "AUTODRV_C3_BUNDLE.tar.gz": "e7a6cc35267a02910075b90b0124333204e2607252e2239bdf9de64bb6829778",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R4_MQ64.pbs": "843a033f28290b309645a450fd13004e92288ce1e9a70423c0e623e354bfdcd3"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V21DISC4L0_R4_MQ64",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v21disc4l0_mediumq64_entryq/submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R4_MQ64.pbs\"",
+      "command_sha256": "f70505f9801d0601061e86b0972349bcec059267e02ca92642e774585795632a",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R4_MQ64",
+      "input": "AUTODRV_C3_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R4_MQ64.pbs",
+      "purpose": "Autonomous Method C case3 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 36
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V21DISC4L0_R4_MQ64",
+  "purpose": "C3 V21DISC4L0_R4 Muse-directed continuation after R3 1431259 STOPPED_MAX_CYCLES at accepted cycle30 (c30 RF2 1.6048034kN=39.5937% peak, hold -0.1071%, healing0/0, not severed); resume accepted cycle30, extend max_cycles 30->80, mediumq 64GB/36h, same multi-hotspot/disc4l0/donor/R=4*l0/gates/healing/hold/snap criteria; continue to RF2<=5% peak severance.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v21disc4l0_mediumq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 36
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R4_MQ64",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}
