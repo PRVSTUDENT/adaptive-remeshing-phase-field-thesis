@@ -1,0 +1,40 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the Case 3 band-refined normal benchmark.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C3BAND4-SUBMIT-20261223-001",
+  "correlation_id": "HND-NORM-C3BAND4-SUBMIT-20261223-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "The monotonic longq solve has just started; severance is unproven until terminal.",
+    "expected_numerical_result": "Severance RF2<=5% of peak with damage topology on the 152,876-quad band mesh.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "MONOTONIC_LONGQ_RUNNING",
+  "approved_change": {
+    "review": "HND-NORM-C3BAND-FAIL-DIAG-20261223-001 APPROVE",
+    "candidate_deck_sha256": "948221A652059650A69824B82742D00B91112D7C567B06229776A915961C3709",
+    "step2": "*STATIC .001, 1.0, 1.0e-11, .001 + CONTROLS TIME INCREMENTATION 20,20,25,35,30,4,50,10 + LINE SEARCH 4, target N_RP u2=0.345606",
+    "mesh_unchanged": "152,876 quads"
+  },
+  "jobs": [
+    {"pbs": "1431210.mmaster02", "job": "PK_NORM_R3_CASE3_BAND4_EQ_DC", "state": "F", "exit_status": 0, "walltime": "00:00:44", "g0_receipt_sha256": "46CC6A216B365188EA4183A2A441CD86AE872444DBBE1A31F727F5499EB6CAB2"},
+    {"pbs": "1431211.mmaster02", "job": "PK_NORM_R3_CASE3_BAND4_EQ", "queue": "longq", "state": "R", "walltime_limit_h": 168}
+  ],
+  "duplicates": "none; one longq solve only, no mediumq duplicate",
+  "prior_failure": {"1431125": "Exit 1, 09:30:51, peak 5.6224065 kN, RIKS snap-back", "1431126": "Exit 1, 08:04:01, identical"},
+  "next_operation": "Monitor 1431211 inc/hour and RF2; report stall with .sta/.msg; harvest terminal peak/terminal/topology vs Method A 4.7237 kN.",
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C3BAND4-SUBMIT-20261223-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
