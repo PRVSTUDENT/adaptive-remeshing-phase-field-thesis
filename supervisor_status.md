@@ -1,20 +1,20 @@
-# SUPERVISOR STATUS — 2026-12-22 17:15 CET
+# SUPERVISOR STATUS — 2026-12-23 07:20 CET
 
-- Branch `exp/method-c-adaptive-increment-controller-v1-r3`; master goal **OPEN**. **A1, A2, B3 SEVERED & Muse-confirmed (103, 098, 104) and complete. Remaining lanes: B1, B2.**
-- Latest commits: `74cf23b1a` (108 B1 C11 accepted + B1 table), `dda631ab7` (B1 C11 finalized), `12b09c9b5` (status 15:45 + C18 prebuild), `233fa61c4` (B2 C17R1), `32e256d57` (107), `eec1284c3` (104 B3 complete).
-- Disk: D: free ~11.2 GB after archiving 42 older raw ev dirs to H:; B2 C18 61k package built cleanly after rerun; no current evidence lost.
-- PBS: 2 external Agent jobs 1431125 longq / 1431126 mediumq R; **B2 C18 SOLVE 1431133 R** (started 16:21, Step-1 inc69 time 0.577 dt 0.02 at 17:15; expected Step-1 finish ~17:33 then Step-2); **B1 C12 DC 1431135 Q** (waiting slot).
+- Branch `exp/method-c-adaptive-increment-controller-v1-r3`; master goal **OPEN**. **A1, A2, B1, B3 SEVERED & Muse-confirmed (103, 098, 110, 104) and complete. ONLY B2 REMAINS.**
+- Latest commits: `d771b16a0` (112 approval + Laplacian helper), `8f1f4a67f` (111), `bb549e57d` (C19 failure preserved), `146944bbf` (110 B1 complete), `c730abdd1` (109 B2 C18 accepted), `bc65a2b08` (C19R1 build), `d784b8c3b` (B1 C12).
+- Disk: D: free ~11 GB after archiving old raw ev dirs to H:; current packages/evidence retained. Bridge: original 109 malformed response (causal_evidence incomplete) archived/reconciled `C4673C0B…07B2`; corrected 109 retry valid; no direct ready writes.
+- PBS: 3 external Agent jobs R (1431211 longq, 1431215 mediumq, 1431217 mediumq); our B2 C19R3L5 driver started 07:16:51 (DC verify/submit; DC/SOLVE will queue Q behind external cap).
 
-## Lane state (17:15 CET)
+## Lane state (07:20 CET)
 
-| Lane | Status | Latest cycle/evidence | In-flight / next |
-|---|---|---|---|
-| A1 | **COMPLETE / SEVERED (Muse 103)** | C09T7 1431074: 76,256 el, major snap hold -99.9585% accepted, heal 0/0, E_fr +143.70%, 74 contiguous increments, terminal/cutoff RF2 0.000211847 kN = 0.0234% peak, tip [1.0,0.4375], wall 00:50:53 | none |
-| A2 | **COMPLETE / SEVERED (Muse 098)** | C06 1431022: 89,621 el, major snap hold -49.7229% accepted, heal 0/0, terminal/cutoff RF2 0.000525823 kN = 0.071% peak, tip [0,0.3825], 60 contiguous increments, wall 01:15:38 | none |
-| B3 | **COMPLETE / SEVERED (Muse 104)** | C08 1431075: 77,895 el, major snap hold -37.1779% accepted, heal 0/0, E_fr +4.0816%, terminal/cutoff RF2 0.000700199 kN = 0.0945% peak, tip [0,0.385], 60 contiguous increments, wall 00:40:13 | none |
-| B1 | Active, not severed | C10L7 1431098 (44,162 el, hold -4.0537% clean, terminal 0.313579=39.43% peak, 106). **C11L7 1431119** finalized 46,177 el, hold -5.272% marginal snap accepted (108), heal 0/0, E_fr +10.4315%, cutoff S1 inc9 u2 0.007527, terminal RF2 0.055528787=6.98% peak (threshold 0.03976251), tip [1.0,0.4], wall 01:04:49, audit PASS | **C12L7 DC 1431135 Q** (pkg `P1_case1_paimp_c12l7_u015750_entryq`, 69,380 el, donor post-snap terminal C11 S2 inc64 u2 0.0155, u2_adv 0.01575, offline single-pass RF2 jump -73.5% high disclosed; likely snap/severance; DC→SOLVE queued) |
-| B2 | Active, not severed | C16L7 1431051 (65.05% peak); C17L7 1431097 failed numerically Exit1 preserved; **C17R1L7 1431118 SUCCESS** cosine Step-1 ramp: 30,642 el, hold -4.2704% clean, heal 0/0, cutoff S2 inc3 u2 0.0067121719 RF2 0.54591594, terminal RF2 0.3165388=53.13% peak, tip [0.9245,0.6470], wall 01:04:37, audit PASS, handoff 107 APPROVE | **C18L7 SOLVE 1431133 R** (DC 1431132 sealed; pkg `P1_case2_paimp_c18l7_u014104_entryq`, 61,014 el, u2_adv 0.014104, cosine ramp, offline -1.145%; Step-1 inc69 time .577 dt .02 at 17:15; 3h walltime budget ends ~19:21) |
+| Lane | Status | Latest cycle/evidence |
+|---|---|---|
+| A1 | **COMPLETE / SEVERED (103)** | C09T7 1431074: 76,256 el, hold -99.9585% major snap accepted, heal 0/0, terminal RF2 0.000211847 kN = 0.0234% peak, tip [1,.4375], wall 00:50:53 |
+| A2 | **COMPLETE / SEVERED (098)** | C06 1431022: 89,621 el, hold -49.7229%, heal 0/0, terminal 0.000525823 = 0.071% peak, tip [0,.3825], wall 01:15:38 |
+| B3 | **COMPLETE / SEVERED (104)** | C08 1431075: 77,895 el, hold -37.1779%, heal 0/0, terminal 0.000700199 = 0.0945% peak, tip [0,.385], wall 00:40:13 |
+| B1 | **COMPLETE / SEVERED (110)** | C11L7 1431119: 46,177 el, hold -5.272% marginal snap accepted (108), terminal 0.0555288 = 6.98% peak; C12L7 1431204: 69,380 el, major snap hold -99.9733% accepted 110, heal 0/0, 74 contiguous increments, terminal RF2 0.000166432 kN = 0.0209% historical peak 0.79525023 (hold-inc1 transient 0.897464 excluded per 110), tip [1,.3975], wall 00:58:49, audit PASS; DC 1431135 sealed outage-provenance |
+| B2 | Active, only remaining lane | C18L7 1431133 accepted 109: 61,014 el, hold -5.4327% marginal snap accepted, heal 0/0, max_h/l0 1.298 gate flag (accepted chain stayed inside refined zone), terminal RF2 0.1028661 = 17.27% peak, tip [.9973,.7352], wall 2:13:57, audit PASS. C19L7 1431216 **failed Exit1** (Step1 inc1 10 cutbacks 1U-10U 60 iters, 0 accepted increments, 78,542 el, offline jump -69.885%, distorted 10,139/78,542); preserved B2_C19_FAILURE; review 111. C19R1L5 extent reduction: 78,206 el, lookahead max_h/l0 0.442 (fixed from 1.986) but offline jump -69.8853% unchanged. C19R2L5 Laplacian repair: 0 iterations performed (interior nodes harmonic; min angle 0.406°, low-angle corners 19,147), offline jump unchanged. Per 112 Option B: **C19R3L5** built/registered (same donor/gates/physics, lookahead 5, cosine ramp dt 0.02, **Step-1 LINE SEARCH=4**, 78,206 el, gate trigger false, offline jump -69.885%) and submitting DC/SOLVE queued (driver started 07:16:51) |
 
 ## Notes
-- Builder/pa_cycle_build expose optional `--step1-ramp {linear,cosine}` and `--step1-dt`; defaults unchanged. C17R1/C18 use cosine dt=0.02 to fix C17 hold divergence.
-- Tables updated with B1 C11 snap accepted 108 and B2 C17 rejection/C17R1; A/B/snap/cost file committed; per-cycle images committed; final 5-lane manifest refresh pending B1/B2 completion.
+- pa_cycle_build options added: `--step1-ramp {linear,cosine}`, `--step1-dt`, `--step1-line-search`, `--smooth-iters`, `--smooth-relaxation`; defaults unchanged.
+- Remaining work: B2 C19R3L5 queue→DC→SOLVE→harvest→finalize/audit→handoff; continue until B2 severed RF2<=5% peak and Muse confirms; then final 5-lane A/B/snap/cost tables, final images manifest, status/report.
