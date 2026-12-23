@@ -1,0 +1,26 @@
+{
+  "schema": "C2_V21DISC4L0_R10_R11_RESUME_CYCLE8_20261223_V1",
+  "owner_direction": "checkpoint cycle7/8 multi-hotspot hole-right refinement guard",
+  "selected_resume_cycle": 8,
+  "right_of_hole_audit": {"c8_max_d": 0.288, "c9_max_d": 0.331, "c9_nodes_d_ge_0p3": 30, "note": "c8 donor right-of-hole just below 0.3; c9 crosses 0.3, so multi-hotspot detects/guards right hotspot at cycle10."},
+  "R10": {
+    "job_id": "1431322.mmaster02", "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R10",
+    "config": "case2_v19.json", "pbs_state": "F", "exit_status": 1, "walltime": "00:00:06",
+    "failure": "ValueError: checkpoint config_sha256 mismatch (config changed since checkpoint) in _load_checkpoint; terminal COMPLETED_SEVERANCE checkpoint rejected config change R9(v18)->R10(v19).",
+    "fix": "autonomous_driver_v1._load_checkpoint now allows config change when allow_config_change_on_resume true AND explicit rollback.resume_from_accepted_cycle is set."
+  },
+  "R11": {
+    "job_id": "1431323.mmaster02", "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R11",
+    "config": "case2_v19.json", "queue": "mediumq", "memory_gb": 64, "walltime_hours": 36, "node": "mnode039/0",
+    "state_at_check": "R",
+    "checkpoint_status": "RUNNING", "accepted_cycles": 8, "current_cycle": 9,
+    "donor_attempt_id": "cycle08_att01_h0_r1", "in_progress_attempt": "cycle09_att01_h1_r8",
+    "target_u2_mm": 0.0068151429,
+    "multi_hotspot": {"enabled": true, "damage_node_threshold": 0.3, "disc_radius_l0_mult": 4.0, "disc_radius_mm": 0.03, "guard_margin_l0_mult": 0.5, "gradual_ring_count": 2, "gradual_ring_width_l0_mult": 1.0, "h_limit_l0": 0.5, "path_ahead_guard": true},
+    "fixes_retained": {"enhanced_sliver_repair": true, "damage_pin_saturated_tol": 0.02, "step1_line_search": false, "step2_line_search": false},
+    "manifest_sha256": "E9E85200C49B8A64FB77E969D78582F1559BDAA50D25CCC94E25945275926F97",
+    "bundle_sha256": "FE6878036A172F5CC498DED082EE907053632770EAA0C2899EF19A6BFD647FE7",
+    "config_sha256": "79A236C9B94F4C1F64BC9245A8D562B0BA40945493213E2EE4C83F3B68E93063"
+  },
+  "note": "C2 R9 1431316 already COMPLETED_SEVERANCE c17; R11 is the owner-directed cycle8 early hole-right refinement re-run. Job 1431323 is the active overnight PK_AUTODRV job; no duplicate submissions."
+}

@@ -1103,7 +1103,8 @@ class AutonomousDriver:
             allow_cfg_change = (bool(rb_cfg.get("allow_config_change_on_snap_resume", False))
                                 or bool(rb_cfg.get("allow_config_change_on_resume", False)))
             status_ok = (cp.get("status") == STATUS_STOPPED_PHYSICAL_SNAP_EVENT
-                         or bool(cp.get("in_progress")))
+                         or bool(cp.get("in_progress"))
+                         or rb_cfg.get("resume_from_accepted_cycle") is not None)
             if not (allow_cfg_change and status_ok):
                 raise ValueError("checkpoint config_sha256 mismatch (config changed since checkpoint)")
         if cp.get("mode") != self.mode:
