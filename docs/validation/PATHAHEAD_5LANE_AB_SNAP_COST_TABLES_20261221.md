@@ -63,9 +63,11 @@ Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.
 | A2 C06 | 1431022 | 89,621 | 01:15:38 | null (outage) | -49.7229 | 0/0 | +16.1301 | 0.00954 / 0.000525823 | **SEVERED confirmed 098**; major snap accepted; energy imbalance disclosed |
 | B3 C07 | 1431020 | 76,267 | 00:54:21 | null (outage) | -53.3474 | 0/0 | +17.5415 | 0.008665 / 0.060255758 | major snap accepted 099; 8.13% peak; post-snap donor C08 |
 | B2 C17L7 | 1431097 | 30,642 | 00:20:52 | 00:20:46 | n/a | n/a | n/a | 0.0064472187 / 0.55462064 | **REJECTED_NUMERICAL_NONCONVERGENCE** Exit1: step1 hold inc1, force equilibrium not achieved / diverging / 10 cutbacks (1U..10U), 0 accepted increments; no resubmission; review 105 |
+| B2 C19L7 | 1431216 | 78,542 | 00:43:22 | 00:43:14 | n/a | n/a | n/a | 0.014104 / 0.1028661 donor | **REJECTED_NUMERICAL_NONCONVERGENCE** Exit1: cosine hold inc1 10 cutbacks (1U..10U, 60 iters), 0 accepted increments; offline single-pass -69.885%; distorted 10,139/78,542; preserved; review 111 |
 | B2 C17R1L7 | 1431118 | 30,642 | 01:04:37 | 01:04:08 | -4.2704 | 0/0 | +16.1467 | 0.0067121719 / 0.54591594 | cosine Step-1 ramp (21-pt, dt 0.02, INC200); 3 early cutbacks then 80 hold inc + 64 advance inc; terminal RF2 0.3165388 (53.13% peak) |
 | B1 C11L7 | 1431119 | 46,177 | 01:04:49 | 01:04:15 | -5.2720 | 0/0 | +10.4315 | 0.007527 / 0.62262126 | marginal snap accepted 108; terminal RF2 0.0555288 (6.98% peak), tip [1,0.4]; post-snap donor C12 |
 | B1 C12L7 | 1431204 | 69,380 | 00:58:49 | 00:58:08 | -99.9733 | 0/0 | +457.1648 | 0.01575 / 0.00016643221 | **SEVERED confirmed 110**; major snap accepted; hold-inc1 transient peak 0.897464 disclosed/excluded; terminal 0.0209% historical peak |
+| B2 C19L7 | 1431216 | 78,542 | 00:43:22 | 00:43:14 | n/a | n/a | n/a | 0.014104 / 0.1028661 donor | **REJECTED_NUMERICAL_NONCONVERGENCE** Exit1: Step-1 inc1 cosine hold 10 cutbacks (1U..10U 60 iters), 0 accepted increments; offline single-pass RF2 jump -69.885%; distorted 10,139/78,542; preserved; no resubmission; review 111 |
 
 ## 5. Prepared next cycles (offline-built, locally registered VALIDATED_OK; awaiting PBS qstat recovery; do not resubmit consumed IDs)
 
