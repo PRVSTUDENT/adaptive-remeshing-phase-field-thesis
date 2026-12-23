@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE4"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_R1",
+  "campaign_id": "AUTODRV_V1_CASE4_V21DISC4L0_R1",
+  "config_max_cycles": 40,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v17.json",
+  "config_u2_advance_mm": 0.0001,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P2_case4_singlejob_v21disc4l0_r1_annuli_entryq/M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_R1_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "77bb97f0aa1e6421b9873e3bae015887b3f11820c3b47c888978618c823aa225",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v17.json": "c5d4bc10ccbf12531307e4e79c6428d0e9493774a790867bda7b98ca1d4448ea",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "650ae4288122e120c193804e463ea4d2b945e5d9a7a8971c6d84540bd5d24690"
+  },
+  "files": {
+    "AUTODRV_C4_BUNDLE.tar.gz": "4461a6052a1804319c3d7da1d41eb765779c43f7cc61d3e1f3e088db5d67a29e",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_R1.pbs": "c60bebe094190bf31b7ade950b5061ab3f0f0623a3a5c784f87b8050a8022407"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE4_SINGLEJOB_EXACT_BINDING_V21DISC4L0_R1",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c4_singlejob_v21disc4l0_annuli_entryq/submit_PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_R1.pbs\"",
+      "command_sha256": "9cda80806eb5382e5032755724be41926f448ea303289baf7cd3bdf9ebe11636",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_R1",
+      "input": "AUTODRV_C4_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_R1.pbs",
+      "purpose": "Autonomous Method C case4 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 36
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE4_SINGLEJOB_RUN_V21DISC4L0_R1",
+  "purpose": "C4 V21DISC4L0_R1 continuation from last accepted cycle5 donor (same annuli-only disc donor/no wider refinement/no radius change) after cycle6 h0 rejected RF2_HOLD_JUMP -7.3010%. Driver rollback fix: Step1 hold gate breach no longer stops invariant; terminal-snap resume starts at h1 advance .00005 mm (half), then h2 .000025, h3 .0000125 (max 3 halvings), re-equilibrate/check each; cosine ramp + stronger settle frac 0.48; hold gate 5%/healing0/severance unchanged; mediumq 64GB/36h; old 1431141 consumed, same run_dir continuous checkpoint.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c4_singlejob_v21disc4l0_annuli_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 36
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_R1",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

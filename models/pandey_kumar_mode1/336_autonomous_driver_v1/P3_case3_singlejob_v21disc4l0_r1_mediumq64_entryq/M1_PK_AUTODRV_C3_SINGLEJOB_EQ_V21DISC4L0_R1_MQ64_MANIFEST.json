@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE3"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R1_MQ64",
+  "campaign_id": "AUTODRV_V1_CASE3_V21DISC4L0_R1_MQ64",
+  "config_max_cycles": 30,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v10.json",
+  "config_u2_advance_mm": 0.00625,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc4l0_r1_mediumq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R1_MQ64_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "77bb97f0aa1e6421b9873e3bae015887b3f11820c3b47c888978618c823aa225",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v10.json": "fd7d8a767529e22efb6847742462c6733fa106469970e3c61550f47a6e4b627a",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "650ae4288122e120c193804e463ea4d2b945e5d9a7a8971c6d84540bd5d24690"
+  },
+  "files": {
+    "AUTODRV_C3_BUNDLE.tar.gz": "79148897257b6b8de0abea5742cbb5eb4c541c4f34416773191e695e0d4ade7a",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R1_MQ64.pbs": "9e5cb3f03481ec07406de79f6dddf9d15bf38a16507731673c6fc05bec61061f"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V21DISC4L0_R1_MQ64",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v21disc4l0_mediumq64_entryq/submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R1_MQ64.pbs\"",
+      "command_sha256": "0549ad046423a9e78b7513ed7e47135961d24632bfe47f4758f673bfbe9fe1d9",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R1_MQ64",
+      "input": "AUTODRV_C3_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R1_MQ64.pbs",
+      "purpose": "Autonomous Method C case3 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 36
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V21DISC4L0_R1_MQ64",
+  "purpose": "C3 V21DISC4L0_R1 continuation from last accepted cycle4 donor (same disc4l0 donor/no wider refinement/no radius change) after cycle5 h0 rejected RF2_HOLD_JUMP -7.1345%. Driver rollback fix: Step1 hold gate breach no longer stops invariant; terminal-snap resume starts at h1 advance .003125 mm (half), then h2 .0015625, h3 .00078125 (max 3 halvings), re-equilibrate/check each; cosine ramp + stronger settle frac 0.48; hold gate 5%/healing0/severance unchanged; mediumq 64GB/36h; old 1431140 consumed, same run_dir continuous checkpoint.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v21disc4l0_mediumq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 36
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R1_MQ64",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

@@ -1045,7 +1045,10 @@ class AutonomousDriver:
         if cp.get("case_id") != self.case_id:
             raise ValueError(f"checkpoint case_id {cp.get('case_id')!r} != {self.case_id!r}")
         if cp.get("config_sha256") != self.config_sha:
-            raise ValueError("checkpoint config_sha256 mismatch (config changed since checkpoint)")
+            rb_cfg = (self.cfg.get("cycle") or {}).get("rollback") or {}
+            if not (bool(rb_cfg.get("allow_config_change_on_snap_resume", False))
+                    and cp.get("status") == STATUS_STOPPED_PHYSICAL_SNAP_EVENT):
+                raise ValueError("checkpoint config_sha256 mismatch (config changed since checkpoint)")
         if cp.get("mode") != self.mode:
             raise ValueError(f"checkpoint mode {cp.get('mode')!r} != {self.mode!r}")
         self.phase = cp["phase"]
@@ -1766,8 +1769,11 @@ class AutonomousDriver:
                           status=decision["status"], reasons=decision["reasons"])
         max_h = int(self.cfg["cycle"]["max_halvings"])
         stop_inv = bool((self.cfg.get("cycle") or {}).get("stop_on_invariant_hold_breach", False))
+        rb_cfg = (self.cfg.get("cycle") or {}).get("rollback") or {}
+        halve_step1_hold = bool(rb_cfg.get("halve_on_step1_hold_breach", True))
         if (
             stop_inv
+            and not halve_step1_hold
             and decision["status"] == REJECTED_GATE_BREACH
             and is_step1_hold_only_breach(decision["reasons"])
         ):
@@ -1909,6 +1915,52 @@ class AutonomousDriver:
                               current_cycle=self.current_cycle,
                               attempt_index=self.attempt_index, halving_level=self.halving_level,
                               history_rows=len(self.history))
+            rb_resume = (self.cfg.get("cycle") or {}).get("rollback") or {}
+            if (
+                self.status == STATUS_STOPPED_PHYSICAL_SNAP_EVENT
+                and bool(rb_resume.get("resume_after_terminal_snap", False))
+                and self.donor is not None
+            ):
+                last_acc = None
+                last_rej = None
+                for r in reversed(self.history):
+                    if r.get("kind") != "CYCLE_ATTEMPT":
+                        continue
+                    if last_acc is None and r.get("accepted") is True:
+                        last_acc = r
+                    if last_rej is None and r.get("accepted") is not True and r.get("cycle") == self.current_cycle:
+                        last_rej = r
+                    if last_acc is not None and last_rej is not None:
+                        break
+                if last_acc is None or last_acc.get("attempt_id") != self.donor.get("attempt_id"):
+                    raise RuntimeError("terminal snap resume donor is not last accepted donor")
+                max_h_resume = int(self.cfg["cycle"]["max_halvings"])
+                if int(self.halving_level) < max_h_resume:
+                    old_adv = float(self.current_advance_mm)
+                    new_adv = old_adv / float(ROLLBACK_ADVANCE_DIVISOR)
+                    self.halving_level = int(self.halving_level) + 1
+                    self.attempt_index = int(self.attempt_index) + 1
+                    self.current_advance_mm = new_adv
+                    self.status = STATUS_RUNNING
+                    self.phase = "cycle_loop"
+                    self.termination_reason = None
+                    snapshot = {
+                        "schema": "AUTONOMOUS_DRIVER_CONFIG_SNAPSHOT_V1",
+                        "driver_version": DRIVER_VERSION, "mode": self.mode,
+                        "config_sha256": self.config_sha,
+                        "config": {k: v for k, v in self.cfg.items() if not k.startswith("_")},
+                    }
+                    atomic_write_text(self.config_snapshot_path, json.dumps(snapshot, indent=2, sort_keys=True) + "\n")
+                    self._save_checkpoint()
+                    self.logger.event(
+                        "resume_terminal_snap_halving", cycle=self.current_cycle,
+                        attempt_index=self.attempt_index, halving_level=self.halving_level,
+                        previous_advance_mm=old_adv, new_advance_mm=new_adv,
+                        donor_attempt_id=self.donor.get("attempt_id"),
+                        retry_of_attempt_id=(last_rej.get("attempt_id") if last_rej else None),
+                        new_target_u2_mm=float(self.donor["u2_mm"]) + new_adv,
+                        rollback_policy="half_advance",
+                    )
             if self.status in TERMINAL_STATUSES:
                 self.logger.event("driver_resume_terminal_noop", status=self.status)
                 self._write_history_and_cost()
