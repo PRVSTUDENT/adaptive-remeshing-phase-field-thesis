@@ -7,7 +7,7 @@ Status: master goal **OPEN**, no lane severed yet. PBS scheduler outage since ~1
 | Lane | Case / recipe | Latest accepted | Elems | Campaign peak RF2 (kN) | vs Normal partial | vs Method A | Cutoff u2 (mm) / RF2 (kN) | Latest terminal RF2 (kN) | % peak at terminal | 5% peak threshold (kN) | Severed? |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | A1 | Case 1 baseline (Case-2 recipe; L7 extent) | C09T7 (1431074, **SEVERED**, snap 103) | 76,256 | 0.90595569 | +14.211% | +10.707% | 0.012 / 0.00021184743 | 0.00021184743 | 0.0234% | 0.04529778 | **YES (Muse 103 confirmed)** |
-| B1 | Case 1 improved | C11L7 (1431119, snap 108) | 46,177 | 0.79525023 | +0.254% | -2.821% | 0.007527 / 0.62262126 | 0.055528787 | 6.98% | 0.03976251 | No |
+| B1 | Case 1 improved | C12L7 (1431204, **SEVERED**, snap 110) | 69,380 | 0.79525023 | +0.254% | -2.821% | 0.01575 / 0.00016643221 | 0.00016643221 | 0.0209% | 0.03976251 | **YES (Muse 110 confirmed)** |
 | A2 | Case 4 baseline | C06 (1431022, SEVERED, snap 098) | 89,621 | 0.73939271 | -0.163% | +1.859% | 0.00954 / 0.000525823 | 0.000525823 | 0.071% | 0.03696964 | **YES (Muse 098 confirmed)** |
 | B2 | Case 2 improved (L7 extent; cosine Step-1 ramp) | C17R1L7 (1431118) | 30,642 | 0.59578681 | +9.376% | -2.058% | 0.0067121719 / 0.54591594 | 0.3165388 | 53.13% | 0.02978934 | No |
 | B3 | Case 4 improved | C08 (1431075, **SEVERED**, snap 104) | 77,895 | 0.74121286 | +0.083% | +2.109% | 0.00879 / 0.000700199 | 0.000700199 | 0.0945% | 0.03706064 | **YES (Muse 104 confirmed)** |
@@ -29,6 +29,7 @@ Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.
 | A1 C09T7 | -99.9585 | -99.9446 | +143.7048 | 0/0 | S2 inc64 terminal u2 0.012 | tip (1.0, 0.4375); 74 contiguous increments 0 cutbacks; hold start 0.11723262→inc1 0.09240956→end 0.00022111302 | 0.00021184743 [0.0234%] | Muse 103 | Accepted MAJOR snap + **SEVERED CONFIRMED**; energy imbalance disclosed not gate pass; A1 lane complete |
 | B3 C08 | -37.1779 | -40.2904 | +4.0816 | 0/0 | S2 inc50 terminal u2 0.00879 | tip (0.0, 0.385); 60 contiguous increments 0 cutbacks; hold start 0.060255758→inc1 0.059831254→end 0.03785396 | 0.00070019916 [0.0945%] | Muse 104 | Accepted MAJOR snap + **SEVERED CONFIRMED**; energy imbalance disclosed not gate pass; B3 lane complete |
 | B1 C11L7 | -5.2720 | -5.1378 | +10.4315 | 0/0 | S1 inc9 cutoff u2 0.007527; terminal S2 inc64 u2 0.0155 | terminal tip [1.0,0.4]; 74 contiguous increments; hold start 0.65417939→inc1 0.65407224→end 0.61969111 | 0.055528787 [6.98%] | Muse 108 | Accepted marginal snap; energy rise exceeds elastic drop; B1 C12 uses post-snap terminal S2 inc64 |
+| B1 C12L7 | -99.9733 | -99.9449 | +457.1648 | 0/0 | S2 inc64 terminal u2 0.01575 | tip [1.0,0.3975]; 74 contiguous increments 0 cutbacks; hold inc1 transient RF2 0.897464 (+44.14%; excluded from campaign peak per Muse 110) → hold end 0.00016617831; E_fr tiny denominator/transient | 0.00016643221 [0.0209% of historical 0.79525023] | Muse 110 | Accepted MAJOR snap + **SEVERED CONFIRMED**; transient hold-inc1 peak disclosed/excluded; B1 lane complete |
 
 ## 3. Rejections, reclassifications, wasted-cycle and extent cost
 
@@ -64,6 +65,7 @@ Notes: Normal partial peaks: Case 1 0.793233 kN; Case 2 0.54471624 kN; Case 4 0.
 | B2 C17L7 | 1431097 | 30,642 | 00:20:52 | 00:20:46 | n/a | n/a | n/a | 0.0064472187 / 0.55462064 | **REJECTED_NUMERICAL_NONCONVERGENCE** Exit1: step1 hold inc1, force equilibrium not achieved / diverging / 10 cutbacks (1U..10U), 0 accepted increments; no resubmission; review 105 |
 | B2 C17R1L7 | 1431118 | 30,642 | 01:04:37 | 01:04:08 | -4.2704 | 0/0 | +16.1467 | 0.0067121719 / 0.54591594 | cosine Step-1 ramp (21-pt, dt 0.02, INC200); 3 early cutbacks then 80 hold inc + 64 advance inc; terminal RF2 0.3165388 (53.13% peak) |
 | B1 C11L7 | 1431119 | 46,177 | 01:04:49 | 01:04:15 | -5.2720 | 0/0 | +10.4315 | 0.007527 / 0.62262126 | marginal snap accepted 108; terminal RF2 0.0555288 (6.98% peak), tip [1,0.4]; post-snap donor C12 |
+| B1 C12L7 | 1431204 | 69,380 | 00:58:49 | 00:58:08 | -99.9733 | 0/0 | +457.1648 | 0.01575 / 0.00016643221 | **SEVERED confirmed 110**; major snap accepted; hold-inc1 transient peak 0.897464 disclosed/excluded; terminal 0.0209% historical peak |
 
 ## 5. Prepared next cycles (offline-built, locally registered VALIDATED_OK; awaiting PBS qstat recovery; do not resubmit consumed IDs)
 
