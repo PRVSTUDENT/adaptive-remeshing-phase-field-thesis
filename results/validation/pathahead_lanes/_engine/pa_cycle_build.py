@@ -56,6 +56,82 @@ def _pct(new: float, old: float) -> float:
     return 100.0 * (new - old) / (abs(old) if abs(old) > 1e-18 else 1.0)
 
 
+def _quality_metrics(nodes, quads, tris):
+    import conforming_green_refiner as cgr
+    import math
+    min_jac = float("inf"); min_area = float("inf"); min_angle = 180.0
+    low_angle = 0; n_q4 = 0; n_t3 = 0
+    for conn in quads.values():
+        n_q4 += 1
+        j = cgr._min_jac(nodes, [int(x) for x in conn])
+        min_jac = min(min_jac, j)
+        pts = [nodes[int(x)] for x in conn]
+        for i in range(4):
+            p0, p1, p2 = pts[(i - 1) % 4], pts[i], pts[(i + 1) % 4]
+            v1 = (p0[0] - p1[0], p0[1] - p1[1]); v2 = (p2[0] - p1[0], p2[1] - p1[1])
+            d = math.hypot(*v1) * math.hypot(*v2)
+            if d > 1e-30:
+                c = max(-1.0, min(1.0, (v1[0] * v2[0] + v1[1] * v2[1]) / d))
+                a = math.degrees(math.acos(c)); min_angle = min(min_angle, a)
+                if a < 15.0: low_angle += 1
+    for conn in tris.values():
+        n_t3 += 1
+        pts = [nodes[int(x)] for x in conn]
+        min_area = min(min_area, cgr._signed_area(pts))
+        for i in range(3):
+            p0, p1, p2 = pts[(i - 1) % 3], pts[i], pts[(i + 1) % 3]
+            v1 = (p0[0] - p1[0], p0[1] - p1[1]); v2 = (p2[0] - p1[0], p2[1] - p1[1])
+            d = math.hypot(*v1) * math.hypot(*v2)
+            if d > 1e-30:
+                c = max(-1.0, min(1.0, (v1[0] * v2[0] + v1[1] * v2[1]) / d))
+                a = math.degrees(math.acos(c)); min_angle = min(min_angle, a)
+                if a < 15.0: low_angle += 1
+    return {"n_q4": n_q4, "n_t3": n_t3, "min_q4_jacobian": min_jac, "min_t3_area": min_area,
+            "min_corner_angle_deg": round(min_angle, 5), "low_angle_corner_count_lt15deg": low_angle}
+
+
+def _smooth_receiver_mesh(ref_out, iters: int, relax: float) -> Dict[str, Any]:
+    from collections import defaultdict
+    nodes = {int(k): (float(v[0]), float(v[1])) for k, v in ref_out["nodes"].items()}
+    quads = ref_out["quads"]; tris = ref_out["tris"]
+    ec = defaultdict(int); nbr = defaultdict(set)
+    for conns in list(quads.values()) + list(tris.values()):
+        k = len(conns)
+        for i in range(k):
+            a = int(conns[i]); b = int(conns[(i + 1) % k])
+            ek = (a, b) if a < b else (b, a); ec[ek] += 1; nbr[a].add(b); nbr[b].add(a)
+    preserve = {n for ek, cnt in ec.items() if cnt == 1 for n in ek}
+    interior = [n for n in nodes if n not in preserve]
+    pre = _quality_metrics(nodes, quads, tris)
+    cur = dict(nodes); performed = 0; best_nodes = dict(nodes); best_metrics = pre; best_iter = 0
+    for it in range(1, max(0, int(iters)) + 1):
+        cand = dict(cur); max_move = 0.0
+        for n in interior:
+            ns = nbr.get(n)
+            if not ns: continue
+            avx = sum(cur[m][0] for m in ns) / len(ns); avy = sum(cur[m][1] for m in ns) / len(ns)
+            nxp = (1.0 - relax) * cur[n][0] + relax * avx; nyp = (1.0 - relax) * cur[n][1] + relax * avy
+            max_move = max(max_move, ((nxp - cur[n][0]) ** 2 + (nyp - cur[n][1]) ** 2) ** 0.5)
+            cand[n] = (nxp, nyp)
+        if max_move < 1e-12:
+            break
+        post = _quality_metrics(cand, quads, tris)
+        if post["min_q4_jacobian"] <= 0.0 or post["min_t3_area"] <= 0.0:
+            break
+        cur = cand; performed = it
+        better = ((post["low_angle_corner_count_lt15deg"], -post["min_corner_angle_deg"]) <=
+                  (best_metrics["low_angle_corner_count_lt15deg"], -best_metrics["min_corner_angle_deg"]))
+        if better:
+            best_nodes = dict(cand); best_metrics = post; best_iter = it
+    ref_out["nodes"] = best_nodes
+    meta = {"method": "constrained_interior_laplacian_best_state", "requested_iters": int(iters), "performed_iters": performed,
+            "selected_iteration": best_iter, "accepted_iters": best_iter,
+            "relaxation": float(relax), "preserved_boundary_nodes": len(preserve), "interior_nodes": len(interior),
+            "pre": pre, "post": best_metrics}
+    ref_out["laplacian_repair"] = meta
+    return meta
+
+
 def _improved_profile(lane: str) -> Dict[str, Any]:
     if not lane.startswith("B"):
         return {}
@@ -159,6 +235,9 @@ def main() -> int:
     ap.add_argument("--step1-controls", default="")
     ap.add_argument("--step1-ramp", choices=["", "linear", "cosine"], default="")
     ap.add_argument("--step1-dt", type=float, default=0.1)
+    ap.add_argument("--step1-line-search", action="store_true")
+    ap.add_argument("--smooth-iters", type=int, default=0)
+    ap.add_argument("--smooth-relaxation", type=float, default=0.5)
     ap.add_argument("--improved-profile", default="")
     ap.add_argument("--graded-h-inner-l0", type=float, default=4.0)
     ap.add_argument("--variant", default="")
@@ -242,6 +321,12 @@ def main() -> int:
     build_secs = time.time() - t0
     print(f"[build] receiver mesh built: elems={len(ref_out['quads'])+len(ref_out['tris'])} "
           f"(q4={len(ref_out['quads'])}, t3={len(ref_out['tris'])}) in {build_secs:.1f}s", flush=True)
+    if a.smooth_iters > 0:
+        smeta = _smooth_receiver_mesh(ref_out, a.smooth_iters, a.smooth_relaxation)
+        print(f"[repair] laplacian iters={smeta['accepted_iters']}/{a.smooth_iters} relax={a.smooth_relaxation} "
+              f"min_angle {smeta['pre']['min_corner_angle_deg']}->{smeta['post']['min_corner_angle_deg']} deg "
+              f"low_angle {smeta['pre']['low_angle_corner_count_lt15deg']}->{smeta['post']['low_angle_corner_count_lt15deg']} "
+              f"min_jac {smeta['post']['min_q4_jacobian']:.3e} min_t3_area {smeta['post']['min_t3_area']:.3e}", flush=True)
     print("[build] transfer start", flush=True)
     tr_state, tr_mech = pc.transfer(profile, donor_state, ref_out,
                                     max_preserving=bool(improved.get("max_preserving_transfer", False)))
@@ -269,6 +354,8 @@ def main() -> int:
             n: float(donor_state.d_lb.get(n, donor_state.d_node.get(n, 0.0)))
             for n in donor_state.mesh.nodes
         }
+        if a.smooth_iters > 0:
+            _smooth_receiver_mesh(ref2, a.smooth_iters, a.smooth_relaxation)
         tr_state, tr_mech = pc.transfer(profile, tr_state, ref2,
                                         max_preserving=bool(improved.get("max_preserving_transfer", False)))
         tr_state.remesh_cycle = a.cycle
@@ -295,7 +382,7 @@ def main() -> int:
         f"S{a.donor_step} Inc{a.donor_inc} (u2={donor_state.u_ext_mm:.7f} mm, max_d={donor_meta['donor_max_d']:.4f}); "
         f"conforming Q4+T3 path-ahead receiver {len(tr_state.mesh.quads)+len(tr_state.mesh.tris)} el "
         f"({len(tr_state.mesh.quads)} Q4 + {len(tr_state.mesh.tris)} T3, 0 ties, h_target={a.h_target_ratio*profile.l0_mm:.4f} mm); "
-        f"Step-1 NOLS hold at {donor_state.u_ext_mm:.7f} mm (LINE SEARCH=0 disclosed, controls {step1_controls}, ramp={a.step1_ramp or 'none'}, step1_dt={a.step1_dt}), "
+        f"Step-1 hold at {donor_state.u_ext_mm:.7f} mm (LINE SEARCH={'4' if a.step1_line_search else '0'} disclosed, controls {step1_controls}, ramp={a.step1_ramp or 'none'}, step1_dt={a.step1_dt}, laplacian_iters={a.smooth_iters}, relax={a.smooth_relaxation}), "
         f"Step-2 NOLS advance du2=+{u2_adv-donor_state.u_ext_mm:.6f} -> u2_adv={u2_adv:.6f} mm "
         f"({a.n_inc} inc, dt={1.0/a.n_inc:.6f}, EXTRAPOLATION=NO); hard path-ahead gate evaluated every increment."
     )
@@ -312,7 +399,7 @@ def main() -> int:
         dc_ssh_var=dc_ssh, solve_ssh_var=sv_ssh,
         tr_state=tr_state, ref_meta=ref_out, tr_mech=tr_mech, donor_meta=donor_meta,
         u2_adv=float(u2_adv), step2_dt=1.0 / float(a.n_inc), step2_print_freq=1,
-        step2_line_search=False, step2_extrapolation="NO", step1_line_search=False,
+        step2_line_search=False, step2_extrapolation="NO", step1_line_search=bool(a.step1_line_search),
         walltime_solve_h=int(a.walltime_h), hypothesis=hypothesis,
         l0_mm=profile.l0_mm, gc_kn_mm=profile.gc_kn_mm, e_gpa=profile.e_gpa, nu=profile.nu,
         rp_coords=(0.5, 1.0), fix_bottom_u1_all=False,
@@ -339,7 +426,8 @@ def main() -> int:
         },
         "advance": {"u2_adv_mm": float(u2_adv), "du2_mm": round(float(u2_adv) - float(donor_state.u_ext_mm), 8),
                     "n_inc": int(a.n_inc), "step2_dt": 1.0 / float(a.n_inc)},
-        "step1_hold": {"ramp_mode": a.step1_ramp or "none", "dt": float(a.step1_dt), "controls": step1_controls, "line_search": False},
+        "step1_hold": {"ramp_mode": a.step1_ramp or "none", "dt": float(a.step1_dt), "controls": step1_controls, "line_search": bool(a.step1_line_search)},
+        "quality_repair": {"smooth_iters_requested": int(a.smooth_iters), "smooth_relaxation": float(a.smooth_relaxation), "applied": a.smooth_iters > 0},
         "gate_rule": {
             "lookahead_l0": a.lookahead_l0, "boundary_l0": a.boundary_l0, "mark_radius_l0": mark_radius_l0,
             "h_gate_over_l0": pag.H_GATE_RATIO, "h_target_over_l0": a.h_target_ratio,
