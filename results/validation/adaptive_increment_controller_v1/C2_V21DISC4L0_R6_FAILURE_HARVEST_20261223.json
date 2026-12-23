@@ -7,8 +7,8 @@
   "checkpoint_status": "STOPPED_PHYSICAL_SNAP_EVENT",
   "accepted_cycles": 16,
   "latest_accepted_cycle": 16,
-  "latest_accepted_rf2_kN": 0.32205491,
-  "latest_accepted_rf2_pct_of_peak": 59.164,
+  "latest_accepted_rf2_kN": 0.39396892,
+  "latest_accepted_rf2_pct_of_peak": 72.3751,
   "peak_rf2_kN": 0.54434311,
   "severed": false,
   "cycle17_attempts": [
@@ -18,5 +18,6 @@
   ],
   "latest_attempt_snapshot": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_r6/attempts/cycle17_att01_h1_r4/mesh_damage_snapshot.json",
   "latest_attempt_prepare_meta": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_r6/attempts/cycle17_att01_h1_r4/prepare_meta.json",
-  "note": "R6 implemented Muse-directed cycle16 resume with gradual multi-hotspot rings (core 0.5l0, ring1 1.0l0, ring2 2.0l0), relaxed sliver repair, step1/step2 line_search=true; local h guard PASS 11,739 elems; run cycle17 all attempts SOLVER_FAILED; no accepted cycle17; no further resubmit without Muse/owner direction."
+  "root_cause": "Step-1 iterations 1-10 converged normally (residual 17.5 -> 3.3e-4); iteration 11 line-search trial blew residual to 577 at node5873 DOF3 (d=0.9768) and stuck at scale 1e-4; original accepted cycle17 ran with line-search disabled. Fix: R7 disables step1/step2 line_search on same mesh/config.",
+  "note": "R6 implemented Muse-directed cycle16 resume with gradual multi-hotspot rings (core 0.5l0, ring1 1.0l0, ring2 2.0l0), relaxed sliver repair, step1/step2 line_search=true; local h guard PASS 11,739 elems; run cycle17 all attempts SOLVER_FAILED; no accepted cycle17. Root-cause fix R7 built with line_search=false."
 }
