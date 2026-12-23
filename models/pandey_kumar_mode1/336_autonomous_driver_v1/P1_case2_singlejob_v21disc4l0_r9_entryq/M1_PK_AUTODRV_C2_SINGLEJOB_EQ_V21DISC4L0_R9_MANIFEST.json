@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R9",
+  "campaign_id": "AUTODRV_V1_CASE2_V21DISC4L0_R9",
+  "config_max_cycles": 40,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v18.json",
+  "config_u2_advance_mm": 0.0003,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v21disc4l0_r9_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R9_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "bd0a07dbb3205db32904d7711f9decd49e71aa1749ce26bdc84dc72231c61888",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v18.json": "8040a17b6a4ae2975ce7f7995c6dc094497568a8f3451b575a46b2cd0081a962",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "af26f0de50224db9b23006956b62d52f8d59f5b9865fa56c5654ca4cb6c15a4a"
+  },
+  "files": {
+    "AUTODRV_C2_BUNDLE.tar.gz": "5429f3906e565375e2ad10dd4ebb0aafaf15c8fe133a0a41b256d643f0c3bfa0",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R9.pbs": "7ad173dc91ed26da7d01801a1707b33a63bb126335470c2c71291ffdec5e5590"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V21DISC4L0_R9",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc4l0_r1_entryq/submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R9.pbs\"",
+      "command_sha256": "84bd87cac8df819459148f2069439db3fec2107f4bc0c46e19bb8c8cf50f9271",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R9",
+      "input": "AUTODRV_C2_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R9.pbs",
+      "purpose": "Autonomous Method C case2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 36
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN_V21DISC4L0_R9",
+  "purpose": "C2 V21DISC4L0_R9 root-cause fix: R8 h1 divergence at node5873 DOF3 adjacent to 7.9deg sliver triangle 9461; old repair rejected moves because incident sliver count could rise even while min angle improved. Enhanced repair uses total angle-deficit/min-angle coordinate search with blended Laplacian candidates (moved 35 nodes, eliminated all near5873 slivers on actual R8 mesh). R9 keeps R8 saturated pin tol 0.02, same c16 resume/donor/4*l0 disc/gradual rings/halo0.5*l0/h<=l0/2/line_search=false; mediumq 64GB/36h.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc4l0_r1_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 36
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R9",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

@@ -146,6 +146,10 @@ def repair_distorted_elements(
             return a <= 0.0 or _elem_min_angle(conn, pts) < min_angle_deg
         return _min_jac(pts, conn) <= 0.0 or _elem_min_angle(conn, pts) < min_angle_deg
 
+    def _elem_deficit(conn, pts_by_id):
+        ang = _elem_min_angle(conn, pts_by_id)
+        return max(0.0, min_angle_deg - ang) ** 2
+
     repaired_nodes = 0
     sweeps_used = 0
     for _ in range(max_sweeps):
@@ -161,31 +165,47 @@ def repair_distorted_elements(
             inc = incident[n]
             old_min = min(_elem_min_angle(c, nodes) for _, _, c in inc)
             old_bad = sum(1 for _, _, c in inc if _is_distorted(c, nodes))
+            old_def = sum(_elem_deficit(c, nodes) for _, _, c in inc)
             xs = [nodes[m][0] for m in nbrs[n]]
             ys = [nodes[m][1] for m in nbrs[n]]
             cand = (sum(xs) / len(xs), sum(ys) / len(ys))
-            if _math.hypot(cand[0] - nodes[n][0], cand[1] - nodes[n][1]) <= 1e-12:
-                continue
             old_xy = nodes[n]
-            nodes[n] = cand
-            new_min = min(_elem_min_angle(c, nodes) for _, _, c in inc)
-            new_bad = sum(1 for _, _, c in inc if _is_distorted(c, nodes))
-            positive = all(
-                (_signed_area([nodes[k] for k in c]) > 0.0 if len(c) == 3 else _min_jac(nodes, c) > 0.0)
-                for _, _, c in inc
-            )
-            if positive and (
-                new_bad < old_bad or (new_bad == old_bad and new_min > old_min + 1e-4)
-            ):
-                moved += 1
-                repaired_nodes += 1
-            else:
-                nodes[n] = old_xy
+            best = None
+            for alpha in (1.0, 0.5, 0.25, 0.125, 0.0625):
+                trial = (old_xy[0] + alpha * (cand[0] - old_xy[0]), old_xy[1] + alpha * (cand[1] - old_xy[1]))
+                if _math.hypot(trial[0] - old_xy[0], trial[1] - old_xy[1]) <= 1e-12:
+                    continue
+                nodes[n] = trial
+                positive = all(
+                    (_signed_area([nodes[k] for k in c]) > 0.0 if len(c) == 3 else _min_jac(nodes, c) > 0.0)
+                    for _, _, c in inc
+                )
+                if positive:
+                    nm = min(_elem_min_angle(c, nodes) for _, _, c in inc)
+                    nb = sum(1 for _, _, c in inc if _is_distorted(c, nodes))
+                    nd = sum(_elem_deficit(c, nodes) for _, _, c in inc)
+                    score = (-nm, nb, nd)
+                    if best is None or score < best[0]:
+                        best = (score, nm, nb, nd, trial)
+            nodes[n] = old_xy
+            if best is not None:
+                _, nm, nb, nd, trial = best
+                accept = (
+                    (nb < old_bad)
+                    or (nb == old_bad and nm > old_min + 1e-3)
+                    or (nm > old_min + 0.25 and nb <= old_bad + 2 and old_min < min_angle_deg)
+                )
+                if accept:
+                    nodes[n] = trial
+                    moved += 1
+                    repaired_nodes += 1
         if moved == 0:
             break
 
     distorted_after = sum(1 for c in list(quads.values()) + list(tris.values()) if _is_distorted(c, nodes))
-    return {"sweeps_used": sweeps_used, "nodes_moved": repaired_nodes, "distorted_after": distorted_after}
+    deficit_after = sum(_elem_deficit(c, nodes) for c in list(quads.values()) + list(tris.values()))
+    return {"sweeps_used": sweeps_used, "nodes_moved": repaired_nodes,
+            "distorted_after": distorted_after, "deficit_after": round(deficit_after, 4)}
 
 
 def _ek(a: int, b: int) -> Tuple[int, int]:

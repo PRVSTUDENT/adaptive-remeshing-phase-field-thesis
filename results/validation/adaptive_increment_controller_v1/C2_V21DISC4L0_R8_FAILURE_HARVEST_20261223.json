@@ -1,0 +1,22 @@
+{
+  "schema": "C2_V21DISC4L0_R8_FAILURE_HARVEST_20261223_V1",
+  "job_id": "1431314.mmaster02",
+  "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R8",
+  "config": "case2_v17.json",
+  "pbs_state": "F", "exit_status": 0, "resources_used_walltime": "00:12:36",
+  "checkpoint_status": "STOPPED_PHYSICAL_SNAP_EVENT",
+  "accepted_cycles": 16,
+  "latest_accepted_cycle": 16,
+  "latest_accepted_rf2_kN": 0.39396892,
+  "latest_accepted_rf2_pct_of_peak": 72.3751,
+  "peak_rf2_kN": 0.54434311,
+  "severed": false,
+  "cycle17_attempts": [
+    {"attempt": "cycle17_att01_h1_r6", "advance_mm": 0.00015, "exit_status": 1, "solver_status": "SOLVER_FAILED", "reason": "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT", "solver_wall_sec": 221.164, "iterations": 210, "elems": 11743},
+    {"attempt": "cycle17_att02_h2_r6", "advance_mm": 7.5e-05, "exit_status": 1, "solver_status": "SOLVER_FAILED", "reason": "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT", "solver_wall_sec": 221.369, "elems": 11743},
+    {"attempt": "cycle17_att03_h3_r6", "advance_mm": 3.75e-05, "exit_status": 1, "solver_status": "SOLVER_FAILED", "reason": "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT", "solver_wall_sec": 223.570, "elems": 11743}
+  ],
+  "root_cause": "Pin tolerance 0.02 pinned 185 near-saturated nodes (phase DOF172/5961 etc.) but h1 still diverged at phase DOF node5995/5873 adjacent to 7.9deg sliver triangle 9461; old repair moved 0 nodes because acceptance required incident sliver count decrease. Enhanced angle-deficit/min-angle blended Laplacian repair moves 35 nodes and eliminates near5873 slivers on actual R8 mesh.",
+  "fix_R9": "1431316.mmaster02 config case2_v18.json keeps saturated_tol=0.02 and uses enhanced sliver repair; same donor c16, 4*l0 disc, gradual rings, halo 0.5*l0, h<=l0/2 gates, line_search=false.",
+  "note": "R8 h1 log checked: 0 line-search eval, 210 iterations, 10 cutbacks, 20 Abaqus distorted warnings; no accepted cycle17."
+}
