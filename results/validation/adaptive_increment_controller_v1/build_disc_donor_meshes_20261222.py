@@ -59,7 +59,7 @@ SPECS = [
         "notch_xy": (0.5, 0.5), "plate": (0.0, 1.0, 0.0, 1.0),
         "slit_y": 0.5, "slit_a0": 0.5, "slit_thickness": 0.0,
         "holes": [(0.65, 0.65, 0.10)], "annulus_holes": [(0.65, 0.65, 0.10)], "rp": (0.5, 1.0),
-        "load_target": 0.004800,
+        "load_target": 0.004800, "quality_repair": True,
         "disc_basis": "geometric notch tip (0.5, 0.5); zero-gap slit root; + thin hole annulus",
     },
     {
@@ -99,6 +99,124 @@ def elem_metrics(nodes, conn):
     cx = sum(p[0] for p in pts) / m
     cy = sum(p[1] for p in pts) / m
     return h_sqrt, max_edge, cx, cy
+
+
+def _tri_angles(pts):
+    ang = []
+    for i in range(3):
+        a = pts[i]
+        b = pts[(i + 1) % 3]
+        c = pts[(i + 2) % 3]
+        ux, uy = b[0] - a[0], b[1] - a[1]
+        vx, vy = c[0] - a[0], c[1] - a[1]
+        nu = math.hypot(ux, uy)
+        nv = math.hypot(vx, vy)
+        if nu <= 1e-15 or nv <= 1e-15:
+            ang.append(0.0)
+            continue
+        cs = max(-1.0, min(1.0, (ux * vx + uy * vy) / (nu * nv)))
+        ang.append(math.degrees(math.acos(cs)))
+    return ang
+
+
+def _elem_min_angle(conn, nodes):
+    pts = [nodes[n] for n in conn]
+    if len(conn) == 3:
+        return min(_tri_angles(pts))
+    return min(min(_tri_angles([pts[0], pts[1], pts[2]])), min(_tri_angles([pts[0], pts[2], pts[3]])))
+
+
+def _elem_positive(conn, nodes):
+    pts = [nodes[n] for n in conn]
+    if len(conn) == 3:
+        a = pts[0][0] * (pts[1][1] - pts[2][1]) + pts[1][0] * (pts[2][1] - pts[0][1]) + pts[2][0] * (pts[0][1] - pts[1][1])
+        return a > 0.0
+    # Q4: positive on both split triangles from node 0
+    for tri in ([pts[0], pts[1], pts[2]], [pts[0], pts[2], pts[3]]):
+        a = tri[0][0] * (tri[1][1] - tri[2][1]) + tri[1][0] * (tri[2][1] - tri[0][1]) + tri[2][0] * (tri[0][1] - tri[1][1])
+        if a <= 0.0:
+            return False
+    return True
+
+
+def repair_slivers_constrained(nodes, quads, tris, *, fixed, circles, slit_y, slit_a0, plate_bounds,
+                               in_disc_region, in_annulus, h_allowed, min_angle_deg=15.0, max_sweeps=30):
+    """Constrained Laplacian smoothing for sliver triangles; preserves boundaries/holes/slit and h limits."""
+    from collections import defaultdict
+    nbrs = defaultdict(set)
+    incident = defaultdict(list)
+    for conn in list(quads.values()) + list(tris.values()):
+        for n in conn:
+            incident[n].append(conn)
+        for i in range(len(conn)):
+            a, b = conn[i], conn[(i + 1) % len(conn)]
+            nbrs[a].add(b)
+            nbrs[b].add(a)
+
+    def bad_elem(conn):
+        return _elem_min_angle(conn, nodes) < min_angle_deg or not _elem_positive(conn, nodes)
+
+    def h_ok(conn):
+        h_sqrt, max_edge, _, _ = elem_metrics(nodes, conn)
+        if (in_disc_region(conn) or in_annulus(conn)) and (h_sqrt > h_allowed + 1e-12 or max_edge > h_allowed + 1e-12):
+            return False
+        return True
+
+    initial_tris_bad = sum(1 for c in tris.values() if _elem_min_angle(c, nodes) < min_angle_deg)
+    initial_all_bad = sum(1 for c in list(quads.values()) + list(tris.values()) if bad_elem(c))
+    max_move = 0.0
+    moved_total = 0
+    sweeps_used = 0
+    for _ in range(max_sweeps):
+        sweeps_used += 1
+        moved = 0
+        # collect nodes touching a distorted element
+        bad_nodes = set()
+        for conn in list(quads.values()) + list(tris.values()):
+            if bad_elem(conn):
+                bad_nodes.update(n for n in conn if n not in fixed)
+        for n in sorted(bad_nodes):
+            incs = incident[n]
+            old_bad = sum(1 for c in incs if bad_elem(c))
+            old_min = min(_elem_min_angle(c, nodes) for c in incs)
+            xs = [nodes[m][0] for m in nbrs[n]]
+            ys = [nodes[m][1] for m in nbrs[n]]
+            if not xs:
+                continue
+            cand = (sum(xs) / len(xs), sum(ys) / len(ys))
+            oldxy = nodes[n]
+            accepted = False
+            for alpha in (1.0, 0.75, 0.5, 0.25):
+                trial = (oldxy[0] + alpha * (cand[0] - oldxy[0]), oldxy[1] + alpha * (cand[1] - oldxy[1]))
+                step = math.hypot(trial[0] - oldxy[0], trial[1] - oldxy[1])
+                if step <= 1e-12:
+                    continue
+                nodes[n] = trial
+                if not all(_elem_positive(c, nodes) and h_ok(c) for c in incs):
+                    nodes[n] = oldxy
+                    continue
+                new_bad = sum(1 for c in incs if bad_elem(c))
+                new_min = min(_elem_min_angle(c, nodes) for c in incs)
+                if new_bad < old_bad or (new_bad == old_bad and new_min > old_min + 1e-6):
+                    max_move = max(max_move, step)
+                    moved += 1
+                    moved_total += 1
+                    accepted = True
+                    break
+                nodes[n] = oldxy
+            if not accepted:
+                nodes[n] = oldxy
+        if moved == 0:
+            break
+    final_tris_bad = sum(1 for c in tris.values() if _elem_min_angle(c, nodes) < min_angle_deg)
+    final_all_bad = sum(1 for c in list(quads.values()) + list(tris.values()) if bad_elem(c))
+    return {
+        "method": "constrained Laplacian smoothing (fixed plate/slit/hole/boundary nodes; positive Jacobians; h limits enforced)",
+        "min_angle_deg": min_angle_deg, "sweeps_used": sweeps_used,
+        "nodes_moved": moved_total, "max_node_move_mm": max_move,
+        "initial_tris_bad_lt15": initial_tris_bad, "final_tris_bad_lt15": final_tris_bad,
+        "initial_all_bad_lt15": initial_all_bad, "final_all_bad_lt15": final_all_bad,
+    }
 
 
 def refine_step0(spec):
@@ -168,6 +286,27 @@ def refine_step0(spec):
     nodes_cur = {int(k): (float(v[0]), float(v[1])) for k, v in nodes_cur.items()}
     quads_cur = {int(k): list(v) for k, v in quads_cur.items()}
     tris_cur = {int(k): list(v) for k, v in tris_cur.items()}
+
+    repair_info = None
+    if spec.get("quality_repair"):
+        # preserve boundaries, slit flanks, holes and BC nodes
+        x0b, x1b, y0b, y1b = spec["plate"]
+        fixed = set(int(n) for n in top) | set(int(n) for n in bot) | set(int(n) for n in pin)
+        for n, (x, y) in nodes_cur.items():
+            if abs(x - x0b) <= 1e-9 or abs(x - x1b) <= 1e-9 or abs(y - y0b) <= 1e-9 or abs(y - y1b) <= 1e-9:
+                fixed.add(n)
+            if spec["slit_a0"] > 0 and abs(y - spec["slit_y"]) <= 2e-3 and x <= spec["slit_a0"] + 2e-3:
+                fixed.add(n)
+            for hx, hy, rr in spec["holes"]:
+                if abs(math.hypot(x - hx, y - hy) - rr) <= 5e-5:
+                    fixed.add(n)
+        circles = [{"cx": hx, "cy": hy, "r": rr} for hx, hy, rr in spec["holes"]]
+        repair_info = repair_slivers_constrained(
+            nodes_cur, quads_cur, tris_cur, fixed=fixed, circles=circles,
+            slit_y=spec["slit_y"], slit_a0=spec["slit_a0"], plate_bounds=spec["plate"],
+            in_disc_region=in_disc_region, in_annulus=in_annulus, h_allowed=h_allowed,
+            min_angle_deg=15.0, max_sweeps=30)
+        print(spec["case"], "quality_repair", json.dumps(repair_info), flush=True)
 
     disc_h = []
     disc_h_edge = []
@@ -264,6 +403,7 @@ def refine_step0(spec):
         "annulus_elems": ann_elems,
         "annulus_h_over_l0_max": round(max(ann_h) / l0, 6) if ann_h else None,
         "hole_checks": hole_checks, "passes": passes,
+        "quality_repair": repair_info,
         "remesh_routine": "conforming_green_refiner.refine_multilevel_red_green_from_base (same routine as autonomous cycle receivers)",
         "properties": {"e_gpa": 210.0, "nu": 0.30, "gc_kn_mm": spec["gc"], "k_res": 1.0e-7,
                        "load_target_mm": spec["load_target"] if spec["load_target"] is not None else "base_template"},

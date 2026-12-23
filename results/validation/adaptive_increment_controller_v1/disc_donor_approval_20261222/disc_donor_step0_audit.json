@@ -6,7 +6,7 @@
   "disc_radius_l0": 4.0,
   "disc_h_over_l0_limit": 0.5,
   "composite_image": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/cases1_4_disc4l0_composite.png",
-  "composite_image_sha256": "372D8C7C69622CDA9C592B639A2B236111C62970ED7676E6F3A4A39EEC1CAE5D",
+  "composite_image_sha256": "1FF72B30B422E7B1279C0BDBFFBC83E05F11779D2162C3914DDBA2AD64E1FBBD",
   "donors": [
     {
       "case": "case1",
@@ -87,6 +87,8 @@
     {
       "case": "case2",
       "provisional": false,
+      "annuli_only": false,
+      "notch_tip_present": true,
       "disc_basis": "geometric notch tip (0.5, 0.5); zero-gap slit root; + thin hole annulus",
       "disc_center_xy_mm": [
         0.5,
@@ -100,15 +102,15 @@
       "base_sha256": "67E4331A5073C9F6A229D50755FB95E6F2F43394301F535FFE5120F4151A41A2",
       "base_nphys": 2906,
       "out_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_disc4l0_donor_v21/PK_C2_DISC4L0_D0.inp",
-      "out_sha256": "435DB609AB2E639BFB55A80F4C3180E54F57DE1DDE1FA6CA0E09C1CBF4CE3300",
+      "out_sha256": "68798F0343B904B926F00D8D669A5B7367B1C1620DD8F956E9C3CDAC27F3F4EF",
       "nodes": 5189,
       "q4": 4380,
       "t3": 1088,
       "nphys": 5468,
       "disc_elems": 625,
-      "disc_h_sqrt_area_over_l0_max": 0.387871,
+      "disc_h_sqrt_area_over_l0_max": 0.454047,
       "disc_h_sqrt_area_over_l0_median": 0.290105,
-      "disc_h_max_edge_over_l0_max": 0.425325,
+      "disc_h_max_edge_over_l0_max": 0.483385,
       "disc_frac_h_le_0p5": 1.0,
       "disc_frac_h_edge_le_0p5": 1.0,
       "annulus_elems": 443,
@@ -156,6 +158,17 @@
           "t3": 1088
         }
       ],
+      "quality_repair": {
+        "method": "constrained Laplacian smoothing (fixed plate/slit/hole/boundary nodes; positive Jacobians; h limits enforced)",
+        "min_angle_deg": 15.0,
+        "sweeps_used": 4,
+        "nodes_moved": 123,
+        "max_node_move_mm": 0.012972904838444686,
+        "initial_tris_bad_lt15": 91,
+        "final_tris_bad_lt15": 5,
+        "initial_all_bad_lt15": 109,
+        "final_all_bad_lt15": 18
+      },
       "remesh_routine": "conforming_green_refiner.refine_multilevel_red_green_from_base (same routine as autonomous cycle receivers)",
       "properties": {
         "e_gpa": 210.0,
@@ -166,7 +179,7 @@
       },
       "status": "FRAMEWORK_REFINED_DONOR_MESH_BUILT_AWAITING_OWNER_VISUAL_APPROVAL_NO_SUBMISSION",
       "image": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/case2_disc4l0_mesh.png",
-      "image_sha256": "9E98E361749B280F553E491D7764F7FF78B7EB4B5572D2A0185CE9A30208391F"
+      "image_sha256": "220BCBB3662A3991186029B1E9172972FCB7882FAFD02394A5B2521B4BC3595E"
     },
     {
       "case": "case3",
