@@ -212,6 +212,9 @@ All four benchmarks use 2D plane-strain kinematics (\texttt{CPE4}/\texttt{CPE3},
   \endgroup
 \end{table}
 
+\paragraph*{Case~4 top-edge lateral constraint difference.}
+Note one deliberate boundary-condition distinction in Case~4: the highly refined fixed-mesh input file fixes $u_x = 0$ across the entire top edge (\texttt{N\_TOP}), whereas the incremental driver constrains $u_x = 0$ only at the tied reference node \texttt{N\_RP} (allowing minor lateral compliance along the top edge). Despite this difference, the peak forces agree to $-2.1\%$ ($0.724968$ vs.\ $0.740600\,\mathrm{kN}$).
+
 \paragraph*{Highly refined fixed-mesh reference states (before incremental results).}
 Before presenting the incremental adaptive remeshing results, Figure~\ref{fig:ch4-normal-c124-md} displays the aligned final mesh-only (top row) and element damage-only (bottom row, no mesh edges) states extracted directly from the authoritative highly refined fixed-mesh reference solutions for Cases~1, 2, and~4 (Case~3 \texttt{BAND8} fixed-mesh reference is still running and will be added when complete).
 
@@ -223,7 +226,7 @@ Before presenting the incremental adaptive remeshing results, Figure~\ref{fig:ch
 \end{figure}
 \clearpage
 
-\section{Final benchmark results (Cases 1--4; Case 3 fixed BAND8 pending)}
+\section{Final benchmark results (Cases 1--4)}
 \label{sec:MethodC-Results}
 
 This section first walks step by step through Case~2 (Subsection~\ref{sec:MethodC-Case2Story}) so the incremental adaptive remeshing, state-transfer, convergence-check, rollback, and recovery mechanisms are concrete before comparing all four benchmarks together in Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} (Subsection~\ref{sec:MethodC-Headline}).
@@ -309,14 +312,14 @@ On the final accepted Case~2 branch, Step~23 (Figure~\ref{fig:ch4-c2-s23}) exten
 \end{figure}
 \clearpage
 
-\subsection{Headline comparison across Cases 1--4 (Case 3 fixed BAND8 pending)}
+\subsection{Headline comparison across Cases 1--4}
 \label{sec:MethodC-Headline}
 
 Having walked through Case~2 in full, Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} present the headline comparison across all four benchmarks (Cases~1--4) between our \textbf{highly refined fixed-mesh simulations (reference)}, the incremental adaptive remeshing procedure, and the single pre-refinement baseline from Chapter~\ref{ch:MethodA}. Detailed Case~3 complete-fracture figures, transfer continuity, Case~1 step-by-step results, and cost accounting follow in Subsections~\ref{sec:MethodC-Case3Final}--\ref{sec:MethodC-Case1Steps} and Section~\ref{sec:MethodC-Cost}; earlier development variants are documented separately in Appendix~\ref{app:run-inventory}.
 
 \begin{table}[htbp]
   \centering
-  \captionabove[Headline final benchmark comparison (Cases~1--4; Case~3 fixed BAND8 pending)]{Headline final benchmark comparison for all four benchmarks (Cases~1--4) against our \textbf{highly refined fixed-mesh simulations (reference)}. Complete fracture is defined as terminal reaction force $\abs{\rf_2} \le 5\%$ of peak force; all four incremental runs reached complete fracture, while the Case~3 fixed-mesh reference (\texttt{BAND8}) remains running. \textbf{Cost (Solv./Drv.\ h)} reports Abaqus solver wall-time hours / total driver wall-time hours including remeshing, transfer, extraction overhead, and rejected/failed attempts; \textbf{8T} denotes single-rank shared-memory execution with $8$~OpenMP threads (\texttt{mp\_mode=threads}, solver wall time shown). $^{a}$Case~2 fixed-mesh calculation was watchdog-truncated after passing the $5\%$ complete-fracture criterion (reduced-output rerun pending to complete cleanly past truncation). $^{b}$Optional Case~1 deep-tail extension (Steps~22--40): $0.001920\,\mathrm{kN}$ ($0.255\%$ peak, $16{,}357$ el., $45.6\%$ fewer, $4.42 / 5.03\,\mathrm{h}$, $0$ rej., $0/0$ healing). $^{c}$Case~2 Step~24 deep-tail attempts reached the $k_{\mathrm{res}}=10^{-7}$ floor (Step~23 $0.084\%$ preserved). $^{d}$Optional Case~4 deep-tail extension (Steps~32--55): $0.000791\,\mathrm{kN}$ ($0.1091\%$ peak, $23{,}644$ el., $84.8\%$ fewer, $12.49 / 14.14\,\mathrm{h}$, $0$ tail rej., $0/0$ healing). $^{e}$Single pre-refinement rows use the verified Chapter~\ref{ch:MethodA} suite (Table~\ref{tab:ch3-f1859}); earlier draft peaks ($0.818335$, $0.608304$, $0.725900\,\mathrm{kN}$) remain in the archive. $^{f}$Case~3 incremental Step~54 ($u_2 = 0.22138\,\mathrm{mm}$, tip exit $x=65.0\,\mathrm{mm}$, $0/0$ healing, $7$ disclosed snaps, $0$ R5 / $7$ historical rej.).}
+  \captionabove[Headline final benchmark comparison (Cases~1--4; Case~3 fixed BAND8 pending)]{Headline final benchmark comparison for all four benchmarks (Cases~1--4) against our \textbf{highly refined fixed-mesh simulations (reference)}. Complete fracture is defined as terminal reaction force $\abs{\rf_2} \le 5\%$ of peak force; all four incremental runs reached complete fracture, while the Case~3 fixed-mesh reference (\texttt{BAND8}) remains running. \textbf{Cost (Solv./Drv.\ h)} reports Abaqus solver wall-time hours / total driver wall-time hours including remeshing, transfer, extraction overhead, and rejected/failed attempts; \textbf{8T} denotes single-rank shared-memory execution with $8$~OpenMP threads (\texttt{mp\_mode=threads}, solver wall time shown). $^{a}$Case~2 fixed-mesh calculation was watchdog-truncated after passing the $5\%$ complete-fracture criterion (reduced-output rerun pending to complete cleanly past truncation). $^{b}$Optional Case~1 deep-tail extension (Steps~22--40): $0.001920\,\mathrm{kN}$ ($0.255\%$ peak, $16{,}357$ el., $45.6\%$ fewer, $4.42 / 5.03\,\mathrm{h}$, $0$ rej., $0/0$ healing). $^{c}$Case~2 Step~24 deep-tail attempts reached the $k_{\mathrm{res}}=10^{-7}$ floor (Step~23 $0.084\%$ preserved). $^{d}$Optional Case~4 deep-tail extension (Steps~32--55): $0.000791\,\mathrm{kN}$ ($0.1091\%$ peak, $23{,}644$ el., $84.8\%$ fewer, $12.49 / 14.14\,\mathrm{h}$, $0$ tail rej., $0/0$ healing). $^{e}$Single pre-refinement rows are verified directly from the committed \texttt{PK\_F1859\_J2\_C*\_rf\_u.csv} exports (Case~1: $0.788708\,\mathrm{kN}$, $n=505$; Case~2: $0.597955\,\mathrm{kN}$, $n=557$; Case~3: $4.325905\,\mathrm{kN}$, $n=72$; Case~4: $0.725083\,\mathrm{kN}$, $n=874$; Table~\ref{tab:ch3-f1859}); superseded earlier draft peaks ($0.818335$, $0.608304$, $0.725900\,\mathrm{kN}$) are retained only in git history. $^{f}$Case~3 incremental Step~54 ($u_2 = 0.22138\,\mathrm{mm}$, tip exit $x=65.0\,\mathrm{mm}$, $0/0$ healing, $7$ disclosed snaps, $0$ R5 / $7$ historical rej.).}
   \label{tab:ch4-benchmark-outcomes}
   \begingroup
   \setlength{\tabcolsep}{2.6pt}
