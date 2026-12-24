@@ -1,0 +1,43 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the Case 2 refined normal benchmark clean rerun.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C2R3-RERUN-20261224-001",
+  "correlation_id": "HND-NORM-C2R3-RERUN-20261224-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "CASE2R3 clean rerun with reduced output has just started; severance outcome unknown.",
+    "expected_numerical_result": "Clean Exit0 severance with terminal <=0.431% of peak, peak matching 0.544716 kN within increment tolerance.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "CASE2R3_DC_PASS_SOLVE_RUNNING",
+  "prior": {
+    "job": "1430228.mmaster02",
+    "issue": "watchdog-truncated at terminal 0.431% peak after complete fracture",
+    "reference_peak_kn": 0.544716
+  },
+  "change": {
+    "package": "case2r3 cloned from 50,024-element CASE2R2 package; identical mesh, physics and UEL",
+    "deck_sha256": "82A842BFD3D6 (full sha in manifest)",
+    "output": "both *OUTPUT, FIELD frequencies raised 20 -> 100; no *RESTART present (no restart state writing); *OUTPUT, HISTORY FREQUENCY=1 and *NODE PRINT FREQ=1 kept so RF-u is written every increment"
+  },
+  "jobs": [
+    {"pbs": "1431471.mmaster02", "job": "PK_NORM_R3_CASE2R3_LONGQ_EQ_DC", "state": "F", "exit_status": 0, "g0_receipt_sha256": "28CB24E15149E14597E98298D70A9724A658C983E71377A4D8B1DE6BF406640C"},
+    {"pbs": "1431472.mmaster02", "job": "PK_NORM_R3_CASE2R3_LONGQ_EQ", "queue": "longq", "state": "R", "walltime_limit_h": 168}
+  ],
+  "untouched": ["BAND8 1431457", "1430587"],
+  "auto_harvest": "cluster-side watcher on 1431472 collects dat/sta/msg/odb/qstat at terminal; no agent polling",
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose, INCLUDING both handoff_id and correlation_id:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C2R3-RERUN-20261224-001","correlation_id":"HND-NORM-C2R3-RERUN-20261224-001","decision":"APPROVE|APPROVE_WITH_NOTES|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
