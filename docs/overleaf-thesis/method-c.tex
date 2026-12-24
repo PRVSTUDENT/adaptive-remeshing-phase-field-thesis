@@ -219,7 +219,7 @@ Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} pres
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Headline final benchmark comparison for Cases~1, 2, and~4 (complete fracture defined as terminal reaction force $\abs{\rf_2} \le 5\%$ of peak force; Case~3 pending). $^{a}$Case~2 fixed-mesh calculation was watchdog-truncated after passing the $5\%$ complete-fracture criterion. $^{b}$An optional Case~1 deep-tail extension from Step~21 through Step~40 reached $0.001920\,\mathrm{kN}$ ($0.255\%$ of peak, $16{,}357$ elements, $45.6\%$ fewer than fixed, $0$ rejections, $0/0$ healing), matching the fixed-mesh terminal value ($0.247\%$ peak).}
+  \captionabove{Headline final benchmark comparison for Cases~1, 2, and~4 (complete fracture defined as terminal reaction force $\abs{\rf_2} \le 5\%$ of peak force; Case~3 pending). $^{a}$Case~2 fixed-mesh calculation was watchdog-truncated after passing the $5\%$ complete-fracture criterion. $^{b}$Optional Case~1 deep-tail extension (Steps~22--40): $0.001920\,\mathrm{kN}$ ($0.255\%$ peak, $16{,}357$ el., $45.6\%$ fewer, $0$ rej., $0/0$ healing). $^{c}$Case~2 Step~24 deep-tail attempts reached the $k_{\mathrm{res}}=10^{-7}$ residual stiffness floor ($0.00517\%$--$0.00527\%$ peak, reloading increases $\abs{\rf_2}$, so Step~23 $0.084\%$ remains accepted terminal). $^{d}$Optional Case~4 deep-tail extension (Steps~32--55): $0.000791\,\mathrm{kN}$ ($0.1091\%$ peak vs.\ fixed $0.1099\%$, $23{,}644$ el., $84.8\%$ fewer, $0$ tail rej., $0/0$ healing).}
   \label{tab:ch4-benchmark-outcomes}
   \begingroup
   \setlength{\tabcolsep}{3.5pt}
@@ -233,11 +233,11 @@ Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} pres
     Case~1 & Single pre-refinement & $0.818335$ & --- & --- & --- \tabularnewline
     \hline
     Case~2 & Highly refined fixed$^{a}$ & $0.544716$ & --- & $50{,}024$ & $0.431\%$ (comp.$^{a}$) \tabularnewline
-    Case~2 & Incremental adaptive & $0.542082$ & $-0.5\%$ & $12{,}848$ & $0.084\%$ (comp.) \tabularnewline
+    Case~2 & Incremental adaptive & $0.542082$ & $-0.5\%$ & $12{,}848$ & $0.084\%$ (comp.$^{c}$) \tabularnewline
     Case~2 & Single pre-refinement & $0.608304$ & --- & --- & --- \tabularnewline
     \hline
     Case~4 & Highly refined fixed & $0.740600$ & --- & $155{,}054$ & $0.110\%$ (comp.) \tabularnewline
-    Case~4 & Incremental adaptive & $0.724968$ & $-2.1\%$ & $22{,}954$ & $3.707\%$ (comp.) \tabularnewline
+    Case~4 & Incremental adaptive & $0.724968$ & $-2.1\%$ & $22{,}954$ & $3.707\%$ (comp.$^{d}$) \tabularnewline
     Case~4 & Single pre-refinement & $0.725900$ & --- & --- & --- \tabularnewline
     \hline
     Case~3 & \multicolumn{5}{p{11.0cm}|}{[Case~3 result to be inserted after completion of the incremental and reference calculations.]} \tabularnewline
@@ -249,7 +249,7 @@ Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} pres
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ch4_cases124_final_rf_u.pdf}
-  \caption{Final reaction-force--displacement comparison ($\abs{\rf_2}$ vs.\ $u_2$, starting at $(0,0)$) for Cases~1, 2, and~4: highly refined fixed meshes (blue) versus incremental adaptive remeshing (red, step endpoints marked; orange squares on Case~1 show the optional deep-tail extension Steps~22--40 reaching $0.255\%$ peak). In Case~1, the dashed segment spans $(0,0)$ to the first accepted endpoint because no per-increment initial-step extract is archived. $^{\ast}$In Case~2, the fixed-mesh calculation was watchdog-truncated after crossing the $5\%$ complete-fracture criterion.}
+  \caption{Final reaction-force--displacement comparison ($\abs{\rf_2}$ vs.\ $u_2$, starting at $(0,0)$) for Cases~1, 2, and~4: highly refined fixed meshes (blue) versus incremental adaptive remeshing (red, step endpoints marked; orange squares show optional deep-tail extensions: Case~1 Steps~22--40 to $0.255\%$ peak, Case~4 Steps~32--55 to $0.109\%$ peak). In Case~1, the dashed segment spans $(0,0)$ to the first accepted endpoint because no per-increment initial-step extract is archived. $^{\ast}$In Case~2, the fixed-mesh calculation was watchdog-truncated after crossing the $5\%$ complete-fracture criterion.}
   \label{fig:ch4-cases124-rf}
 \end{figure}
 
@@ -293,8 +293,17 @@ To verify asymptotic tail agreement against the fixed-mesh endpoint ($0.001960\,
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ch4_final_case4_mesh_damage.pdf}
-  \caption{Case~4 (seven-hole tensile plate): separate mesh-only (top) and element damage-only (bottom) panels at Step~1 ($11{,}970$ elements, $u_2 = 0.0054\,\mathrm{mm}$, $\abs{\rf_2} = 96.48\%$ of peak, thin hole annuli seeded with no notch), Step~19 ($18{,}959$ elements, $u_2 = 0.0065\,\mathrm{mm}$, $37.26\%$ of peak, multi-ligament coalescence), and final Step~31 ($22{,}954$ elements, $u_2 = 0.0071\,\mathrm{mm}$, $3.707\%$ of peak; complete fracture).}
+  \caption{Case~4 (seven-hole tensile plate): separate mesh-only (top) and element damage-only (bottom) panels at Step~1 ($11{,}970$ elements, $u_2 = 0.0054\,\mathrm{mm}$, $\abs{\rf_2} = 96.48\%$ of peak, thin hole annuli seeded with no notch), Step~19 ($18{,}959$ elements, $u_2 = 0.0065\,\mathrm{mm}$, $37.26\%$ of peak, multi-ligament coalescence), and canonical complete-fracture Step~31 ($22{,}954$ elements, $u_2 = 0.0071\,\mathrm{mm}$, $3.707\%$ of peak).}
   \label{fig:ch4-final-case4-md}
+\end{figure}
+
+Optional deep-tail extensions were also executed for Cases~2 and~4 while keeping the canonical complete-fracture endpoints unchanged. In Case~2 (target $0.01\%$ peak), all four Step~24 halving attempts ($1.5{\times}10^{-4}$ down to $1.875{\times}10^{-5}\,\mathrm{mm}$) solved cleanly with $0/0$ healing ($\abs{\Delta E_{\mathrm{frac}}}=0.48\%$, holes untouched), dropping to $2.804{\times}10^{-5}\,\mathrm{kN}$ ($0.00517\%$ peak) onto the residual elastic stiffness floor ($k_{\mathrm{res}}=10^{-7}$); subsequent displacement reloading increased $\abs{\rf_2}$ linearly to $0.00527\%$ peak, so the falling-force snap-exception guard rejected all four attempts and Step~23 ($0.0843\%$ peak) remains the accepted terminal state. In Case~4 (target $0.05\%$ peak), Steps~32--55 ran with $0$ tail rejections, $0/0$ healing across all $55$ accepted steps, one disclosed snap exception at Step~32 ($\Delta\abs{\rf_2}=-10.07\%$), and all seven holes untouched, reaching $0.000791\,\mathrm{kN}$ ($0.1091\%$ peak, marginally below the fixed-mesh endpoint $0.1099\%$) at $u_2=0.00827\,\mathrm{mm}$ on $23{,}644$ elements ($84.8\%$ fewer than the $155{,}054$-element fixed mesh; Fig.~\ref{fig:ch4-case4-tail-md}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig_ch4_case4_tail_c55_mesh_damage.pdf}
+  \caption[Case~4 optional deep-tail extension at Step~55 (mesh and damage)]{Case~4 optional deep-tail extension at Step~55: separate mesh-only (left) and element damage-only (right) panels ($23{,}644$ elements, $u_2 = 0.00827\,\mathrm{mm}$, $\abs{\rf_2} = 0.000791\,\mathrm{kN} = 0.1091\%$ of peak, matching the fixed-mesh endpoint $0.1099\%$ with all seven holes untouched).}
+  \label{fig:ch4-case4-tail-md}
 \end{figure}
 
 \subsection{Case 3 interim status (not final)}
@@ -303,7 +312,7 @@ To verify asymptotic tail agreement against the fixed-mesh endpoint ($0.001960\,
 \textbf{Interim status --- not a final benchmark result.} Final Case~3 incremental and highly refined fixed-mesh reference (\texttt{BAND6}) calculations have not yet reached complete fracture ($\abs{\rf_2} \le 5\%$ of peak force); therefore, the placeholder in Table~\ref{tab:ch4-benchmark-outcomes}, the abstract, and Chapters~\ref{ch:Discussion}--\ref{ch:Summary} is retained unchanged. The committed intermediate incremental branch provides the following verified progress through Step~51:
 \begin{itemize}
   \item \textbf{Peak and latest accepted load:} From an initial $5{,}600$-element mesh ($\max \damage = 0.3001$, $u_2 = 0.04287\,\mathrm{mm}$, $\abs{\rf_2} = 3.4010\,\mathrm{kN}$), the incremental calculation reached a peak reaction force of $\mathbf{4.0531747\,\mathrm{kN}}$ and progressed through $51$ accepted remeshing steps ($0$ damage- and $0$ history-healing violations across all $51$ steps; $7$ rejected attempts; $4$ disclosed snap-exception steps at Steps~5--8 with $\Delta\abs{\rf_2}$ of $-7.13\%$, $-5.38\%$, $-5.01\%$, and $-5.92\%$; cumulative solver wall time $64{,}923.8\,\mathrm{s}$ or $18.03\,\mathrm{h}$). At Step~51, the mesh contained $33{,}566$ elements ($0$ hanging ties), $u_2 = 0.212006\,\mathrm{mm}$, $\abs{\rf_2} = 1.684794\,\mathrm{kN}$ ($41.57\%$ of peak), $\max \damage = 1.000$, and the leading crack tip sat at $(52.06, 52.94)\,\mathrm{mm}$ after arresting at the central hole and re-nucleating across the secondary right ligament (Figure~\ref{fig:ch4-interim-case3-md}).
-  \item \textbf{Step-52 stop and ongoing continuation:} Step~52 halted when the active-tip resolution check detected $h/\lzero > 0.5$ within $3\lzero$ of the advancing tip at the configured maximum refinement level. A continuation run resuming from the Step~51 checkpoint with a raised maximum refinement level (level~6) is in progress, while the highly refined fixed-mesh reference (\texttt{BAND6}) also remains pending.
+  \item \textbf{Step-52 stop and fixed-mesh status:} Step~52 halted when the active-tip resolution check detected $h/\lzero > 0.5$ within $3\lzero$ of the advancing tip at the configured maximum refinement level; a continuation run resuming from Step~51 with raised maximum refinement level (level~6) is in progress. On the fixed-mesh side, the \texttt{BAND6} reference run exited with cutback exhaustion ($\Delta t < 10^{-6}$) at Step~2 increment~90 (peak $6.1711\,\mathrm{kN}$ at $u_2 = 0.0972\,\mathrm{mm}$, terminal $3.5860\,\mathrm{kN} = 58.11\%$ of peak; \textbf{not} complete fracture), and a successor fixed-mesh run (\texttt{BAND8}, $\Delta t_{\min} = 10^{-8}$) has passed datacheck and is currently running.
   \item \textbf{Unresolved literature peak-force difference:} The interim peak ($4.0531747\,\mathrm{kN}$) remains substantially above the $\sim 0.7\,\mathrm{kN}$ peak reported for Case~3 by \citet{PandeyKumar2025}. Because this difference already exists prior to the first remeshing transfer, it reflects uncontrolled modeling differences—unstated out-of-plane thickness/stress state and Miehe spectral split \citep{Miehe2010b} versus the hybrid \texttt{UEL} used here—rather than state-transfer error (Section~\ref{sec:Discussion-Limitations}).
 \end{itemize}
 
@@ -441,6 +450,8 @@ Table~\ref{tab:ch4-efficiency-breakdown} and Figure~\ref{fig:ch4-cost-efficiency
     Case~2$^{a}$ & $50{,}024$ & $35.92$ ($35{:}55{:}12$) & $12{,}848$ & $74.3\%$ & $23/0$ & $2.24$ ($8{,}076.6\,\mathrm{s}$) & $2.7\% / 8.4\%$ & $2.52$ & $14.24\times / 16.01\times$ \tabularnewline
     \hline
     Case~4 & $155{,}054$ & $32.65$ ($32{:}38{:}42$) & $22{,}954$ & $85.2\%$ & $31/3$ & $8.35$ ($30{,}055.0\,\mathrm{s}$) & $2.9\% / 6.3\%$ & $9.20$ & $3.55\times / 3.91\times$ \tabularnewline
+    \hline
+    Case~4 (tail S55) & $155{,}054$ & $32.65$ ($32{:}38{:}42$) & $23{,}644$ & $84.8\%$ & $55/3$ & $12.49$ ($44{,}961.3\,\mathrm{s}$) & $4.3\% / 7.4\%$ & $14.14$ & $2.31\times / 2.61\times$ \tabularnewline
     \hline
     Case~3$^{b}$ (interim) & Pending & Pending & $33{,}566$ (S51) & Pending & $51/7$ & $18.03$ ($64{,}923.8\,\mathrm{s}$) & $18.1\% / 7.4\%$ & $24.19$ & Pending \tabularnewline
     \hline
