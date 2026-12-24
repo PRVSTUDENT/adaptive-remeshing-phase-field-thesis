@@ -26,6 +26,7 @@
     "variant": "BAND7/BAND8 deck 81D0F7C72605EB4C13F9F5A70922BB45795592EFD... (full sha in manifest)",
     "change": "keep I_G=15 growth control, lower dtmin floor 1e-6 -> 1e-8 and restore max increment .005 -> .001 to reduce branch overshoot",
     "history": "BAND7 DC 1431455 Exit 43 verify-datacheck because the package manifest/PBS still carried case3_band6 lowercase paths; BAND8 rebuilt from BAND6 with correct case3_band8 paths and is the production candidate",
+    "band7_diagnosis": "verify-datacheck reasons: residual reservation_id mismatch (RES-...BAND6_EQ_DC-0001 != RES-...BAND7_EQ_DC-0001) and executed attempt input SHA mismatch (B9F342A6 band6 deck != 81D0F7C7 band7 deck). No Abaqus error; job used the band6 run dir and staged package. Fixed in BAND8 with case3_band8 paths; BAND8 DC 1431456 Exit 0 and solve 1431457 running, so no further resubmission is needed.",
     "single_longq_only": true
   },
   "never_1430587": true,
