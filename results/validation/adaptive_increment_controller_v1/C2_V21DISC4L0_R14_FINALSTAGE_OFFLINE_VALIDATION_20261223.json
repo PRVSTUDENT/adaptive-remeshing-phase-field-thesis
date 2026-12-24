@@ -1,0 +1,36 @@
+{
+  "schema": "C2_V21DISC4L0_R14_FINALSTAGE_OFFLINE_VALIDATION_V1",
+  "date_utc": "2026-12-24",
+  "config": "case2_v23.json",
+  "driver_change": "final_stage_band: when measured tip_x >= 0.85*plate_width, add rectangular band x=0.85*W..right edge with y extent equal to selected tip/rightmost hotspot bbox; enforce h<=l0/2 inside band (base allowed, no gradual-ring relaxation); per-hotspot path-ahead guard applies outside final band.",
+  "tests": [
+    {
+      "donor_cycle": 21,
+      "snapshot_tip_x_mm": 0.780318,
+      "triggered": false,
+      "rect_mm": null,
+      "h_guard_after": {"band_elem_count": 4181, "h_max_mm": 0.0036847268555505568, "frac_h_le_l0_half": 1.0, "passed": true},
+      "hotspot_guards": "id0 PASS selected=0; id1 PASS max_sel=0.83410025 < allowed=0.874981",
+      "elems_after": 9384,
+      "iterations": 2
+    },
+    {
+      "donor_cycle": 22,
+      "snapshot_tip_x_mm": 0.887505,
+      "triggered": true,
+      "rect_mm": [0.85, 1.0, 0.61786, 0.665656],
+      "hotspot_id": 1,
+      "h_guard_after": {"band_elem_count": 6619, "h_max_mm": 0.003733162298915587, "frac_h_le_l0_half": 1.0, "passed": true},
+      "hotspot_guards": "id0 PASS selected=0; id1 PASS max_sel=0.92581875 < allowed=0.972506",
+      "elems_after": 12844,
+      "iterations": 3,
+      "band_h_limit_mm": 0.00375,
+      "note": "Cycle23 receiver from accepted c22 donor: right tail refined to x=1.0 in final-stage rectangle with h<=l0/2; hotspot path guard untouched outside band."
+    }
+  ],
+  "expected_cycle21_resume": {
+    "resume_from_accepted_cycle": 21,
+    "cycle22": "re-solve from c21 donor (tip .780<.85 -> final band inactive)",
+    "cycle23": "from accepted c22 donor (tip .8875>=.85 -> final band active, x .85..1.0, y hotspot bbox; h<=l0/2)"
+  }
+}

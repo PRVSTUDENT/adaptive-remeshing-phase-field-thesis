@@ -952,7 +952,8 @@ def donor_h_guard_eval(mesh: aic.MeshModel, cfg: Dict[str, Any], cycle: int,
                        excluded_eids: Optional[set] = None,
                        band_centers: Optional[Sequence[Tuple[float, float]]] = None,
                        hotspot_centers: Optional[Sequence[Tuple[float, float]]] = None,
-                       hotspot_radius_mm: float = 0.0) -> Dict[str, Any]:
+                       hotspot_radius_mm: float = 0.0,
+                       final_rect: Optional[Tuple[float, float, float, float]] = None) -> Dict[str, Any]:
     """Evaluate donor h<=l0/2 inside the active process-zone band + all multi-hotspot discs."""
     hg = cfg.get("donor_h_guard") or {}
     l0 = float(cfg["l0_mm"])
@@ -980,7 +981,9 @@ def donor_h_guard_eval(mesh: aic.MeshModel, cfg: Dict[str, Any], cycle: int,
                        and any(math.hypot(cx - bx, cy - by) <= radius for bx, by in centers))
         in_hotspot = bool(hotspot_centers and hotspot_radius_mm > 0.0 and any(
             math.hypot(cx - bx, cy - by) <= hotspot_radius_mm + 1e-12 for bx, by in hotspot_centers))
-        if not (in_corridor or in_hotspot):
+        in_final = bool(final_rect is not None and final_rect[0] - 1e-12 <= cx <= final_rect[1] + 1e-12
+                        and final_rect[2] - 1e-12 <= cy <= final_rect[3] + 1e-12)
+        if not (in_corridor or in_hotspot or in_final):
             continue
         if pockets and hole_clearance > 0.0:
             if any(math.hypot(cx - p["x"], cy - p["y"]) - p["r"] < hole_clearance - 1e-12 for p in pockets):
@@ -1209,11 +1212,40 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     h_radius = float(hg.get("refine_radius_l0_mult",
                             float(hg.get("tip_radius_l0_mult", 3.0)) + 3.0)) * float(cfg["l0_mm"])
     band_centers = h_guard_band_centers(donor_st, cinfo["tip_xy_mm"])
+    fs_cfg = ((cfg.get("cycle") or {}).get("refinement") or {}).get("final_stage_band") or {}
+    fs_enabled = bool(fs_cfg.get("enabled", False))
+    fs_frac = float(fs_cfg.get("tip_x_fraction_of_width", 0.85))
+    fs_threshold_x = float(pb[0]) + fs_frac * (float(pb[1]) - float(pb[0]))
+    measured_tip_x, measured_tip_y, _measured_max_d = _state_tip(donor_st)
+    fs_tip_x = float(measured_tip_x if measured_tip_x is not None else cinfo["tip_xy_mm"][0])
+    fs_triggered = bool(fs_enabled and fs_tip_x >= fs_threshold_x - 1e-12)
+    final_rect = None
+    fs_info: Dict[str, Any] = {
+        "enabled": fs_enabled, "cycle": int(cycle),
+        "tip_x_fraction_of_width": fs_frac, "threshold_x_mm": float(fs_threshold_x),
+        "tip_x_mm": float(fs_tip_x), "triggered": bool(fs_triggered),
+        "x_start_mode": str(fs_cfg.get("x_start_mode", "threshold")),
+        "plate_right_x_mm": float(pb[1]), "rect_mm": None, "hotspot_id": None,
+        "h_limit_over_l0": float(fs_cfg.get("h_limit_over_l0", 0.5)),
+        "y_extent": "same as selected tip/rightmost hotspot bbox y extent",
+    }
+    if fs_triggered:
+        hps = hotspot_info.get("hotspots") or []
+        if hps:
+            hp = max(hps, key=lambda h: (float(h["front_x_mm"]), float(h["peak_d"])))
+            x_start_mode = str(fs_cfg.get("x_start_mode", "threshold"))
+            x_lo_fs = fs_tip_x if x_start_mode == "tip" else fs_threshold_x
+            y_lo_fs = float(hp["bbox_mm"][2]); y_hi_fs = float(hp["bbox_mm"][3])
+            final_rect = (float(x_lo_fs), float(pb[1]), float(y_lo_fs), float(y_hi_fs))
+            fs_info.update({"rect_mm": [float(final_rect[0]), float(final_rect[1]),
+                                        float(final_rect[2]), float(final_rect[3])],
+                            "hotspot_id": int(hp["id"]),
+                            "hotspot_front_x_mm": float(hp["front_x_mm"])})
     h_guard_before = donor_h_guard_eval(
         donor_st.mesh, cfg, cycle, bounds, tip_xy_mm=tuple(cinfo["tip_xy_mm"]),
         pockets=pockets, hole_clearance=hole_clear, band_centers=band_centers,
-        hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius)
-    h_guard_before["note"] = "evaluated on donor mesh active corridor/process-zone band + multi-hotspot discs (slit/holes excluded)"
+        hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius, final_rect=final_rect)
+    h_guard_before["note"] = "evaluated on donor mesh active corridor/process-zone band + multi-hotspot discs + final-stage rectangular band (slit/holes excluded)"
 
     def _in_hotspot(cx: float, cy: float) -> bool:
         if not hot_xy or hotspot_refine_radius <= 0.0:
@@ -1231,6 +1263,10 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         return min(math.hypot(cx - bx, cy - by) for bx, by in hot_xy)
 
     def _h_allowed_for_point(cx: float, cy: float, base_allowed: float) -> float:
+        final_pt = bool(final_rect is not None and final_rect[0] - 1e-12 <= cx <= final_rect[1] + 1e-12
+                        and final_rect[2] - 1e-12 <= cy <= final_rect[3] + 1e-12)
+        if final_pt:
+            return base_allowed
         if not hot_xy or gradual_ring_count <= 0 or gradual_ring_width <= 0.0:
             return base_allowed
         d = _hotspot_distance(cx, cy)
@@ -1242,12 +1278,14 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     def _xy_ok(cx: float, cy: float, radius: Optional[float]) -> bool:
         corridor_ok = bool(x_lo - 1e-12 <= cx <= x_hi + 1e-12 and y_lo - 1e-12 <= cy <= y_hi + 1e-12)
         hotspot_ok = _hotspot_distance(cx, cy) <= hotspot_outer_radius + 1e-12 if hot_xy else False
-        if not (corridor_ok or hotspot_ok):
+        final_ok = bool(final_rect is not None and final_rect[0] - 1e-12 <= cx <= final_rect[1] + 1e-12
+                        and final_rect[2] - 1e-12 <= cy <= final_rect[3] + 1e-12)
+        if not (corridor_ok or hotspot_ok or final_ok):
             return False
         if holes and hole_clear > 0.0:
             if any(math.hypot(cx - hx, cy - hy) - hr < hole_clear - 1e-12 for hx, hy, hr in holes):
                 return False
-        if radius is not None and corridor_ok and not hotspot_ok:
+        if radius is not None and corridor_ok and not hotspot_ok and not final_ok:
             return any(math.hypot(cx - bx, cy - by) <= radius for bx, by in band_centers)
         return True
 
@@ -1334,6 +1372,8 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             sel_x = []
             for eid in seeds:
                 cx, cy = _elem_centroid(cur_mesh, eid)
+                if final_rect is not None and final_rect[0] - 1e-12 <= cx <= final_rect[1] + 1e-12 and final_rect[2] - 1e-12 <= cy <= final_rect[3] + 1e-12:
+                    continue
                 if any(math.hypot(cx - ox, cy - oy) <= hotspot_outer_radius + 1e-12 for ox, oy in centers):
                     sel_x.append(cx)
             max_sel = max(sel_x) if sel_x else None
@@ -1381,7 +1421,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         hg_it = donor_h_guard_eval(
             it_mesh, cfg, cycle, bounds, tip_xy_mm=tuple(cinfo["tip_xy_mm"]),
             pockets=pockets, hole_clearance=hole_clear, band_centers=band_centers,
-            hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius)
+            hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius, final_rect=final_rect)
         iterations.append({
             "iteration": int(it),
             "seeds": len(seeds),
@@ -1443,7 +1483,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     h_guard_after = donor_h_guard_eval(
         ref_mesh, cfg, cycle, bounds, tip_xy_mm=tuple(cinfo["tip_xy_mm"]),
         pockets=pockets, hole_clearance=hole_clear, band_centers=band_centers,
-        hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius)
+        hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius, final_rect=final_rect)
     if h_enabled and bool(rg.get("enforce_donor_h_le_l0_half", True)) and not h_guard_after["passed"]:
         raise RuntimeError(
             "DONOR_H_GUARD_UNSATISFIED: receiver band h_max="
@@ -1467,6 +1507,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             "hotspots": hotspot_info.get("hotspots", []),
             "hotspot_guards": hotspot_guards_latest,
         },
+        "final_stage_band": fs_info,
         "branch": branch,
         "marked_eids_count": len(marked_final),
         "same_mesh_continuation": len(marked_final) == 0 and len(iterations) == 0,
