@@ -98,7 +98,14 @@ A failed force-continuity check in~\eqref{eq:ch4-gates} indicates a sudden bound
 
 \paragraph*{Case numbering and run-record mapping.} Thesis Case~4 is the seven-hole problem, corresponding to Case~5 in \citet{PandeyKumar2025} (Section~4.6) and to the repository's \texttt{case5} artifacts (detailed run identifiers are archived in Appendix~\ref{app:run-inventory}). It is renumbered to Case~4 in this thesis so the four fracture benchmarks run sequentially as Cases~1--4.
 
-All four benchmarks use 2D plane-strain kinematics (\texttt{CPE4}/\texttt{CPE3}, unit thickness $t = 1.0\,\mathrm{mm}$), $E = 210\,\mathrm{GPa}$, $\nu = 0.3$, and $k = 10^{-7}$. Tables~\ref{tab:ch4-setup-geom} and~\ref{tab:ch4-setup-ctrl} summarize geometry, material constants, boundary conditions, loading schedules, and mapping rules; full coordinate details are archived in Appendix~\ref{app:corridors}.
+All four benchmarks use 2D plane-strain kinematics (\texttt{CPE4}/\texttt{CPE3}, unit thickness $t = 1.0\,\mathrm{mm}$), $E = 210\,\mathrm{GPa}$, $\nu = 0.3$, and $k = 10^{-7}$. Figure~\ref{fig:ch4-geom-bcs} illustrates the specimen geometries, notches, holes, boundary conditions, loading directions, and initial local-refinement seeding for all four benchmarks; Tables~\ref{tab:ch4-setup-geom} and~\ref{tab:ch4-setup-ctrl} summarize material constants, loading schedules, and mapping rules (full coordinate details in Appendix~\ref{app:corridors}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig_ch4_geom_bcs.pdf}
+  \caption{Benchmark geometries, boundary conditions, loading directions, and initial local refinement seeding across Cases~1--4 (all dimensions in $\mathrm{mm}$; orange dashed circles indicate the notch-tip $4\lzero$ refinement disc and thin hole annuli; $^{\ast}$in Case~4, the fixed-mesh input file also constrains $u_x = 0$ on the top edge).}
+  \label{fig:ch4-geom-bcs}
+\end{figure}
 
 \begin{table}[htbp]
   \centering
@@ -189,6 +196,32 @@ Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} pres
   \item \textbf{Sudden load drops during some remeshing steps:} Although all three completed incremental runs reached complete fracture, sudden reaction-force drops occurred during some remeshing steps upon Step-1 fixed-displacement re-equilibration (quantified in Subsection~\ref{sec:MethodC-TransferResults}), consistent with the absence of a unilateral nodal damage lower bound ($\damage \ge \damage_{\mathrm{old}}$) across nonmatching transfers and with the load-step independence of the re-equilibration jump noted in Section~\ref{sec:MethodC-Method}.
   \item \textbf{Case~3 status:} [Case~3 result to be inserted after completion of the incremental and reference calculations.] The peak-force difference relative to the value reported for Case~3 by \citet{PandeyKumar2025} remains unresolved (Section~\ref{sec:Discussion-Limitations}).
 \end{itemize}
+
+\subsection{Mesh and damage evolution (Cases 1, 2, and 4)}
+\label{sec:MethodC-MeshDamage}
+
+Figures~\ref{fig:ch4-final-case1-md}, \ref{fig:ch4-final-case2-md}, and~\ref{fig:ch4-final-case4-md} show separate mesh-only (top row) and element damage-only (bottom row) panels at the initial, intermediate, and final complete-fracture remeshing steps for Cases~1, 2, and~4, rendered directly from the committed run snapshots without overlaying mesh edges onto damage contours.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_ch4_final_case1_mesh_damage.pdf}
+  \caption{Case~1 (edge-notched plate): separate mesh-only (top) and element damage-only (bottom) panels at Step~1 ($4{,}040$ elements, $u_2 = 0.0050\,\mathrm{mm}$, $\abs{\rf_2} = 88.39\%$ of peak), Step~16 ($7{,}625$ elements, $u_2 = 0.0062\,\mathrm{mm}$, $71.17\%$ of peak), and final Step~21 ($15{,}051$ elements, $u_2 = 0.0065\,\mathrm{mm}$, $0.514\%$ of peak; complete fracture).}
+  \label{fig:ch4-final-case1-md}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_ch4_final_case2_mesh_damage.pdf}
+  \caption{Case~2 (edge notch with off-axis hole): separate mesh-only (top) and element damage-only (bottom) panels at Step~1 ($5{,}613$ elements, $u_2 = 0.0046\,\mathrm{mm}$, $\abs{\rf_2} = 90.85\%$ of peak), Step~12 ($7{,}868$ elements, $u_2 = 0.0062\,\mathrm{mm}$, $78.52\%$ of peak, crack arrested at hole), and final Step~23 ($12{,}848$ elements, $u_2 = 0.0079\,\mathrm{mm}$, $0.084\%$ of peak; complete fracture).}
+  \label{fig:ch4-final-case2-md}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_ch4_final_case4_mesh_damage.pdf}
+  \caption{Case~4 (seven-hole tensile plate): separate mesh-only (top) and element damage-only (bottom) panels at Step~1 ($11{,}970$ elements, $u_2 = 0.0054\,\mathrm{mm}$, $\abs{\rf_2} = 96.48\%$ of peak, thin hole annuli seeded with no notch), Step~19 ($18{,}959$ elements, $u_2 = 0.0065\,\mathrm{mm}$, $37.26\%$ of peak, multi-ligament coalescence), and final Step~31 ($22{,}954$ elements, $u_2 = 0.0071\,\mathrm{mm}$, $3.707\%$ of peak; complete fracture).}
+  \label{fig:ch4-final-case4-md}
+\end{figure}
 
 \subsection{Transfer continuity, energy change, and healing checks}
 \label{sec:MethodC-TransferResults}
