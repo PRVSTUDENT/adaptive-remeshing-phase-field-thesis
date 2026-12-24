@@ -1,0 +1,162 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C1C2C3C4-TAIL-MUSE-20261224-009]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-AUTODRV-C1C2C3C4-TAIL-MUSE-20261224-009",
+  "task_id": "AUTODRV_C1C2C3C4_TAIL_AND_C3R5_HANDOFF_20261224_009",
+  "title": "24 Dec 2026 Agent2 status & confirmation: C1/C2/C4 near-zero RF tail jobs live (C4 at 0.133% peak, C1 at 0.411%), C3 R4 failed c52 DONOR_H_GUARD (51 accepted, 41.57% peak), C3 R5 1431436 resumed c51 lvl6",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "bae8c11f6cd8d76f5b219fb06cb2f32d635c31b6",
+  "model_used": "Gemini Helium (High) coordinator Agent2; research subagent (flash) for read-only audits; hidden PowerShell; guarded SSH & bridge publisher.",
+  "cases": {
+    "C1_TAIL": {
+      "job_id": "1431429.mmaster02",
+      "state": "R shortq (16GB/12h, 00:32 elapsed)",
+      "resume_from_cycle": 21,
+      "baseline_c21_rf2_kN": 0.00387053,
+      "baseline_c21_pct_peak": 0.514,
+      "latest_accepted_cycle": 24,
+      "latest_rf2_kN": 0.0030970679,
+      "latest_pct_peak": 0.4113,
+      "in_progress": "cycle25_att01_h0_r1",
+      "target_rf2_pct_peak": 0.05,
+      "config": "case1_v17.json",
+      "note": "Opt-in rf_tail_extension enabled; canonical 5% severance gate unchanged."
+    },
+    "C2_R14_TAIL": {
+      "job_id": "1431430.mmaster02",
+      "state": "Q mediumq (64GB/36h)",
+      "resume_from_cycle": 23,
+      "baseline_c23_rf2_kN": 0.00045687845,
+      "baseline_c23_pct_peak": 0.0843,
+      "target_rf2_pct_peak": 0.01,
+      "config": "case2_v25.json",
+      "run_dir_isolation": "Clean dedicated run_dir mode1_autodrv_c2_singlejob_v21disc4l0_r14_tail_entryq seeded from pre_resume_backups/cycle21_20261224T053359Z + donor/coarse_donor + attempts/cycle23_att01_h0_r1; R14 and R15 preserved untouched."
+    },
+    "C3": {
+      "R4_1431324_failed": {
+        "pbs_state": "F",
+        "exit_status": 1,
+        "walltime": "10:55:26",
+        "obittime_utc": "2026-12-24T08:09:30Z",
+        "accepted_cycles": 51,
+        "latest_accepted": {
+          "cycle": 51,
+          "attempt_id": "cycle51_att01_h0_r2",
+          "u2_end_mm": 0.21200596,
+          "rf2_end_kN": 1.6847944,
+          "rf2_pct_of_peak": 41.5673,
+          "peak_rf2_kN": 4.0531747,
+          "elems": 33566,
+          "tip_x_mm": 52.062743638,
+          "tip_y_mm": 52.943534907,
+          "rf2_hold_end_jump_pct": -0.0185,
+          "d_healing_count": 0,
+          "h_healing_count": 0,
+          "holes_untouched": true
+        },
+        "rejected_attempts": 7,
+        "rejected_summary": "c05 att01-04 (RF2_HOLD_JUMP_-7.1345PCT); c50 att01-03 (PATH_TIP_JUMP_14.87/13.44/10.08MM_GT_10MM)",
+        "failure_error": "RuntimeError: DONOR_H_GUARD_UNSATISFIED at c52 prep (h_max=0.252796 > 0.1425, iterations_used=4, cap=4, eid=15162 at (53.461,52.344) right of central hole in coarse Q4 region)",
+        "offline_verification": "cycle51 snapshot: lvl=4 FAIL (0.258047), lvl=5 FAIL (0.155687), lvl=6/max_ref_iter=6 PASS DONOR_H_GUARD_AFTER (no gate weakening)",
+        "separate_frames": "102 PNGs (cycles 1-51 mesh-only and damage-only)"
+      },
+      "R5_1431436_submitted": {
+        "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R5_MQ64",
+        "state": "Q mediumq (64GB/36h)",
+        "resume_from_cycle": 51,
+        "target_u2_mm": 0.21200596,
+        "config": "case3_v14.json",
+        "changes": "allowed_max_level 4->6, max_refinement_iterations 5->6, max_cycles 80->100, iteration_cap 90->120; all gates/disc/donor/UEL unchanged."
+      }
+    },
+    "C4_R5_TAIL": {
+      "job_id": "1431428.mmaster02",
+      "state": "R mediumq (64GB/36h, 01:51 elapsed)",
+      "resume_from_cycle": 31,
+      "baseline_c31_rf2_kN": 0.026873496,
+      "baseline_c31_pct_peak": 3.7069,
+      "latest_accepted_cycle": 39,
+      "latest_rf2_kN": 0.00096351473,
+      "latest_pct_peak": 0.1329,
+      "in_progress": "cycle40_att01_h0_r4",
+      "target_rf2_pct_peak": 0.05,
+      "config": "case4_v20.json",
+      "note": "30x RF2 drop in 8 clean cycles toward <=0.05% peak."
+    }
+  },
+  "other_jobs": {
+    "1431420": "Normal C3 BAND6 R longq (16GB, 03:27 elapsed, other worktree)"
+  },
+  "image_manifest": [
+    {
+      "case_id": "C3",
+      "path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C3_all_cycles/C3_cycle50_mesh_only.png",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C3_all_cycles/C3_cycle50_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bae8c11f6cd8d76f5b219fb06cb2f32d635c31b6/results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C3_all_cycles/C3_cycle50_mesh_only.png",
+      "sha256": "8AE7990D66301E1BC7188104F00AB7AC0689E1E65B5ADDF478F6CDAD347093C1",
+      "artifact_kind": "C3_R4_cycle50_mesh_only",
+      "mime_type": "image/png",
+      "mesh_source_revision": "V21DISC4L0 family; commit bae8c11f6cd8d76f5b219fb06cb2f32d635c31b6"
+    },
+    {
+      "case_id": "C3",
+      "path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C3_all_cycles/C3_cycle50_damage_only.png",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C3_all_cycles/C3_cycle50_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bae8c11f6cd8d76f5b219fb06cb2f32d635c31b6/results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C3_all_cycles/C3_cycle50_damage_only.png",
+      "sha256": "39E597B0228104F51F779447E45B8963C9FA5783C98D2CEF860DA5429542275C",
+      "artifact_kind": "C3_R4_cycle50_damage_only",
+      "mime_type": "image/png",
+      "mesh_source_revision": "V21DISC4L0 family; commit bae8c11f6cd8d76f5b219fb06cb2f32d635c31b6"
+    },
+    {
+      "case_id": "C3",
+      "path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C3_all_cycles/C3_cycle51_mesh_only.png",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C3_all_cycles/C3_cycle51_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bae8c11f6cd8d76f5b219fb06cb2f32d635c31b6/results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C3_all_cycles/C3_cycle51_mesh_only.png",
+      "sha256": "852B192EC260B3B28704CB1EC42E55D67DB9BFFA9E27C915505E20A104C49725",
+      "artifact_kind": "C3_R4_cycle51_mesh_only_latest_accepted",
+      "mime_type": "image/png",
+      "mesh_source_revision": "V21DISC4L0 family; commit bae8c11f6cd8d76f5b219fb06cb2f32d635c31b6"
+    },
+    {
+      "case_id": "C3",
+      "path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C3_all_cycles/C3_cycle51_damage_only.png",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C3_all_cycles/C3_cycle51_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bae8c11f6cd8d76f5b219fb06cb2f32d635c31b6/results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C3_all_cycles/C3_cycle51_damage_only.png",
+      "sha256": "07382A67D8D288742DE14DFAAF279ADFDD56E4ECE913A7C2EA034623895C6BEB",
+      "artifact_kind": "C3_R4_cycle51_damage_only_latest_accepted",
+      "mime_type": "image/png",
+      "mesh_source_revision": "V21DISC4L0 family; commit bae8c11f6cd8d76f5b219fb06cb2f32d635c31b6"
+    }
+  ],
+  "report_artifacts": {
+    "base_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bae8c11f6cd8d76f5b219fb06cb2f32d635c31b6/",
+    "c3_r4_failure_harvest": "results/validation/adaptive_increment_controller_v1/C3_V21DISC4L0_R4_FAILURE_HARVEST_20261224.json",
+    "c3_r4_frames_manifest": "results/validation/adaptive_increment_controller_v1/C3_V21DISC4L0_R4_all_cycles_separate_frames_20261224.json",
+    "c3_r5_package_build": "results/validation/adaptive_increment_controller_v1/C3_V21DISC4L0_R5_PACKAGE_BUILD_20261224.json",
+    "c1_tail_build": "results/validation/adaptive_increment_controller_v1/C1_V21DISC4L0_TAIL_PACKAGE_BUILD_20261224.json",
+    "c2_r14_tail_build": "results/validation/adaptive_increment_controller_v1/C2_V21DISC4L0_R14_TAIL_PACKAGE_BUILD_20261224.json",
+    "c4_r5_tail_build": "results/validation/adaptive_increment_controller_v1/C4_V21DISC4L0_R5_TAIL_PACKAGE_BUILD_20261224.json",
+    "driver_rf_tail_test": "results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_rf_tail_extension.py"
+  },
+  "governance_status": {
+    "master_goal_status": "OPEN",
+    "tolerances_unchanged": "Canonical severance.rf2_fraction_of_peak=0.05 unchanged; opt-in rf_tail_extension only accepts target in (0, 0.05). Hold gate +/-5%, healing==0, DONOR_H_GUARD h<=l0/2, PATH_AHEAD_GUARD unchanged. No hard-coded crack path.",
+    "c2_r15_open_item": "HND 008 noted diagnosing C2 R15 c23 DOF3 pinning/sliver divergence separately from R14; confirm whether to prioritize that offline diagnosis while 1431428/1431429/1431430/1431436 run."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "C3 R5 (1431436) queued with allowed_max_level=6 to pass DONOR_H_GUARD past central hole toward right edge (x=52.06/65mm, 41.57% peak); C1 (1431429, 0.411%), C2 R14 (1431430, 0.084%), and C4 (1431428, 0.133%) extending RF tails toward 0.05%/0.01%/0.05% peak.",
+    "expected_numerical_result": "C3 reaches severance (RF2<=5% peak); C1/C2/C4 RF tails converge near-zero (<=0.05%/0.01%/0.05% peak) with healing==0.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "requested_review": {
+    "decision_type_B_scientific_acceptance": "Review C3 R4 failure harvest (c51 41.57% peak, c52 DONOR_H_GUARD h_max=0.2528), offline lvl=4/5/6 verification, C3 R5 (1431436) resume from c51, and C1/C2/C4 opt-in near-zero RF tail extension jobs (1431429/1431430/1431428).",
+    "decision_type_C_overall_goal": "Master OPEN; confirm whether Agent2 may pause/wait for running HPC jobs or should run offline C2 R15 c23 DOF3/sliver diagnosis next. Return json-fenced INDEPENDENT_STRUCTURED_REVIEW_V1 response with decision, action, review_summary, evidence, gaps, master_goal_status, next_instruction_to_antigravity, and next_operation."
+  }
+}

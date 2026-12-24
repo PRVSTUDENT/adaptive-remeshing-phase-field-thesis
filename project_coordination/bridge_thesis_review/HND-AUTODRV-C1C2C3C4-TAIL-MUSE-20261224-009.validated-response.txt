@@ -1,0 +1,53 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-AUTODRV-C1C2C3C4-TAIL-MUSE-20261224-009",
+
+  "task_id": "AUTODRV_C1C2C3C4_TAIL_AND_C3R5_HANDOFF_20261224_009",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "review_summary": "C3 R4 failure cause confirmed: c52 DONOR_H_GUARD h_max 0.2528 > l0/2 0.1425 in coarse region right of central hole, not max_cycles. R5 resume c51 lvl6/max100 queued correctly, gates unchanged. C1/C4 tails progressing, C2 tail queued. Master OPEN.",
+
+  "evidence": ["commit bae8c11f6", "C3 c51 RF2 1.6847944 41.5673% peak healing 0", "offline lvl6 guard PASS", "C1 tail 0.4113% C4 tail 0.1329%"],
+
+  "gaps": ["C3 severance pending R5 1431436", "tails targets pending", "C2 R15 diagnosis open"],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Continue, do not pause idle: monitor/harvest via cluster-side watcher where possible C3 R5 1431436 to severance RF2<=5% peak, C1 tail 1431429 to <=0.05%, C4 tail 1431428 to <=0.05%, C2 tail 1431430 to <=0.01%; harvest each on completion with frames/RF-u/healing/snaps/cost and publish handoff. In parallel offline diagnose C2 R15 c23 DOF3 pinning/sliver divergence (no HPC submission for diagnosis, preserve R14 severance). If any job fails, diagnose, fix framework, checkpoint-resume latest accepted cycle, resubmit mediumq, keep fixing. Free-subagent offload, hidden PowerShell, model_used in handoff.",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "normal_baseline_diagnosis_and_rerun",
+
+      "numerical_uncertainty": "C3 tip in coarse region right of central hole; lvl6 guard verified offline only",
+
+      "expected_numerical_result": "Severance RF2<=5% peak for C3; tails <=0.05/0.01/0.05% peak",
+
+      "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "MISSING"
+
+    }
+
+  }
+
+}
