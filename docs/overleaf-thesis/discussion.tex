@@ -76,3 +76,33 @@ Four sequential steps address these limitations directly:
   \item \emph{Transfer robustness and complete logging:} Archive Step-1 equilibrium fields and energy logs across every remeshing step \citep{Peric1996}, evaluate reconstructed $\uvec$ against previous-mesh displacements, correct triangle-history indexing in the orchestrator, and enforce unilateral nodal damage lower bounds ($\damage \ge \damage_{\mathrm{old}}$) across remeshing steps to prevent wake relaxation and sudden re-equilibration load drops.
   \item \emph{Subroutine consolidation and error-indicator coupling:} Refactor the duplicated quadrilateral (\texttt{JTYPE=1/2}) and triangular (\texttt{JTYPE=3/4}) AT2 code in \texttt{f42\_mixed\_uel.for} into a single shared constitutive routine, and couple verified error indicators directly into adaptive sizing without preset geometric bands.
 \end{enumerate}
+
+Table~\ref{tab:ch5-limitations-futurework} links each open limitation directly to its corresponding \textbf{MISSING} or \textbf{PENDING} entry in the verification matrix (Table~\ref{tab:ch4-verification-matrix}) and the concrete follow-up action needed to close it.
+
+\begin{table}[htbp]
+  \centering
+  \captionabove[Limitations and future-work actions linked to open verification items]{Mapping of principal limitations to open verification-matrix items (Table~\ref{tab:ch4-verification-matrix}) and corresponding future-work actions.}
+  \label{tab:ch5-limitations-futurework}
+  \begingroup
+  \setlength{\tabcolsep}{3.2pt}
+  \renewcommand{\arraystretch}{1.18}
+  \scriptsize
+  \begin{tabular}{|p{3.2cm}|p{2.9cm}|p{2.5cm}|p{4.8cm}|}
+    \hline
+    \textbf{Limitation} & \textbf{Verification Matrix Link} & \textbf{Current Status} & \textbf{Concrete Future-Work Action} \tabularnewline
+    \hline
+    Initial notch-tip resolution sensitivity (Case~1 at $-5.1\%$) & Equal-initial-mesh control study & \textbf{MISSING} & Compare coarse vs.\ fine initial tip meshes with identical transfer settings to isolate initial discretization error from transfer error. \tabularnewline
+    \hline
+    Absence of formal mesh-convergence proof & Formal nested $h$-convergence study & \textbf{MISSING} & Execute nested $\hrefine/\lzero \to 0$ refinement sequences at fixed $\lzero$ on at least one single-path and one multi-hole benchmark. \tabularnewline
+    \hline
+    Sudden load drops and wake damage relaxation & Full-field Step-1 $\uvec$ equivalence & \textbf{MISSING} & Archive complete Step-1 displacement/energy fields \citep{Peric1996}, fix triangle-history indexing, and enforce unilateral $\damage \ge \damage_{\mathrm{old}}$ bounds across remeshing steps. \tabularnewline
+    \hline
+    Sixfold Case~3 force discrepancy vs.\ \citet{PandeyKumar2025} & Case~3 spectral-split vs.\ hybrid \texttt{UEL} ablation & \textbf{MISSING} & Verify thickness, stress state, and notch geometry; run identical-mesh comparisons against \citet{Miehe2010b} and \citet{Amor2009} splits. \tabularnewline
+    \hline
+    Incomplete Case~3 benchmark suite & Final Case~3 complete fracture & \textbf{PENDING} & Complete incremental and fixed-mesh reference runs to $\abs{\rf_2} \le 5\%$ peak; replace placeholder text and add RF--$u$ and mesh/damage figures. \tabularnewline
+    \hline
+    Geometry-/damage-guided sizing and duplicated \texttt{UEL} paths & --- (architectural scope, not a missing check) & Open scope & Consolidate \texttt{JTYPE=1/2} and \texttt{3/4} AT2 routines in \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for} and couple verified error indicators into adaptive mesh sizing. \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}

@@ -148,6 +148,38 @@ Three technical distinctions separate \texttt{MISESERI}-based single pre-refinem
   \item \textbf{Single pre-refinement anticipation versus incremental path following:} Single pre-refinement relies on a single coarse-mesh solve to anticipate the entire crack zone. When a crack curves, arrests at a void, re-nucleates across a secondary ligament, or experiences snap-back (as in Case~3, Section~\ref{sec:MethodA-Validation}), the initial coarse-mesh stress/damage field can miss the post-arrest trajectory or force wide over-refinement. Incremental adaptive remeshing \citep{Heister2015,Hirshikesh2019,FreddiMingazzi2022} resolves this by advancing load in remeshing steps and adapting the refined band around the evolving crack tip—at the cost of introducing nonmatching state transfer \citep{Peric1996} and re-equilibration challenges (Chapter~\ref{ch:MethodC}).
 \end{enumerate}
 
+Table~\ref{tab:ch2-strategy-comparison} summarizes these methodological differences side by side across fixed fine meshes, single pre-refinement, the external incremental procedure developed in this thesis, and adaptive phase-field discretizations reported in the literature.
+
+\begin{table}[htbp]
+  \centering
+  \captionabove[Comparison of mesh-refinement strategies for phase-field fracture]{Comparison of mesh-refinement strategies for brittle phase-field fracture simulations (based only on cited literature and the Abaqus \texttt{UEL} setup evaluated in this thesis).}
+  \label{tab:ch2-strategy-comparison}
+  \begingroup
+  \setlength{\tabcolsep}{3.2pt}
+  \renewcommand{\arraystretch}{1.18}
+  \scriptsize
+  \begin{tabular}{|p{2.35cm}|p{2.75cm}|p{3.0cm}|p{3.1cm}|p{2.55cm}|}
+    \hline
+    \textbf{Criterion} & \textbf{Fixed Fine Mesh} & \textbf{Single Pre-Refinement} \citep{PandeyKumar2025} & \textbf{Incremental Remeshing} (Ch.~\ref{ch:MethodC}) & \textbf{In-Code Adaptive Literature} \citep{Heister2015,Hirshikesh2019,FreddiMingazzi2022} \tabularnewline
+    \hline
+    When refinement is decided & Before the analysis starts (static) & Once, after one coarse pre-analysis & Repeatedly at accepted load steps as damage advances & Dynamically inside the solver loop at each step \tabularnewline
+    \hline
+    Crack-path knowledge needed & High (must cover entire possible crack zone) & Derived from initial coarse-mesh elastic stress/damage & Local tip and active damage only; no full path preset & None beyond local error or phase-field threshold \tabularnewline
+    \hline
+    State transfer across meshes & No & No (restarted from zero load) & Yes ($\damage$, $\bar{\damage}$, $\hist$ mapped; $\uvec$ re-equilibrated) & Yes (native projection or hierarchical transfer) \tabularnewline
+    \hline
+    Main error source & Bulk discretization error if band too narrow & Mispredicted post-initiation path; static coarseness & State-transfer jumps, wake relaxation, initial tip size & Error-indicator lag and projection error \tabularnewline
+    \hline
+    Primary cost driver & Large constant element count across full load history & One coarse pass plus large static post-refinement solve & Repeated remesh/transfer overhead and Step-1 re-equilibration & Solver-internal refinement and linear-system rebuilds \tabularnewline
+    \hline
+    Deflection, arrest, re-nucleation & Captured only where pre-refined finely & Limited if trajectory leaves initial elastic zone & Adapted step by step (path-ahead and multi-hotspot refinement) & Handled naturally by local refinement criteria \tabularnewline
+    \hline
+    Abaqus \texttt{UEL} setup tested here & Standard \texttt{UEL} run (baseline reference) & Independent Python/CAE script around \texttt{UEL} & External Python/CAE loop with \texttt{*INITIAL CONDITIONS} & Typically custom FEM codes (not native Abaqus \texttt{UEL}) \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
 \section{Adaptive remeshing in Abaqus}
 \label{sec:AdaptiveRemeshingAbaqus}
 
