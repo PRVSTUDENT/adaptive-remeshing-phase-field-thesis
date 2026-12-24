@@ -41,32 +41,10 @@ Crack-core locally refined region sizing adopts the practical phase-field guidel
 \end{itemize}
 The nominal $\eta_R = 5\%$ error target scales global grading across $[h_{\min}, h_{\max}]$ (paired with per-case targets of $1.85\%$, $2.3\%$, $3.0\%$, and $5.68\%$ in the benchmark configurations); it does \emph{not} set the physical crack-core element size, which is guided independently by $\hrefine < \lzero/2$. Table~\ref{tab:ch3-meshes} reports the actual element fractions $h \le \lzero/2$ verified on each generated mesh.
 
-\section{Worked example: Case 2 (plate with crack and hole)}
-\label{sec:MethodA-Case2Example}
+\section{Benchmark geometries and boundary conditions}
+\label{sec:MethodA-Benchmarks}
 
-To illustrate every step of single pre-refinement concretely before summarizing all four benchmarks, this section walks sequentially through Case~2 (plate with crack and hole, $1.0 \times 1.0\,\mathrm{mm}$, notch $a_0 = 0.50\,\mathrm{mm}$ at $y = 0.50\,\mathrm{mm}$, hole center $(0.65, 0.65)\,\mathrm{mm}$, $R = 0.10\,\mathrm{mm}$, $\lzero = 0.0075\,\mathrm{mm}$), pairing each stage directly with its own separate mesh-only or field-only plot on identical $[0,1]\times[0,1]\,\mathrm{mm}$ axes.
-
-\paragraph{Step 1: Initial coarse mesh.}
-The workflow begins with a coarse plane-strain discretization (\texttt{Job-1}, Figure~\ref{fig:ch3-c2-s1}) containing $2{,}906$ elements ($2{,}832$ \texttt{CPE4} quads, $74$ \texttt{CPE3} triangles) and $3{,}010$ nodes. Characteristic element sizes span $h_{\min} = 0.00731\,\mathrm{mm}$ to $h_{\max} = 0.02503\,\mathrm{mm}$ (median $h_{\mathrm{med}} = 0.01846\,\mathrm{mm}$). Crucially, \textbf{$0.00\%$ of elements satisfy $h \le \lzero/2 = 0.00375\,\mathrm{mm}$}, so the initial mesh cannot resolve the regularized crack profile accurately without refinement.
-
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=0.58\textwidth]{figures/fig_ch3_c2_s1_coarse_mesh.pdf}
-  \caption[Case~2 single pre-refinement Step~1: initial coarse mesh]{Step~1 --- Initial coarse mesh for Case~2 ($2{,}906$ elements, $2{,}832$ quads and $74$ triangles, $h_{\mathrm{med}}=0.0185\,\mathrm{mm}$, $0\%$ at $h\le\lzero/2$). Mesh only.}
-  \label{fig:ch3-c2-s1}
-\end{figure}
-
-\paragraph{Step 2: Coarse simulation and field extraction.}
-\texttt{Job-1} applies the prescribed vertical displacement on the coarse mesh, saving $389$ frames up to $u_2 = 0.00959\,\mathrm{mm}$ (coarse peak $0.7310\,\mathrm{kN}$ at $u_2 = 0.00729\,\mathrm{mm}$, last saved reaction $\abs{\rf_2} = 0.2164\,\mathrm{kN}$ or $29.6\%$ of the coarse peak). From the completed coarse output database, the driver extracts element phase-field damage $\damage$, Gauss-point history variable $\hist$ (shown in Figure~\ref{fig:ch3-c2-s2}, peaking at $\hist_{\max} = 95.09$), and the native Abaqus recovered-stress indicator \texttt{MISESERI}. On this companion extract, \texttt{MISESERI} is identically zero everywhere, whereas damage reaches $d_{\max} = 0.9976 \ge d_{\mathrm{core}} = 0.50$.
-
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=0.62\textwidth]{figures/fig_ch3_c2_s2_coarse_h_field.pdf}
-  \caption[Case~2 single pre-refinement Step~2: extracted coarse history field]{Step~2 --- Extracted coarse history field $\log_{10}(1+\hist)$ at $u_2 = 0.00959\,\mathrm{mm}$ ($\hist_{\max}=95.09$; native \texttt{MISESERI} $=0$ everywhere). Field only, aligned axes.}
-  \label{fig:ch3-c2-s2}
-\end{figure}
-
-Figure~\ref{fig:ch3-geom-bcs} and Table~\ref{tab:ch3-setup-ctrl} show the geometry, notches, holes, fixed edges, loaded edges ($u_2$ direction), and boundary conditions for all four benchmarks (repeated in Chapter~\ref{ch:MethodC}, Figure~\ref{fig:ch4-geom-bcs} and Table~\ref{tab:ch4-setup-ctrl}, so each chapter is self-contained).
+Before walking through the Case~2 worked example and presenting all four benchmark comparisons, Figure~\ref{fig:ch3-geom-bcs} and Table~\ref{tab:ch3-setup-ctrl} summarize the geometries, notches, holes, fixed edges, loaded edges ($u_2$ direction), material parameters, and boundary conditions across Cases~1--4 (repeated in Chapter~\ref{ch:MethodC}, Figure~\ref{fig:ch4-geom-bcs} and Tables~\ref{tab:ch4-setup-geom}--\ref{tab:ch4-setup-ctrl}, so each chapter is self-contained).
 
 \begin{figure}[!ht]
   \centering
@@ -96,6 +74,41 @@ Figure~\ref{fig:ch3-geom-bcs} and Table~\ref{tab:ch3-setup-ctrl} show the geomet
 \end{table}
 \clearpage
 
+\section{Worked example: Case 2 (plate with crack and hole)}
+\label{sec:MethodA-Case2Example}
+
+To illustrate every step of single pre-refinement concretely before summarizing all four benchmarks, this section walks sequentially through Case~2 (plate with crack and hole, $1.0 \times 1.0\,\mathrm{mm}$, notch $a_0 = 0.50\,\mathrm{mm}$ at $y = 0.50\,\mathrm{mm}$, hole center $(0.65, 0.65)\,\mathrm{mm}$, $R = 0.10\,\mathrm{mm}$, $\lzero = 0.0075\,\mathrm{mm}$), pairing each stage directly with its own separate mesh-only or field-only plot on identical $[0,1]\times[0,1]\,\mathrm{mm}$ axes.
+
+\paragraph{Step 1: Initial coarse mesh.}
+The workflow begins with a coarse plane-strain discretization (\texttt{Job-1}, Figure~\ref{fig:ch3-c2-s1}) containing $2{,}906$ elements ($2{,}832$ \texttt{CPE4} quads, $74$ \texttt{CPE3} triangles) and $3{,}010$ nodes. Characteristic element sizes span $h_{\min} = 0.00731\,\mathrm{mm}$ to $h_{\max} = 0.02503\,\mathrm{mm}$ (median $h_{\mathrm{med}} = 0.01846\,\mathrm{mm}$). Crucially, \textbf{$0.00\%$ of elements satisfy $h \le \lzero/2 = 0.00375\,\mathrm{mm}$}, so the initial mesh cannot resolve the regularized crack profile accurately without refinement.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.58\textwidth]{figures/fig_ch3_c2_s1_coarse_mesh.pdf}
+  \caption[Case~2 single pre-refinement Step~1: initial coarse mesh]{Step~1 --- Initial coarse mesh for Case~2 ($2{,}906$ elements, $2{,}832$ quads and $74$ triangles, $h_{\mathrm{med}}=0.0185\,\mathrm{mm}$, $0\%$ at $h\le\lzero/2$). Mesh only.}
+  \label{fig:ch3-c2-s1}
+\end{figure}
+
+\paragraph{Step 2: Coarse simulation and field extraction.}
+\texttt{Job-1} applies the prescribed vertical displacement on the coarse mesh, saving $389$ frames up to $u_2 = 0.00959\,\mathrm{mm}$ (coarse peak $0.7310\,\mathrm{kN}$ at $u_2 = 0.00729\,\mathrm{mm}$, last saved reaction $\abs{\rf_2} = 0.2164\,\mathrm{kN}$ or $29.6\%$ of the coarse peak). From the completed coarse output database, the driver extracts element phase-field damage $\damage$, Gauss-point history variable $\hist$ (shown in Figure~\ref{fig:ch3-c2-s2}, peaking at $\hist_{\max} = 95.09$), and the native Abaqus recovered-stress indicator \texttt{MISESERI}. On this companion extract, \texttt{MISESERI} is identically zero everywhere, whereas damage reaches $d_{\max} = 0.9976 \ge d_{\mathrm{core}} = 0.50$.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.62\textwidth]{figures/fig_ch3_c2_s2_coarse_h_field.pdf}
+  \caption[Case~2 single pre-refinement Step~2: extracted coarse history field]{Step~2 --- Extracted coarse history field $\log_{10}(1+\hist)$ at $u_2 = 0.00959\,\mathrm{mm}$ ($\hist_{\max}=95.09$; native \texttt{MISESERI} $=0$ everywhere). Field only, aligned axes.}
+  \label{fig:ch3-c2-s2}
+\end{figure}
+
+Figure~\ref{fig:ch3-c2-geom} isolates the Case~2 geometry, notch, off-axis hole, fixed bottom edge, and upward-loaded top edge ($u_2$) referenced throughout Steps~1--7 below.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.60\textwidth]{figures/fig_ch3_c2_geom_bc.pdf}
+  \caption[Case~2 geometry and boundary conditions]{Case~2 (plate with crack and hole): $1.0\times 1.0\,\mathrm{mm}$ domain, notch $a_0=0.50\,\mathrm{mm}$, hole center $(0.65,0.65)\,\mathrm{mm}$ ($R=0.10\,\mathrm{mm}$), fixed bottom edge (blue), and loaded top edge pulled upward along $u_2$ (red).}
+  \label{fig:ch3-c2-geom}
+\end{figure}
+\clearpage
+
 \paragraph{Step 3: Damage contour at the trigger snapshot.}
 Figure~\ref{fig:ch3-c2-s3} displays the extracted coarse element damage field used to trigger refinement. \textbf{This image is a trigger snapshot taken at $u_2 = 0.00959\,\mathrm{mm}$ ($29.6\%$ of coarse peak), not final fracture.} Even on the coarse mesh, two distinct fracture features are already visible: (i)~a primary curved crack advancing from the notch tip $(0.50, 0.50)\,\mathrm{mm}$ toward the lower-left rim of the off-axis hole, and (ii)~early damage developing across the right ligament between the hole and the right edge of the plate ($57$ elements at $\damage \ge 0.5$, $20$ at $\damage \ge 0.9$, $169$ at $\damage \ge 0.1$).
 
@@ -121,8 +134,8 @@ Applying that target-size field via Abaqus/CAE \texttt{RemeshingRule} yields the
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.58\textwidth]{figures/fig_ch3_c2_s5_refined_mesh.pdf}
-  \caption[Case~2 single pre-refinement Step~5: refined mesh]{Step~5 --- Generated single pre-refinement mesh for Case~2 ($17{,}280$ elements, $97.25\%$ quads, $18.99\%$ at $h\le\lzero/2$, max AR $= 2.646$). Mesh only, aligned axes.}
+  \includegraphics[width=0.66\textwidth]{figures/fig_ch3_c2_s5_refined_mesh.pdf}
+  \caption[Case~2 single pre-refinement Step~5: refined mesh with zoom inset]{Step~5 --- Generated single pre-refinement mesh for Case~2 ($17{,}280$ elements, $97.25\%$ quads, $18.99\%$ at $h\le\lzero/2$, max AR $= 2.646$). Shading distinguishes refined core ($h\le\lzero/2$), transition band, and coarse background; red inset zooms into the curved crack-to-hole path.}
   \label{fig:ch3-c2-s5}
 \end{figure}
 
@@ -190,7 +203,7 @@ The four single pre-refinement meshes ran in Abaqus/Standard~2023 as single-rank
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ch3_f1859_rf_curves.pdf}
-  \caption[Single pre-refinement vs.\ highly refined fixed meshes (Cases~1--4)]{Full load--displacement comparison ($\abs{\rf_2}$ vs.\ $u_2$, normal aspect, axes fitted to data range) between single pre-refinement (red) and our highly refined fixed-mesh simulations (blue) across Cases~1--4. Case~3 is marked pending (single pre-refinement stalled at peak onset; fixed-mesh reference run in progress). $^{\ast}$Case~2 fixed-mesh run was watchdog-truncated at $0.431\%$ peak after satisfying complete fracture.}
+  \caption[Single pre-refinement vs.\ highly refined fixed meshes (Cases~1--4)]{Full load--displacement comparison ($\abs{\rf_2}$ vs.\ $u_2$, normal aspect, axes fitted to data range) between single pre-refinement (red) and our highly refined fixed-mesh simulations (blue) across Cases~1--4. Panel~(c) plots the stalled Case~3 single pre-refinement curve ($45{,}009$ elements, peak $4.326\,\mathrm{kN}$, $0.33\%$ drop) with only the highly refined fixed-mesh \texttt{BAND8} reference marked pending. $^{\ast}$Case~2 fixed-mesh run was watchdog-truncated at $0.431\%$ peak after satisfying complete fracture.}
   \label{fig:ch3-rf}
 \end{figure}
 
