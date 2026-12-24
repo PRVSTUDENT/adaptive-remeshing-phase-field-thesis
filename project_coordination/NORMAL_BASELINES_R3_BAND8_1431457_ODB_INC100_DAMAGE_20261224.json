@@ -1,0 +1,32 @@
+{
+  "stage": "BAND8_RUNNING_ODB_SNAPSHOT_LATEST_DAMAGE_FRAME",
+  "job": {"pbs": "1431457.mmaster02", "job_name": "PK_NORM_R3_CASE3_BAND8_EQ", "queue": "longq", "state_at_extraction": "R", "walltime_at_snapshot": "04:22:39"},
+  "odb_snapshot": {
+    "source": "attempt PK_NORM_R3_CASE3_BAND8_EQ.odb (3,698,327,552 bytes) copied to run dir snapshot_1431457_odb/odb_snapshot.odb while job running; job undisturbed",
+    "step": "Step-2", "frames_in_step": 2, "last_frame_description": "Increment 100: Step Time = 0.1000",
+    "frame_increment": 100, "step_time": 0.1
+  },
+  "state_at_frame": {
+    "increment": 100,
+    "step_time": 0.1,
+    "u2_mm": 0.0750606,
+    "rf2_kn": 4.7562274,
+    "rf2_pct_of_band6_peak_6.1711_kn": 77.07,
+    "note": "Live dat at snapshot time had advanced to inc 122 (u2 0.0787988, RF2 4.3017 kN = 69.7% of BAND6 peak); the ODB only writes frames at FREQ=100, so inc 100 is the latest stored damage contour."
+  },
+  "damage": {
+    "field": "SDV1 (phase-field d, UEL STATEV(1)); SDV14 identical; SDV1 min 2.26e-9 max 1.0 mean 0.01375",
+    "thresholds": {"elements_gt_0.5": 336, "elements_gt_0.9": 108},
+    "gt_0.5_centroid_extent_mm": {"x": [10.02, 14.84], "y": [69.15, 70.38]},
+    "gt_0.9_centroid_extent_mm": {"x": [10.04, 14.14], "y": [69.56, 70.10]},
+    "crack_path_vs_central_hole": "Damage originates at the notch tip (notch slot ends at x~10 mm, y~70 mm) and grows rightward as a straight zone to x~14.8 mm at y~70 mm. The central hole spans approximately x~28-44 mm and y~40-67 mm, so the damage zone is still ~13-15 mm short of the hole boundary and has NOT reached or connected to the central hole at increment 100.",
+    "not_severed": true
+  },
+  "figures": {
+    "mesh_only": "figures/normal_baseline_r3/case3_band8_odb_mesh_only_20261224.png",
+    "damage_only": "figures/normal_baseline_r3/case3_band8_odb_damage_only_inc100_20261224.png"
+  },
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}
