@@ -1,0 +1,33 @@
+\chapter*{Nomenclature}
+\addcontentsline{toc}{chapter}{Nomenclature}
+
+\section*{Symbols}
+\begin{tabular}{@{}p{2.6cm}p{12.2cm}@{}}
+  $\lzero$ & Phase-field regularization length scale ($\mathrm{mm}$) \\
+  $\damage$ & Scalar phase-field damage variable ($\damage = 0$: intact; $\damage = 1$: fully fractured) \\
+  $\bar{\damage}$ & Element-averaged phase-field damage used for stiffness degradation \\
+  $\hist$ & Local Gauss-point crack-driving history variable ($\mathrm{MPa}$ or $\mathrm{kN/mm}^2$) \\
+  $\rf_2$ & Vertical reaction force recorded at the loading reference node ($\mathrm{kN}$) \\
+  $u_2$ & Prescribed vertical boundary displacement at the loading reference node ($\mathrm{mm}$) \\
+  $E, \nu$ & Young's modulus ($\mathrm{GPa}$) and Poisson's ratio \\
+  $\Gc$ & Critical energy release rate / fracture toughness ($\mathrm{kN/mm}$) \\
+  $k$ & Residual stiffness parameter in the degradation function ($k = 10^{-7}$) \\
+  $g(\damage)$ & Quadratic degradation function, $(1 - \damage)^2 + k$ \\
+  $\hrefine, \hback$ & Target refined element size and coarse background element size ($\mathrm{mm}$) \\
+  $\uvec$ & Displacement vector field ($\mathrm{mm}$) \\
+  $\eten, \sten$ & Small-strain tensor and Cauchy stress tensor \\
+  $\psie_0, \posE_0$ & Intact elastic strain energy density and active driving energy density \\
+  $t$ & Out-of-plane specimen thickness ($t = 1.0\,\mathrm{mm}$ under 2D plane strain) \\
+\end{tabular}
+
+\section*{Abbreviations}
+\begin{tabular}{@{}p{2.6cm}p{12.2cm}@{}}
+  \texttt{UEL} & Abaqus user-defined element subroutine \\
+  \texttt{UMAT} & Abaqus user-defined material subroutine (companion visualization layer) \\
+  \texttt{MISESERI} & Abaqus built-in recovery-based Mises stress discretization error indicator \\
+  \texttt{RIKS} & Arc-length continuation control (\texttt{*STATIC, RIKS}) in Abaqus/Standard \\
+  \texttt{AT2} & Second-order Ambrosio--Tortorelli phase-field regularization \\
+  \texttt{ODB} & Abaqus output database (\texttt{.odb}) \\
+  \texttt{SPR} & Superconvergent Patch Recovery \\
+  GP & Gauss integration point \\
+\end{tabular}
