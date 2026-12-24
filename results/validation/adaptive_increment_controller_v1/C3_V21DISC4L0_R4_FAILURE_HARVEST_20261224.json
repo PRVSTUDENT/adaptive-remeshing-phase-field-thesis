@@ -1,0 +1,60 @@
+{
+  "schema": "C3_V21DISC4L0_R4_FAILURE_HARVEST_V1",
+  "failed_job_id": "1431324.mmaster02",
+  "failed_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R4_MQ64",
+  "pbs_state": "F",
+  "exit_status": 1,
+  "resources_used_walltime": "10:55:26",
+  "resources_used_cput": "10:41:40",
+  "resources_used_mem_kb": 67108864,
+  "obittime_utc": "2026-12-24T08:09:30Z",
+  "failure_phase": "cycle52_att01_h0_r2 preprocessing (build_red_green_receiver)",
+  "failure_error": "RuntimeError: DONOR_H_GUARD_UNSATISFIED: receiver band h_max=0.2527962209933 > allowed 0.1425 (iterations_used=4, required=3, cap=4, worst=[15162@(53.461,52.344), 15161@(53.432,52.200), 15165@(53.462,52.499), 15158@(53.373,52.067), 15200@(53.533,52.896)])",
+  "accepted_cycles": 51,
+  "severance_achieved": false,
+  "latest_accepted": {
+    "cycle": 51,
+    "attempt_id": "cycle51_att01_h0_r2",
+    "u2_end_mm": 0.21200596,
+    "rf2_end_kN": 1.6847944,
+    "rf2_pct_of_peak": 41.5673,
+    "peak_rf2_kN": 4.0531747,
+    "elems": 33566,
+    "n_nodes": 24492,
+    "q4": 14924,
+    "t3": 18642,
+    "tip_x_mm": 52.062743638,
+    "tip_y_mm": 52.943534907,
+    "rf2_hold_end_jump_pct": -0.0185,
+    "d_healing_count": 0,
+    "h_healing_count": 0,
+    "holes_untouched": true
+  },
+  "rejected_attempts_count": 7,
+  "rejected_attempts": [
+    "cycle05_att01_h0..att04_h3 (RF2_HOLD_JUMP_-7.1345PCT_OUTSIDE_PM5PCT)",
+    "cycle50_att01_h0_r2 (PATH_TIP_JUMP_14.866625MM_GT_10MM)",
+    "cycle50_att02_h1_r2 (PATH_TIP_JUMP_13.435740MM_GT_10MM)",
+    "cycle50_att03_h2_r2 (PATH_TIP_JUMP_10.082081MM_GT_10MM)"
+  ],
+  "offline_root_cause_verification": {
+    "snapshot": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle51_att01_h0_r2/mesh_damage_snapshot.json",
+    "lvl4_mit5": "FAIL h_max=0.258047 > 0.1425 (iterations_used=4, cap=4)",
+    "lvl5_mit6": "FAIL h_max=0.155687 > 0.1425 (iterations_used=5, cap=5)",
+    "lvl6_mit6": "PASS DONOR_H_GUARD_AFTER (no gate weakening)"
+  },
+  "fix_and_resume": {
+    "new_job_id": "1431436.mmaster02",
+    "new_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R5_MQ64",
+    "config": "case3_v14.json",
+    "resume_from_accepted_cycle": 51,
+    "resume_target_u2_mm": 0.21200596,
+    "allowed_max_level": 6,
+    "max_refinement_iterations": 6,
+    "max_cycles": 100,
+    "iteration_cap": 120,
+    "queue": "mediumq (64GB/36h)"
+  },
+  "separate_frames_manifest": "results/validation/adaptive_increment_controller_v1/C3_V21DISC4L0_R4_all_cycles_separate_frames_20261224.json",
+  "separate_frames_count": 102
+}

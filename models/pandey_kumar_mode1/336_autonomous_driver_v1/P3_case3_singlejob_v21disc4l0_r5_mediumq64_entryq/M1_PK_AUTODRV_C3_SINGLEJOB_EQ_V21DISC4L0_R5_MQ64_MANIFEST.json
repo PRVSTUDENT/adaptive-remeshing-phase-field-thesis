@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE3"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R5_MQ64",
+  "campaign_id": "AUTODRV_V1_CASE3_V21DISC4L0_R5_MQ64",
+  "config_max_cycles": 100,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v14.json",
+  "config_u2_advance_mm": 0.00625,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc4l0_r5_mediumq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R5_MQ64_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "c894d1b983e6863ad422f6c597b1a84b67efce1a685656c8e2aef284f8472949",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v14.json": "5ca3aed9a1af328c347f221b86546d814fc12f7ce5e9944563a4c5a11538dbf3",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "43f761cc807be5f17dae7ec803a347d0ea26f503c5d5350913f67aaabc62811c"
+  },
+  "files": {
+    "AUTODRV_C3_BUNDLE.tar.gz": "3e7281c7e798efb7dbf5d9a81c7ad0c8869384dc44fd9fcae2c3b7cb912f22e2",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R5_MQ64.pbs": "9910beeec5aebc20ecce78a1aaf950adeec1fab7ee812ed1c1d9da387b5cf5e1"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V21DISC4L0_R5_MQ64",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v21disc4l0_mediumq64_entryq/submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R5_MQ64.pbs\"",
+      "command_sha256": "3b801f1e05ce41748c539c28535e5136f16a8fd0dc081b3abbb77f2332afdf35",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R5_MQ64",
+      "input": "AUTODRV_C3_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R5_MQ64.pbs",
+      "purpose": "Autonomous Method C case3 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 36
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V21DISC4L0_R5_MQ64",
+  "purpose": "C3 V21DISC4L0_R5 continuation after R4 1431324 FAILED Exit1 during cycle52 prep with DONOR_H_GUARD_UNSATISFIED (h_max=0.2528 > 0.1425 at 53.46,52.34, iterations_used=4, cap=4). Offline cycle51 reproduction confirmed cap=4 (h_max=0.2580) and cap=5 (h_max=0.1557) fail while allowed_max_level=6, max_refinement_iterations=6 passes DONOR_H_GUARD unchanged. Checkpoint-resume from accepted cycle51 (u2=0.21200596, RF2=1.6847944kN=41.5673% peak, 33566 elems), max_cycles=100, iteration_cap=120, mediumq 64GB/36h; all gates/disc/donor/UEL unchanged.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_singlejob_v21disc4l0_mediumq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 36
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R5_MQ64",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}
