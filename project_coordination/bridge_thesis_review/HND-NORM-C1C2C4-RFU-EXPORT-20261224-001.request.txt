@@ -1,0 +1,112 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C1C2C4-RFU-EXPORT-20261224-001",
+  "correlation_id": "HND-NORM-C1C2C4-RFU-EXPORT-20261224-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Case 2 (1430228) is a 36 h watchdog kill (Exit 247) at 35:55:12 (RF2=0.431% peak, truncation value); Case 4 (1430588) ODB damage topology is pending retrieval; Case 3 Normal (1430156) was abandoned and BAND6 (1431420) is running on longq.",
+    "expected_numerical_result": "Verified byte-identical RF-u CSV exports for Normal Cases 1, 2, and 4 (12,088 combined rows) with matching solver .dat/.sta SHA-256 hashes and HTTP-200 commit-pinned GitHub URLs.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "NORMAL_C1_C2_C4_RF_U_CSV_EXPORT_COMPLETE",
+  "branch": "exp/normal-baselines-20261217",
+  "commit_sha": "797b3531ddb5556e9343742cd5e8f4ffc2abaa7c",
+  "uel": "EXP_V5_R3",
+  "exported_artifacts": [
+    {
+      "case": 1,
+      "pbs_id": "1430160.mmaster02",
+      "exit_status": 0,
+      "run_status": "complete_severed",
+      "physical_elements": 30056,
+      "data_rows": 1001,
+      "peak_rf2_kn": 0.79323279,
+      "peak_u2_mm": 0.0062445714,
+      "terminal_rf2_kn": 0.0019597322,
+      "terminal_u2_mm": 0.009734,
+      "terminal_pct_peak": 0.2471,
+      "repository_path": "results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_case1_1430160_rf_u.csv",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/797b3531ddb5556e9343742cd5e8f4ffc2abaa7c/results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_case1_1430160_rf_u.csv",
+      "sha256": "0821B08A11C40E3535C7520E3B3D27E548CD4D7DE3FFB4FD44453814D3436A5A",
+      "solver_dat_sha256": "562EAAD1A3A2C00F37F13D99AA0AAB3B9EADD663A49B4E1412FC344341E26B7B",
+      "solver_sta_sha256": "68346034F51F0988BB0D0F4C5A68358CB6632908C3E894950B18DBCF0BDC7837",
+      "http_status": 200
+    },
+    {
+      "case": 2,
+      "pbs_id": "1430228.mmaster02",
+      "exit_status": 247,
+      "run_status": "truncated_exit247_severed_by_rule",
+      "physical_elements": 50024,
+      "data_rows": 9173,
+      "peak_rf2_kn": 0.54471624,
+      "peak_u2_mm": 0.0051608363,
+      "terminal_rf2_kn": 0.0023476205,
+      "terminal_u2_mm": 0.008301737,
+      "terminal_pct_peak": 0.431,
+      "repository_path": "results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_case2_1430228_rf_u.csv",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/797b3531ddb5556e9343742cd5e8f4ffc2abaa7c/results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_case2_1430228_rf_u.csv",
+      "sha256": "8CBF0AB13BD20F727FF75D990354D246D69606B8CEA51BA386A1226F9AEDC579",
+      "solver_dat_sha256": "6366E9B53C03D066245B939C01FB40BFE2FDF4374B29CBA2E03BC9127F044FE7",
+      "solver_sta_sha256": "8D3EBD070D23BA012B198E8120BA4CB228B96AEB7F83E5D0FBCB04698516692C",
+      "http_status": 200
+    },
+    {
+      "case": 4,
+      "pbs_id": "1430588.mmaster02",
+      "exit_status": 0,
+      "run_status": "complete_severed_exit0",
+      "physical_elements": 155054,
+      "data_rows": 1914,
+      "peak_rf2_kn": 0.74059965,
+      "peak_u2_mm": 0.0058325145,
+      "terminal_rf2_kn": 0.00081367231,
+      "terminal_u2_mm": 0.010105413,
+      "terminal_pct_peak": 0.1099,
+      "repository_path": "results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_case4_1430588_rf_u.csv",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/797b3531ddb5556e9343742cd5e8f4ffc2abaa7c/results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_case4_1430588_rf_u.csv",
+      "sha256": "C4BA5D9968B318AD7CE7CCEB78B0299ACDD6A5954E219438314707F09705A312",
+      "solver_dat_sha256": "69CA23111231AF105C52EF274797880C7BB7D84A455BC8E9D66ADBA62CA8E3F0",
+      "solver_sta_sha256": "F672413110C166F3103A2DDCA3F260267AA76665B207EA2FE9172710BDE132CB",
+      "http_status": 200
+    }
+  ],
+  "combined_csv": {
+    "repository_path": "results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_c1_c2_c4_rf_u_combined.csv",
+    "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/797b3531ddb5556e9343742cd5e8f4ffc2abaa7c/results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_c1_c2_c4_rf_u_combined.csv",
+    "data_rows": 12088,
+    "bytes": 1031603,
+    "sha256": "91DBEF29AD8FDB07A58859EF3807DBBBC93145DF790587E5D8D477AB96CD3429",
+    "http_status": 200
+  },
+  "manifest_json": {
+    "repository_path": "results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_c1_c2_c4_rf_u_manifest.json",
+    "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/797b3531ddb5556e9343742cd5e8f4ffc2abaa7c/results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_c1_c2_c4_rf_u_manifest.json",
+    "sha256": "B8A5ABD6D325C3DE07CD5C7F23A789388434C84856595A4FEECFFF39D3000676",
+    "http_status": 200
+  },
+  "export_script": {
+    "repository_path": "scripts/analysis/export_normal_c1_c2_c4_rf_u.py",
+    "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/797b3531ddb5556e9343742cd5e8f4ffc2abaa7c/scripts/analysis/export_normal_c1_c2_c4_rf_u.py",
+    "http_status": 200
+  },
+  "integrity_checks": {
+    "byte_identical_to_authoritative_sources": true,
+    "source_dat_sta_sha256_verified": "6/6 MATCH",
+    "nans_infs_negatives_duplicates_gaps": 0,
+    "u2_notes": "Case 1: 50 zero-delta hold plateaus (u2=0.0086 mm, Step 1 inc 451..500). Case 2: 145 strict u2 decreases and 42 plateaus (Step 2 Riks snap-back). Case 4: 168 strict u2 decreases and 3 plateaus (Step 2 Riks snap-back).",
+    "case4_metadata_note": "Curve JSON retains legacy label TERMINAL_PBS_F while terminal JSON records state=F, exit_status=0.",
+    "case3_status": "Excluded (1430156 abandoned at 29h09m); BAND6 1431420 running on longq with cluster auto-harvest watcher.",
+    "no_new_pbs": true,
+    "never_1430587": true
+  },
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose. Echo protocol, handoff_id, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256; include decision, action, review_summary, evidence, gaps, master_goal_status, next_instruction_to_antigravity, and top-level next_operation research_contract object.
