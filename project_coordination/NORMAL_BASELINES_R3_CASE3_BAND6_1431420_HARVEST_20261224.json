@@ -1,0 +1,33 @@
+{
+  "stage": "BAND6_FAILED_DTMIN_FLOOR_TOO_HIGH",
+  "job": {"pbs": "1431420.mmaster02", "job_name": "PK_NORM_R3_CASE3_BAND6_EQ", "queue": "longq",
+          "state": "F", "exit_status": 1, "walltime": "06:16:08", "deck_sha256": "B9F342A625AE"},
+  "root_cause": {
+    "error": "***ERROR: TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED",
+    "minimum_time_increment": 1.0e-6,
+    "cutbacks": 22,
+    "total_increments": 140,
+    "last_converged_increment": "Step 2 inc 89, attempt 2 (step time 0.179, increment 1.000e-6); next inc 90 attempt 1 unconverged then error",
+    "mechanism": "The raised dtmin floor (1e-6) and larger max increment moved quickly to RF2 peak but cutbacks exhausted the minimum at step time 0.179 (u2 0.09893). The plateau remains where Newton convergence needs smaller increments, but BAND5 showed a 1e-11 floor allows an unbounded tiny crawl."
+  },
+  "curve": {
+    "printed_accepted_states": 139,
+    "peak": {"step": 2, "increment": 42, "u2_mm": 0.097194772, "rf2_kn": 6.1710592},
+    "terminal_accepted": {"step": 2, "increment": 89, "u2_mm": 0.098925818, "rf2_kn": 3.5860318},
+    "terminal_pct_of_peak": 58.11,
+    "severed": false,
+    "vs_method_a_peak_4_7236657_kn_pct": 30.64,
+    "vs_incremental_case3_peak_4_0531747_kn_pct": 52.24,
+    "peak_path_note": "Peak 6.171 kN differs from the fine-increment BAND5 peak 4.8207 kN; large-increment path dependence in softening is disclosed.",
+    "csv": "project_coordination/NORMAL_BASELINES_R3_CASE3_BAND6_1431420_CURVE.csv"
+  },
+  "topology": "not harvested: run failed before severance at 58.1% of peak; no damage topology (ODB remains on cluster)",
+  "fix": {
+    "variant": "BAND7/BAND8 deck 81D0F7C72605EB4C13F9F5A70922BB45795592EFD... (full sha in manifest)",
+    "change": "keep I_G=15 growth control, lower dtmin floor 1e-6 -> 1e-8 and restore max increment .005 -> .001 to reduce branch overshoot",
+    "history": "BAND7 DC 1431455 Exit 43 verify-datacheck because the package manifest/PBS still carried case3_band6 lowercase paths; BAND8 rebuilt from BAND6 with correct case3_band8 paths and is the production candidate",
+    "single_longq_only": true
+  },
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}
