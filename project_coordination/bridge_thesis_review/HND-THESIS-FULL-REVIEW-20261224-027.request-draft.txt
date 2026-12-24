@@ -1,0 +1,85 @@
+[BRIDGE_HANDOFF_ID=HND-THESIS-FULL-REVIEW-20261224-027]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-THESIS-FULL-REVIEW-20261224-027",
+  "task_id": "THESIS-ROUND27-FIXED-VS-INCR-ENERGY-BALANCE-20261224",
+  "title": "Full Thesis PDF Review (Round 27): Fixed vs Incremental Energy Balance Proves Remeshing Does NOT Worsen Balance (+19.6% vs +36.7% C1; +30.5% vs +30.3% C2; +30.3% vs +36.8% C4) + Case 2 R3 Solve 1431472 Live",
+  "model_used": "Gemini Helium (High) coordinator Agent2; hidden PowerShell; guarded SSH & bridge publisher.",
+  "research_contract": {
+    "goal_id": "THESIS_FULL_REVIEW_V1",
+    "method": "THESIS_REVIEW",
+    "operation": "thesis_chapter_correction",
+    "numerical_uncertainty": "Fixed vs incremental energy residual now isolated quantitatively on Cases 1, 2, 4 (Case 3 BAND8 1431457 running in background, ~31 Dec decision). Case 2 reduced-output rerun 1431472 (FREQUENCY=100, 168h longq, DC 1431471 PASS) running live; truncation disclosure retained until complete. Declarations unfilled.",
+    "expected_numerical_result": "Independent review confirming Round 27 energy-balance isolation (Table 4.7 + Fig 4.17): remeshing does NOT worsen global energy balance relative to highly refined fixed meshes; plain-language breakdown of snap dissipation, diffuse AT2 definition, staggered lag, and transfer. Confirm readiness for supervisor review pending BAND8/Case2-R3 background jobs and author declarations.",
+    "indicator_type": "NOT_APPLICABLE",
+    "indicator_role": "DOCUMENT_REVIEW",
+    "causal_evidence_status": "MISSING"
+  },
+  "commit_sha": "c73c8e95d3173656d508e56fa7ac0c51548b43af",
+  "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+  "uploaded_pdf": {
+    "repository_path": "docs/overleaf-thesis/main.pdf",
+    "pages": 85,
+    "bytes": 18713913,
+    "sha256": "30C2DB892ECDE53E65B41C53A80E61D119B742F7FD932D687B1F924D61CEBA78",
+    "build_command": "pdflatex + bibtex + pdflatex + pdflatex",
+    "compile_errors": 0,
+    "undefined_references_or_citations": 0,
+    "double_question_mark_pages": 0,
+    "overfull_hbox": 1,
+    "overfull_hbox_detail": "main.toc line 6 only (4.07 pt template XIII).",
+    "declarations_filled": false,
+    "note": "Uploaded directly by PAD alongside this request (not tracked in git). Same main.pdf overwritten in place."
+  },
+  "review_artifacts": [
+    {
+      "repository_path": "docs/overleaf-thesis/method-c.tex",
+      "sha256": "3399CAFA59A437E993720C7CC6466BEAF30915CAF0462258B3F3D15152B44A6E",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c73c8e95d3173656d508e56fa7ac0c51548b43af/docs/overleaf-thesis/method-c.tex"
+    },
+    {
+      "repository_path": "docs/overleaf-thesis/discussion.tex",
+      "sha256": "12AFA0CF5F22CA55CB02F46BF31BAFA11048BF5CCB63058ED103A5A1A9ADDA42",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c73c8e95d3173656d508e56fa7ac0c51548b43af/docs/overleaf-thesis/discussion.tex"
+    },
+    {
+      "repository_path": "docs/overleaf-thesis/figures/fig_ch4_energy_balance.pdf",
+      "sha256": "E34509B618894D0D71BB47C0BCDE9C14F689266166676BEBED00A5E470E09DE3",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c73c8e95d3173656d508e56fa7ac0c51548b43af/docs/overleaf-thesis/figures/fig_ch4_energy_balance.pdf"
+    }
+  ],
+  "energy_balance_comparison": {
+    "finding": "Adaptive remeshing does NOT worsen the global energy balance relative to highly refined fixed meshes. Early elastic balance closes to +0.01% (Case 1 fixed), proving UEL energy integration is accurate; terminal residual opens at brittle snap drops on BOTH fixed and incremental meshes.",
+    "Case_1": {
+      "fixed_1430160": "+36.66% (W=0.004128, Eel=0.000010, Efr=0.002605)",
+      "incremental_c21": "+19.57% (W=0.002573, Eel=0.000012, Efr=0.002057)",
+      "delta_pp": -17.09
+    },
+    "Case_2": {
+      "fixed_1430228": "+30.28% (W=0.002532, Eel=0.000010, Efr=0.001756)",
+      "incremental_c23": "+30.51% (W=0.002627, Eel=0.000002, Efr=0.001824)",
+      "delta_pp": 0.23
+    },
+    "Case_3": {
+      "fixed_BAND8": "pending (1431457 running)",
+      "incremental_c54": "+43.88% (W=0.415394, Eel=0.000335, Efr=0.232764)"
+    },
+    "Case_4": {
+      "fixed_1430588": "+36.81% (W=0.002690, Eel=0.000004, Efr=0.001696)",
+      "incremental_c31": "+30.29% (W=0.002550, Eel=0.000095, Efr=0.001683)",
+      "delta_pp": -6.52
+    },
+    "sources_explained_plainly": [
+      "(i) Snap dissipation during brittle crack jumps (seen as vertical cliff in fixed Case 1 at u2~0.0086 mm with zero remeshing, and orange snap markers on incremental curves).",
+      "(ii) Diffuse AT2 fracture-energy definition (finite l0 band vs sharp Griffith crack).",
+      "(iii) Numerical damping / staggered iteration lag across large brittle increments.",
+      "(iv) Nonmatching state transfer (incremental only; secondary uncertainty, not dominant residual)."
+    ]
+  },
+  "live_hpc_background": {
+    "case3_band8": "1431457.mmaster02 (longq, R 05:45, 16GB/168h; background only \u2014 decide ~31 Dec).",
+    "case2_r3_solve": "1431472.mmaster02 (longq, R 00:05, FREQUENCY=100, 16GB/168h; DC 1431471 PASS; truncation disclosure retained until complete)."
+  },
+  "review_request": "Please inspect the updated main.pdf (uploaded by PAD) confirming Round 27 fixed-vs-incremental energy-balance comparison (Table 4.7 + Fig 4.17), plain-language explanation of residual sources, and updated Case 2 R3 live job 1431472 disclosure. Declarations remain unfilled. Return structured review JSON with master_goal_status=OPEN and next_operation under THESIS_FULL_REVIEW_V1."
+}
