@@ -412,6 +412,38 @@ Table~\ref{tab:ch4-benchmark-outcomes} shows substantial reductions in maximum e
   \endgroup
 \end{table}
 
+Table~\ref{tab:ch4-efficiency-breakdown} and Figure~\ref{fig:ch4-cost-efficiency} pair those incremental measurements directly with the committed fixed-mesh element counts and PBS wall times, separating preprocessing (remeshing, transfer, and input-file assembly) and postprocessing (output extraction and checks) shares and stating the exact basis of every observed time ratio.
+
+\begin{table}[htbp]
+  \centering
+  \captionabove[Fixed-mesh versus incremental cost and efficiency breakdown]{Cost and efficiency breakdown comparing highly refined fixed meshes against incremental adaptive remeshing (Cases~1, 2, and~4 final; Case~3 \textbf{interim Step~51 only}). Observed wall-time ratios are \textbf{not} claimed as strict equal-accuracy speedups (differing queue/thread settings). $^{a}$Case~2 fixed run was watchdog-truncated at $35{:}55{:}12$ after crossing $5\%$ peak; incremental values cover the final resumed branch only. $^{b}$Case~3 ratios are pending completion of the final incremental and \texttt{BAND6} fixed-mesh runs; solver total includes $8{,}448.3\,\mathrm{s}$ from $7$ rejected attempts (excluding $4$ disclosed snap steps counted as accepted).}
+  \label{tab:ch4-efficiency-breakdown}
+  \begingroup
+  \setlength{\tabcolsep}{2.4pt}
+  \scriptsize
+  \begin{tabular}{|p{1.45cm}|p{1.2cm}|p{1.55cm}|p{1.15cm}|p{1.0cm}|p{1.15cm}|p{1.55cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|}
+    \hline
+    \textbf{Case} & \textbf{Fixed Elems} & \textbf{Fixed Wall (h)} & \textbf{Incr.\ Max El.} & \textbf{Elem.\ Red.} & \textbf{Steps (A/R)} & \textbf{Incr.\ Solver incl.\ rej.\ (h)} & \textbf{Pre / Post Share (\% drv)} & \textbf{Incr.\ Driver (h)} & \textbf{Ratio F/I (drv / sol)} \tabularnewline
+    \hline
+    Case~1 & $30{,}056$ & $5.59$ ($05{:}35{:}41$) & $15{,}051$ & $49.9\%$ & $21/0$ & $2.03$ ($7{,}316.2\,\mathrm{s}$) & $1.3\% / 6.8\%$ & $2.21$ & $2.53\times / 2.75\times$ \tabularnewline
+    \hline
+    Case~2$^{a}$ & $50{,}024$ & $35.92$ ($35{:}55{:}12$) & $12{,}848$ & $74.3\%$ & $23/0$ & $2.24$ ($8{,}076.6\,\mathrm{s}$) & $2.7\% / 8.4\%$ & $2.52$ & $14.24\times / 16.01\times$ \tabularnewline
+    \hline
+    Case~4 & $155{,}054$ & $32.65$ ($32{:}38{:}42$) & $22{,}954$ & $85.2\%$ & $31/3$ & $8.35$ ($30{,}055.0\,\mathrm{s}$) & $2.9\% / 6.3\%$ & $9.20$ & $3.55\times / 3.91\times$ \tabularnewline
+    \hline
+    Case~3$^{b}$ (interim) & Pending & Pending & $33{,}566$ (S51) & Pending & $51/7$ & $18.03$ ($64{,}923.8\,\mathrm{s}$) & $18.1\% / 7.4\%$ & $24.19$ & Pending \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_ch4_cost_efficiency.pdf}
+  \caption[Cost and efficiency breakdown across Cases 1, 2, 4, and interim Case 3]{Cost and efficiency breakdown across committed runs: (a)~maximum element counts and element-count reductions; (b)~wall-time decomposition into accepted solver, rejected solver, preprocessing, and postprocessing, with observed fixed-to-incremental driver wall-time ratios ($^{\ast}$Case~2 fixed run watchdog-truncated after crossing $5\%$ peak; $^{**}$Case~3 interim Step~51 only, fixed \texttt{BAND6} pending).}
+  \label{fig:ch4-cost-efficiency}
+\end{figure}
+
 Two practical observations follow from Table~\ref{tab:ch4-cost-comparison}:
 \begin{enumerate}
   \item \textbf{Rejected work and driver overhead are non-negligible:} In Case~4, three rejected attempts added $1{,}615.1\,\mathrm{s}$ of solver time ($5.4\%$ of total solver time) and $1{,}830.4\,\mathrm{s}$ of total driver time ($5.5\%$). Across Cases~1, 2, and~4, Python/CAE preprocessing, transfer, and postprocessing overhead accounted for $8.1\%$--$11.1\%$ of total driver wall time.
