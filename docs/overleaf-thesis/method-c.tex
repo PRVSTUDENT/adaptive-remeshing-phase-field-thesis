@@ -210,6 +210,17 @@ All four benchmarks use 2D plane-strain kinematics (\texttt{CPE4}/\texttt{CPE3},
   \endgroup
 \end{table}
 
+\paragraph*{Highly refined fixed-mesh reference states (before incremental results).}
+Before presenting the incremental adaptive remeshing results, Figure~\ref{fig:ch4-normal-c124-md} displays the aligned final mesh-only (top row) and element damage-only (bottom row, no mesh edges) states extracted directly from the authoritative highly refined fixed-mesh reference solutions for Cases~1, 2, and~4 (Case~3 \texttt{BAND8} fixed-mesh reference is still running and will be added when complete).
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_ch4_normal_c1_c2_c4_mesh_damage.pdf}
+  \caption[Highly refined fixed-mesh references (Cases~1, 2, 4): final mesh and damage]{Highly refined fixed-mesh reference runs extracted from final-frame \texttt{SDV1} outputs (separate mesh-only top, damage-only bottom, no mesh edges): \textbf{Case~1} ($30{,}056$ el., peak $0.793233\,\mathrm{kN}$, terminal $0.247\%$ peak, Step-2 inc~$500$), \textbf{Case~2} ($50{,}024$ el., peak $0.544716\,\mathrm{kN}$, terminal $0.431\%$ peak$^{\ast}$, Step-2 inc~$9{,}140$; $^{\ast}$watchdog-truncated after complete fracture), and \textbf{Case~4} ($155{,}054$ el., peak $0.740600\,\mathrm{kN}$, terminal $0.110\%$ peak, Step-2 inc~$1{,}891$). Case~3 fixed-mesh reference (\texttt{BAND8}) will be added upon completion.}
+  \label{fig:ch4-normal-c124-md}
+\end{figure}
+\clearpage
+
 \section{Final benchmark results (Cases 1--4; Case 3 fixed BAND8 pending)}
 \label{sec:MethodC-Results}
 
