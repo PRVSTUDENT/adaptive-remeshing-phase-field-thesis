@@ -338,6 +338,49 @@ Two practical observations follow from Table~\ref{tab:ch4-cost-comparison}:
 
 In addition, the incremental calculation can serve as a practical \textbf{path-finding precursor}: once it identifies the evolving crack path (including deflection, hole arrest, and secondary ligament nucleation), a subsequent fixed-mesh run without state transfer needs to refine only a much smaller region along that discovered path rather than the whole specimen.
 
+\section{Verification tests and reference comparisons}
+\label{sec:MethodC-Verification}
+
+To make the verification boundary explicit for an external examiner, Table~\ref{tab:ch4-verification-matrix} consolidates every verification check supported by committed repository evidence alongside items that remain missing or pending. No unverified test is claimed as passed.
+
+\begin{table}[htbp]
+  \centering
+  \captionabove{Summary of committed verification evidence and missing verification checks (status reflects repository artifacts only).}
+  \label{tab:ch4-verification-matrix}
+  \begingroup
+  \setlength{\tabcolsep}{3.5pt}
+  \footnotesize
+  \begin{tabular}{|p{3.5cm}|p{1.9cm}|p{4.8cm}|p{3.4cm}|}
+    \hline
+    \textbf{Verification Check} & \textbf{Status} & \textbf{Committed Evidence / Measured Result} & \textbf{Scope / Limitation} \tabularnewline
+    \hline
+    Identical-mesh mapping check & Partial (scalar only) & Earlier same-mesh Case~3 check reproduced previous-state reaction ($2.3118\,\mathrm{kN}$) to $-0.00036\%$ in two Newton iterations & Boundary-force consistency only; full-field $\uvec$ equality not proven. \tabularnewline
+    \hline
+    Offline GP history seeding & Verified (early Case~3) & Five early transitions ($90{,}659$--$253{,}527$ GPs, $100\%$ containment): $\max\abs{\Delta\hist} \le 4.73\times 10^{-7}\,\mathrm{MPa}$ & Unchanged-$\Gc$ $\Delta E_{\mathrm{frac}} \in [-2.06\%, +0.93\%]$; $\Gc$-change shift noted in Sec.~\ref{sec:MethodC-TransferResults}. \tabularnewline
+    \hline
+    Healing checks (final Cases~1, 2, 4) & Verified ($0/0$) & All $75$ accepted remeshing steps ($21+23+31$) recorded $0$ damage- and $0$ history-healing violations (Table~\ref{tab:ch4-transfer-continuity}) & Driver-level check; does not prove pointwise $\dot{\damage} \ge 0$ everywhere inside Abaqus. \tabularnewline
+    \hline
+    Moderate refinement / band sensitivity & Partial (2 settings) & Earlier Case~3 band-width sensitivity ($w_{\mathrm{half}}=1.0$ vs.\ $1.5\,\mathrm{mm}$; Table~\ref{tab:app-secondary-runs}): $+1.38\%$ second-ligament peak difference & Two-setting sensitivity only; not a nested $h$-convergence proof. \tabularnewline
+    \hline
+    Reference solution comparison (Cases~1, 2, 4) & Verified (completed) & Incremental vs.\ highly refined fixed meshes (Table~\ref{tab:ch4-benchmark-outcomes}, Fig.~\ref{fig:ch4-cases124-rf}): $-5.1\%$, $-0.5\%$, $-2.1\%$ peak diff.; all reach $\le 5\%$ peak & Case~1 marginally exceeds $5\%$; Case~2 fixed run watchdog-truncated at $0.431\%$ peak. \tabularnewline
+    \hline
+    Formal nested $h$-convergence study & \textbf{MISSING} & Not yet conducted ($\hrefine/\lzero \to 0$ at fixed $\lzero$) & Required for strict mesh-independence claims. \tabularnewline
+    \hline
+    Equal-initial-mesh control study & \textbf{MISSING} & Not yet conducted (initial coarse vs.\ fine tip resolution) & Needed to isolate initial-mesh sensitivity from transfer error. \tabularnewline
+    \hline
+    Full-field Step-1 $\uvec$ equivalence & \textbf{MISSING} & Step-1 ODB displacement fields not archived for all runs & Reconstructed $\uvec$ verified only via scalar reaction continuity. \tabularnewline
+    \hline
+    Case~3 spectral-split vs.\ hybrid \texttt{UEL} ablation & \textbf{MISSING} & Not yet conducted on matching Case~3 meshes & Sixfold gap vs.\ \citet{PandeyKumar2025} remains unresolved. \tabularnewline
+    \hline
+    Final Case~3 complete fracture & \textbf{PENDING} & [Case~3 result to be inserted after completion of the incremental and reference calculations.] & Live incremental and fixed-mesh reference runs not yet finalized. \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+\paragraph*{Practical reading of Table~\ref{tab:ch4-verification-matrix}.}
+Taken together, the committed evidence supports a clear, scoped conclusion: the external incremental adaptive driver transfers state cleanly enough across nonmatching meshes to reach complete fracture on Cases~1, 2, and~4 with peak forces within roughly $5\%$ of highly refined fixed meshes ($-5.1\%$, $-0.5\%$, $-2.1\%$), zero driver-level healing violations across all $75$ accepted steps, and $49.9\%$--$85.2\%$ fewer elements. At the same time, formal mesh-convergence, equal-initial-mesh isolation, full-field Step-1 $\uvec$ equivalence, the Case~3 constitutive-split ablation, and the final Case~3 runs remain explicitly marked as missing or pending rather than implied.
+
 \section{Limitations and concluding remarks}
 \label{sec:MethodC-Limitations}
 
