@@ -219,7 +219,7 @@ Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} pres
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Headline final benchmark comparison for Cases~1, 2, and~4 (complete fracture defined as terminal reaction force $\abs{\rf_2} \le 5\%$ of peak force; Case~3 pending). $^{a}$Case~2 fixed-mesh calculation was watchdog-truncated after passing the $5\%$ complete-fracture criterion.}
+  \captionabove{Headline final benchmark comparison for Cases~1, 2, and~4 (complete fracture defined as terminal reaction force $\abs{\rf_2} \le 5\%$ of peak force; Case~3 pending). $^{a}$Case~2 fixed-mesh calculation was watchdog-truncated after passing the $5\%$ complete-fracture criterion. $^{b}$An optional Case~1 deep-tail extension from Step~21 through Step~40 reached $0.001920\,\mathrm{kN}$ ($0.255\%$ of peak, $16{,}357$ elements, $45.6\%$ fewer than fixed, $0$ rejections, $0/0$ healing), matching the fixed-mesh terminal value ($0.247\%$ peak).}
   \label{tab:ch4-benchmark-outcomes}
   \begingroup
   \setlength{\tabcolsep}{3.5pt}
@@ -229,7 +229,7 @@ Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} pres
     \textbf{Case} & \textbf{Method} & \textbf{Peak $\abs{\rf_2}$ (kN)} & \textbf{vs.\ Fixed (\%)} & \textbf{Elements (max)} & \textbf{Terminal $\abs{\rf_2}$ (\% peak)} \tabularnewline
     \hline
     Case~1 & Highly refined fixed & $0.793233$ & --- & $30{,}056$ & $0.247\%$ (comp.) \tabularnewline
-    Case~1 & Incremental adaptive & $0.753083$ & $-5.1\%$ & $15{,}051$ & $0.514\%$ (comp.) \tabularnewline
+    Case~1 & Incremental adaptive & $0.753083$ & $-5.1\%$ & $15{,}051$ & $0.514\%$ (comp.$^{b}$) \tabularnewline
     Case~1 & Single pre-refinement & $0.818335$ & --- & --- & --- \tabularnewline
     \hline
     Case~2 & Highly refined fixed$^{a}$ & $0.544716$ & --- & $50{,}024$ & $0.431\%$ (comp.$^{a}$) \tabularnewline
@@ -249,7 +249,7 @@ Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} pres
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ch4_cases124_final_rf_u.pdf}
-  \caption{Final reaction-force--displacement comparison ($\abs{\rf_2}$ vs.\ $u_2$, starting at $(0,0)$) for Cases~1, 2, and~4: highly refined fixed meshes (blue) versus incremental adaptive remeshing (red, step endpoints marked). In Case~1, the dashed segment spans $(0,0)$ to the first accepted endpoint because no per-increment initial-step extract is archived. $^{\ast}$In Case~2, the fixed-mesh calculation was watchdog-truncated after crossing the $5\%$ complete-fracture criterion.}
+  \caption{Final reaction-force--displacement comparison ($\abs{\rf_2}$ vs.\ $u_2$, starting at $(0,0)$) for Cases~1, 2, and~4: highly refined fixed meshes (blue) versus incremental adaptive remeshing (red, step endpoints marked; orange squares on Case~1 show the optional deep-tail extension Steps~22--40 reaching $0.255\%$ peak). In Case~1, the dashed segment spans $(0,0)$ to the first accepted endpoint because no per-increment initial-step extract is archived. $^{\ast}$In Case~2, the fixed-mesh calculation was watchdog-truncated after crossing the $5\%$ complete-fracture criterion.}
   \label{fig:ch4-cases124-rf}
 \end{figure}
 
@@ -270,8 +270,17 @@ Figures~\ref{fig:ch4-final-case1-md}, \ref{fig:ch4-final-case2-md}, and~\ref{fig
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ch4_final_case1_mesh_damage.pdf}
-  \caption{Case~1 (edge-notched plate): separate mesh-only (top) and element damage-only (bottom) panels at Step~1 ($4{,}040$ elements, $u_2 = 0.0050\,\mathrm{mm}$, $\abs{\rf_2} = 88.39\%$ of peak), Step~16 ($7{,}625$ elements, $u_2 = 0.0062\,\mathrm{mm}$, $71.17\%$ of peak), and final Step~21 ($15{,}051$ elements, $u_2 = 0.0065\,\mathrm{mm}$, $0.514\%$ of peak; complete fracture).}
+  \caption{Case~1 (edge-notched plate): separate mesh-only (top) and element damage-only (bottom) panels at Step~1 ($4{,}040$ elements, $u_2 = 0.0050\,\mathrm{mm}$, $\abs{\rf_2} = 88.39\%$ of peak), Step~16 ($7{,}625$ elements, $u_2 = 0.0062\,\mathrm{mm}$, $71.17\%$ of peak), and canonical complete-fracture Step~21 ($15{,}051$ elements, $u_2 = 0.0065\,\mathrm{mm}$, $0.514\%$ of peak).}
   \label{fig:ch4-final-case1-md}
+\end{figure}
+
+To verify asymptotic tail agreement against the fixed-mesh endpoint ($0.001960\,\mathrm{kN}$, $0.247\%$ peak), an optional deep-tail extension continued Case~1 from Step~21 through Step~40 ($u_2 = 0.00835\,\mathrm{mm}$, target $0.05\%$ peak, stopped cleanly at $40$ steps; Fig.~\ref{fig:ch4-case1-tail-md}). The extension recorded $0$ rejected attempts and $0/0$ $\damage$/$\hist$ healing across all $40$ accepted steps, one additional disclosed snap exception at Step~22 ($\Delta\abs{\rf_2} = -11.00\%$), and a final reaction force of $0.001920\,\mathrm{kN}$ ($0.255\%$ of peak) on $16{,}357$ elements ($45.6\%$ fewer than the $30{,}056$-element fixed mesh; cumulative solver wall time $15{,}911.1\,\mathrm{s}$ or $4.42\,\mathrm{h}$, driver wall time $18{,}117.5\,\mathrm{s}$ or $5.03\,\mathrm{h}$ with $2.0\%$ preprocessing and $10.2\%$ postprocessing).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig_ch4_case1_tail_c40_mesh_damage.pdf}
+  \caption[Case~1 optional deep-tail extension at Step~40 (mesh and damage)]{Case~1 optional deep-tail extension at Step~40: separate mesh-only (left) and element damage-only (right) panels ($16{,}357$ elements, $u_2 = 0.00835\,\mathrm{mm}$, $\abs{\rf_2} = 0.001920\,\mathrm{kN} = 0.255\%$ of peak, matching the fixed-mesh terminal value $0.247\%$ peak).}
+  \label{fig:ch4-case1-tail-md}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -426,6 +435,8 @@ Table~\ref{tab:ch4-efficiency-breakdown} and Figure~\ref{fig:ch4-cost-efficiency
     \textbf{Case} & \textbf{Fixed Elems} & \textbf{Fixed Wall (h)} & \textbf{Incr.\ Max El.} & \textbf{Elem.\ Red.} & \textbf{Steps (A/R)} & \textbf{Incr.\ Solver incl.\ rej.\ (h)} & \textbf{Pre / Post Share (\% drv)} & \textbf{Incr.\ Driver (h)} & \textbf{Ratio F/I (drv / sol)} \tabularnewline
     \hline
     Case~1 & $30{,}056$ & $5.59$ ($05{:}35{:}41$) & $15{,}051$ & $49.9\%$ & $21/0$ & $2.03$ ($7{,}316.2\,\mathrm{s}$) & $1.3\% / 6.8\%$ & $2.21$ & $2.53\times / 2.75\times$ \tabularnewline
+    \hline
+    Case~1 (tail S40) & $30{,}056$ & $5.59$ ($05{:}35{:}41$) & $16{,}357$ & $45.6\%$ & $40/0$ & $4.42$ ($15{,}911.1\,\mathrm{s}$) & $2.0\% / 10.2\%$ & $5.03$ & $1.11\times / 1.27\times$ \tabularnewline
     \hline
     Case~2$^{a}$ & $50{,}024$ & $35.92$ ($35{:}55{:}12$) & $12{,}848$ & $74.3\%$ & $23/0$ & $2.24$ ($8{,}076.6\,\mathrm{s}$) & $2.7\% / 8.4\%$ & $2.52$ & $14.24\times / 16.01\times$ \tabularnewline
     \hline
