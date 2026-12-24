@@ -1,0 +1,42 @@
+{
+  "schema": "C2_V21DISC4L0_R15_FINALSTAGE075_OFFLINE_VALIDATION_V1",
+  "date_utc": "2026-12-24",
+  "config": "case2_v24.json",
+  "change": "final_stage_band trigger lowered from tip_x>=0.85*W to tip_x>=0.75*W; guard unchanged: rect x=0.75W..right edge, y extent same as selected tip/rightmost hotspot bbox, h<=l0/2 inside band (base allowed, no gradual-ring relaxation); hotspot path-ahead guard retained outside band; slit/hole exclusions retained.",
+  "tests": [
+    {
+      "donor_cycle": 21,
+      "measured_tip_x_mm": 0.780318,
+      "triggered": true,
+      "threshold_x_mm": 0.75,
+      "rect_mm": [0.75, 1.0, 0.620954, 0.665399],
+      "hotspot_id": 1,
+      "h_guard_after": {"band_elem_count": 5533, "h_max_mm": 0.0037331834437964026, "frac_h_le_l0_half": 1.0, "passed": true, "max_allowed_h_mm": 0.00375},
+      "hotspot_guards": "id0 PASS selected=0; id1 PASS max_selected_x_mm=0.82254625 < allowed=0.874981",
+      "elems_after": 12101,
+      "iterations": [
+        {"iteration": 1, "seeds": 96, "elems_after": 9387, "h_max_after_mm": 0.011634976071635378, "h_guard_passed": false},
+        {"iteration": 2, "seeds": 121, "elems_after": 10087, "h_max_after_mm": 0.00781294437389139, "h_guard_passed": false},
+        {"iteration": 3, "seeds": 301, "elems_after": 12060, "h_max_after_mm": 0.004656787396319573, "h_guard_passed": false},
+        {"iteration": 4, "seeds": 7, "elems_after": 12101, "h_max_after_mm": 0.0037331834437964026, "h_guard_passed": true}
+      ]
+    },
+    {
+      "donor_cycle": 22,
+      "measured_tip_x_mm": 0.887505,
+      "triggered": true,
+      "threshold_x_mm": 0.75,
+      "rect_mm": [0.75, 1.0, 0.61786, 0.665656],
+      "hotspot_id": 1,
+      "h_guard_after": {"band_elem_count": 6619, "h_max_mm": 0.003733162298915587, "frac_h_le_l0_half": 1.0, "passed": true, "max_allowed_h_mm": 0.00375},
+      "hotspot_guards": "id0 PASS selected=0; id1 PASS max_selected_x_mm=0.92581875 < allowed=0.972506",
+      "elems_after": 12844,
+      "iterations": 3
+    }
+  ],
+  "expected_cycle21_resume": {
+    "resume_from_accepted_cycle": 21,
+    "cycle22": "donor c21 tip 0.780318>=0.75 -> final-stage band active already at c22; rect [0.75,1.0,0.620954,0.665399], 12,101 elems, h_guard PASS, guards PASS",
+    "cycle23": "from accepted c22 donor; final band remains active if tip>=0.75"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R15",
+  "campaign_id": "AUTODRV_V1_CASE2_V21DISC4L0_R15",
+  "config_max_cycles": 40,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v24.json",
+  "config_u2_advance_mm": 0.0003,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v21disc4l0_r15_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R15_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "c894d1b983e6863ad422f6c597b1a84b67efce1a685656c8e2aef284f8472949",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v24.json": "cabd8e7cbe95f365ccfcbbd7b844e31e05fafa210a9aead6afc6c28dce8f43fc",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "8715f9f3a071fd1f34554f3ccc9e3c1d9021e9f31219b8e9dd4fc2e307d17e02"
+  },
+  "files": {
+    "AUTODRV_C2_BUNDLE.tar.gz": "844fe784de07a86aaf390fc41e44c7f1797ba402d6da67a2c1d944e6d1b71d75",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R15.pbs": "8398704182bda18b65f5a42ada8e0a1e05e4530201b7baf2c64be836a1fcdec5"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V21DISC4L0_R15",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc4l0_fresh_entryq/submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R15.pbs\"",
+      "command_sha256": "2c7c7c57accf6ff3385591792e24f19eeaf2132d42e8b0cf2e839d6402df3459",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R15",
+      "input": "AUTODRV_C2_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R15.pbs",
+      "purpose": "Autonomous Method C case2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 36
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN_V21DISC4L0_R15",
+  "purpose": "C2 V21DISC4L0_R15 owner-directed: resume accepted cycle21 from fresh run; lower final-stage band trigger from tip_x>=0.85W to tip_x>=0.75W with guard unchanged (c21 tip x .7803>=.75 triggers at cycle22; c22 tip .8875 triggers at cycle23); rectangular band x=0.75W..right edge with same y extent as selected tip/rightmost hotspot bbox, enforce h<=l0/2 inside band (base limit .5l0, no gradual ring relaxation), hotspot path guard applies outside band; same donor/R=4*l0/multi-hotspot/enhanced20deg repair/saturated_tol0.05/line_search=false/gates; mediumq 64GB/36h; run_dir fresh_entryq.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc4l0_fresh_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 36
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC4L0_R15",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}
