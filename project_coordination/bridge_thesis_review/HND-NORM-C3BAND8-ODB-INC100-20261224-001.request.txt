@@ -1,0 +1,49 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the Case 3 band-refined normal benchmark.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C3BAND8-ODB-INC100-20261224-001",
+  "correlation_id": "HND-NORM-C3BAND8-ODB-INC100-20261224-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "The running BAND8 solve was only at increment 122; the latest ODB-stored frame is increment 100 (FREQ=100). Severance is not yet reached.",
+    "expected_numerical_result": "Future severance RF2<=5% of peak; at inc100 terminal is 77.07% of BAND6 peak.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "BAND8_RUNNING_ODB_LAST_FRAME_EXTRACTED",
+  "job": {"pbs": "1431457.mmaster02", "state": "R", "walltime_at_snapshot": "04:22:39"},
+  "odb_frame": {
+    "snapshot": "ODB 3.7 GB copied read-only to snapshot_1431457_odb while job kept running",
+    "step": "Step-2", "frames_in_step": 2, "frame_increment": 100, "frame_description": "Increment 100: Step Time = 0.1000",
+    "step_time": 0.1000, "u2_mm": 0.0750606, "rf2_kn": 4.7562274,
+    "rf2_pct_of_band6_peak_6.1711_kn": 77.07,
+    "live_at_snapshot_note": "dat at snapshot time had advanced to inc 122: u2 0.0787988 mm, RF2 4.3017 kN = 69.7% of BAND6 peak"
+  },
+  "damage": {
+    "field": "SDV1 (phase-field d)", "model": "elements >0.5: 336; >0.9: 108",
+    "gt_0.5_extent_mm": {"x": [10.02, 14.84], "y": [69.15, 70.38]},
+    "gt_0.9_extent_mm": {"x": [10.04, 14.14], "y": [69.56, 70.10]},
+    "crack_path_vs_central_hole": "straight damage zone from notch tip (x~10, y~70) to x~14.8 mm; central hole spans x~28-44, y~40-67; tip still ~13-15 mm short, not connected.",
+    "not_severed": true
+  },
+  "figures": {
+    "commit": "db9a91119b78d1729b0863a631afec2c1b3445f7",
+    "mesh_only_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/db9a91119b78d1729b0863a631afec2c1b3445f7/figures/normal_baseline_r3/case3_band8_odb_mesh_only_20261224.png",
+    "damage_only_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/db9a91119b78d1729b0863a631afec2c1b3445f7/figures/normal_baseline_r3/case3_band8_odb_damage_only_inc100_20261224.png"
+  },
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "next_operation": "Continue monitoring 1431457 to terminal/severance; extract later damage frames when ODB writes inc 200.",
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose, INCLUDING both handoff_id and correlation_id:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C3BAND8-ODB-INC100-20261224-001","correlation_id":"HND-NORM-C3BAND8-ODB-INC100-20261224-001","decision":"APPROVE|APPROVE_WITH_NOTES|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
