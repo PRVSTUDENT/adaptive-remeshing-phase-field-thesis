@@ -41,7 +41,7 @@ Full usage examples, CLI flags, output schemas, and developer extension instruct
 \chapter{Supplementary material and run record}
 \label{app:Supplementary}
 
-This appendix collects implementation details, exact locally refined region coordinates, boundary conditions and loading schedules, secondary benchmark variants, detailed Case~1 solver data, and the consolidated run-record table (job IDs, compute nodes, and subroutine hashes are kept here in one place only).
+This appendix collects implementation details, exact locally refined region coordinates, per-case reproducibility parameter tables and software-environment notes, secondary benchmark variants, detailed Case~1 solver data, and the consolidated run-record table (job IDs, compute nodes, and subroutine hashes are kept here in one place only).
 
 \section{UEL state-variable layout and capacity extension}
 \label{app:svars}
@@ -62,6 +62,114 @@ Constitutive evaluation in \texttt{f42\_mixed\_uel.for} spans two verified build
   \item \textbf{Case~4}: seven voids at $(0.15, 0.40)$, $(0.50, 0.55)$, $(0.85, 0.50)$ ($R = 0.10\,\mathrm{mm}$) and $(0.30, 0.60)$, $(0.70, 0.60)$, $(0.40, 0.35)$, $(0.65, 0.35)$ ($R = 0.05\,\mathrm{mm}$); fixed baseline box $[-0.01, 1.01] \times [0.20, 0.80]\,\mathrm{mm}$ ($155{,}054$ elements); earlier adaptive region ($15{,}708$ elements) deployed around the five upper voids. Adaptive loading: $u_2^{(0)} = 0.0050\,\mathrm{mm}$, $\Delta u_2 = 0.0005\,\mathrm{mm}$; fixed \texttt{*STATIC} and \texttt{RIKS} (\texttt{IA=15}): Step~1 to $0.0050\,\mathrm{mm}$, Step~2 target $0.010105\,\mathrm{mm}$.
   \item \textbf{Isoparametric \& outside-hull clamp details}: In Case~3, 4-node quads use natural coordinates $(\xi, \eta) \in [-1, 1]^2$ with bilinear shape functions; for nodal diagnostics $(\uvec, \damage)$, points outside a previous cell trigger a global scan minimizing $\max(0, \abs{\xi}-1, \abs{\eta}-1)$ with $(\xi, \eta)$ clamped to $[-1, 1]$ and $\damage \in [0, 1]$. Triangles use normalized barycentric coordinates $(\lambda_1, \lambda_2, \lambda_3)$. For Gauss-point $\hist$ on quad new meshes, global fallback scans previous bounding boxes within $10^{-5}\,\mathrm{mm}$ and enforces \texttt{convex\_clamp} to $[\min \hist_{\mathrm{prev}}, \max \hist_{\mathrm{prev}}]$ ($\ge 0$); triangle new meshes search a $3\times 3$ stencil of $2.5\,\mathrm{mm}$ bins and average previous GP values. Unmatched points default to $0.0$. In Cases~1, 2, and~4, no isoparametric inversion is used: nodal $\damage$ and GP $\hist$ use a $3\times 3$ spatial-bin nearest lookup (\texttt{bin\_size = 0.0500 mm}, search reach $\approx 0.05$--$0.14\,\mathrm{mm}$, unmatched fallback $0.0$), respecting the notch-flank sign partition at $y = 0.50\,\mathrm{mm}$ in Cases~1 and~2.
 \end{itemize}
+
+\section{Reproducibility parameter tables and software environment}
+\label{app:repro-params}
+
+\paragraph*{Software and compute environment.}
+All incremental adaptive runs documented in Chapter~\ref{ch:MethodC} used the external Python driver version \texttt{2.3.0} around Abaqus/Standard and Abaqus/CAE (cluster: Abaqus~2023 with embedded Python~2.7; local workstation: Abaqus~2024 with embedded Python~3.10 \citep{Abaqus2023,Abaqus2024ReleaseNotes}). Because \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for} is \textbf{not qualified for multi-rank MPI}, every incremental and serial reference \texttt{UEL} analysis executes as a single-rank serial process (\texttt{cpus=1}) inside a single scheduler allocation (no per-step job resubmission). Cluster PBS queues appearing in committed job scripts are \texttt{entryq}, \texttt{entry\_\allowbreak imfdfkmq}, \texttt{mediumq} (36\,h budget noted for Cases~3 and~4), \texttt{normal\_\allowbreak imfdfkmq}, \texttt{short}, and \texttt{testq}; exact Fortran compiler version, host CPU model, and node-level peak RAM capacity are not stated in the committed configuration snapshots. Exact subroutine SHA-256 hashes and capacity builds ($N_{\mathrm{capacity}}=150{,}000$ baseline vs.\ $200{,}000$ extended) are listed solely in Table~\ref{tab:app-run-inventory}.
+
+Tables~\ref{tab:app-params-case1}--\ref{tab:app-params-case4} list the exact parameters extracted from the committed configuration snapshots (\texttt{config\_\allowbreak snapshot.json}) for the final incremental framework configurations across Cases~1--4 (thesis Case~4 maps to \texttt{case5} in earlier repository artifacts). Any parameter absent from the committed snapshot or source paper is marked explicitly.
+
+\begin{table}[htbp]
+  \centering
+  \captionabove[Reproducibility parameters for Case~1 (incremental configuration)]{Reproducibility parameters for Case~1 from committed driver \texttt{2.3.0} configuration snapshot.}
+  \label{tab:app-params-case1}
+  \begingroup
+  \setlength{\tabcolsep}{3.5pt}
+  \scriptsize
+  \begin{tabular}{|p{3.6cm}|p{9.8cm}|}
+    \hline
+    \textbf{Parameter Group} & \textbf{Committed Value / Note} \tabularnewline
+    \hline
+    Geometry & $1.0\times 1.0\,\mathrm{mm}$ plate; edge notch $a_0=0.50\,\mathrm{mm}$ at $y=0.50\,\mathrm{mm}$; $0$ holes; plane strain, $t=1.0\,\mathrm{mm}$. \tabularnewline
+    Material \& length scale & $E=210.0\,\mathrm{GPa}$, $\nu=0.3$, $\Gc=0.0027\,\mathrm{kN/mm}$, $k_{\mathrm{res}}=10^{-7}$, $\lzero=0.0075\,\mathrm{mm}$. \tabularnewline
+    Element types \& \texttt{UEL} note & Coincident Layer-1 phase \texttt{UEL} (\texttt{JTYPE=1} Q4 / \texttt{3} T3), Layer-2 mech.\ \texttt{UEL} (\texttt{JTYPE=2} Q4 / \texttt{4} T3), Layer-3 dummy \texttt{CPE4}/\texttt{CPE3} \texttt{UMAT}; uses \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for} variant (hashes in Table~\ref{tab:app-run-inventory}). \tabularnewline
+    Initial refinement \& $h$ targets & Initial notch-tip disc radius $4\lzero$ ($h \le \lzero/2 = 0.00375\,\mathrm{mm}$); no hole annuli ($0$ holes); active-band guard enforces $h/\lzero \le 0.5$ within $3\lzero$ of tip; min elem.\ area $10^{-5}\,\mathrm{mm}^2$. \tabularnewline
+    Trigger \& adaptive rules & First remesh at causal $\max(\damage) \ge 0.30$; refinement ratio $1.25$ (red--green, max level $3$, max $3$ iters), $\damage_{\mathrm{node}} \ge 0.15$, $\damage_{\mathrm{elem}} \ge 0.60$, top $2\%$ / $150$ indicator proxy cells; half-height $0.05\,\mathrm{mm}$, ahead $0.085\,\mathrm{mm}$, wake back $0.002\,\mathrm{mm}$, flank-aware, arc snap-back off, hole clearance $0.0\,\mathrm{mm}$. \tabularnewline
+    Advance, limits \& rollback & $\Delta u_2 = 7.5\times 10^{-5}\,\mathrm{mm}$ (late stage $<50\%$ peak: $3.75\times 10^{-5}\,\mathrm{mm}$); max $40$ steps, max $3$ halvings ($\frac{1}{2}, \frac{1}{4}, \frac{1}{8}$), iteration cap $90$, continuity tolerance $5.0\%$, complete fracture $\le 5\%$ peak; snap exception enabled below $40\%$ peak (falling $\abs{\rf_2}$, $0/0$ healing, $\abs{\Delta E_{\mathrm{frac}}} \le 10\%$). \tabularnewline
+    Step-1 / Step-2 solver controls & Step~1: line search off, \texttt{time\_inc\_controls} $[120,120,140,200,150,4,100,10]$. Step~2: $80$ inc.\ ($100$ late stage), cosine ramp ($25$ pts), settle fraction $0.40$ ($0.45$ late), extrapolation \texttt{NO}, line search off. \tabularnewline
+    Compute \& timeouts & \texttt{cpus=1} (serial), \texttt{memory\_gb=16}, wall budget $39{,}600\,\mathrm{s}$, per-attempt timeout $14{,}400\,\mathrm{s}$, inactivity timeout $7{,}200\,\mathrm{s}$; path-ahead guard enabled (max tip jump $0.5\,\mathrm{mm}$, max regression $0.02\,\mathrm{mm}$). \tabularnewline
+    Missing in snapshot & Exact Fortran compiler version, node CPU model, and PBS queue string not recorded inside \texttt{config\_\allowbreak snapshot.json}. \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \captionabove[Reproducibility parameters for Case~2 (incremental configuration)]{Reproducibility parameters for Case~2 from committed driver \texttt{2.3.0} configuration snapshot.}
+  \label{tab:app-params-case2}
+  \begingroup
+  \setlength{\tabcolsep}{3.5pt}
+  \scriptsize
+  \begin{tabular}{|p{3.6cm}|p{9.8cm}|}
+    \hline
+    \textbf{Parameter Group} & \textbf{Committed Value / Note} \tabularnewline
+    \hline
+    Geometry & $1.0\times 1.0\,\mathrm{mm}$ plate; edge notch $a_0=0.50\,\mathrm{mm}$ at $y=0.50\,\mathrm{mm}$; $1$ off-axis hole $(0.65,0.65)$, $R=0.10\,\mathrm{mm}$; plane strain, $t=1.0\,\mathrm{mm}$. \tabularnewline
+    Material \& length scale & $E=210.0\,\mathrm{GPa}$, $\nu=0.3$, $\Gc=0.0027\,\mathrm{kN/mm}$, $k_{\mathrm{res}}=10^{-7}$, $\lzero=0.0075\,\mathrm{mm}$. \tabularnewline
+    Element types \& \texttt{UEL} note & Same three-layer Q4/T3 \texttt{UEL} + dummy \texttt{CPE4}/\texttt{CPE3} \texttt{UMAT} architecture as Case~1 (hashes in Table~\ref{tab:app-run-inventory}). \tabularnewline
+    Initial refinement \& $h$ targets & Initial notch-tip disc radius $4\lzero$ ($h \le \lzero/2 = 0.00375\,\mathrm{mm}$) plus thin hole annulus; \texttt{enforce\_h\_le\_l0\_half=true}; min elem.\ area $10^{-5}\,\mathrm{mm}^2$. \tabularnewline
+    Trigger \& adaptive rules & First remesh at causal $\max(\damage) \ge 0.30$; refinement ratio $1.25$ (red--green, max level $3$, max $3$ iters), $\damage_{\mathrm{node}} \ge 0.15$, $\damage_{\mathrm{elem}} \ge 0.60$, top $2\%$ / $150$ proxy cells; half-height $0.05\,\mathrm{mm}$, ahead $0.085\,\mathrm{mm}$, wake back $0.002\,\mathrm{mm}$, flank-aware, arc snap-back \textbf{on}, hole clearance $0.01\,\mathrm{mm}$. \tabularnewline
+    Advance, limits \& rollback & $\Delta u_2 = 0.0003\,\mathrm{mm}$ (late stage $<50\%$ peak: $0.00015\,\mathrm{mm}$); max $40$ steps, max $3$ halvings, continuity tolerance $5.0\%$, complete fracture $\le 5\%$ peak; snap exception enabled below $40\%$ peak (same rules as Case~1). \tabularnewline
+    Step-1 / Step-2 solver controls & Step~1: line search off. Step~2: $80$ inc.\ ($100$ late stage), cosine ramp, settle fraction $0.40$ ($0.45$ late), extrapolation \texttt{NO}, line search off. \tabularnewline
+    Compute \& timeouts & \texttt{cpus=1} (serial), \texttt{memory\_gb=16}, wall budget $39{,}600\,\mathrm{s}$, per-attempt timeout $14{,}400\,\mathrm{s}$, inactivity timeout $7{,}200\,\mathrm{s}$. \tabularnewline
+    Missing in snapshot & \texttt{donor\_h\_guard}, \texttt{iteration\_cap}, \texttt{step1\_time\_inc\_controls}, and \texttt{path\_ahead\_guard} are \textbf{not set} in the committed Case~2 snapshot; compiler/CPU/queue strings absent. \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \captionabove[Reproducibility parameters for Case~3 (incremental configuration, pending final run)]{Reproducibility parameters for Case~3 from committed driver \texttt{2.3.0} configuration snapshot (final incremental and reference runs still pending).}
+  \label{tab:app-params-case3}
+  \begingroup
+  \setlength{\tabcolsep}{3.5pt}
+  \scriptsize
+  \begin{tabular}{|p{3.6cm}|p{9.8cm}|}
+    \hline
+    \textbf{Parameter Group} & \textbf{Committed Value / Note} \tabularnewline
+    \hline
+    Geometry & $65.0\times 120.0\,\mathrm{mm}$ plate; edge notch $a_0=10.0\,\mathrm{mm}$ at $y=70.0\,\mathrm{mm}$; $3$ circular holes (central void + $2$ loading pins, Fig.~\ref{fig:ch4-geom-bcs}); plane strain, $t=1.0\,\mathrm{mm}$ (source paper $t$ unstated). \tabularnewline
+    Material \& length scale & $E=210.0\,\mathrm{GPa}$, $\nu=0.3$, $\Gc=0.00228\,\mathrm{kN/mm}$, $k_{\mathrm{res}}=10^{-7}$, $\lzero=0.285\,\mathrm{mm}$. \tabularnewline
+    Element types \& \texttt{UEL} note & Same three-layer Q4/T3 \texttt{UEL} + dummy \texttt{CPE4}/\texttt{CPE3} \texttt{UMAT} architecture as Case~1 (hashes in Table~\ref{tab:app-run-inventory}). \tabularnewline
+    Initial refinement \& $h$ targets & Initial notch-tip disc radius $4\lzero$ ($h \le \lzero/2 = 0.1425\,\mathrm{mm}$); active-band guard enforces $h/\lzero \le 0.5$ within $3\lzero$ of tip; min elem.\ area $0.015\,\mathrm{mm}^2$. \tabularnewline
+    Trigger \& adaptive rules & First remesh at causal $\max(\damage) \ge 0.30$; refinement ratio $1.25$ (red--green, max level $4$, max $5$ iters), $\damage_{\mathrm{node}} \ge 0.15$, $\damage_{\mathrm{elem}} \ge 0.60$, top $4\%$ / $180$ proxy cells; half-height $3.0\,\mathrm{mm}$, ahead $3.0\,\mathrm{mm}$, wake back $0.5\,\mathrm{mm}$, flank-aware, arc snap-back on, hole clearance $0.5\,\mathrm{mm}$. \tabularnewline
+    Advance, limits \& rollback & $\Delta u_2 = 0.00625\,\mathrm{mm}$ (late stage $<50\%$ peak: $0.003125\,\mathrm{mm}$); max $30$ steps, max $3$ halvings ($\frac{1}{2}, \frac{1}{4}, \frac{1}{8}$), iteration cap $90$, continuity tolerance $5.0\%$, complete fracture $\le 5\%$ peak; snap exception enabled below $40\%$ peak. \tabularnewline
+    Step-1 / Step-2 solver controls & Step~1: line search off, \texttt{time\_inc\_controls} $[120,120,140,200,150,4,100,10]$. Step~2: $100$ inc.\ ($120$ late stage), cosine ramp, settle fraction $0.48$ ($0.48$ late), extrapolation \texttt{NO}, line search off. \tabularnewline
+    Compute \& timeouts & \texttt{cpus=1} (serial), \texttt{memory\_gb=64}, wall budget $122{,}400\,\mathrm{s}$ (36\,h \texttt{mediumq} noted), per-attempt timeout $14{,}400\,\mathrm{s}$, inactivity timeout $7{,}200\,\mathrm{s}$; path-ahead guard enabled (max jump $10.0\,\mathrm{mm}$, max regression $0.5\,\mathrm{mm}$). \tabularnewline
+    Missing / unstated & Final Case~3 run outputs \textbf{pending}; out-of-plane thickness $t$ and plane-stress/strain selection \textbf{not stated} in \citet{PandeyKumar2025}; compiler/CPU specs absent. \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \captionabove[Reproducibility parameters for Case~4 (incremental configuration)]{Reproducibility parameters for Case~4 (seven-hole benchmark) from committed driver \texttt{2.3.0} configuration snapshot.}
+  \label{tab:app-params-case4}
+  \begingroup
+  \setlength{\tabcolsep}{3.5pt}
+  \scriptsize
+  \begin{tabular}{|p{3.6cm}|p{9.8cm}|}
+    \hline
+    \textbf{Parameter Group} & \textbf{Committed Value / Note} \tabularnewline
+    \hline
+    Geometry & $1.0\times 1.0\,\mathrm{mm}$ plate; \textbf{no geometric notch} (\texttt{slit\_a0=-1.0}); $7$ circular holes (coordinates in Sec.~\ref{app:corridors}); plane strain, $t=1.0\,\mathrm{mm}$. \tabularnewline
+    Material \& length scale & $E=210.0\,\mathrm{GPa}$, $\nu=0.3$, $\Gc=0.0027\,\mathrm{kN/mm}$, $k_{\mathrm{res}}=10^{-7}$, $\lzero=0.0080\,\mathrm{mm}$. \tabularnewline
+    Element types \& \texttt{UEL} note & Same three-layer Q4/T3 \texttt{UEL} + dummy \texttt{CPE4}/\texttt{CPE3} \texttt{UMAT} architecture; large fixed grid requires extended capacity build (hashes in Table~\ref{tab:app-run-inventory}). \tabularnewline
+    Initial refinement \& $h$ targets & \textbf{Annuli-only} initial refinement around all $7$ holes (no notch-tip disc); active-band guard enforces $h/\lzero \le 0.5$ ($0.0040\,\mathrm{mm}$) within $3\lzero$ of active tip; min elem.\ area $10^{-5}\,\mathrm{mm}^2$. \tabularnewline
+    Trigger \& adaptive rules & First remesh at causal $\max(\damage) \ge 0.30$; refinement ratio $1.25$ (red--green, max level $3$, max $3$ iters), $\damage_{\mathrm{node}} \ge 0.15$, $\damage_{\mathrm{elem}} \ge 0.60$, top $2\%$ / $150$ proxy cells; half-height $0.05\,\mathrm{mm}$, ahead $0.10\,\mathrm{mm}$, wake back $0.002\,\mathrm{mm}$, flank-aware, arc snap-back on, hole clearance $0.01\,\mathrm{mm}$. \tabularnewline
+    Advance, limits \& rollback & $\Delta u_2 = 0.0001\,\mathrm{mm}$ (late stage $<50\%$ peak: $5\times 10^{-5}\,\mathrm{mm}$); max $40$ steps, max $3$ halvings, iteration cap $90$, continuity tolerance $5.0\%$, complete fracture $\le 5\%$ peak; snap exception enabled below $40\%$ peak. \tabularnewline
+    Step-1 / Step-2 solver controls & Step~1: line search off, \texttt{time\_inc\_controls} $[120,120,140,200,150,4,100,10]$. Step~2: $80$ inc.\ ($100$ late stage), cosine ramp, settle fraction $0.40$ ($0.45$ late), extrapolation \texttt{NO}, line search off. \tabularnewline
+    Compute \& timeouts & \texttt{cpus=1} (serial), \texttt{memory\_gb=16}, wall budget $39{,}600\,\mathrm{s}$, per-attempt timeout $28{,}800\,\mathrm{s}$ (raised from $14{,}400\,\mathrm{s}$ after initial coarse-step timeout; \texttt{mediumq} 36\,h noted), inactivity timeout $7{,}200\,\mathrm{s}$; path-ahead guard enabled (max jump $0.5\,\mathrm{mm}$, max regression $0.02\,\mathrm{mm}$). \tabularnewline
+    Missing in snapshot & Exact Fortran compiler version and node CPU model not recorded inside \texttt{config\_\allowbreak snapshot.json}. \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
 
 \section{Secondary run variants, earlier Case 1 solver data, and run record}
 \label{app:run-inventory}
