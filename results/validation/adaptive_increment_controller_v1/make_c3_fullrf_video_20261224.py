@@ -15,8 +15,8 @@ ROOT=Path(r"D:\Master thesis\autonomous-driver-v1"); HERE=ROOT/"results/validati
 EV_R4=HERE/"autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4"; HIST=EV_R4/"full_history.json"
 FRAMES_MANIFEST=HERE/"C3_V21DISC4L0_R4_all_cycles_separate_frames_20261224.json"
 GZ=HERE/"C3_donor_coarse_odb_extract_20261223.json.gz"
-OUT_MP4=HERE/"C3_V21DISC4L0_R4_fullRF_donor_cycles1_48_RFu_mesh_damage_20261224.mp4"
-OUT_MANIFEST=HERE/"C3_V21DISC4L0_R4_fullRF_donor_cycles1_48_RFu_mesh_damage_20261224.json"
+OUT_MP4=HERE/"C3_V21DISC4L0_R4_fullRF_donor_cycles1_49_RFu_mesh_damage_20261224.mp4"
+OUT_MANIFEST=HERE/"C3_V21DISC4L0_R4_fullRF_donor_cycles1_49_RFu_mesh_damage_20261224.json"
 OUT_SCRIPT=Path(__file__).resolve(); CUTOFF_INC=451
 BOUNDS=(0.0,65.0,0.0,120.0); HOLES=[(36.5,51.0,10.0),(20.0,20.0,5.0),(20.0,100.0,5.0)]
 def sha(p):
@@ -82,7 +82,7 @@ def main():
   print(f"frame {cyc}/{last} {att} elems={elems} dmax={float(dv.max()):.3f}",flush=True)
  ff=subprocess.run(["ffmpeg","-y","-framerate",str(args.fps),"-i",str(fdir/"frame_%02d.png"),"-c:v","libx264","-pix_fmt","yuv420p","-crf","20","-preset","medium","-movflags","+faststart",str(OUT_MP4)],capture_output=True,text=True)
  if ff.returncode!=0: print(ff.stderr[-4000:]); raise SystemExit(ff.returncode)
- manifest={"schema":"C3_V21DISC4L0_R4_FULLRF_DONOR_CYCLES1_48_VIDEO_MANIFEST_V1","case_id":"case3","job_id":"1431324.mmaster02","job_name":"PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R4_MQ64","status":"RUNNING","latest_accepted_cycle":last,"cycles":[1,last],"fps":args.fps,"frames":len(paths),"mp4_path":str(OUT_MP4.relative_to(ROOT)).replace("\\","/"),"mp4_sha256":sha(OUT_MP4),"mp4_bytes":OUT_MP4.stat().st_size,"script":str(OUT_SCRIPT.relative_to(ROOT)).replace("\\","/"),"script_sha256":sha(OUT_SCRIPT),"peak_rf2_kN":peak,"severance_threshold_kN":thr,"latest_rf2_kN":float(acc[-1]["rf2_end_kN"]),"latest_pct_of_peak":float(acc[-1]["rf2_pct_of_peak"]),"severed":False,"donor_curve":{"source_gz":str(GZ.relative_to(ROOT)).replace("\\","/"),"source_gz_sha256":sha(GZ),"cutoff_inc":CUTOFF_INC,"increments_plotted":len(donor),"start_point":[0.0,0.0],"endpoint_u2_mm":du[-1],"endpoint_rf2_kN":dr[-1],"matched_history_coarse_u2_mm":float(coarse["u2_end_mm"]),"matched_history_coarse_rf2_kN":float(coarse["rf2_end_kN"])},"columns":["RF2-u2 from (0,0) donor inc 0-451 + cycles 1-48","mesh-only snapshot","damage-only contour no mesh edges"],"bounds_mm":list(BOUNDS),"holes_mm":HOLES,"source_snapshots":recs}
+ manifest={"schema":"C3_V21DISC4L0_R4_FULLRF_DONOR_CYCLES1_49_VIDEO_MANIFEST_V1","case_id":"case3","job_id":"1431324.mmaster02","job_name":"PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_R4_MQ64","status":"RUNNING","latest_accepted_cycle":last,"cycles":[1,last],"fps":args.fps,"frames":len(paths),"mp4_path":str(OUT_MP4.relative_to(ROOT)).replace("\\","/"),"mp4_sha256":sha(OUT_MP4),"mp4_bytes":OUT_MP4.stat().st_size,"script":str(OUT_SCRIPT.relative_to(ROOT)).replace("\\","/"),"script_sha256":sha(OUT_SCRIPT),"peak_rf2_kN":peak,"severance_threshold_kN":thr,"latest_rf2_kN":float(acc[-1]["rf2_end_kN"]),"latest_pct_of_peak":float(acc[-1]["rf2_pct_of_peak"]),"severed":False,"donor_curve":{"source_gz":str(GZ.relative_to(ROOT)).replace("\\","/"),"source_gz_sha256":sha(GZ),"cutoff_inc":CUTOFF_INC,"increments_plotted":len(donor),"start_point":[0.0,0.0],"endpoint_u2_mm":du[-1],"endpoint_rf2_kN":dr[-1],"matched_history_coarse_u2_mm":float(coarse["u2_end_mm"]),"matched_history_coarse_rf2_kN":float(coarse["rf2_end_kN"])},"columns":["RF2-u2 from (0,0) donor inc 0-451 + cycles 1-49","mesh-only snapshot","damage-only contour no mesh edges"],"bounds_mm":list(BOUNDS),"holes_mm":HOLES,"source_snapshots":recs}
  OUT_MANIFEST.write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n",encoding="utf-8")
  print(json.dumps({"mp4":str(OUT_MP4),"bytes":OUT_MP4.stat().st_size,"sha256":manifest["mp4_sha256"],"frames":len(paths),"donor_pts":len(donor)}))
 if __name__=="__main__": main()
