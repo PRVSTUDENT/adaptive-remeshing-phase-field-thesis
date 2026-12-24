@@ -329,6 +329,25 @@ def validate_case_config(raw: Dict[str, Any]) -> None:
     sev = cyc.get("severance") or {}
     if _clean_float(sev.get("rf2_fraction_of_peak")) != SEVERANCE_RF2_FRACTION:
         errs.append(f"cycle.severance.rf2_fraction_of_peak must stay {SEVERANCE_RF2_FRACTION}")
+    tail_ext = cyc.get("rf_tail_extension")
+    if tail_ext is not None:
+        if not isinstance(tail_ext, dict):
+            errs.append("cycle.rf_tail_extension must be a dict")
+        elif bool(tail_ext.get("enabled", False)):
+            tf = _clean_float(tail_ext.get("target_rf2_fraction_of_peak"))
+            if tf is None or not (0.0 < tf < SEVERANCE_RF2_FRACTION):
+                errs.append(
+                    f"cycle.rf_tail_extension.target_rf2_fraction_of_peak must be in (0, {SEVERANCE_RF2_FRACTION})"
+                )
+            tadv = tail_ext.get("u2_advance_mm")
+            if tadv is not None and (_clean_float(tadv) is None or float(tadv) <= 0.0):
+                errs.append("cycle.rf_tail_extension.u2_advance_mm must be > 0")
+            tincs = tail_ext.get("step2_num_increments")
+            if tincs is not None and (isinstance(tincs, bool) or int(tincs) < 1):
+                errs.append("cycle.rf_tail_extension.step2_num_increments must be >= 1")
+            tset = tail_ext.get("step2_settle_frac")
+            if tset is not None and (_clean_float(tset) is None or not (0.0 <= float(tset) < 0.5)):
+                errs.append("cycle.rf_tail_extension.step2_settle_frac must be in [0.0, 0.5)")
     adv = _clean_float(cyc.get("u2_advance_mm"))
     if adv is None or adv <= 0:
         errs.append("cycle.u2_advance_mm must be > 0")
@@ -1011,6 +1030,7 @@ class AutonomousDriver:
         self.halving_level = 0
         self.current_advance_mm = float(cfg["cycle"]["u2_advance_mm"])
         self.late_stage_active = False
+        self.tail_extension_active = False
         self.rejected_streak_in_cycle = 0
         self.peak_rf2_kN = 0.0
         self.in_progress: Optional[Dict[str, Any]] = None
@@ -1075,6 +1095,7 @@ class AutonomousDriver:
             "halving_level": self.halving_level,
             "current_advance_mm": self.current_advance_mm,
             "late_stage_active": bool(self.late_stage_active),
+            "tail_extension_active": bool(self.tail_extension_active),
             "rejected_streak_in_cycle": self.rejected_streak_in_cycle,
             "donor": self.donor,
             "base_donor": self.base_donor,
@@ -1119,6 +1140,7 @@ class AutonomousDriver:
         self.halving_level = int(cp["halving_level"])
         self.current_advance_mm = float(cp["current_advance_mm"])
         self.late_stage_active = bool(cp.get("late_stage_active", False))
+        self.tail_extension_active = bool(cp.get("tail_extension_active", False))
         self.rejected_streak_in_cycle = int(cp["rejected_streak_in_cycle"])
         self.peak_rf2_kN = float(cp["peak_rf2_kN"])
         self.in_progress = cp.get("in_progress")
@@ -1167,15 +1189,27 @@ class AutonomousDriver:
         if bool(late_cfg.get("enabled", False)) and self.peak_rf2_kN > 0 and donor.get("rf2_kN") is not None:
             if 100.0 * float(donor["rf2_kN"]) / self.peak_rf2_kN < float(late_cfg.get("rf2_below_pct_of_peak", 50.0)):
                 late_active = True
+        tail_cfg = (self.cfg.get("cycle") or {}).get("rf_tail_extension") or {}
+        tail_active = bool(
+            bool(tail_cfg.get("enabled", False))
+            and self.peak_rf2_kN > 0
+            and donor.get("rf2_kN") is not None
+            and float(donor["rf2_kN"]) <= SEVERANCE_RF2_FRACTION * self.peak_rf2_kN + 1e-15
+        )
+        new_hl = 1 if early_active else 0
+        if tail_active and tail_cfg.get("u2_advance_mm") is not None:
+            new_adv = float(tail_cfg["u2_advance_mm"])
+            new_hl = 0
         old_status = self.status
         old_resume_epoch = int(self.resume_epoch)
         self.donor = donor
         self.accepted_cycles = int(target_cycle)
         self.current_cycle = int(target_cycle) + 1
         self.attempt_index = 1
-        self.halving_level = 1 if early_active else 0
+        self.halving_level = new_hl
         self.current_advance_mm = new_adv
         self.late_stage_active = bool(late_active)
+        self.tail_extension_active = bool(tail_active)
         self.rejected_streak_in_cycle = 0
         self.in_progress = None
         self.resume_epoch = old_resume_epoch + 1
@@ -1201,7 +1235,8 @@ class AutonomousDriver:
             removed_history_rows=old_row_count - len(prefix), backup_rel=backup_rel,
             old_status=old_status, new_advance_mm=new_adv, base_advance_mm=base_adv,
             early_intervention_active=early_active, halving_level=self.halving_level,
-            late_stage_active=bool(late_active), peak_rf2_kN=self.peak_rf2_kN,
+            late_stage_active=bool(late_active), tail_extension_active=bool(tail_active),
+            peak_rf2_kN=self.peak_rf2_kN,
             new_target_u2_mm=float(donor["u2_mm"]) + new_adv,
             resume_epoch=self.resume_epoch,
         )
@@ -1424,7 +1459,7 @@ class AutonomousDriver:
         pct = None
         if final_rf2 is not None and self.peak_rf2_kN > 0:
             pct = round(100.0 * final_rf2 / self.peak_rf2_kN, 4)
-        return {
+        summary = {
             "schema": SUMMARY_SCHEMA,
             "driver_version": DRIVER_VERSION,
             "upgrade_schema": self.cfg.get("upgrade_schema"),
@@ -1451,6 +1486,17 @@ class AutonomousDriver:
             "donor_attempt_id": None if self.donor is None else self.donor.get("attempt_id"),
             "donor_u2_mm": None if self.donor is None else self.donor.get("u2_mm"),
         }
+        tail_cfg = (self.cfg.get("cycle") or {}).get("rf_tail_extension") or {}
+        if bool(tail_cfg.get("enabled", False)):
+            tf = float(tail_cfg["target_rf2_fraction_of_peak"])
+            summary["rf_tail_extension_enabled"] = True
+            summary["rf_tail_extension_active"] = bool(self.tail_extension_active)
+            summary["rf_tail_extension_target_pct_of_peak"] = round(100.0 * tf, 6)
+            summary["rf_tail_extension_threshold_kN"] = round(self.peak_rf2_kN * tf, 9)
+            summary["canonical_severance_already_reached"] = any(
+                bool(r.get("severance_reached")) for r in self.history if r.get("accepted") is True
+            )
+        return summary
 
     def _finalize(self) -> Dict[str, Any]:
         self._write_history_and_cost()
@@ -1723,6 +1769,12 @@ class AutonomousDriver:
                                                               (self.cfg.get("cycle") or {}).get("step2_settle_frac", 0.0)))
             request["step2_num_increments"] = int(late_cfg.get("step2_num_increments",
                                                                 (self.cfg.get("cycle") or {}).get("step2_num_increments", 1)))
+        tail_cfg = (self.cfg.get("cycle") or {}).get("rf_tail_extension") or {}
+        if self.tail_extension_active and bool(tail_cfg.get("enabled", False)):
+            if tail_cfg.get("step2_settle_frac") is not None:
+                request["step2_settle_frac"] = float(tail_cfg["step2_settle_frac"])
+            if tail_cfg.get("step2_num_increments") is not None:
+                request["step2_num_increments"] = int(tail_cfg["step2_num_increments"])
         if self.history:
             # lineage: link to previous rejected attempt in same cycle if any
             for r in reversed(self.history):
@@ -1884,17 +1936,48 @@ class AutonomousDriver:
             self.logger.event("attempt_accepted", attempt_id=attempt_id, cycle=c, attempt_index=a,
                               accepted_cycles=self.accepted_cycles)
             if row["severance_reached"]:
-                self.status = STATUS_COMPLETED_SEVERANCE
-                self.termination_reason = "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK"
-                self.phase = "terminal"
-                self._save_checkpoint()
-                self.logger.event(
-                    "severance_reached", attempt_id=attempt_id, cycle=c,
-                    rf2_end_kN=row["rf2_end_kN"], peak_rf2_kN=row["peak_rf2_kN"],
-                    rf2_pct_of_peak=row["rf2_pct_of_peak"],
-                    threshold_kN=round(self.peak_rf2_kN * float(self.cfg["cycle"]["severance"]["rf2_fraction_of_peak"]), 9),
-                )
-                return "stopped"
+                tail_cfg = (self.cfg.get("cycle") or {}).get("rf_tail_extension") or {}
+                if bool(tail_cfg.get("enabled", False)):
+                    self.tail_extension_active = True
+                    tail_frac = float(tail_cfg["target_rf2_fraction_of_peak"])
+                    rf2_end_val = _clean_float(row.get("rf2_end_kN"))
+                    tail_reached = bool(
+                        rf2_end_val is not None
+                        and self.peak_rf2_kN > 0
+                        and rf2_end_val <= tail_frac * self.peak_rf2_kN + 1e-15
+                    )
+                    if tail_reached:
+                        self.status = STATUS_COMPLETED_SEVERANCE
+                        self.termination_reason = "RF2_TERMINAL_LE_TAIL_EXTENSION_TARGET"
+                        self.phase = "terminal"
+                        self._save_checkpoint()
+                        self.logger.event(
+                            "tail_extension_target_reached", attempt_id=attempt_id, cycle=c,
+                            rf2_end_kN=row["rf2_end_kN"], peak_rf2_kN=row["peak_rf2_kN"],
+                            rf2_pct_of_peak=row["rf2_pct_of_peak"],
+                            target_pct_of_peak=round(100.0 * tail_frac, 6),
+                            threshold_kN=round(self.peak_rf2_kN * tail_frac, 9),
+                        )
+                        return "stopped"
+                    self.logger.event(
+                        "tail_extension_continued", attempt_id=attempt_id, cycle=c,
+                        rf2_end_kN=row["rf2_end_kN"], peak_rf2_kN=row["peak_rf2_kN"],
+                        rf2_pct_of_peak=row["rf2_pct_of_peak"],
+                        target_pct_of_peak=round(100.0 * tail_frac, 6),
+                        threshold_kN=round(self.peak_rf2_kN * tail_frac, 9),
+                    )
+                else:
+                    self.status = STATUS_COMPLETED_SEVERANCE
+                    self.termination_reason = "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK"
+                    self.phase = "terminal"
+                    self._save_checkpoint()
+                    self.logger.event(
+                        "severance_reached", attempt_id=attempt_id, cycle=c,
+                        rf2_end_kN=row["rf2_end_kN"], peak_rf2_kN=row["peak_rf2_kN"],
+                        rf2_pct_of_peak=row["rf2_pct_of_peak"],
+                        threshold_kN=round(self.peak_rf2_kN * float(self.cfg["cycle"]["severance"]["rf2_fraction_of_peak"]), 9),
+                    )
+                    return "stopped"
             if self.accepted_cycles >= int(self.cfg["cycle"]["max_cycles"]):
                 self.status = STATUS_STOPPED_MAX_CYCLES
                 self.termination_reason = "ACCEPTED_CYCLES_REACHED_MAX_CYCLES"
@@ -1919,7 +2002,10 @@ class AutonomousDriver:
                     and donor_max_d >= float(early_cfg.get("max_d_threshold", 0.20))):
                 early_active = True
             self.late_stage_active = bool(late_active)
-            if late_active:
+            tail_cfg = (self.cfg.get("cycle") or {}).get("rf_tail_extension") or {}
+            if self.tail_extension_active and bool(tail_cfg.get("enabled", False)) and tail_cfg.get("u2_advance_mm") is not None:
+                self.current_advance_mm = float(tail_cfg["u2_advance_mm"])
+            elif late_active:
                 self.current_advance_mm = float(late_cfg["u2_advance_mm"])
             elif early_active:
                 self.current_advance_mm = float(self.cfg["cycle"]["u2_advance_mm"]) * float(
