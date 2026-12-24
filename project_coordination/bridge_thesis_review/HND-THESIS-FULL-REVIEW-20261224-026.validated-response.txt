@@ -1,0 +1,53 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-THESIS-FULL-REVIEW-20261224-026",
+
+  "task_id": "THESIS-BATCH27-ENERGY-COST-REORDER-20261224",
+
+  "goal_id": "THESIS_FULL_REVIEW_V1",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "review_summary": "85pp Batch27 verified. Energy residuals +19.6 to +43.9% need fixed-mesh comparison to isolate remeshing vs formulation/snap dissipation before supervisor review.",
+
+  "evidence": ["commit b3b9dcaf", "Case2 DC 1431471 passed"],
+
+  "gaps": ["BAND8", "Case2 rerun solve", "declarations", "energy residual source"],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "PAD LOOP publish 027 repeat until COMPLETE. Energy: compute same Wext/Eel/Efrac/residual for highly refined fixed Cases1/2/4 from committed data, add comparison row/plot, explain residual sources plainly snap dissipation, diffuse fracture energy definition, transfer, numerical damping; state whether remeshing worsens balance vs fixed. Monitor Case2 rerun and BAND8 background, integrate when done. Compile same main.pdf publish 027. Never fill declarations.",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "THESIS_FULL_REVIEW_V1",
+
+      "method": "THESIS_REVIEW",
+
+      "operation": "thesis_chapter_correction",
+
+      "numerical_uncertainty": "Energy residual source isolation pending",
+
+      "expected_numerical_result": "Fixed vs incremental energy balance comparison in compiled thesis",
+
+      "indicator_type": "NOT_APPLICABLE",
+
+      "indicator_role": "DOCUMENT_REVIEW",
+
+      "causal_evidence_status": "MISSING"
+
+    }
+
+  }
+
+}
