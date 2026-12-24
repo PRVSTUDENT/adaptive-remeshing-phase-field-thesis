@@ -178,12 +178,12 @@ Tables~\ref{tab:app-params-case1}, \ref{tab:app-params-case2}, \ref{tab:app-para
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Earlier secondary benchmark runs and sensitivity variants preserved for completeness (development-stage records superseded by the headline final results in Table~\ref{tab:ch4-benchmark-outcomes}).}
+  \captionabove[Earlier secondary benchmark runs and sensitivity variants]{Earlier secondary benchmark runs and sensitivity variants preserved for completeness (development-stage records superseded by the headline final results in Table~\ref{tab:ch4-benchmark-outcomes}).}
   \label{tab:app-secondary-runs}
   \begingroup
   \setlength{\tabcolsep}{3.0pt}
-  \scriptsize
-  \begin{tabular}{|p{4.3cm}|p{2.3cm}|p{1.6cm}|p{2.5cm}|p{2.6cm}|}
+  \footnotesize
+  \begin{tabular}{|p{4.35cm}|p{2.35cm}|p{1.65cm}|p{2.6cm}|p{2.75cm}|}
     \hline
     \textbf{Variant (earlier stage)} & \textbf{Steps / Elems} & \textbf{Peak $\abs{\rf_2}$ (kN)} & \textbf{Term.\ $\abs{\rf_2}$ (kN) / Drop} & \textbf{Term.\ $u_2$ (mm) / Outcome} \tabularnewline
     \hline
@@ -201,12 +201,12 @@ Tables~\ref{tab:app-params-case1}, \ref{tab:app-params-case2}, \ref{tab:app-para
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Earlier matched 1-CPU Case~1 solver-data comparison preserved as historical context (including \texttt{.dat} estimated solver memory vs.\ \texttt{.msg} measured peak memory and rollback-inclusive vs.\ accepted cost; final Case~1 step-level results are in Tables~\ref{tab:ch4-case1-steps} and~\ref{tab:ch4-cost-comparison}).}
+  \captionabove[Earlier matched 1-CPU Case~1 solver-data comparison]{Earlier matched 1-CPU Case~1 solver-data comparison preserved as historical context (including \texttt{.dat} estimated solver memory vs.\ \texttt{.msg} measured peak memory and rollback-inclusive vs.\ accepted cost; final Case~1 step-level results are in Tables~\ref{tab:ch4-case1-steps} and~\ref{tab:ch4-cost-comparison}).}
   \label{tab:app-case1-detail}
   \begingroup
   \setlength{\tabcolsep}{3.0pt}
-  \scriptsize
-  \begin{tabular}{|p{4.0cm}|p{2.0cm}|p{2.3cm}|p{4.5cm}|}
+  \footnotesize
+  \begin{tabular}{|p{4.25cm}|p{2.05cm}|p{2.35cm}|p{4.8cm}|}
     \hline
     \textbf{Metric (1 CPU, 8 GB alloc.)} & \textbf{Fixed} & \textbf{Narrow Band} & \textbf{Final Band (acc.\ / incl.\ rollback)} \tabularnewline
     \hline
@@ -229,12 +229,12 @@ Tables~\ref{tab:app-params-case1}, \ref{tab:app-params-case2}, \ref{tab:app-para
 
 \begin{table}[htbp]
   \centering
-  \captionabove[Earlier consolidated cluster run-record inventory]{Earlier consolidated cluster run-record inventory (single reference location for job IDs, compute nodes, subroutine SHA-256 prefixes, and archive paths from earlier development stages; headline final Cases~1, 2, and~4 results are in Table~\ref{tab:ch4-benchmark-outcomes}). Full hashes: baseline \texttt{CE8D5EDC\allowbreak D2911DCB\allowbreak 018BB152\allowbreak 75271F87\allowbreak 4E7EA62B\allowbreak 8FB48CF4\allowbreak A8297469\allowbreak A83ACDD6} ($N_{\mathrm{capacity}}=150{,}000$); extended \texttt{D9C47D11\allowbreak 1111B97C\allowbreak DE433B65\allowbreak 5DEB588E\allowbreak 44514C83\allowbreak 96FE5B07\allowbreak 91A0EC82\allowbreak 60CD8114} ($N_{\mathrm{capacity}}=200{,}000$).}
+  \captionabove[Consolidated cluster run-record inventory (Cases~1 and~2)]{Earlier consolidated cluster run-record inventory --- Part~1: Cases~1 and~2 (single reference location for job IDs, compute nodes, subroutine SHA-256 prefixes, and archive paths; headline final results in Table~\ref{tab:ch4-benchmark-outcomes}). Full hashes: baseline \texttt{CE8D5EDC\allowbreak D2911DCB\allowbreak 018BB152\allowbreak 75271F87\allowbreak 4E7EA62B\allowbreak 8FB48CF4\allowbreak A8297469\allowbreak A83ACDD6} ($N_{\mathrm{capacity}}=150{,}000$); extended \texttt{D9C47D11\allowbreak 1111B97C\allowbreak DE433B65\allowbreak 5DEB588E\allowbreak 44514C83\allowbreak 96FE5B07\allowbreak 91A0EC82\allowbreak 60CD8114} ($N_{\mathrm{capacity}}=200{,}000$).}
   \label{tab:app-run-inventory}
   \begingroup
   \setlength{\tabcolsep}{3.0pt}
-  \scriptsize
-  \begin{tabular}{|p{1.75cm}|p{3.25cm}|p{1.75cm}|p{6.85cm}|}
+  \footnotesize
+  \begin{tabular}{|p{1.9cm}|p{3.4cm}|p{1.85cm}|p{6.8cm}|}
     \hline
     \textbf{Job ID} & \textbf{Benchmark / Role} & \textbf{UEL Hash} & \textbf{Node, Outcome \& Archive Location} \tabularnewline
     \hline
@@ -250,6 +250,21 @@ Tables~\ref{tab:app-params-case1}, \ref{tab:app-params-case2}, \ref{tab:app-para
     \texttt{1425915} & Case~2 final-band adaptive & \texttt{CE8D5EDC} & \raggedright Exit~0 ($1{,}163\,\mathrm{s}$, $615\,\mathrm{s}$ acc.\ / $972\,\mathrm{s}$ incl.\ rollback); \texttt{case2\_final\_stage\_}\allowbreak\texttt{band\_metrics.json} \tabularnewline
     \texttt{1425934/}\allowbreak\texttt{087} & Case~2 ODB contour regen & \texttt{CE8D5EDC} & \raggedright Exit~0 ($0.552822 / 0.619999\,\mathrm{kN}$ peaks); \texttt{damage\_odb\_regen/\allowbreak case2\_odb\_damage\_data.json.gz} \tabularnewline
     \texttt{1431430} & Case~2 deep-tail attempt (S24) & \texttt{exp\_v5\_r2} & \raggedright Exit~0 ($00{:}58{:}04$; $k_{\mathrm{res}}$ reloading floor $0.00517\%$--$0.00527\%$ peak, rejected; S23 $0.0843\%$ preserved); \texttt{case2\_real\_v21disc4l0\_r14\_tail/} \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \captionabove[Consolidated cluster run-record inventory (Cases~3 and~4)]{Earlier consolidated cluster run-record inventory --- Part~2: Cases~3 and~4 (continued from Table~\ref{tab:app-run-inventory}).}
+  \label{tab:app-run-inventory-p2}
+  \begingroup
+  \setlength{\tabcolsep}{3.0pt}
+  \footnotesize
+  \begin{tabular}{|p{1.9cm}|p{3.4cm}|p{1.85cm}|p{6.8cm}|}
+    \hline
+    \textbf{Job ID} & \textbf{Benchmark / Role} & \textbf{UEL Hash} & \textbf{Node, Outcome \& Archive Location} \tabularnewline
     \hline
     \texttt{1425098} & Case~3 fixed \texttt{*STATIC} ($146{,}747$ el) & \texttt{CE8D5EDC} & \raggedright Aborted $\Delta t_{\min}$ ($u_2=0.07005\,\mathrm{mm}$, \texttt{.odb} purged) \tabularnewline
     \texttt{1425269} & Case~3 narrow fixed ($26{,}431$ el) & \texttt{CE8D5EDC} & \raggedright Aborted $\Delta t_{\min}$ ($u_2=0.0582\,\mathrm{mm}$, contour ODB retained) \tabularnewline

@@ -15,9 +15,9 @@ In summary, this chapter contributes three scoped findings:
   \item \textbf{Remaining limits:} sensitivity of peak force to the initial notch-tip mesh resolution, sudden load drops during some remeshing steps, Case~1 marginally exceeding the $5\%$ peak-force tolerance ($-5.1\%$), watchdog truncation of the Case~2 fixed-mesh run, and the absence of a formal mesh-convergence study.
 \end{itemize}
 
-\begin{figure}[htbp]
+\begin{figure}[p]
   \centering
-  \includegraphics[width=0.86\textwidth]{figures/fig_ch4_workflow_flowchart.pdf}
+  \includegraphics[width=0.98\textwidth,height=0.88\textheight,keepaspectratio]{figures/fig_ch4_workflow_flowchart.pdf}
   \caption[Current incremental adaptive remeshing algorithm and rollback flowchart]{Vertical top-to-bottom flowchart of the current incremental adaptive remeshing algorithm (driver \texttt{v2.3.0}): zero crossing paths, all convergence and continuity criteria consolidated in Box~10, and the rollback halving loop ($\Delta u_2/2 \to /4 \to /8$) isolated on the right side only.}
   \label{fig:ch4-workflow}
 \end{figure}
@@ -84,8 +84,8 @@ Table~\ref{tab:ch4-algorithm} summarizes this complete incremental procedure in 
   \begingroup
   \setlength{\tabcolsep}{3.0pt}
   \renewcommand{\arraystretch}{1.15}
-  \scriptsize
-  \begin{tabular}{|p{2.3cm}|p{2.8cm}|p{2.6cm}|p{3.0cm}|p{2.7cm}|}
+  \footnotesize
+  \begin{tabular}{|p{2.35cm}|p{2.85cm}|p{2.65cm}|p{3.05cm}|p{2.85cm}|}
     \hline
     \textbf{Failure Mode} & \textbf{Cause} & \textbf{Detection Signal} & \textbf{Mitigation} & \textbf{Committed Evidence} \tabularnewline
     \hline
@@ -166,13 +166,13 @@ All four benchmarks use 2D plane-strain kinematics (\texttt{CPE4}/\texttt{CPE3},
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.94\textwidth]{figures/fig_ch4_geom_bcs.pdf}
-  \caption{Benchmark geometries, boundary conditions, loading directions, and initial local refinement seeding across Cases~1--4 (all dimensions in $\mathrm{mm}$; orange dashed circles indicate the notch-tip $4\lzero$ refinement disc and thin hole annuli; $^{\ast}$in Case~4, the fixed-mesh input file also constrains $u_x = 0$ on the top edge).}
+  \caption[Benchmark geometries, boundary conditions, and initial refinement]{Benchmark geometries, boundary conditions, loading directions, and initial local refinement seeding across Cases~1--4 (all dimensions in $\mathrm{mm}$; orange dashed circles indicate the notch-tip $4\lzero$ refinement disc and thin hole annuli; $^{\ast}$in Case~4, the fixed-mesh input file also constrains $u_x = 0$ on the top edge).}
   \label{fig:ch4-geom-bcs}
 \end{figure}
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Benchmark geometry and phase-field parameters ($E = 210\,\mathrm{GPa}$, $\nu = 0.3$, $k = 10^{-7}$, plane-strain $t = 1.0\,\mathrm{mm}$).}
+  \captionabove[Benchmark geometry and phase-field parameters]{Benchmark geometry and phase-field parameters ($E = 210\,\mathrm{GPa}$, $\nu = 0.3$, $k = 10^{-7}$, plane-strain $t = 1.0\,\mathrm{mm}$).}
   \label{tab:ch4-setup-geom}
   \begingroup
   \setlength{\tabcolsep}{4pt}
@@ -192,7 +192,7 @@ All four benchmarks use 2D plane-strain kinematics (\texttt{CPE4}/\texttt{CPE3},
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Boundary conditions, loading schedules, and nonmatching mapping rules (exact cards and clamps in Appendix~\ref{app:corridors}).}
+  \captionabove[Boundary conditions, loading schedules, and mapping rules]{Boundary conditions, loading schedules, and nonmatching mapping rules (exact cards and clamps in Appendix~\ref{app:corridors}).}
   \label{tab:ch4-setup-ctrl}
   \begingroup
   \setlength{\tabcolsep}{4pt}
@@ -217,7 +217,7 @@ Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} pres
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Headline final benchmark comparison for Cases~1, 2, and~4 (complete fracture defined as terminal reaction force $\abs{\rf_2} \le 5\%$ of peak force; Case~3 pending). $^{a}$Case~2 fixed-mesh calculation was watchdog-truncated after passing the $5\%$ complete-fracture criterion. $^{b}$Optional Case~1 deep-tail extension (Steps~22--40): $0.001920\,\mathrm{kN}$ ($0.255\%$ peak, $16{,}357$ el., $45.6\%$ fewer, $0$ rej., $0/0$ healing). $^{c}$Case~2 Step~24 deep-tail attempts reached the $k_{\mathrm{res}}=10^{-7}$ residual stiffness floor ($0.00517\%$--$0.00527\%$ peak, reloading increases $\abs{\rf_2}$, so Step~23 $0.084\%$ remains accepted terminal). $^{d}$Optional Case~4 deep-tail extension (Steps~32--55): $0.000791\,\mathrm{kN}$ ($0.1091\%$ peak vs.\ fixed $0.1099\%$, $23{,}644$ el., $84.8\%$ fewer, $0$ tail rej., $0/0$ healing).}
+  \captionabove[Headline final benchmark comparison (Cases~1, 2, 4; Case~3 pending)]{Headline final benchmark comparison for Cases~1, 2, and~4 (complete fracture defined as terminal reaction force $\abs{\rf_2} \le 5\%$ of peak force; Case~3 pending). $^{a}$Case~2 fixed-mesh calculation was watchdog-truncated after passing the $5\%$ complete-fracture criterion. $^{b}$Optional Case~1 deep-tail extension (Steps~22--40): $0.001920\,\mathrm{kN}$ ($0.255\%$ peak, $16{,}357$ el., $45.6\%$ fewer, $0$ rej., $0/0$ healing). $^{c}$Case~2 Step~24 deep-tail attempts reached the $k_{\mathrm{res}}=10^{-7}$ residual stiffness floor ($0.00517\%$--$0.00527\%$ peak, reloading increases $\abs{\rf_2}$, so Step~23 $0.084\%$ remains accepted terminal). $^{d}$Optional Case~4 deep-tail extension (Steps~32--55): $0.000791\,\mathrm{kN}$ ($0.1091\%$ peak vs.\ fixed $0.1099\%$, $23{,}644$ el., $84.8\%$ fewer, $0$ tail rej., $0/0$ healing).}
   \label{tab:ch4-benchmark-outcomes}
   \begingroup
   \setlength{\tabcolsep}{3.5pt}
@@ -247,7 +247,7 @@ Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} pres
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ch4_cases124_final_rf_u.pdf}
-  \caption{Full increment-level reaction-force--displacement comparison ($\abs{\rf_2}$ vs.\ $u_2$, unsmoothed, real snap drops labelled) for Cases~1, 2, and~4: highly refined fixed meshes (blue: $1{,}001$, $9{,}173$, and $1{,}914$ increments) versus incremental adaptive remeshing (red: full committed $312$-increment previous-mesh extract + Steps~1--23 in Case~2, $427$-increment previous-mesh extract + Steps~1--31 in Case~4; orange squares show optional deep-tail extensions for Case~1 Steps~22--40 and Case~4 Steps~32--55). $^{\ast}$In Case~2, the fixed-mesh calculation was watchdog-truncated after crossing the $5\%$ complete-fracture criterion.}
+  \caption[Full increment-level RF--u comparison (Cases~1, 2, and~4)]{Full increment-level reaction-force--displacement comparison ($\abs{\rf_2}$ vs.\ $u_2$, unsmoothed, real snap drops labelled) for Cases~1, 2, and~4: highly refined fixed meshes (blue: $1{,}001$, $9{,}173$, and $1{,}914$ increments) versus incremental adaptive remeshing (red: full committed $312$-increment previous-mesh extract + Steps~1--23 in Case~2, $427$-increment previous-mesh extract + Steps~1--31 in Case~4; orange squares show optional deep-tail extensions for Case~1 Steps~22--40 and Case~4 Steps~32--55). $^{\ast}$In Case~2, the fixed-mesh calculation was watchdog-truncated after crossing the $5\%$ complete-fracture criterion.}
   \label{fig:ch4-cases124-rf}
 \end{figure}
 
@@ -332,7 +332,7 @@ Figures~\ref{fig:ch4-final-case1-md} and~\ref{fig:ch4-final-case4-md} show separ
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ch4_final_case1_mesh_damage.pdf}
-  \caption{Case~1 (edge-notched plate): separate mesh-only (top) and element damage-only (bottom) panels at Step~1 ($4{,}040$ elements, $u_2 = 0.0050\,\mathrm{mm}$, $\abs{\rf_2} = 88.39\%$ of peak), Step~16 ($7{,}625$ elements, $u_2 = 0.0062\,\mathrm{mm}$, $71.17\%$ of peak), and canonical complete-fracture Step~21 ($15{,}051$ elements, $u_2 = 0.0065\,\mathrm{mm}$, $0.514\%$ of peak).}
+  \caption[Case~1 aligned mesh-only and damage-only evolution (Steps~1, 16, 21)]{Case~1 (edge-notched plate): separate mesh-only (top) and element damage-only (bottom) panels at Step~1 ($4{,}040$ elements, $u_2 = 0.0050\,\mathrm{mm}$, $\abs{\rf_2} = 88.39\%$ of peak), Step~16 ($7{,}625$ elements, $u_2 = 0.0062\,\mathrm{mm}$, $71.17\%$ of peak), and canonical complete-fracture Step~21 ($15{,}051$ elements, $u_2 = 0.0065\,\mathrm{mm}$, $0.514\%$ of peak).}
   \label{fig:ch4-final-case1-md}
 \end{figure}
 
@@ -377,14 +377,14 @@ Table~\ref{tab:ch4-transfer-continuity} summarizes the Step-1 fixed-displacement
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Transfer continuity, energy change, and healing-check summary across accepted remeshing steps of the final Cases~1, 2, and~4 runs (evaluated at Step-1 fixed-displacement re-equilibration before Step-2 loading).}
+  \captionabove[Transfer continuity, energy change, and healing summary (Cases~1, 2, 4)]{Transfer continuity, energy change, and healing-check summary across accepted remeshing steps of the final Cases~1, 2, and~4 runs (evaluated at Step-1 fixed-displacement re-equilibration before Step-2 loading).}
   \label{tab:ch4-transfer-continuity}
   \begingroup
-  \setlength{\tabcolsep}{3.2pt}
-  \scriptsize
-  \begin{tabular}{|p{1.2cm}|p{1.3cm}|p{2.2cm}|p{2.0cm}|p{2.0cm}|p{1.4cm}|p{3.0cm}|}
+  \setlength{\tabcolsep}{3.0pt}
+  \footnotesize
+  \begin{tabular}{|p{1.2cm}|p{1.15cm}|p{2.3cm}|p{2.15cm}|p{2.15cm}|p{1.45cm}|p{3.15cm}|}
     \hline
-    \textbf{Case} & \textbf{Accepted Steps} & \textbf{Force Change $\Delta\abs{\rf_2}$ (\%)} & \textbf{Elastic Energy $\Delta E_{\mathrm{el}}$ (\%)} & \textbf{Fracture Energy $\Delta E_{\mathrm{frac}}$ (\%)} & \textbf{Healing ($\damage$ / $\hist$)} & \textbf{Steps with $\abs{\Delta\abs{\rf_2}} > 5\%$} \tabularnewline
+    \textbf{Case} & \textbf{Steps} & \textbf{$\Delta\abs{\rf_2}$ (\%)} & \textbf{$\Delta E_{\mathrm{el}}$ (\%)} & \textbf{$\Delta E_{\mathrm{frac}}$ (\%)} & \textbf{Heal ($\damage/\hist$)} & \textbf{Steps $>5\%$} \tabularnewline
     \hline
     Case~1 & $21$ & $-6.21$ to $-0.0001$ & $-6.35$ to $-0.0001$ & $+0.002$ to $+11.27$ & $0$ / $0$ & Step~21 ($-6.21\%$, snap exception) \tabularnewline
     \hline
@@ -413,7 +413,7 @@ Table~\ref{tab:ch4-case1-steps} reports the complete step-by-step history of the
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Detailed step-by-step results for the final Case~1 incremental run (Step~0 initial mesh plus $21$ accepted remeshing steps; $0$ cutbacks on all steps; $d$/$\hist$ healing $= 0/0$ on Steps~1--21). Step~21 was accepted under a snap exception ($\Delta\abs{\rf_2} = -6.21\%$).}
+  \captionabove[Detailed step-by-step results for Case~1 incremental run]{Detailed step-by-step results for the final Case~1 incremental run (Step~0 initial mesh plus $21$ accepted remeshing steps; $0$ cutbacks on all steps; $d$/$\hist$ healing $= 0/0$ on Steps~1--21). Step~21 was accepted under a snap exception ($\Delta\abs{\rf_2} = -6.21\%$).}
   \label{tab:ch4-case1-steps}
   \begingroup
   \setlength{\tabcolsep}{2.4pt}
@@ -458,14 +458,14 @@ Table~\ref{tab:ch4-benchmark-outcomes} shows substantial reductions in maximum e
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Measured wall-time accounting for the final incremental runs (Cases~1, 2, and~4), including rejected/failed attempts and driver overhead. $^{a}$Case~1's cost ledger groups Step~21 ($954.8\,\mathrm{s}$, \texttt{ACCEPTED\_SNAP\_EXCEPTION}) under non-standard accounting; it is shown separately here alongside the $20$ ordinary accepted steps and Step~0. $^{b}$Case~2 reflects the final resumed run branch (earlier branches preceding checkpoint resume are excluded).}
+  \captionabove[Measured wall-time accounting including rejected work]{Measured wall-time accounting for the final incremental runs (Cases~1, 2, and~4), including rejected/failed attempts and driver overhead. $^{a}$Case~1's cost ledger groups Step~21 ($954.8\,\mathrm{s}$, \texttt{ACCEPTED\_SNAP\_EXCEPTION}) under non-standard accounting; it is shown separately here alongside the $20$ ordinary accepted steps and Step~0. $^{b}$Case~2 reflects the final resumed run branch (earlier branches preceding checkpoint resume are excluded).}
   \label{tab:ch4-cost-comparison}
   \begingroup
-  \setlength{\tabcolsep}{3.0pt}
-  \scriptsize
-  \begin{tabular}{|p{1.2cm}|p{1.8cm}|p{1.8cm}|p{2.0cm}|p{1.9cm}|p{2.0cm}|p{2.0cm}|}
+  \setlength{\tabcolsep}{2.8pt}
+  \footnotesize
+  \begin{tabular}{|p{1.25cm}|p{1.85cm}|p{1.9cm}|p{2.1cm}|p{1.75cm}|p{2.1cm}|p{2.25cm}|}
     \hline
-    \textbf{Case} & \textbf{Accepted Solver (s)} & \textbf{Rejected / Snap Solver (s)} & \textbf{Total Solver (s / h)} & \textbf{Driver Overhead (s)} & \textbf{Total Driver (s / h)} & \textbf{Rejected Attempts} \tabularnewline
+    \textbf{Case} & \textbf{Acc.\ Solv.\ (s)} & \textbf{Rej./Snap (s)} & \textbf{Tot.\ Solv.\ (s/h)} & \textbf{Overhead (s)} & \textbf{Tot.\ Drv.\ (s/h)} & \textbf{Rej.\ Attempts} \tabularnewline
     \hline
     Case~1$^{a}$ & $6{,}361.4$ & $954.8$ (snap) & $7{,}316.2$ ($2.03\,\mathrm{h}$) & $648.0$ & $7{,}964.3$ ($2.21\,\mathrm{h}$) & $0$ rej.\ ($1$ snap) \tabularnewline
     \hline
@@ -481,22 +481,32 @@ Table~\ref{tab:ch4-efficiency-breakdown} and Figure~\ref{fig:ch4-cost-efficiency
 
 \begin{table}[htbp]
   \centering
-  \captionabove[Fixed-mesh versus incremental cost and efficiency breakdown]{Cost and efficiency breakdown comparing highly refined fixed meshes against incremental adaptive remeshing (Cases~1, 2, and~4 final; Case~3 \textbf{interim Step~51 only}; rows strictly Cases~1--4). Observed wall-time ratios are \textbf{not} claimed as strict equal-accuracy speedups (differing queue/thread settings). $^{a}$Optional Case~1 deep-tail extension (Steps~22--40, $0.255\%$ peak): $16{,}357$ el.\ ($45.6\%$ fewer), $4.42\,\mathrm{h}$ solver, $5.03\,\mathrm{h}$ driver ($2.0\%/10.2\%$ pre/post), ratio $1.11\times / 1.27\times$. $^{b}$Case~2 fixed run watchdog-truncated at $35{:}55{:}12$ after crossing $5\%$ peak; incremental values cover the final resumed branch only (Step~24 deep-tail reached $k_{\mathrm{res}}$ floor, Step~23 preserved). $^{c}$Case~3 ratios pending completion of incremental and \texttt{BAND8} fixed-mesh runs; solver total includes $8{,}448.3\,\mathrm{s}$ from $7$ rejected attempts (excluding $4$ disclosed snap steps counted as accepted). $^{d}$Optional Case~4 deep-tail extension (Steps~32--55, $0.1091\%$ peak): $23{,}644$ el.\ ($84.8\%$ fewer), $55/3$ steps, $12.49\,\mathrm{h}$ solver ($44{,}961.3\,\mathrm{s}$), $14.14\,\mathrm{h}$ driver ($4.3\%/7.4\%$ pre/post), ratio $2.31\times / 2.61\times$.}
+  \captionabove[Fixed-mesh versus incremental cost and efficiency breakdown]{Cost and efficiency breakdown comparing highly refined fixed meshes against incremental adaptive remeshing (Cases~1, 2, and~4 final; Case~3 \textbf{interim Step~51 only}; split into mesh/time parts for readability). Observed wall-time ratios are \textbf{not} claimed as strict equal-accuracy speedups (differing queue/thread settings). $^{a}$Optional Case~1 deep-tail extension (Steps~22--40, $0.255\%$ peak): $16{,}357$ el.\ ($45.6\%$ fewer), $4.42\,\mathrm{h}$ solver, $5.03\,\mathrm{h}$ driver ($2.0\%/10.2\%$ pre/post), ratio $1.11\times / 1.27\times$. $^{b}$Case~2 fixed run watchdog-truncated at $35{:}55{:}12$ after crossing $5\%$ peak; incremental values cover the final resumed branch only (Step~24 deep-tail reached $k_{\mathrm{res}}$ floor, Step~23 preserved). $^{c}$Case~3 ratios pending completion of incremental and \texttt{BAND8} fixed-mesh runs; solver total includes $8{,}448.3\,\mathrm{s}$ from $7$ rejected attempts (excluding $4$ disclosed snap steps counted as accepted). $^{d}$Optional Case~4 deep-tail extension (Steps~32--55, $0.1091\%$ peak): $23{,}644$ el.\ ($84.8\%$ fewer), $55/3$ steps, $12.49\,\mathrm{h}$ solver ($44{,}961.3\,\mathrm{s}$), $14.14\,\mathrm{h}$ driver ($4.3\%/7.4\%$ pre/post), ratio $2.31\times / 2.61\times$.}
   \label{tab:ch4-efficiency-breakdown}
   \begingroup
-  \setlength{\tabcolsep}{2.4pt}
-  \scriptsize
-  \begin{tabular}{|p{1.45cm}|p{1.2cm}|p{1.55cm}|p{1.15cm}|p{1.0cm}|p{1.15cm}|p{1.55cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|}
+  \setlength{\tabcolsep}{4.0pt}
+  \footnotesize
+  \textbf{(a) Element counts and step accounting}\par\vspace{2pt}
+  \begin{tabular}{|p{2.95cm}|p{2.1cm}|p{2.25cm}|p{1.8cm}|p{1.95cm}|p{2.25cm}|}
     \hline
-    \textbf{Case} & \textbf{Fixed Elems} & \textbf{Fixed Wall (h)} & \textbf{Incr.\ Max El.} & \textbf{Elem.\ Red.} & \textbf{Steps (A/R)} & \textbf{Incr.\ Solver incl.\ rej.\ (h)} & \textbf{Pre / Post Share (\% drv)} & \textbf{Incr.\ Driver (h)} & \textbf{Ratio F/I (drv / sol)} \tabularnewline
+    \textbf{Case} & \textbf{Fixed Elems} & \textbf{Incr.\ Max El.} & \textbf{Elem.\ Red.} & \textbf{Steps (A/R)} & \textbf{Fixed Wall (h)} \tabularnewline
     \hline
-    Case~1$^{a}$ & $30{,}056$ & $5.59$ ($05{:}35{:}41$) & $15{,}051$ & $49.9\%$ & $21/0$ & $2.03$ ($7{,}316.2\,\mathrm{s}$) & $1.3\% / 6.8\%$ & $2.21$ & $2.53\times / 2.75\times$ \tabularnewline
+    Case~1$^{a}$ & $30{,}056$ & $15{,}051$ & $49.9\%$ & $21/0$ & $5.59$ ($05{:}35{:}41$) \tabularnewline
+    Case~2$^{b}$ & $50{,}024$ & $12{,}848$ & $74.3\%$ & $23/0$ & $35.92$ ($35{:}55{:}12$) \tabularnewline
+    Case~3$^{c}$ (interim) & Pending & $33{,}566$ (S51) & Pending & $51/7$ & Pending \tabularnewline
+    Case~4$^{d}$ & $155{,}054$ & $22{,}954$ & $85.2\%$ & $31/3$ & $32.65$ ($32{:}38{:}42$) \tabularnewline
     \hline
-    Case~2$^{b}$ & $50{,}024$ & $35.92$ ($35{:}55{:}12$) & $12{,}848$ & $74.3\%$ & $23/0$ & $2.24$ ($8{,}076.6\,\mathrm{s}$) & $2.7\% / 8.4\%$ & $2.52$ & $14.24\times / 16.01\times$ \tabularnewline
+  \end{tabular}
+  \par\vspace{6pt}
+  \textbf{(b) Solver/driver wall-time decomposition and ratios}\par\vspace{2pt}
+  \begin{tabular}{|p{2.95cm}|p{2.85cm}|p{2.45cm}|p{2.25cm}|p{3.0cm}|}
     \hline
-    Case~3$^{c}$ (interim) & Pending & Pending & $33{,}566$ (S51) & Pending & $51/7$ & $18.03$ ($64{,}923.8\,\mathrm{s}$) & $18.1\% / 7.4\%$ & $24.19$ & Pending \tabularnewline
+    \textbf{Case} & \textbf{Incr.\ Solver incl.\ rej.} & \textbf{Pre / Post (\% drv)} & \textbf{Incr.\ Driver (h)} & \textbf{Ratio F/I (drv / sol)} \tabularnewline
     \hline
-    Case~4$^{d}$ & $155{,}054$ & $32.65$ ($32{:}38{:}42$) & $22{,}954$ & $85.2\%$ & $31/3$ & $8.35$ ($30{,}055.0\,\mathrm{s}$) & $2.9\% / 6.3\%$ & $9.20$ & $3.55\times / 3.91\times$ \tabularnewline
+    Case~1$^{a}$ & $2.03\,\mathrm{h}$ ($7{,}316.2\,\mathrm{s}$) & $1.3\% / 6.8\%$ & $2.21$ & $2.53\times / 2.75\times$ \tabularnewline
+    Case~2$^{b}$ & $2.24\,\mathrm{h}$ ($8{,}076.6\,\mathrm{s}$) & $2.7\% / 8.4\%$ & $2.52$ & $14.24\times / 16.01\times$ \tabularnewline
+    Case~3$^{c}$ (interim) & $18.03\,\mathrm{h}$ ($64{,}923.8\,\mathrm{s}$) & $18.1\% / 7.4\%$ & $24.19$ & Pending \tabularnewline
+    Case~4$^{d}$ & $8.35\,\mathrm{h}$ ($30{,}055.0\,\mathrm{s}$) & $2.9\% / 6.3\%$ & $9.20$ & $3.55\times / 3.91\times$ \tabularnewline
     \hline
   \end{tabular}
   \endgroup
@@ -524,7 +534,7 @@ To make the verification boundary explicit for an external examiner, Table~\ref{
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Summary of committed verification evidence and missing verification checks (status reflects repository artifacts only).}
+  \captionabove[Summary of committed and missing verification checks]{Summary of committed verification evidence and missing verification checks (status reflects repository artifacts only).}
   \label{tab:ch4-verification-matrix}
   \begingroup
   \setlength{\tabcolsep}{3.5pt}

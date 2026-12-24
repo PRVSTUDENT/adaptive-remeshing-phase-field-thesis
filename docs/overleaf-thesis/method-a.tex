@@ -99,13 +99,13 @@ Applying that target-size field via Abaqus/CAE \texttt{RemeshingRule} yields the
 \paragraph{Step 6: Rerun from the beginning on the refined mesh.}
 No displacement, damage, or history state is transferred from \texttt{Job-1} to \texttt{Job-2}. Instead, \texttt{Job-2} applies the complete prescribed displacement history from $u_2 = 0$ on the fixed $17{,}280$-element mesh using the \texttt{UEL}/\texttt{UMAT} module in Abaqus/Standard~2023. The run produced $557$ saved increments and dropped below $0.1\%$ of peak load before halting at $\Delta t_{\min}$ under monotonic \texttt{*STATIC} stepping.
 
-\paragraph{Step 7: Propagated damage field.}
-Final-frame damage-field exports for the $17{,}280$-element \texttt{Job-2} mesh were not retained locally; Figure~\ref{fig:ch3-c2-s7} therefore shows the closest committed single pre-refinement Case~2 damage field, extracted from the companion $23{,}965$-element pre-refined mesh ($264$ converged increments, $u_2 = 0.00768\,\mathrm{mm}$, $\abs{\rf_2} = 0.2444\,\mathrm{kN} = 42.8\%$ of its peak, $d_{\max} = 1.001$, $1{,}762$ elements $\ge 0.5$, $849$ elements $\ge 0.9$, halted by monotonic cutback exhaustion). The crack curves from the notch tip into the hole rim and re-nucleates across the right ligament toward the outer boundary.
+\paragraph{Step 7: Final-frame damage field (not retained; illustrative companion example).}
+Final-frame damage-field exports for the $17{,}280$-element \texttt{Job-2} run were not retained locally; therefore, this run's quantitative evidence chain consists of its mesh (Step~5) and load--displacement curve (Step~8) only. Purely for visual illustration of the curved crack-to-hole and right-ligament morphology, Figure~\ref{fig:ch3-c2-s7} shows a \emph{separate companion} $23{,}965$-element single pre-refinement mesh ($264$ converged increments, $u_2 = 0.00768\,\mathrm{mm}$, $\abs{\rf_2} = 0.2444\,\mathrm{kN} = 42.8\%$ of its peak, monotonic abort); it is excluded from the $17{,}280$-element quantitative comparison below.
 
 \begin{figure}[!ht]
   \centering
   \includegraphics[width=0.62\textwidth]{figures/fig_ch3_c2_s7_propagated_damage.pdf}
-  \caption[Case~2 single pre-refinement Step~7: propagated damage field]{Step~7 --- Propagated damage field from the companion $23{,}965$-element single pre-refinement mesh ($u_2 = 0.00768\,\mathrm{mm}$, $42.8\%$ peak, monotonic abort; the $17{,}280$-element final-frame damage export was not retained locally).}
+  \caption[Case~2 illustrative companion damage field (not the 17,280-el.\ run)]{Illustrative companion damage field only (\textbf{not} the $17{,}280$-element run): separate $23{,}965$-element pre-refinement mesh ($u_2 = 0.00768\,\mathrm{mm}$, $42.8\%$ peak, monotonic abort), shown solely to illustrate the curved crack-to-hole and right-ligament pattern.}
   \label{fig:ch3-c2-s7}
 \end{figure}
 
@@ -129,7 +129,7 @@ Figure~\ref{fig:ch3-meshes} and Table~\ref{tab:ch3-meshes} summarize the four si
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.92\textwidth]{figures/fig_ch3_meshes_f1852.png}
-  \caption{Single pre-refinement meshes across Cases~1--4 plotted from the committed physical \texttt{.inp} files: Cases~1--3 (damage-envelope branch, $d_{\max} \ge 0.5$) and Case~4 (plate with seven holes; native \texttt{MISESERI} branch, $d_{\max} = 0.476 < 0.5$).}
+  \caption[Single pre-refinement meshes across Cases~1--4]{Single pre-refinement meshes across Cases~1--4 plotted from the committed physical \texttt{.inp} files: Cases~1--3 (damage-envelope branch, $d_{\max} \ge 0.5$) and Case~4 (plate with seven holes; native \texttt{MISESERI} branch, $d_{\max} = 0.476 < 0.5$).}
   \label{fig:ch3-meshes}
 \end{figure}
 
