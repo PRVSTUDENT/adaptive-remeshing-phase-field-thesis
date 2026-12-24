@@ -23,7 +23,7 @@ Even when a final high-accuracy calculation is performed on a single fixed mesh 
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Final capability, accuracy-versus-cost summary, and primary limitation across the four benchmarks (full numbers in Table~\ref{tab:ch4-benchmark-outcomes}).}
+  \captionabove[Final capability, accuracy-versus-cost summary, and primary limitation]{Final capability, accuracy-versus-cost summary, and primary limitation across the four benchmarks (full numbers in Table~\ref{tab:ch4-benchmark-outcomes}).}
   \label{tab:ch5-synthesis}
   \begingroup
   \setlength{\tabcolsep}{4pt}
@@ -62,7 +62,7 @@ Four principal limitations bound the conclusions of this thesis:
 \begin{enumerate}
   \item \textbf{Sensitivity to initial notch-tip resolution:} Because the incremental calculation starts from a coarse global mesh with local refinement only at the notch tip (disc radius $4\lzero$) and around holes, the computed peak force is sensitive to how finely the initial notch-tip region is resolved before the first remeshing step. This is consistent with Case~1's marginal exceedance of the $5\%$ peak-force tolerance ($-5.1\%$).
   \item \textbf{Sudden load drops during some remeshing steps:} At certain remeshing steps, transferring damage and history fields onto a new mesh and restoring equilibrium at fixed displacement produces sudden reaction-force drops (and local wake damage relaxation, since Abaqus/Standard enforces no unilateral nodal lower bound $\damage \ge \damage_{\mathrm{old}}$ across remeshing steps). Because a re-equilibration jump depends on the transferred state rather than the subsequent Step-2 load increment, reducing the load step via rollback ($\frac{1}{2}, \frac{1}{4}, \frac{1}{8}$) cannot eliminate a jump already triggered at re-equilibration, motivating earlier remeshing intervention. In earlier calculations, continuity checks were not satisfied on some transitions, and missing Step-1 output logs prevented full-field displacement equivalence and full-run energy closure \citep{Peric1996}.
-  \item \textbf{Absence of a formal mesh-convergence study:} No nested $h$-refinement study ($\hrefine/\lzero \to 0$ at fixed $\lzero$) was conducted for either the incremental or single pre-refinement method, and the Case~2 fixed-mesh run was watchdog-truncated after crossing the $5\%$ complete-fracture criterion.
+  \item \textbf{Absence of a formal mesh-convergence study:} No nested refinement study ($\hrefine/\lzero \to 0$ at fixed $\lzero$) was conducted for either the incremental or single pre-refinement method, and the Case~2 fixed-mesh run was watchdog-truncated after crossing the $5\%$ complete-fracture criterion.
   \item \textbf{Unresolved Case~3 difference and indicator scope:} The peak-force discrepancy against \citet{PandeyKumar2025} for Case~3 remains unresolved, and the final Case~3 incremental and reference results remain pending. [Case~3 result to be inserted after completion of the incremental and reference calculations.] In addition, all incremental runs rely on geometry- and damage-guided local refinement rather than native \texttt{MISESERI} error sizing \citep{Abaqus2023}.
 \end{enumerate}
 

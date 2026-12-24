@@ -52,7 +52,7 @@ Constitutive evaluation resides inside \texttt{f42\_mixed\_uel.for} (the \texttt
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Fields managed across nonmatching remeshing-step boundaries (\texttt{SVARS}/\texttt{STATEV} slot indices in Appendix~\ref{app:svars}).}
+  \captionabove[Fields managed across nonmatching remeshing-step boundaries]{Fields managed across nonmatching remeshing-step boundaries (\texttt{SVARS}/\texttt{STATEV} slot indices in Appendix~\ref{app:svars}).}
   \label{tab:ch4-transferred-fields}
   \begingroup
   \setlength{\tabcolsep}{4pt}
@@ -76,7 +76,7 @@ Constitutive evaluation resides inside \texttt{f42\_mixed\_uel.for} (the \texttt
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ch4_state_transfer.pdf}
-  \caption{Previous-mesh to new-mesh transfer and reconstruction: bilinear quad/barycentric evaluation inside previous cells, slit-flank separation, \texttt{*INITIAL CONDITIONS, TYPE=SOLUTION} seeding of $(\bar{\damage}, \hist)$, and Step-1 fixed-displacement re-equilibration of $\uvec$.}
+  \caption[Previous-mesh to new-mesh transfer and Step-1 displacement reconstruction]{Previous-mesh to new-mesh transfer and reconstruction: bilinear quad/barycentric evaluation inside previous cells, slit-flank separation, \texttt{*INITIAL CONDITIONS, TYPE=SOLUTION} seeding of $(\bar{\damage}, \hist)$, and Step-1 fixed-displacement re-equilibration of $\uvec$.}
   \label{fig:ch4-state-transfer}
 \end{figure}
 
@@ -91,7 +91,7 @@ At each remeshing step $k$, two continuity checks are evaluated at the \textbf{s
   d_{\max}^{(k)} \ge d_{\max}^{(k-1)} - 10^{-4}.
   \label{eq:ch4-gates}
 \end{equation}
-A failed force-continuity check in~\eqref{eq:ch4-gates} indicates a sudden boundary-reaction drop or jump after re-equilibration, which is distinct from a nonlinear solver convergence failure. Abaqus/Standard imposes \textbf{no unilateral nodal lower bound} ($d \ge d_{\mathrm{old}}$) across remeshing steps: while the \texttt{UEL} enforces history monotonicity inside a continuous run via $\hist \leftarrow \max(\posE, \hist_{\mathrm{trial}})$, non-decreasing global $d_{\max}$ can coexist with local wake damage relaxation elsewhere. Quantitative continuity, energy, and healing results for both the final Cases~1, 2, and~4 runs and the earlier offline verification records are presented in Section~\ref{sec:MethodC-TransferResults}.
+A failed force-continuity check in~\eqref{eq:ch4-gates} indicates a sudden boundary-reaction jump after re-equilibration, distinct from a nonlinear solver convergence failure. Abaqus/Standard imposes \textbf{no unilateral nodal lower bound} ($d \ge d_{\mathrm{old}}$) across remeshing steps: while the \texttt{UEL} enforces history monotonicity inside a continuous run via $\hist \leftarrow \max(\posE, \hist_{\mathrm{trial}})$, non-decreasing global $d_{\max}$ can coexist with local wake damage relaxation elsewhere. Quantitative continuity, energy, and healing results for both the final Cases~1, 2, and~4 runs and the earlier offline verification records are presented in Section~\ref{sec:MethodC-TransferResults}.
 
 \section{Benchmark setup}
 \label{sec:MethodC-Setup}
@@ -254,7 +254,7 @@ Across all three final runs, every accepted remeshing step recorded \textbf{zero
 \paragraph*{Earlier offline verification findings (context from development stages).}
 To retain complete transparency regarding transfer limitations identified during earlier development stages (distinct from the final Cases~1, 2, and~4 runs above):
 \begin{enumerate}
-  \item \textbf{Offline history-seeding accuracy:} Verification of an early five-transition Case~3 sequence ($90{,}659$--$253{,}527$ Gauss points, $100\%$ containment) confirmed $\hist$ seeding within $\max\abs{\Delta\hist} \le 4.73\times 10^{-7}\,\mathrm{MPa}$ (active $\mathrm{MAE} \le 2.45\times 10^{-10}\,\mathrm{MPa}$). On the three transitions with unchanged $\Gc$, Step-1 shifts remained within $\Delta E_{\mathrm{frac}} \in [-2.06\%, +0.93\%]$ and $\Delta E_{\mathrm{tot}} \in [-0.42\%, -0.16\%]$. By contrast, changing $\Gc$ ($0.00270 \to 0.00228\,\mathrm{kN/mm}$) on one early transition caused a $-6.75\%$ raw $E_{\mathrm{frac}}$ shift while $E_{\mathrm{frac}}/\Gc$ rose $+10.42\%$.
+  \item \textbf{Offline history-seeding accuracy:} Verification of an early five-transition Case~3 sequence ($90{,}659$--$253{,}527$ Gauss points, $100\%$ containment) confirmed $\hist$ seeding within $\max\abs{\Delta\hist} \le 4.73\times 10^{-7}\,\mathrm{MPa}$ (active $\mathrm{MAE} \le 2.45\times 10^{-10}\,\mathrm{MPa}$). On the three transitions with unchanged $\Gc$, Step-1 shifts remained within $\Delta E_{\mathrm{frac}} \in [-2.06\%, +0.93\%]$ and total energy within $\Delta E_{\mathrm{tot}} \in [-0.42\%, -0.16\%]$. By contrast, changing $\Gc$ ($0.00270 \to 0.00228\,\mathrm{kN/mm}$) on one early transition caused a $-6.75\%$ raw $E_{\mathrm{frac}}$ shift while $E_{\mathrm{frac}}/\Gc$ rose $+10.42\%$.
   \item \textbf{Earlier local relaxation and transfer-check failures:} Offline verification of earlier development runs also observed wake nodal-damage relaxation (drops up to $-0.1065$ on late Case~3 steps and up to $-0.1814$ on identical-mesh unloading, despite $\min\Delta\hist \ge -8.13\times 10^{-6}\,\mathrm{MPa}$), an initial Case~4 Step-1 $d_{\max}$ dip ($-0.0278$), and earlier Case~3 continuity-check failures ($-11.33\%$ and $+29.34\%$, plus a Step-1 re-equilibration ligament rupture). Those earlier runs did not enforce the final framework's disc-seeded multi-hotspot refinement and healing checks, and the earlier orchestrator's \texttt{transfer\_gp\_history} also exhibited triangle-key averaging discrepancies on 1-GP triangles.
   \item \textbf{No blanket claim of full-field $\uvec$ equivalence:} Even with $0/0$ healing flags in Table~\ref{tab:ch4-transfer-continuity}, full-field equivalence between the reconstructed Step-1 displacement field and the previous-mesh displacement field remains unverified.
 \end{enumerate}
@@ -387,7 +387,7 @@ Taken together, the committed evidence supports a clear, scoped conclusion: the 
 Across Cases~1, 2, and~4, the incremental adaptive remeshing procedure reaches complete fracture ($\abs{\rf_2} \le 5\%$ peak), matches the highly refined fixed-mesh peak forces to $-5.1\%$, $-0.5\%$, and $-2.1\%$, reduces maximum element counts by $49.9\%$, $74.3\%$, and $85.2\%$, and records zero damage- or history-healing violations across all $75$ accepted remeshing steps ($21+23+31$). Five boundaries frame the discussion in Chapter~\ref{ch:Discussion}:
 \begin{enumerate}
   \item \textbf{Case~1 marginal exceedance and initial notch-tip sensitivity:} The Case~1 peak-force difference ($-5.1\%$) marginally exceeds the $5\%$ engineering tolerance, reflecting sensitivity to the initial notch-tip mesh resolution before the first remeshing step.
-  \item \textbf{Sudden load drops and rollback limits:} Sudden load drops occurred during some remeshing steps at fixed-displacement re-equilibration (Table~\ref{tab:ch4-transfer-continuity}); because re-equilibration jumps depend on the transferred state rather than the subsequent load step, rollback step-size reduction alone cannot eliminate them.
+  \item \textbf{Sudden load drops and rollback limits:} Sudden load drops occurred at some remeshing steps during Step-1 re-equilibration (Table~\ref{tab:ch4-transfer-continuity}); because re-equilibration jumps depend on the transferred state rather than the subsequent load step, rollback step-size reduction alone cannot eliminate them.
   \item \textbf{Case~2 fixed-mesh watchdog truncation:} The $50{,}024$-element Case~2 fixed-mesh calculation was watchdog-truncated at $0.431\%$ terminal peak load after satisfying the complete-fracture criterion.
   \item \textbf{No formal mesh-convergence study or full-field transfer proof:} Nested $h$-refinement convergence, full-field equivalence of reconstructed Step-1 displacements, and complete per-step energy closure remain open, and all incremental meshes are geometry- or damage-guided rather than native \texttt{MISESERI}-sized.
   \item \textbf{Case~3 pending:} [Case~3 result to be inserted after completion of the incremental and reference calculations.] The peak-force difference from \citet{PandeyKumar2025} remains unresolved.
