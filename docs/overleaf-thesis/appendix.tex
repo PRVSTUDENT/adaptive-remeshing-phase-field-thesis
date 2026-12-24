@@ -123,7 +123,7 @@ Tables~\ref{tab:app-params-case1}, \ref{tab:app-params-case2}, \ref{tab:app-para
 
 \begin{table}[htbp]
   \centering
-  \captionabove[Reproducibility parameters for Case~3 (mixed-mode, pending final run)]{Reproducibility parameters for Case~3 (mixed-mode pin-loaded notched plate with hole, Section~4.3 of \citet{PandeyKumar2025}) from committed driver \texttt{2.3.0} configuration snapshot (final incremental and reference runs still pending).}
+  \captionabove[Reproducibility parameters for Case~3 (mixed-mode, final R5 configuration)]{Reproducibility parameters for Case~3 (mixed-mode pin-loaded notched plate with hole, Section~4.3 of \citet{PandeyKumar2025}) from committed driver \texttt{2.3.0} configuration snapshot (final continuation \texttt{case3\_v14.json}, resumed from Step~51 to complete fracture at Step~54).}
   \label{tab:app-params-case3}
   \begingroup
   \setlength{\tabcolsep}{3.5pt}
@@ -136,11 +136,11 @@ Tables~\ref{tab:app-params-case1}, \ref{tab:app-params-case2}, \ref{tab:app-para
     Material \& length scale & $E=210.0\,\mathrm{GPa}$, $\nu=0.3$, $\Gc=0.00228\,\mathrm{kN/mm}$, $k_{\mathrm{res}}=10^{-7}$, $\lzero=0.285\,\mathrm{mm}$. \tabularnewline
     Element types \& \texttt{UEL} note & Same three-layer Q4/T3 \texttt{UEL} + dummy \texttt{CPE4}/\texttt{CPE3} \texttt{UMAT} architecture as Case~1 (hashes in Table~\ref{tab:app-run-inventory}). \tabularnewline
     Initial refinement \& $h$ targets & Initial notch-tip disc radius $4\lzero$ ($h \le \lzero/2 = 0.1425\,\mathrm{mm}$); active-band guard enforces $h/\lzero \le 0.5$ within $3\lzero$ of tip; min elem.\ area $0.015\,\mathrm{mm}^2$. \tabularnewline
-    Trigger \& adaptive rules & First remesh at causal $\max(\damage) \ge 0.30$; refinement ratio $1.25$ (red--green, max level $4$, max $5$ iters), $\damage_{\mathrm{node}} \ge 0.15$, $\damage_{\mathrm{elem}} \ge 0.60$, top $4\%$ / $180$ proxy cells; half-height $3.0\,\mathrm{mm}$, ahead $3.0\,\mathrm{mm}$, wake back $0.5\,\mathrm{mm}$, flank-aware, arc snap-back on, hole clearance $0.5\,\mathrm{mm}$. \tabularnewline
+    Trigger \& adaptive rules & First remesh at causal $\max(\damage) \ge 0.30$; refinement ratio $1.25$ (red--green, max level $6$ and max $6$ iters from Step~52 onward [level~$4$/$5$ prior], iteration cap $120$, max $100$ steps), $\damage_{\mathrm{node}} \ge 0.15$, $\damage_{\mathrm{elem}} \ge 0.60$, top $4\%$ / $180$ proxy cells; half-height $3.0\,\mathrm{mm}$, ahead $3.0\,\mathrm{mm}$, wake back $0.5\,\mathrm{mm}$, flank-aware, arc snap-back on, hole clearance $0.5\,\mathrm{mm}$. \tabularnewline
     Advance, limits \& rollback & $\Delta u_2 = 0.00625\,\mathrm{mm}$ (late stage $<50\%$ peak: $0.003125\,\mathrm{mm}$); max $30$ steps, max $3$ halvings ($\frac{1}{2}, \frac{1}{4}, \frac{1}{8}$), iteration cap $90$, continuity tolerance $5.0\%$, complete fracture $\le 5\%$ peak; snap exception enabled below $40\%$ peak. \tabularnewline
     Step-1 / Step-2 solver controls & Step~1: line search off, \texttt{time\_inc\_controls} $[120,120,140,200,150,4,100,10]$. Step~2: $100$ inc.\ ($120$ late stage), cosine ramp, settle fraction $0.48$ ($0.48$ late), extrapolation \texttt{NO}, line search off. \tabularnewline
     Compute \& timeouts & \texttt{cpus=1} (serial), \texttt{memory\_gb=64}, wall budget $122{,}400\,\mathrm{s}$ (36\,h \texttt{mediumq} noted), per-attempt timeout $14{,}400\,\mathrm{s}$, inactivity timeout $7{,}200\,\mathrm{s}$; path-ahead guard enabled (max jump $10.0\,\mathrm{mm}$, max regression $0.5\,\mathrm{mm}$). \tabularnewline
-    Missing / unstated & Final Case~3 run outputs \textbf{pending}; exact Fortran compiler version and node CPU model not recorded inside \texttt{config\_\allowbreak snapshot.json}. \tabularnewline
+    Missing / unstated & Fixed-mesh \texttt{BAND8} reference comparison pending completion; exact Fortran compiler version and node CPU model not recorded inside \texttt{config\_\allowbreak snapshot.json}. \tabularnewline
     \hline
   \end{tabular}
   \endgroup
@@ -276,6 +276,7 @@ Tables~\ref{tab:app-params-case1}, \ref{tab:app-params-case2}, \ref{tab:app-para
     \texttt{1428697} & Case~3 prospective C05 (fresh mesh) & \texttt{CE8D5EDC} & \raggedright Exit~0, $13{,}855$ el, $186$ acc.\ inc.\ ($835\,\mathrm{s}$ wall, $816\,\mathrm{s}$ CPU); \texttt{solve\_evidence\_c05\_1428697/} \tabularnewline
     \texttt{1428721} & Case~3 prospective C06 (fresh mesh) & \texttt{CE8D5EDC} & \raggedright Exit~0, $15{,}034$ el, $269$ acc.\ inc.\ ($1{,}339\,\mathrm{s}$ wall, $1{,}310\,\mathrm{s}$ CPU); \texttt{solve\_evidence\_c06\_1428721/} \tabularnewline
     \texttt{1431420} & Case~3 fixed \texttt{BAND6} ($\Delta t_{\min}=10^{-6}$) & \texttt{exp\_v5\_r3} & \raggedright Exit~1 Step-2 inc~90 ($6.1711\,\mathrm{kN}$ peak, $58.11\%$ not complete fracture); \texttt{BAND8} (\texttt{1431457}, DC \texttt{1431456} Exit~0) running \tabularnewline
+    \texttt{1431436} & Case~3 final incremental R5 (S52--S54) & \texttt{exp\_v5\_r2} & \raggedright \texttt{mnode043/0}; Exit~0 ($03{:}00{:}24$ / $10{,}824\,\mathrm{s}$ R5 wall; $27.20\,\mathrm{h}$ cum.\ incl.\ rej.; S54 $47{,}561$ el., $0.003026\,\mathrm{kN}$ = $0.0747\%$ peak, tip $(65.0,55.0)$, $0/0$ healing, $0$ R5 rej.); \texttt{case3\_real\_v21disc4l0\_r5/} \tabularnewline
     \hline
     \texttt{1425107} & Case~4 fixed ($155{,}054$ el) & \texttt{CE8D5EDC} & \raggedright Aborted Step-1 \texttt{PHYSIDX} ($150{,}001 > 150{,}000$) \tabularnewline
     \texttt{1425228} & Case~4 fixed \texttt{*STATIC} & \texttt{D9C47D11} & \raggedright Aborted $\Delta t_{\min}$ ($u_2=0.00583\,\mathrm{mm}$, $5{,}011\,\mathrm{s}$) \tabularnewline

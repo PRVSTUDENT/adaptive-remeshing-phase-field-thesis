@@ -66,6 +66,36 @@ The workflow begins with a coarse plane-strain discretization (\texttt{Job-1}, F
   \label{fig:ch3-c2-s2}
 \end{figure}
 
+Figure~\ref{fig:ch3-geom-bcs} and Table~\ref{tab:ch3-setup-ctrl} show the geometry, notches, holes, fixed edges, loaded edges ($u_2$ direction), and boundary conditions for all four benchmarks (repeated in Chapter~\ref{ch:MethodC}, Figure~\ref{fig:ch4-geom-bcs} and Table~\ref{tab:ch4-setup-ctrl}, so each chapter is self-contained).
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig_ch4_geom_bcs.pdf}
+  \caption[Benchmark geometries and boundary conditions (Cases~1--4, Ch.~3)]{Benchmark geometries, notches, holes, fixed edges (blue), loaded edges and $u_2$ loading arrows (red), and initial local refinement seeding across Cases~1--4 (all dimensions in $\mathrm{mm}$; $^{\ast}$in Case~4, the fixed-mesh input file also constrains $u_x = 0$ on the top edge).}
+  \label{fig:ch3-geom-bcs}
+\end{figure}
+
+\begin{table}[!ht]
+  \centering
+  \captionabove[Benchmark geometries, materials, and boundary conditions (Ch.~3)]{Summary of benchmark geometries, phase-field parameters, and boundary conditions ($E = 210\,\mathrm{GPa}$, $\nu = 0.3$, $k = 10^{-7}$, plane-strain $t = 1.0\,\mathrm{mm}$; repeated with full mapping rules in Tables~\ref{tab:ch4-setup-geom}--\ref{tab:ch4-setup-ctrl}).}
+  \label{tab:ch3-setup-ctrl}
+  \begingroup
+  \setlength{\tabcolsep}{3.5pt}
+  \footnotesize
+  \begin{tabular}{|p{1.4cm}|p{5.0cm}|p{2.7cm}|p{4.3cm}|}
+    \hline
+    \textbf{Case} & \textbf{Plate, Notch \& Hole Geometry (mm)} & \textbf{$\Gc$ (kN/mm) / $\lzero$ (mm)} & \textbf{Fixed \& Loaded Boundary Conditions} \tabularnewline
+    \hline
+    Case~1 & $1.0\times 1.0$; edge notch $a_0=0.50$ at $y=0.50$ & $0.0027$ / $0.0075$ & Bottom $u_y=0$, pin $(0,0)$ $u_x=0$; top pulled $u_2$, $u_x=0$. \tabularnewline
+    Case~2 & $1.0\times 1.0$; notch $a_0=0.50$ ($y=0.50$); hole $(0.65,0.65)$, $R=0.10$ & $0.0027$ / $0.0075$ & Same as Case~1. \tabularnewline
+    Case~3 & $65\times 120$; notch $a_0=10$ ($y=70$); hole $(36.5,51)$, $R=10$; pins $(20,20)$, $(20,100)$, $R=5$ & $0.00228$ / $0.285$ & Lower pin fixed $u_x=u_y=0$; upper pin pulled $u_2$, $u_x=0$. \tabularnewline
+    Case~4 & $1.0\times 1.0$; no notch; 7 holes ($R=0.10$ \& $0.05$, App.~\ref{app:corridors}) & $0.0027$ / $0.0080$ & Bottom $u_y=0$, pin $(0,0)$ $u_x=0$; top pulled $u_2$ ($u_x=0$ at RP). \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+\clearpage
+
 \paragraph{Step 3: Damage contour at the trigger snapshot.}
 Figure~\ref{fig:ch3-c2-s3} displays the extracted coarse element damage field used to trigger refinement. \textbf{This image is a trigger snapshot taken at $u_2 = 0.00959\,\mathrm{mm}$ ($29.6\%$ of coarse peak), not final fracture.} Even on the coarse mesh, two distinct fracture features are already visible: (i)~a primary curved crack advancing from the notch tip $(0.50, 0.50)\,\mathrm{mm}$ toward the lower-left rim of the off-axis hole, and (ii)~early damage developing across the right ligament between the hole and the right edge of the plate ($57$ elements at $\damage \ge 0.5$, $20$ at $\damage \ge 0.9$, $169$ at $\damage \ge 0.1$).
 
@@ -97,27 +127,18 @@ Applying that target-size field via Abaqus/CAE \texttt{RemeshingRule} yields the
 \end{figure}
 
 \paragraph{Step 6: Rerun from the beginning on the refined mesh.}
-No displacement, damage, or history state is transferred from \texttt{Job-1} to \texttt{Job-2}. Instead, \texttt{Job-2} applies the complete prescribed displacement history from $u_2 = 0$ on the fixed $17{,}280$-element mesh using the \texttt{UEL}/\texttt{UMAT} module in Abaqus/Standard~2023. The run produced $557$ saved increments and dropped below $0.1\%$ of peak load before halting at $\Delta t_{\min}$ under monotonic \texttt{*STATIC} stepping.
+No displacement, damage, or history state is transferred from \texttt{Job-1} to \texttt{Job-2}. Instead, \texttt{Job-2} applies the complete prescribed displacement history from $u_2 = 0$ on the fixed $17{,}280$-element mesh using the \texttt{UEL}/\texttt{UMAT} module in Abaqus/Standard~2023. The run produced $557$ saved increments and dropped below $0.1\%$ of peak load before halting at $\Delta t_{\min}$ under monotonic \texttt{*STATIC} stepping. Final-frame damage-field exports from this $17{,}280$-element run were not retained locally; therefore, no incomplete companion damage plot is substituted as a final step, and evaluation proceeds directly from its mesh (Step~5) to its full load--displacement curve (Step~7).
 
-\paragraph{Step 7: Final-frame damage field (not retained; illustrative companion example).}
-Final-frame damage-field exports for the $17{,}280$-element \texttt{Job-2} run were not retained locally; therefore, this run's quantitative evidence chain consists of its mesh (Step~5) and load--displacement curve (Step~8) only. Purely for visual illustration of the curved crack-to-hole and right-ligament morphology, Figure~\ref{fig:ch3-c2-s7} shows a \emph{separate companion} $23{,}965$-element single pre-refinement mesh ($264$ converged increments, $u_2 = 0.00768\,\mathrm{mm}$, $\abs{\rf_2} = 0.2444\,\mathrm{kN} = 42.8\%$ of its peak, monotonic abort); it is excluded from the $17{,}280$-element quantitative comparison below.
-
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=0.62\textwidth]{figures/fig_ch3_c2_s7_propagated_damage.pdf}
-  \caption[Case~2 illustrative companion damage field (not the 17,280-el.\ run)]{Illustrative companion damage field only (\textbf{not} the $17{,}280$-element run): separate $23{,}965$-element pre-refinement mesh ($u_2 = 0.00768\,\mathrm{mm}$, $42.8\%$ peak, monotonic abort), shown solely to illustrate the curved crack-to-hole and right-ligament pattern.}
-  \label{fig:ch3-c2-s7}
-\end{figure}
-
-\paragraph{Step 8: Load--displacement response versus highly refined fixed mesh.}
+\paragraph{Step 7: Load--displacement response versus highly refined fixed mesh.}
 Figure~\ref{fig:ch3-c2-s8} overlays the full $557$-increment curve from the $17{,}280$-element single pre-refinement mesh directly onto our $50{,}024$-element highly refined fixed-mesh simulation ($9{,}173$ increments, normal aspect ratio, axes tightly fitted to the data range). The single pre-refinement peak is $0.597955\,\mathrm{kN}$ at $u_2 = 0.00577\,\mathrm{mm}$ ($+9.77\%$ above the fixed-mesh peak of $0.544716\,\mathrm{kN}$ at $u_2 = 0.00516\,\mathrm{mm}$), followed by hole-arrest reloading and complete right-ligament drop to $0.000316\,\mathrm{kN}$ ($0.053\%$ of peak).
 
 \begin{figure}[!ht]
   \centering
   \includegraphics[width=0.78\textwidth]{figures/fig_ch3_c2_s8_rf_u.pdf}
-  \caption[Case~2 single pre-refinement Step~8: force--displacement curve]{Step~8 --- Case~2 full increment-level $\abs{\rf_2}$--$u_2$ response (normal aspect, axes fitted to data range): single pre-refinement ($17{,}280$ elements, $557$ increments) overlaid with our $50{,}024$-element highly refined fixed-mesh simulation ($^{\ast}$fixed run watchdog-truncated at $0.431\%$ peak after complete fracture).}
+  \caption[Case~2 single pre-refinement Step~7: force--displacement curve]{Step~7 --- Case~2 full increment-level $\abs{\rf_2}$--$u_2$ response (normal aspect, axes fitted to data range): single pre-refinement ($17{,}280$ elements, $557$ increments) overlaid with our $50{,}024$-element highly refined fixed-mesh simulation ($^{\ast}$fixed run watchdog-truncated at $0.431\%$ peak after complete fracture).}
   \label{fig:ch3-c2-s8}
 \end{figure}
+\clearpage
 
 \section{Four-benchmark results}
 \label{sec:MethodA-Validation}
@@ -146,7 +167,7 @@ Figure~\ref{fig:ch3-meshes} and Table~\ref{tab:ch3-meshes} summarize the four si
     \hline
     \raggedright Case~1: plate with crack ($\lzero=0.0075$) & \raggedright $4{,}384$ ($2{,}906$ eval.) / $1.0022$ & \raggedright Damage env. & \raggedright $20{,}193$ / $97.30\%$ ($8.48\%$) & \raggedright $2.469$ & \raggedright $30{,}056$ el. \tabularnewline
     \raggedright Case~2: plate with crack and hole ($\lzero=0.0075$) & \raggedright $4{,}140$ ($2{,}906$ eval.) / $0.9976$ & \raggedright Damage env. & \raggedright $17{,}280$ / $97.25\%$ ($18.99\%$) & \raggedright $2.646$ & \raggedright $50{,}024$ el. \tabularnewline
-    \raggedright Case~3: large plate, 3 holes, mixed-mode ($\lzero=0.285$) & \raggedright $6{,}835$ ($3{,}923$ eval.) / $1.0000$ & \raggedright Damage env. & \raggedright $45{,}009$ / $97.29\%$ ($4.18\%$) & \raggedright $2.922$ & \raggedright Pending \tabularnewline
+    \raggedright Case~3: large plate, 3 holes, mixed-mode ($\lzero=0.285$) & \raggedright $6{,}835$ ($3{,}923$ eval.) / $1.0000$ & \raggedright Damage env. & \raggedright $45{,}009$ / $97.29\%$ ($4.18\%$) & \raggedright $2.922$ & \raggedright \texttt{BAND8} pend. \tabularnewline
     \raggedright Case~4: plate with seven holes ($\lzero=0.008$) & \raggedright $2{,}566$ / $0.4760$ & \raggedright Native \texttt{MISESERI} & \raggedright $15{,}411$ / $97.74\%$ ($39.28\%$) & \raggedright $2.409$ & \raggedright $155{,}054$ el. \tabularnewline
     \hline
   \end{tabular}
@@ -155,7 +176,7 @@ Figure~\ref{fig:ch3-meshes} and Table~\ref{tab:ch3-meshes} summarize the four si
 
 \subsection{Comparison against highly refined fixed-mesh simulations}
 
-The four single pre-refinement meshes ran in Abaqus/Standard~2023 as single-rank shared-memory jobs (one process, \texttt{mp\_\allowbreak mode=threads}, $8$~OpenMP threads, $24\,\mathrm{GB}$ RAM; the \texttt{UEL} used throughout this work is \textbf{not} multi-rank MPI-qualified, whereas the highly refined fixed-mesh reference runs and all Chapter~4 incremental runs execute strictly serially on $1$~CPU). Figure~\ref{fig:ch3-rf} and Table~\ref{tab:ch3-f1859} compare the full increment-level load--displacement curves of the single pre-refinement meshes directly against our highly refined fixed-mesh simulations across Cases~1--4. Throughout this thesis, \emph{complete fracture} is defined by a terminal reaction force $\abs{\rf_2} \le 5\%$ of the peak force. Incomplete snapshot and onset-stall curves are omitted from Figure~\ref{fig:ch3-rf}; Case~3 is marked pending until complete-fracture runs finish.
+The four single pre-refinement meshes ran in Abaqus/Standard~2023 as single-rank shared-memory jobs (one process, \texttt{mp\_\allowbreak mode=threads}, $8$~OpenMP threads, $24\,\mathrm{GB}$ RAM; the \texttt{UEL} used throughout this work is \textbf{not} multi-rank MPI-qualified, whereas the highly refined fixed-mesh reference runs and all Chapter~4 incremental runs execute strictly serially on $1$~CPU). Figure~\ref{fig:ch3-rf} and Table~\ref{tab:ch3-f1859} compare the full increment-level load--displacement curves of the single pre-refinement meshes directly against our highly refined fixed-mesh simulations across Cases~1--4. Throughout this thesis, \emph{complete fracture} is defined by a terminal reaction force $\abs{\rf_2} \le 5\%$ of the peak force. Incomplete snapshot and onset-stall curves are omitted from Figure~\ref{fig:ch3-rf}; Case~3 fixed-mesh reference (\texttt{BAND8}) is marked pending until it finishes (whereas Chapter~\ref{ch:MethodC} incremental Case~3 reached complete fracture at Step~54, $0.0747\%$ peak).
 
 \begin{figure}[htbp]
   \centering
@@ -179,7 +200,7 @@ The four single pre-refinement meshes ran in Abaqus/Standard~2023 as single-rank
     \hline
     \raggedright Case~2: plate with crack and hole & \raggedright $0.597955$ / $17{,}280$ & \raggedright $0.544716$ / $50{,}024$ & \raggedright $+9.77\%$ & \raggedright $0.053\%$ / $0.431\%^{\ast}$ & \raggedright Complete fracture (both$^{\ast}$) \tabularnewline
     \hline
-    \raggedright Case~3: large plate, 3 holes, mixed-mode & \raggedright $4.325905$ / $45{,}009$ (stalled) & \raggedright Pending & \raggedright Pending & \raggedright Pending & \raggedright Pending (onset stall / run active) \tabularnewline
+    \raggedright Case~3: large plate, 3 holes, mixed-mode & \raggedright $4.325905$ / $45{,}009$ (stalled) & \raggedright \texttt{BAND8} pend. & \raggedright \texttt{BAND8} pend. & \raggedright \texttt{BAND8} pend. & \raggedright Onset stall / \texttt{BAND8} running \tabularnewline
     \hline
     \raggedright Case~4: plate with seven holes & \raggedright $0.725083$ / $15{,}411$ & \raggedright $0.740600$ / $155{,}054$ & \raggedright $-2.10\%$ & \raggedright $0.157\%$ / $0.110\%$ & \raggedright Complete fracture (both) \tabularnewline
     \hline
