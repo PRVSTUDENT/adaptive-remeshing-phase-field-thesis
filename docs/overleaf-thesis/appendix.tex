@@ -1,194 +1,112 @@
 % Appendices
-% The full source code is NOT required in the thesis body (supervisor
-% direction, Dec 2, 2026). Instead, include a USER MANUAL so a future
-% user can run the framework, plus the supporting material below.
+% Appendix A provides a brief overview of requirements, inputs, and run sequence;
+% the full software package is to be submitted after 12 January 2027.
 
-\chapter{User manual}
+\chapter{Brief User Guide}
 \label{app:UserManual}
 
-This manual documents how to configure, inspect, run locally, and extend the one-shot and incremental adaptive phase-field fracture workflows implemented in this thesis. Full source listings are omitted per repository scope; every command, flag, and interface below reflects the verified repository scripts. Cluster batch submission directives and site-specific scheduler wrappers lie outside this manual.
+This appendix summarizes the requirements, required input files, and basic execution sequence for the incremental adaptive remeshing and single pre-refinement workflows used in this thesis. Detailed package documentation, command-line references, and scripts are provided in the software package to be submitted after 12 January 2027.
 
-\section{Prerequisites and repository layout}
+\section{Requirements}
 \label{app:manual-layout}
 
-Executing simulations requires Abaqus/CAE and Abaqus/Standard (validated on Abaqus~2024 locally and Abaqus~2023 in archived reference runs), an Abaqus-compatible Fortran compiler for user subroutine compilation, and Python~3 with \texttt{numpy}, \texttt{scipy}, and \texttt{matplotlib} for post-processing and plotting. Offline schema audits, metric aggregation, and figure regeneration require Python~3 without an Abaqus license. Table~\ref{tab:app-repo-layout} indexes the canonical repository components.
+Running the simulations requires:
+\begin{itemize}
+  \item Abaqus/CAE and Abaqus/Standard (used on Abaqus~2024 locally and Abaqus~2023 on the compute cluster);
+  \item an Abaqus-compatible Fortran compiler for the user subroutine;
+  \item Python~3 with \texttt{numpy}, \texttt{scipy}, and \texttt{matplotlib} for state transfer, checking, and plotting.
+\end{itemize}
+Offline verification checks and figure regeneration require Python~3 without an Abaqus license.
 
-\begin{table}[htbp]
-  \centering
-  \captionabove{Repository layout and canonical modules for one-shot and incremental workflows.}
-  \label{tab:app-repo-layout}
-  \begingroup
-  \setlength{\tabcolsep}{3.5pt}
-  \scriptsize
-  \begin{tabular}{|p{6.0cm}|p{7.5cm}|}
-    \hline
-    \textbf{Repository Path} & \textbf{Role} \tabularnewline
-    \hline
-    \raggedright \texttt{models/\allowbreak pandey\_\allowbreak kumar\_\allowbreak mode1/\allowbreak f42\_\allowbreak mixed\_\allowbreak uel.for} & Frozen three-layer AT2 \texttt{UEL}/\texttt{UMAT} Fortran module (hybrid positive-trace Lam\'e + full-strain driving, isotropic stiffness; \texttt{CE8D5EDC} / \texttt{D9C47D11}). \tabularnewline
-    \raggedright \texttt{configs/\allowbreak remeshing/\allowbreak f1728\_\allowbreak case*.json} & Benchmark geometry, material ($\lzero, \Gc, E, \nu, k$), loading, and \texttt{RemeshingRule} parameter manifests (\texttt{case5} maps to thesis Case~4). \tabularnewline
-    \raggedright \texttt{scripts/\allowbreak remeshing/\allowbreak generalized\_\allowbreak 2d\_\allowbreak adaptive\_\allowbreak framework\_\allowbreak driver\_\allowbreak selection\_\allowbreak f1852.py} & Shared one-shot driver selecting damage-envelope (\texttt{f1849}) or native \texttt{MISESERI} (\texttt{f1846}) branches (Chapter~\ref{ch:MethodA}). \tabularnewline
-    \raggedright \texttt{scripts/\allowbreak remeshing/\allowbreak run\_\allowbreak f1852\_\allowbreak case.py} & One-shot case runner consuming donor snapshots and writing physical receiver meshes plus \texttt{audit.json}. \tabularnewline
-    \raggedright \texttt{models/\allowbreak pandey\_\allowbreak kumar\_\allowbreak mode1/\allowbreak 29\{0..3\}\_\allowbreak method\_\allowbreak c\_\allowbreak case*/\allowbreak *\_\allowbreak single\_\allowbreak job\_\allowbreak orchestrator.py} & Incremental multi-cycle orchestrators automating solve, extraction, meshing, state transfer, deck build, and gate evaluation (Chapter~\ref{ch:MethodC}). \tabularnewline
-    \raggedright \texttt{results/\allowbreak validation/} & Committed scalar curves, Step-1 continuity gate tables, and extracted contour bundles (\texttt{.json}, \texttt{.json.gz}, \texttt{.csv}). \tabularnewline
-    \hline
-  \end{tabular}
-  \endgroup
-\end{table}
-
-\section{Local execution workflows and key parameters}
+\section{Required input files and run sequence}
 \label{app:manual-run}
 
-\subsection*{One-shot driver execution (Chapter~\ref{ch:MethodA})}
-Given pre-computed donor snapshots and configuration JSONs (\texttt{case<id>\_\allowbreak config.json}, \texttt{case<id>\_\allowbreak damage\_\allowbreak strength.json}, \texttt{case5\_\allowbreak native\_\allowbreak gate.json}), set \texttt{F1852\_\allowbreak ROOT} to the repository root and invoke the Abaqus Python runner for benchmark \texttt{<id>} ($\texttt{1, 2, 3, 5}$):
-\begin{verbatim}
-abaqus python scripts/remeshing/run_f1852_case.py <case_id>
-\end{verbatim}
-Inside \texttt{select\_\allowbreak driver(...)}, if donor $d_{\max} \ge d_{\mathrm{core}} = 0.5$ the driver constructs synthetic sizing fields from the multi-frame damage envelope (\texttt{CONSTRUCTED\_\allowbreak DAMAGE\_\allowbreak ENVELOPE}); otherwise it checks \texttt{native\_\allowbreak gate["accepted"]} and runs authentic \texttt{MISESERI} recovery (\texttt{NATIVE\_\allowbreak ABAQUS\_\allowbreak STRESS\_\allowbreak RECOVERY\_\allowbreak ERROR}), aborting immediately as \texttt{BLOCKED} if $d_{\max} < 0.5$ and the native stress-audit gate fails. Each run outputs the adapted \texttt{.inp} deck alongside \texttt{audit.json} containing Jacobian, aspect-ratio, coarsening, and element-size distribution checks.
-
-\subsection*{Incremental orchestrator execution (Chapter~\ref{ch:MethodC})}
-Each benchmark orchestrator runs Cycle~$0$ through completion inside one workstation directory via Abaqus CAE/Python and shared-memory \texttt{abaqus job=... user=\allowbreak f42\_\allowbreak mixed\_\allowbreak uel.for}. Table~\ref{tab:app-cli-flags} summarizes the verified command-line arguments across the Case~1 (\texttt{291\_\allowbreak method\_\allowbreak c\_\allowbreak case1/\allowbreak case1\_\allowbreak single\_\allowbreak job\_\allowbreak orchestrator.py}), Case~2 (\texttt{292\_\allowbreak method\_\allowbreak c\_\allowbreak case2/\allowbreak case2\_\allowbreak single\_\allowbreak job\_\allowbreak orchestrator.py}), Case~3 (\texttt{290\_\allowbreak method\_\allowbreak c\_\allowbreak case3/\allowbreak case3\_\allowbreak single\_\allowbreak job\_\allowbreak orchestrator.py}), and Case~4 (\texttt{293\_\allowbreak method\_\allowbreak c\_\allowbreak case5/\allowbreak case5\_\allowbreak single\_\allowbreak job\_\allowbreak orchestrator.py}) drivers.
-
-\begin{table}[htbp]
-  \centering
-  \captionabove{Verified CLI parameters across the incremental adaptive orchestrators (all defaults apply local workstation execution).}
-  \label{tab:app-cli-flags}
-  \begingroup
-  \setlength{\tabcolsep}{3.5pt}
-  \scriptsize
-  \begin{tabular}{|p{3.9cm}|p{3.6cm}|p{6.0cm}|}
-    \hline
-    \textbf{Argument} & \textbf{Representative Default} & \textbf{Function} \tabularnewline
-    \hline
-    \texttt{{-}{-}run-dir <path>} & \raggedright \texttt{D:\textbackslash mc3\_\allowbreak local\textbackslash case*\_\allowbreak full\_\allowbreak run} (C1/C2/C4) & Working folder for generated decks, logs, \texttt{\_state.json}, and \texttt{\_SUMMARY.json}. \tabularnewline
-    \texttt{{-}{-}coarse-u2-mm} / \texttt{{-}{-}coarse-u2} & \raggedright $0.0050\,\mathrm{mm}$ (C1/2/4); $0.0500\,\mathrm{mm}$ (C3) & Prescribes Cycle~0 hold displacement $u_2^{(0)}$ before Cycle~1 adaptation. \tabularnewline
-    \texttt{{-}{-}load-increment-mm} / \texttt{{-}{-}load-increment} & \raggedright $0.0010$ (C1/2); $0.0100$ (C3); $0.0005\,\mathrm{mm}$ (C4) & Equal per-cycle displacement advance $\Delta u_2$ across adaptive cycles. \tabularnewline
-    \texttt{{-}{-}n-adaptive-steps} & \raggedright $6$ (C1/2/4) or $4$ (C3; until termination rule) & Target step granularity / planned adaptive cycle count. \tabularnewline
-    \texttt{{-}{-}cpus <n>} & \raggedright $6$ (C1/2/4 local); $16$ (C3 default CLI) & Number of shared-memory threads passed to Abaqus (\texttt{cpus=<n>}). \tabularnewline
-    \texttt{{-}{-}dry-run} & Off (C2/C3/C4) & Validates deck templates, paths, and planned cycle schedules without solving. \tabularnewline
-    \texttt{{-}{-}resume-cycle <k>} & \texttt{None} (C2/C3/C4) & Resumes incrementally from saved Cycle~$k$ mesh and \texttt{\_state.json} checkpoint. \tabularnewline
-    \texttt{{-}{-}extract-odb}, \texttt{{-}{-}uel-path}, \texttt{{-}{-}ref-y} & \texttt{None} (C3) & Runs standalone ODB state extraction, overrides UEL path, or sets tip reference~$y$. \tabularnewline
-    \hline
-  \end{tabular}
-  \endgroup
-\end{table}
-
-Example safe offline plan check on Case~3 without invoking Abaqus solves:
-\begin{verbatim}
-python models/pandey_kumar_mode1/290_method_c_case3/\
-  case3_single_job_orchestrator.py --dry-run
-\end{verbatim}
-And a local Case~1 multi-cycle workstation run overrides target increment and thread count explicitly:
-\begin{verbatim}
-python models/pandey_kumar_mode1/291_method_c_case1/\
-  case1_single_job_orchestrator.py --run-dir <local_dir> --cpus 6
-\end{verbatim}
-Physical fracture sizing inside these scripts is controlled by \texttt{BENCHMARK\_\allowbreak L0\_\allowbreak MM}, \texttt{H\_\allowbreak REF\_\allowbreak MM} ($\hrefine < \lzero/2$), background element size $h_{\mathrm{bg}}$, narrow-band half-width \texttt{BAND\_\allowbreak HALF\_\allowbreak WIDTH\_\allowbreak MM} ($w_{\mathrm{half}}$), ahead/wake margins, and operational stopping thresholds (\texttt{CRACK\_\allowbreak COMPLETION\_\allowbreak X\_\allowbreak MM}, \texttt{CRACK\_\allowbreak COMPLETION\_\allowbreak ARC\_\allowbreak LENGTH\_\allowbreak MM}, and \texttt{LOAD\_\allowbreak DROP\_\allowbreak COMPLETION\_\allowbreak RATIO = 0.05}).
-
-\section{Reading outputs and diagnostic gates}
-\label{app:manual-outputs}
-
-Each cycle produces standard Abaqus solver records (\texttt{.dat}, \texttt{.sta}, \texttt{.msg}) while automatically purging multi-gigabyte \texttt{.odb} files unless retention is requested. Machine-readable outputs record every state and screening gate:
+The following input files are required before starting a calculation:
 \begin{itemize}
-  \item \textbf{Per-cycle summary (\texttt{PK\_\allowbreak METHOD\_\allowbreak C\_\allowbreak *\_\allowbreak CYCLE<k>\_\allowbreak SUMMARY.json}):} records solver \texttt{status} (\texttt{CONVERGED\_\allowbreak TO\_\allowbreak TARGET} or \texttt{CUTBACK\_\allowbreak TERMINATED}), \texttt{donor\_\allowbreak u2\_\allowbreak mm}, \texttt{terminal\_\allowbreak u2\_\allowbreak mm}, \texttt{step1\_\allowbreak rf2\_\allowbreak kn}, \texttt{terminal\_\allowbreak rf2\_\allowbreak kn}, \texttt{peak\_\allowbreak rf2\_\allowbreak kn}, \texttt{tip\_\allowbreak x\_\allowbreak mm}, \texttt{tip\_\allowbreak y\_\allowbreak mm}, \texttt{cumulative\_\allowbreak arc\_\allowbreak length\_\allowbreak mm}, \texttt{max\_\allowbreak damage}, \texttt{mesh\_\allowbreak elements}, and \texttt{gate\_\allowbreak results} containing \texttt{force\_\allowbreak continuity\_\allowbreak delta\_\allowbreak pct}, \texttt{force\_\allowbreak continuity\_\allowbreak pass}, and \texttt{zero\_\allowbreak healing\_\allowbreak pass}.
-  \item \textbf{State transfer snapshot (\texttt{*\_\allowbreak CYCLE<k>\_\allowbreak state.json}):} stores donor scalars alongside the transferred field payload (\texttt{u\_\allowbreak nodal}, \texttt{d\_\allowbreak nodal}, \texttt{h\_\allowbreak gp} dictionaries keyed by node/element in Case~3; metadata counts and separate field bundles in Cases~1, 2, and~4) ingested by Step~1 \texttt{*INITIAL CONDITIONS, TYPE=SOLUTION}.
-  \item \textbf{Combined run ledger (\texttt{METHOD\_\allowbreak C\_\allowbreak CASE*\_\allowbreak FULL\_\allowbreak RUN\_\allowbreak SUMMARY.json}):} aggregates cycle arrays, terminal load-drop ratios, final-stage full-area rollback triggers, and completion reasons across a full campaign.
+  \item the user subroutine \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for} (three-layer AT2 \texttt{UEL}/\texttt{UMAT} module used throughout this work);
+  \item a benchmark configuration manifest specifying plate/void geometry, material constants ($E, \nu, \Gc, \lzero, k$), boundary conditions, and initial loading parameters (thesis Case~4 maps to \texttt{case5} in the package);
+  \item for single pre-refinement runs (Chapter~\ref{ch:MethodA}), the initial coarse-mesh output snapshot; for incremental runs (Chapter~\ref{ch:MethodC}), the working directory and optional checkpoint state for resume.
 \end{itemize}
-When interpreting \texttt{gate\_\allowbreak results}, verify both pre-severance \texttt{force\_\allowbreak continuity\_\allowbreak pass} ($\abs{\Delta \rf_2} \le 5\%$) and whether any failing cycle occurred during initial coarse refinement (e.g., Case~3 Cycle~1), during a fixed-displacement Step-1 hold failure (Cycle~22), or in near-zero residual load noise after physical severance ($\abs{\rf_2} \sim 10^{-3}\,\mathrm{kN}$).
 
-\section{Frozen UEL governance and extension procedure}
-\label{app:manual-uel}
-
-All production benchmark physics are anchored to the frozen subroutine \texttt{models/\allowbreak pandey\_\allowbreak kumar\_\allowbreak mode1/\allowbreak f42\_\allowbreak mixed\_\allowbreak uel.for}: baseline SHA-256 \texttt{CE8D5EDC...} ($N_{\mathrm{capacity}} = 150{,}000$) and capacity-extended SHA-256 \texttt{D9C47D11...} ($N_{\mathrm{capacity}} = 200{,}000$, differing only in the three \texttt{PARAMETER(N\_CAPACITY=...)} declarations in \texttt{UEXTERNALDB}, \texttt{UEL}, and \texttt{UMAT}). Any change to constitutive energies, splitting rules, or damage degradation alters solver physics and must be isolated on a separate validation copy and re-qualified from Cycle~0.
-
-Replacing the AT2 law (e.g., testing AT1) or adding a transferred state variable is not confined to editing a single helper; the following synchronized changes and checks are required:
+The standard incremental execution sequence is:
 \begin{enumerate}
-  \item \textbf{Dual element branches in \texttt{UEL}:} Update both the $2\times 2$-Gauss quadrilateral path (\texttt{JTYPE=1, 2}) and the $1$-Gauss triangular path (\texttt{JTYPE=3, 4}) identically inside \texttt{SUBROUTINE UEL} (residual \texttt{RHS}, tangent \texttt{AMATRX}, driving energy, and history update).
-  \item \textbf{Common block and state slot sizing:} Expand arrays in \texttt{COMMON /CB\_STATE\_TRANS/} identically inside \texttt{UEXTERNALDB}, \texttt{UEL}, and \texttt{UMAT}; update \texttt{NSVARS}/\texttt{NSTATV} bounds checks and companion \texttt{UMAT} \texttt{STATEV} exposure, plus \texttt{*USER ELEMENT, VARIABLES=...} and \texttt{*DEPVAR} counts in the orchestrator deck writers.
-  \item \textbf{Extractor, mapper, and \texttt{TYPE=SOLUTION} writer:} Extend \texttt{odbAccess} frame extraction, donor-to-receiver interpolation/binned lookup (preserving the crack-flank partition at $y = y_{\mathrm{notch}}$ and physical bounds), \texttt{\_state.json} serialization, and \texttt{*INITIAL CONDITIONS, TYPE=SOLUTION} formatting so the receiver initializes the added slot cleanly when $\texttt{KSTEP}=1$ and $\texttt{KINC}\le 1$.
-  \item \textbf{Pre-campaign verification:} Run an Abaqus syntax/datacheck test, a one-element/small-mesh parity test confirming monotonic history and expected energy scaling, and a cross-cycle Step-1 audit on the extended state variable before production runs.
+  \item verify the subroutine, input templates, and path settings using an offline dry run or Abaqus datacheck;
+  \item generate the coarse global mesh with local refinement at the notch tip (disc radius $4\lzero$, $h \le \lzero/2$) and thin hole annuli (annuli only if no notch is present), and execute the initial loading step;
+  \item repeat for each subsequent remeshing step: extract damage and history fields, update the locally refined mesh ahead of the crack tip and around additional damaged regions, transfer $(\damage, \bar{\damage}, \hist)$ onto the new mesh, assemble the input file, run Step-1 fixed-displacement re-equilibration, check continuity criteria, and continue loading in Step~2 (\texttt{*STATIC, RIKS});
+  \item apply rollback with reduced load-step retry ($\frac{1}{2}, \frac{1}{4}, \frac{1}{8}$) or checkpoint resume as needed, extend the final-stage rectangular band to the right edge near specimen exit, and stop once complete fracture ($\abs{\rf_2} \le 5\%$ peak) or the boundary stopping criterion is reached.
 \end{enumerate}
 
-\section{Operational limits and troubleshooting notes}
-\label{app:manual-limits}
+Full usage examples, CLI flags, output schemas, and developer extension instructions are included in the software package to be submitted after 12 January 2027.
 
-Five practical boundaries govern normal usage (full analysis in Chapter~\ref{ch:Discussion}): (1)~displacements are never seeded into the \texttt{.inp} deck because \texttt{*INITIAL CONDITIONS, TYPE=DISPLACEMENT} and \texttt{*MAP SOLUTION} are unsupported on three-layer UELs; (2)~total layered elements must remain below $3 \times N_{\mathrm{capacity}}$ (using \texttt{CE8D5EDC} above $150{,}000$ physical elements triggers a \texttt{PHYSIDX} abort); (3)~when adaptive bands reach external boundaries without matching the plate edge coordinate, sliver triangles can abort \texttt{abaqus pre} unless coordinates snap cleanly (e.g., $x_{\max} = 65.0\,\mathrm{mm}$); (4)~monotonic \texttt{*STATIC} stepping can cut back prematurely across snap-back reversals handled by Step-2 \texttt{*STATIC, RIKS}; and (5)~one-shot native \texttt{MISESERI} branching requires clean non-zero Cauchy stresses on every element and raw solver log archival to qualify.
-
-\chapter{Supplementary results and provenance}
+\chapter{Supplementary material and run record}
 \label{app:Supplementary}
 
-This appendix records implementation details, exact corridor coordinates, boundary conditions and loading schedules, secondary benchmark variants, detailed Case~1 solver telemetry, and cluster node provenance supporting Chapter~\ref{ch:MethodC}.
+This appendix collects implementation details, exact locally refined region coordinates, boundary conditions and loading schedules, secondary benchmark variants, detailed Case~1 solver data, and the consolidated run-record table (job IDs, compute nodes, and subroutine hashes are kept here in one place only).
 
 \section{UEL state-variable layout and capacity extension}
 \label{app:svars}
 
-Constitutive evaluation in \texttt{f42\_mixed\_uel.for} spans two verified builds:
-\begin{itemize}
-  \item Baseline ($N_{\mathrm{capacity}} = 150{,}000$):\\ {\small\texttt{CE8D5EDC D2911DCB 018BB152 75271F87 4E7EA62B 8FB48CF4 A8297469 A83ACDD6}}.
-  \item Case~4 extended build ($N_{\mathrm{capacity}} = 200{,}000$, resolving the \texttt{PHYSIDX} out-of-bounds abort \texttt{150001} in Job \texttt{1425107} on the $155{,}054$-element fixed grid):\\ {\small\texttt{D9C47D11 1111B97C DE433B65 5DEB588E 44514C83 96FE5B07 91A0EC82 60CD8114}}.
-\end{itemize}
-Each physical element comprises three coincident layers coupled via \texttt{COMMON /CB\_STATE\_}\allowbreak\texttt{TRANS/}:
+Constitutive evaluation in \texttt{f42\_mixed\_uel.for} spans two verified builds (exact SHA-256 hashes are listed in Table~\ref{tab:app-run-inventory}): the baseline build ($N_{\mathrm{capacity}} = 150{,}000$) and the extended Case~4 build ($N_{\mathrm{capacity}} = 200{,}000$, resolving the out-of-bounds abort on the $155{,}054$-element fixed grid). Each physical element comprises three coincident layers coupled via \texttt{COMMON /CB\_STATE\_}\allowbreak\texttt{TRANS/}:
 \begin{itemize}
   \item \textbf{Phase-field damage ($\damage_{\mathrm{GP}}$, $\bar{\damage}$)}: Gauss-point damage in Layer-1 \texttt{SVARS(1..4)} on quads (and $\bar{\damage}$ in \texttt{SVARS(1)} on tris), element-averaged damage $\bar{\damage}$ in \texttt{SVARS(13..14)}, and $g(\bar{\damage}) = (1-\bar{\damage})^2 + k$ in \texttt{SVARS(15)}; exposed to Abaqus \texttt{.odb} via companion \texttt{UMAT} \texttt{STATEV(1, 14, 15)}.
-  \item \textbf{Gauss-point history $\hist$}: Layer-1 \texttt{SVARS(5..12)} and \texttt{SVARS(16)} on 4-node quadrilaterals (\texttt{JTYPE=1}, $2\times 2$ quadrature), or \texttt{SVARS(7..9)} on 3-node triangles (\texttt{JTYPE=3}, centroid integration); synchronized with \texttt{COMMON} arrays \texttt{SV\_H\_}\allowbreak\texttt{COMMITTED}, \texttt{SV\_H\_}\allowbreak\texttt{TRIAL} and \texttt{STATEV(2, 16)}. At cycle start (\texttt{KSTEP=1}, $\texttt{KINC}\le 1$), \texttt{*INITIAL CONDITIONS, TYPE=SOLUTION} seeds $\hist$ from \texttt{SVARS(9..12)} (quad) or \texttt{SVARS(7..9)} (tri).
+  \item \textbf{Gauss-point history $\hist$}: Layer-1 \texttt{SVARS(5..12)} and \texttt{SVARS(16)} on 4-node quadrilaterals (\texttt{JTYPE=1}, $2\times 2$ quadrature), or \texttt{SVARS(7..9)} on 3-node triangles (\texttt{JTYPE=3}, centroid integration); synchronized with \texttt{COMMON} arrays \texttt{SV\_H\_}\allowbreak\texttt{COMMITTED}, \texttt{SV\_H\_}\allowbreak\texttt{TRIAL} and \texttt{STATEV(2, 16)}. At step start (\texttt{KSTEP=1}, $\texttt{KINC}\le 1$), \texttt{*INITIAL CONDITIONS, TYPE=SOLUTION} seeds $\hist$ from \texttt{SVARS(9..12)} (quad) or \texttt{SVARS(7..9)} (tri).
 \end{itemize}
 
-\section{Corridors, mapping clamps, and loading schedules}
+\section{Refinement regions, mapping clamps, and loading schedules}
 \label{app:corridors}
 
 \begin{itemize}
-  \item \textbf{Case~1}: fixed baseline corridor $[0.4500, 1.0000] \times [0.4750, 0.5250]\,\mathrm{mm}$; adaptive wake start $x_{\min} = 0.4500\,\mathrm{mm}$, ahead margin $0.0500\,\mathrm{mm}$, half-width $w_{\mathrm{half}} = 0.0250\,\mathrm{mm}$; Cycle~4 rectangular band $[0.7817, 1.0000] \times [0.4750, 0.5250]\,\mathrm{mm}$ (vs.\ full-height remaining-area test \texttt{1425354}, $31{,}227$ elements). Adaptive loading (\texttt{case1\_single\_}\allowbreak\texttt{job\_orchestrator.py}): Cycle~0 hold $u_2^{(0)} = 0.0050\,\mathrm{mm}$, Step-2 increment $\Delta u_2 = 0.0010\,\mathrm{mm}$ under \texttt{*STATIC, RIKS} $(0.002, 1.0, 10^{-14}, 0.05, 1.0)$; fixed \texttt{*STATIC} baseline \texttt{1425082}: Step~1 to $0.0050\,\mathrm{mm}$ ($\Delta t_0=0.02$), Step~2 to $0.008401\,\mathrm{mm}$ ($\Delta t_0=0.002$, $\Delta t_{\min}=10^{-8}$).
-  \item \textbf{Case~2}: adaptive primary corridor $[0.4500, 0.6200] \times [0.4600, 0.6200]\,\mathrm{mm}$ and distal band $x\in[0.7200, x_{\max}]$, $y\in[0.5800, 0.7200]\,\mathrm{mm}$; Cycle~4 rectangular band $[0.8400, 1.0000] \times [0.5800, 0.7200]\,\mathrm{mm}$ (vs.\ full-height test \texttt{1425355}, $27{,}465$ elements). Adaptive loading: $u_2^{(0)} = 0.0050\,\mathrm{mm}$, $\Delta u_2 = 0.0010\,\mathrm{mm}$; fixed \texttt{*STATIC} \texttt{1425097} and fixed \texttt{RIKS} \texttt{1425704}: Step~1 to $0.0050\,\mathrm{mm}$, Step~2 target $0.009395\,\mathrm{mm}$ (\texttt{1425704} \texttt{RIKS} cards $(0.001, 1.0, 10^{-14}, 0.002, 1.0)$ with \texttt{IA=15}).
-  \item \textbf{Case~3}: primary moving corridor from $x_{\min} = 8.5\,\mathrm{mm}$ with $w_{\mathrm{half}} = 1.0\,\mathrm{mm}$ (\texttt{1425070}) or $1.5\,\mathrm{mm}$ (\texttt{1425369} and resume \texttt{1425778}); causal far-side activation ($x_{\mathrm{tip}} \ge 35.0\,\mathrm{mm}$) refines $[44.0, 54.0]\times[44.0, 58.0]\,\mathrm{mm}$ extending to $x_{\max}=65.0\,\mathrm{mm}$. Snapping $x_{\max}=65.0\,\mathrm{mm}$ resolved the Cycle~28 zero-area edge sliver from \texttt{1425369}. Adaptive loading: $u_2^{(0)} = 0.0500\,\mathrm{mm}$, $\Delta u_2 = 0.0100\,\mathrm{mm}$; fixed \texttt{1425098}: Step~1 to $0.0500\,\mathrm{mm}$, Step~2 to $0.345606\,\mathrm{mm}$.
-  \item \textbf{Case~4}: seven voids at $(0.15, 0.40)$, $(0.50, 0.55)$, $(0.85, 0.50)$ ($R = 0.10\,\mathrm{mm}$) and $(0.30, 0.60)$, $(0.70, 0.60)$, $(0.40, 0.35)$, $(0.65, 0.35)$ ($R = 0.05\,\mathrm{mm}$); fixed baseline box $[-0.01, 1.01] \times [0.20, 0.80]\,\mathrm{mm}$ ($155{,}054$ elements); adaptive corridor ($15{,}708$ elements) deployed around the five upper voids. Adaptive loading: $u_2^{(0)} = 0.0050\,\mathrm{mm}$, $\Delta u_2 = 0.0005\,\mathrm{mm}$; fixed \texttt{1425228} (\texttt{*STATIC}) and \texttt{1425705} (\texttt{RIKS}, \texttt{IA=15}): Step~1 to $0.0050\,\mathrm{mm}$, Step~2 target $0.010105\,\mathrm{mm}$.
-  \item \textbf{Isoparametric \& outside-hull clamp details}: In Case~3 (\texttt{case3\_single\_job\_}\allowbreak\texttt{orchestrator.py}), 4-node quads use natural coordinates $(\xi, \eta) \in [-1, 1]^2$ with bilinear shape functions; for nodal diagnostics $(\uvec, \damage)$, points outside a donor cell trigger a global donor scan minimizing $\max(0, \abs{\xi}-1, \abs{\eta}-1)$ with $(\xi, \eta)$ clamped to $[-1, 1]$ and $\damage \in [0, 1]$. Triangles use normalized barycentric coordinates $(\lambda_1, \lambda_2, \lambda_3)$. For Gauss-point $\hist$ on quad receivers, global fallback scans donor bounding boxes within $10^{-5}\,\mathrm{mm}$ and enforces \texttt{convex\_clamp} to $[\min \hist_{\mathrm{donor}}, \max \hist_{\mathrm{donor}}]$ ($\ge 0$); triangle receivers search a $3\times 3$ stencil of $2.5\,\mathrm{mm}$ bins and average donor GP values. Unmatched points default to $0.0$. In Cases~1, 2, and~4, no isoparametric inversion is used: nodal $\damage$ and GP $\hist$ use a $3\times 3$ spatial-bin nearest lookup (\texttt{bin\_size = 0.0500 mm}, search reach $\approx 0.05$--$0.14\,\mathrm{mm}$, unmatched fallback $0.0$), respecting the notch-flank sign partition at $y = 0.50\,\mathrm{mm}$ in Cases~1 and~2.
+  \item \textbf{Case~1}: fixed baseline region $[0.4500, 1.0000] \times [0.4750, 0.5250]\,\mathrm{mm}$; adaptive wake start $x_{\min} = 0.4500\,\mathrm{mm}$, ahead margin $0.0500\,\mathrm{mm}$, half-width $w_{\mathrm{half}} = 0.0250\,\mathrm{mm}$; final-stage rectangular band $[0.7817, 1.0000] \times [0.4750, 0.5250]\,\mathrm{mm}$ (vs.\ full-height remaining-area test, $31{,}227$ elements). Adaptive loading: initial re-equilibration $u_2^{(0)} = 0.0050\,\mathrm{mm}$, Step-2 increment $\Delta u_2 = 0.0010\,\mathrm{mm}$ under \texttt{*STATIC, RIKS} $(0.002, 1.0, 10^{-14}, 0.05, 1.0)$; fixed \texttt{*STATIC} baseline: Step~1 to $0.0050\,\mathrm{mm}$ ($\Delta t_0=0.02$), Step~2 to $0.008401\,\mathrm{mm}$ ($\Delta t_0=0.002$, $\Delta t_{\min}=10^{-8}$).
+  \item \textbf{Case~2}: adaptive primary region $[0.4500, 0.6200] \times [0.4600, 0.6200]\,\mathrm{mm}$ and distal band $x\in[0.7200, x_{\max}]$, $y\in[0.5800, 0.7200]\,\mathrm{mm}$; final-stage rectangular band $[0.8400, 1.0000] \times [0.5800, 0.7200]\,\mathrm{mm}$ (vs.\ full-height test, $27{,}465$ elements). Adaptive loading: $u_2^{(0)} = 0.0050\,\mathrm{mm}$, $\Delta u_2 = 0.0010\,\mathrm{mm}$; fixed \texttt{*STATIC} and fixed \texttt{RIKS}: Step~1 to $0.0050\,\mathrm{mm}$, Step~2 target $0.009395\,\mathrm{mm}$ (\texttt{RIKS} cards $(0.001, 1.0, 10^{-14}, 0.002, 1.0)$ with \texttt{IA=15}).
+  \item \textbf{Case~3}: primary moving region from $x_{\min} = 8.5\,\mathrm{mm}$ with $w_{\mathrm{half}} = 1.0\,\mathrm{mm}$ or $1.5\,\mathrm{mm}$; causal far-side activation ($x_{\mathrm{tip}} \ge 35.0\,\mathrm{mm}$) refines $[44.0, 54.0]\times[44.0, 58.0]\,\mathrm{mm}$ extending to $x_{\max}=65.0\,\mathrm{mm}$. Snapping $x_{\max}=65.0\,\mathrm{mm}$ resolved the Step-28 zero-area edge sliver. Adaptive loading: $u_2^{(0)} = 0.0500\,\mathrm{mm}$, $\Delta u_2 = 0.0100\,\mathrm{mm}$; fixed \texttt{*STATIC}: Step~1 to $0.0500\,\mathrm{mm}$, Step~2 to $0.345606\,\mathrm{mm}$.
+  \item \textbf{Case~4}: seven voids at $(0.15, 0.40)$, $(0.50, 0.55)$, $(0.85, 0.50)$ ($R = 0.10\,\mathrm{mm}$) and $(0.30, 0.60)$, $(0.70, 0.60)$, $(0.40, 0.35)$, $(0.65, 0.35)$ ($R = 0.05\,\mathrm{mm}$); fixed baseline box $[-0.01, 1.01] \times [0.20, 0.80]\,\mathrm{mm}$ ($155{,}054$ elements); earlier adaptive region ($15{,}708$ elements) deployed around the five upper voids. Adaptive loading: $u_2^{(0)} = 0.0050\,\mathrm{mm}$, $\Delta u_2 = 0.0005\,\mathrm{mm}$; fixed \texttt{*STATIC} and \texttt{RIKS} (\texttt{IA=15}): Step~1 to $0.0050\,\mathrm{mm}$, Step~2 target $0.010105\,\mathrm{mm}$.
+  \item \textbf{Isoparametric \& outside-hull clamp details}: In Case~3, 4-node quads use natural coordinates $(\xi, \eta) \in [-1, 1]^2$ with bilinear shape functions; for nodal diagnostics $(\uvec, \damage)$, points outside a previous cell trigger a global scan minimizing $\max(0, \abs{\xi}-1, \abs{\eta}-1)$ with $(\xi, \eta)$ clamped to $[-1, 1]$ and $\damage \in [0, 1]$. Triangles use normalized barycentric coordinates $(\lambda_1, \lambda_2, \lambda_3)$. For Gauss-point $\hist$ on quad new meshes, global fallback scans previous bounding boxes within $10^{-5}\,\mathrm{mm}$ and enforces \texttt{convex\_clamp} to $[\min \hist_{\mathrm{prev}}, \max \hist_{\mathrm{prev}}]$ ($\ge 0$); triangle new meshes search a $3\times 3$ stencil of $2.5\,\mathrm{mm}$ bins and average previous GP values. Unmatched points default to $0.0$. In Cases~1, 2, and~4, no isoparametric inversion is used: nodal $\damage$ and GP $\hist$ use a $3\times 3$ spatial-bin nearest lookup (\texttt{bin\_size = 0.0500 mm}, search reach $\approx 0.05$--$0.14\,\mathrm{mm}$, unmatched fallback $0.0$), respecting the notch-flank sign partition at $y = 0.50\,\mathrm{mm}$ in Cases~1 and~2.
 \end{itemize}
 
-\section{Secondary variants, detailed Case 1 telemetry, and run inventory}
+\section{Secondary variants, detailed Case 1 solver data, and run record}
 \label{app:run-inventory}
 
-\paragraph*{Provenance mapping note.} Thesis Case~4 is the seven-hole problem, corresponding to Case~5 in \citet{PandeyKumar2025} (Section~4.6) and to the repository's \texttt{case5} artifacts (\texttt{configs/remeshing/f1728\_\allowbreak case5\_\allowbreak seven\_hole.json}, job IDs \texttt{1425107}, \texttt{1425228}, \texttt{1425705}, \texttt{1425158}, \texttt{1425936/37}, and \texttt{case5\_*} metrics/data archives), which retain their original names for cluster provenance traceability.
+\paragraph*{Run-record mapping note.} Thesis Case~4 is the seven-hole problem, corresponding to Case~5 in \citet{PandeyKumar2025} (Section~4.6) and to the repository's \texttt{case5} artifacts, which retain their original names for traceability. All PBS job IDs, compute nodes, and subroutine SHA-256 hashes are consolidated once in Table~\ref{tab:app-run-inventory} below.
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Secondary benchmark runs and sensitivity variants omitted from main Table~\ref{tab:ch4-benchmark-outcomes}.}
+  \captionabove{Earlier secondary benchmark runs and sensitivity variants supplemental to Table~\ref{tab:ch4-benchmark-outcomes} [to be updated with final Cases 1/2/4 and Case 3 results].}
   \label{tab:app-secondary-runs}
   \begingroup
   \setlength{\tabcolsep}{3.0pt}
   \scriptsize
   \begin{tabular}{|p{4.3cm}|p{2.3cm}|p{1.6cm}|p{2.5cm}|p{2.6cm}|}
     \hline
-    \textbf{Variant} & \textbf{Cycles / Elems} & \textbf{Peak $\abs{\rf_2}$ (kN)} & \textbf{Term.\ $\abs{\rf_2}$ (kN) / Drop} & \textbf{Term.\ $u_2$ (mm) / Outcome} \tabularnewline
+    \textbf{Variant} & \textbf{Steps / Elems} & \textbf{Peak $\abs{\rf_2}$ (kN)} & \textbf{Term.\ $\abs{\rf_2}$ (kN) / Drop} & \textbf{Term.\ $u_2$ (mm) / Outcome} \tabularnewline
     \hline
     Case~1 Narrow (Local, 6-CPU) & 6 / $2{,}906 \to 9{,}047$ & $0.7970$ & $0.0110$ ($98.63\%$) & $0.00840$ / tip $(0.909, 0.497)$ \tabularnewline
-    Case~1 Narrow (\texttt{1425061}) & 5 / $2{,}906 \to 8{,}553$ & $0.8247$ & $0.010084$ ($98.78\%$) & $0.00994$ / coarse tail \tabularnewline
+    Case~1 Narrow (Cluster) & 5 / $2{,}906 \to 8{,}553$ & $0.8247$ & $0.010084$ ($98.78\%$) & $0.00994$ / coarse tail \tabularnewline
     Case~2 Narrow (Local, 6-CPU) & 5 / $2{,}906 \to 9{,}876$ & $0.6199$ & $0.00891$ ($98.56\%$) & $0.00940$ / tip $(0.948, 0.633)$ \tabularnewline
-    Case~2 Narrow (\texttt{1425064}) & 5 / $2{,}906 \to 9{,}959$ & $0.6200$ & $0.011462$ ($98.15\%$) & $0.00916$ / coarse tail \tabularnewline
-    Case~3 Local RIKS-57 (6-CPU) & 57 / $4{,}671 \to 30{,}253$ & $4.3318$ & $0.00169$ ($99.96\%$) & $0.34561$ (C53 sev.) / tip $(65.0, 52.00)$ \tabularnewline
-    Case~3 Sens.\ $w_{\mathrm{half}}=1.5$ (\texttt{1425369+778}) & 60 / $4{,}671 \to 30{,}522$ & $4.3318$ & $0.00130$ ($99.97\%$) & $0.27593$ / exploratory tail \tabularnewline
-    Case~4 Local (11 cyc, reused C1) & 11 / $2{,}566 \to 15{,}708$ & $0.7458$ & $0.0799$ ($89.30\%$) & $0.01011$ / edge arrival \tabularnewline
+    Case~2 Narrow (Cluster) & 5 / $2{,}906 \to 9{,}959$ & $0.6200$ & $0.011462$ ($98.15\%$) & $0.00916$ / coarse tail \tabularnewline
+    Case~3 Local RIKS-57 (6-CPU) & 57 / $4{,}671 \to 30{,}253$ & $4.3318$ & $0.00169$ ($99.96\%$) & $0.34561$ / tip $(65.0, 52.00)$ \tabularnewline
+    Case~3 Sens.\ $w_{\mathrm{half}}=1.5$ & 60 / $4{,}671 \to 30{,}522$ & $4.3318$ & $0.00130$ ($99.97\%$) & $0.27593$ / exploratory tail \tabularnewline
+    Case~4 Local (11 steps, reused) & 11 / $2{,}566 \to 15{,}708$ & $0.7458$ & $0.0799$ ($89.30\%$) & $0.01011$ / edge arrival \tabularnewline
     \hline
   \end{tabular}
   \endgroup
 \end{table}
 
-\noindent\textit{Provenance note on Case~3 Local RIKS-57:} Raw workstation outputs in \texttt{models/\allowbreak pandey\_\allowbreak kumar\_\allowbreak mode1/\allowbreak 290\_\allowbreak method\_\allowbreak c\_\allowbreak case3/\allowbreak local\_\allowbreak windows\_\allowbreak full\_\allowbreak run/} confirm that Cycle~52 completed Step~2 cleanly (\texttt{.sta}: $u_2 = 0.345514\,\mathrm{mm}$, $\abs{\rf_2} = 0.637734\,\mathrm{kN}$), Cycle~53 solved Step~1 ($0.073658\,\mathrm{kN}$) and four Step-2 RIKS increments to right-edge severance ($u_2 = 0.345606\,\mathrm{mm}$, $\abs{\rf_2} = 0.001694\,\mathrm{kN}$, tip $(65.0, 52.00)\,\mathrm{mm}$) before Step-2 Increment~5 hit cutback attempt limit, and Cycles~54--56 executed three post-severance tail cutbacks under the pre-fix stopping loop ($u_2 = 0.345941\,\mathrm{mm}$, $\abs{\rf_2} = 0.001621\,\mathrm{kN}$ at Cycle~56).
-
 \begin{table}[htbp]
   \centering
-  \captionabove{Detailed Case~1 1-CPU solver telemetry supplemental to main Table~\ref{tab:ch4-case1-cost} (including \texttt{.dat} estimated solver memory vs.\ \texttt{.msg} measured peak memory).}
+  \captionabove{Earlier detailed Case~1 1-CPU solver data supplemental to Table~\ref{tab:ch4-case1-cost} (including \texttt{.dat} estimated solver memory vs.\ \texttt{.msg} measured peak memory) [to be updated with final Cases 1/2/4 and Case 3 results].}
   \label{tab:app-case1-detail}
   \begingroup
   \setlength{\tabcolsep}{3.0pt}
   \scriptsize
   \begin{tabular}{|p{4.0cm}|p{2.0cm}|p{2.3cm}|p{4.5cm}|}
     \hline
-    \textbf{Metric} & \textbf{Fixed (\texttt{1425082})} & \textbf{Narrow (\texttt{1425061})} & \textbf{Final Band (\texttt{1425914}, acc.\ / incl.\ rollback)} \tabularnewline
+    \textbf{Metric} & \textbf{Fixed} & \textbf{Narrow Band} & \textbf{Final Band (acc.\ / incl.\ rollback)} \tabularnewline
     \hline
     Converged increments (\texttt{.sta}) & $550$ & $809$ & $772$ / $846$ \tabularnewline
     Cutback attempts (\texttt{.sta}) & $8$ & $48$ & $35$ / $56$ \tabularnewline
-    Peak FLOPs / iter (\texttt{.dat}) & $4.89 \times 10^9$ & $0.96 \times 10^9$ & $0.62 \times 10^9$ (C0--3) $\to 1.03 \times 10^9$ (C4) \tabularnewline
-    Est.\ in-core memory (\texttt{.dat}, MB) & $309$ & $38 \to 105$ & $38 \to 85$ (C0--3) $\to 116$ (C4) \tabularnewline
-    Est.\ minimum memory (\texttt{.dat}, MB) & $67$ & $22 \to 30$ & $22 \to 28$ (C0--3) $\to 32$ (C4) \tabularnewline
+    Peak FLOPs / iter (\texttt{.dat}) & $4.89 \times 10^9$ & $0.96 \times 10^9$ & $0.62 \times 10^9$ (steps~0--3) $\to 1.03 \times 10^9$ (step~4) \tabularnewline
+    Est.\ in-core memory (\texttt{.dat}, MB) & $309$ & $38 \to 105$ & $38 \to 85$ (steps~0--3) $\to 116$ (step~4) \tabularnewline
+    Est.\ minimum memory (\texttt{.dat}, MB) & $67$ & $22 \to 30$ & $22 \to 28$ (steps~0--3) $\to 32$ (step~4) \tabularnewline
     Meas.\ peak memory (\texttt{.msg}, GB) & $2.0$ & $2.0$ & $2.0$ \tabularnewline
     Solver CPU time (\texttt{.msg}, s) & $3{,}980$ & $971$ & $882$ / $1{,}109$ \tabularnewline
     \hline
@@ -198,40 +116,40 @@ Each physical element comprises three coincident layers coupled via \texttt{COMM
 
 \begin{table}[htbp]
   \centering
-  \captionabove{Complete HPC run provenance inventory (job IDs, recorded compute nodes, UEL hashes, and data archives).}
+  \captionabove{Consolidated cluster run-record inventory (single reference location for job IDs, compute nodes, subroutine SHA-256 prefixes, and archive paths). Full hashes: baseline \texttt{CE8D5EDC\allowbreak D2911DCB\allowbreak 018BB152\allowbreak 75271F87\allowbreak 4E7EA62B\allowbreak 8FB48CF4\allowbreak A8297469\allowbreak A83ACDD6} ($N_{\mathrm{capacity}}=150{,}000$); extended \texttt{D9C47D11\allowbreak 1111B97C\allowbreak DE433B65\allowbreak 5DEB588E\allowbreak 44514C83\allowbreak 96FE5B07\allowbreak 91A0EC82\allowbreak 60CD8114} ($N_{\mathrm{capacity}}=200{,}000$).}
   \label{tab:app-run-inventory}
   \begingroup
   \setlength{\tabcolsep}{3.0pt}
   \scriptsize
   \begin{tabular}{|p{1.75cm}|p{3.25cm}|p{1.75cm}|p{6.85cm}|}
     \hline
-    \textbf{PBS ID} & \textbf{Benchmark / Role} & \textbf{UEL Hash} & \textbf{Node, Outcome \& Archive Location} \tabularnewline
+    \textbf{Job ID} & \textbf{Benchmark / Role} & \textbf{UEL Hash} & \textbf{Node, Outcome \& Archive Location} \tabularnewline
     \hline
     \texttt{1425082} & Case~1 fixed \texttt{*STATIC} & \texttt{CE8D5EDC} & \raggedright Exit~0 ($3{,}997\,\mathrm{s}$); \texttt{cases12\_rf\_curves.json}, \texttt{case1\_savings\_table\_audit.json} \tabularnewline
-    \texttt{1425061} & Case~1 narrow adaptive & \texttt{CE8D5EDC} & \raggedright \texttt{mnode099}; Exit~0 ($1{,}045\,\mathrm{s}$ PBS); coarse-tail $0.010084\,\mathrm{kN}$ \tabularnewline
-    \texttt{1425914} & Case~1 final-band adaptive & \texttt{CE8D5EDC} & \raggedright Exit~0 ($1{,}517\,\mathrm{s}$ PBS incl.\ $252.7\,\mathrm{s}$ rollback); \texttt{case1\_final\_stage\_band\_metrics.json} \tabularnewline
+    \texttt{1425061} & Case~1 narrow adaptive & \texttt{CE8D5EDC} & \raggedright \texttt{mnode099}; Exit~0 ($1{,}045\,\mathrm{s}$); coarse-tail $0.010084\,\mathrm{kN}$ \tabularnewline
+    \texttt{1425914} & Case~1 final-band adaptive & \texttt{CE8D5EDC} & \raggedright Exit~0 ($1{,}517\,\mathrm{s}$ incl.\ $252.7\,\mathrm{s}$ rollback); \texttt{case1\_final\_stage\_band\_metrics.json} \tabularnewline
     \texttt{1425932/33} & Case~1 ODB contour regen & \texttt{CE8D5EDC} & \raggedright Exit~0 ($0.763347 / 0.824695\,\mathrm{kN}$ peaks); \texttt{damage\_odb\_regen/\allowbreak case1\_odb\_damage\_data.json.gz} \tabularnewline
     \hline
     \texttt{1425097} & Case~2 fixed \texttt{*STATIC} & \texttt{CE8D5EDC} & \raggedright Aborted $\Delta t_{\min}$ ($u_2=0.00755\,\mathrm{mm}$); \texttt{diagnosis\_case2\_case5\_case1.json} \tabularnewline
-    \texttt{1425704} & Case~2 fixed \texttt{*STATIC, RIKS} & \texttt{CE8D5EDC} & \raggedright \texttt{mnode014}; Exit~0 ($69{,}672\,\mathrm{s}$ solver / $69{,}705\,\mathrm{s}$ [$19\,\mathrm{h}\,21\,\mathrm{m}\,45\,\mathrm{s}$] PBS); \texttt{PK\_NORM\_CASE2\_RIKS.dat} extracted to \texttt{cases12\_rf\_curves.json} (\texttt{.odb} auto-purged) \tabularnewline
+    \texttt{1425704} & Case~2 fixed \texttt{*STATIC, RIKS} & \texttt{CE8D5EDC} & \raggedright \texttt{mnode014}; Exit~0 ($69{,}672\,\mathrm{s}$ solver / $69{,}705\,\mathrm{s}$ total); \texttt{cases12\_rf\_curves.json} (\texttt{.odb} purged) \tabularnewline
     \texttt{1425064} & Case~2 narrow adaptive & \texttt{CE8D5EDC} & \raggedright Exit~0 ($0.011462\,\mathrm{kN}$ tail); \texttt{cases12\_rf\_curves.json} \tabularnewline
-    \texttt{1425915} & Case~2 final-band adaptive & \texttt{CE8D5EDC} & \raggedright Exit~0 ($1{,}163\,\mathrm{s}$ PBS, $615\,\mathrm{s}$ acc.\ / $972\,\mathrm{s}$ incl.\ rollback solver); \texttt{case2\_final\_stage\_}\allowbreak\texttt{band\_metrics.json} \tabularnewline
+    \texttt{1425915} & Case~2 final-band adaptive & \texttt{CE8D5EDC} & \raggedright Exit~0 ($1{,}163\,\mathrm{s}$, $615\,\mathrm{s}$ acc.\ / $972\,\mathrm{s}$ incl.\ rollback); \texttt{case2\_final\_stage\_}\allowbreak\texttt{band\_metrics.json} \tabularnewline
     \texttt{1425934/}\allowbreak\texttt{087} & Case~2 ODB contour regen & \texttt{CE8D5EDC} & \raggedright Exit~0 ($0.552822 / 0.619999\,\mathrm{kN}$ peaks); \texttt{damage\_odb\_regen/\allowbreak case2\_odb\_damage\_data.json.gz} \tabularnewline
     \hline
     \texttt{1425098} & Case~3 fixed \texttt{*STATIC} ($146{,}747$ el) & \texttt{CE8D5EDC} & \raggedright Aborted $\Delta t_{\min}$ ($u_2=0.07005\,\mathrm{mm}$, \texttt{.odb} purged) \tabularnewline
-    \texttt{1425269} & Case~3 narrow fixed ($26{,}431$ el) & \texttt{CE8D5EDC} & \raggedright Aborted $\Delta t_{\min}$ ($u_2=0.0582\,\mathrm{mm}$, contour \texttt{ODB} retained) \tabularnewline
-    \texttt{1425070} & Case~3 adaptive ($w_{\mathrm{half}}=1.0$) & \texttt{CE8D5EDC} & \raggedright \texttt{mnode098}; Exit~0, 60 cyc ($79{,}284\,\mathrm{s}$ PBS / $72{,}944\,\mathrm{s}$ solver); \texttt{case3\_sensitivity\_}\allowbreak\texttt{w15\_vs\_w10\_bundle.json} \tabularnewline
-    \texttt{1425369}\allowbreak\texttt{+778} & Case~3 sens.\ ($w_{\mathrm{half}}=1.5$) & \texttt{CE8D5EDC} & \raggedright \texttt{mnode001/1} + resume; C28--60 after sliver fix ($179{,}029\,\mathrm{s}$ solver); \texttt{case3\_sensitivity\_}\allowbreak\texttt{w15\_metrics.json} \tabularnewline
-    \texttt{1428628} & Case~3 prospective C02 (historical receiver) & \texttt{CE8D5EDC} & \raggedright Exit~0, 8{,}359 el, 483 acc.\ inc.\ ($1{,}297\,\mathrm{s}$ wall, $1{,}270\,\mathrm{s}$ CPU); \texttt{solve\_evidence\_1428628/} \tabularnewline
-    \texttt{1428658} & Case~3 prospective C03 (historical receiver) & \texttt{CE8D5EDC} & \raggedright Exit~0, 10{,}287 el, 444 acc.\ inc.\ ($1{,}483\,\mathrm{s}$ wall, $1{,}450\,\mathrm{s}$ CPU); \texttt{solve\_evidence\_1428658/} \tabularnewline
-    \texttt{1428684} & Case~3 prospective C04 (historical receiver) & \texttt{CE8D5EDC} & \raggedright Exit~0, 11{,}841 el, 515 acc.\ inc.\ ($2{,}070\,\mathrm{s}$ wall, $2{,}040\,\mathrm{s}$ CPU); \texttt{solve\_evidence\_c04\_1428684/} \tabularnewline
-    \texttt{1428697} & Case~3 prospective C05 (fresh donor-driven mesh) & \texttt{CE8D5EDC} & \raggedright Exit~0, 13{,}855 el, 186 acc.\ inc.\ ($835\,\mathrm{s}$ wall, $816\,\mathrm{s}$ CPU); \texttt{solve\_evidence\_c05\_1428697/} \tabularnewline
-    \texttt{1428721} & Case~3 prospective C06 (fresh donor-driven mesh) & \texttt{CE8D5EDC} & \raggedright Exit~0, 15{,}034 el, 269 acc.\ inc.\ ($1{,}339\,\mathrm{s}$ wall, $1{,}310\,\mathrm{s}$ CPU); \texttt{solve\_evidence\_c06\_1428721/} \tabularnewline
+    \texttt{1425269} & Case~3 narrow fixed ($26{,}431$ el) & \texttt{CE8D5EDC} & \raggedright Aborted $\Delta t_{\min}$ ($u_2=0.0582\,\mathrm{mm}$, contour ODB retained) \tabularnewline
+    \texttt{1425070} & Case~3 adaptive ($w_{\mathrm{half}}=1.0$) & \texttt{CE8D5EDC} & \raggedright \texttt{mnode098}; Exit~0, 60 steps ($79{,}284\,\mathrm{s}$ total / $72{,}944\,\mathrm{s}$ solver); \texttt{case3\_sensitivity\_}\allowbreak\texttt{w15\_vs\_w10\_bundle.json} \tabularnewline
+    \texttt{1425369}\allowbreak\texttt{+778} & Case~3 sens.\ ($w_{\mathrm{half}}=1.5$) & \texttt{CE8D5EDC} & \raggedright \texttt{mnode001/1} + resume; steps~28--60 after sliver fix ($179{,}029\,\mathrm{s}$ solver); \texttt{case3\_sensitivity\_}\allowbreak\texttt{w15\_metrics.json} \tabularnewline
+    \texttt{1428628} & Case~3 prospective C02 (reused mesh) & \texttt{CE8D5EDC} & \raggedright Exit~0, $8{,}359$ el, $483$ acc.\ inc.\ ($1{,}297\,\mathrm{s}$ wall, $1{,}270\,\mathrm{s}$ CPU); \texttt{solve\_evidence\_1428628/} \tabularnewline
+    \texttt{1428658} & Case~3 prospective C03 (reused mesh) & \texttt{CE8D5EDC} & \raggedright Exit~0, $10{,}287$ el, $444$ acc.\ inc.\ ($1{,}483\,\mathrm{s}$ wall, $1{,}450\,\mathrm{s}$ CPU); \texttt{solve\_evidence\_1428658/} \tabularnewline
+    \texttt{1428684} & Case~3 prospective C04 (reused mesh) & \texttt{CE8D5EDC} & \raggedright Exit~0, $11{,}841$ el, $515$ acc.\ inc.\ ($2{,}070\,\mathrm{s}$ wall, $2{,}040\,\mathrm{s}$ CPU); \texttt{solve\_evidence\_c04\_1428684/} \tabularnewline
+    \texttt{1428697} & Case~3 prospective C05 (fresh mesh) & \texttt{CE8D5EDC} & \raggedright Exit~0, $13{,}855$ el, $186$ acc.\ inc.\ ($835\,\mathrm{s}$ wall, $816\,\mathrm{s}$ CPU); \texttt{solve\_evidence\_c05\_1428697/} \tabularnewline
+    \texttt{1428721} & Case~3 prospective C06 (fresh mesh) & \texttt{CE8D5EDC} & \raggedright Exit~0, $15{,}034$ el, $269$ acc.\ inc.\ ($1{,}339\,\mathrm{s}$ wall, $1{,}310\,\mathrm{s}$ CPU); \texttt{solve\_evidence\_c06\_1428721/} \tabularnewline
     \hline
     \texttt{1425107} & Case~4 fixed ($155{,}054$ el) & \texttt{CE8D5EDC} & \raggedright Aborted Step-1 \texttt{PHYSIDX} ($150{,}001 > 150{,}000$) \tabularnewline
     \texttt{1425228} & Case~4 fixed \texttt{*STATIC} & \texttt{D9C47D11} & \raggedright Aborted $\Delta t_{\min}$ ($u_2=0.00583\,\mathrm{mm}$, $5{,}011\,\mathrm{s}$) \tabularnewline
-    \texttt{1425705} & Case~4 fixed \texttt{*STATIC, RIKS} & \texttt{D9C47D11} & \raggedright \texttt{mnode014/2}; Exit~0 ($28{,}601\,\mathrm{s}$ solver / $28{,}646\,\mathrm{s}$ PBS); \texttt{case5\_normal\_riks\_validation.json} \tabularnewline
-    \texttt{1425158} & Case~4 adaptive (5 cyc) & \texttt{CE8D5EDC} & \raggedright \texttt{mnode098}; Exit~0 partial 5-cycle ($791.3\,\mathrm{s}$); \texttt{case5\_method\_c\_metrics.json} \tabularnewline
+    \texttt{1425705} & Case~4 fixed \texttt{*STATIC, RIKS} & \texttt{D9C47D11} & \raggedright \texttt{mnode014/2}; Exit~0 ($28{,}601\,\mathrm{s}$ solver / $28{,}646\,\mathrm{s}$ total); \texttt{case5\_normal\_riks\_validation.json} \tabularnewline
+    \texttt{1425158} & Case~4 adaptive (5 steps) & \texttt{CE8D5EDC} & \raggedright \texttt{mnode098}; Exit~0 partial 5-step ($791.3\,\mathrm{s}$); \texttt{case5\_method\_c\_metrics.json} \tabularnewline
     \texttt{1425936/}\allowbreak\texttt{37} & Case~4 ODB contour regen & \raggedright \texttt{D9C47D11} / \texttt{CE8D5EDC} & \raggedright Exit~0 ($0.743665 / 0.745825\,\mathrm{kN}$ peaks); \texttt{damage\_odb\_regen/\allowbreak case5\_odb\_damage\_data.json.gz} \tabularnewline
     \hline
   \end{tabular}
