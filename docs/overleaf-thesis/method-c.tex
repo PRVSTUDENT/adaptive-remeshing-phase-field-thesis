@@ -40,6 +40,71 @@ The current incremental adaptive framework operates as an external Python/Abaqus
   \item \textbf{Final-stage rectangular band:} Once the advancing tip nears the specimen edge (or post-solve checks detect coarse-tail snap-back outside the narrow region), a final-stage rectangular refined band is extended to the right edge to capture complete fracture cleanly without excessive background refinement.
 \end{enumerate}
 
+Table~\ref{tab:ch4-algorithm} summarizes this complete incremental procedure in pseudocode form, and Table~\ref{tab:ch4-failure-modes} catalogs the principal failure modes observed in committed runs together with their detection signals, mitigations, and supporting benchmark evidence.
+
+\begin{table}[htbp]
+  \centering
+  \captionabove[Algorithmic pseudocode for the incremental adaptive remeshing procedure]{Algorithmic pseudocode for the external incremental adaptive remeshing procedure (driver \texttt{v2.3.0}).}
+  \label{tab:ch4-algorithm}
+  \begingroup
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.12}
+  \scriptsize
+  \begin{tabular}{|p{0.6cm}|p{12.8cm}|}
+    \hline
+    \multicolumn{2}{|l|}{\textbf{Algorithm 1:} External incremental adaptive remeshing with state transfer} \tabularnewline
+    \hline
+    1 & \textbf{Input:} coarse mesh $\mathcal{M}_0$, constants $(E,\nu,\Gc,\lzero,k)$, trigger $d_{\mathrm{trig}}=0.30$, advance $\Delta u_2$, tol.\ $5\%$, max halvings $3$. \tabularnewline
+    2 & \textbf{Initialize:} \textbf{if} checkpoint resume \textbf{then} load last accepted state $(\mathcal{M}_{k-1}, u_2^{\mathrm{hold}}, \rf_2^{\mathrm{peak}}, \text{fields})$. \tabularnewline
+    3 & \textbf{else} seed notch-tip disc ($R = 4\lzero$, $h \le \lzero/2$) and thin hole annuli (annuli only if no notch); solve initial step on $\mathcal{M}_0$. \tabularnewline
+    4 & \textbf{repeat} for remeshing step $k = k_0, k_0+1, \dots, k_{\max}$: \tabularnewline
+    5 & \hspace{0.4cm} Extract causal state from previous mesh $\mathcal{M}_{k-1}$: nodal $\damage$, GP $\hist$, $d_{\max}$, leading tip $\boldsymbol{x}_{\mathrm{tip}}$, boundary $(u_2^{\mathrm{hold}}, \abs{\rf_2}_{\mathrm{term}})$. \tabularnewline
+    6 & \hspace{0.4cm} \textbf{if} $\abs{\rf_2}_{\mathrm{term}} \le 0.05\,\rf_2^{\mathrm{peak}}$ \textbf{or} boundary stopping criterion met \textbf{then stop} (\emph{complete fracture}). \tabularnewline
+    7 & \hspace{0.4cm} \textbf{if} first step and $d_{\max} < d_{\mathrm{trig}}$ \textbf{then} continue loading on $\mathcal{M}_{k-1}$; \textbf{continue}. \tabularnewline
+    8 & \hspace{0.4cm} Build active refinement set: path-ahead guard ahead of $\boldsymbol{x}_{\mathrm{tip}}$ $+$ multi-hotspot regions ($\damage_{\mathrm{node}}\!\ge\!0.15$, $\damage_{\mathrm{elem}}\!\ge\!0.60$, top proxy cells). \tabularnewline
+    9 & \hspace{0.4cm} \textbf{if} tip near exit edge (or coarse-tail check fires) \textbf{then} extend final-stage rectangular band to right edge. \tabularnewline
+    10 & \hspace{0.4cm} Generate conforming mesh $\mathcal{M}_k$ (red--green, hole clearance, flank-aware; enforce active-tip $h \le \lzero/2$). \tabularnewline
+    11 & \hspace{0.4cm} Transfer $(\damage, \bar{\damage}, \hist)$ from $\mathcal{M}_{k-1} \to \mathcal{M}_k$ into \texttt{*INITIAL CONDITIONS, TYPE=SOLUTION} (do \textbf{not} write $\uvec$). \tabularnewline
+    12 & \hspace{0.4cm} \textbf{Step 1 (re-equilibration):} fix $u_2 = u_2^{\mathrm{hold}}$; solve $\mathbf{K}(\bar{\damage})\uvec = \mathbf{F}_{\mathrm{ext}}(u_2^{\mathrm{hold}})$ on $\mathcal{M}_k$. \tabularnewline
+    13 & \hspace{0.4cm} Check continuity~\eqref{eq:ch4-gates} and $0/0$ $\damage$/$\hist$ healing (or disclosed snap exception: $\abs{\rf_2}<40\%$ peak, falling $\abs{\rf_2}$, $0/0$ healing, $\abs{\Delta E_{\mathrm{frac}}}\le 10\%$). \tabularnewline
+    14 & \hspace{0.4cm} \textbf{Step 2 (advance):} select $\Delta u_2^{(k)}$ (half if $\abs{\rf_2}<50\%$ peak) and advance via \texttt{*STATIC, RIKS} (cosine ramp, no line search). \tabularnewline
+    15 & \hspace{0.4cm} \textbf{if} Step~2 fails convergence \textbf{and} halvings $<3$ \textbf{then} roll back to $\mathcal{M}_{k-1}$, retry with $\Delta u_2/2, /4, /8$. \tabularnewline
+    16 & \hspace{0.4cm} \textbf{else if} Step-1 re-equilibration jump fails check \textbf{then} stop/intervene earlier (halving Step-2 $\Delta u_2$ cannot undo a Step-1 jump). \tabularnewline
+    17 & \hspace{0.4cm} \textbf{else} accept step $k$, update $\rf_2^{\mathrm{peak}}$, write checkpoint, set $k \leftarrow k+1$. \tabularnewline
+    18 & \textbf{until} complete fracture, step limit, or stop condition. \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \captionabove[Failure modes, detection, mitigations, and committed evidence]{Failure modes observed in committed calculations, their causes, detection signals, mitigations, and supporting benchmark evidence (job IDs in Appendix~\ref{app:run-inventory}).}
+  \label{tab:ch4-failure-modes}
+  \begingroup
+  \setlength{\tabcolsep}{3.0pt}
+  \renewcommand{\arraystretch}{1.15}
+  \scriptsize
+  \begin{tabular}{|p{2.3cm}|p{2.8cm}|p{2.6cm}|p{3.0cm}|p{2.7cm}|}
+    \hline
+    \textbf{Failure Mode} & \textbf{Cause} & \textbf{Detection Signal} & \textbf{Mitigation} & \textbf{Committed Evidence} \tabularnewline
+    \hline
+    Remesh lag / coarse active tip & Crack advances faster than refined band or exceeds max refinement level & Active-tip resolution check ($h/\lzero > 0.5$ within $3\lzero$ of tip) & Path-ahead guard, higher max refinement level, earlier remesh trigger & Case~3 Step~52 active-tip resolution stop ($41.57\%$ peak); prevented in final Cases~1, 2, 4. \tabularnewline
+    \hline
+    Secondary hotspot missed & New damage nucleates away from primary crack tip (e.g., around distant hole) & Multi-hotspot node/element damage scan ($\damage_{\mathrm{node}}\ge 0.15$) & Union of path-ahead band and secondary damaged-region refinement & Case~2 distal hole nucleation; Case~4 seven-hole competition. \tabularnewline
+    \hline
+    Sliver / element distortion & Boundary-adjacent refinement creates zero-area or skewed elements & Mesh-area check (\texttt{min\_elem\_area}) / Abaqus preprocessor abort & Snap refined region to outer edge ($x_{\max}=65.0\,\mathrm{mm}$); hole-clearance margin & Earlier Case~3 Step~28 zero-area edge sliver (resolved by edge snap). \tabularnewline
+    \hline
+    Line-search / cutback divergence & Steep post-peak softening or snap-back under monotonic \texttt{*STATIC} & Increment cutback exhaustion ($\Delta t < \Delta t_{\min}$) & Disable line search; use \texttt{*STATIC, RIKS} with cosine ramp and rollback halving & Ch.~\ref{ch:MethodA} (6/8 single pre-ref.\ runs); fixed monotonic Case~2/3/4 aborts. \tabularnewline
+    \hline
+    Snap load drop at Step~1 & Unconstrained nodal $\damage$ relaxation and state-mismatch upon nonmatching transfer & Step-1 force jump~\eqref{eq:ch4-gates} $>5\%$ at fixed $u_2^{\mathrm{hold}}$ & Earlier remeshing; disclosed snap exception ($<40\%$ peak, $0/0$ healing); future $\damage\ge\damage_{\mathrm{old}}$ bound & Final Cases~1, 2, 4 (5 disclosed steps, Table~\ref{tab:ch4-transfer-continuity}). \tabularnewline
+    \hline
+    Final-ligament coarse tail & Crack exits narrow refined band into coarse background near specimen edge & Coarse-element damage growth or premature load-drop plateau & Final-stage rectangular refined band extended to right edge & Earlier narrow-band Case~1/2 runs; resolved in final Cases~1, 2, 4. \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
 \paragraph{Absence of native \texttt{MISESERI} sizing in Chapter~\ref{ch:MethodC} runs.}
 Although Abaqus \texttt{*ELEMENT OUTPUT} logs \texttt{MISESERI} alongside \texttt{SDV} and Chapter~\ref{ch:MethodA} investigates native \texttt{MISESERI} for single pre-refinement meshing, \textbf{none} of the reported incremental runs used \texttt{MISESERI} to size or adapt new meshes; all incremental meshes used the geometry- and damage-guided local refinement rules above.
 
