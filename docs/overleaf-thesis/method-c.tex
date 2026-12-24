@@ -11,7 +11,7 @@ To handle path-dependent damage growth without pre-refining the entire specimen,
 In summary, this chapter contributes three scoped findings:
 \begin{itemize}
   \item \textbf{Implemented:} an external Python/Abaqus~CAE incremental driver orchestrating initial tip/hole seeding, damage-triggered remeshing, field transfer onto each new mesh, Step-1 fixed-displacement re-equilibration, rollback and checkpoint resume, and final-stage band extension around the AT2 phase-field \texttt{UEL}/\texttt{UMAT} solver used throughout this work.
-  \item \textbf{Evaluated:} final Cases~1, 2, and~4 comparisons against highly refined fixed meshes and single pre-refinement baselines under plane-strain unit-thickness ($t = 1.0\,\mathrm{mm}$) assumptions (Section~\ref{sec:MethodC-Results}), reaching complete fracture ($\abs{\rf_2} \le 5\%$ of peak force) in all three completed cases with peak-force differences of $-5.1\%$, $-0.5\%$, and $-2.1\%$ and substantially fewer elements, together with step-level transfer continuity, Case~1 step-by-step results, and cost accounting including rejected/failed work. [Case~3 result to be inserted after completion of the incremental and reference calculations.]
+  \item \textbf{Evaluated:} final Cases~1, 2, and~4 comparisons against highly refined fixed meshes and single pre-refinement baselines under plane-strain unit-thickness ($t = 1.0\,\mathrm{mm}$) assumptions (Section~\ref{sec:MethodC-Results}), reaching complete fracture ($\abs{\rf_2} \le 5\%$ of peak force) in all three completed cases with peak-force differences of $-5.1\%$, $-0.5\%$, and $-2.1\%$ and substantially fewer elements, together with step-level transfer continuity, Case~1 step-by-step results, and cost accounting including rejected/failed work. Case~3 results remain pending completion of the ongoing incremental and fixed-mesh calculations.
   \item \textbf{Remaining limits:} sensitivity of peak force to the initial notch-tip mesh resolution, sudden load drops during some remeshing steps, Case~1 marginally exceeding the $5\%$ peak-force tolerance ($-5.1\%$), watchdog truncation of the Case~2 fixed-mesh run, and the absence of a formal mesh-convergence study.
 \end{itemize}
 
@@ -238,7 +238,7 @@ Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} pres
     Case~4 & Incremental adaptive & $0.724968$ & $-2.1\%$ & $22{,}954$ & $3.707\%$ (comp.$^{d}$) \tabularnewline
     Case~4 & Single pre-refinement & $0.725900$ & --- & --- & --- \tabularnewline
     \hline
-    Case~3 & \multicolumn{5}{p{11.0cm}|}{[Case~3 result to be inserted after completion of the incremental and reference calculations.]} \tabularnewline
+    Case~3 & \multicolumn{5}{p{11.0cm}|}{Pending completion of the ongoing incremental and highly refined fixed-mesh calculations.} \tabularnewline
     \hline
   \end{tabular}
   \endgroup
@@ -257,7 +257,7 @@ Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} pres
   \item \textbf{Peak-force agreement and Case~1 marginal exceedance:} Relative to the highly refined fixed meshes, the incremental peak forces differ by $-5.1\%$ for Case~1 ($0.753083$ vs.\ $0.793233\,\mathrm{kN}$), $-0.5\%$ for Case~2 ($0.542082$ vs.\ $0.544716\,\mathrm{kN}$), and $-2.1\%$ for Case~4 ($0.724968$ vs.\ $0.740600\,\mathrm{kN}$). Cases~2 and~4 lie comfortably within a $5\%$ engineering tolerance on peak force, whereas Case~1 marginally exceeds $5\%$ ($-5.1\%$, exact $-5.06\%$), illustrating sensitivity to the initial notch-tip discretization and state transfer. For comparison, the single pre-refinement peaks are $0.818335\,\mathrm{kN}$ (Case~1), $0.608304\,\mathrm{kN}$ (Case~2), and $0.725900\,\mathrm{kN}$ (Case~4).
   \item \textbf{Watchdog truncation disclosure (Case~2 fixed):} The Case~2 highly refined fixed-mesh calculation ($50{,}024$ elements) was watchdog-truncated after already reaching a terminal reaction force of $0.431\%$ of its peak force. Because complete fracture ($\le 5\%$ peak) was satisfied before truncation, its peak and terminal values are included in Table~\ref{tab:ch4-benchmark-outcomes}, while the truncation itself is noted explicitly.
   \item \textbf{Sudden load drops during some remeshing steps:} Although all three completed incremental runs reached complete fracture, sudden reaction-force drops occurred during some remeshing steps upon Step-1 fixed-displacement re-equilibration (quantified in Subsection~\ref{sec:MethodC-TransferResults}), consistent with the absence of a unilateral nodal damage lower bound ($\damage \ge \damage_{\mathrm{old}}$) across nonmatching transfers and with the load-step independence of the re-equilibration jump noted in Section~\ref{sec:MethodC-Method}.
-  \item \textbf{Case~3 status:} [Case~3 result to be inserted after completion of the incremental and reference calculations.]
+  \item \textbf{Case~3 status:} Final Case~3 incremental and highly refined fixed-mesh results remain pending completion (see interim status in Subsection~\ref{sec:MethodC-Case3Interim}).
 \end{itemize}
 
 \subsection{Worked walkthrough: Case 2 (plate with crack and hole)}
@@ -559,7 +559,7 @@ To make the verification boundary explicit for an external examiner, Table~\ref{
     \hline
     Full-field Step-1 $\uvec$ equivalence & \textbf{MISSING} & Step-1 ODB displacement fields not archived for all runs & Reconstructed $\uvec$ verified only via scalar reaction continuity. \tabularnewline
     \hline
-    Final Case~3 complete fracture & \textbf{PENDING} & [Case~3 result to be inserted after completion of the incremental and reference calculations.] & Live incremental and fixed-mesh reference runs not yet finalized. \tabularnewline
+    Final Case~3 complete fracture & \textbf{PENDING} & Ongoing incremental and highly refined fixed-mesh calculations have not yet reached complete fracture. & Live incremental and fixed-mesh reference runs not yet finalized. \tabularnewline
     \hline
   \end{tabular}
   \endgroup
@@ -577,5 +577,5 @@ Across Cases~1, 2, and~4, the incremental adaptive remeshing procedure reaches c
   \item \textbf{Sudden load drops and rollback limits:} Sudden load drops occurred at some remeshing steps during Step-1 re-equilibration (Table~\ref{tab:ch4-transfer-continuity}); because re-equilibration jumps depend on the transferred state rather than the subsequent load step, rollback step-size reduction alone cannot eliminate them.
   \item \textbf{Case~2 fixed-mesh watchdog truncation:} The $50{,}024$-element Case~2 fixed-mesh calculation was watchdog-truncated at $0.431\%$ terminal peak load after satisfying the complete-fracture criterion.
   \item \textbf{No formal mesh-convergence study or full-field transfer proof:} Nested $h$-refinement convergence, full-field equivalence of reconstructed Step-1 displacements, and complete per-step energy closure remain open, and all incremental meshes are geometry- or damage-guided rather than native \texttt{MISESERI}-sized.
-  \item \textbf{Case~3 pending:} [Case~3 result to be inserted after completion of the incremental and reference calculations.]
+  \item \textbf{Case~3 pending:} Final Case~3 incremental and highly refined fixed-mesh calculations remain in progress and will be integrated upon completion.
 \end{enumerate}
