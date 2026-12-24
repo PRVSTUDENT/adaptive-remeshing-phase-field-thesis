@@ -288,6 +288,23 @@ Figures~\ref{fig:ch4-final-case1-md}, \ref{fig:ch4-final-case2-md}, and~\ref{fig
   \label{fig:ch4-final-case4-md}
 \end{figure}
 
+\subsection{Case 3 interim status (not final)}
+\label{sec:MethodC-Case3Interim}
+
+\textbf{Interim status --- not a final benchmark result.} Final Case~3 incremental and highly refined fixed-mesh reference (\texttt{BAND6}) calculations have not yet reached complete fracture ($\abs{\rf_2} \le 5\%$ of peak force); therefore, the placeholder in Table~\ref{tab:ch4-benchmark-outcomes}, the abstract, and Chapters~\ref{ch:Discussion}--\ref{ch:Summary} is retained unchanged. The committed intermediate incremental branch provides the following verified progress through Step~51:
+\begin{itemize}
+  \item \textbf{Peak and latest accepted load:} From an initial $5{,}600$-element mesh ($\max \damage = 0.3001$, $u_2 = 0.04287\,\mathrm{mm}$, $\abs{\rf_2} = 3.4010\,\mathrm{kN}$), the incremental calculation reached a peak reaction force of $\mathbf{4.0531747\,\mathrm{kN}}$ and progressed through $51$ accepted remeshing steps ($0$ damage- and $0$ history-healing violations across all $51$ steps; $7$ rejected attempts; $4$ disclosed snap-exception steps at Steps~5--8 with $\Delta\abs{\rf_2}$ of $-7.13\%$, $-5.38\%$, $-5.01\%$, and $-5.92\%$; cumulative solver wall time $64{,}923.8\,\mathrm{s}$ or $18.03\,\mathrm{h}$). At Step~51, the mesh contained $33{,}566$ elements ($0$ hanging ties), $u_2 = 0.212006\,\mathrm{mm}$, $\abs{\rf_2} = 1.684794\,\mathrm{kN}$ ($41.57\%$ of peak), $\max \damage = 1.000$, and the leading crack tip sat at $(52.06, 52.94)\,\mathrm{mm}$ after arresting at the central hole and re-nucleating across the secondary right ligament (Figure~\ref{fig:ch4-interim-case3-md}).
+  \item \textbf{Step-52 stop and ongoing continuation:} Step~52 halted when the active-tip resolution check detected $h/\lzero > 0.5$ within $3\lzero$ of the advancing tip at the configured maximum refinement level. A continuation run resuming from the Step~51 checkpoint with a raised maximum refinement level (level~6) is in progress, while the highly refined fixed-mesh reference (\texttt{BAND6}) also remains pending.
+  \item \textbf{Unresolved literature peak-force difference:} The interim peak ($4.0531747\,\mathrm{kN}$) remains substantially above the $\sim 0.7\,\mathrm{kN}$ peak reported for Case~3 by \citet{PandeyKumar2025}. Because this difference already exists prior to the first remeshing transfer, it reflects uncontrolled modeling differences—unstated out-of-plane thickness/stress state and Miehe spectral split \citep{Miehe2010b} versus the hybrid \texttt{UEL} used here—rather than state-transfer error (Section~\ref{sec:Discussion-Limitations}).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_ch4_interim_case3_mesh_damage.pdf}
+  \caption[Case~3 (interim, not final): separate mesh-only and damage-only evolution]{Case~3 (\textbf{INTERIM --- NOT FINAL}): separate mesh-only (top) and element damage-only (bottom) panels at Step~1 ($5{,}882$ elements, $u_2 = 0.0491\,\mathrm{mm}$, $\abs{\rf_2} = 95.44\%$ of peak), Step~22 ($27{,}831$ elements, $u_2 = 0.1241\,\mathrm{mm}$, $33.75\%$ of peak, primary crack arrested at the central hole), and latest accepted Step~51 ($33{,}566$ elements, $u_2 = 0.2120\,\mathrm{mm}$, $41.57\%$ of peak, secondary ligament re-nucleation; complete fracture \textbf{not} yet reached).}
+  \label{fig:ch4-interim-case3-md}
+\end{figure}
+
 \subsection{Transfer continuity, energy change, and healing checks}
 \label{sec:MethodC-TransferResults}
 
