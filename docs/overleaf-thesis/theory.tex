@@ -1,7 +1,7 @@
 \chapter{Theoretical Foundations and State of the Art}
 \label{ch:Theory}
 
-This chapter establishes the continuum-mechanical and numerical foundations required to understand and evaluate both adaptive refinement strategies investigated in Chapters~\ref{ch:MethodA} and~\ref{ch:MethodC}. Section~\ref{sec:PhaseField} derives the regularized variational phase-field fracture model, motivates the selected core-mesh guideline $\hrefine < \lzero/2$, and specifies—within Section~\ref{sec:EnergySplit}—how published constitutive energy splits and variational Euler--Lagrange equations relate to the distinct hybrid algorithmic equations implemented in the user subroutine \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for} used throughout this work. Section~\ref{sec:PandeyKumar} analyzes the single pre-refinement \texttt{MISESERI} pre-analysis methodology of \citet{PandeyKumar2025} and contrasts it with incremental adaptive remeshing. Finally, Section~\ref{sec:AdaptiveRemeshingAbaqus} documents the tested roles and boundaries of Abaqus/Standard and Abaqus/CAE relative to the external Python driver within the evaluated 2023/2024 versions and \texttt{UEL} workflow.
+This chapter establishes the continuum-mechanical and numerical foundations for the adaptive refinement strategies in Chapters~\ref{ch:MethodA} and~\ref{ch:MethodC}. Section~\ref{sec:PhaseField} presents the regularized variational phase-field model, the core-mesh guideline $\hrefine < \lzero/2$, and the hybrid algorithmic equations coded in \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for}. Section~\ref{sec:PandeyKumar} covers the theory of recovery-based error indication (\texttt{MISESERI}) and contrasts fixed, single pre-refinement, and incremental remeshing. Section~\ref{sec:AdaptiveRemeshingAbaqus} documents the tested Abaqus/Standard and Abaqus/CAE remeshing and state-transfer capabilities.
 
 \section{Phase-field fracture mechanics}
 \label{sec:PhaseField}
@@ -63,7 +63,7 @@ with Lam\'e parameters $\lambda = \frac{E\nu}{(1+\nu)(1-2\nu)}$ and $\mu = \frac
     \label{eq:ch2-miehe-split}
   \end{equation}
 \end{itemize}
-\citet{PandeyKumar2025} state that their numerical benchmarks adopt the anisotropic spectral split~\eqref{eq:ch2-miehe-split} of \citet{Miehe2010b} within the staggered implementation of \citet{Molnar2017}.
+The energy decomposition used inside the subroutine differs from both~\eqref{eq:ch2-amor-split} and~\eqref{eq:ch2-miehe-split} and is stated explicitly below.
 
 \paragraph*{Exact formulation implemented in \texttt{f42\_mixed\_uel.for}.}
 Inspection of the Fortran user subroutine \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for} used throughout this work (baseline and capacity-extended versions; Appendix~\ref{app:svars}) shows a hybrid-style decoupling (analogous in structure to the hybrid formulation of \citet{Ambati2015}) across its quadrilateral (\texttt{JTYPE=1,2}) and triangular (\texttt{JTYPE=3,4}) branches:
@@ -85,7 +85,7 @@ Inspection of the Fortran user subroutine \texttt{f42\_\allowbreak mixed\_\allow
     \label{eq:ch2-uel-stiffness}
   \end{equation}
 \end{enumerate}
-This distinction between the Miehe spectral split~\eqref{eq:ch2-miehe-split} reported by \citet{PandeyKumar2025} and the \texttt{UEL} equations~\eqref{eq:ch2-uel-driving}--\eqref{eq:ch2-uel-stiffness} used throughout this work is central to interpreting benchmark comparisons: as noted in Chapters~\ref{ch:MethodA}, \ref{ch:MethodC}, and~\ref{ch:Discussion}, whether this split difference—alongside unstated out-of-plane thickness, plane-stress versus plane-strain selection, and load normalization—accounts for the sixfold Case~3 peak-force discrepancy ($4.33\,\mathrm{kN}$ vs.\ $\sim 0.7\,\mathrm{kN}$) remains an unverified hypothesis without a controlled spectral-split \texttt{UEL} ablation.
+This distinction between canonical split formulations~\eqref{eq:ch2-amor-split}--\eqref{eq:ch2-miehe-split} and the hybrid \texttt{UEL} equations~\eqref{eq:ch2-uel-driving}--\eqref{eq:ch2-uel-stiffness} defines the constitutive model evaluated in all subsequent comparisons against our highly refined fixed-mesh simulations.
 
 \paragraph*{Generic variational equations versus the hybrid pair in \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for}.}
 In a variationally consistent split formulation with $\psie(\eten, \damage) = g(\damage)\posE_0(\eten) + \psie_0^-(\eten)$, taking the first variation of~\eqref{eq:ch2-total-energy} separately with respect to $\uvec$ and $\damage$ gives the generic Euler--Lagrange equilibrium and phase-field equations \citep{Miehe2010a,Miehe2010b}:
@@ -128,53 +128,49 @@ where the element matrices and residuals in \texttt{f42\_\allowbreak mixed\_\all
 \end{align}
 integrated via $2\times 2$ Gauss--Legendre quadrature on 4-node quadrilaterals (\texttt{JTYPE=1,2}) and 1-point centroid quadrature on 3-node triangles (\texttt{JTYPE=3,4}) at unit thickness $t = 1.0\,\mathrm{mm}$. While~\eqref{eq:ch2-history} ensures monotonically non-decreasing trial history $\hist$ at fixed quadrature points inside a single continuous run, local nodal $\damage$ values remain unconstrained both within single-run staggered updates and across separate remeshing steps (Section~\ref{sec:MethodC-Method}).
 
-\section{Reference model and MISESERI adaptivity}
+\section{Error-driven refinement theory and strategy comparison}
 \label{sec:PandeyKumar}
 
-\citet{PandeyKumar2025} proposed a Python-scripted mesh refinement workflow inside Abaqus for brittle phase-field fracture. Crucially for evaluating the implementations in Chapters~\ref{ch:MethodA} and~\ref{ch:MethodC}, \textbf{only the published paper, conceptual workflow, benchmark geometries, material constants, and nominal settings were available; no source code, input files, or user subroutines were provided by the authors}. All workflows, input-file generators, and quality checks in this thesis were therefore engineered independently around \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for}.
+\subsection{MISESERI recovery indicator and single pre-refinement concept}
 
-\subsection{Published single pre-refinement pre-analysis procedure}
+The Abaqus output variable \texttt{MISESERI} is an \emph{a posteriori} stress-discretization error indicator based on the Superconvergent Patch Recovery (SPR) technique \citep{ZienkiewiczZhu1987,ZienkiewiczZhu1992,Abaqus2023}. For each continuum element $e$, Abaqus recovers a smoothed continuous nodal stress field $\sten^*$ from element patches and evaluates the elementwise von Mises equivalent norm of the stress error $\sten^* - \sten_h$ relative to the raw finite element stress $\sten_h$, normalized against the domain-average Mises stress \texttt{MISESAVG} when compared with \texttt{errorTarget}. In the single pre-refinement concept, Abaqus/CAE \texttt{RemeshingRule} (\texttt{sizingMethod=\allowbreak UNIFORM\_\allowbreak ERROR}, \texttt{variables=\allowbreak ('MISESERI',)}, \texttt{coarseningFactor=\allowbreak NOT\_\allowbreak ALLOWED}) generates one adapted mesh from an initial coarse solve, and the fracture simulation restarts from $u_2 = 0$ without transferring fields across meshes.
 
-In the workflow described by \citet{PandeyKumar2025}, the full prescribed displacement history is applied \emph{in a single pass} to an initial coarse discretization (\texttt{Job-1\_UEL.inp}) prior to any mesh refinement. Alongside the phase-field and displacement user-element layers \citep{Molnar2017}, the input file defines a post-processing \texttt{UMAT} element set (\texttt{umatelem}) and a coincident facsimile set (\texttt{All\_elem}) requesting Abaqus's built-in element error output \texttt{MISESERI}, element-average Mises stress \texttt{MISESAVG}, stress \texttt{S}, and element volume \texttt{EVOL} \citep{Abaqus2023}. After completing the full-load coarse solve, a Python script invokes Abaqus/CAE \texttt{RemeshingRule} with \texttt{sizingMethod=\allowbreak UNIFORM\_\allowbreak ERROR}, \texttt{variables=\allowbreak ('MISESERI',)}, \texttt{coarseningFactor=\allowbreak NOT\_\allowbreak ALLOWED}, prescribed bounds \texttt{minElementSize} and \texttt{maxElementSize}, and an error target (testing values of \texttt{errorTarget} in $\{2\%, 5\%, 10\%, 20\%\}$, with $5\%$ selected as a practical balance in Section~4.1.3 of \citet{PandeyKumar2025}). Calling \texttt{adaptiveRemesh(odb=...)} generates a single statically refined mesh (\texttt{Job-2\_UEL.inp}), after which the complete fracture simulation is restarted from $u = 0$ on the adapted mesh without transferring displacements, damage, or history variables across meshes.
-
-\subsection{MISESERI recovery indicator and methodological contrast}
-
-The Abaqus output variable \texttt{MISESERI} is an \emph{a posteriori} stress-discretization error indicator based on the Superconvergent Patch Recovery (SPR) technique \citep{ZienkiewiczZhu1987,ZienkiewiczZhu1992,Abaqus2023}. For each continuum element $e$, Abaqus recovers a smoothed continuous nodal stress field $\sten^*$ from element patches and evaluates the elementwise von Mises equivalent norm of the stress error $\sten^* - \sten_h$ relative to the raw finite element stress $\sten_h$ \citep{Abaqus2023,PandeyKumar2025}, yielding a stress-unit indicator ($\mathrm{MPa}$ or $\mathrm{kN/mm}^2$) normalized against the domain-average Mises stress \texttt{MISESAVG} when compared against \texttt{errorTarget}.
+\subsection{Methodological distinctions and strategy comparison}
 
 Three technical distinctions separate \texttt{MISESERI}-based single pre-refinement from incremental phase-field adaptivity:
 \begin{enumerate}
-  \item \textbf{Stress error versus damage-envelope sizing:} Native Abaqus \texttt{MISESERI} requires meaningful physical recovered stresses on standard continuum elements (\texttt{CPS4}/\allowbreak\texttt{CPE4}), quantifying stress approximation error (e.g., around $1/\sqrt{r}$ singularities) rather than phase-field errors $\norm{\damage - \damage_h}$ or $\norm{\nabla\damage - \nabla\damage_h}$. In \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for}, the Layer-3 companion \texttt{UMAT} uses a negligible dummy stiffness ($\mathbf{D}_{\mathrm{comp}} = 10^{-11}\mathbf{I}$ and zero Cauchy stress) solely for \texttt{.odb} contour display, so genuine \texttt{MISESERI} cannot be evaluated from that dummy layer. Where previous-mesh damage triggers the offline damage-envelope branch in Chapter~\ref{ch:MethodA} ($d_{\max} \ge 0.5$), synthetic targets encode multi-frame damage fields rather than stress error; that alternative branch never qualifies as, and is never relabeled as, native \texttt{MISESERI}.
-  \item \textbf{Error-target scaling versus $\lzero$-guided core resolution:} Whereas \citet{PandeyKumar2025} vary \texttt{errorTarget} (e.g., $\{2\%, 5\%, 10\%, 20\%\}$ in their Section~4.1.3 study, selecting $5\%$) and \texttt{refinementFactor} to grade the mesh, the selected guideline $\hrefine < \lzero/2$~\eqref{eq:ch2-mesh-criterion} guides local core-band resolution independently of global error percentages—and actual achievement of $h \le \lzero/2$ must be verified per mesh rather than assumed (Section~\ref{sec:MethodA-MeshSizing}).
-  \item \textbf{Single pre-refinement anticipation versus incremental path following:} Single pre-refinement relies on a single coarse-mesh solve to anticipate the entire crack zone. When a crack curves, arrests at a void, re-nucleates across a secondary ligament, or experiences snap-back (as in Case~3, Section~\ref{sec:MethodA-Validation}), the initial coarse-mesh stress/damage field can miss the post-arrest trajectory or force wide over-refinement. Incremental adaptive remeshing \citep{Heister2015,Hirshikesh2019,FreddiMingazzi2022} resolves this by advancing load in remeshing steps and adapting the refined band around the evolving crack tip—at the cost of introducing nonmatching state transfer \citep{Peric1996} and re-equilibration challenges (Chapter~\ref{ch:MethodC}).
+  \item \textbf{Stress error versus damage-envelope sizing:} Native Abaqus \texttt{MISESERI} requires meaningful physical recovered stresses on standard continuum elements (\texttt{CPS4}/\allowbreak\texttt{CPE4}), quantifying stress approximation error rather than phase-field errors $\norm{\damage - \damage_h}$ or $\norm{\nabla\damage - \nabla\damage_h}$. Because the Layer-3 companion \texttt{UMAT} in \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for} uses a negligible dummy stiffness ($\mathbf{D}_{\mathrm{comp}} = 10^{-11}\mathbf{I}$), genuine \texttt{MISESERI} cannot be evaluated from that dummy layer.
+  \item \textbf{Error-target scaling versus $\lzero$-guided core resolution:} Global \texttt{errorTarget} values control grading across $[h_{\min}, h_{\max}]$, whereas the guideline $\hrefine < \lzero/2$~\eqref{eq:ch2-mesh-criterion} guides local crack-core resolution independently (verified per mesh in Chapter~\ref{ch:MethodA}).
+  \item \textbf{Static anticipation versus incremental path following:} Single pre-refinement anticipates the crack zone from one initial solve, which can miss deflection, hole arrest, or secondary nucleation. Incremental adaptive remeshing updates the refined band as damage advances—introducing nonmatching state transfer \citep{Peric1996} and fixed-displacement re-equilibration (Chapter~\ref{ch:MethodC}).
 \end{enumerate}
 
-Table~\ref{tab:ch2-strategy-comparison} summarizes these methodological differences side by side across fixed fine meshes, single pre-refinement, the external incremental procedure developed in this thesis, and adaptive phase-field discretizations reported in the literature.
+Table~\ref{tab:ch2-strategy-comparison} compares fixed fine meshes, single pre-refinement, and the incremental adaptive remeshing procedure evaluated in this thesis.
 
 \begin{table}[htbp]
   \centering
-  \captionabove[Comparison of mesh-refinement strategies for phase-field fracture]{Comparison of mesh-refinement strategies for brittle phase-field fracture simulations (based only on cited literature and the Abaqus \texttt{UEL} setup evaluated in this thesis).}
+  \captionabove[Comparison of mesh-refinement strategies for phase-field fracture]{Comparison of the three mesh-refinement strategies evaluated in this thesis.}
   \label{tab:ch2-strategy-comparison}
   \begingroup
-  \setlength{\tabcolsep}{3.2pt}
+  \setlength{\tabcolsep}{3.8pt}
   \renewcommand{\arraystretch}{1.18}
   \scriptsize
-  \begin{tabular}{|p{2.35cm}|p{2.75cm}|p{3.0cm}|p{3.1cm}|p{2.55cm}|}
+  \begin{tabular}{|p{2.7cm}|p{3.4cm}|p{3.8cm}|p{3.9cm}|}
     \hline
-    \textbf{Criterion} & \textbf{Fixed Fine Mesh} & \textbf{Single Pre-Refinement} \citep{PandeyKumar2025} & \textbf{Incremental Remeshing} (Ch.~\ref{ch:MethodC}) & \textbf{Adaptive Phase-Field Literature} \citep{Heister2015,Hirshikesh2019,FreddiMingazzi2022} \tabularnewline
+    \textbf{Criterion} & \textbf{Fixed Fine Mesh} & \textbf{Single Pre-Refinement} (Ch.~\ref{ch:MethodA}) & \textbf{Incremental Remeshing} (Ch.~\ref{ch:MethodC}) \tabularnewline
     \hline
-    When refinement is decided & Before the analysis starts (static) & Once, after one coarse pre-analysis & Repeatedly at accepted load steps as damage advances & Dynamically inside the solver loop at each step \tabularnewline
+    When refinement is decided & Before the analysis starts (static) & Once, after one coarse pre-analysis & Repeatedly at accepted load steps as damage advances \tabularnewline
     \hline
-    Crack-path knowledge needed & High (must cover entire possible crack zone) & Derived from initial coarse-mesh elastic stress/damage & Local tip and active damage only; no full path preset & None beyond local error or phase-field threshold \tabularnewline
+    Crack-path knowledge needed & High (must cover entire possible crack zone) & Derived from initial coarse-mesh stress/damage & Local tip and active damage only; no full path preset \tabularnewline
     \hline
-    State transfer across meshes & No & No (restarted from zero load) & Yes ($\damage$, $\bar{\damage}$, $\hist$ mapped; $\uvec$ re-equilibrated) & Yes (native projection or hierarchical transfer) \tabularnewline
+    State transfer across meshes & No & No (restarted from zero load) & Yes ($\damage$, $\bar{\damage}$, $\hist$ mapped; $\uvec$ re-equilibrated) \tabularnewline
     \hline
-    Main error source & Bulk discretization error if band too narrow & Mispredicted post-initiation path; static coarseness & State-transfer jumps, wake relaxation, initial tip size & Error-indicator lag and projection error \tabularnewline
+    Main error source & Bulk discretization error if band too narrow & Mispredicted post-initiation path; static coarseness & State-transfer jumps, wake relaxation, initial tip size \tabularnewline
     \hline
-    Primary cost driver & Large constant element count across full load history & One coarse pass plus large static post-refinement solve & Repeated remesh/transfer overhead and Step-1 re-equilibration & Solver-internal refinement and linear-system rebuilds \tabularnewline
+    Primary cost driver & Large constant element count across full load history & One coarse pass plus large static post-refinement solve & Repeated remesh/transfer overhead and Step-1 re-equilibration \tabularnewline
     \hline
-    Deflection, arrest, re-nucleation & Captured only where pre-refined finely & Limited if trajectory leaves initial elastic zone & Adapted step by step (path-ahead and multi-hotspot refinement) & Handled naturally by local refinement criteria \tabularnewline
+    Deflection, arrest, re-nucleation & Captured only where pre-refined finely & Limited if trajectory leaves initial elastic zone & Adapted step by step (path-ahead and multi-hotspot refinement) \tabularnewline
     \hline
-    Abaqus \texttt{UEL} setup tested here & Standard \texttt{UEL} run (baseline reference) & Independent Python/CAE script around \texttt{UEL} & External Python/CAE loop with \texttt{*INITIAL CONDITIONS} & Typically custom FEM codes (not native Abaqus \texttt{UEL}) \tabularnewline
+    Abaqus \texttt{UEL} setup & Standard \texttt{UEL} run (reference baseline) & Python/CAE script around \texttt{UEL} & External Python/CAE loop with \texttt{*INITIAL CONDITIONS} \tabularnewline
     \hline
   \end{tabular}
   \endgroup

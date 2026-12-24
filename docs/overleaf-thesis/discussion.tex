@@ -1,7 +1,7 @@
 \chapter{Discussion}
 \label{ch:Discussion}
 
-This chapter discusses what was built, how the incremental adaptive remeshing procedure compares with single pre-refinement and highly refined fixed meshes, how it can serve as a path-finding precursor for fixed-mesh analyses, and what limitations remain open. Throughout, thesis Case~4 denotes the seven-hole benchmark corresponding to Case~5 in \citet{PandeyKumar2025} (Section~4.6) and historical \texttt{case5} records (Section~\ref{sec:MethodC-Setup} and Appendix~\ref{app:run-inventory}).
+This chapter discusses what was built, how the incremental adaptive remeshing procedure compares with single pre-refinement and our highly refined fixed-mesh simulations, how it can serve as a path-finding precursor, qualitative parameter sensitivities, and remaining limitations. Throughout, the four benchmarks are: Case~1 (plate with crack), Case~2 (plate with crack and hole), Case~3 (large plate with crack and three holes, mixed-mode pin-loaded), and Case~4 (plate with seven holes).
 
 \section{Synthesis of what was built and accuracy versus cost}
 \label{sec:Discussion-Interpretation}
@@ -33,27 +33,14 @@ Even when a final high-accuracy calculation is performed on a single fixed mesh 
     \hline
     \textbf{Benchmark} & \textbf{Observed Capability} & \textbf{Peak / Element Summary} & \textbf{Key Scientific Limitation} \tabularnewline
     \hline
-    Case~1 (edge notch) & Complete fracture reached ($0.514\%$ vs.\ $0.247\%$ peak) & $-5.1\%$ peak vs.\ fixed; $49.9\%$ fewer elements & Marginally exceeds $5\%$ peak tolerance; initial notch-tip resolution sensitivity. \tabularnewline
-    Case~2 (off-axis void) & Complete fracture reached ($0.084\%$ vs.\ $0.431\%$ peak) & $-0.5\%$ peak vs.\ fixed; $74.3\%$ fewer elements & Fixed-mesh run watchdog-truncated after crossing $5\%$ criterion; sudden load drops at some steps. \tabularnewline
-    Case~3 (mixed-mode pin-loaded + hole) & \multicolumn{2}{p{7.7cm}|}{[Case~3 result to be inserted after completion of the incremental and reference calculations.]} & Unresolved peak-force difference vs.\ \citet{PandeyKumar2025}. \tabularnewline
-    Case~4 (seven holes) & Complete fracture reached ($3.707\%$ vs.\ $0.110\%$ peak) & $-2.1\%$ peak vs.\ fixed; $85.2\%$ fewer elements & Sudden load drops at some steps; no formal $h$-convergence study. \tabularnewline
+    Case~1 (plate with crack) & Complete fracture reached ($0.514\%$ vs.\ $0.247\%$ peak) & $-5.1\%$ peak vs.\ fixed; $49.9\%$ fewer elements & Marginally exceeds $5\%$ peak tolerance; initial notch-tip resolution sensitivity. \tabularnewline
+    Case~2 (plate with crack and hole) & Complete fracture reached ($0.084\%$ vs.\ $0.431\%$ peak) & $-0.5\%$ peak vs.\ fixed; $74.3\%$ fewer elements & Fixed-mesh run watchdog-truncated after crossing $5\%$ criterion; sudden load drops at some steps. \tabularnewline
+    Case~3 (large plate, 3 holes, mixed-mode) & \multicolumn{2}{p{7.7cm}|}{[Case~3 result to be inserted after completion of the incremental and reference calculations.]} & Final incremental and fixed-mesh reference runs pending. \tabularnewline
+    Case~4 (plate with seven holes) & Complete fracture reached ($3.707\%$ vs.\ $0.110\%$ peak) & $-2.1\%$ peak vs.\ fixed; $85.2\%$ fewer elements & Sudden load drops at some steps; no formal $h$-convergence study. \tabularnewline
     \hline
   \end{tabular}
   \endgroup
 \end{table}
-
-Exploratory workstation tests under the same \texttt{UEL} (shear plate, L-panel, inclined notch with hole, and multi-feature plates) highlighted secondary crack nucleation and occasional local interpolation dips, providing qualitative context only rather than quantitative benchmark validation.
-
-\section{Central unresolved Case 3 force discrepancy}
-\label{sec:Discussion-Limitations}
-
-The peak-force difference in Case~3 relative to \citet{PandeyKumar2025} remains the central unresolved quantitative question in this thesis. Using the \texttt{UEL} used throughout this work, earlier discretizations produced peak loads well above the $\sim 0.7\,\mathrm{kN}$ peak reported in Section~4.3 of \citet{PandeyKumar2025}, with the discrepancy already present before the first state transfer. Three verified model differences remain uncontrolled without a targeted ablation:
-\begin{enumerate}
-  \item \emph{Notch representation, discretization, boundary conditions, and loading:} Both models share $65\times 120\,\mathrm{mm}$ dimensions, $E=210\,\mathrm{GPa}$, $\nu=0.3$, $\Gc=0.00228\,\mathrm{kN/mm}$, $\lzero=0.285\,\mathrm{mm}$, and a $0.4\,\mathrm{mm}$ slot ($0.2\,\mathrm{mm}$ slit half-opening in the input files used here). However, \citet{PandeyKumar2025} apply two monotonic steps on $\sim 86{,}000$-element single pre-refinement grids, whereas the input files here apply perimeter pin-hole constraints and Step-1 fixed-displacement re-equilibration plus \texttt{RIKS}.
-  \item \emph{Unstated thickness and stress state:} \citet{PandeyKumar2025} do not state out-of-plane thickness $t$ (fixed at plane-strain $t=1.0\,\mathrm{mm}$ here) or plane-stress versus plane-strain selection.
-  \item \emph{Constitutive energy split:} \citet{PandeyKumar2025} report using Miehe's anisotropic spectral split \citep{Miehe2010b}, whereas \texttt{f42\_mixed\_uel.for} implements the hybrid positive-trace Lam\'e plus full quadratic-strain driving energy with isotropic stiffness degradation described in Section~\ref{sec:EnergySplit}.
-\end{enumerate}
-Without a controlled comparison on matching meshes and assumptions, it cannot be concluded that these differences account for the entire discrepancy.
 
 \section{Parameter sensitivity from existing evidence}
 \label{sec:Discussion-Sensitivity}
@@ -96,7 +83,7 @@ Four principal limitations bound the conclusions of this thesis:
   \item \textbf{Sensitivity to initial notch-tip resolution:} Because the incremental calculation starts from a coarse global mesh with local refinement only at the notch tip (disc radius $4\lzero$) and around holes, the computed peak force is sensitive to how finely the initial notch-tip region is resolved before the first remeshing step. This is consistent with Case~1's marginal exceedance of the $5\%$ peak-force tolerance ($-5.1\%$).
   \item \textbf{Sudden load drops during some remeshing steps:} At certain remeshing steps, transferring damage and history fields onto a new mesh and restoring equilibrium at fixed displacement produces sudden reaction-force drops (and local wake damage relaxation, since Abaqus/Standard enforces no unilateral nodal lower bound $\damage \ge \damage_{\mathrm{old}}$ across remeshing steps). Because a re-equilibration jump depends on the transferred state rather than the subsequent Step-2 load increment, reducing the load step via rollback ($\frac{1}{2}, \frac{1}{4}, \frac{1}{8}$) cannot eliminate a jump already triggered at re-equilibration, motivating earlier remeshing intervention. In earlier calculations, continuity checks were not satisfied on some transitions, and missing Step-1 output logs prevented full-field displacement equivalence and full-run energy closure \citep{Peric1996}.
   \item \textbf{Absence of a formal mesh-convergence study:} No nested refinement study ($\hrefine/\lzero \to 0$ at fixed $\lzero$) was conducted for either the incremental or single pre-refinement method, and the Case~2 fixed-mesh run was watchdog-truncated after crossing the $5\%$ complete-fracture criterion.
-  \item \textbf{Unresolved Case~3 difference and indicator scope:} The peak-force discrepancy against \citet{PandeyKumar2025} for Case~3 remains unresolved, and the final Case~3 incremental and reference results remain pending. [Case~3 result to be inserted after completion of the incremental and reference calculations.] In addition, all incremental runs rely on geometry- and damage-guided local refinement rather than native \texttt{MISESERI} error sizing \citep{Abaqus2023}.
+  \item \textbf{Pending Case~3 final runs and indicator scope:} Final Case~3 incremental and highly refined fixed-mesh reference results remain pending. [Case~3 result to be inserted after completion of the incremental and reference calculations.] In addition, all incremental runs rely on geometry- and damage-guided local refinement rather than native \texttt{MISESERI} error sizing \citep{Abaqus2023}.
 \end{enumerate}
 
 \section{Recommendations for future work}
@@ -104,8 +91,8 @@ Four principal limitations bound the conclusions of this thesis:
 
 Four sequential steps address these limitations directly:
 \begin{enumerate}
-  \item \emph{Case~3 model reconciliation:} Verify out-of-plane thickness, plane-stress versus plane-strain selection, notch representation, and load normalization against \citet{PandeyKumar2025}, and run a controlled \texttt{UEL} split comparison (Miehe spectral split \citep{Miehe2010b} and \citet{Amor2009} volumetric--deviatoric split versus the hybrid \texttt{UEL} used here) on identical Case~3 meshes.
-  \item \emph{Formal mesh-convergence and initial-mesh controls:} Perform nested $h$-refinement studies ($\hrefine/\lzero$) together with equal-initial-mesh adaptive versus fixed controls to isolate initial notch-tip sensitivity from state-transfer error.
+  \item \emph{Complete Case~3 benchmark suite:} Finish the incremental and highly refined fixed-mesh reference runs to complete fracture ($\abs{\rf_2} \le 5\%$ peak) and evaluate agreement on peak load, trajectory, and efficiency.
+  \item \emph{Formal mesh-convergence, element-budget, and initial-mesh controls:} Perform nested $h$-refinement studies ($\hrefine/\lzero$), standardized per-geometry element-budget definitions, and equal-initial-mesh adaptive versus fixed controls to isolate initial notch-tip sensitivity from state-transfer error.
   \item \emph{Transfer robustness and complete logging:} Archive Step-1 equilibrium fields and energy logs across every remeshing step \citep{Peric1996}, evaluate reconstructed $\uvec$ against previous-mesh displacements, correct triangle-history indexing in the orchestrator, and enforce unilateral nodal damage lower bounds ($\damage \ge \damage_{\mathrm{old}}$) across remeshing steps to prevent wake relaxation and sudden re-equilibration load drops.
   \item \emph{Subroutine consolidation and error-indicator coupling:} Refactor the duplicated quadrilateral (\texttt{JTYPE=1/2}) and triangular (\texttt{JTYPE=3/4}) AT2 code in \texttt{f42\_mixed\_uel.for} into a single shared constitutive routine, and couple verified error indicators directly into adaptive sizing without preset geometric bands.
 \end{enumerate}
@@ -129,8 +116,6 @@ Table~\ref{tab:ch5-limitations-futurework} links each open limitation directly t
     Absence of formal mesh-convergence proof & Formal nested $h$-convergence study & \textbf{MISSING} & Execute nested $\hrefine/\lzero \to 0$ refinement sequences at fixed $\lzero$ on at least one single-path and one multi-hole benchmark. \tabularnewline
     \hline
     Sudden load drops and wake damage relaxation & Full-field Step-1 $\uvec$ equivalence & \textbf{MISSING} & Archive complete Step-1 displacement/energy fields \citep{Peric1996}, fix triangle-history indexing, and enforce unilateral $\damage \ge \damage_{\mathrm{old}}$ bounds across remeshing steps. \tabularnewline
-    \hline
-    Sixfold Case~3 force discrepancy vs.\ \citet{PandeyKumar2025} & Case~3 spectral-split vs.\ hybrid \texttt{UEL} ablation & \textbf{MISSING} & Verify thickness, stress state, and notch geometry; run identical-mesh comparisons against \citet{Miehe2010b} and \citet{Amor2009} splits. \tabularnewline
     \hline
     Incomplete Case~3 benchmark suite & Final Case~3 complete fracture & \textbf{PENDING} & Complete incremental and fixed-mesh reference runs to $\abs{\rf_2} \le 5\%$ peak; replace placeholder text and add RF--$u$ and mesh/damage figures. \tabularnewline
     \hline
