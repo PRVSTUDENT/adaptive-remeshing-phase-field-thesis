@@ -428,23 +428,30 @@ In physical terms, energy conservation asks a simple bookkeeping question: does 
 \end{equation}
 where $W_{\mathrm{ext}}$ is the cumulative external boundary work, $E_{\mathrm{el}}$ is stored elastic strain energy, $E_{\mathrm{frac}}$ is dissipated phase-field fracture energy, and $E_{\mathrm{res}}$ is the residual (unaccounted) imbalance.
 
-During every accepted remeshing step, the driver performs per-step energy checks ($\Delta E_{\mathrm{el}}$ and $\Delta E_{\mathrm{frac}}$ at fixed displacement $u_2^{\mathrm{hold}}$; Table~\ref{tab:ch4-transfer-continuity}). Table~\ref{tab:ch4-energy-balance} and Figure~\ref{fig:ch4-energy-balance} evaluate the \textbf{cumulative} balance~\eqref{eq:ch4-energy-balance} directly from the committed \texttt{full\_history.json} step endpoints across all four completed benchmarks (Cases~1--4), highlighting every disclosed snap step in orange.
+During every accepted remeshing step, the driver performs per-step energy checks ($\Delta E_{\mathrm{el}}$ and $\Delta E_{\mathrm{frac}}$ at fixed displacement $u_2^{\mathrm{hold}}$; Table~\ref{tab:ch4-transfer-continuity}). To isolate whether adaptive remeshing itself worsens the global energy balance, Table~\ref{tab:ch4-energy-balance} and Figure~\ref{fig:ch4-energy-balance} evaluate the \textbf{cumulative} balance~\eqref{eq:ch4-energy-balance} identically for \textbf{both} the incremental runs (from committed \texttt{full\_history.json} step endpoints) and the highly refined fixed-mesh reference runs (from dense increment-level \texttt{uel\_energy\_balance.csv} and $\abs{\rf_2}$--$u_2$ CSV exports; $1{,}000$--$9{,}172$ increments).
 
 \begin{table}[htbp]
   \centering
-  \captionabove[Cumulative energy balance across Cases~1--4]{Cumulative energy balance at complete fracture across Cases~1--4, computed from committed accepted-step endpoints ($W_{\mathrm{ext}}$ via trapezoidal integration of $\abs{\rf_2}$--$u_2$; $E_{\mathrm{el}}$ and $E_{\mathrm{frac}}$ directly from UEL energy outputs; all energies in $\mathrm{kN\cdot mm}$). Positive residual $E_{\mathrm{res}} = W_{\mathrm{ext}} - (E_{\mathrm{el}}+E_{\mathrm{frac}})$ arises primarily at unstable snap transitions (highlighted in Figure~\ref{fig:ch4-energy-balance}).}
+  \captionabove[Cumulative energy balance: incremental versus fixed mesh]{Cumulative energy balance at complete fracture comparing incremental adaptive remeshing against highly refined fixed-mesh references (Cases~1, 2, 4; Case~3 fixed \texttt{BAND8} pending). $W_{\mathrm{ext}}$ is computed via trapezoidal integration of $\abs{\rf_2}$--$u_2$; $E_{\mathrm{el}}$ and $E_{\mathrm{frac}}$ come directly from \texttt{UEL} energy outputs (all energies in $\mathrm{kN\cdot mm}$). Positive residual $E_{\mathrm{res}} = W_{\mathrm{ext}} - (E_{\mathrm{el}}+E_{\mathrm{frac}})$ appears with comparable or \emph{larger} magnitude on the fixed meshes, showing that remeshing does not worsen the global balance.}
   \label{tab:ch4-energy-balance}
   \begingroup
-  \setlength{\tabcolsep}{3.5pt}
+  \setlength{\tabcolsep}{2.8pt}
   \footnotesize
-  \begin{tabular}{|p{1.35cm}|p{1.85cm}|p{1.7cm}|p{1.85cm}|p{1.95cm}|p{2.25cm}|p{2.15cm}|}
+  \begin{tabular}{|p{1.2cm}|p{1.95cm}|p{1.6cm}|p{1.55cm}|p{1.6cm}|p{1.65cm}|p{2.3cm}|p{1.6cm}|}
     \hline
-    \textbf{Case} & \textbf{$W_{\mathrm{ext}}$} & \textbf{$E_{\mathrm{el}}$} & \textbf{$E_{\mathrm{frac}}$} & \textbf{$E_{\mathrm{el}}+E_{\mathrm{frac}}$} & \textbf{Residual $E_{\mathrm{res}}$ (\% $W_{\mathrm{ext}}$)} & \textbf{Disclosed Snaps} \tabularnewline
+    \textbf{Case} & \textbf{Method} & \textbf{$W_{\mathrm{ext}}$} & \textbf{$E_{\mathrm{el}}$} & \textbf{$E_{\mathrm{frac}}$} & \textbf{$E_{\mathrm{el}}+E_{\mathrm{frac}}$} & \textbf{$E_{\mathrm{res}}$ (\% $W_{\mathrm{ext}}$)} & \textbf{Snaps} \tabularnewline
     \hline
-    Case~1 & $0.002573$ & $0.000012$ & $0.002057$ & $0.002069$ & $+0.000503$ ($+19.57\%$) & Step~21 \tabularnewline
-    Case~2 & $0.002627$ & $0.000002$ & $0.001824$ & $0.001826$ & $+0.000802$ ($+30.51\%$) & Steps~22--23 \tabularnewline
-    Case~3 & $0.415394$ & $0.000335$ & $0.232764$ & $0.233099$ & $+0.182296$ ($+43.88\%$) & Steps~5--8, 52--54 \tabularnewline
-    Case~4 & $0.002550$ & $0.000095$ & $0.001683$ & $0.001778$ & $+0.000773$ ($+30.29\%$) & Steps~6, 31 \tabularnewline
+    Case~1 & Fixed (30k el.) & $0.004128$ & $0.000010$ & $0.002605$ & $0.002615$ & $+0.001514$ ($+36.66\%$) & --- \tabularnewline
+    Case~1 & Incremental & $0.002573$ & $0.000012$ & $0.002057$ & $0.002069$ & $+0.000503$ ($+19.57\%$) & S21 \tabularnewline
+    \hline
+    Case~2 & Fixed (50k el.)$^{\ast}$ & $0.002532$ & $0.000010$ & $0.001756$ & $0.001766$ & $+0.000767$ ($+30.28\%$) & --- \tabularnewline
+    Case~2 & Incremental & $0.002627$ & $0.000002$ & $0.001824$ & $0.001826$ & $+0.000802$ ($+30.51\%$) & S22--23 \tabularnewline
+    \hline
+    Case~3 & Fixed (\texttt{BAND8}) & pend. & pend. & pend. & pend. & pend. & --- \tabularnewline
+    Case~3 & Incremental & $0.415394$ & $0.000335$ & $0.232764$ & $0.233099$ & $+0.182296$ ($+43.88\%$) & S5--8, 52--54 \tabularnewline
+    \hline
+    Case~4 & Fixed (155k el.) & $0.002690$ & $0.000004$ & $0.001696$ & $0.001700$ & $+0.000990$ ($+36.81\%$) & --- \tabularnewline
+    Case~4 & Incremental & $0.002550$ & $0.000095$ & $0.001683$ & $0.001778$ & $+0.000773$ ($+30.29\%$) & S6, S31 \tabularnewline
     \hline
   \end{tabular}
   \endgroup
@@ -453,12 +460,15 @@ During every accepted remeshing step, the driver performs per-step energy checks
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ch4_energy_balance.pdf}
-  \caption[Cumulative energy balance across Cases~1--4 with snap steps highlighted]{Cumulative energy balance ($W_{\mathrm{ext}}$ vs.\ $E_{\mathrm{el}}$, $E_{\mathrm{frac}}$, and $E_{\mathrm{el}}+E_{\mathrm{frac}}$) computed from committed step endpoints across Cases~1--4. Orange markers highlight disclosed snap steps, showing directly where positive residual imbalance opens after close elastic-regime agreement.}
+  \caption[Cumulative energy balance: incremental versus fixed mesh]{Cumulative energy balance comparing incremental adaptive remeshing (solid curves; initial chord from $(0,0)$ to the donor endpoint yields exact trapezoidal $W_{\mathrm{ext}}=\frac{1}{2}\abs{\rf_2}u_2$) against dense increment-level highly refined fixed-mesh runs (dashed/dotted blue curves; Case~3 \texttt{BAND8} pending). Orange markers highlight disclosed incremental snap steps. Vertical drops in the \emph{fixed-mesh} $E_{\mathrm{el}}+E_{\mathrm{frac}}$ curves (e.g.\ Case~1 at $u_2\approx 0.0086\,\mathrm{mm}$, Case~2 at $u_2\approx 0.0075\,\mathrm{mm}$) occur without any remeshing.}
   \label{fig:ch4-energy-balance}
 \end{figure}
 
-\paragraph*{What the energy imbalance means in plain terms.}
-Before peak load, the green sum ($E_{\mathrm{el}}+E_{\mathrm{frac}}$) tracks the black external-work curve ($W_{\mathrm{ext}}$) very closely across all four cases, confirming consistent elastic and fracture energy evaluation by the \texttt{UEL}. The positive terminal residual ($+19.6\%$ to $+43.9\%$ of $W_{\mathrm{ext}}$) opens sharply at the \textbf{orange snap markers}---for example, Steps~5--8 and~52--54 in Case~3 and Step~6 in Case~4---and reflects three combined effects: (i)~rapid unstable crack jumps in quasi-static staggered stepping release excess stored elastic energy faster than the regularized surface energy rises; (ii)~endpoint trapezoidal integration across steep load drops slightly overestimates $W_{\mathrm{ext}}$ compared with dense internal increment integration; and (iii)~nonmatching state transfer and missing continuous Step-1 energy logs prevent exact per-increment energy closure. Standard Abaqus energy outputs alone do not capture \texttt{UEL} fracture energy independently.
+\paragraph*{Does remeshing worsen the energy balance? No.}
+Comparing identical formulations directly in Table~\ref{tab:ch4-energy-balance} and Figure~\ref{fig:ch4-energy-balance} yields the decisive finding: \textbf{adaptive remeshing does not worsen the global energy balance relative to highly refined fixed meshes}. In Case~1, the incremental residual ($+19.57\%$) is $17.1$ percentage points \emph{lower} than the fixed-mesh residual ($+36.66\%$); in Case~2, the two match within $0.2$ percentage points ($+30.51\%$ vs.\ $+30.28\%$); and in Case~4, the incremental residual ($+30.29\%$) is $6.5$ percentage points \emph{lower} than the fixed-mesh residual ($+36.81\%$). In the early elastic regime, the fixed-mesh \texttt{UEL} balance closes tightly (e.g.\ $+0.01\%$ residual on Case~1 fixed), confirming correct energy integration before fracture onset.
+
+\paragraph*{What causes the residual in plain terms.}
+The positive terminal residual on \emph{both} fixed and incremental meshes reflects four distinct physical and numerical sources: (i)~\textbf{snap dissipation during brittle crack jumps}---in quasi-static equilibrium without kinetic energy, sudden crack advance releases excess stored elastic energy faster than surface energy grows (seen directly as the vertical cliff in fixed-mesh Case~1 at $u_2 \approx 0.0086\,\mathrm{mm}$ with zero remeshing, and at the orange snap markers in the incremental runs); (ii)~\textbf{diffuse AT2 fracture-energy definition}---the regularized crack band dissipates energy over finite width $\lzero$, differing from a sharp Griffith line crack and shifting with mesh size along the process zone; (iii)~\textbf{numerical damping / staggered iteration lag}---separate mechanical and phase-field updates do not conserve energy exactly across large brittle increments; and (iv)~\textbf{nonmatching state transfer} (incremental runs only)---small fixed-displacement Step-1 re-equilibration jumps and missing continuous Step-1 energy logs add secondary uncertainty rather than driving the dominant residual. Standard Abaqus energy outputs alone do not capture \texttt{UEL} fracture energy independently.
 
 \subsection{Transfer continuity, energy change, and healing checks}
 \label{sec:MethodC-TransferResults}
