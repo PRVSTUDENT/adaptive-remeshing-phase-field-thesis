@@ -1,0 +1,180 @@
+{
+  "schema": "normal_baseline_rf_u_export_v1",
+  "generated_at_utc": "2026-12-24T06:33:31Z",
+  "branch": "exp/normal-baselines-20261217",
+  "uel": "EXP_V5_R3",
+  "severance_rule": "RF2_terminal <= 5% of peak RF2",
+  "combined_csv": {
+    "path": "results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_c1_c2_c4_rf_u_combined.csv",
+    "bytes": 1031603,
+    "sha256": "91DBEF29AD8FDB07A58859EF3807DBBBC93145DF790587E5D8D477AB96CD3429",
+    "header": [
+      "case",
+      "pbs_id",
+      "exit_status",
+      "run_status",
+      "step",
+      "increment",
+      "u2_mm",
+      "rf2_kn"
+    ],
+    "data_rows": 12088
+  },
+  "cases": [
+    {
+      "case": 1,
+      "pbs_id": "1430160.mmaster02",
+      "queue": "shortq",
+      "walltime": "05:35:41",
+      "exit_status": 0,
+      "run_status": "complete_severed",
+      "physical_elements": 30056,
+      "source_csv": "project_coordination/NORMAL_BASELINES_R3_CASE1_1430160_TERMINAL_CURVE_20261218.csv",
+      "export_csv": "results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_case1_1430160_rf_u.csv",
+      "export_bytes": 30051,
+      "export_sha256": "0821B08A11C40E3535C7520E3B3D27E548CD4D7DE3FFB4FD44453814D3436A5A",
+      "source_csv_sha256": "0821B08A11C40E3535C7520E3B3D27E548CD4D7DE3FFB4FD44453814D3436A5A",
+      "byte_identical_to_source": true,
+      "solver_dat_path": "models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/1430160_terminal/solver.dat",
+      "solver_dat_sha256": "562EAAD1A3A2C00F37F13D99AA0AAB3B9EADD663A49B4E1412FC344341E26B7B",
+      "solver_sta_path": "models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/1430160_terminal/solver.sta",
+      "solver_sta_sha256": "68346034F51F0988BB0D0F4C5A68358CB6632908C3E894950B18DBCF0BDC7837",
+      "curve_meta_json": "project_coordination/NORMAL_BASELINES_R3_CASE1_1430160_TERMINAL_CURVE_20261218.json",
+      "terminal_meta_json": "project_coordination/NORMAL_BASELINES_R3_CASE1_1430160_ODB_20261218.json",
+      "header": [
+        "u2_mm",
+        "rf2_kn",
+        "step",
+        "increment"
+      ],
+      "data_rows": 1001,
+      "printed_accepted_states": 1000,
+      "first_row": {
+        "step": 0,
+        "increment": 0,
+        "u2_mm": "0",
+        "rf2_kn": "0"
+      },
+      "peak": {
+        "step": 1,
+        "increment": 221,
+        "u2_mm": "0.0062445714",
+        "rf2_kn": "0.79323279"
+      },
+      "terminal": {
+        "step": 2,
+        "increment": 500,
+        "u2_mm": "0.009734",
+        "rf2_kn": "0.0019597322"
+      },
+      "terminal_pct_peak": 0.2471,
+      "u2_strict_decreases": 0,
+      "u2_zero_delta_plateaus": 50,
+      "disclosure": "Exit 0 complete run; 50 zero-delta u2 plateaus at u2=0.0086 mm (Step 1 inc 451..500) reflect hold protocol."
+    },
+    {
+      "case": 2,
+      "pbs_id": "1430228.mmaster02",
+      "queue": "mediumq",
+      "walltime": "35:55:12",
+      "exit_status": 247,
+      "run_status": "truncated_exit247_severed_by_rule",
+      "physical_elements": 50024,
+      "source_csv": "project_coordination/NORMAL_BASELINES_R3_CASE2_1430228_CURVE_20261218.csv",
+      "export_csv": "results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_case2_1430228_rf_u.csv",
+      "export_bytes": 294898,
+      "export_sha256": "8CBF0AB13BD20F727FF75D990354D246D69606B8CEA51BA386A1226F9AEDC579",
+      "source_csv_sha256": "8CBF0AB13BD20F727FF75D990354D246D69606B8CEA51BA386A1226F9AEDC579",
+      "byte_identical_to_source": true,
+      "solver_dat_path": "models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/normal_case2_1430228/solver.dat",
+      "solver_dat_sha256": "6366E9B53C03D066245B939C01FB40BFE2FDF4374B29CBA2E03BC9127F044FE7",
+      "solver_sta_path": "models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/normal_case2_1430228/solver.sta",
+      "solver_sta_sha256": "8D3EBD070D23BA012B198E8120BA4CB228B96AEB7F83E5D0FBCB04698516692C",
+      "curve_meta_json": "project_coordination/NORMAL_BASELINES_R3_CASE2_1430228_CURVE_20261218.json",
+      "terminal_meta_json": "project_coordination/NORMAL_BASELINES_R3_CASE2_1430228_TERMINAL_20261218.json",
+      "header": [
+        "u2_mm",
+        "rf2_kn",
+        "step",
+        "increment"
+      ],
+      "data_rows": 9173,
+      "printed_accepted_states": 9172,
+      "first_row": {
+        "step": 0,
+        "increment": 0,
+        "u2_mm": "0",
+        "rf2_kn": "0"
+      },
+      "peak": {
+        "step": 2,
+        "increment": 400,
+        "u2_mm": "0.0051608363",
+        "rf2_kn": "0.54471624"
+      },
+      "terminal": {
+        "step": 2,
+        "increment": 9150,
+        "u2_mm": "0.008301737",
+        "rf2_kn": "0.0023476205"
+      },
+      "terminal_pct_peak": 0.431,
+      "u2_strict_decreases": 145,
+      "u2_zero_delta_plateaus": 42,
+      "disclosure": "36 h watchdog kill (Exit 247) at 35:55:12; terminal RF2 (0.431% of peak) is a truncation value meeting the <=5% severance rule, not an Exit 0 completion. Contains expected Riks arc-length snap-back (u2 decreases) in Step 2."
+    },
+    {
+      "case": 4,
+      "pbs_id": "1430588.mmaster02",
+      "queue": "longq",
+      "walltime": "32:38:42",
+      "exit_status": 0,
+      "run_status": "complete_severed_exit0",
+      "physical_elements": 155054,
+      "source_csv": "project_coordination/NORMAL_BASELINES_R3_CASE4_1430588_CURVE_20261218.csv",
+      "export_csv": "results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_case4_1430588_rf_u.csv",
+      "export_bytes": 61563,
+      "export_sha256": "C4BA5D9968B318AD7CE7CCEB78B0299ACDD6A5954E219438314707F09705A312",
+      "source_csv_sha256": "C4BA5D9968B318AD7CE7CCEB78B0299ACDD6A5954E219438314707F09705A312",
+      "byte_identical_to_source": true,
+      "solver_dat_path": "models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/normal_case4_1430588/solver.dat",
+      "solver_dat_sha256": "69CA23111231AF105C52EF274797880C7BB7D84A455BC8E9D66ADBA62CA8E3F0",
+      "solver_sta_path": "models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/normal_case4_1430588/solver.sta",
+      "solver_sta_sha256": "F672413110C166F3103A2DDCA3F260267AA76665B207EA2FE9172710BDE132CB",
+      "curve_meta_json": "project_coordination/NORMAL_BASELINES_R3_CASE4_1430588_CURVE_20261218.json",
+      "terminal_meta_json": "project_coordination/NORMAL_BASELINES_R3_CASE4_1430588_TERMINAL_20261218.json",
+      "header": [
+        "u2_mm",
+        "rf2_kn",
+        "step",
+        "increment"
+      ],
+      "data_rows": 1914,
+      "printed_accepted_states": 1913,
+      "first_row": {
+        "step": 0,
+        "increment": 0,
+        "u2_mm": "0",
+        "rf2_kn": "0"
+      },
+      "peak": {
+        "step": 2,
+        "increment": 252,
+        "u2_mm": "0.0058325145",
+        "rf2_kn": "0.74059965"
+      },
+      "terminal": {
+        "step": 2,
+        "increment": 1891,
+        "u2_mm": "0.010105413",
+        "rf2_kn": "0.00081367231"
+      },
+      "terminal_pct_peak": 0.1099,
+      "u2_strict_decreases": 168,
+      "u2_zero_delta_plateaus": 3,
+      "disclosure": "Exit 0 complete run (32:38:42); severed at 0.110% of peak. Contains expected Riks arc-length snap-back (u2 decreases) in Step 2. Companion curve JSON retains legacy label TERMINAL_PBS_F while terminal JSON records state=F, exit_status=0."
+    }
+  ],
+  "excluded_case_note": "Case 3 Normal benchmark (1430156) was abandoned/user-stopped at 29h09m and is excluded; Case 3 BAND6 (1431420) is running on longq.",
+  "master_goal_status": "OPEN"
+}
