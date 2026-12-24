@@ -55,6 +55,39 @@ The peak-force difference in Case~3 relative to \citet{PandeyKumar2025} remains 
 \end{enumerate}
 Without a controlled comparison on matching meshes and assumptions, it cannot be concluded that these differences account for the entire discrepancy.
 
+\section{Parameter sensitivity from existing evidence}
+\label{sec:Discussion-Sensitivity}
+
+\textbf{Scope caveat:} No controlled initial disc-radius sweep, trigger-threshold sweep, advance-size sweep, or formal nested $h$-convergence study ($\hrefine/\lzero \to 0$ at fixed $\lzero$) was conducted in this thesis. The observations in Table~\ref{tab:ch5-param-sensitivity} synthesize only existing committed configurations and runs, explicitly separating observed behavior from the confidence warranted by the available evidence.
+
+\begin{table}[htbp]
+  \centering
+  \captionabove[Parameter sensitivity summary from existing evidence only]{Qualitative parameter-sensitivity summary derived strictly from existing committed evidence (no controlled radius sweep or formal mesh-convergence study is claimed).}
+  \label{tab:ch5-param-sensitivity}
+  \begingroup
+  \setlength{\tabcolsep}{3.0pt}
+  \renewcommand{\arraystretch}{1.16}
+  \scriptsize
+  \begin{tabular}{|p{2.4cm}|p{3.8cm}|p{3.7cm}|p{3.5cm}|}
+    \hline
+    \textbf{Parameter} & \textbf{Existing Evidence} & \textbf{Observed Effect} & \textbf{Confidence / Limit} \tabularnewline
+    \hline
+    Initial disc radius / tip resolution ($4\lzero$, $h\le\lzero/2$) & Final Case~1 ($-5.1\%$ peak vs.\ fixed, $0.753083$ vs.\ $0.793233\,\mathrm{kN}$) vs.\ earlier local/cluster variants ($0.7970$--$0.8247\,\mathrm{kN}$, Table~\ref{tab:app-secondary-runs}) & Initial notch-tip resolution visibly shifts predicted peak force prior to the first remeshing transfer & \textbf{Low:} no controlled disc-radius sweep; confounded by different driver versions and loadings. \tabularnewline
+    \hline
+    Trigger ($d_{\mathrm{trig}}=0.30$) vs.\ early intervention ($d_{\max}\ge 0.20$) & Final Cases~1, 2, 4 triggered first remesh at $\max\damage\ge 0.30$ (Case~1 Step~1 $\Delta\abs{\rf_2}=-0.179\%$); Case~3 activated $0.5\times$ advance scaling at $\max\damage\ge 0.20$ from Step~5 onward & Halving step advance earlier supports multi-step stability ($51$ steps, $0/0$ healing in interim Case~3) but does not remove Step-1 state-mismatch jumps & \textbf{Low--Moderate:} no controlled A/B comparison at identical step counts. \tabularnewline
+    \hline
+    Advance size ($\Delta u_2$, late-stage halving, rollback) & Case~1 $7.5{\times}10^{-5}\!\to\!3.75{\times}10^{-5}\,\mathrm{mm}$ ($0$ rej.); Case~2 $3.0{\times}10^{-4}\!\to\!1.5{\times}10^{-4}\,\mathrm{mm}$ ($23$ branch steps); Case~4 $1.0{\times}10^{-4}\!\to\!5.0{\times}10^{-5}\,\mathrm{mm}$ ($3$ rej.); Case~3 Step~50 recovered at $\frac{1}{8}$ rollback & Smaller Step-2 advance reduces convergence failures and cutbacks, but cannot undo Step-1 re-equilibration load drops already triggered by transferred state & \textbf{Moderate:} consistent across cases, but confounded by geometry and stiffness softening rates. \tabularnewline
+    \hline
+    Final-stage band timing (exit to right edge) & Earlier narrow-band Case~1/2 runs terminated with coarse-tail arrest (Table~\ref{tab:app-secondary-runs}); final Cases~1, 2, 4 extended a rectangular band to the right edge ($0.514\%$, $0.084\%$, $3.707\%$ peak) & Extending the refined band before specimen exit prevents coarse-background arrest and reaches complete fracture at modest extra element cost & \textbf{Moderate--High:} direct qualitative outcome contrast, though earlier and final drivers differ. \tabularnewline
+    \hline
+    Band half-width ($w_{\mathrm{half}}=1.0$ vs.\ $1.5\,\mathrm{mm}$) & Earlier two-setting Case~3 sensitivity ($30{,}253$ vs.\ $30{,}522$ el., identical $4.3318\,\mathrm{kN}$ peak, $+1.38\%$ second-ligament peak diff.; Tables~\ref{tab:ch4-verification-matrix}, \ref{tab:app-secondary-runs}) & Weak sensitivity of primary peak and second-ligament load between the two tested band widths & \textbf{Low:} two-setting band sensitivity only; \textbf{not} a formal nested $h$-convergence proof. \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+Overall, existing evidence supports two operational rules—keeping the active crack tip well inside a finely resolved band before right-edge exit, and reducing Step-2 advance sizes during post-peak softening—while leaving quantitative sensitivity exponents (disc radius, trigger threshold, and formal $h$-convergence order) explicitly open for controlled follow-up studies (Table~\ref{tab:ch5-limitations-futurework}).
+
 \section{Limitations}
 \label{sec:Discussion-Outlook}
 
