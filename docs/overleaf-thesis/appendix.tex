@@ -63,56 +63,10 @@ Constitutive evaluation in \texttt{f42\_mixed\_uel.for} spans two verified build
   \item \textbf{Isoparametric \& outside-hull clamp details}: In Case~3, 4-node quads use natural coordinates $(\xi, \eta) \in [-1, 1]^2$ with bilinear shape functions; for nodal diagnostics $(\uvec, \damage)$, points outside a previous cell trigger a global scan minimizing $\max(0, \abs{\xi}-1, \abs{\eta}-1)$ with $(\xi, \eta)$ clamped to $[-1, 1]$ and $\damage \in [0, 1]$. Triangles use normalized barycentric coordinates $(\lambda_1, \lambda_2, \lambda_3)$. For Gauss-point $\hist$ on quad new meshes, global fallback scans previous bounding boxes within $10^{-5}\,\mathrm{mm}$ and enforces \texttt{convex\_clamp} to $[\min \hist_{\mathrm{prev}}, \max \hist_{\mathrm{prev}}]$ ($\ge 0$); triangle new meshes search a $3\times 3$ stencil of $2.5\,\mathrm{mm}$ bins and average previous GP values. Unmatched points default to $0.0$. In Cases~1, 2, and~4, no isoparametric inversion is used: nodal $\damage$ and GP $\hist$ use a $3\times 3$ spatial-bin nearest lookup (\texttt{bin\_size = 0.0500 mm}, search reach $\approx 0.05$--$0.14\,\mathrm{mm}$, unmatched fallback $0.0$), respecting the notch-flank sign partition at $y = 0.50\,\mathrm{mm}$ in Cases~1 and~2.
 \end{itemize}
 
-\section{Secondary variants, detailed Case 1 solver data, and run record}
+\section{Archived cluster run record}
 \label{app:run-inventory}
 
-\paragraph*{Run-record mapping note.} Thesis Case~4 is the seven-hole problem, corresponding to Case~5 in \citet{PandeyKumar2025} (Section~4.6) and to the repository's \texttt{case5} artifacts, which retain their original names for traceability. All PBS job IDs, compute nodes, and subroutine SHA-256 hashes are consolidated once in Table~\ref{tab:app-run-inventory} below.
-
-\begin{table}[htbp]
-  \centering
-  \captionabove{Earlier secondary benchmark runs and sensitivity variants supplemental to Table~\ref{tab:ch4-benchmark-outcomes} [to be updated with final Cases 1/2/4 and Case 3 results].}
-  \label{tab:app-secondary-runs}
-  \begingroup
-  \setlength{\tabcolsep}{3.0pt}
-  \scriptsize
-  \begin{tabular}{|p{4.3cm}|p{2.3cm}|p{1.6cm}|p{2.5cm}|p{2.6cm}|}
-    \hline
-    \textbf{Variant} & \textbf{Steps / Elems} & \textbf{Peak $\abs{\rf_2}$ (kN)} & \textbf{Term.\ $\abs{\rf_2}$ (kN) / Drop} & \textbf{Term.\ $u_2$ (mm) / Outcome} \tabularnewline
-    \hline
-    Case~1 Narrow (Local, 6-CPU) & 6 / $2{,}906 \to 9{,}047$ & $0.7970$ & $0.0110$ ($98.63\%$) & $0.00840$ / tip $(0.909, 0.497)$ \tabularnewline
-    Case~1 Narrow (Cluster) & 5 / $2{,}906 \to 8{,}553$ & $0.8247$ & $0.010084$ ($98.78\%$) & $0.00994$ / coarse tail \tabularnewline
-    Case~2 Narrow (Local, 6-CPU) & 5 / $2{,}906 \to 9{,}876$ & $0.6199$ & $0.00891$ ($98.56\%$) & $0.00940$ / tip $(0.948, 0.633)$ \tabularnewline
-    Case~2 Narrow (Cluster) & 5 / $2{,}906 \to 9{,}959$ & $0.6200$ & $0.011462$ ($98.15\%$) & $0.00916$ / coarse tail \tabularnewline
-    Case~3 Local RIKS-57 (6-CPU) & 57 / $4{,}671 \to 30{,}253$ & $4.3318$ & $0.00169$ ($99.96\%$) & $0.34561$ / tip $(65.0, 52.00)$ \tabularnewline
-    Case~3 Sens.\ $w_{\mathrm{half}}=1.5$ & 60 / $4{,}671 \to 30{,}522$ & $4.3318$ & $0.00130$ ($99.97\%$) & $0.27593$ / exploratory tail \tabularnewline
-    Case~4 Local (11 steps, reused) & 11 / $2{,}566 \to 15{,}708$ & $0.7458$ & $0.0799$ ($89.30\%$) & $0.01011$ / edge arrival \tabularnewline
-    \hline
-  \end{tabular}
-  \endgroup
-\end{table}
-
-\begin{table}[htbp]
-  \centering
-  \captionabove{Earlier detailed Case~1 1-CPU solver data supplemental to Table~\ref{tab:ch4-case1-cost} (including \texttt{.dat} estimated solver memory vs.\ \texttt{.msg} measured peak memory) [to be updated with final Cases 1/2/4 and Case 3 results].}
-  \label{tab:app-case1-detail}
-  \begingroup
-  \setlength{\tabcolsep}{3.0pt}
-  \scriptsize
-  \begin{tabular}{|p{4.0cm}|p{2.0cm}|p{2.3cm}|p{4.5cm}|}
-    \hline
-    \textbf{Metric} & \textbf{Fixed} & \textbf{Narrow Band} & \textbf{Final Band (acc.\ / incl.\ rollback)} \tabularnewline
-    \hline
-    Converged increments (\texttt{.sta}) & $550$ & $809$ & $772$ / $846$ \tabularnewline
-    Cutback attempts (\texttt{.sta}) & $8$ & $48$ & $35$ / $56$ \tabularnewline
-    Peak FLOPs / iter (\texttt{.dat}) & $4.89 \times 10^9$ & $0.96 \times 10^9$ & $0.62 \times 10^9$ (steps~0--3) $\to 1.03 \times 10^9$ (step~4) \tabularnewline
-    Est.\ in-core memory (\texttt{.dat}, MB) & $309$ & $38 \to 105$ & $38 \to 85$ (steps~0--3) $\to 116$ (step~4) \tabularnewline
-    Est.\ minimum memory (\texttt{.dat}, MB) & $67$ & $22 \to 30$ & $22 \to 28$ (steps~0--3) $\to 32$ (step~4) \tabularnewline
-    Meas.\ peak memory (\texttt{.msg}, GB) & $2.0$ & $2.0$ & $2.0$ \tabularnewline
-    Solver CPU time (\texttt{.msg}, s) & $3{,}980$ & $971$ & $882$ / $1{,}109$ \tabularnewline
-    \hline
-  \end{tabular}
-  \endgroup
-\end{table}
+\paragraph*{Run-record mapping note.} Thesis Case~4 is the seven-hole problem, corresponding to Case~5 in \citet{PandeyKumar2025} (Section~4.6) and to the repository's \texttt{case5} artifacts, which retain their original names for traceability. Superseded detailed solver-data tables from earlier development stages have been removed; Table~\ref{tab:app-run-inventory} below retains the archived cluster job IDs, compute nodes, and subroutine SHA-256 hashes in one place only.
 
 \begin{table}[htbp]
   \centering
