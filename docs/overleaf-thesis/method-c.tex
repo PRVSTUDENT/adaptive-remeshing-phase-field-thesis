@@ -17,8 +17,8 @@ In summary, this chapter contributes three scoped findings:
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_ch4_workflow_flowchart.pdf}
-  \caption[Current incremental adaptive remeshing algorithm and rollback flowchart]{Current incremental adaptive remeshing algorithm (driver \texttt{v2.3.0}): initial tip disc / hole annuli, causal state extraction, path-ahead and multi-hotspot refinement, nonmatching state transfer, Step-1 fixed-displacement re-equilibration, all acceptance and continuity checks (force jump, $0/0$ healing, active-tip $h/\lzero \le 0.5$, holes untouched, snap exception), and the rollback halving loop ($\Delta u_2/2, /4, /8$).}
+  \includegraphics[width=0.86\textwidth]{figures/fig_ch4_workflow_flowchart.pdf}
+  \caption[Current incremental adaptive remeshing algorithm and rollback flowchart]{Vertical top-to-bottom flowchart of the current incremental adaptive remeshing algorithm (driver \texttt{v2.3.0}): zero crossing paths, all convergence and continuity criteria consolidated in Box~10, and the rollback halving loop ($\Delta u_2/2 \to /4 \to /8$) isolated on the right side only.}
   \label{fig:ch4-workflow}
 \end{figure}
 
@@ -263,26 +263,71 @@ Table~\ref{tab:ch4-benchmark-outcomes} and Figure~\ref{fig:ch4-cases124-rf} pres
 \subsection{Worked walkthrough: Case 2 (plate with crack and hole)}
 \label{sec:MethodC-Case2Story}
 
-Figure~\ref{fig:ch4-case2-story} traces the complete incremental adaptive lifecycle on Case~2 (plate with crack and hole) with horizontally aligned, identical $[0,1]\times[0,1]\,\mathrm{mm}$ axes for mesh-only (top) and damage-only (bottom) panels:
-\begin{enumerate}
-  \item \textbf{Initial mesh with tip disc and hole annulus (Step~1, $5{,}613$ el.):} Starting from the coarse background mesh with a $4\lzero$ notch-tip disc ($h \le \lzero/2 = 0.00375\,\mathrm{mm}$) and a thin annulus around the hole, the first remeshing transfer triggers when $\max\damage \ge 0.30$.
-  \item \textbf{Adaptive steps, transfer, and re-equilibration (Steps~10 and~18):} As damage propagates along a curved path toward the hole (Step~10: $7{,}836$ el., $u_2 = 0.0059\,\mathrm{mm}$, $75.3\%$ peak), arrests at the hole rim, and re-nucleates on the distal right rim (Step~18: $8{,}614$ el., $u_2 = 0.0071\,\mathrm{mm}$, $87.6\%$ peak), each step remeshes locally with path-ahead and multi-hotspot refinement, maps $(\damage, \bar{\damage}, \hist)$ via \texttt{*INITIAL CONDITIONS, TYPE=SOLUTION} (without writing $\uvec$), and restores static equilibrium at fixed $u_2^{\mathrm{hold}}$ in Step~1.
-  \item \textbf{Convergence and continuity checks:} Every step checks force jump ($\abs{\Delta\abs{\rf_2}} \le 5\%$ at $u_2^{\mathrm{hold}}$), energy continuity, $0/0$ $\damage$/$\hist$ healing, active-tip resolution ($h/\lzero \le 0.5$), and intact hole geometry. All $23$ accepted steps passed with $0/0$ healing and untouched hole rims (Steps~22 and~23 were accepted under disclosed snap exceptions at $-7.16\%$ and $-12.71\%$).
-  \item \textbf{Failed-convergence and rollback example (Step~16, earlier branch):} During an earlier Case~2 branch, Step~16 (\texttt{cycle16\_att01\_h0\_r9}, $\Delta u_2 = 1.5{\times}10^{-4}\,\mathrm{mm}$) exited with nonlinear non-convergence. The driver rolled back cleanly to the last accepted checkpoint (Step~15) and retried three consecutive halved advances—$\frac{1}{2}$ ($7.5{\times}10^{-5}\,\mathrm{mm}$), $\frac{1}{4}$ ($3.75{\times}10^{-5}\,\mathrm{mm}$), and $\frac{1}{8}$ ($1.875{\times}10^{-5}\,\mathrm{mm}$)—all exiting non-zero in $\approx 228\,\mathrm{s}$ each. Similarly, in the final branch, Step~22 succeeded using a halved advance ($h=1$, $1.5{\times}10^{-4}\,\mathrm{mm}$), whereas Step~24's four halving attempts solved cleanly onto the $k_{\mathrm{res}}=10^{-7}$ residual stiffness floor ($0.00517\%$--$0.00527\%$ peak) where linear reloading violated the falling-force snap guard.
-  \item \textbf{Complete fracture (Step~23, $12{,}848$ el.):} The final accepted state traverses the right ligament completely, reaching $\abs{\rf_2} = 0.000457\,\mathrm{kN}$ ($0.084\%$ of peak) at $u_2 = 0.0079\,\mathrm{mm}$.
-\end{enumerate}
+This subsection traces the incremental adaptive procedure step by step on Case~2 (plate with crack and hole, $1.0\times 1.0\,\mathrm{mm}$, notch $a_0=0.50\,\mathrm{mm}$ at $y=0.50\,\mathrm{mm}$, hole center $(0.65,0.65)\,\mathrm{mm}$, $R=0.10\,\mathrm{mm}$, $\lzero=0.0075\,\mathrm{mm}$), interleaving each stage with its own aligned separate mesh-only (left) and damage-only (right) panels on identical $[0,1]\times[0,1]\,\mathrm{mm}$ axes.
 
-\begin{figure}[htbp]
+\paragraph{Steps 1--7 on the initial trigger (Step~1).}
+The calculation starts from a coarse background mesh ($5{,}468$ elements) seeded only with a notch-tip disc ($R = 4\lzero = 0.030\,\mathrm{mm}$, $h \le \lzero/2 = 0.00375\,\mathrm{mm}$) and a thin annulus around the hole (no future crack path is pre-refined). After solving the initial load step (Step~0, $u_2 = 0.00427\,\mathrm{mm}$, $\abs{\rf_2} = 0.4634\,\mathrm{kN}$), the driver extracts $\damage$, $\hist$, and the leading crack tip $\boldsymbol{x}_{\mathrm{tip}}=(0.500,0.500)\,\mathrm{mm}$ and finds $d_{\max} = 0.3004 \ge d_{\mathrm{trig}} = 0.30$, triggering remeshing. Step~1 generates a conforming $5{,}613$-element mesh, transfers $(\damage,\bar{\damage},\hist)$ without writing $\uvec$, restores equilibrium at fixed $u_2^{\mathrm{hold}} = 0.00427\,\mathrm{mm}$, and advances by $\Delta u_2 = 0.00030\,\mathrm{mm}$ to $u_2 = 0.00457\,\mathrm{mm}$ ($\abs{\rf_2} = 0.4925\,\mathrm{kN}$, $90.85\%$ of peak, $d_{\max} = 0.3712$). Every continuity check passes: force jump $\Delta\abs{\rf_2} = -0.047\%$ ($\le 5\%$), elastic energy jump $\Delta E_{\mathrm{el}} = -0.039\%$, fracture energy shift $\Delta E_{\mathrm{frac}} = +1.41\%$, $0/0$ $\damage$/$\hist$ healing violations, and hole rim untouched (Figure~\ref{fig:ch4-c2-s01}).
+
+\begin{figure}[!ht]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_ch4_case2_story.pdf}
-  \caption[Case~2 incremental adaptive progression (aligned mesh and damage)]{Case~2 (plate with crack and hole) incremental adaptive progression with horizontally aligned identical axes: mesh-only (top) and element damage-only (bottom) panels at Step~1 ($5{,}613$ el., tip disc + hole annulus), Step~10 ($7{,}836$ el., curved growth), Step~18 ($8{,}614$ el., hole arrest + distal nucleation), and Step~23 ($12{,}848$ el., $0.084\%$ peak, complete fracture).}
-  \label{fig:ch4-case2-story}
+  \includegraphics[width=0.96\textwidth]{figures/fig_ch4_c2_s01_md.pdf}
+  \caption[Case~2 incremental Step~1: tip disc and hole annulus]{Case~2 Step~1 ($5{,}613$ elements, $u_2=0.00457\,\mathrm{mm}$, $\abs{\rf_2}=0.4925\,\mathrm{kN}$): separate mesh-only panel (left, highlighting the $4\lzero$ tip disc and thin hole annulus) and element damage-only panel (right, $d_{\max}=0.371$).}
+  \label{fig:ch4-c2-s01}
 \end{figure}
 
-\subsection{Mesh and damage evolution (Cases 1, 2, and 4)}
+\paragraph{Curved crack growth toward the hole (Step~10).}
+Repeating the exact solve $\to$ extract $\to$ remesh $\to$ transfer $\to$ fixed-displacement re-equilibration $\to$ check loop carries the crack smoothly past peak load ($0.5421\,\mathrm{kN}$ at Step~5, $u_2=0.00517\,\mathrm{mm}$) along a curved trajectory toward the off-axis hole. By Step~10 (Figure~\ref{fig:ch4-c2-s10}), the mesh has grown locally to $7{,}836$ elements, reaching $u_2 = 0.00592\,\mathrm{mm}$ and $\abs{\rf_2} = 0.4083\,\mathrm{kN}$ ($75.31\%$ of peak) with the primary tip at $(0.5950, 0.5665)\,\mathrm{mm}$ touching the hole rim. All checks pass: $\Delta\abs{\rf_2} = -1.39\%$, $\Delta E_{\mathrm{el}} = -1.35\%$, $\Delta E_{\mathrm{frac}} = +3.81\%$, $0/0$ healing, and hole rim untouched.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig_ch4_c2_s10_md.pdf}
+  \caption[Case~2 incremental Step~10: curved crack growth to hole]{Case~2 Step~10 ($7{,}836$ elements, $u_2=0.00592\,\mathrm{mm}$, $\abs{\rf_2}=0.4083\,\mathrm{kN}$, $75.3\%$ peak): curved primary crack reaches the hole rim with local refinement strictly along the active path.}
+  \label{fig:ch4-c2-s10}
+\end{figure}
+
+\paragraph{Hole arrest and distal re-nucleation (Step~18).}
+After arresting at the hole, the specimen reloads elastically while stress concentrates on the opposite (right) rim. The multi-hotspot refinement scan automatically adds elements around the emerging distal zone without any hardcoded future crack coordinates. By Step~18 (Figure~\ref{fig:ch4-c2-s18}), the mesh contains $8{,}614$ elements at $u_2 = 0.00712\,\mathrm{mm}$ ($\abs{\rf_2} = 0.4747\,\mathrm{kN}$, $87.58\%$ of peak), with $\Delta\abs{\rf_2} = -0.046\%$, $\Delta E_{\mathrm{el}} = -0.046\%$, $\Delta E_{\mathrm{frac}} = +0.11\%$, $0/0$ healing, and untouched hole boundaries.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig_ch4_c2_s18_md.pdf}
+  \caption[Case~2 incremental Step~18: hole arrest and distal nucleation]{Case~2 Step~18 ($8{,}614$ elements, $u_2=0.00712\,\mathrm{mm}$, $\abs{\rf_2}=0.4747\,\mathrm{kN}$, $87.6\%$ peak): primary crack arrested at hole while distal right-ligament damage nucleates and attracts local refinement.}
+  \label{fig:ch4-c2-s18}
+\end{figure}
+
+\paragraph{Why rollback and load-step halving are used --- and a concrete failed step (Step~16).}
+In plain terms, when a crack softens rapidly, asking the nonlinear equilibrium solver to jump across too large a displacement increment in one step can cause the Newton iterations to diverge or exhaust their internal cutbacks. Rather than aborting and losing hours of accepted work, the driver saves a checkpoint after every accepted step, \textbf{rolls back} to that last valid equilibrium state, and tries a smaller displacement advance---first one-half ($\Delta u_2/2$), then one-quarter ($\Delta u_2/4$), and finally one-eighth ($\Delta u_2/8$). Smaller steps make the stiffness change gentler and often allow the solver to cross a steep softening transition cleanly: on the final Case~2 branch, for example, Step~22 passed using a halved step ($\Delta u_2 = 1.5{\times}10^{-4}\,\mathrm{mm}$).
+
+However, shrinking the load advance cannot cure every failure. On an earlier Case~2 branch, \textbf{Step~16} (Figure~\ref{fig:ch4-c2-s16}) followed accepted Step~15 ($9{,}347$ elements, $u_2 = 0.00772\,\mathrm{mm}$, $\abs{\rf_2} = 0.3102\,\mathrm{kN} = 57.0\%$ of peak, $\Delta\abs{\rf_2} = -6.80\%$, $0/0$ healing). Step~16 remeshed to $12{,}007$ elements ($6{,}597$ quads, $5{,}410$ triangles, $0$ hanging ties, minimum quad Jacobian $1.32{\times}10^{-7}$) and attempted $\Delta u_2 = 1.5{\times}10^{-4}\,\mathrm{mm}$, failing with non-zero solver exit (\texttt{NONZERO\_EXIT}, nonlinear non-convergence) after $228.3\,\mathrm{s}$. The driver rolled back cleanly to Step~15 and retried one-half ($7.5{\times}10^{-5}\,\mathrm{mm}$, $226.8\,\mathrm{s}$), one-quarter ($3.75{\times}10^{-5}\,\mathrm{mm}$, $229.1\,\mathrm{s}$), and one-eighth ($1.875{\times}10^{-5}\,\mathrm{mm}$, $228.9\,\mathrm{s}$). All three retries exited non-zero because the difficulty lay in the transferred Step-1 state and steep distorted triangle band ahead of the hole rather than in the Step-2 step size alone, halting that branch cleanly for intervention.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig_ch4_c2_s16_fail_md.pdf}
+  \caption[Case~2 earlier-branch Step~16 failed attempt]{Earlier Case~2 branch, failed Step~16 ($12{,}007$ elements: $6{,}597$ quads, $5{,}410$ triangles, rolled back to Step~15): non-convergence persisted across full, $\frac{1}{2}$, $\frac{1}{4}$, and $\frac{1}{8}$ load advances ($\approx 228\,\mathrm{s}$ each), illustrating the limit of Step-2 halving when the bottleneck resides in the transferred state or local mesh.}
+  \label{fig:ch4-c2-s16}
+\end{figure}
+
+\paragraph{Complete fracture (Step~23) and load--displacement comparison.}
+On the final accepted Case~2 branch, Step~23 (Figure~\ref{fig:ch4-c2-s23}) extends the fine mesh across the entire right ligament ($12{,}848$ elements, $u_2 = 0.00787\,\mathrm{mm}$), dropping the reaction force to $\abs{\rf_2} = 0.000457\,\mathrm{kN}$ ($0.084\%$ of peak; complete fracture). Step~23 was accepted under the disclosed snap-exception rule ($\Delta\abs{\rf_2} = -12.71\%$, $\Delta E_{\mathrm{el}} = -13.51\%$, $\Delta E_{\mathrm{frac}} = +7.70\%$, $0/0$ healing, holes untouched). Figure~\ref{fig:ch4-c2-rfu} compares the complete unsmoothed Case~2 curve ($335$ points: $312$ initial increments plus Steps~1--23) directly against our $50{,}024$-element highly refined fixed-mesh simulation on a normal aspect ratio tightly fitted to the data range: peak force differs by only $-0.5\%$ ($0.5421$ vs.\ $0.5447\,\mathrm{kN}$), and both real snap drops (Step~22 $-7.2\%$, Step~23 $-12.7\%$) are labelled explicitly.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig_ch4_c2_s23_md.pdf}
+  \caption[Case~2 incremental Step~23: complete fracture]{Case~2 Step~23 ($12{,}848$ elements, $u_2=0.00787\,\mathrm{mm}$, $\abs{\rf_2}=0.000457\,\mathrm{kN}$, $0.084\%$ peak): right ligament completely fractured with local refinement confined strictly to the crack path and hole rim.}
+  \label{fig:ch4-c2-s23}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/fig_ch4_c2_rf_u.pdf}
+  \caption[Case~2 incremental vs.\ fixed-mesh RF--u response]{Case~2 full increment-level $\abs{\rf_2}$--$u_2$ curve (unsmoothed, normal aspect, axes fitted to data range): incremental adaptive remeshing ($12{,}848$ elements, $-0.5\%$ peak diff., labelled real snap drops at Steps~22 and~23) versus our $50{,}024$-element highly refined fixed-mesh simulation ($^{\ast}$watchdog-truncated at $0.431\%$ peak after complete fracture).}
+  \label{fig:ch4-c2-rfu}
+\end{figure}
+
+\subsection{Mesh and damage evolution (Cases 1 and 4; Case 2 above)}
 \label{sec:MethodC-MeshDamage}
 
-Figures~\ref{fig:ch4-final-case1-md}, \ref{fig:ch4-final-case2-md}, and~\ref{fig:ch4-final-case4-md} show separate mesh-only (top row) and element damage-only (bottom row) panels at the initial, intermediate, and final complete-fracture remeshing steps for Cases~1, 2, and~4, rendered directly from the committed run snapshots without overlaying mesh edges onto damage contours.
+Figures~\ref{fig:ch4-final-case1-md} and~\ref{fig:ch4-final-case4-md} show separate mesh-only (top row) and element damage-only (bottom row) panels at representative and final complete-fracture remeshing steps for Cases~1 and~4 (the full step-by-step interleaved Case~2 sequence is presented in Subsection~\ref{sec:MethodC-Case2Story}, Figures~\ref{fig:ch4-c2-s01}--\ref{fig:ch4-c2-s23}), rendered directly from the committed run snapshots without overlaying mesh edges onto damage contours.
 
 \begin{figure}[htbp]
   \centering
@@ -298,13 +343,6 @@ To verify asymptotic tail agreement against the fixed-mesh endpoint ($0.001960\,
   \includegraphics[width=0.92\textwidth]{figures/fig_ch4_case1_tail_c40_mesh_damage.pdf}
   \caption[Case~1 optional deep-tail extension at Step~40 (mesh and damage)]{Case~1 optional deep-tail extension at Step~40: separate mesh-only (left) and element damage-only (right) panels ($16{,}357$ elements, $u_2 = 0.00835\,\mathrm{mm}$, $\abs{\rf_2} = 0.001920\,\mathrm{kN} = 0.255\%$ of peak, matching the fixed-mesh terminal value $0.247\%$ peak).}
   \label{fig:ch4-case1-tail-md}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{figures/fig_ch4_final_case2_mesh_damage.pdf}
-  \caption{Case~2 (edge notch with off-axis hole): separate mesh-only (top) and element damage-only (bottom) panels at Step~1 ($5{,}613$ elements, $u_2 = 0.0046\,\mathrm{mm}$, $\abs{\rf_2} = 90.85\%$ of peak), Step~12 ($7{,}868$ elements, $u_2 = 0.0062\,\mathrm{mm}$, $78.52\%$ of peak, crack arrested at hole), and final Step~23 ($12{,}848$ elements, $u_2 = 0.0079\,\mathrm{mm}$, $0.084\%$ of peak; complete fracture).}
-  \label{fig:ch4-final-case2-md}
 \end{figure}
 
 \begin{figure}[htbp]

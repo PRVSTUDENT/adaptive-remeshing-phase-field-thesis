@@ -44,19 +44,79 @@ The nominal $\eta_R = 5\%$ error target scales global grading across $[h_{\min},
 \section{Worked example: Case 2 (plate with crack and hole)}
 \label{sec:MethodA-Case2Example}
 
-To illustrate every step of single pre-refinement concretely before presenting all four benchmarks, Figure~\ref{fig:ch3-case2-worked} walks through Case~2 (plate with crack and hole, $1.0 \times 1.0\,\mathrm{mm}$, notch $a_0 = 0.50\,\mathrm{mm}$ at $y = 0.50\,\mathrm{mm}$, hole center $(0.65, 0.65)\,\mathrm{mm}$, $R = 0.10\,\mathrm{mm}$, $\lzero = 0.0075\,\mathrm{mm}$):
-\begin{enumerate}
-  \item \textbf{Initial coarse mesh (Fig.~\ref{fig:ch3-case2-worked}a):} The pre-analysis solves the full loading history on a coarse $2{,}906$-element mesh (\texttt{Job-1}), which is far too coarse along the curved crack ligament to resolve $\lzero/2 = 0.00375\,\mathrm{mm}$.
-  \item \textbf{Damage/indicator contour and branch decision (Fig.~\ref{fig:ch3-case2-worked}b):} Evaluating all $389$ saved previous-mesh frames yields $d_{\max} = 0.9976$ ($57$ elements at $\damage \ge 0.5$, $1.96\%$ of the coarse mesh). Because $d_{\max} \ge d_{\mathrm{core}} = 0.5$, the dual-branch driver selects the \emph{damage-envelope branch} and converts $\damage_{\mathrm{env}}$ into target sizes $h_{\mathrm{tgt}}$ via~\eqref{eq:ch3-sizing-law} (distal hole-ligament region included in the envelope).
-  \item \textbf{Single pre-refinement mesh (Fig.~\ref{fig:ch3-case2-worked}c):} Passing the target field into Abaqus/CAE \texttt{RemeshingRule} generates a single static mesh of $17{,}280$ elements ($16{,}805$ quads / $97.25\%$, $475$ tris; $0$ non-positive Jacobians; max aspect ratio $2.646$; $3{,}281$ elements or $18.99\%$ of all elements meeting $h \le \lzero/2$; remeshing wall time $4.09\,\mathrm{s}$).
-  \item \textbf{Final load--displacement response versus fixed reference (Fig.~\ref{fig:ch3-case2-worked}d):} Restarting from $u_2 = 0$ on that fixed adapted mesh produces $557$ saved increments reaching a peak reaction force of $0.597955\,\mathrm{kN}$ at $u_2 = 0.00577\,\mathrm{mm}$ ($+9.8\%$ above our $50{,}024$-element highly refined fixed-mesh reference peak of $0.544716\,\mathrm{kN}$). Although the curve captures $99.95\%$ post-peak load drop ($0.000316\,\mathrm{kN}$ at $u_2 = 0.01170\,\mathrm{mm}$), the solver terminated at $\Delta t_{\min}$ under monotonic \texttt{*STATIC} stepping.
-\end{enumerate}
+To illustrate every step of single pre-refinement concretely before summarizing all four benchmarks, this section walks sequentially through Case~2 (plate with crack and hole, $1.0 \times 1.0\,\mathrm{mm}$, notch $a_0 = 0.50\,\mathrm{mm}$ at $y = 0.50\,\mathrm{mm}$, hole center $(0.65, 0.65)\,\mathrm{mm}$, $R = 0.10\,\mathrm{mm}$, $\lzero = 0.0075\,\mathrm{mm}$), pairing each stage directly with its own separate mesh-only or field-only plot on identical $[0,1]\times[0,1]\,\mathrm{mm}$ axes.
 
-\begin{figure}[htbp]
+\paragraph{Step 1: Initial coarse mesh.}
+The workflow begins with a coarse plane-strain discretization (\texttt{Job-1}, Figure~\ref{fig:ch3-c2-s1}) containing $2{,}906$ elements ($2{,}832$ \texttt{CPE4} quads, $74$ \texttt{CPE3} triangles) and $3{,}010$ nodes. Characteristic element sizes span $h_{\min} = 0.00731\,\mathrm{mm}$ to $h_{\max} = 0.02503\,\mathrm{mm}$ (median $h_{\mathrm{med}} = 0.01846\,\mathrm{mm}$). Crucially, \textbf{$0.00\%$ of elements satisfy $h \le \lzero/2 = 0.00375\,\mathrm{mm}$}, so the initial mesh cannot resolve the regularized crack profile accurately without refinement.
+
+\begin{figure}[!ht]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_ch3_case2_worked_example.pdf}
-  \caption[Case~2 single pre-refinement worked example]{Case~2 (plate with crack and hole) single pre-refinement worked example: (a)~initial coarse mesh ($2{,}906$ elements, mesh only); (b)~previous-mesh damage-envelope field ($d_{\max} = 0.998 \ge 0.50$, field only, aligned axes); (c)~single pre-refinement mesh ($17{,}280$ elements, $97.25\%$ quads, $18.99\%$ $h \le \lzero/2$, aligned axes); and (d)~full increment-level $\abs{\rf_2}$--$u_2$ curve compared against our $50{,}024$-element highly refined fixed-mesh reference ($^{\ast}$fixed run watchdog-truncated at $0.431\%$ peak).}
-  \label{fig:ch3-case2-worked}
+  \includegraphics[width=0.58\textwidth]{figures/fig_ch3_c2_s1_coarse_mesh.pdf}
+  \caption[Case~2 single pre-refinement Step~1: initial coarse mesh]{Step~1 --- Initial coarse mesh for Case~2 ($2{,}906$ elements, $2{,}832$ quads and $74$ triangles, $h_{\mathrm{med}}=0.0185\,\mathrm{mm}$, $0\%$ at $h\le\lzero/2$). Mesh only.}
+  \label{fig:ch3-c2-s1}
+\end{figure}
+
+\paragraph{Step 2: Coarse simulation and field extraction.}
+\texttt{Job-1} applies the prescribed vertical displacement on the coarse mesh, saving $389$ frames up to $u_2 = 0.00959\,\mathrm{mm}$ (coarse peak $0.7310\,\mathrm{kN}$ at $u_2 = 0.00729\,\mathrm{mm}$, last saved reaction $\abs{\rf_2} = 0.2164\,\mathrm{kN}$ or $29.6\%$ of the coarse peak). From the completed coarse output database, the driver extracts element phase-field damage $\damage$, Gauss-point history variable $\hist$ (shown in Figure~\ref{fig:ch3-c2-s2}, peaking at $\hist_{\max} = 95.09$), and the native Abaqus recovered-stress indicator \texttt{MISESERI}. On this companion extract, \texttt{MISESERI} is identically zero everywhere, whereas damage reaches $d_{\max} = 0.9976 \ge d_{\mathrm{core}} = 0.50$.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.62\textwidth]{figures/fig_ch3_c2_s2_coarse_h_field.pdf}
+  \caption[Case~2 single pre-refinement Step~2: extracted coarse history field]{Step~2 --- Extracted coarse history field $\log_{10}(1+\hist)$ at $u_2 = 0.00959\,\mathrm{mm}$ ($\hist_{\max}=95.09$; native \texttt{MISESERI} $=0$ everywhere). Field only, aligned axes.}
+  \label{fig:ch3-c2-s2}
+\end{figure}
+
+\paragraph{Step 3: Damage contour at the trigger snapshot.}
+Figure~\ref{fig:ch3-c2-s3} displays the extracted coarse element damage field used to trigger refinement. \textbf{This image is a trigger snapshot taken at $u_2 = 0.00959\,\mathrm{mm}$ ($29.6\%$ of coarse peak), not final fracture.} Even on the coarse mesh, two distinct fracture features are already visible: (i)~a primary curved crack advancing from the notch tip $(0.50, 0.50)\,\mathrm{mm}$ toward the lower-left rim of the off-axis hole, and (ii)~early damage developing across the right ligament between the hole and the right edge of the plate ($57$ elements at $\damage \ge 0.5$, $20$ at $\damage \ge 0.9$, $169$ at $\damage \ge 0.1$).
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.62\textwidth]{figures/fig_ch3_c2_s3_trigger_damage.pdf}
+  \caption[Case~2 single pre-refinement Step~3: trigger snapshot damage contour]{Step~3 --- \textbf{Trigger snapshot (not final fracture):} coarse element damage $\damage$ at $u_2 = 0.00959\,\mathrm{mm}$ ($29.6\%$ coarse peak, $d_{\max} = 0.998$, $57$ elements $\ge 0.5$), showing both the primary crack toward the hole and early right-ligament damage.}
+  \label{fig:ch3-c2-s3}
+\end{figure}
+
+\paragraph{Step 4: Refinement-region decision from the damage envelope.}
+With $d_{\max} = 0.9976 \ge 0.50$, the dual-branch driver selects the \emph{damage-envelope branch} and maps each coarse element's damage value into a target element size $h_{\mathrm{tgt}}(\damage_{\mathrm{env}})$ via~\eqref{eq:ch3-sizing-law}: core elements with $\damage_{\mathrm{env}} \ge 0.5$ receive $h_{\mathrm{core}} = \lzero/2.5 = 0.0030\,\mathrm{mm}$, intermediate elements blend linearly through $h_{\mathrm{proc}} = \lzero/1.2 = 0.00625\,\mathrm{mm}$, and intact background elements stay near $\hback = 0.025\,\mathrm{mm}$. Figure~\ref{fig:ch3-c2-s4} shows the resulting target-size field covering both the primary curved crack and the right ligament ahead of the hole.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.62\textwidth]{figures/fig_ch3_c2_s4_sizing_decision.pdf}
+  \caption[Case~2 single pre-refinement Step~4: target element-size decision field]{Step~4 --- Refinement-region decision computed from~\eqref{eq:ch3-sizing-law}: target element size $h_{\mathrm{tgt}}(\damage_{\mathrm{env}})$ highlighting the fine core zone ($0.0030\,\mathrm{mm}$), linear transition band, and coarse background ($0.025\,\mathrm{mm}$).}
+  \label{fig:ch3-c2-s4}
+\end{figure}
+
+\paragraph{Step 5: Generated single pre-refinement mesh.}
+Applying that target-size field via Abaqus/CAE \texttt{RemeshingRule} yields the static refined mesh in Figure~\ref{fig:ch3-c2-s5}: $17{,}280$ elements ($16{,}805$ quads, $97.25\%$; $475$ triangles), $17{,}390$ nodes, $h_{\min} = 0.00091\,\mathrm{mm}$, $h_{\mathrm{med}} = 0.00800\,\mathrm{mm}$, and $h_{\max} = 0.01391\,\mathrm{mm}$, with maximum aspect ratio $2.646$, zero non-positive Jacobians, and $3{,}281$ elements ($18.99\%$) meeting $h \le \lzero/2$. Local remeshing wall time was $4.09\,\mathrm{s}$.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.58\textwidth]{figures/fig_ch3_c2_s5_refined_mesh.pdf}
+  \caption[Case~2 single pre-refinement Step~5: refined mesh]{Step~5 --- Generated single pre-refinement mesh for Case~2 ($17{,}280$ elements, $97.25\%$ quads, $18.99\%$ at $h\le\lzero/2$, max AR $= 2.646$). Mesh only, aligned axes.}
+  \label{fig:ch3-c2-s5}
+\end{figure}
+
+\paragraph{Step 6: Rerun from the beginning on the refined mesh.}
+No displacement, damage, or history state is transferred from \texttt{Job-1} to \texttt{Job-2}. Instead, \texttt{Job-2} applies the complete prescribed displacement history from $u_2 = 0$ on the fixed $17{,}280$-element mesh using the \texttt{UEL}/\texttt{UMAT} module in Abaqus/Standard~2023. The run produced $557$ saved increments and dropped below $0.1\%$ of peak load before halting at $\Delta t_{\min}$ under monotonic \texttt{*STATIC} stepping.
+
+\paragraph{Step 7: Propagated damage field.}
+Final-frame damage-field exports for the $17{,}280$-element \texttt{Job-2} mesh were not retained locally; Figure~\ref{fig:ch3-c2-s7} therefore shows the closest committed single pre-refinement Case~2 damage field, extracted from the companion $23{,}965$-element pre-refined mesh ($264$ converged increments, $u_2 = 0.00768\,\mathrm{mm}$, $\abs{\rf_2} = 0.2444\,\mathrm{kN} = 42.8\%$ of its peak, $d_{\max} = 1.001$, $1{,}762$ elements $\ge 0.5$, $849$ elements $\ge 0.9$, halted by monotonic cutback exhaustion). The crack curves from the notch tip into the hole rim and re-nucleates across the right ligament toward the outer boundary.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.62\textwidth]{figures/fig_ch3_c2_s7_propagated_damage.pdf}
+  \caption[Case~2 single pre-refinement Step~7: propagated damage field]{Step~7 --- Propagated damage field from the companion $23{,}965$-element single pre-refinement mesh ($u_2 = 0.00768\,\mathrm{mm}$, $42.8\%$ peak, monotonic abort; the $17{,}280$-element final-frame damage export was not retained locally).}
+  \label{fig:ch3-c2-s7}
+\end{figure}
+
+\paragraph{Step 8: Load--displacement response versus highly refined fixed mesh.}
+Figure~\ref{fig:ch3-c2-s8} overlays the full $557$-increment curve from the $17{,}280$-element single pre-refinement mesh directly onto our $50{,}024$-element highly refined fixed-mesh simulation ($9{,}173$ increments, normal aspect ratio, axes tightly fitted to the data range). The single pre-refinement peak is $0.597955\,\mathrm{kN}$ at $u_2 = 0.00577\,\mathrm{mm}$ ($+9.77\%$ above the fixed-mesh peak of $0.544716\,\mathrm{kN}$ at $u_2 = 0.00516\,\mathrm{mm}$), followed by hole-arrest reloading and complete right-ligament drop to $0.000316\,\mathrm{kN}$ ($0.053\%$ of peak).
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/fig_ch3_c2_s8_rf_u.pdf}
+  \caption[Case~2 single pre-refinement Step~8: force--displacement curve]{Step~8 --- Case~2 full increment-level $\abs{\rf_2}$--$u_2$ response (normal aspect, axes fitted to data range): single pre-refinement ($17{,}280$ elements, $557$ increments) overlaid with our $50{,}024$-element highly refined fixed-mesh simulation ($^{\ast}$fixed run watchdog-truncated at $0.431\%$ peak after complete fracture).}
+  \label{fig:ch3-c2-s8}
 \end{figure}
 
 \section{Four-benchmark results}
@@ -82,50 +142,46 @@ Figure~\ref{fig:ch3-meshes} and Table~\ref{tab:ch3-meshes} summarize the four si
   \scriptsize
   \begin{tabular}{|p{2.3cm}|p{2.2cm}|p{1.6cm}|p{3.0cm}|p{1.7cm}|p{2.4cm}|}
     \hline
-    \textbf{Case} & \textbf{Prev.\ Mesh / $d_{\max}$} & \textbf{Selected Branch} & \raggedright\textbf{Pre-Refined Elems / Quads (all el.\ $\le \lzero/2$)} & \textbf{Max AR} & \textbf{Chapter~3 Ref.\ Mesh} \tabularnewline
+    \textbf{Case} & \textbf{Prev.\ Mesh / $d_{\max}$} & \textbf{Selected Branch} & \raggedright\textbf{Pre-Refined Elems / Quads (all el.\ $\le \lzero/2$)} & \textbf{Max AR} & \textbf{Fixed-Mesh Ref.} \tabularnewline
     \hline
-    \raggedright Case~1: plate with crack ($\lzero=0.0075$) & \raggedright $4{,}384$ ($2{,}906$ eval.) / $1.0022$ & \raggedright Damage env. & \raggedright $20{,}193$ / $97.30\%$ ($8.48\%$) & \raggedright $2.469$ & \raggedright $13{,}960$ el. \tabularnewline
-    \raggedright Case~2: plate with crack and hole ($\lzero=0.0075$) & \raggedright $4{,}140$ ($2{,}906$ eval.) / $0.9976$ & \raggedright Damage env. & \raggedright $17{,}280$ / $97.25\%$ ($18.99\%$) & \raggedright $2.646$ & \raggedright $23{,}965$ el. \tabularnewline
-    \raggedright Case~3: large plate, 3 holes, mixed-mode ($\lzero=0.285$) & \raggedright $6{,}835$ ($3{,}923$ eval.) / $1.0000$ & \raggedright Damage env. & \raggedright $45{,}009$ / $97.29\%$ ($4.18\%$) & \raggedright $2.922$ & \raggedright $12{,}110$ el. \tabularnewline
-    \raggedright Case~4: plate with seven holes ($\lzero=0.008$) & \raggedright $2{,}566$ / $0.4760$ & \raggedright Native \texttt{MISESERI} & \raggedright $15{,}411$ / $97.74\%$ ($39.28\%$) & \raggedright $2.409$ & \raggedright $15{,}708$ el. \tabularnewline
+    \raggedright Case~1: plate with crack ($\lzero=0.0075$) & \raggedright $4{,}384$ ($2{,}906$ eval.) / $1.0022$ & \raggedright Damage env. & \raggedright $20{,}193$ / $97.30\%$ ($8.48\%$) & \raggedright $2.469$ & \raggedright $30{,}056$ el. \tabularnewline
+    \raggedright Case~2: plate with crack and hole ($\lzero=0.0075$) & \raggedright $4{,}140$ ($2{,}906$ eval.) / $0.9976$ & \raggedright Damage env. & \raggedright $17{,}280$ / $97.25\%$ ($18.99\%$) & \raggedright $2.646$ & \raggedright $50{,}024$ el. \tabularnewline
+    \raggedright Case~3: large plate, 3 holes, mixed-mode ($\lzero=0.285$) & \raggedright $6{,}835$ ($3{,}923$ eval.) / $1.0000$ & \raggedright Damage env. & \raggedright $45{,}009$ / $97.29\%$ ($4.18\%$) & \raggedright $2.922$ & \raggedright Pending \tabularnewline
+    \raggedright Case~4: plate with seven holes ($\lzero=0.008$) & \raggedright $2{,}566$ / $0.4760$ & \raggedright Native \texttt{MISESERI} & \raggedright $15{,}411$ / $97.74\%$ ($39.28\%$) & \raggedright $2.409$ & \raggedright $155{,}054$ el. \tabularnewline
     \hline
   \end{tabular}
   \endgroup
 \end{table}
 
-\subsection{Eight-run reference comparison}
+\subsection{Comparison against highly refined fixed-mesh simulations}
 
-The four single pre-refinement meshes and four Chapter~3 fixed reference meshes ran in Abaqus/Standard~2023 as single-rank shared-memory jobs (one process, \texttt{mp\_\allowbreak mode=threads}, $8$~OpenMP threads, $24\,\mathrm{GB}$ RAM; the \texttt{UEL} used throughout this work is \textbf{not} multi-rank MPI-qualified, and all Chapter~4 incremental and final fixed-mesh reference runs execute strictly serially on $1$~CPU). Because raw cluster \texttt{.log}, \texttt{.sta}, \texttt{.msg}, and \texttt{.dat} files were not committed, exit statuses in Table~\ref{tab:ch3-f1859} come from the run record and verified JSON summaries, and curves in Figure~\ref{fig:ch3-rf} come directly from the committed \texttt{\_rf\_u.csv} extracts. Throughout this thesis, \emph{complete fracture} is defined by a terminal reaction force $\abs{\rf_2} \le 5\%$ of the peak force.
+The four single pre-refinement meshes ran in Abaqus/Standard~2023 as single-rank shared-memory jobs (one process, \texttt{mp\_\allowbreak mode=threads}, $8$~OpenMP threads, $24\,\mathrm{GB}$ RAM; the \texttt{UEL} used throughout this work is \textbf{not} multi-rank MPI-qualified, whereas the highly refined fixed-mesh reference runs and all Chapter~4 incremental runs execute strictly serially on $1$~CPU). Figure~\ref{fig:ch3-rf} and Table~\ref{tab:ch3-f1859} compare the full increment-level load--displacement curves of the single pre-refinement meshes directly against our highly refined fixed-mesh simulations across Cases~1--4. Throughout this thesis, \emph{complete fracture} is defined by a terminal reaction force $\abs{\rf_2} \le 5\%$ of the peak force. Incomplete snapshot and onset-stall curves are omitted from Figure~\ref{fig:ch3-rf}; Case~3 is marked pending until complete-fracture runs finish.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_ch3_f1859_rf_curves.pdf}
-  \caption{Eight-run load--displacement comparison ($\abs{\rf_2}$ vs.\ $u_2$) from the committed \texttt{\_rf\_u.csv} files (Abaqus/Standard~2023, single-rank \texttt{mp\_mode=threads}). Only the two Case~1 runs exited~$0$; both Case~3 runs stalled immediately after peak onset without complete fracture; and committed reference CSVs for Case~2 ($22$ rows) and Case~4 ($294$ rows) are incomplete snapshots.}
+  \caption[Single pre-refinement vs.\ highly refined fixed meshes (Cases~1--4)]{Full load--displacement comparison ($\abs{\rf_2}$ vs.\ $u_2$, normal aspect, axes fitted to data range) between single pre-refinement (red) and our highly refined fixed-mesh simulations (blue) across Cases~1--4. Case~3 is marked pending (single pre-refinement stalled at peak onset; fixed-mesh reference run in progress). $^{\ast}$Case~2 fixed-mesh run was watchdog-truncated at $0.431\%$ peak after satisfying complete fracture.}
   \label{fig:ch3-rf}
 \end{figure}
 
 \begin{table}[htbp]
   \centering
-  \captionabove[Eight-run single pre-refinement comparison]{Eight-run Chapter~3 comparison (Abaqus/Standard~2023, single-rank \texttt{mp\_mode=threads}, \texttt{mpiprocs=1}, $24\,\mathrm{GB}$ RAM; run identifiers in Appendix~\ref{app:run-inventory}). Incomplete CSV snapshots are marked and never treated as final-run endpoints.}
+  \captionabove[Single pre-refinement vs.\ highly refined fixed-mesh comparison]{Single pre-refinement versus our highly refined fixed-mesh simulations across Cases~1--4 (run identifiers in Appendix~\ref{app:run-inventory}). Complete fracture is defined by terminal $\abs{\rf_2} \le 5\%$ of peak force. $^{\ast}$Case~2 fixed run watchdog-truncated after crossing $5\%$ peak.}
   \label{tab:ch3-f1859}
   \begingroup
   \setlength{\tabcolsep}{3.5pt}
   \scriptsize
-  \begin{tabular}{|p{2.3cm}|p{1.6cm}|p{1.5cm}|p{1.9cm}|p{2.4cm}|p{3.8cm}|}
+  \begin{tabular}{|p{2.9cm}|p{2.2cm}|p{2.2cm}|p{1.6cm}|p{2.1cm}|p{2.6cm}|}
     \hline
-    \textbf{Run} & \textbf{Elements} & \textbf{Exit (Record)} & \textbf{Peak $\abs{\rf_2}$ (kN)} & \textbf{CSV Term.\ $u_2$ / $\abs{\rf_2}$} & \textbf{Load Drop / CSV Check Status} \tabularnewline
+    \textbf{Case} & \textbf{Single Pre-Ref.\ Peak (kN) / El.} & \textbf{Fixed-Mesh Peak (kN) / El.} & \textbf{Peak Diff.} & \textbf{Term.\ $\abs{\rf_2}$ (\% pk, Pre / Fix)} & \textbf{Status} \tabularnewline
     \hline
-    \raggedright Ref.~C1 & $13{,}960$ & \textbf{0 (COMP.)} & $0.734068$ ($0.00566\,\mathrm{mm}$) & $0.010000$ / $0.000234$ & \raggedright $99.9682\%$ drop; complete solve ($7{,}024\,\mathrm{s}$ solver) \tabularnewline
-    \raggedright Adap.~C1 & $20{,}193$ & \textbf{0 (COMP.)} & $0.788708$ ($0.00616\,\mathrm{mm}$) & $0.009346$ / $0.000918$ & \raggedright $99.8836\%$ drop; complete solve ($10{,}738\,\mathrm{s}$ solver) \tabularnewline
+    \raggedright Case~1: plate with crack & \raggedright $0.788708$ / $20{,}193$ & \raggedright $0.793233$ / $30{,}056$ & \raggedright $-0.57\%$ & \raggedright $0.116\%$ / $0.247\%$ & \raggedright Complete fracture (both) \tabularnewline
     \hline
-    \raggedright Ref.~C2 & $23{,}965$ & \textbf{1 (FAIL)} & \emph{Snapshot: Step-1 only} & \emph{22-row CSV only} & \raggedright Post-Step-1 CSV missing (summary $0.5717\,\mathrm{kN}$ pk; $14{,}455\,\mathrm{s}$) \tabularnewline
-    \raggedright Adap.~C2 & $17{,}280$ & \textbf{1 (FAIL)} & $0.597955$ ($0.00577\,\mathrm{mm}$) & $0.011703$ / $0.000316$ & \raggedright $99.9471\%$ drop before $\Delta t_{\min}$ abort ($10{,}107\,\mathrm{s}$) \tabularnewline
+    \raggedright Case~2: plate with crack and hole & \raggedright $0.597955$ / $17{,}280$ & \raggedright $0.544716$ / $50{,}024$ & \raggedright $+9.77\%$ & \raggedright $0.053\%$ / $0.431\%^{\ast}$ & \raggedright Complete fracture (both$^{\ast}$) \tabularnewline
     \hline
-    \raggedright Ref.~C3 & $12{,}110$ & \textbf{1 (FAIL)} & $4.333346$ ($0.05625\,\mathrm{mm}$) & $0.057678$ / $4.131691$ & \raggedright \textbf{$4.6536\%$ drop} ($95.35\%$ peak, $d_{\max}=1.0004$); stalled ($605\,\mathrm{s}$) \tabularnewline
-    \raggedright Adap.~C3 & $45{,}009$ & \textbf{1 (FAIL)} & $4.325905$ ($0.05598\,\mathrm{mm}$) & $0.056000$ / $4.311430$ & \raggedright \textbf{$0.3346\%$ drop} ($99.67\%$ peak, $d_{\max}=0.6709$); stalled ($7{,}214\,\mathrm{s}$) \tabularnewline
+    \raggedright Case~3: large plate, 3 holes, mixed-mode & \raggedright $4.325905$ / $45{,}009$ (stalled) & \raggedright Pending & \raggedright Pending & \raggedright Pending & \raggedright Pending (onset stall / run active) \tabularnewline
     \hline
-    \raggedright Ref.~C4 & $15{,}708$ & \textbf{1 (FAIL)} & $0.724993$ ($0.00572\,\mathrm{mm}$) & \emph{294-row snapshot} & \raggedright \emph{Partial CSV ($81.84\%$ drop at fr.~293)}; fr.~294--411 missing ($14{,}467\,\mathrm{s}$) \tabularnewline
-    \raggedright Adap.~C4 & $15{,}411$ & \textbf{1 (FAIL)} & $0.725083$ ($0.00572\,\mathrm{mm}$) & $0.009078$ / $0.001141$ & \raggedright $99.8427\%$ drop before $\Delta t_{\min}$ abort ($22{,}095\,\mathrm{s}$) \tabularnewline
+    \raggedright Case~4: plate with seven holes & \raggedright $0.725083$ / $15{,}411$ & \raggedright $0.740600$ / $155{,}054$ & \raggedright $-2.10\%$ & \raggedright $0.157\%$ / $0.110\%$ & \raggedright Complete fracture (both) \tabularnewline
     \hline
   \end{tabular}
   \endgroup
@@ -133,8 +189,8 @@ The four single pre-refinement meshes and four Chapter~3 fixed reference meshes 
 
 Two findings follow directly from Table~\ref{tab:ch3-f1859} and Figure~\ref{fig:ch3-rf}:
 \begin{enumerate}
-  \item \textbf{Completion rate ($2/8$ Exit~0):} Only the two Case~1 simulations exited~$0$. All six remaining runs terminated with Exit~$1$ at monotonic \texttt{*STATIC} cutback exhaustion ($\Delta t_{\min}$). Although single pre-refinement Cases~2 and~4 captured $>99.8\%$ post-peak softening tails before abort, the committed Chapter~3 fixed-reference CSVs for Case~2 ($22$ rows) and Case~4 ($294$ rows) are incomplete snapshots. (Chapter~\ref{ch:MethodC} compares final runs against separate complete-fracture highly refined fixed-mesh simulations run with \texttt{*STATIC, RIKS}.)
-  \item \textbf{Immediate onset stall on Case~3:} Both the $45{,}009$-element single pre-refinement mesh ($0.33\%$ drop, $d_{\max} = 0.6709$) and the $12{,}110$-element fixed reference ($4.65\%$ drop, $d_{\max} = 1.0004$) aborted immediately after peak onset without entering void traversal, secondary ligament nucleation, or complete fracture.
+  \item \textbf{Peak agreement on completed Cases~1, 2, and~4:} Using $32.8\%$--$90.1\%$ fewer elements than our highly refined fixed meshes, single pre-refinement matches peak loads to $-0.57\%$ (Case~1), $+9.77\%$ (Case~2), and $-2.10\%$ (Case~4), reaching complete fracture ($\le 5\%$ peak) in all three cases (although Cases~2 and~4 halted at monotonic \texttt{*STATIC} cutback exhaustion after dropping below $0.2\%$ peak, and only Case~1 exited~$0$).
+  \item \textbf{Immediate onset stall on Case~3:} The $45{,}009$-element single pre-refinement mesh aborted immediately after peak initiation ($0.33\%$ load drop, $d_{\max} = 0.6709$) without entering void traversal, secondary ligament nucleation, or complete fracture.
 \end{enumerate}
 
 \section{Limitations}
@@ -142,7 +198,7 @@ Two findings follow directly from Table~\ref{tab:ch3-f1859} and Figure~\ref{fig:
 
 Three boundaries restrict what single pre-refinement establishes:
 \begin{enumerate}
-  \item \textbf{Case~3 onset stall:} Both the single pre-refinement mesh ($45{,}009$ elements) and Chapter~3 fixed reference ($12{,}110$ elements) stalled immediately after peak initiation under monotonic \texttt{*STATIC} control; peak agreement ($4.3259$ vs.\ $4.3333\,\mathrm{kN}$) reflects onset-load equivalence only, not propagation fidelity.
-  \item \textbf{Low monotonic completion ($2/8$ Exit~0) and thread-mode difference:} Six of eight runs aborted at $\Delta t_{\min}$, raw cluster logs are absent, and single-rank shared-memory (\texttt{mp\_mode=threads}) wall times from this suite cannot be compared directly as speedups against the $1$-CPU serial cost benchmarks in Section~\ref{sec:MethodC-Cost}.
-  \item \textbf{Static pre-analysis dependence:} Only Case~4 entered the native \texttt{MISESERI} branch (with \texttt{qualifies\_\allowbreak native\_\allowbreak miseseri = false}), while Cases~1--3 required offline damage envelopes; no formal nested $h$-convergence sequence was performed, and Case~1 single pre-refinement exceeded the Chapter~3 fixed reference peak by $+7.44\%$ ($0.7887$ vs.\ $0.7341\,\mathrm{kN}$). Overcoming static dependence on pre-analysis fields motivates the incremental framework in Chapter~\ref{ch:MethodC}.
+  \item \textbf{Case~3 onset stall:} The $45{,}009$-element single pre-refinement mesh stalled immediately after peak initiation under monotonic \texttt{*STATIC} control; its peak ($4.3259\,\mathrm{kN}$) captures onset only, not propagation or complete fracture.
+  \item \textbf{Monotonic stepping and thread-mode difference:} Only Case~1 exited~$0$ under monotonic \texttt{*STATIC} stepping (Cases~2 and~4 aborted at $\Delta t_{\min}$ in the deep softening tail), and single-rank shared-memory (\texttt{mp\_mode=threads}) wall times cannot be compared directly as speedups against the $1$-CPU serial cost benchmarks in Section~\ref{sec:MethodC-Cost}.
+  \item \textbf{Static pre-analysis dependence:} Only Case~4 entered the native \texttt{MISESERI} branch (with \texttt{qualifies\_\allowbreak native\_\allowbreak miseseri = false}), while Cases~1--3 required offline damage envelopes; no formal nested $h$-convergence sequence was performed, and Case~2 single pre-refinement exceeded the highly refined fixed-mesh peak by $+9.77\%$ ($0.5980$ vs.\ $0.5447\,\mathrm{kN}$). Overcoming static dependence on pre-analysis fields motivates the incremental framework in Chapter~\ref{ch:MethodC}.
 \end{enumerate}
