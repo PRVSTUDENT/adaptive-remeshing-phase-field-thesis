@@ -1,0 +1,1354 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C1DIAG2-FEWER-TRANSFER-MUSE-20261225-014]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-AUTODRV-C1DIAG2-FEWER-TRANSFER-MUSE-20261225-014",
+  "task_id": "AUTODRV_C1DIAG2_FEWER_TRANSFER_MUSE_20261225_014",
+  "title": "25 Dec 2026 C1 DIAG2 fewer-transfer 1431535 (Exit0, 3990 s): peak 0.774962 kN (-2.30% vs fixed), 75% crossing u2 0.006975, common-u2 area 0.998x fixed -> improved peak/early post-peak; stopped c22 at 59.85% peak (not severed), guard deviation disclosed; clean full run NOT justified",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "718ef54a0fb34b93904b0082b34ec62468b90c47",
+  "model_used": "Command Code coordinator (DeepSeek-authored session); local Abaqus Python 2023 for fixed-ODB energy extraction; guarded SSH and bridge publisher.",
+  "case": "C1 V21DISC4L0 DIAG2 FEWER-TRANSFER diagnostic (job 1431535.mmaster02; same disc donor R=4*l0, no radius change)",
+  "resume": {
+    "before_original_peak": true,
+    "donor_attempt_id": "cycle11_att01_h0",
+    "max_d": 0.616436,
+    "resume_epoch": 3,
+    "resume_from_accepted_cycle": 11,
+    "rf2_kN": 0.75084616,
+    "u2_mm": 0.005775
+  },
+  "verification": {
+    "resume_from_accepted_cycle_11": true,
+    "resume_values": {
+      "u2_mm": 0.005775,
+      "rf2_kN": 0.75084616,
+      "max_d": 0.616436,
+      "donor_attempt_id": "cycle11_att01_h0",
+      "resume_epoch": 3
+    },
+    "remesh_state_transfer_interval_mm": 0.00015,
+    "accepted_cycle_advances_mm": [
+      0.00015
+    ],
+    "early_intervention_enabled": false,
+    "late_stage_enabled": false,
+    "step2_max_prescribed_increment_mm_requested": 1.875e-05,
+    "step2_num_increments_base": 8,
+    "effective_step2_num_increments_first_cycle": 21,
+    "step2_max_increment_bound_from_amplitude_table_mm": 1.8646598888578944e-05,
+    "accepted_step2_increment_counts": {
+      "cycle12_att01_h0_r3": 21,
+      "cycle13_att01_h0_r3": 21,
+      "cycle14_att01_h0_r3": 21,
+      "cycle15_att01_h0_r3": 21,
+      "cycle16_att01_h0_r3": 21,
+      "cycle17_att01_h0_r3": 21,
+      "cycle18_att01_h0_r3": 21,
+      "cycle19_att01_h0_r3": 21,
+      "cycle20_att01_h0_r3": 21,
+      "cycle21_att01_h0_r3": 21
+    },
+    "actual_max_step2_increment_mm_all_14_new_attempts": 1.8590800000000025e-05,
+    "step2_max_increment_bound_ok": true,
+    "disc_radius_mult_l0": 4.0,
+    "donor_deck_sha256": "8DB817EE320BFA9B99A4F969007A628BBD2F7F9FAC6F1CE1FBCBA25B34C8B551",
+    "config_snapshot_content_identical_to_case1_v19": true,
+    "unchanged_geometry_bc_material_uel_refinement_gates": true,
+    "gates": {
+      "hold_gate_pct": 5.0,
+      "max_halvings": 3,
+      "severance_rf2_fraction_of_peak": 0.05,
+      "healing_required_zero": true,
+      "snap_exception_restored_original_case1_policy": {
+        "disclose": true,
+        "enabled": true,
+        "max_abs_e_fr_hold_jump_pct": 10,
+        "require_falling_rf2": true,
+        "require_healing_zero": true,
+        "rf2_below_pct_of_peak": 40
+      },
+      "no_gate_weakening": true
+    },
+    "config_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1636bd84ed116f1aab84c7e2a295dd3ef459d047/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v19.json",
+    "config_commit_sha": "1636bd84ed116f1aab84c7e2a295dd3ef459d047"
+  },
+  "steps_snaps_healing_elements_time": {
+    "accepted_new_count": 10,
+    "rejected_new_count": 4,
+    "remesh_state_transfer_events_from_c11": {
+      "accepted_new_cycles": 10,
+      "all_accepted_cycles_in_full_history": 21,
+      "rejected_new_attempts": 4,
+      "total_attempts": 14
+    },
+    "accepted_new_cycles": [
+      {
+        "advance_mm": 0.00015,
+        "attempt_id": "cycle12_att01_h0_r3",
+        "cycle": 12,
+        "elems": 4307,
+        "max_d_end": 0.720758,
+        "rf2_end_kN": 0.76574477,
+        "rf2_pct_of_peak": 100.0,
+        "status": "ACCEPTED",
+        "step2_num_increments": 21,
+        "u2_end_mm": 0.005925
+      },
+      {
+        "advance_mm": 0.00015,
+        "attempt_id": "cycle13_att01_h0_r3",
+        "cycle": 13,
+        "elems": 4490,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.76392102,
+        "rf2_pct_of_peak": 99.7618,
+        "status": "ACCEPTED",
+        "step2_num_increments": 21,
+        "u2_end_mm": 0.006075
+      },
+      {
+        "advance_mm": 0.00015,
+        "attempt_id": "cycle14_att01_h0_r3",
+        "cycle": 14,
+        "elems": 4918,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.74985734,
+        "rf2_pct_of_peak": 97.9252,
+        "status": "ACCEPTED",
+        "step2_num_increments": 21,
+        "u2_end_mm": 0.006225
+      },
+      {
+        "advance_mm": 0.00015,
+        "attempt_id": "cycle15_att01_h0_r3",
+        "cycle": 15,
+        "elems": 5535,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.72885424,
+        "rf2_pct_of_peak": 95.1824,
+        "status": "ACCEPTED",
+        "step2_num_increments": 21,
+        "u2_end_mm": 0.006375
+      },
+      {
+        "advance_mm": 0.00015,
+        "attempt_id": "cycle16_att01_h0_r3",
+        "cycle": 16,
+        "elems": 6393,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.70139545,
+        "rf2_pct_of_peak": 91.5965,
+        "status": "ACCEPTED",
+        "step2_num_increments": 21,
+        "u2_end_mm": 0.006525
+      },
+      {
+        "advance_mm": 0.00015,
+        "attempt_id": "cycle17_att01_h0_r3",
+        "cycle": 17,
+        "elems": 7069,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.6676036,
+        "rf2_pct_of_peak": 87.1836,
+        "status": "ACCEPTED",
+        "step2_num_increments": 21,
+        "u2_end_mm": 0.006675
+      },
+      {
+        "advance_mm": 0.00015,
+        "attempt_id": "cycle18_att01_h0_r3",
+        "cycle": 18,
+        "elems": 7786,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.62472857,
+        "rf2_pct_of_peak": 81.5844,
+        "status": "ACCEPTED",
+        "step2_num_increments": 21,
+        "u2_end_mm": 0.006825
+      },
+      {
+        "advance_mm": 0.00015,
+        "attempt_id": "cycle19_att01_h0_r3",
+        "cycle": 19,
+        "elems": 9001,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.57397978,
+        "rf2_pct_of_peak": 74.9571,
+        "status": "ACCEPTED",
+        "step2_num_increments": 21,
+        "u2_end_mm": 0.006975
+      },
+      {
+        "advance_mm": 0.00015,
+        "attempt_id": "cycle20_att01_h0_r3",
+        "cycle": 20,
+        "elems": 9957,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.51952171,
+        "rf2_pct_of_peak": 67.8453,
+        "status": "ACCEPTED",
+        "step2_num_increments": 21,
+        "u2_end_mm": 0.007125
+      },
+      {
+        "advance_mm": 0.00015,
+        "attempt_id": "cycle21_att01_h0_r3",
+        "cycle": 21,
+        "elems": 10924,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.45831187,
+        "rf2_pct_of_peak": 59.8518,
+        "status": "ACCEPTED",
+        "step2_num_increments": 21,
+        "u2_end_mm": 0.007275
+      }
+    ],
+    "rejected_new_attempts": [
+      {
+        "advance_mm": 0.00015,
+        "attempt_id": "cycle22_att01_h0_r3",
+        "cycle": 22,
+        "elems": 12267,
+        "halving_level": 0,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-5.0682PCT_OUTSIDE_PM5PCT"
+        ],
+        "rf2_end_kN": 0.3883196,
+        "rf2_hold_end_jump_pct": -5.0682
+      },
+      {
+        "advance_mm": 7.5e-05,
+        "attempt_id": "cycle22_att02_h1_r3",
+        "cycle": 22,
+        "elems": 12267,
+        "halving_level": 1,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-5.0682PCT_OUTSIDE_PM5PCT"
+        ],
+        "rf2_end_kN": 0.41153686,
+        "rf2_hold_end_jump_pct": -5.0682
+      },
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle22_att03_h2_r3",
+        "cycle": 22,
+        "elems": 12267,
+        "halving_level": 2,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-5.0682PCT_OUTSIDE_PM5PCT"
+        ],
+        "rf2_end_kN": 0.41707024,
+        "rf2_hold_end_jump_pct": -5.0682
+      },
+      {
+        "advance_mm": 1.875e-05,
+        "attempt_id": "cycle22_att04_h3_r3",
+        "cycle": 22,
+        "elems": 12267,
+        "halving_level": 3,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-5.0682PCT_OUTSIDE_PM5PCT"
+        ],
+        "rf2_end_kN": 0.41625635,
+        "rf2_hold_end_jump_pct": -5.0682
+      }
+    ],
+    "snap_exception_count": 0,
+    "snap_exception_rows": [],
+    "d_healing_total": 0,
+    "h_healing_total": 0,
+    "final_attempt_id": "cycle21_att01_h0_r3",
+    "final_element_count": 10924,
+    "final_mesh": {
+      "max_d_end": 1.0,
+      "n_nodes": 8169,
+      "q4": 5138,
+      "t3": 5786,
+      "tip_xy_mm": [
+        0.77713328587,
+        0.48818287638
+      ]
+    },
+    "solver_wall_sec_new_total": 3604.913623,
+    "solver_wall_sec_new_accepted": 2449.064166,
+    "solver_wall_sec_new_rejected": 1155.849457,
+    "driver_wall_sec_new_total": 3982.733706,
+    "procedure_walltime_qstat": "01:06:30",
+    "procedure_walltime_sec": 3990,
+    "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+    "termination_reason": "GATE_BREACH_AFTER_4_ATTEMPTS_MAX_HALVINGS_3_PRESERVE_FOR_REVIEW",
+    "severance_achieved": false,
+    "qstat": {
+      "cput": "01:05:14",
+      "exec_host": "mnode038/1",
+      "exit_status": 0,
+      "job_state": "F",
+      "queue": "mediumq",
+      "walltime": "01:06:30",
+      "walltime_sec": 3990
+    }
+  },
+  "peak": {
+    "diagnostic_accepted_endpoint": {
+      "attempt_id": "cycle12_att01_h0_r3",
+      "cycle": 12,
+      "pct_of_fixed_peak": 96.53468435161386,
+      "remesh_state_transfer_events_accepted": 1,
+      "remesh_state_transfer_events_all_attempts_to_seq": 1,
+      "rf2_kN": 0.76574477,
+      "u2_mm": 0.005925
+    },
+    "diagnostic_solver_increment": {
+      "attempt_id": "cycle13_att01_h0_r3",
+      "cycle": 13,
+      "delta_vs_fixed_pct": -2.3032872859428895,
+      "delta_vs_half_diag_pct": 2.8749980452801003,
+      "delta_vs_original_pct": 2.9052574326599996,
+      "increment": 11,
+      "pct_of_fixed_peak": 97.69671271405711,
+      "remesh_state_transfer_events_accepted": 2,
+      "remesh_state_transfer_events_all_attempts_to_seq": 2,
+      "rf2_kN": 0.77496236,
+      "step": 2,
+      "u2_mm": 0.0060690843
+    },
+    "driver_gate_peak_rf2_kN": 0.76574477,
+    "fixed": {
+      "rf2_kN": 0.79323279,
+      "u2_mm": 0.0062445714
+    },
+    "half_advance_diagnostic": {
+      "pct_of_fixed_peak": 94.96642971604841,
+      "rf2_kN": 0.75330486,
+      "u2_mm": 0.0058125
+    },
+    "original_incremental": {
+      "pct_of_fixed_peak": 94.938504748398,
+      "rf2_kN": 0.75308335,
+      "u2_mm": 0.00585
+    }
+  },
+  "terminal": {
+    "diagnostic": {
+      "attempt_id": "cycle21_att01_h0_r3",
+      "complete_fracture_reached": false,
+      "pct_of_peak_driver_gate": 59.8518,
+      "pct_of_peak_solver_increment": 59.139887774678506,
+      "rf2_kN": 0.45831187,
+      "severed": false,
+      "u2_mm": 0.007275
+    },
+    "fixed": {
+      "pct_of_peak": 0.2470563779896189,
+      "rf2_kN": 0.0019597322,
+      "u2_mm": 0.009734
+    },
+    "half_advance_c22": {
+      "pct_of_peak": 25.853453275211848,
+      "rf2_kN": 0.19475532,
+      "severed": false,
+      "u2_mm": 0.0061875
+    },
+    "original_c21": {
+      "pct_of_peak": 0.5139577046816929,
+      "rf2_kN": 0.0038705299,
+      "severed": true,
+      "u2_mm": 0.00645
+    }
+  },
+  "force_fraction_crossings": {
+    "diagnostic_endpoint": {
+      "10pct": null,
+      "25pct": null,
+      "50pct": null,
+      "5pct": null,
+      "75pct": {
+        "from": [
+          0.006825,
+          0.62472857
+        ],
+        "point_index": 118,
+        "to": [
+          0.006975,
+          0.57397978
+        ],
+        "u2_mm": 0.006974028161558139
+      }
+    },
+    "diagnostic_increment": {
+      "10pct": null,
+      "25pct": null,
+      "50pct": null,
+      "5pct": null,
+      "75pct": {
+        "attempt_id": "cycle19_att01_h0_r3",
+        "cycle": 19,
+        "from": [
+          0.006975,
+          0.58252122
+        ],
+        "increment": 18,
+        "phase": "STEP2_ADVANCE",
+        "point_index": 355,
+        "remesh_state_transfer_events_accepted": 8,
+        "remesh_state_transfer_events_all_attempts_to_seq": 8,
+        "step": 2,
+        "to": [
+          0.006975,
+          0.57966291
+        ],
+        "u2_mm": 0.006975
+      }
+    },
+    "fixed": {
+      "10pct": {
+        "from": [
+          0.0086,
+          0.088866647
+        ],
+        "point_index": 489,
+        "to": [
+          0.0086,
+          0.073104556
+        ],
+        "u2_mm": 0.0086
+      },
+      "25pct": {
+        "from": [
+          0.0086,
+          0.1995066
+        ],
+        "point_index": 476,
+        "to": [
+          0.0086,
+          0.19350519
+        ],
+        "u2_mm": 0.0086
+      },
+      "50pct": {
+        "from": [
+          0.0084251429,
+          0.3993616
+        ],
+        "point_index": 434,
+        "to": [
+          0.0084354286,
+          0.39541921
+        ],
+        "u2_mm": 0.008432305142971521
+      },
+      "5pct": {
+        "from": [
+          0.0086,
+          0.055236843
+        ],
+        "point_index": 491,
+        "to": [
+          0.0086,
+          0.035718612
+        ],
+        "u2_mm": 0.0086
+      },
+      "75pct": {
+        "from": [
+          0.0078285714,
+          0.59564495
+        ],
+        "point_index": 376,
+        "to": [
+          0.0078388571,
+          0.59287234
+        ],
+        "u2_mm": 0.007831243748847385
+      }
+    },
+    "half_advance": {
+      "10pct": null,
+      "25pct": null,
+      "50pct": {
+        "from": [
+          0.006075,
+          0.41238801
+        ],
+        "point_index": 119,
+        "to": [
+          0.0061125,
+          0.35965433
+        ],
+        "u2_mm": 0.006100412302915329
+      },
+      "5pct": null,
+      "75pct": {
+        "from": [
+          0.0059625,
+          0.57184969
+        ],
+        "point_index": 116,
+        "to": [
+          0.006,
+          0.51778555
+        ],
+        "u2_mm": 0.005967265898199805
+      }
+    },
+    "original": {
+      "10pct": {
+        "from": [
+          0.0064125,
+          0.21800167
+        ],
+        "point_index": 120,
+        "to": [
+          0.00645,
+          0.0038705299
+        ],
+        "u2_mm": 0.006437489359604591
+      },
+      "25pct": {
+        "from": [
+          0.0064125,
+          0.21800167
+        ],
+        "point_index": 120,
+        "to": [
+          0.00645,
+          0.0038705299
+        ],
+        "u2_mm": 0.006417706651485764
+      },
+      "50pct": {
+        "from": [
+          0.0063,
+          0.39509493
+        ],
+        "point_index": 118,
+        "to": [
+          0.006375,
+          0.3218944
+        ],
+        "u2_mm": 0.006319009344945999
+      },
+      "5pct": {
+        "from": [
+          0.0064125,
+          0.21800167
+        ],
+        "point_index": 120,
+        "to": [
+          0.00645,
+          0.0038705299
+        ],
+        "u2_mm": 0.0064440835956442
+      },
+      "75pct": {
+        "from": [
+          0.006075,
+          0.59738874
+        ],
+        "point_index": 115,
+        "to": [
+          0.00615,
+          0.53594749
+        ],
+        "u2_mm": 0.006114765093687058
+      }
+    }
+  },
+  "curve_area_work": {
+    "common_u2_range": {
+      "diagnostic_endpoint": 0.0025570345634075464,
+      "fixed": 0.002562147546687839,
+      "half_advance": 0.002462917774032546,
+      "original": 0.0025142028238137964,
+      "ratio_diagnostic_over_fixed": 0.9980044149733288,
+      "ratio_diagnostic_over_half": 1.0382135328947268,
+      "ratio_diagnostic_over_original": 1.0170359126113695,
+      "u_max_mm": 0.0061875
+    },
+    "diagnostic_endpoint_from_origin_kNmm": 0.003248245330407547,
+    "diagnostic_per_increment_curve_from_origin_kNmm": 0.003250141851421315,
+    "donor_preload_from_origin_kNmm": 0.0016615430639384445,
+    "fixed_full_from_origin_kNmm": 0.004128356684387727,
+    "half_advance_1431513_from_origin_kNmm": 0.002462917774032546,
+    "original_1431138_from_origin_kNmm": 0.0026061553377181713
+  },
+  "largest_snap_drops": {
+    "diagnostic_accepted_endpoint": {
+      "largest_accepted_cycle_endpoint": {
+        "drop_kN": 0.061209840000000015,
+        "du2_mm": 0.00014999999999999996,
+        "from_rf2_kN": 0.51952171,
+        "from_u2_mm": 0.007125,
+        "pct_of_peak": 7.993504154132195,
+        "to_rf2_kN": 0.45831187,
+        "to_u2_mm": 0.007275
+      }
+    },
+    "diagnostic_accepted_full_increments": {
+      "largest_consecutive_increment_drop": {
+        "drop_kN": 0.0035554400000000763,
+        "du2_mm": 0.0,
+        "from_rf2_kN": 0.51952171,
+        "from_u2_mm": 0.007125,
+        "pct_of_peak": 0.45878873394574626,
+        "to_rf2_kN": 0.51596627,
+        "to_u2_mm": 0.007125
+      }
+    },
+    "diagnostic_rejected_attempts": [
+      {
+        "advance_mm": 0.00015,
+        "attempt_id": "cycle22_att01_h0_r3",
+        "cycle": 22,
+        "donor_rf2_kN": 0.45831187,
+        "drop_from_donor_kN": 0.06999227000000002,
+        "drop_from_donor_pct_peak": 9.031699294401863,
+        "end_rf2_kN": 0.3883196,
+        "halving_level": 0,
+        "hold_end_rf2_kN": 0.43508367,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-5.0682PCT_OUTSIDE_PM5PCT"
+        ]
+      },
+      {
+        "advance_mm": 7.5e-05,
+        "attempt_id": "cycle22_att02_h1_r3",
+        "cycle": 22,
+        "donor_rf2_kN": 0.45831187,
+        "drop_from_donor_kN": 0.046775010000000006,
+        "drop_from_donor_pct_peak": 6.035778305413441,
+        "end_rf2_kN": 0.41153686,
+        "halving_level": 1,
+        "hold_end_rf2_kN": 0.43508367,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-5.0682PCT_OUTSIDE_PM5PCT"
+        ]
+      },
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle22_att03_h2_r3",
+        "cycle": 22,
+        "donor_rf2_kN": 0.45831187,
+        "drop_from_donor_kN": 0.04124163000000003,
+        "drop_from_donor_pct_peak": 5.3217591109844395,
+        "end_rf2_kN": 0.41707024,
+        "halving_level": 2,
+        "hold_end_rf2_kN": 0.43508367,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-5.0682PCT_OUTSIDE_PM5PCT"
+        ]
+      },
+      {
+        "advance_mm": 1.875e-05,
+        "attempt_id": "cycle22_att04_h3_r3",
+        "cycle": 22,
+        "donor_rf2_kN": 0.45831187,
+        "drop_from_donor_kN": 0.04205552000000001,
+        "drop_from_donor_pct_peak": 5.426782276238553,
+        "end_rf2_kN": 0.41625635,
+        "halving_level": 3,
+        "hold_end_rf2_kN": 0.43508367,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-5.0682PCT_OUTSIDE_PM5PCT"
+        ]
+      }
+    ],
+    "fixed": {
+      "largest_consecutive_printed_row": {
+        "drop_kN": 0.019518231000000004,
+        "du2_mm": 0.0,
+        "from_rf2_kN": 0.055236843,
+        "from_u2_mm": 0.0086,
+        "pct_of_peak": 2.4605930624728716,
+        "to_rf2_kN": 0.035718612,
+        "to_u2_mm": 0.0086
+      }
+    },
+    "half_advance": {
+      "largest_accepted_cycle_endpoint": {
+        "drop_kN": 0.08427727000000002,
+        "du2_mm": 3.750000000000021e-05,
+        "from_rf2_kN": 0.27903259,
+        "from_u2_mm": 0.00615,
+        "pct_of_peak": 11.187671084453115,
+        "to_rf2_kN": 0.19475532,
+        "to_u2_mm": 0.0061875
+      }
+    },
+    "original": {
+      "largest_accepted_cycle_endpoint": {
+        "drop_kN": 0.2141311401,
+        "du2_mm": 3.750000000000021e-05,
+        "from_rf2_kN": 0.21800167,
+        "from_u2_mm": 0.0064125,
+        "pct_of_peak": 28.43392303122888,
+        "to_rf2_kN": 0.0038705299,
+        "to_u2_mm": 0.00645
+      }
+    }
+  },
+  "step1_hold_jumps_and_cumulative_transfer_force": [
+    {
+      "accepted": true,
+      "advance_mm": 0.00015,
+      "attempt_id": "cycle12_att01_h0_r3",
+      "cumulative_accepted_delta_hold_kN": -0.0001709600000000533,
+      "cumulative_accepted_pct_of_c11_rf2": -0.022768978401654646,
+      "cumulative_accepted_pct_of_peak": -0.02206042626380632,
+      "cycle": 12,
+      "delta_hold_kN": -0.0001709600000000533,
+      "donor_rf2_kN": 0.75084616,
+      "history_rf2_hold_end_jump_pct": -0.0228,
+      "history_rf2_transfer_inc1_jump_pct": -0.0049,
+      "hold_jump_pct": -0.022768978401654646,
+      "seq": 13,
+      "status": "ACCEPTED",
+      "step1_hold_end_rf2_kN": 0.7506752,
+      "step1_inc1_rf2_kN": 0.75080958,
+      "step1_increment_count": 10
+    },
+    {
+      "accepted": true,
+      "advance_mm": 0.00015,
+      "attempt_id": "cycle13_att01_h0_r3",
+      "cumulative_accepted_delta_hold_kN": -0.0024159999999999737,
+      "cumulative_accepted_pct_of_c11_rf2": -0.3217703077818196,
+      "cumulative_accepted_pct_of_peak": -0.3117570768211212,
+      "cycle": 13,
+      "delta_hold_kN": -0.0022450399999999204,
+      "donor_rf2_kN": 0.76574477,
+      "history_rf2_hold_end_jump_pct": -0.2932,
+      "history_rf2_transfer_inc1_jump_pct": -0.0295,
+      "hold_jump_pct": -0.29318385027950244,
+      "seq": 14,
+      "status": "ACCEPTED",
+      "step1_hold_end_rf2_kN": 0.76349973,
+      "step1_inc1_rf2_kN": 0.76551916,
+      "step1_increment_count": 10
+    },
+    {
+      "accepted": true,
+      "advance_mm": 0.00015,
+      "attempt_id": "cycle14_att01_h0_r3",
+      "cumulative_accepted_delta_hold_kN": -0.012223069999999892,
+      "cumulative_accepted_pct_of_c11_rf2": -1.6279060413653699,
+      "cumulative_accepted_pct_of_peak": -1.577246925902297,
+      "cycle": 14,
+      "delta_hold_kN": -0.009807069999999918,
+      "donor_rf2_kN": 0.76392102,
+      "history_rf2_hold_end_jump_pct": -1.2838,
+      "history_rf2_transfer_inc1_jump_pct": -0.2387,
+      "hold_jump_pct": -1.283780619101163,
+      "seq": 15,
+      "status": "ACCEPTED",
+      "step1_hold_end_rf2_kN": 0.75411395,
+      "step1_inc1_rf2_kN": 0.76209731,
+      "step1_increment_count": 10
+    },
+    {
+      "accepted": true,
+      "advance_mm": 0.00015,
+      "attempt_id": "cycle15_att01_h0_r3",
+      "cumulative_accepted_delta_hold_kN": -0.02254379999999989,
+      "cumulative_accepted_pct_of_c11_rf2": -3.002452592951916,
+      "cumulative_accepted_pct_of_peak": -2.909018703824518,
+      "cycle": 15,
+      "delta_hold_kN": -0.01032073,
+      "donor_rf2_kN": 0.74985734,
+      "history_rf2_hold_end_jump_pct": -1.3764,
+      "history_rf2_transfer_inc1_jump_pct": -0.2336,
+      "hold_jump_pct": -1.376359135192302,
+      "seq": 16,
+      "status": "ACCEPTED",
+      "step1_hold_end_rf2_kN": 0.73953661,
+      "step1_inc1_rf2_kN": 0.74810556,
+      "step1_increment_count": 10
+    },
+    {
+      "accepted": true,
+      "advance_mm": 0.00015,
+      "attempt_id": "cycle16_att01_h0_r3",
+      "cumulative_accepted_delta_hold_kN": -0.035223389999999855,
+      "cumulative_accepted_pct_of_c11_rf2": -4.691159371448321,
+      "cumulative_accepted_pct_of_peak": -4.545174297239399,
+      "cycle": 16,
+      "delta_hold_kN": -0.012679589999999963,
+      "donor_rf2_kN": 0.72885424,
+      "history_rf2_hold_end_jump_pct": -1.7397,
+      "history_rf2_transfer_inc1_jump_pct": -0.3127,
+      "hold_jump_pct": -1.7396605938657863,
+      "seq": 17,
+      "status": "ACCEPTED",
+      "step1_hold_end_rf2_kN": 0.71617465,
+      "step1_inc1_rf2_kN": 0.72657544,
+      "step1_increment_count": 10
+    },
+    {
+      "accepted": true,
+      "advance_mm": 0.00015,
+      "attempt_id": "cycle17_att01_h0_r3",
+      "cumulative_accepted_delta_hold_kN": -0.04828451999999983,
+      "cumulative_accepted_pct_of_c11_rf2": -6.430680820156265,
+      "cumulative_accepted_pct_of_peak": -6.230563249549285,
+      "cycle": 17,
+      "delta_hold_kN": -0.013061129999999976,
+      "donor_rf2_kN": 0.70139545,
+      "history_rf2_hold_end_jump_pct": -1.8622,
+      "history_rf2_transfer_inc1_jump_pct": -0.3092,
+      "hold_jump_pct": -1.8621634913656733,
+      "seq": 18,
+      "status": "ACCEPTED",
+      "step1_hold_end_rf2_kN": 0.68833432,
+      "step1_inc1_rf2_kN": 0.6992266,
+      "step1_increment_count": 10
+    },
+    {
+      "accepted": true,
+      "advance_mm": 0.00015,
+      "attempt_id": "cycle18_att01_h0_r3",
+      "cumulative_accepted_delta_hold_kN": -0.06445610999999984,
+      "cumulative_accepted_pct_of_c11_rf2": -8.584462894502895,
+      "cumulative_accepted_pct_of_peak": -8.31732137287285,
+      "cycle": 18,
+      "delta_hold_kN": -0.016171590000000013,
+      "donor_rf2_kN": 0.6676036,
+      "history_rf2_hold_end_jump_pct": -2.4223,
+      "history_rf2_transfer_inc1_jump_pct": -0.3172,
+      "hold_jump_pct": -2.422334151583367,
+      "seq": 19,
+      "status": "ACCEPTED",
+      "step1_hold_end_rf2_kN": 0.65143201,
+      "step1_inc1_rf2_kN": 0.66548589,
+      "step1_increment_count": 10
+    },
+    {
+      "accepted": true,
+      "advance_mm": 0.00015,
+      "attempt_id": "cycle19_att01_h0_r3",
+      "cumulative_accepted_delta_hold_kN": -0.08369333999999984,
+      "cumulative_accepted_pct_of_c11_rf2": -11.146536329093012,
+      "cumulative_accepted_pct_of_peak": -10.799665160511775,
+      "cycle": 19,
+      "delta_hold_kN": -0.019237229999999994,
+      "donor_rf2_kN": 0.62472857,
+      "history_rf2_hold_end_jump_pct": -3.0793,
+      "history_rf2_transfer_inc1_jump_pct": -0.5033,
+      "hold_jump_pct": -3.0792941004763064,
+      "seq": 20,
+      "status": "ACCEPTED",
+      "step1_hold_end_rf2_kN": 0.60549134,
+      "step1_inc1_rf2_kN": 0.62158406,
+      "step1_increment_count": 10
+    },
+    {
+      "accepted": true,
+      "advance_mm": 0.00015,
+      "attempt_id": "cycle20_att01_h0_r3",
+      "cumulative_accepted_delta_hold_kN": -0.10334005999999984,
+      "cumulative_accepted_pct_of_c11_rf2": -13.763146900824509,
+      "cumulative_accepted_pct_of_peak": -13.334848933824327,
+      "cycle": 20,
+      "delta_hold_kN": -0.019646720000000006,
+      "donor_rf2_kN": 0.57397978,
+      "history_rf2_hold_end_jump_pct": -3.4229,
+      "history_rf2_transfer_inc1_jump_pct": -0.5193,
+      "hold_jump_pct": -3.4228940956770297,
+      "seq": 21,
+      "status": "ACCEPTED",
+      "step1_hold_end_rf2_kN": 0.55433306,
+      "step1_inc1_rf2_kN": 0.57099884,
+      "step1_increment_count": 10
+    },
+    {
+      "accepted": true,
+      "advance_mm": 0.00015,
+      "attempt_id": "cycle21_att01_h0_r3",
+      "cumulative_accepted_delta_hold_kN": -0.12414126999999986,
+      "cumulative_accepted_pct_of_c11_rf2": -16.533516000135084,
+      "cumulative_accepted_pct_of_peak": -16.019006394065368,
+      "cycle": 21,
+      "delta_hold_kN": -0.020801210000000014,
+      "donor_rf2_kN": 0.51952171,
+      "history_rf2_hold_end_jump_pct": -4.0039,
+      "history_rf2_transfer_inc1_jump_pct": -0.6844,
+      "hold_jump_pct": -4.003915447537315,
+      "seq": 22,
+      "status": "ACCEPTED",
+      "step1_hold_end_rf2_kN": 0.4987205,
+      "step1_inc1_rf2_kN": 0.51596627,
+      "step1_increment_count": 10
+    },
+    {
+      "accepted": false,
+      "advance_mm": 0.00015,
+      "attempt_id": "cycle22_att01_h0_r3",
+      "cumulative_accepted_delta_hold_kN": null,
+      "cumulative_accepted_pct_of_c11_rf2": null,
+      "cumulative_accepted_pct_of_peak": null,
+      "cycle": 22,
+      "delta_hold_kN": -0.023228200000000032,
+      "donor_rf2_kN": 0.45831187,
+      "history_rf2_hold_end_jump_pct": -5.0682,
+      "history_rf2_transfer_inc1_jump_pct": -0.775,
+      "hold_jump_pct": -5.06820824867574,
+      "seq": 23,
+      "status": "REJECTED_GATE_BREACH",
+      "step1_hold_end_rf2_kN": 0.43508367,
+      "step1_inc1_rf2_kN": 0.45475978,
+      "step1_increment_count": 10
+    },
+    {
+      "accepted": false,
+      "advance_mm": 7.5e-05,
+      "attempt_id": "cycle22_att02_h1_r3",
+      "cumulative_accepted_delta_hold_kN": null,
+      "cumulative_accepted_pct_of_c11_rf2": null,
+      "cumulative_accepted_pct_of_peak": null,
+      "cycle": 22,
+      "delta_hold_kN": -0.023228200000000032,
+      "donor_rf2_kN": 0.45831187,
+      "history_rf2_hold_end_jump_pct": -5.0682,
+      "history_rf2_transfer_inc1_jump_pct": -0.775,
+      "hold_jump_pct": -5.06820824867574,
+      "seq": 24,
+      "status": "REJECTED_GATE_BREACH",
+      "step1_hold_end_rf2_kN": 0.43508367,
+      "step1_inc1_rf2_kN": 0.45475978,
+      "step1_increment_count": 10
+    },
+    {
+      "accepted": false,
+      "advance_mm": 3.75e-05,
+      "attempt_id": "cycle22_att03_h2_r3",
+      "cumulative_accepted_delta_hold_kN": null,
+      "cumulative_accepted_pct_of_c11_rf2": null,
+      "cumulative_accepted_pct_of_peak": null,
+      "cycle": 22,
+      "delta_hold_kN": -0.023228200000000032,
+      "donor_rf2_kN": 0.45831187,
+      "history_rf2_hold_end_jump_pct": -5.0682,
+      "history_rf2_transfer_inc1_jump_pct": -0.775,
+      "hold_jump_pct": -5.06820824867574,
+      "seq": 25,
+      "status": "REJECTED_GATE_BREACH",
+      "step1_hold_end_rf2_kN": 0.43508367,
+      "step1_inc1_rf2_kN": 0.45475978,
+      "step1_increment_count": 10
+    },
+    {
+      "accepted": false,
+      "advance_mm": 1.875e-05,
+      "attempt_id": "cycle22_att04_h3_r3",
+      "cumulative_accepted_delta_hold_kN": null,
+      "cumulative_accepted_pct_of_c11_rf2": null,
+      "cumulative_accepted_pct_of_peak": null,
+      "cycle": 22,
+      "delta_hold_kN": -0.023228200000000032,
+      "donor_rf2_kN": 0.45831187,
+      "history_rf2_hold_end_jump_pct": -5.0682,
+      "history_rf2_transfer_inc1_jump_pct": -0.775,
+      "hold_jump_pct": -5.06820824867574,
+      "seq": 26,
+      "status": "REJECTED_GATE_BREACH",
+      "step1_hold_end_rf2_kN": 0.43508367,
+      "step1_inc1_rf2_kN": 0.45475978,
+      "step1_increment_count": 10
+    }
+  ],
+  "guard_audit": {
+    "guard_triggered_early_remesh_events": [],
+    "guard_triggered_early_remesh_performed_count": 0,
+    "guard_policy_deviation": {
+      "early_remesh_performed": false,
+      "statement": "No automatic early-remesh-on-guard action was implemented/performed: every accepted cycle used the planned 1.50e-4 mm interval. Independent snapshot audit shows damage outside refined (h>l0/2) elements at cycles 15,17,18,19,20,21 (max d 0.162 at c15 rising to 0.532 at c21) and tip-to-nearest-coarse-element-centroid distance below 2*l0 at cycle20 (0.81 l0) and cycle21 (1.04 l0). Those requested safety conditions were not converted into earlier remeshes. The driver's existing h-guard instead refined the scheduled remesh further (required extra levels at c15,c16,c18,c19,c20,c21 and all c22 attempts) while keeping the interval; path-ahead guard did not reject any attempt; rejected c22 retries used rollback-halved intervals 7.50e-5/3.75e-5/1.875e-5 after the hold-gate breach, not guard-triggered early remeshes."
+    },
+    "path_ahead_guard_rejection_count": 0,
+    "donor_h_guard_extra_refinement_cycles": [
+      "cycle15_att01_h0_r3",
+      "cycle16_att01_h0_r3",
+      "cycle18_att01_h0_r3",
+      "cycle19_att01_h0_r3",
+      "cycle20_att01_h0_r3",
+      "cycle21_att01_h0_r3",
+      "cycle22_att01_h0_r3",
+      "cycle22_att02_h1_r3",
+      "cycle22_att03_h2_r3",
+      "cycle22_att04_h3_r3"
+    ],
+    "multi_hotspot_enabled_any": false,
+    "snapshot_guard_flags": {
+      "damage_outside_refined_region_cycles": [
+        "cycle15_att01_h0_r3",
+        "cycle17_att01_h0_r3",
+        "cycle18_att01_h0_r3",
+        "cycle19_att01_h0_r3",
+        "cycle20_att01_h0_r3",
+        "cycle21_att01_h0_r3"
+      ],
+      "secondary_hotspot_cycles": [],
+      "tip_within_2l0_of_coarse_refined_boundary_cycles": [
+        "cycle20_att01_h0_r3",
+        "cycle21_att01_h0_r3"
+      ]
+    },
+    "snapshot_guard_audit": [
+      {
+        "attempt_id": "cycle12_att01_h0_r3",
+        "damaged_nodes_d_ge_0p15": 184,
+        "damaged_nodes_outside_refined_ahead_or_near_tip": 0,
+        "damaged_nodes_outside_refined_max_d": 0.0,
+        "damaged_nodes_outside_refined_region": 0,
+        "hotspot_component_centroids_mm": [
+          [
+            0.5046757857142857,
+            0.4992693214285714
+          ]
+        ],
+        "max_d": 0.7208,
+        "n_elems": 4307,
+        "n_nodes": 4006,
+        "nearest_coarse_elem_centroid_dist_in_l0": 3.304912881689258,
+        "nearest_coarse_elem_centroid_dist_mm": 0.024786846612669434,
+        "secondary_hotspot_components_d_ge_0p30": 1,
+        "tip_within_2l0_of_coarse_refined_boundary": false,
+        "tip_xy_mm": [
+          0.507415,
+          0.500291
+        ]
+      },
+      {
+        "attempt_id": "cycle13_att01_h0_r3",
+        "damaged_nodes_d_ge_0p15": 319,
+        "damaged_nodes_outside_refined_ahead_or_near_tip": 0,
+        "damaged_nodes_outside_refined_max_d": 0.0,
+        "damaged_nodes_outside_refined_region": 0,
+        "hotspot_component_centroids_mm": [
+          [
+            0.509388076923077,
+            0.49933229914529914
+          ]
+        ],
+        "max_d": 1.0,
+        "n_elems": 4490,
+        "n_nodes": 4114,
+        "nearest_coarse_elem_centroid_dist_in_l0": 4.742137728095024,
+        "nearest_coarse_elem_centroid_dist_mm": 0.03556603296071268,
+        "secondary_hotspot_components_d_ge_0p30": 1,
+        "tip_within_2l0_of_coarse_refined_boundary": false,
+        "tip_xy_mm": [
+          0.519328,
+          0.498481
+        ]
+      },
+      {
+        "attempt_id": "cycle14_att01_h0_r3",
+        "damaged_nodes_d_ge_0p15": 462,
+        "damaged_nodes_outside_refined_ahead_or_near_tip": 0,
+        "damaged_nodes_outside_refined_max_d": 0.0,
+        "damaged_nodes_outside_refined_region": 0,
+        "hotspot_component_centroids_mm": [
+          [
+            0.5208130808510638,
+            0.49823165106382983
+          ]
+        ],
+        "max_d": 1.0,
+        "n_elems": 4918,
+        "n_nodes": 4369,
+        "nearest_coarse_elem_centroid_dist_in_l0": 2.7187637682920873,
+        "nearest_coarse_elem_centroid_dist_mm": 0.020390728262190655,
+        "secondary_hotspot_components_d_ge_0p30": 1,
+        "tip_within_2l0_of_coarse_refined_boundary": false,
+        "tip_xy_mm": [
+          0.540562,
+          0.49901
+        ]
+      },
+      {
+        "attempt_id": "cycle15_att01_h0_r3",
+        "damaged_nodes_d_ge_0p15": 695,
+        "damaged_nodes_outside_refined_ahead_or_near_tip": 2,
+        "damaged_nodes_outside_refined_max_d": 0.1623,
+        "damaged_nodes_outside_refined_region": 2,
+        "hotspot_component_centroids_mm": [
+          [
+            0.5337875636856368,
+            0.49722324932249323
+          ]
+        ],
+        "max_d": 1.0,
+        "n_elems": 5535,
+        "n_nodes": 4752,
+        "nearest_coarse_elem_centroid_dist_in_l0": 2.7621566183771007,
+        "nearest_coarse_elem_centroid_dist_mm": 0.020716174637828256,
+        "secondary_hotspot_components_d_ge_0p30": 1,
+        "tip_within_2l0_of_coarse_refined_boundary": false,
+        "tip_xy_mm": [
+          0.565519,
+          0.495769
+        ]
+      },
+      {
+        "attempt_id": "cycle16_att01_h0_r3",
+        "damaged_nodes_d_ge_0p15": 945,
+        "damaged_nodes_outside_refined_ahead_or_near_tip": 0,
+        "damaged_nodes_outside_refined_max_d": 0.0,
+        "damaged_nodes_outside_refined_region": 0,
+        "hotspot_component_centroids_mm": [
+          [
+            0.5464738003952568,
+            0.49681883596837945
+          ]
+        ],
+        "max_d": 1.0,
+        "n_elems": 6393,
+        "n_nodes": 5295,
+        "nearest_coarse_elem_centroid_dist_in_l0": 3.049183776474614,
+        "nearest_coarse_elem_centroid_dist_mm": 0.022868878323559605,
+        "secondary_hotspot_components_d_ge_0p30": 1,
+        "tip_within_2l0_of_coarse_refined_boundary": false,
+        "tip_xy_mm": [
+          0.592799,
+          0.495396
+        ]
+      },
+      {
+        "attempt_id": "cycle17_att01_h0_r3",
+        "damaged_nodes_d_ge_0p15": 1176,
+        "damaged_nodes_outside_refined_ahead_or_near_tip": 4,
+        "damaged_nodes_outside_refined_max_d": 0.1842,
+        "damaged_nodes_outside_refined_region": 4,
+        "hotspot_component_centroids_mm": [
+          [
+            0.5594777566718996,
+            0.4961378587127158
+          ]
+        ],
+        "max_d": 1.0,
+        "n_elems": 7069,
+        "n_nodes": 5653,
+        "nearest_coarse_elem_centroid_dist_in_l0": 2.4207194335160938,
+        "nearest_coarse_elem_centroid_dist_mm": 0.018155395751370703,
+        "secondary_hotspot_components_d_ge_0p30": 1,
+        "tip_within_2l0_of_coarse_refined_boundary": false,
+        "tip_xy_mm": [
+          0.623142,
+          0.494369
+        ]
+      },
+      {
+        "attempt_id": "cycle18_att01_h0_r3",
+        "damaged_nodes_d_ge_0p15": 1437,
+        "damaged_nodes_outside_refined_ahead_or_near_tip": 3,
+        "damaged_nodes_outside_refined_max_d": 0.1875,
+        "damaged_nodes_outside_refined_region": 3,
+        "hotspot_component_centroids_mm": [
+          [
+            0.57567487721519,
+            0.4956839253164557
+          ]
+        ],
+        "max_d": 1.0,
+        "n_elems": 7786,
+        "n_nodes": 6036,
+        "nearest_coarse_elem_centroid_dist_in_l0": 2.202729480316815,
+        "nearest_coarse_elem_centroid_dist_mm": 0.016520471102376113,
+        "secondary_hotspot_components_d_ge_0p30": 1,
+        "tip_within_2l0_of_coarse_refined_boundary": false,
+        "tip_xy_mm": [
+          0.659372,
+          0.495393
+        ]
+      },
+      {
+        "attempt_id": "cycle19_att01_h0_r3",
+        "damaged_nodes_d_ge_0p15": 1976,
+        "damaged_nodes_outside_refined_ahead_or_near_tip": 10,
+        "damaged_nodes_outside_refined_max_d": 0.1841,
+        "damaged_nodes_outside_refined_region": 10,
+        "hotspot_component_centroids_mm": [
+          [
+            0.5996423929618768,
+            0.49498426686217006
+          ]
+        ],
+        "max_d": 1.0,
+        "n_elems": 9001,
+        "n_nodes": 6903,
+        "nearest_coarse_elem_centroid_dist_in_l0": 2.300877187557438,
+        "nearest_coarse_elem_centroid_dist_mm": 0.017256578906680784,
+        "secondary_hotspot_components_d_ge_0p30": 1,
+        "tip_within_2l0_of_coarse_refined_boundary": false,
+        "tip_xy_mm": [
+          0.697541,
+          0.497049
+        ]
+      },
+      {
+        "attempt_id": "cycle20_att01_h0_r3",
+        "damaged_nodes_d_ge_0p15": 2315,
+        "damaged_nodes_outside_refined_ahead_or_near_tip": 31,
+        "damaged_nodes_outside_refined_max_d": 0.3131,
+        "damaged_nodes_outside_refined_region": 31,
+        "hotspot_component_centroids_mm": [
+          [
+            0.6204073269076305,
+            0.4951986409638554
+          ]
+        ],
+        "max_d": 1.0,
+        "n_elems": 9957,
+        "n_nodes": 7528,
+        "nearest_coarse_elem_centroid_dist_in_l0": 0.8130547022733968,
+        "nearest_coarse_elem_centroid_dist_mm": 0.006097910267050476,
+        "secondary_hotspot_components_d_ge_0p30": 1,
+        "tip_within_2l0_of_coarse_refined_boundary": true,
+        "tip_xy_mm": [
+          0.736596,
+          0.492093
+        ]
+      },
+      {
+        "attempt_id": "cycle21_att01_h0_r3",
+        "damaged_nodes_d_ge_0p15": 2808,
+        "damaged_nodes_outside_refined_ahead_or_near_tip": 32,
+        "damaged_nodes_outside_refined_max_d": 0.5321,
+        "damaged_nodes_outside_refined_region": 32,
+        "hotspot_component_centroids_mm": [
+          [
+            0.6473234637588198,
+            0.49479945862732516
+          ]
+        ],
+        "max_d": 1.0,
+        "n_elems": 10924,
+        "n_nodes": 8169,
+        "nearest_coarse_elem_centroid_dist_in_l0": 1.0426775628160414,
+        "nearest_coarse_elem_centroid_dist_mm": 0.00782008172112031,
+        "secondary_hotspot_components_d_ge_0p30": 1,
+        "tip_within_2l0_of_coarse_refined_boundary": true,
+        "tip_xy_mm": [
+          0.777133,
+          0.488183
+        ]
+      }
+    ]
+  },
+  "energy_balance_residual": {
+    "definition": "W_ext = integral RF2 du2 from (0,0) using exact coarse-donor Step-1 inc0-99 curve plus accepted cycle-endpoint trapezoids; residual = W_ext - (E_el + E_fr) from each accepted state's driver energies (same as previous diagnostic).",
+    "diagnostic_1431535": {
+      "peak_gate_endpoint": {
+        "E_el_plus_E_fr_kNmm": 0.0023551539902504203,
+        "W_ext_kNmm": 0.002356961825907546,
+        "attempt_id": "cycle12_att01_h0_r3",
+        "cycle": 12,
+        "energy_residual_kNmm": 1.8078356571258995e-06,
+        "energy_residual_pct_W": 0.07670194897746356,
+        "rf2_end_kN": 0.76574477,
+        "u2_end_mm": 0.005925
+      },
+      "cycle13_endpoint_containing_solver_peak": null,
+      "terminal": {
+        "E_el_plus_E_fr_kNmm": 0.0028688599101594713,
+        "W_ext_kNmm": 0.003248245330407547,
+        "attempt_id": "cycle21_att01_h0_r3",
+        "cycle": 21,
+        "energy_residual_kNmm": 0.0003793854202480758,
+        "energy_residual_pct_W": 11.679703398526105,
+        "rf2_end_kN": 0.45831187,
+        "u2_end_mm": 0.007275
+      }
+    },
+    "original_1431138": {
+      "peak_c12_pct_W": 0.09069785224220069,
+      "terminal_c21_pct_W": 20.60463320522395
+    },
+    "half_advance_1431513": {
+      "peak_c12_pct_W": 0.07278017890850236,
+      "terminal_c22_pct_W": 8.855370293509745
+    },
+    "fixed_1430160_receiver_formula_pct_W": {
+      "Step-1_inc220": 0.11800699201911691,
+      "Step-2_inc160": 10.027460975663598,
+      "Step-2_inc180": 9.7791570964729,
+      "Step-2_inc200": 9.529916335556877,
+      "Step-2_inc300": 8.271553261284058,
+      "Step-2_inc400": 6.932358283273328,
+      "Step-2_inc500": 5.6068438718807325
+    }
+  },
+  "assessment": {
+    "fewer_transfers_improved_peak_and_early_post_peak_matching": true,
+    "fewer_transfers_completed_fracture": false,
+    "clean_full_case1_run_justified": false,
+    "summary": "Fewer transfers clearly improved peak and early post-peak matching vs original incremental and half-advance diagnostic 1: solver-increment peak 0.77496236 kN at u2 0.00606908 (-2.303% vs fixed; +2.905% vs original; +2.875% vs half-advance), 75% crossing u2 0.006975 vs original 0.006115 and half-advance 0.005967, common-u2 area ratio diag/fixed 0.9980 vs original 0.9813 and half 0.9613. However the run did NOT complete fracture: it stopped at accepted cycle 21, u2 0.007275, RF2 0.45831187 kN (59.14% solver peak / 59.85% gate peak), after all four cycle-22 attempts were rejected by an identical -5.0682% Step-1 hold jump outside the +/-5% gate while above the 40% snap-exception eligibility. Terminal energy residual is 11.68% W. Snapshot guard audit found damage outside refined elements at cycles 15,17-21 and tip-to-nearest-coarse-element-centroid distance 0.81 l0 (c20) and 1.04 l0 (c21); no guard-triggered early remesh was performed. Therefore a clean full Case 1 run is NOT yet justified until the cycle-22 hold-gate stop and late-stage refined-coverage/guard behavior are resolved without weakening any gate. Thesis Case 1 result is not replaced."
+  },
+  "governance_status": {
+    "master_goal_status": "OPEN",
+    "no_new_pbs_job_submitted": true,
+    "thesis_case1_result_replaced": false,
+    "tolerances_unchanged": "hold gate +/-5%, canonical severance 5% peak, healing==0, max_halvings 3 unchanged; original snap-exception restored; step2 max increment option only decouples solver increment from remesh frequency; no gate weakening.",
+    "guard_policy_deviation_disclosed": true,
+    "note": "Job 1431535 completed Exit 0; no further PBS job was submitted."
+  },
+  "image_manifest": [
+    {
+      "case_id": "C1",
+      "path": "results/validation/adaptive_increment_controller_v1/figures/C1_DIAG2_RF_u_OVERLAY_20261225.png",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/figures/C1_DIAG2_RF_u_OVERLAY_20261225.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/718ef54a0fb34b93904b0082b34ec62468b90c47/results/validation/adaptive_increment_controller_v1/figures/C1_DIAG2_RF_u_OVERLAY_20261225.png",
+      "sha256": "48620C2EAEE350C101D5E9C984F35891E1F3D59F97B2060B36BF8568828D09D2",
+      "artifact_kind": "C1_DIAG2_RF_u_overlay_4way_from_origin",
+      "mime_type": "image/png",
+      "mesh_source_revision": "V21DISC4L0 disc donor R=4*l0, no radius change; commit 718ef54a0fb34b93904b0082b34ec62468b90c47"
+    },
+    {
+      "case_id": "C1",
+      "path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_DIAG2/C1_DIAG2_final_c21_mesh_only.png",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_DIAG2/C1_DIAG2_final_c21_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/718ef54a0fb34b93904b0082b34ec62468b90c47/results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_DIAG2/C1_DIAG2_final_c21_mesh_only.png",
+      "sha256": "18C5E2CF14C3179135519BF7AA9A7CA10ED2B247012DAD265E01FCA394BE727C",
+      "artifact_kind": "C1_DIAG2_final_c21_mesh_only",
+      "mime_type": "image/png",
+      "mesh_source_revision": "V21DISC4L0 disc donor R=4*l0, no radius change; commit 718ef54a0fb34b93904b0082b34ec62468b90c47"
+    },
+    {
+      "case_id": "C1",
+      "path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_DIAG2/C1_DIAG2_final_c21_damage_only.png",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_DIAG2/C1_DIAG2_final_c21_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/718ef54a0fb34b93904b0082b34ec62468b90c47/results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_DIAG2/C1_DIAG2_final_c21_damage_only.png",
+      "sha256": "4EBF16691014A734BE8E435E9F77CC46FB4478CD3C20B13391EE0B8B6CEDEF82",
+      "artifact_kind": "C1_DIAG2_final_c21_damage_only_inferno_d0_1_label_Phase-field_damage_d",
+      "mime_type": "image/png",
+      "mesh_source_revision": "V21DISC4L0 disc donor R=4*l0, no radius change; commit 718ef54a0fb34b93904b0082b34ec62468b90c47"
+    }
+  ],
+  "report_artifacts": {
+    "base_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/718ef54a0fb34b93904b0082b34ec62468b90c47/",
+    "config_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1636bd84ed116f1aab84c7e2a295dd3ef459d047/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v19.json",
+    "config_commit_sha": "1636bd84ed116f1aab84c7e2a295dd3ef459d047",
+    "rf_u_csv_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/718ef54a0fb34b93904b0082b34ec62468b90c47/results/validation/adaptive_increment_controller_v1/C1_V21DISC4L0_DIAG2_RF_u_20261225.csv",
+    "transfer_events_csv_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/718ef54a0fb34b93904b0082b34ec62468b90c47/results/validation/adaptive_increment_controller_v1/C1_V21DISC4L0_DIAG2_transfer_events_20261225.csv",
+    "comparison_json_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/718ef54a0fb34b93904b0082b34ec62468b90c47/results/validation/adaptive_increment_controller_v1/C1_V21DISC4L0_DIAG2_COMPARISON_20261225.json",
+    "comparison_md_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/718ef54a0fb34b93904b0082b34ec62468b90c47/results/validation/adaptive_increment_controller_v1/C1_V21DISC4L0_DIAG2_COMPARISON_20261225.md",
+    "overlay_png_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/718ef54a0fb34b93904b0082b34ec62468b90c47/results/validation/adaptive_increment_controller_v1/figures/C1_DIAG2_RF_u_OVERLAY_20261225.png",
+    "final_mesh_only_png_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/718ef54a0fb34b93904b0082b34ec62468b90c47/results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_DIAG2/C1_DIAG2_final_c21_mesh_only.png",
+    "final_damage_only_png_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/718ef54a0fb34b93904b0082b34ec62468b90c47/results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_DIAG2/C1_DIAG2_final_c21_damage_only.png",
+    "evidence_dir": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_diag2"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "Diagnostic RF-u uses every parsed DAT solver increment for new attempts c12-c22; comparison area/work and energy residual use the same accepted-endpoint + exact donor Step-1 definition as diagnostic 1. Step-2 prescribed increment bound from actual cosine amplitude table is 1.86466e-5 mm and actual max from per-increment CSV is 1.85908e-5 mm. Terminal energy residual 11.68% W; fixed receiver-formula residual 0.118% peak / 5.607% terminal. Snapshot guard audit uses conservative node-in-refined-element and nearest coarse element centroid definitions; wake/refined band geometry caveat disclosed.",
+    "expected_numerical_result": "Independent review of C1 DIAG2 fewer-transfer job 1431535 (Exit 0): verify c11 resume, fixed 1.50e-4 mm remesh interval, generic Step-2 max increment bound, unchanged disc/geometry/BC/material/UEL/gates; confirm peak 0.774962 kN (-2.303% vs fixed), 75% crossing 0.006975, common-u2 area 0.998x fixed, terminal c21 0.458312 kN (59.14% solver peak / 59.85% gate peak, not severed), c22 hold-gate stop, guard-policy deviation disclosure, and whether fewer transfers improve post-peak matching and justify a clean full Case 1 run (assessment: improved peak/early post-peak, but clean run NOT justified until c22 halt and guard coverage resolved without gate weakening).",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "requested_review": {
+    "decision_type_B_scientific_acceptance": "Review harvested C1 DIAG2 fewer-transfer job 1431535: verification of actual settings, 10 accepted/4 rejected cycles, crossings, peak/terminal, every Step-1 hold jump and cumulative transfer change, area/work and energy residuals, four-way overlay from (0,0), final mesh-only and inferno damage-only images, and the disclosed guard deviation; assess whether fewer transfers improved post-peak matching.",
+    "decision_type_C_overall_goal": "Master OPEN; review whether evidence justifies one clean full Case 1 run without changing disc radius or weakening gates (assessment: NOT yet justified until cycle-22 hold-gate stop and late-stage coarse/refined guard coverage are resolved). No new PBS job submitted; thesis Case 1 result not replaced."
+  }
+}
