@@ -2,14 +2,16 @@
 % Appendix A provides a brief overview of requirements, inputs, and run sequence;
 % the full software package is to be submitted after 12 January 2027.
 
-\chapter{Brief User Guide}
+\chapter{Brief User Guide and Documentation of Artificial Intelligence Use}
 \label{app:UserManual}
 
-This appendix summarizes the requirements, required input files, and basic execution sequence for the incremental adaptive remeshing and single pre-refinement workflows used in this thesis. Detailed package documentation, command-line references, and scripts are provided in the software package to be submitted after 12 January 2027.
+This appendix summarizes the requirements, required input files, and basic execution sequence for the incremental adaptive remeshing and single pre-refinement workflows used in this thesis (Section~\ref{app:manual-run}), followed by the documentation of artificial-intelligence tools used during its preparation (Section~\ref{app:ai-use}). Detailed package documentation, command-line references, and scripts are provided in the software package to be submitted after 12 January 2027.
 
-\section{Requirements}
+\section{Requirements, input files, and run sequence}
+\label{app:manual-run}
 \label{app:manual-layout}
 
+\paragraph*{Requirements.}
 Running the simulations requires:
 \begin{itemize}
   \item Abaqus/CAE and Abaqus/Standard (used on Abaqus~2024 locally and Abaqus~2023 on the compute cluster);
@@ -18,9 +20,7 @@ Running the simulations requires:
 \end{itemize}
 Offline verification checks and figure regeneration require Python~3 without an Abaqus license.
 
-\section{Required input files and run sequence}
-\label{app:manual-run}
-
+\paragraph*{Required input files and run sequence.}
 The following input files are required before starting a calculation:
 \begin{itemize}
   \item the user subroutine \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for} (three-layer brittle AT2 \texttt{UEL}/\texttt{UMAT} formulation used throughout this work);
@@ -37,6 +37,21 @@ The standard incremental execution sequence is:
 \end{enumerate}
 
 Full usage examples, command-line options, output file formats, and extension instructions are included in the software package to be submitted after 12 January 2027.
+
+\section{Documentation of the Use of Artificial Intelligence}
+\label{app:ai-use}
+
+During the preparation of this thesis, several artificial-intelligence tools were used as supporting tools for understanding, implementation, debugging, result checking and writing. Their use is described below.
+
+ChatGPT, developed by OpenAI, was used at the beginning of the work to understand brittle phase-field fracture theory and its implementation in Abaqus through user elements, user material subroutines and Fortran code. It assisted with the development and debugging of the main phase-field implementation and with understanding solver errors and implementation details.
+
+Google Antigravity was used as a coding assistant during the development of the adaptive-remeshing framework. This included assistance with implementing, restructuring, testing and debugging Python and Fortran routines, preparing simulation workflows, processing simulation outputs and identifying numerical or programming errors.
+
+Command Code, including DeepSeek and other models available through it, was also used for coding assistance, debugging, simulation-result processing and checking intermediate numerical results.
+
+Muse, developed by Meta, was used during the finalisation of the framework and thesis. This included checking and clarifying simulation results, identifying inconsistencies, assisting with final corrections, restructuring and drafting parts of the report, grammatical correction, formatting and improving the consistency of tables, figures and terminology.
+
+AI-generated or AI-assisted code was reviewed, adapted and tested before use. Numerical results reported in this thesis were obtained from Abaqus simulations and checked against the corresponding simulation outputs. AI tools were not treated as independent scientific sources, and literature statements and references were checked against the original publications. The author retains full responsibility for the research decisions, simulation setup and execution, verification, interpretation, written presentation and conclusions of this thesis.
 
 \chapter{Supplementary material and run record}
 \label{app:Supplementary}
