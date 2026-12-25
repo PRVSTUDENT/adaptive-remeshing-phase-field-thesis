@@ -1,0 +1,264 @@
+[BRIDGE_HANDOFF_ID=HND-THESIS-FULL-REVIEW-20261224-032]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-THESIS-FULL-REVIEW-20261224-032",
+    "task_id": "THESIS-BATCH31-32-JARGON-DEFINITIONS-AUDIT-20261225",
+    "title": "Full Thesis PDF Review (Round 32, Combined Batch 31 + Batch 32): Full Page-by-Page Jargon Audit, Plain FEA Definitions (Brittle Phase-Field, E_el, ALLAE), Watchdog/BAND8 Removal, 11 Figures Regenerated (89 pp, 0 Errors)",
+    "model_used": "Gemini Helium (High)",
+    "research_contract": {
+        "goal_id": "THESIS_FULL_REVIEW_V1",
+        "method": "THESIS_REVIEW",
+        "operation": "thesis_chapter_correction",
+        "numerical_uncertainty": "No new simulations run. ALLAE=0.000000 kN*mm (zero artificial strain energy on companion standard elements; UEL fracture energy excluded from Abaqus built-in energy totals) verified against committed supervisor/energy telemetry records. Background HPC jobs remain running on origin/exp/normal-baselines-20261217: Case 3 BAND8 1431457 (longq, R, 23:40/168:00, 16 GB) and Case 2 fixed rerun 1431472 (longq, R, 18:01/168:00, 16 GB).",
+        "expected_numerical_result": "Independent review of the 89-page main.pdf (uploaded by PAD) verifying all Batch 31 and Batch 32 directives: (1) watchdog/watchdog-truncated replaced throughout with maximum wall time reached (figs: max wall time* / max wall*); (2) BAND8/BAND8 pend. replaced throughout Abstract, Nomenclature, Chapters 1-6, headings, tables, captions, and figures with highly refined fixed-mesh reference still running (BAND8 confined solely to Appendix B run-record Table B.7 with plain explanation); (3) plain definitions at first use and in Nomenclature for brittle phase-field, elastic (strain) energy E_el, and Abaqus artificial strain energy ALLAE check (0.0 kN*mm negligible on standard elements; UEL fracture energy excluded from Abaqus built-in energy totals); (4) exhaustive 89-page CS/software jargon audit reducing targeted jargon hits from 342 to 34 across 64 pages (0 remaining in Abstract, Nomenclature, Chapters 1-6, and all figures; remaining 34 are only unfilled declarations.tex p.05, Appendix B archive filenames pp.80-84, and Appendix B Table B.7 run IDs p.88); (5) 11 figures regenerated cleanly preserving gamma=2.8 darkened meshes; (6) 89 pp, 0 compile errors, 0 undefined, 0 multiply defined, OverfullHbox=1 (template XIII only), OverfullVbox=0, declarations.tex untouched/unfilled.",
+        "indicator_type": "NOT_APPLICABLE",
+        "indicator_role": "DOCUMENT_REVIEW",
+        "causal_evidence_status": "MISSING"
+    },
+    "commit_sha": "e7da2e345959015b57946a19cf9c00631f4b6aa6",
+    "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "uploaded_pdf": {
+        "repository_path": "docs/overleaf-thesis/main.pdf",
+        "pages": 89,
+        "bytes": 18730524,
+        "sha256": "E2E41CC120C7D097EB664065372C8324C3AF224732F88D6B58938324BA87C836",
+        "build_command": "pdflatex + bibtex + pdflatex + pdflatex",
+        "compile_errors": 0,
+        "undefined_references_or_citations": 0,
+        "multiply_defined_labels": 0,
+        "overfull_hbox": 1,
+        "overfull_hbox_detail": "main.toc line 6 only (4.06796 pt template XIII).",
+        "overfull_vbox": 0,
+        "declarations_filled": false,
+        "note": "Uploaded directly by PAD alongside this request (not tracked in git). Same main.pdf overwritten in place."
+    },
+    "batch31_32_definitions_added": [
+        "Brittle phase-field: defined plainly at first use in Ch. 1 Introduction (linear-elastic solid with negligible plastic deformation; sharp crack regularized into continuous scalar damage field d in [0,1] over length scale l_0) and in Ch. 2 / Nomenclature.",
+        "Elastic (strain) energy E_el: explicitly named 'elastic (strain) energy' in Nomenclature (p. 13 / XIII) and Ch. 2 Eq. (2.4) (p. 19) alongside fracture energy E_frac.",
+        "Artificial strain energy ALLAE check: added to Nomenclature (p. 13 / XIII) and explicitly reported in Ch. 4 Section 4.5 (p. 63): ALLAE = 0.0 kN*mm (strictly zero / negligible on companion standard elements; UEL uses full 2x2 / 1-GP integration and Abaqus built-in energy totals do not include UEL fracture energy).",
+        "BAND8 & watchdog: removed from Abstract, Nomenclature, Chapters 1-6, headings, tables, captions, and all 11 figures; BAND8 confined strictly to Appendix B run-record Table B.7 with plain definition ('highly refined band-refined fixed-mesh reference for Case 3, 8th mesh attempt, still running')."
+    ],
+    "jargon_replacement_dictionary": {
+        "watchdog / watchdog-truncated": "maximum wall time reached / stopped when the cluster maximum wall time was reached (figs: max wall time* / max wall*)",
+        "BAND8 / BAND8 pend.": "highly refined fixed-mesh reference still running (figs/tables: Ref. running / Fixed-mesh ref. running; BAND8 confined strictly to Appendix B run-record Table B.7 with plain definition)",
+        "BAND6": "earlier coarse-band fixed mesh (main body; BAND6 kept only in Appendix B Table B.7)",
+        "R5 / R9 / R14": "final Case 3 continuation / earlier Case 2 / earlier Case 4 development runs (R5 kept only in Appendix B Table B.7)",
+        "driver / orchestrator": "remeshing procedure / adaptive loop / external remeshing script",
+        "workflow / pipeline / architecture": "numerical procedure / formulation / coupled layout / remeshing strategy",
+        "deck / cards": "Abaqus input file / input-file definitions",
+        "hardcoded / decoupling": "prescribed / fixed / separate / staggered",
+        "overhead": "non-solver wall time (remeshing, state transfer, input-file assembly, and postprocessing)",
+        "dummy": "companion visualization (UMAT) layer",
+        "hotspot": "secondary damage zone / local damage region",
+        "donor": "initial coarse mesh / previous-step mesh",
+        "proxy": "surrogate indicator / approximate indicator",
+        "snapshot": "trigger state / saved output state / recorded state",
+        "manifest / ledger / logs": "summary record / run record / solver output files (.sta/.msg)",
+        "module / CLI / flags / schemas": "subroutine / script options / input parameters / record format",
+        "deployed / Refactor": "executed / reformulate / rewrite",
+        "repository / git / committed / CSV / JSON": "archived data / recorded curves / numerical records (kept only in Appendix B archive filenames and unfilled declarations.tex)",
+        "Python (in main body Ch 1-6)": "removed from main-body physics narrative; scripting & Abaqus 2023/2024 Python 2.7/3.10 tuple detail relocated to Appendix B",
+        "BLOCKED / pre-check / qualifies_native_miseseri / runtime": "disqualified / preliminary check / stress-error eligibility criterion / calculation"
+    },
+    "page_by_page_replacements_summary": {
+        "total_pages_audited": 89,
+        "pages_with_replacements": 64,
+        "targeted_hits_before": 342,
+        "targeted_hits_after": 34,
+        "remaining_hits_breakdown": "0 in Abstract/Nomenclature/Chapters 1-6/all figures; 1 in unfilled declarations.tex (p.05 'repository'); Appendix B archive filenames (.json/.py pp.80-84) and Table B.7 run IDs (BAND8/BAND6/R5 p.88).",
+        "pages": [
+            "p.03: watchdog (1->0); BAND8 (2->0)",
+            "p.07: driver (2->0); workflow (2->0)",
+            "p.09: snapshot (1->0)",
+            "p.11: BAND8 (1->0); R5 (1->0); committed (2->0)",
+            "p.15: workflow (1->0); architectures (1->0); runtime (1->0)",
+            "p.16: BAND8 (1->0); driver (1->0); workflow (2->0)",
+            "p.19: decoupling (1->0)",
+            "p.20: decoupling (1->0)",
+            "p.21: driver (2->0); overhead (1->0); dummy (3->0); hotspot (1->0); Python (7->0)",
+            "p.22: orchestrator (1->0); pipeline (1->0); architecture (1->0); Python (1->0); cards (1->0)",
+            "p.23: driver (6->0); workflow (2->0); hardcoded (1->0); Python (1->0)",
+            "p.24: driver (1->0); BLOCKED (1->0)",
+            "p.26: driver (1->0); workflow (1->0)",
+            "p.28: driver (1->0); SNAPSHOT, snapshot (4->0)",
+            "p.29: module (1->0)",
+            "p.31: watchdog-truncated (2->0)",
+            "p.32: BAND8, BAND8 pend (2->0); driver (1->0); snapshot (1->0); logs (1->0); pre-check (1->0); qualifies_native_miseseri (1->0)",
+            "p.33: watchdog-truncated (1->0); BAND8, BAND8 pend (4->0); committed (1->0)",
+            "p.34: watchdog-truncated (1->0); BAND8 (2->0)",
+            "p.35: qualifies_native_miseseri (1->0)",
+            "p.36: watchdog (1->0); driver (2->0); module (1->0); Python (1->0)",
+            "p.37: hotspot (1->0)",
+            "p.38: driver (3->0); workflow (2->0); hotspot (1->0); Python (1->0)",
+            "p.39: driver (1->0); hotspot (1->0); proxy (1->0); committed, logs (2->0)",
+            "p.40: hotspot (2->0); Committed, committed (2->0)",
+            "p.41: driver (1->0); dummy (1->0)",
+            "p.42: driver (1->0)",
+            "p.44: watchdog-truncated (1->0); BAND8 (2->0); cards (1->0)",
+            "p.45: BAND8 (1->0)",
+            "p.46: driver (1->0)",
+            "p.48: hardcoded (1->0); hotspot (1->0)",
+            "p.49: driver (2->0)",
+            "p.50: R14, R9 (2->0); hotspot (1->0)",
+            "p.51: watchdog-truncated (1->0)",
+            "p.52: watchdog-truncated (1->0); donor (2->0); committed (1->0)",
+            "p.53: watchdog-truncated (1->0); BAND8, BAND8\npend, BAND8 pend (5->0); R5 (1->0); driver (1->0); overhead (1->0); committed, csv, git (3->0)",
+            "p.54: Watchdog, watchdog-truncated (2->0); BAND8 (3->0)",
+            "p.55: driver (1->0); snapshots (1->0); committed (1->0)",
+            "p.57: BAND8 (3->0); BAND6 (1->0); driver (1->0)",
+            "p.59: BAND8 (2->0); R5 (1->0)",
+            "p.60: driver (1->0)",
+            "p.61: orchestrator (1->0); overhead (1->0); hotspot (1->0); flags (1->0)",
+            "p.62: driver (1->0); CSV, committed, csv, json (4->0)",
+            "p.63: BAND8 (4->0); donor (1->0)",
+            "p.64: logs (1->0)",
+            "p.65: watchdog-truncated (1->0); driver (5->0); Overhead, overhead (5->0); ledger (1->0); Python, committed (2->0)",
+            "p.66: watchdog-truncated (2->0); BAND8, BAND8 pend (7->0); Driver, driver (5->0); committed (1->0)",
+            "p.67: watchdog-truncated (1->0); BAND8, BAND8 pend (3->0); R5 (2->0); Driver, driver (3->0); repository (2->0); Committed, committed (4->0)",
+            "p.68: watchdog (1->0); BAND8 (2->0); hotspot (1->0)",
+            "p.69: watchdog-truncated (1->0); driver (3->0); workflow (1->0); Python (1->0)",
+            "p.70: BAND8 (3->0); driver (1->0); committed (1->0)",
+            "p.71: watchdog (1->0); BAND8 (2->0); driver, drivers (2->0); committed (1->0)",
+            "p.72: watchdog-truncated (1->0); BAND8 (4->0); hotspot (1->0); logs (1->0)",
+            "p.73: BAND8 (3->0); orchestrator (1->0); architectural (1->0); Refactor (1->0); logs (1->0)",
+            "p.74: watchdog-truncated (1->0); BAND8 (1->0); driver (3->0); Python (1->0)",
+            "p.75: watchdog (1->0); BAND8 (5->0); driver (1->0)",
+            "p.76: orchestrator (1->0); Refactor (1->0); logs (1->0)",
+            "p.77: snapshot (1->0); manifest (1->0); module (1->0)",
+            "p.78: CLI, flags, schemas (3->0)",
+            "p.80: driver (1->0); deployed (1->0); snapshot, snapshots (3->0); Python, committed, json (8->5)",
+            "p.81: driver (1->0); dummy (1->0); proxy (1->0); snapshot (2->0); Committed, committed, json (3->1)",
+            "p.82: driver (1->0); architecture (1->0); dummy (1->0); proxy (1->0); snapshot (3->0); Committed, committed (3->0)",
+            "p.83: BAND8 (1->0); driver (1->0); architecture (1->0); dummy (1->0); proxy (1->0); snapshot (1->0); Committed, committed, json (4->2)",
+            "p.84: driver (1->0); architecture (1->0); dummy (1->0); proxy (1->0); snapshot (2->0); Committed, committed, json (3->1)"
+        ]
+    },
+    "review_artifacts": [
+        {
+            "repository_path": "docs/overleaf-thesis/abstract.tex",
+            "sha256": "1997631835EB94A9D9E83DE795D85A295CE97B400B32FDAA463B45141B30A9A3",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/abstract.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/nomenclature.tex",
+            "sha256": "9D2AB40DA30F7F042AAFE78AD3E7CFD26DBB31B8186999DBBBFC48ADE4BEC013",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/nomenclature.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/introduction.tex",
+            "sha256": "564086A344BFA286BF51C08D60D6F832EE6FDD7C8A55E95A0EEF9717176DA8D7",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/introduction.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/theory.tex",
+            "sha256": "E79D39A99D52BDD200AEEDDE04DAE46FCA9635CB0E4823FA398A6510D7A17451",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/theory.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/method-a.tex",
+            "sha256": "B307B5C90D2E631B0EAAED7BB5FC31ED35E11D6C936A3879F2EBCD961EE15E5B",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/method-a.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/method-c.tex",
+            "sha256": "CF07C999FF311985982C84DEE50E68CCBD0FFC8B5FF30377F571F8E04475555D",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/method-c.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/discussion.tex",
+            "sha256": "6B07BDDA866796FA405510DA2FF99AE22271CFF48BF3B56B4C80E91FAA4981B4",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/discussion.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/summary.tex",
+            "sha256": "E849554545DF3404AC8F6155E7D4A19E2BF04D4FADACB49120778D8E2F04A816",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/summary.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/appendix.tex",
+            "sha256": "2C2F7517E7932B9376DC2DB502651878754BA08772BB3424DEF148A5B9BCF716",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/appendix.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch3_c2_s3_trigger_damage.pdf",
+            "sha256": "12B67818546AD03063F541E7CEB3D9CEBC468148B909A0A04A1DCC2FC24BB799",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/figures/fig_ch3_c2_s3_trigger_damage.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch3_c2_s8_rf_u.pdf",
+            "sha256": "E0F7213AF22702F3EAD2054B6262C3B0FF6E7FDBAAC6A336C671DC82C3D9F493",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/figures/fig_ch3_c2_s8_rf_u.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch3_f1859_rf_curves.pdf",
+            "sha256": "C7911D34E57AA1D23B953EBC33342AB948544764B9862A303DC6D7406404FC41",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/figures/fig_ch3_f1859_rf_curves.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch3_normal_c2_mesh_damage.pdf",
+            "sha256": "EBA28F639ADD5ED35BE1C8289E73E1F2A04238F1C89D686F9F2A0D100EEC58E4",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/figures/fig_ch3_normal_c2_mesh_damage.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch4_c2_rf_u.pdf",
+            "sha256": "E71CB734014CF76185B7FBFBB433C687E5DE6E077CD9D7F9C073E3E763329157",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/figures/fig_ch4_c2_rf_u.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch4_c3_rf_u_full.pdf",
+            "sha256": "446F61D2E455B956439A6B4FF8ACF712EB9850A4AA218FABDC56BDBA664DE647",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/figures/fig_ch4_c3_rf_u_full.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch4_cases124_final_rf_u.pdf",
+            "sha256": "C796B48DA00F8E47DC05DE11475D3FECF36BE7A636097559CCCEF7E7C06BCB8A",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/figures/fig_ch4_cases124_final_rf_u.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch4_cost_efficiency.pdf",
+            "sha256": "3E03C37CAEF50A82C5FACED15CE65850295C3DBA2BBF9427FBB69026FAC716FB",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/figures/fig_ch4_cost_efficiency.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch4_energy_balance.pdf",
+            "sha256": "B6B776AC85C2263EF118F8F92432D1BFF21F0B917EC28B6BEEDDE44C4194EC4F",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/figures/fig_ch4_energy_balance.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch4_normal_c1_c2_c4_mesh_damage.pdf",
+            "sha256": "2134AFB16F98A00528ECD9A64507B5EECB361D54C5A22BE73D310645658EBF8E",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/figures/fig_ch4_normal_c1_c2_c4_mesh_damage.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch4_workflow_flowchart.pdf",
+            "sha256": "14FE09378DD0B54A5F4A021E255371759121106239B09921EF2D4E3572F1562E",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e7da2e345959015b57946a19cf9c00631f4b6aa6/docs/overleaf-thesis/figures/fig_ch4_workflow_flowchart.pdf",
+            "http_status": 200
+        }
+    ],
+    "background_jobs": {
+        "case3_band8": "1431457.mmaster02 running on longq (1 CPU, 16 GB, elapsed 23:40 / 168:00 walltime; decision ~31 Dec)",
+        "case2_fixed_rerun": "1431472.mmaster02 running on longq (1 CPU, 16 GB, elapsed 18:01 / 168:00 walltime; 50,024-el fixed mesh, FIELD freq=100, no restart)"
+    },
+    "review_request": "Please inspect the updated 89-page main.pdf (uploaded by PAD) confirming all combined Batch 31 and Batch 32 revisions: (1) complete removal of watchdog/BAND8 from main body, headings, tables, captions, and figures (BAND8 only in Appendix B run record); (2) plain master-student definitions of brittle phase-field, elastic (strain) energy, and ALLAE artificial strain energy check (0.0 kN*mm, UEL energy excluded); (3) full 89-page CS/software jargon replacement audit (342->34 hits across 64 pages, 0 in main body/figures) with physics-first master-student prose; (4) 11 regenerated figures cleanly rendered with zero overlaps; (5) clean 89-page build (0 errors, 0 undef, 0 multdef, OverfullHbox=1 template XIII only) and declarations.tex left unfilled. Return structured review JSON with master_goal_status=OPEN while background jobs 1431457 and 1431472 continue running and declarations.tex remains unfilled."
+}
