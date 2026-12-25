@@ -1,0 +1,86 @@
+[BRIDGE_HANDOFF_ID=HND-THESIS-FULL-REVIEW-20261224-036]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-THESIS-FULL-REVIEW-20261224-036",
+    "task_id": "THESIS-BATCH36-STALLED-FORCE-TERMINOLOGY-20261225",
+    "title": "Full Thesis PDF Review (Round 36, Batch 36): Terminology Cleanup for Stalled Chapter 3 Case 3 Single Pre-Refinement Force (4.325905 kN as Maximum Recorded Force Before Stall, Not Established Peak; 95 pp, 0 Errors)",
+    "model_used": "Gemini Neon (High)",
+    "research_contract": {
+        "goal_id": "THESIS_FULL_REVIEW_V1",
+        "method": "THESIS_REVIEW",
+        "operation": "thesis_chapter_correction",
+        "numerical_uncertainty": "Jobs 1431457 (Case 3 fixed-mesh reference), 1431472 (Case 2 fixed rerun), and 1431538 (Ch. 3 Case 3 Job 2 rerun R2) all remain running on longq; final outcomes remain pending harvest. Zero PBS jobs submitted or modified by this thesis lane.",
+        "expected_numerical_result": "Independent review of the 95-page main.pdf (uploaded by PAD) verifying Batch 36 terminology cleanup across Chapters 3-6 and Tables 3.3 and 4.6 (zero occurrences remaining of 'onset peak', 'peak onset', 'peak initiation', or 'peak-onset' across all .tex files): (1) 4.325905 kN is consistently labeled as the 'maximum recorded force before stall' (not an established peak), stalled at crack onset at 99.7% of that maximum recorded force; (2) provisional -10.26% comparison against fixed-reference peak-so-far 4.820729 kN and incremental -15.92% provisional comparison are preserved unchanged; (3) separate 4.723666 kN run is not substituted; (4) Abstract, Table 5.1, and Appendix B audited and confirmed already clean; (5) Batch 33 front matter/declarations (date & signature blank) and Batch 34 figures/palette/Tables 4.10-4.11/reduced repetition preserved; (6) 95 pp, 0 compile errors, 0 undefined, 0 multiply defined, 0 ?? pages, OverfullHbox=1 (template main.toc XIII only), OverfullVbox=0.",
+        "indicator_type": "NOT_APPLICABLE",
+        "indicator_role": "DOCUMENT_REVIEW",
+        "causal_evidence_status": "MISSING"
+    },
+    "commit_sha": "6bdd720a7af45f29b35f76b248e87bc43e7b6f2c",
+    "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "uploaded_pdf": {
+        "repository_path": "docs/overleaf-thesis/main.pdf",
+        "pages": 95,
+        "bytes": 21068152,
+        "sha256": "C4357A1F7733CCB2A6C3AC63708774D8F13EDC03B91343C419845D8508012B72",
+        "build_command": "pdflatex + bibtex + pdflatex + pdflatex",
+        "compile_errors": 0,
+        "undefined_references_or_citations": 0,
+        "multiply_defined_labels": 0,
+        "double_question_mark_pages": 0,
+        "overfull_hbox": 1,
+        "overfull_hbox_detail": "main.toc line 7 only (4.06796 pt template XIII).",
+        "overfull_vbox": 0,
+        "declaration_date_and_signature_blank": true,
+        "note": "Uploaded directly by PAD alongside this request (not tracked in git). Same main.pdf overwritten in place."
+    },
+    "terminology_audit": {
+        "regex_pattern_checked": "onset peak|peak onset|peak initiation|peak-onset",
+        "remaining_matches_across_all_tex": 0,
+        "files_updated": [
+            "docs/overleaf-thesis/method-a.tex (Fig. 3.12 caption, Sec. 3.5.2 prose & bullets, Fig. 3.14 caption, Table 3.3 caption & Case 3 row, Sec. 3.6 item 1)",
+            "docs/overleaf-thesis/method-c.tex (Table 4.6 caption & Case 3 single pre-ref row, Interpretation bullets 2 & 5, Sec. 4.4.4 fixed-mesh bullet)",
+            "docs/overleaf-thesis/discussion.tex (Sec. 5.1 prose)",
+            "docs/overleaf-thesis/summary.tex (Sec. 6.1 prose)"
+        ],
+        "files_audited_already_clean": [
+            "docs/overleaf-thesis/abstract.tex",
+            "docs/overleaf-thesis/discussion.tex (Table 5.1)",
+            "docs/overleaf-thesis/appendix.tex"
+        ],
+        "numerical_values_changed": false,
+        "separate_4p723666_substituted": false
+    },
+    "review_artifacts": [
+        {
+            "repository_path": "docs/overleaf-thesis/method-a.tex",
+            "sha256": "9A1BDDFB57F1D8C524CA5FF07F6A7B1BB0062FD249719BD773B70320BE8A2EE0",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6bdd720a7af45f29b35f76b248e87bc43e7b6f2c/docs/overleaf-thesis/method-a.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/method-c.tex",
+            "sha256": "5744ACF230CF22366E56C105B6D05C2403142457553F09144F8AFCA674B55AE9",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6bdd720a7af45f29b35f76b248e87bc43e7b6f2c/docs/overleaf-thesis/method-c.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/discussion.tex",
+            "sha256": "2B873615BEAD22770964C1E021E1DF011313555EF4E9348F0D3C290EAA4BEFA2",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6bdd720a7af45f29b35f76b248e87bc43e7b6f2c/docs/overleaf-thesis/discussion.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/summary.tex",
+            "sha256": "CF575D8A15B21A0830DB29631D458F1ED223E80E4D4F96A3B9E85DD09E8B7F04",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6bdd720a7af45f29b35f76b248e87bc43e7b6f2c/docs/overleaf-thesis/summary.tex",
+            "http_status": 200
+        }
+    ],
+    "background_jobs": {
+        "case3_fixed_ref_1431457": "RUNNING on longq (1 CPU, 16 GB, elapsed 31:27 / 168:00 walltime; untouched)",
+        "case2_fixed_rerun_1431472": "RUNNING on longq (1 CPU, 16 GB, elapsed 25:49 / 168:00 walltime; untouched)",
+        "ch3_case3_rerun_r2_1431538": "RUNNING on longq (1 CPU, 16 GB, elapsed 00:20 / 168:00 walltime; submitted by separate normal-baselines lane, untouched)"
+    },
+    "review_request": "Please inspect the updated 95-page main.pdf (uploaded by PAD) verifying Batch 36: (1) stalled Chapter 3 Case 3 single pre-refinement value 4.325905 kN is consistently described as 'maximum recorded force before stall' (not an established peak or onset peak), stalled at crack onset at 99.7% of that force, with zero remaining 'onset peak' / 'peak onset' / 'peak initiation' occurrences across the manuscript; (2) numerical values unchanged, provisional -10.26% and -15.92% comparisons vs. fixed-reference peak-so-far 4.820729 kN preserved, and separate 4.723666 kN run not substituted; (3) Batch 33 front matter/declarations (date & signature blank), Batch 34 figures/palette/Tables 4.10-4.11, and Batch 35 provisional disclosures preserved; (4) 95 pp, 0 errors/undef/multdef/??, OverfullHbox=1 (template TOC XIII only). Return structured review JSON with master_goal_status=OPEN while background jobs 1431457, 1431472, and 1431538 continue running."
+}
