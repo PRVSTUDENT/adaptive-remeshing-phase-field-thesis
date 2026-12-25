@@ -1,0 +1,1158 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C3PEAKA-STOP-BPREP-20261225-017]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C3PEAKA-STOP-BPREP-20261225-017",
+  "task_id": "AUTODRV_C3PEAKA_STOP_BPREP_20261225_017",
+  "title": "25 Dec 2026 Case 3 Variant A stopped (F, walltime 02:30:17) + peak harvest (4.5216326 kN, -6.204% vs fixed 4.820729; 14 guard rejections/halvings) + Variant B R=6*l0 donor previews ready, awaiting author visual approval",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "652c2461281be666c3aef0f6c8be2360455aaaef",
+  "model_used": "Command Code coordinator (author-authorized guarded PBS qdel of 1431539 only; guarded read-only SSH inspection/copy; harvest/plot/preview rendering).",
+  "author_decision_executed": {
+    "instruction": "Stop Variant A now and prepare Variant B; stop only PBS job 1431539.mmaster02; preserve evidence; no Variant B submission until author visual approval.",
+    "pbs_action": "qdel 1431539.mmaster02",
+    "job_id": "1431539.mmaster02",
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_PEAKA_MQ64",
+    "verified_final_pbs_state": "F",
+    "exit_status": 271,
+    "resources_used_walltime": "02:30:17",
+    "resources_used_cput": "02:26:33",
+    "exec_host": "mnode042/0",
+    "queue_slot_released": true,
+    "active_queue_check": "1431539.mmaster02 absent from active queue after qdel; remaining active user jobs: 1431457 R longq (1431457.mmaster02), 1431472 R longq (1431472.mmaster02), 1431540 R mediumq (1431540.mmaster02). 1430587.mmaster02 was already finished before this task and was not touched.",
+    "jobs_untouched": [
+      "1431457.mmaster02",
+      "1431472.mmaster02",
+      "1431540.mmaster02",
+      "1430587.mmaster02"
+    ],
+    "remote_run_dir_preserved": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc4l0_peaka_mediumq64_entryq",
+    "preserved_remote": "checkpoint.json, full_history.json/csv, driver.log.jsonl, cycle_cost_breakdown.csv/json, cost_accounting.json, all attempt directories, config_snapshot and manifest retained; no cleanup/deletion performed"
+  },
+  "variant_a_harvest": {
+    "schema": "C3_V21DISC4L0_PEAKA_HARVEST_V1",
+    "date": "2026-12-25",
+    "case_id": "case3",
+    "variant": "A_fewer_transfers_disc4l0",
+    "job_id": "1431539.mmaster02",
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_PEAKA_MQ64",
+    "queue": "mediumq",
+    "exec_host": "mnode042/0",
+    "pbs_final_state": "F",
+    "pbs_exit_status": 271,
+    "pbs_stop_action": "qdel 1431539.mmaster02; verified no longer in active queue; only this job stopped",
+    "pbs_walltime": "02:30:17",
+    "pbs_cput": "02:26:33",
+    "config_source": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v15.json",
+    "config_source_sha256": "FA5D9D194A0FAC142F96A167F2540A951DF39FCF9DD5DEE18283802A8681A33A",
+    "config_snapshot_sha256": "B6A4267501D6CBD3172DE5693AAB7CF78503F6CB2FEF93B52E82A8A9EBE61153",
+    "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc4l0_donor_v21/PK_C3_DISC4L0_D0.inp",
+    "donor_disc_radius_l0": 4.0,
+    "donor_disc_radius_mm": 1.14,
+    "donor_coarse_curve_source": "results/validation/adaptive_increment_controller_v1/C3_donor_coarse_odb_extract_20261223.json.gz",
+    "donor_coarse_curve_sha256": "9B7063801AFF3D91F0A4B44533BAB9491333ACEB06E057278C58C48D83EA9364",
+    "donor_curve_cutoff_inc": 451,
+    "donor_endpoint_u2_mm": 0.04286533,
+    "donor_endpoint_rf2_kN": 3.4009839,
+    "accepted_cycles": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "accepted_cycle_count": 5,
+    "rejected_attempts_count": 14,
+    "rejected_statuses": {
+      "REJECTED_COVERAGE_GUARD": 14
+    },
+    "coverage_guard_rejections_halvings": 14,
+    "halvings_by_cycle": {
+      "cycle2": 2,
+      "cycle3": 3,
+      "cycle4": 2,
+      "cycle5": 2,
+      "cycle6": 5
+    },
+    "max_coverage_halvings_allowed": 8,
+    "current_cycle_at_stop": 6,
+    "current_attempt_at_stop": "cycle06_att06_h5 (advance 0.000390625 mm, target u2 0.066693451 mm; killed by qdel)",
+    "latest_completed_attempt": {
+      "cycle": 6,
+      "attempt_id": "cycle06_att05_h4",
+      "halving_level": 4,
+      "advance_mm": 0.00078125,
+      "target_u2_mm": 0.06708407599999999,
+      "u2_end_mm": 0.06708408,
+      "rf2_end_kN": 4.1714303,
+      "outside_refined_nodes": 12,
+      "outside_refined_max_d": 0.23794698,
+      "reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_12_NODES_MAXD_0.2379",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.452828MM_1.589L0"
+      ]
+    },
+    "peak": {
+      "accepted_solver_increment_max_rf2_kN": 4.5216326,
+      "accepted_solver_increment_max_u2_mm": 0.063174048,
+      "accepted_solver_increment_max_cycle": 4,
+      "accepted_solver_increment_max_attempt_id": "cycle04_att03_h2",
+      "accepted_solver_increment_max_phase": "Step 2 increment 4",
+      "accepted_endpoint_max_rf2_kN": 4.4663239,
+      "accepted_endpoint_max_u2_mm": 0.06317783,
+      "accepted_endpoint_max_cycle": 4,
+      "accepted_per_cycle_increment_maxima": [
+        {
+          "cycle": 1,
+          "attempt_id": "cycle01_att01_h0",
+          "max_rf2_kN": 4.3309881,
+          "max_u2_mm": 0.055365326,
+          "max_step": 2,
+          "max_increment": 13,
+          "n_increment_rows": 35
+        },
+        {
+          "cycle": 2,
+          "attempt_id": "cycle02_att03_h2",
+          "max_rf2_kN": 4.4671093,
+          "max_u2_mm": 0.058486548,
+          "max_step": 2,
+          "max_increment": 4,
+          "n_increment_rows": 18
+        },
+        {
+          "cycle": 3,
+          "attempt_id": "cycle03_att04_h3",
+          "max_rf2_kN": 4.4555913,
+          "max_u2_mm": 0.060050937,
+          "max_step": 2,
+          "max_increment": 4,
+          "n_increment_rows": 18
+        },
+        {
+          "cycle": 4,
+          "attempt_id": "cycle04_att03_h2",
+          "max_rf2_kN": 4.5216326,
+          "max_u2_mm": 0.063174048,
+          "max_step": 2,
+          "max_increment": 4,
+          "n_increment_rows": 18
+        },
+        {
+          "cycle": 5,
+          "attempt_id": "cycle05_att03_h2",
+          "max_rf2_kN": 4.4997348,
+          "max_u2_mm": 0.066299048,
+          "max_step": 2,
+          "max_increment": 4,
+          "n_increment_rows": 18
+        }
+      ],
+      "fixed_peak_so_far_kN": 4.820729,
+      "fixed_peak_so_far_u2_mm": 0.07055151,
+      "variant_a_vs_fixed_pct": -6.204381121610436,
+      "variant_a_endpoint_vs_fixed_pct": -7.3516909994318365,
+      "previous_incremental_peak_kN": 4.0531747,
+      "previous_incremental_u2_mm": 0.05536533,
+      "previous_incremental_vs_fixed_pct": -15.92195495743487,
+      "variant_a_vs_previous_pct": 11.5578018386427,
+      "continuation_target_kN": 4.58,
+      "target_reached": false,
+      "variant_a_vs_target_pct": -1.2743973799126618,
+      "trend": "peak at accepted cycle 4; accepted cycle 5 per-increment max 4.4997348 kN (-0.484%); all completed cycle-6 trial endpoints lower (4.1714-4.3363 kN) and coverage-rejected"
+    },
+    "transfer_count": {
+      "accepted_remesh_state_transfer_operations": 5,
+      "accepted_operations_through_peak_cycle": 4,
+      "accepted_operations_strictly_before_peak_cycle": 3,
+      "total_cycle_attempts_at_stop": 19,
+      "rejected_cycle_attempts_at_stop": 14
+    },
+    "step1_hold_and_cumulative_transfer_force_change": {
+      "per_accepted_cycle": [
+        {
+          "cycle": 1,
+          "attempt_id": "cycle01_att01_h0",
+          "donor_rf2_kN": 3.4009839,
+          "hold_jump_pct": 0.1082,
+          "delta_hold_kN": 0.0036798645798000003,
+          "cumulative_hold_kN": 0.0036798645798000003
+        },
+        {
+          "cycle": 2,
+          "attempt_id": "cycle02_att03_h2",
+          "donor_rf2_kN": 4.2939854,
+          "hold_jump_pct": -0.9753,
+          "delta_hold_kN": -0.0418792396062,
+          "cumulative_hold_kN": -0.0381993750264
+        },
+        {
+          "cycle": 3,
+          "attempt_id": "cycle03_att04_h3",
+          "donor_rf2_kN": 4.4336481,
+          "hold_jump_pct": -1.4624,
+          "delta_hold_kN": -0.06483766981439999,
+          "cumulative_hold_kN": -0.1030370448408
+        },
+        {
+          "cycle": 4,
+          "attempt_id": "cycle04_att03_h2",
+          "donor_rf2_kN": 4.4211428,
+          "hold_jump_pct": -1.8489,
+          "delta_hold_kN": -0.08174250922920001,
+          "cumulative_hold_kN": -0.18477955407000002
+        },
+        {
+          "cycle": 5,
+          "attempt_id": "cycle05_att03_h2",
+          "donor_rf2_kN": 4.4663239,
+          "hold_jump_pct": -2.7267,
+          "delta_hold_kN": -0.1217832537813,
+          "cumulative_hold_kN": -0.3065628078513
+        }
+      ],
+      "latest_accepted_hold_jump_pct": -2.7267,
+      "latest_accepted_hold_delta_kN": -0.1217832537813,
+      "latest_cycle6_trial_hold_jump_pct": -3.7457,
+      "latest_cycle6_trial_hold_delta_kN": -0.1658777,
+      "cumulative_accepted_step1_hold_loss_kN": -0.3065628078513,
+      "cumulative_hold_loss_pct_of_donor_3p4009839_kN": -9.013944695571773,
+      "cumulative_hold_loss_pct_of_accepted_peak": -6.779914136573148
+    },
+    "healing_and_snap": {
+      "accepted_d_healing_max": 0,
+      "accepted_h_healing_max": 0,
+      "rejected_d_healing_max": 0,
+      "rejected_h_healing_max": 0,
+      "snap_exception_applied_count": 0,
+      "snap_exception_status": "no accepted snap exception; latest rejected trials evaluated ineligible (BREACH_NOT_HOLD_JUMP_ONLY)",
+      "holes_untouched_all_accepted": true
+    },
+    "elements": {
+      "donor_elements": 5600,
+      "accepted_elements_range": [
+        5899,
+        8520
+      ],
+      "peak_cycle_elements": 7413,
+      "final_accepted_elements": 8520,
+      "completed_attempt_elements_range": [
+        5899,
+        9573
+      ],
+      "peak_snapshot_geometry": {
+        "nodes": 6730,
+        "elems": 7413,
+        "q4": 5622,
+        "t3": 1791,
+        "d_max": 1.0,
+        "d_min": 0.0
+      }
+    },
+    "accepted_cycles_detail": [
+      {
+        "cycle": 1,
+        "attempt_id": "cycle01_att01_h0",
+        "status": "ACCEPTED",
+        "u2_start_mm": 0.04286533,
+        "u2_end_mm": 0.05536533,
+        "advance_mm": 0.0125,
+        "halving_level": 0,
+        "rf2_end_kN": 4.2939854,
+        "rf2_pct_of_peak": 100.0,
+        "rf2_hold_end_jump_pct": 0.1082,
+        "elems": 5899,
+        "q4": 5128,
+        "t3": 771,
+        "n_nodes": 5726,
+        "tip_x_mm": 10.44592335,
+        "tip_y_mm": 70.09002305,
+        "max_d_end": 0.925385,
+        "nodes_d_ge_0p5": 51,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "snap_exception_applied": false,
+        "snap_exception_reasons": [],
+        "holes_untouched": true,
+        "coverage_guard_passed": true,
+        "coverage_guard_reasons": [],
+        "outside_refined_nodes": 0,
+        "outside_refined_max_d": 0.0,
+        "tip_to_coarse_refined_boundary_l0": 3.667438398550364,
+        "per_increment_max_rf2_kN": 4.3309881,
+        "per_increment_max_u2_mm": 0.055365326,
+        "per_increment_max_phase": "Step 2 increment 13",
+        "solver_wall_sec": 111.59473,
+        "preprocessing_wall_sec": 191.502484,
+        "postprocess_wall_sec": 10.530746,
+        "total_increments": 35,
+        "total_iterations": 225,
+        "total_cutbacks": 0
+      },
+      {
+        "cycle": 2,
+        "attempt_id": "cycle02_att03_h2",
+        "status": "ACCEPTED",
+        "u2_start_mm": 0.05536533,
+        "u2_end_mm": 0.05849033,
+        "advance_mm": 0.003125,
+        "halving_level": 2,
+        "rf2_end_kN": 4.4336481,
+        "rf2_pct_of_peak": 100.0,
+        "rf2_hold_end_jump_pct": -0.9753,
+        "elems": 6385,
+        "q4": 5286,
+        "t3": 1099,
+        "n_nodes": 6048,
+        "tip_x_mm": 11.080788962,
+        "tip_y_mm": 69.943706537,
+        "max_d_end": 1.0,
+        "nodes_d_ge_0p5": 138,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "snap_exception_applied": false,
+        "snap_exception_reasons": [],
+        "holes_untouched": true,
+        "coverage_guard_passed": true,
+        "coverage_guard_reasons": [],
+        "outside_refined_nodes": 0,
+        "outside_refined_max_d": 0.0,
+        "tip_to_coarse_refined_boundary_l0": 3.395878850808197,
+        "per_increment_max_rf2_kN": 4.4671093,
+        "per_increment_max_u2_mm": 0.058486548,
+        "per_increment_max_phase": "Step 2 increment 4",
+        "solver_wall_sec": 88.314427,
+        "preprocessing_wall_sec": 191.467571,
+        "postprocess_wall_sec": 7.230089,
+        "total_increments": 18,
+        "total_iterations": 168,
+        "total_cutbacks": 0
+      },
+      {
+        "cycle": 3,
+        "attempt_id": "cycle03_att04_h3",
+        "status": "ACCEPTED",
+        "u2_start_mm": 0.05849033,
+        "u2_end_mm": 0.06005283,
+        "advance_mm": 0.0015625,
+        "halving_level": 3,
+        "rf2_end_kN": 4.4211428,
+        "rf2_pct_of_peak": 99.7179,
+        "rf2_hold_end_jump_pct": -1.4624,
+        "elems": 6982,
+        "q4": 5509,
+        "t3": 1473,
+        "n_nodes": 6458,
+        "tip_x_mm": 11.8873501,
+        "tip_y_mm": 69.9341278,
+        "max_d_end": 1.0,
+        "nodes_d_ge_0p5": 246,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "snap_exception_applied": false,
+        "snap_exception_reasons": [],
+        "holes_untouched": true,
+        "coverage_guard_passed": true,
+        "coverage_guard_reasons": [],
+        "outside_refined_nodes": 0,
+        "outside_refined_max_d": 0.0,
+        "tip_to_coarse_refined_boundary_l0": 2.404612592345505,
+        "per_increment_max_rf2_kN": 4.4555913,
+        "per_increment_max_u2_mm": 0.060050937,
+        "per_increment_max_phase": "Step 2 increment 4",
+        "solver_wall_sec": 148.78431,
+        "preprocessing_wall_sec": 235.307046,
+        "postprocess_wall_sec": 8.934632,
+        "total_increments": 18,
+        "total_iterations": 212,
+        "total_cutbacks": 0
+      },
+      {
+        "cycle": 4,
+        "attempt_id": "cycle04_att03_h2",
+        "status": "ACCEPTED",
+        "u2_start_mm": 0.06005283,
+        "u2_end_mm": 0.06317783,
+        "advance_mm": 0.003125,
+        "halving_level": 2,
+        "rf2_end_kN": 4.4663239,
+        "rf2_pct_of_peak": 100.0,
+        "rf2_hold_end_jump_pct": -1.8489,
+        "elems": 7413,
+        "q4": 5622,
+        "t3": 1791,
+        "n_nodes": 6730,
+        "tip_x_mm": 12.889036224,
+        "tip_y_mm": 69.755227496,
+        "max_d_end": 1.0,
+        "nodes_d_ge_0p5": 353,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "snap_exception_applied": false,
+        "snap_exception_reasons": [],
+        "holes_untouched": true,
+        "coverage_guard_passed": true,
+        "coverage_guard_reasons": [],
+        "outside_refined_nodes": 0,
+        "outside_refined_max_d": 0.0,
+        "tip_to_coarse_refined_boundary_l0": 2.5794110160911066,
+        "per_increment_max_rf2_kN": 4.5216326,
+        "per_increment_max_u2_mm": 0.063174048,
+        "per_increment_max_phase": "Step 2 increment 4",
+        "solver_wall_sec": 155.506223,
+        "preprocessing_wall_sec": 219.96355,
+        "postprocess_wall_sec": 10.149509,
+        "total_increments": 18,
+        "total_iterations": 214,
+        "total_cutbacks": 0
+      },
+      {
+        "cycle": 5,
+        "attempt_id": "cycle05_att03_h2",
+        "status": "ACCEPTED",
+        "u2_start_mm": 0.06317783,
+        "u2_end_mm": 0.06630283,
+        "advance_mm": 0.003125,
+        "halving_level": 2,
+        "rf2_end_kN": 4.4276349,
+        "rf2_pct_of_peak": 99.1338,
+        "rf2_hold_end_jump_pct": -2.7267,
+        "elems": 8520,
+        "q4": 6221,
+        "t3": 2299,
+        "n_nodes": 7583,
+        "tip_x_mm": 14.125278738,
+        "tip_y_mm": 69.735163644,
+        "max_d_end": 1.0,
+        "nodes_d_ge_0p5": 504,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "snap_exception_applied": false,
+        "snap_exception_reasons": [],
+        "holes_untouched": true,
+        "coverage_guard_passed": true,
+        "coverage_guard_reasons": [],
+        "outside_refined_nodes": 0,
+        "outside_refined_max_d": 0.0,
+        "tip_to_coarse_refined_boundary_l0": 2.7785064407633633,
+        "per_increment_max_rf2_kN": 4.4997348,
+        "per_increment_max_u2_mm": 0.066299048,
+        "per_increment_max_phase": "Step 2 increment 4",
+        "solver_wall_sec": 167.659144,
+        "preprocessing_wall_sec": 232.556964,
+        "postprocess_wall_sec": 8.140694,
+        "total_increments": 18,
+        "total_iterations": 218,
+        "total_cutbacks": 0
+      }
+    ],
+    "rejected_attempts_detail": [
+      {
+        "cycle": 2,
+        "attempt_id": "cycle02_att01_h0",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 0,
+        "advance_mm": 0.0125,
+        "target_u2_mm": 0.067865326,
+        "u2_end_mm": 0.06786533,
+        "rf2_end_kN": 4.8421846,
+        "rf2_hold_end_jump_pct": -0.9753,
+        "elems": 6385,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_24_NODES_MAXD_0.3881",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.108168MM_0.380L0"
+        ],
+        "outside_refined_nodes": 24,
+        "outside_refined_max_d": 0.38806918,
+        "tip_to_coarse_refined_boundary_l0": 0.3795371127820642,
+        "solver_wall_sec": 194.435698
+      },
+      {
+        "cycle": 2,
+        "attempt_id": "cycle02_att02_h1",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 1,
+        "advance_mm": 0.00625,
+        "target_u2_mm": 0.061615326,
+        "u2_end_mm": 0.06161533,
+        "rf2_end_kN": 4.6036604,
+        "rf2_hold_end_jump_pct": -0.9753,
+        "elems": 6385,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_1_NODES_MAXD_0.1530"
+        ],
+        "outside_refined_nodes": 1,
+        "outside_refined_max_d": 0.15296445,
+        "tip_to_coarse_refined_boundary_l0": 2.462746602154431,
+        "solver_wall_sec": 110.247175
+      },
+      {
+        "cycle": 3,
+        "attempt_id": "cycle03_att01_h0",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 0,
+        "advance_mm": 0.0125,
+        "target_u2_mm": 0.070990326,
+        "u2_end_mm": 0.07099033,
+        "rf2_end_kN": 4.8298936,
+        "rf2_hold_end_jump_pct": -1.4624,
+        "elems": 6982,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_22_NODES_MAXD_0.9829",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+        ],
+        "outside_refined_nodes": 22,
+        "outside_refined_max_d": 0.98294728,
+        "tip_to_coarse_refined_boundary_l0": 0.0,
+        "solver_wall_sec": 262.56197
+      },
+      {
+        "cycle": 3,
+        "attempt_id": "cycle03_att02_h1",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 1,
+        "advance_mm": 0.00625,
+        "target_u2_mm": 0.064740326,
+        "u2_end_mm": 0.06474033,
+        "rf2_end_kN": 4.6653687,
+        "rf2_hold_end_jump_pct": -1.4624,
+        "elems": 6982,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_9_NODES_MAXD_0.2679",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.282646MM_0.992L0"
+        ],
+        "outside_refined_nodes": 9,
+        "outside_refined_max_d": 0.26787618,
+        "tip_to_coarse_refined_boundary_l0": 0.9917412086340345,
+        "solver_wall_sec": 180.365802
+      },
+      {
+        "cycle": 3,
+        "attempt_id": "cycle03_att03_h2",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 2,
+        "advance_mm": 0.003125,
+        "target_u2_mm": 0.061615326000000005,
+        "u2_end_mm": 0.06161533,
+        "rf2_end_kN": 4.5222689,
+        "rf2_hold_end_jump_pct": -1.4624,
+        "elems": 6982,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_1_NODES_MAXD_0.1523"
+        ],
+        "outside_refined_nodes": 1,
+        "outside_refined_max_d": 0.15233017,
+        "tip_to_coarse_refined_boundary_l0": 2.404612592345505,
+        "solver_wall_sec": 148.276875
+      },
+      {
+        "cycle": 4,
+        "attempt_id": "cycle04_att01_h0",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 0,
+        "advance_mm": 0.0125,
+        "target_u2_mm": 0.072552826,
+        "u2_end_mm": 0.07255283,
+        "rf2_end_kN": 4.7069451,
+        "rf2_hold_end_jump_pct": -1.8489,
+        "elems": 7413,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_35_NODES_MAXD_0.8625",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+        ],
+        "outside_refined_nodes": 35,
+        "outside_refined_max_d": 0.86247269,
+        "tip_to_coarse_refined_boundary_l0": 0.0,
+        "solver_wall_sec": 274.948359
+      },
+      {
+        "cycle": 4,
+        "attempt_id": "cycle04_att02_h1",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 1,
+        "advance_mm": 0.00625,
+        "target_u2_mm": 0.066302826,
+        "u2_end_mm": 0.06630283,
+        "rf2_end_kN": 4.5856988,
+        "rf2_hold_end_jump_pct": -1.8489,
+        "elems": 7413,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_8_NODES_MAXD_0.2020",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.273503MM_0.960L0"
+        ],
+        "outside_refined_nodes": 8,
+        "outside_refined_max_d": 0.20197379,
+        "tip_to_coarse_refined_boundary_l0": 0.9596597246935736,
+        "solver_wall_sec": 191.452362
+      },
+      {
+        "cycle": 5,
+        "attempt_id": "cycle05_att01_h0",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 0,
+        "advance_mm": 0.0125,
+        "target_u2_mm": 0.075677826,
+        "u2_end_mm": 0.07567783,
+        "rf2_end_kN": 4.5298429,
+        "rf2_hold_end_jump_pct": -2.7267,
+        "elems": 8520,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_29_NODES_MAXD_0.9835",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+        ],
+        "outside_refined_nodes": 29,
+        "outside_refined_max_d": 0.98345861,
+        "tip_to_coarse_refined_boundary_l0": 0.0,
+        "solver_wall_sec": 309.383475
+      },
+      {
+        "cycle": 5,
+        "attempt_id": "cycle05_att02_h1",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 1,
+        "advance_mm": 0.00625,
+        "target_u2_mm": 0.06942782600000001,
+        "u2_end_mm": 0.06942783,
+        "rf2_end_kN": 4.5103097,
+        "rf2_hold_end_jump_pct": -2.7267,
+        "elems": 8520,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_12_NODES_MAXD_0.2410",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.215629MM_0.757L0"
+        ],
+        "outside_refined_nodes": 12,
+        "outside_refined_max_d": 0.24103772,
+        "tip_to_coarse_refined_boundary_l0": 0.7565929161784735,
+        "solver_wall_sec": 215.150218
+      },
+      {
+        "cycle": 6,
+        "attempt_id": "cycle06_att01_h0",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 0,
+        "advance_mm": 0.0125,
+        "target_u2_mm": 0.07880282599999999,
+        "u2_end_mm": 0.07880283,
+        "rf2_end_kN": 4.2896813,
+        "rf2_hold_end_jump_pct": -3.7457,
+        "elems": 9573,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_44_NODES_MAXD_0.9677",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+        ],
+        "outside_refined_nodes": 44,
+        "outside_refined_max_d": 0.96769775,
+        "tip_to_coarse_refined_boundary_l0": 0.0,
+        "solver_wall_sec": 287.516774
+      },
+      {
+        "cycle": 6,
+        "attempt_id": "cycle06_att02_h1",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 1,
+        "advance_mm": 0.00625,
+        "target_u2_mm": 0.072552826,
+        "u2_end_mm": 0.07255283,
+        "rf2_end_kN": 4.336284,
+        "rf2_hold_end_jump_pct": -3.7457,
+        "elems": 9573,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_24_NODES_MAXD_0.4247",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.132677MM_0.466L0"
+        ],
+        "outside_refined_nodes": 24,
+        "outside_refined_max_d": 0.42472844,
+        "tip_to_coarse_refined_boundary_l0": 0.4655345518533441,
+        "solver_wall_sec": 205.597445
+      },
+      {
+        "cycle": 6,
+        "attempt_id": "cycle06_att03_h2",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 2,
+        "advance_mm": 0.003125,
+        "target_u2_mm": 0.069427826,
+        "u2_end_mm": 0.06942783,
+        "rf2_end_kN": 4.2937389,
+        "rf2_hold_end_jump_pct": -3.7457,
+        "elems": 9573,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_14_NODES_MAXD_0.2602",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.456237MM_1.601L0"
+        ],
+        "outside_refined_nodes": 14,
+        "outside_refined_max_d": 0.26020254,
+        "tip_to_coarse_refined_boundary_l0": 1.6008329481070673,
+        "solver_wall_sec": 169.654524
+      },
+      {
+        "cycle": 6,
+        "attempt_id": "cycle06_att04_h3",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 3,
+        "advance_mm": 0.0015625,
+        "target_u2_mm": 0.06786532599999999,
+        "u2_end_mm": 0.06786533,
+        "rf2_end_kN": 4.2127371,
+        "rf2_hold_end_jump_pct": -3.7457,
+        "elems": 9573,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_13_NODES_MAXD_0.2453",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.452828MM_1.589L0"
+        ],
+        "outside_refined_nodes": 13,
+        "outside_refined_max_d": 0.24527474,
+        "tip_to_coarse_refined_boundary_l0": 1.5888689229546535,
+        "solver_wall_sec": 168.190671
+      },
+      {
+        "cycle": 6,
+        "attempt_id": "cycle06_att05_h4",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 4,
+        "advance_mm": 0.00078125,
+        "target_u2_mm": 0.06708407599999999,
+        "u2_end_mm": 0.06708408,
+        "rf2_end_kN": 4.1714303,
+        "rf2_hold_end_jump_pct": -3.7457,
+        "elems": 9573,
+        "rejection_reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_12_NODES_MAXD_0.2379",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.452828MM_1.589L0"
+        ],
+        "outside_refined_nodes": 12,
+        "outside_refined_max_d": 0.23794698,
+        "tip_to_coarse_refined_boundary_l0": 1.5888689229546535,
+        "solver_wall_sec": 165.533071
+      }
+    ],
+    "cost": {
+      "all_cycle_attempts_count": 19,
+      "accepted_attempts_count": 5,
+      "rejected_attempts_count": 14,
+      "all_cycle_attempts_total_cycle_sec": 7824.489,
+      "all_cycle_attempts_preprocessing_sec": 4063.314,
+      "all_cycle_attempts_abaqus_solve_sec": 3555.173,
+      "all_cycle_attempts_postprocess_sec": 205.915,
+      "accepted_total_cycle_sec": 1787.661,
+      "rejected_total_cycle_sec": 6036.827,
+      "accepted_preprocessing_sec": 1070.798,
+      "rejected_preprocessing_sec": 2992.517,
+      "accepted_abaqus_solve_sec": 671.859,
+      "rejected_abaqus_solve_sec": 2883.314,
+      "accepted_postprocess_sec": 44.986,
+      "rejected_postprocess_sec": 160.93,
+      "donor_total_cycle_sec": 954.266,
+      "pbs_final_walltime": "02:30:17",
+      "pbs_final_cput": "02:26:33",
+      "pbs_exit_status": 271,
+      "pbs_stop_action": "qdel 1431539.mmaster02 (author decision; only this job stopped)",
+      "pbs_other_jobs_untouched": "1431457 R longq; 1431472 R longq; 1431540 R mediumq; 1430587 already finished before this task"
+    },
+    "files": {
+      "rf_u_csv": {
+        "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_RF_u_from_zero_20261225.csv",
+        "sha256": "2417C029002FBF7B5A8538AC71C228CFB5FCCAE97FAA05DC28DFDF70C57D5089",
+        "rows_incl_donor": 559
+      },
+      "rf_u_curve_png": {
+        "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_RF_u_from_zero_20261225.png",
+        "sha256": "73330C3F29C9AC7F5AF2AD45F72D394F90488E2B1E1D443B246E4B60BEB045D1"
+      },
+      "comparison_csv": {
+        "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_COMPARISON_20261225.csv",
+        "sha256": "2576D2146CC8320A5D0CF9C8716C81269ECB2ED64AB9AE004C56B1CD19CA8534"
+      },
+      "comparison_md": {
+        "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_COMPARISON_20261225.md",
+        "sha256": "3B24A3ACEF24B133AEC38FF60D8EA910A1798A76CA1E20DCC0282D8682D10EC1"
+      },
+      "comparison_json": {
+        "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_COMPARISON_20261225.json",
+        "sha256": "EFF8A5F9BB3419BB47359059DFC380A7B314811E9BD1A5D92837C163D5A221D7"
+      },
+      "peak_mesh_only_png": {
+        "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_cycle04_peak_mesh_only.png",
+        "sha256": "E05282DE00504F11AD8969060D8FB757F1F1B62C81041CC9889CCC1835DC2B7D"
+      },
+      "peak_damage_only_png": {
+        "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_cycle04_peak_damage_only.png",
+        "sha256": "C9E81407236186BC3EC39324F83E5381B1D27AF6D6913314D762A7F978427CEF"
+      },
+      "peak_snapshot": {
+        "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_peaka/attempts/cycle04_att03_h2/mesh_damage_snapshot.json",
+        "sha256": "BFA81146CC5A5A60C6001D9CD994C47ACFDF92B3BA131182D8154CAB569BCA2C"
+      },
+      "evidence_dir": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_peaka",
+      "qstat_stopped_txt": {
+        "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_peaka/qstat_xf_1431539_stopped_20261225.txt",
+        "sha256": "4AB35628C079C65F871E8309F825A7ED10FADAE6D01F091A6F4FDB125186AFA3"
+      }
+    },
+    "thesis_case3_result_replaced": false,
+    "note": "Final preserved history has 14 coverage-guard rejections/halvings (one more cycle06_att05_h4 rejection occurred at 23:16 before the authorized stop; the earlier live snapshot had 13). All values are from preserved job 1431539 files; rejected trials are excluded from accepted peak."
+  },
+  "variant_b_preparation": {
+    "schema": "C3_V21DISC6L0_VARIANT_B_PREP_V1",
+    "date": "2026-12-25",
+    "status": "PREPARED_AWAITING_AUTHOR_VISUAL_APPROVAL_NOT_SUBMITTED",
+    "variant": "B_fewer_transfers_disc6l0",
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v16.json",
+    "config_sha256": "8381F48A2F65D8BD27AFC6F29936C022FE69AD1AD1EAAC5059425581C0EB9032",
+    "variant_a_config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v15.json",
+    "variant_a_config_sha256": "FA5D9D194A0FAC142F96A167F2540A951DF39FCF9DD5DEE18283802A8681A33A",
+    "config_diff_vs_variant_a": [
+      {
+        "key": "coarse_donor.deck_rel",
+        "variant_a": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc4l0_donor_v21/PK_C3_DISC4L0_D0.inp",
+        "variant_b": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp"
+      },
+      {
+        "key": "coverage_guard.ahead_h_guard_l0",
+        "variant_a": null,
+        "variant_b": 4.0
+      },
+      {
+        "key": "coverage_guard.notes",
+        "variant_a": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), or (c) crack tip comes within 2*l0 of coarse/refined element boundary. Does not weaken force/healing gates.",
+        "variant_b": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), (c) crack tip comes within 2*l0 of coarse/refined element boundary, or (d) an element within 4*l0 ahead of the tip has h>l0/2. Does not weaken force/healing gates."
+      },
+      {
+        "key": "cycle.refinement.multi_hotspot.disc_radius_l0_mult",
+        "variant_a": 4.0,
+        "variant_b": 6.0
+      },
+      {
+        "key": "cycle.refinement.multi_hotspot.notes",
+        "variant_a": "Detect separated d>=0.30 hotspots connected on the donor mesh (cycle15 hole audit: central-hole N/tip-ahead coarse damage path); each hotspot node defines a 4*l0 refinement disc with 2*l0 guard margin and per-hotspot path-ahead guard; h<=l0/2 enforced; no future path seeded.",
+        "variant_b": "Detect separated d>=0.30 hotspots connected on the donor mesh; each hotspot node defines a 6*l0 refinement disc with 2*l0 guard margin and per-hotspot path-ahead guard; h<=l0/2 enforced; no future path seeded."
+      },
+      {
+        "key": "note",
+        "variant_a": "25 Dec 2026 Case3 peak diagnostic Variant A: fresh from initial coarse/disc mesh (R=4*l0=1.14 mm at notch tip 10,70); same geometry/holes/BC/material/UEL/refinement h<=l0/2; nominal remesh interval 2x current 0.00625=0.0125 mm; Step-2 max prescribed increment 0.0125/8=0.0015625 mm enforced generically from actual cosine amplitude; early_intervention and late_stage advance overrides disabled (only coverage-guard halving changes interval); post-cycle coverage guard enabled; stop at RF2<=80% peak or u2>=0.090 mm; snap_exception/documented_snap_accept, hold gate 5%, healing 0, severance 5% unchanged; no hard-coded crack path; mediumq 64GB/36h.",
+        "variant_b": "25 Dec 2026 Case3 peak diagnostic Variant B: fresh from initial coarse/disc mesh (R=6*l0=1.71 mm at notch tip 10,70); same generic disc radius R=6*l0 applied consistently to initial notch-tip donor disc and subsequent damage-triggered tip/hotspot discs; same geometry/holes/BC/material/UEL/refinement h<=l0/2; nominal remesh interval 2x current 0.00625=0.0125 mm; Step-2 max prescribed increment 0.0125/8=0.0015625 mm enforced generically from actual cosine amplitude; early_intervention and late_stage advance overrides disabled (only coverage-guard halving changes interval); post-cycle coverage guard enabled; stop at RF2<=80% peak or u2>=0.090 mm; snap_exception/documented_snap_accept, hold gate 5%, healing 0, severance 5% unchanged; no hard-coded crack path; mediumq 64GB/36h."
+      },
+      {
+        "key": "title",
+        "variant_a": "C3 V21DISC4L0 PEAKA diagnostic: nominal 0.0125mm remesh, Step-2 max 0.0015625mm, coverage guard",
+        "variant_b": "C3 V21DISC6L0 PEAKB diagnostic: nominal 0.0125mm remesh, Step-2 max 0.0015625mm, coverage guard"
+      },
+      {
+        "key": "variant",
+        "variant_a": "A_fewer_transfers_disc4l0",
+        "variant_b": "B_fewer_transfers_disc6l0"
+      }
+    ],
+    "functional_config_changes": [
+      {
+        "key": "coarse_donor.deck_rel",
+        "variant_a": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc4l0_donor_v21/PK_C3_DISC4L0_D0.inp",
+        "variant_b": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp",
+        "meaning": "initial donor mesh R=4*l0 -> R=6*l0"
+      },
+      {
+        "key": "cycle.refinement.multi_hotspot.disc_radius_l0_mult",
+        "variant_a": 4.0,
+        "variant_b": 6.0,
+        "meaning": "subsequent damage-triggered tip/hotspot discs R=4*l0 -> R=6*l0"
+      },
+      {
+        "key": "coverage_guard.ahead_h_guard_l0",
+        "variant_a": null,
+        "variant_b": 4.0,
+        "meaning": "current validated driver requires explicit >0 field; sets generic 4*l0-ahead h>l0/2 guard; Variant A job snapshot predated this field; all prior coverage_guard thresholds unchanged"
+      }
+    ],
+    "documentation_only_changes": [
+      {
+        "key": "coverage_guard.notes",
+        "variant_a": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), or (c) crack tip comes within 2*l0 of coarse/refined element boundary. Does not weaken force/healing gates.",
+        "variant_b": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), (c) crack tip comes within 2*l0 of coarse/refined element boundary, or (d) an element within 4*l0 ahead of the tip has h>l0/2. Does not weaken force/healing gates."
+      },
+      {
+        "key": "cycle.refinement.multi_hotspot.notes",
+        "variant_a": "Detect separated d>=0.30 hotspots connected on the donor mesh (cycle15 hole audit: central-hole N/tip-ahead coarse damage path); each hotspot node defines a 4*l0 refinement disc with 2*l0 guard margin and per-hotspot path-ahead guard; h<=l0/2 enforced; no future path seeded.",
+        "variant_b": "Detect separated d>=0.30 hotspots connected on the donor mesh; each hotspot node defines a 6*l0 refinement disc with 2*l0 guard margin and per-hotspot path-ahead guard; h<=l0/2 enforced; no future path seeded."
+      },
+      {
+        "key": "note",
+        "variant_a": "25 Dec 2026 Case3 peak diagnostic Variant A: fresh from initial coarse/disc mesh (R=4*l0=1.14 mm at notch tip 10,70); same geometry/holes/BC/material/UEL/refinement h<=l0/2; nominal remesh interval 2x current 0.00625=0.0125 mm; Step-2 max prescribed increment 0.0125/8=0.0015625 mm enforced generically from actual cosine amplitude; early_intervention and late_stage advance overrides disabled (only coverage-guard halving changes interval); post-cycle coverage guard enabled; stop at RF2<=80% peak or u2>=0.090 mm; snap_exception/documented_snap_accept, hold gate 5%, healing 0, severance 5% unchanged; no hard-coded crack path; mediumq 64GB/36h.",
+        "variant_b": "25 Dec 2026 Case3 peak diagnostic Variant B: fresh from initial coarse/disc mesh (R=6*l0=1.71 mm at notch tip 10,70); same generic disc radius R=6*l0 applied consistently to initial notch-tip donor disc and subsequent damage-triggered tip/hotspot discs; same geometry/holes/BC/material/UEL/refinement h<=l0/2; nominal remesh interval 2x current 0.00625=0.0125 mm; Step-2 max prescribed increment 0.0125/8=0.0015625 mm enforced generically from actual cosine amplitude; early_intervention and late_stage advance overrides disabled (only coverage-guard halving changes interval); post-cycle coverage guard enabled; stop at RF2<=80% peak or u2>=0.090 mm; snap_exception/documented_snap_accept, hold gate 5%, healing 0, severance 5% unchanged; no hard-coded crack path; mediumq 64GB/36h."
+      },
+      {
+        "key": "title",
+        "variant_a": "C3 V21DISC4L0 PEAKA diagnostic: nominal 0.0125mm remesh, Step-2 max 0.0015625mm, coverage guard",
+        "variant_b": "C3 V21DISC6L0 PEAKB diagnostic: nominal 0.0125mm remesh, Step-2 max 0.0015625mm, coverage guard"
+      },
+      {
+        "key": "variant",
+        "variant_a": "A_fewer_transfers_disc4l0",
+        "variant_b": "B_fewer_transfers_disc6l0"
+      }
+    ],
+    "verified_unchanged": [
+      "geometry",
+      "material",
+      "solver",
+      "UEL",
+      "donor_h_guard",
+      "path_ahead_guard",
+      "cycle.u2_advance_mm=0.0125",
+      "cycle.step2_max_u2_increment_mm=0.0015625",
+      "cycle.hold_gate_pct=5.0",
+      "cycle.severance.rf2_fraction_of_peak=0.05",
+      "cycle.snap_exception",
+      "cycle.refinement.red_green.allowed_max_level",
+      "cycle.refinement.red_green.max_refinement_iterations",
+      "coverage_guard.damage_threshold=0.15",
+      "coverage_guard.hotspot_damage_threshold=0.30",
+      "coverage_guard.tip_margin_l0=2.0",
+      "coverage_guard.max_coverage_halvings=8",
+      "coverage_guard.refined_h_over_l0=0.5"
+    ],
+    "donor": {
+      "deck_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp",
+      "deck_sha256": "A66001D6927BFD542E738CB667EA101DD02654F76F553562E6F0D9584E11B0A1",
+      "element_count": 6954,
+      "nodes": 6801,
+      "q4": 6212,
+      "t3": 742,
+      "disc_elements": 2119,
+      "disc_radius_l0": 6.0,
+      "disc_radius_mm": 1.71,
+      "disc_center_xy_mm": [
+        10.0,
+        70.0
+      ],
+      "h_le_l0_half_inside_disc_all": true,
+      "max_h_over_l0_sqrt_area": 0.44099,
+      "max_h_over_l0_max_edge": 0.498948,
+      "holes_untouched": true,
+      "preview_mesh_only_png": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_mesh_only.png",
+      "preview_mesh_only_sha256": "48ABACBF13C789A9116E8C5729BBFABE83ABF413C3DC3C6F88D024254FD04C7C",
+      "preview_damage_only_png": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_damage_only.png",
+      "preview_damage_only_sha256": "61BFA3C036B3B10745372C83E2B7F3B18ECF494D409701C1B4CDA2A82DD16AF6"
+    },
+    "local_package_prepared_not_submitted": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_MQ64",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq",
+      "packaged_manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_mediumq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_MQ64_MANIFEST.json",
+      "packaged_manifest_sha256": "6CFA203A0F28427AEA6153FFCCDE1A6A85A94C93D96CA219C897930B900AA541",
+      "bundle_name": "AUTODRV_C3_BUNDLE.tar.gz",
+      "bundle_sha256": "68789FB42EEE741952F0596494D4CAC2F62BCB59492E22BE112BC28374492A65",
+      "pbs_name": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_MQ64.pbs",
+      "config_sha256": "8381F48A2F65D8BD27AFC6F29936C022FE69AD1AD1EAAC5059425581C0EB9032",
+      "donor_sha256": "A66001D6927BFD542E738CB667EA101DD02654F76F553562E6F0D9584E11B0A1",
+      "purpose": "local package rebuilt with R=6*l0 initial donor and R=6*l0 multi_hotspot disc radius; NOT submitted"
+    },
+    "pbs_action": "none; Variant B not submitted; awaiting author visual approval of donor previews"
+  },
+  "variant_b_donor_audit": {
+    "schema": "C3_DISC6L0_DONOR_PREVIEW_APPROVAL_V1",
+    "date": "2026-12-25",
+    "status": "AWAITING_AUTHOR_VISUAL_APPROVAL_BEFORE_VARIANT_B_SUBMISSION",
+    "case_id": "case3",
+    "variant": "B_fewer_transfers_disc6l0",
+    "disc_radius_l0": 6.0,
+    "disc_radius_mm": 1.71,
+    "disc_center_xy_mm": [
+      10.0,
+      70.0
+    ],
+    "disc_radius_policy": "R=6*l0 applied consistently to the initial notch-tip donor disc and subsequent damage-triggered tip/hotspot discs via config cycle.refinement.multi_hotspot.disc_radius_l0_mult=6.0",
+    "subsequent_damage_triggered_disc_radius_l0": 6.0,
+    "subsequent_damage_triggered_disc_radius_mm": 1.71,
+    "config_variant_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v16.json",
+    "config_variant_sha256": "8381F48A2F65D8BD27AFC6F29936C022FE69AD1AD1EAAC5059425581C0EB9032",
+    "h_allowed_over_l0": 0.5,
+    "holes_annuli": "same three holes, no annulus refinement (same as current Case3 disc framework)",
+    "base_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/solve/PK_C3_C00_EXP5R2_DONOR_V1.inp",
+    "base_sha256": "8997414F29DFC6B21891E25413A97FF2C554287AA1F4170F0536AE1995F70DA1",
+    "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp",
+    "donor_sha256": "A66001D6927BFD542E738CB667EA101DD02654F76F553562E6F0D9584E11B0A1",
+    "nphys": 6954,
+    "nodes": 6801,
+    "q4": 6212,
+    "t3": 742,
+    "disc_elems": 2119,
+    "disc_h_sqrt_area_over_l0_max": 0.44099,
+    "disc_h_sqrt_area_over_l0_median": 0.208741,
+    "disc_h_max_edge_over_l0_max": 0.498948,
+    "disc_frac_h_le_0p5": 1.0,
+    "disc_frac_h_edge_le_0p5": 1.0,
+    "annulus_elems": 0,
+    "hole_checks": [
+      {
+        "cx": 36.5,
+        "cy": 51.0,
+        "r": 10.0,
+        "min_node_r": 9.99999803911567,
+        "untouched": true
+      },
+      {
+        "cx": 20.0,
+        "cy": 20.0,
+        "r": 5.0,
+        "min_node_r": 4.999999991609843,
+        "untouched": true
+      },
+      {
+        "cx": 20.0,
+        "cy": 100.0,
+        "r": 5.0,
+        "min_node_r": 4.999999194167897,
+        "untouched": true
+      }
+    ],
+    "passes": [
+      {
+        "pass": 1,
+        "marked": 189,
+        "elems": 5909,
+        "nodes": 5959,
+        "q4": 5573,
+        "t3": 336
+      },
+      {
+        "pass": 2,
+        "marked": 94,
+        "elems": 6803,
+        "nodes": 6733,
+        "q4": 6227,
+        "t3": 576
+      },
+      {
+        "pass": 3,
+        "marked": 13,
+        "elems": 6884,
+        "nodes": 6766,
+        "q4": 6212,
+        "t3": 672
+      },
+      {
+        "pass": 4,
+        "marked": 8,
+        "elems": 6941,
+        "nodes": 6796,
+        "q4": 6215,
+        "t3": 726
+      },
+      {
+        "pass": 5,
+        "marked": 2,
+        "elems": 6954,
+        "nodes": 6801,
+        "q4": 6212,
+        "t3": 742
+      }
+    ],
+    "remesh_routine": "conforming_green_refiner.refine_multilevel_red_green_from_base (same routine as autonomous cycle receivers)",
+    "properties": {
+      "e_gpa": 210.0,
+      "nu": 0.3,
+      "gc_kn_mm": 0.00228,
+      "k_res": 1e-07,
+      "load_target_mm": "base_template"
+    },
+    "preview_mesh_only_png": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_mesh_only.png",
+    "preview_mesh_only_sha256": "48ABACBF13C789A9116E8C5729BBFABE83ABF413C3DC3C6F88D024254FD04C7C",
+    "preview_damage_only_png": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_damage_only.png",
+    "preview_damage_only_sha256": "61BFA3C036B3B10745372C83E2B7F3B18ECF494D409701C1B4CDA2A82DD16AF6",
+    "notes": "Variant B initial donor built with same generic step-0 disc builder as R=4*l0 donor; only disc-radius parameter changed from R=4*l0=1.14 mm to R=6*l0=1.71 mm at (10,70 mm), applied consistently to the initial notch-tip disc and subsequent damage-triggered tip/hotspot discs (case3_v16 cycle.refinement.multi_hotspot.disc_radius_l0_mult=6.0). Geometry, BC, material, UEL, refinement h<=l0/2, remesh interval, Step-2 increment limit, hold/healing/severance/snap policies unchanged. Current validated driver requires generic coverage_guard.ahead_h_guard_l0 (>0); case3_v16 sets 4.0 (4*l0-ahead coarse check) because Variant A job snapshot predated that field; all previously present coverage_guard thresholds are unchanged. Damage-only preview is virgin step-0 d=0 with inferno d=0-1 and colorbar label 'Phase-field damage, d'. Do not submit Variant B until author approves these previews."
+  },
+  "artifact_links": {
+    "harvest_json": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_HARVEST_20261225.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_HARVEST_20261225.json"
+    },
+    "harvest_md": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_HARVEST_20261225.md",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_HARVEST_20261225.md"
+    },
+    "rf_u_csv": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_RF_u_from_zero_20261225.csv",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_RF_u_from_zero_20261225.csv"
+    },
+    "rf_u_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_RF_u_from_zero_20261225.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_RF_u_from_zero_20261225.png"
+    },
+    "comparison_csv": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_COMPARISON_20261225.csv",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_COMPARISON_20261225.csv"
+    },
+    "comparison_md": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_COMPARISON_20261225.md",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_COMPARISON_20261225.md"
+    },
+    "comparison_json": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_COMPARISON_20261225.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_COMPARISON_20261225.json"
+    },
+    "peak_mesh_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_cycle04_peak_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_cycle04_peak_mesh_only.png"
+    },
+    "peak_damage_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_cycle04_peak_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/c3_peaka_harvest_20261225/C3_V21DISC4L0_PEAKA_cycle04_peak_damage_only.png"
+    },
+    "qstat_stopped_txt": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_peaka/qstat_xf_1431539_stopped_20261225.txt",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_peaka/qstat_xf_1431539_stopped_20261225.txt"
+    },
+    "variant_b_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v16.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v16.json"
+    },
+    "variant_b_prep_json": {
+      "path": "results/validation/adaptive_increment_controller_v1/C3_V21DISC6L0_VARIANT_B_PREP_20261225.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/C3_V21DISC6L0_VARIANT_B_PREP_20261225.json"
+    },
+    "variant_b_donor_deck": {
+      "path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp"
+    },
+    "variant_b_preview_mesh_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_mesh_only.png"
+    },
+    "variant_b_preview_damage_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_damage_only.png"
+    },
+    "variant_b_preview_json": {
+      "path": "results/validation/adaptive_increment_controller_v1/C3_V21DISC6L0_DONOR_PREVIEW_20261225.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/results/validation/adaptive_increment_controller_v1/C3_V21DISC6L0_DONOR_PREVIEW_20261225.json"
+    },
+    "variant_b_package_manifest": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_mediumq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_MQ64_MANIFEST.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/652c2461281be666c3aef0f6c8be2360455aaaef/models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_mediumq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_MQ64_MANIFEST.json"
+    }
+  },
+  "report_summary": {
+    "stop_confirmation": "Job 1431539.mmaster02 stopped and removed from active queue; only this job was stopped.",
+    "variant_a_peak": "Accepted solver-increment peak 4.5216326 kN at cycle 4, u2=0.063174048 mm (Step 2 inc 4); accepted endpoint peak 4.4663239 kN. Fixed peak-so-far 4.820729 kN -> -6.204%; previous incremental 4.0531747 kN -> +11.558%; ~4.58 target not reached (-1.274%).",
+    "variant_a_guard": "Accepted cycles 1-5; 14 REJECTED_COVERAGE_GUARD attempts and 14 interval halvings (c2=2, c3=3, c4=2, c5=2, c6=4); stopped in cycle 6 at attempt6/h5. Cumulative accepted Step-1 hold loss -0.306563 kN; healing 0, snaps 0.",
+    "variant_a_cost_elements": "Elements: donor 5600; accepted 5899-8520; peak cycle4 7413; completed attempts up to 9573. Cost: all 19 cycle attempts 7824.489 s (preprocess 4063.314 s, Abaqus solve 3555.173 s, postprocess 205.915 s); accepted 1787.661 s; rejected 6036.827 s; donor 954.266 s; PBS walltime 02:30:17, cput 02:26:33.",
+    "variant_b_donor": "Initial donor R=6*l0=1.71 mm at notch tip (10,70): 6,954 elements (6,801 nodes; 6,212 Q4 + 742 T3), 2,119 disc elements; h<=l0/2=0.1425 mm for all disc elements (max sqrt-area/l0=0.44099, max-edge/l0=0.498948); all 3 holes untouched. Subsequent damage-triggered tip/hotspot disc radius also set to 6*l0 via case3_v16 cycle.refinement.multi_hotspot.disc_radius_l0_mult=6.0.",
+    "variant_b_config_difference": "Functional changes vs Variant A case3_v15: (1) coarse_donor.deck_rel -> R=6*l0 disc6l0 donor; (2) cycle.refinement.multi_hotspot.disc_radius_l0_mult 4.0 -> 6.0; (3) coverage_guard.ahead_h_guard_l0 set to 4.0 because the current validated driver requires this generic field (>0) and Variant A job snapshot predated the 4*l0-ahead check; all previously present coverage_guard thresholds unchanged (damage 0.15, hotspot 0.30, tip_margin 2*l0, refined_h 0.5, max_halvings 8). Geometry/BC/material/UEL/solver/refinement h<=l0/2/remesh interval 0.0125/Step-2 max increment 0.0015625/hold gate 5%/healing 0/severance 5%/snap policy unchanged. Documentation-only metadata title/variant/note/notes updated. Full list in prep JSON.",
+    "variant_b_status": "Local package rebuilt with the new config/donor (manifest config_sha256 8381F48A...), NOT submitted. Awaiting author visual approval of the two donor previews before any Variant B PBS submission.",
+    "no_pbs_submission_variant_b": true,
+    "thesis_case3_result_replaced": false
+  },
+  "requested_supervisor_response": {
+    "instructions": "Return exactly ONE json-fenced JSON object with protocol=CHATGPT_SUPERVISOR_V1, matching correlation_id/task_id/goal_id, canonical_rules_sha256, action=WAIT (or DIAGNOSE if correction needed), master_goal_status=OPEN, next_instruction_to_antigravity and top-level next_operation research_contract. No prose outside JSON. WAIT means preserve stopped Variant A evidence and Variant B donor previews for author visual approval; do not submit or modify PBS jobs from this handoff.",
+    "evidence_to_check": "Confirm job 1431539 stopped/queue slot released; review Variant A RF-u from (0,0), comparison table, peak mesh/damage images; review Variant B R=6*l0 donor element count/previews and exact config diff; confirm nothing submitted for Variant B and no other jobs touched."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "Read-only harvest from preserved job 1431539 files; accepted peak uses authentic per-increment RF-u rows from accepted attempts c1-c5, not interpolation; rejected trial peaks excluded after rollback. Cost from cycle_cost_breakdown.csv and final PBS accounting. Variant B donor is a deterministic offline R=6*l0 mesh build with audit; not run on Abaqus; no Variant B numerical result exists yet. No PBS action beyond author-authorized qdel of 1431539.",
+    "expected_numerical_result": "Confirm Variant A stopped (F, Exit 271) and removed from queue; harvest reports solver-increment peak 4.5216326 kN at c4/u2 .063174048 (-6.204% vs fixed 4.820729; target ~4.58 not reached), 14 coverage rejections/halvings, cumulative hold loss .306563 kN, healing/snap zero, elements/cost and 200-verified links; Variant B donor 6,954 elements R=6*l0=1.71 mm (2,119 disc elements, all holes untouched), consistent R=6*l0 hotspot disc setting, previews ready and unsubmitted awaiting author visual approval; no thesis result replacement.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
