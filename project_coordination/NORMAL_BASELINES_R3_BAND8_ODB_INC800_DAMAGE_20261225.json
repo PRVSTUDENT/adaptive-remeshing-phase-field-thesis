@@ -1,0 +1,65 @@
+{
+  "stage": "BAND8_RUNNING_ODB_INC800_DAMAGE_COMPARED_TO_INC600",
+  "job": {"pbs": "1431457.mmaster02", "job_name": "PK_NORM_R3_CASE3_BAND8_EQ", "state": "R", "walltime_at_snapshot": "31:53:57"},
+  "snapshot": {"method": "read-only copies of ODB/.dat/.sta while solver kept running; no PBS job submitted, stopped or modified", "odb_copy": "odb_snapshot_v3.odb (4,153,409,536 bytes)", "dat_snapshot_sha256": "1F4C082B860B386EF444A2086ECDB53D7BCC86E2E70AD82768000E774D7BAC91"},
+  "odb_frame": {
+    "step": "Step-2", "frame_increment": 800, "step_time": 0.736156582832,
+    "frames_written": [0, 100, 200, 300, 400, 500, 600, 700, 800],
+    "selected_frame_index": 8, "note": "all 9 frames have full SDV1 value count 611,504; inc 800 is last fully written frame"
+  },
+  "state": {
+    "at_odb_inc800": {"u2_mm": 0.26629309, "rf2_kn": 1.2997962, "rf2_pct_of_peak_so_far_4.820729_kn": 26.96},
+    "latest_live": {"sta_increment": 803, "sta_step_time": 0.739, "dat_increment": 803, "u2_mm": 0.26719491, "rf2_kn": 1.2995922, "rf2_pct_of_peak_so_far": 26.96}
+  },
+  "damage_inc800": {
+    "max": 1.0,
+    "d_gt_0.5_count": 2287, "d_gt_0.5_x_mm": [10.0203, 35.7518], "d_gt_0.5_y_mm": [14.0568, 70.3829],
+    "d_gt_0.9_count": 817, "d_gt_0.9_x_mm": [10.0429, 35.4013], "d_gt_0.9_y_mm": [14.7186, 70.1026],
+    "rightmost_d_gt_0.5_mm": [35.7518, 62.0408], "rightmost_d_gt_0.9_mm": [35.4013, 61.8061],
+    "beyond_central_hole": false,
+    "elements_gt0.5_right_of_x46.5": 0, "elements_gt0.9_right_of_x46.5": 0, "elements_gt0.5_x_gt_60": 0,
+    "connected_to_right_edge": false,
+    "connected_central_to_small_holes": false
+  },
+  "damage_inc600": {
+    "max": 1.0,
+    "d_gt_0.5_count": 2245, "d_gt_0.5_x_mm": [10.0203, 35.7518], "d_gt_0.5_y_mm": [17.8082, 70.3829],
+    "d_gt_0.9_count": 794, "d_gt_0.9_x_mm": [10.0429, 35.4013], "d_gt_0.9_y_mm": [60.8621, 70.1026],
+    "rightmost_d_gt_0.5_mm": [35.7518, 62.0408], "rightmost_d_gt_0.9_mm": [35.4013, 61.8061]
+  },
+  "comparison_inc600_to_inc800": {
+    "main_notch_to_central_hole_crack": "Unchanged front: main d>0.5 component 2236 elements in both frames and d>0.9 component 794 elements in both frames; identical x/y extents and identical rightmost points (35.7518, 62.0408) for d>0.5 and (35.4013, 61.8061) for d>0.9. Crack front advanced 0 mm beyond the upper-left boundary of the central hole; no right-side progression beyond the hole and no right-ligament damage.",
+    "new_growth": "All new damage (42 additional d>0.5 elements, 23 additional d>0.9 elements) is secondary damage around the lower small hole (center 20,20 r=5): max 0.6789 -> 0.9894, d>0.5 9 -> 51 elements (now forming a connected 51-element component touching the lower small hole), d>0.9 0 -> 23 elements (small separate clusters, one 4-element cluster adjacent to the hole boundary at 0.342 mm centroid distance).",
+    "upper_small_hole": "Essentially unchanged faint halo: max 0.1967 -> 0.1996, zero elements d>0.5 or d>0.9 in both frames (center 20,100 r=5).",
+    "central_hole_ring": "Damage near the central hole remains at the upper-left contact where the notch crack meets it; diffuse low-level damage around the hole grew (d>0.2 elements in ring 882 -> 1140) including a faint arc on the right side of the hole, but no element right of the hole exceeds d=0.5."
+  },
+  "connected_components_inc800": {
+    "d_gt_0.5": [
+      {"size": 2236, "x_mm": [10.0203, 35.7518], "y_mm": [60.7379, 70.3829], "touching_holes": ["central"]},
+      {"size": 51, "x_mm": [15.6492, 26.1528], "y_mm": [14.0568, 26.1521], "touching_holes": ["lower_small"]}
+    ],
+    "d_gt_0.9": [
+      {"size": 794, "x_mm": [10.0429, 35.4013], "y_mm": [60.8621, 70.1026], "touching_holes": ["central"]},
+      {"size": 6, "touching_holes": []}, {"size": 6, "touching_holes": []}, {"size": 5, "touching_holes": []},
+      {"size": 4, "x_mm": [23.1632, 24.6721], "y_mm": [22.4926, 24.3684], "dist_lower_small_mm": 0.3421, "touching_holes": ["lower_small"]},
+      {"size": 2, "touching_holes": []}
+    ]
+  },
+  "holes": {
+    "central": {"center_mm": [36.5, 51.0], "radius_mm": 10.0},
+    "upper_small": {"center_mm": [20.0, 100.0], "radius_mm": 5.0},
+    "lower_small": {"center_mm": [20.0, 20.0], "radius_mm": 5.0}
+  },
+  "severed": false,
+  "severed_basis": "latest RF2 1.2995922 kN = 26.96% of peak-so-far 4.820729 kN, well above the 5% complete-fracture threshold; not severed",
+  "figures": {
+    "full_plate_inc800": "figures/normal_baseline_r3/case3_band8_odb_inc800_damage_full_20261225.png",
+    "zoom_central_ligament_inc800": "figures/normal_baseline_r3/case3_band8_odb_inc800_damage_zoom_right_ligament_20261225.png",
+    "zoom_central_ligament_inc600_same_axes": "figures/normal_baseline_r3/case3_band8_odb_inc600_damage_zoom_right_ligament_20261225.png",
+    "mesh_only": "figures/normal_baseline_r3/case3_band8_mesh_only_20261225.png",
+    "style": "inferno, fixed d=0-1, colour-bar label 'Phase-field damage, d', no internal plot title, no mesh overlay on damage; full-plate axes identical to inc600 image (-1..66, -1..121 x/y); zoom axes (18..66, 32..78) identical for inc600/inc800"
+  },
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}
