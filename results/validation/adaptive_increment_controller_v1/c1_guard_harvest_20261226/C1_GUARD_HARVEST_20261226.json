@@ -1,0 +1,257 @@
+{
+  "schema": "C1_V21DISC4L0_DIAG2_GUARD_HARVEST_V1",
+  "date": "2026-12-26",
+  "case_id": "case1",
+  "job_id": "1431540.mmaster02",
+  "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_DIAG2_GUARD",
+  "pbs_state": "F",
+  "exit_status": 0,
+  "walltime": "00:22:47",
+  "walltime_sec": 1367,
+  "cput": "00:22:00",
+  "exec_host": "mnode042/0",
+  "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+  "termination_reason": "COVERAGE_GUARD_MAX_HALVINGS_10_PRESERVE_FOR_REVIEW",
+  "severance_achieved": false,
+  "complete_fracture_reached": false,
+  "peak": {
+    "solver_increment_peak_kN": 0.77496236,
+    "solver_increment_peak_u2_mm": 0.0060690843,
+    "solver_increment_peak_cycle": 13,
+    "solver_increment_peak_note": "unchanged from diagnostic 2; no accepted cycle after c16 in guard job",
+    "gate_peak_kN": 0.76574477,
+    "gate_peak_cycle": 12,
+    "vs_fixed_0p79323279_pct": -2.30328728594289,
+    "vs_original_0p75308335_pct": 2.905257432659991,
+    "vs_diag1_0p75330486_pct": 2.8749980452801083,
+    "vs_diag2_0p77496236_pct": 0.0
+  },
+  "terminal_accepted_cycle": 16,
+  "terminal_accepted_u2_mm": 0.006525,
+  "terminal_accepted_rf2_kN": 0.70139545,
+  "terminal_pct_of_gate_peak": 91.59650545181,
+  "terminal_pct_of_solver_peak": 90.50703443196906,
+  "accepted_cycles_total_in_history": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "new_accepted_cycles_this_job": 0,
+  "rejected_attempts_count": 11,
+  "guard_rejections_halvings": 11,
+  "halvings_by_cycle": {
+    "17": 11
+  },
+  "halving_levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "max_coverage_halvings_configured": 10,
+  "rejection_reason_counts": {
+    "COVERAGE_DAMAGE_OUTSIDE_REFINED_4_NODES_MAXD_0.1842": 1,
+    "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_29_ELEMS_MAXH_0.006251MM": 1,
+    "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.014030MM_1.871L0": 1,
+    "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_6_ELEMS_MAXH_0.004915MM": 1,
+    "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_2_ELEMS_MAXH_0.004915MM": 9
+  },
+  "outside_refined_damage": {
+    "accepted_cycle16_prior_diag2_audit_outside_refined_nodes": 0,
+    "first_rejected_cycle17_att01": {
+      "attempt_id": "cycle17_att01_h0_r4",
+      "damage_outside_refined_nodes": 4,
+      "damage_outside_refined_max_d": 0.18419042,
+      "tip_ahead_4l0_coarse_elems": 29,
+      "tip_ahead_4l0_coarse_max_h_mm": 0.006251025452053426,
+      "tip_to_coarse_refined_boundary_l0": 1.8706141640706178,
+      "reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_4_NODES_MAXD_0.1842",
+        "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_29_ELEMS_MAXH_0.006251MM",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.014030MM_1.871L0"
+      ]
+    },
+    "final_rejected_cycle17_att11": {
+      "attempt_id": "cycle17_att11_h10_r4",
+      "damage_outside_refined_nodes": 0,
+      "damage_outside_refined_max_d": 0.0,
+      "tip_ahead_4l0_coarse_elems": 2,
+      "tip_ahead_4l0_coarse_max_h_mm": 0.004914801876447062,
+      "tip_to_coarse_refined_boundary_l0": 3.0693635011989073,
+      "reasons": [
+        "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_2_ELEMS_MAXH_0.004915MM"
+      ]
+    }
+  },
+  "healing": {
+    "accepted_d_healing_max": 0,
+    "accepted_h_healing_max": 0,
+    "rejected_d_healing_max": 0,
+    "rejected_h_healing_max": 0
+  },
+  "snaps": {
+    "snap_exception_applied_count": 0,
+    "rejected_snap_reasons": [],
+    "note": "rejected c17 attempts evaluated snap ineligible (BREACH_NOT_HOLD_JUMP_ONLY); no snap accepted"
+  },
+  "elements": {
+    "final_accepted_cycle16": 6393,
+    "final_q4": 3921,
+    "final_t3": 2472,
+    "final_nodes": 5295,
+    "rejected_cycle17_elems": 7069,
+    "accepted_element_range_history": [
+      4040,
+      6393
+    ],
+    "peak_snapshot_geometry": {
+      "nodes": 5295,
+      "elems": 6393,
+      "q4": 3921,
+      "t3": 2472,
+      "d_min": 0.0,
+      "d_max": 1.0
+    }
+  },
+  "step1_hold_jump_cycle17": -1.8622,
+  "cumulative_transfer_hold_loss_unchanged_from_diag2_kN": -0.12414126999999986,
+  "cost": {
+    "pbs_job_walltime": "00:22:47",
+    "pbs_job_walltime_sec": 1367,
+    "pbs_cput": "00:22:00",
+    "pbs_exit_status": 0,
+    "new_c17_coverage_rejected_attempts_count": 11,
+    "new_c17_total_cycle_sec": 1361.957,
+    "new_c17_preprocessing_sec": 74.445,
+    "new_c17_abaqus_solve_sec": 1208.613,
+    "new_c17_postprocess_sec": 78.869,
+    "recorded_history_cost_accounting_totals": {
+      "accepted_cycle_attempts_count": 16,
+      "accepted_solver_wall_sec": 2264.947,
+      "coarse_donor_count": 1,
+      "coarse_donor_solver_wall_sec": 971.782,
+      "interrupted_attempts_count": 0,
+      "interrupted_solver_wall_sec": 0.0,
+      "rejected_attempts_count": 11,
+      "rejected_gate_breach_count": 0,
+      "rejected_nonconvergence_count": 0,
+      "rejected_postprocess_failed_count": 0,
+      "rejected_solver_wall_sec": 1208.613,
+      "total_driver_wall_min": 82.41,
+      "total_driver_wall_sec": 4944.685173,
+      "total_solver_wall_min_incl_rejected": 74.09,
+      "total_solver_wall_sec_incl_rejected": 4445.342
+    }
+  },
+  "comparison_table": [
+    {
+      "variant": "Fixed mesh 1430160",
+      "peak_rf2_kN": 0.79323279,
+      "peak_u2_mm": 0.0062445714,
+      "terminal_u2_mm": 0.009734,
+      "terminal_rf2_kN": 0.0019597322,
+      "terminal_pct_of_peak": 0.2470563779896189,
+      "delta_peak_vs_fixed_pct": 0.0,
+      "severed": true,
+      "status": "completed",
+      "source": "fixed normal Case1 CSV"
+    },
+    {
+      "variant": "Original incremental 1431138",
+      "peak_rf2_kN": 0.75308335,
+      "peak_u2_mm": 0.00585,
+      "terminal_u2_mm": 0.00645,
+      "terminal_rf2_kN": 0.0038705299,
+      "terminal_pct_of_peak": 0.5139577046816929,
+      "delta_peak_vs_fixed_pct": -5.061495251601988,
+      "severed": true,
+      "status": "COMPLETED_SEVERANCE",
+      "source": "case1_real_v21disc4l0/full_history.json"
+    },
+    {
+      "variant": "Diagnostic 1 half-advance 1431513",
+      "peak_rf2_kN": 0.75330486,
+      "peak_u2_mm": 0.0058125,
+      "terminal_u2_mm": 0.0061875,
+      "terminal_rf2_kN": 0.19475532,
+      "terminal_pct_of_peak": 25.853453275211848,
+      "delta_peak_vs_fixed_pct": -5.033570283951583,
+      "severed": false,
+      "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+      "source": "case1_real_v21disc4l0_postpeak/full_history.json"
+    },
+    {
+      "variant": "Diagnostic 2 fewer-transfer 1431535",
+      "peak_rf2_kN": 0.77496236,
+      "peak_u2_mm": 0.0060690843,
+      "terminal_u2_mm": 0.007275,
+      "terminal_rf2_kN": 0.45831187,
+      "terminal_pct_of_peak": 59.139887774678506,
+      "delta_peak_vs_fixed_pct": -2.30328728594289,
+      "severed": false,
+      "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+      "source": "C1_V21DISC4L0_DIAG2_COMPARISON_20261225.json"
+    },
+    {
+      "variant": "Guard job 1431540 (DIAG2 continuation c16)",
+      "peak_rf2_kN": 0.77496236,
+      "peak_u2_mm": 0.0060690843,
+      "terminal_u2_mm": 0.006525,
+      "terminal_rf2_kN": 0.70139545,
+      "terminal_pct_of_peak": 90.50703443196906,
+      "delta_peak_vs_fixed_pct": -2.30328728594289,
+      "severed": false,
+      "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+      "source": "case1_real_v21disc4l0_diag2_guard/full_history.json"
+    }
+  ],
+  "files": {
+    "overlay_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_guard_harvest_20261226/C1_GUARD_RF_u_OVERLAY_20261226.png",
+      "sha256": "92186BA9F62FFF791B1FC9F1961E23D0223B98288B1888B3CD81D13CC68A040E"
+    },
+    "final_mesh_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_guard_harvest_20261226/C1_GUARD_final_c16_mesh_only.png",
+      "sha256": "842683D781A1E74BFC5835A3C0E4C3E584637AB9C6BC476A5DA8562140750306"
+    },
+    "final_damage_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_guard_harvest_20261226/C1_GUARD_final_c16_damage_only.png",
+      "sha256": "100BDAA00372551A3B5EC94DECE74DD8D5EEF26D936A02B5499EE28E7DBBAFD7"
+    },
+    "comparison_csv": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_guard_harvest_20261226/C1_GUARD_COMPARISON_20261226.csv",
+      "sha256": "3584F5D5571947F9FA35F6DC4521789BBF0B923007CE1FCBC7928261716340AE"
+    },
+    "peak_snapshot": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_diag2_guard/attempts/cycle16_att01_h0_r3/mesh_damage_snapshot.json",
+      "sha256": "286B8986C6F74271EB78C4A15F4BDDE675A4ED45D682101D57449B7DB6766C04"
+    },
+    "qstat_xf": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_diag2_guard/qstat_xf_1431540_stopped_20261226.txt",
+      "sha256": "2C44E2E00BD3FA88BB057C63A09A2DCB5D44F2CB9D7F4045E4F36593A553A8FB"
+    },
+    "evidence_dir": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_diag2_guard"
+  },
+  "thesis_case1_result_replaced": false,
+  "note": "No new Case 1 job submitted after stop; guard job exhausted max_coverage_halvings=10 at cycle 17 without accepting any new cycle; accepted c16 terminal remains unsevered."
+}
