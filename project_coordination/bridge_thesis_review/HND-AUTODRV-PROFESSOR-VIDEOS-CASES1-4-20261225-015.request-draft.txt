@@ -1,0 +1,461 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-PROFESSOR-VIDEOS-CASES1-4-20261225-015]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-AUTODRV-PROFESSOR-VIDEOS-CASES1-4-20261225-015",
+  "task_id": "AUTODRV_PROFESSOR_VIDEOS_CASES1_4_20261225_015",
+  "title": "25 Dec 2026 professor-ready adaptive-remeshing videos for Cases 1-4: identical 1920x1080 style, authentic accepted-step meshes/damage/RF-u, commit-pinned links; no PBS action",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "535df52b7bc22a688482d0277a44a529eadd4321",
+  "data_source_commit": "535df52b7bc22a688482d0277a44a529eadd4321",
+  "model_used": "Command Code coordinator; Matplotlib/Pillow/ffmpeg authentic frame rendering.",
+  "objective": "Publish four professor-ready 1920x1080 MP4 videos and representative frame images for the four incremental adaptive-remeshing cases using only authentic committed simulation data, meshes, damage fields and reaction-force histories, with commit-pinned links and model_used.",
+  "source_datasets": {
+    "case1": "Case 1 incremental result accepted cycles 1-40 (original c1-c21 plus post-severance tail c22-c40), peak 0.75308335 kN, terminal 0.255% of peak; original c1-c21 evidence and tail c22-c39 snapshots under attempts_c22_39/c40 local tail evidence; donor RF-u CSV from origin; Case 1 R4 disc donor.",
+    "case2": "Case 2 R14 severance accepted cycles 1-23, peak 0.54208164 kN, terminal 0.0843% of peak; snapshot paths from R14 frames manifest; donor inc 0-311 from C2 fresh coarse donor extract; R4 disc + thin hole annulus donor.",
+    "case3": "Case 3 R5 severance accepted cycles 1-54, peak 4.0531747 kN, terminal 0.0747% of peak; R5 frames manifest snapshot paths; donor inc 0-451 from C3 donor extract; R4 notch-tip disc donor.",
+    "case4": "Case 4 R5 tail accepted cycles 1-55, peak 0.72496766 kN, terminal 0.1091% of peak; c1-c31 legacy local snapshots and c32-c55 tail evidence; donor inc 0-426 from C4 donor extract; annuli-only seven-hole donor."
+  },
+  "videos": [
+    {
+      "case_id": "case1",
+      "case_number": 1,
+      "title": "Case 1 \u2014 Plate with a crack",
+      "mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case1_case1_adaptive_remeshing.mp4",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case1_case1_adaptive_remeshing.mp4",
+      "sha256": "567951FC6E1B6DB0373B14D9E2117AA59711363009F0DB2A3ED367728BAA1C41",
+      "bytes": 842883,
+      "duration_sec": 28.5,
+      "resolution": "1920x1080",
+      "fps": 2,
+      "frame_count": 57,
+      "accepted_remeshing_steps": 40,
+      "accepted_cycles": [
+        1,
+        40
+      ],
+      "peak_rf2_kN": 0.75308335,
+      "peak_u2_mm": 0.00585,
+      "terminal_rf2_kN": 0.0019199938,
+      "terminal_pct_of_peak": 0.255,
+      "terminal_u2_mm": 0.00835,
+      "complete_fracture": true,
+      "complete_fracture_first_cycle": 21,
+      "element_count_range": [
+        4040,
+        16357
+      ],
+      "final_element_count": 16357,
+      "donor_mesh_elements": 3718,
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_disc4l0_donor_v21/PK_C1_DISC4L0_D0.inp",
+      "donor_deck_sha256": "8DB817EE320BFA9B99A4F969007A628BBD2F7F9FAC6F1CE1FBCBA25B34C8B551",
+      "config_source": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/config_snapshot.json",
+      "config_source_sha256": "67728C135941E0084E612CEB1F2117E0E2640466B793DDDF12A30FC9CD55792B",
+      "donor_curve_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C1_COARSE_DONOR_RF_u_FROM_ZERO_20261225.csv",
+          "sha256": "B530F8F9777A61010CA6F068D347CA5966A51CE773408291C45A4F17866F7BA9",
+          "cutoff_inc": 99
+        }
+      ],
+      "accepted_rows_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C1_V21DISC4L0_TAIL_RF_u_20261224.csv",
+          "sha256": "CB6A6907B18585AFB940B625F564D524FBC8A88354BF02C1619ACA8D3F279159"
+        }
+      ],
+      "missing_frames": [],
+      "timing_rule": "2 fps: geometry 3.0 s (6 frames), initial coarse mesh 2.5 s (5 frames), each accepted remeshing step 0.5 s (1 frame), final completed view 3.0 s (6 frames).",
+      "data_source_commit": "535df52b7bc22a688482d0277a44a529eadd4321"
+    },
+    {
+      "case_id": "case2",
+      "case_number": 2,
+      "title": "Case 2 \u2014 Plate with a crack and hole",
+      "mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case2_case2_adaptive_remeshing.mp4",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case2_case2_adaptive_remeshing.mp4",
+      "sha256": "68CC29FDF8283B8D83CC3EE89B57A646A0A26D802F4E3EEA7DA7F476D66B0C52",
+      "bytes": 821255,
+      "duration_sec": 20.0,
+      "resolution": "1920x1080",
+      "fps": 2,
+      "frame_count": 40,
+      "accepted_remeshing_steps": 23,
+      "accepted_cycles": [
+        1,
+        23
+      ],
+      "peak_rf2_kN": 0.54208164,
+      "peak_u2_mm": 0.00516514,
+      "terminal_rf2_kN": 0.00045687845,
+      "terminal_pct_of_peak": 0.0843,
+      "terminal_u2_mm": 0.00786514,
+      "complete_fracture": true,
+      "complete_fracture_first_cycle": 23,
+      "element_count_range": [
+        5613,
+        12848
+      ],
+      "final_element_count": 12848,
+      "donor_mesh_elements": 5468,
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_disc4l0_donor_v21/PK_C2_DISC4L0_D0.inp",
+      "donor_deck_sha256": "68798F0343B904B926F00D8D669A5B7367B1C1620DD8F956E9C3CDAC27F3F4EF",
+      "config_source": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v23.json",
+      "config_source_sha256": "66EAE1551CD0E413FAE08FC6C301E31A83DFB773812B98D78D9C6F3B1A42BA75",
+      "donor_curve_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C2_fresh_donor_coarse_odb_extract_20261223.json.gz",
+          "sha256": "8D011023EC86B1601D56EDA523B99DBEC6CAE8ED65E53AAA11990C3DB9EE8473",
+          "cutoff_inc": 311
+        }
+      ],
+      "accepted_rows_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_r14/full_history.json",
+          "sha256": "01F1F268BA8981EACEB3FF21BB58C11D31983CC3A638F4836498EB02B3AD05BE"
+        },
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C2_V21DISC4L0_R14_all_cycles_separate_frames_20261224.json",
+          "sha256": "5782D170A925B737759B1B103AF0722D60D1E6CDE806C5BBA1013C9629DF3EF7"
+        }
+      ],
+      "missing_frames": [],
+      "timing_rule": "2 fps: geometry 3.0 s (6 frames), initial coarse mesh 2.5 s (5 frames), each accepted remeshing step 0.5 s (1 frame), final completed view 3.0 s (6 frames).",
+      "data_source_commit": "535df52b7bc22a688482d0277a44a529eadd4321"
+    },
+    {
+      "case_id": "case3",
+      "case_number": 3,
+      "title": "Case 3 \u2014 Large plate with a crack and three holes (mixed-mode pin-loaded)",
+      "mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case3_case3_adaptive_remeshing.mp4",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case3_case3_adaptive_remeshing.mp4",
+      "sha256": "D3FF03B5AD193212321285945372F91B7DE65C81C780C248E0296D941F63B87D",
+      "bytes": 849163,
+      "duration_sec": 35.5,
+      "resolution": "1920x1080",
+      "fps": 2,
+      "frame_count": 71,
+      "accepted_remeshing_steps": 54,
+      "accepted_cycles": [
+        1,
+        54
+      ],
+      "peak_rf2_kN": 4.0531747,
+      "peak_u2_mm": 0.05536533,
+      "terminal_rf2_kN": 0.0030264344,
+      "terminal_pct_of_peak": 0.0747,
+      "terminal_u2_mm": 0.22138096,
+      "complete_fracture": true,
+      "complete_fracture_first_cycle": 54,
+      "element_count_range": [
+        5882,
+        47561
+      ],
+      "final_element_count": 47561,
+      "donor_mesh_elements": 5600,
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc4l0_donor_v21/PK_C3_DISC4L0_D0.inp",
+      "donor_deck_sha256": "B9DAADE5B916D9049563E9C62515C6CDCF3CCEC7127B9972F9777A14D754CCA2",
+      "config_source": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r5/config_snapshot.json",
+      "config_source_sha256": "7B41D312D798E667ECC7259D8493DCBABB65902CD4B4313D040867F6B602663C",
+      "donor_curve_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C3_donor_coarse_odb_extract_20261223.json.gz",
+          "sha256": "9B7063801AFF3D91F0A4B44533BAB9491333ACEB06E057278C58C48D83EA9364",
+          "cutoff_inc": 451
+        }
+      ],
+      "accepted_rows_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r5/full_history.json",
+          "sha256": "775679D17204CE6DD721CD0A43CDBC876A4F34D5F8447C336E2EC1C0599E9E7D"
+        },
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C3_V21DISC4L0_R5_all_cycles_separate_frames_20261224.json",
+          "sha256": "807FD368B0EDBC25FDFB580D862D670BCF7FD6C7CC27C5EF53E227ABE798D362"
+        }
+      ],
+      "missing_frames": [],
+      "timing_rule": "2 fps: geometry 3.0 s (6 frames), initial coarse mesh 2.5 s (5 frames), each accepted remeshing step 0.5 s (1 frame), final completed view 3.0 s (6 frames).",
+      "data_source_commit": "535df52b7bc22a688482d0277a44a529eadd4321"
+    },
+    {
+      "case_id": "case4",
+      "case_number": 4,
+      "title": "Case 4 \u2014 Plate with seven holes",
+      "mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case4_case4_adaptive_remeshing.mp4",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case4_case4_adaptive_remeshing.mp4",
+      "sha256": "12659268FFFF50A39211C37103942B30C09FAC858BAD64327F7174E7778536F7",
+      "bytes": 926807,
+      "duration_sec": 36.0,
+      "resolution": "1920x1080",
+      "fps": 2,
+      "frame_count": 72,
+      "accepted_remeshing_steps": 55,
+      "accepted_cycles": [
+        1,
+        55
+      ],
+      "peak_rf2_kN": 0.72496766,
+      "peak_u2_mm": 0.00567007,
+      "terminal_rf2_kN": 0.00079060325,
+      "terminal_pct_of_peak": 0.1091,
+      "terminal_u2_mm": 0.00827007,
+      "complete_fracture": true,
+      "complete_fracture_first_cycle": 31,
+      "element_count_range": [
+        11970,
+        23644
+      ],
+      "final_element_count": 23644,
+      "donor_mesh_elements": 9847,
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_disc4l0_donor_v21/PK_C4_DISC4L0_D0.inp",
+      "donor_deck_sha256": "7E247D4A556AABD1FB3551344B6F299015D024E55E4763EB16E14C7DA698E808",
+      "config_source": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/config_snapshot.json",
+      "config_source_sha256": "FC8110BEBBDD8CD5CCD47A58AE69C222617CF64E730124244DD5A525276AE32B",
+      "donor_curve_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C4_donor_coarse_odb_extract_20261223.json.gz",
+          "sha256": "DC34021C02A4D2ED02B52DACAE70B5114F46FCEB51B65B8064E890B44597BC26",
+          "cutoff_inc": 426
+        }
+      ],
+      "accepted_rows_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/full_history.json",
+          "sha256": "D747361F20D22EE9F6C9B1E7AF580C8444EC73742815436993C04695BEA1557D"
+        }
+      ],
+      "missing_frames": [],
+      "timing_rule": "2 fps: geometry 3.0 s (6 frames), initial coarse mesh 2.5 s (5 frames), each accepted remeshing step 0.5 s (1 frame), final completed view 3.0 s (6 frames).",
+      "data_source_commit": "535df52b7bc22a688482d0277a44a529eadd4321"
+    }
+  ],
+  "image_manifest": [
+    {
+      "case_id": "case1",
+      "artifact_kind": "case1_begin_geometry",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case1_begin_geometry.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case1_begin_geometry.png",
+      "sha256": "BEEEA782B1E2291220F7DFD296FB64BCCE2F5D8C23F0B581F9A253BE7DFB1A56",
+      "frame_index_0based": 2,
+      "time_sec": 1.0,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case1_case1_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "567951FC6E1B6DB0373B14D9E2117AA59711363009F0DB2A3ED367728BAA1C41"
+    },
+    {
+      "case_id": "case1",
+      "artifact_kind": "case1_begin_initial_mesh",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case1_begin_initial_mesh.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case1_begin_initial_mesh.png",
+      "sha256": "5449877BB118BFE08DB0D358DC8D177E52160E517D004511D212C715AFC45B45",
+      "frame_index_0based": 8,
+      "time_sec": 4.0,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case1_case1_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "567951FC6E1B6DB0373B14D9E2117AA59711363009F0DB2A3ED367728BAA1C41"
+    },
+    {
+      "case_id": "case1",
+      "artifact_kind": "case1_middle",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case1_middle_step20.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case1_middle_step20.png",
+      "sha256": "A45FA3ACBF764D19E6256A4CC20D19174A0F03364ECFCD713F5D71B7A266ACE0",
+      "frame_index_0based": 30,
+      "time_sec": 15.0,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case1_case1_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "567951FC6E1B6DB0373B14D9E2117AA59711363009F0DB2A3ED367728BAA1C41"
+    },
+    {
+      "case_id": "case1",
+      "artifact_kind": "case1_end_final",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case1_end_final.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case1_end_final.png",
+      "sha256": "2C64A45CBA456F01F3AB2400C15D2206DE49ED8796D82F6C8B9AAA3420E8C759",
+      "frame_index_0based": 53,
+      "time_sec": 26.5,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case1_case1_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "567951FC6E1B6DB0373B14D9E2117AA59711363009F0DB2A3ED367728BAA1C41"
+    },
+    {
+      "case_id": "case2",
+      "artifact_kind": "case2_begin_geometry",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case2_begin_geometry.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case2_begin_geometry.png",
+      "sha256": "AD4E144844C2054766F57CCAB912A51E949289C742CC16627D44D53579B711D2",
+      "frame_index_0based": 2,
+      "time_sec": 1.0,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case2_case2_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "68CC29FDF8283B8D83CC3EE89B57A646A0A26D802F4E3EEA7DA7F476D66B0C52"
+    },
+    {
+      "case_id": "case2",
+      "artifact_kind": "case2_begin_initial_mesh",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case2_begin_initial_mesh.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case2_begin_initial_mesh.png",
+      "sha256": "9C60C2EA1E4E4DCCA815FF86600B684B07BD5B1D6672385D8A212248B7193CC9",
+      "frame_index_0based": 8,
+      "time_sec": 4.0,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case2_case2_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "68CC29FDF8283B8D83CC3EE89B57A646A0A26D802F4E3EEA7DA7F476D66B0C52"
+    },
+    {
+      "case_id": "case2",
+      "artifact_kind": "case2_middle",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case2_middle_step12.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case2_middle_step12.png",
+      "sha256": "4293AADF51E12A0E651BEE14DE9655E91D82DF95EEAC7E61D064EA6E2DAFA7A9",
+      "frame_index_0based": 22,
+      "time_sec": 11.0,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case2_case2_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "68CC29FDF8283B8D83CC3EE89B57A646A0A26D802F4E3EEA7DA7F476D66B0C52"
+    },
+    {
+      "case_id": "case2",
+      "artifact_kind": "case2_end_final",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case2_end_final.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case2_end_final.png",
+      "sha256": "AE0561EF5C754A52581E24325D1E3544F4C61F59248E8B3AED94DDA691DB6EE8",
+      "frame_index_0based": 36,
+      "time_sec": 18.0,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case2_case2_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "68CC29FDF8283B8D83CC3EE89B57A646A0A26D802F4E3EEA7DA7F476D66B0C52"
+    },
+    {
+      "case_id": "case3",
+      "artifact_kind": "case3_begin_geometry",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case3_begin_geometry.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case3_begin_geometry.png",
+      "sha256": "1A80CC7A16B5C4AE233B2DF2A5D132A95011D0EE86DDC415C8D72DD61E5F5969",
+      "frame_index_0based": 2,
+      "time_sec": 1.0,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case3_case3_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "D3FF03B5AD193212321285945372F91B7DE65C81C780C248E0296D941F63B87D"
+    },
+    {
+      "case_id": "case3",
+      "artifact_kind": "case3_begin_initial_mesh",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case3_begin_initial_mesh.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case3_begin_initial_mesh.png",
+      "sha256": "972B31643395D8794AF3C19BEB96A346332291FB227CCFB8F91A281487FE2268",
+      "frame_index_0based": 8,
+      "time_sec": 4.0,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case3_case3_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "D3FF03B5AD193212321285945372F91B7DE65C81C780C248E0296D941F63B87D"
+    },
+    {
+      "case_id": "case3",
+      "artifact_kind": "case3_middle",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case3_middle_step27.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case3_middle_step27.png",
+      "sha256": "2C5DE7FFFE4A1C36558BA345AC2AC208B646972EED43559749CBCF17B719966B",
+      "frame_index_0based": 37,
+      "time_sec": 18.5,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case3_case3_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "D3FF03B5AD193212321285945372F91B7DE65C81C780C248E0296D941F63B87D"
+    },
+    {
+      "case_id": "case3",
+      "artifact_kind": "case3_end_final",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case3_end_final.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case3_end_final.png",
+      "sha256": "6F73E2047A3248975D49AD253A202B54270E7B734A25E3FA8954D95CD84DF1F2",
+      "frame_index_0based": 67,
+      "time_sec": 33.5,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case3_case3_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "D3FF03B5AD193212321285945372F91B7DE65C81C780C248E0296D941F63B87D"
+    },
+    {
+      "case_id": "case4",
+      "artifact_kind": "case4_begin_geometry",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case4_begin_geometry.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case4_begin_geometry.png",
+      "sha256": "BA93BA1A12DBDA0205FCF9EF17CF68DC84E0474F38531C8343228687C9AB7722",
+      "frame_index_0based": 2,
+      "time_sec": 1.0,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case4_case4_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "12659268FFFF50A39211C37103942B30C09FAC858BAD64327F7174E7778536F7"
+    },
+    {
+      "case_id": "case4",
+      "artifact_kind": "case4_begin_initial_mesh",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case4_begin_initial_mesh.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case4_begin_initial_mesh.png",
+      "sha256": "44A92CEA6FA2A3BF50FA416F424E5F49F965D58281EB0997A66ACD546561999B",
+      "frame_index_0based": 8,
+      "time_sec": 4.0,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case4_case4_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "12659268FFFF50A39211C37103942B30C09FAC858BAD64327F7174E7778536F7"
+    },
+    {
+      "case_id": "case4",
+      "artifact_kind": "case4_middle",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case4_middle_step28.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case4_middle_step28.png",
+      "sha256": "D32BF6CFC8C6B3BCC604B5A6276661B728F5F117F3F6370C414AF13F4B00C12D",
+      "frame_index_0based": 38,
+      "time_sec": 19.0,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case4_case4_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "12659268FFFF50A39211C37103942B30C09FAC858BAD64327F7174E7778536F7"
+    },
+    {
+      "case_id": "case4",
+      "artifact_kind": "case4_end_final",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case4_end_final.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case4_end_final.png",
+      "sha256": "188CA45E4A7DAF79A91F368661A51212A80A96322B029BB6D11256FDC9CCB576",
+      "frame_index_0based": 68,
+      "time_sec": 34.0,
+      "source_mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case4_case4_adaptive_remeshing.mp4",
+      "source_mp4_sha256": "12659268FFFF50A39211C37103942B30C09FAC858BAD64327F7174E7778536F7"
+    },
+    {
+      "case_id": "all",
+      "artifact_kind": "professor_videos_manifest",
+      "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/PROFESSOR_VIDEOS_MANIFEST_20261225.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/PROFESSOR_VIDEOS_MANIFEST_20261225.json",
+      "sha256": "BD9E3F7ECF06689AEE63A1111D7961D8F765CBD80236282F73DD26F00D48B62D"
+    },
+    {
+      "case_id": "all",
+      "artifact_kind": "professor_videos_generator_script",
+      "path": "results/validation/adaptive_increment_controller_v1/make_professor_videos_all_cases_20261225.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/make_professor_videos_all_cases_20261225.py",
+      "sha256": "CB735EB84A2CC2C4E1E99B483A99B0FAF2FA9E45C702871BCB7F58704C7356C2"
+    }
+  ],
+  "quality_checks": {
+    "geometry_and_bc": "Verified from each case config snapshot: Case 1 1x1 mm plate, 0.5 mm edge notch; Case 2 same plus hole (0.65,0.65) r=0.10 mm; Case 3 65x120 mm plate, 10 mm open notch at y=70 mm, central hole (36.5,51) r=10 mm, pin holes r=5 mm at (20,20) and (20,100); Case 4 1x1 mm plate with seven holes (3 x r=0.10 mm, 4 x r=0.05 mm). Boundary conditions: Cases 1/2/4 bottom u2 fixed, top u1 fixed, prescribed vertical displacement at top reference point, lower-left corner pin u1 fixed; Case 3 lower pin hole fixed, upper pin hole horizontal restraint with prescribed vertical displacement through reference point (20,100) mm.",
+    "initial_coarse_mesh_frames": "Second frame rendered from the actual step-0 donor INP of each case (not a later snapshot): Case 1 3,718 elements with notch-tip refined disc; Case 2 5,468 elements with notch-tip refined disc and thin hole annulus; Case 3 5,600 elements with notch-tip refined disc; Case 4 9,847 elements with hole annuli only.",
+    "rf_u_verification": "Every video starts exactly at (0,0) from donor Step-1 increments, includes every accepted remeshing step endpoint, preserves recorded Step-1 hold-end force drops (reconstructed from exact reported hold-jump percentages) without smoothing, uses fixed axes per case, and matches the recorded peak and terminal values to rounding.",
+    "synchronization": "For every accepted step, mesh and damage come from the same snapshot file asserted by cycle number and element count; header and RF-u marker use the same accepted cycle endpoint u2/RF2. No future or fabricated frames.",
+    "damage_scale": "All damage panels use inferno with fixed normalization d=0 to 1, identical colour-bar position/ticks (0.0,0.2,0.4,0.6,0.8,1.0) and exact label 'Phase-field damage, d'; snapshot d_elem values verified within [0,1].",
+    "visual_inspection": "Representative frames were extracted from the encoded MP4s by exact 0-based frame index and visually inspected for all four cases: geometry, initial coarse mesh, middle accepted step and final completed view. Clipping/overlap issues found during review were corrected (Case 2 geometry labels, Case 2 initial-mesh footer overlap, Case 3 central-hole label z-order, representative frame off-by-one extraction).",
+    "missing_frames": "None for the accepted-step sequences used; all required snapshots were present locally or fetched from the existing remote Case 1 tail run and committed under attempts_c22_39.",
+    "timing_rule": "Identical across all cases at 2 fps: geometry 3.0 s (6 frames), initial coarse mesh 2.5 s (5 frames), each accepted remeshing step 0.5 s (1 frame), final completed view 3.0 s (6 frames).",
+    "commit_pinned_links": "All four MP4 URLs, all 16 representative-frame URLs, manifest URL and generator URL verified HTTP 200 at commit 535df52b7bc22a688482d0277a44a529eadd4321.",
+    "pbs_actions": "No PBS job submitted, stopped, or modified for this task.",
+    "thesis_case_results_modified": false
+  },
+  "report_artifacts": {
+    "manifest_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/PROFESSOR_VIDEOS_MANIFEST_20261225.json",
+    "manifest_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/professor_videos_20261225/PROFESSOR_VIDEOS_MANIFEST_20261225.json",
+    "manifest_sha256": "BD9E3F7ECF06689AEE63A1111D7961D8F765CBD80236282F73DD26F00D48B62D",
+    "generator_script_path": "results/validation/adaptive_increment_controller_v1/make_professor_videos_all_cases_20261225.py",
+    "generator_script_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/results/validation/adaptive_increment_controller_v1/make_professor_videos_all_cases_20261225.py",
+    "generator_script_sha256": "CB735EB84A2CC2C4E1E99B483A99B0FAF2FA9E45C702871BCB7F58704C7356C2",
+    "base_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/535df52b7bc22a688482d0277a44a529eadd4321/"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "meeting_report_preparation",
+    "numerical_uncertainty": "No new solver, remeshing or state-transfer simulation was run for this task. Every displayed mesh, damage field and RF-u endpoint comes from existing authentic accepted-step snapshots/CSVs; Step-1 hold drops are derived exactly from reported hold-jump percentages; frame timing and 1920x1080 layout are deterministic. Verification confidence is bounded by exact frame-index extraction, programmatic assertions on cycle/u2/RF2/element/d range, commit-pinned hash checks, HTTP 200 checks, and visual inspection of representative frames.",
+    "expected_numerical_result": "Independent review of four professor-ready 1920x1080 MP4 videos and 16 representative frame images committed at 535df52b7bc22a688482d0277a44a529eadd4321: confirm identical visual style, clean geometry/BC and initial coarse disc/annuli frames, authentic progressive RF-u from (0,0) with genuine drops, synchronized adaptive mesh and inferno 0-1 damage columns, correct peaks/terminals/element ranges, exact timing rule, complete commit-pinned links, model_used, and no PBS actions or thesis-result replacement.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "requested_review": {
+    "decision_type_A_visual_deliverable": "Review the four MP4s and all commit-pinned representative frames for visual quality, identical style, readable labels, no clipping/overlap, authentic data, correct synchronization, and no missing accepted-step frames. Confirm durations/resolutions/frame counts and reported peak/terminal/element metrics.",
+    "decision_type_B_governance": "Confirm only the video task artifacts were committed/pushed, no PBS job was submitted/stopped/modified, no thesis result was replaced, and the model_used field is present."
+  }
+}
