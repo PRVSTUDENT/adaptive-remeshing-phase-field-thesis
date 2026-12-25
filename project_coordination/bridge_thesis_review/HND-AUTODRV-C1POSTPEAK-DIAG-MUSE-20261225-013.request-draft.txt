@@ -1,0 +1,771 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C1POSTPEAK-DIAG-MUSE-20261225-013]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-AUTODRV-C1POSTPEAK-DIAG-MUSE-20261225-013",
+  "task_id": "AUTODRV_C1POSTPEAK_DIAG_MUSE_20261225_013",
+  "title": "25 Dec 2026 C1 POSTPEAK 1431513 diagnostic completed Exit0: peak 0.753305 kN (+0.029% vs original, -5.03% vs fixed); stopped at invariant c23 hold snap (25.85% peak, no complete fracture); post-peak matching worsened; clean full run not justified",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "697ac3eb921d7d7a03930e94ac672e5caf07a260",
+  "model_used": "Command Code coordinator (DeepSeek-authored session); local Abaqus Python 2023 for fixed-ODB energy extraction; guarded SSH and bridge publisher.",
+  "case": "C1 V21DISC4L0 POSTPEAK diagnostic (job 1431513.mmaster02; same disc donor R=4*l0, no radius change)",
+  "resume": {
+    "identified_in_driver_log": true,
+    "original_peak_cycle": 12,
+    "original_peak_rf2_kN": 0.75308335,
+    "original_peak_u2_mm": 0.00585,
+    "resume_donor_attempt_id": "cycle11_att01_h0",
+    "resume_from_accepted_cycle": 11,
+    "resume_max_d_end": 0.616436,
+    "resume_rf2_kN": 0.75084616,
+    "resume_u2_mm": 0.005775,
+    "resumed_before_peak": true
+  },
+  "changed_settings": {
+    "changed_from_case1_v16": [
+      {
+        "diagnostic": {
+          "advance_scale": 0.5,
+          "enabled": true,
+          "max_d_threshold": 0.2
+        },
+        "original": "ABSENT",
+        "path": "cycle.early_intervention"
+      },
+      {
+        "diagnostic": 270,
+        "original": 90,
+        "path": "cycle.iteration_cap"
+      },
+      {
+        "diagnostic": 120,
+        "original": 40,
+        "path": "cycle.max_cycles"
+      },
+      {
+        "diagnostic": {
+          "enabled": true,
+          "notes": "Continue past canonical 5% severance at the same half advance (3.75e-5 mm) toward <=0.05% peak; canonical severance gate 0.05 unchanged.",
+          "step2_num_increments": 100,
+          "step2_settle_frac": 0.45,
+          "target_rf2_fraction_of_peak": 0.0005,
+          "u2_advance_mm": 3.75e-05
+        },
+        "original": "ABSENT",
+        "path": "cycle.rf_tail_extension"
+      },
+      {
+        "diagnostic": true,
+        "original": "ABSENT",
+        "path": "cycle.rollback.allow_config_change_on_resume"
+      },
+      {
+        "diagnostic": true,
+        "original": "ABSENT",
+        "path": "cycle.rollback.allow_config_change_on_snap_resume"
+      },
+      {
+        "diagnostic": true,
+        "original": "ABSENT",
+        "path": "cycle.rollback.halve_on_step1_hold_breach"
+      },
+      {
+        "diagnostic": false,
+        "original": "ABSENT",
+        "path": "cycle.rollback.restart_last_accepted_on_resume"
+      },
+      {
+        "diagnostic": false,
+        "original": "ABSENT",
+        "path": "cycle.rollback.resume_after_terminal_snap"
+      },
+      {
+        "diagnostic": 11,
+        "original": "ABSENT",
+        "path": "cycle.rollback.resume_from_accepted_cycle"
+      },
+      {
+        "diagnostic": false,
+        "original": true,
+        "path": "cycle.snap_exception.enabled"
+      },
+      {
+        "diagnostic": 122400.0,
+        "original": 39600.0,
+        "path": "cycle.wall_budget_sec"
+      },
+      {
+        "diagnostic": "C1 V21DISC4L0 POST-PEAK MATCHING: checkpoint resume c11, early intervention half advance at max_d>=0.20, strict rollback",
+        "original": "C1 V21DISC4L0 disc donor (R=4*l0 at notch tip; h<=l0/2 inside disc)",
+        "path": "title"
+      },
+      {
+        "diagnostic": "25 Dec 2026: owner-directed Case1 post-peak matching investigation on the unchanged V21DISC4L0 disc donor (R=4*l0 at notch/initial tip; no radius/geometry change). Checkpoint-resume from accepted cycle11 (u2=0.005775mm, RF2=0.750846kN, donor max_d=0.6164; peak c12 u2=0.00585 RF2=0.753083kN), before the peak. Early intervention trigger max_d>=0.20 halves the next advance 7.5e-5->3.75e-5mm from the resume onward. Stricter rollback: snap_exception disabled (no snap acceptance); hold-gate 5%, severance 5% peak, healing zero, and all prior gates unchanged. No gate weakening.",
+        "original": "ABSENT",
+        "path": "v18_postpeak_note"
+      }
+    ],
+    "unchanged_confirmations": {
+      "disc_radius_mult_of_l0": 4.0,
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_disc4l0_donor_v21/PK_C1_DISC4L0_D0.inp",
+      "donor_deck_sha256": "8DB817EE320BFA9B99A4F969007A628BBD2F7F9FAC6F1CE1FBCBA25B34C8B551",
+      "early_intervention": {
+        "advance_scale": 0.5,
+        "enabled": true,
+        "max_d_threshold": 0.2
+      },
+      "generic_policy_note": "early intervention max_d>=0.20 / advance_scale 0.5 and strict rollback reuse generic driver mechanisms (same family as Case 2 R3); only the resume checkpoint index (11), cycle/wall budgets, and tail target are run-level choices.",
+      "geometry_and_refinement_identical": true,
+      "hold_gate_pct": 5.0,
+      "max_halvings": 3,
+      "severance_rf2_fraction_of_peak": 0.05,
+      "snap_exception_enabled": false
+    }
+  },
+  "steps_snaps_healing_elements_time": {
+    "accepted_new_count": 11,
+    "accepted_new_cycles": [
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle12_att01_h1_r2",
+        "cycle": 12,
+        "d_healing_count": 0,
+        "elems": 4307,
+        "h_healing_count": 0,
+        "max_d_end": 0.691545,
+        "rf2_end_kN": 0.75330486,
+        "rf2_hold_end_jump_pct": -0.0228,
+        "rf2_pct_of_peak": 100.0,
+        "status": "ACCEPTED",
+        "u2_end_mm": 0.0058125
+      },
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle13_att01_h0_r2",
+        "cycle": 13,
+        "d_healing_count": 0,
+        "elems": 4441,
+        "h_healing_count": 0,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.72563302,
+        "rf2_hold_end_jump_pct": -0.0455,
+        "rf2_pct_of_peak": 96.3266,
+        "status": "ACCEPTED",
+        "u2_end_mm": 0.00585
+      },
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle14_att01_h0_r2",
+        "cycle": 14,
+        "d_healing_count": 0,
+        "elems": 5068,
+        "h_healing_count": 0,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.67597238,
+        "rf2_hold_end_jump_pct": -0.6763,
+        "rf2_pct_of_peak": 89.7342,
+        "status": "ACCEPTED",
+        "u2_end_mm": 0.0058875
+      },
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle15_att01_h0_r2",
+        "cycle": 15,
+        "d_healing_count": 0,
+        "elems": 6367,
+        "h_healing_count": 0,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.62646776,
+        "rf2_hold_end_jump_pct": -1.251,
+        "rf2_pct_of_peak": 83.1626,
+        "status": "ACCEPTED",
+        "u2_end_mm": 0.005925
+      },
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle16_att01_h0_r2",
+        "cycle": 16,
+        "d_healing_count": 0,
+        "elems": 7261,
+        "h_healing_count": 0,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.57184969,
+        "rf2_hold_end_jump_pct": -0.6836,
+        "rf2_pct_of_peak": 75.9121,
+        "status": "ACCEPTED",
+        "u2_end_mm": 0.0059625
+      },
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle17_att01_h0_r2",
+        "cycle": 17,
+        "d_healing_count": 0,
+        "elems": 8212,
+        "h_healing_count": 0,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.51778555,
+        "rf2_hold_end_jump_pct": -1.2036,
+        "rf2_pct_of_peak": 68.7352,
+        "status": "ACCEPTED",
+        "u2_end_mm": 0.006
+      },
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle18_att01_h0_r2",
+        "cycle": 18,
+        "d_healing_count": 0,
+        "elems": 9366,
+        "h_healing_count": 0,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.46378488,
+        "rf2_hold_end_jump_pct": -1.0469,
+        "rf2_pct_of_peak": 61.5667,
+        "status": "ACCEPTED",
+        "u2_end_mm": 0.0060375
+      },
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle19_att01_h0_r2",
+        "cycle": 19,
+        "d_healing_count": 0,
+        "elems": 10239,
+        "h_healing_count": 0,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.41238801,
+        "rf2_hold_end_jump_pct": -1.2219,
+        "rf2_pct_of_peak": 54.7438,
+        "status": "ACCEPTED",
+        "u2_end_mm": 0.006075
+      },
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle20_att01_h0_r2",
+        "cycle": 20,
+        "d_healing_count": 0,
+        "elems": 11069,
+        "h_healing_count": 0,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.35965433,
+        "rf2_hold_end_jump_pct": -1.6846,
+        "rf2_pct_of_peak": 47.7435,
+        "status": "ACCEPTED",
+        "u2_end_mm": 0.0061125
+      },
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle21_att01_h0_r2",
+        "cycle": 21,
+        "d_healing_count": 0,
+        "elems": 12016,
+        "h_healing_count": 0,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.27903259,
+        "rf2_hold_end_jump_pct": -2.3424,
+        "rf2_pct_of_peak": 37.0411,
+        "status": "ACCEPTED",
+        "u2_end_mm": 0.00615
+      },
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle22_att01_h0_r2",
+        "cycle": 22,
+        "d_healing_count": 0,
+        "elems": 13550,
+        "h_healing_count": 0,
+        "max_d_end": 1.0,
+        "rf2_end_kN": 0.19475532,
+        "rf2_hold_end_jump_pct": -3.0374,
+        "rf2_pct_of_peak": 25.8535,
+        "status": "ACCEPTED",
+        "u2_end_mm": 0.0061875
+      }
+    ],
+    "canonical_severance_already_reached": false,
+    "driver_wall_sec_new_total": 12535.494853,
+    "final_element_count": 13550,
+    "final_mesh": {
+      "max_d_end": 1.0,
+      "n_nodes": 10410,
+      "q4": 6994,
+      "t3": 6556,
+      "tip_xy_mm": [
+        0.92130838325,
+        0.4967422785
+      ]
+    },
+    "physical_snap_events": 1,
+    "physical_snap_note": "cycle23 hold-gate breach -6.1204% at all four advances h0..h3; Step-1 hold is invariant under advance halving; driver stopped per strict rollback with 0 accepted snap exceptions.",
+    "procedure_walltime_qstat": "03:29:05",
+    "procedure_walltime_sec": 12545,
+    "rejected_attempt_element_count": 15362,
+    "rejected_new_attempts": [
+      {
+        "advance_mm": 3.75e-05,
+        "attempt_id": "cycle23_att01_h0_r2",
+        "cycle": 23,
+        "d_healing_count": 0,
+        "elems": 15362,
+        "h_healing_count": 0,
+        "halving_level": 0,
+        "max_d_end": 1.0,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-6.1204PCT_OUTSIDE_PM5PCT"
+        ],
+        "rf2_end_kN": 0.0036324719,
+        "rf2_hold_end_jump_pct": -6.1204,
+        "rf2_transfer_inc1_jump_pct": -0.7292,
+        "u2_end_mm": 0.006225
+      },
+      {
+        "advance_mm": 1.875e-05,
+        "attempt_id": "cycle23_att02_h1_r2",
+        "cycle": 23,
+        "d_healing_count": 0,
+        "elems": 15362,
+        "h_healing_count": 0,
+        "halving_level": 1,
+        "max_d_end": 1.0,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-6.1204PCT_OUTSIDE_PM5PCT"
+        ],
+        "rf2_end_kN": 0.003668872,
+        "rf2_hold_end_jump_pct": -6.1204,
+        "rf2_transfer_inc1_jump_pct": -0.7292,
+        "u2_end_mm": 0.00620625
+      },
+      {
+        "advance_mm": 9.375e-06,
+        "attempt_id": "cycle23_att03_h2_r2",
+        "cycle": 23,
+        "d_healing_count": 0,
+        "elems": 15362,
+        "h_healing_count": 0,
+        "halving_level": 2,
+        "max_d_end": 1.0,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-6.1204PCT_OUTSIDE_PM5PCT"
+        ],
+        "rf2_end_kN": 0.0037070798,
+        "rf2_hold_end_jump_pct": -6.1204,
+        "rf2_transfer_inc1_jump_pct": -0.7292,
+        "u2_end_mm": 0.00619688
+      },
+      {
+        "advance_mm": 4.6875e-06,
+        "attempt_id": "cycle23_att04_h3_r2",
+        "cycle": 23,
+        "d_healing_count": 0,
+        "elems": 15362,
+        "h_healing_count": 0,
+        "halving_level": 3,
+        "max_d_end": 1.0,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-6.1204PCT_OUTSIDE_PM5PCT"
+        ],
+        "rf2_end_kN": 0.0037159351,
+        "rf2_hold_end_jump_pct": -6.1204,
+        "rf2_transfer_inc1_jump_pct": -0.7292,
+        "u2_end_mm": 0.00619219
+      }
+    ],
+    "rejected_new_count": 4,
+    "severance_achieved": false,
+    "snap_exception_accepted_count": 0,
+    "solver_wall_sec_new_accepted": 6605.568533,
+    "solver_wall_sec_new_rejected": 4881.378101,
+    "solver_wall_sec_new_total": 11486.946634,
+    "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+    "termination_reason": "GATE_BREACH_AFTER_4_ATTEMPTS_MAX_HALVINGS_3_PRESERVE_FOR_REVIEW",
+    "total_cycle_attempts_used": 26,
+    "total_d_healing_count": 0,
+    "total_h_healing_count": 0
+  },
+  "peak": {
+    "diagnostic": {
+      "delta_vs_fixed_pct": -5.03357028395159,
+      "delta_vs_original_kN": 0.00022150999999992482,
+      "delta_vs_original_pct": 0.02941374284797623,
+      "pct_of_fixed_peak": 94.96642971604841,
+      "rf2_kN": 0.75330486,
+      "u2_mm": 0.0058125
+    },
+    "fixed": {
+      "rf2_kN": 0.79323279,
+      "u2_mm": 0.0062445714
+    },
+    "original_incremental": {
+      "pct_of_fixed_peak": 94.938504748398,
+      "rf2_kN": 0.75308335,
+      "u2_mm": 0.00585
+    }
+  },
+  "terminal": {
+    "diagnostic_accepted_c22": {
+      "complete_fracture_reached": false,
+      "note": "accepted terminal is 25.85% peak; rejected c23 h0 step reached 0.482% peak at u2 0.006225 but was not accepted (hold-gate -6.1204%).",
+      "pct_of_peak": 25.853453275211848,
+      "rf2_kN": 0.19475532,
+      "severed": false,
+      "u2_mm": 0.0061875
+    },
+    "fixed": {
+      "pct_of_peak": 0.2470563779896189,
+      "rf2_kN": 0.0019597322,
+      "u2_mm": 0.009734
+    },
+    "original_incremental_c21": {
+      "pct_of_peak": 0.5139577046816929,
+      "rf2_kN": 0.0038705299,
+      "severed": true,
+      "u2_mm": 0.00645
+    }
+  },
+  "post_peak_comparison": {
+    "crossings_displacement_at_pct_peak": {
+      "diagnostic": {
+        "10pct": null,
+        "25pct": null,
+        "50pct": {
+          "from": [
+            0.006075,
+            0.41238801
+          ],
+          "to": [
+            0.0061125,
+            0.35965433
+          ],
+          "u2_mm": 0.006100412302915329
+        },
+        "5pct": null,
+        "75pct": {
+          "from": [
+            0.0059625,
+            0.57184969
+          ],
+          "to": [
+            0.006,
+            0.51778555
+          ],
+          "u2_mm": 0.005967265898199805
+        }
+      },
+      "fixed": {
+        "10pct": {
+          "from": [
+            0.0086,
+            0.088866647
+          ],
+          "to": [
+            0.0086,
+            0.073104556
+          ],
+          "u2_mm": 0.0086
+        },
+        "25pct": {
+          "from": [
+            0.0086,
+            0.1995066
+          ],
+          "to": [
+            0.0086,
+            0.19350519
+          ],
+          "u2_mm": 0.0086
+        },
+        "50pct": {
+          "from": [
+            0.0084251429,
+            0.3993616
+          ],
+          "to": [
+            0.0084354286,
+            0.39541921
+          ],
+          "u2_mm": 0.008432305142971521
+        },
+        "5pct": {
+          "from": [
+            0.0086,
+            0.055236843
+          ],
+          "to": [
+            0.0086,
+            0.035718612
+          ],
+          "u2_mm": 0.0086
+        },
+        "75pct": {
+          "from": [
+            0.0078285714,
+            0.59564495
+          ],
+          "to": [
+            0.0078388571,
+            0.59287234
+          ],
+          "u2_mm": 0.007831243748847385
+        }
+      },
+      "original": {
+        "10pct": {
+          "from": [
+            0.0064125,
+            0.21800167
+          ],
+          "to": [
+            0.00645,
+            0.0038705299
+          ],
+          "u2_mm": 0.006437489359604591
+        },
+        "25pct": {
+          "from": [
+            0.0064125,
+            0.21800167
+          ],
+          "to": [
+            0.00645,
+            0.0038705299
+          ],
+          "u2_mm": 0.006417706651485764
+        },
+        "50pct": {
+          "from": [
+            0.0063,
+            0.39509493
+          ],
+          "to": [
+            0.006375,
+            0.3218944
+          ],
+          "u2_mm": 0.006319009344945999
+        },
+        "5pct": {
+          "from": [
+            0.0064125,
+            0.21800167
+          ],
+          "to": [
+            0.00645,
+            0.0038705299
+          ],
+          "u2_mm": 0.0064440835956442
+        },
+        "75pct": {
+          "from": [
+            0.006075,
+            0.59738874
+          ],
+          "to": [
+            0.00615,
+            0.53594749
+          ],
+          "u2_mm": 0.006114765093687058
+        }
+      }
+    },
+    "diagnostic_crossings_indicative_with_rejected_c23_h0": {
+      "10pct": {
+        "from": [
+          0.0061875,
+          0.19475532
+        ],
+        "to": [
+          0.0062250000000000005,
+          0.0036324719
+        ],
+        "u2_mm": 0.006210932212943252
+      },
+      "25pct": {
+        "from": [
+          0.0061875,
+          0.19475532
+        ],
+        "to": [
+          0.0062250000000000005,
+          0.0036324719
+        ],
+        "u2_mm": 0.006188761447492526
+      },
+      "5pct": {
+        "from": [
+          0.0061875,
+          0.19475532
+        ],
+        "to": [
+          0.0062250000000000005,
+          0.0036324719
+        ],
+        "u2_mm": 0.006218322468093495
+      }
+    },
+    "curve_area_work": {
+      "common_u2_range": {
+        "diagnostic": 0.002462917774032546,
+        "fixed": 0.002562147546687839,
+        "original": 0.0025142028238137964,
+        "ratio_diagnostic_over_fixed": 0.9612708593681227,
+        "ratio_diagnostic_over_original": 0.9796018645371435,
+        "ratio_original_over_fixed": 0.9812872904466325,
+        "u_max_mm": 0.0061875
+      },
+      "common_u2_range_original_terminal": {
+        "fixed": 0.002769982890940945,
+        "original": 0.0026061553377181713,
+        "ratio_original_over_fixed": 0.940856113675445,
+        "u_max_mm": 0.00645
+      },
+      "diagnostic_from_origin_kNmm": 0.002462917774032546,
+      "donor_preload_from_origin_kNmm": 0.0016615430639384445,
+      "fixed_full_from_origin_kNmm": 0.004128356684387727,
+      "original_1431138_from_origin_kNmm": 0.0026061553377181713,
+      "original_plus_tail_1431429_from_origin_kNmm": 0.002611090422873171
+    },
+    "largest_snap_drops": {
+      "diagnostic_accepted": {
+        "largest_accepted_cycle_endpoint": {
+          "drop_kN": 0.08427727000000002,
+          "du2_mm": 3.750000000000021e-05,
+          "from_rf2_kN": 0.27903259,
+          "from_u2_mm": 0.00615,
+          "pct_of_peak": 11.187671084453115,
+          "to_rf2_kN": 0.19475532,
+          "to_u2_mm": 0.0061875
+        }
+      },
+      "diagnostic_including_rejected_c23_h0": {
+        "donor_c22_to_rejected_end": {
+          "drop_kN": 0.19112284810000002,
+          "du2_mm": 3.750000000000021e-05,
+          "from_rf2_kN": 0.19475532,
+          "from_u2_mm": 0.0061875,
+          "pct_of_peak": 25.37124851418057,
+          "to_rf2_kN": 0.0036324719,
+          "to_u2_mm": 0.0062250000000000005
+        },
+        "rejected_attempt_end_pct_peak": 0.4822047610312776
+      },
+      "fixed": {
+        "hold_plateau_total_drop": {
+          "drop_kN": 0.3256695395,
+          "from_rf2_kN": 0.32832148,
+          "note": "Step-1 zero-u2 hold plateau at u2=0.0086 mm (inc450..500): total drop spreads over 51 printed states; largest single printed increment drop is 0.0195 kN (2.46% peak).",
+          "pct_of_peak": 41.05598553231769,
+          "printed_states": 51,
+          "to_rf2_kN": 0.0026519405,
+          "u2_mm_constant": 0.0086
+        },
+        "largest_consecutive_printed_row": {
+          "drop_kN": 0.019518231000000004,
+          "du2_mm": 0.0,
+          "from_rf2_kN": 0.055236843,
+          "from_u2_mm": 0.0086,
+          "pct_of_peak": 2.4605930624728716,
+          "to_rf2_kN": 0.035718612,
+          "to_u2_mm": 0.0086
+        }
+      },
+      "fixed_crossing_note": "Fixed 25/10/5% crossings occur during the Step-1 zero-u2 hold plateau at u2=0.0086 mm (inc450..500); 50% and 75% crossings precede it on the descending branch.",
+      "original": {
+        "largest_accepted_cycle_endpoint": {
+          "drop_kN": 0.2141311401,
+          "du2_mm": 3.750000000000021e-05,
+          "from_rf2_kN": 0.21800167,
+          "from_u2_mm": 0.0064125,
+          "pct_of_peak": 28.43392303122888,
+          "to_rf2_kN": 0.0038705299,
+          "to_u2_mm": 0.00645
+        }
+      }
+    },
+    "energy_balance_residual": {
+      "definition": "W_ext = integral RF2 du2 from (0,0) using exact coarse-donor Step-1 inc0..99 curve plus accepted cycle-endpoint trapezoids; residual = W_ext - (E_el + E_fr) from each accepted state's driver energies.",
+      "original_1431138": {
+        "peak_c12_pct_W": 0.09069785224220069,
+        "terminal_c21_pct_W": 20.60463320522395
+      },
+      "diagnostic_1431513": {
+        "peak_c12_pct_W": 0.07278017890850236,
+        "terminal_c22_pct_W": 8.855370293509745,
+        "rejected_c23_h0_est_pct_W": 18.90515064663746
+      },
+      "fixed_1430160_receiver_formula_pct_W": {
+        "Step-1_inc220": 0.11800699201911691,
+        "Step-2_inc160": 10.027460975663598,
+        "Step-2_inc180": 9.7791570964729,
+        "Step-2_inc200": 9.529916335556877,
+        "Step-2_inc300": 8.271553261284058,
+        "Step-2_inc400": 6.932358283273328,
+        "Step-2_inc500": 5.6068438718807325
+      }
+    }
+  },
+  "assessment": {
+    "evidence_justifies_clean_full_case1_run": false,
+    "peak_vs_fixed": "essentially unchanged / still ~5.03% below fixed",
+    "peak_vs_original": "slightly improved (+0.0295%)",
+    "post_peak_vs_original_and_fixed": "worsened/remained clearly mismatched: at 75% and 50% of peak the diagnostic falls at smaller u2 than the original incremental curve, and far earlier than the fixed mesh; accepted curve stops at 25.85% peak without complete fracture.",
+    "reason": "same generic settings hit an invariant Step-1 hold-gate snap at cycle23 (u2=0.0061875, RF2 25.85% peak; -6.1204% hold jump at h0..h3) and stop without severance; peak improves only 0.03% and post-peak matching is not closer to fixed. A clean full run from the coarse/disc mesh with these settings would apply the max_d>=0.20 half-advance from cycle1 (donor max_d=0.3003), so it is a different pre-peak path, but the diagnostic provides no evidence that it would fix the matching defect; resolve the physical/numerical hold-snap mechanism first."
+  },
+  "governance_status": {
+    "master_goal_status": "OPEN",
+    "tolerances_unchanged": "hold gate +-5%, canonical severance 5% peak, healing==0, max_halvings 3, snap_exception disabled; no gate weakening; thesis results not replaced; no new PBS job submitted.",
+    "no_new_pbs_job": true
+  },
+  "image_manifest": [
+    {
+      "case_id": "C1",
+      "path": "results/validation/adaptive_increment_controller_v1/figures/C1_POSTPEAK_RF_u_OVERLAY_20261225.png",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/figures/C1_POSTPEAK_RF_u_OVERLAY_20261225.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697ac3eb921d7d7a03930e94ac672e5caf07a260/results/validation/adaptive_increment_controller_v1/figures/C1_POSTPEAK_RF_u_OVERLAY_20261225.png",
+      "sha256": "FB1D8F21B4CAF0D524AF5F2A9CAA623F27533C4BEBF97D477A7FC611CAC715F6",
+      "artifact_kind": "C1_POSTPEAK_RF_u_overlay_3way",
+      "mime_type": "image/png",
+      "mesh_source_revision": "V21DISC4L0 disc donor R=4*l0; commit 697ac3eb921d7d7a03930e94ac672e5caf07a260"
+    },
+    {
+      "case_id": "C1",
+      "path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_POSTPEAK/C1_POSTPEAK_final_c22_mesh_only.png",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_POSTPEAK/C1_POSTPEAK_final_c22_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697ac3eb921d7d7a03930e94ac672e5caf07a260/results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_POSTPEAK/C1_POSTPEAK_final_c22_mesh_only.png",
+      "sha256": "25C6C7A134734A11F35DF3E22D1E9EA435340481CD60F266090CAE52793C31DC",
+      "artifact_kind": "C1_POSTPEAK_final_c22_mesh_only",
+      "mime_type": "image/png",
+      "mesh_source_revision": "V21DISC4L0 disc donor R=4*l0; commit 697ac3eb921d7d7a03930e94ac672e5caf07a260"
+    },
+    {
+      "case_id": "C1",
+      "path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_POSTPEAK/C1_POSTPEAK_final_c22_damage_only.png",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_POSTPEAK/C1_POSTPEAK_final_c22_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697ac3eb921d7d7a03930e94ac672e5caf07a260/results/validation/adaptive_increment_controller_v1/separate_frames_20261223/C1_POSTPEAK/C1_POSTPEAK_final_c22_damage_only.png",
+      "sha256": "9899C10994AA6588DA13672368194F7700DF453D3AF105FBE47CAC0D993CCBA5",
+      "artifact_kind": "C1_POSTPEAK_final_c22_damage_only_inferno_d0_1",
+      "mime_type": "image/png",
+      "mesh_source_revision": "V21DISC4L0 disc donor R=4*l0; commit 697ac3eb921d7d7a03930e94ac672e5caf07a260"
+    }
+  ],
+  "report_artifacts": {
+    "base_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697ac3eb921d7d7a03930e94ac672e5caf07a260/",
+    "rf_u_csv_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697ac3eb921d7d7a03930e94ac672e5caf07a260/results/validation/adaptive_increment_controller_v1/C1_V21DISC4L0_POSTPEAK_RF_u_20261225.csv",
+    "donor_rf_u_csv_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697ac3eb921d7d7a03930e94ac672e5caf07a260/results/validation/adaptive_increment_controller_v1/C1_COARSE_DONOR_RF_u_FROM_ZERO_20261225.csv",
+    "comparison_json_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697ac3eb921d7d7a03930e94ac672e5caf07a260/results/validation/adaptive_increment_controller_v1/C1_POSTPEAK_COMPARISON_20261225.json",
+    "comparison_md_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697ac3eb921d7d7a03930e94ac672e5caf07a260/results/validation/adaptive_increment_controller_v1/C1_POSTPEAK_COMPARISON_20261225.md",
+    "snap_diagnosis_json_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697ac3eb921d7d7a03930e94ac672e5caf07a260/results/validation/adaptive_increment_controller_v1/C1_V21DISC4L0_POSTPEAK_SNAP_DIAGNOSIS_20261225.json",
+    "snap_diagnosis_md_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697ac3eb921d7d7a03930e94ac672e5caf07a260/results/validation/adaptive_increment_controller_v1/C1_V21DISC4L0_POSTPEAK_SNAP_DIAGNOSIS_20261225.md",
+    "evidence_dir": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_postpeak"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "Fixed-frame energy residual uses receiver Gauss-point formulas on ODB U/SDV1 with nodal-damage averaging disclosure (+0.118% peak, +5.607% terminal); diagnostic energy residual uses exact donor Step-1 inc0-99 plus accepted endpoint trapezoids; rejected c23 h0 W_ext is an endpoint estimate (18.905%).",
+    "expected_numerical_result": "Independent review of C1 POSTPEAK 1431513 diagnostic (Exit0, c22 0.194755 kN = 25.85% peak, c23 h0-h3 hold-gate rejections) confirming peak essentially unchanged vs original / -5.03% vs fixed, post-peak matching worsened, no complete fracture, no new PBS job, and no clean full Case 1 run justified under these generic settings.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "requested_review": {
+    "decision_type_B_scientific_acceptance": "Review C1 POSTPEAK 1431513 diagnostic harvest, comparison metrics vs original incremental 1431138 and fixed Normal 1430160, 3-way overlay, final mesh/damage images, RF-u CSV from (0,0), and energy residuals; assess whether peak/post-peak matching improved or worsened.",
+    "decision_type_C_overall_goal": "Master OPEN; confirm whether one clean full Case 1 run from the initial coarse/disc mesh with the same generic settings is justified (evidence assessment: NO; resolve invariant Step-1 hold snap / matching defect first; no new PBS job submitted)."
+  }
+}
