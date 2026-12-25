@@ -219,7 +219,7 @@ Figures~\ref{fig:ch3-f1859-c1}--\ref{fig:ch3-f1859-c4} and Table~\ref{tab:ch3-me
 
 \subsection{Comparison against highly refined fixed-mesh simulations}
 
-The four single pre-refinement meshes ran in Abaqus/Standard~2023 as single-rank shared-memory jobs (one process, \texttt{mp\_\allowbreak mode=threads}, $8$~OpenMP threads, $24\,\mathrm{GB}$ RAM; the \texttt{UEL} used throughout this work is \textbf{not} multi-rank MPI-qualified, whereas the highly refined fixed-mesh reference runs and all Chapter~4 incremental runs execute strictly serially on $1$~CPU). Figure~\ref{fig:ch3-rf} and Table~\ref{tab:ch3-f1859} compare the full increment-level load--displacement curves of the single pre-refinement meshes directly against our highly refined fixed-mesh simulations across Cases~1--4. Throughout this thesis, \emph{complete fracture} is defined by a terminal reaction force $\abs{\rf_2} \le 5\%$ of the peak force. Incomplete intermediate curves are omitted from Figure~\ref{fig:ch3-rf}; the Case~3 highly refined fixed-mesh reference is still running (whereas Chapter~\ref{ch:MethodC} incremental Case~3 reached complete fracture at Step~54, $0.0747\%$ peak).
+The four single pre-refinement meshes ran in Abaqus/Standard~2023 as single-rank shared-memory jobs (one process, \texttt{mp\_\allowbreak mode=threads}, $8$~OpenMP threads, $24\,\mathrm{GB}$ RAM; the \texttt{UEL} used throughout this work is \textbf{not} multi-rank MPI-qualified, whereas the highly refined fixed-mesh reference runs and all Chapter~4 incremental runs execute strictly serially on $1$~CPU). Figure~\ref{fig:ch3-rf} and Table~\ref{tab:ch3-f1859} compare the full increment-level load--displacement curves of the single pre-refinement meshes directly against our highly refined fixed-mesh simulations across Cases~1--4. Throughout this thesis, \emph{complete fracture} is defined by a terminal reaction force $\abs{\rf_2} \le 5\%$ of the peak force. Incomplete intermediate curves are omitted from Figure~\ref{fig:ch3-rf}; the Case~3 highly refined fixed-mesh reference is still running, with a provisional peak-so-far of $4.820729\,\mathrm{kN}$ at $u_2 = 0.07055\,\mathrm{mm}$ (placing the stalled $45{,}009$-element single pre-refinement onset peak of $4.325905\,\mathrm{kN}$ provisionally $10.26\%$ below peak-so-far, whereas Chapter~\ref{ch:MethodC} incremental Case~3 reached complete fracture at Step~54, $0.0747\%$ peak, with final fixed-mesh severance, curve overlay, and final images still pending).
 
 \begin{figure}[htbp]
   \centering
@@ -230,7 +230,7 @@ The four single pre-refinement meshes ran in Abaqus/Standard~2023 as single-rank
 
 \begin{table}[htbp]
   \centering
-  \captionabove[Single pre-refinement vs.\ highly refined fixed-mesh comparison]{Single pre-refinement versus our highly refined fixed-mesh simulations across Cases~1--4 (run identifiers in Appendix~\ref{app:run-inventory}). Complete fracture is defined by terminal $\abs{\rf_2} \le 5\%$ of peak force. $^{\ast}$Case~2 fixed run stopped when the cluster maximum wall time was reached after crossing $5\%$ peak.}
+  \captionabove[Single pre-refinement vs.\ highly refined fixed-mesh comparison]{Single pre-refinement versus our highly refined fixed-mesh simulations across Cases~1--4 (run identifiers in Appendix~\ref{app:run-inventory}). Complete fracture is defined by terminal $\abs{\rf_2} \le 5\%$ of peak force. $^{\ast}$Case~2 fixed run stopped when the cluster maximum wall time was reached after crossing $5\%$ peak. $^{\dagger}$Case~3 highly refined fixed-mesh reference is still running; $4.820729\,\mathrm{kN}$ (at $u_2 = 0.07055\,\mathrm{mm}$) is a provisional peak-so-far from its read-only force history (final severance, terminal force, curve overlay, and final images remain pending).}
   \label{tab:ch3-f1859}
   \begingroup
   \setlength{\tabcolsep}{3.5pt}
@@ -243,7 +243,7 @@ The four single pre-refinement meshes ran in Abaqus/Standard~2023 as single-rank
     \hline
     \raggedright Case~2: plate with crack and hole & \raggedright $0.597955$ / $17{,}280$ & \raggedright $0.544716$ / $50{,}024$ & \raggedright $+9.77\%$ & \raggedright $0.053\%$ / $0.431\%^{\ast}$ & \raggedright Complete fracture (both$^{\ast}$) \tabularnewline
     \hline
-    \raggedright Case~3: large plate, 3 holes, mixed-mode & \raggedright $4.325905$ / $45{,}009$ (stalled) & \raggedright Fixed-mesh ref.\ running & \raggedright Ref.\ running & \raggedright Ref.\ running & \raggedright Onset stall / fixed ref.\ running \tabularnewline
+    \raggedright Case~3: large plate, 3 holes, mixed-mode & \raggedright $4.325905$ / $45{,}009$ (stalled) & \raggedright $4.820729^{\dagger}$ (peak-so-far, running) & \raggedright $-10.26\%^{\dagger}$ (prov.) & \raggedright $99.7\%$ / ref.\ running & \raggedright Onset stall / fixed ref.\ running \tabularnewline
     \hline
     \raggedright Case~4: plate with seven holes & \raggedright $0.725083$ / $15{,}411$ & \raggedright $0.740600$ / $155{,}054$ & \raggedright $-2.10\%$ & \raggedright $0.157\%$ / $0.110\%$ & \raggedright Complete fracture (both) \tabularnewline
     \hline
