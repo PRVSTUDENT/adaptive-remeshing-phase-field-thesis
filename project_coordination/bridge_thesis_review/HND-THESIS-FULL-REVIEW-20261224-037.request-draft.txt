@@ -1,0 +1,74 @@
+[BRIDGE_HANDOFF_ID=HND-THESIS-FULL-REVIEW-20261224-037]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-THESIS-FULL-REVIEW-20261224-037",
+    "task_id": "THESIS-BATCH37-EXTERNAL-EXAMINER-AUDIT-20261225",
+    "title": "Full Thesis PDF Review (Round 37, Batch 37): Final External-Examiner Proofread Audit (Zero Jargon, All Abbreviations Defined, 100% Float Refs, All 3 Background Jobs Still Running; 95 pp, 0 Errors)",
+    "model_used": "Gemini Neon (High)",
+    "research_contract": {
+        "goal_id": "THESIS_FULL_REVIEW_V1",
+        "method": "THESIS_REVIEW",
+        "operation": "thesis_chapter_correction",
+        "numerical_uncertainty": "Read-only qstat verified all three background jobs remain running on longq (1431457 elapsed 31:33/168:00, 1431472 elapsed 25:53/168:00, 1431538 elapsed 00:26/168:00). Zero PBS jobs submitted, stopped, or modified by this thesis lane. No unharvested results integrated.",
+        "expected_numerical_result": "Independent review of the 95-page main.pdf (uploaded by PAD) verifying Batch 37 external-examiner proofread audit and fixes: (1) zero internal jargon/legacy naming/job-ID leakage across Abstract and Chapters 1-6 (replaced remaining 'snapshot' occurrences in Ch. 4 and Ch. 5 with 'recorded increment'; BAND6/BAND8 confined strictly to Appendix B Table B.8 p. 93); (2) all previously undefined abbreviations in the main body defined on first use ('Message Passing Interface (MPI)', 'degree of freedom [DOF]', 'mean absolute error MAE', and 'NN' spelled out as 'nearest-neighbor' + 'Adap.' aligned to 'Incr.' in Table 4.5); (3) 100% of all 32 figures and 19 tables explicitly cross-referenced individually (added explicit Figure 3.12 citation in Ch. 3 Sec. 3.5.2 bullet 2; unreferenced float count = 0); (4) non-breaking Case~N ties normalized in 5 section/subsection headings; (5) zero repeated-word typos and zero unqualified provisional/stalled claims across all .tex files; (6) Batch 33 front matter/declarations (date & signature blank), Batch 34 figures/palette/Tables 4.10-4.11, Batch 35 provisional peak-so-far disclosures, and Batch 36 stalled-force terminology all preserved; (7) 95 pp, 0 compile errors, 0 undefined, 0 multiply defined, 0 ?? pages, OverfullHbox=1 (template main.toc XIII only), OverfullVbox=0.",
+        "indicator_type": "NOT_APPLICABLE",
+        "indicator_role": "DOCUMENT_REVIEW",
+        "causal_evidence_status": "MISSING"
+    },
+    "commit_sha": "f04adf4e33944519851e52ae67fe0b4e4263b460",
+    "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "uploaded_pdf": {
+        "repository_path": "docs/overleaf-thesis/main.pdf",
+        "pages": 95,
+        "bytes": 21068452,
+        "sha256": "B3BA2FA60CD04FD58416F107D90A66926F849B720253584CAC52FFAC77B71F98",
+        "build_command": "pdflatex + bibtex + pdflatex + pdflatex",
+        "compile_errors": 0,
+        "undefined_references_or_citations": 0,
+        "multiply_defined_labels": 0,
+        "double_question_mark_pages": 0,
+        "overfull_hbox": 1,
+        "overfull_hbox_detail": "main.toc line 7 only (4.06796 pt template XIII).",
+        "overfull_vbox": 0,
+        "declaration_date_and_signature_blank": true,
+        "note": "Uploaded directly by PAD alongside this request (not tracked in git). Same main.pdf overwritten in place."
+    },
+    "examiner_audit_summary": {
+        "jargon_hits_in_main_body": 0,
+        "repeated_word_typos": 0,
+        "unreferenced_figures_or_tables": 0,
+        "unqualified_provisional_or_stalled_claims": 0,
+        "changes_made": [
+            "docs/overleaf-thesis/method-a.tex: spelled out 'Message Passing Interface (MPI)' on first use (Sec. 3.5.2); added explicit Figure 3.12 cross-reference in Sec. 3.5.2 bullet 2; added non-breaking tie 'Case~2' in Sec. 3.4 heading.",
+            "docs/overleaf-thesis/method-c.tex: spelled out 'degree of freedom [DOF]' (Sec. 4.2.2) and 'mean absolute error MAE' (Sec. 4.4.5) on first use; replaced 'NN' with 'nearest-neighbor' and 'Adap.' with 'Incr.' in Table 4.5; replaced 'latest snapshot' / 'latest parsed snapshot' with 'latest recorded increment' in Table 4.6 caption, Interpretation bullet 5, and Sec. 4.4.4; added non-breaking 'Case~N' ties in 4 subsection headings.",
+            "docs/overleaf-thesis/discussion.tex: replaced 'latest snapshot' with 'latest recorded increment' in Sec. 5.1."
+        ]
+    },
+    "review_artifacts": [
+        {
+            "repository_path": "docs/overleaf-thesis/method-a.tex",
+            "sha256": "FFD56FFB1517EEB1DAC0B802837641B393773EAE26265BE27846EE136B742E1F",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f04adf4e33944519851e52ae67fe0b4e4263b460/docs/overleaf-thesis/method-a.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/method-c.tex",
+            "sha256": "AEE6C5CC6EAADA72ABB98A872009B34CECBFEF598ECCB5A6C7A93CDA127FE66A",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f04adf4e33944519851e52ae67fe0b4e4263b460/docs/overleaf-thesis/method-c.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/discussion.tex",
+            "sha256": "1F9E56FC14449110454717146EAF5A10DC988D87457F8AD51E42343651E21246",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f04adf4e33944519851e52ae67fe0b4e4263b460/docs/overleaf-thesis/discussion.tex",
+            "http_status": 200
+        }
+    ],
+    "background_jobs": {
+        "case3_fixed_ref_1431457": "RUNNING on longq (1 CPU, 16 GB, elapsed 31:33 / 168:00 walltime; untouched)",
+        "case2_fixed_rerun_1431472": "RUNNING on longq (1 CPU, 16 GB, elapsed 25:53 / 168:00 walltime; untouched)",
+        "ch3_case3_rerun_r2_1431538": "RUNNING on longq (1 CPU, 16 GB, elapsed 00:26 / 168:00 walltime; submitted by separate normal-baselines lane, untouched)"
+    },
+    "review_request": "Please inspect the updated 95-page main.pdf (uploaded by PAD) verifying Batch 37 external-examiner proofread fixes (zero main-body jargon, all abbreviations defined, 100% explicit figure/table cross-references, consistent Case~N ties, zero typos, zero compile/reference errors) and confirming that all three background HPC jobs remain running with no unharvested results integrated. Return structured review JSON with master_goal_status=OPEN while jobs 1431457, 1431472, and 1431538 continue running and declaration date/signature remain blank."
+}
