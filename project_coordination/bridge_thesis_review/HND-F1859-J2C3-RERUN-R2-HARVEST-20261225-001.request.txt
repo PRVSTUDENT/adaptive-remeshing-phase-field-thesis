@@ -1,0 +1,74 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the F1859 Chapter 3 Case 3 Job 2 rerun R2 harvest and diagnosis.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-F1859-J2C3-RERUN-R2-HARVEST-20261225-001",
+  "correlation_id": "HND-F1859-J2C3-RERUN-R2-HARVEST-20261225-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "R2 failed before complete fracture; no R3 submitted. Recommendation is to stop increment-tuning retries.",
+    "expected_numerical_result": "Complete fracture terminal RF2<=5% peak; not achieved (97.71% of maximum recorded force).",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "J2C3_RERUN_R2_FAILED_DIAGNOSIS",
+  "job": {"pbs": "1431538.mmaster02", "exit_status": 1, "walltime": "00:41:51", "reported_s": 2510},
+  "failure": {
+    "error": "***ERROR: TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED",
+    "min_time_increment": 1.0e-12,
+    "final_step": 2, "last_accepted_increment": 29, "last_accepted_step_time": 0.00484, "last_accepted_increment_size": 1.0e-12,
+    "failed_attempt": "Step-2 inc 30 attempt 2 (20 iterations, dt 1e-12)",
+    "cutbacks": 21, "total_increments": 92, "iterations": 711,
+    "cause": "Minimum increment size reached after Newton non-convergence at crack onset; not excessive distortion and not licence failure. Step-2 inc 1-21 converged with dt growing 1e-4 -> 2.5e-4; inc 22 failed in 21 iterations and cutbacks collapsed dt to 1e-12 by inc 29/30."
+  },
+  "state_and_curve": {
+    "final_u2_mm": 0.05702125, "final_rf2_kn": 4.1275524,
+    "max_recorded_force": {"rf2_kn": 4.2242072, "u2_mm": 0.05590875, "note": "curve clearly passed maximum: RF2 rises to 4.22421 then declines monotonically to 4.12755 (2.29% drop) while u2 nearly stalls"},
+    "terminal_pct_of_max_recorded": 97.71, "complete_fracture": false,
+    "passed_original_u2_0.056": true, "passed_original_detail": "+0.00102 mm (+1.82%) past original Job2 stall",
+    "passed_R1_u2_0.06025": false, "passed_R1_detail": "-0.00323 mm (-5.36%) short of R1",
+    "csv": "project_coordination/logs/j2c3_rerun2_rf_u.csv (92 points from (0,0))"
+  },
+  "damage": {
+    "early_Step1_inc62_u2_0.05": {"max": 0.426223, "d_gt_0.5": 0, "d_gt_0.9": 0},
+    "intermediate_Step2_inc10_u2_0.0530": {"max": 0.589576, "d_gt_0.5": 3, "x": [10.0758, 10.2370], "y": [69.9011, 70.1052], "d_gt_0.9": 0},
+    "final_Step2_inc30_u2_0.05702": {"max": 0.995302, "max_at": [10.7640, 69.9255], "d_gt_0.5": 67, "x": [10.0708, 12.0914], "y": [69.4345, 70.3395], "d_gt_0.9": 18, "x9": [10.0774, 11.5686], "y9": [69.7243, 69.9962]},
+    "crack_path_vs_holes": "Incipient ~2 mm notch-tip zone only; central hole (36.5,51 r10) and small holes (20,20)/(20,100 r5) far away; no propagation or hole connection."
+  },
+  "comparison": {
+    "original_job2": {"max_kn": 4.3259048, "max_u2": 0.0559812, "terminal_kn": 4.3114305, "terminal_u2": 0.0560, "pct_max": 99.67},
+    "r1_1431533": {"max_kn": 4.5305745, "max_u2": 0.06015, "terminal_kn": 4.4936126, "terminal_u2": 0.06025, "pct_max": 99.18},
+    "r2_1431538": {"max_kn": 4.2242072, "max_u2": 0.05590875, "terminal_kn": 4.1275524, "terminal_u2": 0.05702125, "pct_max": 97.71},
+    "summary": "R2 max force -2.35% vs original and -6.76% vs R1; terminal u2 +1.82% beyond original but -5.36% short of R1; all three fail at onset softening without complete fracture."
+  },
+  "mesh_physics": {
+    "elements": 45009, "CPE4": 43790, "CPE3": 1219,
+    "deck_sha256": "AC2A3EF8C817BC9501B2890DFC8886309C9824CE82D386211CE354CEDA708E7C",
+    "uel_sha256": "E5C98B6F601B1CD586571F8E24F357D15ABBD1C5D5487B52903BA249734279B2",
+    "unchanged": true
+  },
+  "figures": {
+    "commit": "d15fc26b3fac8414a5f109baadde8698dc147370",
+    "mesh_only": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d15fc26b3fac8414a5f109baadde8698dc147370/figures/normal_baseline_r3/f1859_j2c3_rerun2_mesh_only_20261225.png",
+    "damage_early": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d15fc26b3fac8414a5f109baadde8698dc147370/figures/normal_baseline_r3/f1859_j2c3_rerun2_damage_early_20261225.png",
+    "damage_intermediate": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d15fc26b3fac8414a5f109baadde8698dc147370/figures/normal_baseline_r3/f1859_j2c3_rerun2_damage_intermediate_20261225.png",
+    "damage_final": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d15fc26b3fac8414a5f109baadde8698dc147370/figures/normal_baseline_r3/f1859_j2c3_rerun2_damage_final_20261225.png",
+    "style": "inferno, fixed d=0-1, colour-bar label 'Phase-field damage, d', no internal titles, no mesh overlay"
+  },
+  "recommendation": "Do not submit R3 or another solver-control-only retry: shrinking increments (R2) lowered maximum force and advanced only 0.001 mm past the original stall, while R1 reached higher force and further displacement. The failure is Newton non-convergence at crack onset hitting the 1e-12 increment floor, not step-size selection. Any future attempt requires a formulation/algorithmic decision (e.g., UEL tangent/line-search diagnosis or stabilization) with owner review, not another dt retry.",
+  "no_jobs_submitted": true,
+  "untouched_jobs": ["1431457", "1431472", "1431539", "1431540", "1430587"],
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "next_operation": "Review R2 failure diagnosis and the recommendation not to perform further solver-control-only retries; no R3 without direction.",
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose, INCLUDING both handoff_id and correlation_id:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-F1859-J2C3-RERUN-R2-HARVEST-20261225-001","correlation_id":"HND-F1859-J2C3-RERUN-R2-HARVEST-20261225-001","decision":"APPROVE|APPROVE_WITH_NOTES|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
