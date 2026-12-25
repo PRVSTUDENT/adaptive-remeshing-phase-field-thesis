@@ -1,0 +1,54 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the Case 3 band-refined normal benchmark.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C3BAND8-ODB-INC600-20261225-001",
+  "correlation_id": "HND-NORM-C3BAND8-ODB-INC600-20261225-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Running BAND8 solve; latest fully written ODB frame is inc 600 while live run is inc 672. Severance not yet reached (RF2 24.7% of BAND6 peak live).",
+    "expected_numerical_result": "Eventually severance RF2<=5% of peak; current live RF2 1.5253 kN = 24.72% of BAND6 peak 6.1710592 kN.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "BAND8_RUNNING_ODB_INC600_DAMAGE_EXTRACTED",
+  "job": {"pbs": "1431457.mmaster02", "state": "R", "walltime_at_snapshot": "26:53:45"},
+  "odb_snapshot": {
+    "copy": "read-only snapshot odb_snapshot_v2.odb while solver kept running; no PBS job submitted, stopped or modified",
+    "step": "Step-2", "frames_written": [0, 100, 200, 300, 400, 500, 600],
+    "last_complete_frame": {"increment": 600, "step_time": 0.536156594753}
+  },
+  "state": {
+    "frame_600": {"u2_mm": 0.20617189, "rf2_kn": 1.8401783, "rf2_pct_of_band6_peak_6.1710592_kn": 29.82},
+    "live": {"sta_increment": 672, "sta_step_time": 0.608, "dat_increment": 671, "u2_mm": 0.22751492, "rf2_kn": 1.5253031, "rf2_pct_of_band6_peak": 24.72}
+  },
+  "damage": {
+    "sdv1_gt_0.5": {"count": 2245, "x_mm": [10.0203, 35.7518], "y_mm": [17.8082, 70.3829]},
+    "sdv1_gt_0.9": {"count": 794, "x_mm": [10.0429, 35.4013], "y_mm": [60.8621, 70.1026]},
+    "central_hole": {"center_mm": [36.5, 51.0], "radius_mm": 10.0, "x_mm": [26.5, 46.5], "y_mm": [41.0, 61.0]},
+    "min_distance_to_hole_mm": 0.07267,
+    "nearest_damage_mm": [34.5188, 60.8621], "nearest_hole_mm": [34.4892, 60.7958],
+    "connected": true,
+    "path": "d>0.9 band runs from notch tip (x~10, y~70) curving down to central hole top-left boundary (~34.5, 60.8); one-element centroid spacing 0.073 mm means damage has reached the central hole. Secondary d>0.5 around the lower small hole (~y 18-25) and faint around upper small hole."
+  },
+  "figures": {
+    "commit": "1fb3f8cb8ab9af23e46e1eb48f30436268eb5169",
+    "full_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1fb3f8cb8ab9af23e46e1eb48f30436268eb5169/figures/normal_baseline_r3/case3_band8_odb_inc600_damage_full_20261225.png",
+    "zoom_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1fb3f8cb8ab9af23e46e1eb48f30436268eb5169/figures/normal_baseline_r3/case3_band8_odb_inc600_damage_zoom_20261225.png",
+    "style": "SDV1 damage-only, fixed 0-1 scale, no mesh overlay"
+  },
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "next_operation": "Continue monitoring 1431457 to severance (RF2<=5% peak); extract ODB inc 700/800 frames as written.",
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose, INCLUDING both handoff_id and correlation_id:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C3BAND8-ODB-INC600-20261225-001","correlation_id":"HND-NORM-C3BAND8-ODB-INC600-20261225-001","decision":"APPROVE|APPROVE_WITH_NOTES|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
