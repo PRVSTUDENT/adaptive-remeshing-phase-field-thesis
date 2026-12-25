@@ -1,0 +1,57 @@
+{
+  "stage": "F1859_J2C3_RERUN_R2_FAILED_TERMINAL_HARVEST",
+  "job": {
+    "pbs": "1431538.mmaster02", "job_name": "F1859_J2_C3_RERUN_R2_SOLVE", "queue": "longq",
+    "state": "F", "exit_status": 1, "walltime_pbs": "00:41:51", "walltime_reported_s": 2510
+  },
+  "failure_diagnosis": {
+    "error": "***ERROR: TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED",
+    "minimum_time_increment": 1.0e-12,
+    "final_step": 2, "last_accepted_increment": 29, "last_accepted_step_time": 0.00484,
+    "last_accepted_increment_size": 1.0e-12,
+    "failed_attempt": "Step-2 increment 30, attempt 2 (unconverged, 20 iterations, dt 1e-12)",
+    "total_increments": 92, "cutbacks": 21, "iterations": 711,
+    "cause": "Minimum increment size reached after Newton non-convergence at crack onset. Increments Step-2 1-21 converged cleanly (dt rising 1e-4 -> 2.5e-4). At inc 22 Newton failed in 21 iterations; cutbacks drove dt 2.5e-4 -> 6.25e-5 -> ... -> 1e-12 by inc 29, then inc 30 collapsed below the 1e-12 floor. Not excessive distortion, not licence failure.",
+    "final_u2_mm": 0.05702125, "final_rf2_kn": 4.1275524
+  },
+  "curve": {
+    "points": 92, "starts_at_0_0": true,
+    "maximum_recorded_force": {"rf2_kn": 4.2242072, "u2_mm": 0.05590875, "peak_status": "curve clearly passed its maximum: RF2 rises to 4.22421 then declines monotonically to 4.12755 at u2 0.05702 (2.29% drop); still not complete fracture"},
+    "terminal": {"rf2_kn": 4.1275524, "u2_mm": 0.05702125, "pct_of_max_recorded_force": 97.71, "complete_fracture": false},
+    "csv": "project_coordination/logs/j2c3_rerun2_rf_u.csv"
+  },
+  "thresholds": {
+    "passed_original_job2_termination_u2_0.056": true, "detail": "last accepted u2 0.05702125 > 0.056 (advance +0.00102 mm, +1.82%)",
+    "passed_R1_termination_u2_0.06025": false, "detail": "last accepted u2 0.05702125 < 0.06025 (-0.00323 mm, -5.36%)"
+  },
+  "damage": {
+    "field": "SDV1 (phase-field d)",
+    "early": {"source": "ODB Step-1 final inc 62 (u2=0.05 mm)", "max": 0.426223, "d>0.5_count": 0, "d>0.9_count": 0},
+    "intermediate": {"source": "ODB Step-2 inc 10 (step time 0.002075, u2=0.0530 mm)", "max": 0.589576, "d>0.5_count": 3, "d>0.5_x": [10.0758, 10.2370], "d>0.5_y": [69.9011, 70.1052], "d>0.9_count": 0},
+    "final": {"source": "ODB Step-2 inc 30 frame (step time 0.004842, u2=0.05702 mm)", "max": 0.995302, "max_centroid_mm": [10.7640, 69.9255], "d>0.5_count": 67, "d>0.5_x": [10.0708, 12.0914], "d>0.5_y": [69.4345, 70.3395], "d>0.9_count": 18, "d>0.9_x": [10.0774, 11.5686], "d>0.9_y": [69.7243, 69.9962]},
+    "crack_path_vs_holes": "Incipient damage remains a ~2 mm notch-tip zone (x 10.07-12.09, y 69.43-70.34); central hole (36.5,51 r10) and small holes (20,20)/(20,100 r5) are far away; no propagation or hole connection."
+  },
+  "comparison": {
+    "original_job2": {"max_rf2_kn": 4.3259048, "max_u2_mm": 0.0559812, "terminal_rf2_kn": 4.3114305, "terminal_u2_mm": 0.0560, "terminal_pct_max": 99.67},
+    "r1_1431533": {"max_rf2_kn": 4.5305745, "max_u2_mm": 0.06015, "terminal_rf2_kn": 4.4936126, "terminal_u2_mm": 0.06025, "terminal_pct_max": 99.18},
+    "r2_1431538": {"max_rf2_kn": 4.2242072, "max_u2_mm": 0.05590875, "terminal_rf2_kn": 4.1275524, "terminal_u2_mm": 0.05702125, "terminal_pct_max": 97.71},
+    "delta": "R2 max force is -2.35% vs original and -6.76% vs R1; R2 terminal u2 is +1.82% past original stall but -5.36% short of R1. All three fail at crack-onset softening without complete fracture."
+  },
+  "recommendation": "No further solver-control-only retry is justified. R2 (dt 1e-4/2.5e-4, dtmin 1e-12) lowered the maximum recorded force and advanced only 0.001 mm beyond the original 0.056 mm stall, while R1 (dt 1e-3/1e-3) reached higher force and further u2. Step-size tuning is not the limiting factor: Newton convergence at onset softens past the 1e-12 increment floor. If a future attempt is considered it should address the onset non-convergence mechanism (in consultation with the UEL formulation owner, e.g., tangent/line-search diagnostics or stabilization), not simply shrink increments again. No R3 submitted.",
+  "mesh_physics_confirmation": {
+    "physical_elements": 45009, "CPE4": 43790, "CPE3": 1219,
+    "deck_sha256": "AC2A3EF8C817BC9501B2890DFC8886309C9824CE82D386211CE354CEDA708E7C",
+    "uel_sha256": "E5C98B6F601B1CD586571F8E24F357D15ABBD1C5D5487B52903BA249734279B2",
+    "unchanged": "mesh, geometry, holes, notch, BCs, prescribed displacement, material, phase-field formulation, UEL and loading history identical to original Chapter 3 Case 3 Job 2; only solver/output controls changed"
+  },
+  "figures": {
+    "mesh_only": "figures/normal_baseline_r3/f1859_j2c3_rerun2_mesh_only_20261225.png",
+    "damage_early": "figures/normal_baseline_r3/f1859_j2c3_rerun2_damage_early_20261225.png",
+    "damage_intermediate": "figures/normal_baseline_r3/f1859_j2c3_rerun2_damage_intermediate_20261225.png",
+    "damage_final": "figures/normal_baseline_r3/f1859_j2c3_rerun2_damage_final_20261225.png",
+    "style": "inferno, fixed d=0-1, colour-bar label 'Phase-field damage, d', no internal plot titles, no mesh overlay"
+  },
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "untouched_jobs": ["1431457", "1431472", "1431539", "1431540", "1430587"],
+  "master_goal_status": "OPEN"
+}
