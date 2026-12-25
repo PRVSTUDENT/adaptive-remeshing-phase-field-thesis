@@ -228,7 +228,7 @@ def refine_step0(spec):
     if len(pin) != 1:
         raise SystemExit(f"{spec['case']}: N_PIN must be single, got {pin[:5]}")
     l0 = float(spec["l0"])
-    R = 4.0 * l0
+    R = float(spec.get("disc_radius_l0", 4.0)) * l0
     h_allowed = 0.5 * l0
     notch_xy = spec.get("notch_xy")
     notch_present = notch_xy is not None
@@ -339,7 +339,7 @@ def refine_step0(spec):
         raise SystemExit(f"{spec['case']}: hole violated: {hole_checks}")
 
     nphys = len(quads_cur) + len(tris_cur)
-    tmp_head = V1 / f"_tmp_{spec['case']}_disc4l0_head.inp"
+    tmp_head = V1 / f"_tmp_{spec['case']}_disc{str(spec.get('disc_radius_l0', 4.0)).replace('.', 'p')}l0_head.inp"
     sdb.write_3layer_exp_v5_deck(
         tmp_head, nodes_cur, quads_cur, tris_cur, bottom_nids=sorted(bot), top_nids=sorted(top), pin_nid=pin[0],
         rp_coords=spec["rp"], l0_mm=l0, gc_kn_mm=spec["gc"], e_gpa=210.0, nu=0.30, k_res=1.0e-7,
@@ -388,7 +388,7 @@ def refine_step0(spec):
         "annuli_only": bool(spec.get("annuli_only", False)),
         "notch_tip_present": bool(notch_present),
         "disc_basis": spec["disc_basis"], "disc_center_xy_mm": list(notch_xy) if notch_present else None,
-        "disc_radius_l0": 4.0 if notch_present else None, "l0_mm": l0,
+        "disc_radius_l0": float(spec.get("disc_radius_l0", 4.0)) if notch_present else None, "l0_mm": l0,
         "h_allowed_over_l0": 0.5, "annulus_width_over_l0": 0.5,
         "base_deck": str(spec["base"].relative_to(REPO)).replace("\\", "/"),
         "base_sha256": base_sha, "base_nphys": base_nphys,
@@ -418,7 +418,7 @@ def refine_step0(spec):
 def plot_case(spec, audit, nodes, quads, tris, out_png):
     l0 = float(spec["l0"])
     notch_present = spec.get("notch_xy") is not None
-    R = 4.0 * l0 if notch_present else None
+    R = (float(spec.get("disc_radius_l0", 4.0)) * l0) if notch_present else None
     tx, ty = (spec["notch_xy"] if notch_present else (None, None))
     all_conns = list(quads.values()) + list(tris.values())
     polys = [[nodes[n] for n in c] for c in all_conns]

@@ -1,0 +1,161 @@
+{
+  "schema": "C3_PEAK_DIAG_PRESUBMIT_VERIFY_V1",
+  "date": "2026-12-25",
+  "variants": {
+    "A": {
+      "config_valid": true,
+      "unexpected_config_diffs": [],
+      "config_diff_count": 10,
+      "u2_advance_mm": 0.0125,
+      "step2_max_u2_increment_mm": 0.0015625,
+      "step2_num_increments_base": 8,
+      "effective_step2_num_increments": 25,
+      "bound_from_amplitude_table_mm": 0.0015384136417224393,
+      "deck_static_line": [
+        0.04,
+        1.0,
+        1e-10,
+        0.04
+      ],
+      "deck_static_max_dt": 0.04,
+      "increments_from_1_over_dt": 25,
+      "deck_max_prescribed_increment_actual_mm": 0.001534975390260749,
+      "min_8_increments": true,
+      "bound_ok": true,
+      "actual_ok": true,
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc4l0_donor_v21/PK_C3_DISC4L0_D0.inp",
+      "donor_sha256": "B9DAADE5B916D9049563E9C62515C6CDCF3CCEC7127B9972F9777A14D754CCA2",
+      "disc_radius_l0": 4.0,
+      "disc_radius_mm": 1.14,
+      "topology_n_nodes": 5541,
+      "topology_nphys": 5600,
+      "deck_sha256": "7473D6A92F16DF5938C7EF11B8B54DCC4E0EFBEE6D9CEBA85594B0AB7D68D3D5",
+      "holes_untouched": true,
+      "pin_hole_bc_present": true,
+      "coverage_guard": {
+        "enabled": true,
+        "damage_threshold": 0.15,
+        "refined_h_over_l0": 0.5,
+        "hotspot_damage_threshold": 0.3,
+        "hotspot_min_nodes": 1,
+        "tip_margin_l0": 2.0,
+        "max_coverage_halvings": 8,
+        "notes": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), or (c) crack tip comes within 2*l0 of coarse/refined element boundary. Does not weaken force/healing gates."
+      },
+      "peak_diagnostic_stop": {
+        "enabled": true,
+        "rf2_fraction_of_peak": 0.8,
+        "u2_limit_mm": 0.09,
+        "notes": "Stop the peak diagnostic after RF2 falls to <=80% of accepted peak or u2 reaches 0.090 mm, whichever first; terminal checkpoint preserved for continuation of the better variant."
+      },
+      "snap_exception": {
+        "enabled": true,
+        "rf2_below_pct_of_peak": 40.0,
+        "require_healing_zero": true,
+        "max_abs_e_fr_hold_jump_pct": 10.0,
+        "require_falling_rf2": true,
+        "disclose": true
+      },
+      "documented_snap_accept": {
+        "enabled": true,
+        "require_healing_zero": true,
+        "require_rf2_falling": true
+      },
+      "gate_values": {
+        "hold_gate_pct": 5.0,
+        "max_halvings": 3,
+        "severance_rf2_fraction_of_peak": 0.05,
+        "path_ahead_guard": {
+          "enabled": true,
+          "max_ahead_mm": 3.0,
+          "max_tip_regression_mm": 0.5,
+          "max_tip_jump_mm": 10.0
+        },
+        "donor_h_guard": {
+          "enabled": true,
+          "max_h_over_l0": 0.5,
+          "tip_radius_l0_mult": 3.0
+        }
+      },
+      "all_checks_passed": true
+    },
+    "B": {
+      "config_valid": true,
+      "unexpected_config_diffs": [],
+      "config_diff_count": 11,
+      "u2_advance_mm": 0.0125,
+      "step2_max_u2_increment_mm": 0.0015625,
+      "step2_num_increments_base": 8,
+      "effective_step2_num_increments": 25,
+      "bound_from_amplitude_table_mm": 0.0015384136417224393,
+      "deck_static_line": [
+        0.04,
+        1.0,
+        1e-10,
+        0.04
+      ],
+      "deck_static_max_dt": 0.04,
+      "increments_from_1_over_dt": 25,
+      "deck_max_prescribed_increment_actual_mm": 0.001534975390260749,
+      "min_8_increments": true,
+      "bound_ok": true,
+      "actual_ok": true,
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp",
+      "donor_sha256": "A66001D6927BFD542E738CB667EA101DD02654F76F553562E6F0D9584E11B0A1",
+      "disc_radius_l0": 6.0,
+      "disc_radius_mm": 1.71,
+      "topology_n_nodes": 6801,
+      "topology_nphys": 6954,
+      "deck_sha256": "F3F289C4B38AEEEDBE90A2C8D86EB3CFA154C8FC9D7F5860750C713A7AEE803C",
+      "holes_untouched": true,
+      "pin_hole_bc_present": true,
+      "coverage_guard": {
+        "enabled": true,
+        "damage_threshold": 0.15,
+        "refined_h_over_l0": 0.5,
+        "hotspot_damage_threshold": 0.3,
+        "hotspot_min_nodes": 1,
+        "tip_margin_l0": 2.0,
+        "max_coverage_halvings": 8,
+        "notes": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), or (c) crack tip comes within 2*l0 of coarse/refined element boundary. Does not weaken force/healing gates."
+      },
+      "peak_diagnostic_stop": {
+        "enabled": true,
+        "rf2_fraction_of_peak": 0.8,
+        "u2_limit_mm": 0.09,
+        "notes": "Stop the peak diagnostic after RF2 falls to <=80% of accepted peak or u2 reaches 0.090 mm, whichever first; terminal checkpoint preserved for continuation of the better variant."
+      },
+      "snap_exception": {
+        "enabled": true,
+        "rf2_below_pct_of_peak": 40.0,
+        "require_healing_zero": true,
+        "max_abs_e_fr_hold_jump_pct": 10.0,
+        "require_falling_rf2": true,
+        "disclose": true
+      },
+      "documented_snap_accept": {
+        "enabled": true,
+        "require_healing_zero": true,
+        "require_rf2_falling": true
+      },
+      "gate_values": {
+        "hold_gate_pct": 5.0,
+        "max_halvings": 3,
+        "severance_rf2_fraction_of_peak": 0.05,
+        "path_ahead_guard": {
+          "enabled": true,
+          "max_ahead_mm": 3.0,
+          "max_tip_regression_mm": 0.5,
+          "max_tip_jump_mm": 10.0
+        },
+        "donor_h_guard": {
+          "enabled": true,
+          "max_h_over_l0": 0.5,
+          "tip_radius_l0_mult": 3.0
+        }
+      },
+      "all_checks_passed": true
+    }
+  },
+  "all_checks_passed": true
+}

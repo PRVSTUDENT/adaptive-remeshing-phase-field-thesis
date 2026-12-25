@@ -1,0 +1,108 @@
+{
+  "schema": "C3_DISC6L0_DONOR_PREVIEW_APPROVAL_V1",
+  "date": "2026-12-25",
+  "status": "AWAITING_AUTHOR_VISUAL_APPROVAL_BEFORE_VARIANT_B_SUBMISSION",
+  "case_id": "case3",
+  "variant": "B_fewer_transfers_larger_disc_R6l0",
+  "disc_radius_l0": 6.0,
+  "disc_radius_mm": 1.71,
+  "disc_center_xy_mm": [
+    10.0,
+    70.0
+  ],
+  "h_allowed_over_l0": 0.5,
+  "holes_annuli": "same three holes, no annulus refinement (same as current Case3 disc framework)",
+  "base_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/solve/PK_C3_C00_EXP5R2_DONOR_V1.inp",
+  "base_sha256": "8997414F29DFC6B21891E25413A97FF2C554287AA1F4170F0536AE1995F70DA1",
+  "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp",
+  "donor_sha256": "A66001D6927BFD542E738CB667EA101DD02654F76F553562E6F0D9584E11B0A1",
+  "nphys": 6954,
+  "nodes": 6801,
+  "q4": 6212,
+  "t3": 742,
+  "disc_elems": 2119,
+  "disc_h_sqrt_area_over_l0_max": 0.44099,
+  "disc_h_sqrt_area_over_l0_median": 0.208741,
+  "disc_h_max_edge_over_l0_max": 0.498948,
+  "disc_frac_h_le_0p5": 1.0,
+  "disc_frac_h_edge_le_0p5": 1.0,
+  "annulus_elems": 0,
+  "hole_checks": [
+    {
+      "cx": 36.5,
+      "cy": 51.0,
+      "r": 10.0,
+      "min_node_r": 9.99999803911567,
+      "untouched": true
+    },
+    {
+      "cx": 20.0,
+      "cy": 20.0,
+      "r": 5.0,
+      "min_node_r": 4.999999991609843,
+      "untouched": true
+    },
+    {
+      "cx": 20.0,
+      "cy": 100.0,
+      "r": 5.0,
+      "min_node_r": 4.999999194167897,
+      "untouched": true
+    }
+  ],
+  "passes": [
+    {
+      "pass": 1,
+      "marked": 189,
+      "elems": 5909,
+      "nodes": 5959,
+      "q4": 5573,
+      "t3": 336
+    },
+    {
+      "pass": 2,
+      "marked": 94,
+      "elems": 6803,
+      "nodes": 6733,
+      "q4": 6227,
+      "t3": 576
+    },
+    {
+      "pass": 3,
+      "marked": 13,
+      "elems": 6884,
+      "nodes": 6766,
+      "q4": 6212,
+      "t3": 672
+    },
+    {
+      "pass": 4,
+      "marked": 8,
+      "elems": 6941,
+      "nodes": 6796,
+      "q4": 6215,
+      "t3": 726
+    },
+    {
+      "pass": 5,
+      "marked": 2,
+      "elems": 6954,
+      "nodes": 6801,
+      "q4": 6212,
+      "t3": 742
+    }
+  ],
+  "remesh_routine": "conforming_green_refiner.refine_multilevel_red_green_from_base (same routine as autonomous cycle receivers)",
+  "properties": {
+    "e_gpa": 210.0,
+    "nu": 0.3,
+    "gc_kn_mm": 0.00228,
+    "k_res": 1e-07,
+    "load_target_mm": "base_template"
+  },
+  "preview_mesh_only_png": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_mesh_only.png",
+  "preview_mesh_only_sha256": "F8827F655EE04606F2A93B2EAC6D9A34A91C3C0BC514D923E5308C2A2D6028A4",
+  "preview_damage_only_png": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_damage_only.png",
+  "preview_damage_only_sha256": "A4A3D1122CE71D7E07E9FC1A4CCA69BCDCB115F466455F481F597C3EC449C183",
+  "notes": "Variant B initial donor built with same generic step-0 disc builder as R=4*l0 donor; only initial disc radius changed from R=4*l0=1.14 mm to R=6*l0=1.71 mm at (10,70 mm). Damage-only preview is virgin step-0 d=0 with inferno d=0-1 and required colorbar label. Do not submit Variant B until author approves these previews."
+}

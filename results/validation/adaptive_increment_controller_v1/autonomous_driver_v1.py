@@ -89,6 +89,8 @@ STATUS_COMPLETED_SEVERANCE = "COMPLETED_SEVERANCE"
 STATUS_STOPPED_MAX_CYCLES = "STOPPED_MAX_CYCLES"
 STATUS_STOPPED_PHYSICAL_SNAP_EVENT = "STOPPED_PHYSICAL_SNAP_EVENT"
 STATUS_STOPPED_ITERATION_CAP = "STOPPED_ITERATION_CAP"
+STATUS_STOPPED_PEAK_DIAGNOSTIC = "STOPPED_PEAK_DIAGNOSTIC"
+STATUS_STOPPED_COVERAGE_GUARD_LIMIT = "STOPPED_COVERAGE_GUARD_LIMIT"
 STATUS_PAUSED_WALL_BUDGET = "PAUSED_WALL_BUDGET"
 STATUS_FAILED_COARSE_DONOR = "FAILED_COARSE_DONOR"
 STATUS_FAILED_CONFIG = "FAILED_CONFIG"
@@ -97,13 +99,17 @@ TERMINAL_STATUSES = {
     STATUS_STOPPED_MAX_CYCLES,
     STATUS_STOPPED_PHYSICAL_SNAP_EVENT,
     STATUS_STOPPED_ITERATION_CAP,
+    STATUS_STOPPED_PEAK_DIAGNOSTIC,
+    STATUS_STOPPED_COVERAGE_GUARD_LIMIT,
     STATUS_FAILED_COARSE_DONOR,
 }
 ACCEPTED_STATUS = "ACCEPTED"
 REJECTED_GATE_BREACH = "REJECTED_GATE_BREACH"
 REJECTED_NONCONVERGENCE = "REJECTED_NONCONVERGENCE"
 REJECTED_POSTPROCESS_FAILED = "REJECTED_POSTPROCESS_FAILED"
-REJECTED_STATUSES = (REJECTED_GATE_BREACH, REJECTED_NONCONVERGENCE, REJECTED_POSTPROCESS_FAILED)
+REJECTED_COVERAGE_GUARD = "REJECTED_COVERAGE_GUARD"
+REJECTED_STATUSES = (REJECTED_GATE_BREACH, REJECTED_NONCONVERGENCE,
+                     REJECTED_POSTPROCESS_FAILED, REJECTED_COVERAGE_GUARD)
 INTERRUPTED_STATUS = "INTERRUPTED"
 # Cases whose real-mode geometry/BC deck parameterization is not yet implemented (fail-closed).
 REAL_BLOCKED_CASE_REASONS = {
@@ -360,6 +366,35 @@ def validate_case_config(raw: Dict[str, Any]) -> None:
         smi = _clean_float(step2_max_inc)
         if smi is None or smi <= 0.0:
             errs.append("cycle.step2_max_u2_increment_mm must be > 0 when set")
+    cg = raw.get("coverage_guard") or cyc.get("coverage_guard") or {}
+    if cg:
+        if not isinstance(cg, dict):
+            errs.append("coverage_guard must be a dict")
+        elif bool(cg.get("enabled", False)):
+            rh = _clean_float(cg.get("refined_h_over_l0", 0.5))
+            if rh is None or abs(rh - 0.5) > 1e-12:
+                errs.append(f"coverage_guard.refined_h_over_l0 must be 0.5 (h<=l0/2), got {cg.get('refined_h_over_l0')!r}")
+            for key in ("damage_threshold", "hotspot_damage_threshold", "tip_margin_l0"):
+                v = _clean_float(cg.get(key))
+                if v is None or v <= 0.0:
+                    errs.append(f"coverage_guard.{key} must be > 0 when set")
+            hmn = cg.get("hotspot_min_nodes", 1)
+            if isinstance(hmn, bool) or int(hmn) < 1:
+                errs.append("coverage_guard.hotspot_min_nodes must be >= 1")
+            mch = cg.get("max_coverage_halvings", 8)
+            if isinstance(mch, bool) or int(mch) < 1:
+                errs.append("coverage_guard.max_coverage_halvings must be >= 1")
+    pd_stop = cyc.get("peak_diagnostic_stop")
+    if pd_stop is not None:
+        if not isinstance(pd_stop, dict):
+            errs.append("cycle.peak_diagnostic_stop must be a dict")
+        elif bool(pd_stop.get("enabled", False)):
+            frac = _clean_float(pd_stop.get("rf2_fraction_of_peak"))
+            if frac is None or not (0.0 < frac < 1.0):
+                errs.append("cycle.peak_diagnostic_stop.rf2_fraction_of_peak must be in (0, 1)")
+            ulim = _clean_float(pd_stop.get("u2_limit_mm"))
+            if ulim is None or ulim <= 0.0:
+                errs.append("cycle.peak_diagnostic_stop.u2_limit_mm must be > 0")
     ref = cyc.get("refinement") or {}
     if ref.get("strategy") not in ("ratio_cavity_base", "red_green_current"):
         errs.append("cycle.refinement.strategy must be ratio_cavity_base or red_green_current")
@@ -676,6 +711,48 @@ def evaluate_path_ahead_guard(cfg: Dict[str, Any], metrics: Dict[str, Any],
         out["reasons"].append(f"PATH_TIP_REGRESSION_{(-ahead):.6f}MM_GT_{float(max_reg):g}MM")
     if max_jump is not None and ahead > float(max_jump) + 1e-12:
         out["reasons"].append(f"PATH_TIP_JUMP_{ahead:.6f}MM_GT_{float(max_jump):g}MM")
+    out["passed"] = not out["reasons"]
+    return out
+
+
+def evaluate_coverage_guard(cfg: Dict[str, Any], metrics: Dict[str, Any]) -> Dict[str, Any]:
+    """Generic post-cycle coverage guard (pure evaluation of backend raw mesh metrics)."""
+    guard = cfg.get("coverage_guard") or (cfg.get("cycle") or {}).get("coverage_guard") or {}
+    out: Dict[str, Any] = {"enabled": bool(guard.get("enabled", False)), "passed": True,
+                           "reasons": [], "metrics": None}
+    if not out["enabled"]:
+        return out
+    raw = metrics.get("coverage_guard")
+    if not isinstance(raw, dict) or not raw:
+        out["passed"] = False
+        out["reasons"] = ["COVERAGE_GUARD_METRICS_MISSING"]
+        return out
+    out["metrics"] = raw
+    if raw.get("compute_error"):
+        out["passed"] = False
+        out["reasons"] = [f"COVERAGE_GUARD_COMPUTE_ERROR:{raw.get('compute_error')}"]
+        return out
+    l0 = _clean_float(cfg.get("l0_mm")) or 0.0
+    n_new = int(raw.get("damage_outside_refined_new_nodes") or 0)
+    if n_new > 0:
+        mx = float(raw.get("damage_outside_refined_new_max_d") or 0.0)
+        out["reasons"].append(f"COVERAGE_DAMAGE_OUTSIDE_REFINED_{n_new}_NODES_MAXD_{mx:.4f}")
+    solved_hot = int(raw.get("secondary_hotspot_count") or 0)
+    base_hot = int(raw.get("secondary_hotspot_baseline_count") or 0)
+    if solved_hot > 1 and solved_hot > max(1, base_hot):
+        out["reasons"].append(f"COVERAGE_SECONDARY_HOTSPOT_{solved_hot}_COMPONENTS")
+    n_coarse = int(raw.get("n_coarse_elems") or 0)
+    if n_coarse > 0:
+        dist = raw.get("tip_to_coarse_refined_boundary_mm")
+        if dist is None or _clean_float(dist) is None:
+            out["reasons"].append("COVERAGE_TIP_BOUNDARY_DISTANCE_MISSING")
+        else:
+            dval = float(dist)
+            margin_l0 = float(guard.get("tip_margin_l0", 2.0))
+            margin_mm = margin_l0 * l0
+            if l0 > 0.0 and dval <= margin_mm + 1e-12:
+                out["reasons"].append(
+                    f"COVERAGE_TIP_WITHIN_{margin_l0:g}L0_COARSE_BOUNDARY_{dval:.6f}MM_{dval/l0:.3f}L0")
     out["passed"] = not out["reasons"]
     return out
 
@@ -1787,7 +1864,8 @@ class AutonomousDriver:
                     break
                 if r.get("cycle") == c and r.get("status") in (
                         REJECTED_GATE_BREACH, REJECTED_NONCONVERGENCE,
-                        REJECTED_POSTPROCESS_FAILED, INTERRUPTED_STATUS):
+                        REJECTED_POSTPROCESS_FAILED, REJECTED_COVERAGE_GUARD,
+                        INTERRUPTED_STATUS):
                     request["retry_of_attempt_id"] = r.get("attempt_id")
                     break
                 if r.get("cycle") == c and r.get("status") == ACCEPTED_STATUS:
@@ -1818,6 +1896,10 @@ class AutonomousDriver:
         if decision["accepted"] and not pguard["passed"]:
             decision = {"accepted": False, "status": REJECTED_GATE_BREACH,
                         "reasons": list(pguard["reasons"])}
+        cguard = evaluate_coverage_guard(self.cfg, metrics)
+        if cguard["enabled"] and not cguard["passed"]:
+            decision = {"accepted": False, "status": REJECTED_COVERAGE_GUARD,
+                        "reasons": list(cguard["reasons"])}
         snap = evaluate_snap_exception(self.cfg, metrics, self.donor,
                                        float(self.peak_rf2_kN), decision["reasons"])
         snap_applied = False
@@ -1874,6 +1956,12 @@ class AutonomousDriver:
             passed=pguard["passed"], tip_ahead_mm=pguard["tip_ahead_mm"],
             reasons=pguard["reasons"],
         )
+        if cguard["enabled"]:
+            self.logger.event(
+                "coverage_guard", attempt_id=attempt_id, cycle=c,
+                passed=cguard["passed"], reasons=cguard["reasons"],
+                metrics=cguard.get("metrics"),
+            )
         self.logger.event(
             "cycle_attempt_solver_done", attempt_id=attempt_id,
             solver_status=result.get("solver_status") or metrics.get("solver_status"),
@@ -1912,6 +2000,10 @@ class AutonomousDriver:
         if pguard["enabled"]:
             row["path_ahead_guard_passed"] = bool(pguard["passed"])
             row["path_ahead_mm"] = pguard["tip_ahead_mm"]
+        if cguard["enabled"]:
+            row["coverage_guard_passed"] = bool(cguard["passed"])
+            row["coverage_guard_reasons"] = list(cguard["reasons"])
+            row["coverage_guard"] = cguard.get("metrics")
         if snap_applied:
             row["status"] = "ACCEPTED_SNAP_EXCEPTION"
             row["snap_exception_applied"] = True
@@ -1940,6 +2032,29 @@ class AutonomousDriver:
             )
             self.logger.event("attempt_accepted", attempt_id=attempt_id, cycle=c, attempt_index=a,
                               accepted_cycles=self.accepted_cycles)
+            peak_stop_cfg = (self.cfg.get("cycle") or {}).get("peak_diagnostic_stop") or {}
+            if bool(peak_stop_cfg.get("enabled", False)) and self.peak_rf2_kN > 0:
+                pfrac = float(peak_stop_cfg.get("rf2_fraction_of_peak", 0.80))
+                u2lim = _clean_float(peak_stop_cfg.get("u2_limit_mm"))
+                rf2_end_val = _clean_float(row.get("rf2_end_kN"))
+                u2_end_val = _clean_float(row.get("u2_end_mm"))
+                stop_hits = []
+                if rf2_end_val is not None and rf2_end_val <= pfrac * self.peak_rf2_kN + 1e-15:
+                    stop_hits.append(f"RF2_LE_{100.0 * pfrac:g}PCT_PEAK")
+                if u2lim is not None and u2_end_val is not None and u2_end_val >= float(u2lim) - 1e-15:
+                    stop_hits.append(f"U2_GE_{u2lim:g}MM")
+                if stop_hits:
+                    self.status = STATUS_STOPPED_PEAK_DIAGNOSTIC
+                    self.termination_reason = "PEAK_DIAGNOSTIC_STOP_" + "_".join(stop_hits)
+                    self.phase = "terminal"
+                    self._save_checkpoint()
+                    self.logger.event(
+                        "stop_peak_diagnostic", attempt_id=attempt_id, cycle=c,
+                        reasons=stop_hits, rf2_end_kN=rf2_end_val, u2_end_mm=u2_end_val,
+                        peak_rf2_kN=self.peak_rf2_kN, rf2_pct_of_peak=row.get("rf2_pct_of_peak"),
+                        rf2_fraction_of_peak=pfrac, u2_limit_mm=u2lim, checkpoint_preserved=True,
+                    )
+                    return "stopped"
             if row["severance_reached"]:
                 tail_cfg = (self.cfg.get("cycle") or {}).get("rf_tail_extension") or {}
                 if bool(tail_cfg.get("enabled", False)):
@@ -2049,6 +2164,43 @@ class AutonomousDriver:
         )
         self.logger.event("attempt_rejected", attempt_id=attempt_id, cycle=c, attempt_index=a,
                           status=decision["status"], reasons=decision["reasons"])
+        if decision["status"] == REJECTED_COVERAGE_GUARD:
+            cg_cfg = self.cfg.get("coverage_guard") or (self.cfg.get("cycle") or {}).get("coverage_guard") or {}
+            max_cov = int(cg_cfg.get("max_coverage_halvings", 8))
+            prior_cov = sum(
+                1 for rr in self.history
+                if rr.get("kind") == "CYCLE_ATTEMPT"
+                and int(rr.get("cycle") or 0) == c
+                and rr.get("status") == REJECTED_COVERAGE_GUARD
+                and rr.get("attempt_id") != attempt_id
+            )
+            if prior_cov < max_cov:
+                new_adv = adv / float(ROLLBACK_ADVANCE_DIVISOR)
+                self.halving_level = h + 1
+                self.current_advance_mm = new_adv
+                self.attempt_index = a + 1
+                self._save_checkpoint()
+                self.logger.event(
+                    "coverage_guard_rollback_halve", attempt_id=attempt_id, cycle=c,
+                    reasons=decision["reasons"], coverage_guard=cguard.get("metrics"),
+                    coverage_guard_passed=False, rollback_policy="guard_half_advance",
+                    rollback_advance_divisor=ROLLBACK_ADVANCE_DIVISOR,
+                    previous_advance_mm=adv, new_advance_mm=new_adv,
+                    halving_level=self.halving_level, donor_attempt_id=self.donor.get("attempt_id"),
+                    new_target_u2_mm=float(self.donor["u2_mm"]) + new_adv,
+                    guard_halvings_used=prior_cov + 1, max_coverage_halvings=max_cov,
+                )
+                return "rejected"
+            self.status = STATUS_STOPPED_COVERAGE_GUARD_LIMIT
+            self.termination_reason = f"COVERAGE_GUARD_MAX_HALVINGS_{max_cov}_PRESERVE_FOR_REVIEW"
+            self.phase = "terminal"
+            self._save_checkpoint()
+            self.logger.event(
+                "stop_coverage_guard_limit", attempt_id=attempt_id, cycle=c,
+                reasons=decision["reasons"], coverage_guard=cguard.get("metrics"),
+                halvings_used=prior_cov, max_coverage_halvings=max_cov,
+            )
+            return "stopped"
         max_h = int(self.cfg["cycle"]["max_halvings"])
         stop_inv = bool((self.cfg.get("cycle") or {}).get("stop_on_invariant_hold_breach", False))
         rb_cfg = (self.cfg.get("cycle") or {}).get("rollback") or {}
