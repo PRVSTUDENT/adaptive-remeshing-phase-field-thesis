@@ -1,0 +1,66 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the BAND8 1431457 inc800 damage contour compared with inc600.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C3BAND8-ODB-INC800-20261225-001",
+  "correlation_id": "HND-NORM-C3BAND8-ODB-INC800-20261225-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Job 1431457 is still running; RF2 is 26.96% of peak-so-far and the plate is not severed.",
+    "expected_numerical_result": "Continue monitoring; final global peak and severance pending completion.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "BAND8_RUNNING_ODB_INC800_VS_INC600",
+  "job": {"pbs": "1431457.mmaster02", "state": "R", "walltime_at_snapshot": "31:53:57"},
+  "frames": {
+    "odb_latest_frame": {"increment": 800, "step_time": 0.736156582832, "u2_mm": 0.26629309, "rf2_kn": 1.2997962, "rf2_pct_of_peak_so_far_4.820729_kn": 26.96},
+    "live_latest": {"sta_increment": 803, "sta_step_time": 0.739, "dat_increment": 803, "u2_mm": 0.26719491, "rf2_kn": 1.2995922, "rf2_pct_of_peak_so_far": 26.96},
+    "frames_written": [0, 100, 200, 300, 400, 500, 600, 700, 800],
+    "all_frames_full_sdv1_count": 611504
+  },
+  "damage_inc800": {
+    "max": 1.0,
+    "d_gt_0.5": {"count": 2287, "x_mm": [10.0203, 35.7518], "y_mm": [14.0568, 70.3829], "rightmost_mm": [35.7518, 62.0408]},
+    "d_gt_0.9": {"count": 817, "x_mm": [10.0429, 35.4013], "y_mm": [14.7186, 70.1026], "rightmost_mm": [35.4013, 61.8061]},
+    "beyond_central_hole_to_right": false,
+    "elements_gt0.5_right_of_x46.5": 0, "elements_gt0.9_right_of_x46.5": 0, "elements_gt0.5_x_gt_60": 0,
+    "connected_to_right_edge": false,
+    "connected_central_to_small_holes": false
+  },
+  "damage_inc600_reference": {
+    "max": 1.0,
+    "d_gt_0.5": {"count": 2245, "x_mm": [10.0203, 35.7518], "y_mm": [17.8082, 70.3829], "rightmost_mm": [35.7518, 62.0408]},
+    "d_gt_0.9": {"count": 794, "x_mm": [10.0429, 35.4013], "y_mm": [60.8621, 70.1026], "rightmost_mm": [35.4013, 61.8061]}
+  },
+  "comparison": {
+    "main_crack": "Identical notch-to-central-hole components at inc600 and inc800: d>0.5 2236 elements, d>0.9 794 elements, identical extents and rightmost points. Main crack front advanced 0 mm beyond the upper-left central-hole boundary; no right-ligament damage beyond the hole.",
+    "new_growth": "All new damage is secondary around the lower small hole (center 20,20 r=5): max 0.6789->0.9894, d>0.5 9->51 elements forming a connected 51-el component touching the lower small hole, d>0.9 0->23 elements (separate clusters; one 4-el cluster at 0.342 mm from hole boundary).",
+    "upper_small_hole": "Faint halo unchanged: max 0.1967->0.1996, zero elements d>0.5 or d>0.9 (center 20,100 r=5).",
+    "central_hole_ring": "Diffuse low-level damage around the central hole grew (d>0.2 ring 882->1140 incl. faint right-side arc) but no element right of the hole exceeds d=0.5.",
+    "severed": false,
+    "severed_basis": "RF2 1.2996 kN = 26.96% of peak-so-far 4.820729 kN; >5% threshold"
+  },
+  "figures": {
+    "commit": "3bad12fc70e4c212cc73fbee5552ed250f7fd9dc",
+    "full_plate_inc800": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3bad12fc70e4c212cc73fbee5552ed250f7fd9dc/figures/normal_baseline_r3/case3_band8_odb_inc800_damage_full_20261225.png",
+    "zoom_right_ligament_inc800": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3bad12fc70e4c212cc73fbee5552ed250f7fd9dc/figures/normal_baseline_r3/case3_band8_odb_inc800_damage_zoom_right_ligament_20261225.png",
+    "zoom_right_ligament_inc600_same_axes": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3bad12fc70e4c212cc73fbee5552ed250f7fd9dc/figures/normal_baseline_r3/case3_band8_odb_inc600_damage_zoom_right_ligament_20261225.png",
+    "mesh_only": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3bad12fc70e4c212cc73fbee5552ed250f7fd9dc/figures/normal_baseline_r3/case3_band8_mesh_only_20261225.png",
+    "style": "inferno, fixed d=0-1, colour-bar label 'Phase-field damage, d', no internal plot title, no mesh overlay on damage; full axes identical to inc600 (-1..66, -1..121); zoom axes 18..66, 32..78 for both inc600 and inc800"
+  },
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "next_operation": "Monitor 1431457; extract ODB inc 900/next frame; harvest final when RF2<=5% peak-so-far or terminal.",
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose, INCLUDING both handoff_id and correlation_id:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C3BAND8-ODB-INC800-20261225-001","correlation_id":"HND-NORM-C3BAND8-ODB-INC800-20261225-001","decision":"APPROVE|APPROVE_WITH_NOTES|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
