@@ -355,6 +355,11 @@ def validate_case_config(raw: Dict[str, Any]) -> None:
         errs.append("cycle.max_cycles must be >= 1")
     if int(cyc.get("step2_num_increments", 0)) < 1:
         errs.append("cycle.step2_num_increments must be >= 1")
+    step2_max_inc = cyc.get("step2_max_u2_increment_mm")
+    if step2_max_inc is not None:
+        smi = _clean_float(step2_max_inc)
+        if smi is None or smi <= 0.0:
+            errs.append("cycle.step2_max_u2_increment_mm must be > 0 when set")
     ref = cyc.get("refinement") or {}
     if ref.get("strategy") not in ("ratio_cavity_base", "red_green_current"):
         errs.append("cycle.refinement.strategy must be ratio_cavity_base or red_green_current")

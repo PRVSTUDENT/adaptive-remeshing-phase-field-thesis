@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE1"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_DIAG2",
+  "campaign_id": "AUTODRV_V1_CASE1_V21DISC4L0_DIAG2",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v19.json",
+  "config_u2_advance_mm": 0.00015,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P0_case1_singlejob_v21disc4l0_diag2_fewer_transfer_entryq/M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_DIAG2_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "b4918da43e5110f4e1151bc11b9425914b4d56f7e2c0d353f41184f8bdff1454",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v19.json": "0ae5a9b918e2b2ddbd949837136564efc87135eb3830f809e8ed3e42a4b2757b",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "05d73bfb7056c7e8caf8b13f5616fbca7d9ebfa9d908586e4f6885b08f62955d"
+  },
+  "files": {
+    "AUTODRV_C1_BUNDLE.tar.gz": "bacd3e61a726daa8bc60c1e9ca406b6f1b4de17def0408c1a314b91360a10c39",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_DIAG2.pbs": "651fa6ff4a118e43f7b200b59ec9356fa5363ca723cb9d98b19cfe1cde226629"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V21DISC4L0_DIAG2",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v21disc4l0_entryq/submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_DIAG2.pbs\"",
+      "command_sha256": "363f640c0a45a6a5afebbd5830c69288ceebf55ea089fc74a1f461b3ec3b5a7f",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_DIAG2",
+      "input": "AUTODRV_C1_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_DIAG2.pbs",
+      "purpose": "Autonomous Method C case1 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 36
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE1_SINGLEJOB_RUN_V21DISC4L0_DIAG2",
+  "purpose": "C1 V21DISC4L0 DIAG2 FEWER-TRANSFER diagnostic: formal checkpoint-resume from accepted cycle11 (u2 0.005775); fixed remesh/state-transfer interval 1.50e-4 mm; generic Step-2 max prescribed increment 1.875e-5 mm (effective 21 increments per mesh); per-increment RF2-u2 recording; original snap-exception restored; hold 5%, healing 0, severance 5% unchanged; mediumq 64GB 36h; compare fewer transfers vs fixed/original/half-advance.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v21disc4l0_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 36
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_DIAG2",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

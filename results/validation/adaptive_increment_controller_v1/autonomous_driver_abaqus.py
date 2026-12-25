@@ -239,6 +239,75 @@ def _parse_mesh_for_cfg(inp_path: Path, cfg: Optional[Dict[str, Any]] = None) ->
 
 
 # ---- Cycle deck writer (EXP_V5_R2 unmodified physics, hold + advance steps) -------
+def step2_amplitude_table(cyc_cfg: Dict[str, Any], u2_hold: float, u2_target: float) -> List[Tuple[float, float]]:
+    """Return the Step-2 tabular amplitude (time, amplitude) rows used by write_cycle_deck."""
+    ramp = str((cyc_cfg or {}).get("step2_ramp", "linear"))
+    if ramp != "cosine":
+        return [(0.0, 0.0), (1.0, 1.0)]
+    n_ramp_pts = max(5, int((cyc_cfg or {}).get("cosine_ramp_points", 25)))
+    settle_frac = float((cyc_cfg or {}).get("step2_settle_frac", 0.0) or 0.0)
+    if not (0.0 <= settle_frac < 0.5):
+        raise ValueError(f"step2_settle_frac must be in [0.0, 0.5), got {settle_frac}")
+    hold_frac = (float(u2_hold) / float(u2_target)) if float(u2_target) != 0.0 else 0.0
+    hold_frac = max(0.0, min(1.0, hold_frac))
+    ramp_end_t = 1.0 - settle_frac
+    table: List[Tuple[float, float]] = []
+    for i in range(n_ramp_pts):
+        u_i = i / float(n_ramp_pts - 1)
+        t_i = u_i * ramp_end_t
+        a_i = 0.5 * (1.0 - math.cos(math.pi * u_i))
+        table.append((t_i, hold_frac + (1.0 - hold_frac) * a_i))
+    if settle_frac > 0.0:
+        table.append((1.0, 1.0))
+    return table
+
+
+def _max_piecewise_linear_slope(table: Sequence[Tuple[float, float]]) -> float:
+    max_slope = 0.0
+    for (t0, a0), (t1, a1) in zip(table, table[1:]):
+        if t1 > t0:
+            max_slope = max(max_slope, abs(a1 - a0) / (t1 - t0))
+    return max_slope
+
+
+def plan_step2_subdivision(cyc_cfg: Dict[str, Any], u2_hold: float, u2_target: float,
+                            base_num_increments: int,
+                            max_u2_increment_mm: Optional[float] = None) -> Dict[str, Any]:
+    """Choose effective Step-2 increment count to bound each prescribed displacement step.
+
+    The Abaqus deck uses a tabular amplitude on the RP boundary and *STATIC with
+    max increment dt_max = 1/N.  Since the amplitude table is piecewise linear, the
+    largest prescribed displacement change in any solver increment (dt <= 1/N) is
+    bounded above by u2_target * max_segment_slope / N.  When a maximum is
+    requested, N is raised so that this bound is <= the requested maximum.
+    """
+    base = int(base_num_increments)
+    if base < 1:
+        raise ValueError(f"base step2_num_increments must be >= 1, got {base!r}")
+    table = step2_amplitude_table(cyc_cfg, u2_hold, u2_target)
+    max_slope = _max_piecewise_linear_slope(table)
+    req = None if max_u2_increment_mm is None else float(max_u2_increment_mm)
+    if req is not None and req <= 0.0:
+        raise ValueError(f"step2_max_u2_increment_mm must be > 0, got {req!r}")
+    required = 0
+    if req is not None:
+        required = int(math.ceil(abs(float(u2_target)) * max_slope / req - 1.0e-12))
+    n_eff = max(base, required)
+    bound = abs(float(u2_target)) * max_slope / float(n_eff)
+    if req is not None and bound > req + 1.0e-15:
+        raise RuntimeError(
+            f"Step-2 subdivision failed to satisfy max increment: bound={bound!r} > requested={req!r}")
+    return {
+        "step2_num_increments_base": base,
+        "step2_num_increments": n_eff,
+        "step2_max_u2_increment_mm_requested": req,
+        "step2_max_amplitude_slope_per_time": float(max_slope),
+        "step2_max_u2_increment_mm_bound": float(bound),
+        "step2_increment_subdivision_enforced": bool(req is not None),
+        "step2_increment_subdivision_satisfied": bool(req is None or bound <= req + 1.0e-15),
+    }
+
+
 def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedState, *,
                      job_base: str, deck_name: str, u2_hold: float, u2_target: float,
                      step2_num_increments: int, step1_line_search: bool,
@@ -288,10 +357,16 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
         f"*HEADING\nEXP_V5_R2 Method C {job_base}\n",
         1,
     )
+    cyc_cfg = cfg.get("cycle") or {}
+    subdivision = plan_step2_subdivision(
+        cyc_cfg, u2_hold, u2_target, step2_num_increments,
+        cyc_cfg.get("step2_max_u2_increment_mm"),
+    )
+    step2_num_increments = int(subdivision["step2_num_increments"])
     step2_dt = 1.0 / float(step2_num_increments)
     extrap_kw = f", EXTRAPOLATION={step2_extrapolation}" if step2_extrapolation else ""
-    ramp = str((cfg.get("cycle") or {}).get("step2_ramp", "linear"))
-    n_ramp_pts = max(5, int((cfg.get("cycle") or {}).get("cosine_ramp_points", 25)))
+    ramp = str(cyc_cfg.get("step2_ramp", "linear"))
+    n_ramp_pts = max(5, int(cyc_cfg.get("cosine_ramp_points", 25)))
     collar_nodes = sorted(set(int(n) for n in (bc_collar_nodes or [])))
     pinned_nodes = sorted(set(int(n) for n in (damage_pinned_nodes or [])) - set(collar_nodes))
     amp_extra: List[str] = []
@@ -300,20 +375,8 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
         # *BOUNDARY multiplies the total prescribed value by the amplitude; start
         # the table at u2_hold/u2_target so Step-2 continues from the hold value
         # instead of dropping to zero, then follow a cosine ramp to u2_target.
-        hold_frac = (float(u2_hold) / float(u2_target)) if float(u2_target) != 0.0 else 0.0
-        hold_frac = max(0.0, min(1.0, hold_frac))
-        settle_frac = float((cfg.get("cycle") or {}).get("step2_settle_frac", 0.0) or 0.0)
-        if not (0.0 <= settle_frac < 0.5):
-            raise ValueError(f"step2_settle_frac must be in [0.0, 0.5), got {settle_frac}")
-        ramp_end_t = 1.0 - settle_frac
-        for i in range(n_ramp_pts):
-            u_i = i / float(n_ramp_pts - 1)
-            t_i = u_i * ramp_end_t
-            a_i = 0.5 * (1.0 - math.cos(math.pi * u_i))
-            amp_val = hold_frac + (1.0 - hold_frac) * a_i
+        for t_i, amp_val in step2_amplitude_table(cyc_cfg, u2_hold, u2_target):
             amp_extra.append(f"{t_i:.10f}, {amp_val:.12f}")
-        if settle_frac > 0.0:
-            amp_extra.append(f"{1.0:.10f}, {1.0:.12f}")
     else:
         amp_extra.append("*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR")
         amp_extra.append("0.0, 0.0, 1.0, 1.0")
@@ -441,6 +504,7 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
             "n_phys": len(tr_state.mesh.quads) + len(tr_state.mesh.tris),
             "step2_dt": step2_dt,
             "step2_num_increments": int(step2_num_increments),
+            "step2_subdivision": dict(subdivision),
             "step1_line_search": bool(step1_line_search),
             "step1_time_inc_controls": list(s1_ctrl_vals),
             "step2_line_search": bool(step2_line_search),
@@ -471,6 +535,29 @@ def read_dat_and_odb(adir: Path, job: str) -> Tuple[Dict[Tuple[int, int], Dict[s
         raise FileNotFoundError(f"missing {odb_gz}")
     odb = json.loads(gzip.decompress(odb_gz.read_bytes()))
     return dat_incs, odb
+
+
+def write_increment_rf_u_csv(adir: Path, dat_incs: Dict[Tuple[int, int], Dict[str, Any]]
+                             ) -> Tuple[Optional[Path], List[Tuple[int, int, float, float]]]:
+    """Write RF2-u2 at every parsed DAT increment of an attempt (generic, all cases)."""
+    rows: List[Tuple[int, int, float, float]] = []
+    for (si, inc) in sorted(dat_incs.keys(), key=lambda k: (int(k[0]), int(k[1]))):
+        rec = dat_incs[(si, inc)] or {}
+        rp = rec.get("rp") or {}
+        u2 = rp.get("u2")
+        rf2 = rp.get("rf2")
+        if u2 is None or rf2 is None:
+            continue
+        rows.append((int(si), int(inc), float(u2), float(rf2)))
+    if not rows:
+        return None, rows
+    adir = Path(adir)
+    path = adir / "rf_u_increments.csv"
+    lines = ["step,increment,u2_mm,rf2_kN"]
+    for si, inc, u2, rf2 in rows:
+        lines.append(f"{si},{inc},{u2:.15g},{rf2:.15g}")
+    _write_lf(path, "\n".join(lines) + "\n")
+    return path, rows
 
 
 def select_coarse_cutoff_from_dat(dat_incs: Dict[Tuple[int, int], Dict[str, Any]],
@@ -1550,7 +1637,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
 # ---- Measurement (same definitions as measure_c1/c4 and compute_c2_r125) ----------
 def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
                     donor_state: Dict[str, Any]) -> Dict[str, Any]:
-    del adir
+    adir = Path(inp_path).parent
     mesh_raw = _parse_mesh_for_cfg(inp_path, cfg)
     nodes = mesh_raw["nodes"]; quads = mesh_raw["quads"]; tris = mesh_raw["tris"]
     nphys = len(quads) + len(tris)
@@ -1707,6 +1794,21 @@ def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
         return (float(a) / float(b) - 1.0) * 100.0
 
     u2_step2 = _step2_u2_diagnostics(dat_incs, float(s1_end["u2_mm"]))
+    inc_csv_path, inc_rows = write_increment_rf_u_csv(adir, dat_incs)
+    step2_pts = sorted(
+        (int(inc), float(rec["rp"]["u2"]), float(rec["rp"]["rf2"]))
+        for (si, inc), rec in dat_incs.items()
+        if int(si) == 2 and isinstance(rec.get("rp"), dict)
+        and rec["rp"].get("u2") is not None and rec["rp"].get("rf2") is not None
+    )
+    max_du2 = max_abs_du2 = 0.0
+    for (_, ua, _), (_, ub, _) in zip(step2_pts, step2_pts[1:]):
+        max_du2 = max(max_du2, ub - ua)
+        max_abs_du2 = max(max_abs_du2, abs(ub - ua))
+    if step2_pts:
+        inc_peak, u2_peak, rf2_peak = max(step2_pts, key=lambda t: t[2])
+    else:
+        inc_peak = u2_peak = rf2_peak = None
     return {
         "missing_outputs": False,
         "label": job,
@@ -1716,6 +1818,14 @@ def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
         "u2_step2_min_mm": u2_step2["u2_step2_min_mm"],
         "u2_step2_drop_mm": u2_step2["u2_step2_drop_mm"],
         "u2_step2_monotonic": u2_step2["u2_step2_monotonic"],
+        "rf_u_increments_csv": (inc_csv_path.name if inc_csv_path is not None else None),
+        "rf_u_increment_rows": int(len(inc_rows)),
+        "step2_increment_count": int(len(step2_pts)),
+        "step2_max_u2_increment_mm": float(max_du2),
+        "step2_max_abs_u2_increment_mm": float(max_abs_du2),
+        "step2_rf2_max_kN": (float(rf2_peak) if rf2_peak is not None else None),
+        "step2_u2_at_rf2_max_mm": (float(u2_peak) if u2_peak is not None else None),
+        "step2_inc_at_rf2_max": (int(inc_peak) if inc_peak is not None else None),
         "max_d_before": donor_state.get("max_d"),
         "max_d_after_hold": s1_end["max_d_nodal"],
         "max_d_end": s2_end["max_d_nodal"],
@@ -2252,7 +2362,8 @@ class AbaqusBackend:
                 (tr_mech.get("transfer_diagnostics") or {}).get("h_transfer_policy", "donor_local_interpolation_cap")
             ),
             "late_stage_active": bool(request.get("late_stage_active", False)),
-            "step2_num_increments": int(n_incs),
+            "step2_num_increments": int(deck_meta["deck_stats"].get("step2_num_increments", n_incs)),
+            "step2_subdivision": _json_safe(deck_meta["deck_stats"].get("step2_subdivision")),
             "step2_settle_frac": float(cycle_eff.get("step2_settle_frac", 0.0) or 0.0),
             "d_lb_floor": {
                 "enabled": True,
