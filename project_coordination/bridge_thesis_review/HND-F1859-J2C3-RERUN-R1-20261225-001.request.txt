@@ -1,0 +1,51 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the Chapter 3 Case 3 Job 2 (F1859 J2_C3) rerun R1.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-F1859-J2C3-RERUN-R1-20261225-001",
+  "correlation_id": "HND-F1859-J2C3-RERUN-R1-20261225-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "The rerun has just started; whether BAND8 controls pass the u2~0.056 mm onset plateau is unknown.",
+    "expected_numerical_result": "Complete fracture with terminal RF2<=5% of peak, peak matching ~4.3259 kN within increment tolerance.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "J2C3_RERUN_DC_PASS_SOLVE_RUNNING",
+  "source_model": {
+    "original_deck": "models/pandey_kumar_mode1/286_f1859_four_benchmark_reference_comparison/job2_adaptive_case3/PK_F1859_J2_C3.inp",
+    "elements": {"physical": 45009, "CPE4": 43790, "CPE3": 1219},
+    "uel": "f42_native_miseseri_interface_v1.for sha256 E5C98B6F601B1CD586571F8E24F357D15ABBD1C5D5487B52903BA249734279B2",
+    "rerun_deck_sha256": "96E8FB3CDE8596D8307211712BE31BE5CFC5B6CAA0AFD7DCCD19EC43E231AAC2",
+    "unchanged": "45,009 mesh, geometry, holes, notch, BCs, prescribed displacement (Step-1 0.05 mm, Step-2 1.5 mm), material, phase-field formulation, UEL, loading history"
+  },
+  "solver_control_diff": {
+    "removed": "*RESTART, WRITE, FREQUENCY=1 (both steps)",
+    "FIELD_output_freq": "1 -> 10 both steps (keeps early/intermediate/final frames)",
+    "Step2_STATIC": "0.002,1.0,1e-8,0.002 -> .001,1.0,1e-8,.001 (BAND8)",
+    "Step2_CONTROLS_TIME_INC": "added 20,20,25,35,30,15,50,10 (BAND8)",
+    "Step2_LINE_SEARCH": "added 4 (BAND8)",
+    "Step2_INC": "20000 -> 100000",
+    "RF_u": "*NODE PRINT FREQ=1 U2,RF2 retained in both steps (every increment from 0,0)"
+  },
+  "jobs": {
+    "dc_failed_technical": {"pbs": "1431530.mmaster02", "reason": "Exit 127 before Abaqus: PBS hash check invoked python not python3; fixed"},
+    "dc": {"pbs": "1431532.mmaster02", "outcome": "Abaqus JOB F1859_J2_C3_RERUN_R1 COMPLETED rc=0"},
+    "solve": {"pbs": "1431533.mmaster02", "queue": "longq", "walltime_h": 168, "state": "R", "job_name": "F1859_J2_C3_RERUN_R1_SOLVE"}
+  },
+  "duplicates": "none; no equivalent F1859 job previously queued/running",
+  "untouched": ["BAND8 1431457", "Case2 fixed rerun 1431472", "1430587"],
+  "auto_harvest": "cluster-side watcher on 1431533 every 300 s; copies dat/sta/msg/odb/qstat at terminal",
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose, INCLUDING both handoff_id and correlation_id:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-F1859-J2C3-RERUN-R1-20261225-001","correlation_id":"HND-F1859-J2C3-RERUN-R1-20261225-001","decision":"APPROVE|APPROVE_WITH_NOTES|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
