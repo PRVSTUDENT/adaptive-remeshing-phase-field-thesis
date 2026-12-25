@@ -1,0 +1,38 @@
+#!/bin/bash
+#PBS -N F1859_J2_C3_RERUN_R2_SOLVE
+#PBS -l select=1:ncpus=1:mem=16gb
+#PBS -l walltime=168:00:00
+#PBS -q entryq
+#PBS -j oe
+#PBS -o /scratchtemp/pr21vyci/runs/f1859_j2c3_rerun_r2_solve/pbs_execution.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+set -euo pipefail
+RUN_DIR="/scratchtemp/pr21vyci/runs/f1859_j2c3_rerun_r2_solve"
+cd "${RUN_DIR}"
+export JOB_NAME="F1859_J2_C3_RERUN_R2_SOLVE"
+if [[ -f job_notifications.sh ]]; then
+  source "${RUN_DIR}/job_notifications.sh"
+  notification_load_config || true
+  notification_install_terminal_trap || true
+  notify_start || true
+fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+python3 - <<'PYEOF'
+import hashlib, sys
+pairs = [("PK_F1859_J2_C3_RERUN.inp", "AC2A3EF8C817BC9501B2890DFC8886309C9824CE82D386211CE354CEDA708E7C"), ("f42_native_miseseri_interface_v1.for", "E5C98B6F601B1CD586571F8E24F357D15ABBD1C5D5487B52903BA249734279B2")]
+for f, exp in pairs:
+    got = hashlib.sha256(open(f, "rb").read()).hexdigest().upper()
+    print(f, got, "MATCH" if got == exp else "MISMATCH")
+    if got != exp:
+        sys.exit(41)
+PYEOF
+echo "START $(date -u +%FT%TZ)"
+set +e
+abaqus job=F1859_J2_C3_RERUN_R2 input=PK_F1859_J2_C3_RERUN.inp user=f42_native_miseseri_interface_v1.for cpus=1 memory="16 gb" double=both interactive
+RC=$?
+set -e
+echo "END $(date -u +%FT%TZ) rc=$RC"
+exit $RC
