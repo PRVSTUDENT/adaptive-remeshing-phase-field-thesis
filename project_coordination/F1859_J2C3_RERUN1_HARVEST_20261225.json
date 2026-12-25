@@ -1,0 +1,59 @@
+{
+  "stage": "F1859_J2C3_RERUN_R1_FAILED_TERMINAL_HARVEST",
+  "job": {
+    "pbs": "1431533.mmaster02", "job_name": "F1859_J2_C3_RERUN_R1_SOLVE", "queue": "longq",
+    "state": "F", "exit_status": 1, "walltime_pbs": "00:29:17", "pbs_log_start_utc": "2026-12-25T17:05:11Z", "pbs_log_end_utc": "2026-12-25T17:34:25Z",
+    "datacheck": {"pbs": "1431532.mmaster02", "outcome": "Abaqus JOB F1859_J2_C3_RERUN_R1 COMPLETED rc=0", "note": "earlier 1431530 failed Exit 127 before Abaqus due python vs python3 hash-check bug; fixed"}
+  },
+  "failure_diagnosis": {
+    "error": "***ERROR: TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED",
+    "minimum_time_increment": 1.0e-8,
+    "location": "Step-2 increment 12, attempt 3 (unconverged at step time 0.00707)",
+    "cutbacks": 14,
+    "total_increments": 74,
+    "iterations": 500,
+    "line_search_extra_evaluations": {"residual": 1, "operator": 1},
+    "message_before_failure": "Step-2 increments 1-7 converged with dt=0.001 (4 iterations, 1.01 total time). At inc 8 Newton failed (20 iterations, attempt 1U), cutbacks reduced dt 0.001 -> 0.00025 -> ... -> 1e-8 at inc 12; required increment fell below the 1e-8 floor. Increments 8-12 each converged only at the tiny cutback in 2 iterations on the final attempt, then the next step again failed in 20+ iterations.",
+    "interpretation": "Crack-onset softening at u2 ~ 0.060 mm requires a step change; LINE SEARCH=4 produced only one additional residual evaluation per call and did not rescue the Newton direction. The BAND8 control set passes that plateau only because it runs on the different 152,876-element band mesh and EXP_V5_R3 UEL; on the original 45,009-element native-MISESERI formulation the same controls delay but do not remove the onset convergence failure."
+  },
+  "curve": {
+    "points": 74,
+    "peak": {"u2_mm": 0.06015, "rf2_kn": 4.5305745},
+    "terminal": {"u2_mm": 0.060249992, "rf2_kn": 4.4936126},
+    "terminal_pct_of_peak": 99.18,
+    "complete_fracture": false,
+    "rf_u_csv": "project_coordination/logs/j2c3_rerun1_rf_u.csv",
+    "note": "curve starts at (0,0); every increment printed by *NODE PRINT FREQ=1"
+  },
+  "damage": {
+    "field": "SDV1 (phase-field d)",
+    "frames": {
+      "early": {"source": "ODB Step-1 inc 10 (frameValue 0.2000)", "max": 0.010887, "d>0.5_count": 0, "d>0.9_count": 0},
+      "intermediate": {"source": "ODB Step-1 final inc 62 (u2=0.05 mm)", "max": 0.426223, "d>0.5_count": 0, "d>0.9_count": 0},
+      "final": {"source": "ODB Step-2 inc 12 (step time 0.007069, u2=0.06025 mm)", "max": 0.984086, "d>0.5_count": 28, "d>0.5_x_range_mm": [10.0708, 11.0658], "d>0.5_y_range_mm": [69.5258, 70.3281], "d>0.9_count": 4, "d>0.9_x_range_mm": [10.0774, 10.5815], "d>0.9_y_range_mm": [69.9011, 69.9292], "max_damage_centroid_mm": [10.2370, 69.9073]}
+    },
+    "crack_path_vs_holes": "Incipient damage is confined to a ~1 mm zone at the notch tip (x 10.07-11.07 mm, y 69.53-70.33 mm). The central hole is centred ~(36.5, 51) mm radius ~10 mm and the two small holes near (20, 20) and (20, 100) mm; the notch-tip damage is nowhere near either hole. No crack propagation or hole connection at failure."
+  },
+  "comparison": {
+    "original_job2": {"peak_kn": 4.3259048, "peak_u2_mm": 0.0559812, "terminal_kn": 4.3114305, "terminal_u2_mm": 0.0560, "terminal_pct_of_peak": 99.67, "max_damage": 0.670937, "severed": false},
+    "rerun_r1": {"peak_kn": 4.5305745, "peak_u2_mm": 0.06015, "terminal_kn": 4.4936126, "terminal_u2_mm": 0.06025, "terminal_pct_of_peak": 99.18, "max_damage": 0.984086, "severed": false},
+    "delta": "Rerun advanced +0.00425 mm beyond the original stall (u2 0.0560 -> 0.06025, +7.6%), peak +4.73% higher (4.5306 vs 4.3259 kN), max damage 0.984 vs 0.671; both terminated in onset softening before complete fracture.",
+    "band8_fixed_mesh_reference": {"note": "BAND8 1431457 runs a different 152,876-element band mesh with EXP_V5_R3 UEL; last extracted ODB inc 600 RF2 1.8402 kN = 29.82% of its own peak, live inc 672 RF2 1.5253 kN = 24.72%; not comparable as same-mesh curve, disclosed"}
+  },
+  "mesh_physics_confirmation": {
+    "physical_elements": 45009, "CPE4": 43790, "CPE3": 1219,
+    "deck_sha256": "96E8FB3CDE8596D8307211712BE31BE5CFC5B6CAA0AFD7DCCD19EC43E231AAC2",
+    "uel_sha256": "E5C98B6F601B1CD586571F8E24F357D15ABBD1C5D5487B52903BA249734279B2",
+    "unchanged": "mesh, geometry, holes, notch, BCs, prescribed displacement, material, phase-field formulation and UEL identical to original F1859 J2_C3; only BAND8-derived solver/output controls changed (see F1859_J2C3_RERUN_CONTROL_DIFF_20261225.md)"
+  },
+  "figures": {
+    "mesh_only": "figures/normal_baseline_r3/f1859_j2c3_rerun1_mesh_only_20261225.png",
+    "damage_early": "figures/normal_baseline_r3/f1859_j2c3_rerun1_damage_early_20261225.png",
+    "damage_intermediate": "figures/normal_baseline_r3/f1859_j2c3_rerun1_damage_intermediate_20261225.png",
+    "damage_final": "figures/normal_baseline_r3/f1859_j2c3_rerun1_damage_final_20261225.png",
+    "damage_style": "SDV1, inferno, fixed 0-1, no mesh overlay, no internal plot titles"
+  },
+  "retry_policy": "No retry submitted; diagnosis reported first as instructed.",
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "master_goal_status": "OPEN"
+}
