@@ -1,0 +1,70 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the F1859 Chapter 3 Case 3 Job 2 rerun R1 harvest.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-F1859-J2C3-RERUN1-HARVEST-20261225-001",
+  "correlation_id": "HND-F1859-J2C3-RERUN1-HARVEST-20261225-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "The rerun failed before complete fracture; no retry submitted. Diagnosis and any next control change require review.",
+    "expected_numerical_result": "Complete fracture terminal RF2<=5% peak; not achieved (99.18% of peak).",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "J2C3_RERUN_R1_FAILED_DIAGNOSIS",
+  "job": {"pbs": "1431533.mmaster02", "exit_status": 1, "walltime": "00:29:17", "pbs_log": ["2026-12-25T17:05:11Z", "2026-12-25T17:34:25Z"]},
+  "failure_diagnosis": {
+    "error": "***ERROR: TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED",
+    "min_time_increment": 1.0e-8,
+    "location": "Step-2 increment 12, attempt 3 (step time 0.00707, u2 0.06025 mm)",
+    "cutbacks": 14, "total_increments": 74, "iterations": 500,
+    "mechanism": "Increments 1-7 converged at dt=0.001. At inc 8 Newton failed in 20 iterations; cutbacks drove dt 0.001 -> 0.00025 -> ... -> 1e-8 by inc 12, then the required increment fell below the 1e-8 floor. LINE SEARCH=4 produced only 1 additional residual/operator evaluation per call and did not rescue convergence.",
+    "note": "Same controls succeed on BAND8 only because BAND8 uses a different 152,876-element band mesh and EXP_V5_R3 UEL; on the original 45,009-element native-MISESERI model they delay the onset stall from u2 0.056 to 0.06025 but do not overcome it."
+  },
+  "curve": {
+    "peak": {"u2_mm": 0.06015, "rf2_kn": 4.5305745},
+    "terminal": {"u2_mm": 0.06025, "rf2_kn": 4.4936126},
+    "terminal_pct_of_peak": 99.18,
+    "complete_fracture": false,
+    "original_job2": {"peak_kn": 4.3259048, "peak_u2_mm": 0.0559812, "terminal_kn": 4.3114305, "terminal_u2_mm": 0.0560, "terminal_pct_of_peak": 99.67, "max_damage": 0.670937},
+    "comparison": "Rerun advanced +0.00425 mm past original stall (u2 0.0560->0.06025, +7.6%), peak +4.73% (4.5306 vs 4.3259 kN), max damage 0.984 vs 0.671; neither severed.",
+    "band8_reference": "1431457 uses a different 152,876-el band mesh/UEL; last ODB inc600 RF2 1.8402 kN=29.82% of its own peak, live inc672 24.72% - not a same-mesh curve."
+  },
+  "damage": {
+    "final_frame": "Step-2 inc 12 (step time 0.007069, u2 0.06025 mm)",
+    "max_damage": 0.984086,
+    "d_gt_0.5": {"count": 28, "x_mm": [10.0708, 11.0658], "y_mm": [69.5258, 70.3281]},
+    "d_gt_0.9": {"count": 4, "x_mm": [10.0774, 10.5815], "y_mm": [69.9011, 69.9292]},
+    "max_at_mm": [10.2370, 69.9073],
+    "crack_path_vs_holes": "Incipient ~1 mm damage zone at the notch tip only; central hole ~(36.5,51) r~10 and small holes ~(20,20)/(20,100) are far away; no propagation or hole connection.",
+    "early_frame": "Step-1 inc 10 max 0.0109, zero d>0.5", "intermediate_frame": "Step-1 final inc 62 max 0.4262, zero d>0.5"
+  },
+  "verification": {
+    "elements": {"physical": 45009, "CPE4": 43790, "CPE3": 1219},
+    "deck_sha256": "96E8FB3CDE8596D8307211712BE31BE5CFC5B6CAA0AFD7DCCD19EC43E231AAC2",
+    "uel_sha256": "E5C98B6F601B1CD586571F8E24F357D15ABBD1C5D5487B52903BA249734279B2",
+    "mesh_physics_unchanged": true
+  },
+  "figures": {
+    "commit": "6d45db649651710c12c3ad58e275ba349b720091",
+    "mesh_only": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6d45db649651710c12c3ad58e275ba349b720091/figures/normal_baseline_r3/f1859_j2c3_rerun1_mesh_only_20261225.png",
+    "damage_early": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6d45db649651710c12c3ad58e275ba349b720091/figures/normal_baseline_r3/f1859_j2c3_rerun1_damage_early_20261225.png",
+    "damage_intermediate": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6d45db649651710c12c3ad58e275ba349b720091/figures/normal_baseline_r3/f1859_j2c3_rerun1_damage_intermediate_20261225.png",
+    "damage_final": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6d45db649651710c12c3ad58e275ba349b720091/figures/normal_baseline_r3/f1859_j2c3_rerun1_damage_final_20261225.png"
+  },
+  "rf_u_csv": "project_coordination/logs/j2c3_rerun1_rf_u.csv (74 points from (0,0))",
+  "retry_policy": "No retry submitted; diagnosis reported first.",
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "next_operation": "Review failure diagnosis and decide whether any further solver-control change is justified on the unchanged 45,009-element model; do not submit a retry without direction.",
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose, INCLUDING both handoff_id and correlation_id:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-F1859-J2C3-RERUN1-HARVEST-20261225-001","correlation_id":"HND-F1859-J2C3-RERUN1-HARVEST-20261225-001","decision":"APPROVE|APPROVE_WITH_NOTES|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
