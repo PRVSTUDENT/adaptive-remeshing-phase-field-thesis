@@ -1,0 +1,129 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C3VARIANTB-SUBMIT-20261226-018]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C3VARIANTB-SUBMIT-20261226-018",
+  "task_id": "AUTODRV_C3VARIANTB_SUBMIT_20261226_018",
+  "title": "26 Dec 2026 Variant B SUBMITTED: PBS 1431549.mmaster02 RUNNING mediumq, PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_MQ64, 1 CPU/64GB/36h; R=6*l0 approved config/donor; aware ahead_h_guard_l0=4.0; immediate submission report",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "d5ddfa21642e672ddaeaf3b0bf49a250d2f4fe9c",
+  "model_used": "Command Code coordinator (qualified Mode-I controller preflight+submission; guarded SSH; no direct qsub).",
+  "submission": {
+    "job_id": "1431549.mmaster02",
+    "full_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_MQ64",
+    "queue": "mediumq",
+    "pbs_state": "R",
+    "exec_host": "mnode042/0",
+    "submitted_via": "scripts/hpc/Invoke-Mode1Execution.ps1 on the prepared Variant B manifest (single job; technical preflight + datachecks PASS_BOTH; no direct qsub)",
+    "qtime": "2026-12-26 00:11:14 local",
+    "stime": "2026-12-26 00:11:17 local",
+    "resources_requested": {
+      "ncpus": 1,
+      "mem": "64gb",
+      "walltime": "36:00:00"
+    },
+    "first_qstat_check": {
+      "job_state": "R",
+      "walltime": "00:00:26",
+      "mtime": "2026-12-26 00:11:45 local"
+    },
+    "active_queue_after_submit": [
+      "1431457.mmaster02 R longq (untouched)",
+      "1431472.mmaster02 R longq (untouched)",
+      "1431549.mmaster02 R mediumq (new Variant B)"
+    ],
+    "duplicate_check_before_submit": "qstat -u pr21vyci showed only 1431457 and 1431472; no existing Variant B job queued/running; 1431540 already completed; 1430587 already finished",
+    "jobs_not_touched": [
+      "1431457",
+      "1431472",
+      "1430587",
+      "1431540 (already completed; not resubmitted)"
+    ]
+  },
+  "pre_submission_verification": {
+    "approved_donor_commit": "652c2461281be666c3aef0f6c8be2360455aaaef",
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v16.json",
+    "config_sha256": "8381F48A2F65D8BD27AFC6F29936C022FE69AD1AD1EAAC5059425581C0EB9032",
+    "donor_sha256": "A66001D6927BFD542E738CB667EA101DD02654F76F553562E6F0D9584E11B0A1",
+    "package_manifest_sha256": "6CFA203A0F28427AEA6153FFCCDE1A6A85A94C93D96CA219C897930B900AA541",
+    "package_bundle_sha256": "68789FB42EEE741952F0596494D4CAC2F62BCB59492E22BE112BC28374492A65",
+    "package_pbs_sha256": "2E3376CD17766244F2DB86062BF931107626A1DE8EE216D31F41F751E6BB7A4",
+    "hashes_unchanged_since_approved_commit": true,
+    "trust_root_preflight_pin_updated_for_rebuilt_approved_bundle": "Only Variant B PEAKB manifest/bundle profile hashes updated to the approved rebuilt package; all other profiles unchanged.",
+    "technical_preflight": "TECHNICAL_PREFLIGHT_PASS: datacheck PASS_BOTH; active jobs=2; login notifications verified; compute delivery=UNRESOLVED (unchanged)"
+  },
+  "variant_b_identity": {
+    "variant": "B_fewer_transfers_disc6l0",
+    "disc_radius_l0": 6.0,
+    "disc_radius_mm": 1.71,
+    "disc_center_xy_mm": [
+      10.0,
+      70.0
+    ],
+    "initial_donor_elements": 6954,
+    "disc_elements": 2119,
+    "initial_donor_h_le_l0_half_inside_disc": true,
+    "subsequent_damage_triggered_disc_radius_l0": 6.0,
+    "holes_untouched": true,
+    "disclosure": "coverage_guard.ahead_h_guard_l0=4.0 is included in case3_v16 because the current validated driver requires it (>0); Variant A job snapshot predated the 4*l0-ahead check. All prior coverage thresholds and the requested physics/gates are unchanged."
+  },
+  "monitoring_status_so_far": {
+    "as_of": "first qstat check after submission (walltime 00:00:26; fresh start)",
+    "accepted_cycles": 0,
+    "maximum_rf2_so_far_kN": null,
+    "guard_rejections_halvings": 0,
+    "cumulative_step1_hold_loss_kN": 0.0,
+    "healing": "no cycles yet",
+    "snaps": "no cycles yet",
+    "note": "Job just started from the initial coarse/disc6l0 donor; no accepted cycle or RF2 history exists yet. Monitoring continues via remote run files; checkpoints will be preserved."
+  },
+  "comparison_targets": {
+    "variant_a_peak_kN": 4.5216326,
+    "continuation_target_approx_kN": 4.58,
+    "highly_refined_fixed_peak_so_far_kN": 4.820729,
+    "status": "Variant B peak unknown until cycles run; preserve checkpoints for continuation to complete fracture if peak reaches ~4.58 kN or higher; thesis Case 3 result not replaced."
+  },
+  "artifact_links": {
+    "config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v16.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d5ddfa21642e672ddaeaf3b0bf49a250d2f4fe9c/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v16.json"
+    },
+    "variant_b_prep": {
+      "path": "results/validation/adaptive_increment_controller_v1/C3_V21DISC6L0_VARIANT_B_PREP_20261225.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d5ddfa21642e672ddaeaf3b0bf49a250d2f4fe9c/results/validation/adaptive_increment_controller_v1/C3_V21DISC6L0_VARIANT_B_PREP_20261225.json"
+    },
+    "donor_deck": {
+      "path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d5ddfa21642e672ddaeaf3b0bf49a250d2f4fe9c/models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp"
+    },
+    "package_manifest": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_mediumq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_MQ64_MANIFEST.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d5ddfa21642e672ddaeaf3b0bf49a250d2f4fe9c/models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_mediumq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_MQ64_MANIFEST.json"
+    },
+    "preflight_proof": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_mediumq64_entryq/TECHNICAL_PREFLIGHT_PROOF_20261226.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d5ddfa21642e672ddaeaf3b0bf49a250d2f4fe9c/models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_mediumq64_entryq/TECHNICAL_PREFLIGHT_PROOF_20261226.json"
+    },
+    "preview_mesh": {
+      "path": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d5ddfa21642e672ddaeaf3b0bf49a250d2f4fe9c/results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_mesh_only.png"
+    },
+    "preview_damage": {
+      "path": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d5ddfa21642e672ddaeaf3b0bf49a250d2f4fe9c/results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_damage_only.png"
+    }
+  },
+  "requested_supervisor_response": {
+    "instructions": "Return exactly ONE json-fenced JSON object with protocol=CHATGPT_SUPERVISOR_V1, matching correlation_id/task_id/goal_id, canonical_rules_sha256, action=WAIT (or DIAGNOSE if issue), master_goal_status=OPEN, next_instruction_to_antigravity and top-level next_operation research_contract. Confirm single Variant B submission 1431549.mmaster02 is running mediumq with approved hashes and no other jobs touched; monitoring may continue without additional PBS submission."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "Variant B was just submitted; first qstat check shows R at walltime 00:00:26 on mnode042/0. No accepted cycles, RF2, guard rejection, hold-loss, healing or snap data exist yet. Config/donor/package hashes were verified unchanged since author-approved preparation commit 652c246; technical preflight passed datachecks PASS_BOTH.",
+    "expected_numerical_result": "Single Variant B job 1431549.mmaster02 runs mediumq with PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_MQ64, R=6*l0=1.71 mm donor/config, ahead_h_guard_l0=4.0 disclosed; 1 CPU/64GB/36h; monitor accepted cycles and max RF2 against Variant A 4.5216326 kN, ~4.58 target and fixed 4.820729 kN; report guard/hold/healing/snaps; preserve checkpoints; no thesis replacement.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
