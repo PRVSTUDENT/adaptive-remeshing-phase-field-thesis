@@ -1,0 +1,93 @@
+[BRIDGE_HANDOFF_ID=HND-THESIS-FULL-REVIEW-20261224-035]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-THESIS-FULL-REVIEW-20261224-035",
+    "task_id": "THESIS-BATCH35-CASE3-PROVISIONAL-PEAK-SO-FAR-20261225",
+    "title": "Full Thesis PDF Review (Round 35, Batch 35): Provisional Case 3 Fixed-Reference Peak-So-Far Integration (4.820729 kN at u2=0.07055151 mm; Incr -15.92% prov., Ch.3 Stalled F1859 4.325905 kN -10.26% prov., 95 pp 0 Errors)",
+    "model_used": "Gemini Neon (High)",
+    "research_contract": {
+        "goal_id": "THESIS_FULL_REVIEW_V1",
+        "method": "THESIS_REVIEW",
+        "operation": "thesis_chapter_correction",
+        "numerical_uncertainty": "Job 1431457 (Case 3 fixed-mesh reference) is still running; 4.820729 kN at u2=0.07055151 mm (Step-2 inc 85; latest parsed .dat inc 762 = 1.3032 kN = 27.03% of peak-so-far) is strictly a provisional read-only peak-so-far. Final global peak, severance, terminal force, curve overlay, and final mesh/damage images remain pending completion and harvest. Jobs 1431472 (Case 2 fixed rerun) and 1431538 (Ch. 3 Case 3 Job 2 rerun R2) also remain running.",
+        "expected_numerical_result": "Independent review of the 95-page main.pdf (uploaded by PAD) verifying Batch 35 updates across Abstract, Ch. 3 (Sec. 3.5.2 & Tab. 3.3), Ch. 4 (Tab. 4.6, interpretation, Sec. 4.4.4, Tab. 4.12), Ch. 5 (Sec. 5.1, Tab. 5.1, Sec. 5.3, Tab. 5.3), Ch. 6 (Sec. 6.1 & limitations), and Appendix B (Tab. B.3 & Tab. B.8): (1) provisional fixed-mesh peak-so-far 4.820729 kN at u2=0.07055151 mm (BAND8 job 1431457, commit 12d42d1f3) clearly labeled as provisional peak-so-far while job remains running; (2) incremental peak 4.053175 kN reported as -15.92% provisional vs. peak-so-far; (3) Chapter 3 single pre-refinement Case 3 peak reconciled strictly to the authentic Chapter 3 F1859 Job-2 value 4.325905 kN (-10.26% provisional vs. 4.820729 kN, stalled at onset 99.7% peak — NOT silently replaced with the separate earlier Method A R3 12h wall-limited job 1430217 value 4.723666 kN / -2.01% which is not in Table 3.3 or Table 4.6); (4) earlier BAND6 6.1711 kN explicitly NOT used as reference peak; (5) BAND6/BAND8 jargon strictly restricted to Appendix B Table B.8 (page 93 only); (6) Batch 33 front matter/declarations (date & signature blank) and Batch 34 figures/palette/Tables 4.10-4.11/reduced repetition preserved; (7) 95 pp, 0 compile errors, 0 undefined, 0 multiply defined, 0 ?? pages, OverfullHbox=1 (template main.toc XIII only), OverfullVbox=0.",
+        "indicator_type": "NOT_APPLICABLE",
+        "indicator_role": "DOCUMENT_REVIEW",
+        "causal_evidence_status": "MISSING"
+    },
+    "commit_sha": "08f57430f14f04d00e373d5497a27b5a84e979b8",
+    "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "uploaded_pdf": {
+        "repository_path": "docs/overleaf-thesis/main.pdf",
+        "pages": 95,
+        "bytes": 21067082,
+        "sha256": "997EF5A90BEF4B7E79982F46EF9A0A14E103CFB7BB477A5E8C6F1F47E0725174",
+        "build_command": "pdflatex + bibtex + pdflatex + pdflatex",
+        "compile_errors": 0,
+        "undefined_references_or_citations": 0,
+        "multiply_defined_labels": 0,
+        "double_question_mark_pages": 0,
+        "overfull_hbox": 1,
+        "overfull_hbox_detail": "main.toc line 7 only (4.06796 pt template XIII).",
+        "overfull_vbox": 0,
+        "declaration_date_and_signature_blank": true,
+        "note": "Uploaded directly by PAD alongside this request (not tracked in git). Same main.pdf overwritten in place."
+    },
+    "scientific_reconciliation_note": {
+        "case3_fixed_peak_so_far": "4.820729 kN at u2=0.07055151 mm (Step-2 inc 85, job 1431457, commit 12d42d1f3 on exp/normal-baselines-20261217; latest parsed .dat inc 762 = 1.3031831 kN = 27.03% of peak-so-far). Clearly labeled provisional peak-so-far everywhere.",
+        "case3_incremental_vs_peak_so_far": "4.053175 kN vs. 4.820729 kN = -15.92% (provisional).",
+        "case3_single_prerefinement_reconciliation": "HND 034 mentioned 4.723666 kN (-2.01%), which belongs to an earlier separate Method A R3 12h wall-limited run (job 1430217, Exit 247) not tabulated in Chapter 3. The thesis's Chapter 3 single pre-refinement Case 3 dataset (PK_F1859_J2_C3, 45,009 elements, Figs. 3.12 & 3.14, Tables 3.3 & 4.6) has verified CSV peak 4.325905 kN (stalled at onset, 99.7% peak, d_max=0.671), which is -10.26% below 4.820729 kN. To preserve single-dataset provenance and zero cross-run substitution, the thesis reports 4.325905 kN (-10.26% provisional, stalled at onset) consistently across Chapters 3-6 and Tables 3.3 & 4.6.",
+        "band6_excluded": "Earlier BAND6 (1431420) 6.1711 kN value is explicitly NOT used as the reference peak.",
+        "jargon_audit": "BAND6/BAND8 strings appear exclusively on PDF page 93 (Appendix B Table B.8), zero occurrences in Abstract or Chapters 1-6."
+    },
+    "review_artifacts": [
+        {
+            "repository_path": "docs/overleaf-thesis/abstract.tex",
+            "sha256": "92BFACE5F6A465DC6A5EE38962FA01E0B0B3D5495585AC363636F5599203B070",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/08f57430f14f04d00e373d5497a27b5a84e979b8/docs/overleaf-thesis/abstract.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/method-a.tex",
+            "sha256": "05C9696C8E35DC3132DAC2684C387E8EB12A8055B2D624FD120A945559FB1D2E",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/08f57430f14f04d00e373d5497a27b5a84e979b8/docs/overleaf-thesis/method-a.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/method-c.tex",
+            "sha256": "12E1B7C6C631F85883ABF8AF4DCB4A3B587711C49303A7CA91D31DFEEB1B8350",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/08f57430f14f04d00e373d5497a27b5a84e979b8/docs/overleaf-thesis/method-c.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/discussion.tex",
+            "sha256": "C6CE167093C9AAC0514476CF5F3E7D3146A6D56DB292861E9BAA18AADB189F95",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/08f57430f14f04d00e373d5497a27b5a84e979b8/docs/overleaf-thesis/discussion.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/summary.tex",
+            "sha256": "0E3E4A7A94A10D8C0337E051E86C3D9719A6DED00EB70E4813466BA09087E5E6",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/08f57430f14f04d00e373d5497a27b5a84e979b8/docs/overleaf-thesis/summary.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/appendix.tex",
+            "sha256": "752E836E6E1F7DBDF19B91F0A97B9DA895F6AA192E71E96DB330666DADEA5179",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/08f57430f14f04d00e373d5497a27b5a84e979b8/docs/overleaf-thesis/appendix.tex",
+            "http_status": 200
+        }
+    ],
+    "source_evidence_commit": {
+        "branch": "exp/normal-baselines-20261217",
+        "commit_sha": "12d42d1f3afcb6f8ce461c1b87a0999d76e5fbe8",
+        "csv_path": "project_coordination/logs/b8_peakso_far_rf_u.csv"
+    },
+    "background_jobs": {
+        "case3_fixed_ref_1431457": "RUNNING on longq (1 CPU, 16 GB, elapsed ~31:22 / 168:00 walltime; untouched)",
+        "case2_fixed_rerun_1431472": "RUNNING on longq (1 CPU, 16 GB, elapsed ~25:43 / 168:00 walltime; untouched)",
+        "ch3_case3_rerun_r2_1431538": "RUNNING on longq (1 CPU, 16 GB, elapsed ~00:14 / 168:00 walltime; submitted by separate normal-baselines lane, untouched)"
+    },
+    "review_request": "Please inspect the updated 95-page main.pdf (uploaded by PAD) verifying Batch 35: (1) provisional Case 3 fixed-reference peak-so-far 4.820729 kN at u2=0.07055151 mm and incremental -15.92% provisional comparison stated cleanly across Abstract, Ch. 3, Ch. 4 (Tab. 4.6, Sec. 4.4.4, Tab. 4.12), Ch. 5 (Sec. 5.1, Tab. 5.1, Sec. 5.3, Tab. 5.3), Ch. 6, and Appendix B (Tab. B.3, Tab. B.8); (2) scientific reconciliation keeping the authentic Ch. 3 F1859 Case 3 single pre-refinement onset peak 4.325905 kN (-10.26% provisional, stalled at onset) rather than substituting separate job 1430217 (4.723666 kN); (3) BAND6 6.1711 kN not used as reference peak, and BAND6/BAND8 jargon confined to Appendix B Table B.8; (4) final fixed-mesh severance, terminal force, curve overlay, and final images clearly retained as pending; (5) Batch 33 front matter/declarations (date & signature blank) and Batch 34 figures/Tables 4.10-4.11 intact; (6) 95 pp, 0 errors/undef/multdef/??, OverfullHbox=1 (template TOC XIII only). Return structured review JSON with master_goal_status=OPEN while background HPC jobs continue running."
+}
