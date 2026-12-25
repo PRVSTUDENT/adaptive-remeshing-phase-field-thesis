@@ -1,0 +1,44 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the Chapter 3 Case 3 Job 2 rerun R2 submission.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-F1859-J2C3-RERUN-R2-20261225-001",
+  "correlation_id": "HND-F1859-J2C3-RERUN-R2-20261225-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Smaller Step-2 increments and dtmin=1e-12 may or may not carry the unchanged model through crack-onset softening; outcome unknown.",
+    "expected_numerical_result": "R2 either reaches complete fracture terminal RF2<=5% peak or fails with a precise diagnosis.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "J2C3_RERUN_R2_DC_PASS_SOLVE_RUNNING",
+  "model": {
+    "identical_to_original": "45,009 physical elements (CPE4 43,790 + CPE3 1,219), geometry, holes, notch, BCs, prescribed displacement, material, phase-field formulation, UEL and loading history unchanged",
+    "r2_deck_sha256": "AC2A3EF8C817BC9501B2890DFC8886309C9824CE82D386211CE354CEDA708E7C",
+    "uel_sha256": "E5C98B6F601B1CD586571F8E24F357D15ABBD1C5D5487B52903BA249734279B2"
+  },
+  "solver_control_diff_from_R1": {
+    "Step2_STATIC": ".001, 1.0, 1.0e-8, .001 -> 0.0001, 1.0, 1.0e-12, 0.00025",
+    "retained_from_R1": ["CONTROLS TIME INCREMENTATION 20,20,25,35,30,15,50,10", "CONTROLS LINE SEARCH 4", "no *RESTART", "FIELD freq 10 both steps", "INC 100000", "*NODE PRINT FREQ=1 U2/RF2 every increment"]
+  },
+  "jobs": {
+    "datacheck": {"pbs": "1431537.mmaster02", "outcome": "Abaqus JOB F1859_J2_C3_RERUN_R2 COMPLETED rc=0"},
+    "solve": {"pbs": "1431538.mmaster02", "queue": "longq", "walltime_h": 168, "state": "R", "job_name": "F1859_J2_C3_RERUN_R2_SOLVE"}
+  },
+  "duplicates": "none; qstat checked before submission; no equivalent R2 job queued/running",
+  "untouched": ["BAND8 1431457", "Case 2 fixed rerun 1431472", "1430587"],
+  "auto_harvest": "cluster-side watcher on 1431538 every 300 s; copies dat/sta/msg/odb/qstat at terminal",
+  "figure_style_note_for_next_harvest": "R2 harvest will use separate mesh-only image without internal title and damage contours with colour-bar label 'Phase-field damage, d', fixed d=0-1, inferno, no internal titles, no mesh overlay.",
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose, INCLUDING both handoff_id and correlation_id:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-F1859-J2C3-RERUN-R2-20261225-001","correlation_id":"HND-F1859-J2C3-RERUN-R2-20261225-001","decision":"APPROVE|APPROVE_WITH_NOTES|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
