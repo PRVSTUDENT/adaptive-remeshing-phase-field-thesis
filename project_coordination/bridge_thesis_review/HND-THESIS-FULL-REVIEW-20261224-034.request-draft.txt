@@ -1,0 +1,487 @@
+[BRIDGE_HANDOFF_ID=HND-THESIS-FULL-REVIEW-20261224-034]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-THESIS-FULL-REVIEW-20261224-034",
+    "task_id": "THESIS-BATCH34-FIGURES-PALETTE-CH3EVOL-TABLES-REPETITION-20261225",
+    "title": "Full Thesis PDF Review (Round 34, Batch 34): Preface Update, Unified Inferno d=[0,1] Palette Across All 17 Damage Figures, Clean Internal Titles/Legends, Fig 3.7 Cleaned, 4 Authentic Ch. 3 F1859 Damage-Evolution Figures, Clean Tables 4.10-4.11, Reduced Ch. 4-6 Repetition (94 pp, 0 Errors)",
+    "model_used": "Gemini Neon (High)",
+    "research_contract": {
+        "goal_id": "THESIS_FULL_REVIEW_V1",
+        "method": "THESIS_REVIEW",
+        "operation": "thesis_chapter_correction",
+        "numerical_uncertainty": "No new PBS jobs submitted or modified by this thesis lane. Background HPC jobs currently running on cluster: 1431457 (longq, Case 3 fixed ref, R, 31:16/168:00, 16 GB), 1431472 (longq, Case 2 fixed rerun, R, 25:35/168:00, 16 GB), and 1431538 (longq, F1859_J2_C3 rerun R2 from separate normal-baselines lane, R, 00:08/168:00, 16 GB). All Chapter 3 F1859 damage contours were extracted read-only from the authentic pre-existing Nov 18 cluster ODBs.",
+        "expected_numerical_result": "Independent review of the 94-page main.pdf (uploaded by PAD) verifying all 8 Batch 34 items: (1) Preface family/friends paragraph updated verbatim without Mr/Ms/Mrs titles; (2) all 17 spatial phase-field damage figures across Chapters 3 and 4 regenerated from raw source fields in unified inferno [0,1] with identical label 'Phase-field damage, d', ticks 0.0..1.0, and zero mesh overlay on damage panels; (3) internal plot titles and explanatory legends duplicating LaTeX captions removed across all 31 regenerated/new figures with metadata moved into captions; (4) Fig. 3.7 (Step 5 refined mesh) internal legend and zoom inset removed; (5) clubbed Fig. 3.10 replaced by 4 separate full-width authentic F1859 mesh + early/intermediate/final damage evolution figures (Figs. 3.10-3.13, zero missing stages; Case 3 explicitly labeled stalled at crack onset, not complete fracture); (6) Tables 4.10 and 4.11 superscript footnote letters (a/b/c/d) and footnote sentences removed with unchanged numerical entries and zero orphan references; (7) Ch. 4 Sec. 4.8, Ch. 5 Sec. 5.1, and Ch. 6 Sec. 6.1 tightened to remove duplicated case-by-case numerical lists while retaining all required disclosures; (8) 94 pp, 0 compile errors, 0 undefined, 0 multiply defined, 0 double-question-mark pages, OverfullHbox=1 (template main.toc XIII only), OverfullVbox=0.",
+        "indicator_type": "NOT_APPLICABLE",
+        "indicator_role": "DOCUMENT_REVIEW",
+        "causal_evidence_status": "MISSING"
+    },
+    "commit_sha": "cd1d2173cd27faff03a96f5689d514edfa6b616d",
+    "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "uploaded_pdf": {
+        "repository_path": "docs/overleaf-thesis/main.pdf",
+        "pages": 94,
+        "bytes": 21061275,
+        "sha256": "DE117406274E66ECD661A297965217D3F7EA149613A006BF0B0EBE436A460176",
+        "build_command": "pdflatex + bibtex + pdflatex + pdflatex",
+        "compile_errors": 0,
+        "undefined_references_or_citations": 0,
+        "multiply_defined_labels": 0,
+        "double_question_mark_pages": 0,
+        "overfull_hbox": 1,
+        "overfull_hbox_detail": "main.toc line 7 only (4.06796 pt template XIII).",
+        "overfull_vbox": 0,
+        "declaration_date_and_signature_blank": true,
+        "note": "Uploaded directly by PAD alongside this request (not tracked in git). Same main.pdf overwritten in place."
+    },
+    "changed_files_summary": {
+        "tex_files_modified": [
+            "docs/overleaf-thesis/preface.tex",
+            "docs/overleaf-thesis/method-a.tex",
+            "docs/overleaf-thesis/method-c.tex",
+            "docs/overleaf-thesis/discussion.tex",
+            "docs/overleaf-thesis/summary.tex"
+        ],
+        "tables_modified": [
+            "Table 4.10 (tab:ch4-cost-comparison): removed superscript footnote letters a/b and caption footnote sentences; numeric entries unchanged",
+            "Table 4.11 (tab:ch4-efficiency-breakdown): removed superscript footnote letters a/b/c/d and caption footnote sentences; numeric entries unchanged"
+        ],
+        "figures_count_total_committed": 31,
+        "figures_new": [
+            "docs/overleaf-thesis/figures/fig_ch3_f1859_case1_evolution.pdf (Fig. 3.10)",
+            "docs/overleaf-thesis/figures/fig_ch3_f1859_case2_evolution.pdf (Fig. 3.11)",
+            "docs/overleaf-thesis/figures/fig_ch3_f1859_case3_evolution.pdf (Fig. 3.12)",
+            "docs/overleaf-thesis/figures/fig_ch3_f1859_case4_evolution.pdf (Fig. 3.13)"
+        ],
+        "figures_regenerated_count": 27,
+        "chapter3_missing_damage_stages": "NONE — all 4 F1859 Job-2 cases extracted directly from authentic cluster ODBs; Case 3 has only pre-stall frames up to Step-2 inc 8 (u2=0.05600 mm, |RF2|=4.311 kN = 99.7% peak, d_max=0.671) because the simulation stalled at crack onset, which is explicitly stated in the caption and text."
+    },
+    "damage_figure_audit_17_of_17": [
+        {
+            "fig_no": "Fig. 3.5",
+            "file": "fig_ch3_c2_s3_trigger_damage.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Ch. 3 coarse trigger damage field"
+        },
+        {
+            "fig_no": "Fig. 3.9",
+            "file": "fig_ch3_normal_c2_mesh_damage.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Case 2 50,024-el fixed-mesh reference final SDV1"
+        },
+        {
+            "fig_no": "Fig. 3.10",
+            "file": "fig_ch3_f1859_case1_evolution.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Authentic F1859 Job-2 Case 1 ODB (/scratch9/pr21vyci/runs/f1859_suite/job2_adaptive_case1/PK_F1859_J2_C1.odb; S2 inc 129, 184, 521)"
+        },
+        {
+            "fig_no": "Fig. 3.11",
+            "file": "fig_ch3_f1859_case2_evolution.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Authentic F1859 Job-2 Case 2 ODB (/scratch9/pr21vyci/runs/f1859_suite/job2_adaptive_case2/PK_F1859_J2_C2.odb; S2 inc 69, 181, 507)"
+        },
+        {
+            "fig_no": "Fig. 3.12",
+            "file": "fig_ch3_f1859_case3_evolution.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Authentic F1859 Job-2 Case 3 ODB (/scratch9/pr21vyci/runs/f1859_suite/job2_adaptive_case3/PK_F1859_J2_C3.odb; S1 inc 57, S2 inc 5, S2 inc 8 — stalled at onset, not complete fracture)"
+        },
+        {
+            "fig_no": "Fig. 3.13",
+            "file": "fig_ch3_f1859_case4_evolution.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Authentic F1859 Job-2 Case 4 ODB (/scratch9/pr21vyci/runs/f1859_suite/job2_adaptive_case5/PK_F1859_J2_C5.odb; S2 inc 76, 203, 824)"
+        },
+        {
+            "fig_no": "Fig. 4.2",
+            "file": "fig_ch4_state_transfer.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Schematic bilinear cell transfer (analytic field)"
+        },
+        {
+            "fig_no": "Fig. 4.4",
+            "file": "fig_ch4_normal_c1_c2_c4_mesh_damage.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Fixed-mesh references Cases 1, 2, 4 final SDV1"
+        },
+        {
+            "fig_no": "Fig. 4.5",
+            "file": "fig_ch4_c2_s01_md.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Case 2 incremental Step 1 snapshot JSON"
+        },
+        {
+            "fig_no": "Fig. 4.6",
+            "file": "fig_ch4_c2_s10_md.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Case 2 incremental Step 10 snapshot JSON"
+        },
+        {
+            "fig_no": "Fig. 4.7",
+            "file": "fig_ch4_c2_s18_md.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Case 2 incremental Step 18 snapshot JSON"
+        },
+        {
+            "fig_no": "Fig. 4.8",
+            "file": "fig_ch4_c2_s16_fail_md.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Case 2 earlier-branch Step 16 failed snapshot JSON"
+        },
+        {
+            "fig_no": "Fig. 4.9",
+            "file": "fig_ch4_c2_s23_md.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Case 2 incremental Step 23 snapshot JSON"
+        },
+        {
+            "fig_no": "Fig. 4.12",
+            "file": "fig_ch4_final_case1_mesh_damage.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Case 1 incremental Steps 1, 16, 21 snapshot JSONs"
+        },
+        {
+            "fig_no": "Fig. 4.13",
+            "file": "fig_ch4_case1_tail_c40_mesh_damage.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Case 1 optional deep-tail Step 40 snapshot JSON"
+        },
+        {
+            "fig_no": "Fig. 4.14",
+            "file": "fig_ch4_final_case4_mesh_damage.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Case 4 incremental Steps 1, 19, 31, 55 snapshot JSONs"
+        },
+        {
+            "fig_no": "Fig. 4.15",
+            "file": "fig_ch4_final_case3_mesh_damage.pdf",
+            "palette": "inferno",
+            "range": [
+                0,
+                1
+            ],
+            "colorbar_label": "Phase-field damage, d",
+            "ticks": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+            ],
+            "mesh_overlay_on_damage": false,
+            "source": "Case 3 incremental Steps 1, 22, 51, 54 snapshot JSONs"
+        }
+    ],
+    "review_artifacts": [
+        {
+            "repository_path": "docs/overleaf-thesis/preface.tex",
+            "sha256": "4DDB33A20E2AC8F075FFF2A24115E08E06ECB22187921A068A45800FC3A37876",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cd1d2173cd27faff03a96f5689d514edfa6b616d/docs/overleaf-thesis/preface.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/method-a.tex",
+            "sha256": "4CCE4817A406DA5D19654C0BF5D1D002DFCBA976B744F1151050356B57F19C73",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cd1d2173cd27faff03a96f5689d514edfa6b616d/docs/overleaf-thesis/method-a.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/method-c.tex",
+            "sha256": "17C30E71C69957861DCBFB63B8492AAF6B6B9E1DEEEF27DA57A4866B536FADCD",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cd1d2173cd27faff03a96f5689d514edfa6b616d/docs/overleaf-thesis/method-c.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/discussion.tex",
+            "sha256": "C0E89FDCE752FA9758A4BEBF67945434C0018C592466554142EB079704521271",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cd1d2173cd27faff03a96f5689d514edfa6b616d/docs/overleaf-thesis/discussion.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/summary.tex",
+            "sha256": "D9FEB5BCB5B4499FFCCAA9468C94B7746C9CD6569F30BD3C0B476226C29BF9D1",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cd1d2173cd27faff03a96f5689d514edfa6b616d/docs/overleaf-thesis/summary.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch3_f1859_case1_evolution.pdf",
+            "sha256": "58D0A4842A96A640632094C6013CA08C019D0A321B0BC6454AC6E7F1428A72C6",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cd1d2173cd27faff03a96f5689d514edfa6b616d/docs/overleaf-thesis/figures/fig_ch3_f1859_case1_evolution.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch3_f1859_case2_evolution.pdf",
+            "sha256": "919D208EC744FA85EB78AFD7DE534FF85081E46CCE7A3AF842AAE0C648C65D90",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cd1d2173cd27faff03a96f5689d514edfa6b616d/docs/overleaf-thesis/figures/fig_ch3_f1859_case2_evolution.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch3_f1859_case3_evolution.pdf",
+            "sha256": "1D760A1324CDD7194F9006D24CDEB6A0A9FD4B9EFF0B6ADE8CFD7185ADD7AAF3",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cd1d2173cd27faff03a96f5689d514edfa6b616d/docs/overleaf-thesis/figures/fig_ch3_f1859_case3_evolution.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch3_f1859_case4_evolution.pdf",
+            "sha256": "0C2DFEBCD64FC9E0ABEFEFC9C4BE0FBB6CBCC1D60AF8C540AB2DCE8AA2AD1D57",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cd1d2173cd27faff03a96f5689d514edfa6b616d/docs/overleaf-thesis/figures/fig_ch3_f1859_case4_evolution.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch3_c2_s5_refined_mesh.pdf",
+            "sha256": "EEC914F8BD156981D2F9C7402D297C49659FDB1F5ACCBC230FDAC75839CCDE81",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cd1d2173cd27faff03a96f5689d514edfa6b616d/docs/overleaf-thesis/figures/fig_ch3_c2_s5_refined_mesh.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch4_cost_efficiency.pdf",
+            "sha256": "8DB66FDEFB4FF9FA486A50B19A864E33C8DA5A24E310FC4B608B874E3B6A88E9",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cd1d2173cd27faff03a96f5689d514edfa6b616d/docs/overleaf-thesis/figures/fig_ch4_cost_efficiency.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch4_final_case4_mesh_damage.pdf",
+            "sha256": "55659A2B8F13B474F94040C6385EFD84834294584E66F2D1F9FFA745E8FCC859",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cd1d2173cd27faff03a96f5689d514edfa6b616d/docs/overleaf-thesis/figures/fig_ch4_final_case4_mesh_damage.pdf",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/figures/fig_ch4_final_case3_mesh_damage.pdf",
+            "sha256": "567F5F0B2A4CCE11F399B8C1149424177686EE7F715F895A151B42867ADD20A6",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cd1d2173cd27faff03a96f5689d514edfa6b616d/docs/overleaf-thesis/figures/fig_ch4_final_case3_mesh_damage.pdf",
+            "http_status": 200
+        }
+    ],
+    "background_jobs": {
+        "case3_band8": "1431457.mmaster02 running on longq (1 CPU, 16 GB, elapsed 31:16 / 168:00 walltime)",
+        "case2_fixed_rerun": "1431472.mmaster02 running on longq (1 CPU, 16 GB, elapsed 25:35 / 168:00 walltime)",
+        "f1859_j2_c3_rerun_r2": "1431538.mmaster02 running on longq (1 CPU, 16 GB, elapsed 00:08 / 168:00 walltime; submitted by separate normal-baselines lane, untouched by thesis lane)"
+    },
+    "review_request": "Please inspect the updated 94-page main.pdf (uploaded by PAD) verifying all 8 Batch 34 items: (1) Preface family/friends wording verbatim without titles; (2) unified inferno d=[0,1] palette, 'Phase-field damage, d' label, identical ticks, and no mesh overlay across all 17 spatial damage figures; (3) removal of duplicated internal plot titles/legends across all figures with metadata moved into captions; (4) clean Fig. 3.7 without legend or zoom inset; (5) Figs. 3.10-3.13 authentic Ch. 3 F1859 damage evolution (Case 3 explicitly marked stalled at onset); (6) Tables 4.10-4.11 without superscript footnotes or footnote sentences; (7) reduced Ch. 4-6 repetition while preserving all required disclosures; (8) clean pagination (94 pp, 1-page LOF, 0 errors/undef/multdef/??). Return structured review JSON with master_goal_status=OPEN while background HPC jobs continue running and declaration date/signature remain blank."
+}
