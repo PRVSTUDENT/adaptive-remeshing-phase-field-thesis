@@ -2,7 +2,7 @@
 \addcontentsline{toc}{chapter}{Nomenclature}
 \markboth{Nomenclature}{Nomenclature}
 
-{\small\renewcommand{\arraystretch}{0.92}
+{\small\renewcommand{\arraystretch}{0.86}
 \textbf{Symbols}\par\vspace{2pt}
 \begin{tabular}{@{}p{2.7cm}p{12.2cm}@{}}
   $\Omega, \partial\Omega$ & Solid domain and external boundary ($\Gamma_u \cup \Gamma_t$) \\
@@ -23,24 +23,27 @@
   $\hrefine, \hback$ & Target refined element size and coarse background element size ($\mathrm{mm}$) \\
   $w_{\mathrm{half}}$ & Half-width of a locally refined fracture band ($\mathrm{mm}$) \\
   $\boldsymbol{x}_{\mathrm{tip}}$ & Leading crack-tip position (furthest active node with $\damage \ge 0.95$) \\
-  $E_{\mathrm{el}}, E_{\mathrm{frac}}$ & Domain-integrated elastic and fracture energies ($\mathrm{kN\cdot mm}$) \\
+  $W_{\mathrm{ext}}, E_{\mathrm{res}}$ & Cumulative external mechanical work and numerical energy residual ($\mathrm{kN\cdot mm}$) \\
+  $E_{\mathrm{el}}, E_{\mathrm{frac}}$ & Domain-integrated elastic (strain) energy and phase-field fracture energy ($\mathrm{kN\cdot mm}$) \\
   $\uvec$ & Displacement vector field ($\mathrm{mm}$) \\
   $\eten, \sten$ & Small-strain tensor and Cauchy stress tensor \\
   $\psie_0, \posE_0$ & Intact elastic strain energy density and active driving energy density \\
   $t$ & Out-of-plane specimen thickness ($t = 1.0\,\mathrm{mm}$ under 2D plane strain) \\
 \end{tabular}
 
-\vspace{8pt}
+\vspace{6pt}
 \textbf{Abbreviations}\par\vspace{2pt}
 \begin{tabular}{@{}p{2.7cm}p{12.2cm}@{}}
   \texttt{UEL} & Abaqus user-defined element subroutine \\
   \texttt{UMAT} & Abaqus user-defined material subroutine (companion visualization layer) \\
   \texttt{MISESERI} & Abaqus built-in recovery-based Mises stress discretization error indicator \\
+  \texttt{ALLAE} & Abaqus artificial strain energy (hourglass check; zero here, \texttt{UEL} energy excluded) \\
   \texttt{RIKS} & Arc-length continuation control (\texttt{*STATIC, RIKS}) in Abaqus/Standard \\
-  \texttt{AT2} & Second-order Ambrosio--Tortorelli phase-field regularization \\
-  \texttt{CAE} & Computer-Aided Engineering (Abaqus/CAE) \\
-  \texttt{ODB} & Abaqus output database (\texttt{.odb}) \\
-  \texttt{SPR} & Superconvergent Patch Recovery \\
-  \texttt{FLOP} & Floating-point operation \\
-  GP & Gauss integration point \\
+  \texttt{AT2} & Second-order Ambrosio--Tortorelli brittle phase-field regularization \\
+  \texttt{CPE4}, \texttt{CPE3} & 4-node quadrilateral (Q4) and 3-node triangular (T3) 2D plane-strain elements \\
+  \texttt{SDV}, \texttt{SVARS} & Solution-dependent state variables in companion and user elements \\
+  \texttt{CAE}, \texttt{ODB} & Abaqus/CAE preprocessor and Abaqus output database (\texttt{.odb}) \\
+  \texttt{RP} (\texttt{N\_RP}) & Loading reference point / reference node for prescribing $u_2$ and recording $\rf_2$ \\
+  \texttt{SPR}, \texttt{AR} & Superconvergent Patch Recovery and element aspect ratio \\
+  \texttt{FLOP}, GP & Floating-point operation and Gauss integration point \\
 \end{tabular}}
