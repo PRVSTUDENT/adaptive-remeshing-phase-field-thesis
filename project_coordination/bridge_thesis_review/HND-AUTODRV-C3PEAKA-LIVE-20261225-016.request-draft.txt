@@ -1,0 +1,196 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C3PEAKA-LIVE-20261225-016]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-AUTODRV-C3PEAKA-LIVE-20261225-016",
+  "task_id": "AUTODRV_C3PEAKA_LIVE_20261225_016",
+  "title": "25 Dec 2026 live peak check Case 3 Method C Variant A job 1431539: accepted solver-increment max 4.521633 kN at c4/u2 0.063174 (-6.204% vs fixed 4.820729; below ~4.58 target), 13 coverage rejections/halvings, RF2 falling after peak (cycle6 trials lower, now h4); peak too low, recommend stop/fix; no PBS action",
+  "branch": "exp/autonomous-driver-v1",
+  "model_used": "Command Code coordinator (read-only PBS/guarded-SSH inspection of live job files; no PBS mutation).",
+  "job": {
+    "job_id": "1431539.mmaster02",
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC4L0_PEAKA_MQ64",
+    "queue": "mediumq",
+    "exec_host": "mnode042/0",
+    "pbs_state": "R",
+    "walltime_at_check": "02:22:51",
+    "cput_at_check": "02:18:40",
+    "qstat_mtime": "2026-12-25 23:12:54 local",
+    "inspection_time_local": "2026-12-25 23:13:16",
+    "library_submit_arguments_queue": "entryq",
+    "resources": "1 CPU, 64 GB, 36 h walltime"
+  },
+  "configuration_and_variant": {
+    "variant": "A_fewer_transfers_disc4l0",
+    "config_file": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v15.json",
+    "config_source_sha256": "FA5D9D194A0FAC142F96A167F2540A951DF39FCF9DD5DEE18283802A8681A33A",
+    "config_snapshot_sha256": "918108E88EC70380B69A7B85A7FD754FBC98B02506BE85E6E5E817EC629699A2",
+    "purpose": "C3 peak diagnostic Variant A: fresh from initial coarse/disc mesh; same disc R=4*l0=1.14 mm at notch tip (10,70), 65x120 mm plate, three holes, geometry/BC/material/UEL/refinement h<=l0/2 unchanged; nominal remesh interval 0.0125 mm (2x current Case3 0.00625 mm); Step-2 maximum prescribed increment 0.0015625 mm enforced generically; early_intervention and late_stage advance overrides disabled; post-cycle coverage guard enabled; stop after RF2<=80% of accepted peak or u2>=0.090 mm; hold gate +/-5%, healing=0, severance=5% peak, snap exception/document snap policy unchanged; 1 CPU/64GB/36h.",
+    "coverage_guard_config": "enabled; damage outside refined h<=l0/2 at d>=0.15; separated secondary hotspot d>=0.30; tip within 2*l0 of coarse/refined boundary; max_coverage_halvings=8; reject returns to previous accepted donor and halves only remesh interval. This Variant A submission predates the later 4*l0-ahead h>l0/2 check; that check is not in its config snapshot.",
+    "effective_step2_increments": "nominal h0 attempts 25 Step-2 increments; h1 13; h2/h3 8; all satisfy max prescribed increment <=0.0015625 mm.",
+    "uel_sha256": "3DCE168BB5658DB6D8A2A150DD847724359B91E7FF4ABB806834942FD24CF8E35"
+  },
+  "live_state_as_of_2310_local_snapshot": {
+    "accepted_remeshing_cycle": 5,
+    "current_cycle_in_progress": 6,
+    "current_attempt": "cycle06_att05_h4",
+    "current_attempt_started_utc": "2026-12-25T22:10:14Z",
+    "current_attempt_advance_mm": 0.00078125,
+    "current_attempt_target_u2_mm": 0.067084076,
+    "current_accepted_u2_mm": 0.066302826,
+    "current_accepted_rf2_end_kN": 4.4276349,
+    "current_accepted_attempt_id": "cycle05_att03_h2",
+    "current_accepted_rf2_pct_of_accepted_peak_endpoint": 99.1338,
+    "current_accepted_elements": 8520,
+    "checkpoint_saved_utc": "2026-12-25T22:10:14Z"
+  },
+  "peak": {
+    "accepted_solver_increment_max_rf2_kN": 4.5216326,
+    "accepted_solver_increment_max_u2_mm": 0.063174048,
+    "accepted_solver_increment_max_cycle": 4,
+    "accepted_solver_increment_max_attempt_id": "cycle04_att03_h2",
+    "accepted_solver_increment_max_phase": "Step 2, increment 4",
+    "accepted_endpoint_max_rf2_kN": 4.4663239,
+    "accepted_endpoint_max_u2_mm": 0.063177826,
+    "accepted_endpoint_max_cycle": 4,
+    "accepted_endpoint_max_attempt_id": "cycle04_att03_h2",
+    "accepted_per_step_increment_maxima": [
+      {
+        "cycle": 1,
+        "rf2_kN": 4.3309881,
+        "u2_mm": 0.055365326,
+        "phase": "Step 2 inc 13"
+      },
+      {
+        "cycle": 2,
+        "rf2_kN": 4.4671093,
+        "u2_mm": 0.058486548,
+        "phase": "Step 2 inc 4"
+      },
+      {
+        "cycle": 3,
+        "rf2_kN": 4.4555913,
+        "u2_mm": 0.060050937,
+        "phase": "Step 2 inc 4"
+      },
+      {
+        "cycle": 4,
+        "rf2_kN": 4.5216326,
+        "u2_mm": 0.063174048,
+        "phase": "Step 2 inc 4"
+      },
+      {
+        "cycle": 5,
+        "rf2_kN": 4.4997348,
+        "u2_mm": 0.066299048,
+        "phase": "Step 2 inc 4"
+      }
+    ],
+    "rf2_trend": "Already decreased after peak: accepted cycle-4 solver-increment max 4.5216326 kN is followed by accepted cycle-5 max 4.4997348 kN (-0.484%); accepted endpoint fell from 4.4663239 to 4.4276349 kN (-0.866%). All completed cycle-6 attempts were lower (endpoints 4.2897/4.3363/4.2937 kN, coverage-rejected). Peak is clear at cycle 4; formal second accepted-cycle confirmation awaits c6 acceptance.",
+    "vs_fixed_peak_so_far_4p820729_kN_pct": -6.204381121610436,
+    "vs_fixed_endpoint_peak_pct": -7.3516909994318365,
+    "target_approx_4p58_kN_reached": false,
+    "vs_target_4p58_pct": -1.2743973799126618,
+    "vs_target_endpoint_pct": -2.482010917030575,
+    "rejected_trial_note": "Rejected coverage-guard trials reached higher trial endpoints (max 4.8421846 kN at cycle02_att01_h0; range 4.2127-4.8422 kN) but were rolled back and are not accepted remeshing states; they are excluded from the accepted peak above."
+  },
+  "remesh_state_transfer_counts_before_peak": {
+    "accepted_operations_through_peak_cycle": 4,
+    "accepted_operations_strictly_before_peak_cycle": 3,
+    "total_attempts_through_peak_cycle": 11,
+    "rejected_coverage_attempts_through_peak_cycle": 7,
+    "accepted_operations_now": 5,
+    "total_attempts_now": 18,
+    "rejected_coverage_attempts_now": 13
+  },
+  "guard_and_outside_refined_damage": {
+    "guard_rejections_total": 13,
+    "all_rejections_status": "REJECTED_COVERAGE_GUARD (no force-hold gate rejections)",
+    "guard_halvings_total": 13,
+    "halvings_by_cycle": {
+      "cycle2": 2,
+      "cycle3": 3,
+      "cycle4": 2,
+      "cycle5": 2,
+      "cycle6_so_far": 4
+    },
+    "current_cycle6_halving_level": 4,
+    "current_cycle6_advance_mm": 0.00078125,
+    "max_coverage_halvings_allowed": 8,
+    "latest_completed_attempt_cycle6_att04_h3": {
+      "status": "REJECTED_COVERAGE_GUARD",
+      "damage_outside_refined_nodes": 13,
+      "damage_outside_refined_max_d": 0.2453,
+      "tip_to_coarse_refined_boundary_mm": 0.452828,
+      "tip_to_coarse_refined_boundary_l0": 1.589,
+      "reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_13_NODES_MAXD_0.2453",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.452828MM_1.589L0"
+      ]
+    },
+    "latest_accepted_cycle5_guard": {
+      "passed": true,
+      "damage_outside_refined_nodes": 0,
+      "damage_outside_refined_max_d": 0.0,
+      "tip_to_coarse_refined_boundary_l0": 2.7785064407633633
+    },
+    "earlier_rejections_note": "Worst rejected outside-refined damage reached 44 nodes/max d=0.9677 (cycle6 att1), 35 nodes/max d=0.8625 (cycle4 att1), 29 nodes/max d=0.9835 (cycle5 att1); all rejected/rolled back."
+  },
+  "step1_hold_and_cumulative_transfer_force_change": {
+    "latest_accepted_hold_jump_pct": -2.7267,
+    "latest_accepted_cycle": 5,
+    "latest_accepted_hold_delta_kN": -0.1217832537813,
+    "latest_completed_trial_hold_jump_pct": -3.7457,
+    "latest_trial_attempts": [
+      "cycle06_att01_h0",
+      "cycle06_att02_h1",
+      "cycle06_att03_h2"
+    ],
+    "latest_trial_hold_delta_from_c5_donor_kN": -0.1658777,
+    "cumulative_accepted_hold_loss_through_cycle5_kN": -0.3065628078513,
+    "cumulative_accepted_hold_loss_pct_of_donor_3p4009839_kN": -9.013944695571773,
+    "cumulative_accepted_hold_loss_pct_of_accepted_solver_peak": -6.779914136573148,
+    "note": "Cumulative accepted Step-1 hold transfer loss is the sum of donor_rf2*hold_jump_pct/100 over accepted cycles 1-5; rejected cycle-6 hold losses are not accumulated because each attempt rolls back to cycle-5 donor."
+  },
+  "healing_and_snap_status": {
+    "accepted_d_healing_total": 0,
+    "accepted_h_healing_total": 0,
+    "rejected_d_healing_max": 0,
+    "rejected_h_healing_max": 0,
+    "snap_exception_events_applied": 0,
+    "accepted_snap_status": "none; all accepted cycles normal ACCEPTED",
+    "latest_rejected_attempts_snap_evaluation": "snap_exception_evaluated false/ineligible with BREACH_NOT_HOLD_JUMP_ONLY; no snap event",
+    "holes_untouched_all_accepted": true,
+    "note": "All Step-1 hold jumps remained within the +/-5% gate; rejections were solely coverage-guard rollback, not hold/snap failure."
+  },
+  "estimated_additional_time_to_confirm_peak": {
+    "current_attempt_expected_finish": "~23:16-23:17 local (about 3-4 minutes after the 23:13:16 check), based on current attempt start 23:10:14 local and recent 18-increment attempt cycle totals 371-408 s.",
+    "best_case_peak_confirmation": "~3-7 minutes total if cycle06_att05_h4 is accepted below peak (it would be the second accepted cycle after peak; accepted cycle5 is already lower).",
+    "allow_for_guard_rejections": "If att5 is rejected, remaining permitted guard halvings could add ~6-8 min per retry (currently h4 of max 8, so up to h8), so allow ~25-45 min to confirm; programmed diagnostic stop at RF2<=80% peak or u2>=0.090 mm would require multiple further accepted cycles and could take hours.",
+    "assumptions": "Single serial Abaqus job continues without slowdown/failure; per-attempt 18-increment cost remains ~370-410 s (recent observed); each rejected cycle attempt must redo preprocessing+solve before rollback; no PBS action/manual intervention; confirmation means observing accepted step(s) after the cycle-4 maximum, not reaching the programmed diagnostic stop."
+  },
+  "recommendation": {
+    "choice": "PEAK TOO LOW AND STOP/FIX",
+    "why": "The accepted solver-increment maximum 4.5216326 kN is 1.274% below the approximate 4.58 kN continuation target and 6.204% below the highly refined fixed-mesh peak-so-far 4.820729 kN. RF2 has already fallen after the cycle-4 peak (cycle-5 max 4.4997 kN, endpoint 4.4276 kN; all cycle-6 trials lower, now 4.2127 kN at h3), and the coverage guard is rejecting every attempted advance (13 rejections, interval halved through h4 to 0.00078125 mm). Continuing to wait is unlikely to recover the target and consumes time; after the current attempt closes, stop/fix the Variant A strategy rather than continue to the programmed 80%/0.090 stop.",
+    "not_an_instruction_to_mutate_pbs": "No PBS job was submitted, stopped, modified, or restarted. This is a read-only status recommendation for the author/next authorized action."
+  },
+  "governance": {
+    "read_only_access": true,
+    "pbs_actions_performed": "none",
+    "thesis_case3_result_replaced": false
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "Read-only live observation of job 1431539 at 2026-12-25 23:10-23:13 local. Accepted maxima use per-increment RF-u CSVs from accepted attempts (c1-c5), not interpolation; rejected trial peaks are excluded and rolled back. Current attempt cycle06_att05_h4 is still running, so future accepted steps could alter the peak only if they exceed 4.5216326 kN. Elapsed walltime/queued state come from qstat; no PBS mutation.",
+    "expected_numerical_result": "Live peak report for Case 3 Method C Variant A job 1431539.mmaster02: job name/config/variant, walltime ~02:23, accepted cycle 5, current u2 0.06630283 mm/RF2 4.4276349 kN, accepted solver-increment maximum 4.5216326 kN at cycle 4/u2 0.063174048 mm, fixed-peak difference -6.204%, target 4.58 not reached (-1.274%), 13 coverage-guard rejections/halvings with cycle6 now at h4, hold jumps/healing/snaps and recommendation peak too low stop/fix; no PBS replacement.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "requested_review": {
+    "decision_type_A_live_status": "Verify read-only interpretation of live job files: current accepted state/attempt, true per-increment accepted peak and comparison to 4.820729 fixed peak and ~4.58 target, trend after peak, transfer counts, guard rejections/halvings/outside-refined damage, hold/healing/snap status, ETA and recommendation.",
+    "decision_type_B_action": "Confirm no PBS action or thesis replacement was performed. Advise whether to stop/fix Variant A after current attempt or continue waiting; do not authorize PBS mutation in this handoff."
+  }
+}
