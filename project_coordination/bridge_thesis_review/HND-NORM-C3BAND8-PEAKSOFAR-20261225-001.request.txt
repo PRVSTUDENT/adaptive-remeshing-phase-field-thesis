@@ -1,0 +1,42 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the BAND8 1431457 peak-so-far extraction.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C3BAND8-PEAKSOFAR-20261225-001",
+  "correlation_id": "HND-NORM-C3BAND8-PEAKSOFAR-20261225-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Job 1431457 is still running; this is PEAK SO FAR only and the final global peak requires completion.",
+    "expected_numerical_result": "Final global peak only after completion; current peak-so-far 4.820729 kN.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "BAND8_RUNNING_PEAK_SO_FAR",
+  "job": {"pbs": "1431457.mmaster02", "state": "R", "walltime_from_qstat": "30:21:18"},
+  "snapshot": {"method": "read-only copy of .dat and .sta while job kept running; no PBS job submitted, stopped or modified", "dat_bytes": 541505, "sta_bytes": 56446, "dat_sha256": "B2F6EDAA5B1C94739FCC7533B7CB91D6DB45C370A5EF22E6958AF28385CDFFC4", "sta_sha256": "957A6B1494492F5468FCB69A00F0758B147A315D713B7AEAB08B3A443D3C9506", "accepted_states": 812},
+  "results": {
+    "peak_so_far": {"label": "PEAK SO FAR - job still running", "rf2_kn": 4.820729, "step": 2, "increment": 85, "step_time": 0.0850, "u2_mm": 0.07055151},
+    "latest_completed_dat": {"increment": 762, "u2_mm": 0.25487006, "rf2_kn": 1.3031831, "pct_of_peak_so_far": 27.03},
+    "latest_sta_increment": 765,
+    "secondary_peak": "Only a negligible local ripple at Step-2 inc 581 (RF2 1.8640316 kN vs 1.8639953 at inc 580 and 1.8639781 at inc 582, amplitude ~1e-4 kN); no secondary structural peak. RF2 declines overall after the main peak.",
+    "band6_peak_comparison": {"band6_peak_kn": 6.1710592, "band6_peak_u2_mm": 0.097194772, "band8_peak_so_far_vs_band6_pct": -21.88, "note": "BAND6 peak came from the coarse-increment BAND6 path; BAND8 fine-increment peak-so-far is 4.820729 kN at lower u2 0.07055 mm. Path-dependent difference disclosed; BAND8 still running."}
+  },
+  "csv": {
+    "commit": "12d42d1f3afcb6f8ce461c1b87a0999d76e5fbe8",
+    "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/12d42d1f3afcb6f8ce461c1b87a0999d76e5fbe8/project_coordination/logs/b8_peakso_far_rf_u.csv"
+  },
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "next_operation": "Continue monitoring 1431457; final global peak, terminal RF2 and topology only at completion.",
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose, INCLUDING both handoff_id and correlation_id:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C3BAND8-PEAKSOFAR-20261225-001","correlation_id":"HND-NORM-C3BAND8-PEAKSOFAR-20261225-001","decision":"APPROVE|APPROVE_WITH_NOTES|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
