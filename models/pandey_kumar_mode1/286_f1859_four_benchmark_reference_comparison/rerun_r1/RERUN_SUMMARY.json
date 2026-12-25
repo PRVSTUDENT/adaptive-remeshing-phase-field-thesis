@@ -1,0 +1,26 @@
+{
+  "source_deck": "models\\pandey_kumar_mode1\\286_f1859_four_benchmark_reference_comparison\\job2_adaptive_case3\\PK_F1859_J2_C3.inp",
+  "source_uel": "models\\pandey_kumar_mode1\\286_f1859_four_benchmark_reference_comparison\\job2_adaptive_case3\\f42_native_miseseri_interface_v1.for",
+  "element_counts": {
+    "U1": 43790,
+    "U3": 1219,
+    "U2": 43790,
+    "U4": 1219,
+    "CPE4": 43790,
+    "CPE3": 1219,
+    "?": 2
+  },
+  "physical_elements": 45009,
+  "deck_sha256": "96E8FB3CDE8596D8307211712BE31BE5CFC5B6CAA0AFD7DCCD19EC43E231AAC2",
+  "uel_sha256": "E5C98B6F601B1CD586571F8E24F357D15ABBD1C5D5487B52903BA249734279B2",
+  "changes": [
+    "removed *RESTART, WRITE, FREQUENCY=1 from Step-1 and Step-2 (no .stt restart state writing)",
+    "both *OUTPUT, FIELD FREQ 1 -> 10 (retains early, intermediate, final frames; 10x smaller ODB)",
+    "Step-2 *STATIC .002,1.0,1e-8,.002 -> .001,1.0,1e-8,.001 (BAND8 initial/max increment)",
+    "Step-2 added *CONTROLS TIME INCREMENTATION 20,20,25,35,30,15,50,10 (BAND8)",
+    "Step-2 added *CONTROLS LINE SEARCH=4 (BAND8)",
+    "Step-2 INC 20000 -> 100000 (sufficient increments for target 1.5 mm)",
+    "kept *NODE PRINT FREQ=1 NSET=N_RP U2,RF2 for RF-u every increment from (0,0)",
+    "mesh, geometry, holes, notch, BCs, prescribed displacements, material, UEL, campaign unchanged"
+  ]
+}
