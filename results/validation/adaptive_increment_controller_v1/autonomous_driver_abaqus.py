@@ -1196,6 +1196,19 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
     comps_solved = _components(good_solved)
     comps_base = _components(good_base)
 
+    def _secondary_outside_counts(comps: List[List[int]], dmap: Dict[int, float]) -> Dict[str, Any]:
+        if not comps:
+            return {"total": 0, "primary": None, "secondary": 0, "secondary_outside_refined": 0}
+        peak_d = {i: max(float(dmap.get(n, 0.0)) for n in comp) for i, comp in enumerate(comps)}
+        primary = max(range(len(comps)), key=lambda i: (peak_d[i], len(comps[i])))
+        secondary = [comp for i, comp in enumerate(comps) if i != primary]
+        outside_cnt = sum(1 for comp in secondary if any(not node_refined.get(n, False) for n in comp))
+        return {"total": len(comps), "primary": primary, "secondary": len(secondary),
+                "secondary_outside_refined": int(outside_cnt)}
+
+    sec_solved = _secondary_outside_counts(comps_solved, d_node)
+    sec_base = _secondary_outside_counts(comps_base, base_lb)
+
     tx = ty = None
     if tip_xy_mm is not None and len(tip_xy_mm) >= 2 and tip_xy_mm[0] is not None and tip_xy_mm[1] is not None:
         tx, ty = float(tip_xy_mm[0]), float(tip_xy_mm[1])
@@ -1223,6 +1236,19 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         if best_e is not None:
             cx, cy = _elem_centroid(mesh, best_e)
             nearest_coarse_centroid = float(math.hypot(tx - cx, ty - cy))
+    ahead_l0 = float(guard.get("ahead_h_guard_l0", 4.0))
+    ahead_total = 0
+    ahead_coarse = []
+    if tx is not None and ty is not None and ahead_l0 > 0.0:
+        ahead_r = ahead_l0 * l0
+        for eid, hval in elem_h.items():
+            cx, cy = _elem_centroid(mesh, eid)
+            dx = cx - tx
+            if dx >= -1e-12 and math.hypot(dx, cy - ty) <= ahead_r + 1e-12:
+                ahead_total += 1
+                if hval > h_limit + 1e-12:
+                    ahead_coarse.append((float(hval), int(eid), float(cx), float(cy)))
+    ahead_coarse.sort(reverse=True)
     return {
         "enabled": True,
         "damage_threshold": dmg_thr,
@@ -1239,6 +1265,17 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         "secondary_hotspot_count": len(comps_solved),
         "secondary_hotspot_baseline_count": len(comps_base),
         "secondary_hotspot_sizes": [len(c) for c in comps_solved],
+        "secondary_hotspot_components_total": sec_solved["total"],
+        "secondary_hotspot_components_secondary": sec_solved["secondary"],
+        "secondary_hotspot_outside_refined_count": sec_solved["secondary_outside_refined"],
+        "secondary_hotspot_outside_refined_baseline_count": sec_base["secondary_outside_refined"],
+        "tip_ahead_h_guard_l0": ahead_l0,
+        "tip_ahead_4l0_total_elems": int(ahead_total),
+        "tip_ahead_4l0_coarse_elems": len(ahead_coarse),
+        "tip_ahead_4l0_coarse_max_h_mm": float(ahead_coarse[0][0]) if ahead_coarse else 0.0,
+        "tip_ahead_4l0_coarse_sample": [
+            {"h_mm": h, "eid": eid, "cx": cx, "cy": cy} for h, eid, cx, cy in ahead_coarse[:5]
+        ],
         "tip_xy_mm": [tx, ty] if tx is not None else None,
         "tip_to_coarse_refined_boundary_mm": tip_boundary_dist,
         "tip_to_coarse_refined_boundary_l0": (tip_boundary_dist / l0) if tip_boundary_dist is not None else None,

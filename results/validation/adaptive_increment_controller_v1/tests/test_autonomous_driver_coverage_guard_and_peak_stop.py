@@ -35,6 +35,7 @@ def _guard_cfg(**over):
         "hotspot_damage_threshold": 0.30,
         "hotspot_min_nodes": 1,
         "tip_margin_l0": 2.0,
+        "ahead_h_guard_l0": 4.0,
         "max_coverage_halvings": 2,
     }
     g.update(over)
@@ -49,7 +50,11 @@ def _pass_raw(**over):
         "damage_outside_refined_new_max_d": 0.0,
         "secondary_hotspot_count": 1,
         "secondary_hotspot_baseline_count": 1,
+        "secondary_hotspot_outside_refined_count": 0,
+        "secondary_hotspot_outside_refined_baseline_count": 0,
         "tip_to_coarse_refined_boundary_mm": 1.0,
+        "tip_ahead_4l0_coarse_elems": 0,
+        "tip_ahead_4l0_coarse_max_h_mm": 0.0,
     }
     r.update(over)
     return r
@@ -77,10 +82,13 @@ class TestCoverageGuardAndPeakStop(unittest.TestCase):
         self.assertFalse(out["passed"])
         self.assertTrue(out["reasons"][0].startswith("COVERAGE_DAMAGE_OUTSIDE_REFINED_2_NODES"))
         out = core.evaluate_coverage_guard(gcfg, {"coverage_guard": _pass_raw(
-            secondary_hotspot_count=2, secondary_hotspot_baseline_count=1)})
+            secondary_hotspot_outside_refined_count=2, secondary_hotspot_outside_refined_baseline_count=0)})
         self.assertFalse(out["passed"])
-        self.assertTrue(out["reasons"][0].startswith("COVERAGE_SECONDARY_HOTSPOT_2"))
-        # case1 l0=0.0075 -> margin 0.015 mm
+        self.assertTrue(out["reasons"][0].startswith("COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_2"))
+        out = core.evaluate_coverage_guard(gcfg, {"coverage_guard": _pass_raw(
+            tip_ahead_4l0_coarse_elems=3, tip_ahead_4l0_coarse_max_h_mm=0.009)})
+        self.assertFalse(out["passed"])
+        self.assertTrue(out["reasons"][0].startswith("COVERAGE_COARSE_ELEMENT_AHEAD_4L0_3"))
         out = core.evaluate_coverage_guard(gcfg, {"coverage_guard": _pass_raw(
             tip_to_coarse_refined_boundary_mm=0.010)})
         self.assertFalse(out["passed"])
@@ -117,9 +125,16 @@ class TestCoverageGuardAndPeakStop(unittest.TestCase):
         self.assertEqual(m["damage_outside_refined_all_nodes"], 1)
         self.assertGreaterEqual(m["secondary_hotspot_count"], 2)
         self.assertEqual(m["secondary_hotspot_baseline_count"], 0)
+        self.assertGreaterEqual(m["secondary_hotspot_outside_refined_count"], 1)
+        self.assertEqual(m["secondary_hotspot_outside_refined_baseline_count"], 0)
         # distance from tip (0.5,0.5) to coarse element [1,0]-[3,2] boundary is 0.5 mm
         self.assertAlmostEqual(m["tip_to_coarse_refined_boundary_mm"], 0.5, places=9)
         self.assertAlmostEqual(m["tip_to_coarse_refined_boundary_l0"], 0.5, places=9)
+        cfg_ahead = copy.deepcopy(cfg)
+        cfg_ahead["coverage_guard"]["ahead_h_guard_l0"] = 1.6
+        m_ahead = ab.compute_coverage_guard_metrics(mm, d, base, cfg_ahead, tip_xy_mm=(0.5, 0.5))
+        self.assertGreaterEqual(m_ahead["tip_ahead_4l0_coarse_elems"], 1)
+        self.assertGreater(m_ahead["tip_ahead_4l0_coarse_max_h_mm"], 0.5)
         # same damage but baseline already had it -> not "new"; baseline hotspot count matches solved
         m2 = ab.compute_coverage_guard_metrics(mm, d, {**base, 10: 0.35, 1: 0.35, 9: 0.35}, cfg, tip_xy_mm=(0.5, 0.5))
         self.assertEqual(m2["damage_outside_refined_new_nodes"], 0)
@@ -158,7 +173,8 @@ class TestCoverageGuardAndPeakStop(unittest.TestCase):
         cfg["cycle"]["max_cycles"] = 2
         cfg["cycle"]["iteration_cap"] = 8
         cfg["cycle"]["late_stage"] = {"enabled": False}
-        fail = {"coverage_guard": _pass_raw(secondary_hotspot_count=2, secondary_hotspot_baseline_count=1)}
+        fail = {"coverage_guard": _pass_raw(secondary_hotspot_outside_refined_count=1,
+                                            secondary_hotspot_outside_refined_baseline_count=0)}
         script = [{"metrics": dict(fail, rf2_end_kN=0.588)} for _ in range(4)]
         with tempfile.TemporaryDirectory(prefix="ad_cov_lim_") as td:
             backend = core.MockSolverBackend(cfg, script, clock=core.DeterministicClock())

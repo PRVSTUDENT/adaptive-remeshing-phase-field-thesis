@@ -374,7 +374,7 @@ def validate_case_config(raw: Dict[str, Any]) -> None:
             rh = _clean_float(cg.get("refined_h_over_l0", 0.5))
             if rh is None or abs(rh - 0.5) > 1e-12:
                 errs.append(f"coverage_guard.refined_h_over_l0 must be 0.5 (h<=l0/2), got {cg.get('refined_h_over_l0')!r}")
-            for key in ("damage_threshold", "hotspot_damage_threshold", "tip_margin_l0"):
+            for key in ("damage_threshold", "hotspot_damage_threshold", "tip_margin_l0", "ahead_h_guard_l0"):
                 v = _clean_float(cg.get(key))
                 if v is None or v <= 0.0:
                     errs.append(f"coverage_guard.{key} must be > 0 when set")
@@ -737,10 +737,23 @@ def evaluate_coverage_guard(cfg: Dict[str, Any], metrics: Dict[str, Any]) -> Dic
     if n_new > 0:
         mx = float(raw.get("damage_outside_refined_new_max_d") or 0.0)
         out["reasons"].append(f"COVERAGE_DAMAGE_OUTSIDE_REFINED_{n_new}_NODES_MAXD_{mx:.4f}")
-    solved_hot = int(raw.get("secondary_hotspot_count") or 0)
-    base_hot = int(raw.get("secondary_hotspot_baseline_count") or 0)
-    if solved_hot > 1 and solved_hot > max(1, base_hot):
-        out["reasons"].append(f"COVERAGE_SECONDARY_HOTSPOT_{solved_hot}_COMPONENTS")
+    if "secondary_hotspot_outside_refined_count" in raw:
+        sec_out = int(raw.get("secondary_hotspot_outside_refined_count") or 0)
+        base_sec = int(raw.get("secondary_hotspot_outside_refined_baseline_count") or 0)
+        if sec_out > max(0, base_sec):
+            out["reasons"].append(f"COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_{sec_out}_COMPONENTS")
+    else:
+        solved_hot = int(raw.get("secondary_hotspot_count") or 0)
+        base_hot = int(raw.get("secondary_hotspot_baseline_count") or 0)
+        if solved_hot > 1 and solved_hot > max(1, base_hot):
+            out["reasons"].append(f"COVERAGE_SECONDARY_HOTSPOT_{solved_hot}_COMPONENTS")
+    if "tip_ahead_4l0_coarse_elems" in raw:
+        n_ahead = int(raw.get("tip_ahead_4l0_coarse_elems") or 0)
+        if n_ahead > 0:
+            max_h_ahead = float(raw.get("tip_ahead_4l0_coarse_max_h_mm") or 0.0)
+            out["reasons"].append(f"COVERAGE_COARSE_ELEMENT_AHEAD_4L0_{n_ahead}_ELEMS_MAXH_{max_h_ahead:.6f}MM")
+    else:
+        out["reasons"].append("COVERAGE_AHEAD_H_METRICS_MISSING")
     n_coarse = int(raw.get("n_coarse_elems") or 0)
     if n_coarse > 0:
         dist = raw.get("tip_to_coarse_refined_boundary_mm")

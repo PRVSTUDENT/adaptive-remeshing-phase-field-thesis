@@ -1,0 +1,76 @@
+{
+  "schema": "C1_DIAG2_GUARD_PRESUBMIT_VERIFY_V1",
+  "date": "2026-12-25",
+  "config_sha256": "D22F9D292125ACD7C125EB5B56AF46A8E4815631942D8C551F376852C1B30871",
+  "config_diffs_vs_v19": [
+    [
+      "coverage_guard",
+      {
+        "enabled": true,
+        "damage_threshold": 0.15,
+        "refined_h_over_l0": 0.5,
+        "hotspot_damage_threshold": 0.3,
+        "hotspot_min_nodes": 1,
+        "tip_margin_l0": 2.0,
+        "ahead_h_guard_l0": 4.0,
+        "max_coverage_halvings": 10,
+        "notes": "Generic post-cycle guard: reject cycle for coverage and halve only remesh interval when (1) new damage d>=0.15 develops outside elements h<=l0/2, (2) separated secondary d>=0.30 hotspot develops outside refined region, (3) tip is within 2*l0 of coarse/refined element boundary, or (4) any element centroid within 4*l0 ahead of tip has h>l0/2. Returns to previous accepted donor."
+      },
+      "<absent>"
+    ],
+    [
+      "cycle.rollback.resume_from_accepted_cycle.",
+      16,
+      11
+    ]
+  ],
+  "unexpected_config_diffs": [],
+  "resume_from_accepted_cycle": 16,
+  "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_disc4l0_donor_v21/PK_C1_DISC4L0_D0.inp",
+  "donor_sha256": "8DB817EE320BFA9B99A4F969007A628BBD2F7F9FAC6F1CE1FBCBA25B34C8B551",
+  "disc_radius_l0": 4.0,
+  "l0_mm": 0.0075,
+  "u2_advance_mm": 0.00015,
+  "step2_max_u2_increment_mm": 1.875e-05,
+  "effective_step2_num_increments": 21,
+  "bound_from_amplitude_table_mm": 1.8646598888579886e-05,
+  "deck_static_vals": [
+    0.047619047619047616,
+    1.0,
+    1e-10,
+    0.047619047619047616
+  ],
+  "increments_from_1_over_dt": 21,
+  "actual_max_increment_mm": 1.8590765404314124e-05,
+  "min_8_increments": true,
+  "bound_ok": true,
+  "actual_ok": true,
+  "coverage_guard": {
+    "enabled": true,
+    "damage_threshold": 0.15,
+    "refined_h_over_l0": 0.5,
+    "hotspot_damage_threshold": 0.3,
+    "hotspot_min_nodes": 1,
+    "tip_margin_l0": 2.0,
+    "ahead_h_guard_l0": 4.0,
+    "max_coverage_halvings": 10,
+    "notes": "Generic post-cycle guard: reject cycle for coverage and halve only remesh interval when (1) new damage d>=0.15 develops outside elements h<=l0/2, (2) separated secondary d>=0.30 hotspot develops outside refined region, (3) tip is within 2*l0 of coarse/refined element boundary, or (4) any element centroid within 4*l0 ahead of tip has h>l0/2. Returns to previous accepted donor."
+  },
+  "gates": {
+    "hold_gate_pct": 5.0,
+    "max_halvings": 3,
+    "severance": {
+      "rf2_fraction_of_peak": 0.05
+    },
+    "snap_exception": {
+      "enabled": true,
+      "rf2_below_pct_of_peak": 40,
+      "require_healing_zero": true,
+      "max_abs_e_fr_hold_jump_pct": 10,
+      "require_falling_rf2": true,
+      "disclose": true
+    },
+    "documented_snap_accept": null
+  },
+  "all_checks_passed": true
+}

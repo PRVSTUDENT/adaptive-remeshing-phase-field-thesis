@@ -1,0 +1,186 @@
+{
+  "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
+  "upgrade_schema": "DRIVER_PATHAHEAD_UPGRADE_V1",
+  "case_id": "case1",
+  "title": "C1 V21DISC4L0 DIAG2 GUARD continuation: resume accepted c16; interval 1.50e-4 mm; Step-2 max increment 1.875e-5 mm; generic post-cycle coverage guard",
+  "status": "CONFIGURED_PARALLEL_WITH_CASE4_UPGRADED_DRIVER",
+  "l0_mm": 0.0075,
+  "material": {
+    "E_gpa": 210.0,
+    "nu": 0.3,
+    "gc_kn_mm": 0.0027,
+    "k_res": 1e-07,
+    "provenance": "Frozen benchmark constants (G0-03); unchanged by driver."
+  },
+  "geometry": {
+    "slit_y": 0.5,
+    "slit_a0": 0.5,
+    "notch_root_x_mm": 0.5,
+    "expected_holes": 0,
+    "hole_radius_check_tol_mm": 1.5e-05,
+    "plate_bounds": [
+      0.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    "tip_rule": "max_x_d_ge_threshold",
+    "tip_d_threshold": 0.5,
+    "bc_collar": {
+      "enabled": true,
+      "radius_mm": 0.0,
+      "include_nodesets": [
+        "N_TOP",
+        "N_BOTTOM",
+        "N_PIN"
+      ]
+    }
+  },
+  "coarse_donor": {
+    "deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_disc4l0_donor_v21/PK_C1_DISC4L0_D0.inp",
+    "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+    "job_base": "AUTOC1_C00_COARSE",
+    "campaign_id": "AUTONOMOUS_DRIVER_V1_CASE1",
+    "causal_cutoff": {
+      "rule": "max_d_threshold",
+      "threshold": 0.3,
+      "scan": "chronological_first_crossing",
+      "fallback": "last_frame",
+      "expected_from_recorded": {
+        "source": "1429623.mmaster02 (PK_C1_C00_EXP5R2_DONOR_V7_EQ) Step-1 chronological first crossing of max_d>=0.30",
+        "note": "Donor coarse mesh h=0.0067..0.0257 mm; receiver refines active corridor until h<=l0/2=0.00375 mm."
+      }
+    }
+  },
+  "cycle": {
+    "refinement": {
+      "strategy": "red_green_current",
+      "ratio": 1.25,
+      "red_green": {
+        "allowed_max_level": 3,
+        "max_refinement_iterations": 3,
+        "zz_top_frac": 0.02,
+        "zz_top_count": 150,
+        "min_elem_area_mm2": 1e-05,
+        "max_elem_d_elem": 0.6,
+        "apply_arc_snapback": false,
+        "flank_aware": true,
+        "enforce_donor_h_le_l0_half": true,
+        "corridor": {
+          "include_damage_wake": true,
+          "damage_node_threshold": 0.15,
+          "tip_ahead_mm": 0.085,
+          "wake_back_mm": 0.002,
+          "half_height_mm": 0.05,
+          "corridor_x_min_mm": 0.0,
+          "corridor_x_max_mm": 1.0,
+          "corridor_y_min_mm": 0.0,
+          "corridor_y_max_mm": 1.0,
+          "hole_clearance_mm": 0.0
+        },
+        "notes": "DRIVER_PATHAHEAD_UPGRADE_V1: conforming 1.25x red-green with causal damage corridor (path-ahead guard), ZZ error proxy top fraction/count, multi-level refinement until active-band h<=l0/2, slit-safe, 0 hanging ties."
+      }
+    },
+    "u2_advance_mm": 0.00015,
+    "step2_num_increments": 8,
+    "step2_settle_frac": 0.4,
+    "stop_on_invariant_hold_breach": true,
+    "step1_line_search": false,
+    "step1_time_inc_controls": [
+      120,
+      120,
+      140,
+      200,
+      150,
+      4,
+      100,
+      10
+    ],
+    "step2_line_search": false,
+    "step2_extrapolation": "NO",
+    "step2_ramp": "cosine",
+    "cosine_ramp_points": 25,
+    "max_cycles": 80,
+    "iteration_cap": 180,
+    "rollback": {
+      "policy": "half_advance",
+      "halve_on_step1_hold_breach": true,
+      "resume_after_terminal_snap": false,
+      "restart_last_accepted_on_resume": false,
+      "allow_config_change_on_snap_resume": true,
+      "allow_config_change_on_resume": true,
+      "resume_from_accepted_cycle": 16
+    },
+    "hold_gate_pct": 5.0,
+    "max_halvings": 3,
+    "severance": {
+      "rf2_fraction_of_peak": 0.05
+    },
+    "wall_budget_sec": 122400.0,
+    "late_stage": {
+      "enabled": false,
+      "rf2_below_pct_of_peak": 50,
+      "u2_advance_mm": 3.75e-05,
+      "step2_settle_frac": 0.45,
+      "step2_num_increments": 100
+    },
+    "snap_exception": {
+      "enabled": true,
+      "rf2_below_pct_of_peak": 40,
+      "require_healing_zero": true,
+      "max_abs_e_fr_hold_jump_pct": 10,
+      "require_falling_rf2": true,
+      "disclose": true
+    },
+    "step2_max_u2_increment_mm": 1.875e-05,
+    "early_intervention": {
+      "enabled": false,
+      "max_d_threshold": 0.2,
+      "advance_scale": 0.5
+    },
+    "rf_tail_extension": {
+      "enabled": true,
+      "target_rf2_fraction_of_peak": 0.0005,
+      "u2_advance_mm": 0.00015,
+      "step2_num_increments": 8,
+      "step2_settle_frac": 0.4,
+      "notes": "After canonical 5% severance, continue at the same 1.50e-4 mm remesh interval with the same Step-2 max-increment bound toward <=0.05% peak; canonical severance fraction 0.05 unchanged."
+    }
+  },
+  "path_ahead_guard": {
+    "enabled": true,
+    "max_ahead_mm": 0.085,
+    "max_tip_regression_mm": 0.02,
+    "max_tip_jump_mm": 0.5
+  },
+  "donor_h_guard": {
+    "enabled": true,
+    "max_h_over_l0": 0.5,
+    "tip_radius_l0_mult": 3.0
+  },
+  "solver": {
+    "backend": "abaqus",
+    "abaqus_executable": "abaqus",
+    "cpus": 1,
+    "memory_gb": 16,
+    "per_attempt_timeout_sec": 14400.0,
+    "inactivity_timeout_sec": 7200.0,
+    "job_prefix": "AUTOC1",
+    "notes": "Single rank serial inside one PBS allocation; no qsub per cycle."
+  },
+  "upgrade_note": "AUTODRV C1 V21RFDB frozen v2.3.0 broad refined donor: damage/tip-derived band distance<=6*l0 to terminal-snapshot c14 damage nodes (d>=0.50)+notch; 19,679 el; band max h/l0=0.411 (all <=0.5*l0); no predefined path coordinates; causal cutoff max_d~0.30; path-ahead guard unchanged; authorized healing epsilon dd<-1e-6 + conforming slit/repair fixes; V21 params unchanged. | V21DISC4L0: framework step-0 disc-only donor (R=4*l0 at notch/initial tip, h<=l0/2 inside disc, Case2 thin hole annulus only, no path band); approved visually via HND-AUTODRV-DISC4L0-APPROVAL-20261222-001 (APPROVE Cases1-3, HOLD Case4); donor deck sha256=8DB817EE320BFA9B99A4F969007A628BBD2F7F9FAC6F1CE1FBCBA25B34C8B551; cycle V21 parameters/gates/healing/snap unchanged.",
+  "v19_diag2_note": "25 Dec 2026: owner-directed Case1 DIAG2 fewer-transfer diagnostic on the unchanged V21DISC4L0 disc donor (R=4*l0; no radius/geometry/BC/material/UEL/refinement change). Formal checkpoint-resume from accepted cycle 11 (u2=0.005775, RF2=0.750846, max_d=0.616436). Remesh/state-transfer interval fixed at Delta_u2_remesh=1.50e-4 mm (2x original 7.5e-5, 4x previous 3.75e-5 diagnostic); early_intervention and late_stage advance overrides disabled; within each mesh, Step-2 maximum prescribed displacement increment <=1.875e-5 mm enforced generically from the actual tabular cosine amplitude (base 8 increments -> effective 21, bound 1.8647e-5 mm <= 1.875e-5 mm; every 1.50e-4 interval contains 21 solver increments >=8). Record RF2-u2 at every solver increment via generic rf_u_increments.csv. Original Case1 snap-exception policy restored (enabled, rf2<40% peak, healing 0, |E_fr|<=10%, RF2 falling); hold gate 5%, healing zero, canonical severance 5% peak unchanged; no gate weakening.",
+  "variant": "C1_DIAG2_GUARD_CONTINUATION_FROM_C16",
+  "coverage_guard": {
+    "enabled": true,
+    "damage_threshold": 0.15,
+    "refined_h_over_l0": 0.5,
+    "hotspot_damage_threshold": 0.3,
+    "hotspot_min_nodes": 1,
+    "tip_margin_l0": 2.0,
+    "ahead_h_guard_l0": 4.0,
+    "max_coverage_halvings": 10,
+    "notes": "Generic post-cycle guard: reject cycle for coverage and halve only remesh interval when (1) new damage d>=0.15 develops outside elements h<=l0/2, (2) separated secondary d>=0.30 hotspot develops outside refined region, (3) tip is within 2*l0 of coarse/refined element boundary, or (4) any element centroid within 4*l0 ahead of tip has h>l0/2. Returns to previous accepted donor."
+  },
+  "note": "25 Dec 2026 Case 1 DIAG2 guard continuation. Formal checkpoint resume from accepted diagnostic cycle16 (u2=0.006525, RF2=0.70139545 kN, 6393 elems; kept history c1-c16, preserving peak evidence at c13 solver increment 0.77496236 kN at u2=0.00606908). Unchanged Case 1 V21DISC4L0 donor R=4*l0, geometry, BCs, material, UEL, refinement rule, hold gate +-5%, healing 0, severity RF2<=5% peak, original snap-exception and documented-snap policy, max Step-2 increment 1.875e-5 mm. Added generic coverage guard with reject/rollback/half-remesh-interval; nominal interval 1.50e-4 mm; no hard-coded crack path."
+}
