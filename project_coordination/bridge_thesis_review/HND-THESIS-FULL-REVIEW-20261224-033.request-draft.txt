@@ -1,0 +1,101 @@
+[BRIDGE_HANDOFF_ID=HND-THESIS-FULL-REVIEW-20261224-033]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-THESIS-FULL-REVIEW-20261224-033",
+    "task_id": "THESIS-BATCH33-TITLE-DECLARATIONS-PREFACE-AIAPP-20261225",
+    "title": "Full Thesis PDF Review (Round 33, Batch 33): Official Registered Title & Examiners, Declaration of Independence + AI Declaration (Blank Date/Signature), Preface, Built-in Abaqus Intro Alignment, Appendix A.2 AI Documentation (92 pp, 0 Errors)",
+    "model_used": "Gemini Helium (High)",
+    "research_contract": {
+        "goal_id": "THESIS_FULL_REVIEW_V1",
+        "method": "THESIS_REVIEW",
+        "operation": "thesis_chapter_correction",
+        "numerical_uncertainty": "No new simulations run. Background HPC jobs remain running on cluster: 1431457 (longq, Case 3 BAND8 fixed ref, R, 26:35/168:00, 16 GB), 1431472 (longq, Case 2 fixed rerun, R, 20:56/168:00, 16 GB), and 1431513 (mediumq, PK_AUTODR*, R, 02:06/36:00, 64 GB).",
+        "expected_numerical_result": "Independent review of the 92-page main.pdf (uploaded by PAD) verifying all Batch 33 directives: (1) exact registered thesis title ('Application of Built-in Adaptive Remeshing and Mesh Refinement Features in Abaqus to Fracture Simulations Using Phase-field User Elements') applied on titlepage.tex, PDF metadata hypersetup pdftitle in main.tex, and declarations.tex; First examiner 'Prof. Dipl.-Ing. Björn Kiefer, Ph.D.' (comma added) and Second examiner 'Dr.-Ing. Stephan Roth'; (2) Chapter 1 Introduction (p. 2) explicitly explains which built-in Abaqus features were investigated (RemeshingRule UNIFORM_ERROR, adaptiveRemesh, MISESERI, *MAP SOLUTION, *IMPORT, *INITIAL CONDITIONS) and why the final multi-step incremental procedure was implemented externally; (3) declarations.tex replaced with user-supplied Declaration of Independence and Declaration on the Use of Artificial Intelligence referencing Appendix A.2 with date and signature lines strictly left blank; (4) preface.tex added with exact user-supplied three paragraphs on p. VII before Contents; (5) Appendix A restructured cleanly into A.1 Requirements, input files, and run sequence (p. 64) and A.2 Documentation of the Use of Artificial Intelligence (p. 65) with exact user-supplied text; (6) 92 pp, 0 compile errors, 0 undefined, 0 multiply defined, 0 double-question-mark pages, OverfullHbox=1 (template main.toc XIII only), OverfullVbox=0.",
+        "indicator_type": "NOT_APPLICABLE",
+        "indicator_role": "DOCUMENT_REVIEW",
+        "causal_evidence_status": "MISSING"
+    },
+    "commit_sha": "7d71fb95840f001e731368b4cedcddbd2a0f9374",
+    "branch": "exp/method-c-adaptive-increment-controller-v1-r3",
+    "uploaded_pdf": {
+        "repository_path": "docs/overleaf-thesis/main.pdf",
+        "pages": 92,
+        "bytes": 18739181,
+        "sha256": "C672E7E81222A8626CEFF40679A0C409897C526AF8F0466A5CFBB31B3EF7A5EF",
+        "pdf_title_metadata": "Application of Built-in Adaptive Remeshing and Mesh Refinement Features in Abaqus to Fracture Simulations Using Phase-field User Elements",
+        "build_command": "pdflatex + bibtex + pdflatex + pdflatex",
+        "compile_errors": 0,
+        "undefined_references_or_citations": 0,
+        "multiply_defined_labels": 0,
+        "double_question_mark_pages": 0,
+        "overfull_hbox": 1,
+        "overfull_hbox_detail": "main.toc line 7 only (4.06796 pt template XIII).",
+        "overfull_vbox": 0,
+        "declaration_date_and_signature_blank": true,
+        "note": "Uploaded directly by PAD alongside this request (not tracked in git). Same main.pdf overwritten in place."
+    },
+    "pagination_and_placement_audit": {
+        "front_matter_roman": [
+            "PDF p.01 (Title page, unnumbered; p.02 intentional blank verso): Registered title, First examiner Prof. Dipl.-Ing. Björn Kiefer, Ph.D., Second examiner Dr.-Ing. Stephan Roth",
+            "PDF p.03 (Roman III; p.04 blank verso): Abstract",
+            "PDF p.05 (Roman V; p.06 blank verso): Declaration of Independence + Declaration on the Use of Artificial Intelligence (fits cleanly on 1 page; clickable Appendix A.2 link; Freiberg date & Signature lines blank)",
+            "PDF p.07 (Roman VII; p.08 blank verso): Preface (3 paragraphs verbatim)",
+            "PDF pp.09-10 (Roman IX-X): Table of Contents",
+            "PDF p.11 (Roman XI; p.12 blank verso): List of Figures",
+            "PDF p.13 (Roman XIII; p.14 blank verso): List of Tables",
+            "PDF p.15 (Roman XV; p.16 blank verso): Nomenclature"
+        ],
+        "body_and_appendices_arabic": [
+            "PDF pp.17-19 (Arabic pp.1-3): Chapter 1 Introduction (built-in Abaqus features & external incremental rationale on p.2)",
+            "PDF pp.20-79 (Arabic pp.4-63): Chapters 2-6",
+            "PDF pp.80-81 (Arabic pp.64-65): Appendix A Brief User Guide and Documentation of Artificial Intelligence Use — A.1 Requirements, input files, and run sequence (p.64); A.2 Documentation of the Use of Artificial Intelligence (p.65, complete verbatim text on one page)",
+            "PDF pp.82-90 (Arabic pp.66-74): Appendix B Supplementary material and run record",
+            "PDF pp.91-92 (Arabic pp.75-76): Bibliography"
+        ]
+    },
+    "review_artifacts": [
+        {
+            "repository_path": "docs/overleaf-thesis/titlepage.tex",
+            "sha256": "D265608F3ADBCFE664F1C99B88C79966EF5602EB3E52166DAEBB2281B2F0F9C7",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/7d71fb95840f001e731368b4cedcddbd2a0f9374/docs/overleaf-thesis/titlepage.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/main.tex",
+            "sha256": "41AEEEE275B971E17F7B762856754A64068D24420B9F0809EE94F8045D6F6A8E",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/7d71fb95840f001e731368b4cedcddbd2a0f9374/docs/overleaf-thesis/main.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/declarations.tex",
+            "sha256": "F2436233F1A5213CE82999DF79CFBCFC6DB985EA6A4557F1F2B681848118964B",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/7d71fb95840f001e731368b4cedcddbd2a0f9374/docs/overleaf-thesis/declarations.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/preface.tex",
+            "sha256": "B3E468ED1ABA7767CBF770BBDC6B1F36ED3D47B2A61CC6B037663CAE151F2C18",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/7d71fb95840f001e731368b4cedcddbd2a0f9374/docs/overleaf-thesis/preface.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/introduction.tex",
+            "sha256": "F6080407C27A1DAE2B8E443E2E80C71EE3B8B83B168EA531C61D0E79966F0DA6",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/7d71fb95840f001e731368b4cedcddbd2a0f9374/docs/overleaf-thesis/introduction.tex",
+            "http_status": 200
+        },
+        {
+            "repository_path": "docs/overleaf-thesis/appendix.tex",
+            "sha256": "D8A685FA59ACE4DDAF905AADC859D15E8D4E2A864D0316674386229CF54B89B5",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/7d71fb95840f001e731368b4cedcddbd2a0f9374/docs/overleaf-thesis/appendix.tex",
+            "http_status": 200
+        }
+    ],
+    "background_jobs": {
+        "case3_band8": "1431457.mmaster02 running on longq (1 CPU, 16 GB, elapsed 26:35 / 168:00 walltime)",
+        "case2_fixed_rerun": "1431472.mmaster02 running on longq (1 CPU, 16 GB, elapsed 20:56 / 168:00 walltime)",
+        "additional_job_observed": "1431513.mmaster02 running on mediumq (PK_AUTODR*, 1 CPU, 64 GB, elapsed 02:06 / 36:00 walltime)"
+    },
+    "review_request": "Please inspect the updated 92-page main.pdf (uploaded by PAD) verifying all Batch 33 directives: (1) official registered thesis title and examiners everywhere required (titlepage, PDF metadata, declarations); (2) Chapter 1 Introduction explicitly explaining which built-in Abaqus features were investigated and why the final incremental procedure was implemented externally; (3) Declaration of Independence and Declaration on the Use of Artificial Intelligence verbatim with clickable Appendix A.2 reference and blank date/signature lines; (4) Preface verbatim on p. VII before Contents; (5) Appendix A.2 Documentation of the Use of Artificial Intelligence verbatim on p. 65; (6) clean Roman/Arabic page numbering and 0 compile errors. Return structured review JSON with master_goal_status=OPEN while background HPC jobs continue running and declaration date/signature remain blank."
+}
