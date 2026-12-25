@@ -1,0 +1,742 @@
+{
+  "advance_sizes": {
+    "cycle20_advance_mm": 3.75e-05,
+    "cycle21_advance_mm": 3.75e-05,
+    "cycle22_tail_advance_mm": 0.0001
+  },
+  "date": "2026-12-25",
+  "diagnosis": "The cycle21 snap is a physical drop from 28.95% to 0.514% of peak RF2 at fixed advance 3.75e-5 mm with max_d already saturated at 1.0 and the damage tip at the right boundary (x=1.0, 0.0 mm to boundary; it was 0.0941 mm away at cycle20). Step-1 hold continuity jumped -6.2115% (outside +/-5%), and the run only passed because snap_exception accepted it. The cycle22 tail restart (advance 1.0e-4 mm) then jumped +98.5124% on Step-2 inc1 transfer and -10.9983% hold, again snap-exception accepted. The energy residual jumps from ~-1.4% of external work at the peak to +19.6% after the snap, i.e., the snap breaks the energy balance. RF-u area over the common u2 range is only 23.6% of the fixed Normal Case 1 curve (76.4% below): the disc run loses essentially all load capacity at u2=0.00645 mm while the fixed curve still carries 0.37 kN at u2=0.0085 mm. Terminal RF2 is reached 0.00138 mm earlier in u2.",
+  "energy_residual_key_cycles": {
+    "1": {
+      "E_el_plus_E_fr_kNmm": 0.0017095426094980233,
+      "W_ext_kNmm": 0.0016775910581249998,
+      "attempt_id": "cycle01_att01_h0",
+      "cycle": 1,
+      "energy_residual_kNmm": -3.1951551373023525e-05,
+      "energy_residual_pct_W": -1.9046090653782424,
+      "rf2_end_kN": 0.66565663,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.005025
+    },
+    "11": {
+      "E_el_plus_E_fr_kNmm": 0.002241621320537033,
+      "W_ext_kNmm": 0.0022096372552499995,
+      "attempt_id": "cycle11_att01_h0",
+      "cycle": 11,
+      "energy_residual_kNmm": -3.1984065287033684e-05,
+      "energy_residual_pct_W": -1.4474803595495582,
+      "rf2_end_kN": 0.75084616,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.005775
+    },
+    "12": {
+      "E_el_plus_E_fr_kNmm": 0.0022975291614921603,
+      "W_ext_kNmm": 0.002266034611875,
+      "attempt_id": "cycle12_att01_h0",
+      "cycle": 12,
+      "energy_residual_kNmm": -3.1494549617160344e-05,
+      "energy_residual_pct_W": -1.389852981596808,
+      "rf2_end_kN": 0.75308335,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00585
+    },
+    "13": {
+      "E_el_plus_E_fr_kNmm": 0.0023342653006612965,
+      "W_ext_kNmm": 0.00232086123675,
+      "attempt_id": "cycle13_att01_h0",
+      "cycle": 13,
+      "energy_residual_kNmm": -1.3404063911296674e-05,
+      "energy_residual_pct_W": -0.5775469769173684,
+      "rf2_end_kN": 0.70895998,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.005925
+    },
+    "19": {
+      "E_el_plus_E_fr_kNmm": 0.0023832165086377683,
+      "W_ext_kNmm": 0.0025582919317499995,
+      "attempt_id": "cycle19_att01_h0",
+      "cycle": 19,
+      "energy_residual_kNmm": 0.00017507542311223125,
+      "energy_residual_pct_W": 6.843449761906997,
+      "rf2_end_kN": 0.3218944,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.006375
+    },
+    "20": {
+      "E_el_plus_E_fr_kNmm": 0.002332095606306562,
+      "W_ext_kNmm": 0.0025684149830624997,
+      "attempt_id": "cycle20_att01_h0",
+      "cycle": 20,
+      "energy_residual_kNmm": 0.00023631937675593767,
+      "energy_residual_pct_W": 9.2009810842233,
+      "rf2_end_kN": 0.21800167,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.0064125
+    },
+    "21": {
+      "E_el_plus_E_fr_kNmm": 0.0020691665896229766,
+      "W_ext_kNmm": 0.0025725750868106248,
+      "attempt_id": "cycle21_att01_h0",
+      "cycle": 21,
+      "energy_residual_kNmm": 0.0005034084971876482,
+      "energy_residual_pct_W": 19.568272264183115,
+      "rf2_end_kN": 0.0038705299,
+      "status": "ACCEPTED_SNAP_EXCEPTION",
+      "u2_end_mm": 0.00645
+    },
+    "22": {
+      "E_el_plus_E_fr_kNmm": 0.0020792146945741367,
+      "W_ext_kNmm": 0.0025729364133506246,
+      "attempt_id": "cycle22_att01_h0_r1",
+      "cycle": 22,
+      "energy_residual_kNmm": 0.0004937217187764879,
+      "energy_residual_pct_W": 19.189036939064316,
+      "rf2_end_kN": 0.0033560009,
+      "status": "ACCEPTED_SNAP_EXCEPTION",
+      "u2_end_mm": 0.00655
+    },
+    "40": {
+      "E_el_plus_E_fr_kNmm": 0.0020820505866827516,
+      "W_ext_kNmm": 0.0025775101719656243,
+      "attempt_id": "cycle40_att01_h0_r1",
+      "cycle": 40,
+      "energy_residual_kNmm": 0.0004954595852828727,
+      "energy_residual_pct_W": 19.222410474719187,
+      "rf2_end_kN": 0.0019199938,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00835
+    }
+  },
+  "energy_residual_trajectory": [
+    {
+      "E_el_plus_E_fr_kNmm": 0.0016597059179957136,
+      "W_ext_kNmm": 0.001627962831,
+      "attempt_id": "coarse_donor",
+      "cycle": 0,
+      "energy_residual_kNmm": -3.174308699571346e-05,
+      "energy_residual_pct_W": -1.9498655860720606,
+      "rf2_end_kN": 0.65776276,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00495
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0017095426094980233,
+      "W_ext_kNmm": 0.0016775910581249998,
+      "attempt_id": "cycle01_att01_h0",
+      "cycle": 1,
+      "energy_residual_kNmm": -3.1951551373023525e-05,
+      "energy_residual_pct_W": -1.9046090653782424,
+      "rf2_end_kN": 0.66565663,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.005025
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0017597809251530792,
+      "W_ext_kNmm": 0.001727851784625,
+      "attempt_id": "cycle02_att01_h0",
+      "cycle": 2,
+      "energy_residual_kNmm": -3.1929140528079176e-05,
+      "energy_residual_pct_W": -1.8479096883306363,
+      "rf2_end_kN": 0.67462941,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.0051
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0018107183456798324,
+      "W_ext_kNmm": 0.0017787835158749998,
+      "attempt_id": "cycle03_att01_h0",
+      "cycle": 3,
+      "energy_residual_kNmm": -3.193482980483266e-05,
+      "energy_residual_pct_W": -1.7953185151439648,
+      "rf2_end_kN": 0.68355009,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.005175
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.001862322646572526,
+      "W_ext_kNmm": 0.001830381659625,
+      "attempt_id": "cycle04_att01_h0",
+      "cycle": 4,
+      "energy_residual_kNmm": -3.1940986947525925e-05,
+      "energy_residual_pct_W": -1.7450451811274073,
+      "rf2_end_kN": 0.69240041,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00525
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0019145907033187748,
+      "W_ext_kNmm": 0.0018826408646249997,
+      "attempt_id": "cycle05_att01_h0",
+      "cycle": 5,
+      "energy_residual_kNmm": -3.19498386937751e-05,
+      "energy_residual_pct_W": -1.6970755970570701,
+      "rf2_end_kN": 0.70117839,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.005325
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0019675070283910866,
+      "W_ext_kNmm": 0.00193555532475,
+      "attempt_id": "cycle06_att01_h0",
+      "cycle": 6,
+      "energy_residual_kNmm": -3.19517036410867e-05,
+      "energy_residual_pct_W": -1.6507770784187554,
+      "rf2_end_kN": 0.70987388,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.0054
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.002021072875873283,
+      "W_ext_kNmm": 0.001989118337625,
+      "attempt_id": "cycle07_att01_h0",
+      "cycle": 7,
+      "energy_residual_kNmm": -3.195453824828302e-05,
+      "energy_residual_pct_W": -1.6064674305117828,
+      "rf2_end_kN": 0.71847313,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.005475
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.002075285337120247,
+      "W_ext_kNmm": 0.00204332199975,
+      "attempt_id": "cycle08_att01_h0",
+      "cycle": 8,
+      "energy_residual_kNmm": -3.196333737024706e-05,
+      "energy_residual_pct_W": -1.564282936030531,
+      "rf2_end_kN": 0.72695786,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00555
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0021301193109034547,
+      "W_ext_kNmm": 0.0020981559078749996,
+      "attempt_id": "cycle09_att01_h0",
+      "cycle": 9,
+      "energy_residual_kNmm": -3.19634030284551e-05,
+      "energy_residual_pct_W": -1.5234045720094962,
+      "rf2_end_kN": 0.73527969,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.005625
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.00218557809924222,
+      "W_ext_kNmm": 0.00215360471025,
+      "attempt_id": "cycle10_att01_h0",
+      "cycle": 10,
+      "energy_residual_kNmm": -3.197338899222019e-05,
+      "energy_residual_pct_W": -1.4846452016028782,
+      "rf2_end_kN": 0.74335504,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.0057
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.002241621320537033,
+      "W_ext_kNmm": 0.0022096372552499995,
+      "attempt_id": "cycle11_att01_h0",
+      "cycle": 11,
+      "energy_residual_kNmm": -3.1984065287033684e-05,
+      "energy_residual_pct_W": -1.4474803595495582,
+      "rf2_end_kN": 0.75084616,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.005775
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0022975291614921603,
+      "W_ext_kNmm": 0.002266034611875,
+      "attempt_id": "cycle12_att01_h0",
+      "cycle": 12,
+      "energy_residual_kNmm": -3.1494549617160344e-05,
+      "energy_residual_pct_W": -1.389852981596808,
+      "rf2_end_kN": 0.75308335,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00585
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0023342653006612965,
+      "W_ext_kNmm": 0.00232086123675,
+      "attempt_id": "cycle13_att01_h0",
+      "cycle": 13,
+      "energy_residual_kNmm": -1.3404063911296674e-05,
+      "energy_residual_pct_W": -0.5775469769173684,
+      "rf2_end_kN": 0.70895998,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.005925
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.002358525682966896,
+      "W_ext_kNmm": 0.002371836928875,
+      "attempt_id": "cycle14_att01_h0",
+      "cycle": 14,
+      "energy_residual_kNmm": 1.3311245908104001e-05,
+      "energy_residual_pct_W": 0.5612209568900564,
+      "rf2_end_kN": 0.65039181,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.006
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.002384243841312823,
+      "W_ext_kNmm": 0.0024186286994999995,
+      "attempt_id": "cycle15_att01_h0",
+      "cycle": 15,
+      "energy_residual_kNmm": 3.438485818717642e-05,
+      "energy_residual_pct_W": 1.421667500856364,
+      "rf2_end_kN": 0.59738874,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.006075
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0023973654953954766,
+      "W_ext_kNmm": 0.0024611288081249996,
+      "attempt_id": "cycle16_att01_h0",
+      "cycle": 16,
+      "energy_residual_kNmm": 6.376331272952293e-05,
+      "energy_residual_pct_W": 2.5908157475959475,
+      "rf2_end_kN": 0.53594749,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00615
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0024033945128054492,
+      "W_ext_kNmm": 0.0024989078054999995,
+      "attempt_id": "cycle17_att01_h0",
+      "cycle": 17,
+      "energy_residual_kNmm": 9.551329269455022e-05,
+      "energy_residual_pct_W": 3.8222015427831773,
+      "rf2_end_kN": 0.47149244,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.006225
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0023926334846799055,
+      "W_ext_kNmm": 0.0025314048318749996,
+      "attempt_id": "cycle18_att01_h0",
+      "cycle": 18,
+      "energy_residual_kNmm": 0.00013877134719509406,
+      "energy_residual_pct_W": 5.4819895043143605,
+      "rf2_end_kN": 0.39509493,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.0063
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0023832165086377683,
+      "W_ext_kNmm": 0.0025582919317499995,
+      "attempt_id": "cycle19_att01_h0",
+      "cycle": 19,
+      "energy_residual_kNmm": 0.00017507542311223125,
+      "energy_residual_pct_W": 6.843449761906997,
+      "rf2_end_kN": 0.3218944,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.006375
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.002332095606306562,
+      "W_ext_kNmm": 0.0025684149830624997,
+      "attempt_id": "cycle20_att01_h0",
+      "cycle": 20,
+      "energy_residual_kNmm": 0.00023631937675593767,
+      "energy_residual_pct_W": 9.2009810842233,
+      "rf2_end_kN": 0.21800167,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.0064125
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020691665896229766,
+      "W_ext_kNmm": 0.0025725750868106248,
+      "attempt_id": "cycle21_att01_h0",
+      "cycle": 21,
+      "energy_residual_kNmm": 0.0005034084971876482,
+      "energy_residual_pct_W": 19.568272264183115,
+      "rf2_end_kN": 0.0038705299,
+      "status": "ACCEPTED_SNAP_EXCEPTION",
+      "u2_end_mm": 0.00645
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020792146945741367,
+      "W_ext_kNmm": 0.0025729364133506246,
+      "attempt_id": "cycle22_att01_h0_r1",
+      "cycle": 22,
+      "energy_residual_kNmm": 0.0004937217187764879,
+      "energy_residual_pct_W": 19.189036939064316,
+      "rf2_end_kN": 0.0033560009,
+      "status": "ACCEPTED_SNAP_EXCEPTION",
+      "u2_end_mm": 0.00655
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020797187165830667,
+      "W_ext_kNmm": 0.0025732635930606246,
+      "attempt_id": "cycle23_att01_h0_r1",
+      "cycle": 23,
+      "energy_residual_kNmm": 0.0004935448764775579,
+      "energy_residual_pct_W": 19.179724836915696,
+      "rf2_end_kN": 0.0031875933,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00665
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020799152755101753,
+      "W_ext_kNmm": 0.0025735778261206247,
+      "attempt_id": "cycle24_att01_h0_r1",
+      "cycle": 24,
+      "energy_residual_kNmm": 0.0004936625506104493,
+      "energy_residual_pct_W": 19.181955392994247,
+      "rf2_end_kN": 0.0030970679,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00675
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.002080100472944471,
+      "W_ext_kNmm": 0.0025738830474756245,
+      "attempt_id": "cycle25_att01_h0_r1",
+      "cycle": 25,
+      "energy_residual_kNmm": 0.0004937825745311535,
+      "energy_residual_pct_W": 19.184343865796013,
+      "rf2_end_kN": 0.0030073592,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00685
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020802773969012625,
+      "W_ext_kNmm": 0.0025741794351306245,
+      "attempt_id": "cycle26_att01_h0_r1",
+      "cycle": 26,
+      "energy_residual_kNmm": 0.000493902038229362,
+      "energy_residual_pct_W": 19.186775851322864,
+      "rf2_end_kN": 0.0029203939,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00695
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020804475134336975,
+      "W_ext_kNmm": 0.0025744672836456243,
+      "attempt_id": "cycle27_att01_h0_r1",
+      "cycle": 27,
+      "energy_residual_kNmm": 0.0004940197702119268,
+      "energy_residual_pct_W": 19.189203659731913,
+      "rf2_end_kN": 0.0028365764,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00705
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.002080611050938922,
+      "W_ext_kNmm": 0.002574746906670624,
+      "attempt_id": "cycle28_att01_h0_r1",
+      "cycle": 28,
+      "energy_residual_kNmm": 0.0004941358557317022,
+      "energy_residual_pct_W": 19.191628289813682,
+      "rf2_end_kN": 0.0027558841,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00715
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.002080768266453518,
+      "W_ext_kNmm": 0.002575018607950624,
+      "attempt_id": "cycle29_att01_h0_r1",
+      "cycle": 29,
+      "energy_residual_kNmm": 0.0004942503414971061,
+      "energy_residual_pct_W": 19.194049315646087,
+      "rf2_end_kN": 0.0026781415,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00725
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020809193565041154,
+      "W_ext_kNmm": 0.002575282662785624,
+      "attempt_id": "cycle30_att01_h0_r1",
+      "cycle": 30,
+      "energy_residual_kNmm": 0.0004943633062815087,
+      "energy_residual_pct_W": 19.19646776741654,
+      "rf2_end_kN": 0.0026029552,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00735
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020810643176321707,
+      "W_ext_kNmm": 0.002575539309350624,
+      "attempt_id": "cycle31_att01_h0_r1",
+      "cycle": 31,
+      "energy_residual_kNmm": 0.0004944749917184534,
+      "energy_residual_pct_W": 19.19889127388727,
+      "rf2_end_kN": 0.0025299761,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00745
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020811549558191005,
+      "W_ext_kNmm": 0.002575786478730624,
+      "attempt_id": "cycle32_att01_h0_r1",
+      "cycle": 32,
+      "energy_residual_kNmm": 0.0004946315229115237,
+      "energy_residual_pct_W": 19.203125996502767,
+      "rf2_end_kN": 0.0024134115,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00755
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020812822478363606,
+      "W_ext_kNmm": 0.0025760243165806242,
+      "attempt_id": "cycle33_att01_h0_r1",
+      "cycle": 33,
+      "energy_residual_kNmm": 0.0004947420687442636,
+      "energy_residual_pct_W": 19.205644355134687,
+      "rf2_end_kN": 0.0023433455,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00765
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020814049649509198,
+      "W_ext_kNmm": 0.002576255282860624,
+      "attempt_id": "cycle34_att01_h0_r1",
+      "cycle": 34,
+      "energy_residual_kNmm": 0.0004948503179097044,
+      "energy_residual_pct_W": 19.208124334644047,
+      "rf2_end_kN": 0.0022759801,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00775
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.002081522796588149,
+      "W_ext_kNmm": 0.0025764796268506244,
+      "attempt_id": "cycle35_att01_h0_r1",
+      "cycle": 35,
+      "energy_residual_kNmm": 0.0004949568302624755,
+      "energy_residual_pct_W": 19.2105858359722,
+      "rf2_end_kN": 0.0022108997,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00785
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020816363172896364,
+      "W_ext_kNmm": 0.0025766975847056244,
+      "attempt_id": "cycle36_att01_h0_r1",
+      "cycle": 36,
+      "energy_residual_kNmm": 0.000495061267415988,
+      "energy_residual_pct_W": 19.21301398947624,
+      "rf2_end_kN": 0.0021482574,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00795
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020817456509928116,
+      "W_ext_kNmm": 0.002576909395190624,
+      "attempt_id": "cycle37_att01_h0_r1",
+      "cycle": 37,
+      "energy_residual_kNmm": 0.0004951637441978126,
+      "energy_residual_pct_W": 19.215411497274758,
+      "rf2_end_kN": 0.0020879523,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00805
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020818509834806395,
+      "W_ext_kNmm": 0.0025771152865356243,
+      "attempt_id": "cycle38_att01_h0_r1",
+      "cycle": 38,
+      "energy_residual_kNmm": 0.0004952643030549848,
+      "energy_residual_pct_W": 19.217778329224878,
+      "rf2_end_kN": 0.0020298746,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00815
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020819525984033635,
+      "W_ext_kNmm": 0.0025773154762706242,
+      "attempt_id": "cycle39_att01_h0_r1",
+      "cycle": 39,
+      "energy_residual_kNmm": 0.0004953628778672607,
+      "energy_residual_pct_W": 19.220110321304197,
+      "rf2_end_kN": 0.0019739201,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00825
+    },
+    {
+      "E_el_plus_E_fr_kNmm": 0.0020820505866827516,
+      "W_ext_kNmm": 0.0025775101719656243,
+      "attempt_id": "cycle40_att01_h0_r1",
+      "cycle": 40,
+      "energy_residual_kNmm": 0.0004954595852828727,
+      "energy_residual_pct_W": 19.222410474719187,
+      "rf2_end_kN": 0.0019199938,
+      "status": "ACCEPTED",
+      "u2_end_mm": 0.00835
+    }
+  ],
+  "evidence": {
+    "fixed_normal_case1_csv": "D:\\Master thesis\\normal-baselines-20261217\\results\\validation\\normal_baseline_20261218\\rf_u_export_20261224\\normal_case1_1430160_rf_u.csv",
+    "original_run_history": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/full_history.json",
+    "tail_run_history": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/full_history.json"
+  },
+  "fixed_reference_1430160": {
+    "peak": {
+      "rf2_kN": 0.79323279,
+      "u2_mm": 0.0062445714
+    },
+    "rf_u_area_full_kNmm": 0.004128356684387727,
+    "rows": 1001,
+    "terminal": {
+      "pct_peak": 0.2470563779896189,
+      "rf2_kN": 0.0019597322,
+      "u2_mm": 0.009734
+    }
+  },
+  "framework": "V21DISC4L0 disc donor R=4*l0 at notch/initial tip; no radius/geometry change",
+  "old_disc_run_summary": {
+    "area_ratio_disc_over_fixed_common": 0.23556330611601775,
+    "peak": {
+      "cycle": 12,
+      "pct_of_fixed_peak": 94.938504748398,
+      "rf2_kN": 0.75308335,
+      "u2_mm": 0.00585
+    },
+    "rf_u_area_common_range_kNmm": {
+      "disc": 0.0009495473409656246,
+      "fixed": 0.004030964570084447,
+      "u_max": 0.00835
+    },
+    "rf_u_area_from_donor_u2_0p00495_kNmm": 0.0009495473409656246,
+    "rf_u_area_from_origin_linear_ramp_kNmm": 0.0025775101719656243,
+    "terminal": {
+      "cycle": 40,
+      "pct_of_peak": 0.2549510356323772,
+      "rf2_kN": 0.0019199938,
+      "u2_mm": 0.00835
+    }
+  },
+  "rerun_plan": {
+    "checkpoint_donor_max_d": 0.616436,
+    "checkpoint_resume_from_accepted_cycle": 11,
+    "checkpoint_rf2_kN": 0.75084616,
+    "checkpoint_u2_mm": 0.005775,
+    "config": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v18.json",
+    "contract_id": "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V21DISC4L0_POSTPEAK",
+    "early_intervention": {
+      "advance_scale": 0.5,
+      "effective_advance_mm": 3.75e-05,
+      "enabled": true,
+      "max_d_threshold": 0.2
+    },
+    "gates_unchanged": {
+      "healing_zero": true,
+      "hold_gate_pct": 5.0,
+      "max_halvings": 3,
+      "severance_rf2_fraction_of_peak": 0.05
+    },
+    "job_id": "1431513.mmaster02",
+    "stricter_rollback": {
+      "halve_on_step1_hold_breach": true,
+      "policy": "half_advance",
+      "resume_from_accepted_cycle": 11,
+      "snap_exception_enabled": false
+    }
+  },
+  "schema": "C1_V21DISC4L0_POSTPEAK_SNAP_DIAGNOSIS_V1",
+  "snap_cycles": {
+    "cycle20_pre_snap": {
+      "advance_mm": 3.75e-05,
+      "attempt_id": "cycle20_att01_h0",
+      "cycle": 20,
+      "e_el_end_kNmm": 0.0006979209334211426,
+      "e_fr_end_kNmm": 0.0016341746728854194,
+      "elems": 12986,
+      "late_stage_active": true,
+      "max_d_after_hold": 1.0,
+      "max_d_before": 1.0,
+      "max_d_end": 1.0,
+      "nodes_d_ge_0p5": 1271,
+      "path_ahead_guard_passed": true,
+      "path_ahead_mm": 0.06726415,
+      "rf2_end_kN": 0.21800167,
+      "rf2_hold_end_jump_pct": -3.7616,
+      "rf2_pct_of_peak": 28.9479,
+      "rf2_transfer_inc1_jump_pct": -0.5152,
+      "severance_reached": false,
+      "snap_exception_applied": false,
+      "snap_exception_reasons": [],
+      "status": "ACCEPTED",
+      "tip_to_right_boundary_mm": 0.09406353525,
+      "tip_x_mm": 0.90593646475,
+      "tip_y_mm": 0.50139983,
+      "u2_end_mm": 0.0064125,
+      "u2_start_mm": 0.006375
+    },
+    "cycle21_snap_drop": {
+      "advance_mm": 3.75e-05,
+      "attempt_id": "cycle21_att01_h0",
+      "cycle": 21,
+      "e_el_end_kNmm": 1.2482454538392847e-05,
+      "e_fr_end_kNmm": 0.0020566841350845837,
+      "elems": 15051,
+      "late_stage_active": true,
+      "max_d_after_hold": 1.0,
+      "max_d_before": 1.0,
+      "max_d_end": 1.0,
+      "nodes_d_ge_0p5": 1616,
+      "path_ahead_guard_passed": true,
+      "path_ahead_mm": 0.09406354,
+      "rf2_end_kN": 0.0038705299,
+      "rf2_hold_end_jump_pct": -6.2115,
+      "rf2_pct_of_peak": 0.514,
+      "rf2_transfer_inc1_jump_pct": -0.828,
+      "severance_reached": true,
+      "snap_exception_applied": true,
+      "snap_exception_reasons": [
+        "RF2_HOLD_JUMP_-6.2115PCT_OUTSIDE_PM5PCT"
+      ],
+      "status": "ACCEPTED_SNAP_EXCEPTION",
+      "tip_to_right_boundary_mm": 0.0,
+      "tip_x_mm": 1.0,
+      "tip_y_mm": 0.5,
+      "u2_end_mm": 0.00645,
+      "u2_start_mm": 0.0064125
+    },
+    "cycle22_tail_restart": {
+      "advance_mm": 0.0001,
+      "attempt_id": "cycle22_att01_h0_r1",
+      "cycle": 22,
+      "e_el_end_kNmm": 1.0990902074904993e-05,
+      "e_fr_end_kNmm": 0.0020682237924992317,
+      "elems": 16114,
+      "late_stage_active": true,
+      "max_d_after_hold": 1.0,
+      "max_d_before": 1.0,
+      "max_d_end": 1.0,
+      "nodes_d_ge_0p5": 1839,
+      "path_ahead_guard_passed": true,
+      "path_ahead_mm": 0.0,
+      "rf2_end_kN": 0.0033560009,
+      "rf2_hold_end_jump_pct": -10.9983,
+      "rf2_pct_of_peak": 0.4456,
+      "rf2_transfer_inc1_jump_pct": 98.5124,
+      "severance_reached": true,
+      "snap_exception_applied": true,
+      "snap_exception_reasons": [
+        "RF2_HOLD_JUMP_-10.9983PCT_OUTSIDE_PM5PCT"
+      ],
+      "status": "ACCEPTED_SNAP_EXCEPTION",
+      "tip_to_right_boundary_mm": 0.0,
+      "tip_x_mm": 1.0,
+      "tip_y_mm": 0.5,
+      "u2_end_mm": 0.00655,
+      "u2_start_mm": 0.00645
+    }
+  },
+  "tip_to_boundary_distance_mm": {
+    "boundary": "right plate edge x=1.0 mm; snap tip reaches x=1.0, y=0.5",
+    "cycle19": 0.16132769000000002,
+    "cycle20": 0.09406353525,
+    "cycle21": 0.0,
+    "cycle22": 0.0
+  },
+  "trigger_and_thresholds": {
+    "causal_cutoff_max_d": 0.300301,
+    "causal_cutoff_rule": "max_d_threshold",
+    "causal_cutoff_trigger_value": 0.3,
+    "donor_cutoff_inc": 99,
+    "donor_cutoff_step": 1,
+    "early_intervention_trigger_max_d": 0.2,
+    "hold_gate_pct": 5.0,
+    "late_stage_trigger_rf2_below_pct_peak": 50.0,
+    "max_d_at_snap": 1.0,
+    "max_d_saturated_from_cycle": 13,
+    "snap_exception_rf2_below_pct_peak": 40.0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "C1_FIXED_NORMAL_ENERGY_RESIDUAL_META_V1",
+  "date": "2026-12-25",
+  "job_id": "1430160.mmaster02",
+  "odb_path": "D:/Master thesis/normal-baselines-20261217/models/pandey_kumar_mode1/normal_baseline_20261217/harvest_20261218/1430160_terminal/PK_NORM_R3_CASE1_EQ.odb",
+  "odb_sha256": "36CC37D85C37149F61628F2C2FA8E1DAD7E829265C0846FC159AD55FEB1A05E5",
+  "rf_u_csv": "D:/Master thesis/normal-baselines-20261217/results/validation/normal_baseline_20261218/rf_u_export_20261224/normal_case1_1430160_rf_u.csv",
+  "rf_u_csv_sha256": "0821B08A11C40E3535C7520E3B3D27E548CD4D7DE3FFB4FD44453814D3436A5A",
+  "extraction_script": "results/validation/adaptive_increment_controller_v1/extract_c1_fixed_odb_frames_20261225.py",
+  "energy_script": "results/validation/adaptive_increment_controller_v1/compute_c1_fixed_energy_residual_20261225.py",
+  "frames": ["Step-1 inc220 (peak neighbor)", "Step-2 inc160", "Step-2 inc180", "Step-2 inc200", "Step-2 inc300", "Step-2 inc400", "Step-2 inc500 (terminal)"],
+  "method_disclosure": "U and SDV1 extracted from the fixed 1430160 ODB with Abaqus Python 2023; nodal damage reconstructed as the average of adjacent element-average SDV1; energies computed with the same receiver Gauss-point formulas (EXP_V5 plane-strain elastic degradation and AT2 fracture) used by the adaptive driver; external work W_ext integrated from the verified fixed RF-u CSV from (0,0). At the peak-neighbor frame E_el(formula)=2.4761e-3 kN*mm agrees with 0.5*RF2*u2=2.4724e-3 kN*mm to 0.15%. Post-severance d-field nodal averaging is disclosed as the dominant uncertainty (E_el split is not authoritative; total internal energy residual is reported).",
+  "key_results": {
+    "Step-1_inc220_residual_pct_W": 0.11800699201911691,
+    "Step-2_inc160_residual_pct_W": 10.0275,
+    "Step-2_inc500_residual_pct_W": 5.6068
+  }
+}
