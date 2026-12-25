@@ -1,0 +1,49 @@
+{
+  "stage": "BAND8_RUNNING_LATEST_FRAME_STILL_INC800_LIVE_INC833",
+  "job": {"pbs": "1431457.mmaster02", "job_name": "PK_NORM_R3_CASE3_BAND8_EQ", "queue": "longq", "state": "R", "walltime_from_qstat": "33:03:27", "walltime_limit_h": 168, "remaining_wall_h": 134.94},
+  "snapshots": {
+    "method": "read-only copies of ODB/.dat/.sta while solver kept running; no PBS job submitted, stopped or modified",
+    "odb_snapshot_v4": "4,154,458,112 bytes; 9 Step-2 frames 0..800",
+    "field_sha256_inc800_v4": "6EF2AD635203E5B83E43FA2B7917190184F62307F92C71BDF62E61306664CB8C",
+    "v3_inc800_field_sha256": "6EF2AD635203E5B83E43FA2B7917190184F62307F92C71BDF62E61306664CB8C",
+    "note": "v4 latest ODB frame is still inc 800 and byte-identical to the previously extracted inc800 field; next frame expected at inc 900"
+  },
+  "latest_odb_frame": {"increment": 800, "step_time": 0.736156582832, "u2_mm": 0.26629309, "rf2_kn": 1.2997962, "rf2_pct_of_peak_so_far_4.820729_kn": 26.96},
+  "latest_live": {"sta_increment": 833, "sta_step_time": 0.7691566, "dat_increment": 833, "u2_mm": 0.27621309, "rf2_kn": 1.2976133, "rf2_pct_of_peak_so_far": 26.92, "increment_size": 0.001000},
+  "change_since_inc800": {"increment": 33, "step_time": 0.033000, "u2_mm": 0.009920, "rf2_kn": -0.0021829, "rf2_pct_peak": -0.0453},
+  "progress_rate": {
+    "measured_window": "snapshot v3 live inc803 (wall 31:53:57) to snapshot v4 live inc833 (wall 33:03:27) = 1.15833 h",
+    "increments_per_hour": 25.90, "step_time_per_hour": 0.02590, "u2_mm_per_hour": 0.007785, "rf2_kn_per_hour": -0.001708
+  },
+  "damage_latest_frame_inc800": {
+    "max": 1.0,
+    "d_gt_0.5": {"count": 2287, "x_mm": [10.0203, 35.7518], "y_mm": [14.0568, 70.3829]},
+    "d_gt_0.9": {"count": 817, "x_mm": [10.0429, 35.4013], "y_mm": [14.7186, 70.1026]},
+    "rightmost_d_gt_0.5_mm": [35.7518, 62.0408], "rightmost_d_gt_0.9_mm": [35.4013, 61.8061],
+    "beyond_central_hole_right": false, "elements_gt0.5_right_of_x46.5": 0, "elements_gt0.9_right_of_x46.5": 0,
+    "connected_central_to_small_holes": false, "connected_to_right_edge": false,
+    "small_holes": {"lower": {"max": 0.989421, "d_gt_0.5": 51, "d_gt_0.9": 23}, "upper": {"max": 0.199622, "d_gt_0.5": 0, "d_gt_0.9": 0}},
+    "change_since_previous_extraction": "none: same frame and identical field bytes; main crack front unchanged at upper-left central-hole boundary; secondary lower-small-hole damage unchanged from inc800"
+  },
+  "conclusion": {
+    "rating": "effectively stuck",
+    "evidence": "Numerical increments continue at stable dt=0.001 (25.9 inc/h, u2 +0.0078 mm/h), but RF2 has plateaued: 1.2997962 -> 1.2976133 kN (-0.17%) over 30 increments/1.158 h, still 26.92% of peak-so-far. No new ODB frame has been written since inc 800 (next at inc 900), and the inc800 damage field is byte-identical; the main crack front has not advanced beyond the central hole. At the current RF2 slope the 5% threshold would need ~618 h versus 134.9 h remaining, so complete fracture cannot be reached under current behaviour."
+  },
+  "estimates": {
+    "hours_to_step_end_current_rate": 8.91,
+    "hours_to_rf2_5pct_of_peak_at_current_slope": 618.46,
+    "assumptions": "linear extrapolation from measured inc803-833 window (1.1583 h wall), constant max increment 0.001 and unchanged softening slope; any crack acceleration/arrest changes these estimates"
+  },
+  "complete_fracture": false,
+  "severed_basis": "RF2 1.2976133 kN = 26.92% of peak-so-far 4.820729 kN; 5% threshold is 0.241036 kN",
+  "figures": {
+    "status": "No new ODB frame since inc800; existing inc800 figures are the latest-frame figures",
+    "commit": "3bad12fc70e4c212cc73fbee5552ed250f7fd9dc",
+    "full_plate": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3bad12fc70e4c212cc73fbee5552ed250f7fd9dc/figures/normal_baseline_r3/case3_band8_odb_inc800_damage_full_20261225.png",
+    "zoom_right_ligament": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3bad12fc70e4c212cc73fbee5552ed250f7fd9dc/figures/normal_baseline_r3/case3_band8_odb_inc800_damage_zoom_right_ligament_20261225.png",
+    "mesh_only": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3bad12fc70e4c212cc73fbee5552ed250f7fd9dc/figures/normal_baseline_r3/case3_band8_mesh_only_20261225.png"
+  },
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "untouched_jobs": ["1431472", "1431539", "1431540", "1430587"],
+  "master_goal_status": "OPEN"
+}
