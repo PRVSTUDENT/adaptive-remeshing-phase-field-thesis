@@ -110,10 +110,10 @@
       "multi_hotspot": {
         "enabled": true,
         "damage_node_threshold": 0.3,
-        "disc_radius_l0_mult": 4.0,
+        "disc_radius_l0_mult": 6.0,
         "guard_margin_l0_mult": 2.0,
         "min_hotspot_nodes": 1,
-        "notes": "Detect separated d>=0.30 hotspots connected on the donor mesh (cycle15 hole audit: central-hole N/tip-ahead coarse damage path); each hotspot node defines a 4*l0 refinement disc with 2*l0 guard margin and per-hotspot path-ahead guard; h<=l0/2 enforced; no future path seeded."
+        "notes": "Detect separated d>=0.30 hotspots connected on the donor mesh; each hotspot node defines a 6*l0 refinement disc with 2*l0 guard margin and per-hotspot path-ahead guard; h<=l0/2 enforced; no future path seeded."
       }
     },
     "u2_advance_mm": 0.0125,
@@ -217,8 +217,9 @@
     "hotspot_damage_threshold": 0.3,
     "hotspot_min_nodes": 1,
     "tip_margin_l0": 2.0,
+    "ahead_h_guard_l0": 4.0,
     "max_coverage_halvings": 8,
-    "notes": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), or (c) crack tip comes within 2*l0 of coarse/refined element boundary. Does not weaken force/healing gates."
+    "notes": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), (c) crack tip comes within 2*l0 of coarse/refined element boundary, or (d) an element within 4*l0 ahead of the tip has h>l0/2. Does not weaken force/healing gates."
   },
-  "note": "25 Dec 2026 Case3 peak diagnostic Variant B: fresh from initial coarse/disc mesh (R=6*l0=1.71 mm at notch tip 10,70); same geometry/holes/BC/material/UEL/refinement h<=l0/2; nominal remesh interval 2x current 0.00625=0.0125 mm; Step-2 max prescribed increment 0.0125/8=0.0015625 mm enforced generically from actual cosine amplitude; early_intervention and late_stage advance overrides disabled (only coverage-guard halving changes interval); post-cycle coverage guard enabled; stop at RF2<=80% peak or u2>=0.090 mm; snap_exception/documented_snap_accept, hold gate 5%, healing 0, severance 5% unchanged; no hard-coded crack path; mediumq 64GB/36h."
+  "note": "25 Dec 2026 Case3 peak diagnostic Variant B: fresh from initial coarse/disc mesh (R=6*l0=1.71 mm at notch tip 10,70); same generic disc radius R=6*l0 applied consistently to initial notch-tip donor disc and subsequent damage-triggered tip/hotspot discs; same geometry/holes/BC/material/UEL/refinement h<=l0/2; nominal remesh interval 2x current 0.00625=0.0125 mm; Step-2 max prescribed increment 0.0125/8=0.0015625 mm enforced generically from actual cosine amplitude; early_intervention and late_stage advance overrides disabled (only coverage-guard halving changes interval); post-cycle coverage guard enabled; stop at RF2<=80% peak or u2>=0.090 mm; snap_exception/documented_snap_accept, hold gate 5%, healing 0, severance 5% unchanged; no hard-coded crack path; mediumq 64GB/36h."
 }

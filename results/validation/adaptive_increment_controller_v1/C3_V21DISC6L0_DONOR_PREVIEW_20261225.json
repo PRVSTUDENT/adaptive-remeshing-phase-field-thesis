@@ -3,13 +3,18 @@
   "date": "2026-12-25",
   "status": "AWAITING_AUTHOR_VISUAL_APPROVAL_BEFORE_VARIANT_B_SUBMISSION",
   "case_id": "case3",
-  "variant": "B_fewer_transfers_larger_disc_R6l0",
+  "variant": "B_fewer_transfers_disc6l0",
   "disc_radius_l0": 6.0,
   "disc_radius_mm": 1.71,
   "disc_center_xy_mm": [
     10.0,
     70.0
   ],
+  "disc_radius_policy": "R=6*l0 applied consistently to the initial notch-tip donor disc and subsequent damage-triggered tip/hotspot discs via config cycle.refinement.multi_hotspot.disc_radius_l0_mult=6.0",
+  "subsequent_damage_triggered_disc_radius_l0": 6.0,
+  "subsequent_damage_triggered_disc_radius_mm": 1.71,
+  "config_variant_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v16.json",
+  "config_variant_sha256": "8381F48A2F65D8BD27AFC6F29936C022FE69AD1AD1EAAC5059425581C0EB9032",
   "h_allowed_over_l0": 0.5,
   "holes_annuli": "same three holes, no annulus refinement (same as current Case3 disc framework)",
   "base_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/solve/PK_C3_C00_EXP5R2_DONOR_V1.inp",
@@ -101,8 +106,8 @@
     "load_target_mm": "base_template"
   },
   "preview_mesh_only_png": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_mesh_only.png",
-  "preview_mesh_only_sha256": "F8827F655EE04606F2A93B2EAC6D9A34A91C3C0BC514D923E5308C2A2D6028A4",
+  "preview_mesh_only_sha256": "48ABACBF13C789A9116E8C5729BBFABE83ABF413C3DC3C6F88D024254FD04C7C",
   "preview_damage_only_png": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_damage_only.png",
-  "preview_damage_only_sha256": "A4A3D1122CE71D7E07E9FC1A4CCA69BCDCB115F466455F481F597C3EC449C183",
-  "notes": "Variant B initial donor built with same generic step-0 disc builder as R=4*l0 donor; only initial disc radius changed from R=4*l0=1.14 mm to R=6*l0=1.71 mm at (10,70 mm). Damage-only preview is virgin step-0 d=0 with inferno d=0-1 and required colorbar label. Do not submit Variant B until author approves these previews."
+  "preview_damage_only_sha256": "61BFA3C036B3B10745372C83E2B7F3B18ECF494D409701C1B4CDA2A82DD16AF6",
+  "notes": "Variant B initial donor built with same generic step-0 disc builder as R=4*l0 donor; only disc-radius parameter changed from R=4*l0=1.14 mm to R=6*l0=1.71 mm at (10,70 mm), applied consistently to the initial notch-tip disc and subsequent damage-triggered tip/hotspot discs (case3_v16 cycle.refinement.multi_hotspot.disc_radius_l0_mult=6.0). Geometry, BC, material, UEL, refinement h<=l0/2, remesh interval, Step-2 increment limit, hold/healing/severance/snap policies unchanged. Current validated driver requires generic coverage_guard.ahead_h_guard_l0 (>0); case3_v16 sets 4.0 (4*l0-ahead coarse check) because Variant A job snapshot predated that field; all previously present coverage_guard thresholds are unchanged. Damage-only preview is virgin step-0 d=0 with inferno d=0-1 and colorbar label 'Phase-field damage, d'. Do not submit Variant B until author approves these previews."
 }

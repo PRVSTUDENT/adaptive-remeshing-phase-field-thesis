@@ -12,6 +12,7 @@ Variant B package is built but not submitted until author visual approval of don
 """
 from __future__ import annotations
 
+import argparse
 import copy
 import hashlib
 import json
@@ -73,8 +74,9 @@ VARIANTS = [
         "campaign_id": "AUTODRV_V1_CASE3_V21DISC6L0_PEAKB",
         "operation_id": "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V21DISC6L0_PEAKB",
         "purpose": (
-            "C3 peak diagnostic Variant B (fewer transfers, larger initial disc R=6*l0): identical to Variant A except "
-            "initial disc R=6*l0; fresh from initial coarse/disc6l0 donor; nominal remesh interval 0.0125 mm; Step-2 max "
+            "C3 peak diagnostic Variant B (fewer transfers, larger disc R=6*l0): identical to Variant A except the generic "
+            "disc-radius parameter is R=6*l0 consistently for the initial notch-tip donor disc and subsequent damage-triggered "
+            "tip/hotspot discs; fresh from initial coarse/disc6l0 donor; nominal remesh interval 0.0125 mm; Step-2 max "
             "increment 0.0015625 mm; generic post-cycle coverage guard; stop RF2<=80% peak or u2>=0.090 mm; gates/snap "
             "policy/physics unchanged; mediumq 64GB/36h. NOT SUBMITTED until author visual approval of donor previews."
         ),
@@ -114,6 +116,15 @@ def prepare_config(v: dict) -> Path:
         "u2_limit_mm": 0.090,
         "notes": "Stop the peak diagnostic after RF2 falls to <=80% of accepted peak or u2 reaches 0.090 mm, whichever first; terminal checkpoint preserved for continuation of the better variant.",
     }
+    # Apply the same generic disc-radius parameter consistently to subsequent
+    # damage-triggered tip/hotspot discs (Variant A R=4*l0, Variant B R=6*l0).
+    mh = (cyc.get("refinement") or {}).get("multi_hotspot") or {}
+    mh["disc_radius_l0_mult"] = rl0
+    mh["notes"] = (
+        f"Detect separated d>=0.30 hotspots connected on the donor mesh; each hotspot node defines a {rl0:g}*l0 "
+        "refinement disc with 2*l0 guard margin and per-hotspot path-ahead guard; h<=l0/2 enforced; no future path seeded."
+    )
+    cyc.setdefault("refinement", {})["multi_hotspot"] = mh
     cfg["coverage_guard"] = {
         "enabled": True,
         "damage_threshold": 0.15,
@@ -121,11 +132,13 @@ def prepare_config(v: dict) -> Path:
         "hotspot_damage_threshold": 0.30,
         "hotspot_min_nodes": 1,
         "tip_margin_l0": 2.0,
+        "ahead_h_guard_l0": 4.0,
         "max_coverage_halvings": 8,
-        "notes": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), or (c) crack tip comes within 2*l0 of coarse/refined element boundary. Does not weaken force/healing gates.",
+        "notes": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), (c) crack tip comes within 2*l0 of coarse/refined element boundary, or (d) an element within 4*l0 ahead of the tip has h>l0/2. Does not weaken force/healing gates.",
     }
     cfg["note"] = (
         f"25 Dec 2026 Case3 peak diagnostic Variant {variant}: fresh from initial coarse/disc mesh (R={rl0:g}*l0={rl0*0.285:g} mm at notch tip 10,70); "
+        f"same generic disc radius R={rl0:g}*l0 applied consistently to initial notch-tip donor disc and subsequent damage-triggered tip/hotspot discs; "
         "same geometry/holes/BC/material/UEL/refinement h<=l0/2; nominal remesh interval 2x current 0.00625=0.0125 mm; "
         "Step-2 max prescribed increment 0.0125/8=0.0015625 mm enforced generically from actual cosine amplitude; "
         "early_intervention and late_stage advance overrides disabled (only coverage-guard halving changes interval); "
@@ -138,8 +151,14 @@ def prepare_config(v: dict) -> Path:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--variants", default="A,B", help="Comma-separated variant labels to rebuild (default A,B)")
+    args = ap.parse_args()
+    wanted = {s.strip().upper() for s in args.variants.split(",") if s.strip()}
     results = []
     for v in VARIANTS:
+        if v["variant"].upper() not in wanted:
+            continue
         cp = prepare_config(v)
         cfg = core.load_case_config(path=cp)
         assert cfg["coarse_donor"]["deck_rel"] == v["donor_deck"]
@@ -184,6 +203,12 @@ def main() -> None:
         })
         results.append(built)
     out = HERE / "C3_PEAK_DIAGNOSTICS_PACKAGE_BUILD_20261225.json"
+    if out.exists() and wanted != {"A", "B"}:
+        old = json.loads(out.read_text(encoding="utf-8"))
+        by = {x.get("variant"): x for x in old.get("variants", []) if x.get("variant")}
+        for x in results:
+            by[x.get("variant")] = x
+        results = [by[k] for k in sorted(by)]
     out.write_text(json.dumps({"schema": "C3_PEAK_DIAG_BUILD_V1", "variants": results}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({"variants": results}, indent=2, sort_keys=True))
 

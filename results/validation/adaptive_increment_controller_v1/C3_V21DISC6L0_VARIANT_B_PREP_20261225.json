@@ -1,0 +1,155 @@
+{
+  "schema": "C3_V21DISC6L0_VARIANT_B_PREP_V1",
+  "date": "2026-12-25",
+  "status": "PREPARED_AWAITING_AUTHOR_VISUAL_APPROVAL_NOT_SUBMITTED",
+  "variant": "B_fewer_transfers_disc6l0",
+  "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v16.json",
+  "config_sha256": "8381F48A2F65D8BD27AFC6F29936C022FE69AD1AD1EAAC5059425581C0EB9032",
+  "variant_a_config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v15.json",
+  "variant_a_config_sha256": "FA5D9D194A0FAC142F96A167F2540A951DF39FCF9DD5DEE18283802A8681A33A",
+  "config_diff_vs_variant_a": [
+    {
+      "key": "coarse_donor.deck_rel",
+      "variant_a": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc4l0_donor_v21/PK_C3_DISC4L0_D0.inp",
+      "variant_b": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp"
+    },
+    {
+      "key": "coverage_guard.ahead_h_guard_l0",
+      "variant_a": null,
+      "variant_b": 4.0
+    },
+    {
+      "key": "coverage_guard.notes",
+      "variant_a": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), or (c) crack tip comes within 2*l0 of coarse/refined element boundary. Does not weaken force/healing gates.",
+      "variant_b": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), (c) crack tip comes within 2*l0 of coarse/refined element boundary, or (d) an element within 4*l0 ahead of the tip has h>l0/2. Does not weaken force/healing gates."
+    },
+    {
+      "key": "cycle.refinement.multi_hotspot.disc_radius_l0_mult",
+      "variant_a": 4.0,
+      "variant_b": 6.0
+    },
+    {
+      "key": "cycle.refinement.multi_hotspot.notes",
+      "variant_a": "Detect separated d>=0.30 hotspots connected on the donor mesh (cycle15 hole audit: central-hole N/tip-ahead coarse damage path); each hotspot node defines a 4*l0 refinement disc with 2*l0 guard margin and per-hotspot path-ahead guard; h<=l0/2 enforced; no future path seeded.",
+      "variant_b": "Detect separated d>=0.30 hotspots connected on the donor mesh; each hotspot node defines a 6*l0 refinement disc with 2*l0 guard margin and per-hotspot path-ahead guard; h<=l0/2 enforced; no future path seeded."
+    },
+    {
+      "key": "note",
+      "variant_a": "25 Dec 2026 Case3 peak diagnostic Variant A: fresh from initial coarse/disc mesh (R=4*l0=1.14 mm at notch tip 10,70); same geometry/holes/BC/material/UEL/refinement h<=l0/2; nominal remesh interval 2x current 0.00625=0.0125 mm; Step-2 max prescribed increment 0.0125/8=0.0015625 mm enforced generically from actual cosine amplitude; early_intervention and late_stage advance overrides disabled (only coverage-guard halving changes interval); post-cycle coverage guard enabled; stop at RF2<=80% peak or u2>=0.090 mm; snap_exception/documented_snap_accept, hold gate 5%, healing 0, severance 5% unchanged; no hard-coded crack path; mediumq 64GB/36h.",
+      "variant_b": "25 Dec 2026 Case3 peak diagnostic Variant B: fresh from initial coarse/disc mesh (R=6*l0=1.71 mm at notch tip 10,70); same generic disc radius R=6*l0 applied consistently to initial notch-tip donor disc and subsequent damage-triggered tip/hotspot discs; same geometry/holes/BC/material/UEL/refinement h<=l0/2; nominal remesh interval 2x current 0.00625=0.0125 mm; Step-2 max prescribed increment 0.0125/8=0.0015625 mm enforced generically from actual cosine amplitude; early_intervention and late_stage advance overrides disabled (only coverage-guard halving changes interval); post-cycle coverage guard enabled; stop at RF2<=80% peak or u2>=0.090 mm; snap_exception/documented_snap_accept, hold gate 5%, healing 0, severance 5% unchanged; no hard-coded crack path; mediumq 64GB/36h."
+    },
+    {
+      "key": "title",
+      "variant_a": "C3 V21DISC4L0 PEAKA diagnostic: nominal 0.0125mm remesh, Step-2 max 0.0015625mm, coverage guard",
+      "variant_b": "C3 V21DISC6L0 PEAKB diagnostic: nominal 0.0125mm remesh, Step-2 max 0.0015625mm, coverage guard"
+    },
+    {
+      "key": "variant",
+      "variant_a": "A_fewer_transfers_disc4l0",
+      "variant_b": "B_fewer_transfers_disc6l0"
+    }
+  ],
+  "functional_config_changes": [
+    {
+      "key": "coarse_donor.deck_rel",
+      "variant_a": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc4l0_donor_v21/PK_C3_DISC4L0_D0.inp",
+      "variant_b": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp",
+      "meaning": "initial donor mesh R=4*l0 -> R=6*l0"
+    },
+    {
+      "key": "cycle.refinement.multi_hotspot.disc_radius_l0_mult",
+      "variant_a": 4.0,
+      "variant_b": 6.0,
+      "meaning": "subsequent damage-triggered tip/hotspot discs R=4*l0 -> R=6*l0"
+    },
+    {
+      "key": "coverage_guard.ahead_h_guard_l0",
+      "variant_a": null,
+      "variant_b": 4.0,
+      "meaning": "current validated driver requires explicit >0 field; sets generic 4*l0-ahead h>l0/2 guard; Variant A job snapshot predated this field; all prior coverage_guard thresholds unchanged"
+    }
+  ],
+  "documentation_only_changes": [
+    {
+      "key": "coverage_guard.notes",
+      "variant_a": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), or (c) crack tip comes within 2*l0 of coarse/refined element boundary. Does not weaken force/healing gates.",
+      "variant_b": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), (c) crack tip comes within 2*l0 of coarse/refined element boundary, or (d) an element within 4*l0 ahead of the tip has h>l0/2. Does not weaken force/healing gates."
+    },
+    {
+      "key": "cycle.refinement.multi_hotspot.notes",
+      "variant_a": "Detect separated d>=0.30 hotspots connected on the donor mesh (cycle15 hole audit: central-hole N/tip-ahead coarse damage path); each hotspot node defines a 4*l0 refinement disc with 2*l0 guard margin and per-hotspot path-ahead guard; h<=l0/2 enforced; no future path seeded.",
+      "variant_b": "Detect separated d>=0.30 hotspots connected on the donor mesh; each hotspot node defines a 6*l0 refinement disc with 2*l0 guard margin and per-hotspot path-ahead guard; h<=l0/2 enforced; no future path seeded."
+    },
+    {
+      "key": "note",
+      "variant_a": "25 Dec 2026 Case3 peak diagnostic Variant A: fresh from initial coarse/disc mesh (R=4*l0=1.14 mm at notch tip 10,70); same geometry/holes/BC/material/UEL/refinement h<=l0/2; nominal remesh interval 2x current 0.00625=0.0125 mm; Step-2 max prescribed increment 0.0125/8=0.0015625 mm enforced generically from actual cosine amplitude; early_intervention and late_stage advance overrides disabled (only coverage-guard halving changes interval); post-cycle coverage guard enabled; stop at RF2<=80% peak or u2>=0.090 mm; snap_exception/documented_snap_accept, hold gate 5%, healing 0, severance 5% unchanged; no hard-coded crack path; mediumq 64GB/36h.",
+      "variant_b": "25 Dec 2026 Case3 peak diagnostic Variant B: fresh from initial coarse/disc mesh (R=6*l0=1.71 mm at notch tip 10,70); same generic disc radius R=6*l0 applied consistently to initial notch-tip donor disc and subsequent damage-triggered tip/hotspot discs; same geometry/holes/BC/material/UEL/refinement h<=l0/2; nominal remesh interval 2x current 0.00625=0.0125 mm; Step-2 max prescribed increment 0.0125/8=0.0015625 mm enforced generically from actual cosine amplitude; early_intervention and late_stage advance overrides disabled (only coverage-guard halving changes interval); post-cycle coverage guard enabled; stop at RF2<=80% peak or u2>=0.090 mm; snap_exception/documented_snap_accept, hold gate 5%, healing 0, severance 5% unchanged; no hard-coded crack path; mediumq 64GB/36h."
+    },
+    {
+      "key": "title",
+      "variant_a": "C3 V21DISC4L0 PEAKA diagnostic: nominal 0.0125mm remesh, Step-2 max 0.0015625mm, coverage guard",
+      "variant_b": "C3 V21DISC6L0 PEAKB diagnostic: nominal 0.0125mm remesh, Step-2 max 0.0015625mm, coverage guard"
+    },
+    {
+      "key": "variant",
+      "variant_a": "A_fewer_transfers_disc4l0",
+      "variant_b": "B_fewer_transfers_disc6l0"
+    }
+  ],
+  "verified_unchanged": [
+    "geometry",
+    "material",
+    "solver",
+    "UEL",
+    "donor_h_guard",
+    "path_ahead_guard",
+    "cycle.u2_advance_mm=0.0125",
+    "cycle.step2_max_u2_increment_mm=0.0015625",
+    "cycle.hold_gate_pct=5.0",
+    "cycle.severance.rf2_fraction_of_peak=0.05",
+    "cycle.snap_exception",
+    "cycle.refinement.red_green.allowed_max_level",
+    "cycle.refinement.red_green.max_refinement_iterations",
+    "coverage_guard.damage_threshold=0.15",
+    "coverage_guard.hotspot_damage_threshold=0.30",
+    "coverage_guard.tip_margin_l0=2.0",
+    "coverage_guard.max_coverage_halvings=8",
+    "coverage_guard.refined_h_over_l0=0.5"
+  ],
+  "donor": {
+    "deck_path": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp",
+    "deck_sha256": "A66001D6927BFD542E738CB667EA101DD02654F76F553562E6F0D9584E11B0A1",
+    "element_count": 6954,
+    "nodes": 6801,
+    "q4": 6212,
+    "t3": 742,
+    "disc_elements": 2119,
+    "disc_radius_l0": 6.0,
+    "disc_radius_mm": 1.71,
+    "disc_center_xy_mm": [
+      10.0,
+      70.0
+    ],
+    "h_le_l0_half_inside_disc_all": true,
+    "max_h_over_l0_sqrt_area": 0.44099,
+    "max_h_over_l0_max_edge": 0.498948,
+    "holes_untouched": true,
+    "preview_mesh_only_png": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_mesh_only.png",
+    "preview_mesh_only_sha256": "48ABACBF13C789A9116E8C5729BBFABE83ABF413C3DC3C6F88D024254FD04C7C",
+    "preview_damage_only_png": "results/validation/adaptive_increment_controller_v1/disc_donor_approval_20261222/C3_DISC6L0_preview_damage_only.png",
+    "preview_damage_only_sha256": "61BFA3C036B3B10745372C83E2B7F3B18ECF494D409701C1B4CDA2A82DD16AF6"
+  },
+  "local_package_prepared_not_submitted": {
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_MQ64",
+    "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq",
+    "packaged_manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_mediumq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_MQ64_MANIFEST.json",
+    "packaged_manifest_sha256": "6CFA203A0F28427AEA6153FFCCDE1A6A85A94C93D96CA219C897930B900AA541",
+    "bundle_name": "AUTODRV_C3_BUNDLE.tar.gz",
+    "bundle_sha256": "68789FB42EEE741952F0596494D4CAC2F62BCB59492E22BE112BC28374492A65",
+    "pbs_name": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_MQ64.pbs",
+    "config_sha256": "8381F48A2F65D8BD27AFC6F29936C022FE69AD1AD1EAAC5059425581C0EB9032",
+    "donor_sha256": "A66001D6927BFD542E738CB667EA101DD02654F76F553562E6F0D9584E11B0A1",
+    "purpose": "local package rebuilt with R=6*l0 initial donor and R=6*l0 multi_hotspot disc radius; NOT submitted"
+  },
+  "pbs_action": "none; Variant B not submitted; awaiting author visual approval of donor previews"
+}
