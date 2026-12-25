@@ -1,0 +1,1935 @@
+{
+  "schema": "PROFESSOR_READY_ADAPTIVE_REMESHING_VIDEOS_V1",
+  "date": "2026-12-25",
+  "model_used": "Command Code coordinator; Matplotlib/Pillow/ffmpeg authentic frame rendering.",
+  "style": {
+    "canvas": "1920x1080 white background; identical fonts, margins, column widths everywhere",
+    "titles": [
+      "Reaction force-displacement",
+      "Adaptive mesh",
+      "Phase-field damage"
+    ],
+    "rf_curve": "authentic donor increments + accepted steps + recorded Step-1 hold-end drops; no smoothing; fixed axes per case",
+    "mesh": "line colour #2b2b2b, linewidth 0.2",
+    "damage": "cmap inferno, fixed range 0 to 1, ticks 0.0,0.2,0.4,0.6,0.8,1.0, label 'Phase-field damage, d'",
+    "timing": "2 fps; 3.0s geometry, 2.5s initial coarse mesh, 0.5s per accepted remeshing step, 3.0s final frame"
+  },
+  "cases": {
+    "case1": {
+      "case_id": "case1",
+      "case_number": 1,
+      "title": "Case 1 \u2014 Plate with a crack",
+      "mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case1_case1_adaptive_remeshing.mp4",
+      "mp4_bytes": 842883,
+      "mp4_sha256": "567951FC6E1B6DB0373B14D9E2117AA59711363009F0DB2A3ED367728BAA1C41",
+      "resolution": "1920x1080",
+      "fps": 2,
+      "frame_count": 57,
+      "duration_sec": 28.5,
+      "ffprobe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "2/1",
+        "duration": "28.500000",
+        "nb_read_frames": "57"
+      },
+      "timing_rule": "2 fps: geometry 3.0 s (6 frames), initial coarse mesh 2.5 s (5 frames), each accepted remeshing step 0.5 s (1 frame), final completed view 3.0 s (6 frames).",
+      "accepted_steps": 40,
+      "accepted_cycles": [
+        1,
+        40
+      ],
+      "peak_rf2_kN": 0.75308335,
+      "peak_u2_mm": 0.00585,
+      "terminal_rf2_kN": 0.0019199938,
+      "terminal_pct_of_peak": 0.255,
+      "terminal_u2_mm": 0.00835,
+      "complete_fracture": true,
+      "complete_fracture_first_cycle": 21,
+      "element_count_range": [
+        4040,
+        16357
+      ],
+      "final_element_count": 16357,
+      "donor_mesh_elements": 3718,
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_disc4l0_donor_v21/PK_C1_DISC4L0_D0.inp",
+      "donor_deck_sha256": "8DB817EE320BFA9B99A4F969007A628BBD2F7F9FAC6F1CE1FBCBA25B34C8B551",
+      "config_source": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/config_snapshot.json",
+      "config_source_sha256": "67728C135941E0084E612CEB1F2117E0E2640466B793DDDF12A30FC9CD55792B",
+      "donor_curve_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C1_COARSE_DONOR_RF_u_FROM_ZERO_20261225.csv",
+          "sha256": "B530F8F9777A61010CA6F068D347CA5966A51CE773408291C45A4F17866F7BA9",
+          "cutoff_inc": 99
+        }
+      ],
+      "accepted_rows_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C1_V21DISC4L0_TAIL_RF_u_20261224.csv",
+          "sha256": "CB6A6907B18585AFB940B625F564D524FBC8A88354BF02C1619ACA8D3F279159"
+        }
+      ],
+      "missing_frames": [],
+      "snapshots": [
+        {
+          "cycle": 1,
+          "attempt_id": "cycle01_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle01_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "BD0CA79E29B1CC4B44F53F4983F6B1384775B02659E094543F03D55A33B7E05E",
+          "u2_end_mm": 0.005025,
+          "rf2_end_kN": 0.66565663,
+          "elems": 4040
+        },
+        {
+          "cycle": 2,
+          "attempt_id": "cycle02_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle02_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "74AB00A2032A9BFD58852FEB7A2A687032EF1EC6B98A4A4FC6E002571A33B6D5",
+          "u2_end_mm": 0.0051,
+          "rf2_end_kN": 0.67462941,
+          "elems": 4125
+        },
+        {
+          "cycle": 3,
+          "attempt_id": "cycle03_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle03_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "090C0D2981D8C4AB4807BDC809505144DF836EF69AB443233312BCD08A52B7AB",
+          "u2_end_mm": 0.005175,
+          "rf2_end_kN": 0.68355009,
+          "elems": 4131
+        },
+        {
+          "cycle": 4,
+          "attempt_id": "cycle04_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle04_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "043435487FE60BC4E4A4B1174FF53E59CF015E1C961BC51293A3D3F0950000C6",
+          "u2_end_mm": 0.00525,
+          "rf2_end_kN": 0.69240041,
+          "elems": 4137
+        },
+        {
+          "cycle": 5,
+          "attempt_id": "cycle05_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle05_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "1BC701E08819C800E5162764282902296EBDABC4463ECEBE75ADE4259A7C368A",
+          "u2_end_mm": 0.005325,
+          "rf2_end_kN": 0.70117839,
+          "elems": 4144
+        },
+        {
+          "cycle": 6,
+          "attempt_id": "cycle06_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle06_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "0A9E230D0651276314ADAB279A89B3442F419D5D9D27243AD6CE070825F6D980",
+          "u2_end_mm": 0.0054,
+          "rf2_end_kN": 0.70987388,
+          "elems": 4164
+        },
+        {
+          "cycle": 7,
+          "attempt_id": "cycle07_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle07_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "7AA7E954D79C3614610B62C478A7C26AFADFE751522CF6D36FDBB24306A5D3CC",
+          "u2_end_mm": 0.005475,
+          "rf2_end_kN": 0.71847313,
+          "elems": 4177
+        },
+        {
+          "cycle": 8,
+          "attempt_id": "cycle08_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle08_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "3015081DDBD91467E6656D5A8C99659B53F0C171EE2E3BB73D913BDE11B093BC",
+          "u2_end_mm": 0.00555,
+          "rf2_end_kN": 0.72695786,
+          "elems": 4183
+        },
+        {
+          "cycle": 9,
+          "attempt_id": "cycle09_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle09_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "B5405B622CDEACEE24F3E3A8171B1344DA7EC5462679EC989F44D54E30381B8E",
+          "u2_end_mm": 0.005625,
+          "rf2_end_kN": 0.73527969,
+          "elems": 4193
+        },
+        {
+          "cycle": 10,
+          "attempt_id": "cycle10_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle10_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "34C0DD79FB44A3C3E0CF3B15CA084D4892EAAB7213D98985CAD3F062AC9B025D",
+          "u2_end_mm": 0.0057,
+          "rf2_end_kN": 0.74335504,
+          "elems": 4203
+        },
+        {
+          "cycle": 11,
+          "attempt_id": "cycle11_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle11_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "5A22F83E371C78F8B075C7F2FDE824EDCD449F18D350953A813AB880C989C7AC",
+          "u2_end_mm": 0.005775,
+          "rf2_end_kN": 0.75084616,
+          "elems": 4263
+        },
+        {
+          "cycle": 12,
+          "attempt_id": "cycle12_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle12_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "C5AD4338E94975D7DEF1C43E08307392E9D64E89809DC1BD3C122117D7AFEA22",
+          "u2_end_mm": 0.00585,
+          "rf2_end_kN": 0.75308335,
+          "elems": 4307
+        },
+        {
+          "cycle": 13,
+          "attempt_id": "cycle13_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle13_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "6CF324279BC691330B33F92739EB26A529EF71E0A2473DB0D892B4F080566628",
+          "u2_end_mm": 0.005925,
+          "rf2_end_kN": 0.70895998,
+          "elems": 4449
+        },
+        {
+          "cycle": 14,
+          "attempt_id": "cycle14_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle14_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "0CF85BA825D0832DF60883065B8B00DFEE258982EDCA8C322804A60D3DA22B34",
+          "u2_end_mm": 0.006,
+          "rf2_end_kN": 0.65039181,
+          "elems": 5632
+        },
+        {
+          "cycle": 15,
+          "attempt_id": "cycle15_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle15_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "FC82E1381F8B196C36E03A9BE739E70CDB1D8D864394F8FA06B6BFC5563FBDD5",
+          "u2_end_mm": 0.006075,
+          "rf2_end_kN": 0.59738874,
+          "elems": 6550
+        },
+        {
+          "cycle": 16,
+          "attempt_id": "cycle16_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle16_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "40BD7BB20869ECF910016A4E934335CE846CE477F54A7DB56B041D1314F0F3E9",
+          "u2_end_mm": 0.00615,
+          "rf2_end_kN": 0.53594749,
+          "elems": 7625
+        },
+        {
+          "cycle": 17,
+          "attempt_id": "cycle17_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle17_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "E548CB2C1601EC9914A09C067153F4D8185900D92CF3165DD402DC296258D4AC",
+          "u2_end_mm": 0.006225,
+          "rf2_end_kN": 0.47149244,
+          "elems": 8843
+        },
+        {
+          "cycle": 18,
+          "attempt_id": "cycle18_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle18_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "5F0C8ADA2FEA549634FF458C76F6443755D1BC61439E50750A1D3CCE00352550",
+          "u2_end_mm": 0.0063,
+          "rf2_end_kN": 0.39509493,
+          "elems": 10213
+        },
+        {
+          "cycle": 19,
+          "attempt_id": "cycle19_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle19_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "D31C7FEBC16469F5B134DF444863E285CC1562153757FCCBF520AE8F583CA38D",
+          "u2_end_mm": 0.006375,
+          "rf2_end_kN": 0.3218944,
+          "elems": 11135
+        },
+        {
+          "cycle": 20,
+          "attempt_id": "cycle20_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle20_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "3A849D2CA198DDE847479F658CDA668765FC50C0069293469D01807AE2E9289F",
+          "u2_end_mm": 0.0064125,
+          "rf2_end_kN": 0.21800167,
+          "elems": 12986
+        },
+        {
+          "cycle": 21,
+          "attempt_id": "cycle21_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0/attempts/cycle21_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "85DFAD1CDE15C2E0354A498E742FEA96073527E13104CFFE49ED9F96F6EE8A6C",
+          "u2_end_mm": 0.00645,
+          "rf2_end_kN": 0.0038705299,
+          "elems": 15051
+        },
+        {
+          "cycle": 22,
+          "attempt_id": "cycle22_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle22_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "9BE4EC86B8107B500081A8FF97C0B830C2DA7D5D9F62C24E32814B2D562FB6D2",
+          "u2_end_mm": 0.00655,
+          "rf2_end_kN": 0.0033560009,
+          "elems": 16114
+        },
+        {
+          "cycle": 23,
+          "attempt_id": "cycle23_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle23_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "7EC3BFD7D7FDE9EDBFABD4878A853D34A0A524AA48322A3880E30DC43188A8FC",
+          "u2_end_mm": 0.00665,
+          "rf2_end_kN": 0.0031875933,
+          "elems": 16351
+        },
+        {
+          "cycle": 24,
+          "attempt_id": "cycle24_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle24_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "B99F5B020E785CE9CF6F23F76A67B48F66CD4F99C4EF1C81BC1E84D136CE9B3C",
+          "u2_end_mm": 0.00675,
+          "rf2_end_kN": 0.0030970679,
+          "elems": 16357
+        },
+        {
+          "cycle": 25,
+          "attempt_id": "cycle25_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle25_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "DB2A7639730846623CA04FA65FDDB935CB11236840FA2A880BED108A0C939EA1",
+          "u2_end_mm": 0.00685,
+          "rf2_end_kN": 0.0030073592,
+          "elems": 16357
+        },
+        {
+          "cycle": 26,
+          "attempt_id": "cycle26_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle26_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "3E877823BB68D84C44ED320EAAEECCB1A4DCA108BD2616A9DFEC5B6BC933BF16",
+          "u2_end_mm": 0.00695,
+          "rf2_end_kN": 0.0029203939,
+          "elems": 16357
+        },
+        {
+          "cycle": 27,
+          "attempt_id": "cycle27_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle27_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "A8612DA431E01D42A2A6022B7613EE7C7457AF7F6AFCEACAC1089EED7523A860",
+          "u2_end_mm": 0.00705,
+          "rf2_end_kN": 0.0028365764,
+          "elems": 16357
+        },
+        {
+          "cycle": 28,
+          "attempt_id": "cycle28_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle28_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "2A7CC3E7E6784FFCBC2BA5934C27531EC7614006F219B28C7E8A3EFF925B2330",
+          "u2_end_mm": 0.00715,
+          "rf2_end_kN": 0.0027558841,
+          "elems": 16357
+        },
+        {
+          "cycle": 29,
+          "attempt_id": "cycle29_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle29_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "E0E42D1AD858B72A69E345594B54A29E1447198884409B7BC12BDE273E321735",
+          "u2_end_mm": 0.00725,
+          "rf2_end_kN": 0.0026781415,
+          "elems": 16357
+        },
+        {
+          "cycle": 30,
+          "attempt_id": "cycle30_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle30_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "28E35A1C08C024EB4BFAFAA299E4D3B72D1915417C328075A673058BC11AECE4",
+          "u2_end_mm": 0.00735,
+          "rf2_end_kN": 0.0026029552,
+          "elems": 16357
+        },
+        {
+          "cycle": 31,
+          "attempt_id": "cycle31_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle31_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "EA18E24C8044D28171B8701E2B846944D2D3F280610C1EFA03728CFB27E41CD4",
+          "u2_end_mm": 0.00745,
+          "rf2_end_kN": 0.0025299761,
+          "elems": 16357
+        },
+        {
+          "cycle": 32,
+          "attempt_id": "cycle32_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle32_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "263AD78ECFA52FC731CD71EECB19EF5AF2D0E50842465E9E1A0A05D825B117AA",
+          "u2_end_mm": 0.00755,
+          "rf2_end_kN": 0.0024134115,
+          "elems": 16357
+        },
+        {
+          "cycle": 33,
+          "attempt_id": "cycle33_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle33_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "52C6D9832D9B6488D26F09C79AEB12C4F1193F18C14EC04B41A386C80157AC89",
+          "u2_end_mm": 0.00765,
+          "rf2_end_kN": 0.0023433455,
+          "elems": 16357
+        },
+        {
+          "cycle": 34,
+          "attempt_id": "cycle34_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle34_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "73505101BE9F2264D3C21E38B05050503092B5C833145062E4DA392B62E639B9",
+          "u2_end_mm": 0.00775,
+          "rf2_end_kN": 0.0022759801,
+          "elems": 16357
+        },
+        {
+          "cycle": 35,
+          "attempt_id": "cycle35_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle35_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "805FBD6EB2C4C3407FAEF820B1E0C0AA09E47938EDC4654504834FC3C6C0AB33",
+          "u2_end_mm": 0.00785,
+          "rf2_end_kN": 0.0022108997,
+          "elems": 16357
+        },
+        {
+          "cycle": 36,
+          "attempt_id": "cycle36_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle36_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "4C4A5FE631046C5FD7CC8A3F31FC4062B60EB7FDA3F013AC72020B119B321038",
+          "u2_end_mm": 0.00795,
+          "rf2_end_kN": 0.0021482574,
+          "elems": 16357
+        },
+        {
+          "cycle": 37,
+          "attempt_id": "cycle37_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle37_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "C4E616583AAFD460E9A34CF3A17157FC62FD874C18E7DA6807778E21E22093D6",
+          "u2_end_mm": 0.00805,
+          "rf2_end_kN": 0.0020879523,
+          "elems": 16357
+        },
+        {
+          "cycle": 38,
+          "attempt_id": "cycle38_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle38_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "9F8BB08B235D617D7CB9420A49BC1FF00B26F97B5699B579626B844B2392D66F",
+          "u2_end_mm": 0.00815,
+          "rf2_end_kN": 0.0020298746,
+          "elems": 16357
+        },
+        {
+          "cycle": 39,
+          "attempt_id": "cycle39_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts_c22_39/cycle39_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "9DF2C7E8F835D39495EB42A5EC1FC0C48B582820A1DA48A01714A128ECD0D1EF",
+          "u2_end_mm": 0.00825,
+          "rf2_end_kN": 0.0019739201,
+          "elems": 16357
+        },
+        {
+          "cycle": 40,
+          "attempt_id": "cycle40_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_tail/attempts/cycle40_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "AE94D712450AAD269647273812A438C6B9AB9876DCA899D65877A9F3B2F27BA9",
+          "u2_end_mm": 0.00835,
+          "rf2_end_kN": 0.0019199938,
+          "elems": 16357
+        }
+      ],
+      "rf_u_polyline_points": 180,
+      "rf_u_starts_at_origin": true,
+      "hold_end_points_from_recorded_jump": true,
+      "representative_frames": {
+        "begin_geometry": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case1_begin_geometry.png",
+          "sha256": "BEEEA782B1E2291220F7DFD296FB64BCCE2F5D8C23F0B581F9A253BE7DFB1A56",
+          "frame_index_0based": 2,
+          "time_sec": 1.0
+        },
+        "begin_initial_mesh": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case1_begin_initial_mesh.png",
+          "sha256": "5449877BB118BFE08DB0D358DC8D177E52160E517D004511D212C715AFC45B45",
+          "frame_index_0based": 8,
+          "time_sec": 4.0
+        },
+        "middle": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case1_middle_step20.png",
+          "sha256": "A45FA3ACBF764D19E6256A4CC20D19174A0F03364ECFCD713F5D71B7A266ACE0",
+          "frame_index_0based": 30,
+          "time_sec": 15.0
+        },
+        "end_final": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case1_end_final.png",
+          "sha256": "2C64A45CBA456F01F3AB2400C15D2206DE49ED8796D82F6C8B9AAA3420E8C759",
+          "frame_index_0based": 53,
+          "time_sec": 26.5
+        }
+      },
+      "work_frames_geometry": "D:\\Master thesis\\autonomous-driver-v1\\results\\validation\\adaptive_increment_controller_v1\\_video_work\\frames_case1\\geometry.png",
+      "work_frames_initial_mesh": "D:\\Master thesis\\autonomous-driver-v1\\results\\validation\\adaptive_increment_controller_v1\\_video_work\\frames_case1\\initial_mesh.png"
+    },
+    "case2": {
+      "case_id": "case2",
+      "case_number": 2,
+      "title": "Case 2 \u2014 Plate with a crack and hole",
+      "mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case2_case2_adaptive_remeshing.mp4",
+      "mp4_bytes": 821255,
+      "mp4_sha256": "68CC29FDF8283B8D83CC3EE89B57A646A0A26D802F4E3EEA7DA7F476D66B0C52",
+      "resolution": "1920x1080",
+      "fps": 2,
+      "frame_count": 40,
+      "duration_sec": 20.0,
+      "ffprobe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "2/1",
+        "duration": "20.000000",
+        "nb_read_frames": "40"
+      },
+      "timing_rule": "2 fps: geometry 3.0 s (6 frames), initial coarse mesh 2.5 s (5 frames), each accepted remeshing step 0.5 s (1 frame), final completed view 3.0 s (6 frames).",
+      "accepted_steps": 23,
+      "accepted_cycles": [
+        1,
+        23
+      ],
+      "peak_rf2_kN": 0.54208164,
+      "peak_u2_mm": 0.00516514,
+      "terminal_rf2_kN": 0.00045687845,
+      "terminal_pct_of_peak": 0.0843,
+      "terminal_u2_mm": 0.00786514,
+      "complete_fracture": true,
+      "complete_fracture_first_cycle": 23,
+      "element_count_range": [
+        5613,
+        12848
+      ],
+      "final_element_count": 12848,
+      "donor_mesh_elements": 5468,
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_disc4l0_donor_v21/PK_C2_DISC4L0_D0.inp",
+      "donor_deck_sha256": "68798F0343B904B926F00D8D669A5B7367B1C1620DD8F956E9C3CDAC27F3F4EF",
+      "config_source": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v23.json",
+      "config_source_sha256": "66EAE1551CD0E413FAE08FC6C301E31A83DFB773812B98D78D9C6F3B1A42BA75",
+      "donor_curve_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C2_fresh_donor_coarse_odb_extract_20261223.json.gz",
+          "sha256": "8D011023EC86B1601D56EDA523B99DBEC6CAE8ED65E53AAA11990C3DB9EE8473",
+          "cutoff_inc": 311
+        }
+      ],
+      "accepted_rows_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_r14/full_history.json",
+          "sha256": "01F1F268BA8981EACEB3FF21BB58C11D31983CC3A638F4836498EB02B3AD05BE"
+        },
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C2_V21DISC4L0_R14_all_cycles_separate_frames_20261224.json",
+          "sha256": "5782D170A925B737759B1B103AF0722D60D1E6CDE806C5BBA1013C9629DF3EF7"
+        }
+      ],
+      "missing_frames": [],
+      "snapshots": [
+        {
+          "cycle": 1,
+          "attempt_id": "cycle01_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle01_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "473D38539DE7F83F7B07F22606F3DAF01621843192D7C1FD4032F20DBC5554BB",
+          "u2_end_mm": 0.00456514,
+          "rf2_end_kN": 0.49247004,
+          "elems": 5613
+        },
+        {
+          "cycle": 2,
+          "attempt_id": "cycle02_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle02_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "2290A06D04EDBCE09FDD8CDAF1A843C223F17793A0428ABE32BA8C9F6D6C4352",
+          "u2_end_mm": 0.00471514,
+          "rf2_end_kN": 0.50674182,
+          "elems": 5687
+        },
+        {
+          "cycle": 3,
+          "attempt_id": "cycle03_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle03_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "3FEB33C12A8156B7ED0302464650EA989109066B8C56B6B0AC2668A1E684AEBB",
+          "u2_end_mm": 0.00486514,
+          "rf2_end_kN": 0.52066536,
+          "elems": 5746
+        },
+        {
+          "cycle": 4,
+          "attempt_id": "cycle04_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle04_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "43CF3FADD62509827801486EF71871D22C56A754BAF755E013FDDA98D90BFAB9",
+          "u2_end_mm": 0.00501514,
+          "rf2_end_kN": 0.5340736,
+          "elems": 5762
+        },
+        {
+          "cycle": 5,
+          "attempt_id": "cycle05_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle05_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "297E0B3B79C5D4BC306ECA5214DE770E2D3592AE172A83B6F9E2F98A961E865E",
+          "u2_end_mm": 0.00516514,
+          "rf2_end_kN": 0.54208164,
+          "elems": 5780
+        },
+        {
+          "cycle": 6,
+          "attempt_id": "cycle06_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle06_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "47E5223B07478DFC05AB9C57C407383EC5E6F786356315600395DF9625423624",
+          "u2_end_mm": 0.00531514,
+          "rf2_end_kN": 0.51149049,
+          "elems": 5923
+        },
+        {
+          "cycle": 7,
+          "attempt_id": "cycle07_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle07_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "0B8D128B5C0731FA6594FB9A82A80319D8DD1B999C618D4E04B76E032EFCF71A",
+          "u2_end_mm": 0.00546514,
+          "rf2_end_kN": 0.48867342,
+          "elems": 6706
+        },
+        {
+          "cycle": 8,
+          "attempt_id": "cycle08_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle08_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "DC0CF2AE13C6F4A0B9D34409F5C97DB2F22156D6BE5D858E23D50DDDFAD473C4",
+          "u2_end_mm": 0.00561514,
+          "rf2_end_kN": 0.46475922,
+          "elems": 7314
+        },
+        {
+          "cycle": 9,
+          "attempt_id": "cycle09_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle09_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "51148EF8C63340DFA4BC77928C657031DA0FE58398E8C4B2E041B311832D57FE",
+          "u2_end_mm": 0.00576514,
+          "rf2_end_kN": 0.44229932,
+          "elems": 7759
+        },
+        {
+          "cycle": 10,
+          "attempt_id": "cycle10_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle10_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "38563474BD23806BB3285A6033C47D2CC53B84C634899427ED173D6EAA32A881",
+          "u2_end_mm": 0.00591514,
+          "rf2_end_kN": 0.40826017,
+          "elems": 7836
+        },
+        {
+          "cycle": 11,
+          "attempt_id": "cycle11_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle11_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "ED032AA19204C4C1BBD705ABEBED6FB954046436CDA5B5F7BBD08C56927F79A9",
+          "u2_end_mm": 0.00606514,
+          "rf2_end_kN": 0.41699929,
+          "elems": 7868
+        },
+        {
+          "cycle": 12,
+          "attempt_id": "cycle12_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle12_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "BE94DC4AB34653793F61253E83DD57592E131EA9987DC7FE725A3A76FB639C1B",
+          "u2_end_mm": 0.00621514,
+          "rf2_end_kN": 0.42565865,
+          "elems": 7868
+        },
+        {
+          "cycle": 13,
+          "attempt_id": "cycle13_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle13_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "E1847F1C3D9DE52D49F6AA882D68E264291D36E7CE678B424520CE7D960BC187",
+          "u2_end_mm": 0.00636514,
+          "rf2_end_kN": 0.43430626,
+          "elems": 7868
+        },
+        {
+          "cycle": 14,
+          "attempt_id": "cycle14_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle14_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "AB212888A82B447A409BEAD83325EFAF7D58454BF05CB776952BBECAA0834FAD",
+          "u2_end_mm": 0.00651514,
+          "rf2_end_kN": 0.4428147,
+          "elems": 7868
+        },
+        {
+          "cycle": 15,
+          "attempt_id": "cycle15_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle15_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "43804AA32152562BF3F85EE48262CB8CE534B4EB9FB563EDA790982A78C4408A",
+          "u2_end_mm": 0.00666514,
+          "rf2_end_kN": 0.45117694,
+          "elems": 7868
+        },
+        {
+          "cycle": 16,
+          "attempt_id": "cycle16_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle16_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "0B85BE40B91D3D575B004FAA13F49B7514DC1519EB41E4BC004CA762E84094F6",
+          "u2_end_mm": 0.00681514,
+          "rf2_end_kN": 0.45938206,
+          "elems": 7868
+        },
+        {
+          "cycle": 17,
+          "attempt_id": "cycle17_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle17_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "C7105F7D2DD6F999AEE6966F6D6F6EEA3AD7E158672DA62993937AB41787B4C2",
+          "u2_end_mm": 0.00696514,
+          "rf2_end_kN": 0.46688801,
+          "elems": 8318
+        },
+        {
+          "cycle": 18,
+          "attempt_id": "cycle18_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle18_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "5B4EE32BC2838E7F1625A47E83B8547719CBE0F380B2EACC1EC176A336AE1D09",
+          "u2_end_mm": 0.00711514,
+          "rf2_end_kN": 0.47474746,
+          "elems": 8614
+        },
+        {
+          "cycle": 19,
+          "attempt_id": "cycle19_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle19_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "DC2AE17DE8B32FDDA8E2A71527B2DC0DF9240EA76183598781B66090BDE07D1F",
+          "u2_end_mm": 0.00726514,
+          "rf2_end_kN": 0.48232061,
+          "elems": 8671
+        },
+        {
+          "cycle": 20,
+          "attempt_id": "cycle20_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle20_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "CF09748A578BEB4EC8CAE48FEE32075986776E5F4A8298D848CAEDE53B27E781",
+          "u2_end_mm": 0.00741514,
+          "rf2_end_kN": 0.48919734,
+          "elems": 8763
+        },
+        {
+          "cycle": 21,
+          "attempt_id": "cycle21_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_fresh/attempts/cycle21_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "CB0FFB67F13DC93AED79DA5227F06B37CB9FE26D24AB45DE897E50A735781FEC",
+          "u2_end_mm": 0.00756514,
+          "rf2_end_kN": 0.46958146,
+          "elems": 8856
+        },
+        {
+          "cycle": 22,
+          "attempt_id": "cycle22_att01_h1_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_r14/attempts/cycle22_att01_h1_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "43D314700AA2A32A6FCDE23BA506998E625857CFEAE3A4993826AEE0A94A9BC6",
+          "u2_end_mm": 0.00771514,
+          "rf2_end_kN": 0.29434945,
+          "elems": 9448
+        },
+        {
+          "cycle": 23,
+          "attempt_id": "cycle23_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case2_real_v21disc4l0_r14/attempts/cycle23_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "B75F48385B984DFB5CB2D0EEF6EDD9C6D2AE994BAA884684AD3FCB11A37A13F4",
+          "u2_end_mm": 0.00786514,
+          "rf2_end_kN": 0.00045687845,
+          "elems": 12848
+        }
+      ],
+      "rf_u_polyline_points": 358,
+      "rf_u_starts_at_origin": true,
+      "hold_end_points_from_recorded_jump": true,
+      "representative_frames": {
+        "begin_geometry": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case2_begin_geometry.png",
+          "sha256": "AD4E144844C2054766F57CCAB912A51E949289C742CC16627D44D53579B711D2",
+          "frame_index_0based": 2,
+          "time_sec": 1.0
+        },
+        "begin_initial_mesh": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case2_begin_initial_mesh.png",
+          "sha256": "9C60C2EA1E4E4DCCA815FF86600B684B07BD5B1D6672385D8A212248B7193CC9",
+          "frame_index_0based": 8,
+          "time_sec": 4.0
+        },
+        "middle": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case2_middle_step12.png",
+          "sha256": "4293AADF51E12A0E651BEE14DE9655E91D82DF95EEAC7E61D064EA6E2DAFA7A9",
+          "frame_index_0based": 22,
+          "time_sec": 11.0
+        },
+        "end_final": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case2_end_final.png",
+          "sha256": "AE0561EF5C754A52581E24325D1E3544F4C61F59248E8B3AED94DDA691DB6EE8",
+          "frame_index_0based": 36,
+          "time_sec": 18.0
+        }
+      },
+      "work_frames_geometry": "D:\\Master thesis\\autonomous-driver-v1\\results\\validation\\adaptive_increment_controller_v1\\_video_work\\frames_case2\\geometry.png",
+      "work_frames_initial_mesh": "D:\\Master thesis\\autonomous-driver-v1\\results\\validation\\adaptive_increment_controller_v1\\_video_work\\frames_case2\\initial_mesh.png"
+    },
+    "case3": {
+      "case_id": "case3",
+      "case_number": 3,
+      "title": "Case 3 \u2014 Large plate with a crack and three holes (mixed-mode pin-loaded)",
+      "mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case3_case3_adaptive_remeshing.mp4",
+      "mp4_bytes": 849163,
+      "mp4_sha256": "D3FF03B5AD193212321285945372F91B7DE65C81C780C248E0296D941F63B87D",
+      "resolution": "1920x1080",
+      "fps": 2,
+      "frame_count": 71,
+      "duration_sec": 35.5,
+      "ffprobe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "2/1",
+        "duration": "35.500000",
+        "nb_read_frames": "71"
+      },
+      "timing_rule": "2 fps: geometry 3.0 s (6 frames), initial coarse mesh 2.5 s (5 frames), each accepted remeshing step 0.5 s (1 frame), final completed view 3.0 s (6 frames).",
+      "accepted_steps": 54,
+      "accepted_cycles": [
+        1,
+        54
+      ],
+      "peak_rf2_kN": 4.0531747,
+      "peak_u2_mm": 0.05536533,
+      "terminal_rf2_kN": 0.0030264344,
+      "terminal_pct_of_peak": 0.0747,
+      "terminal_u2_mm": 0.22138096,
+      "complete_fracture": true,
+      "complete_fracture_first_cycle": 54,
+      "element_count_range": [
+        5882,
+        47561
+      ],
+      "final_element_count": 47561,
+      "donor_mesh_elements": 5600,
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc4l0_donor_v21/PK_C3_DISC4L0_D0.inp",
+      "donor_deck_sha256": "B9DAADE5B916D9049563E9C62515C6CDCF3CCEC7127B9972F9777A14D754CCA2",
+      "config_source": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r5/config_snapshot.json",
+      "config_source_sha256": "7B41D312D798E667ECC7259D8493DCBABB65902CD4B4313D040867F6B602663C",
+      "donor_curve_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C3_donor_coarse_odb_extract_20261223.json.gz",
+          "sha256": "9B7063801AFF3D91F0A4B44533BAB9491333ACEB06E057278C58C48D83EA9364",
+          "cutoff_inc": 451
+        }
+      ],
+      "accepted_rows_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r5/full_history.json",
+          "sha256": "775679D17204CE6DD721CD0A43CDBC876A4F34D5F8447C336E2EC1C0599E9E7D"
+        },
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C3_V21DISC4L0_R5_all_cycles_separate_frames_20261224.json",
+          "sha256": "807FD368B0EDBC25FDFB580D862D670BCF7FD6C7CC27C5EF53E227ABE798D362"
+        }
+      ],
+      "missing_frames": [],
+      "snapshots": [
+        {
+          "cycle": 1,
+          "attempt_id": "cycle01_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle01_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "7FAB0A7CD21E45CDFA0E943F53838B9980598626BC6023BE95B879E18AB272C5",
+          "u2_end_mm": 0.04911533,
+          "rf2_end_kN": 3.8683417,
+          "elems": 5882
+        },
+        {
+          "cycle": 2,
+          "attempt_id": "cycle02_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle02_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "F05C8BC2FB7D01DE9DEF89775D962080909E6DFED3E1D206DC08F052615830F7",
+          "u2_end_mm": 0.05536533,
+          "rf2_end_kN": 4.0531747,
+          "elems": 5948
+        },
+        {
+          "cycle": 3,
+          "attempt_id": "cycle03_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle03_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "CE0B169486FF714F90F1DAA8E1D443C7B9399C39BE744DC37D03C6E5DF71F37D",
+          "u2_end_mm": 0.06161533,
+          "rf2_end_kN": 3.7561093,
+          "elems": 7235
+        },
+        {
+          "cycle": 4,
+          "attempt_id": "cycle04_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle04_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "149F28CDDBFA78D73F13969BDF8B5B9190B5FCD01DBC9BE3564946C346586513",
+          "u2_end_mm": 0.06786533,
+          "rf2_end_kN": 3.2693796,
+          "elems": 9890
+        },
+        {
+          "cycle": 5,
+          "attempt_id": "cycle05_att05_h1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle05_att05_h1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "A43A163414FE36BF079E20B570AD197F444FEE2D9AAA49D824B3E40028184AA7",
+          "u2_end_mm": 0.07099033,
+          "rf2_end_kN": 2.7267824,
+          "elems": 13916
+        },
+        {
+          "cycle": 6,
+          "attempt_id": "cycle06_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle06_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "D688988CB181B9B45952AA05921BBDA381EA05ABCEB55202549C82D0BAD0EC09",
+          "u2_end_mm": 0.07411533,
+          "rf2_end_kN": 2.312029,
+          "elems": 15735
+        },
+        {
+          "cycle": 7,
+          "attempt_id": "cycle07_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle07_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "5437C50A41BA8B1ABF01DA2DF81AFD95FDCFC3D40AAA23FA6A84EC7F8CFC93AF",
+          "u2_end_mm": 0.07724033,
+          "rf2_end_kN": 1.8977227,
+          "elems": 17759
+        },
+        {
+          "cycle": 8,
+          "attempt_id": "cycle08_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle08_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "87AEAD705D011B29682406B7B88244344B9D84C55D8A3D89318265BE57BC0846",
+          "u2_end_mm": 0.08036533,
+          "rf2_end_kN": 1.6300969,
+          "elems": 19767
+        },
+        {
+          "cycle": 9,
+          "attempt_id": "cycle09_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle09_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "FAB8A134F9D0931B68BAE30427BC9030676BE6A8F74850BE01B73B2DF99DDC50",
+          "u2_end_mm": 0.08349033,
+          "rf2_end_kN": 1.3522399,
+          "elems": 22041
+        },
+        {
+          "cycle": 10,
+          "attempt_id": "cycle10_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle10_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "11D956F93896690522410E770258E1F398DEAEBB39E47542886CDEDD24E9090B",
+          "u2_end_mm": 0.08661533,
+          "rf2_end_kN": 1.2452184,
+          "elems": 24920
+        },
+        {
+          "cycle": 11,
+          "attempt_id": "cycle11_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle11_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "CB159A5E938C7BF64DACC9B7F18AC7B9B4E2345CDC70204F34D31BC19B7F21E9",
+          "u2_end_mm": 0.08974033,
+          "rf2_end_kN": 1.0233084,
+          "elems": 25894
+        },
+        {
+          "cycle": 12,
+          "attempt_id": "cycle12_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle12_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "66D172B6C881A9749D58B8F3F833EC4C69E4D4443E8C592E98EB248A9E522C20",
+          "u2_end_mm": 0.09286533,
+          "rf2_end_kN": 1.0481263,
+          "elems": 26201
+        },
+        {
+          "cycle": 13,
+          "attempt_id": "cycle13_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle13_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "0CF9E14AAC4BD083CD740298C724BB55C0DD977A7E365DB36AB0205C1D8E172D",
+          "u2_end_mm": 0.09599033,
+          "rf2_end_kN": 1.0763655,
+          "elems": 26364
+        },
+        {
+          "cycle": 14,
+          "attempt_id": "cycle14_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle14_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "64AE03A3E5F560D7B72A41684F43B73A404D45AE02D43CA000D2E9132CCF82B7",
+          "u2_end_mm": 0.09911533,
+          "rf2_end_kN": 1.1092473,
+          "elems": 26412
+        },
+        {
+          "cycle": 15,
+          "attempt_id": "cycle15_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle15_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "A478E1419DD8DA5E02E9F55041EE1ECF48DD3449257DEBB4D3E76DDCF3B6BD0B",
+          "u2_end_mm": 0.10224033,
+          "rf2_end_kN": 1.1417663,
+          "elems": 26412
+        },
+        {
+          "cycle": 16,
+          "attempt_id": "cycle16_att01_h0",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle16_att01_h0/mesh_damage_snapshot.json",
+          "snapshot_sha256": "DCF151A89B289587EC89A4D398AEE4B8E0C21CAB30E0B23DE006D2D7CF68A3B9",
+          "u2_end_mm": 0.10536533,
+          "rf2_end_kN": 1.1742444,
+          "elems": 26412
+        },
+        {
+          "cycle": 17,
+          "attempt_id": "cycle17_att01_h1_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle17_att01_h1_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "C29B7E435B4315AC7E7F5FDE367F2543B5C326B6BB3ECDA95AE9BECA96517B38",
+          "u2_end_mm": 0.10849033,
+          "rf2_end_kN": 1.2066863,
+          "elems": 27542
+        },
+        {
+          "cycle": 18,
+          "attempt_id": "cycle18_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle18_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "1A040A234804348633F2AC0ED02A23394BA5445F26C3D85B3202521325233FEB",
+          "u2_end_mm": 0.11161533,
+          "rf2_end_kN": 1.2390785,
+          "elems": 27795
+        },
+        {
+          "cycle": 19,
+          "attempt_id": "cycle19_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle19_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "B4862A8EA9FEE155B1084D4D51FB1476D62214B3FF94A47095939917081B33F9",
+          "u2_end_mm": 0.11474033,
+          "rf2_end_kN": 1.2713995,
+          "elems": 27831
+        },
+        {
+          "cycle": 20,
+          "attempt_id": "cycle20_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle20_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "F68A75FC655DB3AF1351778131181344546C76EAF0070330B9A7E55C16A67D83",
+          "u2_end_mm": 0.11786533,
+          "rf2_end_kN": 1.3036335,
+          "elems": 27831
+        },
+        {
+          "cycle": 21,
+          "attempt_id": "cycle21_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle21_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "3413CAA719CE7F48483C04499E1340EDE2508AAF5E7CEF0C6DFE07EFFD60617E",
+          "u2_end_mm": 0.12099033,
+          "rf2_end_kN": 1.3357685,
+          "elems": 27831
+        },
+        {
+          "cycle": 22,
+          "attempt_id": "cycle22_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle22_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "A126C8B311B7C43224CD1DFFC65ED3D757BB1E77EF4B6D4DA1F08BFAEADB7E30",
+          "u2_end_mm": 0.12411533,
+          "rf2_end_kN": 1.3678067,
+          "elems": 27831
+        },
+        {
+          "cycle": 23,
+          "attempt_id": "cycle23_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle23_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "5B2804F993C99A0CBCA48A58EEDE441B452384F239FC5925EAA9204EB8F50286",
+          "u2_end_mm": 0.12724033,
+          "rf2_end_kN": 1.3997663,
+          "elems": 27831
+        },
+        {
+          "cycle": 24,
+          "attempt_id": "cycle24_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle24_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "340F33CFBD17C5BB8D777D269A8DAEA10081A2F5D8B17D5D7A0C8B9E8DE9D8FA",
+          "u2_end_mm": 0.13036533,
+          "rf2_end_kN": 1.4315814,
+          "elems": 27831
+        },
+        {
+          "cycle": 25,
+          "attempt_id": "cycle25_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle25_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "0BFF4E11D1A564BAD07F8D8EB247C27A5425CC907D75354801BA404B137B52BA",
+          "u2_end_mm": 0.13349033,
+          "rf2_end_kN": 1.4632523,
+          "elems": 27831
+        },
+        {
+          "cycle": 26,
+          "attempt_id": "cycle26_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle26_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "45AF5295CC7A4876E40E17610AD87DE5D91582619548C31E0C338CCD38B4EEB1",
+          "u2_end_mm": 0.13661533,
+          "rf2_end_kN": 1.4947777,
+          "elems": 27831
+        },
+        {
+          "cycle": 27,
+          "attempt_id": "cycle27_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle27_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "E2F210A46E7BD66BA8057C9FE7BA90589C699422B38CDCE50C18F51242FE26A4",
+          "u2_end_mm": 0.13974033,
+          "rf2_end_kN": 1.5261692,
+          "elems": 27831
+        },
+        {
+          "cycle": 28,
+          "attempt_id": "cycle28_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle28_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "BEA9D4EB804AAED40AF775CFCA21A4E2F09214A70676062DD1C2031808EB3E46",
+          "u2_end_mm": 0.14286533,
+          "rf2_end_kN": 1.5480773,
+          "elems": 27919
+        },
+        {
+          "cycle": 29,
+          "attempt_id": "cycle29_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle29_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "B2F377F627063287595775C5C2A7DF51AB55F514375E4FEE0A22F075C057369F",
+          "u2_end_mm": 0.14599033,
+          "rf2_end_kN": 1.574827,
+          "elems": 28078
+        },
+        {
+          "cycle": 30,
+          "attempt_id": "cycle30_att01_h0_r1",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r2/attempts/cycle30_att01_h0_r1/mesh_damage_snapshot.json",
+          "snapshot_sha256": "05DA7E3F2ACE151E60DDB441C3973BD882B8FCE2489B0A972A3E3DD5DAE5039A",
+          "u2_end_mm": 0.14911533,
+          "rf2_end_kN": 1.6048034,
+          "elems": 28289
+        },
+        {
+          "cycle": 31,
+          "attempt_id": "cycle31_att01_h1_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle31_att01_h1_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "76920EED05FE668F73C6F5810283832CCEC4691F70610BB0BEEB60A56B1ED2B2",
+          "u2_end_mm": 0.15224033,
+          "rf2_end_kN": 1.6320419,
+          "elems": 29027
+        },
+        {
+          "cycle": 32,
+          "attempt_id": "cycle32_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle32_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "C8910087BA77864DC1534D8A703F15142ACDDBB26EB68770B1CED1E0B8B1E377",
+          "u2_end_mm": 0.15536533,
+          "rf2_end_kN": 1.6634996,
+          "elems": 29670
+        },
+        {
+          "cycle": 33,
+          "attempt_id": "cycle33_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle33_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "101D02812A4344D065F2684AD4EFA89553500D4F1197381D5E478398F13E46DD",
+          "u2_end_mm": 0.15849033,
+          "rf2_end_kN": 1.6932521,
+          "elems": 29912
+        },
+        {
+          "cycle": 34,
+          "attempt_id": "cycle34_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle34_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "037AA99D29CF639991D2AB4EDBC6A3E0F8869E07BDD02925863AB40F128C41DC",
+          "u2_end_mm": 0.16161533,
+          "rf2_end_kN": 1.7233964,
+          "elems": 29934
+        },
+        {
+          "cycle": 35,
+          "attempt_id": "cycle35_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle35_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "1210E8100DD5C4823D5CA316FA090E63FD61A7AC7FC3099C5CE8448AFF73170B",
+          "u2_end_mm": 0.16474033,
+          "rf2_end_kN": 1.7530776,
+          "elems": 30014
+        },
+        {
+          "cycle": 36,
+          "attempt_id": "cycle36_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle36_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "13EC5394949290662623186E6963820662EB53032459F42370057E3EC44BB81E",
+          "u2_end_mm": 0.16786533,
+          "rf2_end_kN": 1.7821341,
+          "elems": 30104
+        },
+        {
+          "cycle": 37,
+          "attempt_id": "cycle37_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle37_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "4BF2A0B7EA0BA8705A0A0A4BF842691C82C684B9347B64C4818CF94240D8BBA3",
+          "u2_end_mm": 0.17099033,
+          "rf2_end_kN": 1.8115329,
+          "elems": 30251
+        },
+        {
+          "cycle": 38,
+          "attempt_id": "cycle38_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle38_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "A65A1F2CC086D7FF34B236E7715870D430256A7A91A51014ECD5AD7DC4EDE0E0",
+          "u2_end_mm": 0.17411533,
+          "rf2_end_kN": 1.8407464,
+          "elems": 30392
+        },
+        {
+          "cycle": 39,
+          "attempt_id": "cycle39_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle39_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "AED6467D6BCA7F6DF029982D70DD3A00C44EDBC347E14CED11A407FD59535ACC",
+          "u2_end_mm": 0.17724033,
+          "rf2_end_kN": 1.8697657,
+          "elems": 30491
+        },
+        {
+          "cycle": 40,
+          "attempt_id": "cycle40_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle40_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "7E8CA8536E5180829F6AD8150E1D60C369270128F84C8085145C1F7209149B3D",
+          "u2_end_mm": 0.18036533,
+          "rf2_end_kN": 1.8985097,
+          "elems": 30595
+        },
+        {
+          "cycle": 41,
+          "attempt_id": "cycle41_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle41_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "66154B030C2E075668B092AE8DFDCF0C9846C1721C7F926B4B7AD0B7D741951B",
+          "u2_end_mm": 0.18349033,
+          "rf2_end_kN": 1.9269018,
+          "elems": 30715
+        },
+        {
+          "cycle": 42,
+          "attempt_id": "cycle42_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle42_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "1A2F401FFAFFB7F808C5DC04E2E64C8D2E3CF82B87DF906C00B1E3E28D3DE0E3",
+          "u2_end_mm": 0.18661533,
+          "rf2_end_kN": 1.9550903,
+          "elems": 30892
+        },
+        {
+          "cycle": 43,
+          "attempt_id": "cycle43_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle43_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "4BD68644D58F48D5481D0D9CEF3B94E578C93B140094ED4384CB17D4B307BA22",
+          "u2_end_mm": 0.18974033,
+          "rf2_end_kN": 1.9826783,
+          "elems": 31092
+        },
+        {
+          "cycle": 44,
+          "attempt_id": "cycle44_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle44_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "2C1613FAB94B1936BF269F3130C4A162C4329393322CA1C7CFA17DC1C0B71CA9",
+          "u2_end_mm": 0.19286533,
+          "rf2_end_kN": 2.0181596,
+          "elems": 31661
+        },
+        {
+          "cycle": 45,
+          "attempt_id": "cycle45_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle45_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "BD0409F31BD8BCCA37BFBDE1B0B44623C82062361CF5222B8A26B0DED0DF5E45",
+          "u2_end_mm": 0.19599033,
+          "rf2_end_kN": 2.0481189,
+          "elems": 32116
+        },
+        {
+          "cycle": 46,
+          "attempt_id": "cycle46_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle46_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "AAF65A126671663DAEB11809B405A0C34C57BBA4A5E72FC7B97D4E3926EEB56F",
+          "u2_end_mm": 0.19911533,
+          "rf2_end_kN": 2.0764678,
+          "elems": 32243
+        },
+        {
+          "cycle": 47,
+          "attempt_id": "cycle47_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle47_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "726F97B09A8ABF59523EA728EA0B7F03AB84D5BF200FB558524DCAECC14EF362",
+          "u2_end_mm": 0.20224033,
+          "rf2_end_kN": 2.1043044,
+          "elems": 32434
+        },
+        {
+          "cycle": 48,
+          "attempt_id": "cycle48_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle48_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "EA43BF8EA0E8AD06D7654D092B1AB69A5AA054F80E8A43E60B0964FFBBB5DF7F",
+          "u2_end_mm": 0.20536533,
+          "rf2_end_kN": 2.1316406,
+          "elems": 32647
+        },
+        {
+          "cycle": 49,
+          "attempt_id": "cycle49_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle49_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "E8FF2C147CDB55D211D6098CA2854A7D8296713A6945F933C4D42C75063AED5C",
+          "u2_end_mm": 0.20849033,
+          "rf2_end_kN": 2.1574713,
+          "elems": 32788
+        },
+        {
+          "cycle": 50,
+          "attempt_id": "cycle50_att04_h3_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle50_att04_h3_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "1F2E4701DB6325FE10F08636D0B48FCD47EB78AB5D61E7B9D986F2EBA3572B14",
+          "u2_end_mm": 0.20888096,
+          "rf2_end_kN": 2.1603792,
+          "elems": 33282
+        },
+        {
+          "cycle": 51,
+          "attempt_id": "cycle51_att01_h0_r2",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r4/attempts/cycle51_att01_h0_r2/mesh_damage_snapshot.json",
+          "snapshot_sha256": "E45F09C4BF6CC449D5A05E0B4C7E201D309CB9EB49726990C4EE4F66049C759E",
+          "u2_end_mm": 0.21200596,
+          "rf2_end_kN": 1.6847944,
+          "elems": 33566
+        },
+        {
+          "cycle": 52,
+          "attempt_id": "cycle52_att01_h1_r3",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r5/attempts/cycle52_att01_h1_r3/mesh_damage_snapshot.json",
+          "snapshot_sha256": "0FF0D5590E85A8AC19602C08EBD822127177D7D8F266FCC42F260F8803B64CB2",
+          "u2_end_mm": 0.21513096,
+          "rf2_end_kN": 1.3632922,
+          "elems": 37761
+        },
+        {
+          "cycle": 53,
+          "attempt_id": "cycle53_att01_h0_r3",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r5/attempts/cycle53_att01_h0_r3/mesh_damage_snapshot.json",
+          "snapshot_sha256": "2E3FB9CB1BFC2C9C54E80BDDB7BC2B5D0B4A212B1A966908F5CDF0658B26D964",
+          "u2_end_mm": 0.21825596,
+          "rf2_end_kN": 1.0459511,
+          "elems": 42267
+        },
+        {
+          "cycle": 54,
+          "attempt_id": "cycle54_att01_h0_r3",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc4l0_r5/attempts/cycle54_att01_h0_r3/mesh_damage_snapshot.json",
+          "snapshot_sha256": "2DB568B04E507A2B0FBCC2A2CEBB83AA02CC84127143BA37DE6D3466E794F4B9",
+          "u2_end_mm": 0.22138096,
+          "rf2_end_kN": 0.0030264344,
+          "elems": 47561
+        }
+      ],
+      "rf_u_polyline_points": 560,
+      "rf_u_starts_at_origin": true,
+      "hold_end_points_from_recorded_jump": true,
+      "representative_frames": {
+        "begin_geometry": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case3_begin_geometry.png",
+          "sha256": "1A80CC7A16B5C4AE233B2DF2A5D132A95011D0EE86DDC415C8D72DD61E5F5969",
+          "frame_index_0based": 2,
+          "time_sec": 1.0
+        },
+        "begin_initial_mesh": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case3_begin_initial_mesh.png",
+          "sha256": "972B31643395D8794AF3C19BEB96A346332291FB227CCFB8F91A281487FE2268",
+          "frame_index_0based": 8,
+          "time_sec": 4.0
+        },
+        "middle": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case3_middle_step27.png",
+          "sha256": "2C5DE7FFFE4A1C36558BA345AC2AC208B646972EED43559749CBCF17B719966B",
+          "frame_index_0based": 37,
+          "time_sec": 18.5
+        },
+        "end_final": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case3_end_final.png",
+          "sha256": "6F73E2047A3248975D49AD253A202B54270E7B734A25E3FA8954D95CD84DF1F2",
+          "frame_index_0based": 67,
+          "time_sec": 33.5
+        }
+      },
+      "work_frames_geometry": "D:\\Master thesis\\autonomous-driver-v1\\results\\validation\\adaptive_increment_controller_v1\\_video_work\\frames_case3\\geometry.png",
+      "work_frames_initial_mesh": "D:\\Master thesis\\autonomous-driver-v1\\results\\validation\\adaptive_increment_controller_v1\\_video_work\\frames_case3\\initial_mesh.png"
+    },
+    "case4": {
+      "case_id": "case4",
+      "case_number": 4,
+      "title": "Case 4 \u2014 Plate with seven holes",
+      "mp4_path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/Case4_case4_adaptive_remeshing.mp4",
+      "mp4_bytes": 926807,
+      "mp4_sha256": "12659268FFFF50A39211C37103942B30C09FAC858BAD64327F7174E7778536F7",
+      "resolution": "1920x1080",
+      "fps": 2,
+      "frame_count": 72,
+      "duration_sec": 36.0,
+      "ffprobe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "2/1",
+        "duration": "36.000000",
+        "nb_read_frames": "72"
+      },
+      "timing_rule": "2 fps: geometry 3.0 s (6 frames), initial coarse mesh 2.5 s (5 frames), each accepted remeshing step 0.5 s (1 frame), final completed view 3.0 s (6 frames).",
+      "accepted_steps": 55,
+      "accepted_cycles": [
+        1,
+        55
+      ],
+      "peak_rf2_kN": 0.72496766,
+      "peak_u2_mm": 0.00567007,
+      "terminal_rf2_kN": 0.00079060325,
+      "terminal_pct_of_peak": 0.1091,
+      "terminal_u2_mm": 0.00827007,
+      "complete_fracture": true,
+      "complete_fracture_first_cycle": 31,
+      "element_count_range": [
+        11970,
+        23644
+      ],
+      "final_element_count": 23644,
+      "donor_mesh_elements": 9847,
+      "donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_disc4l0_donor_v21/PK_C4_DISC4L0_D0.inp",
+      "donor_deck_sha256": "7E247D4A556AABD1FB3551344B6F299015D024E55E4763EB16E14C7DA698E808",
+      "config_source": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/config_snapshot.json",
+      "config_source_sha256": "FC8110BEBBDD8CD5CCD47A58AE69C222617CF64E730124244DD5A525276AE32B",
+      "donor_curve_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/C4_donor_coarse_odb_extract_20261223.json.gz",
+          "sha256": "DC34021C02A4D2ED02B52DACAE70B5114F46FCEB51B65B8064E890B44597BC26",
+          "cutoff_inc": 426
+        }
+      ],
+      "accepted_rows_sources": [
+        {
+          "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/full_history.json",
+          "sha256": "D747361F20D22EE9F6C9B1E7AF580C8444EC73742815436993C04695BEA1557D"
+        }
+      ],
+      "missing_frames": [],
+      "snapshots": [
+        {
+          "cycle": 1,
+          "attempt_id": "cycle01_att01_h0",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle01.json",
+          "snapshot_sha256": "D0A1245195044A8D1133624E7BFE483658B0CA312C39AD8D0EDF99C0EA185F9B",
+          "u2_end_mm": 0.00537007,
+          "rf2_end_kN": 0.69947826,
+          "elems": 11970
+        },
+        {
+          "cycle": 2,
+          "attempt_id": "cycle02_att01_h0",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle02.json",
+          "snapshot_sha256": "F1CED8EBFDF33458D03C6D9FA8A570DF05853F0CA74F557DBC688CD162AFD8BD",
+          "u2_end_mm": 0.00547007,
+          "rf2_end_kN": 0.70877041,
+          "elems": 13255
+        },
+        {
+          "cycle": 3,
+          "attempt_id": "cycle03_att01_h0",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle03.json",
+          "snapshot_sha256": "8318C110283593EA7E3CFAF6CBCC3CB0D4A502882D25B5008CAE96E0853795F6",
+          "u2_end_mm": 0.00557007,
+          "rf2_end_kN": 0.71756519,
+          "elems": 13864
+        },
+        {
+          "cycle": 4,
+          "attempt_id": "cycle04_att01_h0",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle04.json",
+          "snapshot_sha256": "D072EE82CC8B7AF4D811344E235ADBDF8B4D0ED8146ECBFAF84014E8C90CC245",
+          "u2_end_mm": 0.00567007,
+          "rf2_end_kN": 0.72496766,
+          "elems": 14450
+        },
+        {
+          "cycle": 5,
+          "attempt_id": "cycle05_att01_h0",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle05.json",
+          "snapshot_sha256": "308D74B79752A44FC5EF1945D5B4779C764F21C2FFA35CDFAFD42BA6161D3A28",
+          "u2_end_mm": 0.00577007,
+          "rf2_end_kN": 0.65434022,
+          "elems": 14901
+        },
+        {
+          "cycle": 6,
+          "attempt_id": "cycle06_att04_h1_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle06.json",
+          "snapshot_sha256": "7F9ABF5B7DAA28B3F5BE802122FD6B1F8E901059EAEE43BD7F93B4177EBBEE92",
+          "u2_end_mm": 0.00582007,
+          "rf2_end_kN": 0.50207454,
+          "elems": 15680
+        },
+        {
+          "cycle": 7,
+          "attempt_id": "cycle07_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle07.json",
+          "snapshot_sha256": "B82786465DAAC85B034E3B8E9751DC52CA53B557FE118969837630E195793EAF",
+          "u2_end_mm": 0.00587007,
+          "rf2_end_kN": 0.50336305,
+          "elems": 16095
+        },
+        {
+          "cycle": 8,
+          "attempt_id": "cycle08_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle08.json",
+          "snapshot_sha256": "C5660A0C39BFDB21D14072BBD0578BAA0CCA6B20D0D01B408F246C915E986445",
+          "u2_end_mm": 0.00592007,
+          "rf2_end_kN": 0.37109869,
+          "elems": 16269
+        },
+        {
+          "cycle": 9,
+          "attempt_id": "cycle09_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle09.json",
+          "snapshot_sha256": "846696B1CF634697083CD3AE563E090D64EFD6E59040A44F4D1B1DE3BA637F26",
+          "u2_end_mm": 0.00597007,
+          "rf2_end_kN": 0.37193936,
+          "elems": 17255
+        },
+        {
+          "cycle": 10,
+          "attempt_id": "cycle10_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle10.json",
+          "snapshot_sha256": "2F7A80C8E701DC09B5388871713A72E72A10BD09B6492AE8A0FA51E0B699C14A",
+          "u2_end_mm": 0.00602007,
+          "rf2_end_kN": 0.3740557,
+          "elems": 17731
+        },
+        {
+          "cycle": 11,
+          "attempt_id": "cycle11_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle11.json",
+          "snapshot_sha256": "4380AED3FC416871EE9A8BDB82343E4044341B3B15A9F24039C6ECBAC4EE23BA",
+          "u2_end_mm": 0.00607007,
+          "rf2_end_kN": 0.37595478,
+          "elems": 17835
+        },
+        {
+          "cycle": 12,
+          "attempt_id": "cycle12_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle12.json",
+          "snapshot_sha256": "CC312F9F9EF61346CEA58FF077E33C75009E0D565D7F29EF4A9B6A453C302BF6",
+          "u2_end_mm": 0.00612007,
+          "rf2_end_kN": 0.37747076,
+          "elems": 17905
+        },
+        {
+          "cycle": 13,
+          "attempt_id": "cycle13_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle13.json",
+          "snapshot_sha256": "A762D6A3958C721AEEAF408C649AE692B6297621D7AF4D25542481EF8F966B6D",
+          "u2_end_mm": 0.00617007,
+          "rf2_end_kN": 0.37522957,
+          "elems": 18140
+        },
+        {
+          "cycle": 14,
+          "attempt_id": "cycle14_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle14.json",
+          "snapshot_sha256": "749150C17F335F07CAFACDCD01EB96E9B50B750303AD225BA3054903FAC8D118",
+          "u2_end_mm": 0.00622007,
+          "rf2_end_kN": 0.26270139,
+          "elems": 18297
+        },
+        {
+          "cycle": 15,
+          "attempt_id": "cycle15_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle15.json",
+          "snapshot_sha256": "5420E587F398CAF54274EBFEE24411DF7BAF062A477CBF4691AFEA1A4F036B6E",
+          "u2_end_mm": 0.00627007,
+          "rf2_end_kN": 0.26433366,
+          "elems": 18691
+        },
+        {
+          "cycle": 16,
+          "attempt_id": "cycle16_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle16.json",
+          "snapshot_sha256": "623546EFCC754D84EC73E7459ADE6CF04E0752555F6E33608F24E2242A6C2E38",
+          "u2_end_mm": 0.00632007,
+          "rf2_end_kN": 0.26587233,
+          "elems": 18841
+        },
+        {
+          "cycle": 17,
+          "attempt_id": "cycle17_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle17.json",
+          "snapshot_sha256": "065DF6C18AE6AE1750D200F527406FA0D7A011959EC3533E3C153906AC595A73",
+          "u2_end_mm": 0.00637007,
+          "rf2_end_kN": 0.26733865,
+          "elems": 18880
+        },
+        {
+          "cycle": 18,
+          "attempt_id": "cycle18_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle18.json",
+          "snapshot_sha256": "CEED3F0B6776E6DC8B415021CC8F7120B855CB1827E8EF7F9314EBDB1C6F7C01",
+          "u2_end_mm": 0.00642007,
+          "rf2_end_kN": 0.26876035,
+          "elems": 18922
+        },
+        {
+          "cycle": 19,
+          "attempt_id": "cycle19_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle19.json",
+          "snapshot_sha256": "4EFD3B7003C39B74986D7AE0B0033766E76C5B196AF712F7B918811483B055A6",
+          "u2_end_mm": 0.00647007,
+          "rf2_end_kN": 0.2701382,
+          "elems": 18959
+        },
+        {
+          "cycle": 20,
+          "attempt_id": "cycle20_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle20.json",
+          "snapshot_sha256": "833493B70E9A10F854A34C5C7A0553408D661B4680592F0AB6B586A0DB0B6236",
+          "u2_end_mm": 0.00652007,
+          "rf2_end_kN": 0.27112612,
+          "elems": 19107
+        },
+        {
+          "cycle": 21,
+          "attempt_id": "cycle21_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle21.json",
+          "snapshot_sha256": "56D206056CBA537201A5371E1036AB6D2E433DC98E0D48C770BE58C38A044875",
+          "u2_end_mm": 0.00657007,
+          "rf2_end_kN": 0.27227364,
+          "elems": 19236
+        },
+        {
+          "cycle": 22,
+          "attempt_id": "cycle22_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle22.json",
+          "snapshot_sha256": "D2C295EEEFFC75AC4216CA8D3E3DFD36D142403CE867A7C94CB3BDA16D8D617D",
+          "u2_end_mm": 0.00662007,
+          "rf2_end_kN": 0.27343442,
+          "elems": 19310
+        },
+        {
+          "cycle": 23,
+          "attempt_id": "cycle23_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle23.json",
+          "snapshot_sha256": "B3762F854ED9D6252A2353F7765ADC3419F40E35FACCA40BFB1A3CEE8D011500",
+          "u2_end_mm": 0.00667007,
+          "rf2_end_kN": 0.27448973,
+          "elems": 19405
+        },
+        {
+          "cycle": 24,
+          "attempt_id": "cycle24_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle24.json",
+          "snapshot_sha256": "6BABB335590310BFDF70A894B2F5ACDA69280132A3CA30AE9F2A3BCD60F43437",
+          "u2_end_mm": 0.00672007,
+          "rf2_end_kN": 0.27543797,
+          "elems": 19479
+        },
+        {
+          "cycle": 25,
+          "attempt_id": "cycle25_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle25.json",
+          "snapshot_sha256": "E879E4D0FB83B2CC0E93D63EB868C2DF6EF2DD4DEC5B4C56DA5F3DCD900782A2",
+          "u2_end_mm": 0.00677007,
+          "rf2_end_kN": 0.27609749,
+          "elems": 19693
+        },
+        {
+          "cycle": 26,
+          "attempt_id": "cycle26_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle26.json",
+          "snapshot_sha256": "B34EBBA836ABC37E25FA5420A4C6CB24B7934D7E95FDD68617067ECF1D04C9C6",
+          "u2_end_mm": 0.00682007,
+          "rf2_end_kN": 0.27594962,
+          "elems": 19751
+        },
+        {
+          "cycle": 27,
+          "attempt_id": "cycle27_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle27.json",
+          "snapshot_sha256": "4A380A386E140A069B5D5EDE05E7AFF4D85AC85B54ED53D1C7700C6CF0D61263",
+          "u2_end_mm": 0.00687007,
+          "rf2_end_kN": 0.22964944,
+          "elems": 19894
+        },
+        {
+          "cycle": 28,
+          "attempt_id": "cycle28_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle28.json",
+          "snapshot_sha256": "4E8F2061B7C0A4B4895BF07B6F4C589EBFB5166C1C77EF84BF3EA5EFCCE77277",
+          "u2_end_mm": 0.00692007,
+          "rf2_end_kN": 0.069898834,
+          "elems": 21023
+        },
+        {
+          "cycle": 29,
+          "attempt_id": "cycle29_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle29.json",
+          "snapshot_sha256": "E8073A217132080E03E6679A8BDDB4507AEA5E60EAE86440F8BF5694693E99CA",
+          "u2_end_mm": 0.00697007,
+          "rf2_end_kN": 0.053545048,
+          "elems": 22330
+        },
+        {
+          "cycle": 30,
+          "attempt_id": "cycle30_att01_h0_r1",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle30.json",
+          "snapshot_sha256": "FDCA305CF9676B33E03DD7A4440093ABF670B32C0B2791CDC36FC4ADD70168C8",
+          "u2_end_mm": 0.00702007,
+          "rf2_end_kN": 0.044232233,
+          "elems": 22750
+        },
+        {
+          "cycle": 31,
+          "attempt_id": "cycle31_att01_h1_r3",
+          "snapshot_path": "C:\\Users\\pruth\\AppData\\Local\\Temp\\commandcode\\D--Master-thesis-autonomous-driver-v1\\34317b3e-d9fe-4c30-9f22-16fc675d1b9e\\scratchpad\\c4_snaps\\cycle31.json",
+          "snapshot_sha256": "003C93DD3270387D98DD1C805E3557A6593B88FE82ED2DE4E077291D499E7AD7",
+          "u2_end_mm": 0.00707007,
+          "rf2_end_kN": 0.026873496,
+          "elems": 22954
+        },
+        {
+          "cycle": 32,
+          "attempt_id": "cycle32_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle32_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "892538861641407DCA7BB2F28ABE9D41E25C42036A0A61772C69131AC4D5FB80",
+          "u2_end_mm": 0.00712007,
+          "rf2_end_kN": 0.0010319273,
+          "elems": 23370
+        },
+        {
+          "cycle": 33,
+          "attempt_id": "cycle33_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle33_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "9EB8FCB212D7D38B497983D41DB827E63D6D15AA3D541F0A861CE06682B524C1",
+          "u2_end_mm": 0.00717007,
+          "rf2_end_kN": 0.0010232502,
+          "elems": 23637
+        },
+        {
+          "cycle": 34,
+          "attempt_id": "cycle34_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle34_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "A45CDE95A3748E1C4BCB57CACAF1F5C24AD586FC28D7931620D1982A64BD2272",
+          "u2_end_mm": 0.00722007,
+          "rf2_end_kN": 0.0010142628,
+          "elems": 23644
+        },
+        {
+          "cycle": 35,
+          "attempt_id": "cycle35_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle35_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "900EFE07DD2BF2643A0670D62058E18EDC3F2540AAB17E24E06B5C94EAA2A5A6",
+          "u2_end_mm": 0.00727007,
+          "rf2_end_kN": 0.0010045066,
+          "elems": 23644
+        },
+        {
+          "cycle": 36,
+          "attempt_id": "cycle36_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle36_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "9F49FDC7A18E547A5249235232D92E90D3B950B3027AADA2ACA84B5E413C7DA4",
+          "u2_end_mm": 0.00732007,
+          "rf2_end_kN": 0.0009947775,
+          "elems": 23644
+        },
+        {
+          "cycle": 37,
+          "attempt_id": "cycle37_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle37_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "3D5D90085D3C1CFE2FE3E0A5555D06F64596BE17A2608CFB4F1DFC11C000A367",
+          "u2_end_mm": 0.00737007,
+          "rf2_end_kN": 0.00098437977,
+          "elems": 23644
+        },
+        {
+          "cycle": 38,
+          "attempt_id": "cycle38_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle38_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "4AB16F984EC48F2144E0EEA8DB3CF67D1883B23AA454D1EE662B30A7A1C8DE11",
+          "u2_end_mm": 0.00742007,
+          "rf2_end_kN": 0.00097395523,
+          "elems": 23644
+        },
+        {
+          "cycle": 39,
+          "attempt_id": "cycle39_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle39_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "5346E57AE61D8772ABC279F475DDD4185E99A05398CCAF812FDD6147EE4D8F7F",
+          "u2_end_mm": 0.00747007,
+          "rf2_end_kN": 0.00096351473,
+          "elems": 23644
+        },
+        {
+          "cycle": 40,
+          "attempt_id": "cycle40_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle40_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "3D7BB8AF0D738E0E68189558297940FFD7E5A671F924F2616FBF088536807B07",
+          "u2_end_mm": 0.00752007,
+          "rf2_end_kN": 0.00095304892,
+          "elems": 23644
+        },
+        {
+          "cycle": 41,
+          "attempt_id": "cycle41_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle41_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "1620DA73197EE1AB0E6AB83673EF16B88DF422D99B29C0A0F8C424757D86D29D",
+          "u2_end_mm": 0.00757007,
+          "rf2_end_kN": 0.00094234638,
+          "elems": 23644
+        },
+        {
+          "cycle": 42,
+          "attempt_id": "cycle42_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle42_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "3C371697B397B78806459DF862AB830608245510B3FA05FEE70DC5D34E8E13CB",
+          "u2_end_mm": 0.00762007,
+          "rf2_end_kN": 0.00093113832,
+          "elems": 23644
+        },
+        {
+          "cycle": 43,
+          "attempt_id": "cycle43_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle43_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "69D8A902879ABCB95179200EA1BB71B0A130A41A1EEE8BDCD96AFFA766531757",
+          "u2_end_mm": 0.00767007,
+          "rf2_end_kN": 0.00091948062,
+          "elems": 23644
+        },
+        {
+          "cycle": 44,
+          "attempt_id": "cycle44_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle44_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "947B01114DC1455D31C113D121A4553250209E667F5D866DD3F8B5346B6B2D50",
+          "u2_end_mm": 0.00772007,
+          "rf2_end_kN": 0.00090794586,
+          "elems": 23644
+        },
+        {
+          "cycle": 45,
+          "attempt_id": "cycle45_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle45_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "DD3C11C9F30EBD33A6D995443D3C01AD1BE2CD6C6F8BB9E144197E476E7F9629",
+          "u2_end_mm": 0.00777007,
+          "rf2_end_kN": 0.00089654019,
+          "elems": 23644
+        },
+        {
+          "cycle": 46,
+          "attempt_id": "cycle46_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle46_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "D68B8E03E96296864A595BD7192661BE9F33AF91131772BF55FA7B533CC31F76",
+          "u2_end_mm": 0.00782007,
+          "rf2_end_kN": 0.00088529835,
+          "elems": 23644
+        },
+        {
+          "cycle": 47,
+          "attempt_id": "cycle47_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle47_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "F4F561E01FEB35E64C080259F8BE9C2A10500EE631A22D8BA8A98489B8E61C34",
+          "u2_end_mm": 0.00787007,
+          "rf2_end_kN": 0.00087417991,
+          "elems": 23644
+        },
+        {
+          "cycle": 48,
+          "attempt_id": "cycle48_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle48_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "10DCE4A964CE161D05E5D061A71DB46F7F10A74BED2471DDB25CF168BAEC4E04",
+          "u2_end_mm": 0.00792007,
+          "rf2_end_kN": 0.0008632272,
+          "elems": 23644
+        },
+        {
+          "cycle": 49,
+          "attempt_id": "cycle49_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle49_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "7C85B46F430F7597770EC6A91AFB5BBB1043631FC23BB6C05C86647DD94E1C7D",
+          "u2_end_mm": 0.00797007,
+          "rf2_end_kN": 0.00085244582,
+          "elems": 23644
+        },
+        {
+          "cycle": 50,
+          "attempt_id": "cycle50_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle50_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "E74ECB2D7D85A944D4DB461D2F2BDCC57832DEEE41D2112A9EE99A62FFEDEDD4",
+          "u2_end_mm": 0.00802007,
+          "rf2_end_kN": 0.00084183185,
+          "elems": 23644
+        },
+        {
+          "cycle": 51,
+          "attempt_id": "cycle51_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle51_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "D787A0540A09B6633DED3614648F5E39CA92DED49E4F78647C033BA8C89133C9",
+          "u2_end_mm": 0.00807007,
+          "rf2_end_kN": 0.00083128243,
+          "elems": 23644
+        },
+        {
+          "cycle": 52,
+          "attempt_id": "cycle52_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle52_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "25BBFBB2B3784D36769BD6006A73138E20C57D6A48A2D71FA0723833BA908331",
+          "u2_end_mm": 0.00812007,
+          "rf2_end_kN": 0.00082086745,
+          "elems": 23644
+        },
+        {
+          "cycle": 53,
+          "attempt_id": "cycle53_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle53_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "BD6079FDF8E0646463B9FED61EAFA7D9FD887733EA27251CC80911B6A50FFD98",
+          "u2_end_mm": 0.00817007,
+          "rf2_end_kN": 0.00081062386,
+          "elems": 23644
+        },
+        {
+          "cycle": 54,
+          "attempt_id": "cycle54_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle54_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "B6221535932E9A25B490EAF39CBD494D3CAA2A9E122B5A31C45E0304AB973557",
+          "u2_end_mm": 0.00822007,
+          "rf2_end_kN": 0.00080054525,
+          "elems": 23644
+        },
+        {
+          "cycle": 55,
+          "attempt_id": "cycle55_att01_h0_r4",
+          "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case4_real_v21disc4l0_r5_tail/attempts/cycle55_att01_h0_r4/mesh_damage_snapshot.json",
+          "snapshot_sha256": "F7BE7EB0E686652C257E0A7F4FA9CFDAD800F629C13CF19E120A544B83630E2C",
+          "u2_end_mm": 0.00827007,
+          "rf2_end_kN": 0.00079060325,
+          "elems": 23644
+        }
+      ],
+      "rf_u_polyline_points": 537,
+      "rf_u_starts_at_origin": true,
+      "hold_end_points_from_recorded_jump": true,
+      "representative_frames": {
+        "begin_geometry": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case4_begin_geometry.png",
+          "sha256": "BA93BA1A12DBDA0205FCF9EF17CF68DC84E0474F38531C8343228687C9AB7722",
+          "frame_index_0based": 2,
+          "time_sec": 1.0
+        },
+        "begin_initial_mesh": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case4_begin_initial_mesh.png",
+          "sha256": "44A92CEA6FA2A3BF50FA416F424E5F49F965D58281EB0997A66ACD546561999B",
+          "frame_index_0based": 8,
+          "time_sec": 4.0
+        },
+        "middle": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case4_middle_step28.png",
+          "sha256": "D32BF6CFC8C6B3BCC604B5A6276661B728F5F117F3F6370C414AF13F4B00C12D",
+          "frame_index_0based": 38,
+          "time_sec": 19.0
+        },
+        "end_final": {
+          "path": "results/validation/adaptive_increment_controller_v1/professor_videos_20261225/representative_frames/Case4_end_final.png",
+          "sha256": "188CA45E4A7DAF79A91F368661A51212A80A96322B029BB6D11256FDC9CCB576",
+          "frame_index_0based": 68,
+          "time_sec": 34.0
+        }
+      },
+      "work_frames_geometry": "D:\\Master thesis\\autonomous-driver-v1\\results\\validation\\adaptive_increment_controller_v1\\_video_work\\frames_case4\\geometry.png",
+      "work_frames_initial_mesh": "D:\\Master thesis\\autonomous-driver-v1\\results\\validation\\adaptive_increment_controller_v1\\_video_work\\frames_case4\\initial_mesh.png"
+    }
+  }
+}
