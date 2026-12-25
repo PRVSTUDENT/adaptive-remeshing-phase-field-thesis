@@ -1,0 +1,37 @@
+{
+  "stage": "BAND8_RUNNING_ODB_INC600_DAMAGE_EXTRACTED",
+  "job": {"pbs": "1431457.mmaster02", "job_name": "PK_NORM_R3_CASE3_BAND8_EQ", "queue": "longq", "state": "R", "walltime_at_snapshot": "26:53:45"},
+  "odb_snapshot": {
+    "copy": "ODB read-only snapshot to snapshot_v2_1431457_odb/odb_snapshot_v2.odb (4,025,483,264 bytes) while solver kept running; no PBS job touched",
+    "step": "Step-2", "frames_total": 7,
+    "frames_written": ["0", "100", "200", "300", "400", "500", "600"],
+    "selected_last_complete_frame": {"index": 6, "increment": 600, "step_time": 0.536156594753, "description": "Increment    600: Step Time =   0.5362"},
+    "note": "frame list 0/100/200/300/400/500/600; 600 is the last fully written frame"
+  },
+  "state_at_frame_600": {
+    "u2_mm": 0.20617189,
+    "rf2_kn": 1.8401783,
+    "rf2_pct_of_band6_peak_6.1710592_kn": 29.82,
+    "live_curve": {"sta_increment": 672, "sta_step_time": 0.608, "dat_latest_printed_increment": 671, "dat_u2_mm": 0.22751492, "dat_rf2_kn": 1.5253031, "dat_rf2_pct_of_band6_peak": 24.72}
+  },
+  "damage_sdv1": {
+    "elements": 152876, "min": 9.27e-09, "max": 1.0, "mean": 0.038599,
+    "gt_0.5": {"count": 2245, "x_range_mm": [10.0203, 35.7518], "y_range_mm": [17.8082, 70.3829]},
+    "gt_0.9": {"count": 794, "x_range_mm": [10.0429, 35.4013], "y_range_mm": [60.8621, 70.1026]}
+  },
+  "central_hole": {
+    "center_mm": [36.5, 51.0], "radius_mm": 10.0, "x_range_mm": [26.5, 46.5], "y_range_mm": [41.0, 61.0],
+    "min_distance_from_damage_gt0.5_to_hole_boundary_mm": 0.07267,
+    "nearest_damage_point_mm": [34.5188, 60.8621], "nearest_hole_point_mm": [34.4892, 60.7958],
+    "connected": true,
+    "interpretation": "A continuous d>0.9 crack band runs from the notch tip (x~10, y~70) curving down to the top-left of the central hole, reaching the hole boundary at ~ (34.5, 60.8); element-centroid spacing to the hole boundary is 0.073 mm (one element layer). Damage has connected to the central hole. Secondary d>0.5 damage also appears around the lower small hole (~y 18-25) and faintly around the upper small hole."
+  },
+  "figures": {
+    "full_plate_damage_only": "figures/normal_baseline_r3/case3_band8_odb_inc600_damage_full_20261225.png",
+    "crack_tip_zoom_damage_only": "figures/normal_baseline_r3/case3_band8_odb_inc600_damage_zoom_20261225.png",
+    "scale": "SDV1, fixed 0-1, no mesh overlay"
+  },
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}
