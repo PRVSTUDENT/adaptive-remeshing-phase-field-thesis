@@ -1,0 +1,46 @@
+{
+  "stage": "BAND8_RUNNING_ODB_INC900_RIGHT_LIGAMENT_CRACK_LIVE996",
+  "job": {"pbs": "1431457.mmaster02", "job_name": "PK_NORM_R3_CASE3_BAND8_EQ", "queue": "longq", "state": "R", "walltime_at_snapshot": "41:20:52", "walltime_limit_h": 168, "recheck_walltime": "41:28:54", "recheck_state": "R", "recheck_note": "latest dat RF2 ~0.410 kN, still above 5% target; job still running"},
+  "snapshots": {
+    "method": "read-only copies while solver kept running; no PBS job submitted, stopped or modified",
+    "odb_copy": "odb_snapshot_v5.odb (4,222,615,552 bytes), 10 Step-2 frames 0..900",
+    "dat_snapshot_sha256": "8BB6045E85A7EF74040DB8249B93522A688DB42CEAD21AB78C62BC51B7CDF45C",
+    "sta_snapshot_sha256": "7250ADA1BDF889350B145BEFA5BFDAA569F43B3C91DE092531D0C28AE01EDF05"
+  },
+  "peak_so_far": {"rf2_kn": 4.820729, "u2_mm": 0.07055151, "step": 2, "increment": 85},
+  "latest_complete_odb_frame": {"increment": 900, "step_time": 0.82350528599, "u2_mm": 0.29255063, "rf2_kn": 0.83504882, "rf2_pct_peak_so_far": 17.32},
+  "latest_live": {"sta_increment": 996, "sta_step_time": 0.885, "dat_increment": 996, "step_time_exact": 0.88458477, "u2_mm": 0.31091149, "rf2_kn": 0.41571567, "rf2_pct_peak_so_far": 8.62, "increment_size": 0.001},
+  "progress": {
+    "since_live_inc833": {"u2_mm": 0.27621309, "rf2_kn": 1.2976133, "pct_peak": 26.92, "delta": {"inc": 163, "wall_h": 8.2903, "step_time": 0.115428, "u2_mm": 0.0346984, "rf2_kn": -0.8818976, "pct_peak": -18.29}},
+    "rates_inc833_to_996": {"increments_per_hour": 19.66, "step_time_per_hour": 0.013923, "u2_mm_per_hour": 0.004185, "rf2_kn_per_hour": -0.106377},
+    "since_damage_frame_inc800": {"delta_inc_to_900": 100, "delta_step_time": 0.087349, "delta_u2_mm": 0.026258, "delta_rf2_kn": -0.464747, "delta_inc_to_live996": 196, "delta_u2_to_live996_mm": 0.044618, "delta_rf2_to_live996_kn": -0.884081}
+  },
+  "damage_inc900": {
+    "max": 1.0, "mean": 0.047058,
+    "d_gt_0.5": {"count": 2969, "x_mm": [10.0203, 53.1720], "y_mm": [14.0230, 70.3829], "rightmost_mm": [53.1720, 48.0537], "count_right_of_x46.5": 665},
+    "d_gt_0.9": {"count": 1060, "x_mm": [10.0429, 52.3269], "y_mm": [14.7186, 70.1026], "rightmost_mm": [52.3269, 48.0246], "count_right_of_x46.5": 236},
+    "components": {
+      "left_notch_to_central_hole": {"d_gt_0.5_size": 2236, "d_gt_0.9_size": 795, "note": "unchanged from inc800"},
+      "new_right_ligament_crack": {"d_gt_0.5_size": 678, "d_gt_0.5_x_mm": [46.2973, 53.1720], "d_gt_0.5_y_mm": [47.1995, 49.7963], "d_gt_0.9_size": 240, "d_gt_0.9_x_mm": [46.3804, 52.3269], "d_gt_0.9_y_mm": [47.7601, 49.3747], "touching_holes": ["central"], "dist_central_mm": 0.0807}
+    },
+    "main_crack_progressed_beyond_hole": true,
+    "extension_beyond_hole_right_boundary_x46.5_mm": {"d_gt_0.5": 6.672, "d_gt_0.9": 5.827},
+    "connected_to_right_edge": false, "connected_central_to_small_holes": false,
+    "secondary_small_holes": {"lower": {"inc800_max": 0.9894, "inc900_max": 0.9921, "inc800_gt0.5": 51, "inc900_gt0.5": 55, "inc800_gt0.9": 23, "inc900_gt0.9": 25}, "upper": {"inc800_max": 0.1996, "inc900_max": 0.2222, "inc800_gt0.5": 0, "inc900_gt0.5": 0, "inc800_gt0.9": 0, "inc900_gt0.9": 0}},
+    "comparison_inc800_to_inc900": "New right-ligament damage component nucleated at the central hole's right boundary (x=46.5) and grew to x=53.17 mm (d>0.5) / 52.33 mm (d>0.9), 665 elements >0.5 and 236 >0.9 right of x=46.5. Left notch-to-hole component unchanged; lower small-hole secondary damage grew slightly; upper halo remains faint."
+  },
+  "rf2_trend": "decreasing strongly: inc800 1.2997962 -> inc900 0.8350488 -> live inc996 0.4157157 kN (RF2 -48.6% over the inc833->996 window, -0.1064 kN/h)",
+  "complete_fracture": false,
+  "complete_fracture_basis": "live RF2 0.4157157 kN = 8.62% of peak-so-far 4.820729 kN > 5% target 0.241036 kN; recheck ~0.410 kN still above target; job still running",
+  "estimates": {"hours_to_prescribed_step_end": 8.29, "hours_to_5pct_rf2_at_current_slope": 1.64, "plausible_before_step_end": true, "assumptions": "linear extrapolation of measured inc833->996 window (8.29 h wall), constant dt=0.001 and steady/current softening rate; crack acceleration shortens both estimates"},
+  "figures": {
+    "full_plate_damage_only_inc900": "figures/normal_baseline_r3/case3_band8_odb_inc900_damage_full_20261226.png",
+    "zoom_right_ligament_damage_only_inc900": "figures/normal_baseline_r3/case3_band8_odb_inc900_damage_zoom_right_ligament_20261226.png",
+    "mesh_only": "figures/normal_baseline_r3/case3_band8_mesh_only_20261226.png",
+    "style": "inferno, fixed d=0-1, colour-bar label 'Phase-field damage, d', no internal title, no mesh overlay on damage; zoom axes (18..66, 32..78) identical to inc800 zoom; full axes (-1..66, -1..121)"
+  },
+  "rf_u_csv": "project_coordination/logs/b8_v5_curve.csv (1046 accepted states from (0,0) through inc996)",
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}
