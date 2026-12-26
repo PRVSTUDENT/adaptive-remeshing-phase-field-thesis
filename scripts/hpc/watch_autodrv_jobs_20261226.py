@@ -29,6 +29,11 @@ JOBS = {
         "remote_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_entryq",
         "dest": "auto_harvest_watch/1431575_c2_r2",
     },
+    "1431577.mmaster02": {
+        "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R2",
+        "remote_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c4_singlejob_v21disc4l0_guardfix_r2_entryq",
+        "dest": "auto_harvest_watch/1431577_c4_r2",
+    },
 }
 def log(msg: str) -> None:
     WATCH.mkdir(parents=True, exist_ok=True)

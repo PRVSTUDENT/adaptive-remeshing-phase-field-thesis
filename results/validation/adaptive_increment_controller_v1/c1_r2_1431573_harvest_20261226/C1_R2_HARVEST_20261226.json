@@ -1,0 +1,259 @@
+{
+  "schema": "C1_R2_1431573_HARVEST_V1",
+  "date": "2026-12-26",
+  "case_id": "case1",
+  "pbs": {
+    "job_id": "1431573.mmaster02",
+    "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R2",
+    "queue": "longq",
+    "state": "F",
+    "exit_status": 0,
+    "walltime": "00:51:15",
+    "walltime_sec": 3075,
+    "cput": "00:50:24",
+    "cput_sec": 3024,
+    "exec_host": "mnode005/1",
+    "qtime_local": "2026-12-26 15:40:58",
+    "stime_local": "2026-12-26 16:04:47"
+  },
+  "termination_reason": "GATE_BREACH_AFTER_4_ATTEMPTS_MAX_HALVINGS_3_PRESERVE_FOR_REVIEW",
+  "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+  "phase": "terminal",
+  "last_accepted_cycle": 24,
+  "last_accepted_attempt": "cycle24_att03_h1_r5",
+  "complete_fracture_reached": false,
+  "severed": false,
+  "retained_peak_rf2_kN": 0.77496236,
+  "final_u2_mm": 0.007125,
+  "final_rf2_kN": 0.44558794,
+  "terminal_rf2_pct_of_peak": 57.498,
+  "severance_threshold_kN": 0.038748118,
+  "target_check": "RF2<=0.038748118 kN NOT reached (final 0.44558794 kN)",
+  "peak": {
+    "solver_increment_kN": 0.77496236,
+    "solver_u2_mm": 0.0060690843,
+    "fixed_peak_kN": 0.79323279,
+    "fixed_delta_kN": -0.01827043000000006,
+    "fixed_delta_pct": -2.3032872859428895,
+    "previous_thesis_peak_kN": 0.75308335
+  },
+  "r2_stop_cycle": {
+    "cycle": 25,
+    "attempts": 6,
+    "accepted": 0,
+    "enlarge_events": 2,
+    "enlarge_levels_used": [
+      1,
+      2
+    ],
+    "coverage_halving_events": 0,
+    "gate_breach_halvings": 3,
+    "final_halving_level": 3,
+    "final_enlarge_level": 2,
+    "attempts_detail": [
+      {
+        "attempt_id": "cycle25_att01_h0_r6",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 0,
+        "coverage_enlarge_level": 0,
+        "policy": "enlarge_path_ahead_retry",
+        "rf2_kN": 0.38131761,
+        "pct_peak": 49.2047,
+        "elems": 13979,
+        "reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_45_NODES_MAXD_0.4317",
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_53_ELEMS_MAXH_0.007716MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+        ]
+      },
+      {
+        "attempt_id": "cycle25_att02_h0_r6",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "halving_level": 0,
+        "coverage_enlarge_level": 1,
+        "policy": "enlarge_path_ahead_retry",
+        "rf2_kN": 0.38095183,
+        "pct_peak": 49.1575,
+        "elems": 14480,
+        "reasons": [
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_11_ELEMS_MAXH_0.007716MM"
+        ]
+      },
+      {
+        "attempt_id": "cycle25_att03_h0_r6",
+        "status": "REJECTED_GATE_BREACH",
+        "halving_level": 0,
+        "coverage_enlarge_level": 2,
+        "policy": null,
+        "rf2_kN": 0.38085233,
+        "pct_peak": 49.1446,
+        "elems": 18476,
+        "reasons": [
+          "RF2_HOLD_JUMP_-5.0098PCT_OUTSIDE_PM5PCT"
+        ]
+      },
+      {
+        "attempt_id": "cycle25_att04_h1_r6",
+        "status": "REJECTED_GATE_BREACH",
+        "halving_level": 1,
+        "coverage_enlarge_level": 2,
+        "policy": null,
+        "rf2_kN": 0.40255154,
+        "pct_peak": 51.9447,
+        "elems": 18476,
+        "reasons": [
+          "RF2_HOLD_JUMP_-5.0098PCT_OUTSIDE_PM5PCT"
+        ]
+      },
+      {
+        "attempt_id": "cycle25_att05_h2_r6",
+        "status": "REJECTED_GATE_BREACH",
+        "halving_level": 2,
+        "coverage_enlarge_level": 2,
+        "policy": null,
+        "rf2_kN": 0.40632398,
+        "pct_peak": 52.4314,
+        "elems": 18476,
+        "reasons": [
+          "RF2_HOLD_JUMP_-5.0098PCT_OUTSIDE_PM5PCT"
+        ]
+      },
+      {
+        "attempt_id": "cycle25_att06_h3_r6",
+        "status": "REJECTED_GATE_BREACH",
+        "halving_level": 3,
+        "coverage_enlarge_level": 2,
+        "policy": null,
+        "rf2_kN": 0.4055043,
+        "pct_peak": 52.3257,
+        "elems": 18476,
+        "reasons": [
+          "RF2_HOLD_JUMP_-5.0098PCT_OUTSIDE_PM5PCT"
+        ]
+      }
+    ]
+  },
+  "history_rejections_total": 22,
+  "accepted_cycles_total": 24,
+  "guard": {
+    "r2_cycle25_enlargements": 2,
+    "r2_cycle25_coverage_halvings": 0,
+    "r2_cycle25_gate_breach_halvings": 3,
+    "history_previous_rejections": 16,
+    "total_rejected": 22
+  },
+  "healing": {
+    "accepted_d_max": 0,
+    "accepted_h_max": 0,
+    "all_rows_d_max": 0,
+    "all_rows_h_max": 0
+  },
+  "snaps": {
+    "snap_exception_applied_count": 0,
+    "documented_snap_accept_count": 0,
+    "r2_rejected_snap_reasons": "att03-att06 evaluated RF2_NOT_BELOW_THRESHOLD; no snap exception accepted; stop STOPPED_PHYSICAL_SNAP_EVENT after 4 gate-breach attempts max_halvings3"
+  },
+  "elements": {
+    "final_accepted": 13450,
+    "final_q4": 4990,
+    "final_t3": 8460,
+    "final_nodes": 9358,
+    "r2_max_rejected": 18476,
+    "history_accepted_max": 13450
+  },
+  "cost": {
+    "pbs_walltime_sec": 3075,
+    "pbs_cput_sec": 3024,
+    "r2_continuation_cycle25": {
+      "attempts": 6,
+      "accepted": 0,
+      "rejected": 6,
+      "preprocessing_sec": 172.874,
+      "solver_sec": 2765.66,
+      "postprocess_sec": 129.792,
+      "total_cycle_sec": 3068.375,
+      "rejected_total_cycle_sec": 3068.375,
+      "rejected_solver_sec": 2765.66
+    },
+    "earlier_history_before_cycle25": {
+      "rows": 41,
+      "accepted": 25,
+      "rejected": 16,
+      "preprocessing_sec": 403.483,
+      "solver_sec": 10200.772,
+      "postprocess_sec": 638.169,
+      "total_cycle_sec": 11242.624,
+      "note": "includes coarse_donor + accepted c1-c24 + prior c17-c24 rejected history"
+    },
+    "recorded_history_totals": {
+      "accepted_cycle_attempts_count": 24,
+      "accepted_preprocessing_sec": 193.928,
+      "accepted_solve_sec": 4366.061,
+      "attempt_rows": 47,
+      "coarse_donor_preprocessing_sec": 0.106,
+      "coarse_donor_solve_sec": 971.782,
+      "interrupted_preprocessing_sec": 0.0,
+      "interrupted_solve_sec": 0.0,
+      "preprocessing_share_pct": 4.03,
+      "rejected_attempts_count": 22,
+      "rejected_preprocessing_sec": 382.323,
+      "rejected_share_pct": 58.65,
+      "rejected_solve_sec": 7628.589,
+      "solve_share_pct": 90.6,
+      "total_cutbacks": 0,
+      "total_cycle_sec": 14311.0,
+      "total_increments": 2379,
+      "total_iterations": 17262,
+      "total_postprocess_sec": 767.961,
+      "total_preprocessing_sec": 576.357,
+      "total_rejected_cycle_sec": 8393.178,
+      "total_solve_sec": 12966.432
+    }
+  },
+  "rfu": {
+    "csv": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_V21DISC4L0_R2_FINAL_RF_u_FROM_ZERO_20261226.csv",
+    "rows": 434,
+    "peak": [
+      0.0060690843,
+      0.77496236
+    ],
+    "terminal": [
+      0.007125,
+      0.44558794
+    ],
+    "note": "identical accepted c1-c24 curve retained; R2 added zero accepted cycles (cycle25 all 6 attempts rejected)"
+  },
+  "images": {
+    "mesh_only": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_cycle24_mesh_only.png",
+    "damage_only": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_cycle24_damage_only.png",
+    "overlay": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_RF_u_OVERLAY_20261226.png"
+  },
+  "source_files": {
+    "full_history_sha256": "47A68912BBA9BFC414E63FB989C1C9B9331090483585EA90E89F62531A7C36F2",
+    "run_summary_sha256": "FF8186CA61FB70E4DB5EEF0968CA6E555814E6348D2A381D776F240CF24096E7",
+    "checkpoint_sha256": "79D8C3ADBB564CC5FA183B503F5D7DDF6AEFA2EBFADFA5C40C58119B06584179"
+  },
+  "thesis_case1_result_replaced": false,
+  "artifacts": {
+    "overlay_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_RF_u_OVERLAY_20261226.png",
+      "sha256": "B1A953144F087496E2F338512568911665CE81637B48DBC57FF70F7DD845297F"
+    },
+    "mesh_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_cycle24_mesh_only.png",
+      "sha256": "DF463D4E8388C30FE329CEF748D340470C04364D994C2CDC8343CD6882BDAE88"
+    },
+    "damage_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_cycle24_damage_only.png",
+      "sha256": "5A4C06C6CD8E33955F43C4DDAD17947655FB309A088B3E1289E6568EAB7D8EA9"
+    },
+    "rfu_csv": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_V21DISC4L0_R2_FINAL_RF_u_FROM_ZERO_20261226.csv",
+      "sha256": "CB494A9BF940AC422D6DA01D50F3FFA4F3F942C7E2F3E48E9200B9EBFA1B393F"
+    },
+    "report_md": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_HARVEST_20261226.md",
+      "sha256": "067C946E11E1541002843B91F2D3C1D8879E26386C8F327FC7DA153DC9B46816"
+    }
+  }
+}
