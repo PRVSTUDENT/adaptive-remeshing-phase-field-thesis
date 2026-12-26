@@ -1,0 +1,158 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C4DEL-C3R3-SUBMIT-20261226-025]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C4DEL-C3R3-SUBMIT-20261226-025",
+  "task_id": "AUTODRV_C4DEL_C3R3_SUBMIT_20261226_025",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Case4 1431564 deleted; combined-rejection guard fix tested 8/8; Case3 Variant B R3 1431565 submitted longq; 1431472 and 1431562 unchanged running",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "8a913c3d0c00c05093d146e2f76b0448b11cb4a4",
+  "model_used": "Command Code coordinator (qdel Case4, combined-rejection guard implementation and tests, Case3 R3 package/preflight/submission, unattended auto-harvest GitHub watcher; no changes to 1431472 or 1431562).",
+  "pbs_ids_immediate": {
+    "1431564.mmaster02": {
+      "status": "DELETED_BY_QDEL",
+      "final_state": "F",
+      "final_exit_status": 271,
+      "walltime": "00:04:13",
+      "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX",
+      "note": "qdel confirmed E->F; no duplicate resubmission"
+    },
+    "1431565.mmaster02": {
+      "status": "R",
+      "queue": "longq",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R3",
+      "exec_host": "mnode042/0",
+      "qtime_local": "2026-12-26 12:50:29",
+      "stime_local": "2026-12-26 12:50:33",
+      "walltime_at_check": "00:00:26",
+      "memory_gb": 64,
+      "walltime_limit_h": 168,
+      "resumed_from_cycle": 6,
+      "resumed_from_u2_mm": 0.071380951,
+      "resumed_from_rf2_kN": 3.9014177,
+      "resumed_from_elements": 17620,
+      "first_attempt": "cycle07_att01_h0_r3",
+      "first_attempt_target_u2_mm": 0.083880951,
+      "advance_mm": 0.0125,
+      "coverage_enlarge_level": 0,
+      "datacheck": "PASS_BOTH"
+    },
+    "1431562.mmaster02": {
+      "status": "R",
+      "queue": "mediumq",
+      "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX",
+      "role": "continues unchanged"
+    },
+    "1431472.mmaster02": {
+      "status": "R",
+      "queue": "longq",
+      "job_name": "PK_NORM_R3_CASE2R3_LONGQ_EQ",
+      "role": "fixed Case2 rerun continues unchanged"
+    }
+  },
+  "guard_correction": {
+    "rule": "Any coarse-ahead coverage rejection triggers coverage enlargement first regardless of simultaneous outside-refined damage while enlargement levels remain; advance halving only after max enlargements with outside-refined damage persisting, or when no coarse-ahead reason exists.",
+    "tests": "8 passed (test_autonomous_driver_guard_enlarge.py), including combined-rejection enlarge-first and halving-after-enlargement-exhausted runtime cases.",
+    "case3_r3_preserved": {
+      "disc_radius_l0": 6.0,
+      "remesh_interval_mm": 0.0125,
+      "step2_max_u2_increment_mm": 0.0015625,
+      "geometry_physics_uel": "unchanged",
+      "hold_gate_pct": 5.0,
+      "healing": "zero",
+      "snap_policy": "unchanged",
+      "severance_fraction": 0.05,
+      "max_enlarge": 3,
+      "max_coverage_halvings": 8
+    }
+  },
+  "case4_deletion": {
+    "job_id": "1431564.mmaster02",
+    "confirmation": "qdel accepted; E then F; Exit 271; walltime 00:04:13",
+    "once_only_accounting_preserved": true,
+    "resubmitted": false,
+    "future_priority": [
+      "Case3",
+      "Case1",
+      "Case2",
+      "Case4"
+    ]
+  },
+  "automation": {
+    "driver_checkpointing": "enabled per attempt in running packages",
+    "auto_harvest_watcher_pid": 17608,
+    "auto_harvest_watcher_log": "results/validation/adaptive_increment_controller_v1/auto_harvest_watch/watcher.log",
+    "watched_jobs": [
+      "1431562.mmaster02",
+      "1431565.mmaster02"
+    ],
+    "github_publishing": "auto-harvest watcher commits and pushes lightweight evidence on termination; 1431472 untouched",
+    "note": "Auto-harvest watcher covers both running autodrive jobs; fixed Case2 1431472 is left unchanged."
+  },
+  "image_manifest": [],
+  "image_manifest_note": "No new completed solution exists in this submission/deletion turn; no old or mixed-revision images are presented as fresh. Final harvest images will be published at job completion.",
+  "artifact_links": {
+    "case3_r18_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v18.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a913c3d0c00c05093d146e2f76b0448b11cb4a4/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v18.json",
+      "sha256": "14AA1E9170FB9E5FA45229A4DCE006D48C6324A19F9D22C19529343E23E3A0DA",
+      "revision_commit_sha": "8a913c3d0c00c05093d146e2f76b0448b11cb4a4"
+    },
+    "case3_r3_manifest": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r3_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R3_MANIFEST.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a913c3d0c00c05093d146e2f76b0448b11cb4a4/models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r3_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R3_MANIFEST.json",
+      "sha256": "D75E0A4B5FFDF4529A92F8081F7D312A1A25ED6B8A9EF23C6C2983CB394767BA",
+      "revision_commit_sha": "8a913c3d0c00c05093d146e2f76b0448b11cb4a4"
+    },
+    "case3_r3_submit_proof": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r3_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261226_C3_R3.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a913c3d0c00c05093d146e2f76b0448b11cb4a4/models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r3_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261226_C3_R3.json",
+      "sha256": "E9BD14A971FFED23F0A4363BBDBD7577241F7153D8ECB193128232EE72F2571F",
+      "revision_commit_sha": "8a913c3d0c00c05093d146e2f76b0448b11cb4a4"
+    },
+    "guard_tests": {
+      "path": "results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_guard_enlarge.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a913c3d0c00c05093d146e2f76b0448b11cb4a4/results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_guard_enlarge.py",
+      "sha256": "4B7A3C47C4CE65766F92107F47F397A99B14911818B19D9B28680FCB488F2B4E",
+      "revision_commit_sha": "8a913c3d0c00c05093d146e2f76b0448b11cb4a4"
+    },
+    "driver_guard_patch": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a913c3d0c00c05093d146e2f76b0448b11cb4a4/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py",
+      "sha256": "0B21457D81404402A7B8A940710647F2C7B19F15CE42C137CA9218185985ECA8",
+      "revision_commit_sha": "8a913c3d0c00c05093d146e2f76b0448b11cb4a4"
+    },
+    "c4_qdel_confirmation": {
+      "path": "project_coordination/C4_1431564_QDEL_CONFIRMATION_20261226.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a913c3d0c00c05093d146e2f76b0448b11cb4a4/project_coordination/C4_1431564_QDEL_CONFIRMATION_20261226.json",
+      "sha256": "855323BE62CAC82CC16780EC5471BC2715B6B8715B7D2B5CA137E947D511193D",
+      "revision_commit_sha": "8a913c3d0c00c05093d146e2f76b0448b11cb4a4"
+    },
+    "auto_harvest_watcher": {
+      "path": "scripts/hpc/watch_autodrv_jobs_20261226.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a913c3d0c00c05093d146e2f76b0448b11cb4a4/scripts/hpc/watch_autodrv_jobs_20261226.py",
+      "sha256": "8E9276394868E4E2841B78392DF4D2C7E454AE1755D196F8A506FFDBD0744D5E",
+      "revision_commit_sha": "8a913c3d0c00c05093d146e2f76b0448b11cb4a4"
+    },
+    "c4_package_build": {
+      "path": "results/validation/adaptive_increment_controller_v1/C4_GUARD_CORRECTION_PACKAGE_BUILD_20261226.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8a913c3d0c00c05093d146e2f76b0448b11cb4a4/results/validation/adaptive_increment_controller_v1/C4_GUARD_CORRECTION_PACKAGE_BUILD_20261226.json",
+      "sha256": "3FB26506EE8B5BF9D5FDF52DAACB71D35C35D269F60F971763511CBCD2263DC0",
+      "revision_commit_sha": "8a913c3d0c00c05093d146e2f76b0448b11cb4a4"
+    }
+  },
+  "requested_supervisor_response": {
+    "instructions": "Return exactly ONE json-fenced JSON object with protocol=CHATGPT_SUPERVISOR_V1, matching correlation_id/task_id/goal_id, canonical_rules_sha256, decision APPROVE|REJECT|INSUFFICIENT_EVIDENCE, action WAIT|CONTINUE|DIAGNOSE|STOP, master_goal_status=OPEN, next_instruction_to_antigravity and top-level next_operation research_contract. Confirm Case4 deletion confirmed, combined guard fix validated, Case3 R3 1431565 running from accepted c6, 1431472/1431562 unchanged; specify monitoring/harvest next."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "Case4 1431564 deleted before useful output; combined-rejection guard implementation unit-tested only offline 8/8 and not yet proven in a live completed run. Case3 R3 1431565 is running cycle7 from accepted c6; complete fracture unproven.",
+    "expected_numerical_result": "Combined-rejection enlargement allows Case3 Variant B to progress beyond cycle6 toward RF2<=5% peak (<=0.2378 kN) with healing zero and final harvest evidence published; Case1 1431562 continues to completion.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}

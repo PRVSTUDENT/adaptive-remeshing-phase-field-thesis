@@ -31,8 +31,11 @@ def active_ids() -> set[str]:
     ids = set()
     for line in r.stdout.splitlines():
         tok = line.strip().split()
-        if tok and tok[0].endswith(".mmaster02"):
-            ids.add(tok[0])
+        if not tok:
+            continue
+        head = tok[0].replace("*", "")
+        if "." in head and head.split(".", 1)[0].isdigit():
+            ids.add(head.split(".", 1)[0])
     return ids
 def run(cmd: list[str]) -> None:
     r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
@@ -48,11 +51,18 @@ def main() -> int:
             for jid, spec in JOBS.items():
                 if jid in done:
                     continue
-                if jid in act:
+                if jid.split(".", 1)[0] in act:
                     continue
-                # Job no longer active: harvest one-shot and publish evidence.
+                # Job confirmed absent from active queue: harvest once after termination.
                 dest = ROOT / "results/validation/adaptive_increment_controller_v1" / spec["dest"]
                 marker = dest / "harvest_audit.json"
+                if marker.is_file():
+                    audit = json.loads(marker.read_text(encoding="utf-8"))
+                    qstat = audit.get("qstat") or {}
+                    state = str(qstat.get("job_state", "")).upper()
+                    if state not in {"F", "C"} and not (audit.get("run_summary") or {}).get("status"):
+                        log(f"marker_not_terminal_skip {jid} state={state}")
+                        continue
                 if not marker.is_file():
                     log(f"harvest_start {jid}")
                     run([sys.executable, str(HARVEST), "--job-id", jid, "--remote-dir", spec["remote_dir"],
