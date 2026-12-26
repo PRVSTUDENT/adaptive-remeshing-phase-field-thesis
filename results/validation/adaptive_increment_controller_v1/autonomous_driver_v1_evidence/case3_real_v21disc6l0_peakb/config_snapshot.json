@@ -1,0 +1,231 @@
+{
+  "config": {
+    "case_id": "case3",
+    "coarse_donor": {
+      "campaign_id": "AUTONOMOUS_DRIVER_V1_CASE3",
+      "causal_cutoff": {
+        "expected_from_recorded": {
+          "note": "Broad damage/tip-derived C3 donor from post-snap accepted cycle4 snapshot of 1431023 (d>=0.5 band 6*l0; no predefined path coordinates); cutoff max_d_threshold=0.30.",
+          "source": "build_c3_broad_refined_donor_20261222.py; snapshot sha F0CE3B1E...296A3F"
+        },
+        "fallback": "last_frame",
+        "rule": "max_d_threshold",
+        "scan": "chronological_first_crossing",
+        "threshold": 0.3
+      },
+      "deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp",
+      "job_base": "AUTOC3_C00_COARSE",
+      "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+    },
+    "coverage_guard": {
+      "ahead_h_guard_l0": 4.0,
+      "damage_threshold": 0.15,
+      "enabled": true,
+      "hotspot_damage_threshold": 0.3,
+      "hotspot_min_nodes": 1,
+      "max_coverage_halvings": 8,
+      "notes": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), (c) crack tip comes within 2*l0 of coarse/refined element boundary, or (d) an element within 4*l0 ahead of the tip has h>l0/2. Does not weaken force/healing gates.",
+      "refined_h_over_l0": 0.5,
+      "tip_margin_l0": 2.0
+    },
+    "cycle": {
+      "cosine_ramp_points": 41,
+      "documented_snap_accept": {
+        "enabled": true,
+        "require_healing_zero": true,
+        "require_rf2_falling": true
+      },
+      "early_intervention": {
+        "advance_scale": 0.5,
+        "enabled": false,
+        "max_d_threshold": 0.2
+      },
+      "hold_gate_pct": 5.0,
+      "iteration_cap": 80,
+      "late_stage": {
+        "enabled": false,
+        "rf2_below_pct_of_peak": 50.0,
+        "step2_num_increments": 120,
+        "step2_settle_frac": 0.49,
+        "u2_advance_mm": 0.003125
+      },
+      "max_cycles": 40,
+      "max_halvings": 3,
+      "peak_diagnostic_stop": {
+        "enabled": true,
+        "notes": "Stop the peak diagnostic after RF2 falls to <=80% of accepted peak or u2 reaches 0.090 mm, whichever first; terminal checkpoint preserved for continuation of the better variant.",
+        "rf2_fraction_of_peak": 0.8,
+        "u2_limit_mm": 0.09
+      },
+      "refinement": {
+        "multi_hotspot": {
+          "damage_node_threshold": 0.3,
+          "disc_radius_l0_mult": 6.0,
+          "enabled": true,
+          "guard_margin_l0_mult": 2.0,
+          "min_hotspot_nodes": 1,
+          "notes": "Detect separated d>=0.30 hotspots connected on the donor mesh; each hotspot node defines a 6*l0 refinement disc with 2*l0 guard margin and per-hotspot path-ahead guard; h<=l0/2 enforced; no future path seeded."
+        },
+        "ratio": 1.25,
+        "red_green": {
+          "allowed_max_level": 6,
+          "apply_arc_snapback": true,
+          "corridor": {
+            "corridor_x_max_mm": 65.0,
+            "corridor_x_min_mm": 0.0,
+            "corridor_y_max_mm": 120.0,
+            "corridor_y_min_mm": 0.0,
+            "damage_node_threshold": 0.15,
+            "half_height_mm": 3.0,
+            "hole_clearance_mm": 0.5,
+            "include_damage_wake": true,
+            "tip_ahead_mm": 3.0,
+            "wake_back_mm": 0.5
+          },
+          "enforce_donor_h_le_l0_half": true,
+          "flank_aware": true,
+          "max_elem_d_elem": 0.6,
+          "max_refinement_iterations": 6,
+          "min_elem_area_mm2": 0.015,
+          "notes": "R5 fix: allowed_max_level 4->6 and max_refinement_iterations 5->6 after R4 1431324 cycle52 hit DONOR_H_GUARD_UNSATISFIED (h_max=0.2528 > 0.1425, cap=4) right of central hole in coarse background Q4 region; offline cycle51 test confirmed lvl=4/5 fail, lvl=6 passes h<=l0/2=0.1425 unchanged.",
+          "zz_top_count": 180,
+          "zz_top_frac": 0.04
+        },
+        "strategy": "red_green_current"
+      },
+      "rollback": {
+        "allow_config_change_on_resume": true,
+        "allow_config_change_on_snap_resume": true,
+        "halve_on_step1_hold_breach": true,
+        "policy": "half_advance",
+        "restart_last_accepted_on_resume": false,
+        "resume_after_terminal_snap": true
+      },
+      "severance": {
+        "rf2_fraction_of_peak": 0.05
+      },
+      "snap_exception": {
+        "disclose": true,
+        "enabled": true,
+        "max_abs_e_fr_hold_jump_pct": 10.0,
+        "require_falling_rf2": true,
+        "require_healing_zero": true,
+        "rf2_below_pct_of_peak": 40.0
+      },
+      "step1_line_search": false,
+      "step1_time_inc_controls": [
+        120,
+        120,
+        140,
+        200,
+        150,
+        4,
+        100,
+        10
+      ],
+      "step2_extrapolation": "NO",
+      "step2_line_search": false,
+      "step2_max_u2_increment_mm": 0.0015625,
+      "step2_num_increments": 8,
+      "step2_ramp": "cosine",
+      "step2_settle_frac": 0.49,
+      "stop_on_invariant_hold_breach": true,
+      "u2_advance_mm": 0.0125,
+      "wall_budget_sec": 122400.0
+    },
+    "donor_h_guard": {
+      "enabled": true,
+      "max_h_over_l0": 0.5,
+      "tip_radius_l0_mult": 3.0
+    },
+    "geometry": {
+      "bc_collar": {
+        "enabled": true,
+        "include_nodesets": [
+          "N_TOP",
+          "N_BOTTOM",
+          "N_PIN"
+        ],
+        "radius_mm": 2.0
+      },
+      "bc_mode": "pin_hole_pull",
+      "expected_holes": 3,
+      "fix_bottom_u1_all": true,
+      "hole_radius_check_tol_mm": 1.5e-05,
+      "notch_root_x_mm": 10.0,
+      "plate_bounds": [
+        0.0,
+        65.0,
+        0.0,
+        120.0
+      ],
+      "rp_coords_mm": [
+        20.0,
+        100.0
+      ],
+      "slit_a0": 10.0,
+      "slit_thickness_mm": 0.4,
+      "slit_y": 70.0,
+      "tip_d_threshold": 0.5,
+      "tip_rule": "max_x_d_ge_threshold",
+      "voids": [
+        {
+          "name": "central_hole",
+          "r": 10.0,
+          "x": 36.5,
+          "y": 51.0
+        },
+        {
+          "name": "lower_pin_hole",
+          "r": 5.0,
+          "x": 20.0,
+          "y": 20.0
+        },
+        {
+          "name": "upper_pin_hole",
+          "r": 5.0,
+          "x": 20.0,
+          "y": 100.0
+        }
+      ]
+    },
+    "l0_mm": 0.285,
+    "material": {
+      "E_gpa": 210.0,
+      "gc_kn_mm": 0.00228,
+      "k_res": 1e-07,
+      "nu": 0.3,
+      "provenance": "Frozen benchmark constants from configs/remeshing/method_c_case3_notched_plate.json; unchanged by driver."
+    },
+    "note": "25 Dec 2026 Case3 peak diagnostic Variant B: fresh from initial coarse/disc mesh (R=6*l0=1.71 mm at notch tip 10,70); same generic disc radius R=6*l0 applied consistently to initial notch-tip donor disc and subsequent damage-triggered tip/hotspot discs; same geometry/holes/BC/material/UEL/refinement h<=l0/2; nominal remesh interval 2x current 0.00625=0.0125 mm; Step-2 max prescribed increment 0.0125/8=0.0015625 mm enforced generically from actual cosine amplitude; early_intervention and late_stage advance overrides disabled (only coverage-guard halving changes interval); post-cycle coverage guard enabled; stop at RF2<=80% peak or u2>=0.090 mm; snap_exception/documented_snap_accept, hold gate 5%, healing 0, severance 5% unchanged; no hard-coded crack path; mediumq 64GB/36h.",
+    "path_ahead_guard": {
+      "enabled": true,
+      "max_ahead_mm": 3.0,
+      "max_tip_jump_mm": 10.0,
+      "max_tip_regression_mm": 0.5
+    },
+    "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
+    "solver": {
+      "abaqus_executable": "abaqus",
+      "backend": "abaqus",
+      "cpus": 1,
+      "inactivity_timeout_sec": 7200.0,
+      "job_prefix": "AUTOC3",
+      "memory_gb": 64,
+      "notes": "Single rank serial inside one 64GB/36h mediumq PBS allocation (1430584 peak mem 20.68GB).",
+      "per_attempt_timeout_sec": 14400.0
+    },
+    "status": "CONFIGURED_PINHOLE_BC_UPGRADED_DRIVER",
+    "title": "C3 V21DISC6L0 PEAKB diagnostic: nominal 0.0125mm remesh, Step-2 max 0.0015625mm, coverage guard",
+    "upgrade_note": "AUTODRV C3 V21RFD frozen v2.3.0 donor fix: starts from refined donor PK_C3_PA_D0RFD_H05 (15320 el; notch-tip band h<=l0/2; conforming, 3/3 holes untouched) generated from path-ahead refined mesh with virgin coarse C3 loading/BC template; first remesh trigger causal max_d~0.30 unchanged; path-ahead guard unchanged; late-stage smaller advance/stronger settle below 50% peak and documented snap exception same criteria as C1 V21; frozen UEL/gates/params unchanged. | V21RFD3: broad damage/tip-derived refined donor (13,655 el; h<=l0/2 band 6*l0, max h/l0 0.4971; 3/3 holes untouched) to prevent cycle5 corridor-expansion hold jump. | V21DISC4L0: framework step-0 disc-only donor (R=4*l0 at notch/initial tip, h<=l0/2 inside disc, Case2 thin hole annulus only, no path band); approved visually via HND-AUTODRV-DISC4L0-APPROVAL-20261222-001 (APPROVE Cases1-3, HOLD Case4); donor deck sha256=B9DAADE5B916D9049563E9C62515C6CDCF3CCEC7127B9972F9777A14D754CCA2; cycle V21 parameters/gates/healing/snap unchanged. | V21DISC4L0_R1: owner-directed rollback logic fix: Step1 hold-only breach halving retry from last accepted donor; terminal-snap resume h1 advance=previous/2, h2 /4, h3 /8 (max 3), re-equilibrate/check each; cosine ramp, settle_frac=0.48; hold gate 5%, healing0, severance 5% unchanged; same disc donor sha256=B9DAADE5B916D9049563E9C62515C6CDCF3CCEC7127B9972F9777A14D754CCA2; no wider refinement/radius change. | V21DISC4L0_R2 owner-approved early intervention: trigger max_d>=0.20 halves next advance (advance/2 before snap cycle); cosine ramp 41 points, settle_frac 0.49; resume restarts from last accepted donor; rollback /2,/4,/8 max3 preserved; documented snap accepted only if hold >5% with d/h healing0 and RF2 falling; then continue post-snap to severance; same disc donor sha256=B9DAADE5B916D9049563E9C62515C6CDCF3CCEC7127B9972F9777A14D754CCA2; no wider refinement/radius change; hold gate/healing/severance unchanged. | V21DISC4L0_R3 owner-directed multi-hotspot checkpoint-resume from accepted cycle16 after cycle15 central-hole audit: 25 damage-bearing elements ahead at N/tip sector had h/l0 up to 2.39 (ring coarse in all directions); separated d>=0.30 hotspots get 4*l0 discs with 2*l0 guard margin and per-hotspot guards; h<=l0/2 enforced; early intervention/cosine/settle/rollback/documented-snap logic and same disc donor/R=4*l0/gates unchanged. | V21DISC4L0_R4 Muse-directed: R3 1431259 STOPPED_MAX_CYCLES at accepted cycle30 (1.6048034kN=39.5937% peak; not severed); resume accepted cycle30, max_cycles 30->80; same donor/multi-hotspot 4*l0 disc/R=4*l0/gates/healing/hold/snap criteria unchanged; mediumq 64GB/36h. | V21DISC4L0_R5: resume accepted cycle51 (u2=0.21200596, RF2=1.6847944kN=41.5673% peak, 33566 elems); allowed_max_level=6, max_refinement_iterations=6, max_cycles=100, iteration_cap=120; no gate weakening, no hard-coded crack path, mediumq 64GB/36h.",
+    "upgrade_schema": "DRIVER_PATHAHEAD_UPGRADE_V1",
+    "v12_change_note": "23 Dec 2026: explicit checkpoint-resume from accepted cycle16 (later cycles removed from active history with pre-resume backup) + multi-hotspot d>=0.30 disc refinement (4*l0 per hotspot, 2*l0 guard margin, per-hotspot guards, h<=l0/2); gates/advance/early intervention unchanged.",
+    "v13_change_note": "23 Dec 2026: R4 resume accepted cycle30, max_cycles 30->80; gates/advance/multi-hotspot/donor unchanged.",
+    "v14_change_note": "24 Dec 2026: R5 resume accepted cycle51, allowed_max_level=6/max_ref_iter=6, max_cycles=100.",
+    "variant": "B_fewer_transfers_disc6l0"
+  },
+  "config_sha256": "04B4050092CDAFD2CEDF24E3636F15CAAB498B7F28E05D7046C8FA18892EDAE5",
+  "driver_version": "2.3.0",
+  "mode": "real",
+  "schema": "AUTONOMOUS_DRIVER_CONFIG_SNAPSHOT_V1"
+}

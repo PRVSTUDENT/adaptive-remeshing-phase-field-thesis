@@ -1,0 +1,87 @@
+{
+  "schema": "C3_V21DISC6L0_PEAKB_COMPARISON_V1",
+  "date": "2026-12-26",
+  "rows": [
+    {
+      "variant": "Fixed BAND8 peak-so-far 1431457",
+      "peak_rf2_kN": 4.820729,
+      "peak_u2_mm": 0.07055151,
+      "basis": "NODE FOOT U2/RF2 DAT snapshot; fixed curve still running; peak-so-far",
+      "source": "band8_v4.dat snapshot",
+      "vs_fixed_pct": 0.0,
+      "vs_variant_a_pct": 6.614787764932517,
+      "vs_prev_incremental_pct": 18.937113665492888,
+      "vs_target_4p58_pct": 5.256091703056764
+    },
+    {
+      "variant": "Previous thesis incremental R5 1431436",
+      "peak_rf2_kN": 4.0531747,
+      "peak_u2_mm": 0.05536533,
+      "basis": "accepted curve from (0,0); completed severance",
+      "source": "C3_V21DISC4L0_R5_RF_u_from_zero_20261224.csv",
+      "vs_fixed_pct": -15.92195495743487,
+      "vs_variant_a_pct": -10.360370720964829,
+      "vs_prev_incremental_pct": 0.0,
+      "vs_target_4p58_pct": -11.502735807860276
+    },
+    {
+      "variant": "Variant A R=4*l0 solver-increment peak 1431539",
+      "peak_rf2_kN": 4.5216326,
+      "peak_u2_mm": 0.063174048,
+      "basis": "cycle 4 Step 2 increment 11; authentic per-increment RF-u",
+      "source": "C3_V21DISC4L0_PEAKA_RF_u_from_zero_20261225.csv",
+      "vs_fixed_pct": -6.204381121610436,
+      "vs_variant_a_pct": 0.0,
+      "vs_prev_incremental_pct": 11.5578018386427,
+      "vs_target_4p58_pct": -1.2743973799126618
+    },
+    {
+      "variant": "Variant A R=4*l0 accepted endpoint peak 1431539",
+      "peak_rf2_kN": 4.4663239,
+      "peak_u2_mm": 0.063177826,
+      "basis": "cycle 4 final endpoint",
+      "source": "Variant A harvest",
+      "vs_fixed_pct": -7.3516909994318365,
+      "vs_variant_a_pct": -1.2232019912453818,
+      "vs_prev_incremental_pct": 10.193224585162852,
+      "vs_target_4p58_pct": -2.482010917030575
+    },
+    {
+      "variant": "Variant B R=6*l0 solver-increment peak 1431549",
+      "peak_rf2_kN": 4.8718279,
+      "peak_u2_mm": 0.067725638,
+      "basis": "accepted cycle 3 Step 2 increment 6; authentic per-increment RF-u",
+      "source": "attempts/cycle03_att02_h1/rf_u_increments.csv",
+      "vs_fixed_pct": 1.0599828366207875,
+      "vs_variant_a_pct": 7.744886216540459,
+      "vs_prev_incremental_pct": 20.197826656719254,
+      "vs_target_4p58_pct": 6.371788209606999
+    },
+    {
+      "variant": "Variant B R=6*l0 accepted endpoint peak 1431549",
+      "peak_rf2_kN": 4.7555836,
+      "peak_u2_mm": 0.067865326,
+      "basis": "accepted cycle 3 final endpoint",
+      "source": "full_history.json accepted cycle 3",
+      "vs_fixed_pct": -1.3513599291725464,
+      "vs_variant_a_pct": 5.174038244504864,
+      "vs_prev_incremental_pct": 17.32984517050302,
+      "vs_target_4p58_pct": 3.833703056768556
+    }
+  ],
+  "differences": {
+    "solver_increment_peak_vs_variant_a_pct": 7.744886216540459,
+    "solver_increment_peak_vs_target_pct": 6.371788209606999,
+    "solver_increment_peak_vs_fixed_pct": 1.0599828366207875,
+    "solver_increment_peak_vs_previous_incremental_pct": 20.197826656719254,
+    "accepted_endpoint_peak_vs_variant_a_pct": 5.174038244504864,
+    "accepted_endpoint_peak_vs_target_pct": 3.833703056768556,
+    "accepted_endpoint_peak_vs_fixed_pct": -1.3513599291725464,
+    "accepted_endpoint_peak_vs_previous_incremental_pct": 17.32984517050302,
+    "peak_reached_target_4p58": true
+  },
+  "target_kN": 4.58,
+  "fixed_peak_kN": 4.820729,
+  "variant_a_peak_kN": 4.5216326,
+  "previous_incremental_peak_kN": 4.0531747
+}
