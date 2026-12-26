@@ -758,9 +758,16 @@ def evaluate_path_ahead_guard(cfg: Dict[str, Any], metrics: Dict[str, Any],
     return out
 
 
-def coverage_rollback_policy_for_reasons(cfg: Dict[str, Any], reasons: Sequence[str]) -> str:
-    """Choose the guard rollback: enlarge path-ahead coverage for coarse-ahead-only,
-    otherwise retain advance halving for damage-outside-refined/loading breaches."""
+def coverage_rollback_policy_for_reasons(cfg: Dict[str, Any], reasons: Sequence[str], *,
+                                         coverage_enlarge_level: int = 0) -> str:
+    """Choose the coverage-guard rollback.
+
+    Combined-rejection correction: whenever coarse elements remain within the
+    path-ahead guard distance, enlarge the damage-derived coverage first,
+    regardless of simultaneous outside-refined damage, while enlargement levels
+    remain. Only after enlargements are exhausted with outside-refined damage
+    persisting, or when no coarse-ahead reason exists, retain advance halving.
+    """
     guard = cfg.get("coverage_guard") or (cfg.get("cycle") or {}).get("coverage_guard") or {}
     policy = str(guard.get("coarse_ahead_policy", COVERAGE_ROLLBACK_ENLARGE))
     if policy not in COVERAGE_ROLLBACK_POLICIES:
@@ -768,7 +775,12 @@ def coverage_rollback_policy_for_reasons(cfg: Dict[str, Any], reasons: Sequence[
     rs = [str(r) for r in (reasons or [])]
     has_ahead = any(r.startswith(COVERAGE_AHEAD_REASON_PREFIXES) for r in rs)
     has_damage = any(r.startswith(COVERAGE_DAMAGE_REASON_PREFIXES) for r in rs)
-    if policy == COVERAGE_ROLLBACK_ENLARGE and has_ahead and not has_damage:
+    if policy == COVERAGE_ROLLBACK_ENLARGE and has_ahead:
+        max_enlarge = int(guard.get("max_coarse_ahead_enlargements", 3))
+        if int(coverage_enlarge_level) < max_enlarge:
+            return COVERAGE_ROLLBACK_ENLARGE
+        if has_damage:
+            return COVERAGE_ROLLBACK_HALVE
         return COVERAGE_ROLLBACK_ENLARGE
     return COVERAGE_ROLLBACK_HALVE
 
@@ -2240,7 +2252,8 @@ class AutonomousDriver:
         # rejected -> rollback path
         self._set_peak_fields(row, accepted=False)
         if decision["status"] == REJECTED_COVERAGE_GUARD:
-            row["coverage_rollback_policy"] = coverage_rollback_policy_for_reasons(self.cfg, decision["reasons"])
+            row["coverage_rollback_policy"] = coverage_rollback_policy_for_reasons(
+                self.cfg, decision["reasons"], coverage_enlarge_level=int(self.coverage_enlarge_level))
         self._append_history(row)
         self.rejected_streak_in_cycle += 1
         self.logger.event(
@@ -2253,7 +2266,8 @@ class AutonomousDriver:
         if decision["status"] == REJECTED_COVERAGE_GUARD:
             cg_cfg = self.cfg.get("coverage_guard") or (self.cfg.get("cycle") or {}).get("coverage_guard") or {}
             max_cov = int(cg_cfg.get("max_coverage_halvings", 8))
-            policy = coverage_rollback_policy_for_reasons(self.cfg, decision["reasons"])
+            policy = coverage_rollback_policy_for_reasons(
+                self.cfg, decision["reasons"], coverage_enlarge_level=int(self.coverage_enlarge_level))
             if policy == COVERAGE_ROLLBACK_ENLARGE:
                 max_enlarge = int(cg_cfg.get("max_coarse_ahead_enlargements", 3))
                 prior_enlarge = int(self.coverage_enlarge_level)

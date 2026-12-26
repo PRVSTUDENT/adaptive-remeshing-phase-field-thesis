@@ -103,7 +103,14 @@ class TestGuardEnlargeCorrection(unittest.TestCase):
             cfg, ["COVERAGE_DAMAGE_OUTSIDE_REFINED_1_NODES_MAXD_0.2000"]), core.COVERAGE_ROLLBACK_HALVE)
         self.assertEqual(core.coverage_rollback_policy_for_reasons(
             cfg, ["COVERAGE_COARSE_ELEMENT_AHEAD_4L0_2_ELEMS_MAXH_0.004915MM",
-                  "COVERAGE_DAMAGE_OUTSIDE_REFINED_1_NODES_MAXD_0.2000"]), core.COVERAGE_ROLLBACK_HALVE)
+                  "COVERAGE_DAMAGE_OUTSIDE_REFINED_1_NODES_MAXD_0.2000"]), core.COVERAGE_ROLLBACK_ENLARGE)
+        self.assertEqual(core.coverage_rollback_policy_for_reasons(
+            cfg, ["COVERAGE_COARSE_ELEMENT_AHEAD_4L0_2_ELEMS_MAXH_0.004915MM",
+                  "COVERAGE_DAMAGE_OUTSIDE_REFINED_1_NODES_MAXD_0.2000"],
+            coverage_enlarge_level=2), core.COVERAGE_ROLLBACK_HALVE)
+        self.assertEqual(core.coverage_rollback_policy_for_reasons(
+            cfg, ["COVERAGE_COARSE_ELEMENT_AHEAD_4L0_2_ELEMS_MAXH_0.004915MM"],
+            coverage_enlarge_level=2), core.COVERAGE_ROLLBACK_ENLARGE)
         bad = copy.deepcopy(cfg)
         bad["coverage_guard"]["coarse_ahead_policy"] = "bogus"
         with self.assertRaises(ValueError):
@@ -269,6 +276,52 @@ class TestGuardEnlargeCorrection(unittest.TestCase):
                 w.writerow([2, 8, 0.068255951, 4.4731033])
             d3 = core.donor_state_from_accepted_history_row(row(), run_dir=rd)
             self.assertEqual((d3["state_loader"]["step"], d3["state_loader"]["inc"]), (2, 8))
+
+
+    def test_07_combined_rejection_enlarges_first_keeping_advance(self) -> None:
+        cfg = _cfg()
+        cfg["cycle"]["max_cycles"] = 1
+        cfg["cycle"]["iteration_cap"] = 8
+        cfg["cycle"]["late_stage"] = {"enabled": False}
+        fail = {"coverage_guard": _pass_raw(tip_ahead_4l0_coarse_elems=2,
+                                            tip_ahead_4l0_coarse_max_h_mm=0.004915,
+                                            damage_outside_refined_new_nodes=2,
+                                            damage_outside_refined_new_max_d=0.22)}
+        ok = {"coverage_guard": _pass_raw()}
+        script = [{"metrics": dict(fail, rf2_end_kN=0.588)}, {"metrics": dict(fail, rf2_end_kN=0.587)},
+                  {"metrics": dict(ok, rf2_end_kN=0.586)}]
+        with tempfile.TemporaryDirectory(prefix="ad_cov_comb_") as td:
+            backend = core.MockSolverBackend(cfg, script, clock=core.DeterministicClock())
+            drv = core.AutonomousDriver(cfg, Path(td) / "run", backend, clock=core.DeterministicClock(), mode="dry-run")
+            summary = drv.run(resume=False)
+            self.assertEqual(summary["accepted_cycles"], 1)
+            self.assertEqual([r["coverage_enlarge_level"] for r in backend.requests], [0, 1, 2])
+            self.assertAlmostEqual(backend.requests[1]["advance_mm"], backend.requests[0]["advance_mm"], places=12)
+            self.assertAlmostEqual(backend.requests[2]["advance_mm"], backend.requests[0]["advance_mm"], places=12)
+            self.assertEqual([r["halving_level"] for r in backend.requests], [0, 0, 0])
+            self.assertEqual(drv.history[1]["coverage_rollback_policy"], core.COVERAGE_ROLLBACK_ENLARGE)
+            self.assertEqual(drv.history[2]["coverage_rollback_policy"], core.COVERAGE_ROLLBACK_ENLARGE)
+
+    def test_08_combined_rejection_halves_after_enlargement_exhausted(self) -> None:
+        cfg = _cfg()
+        cfg["cycle"]["max_cycles"] = 1
+        cfg["cycle"]["iteration_cap"] = 8
+        cfg["cycle"]["late_stage"] = {"enabled": False}
+        fail = {"coverage_guard": _pass_raw(tip_ahead_4l0_coarse_elems=2,
+                                            tip_ahead_4l0_coarse_max_h_mm=0.004915,
+                                            damage_outside_refined_new_nodes=1,
+                                            damage_outside_refined_new_max_d=0.21)}
+        ok = {"coverage_guard": _pass_raw()}
+        script = [{"metrics": dict(fail, rf2_end_kN=0.588)} for _ in range(3)] + [{"metrics": dict(ok, rf2_end_kN=0.586)}]
+        with tempfile.TemporaryDirectory(prefix="ad_cov_comblim_") as td:
+            backend = core.MockSolverBackend(cfg, script, clock=core.DeterministicClock())
+            drv = core.AutonomousDriver(cfg, Path(td) / "run", backend, clock=core.DeterministicClock(), mode="dry-run")
+            summary = drv.run(resume=False)
+            self.assertEqual(summary["accepted_cycles"], 1)
+            self.assertEqual([r["coverage_enlarge_level"] for r in backend.requests], [0, 1, 2, 2])
+            self.assertEqual([r["halving_level"] for r in backend.requests], [0, 0, 0, 1])
+            self.assertAlmostEqual(backend.requests[3]["advance_mm"], backend.requests[2]["advance_mm"] / 2.0, places=12)
+            self.assertEqual(drv.history[-2]["coverage_rollback_policy"], core.COVERAGE_ROLLBACK_HALVE)
 
 
 if __name__ == "__main__":
