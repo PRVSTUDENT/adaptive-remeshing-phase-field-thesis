@@ -1,0 +1,78 @@
+### test_autonomous_driver_guard_enlarge.py
+
+test_01_policy_classification_and_validation (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_guard_enlarge.TestGuardEnlargeCorrection.test_01_policy_classification_and_validation) ... ok
+test_02_driver_enlarge_retries_same_advance_and_donor (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_guard_enlarge.TestGuardEnlargeCorrection.test_02_driver_enlarge_retries_same_advance_and_donor) ... ok
+test_03_damage_outside_retains_advance_halving (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_guard_enlarge.TestGuardEnlargeCorrection.test_03_damage_outside_retains_advance_halving) ... ok
+test_04_enlargement_limit_stops_and_checkpoint_persists (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_guard_enlarge.TestGuardEnlargeCorrection.test_04_enlargement_limit_stops_and_checkpoint_persists) ... ok
+test_05_backend_enlargement_covers_guard_radius_and_keeps_physics (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_guard_enlarge.TestGuardEnlargeCorrection.test_05_backend_enlargement_covers_guard_radius_and_keeps_physics) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.602s
+
+OK
+
+### test_autonomous_driver_coverage_guard_and_peak_stop.py
+
+test_01_validation_and_pure_coverage_guard (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_coverage_guard_and_peak_stop.TestCoverageGuardAndPeakStop.test_01_validation_and_pure_coverage_guard) ... ok
+test_02_backend_coverage_mesh_metrics (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_coverage_guard_and_peak_stop.TestCoverageGuardAndPeakStop.test_02_backend_coverage_mesh_metrics) ... ok
+test_03_driver_coverage_rejection_halves_and_retries (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_coverage_guard_and_peak_stop.TestCoverageGuardAndPeakStop.test_03_driver_coverage_rejection_halves_and_retries) ... ok
+test_04_driver_coverage_halving_limit_stops (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_coverage_guard_and_peak_stop.TestCoverageGuardAndPeakStop.test_04_driver_coverage_halving_limit_stops) ... ok
+test_05_peak_diagnostic_stop_and_checkpoint (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_coverage_guard_and_peak_stop.TestCoverageGuardAndPeakStop.test_05_peak_diagnostic_stop_and_checkpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.434s
+
+OK
+
+### test_autonomous_driver_v1.py
+{"accepted_cycles": 3, "case_id": "case2", "final_rf2_kN": 0.02360052, "final_rf2_pct_of_peak": 4.0, "interrupted_attempts_count": 0, "mode": "dry-run", "peak_rf2_kN": 0.590013, "rejected_attempts_count": 0, "severance_achieved": true, "status": "COMPLETED_SEVERANCE", "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK"}
+{"accepted_cycles": 3, "case_id": "case2", "final_rf2_kN": 0.02360052, "final_rf2_pct_of_peak": 4.0, "interrupted_attempts_count": 0, "mode": "dry-run", "peak_rf2_kN": 0.590013, "rejected_attempts_count": 0, "severance_achieved": true, "status": "COMPLETED_SEVERANCE", "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK"}
+{"accepted_cycles": 7, "case_id": "case2", "final_rf2_kN": 0.023199412, "final_rf2_pct_of_peak": 3.6259, "interrupted_attempts_count": 0, "mode": "replay", "peak_rf2_kN": 0.63983094, "rejected_attempts_count": 1, "severance_achieved": true, "status": "COMPLETED_SEVERANCE", "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK"}
+{"written": "C:/Users/pruth/AppData/Local/Temp/autodrv_test_xy717dh2/submit_AUTOC2_TEST.pbs", "bytes": 1614}
+
+test_01_case_configs_pinned_physics_and_tolerances (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_01_case_configs_pinned_physics_and_tolerances) ... ok
+test_02_invalid_config_rejected_fail_closed (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_02_invalid_config_rejected_fail_closed) ... ok
+test_03_gate_classification_vs_case2_recorded_cycle_metrics (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_03_gate_classification_vs_case2_recorded_cycle_metrics) ... ok
+test_04_replay_case2_recorded_metrics_driver_rollback_and_severance (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_04_replay_case2_recorded_metrics_driver_rollback_and_severance) ... ok
+test_05_deterministic_logging_two_fresh_replay_runs_identical (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_05_deterministic_logging_two_fresh_replay_runs_identical) ... ok
+test_06_rollback_max_three_halvings_preserves_rejected_and_stops (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_06_rollback_max_three_halvings_preserves_rejected_and_stops) ... ok
+test_07_rollback_retry_accept_and_advance_reset (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_07_rollback_retry_accept_and_advance_reset) ... ok
+test_08_nonconvergence_follows_rollback_path (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_08_nonconvergence_follows_rollback_path) ... ok
+test_09_checkpoint_resume_interrupted_attempt_and_terminal_noop (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_09_checkpoint_resume_interrupted_attempt_and_terminal_noop) ... ok
+test_10_resume_rejects_changed_config_fail_closed (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_10_resume_rejects_changed_config_fail_closed) ... ok
+test_11_dry_run_cli_artifacts_and_determinism (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_11_dry_run_cli_artifacts_and_determinism) ... ok
+test_12_replay_cli_case2 (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_12_replay_cli_case2) ... ok
+test_13_emit_pbs_template_offline_only (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_13_emit_pbs_template_offline_only) ... ok
+test_14_case3_real_mode_blocked_and_postprocess_rollback (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_v1.TestAutonomousDriverCore.test_14_case3_real_mode_blocked_and_postprocess_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.040s
+
+OK
+
+### test_autonomous_driver_step2_subdivision.py
+
+test_01_option_validation (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_step2_subdivision.TestStep2SubdivisionAndIncrementCurve.test_01_option_validation) ... ok
+test_02_plan_bounds_cosine_actual_increment (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_step2_subdivision.TestStep2SubdivisionAndIncrementCurve.test_02_plan_bounds_cosine_actual_increment) ... ok
+test_03_generated_deck_subdivision_from_prepare (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_step2_subdivision.TestStep2SubdivisionAndIncrementCurve.test_03_generated_deck_subdivision_from_prepare) ... D:\Master thesis\autonomous-driver-v1\models\pandey_kumar_mode1\329_agent6_c00_pipeline\A6_IRR_EXP_OBSTACLE_V1\run_irr_exp_obstacle_v1_matrix.py:74: ResourceWarning: unclosed file <_io.BufferedReader name='D:\\Master thesis\\autonomous-driver-v1\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\A6_IRR_EXP_OBSTACLE_V1\\restart_variant_rc03_v4_exp_obstacle_v1\\f42_mixed_uel_operative_damage_obstacle_exp_v1.for'>
+  t = open(path, "rb").read().decode("latin-1")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_04_increment_rf_u_csv_writer (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_step2_subdivision.TestStep2SubdivisionAndIncrementCurve.test_04_increment_rf_u_csv_writer) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.877s
+
+OK
+
+### test_autonomous_driver_rf_tail_extension.py
+
+test_01_validation_rejects_looser_or_invalid_target (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_rf_tail_extension.TestRfTailExtension.test_01_validation_rejects_looser_or_invalid_target) ... ok
+test_02_validation_accepts_strict_sub_severance_target (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_rf_tail_extension.TestRfTailExtension.test_02_validation_accepts_strict_sub_severance_target) ... ok
+test_03_resume_from_severed_extends_until_near_zero_target (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_rf_tail_extension.TestRfTailExtension.test_03_resume_from_severed_extends_until_near_zero_target) ... ok
+test_04_disabled_tail_extension_stops_at_canonical_5pct (results.validation.adaptive_increment_controller_v1.tests.test_autonomous_driver_rf_tail_extension.TestRfTailExtension.test_04_disabled_tail_extension_stops_at_canonical_5pct) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.219s
+
+OK

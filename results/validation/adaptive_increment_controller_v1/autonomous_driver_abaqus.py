@@ -20,6 +20,7 @@ imports are confined to this module so core unit tests stay light.
 """
 from __future__ import annotations
 
+import copy
 import gzip
 import json
 import math
@@ -1439,9 +1440,68 @@ def select_cavity_eids(base_st: aic.CommittedState, donor_st: aic.CommittedState
     return kept, info
 
 
+def coverage_guard_enlarged_cfg(cfg: Dict[str, Any], coverage_enlarge_level: int = 0
+                                ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """Generic coarse-ahead guard correction: enlarge the damage-derived process-zone
+    refinement band and h-guard evaluation radius by one guard width per retry level.
+    Leaves configured physics, UEL, multi-hotspot disc radius, gates and snap policy unchanged."""
+    lvl = max(0, int(coverage_enlarge_level or 0))
+    eff = cfg
+    hg_base = dict(cfg.get("donor_h_guard") or {})
+    l0 = float(cfg.get("l0_mm") or 0.0)
+    cg = cfg.get("coverage_guard") or (cfg.get("cycle") or {}).get("coverage_guard") or {}
+    guard_l0 = float(cg.get("ahead_h_guard_l0", 4.0))
+    step_l0 = float(cg.get("coarse_ahead_enlarge_step_l0", guard_l0))
+    base_eval = float(hg_base.get("eval_radius_l0_mult", hg_base.get("tip_radius_l0_mult", 3.0)))
+    base_refine = float(hg_base.get("refine_radius_l0_mult", base_eval + 3.0))
+    meta: Dict[str, Any] = {
+        "enabled": bool(lvl > 0), "level": lvl, "guard_ahead_l0": guard_l0,
+        "enlarge_step_l0": step_l0, "base_eval_radius_l0": base_eval,
+        "base_refine_radius_l0": base_refine, "effective_eval_radius_l0": base_eval,
+        "effective_refine_radius_l0": base_refine, "corridor_half_height_mm_before": None,
+        "corridor_half_height_mm_after": None,
+        "rule": "coarse-ahead-only guard rejection enlarges damage-derived path-ahead refinement band; advance unchanged",
+    }
+    if lvl <= 0:
+        return eff, meta
+    if l0 <= 0.0 or guard_l0 <= 0.0 or step_l0 <= 0.0:
+        raise ValueError("coverage_guard enlargement requires l0, ahead_h_guard_l0 and step > 0")
+    eff = copy.deepcopy(cfg)
+    effective_radius_l0 = guard_l0 + float(lvl) * step_l0
+    hg = dict(eff.get("donor_h_guard") or {})
+    hg["eval_radius_l0_mult"] = max(base_eval, effective_radius_l0)
+    hg["refine_radius_l0_mult"] = max(base_refine, effective_radius_l0)
+    eff["donor_h_guard"] = hg
+    rg = ((eff.get("cycle") or {}).get("refinement") or {}).get("red_green")
+    if isinstance(rg, dict):
+        base_allowed = int(rg.get("allowed_max_level", 1))
+        base_iters = int(rg.get("max_refinement_iterations", base_allowed))
+        rg["allowed_max_level"] = base_allowed + int(lvl)
+        rg["max_refinement_iterations"] = base_iters + int(lvl)
+        meta["allowed_max_level_before"] = base_allowed
+        meta["allowed_max_level_after"] = int(rg["allowed_max_level"])
+        meta["max_refinement_iterations_before"] = base_iters
+        meta["max_refinement_iterations_after"] = int(rg["max_refinement_iterations"])
+        if isinstance(rg.get("corridor"), dict):
+            corr = dict(rg["corridor"])
+            before = float(corr.get("half_height_mm", max(0.05, 6.0 * l0)))
+            after = before + float(lvl) * guard_l0 * l0
+            corr["half_height_mm"] = after
+            rg["corridor"] = corr
+            meta["corridor_half_height_mm_before"] = before
+            meta["corridor_half_height_mm_after"] = after
+    meta["effective_eval_radius_l0"] = float(hg["eval_radius_l0_mult"])
+    meta["effective_refine_radius_l0"] = float(hg["refine_radius_l0_mult"])
+    meta["effective_eval_radius_mm"] = float(hg["eval_radius_l0_mult"]) * l0
+    meta["effective_refine_radius_mm"] = float(hg["refine_radius_l0_mult"]) * l0
+    return eff, meta
+
+
 def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
-                             cycle: int) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+                             cycle: int, coverage_enlarge_level: int = 0
+                             ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Conforming red-green receiver with path-ahead guard, ZZ proxy, and capped h<=l0/2 iterations."""
+    cfg, coverage_enlarge_info = coverage_guard_enlarged_cfg(cfg, coverage_enlarge_level)
     rg = cfg["cycle"]["refinement"]["red_green"]
     geom = cfg["geometry"]
     sy = float(geom["slit_y"]); sa = float(geom["slit_a0"])
@@ -1757,6 +1817,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     info = {
         "strategy": "red_green_current",
         "cycle": int(cycle),
+        "coverage_guard_enlargement": coverage_enlarge_info,
         "multi_hotspot": {
             "enabled": bool(hotspot_info.get("enabled", False)),
             "damage_node_threshold": hotspot_info.get("damage_node_threshold"),
@@ -2368,7 +2429,9 @@ class AbaqusBackend:
             ref_info["cavity_eids_count"] = len(cav_eids)
             ref_info["strategy"] = "ratio_cavity_base"
         elif strategy == "red_green_current":
-            ref_out, ref_info = build_red_green_receiver(donor_st, cfg, cycle)
+            ref_out, ref_info = build_red_green_receiver(
+                donor_st, cfg, cycle,
+                coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0))
         else:
             raise ValueError(f"Unknown refinement strategy {strategy!r}")
 
@@ -2506,6 +2569,7 @@ class AbaqusBackend:
             "job": job, "deck_name": deck_name,
             "u2_hold_mm": u2_hold, "u2_target_mm": u2_target,
             "advance_mm": float(request["advance_mm"]),
+            "coverage_enlarge_level": int(request.get("coverage_enlarge_level") or 0),
             "refinement": _json_safe(ref_info),
             "conformity": _json_safe(conf),
             "hole_checks": _json_safe(hole_checks),

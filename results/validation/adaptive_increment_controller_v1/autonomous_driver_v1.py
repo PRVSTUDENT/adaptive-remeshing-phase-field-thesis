@@ -111,6 +111,11 @@ REJECTED_COVERAGE_GUARD = "REJECTED_COVERAGE_GUARD"
 REJECTED_STATUSES = (REJECTED_GATE_BREACH, REJECTED_NONCONVERGENCE,
                      REJECTED_POSTPROCESS_FAILED, REJECTED_COVERAGE_GUARD)
 INTERRUPTED_STATUS = "INTERRUPTED"
+COVERAGE_ROLLBACK_HALVE = "guard_half_advance"
+COVERAGE_ROLLBACK_ENLARGE = "enlarge_path_ahead_retry"
+COVERAGE_ROLLBACK_POLICIES = (COVERAGE_ROLLBACK_HALVE, COVERAGE_ROLLBACK_ENLARGE)
+COVERAGE_DAMAGE_REASON_PREFIXES = ("COVERAGE_DAMAGE_OUTSIDE_REFINED", "COVERAGE_SECONDARY_HOTSPOT")
+COVERAGE_AHEAD_REASON_PREFIXES = ("COVERAGE_COARSE_ELEMENT_AHEAD",)
 # Cases whose real-mode geometry/BC deck parameterization is not yet implemented (fail-closed).
 REAL_BLOCKED_CASE_REASONS = {
     "case3": "CASE3_PINHOLE_BC_DECK_PARAMETERIZATION_PENDING",
@@ -133,6 +138,7 @@ CYCLE_COST_COLUMNS = [
 
 CSV_COLUMNS = [
     "seq", "kind", "cycle", "attempt_index", "attempt_id", "halving_level", "label",
+    "coverage_enlarge_level", "coverage_rollback_policy",
     "accepted", "status", "rejection_reason", "rejection_reasons",
     "parent_donor_attempt_id", "retry_of_attempt_id", "donor_attempt_id",
     "advance_mm", "target_u2_mm", "u2_start_mm", "u2_end_mm",
@@ -384,6 +390,17 @@ def validate_case_config(raw: Dict[str, Any]) -> None:
             mch = cg.get("max_coverage_halvings", 8)
             if isinstance(mch, bool) or int(mch) < 1:
                 errs.append("coverage_guard.max_coverage_halvings must be >= 1")
+            cp = str(cg.get("coarse_ahead_policy", COVERAGE_ROLLBACK_ENLARGE))
+            if cp not in COVERAGE_ROLLBACK_POLICIES:
+                errs.append(f"coverage_guard.coarse_ahead_policy must be one of {COVERAGE_ROLLBACK_POLICIES}, got {cp!r}")
+            mce = cg.get("max_coarse_ahead_enlargements")
+            if mce is not None and (isinstance(mce, bool) or int(mce) < 1):
+                errs.append("coverage_guard.max_coarse_ahead_enlargements must be >= 1 when set")
+            step_l0 = cg.get("coarse_ahead_enlarge_step_l0")
+            if step_l0 is not None:
+                sv = _clean_float(step_l0)
+                if sv is None or sv <= 0.0:
+                    errs.append("coverage_guard.coarse_ahead_enlarge_step_l0 must be > 0 when set")
     pd_stop = cyc.get("peak_diagnostic_stop")
     if pd_stop is not None:
         if not isinstance(pd_stop, dict):
@@ -713,6 +730,21 @@ def evaluate_path_ahead_guard(cfg: Dict[str, Any], metrics: Dict[str, Any],
         out["reasons"].append(f"PATH_TIP_JUMP_{ahead:.6f}MM_GT_{float(max_jump):g}MM")
     out["passed"] = not out["reasons"]
     return out
+
+
+def coverage_rollback_policy_for_reasons(cfg: Dict[str, Any], reasons: Sequence[str]) -> str:
+    """Choose the guard rollback: enlarge path-ahead coverage for coarse-ahead-only,
+    otherwise retain advance halving for damage-outside-refined/loading breaches."""
+    guard = cfg.get("coverage_guard") or (cfg.get("cycle") or {}).get("coverage_guard") or {}
+    policy = str(guard.get("coarse_ahead_policy", COVERAGE_ROLLBACK_ENLARGE))
+    if policy not in COVERAGE_ROLLBACK_POLICIES:
+        policy = COVERAGE_ROLLBACK_HALVE
+    rs = [str(r) for r in (reasons or [])]
+    has_ahead = any(r.startswith(COVERAGE_AHEAD_REASON_PREFIXES) for r in rs)
+    has_damage = any(r.startswith(COVERAGE_DAMAGE_REASON_PREFIXES) for r in rs)
+    if policy == COVERAGE_ROLLBACK_ENLARGE and has_ahead and not has_damage:
+        return COVERAGE_ROLLBACK_ENLARGE
+    return COVERAGE_ROLLBACK_HALVE
 
 
 def evaluate_coverage_guard(cfg: Dict[str, Any], metrics: Dict[str, Any]) -> Dict[str, Any]:
@@ -1123,6 +1155,7 @@ class AutonomousDriver:
         self.current_cycle = 1
         self.attempt_index = 1
         self.halving_level = 0
+        self.coverage_enlarge_level = 0
         self.current_advance_mm = float(cfg["cycle"]["u2_advance_mm"])
         self.late_stage_active = False
         self.tail_extension_active = False
@@ -1188,6 +1221,7 @@ class AutonomousDriver:
             "current_cycle": self.current_cycle,
             "attempt_index": self.attempt_index,
             "halving_level": self.halving_level,
+            "coverage_enlarge_level": int(self.coverage_enlarge_level),
             "current_advance_mm": self.current_advance_mm,
             "late_stage_active": bool(self.late_stage_active),
             "tail_extension_active": bool(self.tail_extension_active),
@@ -1233,6 +1267,7 @@ class AutonomousDriver:
         self.current_cycle = int(cp["current_cycle"])
         self.attempt_index = int(cp["attempt_index"])
         self.halving_level = int(cp["halving_level"])
+        self.coverage_enlarge_level = int(cp.get("coverage_enlarge_level", 0))
         self.current_advance_mm = float(cp["current_advance_mm"])
         self.late_stage_active = bool(cp.get("late_stage_active", False))
         self.tail_extension_active = bool(cp.get("tail_extension_active", False))
@@ -1302,6 +1337,7 @@ class AutonomousDriver:
         self.current_cycle = int(target_cycle) + 1
         self.attempt_index = 1
         self.halving_level = new_hl
+        self.coverage_enlarge_level = 0
         self.current_advance_mm = new_adv
         self.late_stage_active = bool(late_active)
         self.tail_extension_active = bool(tail_active)
@@ -1639,6 +1675,8 @@ class AutonomousDriver:
         row = {
             "kind": kind, "cycle": cycle, "attempt_index": attempt_index, "attempt_id": attempt_id,
             "halving_level": halving_level,
+            "coverage_enlarge_level": int(request.get("coverage_enlarge_level") or 0),
+            "coverage_rollback_policy": None,
             "label": metrics.get("label") or state.get("label") or attempt_id,
             "accepted": accepted, "status": status,
             "rejection_reason": ";".join(reasons) if reasons else "",
@@ -1851,6 +1889,7 @@ class AutonomousDriver:
         late_cfg = (self.cfg.get("cycle") or {}).get("late_stage") or {}
         request = {
             "cycle": c, "attempt_index": a, "halving_level": h,
+            "coverage_enlarge_level": int(self.coverage_enlarge_level),
             "advance_mm": adv, "target_u2_mm": target,
             "attempt_id": attempt_id,
             "donor_state": dict(self.donor),
@@ -1886,6 +1925,7 @@ class AutonomousDriver:
         self.in_progress = {
             "attempt_id": attempt_id, "kind": "CYCLE_ATTEMPT",
             "cycle": c, "attempt_index": a, "halving_level": h,
+            "coverage_enlarge_level": int(self.coverage_enlarge_level),
             "advance_mm": adv, "target_u2_mm": target,
             "donor_attempt_id": self.donor.get("attempt_id"),
             "retry_of_attempt_id": request["retry_of_attempt_id"],
@@ -1895,7 +1935,8 @@ class AutonomousDriver:
         self._save_checkpoint()
         self.logger.event(
             "cycle_attempt_start", attempt_id=attempt_id, cycle=c, attempt_index=a,
-            halving_level=h, advance_mm=adv, target_u2_mm=target,
+            halving_level=h, coverage_enlarge_level=int(self.coverage_enlarge_level),
+            advance_mm=adv, target_u2_mm=target,
             donor_attempt_id=self.donor.get("attempt_id"),
             retry_of_attempt_id=request["retry_of_attempt_id"], resume_epoch=self.resume_epoch,
         )
@@ -2036,6 +2077,7 @@ class AutonomousDriver:
             self._set_peak_fields(row, accepted=True)
             self.donor = dict(new_state)
             self.accepted_cycles += 1
+            self.coverage_enlarge_level = 0
             self._append_history(row)
             self._save_checkpoint()
             self.logger.event(
@@ -2122,6 +2164,7 @@ class AutonomousDriver:
             self.current_cycle = c + 1
             self.attempt_index = 1
             self.halving_level = 0
+            self.coverage_enlarge_level = 0
             late_cfg = (self.cfg.get("cycle") or {}).get("late_stage") or {}
             late_active = False
             if late_cfg.get("enabled", False) and self.peak_rf2_kN > 0:
@@ -2168,6 +2211,8 @@ class AutonomousDriver:
             return "accepted"
         # rejected -> rollback path
         self._set_peak_fields(row, accepted=False)
+        if decision["status"] == REJECTED_COVERAGE_GUARD:
+            row["coverage_rollback_policy"] = coverage_rollback_policy_for_reasons(self.cfg, decision["reasons"])
         self._append_history(row)
         self.rejected_streak_in_cycle += 1
         self.logger.event(
@@ -2180,12 +2225,42 @@ class AutonomousDriver:
         if decision["status"] == REJECTED_COVERAGE_GUARD:
             cg_cfg = self.cfg.get("coverage_guard") or (self.cfg.get("cycle") or {}).get("coverage_guard") or {}
             max_cov = int(cg_cfg.get("max_coverage_halvings", 8))
+            policy = coverage_rollback_policy_for_reasons(self.cfg, decision["reasons"])
+            if policy == COVERAGE_ROLLBACK_ENLARGE:
+                max_enlarge = int(cg_cfg.get("max_coarse_ahead_enlargements", 3))
+                prior_enlarge = int(self.coverage_enlarge_level)
+                if prior_enlarge < max_enlarge:
+                    self.coverage_enlarge_level = prior_enlarge + 1
+                    self.attempt_index = a + 1
+                    self._save_checkpoint()
+                    self.logger.event(
+                        "coverage_guard_enlarge_path_ahead_retry", attempt_id=attempt_id, cycle=c,
+                        reasons=decision["reasons"], coverage_guard=cguard.get("metrics"),
+                        coverage_guard_passed=False, rollback_policy=COVERAGE_ROLLBACK_ENLARGE,
+                        previous_enlarge_level=prior_enlarge, new_enlarge_level=self.coverage_enlarge_level,
+                        max_coarse_ahead_enlargements=max_enlarge,
+                        advance_mm_unchanged=adv, halving_level=self.halving_level,
+                        donor_attempt_id=self.donor.get("attempt_id"),
+                        new_target_u2_mm=float(self.donor["u2_mm"]) + adv,
+                    )
+                    return "rejected"
+                self.status = STATUS_STOPPED_COVERAGE_GUARD_LIMIT
+                self.termination_reason = f"COVERAGE_GUARD_MAX_ENLARGEMENTS_{max_enlarge}_PRESERVE_FOR_REVIEW"
+                self.phase = "terminal"
+                self._save_checkpoint()
+                self.logger.event(
+                    "stop_coverage_guard_enlarge_limit", attempt_id=attempt_id, cycle=c,
+                    reasons=decision["reasons"], coverage_guard=cguard.get("metrics"),
+                    enlarge_level=prior_enlarge, max_coarse_ahead_enlargements=max_enlarge,
+                )
+                return "stopped"
             prior_cov = sum(
                 1 for rr in self.history
                 if rr.get("kind") == "CYCLE_ATTEMPT"
                 and int(rr.get("cycle") or 0) == c
                 and rr.get("status") == REJECTED_COVERAGE_GUARD
                 and rr.get("attempt_id") != attempt_id
+                and rr.get("coverage_rollback_policy", COVERAGE_ROLLBACK_HALVE) == COVERAGE_ROLLBACK_HALVE
             )
             if prior_cov < max_cov:
                 new_adv = adv / float(ROLLBACK_ADVANCE_DIVISOR)
@@ -2196,7 +2271,7 @@ class AutonomousDriver:
                 self.logger.event(
                     "coverage_guard_rollback_halve", attempt_id=attempt_id, cycle=c,
                     reasons=decision["reasons"], coverage_guard=cguard.get("metrics"),
-                    coverage_guard_passed=False, rollback_policy="guard_half_advance",
+                    coverage_guard_passed=False, rollback_policy=COVERAGE_ROLLBACK_HALVE,
                     rollback_advance_divisor=ROLLBACK_ADVANCE_DIVISOR,
                     previous_advance_mm=adv, new_advance_mm=new_adv,
                     halving_level=self.halving_level, donor_attempt_id=self.donor.get("attempt_id"),
@@ -2361,6 +2436,7 @@ class AutonomousDriver:
                               accepted_cycles=self.accepted_cycles,
                               current_cycle=self.current_cycle,
                               attempt_index=self.attempt_index, halving_level=self.halving_level,
+                              coverage_enlarge_level=int(self.coverage_enlarge_level),
                               history_rows=len(self.history))
             rb_resume = (self.cfg.get("cycle") or {}).get("rollback") or {}
             explicit_cycle = rb_resume.get("resume_from_accepted_cycle")
@@ -2406,6 +2482,7 @@ class AutonomousDriver:
                 self.current_cycle = next_cycle
                 self.attempt_index = next_att
                 self.halving_level = 1 if early_active else 0
+                self.coverage_enlarge_level = 0
                 self.current_advance_mm = new_adv
                 self.late_stage_active = bool(late_active)
                 self.rejected_streak_in_cycle = sum(
@@ -2461,6 +2538,7 @@ class AutonomousDriver:
                     new_adv = old_adv / float(ROLLBACK_ADVANCE_DIVISOR)
                     self.halving_level = int(self.halving_level) + 1
                     self.attempt_index = int(self.attempt_index) + 1
+                    self.coverage_enlarge_level = 0
                     self.current_advance_mm = new_adv
                     self.status = STATUS_RUNNING
                     self.phase = "cycle_loop"

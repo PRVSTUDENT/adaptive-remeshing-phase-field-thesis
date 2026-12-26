@@ -1,0 +1,123 @@
+{
+  "schema": "C1_GUARD_CORRECTION_PREP_V1",
+  "date": "2026-12-26",
+  "case_id": "case1",
+  "status": "PREPARED_FOR_AUTHOR_APPROVAL_NOT_SUBMITTED",
+  "pbs_submitted": false,
+  "resume_from_accepted_cycle": 16,
+  "resume_source_job_id": "1431540.mmaster02",
+  "donor_state": {
+    "attempt_id": "cycle16_att01_h0_r3",
+    "accepted_cycle": 16,
+    "u2_mm": 0.006525,
+    "rf2_kN": 0.701395,
+    "nodes": 5295,
+    "elems": 6393,
+    "q4": 3921,
+    "t3": 2472,
+    "d_min": 0.0,
+    "d_max": 1.0,
+    "tip_xy_mm": [
+      0.592799,
+      0.495396
+    ]
+  },
+  "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v21.json",
+  "config_sha256": "8FE3F8E645D3E5CF9F1B7490C95EB9C10BCB2DFC6A988F0E14FB4C22A026B052",
+  "diff_from_case1_v20": {
+    "coverage_guard.coarse_ahead_enlarge_step_l0": {
+      "added": 4.0
+    },
+    "coverage_guard.coarse_ahead_policy": {
+      "added": "enlarge_path_ahead_retry"
+    },
+    "coverage_guard.max_coarse_ahead_enlargements": {
+      "added": 3
+    },
+    "coverage_guard.notes": {
+      "from": "Generic post-cycle guard: reject cycle for coverage and halve only remesh interval when (1) new damage d>=0.15 develops outside elements h<=l0/2, (2) separated secondary d>=0.30 hotspot develops outside refined region, (3) tip is within 2*l0 of coarse/refined element boundary, or (4) any element centroid within 4*l0 ahead of tip has h>l0/2. Returns to previous accepted donor.",
+      "to": "Generic post-cycle guard with policy-aware rollback. If rejection is caused by coarse elements h>l0/2 within ahead_h_guard_l0*l0 ahead of the tip (and no damage-outside-refined/secondary-hotspot reason), return to the previous accepted donor state, keep the remesh advance unchanged, enlarge the damage-derived path-ahead refinement band/h-guard evaluation radius by coarse_ahead_enlarge_step_l0*l0 per retry level (level 1: effective eval/refine radius 8*l0, corridor half-height +4*l0, red-green iteration cap +1), retry until the guard zone has h<=l0/2; stop after max_coarse_ahead_enlargements=3. If damage develops outside refined elements or a secondary hotspot outside refined region persists, retain advance halving (max_coverage_halvings=10). Config-enabled example; gates, healing, severance and snap policy unchanged."
+    },
+    "note": {
+      "from": "25 Dec 2026 Case 1 DIAG2 guard continuation. Formal checkpoint resume from accepted diagnostic cycle16 (u2=0.006525, RF2=0.70139545 kN, 6393 elems; kept history c1-c16, preserving peak evidence at c13 solver increment 0.77496236 kN at u2=0.00606908). Unchanged Case 1 V21DISC4L0 donor R=4*l0, geometry, BCs, material, UEL, refinement rule, hold gate +-5%, healing 0, severity RF2<=5% peak, original snap-exception and documented-snap policy, max Step-2 increment 1.875e-5 mm. Added generic coverage guard with reject/rollback/half-remesh-interval; nominal interval 1.50e-4 mm; no hard-coded crack path.",
+      "to": "26 Dec 2026 Case 1 guard-corrected continuation from accepted diagnostic cycle 16 (u2=0.006525 mm, RF2=0.70139545 kN, 6,393 elements; same frozen V21DISC4L0 geometry/donor/physics/UEL). Implements supervisor-directed generic guard correction: coarse-ahead-only rejection returns previous accepted donor and retries with enlarged damage-derived path-ahead refinement band instead of halving advance; damage-outside-refined retains advance halving. Preserves hold gate +-5%, healing zero, severance RF2<=5% peak, snap policy and max Step-2 increment 1.875e-5 mm. Offline prepared for author approval; no Case 1 continuation submitted."
+    },
+    "title": {
+      "from": "C1 V21DISC4L0 DIAG2 GUARD continuation: resume accepted c16; interval 1.50e-4 mm; Step-2 max increment 1.875e-5 mm; generic post-cycle coverage guard",
+      "to": "C1 V21DISC4L0 guard-corrected continuation from accepted c16: coarse-ahead-only rejection enlarges damage-derived path-ahead refinement band and retries with unchanged advance; damage-outside-refined retains advance halving; interval 1.50e-4 mm; Step-2 max increment 1.875e-5 mm"
+    },
+    "variant": {
+      "from": "C1_DIAG2_GUARD_CONTINUATION_FROM_C16",
+      "to": "C1_GUARD_ENLARGE_CONTINUATION_FROM_C16"
+    }
+  },
+  "coverage_guard": {
+    "enabled": true,
+    "damage_threshold": 0.15,
+    "refined_h_over_l0": 0.5,
+    "hotspot_damage_threshold": 0.3,
+    "hotspot_min_nodes": 1,
+    "tip_margin_l0": 2.0,
+    "ahead_h_guard_l0": 4.0,
+    "max_coverage_halvings": 10,
+    "notes": "Generic post-cycle guard with policy-aware rollback. If rejection is caused by coarse elements h>l0/2 within ahead_h_guard_l0*l0 ahead of the tip (and no damage-outside-refined/secondary-hotspot reason), return to the previous accepted donor state, keep the remesh advance unchanged, enlarge the damage-derived path-ahead refinement band/h-guard evaluation radius by coarse_ahead_enlarge_step_l0*l0 per retry level (level 1: effective eval/refine radius 8*l0, corridor half-height +4*l0, red-green iteration cap +1), retry until the guard zone has h<=l0/2; stop after max_coarse_ahead_enlargements=3. If damage develops outside refined elements or a secondary hotspot outside refined region persists, retain advance halving (max_coverage_halvings=10). Config-enabled example; gates, healing, severance and snap policy unchanged.",
+    "coarse_ahead_policy": "enlarge_path_ahead_retry",
+    "max_coarse_ahead_enlargements": 3,
+    "coarse_ahead_enlarge_step_l0": 4.0
+  },
+  "generic_guard_correction": {
+    "policy": "enlarge_path_ahead_retry",
+    "trigger": "coverage guard rejection with coarse element(s) h>l0/2 within 4*l0 ahead of tip and no damage-outside-refined/secondary-hotspot reason",
+    "action": "return to previous accepted donor state; keep remesh advance unchanged; increment coverage_enlarge_level; retry",
+    "enlargement": "level k: effective damage-derived eval/refine band radius = (4 + 4*k)*l0 (level 1 = 8*l0); corridor half-height +4*k*l0 (level 1 = 0.08 mm); red-green allowed level/iteration cap +k; refine until guard-zone h<=l0/2",
+    "damage_outside_policy": "retain advance halving and max_coverage_halvings=10; combined damage+coarse reason falls back to halving",
+    "max_coarse_ahead_enlargements": 3,
+    "stop_if_exhausted": "STOPPED_COVERAGE_GUARD_LIMIT / COVERAGE_GUARD_MAX_ENLARGEMENTS_3_PRESERVE_FOR_REVIEW",
+    "preserved": "physics, geometry, UEL, V21DISC4L0 donor R=4*l0, refinement ratio 1.25, hold gate +-5%, healing zero, severance RF2<=5% peak, snap policy, nominal remesh interval 1.50e-4 mm and max Step-2 increment 1.875e-5 mm"
+  },
+  "offline_verification": {
+    "tests": {
+      "test_autonomous_driver_guard_enlarge.py": {
+        "returncode": 0,
+        "passed": true
+      },
+      "test_autonomous_driver_coverage_guard_and_peak_stop.py": {
+        "returncode": 0,
+        "passed": true
+      },
+      "test_autonomous_driver_v1.py": {
+        "returncode": 0,
+        "passed": true
+      },
+      "test_autonomous_driver_step2_subdivision.py": {
+        "returncode": 0,
+        "passed": true
+      },
+      "test_autonomous_driver_rf_tail_extension.py": {
+        "returncode": 0,
+        "passed": true
+      }
+    },
+    "test_output_path": "results/validation/adaptive_increment_controller_v1/c1_guard_correction_prep_20261226/C1_GUARD_ENLARGE_TEST_OUTPUT_20261226.txt",
+    "test_output_sha256": "3796BCF75C1CF07B75C6077AA28A21BF91BB732F1B42122C80F10D6C7D4357F6"
+  },
+  "previews": {
+    "mesh_only": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_guard_correction_prep_20261226/C1_GUARD_FIX_c16_donor_mesh_only.png",
+      "sha256": "B9E7F4D5AA4416D9ED984B85A55D6C7E288B13FDB0C610BE450DDC97013EC3CC"
+    },
+    "damage_only": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_guard_correction_prep_20261226/C1_GUARD_FIX_c16_donor_damage_only.png",
+      "sha256": "04DBE9A89FE538C0B9441B8F43E38418B9FC13BEBB24F11C1B53355E8EAC29C3"
+    }
+  },
+  "source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "A9A1A3A2136DF70BE15DCC53064EE51BD271FF5781BC7B5A3A3BFEA513DF8D85",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "D9CDFDD27CC790AB2CAEEBAE13C5AE0C67DE6DB9349FC5E0001583AEAA3625F6",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v21.json": "8FE3F8E645D3E5CF9F1B7490C95EB9C10BCB2DFC6A988F0E14FB4C22A026B052"
+  },
+  "snapshot_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case1_real_v21disc4l0_diag2_guard/attempts/cycle16_att01_h0_r3/mesh_damage_snapshot.json",
+  "snapshot_sha256": "286B8986C6F74271EB78C4A15F4BDDE675A4ED45D682101D57449B7DB6766C04",
+  "next_gate": "Author visual approval of the cycle-16 donor previews and guard-correction plan before package staging; no Case 1 submission yet.",
+  "thesis_case1_result_replaced": false
+}
