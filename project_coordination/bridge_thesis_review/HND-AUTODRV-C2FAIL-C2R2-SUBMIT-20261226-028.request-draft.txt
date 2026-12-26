@@ -1,0 +1,379 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C2FAIL-C2R2-SUBMIT-20261226-028]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C2FAIL-C2R2-SUBMIT-20261226-028",
+  "task_id": "AUTODRV_C2FAIL_C2R2_SUBMIT_20261226_028",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Case2 1431571 Exit1 harvest/diagnosis: receiver DONOR_H_GUARD_UNSATISFIED; generic strict-band h-target + post-repair refinement fix; corrected R2 1431575 submitted Q longq",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "2fed0cb6ea6def1a1eb153ca20ef9b0a749929db",
+  "model_used": "Command Code coordinator (failed-job harvest and RF-u overlay, offline failure reproduction, generic receiver guard fix and 9/9 tests, corrected Case2 R2 package/preflight/submission, commit-pinned evidence; no changes to 1431472/1431565/1431573).",
+  "pbs_ids_immediate": {
+    "1431575.mmaster02": {
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R2",
+      "queue": "longq",
+      "state": "Q",
+      "queue_position": "first/only queued project job behind 1431472,1431565,1431573",
+      "qtime_local": "2026-12-26 16:21:11",
+      "memory_gb": 64,
+      "walltime_limit_h": 168,
+      "datacheck": "PASS_BOTH",
+      "resume_from_cycle": 1,
+      "resume_from_u2_mm": 0.0048651429,
+      "resume_from_rf2_kN": 0.52063799,
+      "resume_from_elements": 6471,
+      "submitted_exactly_one": true
+    },
+    "1431571.mmaster02": {
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX",
+      "queue": "longq",
+      "state": "F",
+      "exit_status": 1,
+      "walltime": "00:38:46",
+      "failure": "cycle2 attempt2 prepare DONOR_H_GUARD_UNSATISFIED"
+    },
+    "1431472.mmaster02": {
+      "job_name": "PK_NORM_R3_CASE2R3_LONGQ_EQ",
+      "queue": "longq",
+      "state": "R",
+      "role": "unchanged fixed Case2"
+    },
+    "1431565.mmaster02": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R3",
+      "queue": "longq",
+      "state": "R",
+      "role": "unchanged"
+    },
+    "1431573.mmaster02": {
+      "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R2",
+      "queue": "longq",
+      "state": "R",
+      "role": "unchanged; started automatically after Case2 failure"
+    }
+  },
+  "failure_harvest": {
+    "schema": "C2_FAILED1431571_HARVEST_V1",
+    "date": "2026-12-26",
+    "case_id": "case2",
+    "pbs": {
+      "job_id": "1431571.mmaster02",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX",
+      "queue": "longq",
+      "state": "F",
+      "exit_status": 1,
+      "walltime": "00:38:46",
+      "walltime_sec": 2326,
+      "user_reported_elapsed_sec": 2324,
+      "cput": "00:36:44",
+      "exec_host": "mnode005/1",
+      "qtime_local": "2026-12-26 15:25:36",
+      "stime_local": "2026-12-26 15:25:43"
+    },
+    "failure": {
+      "termination_reason": "PBS Exit1 during CYCLE2 attempt2 prepare (DONOR_H_GUARD_UNSATISFIED); no run_summary written; checkpoint phase=cycle_loop status=RUNNING in_progress=cycle02_att02_h0",
+      "step": "prepare_cycle_attempt -> build_red_green_receiver (before Abaqus solve)",
+      "cycle": 2,
+      "attempt_id": "cycle02_att02_h0",
+      "attempt_index": 2,
+      "halving_level": 0,
+      "coverage_enlarge_level": 1,
+      "error_line": "RuntimeError: DONOR_H_GUARD_UNSATISFIED: receiver band h_max=0.006376626120759498 > allowed 0.00375 (iterations_used=2, required=1, cap=5, worst=[{'h': 0.006377, 'eid': 6037, 'cx': 0.548662, 'cy': 0.468372, 'n_nodes': 3}, {'h': 0.00635, 'eid': 6022, 'cx': 0.552724, 'cy': 0.47609, 'n_nodes': 3}, {'h': 0.005404, 'eid': 6028, 'cx': 0.53748, 'cy': 0.545026, 'n_nodes': 3}, {'h': 0.00483, 'eid': 6044, 'cx': 0.550178, 'cy': 0.530222, 'n_nodes': 3}, {'h': 0.004728, 'eid': 6031, 'cx': 0.54378, 'cy': 0.464159, 'n_nodes': 3}])",
+      "exception": "RuntimeError: DONOR_H_GUARD_UNSATISFIED: receiver band h_max=0.006376626120759498 > allowed 0.00375 (iterations_used=2, required=1, cap=5)",
+      "checkpoint_valid": true,
+      "checkpoint_last_accepted_cycle": 1
+    },
+    "last_accepted": {
+      "cycle": 1,
+      "attempt_id": "cycle01_att01_h0",
+      "u2_mm": 0.0048651429,
+      "rf2_kN": 0.52063799,
+      "rf2_pct_of_peak": 100.0,
+      "status": "ACCEPTED"
+    },
+    "peak": {
+      "solver_increment_kN": 0.52069294,
+      "solver_u2_mm": 0.0048651429,
+      "gate_endpoint_peak_kN": 0.52063799,
+      "gate_peak_u2_mm": 0.0048651429,
+      "fixed_peak_kN": 0.54471624,
+      "fixed_peak_u2_mm": 0.0051608363,
+      "previous_thesis_peak_kN": 0.64017208,
+      "delta_vs_fixed_kN": -0.02402329999999997,
+      "delta_vs_fixed_pct": -4.4102411927355005
+    },
+    "complete_fracture_reached": false,
+    "severed": false,
+    "severance_threshold_note": "peak 0.52063799, canonical 5% threshold 0.0260319 kN not reached",
+    "accepted_cycles_total": 1,
+    "rejected_attempts_total": 1,
+    "rejected_by_cycle": {
+      "2": {
+        "rejections": 1,
+        "halve": 0,
+        "enlarge": 0,
+        "levels": [
+          0
+        ],
+        "policies": [
+          "enlarge_path_ahead_retry"
+        ]
+      }
+    },
+    "guard_counts": {
+      "halving_rejections": 0,
+      "enlarge_rejections": 1,
+      "enlarge_events": 1,
+      "enlarge_levels_used": [
+        1
+      ],
+      "note": "cycle1 accepted guard passed; cycle2 att1 combined damage4+coarse42+tip-boundary rejected -> enlarge_path_ahead_retry level1, advance unchanged 0.0006 mm; cycle2 att2 h0 enlarge1 failed in receiver prepare; zero halvings."
+    },
+    "healing": {
+      "accepted_d_max": 0,
+      "accepted_h_max": 0,
+      "all_rows_d_max": 0,
+      "all_rows_h_max": 0
+    },
+    "snaps": {
+      "snap_exception_applied_count": 0,
+      "documented_snap_accept_count": 0,
+      "note": "snap ineligible BREACH_NOT_HOLD_JUMP_ONLY; accepted healing 0/0"
+    },
+    "elements": {
+      "donor": 6371,
+      "accepted_final": 6471,
+      "accepted_q4": 4993,
+      "accepted_t3": 1478,
+      "accepted_nodes": 6005,
+      "rejected_c2_att1": 6567,
+      "failed_att2_prepare_mesh": null
+    },
+    "cost": {
+      "pbs_walltime_sec": 2326,
+      "pbs_cput_sec": 2204,
+      "driver_cost_total_sec": 2307.872,
+      "coarse_donor_solve_sec": 774.84,
+      "accepted_c1_solve_sec": 450.677,
+      "rejected_solver_sec": 874.744,
+      "rejected_total_cycle_sec": 961.809,
+      "failed_prepare_overhead_sec": 18.128,
+      "note": "total includes coarse donor 806.501 s + accepted c1 539.561 s + rejected c2 att1 961.809 s; failed c2 att2 prepare not recorded in cycle table"
+    },
+    "error_messages": {
+      "traceback_last": "DONOR_H_GUARD_UNSATISFIED: receiver band h_max=0.006376626120759498 > allowed 0.00375 (iterations_used=2, required=1, cap=5, worst=[three-node T3 near (0.5487,0.4684), (0.5527,0.4761), (0.5375,0.5450)])",
+      "root_cause": "Receiver h-target selection used relaxed gradual-ring h limits outside hotspot disc while donor_h_guard_eval enforces strict h<=l0/2 over the evaluated corridor/hotspot/final band; red-green green T3 elements were left/recreated above limit and arc-snapback/repair could further enlarge them after the loop had exited.",
+      "generic_fix": "Align receiver h-targeting and post-repair seeds with the exact strict donor_h_guard_eval band; after arc-snapback/repair re-refine guarded-band offenders within the existing iteration cap before raising. No gate weakening.",
+      "offline_reproduction": "Same worst elements reproduced; after fix receiver built 6745 elems with h_max=0.00344497 <= 0.00375, frac<=0.5l0=1.0, passed=True."
+    },
+    "corrected_submission": {
+      "job_id": "1431575.mmaster02",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R2",
+      "state": "Q",
+      "queue": "longq",
+      "resume_from_cycle": 1,
+      "qtime_local": "2026-12-26 16:21:11",
+      "datacheck": "PASS_BOTH",
+      "submitted_exactly_one": true
+    },
+    "rfu": {
+      "csv": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_V21DISC6L0_FAILED1431571_RF_u_FROM_ZERO_20261226.csv",
+      "rows": 507,
+      "peak": [
+        0.0048651429,
+        0.52069294
+      ],
+      "terminal": [
+        0.0048651429,
+        0.52063799
+      ],
+      "mix": "donor 0-311 + accepted cycle1 solver increments"
+    },
+    "images": {
+      "mesh_only": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_last_accepted_c1_mesh_only.png",
+      "damage_only": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_last_accepted_c1_damage_only.png",
+      "overlay": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_RF_u_OVERLAY_20261226.png"
+    },
+    "source_files": {
+      "config_snapshot_sha256": "7B353A303084D05B3334E455C575C00364B9B789ACAA2D690090FC59E4361031",
+      "checkpoint_sha256": "C5C203480A351BC5E977B57FCB9CE349C27D00E9FA6CB6BF53BFEB2FCF21CEBF",
+      "driver_log_sha256": "2F27B49CB1E145FEAEB926000662277EFB8C4D8483282FAF483D3E00AC7BB9E5",
+      "snapshot_sha256": "0D00AC1A8EC34E6B4803E1DF4C7D580FEA309F34D59BC9144A3B82A00A3206F4"
+    },
+    "artifacts": {
+      "overlay_png": {
+        "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_RF_u_OVERLAY_20261226.png",
+        "sha256": "F7B3DB1879C627EA7289876DADC8DF65487301E152D058A95E9F76D327A5E563"
+      },
+      "mesh_only_png": {
+        "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_last_accepted_c1_mesh_only.png",
+        "sha256": "ECCDAC41C67F8EA457C248160B2239FED494688369D7CB27FBDF9C193F0E81EF"
+      },
+      "damage_only_png": {
+        "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_last_accepted_c1_damage_only.png",
+        "sha256": "FBFFD74E3E49814099B222932C3E2A49CF93088D565C979D5DCB7D86DD2EC07B"
+      },
+      "rfu_csv": {
+        "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_V21DISC6L0_FAILED1431571_RF_u_FROM_ZERO_20261226.csv",
+        "sha256": "AF9F5E2FB96145C2CF4949A05A72226226077D7B10427774F89A59646E0E6956"
+      },
+      "report_md": {
+        "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_HARVEST_20261226.md",
+        "sha256": "F98D9F571697FD50CF61120E0D4FBE9E613E660EB0E7F8974578DD7CC33C31FA"
+      },
+      "fixed_csv": {
+        "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/evidence/normal_case2_1430228_rf_u.csv",
+        "sha256": "8CBF0AB13BD20F727FF75D990354D246D69606B8CEA51BA386A1226F9AEDC579"
+      },
+      "donor_extract": {
+        "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/evidence/donor_odb_extract.json.gz",
+        "sha256": "1840B6B209745DB43673ECA3FA29BBB82792943B4115018F87712DAB1D60D4AC"
+      }
+    }
+  },
+  "root_cause_fix": {
+    "problem": "Receiver h-target selection applied relaxed gradual-ring thresholds while donor_h_guard_eval enforces strict h<=l0/2 across evaluated corridor/hotspot/final band; arc-snapback/repair after loop could further enlarge T3 elements above limit.",
+    "fix": "Use strict evaluated-band h-target predicate matching donor_h_guard_eval; after arc-snapback/repair re-refine guarded-band offenders within existing iteration cap, then re-check strict guard. No gate weakening.",
+    "offline_repro": "Reproduced same T3 worst elements; after fix 6745 elems, h_max=0.00344497 <=0.00375, passed=True.",
+    "tests": "9 passed including new test_09 Case2 1431571 receiver regression."
+  },
+  "corrected_submission": {
+    "preflight_proof_path": "models\\pandey_kumar_mode1\\336_autonomous_driver_v1\\P1_case2_singlejob_v21disc6l0_guardfix_r2_lq64_entryq\\TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261226_C2_R2.json",
+    "walltime_limit_h": 168,
+    "datacheck": "PASS_BOTH",
+    "offline_repro_fixed_h_max_mm": 0.00344497,
+    "untouched_jobs": [
+      "1431472.mmaster02",
+      "1431565.mmaster02",
+      "1431573.mmaster02"
+    ],
+    "qtime_local": "2026-12-26 16:21:11",
+    "resume_from_u2_mm": 0.0048651429,
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R2",
+    "pbs_job_id": "1431575.mmaster02",
+    "preflight_proof_sha256": "3DC73294AF7F42EE2526FB4BCAC937494DD6CAE9C7A9FF62A004E8D3B5E9AC66",
+    "resume_from_elements": 6471,
+    "schema": "C2_GUARD_R2_SUBMISSION_V1",
+    "active_jobs_before_submit": 3,
+    "resume_from_cycle": 1,
+    "job_state_at_check": "Q",
+    "queue_position": "first/only queued project job behind 1431472,1431565,1431573",
+    "queue": "longq",
+    "case4_submitted": false,
+    "offline_repro_elems": 6745,
+    "date": "2026-12-26",
+    "memory_gb": 64,
+    "root_cause_fix": "strict evaluated-band h<=l0/2 targeting + post-repair guarded-band refinement within existing cap",
+    "duplicate_check": "1431472 R,1431565 R,1431573 R",
+    "resume_from_rf2_kN": 0.52063799
+  },
+  "queue_state": {
+    "running": [
+      "1431472",
+      "1431565",
+      "1431573"
+    ],
+    "queued": [
+      "1431575"
+    ],
+    "priority": [
+      "Case3",
+      "Case1",
+      "Case2",
+      "Case4"
+    ],
+    "case4_submitted": false
+  },
+  "automation": {
+    "auto_harvest_watcher_pid": 8736,
+    "watched_jobs": [
+      "1431565.mmaster02",
+      "1431573.mmaster02",
+      "1431575.mmaster02"
+    ],
+    "note": "1431571 failure already harvested and committed; fixed Case2 1431472 has own remote harvest hook."
+  },
+  "artifact_links": {
+    "failure_harvest_json": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_HARVEST_20261226.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_HARVEST_20261226.json"
+    },
+    "failure_harvest_md": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_HARVEST_20261226.md",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_HARVEST_20261226.md"
+    },
+    "failed_rfu_csv": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_V21DISC6L0_FAILED1431571_RF_u_FROM_ZERO_20261226.csv",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_V21DISC6L0_FAILED1431571_RF_u_FROM_ZERO_20261226.csv"
+    },
+    "failed_overlay_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_RF_u_OVERLAY_20261226.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_RF_u_OVERLAY_20261226.png"
+    },
+    "failed_mesh_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_last_accepted_c1_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_last_accepted_c1_mesh_only.png"
+    },
+    "failed_damage_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_last_accepted_c1_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_last_accepted_c1_damage_only.png"
+    },
+    "r2_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v27.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v27.json"
+    },
+    "r2_manifest": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v21disc6l0_guardfix_r2_lq64_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R2_MANIFEST.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v21disc6l0_guardfix_r2_lq64_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R2_MANIFEST.json"
+    },
+    "r2_submit_proof": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v21disc6l0_guardfix_r2_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261226_C2_R2.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v21disc6l0_guardfix_r2_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261226_C2_R2.json"
+    },
+    "r2_submission_receipt": {
+      "path": "project_coordination/C2_1431575_GUARDFIX_R2_SUBMISSION_20261226.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/project_coordination/C2_1431575_GUARDFIX_R2_SUBMISSION_20261226.json"
+    },
+    "receiver_fix_source": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py"
+    },
+    "receiver_fix_test": {
+      "path": "results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_guard_enlarge.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_guard_enlarge.py"
+    }
+  },
+  "image_manifest": [
+    {
+      "case_id": "case2_failed1431571",
+      "kind": "rf_u_overlay_fixed_thesis_adaptive",
+      "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_RF_u_OVERLAY_20261226.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_RF_u_OVERLAY_20261226.png"
+    },
+    {
+      "case_id": "case2_failed1431571",
+      "kind": "last_accepted_mesh_only",
+      "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_last_accepted_c1_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_last_accepted_c1_mesh_only.png"
+    },
+    {
+      "case_id": "case2_failed1431571",
+      "kind": "last_accepted_damage_only_inferno_d_0_1",
+      "path": "results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_last_accepted_c1_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2fed0cb6ea6def1a1eb153ca20ef9b0a749929db/results/validation/adaptive_increment_controller_v1/c2_failed_1431571_harvest_20261226/C2_FAILED1431571_last_accepted_c1_damage_only.png"
+    }
+  ],
+  "requested_supervisor_response": {
+    "instructions": "Return exactly ONE json-fenced JSON object with protocol=CHATGPT_SUPERVISOR_V1 matching correlation_id/task_id/goal_id, canonical_rules_sha256, decision, action, master_goal_status=OPEN, next_instruction_to_antigravity and top-level next_operation research_contract. Review Case2 failure harvest/root fix and corrected R2 1431575 queued Q; confirm no gate weakening; note Case1 R2 1431573 running."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "Case2 1431571 failed Exit1 at cycle2 attempt2 prepare in receiver h-guard; last accepted c1 RF2 0.52063799 kN (peak solver 0.52069294), not severed. Generic fix offline-tested 9/9 and reproduced; corrected R2 1431575 is queued Q, live success unproven. Case3 R3 1431565 and Case1 R2 1431573 running.",
+    "expected_numerical_result": "Corrected Case2 R2 1431575 resumes from accepted c1, passes cycle2 receiver h<=l0/2 at enlarge level1, and progresses to canonical RF2<=5% peak severance with healing zero and harvested evidence.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
