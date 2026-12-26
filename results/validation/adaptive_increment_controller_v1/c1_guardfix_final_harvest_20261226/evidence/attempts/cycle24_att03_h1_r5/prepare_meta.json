@@ -1,0 +1,524 @@
+{
+  "advance_mm": 7.5e-05,
+  "attempt_id": "cycle24_att03_h1_r5",
+  "attempt_index": 3,
+  "base_donor_attempt_id": "coarse_donor",
+  "bc_collar": {
+    "clamped_nonzero_d_nodes": 49,
+    "enabled": true,
+    "include_nodesets": [
+      "N_TOP",
+      "N_BOTTOM",
+      "N_PIN"
+    ],
+    "node_count": 102,
+    "phase_dof": 3,
+    "radius_mm": 0.0
+  },
+  "conformity": {
+    "conforming_q4_t3": true,
+    "hanging_ties": 0,
+    "min_q4_jacobian": 2.2157611388371512e-07,
+    "min_t3_area": 7.875319863737129e-07,
+    "n_nodes": 9358,
+    "n_quads": 4990,
+    "n_tris": 8460,
+    "t_junctions": 0,
+    "unexpected_interior_deg1": 0
+  },
+  "contract": {
+    "auth_id": "AUTOC1_CYCLE24_ATT03_H1_R5-AUTH-0001",
+    "auth_sha256": "301033C9082C9A17936F9B918C46AF9228741DCA0DEA5AECE7A386B287DD2130",
+    "conn_digest": "46B6C0B5EC87B747",
+    "d_lb_digest": "6B4974C95986BB4A",
+    "exec_mode_sha256": "4E0A5F3612FFABEDA8171CB43515DE47FFFEBB425A5BE2D6679AF6B641029B29",
+    "mesh_sha256": "A7ADD27FFAA4C1C9B96B2EB440A9803E5A2D6CAAD6DA988A34E45ECB6F68F423",
+    "nnode": 9358,
+    "nphys": 13450,
+    "obstacle_sha256": "38DA1DF53464252309C42DFA9BF0AA7B4B62CA1A4ED7266780F7BF5C341C7F0F",
+    "operation_id": "AUTONOMOUS_DRIVER_V1_CASE1_SOLVE"
+  },
+  "coverage_enlarge_level": 1,
+  "cycle": 24,
+  "d_lb_floor": {
+    "enabled": true,
+    "raised_nodes": 0,
+    "rule": "d_lb := max(transferred d_lb, transferred d)"
+  },
+  "damage_pin": {
+    "enabled": true,
+    "node_count": 92,
+    "phase_dof": 3,
+    "rule": "transferred d or d_lb >= 1-tol pinned as Dirichlet DOF3=1",
+    "saturated_tol": 1e-09,
+    "value": 1.0
+  },
+  "deck_name": "AUTOC1_CYCLE24_ATT03_H1_R5.inp",
+  "deck_sha256_lower": "2c691478b3a80bc90603f950aaf8a90b8d5521c159684701970fe7941c6c3362",
+  "deck_stats": {
+    "bc_collar_enabled": true,
+    "bc_collar_node_count": 102,
+    "cosine_ramp_points": 25,
+    "damage_pinned_enabled": true,
+    "damage_pinned_node_count": 92,
+    "fix_bottom_u1_all": false,
+    "n_nodes": 9358,
+    "n_phys": 13450,
+    "n_quads": 4990,
+    "n_tris": 8460,
+    "rp_coords_mm": [
+      0.5,
+      1.0
+    ],
+    "step1_line_search": false,
+    "step1_time_inc_controls": [
+      120,
+      120,
+      140,
+      200,
+      150,
+      4,
+      100,
+      10
+    ],
+    "step2_dt": 0.09090909090909091,
+    "step2_extrapolation": "NO",
+    "step2_line_search": false,
+    "step2_num_increments": 11,
+    "step2_ramp": "cosine",
+    "step2_settle_frac": 0.4,
+    "step2_subdivision": {
+      "step2_increment_subdivision_enforced": true,
+      "step2_increment_subdivision_satisfied": true,
+      "step2_max_amplitude_slope_per_time": 0.027479198362114803,
+      "step2_max_u2_increment_mm_bound": 1.779902621182436e-05,
+      "step2_max_u2_increment_mm_requested": 1.875e-05,
+      "step2_num_increments": 11,
+      "step2_num_increments_base": 8
+    },
+    "u2_hold_mm": 0.00705,
+    "u2_target_mm": 0.007125
+  },
+  "distorted_repair": {
+    "deficit_after": 536.9173,
+    "distorted_after": 58,
+    "nodes_moved": 0,
+    "sweeps_used": 1
+  },
+  "donor_attempt_id": "cycle23_att03_h1_r5",
+  "donor_cutoff_inc": 11,
+  "donor_cutoff_step": 2,
+  "donor_rollback_halving": 0,
+  "flank_aware_transfer": {
+    "enabled": true,
+    "mechanism": "pilot._interpolate_nodal_state_nonmatching on-slit side_override",
+    "slit_a0": 0.5,
+    "slit_y": 0.5
+  },
+  "frozen_uel_sha256_untouched": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "h_transfer_policy": "donor_local_interpolation_cap",
+  "halving_level": 1,
+  "hole_checks": [],
+  "job": "AUTOC1_CYCLE24_ATT03_H1_R5",
+  "late_stage_active": false,
+  "posm_lifted_gps": 1790,
+  "receiver": {
+    "elems": 13450,
+    "hanging_ties": 0,
+    "n_nodes": 9358,
+    "q4": 4990,
+    "t3": 8460
+  },
+  "refinement": {
+    "allowed_max_level": 4,
+    "applied_refinement_levels": 2,
+    "apply_arc_snapback": false,
+    "branch": "DAMAGE_ENVELOPE",
+    "corridor_bounds_mm": {
+      "x_hi": 0.86385941361,
+      "x_lo": 0.48549999312,
+      "y_hi": 0.6069263226499999,
+      "y_lo": 0.38224585297999997
+    },
+    "coverage_guard_enlargement": {
+      "allowed_max_level_after": 4,
+      "allowed_max_level_before": 3,
+      "base_eval_radius_l0": 3.0,
+      "base_refine_radius_l0": 6.0,
+      "corridor_half_height_mm_after": 0.08,
+      "corridor_half_height_mm_before": 0.05,
+      "effective_eval_radius_l0": 8.0,
+      "effective_eval_radius_mm": 0.06,
+      "effective_refine_radius_l0": 8.0,
+      "effective_refine_radius_mm": 0.06,
+      "enabled": true,
+      "enlarge_step_l0": 4.0,
+      "guard_ahead_l0": 4.0,
+      "level": 1,
+      "max_refinement_iterations_after": 4,
+      "max_refinement_iterations_before": 3,
+      "rule": "coarse-ahead-only guard rejection enlarges damage-derived path-ahead refinement band; advance unchanged"
+    },
+    "cycle": 24,
+    "donor_h_guard": {
+      "after": {
+        "band_elem_count": 8770,
+        "cycle": 24,
+        "enabled": true,
+        "frac_h_le_l0_half": 1.0,
+        "h_max_mm": 0.0037475598783633496,
+        "h_median_mm": 0.002147555042431977,
+        "l0_mm": 0.0075,
+        "max_allowed_h_mm": 0.00375,
+        "passed": true,
+        "required_extra_levels": 0,
+        "worst_elements": [
+          {
+            "cx": 0.503808,
+            "cy": 0.551657,
+            "eid": 6617,
+            "h": 0.003748,
+            "n_nodes": 3
+          },
+          {
+            "cx": 0.812944,
+            "cy": 0.488713,
+            "eid": 4794,
+            "h": 0.003745,
+            "n_nodes": 4
+          },
+          {
+            "cx": 0.605492,
+            "cy": 0.438124,
+            "eid": 7414,
+            "h": 0.003744,
+            "n_nodes": 3
+          },
+          {
+            "cx": 0.607028,
+            "cy": 0.431151,
+            "eid": 7467,
+            "h": 0.003708,
+            "n_nodes": 3
+          },
+          {
+            "cx": 0.600494,
+            "cy": 0.440178,
+            "eid": 7415,
+            "h": 0.003678,
+            "n_nodes": 3
+          }
+        ]
+      },
+      "before": {
+        "band_elem_count": 8219,
+        "cycle": 24,
+        "enabled": true,
+        "frac_h_le_l0_half": 0.987224723202336,
+        "h_max_mm": 0.009668944788673178,
+        "h_median_mm": 0.0021744082790957336,
+        "l0_mm": 0.0075,
+        "max_allowed_h_mm": 0.00375,
+        "note": "evaluated on donor mesh active corridor/process-zone band + multi-hotspot discs + final-stage rectangular band (slit/holes excluded)",
+        "passed": false,
+        "required_extra_levels": 2,
+        "worst_elements": [
+          {
+            "cx": 0.767719,
+            "cy": 0.560002,
+            "eid": 4572,
+            "h": 0.009669,
+            "n_nodes": 4
+          },
+          {
+            "cx": 0.778054,
+            "cy": 0.548685,
+            "eid": 4583,
+            "h": 0.009469,
+            "n_nodes": 4
+          },
+          {
+            "cx": 0.771249,
+            "cy": 0.551628,
+            "eid": 4573,
+            "h": 0.008735,
+            "n_nodes": 4
+          },
+          {
+            "cx": 0.789966,
+            "cy": 0.546068,
+            "eid": 4584,
+            "h": 0.008445,
+            "n_nodes": 4
+          },
+          {
+            "cx": 0.81064,
+            "cy": 0.487809,
+            "eid": 4725,
+            "h": 0.0072,
+            "n_nodes": 4
+          }
+        ]
+      },
+      "enabled": true,
+      "iteration_cap": 4,
+      "iterations_used": 2,
+      "l0_mm": 0.0075,
+      "max_h_over_l0": 0.5
+    },
+    "final_stage_band": {
+      "cycle": 24,
+      "enabled": false,
+      "h_limit_over_l0": 0.5,
+      "hotspot_id": null,
+      "plate_right_x_mm": 1.0,
+      "rect_mm": null,
+      "threshold_x_mm": 0.85,
+      "tip_x_fraction_of_width": 0.85,
+      "tip_x_mm": 0.75455348317,
+      "triggered": false,
+      "x_start_mode": "threshold",
+      "y_extent": "same as selected tip/rightmost hotspot bbox y extent"
+    },
+    "front_x_mm": 0.77885941361,
+    "marked_eids_count": 62,
+    "max_elem_d_elem": 0.6,
+    "max_level_reached": 2,
+    "max_refinement_iterations": 4,
+    "min_elem_area_mm2": 1e-05,
+    "multi_hotspot": {
+      "damage_node_threshold": 0.3,
+      "disc_radius_l0_mult": 4.0,
+      "disc_radius_mm": 0.03,
+      "enabled": false,
+      "gradual_ring_count": 0,
+      "gradual_ring_width_l0_mult": 1.0,
+      "guard_margin_l0_mult": 2.0,
+      "hotspot_count": 0,
+      "hotspot_guards": [],
+      "hotspot_outer_radius_mm": 0.045,
+      "hotspots": [],
+      "refine_radius_mm": 0.045
+    },
+    "path_ahead_guard": {
+      "clamped": false,
+      "clamped_ahead_mm": 0.08499999999999996,
+      "corridor_ahead_mm": 0.08499999999999996,
+      "enabled": true,
+      "front_x_mm": 0.77885941361,
+      "marked_count": 62,
+      "marked_max_x_mm": 0.8554493385,
+      "max_ahead_mm": 0.085,
+      "passed": true,
+      "tip_ahead_mm": -0.27885941361,
+      "tip_x_mm": 0.5
+    },
+    "refinement_iteration_cap": 4,
+    "refinement_iterations": [
+      {
+        "elems_after": 13366,
+        "h_guard_passed": false,
+        "h_max_after_mm": 0.0052648309941990355,
+        "h_target_seeds": 105,
+        "iteration": 1,
+        "marked_eids_count": 62,
+        "seeds": 156
+      },
+      {
+        "elems_after": 13450,
+        "h_guard_passed": true,
+        "h_max_after_mm": 0.0037475598783633496,
+        "h_target_seeds": 14,
+        "iteration": 2,
+        "marked_eids_count": 0,
+        "seeds": 14
+      }
+    ],
+    "refinement_iterations_used": 2,
+    "same_mesh_continuation": false,
+    "selected_info": {
+      "branch": "DAMAGE_ENVELOPE",
+      "marked_count": 4381,
+      "max_d_at_eval": 1.0,
+      "threshold_d": 0.5
+    },
+    "strategy": "red_green_current",
+    "tip_xy_mm": [
+      0.5,
+      0.5
+    ],
+    "zz_proxy": {
+      "max": 0.0037862719091278025,
+      "selected_top_count": 150
+    },
+    "zz_top_count": 150,
+    "zz_top_frac": 0.02
+  },
+  "rollback_monotonic_donor_end_hold": true,
+  "schema": "AUTONOMOUS_DRIVER_PREPARE_META_V1",
+  "step2_num_increments": 11,
+  "step2_settle_frac": 0.4,
+  "step2_subdivision": {
+    "step2_increment_subdivision_enforced": true,
+    "step2_increment_subdivision_satisfied": true,
+    "step2_max_amplitude_slope_per_time": 0.027479198362114803,
+    "step2_max_u2_increment_mm_bound": 1.779902621182436e-05,
+    "step2_max_u2_increment_mm_requested": 1.875e-05,
+    "step2_num_increments": 11,
+    "step2_num_increments_base": 8
+  },
+  "transfer_d_policy": "plain_donor_interpolation",
+  "transfer_max_preserving": false,
+  "u2_hold_mm": 0.00705,
+  "u2_target_mm": 0.007125,
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "upgrade": {
+    "conforming_q4_t3": true,
+    "donor_h_guard": {
+      "after": {
+        "band_elem_count": 8770,
+        "cycle": 24,
+        "enabled": true,
+        "frac_h_le_l0_half": 1.0,
+        "h_max_mm": 0.0037475598783633496,
+        "h_median_mm": 0.002147555042431977,
+        "l0_mm": 0.0075,
+        "max_allowed_h_mm": 0.00375,
+        "passed": true,
+        "required_extra_levels": 0,
+        "worst_elements": [
+          {
+            "cx": 0.503808,
+            "cy": 0.551657,
+            "eid": 6617,
+            "h": 0.003748,
+            "n_nodes": 3
+          },
+          {
+            "cx": 0.812944,
+            "cy": 0.488713,
+            "eid": 4794,
+            "h": 0.003745,
+            "n_nodes": 4
+          },
+          {
+            "cx": 0.605492,
+            "cy": 0.438124,
+            "eid": 7414,
+            "h": 0.003744,
+            "n_nodes": 3
+          },
+          {
+            "cx": 0.607028,
+            "cy": 0.431151,
+            "eid": 7467,
+            "h": 0.003708,
+            "n_nodes": 3
+          },
+          {
+            "cx": 0.600494,
+            "cy": 0.440178,
+            "eid": 7415,
+            "h": 0.003678,
+            "n_nodes": 3
+          }
+        ]
+      },
+      "before": {
+        "band_elem_count": 8219,
+        "cycle": 24,
+        "enabled": true,
+        "frac_h_le_l0_half": 0.987224723202336,
+        "h_max_mm": 0.009668944788673178,
+        "h_median_mm": 0.0021744082790957336,
+        "l0_mm": 0.0075,
+        "max_allowed_h_mm": 0.00375,
+        "note": "evaluated on donor mesh active corridor/process-zone band + multi-hotspot discs + final-stage rectangular band (slit/holes excluded)",
+        "passed": false,
+        "required_extra_levels": 2,
+        "worst_elements": [
+          {
+            "cx": 0.767719,
+            "cy": 0.560002,
+            "eid": 4572,
+            "h": 0.009669,
+            "n_nodes": 4
+          },
+          {
+            "cx": 0.778054,
+            "cy": 0.548685,
+            "eid": 4583,
+            "h": 0.009469,
+            "n_nodes": 4
+          },
+          {
+            "cx": 0.771249,
+            "cy": 0.551628,
+            "eid": 4573,
+            "h": 0.008735,
+            "n_nodes": 4
+          },
+          {
+            "cx": 0.789966,
+            "cy": 0.546068,
+            "eid": 4584,
+            "h": 0.008445,
+            "n_nodes": 4
+          },
+          {
+            "cx": 0.81064,
+            "cy": 0.487809,
+            "eid": 4725,
+            "h": 0.0072,
+            "n_nodes": 4
+          }
+        ]
+      },
+      "enabled": true,
+      "iteration_cap": 4,
+      "iterations_used": 2,
+      "l0_mm": 0.0075,
+      "max_h_over_l0": 0.5
+    },
+    "features": [
+      "path_ahead_guard",
+      "max_d_cutoff_0p30",
+      "rollback_half_advance",
+      "donor_h_le_l0_half",
+      "exp_v5_r2_uel",
+      "conforming_q4_t3",
+      "cosine_ramp",
+      "flank_aware_transfer",
+      "bc_collar",
+      "iteration_cap",
+      "zz_error_proxy",
+      "refinement_ratio_1p25"
+    ],
+    "hanging_ties": 0,
+    "iteration_cap": 180,
+    "max_d_cutoff_threshold": 0.3,
+    "path_ahead_guard": {
+      "clamped": false,
+      "clamped_ahead_mm": 0.08499999999999996,
+      "corridor_ahead_mm": 0.08499999999999996,
+      "enabled": true,
+      "front_x_mm": 0.77885941361,
+      "marked_count": 62,
+      "marked_max_x_mm": 0.8554493385,
+      "max_ahead_mm": 0.085,
+      "passed": true,
+      "tip_ahead_mm": -0.27885941361,
+      "tip_x_mm": 0.5
+    },
+    "refinement_ratio": 1.25,
+    "rollback_monotonic_donor_end_hold": true,
+    "rollback_policy": "half_advance",
+    "schema": "DRIVER_PATHAHEAD_UPGRADE_V1",
+    "step2_ramp": "cosine",
+    "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+    "zz_proxy": {
+      "max": 0.0037862719091278025,
+      "selected_top_count": 150
+    }
+  }
+}

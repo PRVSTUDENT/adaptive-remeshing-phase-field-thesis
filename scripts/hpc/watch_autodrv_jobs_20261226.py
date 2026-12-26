@@ -9,15 +9,15 @@ HARVEST = ROOT / "results/validation/adaptive_increment_controller_v1/harvest_au
 WATCH = ROOT / "results/validation/adaptive_increment_controller_v1/auto_harvest_watch"
 LOG = WATCH / "watcher.log"
 JOBS = {
-    "1431562.mmaster02": {
-        "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX",
-        "remote_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v21disc4l0_entryq",
-        "dest": "auto_harvest_watch/1431562_c1_guardfix",
-    },
     "1431565.mmaster02": {
         "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R3",
         "remote_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq",
         "dest": "auto_harvest_watch/1431565_c3_r3",
+    },
+    "1431571.mmaster02": {
+        "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX",
+        "remote_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_entryq",
+        "dest": "auto_harvest_watch/1431571_c2_guardfix",
     },
 }
 def log(msg: str) -> None:
@@ -66,7 +66,7 @@ def main() -> int:
                 if not marker.is_file():
                     log(f"harvest_start {jid}")
                     run([sys.executable, str(HARVEST), "--job-id", jid, "--remote-dir", spec["remote_dir"],
-                         "--dest-dir", str(dest), "--job-name", spec["job_name"]])
+                         "--dest-dir", str(dest), "--job-name", spec["job_name"], "--max-archive-mb", "40"])
                 rel = str(dest.relative_to(ROOT)).replace("\\", "/")
                 run(["git", "add", rel])
                 r = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(ROOT))
