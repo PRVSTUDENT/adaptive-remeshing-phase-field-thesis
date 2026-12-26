@@ -1535,6 +1535,8 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     h_allowed = float(hg.get("max_h_over_l0", 0.5)) * float(cfg["l0_mm"])
     h_radius = float(hg.get("refine_radius_l0_mult",
                             float(hg.get("tip_radius_l0_mult", 3.0)) + 3.0)) * float(cfg["l0_mm"])
+    h_eval_radius = float(hg.get("eval_radius_l0_mult",
+                                 hg.get("tip_radius_l0_mult", 3.0))) * float(cfg["l0_mm"])
     band_centers = h_guard_band_centers(donor_st, cinfo["tip_xy_mm"])
     fs_cfg = ((cfg.get("cycle") or {}).get("refinement") or {}).get("final_stage_band") or {}
     fs_enabled = bool(fs_cfg.get("enabled", False))
@@ -1598,6 +1600,21 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             return base_allowed
         ring = int(math.ceil((d - hotspot_refine_radius) / gradual_ring_width))
         return base_allowed * (2.0 ** min(max(ring, 1), gradual_ring_count))
+
+    def _in_hguard_eval_band(cx: float, cy: float) -> bool:
+        corridor_band = bool(
+            x_lo - 1e-12 <= cx <= x_hi + 1e-12 and y_lo - 1e-12 <= cy <= y_hi + 1e-12
+            and any(math.hypot(cx - bx, cy - by) <= h_eval_radius + 1e-12 for bx, by in band_centers))
+        hotspot_band = bool(hot_xy and hotspot_radius > 0.0 and any(
+            math.hypot(cx - bx, cy - by) <= hotspot_radius + 1e-12 for bx, by in hot_xy))
+        final_band = bool(final_rect is not None and final_rect[0] - 1e-12 <= cx <= final_rect[1] + 1e-12
+                          and final_rect[2] - 1e-12 <= cy <= final_rect[3] + 1e-12)
+        if not (corridor_band or hotspot_band or final_band):
+            return False
+        if holes and hole_clear > 0.0:
+            if any(math.hypot(cx - hx, cy - hy) - hr < hole_clear - 1e-12 for hx, hy, hr in holes):
+                return False
+        return True
 
     def _xy_ok(cx: float, cy: float, radius: Optional[float]) -> bool:
         corridor_ok = bool(x_lo - 1e-12 <= cx <= x_hi + 1e-12 and y_lo - 1e-12 <= cy <= y_hi + 1e-12)
@@ -1677,7 +1694,8 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                 cx, cy = _elem_centroid(cur_mesh, eid)
                 if not _xy_ok(cx, cy, h_radius):
                     continue
-                local_h_allowed = _h_allowed_for_point(cx, cy, h_allowed)
+                local_h_allowed = (h_allowed if _in_hguard_eval_band(cx, cy)
+                                   else _h_allowed_for_point(cx, cy, h_allowed))
                 if element_char_size_mm(cur_mesh, eid) <= local_h_allowed + 1e-12:
                     continue
                 if _elem_area(cur_mesh, eid) <= amin:
@@ -1772,17 +1790,93 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         "green_t3_split_count": total_green_t3,
         "max_level_reached": len(iterations),
     }
-    if bool(rg.get("apply_arc_snapback", True)) and circles:
-        snap_info = hsm.apply_arc_snapback_on_ref_out(
-            ref_out, donor_mesh.nodes, donor_mesh.quads, donor_mesh.tris, circles)
-        ref_out = snap_info["ref_out"]
-    repair_info = cgr.repair_distorted_elements(
-        ref_out["nodes"], ref_out["quads"], ref_out["tris"], circles=circles,
+
+    def _postprocess_receiver_mesh(mesh_dict: Dict[str, Any]) -> Tuple[Dict[str, Any], Optional[Dict[str, Any]], Dict[str, Any]]:
+        snap_info_local = None
+        if bool(rg.get("apply_arc_snapback", True)) and circles:
+            snap_info_local = hsm.apply_arc_snapback_on_ref_out(
+                mesh_dict, donor_mesh.nodes, donor_mesh.quads, donor_mesh.tris, circles)
+            mesh_dict = snap_info_local["ref_out"]
+        repair_info_local = cgr.repair_distorted_elements(
+            mesh_dict["nodes"], mesh_dict["quads"], mesh_dict["tris"], circles=circles,
+            slit_y=sy, slit_a0=sa,
+            top_nids=set(mesh_dict["top_nids"]), bottom_nids=set(mesh_dict["bottom_nids"]),
+            pin_nids=set(mesh_dict["pin_nids"]), plate_bounds=pb,
+        )
+        mesh_dict["distorted_repair"] = repair_info_local
+        return mesh_dict, snap_info_local, repair_info_local
+
+    ref_out, snap_info, repair_info = _postprocess_receiver_mesh(ref_out)
+    ref_mesh = aic.MeshModel(
+        nodes=ref_out["nodes"], quads=ref_out["quads"], tris=ref_out["tris"],
+        n_top=set(ref_out["top_nids"]), n_bottom=set(ref_out["bottom_nids"]),
+        n_pin=set(ref_out["pin_nids"]), elem_levels={}, parent_map={}, hanging_ties=[],
         slit_y=sy, slit_a0=sa,
-        top_nids=set(ref_out["top_nids"]), bottom_nids=set(ref_out["bottom_nids"]),
-        pin_nids=set(ref_out["pin_nids"]), plate_bounds=pb,
     )
-    ref_out["distorted_repair"] = repair_info
+    h_guard_after = donor_h_guard_eval(
+        ref_mesh, cfg, cycle, bounds, tip_xy_mm=tuple(cinfo["tip_xy_mm"]),
+        pockets=pockets, hole_clearance=hole_clear, band_centers=band_centers,
+        hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius, final_rect=final_rect)
+    post_repair_passes: List[Dict[str, Any]] = []
+    while (h_enabled and bool(rg.get("enforce_donor_h_le_l0_half", True))
+           and not h_guard_after["passed"] and len(iterations) < iteration_cap):
+        post_mesh = aic.MeshModel(
+            nodes=ref_out["nodes"], quads=ref_out["quads"], tris=ref_out["tris"],
+            n_top=set(ref_out["top_nids"]), n_bottom=set(ref_out["bottom_nids"]),
+            n_pin=set(ref_out["pin_nids"]), elem_levels={}, parent_map={}, hanging_ties=[],
+            slit_y=sy, slit_a0=sa,
+        )
+        post_slit_ids = _slit_node_ids(post_mesh.nodes)
+        post_seeds = set()
+        for eid in list(post_mesh.quads) + list(post_mesh.tris):
+            cx, cy = _elem_centroid(post_mesh, eid)
+            if not _xy_ok(cx, cy, h_radius):
+                continue
+            local_h_allowed = (h_allowed if _in_hguard_eval_band(cx, cy)
+                               else _h_allowed_for_point(cx, cy, h_allowed))
+            if element_char_size_mm(post_mesh, eid) <= local_h_allowed + 1e-12:
+                continue
+            if _elem_area(post_mesh, eid) <= amin:
+                continue
+            if _touches_slit_cur(post_mesh, eid, post_slit_ids):
+                continue
+            post_seeds.add(eid)
+        if not post_seeds:
+            break
+        ref_post = cgr.refine_multilevel_red_green_from_base(
+            ref_out["nodes"], ref_out["quads"], ref_out["tris"],
+            bottom_nids=set(ref_out["bottom_nids"]), top_nids=set(ref_out["top_nids"]),
+            pin_nids=set(ref_out["pin_nids"]), marked_eids_by_level=[sorted(post_seeds)],
+            slit_y=sy, slit_a0=sa, plate_bounds=pb, slit_thickness=slit_t,
+            hole_interior_tol_mm=tol,
+        )
+        total_green_q4 += int(ref_post.get("green_q4_split_count", 0))
+        total_green_t3 += int(ref_post.get("green_t3_split_count", 0))
+        ref_out["nodes"] = ref_post["nodes"]
+        ref_out["quads"] = ref_post["quads"]
+        ref_out["tris"] = ref_post["tris"]
+        ref_out["top_nids"] = set(ref_post["top_nids"])
+        ref_out["bottom_nids"] = set(ref_post["bottom_nids"])
+        ref_out["pin_nids"] = set(ref_post["pin_nids"])
+        ref_out, snap_info, repair_info = _postprocess_receiver_mesh(ref_out)
+        ref_mesh = aic.MeshModel(
+            nodes=ref_out["nodes"], quads=ref_out["quads"], tris=ref_out["tris"],
+            n_top=set(ref_out["top_nids"]), n_bottom=set(ref_out["bottom_nids"]),
+            n_pin=set(ref_out["pin_nids"]), elem_levels={}, parent_map={}, hanging_ties=[],
+            slit_y=sy, slit_a0=sa,
+        )
+        h_guard_after = donor_h_guard_eval(
+            ref_mesh, cfg, cycle, bounds, tip_xy_mm=tuple(cinfo["tip_xy_mm"]),
+            pockets=pockets, hole_clearance=hole_clear, band_centers=band_centers,
+            hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius, final_rect=final_rect)
+        post_repair_passes.append({
+            "iteration": len(iterations) + 1,
+            "post_repair_seeds": len(post_seeds),
+            "elems_after": len(ref_out["quads"]) + len(ref_out["tris"]),
+            "h_max_after_mm": h_guard_after.get("h_max_mm"),
+            "h_guard_passed": bool(h_guard_after.get("passed")),
+        })
+        iterations.append(post_repair_passes[-1])
     conf = cgr.verify_mesh_strictly_conforming(
         ref_out["nodes"], ref_out["quads"], ref_out["tris"],
         plate_bounds=pb, slit_y=sy, slit_a0=sa, slit_thickness=slit_t, circles=circles)
@@ -1798,21 +1892,13 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     ref_out["hole_checks"] = hole_checks
     ref_out["green_q4_split_count"] = int(total_green_q4)
     ref_out["green_t3_split_count"] = int(total_green_t3)
-    ref_mesh = aic.MeshModel(
-        nodes=ref_out["nodes"], quads=ref_out["quads"], tris=ref_out["tris"],
-        n_top=set(ref_out["top_nids"]), n_bottom=set(ref_out["bottom_nids"]),
-        n_pin=set(ref_out["pin_nids"]), elem_levels={}, parent_map={}, hanging_ties=[],
-        slit_y=sy, slit_a0=sa,
-    )
-    h_guard_after = donor_h_guard_eval(
-        ref_mesh, cfg, cycle, bounds, tip_xy_mm=tuple(cinfo["tip_xy_mm"]),
-        pockets=pockets, hole_clearance=hole_clear, band_centers=band_centers,
-        hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius, final_rect=final_rect)
+    ref_out["max_level_reached"] = int(len(iterations))
     if h_enabled and bool(rg.get("enforce_donor_h_le_l0_half", True)) and not h_guard_after["passed"]:
         raise RuntimeError(
             "DONOR_H_GUARD_UNSATISFIED: receiver band h_max="
             f"{h_guard_after['h_max_mm']} > allowed {h_guard_after['max_allowed_h_mm']} "
             f"(iterations_used={len(iterations)}, required={required}, cap={iteration_cap}, "
+            f"post_repair_passes={len(post_repair_passes)}, "
             f"worst={h_guard_after.get('worst_elements')})")
     info = {
         "strategy": "red_green_current",
@@ -1862,6 +1948,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             "max_h_over_l0": float(hg.get("max_h_over_l0", 0.5)),
             "iteration_cap": iteration_cap,
             "iterations_used": len(iterations),
+            "post_repair_passes": post_repair_passes,
         },
         "corridor_bounds_mm": {
             "x_lo": x_lo, "x_hi": x_hi, "y_lo": y_lo, "y_hi": y_hi,

@@ -324,5 +324,43 @@ class TestGuardEnlargeCorrection(unittest.TestCase):
             self.assertEqual(drv.history[-2]["coverage_rollback_policy"], core.COVERAGE_ROLLBACK_HALVE)
 
 
+    def test_09_case2_failed_1431571_receiver_post_repair_hguard(self) -> None:
+        """Regression: Case2 1431571 cycle2 enlarge level1 receiver must satisfy strict h<=l0/2."""
+        import numpy as np
+        ev = BASE_DIR / "c2_failed_1431571_harvest_20261226/evidence"
+        snap = json.loads((ev / "attempts/cycle01_att01_h0/mesh_damage_snapshot.json").read_text(encoding="utf-8"))
+        cfg = json.loads((ev / "config_snapshot.json").read_text(encoding="utf-8"))["config"]
+        nodes = {int(n[0]): (float(n[1]), float(n[2])) for n in snap["nodes"]}
+        quads = {int(q[0]): [int(x) for x in q[1:]] for q in snap["quads"]}
+        tris = {int(t[0]): [int(x) for x in t[1:]] for t in snap["tris"]}
+        d_node = {int(x[0]): float(x[1]) for x in snap["d_node"]}
+        d_elem = {int(x[0]): float(x[1]) for x in snap["d_elem"]}
+        n_top = {n for n, (x, y) in nodes.items() if abs(y - 1.0) < 1e-7}
+        n_bottom = {n for n, (x, y) in nodes.items() if abs(y - 0.0) < 1e-7}
+        pin = min(nodes, key=lambda n: math.hypot(nodes[n][0] - 0.5, nodes[n][1] - 1.0))
+        mm = aic.MeshModel(nodes=nodes, quads=quads, tris=tris, n_top=n_top, n_bottom=n_bottom,
+                           n_pin={pin}, elem_levels={e: 0 for e in list(quads) + list(tris)},
+                           parent_map={}, hanging_ties=[], slit_y=float(cfg["geometry"]["slit_y"]),
+                           slit_a0=float(cfg["geometry"]["slit_a0"]))
+        u2 = float(snap.get("u2_mm") or 0.0048651429)
+        u_disp = {n: (0.0, u2 * y) for n, (x, y) in nodes.items()}
+        state = aic.CommittedState(
+            ext_step=2, remesh_cycle=1, u_ext_mm=u2, u_disp=u_disp, d_node=d_node, d_elem=d_elem,
+            gp_h={}, d_lb=dict(d_node), d_ub={n: 1.0 for n in d_node},
+            rf2_kN=float(snap.get("rf2_kN") or 0.52063799),
+            rf2_top_kN=float(snap.get("rf2_kN") or 0.52063799),
+            rf2_bot_kN=-float(snap.get("rf2_kN") or 0.52063799),
+            e_elastic_kNmm=0.0012664891205704193, e_fracture_kNmm=3.7437564902275694e-05,
+            mesh=mm, cumulative_internal_incs=195,
+        )
+        ref, info = ab.build_red_green_receiver(state, cfg, 2, coverage_enlarge_level=1)
+        hg = info["donor_h_guard"]["after"]
+        self.assertTrue(hg["passed"])
+        self.assertLessEqual(hg["h_max_mm"], hg["max_allowed_h_mm"] + 1e-12)
+        self.assertEqual(cfg["cycle"]["hold_gate_pct"], 5.0)
+        self.assertEqual(cfg["cycle"]["severance"]["rf2_fraction_of_peak"], 0.05)
+        self.assertGreaterEqual(len(ref["quads"]) + len(ref["tris"]), 6471)
+
+
 if __name__ == "__main__":
     unittest.main()
