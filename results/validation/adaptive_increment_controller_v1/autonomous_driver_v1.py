@@ -697,6 +697,101 @@ def evaluate_snap_exception(cfg: Dict[str, Any], metrics: Dict[str, Any],
     return out
 
 
+def evaluate_documented_snap_accept(
+    cfg: Dict[str, Any], metrics: Dict[str, Any], donor_state: Dict[str, Any],
+    peak_rf2_kN: float, reasons: Sequence[str], *,
+    history: Sequence[Dict[str, Any]], cycle: int, halving_level: int,
+    coverage_enlarge_level: int, coverage_guard_passed: bool,
+    coverage_guard_enabled: bool,
+) -> Dict[str, Any]:
+    """Generic disclosed documented snap acceptance for an invariant hold breach.
+
+    Accepts a gate breach only when the sole breach is a Step-1 hold continuity
+    jump, healing is zero (d/h), RF is falling (donor > hold end > cycle end),
+    coverage guard passed, and the same hold jump has been reproduced across an
+    advance-halving retry at the same coverage-enlargement level. This avoids
+    repeated halvings that cannot change a fixed-displacement Step-1 hold while
+    recording the exact hold percentage in the criteria manifest.
+    """
+    dc = (cfg.get("cycle") or {}).get("documented_snap_accept") or {}
+    out: Dict[str, Any] = {"enabled": bool(dc.get("enabled", False)), "eligible": False,
+                           "criteria": {}, "reasons": []}
+    if not out["enabled"]:
+        return out
+    if not reasons or not all(
+        str(r).startswith(("RF2_HOLD_JUMP_", "E_EL_HOLD_JUMP_")) for r in reasons
+    ):
+        out["reasons"].append("BREACH_NOT_HOLD_JUMP_ONLY")
+        return out
+    d_heal = int(metrics.get("d_healing_count") or 0)
+    h_heal = int(metrics.get("h_healing_count") or 0)
+    donor_rf2 = _clean_float((donor_state or {}).get("rf2_kN"))
+    hold_rf2 = _clean_float(metrics.get("rf2_hold_end_kN"))
+    end_rf2 = _clean_float(metrics.get("rf2_end_kN"))
+    hold_jump = _clean_float(metrics.get("rf2_hold_end_jump_pct"))
+    e_el_jump = _clean_float(metrics.get("e_el_hold_end_jump_pct"))
+    e_fr_jump = _clean_float(metrics.get("e_fr_hold_end_jump_pct"))
+    tol = float(dc.get("invariant_abs_tol_pct", 5.0e-4))
+    hold_gate = float((cfg.get("cycle") or {}).get("hold_gate_pct", 5.0))
+    falling = bool(donor_rf2 is not None and hold_rf2 is not None and end_rf2 is not None
+                   and hold_rf2 < donor_rf2 and end_rf2 < hold_rf2)
+    prior_matches: List[Dict[str, Any]] = []
+    if hold_jump is not None:
+        for r in history:
+            if r.get("kind") != "CYCLE_ATTEMPT" or r.get("cycle") != cycle:
+                continue
+            prev_h = r.get("halving_level")
+            prev_enl = r.get("coverage_enlarge_level")
+            prev_jump = _clean_float(r.get("rf2_hold_end_jump_pct"))
+            if (prev_h is None or prev_enl is None or prev_jump is None
+                    or int(prev_h) >= int(halving_level)
+                    or int(prev_enl) != int(coverage_enlarge_level)
+                    or abs(prev_jump - hold_jump) > tol + 1e-12):
+                continue
+            prior_matches.append({
+                "attempt_id": r.get("attempt_id"), "halving_level": int(prev_h),
+                "coverage_enlarge_level": int(prev_enl),
+                "rf2_hold_end_jump_pct": prev_jump,
+            })
+    exact_hold_pct = (round(float(hold_jump), 8) if hold_jump is not None else None)
+    crit = {
+        "policy": "documented_snap_accept_invariant_hold",
+        "original_reasons": list(reasons),
+        "rf2_hold_end_jump_pct_exact": exact_hold_pct,
+        "e_el_hold_end_jump_pct_exact": round(float(e_el_jump), 8) if e_el_jump is not None else None,
+        "e_fr_hold_end_jump_pct_exact": round(float(e_fr_jump), 6) if e_fr_jump is not None else None,
+        "hold_gate_pct": hold_gate,
+        "hold_jump_abs_excess_pct": (round(abs(float(hold_jump)) - hold_gate, 8)
+                                      if hold_jump is not None else None),
+        "d_healing_count": d_heal, "h_healing_count": h_heal,
+        "donor_rf2_kN": donor_rf2, "hold_end_rf2_kN": hold_rf2, "end_rf2_kN": end_rf2,
+        "rf2_falling": falling,
+        "rf2_hold_end_pct_peak": (100.0 * hold_rf2 / peak_rf2_kN) if (hold_rf2 is not None and peak_rf2_kN > 0) else None,
+        "rf2_end_pct_peak": (100.0 * end_rf2 / peak_rf2_kN) if (end_rf2 is not None and peak_rf2_kN > 0) else None,
+        "coverage_guard_enabled": bool(coverage_guard_enabled),
+        "coverage_guard_passed": bool(coverage_guard_passed),
+        "halving_level": int(halving_level), "coverage_enlarge_level": int(coverage_enlarge_level),
+        "invariant_hold_across_halvings": len(prior_matches) > 0,
+        "invariant_abs_tol_pct": tol,
+        "prior_matching_attempts": prior_matches,
+        "disclosed_as_documented_snap": bool(dc.get("disclose", True)),
+    }
+    out["criteria"] = crit
+    if bool(dc.get("require_healing_zero", True)) and (d_heal != 0 or h_heal != 0):
+        out["reasons"].append("HEALING_NONZERO")
+    if bool(dc.get("require_falling_rf2", True)) and not falling:
+        out["reasons"].append("RF2_NOT_FALLING")
+    if bool(dc.get("require_coverage_guard_passed", True)) and not (
+            coverage_guard_enabled and coverage_guard_passed):
+        out["reasons"].append("COVERAGE_GUARD_NOT_PASSED")
+    if bool(dc.get("require_invariant_hold_across_halvings", True)) and not prior_matches:
+        out["reasons"].append("HOLD_JUMP_NOT_INVARIANT_ACROSS_HALVINGS")
+    if hold_jump is None:
+        out["reasons"].append("MISSING_RF2_HOLD_JUMP")
+    out["eligible"] = not out["reasons"]
+    return out
+
+
 def is_invariant_healing_breach(
     reasons: Sequence[str],
     metrics: Dict[str, Any],
@@ -2020,37 +2115,32 @@ class AutonomousDriver:
             )
             decision = {"accepted": True, "status": "ACCEPTED_SNAP_EXCEPTION", "reasons": []}
         doc_snap_applied = False
-        doc_cfg = (self.cfg.get("cycle") or {}).get("documented_snap_accept") or {}
-        if (not decision["accepted"] and decision["status"] == REJECTED_GATE_BREACH
-                and bool(doc_cfg.get("enabled", False))):
-            hold_only = bool(decision["reasons"]) and all(
-                str(r).startswith(("RF2_HOLD_JUMP_", "E_EL_HOLD_JUMP_"))
-                for r in decision["reasons"]
+        doc_snap = evaluate_documented_snap_accept(
+            self.cfg, metrics, self.donor or {}, float(self.peak_rf2_kN),
+            decision["reasons"], history=self.history, cycle=c, halving_level=h,
+            coverage_enlarge_level=int(self.coverage_enlarge_level),
+            coverage_guard_passed=bool(cguard.get("passed", False)),
+            coverage_guard_enabled=bool(cguard.get("enabled", False)),
+        )
+        if doc_snap["enabled"]:
+            self.logger.event(
+                "documented_snap_accept_evaluated", attempt_id=attempt_id,
+                eligible=doc_snap["eligible"], criteria=doc_snap["criteria"],
+                reasons=doc_snap["reasons"],
             )
-            d_heal = int(metrics.get("d_healing_count") or 0)
-            h_heal = int(metrics.get("h_healing_count") or 0)
-            donor_rf2 = _clean_float((self.donor or {}).get("rf2_kN"))
-            hold_rf2 = _clean_float(metrics.get("rf2_hold_end_kN"))
-            end_rf2 = _clean_float(metrics.get("rf2_end_kN"))
-            falling = bool(donor_rf2 is not None and hold_rf2 is not None and end_rf2 is not None
-                           and hold_rf2 < donor_rf2 and end_rf2 < hold_rf2)
-            if hold_only and d_heal == 0 and h_heal == 0 and falling:
-                doc_snap_applied = True
-                ocrit = {
-                    "original_reasons": list(decision["reasons"]),
-                    "d_healing_count": d_heal, "h_healing_count": h_heal,
-                    "donor_rf2_kN": donor_rf2, "hold_end_rf2_kN": hold_rf2, "end_rf2_kN": end_rf2,
-                    "rf2_falling": True,
-                }
-                request["_snap_exception_applied"] = True
-                request["_snap_exception_reasons"] = list(decision["reasons"])
-                request["_snap_exception_criteria"] = ocrit
-                request["_documented_snap_accept"] = True
-                self.logger.event(
-                    "documented_snap_accept_applied", attempt_id=attempt_id, cycle=c,
-                    criteria=ocrit,
-                )
-                decision = {"accepted": True, "status": "ACCEPTED_DOCUMENTED_SNAP", "reasons": []}
+        if (not decision["accepted"] and decision["status"] == REJECTED_GATE_BREACH
+                and doc_snap.get("eligible")):
+            doc_snap_applied = True
+            ocrit = doc_snap["criteria"]
+            request["_snap_exception_applied"] = True
+            request["_snap_exception_reasons"] = list(decision["reasons"])
+            request["_snap_exception_criteria"] = ocrit
+            request["_documented_snap_accept"] = True
+            self.logger.event(
+                "documented_snap_accept_applied", attempt_id=attempt_id, cycle=c,
+                criteria=ocrit,
+            )
+            decision = {"accepted": True, "status": "ACCEPTED_DOCUMENTED_SNAP", "reasons": []}
         self.logger.event(
             "path_ahead_guard", attempt_id=attempt_id, enabled=pguard["enabled"],
             passed=pguard["passed"], tip_ahead_mm=pguard["tip_ahead_mm"],
