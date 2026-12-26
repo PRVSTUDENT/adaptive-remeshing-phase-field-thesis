@@ -1,0 +1,179 @@
+{
+  "schema": "C3_PEAKB_GUARDFIX_CYCLE05_PREVIEW_V1",
+  "date": "2026-12-26",
+  "source_attempt_id": "cycle05_att06_h3_r2",
+  "job_id": "1431555.mmaster02",
+  "attempt_index": 6,
+  "cycle": 5,
+  "coverage_enlarge_level": 2,
+  "halving_level": 3,
+  "accepted": true,
+  "status": "ACCEPTED",
+  "rf2_end_kN": 4.2156976,
+  "u2_end_mm": 0.06981845,
+  "peak_rf2_kN": 4.7555836,
+  "rf2_pct_of_peak": 88.6473,
+  "healing": {
+    "d": 0,
+    "h": 0
+  },
+  "post_solve_coverage_guard": {
+    "passed": true,
+    "damage_outside_refined_all_nodes": 0,
+    "tip_ahead_4l0_coarse_elems": 0,
+    "tip_to_coarse_refined_boundary_l0": 5.763807260100279,
+    "n_elems": 16252
+  },
+  "correction_attempt_history": [
+    {
+      "attempt_id": "cycle05_att04_h3_r2",
+      "halving_level": 3,
+      "coverage_enlarge_level": 0,
+      "elems": 12806,
+      "rf2_kN": 4.2180716,
+      "outcome": "REJECTED_COVERAGE_GUARD: coarse-ahead-only 2 elems max h 0.172644 mm; triggered enlargement retry with advance unchanged"
+    },
+    {
+      "attempt_id": "cycle05_att05_h3_r2",
+      "coverage_enlarge_level": 1,
+      "effective_radius_l0": 8.0,
+      "elems": 12835,
+      "outcome": "REJECTED_COVERAGE_GUARD: still 2 coarse elements ahead at (17.263751,69.825502) h=0.172644 mm and (17.235119,69.673689) h=0.172059 mm; 8*l0=2.28 mm radius missed them (~2.73 mm from donor tip)"
+    },
+    {
+      "attempt_id": "cycle05_att06_h3_r2",
+      "coverage_enlarge_level": 2,
+      "effective_radius_l0": 12.0,
+      "elems": 16252,
+      "outcome": "ACCEPTED; guard passed 0 outside-refined nodes, 0 coarse-ahead elements, tip-boundary 5.764*l0, RF2 4.2156976 kN, healing 0/0; cycle 6 started"
+    }
+  ],
+  "advance_mm": 0.0015625,
+  "u2_hold_mm": 0.068255951,
+  "u2_target_mm": 0.06981845099999999,
+  "coverage_guard_enlargement": {
+    "allowed_max_level_after": 8,
+    "allowed_max_level_before": 6,
+    "base_eval_radius_l0": 3.0,
+    "base_refine_radius_l0": 6.0,
+    "corridor_half_height_mm_after": 5.279999999999999,
+    "corridor_half_height_mm_before": 3.0,
+    "effective_eval_radius_l0": 12.0,
+    "effective_eval_radius_mm": 3.42,
+    "effective_refine_radius_l0": 12.0,
+    "effective_refine_radius_mm": 3.42,
+    "enabled": true,
+    "enlarge_step_l0": 4.0,
+    "guard_ahead_l0": 4.0,
+    "level": 2,
+    "max_refinement_iterations_after": 8,
+    "max_refinement_iterations_before": 6,
+    "rule": "coarse-ahead-only guard rejection enlarges damage-derived path-ahead refinement band; advance unchanged"
+  },
+  "donor_h_guard_after": {
+    "band_elem_count": 10694,
+    "cycle": 5,
+    "enabled": true,
+    "frac_h_le_l0_half": 1.0,
+    "h_max_mm": 0.1416108288736843,
+    "h_median_mm": 0.07258521943926675,
+    "l0_mm": 0.285,
+    "max_allowed_h_mm": 0.1425,
+    "passed": true,
+    "required_extra_levels": 0,
+    "worst_elements": [
+      {
+        "cx": 17.220203,
+        "cy": 69.996099,
+        "eid": 8775,
+        "h": 0.141611,
+        "n_nodes": 4
+      },
+      {
+        "cx": 12.926943,
+        "cy": 71.49902,
+        "eid": 13794,
+        "h": 0.141458,
+        "n_nodes": 3
+      },
+      {
+        "cx": 17.208681,
+        "cy": 69.834027,
+        "eid": 8782,
+        "h": 0.141389,
+        "n_nodes": 4
+      },
+      {
+        "cx": 17.197159,
+        "cy": 69.671954,
+        "eid": 8785,
+        "h": 0.141166,
+        "n_nodes": 4
+      },
+      {
+        "cx": 10.986337,
+        "cy": 73.469701,
+        "eid": 15102,
+        "h": 0.141018,
+        "n_nodes": 3
+      }
+    ]
+  },
+  "mesh": {
+    "nodes": 13952,
+    "elems": 16252,
+    "q4": 11216,
+    "t3": 5036,
+    "hanging_ties": 0,
+    "hole_checks": [
+      {
+        "cx": 19.99999999999954,
+        "cy": 100.00000003750013,
+        "min_node_radius_mm": 4.999999179816817,
+        "r": 5.000001095647047,
+        "untouched": true
+      },
+      {
+        "cx": 36.50000027978777,
+        "cy": 51.00000000000316,
+        "min_node_radius_mm": 9.99999779393425,
+        "r": 10.000000167158463,
+        "untouched": true
+      },
+      {
+        "cx": 19.999999999999922,
+        "cy": 20.00000000000009,
+        "min_node_radius_mm": 4.999999991609725,
+        "r": 5.000000322084499,
+        "untouched": true
+      }
+    ]
+  },
+  "damage": {
+    "d_min": 0.0,
+    "d_max": 1.0,
+    "tip_xy_mm": [
+      10.3495903,
+      69.9756088
+    ]
+  },
+  "source_snapshot": {
+    "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc6l0_peakb_guardfix/attempts/cycle05_att06_h3_r2/mesh_damage_snapshot.json",
+    "sha256": "56F1D20AB501E7141B96BCC8C805127ED356552529C229AAC7101D02D1C6BACB"
+  },
+  "source_prepare_meta": {
+    "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1_evidence/case3_real_v21disc6l0_peakb_guardfix/attempts/cycle05_att06_h3_r2/prepare_meta.json",
+    "sha256": "870D410B4988A394B44BD7AEEAD81E4A892193CFED924288B0B4FC488422FC92"
+  },
+  "previews": {
+    "mesh_only": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_peakb_guardfix_cycle05_preview_20261226/C3_PEAKB_FIX_cycle05_enlarge2_mesh_only.png",
+      "sha256": "16AB2B61E298E322FF7E215E6808A97EA119138CE386E236BB0BDAD72151F5ED"
+    },
+    "damage_only": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_peakb_guardfix_cycle05_preview_20261226/C3_PEAKB_FIX_cycle05_enlarge2_damage_only.png",
+      "sha256": "A15065F118C1B09C4A4847DAC59106E570A0008136CA15ADD6D89F174AE0ED54"
+    }
+  },
+  "note": "Authentic post_solve accepted cycle-5 snapshot captured 08:25 local from running job 1431555; gate ACCEPTED at 07:25:43Z UTC; cycle 6 started."
+}
