@@ -1,0 +1,59 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the final harvest of BAND8 1431457 and the Case 1 guardfix duplicate check.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C3BAND8-FINAL-HARVEST-20261226-001",
+  "correlation_id": "HND-NORM-C3BAND8-FINAL-HARVEST-20261226-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Final run is complete Exit0; peak and terminal values are confirmed from complete history.",
+    "expected_numerical_result": "Complete fracture achieved: terminal RF2 0.0638% of peak <= 5%.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "BAND8_FINAL_HARVEST_EXIT0_COMPLETE_FRACTURE",
+  "job": {"pbs": "1431457.mmaster02", "job_name": "PK_NORM_R3_CASE3_BAND8_EQ", "state": "F", "exit_status": 0, "termination_reason": "normal Abaqus completion at prescribed Step-2 end (step time 1.0), zero error messages", "walltime": "45:56:14", "walltime_s": 165374, "cput": "45:54:09", "abaqus_wall_s": 165345, "memory_peak_gb": 4},
+  "counts": {"total_increments": 1183, "step1_increments": 50, "step2_increments": 1133, "cutbacks": 47, "iterations": 13623, "elements": 152876, "nodes": 153674},
+  "curve": {"peak": {"rf2_kn": 4.820729, "u2_mm": 0.07055151, "step": 2, "increment": 85}, "final": {"step": 2, "increment": 1133, "step_time": 1.0, "increment_size": 0.0008074, "u2_mm": 0.345606, "rf2_kn": 0.0030734671, "pct_of_peak": 0.0638}, "complete_fracture": true, "severance_threshold_kn": 0.241036, "points": 1183, "csv": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e60021770dad4c8e1ae8332f1449a3d25557292b/project_coordination/logs/b8_final_rf_u.csv"},
+  "final_damage": {
+    "max": 1.0, "mean": 0.053619,
+    "d_gt_0.5": {"count": 3820, "x_mm": [10.0203, 64.9419], "y_mm": [14.0230, 70.3829], "rightmost_mm": [64.9419, 45.1006], "right_of_x46.5": 1514, "reaches_right_edge": true},
+    "d_gt_0.9": {"count": 1413, "x_mm": [10.0429, 64.9334], "y_mm": [14.7186, 70.1026], "rightmost_mm": [64.9334, 43.9671], "right_of_x46.5": 588, "reaches_right_edge": true},
+    "notch_to_central_hole": {"arrival_damage_mm": [34.5188, 60.8621], "arrival_hole_boundary_mm": [34.4892, 60.7958], "sizes": [2236, 795]},
+    "right_ligament": {"re_nucleation_damage_mm": [46.4287, 49.3747], "re_nucleation_hole_boundary_mm": [46.3600, 49.3323], "sizes": [1527, 592], "reaches_right_edge": true},
+    "central_to_right_edge_connected": true, "central_to_small_holes_connected": false,
+    "lower_small_hole": {"max": 0.9921, "d_gt_0.5": 57, "d_gt_0.9": 26, "touching": true},
+    "upper_small_hole": {"max": 0.2222, "d_gt_0.5": 0, "d_gt_0.9": 0, "note": "faint halo only"}
+  },
+  "overlay": {
+    "curves": {"BAND8_final_kn": 4.820729, "thesis_incremental_R5_kn": 4.0531747, "VariantA_kn": 4.5216326, "VariantB_kn": 4.8718279},
+    "png": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e60021770dad4c8e1ae8332f1449a3d25557292b/figures/normal_baseline_r3/case3_rf_u_overlay_band8_final_vs_incremental_variantA_variantB_20261226.png",
+    "pdf": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e60021770dad4c8e1ae8332f1449a3d25557292b/figures/normal_baseline_r3/case3_rf_u_overlay_band8_final_vs_incremental_variantA_variantB_20261226.pdf"
+  },
+  "figures": {
+    "commit": "e60021770dad4c8e1ae8332f1449a3d25557292b",
+    "full": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e60021770dad4c8e1ae8332f1449a3d25557292b/figures/normal_baseline_r3/case3_band8_final_damage_full_20261226.png",
+    "zoom": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e60021770dad4c8e1ae8332f1449a3d25557292b/figures/normal_baseline_r3/case3_band8_final_damage_zoom_right_ligament_20261226.png",
+    "mesh_only": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e60021770dad4c8e1ae8332f1449a3d25557292b/figures/normal_baseline_r3/case3_band8_final_mesh_only_20261226.png",
+    "style": "inferno, fixed d=0-1, label 'Phase-field damage, d', no internal titles, no mesh overlay"
+  },
+  "case1_guardfix_submission": {
+    "duplicate_check": "Prepared guardfix continuation already RUNNING as 1431562.mmaster02 (PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX), mediumq, wall 00:16 at check, checkpoint cycle18, peak RF2 0.76574477 kN.",
+    "action": "No duplicate submitted.",
+    "pbs_id_existing": "1431562.mmaster02",
+    "untouched_jobs": ["1431472", "1431555", "1431539", "1431540", "1430587"]
+  },
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "next_operation": "Review final BAND8 harvest; Case1 guardfix already running as 1431562 so no duplicate submission; monitor 1431472/1431562 read-only.",
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose, INCLUDING both handoff_id and correlation_id:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C3BAND8-FINAL-HARVEST-20261226-001","correlation_id":"HND-NORM-C3BAND8-FINAL-HARVEST-20261226-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
