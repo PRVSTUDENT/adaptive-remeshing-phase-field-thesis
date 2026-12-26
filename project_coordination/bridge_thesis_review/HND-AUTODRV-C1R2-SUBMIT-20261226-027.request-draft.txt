@@ -1,0 +1,128 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C1R2-SUBMIT-20261226-027]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C1R2-SUBMIT-20261226-027",
+  "task_id": "AUTODRV_C1R2_Submit_20261226_027",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Case1 combined-rejection guard R2 continuation 1431573 submitted Q longq from accepted c24; retained peak 0.77496236 and 5% target 0.038748 without waiting for slot",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "47f9fa2c9e8199a019ce4033595a5578787eeecc",
+  "model_used": "Command Code coordinator (retained-peak override validation, Case1 R2 package build/preflight/submission into PBS queue, offline guard tests 8/8, watcher update; no changes to running jobs).",
+  "pbs_ids_immediate": {
+    "1431573.mmaster02": {
+      "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R2",
+      "queue": "longq",
+      "state": "Q",
+      "queue_position": "first/only queued project job behind three running jobs; longq global queued=126",
+      "qtime_local": "2026-12-26 15:40:58",
+      "memory_gb": 64,
+      "walltime_limit_h": 168,
+      "datacheck": "PASS_BOTH",
+      "duplicate_check": "1431472 R,1431565 R,1431571 R",
+      "resume_from_cycle": 24,
+      "resume_from_u2_mm": 0.007125,
+      "resume_from_rf2_kN": 0.44558794,
+      "resume_from_elements": 13450,
+      "retained_peak_rf2_kN": 0.77496236,
+      "severance_threshold_kN": 0.038748118
+    },
+    "1431565.mmaster02": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R3",
+      "queue": "longq",
+      "state": "R",
+      "role": "unchanged"
+    },
+    "1431571.mmaster02": {
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX",
+      "queue": "longq",
+      "state": "R",
+      "role": "unchanged"
+    },
+    "1431472.mmaster02": {
+      "job_name": "PK_NORM_R3_CASE2R3_LONGQ_EQ",
+      "queue": "longq",
+      "state": "R",
+      "role": "unchanged fixed Case2"
+    }
+  },
+  "submission_receipt": {
+    "preflight_proof_path": "models\\pandey_kumar_mode1\\336_autonomous_driver_v1\\P0_case1_singlejob_v21disc4l0_guardfix_r2_lq64_entryq\\TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261226_C1_R2.json",
+    "walltime_limit_h": 168,
+    "datacheck": "PASS_BOTH",
+    "combined_rejection_guard_enlargement": true,
+    "memory_gb": 64,
+    "qtime_local": "2026-12-26 15:40:58",
+    "resume_from_u2_mm": 0.007125,
+    "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R2",
+    "pbs_job_id": "1431573.mmaster02",
+    "offline_guard_tests": "8 passed",
+    "resume_from_elements": 13450,
+    "schema": "C1_GUARD_R2_SUBMISSION_V1",
+    "active_jobs_before_submit": 3,
+    "resume_from_cycle": 24,
+    "preflight_proof_sha256": "E8CC712547FFB3748BD617801E983E6537C88EB3DA9931225252EA9F2C04F6E5",
+    "job_state_at_check": "Q",
+    "queue_position": "first/only queued project job behind running 1431472,1431565,1431571 (longq global queued=126)",
+    "queue": "longq",
+    "severance_threshold_kN": 0.038748118,
+    "case4_submitted": false,
+    "retained_peak_rf2_kN": 0.77496236,
+    "date": "2026-12-26",
+    "untouched_jobs": [
+      "1431565.mmaster02",
+      "1431571.mmaster02",
+      "1431472.mmaster02"
+    ],
+    "duplicate_check": "1431472 R, 1431565 R, 1431571 R",
+    "resume_from_rf2_kN": 0.44558794
+  },
+  "guard_correction": {
+    "rule": "Combined-rejection guard: any coarse-ahead rejection enlarges damage-derived coverage first regardless of simultaneous outside-refined damage while enlargement levels remain; advance halving only after enlargement exhaustion with persistent outside damage or when no coarse-ahead reason exists.",
+    "tests": "Offline guard regression 8 passed; retained peak override validated and threshold=0.77496236*0.05=0.038748118 kN.",
+    "preserved": "R=4*l0 disc donor, geometry/material/UEL, remesh interval 1.5e-4 mm, Step-2 max 1.875e-5 mm, hold gate 5%, healing zero, snap policy, canonical severance 5% peak; tail extension disabled."
+  },
+  "automation": {
+    "checkpointing": "enabled per attempt",
+    "auto_harvest_watcher_pid": 29096,
+    "watched_jobs": [
+      "1431565.mmaster02",
+      "1431571.mmaster02",
+      "1431573.mmaster02"
+    ],
+    "github_publishing": "watcher commits/pushes lightweight evidence on termination; fixed Case2 1431472 has own remote auto_harvest_case2r3.sh"
+  },
+  "artifact_links": {
+    "case1_v22_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v22.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/47f9fa2c9e8199a019ce4033595a5578787eeecc/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v22.json"
+    },
+    "case1_r2_manifest": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P0_case1_singlejob_v21disc4l0_guardfix_r2_lq64_entryq/M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R2_MANIFEST.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/47f9fa2c9e8199a019ce4033595a5578787eeecc/models/pandey_kumar_mode1/336_autonomous_driver_v1/P0_case1_singlejob_v21disc4l0_guardfix_r2_lq64_entryq/M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R2_MANIFEST.json"
+    },
+    "case1_r2_submit_proof": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P0_case1_singlejob_v21disc4l0_guardfix_r2_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261226_C1_R2.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/47f9fa2c9e8199a019ce4033595a5578787eeecc/models/pandey_kumar_mode1/336_autonomous_driver_v1/P0_case1_singlejob_v21disc4l0_guardfix_r2_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261226_C1_R2.json"
+    },
+    "case1_r2_submission_receipt": {
+      "path": "project_coordination/C1_1431573_GUARDFIX_R2_SUBMISSION_20261226.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/47f9fa2c9e8199a019ce4033595a5578787eeecc/project_coordination/C1_1431573_GUARDFIX_R2_SUBMISSION_20261226.json"
+    }
+  },
+  "image_manifest": [],
+  "image_manifest_note": "Submission handoff only; no new completed result images. Case1 prior final harvest images remain commit-pinned under 60e81b48e and are not presented as fresh R2 output.",
+  "requested_supervisor_response": {
+    "instructions": "Return exactly ONE json-fenced JSON object with protocol=CHATGPT_SUPERVISOR_V1 matching correlation_id/task_id/goal_id, canonical_rules_sha256, decision, action, master_goal_status=OPEN, next_instruction_to_antigravity and top-level next_operation research_contract. Confirm Case1 R2 1431573 queued Q longq from c24 with retained peak 0.77496236 and 5% target 0.038748, combined guard active, three running jobs untouched."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "Case1 R2 1431573 is queued Q and has not started; combined-rejection enlargement is offline-tested 8/8 but live complete fracture from c24 remains unproven. Case3 R3 1431565 and Case2 R=6l0 1431571 are running; Case2 fixed 1431472 running.",
+    "expected_numerical_result": "When a slot opens, Case1 R2 starts from accepted c24 u2=0.007125 mm RF2=0.44558794 kN 13450 elems and progresses under combined-rejection enlargement to RF2<=0.038748 kN with healing zero and final harvest evidence published.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
