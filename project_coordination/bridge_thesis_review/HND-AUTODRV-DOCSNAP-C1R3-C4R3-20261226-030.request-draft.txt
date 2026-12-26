@@ -1,0 +1,197 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-DOCSNAP-C1R3-C4R3-20261226-030]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-DOCSNAP-C1R3-C4R3-20261226-030",
+  "task_id": "AUTODRV_DOCSNAP_C1R3_C4R3_20261226_030",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Generic invariant-hold documented snap implemented + 16/16 offline tests; deleted queued Case4 1431577; submitted Case1 R3 1431579 Q then Case4 R3 1431580 Q behind; running jobs untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "18424c27cdb7c0ffb3a495c51d7d731b8199dd92",
+  "model_used": "Command Code coordinator (generic documented-snap evaluator and replay-safe invariant-halving condition, 7 new offline tests + 9 guard tests = 16/16, HND029 validated response committed, qdel queued Case4 1431577, Case1 R3 config/package/preflight/submission 1431579, Case4 R3 clean package/preflight/submission 1431580, watcher PID 34080; no changes to running 1431472/1431565/1431575).",
+  "pbs_ids_immediate": {
+    "1431577.mmaster02": {
+      "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R2",
+      "queue": "longq",
+      "state": "DELETED_Q_VIA_QDEL_BEFORE_START",
+      "reason": "preserve priority Case3->Case1->Case2->Case4 per HND029",
+      "record": "project_coordination/C4_1431577_QDEL_RECORD_20261226.json"
+    },
+    "1431579.mmaster02": {
+      "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_DOCSNAP_R3",
+      "queue": "longq",
+      "state": "Q",
+      "queue_position": "first queued project job behind 1431472,1431565,1431575",
+      "datacheck": "PASS_BOTH",
+      "resume_from_cycle": 24,
+      "retained_peak_rf2_kN": 0.77496236,
+      "severance_threshold_kN": 0.038748118,
+      "walltime_limit_h": 168,
+      "memory_gb": 64,
+      "submitted_exactly_one": true
+    },
+    "1431580.mmaster02": {
+      "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R3",
+      "queue": "longq",
+      "state": "Q",
+      "queue_position": "second queued project job behind Case1 R3 1431579",
+      "datacheck": "PASS_BOTH",
+      "donor_elems": 9847,
+      "disc_radius_l0_mult": 6.0,
+      "u2_advance_mm": 0.0002,
+      "step2_max_u2_increment_mm": 3e-06,
+      "walltime_limit_h": 168,
+      "memory_gb": 64,
+      "submitted_exactly_one": true
+    },
+    "1431472.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "role": "unchanged fixed Case2"
+    },
+    "1431565.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "role": "unchanged Case3 R3"
+    },
+    "1431575.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "role": "unchanged Case2 R2 autodrive"
+    }
+  },
+  "documented_snap_implementation": {
+    "generic_rule": "Accept as ACCEPTED_DOCUMENTED_SNAP only when gate rejection is hold-jump-only, d/h healing zero, RF2 falling (donor>hold_end>cycle_end), coverage guard enabled+passed, and identical RF2 hold jump reproduced on a prior lower advance-halving attempt at same coverage-enlargement level. Exact RF2/energy hold jumps, excess above gate, prior matching attempts, halving/enlarge level and coverage status recorded in documented_snap_criteria. Otherwise normal gates/rollback unchanged.",
+    "rationale": "Step-1 fixed-displacement hold is invariant under advance halving; avoids wasting h2/h3 attempts. First invariant hold attempt with matching prior halved attempt is accepted; no first-attempt snap.",
+    "case1_r3_config": {
+      "resume_from_accepted_cycle": 24,
+      "retained_peak_rf2_kN": 0.77496236,
+      "severance_threshold_kN": 0.038748118,
+      "documented_snap_accept": {
+        "enabled": true,
+        "require_invariant_hold_across_halvings": true,
+        "invariant_abs_tol_pct": 0.0005,
+        "require_healing_zero": true,
+        "require_falling_rf2": true,
+        "require_coverage_guard_passed": true,
+        "disclose": true,
+        "notes": "Generic disclosed documented snap: accept hold-jump-only gate breach only after identical hold jump reproduced across an advance-halving retry at same coverage-enlargement level, with d/h healing zero, RF2 falling (donor>hold>end) and coverage guard passed; exact hold jump percentage recorded in documented_snap_criteria. Avoids repeated invariant halvings; gates unchanged."
+      }
+    },
+    "offline_tests": "16 passed (9 guard/receiver + 7 new documented-snap tests: exact -5.0098 recorded/excess 0.0098, no snap before halving invariant, changed jump rejected, healing nonzero rejected, RF not falling rejected, coverage failed rejected, non-hold rejected)."
+  },
+  "queue_state": {
+    "running": [
+      "1431472",
+      "1431565",
+      "1431575"
+    ],
+    "queued": [
+      "1431579",
+      "1431580"
+    ],
+    "priority": [
+      "Case3",
+      "Case1",
+      "Case2",
+      "Case4"
+    ],
+    "case4_deleted_1431577": true,
+    "case4_resubmitted_behind_case1": true
+  },
+  "automation": {
+    "auto_harvest_watcher_pid": 34080,
+    "watched_jobs": [
+      "1431565.mmaster02",
+      "1431571.mmaster02",
+      "1431575.mmaster02",
+      "1431579.mmaster02",
+      "1431580.mmaster02"
+    ],
+    "note": "1431577 deleted so old watcher error preserved; fixed 1431472 has own remote hook."
+  },
+  "artifact_links": {
+    "driver_fix": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py"
+    },
+    "doc_snap_tests": {
+      "path": "results/validation/adaptive_increment_controller_v1/tests/test_documented_snap_accept.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/results/validation/adaptive_increment_controller_v1/tests/test_documented_snap_accept.py"
+    },
+    "c1_r3_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v23.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v23.json"
+    },
+    "c1_r3_build": {
+      "path": "results/validation/adaptive_increment_controller_v1/C1_V21DISC4L0_DOCSNAP_R3_PACKAGE_BUILD_20261226.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/results/validation/adaptive_increment_controller_v1/C1_V21DISC4L0_DOCSNAP_R3_PACKAGE_BUILD_20261226.json"
+    },
+    "c1_r3_submission_receipt": {
+      "path": "project_coordination/C1_1431579_DOCSNAP_R3_SUBMISSION_20261226.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/project_coordination/C1_1431579_DOCSNAP_R3_SUBMISSION_20261226.json"
+    },
+    "c4_r2_qdel_record": {
+      "path": "project_coordination/C4_1431577_QDEL_RECORD_20261226.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/project_coordination/C4_1431577_QDEL_RECORD_20261226.json"
+    },
+    "c4_r3_build": {
+      "path": "results/validation/adaptive_increment_controller_v1/c4_r2_prep_20261226/C4_GUARDFIX_R3_PACKAGE_BUILD_20261226.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/results/validation/adaptive_increment_controller_v1/c4_r2_prep_20261226/C4_GUARDFIX_R3_PACKAGE_BUILD_20261226.json"
+    },
+    "c4_r3_submission_receipt": {
+      "path": "project_coordination/C4_1431580_GUARDFIX_R3_SUBMISSION_20261226.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/project_coordination/C4_1431580_GUARDFIX_R3_SUBMISSION_20261226.json"
+    },
+    "c4_donor_preview": {
+      "path": "results/validation/adaptive_increment_controller_v1/c4_r2_prep_20261226/C4_R2_DONOR_PREVIEW_20261226.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/results/validation/adaptive_increment_controller_v1/c4_r2_prep_20261226/C4_R2_DONOR_PREVIEW_20261226.json"
+    },
+    "c1_overlay_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_RF_u_OVERLAY_20261226.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_RF_u_OVERLAY_20261226.png"
+    },
+    "c1_mesh_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_cycle24_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_cycle24_mesh_only.png"
+    },
+    "c1_damage_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_cycle24_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_cycle24_damage_only.png"
+    }
+  },
+  "image_manifest": [
+    {
+      "case_id": "case1_retained_c24",
+      "kind": "rf_u_overlay_fixed_thesis_adaptive",
+      "path": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_RF_u_OVERLAY_20261226.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_RF_u_OVERLAY_20261226.png",
+      "note": "unchanged retained c24 state; documented-snap change is driver gate only, no new accepted mesh generated yet"
+    },
+    {
+      "case_id": "case1_retained_c24",
+      "kind": "mesh_only",
+      "path": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_cycle24_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_cycle24_mesh_only.png"
+    },
+    {
+      "case_id": "case1_retained_c24",
+      "kind": "damage_only_inferno_d_0_1",
+      "path": "results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_cycle24_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/18424c27cdb7c0ffb3a495c51d7d731b8199dd92/results/validation/adaptive_increment_controller_v1/c1_r2_1431573_harvest_20261226/C1_R2_FINAL_cycle24_damage_only.png"
+    }
+  ],
+  "requested_supervisor_response": {
+    "instructions": "Return exactly ONE json-fenced JSON object with protocol=CHATGPT_SUPERVISOR_V1 matching correlation_id/task_id/goal_id, canonical_rules_sha256, decision, action, master_goal_status=OPEN, next_instruction_to_antigravity and next_operation research_contract. Review generic documented-snap implementation/tests, deletion of 1431577 and new queue ordering 1431579 before 1431580."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_documented_snap_rerun",
+    "numerical_uncertainty": "Documented-snap rule offline-tested 16/16; Case1 R3 1431579 queued from c24 retained peak 0.77496236 kN and complete fracture still unproven until live run. Running Cases2/3 unchanged. Case4 R3 1431580 queued behind Case1 R3.",
+    "expected_numerical_result": "Case1 R3 accepts invariant hold jump -5.0098% as documented snap after one matching halving, records exact hold percentage, continues from c24 toward RF2<=0.038748118 kN with healing zero; Case4 R3 starts only after Case1 slot frees.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
