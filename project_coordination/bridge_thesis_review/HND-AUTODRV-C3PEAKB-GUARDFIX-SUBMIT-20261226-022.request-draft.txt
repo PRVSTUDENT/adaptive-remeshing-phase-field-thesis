@@ -1,0 +1,128 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C3PEAKB-GUARDFIX-SUBMIT-20261226-022]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C3PEAKB-GUARDFIX-SUBMIT-20261226-022",
+  "task_id": "AUTODRV_C3PEAKB_GUARDFIX_SUBMIT_20261226_022",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Variant B guard-corrected longq continuation SUBMITTED: 1431555.mmaster02 RUNNING R longq; first job 1431554 failed pre-solve on stale c4 loader and R2 fixes terminal frame inc8",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "73b4d5b3f41402c4b2a88889f486f79479b1d6ea",
+  "model_used": "Command Code coordinator (guard-correction implementation, package build, guarded controller submission; no direct qsub; read-only PBS monitoring).",
+  "submission": {
+    "job_id": "1431555.mmaster02",
+    "full_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R2",
+    "queue": "longq",
+    "pbs_state": "R",
+    "exec_host": "mnode053/0",
+    "qtime": "2026-12-26 07:35:45 local",
+    "stime": "2026-12-26 07:35:48 local",
+    "resources_requested": {
+      "ncpus": 1,
+      "mem": "64gb",
+      "walltime": "168:00:00"
+    },
+    "submitted_via": "scripts/hpc/Invoke-Mode1Execution.ps1 guarded controller; technical preflight datachecks PASS_BOTH; exact single job; no direct qsub",
+    "active_queue_at_check": [
+      "1431457.mmaster02 R longq (untouched)",
+      "1431472.mmaster02 R longq (untouched)",
+      "1431555.mmaster02 R longq (new Variant B guard-fixed continuation)"
+    ],
+    "duplicate_check": "Before submit only 1431457 and 1431472 running; first failed 1431554 was F; no active duplicate continuation; 1431554 not touched again; one corrected R2 job submitted.",
+    "failed_first_attempt_disclosure": {
+      "job_id": "1431554.mmaster02",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64",
+      "state": "F",
+      "exit_status": 1,
+      "walltime": "00:00:10",
+      "cput": "00:00:05",
+      "queue": "longq",
+      "exec_host": "mnode053/0",
+      "failure": "ValueError: ODB frame not found for step=2 inc=13 while loading accepted c4 donor cycle04_att06_h5; failed before any solver execution",
+      "root_cause": "legacy accepted history row stored donor cutoff_inc=13; resume used cutoff_inc instead of actual terminal Step-2 inc=8 present in authentic rf_u_increments.csv and checkpoint donor state_loader",
+      "correction": "driver records terminal_step/terminal_inc and donor_state_from_accepted_history_row prefers terminal fields -> authentic attempt rf_u_increments.csv -> matching checkpoint loader -> legacy fallback; regression test added PASS; distinct R2 package/profile built and passed PASS_BOTH."
+    },
+    "live_status_as_of": "walltime 00:01:16, R longq; resumed accepted c4 via resume_epoch2, preparing cycle05_att01_h0_r2; coverage_enlarge_level 0 first attempt; no new accepted cycle yet"
+  },
+  "variant_b_continuation_identity": {
+    "resume_from_accepted_cycle": 4,
+    "u2_mm": 0.068255951,
+    "rf2_kN": 4.4731033,
+    "elems": 10755,
+    "prior_peak_solver_kN": 4.8718279,
+    "prior_peak_endpoint_kN": 4.7555836,
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v17.json",
+    "config_sha256": "25CCD9F90D48F7A26C1B743E3B7E5917B3A5E5BFF67712696EBB309BD8A81B60",
+    "manifest_sha256": "7DC1FF249BD1484242196251445B5C7BF106727D8A910F45A99FF53DA23CB5D8",
+    "pbs_sha256": "DE35419A9E61B26639F255CCDA561CB145EBFF7C4FF6A35AE85A8391D68E70F6",
+    "bundle_sha256": "48C9E1121658AF5C483F89771E0A3CFB3257172611088D4D23FE66B886949552",
+    "command_sha256": "5B1F0E7C00E05C3E78E6D33426A90B30E6ABE5D123482DE21462F6C32016F080",
+    "preserved": {
+      "disc_radius_l0_mult": 6.0,
+      "u2_advance_mm": 0.0125,
+      "step2_max_u2_increment_mm": 0.0015625,
+      "hold_gate_pct": 5.0,
+      "severance_rf2_fraction_of_peak": 0.05,
+      "healing_zero": true,
+      "snap_policy_unchanged": true,
+      "physics_uel_unchanged": true
+    },
+    "continuation_budget_changes": "peak_diagnostic_stop removed; max_cycles 40->80; iteration_cap 80->100; wall_budget 122400->590400 s; longq 168h 64GB; generic coarse-ahead enlargement retry max 3 enabled; halving retained max 8 for damage outside refined."
+  },
+  "corrected_cycle5_previews": "Preparing cycle05_att01_h0_r2 pre-solve snapshot on live job; mesh-only/damage-only previews will be harvested from the actual attempt snapshot and published when written; no synthetic preview will be presented as live.",
+  "artifact_links": {
+    "case3_v17_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v17.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/73b4d5b3f41402c4b2a88889f486f79479b1d6ea/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v17.json"
+    },
+    "r2_prep": {
+      "path": "results/validation/adaptive_increment_controller_v1/C3_V21DISC6L0_PEAKB_GUARDFIX_R2_CONTINUATION_PREP_20261226.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/73b4d5b3f41402c4b2a88889f486f79479b1d6ea/results/validation/adaptive_increment_controller_v1/C3_V21DISC6L0_PEAKB_GUARDFIX_R2_CONTINUATION_PREP_20261226.json"
+    },
+    "failed_and_r2_note": {
+      "path": "results/validation/adaptive_increment_controller_v1/C3_V21DISC6L0_PEAKB_FAILED_1431554_AND_R2_SUBMISSION_20261226.txt",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/73b4d5b3f41402c4b2a88889f486f79479b1d6ea/results/validation/adaptive_increment_controller_v1/C3_V21DISC6L0_PEAKB_FAILED_1431554_AND_R2_SUBMISSION_20261226.txt"
+    },
+    "r2_manifest": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r2_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R2_MANIFEST.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/73b4d5b3f41402c4b2a88889f486f79479b1d6ea/models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r2_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R2_MANIFEST.json"
+    },
+    "r2_pbs": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r2_lq64_entryq/submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R2.pbs",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/73b4d5b3f41402c4b2a88889f486f79479b1d6ea/models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r2_lq64_entryq/submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R2.pbs"
+    },
+    "r2_bundle": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r2_lq64_entryq/AUTODRV_C3_BUNDLE.tar.gz",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/73b4d5b3f41402c4b2a88889f486f79479b1d6ea/models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r2_lq64_entryq/AUTODRV_C3_BUNDLE.tar.gz"
+    },
+    "r2_preflight_proof": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r2_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_R2_20261226_C3_FIX_LQ64.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/73b4d5b3f41402c4b2a88889f486f79479b1d6ea/models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r2_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_R2_20261226_C3_FIX_LQ64.json"
+    },
+    "driver_source": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/73b4d5b3f41402c4b2a88889f486f79479b1d6ea/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py"
+    },
+    "backend_source": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/73b4d5b3f41402c4b2a88889f486f79479b1d6ea/results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py"
+    },
+    "guard_tests": {
+      "path": "results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_guard_enlarge.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/73b4d5b3f41402c4b2a88889f486f79479b1d6ea/results/validation/adaptive_increment_controller_v1/tests/test_autonomous_driver_guard_enlarge.py"
+    }
+  },
+  "requested_supervisor_response": {
+    "instructions": "Return exactly ONE json-fenced JSON object with protocol=CHATGPT_SUPERVISOR_V1, matching correlation_id/task_id/goal_id, canonical_rules_sha256, decision APPROVE|REJECT|INSUFFICIENT_EVIDENCE, action WAIT|CONTINUE|DIAGNOSE|STOP, master_goal_status=OPEN, next_instruction_to_antigravity and top-level next_operation research_contract. Confirm 1431555.mmaster02 is running longq R with corrected terminal-frame loader and expected guard correction; monitoring continues without additional submissions."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "Continuation just started; no new accepted cycle or peak. Prior R1 1431554 failed before solve due deterministic terminal-frame loader bug; R2 fix tested offline. Live job R longq preparing c5 with guard correction.",
+    "expected_numerical_result": "R2 longq continuation resumes c4, applies coarse-ahead enlargement retry (unchanged advance) or halving for damage outside refined, reaches complete fracture RF2<=5% peak, retains peak near 4.87 kN solver, healing zero/snap policy unchanged; report PBS ID and harvest at completion.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}

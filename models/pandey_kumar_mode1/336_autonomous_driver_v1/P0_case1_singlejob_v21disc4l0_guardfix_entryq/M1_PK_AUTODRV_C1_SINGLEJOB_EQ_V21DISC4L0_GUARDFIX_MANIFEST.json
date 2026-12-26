@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE1"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX",
+  "campaign_id": "AUTODRV_V1_CASE1_V21DISC4L0_GUARDFIX",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v21.json",
+  "config_u2_advance_mm": 0.00015,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P0_case1_singlejob_v21disc4l0_guardfix_entryq/M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "d9cdfdd27cc790ab2caeebae13c5ae0c67de6db9349fc5e0001583aeaa3625f6",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_v21.json": "8fe3f8e645d3e5cf9f1b7490c95eb9c10bcb2dfc6a988f0e14fb4c22a026b052",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "b95a98d39f55399db7e38be5f94898f2d77c9a312ff8b9c15a9cd3e5895473a6"
+  },
+  "files": {
+    "AUTODRV_C1_BUNDLE.tar.gz": "9dd3f6f4fff3478ff17d77147849f320d01129437d9ddca284918e7bc13e9151",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX.pbs": "c648ba8ec6a216d8c8346efb48354f3f408ed8f8d0139f14861b3cd54ea77838"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V21DISC4L0_GUARDFIX",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v21disc4l0_entryq/submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX.pbs\"",
+      "command_sha256": "1d9d79c4bb13b468df7ca58d4b22ec32efc932a36e0518997f1ffa51eab5b700",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX",
+      "input": "AUTODRV_C1_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX.pbs",
+      "purpose": "Autonomous Method C case1 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 36
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE1_SINGLEJOB_RUN_V21DISC4L0_GUARDFIX",
+  "purpose": "Case1 V21DISC4L0 guard-corrected continuation from accepted cycle16 (u2=0.006525, RF2=0.70139545, 6393 elems); generic coarse-ahead enlargement retry with unchanged advance (max 3), damage-outside-refined retains halving (max 10); preserve physics/UEL, R=4*l0 donor, interval 1.5e-4 mm, Step-2 max 1.875e-5 mm, hold gate +-5%, healing zero, snap policy and 5% severance; submit only when a running slot available after duplicate check/datacheck.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v21disc4l0_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 36
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}
