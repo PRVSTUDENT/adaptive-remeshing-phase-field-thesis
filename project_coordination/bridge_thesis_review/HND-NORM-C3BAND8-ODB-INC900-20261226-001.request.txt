@@ -1,0 +1,63 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+You are the independent reviewer for the BAND8 1431457 inc900 damage and live progress check.
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C3BAND8-ODB-INC900-20261226-001",
+  "correlation_id": "HND-NORM-C3BAND8-ODB-INC900-20261226-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Job still running; live RF2 is 8.62% of peak-so-far and has not reached the 5% severance threshold at snapshot time; ETA estimates are linear extrapolations with assumptions stated.",
+    "expected_numerical_result": "Severance RF2<=5% peak-so-far is plausible before prescribed step end (~1.6 h vs ~8.3 h remaining by current rates).",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "BAND8_ODB_INC900_RIGHT_LIGAMENT_CRACK_LIVE996",
+  "job": {"pbs": "1431457.mmaster02", "queue": "longq", "state": "R", "walltime": "41:20:52", "recheck_walltime": "41:28:54", "recheck_state": "R", "recheck_note": "latest dat RF2 ~0.410 kN still >0.2410 kN target"},
+  "peak_so_far": {"rf2_kn": 4.820729, "u2_mm": 0.07055151, "step": 2, "increment": 85},
+  "latest_complete_odb_frame": {"increment": 900, "step_time": 0.823505, "u2_mm": 0.29255063, "rf2_kn": 0.83504882, "rf2_pct_peak_so_far": 17.32},
+  "latest_live": {"sta_increment": 996, "sta_step_time": 0.885, "dat_increment": 996, "step_time_exact": 0.8845848, "u2_mm": 0.31091149, "rf2_kn": 0.41571567, "rf2_pct_peak_so_far": 8.62, "increment_size": 0.001},
+  "progress": {
+    "since_live_inc833": {"prior_u2_mm": 0.27621309, "prior_rf2_kn": 1.2976133, "prior_pct": 26.92, "delta_inc": 163, "wall_h": 8.2903, "delta_step_time": 0.115428, "delta_u2_mm": 0.0346984, "delta_rf2_kn": -0.8818976, "delta_pct": -18.29},
+    "rates_inc833_to_996": {"increments_per_hour": 19.66, "step_time_per_hour": 0.013923, "u2_mm_per_hour": 0.004185, "rf2_kn_per_hour": -0.106377},
+    "since_inc800_damage_frame": {"to_inc900": {"delta_inc": 100, "delta_step_time": 0.087349, "delta_u2_mm": 0.026258, "delta_rf2_kn": -0.464747}, "to_live996": {"delta_inc": 196, "delta_u2_mm": 0.044618, "delta_rf2_kn": -0.884081}}
+  },
+  "damage_inc900": {
+    "max": 1.0, "mean": 0.047058,
+    "d_gt_0.5": {"count": 2969, "x_mm": [10.0203, 53.1720], "y_mm": [14.0230, 70.3829], "rightmost_mm": [53.1720, 48.0537], "count_right_of_x46.5": 665},
+    "d_gt_0.9": {"count": 1060, "x_mm": [10.0429, 52.3269], "y_mm": [14.7186, 70.1026], "rightmost_mm": [52.3269, 48.0246], "count_right_of_x46.5": 236},
+    "main_crack_progressed_beyond_central_hole": true,
+    "new_right_ligament_component": {"d_gt_0.5_size": 678, "x_mm": [46.2973, 53.1720], "y_mm": [47.1995, 49.7963], "d_gt_0.9_size": 240, "x9_mm": [46.3804, 52.3269], "y9_mm": [47.7601, 49.3747], "touching_holes": ["central"], "dist_central_mm": 0.0807},
+    "left_notch_to_hole_component_unchanged": {"d_gt_0.5_size": 2236, "d_gt_0.9_size": 795},
+    "extension_beyond_hole_right_boundary_mm": {"d_gt_0.5": 6.672, "d_gt_0.9": 5.827},
+    "connected_to_right_edge": false, "connected_central_to_small_holes": false,
+    "secondary_lower_small_hole": {"max_0.9894_to_0.9921": true, "d_gt_0.5_51_to_55": true, "d_gt_0.9_23_to_25": true},
+    "secondary_upper_small_hole": {"max_0.1996_to_0.2222": true, "d_gt_0.5_zero_both": true, "d_gt_0.9_zero_both": true},
+    "comparison_vs_inc800": "Inc800 had zero damage right of x=46.5 and main crack stopped at upper-left central hole. At inc900 a new right-ligament crack component has nucleated at the central hole's right boundary and grown 6.67 mm into the ligament (to x=53.17 d>0.5 / 52.33 d>0.9); 665 (d>0.5) and 236 (d>0.9) elements lie right of x=46.5. Not yet at right edge (x=65)."
+  },
+  "rf2_trend": "decreasing strongly (1.2998 -> 0.8350 at inc900 -> 0.4157 at inc996; -0.1064 kN/h over measured window)",
+  "complete_fracture": false,
+  "complete_fracture_basis": "live RF2 0.4157157 kN = 8.62% peak-so-far > 5% target 0.241036 kN; recheck ~0.410 kN still above target",
+  "estimates": {"hours_to_step_end": 8.29, "hours_to_5pct_rf2": 1.64, "plausible_before_step_end": true, "assumptions": "linear extrapolation of inc833->996 window (8.290 h), dt=0.001 constant, unchanged softening slope; acceleration shortens both"},
+  "figures": {
+    "commit": "cf64e40340208cee10bec4b5dc6316e420314c58",
+    "full_plate_inc900": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cf64e40340208cee10bec4b5dc6316e420314c58/figures/normal_baseline_r3/case3_band8_odb_inc900_damage_full_20261226.png",
+    "zoom_right_ligament_inc900": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cf64e40340208cee10bec4b5dc6316e420314c58/figures/normal_baseline_r3/case3_band8_odb_inc900_damage_zoom_right_ligament_20261226.png",
+    "mesh_only": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cf64e40340208cee10bec4b5dc6316e420314c58/figures/normal_baseline_r3/case3_band8_mesh_only_20261226.png",
+    "csv": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cf64e40340208cee10bec4b5dc6316e420314c58/project_coordination/logs/b8_v5_curve.csv",
+    "style": "inferno, fixed d=0-1, label 'Phase-field damage, d', no internal title, no mesh overlay; zoom axes (18..66, 32..78) same as inc800 zoom; full axes (-1..66, -1..121)"
+  },
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "next_operation": "Monitor 1431457; harvest final immediately when RF2<=5% peak-so-far or job terminates.",
+  "never_1430587": true,
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose, INCLUDING both handoff_id and correlation_id:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C3BAND8-ODB-INC900-20261226-001","correlation_id":"HND-NORM-C3BAND8-ODB-INC900-20261226-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
