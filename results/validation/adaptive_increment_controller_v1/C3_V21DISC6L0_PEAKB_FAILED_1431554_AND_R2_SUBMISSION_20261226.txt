@@ -1,0 +1,7 @@
+Case 3 Variant B guard-corrected continuation — first submission 1431554 failure and R2 correction
+
+- First submitted job: 1431554.mmaster02, PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64, queue longq, F, Exit_status 1, walltime 00:00:10, cput 00:00:05, exec_host mnode053/0; qtime 2026-12-26 07:29:38, stime 07:29:41.
+- Failure before any solver execution: ValueError: ODB frame not found for step=2 inc=13 when loading accepted c4 donor cycle04_att06_h5.
+- Root cause: legacy accepted history row stored donor cutoff_inc=13 instead of the attempt terminal Step-2 inc=8; donor_state_from_accepted_history_row used cutoff_inc for the state_loader. Actual c4 evidence rf_u_increments.csv and checkpoint donor state_loader both show terminal Step-2 inc=8.
+- Correction: driver now records terminal_step/terminal_inc in attempt rows and resume loader prefers explicit terminal fields, then authentic attempt rf_u_increments.csv terminal step/inc, then matching checkpoint donor loader, then legacy fallback. Regression test added and PASS.
+- Corrected distinct job: 1431555.mmaster02, PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R2, queue longq, R on mnode053/0, 1 CPU / 64 GB / 168 h; qtime 2026-12-26 07:35:45, stime 07:35:48. No other jobs touched (1431457 and 1431472 running longq; 1431554 finished failed; no duplicate continuation).

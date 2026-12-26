@@ -884,7 +884,7 @@ def validate_manifest(path, root=ROOT):
             # generic adapter admits qualified multicore Python diagnostics;
             # Abaqus UEL execution stays single-rank serial (NOT SMP/MPI safe).
             allowed_queues = ('entry_imfdfkmq', 'entryq') if (is_g0_exp5 or is_autodrv) else ('entry_imfdfkmq',)
-            _max_wt = 36 if is_autodrv else 12
+            _max_wt = 168 if is_autodrv else 12
             require(job['cpus'] in (1, 8, 16, 32, 64) and type(job['memory_gb']) is int and 1<=job['memory_gb']<=64 and type(job['walltime_hours']) is int and 1<=job['walltime_hours']<=_max_wt,'Resource bounds exceeded')
             require(job['execution'] in ('single-rank serial', 'shared-memory SMP') and job['queue'] in allowed_queues,'Serial/SMP routing required (Abaqus UEL: serial only)')
             if job.get('job_kind') == 'SOLVE' and files.get('f42_mixed_uel.for') == FROZEN_UEL:

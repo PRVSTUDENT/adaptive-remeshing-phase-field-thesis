@@ -159,7 +159,7 @@ CSV_COLUMNS = [
     "total_increments", "total_iterations", "total_cutbacks",
     "pbs_walltime", "replay_record_index", "source_inp", "source_ev_dir",
     "cutoff_step", "cutoff_inc", "cutoff_t", "cutoff_rule",
-    "cutoff_max_d", "cutoff_trigger_value",
+    "cutoff_max_d", "cutoff_trigger_value", "terminal_step", "terminal_inc",
     "path_ahead_guard_passed", "path_ahead_mm",
     "interrupted", "resume_epoch",
 ]
@@ -235,8 +235,34 @@ def donor_state_from_accepted_history_row(row: Dict[str, Any], run_dir: Optional
             raise FileNotFoundError(f"checkpoint-resume evidence directory missing: {ev_rel}")
         if not (rd / inp_rel).is_file():
             raise FileNotFoundError(f"checkpoint-resume donor INP missing: {inp_rel}")
-    step = int(row.get("cutoff_step") if row.get("cutoff_step") is not None else 2)
-    inc = int(row.get("cutoff_inc") if row.get("cutoff_inc") is not None else row.get("total_increments"))
+    step = row.get("terminal_step")
+    inc = row.get("terminal_inc")
+    if (step is None or inc is None) and run_dir is not None:
+        rfu_csv = Path(run_dir) / ev_rel / "rf_u_increments.csv"
+        if rfu_csv.is_file():
+            try:
+                with rfu_csv.open(encoding="utf-8") as fh:
+                    rows = list(csv.DictReader(fh))
+                if rows:
+                    last = max(rows, key=lambda x: (int(x["step"]), int(x["increment"])))
+                    step = int(last["step"]); inc = int(last["increment"])
+            except Exception:
+                pass
+    if (step is None or inc is None) and run_dir is not None:
+        cp_path = Path(run_dir) / "checkpoint.json"
+        if cp_path.is_file():
+            try:
+                cp = json.loads(cp_path.read_text(encoding="utf-8"))
+                cpd = cp.get("donor") or {}
+                cpl = cpd.get("state_loader") or {}
+                if cpd.get("attempt_id") == attempt_id and cpl.get("step") is not None and cpl.get("inc") is not None:
+                    step = int(cpl["step"]); inc = int(cpl["inc"])
+            except Exception:
+                pass
+    if step is None:
+        step = int(row.get("cutoff_step") if row.get("cutoff_step") is not None else 2)
+    if inc is None:
+        inc = int(row.get("cutoff_inc") if row.get("cutoff_inc") is not None else row.get("total_increments"))
     required = {
         "u2_mm": _clean_float(row.get("target_u2_mm") if row.get("target_u2_mm") is not None else row.get("u2_end_mm")),
         "rf2_kN": _clean_float(row.get("rf2_end_kN")),
@@ -1750,6 +1776,8 @@ class AutonomousDriver:
             "cutoff_rule": metrics.get("cutoff_rule"),
             "cutoff_max_d": _round_or_none(metrics.get("cutoff_max_d"), 6),
             "cutoff_trigger_value": metrics.get("cutoff_trigger_value"),
+            "terminal_step": metrics.get("terminal_step"),
+            "terminal_inc": metrics.get("terminal_inc"),
             "path_ahead_guard_passed": None,
             "path_ahead_mm": None,
             "interrupted": bool(interrupted),

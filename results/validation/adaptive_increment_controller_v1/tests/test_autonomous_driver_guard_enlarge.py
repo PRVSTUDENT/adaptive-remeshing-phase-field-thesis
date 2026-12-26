@@ -228,5 +228,48 @@ class TestGuardEnlargeCorrection(unittest.TestCase):
         self.assertNotIn("multi_hotspot", cfg["cycle"]["refinement"])
 
 
+    def test_06_resume_loader_prefers_terminal_frame_over_donor_cutoff(self) -> None:
+        import csv
+        cfg = _cfg()
+        def row(**over):
+            r = {
+                "kind": "CYCLE_ATTEMPT", "accepted": True, "cycle": 4, "attempt_id": "cycle04_att06_h5",
+                "attempt_dir_rel": "attempts/cycle04_att06_h5",
+                "source_inp": "attempts/cycle04_att06_h5/AUTOC3_CYCLE04_ATT06_H5.inp",
+                "label": "AUTOC3_CYCLE04_ATT06_H5",
+                "target_u2_mm": 0.068255951, "u2_end_mm": 0.06825595,
+                "rf2_end_kN": 4.4731033, "e_el_end_kNmm": 0.1, "e_fr_end_kNmm": 0.01,
+                "max_d_end": 1.0, "tip_x_mm": 14.5, "tip_y_mm": 69.7,
+                "elems": 10755, "n_nodes": 9565, "q4": 7939, "t3": 2816, "hanging_ties": 0,
+                "cutoff_step": 2, "cutoff_inc": 13, "total_increments": 18,
+            }
+            r.update(over)
+            return r
+        with tempfile.TemporaryDirectory(prefix="ad_resume_term_") as td:
+            rd = Path(td) / "run"
+            adir = rd / "attempts/cycle04_att06_h5"
+            adir.mkdir(parents=True)
+            (adir / "AUTOC3_CYCLE04_ATT06_H5.inp").write_text("*HEADING\n", encoding="utf-8")
+            # Explicit terminal fields win over donor cutoff fields.
+            d = core.donor_state_from_accepted_history_row(row(terminal_step=2, terminal_inc=8), run_dir=rd)
+            self.assertEqual((d["state_loader"]["step"], d["state_loader"]["inc"]), (2, 8))
+            # Legacy row (no terminal fields): checkpoint donor loader with matching attempt wins when no CSV.
+            (rd / "checkpoint.json").write_text(json.dumps({
+                "donor": {"attempt_id": "cycle04_att06_h5", "state_loader": {"step": 2, "inc": 8}}
+            }), encoding="utf-8")
+            d2 = core.donor_state_from_accepted_history_row(row(), run_dir=rd)
+            self.assertEqual((d2["state_loader"]["step"], d2["state_loader"]["inc"]), (2, 8))
+            # Authentic attempt rf_u_increments.csv overrides a stale/wrong checkpoint loader (c4 case).
+            (rd / "checkpoint.json").write_text(json.dumps({
+                "donor": {"attempt_id": "cycle04_att06_h5", "state_loader": {"step": 2, "inc": 13}}
+            }), encoding="utf-8")
+            with (adir / "rf_u_increments.csv").open("w", newline="", encoding="utf-8") as fh:
+                w = csv.writer(fh); w.writerow(["step", "increment", "u2_mm", "rf2_kN"])
+                w.writerow([1, 10, 0.067865326, 4.5874894])
+                w.writerow([2, 8, 0.068255951, 4.4731033])
+            d3 = core.donor_state_from_accepted_history_row(row(), run_dir=rd)
+            self.assertEqual((d3["state_loader"]["step"], d3["state_loader"]["inc"]), (2, 8))
+
+
 if __name__ == "__main__":
     unittest.main()

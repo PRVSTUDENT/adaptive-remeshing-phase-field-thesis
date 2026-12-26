@@ -1,0 +1,103 @@
+{
+  "schema": "C3_V21DISC6L0_PEAKB_GUARDFIX_PREP_V1",
+  "date": "2026-12-26",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64",
+  "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq",
+  "pbs_name": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64.pbs",
+  "bundle_name": "AUTODRV_C3_BUNDLE.tar.gz",
+  "manifest_name": "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_MANIFEST.json",
+  "packaged_manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_MANIFEST.json",
+  "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v17.json",
+  "config_sha256": "25CCD9F90D48F7A26C1B743E3B7E5917B3A5E5BFF67712696EBB309BD8A81B60",
+  "manifest_sha256": "8C116F5E3F555D007A5072C989F9D3C69160737DFE96DE46FAF569718F1B93DC",
+  "pbs_sha256": "8439E8CD529068E76A2A4199995CB48782F2F7208BC8639A86727DAE6277E661",
+  "bundle_sha256": "FF05108CFB8E7D0247F78CA459BC18DD9D91BAA27F36C627BD8E861EB1C02D1A",
+  "command_sha256": "F8F2FAA00571292030C284DF10F72E7C7539629C81E7279A73EA7CED6DA4E3C1",
+  "notif_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+  "pool": {
+    "ncpus": 1,
+    "memory_gb": 64,
+    "walltime_hours": 168,
+    "queue_routing": "entryq -> longq expected"
+  },
+  "config_diff_vs_case3_v16": {
+    "coverage_guard.coarse_ahead_enlarge_step_l0": {
+      "added": 4.0
+    },
+    "coverage_guard.coarse_ahead_policy": {
+      "added": "enlarge_path_ahead_retry"
+    },
+    "coverage_guard.max_coarse_ahead_enlargements": {
+      "added": 3
+    },
+    "coverage_guard.notes": {
+      "from": "Post-cycle generic coverage audit: reject cycle, return to previous accepted donor, halve only remesh interval, remesh earlier and continue if (a) new damage d>=0.15 develops outside elements h<=l0/2, (b) separated secondary hotspot appears (d>=0.30 components > baseline/max(1,baseline)), (c) crack tip comes within 2*l0 of coarse/refined element boundary, or (d) an element within 4*l0 ahead of the tip has h>l0/2. Does not weaken force/healing gates.",
+      "to": "Guard-corrected continuation: post-cycle generic coverage audit preserves full physics/refinement. Coarse-ahead-only rejection (h>l0/2 element within 4*l0 ahead of tip, no damage-outside-refined/secondary hotspot reason) returns prior accepted donor, keeps remesh interval unchanged, increments coverage_enlarge_level and retries with enlarged damage-derived path-ahead refinement band/eval radius by 4*l0 per level until guard-zone h<=l0/2; max 3 enlargements. Damage outside refined elements or secondary hotspot outside refined retains remesh-interval advance halving (max 8). Hold gate 5%, healing 0, severance 5% peak and snap policy unchanged."
+    },
+    "cycle.iteration_cap": {
+      "from": 80,
+      "to": 100
+    },
+    "cycle.max_cycles": {
+      "from": 40,
+      "to": 80
+    },
+    "cycle.peak_diagnostic_stop": {
+      "removed": {
+        "enabled": true,
+        "rf2_fraction_of_peak": 0.8,
+        "u2_limit_mm": 0.09,
+        "notes": "Stop the peak diagnostic after RF2 falls to <=80% of accepted peak or u2 reaches 0.090 mm, whichever first; terminal checkpoint preserved for continuation of the better variant."
+      }
+    },
+    "cycle.rollback.resume_from_accepted_cycle": {
+      "added": 4
+    },
+    "cycle.wall_budget_sec": {
+      "from": 122400.0,
+      "to": 590400.0
+    },
+    "note": {
+      "from": "25 Dec 2026 Case3 peak diagnostic Variant B: fresh from initial coarse/disc mesh (R=6*l0=1.71 mm at notch tip 10,70); same generic disc radius R=6*l0 applied consistently to initial notch-tip donor disc and subsequent damage-triggered tip/hotspot discs; same geometry/holes/BC/material/UEL/refinement h<=l0/2; nominal remesh interval 2x current 0.00625=0.0125 mm; Step-2 max prescribed increment 0.0125/8=0.0015625 mm enforced generically from actual cosine amplitude; early_intervention and late_stage advance overrides disabled (only coverage-guard halving changes interval); post-cycle coverage guard enabled; stop at RF2<=80% peak or u2>=0.090 mm; snap_exception/documented_snap_accept, hold gate 5%, healing 0, severance 5% unchanged; no hard-coded crack path; mediumq 64GB/36h.",
+      "to": "26 Dec 2026 Case3 Variant B guard-corrected continuation from accepted c4: same V21DISC6L0 donor R=6*l0=1.71 mm, same generic R=6*l0 hotspot/tip discs, geometry/holes/BC/material/UEL, refinement h<=l0/2, fewer-transfer interval 0.0125 mm, Step-2 max 0.0015625 mm, hold gate 5%, healing 0, snap policy and severance 5% peak; generic coarse-ahead guard correction (enlarge damage-derived path-ahead refinement band and retry unchanged advance; halving retained for damage outside refined elements); max_cycles 80 / iteration_cap 100 / wall budget 590400 s for 168h longq complete-fracture continuation; no peak-diagnostic stop; no hard-coded crack path."
+    },
+    "title": {
+      "from": "C3 V21DISC6L0 PEAKB diagnostic: nominal 0.0125mm remesh, Step-2 max 0.0015625mm, coverage guard",
+      "to": "C3 V21DISC6L0 PEAKB guard-corrected longq continuation from accepted c4: coarse-ahead-only rejection enlarges damage-derived path-ahead refinement band and retries unchanged advance; damage-outside-refined retains halving; disc R=6*l0; interval 0.0125 mm; Step-2 max 0.0015625 mm"
+    },
+    "v17_change_note": {
+      "added": "26 Dec 2026: guard-corrected longq continuation from accepted Variant B cycle 4 (u2=0.068255951 mm, RF2=4.4731033 kN, 10,755 elems; peak retained 4.8718279 kN solver / 4.7555836 kN endpoint). No physics/geometry/material/UEL/disc R=6*l0/remesh interval 0.0125 mm/Step-2 max increment 0.0015625 mm change; hold gate 5%, healing zero, severance 5% peak and snap policy unchanged. Removed peak-diagnostic stop; raised max_cycles 40->80, iteration_cap 80->100, wall budget to 590400 s (PBS 168h longq) for full-fracture continuation; added generic coarse-ahead enlargement retry (max 3) while retaining halving for damage outside refined elements."
+    },
+    "variant": {
+      "from": "B_fewer_transfers_disc6l0",
+      "to": "B_fewer_transfers_disc6l0_guardfix_continuation"
+    }
+  },
+  "preserved_checks": {
+    "disc_radius_l0_mult": 6.0,
+    "u2_advance_mm": 0.0125,
+    "step2_max_u2_increment_mm": 0.0015625,
+    "hold_gate_pct": 5.0,
+    "severance_rf2_fraction_of_peak": 0.05,
+    "snap_exception_unchanged": true,
+    "documented_snap_accept_unchanged": true,
+    "coarse_donor_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_disc6l0_donor_v21/PK_C3_DISC6L0_D0.inp",
+    "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+    "max_coverage_halvings": 8,
+    "ahead_h_guard_l0": 4.0,
+    "coarse_ahead_policy": "enlarge_path_ahead_retry",
+    "max_coarse_ahead_enlargements": 3,
+    "coarse_ahead_enlarge_step_l0": 4.0
+  },
+  "resume": {
+    "from_accepted_cycle": 4,
+    "u2_mm": 0.068255951,
+    "rf2_kN": 4.4731033,
+    "elems": 10755,
+    "prior_peak_solver_kN": 4.8718279,
+    "prior_peak_endpoint_kN": 4.7555836,
+    "prior_source_job_id": "1431549.mmaster02"
+  },
+  "pbs_submitted": false
+}
