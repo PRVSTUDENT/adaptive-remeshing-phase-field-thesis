@@ -367,6 +367,9 @@ def validate_case_config(raw: Dict[str, Any]) -> None:
     sev = cyc.get("severance") or {}
     if _clean_float(sev.get("rf2_fraction_of_peak")) != SEVERANCE_RF2_FRACTION:
         errs.append(f"cycle.severance.rf2_fraction_of_peak must stay {SEVERANCE_RF2_FRACTION}")
+    retained_peak = _clean_float(cyc.get("retained_peak_rf2_kN"))
+    if cyc.get("retained_peak_rf2_kN") is not None and (retained_peak is None or retained_peak <= 0.0):
+        errs.append("cycle.retained_peak_rf2_kN must be > 0 when set")
     tail_ext = cyc.get("rf_tail_extension")
     if tail_ext is not None:
         if not isinstance(tail_ext, dict):
@@ -1344,6 +1347,9 @@ class AutonomousDriver:
         self.history_seq = len(prefix)
         self._write_history_and_cost()
         peaks = [p for p in (_clean_float(r.get("peak_rf2_kN")) for r in prefix) if p is not None]
+        retained_peak_override = _clean_float((self.cfg.get("cycle") or {}).get("retained_peak_rf2_kN"))
+        if retained_peak_override is not None:
+            peaks.append(retained_peak_override)
         self.peak_rf2_kN = max(peaks) if peaks else float(donor["rf2_kN"])
         early_cfg = (self.cfg.get("cycle") or {}).get("early_intervention") or {}
         donor_max_d = _clean_float(donor.get("max_d"))
