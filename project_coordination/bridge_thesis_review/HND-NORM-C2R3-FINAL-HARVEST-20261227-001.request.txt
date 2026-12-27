@@ -1,0 +1,34 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+REQUEST
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-NORM-C2R3-FINAL-HARVEST-20261227-001",
+  "correlation_id": "HND-NORM-C2R3-FINAL-HARVEST-20261227-001",
+  "task_id": "NORMAL_BASELINES_TERMINAL_HARVEST_V3",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution",
+    "numerical_uncertainty": "Complete Exit0 history confirms peak and terminal; no extrapolation.",
+    "expected_numerical_result": "Clean Case 2 fixed run reaches complete fracture and supersedes truncated 1430228.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "SEPARATE_COMPARISON",
+    "causal_evidence_status": "MISSING"
+  },
+  "stage": "CASE2_R3_CLEAN_FINAL_HARVEST_EXIT0_COMPLETE_FRACTURE",
+  "job": {"pbs": "1431472.mmaster02", "job_name": "PK_NORM_R3_CASE2R3_LONGQ_EQ", "state": "F", "exit_status": 0, "termination_reason": "normal completion at Step-2 end (inc 11803), 0 error messages, 0 cutbacks", "walltime": "56:44:23", "walltime_s": 204263, "cput": "57:02:38", "abaqus_wall_s": 204238, "memory_peak_gb": 3},
+  "counts": {"increments": 11825, "cutbacks": 0, "iterations": 30490, "elements": 50024, "cpe4": 39160, "cpe3": 10864, "mesh_nodes": 44996, "odb_instance_nodes": 44997},
+  "curve": {"points": 11826, "starts_at": [0.0, 0.0], "peak": {"rf2_kn": 0.54471624, "u2_mm": 0.0051608363, "step": 2, "increment": 400}, "final": {"step": 2, "increment": 11803, "u2_mm": 0.0093951964, "rf2_kn": 0.0017551067, "pct_of_peak": 0.3222}, "complete_fracture": true, "threshold_kn": 0.0272358, "csv": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/533f315ab5b753b54b84d957993bd34ebd62cf4c/project_coordination/logs/c2r3_final_rf_u.csv"},
+  "final_damage": {"max": 1.0, "mean": 0.067974, "hole_center_mm": [0.65, 0.65], "hole_radius_mm": 0.09966, "d_gt_0.5": {"count": 1582, "x_mm": [0.4968, 0.99938], "y_mm": [0.4932, 0.6632], "rightmost_mm": [0.99938, 0.65625], "left_component": 447, "right_component": 1135}, "d_gt_0.9": {"count": 526, "x_mm": [0.5005, 0.99929], "y_mm": [0.4984, 0.6482], "rightmost_mm": [0.99929, 0.62876], "left_component": 147, "right_component": 379}, "crack_path": "notch tip ~(0.50,0.50) -> central-hole lower-left arrival ~(0.6116,0.5573); re-nucleates right side of central hole ~(0.74997,0.64364); exits right edge x=1.0 at y~0.629-0.656; central hole connected to right edge; no secondary holes"},
+  "replaces_original_reference": {"replaces_1430228": true, "reason": "identical peak 0.54471624 kN at same u2 0.0051608363; 1431472 Exit0 complete fracture 0.3222% peak vs 1430228 36 h Exit247 truncation 35:55:12 at 0.431% peak (u2 0.008301737, RF2 0.0023476205)"},
+  "peak_differences": {"fixed_kn": 0.54471624, "thesis_incremental_V21": {"peak_kn": 0.64017208, "diff_kn": 0.09545584, "diff_pct": 17.5240}, "fresh_V21DISC4L0_backup": {"peak_kn": 0.54208164, "diff_kn": -0.0026346, "diff_pct": -0.4837}, "improved_autodrive_1431571": {"solver_peak_kn": 0.52069294, "gate_peak_kn": 0.52063799, "diff_solver_kn": -0.0240233, "diff_solver_pct": -4.4102, "note": "failed Exit1 at cycle2 prepare; not severed"}},
+  "figures": {"commit": "533f315ab5b753b54b84d957993bd34ebd62cf4c", "overlay": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/533f315ab5b753b54b84d957993bd34ebd62cf4c/figures/normal_baseline_r3/case2_rf_u_overlay_r3final_vs_original_thesisincremental_autodrive_20261227.png", "mesh_only": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/533f315ab5b753b54b84d957993bd34ebd62cf4c/figures/normal_baseline_r3/case2_r3final_mesh_only_20261227.png", "damage_only": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/533f315ab5b753b54b84d957993bd34ebd62cf4c/figures/normal_baseline_r3/case2_r3final_damage_only_20261227.png", "style": "inferno d=0-1, label 'Phase-field damage, d', no titles, no mesh overlay"},
+  "running_jobs_untouched": ["1431580", "1431562", "1430587"],
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "next_operation": "Review Case 2 clean fixed harvest and replacement of 1430228; keep monitoring other running jobs read-only.",
+  "master_goal_status": "OPEN"
+}
+
+Respond with exactly one json-fenced JSON object and no surrounding prose, INCLUDING handoff_id and correlation_id:
+{"protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","handoff_id":"HND-NORM-C2R3-FINAL-HARVEST-20261227-001","correlation_id":"HND-NORM-C2R3-FINAL-HARVEST-20261227-001","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","next_operation":"<one bounded operation>","findings":["..."],"notes":"..."}
