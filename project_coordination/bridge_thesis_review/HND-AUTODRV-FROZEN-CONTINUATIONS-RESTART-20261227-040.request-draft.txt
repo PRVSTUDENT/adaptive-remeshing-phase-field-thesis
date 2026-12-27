@@ -1,0 +1,172 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-FROZEN-CONTINUATIONS-RESTART-20261227-040]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-FROZEN-CONTINUATIONS-RESTART-20261227-040",
+  "task_id": "AUTODRV_FROZEN_CONTINUATIONS_RESTART_20261227_040",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Stopped Case3 R7 1431692, Case2 R6 1431693, Case4 R4 1431676 after checkpoint/package/datacheck verification; submitted exactly one frozen CONSOLIDATED_GUARD_RECEIVER_V1 continuation each: Case3 R8 1431694 R from c16, Case2 R7 1431695 R from c2, Case4 R5 1431696 R from c10; runtime checkpoint_inheritance_assertion_passed all three; old evidence preserved; no duplicates",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "c038d5e0db280b89e23393ae78ffd9845d8469c3",
+  "model_used": "Command Code coordinator (DeepSeek session): checkpoint inspection/verification, frozen package build, local checkpoint assertion, guarded upload/VerifyOnly datacheck, explicit qdel old jobs, single consolidated submissions, runtime assertion log verification, PAD handoff. Free subagent model stealth/crux-alpha:free (free-explorer) was tasked with qstat but has read-only file tools and no shell, so live qstat was executed directly through guarded .agents/scripts/Invoke-GuardedSsh.ps1; free subagent did not fabricate queue output.",
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V1",
+  "template_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V1.json",
+  "template_sha256": "F823465EA90D4BAD6D07E1EB6585EB317ABF962B5F21327984060ED8D1526056",
+  "jobs": [
+    {
+      "case": "case3",
+      "old_pbs_stopped": "1431692.mmaster02",
+      "old_job": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R7",
+      "resume_cycle": 16,
+      "resume_attempt": "cycle16_att01_h0_r6",
+      "retained_peak_rf2_kN": 4.7555836,
+      "severance_threshold_kN": 0.23777918,
+      "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v23.json",
+      "config_sha256": "50914F3BEE29A0EC690D52D17448046EDF9CC1E055355A9627B080DE1F247898",
+      "checkpoint_assertion": {
+        "offline_pass": true,
+        "runtime_log": "checkpoint_inheritance_assertion_passed",
+        "target_cycle": 16,
+        "checkpoint_accepted_cycles": 16,
+        "donor_attempt": "cycle16_att01_h0_r6",
+        "u2_mm": 0.15575595,
+        "rf2_kN": 1.670192,
+        "snapshot_nodes": 38776,
+        "snapshot_quads": 26130,
+        "snapshot_tris": 24824,
+        "snapshot_d_node": 38776,
+        "snapshot_d_elem": 50954,
+        "rf_u_bytes": 915
+      },
+      "datacheck": "PASS_BOTH (VerifyOnly before stop)",
+      "new_pbs": "1431694.mmaster02",
+      "new_job": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R8",
+      "queue_state": "R longq",
+      "resume_note": "R7 was unintended fresh restart in empty r7 run dir (accepted c3 only); latest verified accepted Case3 checkpoint is terminal R6 c16 in R6 dir; R8 resumed c16 there; R7 evidence preserved."
+    },
+    {
+      "case": "case2",
+      "old_pbs_stopped": "1431693.mmaster02",
+      "old_job": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R6",
+      "resume_cycle": 2,
+      "resume_attempt": "cycle02_att03_h0",
+      "retained_peak_rf2_kN": 0.52064362,
+      "severance_threshold_kN": 0.026032181,
+      "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v32.json",
+      "config_sha256": "A940C9EF2975C7D5C4081359C66D45CAC27DF327D28B7B74E00D1F8C84B9E514",
+      "checkpoint_assertion": {
+        "offline_pass": true,
+        "runtime_log": "checkpoint_inheritance_assertion_passed",
+        "target_cycle": 2,
+        "checkpoint_accepted_cycles": 2,
+        "donor_attempt": "cycle02_att03_h0",
+        "u2_mm": 0.0054651429,
+        "rf2_kN": 0.49761119,
+        "snapshot_nodes": 6629,
+        "snapshot_quads": 5159,
+        "snapshot_tris": 2394,
+        "snapshot_d_node": 6629,
+        "snapshot_d_elem": 7553,
+        "rf_u_bytes": 5720
+      },
+      "datacheck": "PASS_BOTH (VerifyOnly before stop)",
+      "new_pbs": "1431695.mmaster02",
+      "new_job": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R7",
+      "queue_state": "R longq",
+      "resume_note": "Latest verified accepted cycle2 in r5 checkpoint dir; old R6 stopped after verification; old evidence preserved."
+    },
+    {
+      "case": "case4",
+      "old_pbs_stopped": "1431676.mmaster02",
+      "old_job": "PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R4",
+      "resume_cycle": 10,
+      "resume_attempt": "cycle10_att01_h0",
+      "retained_peak_rf2_kN": 0.71750227,
+      "severance_threshold_kN": 0.035875113,
+      "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_consolidated_v24.json",
+      "config_sha256": "97A7FFBFC3C544E41BCE7FD23418D5A443B99DA4D973B8DA621397651DFB4C9B",
+      "config_note": "case4_consolidated_v24.json dynamic run-state resume target updated 9->10 to latest verified accepted cycle; frozen framework fields unchanged; previous hash 3F7E21...",
+      "checkpoint_assertion": {
+        "offline_pass": true,
+        "runtime_log": "checkpoint_inheritance_assertion_passed",
+        "target_cycle": 10,
+        "checkpoint_accepted_cycles": 10,
+        "donor_attempt": "cycle10_att01_h0",
+        "u2_mm": 0.0070200653,
+        "rf2_kN": 0.15310248,
+        "snapshot_nodes": 16647,
+        "snapshot_quads": 8934,
+        "snapshot_tris": 13878,
+        "snapshot_d_node": 16647,
+        "snapshot_d_elem": 22812,
+        "rf_u_bytes": 6351
+      },
+      "datacheck": "PASS_BOTH (VerifyOnly before stop)",
+      "new_pbs": "1431696.mmaster02",
+      "new_job": "PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R5",
+      "queue_state": "R longq",
+      "resume_note": "Latest verified accepted cycle10 in r4 dir; old R4 stopped after verification; old evidence preserved."
+    }
+  ],
+  "queue_verification": {
+    "method": "guarded SSH qstat -u pr21vyci",
+    "free_subagent": "read-only free-explorer (stealth/crux-alpha:free) had no shell tool; live qstat done directly via Invoke-GuardedSsh.ps1",
+    "old_jobs_stopped_confirmed": [
+      "1431692 absent from qstat after qdel",
+      "1431693 absent after 15s",
+      "1431676 absent after 12s"
+    ],
+    "new_jobs_running": [
+      "1431694.mmaster02 R (Case3 R8)",
+      "1431695.mmaster02 R (Case2 R7)",
+      "1431696.mmaster02 R (Case4 R5)"
+    ],
+    "priority_order": "Case3 terminated+submitted first, then Case2, then Case4; Case1 has no active job",
+    "duplicates": 0
+  },
+  "preservation": "All old run dirs, attempt snapshots, RF-u data, snaps/healing/guard/cost logs preserved; reused checkpoint dirs received pre_resume_backups; no historical evidence overwritten except package bundle/manifest/pbs/preflight in reused checkpoint dirs required for continuation.",
+  "artifact_links": {
+    "receipt": {
+      "path": "project_coordination/FROZEN_CONTINUATION_RESTARTS_20261227.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c038d5e0db280b89e23393ae78ffd9845d8469c3/project_coordination/FROZEN_CONTINUATION_RESTARTS_20261227.json"
+    },
+    "checkpoint_verify": {
+      "path": "results/validation/adaptive_increment_controller_v1/frozen_checkpoint_verify_20261227/VERIFIED_CHECKPOINTS.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c038d5e0db280b89e23393ae78ffd9845d8469c3/results/validation/adaptive_increment_controller_v1/frozen_checkpoint_verify_20261227/VERIFIED_CHECKPOINTS.json"
+    },
+    "packages": {
+      "path": "results/validation/adaptive_increment_controller_v1/FROZEN_CONTINUATION_PACKAGES_20261227.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c038d5e0db280b89e23393ae78ffd9845d8469c3/results/validation/adaptive_increment_controller_v1/FROZEN_CONTINUATION_PACKAGES_20261227.json"
+    },
+    "template": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V1.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c038d5e0db280b89e23393ae78ffd9845d8469c3/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V1.json"
+    },
+    "case3_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v23.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c038d5e0db280b89e23393ae78ffd9845d8469c3/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v23.json"
+    },
+    "case2_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v32.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c038d5e0db280b89e23393ae78ffd9845d8469c3/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v32.json"
+    },
+    "case4_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_consolidated_v24.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/c038d5e0db280b89e23393ae78ffd9845d8469c3/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_consolidated_v24.json"
+    }
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_failure_fix_and_continuation",
+    "numerical_uncertainty": "Case3 R8/Case2 R7/Case4 R5 resumed verified accepted cycles under frozen CONSOLIDATED_GUARD_RECEIVER_V1; runtime assertions passed and jobs are running. Future progression/severance remains unproven; no new framework changes made.",
+    "expected_numerical_result": "Consolidated continuations pass guard/receiver domains without patch-by-patch changes, progress from c16/c2/c10 respectively, and move Cases 3/2/4 toward RF2<=5% peak severance.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Review frozen-restart execution: confirm old jobs stopped after verification, resume cycles/hashes/assertions/datachecks/new PBS IDs, old evidence preservation, and runtime assertion logs; supervise new jobs 1431694/1431695/1431696. Flag any issue with using Case3 R6 c16 in its original dir or updating only Case4 consolidated run-state target to c10.",
+    "artifacts_commit": "c038d5e0db280b89e23393ae78ffd9845d8469c3"
+  }
+}
