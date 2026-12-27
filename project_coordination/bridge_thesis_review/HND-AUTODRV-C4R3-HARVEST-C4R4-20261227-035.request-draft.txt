@@ -1,0 +1,116 @@
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C4R3-HARVEST-C4R4-20261227-035",
+  "task_id": "AUTODRV_C4R3_HARVEST_R4_20261227_035",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Case4 R3 1431580 F Exit0 but NOT severed (c9, 38.0068% peak): c10 stopped max coverage halvings10 on invariant left-boundary node105 d=0.1567; generic low-d outer-boundary coverage exemption + 2/2 tests; Case4 R4 1431676 R submitted from accepted c9; Case2 R4 1431619 R and Case3 R6 1431623 R untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "a0f0f02d9a23543a8e2b585c76a9d715ef6c11d1",
+  "model_used": "Command Code coordinator (DeepSeek session model: harvest/root-cause of 1431580, generic plate-boundary low-damage coverage exemption in autonomous_driver_abaqus.py, 2/2 offline tests, Case4 R4 case4_v23 package/preflight/submission 1431676 R, PAD handoff); free watcher subagent model stealth/glyph-cluster:free was used earlier for qstat-only read-only watching; local Python auto-harvest watcher PID 23512.",
+  "pbs_ids_immediate": {
+    "1431580.mmaster02": {
+      "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R3",
+      "queue": "longq",
+      "state": "F",
+      "exit_status": 0,
+      "walltime": "13:37:11",
+      "reported_elapsed_sec": 49030,
+      "cput": "13:19:04",
+      "mem_kb": 48498848,
+      "exec_host": "mnode012/9",
+      "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+      "termination_reason": "COVERAGE_GUARD_MAX_HALVINGS_10_PRESERVE_FOR_REVIEW",
+      "severed": false,
+      "exit0_note": "PBS Exit 0 is matlab/Abaqus job wrapper success only; not severance"
+    },
+    "1431676.mmaster02": {
+      "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R4",
+      "queue": "longq",
+      "state": "R",
+      "resume_from_cycle": 9,
+      "retained_peak_rf2_kN": 0.71750227,
+      "severance_threshold_kN": 0.035875113,
+      "exclude_plate_boundary_low_damage": true,
+      "plate_boundary_exclude_max_d": 0.3,
+      "walltime_hours": 168,
+      "memory_gb": 64,
+      "datacheck": "PASS_BOTH",
+      "submitted_exactly_one": true,
+      "preflight_proof": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P2_case4_singlejob_v21disc4l0_guardfix_r4_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261227_C4_R4.json"
+    },
+    "1431619.mmaster02": {
+      "queue": "longq", "state": "R", "elapsed_at_last_check": "06:01", "role": "Case2 R4 unchanged"
+    },
+    "1431623.mmaster02": {
+      "queue": "longq", "state": "R", "elapsed_at_last_check": "04:45", "role": "Case3 R6 unchanged"
+    }
+  },
+  "harvest_1431580": {
+    "last_accepted_cycle": 9,
+    "last_accepted_attempt": "cycle09_att02_h1",
+    "peak_rf2_kN": 0.73086828,
+    "peak_u2_mm": 0.0057558048,
+    "retained_gate_peak_rf2_kN": 0.71750227,
+    "retained_peak_u2_mm": 0.00557007,
+    "fixed_peak_rf2_kN": 0.740600,
+    "delta_solver_peak_vs_fixed_kN": -0.00973172,
+    "delta_solver_peak_vs_fixed_pct": -1.3140,
+    "delta_retained_peak_vs_fixed_kN": -0.02309773,
+    "delta_retained_peak_vs_fixed_pct": -3.1188,
+    "previous_thesis_incremental_peak_rf2_kN": 0.737491,
+    "final_u2_mm": 0.0067700653,
+    "final_rf2_kN": 0.27269996,
+    "terminal_rf2_pct_of_retained_peak": 38.0068,
+    "terminal_rf2_pct_of_solver_peak": 37.312,
+    "severance_threshold_kN": 0.035875113,
+    "severed": false,
+    "documented_snaps": "none (0 snap exceptions; 0 documented-snap acceptances; snap_events=[])",
+    "healing": {"d_healing_max": 0, "h_healing_max": 0},
+    "guard": {
+      "rejected_attempts_total": 14,
+      "coverage_enlarge_events": 0,
+      "coverage_halve_events": 14,
+      "gate_breach_halves": 0,
+      "by_cycle": {"1": {"rejections": 1, "halve": 1}, "8": {"rejections": 1, "halve": 1}, "9": {"rejections": 1, "halve": 1}, "10": {"rejections": 11, "halve": 11}},
+      "cycle10_stop_detail": "COVERAGE_GUARD_MAX_HALVINGS_10 at h10 on node105 (0,0.34) left boundary d=0.1567; invariant single low-damage boundary node far from active crack band"
+    },
+    "elements": {"donor": 9847, "final_accepted": 21546, "final_q4": 8844, "final_t3": 12702, "final_nodes": 15959, "max_accepted": 21546, "max_rejected": 21828},
+    "cost_including_rejected": {
+      "total_cycle_sec": 49024.406,
+      "solver_sec": 44922.081,
+      "rejected_total_cycle_sec": 23157.982,
+      "rejected_solver_sec": 20766.574,
+      "history_vs_continuation": "fresh annuli-only donor run; all 9 accepted cycles and 14 rejected attempts are in this run; no prior driver state continuation (donor equilibrium bundle only)"
+    },
+    "crack_path": {
+      "initiation_sites_hole_centers_r_mm": [[0.15, 0.4, 0.1], [0.3, 0.6, 0.05], [0.5, 0.55, 0.1], [0.7, 0.6, 0.05], [0.85, 0.5, 0.1]],
+      "propagation_summary": "Damage d>=0.5 bands around multiple upper/central hole rims: leftmost hole (0.15,0.4) left-rim patch, small hole (0.3,0.6), central hole (0.5,0.55) right-rim largest band x0.598-0.651 y0.545-0.608, small hole (0.7,0.6), right large hole (0.85,0.5); reaches right boundary at max-x tip (1.0,0.5). Lower small holes (0.4,0.35) and (0.65,0.35) have no d>=0.5 rim damage.",
+      "final_fracture_state": "NOT severed: RF2 0.27269996 kN = 38.0068% peak; local right-edge damage exists but uncracked ligaments retain residual load; no complete fracture."
+    },
+    "rfu_csv": "results/validation/adaptive_increment_controller_v1/c4_r3_1431580_harvest_20261227/C4_V21DISC4L0_R3_FINAL_RF_u_FROM_ZERO_20261227.csv",
+    "harvest_json": "results/validation/adaptive_increment_controller_v1/c4_r3_1431580_harvest_20261227/C4_R3_HARVEST_20261227.json"
+  },
+  "diagnosis_fix": {
+    "root_cause": "Coverage guard counted low-damage outer plate-boundary node105 (0,0.34) d=0.1567 outside refined elements; donor c9 had d=0.1153 below active damage threshold0.15, and halving advance to h10 could not change invariant boundary-region damage far from the tip band; c10 exhausted max halvings10.",
+    "generic_fix": "Options: (a) local refinement band including boundary centers was tested first; receiver h-guard passed with level-5 headroom but dynamic corridor bounds excluded boundary x=0, so node105 remained unrefined; (b) adopted generic coverage-domain exemption for outer plate-boundary nodes with d < hotspot_damage_threshold (configurable plate_boundary_exclude_max_d=0.30). Excluded node ids/maxd recorded transparently in coverage metrics. All interior nodes, high-damage boundary/exit nodes, h<=l0/2, d>=0.15, coarse-ahead4*l0, enlargements3, halvings10, hold5%, healing, snap and 5% severance gates unchanged.",
+    "tests": "2/2 passed on actual c10 snapshot: enabled -> damage_outside_refined_all_nodes=0, excluded boundary nodes=1 (node105), maxd=0.1567; disabled -> outside=1 maxd=0.1567."
+  },
+  "queue_state": {
+    "running": ["1431619.mmaster02 (Case2 R4)", "1431623.mmaster02 (Case3 R6)", "1431676.mmaster02 (Case4 R4)"],
+    "queued": [],
+    "priority": "Case3 > Case1 > Case2 > Case4",
+    "disturbed_jobs": [],
+    "duplicates_submitted": 0,
+    "no_new_Case4_after_severed": "not applicable (not severed; exactly one R4 continuation submitted)"
+  },
+  "image_manifest": [
+    {"case_id": "case4", "kind": "rf_u_overlay", "repository_path": "results/validation/adaptive_increment_controller_v1/c4_r3_1431580_harvest_20261227/C4_R3_FINAL_RF_u_OVERLAY_20261227.png", "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a0f0f02d9a23543a8e2b585c76a9d715ef6c11d1/results/validation/adaptive_increment_controller_v1/c4_r3_1431580_harvest_20261227/C4_R3_FINAL_RF_u_OVERLAY_20261227.png", "mesh_source_revision": "a0f0f02d9a23543a8e2b585c76a9d715ef6c11d1", "pbs_job_id": "1431580.mmaster02"},
+    {"case_id": "case4", "kind": "final_mesh_only_cycle09", "repository_path": "results/validation/adaptive_increment_controller_v1/c4_r3_1431580_harvest_20261227/C4_R3_FINAL_cycle09_mesh_only.png", "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a0f0f02d9a23543a8e2b585c76a9d715ef6c11d1/results/validation/adaptive_increment_controller_v1/c4_r3_1431580_harvest_20261227/C4_R3_FINAL_cycle09_mesh_only.png", "mesh_source_revision": "a0f0f02d9a23543a8e2b585c76a9d715ef6c11d1", "pbs_job_id": "1431580.mmaster02"},
+    {"case_id": "case4", "kind": "final_damage_only_cycle09", "repository_path": "results/validation/adaptive_increment_controller_v1/c4_r3_1431580_harvest_20261227/C4_R3_FINAL_cycle09_damage_only.png", "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a0f0f02d9a23543a8e2b585c76a9d715ef6c11d1/results/validation/adaptive_increment_controller_v1/c4_r3_1431580_harvest_20261227/C4_R3_FINAL_cycle09_damage_only.png", "mesh_source_revision": "a0f0f02d9a23543a8e2b585c76a9d715ef6c11d1", "pbs_job_id": "1431580.mmaster02"}
+  ],
+  "review_request": {
+    "requested_decision": "APPROVE or DIAGNOSE Case4 R4 generic boundary coverage-domain fix and supervise Case4 R4 1431676 R plus Case3 R6 1431623 R and Case2 R4 1431619 R; inspect Case4 images and numerical harvest; determine whether continuing R4 from accepted c9 with low-d boundary exemption is scientifically acceptable or requires a different boundary/hole-annulus refinement treatment.",
+    "solver_gate_status": "Exit 0 alone insufficient; severance judged RF2 <=5% peak = 0.035875113 kN; R4 retained peak 0.71750227 kN threshold unchanged.",
+    "artifacts_note": "All 3 images and CSVs committed in a0f0f02d9; free watcher model stealth/glyph-cluster:free used earlier read-only; local watcher PID 23512 for 1431619/1431623/1431676."
+  }
+}
