@@ -1,0 +1,150 @@
+{
+  "schema": "C2_R4_1431619_HARVEST_V1",
+  "date": "2026-12-27",
+  "case_id": "case2",
+  "pbs": {
+    "job_id": "1431619.mmaster02",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R4",
+    "queue": "longq",
+    "state": "F",
+    "exit_status": 0,
+    "walltime": "09:23:35",
+    "walltime_sec": 33815,
+    "reported_elapsed_sec": 33813,
+    "cput": "09:06:26",
+    "cput_sec": 32786,
+    "mem_kb": 59480304,
+    "exec_host": "mnode022/1"
+  },
+  "status": "STOPPED_ITERATION_CAP",
+  "termination_reason": "ITERATION_CAP_REACHED_DETERMINISTIC_STOP",
+  "severed": false,
+  "complete_fracture_reached": false,
+  "last_accepted_cycle": 16,
+  "last_accepted_attempt": "cycle16_att13_h9_r3",
+  "last_accepted_status": "ACCEPTED",
+  "peak": {
+    "solver_increment_rf2_kN": 0.56254579,
+    "solver_u2_mm": 0.0053856638,
+    "retained_gate_peak_rf2_kN": 0.52063799,
+    "retained_peak_u2_mm": 0.00486514,
+    "clean_fixed_1431472_peak_rf2_kN": 0.54471624,
+    "clean_fixed_peak_u2_mm": 0.0051608363,
+    "delta_solver_vs_fixed_kN": 0.017829550000000083,
+    "delta_solver_vs_fixed_pct": 3.273181280587501,
+    "delta_gate_vs_fixed_kN": -0.024078249999999968,
+    "previous_thesis_disc_peak_rf2_kN": 0.54208164
+  },
+  "final": {
+    "u2_mm": 0.0070788149,
+    "rf2_kN": 0.47283421,
+    "pct_of_gate_peak": 90.81823053288907,
+    "pct_of_solver_peak": 84.05257285811346,
+    "severance_threshold_kN": 0.0260319,
+    "severed": false
+  },
+  "guard": {
+    "total_rejected": 84,
+    "coverage_enlarge_events": 16,
+    "coverage_halve_events": 68,
+    "gate_breach_halves": 0,
+    "cycle17_stop": "ITERATION_CAP_REACHED at cycle17_att09_h5_r3 on outer corner node74 (1.0,1.0) d=0.1508 far from active tip band",
+    "snap_events": []
+  },
+  "healing": {
+    "all_rows_d_max": 0,
+    "all_rows_h_max": 0
+  },
+  "elements": {
+    "donor": 6371,
+    "final_accepted": 10078,
+    "final_q4": 5786,
+    "final_t3": 4292,
+    "final_nodes": 8206,
+    "max_accepted": 10078,
+    "max_rejected": 10078
+  },
+  "cost": {
+    "total_rows": 101,
+    "solver_sec": 60906.642,
+    "preprocessing_sec": 1394.976,
+    "postprocess_sec": 5182.392,
+    "total_cycle_sec": 67484.531,
+    "rejected_total_cycle_sec": 58351.644,
+    "rejected_solver_sec": 52762.211,
+    "recorded_totals": {
+      "accepted_cycle_attempts_count": 16,
+      "accepted_preprocessing_sec": 232.044,
+      "accepted_solve_sec": 7369.591,
+      "attempt_rows": 101,
+      "coarse_donor_preprocessing_sec": 0.212,
+      "coarse_donor_solve_sec": 774.84,
+      "interrupted_preprocessing_sec": 0.0,
+      "interrupted_solve_sec": 0.0,
+      "preprocessing_share_pct": 2.07,
+      "rejected_attempts_count": 84,
+      "rejected_preprocessing_sec": 1162.72,
+      "rejected_share_pct": 86.47,
+      "rejected_solve_sec": 52762.211,
+      "solve_share_pct": 90.25,
+      "total_cutbacks": 0,
+      "total_cycle_sec": 67484.531,
+      "total_increments": 13160,
+      "total_iterations": 78320,
+      "total_postprocess_sec": 5182.392,
+      "total_preprocessing_sec": 1394.976,
+      "total_rejected_cycle_sec": 58351.644,
+      "total_solve_sec": 60906.642
+    }
+  },
+  "rfu": {
+    "csv": "results/validation/adaptive_increment_controller_v1/c2_r4_1431619_harvest_20261227/C2_V21DISC6L0_R4_FINAL_RF_u_FROM_ZERO_20261227.csv",
+    "rows": 2014,
+    "peak": [
+      0.0053856638,
+      0.56254579
+    ],
+    "terminal": [
+      0.0070788149,
+      0.47283421
+    ]
+  },
+  "crack_path": {
+    "damaged_elems_d_ge_0p5": 579,
+    "components": 1,
+    "largest_component_size": 579,
+    "tip_max_x_d_ge_0p5_node": [
+      0.612905,
+      0.557135,
+      0.5427
+    ],
+    "central_hole_center_mm": [
+      0.65,
+      0.65
+    ],
+    "central_hole_radius_mm": 0.1,
+    "central_hole_arrival": true,
+    "tip_to_hole_rim_mm": -0.0,
+    "central_hole_damaged_nodes_total": 466,
+    "max_d_right_rim_x_gt_0p67": 0.0,
+    "re_nucleation_point": null,
+    "right_edge_exit_y_mm": null,
+    "path_summary": "Notch tip (0.5,0.5) -> crack tip (0.6129,0.5571) reached central-hole lower-left rim; hole arrival achieved. Right-side re-nucleation/right-edge exit NOT achieved (max right-rim d 0.0000); crack remains arrested at/around central hole. Final state NOT severed: RF2 0.47283421 kN = 90.8182% peak. Fixed 1431472: central-hole arrival (0.6116,0.5573), re-nucleation right rim (0.7500,0.6436), right-edge exit y~0.629-0.656."
+  },
+  "images": {
+    "mesh_only": "results/validation/adaptive_increment_controller_v1/c2_r4_1431619_harvest_20261227/C2_R4_FINAL_cycle16_mesh_only.png",
+    "damage_only": "results/validation/adaptive_increment_controller_v1/c2_r4_1431619_harvest_20261227/C2_R4_FINAL_cycle16_damage_only.png",
+    "overlay": "results/validation/adaptive_increment_controller_v1/c2_r4_1431619_harvest_20261227/C2_R4_FINAL_RF_u_OVERLAY_20261227.png"
+  },
+  "corrected_submission": {
+    "pbs_job_id": "1431691.mmaster02",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R5",
+    "state": "R",
+    "resume_from_cycle": 16,
+    "retained_peak_rf2_kN": 0.52063799,
+    "exclude_plate_boundary_low_damage": true,
+    "plate_boundary_exclude_max_d": 0.3,
+    "hole_clearance_mm": 0.03,
+    "datacheck": "PASS_BOTH"
+  }
+}
