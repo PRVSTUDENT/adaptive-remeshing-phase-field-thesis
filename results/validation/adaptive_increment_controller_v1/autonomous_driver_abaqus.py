@@ -1158,6 +1158,10 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         hole_pockets.append((float(geom_cov["hole_center"][0]), float(geom_cov["hole_center"][1]),
                              float(geom_cov["hole_radius"])))
     hole_exempt: Dict[int, float] = {}
+    boundary_exempt: Dict[int, float] = {}
+    pb_cov = tuple(float(x) for x in (geom_cov.get("plate_bounds") or [0.0, 1.0, 0.0, 1.0]))
+    exclude_boundary_low = bool(guard.get("exclude_plate_boundary_low_damage", False))
+    boundary_max_d = float(guard.get("plate_boundary_exclude_max_d", hot_thr))
     elem_h = {eid: element_char_size_mm(mesh, eid) for eid in list(mesh.quads) + list(mesh.tris)}
     node_refined: Dict[int, bool] = {}
     node_coarse: Dict[int, bool] = {}
@@ -1181,6 +1185,12 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
             if any(math.hypot(x_n - hx, y_n - hy) - hr < hole_clear - 1e-12
                    for hx, hy, hr in hole_pockets):
                 hole_exempt[int(n)] = float(d)
+                continue
+        if exclude_boundary_low and n in mesh.nodes and float(d) < boundary_max_d:
+            x_n, y_n = mesh.nodes[n]
+            if (abs(x_n - pb_cov[0]) <= 1.0e-7 or abs(x_n - pb_cov[1]) <= 1.0e-7
+                    or abs(y_n - pb_cov[2]) <= 1.0e-7 or abs(y_n - pb_cov[3]) <= 1.0e-7):
+                boundary_exempt[int(n)] = float(d)
                 continue
         dmg_out_all.append(n)
         if float(base_lb.get(n, 0.0)) < dmg_thr:
@@ -1224,7 +1234,8 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         secondary = [comp for i, comp in enumerate(comps) if i != primary]
         outside_cnt = sum(
             1 for comp in secondary
-            if any((not node_refined.get(n, False)) and int(n) not in hole_exempt for n in comp)
+            if any((not node_refined.get(n, False)) and int(n) not in hole_exempt
+                   and int(n) not in boundary_exempt for n in comp)
         )
         return {"total": len(comps), "primary": primary, "secondary": len(secondary),
                 "secondary_outside_refined": int(outside_cnt)}
@@ -1289,6 +1300,11 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         "damage_hole_clearance_excluded_nodes": len(hole_exempt),
         "damage_hole_clearance_excluded_max_d": float(max(hole_exempt.values())) if hole_exempt else 0.0,
         "damage_hole_clearance_excluded_node_ids": sorted(hole_exempt)[:20],
+        "damage_plate_boundary_low_d_excluded_nodes": len(boundary_exempt),
+        "damage_plate_boundary_low_d_excluded_max_d": float(max(boundary_exempt.values())) if boundary_exempt else 0.0,
+        "damage_plate_boundary_low_d_excluded_node_ids": sorted(boundary_exempt)[:20],
+        "damage_plate_boundary_exclude_max_d": float(boundary_max_d),
+        "damage_plate_boundary_exclusion_enabled": bool(exclude_boundary_low),
         "secondary_hotspot_count": len(comps_solved),
         "secondary_hotspot_baseline_count": len(comps_base),
         "secondary_hotspot_sizes": [len(c) for c in comps_solved],
@@ -1575,6 +1591,13 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         donor_st, cinfo["tip_xy_mm"],
         damage_node_threshold=(float(band_damage_thr) if band_damage_thr is not None else 0.5),
     )
+    if bool(cg_band_cfg.get("band_include_plate_boundary_nodes", False)):
+        pb_band = tuple(float(x) for x in (geom.get("plate_bounds") or [0.0, 1.0, 0.0, 1.0]))
+        btol = 1.0e-7
+        for _bn, (_bx, _by) in donor_st.mesh.nodes.items():
+            if (abs(_bx - pb_band[0]) <= btol or abs(_bx - pb_band[1]) <= btol
+                    or abs(_by - pb_band[2]) <= btol or abs(_by - pb_band[3]) <= btol):
+                band_centers.append((float(_bx), float(_by)))
     fs_cfg = ((cfg.get("cycle") or {}).get("refinement") or {}).get("final_stage_band") or {}
     fs_enabled = bool(fs_cfg.get("enabled", False))
     fs_frac = float(fs_cfg.get("tip_x_fraction_of_width", 0.85))
