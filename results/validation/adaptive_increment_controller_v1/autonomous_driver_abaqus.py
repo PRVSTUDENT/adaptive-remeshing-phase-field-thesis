@@ -1025,11 +1025,12 @@ def donor_damage_corridor(donor_st: aic.CommittedState, cfg: Dict[str, Any], cyc
     return info
 
 
-def h_guard_band_centers(donor_st: aic.CommittedState, tip_xy_mm: Sequence[float]) -> List[Tuple[float, float]]:
-    """Process-zone centers: max-d tip plus all nodes with d >= 0.5 (active crack band)."""
+def h_guard_band_centers(donor_st: aic.CommittedState, tip_xy_mm: Sequence[float],
+                         *, damage_node_threshold: float = 0.5) -> List[Tuple[float, float]]:
+    """Process-zone centers: max-d tip plus all nodes with d >= threshold (active crack band)."""
     centers: List[Tuple[float, float]] = [(float(tip_xy_mm[0]), float(tip_xy_mm[1]))]
     for n, d in donor_st.d_node.items():
-        if float(d) >= 0.5 and n in donor_st.mesh.nodes:
+        if float(d) >= damage_node_threshold and n in donor_st.mesh.nodes:
             centers.append((float(donor_st.mesh.nodes[n][0]), float(donor_st.mesh.nodes[n][1])))
     return centers
 
@@ -1146,6 +1147,17 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
     hot_thr = float(guard.get("hotspot_damage_threshold", 0.30))
     hot_min = max(1, int(guard.get("hotspot_min_nodes", 1)))
     base_lb = baseline_d_lb or {}
+    rg_cov = ((cfg.get("cycle") or {}).get("refinement") or {}).get("red_green") or {}
+    corr_cov = rg_cov.get("corridor") if isinstance(rg_cov.get("corridor"), dict) else {}
+    hole_clear = float(corr_cov.get("hole_clearance_mm", guard.get("hole_clearance_mm", 0.0)))
+    geom_cov = cfg.get("geometry") or {}
+    hole_pockets = []
+    for v in geom_cov.get("voids") or []:
+        hole_pockets.append((float(v["x"]), float(v["y"]), float(v["r"])))
+    if not hole_pockets and geom_cov.get("hole_center") is not None:
+        hole_pockets.append((float(geom_cov["hole_center"][0]), float(geom_cov["hole_center"][1]),
+                             float(geom_cov["hole_radius"])))
+    hole_exempt: Dict[int, float] = {}
     elem_h = {eid: element_char_size_mm(mesh, eid) for eid in list(mesh.quads) + list(mesh.tris)}
     node_refined: Dict[int, bool] = {}
     node_coarse: Dict[int, bool] = {}
@@ -1162,10 +1174,17 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         if float(d) < dmg_thr:
             continue
         in_ref = bool(node_refined.get(n, False))
-        if not in_ref:
-            dmg_out_all.append(n)
-            if float(base_lb.get(n, 0.0)) < dmg_thr:
-                dmg_out_new.append(n)
+        if in_ref:
+            continue
+        if hole_clear > 0.0 and n in mesh.nodes and hole_pockets:
+            x_n, y_n = mesh.nodes[n]
+            if any(math.hypot(x_n - hx, y_n - hy) - hr < hole_clear - 1e-12
+                   for hx, hy, hr in hole_pockets):
+                hole_exempt[int(n)] = float(d)
+                continue
+        dmg_out_all.append(n)
+        if float(base_lb.get(n, 0.0)) < dmg_thr:
+            dmg_out_new.append(n)
     new_max_d = max((float(d_node[n]) for n in dmg_out_new), default=0.0)
     all_max_d = max((float(d_node[n]) for n in dmg_out_all), default=0.0)
 
@@ -1203,7 +1222,10 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         peak_d = {i: max(float(dmap.get(n, 0.0)) for n in comp) for i, comp in enumerate(comps)}
         primary = max(range(len(comps)), key=lambda i: (peak_d[i], len(comps[i])))
         secondary = [comp for i, comp in enumerate(comps) if i != primary]
-        outside_cnt = sum(1 for comp in secondary if any(not node_refined.get(n, False) for n in comp))
+        outside_cnt = sum(
+            1 for comp in secondary
+            if any((not node_refined.get(n, False)) and int(n) not in hole_exempt for n in comp)
+        )
         return {"total": len(comps), "primary": primary, "secondary": len(secondary),
                 "secondary_outside_refined": int(outside_cnt)}
 
@@ -1263,6 +1285,10 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         "damage_outside_refined_all_nodes": len(dmg_out_all),
         "damage_outside_refined_new_max_d": float(new_max_d),
         "damage_outside_refined_all_max_d": float(all_max_d),
+        "hole_clearance_mm": float(hole_clear),
+        "damage_hole_clearance_excluded_nodes": len(hole_exempt),
+        "damage_hole_clearance_excluded_max_d": float(max(hole_exempt.values())) if hole_exempt else 0.0,
+        "damage_hole_clearance_excluded_node_ids": sorted(hole_exempt)[:20],
         "secondary_hotspot_count": len(comps_solved),
         "secondary_hotspot_baseline_count": len(comps_base),
         "secondary_hotspot_sizes": [len(c) for c in comps_solved],
@@ -1537,7 +1563,12 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                             float(hg.get("tip_radius_l0_mult", 3.0)) + 3.0)) * float(cfg["l0_mm"])
     h_eval_radius = float(hg.get("eval_radius_l0_mult",
                                  hg.get("tip_radius_l0_mult", 3.0))) * float(cfg["l0_mm"])
-    band_centers = h_guard_band_centers(donor_st, cinfo["tip_xy_mm"])
+    cg_band_cfg = cfg.get("coverage_guard") or (cfg.get("cycle") or {}).get("coverage_guard") or {}
+    band_damage_thr = cg_band_cfg.get("band_include_damage_threshold")
+    band_centers = h_guard_band_centers(
+        donor_st, cinfo["tip_xy_mm"],
+        damage_node_threshold=(float(band_damage_thr) if band_damage_thr is not None else 0.5),
+    )
     fs_cfg = ((cfg.get("cycle") or {}).get("refinement") or {}).get("final_stage_band") or {}
     fs_enabled = bool(fs_cfg.get("enabled", False))
     fs_frac = float(fs_cfg.get("tip_x_fraction_of_width", 0.85))

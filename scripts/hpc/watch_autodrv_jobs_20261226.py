@@ -9,30 +9,15 @@ HARVEST = ROOT / "results/validation/adaptive_increment_controller_v1/harvest_au
 WATCH = ROOT / "results/validation/adaptive_increment_controller_v1/auto_harvest_watch"
 LOG = WATCH / "watcher.log"
 JOBS = {
-    "1431565.mmaster02": {
-        "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R3",
-        "remote_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq",
-        "dest": "auto_harvest_watch/1431565_c3_r3",
-    },
-    "1431571.mmaster02": {
-        "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX",
-        "remote_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_entryq",
-        "dest": "auto_harvest_watch/1431571_c2_guardfix",
-    },
-    "1431575.mmaster02": {
-        "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R2",
-        "remote_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_entryq",
-        "dest": "auto_harvest_watch/1431575_c2_r2",
-    },
-    "1431579.mmaster02": {
-        "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V21DISC4L0_DOCSNAP_R3",
-        "remote_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c1_singlejob_v21disc4l0_entryq",
-        "dest": "auto_harvest_watch/1431579_c1_docsnap_r3",
-    },
     "1431580.mmaster02": {
         "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V21DISC4L0_GUARDFIX_R3",
         "remote_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c4_singlejob_v21disc4l0_guardfix_r3_entryq",
         "dest": "auto_harvest_watch/1431580_c4_r3",
+    },
+    "1431590.mmaster02": {
+        "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R4",
+        "remote_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq",
+        "dest": "auto_harvest_watch/1431590_c3_r4",
     },
 }
 def log(msg: str) -> None:
