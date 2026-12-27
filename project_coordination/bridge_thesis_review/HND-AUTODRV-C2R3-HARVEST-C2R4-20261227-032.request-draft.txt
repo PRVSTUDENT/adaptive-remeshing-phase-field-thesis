@@ -1,0 +1,348 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C2R3-HARVEST-C2R4-20261227-032]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C2R3-HARVEST-C2R4-20261227-032",
+  "task_id": "AUTODRV_C2R3_HARVEST_C2R4_20261227_032",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Case2 R3 1431591 STOPPED_COVERAGE_GUARD_LIMIT at c12 (last accepted c11, RF2 0.44027161 kN=84.5639% gate peak, not severed); clean 1431472 3-curve overlay; near-hole clearance 0.03mm generic continuation Case2 R4 1431619 R submitted; running Case3 R4 1431590 and Case4 R3 1431580 untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "a4c945bee9e61ef9dc4742df725212b671c01213",
+  "model_used": "Command Code coordinator (Case2 R3 complete RF-u from origin, 3-curve overlay only clean fixed 1431472 / prior thesis disc 0.54208164 kN / Case2 R3 1431591, separate final images, crack path, guard/cost/healing/element audit, c12 node3057 diagnosis + generic near-hole clearance 0.03mm R4 config/package/preflight/submission 1431619, watcher PID 29084; no changes to running 1431580/1431590).",
+  "pbs_ids_immediate": {
+    "1431591.mmaster02": {
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R3",
+      "queue": "longq",
+      "state": "F",
+      "exit_status": 0,
+      "walltime": "04:07:47",
+      "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+      "termination_reason": "COVERAGE_GUARD_MAX_HALVINGS_10_PRESERVE_FOR_REVIEW",
+      "last_accepted_cycle": 11,
+      "peak_solver_rf2_kN": 0.56254579,
+      "peak_solver_u2_mm": 0.0053856638,
+      "gate_peak_rf2_kN": 0.52063799,
+      "clean_fixed_peak_rf2_kN": 0.54471624,
+      "delta_solver_vs_clean_fixed_kN": 0.01782955,
+      "delta_solver_vs_clean_fixed_pct": 3.2732,
+      "delta_gate_vs_clean_fixed_kN": -0.02407825,
+      "final_u2_mm": 0.006468268,
+      "final_rf2_kN": 0.44027161,
+      "terminal_pct_gate_peak": 84.5639,
+      "severed": false
+    },
+    "1431619.mmaster02": {
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R4",
+      "queue": "longq",
+      "state": "R",
+      "resume_from_cycle": 11,
+      "retained_peak_rf2_kN": 0.52063799,
+      "severance_threshold_kN": 0.0260319,
+      "hole_clearance_mm": 0.03,
+      "datacheck": "PASS_BOTH",
+      "submitted_exactly_one": true
+    },
+    "1431590.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "role": "Case3 R4 unchanged"
+    },
+    "1431580.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "role": "Case4 R3 unchanged"
+    }
+  },
+  "case2_r3_harvest": {
+    "schema": "C2_R3_1431591_HARVEST_V1",
+    "date": "2026-12-27",
+    "case_id": "case2",
+    "pbs": {
+      "job_id": "1431591.mmaster02",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R3",
+      "queue": "longq",
+      "state": "F",
+      "exit_status": 0,
+      "walltime": "04:07:47",
+      "walltime_sec": 14867,
+      "cput": "03:56:46",
+      "cput_sec": 14206
+    },
+    "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+    "termination_reason": "COVERAGE_GUARD_MAX_HALVINGS_10_PRESERVE_FOR_REVIEW",
+    "complete_fracture_reached": false,
+    "severed": false,
+    "last_accepted_cycle": 11,
+    "last_accepted_attempt": "cycle11_att09_h8_r2",
+    "last_accepted_status": "ACCEPTED",
+    "peak": {
+      "solver_increment_rf2_kN": 0.56254579,
+      "solver_u2_mm": 0.0053856638,
+      "gate_peak_rf2_kN": 0.52063799,
+      "clean_fixed_1431472_peak_rf2_kN": 0.54471624,
+      "clean_fixed_peak_u2_mm": 0.0051608363,
+      "delta_solver_vs_clean_fixed_kN": 0.017829550000000083,
+      "delta_solver_vs_clean_fixed_pct": 3.273181280587501,
+      "delta_gate_vs_clean_fixed_kN": -0.024078249999999968,
+      "previous_thesis_disc_peak_rf2_kN": 0.54208164
+    },
+    "final": {
+      "u2_mm": 0.006468268,
+      "rf2_kN": 0.44027161,
+      "pct_of_gate_peak": 84.56386557577176,
+      "pct_of_solver_peak": 78.2641373958198,
+      "severance_threshold_kN": 0.0260319,
+      "severed": false
+    },
+    "guard": {
+      "continuation_rejected_attempts": 32,
+      "history_rejected_attempts": 20,
+      "total_rejected": 52,
+      "coverage_enlarge_events": 0,
+      "coverage_halve_events": 32,
+      "gate_breach_halves": 0,
+      "cycle12_stop": "COVERAGE_GUARD_MAX_HALVINGS_10 at h10 on node3057 d=0.1500 rim distance 0.0231mm",
+      "snap_events": []
+    },
+    "healing": {
+      "all_rows_d_max": 0,
+      "all_rows_h_max": 0
+    },
+    "elements": {
+      "donor": 6371,
+      "final_accepted": 9279,
+      "final_q4": 5591,
+      "final_t3": 3688,
+      "final_nodes": 7709,
+      "max_accepted": 9279,
+      "max_rejected": 9279
+    },
+    "cost": {
+      "history_through_cycle_6": {
+        "rows": 27,
+        "accepted": 7,
+        "rejected": 20,
+        "preprocessing_sec": 516.046,
+        "solver_sec": 20619.577,
+        "postprocess_sec": 1641.871,
+        "total_cycle_sec": 22777.673,
+        "rejected_total_cycle_sec": 17611.612,
+        "rejected_solver_sec": 15957.435
+      },
+      "continuation_after_cycle_6": {
+        "rows": 37,
+        "accepted": 5,
+        "rejected": 32,
+        "preprocessing_sec": 312.322,
+        "solver_sec": 12929.103,
+        "postprocess_sec": 1616.959,
+        "total_cycle_sec": 14858.533,
+        "rejected_total_cycle_sec": 13165.473,
+        "rejected_solver_sec": 11450.635
+      },
+      "recorded_totals": {
+        "accepted_cycle_attempts_count": 11,
+        "accepted_preprocessing_sec": 157.499,
+        "accepted_solve_sec": 5365.77,
+        "attempt_rows": 64,
+        "coarse_donor_preprocessing_sec": 0.212,
+        "coarse_donor_solve_sec": 774.84,
+        "interrupted_preprocessing_sec": 0.0,
+        "interrupted_solve_sec": 0.0,
+        "preprocessing_share_pct": 2.2,
+        "rejected_attempts_count": 52,
+        "rejected_preprocessing_sec": 670.658,
+        "rejected_share_pct": 81.78,
+        "rejected_solve_sec": 27408.069,
+        "solve_share_pct": 89.14,
+        "total_cutbacks": 0,
+        "total_cycle_sec": 37636.206,
+        "total_increments": 7980,
+        "total_iterations": 39087,
+        "total_postprocess_sec": 3258.83,
+        "total_preprocessing_sec": 828.369,
+        "total_rejected_cycle_sec": 30777.085,
+        "total_solve_sec": 33548.679
+      }
+    },
+    "rfu": {
+      "csv": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_V21DISC6L0_R3_FINAL_RF_u_FROM_ZERO_20261227.csv",
+      "rows": 1538,
+      "peak": [
+        0.0053856638,
+        0.56254579
+      ],
+      "terminal": [
+        0.006468268,
+        0.44027161
+      ]
+    },
+    "crack_path": {
+      "damaged_elems_d_ge_0p5": 579,
+      "components": 1,
+      "tip_max_x": [
+        0.612905,
+        0.557135,
+        0.5427
+      ],
+      "central_hole_arrival": true,
+      "central_hole_damaged_rim_nodes": 466,
+      "central_hole_min_rim_dist_mm": -0.0,
+      "tip_to_hole_rim_mm": -0.0,
+      "re_nucleation_point": null,
+      "right_edge_exit_y_mm": null,
+      "hole_untouched": true,
+      "path_summary": "Notch tip (0.5,0.5) -> crack tip near central-hole lower-left rim (0.6129,0.5571); hole arrival at lower-left rim; right-side re-nucleation/right-edge exit not yet achieved (right rim subthreshold d~0.197). Fixed 1431472: central-hole arrival (0.6116,0.5573), re-nucleation right rim (0.7500,0.6436), right-edge exit y~0.629-0.656."
+    },
+    "images": {
+      "mesh_only": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_cycle11_mesh_only.png",
+      "damage_only": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_cycle11_damage_only.png",
+      "overlay": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_RF_u_OVERLAY_20261227.png"
+    },
+    "corrected_submission": {
+      "pbs_job_id": "1431619.mmaster02",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R4",
+      "state": "R",
+      "resume_from_cycle": 11,
+      "retained_peak_rf2_kN": 0.52063799,
+      "hole_clearance_mm": 0.03,
+      "datacheck": "PASS_BOTH"
+    }
+  },
+  "case2_r4_fix": {
+    "root_cause": "Cycle12 stopped after max coverage halvings10 because next coarse central-hole-rim polygon node 3057 reached d=0.1500 at rim distance 0.0231 mm, just outside 0.02 mm clearance; ring vertices 3232/1009/1026/3058/3084 already transparently excluded at 0.02.",
+    "generic_fix": "Near-hole coverage exemption aligned to full coarse hole-boundary polygon ring via corridor hole_clearance_mm 0.03 mm; coverage guard transparently records excluded rim nodes/max d; gate thresholds h<=l0/2, damage>=0.15, coarse-ahead4*l0, enlargements3, coverage halvings10, hold5%, healing0, 5% severance unchanged.",
+    "offline_evidence": "c12 snapshot: outside174; node3057 rimdist0.0231; clearance0.03 covers ring while off-hole damage remains gated.",
+    "submission": {
+      "schema": "C2_GUARDFIX_R4_SUBMISSION_V1",
+      "date": "2026-12-27",
+      "pbs_job_id": "1431619.mmaster02",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R4",
+      "queue": "longq",
+      "job_state_at_check": "R",
+      "active_jobs_before_submit": 2,
+      "duplicate_check": "1431580 R,1431590 R only; 1431591 F Exit0",
+      "datacheck": "PASS_BOTH",
+      "resume_from_cycle": 11,
+      "retained_peak_rf2_kN": 0.52063799,
+      "severance_threshold_kN": 0.0260319,
+      "root_cause_fix": "c12 halving-cap stop on next coarse hole-rim node 3057 d=0.1500 at rim distance 0.0231 mm just outside 0.02mm hole clearance; hole_clearance 0.03mm aligns full coarse polygon rim exempt zone; thresholds unchanged; generic documented snap enabled.",
+      "offline_evidence": "c12 snapshot shows node3232/1009/1026/3058/3084 excluded at clearance0.02 and node3057 at rim0.0231; 0.03 covers ring; coverage elsewhere still gated.",
+      "walltime_limit_h": 168,
+      "memory_gb": 64,
+      "preflight_proof_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v21disc6l0_guardfix_r4_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261227_C2_R4.json",
+      "preflight_proof_sha256": "D30DC07FD711A060AABE690E574096611F93EAAD4CDAAC4FFBCFB4F65974C035",
+      "untouched_jobs": [
+        "1431580.mmaster02",
+        "1431590.mmaster02"
+      ],
+      "submitted_exactly_one": true
+    }
+  },
+  "overlay_policy": {
+    "curves": [
+      "clean fixed mesh 1431472 (peak 0.54471624 kN, complete fracture)",
+      "previous thesis disc incremental (peak 0.54208164 kN)",
+      "improved Case2 R3 1431591 (solver peak 0.56254579 kN, stop 0.44027161 kN)"
+    ],
+    "coarse_V21_0p64017208_excluded": true,
+    "clean_reference_curve": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/evidence/clean_fixed_1431472_rf_u.csv"
+  },
+  "queue_state": {
+    "running": [
+      "1431580",
+      "1431590",
+      "1431619"
+    ],
+    "queued": [],
+    "priority": [
+      "Case3",
+      "Case1",
+      "Case2",
+      "Case4"
+    ],
+    "running_untouched": [
+      "1431580",
+      "1431590"
+    ]
+  },
+  "automation": {
+    "auto_harvest_watcher_pid": 29084,
+    "watched_jobs": [
+      "1431580.mmaster02",
+      "1431590.mmaster02",
+      "1431619.mmaster02"
+    ]
+  },
+  "artifact_links": {
+    "harvest_json": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_HARVEST_20261227.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a4c945bee9e61ef9dc4742df725212b671c01213/results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_HARVEST_20261227.json"
+    },
+    "rfu_csv": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_V21DISC6L0_R3_FINAL_RF_u_FROM_ZERO_20261227.csv",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a4c945bee9e61ef9dc4742df725212b671c01213/results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_V21DISC6L0_R3_FINAL_RF_u_FROM_ZERO_20261227.csv"
+    },
+    "overlay_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_RF_u_OVERLAY_20261227.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a4c945bee9e61ef9dc4742df725212b671c01213/results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_RF_u_OVERLAY_20261227.png"
+    },
+    "mesh_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_cycle11_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a4c945bee9e61ef9dc4742df725212b671c01213/results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_cycle11_mesh_only.png"
+    },
+    "damage_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_cycle11_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a4c945bee9e61ef9dc4742df725212b671c01213/results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_cycle11_damage_only.png"
+    },
+    "clean_fixed_1431472_csv": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/evidence/clean_fixed_1431472_rf_u.csv",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a4c945bee9e61ef9dc4742df725212b671c01213/results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/evidence/clean_fixed_1431472_rf_u.csv"
+    },
+    "r4_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v29.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a4c945bee9e61ef9dc4742df725212b671c01213/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v29.json"
+    },
+    "r4_build": {
+      "path": "results/validation/adaptive_increment_controller_v1/C2_V21DISC6L0_GUARDFIX_R4_PACKAGE_BUILD_20261227.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a4c945bee9e61ef9dc4742df725212b671c01213/results/validation/adaptive_increment_controller_v1/C2_V21DISC6L0_GUARDFIX_R4_PACKAGE_BUILD_20261227.json"
+    },
+    "r4_receipt": {
+      "path": "project_coordination/C2_1431619_GUARDFIX_R4_SUBMISSION_20261227.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a4c945bee9e61ef9dc4742df725212b671c01213/project_coordination/C2_1431619_GUARDFIX_R4_SUBMISSION_20261227.json"
+    }
+  },
+  "image_manifest": [
+    {
+      "case_id": "case2_r3_1431591",
+      "kind": "rf_u_overlay_only_clean_fixed_prior_thesis_R3",
+      "path": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_RF_u_OVERLAY_20261227.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a4c945bee9e61ef9dc4742df725212b671c01213/results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_RF_u_OVERLAY_20261227.png"
+    },
+    {
+      "case_id": "case2_r3_1431591",
+      "kind": "final_cycle11_mesh_only",
+      "path": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_cycle11_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a4c945bee9e61ef9dc4742df725212b671c01213/results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_cycle11_mesh_only.png"
+    },
+    {
+      "case_id": "case2_r3_1431591",
+      "kind": "final_cycle11_damage_only_inferno_d_0_1",
+      "path": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_cycle11_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a4c945bee9e61ef9dc4742df725212b671c01213/results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/C2_R3_FINAL_cycle11_damage_only.png"
+    }
+  ],
+  "requested_supervisor_response": {
+    "instructions": "Return exactly ONE json-fenced JSON object with protocol=CHATGPT_SUPERVISOR_V1 matching correlation_id/task_id/goal_id, canonical_rules_sha256, decision, action, master_goal_status=OPEN, next_instruction_to_antigravity and next_operation research_contract. Review Case2 R3 harvest/3-curve overlay and generic hole-clearance 0.03mm R4 1431619; confirm running 1431580/1431590 untouched."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_harvest_and_continuation_submission",
+    "numerical_uncertainty": "Case2 R3 not severed (c11 0.44027161 kN=84.5639% gate peak; solver peak 0.56254579 +3.273% clean fixed). R4 1431619 running with hole clearance0.03; live severance unproven. Cases3 R4/4 R3 running untouched.",
+    "expected_numerical_result": "Case2 R4 passes c12 beyond former coverage stop and propagates from central-hole arrival at c11 to right-rim re-nucleation and right-edge exit with RF2<=0.0260319 kN.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
