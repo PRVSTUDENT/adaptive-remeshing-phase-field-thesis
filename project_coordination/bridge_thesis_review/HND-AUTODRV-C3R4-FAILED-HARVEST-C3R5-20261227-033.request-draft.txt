@@ -1,0 +1,419 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C3R4-FAILED-HARVEST-C3R5-20261227-033]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C3R4-FAILED-HARVEST-C3R5-20261227-033",
+  "task_id": "AUTODRV_C3R4_FAILED_HARVEST_C3R5_20261227_033",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Case3 R4 1431590 Exit1 c13 attempt3 receiver DONOR_H_GUARD_UNSATISFIED cap8; last accepted c12 RF2 1.89049 kN=39.7531% peak; R5 receiver level headroom 8 fix submitted 1431621 R; Case2 R4 1431619 and Case4 R3 1431580 untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "f31704e821ce18d26e6484f115669aaa2d16d2e1",
+  "model_used": "Command Code coordinator (Case3 R4 exact crash traceback diagnosis, complete RF-u from origin, fixed/previous overlay, final images, crack path, cost/guard/snap/healing/element audit, generic receiver allowed_max_level/max_refinement_iterations 6->8 R5 config/package/preflight/submission 1431621 R, watcher PID 37632; no changes to running 1431619/1431580).",
+  "pbs_ids_immediate": {
+    "1431590.mmaster02": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R4",
+      "queue": "longq",
+      "state": "F",
+      "exit_status": 1,
+      "walltime": "05:44:59",
+      "failure_stage": "cycle13_att03_h0_r4 prepare_cycle_attempt -> build_red_green_receiver (enlarge level2) before solve",
+      "root_cause": "DONOR_H_GUARD_UNSATISFIED h_max=0.145878766 > allowed0.1425 iterations_used8 cap8 post_repair_passes0; late T3 eid48129 at (35.642,63.412) needs next level",
+      "last_accepted_cycle": 12,
+      "final_u2_mm": 0.10575595,
+      "final_rf2_kN": 1.89049,
+      "terminal_pct_gate_peak": 39.7531,
+      "severed": false
+    },
+    "1431621.mmaster02": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R5",
+      "queue": "longq",
+      "state": "R",
+      "resume_from_cycle": 12,
+      "retained_peak_rf2_kN": 4.7555836,
+      "severance_threshold_kN": 0.23777918,
+      "receiver_allowed_max_level": 8,
+      "receiver_max_refinement_iterations": 8,
+      "datacheck": "PASS_BOTH",
+      "submitted_exactly_one": true
+    },
+    "1431619.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "role": "Case2 R4 unchanged"
+    },
+    "1431580.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "role": "Case4 R3 unchanged"
+    }
+  },
+  "case3_r4_failed_harvest": {
+    "schema": "C3_R4_1431590_FAILED_HARVEST_V1",
+    "date": "2026-12-27",
+    "case_id": "case3",
+    "pbs": {
+      "job_id": "1431590.mmaster02",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R4",
+      "queue": "longq",
+      "state": "F",
+      "exit_status": 1,
+      "walltime": "05:44:59",
+      "walltime_sec": 20699,
+      "cput": "05:41:43",
+      "cput_sec": 20503,
+      "exec_host": "mnode005/1"
+    },
+    "failure": {
+      "stage": "cycle 13 attempt 3 (cycle13_att03_h0_r4) prepare_cycle_attempt -> build_red_green_receiver; coverage_enlarge_level2, before Abaqus solve",
+      "root_cause": "DONOR_H_GUARD_UNSATISFIED receiver band h_max=0.145878766 > allowed 0.1425 after iterations_used=8 cap=8 post_repair_passes=0 required=4; late red-green-created T3 eid48129 at (35.642,63.412) needed one more refinement iteration; cap exhausted.",
+      "exception": "RuntimeError: DONOR_H_GUARD_UNSATISFIED: receiver band h_max=0.14587876632674496 > allowed 0.1425 (iterations_used=8, required=4, cap=8, post_repair_passes=0)",
+      "checkpoint_valid": true,
+      "checkpoint_last_accepted_cycle": 12
+    },
+    "last_accepted": {
+      "cycle": 12,
+      "attempt_id": "cycle12_att05_h1_r4",
+      "status": "ACCEPTED_DOCUMENTED_SNAP",
+      "u2_mm": 0.10575595,
+      "rf2_kN": 1.89049,
+      "pct_peak": 39.7531
+    },
+    "peak": {
+      "solver_increment_rf2_kN": 4.8718279,
+      "solver_u2_mm": 0.067725638,
+      "gate_endpoint_peak_rf2_kN": 4.7555836,
+      "fixed_peak_rf2_kN": 4.820729,
+      "fixed_peak_u2_mm": 0.07055151,
+      "delta_solver_vs_fixed_kN": 0.05109890000000039,
+      "delta_solver_vs_fixed_pct": 1.0599828366207764,
+      "delta_endpoint_vs_fixed_kN": -0.06514540000000046,
+      "previous_thesis_peak_rf2_kN": 4.0531747
+    },
+    "final": {
+      "u2_mm": 0.10575595,
+      "rf2_kN": 1.89049,
+      "pct_of_gate_peak": 39.75305996092678,
+      "pct_of_solver_peak": 38.80453166254087,
+      "severance_threshold_kN": 0.23777918,
+      "severed": false
+    },
+    "guard": {
+      "continuation_rejected_attempts": 6,
+      "history_rejected_attempts": 36,
+      "total_rejected": 42,
+      "coverage_enlarge_events": 5,
+      "coverage_enlarge_levels_resulting": [
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "coverage_halve_events": 0,
+      "gate_breach_halves": 1,
+      "c13_crash_attempt": "cycle13_att03_h0_r4",
+      "snap_events": [
+        {
+          "cycle": 6,
+          "attempt_id": "cycle06_att04_h3_r2",
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "documented_snap": true,
+          "hold_end_jump_pct_exact": -5.155123080934465
+        },
+        {
+          "cycle": 7,
+          "attempt_id": "cycle07_att05_h1_r3",
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "documented_snap": true,
+          "hold_end_jump_pct_exact": -5.9281117220542745
+        },
+        {
+          "cycle": 8,
+          "attempt_id": "cycle08_att05_h1_r3",
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "documented_snap": true,
+          "hold_end_jump_pct_exact": -7.566972882811662
+        },
+        {
+          "cycle": 9,
+          "attempt_id": "cycle09_att05_h1_r3",
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "documented_snap": true,
+          "hold_end_jump_pct_exact": -8.429322120939897
+        },
+        {
+          "cycle": 10,
+          "attempt_id": "cycle10_att05_h1_r3",
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "documented_snap": true,
+          "hold_end_jump_pct_exact": -8.685352392921597
+        },
+        {
+          "cycle": 11,
+          "attempt_id": "cycle11_att06_h2_r3",
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "documented_snap": true,
+          "hold_end_jump_pct_exact": -8.529824353756343
+        },
+        {
+          "cycle": 12,
+          "attempt_id": "cycle12_att05_h1_r4",
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "documented_snap": true,
+          "hold_end_jump_pct_exact": -7.422344141697668
+        }
+      ]
+    },
+    "healing": {
+      "all_rows_d_max": 0,
+      "all_rows_h_max": 0
+    },
+    "elements": {
+      "donor": 6954,
+      "final_accepted": 47248,
+      "final_q4": 25277,
+      "final_t3": 21971,
+      "final_nodes": 36492,
+      "max_accepted": 47248,
+      "max_rejected": 47612
+    },
+    "cost": {
+      "history_through_cycle_11": {
+        "rows": 48,
+        "accepted": 12,
+        "rejected": 36,
+        "preprocessing_sec": 16740.067,
+        "solver_sec": 30338.642,
+        "postprocess_sec": 1445.215,
+        "total_cycle_sec": 48524.404,
+        "rejected_total_cycle_sec": 38614.919,
+        "rejected_solver_sec": 24508.953
+      },
+      "continuation_after_cycle_11": {
+        "rows": 7,
+        "accepted": 1,
+        "rejected": 6,
+        "preprocessing_sec": 5685.794,
+        "solver_sec": 12805.685,
+        "postprocess_sec": 566.137,
+        "total_cycle_sec": 19057.762,
+        "rejected_total_cycle_sec": 16598.721,
+        "rejected_solver_sec": 11421.791
+      },
+      "recorded_totals": {
+        "accepted_cycle_attempts_count": 12,
+        "accepted_preprocessing_sec": 1005.442,
+        "accepted_solve_sec": 912.466,
+        "attempt_rows": 55,
+        "coarse_donor_preprocessing_sec": 0.156,
+        "coarse_donor_solve_sec": 1132.639,
+        "interrupted_preprocessing_sec": 0.0,
+        "interrupted_solve_sec": 0.0,
+        "preprocessing_share_pct": 33.18,
+        "rejected_attempts_count": 42,
+        "rejected_preprocessing_sec": 21420.264,
+        "rejected_share_pct": 95.32,
+        "rejected_solve_sec": 41099.223,
+        "solve_share_pct": 63.84,
+        "total_cutbacks": 0,
+        "total_cycle_sec": 67582.165,
+        "total_increments": 2571,
+        "total_iterations": 22656,
+        "total_postprocess_sec": 2011.352,
+        "total_preprocessing_sec": 22425.862,
+        "total_rejected_cycle_sec": 64420.204,
+        "total_solve_sec": 43144.327
+      }
+    },
+    "rfu": {
+      "csv": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_PEAKB_R4_FINAL_RF_u_FROM_ZERO_20261227.csv",
+      "rows": 720,
+      "peak": [
+        0.067725638,
+        4.8718279
+      ],
+      "terminal": [
+        0.10575595,
+        1.89049
+      ]
+    },
+    "crack_path": {
+      "damaged_elems_d_ge_0p5": 4992,
+      "components": 1,
+      "tip_max_x": [
+        33.073327,
+        65.176701,
+        0.513
+      ],
+      "hole_stats": {
+        "central": {
+          "damaged_nodes_within_1p5mm_rim": 0,
+          "min_rim_dist_mm": null,
+          "tip_to_rim_mm": 4.585
+        },
+        "upper": {
+          "damaged_nodes_within_1p5mm_rim": 0,
+          "min_rim_dist_mm": null,
+          "tip_to_rim_mm": 32.196
+        },
+        "lower": {
+          "damaged_nodes_within_1p5mm_rim": 0,
+          "min_rim_dist_mm": null,
+          "tip_to_rim_mm": 42.03
+        }
+      },
+      "central_hole_arrival": false,
+      "re_nucleation": null,
+      "right_edge_exit_y": null,
+      "lower_small_hole_damage": {
+        "damaged_nodes_within_1p5mm_rim": 0,
+        "min_rim_dist_mm": null,
+        "tip_to_rim_mm": 42.03
+      },
+      "upper_small_hole_damage": {
+        "damaged_nodes_within_1p5mm_rim": 0,
+        "min_rim_dist_mm": null,
+        "tip_to_rim_mm": 32.196
+      },
+      "path_summary": "Notch tip (10,70) -> final accepted c12 crack tip [33.073327, 65.176701, 0.513]; central hole NOT yet reached (0 d>=0.5 rim nodes; tip rim distance 4.585 mm); no re-nucleation/right exit; lower/upper small holes 0 rim nodes."
+    },
+    "images": {
+      "mesh_only": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_cycle12_mesh_only.png",
+      "damage_only": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_cycle12_damage_only.png",
+      "overlay": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_RF_u_OVERLAY_20261227.png"
+    },
+    "corrected_submission": {
+      "pbs_job_id": "1431621.mmaster02",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R5",
+      "state": "R",
+      "resume_from_cycle": 12,
+      "retained_peak_rf2_kN": 4.7555836,
+      "receiver_allowed_max_level": 8,
+      "receiver_max_refinement_iterations": 8,
+      "datacheck": "PASS_BOTH"
+    }
+  },
+  "case3_r5_fix": {
+    "root_cause": "receiver red-green iteration cap exhausted at enlarge level2 before late-created T3 could be refined; h excess 2.37% with required4; post_repair_passes zero because no iterations remained.",
+    "generic_fix": "raise receiver allowed_max_level and max_refinement_iterations 6->8 (coverage enlarge level2 cap=10) for late-T3 headroom; strict h<=l0/2 gate unchanged; hole-clearance coverage domain alignment and invariant documented snap preserved.",
+    "offline_check": "traceback worst eid48129 h0.145879 allowed0.1425 cap8; one additional 1.25x red-green refinement level expected below allowed; config schema validated and datacheck PASS_BOTH.",
+    "submission": {
+      "schema": "C3_PEAKB_R5_SUBMISSION_V1",
+      "date": "2026-12-27",
+      "pbs_job_id": "1431621.mmaster02",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R5",
+      "queue": "longq",
+      "job_state_at_check": "R",
+      "active_jobs_before_submit": 2,
+      "duplicate_check": "1431580 R,1431619 R only; 1431590 F Exit1",
+      "datacheck": "PASS_BOTH",
+      "resume_from_cycle": 12,
+      "retained_peak_rf2_kN": 4.7555836,
+      "severance_threshold_kN": 0.23777918,
+      "root_cause_fix": "c13 receiver build at enlarge level2 exhausted cap8 red-green iterations on late T3 h=0.145879 > allowed0.1425 with zero post-repair passes; raise allowed_max_level/max_refinement_iterations 6->8 (cap10 at lvl2) for late-T3 headroom; h<=l0/2 gate unchanged; hole-clearance alignment and invariant documented snap retained.",
+      "offline_check": "cap/level diagnosis from R4 log worst eid48129 h0.145879 allowed0.1425 iterations8 cap8; one further 1.25x level reduces below allowed",
+      "walltime_limit_h": 168,
+      "memory_gb": 64,
+      "preflight_proof_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r5_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261227_C3_R5.json",
+      "preflight_proof_sha256": "6E5C7191226AE6429E68F75B1B0FA23D2A537B26A9A315DBB61227A22B9CECF8",
+      "untouched_jobs": [
+        "1431580.mmaster02",
+        "1431619.mmaster02"
+      ],
+      "submitted_exactly_one": true
+    }
+  },
+  "queue_state": {
+    "running": [
+      "1431580",
+      "1431619",
+      "1431621"
+    ],
+    "queued": [],
+    "priority": [
+      "Case3",
+      "Case1",
+      "Case2",
+      "Case4"
+    ],
+    "running_untouched": [
+      "1431580",
+      "1431619"
+    ]
+  },
+  "automation": {
+    "auto_harvest_watcher_pid": 37632,
+    "watched_jobs": [
+      "1431580.mmaster02",
+      "1431619.mmaster02",
+      "1431621.mmaster02"
+    ]
+  },
+  "artifact_links": {
+    "harvest_json": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FAILED_HARVEST_20261227.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f31704e821ce18d26e6484f115669aaa2d16d2e1/results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FAILED_HARVEST_20261227.json"
+    },
+    "rfu_csv": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_PEAKB_R4_FINAL_RF_u_FROM_ZERO_20261227.csv",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f31704e821ce18d26e6484f115669aaa2d16d2e1/results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_PEAKB_R4_FINAL_RF_u_FROM_ZERO_20261227.csv"
+    },
+    "overlay_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_RF_u_OVERLAY_20261227.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f31704e821ce18d26e6484f115669aaa2d16d2e1/results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_RF_u_OVERLAY_20261227.png"
+    },
+    "mesh_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_cycle12_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f31704e821ce18d26e6484f115669aaa2d16d2e1/results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_cycle12_mesh_only.png"
+    },
+    "damage_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_cycle12_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f31704e821ce18d26e6484f115669aaa2d16d2e1/results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_cycle12_damage_only.png"
+    },
+    "r5_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v20.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f31704e821ce18d26e6484f115669aaa2d16d2e1/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v20.json"
+    },
+    "r5_build": {
+      "path": "results/validation/adaptive_increment_controller_v1/C3_PEAKB_R5_PACKAGE_BUILD_20261227.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f31704e821ce18d26e6484f115669aaa2d16d2e1/results/validation/adaptive_increment_controller_v1/C3_PEAKB_R5_PACKAGE_BUILD_20261227.json"
+    },
+    "r5_receipt": {
+      "path": "project_coordination/C3_1431621_PEAKB_R5_SUBMISSION_20261227.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f31704e821ce18d26e6484f115669aaa2d16d2e1/project_coordination/C3_1431621_PEAKB_R5_SUBMISSION_20261227.json"
+    }
+  },
+  "image_manifest": [
+    {
+      "case_id": "case3_r4_1431590",
+      "kind": "rf_u_overlay_fixed_thesis_adaptive",
+      "path": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_RF_u_OVERLAY_20261227.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f31704e821ce18d26e6484f115669aaa2d16d2e1/results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_RF_u_OVERLAY_20261227.png"
+    },
+    {
+      "case_id": "case3_r4_1431590",
+      "kind": "final_cycle12_mesh_only",
+      "path": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_cycle12_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f31704e821ce18d26e6484f115669aaa2d16d2e1/results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_cycle12_mesh_only.png"
+    },
+    {
+      "case_id": "case3_r4_1431590",
+      "kind": "final_cycle12_damage_only_inferno_d_0_1",
+      "path": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_cycle12_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f31704e821ce18d26e6484f115669aaa2d16d2e1/results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_cycle12_damage_only.png"
+    }
+  ],
+  "requested_supervisor_response": {
+    "instructions": "Return exactly ONE json-fenced JSON object with protocol=CHATGPT_SUPERVISOR_V1 matching correlation_id/task_id/goal_id, canonical_rules_sha256, decision, action, master_goal_status=OPEN, next_instruction_to_antigravity and next_operation research_contract. Review failed Case3 R4 harvest and receiver cap-headroom R5 1431621; confirm running Case2 R4 1431619 and Case4 R3 1431580 untouched."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_failed_harvest_and_continuation",
+    "numerical_uncertainty": "Case3 R4 last accepted c12 1.89049 kN=39.7531% gate peak, not severed; failed Exit1 at c13 receiver cap8. R5 1431621 running with level headroom 8; live progression/severance unproven. Case2 R4 and Case4 R3 running untouched.",
+    "expected_numerical_result": "Case3 R5 passes c13 receiver h<=l0/2 with cap10 headroom and progresses from c12 toward central-hole arrival, re-nucleation, right-edge exit and RF2<=0.23777918 kN.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
