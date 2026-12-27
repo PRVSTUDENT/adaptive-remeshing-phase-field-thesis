@@ -1,0 +1,31 @@
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-CONSOLIDATED-GUARD-RECEIVER-V1-20261227-039",
+  "task_id": "AUTODRV_CONSOLIDATED_FRAMEWORK_V1_20261227_039",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "review_summary": "Consolidated guard/receiver framework v1 correctly aligns coverage and receiver damage thresholds at d>=0.15, evaluation/refinement domains, full-plate corridor, boundary exemption recording, receiver headroom and checkpoint inheritance. Twenty-five regression tests pass on saved failure snapshots and four configs.",
+  "findings": [
+    "Every guard-rejected node should now be refinable unless explicitly exempted and recorded.",
+    "Missing or mismatched resume checkpoint fails loudly instead of silently restarting.",
+    "Running jobs were not disturbed."
+  ],
+  "gaps": [
+    "Offline consistency does not yet prove complete fracture under frozen version.",
+    "Current running jobs use earlier packages, so future continuations must use consolidated configs."
+  ],
+  "master_goal_status": "OPEN",
+  "next_instruction_to_antigravity": "Freeze CONSOLIDATED_GUARD_RECEIVER_V1. Do not make patch-by-patch changes. Monitor Case 3 R7 1431692, Case 2 R6 1431693 and Case 4 R4 1431676 using free-model qstat watching. For any future continuation use only corresponding consolidated config, verify checkpoint assertion log, and report config hash. If a new stop occurs, add its snapshot as regression test before any framework change and publish diagnosis through PAD. Auto-harvest terminations in priority Case 3, Case 1, Case 2, Case 4 with peak, terminal percentage, severance, crack path, snaps, healing, guard events, elements, cost, RF-u overlay, separate mesh/damage images, PBS IDs and model_used including free models.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_failure_fix_and_continuation",
+    "numerical_uncertainty": "Complete fracture under consolidated frozen framework remains unproven in live runs.",
+    "expected_numerical_result": "Future continuations pass guard domains without manual patching and progress to RF2<=5% peak for Cases 2, 3 and 4.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
