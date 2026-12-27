@@ -1,0 +1,205 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C2R4-HARVEST-C2R5-20261227-036]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C2R4-HARVEST-C2R5-20261227-036",
+  "task_id": "AUTODRV_C2R4_HARVEST_R5_20261227_036",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Case2 R4 1431619 F Exit0 but NOT severed (c16, 90.8182% peak): R4 STOPPED_ITERATION_CAP at c17 repeating coverage halvings on outer corner node74 (1,1) d=0.1508; generic low-d outer-boundary exemption already tested applied in case2_v30; Case2 R5 1431691 R submitted from accepted c16; Case3 R6 1431623 R and Case4 R4 1431676 R untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "4a133bee00b20f095e48316a2558c1d8eb0b6175",
+  "model_used": "Command Code coordinator (DeepSeek session: Case2 R4 harvest/root-cause, generic low-d outer-boundary coverage-domain exemption reused from Case4 R4 in case2_v30, offline Case2 c17 test pass, preflight PASS_BOTH, Case2 R5 submission 1431691 R, PAD HND036). Free watcher subagent model stealth/glyph-cluster:free previously used read-only qstat watching; local Python auto-harvest watcher (previous PID 23512, may be auto-harvesting 1431619).",
+  "pbs_ids_immediate": {
+    "1431619.mmaster02": {
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R4",
+      "queue": "longq",
+      "state": "F",
+      "exit_status": 0,
+      "walltime": "09:23:35",
+      "reported_elapsed_sec": 33813,
+      "cput": "09:06:26",
+      "mem_kb": 59480304,
+      "exec_host": "mnode022/1",
+      "status": "STOPPED_ITERATION_CAP",
+      "termination_reason": "ITERATION_CAP_REACHED_DETERMINISTIC_STOP",
+      "severed": false
+    },
+    "1431691.mmaster02": {
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R5",
+      "queue": "longq",
+      "state": "R",
+      "resume_from_cycle": 16,
+      "retained_peak_rf2_kN": 0.52063799,
+      "severance_threshold_kN": 0.0260319,
+      "exclude_plate_boundary_low_damage": true,
+      "plate_boundary_exclude_max_d": 0.3,
+      "hole_clearance_mm": 0.03,
+      "datacheck": "PASS_BOTH",
+      "walltime_hours": 168,
+      "memory_gb": 64,
+      "submitted_exactly_one": true,
+      "preflight_proof": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v21disc6l0_guardfix_r5_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261227_C2_R5.json"
+    },
+    "1431623.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "elapsed": "08:13",
+      "role": "Case3 R6 untouched"
+    },
+    "1431676.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "elapsed": "03:27",
+      "role": "Case4 R4 untouched"
+    }
+  },
+  "harvest_1431619": {
+    "last_accepted_cycle": 16,
+    "last_accepted_attempt": "cycle16_att13_h9_r3",
+    "peak": {
+      "solver_increment_rf2_kN": 0.56254579,
+      "solver_u2_mm": 0.0053856638,
+      "retained_gate_peak_rf2_kN": 0.52063799,
+      "retained_peak_u2_mm": 0.00486514,
+      "clean_fixed_1431472_peak_rf2_kN": 0.54471624,
+      "delta_solver_vs_fixed_kN": 0.01782955,
+      "delta_solver_vs_fixed_pct": 3.27318,
+      "delta_gate_vs_fixed_kN": -0.02407825,
+      "previous_thesis_disc_peak_rf2_kN": 0.54208164
+    },
+    "final_u2_mm": 0.0070788149,
+    "final_rf2_kN": 0.47283421,
+    "terminal_rf2_pct_of_gate_peak": 90.8182,
+    "terminal_rf2_pct_of_solver_peak": 84.055,
+    "severance_threshold_kN": 0.0260319,
+    "severed": false,
+    "complete_fracture_reached": false,
+    "documented_snaps": "none (0; snap_events=[])",
+    "healing": {
+      "d_healing_max": 0,
+      "h_healing_max": 0
+    },
+    "guard": {
+      "total_rejected": 84,
+      "all_status": "REJECTED_COVERAGE_GUARD",
+      "coverage_enlarge_events": 16,
+      "coverage_halve_events": 68,
+      "gate_breach_halves": 0,
+      "cycle17_stop_detail": "ITERATION_CAP_REACHED at cycle17_att09_h5_r3; repeated enlargement/retry c15-c17 and halving on invariant outer plate corner node74 (1.0,1.0), max outside-refined d=0.1500-0.1629, far from active crack tip (~0.6129,0.5571)"
+    },
+    "elements": {
+      "donor": 6371,
+      "final_accepted": 10078,
+      "final_q4": 5786,
+      "final_t3": 4292,
+      "final_nodes": 8206,
+      "max_accepted": 10078,
+      "max_rejected": 10078
+    },
+    "cost_including_rejected": {
+      "total_cycle_sec": 67484.531,
+      "total_solve_sec": 60906.642,
+      "total_preprocessing_sec": 1394.976,
+      "total_postprocess_sec": 5182.392,
+      "rejected_total_cycle_sec": 58351.644,
+      "rejected_solver_sec": 52762.211,
+      "rejected_share_pct_cycle": 86.47,
+      "history_vs_continuation": "R4 resumed from accepted c11; 16 accepted cycles total, 84 rejected attempts; total includes all donor+accepted+rejected work in 33813s PBS run"
+    },
+    "crack_path": {
+      "notch_tip_mm": [
+        0.5,
+        0.5
+      ],
+      "tip_max_x_d_ge_0p5_mm": [
+        0.612905,
+        0.557135,
+        0.5427
+      ],
+      "central_hole_center_radius_mm": [
+        0.65,
+        0.65,
+        0.1
+      ],
+      "central_hole_arrival": true,
+      "tip_to_hole_rim_mm": -0.0,
+      "central_hole_damaged_nodes_total": 466,
+      "re_nucleation_point": null,
+      "right_edge_exit_y_mm": null,
+      "max_d_right_rim_x_gt_0p67": 0.0,
+      "path_summary": "Notch tip (0.5,0.5) -> crack tip (0.6129,0.5571) reached central-hole lower-left rim; hole arrival achieved. Right-side re-nucleation/right-edge exit NOT achieved (right-rim d not developed); crack arrested at/around central hole. Not severed at 90.8182% peak. Fixed 1431472 reaches hole at (0.6116,0.5573), re-nucleates right rim (0.7500,0.6436), exits right edge y~0.629-0.656."
+    },
+    "rfu_csv": "results/validation/adaptive_increment_controller_v1/c2_r4_1431619_harvest_20261227/C2_V21DISC6L0_R4_FINAL_RF_u_FROM_ZERO_20261227.csv",
+    "harvest_json": "results/validation/adaptive_increment_controller_v1/c2_r4_1431619_harvest_20261227/C2_R4_HARVEST_20261227.json"
+  },
+  "diagnosis_fix": {
+    "root_cause": "At cycles15-17 every advance attempt enlarged path-ahead then halved; c17 consumed the global 100-attempt cap (84 total rejected attempts) while single invariant outer plate corner node74 at (1.0,1.0) stayed d=0.1500-0.1629 outside refined, far from active crack band. R3/R4 hole-clearance 0.03mm remains adequate; node74 is outer boundary, not a hole rim.",
+    "generic_fix": "Reused already-implemented and Case4-tested generic low-damage outer plate-boundary coverage-domain exemption: exclude outer plate-boundary nodes with d < hotspot threshold 0.30 (configured plate_boundary_exclude_max_d=0.30), record excluded node ids/maxd transparently. Interior nodes, high-damage boundary/exit nodes, h<=l0/2, d>=0.15, coarse-ahead4*l0, enlargements3, halvings10, hold5%, healing0, snap/severance gates unchanged; hole_clearance NOT widened.",
+    "tests": "Case2 c17 h5 actual snapshot: enabled -> outside_refined=0, plate-boundary excluded=1 node74 maxd=0.1508, interior outcome not suppressed; disabled -> outside=1. Prior generic Case4 c10 test 2/2 passed."
+  },
+  "queue_state": {
+    "running": [
+      "1431623 Case3 R6 R",
+      "1431676 Case4 R4 R",
+      "1431691 Case2 R5 R"
+    ],
+    "queued": [],
+    "disturbed_jobs": [],
+    "duplicates_submitted": 0
+  },
+  "running_progress_and_runtime_estimate": {
+    "1431623_Case3_R6": {
+      "elapsed": "08:13",
+      "last_accepted_cycle": 16,
+      "last_state": "c17 attempt9 h8, repeated coverage halvings; target u2 0.15580478mm; peak 4.7555836kN; c16 u2 0.15575595mm; retained severity still pre-severance, threshold 0.23777918kN",
+      "estimate": "remaining ~6-12h to severance OR possible stop on c17 coverage; confidence LOW-MEDIUM due repeated halvings and unknown terminal drop rate"
+    },
+    "1431676_Case4_R4": {
+      "elapsed": "03:27",
+      "last_accepted_cycle": 4,
+      "last_state": "starting c5, u2 0.0059700653mm, tip (0.7694,0.5592); peak 0.71750227kN; R3 took 13:37 to c9/c10 stop at 38% peak; threshold 0.035875113kN",
+      "estimate": "remaining ~8-16h to severance OR possible guard stop; confidence MEDIUM based on R3 cycle durations and remaining c5-c9+ path"
+    },
+    "decision": "Both running jobs are realistically >4-5h from completion/severance; safe to shut down LOCAL PC now after Case2 continuation 1431691 R is queued/submitted. All three cluster jobs continue while PC is off; local harvesting/fixing unavailable until restart. Confidence MEDIUM-HIGH that neither finishes within 1-2h; LOW-MEDIUM on exact ranges."
+  },
+  "image_manifest": [
+    {
+      "case_id": "case2",
+      "kind": "rf_u_overlay",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/c2_r4_1431619_harvest_20261227/C2_R4_FINAL_RF_u_OVERLAY_20261227.png",
+      "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a133bee00b20f095e48316a2558c1d8eb0b6175/results/validation/adaptive_increment_controller_v1/c2_r4_1431619_harvest_20261227/C2_R4_FINAL_RF_u_OVERLAY_20261227.png",
+      "mesh_source_revision": "4a133bee00b20f095e48316a2558c1d8eb0b6175",
+      "pbs_job_id": "1431619.mmaster02"
+    },
+    {
+      "case_id": "case2",
+      "kind": "final_mesh_only_cycle16",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/c2_r4_1431619_harvest_20261227/C2_R4_FINAL_cycle16_mesh_only.png",
+      "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a133bee00b20f095e48316a2558c1d8eb0b6175/results/validation/adaptive_increment_controller_v1/c2_r4_1431619_harvest_20261227/C2_R4_FINAL_cycle16_mesh_only.png",
+      "mesh_source_revision": "4a133bee00b20f095e48316a2558c1d8eb0b6175",
+      "pbs_job_id": "1431619.mmaster02"
+    },
+    {
+      "case_id": "case2",
+      "kind": "final_damage_only_cycle16",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/c2_r4_1431619_harvest_20261227/C2_R4_FINAL_cycle16_damage_only.png",
+      "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a133bee00b20f095e48316a2558c1d8eb0b6175/results/validation/adaptive_increment_controller_v1/c2_r4_1431619_harvest_20261227/C2_R4_FINAL_cycle16_damage_only.png",
+      "mesh_source_revision": "4a133bee00b20f095e48316a2558c1d8eb0b6175",
+      "pbs_job_id": "1431619.mmaster02"
+    }
+  ],
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_failure_fix_and_continuation",
+    "numerical_uncertainty": "Case2 R4 F Exit0 stopped iteration cap100 at c17 on outer corner node74 d0.1508; final RF2 0.47283421kN=90.8182% peak not severed. Generic low-d outer-boundary exemption tested on actual c17 snapshot; R5 1431691 running from accepted c16; remaining cycles and severance unproven.",
+    "expected_numerical_result": "Case2 R5 progresses past c17 with outer-boundary low-damage node74 transparently excluded, reaches right-rim re-nucleation/right-edge exit and eventual RF2<=0.0260319kN complete fracture; interior/high-d gates unchanged.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "APPROVE or DIAGNOSE Case2 R5 generic outer-boundary low-damage coverage exemption and Case2 R4 classification/harvest; supervise 1431691 R, 1431623 R, 1431676 R; review shutdown risk/estimates. Case2 R4 remains NOT severed at 90.8182% retained peak; no duplicate submitted.",
+    "artifacts_note": "All harvest CSVs/images and R5 package committed at 4a133bee00b20f095e48316a2558c1d8eb0b6175; final Case2 R5 1431691 R and running Case3/Case4 untouched."
+  }
+}
