@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE3"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R6",
+  "campaign_id": "AUTODRV_V1_CASE3_V21DISC6L0_PEAKB_R6",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v21.json",
+  "config_u2_advance_mm": 0.0125,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r6_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R6_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "2a8b69d317b4aa4073c191c831f3a641bb96a46fa9c90e7ba9e4aebe6f81f262",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v21.json": "9b4785b8c5107abb758286c3b9dc4ae0ebd631a32a63ae0c1850e4f9c5cb67e9",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "5c0fcb1cee650057185c52772e581eb2031cb095a90dac5744237fd5f59b868d"
+  },
+  "files": {
+    "AUTODRV_C3_BUNDLE.tar.gz": "13118e6621465e284345d6bd3da0f24007c03a19768ea616f116e4c67b259f11",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R6.pbs": "a77b35fb3ec51d1049fd97c72ae42f544435a0998af4f1383eda719a0d99c831"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V21DISC6L0_PEAKB_FIX_LQ64_R6",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq/submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R6.pbs\"",
+      "command_sha256": "f30ce5b51c82414f9b4bf12130aa053c3f8ec7b16485eeaca913d1d2682486d6",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R6",
+      "input": "AUTODRV_C3_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R6.pbs",
+      "purpose": "Autonomous Method C case3 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V21DISC6L0_PEAKB_FIX_LQ64_R6",
+  "purpose": "Case3 R6 continuation from valid accepted c12 after R5 failed Exit1 on 1e-9mm u2-hold rounding guard; generic 1e-8mm tolerance added and tested; receiver level headroom 8 retained; h<=l0/2 gate unchanged; priority Case3 first; running Case2 R4 1431619 and Case4 R3 1431580 untouched.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R6",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

@@ -1523,6 +1523,12 @@ def coverage_guard_enlarged_cfg(cfg: Dict[str, Any], coverage_enlarge_level: int
     return eff, meta
 
 
+def u2_hold_not_below_accepted(u2_hold: float, accepted_donor_u2: float,
+                               *, tol_mm: float = 1.0e-8) -> bool:
+    """Compare reported hold vs accepted donor displacement with decimal-rounding tolerance."""
+    return float(u2_hold) >= float(accepted_donor_u2) - abs(float(tol_mm))
+
+
 def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                              cycle: int, coverage_enlarge_level: int = 0
                              ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
@@ -2638,10 +2644,12 @@ class AbaqusBackend:
 
         u2_hold = float(donor_st.u_ext_mm)
         accepted_donor_u2 = donor_summary.get("u2_mm")
-        if accepted_donor_u2 is not None and u2_hold < float(accepted_donor_u2) - 1e-12:
+        u2_hold_tol = float((cfg.get("cycle") or {}).get("u2_hold_compare_tol_mm", 1.0e-8))
+        if accepted_donor_u2 is not None and u2_hold_not_below_accepted(
+                u2_hold, float(accepted_donor_u2), tol_mm=u2_hold_tol) is False:
             raise RuntimeError(
                 f"ROLLBACK_U2_HOLD_BELOW_ACCEPTED_DONOR: hold={u2_hold} "
-                f"accepted_donor={float(accepted_donor_u2)}")
+                f"accepted_donor={float(accepted_donor_u2)} tol={u2_hold_tol}")
         u2_target = u2_hold + float(request["advance_mm"])
         if not (u2_target > u2_hold):
             raise ValueError(f"target u2 {u2_target} must exceed hold u2 {u2_hold}")
