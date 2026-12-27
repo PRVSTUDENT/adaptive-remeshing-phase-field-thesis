@@ -1,0 +1,187 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C2R5-HARVEST-C2R6-20261227-038]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C2R5-HARVEST-C2R6-20261227-038",
+  "task_id": "AUTODRV_C2R5_HARVEST_R6_20261227_038",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Case2 R5 1431691 F Exit0 but NOT severed (c2, 95.5762% peak): NEW EMPTY RUN_DIR caused unintended fresh restart instead of c16 resume; c3 stopped MAX_PATH_AHEAD_ENLARGEMENTS_3 on coarse elements at x~0.614-0.638 clipped by corridor_x_max0.635 + receiver level cap4; consolidated full-plate corridor + band_include_damage_threshold0.15 + receiver headroom8 + boundary exemption retained; Case2 R6 1431693 R submitted from R5 accepted c2 in same checkpoint dir; Case3 R7 1431692 R and Case4 R4 1431676 R untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "10e5ce5d4539a92447101bf00496befbf03d9c85",
+  "model_used": "Command Code coordinator (DeepSeek session: Case2 R5 harvest/root-cause, consolidated corridor/band/headroom fix in case2_v31, actual c2 receiver test pass, preflight PASS_BOTH, Case2 R6 submission 1431693 R, PAD HND038). Free watcher subagent model stealth/glyph-cluster:free was used earlier in campaign for read-only qstat watching; qstat checked directly this turn; no new free-subagent task this turn.",
+  "pbs_ids_immediate": {
+    "1431691.mmaster02": {
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R5",
+      "queue": "longq",
+      "state": "F",
+      "exit_status": 0,
+      "walltime": "01:59:51",
+      "reported_elapsed_sec": 7190,
+      "cput": "01:55:42",
+      "mem_kb": 16878176,
+      "exec_host": "mnode006/0",
+      "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+      "termination_reason": "COVERAGE_GUARD_MAX_ENLARGEMENTS_3_PRESERVE_FOR_REVIEW",
+      "severed": false
+    },
+    "1431693.mmaster02": {
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R6",
+      "queue": "longq",
+      "state": "R",
+      "resume_from_cycle": 2,
+      "same_remote_dir_as_R5": true,
+      "retained_peak_rf2_kN": 0.52064362,
+      "severance_threshold_kN": 0.026032181,
+      "band_include_damage_threshold": 0.15,
+      "corridor_full_plate": true,
+      "receiver_allowed_max_level": 8,
+      "exclude_plate_boundary_low_damage": true,
+      "hole_clearance_mm": 0.03,
+      "datacheck": "PASS_BOTH",
+      "walltime_hours": 168,
+      "memory_gb": 64,
+      "submitted_exactly_one": true,
+      "preflight_proof": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v21disc6l0_guardfix_r6_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261227_C2_R6.json"
+    },
+    "1431692.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "elapsed_at_check": "01:50",
+      "role": "Case3 R7 untouched"
+    },
+    "1431676.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "elapsed_at_check": "05:36",
+      "role": "Case4 R4 untouched"
+    }
+  },
+  "harvest_1431691": {
+    "last_accepted_cycle": 2,
+    "last_accepted_attempt": "cycle02_att03_h0",
+    "restart_detail": "R5 config specified resume_from_accepted_cycle=16 but R5 used a new empty remote run directory; no accepted checkpoint existed there, so driver restarted from coarse donor at cycle1. This is a run-directory inheritance workflow error, not loss of R4 evidence (R4 c16 snapshot/evidence preserved); R6 resumes from R5 accepted c2 in R5 same checkpoint directory.",
+    "peak": {
+      "solver_increment_rf2_kN": 0.56256801,
+      "solver_u2_mm": 0.0053856638,
+      "retained_gate_peak_rf2_kN": 0.52064362,
+      "retained_peak_u2_mm": 0.00486514,
+      "clean_fixed_1431472_peak_rf2_kN": 0.54471624,
+      "delta_solver_vs_fixed_kN": 0.01785177,
+      "delta_solver_vs_fixed_pct": 3.2773,
+      "previous_thesis_disc_peak_rf2_kN": 0.54208164
+    },
+    "final_u2_mm": 0.0054651429,
+    "final_rf2_kN": 0.49761119,
+    "terminal_rf2_pct_of_gate_peak": 95.5762,
+    "terminal_rf2_pct_of_solver_peak": 88.4533,
+    "severance_threshold_kN": 0.026032181,
+    "severed": false,
+    "complete_fracture_reached": false,
+    "crack_path": {
+      "tip_max_x_d_ge_0p5_mm": [
+        0.554744,
+        0.509515,
+        0.5293
+      ],
+      "damaged_elems_d_ge_0p5": 260,
+      "central_hole_center_radius_mm": [
+        0.65,
+        0.65,
+        0.1
+      ],
+      "central_hole_arrival": false,
+      "tip_to_hole_rim_mm": 0.069734,
+      "right_side_re_nucleation": false,
+      "max_d_right_side_of_hole_x_gt_0p67": 0.1454,
+      "right_edge_exit_y_mm": null,
+      "path_summary": "Only two fresh cycles: notch (0.5,0.5) -> tip (0.5547,0.5095), 0.0697mm short of central-hole rim; central-hole arrival NOT achieved, right-side re-nucleation NOT started (max d=0.1454 right of hole), no right-edge exit. Final NOT severed RF2 0.49761119kN=95.5762% peak. Fixed reference reaches hole, re-nucleates right rim (0.7500,0.6436), exits y~0.629-0.656."
+    },
+    "snaps": "none (0 snap_events)",
+    "healing": {
+      "d_healing_max": 0,
+      "h_healing_max": 0
+    },
+    "guard": {
+      "total_rejected": 6,
+      "all_status": "REJECTED_COVERAGE_GUARD",
+      "coverage_enlarge_events": 6,
+      "coverage_halve_events": 0,
+      "gate_breach_halves": 0,
+      "detail": "c2 attempts1-2 enlarge0/1, c3 attempts1-4 enlarge0-3 all rejected COVERAGE_COARSE_ELEMENT_AHEAD_4L0 7-9 elems maxh0.00721-0.00756 plus tip_within2l0 coarse boundary; max enlargements3 reached",
+      "cycle3_stop": "COVERAGE_GUARD_MAX_ENLARGEMENTS_3_PRESERVE_FOR_REVIEW"
+    },
+    "elements": {
+      "donor": 6371,
+      "final_accepted": 7553,
+      "final_q4": 5159,
+      "final_t3": 2394,
+      "final_nodes": 6629,
+      "max_accepted": 7553,
+      "max_rejected": 8599
+    },
+    "cost_including_rejected": {
+      "total_cycle_sec": 7184.918,
+      "total_solve_sec": 6563.939,
+      "total_rejected_cycle_sec": 5490.638,
+      "total_rejected_solver_sec": 5034.12,
+      "note": "includes donor + 2 accepted cycles + 6 rejected attempts in 7190s PBS run"
+    },
+    "rfu_csv": "results/validation/adaptive_increment_controller_v1/c2_r5_1431691_harvest_20261227/C2_V21DISC6L0_R5_FINAL_RF_u_FROM_ZERO_20261227.csv",
+    "harvest_json": "results/validation/adaptive_increment_controller_v1/c2_r5_1431691_harvest_20261227/C2_R5_HARVEST_20261227.json"
+  },
+  "diagnosis_fix": {
+    "root_cause": "Three compounded generic issues: (1) R5 new empty run directory lacked R4 c16 checkpoint, so it restarted fresh; (2) at fresh c3, coarse elements ahead of tip at x~0.614-0.638 have h~0.0072-0.0076 >0.5*l0 and sit against hard corridor_x_max_mm=0.635 clip, so increasing enlarge level could not refine them; (3) receiver allowed_max_level/max_iterations cap4 had no headroom for boundary-adjacent refinement. NOT an outer-boundary damage exemption case; bypass holes preserved.",
+    "consolidated_fixes": "case2_v31: full-plate causal corridor bounds x,y 0..1 so guard/refinement band is not clipped; coverage_guard.band_include_damage_threshold=0.15 (same generic alignment approved for Case3 R7); receiver allowed_max_level=8 and max_refinement_iterations=8 headroom; existing low-d outer-boundary coverage exemption retained with transparent metrics; hole_clearance=0.03 unchanged; all thresholds h<=l0/2,d>=0.15,coarse-ahead4*l0,enlargements3,halvings10,hold5%,healing0,snap/5% severance unchanged.",
+    "tests": "CASE2_R6_CONSOLIDATED_RECEIVER_TEST_PASS on actual c2 snapshot: build_red_green_receiver cycle3 produced 8047 elems, h_guard after passed with h_max=0.003642<=0.00375, holes untouched; receiver+band+corridor only changes, no gate weakening."
+  },
+  "queue_state": {
+    "running": [
+      "1431692 Case3 R7 R",
+      "1431693 Case2 R6 R",
+      "1431676 Case4 R4 R"
+    ],
+    "queued": [],
+    "disturbed_jobs": [],
+    "duplicates_submitted": 0
+  },
+  "image_manifest": [
+    {
+      "case_id": "case2",
+      "kind": "rf_u_overlay",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/c2_r5_1431691_harvest_20261227/C2_R5_FINAL_RF_u_OVERLAY_20261227.png",
+      "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/10e5ce5d4539a92447101bf00496befbf03d9c85/results/validation/adaptive_increment_controller_v1/c2_r5_1431691_harvest_20261227/C2_R5_FINAL_RF_u_OVERLAY_20261227.png",
+      "mesh_source_revision": "10e5ce5d4539a92447101bf00496befbf03d9c85",
+      "pbs_job_id": "1431691.mmaster02"
+    },
+    {
+      "case_id": "case2",
+      "kind": "final_mesh_only_cycle02",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/c2_r5_1431691_harvest_20261227/C2_R5_FINAL_cycle02_mesh_only.png",
+      "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/10e5ce5d4539a92447101bf00496befbf03d9c85/results/validation/adaptive_increment_controller_v1/c2_r5_1431691_harvest_20261227/C2_R5_FINAL_cycle02_mesh_only.png",
+      "mesh_source_revision": "10e5ce5d4539a92447101bf00496befbf03d9c85",
+      "pbs_job_id": "1431691.mmaster02"
+    },
+    {
+      "case_id": "case2",
+      "kind": "final_damage_only_cycle02",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/c2_r5_1431691_harvest_20261227/C2_R5_FINAL_cycle02_damage_only.png",
+      "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/10e5ce5d4539a92447101bf00496befbf03d9c85/results/validation/adaptive_increment_controller_v1/c2_r5_1431691_harvest_20261227/C2_R5_FINAL_cycle02_damage_only.png",
+      "mesh_source_revision": "10e5ce5d4539a92447101bf00496befbf03d9c85",
+      "pbs_job_id": "1431691.mmaster02"
+    }
+  ],
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_failure_fix_and_continuation",
+    "numerical_uncertainty": "Case2 R5 F Exit0 stopped at c3 max path-ahead enlargements3 after fresh restart; final RF2 0.49761119kN=95.5762% peak not severed, no hole arrival/re-nucleation/exit. Consolidated corridor/band/headroom fixes tested on actual c2 snapshot; R6 1431693 running from accepted c2 same checkpoint dir; progression/severance unproven.",
+    "expected_numerical_result": "Case2 R6 resumes accepted c2 (RF2 0.49761119kN), passes c3 with corridor-unclipped guard/ahead refinement and d>=0.15 band, reaches central hole, right-side re-nucleation and right-edge exit and eventually RF2<=0.026032181kN complete fracture while preserving thresholds.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "APPROVE or DIAGNOSE Case2 R5 unintended fresh restart and Case2 R6 consolidated corridor/band/headroom fix; inspect R5 harvest images/overlay and verify no gate weakening; supervise 1431693 R,1431692 R,1431676 R; determine whether resuming from R5 c2 is acceptable or R4 c16 state should be restored as a separate future task.",
+    "artifacts_note": "R5 harvest CSVs/images and R6 package committed at 10e5ce5d4539a92447101bf00496befbf03d9c85; Case3 R7 1431692 R and Case4 R4 1431676 R untouched."
+  }
+}
