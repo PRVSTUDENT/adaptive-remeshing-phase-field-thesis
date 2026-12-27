@@ -1,0 +1,110 @@
+{
+  "schema": "AUTONOMOUS_DRIVER_CONSOLIDATED_FRAMEWORK_TEMPLATE_V1",
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V1",
+  "frozen_date": "2026-12-27",
+  "description": "One frozen generic autonomous-driver guard/receiver framework. Only geometry, material and loading/scale values are case-specific placeholders. All guard/receiver domains, thresholds, corridor bounds, boundary/hole exemptions, headroom and resume assertions are fixed here.",
+  "framework_parameters": {
+    "coverage_guard": {
+      "enabled": true,
+      "damage_threshold": 0.15,
+      "band_include_damage_threshold": 0.15,
+      "refined_h_over_l0": 0.5,
+      "hotspot_damage_threshold": 0.3,
+      "hotspot_min_nodes": 1,
+      "tip_margin_l0": 2.0,
+      "ahead_h_guard_l0": 4.0,
+      "coarse_ahead_policy": "enlarge_path_ahead_retry",
+      "max_coarse_ahead_enlargements": 3,
+      "coarse_ahead_enlarge_step_l0": 4.0,
+      "max_coverage_halvings": 10,
+      "exclude_plate_boundary_low_damage": true,
+      "plate_boundary_exclude_max_d": 0.3,
+      "band_include_plate_boundary_nodes": false,
+      "notes": "Frozen consolidated framework v1: every guard-relevant damage node uses the same d>=0.15 threshold as receiver band centers; receiver eval radius matches 4*l0 path-ahead guard domain; full-plate corridor bounds; low-d (<0.30) outer-boundary nodes explicitly exempted and recorded; if excluded boundary damage reaches 0.30, connects to active crack or affects boundary exit, stop exemption and refine boundary generically. Hole nodes inside configured hole clearance are exempted identically by coverage guard and receiver/h-guard and recorded transparently. Thresholds unchanged."
+    },
+    "donor_h_guard": {
+      "enabled": true,
+      "max_h_over_l0": 0.5,
+      "tip_radius_l0_mult": 3.0,
+      "eval_radius_l0_mult": 4.0,
+      "refine_radius_l0_mult": 6.0
+    },
+    "path_ahead_guard": {
+      "enabled": true
+    },
+    "cycle": {
+      "max_cycles": 80,
+      "iteration_cap": 100,
+      "hold_gate_pct": 5.0,
+      "max_halvings": 3,
+      "u2_hold_compare_tol_mm": 1.0e-8,
+      "severance": {"rf2_fraction_of_peak": 0.05},
+      "rollback": {
+        "policy": "half_advance",
+        "halve_on_step1_hold_breach": true,
+        "allow_config_change_on_resume": true,
+        "allow_config_change_on_snap_resume": true,
+        "restart_last_accepted_on_resume": false
+      },
+      "refinement": {
+        "strategy": "red_green_current",
+        "ratio": 1.25,
+        "multi_hotspot": {
+          "enabled": true,
+          "damage_node_threshold": 0.3,
+          "disc_radius_l0_mult": 6.0,
+          "guard_margin_l0_mult": 2.0,
+          "min_hotspot_nodes": 1,
+          "gradual_ring_count": 2,
+          "gradual_ring_width_l0_mult": 1.0,
+          "notes": "Frozen v1: every separated d>=0.30 hotspot gets a 6*l0 disc with conservative 2*l0 guard margin and two 1*l0 gradual outer rings; no future path seeded."
+        },
+        "final_stage_band": {
+          "enabled": true,
+          "tip_x_fraction_of_width": 0.85,
+          "x_start_mode": "threshold",
+          "h_limit_over_l0": 0.5,
+          "notes": "Frozen v1: once authentic tip_x >= 0.85*plate_width, refine final rectangular band to right edge at same y extent as selected tip/rightmost hotspot bbox; no pre-seeded future path."
+        },
+        "red_green": {
+          "allowed_max_level": 8,
+          "max_refinement_iterations": 8,
+          "enforce_donor_h_le_l0_half": true,
+          "apply_arc_snapback": true,
+          "zz_top_frac": 0.02,
+          "zz_top_count": 150,
+          "max_elem_d_elem": 0.6,
+          "flank_aware": true,
+          "corridor": {
+            "corridor_bounds_mode": "full_plate",
+            "tip_ahead_l0_mult": 12.0,
+            "wake_back_l0_mult": 0.3,
+            "half_height_l0_mult": 6.0,
+            "damage_node_threshold": 0.15,
+            "include_damage_wake": true,
+            "notes": "Frozen v1 corridor: bounds always equal geometry.plate_bounds; tip_ahead=max(12*l0, path_ahead_guard.max_ahead_mm, existing); wake_back=max(0.3*l0, existing); half_height=max(6*l0, existing); hole_clearance is geometry-specific polygon-rim clearance and must be identical for coverage guard and receiver/h-guard."
+          }
+        }
+      }
+    },
+    "resume_checkpoint_assertion": {
+      "required": true,
+      "when": "cycle.rollback.resume_from_accepted_cycle is not null",
+      "checks": ["checkpoint.json exists in same run_dir", "checkpoint schema/case match", "checkpoint accepted_cycles >= resume_from_accepted_cycle", "accepted CYCLE_ATTEMPT row exists for target cycle"],
+      "failure": "hard RuntimeError; never silent fresh restart"
+    }
+  },
+  "case_specific_placeholders": {
+    "geometry": "geometry.* including plate_bounds, voids/hole_center, slit, notch, BC collar and expected_holes",
+    "geometry_scale": {
+      "l0_mm": "case length scale",
+      "corridor_hole_clearance_mm": "coarse hole-rim polygon clearance for this geometry/l0 scale",
+      "corridor_half_height_mm": "max(6*l0, geometry-specific existing half height)",
+      "corridor_wake_back_mm": "max(0.3*l0, geometry-specific existing wake back)",
+      "red_green_min_elem_area_mm2": "geometry/l0-scaled minimum element area",
+      "coarse_donor": "deck_rel, uel_rel, job_base, campaign_id, causal_cutoff geometry provenance"
+    },
+    "material": "E_gpa, nu, gc_kn_mm, k_res, provenance",
+    "loading": "cycle.u2_advance_mm, step2 increments/settle/ramp, time-increment controls, line search/extrapolation, late_stage, early_intervention, rf_tail_extension, wall_budget_sec, coarse_cutoff/load offset, path_ahead_guard scale distances, retained_peak_rf2_kN, rollback.resume_from_accepted_cycle"
+  }
+}

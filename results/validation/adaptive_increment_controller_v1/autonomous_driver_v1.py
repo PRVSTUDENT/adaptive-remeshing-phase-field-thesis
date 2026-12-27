@@ -337,6 +337,37 @@ def config_path_for_case(case_id: str) -> Path:
     return CONFIG_DIR / f"{case_id}.json"
 
 
+def assert_resume_checkpoint(run_dir: Path, cfg: Dict[str, Any],
+                             accepted_cycles: Optional[int] = None) -> Optional[Dict[str, Any]]:
+    """Hard assertion: configured resume requires inherited checkpoint dir/cycle/case."""
+    rb = (cfg.get("cycle") or {}).get("rollback") or {}
+    target = rb.get("resume_from_accepted_cycle")
+    if target is None:
+        return None
+    target_cycle = int(target)
+    cp_path = Path(run_dir).resolve() / "checkpoint.json"
+    if not cp_path.is_file():
+        raise RuntimeError(
+            "RESUME_CHECKPOINT_MISSING: resume_from_accepted_cycle="
+            f"{target_cycle} requires inherited checkpoint.json in run_dir "
+            f"{Path(run_dir).resolve()}; refusing silent fresh restart")
+    cp = json.loads(cp_path.read_text(encoding="utf-8"))
+    if cp.get("schema") != CHECKPOINT_SCHEMA:
+        raise RuntimeError(f"RESUME_CHECKPOINT_SCHEMA_INVALID: {cp.get('schema')!r}")
+    if cp.get("case_id") != cfg.get("case_id"):
+        raise RuntimeError(
+            f"RESUME_CHECKPOINT_CASE_MISMATCH: checkpoint case_id={cp.get('case_id')!r} "
+            f"!= config case_id={cfg.get('case_id')!r}")
+    cp_accepted = cp.get("accepted_cycles")
+    if accepted_cycles is not None:
+        cp_accepted = accepted_cycles
+    if cp_accepted is None or int(cp_accepted) < target_cycle:
+        raise RuntimeError(
+            "RESUME_CHECKPOINT_CYCLE_INVALID: checkpoint accepted_cycles="
+            f"{cp_accepted} < resume_from_accepted_cycle={target_cycle}")
+    return cp
+
+
 def validate_case_config(raw: Dict[str, Any]) -> None:
     """Fail-closed validation: frozen physics and registered tolerances must match."""
     errs: List[str] = []
@@ -2554,6 +2585,7 @@ class AutonomousDriver:
                           halving_level=self.halving_level, resume_epoch=self.resume_epoch)
 
     def run(self, resume: bool = False) -> Dict[str, Any]:
+        assert_resume_checkpoint(self.run_dir, self.cfg)
         if self.checkpoint_path.is_file():
             if not resume:
                 raise RuntimeError(
@@ -2580,7 +2612,16 @@ class AutonomousDriver:
             explicit_cycle = rb_resume.get("resume_from_accepted_cycle")
             explicit_applied = False
             if explicit_cycle is not None:
-                self._apply_explicit_checkpoint_resume(int(explicit_cycle), rb_resume)
+                target_cycle = int(explicit_cycle)
+                assert_resume_checkpoint(self.run_dir, self.cfg,
+                                         accepted_cycles=int(self.accepted_cycles))
+                self.logger.event(
+                    "checkpoint_inheritance_assertion_passed",
+                    resume_from_accepted_cycle=target_cycle,
+                    checkpoint_accepted_cycles=int(self.accepted_cycles),
+                    checkpoint_path=str(self.checkpoint_path),
+                    run_dir=str(self.run_dir))
+                self._apply_explicit_checkpoint_resume(target_cycle, rb_resume)
                 explicit_applied = True
             restart_flag = bool(rb_resume.get("restart_last_accepted_on_resume", False))
             can_restart = bool((not explicit_applied) and restart_flag and self.donor is not None and (
