@@ -1,0 +1,246 @@
+{
+  "schema": "C3_R4_1431590_FAILED_HARVEST_V1",
+  "date": "2026-12-27",
+  "case_id": "case3",
+  "pbs": {
+    "job_id": "1431590.mmaster02",
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R4",
+    "queue": "longq",
+    "state": "F",
+    "exit_status": 1,
+    "walltime": "05:44:59",
+    "walltime_sec": 20699,
+    "cput": "05:41:43",
+    "cput_sec": 20503,
+    "exec_host": "mnode005/1"
+  },
+  "failure": {
+    "stage": "cycle 13 attempt 3 (cycle13_att03_h0_r4) prepare_cycle_attempt -> build_red_green_receiver; coverage_enlarge_level2, before Abaqus solve",
+    "root_cause": "DONOR_H_GUARD_UNSATISFIED receiver band h_max=0.145878766 > allowed 0.1425 after iterations_used=8 cap=8 post_repair_passes=0 required=4; late red-green-created T3 eid48129 at (35.642,63.412) needed one more refinement iteration; cap exhausted.",
+    "exception": "RuntimeError: DONOR_H_GUARD_UNSATISFIED: receiver band h_max=0.14587876632674496 > allowed 0.1425 (iterations_used=8, required=4, cap=8, post_repair_passes=0)",
+    "checkpoint_valid": true,
+    "checkpoint_last_accepted_cycle": 12
+  },
+  "last_accepted": {
+    "cycle": 12,
+    "attempt_id": "cycle12_att05_h1_r4",
+    "status": "ACCEPTED_DOCUMENTED_SNAP",
+    "u2_mm": 0.10575595,
+    "rf2_kN": 1.89049,
+    "pct_peak": 39.7531
+  },
+  "peak": {
+    "solver_increment_rf2_kN": 4.8718279,
+    "solver_u2_mm": 0.067725638,
+    "gate_endpoint_peak_rf2_kN": 4.7555836,
+    "fixed_peak_rf2_kN": 4.820729,
+    "fixed_peak_u2_mm": 0.07055151,
+    "delta_solver_vs_fixed_kN": 0.05109890000000039,
+    "delta_solver_vs_fixed_pct": 1.0599828366207764,
+    "delta_endpoint_vs_fixed_kN": -0.06514540000000046,
+    "previous_thesis_peak_rf2_kN": 4.0531747
+  },
+  "final": {
+    "u2_mm": 0.10575595,
+    "rf2_kN": 1.89049,
+    "pct_of_gate_peak": 39.75305996092678,
+    "pct_of_solver_peak": 38.80453166254087,
+    "severance_threshold_kN": 0.23777918,
+    "severed": false
+  },
+  "guard": {
+    "continuation_rejected_attempts": 6,
+    "history_rejected_attempts": 36,
+    "total_rejected": 42,
+    "coverage_enlarge_events": 5,
+    "coverage_enlarge_levels_resulting": [
+      1,
+      2,
+      3,
+      1,
+      2
+    ],
+    "coverage_halve_events": 0,
+    "gate_breach_halves": 1,
+    "c13_crash_attempt": "cycle13_att03_h0_r4",
+    "snap_events": [
+      {
+        "cycle": 6,
+        "attempt_id": "cycle06_att04_h3_r2",
+        "status": "ACCEPTED_DOCUMENTED_SNAP",
+        "documented_snap": true,
+        "hold_end_jump_pct_exact": -5.155123080934465
+      },
+      {
+        "cycle": 7,
+        "attempt_id": "cycle07_att05_h1_r3",
+        "status": "ACCEPTED_DOCUMENTED_SNAP",
+        "documented_snap": true,
+        "hold_end_jump_pct_exact": -5.9281117220542745
+      },
+      {
+        "cycle": 8,
+        "attempt_id": "cycle08_att05_h1_r3",
+        "status": "ACCEPTED_DOCUMENTED_SNAP",
+        "documented_snap": true,
+        "hold_end_jump_pct_exact": -7.566972882811662
+      },
+      {
+        "cycle": 9,
+        "attempt_id": "cycle09_att05_h1_r3",
+        "status": "ACCEPTED_DOCUMENTED_SNAP",
+        "documented_snap": true,
+        "hold_end_jump_pct_exact": -8.429322120939897
+      },
+      {
+        "cycle": 10,
+        "attempt_id": "cycle10_att05_h1_r3",
+        "status": "ACCEPTED_DOCUMENTED_SNAP",
+        "documented_snap": true,
+        "hold_end_jump_pct_exact": -8.685352392921597
+      },
+      {
+        "cycle": 11,
+        "attempt_id": "cycle11_att06_h2_r3",
+        "status": "ACCEPTED_DOCUMENTED_SNAP",
+        "documented_snap": true,
+        "hold_end_jump_pct_exact": -8.529824353756343
+      },
+      {
+        "cycle": 12,
+        "attempt_id": "cycle12_att05_h1_r4",
+        "status": "ACCEPTED_DOCUMENTED_SNAP",
+        "documented_snap": true,
+        "hold_end_jump_pct_exact": -7.422344141697668
+      }
+    ]
+  },
+  "healing": {
+    "all_rows_d_max": 0,
+    "all_rows_h_max": 0
+  },
+  "elements": {
+    "donor": 6954,
+    "final_accepted": 47248,
+    "final_q4": 25277,
+    "final_t3": 21971,
+    "final_nodes": 36492,
+    "max_accepted": 47248,
+    "max_rejected": 47612
+  },
+  "cost": {
+    "history_through_cycle_11": {
+      "rows": 48,
+      "accepted": 12,
+      "rejected": 36,
+      "preprocessing_sec": 16740.067,
+      "solver_sec": 30338.642,
+      "postprocess_sec": 1445.215,
+      "total_cycle_sec": 48524.404,
+      "rejected_total_cycle_sec": 38614.919,
+      "rejected_solver_sec": 24508.953
+    },
+    "continuation_after_cycle_11": {
+      "rows": 7,
+      "accepted": 1,
+      "rejected": 6,
+      "preprocessing_sec": 5685.794,
+      "solver_sec": 12805.685,
+      "postprocess_sec": 566.137,
+      "total_cycle_sec": 19057.762,
+      "rejected_total_cycle_sec": 16598.721,
+      "rejected_solver_sec": 11421.791
+    },
+    "recorded_totals": {
+      "accepted_cycle_attempts_count": 12,
+      "accepted_preprocessing_sec": 1005.442,
+      "accepted_solve_sec": 912.466,
+      "attempt_rows": 55,
+      "coarse_donor_preprocessing_sec": 0.156,
+      "coarse_donor_solve_sec": 1132.639,
+      "interrupted_preprocessing_sec": 0.0,
+      "interrupted_solve_sec": 0.0,
+      "preprocessing_share_pct": 33.18,
+      "rejected_attempts_count": 42,
+      "rejected_preprocessing_sec": 21420.264,
+      "rejected_share_pct": 95.32,
+      "rejected_solve_sec": 41099.223,
+      "solve_share_pct": 63.84,
+      "total_cutbacks": 0,
+      "total_cycle_sec": 67582.165,
+      "total_increments": 2571,
+      "total_iterations": 22656,
+      "total_postprocess_sec": 2011.352,
+      "total_preprocessing_sec": 22425.862,
+      "total_rejected_cycle_sec": 64420.204,
+      "total_solve_sec": 43144.327
+    }
+  },
+  "rfu": {
+    "csv": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_PEAKB_R4_FINAL_RF_u_FROM_ZERO_20261227.csv",
+    "rows": 720,
+    "peak": [
+      0.067725638,
+      4.8718279
+    ],
+    "terminal": [
+      0.10575595,
+      1.89049
+    ]
+  },
+  "crack_path": {
+    "damaged_elems_d_ge_0p5": 4992,
+    "components": 1,
+    "tip_max_x": [
+      33.073327,
+      65.176701,
+      0.513
+    ],
+    "hole_stats": {
+      "central": {
+        "damaged_nodes_within_1p5mm_rim": 0,
+        "min_rim_dist_mm": null,
+        "tip_to_rim_mm": 4.585
+      },
+      "upper": {
+        "damaged_nodes_within_1p5mm_rim": 0,
+        "min_rim_dist_mm": null,
+        "tip_to_rim_mm": 32.196
+      },
+      "lower": {
+        "damaged_nodes_within_1p5mm_rim": 0,
+        "min_rim_dist_mm": null,
+        "tip_to_rim_mm": 42.03
+      }
+    },
+    "central_hole_arrival": false,
+    "re_nucleation": null,
+    "right_edge_exit_y": null,
+    "lower_small_hole_damage": {
+      "damaged_nodes_within_1p5mm_rim": 0,
+      "min_rim_dist_mm": null,
+      "tip_to_rim_mm": 42.03
+    },
+    "upper_small_hole_damage": {
+      "damaged_nodes_within_1p5mm_rim": 0,
+      "min_rim_dist_mm": null,
+      "tip_to_rim_mm": 32.196
+    },
+    "path_summary": "Notch tip (10,70) -> final accepted c12 crack tip [33.073327, 65.176701, 0.513]; central hole NOT yet reached (0 d>=0.5 rim nodes; tip rim distance 4.585 mm); no re-nucleation/right exit; lower/upper small holes 0 rim nodes."
+  },
+  "images": {
+    "mesh_only": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_cycle12_mesh_only.png",
+    "damage_only": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_cycle12_damage_only.png",
+    "overlay": "results/validation/adaptive_increment_controller_v1/c3_r4_1431590_failed_harvest_20261227/C3_R4_FINAL_RF_u_OVERLAY_20261227.png"
+  },
+  "corrected_submission": {
+    "pbs_job_id": "1431621.mmaster02",
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R5",
+    "state": "R",
+    "resume_from_cycle": 12,
+    "retained_peak_rf2_kN": 4.7555836,
+    "receiver_allowed_max_level": 8,
+    "receiver_max_refinement_iterations": 8,
+    "datacheck": "PASS_BOTH"
+  }
+}
