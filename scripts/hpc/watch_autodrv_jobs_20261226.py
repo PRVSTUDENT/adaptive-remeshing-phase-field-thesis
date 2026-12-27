@@ -19,10 +19,10 @@ JOBS = {
         "remote_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq",
         "dest": "auto_harvest_watch/1431590_c3_r4",
     },
-    "1431591.mmaster02": {
-        "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R3",
+    "1431619.mmaster02": {
+        "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R4",
         "remote_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_entryq",
-        "dest": "auto_harvest_watch/1431591_c2_r3",
+        "dest": "auto_harvest_watch/1431619_c2_r4",
     },
 }
 def log(msg: str) -> None:
