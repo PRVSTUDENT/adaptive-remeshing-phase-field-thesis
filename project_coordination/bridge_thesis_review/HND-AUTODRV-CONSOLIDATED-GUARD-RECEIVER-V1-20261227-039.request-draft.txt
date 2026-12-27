@@ -1,0 +1,164 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-CONSOLIDATED-GUARD-RECEIVER-V1-20261227-039]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-CONSOLIDATED-GUARD-RECEIVER-V1-20261227-039",
+  "task_id": "AUTODRV_CONSOLIDATED_FRAMEWORK_V1_20261227_039",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Consolidated guard/receiver consistency audit + frozen generic framework v1: band threshold 0.15, eval 4*l0/refine 6*l0, full-plate corridor, boundary exemption true/0.30, headroom 8/8, coverage halvings 10, process-zone freeze, stale Case2 cavity removed, hard checkpoint-inheritance assertion; 6 new snapshot/regression tests + 19 existing guard/tolerance tests pass; 4 consolidated configs generated; running jobs untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "eec16f88ea794fad261efb4222b6af82428079d2",
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V1",
+  "frozen_date": "2026-12-27",
+  "model_used": "Command Code coordinator (DeepSeek session): audit integration, driver checkpoint assertion, frozen template+merger, 4 consolidated configs, regression tests, report, PAD HND039. Free subagent model stealth/crux-alpha:free (free-explorer): read-only Case1-4 config audit.",
+  "audit_table_summary": [
+    {
+      "case": "case1",
+      "old": "band_include_damage_threshold missing(default0.5); boundary exemption missing(false); receiver 3/3; eval radius default3*l0; iteration_cap180; no multi_hotspot/final_stage_band; corridor tip_ahead0.085",
+      "consolidated": "band0.15; boundary true/maxd0.30; receiver8/8; eval4*l0/refine6*l0; iteration_cap100; frozen multi_hotspot(6*l0,2*l0 margin,2 rings)+final_stage_band; full-plate corridor tip_ahead0.09",
+      "reason": "guard d>=0.15 nodes and 4*l0 ahead must be refinable; boundary artifacts explicitly recorded; headroom/budget uniform"
+    },
+    {
+      "case": "case2",
+      "old": "band0.15; boundary true; receiver8/8; eval radius default3*l0; corridor tip0.085/wake0.002; stale cavity second corridor x0.5-0.635,y0.45-0.6,hole_clear0.01; multi_hotspot margin0.5; no checkpoint assertion",
+      "consolidated": "band0.15; boundary true/0.30; 8/8; eval4*l0/refine6*l0; full-plate tip0.09/wake0.00225; stale cavity + ratio-power keys removed; multi_hotspot2*l0+2 rings; final_stage_band enabled; iteration100; checkpoint assertion",
+      "reason": "remove conflicting second corridor/hole clearance; align ahead/eval domain; freeze process-zone rules; prevent silent restart"
+    },
+    {
+      "case": "case3",
+      "old": "band0.15; boundary exemption missing(false); receiver8/8; eval radius default3*l0; max coverage halvings8; corridor full plate tip3.0; hole clearance0.5; multi_hotspot margin2.0 no gradual rings/final_stage",
+      "consolidated": "band0.15; boundary true/0.30; 8/8; eval4*l0/refine6*l0; max coverage halvings10; full-plate tip3.42; hole clearance0.5 unchanged; multi_hotspot2*l0+2 rings; final_stage enabled; iteration100; checkpoint assertion",
+      "reason": "boundary artifact halving removed; receiver matches 4*l0 ahead; uniform halving cap; hole-rim damage outside clearance refinable, clearance not widened"
+    },
+    {
+      "case": "case4",
+      "old": "band_include_damage_threshold missing(default0.5); boundary true; receiver3/3; eval radius default3*l0; corridor tip0.1/wake0.002; multi_hotspot margin0.5; no checkpoint assertion",
+      "consolidated": "band0.15; boundary true/0.30; 8/8; eval4*l0/refine6*l0; full-plate tip0.1/wake0.0024; multi_hotspot2*l0+2 rings; final_stage enabled; iteration100; checkpoint assertion",
+      "reason": "align receiver damage band with guard; sufficient headroom; 4*l0 ahead domain; uniform secondary/final coverage; no silent restart"
+    },
+    {
+      "case": "all",
+      "old": "coverage damage0.15,h<=0.5l0,ahead4*l0,max enlargements3,path-ahead retry; cycle max_halvings3; no dedicated remesh trigger key; hole clearance geometry-specific; coverage halving cap different C3=8 vs10; no checkpoint assertion",
+      "consolidated": "frozen thresholds unchanged: coverage d>=0.15,h<=0.5l0,ahead4*l0,max enlargements3,max coverage halvings10,cycle hold halvings3; remesh trigger cycle-by-cycle from these thresholds + case-specific loading cadence; hole clearance geometry-specific identical in coverage and receiver/h-guard, annulus outside clearance refined via d>=0.15 centers, inside recorded; boundary exemption true/0.30 recorded; hard resume checkpoint dir/schema/case/cycle assertion",
+      "reason": "one frozen guard/receiver framework; every guard-rejected node refinable unless explicitly exempted/recorded; consistent domains; no silent fresh restart"
+    }
+  ],
+  "template_and_configs": {
+    "template_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V1.json",
+    "template_sha256": "F823465EA90D4BAD6D07E1EB6585EB317ABF962B5F21327984060ED8D1526056",
+    "case_specific_placeholders_only": [
+      "geometry",
+      "geometry_scale (l0, hole clearance, corridor extents, min element area, donor provenance)",
+      "material",
+      "loading/run-state"
+    ],
+    "consolidated_configs": {
+      "case1": {
+        "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_consolidated_v24.json",
+        "sha256": "3416A8783CA406DCAF2058D73EBF568878F71296BCCD35C61ECEB9CD2660A605"
+      },
+      "case2": {
+        "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v32.json",
+        "sha256": "A940C9EF2975C7D5C4081359C66D45CAC27DF327D28B7B74E00D1F8C84B9E514"
+      },
+      "case3": {
+        "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v23.json",
+        "sha256": "50914F3BEE29A0EC690D52D17448046EDF9CC1E055355A9627B080DE1F247898"
+      },
+      "case4": {
+        "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_consolidated_v24.json",
+        "sha256": "3F7EE21FDA90403E95C1D09CEA5CB881D9F72A9DCD8605B465E941C3D2D30A5E"
+      }
+    },
+    "running_jobs_untouched": "Case2 R6 1431693, Case3 R7 1431692, Case4 R4 1431676 keep their immutable submitted packages; consolidated configs apply to future continuations."
+  },
+  "checkpoint_assertion": {
+    "helper": "autonomous_driver_v1.assert_resume_checkpoint(run_dir,cfg,accepted_cycles=None)",
+    "called_at": "AutonomousDriver.run() before any fresh path; again before explicit resume with checkpoint accepted_cycles",
+    "failure_codes": [
+      "RESUME_CHECKPOINT_MISSING",
+      "RESUME_CHECKPOINT_SCHEMA_INVALID",
+      "RESUME_CHECKPOINT_CASE_MISMATCH",
+      "RESUME_CHECKPOINT_CYCLE_INVALID"
+    ],
+    "success_log": "checkpoint_inheritance_assertion_passed",
+    "no_silent_fresh_restart": true
+  },
+  "tests": {
+    "new": {
+      "path": "results/validation/adaptive_increment_controller_v1/tests/test_consolidated_guard_receiver_v1.py",
+      "command": "python -m pytest tests/test_consolidated_guard_receiver_v1.py -q",
+      "result": "6 passed in 34.21s",
+      "coverage": [
+        "four consolidated config domain consistency",
+        "Case2 R5 c2 snapshot consolidated receiver cycle3 h_guard pass holes untouched",
+        "Case3 R6 c16/c17 right-rim centers 3 vs 0; six interior outside nodes covered and not boundary-exempt",
+        "Case4 c10 node105 + Case2 R17 node74 boundary exemption outside0 excluded1 recorded maxd<0.30",
+        "missing checkpoint raises RESUME_CHECKPOINT_MISSING",
+        "cycle below target raises RESUME_CHECKPOINT_CYCLE_INVALID; correct passes; wrong case raises CASE_MISMATCH; no target None"
+      ]
+    },
+    "existing": {
+      "command": "python -m pytest tests/test_autonomous_driver_coverage_guard_and_peak_stop.py tests/test_autonomous_driver_guard_enlarge.py tests/test_plate_boundary_low_damage_coverage.py tests/test_u2_hold_tolerance.py -q",
+      "result": "19 passed in 17.73s"
+    },
+    "total": "25 passed"
+  },
+  "artifact_links": {
+    "audit": {
+      "path": "results/validation/adaptive_increment_controller_v1/CONSOLIDATED_GUARD_RECEIVER_V1_AUDIT_20261227.md",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/eec16f88ea794fad261efb4222b6af82428079d2/results/validation/adaptive_increment_controller_v1/CONSOLIDATED_GUARD_RECEIVER_V1_AUDIT_20261227.md"
+    },
+    "template": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V1.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/eec16f88ea794fad261efb4222b6af82428079d2/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V1.json"
+    },
+    "merger": {
+      "path": "results/validation/adaptive_increment_controller_v1/build_consolidated_framework_configs_v1.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/eec16f88ea794fad261efb4222b6af82428079d2/results/validation/adaptive_increment_controller_v1/build_consolidated_framework_configs_v1.py"
+    },
+    "build_manifest": {
+      "path": "results/validation/adaptive_increment_controller_v1/CONSOLIDATED_GUARD_RECEIVER_V1_CONFIG_BUILD_20261227.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/eec16f88ea794fad261efb4222b6af82428079d2/results/validation/adaptive_increment_controller_v1/CONSOLIDATED_GUARD_RECEIVER_V1_CONFIG_BUILD_20261227.json"
+    },
+    "test": {
+      "path": "results/validation/adaptive_increment_controller_v1/tests/test_consolidated_guard_receiver_v1.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/eec16f88ea794fad261efb4222b6af82428079d2/results/validation/adaptive_increment_controller_v1/tests/test_consolidated_guard_receiver_v1.py"
+    },
+    "driver": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/eec16f88ea794fad261efb4222b6af82428079d2/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py"
+    },
+    "case1": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_consolidated_v24.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/eec16f88ea794fad261efb4222b6af82428079d2/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_consolidated_v24.json"
+    },
+    "case2": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v32.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/eec16f88ea794fad261efb4222b6af82428079d2/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v32.json"
+    },
+    "case3": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v23.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/eec16f88ea794fad261efb4222b6af82428079d2/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v23.json"
+    },
+    "case4": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_consolidated_v24.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/eec16f88ea794fad261efb4222b6af82428079d2/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_consolidated_v24.json"
+    }
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_failure_fix_and_continuation",
+    "numerical_uncertainty": "This is a framework-consistency freeze, not a new solver run: consolidated domains are offline-tested on saved Case2/3/4 failure snapshots and four configs, but future continuation numerical progression/severance remains unproven.",
+    "expected_numerical_result": "Future continuations using CONSOLIDATED_GUARD_RECEIVER_V1 pass guard domains because every d>=0.15 node or coarse element within 4*l0 ahead is in the receiver band/refinement domain unless explicitly exempted/recorded; resume checkpoint mismatch fails loudly and cannot silently restart from donor.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Review/APPROVE frozen CONSOLIDATED_GUARD_RECEIVER_V1 template, four consolidated configs, checkpoint-inheritance assertion, audit table and 25 passing tests; confirm applicability to future Case1-4 continuations and that no running job was disturbed. Flag any field still considered case-specific tuning or any domain inconsistency before it is used for submission.",
+    "artifacts_commit": "eec16f88ea794fad261efb4222b6af82428079d2",
+    "no_new_jobs_submitted_this_audit": true
+  }
+}
