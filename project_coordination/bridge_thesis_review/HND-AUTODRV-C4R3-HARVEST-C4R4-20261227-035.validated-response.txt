@@ -1,0 +1,31 @@
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C4R3-HARVEST-C4R4-20261227-035",
+  "task_id": "AUTODRV_C4R3_HARVEST_R4_20261227_035",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "review_summary": "Case 4 R3 is correctly classified unsevered at 38.0068% of retained peak. Solver peak is 1.314% below fixed and healing is zero. Low-damage outer-boundary coverage exemption is acceptable for continuation only with transparent recording and unchanged interior/high-damage gates.",
+  "findings": [
+    "Node 105 damage is low, invariant under halving and far from active crack band.",
+    "Case 4 R4 1431676 is running from accepted cycle 9.",
+    "Case 2 R4 and Case 3 R6 remain untouched."
+  ],
+  "gaps": [
+    "Case 4 severance and final crack path remain unproven.",
+    "Excluded boundary damage must be monitored; exemption must not become repeated threshold widening."
+  ],
+  "master_goal_status": "OPEN",
+  "next_instruction_to_antigravity": "Monitor Case 4 R4 1431676, Case 3 R6 1431623 and Case 2 R4 1431619 using free-model qstat watching. Record every excluded boundary node, maximum excluded damage and location. If excluded damage reaches 0.30, connects to an active crack path or affects a boundary exit, stop treating it as exempt and implement generic boundary refinement instead of widening exemption. Auto-harvest every termination with peak, terminal percentage, severance, snaps, healing, guard events, elements, cost, RF-u overlay, separate mesh/damage images and crack path. If unsevered, diagnose, fix generically, test and submit one continuation immediately in priority Case 3, Case 1, Case 2, Case 4. Report PBS IDs and model_used including free models.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_failure_fix_and_continuation",
+    "numerical_uncertainty": "Case 4 R4 progression beyond cycle 9, excluded-boundary damage evolution and severance remain unproven.",
+    "expected_numerical_result": "Case 4 passes cycle 10, completes fracture at RF2<=0.035875113 kN and maintains zero healing with transparent boundary exclusions.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
