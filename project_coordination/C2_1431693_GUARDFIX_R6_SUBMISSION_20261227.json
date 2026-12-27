@@ -1,0 +1,26 @@
+{
+  "schema": "C2_GUARDFIX_R6_SUBMISSION_V1",
+  "date": "2026-12-27",
+  "pbs_job_id": "1431693.mmaster02",
+  "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R6",
+  "queue": "longq",
+  "job_state_at_check": "R",
+  "active_jobs_before_submit": 2,
+  "duplicate_check": "1431676 R and 1431692 R only; 1431691 F Exit0",
+  "datacheck": "PASS_BOTH",
+  "resume_from_cycle": 2,
+  "same_remote_dir_as_R5": true,
+  "retained_peak_rf2_kN": 0.52064362,
+  "severance_threshold_kN": 0.026032181,
+  "root_cause_fix": "R5 had new empty run_dir so expected c16 checkpoint absent and restarted fresh c1-c2; c3 stopped max path-ahead enlargements3 on coarse elements ahead at x~0.614-0.638 clipped by corridor_x_max0.635 plus receiver level cap4. Consolidated generic fixes: full-plate corridor bounds0..1, coverage_guard.band_include_damage_threshold0.15 aligning receiver band centers with d>=0.15 coverage threshold, receiver allowed_max_level8/max_iterations8 headroom, existing low-d outer-boundary exemption retained; hole_clearance0.03 and all thresholds unchanged.",
+  "offline_tests": "CASE2_R6_CONSOLIDATED_RECEIVER_TEST_PASS on actual c2 snapshot: build_red_green_receiver cycle3 produced 8047 elems, h_guard after passed h_max=0.003642<=0.00375, all holes untouched.",
+  "walltime_limit_h": 168,
+  "memory_gb": 64,
+  "preflight_proof_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v21disc6l0_guardfix_r6_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261227_C2_R6.json",
+  "preflight_proof_sha256": "CDDF98BBF7859F4B0F7EC4CFEEB5B7E970D90182D75BF434756E13901EBD7FAA",
+  "untouched_jobs": [
+    "1431676.mmaster02",
+    "1431692.mmaster02"
+  ],
+  "submitted_exactly_one": true
+}

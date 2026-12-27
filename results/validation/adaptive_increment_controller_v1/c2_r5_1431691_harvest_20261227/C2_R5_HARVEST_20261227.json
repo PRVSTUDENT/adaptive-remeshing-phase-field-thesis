@@ -1,0 +1,151 @@
+{
+  "schema": "C2_R5_1431691_HARVEST_V1",
+  "date": "2026-12-27",
+  "case_id": "case2",
+  "pbs": {
+    "job_id": "1431691.mmaster02",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R5",
+    "queue": "longq",
+    "state": "F",
+    "exit_status": 0,
+    "walltime": "01:59:51",
+    "walltime_sec": 7191,
+    "reported_elapsed_sec": 7190,
+    "cput": "01:55:42",
+    "cput_sec": 6942,
+    "mem_kb": 16878176,
+    "exec_host": "mnode006/0"
+  },
+  "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+  "termination_reason": "COVERAGE_GUARD_MAX_ENLARGEMENTS_3_PRESERVE_FOR_REVIEW",
+  "severed": false,
+  "complete_fracture_reached": false,
+  "last_accepted_cycle": 2,
+  "last_accepted_attempt": "cycle02_att03_h0",
+  "last_accepted_status": "ACCEPTED",
+  "restart_detail": "R5 configured resume_from_accepted_cycle16 but ran in a new empty remote run dir so no checkpoint existed; driver restarted from coarse donor at cycle1 (not R4 c16). This is a workflow/run_dir inheritance error, not physical regression.",
+  "peak": {
+    "solver_increment_rf2_kN": 0.56256801,
+    "solver_u2_mm": 0.0053856638,
+    "retained_gate_peak_rf2_kN": 0.52064362,
+    "retained_peak_u2_mm": 0.00486514,
+    "clean_fixed_1431472_peak_rf2_kN": 0.54471624,
+    "delta_solver_vs_fixed_kN": 0.017851770000000045,
+    "delta_solver_vs_fixed_pct": 3.277260468679995,
+    "previous_thesis_disc_peak_rf2_kN": 0.54208164
+  },
+  "final": {
+    "u2_mm": 0.0054651429,
+    "rf2_kN": 0.49761119,
+    "pct_of_gate_peak": 95.57616205879945,
+    "pct_of_solver_peak": 88.45351693566792,
+    "severance_threshold_kN": 0.026032181,
+    "severed": false
+  },
+  "guard": {
+    "total_rejected": 6,
+    "coverage_enlarge_events": 6,
+    "coverage_halve_events": 0,
+    "gate_breach_halves": 0,
+    "cycle3_stop": "COVERAGE_GUARD_MAX_ENLARGEMENTS_3 at c3 attempts1-4; coarse elements ahead 7-9 maxh0.00721-0.00756 at x~0.614-0.638 clipped by corridor_x_max0.635 and receiver level cap4",
+    "snap_events": []
+  },
+  "healing": {
+    "all_rows_d_max": 0,
+    "all_rows_h_max": 0
+  },
+  "elements": {
+    "donor": 6371,
+    "final_accepted": 7553,
+    "final_q4": 5159,
+    "final_t3": 2394,
+    "final_nodes": 6629,
+    "max_accepted": 7553,
+    "max_rejected": 8599
+  },
+  "cost": {
+    "total_rows": 9,
+    "solver_sec": 6563.939,
+    "preprocessing_sec": 115.439,
+    "postprocess_sec": 505.504,
+    "total_cycle_sec": 7184.918,
+    "rejected_total_cycle_sec": 5490.638,
+    "rejected_solver_sec": 5034.12,
+    "recorded_totals": {
+      "accepted_cycle_attempts_count": 2,
+      "accepted_preprocessing_sec": 24.653,
+      "accepted_solve_sec": 987.061,
+      "attempt_rows": 9,
+      "coarse_donor_preprocessing_sec": 0.147,
+      "coarse_donor_solve_sec": 542.759,
+      "interrupted_preprocessing_sec": 0.0,
+      "interrupted_solve_sec": 0.0,
+      "preprocessing_share_pct": 1.61,
+      "rejected_attempts_count": 6,
+      "rejected_preprocessing_sec": 90.638,
+      "rejected_share_pct": 76.42,
+      "rejected_solve_sec": 5034.12,
+      "solve_share_pct": 91.36,
+      "total_cutbacks": 0,
+      "total_cycle_sec": 7184.918,
+      "total_increments": 2060,
+      "total_iterations": 11435,
+      "total_postprocess_sec": 505.504,
+      "total_preprocessing_sec": 115.439,
+      "total_rejected_cycle_sec": 5490.638,
+      "total_solve_sec": 6563.939
+    }
+  },
+  "rfu": {
+    "csv": "results/validation/adaptive_increment_controller_v1/c2_r5_1431691_harvest_20261227/C2_V21DISC6L0_R5_FINAL_RF_u_FROM_ZERO_20261227.csv",
+    "rows": 702,
+    "peak": [
+      0.0053856638,
+      0.56256801
+    ],
+    "terminal": [
+      0.0054651429,
+      0.49761119
+    ]
+  },
+  "crack_path": {
+    "damaged_elems_d_ge_0p5": 260,
+    "components": 1,
+    "largest_component_size": 260,
+    "tip_max_x_d_ge_0p5_node": [
+      0.554744,
+      0.509515,
+      0.5293
+    ],
+    "central_hole_center_radius_mm": [
+      0.65,
+      0.65,
+      0.1
+    ],
+    "central_hole_arrival": false,
+    "tip_to_hole_rim_mm": 0.069734,
+    "max_d_right_side_of_hole_x_gt_0p67": 0.1454,
+    "re_nucleation_point": null,
+    "right_edge_exit_y_mm": null,
+    "path_summary": "R5 fresh restart accepted c1-c2 only: notch tip (0.5,0.5) -> crack tip (0.5547,0.5095) d=0.5293; central-hole center(0.65,0.65,r0.1) not arrived (tip-to-rim 0.0697 mm; d>=0.5 stopped before rim); right-side re-nucleation NOT started (max d right of hole x>0.67 = 0.1454); no right-edge exit. Final NOT severed RF2 0.49761119 kN=95.5762% peak. Fixed 1431472 reference reaches hole, re-nucleates right rim (0.7500,0.6436), exits y~0.629-0.656."
+  },
+  "images": {
+    "mesh_only": "results/validation/adaptive_increment_controller_v1/c2_r5_1431691_harvest_20261227/C2_R5_FINAL_cycle02_mesh_only.png",
+    "damage_only": "results/validation/adaptive_increment_controller_v1/c2_r5_1431691_harvest_20261227/C2_R5_FINAL_cycle02_damage_only.png",
+    "overlay": "results/validation/adaptive_increment_controller_v1/c2_r5_1431691_harvest_20261227/C2_R5_FINAL_RF_u_OVERLAY_20261227.png"
+  },
+  "corrected_submission": {
+    "pbs_job_id": "1431693.mmaster02",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R6",
+    "state": "R",
+    "resume_from_cycle": 2,
+    "same_remote_dir_as_R5": true,
+    "retained_peak_rf2_kN": 0.52064362,
+    "band_include_damage_threshold": 0.15,
+    "corridor_full_plate": true,
+    "receiver_allowed_max_level": 8,
+    "exclude_plate_boundary_low_damage": true,
+    "hole_clearance_mm": 0.03,
+    "datacheck": "PASS_BOTH"
+  }
+}
