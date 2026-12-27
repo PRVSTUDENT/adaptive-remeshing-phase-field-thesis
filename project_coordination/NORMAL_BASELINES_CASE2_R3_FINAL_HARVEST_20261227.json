@@ -1,0 +1,58 @@
+{
+  "stage": "CASE2_R3_CLEAN_FINAL_HARVEST_EXIT0_COMPLETE_FRACTURE",
+  "job": {
+    "pbs": "1431472.mmaster02",
+    "job_name": "PK_NORM_R3_CASE2R3_LONGQ_EQ",
+    "queue": "longq",
+    "state": "F",
+    "exit_status": 0,
+    "termination_reason": "Normal Abaqus completion at Step-2 end (final frame Step-2 increment 11803, Arc Length 1.142); zero error messages; 0 cutbacks. Complete fracture achieved before/at termination; not a truncation.",
+    "walltime": "56:44:23",
+    "walltime_s": 204263,
+    "cput": "57:02:38",
+    "abaqus_wall_s": 204238,
+    "memory_peak_gb": 3
+  },
+  "solver_counts": {"increments": 11825, "cutbacks": 0, "iterations": 30490},
+  "mesh": {"elements": 50024, "cpe4": 39160, "cpe3": 10864, "mesh_nodes": 44996, "odb_instance_nodes": 44997},
+  "curve": {
+    "points": 11826,
+    "starts_at": [0.0, 0.0],
+    "peak": {"rf2_kn": 0.54471624, "u2_mm": 0.0051608363, "step": 2, "increment": 400},
+    "final": {"step": 2, "increment": 11803, "u2_mm": 0.0093951964, "rf2_kn": 0.0017551067, "pct_of_peak": 0.3222},
+    "complete_fracture": true,
+    "severance_criterion": "RF2 <= 5% peak (0.0272358 kN); final 0.3222% of peak",
+    "csv": "project_coordination/logs/c2r3_final_rf_u.csv"
+  },
+  "final_damage": {
+    "max": 1.0,
+    "mean": 0.067974,
+    "hole": {"center_mm": [0.65, 0.65], "radius_mm": 0.09966},
+    "d_gt_0.5": {"count": 1582, "x_mm": [0.4968, 0.99938], "y_mm": [0.4932, 0.6632], "rightmost_mm": [0.99938, 0.65625], "components": {"left_notch_to_hole": {"size": 447, "hole_arrival_mm": [0.6116, 0.5573]}, "right_hole_to_edge": {"size": 1135, "re_nucleation_mm": [0.74997, 0.64364], "reaches_right_edge": true, "exit_approx_mm": [0.99938, 0.65625]}}},
+    "d_gt_0.9": {"count": 526, "x_mm": [0.5005, 0.99929], "y_mm": [0.4984, 0.6482], "rightmost_mm": [0.99929, 0.62876], "components": {"left_notch_to_hole": {"size": 147, "hole_arrival_mm": [0.6116, 0.5573]}, "right_hole_to_edge": {"size": 379, "re_nucleation_mm": [0.74997, 0.64364], "reaches_right_edge": true, "exit_approx_mm": [0.99929, 0.62876]}}},
+    "crack_path_summary": "Left pre-crack from notch tip ~(0.50,0.50) curves up-right and arrives at central-hole lower-left rim ~(0.6116,0.5573); damage re-nucleates on right side of central hole ~(0.7500,0.6436) and exits right edge x=1.0 at y~0.629-0.656. Central hole connected to right edge by damage; no secondary holes in this geometry."
+  },
+  "replaces_original_reference": {
+    "replaces_1430228": true,
+    "reason": "1431472 reproduces the identical peak 0.54471624 kN at identical u2 0.0051608363 mm and reaches complete fracture (terminal 0.3222% peak, Exit 0, 56:44:23), whereas 1430228 was a 36 h wall-time truncation (Exit 247, 35:55:12, terminal u2 0.008301737, RF2 0.0023476205 = 0.431% peak)."
+  },
+  "peak_differences_vs_fixed_1431472": {
+    "fixed_clean_peak_kn": 0.54471624,
+    "thesis_incremental_V21": {"peak_kn": 0.64017208, "u2_mm": 0.006068, "diff_kn": 0.09545584, "diff_pct": 17.5240},
+    "fresh_V21DISC4L0_backup": {"peak_kn": 0.54208164, "u2_mm": 0.00516514, "diff_kn": -0.0026346, "diff_pct": -0.4837},
+    "improved_autodrive_1431571": {"solver_peak_kn": 0.52069294, "gate_peak_kn": 0.52063799, "u2_mm": 0.0048651429, "diff_solver_kn": -0.0240233, "diff_solver_pct": -4.4102, "diff_gate_kn": -0.02407825, "diff_gate_pct": -4.4203, "note": "V21DISC6L0 guardfix run failed Exit1 at cycle2 prepare (DONOR_H_GUARD_UNSATISFIED), last accepted cycle1; not severed"}
+  },
+  "overlay": {
+    "png": "figures/normal_baseline_r3/case2_rf_u_overlay_r3final_vs_original_thesisincremental_autodrive_20261227.png",
+    "pdf": "figures/normal_baseline_r3/case2_rf_u_overlay_r3final_vs_original_thesisincremental_autodrive_20261227.pdf",
+    "curves": ["fixed 1431472", "original fixed 1430228", "thesis incremental V21", "fresh V21DISC4L0 backup", "improved autodrive 1431571 progress"]
+  },
+  "figures": {
+    "mesh_only": "figures/normal_baseline_r3/case2_r3final_mesh_only_20261227.png",
+    "damage_only": "figures/normal_baseline_r3/case2_r3final_damage_only_20261227.png",
+    "style": "inferno, fixed d=0-1, colorbar label 'Phase-field damage, d', no titles, no mesh overlay"
+  },
+  "running_jobs_untouched": ["1431580", "1431562", "1430587"],
+  "model_used": ["commandcode-deepseek-v4.1-flash"],
+  "master_goal_status": "OPEN"
+}
