@@ -1,0 +1,246 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C3R6-HARVEST-C3R7-20261227-037]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C3R6-HARVEST-C3R7-20261227-037",
+  "task_id": "AUTODRV_C3R6_HARVEST_R7_20261227_037",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Case3 R6 1431623 F Exit0 but NOT severed (c16, 35.1207% peak): c17 max coverage halvings8 on right-side central-hole re-nucleation nodes d0.1502-0.1576 just beyond 0.5mm hole clearance; generic band_include_damage_threshold 0.5->0.15 aligns receiver band with coverage damage threshold (3 right-rim centers vs 0); Case3 R7 1431692 R submitted from accepted c16; Case2 R5 1431691 R and Case4 R4 1431676 R untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "e5e45d8ef9f241a1201d6d827ab488c5fd7be420",
+  "model_used": "Command Code coordinator (DeepSeek session: Case3 R6 harvest/root-cause, generic damage-band threshold alignment in case3_v22, offline band-center test, preflight PASS_BOTH, Case3 R7 submission 1431692 R, PAD HND037). Free watcher subagent model stealth/glyph-cluster:free was used earlier in campaign for read-only qstat watching; this turn qstat checked directly; no new free-subagent task this turn.",
+  "pbs_ids_immediate": {
+    "1431623.mmaster02": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R6",
+      "queue": "longq",
+      "state": "F",
+      "exit_status": 0,
+      "walltime": "08:24:55",
+      "reported_elapsed_sec": 30293,
+      "cput": "08:19:58",
+      "mem_kb": 39381104,
+      "exec_host": "mnode005/1",
+      "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+      "termination_reason": "COVERAGE_GUARD_MAX_HALVINGS_8_PRESERVE_FOR_REVIEW",
+      "severed": false
+    },
+    "1431692.mmaster02": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R7",
+      "queue": "longq",
+      "state": "R",
+      "resume_from_cycle": 16,
+      "retained_peak_rf2_kN": 4.7555836,
+      "severance_threshold_kN": 0.23777918,
+      "band_include_damage_threshold": 0.15,
+      "hole_clearance_mm": 0.5,
+      "datacheck": "PASS_BOTH",
+      "walltime_hours": 168,
+      "memory_gb": 64,
+      "submitted_exactly_one": true,
+      "preflight_proof": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v21disc6l0_peakb_guardfix_r7_lq64_entryq/TECHNICAL_PREFLIGHT_PROOF_SUBMIT_20261227_C3_R7.json"
+    },
+    "1431691.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "elapsed_at_check": "00:14",
+      "role": "Case2 R5 untouched"
+    },
+    "1431676.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "elapsed_at_check": "03:43",
+      "role": "Case4 R4 untouched"
+    }
+  },
+  "harvest_1431623": {
+    "last_accepted_cycle": 16,
+    "last_accepted_attempt": "cycle16_att01_h0_r6",
+    "peak": {
+      "solver_increment_rf2_kN": 4.8718279,
+      "solver_u2_mm": 0.067725638,
+      "retained_gate_peak_rf2_kN": 4.7555836,
+      "retained_peak_u2_mm": 0.067865326,
+      "fixed_peak_rf2_kN": 4.820729,
+      "fixed_peak_u2_mm": 0.07055151,
+      "delta_solver_vs_fixed_kN": 0.0510989,
+      "delta_solver_vs_fixed_pct": 1.05998,
+      "delta_retained_vs_fixed_kN": -0.0651454,
+      "previous_thesis_peak_rf2_kN": 4.0531747
+    },
+    "final_u2_mm": 0.15575595,
+    "final_rf2_kN": 1.670192,
+    "terminal_rf2_pct_of_gate_peak": 35.1207,
+    "terminal_rf2_pct_of_solver_peak": 34.2829,
+    "severance_threshold_kN": 0.23777918,
+    "severed": false,
+    "complete_fracture_reached": false,
+    "snaps": {
+      "count": 8,
+      "events": [
+        {
+          "cycle": 6,
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "jump_pct": -5.1551
+        },
+        {
+          "cycle": 7,
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "jump_pct": -5.9281
+        },
+        {
+          "cycle": 8,
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "jump_pct": -7.567
+        },
+        {
+          "cycle": 9,
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "jump_pct": -8.4293
+        },
+        {
+          "cycle": 10,
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "jump_pct": -8.6854
+        },
+        {
+          "cycle": 11,
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "jump_pct": -8.5298
+        },
+        {
+          "cycle": 12,
+          "status": "ACCEPTED_DOCUMENTED_SNAP",
+          "jump_pct": -7.4223
+        },
+        {
+          "cycle": 13,
+          "status": "ACCEPTED_SNAP_EXCEPTION",
+          "jump_pct": -6.7261
+        }
+      ],
+      "note": "cycles6-12 documented-snap generic gate; cycle13 snap exception; R6 had no new snap events"
+    },
+    "healing": {
+      "d_healing_max": 0,
+      "h_healing_max": 0
+    },
+    "guard": {
+      "total_rejected": 52,
+      "coverage_enlarge_events": 23,
+      "coverage_halve_events": 29,
+      "gate_breach_halves": 1,
+      "rejected_status_counts": {
+        "REJECTED_COVERAGE_GUARD": 51,
+        "REJECTED_GATE_BREACH": 1
+      },
+      "cycle17_stop_detail": "COVERAGE_GUARD_MAX_HALVINGS_8 at c17 h8 on 4-6 right-side central-hole re-nucleation nodes x~46-47,y~50-52 d0.1502-0.1576 just outside 0.5mm hole clearance; outside current refined band; tip still x=35.528,y=62.686"
+    },
+    "elements": {
+      "donor": 6954,
+      "final_accepted": 50954,
+      "final_q4": 26130,
+      "final_t3": 24824,
+      "final_nodes": 38776,
+      "max_accepted": 50954,
+      "max_rejected": 51137
+    },
+    "cost_including_rejected": {
+      "total_cycle_sec": 92276.372,
+      "total_solve_sec": 57706.045,
+      "total_rejected_cycle_sec": 71300.978,
+      "total_rejected_solver_sec": 44930.213,
+      "history_vs_continuation": "R6 resumed from accepted c12 and includes c12-c16 accepted continuation plus donor/pre-resume and all 52 rejected attempts; total all work in 30293s PBS run"
+    },
+    "crack_path": {
+      "main_d_ge_0p5_component": {
+        "size_elems": 6203,
+        "x_min": 9.98,
+        "x_max": 35.55,
+        "y_min": 60.61,
+        "y_max": 70.35
+      },
+      "tip_max_x_d_ge_0p5_mm": [
+        35.528198,
+        62.685798,
+        0.5534
+      ],
+      "central_hole_center_radius_mm": [
+        36.5,
+        51.0,
+        10.0
+      ],
+      "central_hole_arrival": true,
+      "central_hole_arrival_detail": "235 rim nodes d>=0.5 within 1.5mm; min rim distance 0.0mm; max d within 1.5mm rim 1.0; tip-to-central-hole rim ~1.68mm, crack reached upper-left rim",
+      "re_nucleation_point": null,
+      "right_side_re_nucleation_detail": "subthreshold damage max 0.1876 in right-rim region x>37.5; c17 blocker nodes x~46-47,y~50-52 d0.1502-0.1576 just beyond 0.5mm hole clearance; no d>=0.5 re-nucleation component yet",
+      "right_edge_exit_y_mm": null,
+      "lower_small_hole_damage": {
+        "d_ge_0p5_rim_nodes_1p5mm": 0,
+        "max_d_within_1p5mm_rim": 0.0
+      },
+      "upper_small_hole_damage": {
+        "d_ge_0p5_rim_nodes_1p5mm": 0,
+        "max_d_within_1p5mm_rim": 0.0
+      },
+      "secondary_small_hole_summary": "Both lower (20,20,r5) and upper (20,100,r5) small holes have zero d>=0.5 and zero d>=0.15 rim damage within 1.5mm; no secondary small-hole damage. Fixed BAND8 reference: lower small hole damage 57 elems/83 rim nodes, upper intact, central upper-left arrival (35.75,60.74), re-nucleation lower-right rim (46.3,47), exit y~43.9.",
+      "path_summary": "Adaptive R6 crack from notch root (10,70) advances along main d>=0.5 band x9.98-35.55,y60.61-70.35 to tip (35.528,62.686); central-hole arrival achieved upper-left rim (235 d>=0.5 rim nodes, maxd1.0). Right-side re-nucleation remains subthreshold (right-rim maxd0.1876; c17 nodes d0.1502-0.1576 outside refined), no right-edge exit. Small holes intact. Final not severed at 35.1207% peak."
+    },
+    "rfu_csv": "results/validation/adaptive_increment_controller_v1/c3_r6_1431623_harvest_20261227/C3_PEAKB_R6_FINAL_RF_u_FROM_ZERO_20261227.csv",
+    "harvest_json": "results/validation/adaptive_increment_controller_v1/c3_r6_1431623_harvest_20261227/C3_R6_HARVEST_20261227.json"
+  },
+  "diagnosis_fix": {
+    "root_cause": "c17 halving exhausted max8 on 4-6 nodes right of central hole (x~46-47,y~50-52) with d=0.1502-0.1576, beyond hole_clearance0.5mm and outside receiver refinement/h-guard band centered only on tip/wake and d>=0.5 hotspots. This is early re-nucleation damage > coverage threshold0.15 but below default band_include_damage_threshold0.5, so halving advance could not refine it.",
+    "generic_fix": "Aligned receiver refinement/h-guard band centers with coverage damage threshold: coverage_guard.band_include_damage_threshold 0.5->0.15 in case3_v22 via existing driver option. Donor nodes d>=0.15 become band centers, so right-rim re-nucleation damage is refined rather than exempted; hole_clearance0.5 unchanged; h<=l0/2, d>=0.15, coarse-ahead4*l0, enlargements3, halvings8, hold5%, healing0, snaps/severance unchanged. Not outer-boundary exemption; that would be inapplicable because these are interior right-rim active damage nodes.",
+    "tests": "CASE3_C17_BAND_ALIGNMENT_TEST_PASS on actual c16 snapshot: h_guard_band_centers threshold0.15 includes 3 centers near right rim (45.5<=x<=48,48.5<=y<=53) vs 0 at threshold0.5; config load and preflight PASS_BOTH."
+  },
+  "queue_state": {
+    "running": [
+      "1431692 Case3 R7 R",
+      "1431691 Case2 R5 R",
+      "1431676 Case4 R4 R"
+    ],
+    "queued": [],
+    "disturbed_jobs": [],
+    "duplicates_submitted": 0
+  },
+  "image_manifest": [
+    {
+      "case_id": "case3",
+      "kind": "rf_u_overlay",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/c3_r6_1431623_harvest_20261227/C3_R6_FINAL_RF_u_OVERLAY_20261227.png",
+      "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e5e45d8ef9f241a1201d6d827ab488c5fd7be420/results/validation/adaptive_increment_controller_v1/c3_r6_1431623_harvest_20261227/C3_R6_FINAL_RF_u_OVERLAY_20261227.png",
+      "mesh_source_revision": "e5e45d8ef9f241a1201d6d827ab488c5fd7be420",
+      "pbs_job_id": "1431623.mmaster02"
+    },
+    {
+      "case_id": "case3",
+      "kind": "final_mesh_only_cycle16",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/c3_r6_1431623_harvest_20261227/C3_R6_FINAL_cycle16_mesh_only.png",
+      "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e5e45d8ef9f241a1201d6d827ab488c5fd7be420/results/validation/adaptive_increment_controller_v1/c3_r6_1431623_harvest_20261227/C3_R6_FINAL_cycle16_mesh_only.png",
+      "mesh_source_revision": "e5e45d8ef9f241a1201d6d827ab488c5fd7be420",
+      "pbs_job_id": "1431623.mmaster02"
+    },
+    {
+      "case_id": "case3",
+      "kind": "final_damage_only_cycle16",
+      "repository_path": "results/validation/adaptive_increment_controller_v1/c3_r6_1431623_harvest_20261227/C3_R6_FINAL_cycle16_damage_only.png",
+      "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e5e45d8ef9f241a1201d6d827ab488c5fd7be420/results/validation/adaptive_increment_controller_v1/c3_r6_1431623_harvest_20261227/C3_R6_FINAL_cycle16_damage_only.png",
+      "mesh_source_revision": "e5e45d8ef9f241a1201d6d827ab488c5fd7be420",
+      "pbs_job_id": "1431623.mmaster02"
+    }
+  ],
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_failure_fix_and_continuation",
+    "numerical_uncertainty": "Case3 R6 F Exit0 stopped at c17 max halvings8 on right-rim re-nucleation nodes d0.1502-0.1576; final RF2 1.670192kN=35.1207% peak not severed. Band threshold alignment tested on c16 snapshot (3 centers vs 0); R7 1431692 running from accepted c16; remaining progression/re-nucleation/exit/severance unproven.",
+    "expected_numerical_result": "Case3 R7 refines right-rim d>=0.15 re-nucleation damage as receiver band centers, passes c17, progresses to d>=0.5 right-side re-nucleation and right-edge exit, and reaches complete fracture RF2<=0.23777918kN while preserving zero healing and thresholds.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "APPROVE or DIAGNOSE Case3 R7 generic band_include_damage_threshold 0.15 change and Case3 R6 classification/harvest; inspect images/overlay and secondary small-hole/right-rim evidence; supervise 1431692 R, 1431691 R, 1431676 R. Case3 R6 remains NOT severed at 35.1207% retained peak; no duplicate submitted.",
+    "artifacts_note": "All harvest CSVs/images and R7 package committed at e5e45d8ef9f241a1201d6d827ab488c5fd7be420."
+  }
+}
