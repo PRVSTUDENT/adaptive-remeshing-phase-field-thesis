@@ -1,0 +1,118 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C3R5-FAIL-TOLERANCE-C3R6-20261227-034]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C3R5-FAIL-TOLERANCE-C3R6-20261227-034",
+  "task_id": "AUTODRV_C3R5_FAIL_TOLERANCE_C3R6_20261227_034",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Case3 R5 1431621 Exit1 c13 attempt1 prepare ROLLBACK_U2_HOLD_BELOW_ACCEPTED_DONOR 1e-9mm rounding; generic 1e-8mm tolerance fix + 3/3 tests; Case3 R6 1431623 R submitted from accepted c12; Case2 R4 1431619 and Case4 R3 1431580 untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "e40a8e691c152ab2a8c565a25ab4a01ac8ba8673",
+  "model_used": "Command Code coordinator (Case3 R5 exact traceback/root-cause diagnosis, generic u2_hold_not_below_accepted 1e-8mm rounding tolerance in driver, 3/3 offline tests, Case3 R6 config/package/preflight/submission 1431623 R, watcher PID 29836; no changes to running 1431619/1431580).",
+  "pbs_ids_immediate": {
+    "1431621.mmaster02": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R5",
+      "queue": "longq",
+      "state": "F",
+      "exit_status": 1,
+      "walltime": "00:10:27",
+      "failure_stage": "cycle13 attempt1 prepare_cycle_attempt before solve",
+      "root_cause": "ROLLBACK_U2_HOLD_BELOW_ACCEPTED_DONOR hold=0.10575595 accepted_donor=0.105755951 (1e-9 mm decimal-reporting rounding mismatch)",
+      "last_accepted_cycle": 12,
+      "final_u2_mm": 0.10575595,
+      "final_rf2_kN": 1.89049,
+      "severed": false
+    },
+    "1431623.mmaster02": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R6",
+      "queue": "longq",
+      "state": "R",
+      "resume_from_cycle": 12,
+      "retained_peak_rf2_kN": 4.7555836,
+      "severance_threshold_kN": 0.23777918,
+      "u2_hold_compare_tol_mm": 1e-08,
+      "receiver_allowed_max_level": 8,
+      "datacheck": "PASS_BOTH",
+      "submitted_exactly_one": true
+    },
+    "1431619.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "role": "Case2 R4 unchanged"
+    },
+    "1431580.mmaster02": {
+      "queue": "longq",
+      "state": "R",
+      "role": "Case4 R3 unchanged"
+    }
+  },
+  "fix": {
+    "generic_fix": "u2_hold_not_below_accepted compares reported hold vs accepted donor displacement with configurable 1e-8 mm decimal-rounding tolerance (cycle.u2_hold_compare_tol_mm). True rollback larger than tolerance remains rejected; physical gates unchanged.",
+    "tests": "3 passed: reported rounding mismatch 0.10575595 vs 0.105755951 allowed; exact allowed; real rollback .09325595 vs .105755951 rejected."
+  },
+  "queue_state": {
+    "running": [
+      "1431580",
+      "1431619",
+      "1431623"
+    ],
+    "queued": [],
+    "running_untouched": [
+      "1431580",
+      "1431619"
+    ],
+    "priority": [
+      "Case3",
+      "Case1",
+      "Case2",
+      "Case4"
+    ]
+  },
+  "automation": {
+    "auto_harvest_watcher_pid": 29836,
+    "watched_jobs": [
+      "1431580.mmaster02",
+      "1431619.mmaster02",
+      "1431623.mmaster02"
+    ]
+  },
+  "artifact_links": {
+    "traceback_evidence": {
+      "path": "results/validation/adaptive_increment_controller_v1/c3_r5_1431621_failed_harvest_20261227/evidence/full_history.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e40a8e691c152ab2a8c565a25ab4a01ac8ba8673/results/validation/adaptive_increment_controller_v1/c3_r5_1431621_failed_harvest_20261227/evidence/full_history.json"
+    },
+    "driver_fix": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e40a8e691c152ab2a8c565a25ab4a01ac8ba8673/results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py"
+    },
+    "tolerance_test": {
+      "path": "results/validation/adaptive_increment_controller_v1/tests/test_u2_hold_tolerance.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e40a8e691c152ab2a8c565a25ab4a01ac8ba8673/results/validation/adaptive_increment_controller_v1/tests/test_u2_hold_tolerance.py"
+    },
+    "r6_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v21.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e40a8e691c152ab2a8c565a25ab4a01ac8ba8673/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_v21.json"
+    },
+    "r6_build": {
+      "path": "results/validation/adaptive_increment_controller_v1/C3_PEAKB_R6_PACKAGE_BUILD_20261227.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e40a8e691c152ab2a8c565a25ab4a01ac8ba8673/results/validation/adaptive_increment_controller_v1/C3_PEAKB_R6_PACKAGE_BUILD_20261227.json"
+    },
+    "r6_receipt": {
+      "path": "project_coordination/C3_1431623_PEAKB_R6_SUBMISSION_20261227.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e40a8e691c152ab2a8c565a25ab4a01ac8ba8673/project_coordination/C3_1431623_PEAKB_R6_SUBMISSION_20261227.json"
+    }
+  },
+  "requested_supervisor_response": {
+    "instructions": "Return exactly ONE json-fenced JSON object with protocol=CHATGPT_SUPERVISOR_V1 matching correlation_id/task_id/goal_id, canonical_rules_sha256, decision, action, master_goal_status=OPEN, next_instruction_to_antigravity and next_operation research_contract. Review generic hold tolerance fix/tests and Case3 R6 1431623 running."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_failure_fix_and_continuation",
+    "numerical_uncertainty": "Case3 R5 failed before solve on 1e-9mm guard rounding; generic 1e-8mm tolerance tested 3/3. R6 1431623 running from accepted c12 (RF2 1.89049 kN=39.7531% peak); live progression/severance unproven. Case2 R4/4 R3 running untouched.",
+    "expected_numerical_result": "Case3 R6 passes cycle13 prep with tolerance and receiver level headroom, progresses beyond c12 toward central-hole arrival/re-nucleation/right-edge exit and RF2<=0.23777918 kN.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
