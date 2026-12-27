@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R3",
+  "campaign_id": "AUTODRV_V1_CASE2_V21DISC6L0_GUARDFIX_R3",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v28.json",
+  "config_u2_advance_mm": 0.0006,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v21disc6l0_guardfix_r3_lq64_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R3_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "c826009e26ef93f7472eb746d4e497541308f9f20201b8f7a394686c8bfb780a",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v28.json": "e6a209e512590b88a7abcea3a7405d5e8db34dffe63276b444eab47f9f9893a8",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "5c0fcb1cee650057185c52772e581eb2031cb095a90dac5744237fd5f59b868d"
+  },
+  "files": {
+    "AUTODRV_C2_BUNDLE.tar.gz": "930c1f1e6b9a4bdccef5d8e26a12e4668c14fff637a0a85c3ea67e1bc7108883",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R3.pbs": "3749d202c520e0e8c4aaa15ac3e0da64d294cb55ec69dc83a25b07d62f127f19"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V21DISC6L0_GUARDFIX_R3",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_entryq/submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R3.pbs\"",
+      "command_sha256": "03229c17c6c695d77ff5831c04924c84b474b55bf2e4d2774e3a2c128cfaf39e",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R3",
+      "input": "AUTODRV_C2_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R3.pbs",
+      "purpose": "Autonomous Method C case2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN_V21DISC6L0_GUARDFIX_R3",
+  "purpose": "Case2 R3 continuation from valid accepted c6 after coverage halving-cap stop at c7; hole-clearance coverage alignment 0.02 mm with transparent exclusion; generic invariant documented snap; retained peak 0.52063799 kN target 0.0260319 kN; priority after Case3 R4 and Case4 R3 running.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R3",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

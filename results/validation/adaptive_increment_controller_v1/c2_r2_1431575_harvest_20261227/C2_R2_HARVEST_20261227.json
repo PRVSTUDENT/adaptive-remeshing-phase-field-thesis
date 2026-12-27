@@ -1,0 +1,147 @@
+{
+  "schema": "C2_R2_1431575_HARVEST_V1",
+  "date": "2026-12-27",
+  "case_id": "case2",
+  "pbs": {
+    "job_id": "1431575.mmaster02",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R2",
+    "queue": "longq",
+    "state": "F",
+    "exit_status": 0,
+    "walltime": "07:27:52",
+    "walltime_sec": 26872,
+    "cput": "07:15:24",
+    "cput_sec": 26124
+  },
+  "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+  "termination_reason": "COVERAGE_GUARD_MAX_HALVINGS_10_PRESERVE_FOR_REVIEW",
+  "complete_fracture_reached": false,
+  "severed": false,
+  "last_accepted_cycle": 6,
+  "last_accepted_attempt": "cycle06_att09_h8_r1",
+  "last_accepted_status": "ACCEPTED",
+  "peak": {
+    "solver_increment_rf2_kN": 0.56254579,
+    "solver_u2_mm": 0.0053856638,
+    "gate_peak_rf2_kN": 0.52063799,
+    "fixed_clean_1431472_peak_rf2_kN": 0.54471624,
+    "fixed_peak_ref_csv": 0.54471624,
+    "delta_vs_clean_fixed_kN": 0.017829550000000083,
+    "delta_vs_clean_fixed_pct": 3.273181280587501,
+    "previous_thesis_fresh_disc_peak_rf2_kN": 0.54208164
+  },
+  "final": {
+    "u2_mm": 0.0059362367,
+    "rf2_kN": 0.40928646,
+    "pct_peak": 78.61248465560494,
+    "severance_threshold_kN": 0.0260319,
+    "severed": false
+  },
+  "guard": {
+    "continuation_rejected_attempts": 31,
+    "history_rejected_attempts": 0,
+    "total_rejected": 31,
+    "coverage_halve_events": 27,
+    "coverage_enlarge_events": 4,
+    "gate_breach_halves": 0,
+    "cycle7_stop": "COVERAGE_GUARD_MAX_HALVINGS_10 at h10 on 1 node maxd~0.1500 node3232 right central-hole rim",
+    "snap_events": []
+  },
+  "healing": {
+    "all_rows_d_max": 0,
+    "all_rows_h_max": 0
+  },
+  "elements": {
+    "donor": 6371,
+    "final_accepted": 9279,
+    "final_q4": 5591,
+    "final_t3": 3688,
+    "final_nodes": 7709,
+    "max_accepted": 9279,
+    "max_rejected": 9279
+  },
+  "cost": {
+    "history_through_cycle_1": {
+      "rows": 2,
+      "accepted": 2,
+      "rejected": 0,
+      "solver_sec": 1225.517,
+      "total_cycle_sec": 1346.063,
+      "rejected_total_cycle_sec": 0,
+      "rejected_solver_sec": 0
+    },
+    "continuation_after_cycle_1": {
+      "rows": 36,
+      "accepted": 5,
+      "rejected": 31,
+      "solver_sec": 24181.991,
+      "total_cycle_sec": 26864.018,
+      "rejected_total_cycle_sec": 23044.02,
+      "rejected_solver_sec": 20745.366
+    },
+    "recorded_totals": {
+      "accepted_cycle_attempts_count": 6,
+      "accepted_preprocessing_sec": 121.366,
+      "accepted_solve_sec": 3887.302,
+      "attempt_rows": 38,
+      "coarse_donor_preprocessing_sec": 0.212,
+      "coarse_donor_solve_sec": 774.84,
+      "interrupted_preprocessing_sec": 0.0,
+      "interrupted_solve_sec": 0.0,
+      "preprocessing_share_pct": 2.21,
+      "rejected_attempts_count": 31,
+      "rejected_preprocessing_sec": 500.784,
+      "rejected_share_pct": 81.69,
+      "rejected_solve_sec": 20745.366,
+      "solve_share_pct": 90.07,
+      "total_cutbacks": 0,
+      "total_cycle_sec": 28210.08,
+      "total_increments": 5050,
+      "total_iterations": 28260,
+      "total_postprocess_sec": 2179.973,
+      "total_preprocessing_sec": 622.362,
+      "total_rejected_cycle_sec": 23044.02,
+      "total_solve_sec": 25407.508
+    }
+  },
+  "rfu": {
+    "csv": "results/validation/adaptive_increment_controller_v1/c2_r2_1431575_harvest_20261227/C2_V21DISC6L0_R2_FINAL_RF_u_FROM_ZERO_20261227.csv",
+    "rows": 1075,
+    "peak": [
+      0.0053856638,
+      0.56254579
+    ],
+    "terminal": [
+      0.0059362367,
+      0.40928646
+    ]
+  },
+  "crack_path": {
+    "damaged_elems_d_ge_0p5": 578,
+    "components": 1,
+    "tip_max_x": [
+      0.612905,
+      0.557135,
+      0.5427
+    ],
+    "central_hole_damaged_rim_nodes": 466,
+    "central_hole_min_rim_dist_mm": -0.0,
+    "tip_to_hole_rim_mm": -0.0,
+    "hole_untouched": true,
+    "path_summary": "Notch tip (0.5,0.5) -> final tip near central-hole lower-left rim (0.6129,0.5571); central-hole arrival at rim; no re-nucleation/right exit yet; adopted max-halvings stop on subthreshold right rim node d~0.1500; fix aligns 0.02mm clearance; R3 1431591 R submitted."
+  },
+  "images": {
+    "mesh_only": "results/validation/adaptive_increment_controller_v1/c2_r2_1431575_harvest_20261227/C2_R2_FINAL_cycle06_mesh_only.png",
+    "damage_only": "results/validation/adaptive_increment_controller_v1/c2_r2_1431575_harvest_20261227/C2_R2_FINAL_cycle06_damage_only.png",
+    "overlay": "results/validation/adaptive_increment_controller_v1/c2_r2_1431575_harvest_20261227/C2_R2_FINAL_RF_u_OVERLAY_20261227.png"
+  },
+  "corrected_submission": {
+    "pbs_job_id": "1431591.mmaster02",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R3",
+    "state": "R",
+    "resume_from_cycle": 6,
+    "retained_peak_rf2_kN": 0.52063799,
+    "hole_clearance_mm": 0.02,
+    "datacheck": "PASS_BOTH"
+  }
+}
