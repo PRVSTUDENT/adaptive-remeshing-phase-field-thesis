@@ -1,0 +1,215 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-V2D030-FRESH-START-C3-C2-20261228-045]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-V2D030-FRESH-START-C3-C2-20261228-045",
+  "task_id": "AUTODRV_V2D030_FRESH_START_C3_C2_20261228_045",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Fresh-start V2 aligned d>=0.30 validation: framework Step-0 R=6*l0 notch disc + every-hole thin annulus from initial coarse mesh; C3 4671->18453, C2 2906->6371; DATACHECK PASS_BOTH; fresh C3 1431838 R then fresh C2 1431839 Q; R9 1431836/1431837 remain R unchanged",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "a70aa631d88aa805779ad0cff39cbdbf8e02c343",
+  "model_used": "Command Code coordinator (DeepSeek session): fresh-start Step-0 runtime module, fresh V2 configs, offline mesh/audit/images, package build/registration/VerifyOnly/submission, runtime audit verification, PAD handoff. Free subagent model stealth/glyph-cluster:free used guarded SSH qstat/run-dir/log verification; it confirmed R9 R and fresh C2 Q and early fresh C3 coarse-donor fresh state, while coordinator subsequently verified runtime Step-0 audit 4671->18453 and wide qstat names/states.",
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030",
+  "fresh_start_policy": "Start from initial coarse mesh only; framework runtime generates Step-0: R=6*l0 disc at notch/crack tip, thin r+0.5*l0 annulus around every hole, h<=l0/2; no hand-built donor, no predefined crack path, no broad-band pre-refinement. Only disc+annulus elements marked; conforming red-green transition closure recorded in audit.",
+  "cases": {
+    "case3": {
+      "initial_coarse_elems": 4671,
+      "initial_coarse_nodes": 4812,
+      "step0_refined_elems": 18453,
+      "step0_refined_nodes": 14848,
+      "q4": 9280,
+      "t3": 9173,
+      "disc_center_xy_mm": [
+        10.0,
+        70.0
+      ],
+      "disc_radius_l0_mult": 6.0,
+      "disc_radius_mm": 1.71,
+      "disc_elems": 2119,
+      "disc_max_h_over_l0": 0.44099,
+      "annulus_holes": [
+        {
+          "x": 36.5,
+          "y": 51.0,
+          "r": 10.0
+        },
+        {
+          "x": 20.0,
+          "y": 20.0,
+          "r": 5.0
+        },
+        {
+          "x": 20.0,
+          "y": 100.0,
+          "r": 5.0
+        }
+      ],
+      "annulus_elems": 5118,
+      "annulus_max_h_over_l0": 0.454566,
+      "h_limit_over_l0": 0.5,
+      "outside_union_refined_elems_count": 6092,
+      "outside_union_note": "conforming red-green transition closure only; no broad-band trigger",
+      "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_fresh_r1.json",
+      "config_sha256": "184A2F43BC5BA2EC9787754B79D1B0B9B27DDADE81B9001060EE0E5CD6C0B959",
+      "config_canonical_json_sha256": "3C133A7AF434EE803B37A2B76156AE96A3ECA7E500E3CD466A6648B2D3739003",
+      "runtime_step0_confirmed": {
+        "base_nphys": 4671,
+        "step0_nphys": 18453,
+        "disc_elems": 2119,
+        "annulus_elems": 5118,
+        "disc_center_xy_mm": [
+          10.0,
+          70.0
+        ],
+        "annulus_holes_count": 3,
+        "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030",
+        "runtime_out_deck_sha256": "5AD8D0689B3E4B191C8B4E7B67BBE6451D853844C852DBE36CC96B6B3052C356",
+        "no_prior_checkpoint_evidence": "accepted_cycles=0, donor=null, base_donor=null, history_rows=0, resume_epoch=0; only driver_start+coarse_donor_start at early check"
+      },
+      "images": {
+        "mesh_only": "results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C3_FRESH_V2D030_STEP0_mesh_only.png",
+        "damage_only": "results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C3_FRESH_V2D030_STEP0_damage_only.png"
+      },
+      "datacheck": "PASS_BOTH VerifyOnly before submission",
+      "fresh_pbs": "1431838.mmaster02",
+      "state": "R longq (exec_host=mnode017/1; Elap ~00:03)"
+    },
+    "case2": {
+      "initial_coarse_elems": 2906,
+      "initial_coarse_nodes": 3010,
+      "step0_refined_elems": 6371,
+      "step0_refined_nodes": 5956,
+      "q4": 4995,
+      "t3": 1376,
+      "disc_center_xy_mm": [
+        0.5,
+        0.5
+      ],
+      "disc_radius_l0_mult": 6.0,
+      "disc_radius_mm": 0.045,
+      "disc_elems": 1489,
+      "disc_max_h_over_l0": 0.423928,
+      "annulus_holes": [
+        {
+          "x": 0.65,
+          "y": 0.65,
+          "r": 0.1
+        }
+      ],
+      "annulus_elems": 441,
+      "annulus_max_h_over_l0": 0.44573,
+      "h_limit_over_l0": 0.5,
+      "outside_union_refined_elems_count": 1118,
+      "outside_union_note": "conforming red-green transition closure only; no broad-band trigger",
+      "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_fresh_r1.json",
+      "config_sha256": "F248522FA544B27639DBACA132E82A5685082573E12891678640DC5350FB58FE",
+      "config_canonical_json_sha256": "EFF94023F3B031897C3F9A28BEE8EB5114957F3F2CA6849AAEA72A6EDB8F405C",
+      "images": {
+        "mesh_only": "results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C2_FRESH_V2D030_STEP0_mesh_only.png",
+        "damage_only": "results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C2_FRESH_V2D030_STEP0_damage_only.png"
+      },
+      "datacheck": "PASS_BOTH VerifyOnly before submission",
+      "fresh_pbs": "1431839.mmaster02",
+      "state": "Q longq (submitted after three jobs already running; scheduler comment: user reached server running job limit; allowed to queue)"
+    }
+  },
+  "current_r9_unchanged": {
+    "case3_r9": "1431836.mmaster02 R longq C3 (Elap ~00:24:40 at verification)",
+    "case2_r9": "1431837.mmaster02 R longq C2 (Elap ~00:24:29 at verification)",
+    "note": "Neither R9 job stopped/restarted/duplicated; fresh jobs are separate unique empty run dirs."
+  },
+  "submission_order": [
+    "fresh Case3 1431838",
+    "fresh Case2 1431839"
+  ],
+  "priority": "current Case3 > fresh Case3 > current Case2 > fresh Case2",
+  "image_manifest": [
+    {
+      "case_id": "case3",
+      "kind": "mesh_only",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C3_FRESH_V2D030_STEP0_mesh_only.png",
+      "source_revision": "a70aa631d88aa805779ad0cff39cbdbf8e02c343"
+    },
+    {
+      "case_id": "case3",
+      "kind": "damage_only",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C3_FRESH_V2D030_STEP0_damage_only.png",
+      "source_revision": "a70aa631d88aa805779ad0cff39cbdbf8e02c343"
+    },
+    {
+      "case_id": "case2",
+      "kind": "mesh_only",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C2_FRESH_V2D030_STEP0_mesh_only.png",
+      "source_revision": "a70aa631d88aa805779ad0cff39cbdbf8e02c343"
+    },
+    {
+      "case_id": "case2",
+      "kind": "damage_only",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C2_FRESH_V2D030_STEP0_damage_only.png",
+      "source_revision": "a70aa631d88aa805779ad0cff39cbdbf8e02c343"
+    }
+  ],
+  "artifact_links": {
+    "receipt": {
+      "path": "project_coordination/V2_D030_FRESH_START_VALIDATION_20261228.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/project_coordination/V2_D030_FRESH_START_VALIDATION_20261228.json"
+    },
+    "c3_mesh": {
+      "path": "results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C3_FRESH_V2D030_STEP0_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C3_FRESH_V2D030_STEP0_mesh_only.png"
+    },
+    "c3_damage": {
+      "path": "results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C3_FRESH_V2D030_STEP0_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C3_FRESH_V2D030_STEP0_damage_only.png"
+    },
+    "c2_mesh": {
+      "path": "results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C2_FRESH_V2D030_STEP0_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C2_FRESH_V2D030_STEP0_mesh_only.png"
+    },
+    "c2_damage": {
+      "path": "results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C2_FRESH_V2D030_STEP0_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C2_FRESH_V2D030_STEP0_damage_only.png"
+    },
+    "c3_audit": {
+      "path": "results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C3_FRESH_V2D030_STEP0_AUDIT.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C3_FRESH_V2D030_STEP0_AUDIT.json"
+    },
+    "c2_audit": {
+      "path": "results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C2_FRESH_V2D030_STEP0_AUDIT.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C2_FRESH_V2D030_STEP0_AUDIT.json"
+    },
+    "c3_runtime_audit": {
+      "path": "results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C3_RUNTIME_STEP0_REFINEMENT_AUDIT_1431838.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/V2_FRESH_STEP0_PREVIEW_20261228/C3_RUNTIME_STEP0_REFINEMENT_AUDIT_1431838.json"
+    },
+    "c3_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_fresh_r1.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_fresh_r1.json"
+    },
+    "c2_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_fresh_r1.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_fresh_r1.json"
+    },
+    "step0_module": {
+      "path": "results/validation/adaptive_increment_controller_v1/fresh_start_step0.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/fresh_start_step0.py"
+    },
+    "driver_abq": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a70aa631d88aa805779ad0cff39cbdbf8e02c343/results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py"
+    }
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "fresh_start_step0_validation_and_continuation",
+    "numerical_uncertainty": "Step-0 generation and counts/limits verified offline and Case3 runtime audit; live fresh Case3 progression and fresh Case2 start/progression remain unproven (Case2 queued).",
+    "expected_numerical_result": "Fresh Case3 and Case2 regenerate Step-0 from initial coarse mesh with R=6*l0 notch disc + every-hole annulus and h<=l0/2, then evolve independently under V2 aligned d>=0.30 without disturbing R9 continuations; eventual peak/severance/exit are not yet proven.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Review fresh-start Step-0 implementation, counts/images/configs/hashes, datacheck PASS_BOTH, fresh C3/C2 submission order/queue states, and unchanged R9; continue monitoring all four jobs."
+  }
+}
