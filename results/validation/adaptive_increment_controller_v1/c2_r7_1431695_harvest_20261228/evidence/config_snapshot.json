@@ -1,0 +1,221 @@
+{
+  "config": {
+    "case_id": "case2",
+    "coarse_donor": {
+      "campaign_id": "AUTONOMOUS_DRIVER_V1_CASE2",
+      "causal_cutoff": {
+        "expected_from_recorded": {
+          "elems": 6371,
+          "max_d": 0.30448127,
+          "note": "fresh R=6*l0 notch disc + thin hole annulus donor (6371 elems); causal max_d>=0.30 cutoff unchanged",
+          "rf2_end_kN": 0.5900127863060287,
+          "source": "1429595.mmaster02 Step-1 Inc 190 causal prefix",
+          "u2_mm": 0.0055014286
+        },
+        "fallback": "last_frame",
+        "rule": "max_d_threshold",
+        "scan": "chronological_first_crossing",
+        "threshold": 0.3
+      },
+      "deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_disc6l0_donor_v21/PK_C2_DISC6L0_D0.inp",
+      "job_base": "AUTOC2_DISC6L0_D0",
+      "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+    },
+    "coverage_guard": {
+      "ahead_h_guard_l0": 4.0,
+      "band_include_damage_threshold": 0.15,
+      "band_include_plate_boundary_nodes": false,
+      "coarse_ahead_enlarge_step_l0": 4.0,
+      "coarse_ahead_policy": "enlarge_path_ahead_retry",
+      "damage_threshold": 0.15,
+      "enabled": true,
+      "exclude_plate_boundary_low_damage": true,
+      "hotspot_damage_threshold": 0.3,
+      "hotspot_min_nodes": 1,
+      "max_coarse_ahead_enlargements": 3,
+      "max_coverage_halvings": 10,
+      "notes": "Frozen consolidated framework v1: every guard-relevant damage node uses the same d>=0.15 threshold as receiver band centers; receiver eval radius matches 4*l0 path-ahead guard domain; full-plate corridor bounds; low-d (<0.30) outer-boundary nodes explicitly exempted and recorded; if excluded boundary damage reaches 0.30, connects to active crack or affects boundary exit, stop exemption and refine boundary generically. Hole nodes inside configured hole clearance are exempted identically by coverage guard and receiver/h-guard and recorded transparently. Thresholds unchanged.",
+      "plate_boundary_exclude_max_d": 0.3,
+      "refined_h_over_l0": 0.5,
+      "tip_margin_l0": 2.0
+    },
+    "cycle": {
+      "cosine_ramp_points": 41,
+      "damage_pin": {
+        "saturated_tol": 0.05
+      },
+      "documented_snap_accept": {
+        "disclose": true,
+        "enabled": true,
+        "invariant_abs_tol_pct": 0.0005,
+        "notes": "Generic invariant-hold documented snap from accepted c6 onward; exact hold percentage recorded; no first-attempt snap.",
+        "require_coverage_guard_passed": true,
+        "require_falling_rf2": true,
+        "require_healing_zero": true,
+        "require_invariant_hold_across_halvings": true
+      },
+      "early_intervention": {
+        "advance_scale": 0.5,
+        "enabled": false,
+        "max_d_threshold": 0.2
+      },
+      "hold_gate_pct": 5.0,
+      "iteration_cap": 100,
+      "late_stage": {
+        "enabled": false,
+        "rf2_below_pct_of_peak": 50.0,
+        "step2_num_increments": 100,
+        "step2_settle_frac": 0.49,
+        "u2_advance_mm": 0.00015
+      },
+      "max_cycles": 80,
+      "max_halvings": 3,
+      "refinement": {
+        "final_stage_band": {
+          "enabled": true,
+          "h_limit_over_l0": 0.5,
+          "notes": "Frozen v1: once authentic tip_x >= 0.85*plate_width, refine final rectangular band to right edge at same y extent as selected tip/rightmost hotspot bbox; no pre-seeded future path.",
+          "tip_x_fraction_of_width": 0.85,
+          "x_start_mode": "threshold"
+        },
+        "multi_hotspot": {
+          "damage_node_threshold": 0.3,
+          "disc_radius_l0_mult": 6.0,
+          "enabled": true,
+          "gradual_ring_count": 2,
+          "gradual_ring_width_l0_mult": 1.0,
+          "guard_margin_l0_mult": 2.0,
+          "min_hotspot_nodes": 1,
+          "notes": "Frozen v1: every separated d>=0.30 hotspot gets a 6*l0 disc with conservative 2*l0 guard margin and two 1*l0 gradual outer rings; no future path seeded."
+        },
+        "ratio": 1.25,
+        "red_green": {
+          "allowed_max_level": 8,
+          "apply_arc_snapback": true,
+          "corridor": {
+            "corridor_x_max_mm": 1.0,
+            "corridor_x_min_mm": 0.0,
+            "corridor_y_max_mm": 1.0,
+            "corridor_y_min_mm": 0.0,
+            "damage_node_threshold": 0.15,
+            "half_height_mm": 0.05,
+            "hole_clearance_mm": 0.03,
+            "include_damage_wake": true,
+            "notes": "Frozen v1 corridor: bounds always equal geometry.plate_bounds; tip_ahead=max(12*l0, path_ahead_guard.max_ahead_mm, existing); wake_back=max(0.3*l0, existing); half_height=max(6*l0, existing); hole_clearance is geometry-specific polygon-rim clearance and must be identical for coverage guard and receiver/h-guard.",
+            "tip_ahead_mm": 0.09,
+            "wake_back_mm": 0.00225
+          },
+          "enforce_donor_h_le_l0_half": true,
+          "flank_aware": true,
+          "max_elem_d_elem": 0.6,
+          "max_refinement_iterations": 8,
+          "min_elem_area_mm2": 1e-05,
+          "notes": "C2 V21RFDB_R2: shared red_green_current strategy (as C1/C3/C4), slit/hole-safe conforming green closure with repair; h<=l0/2 band enforced. R4 adds mesh-connected multi-hotspot discs.",
+          "zz_top_count": 150,
+          "zz_top_frac": 0.02
+        },
+        "strategy": "red_green_current"
+      },
+      "retained_peak_rf2_kN": 0.52064362,
+      "rf_tail_extension": {
+        "enabled": false,
+        "notes": "Extend C2 R14 beyond canonical 5% severance (c23 RF2=0.0843% peak, u2=0.007865mm) in clean dedicated run_dir to RF2<=0.01% peak (0.000054 kN); preserves R14 and R15 untouched.",
+        "step2_num_increments": 100,
+        "step2_settle_frac": 0.49,
+        "target_rf2_fraction_of_peak": 0.0001,
+        "u2_advance_mm": 0.00015
+      },
+      "rollback": {
+        "allow_config_change_on_resume": true,
+        "allow_config_change_on_snap_resume": true,
+        "halve_on_step1_hold_breach": true,
+        "policy": "half_advance",
+        "restart_last_accepted_on_resume": false,
+        "resume_after_terminal_snap": true,
+        "resume_from_accepted_cycle": 2
+      },
+      "severance": {
+        "rf2_fraction_of_peak": 0.05
+      },
+      "snap_exception": {
+        "disclose": true,
+        "enabled": true,
+        "max_abs_e_fr_hold_jump_pct": 10.0,
+        "require_falling_rf2": true,
+        "require_healing_zero": true,
+        "rf2_below_pct_of_peak": 40.0
+      },
+      "step1_line_search": false,
+      "step2_extrapolation": "NO",
+      "step2_line_search": false,
+      "step2_max_u2_increment_mm": 1e-05,
+      "step2_num_increments": 80,
+      "step2_ramp": "cosine",
+      "step2_settle_frac": 0.49,
+      "u2_advance_mm": 0.0006,
+      "u2_hold_compare_tol_mm": 1e-08,
+      "wall_budget_sec": 590400.0
+    },
+    "donor_h_guard": {
+      "enabled": true,
+      "eval_radius_l0_mult": 4.0,
+      "max_h_over_l0": 0.5,
+      "refine_radius_l0_mult": 6.0,
+      "tip_radius_l0_mult": 3.0
+    },
+    "framework_template": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V1.json",
+    "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V1",
+    "geometry": {
+      "expected_holes": 1,
+      "hole_center": [
+        0.65,
+        0.65
+      ],
+      "hole_radius": 0.1,
+      "hole_radius_check_tol_mm": 1.5e-05,
+      "notch_root_x_mm": 0.5,
+      "plate_bounds": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "slit_a0": 0.5,
+      "slit_y": 0.5,
+      "tip_d_threshold": 0.5,
+      "tip_rule": "closest_hole_toward"
+    },
+    "l0_mm": 0.0075,
+    "material": {
+      "E_gpa": 210.0,
+      "gc_kn_mm": 0.0027,
+      "k_res": 1e-07,
+      "nu": 0.3,
+      "provenance": "Frozen benchmark constants (G0-03); unchanged by driver."
+    },
+    "path_ahead_guard": {
+      "enabled": true,
+      "max_ahead_mm": 0.085,
+      "max_tip_jump_mm": 0.5,
+      "max_tip_regression_mm": 0.02
+    },
+    "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
+    "solver": {
+      "abaqus_executable": "abaqus",
+      "backend": "abaqus",
+      "cpus": 1,
+      "inactivity_timeout_sec": 7200.0,
+      "job_prefix": "AUTOC2",
+      "memory_gb": 16,
+      "notes": "Single rank serial inside one PBS allocation; no qsub per cycle.",
+      "per_attempt_timeout_sec": 14400.0
+    },
+    "status": "CONFIGURED_CONSOLIDATED_FROZEN_V1",
+    "title": "CASE2 consolidated frozen guard/receiver framework v1",
+    "variant": "C2_GUARDFIX_R6_CONSOLIDATED_CYCLE2_CONSOLIDATED_V1"
+  },
+  "config_sha256": "3DE2717FF2D3438ABB9EB83FCD02C489B66C3475DEDF4745BA5F7DCE2CBE7C6F",
+  "driver_version": "2.3.0",
+  "mode": "real",
+  "schema": "AUTONOMOUS_DRIVER_CONFIG_SNAPSHOT_V1"
+}

@@ -1254,7 +1254,20 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
             ntip = max(d_node, key=lambda n: float(d_node[n]))
         tx, ty = float(mesh.nodes[ntip][0]), float(mesh.nodes[ntip][1])
 
-    coarse_eids = [eid for eid, h in elem_h.items() if h > h_limit + 1e-12]
+    coarse_eids_all = [eid for eid, h in elem_h.items() if h > h_limit + 1e-12]
+    coarse_hole_exempt: List[Tuple[float, int, float, float]] = []
+    coarse_eids: List[int] = []
+    if hole_clear > 0.0 and hole_pockets:
+        for eid in coarse_eids_all:
+            cx, cy = _elem_centroid(mesh, eid)
+            if any(math.hypot(cx - hx, cy - hy) - hr < hole_clear - 1e-12
+                   for hx, hy, hr in hole_pockets):
+                coarse_hole_exempt.append((float(elem_h[eid]), int(eid), float(cx), float(cy)))
+            else:
+                coarse_eids.append(eid)
+        coarse_hole_exempt.sort(reverse=True)
+    else:
+        coarse_eids = list(coarse_eids_all)
     tip_boundary_dist = None
     nearest_coarse_centroid = None
     if tx is not None and ty is not None and coarse_eids:
@@ -1273,6 +1286,8 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
     ahead_l0 = float(guard.get("ahead_h_guard_l0", 4.0))
     ahead_total = 0
     ahead_coarse = []
+    ahead_hole_exempt = []
+    active_coarse = set(coarse_eids)
     if tx is not None and ty is not None and ahead_l0 > 0.0:
         ahead_r = ahead_l0 * l0
         for eid, hval in elem_h.items():
@@ -1281,8 +1296,12 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
             if dx >= -1e-12 and math.hypot(dx, cy - ty) <= ahead_r + 1e-12:
                 ahead_total += 1
                 if hval > h_limit + 1e-12:
-                    ahead_coarse.append((float(hval), int(eid), float(cx), float(cy)))
+                    if eid in active_coarse:
+                        ahead_coarse.append((float(hval), int(eid), float(cx), float(cy)))
+                    else:
+                        ahead_hole_exempt.append((float(hval), int(eid), float(cx), float(cy)))
     ahead_coarse.sort(reverse=True)
+    ahead_hole_exempt.sort(reverse=True)
     return {
         "enabled": True,
         "damage_threshold": dmg_thr,
@@ -1291,7 +1310,11 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         "hotspot_min_nodes": int(hot_min),
         "tip_margin_l0": float(guard.get("tip_margin_l0", 2.0)),
         "n_elems": len(elem_h),
+        "n_coarse_elems_all": len(coarse_eids_all),
         "n_coarse_elems": len(coarse_eids),
+        "coarse_hole_clearance_excluded_elems": len(coarse_hole_exempt),
+        "coarse_hole_clearance_excluded_max_h_mm": float(coarse_hole_exempt[0][0]) if coarse_hole_exempt else 0.0,
+        "coarse_hole_clearance_excluded_eids": sorted(int(t[1]) for t in coarse_hole_exempt)[:20],
         "damage_outside_refined_new_nodes": len(dmg_out_new),
         "damage_outside_refined_all_nodes": len(dmg_out_all),
         "damage_outside_refined_new_max_d": float(new_max_d),
@@ -1318,6 +1341,11 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         "tip_ahead_4l0_coarse_max_h_mm": float(ahead_coarse[0][0]) if ahead_coarse else 0.0,
         "tip_ahead_4l0_coarse_sample": [
             {"h_mm": h, "eid": eid, "cx": cx, "cy": cy} for h, eid, cx, cy in ahead_coarse[:5]
+        ],
+        "tip_ahead_4l0_hole_clearance_excluded_elems": len(ahead_hole_exempt),
+        "tip_ahead_4l0_hole_clearance_excluded_max_h_mm": float(ahead_hole_exempt[0][0]) if ahead_hole_exempt else 0.0,
+        "tip_ahead_4l0_hole_clearance_excluded_sample": [
+            {"h_mm": h, "eid": eid, "cx": cx, "cy": cy} for h, eid, cx, cy in ahead_hole_exempt[:5]
         ],
         "tip_xy_mm": [tx, ty] if tx is not None else None,
         "tip_to_coarse_refined_boundary_mm": tip_boundary_dist,

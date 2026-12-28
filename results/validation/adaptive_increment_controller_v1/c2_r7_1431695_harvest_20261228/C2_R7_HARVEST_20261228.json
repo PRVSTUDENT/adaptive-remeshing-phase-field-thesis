@@ -1,0 +1,188 @@
+{
+  "schema": "C2_R7_HARVEST_V1",
+  "date": "2026-12-28",
+  "case_id": "case2",
+  "pbs": {
+    "job_id": "1431695.mmaster02",
+    "state": "F",
+    "exit_status": 0
+  },
+  "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+  "termination_reason": "COVERAGE_GUARD_MAX_ENLARGEMENTS_3_PRESERVE_FOR_REVIEW",
+  "severed": false,
+  "last_accepted_cycle": 2,
+  "last_accepted_attempt": "cycle02_att03_h0",
+  "peak": {
+    "solver_increment_rf2_kN": 0.56256801,
+    "solver_u2_mm": 0.0053856638,
+    "retained_peak_rf2_kN": 0.52064362,
+    "fixed_peak_rf2_kN": 0.54471624,
+    "fixed_peak_u2_mm": 0.0051608363,
+    "previous_thesis_peak_rf2_kN": 0.54208164,
+    "delta_solver_vs_fixed_kN": 0.017851770000000045,
+    "delta_solver_vs_fixed_pct": 3.277260468679995
+  },
+  "final": {
+    "u2_mm": 0.0054651429,
+    "rf2_kN": 0.49761119,
+    "pct_of_retained_peak": 95.57616205879945,
+    "pct_of_solver_peak": 88.45351693566792,
+    "severance_threshold_kN": 0.026032181,
+    "severed": false
+  },
+  "crack_path": {
+    "damaged_elems_d_ge_0p5": 260,
+    "components": 1,
+    "largest_components": [
+      {
+        "size": 260,
+        "x_min": 0.498,
+        "x_max": 0.555,
+        "y_min": 0.493,
+        "y_max": 0.517
+      }
+    ],
+    "tip_max_x_d_ge_0p5_node": [
+      0.554744,
+      0.509515,
+      0.5293
+    ],
+    "central_hole_arrival": false,
+    "tip_to_hole_rim_mm": 0.069734,
+    "re_nucleation_point": null,
+    "right_edge_exit_y_mm": null,
+    "max_d_right_side_of_hole": 0.1454,
+    "path_summary": "Case2 R7 frozen restart: notch tip (0.5,0.5) -> crack tip (0.5547,0.5095) d=0.5293; central-hole NOT arrived (0.0697mm short of rim), right-side re-nucleation NOT started (max d=0.1454 right of hole), no right-edge exit. STOPPED before propagation on coarse-ahead elements inside configured 0.03mm hole-clearance zone; not severed."
+  },
+  "snaps": [],
+  "healing": {
+    "all_rows_d_max": 0,
+    "all_rows_h_max": 0
+  },
+  "guard": {
+    "total_rejected": 6,
+    "status_counts": {
+      "REJECTED_COVERAGE_GUARD": 6
+    },
+    "coverage_enlarge_events": 6,
+    "coverage_halve_events": 0,
+    "gate_breach_halves": 0,
+    "rejections": [
+      {
+        "cycle": 2,
+        "attempt_id": "cycle02_att01_h0",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_4_NODES_MAXD_0.1854",
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_39_ELEMS_MAXH_0.009034MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.010765MM_1.435L0"
+        ]
+      },
+      {
+        "cycle": 2,
+        "attempt_id": "cycle02_att02_h0",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_3_NODES_MAXD_0.1865",
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_39_ELEMS_MAXH_0.009034MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.010765MM_1.435L0"
+        ]
+      },
+      {
+        "cycle": 3,
+        "attempt_id": "cycle03_att01_h0_r2",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "reasons": [
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_8_ELEMS_MAXH_0.007557MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.008670MM_1.156L0"
+        ]
+      },
+      {
+        "cycle": 3,
+        "attempt_id": "cycle03_att02_h0_r2",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "reasons": [
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_8_ELEMS_MAXH_0.007557MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.008670MM_1.156L0"
+        ]
+      },
+      {
+        "cycle": 3,
+        "attempt_id": "cycle03_att03_h0_r2",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "reasons": [
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_8_ELEMS_MAXH_0.007557MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.008670MM_1.156L0"
+        ]
+      },
+      {
+        "cycle": 3,
+        "attempt_id": "cycle03_att04_h0_r2",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "reasons": [
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_8_ELEMS_MAXH_0.007557MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.008670MM_1.156L0"
+        ]
+      }
+    ]
+  },
+  "elements": {
+    "donor": 6371,
+    "final_accepted": 7553,
+    "final_q4": 5159,
+    "final_t3": 2394,
+    "final_nodes": 6629,
+    "max_accepted": 7553,
+    "max_rejected": 14905
+  },
+  "cost": {
+    "total_rows": 9,
+    "solver_sec": 8149.366,
+    "preprocessing_sec": 215.759,
+    "postprocess_sec": 604.382,
+    "total_cycle_sec": 8969.544,
+    "rejected_total_cycle_sec": 7275.265,
+    "rejected_solver_sec": 6619.546,
+    "recorded_totals": {
+      "accepted_cycle_attempts_count": 2,
+      "accepted_preprocessing_sec": 24.653,
+      "accepted_solve_sec": 987.061,
+      "attempt_rows": 9,
+      "coarse_donor_preprocessing_sec": 0.147,
+      "coarse_donor_solve_sec": 542.759,
+      "interrupted_preprocessing_sec": 0.0,
+      "interrupted_solve_sec": 0.0,
+      "preprocessing_share_pct": 2.41,
+      "rejected_attempts_count": 6,
+      "rejected_preprocessing_sec": 190.959,
+      "rejected_share_pct": 81.11,
+      "rejected_solve_sec": 6619.546,
+      "solve_share_pct": 90.86,
+      "total_cutbacks": 0,
+      "total_cycle_sec": 8969.544,
+      "total_increments": 2060,
+      "total_iterations": 11552,
+      "total_postprocess_sec": 604.382,
+      "total_preprocessing_sec": 215.759,
+      "total_rejected_cycle_sec": 7275.265,
+      "total_solve_sec": 8149.366
+    }
+  },
+  "rfu": {
+    "csv": "results/validation/adaptive_increment_controller_v1/c2_r7_1431695_harvest_20261228/C2_V21DISC6L0_R7_FINAL_RF_u_FROM_ZERO_20261228.csv",
+    "rows": 702,
+    "peak": [
+      0.0053856638,
+      0.56256801
+    ],
+    "terminal": [
+      0.0054651429,
+      0.49761119
+    ]
+  },
+  "images": {
+    "mesh_only": "results/validation/adaptive_increment_controller_v1/c2_r7_1431695_harvest_20261228/C2_R7_FINAL_mesh_only.png",
+    "damage_only": "results/validation/adaptive_increment_controller_v1/c2_r7_1431695_harvest_20261228/C2_R7_FINAL_damage_only.png",
+    "overlay": "results/validation/adaptive_increment_controller_v1/c2_r7_1431695_harvest_20261228/C2_R7_FINAL_RF_u_OVERLAY_20261228.png"
+  }
+}

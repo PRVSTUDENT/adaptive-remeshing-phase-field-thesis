@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R8",
+  "campaign_id": "AUTODRV_V1_CASE2_V21DISC6L0_GUARDFIX_R8",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v32.json",
+  "config_u2_advance_mm": 0.0006,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v21disc6l0_guardfix_r8_lq64_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R8_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "c10ac32c7fd3eee08c33b8585c418ee9b162c07b2f00610bf00c7f9176ceaf1e",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v32.json": "a940c9ef2975c7d5c4081359c66d45cac27df327d28b7b74e00d1f8c84b9e514",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "575dea66c8fcfe57c167705827257bb32a8885da7fe536aacb79fff3b70f73dd"
+  },
+  "files": {
+    "AUTODRV_C2_BUNDLE.tar.gz": "b7b15daa29cdf39584ab691963a114ad1bd04fb36e8391fee155cb7d7fa7cc48",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R8.pbs": "270d3d2d8860d969487ed6026828727a9e7ff8402a56b6ace193dd4c1fa4b21d"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V21DISC6L0_GUARDFIX_R8",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_r5_entryq/submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R8.pbs\"",
+      "command_sha256": "e990df9efe4800bcfd881b17dd1a217cb96ebad4afee074a1bd6a543c5c17754",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R8",
+      "input": "AUTODRV_C2_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R8.pbs",
+      "purpose": "Autonomous Method C case2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_RUN_V21DISC6L0_GUARDFIX_R8",
+  "purpose": "Case2 R8 continuation from verified accepted c2 in same r5 dir after R7 c3 stopped max enlargements3 on 8 coarse-ahead elements inside configured 0.03mm hole-clearance zone. Added regression snapshot test before generic driver fix: coverage coarse-ahead/tip-coarse domain now uses same transparent hole-clearance exemption as receiver/h-guard, excluded elems recorded; frozen CONSOLIDATED_GUARD_RECEIVER_V1 config unchanged; thresholds unchanged; priority Case3 R8 1431694 untouched.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_r5_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R8",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

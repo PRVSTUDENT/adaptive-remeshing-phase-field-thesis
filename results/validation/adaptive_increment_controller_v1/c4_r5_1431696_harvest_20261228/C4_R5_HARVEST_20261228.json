@@ -1,0 +1,207 @@
+{
+  "schema": "C4_R5_HARVEST_V1",
+  "date": "2026-12-28",
+  "case_id": "case4",
+  "pbs": {
+    "job_id": "1431696.mmaster02",
+    "state": "F",
+    "exit_status": 0
+  },
+  "status": "COMPLETED_SEVERANCE",
+  "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+  "severed": true,
+  "last_accepted_cycle": 12,
+  "last_accepted_attempt": "cycle12_att01_h0_r1",
+  "peak": {
+    "solver_increment_rf2_kN": 0.73086828,
+    "solver_u2_mm": 0.0057558048,
+    "retained_peak_rf2_kN": 0.71750227,
+    "fixed_peak_rf2_kN": 0.74059965,
+    "fixed_peak_u2_mm": 0.0058325145,
+    "previous_thesis_peak_rf2_kN": 0.7374906,
+    "delta_solver_vs_fixed_kN": -0.009731370000000017,
+    "delta_solver_vs_fixed_pct": -1.3139852280513522
+  },
+  "final": {
+    "u2_mm": 0.0074200653,
+    "rf2_kN": 0.00072782176,
+    "pct_of_retained_peak": 0.10143825189570481,
+    "pct_of_solver_peak": 0.09958316428782489,
+    "severance_threshold_kN": 0.035875113,
+    "severed": true
+  },
+  "crack_path": {
+    "damaged_elems_d_ge_0p5": 2360,
+    "components": 6,
+    "largest_components": [
+      {
+        "size": 664,
+        "x_min": 0.145,
+        "x_max": 0.257,
+        "y_min": 0.499,
+        "y_max": 0.591
+      },
+      {
+        "size": 507,
+        "x_min": 0.598,
+        "x_max": 0.651,
+        "y_min": 0.545,
+        "y_max": 0.608
+      },
+      {
+        "size": 405,
+        "x_min": 0.348,
+        "x_max": 0.4,
+        "y_min": 0.545,
+        "y_max": 0.604
+      },
+      {
+        "size": 298,
+        "x_min": 0.001,
+        "x_max": 0.051,
+        "y_min": 0.386,
+        "y_max": 0.419
+      },
+      {
+        "size": 285,
+        "x_min": 0.95,
+        "x_max": 0.999,
+        "y_min": 0.484,
+        "y_max": 0.516
+      },
+      {
+        "size": 201,
+        "x_min": 0.741,
+        "x_max": 0.769,
+        "y_min": 0.539,
+        "y_max": 0.587
+      }
+    ],
+    "tip_max_x_d_ge_0p5_node": [
+      1.0,
+      0.5,
+      1.0
+    ],
+    "holes_detected": 7,
+    "re_nucleation_point": [
+      0.65,
+      0.55
+    ],
+    "right_edge_exit_y_mm": 0.5,
+    "path_summary": "Case4 R5 completed severance: damage d>=0.5 components around multiple hole rims (7 holes detected) propagate across holes and reach right boundary at max-x d>=0.5 tip (1.0,0.5); right-edge exit y\u22480.500; final RF2 0.000727822 kN = 0.1014% peak, below severance threshold 0.035875113 kN.",
+    "re_nucleation_note": "Bridge/re-nucleation across central-hole right rim (component x0.598-0.651,y0.545-0.608) and upper small-hole rim (x0.741-0.769,y0.539-0.587) to right-edge exit x~1.0,y0.5."
+  },
+  "snaps": [
+    {
+      "cycle": 9,
+      "attempt_id": "cycle09_att03_h2",
+      "status": "ACCEPTED_SNAP_EXCEPTION",
+      "rf2_hold_end_jump_pct": -30.429
+    },
+    {
+      "cycle": 11,
+      "attempt_id": "cycle11_att01_h0_r1",
+      "status": "ACCEPTED_SNAP_EXCEPTION",
+      "rf2_hold_end_jump_pct": -7.4453
+    }
+  ],
+  "healing": {
+    "all_rows_d_max": 0,
+    "all_rows_h_max": 0
+  },
+  "guard": {
+    "total_rejected": 3,
+    "status_counts": {
+      "REJECTED_COVERAGE_GUARD": 1,
+      "REJECTED_GATE_BREACH": 2
+    },
+    "coverage_enlarge_events": 0,
+    "coverage_halve_events": 1,
+    "gate_breach_halves": 2,
+    "rejections": [
+      {
+        "cycle": 1,
+        "attempt_id": "cycle01_att01_h0",
+        "status": "REJECTED_COVERAGE_GUARD",
+        "reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_1_NODES_MAXD_0.1550"
+        ]
+      },
+      {
+        "cycle": 9,
+        "attempt_id": "cycle09_att01_h0",
+        "status": "REJECTED_GATE_BREACH",
+        "reasons": [
+          "RF2_HOLD_JUMP_-30.4290PCT_OUTSIDE_PM5PCT"
+        ]
+      },
+      {
+        "cycle": 9,
+        "attempt_id": "cycle09_att02_h1",
+        "status": "REJECTED_GATE_BREACH",
+        "reasons": [
+          "RF2_HOLD_JUMP_-30.4290PCT_OUTSIDE_PM5PCT"
+        ]
+      }
+    ]
+  },
+  "elements": {
+    "donor": 9847,
+    "final_accepted": 27948,
+    "final_q4": 10148,
+    "final_t3": 17800,
+    "final_nodes": 19824,
+    "max_accepted": 27948,
+    "max_rejected": 22028
+  },
+  "cost": {
+    "total_rows": 16,
+    "solver_sec": 24108.228,
+    "preprocessing_sec": 990.34,
+    "postprocess_sec": 1890.911,
+    "total_cycle_sec": 26989.611,
+    "rejected_total_cycle_sec": 3166.569,
+    "rejected_solver_sec": 2703.972,
+    "recorded_totals": {
+      "accepted_cycle_attempts_count": 12,
+      "accepted_preprocessing_sec": 536.946,
+      "accepted_solve_sec": 12866.899,
+      "attempt_rows": 16,
+      "coarse_donor_preprocessing_sec": 0.193,
+      "coarse_donor_solve_sec": 6226.064,
+      "interrupted_preprocessing_sec": 0.0,
+      "interrupted_solve_sec": 0.0,
+      "preprocessing_share_pct": 3.67,
+      "rejected_attempts_count": 3,
+      "rejected_preprocessing_sec": 453.2,
+      "rejected_share_pct": 22.22,
+      "rejected_solve_sec": 5015.264,
+      "solve_share_pct": 89.32,
+      "total_cutbacks": 9,
+      "total_cycle_sec": 26989.611,
+      "total_increments": 4974,
+      "total_iterations": 20885,
+      "total_postprocess_sec": 1890.911,
+      "total_preprocessing_sec": 990.34,
+      "total_rejected_cycle_sec": 5997.186,
+      "total_solve_sec": 24108.228
+    }
+  },
+  "rfu": {
+    "csv": "results/validation/adaptive_increment_controller_v1/c4_r5_1431696_harvest_20261228/C4_V21DISC4L0_R5_FINAL_RF_u_FROM_ZERO_20261228.csv",
+    "rows": 2790,
+    "peak": [
+      0.0057558048,
+      0.73086828
+    ],
+    "terminal": [
+      0.0074200653,
+      0.00072782176
+    ]
+  },
+  "images": {
+    "mesh_only": "results/validation/adaptive_increment_controller_v1/c4_r5_1431696_harvest_20261228/C4_R5_FINAL_mesh_only.png",
+    "damage_only": "results/validation/adaptive_increment_controller_v1/c4_r5_1431696_harvest_20261228/C4_R5_FINAL_damage_only.png",
+    "overlay": "results/validation/adaptive_increment_controller_v1/c4_r5_1431696_harvest_20261228/C4_R5_FINAL_RF_u_OVERLAY_20261228.png"
+  }
+}

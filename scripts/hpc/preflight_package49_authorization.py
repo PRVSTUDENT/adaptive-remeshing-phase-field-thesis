@@ -1717,6 +1717,17 @@ AUTODRV_PROFILES = {
         'command_sha': '4E56249C851E9CB0C313915C66A42C3311F603B597A91A95ECF56CAC3CB70B9F',
         'walltime_hours': 168, 'memory_gb': 64, 'queue': 'entryq',
     },
+    'AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V21DISC6L0_GUARDFIX_R8': {
+        'job': 'PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R8', 'job_kind': 'SOLVE',
+        'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_r5_entryq',
+        'manifest_filename': 'M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R8_MANIFEST.json', 'manifest_sha': '65F7EED15874E9A968EB79A17E0D0F92F607B82E3824BFEC6E5C9FE3D275F3C2',
+        'pbs': 'submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R8.pbs', 'pbs_sha': '270D3D2D8860D969487ED6026828727A9E7FF8402A56B6ACE193DD4C1FA4B21D',
+        'bundle_filename': 'AUTODRV_C2_BUNDLE.tar.gz', 'bundle_sha': 'B7B15DAA29CDF39584AB691963A114AD1BD04FB36E8391FEE155CB7D7FA7CC48',
+        'config_filename': 'case2_consolidated_v32.json',
+        'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
+        'command_sha': 'E990DF9EFE4800BCFD881B17DD1A217CB96EBAD4AFEE074A1BD6A543C5C17754',
+        'walltime_hours': 168, 'memory_gb': 64, 'queue': 'entryq',
+    },
     'AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V21DISC6L0_GUARDFIX_R7': {
         'job': 'PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R7', 'job_kind': 'SOLVE',
         'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_r5_entryq',

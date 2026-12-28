@@ -1,0 +1,130 @@
+{
+  "schema": "FROZEN_CASE2_R8_CASE4_SEVER_20261228",
+  "date": "2026-12-28",
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V1",
+  "template_sha256": "F823465EA90D4BAD6D07E1EB6585EB317ABF962B5F21327984060ED8D1526056",
+  "case2": {
+    "old_pbs": "1431695.mmaster02",
+    "exit_status": 0,
+    "walltime": "01:39:03",
+    "walltime_sec": 5943,
+    "cput": "01:36:56",
+    "mem_kb": 13978760,
+    "last_accepted_cycle": 2,
+    "retained_peak_rf2_kN": 0.52064362,
+    "solver_peak_rf2_kN": 0.56256801,
+    "final_u2_mm": 0.0054651429,
+    "final_rf2_kN": 0.49761119,
+    "terminal_pct_retained": 95.5762,
+    "severed": false,
+    "termination": "COVERAGE_GUARD_MAX_ENLARGEMENTS_3_PRESERVE_FOR_REVIEW",
+    "crack_path": "notch (0.5,0.5)->tip (0.5547,0.5095); central hole NOT arrived (0.0697mm short), no right-side re-nucleation (max d0.1454), no right-edge exit",
+    "snaps": [],
+    "healing": "0/0",
+    "guard": {
+      "rejected": 6,
+      "all": "REJECTED_COVERAGE_GUARD",
+      "enlarge": 6,
+      "halve": 0,
+      "gate": 0
+    },
+    "elements": {
+      "donor": 6371,
+      "final": 7553,
+      "q4": 5159,
+      "t3": 2394,
+      "nodes": 6629,
+      "max_rejected": 14905
+    },
+    "cost": {
+      "total_cycle_sec": 8969.544,
+      "solver_sec": 8149.366,
+      "rejected_total_cycle_sec": 7275.265,
+      "rejected_solver_sec": 6619.546
+    },
+    "root_cause": "Frozen config active; c3 coarse-ahead guard counted 8 coarse elements whose centroids lie inside the configured 0.03mm hole-clearance exempt zone (rim distances 0.0082-0.0240mm). Receiver/h-guard skip that zone but coverage guard did not.",
+    "regression_test": "tests/test_c2_r7_hole_clear_coarse_alignment.py added on saved c2 R7 c3 snapshot and failed before fix; passes after fix; combined with consolidated suite 7/7 passed.",
+    "generic_fix": "autonomous_driver_abaqus.compute_coverage_guard_metrics now applies the same configured hole_clearance zone to coarse-ahead and tip-to-coarse checks and records excluded coarse elements/max h/ids (`coarse_hole_clearance_excluded_*`, `tip_ahead_4l0_hole_clearance_excluded_*`). Frozen config unchanged; thresholds unchanged.",
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v32.json",
+    "config_sha256": "A940C9EF2975C7D5C4081359C66D45CAC27DF327D28B7B74E00D1F8C84B9E514",
+    "checkpoint_assertion": {
+      "offline_pass": true,
+      "runtime_log": "checkpoint_inheritance_assertion_passed",
+      "target_cycle": 2,
+      "checkpoint_accepted_cycles": 2,
+      "donor_attempt": "cycle02_att03_h0",
+      "u2_mm": 0.0054651429,
+      "rf2_kN": 0.49761119
+    },
+    "datacheck": "PASS_BOTH",
+    "new_pbs": "1431700.mmaster02",
+    "new_job": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R8",
+    "new_state": "R longq 00:03",
+    "submitted_exactly_one": true,
+    "new_runtime_assertion": "checkpoint_inheritance_assertion_passed target2 (observed startup log)"
+  },
+  "case4": {
+    "pbs": "1431696.mmaster02",
+    "exit_status": 0,
+    "walltime": "01:04:57",
+    "walltime_sec": 3897,
+    "cput": "01:03:12",
+    "mem_kb": 17866604,
+    "last_accepted_cycle": 12,
+    "retained_peak_rf2_kN": 0.71750227,
+    "solver_peak_rf2_kN": 0.73086828,
+    "final_u2_mm": 0.0074200653,
+    "final_rf2_kN": 0.00072782176,
+    "terminal_pct_retained": 0.1014,
+    "severed": true,
+    "severance_threshold_kN": 0.035875113,
+    "termination": "COMPLETED_SEVERANCE / RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+    "crack_path": "multiple hole-rim d>=0.5 components (7 holes) bridge from leftmost hole/upper row through central hole right rim (x0.598-0.651,y0.545-0.608) and upper small hole rim (x0.741-0.769,y0.539-0.587); right-edge exit at x~1.0,y=0.500; re-nucleation bridge ~[0.65,0.55]",
+    "snaps": [
+      {
+        "cycle": 9,
+        "status": "ACCEPTED_SNAP_EXCEPTION",
+        "jump_pct": -30.429
+      },
+      {
+        "cycle": 11,
+        "status": "ACCEPTED_SNAP_EXCEPTION",
+        "jump_pct": -7.4453
+      }
+    ],
+    "healing": "0/0",
+    "guard": {
+      "rejected": 3,
+      "status": "1 coverage guard + 2 gate breach",
+      "enlarge": 0,
+      "coverage_halve": 1,
+      "gate_halve": 2
+    },
+    "elements": {
+      "donor": 9847,
+      "final": 27948,
+      "q4": 10148,
+      "t3": 17800,
+      "nodes": 19824,
+      "max_accepted": 27948,
+      "max_rejected": 22028
+    },
+    "cost": {
+      "total_cycle_sec": 26989.611,
+      "solver_sec": 24108.228,
+      "rejected_total_cycle_sec": 3166.569,
+      "rejected_solver_sec": 2703.972
+    },
+    "continuation": "none; severed, do not submit another Case4 job",
+    "images_complete": true
+  },
+  "case3_check": {
+    "pbs": "1431694.mmaster02",
+    "job": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R8",
+    "state": "R longq",
+    "elapsed": "06:21",
+    "disturbed": false
+  },
+  "model_used": "Command Code coordinator (DeepSeek session): harvest, diagnosis, snapshot regression test, generic hole-clearance coarse-domain alignment, Case2 R8 package/assert/datacheck/submission, runtime assertion verification, PAD handoff. Free watcher model stealth/glyph-cluster:free (free-auditor) used shell/guarded SSH for final live qstat of 1431694/1431700.",
+  "free_model_used": "stealth/glyph-cluster:free (free-auditor) - live qstat via guarded SSH"
+}
