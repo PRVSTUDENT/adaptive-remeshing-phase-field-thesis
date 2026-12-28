@@ -1,0 +1,25 @@
+{
+  "schema": "FROZEN_LIVE_STATUS_V1",
+  "observed_utc": "2026-12-28T11:18:50Z",
+  "model_used": "Coordinator verified remote checkpoint/history/snapshots/stage logs via guarded SSH; free subagent model stealth/glyph-cluster:free (free-auditor) inspected remote checkpoint/history/log/attempt timestamps read-only with shell/guarded SSH. No jobs stopped/restarted/submitted.",
+  "case3_r8": {
+    "pbs": "1431694.mmaster02", "state": "R", "queue": "longq", "elapsed": "12:24:26", "cput": "12:16:48", "cpupercent": 99, "mem_kb": 40565228, "host": "mnode005/1",
+    "latest_accepted_cycle": 21, "latest_accepted_attempt": "cycle21_att06_h5_r7", "latest_accepted_u2_mm": 0.18895908, "latest_accepted_rf2_kN": 1.9724067, "rf2_pct_peak": 41.4756, "peak_rf2_kN": 4.7555836, "target_kN": 0.23777918,
+    "cycle17": {"accepted": true, "attempt": "cycle17_att01_h0_r7", "u2_mm": 0.16825595, "rf2_kN": 1.7843693, "pct_peak": 37.5216},
+    "cycles_18_21_accepted": true, "cycle22_accepted": false,
+    "current_cycle": 22, "current_attempt": "cycle22_att07_h6_r7", "attempt_index": 7, "halving_level": 6, "coverage_enlarge_level": 0, "target_u2_mm": 0.1891543925, "started_utc": "2026-12-28T11:12:03Z",
+    "rejected_since_resume": 15, "cycle22_rejected": 6, "cycle22_reject_reason_sequence": ["1 outside-refined node d>=0.15, max d 0.1696 at h0", "max d 0.1596 at h1", "0.1547 h2", "0.1522 h3", "0.1510 h4", "0.1504 h5"], "policy": "guard_half_advance",
+    "checkpoint_log_mtime_utc": "2026-12-28T11:12:03Z", "latest_attempt_dir_status": "cycle22_att07_h6_r7 dir present/empty at 11:18:50Z; att6 .sta/.msg completed successfully at ~11:11-11:12Z with 0 errors (761s wall, 750s CPU) then rejected gate at 11:12:03Z; qstat CPU 99% indicates active job but no att7 .sta/.msg yet",
+    "crack_state": {"latest_accepted_cycle": 21, "tip_d_ge_0p5_mm": [35.528198, 62.685798, 0.5535], "tip_unchanged_from_c16": true, "right_side_region_max_d": 0.281, "right_side_nodes_d_ge_0p5": 0, "right_side_nodes_d_ge_0p15": 1010, "right_rim_re_nucleation_d_ge_0p5": false, "interpretation": "central-hole upper-left tip unchanged; right-side subthreshold damage has grown (max d 0.281, 1010 nodes >=0.15) but no d>=0.5 re-nucleation or right-edge exit yet"}
+  },
+  "case2_r8": {
+    "pbs": "1431700.mmaster02", "state": "R", "queue": "longq", "elapsed": "06:06:15", "cput": "05:58:17", "cpupercent": 99, "mem_kb": 31600556, "host": "mnode005/0",
+    "latest_accepted_cycle": 6, "latest_accepted_attempt": "cycle06_att05_h1_r3", "latest_accepted_u2_mm": 0.0075651429, "latest_accepted_rf2_kN": 0.47922433, "rf2_pct_peak": 92.0446, "peak_rf2_kN": 0.52064362, "target_kN": 0.026032181,
+    "accepted_through_cycle6": true, "cycle7_accepted": false,
+    "current_cycle": 7, "current_attempt": "cycle07_att05_h1_r3", "attempt_index": 5, "halving_level": 1, "coverage_enlarge_level": 3, "target_u2_mm": 0.0078651429, "started_utc": "2026-12-28T11:18:52Z",
+    "rejected_since_resume": 8, "cycle6_rejected": 4, "cycle7_rejected": 4, "latest_cycle7_att4_rejection": ["COVERAGE_DAMAGE_OUTSIDE_REFINED_61_NODES_MAXD_0.9663", "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_13_ELEMS_MAXH_0.011739MM", "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"], "policy": "enlarge_path_ahead_retry -> ce3 for att5",
+    "checkpoint_log_mtime_utc": "2026-12-28T11:18:52Z", "latest_attempt_dir_status": "cycle07_att04_h1_r3 .sta/.msg completed successfully at ~11:17Z (0 errors, 1863s wall, 1.84e3s CPU) then rejected gate at 11:18:51Z; att5 h1 ce3 started 11:18:52Z; files/log timestamps advancing; qstat CPU 99%",
+    "crack_state": {"latest_accepted_cycle": 6, "tip_d_ge_0p5_mm": [0.773245, 0.647703, 0.5098], "central_hole_arrived_previously": true, "right_side_region_max_d": 0.9702, "right_side_nodes_d_ge_0p5": 45, "right_rim_re_nucleation_d_ge_0p5": true, "right_edge_exit": false, "interpretation": "right-side central-hole re-nucleation has developed strongly (max d 0.9702, 45 nodes >=0.5, max-x d>=0.5 tip x=0.773); right-edge exit not yet reached"}
+  },
+  "actions": "read-only inspection only; no stop/restart/submission/duplicate; frozen framework unchanged"
+}
