@@ -58,6 +58,7 @@ import offline_ratio_sweep_2_15_125 as r2s  # noqa: E402
 import offline_solver_harness as osh  # noqa: E402
 import shared_deck_and_pkg_builder_v2 as sdb  # noqa: E402
 import transfer_gap_tg06_posm_candidate as cand  # noqa: E402
+import fresh_start_step0 as fresh_step0  # noqa: E402
 
 
 # ---- Small file/text helpers ------------------------------------------------------
@@ -2477,11 +2478,17 @@ class AbaqusBackend:
         run_dir = Path(run_dir)
         adir = self._new_coarse_dir(run_dir)
         adir.mkdir(parents=True, exist_ok=True)
-        src_deck = self._resolve_repo(cfg["coarse_donor"]["deck_rel"])
+        fresh_s0 = (cfg.get("coarse_donor") or {}).get("fresh_start_step0") or {}
+        src_deck = self._resolve_repo(fresh_s0.get("initial_coarse_deck_rel") or cfg["coarse_donor"]["deck_rel"])
         src_uel = self._resolve_repo(cfg["coarse_donor"]["uel_rel"])
         job = str(cfg["coarse_donor"]["job_base"])
         deck_name = f"{job}.inp"
-        shutil.copyfile(src_deck, adir / deck_name)
+        step0_audit = None
+        if fresh_s0.get("enabled"):
+            step0_audit, _, _, _ = fresh_step0.write_step0_deck(cfg, src_deck, adir / deck_name, job)
+            _write_lf(adir / "step0_refinement_audit.json", json.dumps(step0_audit, indent=2) + "\n")
+        else:
+            shutil.copyfile(src_deck, adir / deck_name)
         uel_dst = copy_and_verify_uel(adir, src_uel)
         deck_sha_up = core.sha256_upper_file(adir / deck_name)
         raw_mesh = sixg.parse_case1_inp_mesh(adir / deck_name)
@@ -2568,6 +2575,18 @@ class AbaqusBackend:
             "contract": _json_safe(contracts),
             "deck_sha256_upper": deck_sha_up,
         }
+        if step0_audit is not None:
+            metrics["step0_refinement"] = {
+                "initial_coarse_elems": step0_audit.get("base_nphys"),
+                "step0_refined_elems": step0_audit.get("nphys"),
+                "disc_elems": step0_audit.get("disc_elems"),
+                "disc_radius_mm": step0_audit.get("disc_radius_mm"),
+                "disc_center_xy_mm": step0_audit.get("disc_center_xy_mm"),
+                "annulus_elems": step0_audit.get("annulus_elems"),
+                "annulus_holes": step0_audit.get("annulus_holes"),
+                "audit_rel": f"{attempt_dir_rel}/step0_refinement_audit.json",
+                "policy": step0_audit.get("step0_policy"),
+            }
         return {"attempt_id": "coarse_donor", "solver_status": "SOLVED", "metrics": metrics,
                 "state": state, "solver_wall_sec": solver_wall,
                 "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": post_wall,
@@ -3016,6 +3035,7 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
     rels = [
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py",
+        "results/validation/adaptive_increment_controller_v1/fresh_start_step0.py",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_v1.json",

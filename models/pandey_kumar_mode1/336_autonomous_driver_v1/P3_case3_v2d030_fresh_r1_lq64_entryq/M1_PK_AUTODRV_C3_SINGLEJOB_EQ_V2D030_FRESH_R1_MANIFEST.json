@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE3"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_AUTODRV_C3_SINGLEJOB_EQ_V2D030_FRESH_R1",
+  "campaign_id": "AUTODRV_V1_CASE3_V2D030_FRESH_R1",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_fresh_r1.json",
+  "config_u2_advance_mm": 0.0125,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_v2d030_fresh_r1_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_FRESH_R1_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "d3586101d92cc3064addd4c7c7d18a278d24d3f0bc9ece1b78251d38364009ec",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_fresh_r1.json": "184a2f43bc5ba2ec9787754b79d1b0b9b27ddade81b9001060ee0e5cd6c0b959",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "f4f4155260a32e59fd7dc82fa84f215fe1713d0fe447ded3f3301593ac3c0381"
+  },
+  "files": {
+    "AUTODRV_C3_FRESH_R1_BUNDLE.tar.gz": "f465d56a7fa22abbcfc736320f2fa28ae449fd59e46e8b022b797b76b9f97d1c",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_FRESH_R1.pbs": "2b5591dec834ee6242edc9e7f8d6a588a4a96b72e239b99aa259385f8abce317"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_FRESH_R1",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_fresh_r1_lq64_entryq/submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_FRESH_R1.pbs\"",
+      "command_sha256": "60d165131cee7ddf3e3186484a11dc03a858900baac6b17b24677baa1caa577e",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_FRESH_R1",
+      "input": "AUTODRV_C3_FRESH_R1_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_FRESH_R1.pbs",
+      "purpose": "Autonomous Method C case3 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V2D030_FRESH_R1",
+  "purpose": "Case3 fresh-start V2 aligned d>=0.30 validation from initial coarse mesh; framework generates Step-0 R=6*l0 notch disc + thin annulus around all 3 holes, h<=l0/2, no hand-built donor/no predefined path/no broad-band; independent of running R9 continuation 1431836.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_fresh_r1_lq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_FRESH_R1",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}
