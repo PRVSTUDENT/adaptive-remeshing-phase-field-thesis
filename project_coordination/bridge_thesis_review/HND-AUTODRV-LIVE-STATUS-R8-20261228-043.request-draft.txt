@@ -1,0 +1,119 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-LIVE-STATUS-R8-20261228-043]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-LIVE-STATUS-R8-20261228-043",
+  "task_id": "AUTODRV_LIVE_STATUS_R8_20261228_043",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Live status 17:18 CET: Case3 R8 R17:24 accepted c22 unchanged, c23 att11 h10 max coverage halvings after 9 new single-node rejects; right-side max d0.2817 unchanged/no re-nucleation; Case2 R8 R11:06 accepted c6 unchanged, did NOT accept c7, c7 att14 h10/ce3 after 7 new rejects (13 total), right-rim re-nucleation maxd0.9702/45 nodes>=0.5, no exit; both CPU99 active not stopped/severed",
+  "branch": "exp/autonomous-driver-v1",
+  "model_used": "Coordinator verified remote checkpoint/history/snapshots/stage logs via guarded SSH; free subagent model stealth/glyph-cluster:free (free-auditor) used shell/guarded SSH for read-only qstat/log inspection. Note free subagent's x>=0.99 'right rim' query was not the central-hole re-nucleation region; coordinator recomputed right-side region x>cx+0.3r,y within +/-1.5r.",
+  "observed_utc": "2026-12-28T16:18:28Z",
+  "case3_r8": {
+    "pbs": "1431694.mmaster02",
+    "state": "R longq",
+    "elapsed": "17:24:20",
+    "cput": "17:13:13",
+    "cpupercent": 99,
+    "mem_kb": 50014972,
+    "latest_accepted_cycle": 22,
+    "last_accepted_u2_mm": 0.18905674,
+    "last_accepted_rf2_kN": 1.9732256,
+    "pct_peak": 41.4928,
+    "peak_rf2_kN": 4.7555836,
+    "current_cycle": 23,
+    "current_attempt": "cycle23_att11_h10_r7",
+    "halving_level": 10,
+    "coverage_enlarge_level": 0,
+    "advance_mm": 1.220703125e-05,
+    "target_u2_mm": 0.18906894703125,
+    "rejects_since_previous_check": 9,
+    "cycle23_total_rejects": 10,
+    "reject_reasons": [
+      "att2 h1 COVERAGE_DAMAGE_OUTSIDE_REFINED_1_NODES_MAXD_0.1597",
+      "att3 h2 maxd 0.1548",
+      "att4 h3 0.1524",
+      "att5 h4 0.1512",
+      "att6 h5 0.1506",
+      "att7 h6 0.1503",
+      "att8 h7 0.1501",
+      "att9 h8 0.1501",
+      "att10 h9 0.1500; all guard_half_advance, max_coverage_halvings 10"
+    ],
+    "checkpoint_log_mtime": "2026-12-28T17:08:54+01:00 (16:08:54Z)",
+    "attempt_activity": "att11 dir exists but empty at snapshot; att10 solver completed successfully (0 errors, 764s) then rejected at gate 17:08:54; qstat CPU 99% and prep lag consistent with active att11",
+    "crack": {
+      "tip_d_ge_0p5_mm": [
+        35.528198,
+        62.685798,
+        0.5535
+      ],
+      "right_side_max_d": 0.2817,
+      "right_side_nodes_d_ge_0p5": 0,
+      "right_side_nodes_d_ge_0p15": 1021,
+      "right_edge_exit_nodes_d_ge_0p5": 0,
+      "right_edge_max_d": 0.0232
+    },
+    "assessment": "repeatedly rejecting cycle23 at one-node coverage rollback; h10 = max halvings; no c23 acceptance yet; latest accepted c22 unchanged; right-side max d 0.2817 unchanged (not materially increased); not stopped/severed yet; active CPU 99%"
+  },
+  "case2_r8": {
+    "pbs": "1431700.mmaster02",
+    "state": "R longq",
+    "elapsed": "11:06:09",
+    "cput": "10:53:54",
+    "cpupercent": 99,
+    "mem_kb": 44593960,
+    "latest_accepted_cycle": 6,
+    "last_accepted_u2_mm": 0.0075651429,
+    "last_accepted_rf2_kN": 0.47922433,
+    "pct_peak": 92.0446,
+    "peak_rf2_kN": 0.52064362,
+    "current_cycle": 7,
+    "current_attempt": "cycle07_att14_h10_r3",
+    "halving_level": 10,
+    "coverage_enlarge_level": 3,
+    "advance_mm": 5.859375e-07,
+    "target_u2_mm": 0.0075657288375,
+    "cycle7_accepted": false,
+    "rejects_since_previous_check": 7,
+    "cycle7_total_rejects": 13,
+    "reject_reasons": [
+      "att7 h3 maxd0.3192/15 nodes +14 coarse ahead maxh0.011960 + tip within2l0",
+      "att8 h4 maxd0.3004/14 nodes +14 coarse",
+      "att9 h5 maxd0.2913/11 nodes +14 coarse",
+      "att10 h6 maxd0.2865/10 nodes +14 coarse",
+      "att11 h7 maxd0.2842/9 nodes +17 coarse",
+      "att12 h8 maxd0.2830/9 nodes +17 coarse",
+      "att13 h9 maxd0.2825/9 nodes +17 coarse; att7-13 path_ahead_guard also PATH_TIP_REGRESSION_0.182433MM_GT_0.02MM"
+    ],
+    "checkpoint_log_mtime": "2026-12-28T17:18:28+01:00 (16:18:28Z)",
+    "attempt_activity": "att13 solver reached .sta inc70 step2 time1.87 at 17:14, then rejected at 17:18:28; att14 h10/ce3 just started 17:18:28 (dir empty at snapshot), CPU99 active",
+    "crack": {
+      "tip_d_ge_0p5_mm": [
+        0.773245,
+        0.647703,
+        0.5098
+      ],
+      "right_side_max_d": 0.9702,
+      "right_side_nodes_d_ge_0p5": 45,
+      "right_side_nodes_d_ge_0p15": 363,
+      "right_edge_exit_nodes_d_ge_0p5": 0,
+      "right_edge_max_d_at_y": 0.0165
+    },
+    "assessment": "did NOT accept cycle7; repeatedly rejecting c7 coverage/path-ahead; h10 = max halvings; latest accepted c6 unchanged; right-rim re-nucleation present max d0.9702/45 nodes>=0.5, no right-edge exit; active CPU99; not stopped/severed yet"
+  },
+  "actions": "read-only inspection; no stop/restart/submission/duplicate; frozen framework unchanged; no job exited so no harvest/continuation",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_failure_fix_and_continuation",
+    "numerical_uncertainty": "Both jobs active at max coverage halving level in their current cycles; Case3 c22 accepted unchanged, c23 h10 active att11; Case2 c6 accepted unchanged, c7 att14 h10 active after 13 rejects; neither exited yet; progression/severance unproven.",
+    "expected_numerical_result": "Monitor until exit; if unsevered at cap preserve snapshot and add regression test before any framework change then continuation; otherwise progress toward severance thresholds.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Record live status; no job control/framework action proposed because both are still active at h10 and no exit occurred. Advise next action if h10 attempt rejects and jobs stop."
+  }
+}
