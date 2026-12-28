@@ -1,0 +1,206 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-V2D030-C2R8-HARVEST-C3R9-C2R9-20261228-044]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-V2D030-C2R8-HARVEST-C3R9-C2R9-20261228-044",
+  "task_id": "AUTODRV_V2D030_C2R8_HARVEST_C3R9_C2R9_20261228_044",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Freeze CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030: coverage+receiver d>=0.30, full-plate+28*l0 envelope, max-x cross-component tip; 2 saved-snapshot tests fail before/4 pass after; Case2 R8 F Exit0 unsevered c6 harvested; stopped Case3 R8 1431694 after verify and submitted Case3 R9 1431836 R from verified latest c23 (advanced from c22), Case2 R9 1431837 R from verified c6; both runtime assertion PASS + datacheck PASS_BOTH",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "8b5d60eb013a6d3d0e90e957a38edd451e07bc67",
+  "model_used": "Command Code coordinator (DeepSeek session): harvest/diagnosis, V2 framework/code fixes, tests, package/preflight/assertion/datacheck, Case3 qdel/resubmit, Case2 resubmit, PAD handoff. Free subagent model stealth/glyph-cluster:free (free-auditor) used shell/guarded SSH to verify both new jobs R and runtime checkpoint_inheritance_assertion_passed target23/target6.",
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030",
+  "template_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_ALIGNED_D030.json",
+  "template_sha256": "DF307B3EC30E300E11897AAF0782290FDE0DFCE28F721436A8302FE333825605",
+  "case2_r8": {
+    "pbs": "1431700.mmaster02",
+    "exit_status": 0,
+    "walltime": "11:39:33",
+    "runtime_sec": 41973,
+    "last_accepted_cycle": 6,
+    "last_accepted_u2_mm": 0.0075651429,
+    "last_accepted_rf2_kN": 0.47922433,
+    "pct_peak": 92.0446,
+    "peak_rf2_kN": 0.52064362,
+    "solver_peak_rf2_kN": 0.56256801,
+    "fixed_peak_rf2_kN": 0.54471624,
+    "previous_thesis_peak_rf2_kN": 0.54208164,
+    "severed": false,
+    "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+    "termination_reason": "COVERAGE_GUARD_MAX_HALVINGS_10_PRESERVE_FOR_REVIEW",
+    "final_attempt": "cycle07_att14_h10_r3",
+    "final_guard_reasons": [
+      "COVERAGE_DAMAGE_OUTSIDE_REFINED_9_NODES_MAXD_0.2822",
+      "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_17_ELEMS_MAXH_0.011960MM",
+      "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+    ],
+    "path_ahead_guard_failed_attempts": 14,
+    "crack": {
+      "accepted_tip_closest_hole_mm": [
+        0.59081229816,
+        0.56939717621
+      ],
+      "accepted_tip_maxx_mm": [
+        0.773245,
+        0.647703,
+        0.5098
+      ],
+      "right_side_max_d": 0.9702,
+      "right_side_nodes_d_ge_0p5": 45,
+      "right_side_nodes_d_ge_0p15": 363,
+      "right_edge_exit_nodes_d_ge_0p5": 0,
+      "final_rejected_tip_maxx_mm": [
+        0.925883,
+        0.633903,
+        0.5845
+      ],
+      "re_nucleation_point": [
+        0.773245,
+        0.647703
+      ],
+      "exit_y": null
+    },
+    "snaps": [],
+    "healing": "0/0",
+    "guard": {
+      "rejected": 20,
+      "all": "REJECTED_COVERAGE_GUARD",
+      "enlarge": 8,
+      "halve": 12,
+      "gate_breach_halves": 0,
+      "path_ahead_failed": 14
+    },
+    "elements": {
+      "donor": 6371,
+      "final": 26828,
+      "q4": 17089,
+      "t3": 9739,
+      "nodes": 22286,
+      "max_accepted": 26828,
+      "max_rejected": 27761
+    },
+    "cost": {
+      "total_cycle_sec": 44998.872,
+      "solver_sec": 40815.163,
+      "rejected_total_cycle_sec": 39119.058,
+      "rejected_solver_sec": 35576.781
+    },
+    "harvest_path": "results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_HARVEST_20261228.json",
+    "images": [
+      "results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_RF_u_OVERLAY_20261228.png",
+      "results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_cycle06_mesh_only.png",
+      "results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_cycle06_damage_only.png"
+    ],
+    "image_manifest": [
+      {
+        "kind": "rf_u_overlay",
+        "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_RF_u_OVERLAY_20261228.png",
+        "mesh_source_revision": "8b5d60eb013a6d3d0e90e957a38edd451e07bc67"
+      },
+      {
+        "kind": "mesh_only_cycle06",
+        "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_cycle06_mesh_only.png",
+        "mesh_source_revision": "8b5d60eb013a6d3d0e90e957a38edd451e07bc67"
+      },
+      {
+        "kind": "damage_only_cycle06",
+        "github_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_cycle06_damage_only.png",
+        "mesh_source_revision": "8b5d60eb013a6d3d0e90e957a38edd451e07bc67"
+      }
+    ]
+  },
+  "diagnosis_v2": {
+    "coverage_nodes": "Saved c7 att14 had 9 outside-refined nodes max d=0.2822. V2 aligns coverage guard and receiver band threshold to d>=0.30; saved snapshot has 0 outside nodes and no damage outside-refined reason.",
+    "coarse_ahead_17": "Elements x0.926-0.952,y0.60-0.67; central-hole rim dist 0.178-0.202mm (not hole clearance). Donor c6 corridor front+max_ahead(.085/.09) clipped near x<=0.86 and max enlargements3 radius16*l0=.12 from donor tip could not reach x0.952; level/iteration 8/8 not primary blocker. V2 true full_plate corridor + path max_ahead=28*l0 + max_tip_jump=24*l0 + max_coarse_ahead_enlargements=6 gives 28*l0 receiver envelope covering every allowed re-nucleated tip + 4*l0 ahead; base 4*l0 eval/6*l0 refine and h<=l0/2 preserved.",
+    "path_tip_regression": "False PATH_TIP_REGRESSION 0.182433mm came from inconsistent tip definitions: accepted c6 checkpoint donor max-x right-rim tip=0.773245mm vs c7 closest-hole tip=0.590812mm; final rejected c7 solver snapshot max-x tip=0.925883mm (actual +0.152638mm growth). V2 guard uses max-x d>=0.5 across all components consistently and stores tip_max_x_mm.",
+    "tests": "tests/test_v2_aligned_d030.py added on saved c3 c23 att10, c2 c7 att14, c2 c6/c7 snapshots before fix: pre-fix 2 failed (coarse envelope, path-tip false regression), 2 passed (threshold coverage cases); post-fix 4/4 passed; existing guard/tolerance 19/19 passed."
+  },
+  "case3_old": {
+    "old_pbs_stopped": "1431694.mmaster02",
+    "old_job": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R8",
+    "resume_latest_verified_cycle": 23,
+    "note": "Latest accepted advanced from22 to23 before stop; verified c23 snapshot 41296 nodes/54910 elems, u2=.18906895, RF2=1.9733325=41.4951% peak; used c23 not22 to avoid discarding valid progress; old R8 stopped only after VerifyOnly PASS_BOTH and assertion PASS.",
+    "retained_peak_rf2_kN": 4.7555836,
+    "severance_threshold_kN": 0.23777918,
+    "new_pbs": "1431836.mmaster02",
+    "new_job": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R9",
+    "state": "R longq 00:01",
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_v24.json",
+    "config_sha256": "1EF6327529F99A4AF73A4AB02D65F825B5E34DB4DC05033FB571E7C897DE4CEE",
+    "assertion": "offline PASS + runtime checkpoint_inheritance_assertion_passed target23; resumed c24 from donor cycle23_att11_h10_r7, not fresh",
+    "datacheck": "PASS_BOTH"
+  },
+  "case2_new": {
+    "new_pbs": "1431837.mmaster02",
+    "new_job": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R9",
+    "state": "R longq 00:01",
+    "resume_cycle": 6,
+    "attempt": "cycle06_att05_h1_r3",
+    "retained_peak_rf2_kN": 0.52064362,
+    "severance_threshold_kN": 0.026032181,
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_v33.json",
+    "config_sha256": "89A93DD4BB13065CFBEF6F877645523C9F12C5216809FED9EB77B067C04DB8F8",
+    "assertion": "offline PASS + runtime checkpoint_inheritance_assertion_passed target6; resumed c7 from donor cycle06_att05_h1_r3, not fresh",
+    "datacheck": "PASS_BOTH"
+  },
+  "preservation": "Old run dirs/attempts/RF-u/snaps/healing/guard/cost logs preserved; pre_resume_backups written; old Case2 R8 harvest committed; previous successful thesis/fixed Case2 curves and severed Case4 R5 result preserved as fallback; frozen framework changes limited to new V2 R9 continuations; no jobs disturbed except authorized Case3 qdel after verification.",
+  "artifact_links": {
+    "receipt": {
+      "path": "project_coordination/V2_D030_CASE2R8_HARVEST_CASE3R9_CASE2R9_20261228.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/project_coordination/V2_D030_CASE2R8_HARVEST_CASE3R9_CASE2R9_20261228.json"
+    },
+    "c2_harvest": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_HARVEST_20261228.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_HARVEST_20261228.json"
+    },
+    "c2_overlay": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_RF_u_OVERLAY_20261228.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_RF_u_OVERLAY_20261228.png"
+    },
+    "c2_mesh": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_cycle06_mesh_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_cycle06_mesh_only.png"
+    },
+    "c2_damage": {
+      "path": "results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_cycle06_damage_only.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_cycle06_damage_only.png"
+    },
+    "template": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_ALIGNED_D030.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_ALIGNED_D030.json"
+    },
+    "test": {
+      "path": "results/validation/adaptive_increment_controller_v1/tests/test_v2_aligned_d030.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/results/validation/adaptive_increment_controller_v1/tests/test_v2_aligned_d030.py"
+    },
+    "c2_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_v33.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_v33.json"
+    },
+    "c3_config": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_v24.json",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_v24.json"
+    },
+    "driver_abq": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py"
+    },
+    "driver_core": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b5d60eb013a6d3d0e90e957a38edd451e07bc67/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py"
+    }
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_failure_fix_and_continuation",
+    "numerical_uncertainty": "V2 thresholds/corridor/tip fixes validated offline on saved Case2/3 failure snapshots and tests; Case3 R9 and Case2 R9 resumed verified accepted cycles c23/c6 and are running; live progression/severance remain unproven.",
+    "expected_numerical_result": "Case3 R9 passes c24+ without single-node d~0.15 blocks and progresses toward right-side re-nucleation/exit/severance <=0.23777918 kN; Case2 R9 accepts cycle7 with d>=0.30 coverage, refined coarse ahead envelope and consistent max-x tip, progresses toward right-edge exit/severance <=0.026032181 kN.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Review V2 aligned d>=0.30 framework, failing-before/passing-after snapshot tests, Case2 R8 harvest/diagnosis, and Case3/Case2 R9 submissions; confirm latest accepted Cycle3 c23 use instead of c22 and monitor both R9 jobs."
+  }
+}
