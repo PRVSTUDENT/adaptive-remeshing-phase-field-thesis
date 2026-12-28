@@ -1,0 +1,118 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-V2D030-GUARD-WATCH-20261228-046]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-V2D030-GUARD-WATCH-20261228-046",
+  "task_id": "AUTODRV_V2D030_GUARD_WATCH_20261228_046",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Four-job V2d030 active monitoring guard-retry watch: fresh Case3 enlarge4/6 and 4 consecutive coverage rejects; Case2 R9 enlarge3/6 4 rejects; Case3 R9 halving2/10 with path-tip-jump breaches; all 3 running solver-active, fresh Case2 queued; no exit/stall/assertion",
+  "branch": "exp/autonomous-driver-v1",
+  "model_used": "Command Code coordinator for PAD/decision; free model stealth/glyph-cluster:free actually used for all routine guarded-SSH polls (20:21,20:51,21:25,22:26 CET).",
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030",
+  "watch_status_path": "project_coordination/FOUR_JOB_V2D030_WATCH_STATUS_20261228_2226.json",
+  "watch_status": {
+    "schema": "FOUR_JOB_V2D030_WATCH_STATUS",
+    "local_timestamp": "2026-12-28T22:26:16+01:00",
+    "remote_utc": "2026-12-28T21:28:05Z",
+    "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030",
+    "monitor_session": "foreground active session with 30-min free-model guarded-SSH polls; checks at 20:21, 20:51, 21:25, 22:26 CET; final20? no final scheduled 22:50 CET",
+    "model_used": "Command Code coordinator for PAD/decision; free model stealth/glyph-cluster:free actually used for all routine guarded-SSH polls (20:21,20:51,21:25,22:26 CET).",
+    "jobs": {
+      "case3_r9": {
+        "pbs": "1431836.mmaster02",
+        "state": "R",
+        "elapsed": "04:13:40",
+        "latest_accepted_cycle": 25,
+        "u2_mm": 0.21406895,
+        "rf2_kN": 2.2171542,
+        "pct_peak": 46.62,
+        "peak_rf2_kN": 4.7555836,
+        "current_attempt": "cycle26_att05_h2_r8",
+        "halving_level": 2,
+        "halving_cap": 10,
+        "enlarge_level": 2,
+        "enlarge_cap": 6,
+        "rejected_streak": 4,
+        "recent_rejections": [
+          "att02 coverage coarse-ahead",
+          "att03 REJECTED_GATE_BREACH PATH_TIP_JUMP_13.809731MM_GT_6.84MM",
+          "att04 REJECTED_GATE_BREACH PATH_TIP_JUMP_11.910912MM_GT_6.84MM"
+        ],
+        "solver_active": true,
+        "last_solver_file_mtime_local": "2026-12-28T22:29:05+01:00",
+        "crack": "tip=(35.528198023,62.685797684), max_d=1.0; no exit/assertion"
+      },
+      "case2_r9": {
+        "pbs": "1431837.mmaster02",
+        "state": "R",
+        "elapsed": "04:13:29",
+        "latest_accepted_cycle": 6,
+        "u2_mm": 0.0075651429,
+        "rf2_kN": 0.47922433,
+        "pct_peak": 92.04,
+        "peak_rf2_kN": 0.52064362,
+        "current_attempt": "cycle07_att05_h1_r4",
+        "halving_level": 1,
+        "halving_cap": 10,
+        "enlarge_level": 3,
+        "enlarge_cap": 6,
+        "rejected_streak": 4,
+        "recent_rejections": [
+          "att02/03/04 coverage-guard repeated 17 nodes outside refined maxd .9661, coarse ahead 13 elems, tip within2l0 coarse boundary; att04 also path-tip-jump .365mm>0.18"
+        ],
+        "solver_active": true,
+        "last_solver_file_mtime_local": "2026-12-28T22:29:22+01:00",
+        "crack": "tip=(0.59081229816,0.56939717621), max_d=1.0; no exit/assertion"
+      },
+      "fresh_case3": {
+        "pbs": "1431838.mmaster02",
+        "state": "R",
+        "elapsed": "03:51:28",
+        "latest_accepted_cycle": 2,
+        "u2_mm": 0.067878874,
+        "rf2_kN": 4.8243558,
+        "pct_peak": 100.0,
+        "peak_rf2_kN": 4.8243558,
+        "current_attempt": "cycle03_att05_h0",
+        "halving_level": 0,
+        "enlarge_level": 4,
+        "enlarge_cap": 6,
+        "rejected_streak": 4,
+        "recent_rejections": [
+          "att01/02/03/04 coverage-guard damage outside refined / coarse ahead 4l0 / tip within2l0; att04 coarse ahead 2 elems maxh .157mm"
+        ],
+        "solver_active": true,
+        "last_solver_file_mtime_local": "2026-12-28T22:29:31+01:00",
+        "crack": "tip=(12.50341653,69.902081308), max_d=1.0; no exit/assertion; Step0 4671->18453 runtime confirmed"
+      },
+      "fresh_case2": {
+        "pbs": "1431839.mmaster02",
+        "state": "Q",
+        "elapsed": "--",
+        "reason": "User has reached server running job limit; staged files only, no checkpoint/log/attempts; not started"
+      }
+    },
+    "hard_triggers": {
+      "exit_failure": false,
+      "stall_60min": false,
+      "checkpoint_assertion_error": false,
+      "fresh_case2_started": false,
+      "unexpected_queue": false,
+      "triggered": "Repeated guard rejections approaching enlargement cap: fresh Case3 enlarge4/6 with 4 consecutive coverage rejects; Case2 R9 enlarge3/6 with 4 rejects; Case3 R9 halving2/10 and 2 path-tip-jump gate breaches. No cap reached yet; no jobs stopped."
+    },
+    "recommendation_request": "Observe/continue all jobs unchanged or provide Muse instruction for guard-cap approach; keep foreground monitoring and final status at 22:50 CET."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_guard_watch_escalation",
+    "numerical_uncertainty": "All three running jobs show active solver file updates at last check; guard retries are repeated and fresh Case3/Case2 R9 approach enlargement cap; no cap hit yet. Fresh Case2 remains queued.",
+    "expected_numerical_result": "Monitor whether guard enlargement/halving break repeated coverage/path-tip-jump rejection loops without cap termination; if cap/termination occurs, harvest and diagnose generically and request/execute validated V2 continuation.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Acknowledge guard-retry watch and instruct whether to keep jobs unchanged until cap/exit or take another action; final status planned 22:50 CET."
+  }
+}
