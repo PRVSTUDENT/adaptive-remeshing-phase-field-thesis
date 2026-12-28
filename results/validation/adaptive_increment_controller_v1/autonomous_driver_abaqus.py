@@ -969,20 +969,25 @@ def donor_damage_corridor(donor_st: aic.CommittedState, cfg: Dict[str, Any], cyc
     x_max_lim = float(cav.get("corridor_x_max_mm", pb[1]))
     y_min_lim = float(cav.get("corridor_y_min_mm", pb[2]))
     y_max_lim = float(cav.get("corridor_y_max_mm", pb[3]))
+    corridor_bounds_mode = str(cav.get("corridor_bounds_mode", "dynamic_corridor"))
     tip_ahead = float(cav.get("tip_ahead_mm", max(0.085, 12.0 * l0)))
     wake_back = float(cav.get("wake_back_mm", max(0.002, 0.3 * l0)))
     half_h = float(cav.get("half_height_mm", max(0.05, 6.0 * l0)))
-    base_x = min(xs) if (damaged and include_wake) else tip_x
-    x_lo = max(x_min_lim, base_x - wake_back)
-    x_hi = min(x_max_lim, front_x + tip_ahead)
-    if include_wake and damaged:
-        y_lo = min(ys) - half_h
-        y_hi = max(ys) + half_h
+    if corridor_bounds_mode == "full_plate":
+        x_lo, x_hi = float(pb[0]), float(pb[1])
+        y_lo, y_hi = float(pb[2]), float(pb[3])
     else:
-        y_lo = tip_y - half_h
-        y_hi = tip_y + half_h
-    y_lo = max(y_min_lim, y_lo)
-    y_hi = min(y_max_lim, y_hi)
+        base_x = min(xs) if (damaged and include_wake) else tip_x
+        x_lo = max(x_min_lim, base_x - wake_back)
+        x_hi = min(x_max_lim, front_x + tip_ahead)
+        if include_wake and damaged:
+            y_lo = min(ys) - half_h
+            y_hi = max(ys) + half_h
+        else:
+            y_lo = tip_y - half_h
+            y_hi = tip_y + half_h
+        y_lo = max(y_min_lim, y_lo)
+        y_hi = min(y_max_lim, y_hi)
     if x_hi <= x_lo or y_hi <= y_lo:
         raise RuntimeError(f"Degenerate cavity bounds x=[{x_lo},{x_hi}] y=[{y_lo},{y_hi}]")
     pockets: List[Dict[str, Any]] = []
@@ -1010,6 +1015,7 @@ def donor_damage_corridor(donor_st: aic.CommittedState, cfg: Dict[str, Any], cyc
         x_hi = max(x_lo + 1e-9, clamped_hi)
     info = {
         "mode": "damage_corridor",
+        "corridor_bounds_mode": corridor_bounds_mode,
         "cycle": int(cycle),
         "damage_node_threshold": d_thresh,
         "damage_node_count": len(damaged),

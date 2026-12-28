@@ -289,6 +289,8 @@ def donor_state_from_accepted_history_row(row: Dict[str, Any], run_dir: Optional
         "max_d": required["max_d"],
         "tip_x_mm": required["tip_x_mm"],
         "tip_y_mm": required["tip_y_mm"],
+        "tip_max_x_mm": (float(row.get("tip_max_x_mm"))
+                         if _clean_float(row.get("tip_max_x_mm")) is not None else required["tip_x_mm"]),
         "hanging_ties": int(row.get("hanging_ties") or 0),
         "ev_rel": ev_rel,
         "inp_rel": inp_rel,
@@ -869,11 +871,21 @@ def evaluate_path_ahead_guard(cfg: Dict[str, Any], metrics: Dict[str, Any],
                            "reasons": [], "tip_ahead_mm": None, "tip_regression_mm": None}
     if not out["enabled"]:
         return out
-    tip_x = _clean_float(metrics.get("tip_x_mm"))
-    donor_tip_x = _clean_float(donor_state.get("tip_x_mm"))
+    max_tip_xy = metrics.get("tip_max_x_xy_mm")
+    tip_max_x = (_clean_float(max_tip_xy[0]) if isinstance(max_tip_xy, (list, tuple))
+                 and len(max_tip_xy) >= 1 and _clean_float(max_tip_xy[0]) is not None else None)
+    # Use one consistent physical definition across re-nucleated components:
+    # max-x d>=0.5 tip (tip_max_x), falling back to closest-hole tip_x only if unavailable.
+    tip_x = tip_max_x if tip_max_x is not None else _clean_float(metrics.get("tip_x_mm"))
+    donor_tip_x = _clean_float(donor_state.get("tip_max_x_mm"))
+    if donor_tip_x is None:
+        donor_tip_x = _clean_float(donor_state.get("tip_x_mm"))
     if tip_x is None or donor_tip_x is None:
         out["tip_evidence_missing"] = True
         return out
+    out["tip_definition"] = "max_x_d_ge_0p5_across_components"
+    out["attempt_tip_max_x_mm"] = float(tip_x)
+    out["donor_tip_max_x_mm"] = float(donor_tip_x)
     ahead = float(tip_x) - float(donor_tip_x)
     out["tip_ahead_mm"] = round(ahead, 8)
     out["tip_regression_mm"] = round(max(0.0, -ahead), 8)
@@ -1892,6 +1904,10 @@ class AutonomousDriver:
             "hanging_ties": metrics.get("hanging_ties", state.get("hanging_ties")),
             "nodes_d_ge_0p5": metrics.get("nodes_d_ge_0p5"),
             "tip_x_mm": tip_x, "tip_y_mm": tip_y,
+            "tip_max_x_mm": (_clean_float(metrics.get("tip_max_x_xy_mm", [None])[0])
+                             if isinstance(metrics.get("tip_max_x_xy_mm"), (list, tuple)) and len(metrics.get("tip_max_x_xy_mm")) >= 1
+                             and _clean_float(metrics.get("tip_max_x_xy_mm")[0]) is not None
+                             else tip_x),
             "tip_to_hole_rim_mm": metrics.get("tip_to_hole_rim_mm"),
             "holes_detected": metrics.get("holes_detected"),
             "holes_untouched": metrics.get("holes_untouched"),

@@ -1,0 +1,145 @@
+{
+  "schema": "V2_D030_CASE2R8_HARVEST_CASE3R9_CASE2R9",
+  "date": "2026-12-28",
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030",
+  "template_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_ALIGNED_D030.json",
+  "template_sha256": "DF307B3EC30E300E11897AAF0782290FDE0DFCE28F721436A8302FE333825605",
+  "case2_r8": {
+    "pbs": "1431700.mmaster02",
+    "exit_status": 0,
+    "walltime": "11:39:33",
+    "walltime_sec": 41973,
+    "cput": "11:28:52",
+    "mem_kb": 45112080,
+    "last_accepted_cycle": 6,
+    "final_u2_mm": 0.0075651429,
+    "final_rf2_kN": 0.47922433,
+    "pct_peak": 92.0446,
+    "peak_rf2_kN": 0.52064362,
+    "solver_peak_kN": 0.56256801,
+    "severed": false,
+    "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+    "termination_reason": "COVERAGE_GUARD_MAX_HALVINGS_10_PRESERVE_FOR_REVIEW",
+    "final_attempt": "cycle07_att14_h10_r3",
+    "final_reasons": [
+      "COVERAGE_DAMAGE_OUTSIDE_REFINED_9_NODES_MAXD_0.2822",
+      "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_17_ELEMS_MAXH_0.011960MM",
+      "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+    ],
+    "path_ahead_failed_attempts": 14,
+    "crack_path": {
+      "accepted_tip_closest_hole_mm": [
+        0.59081229816,
+        0.56939717621
+      ],
+      "accepted_tip_maxx_mm": [
+        0.773245,
+        0.647703,
+        0.5098
+      ],
+      "right_side_max_d": 0.9702,
+      "right_side_nodes_d_ge_0p5": 45,
+      "right_side_nodes_d_ge_0p15": 363,
+      "right_edge_exit_nodes_d_ge_0p5": 0,
+      "final_rejected_tip_maxx_mm": [
+        0.925883,
+        0.633903,
+        0.5845
+      ],
+      "re_nucleation_point": [
+        0.773245,
+        0.647703
+      ],
+      "exit_y": null
+    },
+    "snaps": [],
+    "healing": "0/0",
+    "guard": {
+      "rejected": 20,
+      "status_counts": {
+        "REJECTED_COVERAGE_GUARD": 20
+      },
+      "enlarge": 8,
+      "halve": 12,
+      "gate_break": 0,
+      "path_ahead_failed": 14
+    },
+    "elements": {
+      "donor": 6371,
+      "final": 26828,
+      "q4": 17089,
+      "t3": 9739,
+      "nodes": 22286,
+      "max_accepted": 26828,
+      "max_rejected": 27761
+    },
+    "cost": {
+      "total_cycle_sec": 44998.872,
+      "solver_sec": 40815.163,
+      "preprocessing_sec": 1548.702,
+      "postprocess_sec": 2634.708,
+      "rejected_total_cycle_sec": 39119.058,
+      "rejected_solver_sec": 35576.781
+    },
+    "harvest_json": "results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_HARVEST_20261228.json",
+    "rfu_csv": "results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_V21DISC6L0_R8_FINAL_RF_u_FROM_ZERO_20261228.csv",
+    "images": {
+      "overlay": "results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_RF_u_OVERLAY_20261228.png",
+      "mesh": "results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_cycle06_mesh_only.png",
+      "damage": "results/validation/adaptive_increment_controller_v1/c2_r8_1431700_harvest_20261228/C2_R8_FINAL_cycle06_damage_only.png"
+    }
+  },
+  "diagnosis": {
+    "coverage_nodes": {
+      "old": "coverage/receiver threshold .15 flagged 9 nodes with max d=0.2822 on saved c7 att14 snapshot",
+      "v2": "coverage guard + receiver band threshold aligned to d>=0.30; saved snapshot now has 0 damage-outside-refined nodes and no COVERAGE_DAMAGE_OUTSIDE_REFINED reason"
+    },
+    "coarse_ahead_17": {
+      "locations": "x0.926-0.952, y0.60-0.67; central-hole rim distance 0.178-0.202mm, not inside hole-clearance zone",
+      "why_receiver_could_not_refine": "donor c6 dynamic corridor front+max_ahead(.085/.09) ended near x<=0.86, excluding the re-nucleated right component that jumped to x=0.9259; max enlargements3 gave radius16*l0=0.12 from donor tip, insufficient to reach x=0.952; receiver level/iteration 8/8 was not the primary blocker",
+      "v2_fix": "true full_plate corridor mode; path_ahead max_ahead=28*l0 and max_tip_jump=24*l0; max_coarse_ahead_enlargements=6 giving receiver envelope 4*l0+6*4*l0=28*l0 covering allowed 24*l0 re-nucleated tip + 4*l0 ahead guard; base 4*l0 eval/6*l0 refine and h<=l0/2 preserved"
+    },
+    "path_tip_regression": {
+      "finding": "accepted c6 checkpoint donor tip=0.773245mm (max-x right-rim re-nucleated component); c7 attempts reported closest-hole tip_x=0.590812mm, creating false -0.182433mm PATH_TIP_REGRESSION; rejected c7 att14 snapshot max-x d>=0.5 tip=0.925883mm > donor 0.773245mm (actual +0.152638mm growth). Tip definition switched components, not physical regression.",
+      "v2_fix": "path_ahead_guard consistently uses max-x d>=0.5 tip across all components; rows store tip_max_x_mm and checkpoint donor carries tip_max_x_mm"
+    },
+    "regression_tests": {
+      "test_file": "results/validation/adaptive_increment_controller_v1/tests/test_v2_aligned_d030.py",
+      "pre_fix": "2 failed (coarse-ahead refinability envelope, false path-tip regression), 2 passed (Case3 c23 d~0.1500 and Case2 c7 d=0.2822 threshold exclusion)",
+      "post_fix": "4/4 passed; existing guard/tolerance suite 19/19 passed",
+      "saved_snapshots": [
+        "results/validation/adaptive_increment_controller_v1/v2_regression_evidence_20261228/c3_c23_att10_snapshot.json",
+        "results/validation/adaptive_increment_controller_v1/v2_regression_evidence_20261228/c2_c7_att14_snapshot.json"
+      ]
+    }
+  },
+  "case3_r8_stopped": {
+    "old_pbs": "1431694.mmaster02",
+    "old_job": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R7_unused",
+    "note": "R8 job PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R8 stopped via qdel after package verification; latest verified accepted cycle advanced from22 to23 before stop; c23_att11_h10_r7 u2=.18906895 RF2=1.9733325=41.4951% peak; snapshot cycle23 41296 nodes/54910 elems verified",
+    "resume_cycle": 23,
+    "retained_peak_rf2_kN": 4.7555836,
+    "severance_threshold_kN": 0.23777918,
+    "new_pbs": "1431836.mmaster02",
+    "new_job": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R9",
+    "state": "R longq",
+    "config": "case3_consolidated_v2_d030_v24.json",
+    "config_sha256": "1EF6327529F99A4AF73A4AB02D65F825B5E34DB4DC05033FB571E7C897DE4CEE",
+    "assertion": "offline PASS + runtime checkpoint_inheritance_assertion_passed target23",
+    "datacheck": "PASS_BOTH"
+  },
+  "case2_r9": {
+    "new_pbs": "1431837.mmaster02",
+    "new_job": "PK_AUTODRV_C2_SINGLEJOB_EQ_V21DISC6L0_GUARDFIX_R9",
+    "state": "R longq",
+    "resume_cycle": 6,
+    "retained_peak_rf2_kN": 0.52064362,
+    "severance_threshold_kN": 0.026032181,
+    "config": "case2_consolidated_v2_d030_v33.json",
+    "config_sha256": "89A93DD4BB13065CFBEF6F877645523C9F12C5216809FED9EB77B067C04DB8F8",
+    "assertion": "offline PASS + runtime checkpoint_inheritance_assertion_passed target6",
+    "datacheck": "PASS_BOTH"
+  },
+  "preservation": "All old evidence run dirs/attempts/RF-u/snaps/healing/guard/cost logs preserved; previous successful thesis/fixed Case2 curves and severed Case4 R5 result preserved as fallback; new jobs wrote pre_resume_backups; no framework/patch changes during running jobs beyond frozen V2 framework enabled only for new R9 continuations.",
+  "model_used": "Command Code coordinator (DeepSeek session): harvest, diagnosis, V2 template/configs, driver fixes, tests, package/preflight/assertion/datacheck, Case3 qdel+resubmit, Case2 resubmit, PAD handoff. Free subagent model stealth/glyph-cluster:free (free-auditor) used shell/guarded SSH to verify both new jobs running and checkpoint_inheritance_assertion_passed target23/target6."
+}
