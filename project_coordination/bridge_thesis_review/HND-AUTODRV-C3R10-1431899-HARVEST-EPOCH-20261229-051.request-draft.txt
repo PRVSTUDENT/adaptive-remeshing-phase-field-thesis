@@ -1,0 +1,133 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C3R10-1431899-HARVEST-EPOCH-20261229-051]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C3R10-1431899-HARVEST-EPOCH-20261229-051",
+  "task_id": "AUTODRV_C3R10_1431899_HARVEST_EPOCH_20261229_051",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Harvest Case3 R10 1431899 F Exit0 STOPPED_ITERATION_CAP c26 unsevered; epoch9 only 6 current attempts counted as100 due inherited history; saved-history tests fail-before/pass-after; PB-convergence-epoch config/package VerifyOnly PASS_BOTH; request one continuation from c26; other jobs R untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "54a286f498124e344fe0832552b927d10e7f4d27",
+  "model_used": "Command Code coordinator for harvest/diagnosis/tests/fix/config/package/VerifyOnly/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/final-state inspection.",
+  "harvest": {
+    "pbs": "1431899.mmaster02",
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PB_R10",
+    "state": "F",
+    "exit_status": 0,
+    "walltime": "06:25:30",
+    "cput": "06:22:48",
+    "mem_kb": 26869652,
+    "exec_host": "mnode005/1",
+    "status": "STOPPED_ITERATION_CAP",
+    "termination_reason": "ITERATION_CAP_REACHED_DETERMINISTIC_STOP",
+    "severed": false,
+    "last_accepted_cycle": 26,
+    "latest_accepted_attempt": "cycle26_att03_h0_r9",
+    "u2_mm": 0.22656895,
+    "rf2_kN": 2.1570986,
+    "pct_peak": 45.3593,
+    "retained_peak_kN": 4.7555836,
+    "solver_peak_kN": 4.8718279,
+    "severance_threshold_kN": 0.23777918,
+    "crack_state": "Final accepted c26: two d>=0.5 components: primary 4,636 nodes maxx 35.528 y60.558-70.348; secondary 403 nodes maxx 49.312 y50.804-52.432; no right-edge exit. Latest rejected c27 att3 secondary maxx 55.993 y51.837; rejection damage outside refined10 maxd1, 1 secondary hotspot outside refined, 4 coarse-ahead elems maxh .54965, tip within2l0 boundary. No re-nucleation stop; no right-edge exit.",
+    "snaps": "No physical snap stop in R10; snap_exception rows 0 for R10; deterministic iteration cap stop.",
+    "healing": "0/0",
+    "guard": {
+      "total_rejected": 74,
+      "coverage": 73,
+      "gate_breach": 1,
+      "coverage_enlarge_events": 28,
+      "coverage_halve_events": 45,
+      "gate_breach_halves": 1,
+      "path_ahead_failed": 0,
+      "stop": "ITERATION_CAP_REACHED_DETERMINISTIC_STOP"
+    },
+    "iteration_cap": {
+      "cap": 100,
+      "attempts_used_reported": 100,
+      "accepted_cycles": 26,
+      "rejected_count": 74,
+      "current_resume_epoch": 9,
+      "current_epoch_attempts": 6,
+      "inherited_attempts_counted_before_fix": 94
+    },
+    "elements": {
+      "donor": 6954,
+      "final_accepted": 60499,
+      "q4": 28158,
+      "t3": 32341,
+      "nodes": 44607,
+      "max_accepted": 60499,
+      "max_rejected": 64537
+    },
+    "cost": {
+      "total_cycle_sec": 169502.458,
+      "solver_sec": 98877.575,
+      "rejected_total_cycle_sec": 124525.574,
+      "rejected_solver_sec": 73814.421
+    },
+    "harvest_json": "results/validation/adaptive_increment_controller_v1/c3_r10_1431899_harvest_20261229/C3_R10_HARVEST_20261229.json",
+    "images": {
+      "mesh": "results/validation/adaptive_increment_controller_v1/c3_r10_1431899_harvest_20261229/C3_R10_FINAL_cycle26_mesh_only.png",
+      "damage": "results/validation/adaptive_increment_controller_v1/c3_r10_1431899_harvest_20261229/C3_R10_FINAL_cycle26_damage_only.png",
+      "overlay": "results/validation/adaptive_increment_controller_v1/c3_r10_1431899_harvest_20261229/C3_R10_FINAL_RF_u_OVERLAY_20261229.png"
+    },
+    "image_manifest": [
+      {
+        "kind": "mesh_only",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54a286f498124e344fe0832552b927d10e7f4d27/results/validation/adaptive_increment_controller_v1/c3_r10_1431899_harvest_20261229/C3_R10_FINAL_cycle26_mesh_only.png",
+        "source_revision": "54a286f498124e344fe0832552b927d10e7f4d27"
+      },
+      {
+        "kind": "damage_only",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54a286f498124e344fe0832552b927d10e7f4d27/results/validation/adaptive_increment_controller_v1/c3_r10_1431899_harvest_20261229/C3_R10_FINAL_cycle26_damage_only.png",
+        "source_revision": "54a286f498124e344fe0832552b927d10e7f4d27"
+      },
+      {
+        "kind": "rf_u_overlay",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54a286f498124e344fe0832552b927d10e7f4d27/results/validation/adaptive_increment_controller_v1/c3_r10_1431899_harvest_20261229/C3_R10_FINAL_RF_u_OVERLAY_20261229.png",
+        "source_revision": "54a286f498124e344fe0832552b927d10e7f4d27"
+      }
+    ]
+  },
+  "diagnosis_fix": {
+    "root_cause": "STOPPED_ITERATION_CAP deterministic stop because _cycle_attempts_used counted all inherited CYCLE_ATTEMPT rows across prior resume epochs (resume_epoch 0-8) plus current epoch9 rows, reporting 100/100 although epoch9 had only 6 attempts. c27 att3 was an ordinary coverage-guard rejection (damage outside refined10 maxd1, secondary hotspot outside refined1, coarse ahead 4 elems maxh .54965), not a solver crash.",
+    "fix": "_cycle_attempts_used counts CYCLE_ATTEMPT rows only for current resume_epoch; fresh epoch0 behavior unchanged; each continuation gets its own 100-attempt budget.",
+    "tests": {
+      "file": "results/validation/adaptive_increment_controller_v1/tests/test_iteration_cap_resume_epoch_v1.py",
+      "pre_fix": "2 failed (saved R10 epoch9 returned 100 != 6; epoch0 returned 3 != 2)",
+      "post_fix": "2 passed; existing guard/tolerance suite 19/19 passed"
+    },
+    "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_CONVERGENCE_EPOCH",
+    "template_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_D030_PB_CONVERGENCE_EPOCH.json",
+    "template_sha256": "90006D1278CC4CE809624E410702B2797AFB8385EE3FF0FC56E38C9DB3152281",
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_pb_epoch_c26.json",
+    "config_sha256": "E219279C49F8A20B8B902A956426DD6791BCA6C5762F830A4A3F0045B7D53504",
+    "package": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PBEP_C26_R4",
+      "manifest_sha256": "C0A21AD727BAA7F18A43E5D0CF93609423AAC0526CB877D81BBFE2200CC76E97",
+      "pbs_sha256": "36B284C8512BD13967FA592CBFE36B931D0DCC81857DDAE1041108B9D052F982",
+      "bundle_sha256": "0778324C3A77BE3C9AFF5C241342BBF760AB2563D8A5B6051BA973226E39B342",
+      "offline_assertion": "PASS accepted_cycles=26 target26",
+      "datacheck": "PASS_BOTH VerifyOnly active=3"
+    }
+  },
+  "other_jobs": {
+    "1431900": "R longq 06:23:58 (Case2 R10) untouched",
+    "1431902": "R longq 01:40:15 (fresh Case2 PB) untouched",
+    "1431925": "R longq 00:18:24 (fresh Case3 PBC) untouched"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_iteration_cap_epoch_harvest_continuation",
+    "numerical_uncertainty": "Epoch budget fix validated by saved-history tests and VerifyOnly; continuation live progression/severance remain unproven.",
+    "expected_numerical_result": "Continuation from verified c26 receives a fresh 100-attempt budget, resumes cycle27, and progresses toward fracture/severance without disturbing other jobs.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Approve submitting exactly one Case3 PB-convergence-epoch continuation from verified c26; confirm other jobs untouched and no duplicates."
+  }
+}
