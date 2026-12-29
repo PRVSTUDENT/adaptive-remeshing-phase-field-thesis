@@ -1592,8 +1592,11 @@ def coverage_guard_enlarged_cfg(cfg: Dict[str, Any], coverage_enlarge_level: int
     if isinstance(rg, dict):
         base_allowed = int(rg.get("allowed_max_level", 1))
         base_iters = int(rg.get("max_refinement_iterations", base_allowed))
-        rg["allowed_max_level"] = base_allowed + int(lvl)
-        rg["max_refinement_iterations"] = base_iters + int(lvl)
+        # Each enlargement level adds an outer coarse ring that requires a red-green
+        # convergence cascade; give two extra refinement passes per enlargement level.
+        extra_passes = 2 * int(lvl)
+        rg["allowed_max_level"] = base_allowed + extra_passes
+        rg["max_refinement_iterations"] = base_iters + extra_passes
         meta["allowed_max_level_before"] = base_allowed
         meta["allowed_max_level_after"] = int(rg["allowed_max_level"])
         meta["max_refinement_iterations_before"] = base_iters
@@ -2910,12 +2913,27 @@ class AbaqusBackend:
     # -- cycle attempt (prepare + solver + extraction + measurement)
     def run_cycle_attempt(self, cfg: Dict[str, Any], run_dir: Path, request: Dict[str, Any]) -> Dict[str, Any]:
         run_dir = Path(run_dir)
+        attempt_id = str(request["attempt_id"])
         t_prep0 = time.monotonic()
-        prep = self.prepare_cycle_attempt(cfg, run_dir, request)
+        try:
+            prep = self.prepare_cycle_attempt(cfg, run_dir, request)
+        except Exception as exc:  # noqa: BLE001
+            prep_wall = round(time.monotonic() - t_prep0, 6)
+            reason = f"PREPROCESSING_FAILED:{type(exc).__name__}:{exc}"
+            metrics = {
+                "solver_status": "SOLVER_FAILED", "failure_phase": "PREPROCESSING",
+                "failure_reason": reason, "exit_status": 1,
+                "sta_completed_successfully": False, "label": attempt_id,
+                "missing_outputs": True, "elems": None,
+                "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": 0.0,
+            }
+            return {"attempt_id": attempt_id, "solver_status": "SOLVER_FAILED",
+                    "metrics": metrics, "state": None, "solver_wall_sec": 0.0,
+                    "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": 0.0,
+                    "attempt_dir_rel": None}
         prep_wall = round(time.monotonic() - t_prep0, 6)
         adir = prep["attempt_dir"]
         job = prep["job"]; deck_name = prep["deck_name"]; uel_name = prep["uel_name"]
-        attempt_id = str(request["attempt_id"])
         recv_elems = int(((prep.get("prep_meta") or {}).get("receiver") or {}).get("elems") or 0)
         timeout = float(cfg["solver"].get("per_attempt_timeout_sec") or 0.0)
         solver = self.runner(adir, job, deck_name, uel_name, cfg, timeout)

@@ -1,0 +1,247 @@
+{
+  "schema": "C3_PB_R2_1431901_HARVEST_V1",
+  "date": "2026-12-29",
+  "case_id": "case3",
+  "pbs": {
+    "job_id": "1431901.mmaster02",
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PB_C4_R2",
+    "queue": "longq",
+    "state": "F",
+    "exit_status": 1,
+    "walltime": "04:43:09",
+    "walltime_sec": 16989,
+    "cput": "04:41:00",
+    "cput_sec": 16860,
+    "mem_kb": 23220572,
+    "exec_host": "mnode005/0"
+  },
+  "status": "PBS_F_EXIT1_NONFATAL_PREPROCESSING_CRASH",
+  "termination_reason": "DONOR_H_GUARD_UNSATISFIED_RECEIVER_H_MAX_0.146325_GT_0.1425_AT_CAP13_ENLARGE5",
+  "run_summary_written": false,
+  "checkpoint_status": "RUNNING",
+  "severed": false,
+  "last_accepted_cycle": 4,
+  "last_accepted_attempt": "cycle04_att07_h1",
+  "peak": {
+    "solver_increment_rf2_kN": 5.1506565,
+    "solver_u2_mm": 0.079802407,
+    "retained_peak_rf2_kN": 4.8243558,
+    "fixed_peak_rf2_kN": 4.820729,
+    "previous_thesis_peak_rf2_kN": 4.0531747
+  },
+  "final": {
+    "u2_mm": 0.08662887400000001,
+    "rf2_kN": 4.0984402,
+    "pct_of_retained_peak": 84.95310814347482,
+    "pct_of_solver_peak": 79.57121970762367,
+    "severance_threshold_kN": 0.241217785,
+    "severed": false
+  },
+  "failure": {
+    "phase": "PREPROCESSING",
+    "attempt_id": "cycle05_att06_h0_r1",
+    "coverage_enlarge_level": 5,
+    "halving_level": 0,
+    "error": "RuntimeError: DONOR_H_GUARD_UNSATISFIED: receiver band h_max=0.1463253363694932 > allowed 0.1425 (iterations_used=13, required=4, cap=13, post_repair_passes=0)",
+    "worst": [
+      {
+        "h": 0.146325,
+        "eid": 39710,
+        "cx": 24.150075,
+        "cy": 64.048507
+      },
+      {
+        "h": 0.143927,
+        "eid": 39743,
+        "cx": 24.820243,
+        "cy": 63.8266
+      },
+      {
+        "h": 0.143328,
+        "eid": 39688,
+        "cx": 24.205097,
+        "cy": 64.127831
+      },
+      {
+        "h": 0.142241,
+        "eid": 64201,
+        "cx": 15.798561,
+        "cy": 63.606126
+      },
+      {
+        "h": 0.142241,
+        "eid": 64196,
+        "cx": 15.807646,
+        "cy": 63.726982
+      }
+    ],
+    "pbs_log_line": "RuntimeError: DONOR_H_GUARD_UNSATISFIED: receiver band h_max=0.1463253363694932 > allowed 0.1425 (iterations_used=13, required=4, cap=13, post_repair_passes=0, worst=[{'h': 0.146325, 'eid': 39710, 'cx': 24.150075, 'cy': 64.048507, 'n_nodes': 4}, {'h': 0.143927, 'eid': 39743, 'cx': 24.820243, 'cy': 63.8266, 'n_nodes': 4}, {'h': 0.143328, 'eid': 39688, 'cx': 24.205097, 'cy': 64.127831, 'n_nodes': 4}, {'h': 0.142241, 'eid': 64201, 'cx': 15.798561, 'cy': 63.606126, 'n_nodes': 3}, {'h': 0.142241, 'eid': 64196, 'cx': 15.807646, 'cy': 63.726982, 'n_nodes': 3}])",
+    "latest_rejected_attempt": "cycle05_att05_h0_r1",
+    "latest_rejected_reasons": [
+      "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_12_ELEMS_MAXH_0.227585MM"
+    ],
+    "failure_snapshot": "MISSING (preprocessing crashed before attempt snapshot; accepted c4 and att5 snapshots preserved)"
+  },
+  "guard": {
+    "total_rejected": 17,
+    "status_counts": {
+      "REJECTED_COVERAGE_GUARD": 16,
+      "REJECTED_GATE_BREACH": 1
+    },
+    "coverage_enlarge_events": 16,
+    "coverage_halve_events": 0,
+    "gate_breach_halves": 1,
+    "path_ahead_failed_attempts": 0,
+    "cycle5_rejections": [
+      [
+        "cycle05_att01_h0_r1",
+        "REJECTED_COVERAGE_GUARD",
+        0,
+        [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_12_NODES_MAXD_0.9272",
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_2_ELEMS_MAXH_1.232704MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+        ]
+      ],
+      [
+        "cycle05_att02_h0_r1",
+        "REJECTED_COVERAGE_GUARD",
+        1,
+        [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_12_NODES_MAXD_0.9272",
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_2_ELEMS_MAXH_1.232704MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+        ]
+      ],
+      [
+        "cycle05_att03_h0_r1",
+        "REJECTED_COVERAGE_GUARD",
+        2,
+        [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_12_NODES_MAXD_0.9272",
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_2_ELEMS_MAXH_1.232704MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+        ]
+      ],
+      [
+        "cycle05_att04_h0_r1",
+        "REJECTED_COVERAGE_GUARD",
+        3,
+        [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_5_NODES_MAXD_0.5674",
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_9_ELEMS_MAXH_0.784012MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+        ]
+      ],
+      [
+        "cycle05_att05_h0_r1",
+        "REJECTED_COVERAGE_GUARD",
+        4,
+        [
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_12_ELEMS_MAXH_0.227585MM"
+        ]
+      ]
+    ],
+    "crash_attempt": "cycle05_att06_h0_r1 DONOR_H_GUARD_UNSATISFIED"
+  },
+  "snaps": {
+    "snap_exception_rows": 1,
+    "accepted_documented_snap_cycles": [
+      [
+        4,
+        "cycle04_att07_h1",
+        "ACCEPTED_DOCUMENTED_SNAP"
+      ]
+    ],
+    "note": "No physical snap stop; PBS crash left checkpoint RUNNING and no final snapshot for crashed attempt."
+  },
+  "healing": {
+    "all_rows_d_max": 0,
+    "all_rows_h_max": 0
+  },
+  "elements": {
+    "donor": 18453,
+    "final_accepted": 55903,
+    "final_q4": 36576,
+    "final_t3": 19327,
+    "final_nodes": 47235,
+    "max_accepted": 55903,
+    "max_rejected": 62026
+  },
+  "cost": {
+    "total_rows": 22,
+    "solver_sec": 33437.2,
+    "preprocessing_sec": 11692.142,
+    "postprocess_sec": 1379.963,
+    "total_cycle_sec": 46509.671,
+    "rejected_total_cycle_sec": 36806.921,
+    "rejected_solver_sec": 25850.199,
+    "recorded_totals": {
+      "accepted_cycle_attempts_count": 4,
+      "accepted_preprocessing_sec": 898.103,
+      "accepted_solve_sec": 2734.607,
+      "attempt_rows": 22,
+      "coarse_donor_preprocessing_sec": 139.209,
+      "coarse_donor_solve_sec": 3285.58,
+      "interrupted_preprocessing_sec": 0.0,
+      "interrupted_solve_sec": 0.0,
+      "preprocessing_share_pct": 25.14,
+      "rejected_attempts_count": 17,
+      "rejected_preprocessing_sec": 10654.83,
+      "rejected_share_pct": 84.37,
+      "rejected_solve_sec": 27417.013,
+      "solve_share_pct": 71.89,
+      "total_cutbacks": 0,
+      "total_cycle_sec": 46509.671,
+      "total_increments": 1723,
+      "total_iterations": 10586,
+      "total_postprocess_sec": 1379.963,
+      "total_preprocessing_sec": 11692.142,
+      "total_rejected_cycle_sec": 39238.197,
+      "total_solve_sec": 33437.2
+    }
+  },
+  "rfu": {
+    "csv": "results/validation/adaptive_increment_controller_v1/c3_pb_r2_1431901_harvest_20261229/C3_PB_R2_C4_FINAL_RF_u_FROM_ZERO_20261229.csv",
+    "rows": 581,
+    "peak": [
+      0.079802407,
+      5.1506565
+    ],
+    "terminal": [
+      0.08662887400000001,
+      4.0984402
+    ]
+  },
+  "crack_path": {
+    "damaged_elems_d_ge_0p5": 2301,
+    "components": 1,
+    "largest_components": [
+      {
+        "size": 1896,
+        "x_max": 20.162,
+        "y_min": 68.403,
+        "y_max": 70.395,
+        "peak_d": 1.0
+      }
+    ],
+    "tip_max_x_d_ge_0p5_node": [
+      20.162045,
+      69.011652,
+      0.5126
+    ],
+    "right_edge_exit_nodes_d_ge_0p5": 0,
+    "right_edge_exit_y_mm": null,
+    "central_hole_arrival": false,
+    "path_summary": "Final accepted c4: single primary d>=0.5 component (1896 nodes), tip (20.162, 69.012); no secondary component and no right-edge exit. Job crashed during preprocessing for c5 att6 (no solved snapshot); latest rejected c5 att5 snapshot exists (coarse-ahead 12 elems maxh .227585). NOT severed at RF2 4.09844020 kN=84.9531% gate peak."
+  },
+  "images": {
+    "mesh_only": "results/validation/adaptive_increment_controller_v1/c3_pb_r2_1431901_harvest_20261229/C3_PB_R2_1431901_cycle04_mesh_only.png",
+    "damage_only": "results/validation/adaptive_increment_controller_v1/c3_pb_r2_1431901_harvest_20261229/C3_PB_R2_1431901_cycle04_damage_only.png",
+    "overlay": "results/validation/adaptive_increment_controller_v1/c3_pb_r2_1431901_harvest_20261229/C3_PB_R2_1431901_RF_u_OVERLAY_20261229.png"
+  },
+  "diagnosis": {
+    "generic": "Receiver h-guard failure at enlarge level5 cap13 (base iterations8+level5) while 13 passes had not converged for new outer boundary elements; prior note shows late red-green T3 needs extra convergence pass. Fix gives two extra refinement passes per enlargement level (cap18 at level5) and wraps preprocessing exceptions into structured SOLVER_FAILED/PREPROCESSING result so PBS job cannot Exit1 on receiver guard failure."
+  },
+  "model_used": "Command Code coordinator for harvest/diagnosis/tests/fix/PAD/submission; free model stealth/glyph-cluster:free used guarded-SSH qstat/final-state inspection."
+}
