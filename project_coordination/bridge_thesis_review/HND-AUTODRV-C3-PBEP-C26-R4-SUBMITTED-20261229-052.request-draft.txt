@@ -1,0 +1,36 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C3-PBEP-C26-R4-SUBMITTED-20261229-052]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C3-PBEP-C26-R4-SUBMITTED-20261229-052",
+  "task_id": "AUTODRV_C3_PBEP_C26_R4_SUBMITTED_20261229_052",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Case3 PB-convergence-epoch continuation 1431927.mmaster02 Q from verified c26 after 1431899 iteration-cap stop; config SHA E219279C..., offline assertion PASS, datacheck PASS_BOTH; other jobs 1431900/1431902/1431925 R untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "model_used": "Command Code coordinator for harvest/diagnosis/tests/fix/config/package/VerifyOnly/submission/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/final-state inspection.",
+  "receipt_path": "project_coordination/C3_PB_CONVERGENCE_EPOCH_SUBMISSION_RECEIPT_20261229.json",
+  "new_pbs": "1431927.mmaster02",
+  "state_after_submit": "Q longq (running-job limit)",
+  "config_sha256": "E219279C49F8A20B8B902A956426DD6791BCA6C5762F830A4A3F0045B7D53504",
+  "template_sha256": "90006D1278CC4CE809624E410702B2797AFB8385EE3FF0FC56E38C9DB3152281",
+  "offline_checkpoint_assertion": "PASS accepted_cycles=26 target26",
+  "datacheck": "PASS_BOTH VerifyOnly active=3",
+  "other_jobs_untouched": {
+    "1431900": "R longq 06:27:59",
+    "1431902": "R longq 01:44:15",
+    "1431925": "R longq 00:22:24"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_iteration_cap_epoch_submission",
+    "numerical_uncertainty": "Continuation 1431927 is queued; live progression and severance remain unproven.",
+    "expected_numerical_result": "1431927 resumes cycle27 with fresh 100-attempt epoch budget and progresses toward fracture/severance without disturbing other jobs.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Acknowledge 1431927 Q submission from verified c26 with per-epoch iteration budget; monitor all jobs and report state changes."
+  }
+}
