@@ -1,0 +1,226 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-LP-SUBMISSIONS-MIGRATION-20261229-054]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-LP-SUBMISSIONS-MIGRATION-20261229-054",
+  "task_id": "AUTODRV_LP_SUBMISSIONS_MIGRATION_20261229_054",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "HND 053 APPROVE/CONTINUE executed: fresh Case2 LP 1431992 submitted; verified migrations stopped 1431927->1431993 (Q running limit), 1431925->1431994 (R), 1431900->1431995 (R); all old jobs absent; assertion/VerifyOnly PASS_BOTH before each qdel; request monitor/auto-harvest",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "db8fbe5a5cf592221cfaea40578f8fd6d2cc6fe2",
+  "model_used": "Command Code coordinator for fix/tests/packages/VerifyOnly/qdel/submission/receipt/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat and checkpoint checks (pre-migration and final 17:19 UTC state verification).",
+  "harvest": {
+    "pbs": "1431902.mmaster02",
+    "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+    "termination_reason": "COVERAGE_GUARD_MAX_HALVINGS_10_PRESERVE_FOR_REVIEW",
+    "exit_status": 0,
+    "last_accepted_cycle": 7,
+    "latest_accepted_attempt": "cycle07_att05_h1",
+    "terminal_cycle": 8,
+    "terminal_attempt": "cycle08_att11_h10_r1",
+    "u2_mm": 0.0078651429,
+    "rf2_kN": 0.32676534,
+    "pct_peak": 62.7841,
+    "retained_peak_kN": 0.52045853,
+    "severed": false,
+    "crack_accepted": "No right-edge exit accepted c7; secondary comp maxx .8660; unsevered.",
+    "crack_latest_rejected": "Rejected c8 att11 right comp reached maxx1.0 (18 right-edge exit nodes) but guard rejected 3 outside-refined nodes + tip boundary .010mm 1.333l0; not accepted.",
+    "failure": "STOPPED_COVERAGE_GUARD_LIMIT max halvings10 after spatial violations received guard_half_advance att6-att11 (enlarge0); halving alone did not change mesh domain.",
+    "harvest_json": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_HARVEST_20261229.json",
+    "image_manifest": [
+      {
+        "kind": "accepted_mesh_only",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_mesh_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/db8fbe5a5cf592221cfaea40578f8fd6d2cc6fe2/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_mesh_only.png",
+        "image_commit": "db8fbe5a5cf592221cfaea40578f8fd6d2cc6fe2",
+        "mesh_source_revision": "b3b9a65e9127c32fd55693de623a69643ed13cec",
+        "artifact_sha256": "4C3DCF697ABCD37A3E099E2DCE1C081F02A07541CDB93C38DA30D01AFA053523"
+      },
+      {
+        "kind": "accepted_damage_only",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_damage_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/db8fbe5a5cf592221cfaea40578f8fd6d2cc6fe2/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_damage_only.png",
+        "image_commit": "db8fbe5a5cf592221cfaea40578f8fd6d2cc6fe2",
+        "mesh_source_revision": "b3b9a65e9127c32fd55693de623a69643ed13cec",
+        "artifact_sha256": "24416B91E335182D4F70606544F7FEC6DB79F67B0948EE3EFFFB0090CAC7AB9F"
+      },
+      {
+        "kind": "rejected_c8_att11_mesh_only",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_mesh_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/db8fbe5a5cf592221cfaea40578f8fd6d2cc6fe2/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_mesh_only.png",
+        "image_commit": "db8fbe5a5cf592221cfaea40578f8fd6d2cc6fe2",
+        "mesh_source_revision": "b3b9a65e9127c32fd55693de623a69643ed13cec",
+        "artifact_sha256": "CAF72DEB2E9A88FD538456BB2A52DC03B95D358A70AB0EA3EF5BA79E79BB2924"
+      },
+      {
+        "kind": "rejected_c8_att11_damage_only",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_damage_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/db8fbe5a5cf592221cfaea40578f8fd6d2cc6fe2/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_damage_only.png",
+        "image_commit": "db8fbe5a5cf592221cfaea40578f8fd6d2cc6fe2",
+        "mesh_source_revision": "b3b9a65e9127c32fd55693de623a69643ed13cec",
+        "artifact_sha256": "6749A0BCAFE39E9CC5B49748B2C6370C6C8840A784167F73FBD46FC0B605AA24"
+      },
+      {
+        "kind": "accepted_rejected_composite_2x2",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_ACCEPTED_REJECTED_COMPOSITE_2x2.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/db8fbe5a5cf592221cfaea40578f8fd6d2cc6fe2/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_ACCEPTED_REJECTED_COMPOSITE_2x2.png",
+        "image_commit": "db8fbe5a5cf592221cfaea40578f8fd6d2cc6fe2",
+        "mesh_source_revision": "b3b9a65e9127c32fd55693de623a69643ed13cec",
+        "artifact_sha256": "0B07779456E0F37D627E042CC2D7C0163BEDC79BD64381313384B9F8BEF411A6"
+      },
+      {
+        "kind": "rf_u_overlay",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_RF_u_OVERLAY_20261229.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/db8fbe5a5cf592221cfaea40578f8fd6d2cc6fe2/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_RF_u_OVERLAY_20261229.png",
+        "image_commit": "db8fbe5a5cf592221cfaea40578f8fd6d2cc6fe2",
+        "mesh_source_revision": "b3b9a65e9127c32fd55693de623a69643ed13cec",
+        "artifact_sha256": "D32A5BF4D7691E9D14E7C4F23C37FD9D9E99ADC10C8D805031314B9B3D672055"
+      }
+    ],
+    "images": {
+      "mesh_accepted": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_mesh_only.png",
+      "damage_accepted": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_damage_only.png",
+      "mesh_rejected": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_mesh_only.png",
+      "damage_rejected": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_damage_only.png",
+      "composite_2x2": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_ACCEPTED_REJECTED_COMPOSITE_2x2.png",
+      "rf_u_overlay": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_RF_u_OVERLAY_20261229.png",
+      "rf_u_csv": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_RF_u_FROM_ZERO_20261229.csv"
+    },
+    "elements": {
+      "accepted_c7": 25985,
+      "rejected_c8_att11": 28784
+    },
+    "cost": {
+      "pbs_walltime_sec": 23991,
+      "total_attempt_cost_sec": 44830.301,
+      "rejected_total_cycle_sec": 36178.886
+    }
+  },
+  "diagnosis_fix": {
+    "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH",
+    "template_sha256": "926BA13196B003C3E79A7011D412158E823EF61CE4779F9A2E515EC11A66E2F2",
+    "fix": "Generic bounded local-patch remedy: exact offending node/secondary/tip-directional/coarse-ahead coordinates stored in coverage metrics; spatial coverage rejections select local_patch_retry and never guard_half_advance while enabled; receiver red-green refines elements within 4*l0 of exact centers to h<=l0/2 with 2*patch_level pass headroom; local patch cap stops preserve-for-review, not halving; hold/snap/healing remain fail-closed; hole/boundary classification identical.",
+    "tests": "7/7 local-patch saved-snapshot/property tests pass after fail-before 5/5; existing guard/primary-boundary/convergence/epoch suite 12/12 passed.",
+    "tests_file": "results/validation/adaptive_increment_controller_v1/tests/test_guard_remedy_local_patch_invariants_v1.py",
+    "invariant_audit": "results/validation/adaptive_increment_controller_v1/GUARD_REMEDY_INVARIANT_AUDIT_20261229.json"
+  },
+  "migration_execution": {
+    "schema": "LOCAL_PATCH_HARVEST_MIGRATION_SUBMISSION_RECEIPT_V1",
+    "date": "2026-12-29",
+    "bridge": {
+      "handoff_id": "HND-AUTODRV-C2-PB-1431902-LOCALPATCH-20261229-053",
+      "decision": "APPROVE",
+      "action": "CONTINUE",
+      "master_goal_status": "OPEN",
+      "next_instruction_summary": "Submit exactly one fresh Case 2 local-patch continuation from verified cycle7; let it queue. Then migrate running jobs one by one in priority Case 3 current 1431927, fresh Case 3 1431925, Case 2 current 1431900: recheck latest accepted checkpoint, rebuild package if checkpoint advanced, verify assertion/datacheck PASS_BOTH, only then stop old job and submit exactly one local-patch continuation from latest verified checkpoint. Preserve evidence, no duplicates, report each stopped/new PBS ID and model_used including free models through PAD. Monitor all jobs and auto-harvest terminations."
+    },
+    "model_used": "Command Code coordinator for fix/tests/packages/VerifyOnly/submissions/receipt/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/checkpoint checks (including final 17:19 UTC verification).",
+    "submitted": [
+      {
+        "order": 1,
+        "case": "case2",
+        "purpose": "fresh Case2 local-patch continuation from 1431902 verified c7",
+        "old_pbs": null,
+        "old_action": "none; 1431902 already terminal F Exit0",
+        "new_pbs": "1431992.mmaster02",
+        "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C7_R3",
+        "config_sha256": "EA45B9165FD879127C79C6517BB28EADE7A2DF3E8E59ED798F515B9B18D8A22D",
+        "manifest_sha256": "BDA0B68F4939FFDED7565851A43214B1CE3AB89D5136262F00D25DFE73EF06E8",
+        "package": "P1_case2_singlejob_v2d030_lp_c7_r3_lq64_entryq",
+        "resume_cycle": 7,
+        "assertion": "PASS",
+        "datacheck_verifyonly": "PASS_BOTH",
+        "state_after": "R longq at 17:19 UTC, in_progress cycle08_att01_h0_r2 resume_epoch2"
+      },
+      {
+        "order": 2,
+        "case": "case3",
+        "priority": "current Case3 1431927",
+        "old_pbs": "1431927.mmaster02",
+        "old_action": "qdel after recheck accepted c26 unchanged and verified package; qdel rc0",
+        "new_pbs": "1431993.mmaster02",
+        "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPEP_C26_R5",
+        "config_sha256": "0FC6F1D89A7AFD5C991B95F6F783752F804187A4F1BFF5D7166E2D31F7AFD804",
+        "manifest_sha256": "5EB13F7CC90EC33E8C2A4E1A15F0133F46FA026526ADC54584D38765CB58148E",
+        "package": "P3_case3_singlejob_v2d030_lp_epoch_c26_r5_lq64_entryq",
+        "resume_cycle": 26,
+        "assertion": "PASS",
+        "datacheck_verifyonly": "PASS_BOTH",
+        "state_after": "Q longq at 17:19 UTC; comment server running job limit"
+      },
+      {
+        "order": 3,
+        "case": "case3",
+        "priority": "fresh Case3 1431925",
+        "old_pbs": "1431925.mmaster02",
+        "old_action": "qdel after recheck accepted c4 unchanged and verified package; qdel rc0",
+        "new_pbs": "1431994.mmaster02",
+        "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LP_C4_R5",
+        "config_sha256": "276EDBDB31747503DE6E09F9D85B38D030B80AD3357A1F674B0E4856F0BFEBFC",
+        "manifest_sha256": "ADB074526A78FC18F2090C170FB5553F851A9DF645A3887F1AAFBE3C5D165D10",
+        "package": "P3_case3_singlejob_v2d030_lp_c4_r5_lq64_entryq",
+        "resume_cycle": 4,
+        "assertion": "PASS",
+        "datacheck_verifyonly": "PASS_BOTH",
+        "state_after": "R longq at 17:19 UTC, in_progress cycle05_att01_h0_r3 resume_epoch3"
+      },
+      {
+        "order": 4,
+        "case": "case2",
+        "priority": "current Case2 1431900",
+        "old_pbs": "1431900.mmaster02",
+        "old_action": "qdel after recheck accepted c6 unchanged and verified package; qdel rc0",
+        "new_pbs": "1431995.mmaster02",
+        "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C6_R11",
+        "config_sha256": "403F4EE7D00BAED6293D855C7FB4940C46B428B85021EAD881DC4521E2477B5F",
+        "manifest_sha256": "925BB45507BF66BCF014A47A0FD084DAD2320459FB5F01D88DD1B20F2584BB5D",
+        "package": "P1_case2_singlejob_v2d030_lp_c6_r11_lq64_entryq",
+        "resume_cycle": 6,
+        "assertion": "PASS",
+        "datacheck_verifyonly": "PASS_BOTH",
+        "state_after": "R longq at 17:19 UTC, in_progress cycle07_att01_h0_r6 resume_epoch6"
+      }
+    ],
+    "stopped_old_jobs": [
+      "1431900.mmaster02",
+      "1431925.mmaster02",
+      "1431927.mmaster02"
+    ],
+    "absence_confirmed": true,
+    "qstat_final_check_utc": "2026-12-29T17:19:05Z",
+    "no_duplicates": true,
+    "once_only_accounting_preserved": true,
+    "migration_statement": "All packages verified (offline checkpoint assertion PASS; VerifyOnly PASS_BOTH) before qdel; no old job stopped before verification; each new continuation exactly one; preflight proofs preserved. 1431993 queued by PBS running-job limit."
+  },
+  "queue_states_17_19Z": {
+    "1431992": "R longq elapsed 00:05:20, fresh Case2 LP_C7_R3, in_progress cycle08_att01_h0_r2 resume_epoch2 accepted c7",
+    "1431993": "Q longq, Case3 LPEP_C26_R5, queued by PBS server running job limit; resumes c26 when starts",
+    "1431994": "R longq elapsed 00:03:18, fresh Case3 LP_C4_R5, in_progress cycle05_att01_h0_r3 resume_epoch3 accepted c4",
+    "1431995": "R longq elapsed 00:00:49, Case2 LP_C6_R11, in_progress cycle07_att01_h0_r6 resume_epoch6 accepted c6",
+    "stopped_absent": [
+      "1431900",
+      "1431925",
+      "1431927"
+    ]
+  },
+  "submission_notes": "First fresh Case2 submission attempt passed technical preflight PASS_BOTH but engine prepare denied AUTODRV qualification contract mismatch because new contract profiles were not yet in autonomous_driver_trust_root.py; no qsub occurred on that failed attempt. Registered all four profiles in trust root, validated module, then submitted fresh Case2; all four submissions subsequently returned exact PBS IDs once-only. HND 053 request/response and all preflight proofs preserved and committed.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_local_patch_submissions_migration_report",
+    "numerical_uncertainty": "Local-patch live progression and severance remain unproven; 1431993 is queued. Prior evidence preserved.",
+    "expected_numerical_result": "All four LP continuations use local geometric refinement around exact spatial coverage violations and progress beyond prior spatial halving/enlargement stops toward fracture/severance.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Acknowledge HND 053 execution and four LP submissions/migrations; confirm monitor all four (1431992,1431993,1431994,1431995) with free-model qstat/checkpoint checks and auto-harvest on termination/stall. Report any correction or next operation. Preserve 1431902 terminal evidence and old stopped job evidence; no duplicates."
+  }
+}
