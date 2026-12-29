@@ -1,0 +1,19 @@
+import copy,hashlib,json,sys
+from pathlib import Path
+HERE=Path(__file__).resolve().parent; REPO=HERE.parents[2]; sys.path.insert(0,str(HERE)); import autonomous_driver_v1 as core
+CFG=HERE/"autonomous_driver_configs"; SRC_TPL=CFG/"CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_ALIGNED_D030.json"; TPL=CFG/"CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_ALIGNED_D030_PRIMARY_BOUNDARY.json"
+def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()
+tpl=json.loads(SRC_TPL.read_text(encoding="utf-8")); tpl["framework_version"]="CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PRIMARY_BOUNDARY"; tpl["schema"]="AUTONOMOUS_DRIVER_CONSOLIDATED_FRAMEWORK_TEMPLATE_V2_PRIMARY_BOUNDARY"; tpl["description"]=(tpl.get("description") or "")+" | Primary-boundary update: path-ahead guard anchored to primary d>=0.5 component containing donor tip (secondary re-nucleation recorded, not false tip jump); receiver forward envelope and path-ahead max_ahead aligned to 36*l0 with max_coarse_ahead_enlargements=8 so allowed coarse-ahead boundary elements remain refinable up to plate edge."
+fp=tpl["framework_parameters"]; fp["coverage_guard"]["max_coarse_ahead_enlargements"]=8; fp["coverage_guard"]["notes"]=(fp["coverage_guard"].get("notes") or "")+" | V2 PB: max enlargement 8 (4+8*4=36*l0 forward boundary-complete envelope)."; fp["path_ahead_guard"]["max_ahead_l0_mult"]=36.0; fp["path_ahead_guard"]["tip_definition"]="primary_component_containing_donor_tip_max_x_d_ge_0p5"; fp["path_ahead_guard"]["notes"]="Primary-component continuity: compare current primary component tip (component containing/nearest donor tip) to donor primary tip; disconnected secondary re-nucleation components recorded/refined but not counted as path jump. max_ahead=36*l0 aligned with enlargement cap8."
+TPL.write_text(json.dumps(tpl,indent=2)+"\n",encoding="utf-8",newline="\n")
+CASES={"case1":("case1_consolidated_v2_d030_v25.json","case1_consolidated_v2_d030_pb_v26.json",None),"case2":("case2_consolidated_v2_d030_v33.json","case2_consolidated_v2_d030_pb_v34.json",6),"case3":("case3_consolidated_v2_d030_v24.json","case3_consolidated_v2_d030_pb_v25.json",25),"case4":("case4_consolidated_v2_d030_v25.json","case4_consolidated_v2_d030_pb_v26.json",None)}
+out={"framework_version":tpl["framework_version"],"template_path":str(TPL.relative_to(REPO)).replace("\\","/"),"template_sha256":sha(TPL),"configs":{}}
+for cid,(src,dst,res) in CASES.items():
+ cfg=copy.deepcopy(json.loads((CFG/src).read_text(encoding="utf-8"))); l0=float(cfg["l0_mm"])
+ cfg["title"]=f"{cid.upper()} V2 aligned d>=0.30 PRIMARY-BOUNDARY continuation"; cfg["status"]="CONFIGURED_V2_D030_PRIMARY_BOUNDARY_FROZEN"; cfg["variant"]=cid.upper()+"_V2_D030_PB"; cfg["framework_version"]=tpl["framework_version"]; cfg["framework_template"]=str(TPL.relative_to(REPO)).replace("\\","/")
+ cfg["coverage_guard"]=copy.deepcopy(fp["coverage_guard"]); cfg["path_ahead_guard"]={"enabled":True,"max_ahead_mm":36.0*l0,"max_tip_jump_mm":24.0*l0,"max_tip_regression_mm":2.0*l0,"tip_definition":"primary_component_containing_donor_tip_max_x_d_ge_0p5"}
+ if res is not None: cfg["cycle"]["rollback"]["resume_from_accepted_cycle"]=int(res)
+ p=CFG/dst; p.write_text(json.dumps(cfg,indent=2)+"\n",encoding="utf-8",newline="\n"); loaded=core.load_case_config(path=p); core.validate_case_config(loaded)
+ out["configs"][cid]={"config":dst,"sha256":sha(p),"l0_mm":l0,"resume_cycle":cfg["cycle"]["rollback"].get("resume_from_accepted_cycle"),"max_enlarge":cfg["coverage_guard"]["max_coarse_ahead_enlargements"],"max_ahead_mm":cfg["path_ahead_guard"]["max_ahead_mm"],"framework_version":cfg["framework_version"]}
+ print(cid,dst,sha(p),"resume",out["configs"][cid]["resume_cycle"])
+(HERE/"V2_PRIMARY_BOUNDARY_CONFIG_BUILD_20261229.json").write_text(json.dumps(out,indent=2)+"\n",encoding="utf-8")

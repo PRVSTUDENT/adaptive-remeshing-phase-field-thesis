@@ -1,0 +1,226 @@
+{
+  "schema": "C3_R9_1431836_HARVEST_V1",
+  "date": "2026-12-29",
+  "case_id": "case3",
+  "pbs": {
+    "job_id": "1431836.mmaster02",
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V21DISC6L0_PEAKB_FIX_LQ64_R9",
+    "queue": "longq",
+    "state": "F",
+    "exit_status": 0,
+    "walltime": "05:06:09",
+    "walltime_sec": 18369,
+    "cput": "05:03:59",
+    "cput_sec": 18239,
+    "mem_kb": 27915700,
+    "exec_host": "mnode005/0"
+  },
+  "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+  "termination_reason": "GATE_BREACH_AFTER_4_ATTEMPTS_MAX_HALVINGS_3_PRESERVE_FOR_REVIEW",
+  "severed": false,
+  "complete_fracture_reached": false,
+  "last_accepted_cycle": 25,
+  "last_accepted_attempt": "cycle25_att01_h0_r8",
+  "last_accepted_status": "ACCEPTED",
+  "peak": {
+    "solver_increment_rf2_kN": 4.8718279,
+    "solver_u2_mm": 0.067725638,
+    "retained_gate_peak_rf2_kN": 4.7555836,
+    "fixed_peak_rf2_kN": 4.820729,
+    "previous_thesis_peak_rf2_kN": 4.0531747
+  },
+  "final": {
+    "u2_mm": 0.21406895,
+    "rf2_kN": 2.2171542,
+    "pct_of_gate_peak": 46.622126462039276,
+    "pct_of_solver_peak": 45.50969873135296,
+    "severance_threshold_kN": 0.23777918,
+    "severed": false
+  },
+  "guard": {
+    "total_rejected": 75,
+    "status_counts": {
+      "REJECTED_COVERAGE_GUARD": 70,
+      "REJECTED_GATE_BREACH": 5
+    },
+    "coverage_enlarge_events": 25,
+    "coverage_halve_events": 45,
+    "gate_breach_halves": 5,
+    "path_ahead_failed_attempts": 6,
+    "final_attempt": "cycle26_att06_h3_r8",
+    "final_reasons": [
+      "PATH_TIP_JUMP_11.422235MM_GT_6.84MM"
+    ],
+    "recent_cycle26_rejections": [
+      [
+        "cycle26_att01_h0_r8",
+        "REJECTED_COVERAGE_GUARD",
+        [
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_18_ELEMS_MAXH_0.322203MM"
+        ]
+      ],
+      [
+        "cycle26_att02_h0_r8",
+        "REJECTED_COVERAGE_GUARD",
+        [
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_11_ELEMS_MAXH_0.259657MM"
+        ]
+      ],
+      [
+        "cycle26_att03_h0_r8",
+        "REJECTED_GATE_BREACH",
+        [
+          "PATH_TIP_JUMP_13.809731MM_GT_6.84MM"
+        ]
+      ],
+      [
+        "cycle26_att04_h1_r8",
+        "REJECTED_GATE_BREACH",
+        [
+          "PATH_TIP_JUMP_11.910912MM_GT_6.84MM"
+        ]
+      ],
+      [
+        "cycle26_att05_h2_r8",
+        "REJECTED_GATE_BREACH",
+        [
+          "PATH_TIP_JUMP_11.535118MM_GT_6.84MM"
+        ]
+      ],
+      [
+        "cycle26_att06_h3_r8",
+        "REJECTED_GATE_BREACH",
+        [
+          "PATH_TIP_JUMP_11.422235MM_GT_6.84MM"
+        ]
+      ]
+    ]
+  },
+  "snaps": {
+    "snap_exception_rows": 8,
+    "accepted_documented_snap_cycles": [
+      [
+        6,
+        "cycle06_att04_h3_r2",
+        "ACCEPTED_DOCUMENTED_SNAP"
+      ],
+      [
+        7,
+        "cycle07_att05_h1_r3",
+        "ACCEPTED_DOCUMENTED_SNAP"
+      ],
+      [
+        8,
+        "cycle08_att05_h1_r3",
+        "ACCEPTED_DOCUMENTED_SNAP"
+      ],
+      [
+        9,
+        "cycle09_att05_h1_r3",
+        "ACCEPTED_DOCUMENTED_SNAP"
+      ],
+      [
+        10,
+        "cycle10_att05_h1_r3",
+        "ACCEPTED_DOCUMENTED_SNAP"
+      ],
+      [
+        11,
+        "cycle11_att06_h2_r3",
+        "ACCEPTED_DOCUMENTED_SNAP"
+      ],
+      [
+        12,
+        "cycle12_att05_h1_r4",
+        "ACCEPTED_DOCUMENTED_SNAP"
+      ],
+      [
+        13,
+        "cycle13_att04_h0_r6",
+        "ACCEPTED_SNAP_EXCEPTION"
+      ]
+    ],
+    "note": "No physical snap stop at c25; terminal enum STOPPED_PHYSICAL_SNAP_EVENT used by driver to preserve physical snapshot for review at max-halving gate exit."
+  },
+  "healing": {
+    "all_rows_d_max": 0,
+    "all_rows_h_max": 0
+  },
+  "elements": {
+    "donor": 6954,
+    "final_accepted": 56166,
+    "final_q4": 27643,
+    "final_t3": 28523,
+    "final_nodes": 42181,
+    "max_accepted": 56166,
+    "max_rejected": 60478
+  },
+  "cost": {
+    "total_rows": 101,
+    "solver_sec": 91994.527,
+    "preprocessing_sec": 64350.619,
+    "postprocess_sec": 4631.848,
+    "total_cycle_sec": 160978.522,
+    "rejected_total_cycle_sec": 119293.923,
+    "rejected_solver_sec": 68930.855,
+    "recorded_totals": {
+      "accepted_cycle_attempts_count": 25,
+      "accepted_preprocessing_sec": 12730.652,
+      "accepted_solve_sec": 15129.22,
+      "attempt_rows": 101,
+      "coarse_donor_preprocessing_sec": 0.156,
+      "coarse_donor_solve_sec": 1132.639,
+      "interrupted_preprocessing_sec": 0.0,
+      "interrupted_solve_sec": 0.0,
+      "preprocessing_share_pct": 39.97,
+      "rejected_attempts_count": 75,
+      "rejected_preprocessing_sec": 51619.812,
+      "rejected_share_pct": 81.45,
+      "rejected_solve_sec": 75732.668,
+      "solve_share_pct": 57.15,
+      "total_cutbacks": 0,
+      "total_cycle_sec": 160978.522,
+      "total_increments": 3718,
+      "total_iterations": 34522,
+      "total_postprocess_sec": 4631.848,
+      "total_preprocessing_sec": 64350.619,
+      "total_rejected_cycle_sec": 131114.409,
+      "total_solve_sec": 91994.527
+    }
+  },
+  "rfu": {
+    "csv": "results/validation/adaptive_increment_controller_v1/c3_r9_1431836_harvest_20261229/C3_PEAKB_R9_FINAL_RF_u_FROM_ZERO_20261229.csv",
+    "rows": 1095,
+    "peak": [
+      0.067725638,
+      4.8718279
+    ],
+    "terminal": [
+      0.21406895,
+      2.2171542
+    ]
+  },
+  "crack_path": {
+    "damaged_elems_d_ge_0p5": 6200,
+    "components": 1,
+    "tip_max_x_d_ge_0p5_node": [
+      35.528198,
+      62.685798,
+      0.5535
+    ],
+    "central_hole_arrival": false,
+    "right_edge_exit_nodes_d_ge_0p5": 0,
+    "right_edge_exit_y_mm": null,
+    "right_side_max_d": 0.0,
+    "path_summary": "Final accepted c25: single primary d>=0.5 component, max-x tip (35.528, 62.686); no right-edge exit (nodes 0); no secondary d>=0.5 re-nucleated component. Final rejected c26 att6 snapshot: primary component unchanged; new disconnected secondary component 8 nodes at x46.48-46.95,y51.31-51.74 peak_d 0.567 with max-x tip (46.95, 51.623, 0.504); this secondary re-nucleation causes path_tip_jump 11.422235mm>6.84mm. NOT severed at RF2 2.21715420 kN=46.6221% peak."
+  },
+  "images": {
+    "mesh_only": "results/validation/adaptive_increment_controller_v1/c3_r9_1431836_harvest_20261229/C3_R9_FINAL_cycle25_mesh_only.png",
+    "damage_only": "results/validation/adaptive_increment_controller_v1/c3_r9_1431836_harvest_20261229/C3_R9_FINAL_cycle25_damage_only.png",
+    "overlay": "results/validation/adaptive_increment_controller_v1/c3_r9_1431836_harvest_20261229/C3_R9_FINAL_RF_u_OVERLAY_20261229.png"
+  },
+  "diagnosis": {
+    "generic": "Secondary disconnected re-nucleated damage component (8 nodes around central-hole rim 46.5,51.5, dmax .567) becomes max-x tip under V2 max-x-across-components rule; donor primary tip unchanged at 35.53,62.69; false jump 11.42mm>6.84. Path-ahead jump should be evaluated on primary/dominant component containing previous primary tip, while secondary components are logged/refined."
+  },
+  "model_used": "Command Code coordinator for harvest/fix/publish; free model stealth/glyph-cluster:free used for qstat/final-state inspection."
+}

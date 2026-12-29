@@ -1,0 +1,122 @@
+{
+  "schema": "AUTONOMOUS_DRIVER_CONSOLIDATED_FRAMEWORK_TEMPLATE_V2_PRIMARY_BOUNDARY",
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PRIMARY_BOUNDARY",
+  "frozen_date": "2026-12-27",
+  "description": "V2 aligned d>=0.30 framework: coverage guard and receiver band centres aligned to d>=0.30; full-plate corridor mode; path-ahead envelope aligned to max allowed tip jump (24*l0 jump + 4*l0 guard = 28*l0 ahead) and receiver enlargement cap 6 (28*l0 eval/refine envelope); consistent max-x d>=0.5 tip across re-nucleated components; keeps h<=l0/2, base refinement 6*l0, eval 4*l0, receiver 8/8, boundary/hole clearance recording and checkpoint inheritance assertion. | Primary-boundary update: path-ahead guard anchored to primary d>=0.5 component containing donor tip (secondary re-nucleation recorded, not false tip jump); receiver forward envelope and path-ahead max_ahead aligned to 36*l0 with max_coarse_ahead_enlargements=8 so allowed coarse-ahead boundary elements remain refinable up to plate edge.",
+  "framework_parameters": {
+    "coverage_guard": {
+      "enabled": true,
+      "damage_threshold": 0.3,
+      "band_include_damage_threshold": 0.3,
+      "refined_h_over_l0": 0.5,
+      "hotspot_damage_threshold": 0.3,
+      "hotspot_min_nodes": 1,
+      "tip_margin_l0": 2.0,
+      "ahead_h_guard_l0": 4.0,
+      "coarse_ahead_policy": "enlarge_path_ahead_retry",
+      "max_coarse_ahead_enlargements": 8,
+      "coarse_ahead_enlarge_step_l0": 4.0,
+      "max_coverage_halvings": 10,
+      "exclude_plate_boundary_low_damage": true,
+      "plate_boundary_exclude_max_d": 0.3,
+      "band_include_plate_boundary_nodes": false,
+      "notes": "V2 aligned d>=0.30 framework: coverage guard and receiver band use same d>=0.30 threshold; path-ahead 4*l0 guard and max enlargement 6 (4*l0 eval/refine base + 6*4*l0 => 28*l0 forward envelope) aligned with max_tip_jump 24*l0; full-plate corridor; explicit boundary/hole-clearance exclusions recorded; h<=l0/2 unchanged; checkpoint assertion unchanged. | V2 PB: max enlargement 8 (4+8*4=36*l0 forward boundary-complete envelope)."
+    },
+    "donor_h_guard": {
+      "enabled": true,
+      "max_h_over_l0": 0.5,
+      "tip_radius_l0_mult": 3.0,
+      "eval_radius_l0_mult": 4.0,
+      "refine_radius_l0_mult": 6.0
+    },
+    "path_ahead_guard": {
+      "enabled": true,
+      "max_ahead_l0_mult": 36.0,
+      "max_tip_jump_l0_mult": 24.0,
+      "max_tip_regression_l0_mult": 2.0,
+      "tip_definition": "primary_component_containing_donor_tip_max_x_d_ge_0p5",
+      "notes": "Primary-component continuity: compare current primary component tip (component containing/nearest donor tip) to donor primary tip; disconnected secondary re-nucleation components recorded/refined but not counted as path jump. max_ahead=36*l0 aligned with enlargement cap8."
+    },
+    "cycle": {
+      "max_cycles": 80,
+      "iteration_cap": 100,
+      "hold_gate_pct": 5.0,
+      "max_halvings": 3,
+      "u2_hold_compare_tol_mm": 1e-08,
+      "severance": {
+        "rf2_fraction_of_peak": 0.05
+      },
+      "rollback": {
+        "policy": "half_advance",
+        "halve_on_step1_hold_breach": true,
+        "allow_config_change_on_resume": true,
+        "allow_config_change_on_snap_resume": true,
+        "restart_last_accepted_on_resume": false
+      },
+      "refinement": {
+        "strategy": "red_green_current",
+        "ratio": 1.25,
+        "multi_hotspot": {
+          "enabled": true,
+          "damage_node_threshold": 0.3,
+          "disc_radius_l0_mult": 6.0,
+          "guard_margin_l0_mult": 2.0,
+          "min_hotspot_nodes": 1,
+          "gradual_ring_count": 2,
+          "gradual_ring_width_l0_mult": 1.0,
+          "notes": "Frozen v1: every separated d>=0.30 hotspot gets a 6*l0 disc with conservative 2*l0 guard margin and two 1*l0 gradual outer rings; no future path seeded."
+        },
+        "final_stage_band": {
+          "enabled": true,
+          "tip_x_fraction_of_width": 0.85,
+          "x_start_mode": "threshold",
+          "h_limit_over_l0": 0.5,
+          "notes": "Frozen v1: once authentic tip_x >= 0.85*plate_width, refine final rectangular band to right edge at same y extent as selected tip/rightmost hotspot bbox; no pre-seeded future path."
+        },
+        "red_green": {
+          "allowed_max_level": 8,
+          "max_refinement_iterations": 8,
+          "enforce_donor_h_le_l0_half": true,
+          "apply_arc_snapback": true,
+          "zz_top_frac": 0.02,
+          "zz_top_count": 150,
+          "max_elem_d_elem": 0.6,
+          "flank_aware": true,
+          "corridor": {
+            "corridor_bounds_mode": "full_plate",
+            "tip_ahead_l0_mult": 12.0,
+            "wake_back_l0_mult": 0.3,
+            "half_height_l0_mult": 6.0,
+            "damage_node_threshold": 0.15,
+            "include_damage_wake": true,
+            "notes": "V2 full_plate corridor: bounds equal geometry.plate_bounds; path-ahead guard max_ahead=28*l0 and max_tip_jump=24*l0 provide full allowed forward re-nucleation envelope with receiver enlargement6 radius28*l0; hole_clearance geometry-specific and recorded; base refinement 6*l0/eval4*l0 retained."
+          }
+        }
+      }
+    },
+    "resume_checkpoint_assertion": {
+      "required": true,
+      "when": "cycle.rollback.resume_from_accepted_cycle is not null",
+      "checks": [
+        "checkpoint.json exists in same run_dir",
+        "checkpoint schema/case match",
+        "checkpoint accepted_cycles >= resume_from_accepted_cycle",
+        "accepted CYCLE_ATTEMPT row exists for target cycle"
+      ],
+      "failure": "hard RuntimeError; never silent fresh restart"
+    }
+  },
+  "case_specific_placeholders": {
+    "geometry": "geometry.* including plate_bounds, voids/hole_center, slit, notch, BC collar and expected_holes",
+    "geometry_scale": {
+      "l0_mm": "case length scale",
+      "corridor_hole_clearance_mm": "coarse hole-rim polygon clearance for this geometry/l0 scale",
+      "corridor_half_height_mm": "max(6*l0, geometry-specific existing half height)",
+      "corridor_wake_back_mm": "max(0.3*l0, geometry-specific existing wake back)",
+      "red_green_min_elem_area_mm2": "geometry/l0-scaled minimum element area",
+      "coarse_donor": "deck_rel, uel_rel, job_base, campaign_id, causal_cutoff geometry provenance"
+    },
+    "material": "E_gpa, nu, gc_kn_mm, k_res, provenance",
+    "loading": "cycle.u2_advance_mm, step2 increments/settle/ramp, time-increment controls, line search/extrapolation, late_stage, early_intervention, rf_tail_extension, wall_budget_sec, coarse_cutoff/load offset, path_ahead_guard scale distances, retained_peak_rf2_kN, rollback.resume_from_accepted_cycle"
+  }
+}

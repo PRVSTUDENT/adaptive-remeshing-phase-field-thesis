@@ -275,6 +275,12 @@ def donor_state_from_accepted_history_row(row: Dict[str, Any], run_dir: Optional
     missing = [k for k, v in required.items() if v is None]
     if missing:
         raise ValueError(f"accepted history row missing fields: {missing}")
+    primary_tip_x = _clean_float(row.get("primary_tip_x_mm"))
+    primary_tip_y = _clean_float(row.get("primary_tip_y_mm"))
+    tip_x_out = primary_tip_x if primary_tip_x is not None else required["tip_x_mm"]
+    tip_y_out = primary_tip_y if primary_tip_y is not None else required["tip_y_mm"]
+    tip_max_x_out = primary_tip_x if primary_tip_x is not None else (
+        float(row.get("tip_max_x_mm")) if _clean_float(row.get("tip_max_x_mm")) is not None else tip_x_out)
     return {
         "attempt_id": attempt_id,
         "label": label,
@@ -287,10 +293,9 @@ def donor_state_from_accepted_history_row(row: Dict[str, Any], run_dir: Optional
         "q4": int(row.get("q4") or 0),
         "t3": int(row.get("t3") or 0),
         "max_d": required["max_d"],
-        "tip_x_mm": required["tip_x_mm"],
-        "tip_y_mm": required["tip_y_mm"],
-        "tip_max_x_mm": (float(row.get("tip_max_x_mm"))
-                         if _clean_float(row.get("tip_max_x_mm")) is not None else required["tip_x_mm"]),
+        "tip_x_mm": tip_x_out,
+        "tip_y_mm": tip_y_out,
+        "tip_max_x_mm": tip_max_x_out,
         "hanging_ties": int(row.get("hanging_ties") or 0),
         "ev_rel": ev_rel,
         "inp_rel": inp_rel,
@@ -874,16 +879,50 @@ def evaluate_path_ahead_guard(cfg: Dict[str, Any], metrics: Dict[str, Any],
     max_tip_xy = metrics.get("tip_max_x_xy_mm")
     tip_max_x = (_clean_float(max_tip_xy[0]) if isinstance(max_tip_xy, (list, tuple))
                  and len(max_tip_xy) >= 1 and _clean_float(max_tip_xy[0]) is not None else None)
-    # Use one consistent physical definition across re-nucleated components:
-    # max-x d>=0.5 tip (tip_max_x), falling back to closest-hole tip_x only if unavailable.
+    # Primary-component continuity: keep the donor primary crack tip anchored to the
+    # component containing/nearest the previous primary tip; disconnected re-nucleated
+    # secondary components are recorded/refined but are not misclassified as a path jump.
     tip_x = tip_max_x if tip_max_x is not None else _clean_float(metrics.get("tip_x_mm"))
+    tip_y = (_clean_float(max_tip_xy[1]) if isinstance(max_tip_xy, (list, tuple)) and len(max_tip_xy) >= 2
+             and _clean_float(max_tip_xy[1]) is not None else _clean_float(metrics.get("tip_y_mm")))
     donor_tip_x = _clean_float(donor_state.get("tip_max_x_mm"))
     if donor_tip_x is None:
         donor_tip_x = _clean_float(donor_state.get("tip_x_mm"))
+    donor_tip_y = _clean_float(donor_state.get("tip_y_mm"))
+    comps = metrics.get("d_ge05_components") or []
+    if isinstance(comps, list) and comps and donor_tip_x is not None and donor_tip_y is not None:
+        l0 = float((cfg or {}).get("l0_mm") or 0.0)
+        tol = max(2.0 * l0, 1.0e-6)
+        inside = []
+        for c in comps:
+            bb = c.get("bbox_mm") or []
+            if len(bb) == 4 and bb[0] - tol <= donor_tip_x <= bb[1] + tol and bb[2] - tol <= donor_tip_y <= bb[3] + tol:
+                inside.append(c)
+        if inside:
+            primary = max(inside, key=lambda c: int(c.get("node_count") or 0))
+        else:
+            def _bbox_dist(c):
+                bb = c.get("bbox_mm") or [0, 0, 0, 0]
+                dx = max(bb[0] - donor_tip_x, 0.0, donor_tip_x - bb[1])
+                dy = max(bb[2] - donor_tip_y, 0.0, donor_tip_y - bb[3])
+                return (dx * dx + dy * dy, -int(c.get("node_count") or 0))
+            primary = min(comps, key=_bbox_dist)
+        px = primary.get("max_x_tip_xy_mm") or []
+        if len(px) >= 2 and _clean_float(px[0]) is not None and _clean_float(px[1]) is not None:
+            tip_x = float(px[0]); tip_y = float(px[1])
+            out["primary_component"] = primary
+            out["secondary_components"] = [c for c in comps if c is not primary]
+            out["tip_definition"] = "primary_component_containing_donor_tip_max_x_d_ge_0p5"
+            out["attempt_primary_tip_x_mm"] = float(tip_x)
+            out["attempt_primary_tip_y_mm"] = float(tip_y)
+            out["attempt_secondary_component_count"] = len(out["secondary_components"])
     if tip_x is None or donor_tip_x is None:
         out["tip_evidence_missing"] = True
         return out
-    out["tip_definition"] = "max_x_d_ge_0p5_across_components"
+    if "tip_definition" not in out:
+        out["tip_definition"] = "max_x_d_ge_0p5_across_components"
+        out["attempt_primary_tip_x_mm"] = float(tip_x)
+        out["attempt_primary_tip_y_mm"] = float(tip_y) if tip_y is not None else None
     out["attempt_tip_max_x_mm"] = float(tip_x)
     out["donor_tip_max_x_mm"] = float(donor_tip_x)
     ahead = float(tip_x) - float(donor_tip_x)
@@ -2237,6 +2276,11 @@ class AutonomousDriver:
         if pguard["enabled"]:
             row["path_ahead_guard_passed"] = bool(pguard["passed"])
             row["path_ahead_mm"] = pguard["tip_ahead_mm"]
+            if pguard.get("attempt_primary_tip_x_mm") is not None:
+                row["primary_tip_x_mm"] = pguard.get("attempt_primary_tip_x_mm")
+                row["primary_tip_y_mm"] = pguard.get("attempt_primary_tip_y_mm")
+                row["primary_tip_definition"] = pguard.get("tip_definition")
+                row["secondary_damage_component_count"] = int(pguard.get("attempt_secondary_component_count") or 0)
         if cguard["enabled"]:
             row["coverage_guard_passed"] = bool(cguard["passed"])
             row["coverage_guard_reasons"] = list(cguard["reasons"])
@@ -2259,6 +2303,11 @@ class AutonomousDriver:
             self.peak_rf2_kN = max(self.peak_rf2_kN, float(new_state["rf2_kN"]))
             self._set_peak_fields(row, accepted=True)
             self.donor = dict(new_state)
+            if pguard.get("attempt_primary_tip_x_mm") is not None:
+                self.donor["tip_x_mm"] = float(pguard["attempt_primary_tip_x_mm"])
+                if pguard.get("attempt_primary_tip_y_mm") is not None:
+                    self.donor["tip_y_mm"] = float(pguard["attempt_primary_tip_y_mm"])
+                self.donor["tip_max_x_mm"] = float(pguard["attempt_primary_tip_x_mm"])
             self.accepted_cycles += 1
             self.coverage_enlarge_level = 0
             self._append_history(row)

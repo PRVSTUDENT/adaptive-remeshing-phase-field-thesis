@@ -1577,6 +1577,15 @@ AUTODRV_PROFILES = {
         'command_sha': '42FD3A5655E05B11BD4FB05C1333ED1EDEF8391532AEDFB3639A0C910CE2293A',
         'walltime_hours': 168, 'memory_gb': 64, 'queue': 'entryq',
     },
+    'AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_PB_R10': {
+        'job': 'PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PB_R10', 'job_kind': 'SOLVE', 'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq',
+        'manifest_filename': 'M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PB_R10_MANIFEST.json', 'manifest_sha': '7950474DA8F699B6C23660C70EDE8602C8C1CA7194537F06C0879857C4A17670',
+        'pbs': 'submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PB_R10.pbs', 'pbs_sha': '362F986DD6AA7ADCDE02C963CD93281045D2A768640C3919E2553A0A6E33E9E6',
+        'bundle_filename': 'AUTODRV_C3_PB_R10_BUNDLE.tar.gz', 'bundle_sha': 'D557A5291745E76415162152B94F72FB7FE5838E0EBAF3B5C5078290F4BF3236',
+        'config_filename': 'case3_consolidated_v2_d030_pb_v25.json',
+        'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11', 'command_sha': 'EB191A54A170A25BF1E9B1AE7C1CF7A4A8C1F227E4EAB408C15EBB8F7C3F00B6',
+        'walltime_hours': 168, 'memory_gb': 64, 'queue': 'longq',
+    },
     'AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_FRESH_R1': {
         'job': 'PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_FRESH_R1', 'job_kind': 'SOLVE',
         'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_fresh_r1_lq64_entryq',
@@ -1736,6 +1745,15 @@ AUTODRV_PROFILES = {
         'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
         'command_sha': '4E56249C851E9CB0C313915C66A42C3311F603B597A91A95ECF56CAC3CB70B9F',
         'walltime_hours': 168, 'memory_gb': 64, 'queue': 'entryq',
+    },
+    'AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V2D030_PB_R10': {
+        'job': 'PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_PB_R10', 'job_kind': 'SOLVE', 'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_r5_entryq',
+        'manifest_filename': 'M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_PB_R10_MANIFEST.json', 'manifest_sha': '2003B1FEF7ADB58568BB7D48E966620DA6DB12F75A0ED83F4B1B0EE18CD81E9A',
+        'pbs': 'submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_PB_R10.pbs', 'pbs_sha': 'E0399922D37EF2A8D4D75F5DE6367B65593BFC9E5B4969BF57CDF48443389903',
+        'bundle_filename': 'AUTODRV_C2_PB_R10_BUNDLE.tar.gz', 'bundle_sha': '96E29C7202935FC822EED7C97DDBCEF427FC3F743D1CE36907467476D6D145B2',
+        'config_filename': 'case2_consolidated_v2_d030_pb_v34.json',
+        'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11', 'command_sha': 'AD5C49866B2E3ECF8FFA66C48BB0470D5E42AC927394728DB831DF26EE205549',
+        'walltime_hours': 168, 'memory_gb': 64, 'queue': 'longq',
     },
     'AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V2D030_FRESH_R1': {
         'job': 'PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_FRESH_R1', 'job_kind': 'SOLVE',

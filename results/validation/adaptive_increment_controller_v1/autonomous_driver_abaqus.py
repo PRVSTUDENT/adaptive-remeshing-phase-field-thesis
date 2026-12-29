@@ -851,6 +851,45 @@ def _elem_centroid(mesh: aic.MeshModel, eid: int) -> Tuple[float, float]:
             sum(mesh.nodes[n][1] for n in conn) / float(len(conn)))
 
 
+def compute_d_ge_threshold_components(nodes: Dict[int, Tuple[float, float]],
+                                      quads: Dict[int, List[int]], tris: Dict[int, List[int]],
+                                      d_node: Dict[int, float], d_elem: Optional[Dict[int, float]] = None,
+                                      threshold: float = 0.5) -> List[Dict[str, Any]]:
+    """Connected components of high-damage nodes through high-damage elements."""
+    hi = {n: float(v) for n, v in d_node.items() if float(v) >= threshold and n in nodes}
+    if not hi:
+        return []
+    de = d_elem or {}
+    adj = {n: set() for n in hi}
+    for eid, conn in list(quads.items()) + list(tris.items()):
+        if float(de.get(eid, 0.0) or 0.0) >= threshold or all(int(i) in hi for i in conn):
+            g = [int(i) for i in conn if int(i) in adj]
+            for a in g:
+                for b in g:
+                    if b != a:
+                        adj[a].add(b)
+    seen = set(); comps = []
+    for n in sorted(adj):
+        if n in seen:
+            continue
+        stack = [n]; seen.add(n); comp = []
+        while stack:
+            u = stack.pop(); comp.append(u)
+            for v in adj[u]:
+                if v not in seen:
+                    seen.add(v); stack.append(v)
+        xs = [nodes[i][0] for i in comp]; ys = [nodes[i][1] for i in comp]
+        nt = max(comp, key=lambda i: nodes[i][0])
+        comps.append({
+            "node_count": len(comp),
+            "bbox_mm": [float(min(xs)), float(max(xs)), float(min(ys)), float(max(ys))],
+            "max_x_tip_xy_mm": [float(nodes[nt][0]), float(nodes[nt][1])],
+            "peak_d": float(max(hi[i] for i in comp)),
+        })
+    comps.sort(key=lambda c: (-int(c["node_count"]), float(c["bbox_mm"][0])))
+    return comps
+
+
 def _state_tip(st: aic.CommittedState) -> Tuple[float, float, Optional[float]]:
     """Measured crack tip (d>=0.5 max-x node, else max-d node) + tip x/y/max_d."""
     mesh = st.mesh
@@ -2274,6 +2313,7 @@ def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
         "elems": nphys, "q4": len(quads), "t3": len(tris), "n_nodes": len(nodes),
         "hanging_ties": 0,
         "nodes_d_ge_0p5": int(n50),
+        "d_ge05_components": compute_d_ge_threshold_components(nodes, quads, tris, s2_end["d_node"], s2_end.get("d_elem"), 0.5),
         "tip_xy_mm": tip_xy,
         "tip_x_mm": tip_xy[0], "tip_y_mm": tip_xy[1],
         "tip_source": tip_source,
