@@ -1,0 +1,420 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C2-PB-1431902-LOCALPATCH-20261229-053]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C2-PB-1431902-LOCALPATCH-20261229-053",
+  "task_id": "AUTODRV_C2_PB_1431902_LOCALPATCH_20261229_053",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Harvest fresh Case2 PB 1431902 F Exit0 STOPPED_COVERAGE_GUARD_LIMIT c7 unsevered (3 outside-refined nodes + tip-within-2l0 coarse boundary, halving10 cap); generic local-patch remedy implemented, saved fail-before/pass-after + property tests 7/7 passed, existing suite 12/12; full Case2/Case3 guard-remedy invariant audit; running 1431900/1431925/1431927 all carry same structural defect and three verified migration packages prepared without disturbing them; request one Case2 local-patch continuation from verified c7",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "0be43b0bbf0e33ccda027c7742173dd32fbb9a93",
+  "model_used": "Command Code coordinator for harvest/diagnosis/regression tests/framework fix/config/package/VerifyOnly/audit/PAD; free model stealth/glyph-cluster:free used .agents/scripts/Invoke-GuardedSsh.ps1 for qstat/final-state/live checkpoint checks.",
+  "harvest": {
+    "pbs": "1431902.mmaster02",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_PB_C7_R2",
+    "state": "F",
+    "exit_status": 0,
+    "elapsed": "06:39:51",
+    "cput": "06:32:41",
+    "mem_kb": 26790280,
+    "exec_host": "mnode005/0",
+    "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+    "termination_reason": "COVERAGE_GUARD_MAX_HALVINGS_10_PRESERVE_FOR_REVIEW",
+    "severed": false,
+    "last_accepted_cycle": 7,
+    "latest_accepted_attempt": "cycle07_att05_h1",
+    "u2_mm": 0.0078651429,
+    "rf2_kN": 0.32676534,
+    "pct_retained_peak": 62.7841261435,
+    "retained_peak_kN": 0.52045853,
+    "solver_peak_kN": 0.52045853,
+    "severance_threshold_kN": 0.0260229265,
+    "terminal_cycle": 8,
+    "terminal_attempt": "cycle08_att11_h10_r1",
+    "terminal_halving_level": 10,
+    "terminal_coverage_enlarge_level": 0,
+    "cycle8_rejected": 11,
+    "cycle8_failure_reasons": [
+      "COVERAGE_DAMAGE_OUTSIDE_REFINED_3_NODES_MAXD_0.4725",
+      "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.010000MM_1.333L0"
+    ],
+    "cycle8_rollback_policy": "guard_half_advance on att6-att11; halving changed advance but not mesh spatial domain; enlarge level remained 0",
+    "crack_state_accepted": "Accepted c7 has 25,985 elems, 3 d>=0.5 components: primary 437 nodes maxx .6106 y .4933-.5694; secondary 361 nodes maxx .8660 y .6356-.6619 peak_d1.0; tiny corner comp6; no right-edge exit. Unsevered at 62.78% peak.",
+    "crack_state_latest_rejected": "Rejected c8 att11 has 28,784 elems: 938-node right component reached maxx1.0 y .6237-.6727 peak_d1.0 (18 right-edge exit nodes maxd .9998); unresolved guard counted 3 damage nodes outside refined and tip at coarse boundary (0.010mm=1.333l0); snapshot NOT accepted, preserved fail-before regression source.",
+    "healing": "0 d/h healing rows on rejected attempts; last attempt d_healing_count=0 h_healing_count=0; healing gate remains fail-closed",
+    "guard": {
+      "attempts": 25,
+      "accepted": 7,
+      "rejected": 18,
+      "rejected_status": {
+        "REJECTED_COVERAGE_GUARD": 18
+      },
+      "policy_counts": {
+        "enlarge_path_ahead_retry": 5,
+        "guard_half_advance": 13
+      },
+      "max_halving_level": 10,
+      "max_enlarge_level": 3
+    },
+    "elements": {
+      "accepted_c7": 25985,
+      "latest_rejected_c8_att11": 28784
+    },
+    "cost": {
+      "pbs_walltime_sec": 23991,
+      "pbs_cput_sec": 23561,
+      "driver_cumulative_solver_wall_sec": 41906.5717,
+      "accepted_total_cycle_sec": 8046.006,
+      "rejected_total_cycle_sec": 36178.886,
+      "accepted_solver_sec": 7274.848,
+      "rejected_solver_sec": 32011.655,
+      "total_attempt_cost_sec": 44830.301
+    },
+    "harvest_json": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_HARVEST_20261229.json",
+    "images": {
+      "mesh_accepted": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_mesh_only.png",
+      "damage_accepted": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_damage_only.png",
+      "mesh_rejected": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_mesh_only.png",
+      "damage_rejected": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_damage_only.png",
+      "composite_2x2": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_ACCEPTED_REJECTED_COMPOSITE_2x2.png",
+      "rf_u_overlay": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_RF_u_OVERLAY_20261229.png",
+      "rf_u_csv": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_RF_u_FROM_ZERO_20261229.csv"
+    },
+    "image_manifest": [
+      {
+        "kind": "accepted_mesh_only",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_mesh_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/0be43b0bbf0e33ccda027c7742173dd32fbb9a93/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_mesh_only.png",
+        "source_revision": "0be43b0bbf0e33ccda027c7742173dd32fbb9a93",
+        "mesh_source_revision": "0be43b0bbf0e33ccda027c7742173dd32fbb9a93",
+        "artifact_sha256": "4C3DCF697ABCD37A3E099E2DCE1C081F02A07541CDB93C38DA30D01AFA053523"
+      },
+      {
+        "kind": "accepted_damage_only",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_damage_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/0be43b0bbf0e33ccda027c7742173dd32fbb9a93/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_damage_only.png",
+        "source_revision": "0be43b0bbf0e33ccda027c7742173dd32fbb9a93",
+        "mesh_source_revision": "0be43b0bbf0e33ccda027c7742173dd32fbb9a93",
+        "artifact_sha256": "24416B91E335182D4F70606544F7FEC6DB79F67B0948EE3EFFFB0090CAC7AB9F"
+      },
+      {
+        "kind": "rejected_c8_att11_mesh_only",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_mesh_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/0be43b0bbf0e33ccda027c7742173dd32fbb9a93/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_mesh_only.png",
+        "source_revision": "0be43b0bbf0e33ccda027c7742173dd32fbb9a93",
+        "mesh_source_revision": "0be43b0bbf0e33ccda027c7742173dd32fbb9a93",
+        "artifact_sha256": "CAF72DEB2E9A88FD538456BB2A52DC03B95D358A70AB0EA3EF5BA79E79BB2924"
+      },
+      {
+        "kind": "rejected_c8_att11_damage_only",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_damage_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/0be43b0bbf0e33ccda027c7742173dd32fbb9a93/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_damage_only.png",
+        "source_revision": "0be43b0bbf0e33ccda027c7742173dd32fbb9a93",
+        "mesh_source_revision": "0be43b0bbf0e33ccda027c7742173dd32fbb9a93",
+        "artifact_sha256": "6749A0BCAFE39E9CC5B49748B2C6370C6C8840A784167F73FBD46FC0B605AA24"
+      },
+      {
+        "kind": "accepted_rejected_composite_2x2",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_ACCEPTED_REJECTED_COMPOSITE_2x2.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/0be43b0bbf0e33ccda027c7742173dd32fbb9a93/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_ACCEPTED_REJECTED_COMPOSITE_2x2.png",
+        "source_revision": "0be43b0bbf0e33ccda027c7742173dd32fbb9a93",
+        "mesh_source_revision": "0be43b0bbf0e33ccda027c7742173dd32fbb9a93",
+        "artifact_sha256": "0B07779456E0F37D627E042CC2D7C0163BEDC79BD64381313384B9F8BEF411A6"
+      },
+      {
+        "kind": "rf_u_overlay",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_RF_u_OVERLAY_20261229.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/0be43b0bbf0e33ccda027c7742173dd32fbb9a93/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_RF_u_OVERLAY_20261229.png",
+        "source_revision": "0be43b0bbf0e33ccda027c7742173dd32fbb9a93",
+        "mesh_source_revision": "0be43b0bbf0e33ccda027c7742173dd32fbb9a93",
+        "artifact_sha256": "D32A5BF4D7691E9D14E7C4F23C37FD9D9E99ADC10C8D805031314B9B3D672055"
+      }
+    ]
+  },
+  "diagnosis_fix": {
+    "root_cause": "Coverage guard detected spatial violations (damage nodes outside refined and tip within 2l0 coarse refined boundary) but coverage_rollback_policy_for_reasons saw no coarse-ahead reason and selected guard_half_advance. Halving advance alone does not change receiver spatial mesh/refined domain, so identical 3-node/0.010mm violations persisted through att6-att11 to max_coverage_halvings10 and stopped preserve-for-review.",
+    "fix": "Generic bounded local-patch remedy for spatial coverage violations. coverage metrics now record exact offending coordinates (damage-outside node x/y; secondary outside component centroid/outside nodes; nearest coarse boundary centroid; all coarse-ahead centroids). coverage_rollback_policy_for_reasons selects local_patch_retry whenever local_patch enabled and any spatial violation exists, never guard_half_advance; driver persists coverage_local_patch / coverage_local_patch_level and merges exact centers across same-cycle retries; receiver refines donor elements within radius=4*l0 around those centers red-green to h<=l0/2 with +2*patch_level pass headroom and audits max_min_h_at_centers_mm<=h_allowed. At max_local_patches=4 spatial failure selects coverage_guard_stop_unresolved preserve-for-review (not halving). Force-hold/snap and healing remain gate fail-closed/halving/documented-snap only; hole-clearance/boundary-low-d classifications identical; per-epoch budget, checkpoint assertion, structured nonfatal preprocessing retained.",
+    "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH",
+    "template_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_D030_PB_LOCAL_PATCH.json",
+    "template_sha256": "926BA13196B003C3E79A7011D412158E823EF61CE4779F9A2E515EC11A66E2F2",
+    "tests": {
+      "file": "results/validation/adaptive_increment_controller_v1/tests/test_guard_remedy_local_patch_invariants_v1.py",
+      "pre_fix": "5/5 initial tests failed pre-fix (TypeError missing local patch args / old halving policy); tests 06-07 added after implementation",
+      "post_fix": "7/7 local-patch property and saved-snapshot tests passed; existing consolidated guard/primary-boundary/convergence/epoch suite 12/12 passed",
+      "saved_snapshot_fail_before_pass_after": "test_01 uses saved 1431902 att11 failure snapshot and accepted c7 donor; old policy returns guard_half_advance/fails; new policy returns local_patch_retry and actual receiver build increases elems and refines element covering offending coordinates to h<=l0/2"
+    },
+    "invariant_audit": {
+      "path": "results/validation/adaptive_increment_controller_v1/GUARD_REMEDY_INVARIANT_AUDIT_20261229.json",
+      "history_files_scanned": 73,
+      "case2_rejections": 496,
+      "case3_rejections": 864,
+      "case2_reason_counts": {
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED": 442,
+        "COVERAGE_COARSE_ELEMENT_AHEAD": 185,
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY": 199,
+        "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED": 61,
+        "INTERRUPTED_BEFORE_COMMIT_FOUND_AT_RESUME": 5,
+        "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT": 22,
+        "RF2_HOLD_JUMP": 10,
+        "DAMAGE_HEALING_COUNT": 1
+      },
+      "case3_reason_counts": {
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED": 721,
+        "COVERAGE_COARSE_ELEMENT_AHEAD": 586,
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY": 456,
+        "RF2_HOLD_JUMP": 38,
+        "PATH_TIP_JUMP": 10,
+        "DAMAGE_HEALING_COUNT": 5,
+        "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED": 3
+      },
+      "case2_stop_statuses": {
+        "STOPPED_COVERAGE_GUARD_LIMIT": 9,
+        "STOPPED_ITERATION_CAP": 2,
+        "STOPPED_PHYSICAL_SNAP_EVENT": 7,
+        "STOPPED_MAX_CYCLES": 1
+      },
+      "case3_stop_statuses": {
+        "STOPPED_PHYSICAL_SNAP_EVENT": 6,
+        "STOPPED_MAX_CYCLES": 1,
+        "STOPPED_COVERAGE_GUARD_LIMIT": 5,
+        "STOPPED_ITERATION_CAP": 1
+      },
+      "remedy_enumeration_keys": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED",
+        "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED",
+        "COVERAGE_SECONDARY_HOTSPOT",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY",
+        "COVERAGE_COARSE_ELEMENT_AHEAD",
+        "hole_boundary",
+        "receiver_h",
+        "force_snap_healing",
+        "caps_checkpoint",
+        "solver_preproc",
+        "path_tip",
+        "missing_metrics"
+      ],
+      "note": "All saved Case2/3 full_history artifacts scanned (preserved copies may duplicate counts). Every reason class mapped to remedy and proof: damage/secondary/tip/coarse -> local patch; hole/boundary -> identical classification test; receiver h -> headroom + nonfatal; hold/snap/healing -> gate fail-closed; caps/checkpoint -> per-epoch/hard assertion; preprocessing -> structured failure; path tip -> primary component test."
+    },
+    "packages": {
+      "fresh_c2_1431902": {
+        "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_lp_c7.json",
+        "config_sha256": "EA45B9165FD879127C79C6517BB28EADE7A2DF3E8E59ED798F515B9B18D8A22D",
+        "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C7_R3",
+        "out_dir": "P1_case2_singlejob_v2d030_lp_c7_r3_lq64_entryq",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v2d030_fresh_r1_lq64_entryq",
+        "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v2d030_lp_c7_r3_lq64_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C7_R3_MANIFEST.json",
+        "manifest_sha256": "BDA0B68F4939FFDED7565851A43214B1CE3AB89D5136262F00D25DFE73EF06E8",
+        "pbs_name": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C7_R3.pbs",
+        "pbs_sha256": "8F0E40D0ADC70A96D465EC61A508FFFC40832DAFB2AE029385EA2261A5EA7C24",
+        "bundle_name": "AUTODRV_C2_LP_C7_R3_BUNDLE.tar.gz",
+        "bundle_sha256": "41AABD17607C7DB1AB048B3CA6D53782728B0FDA83E96A8A09A698181E7EC2C3",
+        "assertion": {
+          "pass": true,
+          "accepted_cycles": 7,
+          "checkpoint_status": "STOPPED_COVERAGE_GUARD_LIMIT",
+          "target_cycle": 7,
+          "snapshot_case": "case2",
+          "snapshot_cycle": 7,
+          "snapshot_attempt": "cycle07_att05_h1",
+          "history_u2": 0.00786514,
+          "history_rf2": 0.32676534
+        },
+        "contract_id": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V2D030_LP_C7_R3",
+        "resume_cycle": 7,
+        "attempt": "cycle07_att05_h1",
+        "retained_peak": 0.52045853,
+        "threshold": 0.0260229265
+      },
+      "migration_c2_1431900": {
+        "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_lp_r11.json",
+        "config_sha256": "403F4EE7D00BAED6293D855C7FB4940C46B428B85021EAD881DC4521E2477B5F",
+        "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C6_R11",
+        "out_dir": "P1_case2_singlejob_v2d030_lp_c6_r11_lq64_entryq",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_r5_entryq",
+        "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v2d030_lp_c6_r11_lq64_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C6_R11_MANIFEST.json",
+        "manifest_sha256": "925BB45507BF66BCF014A47A0FD084DAD2320459FB5F01D88DD1B20F2584BB5D",
+        "pbs_name": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C6_R11.pbs",
+        "pbs_sha256": "3F7F1D00B2D71EEF77EFC7FF94D22C7D5EC9736E65CE783E7B2FE57A1EE7A958",
+        "bundle_name": "AUTODRV_C2_LP_C6_R11_BUNDLE.tar.gz",
+        "bundle_sha256": "73D459A081B30406DA2B4B420F7D4A0A07925C04D806834C93963BE7AAEA95A0",
+        "assertion": {
+          "pass": true,
+          "accepted_cycles": 6,
+          "checkpoint_status": "RUNNING",
+          "target_cycle": 6,
+          "snapshot_case": "case2",
+          "snapshot_cycle": 6,
+          "snapshot_attempt": "cycle06_att05_h1_r3",
+          "history_u2": 0.00756514,
+          "history_rf2": 0.47922433
+        },
+        "contract_id": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V2D030_LP_C6_R11",
+        "resume_cycle": 6,
+        "attempt": "cycle06_att05_h1_r3",
+        "retained_peak": 0.52064362,
+        "threshold": 0.026032181
+      },
+      "migration_c3_1431925": {
+        "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_lp_c4.json",
+        "config_sha256": "276EDBDB31747503DE6E09F9D85B38D030B80AD3357A1F674B0E4856F0BFEBFC",
+        "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LP_C4_R5",
+        "out_dir": "P3_case3_singlejob_v2d030_lp_c4_r5_lq64_entryq",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_fresh_r1_lq64_entryq",
+        "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v2d030_lp_c4_r5_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LP_C4_R5_MANIFEST.json",
+        "manifest_sha256": "ADB074526A78FC18F2090C170FB5553F851A9DF645A3887F1AAFBE3C5D165D10",
+        "pbs_name": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LP_C4_R5.pbs",
+        "pbs_sha256": "7A487325585E72C055DF7E088BD4BAD80513082C40A1DECE2F9573A82BA9E953",
+        "bundle_name": "AUTODRV_C3_LP_C4_R5_BUNDLE.tar.gz",
+        "bundle_sha256": "382243C0B96BAB9573D8F8841D8D52FD40D7273B85FFA2CE72E6DF3D6C484D36",
+        "assertion": {
+          "pass": true,
+          "accepted_cycles": 4,
+          "checkpoint_status": "RUNNING",
+          "target_cycle": 4,
+          "snapshot_case": "case3",
+          "snapshot_cycle": 4,
+          "snapshot_attempt": "cycle04_att07_h1",
+          "history_u2": 0.08662887,
+          "history_rf2": 4.0984402
+        },
+        "contract_id": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_LP_C4_R5",
+        "resume_cycle": 4,
+        "attempt": "cycle04_att07_h1",
+        "retained_peak": 4.8243558,
+        "threshold": 0.241217785
+      },
+      "migration_c3_1431927": {
+        "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_lp_epoch_c26.json",
+        "config_sha256": "0FC6F1D89A7AFD5C991B95F6F783752F804187A4F1BFF5D7166E2D31F7AFD804",
+        "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPEP_C26_R5",
+        "out_dir": "P3_case3_singlejob_v2d030_lp_epoch_c26_r5_lq64_entryq",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq",
+        "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v2d030_lp_epoch_c26_r5_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPEP_C26_R5_MANIFEST.json",
+        "manifest_sha256": "5EB13F7CC90EC33E8C2A4E1A15F0133F46FA026526ADC54584D38765CB58148E",
+        "pbs_name": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPEP_C26_R5.pbs",
+        "pbs_sha256": "FFE6431F309A060AF001046011C4C29F9F3F677350DE7EC4B2BFF717A64984CC",
+        "bundle_name": "AUTODRV_C3_LPEP_C26_R5_BUNDLE.tar.gz",
+        "bundle_sha256": "FD99D3EE87A79150D54DCBC925F4EBE2880BF1B632142BD44107A65C1BF11156",
+        "assertion": {
+          "pass": true,
+          "accepted_cycles": 26,
+          "checkpoint_status": "RUNNING",
+          "target_cycle": 26,
+          "snapshot_case": "case3",
+          "snapshot_cycle": 26,
+          "snapshot_attempt": "cycle26_att03_h0_r9",
+          "history_u2": 0.22656895,
+          "history_rf2": 2.1570986
+        },
+        "contract_id": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_LPEP_C26_R5",
+        "resume_cycle": 26,
+        "attempt": "cycle26_att03_h0_r9",
+        "retained_peak": 4.7555836,
+        "threshold": 0.23777918
+      }
+    },
+    "fresh_case2_continuation_package": {
+      "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_lp_c7.json",
+      "config_sha256": "EA45B9165FD879127C79C6517BB28EADE7A2DF3E8E59ED798F515B9B18D8A22D",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C7_R3",
+      "out_dir": "P1_case2_singlejob_v2d030_lp_c7_r3_lq64_entryq",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v2d030_fresh_r1_lq64_entryq",
+      "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v2d030_lp_c7_r3_lq64_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C7_R3_MANIFEST.json",
+      "manifest_sha256": "BDA0B68F4939FFDED7565851A43214B1CE3AB89D5136262F00D25DFE73EF06E8",
+      "pbs_name": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C7_R3.pbs",
+      "pbs_sha256": "8F0E40D0ADC70A96D465EC61A508FFFC40832DAFB2AE029385EA2261A5EA7C24",
+      "bundle_name": "AUTODRV_C2_LP_C7_R3_BUNDLE.tar.gz",
+      "bundle_sha256": "41AABD17607C7DB1AB048B3CA6D53782728B0FDA83E96A8A09A698181E7EC2C3",
+      "assertion": {
+        "pass": true,
+        "accepted_cycles": 7,
+        "checkpoint_status": "STOPPED_COVERAGE_GUARD_LIMIT",
+        "target_cycle": 7,
+        "snapshot_case": "case2",
+        "snapshot_cycle": 7,
+        "snapshot_attempt": "cycle07_att05_h1",
+        "history_u2": 0.00786514,
+        "history_rf2": 0.32676534
+      },
+      "contract_id": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V2D030_LP_C7_R3",
+      "resume_cycle": 7,
+      "attempt": "cycle07_att05_h1",
+      "retained_peak": 0.52045853,
+      "threshold": 0.0260229265
+    },
+    "running_jobs_same_defect_assessment": [
+      {
+        "job": "1431900 Case2 R10",
+        "evidence_dir": "local_patch_migration_verify_20261229/c2_r10_1431900",
+        "accepted_cycles": 6,
+        "current_cycle": 7,
+        "current_attempt": 10,
+        "halving_level": 2,
+        "coverage_enlarge_level": 7,
+        "accepted_attempt": "cycle06_att05_h1_r3",
+        "config_has_local_patch": false,
+        "history_rejected": 15,
+        "spatial_coverage_rejections": 14,
+        "spatial_rejections_halved_only": 2,
+        "contains_same_defect": true
+      },
+      {
+        "job": "1431925 Case3 PBC",
+        "evidence_dir": "local_patch_migration_verify_20261229/c3_pbc_1431925",
+        "accepted_cycles": 4,
+        "current_cycle": 5,
+        "current_attempt": 5,
+        "halving_level": 0,
+        "coverage_enlarge_level": 4,
+        "accepted_attempt": "cycle04_att07_h1",
+        "config_has_local_patch": false,
+        "history_rejected": 16,
+        "spatial_coverage_rejections": 15,
+        "spatial_rejections_halved_only": 0,
+        "contains_same_defect": true
+      },
+      {
+        "job": "1431927 Case3 PBEP",
+        "evidence_dir": "local_patch_migration_verify_20261229/c3_pbep_1431927",
+        "accepted_cycles": 26,
+        "current_cycle": 27,
+        "current_attempt": 1,
+        "halving_level": 0,
+        "coverage_enlarge_level": 0,
+        "accepted_attempt": "cycle26_att03_h0_r9",
+        "config_has_local_patch": false,
+        "history_rejected": 71,
+        "spatial_coverage_rejections": 70,
+        "spatial_rejections_halved_only": 38,
+        "contains_same_defect": true
+      }
+    ],
+    "running_jobs_migration_statement": "All three running jobs lack local_patch config and have spatial coverage rejections (1431900 14 spatial / 2 halved-only; 1431925 15 spatial / 0 halved-only; 1431927 70 spatial / 38 halved-only): same structural spatial-rollback defect. Three migration packages prepared from latest verified accepted checkpoints and VerifyOnly PASS_BOTH, but NO running job stopped, disturbed, or submitted; explicit instruction required before any migration stop/switch.",
+    "datacheck": "all four packages VerifyOnly PASS_BOTH (active_job_count=3, compute_node_delivery=UNRESOLVED); no submissions performed"
+  },
+  "running_jobs_status_last_check_utc": "2026-12-29T17:05:26Z",
+  "other_jobs": {
+    "1431900": "R longq 12:05:03, Case2 R10, accepted c6 current c7 att10 h2 enlarge7, untouched",
+    "1431925": "R longq 06:00:39, fresh Case3 PBC, accepted c4 current c5 att6 h0 enlarge5, untouched",
+    "1431927": "R longq 00:42:26, Case3 PBEP, accepted c26 current c27 att1 h0 r10, untouched"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_local_patch_remedy_harvest_continuation",
+    "numerical_uncertainty": "Local-patch remedy validated by saved fail-before/pass-after receiver mesh test and invariants, but its live effect on Case2 fracture progression and severance remains unproven; migration packages also unrun.",
+    "expected_numerical_result": "One fresh Case2 PB local-patch continuation from verified c7 refines exact offending nodes/tip-directional domain and progresses beyond cycle8 without repeated pure halving stop, while existing running jobs remain undisturbed.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Approve submitting exactly one fresh Case2 PB local-patch continuation PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C7_R3 (P1_case2_singlejob_v2d030_lp_c7_r3_lq64_entryq) from verified cycle7 (config SHA EA45B916..., manifest SHA BDA0B68F..., VerifyOnly PASS_BOTH). Confirm no duplicate jobs and keep 1431900/1431925/1431927 running untouched. Three verified migration packages for those jobs are prepared only; report whether to keep waiting or later authorize one-by-one verified stop/switch."
+  }
+}

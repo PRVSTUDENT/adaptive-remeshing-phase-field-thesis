@@ -1,0 +1,88 @@
+{
+  "schema": "LOCAL_PATCH_HARVEST_MIGRATION_SUBMISSION_RECEIPT_V1",
+  "date": "2026-12-29",
+  "bridge": {
+    "handoff_id": "HND-AUTODRV-C2-PB-1431902-LOCALPATCH-20261229-053",
+    "decision": "APPROVE",
+    "action": "CONTINUE",
+    "master_goal_status": "OPEN",
+    "next_instruction_summary": "Submit exactly one fresh Case 2 local-patch continuation from verified cycle7; let it queue. Then migrate running jobs one by one in priority Case 3 current 1431927, fresh Case 3 1431925, Case 2 current 1431900: recheck latest accepted checkpoint, rebuild package if checkpoint advanced, verify assertion/datacheck PASS_BOTH, only then stop old job and submit exactly one local-patch continuation from latest verified checkpoint. Preserve evidence, no duplicates, report each stopped/new PBS ID and model_used including free models through PAD. Monitor all jobs and auto-harvest terminations."
+  },
+  "model_used": "Command Code coordinator for fix/tests/packages/VerifyOnly/submissions/receipt/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/checkpoint checks (including final 17:19 UTC verification).",
+  "submitted": [
+    {
+      "order": 1,
+      "case": "case2",
+      "purpose": "fresh Case2 local-patch continuation from 1431902 verified c7",
+      "old_pbs": null,
+      "old_action": "none; 1431902 already terminal F Exit0",
+      "new_pbs": "1431992.mmaster02",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C7_R3",
+      "config_sha256": "EA45B9165FD879127C79C6517BB28EADE7A2DF3E8E59ED798F515B9B18D8A22D",
+      "manifest_sha256": "BDA0B68F4939FFDED7565851A43214B1CE3AB89D5136262F00D25DFE73EF06E8",
+      "package": "P1_case2_singlejob_v2d030_lp_c7_r3_lq64_entryq",
+      "resume_cycle": 7,
+      "assertion": "PASS",
+      "datacheck_verifyonly": "PASS_BOTH",
+      "state_after": "R longq at 17:19 UTC, in_progress cycle08_att01_h0_r2 resume_epoch2"
+    },
+    {
+      "order": 2,
+      "case": "case3",
+      "priority": "current Case3 1431927",
+      "old_pbs": "1431927.mmaster02",
+      "old_action": "qdel after recheck accepted c26 unchanged and verified package; qdel rc0",
+      "new_pbs": "1431993.mmaster02",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPEP_C26_R5",
+      "config_sha256": "0FC6F1D89A7AFD5C991B95F6F783752F804187A4F1BFF5D7166E2D31F7AFD804",
+      "manifest_sha256": "5EB13F7CC90EC33E8C2A4E1A15F0133F46FA026526ADC54584D38765CB58148E",
+      "package": "P3_case3_singlejob_v2d030_lp_epoch_c26_r5_lq64_entryq",
+      "resume_cycle": 26,
+      "assertion": "PASS",
+      "datacheck_verifyonly": "PASS_BOTH",
+      "state_after": "Q longq at 17:19 UTC; comment server running job limit"
+    },
+    {
+      "order": 3,
+      "case": "case3",
+      "priority": "fresh Case3 1431925",
+      "old_pbs": "1431925.mmaster02",
+      "old_action": "qdel after recheck accepted c4 unchanged and verified package; qdel rc0",
+      "new_pbs": "1431994.mmaster02",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LP_C4_R5",
+      "config_sha256": "276EDBDB31747503DE6E09F9D85B38D030B80AD3357A1F674B0E4856F0BFEBFC",
+      "manifest_sha256": "ADB074526A78FC18F2090C170FB5553F851A9DF645A3887F1AAFBE3C5D165D10",
+      "package": "P3_case3_singlejob_v2d030_lp_c4_r5_lq64_entryq",
+      "resume_cycle": 4,
+      "assertion": "PASS",
+      "datacheck_verifyonly": "PASS_BOTH",
+      "state_after": "R longq at 17:19 UTC, in_progress cycle05_att01_h0_r3 resume_epoch3"
+    },
+    {
+      "order": 4,
+      "case": "case2",
+      "priority": "current Case2 1431900",
+      "old_pbs": "1431900.mmaster02",
+      "old_action": "qdel after recheck accepted c6 unchanged and verified package; qdel rc0",
+      "new_pbs": "1431995.mmaster02",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C6_R11",
+      "config_sha256": "403F4EE7D00BAED6293D855C7FB4940C46B428B85021EAD881DC4521E2477B5F",
+      "manifest_sha256": "925BB45507BF66BCF014A47A0FD084DAD2320459FB5F01D88DD1B20F2584BB5D",
+      "package": "P1_case2_singlejob_v2d030_lp_c6_r11_lq64_entryq",
+      "resume_cycle": 6,
+      "assertion": "PASS",
+      "datacheck_verifyonly": "PASS_BOTH",
+      "state_after": "R longq at 17:19 UTC, in_progress cycle07_att01_h0_r6 resume_epoch6"
+    }
+  ],
+  "stopped_old_jobs": [
+    "1431900.mmaster02",
+    "1431925.mmaster02",
+    "1431927.mmaster02"
+  ],
+  "absence_confirmed": true,
+  "qstat_final_check_utc": "2026-12-29T17:19:05Z",
+  "no_duplicates": true,
+  "once_only_accounting_preserved": true,
+  "migration_statement": "All packages verified (offline checkpoint assertion PASS; VerifyOnly PASS_BOTH) before qdel; no old job stopped before verification; each new continuation exactly one; preflight proofs preserved. 1431993 queued by PBS running-job limit."
+}
