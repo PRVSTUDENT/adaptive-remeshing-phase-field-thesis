@@ -1577,6 +1577,15 @@ AUTODRV_PROFILES = {
         'command_sha': '42FD3A5655E05B11BD4FB05C1333ED1EDEF8391532AEDFB3639A0C910CE2293A',
         'walltime_hours': 168, 'memory_gb': 64, 'queue': 'entryq',
     },
+    'AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_PB_C4_R2': {
+        'job': 'PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PB_C4_R2', 'job_kind': 'SOLVE', 'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_fresh_r1_lq64_entryq',
+        'manifest_filename': 'M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PB_C4_R2_MANIFEST.json', 'manifest_sha': 'DCDD827B0630EF44DEFD321CB566A268C1E15D0143866D0445187DB205EF1989',
+        'pbs': 'submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PB_C4_R2.pbs', 'pbs_sha': '1423FB528150AE256672EDD09B6DECD8BB6B11ADE60C190A8DB947D23FA667FB',
+        'bundle_filename': 'AUTODRV_C3_PB_C4_R2_BUNDLE.tar.gz', 'bundle_sha': '2F3AAAC62526D7CCAD83A4F06503CF48ECE0B6ADC565AB8D44B01D763E3C5745',
+        'config_filename': 'case3_consolidated_v2_d030_pb_migrated_c4.json',
+        'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11', 'command_sha': 'B4331EB9FAAD778A09BF6DCF0ED40EF5068ADB11F1341D53426315903E5DB36C',
+        'walltime_hours': 168, 'memory_gb': 64, 'queue': 'longq',
+    },
     'AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_PB_R10': {
         'job': 'PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PB_R10', 'job_kind': 'SOLVE', 'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq',
         'manifest_filename': 'M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PB_R10_MANIFEST.json', 'manifest_sha': '7950474DA8F699B6C23660C70EDE8602C8C1CA7194537F06C0879857C4A17670',
@@ -1745,6 +1754,15 @@ AUTODRV_PROFILES = {
         'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11',
         'command_sha': '4E56249C851E9CB0C313915C66A42C3311F603B597A91A95ECF56CAC3CB70B9F',
         'walltime_hours': 168, 'memory_gb': 64, 'queue': 'entryq',
+    },
+    'AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V2D030_PB_C7_R2': {
+        'job': 'PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_PB_C7_R2', 'job_kind': 'SOLVE', 'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v2d030_fresh_r1_lq64_entryq',
+        'manifest_filename': 'M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_PB_C7_R2_MANIFEST.json', 'manifest_sha': '05C852A9B186A0D9B07EBD13B4E5B825D3588E5365625A2A34F946C642F73F8E',
+        'pbs': 'submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_PB_C7_R2.pbs', 'pbs_sha': '271179797B2972CEEDCDBC9886FA5346DB552EB9574E0228B7C725309F057633',
+        'bundle_filename': 'AUTODRV_C2_PB_C7_R2_BUNDLE.tar.gz', 'bundle_sha': '7E3166B8D5E65F7D3BDBBF43EECDB58B46A6CC1D47D33C33613DE53E96B53746',
+        'config_filename': 'case2_consolidated_v2_d030_pb_migrated_c7.json',
+        'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11', 'command_sha': '5FBA20CDB4D906DE691D9EDE1E276445E2821F8B7BB3AA0890B888CB63DB3C17',
+        'walltime_hours': 168, 'memory_gb': 64, 'queue': 'longq',
     },
     'AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V2D030_PB_R10': {
         'job': 'PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_PB_R10', 'job_kind': 'SOLVE', 'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_singlejob_v21disc6l0_guardfix_r5_entryq',

@@ -1,0 +1,94 @@
+{
+  "schema": "FRESH_V2_TO_PB_MIGRATION_RECEIPT_20261229",
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PRIMARY_BOUNDARY",
+  "template_sha256": "658D1335E23408897ABC7FE73C0E077DC72A3C5FA8DACBE7B5F9693108717FA0",
+  "inspected_fresh_state": {
+    "case3_fresh_old_1431838": {
+      "accepted_cycle": 4,
+      "u2_mm": 0.086628874,
+      "rf2_kN": 4.0984402,
+      "peak_kN": 4.8243558,
+      "pct_peak": 84.954,
+      "latest_accepted_attempt": "cycle04_att07_h1",
+      "crack": "single primary d>=0.5 component 1896 nodes, tip (20.162045,69.011652), no right-edge exit; running cycle5 att4 enlarge3 at stop"
+    },
+    "case2_fresh_old_1431839": {
+      "accepted_cycle": 7,
+      "u2_mm": 0.0078651429,
+      "rf2_kN": 0.32676534,
+      "peak_kN": 0.52045853,
+      "pct_peak": 62.785,
+      "latest_accepted_attempt": "cycle07_att05_h1",
+      "crack": "main central-hole comp 437 nodes maxx .6106; right-rim re-nucleated comp 361 nodes maxx .866023; tiny corner comp 6 nodes maxx .005; no right-edge exit; running cycle8 att2 h1 at stop"
+    }
+  },
+  "stopped_old_fresh": {
+    "1431838.mmaster02": "stopped via qdel after both packages VerifyOnly PASS_BOTH; old evidence preserved; pre_resume_backup cycle04 created",
+    "1431839.mmaster02": "stopped via qdel after both packages VerifyOnly PASS_BOTH; old evidence preserved; pre_resume_backup cycle04/07 retained"
+  },
+  "new_pb_continuations": {
+    "case3": {
+      "stopped_old_pbs": "1431838.mmaster02",
+      "resume_cycle": 4,
+      "resume_attempt": "cycle04_att07_h1",
+      "new_pbs": "1431901.mmaster02",
+      "state": "R longq 00:00:10",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PB_C4_R2",
+      "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_pb_migrated_c4.json",
+      "config_sha256": "A08D31B06FEC49DCDF6A3DDAFECA639DB994F6AD4DE4D3D9449E4F3AD72024D5",
+      "manifest_sha256": "DCDD827B0630EF44DEFD321CB566A268C1E15D0143866D0445187DB205EF1989",
+      "pbs_sha256": "1423FB528150AE256672EDD09B6DECD8BB6B11ADE60C190A8DB947D23FA667FB",
+      "bundle_sha256": "2F3AAAC62526D7CCAD83A4F06503CF48ECE0B6ADC565AB8D44B01D763E3C5745",
+      "offline_assertion": {
+        "pass": true,
+        "accepted_cycles": 4,
+        "checkpoint_status": "RUNNING",
+        "target_cycle": 4,
+        "snapshot_case": "case3",
+        "snapshot_cycle": 4,
+        "snapshot_attempt": "cycle04_att07_h1",
+        "history_u2": 0.08662887,
+        "history_rf2": 4.0984402
+      },
+      "runtime_assertion": "PASS checkpoint_inheritance_assertion_passed target4; explicit resume cycle5 att01_h0_r1 donor cycle04_att07_h1 at 2026-12-29T04:59:12Z",
+      "datacheck": "PASS_BOTH VerifyOnly active=4 before stop"
+    },
+    "case2": {
+      "stopped_old_pbs": "1431839.mmaster02",
+      "resume_cycle": 7,
+      "resume_attempt": "cycle07_att05_h1",
+      "new_pbs": "1431902.mmaster02",
+      "state": "Q longq (user reached running job limit)",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_PB_C7_R2",
+      "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_pb_migrated_c7.json",
+      "config_sha256": "778B2A01B9D3748699122C21701798C779B5BCA1A47DE9E6A025854B4E7DB8E9",
+      "manifest_sha256": "05C852A9B186A0D9B07EBD13B4E5B825D3588E5365625A2A34F946C642F73F8E",
+      "pbs_sha256": "271179797B2972CEEDCDBC9886FA5346DB552EB9574E0228B7C725309F057633",
+      "bundle_sha256": "7E3166B8D5E65F7D3BDBBF43EECDB58B46A6CC1D47D33C33613DE53E96B53746",
+      "offline_assertion": {
+        "pass": true,
+        "accepted_cycles": 7,
+        "checkpoint_status": "RUNNING",
+        "target_cycle": 7,
+        "snapshot_case": "case2",
+        "snapshot_cycle": 7,
+        "snapshot_attempt": "cycle07_att05_h1",
+        "history_u2": 0.00786514,
+        "history_rf2": 0.32676534
+      },
+      "runtime_assertion": "not started (Q)",
+      "datacheck": "PASS_BOTH VerifyOnly active=4 before stop"
+    }
+  },
+  "r10_untouched": {
+    "1431899.mmaster02": "R longq 00:20:40; not stopped/restarted/duplicated",
+    "1431900.mmaster02": "R longq 00:00:27 (started normally from prior queue; not disturbed)"
+  },
+  "queue_after": {
+    "1431899": "R",
+    "1431900": "R",
+    "1431901": "R",
+    "1431902": "Q"
+  },
+  "model_used": "Command Code coordinator for fresh checkpoint/crack inspection, PB migration configs/package build/registration/VerifyOnly, old fresh qdel after PASS, PB submissions and PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/fresh-checkpoint inspection."
+}
