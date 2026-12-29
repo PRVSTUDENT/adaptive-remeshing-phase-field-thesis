@@ -1,0 +1,123 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C3PB-1431901-HARVEST-CONVERGENCE-20261229-049]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C3PB-1431901-HARVEST-CONVERGENCE-20261229-049",
+  "task_id": "AUTODRV_C3PB_1431901_HARVEST_CONVERGENCE_20261229_049",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Harvest Case3 PB fresh 1431901 PBS F Exit1 preprocessing crash (DONOR_H_GUARD_UNSATISFIED hmax .146325>.1425 cap13 enlarge5) after accepted c4; saved-evidence regression tests fail-before/pass-after; 2-pass-per-enlarge-level cap18 + nonfatal preprocessing failure; PB convergence config/package VerifyOnly PASS_BOTH; request one Case3 continuation from verified c4; other jobs R untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "ac3be290375fedd59f4fce939d89c341f9f7f6d6",
+  "model_used": "Command Code coordinator for harvest/diagnosis/tests/fix/config/package/VerifyOnly/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/failure-state inspection.",
+  "harvest": {
+    "pbs": "1431901.mmaster02",
+    "state": "F",
+    "exit_status": 1,
+    "walltime": "04:43:09",
+    "cput": "04:41:00",
+    "mem_kb": 23220572,
+    "exec_host": "mnode005/0",
+    "failure_cause": "Unhandled RuntimeError in prepare_cycle_attempt/build_red_green_receiver: DONOR_H_GUARD_UNSATISFIED receiver band h_max 0.146325336 > allowed 0.1425 at iterations_used=13 required=4 cap=13 post_repair_passes=0 enlarge_level=5, c5 att6; worst elements (24.15,64.05) h.146325, (24.82,63.83) .143927, (24.21,64.13) .143328, (15.8,63.6) .142241. PBS exited 1; no run_summary and c5 att6 dir/snapshot empty; checkpoint remained RUNNING at accepted c4.",
+    "latest_accepted_cycle": 4,
+    "latest_accepted_attempt": "cycle04_att07_h1",
+    "u2_mm": 0.086628874,
+    "rf2_kN": 4.0984402,
+    "pct_peak": 84.9531,
+    "retained_peak_kN": 4.8243558,
+    "solver_peak_kN": 5.1506565,
+    "severance_threshold_kN": 0.241217785,
+    "severed": false,
+    "crack_state": "Single primary d>=0.5 component 1896 nodes; tip (20.162045,69.011652), peak_d .5126; no secondary component; no right-edge exit; central-hole arrival false. Latest rejected c5 att5 snapshot exists (12 coarse-ahead elems maxh .227585); no snapshot exists for crashed c5 att6.",
+    "guard": {
+      "total_rejected": 17,
+      "coverage": 16,
+      "gate_breach": 1,
+      "coverage_enlarge_events": 16,
+      "gate_breach_halves": 1,
+      "path_ahead_failed": 0,
+      "c5_att5_reason": "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_12_ELEMS_MAXH_0.227585MM",
+      "c5_att6": "CRASH DONOR_H_GUARD_UNSATISFIED"
+    },
+    "snaps": "No physical snap stop; history has accepted documented snaps at prior fresh run cycles; no failed-attempt snapshot due preprocessing crash. Old evidence preserved.",
+    "healing": "0/0",
+    "elements": {
+      "donor": 18453,
+      "final_accepted": 55903,
+      "q4": 36576,
+      "t3": 19327,
+      "nodes": 47235,
+      "max_accepted": 55903,
+      "max_rejected": 62026
+    },
+    "cost": {
+      "total_cycle_sec": 46509.671,
+      "solver_sec": 33437.2,
+      "rejected_total_cycle_sec": 36806.921,
+      "rejected_solver_sec": 25850.199
+    },
+    "harvest_json": "results/validation/adaptive_increment_controller_v1/c3_pb_r2_1431901_harvest_20261229/C3_PB_R2_1431901_HARVEST_20261229.json",
+    "images": {
+      "mesh": "results/validation/adaptive_increment_controller_v1/c3_pb_r2_1431901_harvest_20261229/C3_PB_R2_1431901_cycle04_mesh_only.png",
+      "damage": "results/validation/adaptive_increment_controller_v1/c3_pb_r2_1431901_harvest_20261229/C3_PB_R2_1431901_cycle04_damage_only.png",
+      "overlay": "results/validation/adaptive_increment_controller_v1/c3_pb_r2_1431901_harvest_20261229/C3_PB_R2_1431901_RF_u_OVERLAY_20261229.png"
+    },
+    "image_manifest": [
+      {
+        "kind": "mesh_only",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ac3be290375fedd59f4fce939d89c341f9f7f6d6/results/validation/adaptive_increment_controller_v1/c3_pb_r2_1431901_harvest_20261229/C3_PB_R2_1431901_cycle04_mesh_only.png",
+        "source_revision": "ac3be290375fedd59f4fce939d89c341f9f7f6d6"
+      },
+      {
+        "kind": "damage_only",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ac3be290375fedd59f4fce939d89c341f9f7f6d6/results/validation/adaptive_increment_controller_v1/c3_pb_r2_1431901_harvest_20261229/C3_PB_R2_1431901_cycle04_damage_only.png",
+        "source_revision": "ac3be290375fedd59f4fce939d89c341f9f7f6d6"
+      },
+      {
+        "kind": "rf_u_overlay",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ac3be290375fedd59f4fce939d89c341f9f7f6d6/results/validation/adaptive_increment_controller_v1/c3_pb_r2_1431901_harvest_20261229/C3_PB_R2_1431901_RF_u_OVERLAY_20261229.png",
+        "source_revision": "ac3be290375fedd59f4fce939d89c341f9f7f6d6"
+      }
+    ]
+  },
+  "diagnosis_fix": {
+    "root_cause": "At coverage enlarge level5 receiver h-guard radius grew to 24*l0=6.84 mm and added outer coarse ring; iteration cap base8+level5=13 was insufficient for late red-green convergence cascade (worst h 2.7% above l0/2=.1425). Additionally preprocessing RuntimeError propagated unhandled to PBS Exit1.",
+    "fix": "coverage_guard_enlarged_cfg gives 2*lvl extra refinement passes/max level (level5 cap18); run_cycle_attempt catches preprocessing exceptions and returns structured SOLVER_FAILED/PREPROCESSING metrics so PBS cannot Exit1 on receiver guard failure.",
+    "tests": {
+      "file": "results/validation/adaptive_increment_controller_v1/tests/test_receiver_convergence_preprocessing_v1.py",
+      "pre_fix": "2 failed: cap13<18 on saved 1431901 config/log; preprocessing exception propagated",
+      "post_fix": "2 passed; existing guard/tolerance 19/19 previously passed",
+      "saved_evidence": "results/validation/adaptive_increment_controller_v1/c3_pb_r2_1431901_harvest_20261229/evidence (PBS log, checkpoint, full history, accepted c4 + rejected att4/att5 snapshots)"
+    },
+    "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_CONVERGENCE",
+    "template_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_D030_PB_CONVERGENCE.json",
+    "template_sha256": "C022D51A9FD938D14771A48D6D25C6610D9EC6484D22F6B86FA9F45A619FDA8F",
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_pb_conv_c4.json",
+    "config_sha256": "23600AD1DD4FEA6C72FECA38AC4F6778CE2E6DC6F7E9FECB63496E690C5ADEFE",
+    "package": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PBC_C4_R3",
+      "manifest_sha256": "B49F8B468DE62B53A6203A38DD9A2A7F5F51B11669E4EE197D4D5C1506742EEE",
+      "pbs_sha256": "81BE822EAF549C3E20EDA110628F9F375F816F3086D974EF9A13A34BD50915D4",
+      "bundle_sha256": "95836628B417B34CF4289EE492666D7078EA6D7B7A1AECB1AA42B4099601B99B",
+      "offline_assertion": "PASS accepted_cycles=4 target4",
+      "datacheck": "PASS_BOTH VerifyOnly active=3"
+    }
+  },
+  "other_jobs": {
+    "1431899": "R longq 05:28:17 (Case3 R10) untouched",
+    "1431900": "R longq 05:07:40 (Case2 R10) untouched",
+    "1431902": "R longq 00:24:25 (fresh Case2 PB) untouched"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_receiver_convergence_harvest_continuation",
+    "numerical_uncertainty": "PB convergence fix validated by saved-evidence tests and VerifyOnly; live receiver h-guard convergence at enlarge5 and continuation progression/severance remain unproven.",
+    "expected_numerical_result": "Case3 continuation from verified c4 completes receiver preparation at enlarge5 with cap18 and avoids PBS Exit1; progresses toward fracture/severance without disturbing R10 or fresh Case2 jobs.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Approve submitting exactly one Case3 PB-convergence continuation from verified c4 (cycle04_att07_h1); confirm other jobs untouched and no duplicates."
+  }
+}
