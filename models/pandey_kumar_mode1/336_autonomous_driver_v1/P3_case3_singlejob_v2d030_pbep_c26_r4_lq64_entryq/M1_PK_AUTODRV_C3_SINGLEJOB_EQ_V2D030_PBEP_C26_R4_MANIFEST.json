@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE3"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PBEP_C26_R4",
+  "campaign_id": "AUTODRV_V1_CASE3_V2D030_PBEP_C26_R4",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_pb_epoch_c26.json",
+  "config_u2_advance_mm": 0.0125,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_singlejob_v2d030_pbep_c26_r4_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PBEP_C26_R4_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "3b77565988b899887116d6d8bfbcc0530f97eafd60735459dc96e27780680b2a",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_pb_epoch_c26.json": "e219279c49f8a20b8b902a956426dd6791bca6c5762f830a4a3f0045b7d53504",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "56746c7951c6baf28ebf6d8420ba5abc73061b26b08da6bd2964a436e260aee6"
+  },
+  "files": {
+    "AUTODRV_C3_PBEP_C26_R4_BUNDLE.tar.gz": "0778324c3a77be3c9aff5c241342bbf760ab2563d8a5b6051ba973226e39b342",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PBEP_C26_R4.pbs": "36b284c8512bd13967fa592cbfe36b931d0dcc81857ddae1041108b9d052f982"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_PBEP_C26_R4",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq/submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PBEP_C26_R4.pbs\"",
+      "command_sha256": "832e88aebd06b8f43b7d17a0357db6968ee08ad2777689cd35c4c1703aec3880",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PBEP_C26_R4",
+      "input": "AUTODRV_C3_PBEP_C26_R4_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PBEP_C26_R4.pbs",
+      "purpose": "Autonomous Method C case3 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V2D030_PBEP_C26_R4",
+  "purpose": "Case3 PB convergence-epoch continuation from verified accepted c26 (cycle26_att03_h0_r9) after 1431899 deterministic iteration-cap stop; iteration-cap budget counts current resume_epoch only; convergence cap18 and primary-boundary retained; other jobs untouched.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PBEP_C26_R4",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

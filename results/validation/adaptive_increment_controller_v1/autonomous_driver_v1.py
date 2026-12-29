@@ -2089,9 +2089,12 @@ class AutonomousDriver:
             return None
 
     def _cycle_attempts_used(self) -> int:
+        epoch = int(getattr(self, "resume_epoch", 0) or 0)
         return sum(
             1 for r in self.history
-            if r.get("kind") == "CYCLE_ATTEMPT" and r.get("status") != INTERRUPTED_STATUS
+            if r.get("kind") == "CYCLE_ATTEMPT"
+            and r.get("status") != INTERRUPTED_STATUS
+            and int(r.get("resume_epoch") or 0) == epoch
         )
 
     def _run_cycle_attempt(self) -> str:
