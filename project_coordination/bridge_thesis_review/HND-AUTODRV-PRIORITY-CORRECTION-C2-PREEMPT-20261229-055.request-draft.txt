@@ -1,0 +1,181 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-PRIORITY-CORRECTION-C2-PREEMPT-20261229-055]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-PRIORITY-CORRECTION-C2-PREEMPT-20261229-055",
+  "task_id": "AUTODRV_PRIORITY_CORRECTION_C2_PREEMPT_20261229_055",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Priority correction executed: 1431992 inspected at verified c7, LP_C7_R4 package built/VerifyOnly PASS_BOTH, 1431992 stopped to free slot, queued current Case3 1431993 verified started R; fresh Case2 resubmitted exactly once as 1431996 Q; 1431994/1431995 untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "6dba04806119c69b038815cb1dd31168fb3365fe",
+  "model_used": "Command Code coordinator for checkpoint preservation/package build/registration/VerifyOnly/qdel/submission/receipt/PAD; free model stealth/glyph-cluster:free used guarded-SSH checkpoint/qstat inspection before preemption and queue verification.",
+  "priority_order": [
+    "1431993 current Case3 LPEP_C26_R5 FIRST",
+    "1431994 fresh Case3 LP_C4_R5 SECOND",
+    "1431995 current Case2 LP_C6_R11 THIRD",
+    "1431996 fresh Case2 LP_C7_R4 FOURTH queued"
+  ],
+  "inspection_1431992": {
+    "run_dir": "mode1_autodrv_c2_v2d030_fresh_r1_lq64_entryq",
+    "checkpoint_status": "RUNNING",
+    "accepted_cycles": 7,
+    "latest_accepted_attempt": "cycle07_att05_h1",
+    "latest_accepted_u2_mm": 0.0078651429,
+    "latest_accepted_rf2_kN": 0.32676534,
+    "latest_accepted_peak_rf2_kN": 0.52045853,
+    "current_cycle": 8,
+    "current_attempt": "cycle08_att01_h0_r2",
+    "resume_epoch": 2,
+    "coverage_local_patch_level": 0,
+    "saved_at_utc": "2026-12-29T17:13:51Z",
+    "evidence_dir": "results/validation/adaptive_increment_controller_v1/c2_lp_1431992_preemptive_stop_20261229/evidence"
+  },
+  "package_build_and_verify": {
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_lp_c7_r4.json",
+    "config_sha256": "0A8E94858C8320225B15C5E35F48DB9E25DA3F664F4A66CECDC89667BE0D7780",
+    "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v2d030_lp_c7_r4_lq64_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C7_R4_MANIFEST.json",
+    "manifest_sha256": "8811B9CF18EAF4960C759B0887947977C9782424F5EF036EFBE3CE92A91D0393",
+    "pbs_sha256": "EDDAE52C4EB7B5A620A216FA0E3418969E657316D5A42B99A60C33F663A1EF98",
+    "bundle_sha256": "D29E8B8FB3929948AD81A2F350FB737D7506D7AF59E18060B8BEBB13BA431B3C",
+    "resume_cycle": 7,
+    "resume_attempt": "cycle07_att05_h1",
+    "assertion": {
+      "pass": true,
+      "accepted_cycles": 7,
+      "checkpoint_status": "RUNNING",
+      "target_cycle": 7,
+      "snapshot_case": "case2",
+      "snapshot_cycle": 7,
+      "snapshot_attempt": "cycle07_att05_h1",
+      "history_u2": 0.00786514,
+      "history_rf2": 0.32676534
+    },
+    "verify_only": {
+      "first_attempt": "failed notification transport/lifecycle check transient; no submission/job change",
+      "second_attempt": "PASS_BOTH verify proof passed=True datachecks=PASS_BOTH active_jobs=4",
+      "proof_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v2d030_lp_c7_r4_lq64_entryq/PREFLIGHT_VERIFY_LP_R4_c2_1431992_R2_20261229.json",
+      "submit_proof_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v2d030_lp_c7_r4_lq64_entryq/PREFLIGHT_SUBMIT_LP_R4_c2_1431992_20261229.json",
+      "submit_preflight": "PASS_BOTH active_jobs=3"
+    },
+    "first_verify_note": "one transient notification transport/lifecycle failure with no submission/job change; immediate rerun passed PASS_BOTH"
+  },
+  "preemption_and_start_verification": {
+    "stopped_old_pbs": "1431992.mmaster02",
+    "stop_action": "qdel via guarded SSH after VerifyOnly PASS_BOTH; rc0",
+    "old_absent_after": true,
+    "current_case3_1431993_started": {
+      "new_state": "R longq elapsed 00:00:26",
+      "run_dir": "mode1_autodrv_c3_disc6l0_peakb_mediumq64_entryq",
+      "checkpoint_status": "RUNNING",
+      "accepted_cycles": 26,
+      "current_cycle": 27,
+      "in_progress_attempt": "cycle27_att01_h0_r11",
+      "resume_epoch": 11,
+      "coverage_local_patch_level": 0,
+      "donor_attempt": "cycle26_att03_h0_r9",
+      "started_saved_at_utc": "2026-12-29T17:48:58Z"
+    },
+    "resubmitted_fresh_c2": {
+      "new_pbs": "1431996.mmaster02",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LP_C7_R4",
+      "state_after": "Q longq (server running job limit)",
+      "resume_cycle": 7,
+      "resume_attempt": "cycle07_att05_h1",
+      "config_sha256": "0A8E94858C8320225B15C5E35F48DB9E25DA3F664F4A66CECDC89667BE0D7780",
+      "manifest_sha256": "8811B9CF18EAF4960C759B0887947977C9782424F5EF036EFBE3CE92A91D0393",
+      "pbs_sha256": "EDDAE52C4EB7B5A620A216FA0E3418969E657316D5A42B99A60C33F663A1EF98",
+      "bundle_sha256": "D29E8B8FB3929948AD81A2F350FB737D7506D7AF59E18060B8BEBB13BA431B3C",
+      "assertion": "PASS accepted_cycles=7 target7",
+      "datacheck": "PASS_BOTH VerifyOnly active4 and submit preflight active3"
+    },
+    "untouched": {
+      "1431994": "R longq 00:33:25, fresh Case3 LP_C4_R5; checkpoint accepted4 current5 cycle05_att01_h0_r3 resume_epoch3 unchanged",
+      "1431995": "R longq 00:30:42, current Case2 LP_C6_R11; checkpoint accepted6 current7 cycle07_att01_h0_r6 resume_epoch6 unchanged"
+    },
+    "queue_states_after_resubmit": {
+      "1431993": "R longq 00:00:26",
+      "1431994": "R longq 00:33:25",
+      "1431995": "R longq 00:30:42",
+      "1431996": "Q longq",
+      "1431992": "absent/stopped",
+      "1431990_etc_old": "1431900/1431925/1431927 remain absent"
+    }
+  },
+  "no_duplicates": true,
+  "once_only_accounting_preserved": true,
+  "harvest_reference": {
+    "1431902_json": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_HARVEST_20261229.json",
+    "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+    "last_accepted_cycle": 7,
+    "new_pbs_resubmission": "1431996.mmaster02",
+    "image_manifest": [
+      {
+        "kind": "accepted_mesh_only",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_mesh_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6dba04806119c69b038815cb1dd31168fb3365fe/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_mesh_only.png",
+        "source_revision": "6dba04806119c69b038815cb1dd31168fb3365fe",
+        "mesh_source_revision": "b3b9a65e9127c32fd55693de623a69643ed13cec",
+        "artifact_sha256": "4C3DCF697ABCD37A3E099E2DCE1C081F02A07541CDB93C38DA30D01AFA053523"
+      },
+      {
+        "kind": "accepted_damage_only",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_damage_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6dba04806119c69b038815cb1dd31168fb3365fe/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_damage_only.png",
+        "source_revision": "6dba04806119c69b038815cb1dd31168fb3365fe",
+        "mesh_source_revision": "b3b9a65e9127c32fd55693de623a69643ed13cec",
+        "artifact_sha256": "24416B91E335182D4F70606544F7FEC6DB79F67B0948EE3EFFFB0090CAC7AB9F"
+      },
+      {
+        "kind": "rejected_c8_att11_mesh_only",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_mesh_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6dba04806119c69b038815cb1dd31168fb3365fe/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_mesh_only.png",
+        "source_revision": "6dba04806119c69b038815cb1dd31168fb3365fe",
+        "mesh_source_revision": "b3b9a65e9127c32fd55693de623a69643ed13cec",
+        "artifact_sha256": "CAF72DEB2E9A88FD538456BB2A52DC03B95D358A70AB0EA3EF5BA79E79BB2924"
+      },
+      {
+        "kind": "rejected_c8_att11_damage_only",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_damage_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6dba04806119c69b038815cb1dd31168fb3365fe/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_damage_only.png",
+        "source_revision": "6dba04806119c69b038815cb1dd31168fb3365fe",
+        "mesh_source_revision": "b3b9a65e9127c32fd55693de623a69643ed13cec",
+        "artifact_sha256": "6749A0BCAFE39E9CC5B49748B2C6370C6C8840A784167F73FBD46FC0B605AA24"
+      },
+      {
+        "kind": "accepted_rejected_composite_2x2",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_ACCEPTED_REJECTED_COMPOSITE_2x2.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6dba04806119c69b038815cb1dd31168fb3365fe/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_ACCEPTED_REJECTED_COMPOSITE_2x2.png",
+        "source_revision": "6dba04806119c69b038815cb1dd31168fb3365fe",
+        "mesh_source_revision": "b3b9a65e9127c32fd55693de623a69643ed13cec",
+        "artifact_sha256": "0B07779456E0F37D627E042CC2D7C0163BEDC79BD64381313384B9F8BEF411A6"
+      },
+      {
+        "kind": "rf_u_overlay",
+        "case_id": "case2",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_RF_u_OVERLAY_20261229.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/6dba04806119c69b038815cb1dd31168fb3365fe/results/validation/adaptive_increment_controller_v1/c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_RF_u_OVERLAY_20261229.png",
+        "source_revision": "6dba04806119c69b038815cb1dd31168fb3365fe",
+        "mesh_source_revision": "b3b9a65e9127c32fd55693de623a69643ed13cec",
+        "artifact_sha256": "D32A5BF4D7691E9D14E7C4F23C37FD9D9E99ADC10C8D805031314B9B3D672055"
+      }
+    ]
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_local_patch_priority_correction_preemption_resubmission",
+    "numerical_uncertainty": "Priority-corrected queue execution and local-patch live progression remain unproven; current Case3 1431993 started but has not yet accepted new cycle; fresh Case2 1431996 queued.",
+    "expected_numerical_result": "Current Case3 1431993 runs first and progresses with LP framework; after it runs, 1431994/1431995 then queued 1431996 follow corrected priority without duplicates or disturbed jobs.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Acknowledge priority correction: 1431992 stopped only after verified LP_C7_R4 PASS_BOTH; 1431993 now R; 1431996 submitted exactly once Q; 1431994/1431995 untouched. Confirm monitor corrected priority (1431993,1431994,1431995,1431996) with free-model checks every 30 min and auto-harvest terminations. Report any correction/next operation."
+  }
+}
