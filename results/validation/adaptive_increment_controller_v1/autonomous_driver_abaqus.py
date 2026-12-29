@@ -1274,17 +1274,33 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
 
     def _secondary_outside_counts(comps: List[List[int]], dmap: Dict[int, float]) -> Dict[str, Any]:
         if not comps:
-            return {"total": 0, "primary": None, "secondary": 0, "secondary_outside_refined": 0}
+            return {"total": 0, "primary": None, "secondary": 0,
+                    "secondary_outside_refined": 0, "outside_components": []}
         peak_d = {i: max(float(dmap.get(n, 0.0)) for n in comp) for i, comp in enumerate(comps)}
         primary = max(range(len(comps)), key=lambda i: (peak_d[i], len(comps[i])))
         secondary = [comp for i, comp in enumerate(comps) if i != primary]
-        outside_cnt = sum(
-            1 for comp in secondary
-            if any((not node_refined.get(n, False)) and int(n) not in hole_exempt
-                   and int(n) not in boundary_exempt for n in comp)
-        )
+        outside_cnt = 0
+        details: List[Dict[str, Any]] = []
+        for comp in secondary:
+            out_nodes = [int(n) for n in comp
+                         if (not node_refined.get(n, False)) and int(n) not in hole_exempt
+                         and int(n) not in boundary_exempt]
+            if not out_nodes:
+                continue
+            outside_cnt += 1
+            xy_out = [mesh.nodes[n] for n in out_nodes if n in mesh.nodes]
+            if not xy_out:
+                continue
+            xs = [float(p[0]) for p in xy_out]; ys = [float(p[1]) for p in xy_out]
+            details.append({
+                "node_count": len(comp), "outside_node_count": len(out_nodes),
+                "centroid_xy_mm": [sum(xs) / len(xs), sum(ys) / len(ys)],
+                "bbox_mm": [min(xs), min(ys), max(xs), max(ys)],
+                "outside_node_xy_mm": [[float(x), float(y)] for x, y in xy_out[:64]],
+            })
         return {"total": len(comps), "primary": primary, "secondary": len(secondary),
-                "secondary_outside_refined": int(outside_cnt)}
+                "secondary_outside_refined": int(outside_cnt),
+                "outside_components": details}
 
     sec_solved = _secondary_outside_counts(comps_solved, d_node)
     sec_base = _secondary_outside_counts(comps_base, base_lb)
@@ -1316,6 +1332,9 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         coarse_eids = list(coarse_eids_all)
     tip_boundary_dist = None
     nearest_coarse_centroid = None
+    tip_nearest_coarse_eid = None
+    tip_nearest_coarse_centroid_xy = None
+    tip_nearest_coarse_bbox = None
     if tx is not None and ty is not None and coarse_eids:
         best_c = float("inf")
         best_e = None
@@ -1329,6 +1348,12 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         if best_e is not None:
             cx, cy = _elem_centroid(mesh, best_e)
             nearest_coarse_centroid = float(math.hypot(tx - cx, ty - cy))
+            conn = mesh.quads.get(best_e) or mesh.tris.get(best_e) or ()
+            pts = [mesh.nodes[n] for n in conn]
+            tip_nearest_coarse_eid = int(best_e)
+            tip_nearest_coarse_centroid_xy = [float(cx), float(cy)]
+            tip_nearest_coarse_bbox = [float(min(p[0] for p in pts)), float(min(p[1] for p in pts)),
+                                       float(max(p[0] for p in pts)), float(max(p[1] for p in pts))]
     ahead_l0 = float(guard.get("ahead_h_guard_l0", 4.0))
     ahead_total = 0
     ahead_coarse = []
@@ -1365,6 +1390,15 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         "damage_outside_refined_all_nodes": len(dmg_out_all),
         "damage_outside_refined_new_max_d": float(new_max_d),
         "damage_outside_refined_all_max_d": float(all_max_d),
+        "damage_outside_refined_new_node_ids": sorted(int(n) for n in dmg_out_new)[:256],
+        "damage_outside_refined_new_node_xy_mm": [
+            [float(mesh.nodes[int(n)][0]), float(mesh.nodes[int(n)][1])]
+            for n in sorted(int(x) for x in dmg_out_new)[:256] if int(n) in mesh.nodes
+        ],
+        "damage_outside_refined_all_node_xy_mm": [
+            [float(mesh.nodes[int(n)][0]), float(mesh.nodes[int(n)][1])]
+            for n in sorted(int(x) for x in dmg_out_all)[:256] if int(n) in mesh.nodes
+        ],
         "hole_clearance_mm": float(hole_clear),
         "damage_hole_clearance_excluded_nodes": len(hole_exempt),
         "damage_hole_clearance_excluded_max_d": float(max(hole_exempt.values())) if hole_exempt else 0.0,
@@ -1381,12 +1415,16 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         "secondary_hotspot_components_secondary": sec_solved["secondary"],
         "secondary_hotspot_outside_refined_count": sec_solved["secondary_outside_refined"],
         "secondary_hotspot_outside_refined_baseline_count": sec_base["secondary_outside_refined"],
+        "secondary_hotspot_outside_refined_components": sec_solved["outside_components"],
         "tip_ahead_h_guard_l0": ahead_l0,
         "tip_ahead_4l0_total_elems": int(ahead_total),
         "tip_ahead_4l0_coarse_elems": len(ahead_coarse),
         "tip_ahead_4l0_coarse_max_h_mm": float(ahead_coarse[0][0]) if ahead_coarse else 0.0,
         "tip_ahead_4l0_coarse_sample": [
             {"h_mm": h, "eid": eid, "cx": cx, "cy": cy} for h, eid, cx, cy in ahead_coarse[:5]
+        ],
+        "tip_ahead_4l0_coarse_all_sample": [
+            {"h_mm": h, "eid": eid, "cx": cx, "cy": cy} for h, eid, cx, cy in ahead_coarse[:256]
         ],
         "tip_ahead_4l0_hole_clearance_excluded_elems": len(ahead_hole_exempt),
         "tip_ahead_4l0_hole_clearance_excluded_max_h_mm": float(ahead_hole_exempt[0][0]) if ahead_hole_exempt else 0.0,
@@ -1397,6 +1435,9 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         "tip_to_coarse_refined_boundary_mm": tip_boundary_dist,
         "tip_to_coarse_refined_boundary_l0": (tip_boundary_dist / l0) if tip_boundary_dist is not None else None,
         "tip_to_nearest_coarse_elem_centroid_mm": nearest_coarse_centroid,
+        "tip_nearest_coarse_elem_eid": tip_nearest_coarse_eid,
+        "tip_nearest_coarse_elem_centroid_xy_mm": tip_nearest_coarse_centroid_xy,
+        "tip_nearest_coarse_elem_bbox_mm": tip_nearest_coarse_bbox,
     }
 
 
@@ -1623,10 +1664,24 @@ def u2_hold_not_below_accepted(u2_hold: float, accepted_donor_u2: float,
 
 
 def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
-                             cycle: int, coverage_enlarge_level: int = 0
+                             cycle: int, coverage_enlarge_level: int = 0,
+                             local_patch: Optional[Dict[str, Any]] = None
                              ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Conforming red-green receiver with path-ahead guard, ZZ proxy, and capped h<=l0/2 iterations."""
     cfg, coverage_enlarge_info = coverage_guard_enlarged_cfg(cfg, coverage_enlarge_level)
+    lp_centers: List[Tuple[float, float]] = []
+    lp_radius = 0.0
+    lp_enabled = False
+    lp_level = 0
+    if isinstance(local_patch, dict) and bool(local_patch.get("enabled", False)):
+        lr = local_patch.get("radius_mm")
+        if lr is not None and float(lr) > 0.0:
+            for xy in local_patch.get("centers_mm") or []:
+                if isinstance(xy, (list, tuple)) and len(xy) >= 2:
+                    lp_centers.append((float(xy[0]), float(xy[1])))
+            lp_radius = float(lr)
+            lp_level = int(local_patch.get("patch_level") or 1)
+            lp_enabled = bool(lp_centers and lp_radius > 0.0)
     rg = cfg["cycle"]["refinement"]["red_green"]
     geom = cfg["geometry"]
     sy = float(geom["slit_y"]); sa = float(geom["slit_a0"])
@@ -1767,6 +1822,20 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             return any(math.hypot(cx - bx, cy - by) <= radius for bx, by in band_centers)
         return True
 
+    def _in_local_patch_elem(mesh: aic.MeshModel, eid: int) -> bool:
+        if not lp_enabled:
+            return False
+        conn = mesh.quads.get(eid) or mesh.tris.get(eid) or ()
+        if not conn:
+            return False
+        pts = [mesh.nodes[int(n)] for n in conn if int(n) in mesh.nodes]
+        if not pts:
+            return False
+        for bx, by in lp_centers:
+            if _point_to_polygon_distance(bx, by, pts) <= lp_radius + 1e-12:
+                return True
+        return False
+
     def _slit_node_ids(nodes: Dict[int, Tuple[float, float]]) -> set:
         if not (sy >= 0.0 and sa > 0.0 and slit_t <= 0.0):
             return set()
@@ -1804,6 +1873,10 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
 
     allowed_max_level = int(rg.get("allowed_max_level", 1))
     max_ref_iter = int(rg.get("max_refinement_iterations", allowed_max_level))
+    if lp_enabled:
+        lp_bonus = 2 * max(1, lp_level)
+        allowed_max_level += lp_bonus
+        max_ref_iter += lp_bonus
     iteration_cap = max(1, min(allowed_max_level, max_ref_iter))
     required = int(h_guard_before.get("required_extra_levels", 0)) if h_enabled else 0
 
@@ -1829,9 +1902,10 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         if h_enabled:
             for eid in list(cur_mesh.quads) + list(cur_mesh.tris):
                 cx, cy = _elem_centroid(cur_mesh, eid)
-                if not _xy_ok(cx, cy, h_radius):
+                in_local = _in_local_patch_elem(cur_mesh, eid)
+                if not (_xy_ok(cx, cy, h_radius) or in_local):
                     continue
-                local_h_allowed = (h_allowed if _in_hguard_eval_band(cx, cy)
+                local_h_allowed = (h_allowed if (_in_hguard_eval_band(cx, cy) or in_local)
                                    else _h_allowed_for_point(cx, cy, h_allowed))
                 if element_char_size_mm(cur_mesh, eid) <= local_h_allowed + 1e-12:
                     continue
@@ -1967,9 +2041,10 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         post_seeds = set()
         for eid in list(post_mesh.quads) + list(post_mesh.tris):
             cx, cy = _elem_centroid(post_mesh, eid)
-            if not _xy_ok(cx, cy, h_radius):
+            in_local = _in_local_patch_elem(post_mesh, eid)
+            if not (_xy_ok(cx, cy, h_radius) or in_local):
                 continue
-            local_h_allowed = (h_allowed if _in_hguard_eval_band(cx, cy)
+            local_h_allowed = (h_allowed if (_in_hguard_eval_band(cx, cy) or in_local)
                                else _h_allowed_for_point(cx, cy, h_allowed))
             if element_char_size_mm(post_mesh, eid) <= local_h_allowed + 1e-12:
                 continue
@@ -2030,6 +2105,34 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     ref_out["green_q4_split_count"] = int(total_green_q4)
     ref_out["green_t3_split_count"] = int(total_green_t3)
     ref_out["max_level_reached"] = int(len(iterations))
+    local_patch_audit: Dict[str, Any] = {
+        "enabled": bool(lp_enabled), "patch_level": int(lp_level),
+        "centers_count": len(lp_centers), "radius_mm": float(lp_radius),
+        "h_allowed_mm": float(h_allowed), "covered_centers": 0,
+        "max_min_h_at_centers_mm": None, "refined_h_ok": False,
+    }
+    if lp_enabled:
+        max_min_h = 0.0; covered = 0
+        for bx, by in lp_centers:
+            best_h = None
+            for eid, conn in list(ref_mesh.quads.items()) + list(ref_mesh.tris.items()):
+                pts = [ref_mesh.nodes[int(n)] for n in conn if int(n) in ref_mesh.nodes]
+                if not pts:
+                    continue
+                if bx < min(p[0] for p in pts) - 1e-12 or bx > max(p[0] for p in pts) + 1e-12:
+                    continue
+                if by < min(p[1] for p in pts) - 1e-12 or by > max(p[1] for p in pts) + 1e-12:
+                    continue
+                if _point_to_polygon_distance(bx, by, pts) <= 1e-8:
+                    hval = element_char_size_mm(ref_mesh, eid)
+                    if best_h is None or hval < best_h:
+                        best_h = hval
+            if best_h is not None:
+                covered += 1; max_min_h = max(max_min_h, best_h)
+        local_patch_audit["covered_centers"] = int(covered)
+        local_patch_audit["max_min_h_at_centers_mm"] = float(max_min_h) if covered > 0 else None
+        local_patch_audit["refined_h_ok"] = bool(covered == len(lp_centers)
+                                                 and max_min_h <= h_allowed + 1e-12)
     if h_enabled and bool(rg.get("enforce_donor_h_le_l0_half", True)) and not h_guard_after["passed"]:
         raise RuntimeError(
             "DONOR_H_GUARD_UNSATISFIED: receiver band h_max="
@@ -2041,6 +2144,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         "strategy": "red_green_current",
         "cycle": int(cycle),
         "coverage_guard_enlargement": coverage_enlarge_info,
+        "local_patch": local_patch_audit,
         "multi_hotspot": {
             "enabled": bool(hotspot_info.get("enabled", False)),
             "damage_node_threshold": hotspot_info.get("damage_node_threshold"),
@@ -2674,7 +2778,8 @@ class AbaqusBackend:
         elif strategy == "red_green_current":
             ref_out, ref_info = build_red_green_receiver(
                 donor_st, cfg, cycle,
-                coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0))
+                coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0),
+                local_patch=request.get("coverage_local_patch"))
         else:
             raise ValueError(f"Unknown refinement strategy {strategy!r}")
 

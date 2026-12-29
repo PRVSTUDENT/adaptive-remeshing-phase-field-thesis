@@ -1,0 +1,273 @@
+{
+  "schema": "GUARD_REMEDY_INVARIANT_AUDIT_V1",
+  "date": "2026-12-29",
+  "scope": "all Case2/Case3 full_history.json files under results/validation/adaptive_increment_controller_v1 plus running 1431900/1431925/1431927 current evidence",
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH",
+  "history_files_scanned": 73,
+  "source_files": 67,
+  "aggregate": {
+    "case2": {
+      "files": 40,
+      "accepted": 403,
+      "rejected": 496,
+      "status_counts": {
+        "REJECTED_COVERAGE_GUARD": 459,
+        "INTERRUPTED": 5,
+        "REJECTED_NONCONVERGENCE": 22,
+        "REJECTED_GATE_BREACH": 10
+      },
+      "reason_counts": {
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED": 442,
+        "COVERAGE_COARSE_ELEMENT_AHEAD": 185,
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY": 199,
+        "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED": 61,
+        "INTERRUPTED_BEFORE_COMMIT_FOUND_AT_RESUME": 5,
+        "NON_CONVERGENCE_OR_INCOMPLETE_SOLVE:NONZERO_EXIT": 22,
+        "RF2_HOLD_JUMP": 10,
+        "DAMAGE_HEALING_COUNT": 1
+      },
+      "policy_counts": {
+        "enlarge_path_ahead_retry": 139,
+        "guard_half_advance": 320,
+        "n/a": 37
+      },
+      "stop_statuses": {
+        "STOPPED_COVERAGE_GUARD_LIMIT": 9,
+        "STOPPED_ITERATION_CAP": 2,
+        "STOPPED_PHYSICAL_SNAP_EVENT": 7,
+        "STOPPED_MAX_CYCLES": 1
+      },
+      "termination_reasons": {
+        "COVERAGE_GUARD_MAX_HALVINGS_#_PRESERVE_FOR_REVIEW": 6,
+        "ITERATION_CAP_REACHED_DETERMINISTIC_STOP": 2,
+        "RF#_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK": 6,
+        "COARSE_DONOR_SOLVE_FAILED:SOLVER:NONZERO_EXIT": 1,
+        "GATE_BREACH_AFTER_#_ATTEMPTS_MAX_HALVINGS_#_PRESERVE_FOR_REVIEW": 7,
+        "ACCEPTED_CYCLES_REACHED_MAX_CYCLES": 1,
+        "COVERAGE_GUARD_MAX_ENLARGEMENTS_#_PRESERVE_FOR_REVIEW": 3
+      },
+      "aliases": []
+    },
+    "case3": {
+      "files": 33,
+      "accepted": 428,
+      "rejected": 864,
+      "status_counts": {
+        "REJECTED_COVERAGE_GUARD": 816,
+        "REJECTED_GATE_BREACH": 48
+      },
+      "reason_counts": {
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED": 721,
+        "COVERAGE_COARSE_ELEMENT_AHEAD": 586,
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY": 456,
+        "RF2_HOLD_JUMP": 38,
+        "PATH_TIP_JUMP": 10,
+        "DAMAGE_HEALING_COUNT": 5,
+        "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED": 3
+      },
+      "policy_counts": {
+        "n/a": 176,
+        "guard_half_advance": 356,
+        "enlarge_path_ahead_retry": 332
+      },
+      "stop_statuses": {
+        "STOPPED_PHYSICAL_SNAP_EVENT": 6,
+        "STOPPED_MAX_CYCLES": 1,
+        "STOPPED_COVERAGE_GUARD_LIMIT": 5,
+        "STOPPED_ITERATION_CAP": 1
+      },
+      "termination_reasons": {
+        "STEP#_HOLD_GATE_BREACH_INVARIANT_UNDER_MONOTONIC_HALF_ADVANCE": 3,
+        "GATE_BREACH_AFTER_#_ATTEMPTS_MAX_HALVINGS_#_PRESERVE_FOR_REVIEW": 3,
+        "ACCEPTED_CYCLES_REACHED_MAX_CYCLES": 1,
+        "RF#_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK": 1,
+        "COVERAGE_GUARD_MAX_HALVINGS_#_PRESERVE_FOR_REVIEW": 5,
+        "COARSE_DONOR_SOLVE_FAILED:SOLVER:NONZERO_EXIT": 1,
+        "ITERATION_CAP_REACHED_DETERMINISTIC_STOP": 1
+      },
+      "aliases": []
+    }
+  },
+  "running_jobs_same_defect_assessment": [
+    {
+      "job": "1431900 Case2 R10",
+      "evidence_dir": "local_patch_migration_verify_20261229/c2_r10_1431900",
+      "accepted_cycles": 6,
+      "current_cycle": 7,
+      "current_attempt": 10,
+      "halving_level": 2,
+      "coverage_enlarge_level": 7,
+      "accepted_attempt": "cycle06_att05_h1_r3",
+      "config_has_local_patch": false,
+      "history_rejected": 15,
+      "spatial_coverage_rejections": 14,
+      "spatial_rejections_halved_only": 2,
+      "contains_same_defect": true
+    },
+    {
+      "job": "1431925 Case3 PBC",
+      "evidence_dir": "local_patch_migration_verify_20261229/c3_pbc_1431925",
+      "accepted_cycles": 4,
+      "current_cycle": 5,
+      "current_attempt": 5,
+      "halving_level": 0,
+      "coverage_enlarge_level": 4,
+      "accepted_attempt": "cycle04_att07_h1",
+      "config_has_local_patch": false,
+      "history_rejected": 16,
+      "spatial_coverage_rejections": 15,
+      "spatial_rejections_halved_only": 0,
+      "contains_same_defect": true
+    },
+    {
+      "job": "1431927 Case3 PBEP",
+      "evidence_dir": "local_patch_migration_verify_20261229/c3_pbep_1431927",
+      "accepted_cycles": 26,
+      "current_cycle": 27,
+      "current_attempt": 1,
+      "halving_level": 0,
+      "coverage_enlarge_level": 0,
+      "accepted_attempt": "cycle26_att03_h0_r9",
+      "config_has_local_patch": false,
+      "history_rejected": 71,
+      "spatial_coverage_rejections": 70,
+      "spatial_rejections_halved_only": 38,
+      "contains_same_defect": true
+    }
+  ],
+  "remedy_enumeration": {
+    "COVERAGE_DAMAGE_OUTSIDE_REFINED": {
+      "class": "damage nodes outside refined region",
+      "remedy": "local_patch_retry around exact offending node coordinates (from solved rejected-attempt mesh); receiver refines containing/neighboring donor elements to h<=l0/2",
+      "can_fix": "hypothesis: workspace test_01 actual saved 1431902 att11 failure builds receiver and proves donor-local elements refined at exact coordinates; property test_01/test06; policy never guard_half_advance while local patch enabled",
+      "proof_tests": [
+        "test_guard_remedy_local_patch_invariants_v1.py::test_01_spatial_damage_never_halving_only_and_local_patch_changes_mesh",
+        "test_guard_remedy_local_patch_invariants_v1.py::test_06_hole_and_boundary_clearance_classification_identical",
+        "test_guard_remedy_local_patch_invariants_v1.py::test_07_local_patch_cap_stops_not_halves_for_spatial_violation"
+      ]
+    },
+    "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED": {
+      "class": "secondary hotspot outside refined region",
+      "remedy": "local_patch_retry from secondary component centroid/outside-node coordinates; same receiver local domain mechanism",
+      "can_fix": "hypothesis: test_02 spec+policy proves exact secondary centers produced and non-halving selected; receiver consumes same generic local_patch spec",
+      "proof_tests": [
+        "test_guard_remedy_local_patch_invariants_v1.py::test_02_secondary_hotspot_policy_and_patch_centers"
+      ]
+    },
+    "COVERAGE_SECONDARY_HOTSPOT": {
+      "class": "secondary hotspot component present",
+      "remedy": "local_patch_retry via secondary outside component coordinates; if no coords, fail-closed stop preserve-for-review",
+      "can_fix": "hypothesis: same secondary-component local patch branch; downstream receiver local refinement; test_02",
+      "proof_tests": [
+        "test_guard_remedy_local_patch_invariants_v1.py::test_02_secondary_hotspot_policy_and_patch_centers"
+      ]
+    },
+    "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY": {
+      "class": "tip within 2*l0 coarse refined boundary",
+      "remedy": "local_patch_retry with directional path-ahead centers from tip toward nearest coarse element centroid (plus l0 steps along direction)",
+      "can_fix": "hypothesis: test_03 proves tip+nearby forward centers; receiver refines elements within 4*l0 of centers; test_01 actual receiver local refinement; test_07 cap stop not halve",
+      "proof_tests": [
+        "test_guard_remedy_local_patch_invariants_v1.py::test_03_tip_within_2l0_policy_and_directional_centers",
+        "test_guard_remedy_local_patch_invariants_v1.py::test_01_spatial_damage_never_halving_only_and_local_patch_changes_mesh"
+      ]
+    },
+    "COVERAGE_COARSE_ELEMENT_AHEAD": {
+      "class": "coarse elements ahead within 4*l0",
+      "remedy": "local_patch_retry centers at all coarse-ahead element centroids (and coarse-only fallback enlargement_path_ahead_retry after local patch cap)",
+      "can_fix": "hypothesis: test_04 proves centers+policy; existing large envelope tests still pass; local patch directly refines exact coarse elements",
+      "proof_tests": [
+        "test_guard_remedy_local_patch_invariants_v1.py::test_04_coarse_ahead_policy_local_or_enlarge_not_halve"
+      ]
+    },
+    "hole_boundary": {
+      "class": "hole/boundary clearance classification",
+      "remedy": "coverage metrics and local patch use same hole_clearance/boundary-low-d exclusion; local patch builder skips hole-clearance exempt centers and only uses guard-eligible offending coords",
+      "can_fix": "property test_06 proves exempt hole center skipped, guard-eligible center retained, boundary low-d excluded metrics pass",
+      "proof_tests": [
+        "test_guard_remedy_local_patch_invariants_v1.py::test_06_hole_and_boundary_clearance_classification_identical"
+      ]
+    },
+    "receiver_h": {
+      "class": "receiver h > l0/2 or h-guard exhaustion",
+      "remedy": "sufficient refinement passes (base+2*enlarge_level, +local patch bonus 2*patch_level) and nonfatal structured preprocessing failure; no silent PBS crash",
+      "can_fix": "existing saved 1431901 test proves cap>=18 at enlarge5 and SOLVER_FAILED/PREPROCESSING nonfatal; test_07 asserts cap18; existing suite 12/12 plus convergence 2/2 passed",
+      "proof_tests": [
+        "test_receiver_convergence_preprocessing_v1.py::test_01_case3_pb_enlarge5_receiver_iteration_headroom",
+        "test_receiver_convergence_preprocessing_v1.py::test_02_preprocessing_receiver_failure_is_nonfatal",
+        "test_guard_remedy_local_patch_invariants_v1.py::test_07_local_patch_cap_stops_not_halves_for_spatial_violation"
+      ]
+    },
+    "force_snap_healing": {
+      "class": "force hold jump / physical snap / healing",
+      "remedy": "force-hold/snap remains gate rollback halving or documented-snap path only; healing rejects fail-closed; local_patch never triggered for gate/healing reasons",
+      "can_fix": "property test_05 proves hold-jump-like reason selects guard_half_advance (not local patch), empty coverage metrics produce no patch, healing rejects; existing guard suite passed",
+      "proof_tests": [
+        "test_guard_remedy_local_patch_invariants_v1.py::test_05_force_hold_jump_Healing_and_caps_remain_fail_closed",
+        "test_consolidated_guard_receiver_v1.py"
+      ]
+    },
+    "caps_checkpoint": {
+      "class": "iteration/attempt caps and checkpoint/resume errors",
+      "remedy": "iteration-cap attempts counted only current resume_epoch; no inherited counting; checkpoint assertion hard fails on missing/mismatched checkpoint; no silent restart",
+      "can_fix": "existing epoch tests 2/2 passed; test_05 asserts missing checkpoint raises; remaining guard suite 12/12 passed",
+      "proof_tests": [
+        "test_iteration_cap_resume_epoch_v1.py::test_01_budget_is_per_resume_epoch_on_saved_r10_history",
+        "test_iteration_cap_resume_epoch_v1.py::test_02_epoch_zero_counts_current_fresh_attempts",
+        "test_guard_remedy_local_patch_invariants_v1.py::test_05_force_hold_jump_Healing_and_caps_remain_fail_closed"
+      ]
+    },
+    "solver_preproc": {
+      "class": "preprocessing/solver exceptions",
+      "remedy": "structured SOLVER_FAILED/PREPROCESSING returned as rejected attempt; driver continues/terminates controllably, no unhandled PBS Exit1",
+      "can_fix": "existing convergence test_02 passes; test_01 actual receiver build succeeds after local patch",
+      "proof_tests": [
+        "test_receiver_convergence_preprocessing_v1.py::test_02_preprocessing_receiver_failure_is_nonfatal"
+      ]
+    },
+    "path_tip": {
+      "class": "path-ahead tip jump/regression false positives",
+      "remedy": "primary continuous component tip with 36*l0 ahead/24*l0 jump envelope; secondary components recorded separately",
+      "can_fix": "existing primary-boundary saved test 2/2 passed",
+      "proof_tests": [
+        "test_v2_primary_component_boundary_v1.py::test_01_case3_c26_secondary_component_not_tip_jump",
+        "test_v2_primary_component_boundary_v1.py::test_02_case2_att8_primary_component_and_boundary_envelope"
+      ]
+    },
+    "missing_metrics": {
+      "class": "coverage metrics missing/incomplete",
+      "remedy": "fail-closed: local patch not fabricated; stop/preserve for review if spatial reason lacks exact coordinates",
+      "can_fix": "test_05 returns None patch for empty spatial metrics; local patch unavailable branch stops preserve-for-review",
+      "proof_tests": [
+        "test_guard_remedy_local_patch_invariants_v1.py::test_05_force_hold_jump_Healing_and_caps_remain_fail_closed"
+      ]
+    }
+  },
+  "code_audit": {
+    "files": [
+      "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py",
+      "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py"
+    ],
+    "driver_functions": [
+      "coverage_rollback_policy_for_reasons",
+      "build_coverage_local_patch_spec",
+      "merge_coverage_local_patch_specs",
+      "evaluate_coverage_guard"
+    ],
+    "backend_functions": [
+      "compute_coverage_guard_metrics",
+      "build_red_green_receiver",
+      "coverage_guard_enlarged_cfg"
+    ],
+    "local_patch_state": [
+      "coverage_local_patch_level",
+      "coverage_local_patch"
+    ],
+    "halving_guard_invariant": "spatial coverage rejection selects local_patch_retry while coverage_local_patch_level < max_local_patches; after cap selects coverage_guard_stop_unresolved preserve-for-review; never guard_half_advance for spatial reasons when local_patch enabled",
+    "receiver_action_invariant": "local_patch centers are exact guard-offending coordinates; receiver marks elements whose polygon is within radius_mm=4*l0 of centers, refines them red-green to h<=l0/2, and audits max_min_h_at_centers_mm<=h_allowed; test_01 proves actual mesh refinement and element-count change on saved 1431902 failure"
+  },
+  "test_summary": {
+    "new_property_and_saved_snapshot_tests": "7/7 (fail-before confirmed 5/5 pre-fix; tests 06-07 added after code fix and pass)",
+    "existing_guard_primary_convergence_epoch_tests": "12/12 passed after local patch (test_consolidated_guard_receiver_v1, test_v2_primary_component_boundary_v1, test_receiver_convergence_preprocessing_v1, test_iteration_cap_resume_epoch_v1)",
+    "note": "active acceptance suite unchanged"
+  }
+}

@@ -113,9 +113,12 @@ REJECTED_STATUSES = (REJECTED_GATE_BREACH, REJECTED_NONCONVERGENCE,
 INTERRUPTED_STATUS = "INTERRUPTED"
 COVERAGE_ROLLBACK_HALVE = "guard_half_advance"
 COVERAGE_ROLLBACK_ENLARGE = "enlarge_path_ahead_retry"
+COVERAGE_ROLLBACK_LOCAL_PATCH = "local_patch_retry"
+COVERAGE_ROLLBACK_STOP = "coverage_guard_stop_unresolved"
 COVERAGE_ROLLBACK_POLICIES = (COVERAGE_ROLLBACK_HALVE, COVERAGE_ROLLBACK_ENLARGE)
 COVERAGE_DAMAGE_REASON_PREFIXES = ("COVERAGE_DAMAGE_OUTSIDE_REFINED", "COVERAGE_SECONDARY_HOTSPOT")
 COVERAGE_AHEAD_REASON_PREFIXES = ("COVERAGE_COARSE_ELEMENT_AHEAD",)
+COVERAGE_TIP_REASON_PREFIXES = ("COVERAGE_TIP_WITHIN_",)
 # Cases whose real-mode geometry/BC deck parameterization is not yet implemented (fail-closed).
 REAL_BLOCKED_CASE_REASONS = {
     "case3": "CASE3_PINHOLE_BC_DECK_PARAMETERIZATION_PENDING",
@@ -939,22 +942,36 @@ def evaluate_path_ahead_guard(cfg: Dict[str, Any], metrics: Dict[str, Any],
 
 
 def coverage_rollback_policy_for_reasons(cfg: Dict[str, Any], reasons: Sequence[str], *,
-                                         coverage_enlarge_level: int = 0) -> str:
+                                         coverage_enlarge_level: int = 0,
+                                         coverage_local_patch_level: int = 0) -> str:
     """Choose the coverage-guard rollback.
 
-    Combined-rejection correction: whenever coarse elements remain within the
-    path-ahead guard distance, enlarge the damage-derived coverage first,
-    regardless of simultaneous outside-refined damage, while enlargement levels
-    remain. Only after enlargements are exhausted with outside-refined damage
-    persisting, or when no coarse-ahead reason exists, retain advance halving.
+    Spatial coverage violations (damage nodes outside refined, secondary hotspot
+    outside, tip-to-coarse boundary, coarse-ahead elements) are remedied by a local
+    geometric patch around the exact offending coordinates. Halving advance alone
+    cannot change spatial domain coverage and is never selected for those reasons
+    while the local-patch remedy is enabled. Force/hold/healing issues are handled
+    by the gate rollback separately.
     """
     guard = cfg.get("coverage_guard") or (cfg.get("cycle") or {}).get("coverage_guard") or {}
+    lp = guard.get("local_patch") or {}
     policy = str(guard.get("coarse_ahead_policy", COVERAGE_ROLLBACK_ENLARGE))
     if policy not in COVERAGE_ROLLBACK_POLICIES:
         policy = COVERAGE_ROLLBACK_HALVE
     rs = [str(r) for r in (reasons or [])]
     has_ahead = any(r.startswith(COVERAGE_AHEAD_REASON_PREFIXES) for r in rs)
     has_damage = any(r.startswith(COVERAGE_DAMAGE_REASON_PREFIXES) for r in rs)
+    has_tip = any(r.startswith(COVERAGE_TIP_REASON_PREFIXES) for r in rs)
+    spatial = has_ahead or has_damage or has_tip
+    if bool(lp.get("enabled", False)) and spatial:
+        max_patch = max(0, int(lp.get("max_local_patches", 4)))
+        if int(coverage_local_patch_level) < max_patch:
+            return COVERAGE_ROLLBACK_LOCAL_PATCH
+        if has_ahead and not (has_damage or has_tip):
+            max_enlarge = int(guard.get("max_coarse_ahead_enlargements", 3))
+            if policy == COVERAGE_ROLLBACK_ENLARGE and int(coverage_enlarge_level) < max_enlarge:
+                return COVERAGE_ROLLBACK_ENLARGE
+        return COVERAGE_ROLLBACK_STOP
     if policy == COVERAGE_ROLLBACK_ENLARGE and has_ahead:
         max_enlarge = int(guard.get("max_coarse_ahead_enlargements", 3))
         if int(coverage_enlarge_level) < max_enlarge:
@@ -963,6 +980,146 @@ def coverage_rollback_policy_for_reasons(cfg: Dict[str, Any], reasons: Sequence[
             return COVERAGE_ROLLBACK_HALVE
         return COVERAGE_ROLLBACK_ENLARGE
     return COVERAGE_ROLLBACK_HALVE
+
+
+def build_coverage_local_patch_spec(cfg: Dict[str, Any], raw: Dict[str, Any],
+                                    *, patch_level: int = 1) -> Optional[Dict[str, Any]]:
+    """Build a bounded local refinement patch around exact guard-offending coordinates."""
+    if not isinstance(raw, dict):
+        return None
+    guard = cfg.get("coverage_guard") or (cfg.get("cycle") or {}).get("coverage_guard") or {}
+    lp = guard.get("local_patch") or {}
+    if not bool(lp.get("enabled", False)):
+        return None
+    l0 = _clean_float(cfg.get("l0_mm")) or 0.0
+    if l0 <= 0.0:
+        return None
+    radius_l0 = _clean_float(lp.get("radius_l0_mult"))
+    if radius_l0 is None or radius_l0 <= 0.0:
+        radius_l0 = 4.0
+    radius_mm = float(radius_l0) * l0
+    geom = cfg.get("geometry") or {}
+    pb = tuple(float(x) for x in (geom.get("plate_bounds") or [0.0, 1.0, 0.0, 1.0]))
+    rg = ((cfg.get("cycle") or {}).get("refinement") or {}).get("red_green") or {}
+    corr = rg.get("corridor") if isinstance(rg.get("corridor"), dict) else {}
+    hole_clear = float(corr.get("hole_clearance_mm", guard.get("hole_clearance_mm", 0.0)))
+    hole_pockets: List[Tuple[float, float, float]] = []
+    for v in geom.get("voids") or []:
+        hole_pockets.append((float(v["x"]), float(v["y"]), float(v["r"])))
+    if not hole_pockets and geom.get("hole_center") is not None:
+        hole_pockets.append((float(geom["hole_center"][0]), float(geom["hole_center"][1]),
+                             float(geom["hole_radius"])))
+    centers: List[List[float]] = []
+    seen = set()
+    sources: Dict[str, int] = {}
+    skipped_exempt = 0
+
+    def add_center(x: Any, y: Any, source: str) -> None:
+        nonlocal skipped_exempt
+        cx = _clean_float(x); cy = _clean_float(y)
+        if cx is None or cy is None:
+            return
+        if not (math.isfinite(cx) and math.isfinite(cy)):
+            return
+        if (cx < pb[0] - 1e-8 or cx > pb[1] + 1e-8 or cy < pb[2] - 1e-8 or cy > pb[3] + 1e-8):
+            return
+        if hole_clear > 0.0 and hole_pockets and any(
+                math.hypot(cx - hx, cy - hy) - hr < hole_clear - 1e-12 for hx, hy, hr in hole_pockets):
+            skipped_exempt += 1
+            return
+        key = (round(cx, 8), round(cy, 8))
+        if key in seen:
+            return
+        seen.add(key); centers.append([float(cx), float(cy)])
+        sources[source] = int(sources.get(source, 0)) + 1
+
+    for xy in raw.get("damage_outside_refined_new_node_xy_mm") or []:
+        if isinstance(xy, (list, tuple)) and len(xy) >= 2:
+            add_center(xy[0], xy[1], "damage_outside_refined")
+    sec_out = int(raw.get("secondary_hotspot_outside_refined_count") or 0)
+    sec_base = int(raw.get("secondary_hotspot_outside_refined_baseline_count") or 0)
+    if sec_out > max(0, sec_base):
+        for comp in raw.get("secondary_hotspot_outside_refined_components") or []:
+            cen = comp.get("centroid_xy_mm") or []
+            if len(cen) >= 2:
+                add_center(cen[0], cen[1], "secondary_hotspot_outside")
+            for xy in comp.get("outside_node_xy_mm") or []:
+                if isinstance(xy, (list, tuple)) and len(xy) >= 2:
+                    add_center(xy[0], xy[1], "secondary_hotspot_outside")
+    tip = raw.get("tip_xy_mm") or []
+    dist = _clean_float(raw.get("tip_to_coarse_refined_boundary_mm"))
+    margin = float(guard.get("tip_margin_l0", 2.0)) * l0
+    if len(tip) >= 2 and dist is not None and dist <= margin + 1e-12:
+        tx = _clean_float(tip[0]); ty = _clean_float(tip[1])
+        if tx is not None and ty is not None:
+            add_center(tx, ty, "tip_within_2l0_coarse_boundary")
+            near = raw.get("tip_nearest_coarse_elem_centroid_xy_mm") or []
+            if len(near) >= 2:
+                nx = _clean_float(near[0]); ny = _clean_float(near[1])
+                if nx is not None and ny is not None:
+                    add_center(nx, ny, "tip_within_2l0_coarse_boundary")
+                    vx, vy = nx - tx, ny - ty
+                    vn = math.hypot(vx, vy)
+                    if vn > 1e-12:
+                        ux, uy = vx / vn, vy / vn
+                        for k in range(1, 5):
+                            add_center(tx + ux * k * l0, ty + uy * k * l0, "tip_directional_ahead")
+            elif tx is not None and ty is not None:
+                add_center(tx + l0, ty, "tip_directional_ahead")
+    if int(raw.get("tip_ahead_4l0_coarse_elems") or 0) > 0:
+        samples = (raw.get("tip_ahead_4l0_coarse_all_sample")
+                   or raw.get("tip_ahead_4l0_coarse_sample") or [])
+        for s in samples:
+            add_center(s.get("cx"), s.get("cy"), "coarse_ahead_element")
+    if not centers:
+        return None
+    return {
+        "enabled": True, "policy": COVERAGE_ROLLBACK_LOCAL_PATCH,
+        "patch_level": int(patch_level), "radius_mm": radius_mm,
+        "radius_l0_mult": float(radius_l0), "centers_mm": centers[:64],
+        "sources": sources, "skipped_hole_clearance_exempt_centers": int(skipped_exempt),
+        "metadata": {
+            "damage_outside_new_nodes": int(raw.get("damage_outside_refined_new_nodes") or 0),
+            "secondary_hotspot_outside_count": int(sec_out),
+            "tip_to_coarse_boundary_mm": dist,
+            "coarse_ahead_elems": int(raw.get("tip_ahead_4l0_coarse_elems") or 0),
+        },
+    }
+
+
+def merge_coverage_local_patch_specs(old_spec: Optional[Dict[str, Any]],
+                                     new_spec: Optional[Dict[str, Any]],
+                                     *, patch_level: int = 1) -> Optional[Dict[str, Any]]:
+    """Union exact local-patch centers across consecutive spatial rejections."""
+    specs = [s for s in (old_spec, new_spec) if isinstance(s, dict)]
+    if not specs:
+        return None
+    l0_radius = max((_clean_float(s.get("radius_mm")) or 0.0) for s in specs)
+    centers: List[List[float]] = []; seen = set(); sources: Dict[str, int] = {}
+    skipped = 0
+    for s in specs:
+        skipped += int(s.get("skipped_hole_clearance_exempt_centers") or 0)
+        for k, v in (s.get("sources") or {}).items():
+            sources[str(k)] = int(sources.get(str(k), 0)) + int(v or 0)
+        for xy in s.get("centers_mm") or []:
+            if not isinstance(xy, (list, tuple)) or len(xy) < 2:
+                continue
+            cx = _clean_float(xy[0]); cy = _clean_float(xy[1])
+            if cx is None or cy is None:
+                continue
+            key = (round(cx, 8), round(cy, 8))
+            if key in seen:
+                continue
+            seen.add(key); centers.append([cx, cy])
+    latest = specs[-1]
+    return {
+        "enabled": True, "policy": COVERAGE_ROLLBACK_LOCAL_PATCH,
+        "patch_level": int(patch_level), "radius_mm": l0_radius,
+        "radius_l0_mult": max((_clean_float(s.get("radius_l0_mult")) or 0.0) for s in specs),
+        "centers_mm": centers[:128], "sources": sources,
+        "skipped_hole_clearance_exempt_centers": int(skipped),
+        "metadata": latest.get("metadata") or {},
+    }
 
 
 def evaluate_coverage_guard(cfg: Dict[str, Any], metrics: Dict[str, Any]) -> Dict[str, Any]:
@@ -1374,6 +1531,8 @@ class AutonomousDriver:
         self.attempt_index = 1
         self.halving_level = 0
         self.coverage_enlarge_level = 0
+        self.coverage_local_patch_level = 0
+        self.coverage_local_patch = None
         self.current_advance_mm = float(cfg["cycle"]["u2_advance_mm"])
         self.late_stage_active = False
         self.tail_extension_active = False
@@ -1440,6 +1599,8 @@ class AutonomousDriver:
             "attempt_index": self.attempt_index,
             "halving_level": self.halving_level,
             "coverage_enlarge_level": int(self.coverage_enlarge_level),
+            "coverage_local_patch_level": int(self.coverage_local_patch_level),
+            "coverage_local_patch": self.coverage_local_patch,
             "current_advance_mm": self.current_advance_mm,
             "late_stage_active": bool(self.late_stage_active),
             "tail_extension_active": bool(self.tail_extension_active),
@@ -1486,6 +1647,8 @@ class AutonomousDriver:
         self.attempt_index = int(cp["attempt_index"])
         self.halving_level = int(cp["halving_level"])
         self.coverage_enlarge_level = int(cp.get("coverage_enlarge_level", 0))
+        self.coverage_local_patch_level = int(cp.get("coverage_local_patch_level", 0))
+        self.coverage_local_patch = cp.get("coverage_local_patch")
         self.current_advance_mm = float(cp["current_advance_mm"])
         self.late_stage_active = bool(cp.get("late_stage_active", False))
         self.tail_extension_active = bool(cp.get("tail_extension_active", False))
@@ -1559,6 +1722,8 @@ class AutonomousDriver:
         self.attempt_index = 1
         self.halving_level = new_hl
         self.coverage_enlarge_level = 0
+        self.coverage_local_patch_level = 0
+        self.coverage_local_patch = None
         self.current_advance_mm = new_adv
         self.late_stage_active = bool(late_active)
         self.tail_extension_active = bool(tail_active)
@@ -1897,6 +2062,7 @@ class AutonomousDriver:
             "kind": kind, "cycle": cycle, "attempt_index": attempt_index, "attempt_id": attempt_id,
             "halving_level": halving_level,
             "coverage_enlarge_level": int(request.get("coverage_enlarge_level") or 0),
+            "coverage_local_patch_level": int(request.get("coverage_local_patch_level") or 0),
             "coverage_rollback_policy": None,
             "label": metrics.get("label") or state.get("label") or attempt_id,
             "accepted": accepted, "status": status,
@@ -2120,6 +2286,8 @@ class AutonomousDriver:
         request = {
             "cycle": c, "attempt_index": a, "halving_level": h,
             "coverage_enlarge_level": int(self.coverage_enlarge_level),
+            "coverage_local_patch_level": int(self.coverage_local_patch_level),
+            "coverage_local_patch": self.coverage_local_patch,
             "advance_mm": adv, "target_u2_mm": target,
             "attempt_id": attempt_id,
             "donor_state": dict(self.donor),
@@ -2156,6 +2324,8 @@ class AutonomousDriver:
             "attempt_id": attempt_id, "kind": "CYCLE_ATTEMPT",
             "cycle": c, "attempt_index": a, "halving_level": h,
             "coverage_enlarge_level": int(self.coverage_enlarge_level),
+            "coverage_local_patch_level": int(self.coverage_local_patch_level),
+            "coverage_local_patch": self.coverage_local_patch,
             "advance_mm": adv, "target_u2_mm": target,
             "donor_attempt_id": self.donor.get("attempt_id"),
             "retry_of_attempt_id": request["retry_of_attempt_id"],
@@ -2313,6 +2483,8 @@ class AutonomousDriver:
                 self.donor["tip_max_x_mm"] = float(pguard["attempt_primary_tip_x_mm"])
             self.accepted_cycles += 1
             self.coverage_enlarge_level = 0
+            self.coverage_local_patch_level = 0
+            self.coverage_local_patch = None
             self._append_history(row)
             self._save_checkpoint()
             self.logger.event(
@@ -2400,6 +2572,8 @@ class AutonomousDriver:
             self.attempt_index = 1
             self.halving_level = 0
             self.coverage_enlarge_level = 0
+            self.coverage_local_patch_level = 0
+            self.coverage_local_patch = None
             late_cfg = (self.cfg.get("cycle") or {}).get("late_stage") or {}
             late_active = False
             if late_cfg.get("enabled", False) and self.peak_rf2_kN > 0:
@@ -2448,7 +2622,8 @@ class AutonomousDriver:
         self._set_peak_fields(row, accepted=False)
         if decision["status"] == REJECTED_COVERAGE_GUARD:
             row["coverage_rollback_policy"] = coverage_rollback_policy_for_reasons(
-                self.cfg, decision["reasons"], coverage_enlarge_level=int(self.coverage_enlarge_level))
+                self.cfg, decision["reasons"], coverage_enlarge_level=int(self.coverage_enlarge_level),
+                coverage_local_patch_level=int(self.coverage_local_patch_level))
         self._append_history(row)
         self.rejected_streak_in_cycle += 1
         self.logger.event(
@@ -2460,9 +2635,57 @@ class AutonomousDriver:
                           status=decision["status"], reasons=decision["reasons"])
         if decision["status"] == REJECTED_COVERAGE_GUARD:
             cg_cfg = self.cfg.get("coverage_guard") or (self.cfg.get("cycle") or {}).get("coverage_guard") or {}
+            lp_cfg = cg_cfg.get("local_patch") or {}
             max_cov = int(cg_cfg.get("max_coverage_halvings", 8))
             policy = coverage_rollback_policy_for_reasons(
-                self.cfg, decision["reasons"], coverage_enlarge_level=int(self.coverage_enlarge_level))
+                self.cfg, decision["reasons"], coverage_enlarge_level=int(self.coverage_enlarge_level),
+                coverage_local_patch_level=int(self.coverage_local_patch_level))
+            if policy == COVERAGE_ROLLBACK_LOCAL_PATCH:
+                prior_patch = int(self.coverage_local_patch_level)
+                new_patch = prior_patch + 1
+                raw = cguard.get("metrics") or {}
+                spec = build_coverage_local_patch_spec(self.cfg, raw, patch_level=new_patch)
+                if spec is None:
+                    self.status = STATUS_STOPPED_COVERAGE_GUARD_LIMIT
+                    self.termination_reason = "COVERAGE_GUARD_LOCAL_PATCH_UNAVAILABLE_PRESERVE_FOR_REVIEW"
+                    self.phase = "terminal"
+                    self._save_checkpoint()
+                    self.logger.event(
+                        "stop_coverage_guard_local_patch_unavailable", attempt_id=attempt_id, cycle=c,
+                        reasons=decision["reasons"], coverage_guard=raw, local_patch_level=prior_patch,
+                    )
+                    return "stopped"
+                merged = merge_coverage_local_patch_specs(
+                    self.coverage_local_patch if prior_patch > 0 else None, spec, patch_level=new_patch)
+                self.coverage_local_patch = merged
+                self.coverage_local_patch_level = new_patch
+                self.attempt_index = a + 1
+                self._save_checkpoint()
+                max_patch = max(0, int(lp_cfg.get("max_local_patches", 4)))
+                self.logger.event(
+                    "coverage_guard_local_patch_retry", attempt_id=attempt_id, cycle=c,
+                    reasons=decision["reasons"], coverage_guard=raw,
+                    coverage_guard_passed=False, rollback_policy=COVERAGE_ROLLBACK_LOCAL_PATCH,
+                    previous_local_patch_level=prior_patch, new_local_patch_level=new_patch,
+                    max_local_patches=max_patch, local_patch=merged,
+                    advance_mm_unchanged=adv, halving_level=self.halving_level,
+                    donor_attempt_id=self.donor.get("attempt_id"),
+                    new_target_u2_mm=float(self.donor["u2_mm"]) + adv,
+                )
+                return "rejected"
+            if policy == COVERAGE_ROLLBACK_STOP:
+                max_patch = max(0, int(lp_cfg.get("max_local_patches", 4)))
+                self.status = STATUS_STOPPED_COVERAGE_GUARD_LIMIT
+                self.termination_reason = f"COVERAGE_GUARD_MAX_LOCAL_PATCHES_{max_patch}_PRESERVE_FOR_REVIEW"
+                self.phase = "terminal"
+                self._save_checkpoint()
+                self.logger.event(
+                    "stop_coverage_guard_local_patch_limit", attempt_id=attempt_id, cycle=c,
+                    reasons=decision["reasons"], coverage_guard=cguard.get("metrics"),
+                    local_patch_level=int(self.coverage_local_patch_level),
+                    max_local_patches=max_patch,
+                )
+                return "stopped"
             if policy == COVERAGE_ROLLBACK_ENLARGE:
                 max_enlarge = int(cg_cfg.get("max_coarse_ahead_enlargements", 3))
                 prior_enlarge = int(self.coverage_enlarge_level)
@@ -2730,6 +2953,8 @@ class AutonomousDriver:
                 self.attempt_index = next_att
                 self.halving_level = 1 if early_active else 0
                 self.coverage_enlarge_level = 0
+                self.coverage_local_patch_level = 0
+                self.coverage_local_patch = None
                 self.current_advance_mm = new_adv
                 self.late_stage_active = bool(late_active)
                 self.rejected_streak_in_cycle = sum(
@@ -2786,6 +3011,8 @@ class AutonomousDriver:
                     self.halving_level = int(self.halving_level) + 1
                     self.attempt_index = int(self.attempt_index) + 1
                     self.coverage_enlarge_level = 0
+                    self.coverage_local_patch_level = 0
+                    self.coverage_local_patch = None
                     self.current_advance_mm = new_adv
                     self.status = STATUS_RUNNING
                     self.phase = "cycle_loop"

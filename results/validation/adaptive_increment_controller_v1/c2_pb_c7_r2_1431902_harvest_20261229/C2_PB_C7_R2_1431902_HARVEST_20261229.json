@@ -1,0 +1,305 @@
+{
+  "schema": "C2_PB_C7_R2_1431902_HARVEST_V1",
+  "date": "2026-12-29",
+  "case_id": "case2",
+  "job": {
+    "pbs_id": "1431902.mmaster02",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_PB_C7_R2",
+    "queue": "longq",
+    "state": "F",
+    "exit_status": 0,
+    "elapsed": "06:39:51",
+    "cput": "06:32:41",
+    "mem_kb": 26790280,
+    "exec_host": "mnode005/0",
+    "started": "Tue Dec 29 10:42:29 2026",
+    "obittime": "Tue Dec 29 17:22:28 2026",
+    "terminal_type": "terminated before walltime; coverage guard limit preserve-for-review, not PBS failure"
+  },
+  "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+  "termination_reason": "COVERAGE_GUARD_MAX_HALVINGS_10_PRESERVE_FOR_REVIEW",
+  "severed": false,
+  "last_accepted_cycle": 7,
+  "last_accepted_attempt": "cycle07_att05_h1",
+  "terminal_cycle": 8,
+  "terminal_attempt": 11,
+  "terminal_halving_level": 10,
+  "terminal_coverage_enlarge_level": 0,
+  "peak": {
+    "solver_increment_rf2_kN": 0.56254559,
+    "solver_u2_mm": 0.0053924427,
+    "retained_peak_rf2_kN": 0.52045853
+  },
+  "final_accepted": {
+    "u2_mm": 0.0078651429,
+    "rf2_kN": 0.32676534,
+    "pct_retained_peak": 62.78412614353733,
+    "pct_solver_peak": 58.08690812063784,
+    "severance_threshold_kN": 0.0260229265,
+    "severed": false,
+    "snapshots": {
+      "mesh_only": "c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_mesh_only.png",
+      "damage_only": "c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_accepted_c7_damage_only.png"
+    }
+  },
+  "crack_state_accepted": {
+    "n_nodes": 20029,
+    "n_elems": 25985,
+    "d_ge_0p5_elems": 982,
+    "components_d_ge_0p5": 3,
+    "largest_components": [
+      {
+        "size": 437,
+        "x_max": 0.610564,
+        "x_min": 0.499024,
+        "y_min": 0.493308,
+        "y_max": 0.569397,
+        "peak_d": 1.0
+      },
+      {
+        "size": 361,
+        "x_max": 0.866023,
+        "x_min": 0.749199,
+        "y_min": 0.63563,
+        "y_max": 0.661866,
+        "peak_d": 1.0
+      },
+      {
+        "size": 6,
+        "x_max": 0.005,
+        "x_min": 0.0,
+        "y_min": 0.0,
+        "y_max": 0.00499,
+        "peak_d": 1.0
+      }
+    ],
+    "tip_max_x_d_ge_0p5_node": [
+      0.866023,
+      0.646488,
+      0.5005
+    ],
+    "right_edge_exit_nodes_d_ge_0p5": 0,
+    "right_edge_exit_max_d": null
+  },
+  "crack_state_latest_rejected": {
+    "n_nodes": 22212,
+    "n_elems": 28784,
+    "d_ge_0p5_elems": 1729,
+    "components_d_ge_0p5": 3,
+    "largest_components": [
+      {
+        "size": 938,
+        "x_max": 1.0,
+        "x_min": 0.749199,
+        "y_min": 0.623732,
+        "y_max": 0.672682,
+        "peak_d": 1.0
+      },
+      {
+        "size": 437,
+        "x_max": 0.610564,
+        "x_min": 0.499024,
+        "y_min": 0.493308,
+        "y_max": 0.569397,
+        "peak_d": 1.0
+      },
+      {
+        "size": 6,
+        "x_max": 0.005,
+        "x_min": 0.0,
+        "y_min": 0.0,
+        "y_max": 0.00499,
+        "peak_d": 1.0
+      }
+    ],
+    "tip_max_x_d_ge_0p5_node": [
+      1.0,
+      0.66,
+      0.959
+    ],
+    "right_edge_exit_nodes_d_ge_0p5": 18,
+    "right_edge_exit_max_d": 0.9998
+  },
+  "failure": {
+    "cycle": 8,
+    "attempt_id": "cycle08_att11_h10_r1",
+    "status": "REJECTED_COVERAGE_GUARD",
+    "halving_level": 10,
+    "coverage_enlarge_level": 0,
+    "rejection_reasons": [
+      "['COVERAGE_DAMAGE_OUTSIDE_REFINED_3_NODES_MAXD_0.4725', 'COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.010000MM_1.333L0']"
+    ],
+    "coverage_rollback_policy": "guard_half_advance",
+    "cycle8_attempts": 11,
+    "cycle8_rejected": 11,
+    "cycle8_reason_counts": {
+      "['COVERAGE_DAMAGE_OUTSIDE_REFINED_3_NODES": 11
+    },
+    "cycle8_rollback_policies": [
+      "guard_half_advance",
+      "guard_half_advance",
+      "guard_half_advance",
+      "guard_half_advance",
+      "guard_half_advance",
+      "guard_half_advance",
+      "guard_half_advance",
+      "guard_half_advance",
+      "guard_half_advance",
+      "guard_half_advance",
+      "guard_half_advance"
+    ],
+    "max_halvings_used": 10,
+    "max_coverage_halvings": 10,
+    "max_enlarge_level": 0,
+    "coverage_guard_metrics": {
+      "coarse_hole_clearance_excluded_eids": [
+        2102,
+        2103,
+        2104,
+        2105,
+        2106,
+        2107,
+        2108,
+        2128,
+        2164,
+        2419,
+        2420,
+        3643,
+        5896,
+        6081,
+        6094,
+        6095,
+        6208,
+        6209,
+        6306,
+        6322
+      ],
+      "coarse_hole_clearance_excluded_elems": 433,
+      "coarse_hole_clearance_excluded_max_h_mm": 0.012795150709886264,
+      "damage_hole_clearance_excluded_max_d": 1.0,
+      "damage_hole_clearance_excluded_node_ids": [
+        1009,
+        2609,
+        3232,
+        3235
+      ],
+      "damage_hole_clearance_excluded_nodes": 4,
+      "damage_outside_refined_all_max_d": 0.472464,
+      "damage_outside_refined_all_nodes": 3,
+      "damage_outside_refined_new_max_d": 0.472464,
+      "damage_outside_refined_new_nodes": 3,
+      "damage_plate_boundary_exclude_max_d": 0.3,
+      "damage_plate_boundary_exclusion_enabled": true,
+      "damage_plate_boundary_low_d_excluded_max_d": 0.0,
+      "damage_plate_boundary_low_d_excluded_node_ids": [],
+      "damage_plate_boundary_low_d_excluded_nodes": 0,
+      "damage_threshold": 0.3,
+      "enabled": true,
+      "hole_clearance_mm": 0.03,
+      "hotspot_damage_threshold": 0.3,
+      "hotspot_min_nodes": 1,
+      "n_coarse_elems": 4077,
+      "n_coarse_elems_all": 4510,
+      "n_elems": 28784,
+      "refined_h_limit_mm": 0.00375,
+      "secondary_hotspot_baseline_count": 3,
+      "secondary_hotspot_components_secondary": 2,
+      "secondary_hotspot_components_total": 3,
+      "secondary_hotspot_count": 3,
+      "secondary_hotspot_outside_refined_baseline_count": 0,
+      "secondary_hotspot_outside_refined_count": 0,
+      "secondary_hotspot_sizes": [
+        699,
+        1545,
+        13
+      ],
+      "tip_ahead_4l0_coarse_elems": 0,
+      "tip_ahead_4l0_coarse_max_h_mm": 0.0,
+      "tip_ahead_4l0_coarse_sample": [],
+      "tip_ahead_4l0_hole_clearance_excluded_elems": 0,
+      "tip_ahead_4l0_hole_clearance_excluded_max_h_mm": 0.0,
+      "tip_ahead_4l0_hole_clearance_excluded_sample": [],
+      "tip_ahead_4l0_total_elems": 0,
+      "tip_ahead_h_guard_l0": 4.0,
+      "tip_margin_l0": 2.0,
+      "tip_to_coarse_refined_boundary_l0": 1.3333320666666668,
+      "tip_to_coarse_refined_boundary_mm": 0.0099999905,
+      "tip_to_nearest_coarse_elem_centroid_mm": 0.01433933441393101,
+      "tip_xy_mm": [
+        1.0,
+        0.6600000262
+      ]
+    },
+    "failure_snapshot": {
+      "mesh_only": "c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_mesh_only.png",
+      "damage_only": "c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_rejected_c8_att11_damage_only.png"
+    },
+    "root_cause": "Spatial coverage violation (damage nodes outside refined and tip-too-near-coarse-boundary) received guard_half_advance on every rejection because no coarse-ahead reason was present; halving advance alone cannot change spatial mesh domain coverage, so identical spatial reasons persisted att6-att11 to halving cap10.",
+    "healing": {
+      "history_healing_rows": 0,
+      "last_attempt_d_healing_count": 0,
+      "last_attempt_h_healing_count": 0,
+      "rejected_any_healing": false,
+      "policy": "healing fail-closed, no local patch"
+    }
+  },
+  "guard": {
+    "attempts_total_history": 25,
+    "accepted": 7,
+    "rejected_total": 18,
+    "status_counts": {
+      "REJECTED_COVERAGE_GUARD": 18
+    },
+    "coverage_rollback_policy_counts": {
+      "enlarge_path_ahead_retry": 5,
+      "guard_half_advance": 13
+    },
+    "max_halving_level_history": 10,
+    "max_enlarge_level_history": 3,
+    "all_cycles_rejected_by_cycle": {
+      "2": 2,
+      "4": 1,
+      "7": 4,
+      "8": 11
+    },
+    "last_cycle_rejection_reason_counts": {
+      "['COVERAGE_DAMAGE_OUTSIDE_REFINED_3_NODES": 11
+    }
+  },
+  "elements": {
+    "accepted_c7": 25985,
+    "latest_rejected_c8_att11": 28784
+  },
+  "cost": {
+    "driver_cumulative_solver_wall_sec": 41906.571699334774,
+    "pbs_walltime_sec": 23991,
+    "pbs_cput_sec": 23561,
+    "accepted_attempts": 7,
+    "rejected_attempts": 18,
+    "accepted_total_cycle_sec": 8046.006,
+    "rejected_total_cycle_sec": 36178.886,
+    "accepted_solver_sec": 7274.848,
+    "rejected_solver_sec": 32011.655,
+    "rejected_preprocessing_sec": 2077.088,
+    "total_attempt_cost_sec": 44830.301,
+    "cost_including_rejected": "included above; 18 rejected attempts incl 6 cycle8 spatial halving retries"
+  },
+  "rf_u": {
+    "csv": "c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_RF_u_FROM_ZERO_20261229.csv",
+    "rows": 1493,
+    "overlay": "c2_pb_c7_r2_1431902_harvest_20261229/C2_PB_C7_R2_1431902_RF_u_OVERLAY_20261229.png"
+  },
+  "remedy_tests": {
+    "saved_snapshot_regression": "test_guard_remedy_local_patch_invariants_v1.py::test_01_spatial_damage_never_halving_only_and_local_patch_changes_mesh",
+    "property_tests": "test_guard_remedy_local_patch_invariants_v1.py (5/5 pass after fix; fail-before confirmed TypeError/old policy)",
+    "local_patch_config": "case2_consolidated_v2_d030_lp_c7.json",
+    "new_package": "P1_case2_singlejob_v2d030_lp_c7_r3_lq64_entryq"
+  },
+  "model_used": {
+    "routine_polling": "stealth/glyph-cluster:free using .agents/scripts/Invoke-GuardedSsh.ps1",
+    "coordinator": "current session coordinator",
+    "free_model_used": [
+      "stealth/glyph-cluster:free"
+    ]
+  }
+}
