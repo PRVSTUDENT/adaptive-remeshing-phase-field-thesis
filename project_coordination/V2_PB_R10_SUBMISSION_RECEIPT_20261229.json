@@ -1,0 +1,60 @@
+{
+  "schema": "V2_PRIMARY_BOUNDARY_R10_SUBMISSION_RECEIPT_20261229",
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PRIMARY_BOUNDARY",
+  "template_sha256": "658D1335E23408897ABC7FE73C0E077DC72A3C5FA8DACBE7B5F9693108717FA0",
+  "case3_r9_harvest": {
+    "job_id": "1431836.mmaster02", "exit_status": 0, "walltime": "05:06:09", "last_accepted_cycle": 25,
+    "u2_mm": 0.21406895, "rf2_kN": 2.2171542, "pct_peak": 46.6221, "severed": false,
+    "stop": "STOPPED_PHYSICAL_SNAP_EVENT GATE_BREACH_AFTER_4_ATTEMPTS_MAX_HALVINGS_3_PRESERVE_FOR_REVIEW",
+    "final_reason": "PATH_TIP_JUMP_11.422235MM_GT_6.84MM on 8-node disconnected secondary component (46.95,51.623); primary tip unchanged (35.528,62.686)",
+    "harvest": "results/validation/adaptive_increment_controller_v1/c3_r9_1431836_harvest_20261229/C3_R9_HARVEST_20261229.json"
+  },
+  "case2_r9_harvest": {
+    "job_id": "1431837.mmaster02", "exit_status": 0, "walltime": "08:38:21", "last_accepted_cycle": 6,
+    "u2_mm": 0.0075651429, "rf2_kN": 0.47922433, "pct_peak": 92.0446, "severed": false,
+    "stop": "STOPPED_COVERAGE_GUARD_LIMIT COVERAGE_GUARD_MAX_ENLARGEMENTS_6_PRESERVE_FOR_REVIEW",
+    "final_reason": "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_4_ELEMS_MAXH_0.003821MM at x~0.998 boundary",
+    "harvest": "results/validation/adaptive_increment_controller_v1/c2_r9_1431837_harvest_20261229/C2_R9_HARVEST_20261229.json"
+  },
+  "regression_tests": {
+    "pre_fix": "2 failed: Case3 c26 false PATH_TIP_JUMP 11.422>6.84; Case2 att8 false PATH_TIP_JUMP .384>.18",
+    "post_fix": "2 passed; existing guard/tolerance 19/19 passed",
+    "path": "results/validation/adaptive_increment_controller_v1/tests/test_v2_primary_component_boundary_v1.py"
+  },
+  "continuations": {
+    "case3_pb_r10": {
+      "new_pbs": "1431899.mmaster02", "state_after_submit": "R longq", "resume_cycle": 25,
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PB_R10",
+      "retained_peak_kN": 4.7555836, "severance_threshold_kN": 0.23777918,
+      "config": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_pb_v25.json",
+      "config_sha256": "0572CDAD360755B9896D1F87926798B40DDDFBA093B1285AEE971A14C5941C0C",
+      "manifest_sha256": "7950474DA8F699B6C23660C70EDE8602C8C1CA7194537F06C0879857C4A17670",
+      "pbs_sha256": "362F986DD6AA7ADCDE02C963CD93281045D2A768640C3919E2553A0A6E33E9E6",
+      "bundle_sha256": "D557A5291745E76415162152B94F72FB7FE5838E0EBAF3B5C5078290F4BF3236",
+      "offline_checkpoint_assertion": "PASS accepted_cycles=25",
+      "runtime_checkpoint_assertion": "PASS checkpoint_inheritance_assertion_passed target25; resumed cycle26 att01_h0_r9 donor cycle25_att01_h0_r8 at 2026-12-29T04:38:42Z",
+      "datacheck": "PASS_BOTH VerifyOnly before submission (active=2)"
+    },
+    "case2_pb_r10": {
+      "new_pbs": "1431900.mmaster02", "state_after_submit": "Q longq (user reached running job limit)", "resume_cycle": 6,
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_PB_R10",
+      "retained_peak_kN": 0.52064362, "severance_threshold_kN": 0.026032181,
+      "config": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_pb_v34.json",
+      "config_sha256": "E58D63C77CC2681FC8EE5E4B1C279CD8EFA1565DF2DCA1B5F6E8C974EBB340C2",
+      "manifest_sha256": "2003B1FEF7ADB58568BB7D48E966620DA6DB12F75A0ED83F4B1B0EE18CD81E9A",
+      "pbs_sha256": "E0399922D37EF2A8D4D75F5DE6367B65593BFC9E5B4969BF57CDF48443389903",
+      "bundle_sha256": "96E29C7202935FC822EED7C97DDBCEF427FC3F743D1CE36907467476D6D145B2",
+      "offline_checkpoint_assertion": "PASS accepted_cycles=6",
+      "runtime_assertion": "not started (Q)",
+      "datacheck": "PASS_BOTH VerifyOnly before submission (active=3)"
+    }
+  },
+  "fresh_untouched": {
+    "case3_fresh": "1431838.mmaster02 R longq 11:01 before submission; R after submission",
+    "case2_fresh": "1431839.mmaster02 R longq 06:18 before submission; R after submission",
+    "action": "not stopped/restarted/duplicated"
+  },
+  "priority": "current Case3 1431899 > fresh Case3 1431838 > current Case2 1431900 > fresh Case2 1431839",
+  "model_used": "Command Code coordinator for harvest/diagnosis/tests/fix/config/package/VerifyOnly/submission/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/final-state inspection.",
+  "pad_handoff": "HND-AUTODRV-R9-HARVEST-PB-20261229-047 APPROVE/CONTINUE master OPEN"
+}
