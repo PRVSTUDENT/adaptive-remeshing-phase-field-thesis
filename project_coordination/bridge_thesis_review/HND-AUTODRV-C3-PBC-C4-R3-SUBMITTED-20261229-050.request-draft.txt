@@ -1,0 +1,58 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C3-PBC-C4-R3-SUBMITTED-20261229-050]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C3-PBC-C4-R3-SUBMITTED-20261229-050",
+  "task_id": "AUTODRV_C3_PBC_C4_R3_SUBMITTED_20261229_050",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Case3 PB-convergence continuation submitted: 1431925.mmaster02 Q from verified c4 after 1431901 crash harvest/tests/fix; config SHA 23600AD1..., offline assertion PASS, datacheck PASS_BOTH; other jobs 1431899/1431900/1431902 R untouched",
+  "branch": "exp/autonomous-driver-v1",
+  "model_used": "Command Code coordinator for harvest/diagnosis/tests/fix/config/package/VerifyOnly/submission/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/failure-state inspection.",
+  "receipt_path": "project_coordination/C3_PB_CONVERGENCE_SUBMISSION_RECEIPT_20261229.json",
+  "submission": {
+    "schema": "C3_PB_CONVERGENCE_SUBMISSION_RECEIPT_20261229",
+    "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_CONVERGENCE",
+    "template_sha256": "C022D51A9FD938D14771A48D6D25C6610D9EC6484D22F6B86FA9F45A619FDA8F",
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_pb_conv_c4.json",
+    "config_sha256": "23600AD1DD4FEA6C72FECA38AC4F6778CE2E6DC6F7E9FECB63496E690C5ADEFE",
+    "resume_cycle": 4,
+    "resume_attempt": "cycle04_att07_h1",
+    "retained_peak_kN": 4.8243558,
+    "severance_threshold_kN": 0.241217785,
+    "harvested_job": {
+      "pbs": "1431901.mmaster02",
+      "final_state": "F Exit 1",
+      "walltime": "04:43:09",
+      "failure_cause": "DONOR_H_GUARD_UNSATISFIED receiver h_max .146325>.1425 cap13 enlarge5 at c5 att6; unhandled preprocessing RuntimeError",
+      "harvest_json": "results/validation/adaptive_increment_controller_v1/c3_pb_r2_1431901_harvest_20261229/C3_PB_R2_1431901_HARVEST_20261229.json"
+    },
+    "new_pbs": "1431925.mmaster02",
+    "state_after_submit": "Q longq (running-job limit)",
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_PBC_C4_R3",
+    "manifest_sha256": "B49F8B468DE62B53A6203A38DD9A2A7F5F51B11669E4EE197D4D5C1506742EEE",
+    "pbs_sha256": "81BE822EAF549C3E20EDA110628F9F375F816F3086D974EF9A13A34BD50915D4",
+    "bundle_sha256": "95836628B417B34CF4289EE492666D7078EA6D7B7D1AECB1AA42B4099601B99B",
+    "offline_checkpoint_assertion": "PASS accepted_cycles=4 target4",
+    "runtime_assertion": "not started (Q)",
+    "datacheck": "PASS_BOTH VerifyOnly active=3",
+    "other_jobs_untouched": {
+      "1431899.mmaster02": "R longq 05:30:17 (Case3 R10)",
+      "1431900.mmaster02": "R longq 05:09:40 (Case2 R10)",
+      "1431902.mmaster02": "R longq 00:26:25 (fresh Case2 PB)"
+    },
+    "model_used": "Command Code coordinator for harvest/diagnosis/tests/fix/config/package/VerifyOnly/submission/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/failure-state inspection."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_receiver_convergence_submission",
+    "numerical_uncertainty": "Continuation 1431925 is queued; live receiver h-guard convergence at enlarge5 and progression/severance remain unproven.",
+    "expected_numerical_result": "1431925 resumes c4 with cap18 and nonfatal preprocessing handling, accepts cycle5 and progresses toward fracture without disturbing other jobs.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Acknowledge 1431925 Q submission from verified c4 with convergence framework; monitor all jobs and report state changes."
+  }
+}
