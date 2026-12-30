@@ -1,0 +1,49 @@
+{
+  "schema": "C2_REDUCED_FRESH_R2_SUBMISSION_RECEIPT_V1",
+  "date": "2026-12-30",
+  "parent_failed_job": "1432478",
+  "parent_failure": "STOPPED_COVERAGE_GUARD_LIMIT halving10 accepted0 all 11 cycle1 preprocessing failed TypeError int(tuple); root cause reduced tip fallback no mature nodes; healthy Step0 donor preserved",
+  "muse_advice": "HND061 APPROVE/CONTINUE Option A + deterministic preprocessing exceptions stop preserve-for-review not repeated halving",
+  "fixes": [
+    "tip fallback returns integer node id when no mature d>=0.5 but core d>=0.3 nodes exist (fresh Step0 maxd0.30025168)",
+    "deterministic preprocessing exception now sets STATUS_FAILED_PREPROCESSING preserve-for-review and structured_preprocessing_failure_stop instead of coverage halving loop"
+  ],
+  "tests": {
+    "fail_before": {
+      "tip_fallback": "test_03 FAILED TypeError int(tuple) before fix",
+      "preprocessing_classification": "test_04 FAILED missing STATUS_FAILED_PREPROCESSING/helper before fix"
+    },
+    "post_fix": "reduced+Step0 5/5 passed in 6.24s",
+    "existing_regression": "22/22 passed in 1300.59s (21:40)"
+  },
+  "config_sha256": "ECD171A20EAAF6C1A299E8DA820843AFD05FAD648BD3AD602C95CAB8B611D039",
+  "manifest_sha256": "9DEFA5C977F203B51505659A74A3ECB3C2EF55F485BF23F365927FD6D0A8031E",
+  "pbs_sha256": "E9F79C59AFDB5D61BAD23BAFB4CDDC7B64E1777F39F5B07BD14CEA4185F1D91B",
+  "bundle_sha256": "92C2105538BF350DC22B12E843B88116340D1E510B89DE30E50D28F83591DA81",
+  "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R2",
+  "out_dir": "P1_case2_singlejob_v2d030_reduced_fresh_r2_lq64_entryq",
+  "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v2d030_reduced_fresh_r2_lq64_entryq",
+  "fresh_start_assertion": {
+    "pass": true,
+    "fresh_start_resume_cycle": null,
+    "case": "case2",
+    "step0_enabled": true
+  },
+  "verifyonly": {
+    "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v2d030_reduced_fresh_r2_lq64_entryq/PREFLIGHT_VERIFY_REDUCED_CASE2_FRESH_R2_20261230.json",
+    "passed": true,
+    "datacheck": "PASS_BOTH",
+    "active_jobs": 2
+  },
+  "submitted_pbs": "1432481.mmaster02",
+  "state_after_submission": "R longq at 2026-12-30T12:56:17Z elapsed00:00:26 phase=coarse_donor accepted_cycles=0 current_cycle=1 attempt_index=1 in_progress coarse_donor termination=null",
+  "other_jobs_untouched": {
+    "1432179": "R longq 07:00:40, untouched",
+    "1432180": "R longq 07:00:07, untouched"
+  },
+  "case1_case4": "not submitted",
+  "no_duplicates": true,
+  "once_only_accounting_preserved": true,
+  "fresh_run_dir_reason": "clean healthy Step0 fresh start; parent 1432478 failed before any solver cycle and run dir had terminal STOPPED checkpoint; no accepted cycle lost",
+  "model_used": "Command Code coordinator for diagnosis/reproduction/fix/tests/package/VerifyOnly/submission/PAD; free model stealth/glyph-cluster:free used guarded-SSH terminal 1432478 inspection and 1432481/1432179/1432180 live state"
+}
