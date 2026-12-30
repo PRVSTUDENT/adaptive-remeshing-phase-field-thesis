@@ -38,7 +38,12 @@ class TestGuardRemedyInvariants(unittest.TestCase):
              "tip_to_coarse_refined_boundary_mm":0.010,"tip_to_coarse_refined_boundary_l0":1.3333,
              "tip_nearest_coarse_elem_centroid_xy_mm":[1.0,0.65]}
         spec=core.build_coverage_local_patch_spec(cfg,raw)
-        self.assertIsNotNone(spec); self.assertGreaterEqual(len(spec["centers_mm"]),3)
+        self.assertIsNotNone(spec); self.assertGreaterEqual(len(spec["centers_mm"]),2)
+        raw_pts=[[1.0,0.68],[0.600714,0.543757],[0.765351,0.637912],[1.0,0.66],[1.0,0.65]]
+        rad=float(spec["radius_mm"]); hole=cfg["geometry"]["hole_center"]; hr=float(cfg["geometry"]["hole_radius"]); hcl=float(cfg["cycle"]["refinement"]["red_green"]["corridor"]["hole_clearance_mm"])
+        for x,y in raw_pts:
+            if math.hypot(x-hole[0],y-hole[1])-hr < hcl-1e-12: continue
+            self.assertTrue(any(math.hypot(x-cx,y-cy)<=rad+1e-9 for cx,cy in spec["centers_mm"]),(x,y))
         # receiver local patch must change mesh around exact offending coordinates
         st,donor=_state(cfg,s7,7)
         ref,info=ab.build_red_green_receiver(st,cfg,8,coverage_enlarge_level=0,local_patch=spec)

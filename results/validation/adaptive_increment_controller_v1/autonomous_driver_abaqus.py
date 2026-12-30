@@ -1831,7 +1831,12 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         pts = [mesh.nodes[int(n)] for n in conn if int(n) in mesh.nodes]
         if not pts:
             return False
+        xmin = min(p[0] for p in pts); xmax = max(p[0] for p in pts)
+        ymin = min(p[1] for p in pts); ymax = max(p[1] for p in pts)
+        pad = lp_radius + 1e-12
         for bx, by in lp_centers:
+            if bx < xmin - pad or bx > xmax + pad or by < ymin - pad or by > ymax + pad:
+                continue
             if _point_to_polygon_distance(bx, by, pts) <= lp_radius + 1e-12:
                 return True
         return False
@@ -1847,6 +1852,23 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             return False
         conn = mesh.quads.get(eid) or mesh.tris.get(eid) or ()
         return any(int(n) in slit_ids for n in conn)
+
+    def _local_patch_pending_elems(mesh: aic.MeshModel) -> List[int]:
+        if not lp_enabled:
+            return []
+        slit_ids = _slit_node_ids(mesh.nodes)
+        pending: List[int] = []
+        for eid in list(mesh.quads) + list(mesh.tris):
+            if not _in_local_patch_elem(mesh, eid):
+                continue
+            if element_char_size_mm(mesh, eid) <= h_allowed + 1e-12:
+                continue
+            if _elem_area(mesh, eid) <= amin:
+                continue
+            if _touches_slit_cur(mesh, eid, slit_ids):
+                continue
+            pending.append(eid)
+        return pending
 
     # Iteration 1 marked set: pilot damage envelope / ZZ proxy top elements, corridor-restricted.
     donor_mesh = donor_st.mesh
@@ -1975,18 +1997,22 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             it_mesh, cfg, cycle, bounds, tip_xy_mm=tuple(cinfo["tip_xy_mm"]),
             pockets=pockets, hole_clearance=hole_clear, band_centers=band_centers,
             hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius, final_rect=final_rect)
+        lp_pending_it = _local_patch_pending_elems(it_mesh) if lp_enabled else []
+        lp_pending_max_h = max((element_char_size_mm(it_mesh, e) for e in lp_pending_it), default=None)
         iterations.append({
             "iteration": int(it),
             "seeds": len(seeds),
             "marked_eids_count": len(marked_final) if it == 1 else 0,
             "h_target_seeds": len(h_target_cur),
+            "local_patch_pending_elems": len(lp_pending_it),
+            "local_patch_pending_max_h_mm": lp_pending_max_h,
             "elems_after": len(cur["quads"]) + len(cur["tris"]),
             "h_max_after_mm": hg_it.get("h_max_mm"),
             "h_guard_passed": bool(hg_it.get("passed")),
         })
         if not h_enabled:
             break
-        if hg_it.get("passed"):
+        if hg_it.get("passed") and not lp_pending_it:
             break
 
     circles = hsm.detect_circular_hole_boundaries(
@@ -2129,10 +2155,22 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                         best_h = hval
             if best_h is not None:
                 covered += 1; max_min_h = max(max_min_h, best_h)
+        pending_final = _local_patch_pending_elems(ref_mesh)
         local_patch_audit["covered_centers"] = int(covered)
         local_patch_audit["max_min_h_at_centers_mm"] = float(max_min_h) if covered > 0 else None
+        local_patch_audit["pending_elems_final"] = len(pending_final)
+        local_patch_audit["pending_max_h_final_mm"] = max((element_char_size_mm(ref_mesh, e) for e in pending_final), default=None)
         local_patch_audit["refined_h_ok"] = bool(covered == len(lp_centers)
+                                                 and not pending_final
                                                  and max_min_h <= h_allowed + 1e-12)
+    if lp_enabled and not local_patch_audit.get("refined_h_ok"):
+        raise RuntimeError(
+            "LOCAL_PATCH_H_GUARD_UNSATISFIED: receiver local-patch h_target not reached "
+            f"(centers={len(lp_centers)}, covered={local_patch_audit.get('covered_centers')}, "
+            f"max_min_h_at_centers_mm={local_patch_audit.get('max_min_h_at_centers_mm')}, "
+            f"pending_elems={local_patch_audit.get('pending_elems_final')}, "
+            f"pending_max_h_mm={local_patch_audit.get('pending_max_h_final_mm')}, "
+            f"h_allowed_mm={h_allowed}, iterations_used={len(iterations)}, cap={iteration_cap})")
     if h_enabled and bool(rg.get("enforce_donor_h_le_l0_half", True)) and not h_guard_after["passed"]:
         raise RuntimeError(
             "DONOR_H_GUARD_UNSATISFIED: receiver band h_max="

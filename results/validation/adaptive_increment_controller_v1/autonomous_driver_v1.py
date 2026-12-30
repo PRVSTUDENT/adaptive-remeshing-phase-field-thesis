@@ -982,6 +982,27 @@ def coverage_rollback_policy_for_reasons(cfg: Dict[str, Any], reasons: Sequence[
     return COVERAGE_ROLLBACK_HALVE
 
 
+def _pack_local_patch_centers(centers: Sequence[Sequence[Any]], radius_mm: float) -> List[List[float]]:
+    """Greedily pack dense local-patch centers without dropping coverage.
+
+    A point dropped because it lies within radius_mm of a retained center is
+    covered by that retained patch disc, so every original center coordinate
+    remains within patch radius of the returned centers.
+    """
+    packed: List[List[float]] = []
+    r = max(0.0, float(radius_mm))
+    for xy in centers:
+        if not isinstance(xy, (list, tuple)) or len(xy) < 2:
+            continue
+        cx = _clean_float(xy[0]); cy = _clean_float(xy[1])
+        if cx is None or cy is None:
+            continue
+        if any(math.hypot(cx - kx, cy - ky) <= r + 1e-12 for kx, ky in packed):
+            continue
+        packed.append([float(cx), float(cy)])
+    return packed
+
+
 def build_coverage_local_patch_spec(cfg: Dict[str, Any], raw: Dict[str, Any],
                                     *, patch_level: int = 1) -> Optional[Dict[str, Any]]:
     """Build a bounded local refinement patch around exact guard-offending coordinates."""
@@ -1073,10 +1094,16 @@ def build_coverage_local_patch_spec(cfg: Dict[str, Any], raw: Dict[str, Any],
             add_center(s.get("cx"), s.get("cy"), "coarse_ahead_element")
     if not centers:
         return None
+    raw_center_count = len(centers)
+    packed_centers = _pack_local_patch_centers(centers, radius_mm)
+    if not packed_centers:
+        return None
     return {
         "enabled": True, "policy": COVERAGE_ROLLBACK_LOCAL_PATCH,
         "patch_level": int(patch_level), "radius_mm": radius_mm,
-        "radius_l0_mult": float(radius_l0), "centers_mm": centers[:64],
+        "radius_l0_mult": float(radius_l0), "centers_mm": packed_centers,
+        "candidate_centers_count": int(raw_center_count),
+        "centers_count": len(packed_centers),
         "sources": sources, "skipped_hole_clearance_exempt_centers": int(skipped_exempt),
         "metadata": {
             "damage_outside_new_nodes": int(raw.get("damage_outside_refined_new_nodes") or 0),
@@ -1112,11 +1139,17 @@ def merge_coverage_local_patch_specs(old_spec: Optional[Dict[str, Any]],
                 continue
             seen.add(key); centers.append([cx, cy])
     latest = specs[-1]
+    packed_centers = _pack_local_patch_centers(centers, l0_radius)
+    if not packed_centers:
+        return None
     return {
         "enabled": True, "policy": COVERAGE_ROLLBACK_LOCAL_PATCH,
         "patch_level": int(patch_level), "radius_mm": l0_radius,
         "radius_l0_mult": max((_clean_float(s.get("radius_l0_mult")) or 0.0) for s in specs),
-        "centers_mm": centers[:128], "sources": sources,
+        "centers_mm": packed_centers,
+        "candidate_centers_count": len(centers),
+        "centers_count": len(packed_centers),
+        "sources": sources,
         "skipped_hole_clearance_exempt_centers": int(skipped),
         "metadata": latest.get("metadata") or {},
     }
