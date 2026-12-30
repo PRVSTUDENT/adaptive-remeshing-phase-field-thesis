@@ -1,0 +1,172 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-REDUCED-CASE2-FRESH-1432478-SUBMITTED-20261230-060]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-REDUCED-CASE2-FRESH-1432478-SUBMITTED-20261230-060",
+  "task_id": "AUTODRV_REDUCED_CASE2_FRESH_1432478_SUBMITTED_20261230_060",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Fresh Case2 REDUCED refinement submitted 1432478 R from coarse mesh/framework Step-0 R=6*l0 disc + thin hole annulus; directional core4/2/1*l0, graded h<=l0/2l0, narrow mature wake+1.5*l0, thin annulus rapid grade, separate hotspots, exact local patch 1*l0 merge/no truncation/pending0; wake coarsening disabled after offline test unproven; tests + existing 22/22; Step0 images/audits committed; VerifyOnly PASS_BOTH; 1432179/1432180 untouched; no Case1/Case4 submitted",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "2216b153d8be288c01c82c21b7936c62149b5242",
+  "model_used": "Command Code coordinator for implementation/tests/offline/package/VerifyOnly/submission/receipt/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/checkpoint/history inspection (1432181 terminal harvest, 1432179/1432180 untouched, 1432478 live state) and saved-snapshot evidence acquisition.",
+  "reduced_framework": {
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_reduced_fresh_r1.json",
+    "config_sha256": "ECD171A20EAAF6C1A299E8DA820843AFD05FAD648BD3AD602C95CAB8B611D039",
+    "template_sha256": "F96D259581975C6CBB33E4192D67AA0AE3D5D7C0B7F2C7022BDC4E7A83CC3884",
+    "generic_changes": [
+      "Directional core ahead4*l0/lateral2*l0/behind1*l0 h<=l0/2; graded ring1 h<=l0, ring2 h<=2*l0, coarse outside",
+      "Narrow wake h<=l0/2 retained only near d>=0.50 core +1.5*l0; old object wake grades l0/2l0/coarse",
+      "Thin hole annulus h<=l0/2 only r+0.5*l0; ring1 r+1.0*l0 h<=l0, ring2 r+2.0*l0 h<=2l0, coarse outside",
+      "Separate disconnected d>=0.30 hotspots each own local directional zone; no connecting broad band",
+      "Exact local patch 1*l0 margin, coverage-preserving overlapping center merge/no truncation, receiver pending h reaches zero enforced; spatial guard never halving alone",
+      "Accuracy safeguards unchanged: d>=0.30 core coverage, path-ahead guard, h<=l0/2 active core, no healing, force/documented-snap rules, terminal RF<=5% peak, no hard-coded path, Step-0 R6 disc+thin annulus"
+    ],
+    "wake_coarsening": {
+      "enabled_in_run": false,
+      "offline_test_status": "FAIL_OR_UNPROVEN->DISABLED",
+      "checks": {
+        "mature_damage_core_and_1p5l0_margin_retained": true,
+        "no_healing_offline_provable": false,
+        "force_hold_jump_within_gate_offline_provable": false,
+        "path_invariance_offline_provable": false
+      },
+      "disclosure": "Offline saved-snapshot geometry test could not certify solver-coupled no-healing/force-hold/path invariance for wake coarsening; disabled for this run; narrow-wake fine retention and graded reductions kept."
+    }
+  },
+  "tests": {
+    "new_reduced_tests": "results/validation/adaptive_increment_controller_v1/tests/test_reduced_refinement_v1.py: pre-fix test_01 FAILED AttributeError missing build_reduced_refinement_model; post-fix 2/2 passed (directional/graded/narrow-wake/thin-annulus/separate-hotspots/local-patch-radius-merge/guard-remedy)",
+    "new_step0_annuli_test": "results/validation/adaptive_increment_controller_v1/tests/test_fresh_start_step0_annuli_only_v1.py: pre-fix FAILED disc_enabled ignored; post-fix PASSED",
+    "existing_suite_post_reduced": "22/22 passed in 1113.85s (existing LPC/guard/local-patch/convergence/epoch suites)"
+  },
+  "offline_saved_case2": {
+    "report": "results/validation/adaptive_increment_controller_v1/OFFLINE_REDUCED_CASE2_SAVED_SNAPSHOT_TEST_20261230.json",
+    "results": {
+      "1432181": {
+        "estimated_leaf_reduction_pct": 26.704587979941618,
+        "old_baseline_fine_target_elems": 12542,
+        "reduced_estimated_refined_leaves": 9793.0,
+        "old_baseline_estimated_refined_leaves": 13361.0,
+        "accounting_zone_elem_counts": {
+          "core": 154,
+          "wake": 3080,
+          "ring1": 2743,
+          "ring2": 3247,
+          "hole_annulus": 425,
+          "outside_coarse": 21440,
+          "target_total": 9649
+        },
+        "wake_coarsening_candidate_elems": 22556,
+        "separate_hotspot_components": 2
+      },
+      "1431996": {
+        "estimated_leaf_reduction_pct": 27.8311499272198,
+        "old_baseline_fine_target_elems": 12600,
+        "reduced_estimated_refined_leaves": 9916.0,
+        "old_baseline_estimated_refined_leaves": 13740.0,
+        "accounting_zone_elem_counts": {
+          "core": 130,
+          "wake": 3186,
+          "ring1": 2654,
+          "ring2": 3337,
+          "hole_annulus": 432,
+          "outside_coarse": 19522,
+          "target_total": 9739
+        },
+        "wake_coarsening_candidate_elems": 21202,
+        "separate_hotspot_components": 3
+      }
+    },
+    "note": "Geometry/zone target reduction estimate from saved final accepted 1432181/1431996 snapshots; no solver replay offline; live accuracy/cost comparison pending run.",
+    "wake_coarsening_test": "FAIL_OR_UNPROVEN -> disabled/disclosed"
+  },
+  "offline_receiver_smoke": {
+    "report": "results/validation/adaptive_increment_controller_v1/OFFLINE_REDUCED_RECEIVER_SMOKE_20261230.json",
+    "donor_elems": 31089,
+    "built_elems": 31377,
+    "iterations_used": 2,
+    "guard_passed": true,
+    "violating_elems": 0,
+    "separate_hotspot_components": 2,
+    "wake_coarsening_enabled": false
+  },
+  "step0": {
+    "initial_coarse_elems": 2906,
+    "step0_refined_elems": 6371,
+    "q4": 4995,
+    "t3": 1376,
+    "nodes": 5956,
+    "zone_elem_counts": {
+      "disc": 1489,
+      "annulus": 441,
+      "transition": 586,
+      "outside_coarse": 3855,
+      "total": 6371
+    },
+    "disc_max_h_over_l0": 0.4239283358306479,
+    "annulus_max_h_over_l0": 0.44572975141323395,
+    "audit_path": "results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_STEP0_PREVIEW_20261230/C2_REDUCED_FRESH_V2D030_STEP0_AUDIT.json",
+    "images": {
+      "mesh_only": "results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_STEP0_PREVIEW_20261230/C2_REDUCED_FRESH_V2D030_STEP0_mesh_only.png",
+      "damage_only": "results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_STEP0_PREVIEW_20261230/C2_REDUCED_FRESH_V2D030_STEP0_damage_only.png"
+    },
+    "image_manifest": [
+      {
+        "case_id": "case2",
+        "kind": "step0_mesh_only",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_STEP0_PREVIEW_20261230/C2_REDUCED_FRESH_V2D030_STEP0_mesh_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2216b153d8be288c01c82c21b7936c62149b5242/results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_STEP0_PREVIEW_20261230/C2_REDUCED_FRESH_V2D030_STEP0_mesh_only.png",
+        "source_revision": "2216b153d8be288c01c82c21b7936c62149b5242",
+        "artifact_sha256": "F3BC900DD648B7D7A38DC562F28ADAE9D121474EDBE39FC3C8769171D9AD7743"
+      },
+      {
+        "case_id": "case2",
+        "kind": "step0_damage_only",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_STEP0_PREVIEW_20261230/C2_REDUCED_FRESH_V2D030_STEP0_damage_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/2216b153d8be288c01c82c21b7936c62149b5242/results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_STEP0_PREVIEW_20261230/C2_REDUCED_FRESH_V2D030_STEP0_damage_only.png",
+        "source_revision": "2216b153d8be288c01c82c21b7936c62149b5242",
+        "artifact_sha256": "3F1D41C904897DDD33170D397409FA6AE93707C53956536DFC9A6FEBE6949572"
+      }
+    ]
+  },
+  "package_and_submission": {
+    "config_sha256": "ECD171A20EAAF6C1A299E8DA820843AFD05FAD648BD3AD602C95CAB8B611D039",
+    "manifest_sha256": "7D937073DFA35A788DFDA75E40A1C69BA4E5AB28A79B0422FA0B04073594C31E",
+    "pbs_sha256": "FD9D6AC56E6AD24B478C87363A5EE68983A96941673ED14908348EBC2D533C5C",
+    "bundle_sha256": "B18BC279F9782FA44F98B6A1FD64590C8F3F32A47596CBF199AF72496F4FB965",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+    "out_dir": "P1_case2_singlejob_v2d030_reduced_fresh_r1_lq64_entryq",
+    "fresh_start_assertion": {
+      "pass": true,
+      "resume_cycle": null,
+      "step0_refined_elems": 6371
+    },
+    "verifyonly": {
+      "proof": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v2d030_reduced_fresh_r1_lq64_entryq/PREFLIGHT_VERIFY_REDUCED_CASE2_FRESH_R1_R2_20261230.json",
+      "passed": true,
+      "datacheck": "PASS_BOTH",
+      "active_jobs": 2
+    },
+    "submitted_pbs": "1432478.mmaster02",
+    "state_after_submission": "R longq at 2026-12-30T12:02:46Z, phase=coarse_donor, accepted_cycles=0,current_cycle=1,attempt_index=1,resume_epoch=0",
+    "no_duplicates": true
+  },
+  "other_jobs_untouched": {
+    "1432179": "R longq 06:06:32 at 12:02:46Z, accepted c27 current c28, untouched",
+    "1432180": "R longq 06:05:59, accepted c5 current c6 att3 h1 r4 LP1, untouched"
+  },
+  "forbidden_submissions": "Case1 and Case4 packages prepared earlier but NOT submitted per user directive; no continuation for 1432181 severed.",
+  "accounting_every_cycle": "Per-cycle prepare_meta refinement.reduced_refinement.zone_elem_counts (core/wake/annulus/ring1/ring2/transition/local_patch/outside_coarse) + driver full_history accepted/rejected attempts, elements/max, solver/preprocessing/rejected times, guard/local-patch/enlarge/halving events, u2/RF2/%peak, crack components/re-nucleation/exit, healing/snaps, separate mesh/damage images; monitoring cron d221002b every 30 min. Final comparison targets fixed peak 0.54471624 kN, 1431996 (RF2 0.00033855742, 0.065% peak, 29261 elems), 1432181 (0.00014972745, 0.0288%, 31089 elems).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_reduced_refinement_fresh_case2_submission",
+    "numerical_uncertainty": "Reduced framework validated by fail-before/pass-after tests, offline saved-snapshot reduction estimates and receiver smoke; live accuracy, no-healing, path/complete-fracture and cost comparison remain unproven until 1432478 solves cycles.",
+    "expected_numerical_result": "1432478 progresses from Step-0 with ~27% estimated refined-leaf reduction, preserves crack path/complete-fracture accuracy and improves cost versus 1431996/1432181 and fixed/thesis references.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Acknowledge reduced-refinement framework validation/offline evidence/Step-0 images and one fresh Case2 submission 1432478 R; confirm 1432179/1432180 untouched and Case1/Case4 not submitted. Continue 30-min free-model monitoring with per-cycle accounting and exit/stall PAD protocol. Report any correction/next operation."
+  }
+}
