@@ -1058,6 +1058,9 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
         "separate_hotspot_components": len(comps),
         "tip_x_mm": float(tip_x), "tip_y_mm": float(tip_y),
         "zone_core": "directional_core",
+        "boundary_bands": _build_boundary_bands(
+            rr=rr, geom=geom, l0=l0, comps=comps, m=m, tip_x=float(tip_x), tip_y=float(tip_y)
+        ),
         "dir_cfg": {
             "ahead_l0_mult": float(dir_cfg.get("ahead_l0_mult", 4.0)),
             "lateral_l0_mult": float(dir_cfg.get("lateral_l0_mult", 2.0)),
@@ -1085,6 +1088,68 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
         "separate_hotspots": rr.get("separate_hotspots") or {"enabled": bool(rr.get("separate_hotspots", {}).get("enabled", True))},
         "policy": str(rr.get("policy") or "direction_graded_narrow_wake_thin_annulus_separate_hotspots"),
     }
+
+
+def _nearest_plate_boundary(x: float, y: float, pb: Sequence[float]) -> Dict[str, Any]:
+    x0, x1, y0, y1 = float(pb[0]), float(pb[1]), float(pb[2]), float(pb[3])
+    cands = [
+        (max(0.0, x - x0), "left", (x0, y), (-1.0, 0.0)),
+        (max(0.0, x1 - x), "right", (x1, y), (1.0, 0.0)),
+        (max(0.0, y - y0), "bottom", (x, y0), (0.0, -1.0)),
+        (max(0.0, y1 - y), "top", (x, y1), (0.0, 1.0)),
+    ]
+    d, side, bpt, normal = min(cands, key=lambda t: t[0])
+    return {"distance_mm": float(d), "side": side, "boundary_point_xy": [float(bpt[0]), float(bpt[1])],
+            "direction_from_point_xy": [float(normal[0]), float(normal[1])]}
+
+
+def _build_boundary_bands(*, rr: Dict[str, Any], geom: Dict[str, Any], l0: float,
+                          comps: Sequence[Sequence[int]], m: aic.MeshModel,
+                          tip_x: float, tip_y: float) -> List[Dict[str, Any]]:
+    """Generic narrow final band from a hotspot/tip within trigger distance of any plate boundary."""
+    bb = rr.get("boundary_band") or {}
+    if not bool(bb.get("enabled", False)):
+        return []
+    trigger = float(bb.get("trigger_l0_mult", 8.0)) * l0
+    pb = tuple(float(v) for v in geom.get("plate_bounds", [0.0, 1.0, 0.0, 1.0]))
+    x0, x1, y0, y1 = pb
+    bands: List[Dict[str, Any]] = []
+    origins: List[Tuple[float, float]] = []
+
+    def add_band(cid: int, ox: float, oy: float) -> None:
+        nb = _nearest_plate_boundary(ox, oy, pb)
+        ux, uy = nb["direction_from_point_xy"]
+        length = max(1e-12, float(nb["distance_mm"]))
+        # if centroid is already on boundary, still orient inward band behind boundary using normal
+        for bx, by in origins:
+            if math.hypot(ox - bx, oy - by) <= 0.25 * l0:
+                return
+        origins.append((float(ox), float(oy)))
+        bands.append({
+            "id": len(bands), "hotspot_component_id": int(cid),
+            "origin_xy_mm": [float(ox), float(oy)],
+            "direction_xy": [float(ux), float(uy)],
+            "length_to_boundary_mm": float(length),
+            "boundary_side": nb["side"], "boundary_point_xy_mm": nb["boundary_point_xy"],
+            "trigger_distance_mm": float(min(nb["distance_mm"], trigger)),
+            "core_half_width_mm": 0.5 * float(bb.get("core_width_l0_mult", 4.0)) * l0,
+            "ring1_width_mm": float(bb.get("ring1_width_l0_mult", 2.0)) * l0,
+            "ring2_width_mm": float(bb.get("ring2_width_l0_mult", 4.0)) * l0,
+            "behind_mm": float(bb.get("behind_l0_mult", 1.0)) * l0,
+            "core_h_mm": float(bb.get("core_h_over_l0", 0.5)) * l0,
+        })
+
+    for cid, comp in enumerate(comps):
+        pts = [(float(m.nodes[int(n)][0]), float(m.nodes[int(n)][1])) for n in comp if int(n) in m.nodes]
+        if not pts:
+            continue
+        min_d = min(_nearest_plate_boundary(x, y, pb)["distance_mm"] for x, y in pts)
+        if min_d <= trigger + 1e-12:
+            ox = sum(x for x, _ in pts) / len(pts); oy = sum(y for _, y in pts) / len(pts)
+            add_band(cid, ox, oy)
+    if _nearest_plate_boundary(tip_x, tip_y, pb)["distance_mm"] <= trigger + 1e-12:
+        add_band(-1, tip_x, tip_y)
+    return bands
 
 
 def reduced_refinement_query(model: Dict[str, Any], x: float, y: float) -> Dict[str, Any]:
@@ -1151,6 +1216,20 @@ def reduced_refinement_query(model: Dict[str, Any], x: float, y: float) -> Dict[
                 apply(h_r1, "ring1")
             elif gap <= r1w + r2w + 1e-12:
                 apply(h_r2, "ring2")
+    # boundary-aware narrow final band from hotspot/tip to nearest plate boundary
+    for band in model.get("boundary_bands") or []:
+        ox, oy = band["origin_xy_mm"]; ux, uy = band["direction_xy"]
+        dx, dy = float(x) - ox, float(y) - oy
+        sx = dx * ux + dy * uy; tx = abs(-dx * uy + dy * ux)
+        L = float(band["length_to_boundary_mm"]); beh = float(band["behind_mm"])
+        core_half = float(band["core_half_width_mm"]); r1 = float(band["ring1_width_mm"]); r2 = float(band["ring2_width_mm"])
+        if sx >= -beh - r1 - r2 - 1e-12 and sx <= L + 1e-12:
+            if sx >= -beh - 1e-12 and tx <= core_half + 1e-12:
+                apply(float(band["core_h_mm"]), "boundary_core", core=True)
+            elif sx >= -beh - r1 - 1e-12 and tx <= core_half + r1 + 1e-12:
+                apply(h_r1, "boundary_ring1")
+            elif tx <= core_half + r1 + r2 + 1e-12:
+                apply(h_r2, "boundary_ring2")
     # hole thin annulus + rapid grading rings (independent local zones)
     if model.get("pockets"):
         aw = ac["width_l0_mult"] * l0; ah1 = ac["ring1_width_l0_mult"] * l0; ah2 = ac["ring2_width_l0_mult"] * l0
@@ -1208,6 +1287,58 @@ def reduced_refinement_h_guard_eval(mesh: aic.MeshModel, model: Dict[str, Any], 
              "cx": round(float(cx), 6), "cy": round(float(cy), 6), "target_h_mm": round(float(th), 6),
              "zone": z} for de, h, eid, cx, cy, th, z in violations[:8]
         ],
+    }
+
+
+def audit_core_node_incident_h(mesh: aic.MeshModel, d_node: Dict[int, float], h_allowed: float, *,
+                               damage_threshold: float = 0.30,
+                               plate_bounds: Optional[Sequence[float]] = None,
+                               extra_node_ids: Optional[Sequence[int]] = None,
+                               boundary_tol_mm: float = 1e-7) -> Dict[str, Any]:
+    """Strict patch/core audit: every incident element at d>=threshold core/boundary nodes must have h<=h_allowed."""
+    core_nodes = {int(n) for n, d in d_node.items()
+                  if float(d) >= damage_threshold and int(n) in mesh.nodes}
+    for n in extra_node_ids or []:
+        if int(n) in mesh.nodes:
+            core_nodes.add(int(n))
+    inc: Dict[int, List[int]] = {n: [] for n in core_nodes}
+    for eid, conn in list(mesh.quads.items()) + list(mesh.tris.items()):
+        for n in conn:
+            if int(n) in inc:
+                inc[int(n)].append(int(eid))
+    violations: List[Dict[str, Any]] = []; coarse_elems: set = set()
+    x0, x1, y0, y1 = (float(v) for v in (plate_bounds or [0.0, 1.0, 0.0, 1.0]))
+    boundary_viol_nodes = 0; max_incident_h = 0.0
+    for n in sorted(core_nodes):
+        es = sorted(set(inc.get(n) or []))
+        vals = [(eid, float(element_char_size_mm(mesh, eid))) for eid in es]
+        coarse = [(eid, h) for eid, h in vals if h > float(h_allowed) + 1e-12]
+        if vals:
+            max_incident_h = max(max_incident_h, max(h for _, h in vals))
+        if not coarse:
+            continue
+        xy = mesh.nodes[n]; on_boundary = bool(abs(xy[0] - x0) <= boundary_tol_mm or abs(xy[0] - x1) <= boundary_tol_mm
+                                              or abs(xy[1] - y0) <= boundary_tol_mm or abs(xy[1] - y1) <= boundary_tol_mm)
+        if on_boundary:
+            boundary_viol_nodes += 1
+        for eid, _h in coarse:
+            coarse_elems.add(eid)
+        violations.append({
+            "node_id": int(n), "xy_mm": [float(xy[0]), float(xy[1])],
+            "d": float(d_node.get(n, 0.0)), "on_plate_boundary": on_boundary,
+            "incident_elems": len(es), "coarse_incident_elems": len(coarse),
+            "max_incident_h_mm": float(max(h for _, h in coarse)),
+            "coarse_eids": [int(eid) for eid, _ in coarse[:16]],
+        })
+    violations.sort(key=lambda v: (-float(v["max_incident_h_mm"]), int(v["node_id"])))
+    return {
+        "passed": bool(len(violations) == 0), "damage_threshold": float(damage_threshold),
+        "h_allowed_mm": float(h_allowed), "core_node_count": len(core_nodes),
+        "coarse_incident_nodes": len(violations), "boundary_coarse_incident_nodes": int(boundary_viol_nodes),
+        "coarse_incident_elems": len(coarse_elems),
+        "max_incident_h_mm": float(max_incident_h) if core_nodes else None,
+        "max_incident_h_over_h_allowed": float(max_incident_h / h_allowed) if (core_nodes and h_allowed > 0.0) else None,
+        "violations": violations[:24],
     }
 
 
@@ -2084,6 +2215,32 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         conn = mesh.quads.get(eid) or mesh.tris.get(eid) or ()
         return any(int(n) in slit_ids for n in conn)
 
+    def _core_incident_eids(mesh: aic.MeshModel) -> set:
+        if not reduced_enabled:
+            return set()
+        thr = float(cfg["coverage_guard"].get("damage_threshold", 0.30))
+        core_ids = {int(n) for n, d in donor_st.d_node.items()
+                    if float(d) >= thr and int(n) in mesh.nodes}
+        if not core_ids:
+            return set()
+        return {int(eid) for eid, conn in list(mesh.quads.items()) + list(mesh.tris.items())
+                if any(int(n) in core_ids for n in conn)}
+
+    def _core_incident_pending_elems(mesh: aic.MeshModel) -> List[int]:
+        if not reduced_enabled:
+            return []
+        slit_ids = _slit_node_ids(mesh.nodes)
+        pending: List[int] = []
+        for eid in _core_incident_eids(mesh):
+            if element_char_size_mm(mesh, eid) <= h_allowed + 1e-12:
+                continue
+            if _elem_area(mesh, eid) <= amin:
+                continue
+            if _touches_slit_cur(mesh, eid, slit_ids):
+                continue
+            pending.append(int(eid))
+        return sorted(pending)
+
     def _local_patch_pending_elems(mesh: aic.MeshModel) -> List[int]:
         if not lp_enabled:
             return []
@@ -2151,13 +2308,14 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             slit_y=sy, slit_a0=sa,
         )
         cur_slit_ids = _slit_node_ids(cur_mesh.nodes)
+        core_incident_cur = _core_incident_eids(cur_mesh)
         h_target_cur: set = set()
         if h_enabled:
             for eid in list(cur_mesh.quads) + list(cur_mesh.tris):
                 cx, cy = _elem_centroid(cur_mesh, eid)
                 in_local = _in_local_patch_elem(cur_mesh, eid)
                 if reduced_enabled:
-                    if in_local:
+                    if in_local or eid in core_incident_cur:
                         local_h_allowed = h_allowed
                     else:
                         qred = reduced_refinement_query(red_model, cx, cy)
@@ -2242,6 +2400,8 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                 hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius, final_rect=final_rect)
         lp_pending_it = _local_patch_pending_elems(it_mesh) if lp_enabled else []
         lp_pending_max_h = max((element_char_size_mm(it_mesh, e) for e in lp_pending_it), default=None)
+        core_pending_it = _core_incident_pending_elems(it_mesh) if reduced_enabled else []
+        core_pending_max_h = max((element_char_size_mm(it_mesh, e) for e in core_pending_it), default=None)
         iterations.append({
             "iteration": int(it),
             "seeds": len(seeds),
@@ -2249,6 +2409,8 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             "h_target_seeds": len(h_target_cur),
             "local_patch_pending_elems": len(lp_pending_it),
             "local_patch_pending_max_h_mm": lp_pending_max_h,
+            "core_incident_pending_elems": len(core_pending_it),
+            "core_incident_pending_max_h_mm": core_pending_max_h,
             "elems_after": len(cur["quads"]) + len(cur["tris"]),
             "h_max_after_mm": hg_it.get("h_max_mm"),
             "h_guard_passed": bool(hg_it.get("passed")),
@@ -2257,7 +2419,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         })
         if not h_enabled:
             break
-        if hg_it.get("passed") and not lp_pending_it:
+        if hg_it.get("passed") and not lp_pending_it and not core_pending_it:
             break
 
     circles = hsm.detect_circular_hole_boundaries(
@@ -2303,8 +2465,9 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             pockets=pockets, hole_clearance=hole_clear, band_centers=band_centers,
             hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius, final_rect=final_rect)
     post_repair_passes: List[Dict[str, Any]] = []
+    core_pending_after = _core_incident_pending_elems(ref_mesh) if reduced_enabled else []
     while (h_enabled and bool(rg.get("enforce_donor_h_le_l0_half", True))
-           and not h_guard_after["passed"] and len(iterations) < iteration_cap):
+           and (not h_guard_after["passed"] or bool(core_pending_after)) and len(iterations) < iteration_cap):
         post_mesh = aic.MeshModel(
             nodes=ref_out["nodes"], quads=ref_out["quads"], tris=ref_out["tris"],
             n_top=set(ref_out["top_nids"]), n_bottom=set(ref_out["bottom_nids"]),
@@ -2312,12 +2475,13 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             slit_y=sy, slit_a0=sa,
         )
         post_slit_ids = _slit_node_ids(post_mesh.nodes)
+        post_core_incident = _core_incident_eids(post_mesh)
         post_seeds = set()
         for eid in list(post_mesh.quads) + list(post_mesh.tris):
             cx, cy = _elem_centroid(post_mesh, eid)
             in_local = _in_local_patch_elem(post_mesh, eid)
             if reduced_enabled:
-                if in_local:
+                if in_local or eid in post_core_incident:
                     local_h_allowed = h_allowed
                 else:
                     qred = reduced_refinement_query(red_model, cx, cy)
@@ -2370,10 +2534,12 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         post_repair_passes.append({
             "iteration": len(iterations) + 1,
             "post_repair_seeds": len(post_seeds),
+            "core_incident_pending_elems": len(_core_incident_pending_elems(ref_mesh)) if reduced_enabled else 0,
             "elems_after": len(ref_out["quads"]) + len(ref_out["tris"]),
             "h_max_after_mm": h_guard_after.get("h_max_mm"),
             "h_guard_passed": bool(h_guard_after.get("passed")),
         })
+        core_pending_after = _core_incident_pending_elems(ref_mesh) if reduced_enabled else []
         iterations.append(post_repair_passes[-1])
     conf = cgr.verify_mesh_strictly_conforming(
         ref_out["nodes"], ref_out["quads"], ref_out["tris"],
@@ -2397,6 +2563,11 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         "h_allowed_mm": float(h_allowed), "covered_centers": 0,
         "max_min_h_at_centers_mm": None, "refined_h_ok": False,
     }
+    core_incident_audit = (audit_core_node_incident_h(
+        ref_mesh, donor_st.d_node, h_allowed, damage_threshold=0.30, plate_bounds=pb)
+        if reduced_enabled else None)
+    local_patch_audit["core_incident_h_audit"] = core_incident_audit
+    local_patch_audit["core_incident_h_ok"] = bool(core_incident_audit is not None and core_incident_audit.get("passed")) if reduced_enabled else None
     if lp_enabled:
         max_min_h = 0.0; covered = 0
         for bx, by in lp_centers:
@@ -2422,7 +2593,9 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         local_patch_audit["pending_max_h_final_mm"] = max((element_char_size_mm(ref_mesh, e) for e in pending_final), default=None)
         local_patch_audit["refined_h_ok"] = bool(covered == len(lp_centers)
                                                  and not pending_final
-                                                 and max_min_h <= h_allowed + 1e-12)
+                                                 and max_min_h <= h_allowed + 1e-12
+                                                 and (bool(core_incident_audit.get("passed"))
+                                                      if core_incident_audit is not None else True))
     if lp_enabled and not local_patch_audit.get("refined_h_ok"):
         raise RuntimeError(
             "LOCAL_PATCH_H_GUARD_UNSATISFIED: receiver local-patch h_target not reached "
@@ -2430,7 +2603,15 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             f"max_min_h_at_centers_mm={local_patch_audit.get('max_min_h_at_centers_mm')}, "
             f"pending_elems={local_patch_audit.get('pending_elems_final')}, "
             f"pending_max_h_mm={local_patch_audit.get('pending_max_h_final_mm')}, "
+            f"core_incident_coarse_nodes={None if core_incident_audit is None else core_incident_audit.get('coarse_incident_nodes')}, "
             f"h_allowed_mm={h_allowed}, iterations_used={len(iterations)}, cap={iteration_cap})")
+    if reduced_enabled and not local_patch_audit.get("core_incident_h_ok"):
+        raise RuntimeError(
+            "CORE_INCIDENT_H_GUARD_UNSATISFIED: every incident element at d>=0.30 core/boundary nodes "
+            f"must have h<={h_allowed} (coarse_incident_nodes={local_patch_audit['core_incident_h_audit'].get('coarse_incident_nodes')}, "
+            f"boundary_coarse_incident_nodes={local_patch_audit['core_incident_h_audit'].get('boundary_coarse_incident_nodes')}, "
+            f"coarse_incident_elems={local_patch_audit['core_incident_h_audit'].get('coarse_incident_elems')}, "
+            f"violations={local_patch_audit['core_incident_h_audit'].get('violations')})")
     if reduced_enabled and h_enabled and bool(rg.get("enforce_donor_h_le_l0_half", True)) and not h_guard_after["passed"]:
         raise RuntimeError(
             "REDUCED_H_GUARD_UNSATISFIED: "
@@ -2448,11 +2629,11 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     reduced_audit: Dict[str, Any] = {"enabled": bool(reduced_enabled)}
     if reduced_enabled:
         zone_counts_raw = h_guard_after.get("zone_elem_counts") or {}
-        core_elems = int(zone_counts_raw.get("core", 0)) + int(zone_counts_raw.get("wake_core", 0))
+        core_elems = int(zone_counts_raw.get("core", 0)) + int(zone_counts_raw.get("wake_core", 0)) + int(zone_counts_raw.get("boundary_core", 0))
         wake_elems = int(zone_counts_raw.get("wake_core", 0))
         annulus_elems = int(zone_counts_raw.get("hole_annulus", 0))
-        ring1_elems = int(zone_counts_raw.get("ring1", 0)) + int(zone_counts_raw.get("hole_ring1", 0))
-        ring2_elems = int(zone_counts_raw.get("ring2", 0)) + int(zone_counts_raw.get("hole_ring2", 0))
+        ring1_elems = int(zone_counts_raw.get("ring1", 0)) + int(zone_counts_raw.get("hole_ring1", 0)) + int(zone_counts_raw.get("boundary_ring1", 0))
+        ring2_elems = int(zone_counts_raw.get("ring2", 0)) + int(zone_counts_raw.get("hole_ring2", 0)) + int(zone_counts_raw.get("boundary_ring2", 0))
         target_elems = int(sum(zone_counts_raw.values()))
         total_elems = len(ref_out["quads"]) + len(ref_out["tris"])
         lp_elems = sum(1 for eid in list(ref_out["quads"]) + list(ref_out["tris"])
@@ -2476,6 +2657,8 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                 "total": total_elems,
             },
             "wake_coarsening_enabled": bool((red_model.get("wake") or {}).get("coarsening_enabled", False)),
+            "boundary_bands": red_model.get("boundary_bands") or [],
+            "core_incident_h_audit": core_incident_audit,
             "guard_after": h_guard_after,
             "iterations_used": len(iterations),
         }

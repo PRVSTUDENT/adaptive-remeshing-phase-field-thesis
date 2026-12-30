@@ -1165,6 +1165,68 @@ def merge_coverage_local_patch_specs(old_spec: Optional[Dict[str, Any]],
     }
 
 
+def _tip_boundary_arrival_verification(cfg: Dict[str, Any], raw: Dict[str, Any],
+                                       guard: Dict[str, Any]) -> Dict[str, Any]:
+    """Verify tip has arrived on a plate boundary; only path-ahead tip reason may be exempted."""
+    enabled = bool(guard.get("tip_boundary_exemption_enabled", False))
+    tip = raw.get("tip_xy_mm") or []
+    tol = _clean_float(guard.get("tip_boundary_exemption_tol_mm"))
+    if tol is None:
+        tol = 1e-5
+    pb = ((cfg.get("geometry") or {}).get("plate_bounds") or [0.0, 1.0, 0.0, 1.0])
+    x0, x1, y0, y1 = (float(pb[0]), float(pb[1]), float(pb[2]), float(pb[3]))
+    verified = False; side = None; dmin = None
+    if enabled and isinstance(tip, (list, tuple)) and len(tip) >= 2:
+        tx = _clean_float(tip[0]); ty = _clean_float(tip[1])
+        if tx is not None and ty is not None:
+            inside_y = y0 - tol <= ty <= y1 + tol
+            inside_x = x0 - tol <= tx <= x1 + tol
+            cands = []
+            if inside_y:
+                cands.extend([(abs(tx - x0), "left"), (abs(tx - x1), "right")])
+            if inside_x:
+                cands.extend([(abs(ty - y0), "bottom"), (abs(ty - y1), "top")])
+            if cands:
+                dmin, side = min(cands)
+                verified = bool(dmin is not None and dmin <= tol + 1e-12)
+    return {"enabled": bool(enabled), "verified": bool(verified), "exempted": False,
+            "plate_boundary_side": side if verified else None,
+            "tip_xy_mm": [float(x) for x in tip] if isinstance(tip, (list, tuple)) and len(tip) >= 2 else None,
+            "tip_to_boundary_mm": dmin, "tolerance_mm": float(tol),
+            "plate_bounds": [x0, x1, y0, y1],
+            "rule": "exempt path-ahead tip reason only after verified boundary arrival; damage coverage remains strict"}
+
+
+def adaptive_load_advance_mm(cfg: Dict[str, Any], base_advance_mm: float, *,
+                             prev_tip_x_mm: Optional[float] = None, current_tip_x_mm: Optional[float] = None,
+                             prev_hotspot_nodes: int = 0, current_hotspot_nodes: int = 0) -> Dict[str, Any]:
+    """Optional offline-proposed adaptive advance: reduce advance after rapid tip/hotspot growth."""
+    aa = (cfg.get("cycle") or {}).get("adaptive_advance") or {}
+    base = float(base_advance_mm)
+    if not bool(aa.get("enabled", False)):
+        return {"advance_mm": base, "triggered": False, "policy": "disabled",
+                "base_advance_mm": base, "factor": 1.0}
+    l0 = float(cfg["l0_mm"])
+    tip_growth = None
+    if prev_tip_x_mm is not None and current_tip_x_mm is not None:
+        tip_growth = abs(float(current_tip_x_mm) - float(prev_tip_x_mm))
+    tip_growth_l0 = (tip_growth / l0) if (tip_growth is not None and l0 > 0.0) else None
+    hot_growth = max(0, int(current_hotspot_nodes) - int(prev_hotspot_nodes))
+    tip_trigger = bool(tip_growth_l0 is not None and tip_growth_l0 >= float(aa.get("rapid_tip_growth_l0_mult", 4.0)) - 1e-12)
+    hot_trigger = bool(hot_growth >= int(aa.get("rapid_hotspot_growth_nodes", 100)))
+    triggered = tip_trigger or hot_trigger
+    factor = float(aa.get("advance_factor", 0.5))
+    min_adv = float(aa.get("min_advance_mm", min(base, l0 * 1e-2)))
+    reduced = max(min_adv, base * factor)
+    return {"advance_mm": float(reduced if triggered else base), "triggered": bool(triggered),
+            "policy": "rapid_growth_reduce_advance" if triggered else "unchanged",
+            "base_advance_mm": base, "factor": factor, "min_advance_mm": min_adv,
+            "tip_growth_mm": tip_growth, "tip_growth_l0": tip_growth_l0,
+            "hotspot_growth_nodes": int(hot_growth), "trigger_rule": {
+                "tip_growth_l0_mult": float(aa.get("rapid_tip_growth_l0_mult", 4.0)),
+                "hotspot_growth_nodes": int(aa.get("rapid_hotspot_growth_nodes", 100))}}
+
+
 def evaluate_coverage_guard(cfg: Dict[str, Any], metrics: Dict[str, Any]) -> Dict[str, Any]:
     """Generic post-cycle coverage guard (pure evaluation of backend raw mesh metrics)."""
     guard = cfg.get("coverage_guard") or (cfg.get("cycle") or {}).get("coverage_guard") or {}
@@ -1205,6 +1267,7 @@ def evaluate_coverage_guard(cfg: Dict[str, Any], metrics: Dict[str, Any]) -> Dic
     else:
         out["reasons"].append("COVERAGE_AHEAD_H_METRICS_MISSING")
     n_coarse = int(raw.get("n_coarse_elems") or 0)
+    exempt = _tip_boundary_arrival_verification(cfg, raw, guard)
     if n_coarse > 0:
         dist = raw.get("tip_to_coarse_refined_boundary_mm")
         if dist is None or _clean_float(dist) is None:
@@ -1214,8 +1277,12 @@ def evaluate_coverage_guard(cfg: Dict[str, Any], metrics: Dict[str, Any]) -> Dic
             margin_l0 = float(guard.get("tip_margin_l0", 2.0))
             margin_mm = margin_l0 * l0
             if l0 > 0.0 and dval <= margin_mm + 1e-12:
-                out["reasons"].append(
-                    f"COVERAGE_TIP_WITHIN_{margin_l0:g}L0_COARSE_BOUNDARY_{dval:.6f}MM_{dval/l0:.3f}L0")
+                if exempt.get("verified"):
+                    exempt["exempted"] = True
+                else:
+                    out["reasons"].append(
+                        f"COVERAGE_TIP_WITHIN_{margin_l0:g}L0_COARSE_BOUNDARY_{dval:.6f}MM_{dval/l0:.3f}L0")
+    out["tip_boundary_exemption"] = exempt
     out["passed"] = not out["reasons"]
     return out
 

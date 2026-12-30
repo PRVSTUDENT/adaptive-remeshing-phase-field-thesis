@@ -1,0 +1,141 @@
+{
+  "schema": "CYCLE6_BOUNDARY_FIX_OFFLINE_ESTIMATE_V1",
+  "date": "2026-12-30",
+  "l0_mm": 0.0075,
+  "h_fine_mm": 0.00375,
+  "cases": {
+    "accepted_cycle5": {
+      "elements": 7186,
+      "boundary_band_target_elem_counts": {
+        "boundary_core": 0,
+        "boundary_ring1": 0,
+        "boundary_ring2": 0
+      },
+      "elements_target_tightened": 0,
+      "elements_newly_targeted_from_none": 0,
+      "old_estimated_leaves": 7471.0,
+      "new_estimated_leaves": 7471.0,
+      "delta_leaves_from_boundary_band": 0.0,
+      "delta_pct": 0.0,
+      "core_incident_audit_before_fix": {
+        "passed": false,
+        "coarse_incident_nodes": 6,
+        "boundary_coarse_incident_nodes": 0,
+        "coarse_incident_elems": 10,
+        "max_incident_h_mm": 0.006515701804101568
+      },
+      "estimated_added_leaves_if_incident_coarse_elements_refined": 30.0
+    },
+    "rejected_att01": {
+      "elements": 7613,
+      "boundary_band_target_elem_counts": {
+        "boundary_core": 0,
+        "boundary_ring1": 0,
+        "boundary_ring2": 0
+      },
+      "elements_target_tightened": 0,
+      "elements_newly_targeted_from_none": 0,
+      "old_estimated_leaves": 8612.0,
+      "new_estimated_leaves": 8612.0,
+      "delta_leaves_from_boundary_band": 0.0,
+      "delta_pct": 0.0,
+      "core_incident_audit_before_fix": {
+        "passed": false,
+        "coarse_incident_nodes": 33,
+        "boundary_coarse_incident_nodes": 0,
+        "coarse_incident_elems": 49,
+        "max_incident_h_mm": 0.02026642617730194
+      },
+      "estimated_added_leaves_if_incident_coarse_elements_refined": 1032.0
+    },
+    "rejected_att02": {
+      "elements": 9374,
+      "boundary_band_target_elem_counts": {
+        "boundary_core": 2,
+        "boundary_ring1": 9,
+        "boundary_ring2": 14
+      },
+      "elements_target_tightened": 25,
+      "elements_newly_targeted_from_none": 14,
+      "old_estimated_leaves": 9962.0,
+      "new_estimated_leaves": 10100.0,
+      "delta_leaves_from_boundary_band": 138.0,
+      "delta_pct": 1.3852640032122063,
+      "core_incident_audit_before_fix": {
+        "passed": false,
+        "coarse_incident_nodes": 22,
+        "boundary_coarse_incident_nodes": 0,
+        "coarse_incident_elems": 26,
+        "max_incident_h_mm": 0.024403900999636394
+      },
+      "estimated_added_leaves_if_incident_coarse_elements_refined": 630.0
+    },
+    "rejected_att03": {
+      "elements": 10721,
+      "boundary_band_target_elem_counts": {
+        "boundary_core": 2,
+        "boundary_ring1": 6,
+        "boundary_ring2": 19
+      },
+      "elements_target_tightened": 27,
+      "elements_newly_targeted_from_none": 19,
+      "old_estimated_leaves": 10946.0,
+      "new_estimated_leaves": 11042.0,
+      "delta_leaves_from_boundary_band": 96.0,
+      "delta_pct": 0.8770327060113283,
+      "core_incident_audit_before_fix": {
+        "passed": false,
+        "coarse_incident_nodes": 45,
+        "boundary_coarse_incident_nodes": 3,
+        "coarse_incident_elems": 34,
+        "max_incident_h_mm": 0.015938004893964033
+      },
+      "estimated_added_leaves_if_incident_coarse_elements_refined": 414.0
+    }
+  },
+  "cycle6_rejected_cost": {
+    "attempts": [
+      {
+        "attempt_id": "cycle06_att01_h0",
+        "elems": 7613,
+        "solve_sec": 1438.542624,
+        "pre_sec": 26.226073,
+        "total_cycle_sec": 1567.444667
+      },
+      {
+        "attempt_id": "cycle06_att02_h0",
+        "elems": 9374,
+        "solve_sec": 2083.854873,
+        "pre_sec": 38.40843,
+        "total_cycle_sec": 2251.175544
+      },
+      {
+        "attempt_id": "cycle06_att03_h0",
+        "elems": 10721,
+        "solve_sec": 2578.190371,
+        "pre_sec": 45.130213,
+        "total_cycle_sec": 2771.051407
+      }
+    ],
+    "rejected_solve_sec_sum": 6100.5878680000005,
+    "rejected_total_cycle_sec_sum": 6589.671618
+  },
+  "adaptive_advance_quantification": {
+    "c5_to_c6_att1_trigger": {
+      "advance_mm": 0.0003,
+      "triggered": true,
+      "policy": "rapid_growth_reduce_advance",
+      "base_advance_mm": 0.0006,
+      "factor": 0.5,
+      "min_advance_mm": 0.0003,
+      "tip_growth_mm": 0.26463778800999993,
+      "tip_growth_l0": 35.285038401333324,
+      "hotspot_growth_nodes": 1011,
+      "trigger_rule": {
+        "tip_growth_l0_mult": 4.0,
+        "hotspot_growth_nodes": 100
+      }
+    },
+    "quantified_cost_benefit": "If rapid-growth reduction 0.0006->0.0003 had been active after c6 att1, the next step would halve the load advance; illustrative avoided rejected solve is one cycle6 attempt solve 1438.54-2083.85 s (measured), compared with boundary/incident refinement added leaves estimated above. No live cost claim; offline design only."
+  }
+}
