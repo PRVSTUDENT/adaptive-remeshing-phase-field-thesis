@@ -1,0 +1,102 @@
+{
+  "schema": "LPC_HARVEST_AND_CONTINUATION_SUBMISSION_RECEIPT_V1",
+  "date": "2026-12-30",
+  "harvest_summary": "results/validation/adaptive_increment_controller_v1/ALL_FOUR_LP_HARVEST_SUMMARY_20261230.json",
+  "harvest": [
+    {
+      "job_id": "1431993",
+      "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+      "termination_reason": "COVERAGE_GUARD_MAX_LOCAL_PATCHES_4_PRESERVE_FOR_REVIEW",
+      "severed": false,
+      "last_accepted_cycle": 26
+    },
+    {
+      "job_id": "1431994",
+      "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+      "termination_reason": "COVERAGE_GUARD_MAX_LOCAL_PATCHES_4_PRESERVE_FOR_REVIEW",
+      "severed": false,
+      "last_accepted_cycle": 4
+    },
+    {
+      "job_id": "1431995",
+      "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+      "termination_reason": "COVERAGE_GUARD_MAX_LOCAL_PATCHES_4_PRESERVE_FOR_REVIEW",
+      "severed": false,
+      "last_accepted_cycle": 6
+    },
+    {
+      "job_id": "1431996",
+      "status": "COMPLETED_SEVERANCE",
+      "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+      "severed": true,
+      "last_accepted_cycle": 8
+    }
+  ],
+  "continuations_submitted": [
+    {
+      "priority": 1,
+      "old_pbs": "1431993.mmaster02",
+      "new_pbs": "1432179.mmaster02",
+      "case": "case3",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPC_C26_R6",
+      "resume_cycle": 26,
+      "resume_attempt": "cycle26_att03_h0_r9",
+      "config_sha256": "AB7C3AE5C6F5AC241CACA9E2B3853F914A607CBB05E05156CEA133E8058E3ED7",
+      "manifest_sha256": "A37AEBFBA86B3C24D710B51B6304A509D1B2DA66C177034F5D97FF5F2C470C08",
+      "assertion": "PASS",
+      "verifyonly": "PASS_BOTH active0",
+      "state_after_17_55Z_approx": "R longq elapsed 00:00:43",
+      "submitted_notification": "initial post-qsub notify failed after PBS accepted; retry notification only succeeded rc0; no duplicate submission",
+      "state_after": "R longq elapsed 00:01:23"
+    },
+    {
+      "priority": 2,
+      "old_pbs": "1431994.mmaster02",
+      "new_pbs": "1432180.mmaster02",
+      "case": "case3",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPC_C4_R6",
+      "resume_cycle": 4,
+      "resume_attempt": "cycle04_att07_h1",
+      "config_sha256": "00260881C7F32BBCF92180A2F05C4317D9233ADE988E51B85BF1EC1F87F6957D",
+      "manifest_sha256": "BDFD2E6E846464992044CAF2915DBF487DFFBA6A30865640D7A94E4BBF9E2BCA",
+      "assertion": "PASS",
+      "verifyonly": "PASS_BOTH active0",
+      "state_after_17_55Z_approx": "R longq elapsed 00:00:10",
+      "submitted_notification": "ok",
+      "state_after": "R longq elapsed 00:00:50"
+    },
+    {
+      "priority": 3,
+      "old_pbs": "1431995.mmaster02",
+      "new_pbs": "1432181.mmaster02",
+      "case": "case2",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LPC_C6_R12",
+      "resume_cycle": 6,
+      "resume_attempt": "cycle06_att05_h1_r3",
+      "config_sha256": "E2647381EF3BE0B1949B941709CE88752338F4F27A39DA39E25447C05A5727C5",
+      "manifest_sha256": "EB5C8FB303F7EB107FAEA572E3270BF3AA23690868FDB842459451999024CD1C",
+      "assertion": "PASS",
+      "verifyonly": "PASS_BOTH active0",
+      "state_after_17_55Z_approx": "R longq elapsed 00:00:00",
+      "submitted_notification": "ok",
+      "state_after": "R longq elapsed 00:00:50"
+    }
+  ],
+  "severed_no_continuation": {
+    "pbs": "1431996.mmaster02",
+    "status": "COMPLETED_SEVERANCE",
+    "final_rf2_kN": 0.00033855742,
+    "pct_peak": 0.06505,
+    "complete_fracture_verified": true
+  },
+  "stopped_old_terminal": [
+    "1431993.mmaster02",
+    "1431994.mmaster02",
+    "1431995.mmaster02"
+  ],
+  "no_duplicates": true,
+  "once_only_accounting_preserved": true,
+  "model_used": "Command Code coordinator for harvest/diagnosis/tests/fix/packages/VerifyOnly/submissions/receipt/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/final-state checks.",
+  "monitoring_cron_new": "created after receipt; every 30 min for 1432179/1432180/1432181",
+  "qstat_final_check_utc": "2026-12-30T05:56:09Z"
+}
