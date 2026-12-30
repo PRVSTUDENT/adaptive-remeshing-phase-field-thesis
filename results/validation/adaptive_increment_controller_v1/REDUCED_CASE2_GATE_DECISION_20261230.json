@@ -1,0 +1,164 @@
+{
+  "schema": "REDUCED_CASE2_GATE_DECISION_20261230_V1",
+  "observed_utc": "2026-12-30T17:22:24Z",
+  "job_id": "1432481.mmaster02",
+  "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R2",
+  "pbs": "R longq elapsed04:25:13 at17:22:24Z",
+  "decision": "DO_NOT_SUBMIT_REDUCED_CASE3",
+  "gate_passed": false,
+  "blocker": "Reduced Case2 cycle6 has not advanced accepted cycles (still accepted_cycles=5) after three consecutive REJECTED_COVERAGE_GUARD attempts; cycle6 att4 LP level3 is prepared guard-passed but still solving at snapshot. Repeated coverage rejections show damage outside refined at right boundary (max_d1.0, tip_max_x1.0) and tip-to-coarse boundary0.0, while rejected RF2 collapsed from accepted c5 92.73% peak to 62.32%,37.73%,1.77% across c6 att1-3; rejected cycle work is now 58.66% of cumulative cycle cost. Local-patch remedy escalates 0->1->2->3 and att4 prepare covers45/45 centers pending0, but no accepted cycle has yet proven the remedy converges. Thus 'accepted cycle advancing / guard remedies working' is not yet established; fresh reduced Case3 not prepared or submitted; no Step0 images/PBS ID; no jobs disturbed; no Case1/4.",
+  "model_used": "free model stealth/glyph-cluster:free for read-only guarded-SSH qstat/checkpoint/history/prepare_meta/log/sta-msg inspection; coordinator for direct guarded-SSH qstat/checkpoint/full_history/prepare_meta/cycle_cost verification and gate judgment/PAD.",
+  "latest_accepted": {
+    "cycle": 5,
+    "attempt_id": "cycle05_att01_h0",
+    "status": "ACCEPTED",
+    "elems": 7186,
+    "u2_mm": 0.00726514,
+    "rf2_kN": 0.48280849,
+    "peak_rf2_kN": 0.52066708,
+    "rf2_pct_peak": 92.7288,
+    "max_d": 1.0,
+    "d_healing": 0,
+    "h_healing": 0,
+    "snap_exception": false,
+    "crack": {
+      "primary_tip_xy_mm": [
+        0.60920176919,
+        0.55419892692
+      ],
+      "tip_max_x_mm": 0.60920176919,
+      "path_ahead_mm": 0.0,
+      "secondary_components": 0,
+      "severance_reached": false,
+      "crack_exit_top_edge": null
+    }
+  },
+  "current_attempt": {
+    "cycle": 6,
+    "attempt_index": 4,
+    "attempt_id": "cycle06_att04_h0",
+    "started_utc": "2026-12-30T17:12:37Z",
+    "halving_level": 0,
+    "coverage_enlarge_level": 0,
+    "coverage_local_patch_level": 3,
+    "rejected_streak_in_cycle": 3,
+    "prepare_mesh_elems": 11575,
+    "q4": 8864,
+    "t3": 2711,
+    "nodes": 10511,
+    "u2_target_mm": 0.0078651429,
+    "u2_hold_mm": 0.0072651429,
+    "solver_activity": "ACTIVE: .lck present, .sta/.msg/.odb updated around17:20Z; Step2 inc19 started (inc18 completed, fraction .09730); .msg inc19 iter1 force equilibrium not yet achieved (normal active iteration); no abort/stop",
+    "reduced_audit": {
+      "iterations_used": 4,
+      "guard_after": {
+        "passed": true,
+        "h_max_mm": 0.0120125689,
+        "max_allowed_h_mm": 0.015,
+        "violating_elems": 0,
+        "target_elem_count": 4327
+      },
+      "local_patch": {
+        "enabled": true,
+        "patch_level": 3,
+        "centers_count": 45,
+        "covered_centers": 45,
+        "radius_mm": 0.0075,
+        "max_min_h_at_centers_mm": 0.0028502175,
+        "refined_h_ok": true,
+        "pending_elems_final": 0,
+        "sources": {
+          "coarse_ahead_element": 10,
+          "damage_outside_refined": 31,
+          "secondary_hotspot_outside": 1,
+          "tip_directional_ahead": 12,
+          "tip_within_2l0_coarse_boundary": 3
+        }
+      },
+      "zone_elem_counts": {
+        "core": 1631,
+        "wake": 1041,
+        "annulus": 438,
+        "ring1": 1094,
+        "ring2": 1164,
+        "transition": 2258,
+        "outside_target_coarse": 7248,
+        "local_patch": 1418,
+        "total": 11575
+      },
+      "separate_hotspot_components": 2,
+      "wake_coarsening_enabled": false
+    }
+  },
+  "cycle6_rejections": [
+    {
+      "attempt": "cycle06_att01_h0",
+      "elems": 7613,
+      "u2_mm": 0.00786514,
+      "rf2_kN": 0.32448518,
+      "rf2_pct_peak": 62.321,
+      "tip_max_x_mm": 0.8738395572,
+      "secondary_components": 2,
+      "reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_23_NODES_MAXD_1.0000",
+        "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS",
+        "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_6_ELEMS_MAXH_0.018256MM",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+      ]
+    },
+    {
+      "attempt": "cycle06_att02_h0",
+      "elems": 9374,
+      "u2_mm": 0.00786514,
+      "rf2_kN": 0.19643162,
+      "rf2_pct_peak": 37.7269,
+      "tip_max_x_mm": 0.9357851148,
+      "secondary_components": 2,
+      "reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_4_NODES_MAXD_0.9280",
+        "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_4_ELEMS_MAXH_0.022969MM",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+      ]
+    },
+    {
+      "attempt": "cycle06_att03_h0",
+      "elems": 10721,
+      "u2_mm": 0.00786514,
+      "rf2_kN": 0.009195118,
+      "rf2_pct_peak": 1.766,
+      "tip_max_x_mm": 1.0,
+      "secondary_components": 1,
+      "reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_4_NODES_MAXD_1.0000",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+      ]
+    }
+  ],
+  "cost": {
+    "attempt_rows": 11,
+    "accepted_cycle_attempts": 5,
+    "rejected_attempts": 5,
+    "total_cycle_sec": 15423.629,
+    "solve_sec": 14106.153,
+    "solve_share_pct": 91.46,
+    "preprocessing_sec": 242.878,
+    "preprocessing_share_pct": 1.57,
+    "postprocess_sec": 1074.5,
+    "rejected_cycle_sec": 9046.836,
+    "rejected_share_pct": 58.66,
+    "total_cutbacks": 0
+  },
+  "healing_snaps_preprocessing": "all recorded attempts d/h healing0; no snap exception in accepted cycle5; no preprocessing TypeError/traceback/stop; 0 cutbacks; current att4 guard prepared passed.",
+  "crack_assessment": "latest accepted c5 primary tip advanced from notch to(0.6092,0.5542), path_ahead0, secondary0, no severance/exit; however rejected c6 retries reached tip_max_x1.0/right boundary with secondary components, and guard rejects indicate unresolved localization at right boundary. Crack path plausibility is mixed and current c6 acceptance is unproven.",
+  "case3_submission": {
+    "submitted": false,
+    "pbs_id": null,
+    "queue_state": null,
+    "reason": "gate not passed; no fresh Case3 config/package/Step0 images/audit generated",
+    "no_case1_case4": true
+  },
+  "other_jobs_untouched": {
+    "1432179": "R longq 11:27:46 at17:22:24Z",
+    "1432180": "R longq 11:27:13"
+  }
+}
