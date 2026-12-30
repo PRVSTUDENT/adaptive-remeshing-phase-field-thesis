@@ -1,0 +1,274 @@
+{
+  "schema": "C3_REDUCED_FRESH_SUBMISSION_AND_3JOB_STATUS_RECEIPT_V1",
+  "date": "2026-12-30",
+  "action": "Cycle6 accepted/severs correctly -> prepared and queued exactly one fresh reduced Case3 with strict incident audit + boundary band + tip-boundary exemption; adaptive advance disabled; no Case1/4; no duplicates.",
+  "case2_1432481": {
+    "schema": "C2_REDUCED_1432481_COMPLETED_SEVERANCE_RECEIPT_V1",
+    "date": "2026-12-30",
+    "job_id": "1432481.mmaster02",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R2",
+    "pbs": {
+      "job_state": "F",
+      "Exit_status": 0,
+      "obittime_local": "Wed Dec 30 19:02:29 2026",
+      "walltime": "05:06:52",
+      "exec_host": "mnode012/0"
+    },
+    "driver": {
+      "status": "COMPLETED_SEVERANCE",
+      "phase": "terminal",
+      "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+      "accepted_cycles": 6,
+      "final_cycle": 6,
+      "final_attempt": "cycle06_att04_h0",
+      "accepted_utc": "2026-12-30T18:02:18Z"
+    },
+    "final_accepted": {
+      "status": "ACCEPTED",
+      "elems": 11575,
+      "q4": 8864,
+      "t3": 2711,
+      "nodes": 10511,
+      "u2_mm": 0.00786514,
+      "rf2_kN": 0.0021876338,
+      "peak_rf2_kN": 0.52066708,
+      "rf2_pct_peak": 0.4202,
+      "severance_threshold_kN": 0.026033354,
+      "severance_reached": true,
+      "max_d": 1.0,
+      "d_healing": 0,
+      "h_healing": 0,
+      "snap_exception": false,
+      "rf2_hold_end_jump_pct": -0.2740527616,
+      "primary_tip_xy_mm": [
+        0.60920176919,
+        0.55419892692
+      ],
+      "tip_max_x_mm": 1.0,
+      "path_ahead_mm": 0.0,
+      "secondary_damage_component_count": 1,
+      "coverage_guard_passed": true,
+      "damage_outside_refined_new_nodes": 0,
+      "tip_ahead_4l0_coarse_elems": 0,
+      "tip_to_coarse_refined_boundary_mm": 0.0204541936,
+      "tip_to_coarse_refined_boundary_l0": 2.7272258121,
+      "path_ahead_guard_passed": true,
+      "solver_status": "SOLVED",
+      "exit_status": 0,
+      "solver_wall_sec": 2758.0580604
+    },
+    "prior_cycle6_rejections": 3,
+    "verdict": "cycle6 accepted/severed correctly: terminal RF2 0.42% peak <=5%, tip_max_x reached right boundary1.0, accepted gate pass, zero healing, no snap, coverage/path guards passed; Job F Exit0.",
+    "model_used": "Command Code coordinator + free model stealth/glyph-cluster:free guarded-SSH live inspection; coordinator direct fetch of checkpoint/full_history/run_summary/driver.log"
+  },
+  "case3_1432179": {
+    "job_id": "1432179.mmaster02",
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPC_C26_R6",
+    "pbs": {
+      "state": "F",
+      "Exit_status": 0,
+      "obittime_local": "Wed Dec 30 19:05:58 2026",
+      "walltime": "12:11:28",
+      "exec_host": "mnode005/0"
+    },
+    "driver_status": "COMPLETED_SEVERANCE",
+    "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+    "accepted_cycles": 30,
+    "final_cycle": 30,
+    "final_attempt": "cycle30_att01_h0_r12",
+    "accepted_utc": "2026-12-30T18:05:51Z",
+    "final_accepted": {
+      "status": "ACCEPTED_SNAP_EXCEPTION",
+      "elems": 76306,
+      "u2_mm": 0.27031895,
+      "rf2_kN": 0.003762401,
+      "peak_rf2_kN": 4.7555836,
+      "rf2_pct_peak": 0.0791,
+      "severance_threshold_kN": 0.23777918,
+      "severance_reached": true,
+      "primary_tip_x_mm": 35.528198023,
+      "tip_max_x_mm": 65.0,
+      "secondary_damage_component_count": 2,
+      "d_healing": 0,
+      "h_healing": 0,
+      "snap_exception_applied": true,
+      "snap_reason": "RF2_HOLD_JUMP_-7.2510PCT_OUTSIDE_PM5PCT",
+      "solver_wall_sec": 2957.404444,
+      "preprocessing_wall_sec": 4685.491621
+    },
+    "verdict": "completed severance correctly; F Exit0; coverage/path gates accepted"
+  },
+  "case3_1432180": {
+    "job_id": "1432180.mmaster02",
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPC_C4_R6",
+    "pbs": {
+      "state": "R",
+      "queue": "longq",
+      "sess_id": "760347",
+      "exec_host": "mnode005/1",
+      "elapsed": "12:34:11 at18:29:21Z"
+    },
+    "checkpoint": {
+      "status": "RUNNING",
+      "accepted_cycles": 6,
+      "current_cycle": 7,
+      "attempt_index": 4,
+      "in_progress": "cycle07_att04_h1_r4",
+      "halving_level": 1,
+      "target_u2_mm": 0.105378874,
+      "coverage_local_patch_level": 2,
+      "rejected_streak_in_cycle": 3,
+      "saved_at_utc": "2026-12-30T17:53:03Z",
+      "peak_rf2_kN": 4.8243558
+    },
+    "latest_accepted": {
+      "cycle": 6,
+      "attempt_id": "cycle06_att03_h1_r4",
+      "status": "ACCEPTED_DOCUMENTED_SNAP",
+      "elems": 64297,
+      "u2_mm": 0.099128874,
+      "rf2_kN": 2.832176,
+      "rf2_pct_peak": 58.7058,
+      "primary_tip_xy_mm": [
+        27.310097735,
+        67.699549878
+      ],
+      "tip_max_x_mm": 27.310097735,
+      "path_ahead_mm": 3.43604008,
+      "secondary_damage_component_count": 1,
+      "severance_reached": false,
+      "d_healing": 0,
+      "h_healing": 0,
+      "snap_exception_applied": true,
+      "snap_reason": "RF2_HOLD_JUMP_-10.1837PCT_OUTSIDE_PM5PCT"
+    },
+    "latest_attempt_outcome": {
+      "attempt": "cycle07_att03_h0_r4",
+      "status": "REJECTED_GATE_BREACH",
+      "reasons": [
+        "RF2_HOLD_JUMP_-9.9265PCT_OUTSIDE_PM5PCT"
+      ],
+      "rf2_kN": 2.183811,
+      "elems": 68105,
+      "rollback": "halve to h1/new advance0.00625/target0.105378874"
+    },
+    "stalled_assessment": {
+      "stalled": true,
+      "evidence": "PBS R session760347 but no cycle07_att04_h1_r4 prepare_meta/.com/.sta/.msg/.lck/.odb; attempt dir empty; no subsequent driver log events after att04 start17:53:03Z; latest output17:53; no matching driver/solver process visible at18:29UTC check (~39min no output).",
+      "action": "Reported read-only; not disturbed; immediate/ASAP recheck advised."
+    }
+  },
+  "new_case3_1432524": {
+    "job_id": "1432524.mmaster02",
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+    "submitted": true,
+    "pbs": {
+      "state": "R",
+      "queue": "longq",
+      "sess_id": "803140",
+      "exec_host": "mnode005/0",
+      "stime_local": "Wed Dec 30 19:28:40 2026",
+      "elapsed": "00:00:28 at18:29:21Z",
+      "walltime_limit": "168:00:00"
+    },
+    "checkpoint": {
+      "status": "RUNNING",
+      "phase": "coarse_donor",
+      "config_sha256": "27C3B402DA31FAC11D3A60C53F37550F1C101A84C27EB897D797C8432ED08F73",
+      "accepted_cycles": 0,
+      "current_cycle": 1,
+      "attempt_index": 1,
+      "in_progress": "coarse_donor",
+      "donor": null,
+      "termination_reason": null,
+      "saved_at_utc": "2026-12-30T18:28:47Z"
+    },
+    "live_proof": {
+      "active_session": true,
+      "latest_output": "driver.log 302B/checkpoint906B/config_snapshot14095B at18:28:47Z; driver_start+coarse_donor_start; donor dir empty (early startup)",
+      "assessment": "healthy active coarse_donor startup, not exited/stalled"
+    },
+    "package": {
+      "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_r1.json",
+      "config_sha256": "DD65A6121DB8C4AA7E39E9019C406A27A106D0FC86BB4973DC3BE6F60DE07439",
+      "manifest_sha256": "835D62F5BDA80F712FD448391FC7715C80FB152493117F824120FB15CEC6858F",
+      "pbs_sha256": "0EECDF061A161D139D619CA19E13914139363071C9805C1EC7A628BBB150E71E",
+      "bundle_sha256": "A57F16FDFE1876168774B540F4C968B05E7E2FC08AE524402C50E46647B0959A",
+      "contract_id": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_REDUCED_FRESH_R1",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_r1_lq64_entryq",
+      "out_dir": "P1_case3_singlejob_v2d030_reduced_fresh_r1_lq64_entryq",
+      "assertion": {
+        "pass": true,
+        "fresh_start_resume_cycle": null,
+        "step0_nphys": 18453,
+        "expected_case": "case3",
+        "expected_holes": 3
+      },
+      "boundary_fix": {
+        "strict_incident_audit": true,
+        "boundary_band_enabled": true,
+        "tip_boundary_exemption_enabled": true,
+        "adaptive_advance_enabled": false,
+        "wake_coarsening_enabled": false
+      },
+      "verifyonly": {
+        "passed": true,
+        "datacheck": "PASS_BOTH",
+        "active_jobs": 1
+      },
+      "tests": "30/30 passed in1406.96s (reduced+guard/local-patch/consolidated/boundary/convergence/epoch)",
+      "step0": {
+        "initial_coarse_elems": 4671,
+        "step0_refined_elems": 18453,
+        "q4": 9280,
+        "t3": 9173,
+        "nodes": 14848,
+        "zone_elem_counts": {
+          "disc": 2119,
+          "annulus": 5118,
+          "transition": 2854,
+          "outside_coarse": 8362,
+          "total": 18453
+        },
+        "disc_max_h_over_l0": 0.44099026966601984,
+        "annulus_max_h_over_l0": 0.45456586276713756,
+        "audit_path": "results/validation/adaptive_increment_controller_v1/C3_REDUCED_FRESH_STEP0_PREVIEW_20261230/C3_REDUCED_FRESH_V2D030_STEP0_AUDIT.json",
+        "images": {
+          "mesh_only": "results/validation/adaptive_increment_controller_v1/C3_REDUCED_FRESH_STEP0_PREVIEW_20261230/C3_REDUCED_FRESH_V2D030_STEP0_mesh_only.png",
+          "damage_only": "results/validation/adaptive_increment_controller_v1/C3_REDUCED_FRESH_STEP0_PREVIEW_20261230/C3_REDUCED_FRESH_V2D030_STEP0_damage_only.png"
+        },
+        "image_manifest": [
+          {
+            "case_id": "case3",
+            "kind": "step0_mesh_only",
+            "repository_relative_path": "results/validation/adaptive_increment_controller_v1/C3_REDUCED_FRESH_STEP0_PREVIEW_20261230/C3_REDUCED_FRESH_V2D030_STEP0_mesh_only.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/985f169fb614b3cab0c72bfe76a299f9575a7782/results/validation/adaptive_increment_controller_v1/C3_REDUCED_FRESH_STEP0_PREVIEW_20261230/C3_REDUCED_FRESH_V2D030_STEP0_mesh_only.png",
+            "source_revision": "985f169fb614b3cab0c72bfe76a299f9575a7782"
+          },
+          {
+            "case_id": "case3",
+            "kind": "step0_damage_only",
+            "repository_relative_path": "results/validation/adaptive_increment_controller_v1/C3_REDUCED_FRESH_STEP0_PREVIEW_20261230/C3_REDUCED_FRESH_V2D030_STEP0_damage_only.png",
+            "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/985f169fb614b3cab0c72bfe76a299f9575a7782/results/validation/adaptive_increment_controller_v1/C3_REDUCED_FRESH_STEP0_PREVIEW_20261230/C3_REDUCED_FRESH_V2D030_STEP0_damage_only.png",
+            "source_revision": "985f169fb614b3cab0c72bfe76a299f9575a7782"
+          }
+        ]
+      }
+    }
+  },
+  "live_monitor_proof": {
+    "checked_utc": "2026-12-30T18:31:53Z",
+    "active_pbs_sessions": {
+      "1432524": "R session803140 mnode005/0",
+      "1432180": "R session760347 mnode005/1"
+    },
+    "latest_outputs": {
+      "1432524": "checkpoint18:28:47Z phase coarse_donor",
+      "1432180": "latest17:53:03Z att03 completion; att04 no files (stalled signature)"
+    },
+    "next_check_utc": "2026-12-30T19:02:00Z (30min live free-model check); 1432180 immediate/ASAP stalled recheck",
+    "note": "Live free-model guarded-SSH proof performed; cron alone is not monitoring."
+  },
+  "model_used": "Command Code coordinator for live direct guarded-SSH qstat/checkpoint/history/log verification, package construction/registration/upload/VerifyOnly/tests/submission/PAD; free model stealth/glyph-cluster:free for guarded-SSH live qstat/checkpoint/log/attempt/prepare_meta/process proof inspection of 1432481/1432179/1432180/1432524.",
+  "no_forbidden": "No Case1/Case4; no duplicates; 1432180 not disturbed; no continuation submitted for completed severed 1432481/1432179."
+}
