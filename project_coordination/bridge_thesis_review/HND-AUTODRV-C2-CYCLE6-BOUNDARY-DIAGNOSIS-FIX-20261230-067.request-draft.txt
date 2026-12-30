@@ -1,0 +1,573 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C2-CYCLE6-BOUNDARY-DIAGNOSIS-FIX-20261230-067]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C2-CYCLE6-BOUNDARY-DIAGNOSIS-FIX-20261230-067",
+  "task_id": "AUTODRV_C2_CYCLE6_BOUNDARY_DIAGNOSIS_FIX_20261230_067",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Offline cycle6 diagnosis/fix design/tests (no running job/Case3 touched): att1-3 outside nodes all incident elements coarse h/l0 .52-3.06; old min-h patch audit passed .002846<=.00375 at old centers only; LP1/LP2 extent .907/.963 not clipped but lagged new damage, LP3 x=1 radius1.0075 would clip; tip x=1 permanent TIP_WITHIN. Implemented strict core incident audit/refinement + boundary-aware narrow band (8l0 trigger,4l0 core,graded rings) + verified tip-boundary path-ahead exemption (damage strict) + optional adaptive advance; fail-before 4/4, pass-after4/4, reduced/guard15/15; receiver smokes c5 7186->7613 (+5.94%) and att3 10721->11281 (+5.2%) audit/guard clean; boundary-band leaf proxy +96-138 vs rejected solve6100.59s. Request review.",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "cc25bc3d41184e8e20c13fb6fd62fcaff062fef4",
+  "model_used": {
+    "free_model": [
+      "stealth/glyph-cluster:free used prior live guarded-SSH qstat/checkpoint/history/prepare_meta/log inspection"
+    ],
+    "coordinator": "Command Code coordinator for read-only guarded-SSH snapshot/prepare/history fetch, incident-h audit, implementation of local generic fixes, fail-before/pass-after tests, receiver smokes, offline cost/element estimates and PAD."
+  },
+  "read_only_running_job": "No running job or config/bundle modified; no stop/restart/submit; no Case3/Case1/Case4 submission.",
+  "report_path": "results/validation/adaptive_increment_controller_v1/C2_CYCLE6_FAILURE_DIAGNOSIS_DESIGN_FIX_20261230.json",
+  "audit_report_path": "results/validation/adaptive_increment_controller_v1/C2_CYCLE6_FAILURE_AUDIT_20261230.json",
+  "estimate_path": "results/validation/adaptive_increment_controller_v1/CYCLE6_BOUNDARY_FIX_OFFLINE_ESTIMATE_20261230.json",
+  "smoke_path": "results/validation/adaptive_increment_controller_v1/OFFLINE_RECEIVER_STRICT_INCIDENT_SMOKE_20261230.json",
+  "diagnosis": {
+    "att1": {
+      "guard_reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_23_NODES_MAXD_1.0000",
+        "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS",
+        "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_6_ELEMS_MAXH_0.018256MM",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+      ],
+      "outside_nodes": 23,
+      "outside_node_coords_d": [
+        [
+          143,
+          [
+            0.80608004,
+            0.63665092
+          ],
+          0.9974
+        ],
+        [
+          145,
+          [
+            0.87383956,
+            0.63064742
+          ],
+          0.5496
+        ],
+        [
+          1524,
+          [
+            0.80538791,
+            0.65987259
+          ],
+          0.3698
+        ],
+        [
+          2052,
+          [
+            0.88750511,
+            0.63967961
+          ],
+          0.3025
+        ],
+        [
+          2054,
+          [
+            0.84788507,
+            0.65814942
+          ],
+          0.305
+        ],
+        [
+          2105,
+          [
+            0.86154926,
+            0.64393955
+          ],
+          0.7649
+        ],
+        [
+          2106,
+          [
+            0.83412993,
+            0.64162469
+          ],
+          1.0
+        ],
+        [
+          2148,
+          [
+            0.84843266,
+            0.62956011
+          ],
+          0.9468
+        ],
+        [
+          2181,
+          [
+            0.862252,
+            0.61786038
+          ],
+          0.3052
+        ],
+        [
+          2189,
+          [
+            0.82164907,
+            0.62536263
+          ],
+          0.5101
+        ],
+        [
+          2646,
+          [
+            0.81923884,
+            0.65245849
+          ],
+          0.6704
+        ],
+        [
+          6384,
+          [
+            0.81593761,
+            0.61737168
+          ],
+          0.301
+        ],
+        [
+          6385,
+          [
+            0.81386456,
+            0.63100678
+          ],
+          0.8128
+        ],
+        [
+          6386,
+          [
+            0.8003068,
+            0.62850392
+          ],
+          0.5775
+        ],
+        [
+          6388,
+          [
+            0.8081222,
+            0.6229378
+          ],
+          0.3986
+        ],
+        [
+          6391,
+          [
+            0.81265944,
+            0.6445547
+          ],
+          1.0
+        ],
+        [
+          6392,
+          [
+            0.81231338,
+            0.65616554
+          ],
+          0.4282
+        ],
+        [
+          6393,
+          [
+            0.80483815,
+            0.64988732
+          ],
+          0.8115
+        ],
+        [
+          6496,
+          [
+            0.8278895,
+            0.63349366
+          ],
+          0.9659
+        ],
+        [
+          6497,
+          [
+            0.82668439,
+            0.64704159
+          ],
+          0.9721
+        ],
+        [
+          6498,
+          [
+            0.82027447,
+            0.63902418
+          ],
+          1.0
+        ],
+        [
+          6505,
+          [
+            0.8410075,
+            0.64988706
+          ],
+          0.8064
+        ],
+        [
+          6507,
+          [
+            0.83305436,
+            0.65654394
+          ],
+          0.4025
+        ]
+      ],
+      "incident_h_range_mm": [
+        0.005537,
+        0.020266
+      ],
+      "incident_h_over_l0_range": [
+        0.7382,
+        2.7022
+      ],
+      "unique_coarse_incident_elems": 43,
+      "local_patch": "disabled LP0; no prepared patch centers; no clipping",
+      "old_min_audit": "not enabled; no incident-min-h check",
+      "core_nodes_with_coarse_incident": 33,
+      "boundary_coarse_nodes": 0
+    },
+    "att2": {
+      "guard_reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_4_NODES_MAXD_0.9280",
+        "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_4_ELEMS_MAXH_0.022969MM",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+      ],
+      "outside_node_coords_d": [
+        [
+          146,
+          [
+            0.91619272,
+            0.64021498
+          ],
+          0.928
+        ],
+        [
+          1725,
+          [
+            0.93578511,
+            0.6474728
+          ],
+          0.7454
+        ],
+        [
+          2539,
+          [
+            0.95589936,
+            0.64177692
+          ],
+          0.3344
+        ],
+        [
+          6429,
+          [
+            0.91075234,
+            0.62703107
+          ],
+          0.6541
+        ]
+      ],
+      "incident_h_range_mm": [
+        0.003926,
+        0.022969
+      ],
+      "incident_h_over_l0_range": [
+        0.5234,
+        3.0625
+      ],
+      "unique_coarse_incident_elems": 14,
+      "actual_prepare_lp": {
+        "centers": 30,
+        "radius_mm": 0.0075,
+        "max_center_x_mm": 0.89979857205,
+        "extent_beyond_x_mm": 0.90729857205,
+        "clipped_at_right_boundary": false,
+        "outside_nodes_covered": 0,
+        "outside_nodes_total": 4
+      },
+      "old_min_audit": {
+        "centers_containing_elements": 30,
+        "max_min_h_at_centers_mm": 0.002846,
+        "max_all_incident_h_at_centers_mm": 0.002846,
+        "centers_with_coarse_incident": 0,
+        "refined_h_ok": true,
+        "blind_spot": "checked old patch centers only; newly damaged nodes .916-.956 outside patch were never audited"
+      },
+      "core_nodes_with_coarse_incident": 22,
+      "boundary_coarse_nodes": 0
+    },
+    "att3": {
+      "guard_reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_4_NODES_MAXD_1.0000",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+      ],
+      "outside_node_coords_d": [
+        [
+          65,
+          [
+            1.0,
+            0.62
+          ],
+          0.8265
+        ],
+        [
+          66,
+          [
+            1.0,
+            0.66000003
+          ],
+          0.6418
+        ],
+        [
+          701,
+          [
+            1.0,
+            0.63999999
+          ],
+          1.0
+        ],
+        [
+          7213,
+          [
+            0.90613388,
+            0.65551454
+          ],
+          0.3228
+        ]
+      ],
+      "incident_h_range_mm": [
+        0.004007,
+        0.015938
+      ],
+      "incident_h_over_l0_range": [
+        0.5343,
+        2.1251
+      ],
+      "unique_coarse_incident_elems": 14,
+      "actual_prepare_lp": {
+        "centers": 39,
+        "radius_mm": 0.0075,
+        "max_center_x_mm": 0.9558993578,
+        "extent_beyond_x_mm": 0.9633993578,
+        "clipped_at_right_boundary": false,
+        "outside_nodes_covered": 0,
+        "outside_nodes_total": 4,
+        "note": "x=1.0 boundary nodes were newly damaged during solve; not in pre-solve LP2 centers; next LP3 candidates include x=1.0 and radius would extend1.0075 (half-disc clip)"
+      },
+      "old_min_audit": {
+        "centers_containing_elements": 39,
+        "max_min_h_at_centers_mm": 0.002846,
+        "max_all_incident_h_at_centers_mm": 0.002846,
+        "centers_with_coarse_incident": 0,
+        "refined_h_ok": true,
+        "blind_spot": "old centers only; new right-boundary nodes outside patch not audited"
+      },
+      "core_nodes_with_coarse_incident": 45,
+      "boundary_coarse_nodes": 3
+    }
+  },
+  "root_causes": [
+    "Patch audit used min containing h at previous patch centers only, never auditing all incident elements at d>=0.30 nodes; min-h passed (.002846<=.00375) while newly damaged nodes had only coarse incident elements up to h/l0 3.06.",
+    "LP1/LP2 prepared patch centers/radius were not clipped at right boundary (extent .907/.963<1) but lagged new rightward damage; newly damaged boundary nodes x=1 were never in pre-solve patch; LP3 centers atx=1 would extend radius to1.0075 (clipped half-disc).",
+    "No boundary-aware narrow final band for hotspot/tip near boundary; no tip-at-boundary path-ahead exemption; tip at x=1 gave tip_to_coarse_boundary0.0 and permanently triggered TIP_WITHIN_2L0 even after boundary arrival; damage coverage remained strict but unresolved."
+  ],
+  "proposed_generic_fix": {
+    "1_patch_audit_incident_elements": {
+      "helper": "audit_core_node_incident_h(mesh,d_node,h_allowed,damage_threshold=0.30)",
+      "rule": "every incident Q4/T3 at every d>=0.30 core node and plate-boundary core/boundary node must have h<=l0/2; receiver marks all core-incident elements for refinement, tracks core_incident_pending_elems until zero, and raises CORE_INCIDENT_H_GUARD_UNSATISFIED if residual coarse incidents remain; old center min-h retained as supplemental only."
+    },
+    "2_boundary_aware_narrow_final_band": {
+      "helper": "reduced_refinement_model boundary_bands / reduced_refinement_query",
+      "trigger": "any hotspot component or tip within 8*l0 of any plate boundary",
+      "geometry": "origin at hotspot centroid toward nearest boundary point (hotspot-to-boundary direction); core width 4*l0 (half 2*l0) h<=l0/2 from 1*l0 behind origin to boundary; graded rings widths 2*l0 (h<=l0) and 4*l0 (h<=2*l0); no hard-coded side/path"
+    },
+    "3_tip_at_boundary_exemption": {
+      "helper": "_tip_boundary_arrival_verification + evaluate_coverage_guard",
+      "rule": "only when tip coordinate is on a plate boundary within tol1e-5 mm verify boundary arrival; suppress only COVERAGE_TIP_WITHIN path-ahead reason; all damage-outside/coarse-ahead/coverage reasons remain strict; exemption recorded in out.tip_boundary_exemption"
+    },
+    "4_optional_adaptive_advance": {
+      "helper": "adaptive_load_advance_mm",
+      "rule": "reduce advance by factor0.5 (min0.0003) after rapid tip growth>=4*l0 or hotspot growth>=100 nodes; saved c5->c6 tip delta35.3*l0 and hotspot+1011 triggers0.0006->0.0003",
+      "offline_quantification": {
+        "c5_to_c6_att1_trigger": {
+          "advance_mm": 0.0003,
+          "triggered": true,
+          "policy": "rapid_growth_reduce_advance",
+          "base_advance_mm": 0.0006,
+          "factor": 0.5,
+          "min_advance_mm": 0.0003,
+          "tip_growth_mm": 0.26463778800999993,
+          "tip_growth_l0": 35.285038401333324,
+          "hotspot_growth_nodes": 1011,
+          "trigger_rule": {
+            "tip_growth_l0_mult": 4.0,
+            "hotspot_growth_nodes": 100
+          }
+        },
+        "quantified_cost_benefit": "If rapid-growth reduction 0.0006->0.0003 had been active after c6 att1, the next step would halve the load advance; illustrative avoided rejected solve is one cycle6 attempt solve 1438.54-2083.85 s (measured), compared with boundary/incident refinement added leaves estimated above. No live cost claim; offline design only."
+      }
+    }
+  },
+  "tests": {
+    "new_file": "results/validation/adaptive_increment_controller_v1/tests/test_reduced_case6_boundary_fixes_v1.py",
+    "fail_before": "4/4 FAILED: test_01 missing audit helper; test_02 old target0.015 not0.00375; test_03 TIP_WITHIN remained; test_04 missing adaptive helper",
+    "pass_after": "4/4 PASSED using saved cycle6 snapshots",
+    "regression": "test_reduced_refinement_v1 + test_guard_remedy_local_patch_invariants_v1 + new suite 15/15 PASSED in130.96s"
+  },
+  "offline_estimates": {
+    "receiver_smokes": {
+      "accepted_c5": {
+        "donor_elems": 7186,
+        "built_elems": 7613,
+        "added": 427,
+        "added_pct": 5.94,
+        "core_audit_passed": true,
+        "guard_passed": true,
+        "violating_elems": 0
+      },
+      "rejected_att3": {
+        "donor_elems": 10721,
+        "built_elems": 11281,
+        "added": 560,
+        "added_pct": 5.22,
+        "core_audit_passed": true,
+        "guard_passed": true,
+        "violating_elems": 0,
+        "boundary_bands": 2
+      }
+    },
+    "per_snapshot_estimates": {
+      "accepted_cycle5": {
+        "elements": 7186,
+        "boundary_band_target_elem_counts": {
+          "boundary_core": 0,
+          "boundary_ring1": 0,
+          "boundary_ring2": 0
+        },
+        "elements_target_tightened": 0,
+        "elements_newly_targeted_from_none": 0,
+        "old_estimated_leaves": 7471.0,
+        "new_estimated_leaves": 7471.0,
+        "delta_leaves_from_boundary_band": 0.0,
+        "delta_pct": 0.0,
+        "core_incident_audit_before_fix": {
+          "passed": false,
+          "coarse_incident_nodes": 6,
+          "boundary_coarse_incident_nodes": 0,
+          "coarse_incident_elems": 10,
+          "max_incident_h_mm": 0.006515701804101568
+        },
+        "estimated_added_leaves_if_incident_coarse_elements_refined": 30.0
+      },
+      "rejected_att01": {
+        "elements": 7613,
+        "boundary_band_target_elem_counts": {
+          "boundary_core": 0,
+          "boundary_ring1": 0,
+          "boundary_ring2": 0
+        },
+        "elements_target_tightened": 0,
+        "elements_newly_targeted_from_none": 0,
+        "old_estimated_leaves": 8612.0,
+        "new_estimated_leaves": 8612.0,
+        "delta_leaves_from_boundary_band": 0.0,
+        "delta_pct": 0.0,
+        "core_incident_audit_before_fix": {
+          "passed": false,
+          "coarse_incident_nodes": 33,
+          "boundary_coarse_incident_nodes": 0,
+          "coarse_incident_elems": 49,
+          "max_incident_h_mm": 0.02026642617730194
+        },
+        "estimated_added_leaves_if_incident_coarse_elements_refined": 1032.0
+      },
+      "rejected_att02": {
+        "elements": 9374,
+        "boundary_band_target_elem_counts": {
+          "boundary_core": 2,
+          "boundary_ring1": 9,
+          "boundary_ring2": 14
+        },
+        "elements_target_tightened": 25,
+        "elements_newly_targeted_from_none": 14,
+        "old_estimated_leaves": 9962.0,
+        "new_estimated_leaves": 10100.0,
+        "delta_leaves_from_boundary_band": 138.0,
+        "delta_pct": 1.3852640032122063,
+        "core_incident_audit_before_fix": {
+          "passed": false,
+          "coarse_incident_nodes": 22,
+          "boundary_coarse_incident_nodes": 0,
+          "coarse_incident_elems": 26,
+          "max_incident_h_mm": 0.024403900999636394
+        },
+        "estimated_added_leaves_if_incident_coarse_elements_refined": 630.0
+      },
+      "rejected_att03": {
+        "elements": 10721,
+        "boundary_band_target_elem_counts": {
+          "boundary_core": 2,
+          "boundary_ring1": 6,
+          "boundary_ring2": 19
+        },
+        "elements_target_tightened": 27,
+        "elements_newly_targeted_from_none": 19,
+        "old_estimated_leaves": 10946.0,
+        "new_estimated_leaves": 11042.0,
+        "delta_leaves_from_boundary_band": 96.0,
+        "delta_pct": 0.8770327060113283,
+        "core_incident_audit_before_fix": {
+          "passed": false,
+          "coarse_incident_nodes": 45,
+          "boundary_coarse_incident_nodes": 3,
+          "coarse_incident_elems": 34,
+          "max_incident_h_mm": 0.015938004893964033
+        },
+        "estimated_added_leaves_if_incident_coarse_elements_refined": 414.0
+      }
+    },
+    "cycle6_rejected_cost": {
+      "attempts": [
+        {
+          "attempt_id": "cycle06_att01_h0",
+          "elems": 7613,
+          "solve_sec": 1438.542624,
+          "pre_sec": 26.226073,
+          "total_cycle_sec": 1567.444667
+        },
+        {
+          "attempt_id": "cycle06_att02_h0",
+          "elems": 9374,
+          "solve_sec": 2083.854873,
+          "pre_sec": 38.40843,
+          "total_cycle_sec": 2251.175544
+        },
+        {
+          "attempt_id": "cycle06_att03_h0",
+          "elems": 10721,
+          "solve_sec": 2578.190371,
+          "pre_sec": 45.130213,
+          "total_cycle_sec": 2771.051407
+        }
+      ],
+      "rejected_solve_sec_sum": 6100.5878680000005,
+      "rejected_total_cycle_sec_sum": 6589.671618
+    },
+    "comparison": "Boundary-band-only leaf proxy adds ~96-138 leaves (0.88-1.39%) on att2/att3 snapshots; accepted c5 strict incident/refinement receiver smoke adds427 elems (+5.94%) and att3 adds560 (+5.22%), with core audit/guard passing; measured c6 rejected solver cost is1438.54+2083.85+2578.19=6100.59s (total cycle6589.67s). Avoiding even one rejected solve (~1439-2578s) exceeds the small added-mesh cost; offline proxy only, no live cost claim."
+  },
+  "no_live_framework_images": "Offline diagnosis only; no framework bundle rolled out to running 1432481 and no live images regenerated.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_reduced_case2_cycle6_boundary_diagnosis_fix_design",
+    "numerical_uncertainty": "Offline saved-snapshot tests/estimates only; running 1432481 and future Case3 outcomes unchanged/unproven until reviewed/applied.",
+    "expected_numerical_result": "Reviewed generic boundary/incident-audit fix prevents right-boundary outside-refined node recurrence without weakening d>=0.30 coverage, healing, force or severance gates.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Review cycle6 audit/root causes and generic fix design/tests/estimates; confirm approach or direct correction/next operation. Do not disturb running jobs; no Case3 submission yet."
+  }
+}
