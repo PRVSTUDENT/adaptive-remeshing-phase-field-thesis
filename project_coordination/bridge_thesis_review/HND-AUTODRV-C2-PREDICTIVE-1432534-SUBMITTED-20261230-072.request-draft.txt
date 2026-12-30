@@ -1,0 +1,386 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C2-PREDICTIVE-1432534-SUBMITTED-20261230-072]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C2-PREDICTIVE-1432534-SUBMITTED-20261230-072",
+  "task_id": "AUTODRV_C2_PREDICTIVE_1432534_SUBMITTED_20261230_072",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Predictive refinement+adaptive advance implemented/tested; fresh Case2 predictive job 1432534.mmaster02 R session629359 mnode005/0 coarse_donor22:26:22Z; config SHA0A6D11... job runtime0E4A78...; Step0 byte-identical 2A311483... 6371 elems; tests predictive6/6 + full37/37; VerifyOnly PASS_BOTH active2; offline replay: C2 retry transitions covered100%/99.8% core via capsule/retry region, first c5->c6a1 jump uncovered431/162 wrt0.431/0.162/no prior direction; Case3 c2a3->c3a2 partial584/250 (missing c3a1 snapshot) honest/no case tuning; Case3 jobs untouched; no duplicates/Case1/3/4 predictive. Next live check22:56:44Z. Request review while monitoring.",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "e760ab961130ddba9373c69c27a36040b453dcd7",
+  "model_used": {
+    "free_models": [
+      "stealth/crux-alpha:free (qstat/snapshot inventory + code inspection)",
+      "reflection/beam-contributor:free (unit test preparation + offline replay analysis)"
+    ],
+    "coordinator": "DeepSeek/Command Code coordinator for decisions, helper implementation/integration, gates, submission, numeric verification and PAD publication"
+  },
+  "job": {
+    "job_id": "1432534.mmaster02",
+    "job_name": "PK_AUTODRV_C2_PREDICTIVE_R1",
+    "pbs": {
+      "state": "R",
+      "queue": "longq",
+      "sess_id": "629359",
+      "exec_host": "mnode005/0",
+      "elapsed": "00:00:27 at22:26:44Z",
+      "walltime_limit": "168:00:00"
+    },
+    "checkpoint": {
+      "status": "RUNNING",
+      "phase": "coarse_donor",
+      "config_sha256": "0E4A780ABDF7F237ACFEB7C94B2B9E5CAA5181075A573E35BCD1EB0B5D59B5A5",
+      "accepted_cycles": 0,
+      "current_cycle": 1,
+      "attempt_index": 1,
+      "saved_at_utc": "2026-12-30T22:26:22Z",
+      "in_progress": {
+        "attempt_id": "coarse_donor",
+        "kind": "COARSE_DONOR"
+      }
+    },
+    "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_r1_lq64_entryq",
+    "out_dir": "P1_case2_predictive_r1_lq64_entryq",
+    "contract_id": "AUTODRV_V1_CASE2_PREDICTIVE_R1",
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_r1.json",
+    "config_sha256": "0A6D11B88954B4A24703EB44A5418322BFB0CDBA11125CA1D0A0E0B86CAB943B",
+    "runtime_config_sha256": "0E4A780ABDF7F237ACFEB7C94B2B9E5CAA5181075A573E35BCD1EB0B5D59B5A5",
+    "manifest_sha256": "53692B6809F44DC93CD1F83F0C34E465346315B77DFFDF90D409B069585AA687",
+    "pbs_sha256": "2EB671C84AE99D630CE5F2CF40DF8A29623F2C28DA2A53D0816DA37EFAB176D0",
+    "bundle_sha256": "7470DFA6FBDFE514977F8361B7425FCBC7D8DE1BC9B7AFC486E0A7940CBCD801"
+  },
+  "implementation": {
+    "tracking": "primary+secondary tip/component movement from accepted+rejected history rows d_ge05_components/fallback tip; direction uncertain if <2 samples or >20deg turn -> disc",
+    "capsule": "ahead=min12l0,max(6l0,pred_ext+4l0); lateral halfwidth=max(3l0,.35*ahead); h<=l0/2 core+graded rings1l0/2l0; no hardcoded path",
+    "rejected_retry": "bbox rejected damage extent+tip+4*l0 safety margin; core refinement + graded rings; does not patch only exact nodes",
+    "adaptive_advance": "choose advance so predicted extension<=6*l0; bounds .25x..1x nominal; restore at most1.25x after two consecutive low-growth accepted cycles; never exceed nominal; rollback halving unchanged",
+    "preserved_gates": [
+      "d>=0.30 coverage/receiver",
+      "h<=l0/2 core",
+      "strict incident audit",
+      "boundary band + tip-boundary exemption",
+      "healing gate",
+      "force-hold/documented snap",
+      "local-patch completeness",
+      "wake coarsening OFF",
+      "no case-specific coordinates/path"
+    ]
+  },
+  "offline_replay": {
+    "schema": "PREDICTIVE_OFFLINE_REPLAY_20261230_V1",
+    "summary_table": [
+      {
+        "case": "case2",
+        "target": "cycle05_att01_h0 -> cycle06_att01_h0",
+        "pred_ext_mm": 2.421031650107033e-07,
+        "actual_ext_mm": 0.27545883131241217,
+        "capsule_kind": "disc",
+        "ahead_mm": 0.045,
+        "halfwidth_mm": 0.0225,
+        "retry_region_bbox_mm": null,
+        "coverage_any_fraction": 0.43084260731319557,
+        "core_fraction": 0.16216216216216217,
+        "covered_boolean": false,
+        "uncovered_nodes": 358
+      },
+      {
+        "case": "case2",
+        "target": "cycle06_att01_h0 -> cycle06_att02_h0",
+        "pred_ext_mm": 2.421031650107033e-07,
+        "actual_ext_mm": 0.06418954199088824,
+        "capsule_kind": "disc",
+        "ahead_mm": 0.045,
+        "halfwidth_mm": 0.0225,
+        "retry_region_bbox_mm": [
+          0.469024,
+          0.90384,
+          0.46330800000000005,
+          0.685369
+        ],
+        "coverage_any_fraction": 1.0,
+        "core_fraction": 1.0,
+        "covered_boolean": true,
+        "uncovered_nodes": 0
+      },
+      {
+        "case": "case2",
+        "target": "cycle06_att02_h0 -> cycle06_att03_h0",
+        "pred_ext_mm": 0.3396419575895047,
+        "actual_ext_mm": 0.06984505676137719,
+        "capsule_kind": "capsule",
+        "ahead_mm": 0.09,
+        "halfwidth_mm": 0.0315,
+        "retry_region_bbox_mm": [
+          0.469024,
+          0.965785,
+          0.46330800000000005,
+          0.685369
+        ],
+        "coverage_any_fraction": 1.0,
+        "core_fraction": 0.9978632478632479,
+        "covered_boolean": true,
+        "uncovered_nodes": 0
+      },
+      {
+        "case": "case3",
+        "target": "cycle02_att03_h0 -> cycle03_att02_h0",
+        "pred_ext_mm": 2.8787724127135994,
+        "actual_ext_mm": 4.166412537435293,
+        "capsule_kind": "capsule",
+        "ahead_mm": 3.42,
+        "halfwidth_mm": 1.1969999999999998,
+        "retry_region_bbox_mm": [
+          14.241025299999999,
+          16.521025299999998,
+          68.6802209,
+          70.9602209
+        ],
+        "coverage_any_fraction": 0.5837209302325581,
+        "core_fraction": 0.25,
+        "covered_boolean": false,
+        "uncovered_nodes": 358
+      }
+    ],
+    "case3_note": "c3 att02 has no accepted snapshot target; no further predictive transition evaluated.",
+    "transitions": [
+      {
+        "case": "case2",
+        "transition_id": "c5_accepted_to_c6_att01_rejected",
+        "prior_attempt_id": "cycle05_att01_h0",
+        "target_attempt_id": "cycle06_att01_h0",
+        "prior_cycle": 5,
+        "target_cycle": 6,
+        "nominal_advance_mm": 0.0006,
+        "l0_mm": 0.0075,
+        "actual_primary_tip_extension_mm": 0.27545883131241217,
+        "predicted_primary_extension_mm": 2.421031650107033e-07,
+        "primary_capsule_kind": "disc",
+        "primary_ahead_length_mm": 0.045,
+        "primary_lateral_half_width_mm": 0.0225,
+        "primary_growth_rate_mm_per_mm": 0.0004035052750178388,
+        "primary_direction_uncertain": true,
+        "retry_region": null,
+        "coverage": {
+          "n_target_high_nodes": 629,
+          "covered_any_count": 271,
+          "coverage_any_fraction": 0.43084260731319557,
+          "core_count": 102,
+          "core_fraction": 0.16216216216216217,
+          "covered_any_boolean": false,
+          "covered_core_boolean": false,
+          "uncovered_count": 358,
+          "noncore_count": 169
+        }
+      },
+      {
+        "case": "case2",
+        "transition_id": "c6_att01_rejected_to_c6_att02_rejected",
+        "prior_attempt_id": "cycle06_att01_h0",
+        "target_attempt_id": "cycle06_att02_h0",
+        "prior_cycle": 6,
+        "target_cycle": 6,
+        "nominal_advance_mm": 0.0006,
+        "l0_mm": 0.0075,
+        "actual_primary_tip_extension_mm": 0.06418954199088824,
+        "predicted_primary_extension_mm": 2.421031650107033e-07,
+        "primary_capsule_kind": "disc",
+        "primary_ahead_length_mm": 0.045,
+        "primary_lateral_half_width_mm": 0.0225,
+        "primary_growth_rate_mm_per_mm": 0.0004035052750178388,
+        "primary_direction_uncertain": true,
+        "retry_region": {
+          "enabled": true,
+          "bbox_mm": [
+            0.469024,
+            0.90384,
+            0.46330800000000005,
+            0.685369
+          ],
+          "rejected_extent_bbox_mm": [
+            0.499024,
+            0.87384,
+            0.493308,
+            0.655369
+          ],
+          "safety_margin_mm": 0.03,
+          "source": "rejected_damage_extent_plus_tip_plus_4l0"
+        },
+        "coverage": {
+          "n_target_high_nodes": 1154,
+          "covered_any_count": 1154,
+          "coverage_any_fraction": 1.0,
+          "core_count": 1154,
+          "core_fraction": 1.0,
+          "covered_any_boolean": true,
+          "covered_core_boolean": true,
+          "uncovered_count": 0,
+          "noncore_count": 0
+        }
+      },
+      {
+        "case": "case2",
+        "transition_id": "c6_att02_rejected_to_c6_att03_rejected",
+        "prior_attempt_id": "cycle06_att02_h0",
+        "target_attempt_id": "cycle06_att03_h0",
+        "prior_cycle": 6,
+        "target_cycle": 6,
+        "nominal_advance_mm": 0.0006,
+        "l0_mm": 0.0075,
+        "actual_primary_tip_extension_mm": 0.06984505676137719,
+        "predicted_primary_extension_mm": 0.3396419575895047,
+        "primary_capsule_kind": "capsule",
+        "primary_ahead_length_mm": 0.09,
+        "primary_lateral_half_width_mm": 0.0315,
+        "primary_growth_rate_mm_per_mm": 566.0699293158413,
+        "primary_direction_uncertain": false,
+        "retry_region": {
+          "enabled": true,
+          "bbox_mm": [
+            0.469024,
+            0.965785,
+            0.46330800000000005,
+            0.685369
+          ],
+          "rejected_extent_bbox_mm": [
+            0.499024,
+            0.935785,
+            0.493308,
+            0.655369
+          ],
+          "safety_margin_mm": 0.03,
+          "source": "rejected_damage_extent_plus_tip_plus_4l0"
+        },
+        "coverage": {
+          "n_target_high_nodes": 1404,
+          "covered_any_count": 1404,
+          "coverage_any_fraction": 1.0,
+          "core_count": 1401,
+          "core_fraction": 0.9978632478632479,
+          "covered_any_boolean": true,
+          "covered_core_boolean": false,
+          "uncovered_count": 0,
+          "noncore_count": 3
+        }
+      },
+      {
+        "case": "case3",
+        "transition_id": "c2_att03_accepted_to_c3_att02_rejected",
+        "prior_attempt_id": "cycle02_att03_h0",
+        "target_attempt_id": "cycle03_att02_h0",
+        "prior_cycle": 2,
+        "target_cycle": 3,
+        "nominal_advance_mm": 0.0125,
+        "l0_mm": 0.285,
+        "actual_primary_tip_extension_mm": 4.166412537435293,
+        "predicted_primary_extension_mm": 2.8787724127135994,
+        "primary_capsule_kind": "capsule",
+        "primary_ahead_length_mm": 3.42,
+        "primary_lateral_half_width_mm": 1.1969999999999998,
+        "primary_growth_rate_mm_per_mm": 230.30179301708793,
+        "primary_direction_uncertain": false,
+        "retry_region": {
+          "enabled": true,
+          "bbox_mm": [
+            14.241025299999999,
+            16.521025299999998,
+            68.6802209,
+            70.9602209
+          ],
+          "rejected_extent_bbox_mm": [
+            15.3810253,
+            15.3810253,
+            69.8202209,
+            69.8202209
+          ],
+          "safety_margin_mm": 1.14,
+          "source": "rejected_damage_extent_plus_tip_plus_4l0"
+        },
+        "coverage": {
+          "n_target_high_nodes": 860,
+          "covered_any_count": 502,
+          "coverage_any_fraction": 0.5837209302325581,
+          "core_count": 215,
+          "core_fraction": 0.25,
+          "covered_any_boolean": false,
+          "covered_core_boolean": false,
+          "uncovered_count": 358,
+          "noncore_count": 287
+        }
+      }
+    ]
+  },
+  "tests": {
+    "predictive_unit": "6/6 passed (straight growth, turning crack disc fallback, secondary hotspot, rejected extent retry, advance bounds, checkpoint resume)",
+    "full_suite": "37/37 passed in1328.88s"
+  },
+  "step0_verify": {
+    "schema": "C2_PREDICTIVE_R1_STEP0_UNCHANGED_V1",
+    "date": "2026-12-30",
+    "base_config": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_reduced_fresh_r1.json",
+    "base_config_sha256": "ECD171A20EAAF6C1A299E8DA820843AFD05FAD648BD3AD602C95CAB8B611D039",
+    "predictive_config": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_r1.json",
+    "predictive_config_sha256": "0A6D11B88954B4A24703EB44A5418322BFB0CDBA11125CA1D0A0E0B86CAB943B",
+    "step0_deck_sha256_old": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+    "step0_deck_sha256_new": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+    "step0_unchanged": true,
+    "nphys_old": 6371,
+    "nphys_new": 6371,
+    "nodes": 5956,
+    "quads": 4995,
+    "tris": 1376,
+    "disc_elems": 1489,
+    "annulus_elems": 441,
+    "non_predictive_functional_config_identical": true,
+    "changed_keys": [
+      "cycle.predictive_refinement",
+      "cycle.adaptive_advance"
+    ]
+  },
+  "baseline_reduced_case2": {
+    "job_id": "1432481",
+    "fixed_peak_kN": 0.54471624,
+    "complete_solver_peak_kN": 0.56264332,
+    "peak_error_vs_fixed_pct": 3.2911,
+    "recorded_endpoint_peak_kN": 0.52066708,
+    "endpoint_peak_diff_pct": -4.415,
+    "terminal_rf2_kN": 0.0021876338,
+    "terminal_pct_retained_peak": 0.4202,
+    "terminal_pct_complete_peak": 0.3888,
+    "healing": 0,
+    "severance": true,
+    "final_elements": 11575,
+    "rejected_cost_sec": 9046.836,
+    "total_cost_incl_rejected_sec": 18404.01,
+    "rejected_share_pct": 49.16
+  },
+  "success_criteria_pending": [
+    "Complete severance",
+    "Peak error <=3.2911% vs fixed .54471624 and within5%",
+    "Terminal RF<=5% peak",
+    "Healing=0",
+    "Correct crack path/right-edge exit",
+    "Rejected-work share<=15% vs baseline49.16%",
+    "Total cost<18404s target<12600s",
+    "Report attempts/cycle, adaptive advances, predicted-vs-actual extension, max/final elements, zone counts, snaps, healing, peak, terminal, total cost; final images and RF-u overlay preserving snap drops"
+  ],
+  "monitor": {
+    "active_session": "629359",
+    "next_check_utc": "2026-12-30T22:56:44Z",
+    "cron": "5f70f5bd live proof every30min for 1432180/1432524/1432534",
+    "next_action": "Free-model guarded-SSH live check after coarse donor/cycle progress; active monitoring continues, will not stop after this handoff; harvest/pad on exit/failure; exactly one continuation if unsevered"
+  },
+  "no_forbidden": "Case3 jobs 1432180/1432524 untouched; no Case1/Case3/Case4 predictive jobs; no duplicates.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_reduced_case2_predictive_r1_submission",
+    "numerical_uncertainty": "Controlled live predictive job just started coarse_donor; all success criteria pending; offline first-jump uncovered and Case3 partial replay reported.",
+    "expected_numerical_result": "Predictive refinement+adaptive advance reduces rejected solves/share<=15% and cost<18404s target<12600s while retaining accuracy criteria.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Review implementation/offline replay/tests/package and one fresh Case2 predictive submission 1432534 R; acknowledge or advise while coordinator continues live monitoring. Do not submit Case1/3/4 predictive."
+  }
+}
