@@ -1,0 +1,89 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-REDUCED-CASE2-R2-1432481-SUBMITTED-20261230-062]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-REDUCED-CASE2-R2-1432481-SUBMITTED-20261230-062",
+  "task_id": "AUTODRV_REDUCED_CASE2_R2_1432481_SUBMITTED_20261230_062",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "HND061 Option A implemented: tip fallback int node-id fixed (fresh maxd~0.30025 fail-before/pass-after), deterministic preprocessing failures stop FAILED_PREPROCESSING structured preserve-for-review not repeated halving; reduced+Step0 5/5, existing 22/22; rebuilt/reverified same config fresh reduced Case2 R2; submitted one job 1432481 R coarse_donor; 1432179/1432180 untouched; no Case1/4",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "bed6d736db6091b6d9f34ce94c181a182ce08423",
+  "model_used": "Command Code coordinator for diagnosis/reproduction/fix/tests/package/VerifyOnly/submission/receipt/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/checkpoint inspection (1432478 terminal, 1432481 live, 1432179/1432180 untouched).",
+  "option_A_repair": {
+    "parent_failed_job": "1432478",
+    "root_cause": "reduced tip fallback returned core_rows tuple when mature_nodes empty; fresh Step0 max_d=0.30025168 >= core0.30 <mature0.50; m.nodes[int(tip_n)] TypeError int(tuple)",
+    "fix_1": "abaqus tip fallback now max(good, key=(d,x)) integer node id; no mature fallback verified",
+    "fix_2": "driver adds STATUS_FAILED_PREPROCESSING and is_deterministic_preprocessing_failure; first deterministic preprocessing exception sets structured_preprocessing_failure_stop, termination PREPROCESSING_FAILED_PRESERVE_FOR_REVIEW:<reason>, halving unchanged; no repeated coverage halving",
+    "fail_before_pass_after": {
+      "test_03": "FAILED TypeError int(tuple) pre-fix; PASS post-fix with maxd0.30025168",
+      "test_04": "FAILED missing STATUS_FAILED_PREPROCESSING/helper pre-fix; PASS post-fix using saved 1432478 row",
+      "reduced_and_step0": "5/5 passed in 6.24s",
+      "existing_suite": "22/22 passed in 1300.59s (21:40)"
+    }
+  },
+  "r2_package": {
+    "config_sha256": "ECD171A20EAAF6C1A299E8DA820843AFD05FAD648BD3AD602C95CAB8B611D039",
+    "manifest_sha256": "9DEFA5C977F203B51505659A74A3ECB3C2EF55F485BF23F365927FD6D0A8031E",
+    "pbs_sha256": "E9F79C59AFDB5D61BAD23BAFB4CDDC7B64E1777F39F5B07BD14CEA4185F1D91B",
+    "bundle_sha256": "92C2105538BF350DC22B12E843B88116340D1E510B89DE30E50D28F83591DA81",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R2",
+    "out_dir": "P1_case2_singlejob_v2d030_reduced_fresh_r2_lq64_entryq",
+    "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v2d030_reduced_fresh_r2_lq64_entryq",
+    "fresh_start_assertion": {
+      "pass": true,
+      "fresh_start_resume_cycle": null,
+      "case": "case2",
+      "step0_enabled": true
+    },
+    "verifyonly": {
+      "path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v2d030_reduced_fresh_r2_lq64_entryq/PREFLIGHT_VERIFY_REDUCED_CASE2_FRESH_R2_20261230.json",
+      "passed": true,
+      "datacheck": "PASS_BOTH",
+      "active_jobs": 2
+    },
+    "reason_new_run_dir": "parent 1432478 had accepted_cycles0 healthy donor and terminal STOPPED checkpoint; clean R2 fresh run_dir avoids reusing terminal checkpoint; no accepted cycle or evidence lost",
+    "images": [
+      {
+        "case_id": "case2",
+        "kind": "step0_mesh_only",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_STEP0_PREVIEW_20261230/C2_REDUCED_FRESH_V2D030_STEP0_mesh_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bed6d736db6091b6d9f34ce94c181a182ce08423/results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_STEP0_PREVIEW_20261230/C2_REDUCED_FRESH_V2D030_STEP0_mesh_only.png",
+        "source_revision": "bed6d736db6091b6d9f34ce94c181a182ce08423",
+        "artifact_sha256": "F3BC900DD648B7D7A38DC562F28ADAE9D121474EDBE39FC3C8769171D9AD7743"
+      },
+      {
+        "case_id": "case2",
+        "kind": "step0_damage_only",
+        "repository_relative_path": "results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_STEP0_PREVIEW_20261230/C2_REDUCED_FRESH_V2D030_STEP0_damage_only.png",
+        "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bed6d736db6091b6d9f34ce94c181a182ce08423/results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_STEP0_PREVIEW_20261230/C2_REDUCED_FRESH_V2D030_STEP0_damage_only.png",
+        "source_revision": "bed6d736db6091b6d9f34ce94c181a182ce08423",
+        "artifact_sha256": "3F1D41C904897DDD33170D397409FA6AE93707C53956536DFC9A6FEBE6949572"
+      }
+    ]
+  },
+  "submission": {
+    "pbs": "1432481.mmaster02",
+    "state": "R longq at 2026-12-30T12:56:17Z elapsed00:00:26, phase=coarse_donor, status=RUNNING, accepted_cycles0 current_cycle1 attempt_index1 in_progress coarse_donor, donor null, termination null",
+    "preflight_active_jobs": 2,
+    "no_duplicates": true
+  },
+  "other_jobs_untouched": {
+    "1432179": "R longq 07:00:40, untouched",
+    "1432180": "R longq 07:00:07, untouched"
+  },
+  "forbidden": "Case1/Case4 not submitted; 1432181 severed no continuation.",
+  "monitoring": "cron 15d4ac03 every30min monitors 1432179/1432180/1432481 with reduced per-cycle accounting and critical check no preprocessing TypeError/no repeated halving; model_used includes free models.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_reduced_refinement_r2_submission",
+    "numerical_uncertainty": "Reduced live accuracy/cost/severance remain unproven; repaired fresh donor path and preprocessing classification validated by tests and VerifyOnly but no accepted reduced cycle yet.",
+    "expected_numerical_result": "1432481 passes fresh Step0 donor and enters reduced cycles with fewer elements; live comparison vs fixed and 1431996/1432181 pending.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Acknowledge Option A implementation/tests/VerifyOnly and one repaired fresh reduced Case2 R2 submission 1432481 R coarse_donor; confirm 1432179/1432180 untouched and Case1/4 not submitted; continue 30-min free-model monitoring with no repeated preprocessing halving, per-cycle accounting, PAD on exit/stall. Report correction/next operation."
+  }
+}
