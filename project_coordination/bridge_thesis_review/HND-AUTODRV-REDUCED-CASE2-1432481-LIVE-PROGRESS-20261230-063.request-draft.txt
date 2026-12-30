@@ -1,0 +1,235 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-REDUCED-CASE2-1432481-LIVE-PROGRESS-20261230-063]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-REDUCED-CASE2-1432481-LIVE-PROGRESS-20261230-063",
+  "task_id": "AUTODRV_REDUCED_CASE2_1432481_LIVE_PROGRESS_20261230_063",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "1432481 fresh reduced Case2 R2 live status at 13:53:43Z (R elapsed54:33): donor completed healthy6371; cycle1 accepted6371 elems u2 .00486514 RF2 .52066708 (=95.6% fixed peak, current100% peak) maxd .469375 no healing/snap; cycle2 att1 rejected expected spatial coverage coarse-ahead27 maxh .009034 and tip-boundary .010765=1.435*l0, local_patch_retry; cycle2 att2_h0 LP level1 active solver step2 inc161 time.870, reduced guard passed zero violating, LP14/14 pending0 refined_h_ok true, prepare mesh6773 zone counts; no preprocessing errors; progressing normally; 1432179/1432180 untouched; no Case1/4",
+  "model_used": "Command Code coordinator for assessment/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/checkpoint/history/prepare_meta/latest solver log-sta-msg inspection for 1432481 and qstat for 1432179/1432180.",
+  "live_status": {
+    "checked_utc": "2026-12-30T13:53:43Z",
+    "job_id": "1432481.mmaster02",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R2",
+    "state": "R",
+    "queue": "longq",
+    "elapsed": "00:54:33",
+    "phase": "cycle_loop",
+    "driver_status": "RUNNING",
+    "accepted_cycles": 1,
+    "current_cycle": 2,
+    "attempt_index": 2,
+    "in_progress": "cycle02_att02_h0",
+    "halving_level": 0,
+    "coverage_enlarge_level": 0,
+    "coverage_local_patch_level": 1,
+    "rejected_streak_in_cycle": 1,
+    "resume_epoch": 0,
+    "termination_reason": null,
+    "run_summary": "not present (still running)"
+  },
+  "donor": {
+    "attempt": "coarse_donor AUTOC2_REDUCED_FRESH_V2D030_STEP0",
+    "status": "completed healthy",
+    "elems": 6371,
+    "q4": 4995,
+    "t3": 1376,
+    "nodes": 5956,
+    "u2_mm": 0.0042651429,
+    "rf2_kN": 0.46327569,
+    "max_d": 0.30025168,
+    "tip_xy_mm": [
+      0.5,
+      0.5
+    ],
+    "solver_wall_s": 900.11,
+    "preprocessing_s": 21.92
+  },
+  "accepted_cycle_1": {
+    "attempt": "cycle01_att01_h0",
+    "elems": 6371,
+    "u2_end_mm": 0.00486514,
+    "rf2_end_kN": 0.52066708,
+    "rf2_peak_pct_current": 100.0,
+    "rf2_pct_of_fixed_0p54471624": 95.59,
+    "max_d_before": 0.300252,
+    "max_d_after_hold": 0.302229,
+    "max_d_end": 0.469375,
+    "d_healing": 0,
+    "h_healing": 0,
+    "snap_exception": false,
+    "tip_xy_mm": [
+      0.5,
+      0.5
+    ],
+    "tip_max_x_mm": 0.5,
+    "path_ahead_mm": 0.0,
+    "secondary_damage_component_count": 0,
+    "crack_exit_top_edge": null,
+    "tip_to_hole_rim_mm": 0.112132,
+    "solver_status": "SOLVED",
+    "incs": 195,
+    "cutbacks": 0,
+    "iterations": 455,
+    "solver_wall_s": 497.25,
+    "preprocessing_s": 6.67
+  },
+  "rejected_cycle_2_att1": {
+    "attempt": "cycle02_att01_h0",
+    "status": "REJECTED_COVERAGE_GUARD",
+    "reasons": [
+      "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_27_ELEMS_MAXH_0.009034MM",
+      "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.010765MM_1.435L0"
+    ],
+    "elems": 6371,
+    "u2_end_mm": 0.00546514,
+    "rf2_end_kN": 0.49918391,
+    "rf2_peak_pct_current": 95.87,
+    "max_d_end": 1.0,
+    "nodes_d_ge_0p5": 262,
+    "d_healing": 0,
+    "h_healing": 0,
+    "cutbacks": 0,
+    "incs": 195,
+    "iterations": 1114,
+    "solver_wall_s": 906.03,
+    "preprocessing_s": 7.84,
+    "tip_xy_mm": [
+      0.55259153245,
+      0.5133306086
+    ],
+    "primary_tip_xy_mm": [
+      0.55474421195,
+      0.5095145041
+    ],
+    "path_ahead_mm": 0.05474421,
+    "secondary_components": 0,
+    "crack_exit_top_edge": null,
+    "rf2_hold_end_jump_pct": 0.0,
+    "snap_exception": false,
+    "rollback_policy": "local_patch_retry",
+    "local_patch_level_applied": 1
+  },
+  "retry_cycle_2_att2": {
+    "attempt": "cycle02_att02_h0",
+    "status": "in_progress solver active",
+    "started_utc": "2026-12-30T13:38:14Z",
+    "target_u2_mm": 0.0054651429,
+    "advance_mm": 0.0006,
+    "solver_activity": {
+      "last_files_utc": "2026-12-30T13:53:38Z",
+      "lck_present": true,
+      "sta_tail": "Step 2 step time 0.870 of 1.0, inc 161, stable 1-it/2-it increments, no cutbacks shown in tail"
+    },
+    "prepare_refinement": {
+      "strategy": "RECOVERED_STRESS_FALLBACK_OFFLINE_ZZ_PROXY",
+      "applied_refinement_levels": 3,
+      "allowed_max_level": 10,
+      "reduced_enabled": true,
+      "iterations_used": 3,
+      "reduced_guard_after": {
+        "passed": true,
+        "h_max_mm": 0.0069964,
+        "max_allowed_h_mm": 0.015,
+        "max_h_over_target_ratio": 0.89146,
+        "violating_elems": 0,
+        "required_extra_levels": 0,
+        "target_elem_count": 2472,
+        "zone_elem_counts": {
+          "core": 355,
+          "hole_annulus": 439,
+          "hole_ring1": 386,
+          "hole_ring2": 293,
+          "ring1": 289,
+          "ring2": 710
+        }
+      },
+      "local_patch_audit": {
+        "enabled": true,
+        "patch_level": 1,
+        "centers_count": 14,
+        "covered_centers": 14,
+        "radius_mm": 0.0075,
+        "h_allowed_mm": 0.00375,
+        "max_min_h_at_centers_mm": 0.00359318,
+        "pending_elems_final": 0,
+        "pending_max_h_final_mm": null,
+        "refined_h_ok": true,
+        "sources": "27 coarse-ahead elems + tip-directional-ahead + tip-within-2l0-coarse-boundary"
+      },
+      "zone_elem_counts": {
+        "core": 355,
+        "wake": 0,
+        "annulus": 439,
+        "ring1": 675,
+        "ring2": 1003,
+        "transition": 1678,
+        "outside_target_coarse": 4301,
+        "local_patch": 416,
+        "total": 6773
+      }
+    }
+  },
+  "accounting_so_far": {
+    "history_rows": 3,
+    "accepted": 2,
+    "rejected": 1,
+    "cycle_cost_breakdown": {
+      "total_cycle_sec": 2560.18,
+      "solve_sec": 2303.38,
+      "solve_pct": 89.97,
+      "preprocessing_sec": 36.42,
+      "preprocessing_pct": 1.42,
+      "postprocess_sec": 220.36,
+      "rejected_attempts": 1,
+      "rejected_sec": 1004.43,
+      "rejected_share_pct": 39.23,
+      "rejected_solve_sec": 906.03,
+      "rejected_pre_s": 7.84,
+      "accepted_cycle_attempts": 1,
+      "accepted_solve_sec": 497.25,
+      "accepted_pre_s": 6.67,
+      "cutbacks_total": 0
+    },
+    "max_elements_accepted": 6371,
+    "current_prepare_mesh_elems": 6773,
+    "fixed_reference_peak_kN": 0.54471624,
+    "comparison_references": {
+      "1431996": "final RF2 0.00033855742 kN (0.065% peak), 29261 elems, completed severance",
+      "1432181": "final RF2 0.00014972745 kN (0.0288% peak), 31089 elems, completed severance"
+    },
+    "preprocessing_errors_after_fix": 0,
+    "preprocessing_typeerror_count": 0,
+    "traceback_or_stop_events": 0
+  },
+  "assessment": {
+    "going_well": true,
+    "summary": "Fresh reduced path passed donor and accepted cycle 1; deterministic preprocessing failure gone; expected cycle2 spatial guard rejection was correctly handled by local-patch retry (14/14 centers, pending0, h guard satisfied) and retry is actively solving near step2 end with no cutbacks.",
+    "caveats": [
+      "Only 1 accepted reduced cycle so live accuracy/path/complete-fracture/cost comparison remains preliminary and unproven.",
+      "Cycle1 RF2 0.52066708 is 95.59% of fixed peak 0.54471624; crack tip not advanced from 0.5 beyond hole rim distance 0.112mm, no secondary/exit yet.",
+      "Cycle2 att1 rejection consumed 1004s rejected work (39% of cumulative cycle sec); this is included in cost accounting.",
+      "Cycle2 att2 is still solving; acceptance/rejection and final mesh outcome not yet known.",
+      "Element count 6371 vs reference final 29261/31089 is early-stage; max elements later will determine actual reduction."
+    ]
+  },
+  "other_jobs": {
+    "1432179": "R longq elapsed07:56:57 (qstat-f 07:58:57) at13:51:34Z, untouched; C3 checkpoint not re-read due truncated qstat output path",
+    "1432180": "R longq elapsed07:56:24 (qstat-f 07:58:24), untouched; C3 checkpoint not re-read due truncated qstat output path"
+  },
+  "forbidden": "Case1/Case4 not submitted; 1432181 severed no continuation.",
+  "monitoring": "cron 15d4ac03 every30min remains active for 1432179/1432180/1432481.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_reduced_refinement_r2_live_progress",
+    "numerical_uncertainty": "Reduced live accuracy, cost and severance remain unproven; only cycle1 accepted and cycle2 retry in progress.",
+    "expected_numerical_result": "1432481 continues reduced cycles with fewer elements and local-patch guard remedies while preserving path/severance; final live comparison pending.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Review 1432481 live progress/assessment; acknowledge progressing normally or provide correction/next operation. Continue 30-min free-model monitoring with per-cycle accounting; on exit/stall follow harvest/PAD/one-continuation protocol. Do not disturb 1432179/1432180 or submit Case1/Case4."
+  }
+}
