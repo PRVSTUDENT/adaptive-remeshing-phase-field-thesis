@@ -1,0 +1,226 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-RFU-OVERLAYS-C2-1432481-C3-1432179-20261230-069]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-RFU-OVERLAYS-C2-1432481-C3-1432179-20261230-069",
+  "task_id": "AUTODRV_RFU_OVERLAYS_C2_1432481_C3_1432179_20261230_069",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "RF2-vs-u2 overlays committed/pushed: complete raw solver increment traces from (0,0), unsmoothed preserving snap/staircase. C2 reduced1432481 1482 pts vs fixed1431472 11826 pts: complete-solver peak .56264332 at c2s2i72 vs fixed .54471624 (+3.2911%); recorded endpoint peak .52066708 (-4.415%); terminal .0021876338=.3888% complete peak (.4202% retained), elems11575, total cost18404.010s incl rejected9046.836s49.16%. C3 current1432179 1258 pts vs fixed1431457 1184 pts: complete-solver peak4.8718279 at c3s2i6 vs fixed4.820729 (+1.0600%); endpoint peak4.7555836 -1.3514%; terminal .003762401=.0772% complete peak (.0791% retained), elems76306, total cost199224.394s incl rejected166067.998s83.36%; fixed152876 elems/165374s. Markers peak/terminal, side annotations, separate PNGs; commit-pinned links verified200; no running jobs disturbed.",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "4ff40d09e2d987f235c8f3520ecec9071802df20",
+  "model_used": "Command Code coordinator for read-only per-increment fetch/trajectory assembly/raw plotting/annotations/commit/push/PAD; free model stealth/glyph-cluster:free for guarded-SSH live/final status verification.",
+  "image_manifest": [
+    {
+      "case_id": "case2",
+      "kind": "rf_u_overlay_vs_fixed",
+      "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_reduced_1432481_rfu_overlay_20261230/C2_REDUCED_1432481_RF_u_VS_FIXED_OVERLAY_20261230.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4ff40d09e2d987f235c8f3520ecec9071802df20/results/validation/adaptive_increment_controller_v1/c2_reduced_1432481_rfu_overlay_20261230/C2_REDUCED_1432481_RF_u_VS_FIXED_OVERLAY_20261230.png",
+      "http_status": "200",
+      "source_revision": "4ff40d09e2d987f235c8f3520ecec9071802df20",
+      "raw_csv": "results/validation/adaptive_increment_controller_v1/c2_reduced_1432481_rfu_overlay_20261230/C2_REDUCED_1432481_RF_u_VS_FIXED_FROM_ZERO_20261230.csv",
+      "metrics_json": "results/validation/adaptive_increment_controller_v1/c2_reduced_1432481_rfu_overlay_20261230/C2_REDUCED_1432481_RF_u_VS_FIXED_METRICS_20261230.json"
+    },
+    {
+      "case_id": "case3",
+      "kind": "rf_u_overlay_vs_fixed",
+      "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c3_lpc_1432179_rfu_overlay_20261230/C3_CURRENT_1432179_RF_u_VS_FIXED_OVERLAY_20261230.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4ff40d09e2d987f235c8f3520ecec9071802df20/results/validation/adaptive_increment_controller_v1/c3_lpc_1432179_rfu_overlay_20261230/C3_CURRENT_1432179_RF_u_VS_FIXED_OVERLAY_20261230.png",
+      "http_status": "200",
+      "source_revision": "4ff40d09e2d987f235c8f3520ecec9071802df20",
+      "raw_csv": "results/validation/adaptive_increment_controller_v1/c3_lpc_1432179_rfu_overlay_20261230/C3_CURRENT_1432179_RF_u_VS_FIXED_FROM_ZERO_20261230.csv",
+      "metrics_json": "results/validation/adaptive_increment_controller_v1/c3_lpc_1432179_rfu_overlay_20261230/C3_CURRENT_1432179_RF_u_VS_FIXED_METRICS_20261230.json"
+    }
+  ],
+  "case2_metrics": {
+    "schema": "C2_REDUCED_1432481_RF_u_VS_FIXED_OVERLAY_V1",
+    "date": "2026-12-30",
+    "case_id": "case2",
+    "job_id": "1432481",
+    "current": {
+      "title": "Reduced Case 2 1432481 (R=6*l0 donor, reduced adaptive refinement, 6 accepted cycles)",
+      "points": 1482,
+      "accepted_cycles": 6,
+      "complete_solver_peak": {
+        "u2_mm": 0.0053856638,
+        "rf2_kN": 0.56264332,
+        "cycle": 2,
+        "attempt_id": "cycle02_att02_h0",
+        "step": 2,
+        "increment": 72
+      },
+      "recorded_endpoint_peak_kN": 0.52066708,
+      "terminal": {
+        "u2_mm": 0.0078651429,
+        "rf2_kN": 0.0021876338,
+        "pct_of_complete_peak": 0.38881360930402586,
+        "pct_of_retained_peak": 0.4201598072995128
+      },
+      "final_elements": 11575,
+      "total_cost_including_rejected_sec": 18404.01,
+      "rejected_cost_sec": 9046.836,
+      "rejected_cost_pct": 49.1568739638807,
+      "cost_breakdown": {
+        "accepted_cycle_attempts_count": 6,
+        "accepted_preprocessing_sec": 146.813,
+        "accepted_solve_sec": 7614.183,
+        "attempt_rows": 12,
+        "coarse_donor_preprocessing_sec": 21.919,
+        "coarse_donor_solve_sec": 900.107,
+        "interrupted_preprocessing_sec": 0.0,
+        "interrupted_solve_sec": 0.0,
+        "preprocessing_share_pct": 1.63,
+        "rejected_attempts_count": 5,
+        "rejected_preprocessing_sec": 131.041,
+        "rejected_share_pct": 49.16,
+        "rejected_solve_sec": 8349.92,
+        "solve_share_pct": 91.63,
+        "total_cutbacks": 0,
+        "total_cycle_sec": 18404.01,
+        "total_increments": 2645,
+        "total_iterations": 17231,
+        "total_postprocess_sec": 1239.916,
+        "total_preprocessing_sec": 299.772,
+        "total_rejected_cycle_sec": 9046.836,
+        "total_solve_sec": 16864.211
+      }
+    },
+    "fixed": {
+      "title": "Highly Refined Fixed Case 2 (1431472)",
+      "curve_csv": "results/validation/adaptive_increment_controller_v1/c2_r3_1431591_harvest_20261227/evidence/clean_fixed_1431472_rf_u.csv",
+      "points": 11826,
+      "peak": {
+        "u2_mm": 0.0051608363,
+        "rf2_kN": 0.54471624
+      },
+      "terminal": {
+        "u2_mm": 0.0093951964,
+        "rf2_kN": 0.0017551067,
+        "pct_of_peak": 0.32220568639554426
+      },
+      "final_elements": null,
+      "cost_sec": null,
+      "cost_note": "fixed-reference total cost/elements not recorded in local fixed curve metadata"
+    },
+    "peak_difference": {
+      "complete_solver_absolute_kN": 0.017927079999999984,
+      "complete_solver_percent_vs_fixed": 3.2910860157207695,
+      "recorded_endpoint_absolute_kN": -0.024049160000000014,
+      "recorded_endpoint_percent_vs_fixed": -4.4149886186613445
+    },
+    "combined_raw_csv": "results/validation/adaptive_increment_controller_v1/c2_reduced_1432481_rfu_overlay_20261230/C2_REDUCED_1432481_RF_u_VS_FIXED_FROM_ZERO_20261230.csv",
+    "image": "results/validation/adaptive_increment_controller_v1/c2_reduced_1432481_rfu_overlay_20261230/C2_REDUCED_1432481_RF_u_VS_FIXED_OVERLAY_20261230.png",
+    "raw_unsmoothed": true,
+    "snap_staircase_preserved": true,
+    "rejected_attempts_in_curve": false,
+    "rejected_cost_included": true,
+    "model_used": "Command Code coordinator for read-only remote per-increment fetch, trajectory assembly, plotting/annotations; free model stealth/glyph-cluster:free for guarded-SSH live/final status verification"
+  },
+  "case3_metrics": {
+    "schema": "C3_CURRENT_1432179_RF_u_VS_FIXED_OVERLAY_V1",
+    "date": "2026-12-30",
+    "case_id": "case3",
+    "job_id": "1432179",
+    "current": {
+      "title": "Current Case 3 1432179 (LPC_C26_R6, 30 accepted cycles)",
+      "points": 1258,
+      "accepted_cycles": 30,
+      "complete_solver_peak": {
+        "u2_mm": 0.067725638,
+        "rf2_kN": 4.8718279,
+        "cycle": 3,
+        "attempt_id": "cycle03_att02_h1",
+        "step": 2,
+        "increment": 6
+      },
+      "recorded_endpoint_peak_kN": 4.7555836,
+      "terminal": {
+        "u2_mm": 0.27031895,
+        "rf2_kN": 0.003762401,
+        "pct_of_complete_peak": 0.07722770748942095,
+        "pct_of_retained_peak": 0.07911544231921398
+      },
+      "final_elements": 76306,
+      "total_cost_including_rejected_sec": 199224.394,
+      "rejected_cost_sec": 166067.998,
+      "rejected_cost_pct": 83.35726095871573,
+      "cost_breakdown": {
+        "accepted_cycle_attempts_count": 30,
+        "accepted_preprocessing_sec": 13938.515,
+        "accepted_solve_sec": 17128.702,
+        "attempt_rows": 106,
+        "coarse_donor_preprocessing_sec": 0.156,
+        "coarse_donor_solve_sec": 1132.639,
+        "interrupted_preprocessing_sec": 0.0,
+        "interrupted_solve_sec": 0.0,
+        "preprocessing_share_pct": 42.32,
+        "rejected_attempts_count": 75,
+        "rejected_preprocessing_sec": 70376.482,
+        "rejected_share_pct": 83.36,
+        "rejected_solve_sec": 91346.018,
+        "solve_share_pct": 55.02,
+        "total_cutbacks": 0,
+        "total_cycle_sec": 199224.394,
+        "total_increments": 3927,
+        "total_iterations": 37853,
+        "total_postprocess_sec": 5300.226,
+        "total_preprocessing_sec": 84315.152,
+        "total_rejected_cycle_sec": 166067.998,
+        "total_solve_sec": 109607.359
+      }
+    },
+    "fixed": {
+      "title": "Highly Refined Fixed Case 3 (1431457, 152,876 elements)",
+      "curve_csv": "results/validation/adaptive_increment_controller_v1/c3_final_harvest_20261226/C3_FIXED_1431457_FINAL_RF_u_FROM_ZERO_20261226.csv",
+      "points": 1184,
+      "peak": {
+        "u2_mm": 0.07055151,
+        "rf2_kN": 4.820729
+      },
+      "terminal": {
+        "u2_mm": 0.345606,
+        "rf2_kN": 0.0030734671,
+        "pct_of_peak": 0.06375523494475627
+      },
+      "final_elements": 152876,
+      "cost_sec": 165374.0,
+      "cost_note": "fixed PBS walltime 45:56:14 = 165,374 s; fixed curve/elements verified from C3_FIXED_1431457_FINAL_HARVEST"
+    },
+    "peak_difference": {
+      "complete_solver_absolute_kN": 0.05109890000000039,
+      "complete_solver_percent_vs_fixed": 1.0599828366207764,
+      "recorded_endpoint_absolute_kN": -0.06514540000000046,
+      "recorded_endpoint_percent_vs_fixed": -1.3513599291725475
+    },
+    "combined_raw_csv": "results/validation/adaptive_increment_controller_v1/c3_lpc_1432179_rfu_overlay_20261230/C3_CURRENT_1432179_RF_u_VS_FIXED_FROM_ZERO_20261230.csv",
+    "image": "results/validation/adaptive_increment_controller_v1/c3_lpc_1432179_rfu_overlay_20261230/C3_CURRENT_1432179_RF_u_VS_FIXED_OVERLAY_20261230.png",
+    "raw_unsmoothed": true,
+    "snap_staircase_preserved": true,
+    "rejected_attempts_in_curve": false,
+    "rejected_cost_included": true,
+    "model_used": "Command Code coordinator for read-only remote per-increment fetch, trajectory assembly, plotting/annotations; free model stealth/glyph-cluster:free for guarded-SSH live/final status verification"
+  },
+  "requirements_check": {
+    "complete_solver_rf_u_not_endpoints_only": true,
+    "raw_unsmoothed_snap_staircase_preserved": true,
+    "peak_and_terminal_marked_each_curve": true,
+    "peak_difference_pct_annotated": true,
+    "terminal_pct_peak_annotated": true,
+    "final_elements_annotated": true,
+    "total_cost_including_rejected_annotated": true,
+    "separate_png_case2_case3": true
+  },
+  "no_disturb": "1432180 and1432524 not touched; no submissions/stops/restarts.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_rfu_overlay_c2_c3_fixed_refs",
+    "numerical_uncertainty": "Curves use accepted-cycle raw solver increments plus donor Step1; rejected attempts excluded physical path/cost included.",
+    "expected_numerical_result": "Visual/numerical comparison showing complete-solver peak difference, terminal residual fraction, final elements and cost including rejected work for reduced/current jobs versus fixed.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Review both commit-pinned RF-u overlay PNGs/raw CSVs/metrics and accept annotations or provide correction/next operation. Do not disturb running jobs."
+  }
+}
