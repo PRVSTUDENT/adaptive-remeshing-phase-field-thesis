@@ -98,5 +98,19 @@
   "once_only_accounting_preserved": true,
   "model_used": "Command Code coordinator for harvest/diagnosis/tests/fix/packages/VerifyOnly/submissions/receipt/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/final-state checks.",
   "monitoring_cron_new": "created after receipt; every 30 min for 1432179/1432180/1432181",
-  "qstat_final_check_utc": "2026-12-30T05:56:09Z"
+  "qstat_final_check_utc": "2026-12-30T05:56:09Z",
+  "monitoring": {
+    "cron_id": "4a23bb0f",
+    "schedule": "*/30 * * * * local every 30 minutes (loop-owned)",
+    "targets": [
+      "1432179 current Case3 LPC_C26_R6",
+      "1432180 fresh Case3 LPC_C4_R6",
+      "1432181 current Case2 LPC_C6_R12"
+    ],
+    "free_model": "stealth/glyph-cluster:free with guarded SSH .agents/scripts/Invoke-GuardedSsh.ps1",
+    "last_live_check_utc": "2026-12-30T05:59:56Z",
+    "last_live_check_output": "all three R: 1432179 elapsed 00:04:45 resume_epoch12 c27 att1 r12; 1432180 elapsed 00:04:12 resume_epoch4 c5 att1 r4; 1432181 elapsed 00:04:12 resume_epoch7 c7 att1 r7; all accepted cycles 26/4/6 donor retained and local_patch_level0 no active patch yet",
+    "next_check_local_approx": "07:30 (every :00/:30 local)",
+    "auto_harvest": "on exit/failure/stall/guard cap: harvest/preserve, fail-before/pass-after regression before framework change, generic diagnose, commit/push, PAD, wait Muse, submit one continuation from latest verified checkpoint preserving priority"
+  }
 }

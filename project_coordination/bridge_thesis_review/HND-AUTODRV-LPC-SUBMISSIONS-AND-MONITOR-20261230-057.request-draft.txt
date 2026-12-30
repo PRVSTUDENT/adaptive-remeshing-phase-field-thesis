@@ -1,0 +1,314 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-LPC-SUBMISSIONS-AND-MONITOR-20261230-057]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-LPC-SUBMISSIONS-AND-MONITOR-20261230-057",
+  "task_id": "AUTODRV_LPC_SUBMISSIONS_AND_MONITOR_20261230_057",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "HND 056 executed: three LPC continuations submitted in priority order 1432179 current Case3 c26 R, 1432180 fresh Case3 c4 R, 1432181 current Case2 c6 R; all VerifyOnly PASS_BOTH; 1431996 completed severance no continuation; notification retry for 1432179 succeeded; monitor every 30 min",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+  "model_used": "Command Code coordinator for harvest/fix/tests/packages/VerifyOnly/submissions/notification-retry/receipt/PAD; free model stealth/glyph-cluster:free used guarded-SSH qstat/final-state checks.",
+  "harvest_summary": {
+    "path": "results/validation/adaptive_increment_controller_v1/ALL_FOUR_LP_HARVEST_SUMMARY_20261230.json",
+    "jobs": [
+      {
+        "id": "1431993",
+        "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+        "termination_reason": "COVERAGE_GUARD_MAX_LOCAL_PATCHES_4_PRESERVE_FOR_REVIEW",
+        "severed": false,
+        "last_accepted_cycle": 26,
+        "final": {
+          "u2_mm": 0.22656895000000002,
+          "rf2_kN": 2.1570986,
+          "pct_of_retained_peak": 45.359282507408764,
+          "retained_peak_kN": 4.7555836,
+          "solver_peak_rf2_kN": 4.8718279,
+          "solver_peak_u2_mm": 0.067725638,
+          "severance_threshold_kN": 0.23777917999999998
+        }
+      },
+      {
+        "id": "1431994",
+        "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+        "termination_reason": "COVERAGE_GUARD_MAX_LOCAL_PATCHES_4_PRESERVE_FOR_REVIEW",
+        "severed": false,
+        "last_accepted_cycle": 4,
+        "final": {
+          "u2_mm": 0.08662887400000001,
+          "rf2_kN": 4.0984402,
+          "pct_of_retained_peak": 84.95310814347482,
+          "retained_peak_kN": 4.8243558,
+          "solver_peak_rf2_kN": 5.1506565,
+          "solver_peak_u2_mm": 0.079802407,
+          "severance_threshold_kN": 0.24121779000000002
+        }
+      },
+      {
+        "id": "1431995",
+        "status": "STOPPED_COVERAGE_GUARD_LIMIT",
+        "termination_reason": "COVERAGE_GUARD_MAX_LOCAL_PATCHES_4_PRESERVE_FOR_REVIEW",
+        "severed": false,
+        "last_accepted_cycle": 6,
+        "final": {
+          "u2_mm": 0.0075651429,
+          "rf2_kN": 0.47922433,
+          "pct_of_retained_peak": 92.04459856821063,
+          "retained_peak_kN": 0.52064362,
+          "solver_peak_rf2_kN": 0.56256801,
+          "solver_peak_u2_mm": 0.0053856638,
+          "severance_threshold_kN": 0.026032181
+        }
+      },
+      {
+        "id": "1431996",
+        "status": "COMPLETED_SEVERANCE",
+        "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+        "severed": true,
+        "last_accepted_cycle": 8,
+        "final": {
+          "u2_mm": 0.0081651429,
+          "rf2_kN": 0.00033855742,
+          "pct_of_retained_peak": 0.06504983595907247,
+          "retained_peak_kN": 0.52045853,
+          "solver_peak_rf2_kN": 0.56254559,
+          "solver_peak_u2_mm": 0.0053924427,
+          "severance_threshold_kN": 0.0260229265
+        }
+      }
+    ],
+    "severed_1431996_complete_fracture_verified": true,
+    "severed_no_continuation": true
+  },
+  "diagnosis_fix": {
+    "path": "results/validation/adaptive_increment_controller_v1/LOCAL_PATCH_COMPLETION_DIAGNOSIS_20261230.json",
+    "root_cause": "receiver band h-guard termination ignored local-patch h<=l0/2; patch centers truncated; local-patch audit not enforced",
+    "fix": {
+      "driver": "_pack_local_patch_centers greedily radius-covers all candidate centers without dropping coverage (a dropped point lies within radius of a retained center); build and merge use packing instead of [:64]/[:128]; metadata records candidate_centers_count/centers_count.",
+      "receiver": "_in_local_patch_elem bbox-optimized; _local_patch_pending_elems counts local-patch elements with h>h_allowed (same area/slit exclusions); loop continues until BOTH donor band h guard passes AND local patch pending=0; iteration logs include local_patch_pending_elems/max_h; LOCAL_PATCH_H_GUARD_UNSATISFIED raised fail-closed after audit if refined_h_ok False (caught as structured SOLVER_FAILED/PREPROCESSING).",
+      "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE",
+      "template_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_D030_PB_LOCAL_PATCH_COMPLETE.json",
+      "template_sha256": "F96D259581975C6CBB33E4192D67AA0AE3D5D7C0B7F2C7022BDC4E7A83CC3884"
+    },
+    "tests": {
+      "file": "results/validation/adaptive_increment_controller_v1/tests/test_local_patch_completion_v1.py",
+      "pre_fix": {
+        "test_02_saved_case3_1431994_receiver_refines_local_patch_to_h_target": "FAILED: refined_h_ok=False, max_min_h_at_centers_mm=0.6575773170621915 > h_allowed_mm=0.1425 (1 failed in 434.44s)",
+        "test_03_sparse_gt64_centers_never_truncated_and_covered": "FAILED: 231 sparse offending points, only 64 centers returned (uncovered coverage)"
+      },
+      "post_fix": {
+        "test_02": "PASSED in 793.26s",
+        "test_01_and_03": "2 passed in 1.36s",
+        "log_post": "results/validation/adaptive_increment_controller_v1/_localpatch_completion_post_fix.out"
+      },
+      "pre_fix_log": "results/validation/adaptive_increment_controller_v1/_localpatch_completion_pre_fix.out",
+      "existing_suite_post_lpc": "test_guard_remedy_local_patch_invariants_v1 7/7 passed; other consolidated guard/primary-boundary/convergence/epoch suite 12/12 passed (combined run had 18 pass + 1 count-only assertion updated to coverage invariant; rerun prior file passed 7/7)"
+    }
+  },
+  "submitted_continuations": [
+    {
+      "priority": 1,
+      "old_pbs": "1431993.mmaster02",
+      "new_pbs": "1432179.mmaster02",
+      "case": "case3",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPC_C26_R6",
+      "resume_cycle": 26,
+      "resume_attempt": "cycle26_att03_h0_r9",
+      "config_sha256": "AB7C3AE5C6F5AC241CACA9E2B3853F914A607CBB05E05156CEA133E8058E3ED7",
+      "manifest_sha256": "A37AEBFBA86B3C24D710B51B6304A509D1B2DA66C177034F5D97FF5F2C470C08",
+      "assertion": "PASS",
+      "verifyonly": "PASS_BOTH active0",
+      "state_after_17_55Z_approx": "R longq elapsed 00:00:43",
+      "submitted_notification": "initial post-qsub notify failed after PBS accepted; retry notification only succeeded rc0; no duplicate submission",
+      "state_after": "R longq elapsed 00:01:23"
+    },
+    {
+      "priority": 2,
+      "old_pbs": "1431994.mmaster02",
+      "new_pbs": "1432180.mmaster02",
+      "case": "case3",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPC_C4_R6",
+      "resume_cycle": 4,
+      "resume_attempt": "cycle04_att07_h1",
+      "config_sha256": "00260881C7F32BBCF92180A2F05C4317D9233ADE988E51B85BF1EC1F87F6957D",
+      "manifest_sha256": "BDFD2E6E846464992044CAF2915DBF487DFFBA6A30865640D7A94E4BBF9E2BCA",
+      "assertion": "PASS",
+      "verifyonly": "PASS_BOTH active0",
+      "state_after_17_55Z_approx": "R longq elapsed 00:00:10",
+      "submitted_notification": "ok",
+      "state_after": "R longq elapsed 00:00:50"
+    },
+    {
+      "priority": 3,
+      "old_pbs": "1431995.mmaster02",
+      "new_pbs": "1432181.mmaster02",
+      "case": "case2",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_LPC_C6_R12",
+      "resume_cycle": 6,
+      "resume_attempt": "cycle06_att05_h1_r3",
+      "config_sha256": "E2647381EF3BE0B1949B941709CE88752338F4F27A39DA39E25447C05A5727C5",
+      "manifest_sha256": "EB5C8FB303F7EB107FAEA572E3270BF3AA23690868FDB842459451999024CD1C",
+      "assertion": "PASS",
+      "verifyonly": "PASS_BOTH active0",
+      "state_after_17_55Z_approx": "R longq elapsed 00:00:00",
+      "submitted_notification": "ok",
+      "state_after": "R longq elapsed 00:00:50"
+    }
+  ],
+  "qstat_final": {
+    "utc": "2026-12-30T05:56:09Z",
+    "1432179": "R longq elapsed 00:01:23",
+    "1432180": "R longq elapsed 00:00:50",
+    "1432181": "R longq elapsed 00:00:50",
+    "stopped_old_completed": [
+      "1431993",
+      "1431994",
+      "1431995",
+      "1431996 absent from qstat"
+    ],
+    "no_duplicates": true
+  },
+  "submission_notes": {
+    "1432179": "First submission preflight hit transient notification transport check with no qsub; rerun passed and PBS accepted 1432179, post-qsub notification failed; notification-only retry succeeded rc0; job preserved, no resubmission.",
+    "1432180": "Submitted once after PASS_BOTH active1; notification ok.",
+    "1432181": "Submitted once after PASS_BOTH active2; notification ok."
+  },
+  "monitoring": {
+    "cron_id": "35cc159f",
+    "schedule": "7,37 * * * * local every 30 min",
+    "targets": [
+      "1432179 current Case3 LPC_C26_R6",
+      "1432180 fresh Case3 LPC_C4_R6",
+      "1432181 current Case2 LPC_C6_R12"
+    ],
+    "free_model": "stealth/glyph-cluster:free with guarded SSH .agents/scripts/Invoke-GuardedSsh.ps1",
+    "auto_harvest": "on exit/failure/no-progress 60min/guard cap: harvest snapshot, add fail-before/pass-after regression test before framework change, diagnose generically, commit/push images, publish PAD, wait Muse, submit exactly one continuation from latest verified checkpoint preserving priority"
+  },
+  "image_manifest": [
+    {
+      "job_id": "1431993",
+      "kind": "accepted_mesh_only",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c3_lpep_1431993_harvest_20261230/C3_LPEP_1431993_accepted_c26_mesh_only.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "04787491B2C473F4D82B5F35536A6A4E7D0B29932503E686B2A3FAE3F24BF285"
+    },
+    {
+      "job_id": "1431993",
+      "kind": "accepted_damage_only",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c3_lpep_1431993_harvest_20261230/C3_LPEP_1431993_accepted_c26_damage_only.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "47F3432B4082A0816C4B4B637C27BC4D6A6E803E4E936CB7327F0FD1F504461F"
+    },
+    {
+      "job_id": "1431993",
+      "kind": "composite_2x2",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c3_lpep_1431993_harvest_20261230/C3_LPEP_1431993_ACCEPTED_REJECTED_COMPOSITE_2x2.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "B408443AE9A2E8C9FFA99397488EA319BA14F8C9382C7A57A89E9F3C38B623AF"
+    },
+    {
+      "job_id": "1431993",
+      "kind": "rf_u_overlay",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c3_lpep_1431993_harvest_20261230/C3_LPEP_1431993_RF_u_OVERLAY_20261230.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "98DC0CBC9BCBEC60BEC31D0FE79FD703E1CCBC8C20C40F6BF451A377F39A8EE8"
+    },
+    {
+      "job_id": "1431994",
+      "kind": "accepted_mesh_only",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c3_lp_1431994_harvest_20261230/C3_LP_1431994_accepted_c4_mesh_only.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "2C888ED131DA4D6A11D1390F282538A11C03228E4DF24F55383F5F9E2BF48FB3"
+    },
+    {
+      "job_id": "1431994",
+      "kind": "accepted_damage_only",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c3_lp_1431994_harvest_20261230/C3_LP_1431994_accepted_c4_damage_only.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "71A8B7FE06E461A21730E651705DF7B333E040E4513FE5087456BC8005FB42AE"
+    },
+    {
+      "job_id": "1431994",
+      "kind": "composite_2x2",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c3_lp_1431994_harvest_20261230/C3_LP_1431994_ACCEPTED_REJECTED_COMPOSITE_2x2.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "D127E546074CE97AF7EB5A2D3D6E8909EEAF831B52F02CF696D5E35558D88610"
+    },
+    {
+      "job_id": "1431994",
+      "kind": "rf_u_overlay",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c3_lp_1431994_harvest_20261230/C3_LP_1431994_RF_u_OVERLAY_20261230.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "7C811E7874AFCB7C52AD6FDB0AC2ADE079EFA47F0ACABFC45556F9AE4D54ADB0"
+    },
+    {
+      "job_id": "1431995",
+      "kind": "accepted_mesh_only",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c2_lp_1431995_harvest_20261230/C2_LP_1431995_accepted_c6_mesh_only.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "0926832E35BBCD7156904B7111579392160604FFBB23BDC1D0BC9276BA3055E8"
+    },
+    {
+      "job_id": "1431995",
+      "kind": "accepted_damage_only",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c2_lp_1431995_harvest_20261230/C2_LP_1431995_accepted_c6_damage_only.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "D5C385F8D1A9064A8D04ED462FB020F6CDDC968C40504DF627A9ACAB53C0CDE4"
+    },
+    {
+      "job_id": "1431995",
+      "kind": "composite_2x2",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c2_lp_1431995_harvest_20261230/C2_LP_1431995_ACCEPTED_REJECTED_COMPOSITE_2x2.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "9FC383B8BBEAD9F5DB3418CE10FB442248E1246EB031A1CE16ECCF92335EAB6B"
+    },
+    {
+      "job_id": "1431995",
+      "kind": "rf_u_overlay",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c2_lp_1431995_harvest_20261230/C2_LP_1431995_RF_u_OVERLAY_20261230.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "F31E35F3B161E5756D9B8C2ED704737ECFAF4954239F0AC8E7216C90E5F6A2CF"
+    },
+    {
+      "job_id": "1431996",
+      "kind": "accepted_mesh_only",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c2_lp_1431996_harvest_20261230/C2_LP_1431996_accepted_c8_mesh_only.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "F8EBCD888C3B99B88B762B0AC0D5DA3B43A718BEDD0DE260CDDEC57D4D962E55"
+    },
+    {
+      "job_id": "1431996",
+      "kind": "accepted_damage_only",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c2_lp_1431996_harvest_20261230/C2_LP_1431996_accepted_c8_damage_only.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "17ACF7EE3692F108EF52FCA36B19A7E75EAA2909A87261AB82496A2BA682A0F6"
+    },
+    {
+      "job_id": "1431996",
+      "kind": "composite_2x2",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c2_lp_1431996_harvest_20261230/C2_LP_1431996_ACCEPTED_REJECTED_COMPOSITE_2x2.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "905A634AEAED55D63A7D8546CE63438E4035672A3D6670FD849FB5360ACCB0A7"
+    },
+    {
+      "job_id": "1431996",
+      "kind": "rf_u_overlay",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d/results/validation/adaptive_increment_controller_v1/c2_lp_1431996_harvest_20261230/C2_LP_1431996_RF_u_OVERLAY_20261230.png",
+      "source_revision": "d90f8e4fe7162a1256f8d7e4bde3ba16d3d0aa7d",
+      "artifact_sha256": "977A103A52DA4527D6D38211B015C7E781B31B6C8E98D2596CD6ABCB9A560AB9"
+    }
+  ],
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_local_patch_completion_submissions_report",
+    "numerical_uncertainty": "Live LPC progression and severance remain unproven; 1431996 severance verified from accepted snapshot.",
+    "expected_numerical_result": "LPC continuations from c26/c4/c6 complete local-patch h targets and accept further cycles toward exit/severance without repeated spatial LP cap stops.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Acknowledge three LPC submissions in priority order (1432179 c26, 1432180 c4, 1432181 c6), 1431996 severed no continuation, notification retry preserved job/no duplicate, monitoring cron 35cc159f active. Confirm monitoring and auto-harvest instructions; report any correction/next operation."
+  }
+}
