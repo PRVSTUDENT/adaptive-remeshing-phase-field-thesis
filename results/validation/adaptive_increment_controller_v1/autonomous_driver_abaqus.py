@@ -989,7 +989,8 @@ def detect_damage_hotspots(donor_st: aic.CommittedState, cfg: Dict[str, Any], cy
     return out
 
 
-def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, Any], cycle: int) -> Dict[str, Any]:
+def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, Any], cycle: int,
+                                   predictive_context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Build generic directional/graded/narrow-wake/thin-annulus/separate-hotspot target model."""
     rr = (((cfg.get("cycle") or {}).get("refinement") or {}).get("reduced_refinement") or {})
     if not bool(rr.get("enabled", False)):
@@ -1029,7 +1030,8 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
                 "zone_core": "directional_core", "separate_hotspot_components": 0,
                 "dir_cfg": dir_cfg, "graded": graded, "wake": wake, "ann": ann,
                 "pockets": [], "core_pts": np.zeros((0, 2)), "core_meta": np.zeros((0, 3)),
-                "mature_pts": np.zeros((0, 2)), "tip_x_mm": None, "tip_y_mm": None}
+                "mature_pts": np.zeros((0, 2)), "tip_x_mm": None, "tip_y_mm": None,
+                "predictive_context": predictive_context or {"enabled": False}}
     mature_nodes = [int(n) for n, d in donor_st.d_node.items()
                     if float(d) >= mature_d and int(n) in m.nodes]
     if mature_nodes:
@@ -1058,6 +1060,7 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
         "separate_hotspot_components": len(comps),
         "tip_x_mm": float(tip_x), "tip_y_mm": float(tip_y),
         "zone_core": "directional_core",
+        "predictive_context": predictive_context or {"enabled": False},
         "boundary_bands": _build_boundary_bands(
             rr=rr, geom=geom, l0=l0, comps=comps, m=m, tip_x=float(tip_x), tip_y=float(tip_y)
         ),
@@ -1243,6 +1246,12 @@ def reduced_refinement_query(model: Dict[str, Any], x: float, y: float) -> Dict[
                 apply(h_r1, "hole_ring1")
             elif rp <= aw + ah1 + ah2 + 1e-12:
                 apply(h_r2, "hole_ring2")
+    # predictive directional capsule / uncertain-direction disc / rejected-extent retry region
+    pctx = model.get("predictive_context")
+    if isinstance(pctx, dict) and pctx.get("enabled"):
+        pr = core.predictive_target_at_point(pctx, l0, float(x), float(y))
+        if pr.get("target_h_mm") is not None:
+            apply(float(pr["target_h_mm"]), str(pr.get("zone") or "predictive_core"))
     return {"target_h_mm": target, "zone": zone, "core": bool(is_core), "wake": bool(is_wake), "annulus": bool(is_annulus)}
 
 
@@ -2018,7 +2027,8 @@ def u2_hold_not_below_accepted(u2_hold: float, accepted_donor_u2: float,
 
 def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                              cycle: int, coverage_enlarge_level: int = 0,
-                             local_patch: Optional[Dict[str, Any]] = None
+                             local_patch: Optional[Dict[str, Any]] = None,
+                             predictive_context: Optional[Dict[str, Any]] = None
                              ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Conforming red-green receiver with path-ahead guard, ZZ proxy, and capped h<=l0/2 iterations."""
     cfg, coverage_enlarge_info = coverage_guard_enlarged_cfg(cfg, coverage_enlarge_level)
@@ -2043,7 +2053,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     tol = float(geom.get("hole_radius_check_tol_mm", 1.5e-5))
     cinfo = donor_damage_corridor(donor_st, cfg, cycle)
     hotspot_info = detect_damage_hotspots(donor_st, cfg, cycle)
-    red_model = build_reduced_refinement_model(donor_st, cfg, cycle)
+    red_model = build_reduced_refinement_model(donor_st, cfg, cycle, predictive_context=predictive_context)
     reduced_enabled = bool(red_model.get("enabled", False))
     hotspot_centers = list(hotspot_info.get("_node_centers") or [])
     hotspot_radius = float(hotspot_info.get("disc_radius_mm", 0.0) or 0.0)
@@ -2629,11 +2639,11 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     reduced_audit: Dict[str, Any] = {"enabled": bool(reduced_enabled)}
     if reduced_enabled:
         zone_counts_raw = h_guard_after.get("zone_elem_counts") or {}
-        core_elems = int(zone_counts_raw.get("core", 0)) + int(zone_counts_raw.get("wake_core", 0)) + int(zone_counts_raw.get("boundary_core", 0))
+        core_elems = sum(int(zone_counts_raw.get(z, 0)) for z in ("core", "wake_core", "boundary_core", "predictive_capsule_core", "predictive_disc_core", "predictive_retry_core"))
         wake_elems = int(zone_counts_raw.get("wake_core", 0))
         annulus_elems = int(zone_counts_raw.get("hole_annulus", 0))
-        ring1_elems = int(zone_counts_raw.get("ring1", 0)) + int(zone_counts_raw.get("hole_ring1", 0)) + int(zone_counts_raw.get("boundary_ring1", 0))
-        ring2_elems = int(zone_counts_raw.get("ring2", 0)) + int(zone_counts_raw.get("hole_ring2", 0)) + int(zone_counts_raw.get("boundary_ring2", 0))
+        ring1_elems = sum(int(zone_counts_raw.get(z, 0)) for z in ("ring1", "hole_ring1", "boundary_ring1", "predictive_capsule_ring1", "predictive_disc_ring1", "predictive_retry_ring1"))
+        ring2_elems = sum(int(zone_counts_raw.get(z, 0)) for z in ("ring2", "hole_ring2", "boundary_ring2", "predictive_capsule_ring2", "predictive_disc_ring2", "predictive_retry_ring2"))
         target_elems = int(sum(zone_counts_raw.values()))
         total_elems = len(ref_out["quads"]) + len(ref_out["tris"])
         lp_elems = sum(1 for eid in list(ref_out["quads"]) + list(ref_out["tris"])
@@ -3302,7 +3312,8 @@ class AbaqusBackend:
             ref_out, ref_info = build_red_green_receiver(
                 donor_st, cfg, cycle,
                 coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0),
-                local_patch=request.get("coverage_local_patch"))
+                local_patch=request.get("coverage_local_patch"),
+                predictive_context=request.get("predictive_context"))
         else:
             raise ValueError(f"Unknown refinement strategy {strategy!r}")
 

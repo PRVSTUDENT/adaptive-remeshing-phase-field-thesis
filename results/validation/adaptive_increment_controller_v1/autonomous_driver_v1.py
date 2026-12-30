@@ -1165,6 +1165,313 @@ def merge_coverage_local_patch_specs(old_spec: Optional[Dict[str, Any]],
     }
 
 
+def _predictive_cfg(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    return (cfg.get("cycle") or {}).get("predictive_refinement") or {}
+
+
+def _components_from_history_row(row: Dict[str, Any]) -> List[Dict[str, Any]]:
+    comps = row.get("damage_components") or row.get("d_ge05_components") or []
+    out = []
+    for c in comps if isinstance(comps, list) else []:
+        if not isinstance(c, dict):
+            continue
+        tip = c.get("tip_xy_mm") or c.get("max_x_tip_xy_mm")
+        bbox = c.get("bbox_mm")
+        if not (isinstance(tip, (list, tuple)) and len(tip) >= 2):
+            continue
+        tx, ty = float(tip[0]), float(tip[1])
+        if not (isinstance(bbox, (list, tuple)) and len(bbox) >= 4):
+            bbox = [tx, tx, ty, ty]
+        out.append({"tip_xy_mm": [tx, ty], "bbox_mm": [float(v) for v in bbox[:4]],
+                    "node_count": int(c.get("node_count") or 1),
+                    "peak_d": _clean_float(c.get("peak_d"))})
+    if not out:
+        tx = _clean_float(row.get("primary_tip_x_mm"))
+        ty = _clean_float(row.get("primary_tip_y_mm"))
+        if tx is None:
+            tx = _clean_float(row.get("tip_max_x_mm"))
+        if ty is None:
+            ty = _clean_float(row.get("tip_y_mm"))
+        if tx is not None and ty is not None:
+            out.append({"tip_xy_mm": [tx, ty], "bbox_mm": [tx, tx, ty, ty],
+                        "node_count": 1, "peak_d": _clean_float(row.get("max_d_end"))})
+    out.sort(key=lambda c: (-int(c.get("node_count") or 0), -float(c["tip_xy_mm"][0])))
+    for i, c in enumerate(out):
+        c["component_id"] = "primary" if i == 0 else f"secondary_{i-1}"
+        c["role"] = "primary" if i == 0 else "secondary"
+    return out
+
+
+def _predictive_observations(history_rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    obs = []
+    for r in history_rows or []:
+        if not isinstance(r, dict):
+            continue
+        if r.get("kind") not in ("COARSE_DONOR", "CYCLE_ATTEMPT"):
+            continue
+        u2 = _clean_float(r.get("u2_end_mm"))
+        if u2 is None:
+            u2 = _clean_float(r.get("u2_mm"))
+        if u2 is None:
+            continue
+        comps = _components_from_history_row(r)
+        if not comps:
+            continue
+        obs.append({"attempt_id": r.get("attempt_id"), "cycle": r.get("cycle"),
+                    "accepted": bool(r.get("accepted")) if r.get("kind") == "CYCLE_ATTEMPT" else True,
+                    "status": r.get("status"), "u2_mm": float(u2),
+                    "components": comps})
+    return obs
+
+
+def predict_tip_extensions(observations: List[Dict[str, Any]], proposed_advance_mm: float,
+                           cfg: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Predict primary+secondary tip extension/direction from prior accepted/rejected observations."""
+    pc = _predictive_cfg(cfg); l0 = float(cfg["l0_mm"]); caps = pc.get("capsule") or {}
+    min_samples = int(caps.get("uncertain_direction_min_samples", 2))
+    ang_lim = float(caps.get("uncertain_direction_angle_deg", 20.0))
+    adv = max(0.0, float(proposed_advance_mm))
+    if not observations:
+        return []
+    curr = observations[-1]
+    prevobs = observations[:-1]
+    results = []
+    for comp in curr["components"]:
+        tip = comp["tip_xy_mm"]; pairs = []
+        for po in reversed(prevobs):
+            if po["u2_mm"] == curr["u2_mm"]:
+                continue
+            cand = min(po["components"], key=lambda q: math.hypot(q["tip_xy_mm"][0] - tip[0], q["tip_xy_mm"][1] - tip[1]))
+            dist = math.hypot(cand["tip_xy_mm"][0] - tip[0], cand["tip_xy_mm"][1] - tip[1])
+            du = abs(curr["u2_mm"] - po["u2_mm"])
+            if du > 1e-12:
+                pairs.append({"prev": cand["tip_xy_mm"], "curr": tip, "distance": dist, "du": du,
+                              "rate": dist / du,
+                              "vec": [(tip[0] - cand["tip_xy_mm"][0]) / dist if dist > 1e-12 else 0.0,
+                                      (tip[1] - cand["tip_xy_mm"][1]) / dist if dist > 1e-12 else 0.0]})
+            if len(pairs) >= 4:
+                break
+        pairs = list(reversed(pairs))
+        rate = pairs[-1]["rate"] if pairs else 0.0
+        pred_ext = max(0.0, rate * adv)
+        dirs = [p["vec"] for p in pairs if p["distance"] > 1e-12]
+        if dirs:
+            ux = sum(v[0] for v in dirs) / len(dirs); uy = sum(v[1] for v in dirs) / len(dirs)
+            norm = math.hypot(ux, uy); direction = [ux / norm, uy / norm] if norm > 1e-12 else None
+        else:
+            direction = None
+        uncertain = True
+        if direction is not None and len(dirs) >= min_samples:
+            uncertain = False
+            for v in dirs:
+                dot = max(-1.0, min(1.0, v[0] * direction[0] + v[1] * direction[1]))
+                if math.degrees(math.acos(dot)) > ang_lim + 1e-9:
+                    uncertain = True
+                    break
+        ahead = min(float(caps.get("max_ahead_l0_mult", 12.0)) * l0,
+                    max(float(caps.get("min_ahead_l0_mult", 6.0)) * l0,
+                        pred_ext + float(caps.get("safety_ahead_l0_mult", 4.0)) * l0))
+        halfw = max(float(caps.get("min_lateral_half_l0_mult", 3.0)) * l0,
+                    float(caps.get("lateral_half_fraction", 0.35)) * ahead)
+        results.append({
+            "component_id": comp.get("component_id"), "role": comp.get("role"),
+            "tip_xy_mm": tip, "bbox_mm": comp["bbox_mm"], "node_count": comp.get("node_count"),
+            "predicted_extension_mm": float(pred_ext), "growth_rate_mm_per_mm": float(rate),
+            "direction_xy": direction, "direction_uncertain": bool(uncertain),
+            "direction_samples": len(dirs),
+            "ahead_length_mm": float(ahead), "lateral_half_width_mm": float(halfw),
+            "kind": "disc" if uncertain else "capsule",
+        })
+    return results
+
+
+def build_predictive_capsules(tips: List[Dict[str, Any]], cfg: Dict[str, Any]) -> List[Dict[str, Any]]:
+    pc = _predictive_cfg(cfg); caps = pc.get("capsule") or {}; l0 = float(cfg["l0_mm"])
+    out = []
+    for i, t in enumerate(tips):
+        ox, oy = t["tip_xy_mm"]; ahead = float(t["ahead_length_mm"]); halfw = float(t["lateral_half_width_mm"])
+        kind = t.get("kind") or ("disc" if t.get("direction_uncertain", True) else "capsule")
+        direction = t.get("direction_xy") or [1.0, 0.0]
+        out.append({
+            "id": f"predictive_{i}", "component_id": t.get("component_id"), "role": t.get("role"),
+            "kind": kind, "origin_xy_mm": [float(ox), float(oy)],
+            "direction_xy": [float(direction[0]), float(direction[1])],
+            "ahead_length_mm": float(ahead), "lateral_half_width_mm": float(halfw),
+            "behind_length_mm": float(caps.get("behind_l0_mult", 0.5)) * l0,
+            "core_h_mm": float(caps.get("core_h_over_l0", 0.5)) * l0,
+            "ring1_width_mm": float(caps.get("ring1_width_l0_mult", 2.0)) * l0,
+            "ring2_width_mm": float(caps.get("ring2_width_l0_mult", 4.0)) * l0,
+            "ring1_h_mm": float(caps.get("ring1_h_over_l0", 1.0)) * l0,
+            "ring2_h_mm": float(caps.get("ring2_h_over_l0", 2.0)) * l0,
+            "predicted_extension_mm": float(t.get("predicted_extension_mm", 0.0)),
+            "direction_uncertain": bool(t.get("direction_uncertain", kind == "disc")),
+        })
+    return out
+
+
+def build_rejected_retry_region(cfg: Dict[str, Any], components: List[Dict[str, Any]],
+                                tip_xy_mm: Optional[List[float]] = None) -> Optional[Dict[str, Any]]:
+    pc = _predictive_cfg(cfg); rr = pc.get("rejected_retry") or {}
+    if not bool(rr.get("enabled", True)) or not components:
+        return None
+    l0 = float(cfg["l0_mm"]); margin = float(rr.get("safety_margin_l0_mult", 4.0)) * l0
+    xs = []; ys = []
+    for c in components:
+        b = c.get("bbox_mm") or []
+        t = c.get("tip_xy_mm") or []
+        if len(b) >= 4:
+            xs.extend([float(b[0]), float(b[1])]); ys.extend([float(b[2]), float(b[3])])
+        if len(t) >= 2:
+            xs.append(float(t[0])); ys.append(float(t[1]))
+    if tip_xy_mm and len(tip_xy_mm) >= 2:
+        xs.append(float(tip_xy_mm[0])); ys.append(float(tip_xy_mm[1]))
+    if not xs or not ys:
+        return None
+    return {"enabled": True, "bbox_mm": [min(xs) - margin, max(xs) + margin, min(ys) - margin, max(ys) + margin],
+            "rejected_extent_bbox_mm": [min(xs), max(xs), min(ys), max(ys)],
+            "safety_margin_mm": margin, "source": "rejected_damage_extent_plus_tip_plus_4l0"}
+
+
+def adaptive_advance_selection(cfg: Dict[str, Any], history_rows: List[Dict[str, Any]],
+                               proposed_advance_mm: Optional[float] = None) -> Dict[str, Any]:
+    pc = _predictive_cfg(cfg); ac = pc.get("adaptive_advance") or (cfg.get("cycle") or {}).get("adaptive_advance") or {}
+    l0 = float(cfg["l0_mm"]); nominal = _clean_float(ac.get("nominal_advance_mm"))
+    if nominal is None:
+        nominal = _clean_float((cfg.get("cycle") or {}).get("u2_advance_mm")) or 0.0
+    enabled = bool(pc.get("enabled", False) and ac.get("enabled", False))
+    min_factor = max(1e-9, float(ac.get("min_factor", 0.25)))
+    max_factor = min(1.0, float(ac.get("max_factor", 1.0)))
+    restore = max(1.0, min(1.25, float(ac.get("restore_multiplier", 1.25))))
+    need_low = max(1, int(ac.get("low_growth_streak_required", 2)))
+    target = float(ac.get("target_extension_l0_mult", 6.0)) * l0
+    obs = _predictive_observations(history_rows)
+    acc = [o for o in obs if o["accepted"]]
+    factor = 1.0; low_streak = 0; events = []
+    prev_tip = None
+    for o in acc:
+        comp = next((c for c in o["components"] if c.get("role") == "primary"), o["components"][0] if o["components"] else None)
+        if comp is None:
+            continue
+        tip = comp["tip_xy_mm"]
+        if prev_tip is not None:
+            ext = math.hypot(tip[0] - prev_tip[0][0], tip[1] - prev_tip[0][1])
+            du = abs(o["u2_mm"] - prev_tip[1])
+            if du > 1e-12:
+                per_adv = ext / du
+                pred_nom = per_adv * nominal
+                if pred_nom > target + 1e-12:
+                    new_factor = max(min_factor, min(factor, target / pred_nom))
+                    events.append({"attempt_id": o["attempt_id"], "action": "reduce_factor",
+                                   "extension_mm": ext, "predicted_at_nominal_mm": pred_nom,
+                                   "factor_before": factor, "factor_after": new_factor})
+                    factor = new_factor; low_streak = 0
+                else:
+                    low_streak += 1
+                    if low_streak >= need_low:
+                        new_factor = min(max_factor, factor * restore)
+                        events.append({"attempt_id": o["attempt_id"], "action": "restore_factor_1p25",
+                                       "extension_mm": ext, "factor_before": factor, "factor_after": new_factor})
+                        factor = new_factor; low_streak = 0
+                    else:
+                        events.append({"attempt_id": o["attempt_id"], "action": "low_growth_streak",
+                                       "extension_mm": ext, "low_growth_streak": low_streak})
+        prev_tip = (tip, o["u2_mm"])
+    factor = max(min_factor, min(max_factor, factor))
+    # prediction from latest observation(s)
+    adv_in = float(proposed_advance_mm if proposed_advance_mm is not None else nominal)
+    tips = predict_tip_extensions(obs, adv_in, cfg) if obs else []
+    prim = next((t for t in tips if t.get("role") == "primary"), tips[0] if tips else None)
+    rate = max((float(t["growth_rate_mm_per_mm"]) for t in tips), default=0.0)
+    pred_at_nom = rate * nominal
+    if enabled and pred_at_nom > target + 1e-12:
+        factor = max(min_factor, min(factor, target / pred_at_nom))
+    advance = nominal * factor if enabled else (nominal if nominal > 0 else adv_in)
+    advance = max(min_factor * nominal, min(max_factor * nominal, advance)) if nominal > 0 else max(0.0, adv_in)
+    return {
+        "enabled": enabled, "nominal_advance_mm": float(nominal),
+        "advance_mm": float(advance), "factor": float(advance / nominal) if nominal > 0 else 1.0,
+        "bounds_mm": [min_factor * nominal, max_factor * nominal],
+        "low_growth_streak": int(low_streak), "low_growth_streak_required": need_low,
+        "target_extension_mm": float(target), "restore_multiplier": restore,
+        "predicted_extension_at_nominal_mm": float(pred_at_nom),
+        "predicted_extension_at_selected_advance_mm": float(rate * advance),
+        "policy": "predictive_adaptive_advance" if enabled else "nominal",
+        "events": events,
+    }
+
+
+def build_predictive_context(cfg: Dict[str, Any], history_rows: List[Dict[str, Any]],
+                             donor_summary: Optional[Dict[str, Any]], proposed_advance_mm: float) -> Dict[str, Any]:
+    pc = _predictive_cfg(cfg)
+    if not bool(pc.get("enabled", False)):
+        return {"enabled": False}
+    obs = _predictive_observations(history_rows)
+    if not obs and donor_summary:
+        fake = dict(donor_summary); fake["kind"] = "COARSE_DONOR"; fake["accepted"] = True
+        obs = _predictive_observations([fake])
+    tips = predict_tip_extensions(obs, proposed_advance_mm, cfg) if obs else []
+    capsules = build_predictive_capsules(tips, cfg)
+    retry_region = None
+    last_row = next((r for r in reversed(history_rows or []) if isinstance(r, dict) and r.get("kind") == "CYCLE_ATTEMPT"), None)
+    if last_row is not None and not bool(last_row.get("accepted")):
+        comps = _components_from_history_row(last_row)
+        last_tip = None
+        if last_row.get("primary_tip_x_mm") is not None and last_row.get("primary_tip_y_mm") is not None:
+            last_tip = [float(last_row["primary_tip_x_mm"]), float(last_row["primary_tip_y_mm"])]
+        retry_region = build_rejected_retry_region(cfg, comps, last_tip)
+    adaptive = adaptive_advance_selection(cfg, history_rows, proposed_advance_mm)
+    return {
+        "enabled": True, "observations_count": len(obs),
+        "latest_observation": obs[-1] if obs else None,
+        "tips": tips, "capsules": capsules, "retry_region": retry_region,
+        "adaptive_advance": adaptive,
+        "predicted_extension_mm": float(next((t["predicted_extension_mm"] for t in tips if t.get("role") == "primary"), 0.0)),
+        "direction_uncertain": bool(next((t["direction_uncertain"] for t in tips if t.get("role") == "primary"), True)),
+    }
+
+
+def predictive_target_at_point(ctx: Dict[str, Any], l0: float, x: float, y: float) -> Dict[str, Any]:
+    if not isinstance(ctx, dict) or not ctx.get("enabled"):
+        return {"target_h_mm": None, "zone": None}
+    target = None; zone = None
+
+    def apply(h: float, z: str) -> None:
+        nonlocal target, zone
+        if target is None or h < target - 1e-15:
+            target = float(h); zone = z
+
+    for cap in ctx.get("capsules") or []:
+        ox, oy = cap["origin_xy_mm"]; ahead = float(cap["ahead_length_mm"]); halfw = float(cap["lateral_half_width_mm"])
+        r1 = float(cap["ring1_width_mm"]); r2 = float(cap["ring2_width_mm"])
+        hc = float(cap["core_h_mm"]); hr1 = float(cap["ring1_h_mm"]); hr2 = float(cap["ring2_h_mm"])
+        if cap.get("kind") == "disc":
+            d = math.hypot(float(x) - ox, float(y) - oy)
+            if d <= ahead + 1e-12: apply(hc, "predictive_disc_core")
+            elif d <= ahead + r1 + 1e-12: apply(hr1, "predictive_disc_ring1")
+            elif d <= ahead + r1 + r2 + 1e-12: apply(hr2, "predictive_disc_ring2")
+        else:
+            ux, uy = cap["direction_xy"]; dx = float(x) - ox; dy = float(y) - oy
+            s = dx * ux + dy * uy; t = abs(-dx * uy + dy * ux); beh = float(cap.get("behind_length_mm", 0.0))
+            if -beh - 1e-12 <= s <= ahead + 1e-12 and t <= halfw + 1e-12:
+                apply(hc, "predictive_capsule_core")
+            elif -beh - r1 - 1e-12 <= s <= ahead + r1 + 1e-12 and t <= halfw + r1 + 1e-12:
+                apply(hr1, "predictive_capsule_ring1")
+            elif -beh - r1 - r2 - 1e-12 <= s <= ahead + r1 + r2 + 1e-12 and t <= halfw + r1 + r2 + 1e-12:
+                apply(hr2, "predictive_capsule_ring2")
+    rr = ctx.get("retry_region")
+    if isinstance(rr, dict) and rr.get("enabled"):
+        x0, x1, y0, y1 = (float(v) for v in rr["bbox_mm"])
+        if x0 - 1e-12 <= x <= x1 + 1e-12 and y0 - 1e-12 <= y <= y1 + 1e-12:
+            apply(0.5 * l0, "predictive_retry_core")
+        else:
+            r1 = 2.0 * l0; r2 = 4.0 * l0
+            if x0 - r1 <= x <= x1 + r1 and y0 - r1 <= y <= y1 + r1:
+                apply(1.0 * l0, "predictive_retry_ring1")
+            elif x0 - r1 - r2 <= x <= x1 + r1 + r2 and y0 - r1 - r2 <= y <= y1 + r1 + r2:
+                apply(2.0 * l0, "predictive_retry_ring2")
+    return {"target_h_mm": target, "zone": zone}
+
+
 def _tip_boundary_arrival_verification(cfg: Dict[str, Any], raw: Dict[str, Any],
                                        guard: Dict[str, Any]) -> Dict[str, Any]:
     """Verify tip has arrived on a plate boundary; only path-ahead tip reason may be exempted."""
@@ -2218,6 +2525,8 @@ class AutonomousDriver:
             "n_nodes": metrics.get("n_nodes", state.get("n_nodes")),
             "hanging_ties": metrics.get("hanging_ties", state.get("hanging_ties")),
             "nodes_d_ge_0p5": metrics.get("nodes_d_ge_0p5"),
+            "damage_components": metrics.get("d_ge05_components") or metrics.get("damage_components"),
+            "predictive_context": request.get("predictive_context"),
             "tip_x_mm": tip_x, "tip_y_mm": tip_y,
             "tip_max_x_mm": (_clean_float(metrics.get("tip_max_x_xy_mm", [None])[0])
                              if isinstance(metrics.get("tip_max_x_xy_mm"), (list, tuple)) and len(metrics.get("tip_max_x_xy_mm")) >= 1
@@ -2393,11 +2702,15 @@ class AutonomousDriver:
         suffix = "" if self.resume_epoch == 0 else f"_r{self.resume_epoch}"
         attempt_id = f"cycle{c:02d}_att{a:02d}_h{h}{suffix}"
         late_cfg = (self.cfg.get("cycle") or {}).get("late_stage") or {}
+        predictive_cfg = (self.cfg.get("cycle") or {}).get("predictive_refinement") or {}
+        predictive_context = (build_predictive_context(self.cfg, self.history, self.donor, adv)
+                              if bool(predictive_cfg.get("enabled", False)) else {"enabled": False})
         request = {
             "cycle": c, "attempt_index": a, "halving_level": h,
             "coverage_enlarge_level": int(self.coverage_enlarge_level),
             "coverage_local_patch_level": int(self.coverage_local_patch_level),
             "coverage_local_patch": self.coverage_local_patch,
+            "predictive_context": predictive_context,
             "advance_mm": adv, "target_u2_mm": target,
             "attempt_id": attempt_id,
             "donor_state": dict(self.donor),
@@ -2430,6 +2743,16 @@ class AutonomousDriver:
                     break
                 if r.get("cycle") == c and r.get("status") == ACCEPTED_STATUS:
                     break
+        self.logger.event(
+            "predictive_refinement_selection", attempt_id=attempt_id, cycle=c, attempt_index=a,
+            enabled=bool(predictive_context.get("enabled", False)),
+            predicted_extension_mm=predictive_context.get("predicted_extension_mm"),
+            direction_uncertain=predictive_context.get("direction_uncertain"),
+            capsules=predictive_context.get("capsules") or [],
+            retry_region=predictive_context.get("retry_region"),
+            adaptive_advance=predictive_context.get("adaptive_advance"),
+            proposed_advance_mm=adv,
+        )
         self.in_progress = {
             "attempt_id": attempt_id, "kind": "CYCLE_ATTEMPT",
             "cycle": c, "attempt_index": a, "halving_level": h,
@@ -2707,6 +3030,19 @@ class AutonomousDriver:
                     early_cfg.get("advance_scale", 0.5))
             else:
                 self.current_advance_mm = float(self.cfg["cycle"]["u2_advance_mm"])
+            predictive_cfg = (self.cfg.get("cycle") or {}).get("predictive_refinement") or {}
+            if bool(predictive_cfg.get("enabled", False)) and not self.tail_extension_active and not late_active:
+                advsel = adaptive_advance_selection(self.cfg, self.history)
+                self.current_advance_mm = float(advsel["advance_mm"])
+                self.logger.event(
+                    "predictive_adaptive_advance_selection", attempt_id=attempt_id, cycle=c,
+                    selected_advance_mm=advsel["advance_mm"],
+                    nominal_advance_mm=advsel["nominal_advance_mm"],
+                    factor=advsel["factor"], bounds_mm=advsel["bounds_mm"],
+                    predicted_extension_at_nominal_mm=advsel["predicted_extension_at_nominal_mm"],
+                    predicted_extension_at_selected_advance_mm=advsel["predicted_extension_at_selected_advance_mm"],
+                    low_growth_streak=advsel["low_growth_streak"], events=advsel["events"],
+                )
             self.rejected_streak_in_cycle = 0
             self._save_checkpoint()
             if early_cfg.get("enabled", False):
