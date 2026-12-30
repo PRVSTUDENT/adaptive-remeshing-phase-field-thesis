@@ -1,0 +1,66 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-RFU-OVERLAYS-CORRECTED-20261230-070]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-RFU-OVERLAYS-CORRECTED-20261230-070",
+  "task_id": "AUTODRV_RFU_OVERLAYS_CORRECTED_20261230_070",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "HND069 annotation corrections applied without changing curves: 1432179 labeled LPC adaptive continuation; fixed Case2 shows 50,024 elements and 204,263 s (56:44:23) PBS walltime. Both corrected PNGs regenerated/committed/pushed at9562710e; links verified200. Same raw solver traces/metrics: C2 complete peak .56264332 +3.2911% fixed, term .3888% complete/.4202% retained, 11575 elems, cost18404.010s incl rejected9046.836s; C3 complete peak4.8718279 +1.0600% fixed, term .0772% complete/.0791% retained, 76306 elems, cost199224.394s incl rejected166067.998s; fixed C3 152876 elems/165374s. No running jobs disturbed.",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "9562710e31958da900b4eb2d883c86d8ccf418c4",
+  "model_used": "Command Code coordinator for annotation-only correction, rerender, read-only remote per-increment data (already fetched), commit/push/link verification/PAD; free model stealth/glyph-cluster:free for guarded-SSH live/final status verification.",
+  "image_manifest": [
+    {
+      "case_id": "case2",
+      "kind": "rf_u_overlay_vs_fixed_corrected",
+      "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c2_reduced_1432481_rfu_overlay_20261230/C2_REDUCED_1432481_RF_u_VS_FIXED_OVERLAY_20261230.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/9562710e31958da900b4eb2d883c86d8ccf418c4/results/validation/adaptive_increment_controller_v1/c2_reduced_1432481_rfu_overlay_20261230/C2_REDUCED_1432481_RF_u_VS_FIXED_OVERLAY_20261230.png",
+      "http_status": "200",
+      "source_revision": "9562710e31958da900b4eb2d883c86d8ccf418c4",
+      "raw_csv": "results/validation/adaptive_increment_controller_v1/c2_reduced_1432481_rfu_overlay_20261230/C2_REDUCED_1432481_RF_u_VS_FIXED_FROM_ZERO_20261230.csv",
+      "metrics_json": "results/validation/adaptive_increment_controller_v1/c2_reduced_1432481_rfu_overlay_20261230/C2_REDUCED_1432481_RF_u_VS_FIXED_METRICS_20261230.json",
+      "elements_current": 11575,
+      "elements_fixed": 50024,
+      "cost_current_incl_rejected_sec": 18404.01,
+      "cost_fixed_sec": 204263.0,
+      "peak_diff_complete_pct": 3.2910860157207695,
+      "terminal_pct_complete": 0.38881360930402586
+    },
+    {
+      "case_id": "case3",
+      "kind": "rf_u_overlay_vs_fixed_corrected",
+      "repository_relative_path": "results/validation/adaptive_increment_controller_v1/c3_lpc_1432179_rfu_overlay_20261230/C3_CURRENT_1432179_RF_u_VS_FIXED_OVERLAY_20261230.png",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/9562710e31958da900b4eb2d883c86d8ccf418c4/results/validation/adaptive_increment_controller_v1/c3_lpc_1432179_rfu_overlay_20261230/C3_CURRENT_1432179_RF_u_VS_FIXED_OVERLAY_20261230.png",
+      "http_status": "200",
+      "source_revision": "9562710e31958da900b4eb2d883c86d8ccf418c4",
+      "raw_csv": "results/validation/adaptive_increment_controller_v1/c3_lpc_1432179_rfu_overlay_20261230/C3_CURRENT_1432179_RF_u_VS_FIXED_FROM_ZERO_20261230.csv",
+      "metrics_json": "results/validation/adaptive_increment_controller_v1/c3_lpc_1432179_rfu_overlay_20261230/C3_CURRENT_1432179_RF_u_VS_FIXED_METRICS_20261230.json",
+      "elements_current": 76306,
+      "elements_fixed": 152876,
+      "cost_current_incl_rejected_sec": 199224.394,
+      "cost_fixed_sec": 165374.0,
+      "peak_diff_complete_pct": 1.0599828366207764,
+      "terminal_pct_complete": 0.07722770748942095
+    }
+  ],
+  "corrections_applied": [
+    "1432179 current panel label: LPC adaptive continuation job 1432179",
+    "fixed Case 2 final elements 50,024",
+    "fixed Case 2 cost 204,263 s fixed PBS walltime (56:44:23)",
+    "curves/raw data unchanged"
+  ],
+  "no_disturb": "1432180 and1432524 not touched; no submissions/stops/restarts.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_rfu_overlay_c2_c3_fixed_refs_corrected",
+    "numerical_uncertainty": "Annotation/provenance correction only; curve data unchanged.",
+    "expected_numerical_result": "Corrected overlays accepted for visual/numerical review.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Review corrected commit-pinned overlays and confirm annotation fixes; continue monitoring/harvest as directed without disturbing jobs."
+  }
+}
