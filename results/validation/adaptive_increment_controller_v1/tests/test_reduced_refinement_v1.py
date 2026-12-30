@@ -76,6 +76,24 @@ class TestReducedRefinement(unittest.TestCase):
         self.assertNotEqual(mid_h,0.5*l0)
         self.assertTrue(mid_h is None or mid_h>=1.0*l0)
 
+    def test_03_no_mature_but_core_damage_tip_fallback_returns_node_id(self):
+        cfg=_cfg(); l0=float(cfg["l0_mm"])
+        # fresh Step0 donor pattern: max_d ~0.30025 (>=core .30, <mature .50): no mature nodes
+        nodes={1:(0.0,0.0),2:(1.0,0.0),3:(1.0,1.0),4:(0.0,1.0)}; quads={1:[1,2,3,4]}; dn={1:0.0,2:0.0,3:0.30025168,4:0.0}; de={1:0.07525168}
+        g=cfg["geometry"]; mm=aic.MeshModel(nodes=nodes,quads=quads,tris={},n_top=set(),n_bottom=set(),n_pin=set(),elem_levels={},parent_map={},hanging_ties=[],slit_y=float(g["slit_y"]),slit_a0=float(g["slit_a0"]))
+        st=aic.CommittedState(ext_step=2,remesh_cycle=0,u_ext_mm=0.0042651429,u_disp={n:(0.0,0.0) for n in nodes},d_node=dn,d_elem=de,gp_h={},d_lb=dict(dn),d_ub={n:1.0 for n in nodes},rf2_kN=0.46327569,rf2_top_kN=0.0,rf2_bot_kN=0.0,e_elastic_kNmm=0.000987889,e_fracture_kNmm=2.066239e-05,mesh=mm,cumulative_internal_incs=0)
+        model=ab.build_reduced_refinement_model(st,cfg,1)
+        self.assertTrue(model.get("enabled")); self.assertFalse(model.get("empty"))
+        self.assertIsInstance(model.get("tip_x_mm"),float); self.assertIsInstance(model.get("tip_y_mm"),float)
+        q=ab.reduced_refinement_query(model,0.99,0.99); self.assertIsNotNone(q.get("target_h_mm"))
+    def test_04_preprocessing_failure_is_structured_preserve_not_halving(self):
+        self.assertTrue(hasattr(core,"STATUS_FAILED_PREPROCESSING"))
+        self.assertTrue(hasattr(core,"is_deterministic_preprocessing_failure"))
+        hist=json.loads((BASE/"c2_reduced_1432478_failure_harvest_20261230/evidence/full_history.json").read_text())["rows"]
+        row=next(r for r in hist if r.get("kind")=="CYCLE_ATTEMPT" and not r.get("accepted"))
+        self.assertEqual(row.get("solver_status"),"SOLVER_FAILED"); self.assertEqual(row.get("failure_phase"),"PREPROCESSING")
+        self.assertTrue(core.is_deterministic_preprocessing_failure(row))
+        self.assertFalse(core.is_deterministic_preprocessing_failure({"solver_status":"SOLVED","failure_phase":None}))
     def test_02_exact_local_patch_1l0_margin_merge_and_guard_remedy(self):
         cfg=_cfg(); l0=float(cfg["l0_mm"]); rad=l0
         pts=[[0.10,0.10],[0.10+0.75*l0,0.10],[0.40,0.45],[0.40,0.45+0.75*l0],[0.70,0.30]]

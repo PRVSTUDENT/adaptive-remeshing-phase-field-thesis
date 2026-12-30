@@ -1,0 +1,33 @@
+{
+  "schema": "C2_REDUCED_FRESH_R2_PACKAGE_BUILD_V1",
+  "date": "2026-12-30",
+  "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_reduced_fresh_r1.json",
+  "config_sha256": "ECD171A20EAAF6C1A299E8DA820843AFD05FAD648BD3AD602C95CAB8B611D039",
+  "base_deck": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/PK_C2_C00_EXP5R2_DONOR_V4.inp",
+  "base_deck_sha256": "67E4331A5073C9F6A229D50755FB95E6F2F43394301F535FFE5120F4151A41A2",
+  "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R2",
+  "out_dir": "P1_case2_singlejob_v2d030_reduced_fresh_r2_lq64_entryq",
+  "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v2d030_reduced_fresh_r2_lq64_entryq",
+  "contract_id": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V2D030_REDUCED_FRESH_R2",
+  "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v2d030_reduced_fresh_r2_lq64_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R2_MANIFEST.json",
+  "manifest_name": "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R2_MANIFEST.json",
+  "manifest_sha256": "9DEFA5C977F203B51505659A74A3ECB3C2EF55F485BF23F365927FD6D0A8031E",
+  "pbs_name": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R2.pbs",
+  "pbs_sha256": "E9F79C59AFDB5D61BAD23BAFB4CDDC7B64E1777F39F5B07BD14CEA4185F1D91B",
+  "bundle_name": "AUTODRV_C2_REDUCED_FRESH_R2_BUNDLE.tar.gz",
+  "bundle_sha256": "92C2105538BF350DC22B12E843B88116340D1E510B89DE30E50D28F83591DA81",
+  "command_sha256": "1D95D6199A374F3E924D3475A54B2FB152F9CE2D6866C553293834B0CBEB6FCB",
+  "notif_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+  "assertion": {
+    "pass": true,
+    "fresh_start_resume_cycle": null,
+    "case": "case2",
+    "step0_enabled": true
+  },
+  "fixes": [
+    "tip fallback returns integer node id when no mature d>=0.5 but core d>=0.3 nodes exist (fresh Step0 maxd0.30025168)",
+    "deterministic preprocessing exception now sets STATUS_FAILED_PREPROCESSING preserve-for-review and structured_preprocessing_failure_stop instead of coverage halving loop"
+  ],
+  "parent_failed_job": "1432478",
+  "reason_for_R2": "1432478 had accepted_cycles0 and failed preprocessing TypeError before any solver cycle; healthy Step0 donor preserved; new clean run_dir avoids reusing terminal STOPPED_COVERAGE_GUARD_LIMIT checkpoint."
+}

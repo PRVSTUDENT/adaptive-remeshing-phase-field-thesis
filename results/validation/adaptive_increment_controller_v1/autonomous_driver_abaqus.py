@@ -1035,7 +1035,7 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
     if mature_nodes:
         tip_n = max(mature_nodes, key=lambda n: (m.nodes[n][0], donor_st.d_node[n]))
     else:
-        tip_n = max(core_rows, key=lambda r: (r[2], m.nodes[max(good, key=lambda n: donor_st.d_node[n])][0]))
+        tip_n = max(good, key=lambda n: (donor_st.d_node[n], m.nodes[n][0]))
     tip_x, tip_y = m.nodes[int(tip_n)]
     mature_rows = [(float(m.nodes[int(n)][0]), float(m.nodes[int(n)][1]), float(donor_st.d_node[int(n)]))
                    for n in mature_nodes]

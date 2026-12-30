@@ -94,6 +94,7 @@ STATUS_STOPPED_COVERAGE_GUARD_LIMIT = "STOPPED_COVERAGE_GUARD_LIMIT"
 STATUS_PAUSED_WALL_BUDGET = "PAUSED_WALL_BUDGET"
 STATUS_FAILED_COARSE_DONOR = "FAILED_COARSE_DONOR"
 STATUS_FAILED_CONFIG = "FAILED_CONFIG"
+STATUS_FAILED_PREPROCESSING = "FAILED_PREPROCESSING"
 TERMINAL_STATUSES = {
     STATUS_COMPLETED_SEVERANCE,
     STATUS_STOPPED_MAX_CYCLES,
@@ -102,7 +103,16 @@ TERMINAL_STATUSES = {
     STATUS_STOPPED_PEAK_DIAGNOSTIC,
     STATUS_STOPPED_COVERAGE_GUARD_LIMIT,
     STATUS_FAILED_COARSE_DONOR,
+    STATUS_FAILED_PREPROCESSING,
 }
+
+
+def is_deterministic_preprocessing_failure(metrics: Dict[str, Any]) -> bool:
+    """Structured deterministic preprocessing failure must preserve-for-review, not repeat halvings."""
+    if not isinstance(metrics, dict):
+        return False
+    return (str(metrics.get("solver_status") or "").upper() == "SOLVER_FAILED"
+            and str(metrics.get("failure_phase") or "").upper() == "PREPROCESSING")
 ACCEPTED_STATUS = "ACCEPTED"
 REJECTED_GATE_BREACH = "REJECTED_GATE_BREACH"
 REJECTED_NONCONVERGENCE = "REJECTED_NONCONVERGENCE"
@@ -2653,7 +2663,9 @@ class AutonomousDriver:
             return "accepted"
         # rejected -> rollback path
         self._set_peak_fields(row, accepted=False)
-        if decision["status"] == REJECTED_COVERAGE_GUARD:
+        if is_deterministic_preprocessing_failure(metrics):
+            row["coverage_rollback_policy"] = "structured_preprocessing_failure_stop"
+        elif decision["status"] == REJECTED_COVERAGE_GUARD:
             row["coverage_rollback_policy"] = coverage_rollback_policy_for_reasons(
                 self.cfg, decision["reasons"], coverage_enlarge_level=int(self.coverage_enlarge_level),
                 coverage_local_patch_level=int(self.coverage_local_patch_level))
@@ -2666,6 +2678,18 @@ class AutonomousDriver:
         )
         self.logger.event("attempt_rejected", attempt_id=attempt_id, cycle=c, attempt_index=a,
                           status=decision["status"], reasons=decision["reasons"])
+        if is_deterministic_preprocessing_failure(metrics):
+            self.status = STATUS_FAILED_PREPROCESSING
+            self.termination_reason = f"PREPROCESSING_FAILED_PRESERVE_FOR_REVIEW:{metrics.get('failure_reason')}"
+            self.phase = "terminal"
+            self._save_checkpoint()
+            self.logger.event(
+                "stop_preprocessing_failure_preserve_for_review", attempt_id=attempt_id, cycle=c,
+                failure_phase=metrics.get("failure_phase"), failure_reason=metrics.get("failure_reason"),
+                solver_status=metrics.get("solver_status"), advance_mm_unchanged=adv,
+                halving_level=self.halving_level, donor_attempt_id=self.donor.get("attempt_id"),
+            )
+            return "stopped"
         if decision["status"] == REJECTED_COVERAGE_GUARD:
             cg_cfg = self.cfg.get("coverage_guard") or (self.cfg.get("cycle") or {}).get("coverage_guard") or {}
             lp_cfg = cg_cfg.get("local_patch") or {}
