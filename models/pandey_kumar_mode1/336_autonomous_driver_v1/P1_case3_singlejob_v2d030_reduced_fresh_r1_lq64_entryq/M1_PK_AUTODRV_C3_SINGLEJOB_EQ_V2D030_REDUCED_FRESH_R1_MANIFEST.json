@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE3"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+  "campaign_id": "AUTODRV_V1_CASE3_V2D030_REDUCED_FRESH_R1",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_r1.json",
+  "config_u2_advance_mm": 0.0125,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case3_singlejob_v2d030_reduced_fresh_r1_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "b8041fd4f2d0c5279d3b3069843fa53bd339868cf63e46166a743858c1530678",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_r1.json": "dd65a6121db8c4aa7e39e9019c406a27a106d0fc86bb4973dc3be6f60de07439",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "a0d76a38bc9a14ae9f4f3f4268f6133013edaa0c8ad2430c44ac33e1ccdfdb1e"
+  },
+  "files": {
+    "AUTODRV_C3_REDUCED_FRESH_R1_BUNDLE.tar.gz": "a57f16fdfe1876168774b540f4c968b05e7e2fc08ae524402c50e46647b0959a",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1.pbs": "0eecdf061a161d139d619ca19e13914139363071c9805c1ec7a628bbb150e71e"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_REDUCED_FRESH_R1",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_r1_lq64_entryq/submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1.pbs\"",
+      "command_sha256": "c0a9617842ca0387d56b0fc120446155d898fe0aad267763b0d15795480b71b0",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+      "input": "AUTODRV_C3_REDUCED_FRESH_R1_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1.pbs",
+      "purpose": "Autonomous Method C case3 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V2D030_REDUCED_FRESH_R1",
+  "purpose": "Fresh Case3 REDUCED generic framework validation from initial coarse mesh: framework-generated Step-0 R=6*l0 notch disc + thin r+0.5*l0 annuli around all3 holes; directional4/2/1 l0 core, graded h<=l0/2l0 rings, narrow mature wake+1.5l0, thin annuli rapid grade, separate hotspots, exact local patch1*l0 merge/no truncation/pending0; strict incident-element audit at all d>=0.30 core/boundary nodes h<=l0/2; boundary-aware narrow final band when hotspot/tip within8*l0 of boundary (4*l0 core/graded rings, no hardcoded path); verified tip-boundary path-ahead exemption only after boundary arrival (damage coverage strict); adaptive advance disabled; wake coarsening disabled; all accuracy safeguards unchanged.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_r1_lq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}
