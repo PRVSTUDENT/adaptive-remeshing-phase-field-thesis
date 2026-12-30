@@ -1,0 +1,85 @@
+{
+  "schema": "OFFLINE_REDUCED_CASE2_SAVED_SNAPSHOT_TEST_V1",
+  "date": "2026-12-30",
+  "config_sha256": null,
+  "model_used": {
+    "coordinator": "Command Code coordinator offline saved-snapshot geometry/zone analysis",
+    "free_model": []
+  },
+  "cases": {
+    "1432181": {
+      "snapshot": "c2_lpc_1432181_harvest_20261230/evidence/attempts/cycle08_att02_h1_r7/mesh_damage_snapshot.json",
+      "status_note": "saved final accepted Case2 snapshot offline geometry test only; no solver replay",
+      "elements_current_snapshot": 31089,
+      "zone_elem_counts": {
+        "outside_coarse": 21440,
+        "ring1": 2456,
+        "wake_core": 3080,
+        "hole_annulus": 425,
+        "hole_ring1": 287,
+        "hole_ring2": 191,
+        "ring2": 3056,
+        "core": 154
+      },
+      "accounting_zone_elem_counts": {
+        "core": 154,
+        "wake": 3080,
+        "ring1": 2743,
+        "ring2": 3247,
+        "hole_annulus": 425,
+        "outside_coarse": 21440,
+        "target_total": 9649
+      },
+      "old_baseline_fine_target_elems": 12542,
+      "reduced_estimated_refined_leaves": 9793.0,
+      "old_baseline_estimated_refined_leaves": 13361.0,
+      "estimated_leaf_reduction_pct": 26.704587979941618,
+      "wake_coarsening_candidate_elems": 22556,
+      "wake_coarsening_disabled": true,
+      "separate_hotspot_components": 2
+    },
+    "1431996": {
+      "snapshot": "c2_lp_1431996_harvest_20261230/evidence/attempts/cycle08_att03_h1_r3/mesh_damage_snapshot.json",
+      "status_note": "saved final accepted Case2 snapshot offline geometry test only; no solver replay",
+      "elements_current_snapshot": 29261,
+      "zone_elem_counts": {
+        "outside_coarse": 19522,
+        "ring1": 2370,
+        "hole_ring2": 192,
+        "wake_core": 3186,
+        "hole_annulus": 432,
+        "hole_ring1": 284,
+        "ring2": 3145,
+        "core": 130
+      },
+      "accounting_zone_elem_counts": {
+        "core": 130,
+        "wake": 3186,
+        "ring1": 2654,
+        "ring2": 3337,
+        "hole_annulus": 432,
+        "outside_coarse": 19522,
+        "target_total": 9739
+      },
+      "old_baseline_fine_target_elems": 12600,
+      "reduced_estimated_refined_leaves": 9916.0,
+      "old_baseline_estimated_refined_leaves": 13740.0,
+      "estimated_leaf_reduction_pct": 27.8311499272198,
+      "wake_coarsening_candidate_elems": 21202,
+      "wake_coarsening_disabled": true,
+      "separate_hotspot_components": 3
+    }
+  },
+  "wake_coarsening_offline_test": {
+    "enabled_in_run": false,
+    "decision": "DISABLED",
+    "reason": "Offline saved-snapshot geometry test cannot certify solver-coupled no-healing, force-hold jump within gate, and path invariance for wake coarsening; per rule wake coarsening disabled for run while narrow-wake fine retention and grading reductions retained.",
+    "checks": {
+      "mature_damage_core_and_1p5l0_margin_retained": true,
+      "no_healing_offline_provable": false,
+      "force_hold_jump_within_gate_offline_provable": false,
+      "path_invariance_offline_provable": false
+    },
+    "status": "FAIL_OR_UNPROVEN->DISABLED"
+  }
+}

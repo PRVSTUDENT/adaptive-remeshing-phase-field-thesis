@@ -150,9 +150,12 @@ def repair_slivers_constrained(nodes, quads, tris, *, fixed, in_disc_region, in_
 def _step0_spec(cfg: Dict[str, Any]):
     s0 = (cfg.get("coarse_donor") or {}).get("fresh_start_step0") or {}
     geom = cfg["geometry"]; l0 = float(cfg["l0_mm"])
+    disc_enabled = bool(s0.get("disc_enabled", True))
     disc_center = s0.get("disc_center_xy_mm")
     if disc_center is None:
         disc_center = [float(geom.get("notch_root_x_mm", geom.get("slit_a0", 0.0))), float(geom["slit_y"])]
+    if not disc_enabled:
+        disc_center = [0.0, 0.0]
     annuli = s0.get("annulus_holes")
     if annuli is None:
         annuli = []
@@ -165,7 +168,8 @@ def _step0_spec(cfg: Dict[str, Any]):
     rp = tuple(float(x) for x in (s0.get("rp_coords_mm") or geom.get("rp_coords_mm") or [0.0, pb[3]]))
     return {
         "l0": l0, "disc_center": (float(disc_center[0]), float(disc_center[1])),
-        "disc_radius_l0": float(s0.get("disc_radius_l0_mult", 6.0)),
+        "disc_enabled": disc_enabled,
+        "disc_radius_l0": float(s0.get("disc_radius_l0_mult", 6.0)) if disc_enabled else 0.0,
         "annuli": annuli, "annulus_width_l0": float(s0.get("annulus_width_l0_mult", 0.5)),
         "h_over_l0_limit": float(s0.get("h_over_l0_limit", 0.5)), "plate": pb,
         "slit_y": float(geom["slit_y"]), "slit_a0": float(geom["slit_a0"]),
@@ -190,6 +194,8 @@ def generate_step0_mesh(cfg: Dict[str, Any], base_deck: Path):
     nodes_cur, quads_cur, tris_cur = nodes, quads, tris
 
     def in_disc(conn):
+        if not spec["disc_enabled"]:
+            return False
         h, _, cx, cy = elem_metrics(nodes_cur, conn)
         if math.hypot(cx - tx, cy - ty) <= R + 1e-12: return True
         return any(math.hypot(nodes_cur[n][0] - tx, nodes_cur[n][1] - ty) <= R + 1e-12 for n in conn)
@@ -251,8 +257,11 @@ def generate_step0_mesh(cfg: Dict[str, Any], base_deck: Path):
         if a_in: ann_elems += 1; ann_h.append(h_sqrt)
         if not (d_in or a_in) and h_sqrt <= h_allowed + 1e-9:
             outside_union_refined.append((e, round(cx, 5), round(cy, 5), round(h_sqrt, 6)))
-    if disc_elems == 0 or max(disc_h) > h_allowed + 1e-9:
-        raise RuntimeError(f"Step-0 disc h limit failed: disc_elems={disc_elems}, max_h={max(disc_h) if disc_h else None}, limit={h_allowed}")
+    if spec["disc_enabled"]:
+        if disc_elems == 0 or max(disc_h) > h_allowed + 1e-9:
+            raise RuntimeError(f"Step-0 disc h limit failed: disc_elems={disc_elems}, max_h={max(disc_h) if disc_h else None}, limit={h_allowed}")
+    elif disc_elems != 0:
+        raise RuntimeError(f"Step-0 disc disabled but disc_elems={disc_elems}")
     if spec["annuli"] and (ann_elems == 0 or max(ann_h) > h_allowed + 1e-9):
         raise RuntimeError(f"Step-0 annulus h limit failed: ann_elems={ann_elems}, max_h={max(ann_h) if ann_h else None}, limit={h_allowed}")
     hole_checks = []
@@ -263,15 +272,24 @@ def generate_step0_mesh(cfg: Dict[str, Any], base_deck: Path):
     if not all(h["untouched"] for h in hole_checks):
         raise RuntimeError(f"Step-0 hole violated: {hole_checks}")
     nphys = len(quads_cur) + len(tris_cur)
+    if spec["disc_enabled"] and spec["annuli"]:
+        policy = "R=6*l0 disc at geometric notch/crack tip + thin r+0.5*l0 annulus around every hole; h<=l0/2; no hand-built donor; no predefined crack path; no broad-band pre-refinement"
+    elif spec["annuli"]:
+        policy = "annuli-only: thin r+0.5*l0 annulus around every hole; h<=l0/2; no notch disc; no hand-built donor; no predefined crack path; no broad-band pre-refinement"
+    elif spec["disc_enabled"]:
+        policy = "R=6*l0 disc at geometric notch/crack tip only; h<=l0/2; no annuli; no hand-built donor; no predefined crack path; no broad-band pre-refinement"
+    else:
+        policy = "no Step-0 refinement domains enabled (identity coarse mesh)"
     audit = {
         "case_id": cfg.get("case_id"), "framework_version": cfg.get("framework_version"), "l0_mm": l0,
         "base_deck": str(base_deck), "base_deck_sha256": hashlib.sha256(Path(base_deck).read_bytes()).hexdigest().upper(),
         "base_nphys": base_nphys, "base_nodes": len(nodes),
         "nphys": nphys, "nodes": len(nodes_cur), "q4": len(quads_cur), "t3": len(tris_cur),
-        "step0_policy": "R=6*l0 disc at geometric notch/crack tip + thin r+0.5*l0 annulus around every hole; h<=l0/2; no hand-built donor; no predefined crack path; no broad-band pre-refinement",
-        "disc_center_xy_mm": [tx, ty], "disc_radius_l0_mult": spec["disc_radius_l0"], "disc_radius_mm": R,
-        "disc_elems": disc_elems, "disc_max_h_sqrt_area_mm": max(disc_h),
-        "disc_max_h_sqrt_area_over_l0": max(disc_h) / l0,
+        "disc_enabled": bool(spec["disc_enabled"]),
+        "step0_policy": policy,
+        "disc_center_xy_mm": [tx, ty] if spec["disc_enabled"] else None, "disc_radius_l0_mult": spec["disc_radius_l0"], "disc_radius_mm": R if spec["disc_enabled"] else 0.0,
+        "disc_elems": disc_elems, "disc_max_h_sqrt_area_mm": max(disc_h) if disc_h else None,
+        "disc_max_h_sqrt_area_over_l0": (max(disc_h) / l0) if disc_h else None,
         "annulus_holes": spec["annuli"], "annulus_width_l0_mult": spec["annulus_width_l0"],
         "annulus_elems": ann_elems, "annulus_max_h_sqrt_area_mm": max(ann_h) if ann_h else None,
         "annulus_max_h_sqrt_area_over_l0": max(ann_h) / l0 if ann_h else None,
