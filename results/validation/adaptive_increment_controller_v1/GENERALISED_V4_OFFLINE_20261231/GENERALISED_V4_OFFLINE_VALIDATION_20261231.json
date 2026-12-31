@@ -1,0 +1,918 @@
+{
+  "schema": "GENERALISED_V4_OFFLINE_VALIDATION_20261231_V1",
+  "framework_template": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/GENERALISED_V4_FRAMEWORK_TEMPLATE_20261231.json",
+  "configs": {
+    "case2": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_generalised_r1.json",
+      "sha256": "A12DEB334FD1A5D7BF6C9967DF39A60E31EBBB06831696E2B9B854E49B7CE6F3",
+      "nominal_advance": 0.0006,
+      "budget": [
+        14000,
+        16000
+      ]
+    },
+    "case3": {
+      "path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_generalised_r1.json",
+      "sha256": "70CD22F69F9FD97BEC306D873FEE8A8123DCC44679616C9DFF674AA3AC24C463",
+      "nominal_advance": 0.0125,
+      "budget": [
+        40000,
+        50000
+      ]
+    }
+  },
+  "stepping_template_identical": true,
+  "step0": {
+    "case2": {
+      "base_projection_equal": true,
+      "expected_step0_elems": 6371,
+      "expected_step0_sha256": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+      "v4_step0_verify": "existing C2_PREDICTIVE_V4_OFFLINE_20261231/STEP0_HASH_VERIFY identical/matches_expected true"
+    },
+    "case3": {
+      "base_projection_equal": true,
+      "expected_step0_elems": 18453,
+      "base_step0_file_sha256": "7FB5EF66EC825885AD73137EC195EA3CAB4A26DAFA38CDCC6C484F9F10A84940",
+      "note": "V4 general Case3 Step0 config projection (geometry/l0/coarse_donor/Step0) identical to reduced fresh base; framework-generated coarse4671 + R=6l0 disc2119 + annuli5118 =18453; no hand-built donor"
+    }
+  },
+  "replay": {
+    "case2_v1_1432534": {
+      "history": "three_job_status_images_20261231/1432534/full_history.json",
+      "accepted_cycles_actual": 9,
+      "phase_sequence": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "fine_count": 9,
+      "coarse_count": 0,
+      "selected_advance_sequence_mm": [
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003
+      ],
+      "predicted_cycles_same_final_u2": 11,
+      "cycles": [
+        {
+          "cycle": 1,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 2,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_INITIAL_DISC"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 3,
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 4,
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 5,
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RF_RISING_AFTER_FALL",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 6,
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 7,
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 8,
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 9,
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        }
+      ]
+    },
+    "case2_v2_1432575": {
+      "history": "harvest_1432575_20261231/full_history.json",
+      "accepted_cycles_actual": 9,
+      "phase_sequence": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "fine_count": 9,
+      "coarse_count": 0,
+      "selected_advance_sequence_mm": [
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003
+      ],
+      "predicted_cycles_same_final_u2": 11,
+      "cycles": [
+        {
+          "cycle": 1,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 2,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_INITIAL_DISC"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 3,
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 4,
+          "phase": "fine",
+          "reasons": [
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 5,
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RF_RISING_AFTER_FALL",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 6,
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 7,
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 8,
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 9,
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        }
+      ]
+    },
+    "case2_v3_1432622": {
+      "history": "harvest_1432622_final_20261231/full_history.json",
+      "accepted_cycles_actual": 7,
+      "phase_sequence": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "fine_count": 7,
+      "coarse_count": 0,
+      "selected_advance_sequence_mm": [
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003
+      ],
+      "predicted_cycles_same_final_u2": 12,
+      "cycles": [
+        {
+          "cycle": 1,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 2,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_INITIAL_DISC"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 3,
+          "phase": "fine",
+          "reasons": [
+            "RF_NEAR_LOCAL_PEAK",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 4,
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 5,
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RF_RISING_AFTER_FALL",
+            "NEW_DISCONNECTED_HOTSPOT",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 6,
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 7,
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        }
+      ]
+    },
+    "case3_reduced_1432524": {
+      "history": "harvest_1432524_20261231/full_history.json",
+      "accepted_cycles_actual": 9,
+      "phase_sequence": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "fine_count": 9,
+      "coarse_count": 0,
+      "selected_advance_sequence_mm": [
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625
+      ],
+      "predicted_cycles_same_final_u2": 11,
+      "cycles": [
+        {
+          "cycle": 1,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 2,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_INITIAL_DISC"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 3,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 4,
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 5,
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 6,
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 7,
+          "phase": "fine",
+          "reasons": [
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 8,
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 9,
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        }
+      ]
+    },
+    "case3_lpc_1432180": {
+      "history": "harvest_1432180_20261231/full_history.json",
+      "accepted_cycles_actual": 9,
+      "phase_sequence": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "fine_count": 9,
+      "coarse_count": 0,
+      "selected_advance_sequence_mm": [
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625
+      ],
+      "predicted_cycles_same_final_u2": 11,
+      "cycles": [
+        {
+          "cycle": 1,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 2,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 3,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 4,
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 5,
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 6,
+          "phase": "fine",
+          "reasons": [
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 7,
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 8,
+          "phase": "fine",
+          "reasons": [
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 9,
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "advance_mm": 0.00625,
+          "increments": 80,
+          "max_inc": 1e-05
+        }
+      ]
+    },
+    "case4_generality": {
+      "history": "c4_r3_1431580_harvest_20261227/evidence/full_history.json",
+      "accepted_cycles_actual": 9,
+      "phase_sequence": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "fine_count": 9,
+      "coarse_count": 0,
+      "selected_advance_sequence_mm": [
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003,
+        0.0003
+      ],
+      "predicted_cycles_same_final_u2": 5,
+      "cycles": [
+        {
+          "cycle": 1,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 2,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 3,
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 4,
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 5,
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 6,
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 7,
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RF_RISING_AFTER_FALL",
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 8,
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        },
+        {
+          "cycle": 9,
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_BOUNDARY"
+          ],
+          "advance_mm": 0.0003,
+          "increments": 80,
+          "max_inc": 1e-05
+        }
+      ]
+    }
+  },
+  "replay_skipped": [],
+  "case3_stop_chains": {
+    "1432524": {
+      "halving_chain": [
+        {
+          "h": 0,
+          "eligible": false,
+          "reasons": [
+            "HOLD_JUMP_NOT_INVARIANT_ACROSS_HALVINGS"
+          ]
+        },
+        {
+          "h": 1,
+          "eligible": true,
+          "reasons": []
+        },
+        {
+          "h": 2,
+          "eligible": true,
+          "reasons": []
+        },
+        {
+          "h": 3,
+          "eligible": true,
+          "reasons": []
+        }
+      ],
+      "snap_fix_accepts_h1_h3": true,
+      "h0_rejected": true
+    },
+    "1432180": {
+      "halving_chain": [
+        {
+          "h": 0,
+          "eligible": false,
+          "reasons": [
+            "HOLD_JUMP_NOT_INVARIANT_ACROSS_HALVINGS"
+          ]
+        },
+        {
+          "h": 1,
+          "eligible": true,
+          "reasons": []
+        },
+        {
+          "h": 2,
+          "eligible": true,
+          "reasons": []
+        },
+        {
+          "h": 3,
+          "eligible": true,
+          "reasons": []
+        }
+      ],
+      "snap_fix_accepts_h1_h3": true,
+      "h0_rejected": true
+    }
+  },
+  "case3_ligament_coverage": {
+    "1432524": {
+      "total_d030_nodes": 6326,
+      "components": 1,
+      "primary_size": 6326,
+      "secondary_nodes": 0,
+      "sector_count": 0,
+      "sectors": [],
+      "secondary_covered": 0,
+      "secondary_coverage_pct": null,
+      "all_damage_covered": 0,
+      "all_damage_coverage_pct": 0.0
+    },
+    "1432180": {
+      "total_d030_nodes": 9108,
+      "components": 1,
+      "primary_size": 9108,
+      "secondary_nodes": 0,
+      "sector_count": 0,
+      "sectors": [],
+      "secondary_covered": 0,
+      "secondary_coverage_pct": null,
+      "all_damage_covered": 0,
+      "all_damage_coverage_pct": 0.0
+    }
+  },
+  "tests": {
+    "file": "tests/test_generalised_v4_stepping_20261231.py",
+    "result": "26/26 combined stepping+V4+snap tests pass (12/12 snap fix tests included)"
+  },
+  "confidence_statement": "Fine initiation stepping targets the +5.72% V3 peak overshoot mechanism (0.5x nominal + 80 inc/max1e-5 vs V3 1.25x/40 inc/max2e-5); offline replay cannot prove live peak value. Residual rejected-cost estimate pending live; repeated fine stepping may increase cycle count/cost honestly reported. Early-abort producer offline proof only; live feed must be observed before credit.",
+  "no_case_hardcoding": "all triggers generic damage/RF slope/tip/hotspot/obstacle/boundary/disc radius; no coordinates/case IDs"
+}

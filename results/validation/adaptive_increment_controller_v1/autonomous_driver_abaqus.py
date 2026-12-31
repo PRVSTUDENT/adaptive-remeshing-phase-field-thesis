@@ -998,6 +998,9 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
         return {"enabled": False, "cycle": int(cycle)}
     v2en = bool(core._predictive_v2_enabled(cfg))
     v2c = core._predictive_v2_cfg(cfg) if v2en else {}
+    v4en = bool(core._predictive_v4_enabled(cfg))
+    v4c = core._predictive_v4_cfg(cfg) if v4en else {}
+    never_dg = bool(v4en and (v4c.get("hole_annulus") or {}).get("never_downgrade", True))
     wscale = max(0.05, min(1.0, float(v2_width_scale))) if v2en else 1.0
     l0 = float(cfg["l0_mm"]); geom = cfg.get("geometry") or {}; m = donor_st.mesh
     dir_cfg = rr.get("directional") or {}; graded = rr.get("graded") or {}; wake = rr.get("narrow_wake") or {}
@@ -1062,12 +1065,14 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
             mt = cKDTree(mature_pts)
             for p in pockets:
                 dnear = float(mt.query([p["x"], p["y"]], k=1)[0]) - float(p["r"])
-                p["active"] = bool(dnear > hmargin + 1e-12)
                 p["min_mature_clearance_mm"] = dnear
+                p["active"] = True if never_dg else bool(dnear > hmargin + 1e-12)
+                p["downgrade_suppressed_v4"] = bool(never_dg)
         else:
             for p in pockets:
                 p["active"] = True
                 p["min_mature_clearance_mm"] = None
+                p["downgrade_suppressed_v4"] = bool(never_dg)
     return {
         "enabled": True, "cycle": int(cycle), "l0_mm": l0, "empty": False,
         "core_pts": core_pts, "core_meta": core_meta,
@@ -1119,7 +1124,8 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
             "ring1_width_l0_mult": float(ann.get("ring1_width_l0_mult", 0.5)),
             "ring2_width_l0_mult": float(ann.get("ring2_width_l0_mult", 1.0)),
             "core_h_over_l0": float(ann.get("core_h_over_l0", 0.5)),
-            "downgrade_after_arrival": bool(v2en),
+            "downgrade_after_arrival": bool(v2en and not never_dg),
+            "v4_never_downgrade": bool(never_dg),
             "active_pockets": sum(1 for p in pockets if p.get("active", True)),
             "downgraded_pockets": sum(1 for p in pockets if not p.get("active", True)),
         },
@@ -3195,9 +3201,14 @@ class AbaqusBackend:
         rc: Optional[int] = None
         pc = core._predictive_cfg(cfg); v3 = core._predictive_v3_cfg(cfg)
         ea_cfg = pc.get("early_abort") or v3.get("early_abort") or {}
-        ea_active = bool(core._predictive_v3_enabled(cfg) and ea_cfg.get("enabled", False))
+        ea_active = bool((core._predictive_v3_enabled(cfg) or core._predictive_v4_enabled(cfg))
+                         and ea_cfg.get("enabled", False))
         poll_sec = max(1.0, float(ea_cfg.get("poll_interval_sec", 30.0)))
         deadline = (t0 + float(timeout)) if (timeout and float(timeout) > 0) else None
+        producer = None
+        producer_started = False
+        stop_file = adir / f"{job}_early_abort_producer.stop"
+        feed_file = adir / str(ea_cfg.get("feed_filename", "early_abort_live_metrics.json"))
         with log_path.open("w", encoding="utf-8", errors="replace") as lf:
             try:
                 if os.name == "posix":
@@ -3205,6 +3216,25 @@ class AbaqusBackend:
                                             start_new_session=True)
                 else:
                     proc = subprocess.Popen(cmd, cwd=str(adir), stdout=lf, stderr=subprocess.STDOUT)
+                if ea_active and bool(ea_cfg.get("producer_enabled", False)):
+                    pscript = Path(__file__).with_name("live_odb_metrics_producer.py")
+                    if pscript.is_file():
+                        try:
+                            if stop_file.exists():
+                                stop_file.unlink()
+                            plog = (adir / f"{job}_early_abort_producer.log").open("w", encoding="utf-8", errors="replace")
+                            producer = subprocess.Popen([
+                                exe, "python", str(pscript),
+                                "--odb", str(adir / f"{job}.odb"), "--out", str(feed_file),
+                                "--l0", str(float(cfg["l0_mm"])),
+                                "--damage-threshold", str(float(ea_cfg.get("damage_threshold", 0.30))),
+                                "--interval", str(float(ea_cfg.get("producer_interval_sec", 15.0))),
+                                "--max-seconds", str(max(60.0, float(timeout or 14400.0) + 30.0)),
+                                "--stop-file", str(stop_file),
+                            ], cwd=str(adir), stdout=plog, stderr=subprocess.STDOUT)
+                            producer_started = True
+                        except Exception as exc:
+                            lf.write(f"EARLY_ABORT_PRODUCER_START_FAILED: {type(exc).__name__}:{exc}\n")
 
                 def _terminate_proc() -> None:
                     try:
@@ -3254,9 +3284,24 @@ class AbaqusBackend:
             except FileNotFoundError:
                 lf.write(f"ABAQUS_EXECUTABLE_NOT_FOUND: {exe}\n")
                 rc = 127
+            finally:
+                if producer_started:
+                    try:
+                        stop_file.write_text("stop\n", encoding="utf-8")
+                    except Exception:
+                        pass
+                if producer is not None:
+                    try:
+                        producer.terminate()
+                        producer.wait(timeout=10.0)
+                    except Exception:
+                        try: producer.kill()
+                        except Exception: pass
         return {"returncode": int(rc if rc is not None else -1), "wall_sec": time.monotonic() - t0,
                 "timed_out": timed_out, "cmd": cmd,
-                "early_aborted": early_aborted}
+                "early_aborted": early_aborted,
+                "early_abort_producer_started": bool(producer_started),
+                "early_abort_feed_present": bool(feed_file.is_file())}
 
     def _default_extract_odb(self, adir: Path, job: str, cfg: Dict[str, Any]) -> Path:
         exe = str(cfg["solver"].get("abaqus_executable", "abaqus"))
@@ -3732,9 +3777,13 @@ class AbaqusBackend:
         n_incs = int(request.get("step2_num_increments") or cfg["cycle"]["step2_num_increments"])
         cfg_deck = cfg
         cycle_eff = cfg["cycle"]
-        if request.get("step2_settle_frac") is not None:
+        req_max_inc = request.get("step2_max_u2_increment_mm")
+        if request.get("step2_settle_frac") is not None or req_max_inc is not None:
             cycle_eff = dict(cfg["cycle"])
-            cycle_eff["step2_settle_frac"] = float(request["step2_settle_frac"])
+            if request.get("step2_settle_frac") is not None:
+                cycle_eff["step2_settle_frac"] = float(request["step2_settle_frac"])
+            if req_max_inc is not None:
+                cycle_eff["step2_max_u2_increment_mm"] = float(req_max_inc)
             cfg_deck = dict(cfg)
             cfg_deck["cycle"] = cycle_eff
         job = f"{str(cfg['solver'].get('job_prefix', 'AUTO'))}_{attempt_id.upper()}"
@@ -3771,6 +3820,7 @@ class AbaqusBackend:
             "job": job, "deck_name": deck_name,
             "u2_hold_mm": u2_hold, "u2_target_mm": u2_target,
             "advance_mm": float(request["advance_mm"]),
+            "stepping_decision": request.get("stepping_decision"),
             "coverage_enlarge_level": int(request.get("coverage_enlarge_level") or 0),
             "refinement": _json_safe(ref_info),
             "conformity": _json_safe(conf),
@@ -4101,6 +4151,7 @@ def bundle_source_manifest(cfg: Dict[str, Any], repo_root: Path = REPO_ROOT) -> 
     rels = [
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py",
+        "results/validation/adaptive_increment_controller_v1/live_odb_metrics_producer.py",
         "results/validation/adaptive_increment_controller_v1/fresh_start_step0.py",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1.json",
         "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2.json",

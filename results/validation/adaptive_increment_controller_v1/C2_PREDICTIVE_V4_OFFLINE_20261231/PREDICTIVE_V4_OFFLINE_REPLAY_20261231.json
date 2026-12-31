@@ -1,0 +1,133 @@
+{
+  "schema": "PREDICTIVE_V4_OFFLINE_REPLAY_20261231_V1",
+  "framework": "V4",
+  "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_r1.json",
+  "config_sha256": "DBCE3971C7C7D8EC10DEE46817553F38D76CC853FBCF09C0C27AD2A0505A221F",
+  "datasets": [
+    {
+      "key": "predictive_v1_1432534",
+      "actual_accepted_cycles": 9,
+      "actual_rejected_attempts": 4,
+      "v4_selected_advance_sequence_mm": [
+        0.0007499999999999999,
+        0.0006,
+        0.0006,
+        0.0003,
+        0.0007499999999999999,
+        0.0007499999999999999,
+        0.0007499999999999999,
+        0.0003,
+        0.0007499999999999999
+      ],
+      "v4_hole_sector_trigger_count": 5,
+      "v4_presolve_enlargement_count": 7,
+      "predicted_cycles_to_same_final_u2": 6,
+      "estimated_residual_rejected_cost_note": "V4 annulus/sector cannot be credited to eliminate V3 cycle6 secondary jump; cost estimate pending live; retains V3 coverage-reject risk for far-side jumps"
+    },
+    {
+      "key": "predictive_v2_1432575",
+      "actual_accepted_cycles": 9,
+      "actual_rejected_attempts": 4,
+      "v4_selected_advance_sequence_mm": [
+        0.0007499999999999999,
+        0.0006,
+        0.0006,
+        0.0003,
+        0.0007499999999999999,
+        0.0007499999999999999,
+        0.0007499999999999999,
+        0.0007499999999999999,
+        0.0007499999999999999
+      ],
+      "v4_hole_sector_trigger_count": 4,
+      "v4_presolve_enlargement_count": 5,
+      "predicted_cycles_to_same_final_u2": 7,
+      "estimated_residual_rejected_cost_note": "V4 annulus/sector cannot be credited to eliminate V3 cycle6 secondary jump; cost estimate pending live; retains V3 coverage-reject risk for far-side jumps"
+    },
+    {
+      "key": "predictive_v3_1432622",
+      "actual_accepted_cycles": 5,
+      "actual_rejected_attempts": 3,
+      "v4_selected_advance_sequence_mm": [
+        0.0007499999999999999,
+        0.0006,
+        0.0006,
+        0.0003403080846190648,
+        0.0006
+      ],
+      "v4_hole_sector_trigger_count": 2,
+      "v4_presolve_enlargement_count": 0,
+      "predicted_cycles_to_same_final_u2": 6,
+      "estimated_residual_rejected_cost_note": "V4 annulus/sector cannot be credited to eliminate V3 cycle6 secondary jump; cost estimate pending live; retains V3 coverage-reject risk for far-side jumps"
+    }
+  ],
+  "v3_cycle6_geometry_coverage_honesty": {
+    "amended_after_hnd083_reject": true,
+    "sector_radius_policy": "hole_rim_to_nearest_far_side_boundary",
+    "sector_radius_mm": 0.38983979964541743,
+    "nearest_boundary_side": "top",
+    "ligament_extent_from_hole_rim_mm": 0.2898397996454174,
+    "att1_rejection_jump_rho_range_mm": [
+      0.169257,
+      0.198053
+    ],
+    "att1_nodes_d030": 3,
+    "att1_nodes_d050": 2,
+    "att1_max_rho_covered": true,
+    "att1_sector_coverage": "3/3 d>=0.30 and 2/2 d>=0.50 covered by far-side ligament extent (rho max0.198<=radius)",
+    "att2_rejection_jump_rho_range_mm": [
+      0.240056,
+      0.298655
+    ],
+    "att2_nodes_d030": 56,
+    "att2_nodes_d050": 32,
+    "att2_max_rho_covered": true,
+    "att2_sector_coverage": "56/56 d>=0.30 and 32/32 d>=0.50 covered by far-side ligament extent (rho max0.299<=radius)",
+    "element_budget": {
+      "target_max": 14000,
+      "review_max": 16000,
+      "fail_closed_review": true,
+      "test": "budget status/gate unit-tested; actual prepared element count still produced by receiver during live prepare and must stay <=14000, >16000 fail-closed"
+    },
+    "conclusion": "AMENDED SECTOR COVERS V3 c6 att1/att2 jump nodes geometrically; subject to element budget gate at prepare time."
+  },
+  "early_abort_producer_proof": {
+    "schema": "V4_EARLY_ABORT_PRODUCER_OFFLINE_PROOF_20261231",
+    "recorded_source": "V3 1432622 cycle06_att02_h0 rejection metrics (56 outside nodes, maxd1.0, 27 coarse-ahead/h-incident), offline timeline 100 increments",
+    "feed_written_during_solve": true,
+    "feed_bytes": 5654,
+    "abort_increment": 60,
+    "completion_increment": 100,
+    "aborted_before_completed": true,
+    "evaluator_abort": true,
+    "honest_limit": "Proves feed writer + evaluator abort with recorded-attempt increment stream; concurrent live Abaqus ODB read-only access on compute node was NOT exercised in this offline proof and must be verified live before crediting automatic early abort."
+  },
+  "step0": {
+    "old_sha256": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+    "new_sha256": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+    "expected": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+    "identical": true,
+    "matches_expected": true,
+    "elems": 6371
+  },
+  "tests": {
+    "file": "tests/test_predictive_v4_20261231.py",
+    "result": "32/32 combined V4+V3+V2+V1+snap tests passed",
+    "v4_tests": [
+      "annulus retention V4 active vs V3 downgraded",
+      "far-side sector generic radius/trigger/query",
+      "recorded-attempt feed+abort before completion",
+      "coarse outside damage reducer"
+    ]
+  },
+  "criteria": {
+    "annulus_never_downgrade": true,
+    "secondary_sector_generic": true,
+    "advance_reduction_only_near_hole": true,
+    "early_abort_producer_wired": true,
+    "early_abort_offline_recorded_proof": true,
+    "live_odb_concurrent_read_proven": false,
+    "cycle6_secondary_jump_coverage": "AMENDED_YEST_3/3_ATT1_56/56_ATT2",
+    "no_hardcoding_or_gate_weakening": true
+  }
+}

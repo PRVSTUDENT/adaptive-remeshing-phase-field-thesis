@@ -1214,6 +1214,75 @@ def _predictive_v3_enabled(cfg: Dict[str, Any]) -> bool:
                 or aa.get("v3_enabled", False))
 
 
+def _predictive_v4_cfg(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    pc = _predictive_cfg(cfg); v4 = pc.get("v4")
+    return v4 if isinstance(v4, dict) else {}
+
+
+def _predictive_v4_enabled(cfg: Dict[str, Any]) -> bool:
+    pc = _predictive_cfg(cfg); v4 = _predictive_v4_cfg(cfg)
+    aa = (cfg.get("cycle") or {}).get("adaptive_advance") or {}
+    return bool(pc.get("v4_enabled", False)
+                or str(pc.get("version") or "").strip().lower() == "v4"
+                or v4.get("enabled", False) or aa.get("v4_enabled", False))
+
+
+def _geometry_holes(cfg: Dict[str, Any]) -> List[Dict[str, float]]:
+    geom = cfg.get("geometry") or {}; holes = []
+    for v in geom.get("voids") or []:
+        holes.append({"x": float(v["x"]), "y": float(v["y"]), "r": float(v["r"])})
+    if not holes and geom.get("hole_center") is not None:
+        holes.append({"x": float(geom["hole_center"][0]), "y": float(geom["hole_center"][1]),
+                      "r": float(geom["hole_radius"])})
+    return holes
+
+
+def build_hole_secondary_protection_sectors(cfg: Dict[str, Any], tips: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """V4 generic far-side hole protection disc/sector, radius hole_r+6*l0."""
+    if not _predictive_v4_enabled(cfg):
+        return []
+    v4 = _predictive_v4_cfg(cfg); hs = v4.get("secondary_hole_protection") or {}
+    if not bool(hs.get("enabled", True)):
+        return []
+    l0 = float(cfg["l0_mm"]); trigger = float(hs.get("primary_tip_hole_rim_trigger_l0_mult", 6.0)) * l0
+    grow = float(hs.get("sector_radius_hole_plus_l0_mult", 6.0)) * l0
+    primary = next((t for t in tips if t.get("role") == "primary"), tips[0] if tips else None)
+    if not primary or not primary.get("tip_xy_mm"):
+        return []
+    tx, ty = float(primary["tip_xy_mm"][0]), float(primary["tip_xy_mm"][1])
+    sectors = []
+    for i, h in enumerate(_geometry_holes(cfg)):
+        dx, dy = h["x"] - tx, h["y"] - ty; dist_center = math.hypot(dx, dy); rim = max(0.0, dist_center - h["r"])
+        if dist_center <= 1e-12 or rim > trigger + 1e-12:
+            continue
+        ux, uy = dx / dist_center, dy / dist_center
+        radius = float(h["r"] + grow); extent = radius - float(h["r"]); side = "fixed_r_plus_6l0"
+        policy = str(hs.get("sector_radius_policy", "hole_rim_to_nearest_far_side_boundary"))
+        if policy == "hole_rim_to_nearest_far_side_boundary":
+            pb = (cfg.get("geometry") or {}).get("plate_bounds") or [0.0, 1.0, 0.0, 1.0]
+            x0, x1, y0, y1 = (float(v) for v in pb[:4]); cands = []
+            if ux > 1e-12: cands.append(((x1 - h["x"]) / ux, "right"))
+            elif ux < -1e-12: cands.append(((x0 - h["x"]) / ux, "left"))
+            if uy > 1e-12: cands.append(((y1 - h["y"]) / uy, "top"))
+            elif uy < -1e-12: cands.append(((y0 - h["y"]) / uy, "bottom"))
+            cands = [(float(t), s) for t, s in cands if t > 0.0]
+            if cands:
+                hit, side = min(cands, key=lambda z: z[0]); radius = max(radius, hit); extent = radius - float(h["r"])
+        sectors.append({
+            "id": f"hole_sector_{i}", "hole_center_xy_mm": [float(h["x"]), float(h["y"])],
+            "hole_radius_mm": float(h["r"]), "primary_tip_xy_mm": [tx, ty],
+            "primary_tip_to_hole_rim_mm": float(rim), "trigger_distance_mm": float(trigger),
+            "far_side_direction_xy": [float(ux), float(uy)],
+            "sector_radius_mm": float(radius), "sector_radius_policy": policy,
+            "ligament_extent_from_hole_rim_mm": float(extent), "nearest_boundary_side": side,
+            "growth_margin_mm": float(grow),
+            "far_side_only": True, "far_side_cosine_min": float(hs.get("far_side_cosine_min", 0.0)),
+            "core_h_mm": 0.5 * l0, "ring1_width_mm": l0, "ring2_width_mm": 2.0 * l0,
+            "enabled": True,
+        })
+    return sectors
+
+
 def v2_element_budget_status(cfg: Dict[str, Any], elems: int) -> Dict[str, Any]:
     v2 = _predictive_v2_cfg(cfg)
     b = v2.get("element_budget") or {}
@@ -1533,6 +1602,123 @@ def build_rejected_retry_region(cfg: Dict[str, Any], components: List[Dict[str, 
             "source": ("rejected_new_damage_extent_plus_tip_plus_4l0_separate_regions" if (v2 and prior_components) else "rejected_damage_extent_plus_tip_plus_4l0")}
 
 
+def evaluate_accuracy_controlled_stepping(cfg: Dict[str, Any], history_rows: List[Dict[str, Any]],
+                                           donor_summary: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Generic V4 precision-stepping decision: fine whenever ANY generic trigger holds."""
+    pc = _predictive_cfg(cfg); v4 = _predictive_v4_cfg(cfg)
+    st = v4.get("stepping") or pc.get("stepping") or {}
+    l0 = float(cfg["l0_mm"]); out: Dict[str, Any] = {"enabled": bool(_predictive_v4_enabled(cfg) and st.get("enabled", False))}
+    if not out["enabled"]:
+        return out
+    fine_cfg = st.get("fine") or {}; coarse_cfg = st.get("coarse") or {}; trig = st.get("triggers") or {}
+    nominal = float((cfg.get("cycle") or {}).get("u2_advance_mm") or 0.0)
+    rows = [r for r in (history_rows or []) if isinstance(r, dict) and r.get("kind") == "CYCLE_ATTEMPT" and r.get("accepted")]
+    rows.sort(key=lambda r: int(r.get("cycle") or 0))
+    donor = next((r for r in (history_rows or []) if isinstance(r, dict) and r.get("kind") == "COARSE_DONOR"), None) or donor_summary or {}
+    latest = rows[-1] if rows else donor; prev = rows[-2] if len(rows) >= 2 else donor
+    def rf(r): return _clean_float((r or {}).get("rf2_end_kN", (r or {}).get("rf2_kN")))
+    rf_latest = rf(latest) or 0.0; rf_prev = rf(prev) or rf_latest; rf_prev2 = rf(rows[-3]) if len(rows) >= 3 else rf_prev
+    rf_harness = [rf(r) for r in rows + ([donor] if donor else [])]; rf_harness = [x for x in rf_harness if x is not None]
+    peak = max(rf_harness) if rf_harness else 0.0
+    peak_passed_rf = bool(peak > 0 and rf_latest < peak * float(trig.get("peak_passed_rf_fraction_of_peak", 0.95)) - 1e-12)
+    tip = None
+    if latest.get("primary_tip_x_mm") is not None and latest.get("primary_tip_y_mm") is not None:
+        tip = [float(latest["primary_tip_x_mm"]), float(latest["primary_tip_y_mm"])]
+    tip_x0 = float((donor or {}).get("primary_tip_x_mm") or (donor or {}).get("tip_max_x_mm") or (latest or {}).get("primary_tip_x_mm") or 0.0)
+    step0_cfg = (cfg.get("coarse_donor") or {}).get("fresh_start_step0") or {}
+    disc_c = step0_cfg.get("disc_center_xy_mm") or list((cfg.get("geometry") or {}).get("notch_root_x_mm", 0.0) for _ in [0]) * 2
+    disc_r = float(step0_cfg.get("disc_radius_l0_mult", 6.0)) * l0
+    tip_beyond_disc = False
+    if tip is None:
+        tip = [tip_x0, 0.0]
+    disc_dist = math.hypot(tip[0] - float(disc_c[0]), tip[1] - float(disc_c[1])) if len(disc_c) >= 2 else 0.0
+    tip_beyond_disc = bool(disc_dist > disc_r + 1e-12)
+    peak_passed = bool(peak_passed_rf or (tip_beyond_disc and peak > 0 and rf_latest < peak - 1e-12))
+    # generic triggers
+    reasons: List[str] = []
+    if not peak_passed:
+        reasons.append("PEAK_INITIATION_NOT_PASSED")
+    rf_near_peak = bool(peak > 0 and rf_latest >= peak * float(trig.get("approach_local_peak_fraction", 0.98)) - 1e-12)
+    if rf_near_peak:
+        reasons.append("RF_NEAR_LOCAL_PEAK")
+    d1 = rf_latest - rf_prev; d0 = rf_prev - rf_prev2
+    slope_sign_change = bool(abs(d1) > 1e-12 and abs(d0) > 1e-12 and (d1 * d0) < 0)
+    rf_rising_after_fall = bool(d0 < 0 and d1 > 0)
+    if slope_sign_change:
+        reasons.append("RF_SLOPE_SIGN_CHANGE")
+    if rf_rising_after_fall:
+        reasons.append("RF_RISING_AFTER_FALL")
+    sec_latest = int(latest.get("secondary_damage_component_count") or 0); sec_prev = int((prev or {}).get("secondary_damage_component_count") or 0)
+    new_hotspot = bool(sec_latest > sec_prev)
+    if new_hotspot:
+        reasons.append("NEW_DISCONNECTED_HOTSPOT")
+    nodes_latest = int(latest.get("nodes_d_ge_0p5") or latest.get("n_nodes_ge_0.5") or 0); nodes_prev = int((prev or {}).get("nodes_d_ge_0p5") or prev.get("n_nodes_ge_0.5") or 0)
+    damage_growth = max(0, nodes_latest - nodes_prev)
+    if damage_growth > int(trig.get("rapid_damage_growth_nodes", 50)):
+        reasons.append("RAPID_DAMAGE_GROWTH")
+    tip_growth = math.hypot(tip[0] - float((prev or {}).get("primary_tip_x_mm") or tip[0]), tip[1] - float((prev or {}).get("primary_tip_y_mm") or tip[1]))
+    if tip_growth > float(trig.get("rapid_tip_growth_l0_mult", 1.0)) * l0 + 1e-12:
+        reasons.append("RAPID_TIP_GROWTH")
+    holes = _geometry_holes(cfg); pb = (cfg.get("geometry") or {}).get("plate_bounds") or [0, 1, 0, 1]; near_obst = False
+    if holes:
+        if min(max(0.0, math.hypot(tip[0] - h["x"], tip[1] - h["y"]) - h["r"]) for h in holes) <= float(trig.get("obstacle_distance_l0_mult", 6.0)) * l0 + 1e-12:
+            near_obst = True; reasons.append("TIP_WITHIN_6L0_OF_OBSTACLE")
+    if min(abs(tip[0] - float(pb[0])), abs(tip[0] - float(pb[1])), abs(tip[1] - float(pb[2])), abs(tip[1] - float(pb[3]))) <= float(trig.get("boundary_distance_l0_mult", 6.0)) * l0 + 1e-12:
+        near_obst = True; reasons.append("TIP_WITHIN_6L0_OF_BOUNDARY")
+    if not tip_beyond_disc and disc_dist <= disc_r + 1e-12:
+        reasons.append("TIP_WITHIN_INITIAL_DISC")
+    coarse_stable = bool(peak_passed and not reasons and damage_growth <= int(trig.get("stable_damage_growth_nodes", 10)) and tip_growth <= float(trig.get("stable_tip_growth_l0_mult", 0.25)) * l0 + 1e-12 and not new_hotspot and not near_obst and not rf_rising_after_fall and not slope_sign_change)
+    phase = "coarse" if coarse_stable else "fine"
+    if not coarse_stable and not reasons:
+        reasons.append("STABLE_PROPAGATION_GATE_NOT_SATISFIED")
+    adv_factor = float(fine_cfg.get("advance_factor", 0.5)) if phase == "fine" else float(coarse_cfg.get("advance_factor", 1.25))
+    step2_n = int(fine_cfg.get("step2_num_increments", 80) if phase == "fine" else coarse_cfg.get("step2_num_increments", 40))
+    step2_max = float(fine_cfg.get("step2_max_u2_increment_mm", 1.0e-5) if phase == "fine" else coarse_cfg.get("step2_max_u2_increment_mm", 2.0e-5))
+    out.update({"phase": phase, "advance_factor": adv_factor, "advance_mm": float(nominal * adv_factor) if nominal > 0 else 0.0,
+                "step2_num_increments": step2_n, "step2_max_u2_increment_mm": step2_max, "reasons": reasons,
+                "peak_passed": peak_passed, "recorded_peak_kN": float(peak), "rf_latest_kN": float(rf_latest),
+                "peak_passed_rf": peak_passed_rf, "tip_beyond_initial_disc": tip_beyond_disc,
+                "tip_distance_from_disc_center_mm": float(disc_dist), "initial_disc_radius_mm": float(disc_r),
+                "tip_growth_mm": float(tip_growth), "damage_node_growth": int(damage_growth),
+                "secondary_components_latest": sec_latest, "new_hotspot": new_hotspot,
+                "rf_slopes": [float(d0), float(d1)], "slope_sign_change": slope_sign_change,
+                "rf_rising_after_fall": rf_rising_after_fall, "near_obstacle_or_boundary": near_obst,
+                "thresholds": {"peak_passed_rf_fraction_of_peak": float(trig.get("peak_passed_rf_fraction_of_peak", 0.95)),
+                               "approach_local_peak_fraction": float(trig.get("approach_local_peak_fraction", 0.98)),
+                               "rapid_damage_growth_nodes": int(trig.get("rapid_damage_growth_nodes", 50)),
+                               "rapid_tip_growth_l0_mult": float(trig.get("rapid_tip_growth_l0_mult", 1.0)),
+                               "obstacle_distance_l0_mult": float(trig.get("obstacle_distance_l0_mult", 6.0)),
+                               "boundary_distance_l0_mult": float(trig.get("boundary_distance_l0_mult", 6.0)),
+                               "stable_damage_growth_nodes": int(trig.get("stable_damage_growth_nodes", 10)),
+                               "stable_tip_growth_l0_mult": float(trig.get("stable_tip_growth_l0_mult", 0.25))},
+                "policy": "v4_generalised_accuracy_controlled_stepping"})
+    return out
+
+
+def _adaptive_advance_selection_v4_generalised(cfg: Dict[str, Any], pc: Dict[str, Any], ac: Dict[str, Any],
+                                                 history_rows: List[Dict[str, Any]], proposed_advance_mm: Optional[float],
+                                                 *, l0: float, nominal: float) -> Dict[str, Any]:
+    st = evaluate_accuracy_controlled_stepping(cfg, history_rows)
+    proposed = _clean_float(proposed_advance_mm)
+    if proposed is not None and nominal > 0 and proposed < nominal - 1e-12:
+        advance = float(proposed); factor = advance / nominal; rollback = True
+    else:
+        advance = float(st["advance_mm"]); factor = float(advance / nominal) if nominal > 0 else 1.0; rollback = False
+    return {"enabled": True, "nominal_advance_mm": float(nominal), "advance_mm": advance, "factor": factor,
+            "bounds_mm": [min(float((cfg.get("cycle") or {}).get("u2_advance_mm") or nominal) * 0.125, nominal * 0.5), nominal * 1.25],
+            "low_growth_streak": 0, "low_growth_streak_required": 2, "target_extension_mm": None, "restore_multiplier": 1.25,
+            "predicted_extension_at_nominal_mm": None, "predicted_extension_at_selected_advance_mm": None,
+            "policy": "predictive_adaptive_advance_v4_generalised_stepping", "v2_enabled": True, "v3_enabled": True, "v4_enabled": True,
+            "normal_min_factor": 1.0, "breach_rollback_may_go_below_normal_min_only_after_gate_breach": True,
+            "allow_subnominal_reduction": True, "rollback_preserved": rollback,
+            "stepping_decision": st, "phase": st.get("phase"), "phase_reasons": st.get("reasons"),
+            "step2_num_increments": st.get("step2_num_increments"), "step2_max_u2_increment_mm": st.get("step2_max_u2_increment_mm"),
+            "events": [{"action": "accuracy_controlled_stepping", "phase": st.get("phase"), "reasons": st.get("reasons"),
+                        "advance_mm": advance}],
+            "hole_arrival_advance_gate": {"enabled": True, "triggered": st.get("near_obstacle_or_boundary"),
+                                          "trigger_l0_mult": (st.get("thresholds") or {}).get("obstacle_distance_l0_mult")}}
+
+
 def _adaptive_advance_selection_v3(cfg: Dict[str, Any], pc: Dict[str, Any], ac: Dict[str, Any],
                                    history_rows: List[Dict[str, Any]], proposed_advance_mm: Optional[float],
                                    *, l0: float, nominal: float) -> Dict[str, Any]:
@@ -1602,6 +1788,30 @@ def _adaptive_advance_selection_v3(cfg: Dict[str, Any], pc: Dict[str, Any], ac: 
                        "predicted_at_nominal_mm": pred_nom, "small_threshold_mm": target * small_frac,
                        "factor_before": factor, "factor_after": new_factor})
         factor = new_factor
+    v4 = _predictive_v4_enabled(cfg); v4cfg = _predictive_v4_cfg(cfg)
+    hole_gate = {"enabled": bool(v4), "triggered": False, "trigger_l0_mult": None,
+                 "min_primary_tip_to_hole_rim_mm": None, "min_primary_tip_to_hole_rim_l0": None}
+    if v4:
+        hg = v4cfg.get("hole_arrival_advance_gate") or {}
+        trig_l0 = float(hg.get("primary_tip_hole_rim_trigger_l0_mult", 6.0)); hole_gate["trigger_l0_mult"] = trig_l0
+        latest = obs[-1] if obs else None
+        primary = next((c for c in (latest or {}).get("components", []) if c.get("role") == "primary"), None)
+        holes = _geometry_holes(cfg)
+        if primary and holes:
+            tx, ty = primary["tip_xy_mm"]
+            min_rim = min(max(0.0, math.hypot(tx - h["x"], ty - h["y"]) - h["r"]) for h in holes)
+            hole_gate.update({"min_primary_tip_to_hole_rim_mm": float(min_rim),
+                              "min_primary_tip_to_hole_rim_l0": float(min_rim / l0) if l0 > 0 else None,
+                              "triggered": bool(min_rim <= trig_l0 * l0 + 1e-12)})
+        if enabled and hole_gate["triggered"] and pred_nom > target + 1e-12:
+            near_min = max(0.25, min(1.0, float(hg.get("near_hole_min_factor", 0.5))))
+            new_factor = max(near_min, min(factor, target / pred_nom))
+            events.append({"action": "reduce_advance_only_near_hole_arrival",
+                           "predicted_at_nominal_mm": pred_nom, "factor_before": factor,
+                           "factor_after": new_factor, "hole_gate": dict(hole_gate)})
+            factor = new_factor
+        if not hole_gate["triggered"]:
+            factor = max(1.0, factor)
     advance = nominal * factor if nominal > 0 else max(0.0, float(proposed or 0.0))
     return {
         "enabled": enabled, "nominal_advance_mm": float(nominal),
@@ -1611,10 +1821,11 @@ def _adaptive_advance_selection_v3(cfg: Dict[str, Any], pc: Dict[str, Any], ac: 
         "target_extension_mm": float(target), "restore_multiplier": restore,
         "predicted_extension_at_nominal_mm": float(pred_nom),
         "predicted_extension_at_selected_advance_mm": float(rate * advance),
-        "policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
-        "v2_enabled": True, "v3_enabled": True, "normal_min_factor": float(min_factor),
+        "policy": ("predictive_adaptive_advance_v4_hole_arrival_gated" if v4 else "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal"),
+        "v2_enabled": True, "v3_enabled": True, "v4_enabled": bool(v4), "normal_min_factor": float(min_factor),
         "breach_rollback_may_go_below_normal_min_only_after_gate_breach": True,
-        "allow_subnominal_reduction": False, "rollback_preserved": False,
+        "allow_subnominal_reduction": bool(v4), "rollback_preserved": False,
+        "hole_arrival_advance_gate": hole_gate,
         "events": events,
     }
 
@@ -1626,6 +1837,9 @@ def adaptive_advance_selection(cfg: Dict[str, Any], history_rows: List[Dict[str,
     if nominal is None:
         nominal = _clean_float((cfg.get("cycle") or {}).get("u2_advance_mm")) or 0.0
     if _predictive_v3_enabled(cfg):
+        st_cfg = _predictive_v4_cfg(cfg).get("stepping") or pc.get("stepping") or {}
+        if bool(_predictive_v4_enabled(cfg) and st_cfg.get("enabled", False)):
+            return _adaptive_advance_selection_v4_generalised(cfg, pc, ac, history_rows, proposed_advance_mm, l0=l0, nominal=nominal)
         return _adaptive_advance_selection_v3(cfg, pc, ac, history_rows, proposed_advance_mm, l0=l0, nominal=nominal)
     enabled = bool(pc.get("enabled", False) and ac.get("enabled", False))
     v2 = _predictive_v2_enabled(cfg)
@@ -1700,7 +1914,7 @@ def build_predictive_context(cfg: Dict[str, Any], history_rows: List[Dict[str, A
     pc = _predictive_cfg(cfg)
     if not bool(pc.get("enabled", False)):
         return {"enabled": False}
-    v2 = _predictive_v2_enabled(cfg)
+    v2 = _predictive_v2_enabled(cfg); v4 = _predictive_v4_enabled(cfg)
     obs = _predictive_observations(history_rows)
     if not obs and donor_summary:
         fake = dict(donor_summary); fake["kind"] = "COARSE_DONOR"; fake["accepted"] = True
@@ -1721,8 +1935,24 @@ def build_predictive_context(cfg: Dict[str, Any], history_rows: List[Dict[str, A
         tips = predict_tip_extensions(obs, proposed_advance_mm, cfg) if obs else []
     for t in tips:
         t["active"] = True
-    capsules = build_predictive_capsules(tips, cfg)
-    presolve_audit = audit_presolve_predictive_coverage(cfg, tips, capsules, proposed_advance_mm)
+    caps = build_predictive_capsules(tips, cfg)
+    hole_sectors = build_hole_secondary_protection_sectors(cfg, tips)
+    caps = caps + [{
+        "id": s["id"], "component_id": "hole_secondary", "role": "secondary_hole_sector",
+        "kind": "disc", "origin_xy_mm": s["hole_center_xy_mm"],
+        "direction_xy": s["far_side_direction_xy"],
+        "ahead_length_mm": s["sector_radius_mm"],
+        "lateral_half_width_mm": s["sector_radius_mm"],
+        "behind_length_mm": s["sector_radius_mm"],
+        "core_h_mm": s["core_h_mm"] if "core_h_mm" in s else s["core_h_mm"],
+        "ring1_width_mm": s["ring1_width_mm"], "ring2_width_mm": s["ring2_width_mm"],
+        "ring1_h_mm": l0 * 1.0, "ring2_h_mm": l0 * 2.0,
+        "predicted_extension_mm": 0.0, "direction_uncertain": True,
+        "far_side_only": True, "far_side_cosine_min": s["far_side_cosine_min"],
+        "hole_center_xy_mm": s["hole_center_xy_mm"], "hole_radius_mm": s["hole_radius_mm"],
+        "active": True,
+    } for s in hole_sectors]
+    presolve_audit = audit_presolve_predictive_coverage(cfg, tips, caps, proposed_advance_mm)
     retry_region = None
     last_row = next((r for r in reversed(history_rows or []) if isinstance(r, dict) and r.get("kind") == "CYCLE_ATTEMPT"), None)
     retry_expired = True
@@ -1753,14 +1983,15 @@ def build_predictive_context(cfg: Dict[str, Any], history_rows: List[Dict[str, A
             if isinstance(pctx, dict) and pctx.get("capsules"):
                 previous_capsules = [c.get("component_id") or c.get("id") for c in pctx.get("capsules") or []]
                 break
-    active_ids = {c.get("component_id") for c in capsules}
+    active_ids = {c.get("component_id") for c in caps}
     expired_capsules = [cid for cid in previous_capsules if cid not in active_ids] if v2 else []
     adaptive = adaptive_advance_selection(cfg, history_rows, proposed_advance_mm)
     return {
         "enabled": True, "version": "v2" if v2 else "v1",
         "observations_count": len(obs),
         "latest_observation": obs[-1] if obs else None,
-        "tips": tips, "capsules": capsules, "retry_region": retry_region,
+        "tips": tips, "capsules": caps, "retry_region": retry_region,
+        "hole_secondary_sectors": hole_sectors,
         "retry_region_active": bool(retry_region is not None and not retry_expired),
         "retry_expired": bool(v2 and retry_region is None),
         "inactive_components": inactive_components,
@@ -1791,10 +2022,17 @@ def predictive_target_at_point(ctx: Dict[str, Any], l0: float, x: float, y: floa
         r1 = float(cap["ring1_width_mm"]); r2 = float(cap["ring2_width_mm"])
         hc = float(cap["core_h_mm"]); hr1 = float(cap["ring1_h_mm"]); hr2 = float(cap["ring2_h_mm"])
         if cap.get("kind") == "disc":
-            d = math.hypot(float(x) - ox, float(y) - oy)
-            if d <= ahead + 1e-12: apply(hc, "predictive_disc_core")
-            elif d <= ahead + r1 + 1e-12: apply(hr1, "predictive_disc_ring1")
-            elif d <= ahead + r1 + r2 + 1e-12: apply(hr2, "predictive_disc_ring2")
+            dx = float(x) - ox; dy = float(y) - oy
+            if cap.get("far_side_only"):
+                ux, uy = cap.get("direction_xy") or [1.0, 0.0]
+                cos_min = float(cap.get("far_side_cosine_min", 0.0))
+                denom = max(1e-12, math.hypot(dx, dy))
+                if (dx * ux + dy * uy) / denom < cos_min - 1e-12:
+                    continue
+            d = math.hypot(dx, dy)
+            if d <= ahead + 1e-12: apply(hc, "hole_secondary_sector_core")
+            elif d <= ahead + r1 + 1e-12: apply(hr1, "hole_secondary_sector_ring1")
+            elif d <= ahead + r1 + r2 + 1e-12: apply(hr2, "hole_secondary_sector_ring2")
         else:
             ux, uy = cap["direction_xy"]; dx = float(x) - ox; dy = float(y) - oy
             s = dx * ux + dy * uy; t = abs(-dx * uy + dy * ux); beh = float(cap.get("behind_length_mm", 0.0))
@@ -2916,6 +3154,8 @@ class AutonomousDriver:
             "nodes_d_ge_0p5": metrics.get("nodes_d_ge_0p5"),
             "damage_components": metrics.get("d_ge05_components") or metrics.get("damage_components"),
             "predictive_context": request.get("predictive_context"),
+            "adaptive_advance": request.get("predictive_context", {}).get("adaptive_advance") if isinstance(request.get("predictive_context"), dict) else None,
+            "stepping_decision": request.get("stepping_decision"),
             "tip_x_mm": tip_x, "tip_y_mm": tip_y,
             "tip_max_x_mm": (_clean_float(metrics.get("tip_max_x_xy_mm", [None])[0])
                              if isinstance(metrics.get("tip_max_x_xy_mm"), (list, tuple)) and len(metrics.get("tip_max_x_xy_mm")) >= 1
@@ -3108,6 +3348,11 @@ class AutonomousDriver:
             "retry_of_attempt_id": None,
             "late_stage_active": bool(self.late_stage_active),
         }
+        st_dec = (predictive_context.get("adaptive_advance") or {}).get("stepping_decision") or {}
+        if st_dec:
+            request["stepping_decision"] = st_dec
+            request["step2_num_increments"] = int(st_dec.get("step2_num_increments"))
+            request["step2_max_u2_increment_mm"] = float(st_dec.get("step2_max_u2_increment_mm"))
         if self.late_stage_active and late_cfg.get("enabled", False):
             request["step2_settle_frac"] = float(late_cfg.get("step2_settle_frac",
                                                               (self.cfg.get("cycle") or {}).get("step2_settle_frac", 0.0)))

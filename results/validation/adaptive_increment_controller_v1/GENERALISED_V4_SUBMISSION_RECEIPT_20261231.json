@@ -1,0 +1,279 @@
+{
+  "schema": "GENERALISED_V4_SUBMISSIONS_CANCELLATIONS_20261231_V1",
+  "date": "2026-12-31",
+  "owner_decisions": [
+    "Cancel V3-exited harvest handled; cancel 1432614 owner; cancel 1432634 owner superseded coarse-initiation V4 with generalised accuracy-controlled stepping; keep 1432613 untouched."
+  ],
+  "jobs": [
+    {
+      "job_id": "1432635.mmaster02",
+      "case": "case3",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_GENERALISED_R1",
+      "config_sha256": "70CD22F69F9FD97BEC306D873FEE8A8123DCC44679616C9DFF674AA3AC24C463",
+      "manifest_sha256": "DDB11462B89AD5978D83876BE46A5857520AB19032FB83910CFDB99713011FD4",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_v4_generalised_r1_lq64_entryq",
+      "budget": [
+        40000,
+        50000
+      ],
+      "verifyonly": "PASS_BOTH active1",
+      "submitted": true,
+      "pbs": {
+        "state": "R",
+        "host": "mnode005/0",
+        "session": "885512",
+        "walltime_at_check": "00:00:49"
+      },
+      "early_abort_feed_status": "pending live check during first solve"
+    },
+    {
+      "job_id": "1432636.mmaster02",
+      "case": "case2",
+      "job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_GENERALISED_R1",
+      "config_sha256": "A12DEB334FD1A5D7BF6C9967DF39A60E31EBBB06831696E2B9B854E49B7CE6F3",
+      "manifest_sha256": "9AE3889AB1C8DCF73EB8B556DA1807F1E185E960BABD3A780FD9E7FE105F5E4C",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_generalised_r1_lq64_entryq",
+      "budget": [
+        14000,
+        16000
+      ],
+      "verifyonly": "PASS_BOTH active2",
+      "submitted": true,
+      "pbs": {
+        "state": "R",
+        "host": "mnode005/1",
+        "session": "886074",
+        "walltime_at_check": "00:00:10"
+      },
+      "early_abort_feed_status": "pending live check during first solve"
+    }
+  ],
+  "cancellations": {
+    "1432634": {
+      "action": "qdel 1432634 only exit0",
+      "reason": "owner decision: superseded by generalised V4 accuracy-controlled stepping; V3 +5.72% peak showed coarse initiation compromises accuracy; do not waste full compute",
+      "preserved_local": "results/validation/adaptive_increment_controller_v1/cancel_1432634_20261231 (checkpoint/log/config; full_history/cost absent early)",
+      "kept_1432613_untouched": true
+    },
+    "1432614": {
+      "action": "qdel earlier exit0",
+      "final_pbs": "F Exit271 wall05:37:21",
+      "preserved_local": "results/validation/adaptive_increment_controller_v1/cancel_1432614_20261231 (checkpoint/full_history/cost/log c12+c13 snapshots)"
+    }
+  },
+  "offline_validation": {
+    "report": "results/validation/adaptive_increment_controller_v1/GENERALISED_V4_OFFLINE_20261231/GENERALISED_V4_OFFLINE_VALIDATION_20261231.json",
+    "report_sha256": "4B8166C91B2A839D92557245689DDD1835A2CF26EE7C10E9AC7BA8278AE9658B",
+    "template_sha256": "829C7947BE1314CBBF8B99F04713BA41DE7E85CC2FCFB1011E533F4011BA1C11",
+    "tests": "26/26 generalised stepping+V4+snap tests pass incl 12/12 snap fix",
+    "replay_summary": [
+      {
+        "history": "case2_v1_1432534",
+        "phases": [
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine"
+        ],
+        "fine": 9,
+        "coarse": 0,
+        "predicted_cycles": 11
+      },
+      {
+        "history": "case2_v2_1432575",
+        "phases": [
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine"
+        ],
+        "fine": 9,
+        "coarse": 0,
+        "predicted_cycles": 11
+      },
+      {
+        "history": "case2_v3_1432622",
+        "phases": [
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine"
+        ],
+        "fine": 7,
+        "coarse": 0,
+        "predicted_cycles": 12
+      },
+      {
+        "history": "case3_reduced_1432524",
+        "phases": [
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine"
+        ],
+        "fine": 9,
+        "coarse": 0,
+        "predicted_cycles": 11
+      },
+      {
+        "history": "case3_lpc_1432180",
+        "phases": [
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine"
+        ],
+        "fine": 9,
+        "coarse": 0,
+        "predicted_cycles": 11
+      },
+      {
+        "history": "case4_generality",
+        "phases": [
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine",
+          "fine"
+        ],
+        "fine": 9,
+        "coarse": 0,
+        "predicted_cycles": 5
+      }
+    ],
+    "step0": {
+      "case2": {
+        "base_projection_equal": true,
+        "expected_step0_elems": 6371,
+        "expected_step0_sha256": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+        "v4_step0_verify": "existing C2_PREDICTIVE_V4_OFFLINE_20261231/STEP0_HASH_VERIFY identical/matches_expected true"
+      },
+      "case3": {
+        "base_projection_equal": true,
+        "expected_step0_elems": 18453,
+        "base_step0_file_sha256": "7FB5EF66EC825885AD73137EC195EA3CAB4A26DAFA38CDCC6C484F9F10A84940",
+        "note": "V4 general Case3 Step0 config projection (geometry/l0/coarse_donor/Step0) identical to reduced fresh base; framework-generated coarse4671 + R=6l0 disc2119 + annuli5118 =18453; no hand-built donor"
+      }
+    },
+    "case3_snap_stop_chains": {
+      "1432524": {
+        "halving_chain": [
+          {
+            "h": 0,
+            "eligible": false,
+            "reasons": [
+              "HOLD_JUMP_NOT_INVARIANT_ACROSS_HALVINGS"
+            ]
+          },
+          {
+            "h": 1,
+            "eligible": true,
+            "reasons": []
+          },
+          {
+            "h": 2,
+            "eligible": true,
+            "reasons": []
+          },
+          {
+            "h": 3,
+            "eligible": true,
+            "reasons": []
+          }
+        ],
+        "snap_fix_accepts_h1_h3": true,
+        "h0_rejected": true
+      },
+      "1432180": {
+        "halving_chain": [
+          {
+            "h": 0,
+            "eligible": false,
+            "reasons": [
+              "HOLD_JUMP_NOT_INVARIANT_ACROSS_HALVINGS"
+            ]
+          },
+          {
+            "h": 1,
+            "eligible": true,
+            "reasons": []
+          },
+          {
+            "h": 2,
+            "eligible": true,
+            "reasons": []
+          },
+          {
+            "h": 3,
+            "eligible": true,
+            "reasons": []
+          }
+        ],
+        "snap_fix_accepts_h1_h3": true,
+        "h0_rejected": true
+      }
+    },
+    "case3_ligament_coverage": {
+      "1432524": {
+        "total_d030_nodes": 6326,
+        "components": 1,
+        "primary_size": 6326,
+        "secondary_nodes": 0,
+        "sector_count": 0,
+        "sectors": [],
+        "secondary_covered": 0,
+        "secondary_coverage_pct": null,
+        "all_damage_covered": 0,
+        "all_damage_coverage_pct": 0.0
+      },
+      "1432180": {
+        "total_d030_nodes": 9108,
+        "components": 1,
+        "primary_size": 9108,
+        "secondary_nodes": 0,
+        "sector_count": 0,
+        "sectors": [],
+        "secondary_covered": 0,
+        "secondary_coverage_pct": null,
+        "all_damage_covered": 0,
+        "all_damage_coverage_pct": 0.0
+      }
+    },
+    "honest_limits": "Fine initiation stepping targets the +5.72% V3 peak overshoot mechanism (0.5x nominal + 80 inc/max1e-5 vs V3 1.25x/40 inc/max2e-5); offline replay cannot prove live peak value. Residual rejected-cost estimate pending live; repeated fine stepping may increase cycle count/cost honestly reported. Early-abort producer offline proof only; live feed must be observed before credit."
+  },
+  "model_used": {
+    "free_models": [
+      "stealth/crux-alpha:free",
+      "stealth/glyph-cluster:free",
+      "reflection/beam-contributor:free"
+    ],
+    "coordinator": "DeepSeek coordinator: code/config/tests/replay/package/registration/VerifyOnly/submissions/PAD"
+  }
+}
