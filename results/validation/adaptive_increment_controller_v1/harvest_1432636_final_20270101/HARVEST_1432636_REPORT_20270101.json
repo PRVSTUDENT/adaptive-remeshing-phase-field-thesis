@@ -1,0 +1,174 @@
+{
+  "schema": "HARVEST_1432636_CASE2_GENV4_EXIT1_20270101_V1",
+  "date": "2027-01-01",
+  "job_id": "1432636.mmaster02",
+  "job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_GENERALISED_R1",
+  "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_generalised_r1_lq64_entryq",
+  "pbs": {
+    "state": "F",
+    "exit_status": "1",
+    "walltime": "01:29:18",
+    "cput": "01:24:00",
+    "mem": "8540260kb",
+    "exec_host": "mnode005/1",
+    "session_id": "886074",
+    "obittime": "Thu Dec 31 20:14:59 2026"
+  },
+  "stop_chain": {
+    "severed": false,
+    "run_summary_present": false,
+    "checkpoint_status": "RUNNING",
+    "error_type": "NameError",
+    "error_message": "name 'l0' is not defined",
+    "location": "autonomous_driver_v1.py:1949 (build_predictive_context listcomp)",
+    "trigger_condition": "build_hole_secondary_protection_sectors first returned non-empty because c4 ended with tip_to_hole_rim=0.04042646 mm <= 6*l0=0.045 mm",
+    "pbs_log_tail": [
+      "                     ^^^^^^",
+      "  File \"/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_generalised_r1_lq64_entryq/bundle/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py\", line 4326, in main",
+      "    return int(args.func(args))",
+      "               ^^^^^^^^^^^^^^^",
+      "  File \"/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_generalised_r1_lq64_entryq/bundle/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py\", line 4279, in _cmd_run",
+      "    summary = driver.run(resume=bool(args.resume))",
+      "              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_generalised_r1_lq64_entryq/bundle/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py\", line 4173, in run",
+      "    outcome = self._run_cycle_attempt()",
+      "              ^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_generalised_r1_lq64_entryq/bundle/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py\", line 3335, in _run_cycle_attempt",
+      "    predictive_context = (build_predictive_context(self.cfg, self.history, self.donor, adv)",
+      "                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_generalised_r1_lq64_entryq/bundle/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py\", line 1940, in build_predictive_context",
+      "    caps = caps + [{",
+      "                  ^^",
+      "  File \"/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_generalised_r1_lq64_entryq/bundle/results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py\", line 1949, in <listcomp>",
+      "    \"ring1_h_mm\": l0 * 1.0, \"ring2_h_mm\": l0 * 2.0,",
+      "                  ^^",
+      "NameError: name 'l0' is not defined. Did you mean: '.0'?"
+    ]
+  },
+  "peaks": {
+    "fixed_ref_1431472_kN": 0.54471624,
+    "complete_accepted_solver_peak_kN": 0.54724945,
+    "peak_cycle": 2,
+    "peak_attempt_id": "cycle02_att01_h0",
+    "peak_step": 2,
+    "peak_increment": 46,
+    "peak_u2_mm": 0.0051643953,
+    "peak_error_abs_kN": 0.0025332100000000635,
+    "peak_error_pct": 0.4650513081820479,
+    "endpoint_retained_peak_kN": 0.54169385,
+    "endpoint_retained_peak_error_pct": -0.5548558640366461,
+    "terminal_u2_mm": 0.00576514,
+    "terminal_rf2_kN": 0.47378868,
+    "terminal_pct_of_complete_peak": 86.57636476382024,
+    "terminal_pct_of_retained_peak": 87.4642900228607,
+    "terminal_pct_of_fixed_ref": 86.97898928073084
+  },
+  "geometry_and_zones": {
+    "final_elems": 8001,
+    "q4": 5531,
+    "t3": 2470,
+    "nodes": 7039,
+    "tip_xy_mm": [
+      0.585283,
+      0.523967
+    ],
+    "tip_to_hole_rim_mm": 0.04042646,
+    "hole_untouched": true,
+    "right_edge_exit": false,
+    "secondary_components": 0,
+    "zone_elem_counts": {
+      "annulus": 414,
+      "core": 2148,
+      "local_patch": 155,
+      "outside_target_coarse": 3415,
+      "ring1": 1036,
+      "ring2": 988,
+      "strict_core_incident": 218,
+      "total": 8001,
+      "transition": 2024,
+      "wake": 577
+    },
+    "element_budget": {
+      "attempts": [
+        {
+          "elems": 8001,
+          "width_scale": 1.0
+        }
+      ],
+      "elems": 8001,
+      "review_cap_exceeded": false,
+      "review_max": 16000,
+      "status": "within_target",
+      "target_exceeded": false,
+      "target_max": 14000,
+      "width_scale": 1.0
+    }
+  },
+  "healing_and_snaps": {
+    "d_healing_count_all_7": 0,
+    "h_healing_count_all_7": 0,
+    "snap_exception_applied_count": 0,
+    "rejected_count": 2,
+    "rejected_reasons": [
+      [
+        "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_25_ELEMS_MAXH_0.007186MM"
+      ],
+      [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_2_NODES_MAXD_0.3234",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.014454MM_1.927L0"
+      ]
+    ]
+  },
+  "cost": {
+    "driver_wall_sec": 5353.539445,
+    "driver_wall_min": 89.22565741666668,
+    "solver_wall_sec_incl_rejected": 4947.663,
+    "accepted_solver_sec": 2510.576,
+    "coarse_donor_solver_sec": 925.95,
+    "rejected_solver_sec": 1511.137,
+    "rejected_solver_share_pct": 30.542439935783822,
+    "cycle_cost_breakdown_totals": {
+      "accepted_cycle_attempts_count": 4,
+      "accepted_preprocessing_sec": 56.713,
+      "accepted_solve_sec": 2510.576,
+      "attempt_rows": 7,
+      "coarse_donor_preprocessing_sec": 16.722,
+      "coarse_donor_solve_sec": 925.95,
+      "interrupted_preprocessing_sec": 0.0,
+      "interrupted_solve_sec": 0.0,
+      "preprocessing_share_pct": 1.86,
+      "rejected_attempts_count": 2,
+      "rejected_preprocessing_sec": 26.174,
+      "rejected_share_pct": 30.16,
+      "rejected_solve_sec": 1511.137,
+      "solve_share_pct": 92.42,
+      "total_cutbacks": 0,
+      "total_cycle_sec": 5353.539,
+      "total_increments": 1210,
+      "total_iterations": 5207,
+      "total_postprocess_sec": 306.231,
+      "total_preprocessing_sec": 99.609,
+      "total_rejected_cycle_sec": 1614.78,
+      "total_solve_sec": 4947.663
+    }
+  },
+  "early_abort_feed": "ABSENT (Py2.7 abaqus python SyntaxError at live_odb_metrics_producer.py:13; not credited)",
+  "artifacts": {
+    "combined_raw_csv": "results/validation/adaptive_increment_controller_v1/harvest_1432636_final_20270101/C2_GENV4_1432636_FINAL_RF_u_VS_FIXED_FROM_ZERO_20270101.csv",
+    "combined_raw_csv_sha256": "C97A0AE41BAC09AF7A66226D2362E75274A009916D571C89E26B99E263FD0E29",
+    "overlay_png": "results/validation/adaptive_increment_controller_v1/harvest_1432636_final_20270101/C2_GENV4_1432636_FINAL_RF_u_VS_FIXED_OVERLAY_20270101.png",
+    "overlay_png_sha256": "E5FFF86DC3F9267370566B5B6DE4D3CD4D70828417DE87BDEC732F23AE0D9EEE",
+    "images": [
+      {
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_1432636_final_20270101/C2_GENV4_1432636_FINAL_CYCLE04_ATT02_ACCEPTED_mesh_only.png",
+        "sha256": "C6DDAABE5FC87FAD1672CECF4C6EA629364330D42A873C4CF39695E94DAEE4A7"
+      },
+      {
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_1432636_final_20270101/C2_GENV4_1432636_FINAL_CYCLE04_ATT02_ACCEPTED_damage_only.png",
+        "sha256": "901E0887A3043EE794C47FBE31C61D50E3314C19728954693137B982EE074C35"
+      }
+    ]
+  }
+}
