@@ -785,8 +785,16 @@ def evaluate_documented_snap_accept(
     e_fr_jump = _clean_float(metrics.get("e_fr_hold_end_jump_pct"))
     tol = float(dc.get("invariant_abs_tol_pct", 5.0e-4))
     hold_gate = float((cfg.get("cycle") or {}).get("hold_gate_pct", 5.0))
-    falling = bool(donor_rf2 is not None and hold_rf2 is not None and end_rf2 is not None
-                   and hold_rf2 < donor_rf2 and end_rf2 < hold_rf2)
+    allow_recovery = bool(dc.get("allow_step2_recovery_above_hold", True))
+    hold_below_donor = bool(donor_rf2 is not None and hold_rf2 is not None and hold_rf2 < donor_rf2)
+    end_below_donor = bool(donor_rf2 is not None and end_rf2 is not None and end_rf2 < donor_rf2)
+    hold_downward = bool(hold_jump is not None and hold_jump < 0.0)
+    if allow_recovery:
+        falling = bool(hold_below_donor and end_below_donor and hold_downward)
+    else:
+        falling = bool(hold_below_donor and hold_rf2 is not None and end_rf2 is not None
+                       and end_rf2 < hold_rf2 and hold_downward)
+    step2_recovery_above_hold = bool(end_rf2 is not None and hold_rf2 is not None and end_rf2 >= hold_rf2)
     prior_matches: List[Dict[str, Any]] = []
     if hold_jump is not None:
         for r in history:
@@ -818,6 +826,12 @@ def evaluate_documented_snap_accept(
         "d_healing_count": d_heal, "h_healing_count": h_heal,
         "donor_rf2_kN": donor_rf2, "hold_end_rf2_kN": hold_rf2, "end_rf2_kN": end_rf2,
         "rf2_falling": falling,
+        "rf2_falling_policy": ("phase_aware_net_below_donor_allow_step2_recovery" if allow_recovery else "strict_monotonic_hold_and_end"),
+        "rf2_hold_below_donor": hold_below_donor,
+        "rf2_end_below_donor": end_below_donor,
+        "rf2_hold_jump_downward": hold_downward,
+        "rf2_step2_recovery_above_hold_allowed": allow_recovery,
+        "rf2_step2_recovery_above_hold_observed": step2_recovery_above_hold,
         "rf2_hold_end_pct_peak": (100.0 * hold_rf2 / peak_rf2_kN) if (hold_rf2 is not None and peak_rf2_kN > 0) else None,
         "rf2_end_pct_peak": (100.0 * end_rf2 / peak_rf2_kN) if (end_rf2 is not None and peak_rf2_kN > 0) else None,
         "coverage_guard_enabled": bool(coverage_guard_enabled),
@@ -1184,6 +1198,22 @@ def _predictive_v2_enabled(cfg: Dict[str, Any]) -> bool:
                 or v2.get("enabled", False))
 
 
+def _predictive_v3_cfg(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    pc = _predictive_cfg(cfg)
+    v3 = pc.get("v3")
+    return v3 if isinstance(v3, dict) else {}
+
+
+def _predictive_v3_enabled(cfg: Dict[str, Any]) -> bool:
+    pc = _predictive_cfg(cfg)
+    v3 = _predictive_v3_cfg(cfg)
+    aa = (cfg.get("cycle") or {}).get("adaptive_advance") or {}
+    return bool(pc.get("v3_enabled", False)
+                or str(pc.get("version") or "").strip().lower() == "v3"
+                or v3.get("enabled", False)
+                or aa.get("v3_enabled", False))
+
+
 def v2_element_budget_status(cfg: Dict[str, Any], elems: int) -> Dict[str, Any]:
     v2 = _predictive_v2_cfg(cfg)
     b = v2.get("element_budget") or {}
@@ -1398,6 +1428,50 @@ def build_predictive_capsules(tips: List[Dict[str, Any]], cfg: Dict[str, Any]) -
     return out
 
 
+def audit_presolve_predictive_coverage(cfg: Dict[str, Any], tips: List[Dict[str, Any]],
+                                         capsules: List[Dict[str, Any]],
+                                         proposed_advance_mm: float) -> Dict[str, Any]:
+    """V3 pre-solve audit: enlarge predicted capsule BEFORE solve if required."""
+    pc = _predictive_cfg(cfg); v3 = _predictive_v3_cfg(cfg)
+    pa = pc.get("presolve_audit") or v3.get("presolve_audit") or {}
+    out: Dict[str, Any] = {"enabled": bool(_predictive_v3_enabled(cfg) and pa.get("enabled", False)),
+                           "policy": "v3_presolve_predicted_extent_plus_margin_audit",
+                           "decisions": [], "enlarged_count": 0}
+    if not out["enabled"] or not tips or not capsules:
+        return out
+    l0 = float(cfg["l0_mm"])
+    margin = float(pa.get("margin_l0_mult", 4.0)) * l0
+    caps_cfg = pc.get("capsule") or {}
+    min_lat = float(caps_cfg.get("min_lateral_half_l0_mult", 2.5)) * l0
+    lat_frac = float(caps_cfg.get("lateral_half_fraction", 0.30))
+    adv = max(0.0, float(proposed_advance_mm))
+    for tip, cap in zip(tips, capsules):
+        if not isinstance(cap, dict) or not cap.get("active", True):
+            continue
+        rate = max(0.0, float(tip.get("growth_rate_mm_per_mm") or 0.0))
+        pred_ext = rate * adv
+        required_ahead = pred_ext + margin
+        prior_ahead = float(cap.get("ahead_length_mm") or 0.0)
+        enlarged = bool(required_ahead > prior_ahead + 1e-12)
+        new_ahead = max(prior_ahead, required_ahead) if enlarged else prior_ahead
+        new_halfw = float(cap.get("lateral_half_width_mm") or 0.0)
+        if enlarged:
+            new_halfw = max(new_halfw, min_lat, lat_frac * new_ahead)
+            cap["ahead_length_mm"] = float(new_ahead)
+            cap["lateral_half_width_mm"] = float(new_halfw)
+            cap["predicted_extension_mm"] = max(float(cap.get("predicted_extension_mm") or 0.0), pred_ext)
+            out["enlarged_count"] += 1
+        out["decisions"].append({
+            "component_id": cap.get("component_id"), "kind": cap.get("kind"),
+            "growth_rate_mm_per_mm": rate, "advance_mm": adv,
+            "predicted_extension_mm": pred_ext, "margin_mm": margin,
+            "required_ahead_mm": required_ahead, "prior_ahead_mm": prior_ahead,
+            "new_ahead_mm": new_ahead, "prior_lateral_half_width_mm": float(cap.get("lateral_half_width_mm") or 0.0),
+            "new_lateral_half_width_mm": new_halfw, "enlarged_before_solve": enlarged,
+        })
+    return out
+
+
 def build_rejected_retry_region(cfg: Dict[str, Any], components: List[Dict[str, Any]],
                                 tip_xy_mm: Optional[List[float]] = None,
                                 prior_components: Optional[List[Dict[str, Any]]] = None) -> Optional[Dict[str, Any]]:
@@ -1459,12 +1533,100 @@ def build_rejected_retry_region(cfg: Dict[str, Any], components: List[Dict[str, 
             "source": ("rejected_new_damage_extent_plus_tip_plus_4l0_separate_regions" if (v2 and prior_components) else "rejected_damage_extent_plus_tip_plus_4l0")}
 
 
+def _adaptive_advance_selection_v3(cfg: Dict[str, Any], pc: Dict[str, Any], ac: Dict[str, Any],
+                                   history_rows: List[Dict[str, Any]], proposed_advance_mm: Optional[float],
+                                   *, l0: float, nominal: float) -> Dict[str, Any]:
+    enabled = bool(pc.get("enabled", False) and ac.get("enabled", False))
+    min_factor = max(1.0, float(ac.get("min_factor", 1.0)))
+    max_factor = max(1.0, float(ac.get("max_factor", 1.25)))
+    restore = max(1.0, float(ac.get("restore_multiplier", 1.25)))
+    need_low = max(1, int(ac.get("low_growth_streak_required", 2)))
+    target = float(ac.get("target_extension_l0_mult", 6.0)) * l0
+    proposed = _clean_float(proposed_advance_mm)
+    if proposed is not None and nominal > 0 and proposed < nominal - 1e-12:
+        factor = proposed / nominal
+        return {
+            "enabled": enabled, "nominal_advance_mm": float(nominal),
+            "advance_mm": float(proposed), "factor": float(factor),
+            "bounds_mm": [nominal / 8.0, max_factor * nominal],
+            "low_growth_streak": 0, "low_growth_streak_required": need_low,
+            "target_extension_mm": float(target), "restore_multiplier": restore,
+            "predicted_extension_at_nominal_mm": None,
+            "predicted_extension_at_selected_advance_mm": None,
+            "policy": "predictive_adaptive_advance_v3_gate_breach_rollback_preserved",
+            "v2_enabled": True, "v3_enabled": True, "normal_min_factor": min_factor,
+            "breach_rollback_may_go_below_normal_min_only_after_gate_breach": True,
+            "allow_subnominal_reduction": False, "rollback_preserved": True,
+            "events": [{"action": "preserve_actual_gate_breach_rollback_advance",
+                        "proposed_advance_mm": proposed, "nominal_advance_mm": nominal}],
+        }
+    obs = _predictive_observations(history_rows)
+    acc = [o for o in obs if o["accepted"]]
+    factor = min_factor; low_streak = 0; events = []
+    prev_tip = None
+    for o in acc:
+        comp = next((c for c in o["components"] if c.get("role") == "primary"), o["components"][0] if o["components"] else None)
+        if comp is None:
+            continue
+        tip = comp["tip_xy_mm"]
+        if prev_tip is not None:
+            ext = math.hypot(tip[0] - prev_tip[0][0], tip[1] - prev_tip[0][1])
+            du = abs(o["u2_mm"] - prev_tip[1])
+            if du > 1e-12:
+                pred_nom = (ext / du) * nominal
+                if pred_nom > target + 1e-12:
+                    events.append({"attempt_id": o["attempt_id"], "action": "keep_nominal_no_subnominal_reduction",
+                                   "extension_mm": ext, "predicted_at_nominal_mm": pred_nom,
+                                   "factor_before": factor, "factor_after": factor})
+                    low_streak = 0
+                else:
+                    low_streak += 1
+                    if low_streak >= need_low:
+                        new_factor = min(max_factor, max(min_factor, factor * restore))
+                        events.append({"attempt_id": o["attempt_id"], "action": "restore_factor_v3",
+                                       "extension_mm": ext, "predicted_at_nominal_mm": pred_nom,
+                                       "factor_before": factor, "factor_after": new_factor})
+                        factor = new_factor; low_streak = 0
+                    else:
+                        events.append({"attempt_id": o["attempt_id"], "action": "low_growth_streak",
+                                       "extension_mm": ext, "low_growth_streak": low_streak})
+        prev_tip = (tip, o["u2_mm"])
+    factor = max(min_factor, min(max_factor, factor))
+    tips = predict_tip_extensions(obs, nominal, cfg) if obs else []
+    rate = max((float(t["growth_rate_mm_per_mm"]) for t in tips), default=0.0)
+    pred_nom = rate * nominal
+    small_frac = float(ac.get("small_extension_fraction", 0.5))
+    if enabled and pred_nom < target * small_frac and factor < max_factor:
+        new_factor = min(max_factor, max(min_factor, factor * restore))
+        events.append({"action": "increase_for_small_predicted_extension",
+                       "predicted_at_nominal_mm": pred_nom, "small_threshold_mm": target * small_frac,
+                       "factor_before": factor, "factor_after": new_factor})
+        factor = new_factor
+    advance = nominal * factor if nominal > 0 else max(0.0, float(proposed or 0.0))
+    return {
+        "enabled": enabled, "nominal_advance_mm": float(nominal),
+        "advance_mm": float(advance), "factor": float(factor) if nominal > 0 else 1.0,
+        "bounds_mm": [min_factor * nominal, max_factor * nominal],
+        "low_growth_streak": int(low_streak), "low_growth_streak_required": need_low,
+        "target_extension_mm": float(target), "restore_multiplier": restore,
+        "predicted_extension_at_nominal_mm": float(pred_nom),
+        "predicted_extension_at_selected_advance_mm": float(rate * advance),
+        "policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+        "v2_enabled": True, "v3_enabled": True, "normal_min_factor": float(min_factor),
+        "breach_rollback_may_go_below_normal_min_only_after_gate_breach": True,
+        "allow_subnominal_reduction": False, "rollback_preserved": False,
+        "events": events,
+    }
+
+
 def adaptive_advance_selection(cfg: Dict[str, Any], history_rows: List[Dict[str, Any]],
                                proposed_advance_mm: Optional[float] = None) -> Dict[str, Any]:
     pc = _predictive_cfg(cfg); ac = pc.get("adaptive_advance") or (cfg.get("cycle") or {}).get("adaptive_advance") or {}
     l0 = float(cfg["l0_mm"]); nominal = _clean_float(ac.get("nominal_advance_mm"))
     if nominal is None:
         nominal = _clean_float((cfg.get("cycle") or {}).get("u2_advance_mm")) or 0.0
+    if _predictive_v3_enabled(cfg):
+        return _adaptive_advance_selection_v3(cfg, pc, ac, history_rows, proposed_advance_mm, l0=l0, nominal=nominal)
     enabled = bool(pc.get("enabled", False) and ac.get("enabled", False))
     v2 = _predictive_v2_enabled(cfg)
     min_factor = max(1e-9, float(ac.get("min_factor", 0.5 if v2 else 0.25)))
@@ -1560,6 +1722,7 @@ def build_predictive_context(cfg: Dict[str, Any], history_rows: List[Dict[str, A
     for t in tips:
         t["active"] = True
     capsules = build_predictive_capsules(tips, cfg)
+    presolve_audit = audit_presolve_predictive_coverage(cfg, tips, capsules, proposed_advance_mm)
     retry_region = None
     last_row = next((r for r in reversed(history_rows or []) if isinstance(r, dict) and r.get("kind") == "CYCLE_ATTEMPT"), None)
     retry_expired = True
@@ -1607,6 +1770,7 @@ def build_predictive_context(cfg: Dict[str, Any], history_rows: List[Dict[str, A
         "expired_capsules_ids": expired_capsules,
         "expired_capsules_count": len(expired_capsules),
         "adaptive_advance": adaptive,
+        "presolve_coverage_audit": presolve_audit,
         "predicted_extension_mm": float(next((t["predicted_extension_mm"] for t in tips if t.get("role") == "primary"), 0.0)),
         "direction_uncertain": bool(next((t["direction_uncertain"] for t in tips if t.get("role") == "primary"), True)),
     }
@@ -1719,6 +1883,44 @@ def adaptive_load_advance_mm(cfg: Dict[str, Any], base_advance_mm: float, *,
             "hotspot_growth_nodes": int(hot_growth), "trigger_rule": {
                 "tip_growth_l0_mult": float(aa.get("rapid_tip_growth_l0_mult", 4.0)),
                 "hotspot_growth_nodes": int(aa.get("rapid_hotspot_growth_nodes", 100))}}
+
+
+def evaluate_early_abort_monitor(cfg: Dict[str, Any], observations: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """V3 pure early-abort evaluator for streaming solver increment observations.
+
+    Aborts immediately when live damage d>=threshold grows outside the refined
+    region, when coarse elements remain ahead of the tip, or when incident
+    coarse elements are reported; remedy is local patch before re-solve.
+    """
+    pc = _predictive_cfg(cfg); v3 = _predictive_v3_cfg(cfg)
+    ea = pc.get("early_abort") or v3.get("early_abort") or {}
+    out: Dict[str, Any] = {"enabled": bool(_predictive_v3_enabled(cfg) and ea.get("enabled", False)),
+                           "abort": False, "reasons": [], "remedy": None, "observation": None}
+    if not out["enabled"]:
+        return out
+    thr = float(ea.get("damage_threshold", 0.30))
+    for i, o in enumerate(observations or []):
+        if not isinstance(o, dict):
+            continue
+        reasons: List[str] = []
+        n_out = int(o.get("damage_outside_refined_new_nodes") or o.get("damage_outside_refined_nodes") or 0)
+        maxd = o.get("damage_outside_refined_new_max_d", o.get("damage_outside_refined_max_d"))
+        maxd = _clean_float(maxd)
+        if n_out > 0 and (maxd is None or maxd >= thr - 1e-12):
+            reasons.append(f"EARLY_ABORT_DAMAGE_OUTSIDE_REFINED_{n_out}_NODES_MAXD_{(maxd if maxd is not None else -1):.4f}")
+        n_ahead = int(o.get("tip_ahead_4l0_coarse_elems") or 0)
+        if n_ahead > 0:
+            reasons.append(f"EARLY_ABORT_COARSE_ELEMENT_AHEAD_4L0_{n_ahead}")
+        n_inc = int(o.get("coarse_h_incident_elems") or 0)
+        if n_inc > 0:
+            reasons.append(f"EARLY_ABORT_COARSE_H_INCIDENT_{n_inc}")
+        if reasons:
+            out.update({"abort": True, "reasons": reasons,
+                        "remedy": "local_patch_then_enlarge_before_resolve",
+                        "observation": dict(o), "observation_index": i,
+                        "increment": o.get("increment")})
+            return out
+    return out
 
 
 def evaluate_coverage_guard(cfg: Dict[str, Any], metrics: Dict[str, Any]) -> Dict[str, Any]:

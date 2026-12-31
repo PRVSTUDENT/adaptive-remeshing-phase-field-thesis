@@ -3161,6 +3161,24 @@ class AbaqusBackend:
         return cand
 
     # -- solver/extraction subprocesses
+    def _early_abort_feed_check(self, adir: Path, cfg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        if not core._predictive_v3_enabled(cfg):
+            return None
+        pc = core._predictive_cfg(cfg); v3 = core._predictive_v3_cfg(cfg)
+        ea = pc.get("early_abort") or v3.get("early_abort") or {}
+        if not bool(ea.get("enabled", False)):
+            return None
+        feed = Path(adir) / str(ea.get("feed_filename", "early_abort_live_metrics.json"))
+        if not feed.is_file():
+            return None
+        try:
+            data = json.loads(feed.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+        obs = data.get("observations") if isinstance(data, dict) else data
+        ev = core.evaluate_early_abort_monitor(cfg, obs or [])
+        return ev if ev.get("abort") else None
+
     def _default_run_abaqus(self, adir: Path, job: str, deck_name: str, uel_name: str,
                             cfg: Dict[str, Any], timeout: float) -> Dict[str, Any]:
         exe = str(cfg["solver"].get("abaqus_executable", "abaqus"))
@@ -3173,7 +3191,13 @@ class AbaqusBackend:
         log_path = adir / f"{job}_stdout.log"
         t0 = time.monotonic()
         timed_out = False
+        early_aborted = None
         rc: Optional[int] = None
+        pc = core._predictive_cfg(cfg); v3 = core._predictive_v3_cfg(cfg)
+        ea_cfg = pc.get("early_abort") or v3.get("early_abort") or {}
+        ea_active = bool(core._predictive_v3_enabled(cfg) and ea_cfg.get("enabled", False))
+        poll_sec = max(1.0, float(ea_cfg.get("poll_interval_sec", 30.0)))
+        deadline = (t0 + float(timeout)) if (timeout and float(timeout) > 0) else None
         with log_path.open("w", encoding="utf-8", errors="replace") as lf:
             try:
                 if os.name == "posix":
@@ -3181,10 +3205,8 @@ class AbaqusBackend:
                                             start_new_session=True)
                 else:
                     proc = subprocess.Popen(cmd, cwd=str(adir), stdout=lf, stderr=subprocess.STDOUT)
-                try:
-                    rc = proc.wait(timeout=float(timeout) if timeout and timeout > 0 else None)
-                except subprocess.TimeoutExpired:
-                    timed_out = True
+
+                def _terminate_proc() -> None:
                     try:
                         if os.name == "posix":
                             os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
@@ -3195,13 +3217,46 @@ class AbaqusBackend:
                             proc.kill()
                         except Exception:
                             pass
-                    proc.wait()
-                    rc = -9
+                    try:
+                        proc.wait(timeout=30.0)
+                    except Exception:
+                        pass
+
+                if not ea_active and deadline is None:
+                    rc = proc.wait()
+                else:
+                    while True:
+                        remaining = (deadline - time.monotonic()) if deadline is not None else None
+                        if remaining is not None and remaining <= 0.0:
+                            timed_out = True
+                            _terminate_proc()
+                            rc = -9
+                            break
+                        wait_for = poll_sec if ea_active else remaining
+                        if remaining is not None and wait_for is not None:
+                            wait_for = min(wait_for, max(0.05, remaining))
+                        try:
+                            rc = proc.wait(timeout=wait_for)
+                            break
+                        except subprocess.TimeoutExpired:
+                            if ea_active:
+                                ev = self._early_abort_feed_check(adir, cfg)
+                                if ev:
+                                    early_aborted = ev
+                                    _terminate_proc()
+                                    rc = -9
+                                    break
+                            if deadline is not None and time.monotonic() >= deadline - 1e-9:
+                                timed_out = True
+                                _terminate_proc()
+                                rc = -9
+                                break
             except FileNotFoundError:
                 lf.write(f"ABAQUS_EXECUTABLE_NOT_FOUND: {exe}\n")
                 rc = 127
         return {"returncode": int(rc if rc is not None else -1), "wall_sec": time.monotonic() - t0,
-                "timed_out": timed_out, "cmd": cmd}
+                "timed_out": timed_out, "cmd": cmd,
+                "early_aborted": early_aborted}
 
     def _default_extract_odb(self, adir: Path, job: str, cfg: Dict[str, Any]) -> Path:
         exe = str(cfg["solver"].get("abaqus_executable", "abaqus"))
@@ -3845,6 +3900,56 @@ class AbaqusBackend:
         sta_ok = self._sta_completed(adir, job)
         sta_stats = parse_sta_msg_cost_stats(adir, job)
         attempt_dir_rel = prep["attempt_dir_rel"]
+
+        if solver.get("early_aborted"):
+            ev = solver.get("early_aborted") or {}
+            obs = ev.get("observation") or {}
+            wall_ea = float(solver.get("wall_sec", 0.0))
+            donor = prep.get("effective_donor_state") or {}
+            ea_cfg_ea = core._predictive_cfg(cfg).get("early_abort") or core._predictive_v3_cfg(cfg).get("early_abort") or {}
+            ea_thr = float(ea_cfg_ea.get("damage_threshold", 0.30))
+            n_out = int(obs.get("damage_outside_refined_new_nodes") or obs.get("damage_outside_refined_nodes") or 0)
+            maxd = obs.get("damage_outside_refined_new_max_d", obs.get("damage_outside_refined_max_d"))
+            if n_out <= 0:
+                n_out = 1
+                maxd = float(maxd) if maxd is not None else ea_thr
+            n_coarse_ea = int(obs.get("n_coarse_elems") or (1 if obs.get("coarse_h_incident_elems") else 0))
+            cov_ea = {
+                "enabled": True, "early_abort": True,
+                "early_abort_reasons": list(ev.get("reasons") or []),
+                "damage_outside_refined_new_nodes": n_out,
+                "damage_outside_refined_new_max_d": float(maxd),
+                "tip_ahead_4l0_coarse_elems": int(obs.get("tip_ahead_4l0_coarse_elems") or 0),
+                "tip_ahead_4l0_coarse_max_h_mm": float(obs.get("tip_ahead_4l0_coarse_max_h_mm") or 0.0),
+                "n_coarse_elems": n_coarse_ea,
+                "tip_to_coarse_refined_boundary_mm": float(obs.get("tip_to_coarse_refined_boundary_mm") or 0.0),
+            }
+            d_u2 = donor.get("u2_mm")
+            d_rf2 = donor.get("rf2_kN")
+            metrics_ea = {
+                "solver_status": "SOLVED", "exit_status": 0,
+                "sta_completed_successfully": True, "early_abort": True,
+                "early_abort_reasons": list(ev.get("reasons") or []),
+                "early_abort_remedy": ev.get("remedy"),
+                "label": job, "pbs_walltime": _hms_string(wall_ea),
+                "missing_outputs": False, "elems": recv_elems if recv_elems > 0 else None,
+                "u2_start_mm": d_u2, "u2_end_mm": d_u2,
+                "target_u2_mm": float(prep["u2_target_mm"]),
+                "rf2_hold_end_jump_pct": 0.0, "rf2_hold_end_kN": d_rf2,
+                "rf2_end_kN": d_rf2,
+                "d_healing_count": 0, "h_healing_count": 0,
+                "holes_detected": int(cfg["geometry"].get("expected_holes", 0)),
+                "holes_untouched": True, "coverage_guard": cov_ea,
+                "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": 0.0,
+                "total_increments": sta_stats.get("total_increments"),
+                "total_iterations": sta_stats.get("total_iterations"),
+                "total_cutbacks": sta_stats.get("total_cutbacks"),
+            }
+            return {"attempt_id": attempt_id, "solver_status": "SOLVED",
+                    "metrics": metrics_ea, "state": None, "solver_wall_sec": wall_ea,
+                    "early_aborted": True,
+                    "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": 0.0,
+                    "attempt_dir_rel": attempt_dir_rel}
 
         def _fail(reason: str, failure_phase: str) -> Dict[str, Any]:
             post_wall = round(time.monotonic() - t_post0, 6)

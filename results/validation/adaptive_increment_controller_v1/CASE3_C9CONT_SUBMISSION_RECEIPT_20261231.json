@@ -1,0 +1,162 @@
+{
+  "schema": "CASE3_C9CONT_SUBMISSION_RECEIPT_20261231_V1",
+  "date": "2026-12-31",
+  "action": "Diagnosed documented-snap false-negative; phase-aware net-falling generic fix + regression tests; submitted exactly one continuation per Case3 from verified accepted cycle9 checkpoint (reduced first, then LPC), preserving prior lineage/cost in same run_dir.",
+  "diagnosis": {
+    "1432524": {
+      "donor_rf2_kN": 1.5713961,
+      "hold_end_rf2_kN": 1.3240713,
+      "end_rf2_by_h": [
+        1.4553254,
+        1.3900145,
+        1.3571288,
+        1.3406208
+      ],
+      "hold_jump_pct_exact": -15.7391761377,
+      "hold_jump_history_rounded": -15.7392,
+      "transfer_inc1_jump_pct": -3.0799,
+      "e_el_hold_jump_pct": -13.7431823544,
+      "e_fr_hold_jump_pct": 2.5579520489,
+      "healing_d_h": [
+        0,
+        0
+      ],
+      "coverage_passed": true,
+      "enlarge_level": 0,
+      "prior_matches_by_h": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "h0_reasons": [
+        "RF2_NOT_FALLING",
+        "HOLD_JUMP_NOT_INVARIANT_ACROSS_HALVINGS"
+      ],
+      "h1_h3_failed_only": "RF2_NOT_FALLING"
+    },
+    "1432180": {
+      "donor_rf2_kN": 1.5060401,
+      "hold_end_rf2_kN": 1.3530507,
+      "end_rf2_by_h": [
+        1.4836385,
+        1.4186799,
+        1.3859662,
+        1.3695343
+      ],
+      "hold_jump_pct_exact": -10.1583882129,
+      "hold_jump_history_rounded": -10.1584,
+      "transfer_inc1_jump_pct": -3.6657,
+      "e_el_hold_jump_pct": -7.7040224073,
+      "e_fr_hold_jump_pct": 1.2083526674,
+      "healing_d_h": [
+        0,
+        0
+      ],
+      "coverage_passed": true,
+      "enlarge_level": 0,
+      "prior_matches_by_h": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "h0_reasons": [
+        "RF2_NOT_FALLING",
+        "HOLD_JUMP_NOT_INVARIANT_ACROSS_HALVINGS"
+      ],
+      "h1_h3_failed_only": "RF2_NOT_FALLING"
+    }
+  },
+  "fix": {
+    "allow_step2_recovery_above_hold": true,
+    "phase_aware_net_falling": "hold_end < donor and end < donor and hold_jump < 0 (downward Step-1 discontinuity); Step-2 elastic recovery above hold is allowed while remaining below donor. Legacy strict monotonic behavior can be restored with allow_step2_recovery_above_hold=false.",
+    "unchanged": "5% hold gate for non-identical jumps, hold-only breach requirement, healing d/h=0 (step1+step2), coverage guard passed, invariant hold jump across prior halving within 0.0005 pct tolerance at same enlarge level, no first-attempt snap (h0 still needs prior match), documented disclosure."
+  },
+  "tests": {
+    "file": "tests/test_documented_snap_case3_stop_chains_v1.py",
+    "result": "12/12 documented-snap tests pass (both saved stop chains; strict-old rejection reproduction; non-identical jump reject; healing/coverage/nonhold reject; 5% gate fail-closed)"
+  },
+  "jobs": [
+    {
+      "job_id": "1432613.mmaster02",
+      "contract_id": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_REDUCED_FRESH_R1_C9CONT_C1",
+      "case": "case3_reduced",
+      "source_stopped_job": "1432524",
+      "accepted_cycle": 9,
+      "accepted_attempt": "cycle09_att02_h0",
+      "accepted_u2_mm": 0.12100387,
+      "accepted_rf2_kN": 1.5713961,
+      "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_r1_c9cont_c1.json",
+      "config_sha256": "16B20EAC88EB4B292D93BD2FD2B5D32BB1F9387BA79B751F91FB6E1F473B317A",
+      "manifest_sha256": "82AB75C16AAE68FE80B0377A4834868CA058DCA204D8B9F149CB575EEF7C768F",
+      "pbs_sha256": "383ACFBE8AA79E99AB5251A8E8662FFE5588D82504DD38A637404CE1BEB46A92",
+      "bundle_sha256": "7666CECFABB0650298ADBA40CD6ABD4B9379899DED0FD365B975D112B92895B3",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_r1_lq64_entryq",
+      "explicit_resume_from_accepted_cycle": 9,
+      "allow_config_change_on_resume": true,
+      "restart_last_accepted_on_resume": false,
+      "verifyonly": {
+        "passed": true,
+        "datachecks": "PASS_BOTH",
+        "active_jobs": 1
+      },
+      "live_startup": {
+        "pbs": "R longq",
+        "host": "mnode003",
+        "session": "1107569",
+        "resume_epoch": 1,
+        "current": "cycle10_att01_h0_r1",
+        "accepted_cycles": 9,
+        "history_prefix_preserved": true,
+        "pre_resume_backups_verified": "pre_resume_backups/cycle09_20261231T114137Z"
+      },
+      "submitted": true
+    },
+    {
+      "job_id": "1432614.mmaster02",
+      "contract_id": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_LPC_C4_R6_C9CONT_C1",
+      "case": "case3_lpc",
+      "source_stopped_job": "1432180",
+      "accepted_cycle": 9,
+      "accepted_attempt": "cycle09_att02_h0_r4",
+      "accepted_u2_mm": 0.12412887,
+      "accepted_rf2_kN": 1.5060401,
+      "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_lpc_c4_c9cont_c1.json",
+      "config_sha256": "EF3F0CC5CB5962DD6EC256AE822ECB0621A0C5A24E9A3028A2B3809AACA452E6",
+      "manifest_sha256": "72A4F8D547B8070C7E57A8CA9B8664429AA416AD2E4CAE7140B69A6D06397862",
+      "pbs_sha256": "2E61432FBEA518F9BEAE54719B9B7A73D64FB316965B36DF44080F047C10C5B4",
+      "bundle_sha256": "2C3268BA92255401D6B94AEE87B8F2478A79190AA6B7B944D43CC7799B0240B6",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_fresh_r1_lq64_entryq",
+      "explicit_resume_from_accepted_cycle": 9,
+      "allow_config_change_on_resume": true,
+      "restart_last_accepted_on_resume": false,
+      "verifyonly": {
+        "passed": true,
+        "datachecks": "PASS_BOTH",
+        "active_jobs": 1
+      },
+      "live_startup": {
+        "pbs": "R longq",
+        "host": "mnode005",
+        "session": "863188",
+        "resume_epoch": 5,
+        "current": "cycle10_att01_h0_r5",
+        "accepted_cycles": 9,
+        "history_prefix_preserved": true,
+        "pre_resume_backups_verified": "pre_resume_backups/cycle09_20261231T114152Z"
+      },
+      "submitted": true
+    }
+  ],
+  "cost_lineage": "Same run_dir per case; explicit resume backs up checkpoint/history/cost/summary/config/log to pre_resume_backups/cycle09_* and preserves history/cost prefix through accepted c9.",
+  "no_duplicates": true,
+  "model_used": {
+    "free_models": [
+      "stealth/crux-alpha:free (documented-snap diagnosis)",
+      "stealth/glyph-cluster:free (continuation pipeline + live verification)",
+      "reflection/beam-contributor:free (V3 inputs)"
+    ],
+    "coordinator": "DeepSeek coordinator: code fix/tests/config/build/registration/VerifyOnly/submission/receipts"
+  }
+}

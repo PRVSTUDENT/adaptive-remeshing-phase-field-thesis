@@ -45,11 +45,22 @@ class TestDocumentedSnapAccept(unittest.TestCase):
             coverage_guard_passed=True,coverage_guard_enabled=True)
         self.assertFalse(out["eligible"]); self.assertIn("HEALING_NONZERO",out["reasons"])
     def test_rf_not_falling_rejected(self):
-        m=dict(self.metrics,rf2_end_kN=0.406)
+        m=dict(self.metrics,rf2_end_kN=0.45)
         out=drv.evaluate_documented_snap_accept(self.cfg,m,self.donor,self.peak,self.reasons,
             history=self.hist,cycle=25,halving_level=1,coverage_enlarge_level=2,
             coverage_guard_passed=True,coverage_guard_enabled=True)
         self.assertFalse(out["eligible"]); self.assertIn("RF2_NOT_FALLING",out["reasons"])
+    def test_step2_recovery_above_hold_net_falling_accepted(self):
+        m=dict(self.metrics,rf2_end_kN=0.41)
+        out=drv.evaluate_documented_snap_accept(self.cfg,m,self.donor,self.peak,self.reasons,
+            history=self.hist,cycle=25,halving_level=1,coverage_enlarge_level=2,
+            coverage_guard_passed=True,coverage_guard_enabled=True)
+        self.assertTrue(out["eligible"],out["reasons"])
+        c=out["criteria"]
+        self.assertTrue(c["rf2_falling"])
+        self.assertTrue(c["rf2_hold_below_donor"])
+        self.assertTrue(c["rf2_end_below_donor"])
+        self.assertTrue(c["rf2_step2_recovery_above_hold_observed"])
     def test_coverage_failed_rejected(self):
         out=self.call(coverage_guard_passed=False); self.assertFalse(out["eligible"])
         self.assertIn("COVERAGE_GUARD_NOT_PASSED",out["reasons"])

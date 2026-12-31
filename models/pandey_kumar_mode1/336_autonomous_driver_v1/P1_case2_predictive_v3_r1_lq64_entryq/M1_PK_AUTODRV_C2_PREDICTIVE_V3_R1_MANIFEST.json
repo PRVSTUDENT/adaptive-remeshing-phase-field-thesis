@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_PK_AUTODRV_C2_PREDICTIVE_V3_R1",
+  "campaign_id": "AUTODRV_V1_CASE2_D030_PREDICTIVE_V3_R1",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v3_r1.json",
+  "config_u2_advance_mm": 0.0006,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v3_r1_lq64_entryq/M1_PK_AUTODRV_C2_PREDICTIVE_V3_R1_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "a419d81624642ac4ddc6fb16b567c03d5c87618d374820295fd168b13d0b07cd",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v3_r1.json": "35ee824e4572a91430e89e5e3e785efb531ec749fc428a51200434d40eb0507f",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "7f2af386c54dc54a8c4ddd143b71675ce7273922f35539954e40274459367b1d"
+  },
+  "files": {
+    "AUTODRV_C2_PREDICTIVE_V3_R1_BUNDLE.tar.gz": "f272df4e84139e9071dd4ad54068542ae34c8232ff4911c4c605b2ee0f109233",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_PREDICTIVE_V3_R1.pbs": "de91c4e6785c46506cbfcec688d19f90edfdf8e104414f74c37084f68cd74b28"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_PREDICTIVE_V3_R1",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v3_r1_lq64_entryq/submit_PK_AUTODRV_C2_PREDICTIVE_V3_R1.pbs\"",
+      "command_sha256": "cd02dec3872c06b52dab47720196221361c93e59511c29ea6b6bcda030893c86",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_PREDICTIVE_V3_R1",
+      "input": "AUTODRV_C2_PREDICTIVE_V3_R1_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_PREDICTIVE_V3_R1.pbs",
+      "purpose": "Autonomous Method C case2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_PREDICTIVE_V3_R1",
+  "purpose": "Controlled fresh Case2 Predictive V3 validation: retain V2 fresh Step0 rebuild/expiry/hole downgrade/1.5l0 wake/strict d0.30 incident/budget14000; no proactive subnominal adaptive advance (nominal0.0006..1.25x; halving only actual gate-breach rollback max3); presolve predicted previous-rate*advance+4l0 audit enlarges before solve; early-abort sidecar feed hook; 40-inc/2e-5 Step2 offline peak safe; all accuracy gates unchanged; Step0 byte-identical 2A311483...349D1 6371 elems; exact report 2.52h artifact not locally present disclosed; no Case1/3/4 V3.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v3_r1_lq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_PREDICTIVE_V3_R1",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

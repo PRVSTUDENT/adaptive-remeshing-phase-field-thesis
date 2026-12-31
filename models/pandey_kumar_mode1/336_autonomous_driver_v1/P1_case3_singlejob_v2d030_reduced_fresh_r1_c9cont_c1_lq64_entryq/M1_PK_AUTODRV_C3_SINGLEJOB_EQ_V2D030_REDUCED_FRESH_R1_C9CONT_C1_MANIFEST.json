@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE3"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_C9CONT_C1",
+  "campaign_id": "AUTODRV_V1_CASE3_V2D030_REDUCED_FRESH_R1_C9CONT_C1",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_r1_c9cont_c1.json",
+  "config_u2_advance_mm": 0.0125,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case3_singlejob_v2d030_reduced_fresh_r1_c9cont_c1_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_C9CONT_C1_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "edd832c008ce8edfc11b7f52069548e95bcde9b5309df2f31bae836ecef88a71",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_r1_c9cont_c1.json": "16b20eac88eb4b292d93bd2fd2b5d32bb1f9387ba79b751f91fb6e1f473b317a",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "29eaa528d1a1dd049551ad763ddb772080506f321fc9a48715c46eddf6684624"
+  },
+  "files": {
+    "AUTODRV_C3_REDUCED_FRESH_R1_C9CONT_C1_BUNDLE.tar.gz": "7666cecfabb0650298adba40cd6abd4b9379899ded0fd365b975d112b92895b3",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_C9CONT_C1.pbs": "383acfbe8aa79e99ab5251a8e8662ffe5588d82504dd38a637404ce1beb46a92"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_REDUCED_FRESH_R1_C9CONT_C1",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_r1_lq64_entryq/submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_C9CONT_C1.pbs\"",
+      "command_sha256": "c05c2a2ffa7a79bc94f01ee49a7bf81645bed473e63d5ded7c52fc26613540ec",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_C9CONT_C1",
+      "input": "AUTODRV_C3_REDUCED_FRESH_R1_C9CONT_C1_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_C9CONT_C1.pbs",
+      "purpose": "Autonomous Method C case3 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE3_SINGLEJOB_RUN_V2D030_REDUCED_FRESH_R1_C9CONT_C1",
+  "purpose": "Priority-1 Case3 REDUCED continuation from verified accepted cycle9 (cycle09_att02_h0) after terminal unsevered documented-snap false-negative diagnosis; generic phase-aware net-falling documented snap (5% non-identical gate unchanged; healing/coverage/invariant rules unchanged); explicit resume_from_accepted_cycle=9; same run_dir preserves prior lineage/cost prefix and backups; submit after VerifyOnly PASS_BOTH.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_r1_lq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_C9CONT_C1",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

@@ -1,0 +1,191 @@
+{
+  "schema": "C2_PREDICTIVE_V3_R1_SUBMISSION_RECEIPT_20261231_V1",
+  "date": "2026-12-31",
+  "job_id": "1432622.mmaster02",
+  "job_name": "PK_AUTODRV_C2_PREDICTIVE_V3_R1",
+  "contract_id": "AUTODRV_V1_CASE2_PREDICTIVE_V3_R1",
+  "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v3_r1_lq64_entryq",
+  "submitted": true,
+  "submission_order": "immediately after immediate harvest of exited V2 job 1432575; exactly one fresh V3 Case2 into freed slot",
+  "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v3_r1.json",
+  "config_sha256": "35EE824E4572A91430E89E5E3E785EFB531EC749FC428A51200434D40EB0507F",
+  "manifest_sha256": "8861F84446AABA3B850CD98D271860059351E764B4622B2B23E5D1FCDFE70192",
+  "pbs_sha256": "DE91C4E6785C46506CBFCEC688D19F90EDFDF8E104414F74C37084F68CD74B28",
+  "bundle_sha256": "F272DF4E84139E9071DD4AD54068542AE34C8232FF4911C4C605B2EE0F109233",
+  "verifyonly": {
+    "passed": true,
+    "datachecks": "PASS_BOTH",
+    "active_jobs": 2
+  },
+  "preflight_job_startup": "submitted 1432622.mmaster02; verified R and active coarse_donor solving",
+  "v3_design": {
+    "base": "report Case2 intended 2.52h/-0.5% peak; exact local artifact NOT found and disclosed; derived from Case2 reduced/V2 lineage retaining V2 keep-feature subset (rebuild target each cycle, old-capsule expiry/downgrade, hole-annulus downgrade, narrow1.5l0 wake, strict d>=0.30 incident audit, 14000-element target/16000 review)",
+    "removed": "proactive subnominal adaptive reduction below nominal; advance nominal0.0006 or up to1.25x when predicted extension small; halving only actual gate-breach rollback max3",
+    "presolve_audit": "audit previous extension rate x advance +4l0 margin before solve; enlarge active capsule before solve",
+    "early_abort": "backend polls early_abort_live_metrics.json sidecar during Abaqus wait; pure evaluator aborts on live d>=0.30 outside refined/coarse ahead/coarse incident and converts to local-patch coverage retry; external live ODB-to-feed producer not automatically populated (disclosed)",
+    "solver_increments": "Step2 num_increments 40, max increment 2e-5; offline every-2nd increment replay peak 0.56281103 vs fine 0.56281775 kN (-0.0012% rel)",
+    "gates_unchanged": true
+  },
+  "v2_harvest_1432575": {
+    "status": "COMPLETED_SEVERANCE",
+    "pbs": "F longq walltime04:26:39",
+    "accepted_cycles": 9,
+    "rejected_attempts": 4,
+    "complete_solver_peak_kN": 0.56245789,
+    "complete_peak_error_pct": 3.2570444384,
+    "all_attempts_peak_kN": 0.56281775,
+    "retained_endpoint_peak_kN": 0.52066708,
+    "terminal_rf2_kN": 0.00035111148,
+    "terminal_pct_complete_peak": 0.0624,
+    "terminal_pct_retained_peak": 0.0674,
+    "healing": [
+      0,
+      0
+    ],
+    "right_edge_exit": true,
+    "central_hole_rim_touched": true,
+    "max_prepared_elems": 13240,
+    "final_elems": 12982,
+    "rejected_share_pct_solver": 38.6872,
+    "total_driver_wall_sec": 16681.815692,
+    "total_driver_wall_h": 4.6338,
+    "total_solver_sec_incl_rejected": 15070.773,
+    "criteria_failures": [
+      "accepted_cycles 9 >6 target",
+      "rejected attempts 4 >1 target",
+      "rejected share 38.69% >15%",
+      "total cost 16681.815s >2.52h/9072s target (and >12600s; <18404.01 old baseline)"
+    ]
+  },
+  "offline_validation": {
+    "report": "results/validation/adaptive_increment_controller_v1/C2_PREDICTIVE_V3_OFFLINE_20261231/PREDICTIVE_V3_OFFLINE_REPLAY_20261231.json",
+    "report_sha256": "C22FC3B2BB71C8AD04F35B9207F67DB008890E8BC40E4D3C4E15545728C33408",
+    "datasets": [
+      {
+        "key": "report_case2_lineage_proxy_1432181",
+        "actual_accepted": 8,
+        "predicted_cycles": 6,
+        "advance_seq_mm": [
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999
+        ],
+        "presolve_enlargements": 0,
+        "estimated_residual_rejected_cost_sec": 5813.654666666666
+      },
+      {
+        "key": "reduced_case2_1432481",
+        "actual_accepted": 6,
+        "predicted_cycles": 6,
+        "advance_seq_mm": [
+          0.0007499999999999999,
+          0.0006,
+          0.0006,
+          0.0006,
+          0.0007499999999999999,
+          0.0007499999999999999
+        ],
+        "presolve_enlargements": 3,
+        "estimated_residual_rejected_cost_sec": 0.0
+      },
+      {
+        "key": "predictive_v1_1432534",
+        "actual_accepted": 9,
+        "predicted_cycles": 6,
+        "advance_seq_mm": [
+          0.0007499999999999999,
+          0.0006,
+          0.0006,
+          0.0006,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999
+        ],
+        "presolve_enlargements": 7,
+        "estimated_residual_rejected_cost_sec": 2122.623
+      },
+      {
+        "key": "predictive_v2_1432575",
+        "actual_accepted": 9,
+        "predicted_cycles": 6,
+        "advance_seq_mm": [
+          0.0007499999999999999,
+          0.0006,
+          0.0006,
+          0.0006,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999
+        ],
+        "presolve_enlargements": 6,
+        "estimated_residual_rejected_cost_sec": 0.0
+      }
+    ],
+    "tests": {
+      "unit_file": "tests/test_predictive_v3_20261231.py",
+      "result": "9 V3 tests passed; 35/35 combined predictive+snap regression passed"
+    },
+    "step0": {
+      "old_sha256": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+      "new_sha256": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+      "expected": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+      "identical": true,
+      "matches_expected": true,
+      "audits": {
+        "v2": {
+          "nphys": 6371,
+          "base_nphys": 2906,
+          "disc_elems": 1489,
+          "annulus_elems": 441
+        },
+        "v3": {
+          "nphys": 6371,
+          "base_nphys": 2906,
+          "disc_elems": 1489,
+          "annulus_elems": 441
+        }
+      }
+    }
+  },
+  "model_used": {
+    "free_models": [
+      "stealth/crux-alpha:free",
+      "stealth/glyph-cluster:free",
+      "reflection/beam-contributor:free"
+    ],
+    "coordinator": "DeepSeek coordinator: design/code/tests/config/package/registration/VerifyOnly/submission"
+  },
+  "no_case1_3_4_v3": true,
+  "live_startup": {
+    "pbs": "R longq",
+    "host": "mnode005/1",
+    "session": "867713",
+    "walltime_at_check": "00:01:51",
+    "phase": "coarse_donor",
+    "active_solver_files": {
+      "sta": "step1 inc224/0.448 progressing",
+      "msg_bytes": 301000,
+      "odb_bytes": 414000000
+    },
+    "config_snapshot_verified": {
+      "predictive_refinement.version": "v3",
+      "v3_enabled": true,
+      "early_abort.enabled": true,
+      "presolve_audit.enabled": true,
+      "step2_num_increments": 40,
+      "adaptive.min_factor": 1.0,
+      "adaptive.max_factor": 1.25,
+      "adaptive.allow_subnominal_reduction": false
+    },
+    "remaining_monitoring": "Continue 10-min read-only monitoring of 1432613, 1432614, 1432622; early-abort external live metrics feed not yet observed and no ODB-to-feed producer is automatic (disclosed)."
+  }
+}

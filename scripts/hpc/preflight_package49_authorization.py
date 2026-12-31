@@ -65,6 +65,33 @@ G0_EXP5_WATCHDOG_SHA = 'E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B50
 AUTODRV_ADAPTER = 'mode1-autonomous-driver-v1'
 AUTODRV_CONTRACT_ID = 'AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V5'
 AUTODRV_PROFILES = {
+    'AUTODRV_V1_CASE2_PREDICTIVE_V3_R1': {
+        'job': 'PK_AUTODRV_C2_PREDICTIVE_V3_R1', 'job_kind': 'SOLVE', 'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v3_r1_lq64_entryq',
+        'manifest_filename': 'M1_PK_AUTODRV_C2_PREDICTIVE_V3_R1_MANIFEST.json', 'manifest_sha': '8861F84446AABA3B850CD98D271860059351E764B4622B2B23E5D1FCDFE70192',
+        'pbs': 'submit_PK_AUTODRV_C2_PREDICTIVE_V3_R1.pbs', 'pbs_sha': 'DE91C4E6785C46506CBFCEC688D19F90EDFDF8E104414F74C37084F68CD74B28',
+        'bundle_filename': 'AUTODRV_C2_PREDICTIVE_V3_R1_BUNDLE.tar.gz', 'bundle_sha': 'F272DF4E84139E9071DD4AD54068542AE34C8232FF4911C4C605B2EE0F109233',
+        'config_filename': 'case2_consolidated_v2_d030_predictive_v3_r1.json',
+        'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11', 'command_sha': 'CD02DEC3872C06B52DAB47720196221361C93E59511C29EA6B6BCDA030893C86',
+        'walltime_hours': 168, 'memory_gb': 64, 'queue': 'longq',
+    },
+    'AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_LPC_C4_R6_C9CONT_C1': {
+        'job': 'PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPC_C4_R6_C9CONT_C1', 'job_kind': 'SOLVE', 'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_fresh_r1_lq64_entryq',
+        'manifest_filename': 'M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPC_C4_R6_C9CONT_C1_MANIFEST.json', 'manifest_sha': '72A4F8D547B8070C7E57A8CA9B8664429AA416AD2E4CAE7140B69A6D06397862',
+        'pbs': 'submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPC_C4_R6_C9CONT_C1.pbs', 'pbs_sha': '2E61432FBEA518F9BEAE54719B9B7A73D64FB316965B36DF44080F047C10C5B4',
+        'bundle_filename': 'AUTODRV_C3_LPC_C4_R6_C9CONT_C1_BUNDLE.tar.gz', 'bundle_sha': '2C3268BA92255401D6B94AEE87B8F2478A79190AA6B7B944D43CC7799B0240B6',
+        'config_filename': 'case3_consolidated_v2_d030_lpc_c4_c9cont_c1.json',
+        'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11', 'command_sha': '572FEDD5CE6D5C9BBEEDC7A8C5C91B2AB1420DF8EC0AE324963E6CF984433357',
+        'walltime_hours': 168, 'memory_gb': 64, 'queue': 'longq',
+    },
+    'AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_REDUCED_FRESH_R1_C9CONT_C1': {
+        'job': 'PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_C9CONT_C1', 'job_kind': 'SOLVE', 'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_r1_lq64_entryq',
+        'manifest_filename': 'M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_C9CONT_C1_MANIFEST.json', 'manifest_sha': '82AB75C16AAE68FE80B0377A4834868CA058DCA204D8B9F149CB575EEF7C768F',
+        'pbs': 'submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_C9CONT_C1.pbs', 'pbs_sha': '383ACFBE8AA79E99AB5251A8E8662FFE5588D82504DD38A637404CE1BEB46A92',
+        'bundle_filename': 'AUTODRV_C3_REDUCED_FRESH_R1_C9CONT_C1_BUNDLE.tar.gz', 'bundle_sha': '7666CECFABB0650298ADBA40CD6ABD4B9379899DED0FD365B975D112B92895B3',
+        'config_filename': 'case3_consolidated_v2_d030_reduced_fresh_r1_c9cont_c1.json',
+        'notif_sha': '41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11', 'command_sha': 'C05C2A2FFA7A79BC94F01EE49A7BF81645BED473E63D5DED7C52FC26613540EC',
+        'walltime_hours': 168, 'memory_gb': 64, 'queue': 'longq',
+    },
     'AUTODRV_V1_CASE2_PREDICTIVE_V2_R1': {
         'job': 'PK_AUTODRV_C2_PREDICTIVE_V2_R1', 'job_kind': 'SOLVE', 'run_dir': '/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v2_r1_lq64_entryq',
         'manifest_filename': 'M1_PK_AUTODRV_C2_PREDICTIVE_V2_R1_MANIFEST.json', 'manifest_sha': 'B7B90556321060992A811A9F5D3CFAD158BC4661DB4C3FE06FEF06AE3521DA0E',
@@ -2990,7 +3017,7 @@ def run_shell(body, expected_status=0):
         script.write_text('set -euo pipefail\n' + body)
         result = subprocess.run(['bash', str(script)], stdout=subprocess.PIPE,
                                 stderr=subprocess.PIPE, universal_newlines=True, timeout=75)
-        require(result.returncode == expected_status, 'Notification transport/lifecycle check failed')
+        require(result.returncode == expected_status, 'Notification transport/lifecycle check failed: rc=%s stdout=%s stderr=%s' % (result.returncode, result.stdout, result.stderr))
         return result.stdout.strip()
 
 

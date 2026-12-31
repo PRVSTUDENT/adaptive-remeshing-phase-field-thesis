@@ -1,0 +1,2137 @@
+{
+  "schema": "PREDICTIVE_V3_OFFLINE_REPLAY_20261231_V1",
+  "date": "20261231",
+  "framework": "PREDICTIVE_V3",
+  "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v3_r1.json",
+  "config_sha256": "35EE824E4572A91430E89E5E3E785EFB531EC749FC428A51200434D40EB0507F",
+  "description": "Causal offline V3 replay over available Case2 histories. Uses only history prefix before each accepted cycle; no PBS/remote edits. Exact report-Case2 2.52h/-0.5% local artifact was not found; 1432181 lineage proxy is explicitly labelled.",
+  "step0": {
+    "config_sha256": "35EE824E4572A91430E89E5E3E785EFB531EC749FC428A51200434D40EB0507F",
+    "verify": {
+      "old_sha256": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+      "new_sha256": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+      "expected": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+      "identical": true,
+      "matches_expected": true,
+      "audits": {
+        "v2": {
+          "nphys": 6371,
+          "base_nphys": 2906,
+          "disc_elems": 1489,
+          "annulus_elems": 441
+        },
+        "v3": {
+          "nphys": 6371,
+          "base_nphys": 2906,
+          "disc_elems": 1489,
+          "annulus_elems": 441
+        }
+      }
+    },
+    "identical_to_6371_expected": true
+  },
+  "datasets": [
+    {
+      "key": "report_case2_lineage_proxy_1432181",
+      "label": "Report/reference Case-2 lineage proxy (LPC 1432181; exact 2.52h/-0.5% artifact not found locally)",
+      "history": "c2_lpc_1432181_harvest_20261230/evidence/full_history.json",
+      "exact_report_artifact": false,
+      "actual": {
+        "accepted_cycles": 8,
+        "rejected_attempts": 9,
+        "rejected_statuses": [
+          {
+            "attempt_id": "cycle02_att01_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_4_NODES_MAXD_0.1854",
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_39_ELEMS_MAXH_0.009034MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.010765MM_1.435L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle02_att02_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_3_NODES_MAXD_0.1865",
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_39_ELEMS_MAXH_0.009034MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.010765MM_1.435L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle06_att01_h0_r3",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_46_NODES_MAXD_1.0000",
+              "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS",
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_4_ELEMS_MAXH_0.022124MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle06_att02_h0_r3",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_26_NODES_MAXD_0.9970",
+              "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS",
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_3_ELEMS_MAXH_0.020091MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle06_att03_h0_r3",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_6_NODES_MAXD_0.7677",
+              "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS",
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_3_ELEMS_MAXH_0.022568MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle06_att04_h0_r3",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_71_NODES_MAXD_0.9939",
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_10_ELEMS_MAXH_0.010888MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle07_att01_h0_r7",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_41_NODES_MAXD_1.0000",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle07_att02_h0_r7",
+            "status": "REJECTED_GATE_BREACH",
+            "reasons": [
+              "RF2_HOLD_JUMP_-5.9698PCT_OUTSIDE_PM5PCT"
+            ]
+          },
+          {
+            "attempt_id": "cycle08_att01_h0_r7",
+            "status": "REJECTED_GATE_BREACH",
+            "reasons": [
+              "RF2_HOLD_JUMP_-89.9608PCT_OUTSIDE_PM5PCT"
+            ]
+          }
+        ],
+        "final_u2_mm": 0.00816514,
+        "donor_u2_start_mm": 0.00426514,
+        "final_elems": 31089,
+        "cost": {
+          "accepted_cycle_attempts_count": 6,
+          "accepted_solver_wall_sec": 4695.623,
+          "coarse_donor_count": 1,
+          "coarse_donor_solver_wall_sec": 542.759,
+          "interrupted_attempts_count": 0,
+          "interrupted_solver_wall_sec": 0.0,
+          "rejected_attempts_count": 9,
+          "rejected_gate_breach_count": 2,
+          "rejected_nonconvergence_count": 0,
+          "rejected_postprocess_failed_count": 0,
+          "rejected_solver_wall_sec": 26161.446,
+          "total_driver_wall_min": 586.95,
+          "total_driver_wall_sec": 35216.79712,
+          "total_solver_wall_min_incl_rejected": 523.33,
+          "total_solver_wall_sec_incl_rejected": 31399.828
+        },
+        "rejected_solver_sec": 26161.446,
+        "total_solver_sec_incl_rejected": 31399.828,
+        "total_driver_wall_sec": 35216.79712,
+        "rejected_solver_share_pct": 83.31716339337909
+      },
+      "v3_causal_replay": {
+        "selected_advance_sequence_mm": [
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999
+        ],
+        "predicted_cycles_to_same_final_u2": 6,
+        "predicted_cyele_delta_vs_actual": -2,
+        "presolve_enlargement_count": 0,
+        "estimated_residual_rejected_cost_sec": 5813.654666666666,
+        "estimated_rejected_cost_preempted_sec": 20347.791333333334,
+        "estimated_total_driver_cost_sec_if_coverage_rejects_preempted": 14869.005786666668,
+        "cycles": [
+          {
+            "cycle": 1,
+            "attempt_id": "cycle01_att01_h0",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00486514,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": null,
+            "capsule_kinds": [],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [],
+            "events": [
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 2,
+            "attempt_id": "cycle02_att03_h0",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00546514,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": null,
+            "capsule_kinds": [],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [],
+            "events": [
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 3,
+            "attempt_id": "cycle03_att01_h0_r3",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00606514,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": null,
+            "capsule_kinds": [],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [],
+            "events": [
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 4,
+            "attempt_id": "cycle04_att01_h0_r3",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00666514,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": null,
+            "capsule_kinds": [],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [],
+            "events": [
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 5,
+            "attempt_id": "cycle05_att01_h0_r3",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00726514,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": null,
+            "capsule_kinds": [],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [],
+            "events": [
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 6,
+            "attempt_id": "cycle06_att05_h1_r3",
+            "actual_advance_mm": 0.0003,
+            "actual_u2_mm": 0.00756514,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": null,
+            "capsule_kinds": [],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [],
+            "events": [
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 7,
+            "attempt_id": "cycle07_att03_h1_r7",
+            "actual_advance_mm": 0.0003,
+            "actual_u2_mm": 0.00786514,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": 0.0,
+            "capsule_kinds": [
+              "disc"
+            ],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              }
+            ],
+            "events": [
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 8,
+            "attempt_id": "cycle08_att02_h1_r7",
+            "actual_advance_mm": 0.0003,
+            "actual_u2_mm": 0.00816514,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": 0.0,
+            "capsule_kinds": [
+              "disc"
+            ],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              }
+            ],
+            "events": [
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "reduced_case2_1432481",
+      "label": "Reduced Case 2 1432481 baseline",
+      "history": "c2_reduced_1432481_rfu_overlay_20261230/evidence/full_history.json",
+      "exact_report_artifact": false,
+      "actual": {
+        "accepted_cycles": 6,
+        "rejected_attempts": 5,
+        "rejected_statuses": [
+          {
+            "attempt_id": "cycle02_att01_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_27_ELEMS_MAXH_0.009034MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.010765MM_1.435L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle03_att01_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_1_NODES_MAXD_0.3245"
+            ]
+          },
+          {
+            "attempt_id": "cycle06_att01_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_23_NODES_MAXD_1.0000",
+              "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS",
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_6_ELEMS_MAXH_0.018256MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle06_att02_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_4_NODES_MAXD_0.9280",
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_4_ELEMS_MAXH_0.022969MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle06_att03_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_4_NODES_MAXD_1.0000",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+            ]
+          }
+        ],
+        "final_u2_mm": 0.00786514,
+        "donor_u2_start_mm": 0.00426514,
+        "final_elems": 11575,
+        "cost": {
+          "accepted_cycle_attempts_count": 6,
+          "accepted_preprocessing_sec": 146.813,
+          "accepted_solve_sec": 7614.183,
+          "attempt_rows": 12,
+          "coarse_donor_preprocessing_sec": 21.919,
+          "coarse_donor_solve_sec": 900.107,
+          "interrupted_preprocessing_sec": 0.0,
+          "interrupted_solve_sec": 0.0,
+          "preprocessing_share_pct": 1.63,
+          "rejected_attempts_count": 5,
+          "rejected_preprocessing_sec": 131.041,
+          "rejected_share_pct": 49.16,
+          "rejected_solve_sec": 8349.92,
+          "solve_share_pct": 91.63,
+          "total_cutbacks": 0,
+          "total_cycle_sec": 18404.01,
+          "total_increments": 2645,
+          "total_iterations": 17231,
+          "total_postprocess_sec": 1239.916,
+          "total_preprocessing_sec": 299.772,
+          "total_rejected_cycle_sec": 9046.836,
+          "total_solve_sec": 16864.211
+        },
+        "rejected_solver_sec": 8349.92,
+        "total_solver_sec_incl_rejected": 16864.211,
+        "total_driver_wall_sec": 18404.01,
+        "rejected_solver_share_pct": 49.51266323695784
+      },
+      "v3_causal_replay": {
+        "selected_advance_sequence_mm": [
+          0.0007499999999999999,
+          0.0006,
+          0.0006,
+          0.0006,
+          0.0007499999999999999,
+          0.0007499999999999999
+        ],
+        "predicted_cycles_to_same_final_u2": 6,
+        "predicted_cyele_delta_vs_actual": 0,
+        "presolve_enlargement_count": 3,
+        "estimated_residual_rejected_cost_sec": 0.0,
+        "estimated_rejected_cost_preempted_sec": 8349.92,
+        "estimated_total_driver_cost_sec_if_coverage_rejects_preempted": 10054.089999999998,
+        "cycles": [
+          {
+            "cycle": 1,
+            "attempt_id": "cycle01_att01_h0",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00486514,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": null,
+            "capsule_kinds": [],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [],
+            "events": [
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 2,
+            "attempt_id": "cycle02_att02_h0",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00546514,
+            "v3_selected_advance_mm": 0.0006,
+            "v3_factor": 1.0,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.05556486776998063,
+            "actual_extension_mm": 0.05556486776998071,
+            "capsule_kinds": [
+              "disc"
+            ],
+            "presolve_enlarged_count": 1,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 92.60811294996773,
+                "advance_mm": 0.0006,
+                "predicted_extension_mm": 0.05556486776998063,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.08556486776998062,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.08556486776998062,
+                "prior_lateral_half_width_mm": 0.025669460330994185,
+                "new_lateral_half_width_mm": 0.025669460330994185,
+                "enlarged_before_solve": true
+              }
+            ],
+            "events": []
+          },
+          {
+            "cycle": 3,
+            "attempt_id": "cycle03_att02_h0",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00606514,
+            "v3_selected_advance_mm": 0.0006,
+            "v3_factor": 1.0,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.07297083095432526,
+            "actual_extension_mm": 0.07297083095432524,
+            "capsule_kinds": [
+              "capsule"
+            ],
+            "presolve_enlarged_count": 1,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 121.61805159054211,
+                "advance_mm": 0.0006,
+                "predicted_extension_mm": 0.07297083095432526,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.10297083095432526,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.10297083095432526,
+                "prior_lateral_half_width_mm": 0.030891249286297575,
+                "new_lateral_half_width_mm": 0.030891249286297575,
+                "enlarged_before_solve": true
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              }
+            ]
+          },
+          {
+            "cycle": 4,
+            "attempt_id": "cycle04_att01_h0",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00666514,
+            "v3_selected_advance_mm": 0.0006,
+            "v3_factor": 1.0,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.07297083095432526,
+            "actual_extension_mm": 0.0,
+            "capsule_kinds": [
+              "capsule"
+            ],
+            "presolve_enlarged_count": 1,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 121.61805159054211,
+                "advance_mm": 0.0006,
+                "predicted_extension_mm": 0.07297083095432526,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.10297083095432526,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.10297083095432526,
+                "prior_lateral_half_width_mm": 0.030891249286297575,
+                "new_lateral_half_width_mm": 0.030891249286297575,
+                "enlarged_before_solve": true
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07297083095432524,
+                "predicted_at_nominal_mm": 0.07297083095432526,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              }
+            ]
+          },
+          {
+            "cycle": 5,
+            "attempt_id": "cycle05_att01_h0",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00726514,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.00628114652419998,
+            "actual_extension_mm": 0.005024917219359984,
+            "capsule_kinds": [
+              "disc"
+            ],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 8.374862032266641,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.00628114652419998,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.036281146524199975,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07297083095432524,
+                "predicted_at_nominal_mm": 0.07297083095432526,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle04_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.005024917219359984,
+                "low_growth_streak": 1
+              },
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0050249172193599844,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 6,
+            "attempt_id": "cycle06_att04_h0",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00786514,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": 0.0,
+            "capsule_kinds": [
+              "capsule"
+            ],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07297083095432524,
+                "predicted_at_nominal_mm": 0.07297083095432526,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle04_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.005024917219359984,
+                "low_growth_streak": 1
+              },
+              {
+                "attempt_id": "cycle05_att01_h0",
+                "action": "restore_factor_v3",
+                "extension_mm": 0.0,
+                "predicted_at_nominal_mm": 0.0,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "predictive_v1_1432534",
+      "label": "Predictive V1 Case 2 1432534",
+      "history": "three_job_status_images_20261231/1432534/full_history.json",
+      "exact_report_artifact": false,
+      "actual": {
+        "accepted_cycles": 9,
+        "rejected_attempts": 4,
+        "rejected_statuses": [
+          {
+            "attempt_id": "cycle02_att01_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_27_ELEMS_MAXH_0.009034MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.012113MM_1.615L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle08_att01_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_30_NODES_MAXD_1.0000",
+              "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS",
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_5_ELEMS_MAXH_0.020267MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle09_att01_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_11_NODES_MAXD_0.6396",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle09_att02_h0",
+            "status": "REJECTED_GATE_BREACH",
+            "reasons": [
+              "RF2_HOLD_JUMP_-12.8766PCT_OUTSIDE_PM5PCT"
+            ]
+          }
+        ],
+        "final_u2_mm": 0.00781734,
+        "donor_u2_start_mm": 0.00426514,
+        "final_elems": 26687,
+        "cost": {
+          "accepted_cycle_attempts_count": 8,
+          "accepted_solver_wall_sec": 11259.752,
+          "coarse_donor_count": 1,
+          "coarse_donor_solver_wall_sec": 916.048,
+          "interrupted_attempts_count": 0,
+          "interrupted_solver_wall_sec": 0.0,
+          "rejected_attempts_count": 4,
+          "rejected_gate_breach_count": 1,
+          "rejected_nonconvergence_count": 0,
+          "rejected_postprocess_failed_count": 0,
+          "rejected_solver_wall_sec": 8490.492,
+          "total_driver_wall_min": 380.12,
+          "total_driver_wall_sec": 22806.967481,
+          "total_solver_wall_min_incl_rejected": 344.44,
+          "total_solver_wall_sec_incl_rejected": 20666.293
+        },
+        "rejected_solver_sec": 8490.492,
+        "total_solver_sec_incl_rejected": 20666.293,
+        "total_driver_wall_sec": 22806.967481,
+        "rejected_solver_share_pct": 41.08376862749405
+      },
+      "v3_causal_replay": {
+        "selected_advance_sequence_mm": [
+          0.0007499999999999999,
+          0.0006,
+          0.0006,
+          0.0006,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999
+        ],
+        "predicted_cycles_to_same_final_u2": 6,
+        "predicted_cyele_delta_vs_actual": -3,
+        "presolve_enlargement_count": 7,
+        "estimated_residual_rejected_cost_sec": 2122.623,
+        "estimated_rejected_cost_preempted_sec": 6367.869000000001,
+        "estimated_total_driver_cost_sec_if_coverage_rejects_preempted": 16439.098481,
+        "cycles": [
+          {
+            "cycle": 1,
+            "attempt_id": "cycle01_att01_h0",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00486514,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": null,
+            "capsule_kinds": [],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [],
+            "events": [
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 2,
+            "attempt_id": "cycle02_att02_h0",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00546514,
+            "v3_selected_advance_mm": 0.0006,
+            "v3_factor": 1.0,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.05404006760404577,
+            "actual_extension_mm": 0.05404006760404584,
+            "capsule_kinds": [
+              "disc"
+            ],
+            "presolve_enlarged_count": 1,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 90.0667793400763,
+                "advance_mm": 0.0006,
+                "predicted_extension_mm": 0.05404006760404577,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.08404006760404577,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.08404006760404577,
+                "prior_lateral_half_width_mm": 0.02521202028121373,
+                "new_lateral_half_width_mm": 0.02521202028121373,
+                "enlarged_before_solve": true
+              }
+            ],
+            "events": []
+          },
+          {
+            "cycle": 3,
+            "attempt_id": "cycle03_att01_h0",
+            "actual_advance_mm": 0.00048592,
+            "actual_u2_mm": 0.00595106,
+            "v3_selected_advance_mm": 0.0006,
+            "v3_factor": 1.0,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.05556486776998063,
+            "actual_extension_mm": 0.0021850713720885967,
+            "capsule_kinds": [
+              "disc"
+            ],
+            "presolve_enlarged_count": 1,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 92.60811294996773,
+                "advance_mm": 0.0006,
+                "predicted_extension_mm": 0.05556486776998063,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.08556486776998062,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.08556486776998062,
+                "prior_lateral_half_width_mm": 0.025669460330994185,
+                "new_lateral_half_width_mm": 0.025669460330994185,
+                "enlarged_before_solve": true
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              }
+            ]
+          },
+          {
+            "cycle": 4,
+            "attempt_id": "cycle04_att01_h0",
+            "actual_advance_mm": 0.00029547,
+            "actual_u2_mm": 0.00624653,
+            "v3_selected_advance_mm": 0.0006,
+            "v3_factor": 1.0,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.09138021301920399,
+            "actual_extension_mm": 0.07400578851715266,
+            "capsule_kinds": [
+              "capsule"
+            ],
+            "presolve_enlarged_count": 1,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 152.30035503200665,
+                "advance_mm": 0.0006,
+                "predicted_extension_mm": 0.09138021301920399,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.12138021301920399,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.12138021301920399,
+                "prior_lateral_half_width_mm": 0.03641406390576119,
+                "new_lateral_half_width_mm": 0.03641406390576119,
+                "enlarged_before_solve": true
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att01_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07400578851715266,
+                "predicted_at_nominal_mm": 0.09138021301920399,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              }
+            ]
+          },
+          {
+            "cycle": 5,
+            "attempt_id": "cycle05_att01_h0",
+            "actual_advance_mm": 0.00029547,
+            "actual_u2_mm": 0.006542,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": 0.0,
+            "capsule_kinds": [
+              "capsule"
+            ],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att01_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07400578851715266,
+                "predicted_at_nominal_mm": 0.09138021301920399,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle04_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 6,
+            "attempt_id": "cycle06_att01_h0",
+            "actual_advance_mm": 0.00036934,
+            "actual_u2_mm": 0.00691134,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": 0.0,
+            "capsule_kinds": [
+              "capsule"
+            ],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att01_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07400578851715266,
+                "predicted_at_nominal_mm": 0.09138021301920399,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle04_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "attempt_id": "cycle05_att01_h0",
+                "action": "restore_factor_v3",
+                "extension_mm": 0.0,
+                "predicted_at_nominal_mm": 0.0,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 7,
+            "attempt_id": "cycle07_att01_h0",
+            "actual_advance_mm": 0.00036933,
+            "actual_u2_mm": 0.00728067,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": 0.0,
+            "capsule_kinds": [
+              "disc"
+            ],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att01_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07400578851715266,
+                "predicted_at_nominal_mm": 0.09138021301920399,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle04_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "attempt_id": "cycle05_att01_h0",
+                "action": "restore_factor_v3",
+                "extension_mm": 0.0,
+                "predicted_at_nominal_mm": 0.0,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              },
+              {
+                "attempt_id": "cycle06_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              }
+            ]
+          },
+          {
+            "cycle": 8,
+            "attempt_id": "cycle08_att02_h0",
+            "actual_advance_mm": 0.00046167,
+            "actual_u2_mm": 0.00774234,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": 0.0,
+            "capsule_kinds": [
+              "disc",
+              "capsule",
+              "capsule"
+            ],
+            "presolve_enlarged_count": 2,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              },
+              {
+                "component_id": "secondary_0",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 537.9798588503651,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.4034848941377738,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.4334848941377738,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.4334848941377738,
+                "prior_lateral_half_width_mm": 0.13004546824133215,
+                "new_lateral_half_width_mm": 0.13004546824133215,
+                "enlarged_before_solve": true
+              },
+              {
+                "component_id": "secondary_1",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 574.5589893469177,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.43091924201018816,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.4609192420101882,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.4609192420101882,
+                "prior_lateral_half_width_mm": 0.13827577260305646,
+                "new_lateral_half_width_mm": 0.13827577260305646,
+                "enlarged_before_solve": true
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att01_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07400578851715266,
+                "predicted_at_nominal_mm": 0.09138021301920399,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle04_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "attempt_id": "cycle05_att01_h0",
+                "action": "restore_factor_v3",
+                "extension_mm": 0.0,
+                "predicted_at_nominal_mm": 0.0,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              },
+              {
+                "attempt_id": "cycle06_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "attempt_id": "cycle07_att01_h0",
+                "action": "restore_factor_v3",
+                "extension_mm": 0.0,
+                "predicted_at_nominal_mm": 0.0,
+                "factor_before": 1.25,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 9,
+            "attempt_id": "cycle09_att03_h1",
+            "actual_advance_mm": 7.5e-05,
+            "actual_u2_mm": 0.00781734,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.46444751542297996,
+            "actual_extension_mm": 0.02250002322,
+            "capsule_kinds": [
+              "capsule",
+              "disc",
+              "capsule"
+            ],
+            "presolve_enlarged_count": 2,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 619.2633538973067,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.46444751542297996,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.49444751542297993,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.49444751542297993,
+                "prior_lateral_half_width_mm": 0.14833425462689398,
+                "new_lateral_half_width_mm": 0.14833425462689398,
+                "enlarged_before_solve": true
+              },
+              {
+                "component_id": "secondary_0",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              },
+              {
+                "component_id": "secondary_1",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 654.9908423337504,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.4912431317503127,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.5212431317503127,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.5212431317503127,
+                "prior_lateral_half_width_mm": 0.1563729395250938,
+                "new_lateral_half_width_mm": 0.1563729395250938,
+                "enlarged_before_solve": true
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att01_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07400578851715266,
+                "predicted_at_nominal_mm": 0.09138021301920399,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle04_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "attempt_id": "cycle05_att01_h0",
+                "action": "restore_factor_v3",
+                "extension_mm": 0.0,
+                "predicted_at_nominal_mm": 0.0,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              },
+              {
+                "attempt_id": "cycle06_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "attempt_id": "cycle07_att01_h0",
+                "action": "restore_factor_v3",
+                "extension_mm": 0.0,
+                "predicted_at_nominal_mm": 0.0,
+                "factor_before": 1.25,
+                "factor_after": 1.25
+              },
+              {
+                "attempt_id": "cycle08_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.3064886684571787,
+                "predicted_at_nominal_mm": 0.39832174729635283,
+                "factor_before": 1.25,
+                "factor_after": 1.25
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "predictive_v2_1432575",
+      "label": "Predictive V2 Case 2 1432575",
+      "history": "harvest_1432575_20261231/full_history.json",
+      "exact_report_artifact": false,
+      "actual": {
+        "accepted_cycles": 9,
+        "rejected_attempts": 4,
+        "rejected_statuses": [
+          {
+            "attempt_id": "cycle02_att01_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_27_ELEMS_MAXH_0.009034MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.010765MM_1.435L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle08_att01_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_5_NODES_MAXD_0.9395",
+              "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS",
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_2_ELEMS_MAXH_0.021724MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle08_att02_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_30_NODES_MAXD_0.9838",
+              "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_24_ELEMS_MAXH_0.011116MM",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+            ]
+          },
+          {
+            "attempt_id": "cycle09_att01_h0",
+            "status": "REJECTED_COVERAGE_GUARD",
+            "reasons": [
+              "COVERAGE_DAMAGE_OUTSIDE_REFINED_1_NODES_MAXD_0.3208",
+              "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+            ]
+          }
+        ],
+        "final_u2_mm": 0.00806981,
+        "donor_u2_start_mm": 0.00426514,
+        "final_elems": 12982,
+        "cost": {
+          "accepted_cycle_attempts_count": 8,
+          "accepted_solver_wall_sec": 8328.787,
+          "coarse_donor_count": 1,
+          "coarse_donor_solver_wall_sec": 911.528,
+          "interrupted_attempts_count": 0,
+          "interrupted_solver_wall_sec": 0.0,
+          "rejected_attempts_count": 4,
+          "rejected_gate_breach_count": 0,
+          "rejected_nonconvergence_count": 0,
+          "rejected_postprocess_failed_count": 0,
+          "rejected_solver_wall_sec": 5830.458,
+          "total_driver_wall_min": 278.03,
+          "total_driver_wall_sec": 16681.815692,
+          "total_solver_wall_min_incl_rejected": 251.18,
+          "total_solver_wall_sec_incl_rejected": 15070.773
+        },
+        "rejected_solver_sec": 5830.458,
+        "total_solver_sec_incl_rejected": 15070.773,
+        "total_driver_wall_sec": 16681.815692,
+        "rejected_solver_share_pct": 38.6871861184559
+      },
+      "v3_causal_replay": {
+        "selected_advance_sequence_mm": [
+          0.0007499999999999999,
+          0.0006,
+          0.0006,
+          0.0006,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999,
+          0.0007499999999999999
+        ],
+        "predicted_cycles_to_same_final_u2": 6,
+        "predicted_cyele_delta_vs_actual": -3,
+        "presolve_enlargement_count": 6,
+        "estimated_residual_rejected_cost_sec": 0.0,
+        "estimated_rejected_cost_preempted_sec": 5830.458,
+        "estimated_total_driver_cost_sec_if_coverage_rejects_preempted": 10851.357692000001,
+        "cycles": [
+          {
+            "cycle": 1,
+            "attempt_id": "cycle01_att01_h0",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00486514,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": null,
+            "capsule_kinds": [],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [],
+            "events": [
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 2,
+            "attempt_id": "cycle02_att02_h0",
+            "actual_advance_mm": 0.0006,
+            "actual_u2_mm": 0.00546514,
+            "v3_selected_advance_mm": 0.0006,
+            "v3_factor": 1.0,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.05556486776998063,
+            "actual_extension_mm": 0.05556486776998071,
+            "capsule_kinds": [
+              "disc"
+            ],
+            "presolve_enlarged_count": 1,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 92.60811294996773,
+                "advance_mm": 0.0006,
+                "predicted_extension_mm": 0.05556486776998063,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.08556486776998062,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.08556486776998062,
+                "prior_lateral_half_width_mm": 0.025669460330994185,
+                "new_lateral_half_width_mm": 0.025669460330994185,
+                "enlarged_before_solve": true
+              }
+            ],
+            "events": []
+          },
+          {
+            "cycle": 3,
+            "attempt_id": "cycle03_att01_h0",
+            "actual_advance_mm": 0.00048592,
+            "actual_u2_mm": 0.00595106,
+            "v3_selected_advance_mm": 0.0006,
+            "v3_factor": 1.0,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.05556486776998063,
+            "actual_extension_mm": 0.0,
+            "capsule_kinds": [
+              "disc"
+            ],
+            "presolve_enlarged_count": 1,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 92.60811294996773,
+                "advance_mm": 0.0006,
+                "predicted_extension_mm": 0.05556486776998063,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.08556486776998062,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.08556486776998062,
+                "prior_lateral_half_width_mm": 0.025669460330994185,
+                "new_lateral_half_width_mm": 0.025669460330994185,
+                "enlarged_before_solve": true
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              }
+            ]
+          },
+          {
+            "cycle": 4,
+            "attempt_id": "cycle04_att01_h0",
+            "actual_advance_mm": 0.0003,
+            "actual_u2_mm": 0.00625106,
+            "v3_selected_advance_mm": 0.0006,
+            "v3_factor": 1.0,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.09138021301920399,
+            "actual_extension_mm": 0.07400578851715266,
+            "capsule_kinds": [
+              "capsule",
+              "capsule"
+            ],
+            "presolve_enlarged_count": 2,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 152.30035503200665,
+                "advance_mm": 0.0006,
+                "predicted_extension_mm": 0.09138021301920399,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.12138021301920399,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.12138021301920399,
+                "prior_lateral_half_width_mm": 0.03641406390576119,
+                "new_lateral_half_width_mm": 0.03641406390576119,
+                "enlarged_before_solve": true
+              },
+              {
+                "component_id": "secondary_0",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 138.81098898967937,
+                "advance_mm": 0.0006,
+                "predicted_extension_mm": 0.08328659339380762,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.11328659339380762,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.11328659339380762,
+                "prior_lateral_half_width_mm": 0.033985978018142286,
+                "new_lateral_half_width_mm": 0.033985978018142286,
+                "enlarged_before_solve": true
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att01_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07400578851715266,
+                "predicted_at_nominal_mm": 0.09138021301920399,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              }
+            ]
+          },
+          {
+            "cycle": 5,
+            "attempt_id": "cycle05_att01_h0",
+            "actual_advance_mm": 0.0003,
+            "actual_u2_mm": 0.00655106,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": 0.0,
+            "capsule_kinds": [
+              "capsule",
+              "capsule"
+            ],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              },
+              {
+                "component_id": "secondary_0",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att01_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07400578851715266,
+                "predicted_at_nominal_mm": 0.09138021301920399,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle04_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "action": "increase_for_small_predicted_extension",
+                "predicted_at_nominal_mm": 0.0,
+                "small_threshold_mm": 0.0225,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 6,
+            "attempt_id": "cycle06_att01_h0",
+            "actual_advance_mm": 0.000375,
+            "actual_u2_mm": 0.00692606,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": 0.0,
+            "capsule_kinds": [
+              "capsule",
+              "capsule"
+            ],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              },
+              {
+                "component_id": "secondary_0",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att01_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07400578851715266,
+                "predicted_at_nominal_mm": 0.09138021301920399,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle04_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "attempt_id": "cycle05_att01_h0",
+                "action": "restore_factor_v3",
+                "extension_mm": 0.0,
+                "predicted_at_nominal_mm": 0.0,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 7,
+            "attempt_id": "cycle07_att01_h0",
+            "actual_advance_mm": 0.000375,
+            "actual_u2_mm": 0.00730106,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.0,
+            "actual_extension_mm": 0.0,
+            "capsule_kinds": [
+              "disc",
+              "disc"
+            ],
+            "presolve_enlarged_count": 0,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              },
+              {
+                "component_id": "secondary_0",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att01_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07400578851715266,
+                "predicted_at_nominal_mm": 0.09138021301920399,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle04_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "attempt_id": "cycle05_att01_h0",
+                "action": "restore_factor_v3",
+                "extension_mm": 0.0,
+                "predicted_at_nominal_mm": 0.0,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              },
+              {
+                "attempt_id": "cycle06_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              }
+            ]
+          },
+          {
+            "cycle": 8,
+            "attempt_id": "cycle08_att03_h0",
+            "actual_advance_mm": 0.00046875,
+            "actual_u2_mm": 0.00776981,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.4982161236879285,
+            "actual_extension_mm": 0.3113850773049556,
+            "capsule_kinds": [
+              "capsule",
+              "disc",
+              "disc"
+            ],
+            "presolve_enlarged_count": 1,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 664.2881649172381,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.4982161236879285,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.5282161236879285,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.5282161236879285,
+                "prior_lateral_half_width_mm": 0.15846483710637854,
+                "new_lateral_half_width_mm": 0.15846483710637854,
+                "enlarged_before_solve": true
+              },
+              {
+                "component_id": "secondary_0",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              },
+              {
+                "component_id": "secondary_1",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att01_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07400578851715266,
+                "predicted_at_nominal_mm": 0.09138021301920399,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle04_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "attempt_id": "cycle05_att01_h0",
+                "action": "restore_factor_v3",
+                "extension_mm": 0.0,
+                "predicted_at_nominal_mm": 0.0,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              },
+              {
+                "attempt_id": "cycle06_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "attempt_id": "cycle07_att01_h0",
+                "action": "restore_factor_v3",
+                "extension_mm": 0.0,
+                "predicted_at_nominal_mm": 0.0,
+                "factor_before": 1.25,
+                "factor_after": 1.25
+              }
+            ]
+          },
+          {
+            "cycle": 9,
+            "attempt_id": "cycle09_att02_h0",
+            "actual_advance_mm": 0.0003,
+            "actual_u2_mm": 0.00806981,
+            "v3_selected_advance_mm": 0.0007499999999999999,
+            "v3_factor": 1.25,
+            "v3_policy": "predictive_adaptive_advance_v3_nominal_or_larger_no_subnominal",
+            "predicted_extension_mm": 0.21801337262340958,
+            "actual_extension_mm": 0.08720534904936382,
+            "capsule_kinds": [
+              "capsule",
+              "disc",
+              "disc"
+            ],
+            "presolve_enlarged_count": 1,
+            "presolve_decisions": [
+              {
+                "component_id": "primary",
+                "kind": "capsule",
+                "growth_rate_mm_per_mm": 290.6844968312128,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.21801337262340958,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.24801337262340958,
+                "prior_ahead_mm": 0.075,
+                "new_ahead_mm": 0.24801337262340958,
+                "prior_lateral_half_width_mm": 0.07440401178702287,
+                "new_lateral_half_width_mm": 0.07440401178702287,
+                "enlarged_before_solve": true
+              },
+              {
+                "component_id": "secondary_0",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              },
+              {
+                "component_id": "secondary_1",
+                "kind": "disc",
+                "growth_rate_mm_per_mm": 0.0,
+                "advance_mm": 0.0007499999999999999,
+                "predicted_extension_mm": 0.0,
+                "margin_mm": 0.03,
+                "required_ahead_mm": 0.03,
+                "prior_ahead_mm": 0.045,
+                "new_ahead_mm": 0.045,
+                "prior_lateral_half_width_mm": 0.01875,
+                "new_lateral_half_width_mm": 0.01875,
+                "enlarged_before_solve": false
+              }
+            ],
+            "events": [
+              {
+                "attempt_id": "cycle02_att02_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.05556486776998071,
+                "predicted_at_nominal_mm": 0.05556486776998063,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle03_att01_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.07400578851715266,
+                "predicted_at_nominal_mm": 0.09138021301920399,
+                "factor_before": 1.0,
+                "factor_after": 1.0
+              },
+              {
+                "attempt_id": "cycle04_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "attempt_id": "cycle05_att01_h0",
+                "action": "restore_factor_v3",
+                "extension_mm": 0.0,
+                "predicted_at_nominal_mm": 0.0,
+                "factor_before": 1.0,
+                "factor_after": 1.25
+              },
+              {
+                "attempt_id": "cycle06_att01_h0",
+                "action": "low_growth_streak",
+                "extension_mm": 0.0,
+                "low_growth_streak": 1
+              },
+              {
+                "attempt_id": "cycle07_att01_h0",
+                "action": "restore_factor_v3",
+                "extension_mm": 0.0,
+                "predicted_at_nominal_mm": 0.0,
+                "factor_before": 1.25,
+                "factor_after": 1.25
+              },
+              {
+                "attempt_id": "cycle08_att03_h0",
+                "action": "keep_nominal_no_subnominal_reduction",
+                "extension_mm": 0.3170360188908974,
+                "predicted_at_nominal_mm": 0.4058061041803483,
+                "factor_before": 1.25,
+                "factor_after": 1.25
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tests": {
+    "unit_file": "tests/test_predictive_v3_20261231.py",
+    "result": "9 V3 tests passed; 35/35 combined predictive+snap regression passed"
+  },
+  "criteria": {
+    "no_subnominal_normal_advance": true,
+    "rollback_only_after_gate_breach": true,
+    "presolve_audit_enabled": true,
+    "early_abort_feed_hook_enabled": true,
+    "step0_byte_identical": true,
+    "rejected_cost_estimate_note": "Coverage-guard rejects are expected to be pre-empted by presolve enlargement; residual estimate excludes coverage-reject solver cost, pending live validation."
+  }
+}
