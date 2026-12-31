@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_PK_AUTODRV_C2_PREDICTIVE_V2_R1",
+  "campaign_id": "AUTODRV_V1_CASE2_D030_PREDICTIVE_V2_R1",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v2_r1.json",
+  "config_u2_advance_mm": 0.0006,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v2_r1_lq64_entryq/M1_PK_AUTODRV_C2_PREDICTIVE_V2_R1_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "edd832c008ce8edfc11b7f52069548e95bcde9b5309df2f31bae836ecef88a71",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v2_r1.json": "a45a28dacda3d75008d71dd4b08f981d3dafad6b025a80f23ccb24025be8d274",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "d1941c7bf5cfb3b641c202df05d7cd11353ae81b852d7d811efe1552397081ec"
+  },
+  "files": {
+    "AUTODRV_C2_PREDICTIVE_V2_R1_BUNDLE.tar.gz": "33adb10346da8e51c4cef7c6942e85453ba9d8835be8ad40dc3b350ae277e811",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_PREDICTIVE_V2_R1.pbs": "ed07ce6738b5948a0b10441a72304cc3d80b039ea0bf53deff77da79118f6f7f"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_PREDICTIVE_V2_R1",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v2_r1_lq64_entryq/submit_PK_AUTODRV_C2_PREDICTIVE_V2_R1.pbs\"",
+      "command_sha256": "d2c76c2569de0ddb11298a5931c1366b34b521138d0d55a9ef21e2fcc442f618",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_PREDICTIVE_V2_R1",
+      "input": "AUTODRV_C2_PREDICTIVE_V2_R1_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_PREDICTIVE_V2_R1.pbs",
+      "purpose": "Autonomous Method C case2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_PREDICTIVE_V2_R1",
+  "purpose": "Controlled fresh Case2 Predictive V2 validation cloned from predictive R1 config; only Predictive V2 settings changed: fresh target field/mesh rebuilt from Step0 base every cycle, active-only capsules max10l0 ahead/2.5l0 lateral .30 fraction, narrow 1.5l0 wake, hole-annulus downgrade after mature arrival, graded rings l0/2l0, retry extent+4l0 expires, adaptive .5x..1x nominal (breach-only halving below), 14k target/16k review element budget gate; all accuracy guards unchanged; Step0 byte-identical 2A311483...349D1 6371 elems; wake coarsening off; no Case1/3/4 V2 jobs.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v2_r1_lq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_PREDICTIVE_V2_R1",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

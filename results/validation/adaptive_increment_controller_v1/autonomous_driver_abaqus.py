@@ -990,11 +990,15 @@ def detect_damage_hotspots(donor_st: aic.CommittedState, cfg: Dict[str, Any], cy
 
 
 def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, Any], cycle: int,
-                                   predictive_context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+                                   predictive_context: Optional[Dict[str, Any]] = None,
+                                   v2_width_scale: float = 1.0) -> Dict[str, Any]:
     """Build generic directional/graded/narrow-wake/thin-annulus/separate-hotspot target model."""
     rr = (((cfg.get("cycle") or {}).get("refinement") or {}).get("reduced_refinement") or {})
     if not bool(rr.get("enabled", False)):
         return {"enabled": False, "cycle": int(cycle)}
+    v2en = bool(core._predictive_v2_enabled(cfg))
+    v2c = core._predictive_v2_cfg(cfg) if v2en else {}
+    wscale = max(0.05, min(1.0, float(v2_width_scale))) if v2en else 1.0
     l0 = float(cfg["l0_mm"]); geom = cfg.get("geometry") or {}; m = donor_st.mesh
     dir_cfg = rr.get("directional") or {}; graded = rr.get("graded") or {}; wake = rr.get("narrow_wake") or {}
     ann = rr.get("thin_hole_annulus") or {}
@@ -1048,15 +1052,42 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
     mature_pts = np.asarray([[r[0], r[1]] for r in mature_rows], float)
     pockets = []
     for v in geom.get("voids") or []:
-        pockets.append({"x": float(v["x"]), "y": float(v["y"]), "r": float(v["r"])})
+        pockets.append({"x": float(v["x"]), "y": float(v["y"]), "r": float(v["r"]), "active": True})
     if not pockets and geom.get("hole_center") is not None:
         pockets.append({"x": float(geom["hole_center"][0]), "y": float(geom["hole_center"][1]),
-                        "r": float(geom["hole_radius"])})
+                        "r": float(geom["hole_radius"]), "active": True})
+    if v2en and pockets:
+        hmargin = float(v2c.get("hole_downgrade_mature_clearance_l0_mult", 1.5)) * l0
+        if len(mature_pts) > 0:
+            mt = cKDTree(mature_pts)
+            for p in pockets:
+                dnear = float(mt.query([p["x"], p["y"]], k=1)[0]) - float(p["r"])
+                p["active"] = bool(dnear > hmargin + 1e-12)
+                p["min_mature_clearance_mm"] = dnear
+        else:
+            for p in pockets:
+                p["active"] = True
+                p["min_mature_clearance_mm"] = None
     return {
         "enabled": True, "cycle": int(cycle), "l0_mm": l0, "empty": False,
         "core_pts": core_pts, "core_meta": core_meta,
         "core_tree": cKDTree(core_pts), "mature_tree": cKDTree(mature_pts),
         "mature_pts": mature_pts, "pockets": pockets,
+        "v2_enabled": bool(v2en), "v2_width_scale": float(wscale),
+        "v2": {
+            "enabled": bool(v2en),
+            "wake_half_width_l0_mult": float(v2c.get("wake_half_width_l0_mult", 1.5)),
+            "strict_core_radius_l0_mult": float(v2c.get("strict_core_radius_l0_mult", 1.5)),
+            "wake_ring1_width_l0_mult": float(v2c.get("wake_ring1_width_l0_mult", 1.0)) * wscale,
+            "wake_ring2_width_l0_mult": float(v2c.get("wake_ring2_width_l0_mult", 1.0)) * wscale,
+            "strict_ring1_width_l0_mult": float(v2c.get("strict_ring1_width_l0_mult", 1.0)) * wscale,
+            "strict_ring2_width_l0_mult": float(v2c.get("strict_ring2_width_l0_mult", 1.0)) * wscale,
+            "hole_downgrade_mature_clearance_l0_mult": float(v2c.get("hole_downgrade_mature_clearance_l0_mult", 1.5)),
+            "core_h_over_l0": 0.5,
+            "ring1_h_over_l0": 1.0,
+            "ring2_h_over_l0": 2.0,
+            "policy": "predictive_v2_fresh_rebuild_active_only_downgrade",
+        },
         "separate_hotspot_components": len(comps),
         "tip_x_mm": float(tip_x), "tip_y_mm": float(tip_y),
         "zone_core": "directional_core",
@@ -1074,12 +1105,13 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
         "graded": {
             "ring1_h_over_l0": float(graded.get("ring1_h_over_l0", 1.0)),
             "ring2_h_over_l0": float(graded.get("ring2_h_over_l0", 2.0)),
-            "ring1_width_l0_mult": float(graded.get("ring1_width_l0_mult", 1.0)),
-            "ring2_width_l0_mult": float(graded.get("ring2_width_l0_mult", 2.0)),
+            "ring1_width_l0_mult": float(graded.get("ring1_width_l0_mult", 1.0)) * wscale,
+            "ring2_width_l0_mult": float(graded.get("ring2_width_l0_mult", 2.0)) * wscale,
         },
         "wake": {
             "mature_damage_threshold": mature_d,
             "fine_margin_l0_mult": float(wake.get("fine_margin_l0_mult", 1.5)),
+            "wake_half_width_l0_mult": float(v2c.get("wake_half_width_l0_mult", 1.5)) if v2en else float(wake.get("fine_margin_l0_mult", 1.5)),
             "coarsening_enabled": bool((wake.get("wake_coarsening") or {}).get("enabled", False)),
         },
         "ann": {
@@ -1087,6 +1119,9 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
             "ring1_width_l0_mult": float(ann.get("ring1_width_l0_mult", 0.5)),
             "ring2_width_l0_mult": float(ann.get("ring2_width_l0_mult", 1.0)),
             "core_h_over_l0": float(ann.get("core_h_over_l0", 0.5)),
+            "downgrade_after_arrival": bool(v2en),
+            "active_pockets": sum(1 for p in pockets if p.get("active", True)),
+            "downgraded_pockets": sum(1 for p in pockets if not p.get("active", True)),
         },
         "separate_hotspots": rr.get("separate_hotspots") or {"enabled": bool(rr.get("separate_hotspots", {}).get("enabled", True))},
         "policy": str(rr.get("policy") or "direction_graded_narrow_wake_thin_annulus_separate_hotspots"),
@@ -1155,8 +1190,100 @@ def _build_boundary_bands(*, rr: Dict[str, Any], geom: Dict[str, Any], l0: float
     return bands
 
 
+def _reduced_refinement_query_v2(model: Dict[str, Any], x: float, y: float) -> Dict[str, Any]:
+    """V2 point query: no cumulative core boxes; active capsules + narrow wake + strict incident + graded rings."""
+    if not isinstance(model, dict) or not model.get("enabled") or model.get("empty"):
+        return {"target_h_mm": None, "zone": None, "core": False, "wake": False, "annulus": False}
+    l0 = float(model["l0_mm"]); v2 = model.get("v2") or {}
+    h_core = float(v2.get("core_h_over_l0", 0.5)) * l0
+    h_r1 = float(v2.get("ring1_h_over_l0", 1.0)) * l0
+    h_r2 = float(v2.get("ring2_h_over_l0", 2.0)) * l0
+    wake_half = float(v2.get("wake_half_width_l0_mult", 1.5)) * l0
+    strict_r = float(v2.get("strict_core_radius_l0_mult", 1.5)) * l0
+    wr1 = float(v2.get("wake_ring1_width_l0_mult", 1.0)) * l0
+    wr2 = float(v2.get("wake_ring2_width_l0_mult", 1.0)) * l0
+    sr1 = float(v2.get("strict_ring1_width_l0_mult", 1.0)) * l0
+    sr2 = float(v2.get("strict_ring2_width_l0_mult", 1.0)) * l0
+    mature_d = float((model.get("wake") or {}).get("mature_damage_threshold", 0.50))
+    target = None; zone = None; is_core = False; is_wake = False; is_annulus = False
+
+    def apply(h: float, z: str, *, core: bool = False, wake: bool = False, ann: bool = False) -> None:
+        nonlocal target, zone, is_core, is_wake, is_annulus
+        if target is None or h < target - 1e-15:
+            target = float(h); zone = z
+            is_core = bool(core or is_core); is_wake = bool(wake or is_wake); is_annulus = bool(ann or is_annulus)
+        elif abs(h - target) <= 1e-15:
+            if core and not is_core:
+                zone = z; is_core = True; is_wake = bool(wake or is_wake); is_annulus = bool(ann or is_annulus)
+            elif wake and not is_wake and core:
+                zone = z; is_wake = True; is_annulus = bool(ann or is_annulus)
+            elif wake and not is_wake and not is_core:
+                zone = z; is_wake = True
+            elif ann and not is_annulus:
+                zone = z; is_annulus = True
+
+    core_pts = model.get("core_pts")
+    if core_pts is not None and len(core_pts) > 0:
+        dc = float(model["core_tree"].query([float(x), float(y)], k=1)[0])
+        dm = float(model["mature_tree"].query([float(x), float(y)], k=1)[0]) if len(model.get("mature_pts")) > 0 else float("inf")
+        # active narrow wake around d>=0.50 crack core, max wake_half each side
+        if dm <= wake_half + 1e-12:
+            apply(h_core, "wake_core", core=True, wake=True)
+        elif dm <= wake_half + wr1 + 1e-12:
+            apply(h_r1, "wake_ring1")
+        elif dm <= wake_half + wr1 + wr2 + 1e-12:
+            apply(h_r2, "wake_ring2")
+        # strict incident refinement around d>=0.30 damage
+        if dc <= strict_r + 1e-12:
+            apply(h_core, "strict_core_incident", core=True)
+        elif dc <= strict_r + sr1 + 1e-12:
+            apply(h_r1, "strict_ring1")
+        elif dc <= strict_r + sr1 + sr2 + 1e-12:
+            apply(h_r2, "strict_ring2")
+    # boundary-aware narrow band preserved unchanged
+    for band in model.get("boundary_bands") or []:
+        ox, oy = band["origin_xy_mm"]; ux, uy = band["direction_xy"]
+        dx, dy = float(x) - ox, float(y) - oy
+        sx = dx * ux + dy * uy; tx = abs(-dx * uy + dy * ux)
+        L = float(band["length_to_boundary_mm"]); beh = float(band["behind_mm"])
+        core_half = float(band["core_half_width_mm"]); r1 = float(band["ring1_width_mm"]); r2 = float(band["ring2_width_mm"])
+        if sx >= -beh - r1 - r2 - 1e-12 and sx <= L + 1e-12:
+            if sx >= -beh - 1e-12 and tx <= core_half + 1e-12:
+                apply(float(band["core_h_mm"]), "boundary_core", core=True)
+            elif sx >= -beh - r1 - 1e-12 and tx <= core_half + r1 + 1e-12:
+                apply(h_r1, "boundary_ring1")
+            elif tx <= core_half + r1 + r2 + 1e-12:
+                apply(h_r2, "boundary_ring2")
+    # hole annulus active only while undamaged/no mature damage has arrived; otherwise downgraded
+    ac = model.get("ann") or {}
+    aw = float(ac.get("width_l0_mult", 0.5)) * l0
+    ah1 = float(ac.get("ring1_width_l0_mult", 0.5)) * l0
+    ah2 = float(ac.get("ring2_width_l0_mult", 1.0)) * l0
+    for p in model.get("pockets") or []:
+        if not p.get("active", True):
+            continue
+        rp = math.hypot(float(x) - p["x"], float(y) - p["y"]) - p["r"]
+        if rp < -1e-9:
+            continue
+        if rp <= aw + 1e-12:
+            apply(float(ac.get("core_h_over_l0", 0.5)) * l0, "hole_annulus", ann=True)
+        elif rp <= aw + ah1 + 1e-12:
+            apply(h_r1, "hole_ring1")
+        elif rp <= aw + ah1 + ah2 + 1e-12:
+            apply(h_r2, "hole_ring2")
+    pctx = model.get("predictive_context")
+    if isinstance(pctx, dict) and pctx.get("enabled"):
+        pr = core.predictive_target_at_point(pctx, l0, float(x), float(y))
+        if pr.get("target_h_mm") is not None:
+            apply(float(pr["target_h_mm"]), str(pr.get("zone") or "predictive_core"),
+                  core=("core" in str(pr.get("zone") or "")), wake=("wake" in str(pr.get("zone") or "")))
+    return {"target_h_mm": target, "zone": zone, "core": bool(is_core), "wake": bool(is_wake), "annulus": bool(is_annulus)}
+
+
 def reduced_refinement_query(model: Dict[str, Any], x: float, y: float) -> Dict[str, Any]:
     """Pure point query for the generic reduced-refinement target h and zone."""
+    if isinstance(model, dict) and model.get("v2_enabled"):
+        return _reduced_refinement_query_v2(model, x, y)
     if not isinstance(model, dict) or not model.get("enabled") or model.get("empty"):
         return {"target_h_mm": None, "zone": None, "core": False, "wake": False, "annulus": False}
     l0 = float(model["l0_mm"]); dc = model["dir_cfg"]; gc = model["graded"]; wk = model["wake"]; ac = model["ann"]
@@ -2028,7 +2155,9 @@ def u2_hold_not_below_accepted(u2_hold: float, accepted_donor_u2: float,
 def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                              cycle: int, coverage_enlarge_level: int = 0,
                              local_patch: Optional[Dict[str, Any]] = None,
-                             predictive_context: Optional[Dict[str, Any]] = None
+                             predictive_context: Optional[Dict[str, Any]] = None,
+                             rebuild_base_st: Optional[aic.CommittedState] = None,
+                             v2_width_scale: float = 1.0
                              ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Conforming red-green receiver with path-ahead guard, ZZ proxy, and capped h<=l0/2 iterations."""
     cfg, coverage_enlarge_info = coverage_guard_enlarged_cfg(cfg, coverage_enlarge_level)
@@ -2053,7 +2182,18 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     tol = float(geom.get("hole_radius_check_tol_mm", 1.5e-5))
     cinfo = donor_damage_corridor(donor_st, cfg, cycle)
     hotspot_info = detect_damage_hotspots(donor_st, cfg, cycle)
-    red_model = build_reduced_refinement_model(donor_st, cfg, cycle, predictive_context=predictive_context)
+    v2en = bool(core._predictive_v2_enabled(cfg))
+    v2c = core._predictive_v2_cfg(cfg) if v2en else {}
+    rebuild_v2 = bool(v2en and rebuild_base_st is not None and bool(v2c.get("rebuild_from_base_mesh", True)))
+    start_mesh = rebuild_base_st.mesh if rebuild_v2 else donor_st.mesh
+    if v2en and isinstance(predictive_context, dict) and abs(float(v2_width_scale) - 1.0) > 1e-12:
+        predictive_context = copy.deepcopy(predictive_context)
+        for cap in predictive_context.get("capsules") or []:
+            cap["lateral_half_width_mm"] = float(cap.get("lateral_half_width_mm", 0.0)) * float(v2_width_scale)
+            cap["ring1_width_mm"] = float(cap.get("ring1_width_mm", 0.0)) * float(v2_width_scale)
+            cap["ring2_width_mm"] = float(cap.get("ring2_width_mm", 0.0)) * float(v2_width_scale)
+    red_model = build_reduced_refinement_model(donor_st, cfg, cycle, predictive_context=predictive_context,
+                                                v2_width_scale=v2_width_scale)
     reduced_enabled = bool(red_model.get("enabled", False))
     hotspot_centers = list(hotspot_info.get("_node_centers") or [])
     hotspot_radius = float(hotspot_info.get("disc_radius_mm", 0.0) or 0.0)
@@ -2128,7 +2268,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                             "hotspot_front_x_mm": float(hp["front_x_mm"])})
     if reduced_enabled:
         h_guard_before = reduced_refinement_h_guard_eval(
-            donor_st.mesh, red_model, cfg, pockets=pockets, hole_clearance=hole_clear)
+            start_mesh, red_model, cfg, pockets=pockets, hole_clearance=hole_clear)
         h_guard_before["note"] = "reduced framework guard over defined core/ring/wake/thin-annulus target zones only"
     else:
         h_guard_before = donor_h_guard_eval(
@@ -2228,7 +2368,21 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     def _core_incident_eids(mesh: aic.MeshModel) -> set:
         if not reduced_enabled:
             return set()
-        thr = float(cfg["coverage_guard"].get("damage_threshold", 0.30))
+        thr = float((cfg.get("coverage_guard") or {}).get("damage_threshold", 0.30))
+        if rebuild_v2:
+            high_xy = np.asarray([[donor_st.mesh.nodes[int(n)][0], donor_st.mesh.nodes[int(n)][1]]
+                                  for n, d in donor_st.d_node.items()
+                                  if float(d) >= thr and int(n) in donor_st.mesh.nodes], float)
+            if len(high_xy) == 0:
+                return set()
+            sr = float(v2c.get("strict_core_radius_l0_mult", 1.5)) * float(cfg["l0_mm"])
+            tree = cKDTree(high_xy)
+            out = set()
+            for eid in list(mesh.quads) + list(mesh.tris):
+                cx, cy = _elem_centroid(mesh, eid)
+                if float(tree.query([cx, cy], k=1)[0]) <= sr + 0.5 * element_char_size_mm(mesh, eid) + 1e-12:
+                    out.add(int(eid))
+            return out
         core_ids = {int(n) for n, d in donor_st.d_node.items()
                     if float(d) >= thr and int(n) in mesh.nodes}
         if not core_ids:
@@ -2301,9 +2455,9 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     required = int(h_guard_before.get("required_extra_levels", 0)) if h_enabled else 0
 
     cur: Dict[str, Any] = {
-        "nodes": donor_mesh.nodes, "quads": donor_mesh.quads, "tris": donor_mesh.tris,
-        "top_nids": set(donor_mesh.n_top), "bottom_nids": set(donor_mesh.n_bottom),
-        "pin_nids": set(donor_mesh.n_pin),
+        "nodes": start_mesh.nodes, "quads": start_mesh.quads, "tris": start_mesh.tris,
+        "top_nids": set(getattr(start_mesh, "n_top", ())), "bottom_nids": set(getattr(start_mesh, "n_bottom", ())),
+        "pin_nids": set(getattr(start_mesh, "n_pin", ())),
     }
     iterations: List[Dict[str, Any]] = []
     hotspot_guards_latest: List[Dict[str, Any]] = []
@@ -2575,7 +2729,16 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     }
     core_incident_audit = (audit_core_node_incident_h(
         ref_mesh, donor_st.d_node, h_allowed, damage_threshold=0.30, plate_bounds=pb)
-        if reduced_enabled else None)
+        if (reduced_enabled and not rebuild_v2) else None)
+    if reduced_enabled and rebuild_v2:
+        spatial_pending = _core_incident_pending_elems(ref_mesh)
+        core_incident_audit = {
+            "passed": bool(len(spatial_pending) == 0), "damage_threshold": 0.30,
+            "h_allowed_mm": float(h_allowed), "audit_mode": "v2_spatial_pre_transfer_final_strict_in_prepare",
+            "core_node_count": None, "coarse_incident_nodes": len(spatial_pending),
+            "boundary_coarse_incident_nodes": 0, "coarse_incident_elems": len(spatial_pending),
+            "violations": [{"eid": int(e), "h_mm": float(element_char_size_mm(ref_mesh, e))} for e in spatial_pending[:24]],
+        }
     local_patch_audit["core_incident_h_audit"] = core_incident_audit
     local_patch_audit["core_incident_h_ok"] = bool(core_incident_audit is not None and core_incident_audit.get("passed")) if reduced_enabled else None
     if lp_enabled:
@@ -2639,11 +2802,11 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     reduced_audit: Dict[str, Any] = {"enabled": bool(reduced_enabled)}
     if reduced_enabled:
         zone_counts_raw = h_guard_after.get("zone_elem_counts") or {}
-        core_elems = sum(int(zone_counts_raw.get(z, 0)) for z in ("core", "wake_core", "boundary_core", "predictive_capsule_core", "predictive_disc_core", "predictive_retry_core"))
+        core_elems = sum(int(zone_counts_raw.get(z, 0)) for z in ("core", "wake_core", "strict_core_incident", "boundary_core", "predictive_capsule_core", "predictive_disc_core", "predictive_retry_core"))
         wake_elems = int(zone_counts_raw.get("wake_core", 0))
         annulus_elems = int(zone_counts_raw.get("hole_annulus", 0))
-        ring1_elems = sum(int(zone_counts_raw.get(z, 0)) for z in ("ring1", "hole_ring1", "boundary_ring1", "predictive_capsule_ring1", "predictive_disc_ring1", "predictive_retry_ring1"))
-        ring2_elems = sum(int(zone_counts_raw.get(z, 0)) for z in ("ring2", "hole_ring2", "boundary_ring2", "predictive_capsule_ring2", "predictive_disc_ring2", "predictive_retry_ring2"))
+        ring1_elems = sum(int(zone_counts_raw.get(z, 0)) for z in ("ring1", "hole_ring1", "boundary_ring1", "wake_ring1", "strict_ring1", "predictive_capsule_ring1", "predictive_disc_ring1", "predictive_retry_ring1"))
+        ring2_elems = sum(int(zone_counts_raw.get(z, 0)) for z in ("ring2", "hole_ring2", "boundary_ring2", "wake_ring2", "strict_ring2", "predictive_capsule_ring2", "predictive_disc_ring2", "predictive_retry_ring2"))
         target_elems = int(sum(zone_counts_raw.values()))
         total_elems = len(ref_out["quads"]) + len(ref_out["tris"])
         lp_elems = sum(1 for eid in list(ref_out["quads"]) + list(ref_out["tris"])
@@ -2660,12 +2823,17 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             "zone_elem_counts_raw": zone_counts_raw,
             "zone_elem_counts": {
                 "core": core_elems, "wake": wake_elems, "annulus": annulus_elems,
+                "strict_core_incident": int(zone_counts_raw.get("strict_core_incident", 0)),
                 "ring1": ring1_elems, "ring2": ring2_elems,
                 "transition": ring1_elems + ring2_elems,
                 "local_patch": lp_elems,
                 "outside_target_coarse": max(0, total_elems - target_elems),
                 "total": total_elems,
             },
+            "rebuild_from_base_step0": bool(rebuild_v2),
+            "v2_width_scale": float(v2_width_scale),
+            "v2_enabled": bool(v2en),
+            "pockets_v2": red_model.get("pockets") or [],
             "wake_coarsening_enabled": bool((red_model.get("wake") or {}).get("coarsening_enabled", False)),
             "boundary_bands": red_model.get("boundary_bands") or [],
             "core_incident_h_audit": core_incident_audit,
@@ -3295,6 +3463,8 @@ class AbaqusBackend:
         pb = tuple(float(x) for x in geom.get("plate_bounds", [0.0, 1.0, 0.0, 1.0]))
         sy = float(geom["slit_y"]); sa = float(geom["slit_a0"])
         strategy = str(ref_cfg["strategy"])
+        v2en = bool(core._predictive_v2_enabled(cfg))
+        v2c = core._predictive_v2_cfg(cfg) if v2en else {}
         if strategy == "ratio_cavity_base":
             cav_eids, ref_info = select_cavity_eids(base_st, donor_st, cfg, cycle)
             if not cav_eids:
@@ -3309,11 +3479,88 @@ class AbaqusBackend:
             ref_info["cavity_eids_count"] = len(cav_eids)
             ref_info["strategy"] = "ratio_cavity_base"
         elif strategy == "red_green_current":
-            ref_out, ref_info = build_red_green_receiver(
-                donor_st, cfg, cycle,
-                coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0),
-                local_patch=request.get("coverage_local_patch"),
-                predictive_context=request.get("predictive_context"))
+            if v2en:
+                bcfg = v2c.get("element_budget") or {}
+                target_max = int(bcfg.get("target_max", 14000))
+                review_max = int(bcfg.get("review_max", 16000))
+                scales = [float(x) for x in (bcfg.get("shrink_scales") or [1.0, 0.75, 0.5, 0.25, 0.1])]
+                scales = [max(0.05, min(1.0, s)) for s in scales] or [1.0]
+                budget_attempts = []
+                chosen = None
+                for sc in scales:
+                    ro, ri = build_red_green_receiver(
+                        donor_st, cfg, cycle,
+                        coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0),
+                        local_patch=request.get("coverage_local_patch"),
+                        predictive_context=request.get("predictive_context"),
+                        rebuild_base_st=base_st, v2_width_scale=sc)
+                    ne = len(ro["quads"]) + len(ro["tris"])
+                    budget_attempts.append({"width_scale": float(sc), "elems": int(ne)})
+                    ri["element_budget"] = {
+                        "target_max": target_max, "review_max": review_max,
+                        "width_scale": float(sc), "elems": int(ne),
+                        "attempts": [dict(x) for x in budget_attempts],
+                    }
+                    if chosen is None or ne < (len(chosen[0]["quads"]) + len(chosen[0]["tris"])):
+                        chosen = (ro, ri)
+                    if ne <= target_max:
+                        chosen = (ro, ri)
+                        break
+                ref_out, ref_info = chosen
+                nfinal = len(ref_out["quads"]) + len(ref_out["tris"])
+                bstat_obj = core.v2_element_budget_status(cfg, nfinal)
+                bstat = bstat_obj["status"]
+                ref_info["element_budget"].update({
+                    "status": bstat, "elems": int(nfinal),
+                    "target_exceeded": bool(nfinal > target_max),
+                    "review_cap_exceeded": bool(nfinal > review_max),
+                })
+                if nfinal > review_max:
+                    diag = {
+                        "schema": "V2_ELEMENT_BUDGET_FAILURE_V1", "attempt_id": attempt_id,
+                        "cycle": int(cycle), "target_max": target_max, "review_max": review_max,
+                        "final_elems": int(nfinal), "attempts": budget_attempts,
+                        "reason": "V2_ELEMENT_BUDGET_REVIEW_REQUIRED: target shrink did not reach <=16000; do not solve",
+                    }
+                    _write_lf(adir / "v2_element_budget_failure.json", json.dumps(_json_safe(diag), indent=2) + "\n")
+                    try:
+                        meshm = aic.MeshModel(
+                            nodes=ref_out["nodes"], quads=ref_out["quads"], tris=ref_out["tris"],
+                            n_top=set(ref_out.get("top_nids") or ()), n_bottom=set(ref_out.get("bottom_nids") or ()),
+                            n_pin=set(ref_out.get("pin_nids") or ()), elem_levels={}, parent_map={},
+                            hanging_ties=[], slit_y=sy, slit_a0=sa)
+                        dn_review = {}
+                        if donor_st.mesh.nodes and donor_st.d_node:
+                            dxy = np.asarray([[donor_st.mesh.nodes[int(n)][0], donor_st.mesh.nodes[int(n)][1]]
+                                              for n in donor_st.d_node if int(n) in donor_st.mesh.nodes], float)
+                            dvals = np.asarray([float(donor_st.d_node[int(n)]) for n in donor_st.d_node
+                                                if int(n) in donor_st.mesh.nodes], float)
+                            if len(dxy) > 0:
+                                dd, ii = cKDTree(dxy).query(np.asarray([[xy[0], xy[1]] for xy in meshm.nodes.values()], float), k=1)
+                                dn_review = {int(n): float(dvals[int(ii[k])]) for k, n in enumerate(meshm.nodes.keys())}
+                        write_mesh_damage_snapshot(
+                            adir, attempt_id=attempt_id, cycle=cycle,
+                            attempt_index=int(request.get("attempt_index") or 1),
+                            phase="pre_solve", case_id=str(cfg["case_id"]),
+                            status="PREPARED_BUDGET_REVIEW", label="V2_BUDGET_REVIEW_NOT_SOLVED",
+                            u2_mm=float(donor_st.u_ext_mm),
+                            rf2_kN=float(donor_summary.get("rf2_kN")) if donor_summary.get("rf2_kN") is not None else None,
+                            mesh=meshm, d_node=dn_review,
+                            d_elem={eid: sum(dn_review.get(n, 0.0) for n in conn) / float(len(conn))
+                                    for eid, conn in list(meshm.quads.items()) + list(meshm.tris.items())},
+                            tip_xy_mm=_state_tip(donor_st)[:2], accepted=False)
+                    except Exception:
+                        pass
+                    core.assert_v2_element_budget_solvable(cfg, nfinal)
+                    raise RuntimeError(
+                        f"ELEMENT_BUDGET_EXCEEDED_REVIEW_REQUIRED: final_elems={nfinal} > review_max={review_max}; "
+                        f"attempts={budget_attempts}; mesh snapshot/diagnosis written, solver not run")
+            else:
+                ref_out, ref_info = build_red_green_receiver(
+                    donor_st, cfg, cycle,
+                    coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0),
+                    local_patch=request.get("coverage_local_patch"),
+                    predictive_context=request.get("predictive_context"))
         else:
             raise ValueError(f"Unknown refinement strategy {strategy!r}")
 
@@ -3349,6 +3596,22 @@ class AbaqusBackend:
         tr_state.u_ext_mm = float(donor_st.u_ext_mm)
         if len(tr_state.mesh.hanging_ties) != 0:
             raise RuntimeError("Receiver transfer produced hanging ties (must be 0)")
+        if v2en and isinstance(ref_info.get("reduced_refinement"), dict) and ref_info["reduced_refinement"].get("rebuild_from_base_step0"):
+            h_allowed_v2 = float(cfg.get("donor_h_guard", {}).get("max_h_over_l0", 0.5)) * float(cfg["l0_mm"])
+            strict_v2 = audit_core_node_incident_h(
+                tr_state.mesh, tr_state.d_node, h_allowed_v2,
+                damage_threshold=float((cfg.get("coverage_guard") or {}).get("damage_threshold", 0.30)),
+                plate_bounds=pb)
+            ref_info["reduced_refinement"]["core_incident_h_audit"] = strict_v2
+            if isinstance(ref_info.get("local_patch"), dict):
+                ref_info["local_patch"]["core_incident_h_audit"] = strict_v2
+                ref_info["local_patch"]["core_incident_h_ok"] = bool(strict_v2.get("passed"))
+            if not strict_v2.get("passed"):
+                raise RuntimeError(
+                    "CORE_INCIDENT_H_GUARD_UNSATISFIED_V2: every incident element at transferred d>=0.30 nodes "
+                    f"must have h<={h_allowed_v2}; coarse_incident_nodes={strict_v2.get('coarse_incident_nodes')}, "
+                    f"coarse_incident_elems={strict_v2.get('coarse_incident_elems')}, "
+                    f"max_incident_h={strict_v2.get('max_incident_h_mm')}, violations={strict_v2.get('violations')[:6]}")
 
         # BC-collar: clamp damage to zero on configured BC collar nodes (phase DOF3 fixed in deck).
         collar_nodes = bc_collar_nodes(tr_state.mesh, cfg)
@@ -3569,7 +3832,8 @@ class AbaqusBackend:
             return {"attempt_id": attempt_id, "solver_status": "SOLVER_FAILED",
                     "metrics": metrics, "state": None, "solver_wall_sec": 0.0,
                     "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": 0.0,
-                    "attempt_dir_rel": None}
+                    "attempt_dir_rel": (run_dir / "attempts" / attempt_id).relative_to(run_dir).as_posix()
+                    if (run_dir / "attempts" / attempt_id).exists() else None}
         prep_wall = round(time.monotonic() - t_prep0, 6)
         adir = prep["attempt_dir"]
         job = prep["job"]; deck_name = prep["deck_name"]; uel_name = prep["uel_name"]

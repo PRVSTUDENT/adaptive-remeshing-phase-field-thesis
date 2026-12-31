@@ -1,0 +1,2322 @@
+{
+  "schema": "PREDICTIVE_V2_OFFLINE_REPLAY_20261231_V1",
+  "generated_at_utc": "2026-12-31T06:52:15.966539+00:00",
+  "description": "Causal Predictive V2 offline replay with fresh Step-0 base rebuild; uses only pre-target history and donor snapshot; no PBS/remote edits.",
+  "base_meshes": {
+    "case2_step0_inp": "C2_PREDICTIVE_V2_OFFLINE_20261231/step0_coarse_donor_AUTOC2_REDUCED_FRESH_V2D030_STEP0.inp",
+    "case2_step0_sha256": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+    "case2_step0_elems": 6371,
+    "case3_reduced_step0_inp": "C2_PREDICTIVE_V2_OFFLINE_20261231/c3_reduced_step0_base.inp",
+    "case3_reduced_step0_elems": 18453,
+    "case3_lpc_step0_inp": "C2_PREDICTIVE_V2_OFFLINE_20261231/c3_lpc_step0_base.inp",
+    "case3_lpc_step0_elems": 18453
+  },
+  "summary_table": [
+    {
+      "case": "case2_predictive",
+      "label": "predictive_case2_early_c2",
+      "transition_id": "cycle02_att02_h0->cycle02_att02_h0",
+      "predicted_extension_mm": 0.05404006760404577,
+      "actual_extension_mm": 0.055564743866952204,
+      "capsule_kind": "disc",
+      "capsule_count": 1,
+      "active_component_count": 1,
+      "inactive_component_count": 0,
+      "expired_capsules_ids": [],
+      "retry_region_active": true,
+      "rebuilt_elems": 9107,
+      "zone_elem_counts": {
+        "core": 3798,
+        "wake": 144,
+        "annulus": 406,
+        "strict_core_incident": 0,
+        "ring1": 1081,
+        "ring2": 722,
+        "transition": 1803,
+        "local_patch": 0,
+        "outside_target_coarse": 3100,
+        "total": 9107
+      },
+      "h_guard_passed": true,
+      "core_incident_passed": true,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 453,
+        "covered_any_count": 453,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 453,
+        "covered_core_fraction": 1.0,
+        "uncovered_core_count": 0,
+        "uncovered_core_samples": [],
+        "all_d030_core_covered": true
+      },
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": true,
+        "h_guard_passed": true,
+        "core_incident_passed": true,
+        "no_d030_uncovered_core": true,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case2_predictive",
+      "label": "predictive_case2_middle_c4",
+      "transition_id": "cycle04_att01_h0->cycle04_att01_h0",
+      "predicted_extension_mm": 0.09138021301920399,
+      "actual_extension_mm": 0.0,
+      "capsule_kind": "capsule",
+      "capsule_count": 1,
+      "active_component_count": 1,
+      "inactive_component_count": 0,
+      "expired_capsules_ids": [],
+      "retry_region_active": false,
+      "rebuilt_elems": 7123,
+      "zone_elem_counts": {
+        "core": 1558,
+        "wake": 1187,
+        "annulus": 0,
+        "strict_core_incident": 356,
+        "ring1": 382,
+        "ring2": 345,
+        "transition": 727,
+        "local_patch": 0,
+        "outside_target_coarse": 4838,
+        "total": 7123
+      },
+      "h_guard_passed": true,
+      "core_incident_passed": true,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 750,
+        "covered_any_count": 750,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 750,
+        "covered_core_fraction": 1.0,
+        "uncovered_core_count": 0,
+        "uncovered_core_samples": [],
+        "all_d030_core_covered": true
+      },
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": true,
+        "h_guard_passed": true,
+        "core_incident_passed": true,
+        "no_d030_uncovered_core": true,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case2_predictive",
+      "label": "predictive_case2_final_c9",
+      "transition_id": "cycle08_att02_h0->cycle09_att03_h1",
+      "predicted_extension_mm": 0.04912431317503128,
+      "actual_extension_mm": 0.0,
+      "capsule_kind": "capsule",
+      "capsule_count": 2,
+      "active_component_count": 2,
+      "inactive_component_count": 1,
+      "expired_capsules_ids": [
+        "secondary_1"
+      ],
+      "retry_region_active": true,
+      "rebuilt_elems": 12948,
+      "zone_elem_counts": {
+        "core": 5387,
+        "wake": 3273,
+        "annulus": 0,
+        "strict_core_incident": 1125,
+        "ring1": 1416,
+        "ring2": 1559,
+        "transition": 2975,
+        "local_patch": 0,
+        "outside_target_coarse": 4586,
+        "total": 12948
+      },
+      "h_guard_passed": true,
+      "core_incident_passed": true,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 2516,
+        "covered_any_count": 2516,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 2516,
+        "covered_core_fraction": 1.0,
+        "uncovered_core_count": 0,
+        "uncovered_core_samples": [],
+        "all_d030_core_covered": true
+      },
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": true,
+        "h_guard_passed": true,
+        "core_incident_passed": true,
+        "no_d030_uncovered_core": true,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case2_reduced",
+      "label": "reduced_case2_cycle06_att01_h0",
+      "transition_id": "cycle05_att01_h0->cycle06_att01_h0",
+      "predicted_extension_mm": 2.421031650107033e-07,
+      "actual_extension_mm": 0.27545883131241217,
+      "capsule_kind": "disc",
+      "capsule_count": 1,
+      "active_component_count": 1,
+      "inactive_component_count": 0,
+      "expired_capsules_ids": [],
+      "retry_region_active": false,
+      "rebuilt_elems": 7485,
+      "zone_elem_counts": {
+        "core": 1953,
+        "wake": 1186,
+        "annulus": 0,
+        "strict_core_incident": 559,
+        "ring1": 492,
+        "ring2": 390,
+        "transition": 882,
+        "local_patch": 0,
+        "outside_target_coarse": 4650,
+        "total": 7485
+      },
+      "h_guard_passed": true,
+      "core_incident_passed": true,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 1012,
+        "covered_any_count": 947,
+        "covered_any_fraction": 0.9357707509881423,
+        "covered_core_count": 845,
+        "covered_core_fraction": 0.8349802371541502,
+        "uncovered_core_count": 167,
+        "uncovered_core_samples": [
+          {
+            "xy": [
+              0.80608,
+              0.636651
+            ],
+            "d": 0.9974,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.87384,
+              0.630647
+            ],
+            "d": 0.5496,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.789927,
+              0.650395
+            ],
+            "d": 0.6802,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.805388,
+              0.659873
+            ],
+            "d": 0.3698,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.887505,
+              0.63968
+            ],
+            "d": 0.3025,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.847885,
+              0.658149
+            ],
+            "d": 0.305,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.861549,
+              0.64394
+            ],
+            "d": 0.7649,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.83413,
+              0.641625
+            ],
+            "d": 1.0,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.848433,
+              0.62956
+            ],
+            "d": 0.9468,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.862252,
+              0.61786
+            ],
+            "d": 0.3052,
+            "target_h": null,
+            "zone": null
+          }
+        ],
+        "all_d030_core_covered": false
+      },
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": true,
+        "h_guard_passed": true,
+        "core_incident_passed": true,
+        "no_d030_uncovered_core": false,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case2_reduced",
+      "label": "reduced_case2_cycle06_att02_h0",
+      "transition_id": "cycle05_att01_h0->cycle06_att02_h0",
+      "predicted_extension_mm": 0.2754588313124122,
+      "actual_extension_mm": 0.33964171558423145,
+      "capsule_kind": "capsule",
+      "capsule_count": 1,
+      "active_component_count": 1,
+      "inactive_component_count": 1,
+      "expired_capsules_ids": [],
+      "retry_region_active": true,
+      "rebuilt_elems": 12109,
+      "zone_elem_counts": {
+        "core": 4397,
+        "wake": 1186,
+        "annulus": 0,
+        "strict_core_incident": 556,
+        "ring1": 1346,
+        "ring2": 1795,
+        "transition": 3141,
+        "local_patch": 0,
+        "outside_target_coarse": 4571,
+        "total": 12109
+      },
+      "h_guard_passed": true,
+      "core_incident_passed": true,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 1852,
+        "covered_any_count": 1852,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 1851,
+        "covered_core_fraction": 0.9994600431965442,
+        "uncovered_core_count": 1,
+        "uncovered_core_samples": [
+          {
+            "xy": [
+              0.955899,
+              0.641777
+            ],
+            "d": 0.3344,
+            "target_h": 0.0075,
+            "zone": "predictive_capsule_ring1"
+          }
+        ],
+        "all_d030_core_covered": false
+      },
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": true,
+        "h_guard_passed": true,
+        "core_incident_passed": true,
+        "no_d030_uncovered_core": false,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case2_reduced",
+      "label": "reduced_case2_cycle06_att03_h0",
+      "transition_id": "cycle05_att01_h0->cycle06_att03_h0",
+      "predicted_extension_mm": 0.3396417155842315,
+      "actual_extension_mm": 0.39629893818303374,
+      "capsule_kind": "capsule",
+      "capsule_count": 1,
+      "active_component_count": 1,
+      "inactive_component_count": 1,
+      "expired_capsules_ids": [],
+      "retry_region_active": true,
+      "rebuilt_elems": 13349,
+      "zone_elem_counts": {
+        "core": 5361,
+        "wake": 1186,
+        "annulus": 0,
+        "strict_core_incident": 556,
+        "ring1": 1546,
+        "ring2": 1994,
+        "transition": 3540,
+        "local_patch": 0,
+        "outside_target_coarse": 4448,
+        "total": 13349
+      },
+      "h_guard_passed": true,
+      "core_incident_passed": true,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 2284,
+        "covered_any_count": 2284,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 2270,
+        "covered_core_fraction": 0.9938704028021016,
+        "uncovered_core_count": 14,
+        "uncovered_core_samples": [
+          {
+            "xy": [
+              1.0,
+              0.62
+            ],
+            "d": 0.8265,
+            "target_h": 0.015,
+            "zone": "predictive_retry_ring2"
+          },
+          {
+            "xy": [
+              1.0,
+              0.64
+            ],
+            "d": 1.0,
+            "target_h": 0.0075,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              0.971867,
+              0.619572
+            ],
+            "d": 0.5675,
+            "target_h": 0.0075,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              0.974598,
+              0.630128
+            ],
+            "d": 0.9922,
+            "target_h": 0.0075,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              0.966808,
+              0.630212
+            ],
+            "d": 0.8866,
+            "target_h": 0.0075,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              0.974964,
+              0.609192
+            ],
+            "d": 0.3204,
+            "target_h": 0.0075,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              0.967198,
+              0.6087
+            ],
+            "d": 0.3037,
+            "target_h": 0.0075,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              0.967338,
+              0.624857
+            ],
+            "d": 0.6775,
+            "target_h": 0.0075,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              0.967723,
+              0.614144
+            ],
+            "d": 0.408,
+            "target_h": 0.0075,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              0.968181,
+              0.632213
+            ],
+            "d": 0.9549,
+            "target_h": 0.0075,
+            "zone": "predictive_capsule_ring1"
+          }
+        ],
+        "all_d030_core_covered": false
+      },
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": true,
+        "h_guard_passed": true,
+        "core_incident_passed": true,
+        "no_d030_uncovered_core": false,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case3_reduced",
+      "label": "reduced_case3_c2_to_c3att2",
+      "transition_id": "cycle02_att03_h0->cycle03_att02_h0",
+      "predicted_extension_mm": 2.8787721099913375,
+      "actual_extension_mm": 4.166412537435293,
+      "capsule_kind": "capsule",
+      "capsule_count": 1,
+      "active_component_count": 1,
+      "inactive_component_count": 0,
+      "expired_capsules_ids": [],
+      "retry_region_active": true,
+      "rebuilt_elems": null,
+      "zone_elem_counts": {
+        "target_field_snapshot_mesh_only": true,
+        "core": 2882,
+        "wake": 1021,
+        "annulus": 5116,
+        "strict_core_incident": 447,
+        "ring1": 3699,
+        "ring2": 2313,
+        "outside_target_coarse": 6019,
+        "total": 20029
+      },
+      "h_guard_passed": null,
+      "core_incident_passed": null,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 1441,
+        "covered_any_count": 1441,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 1434,
+        "covered_core_fraction": 0.9951422623178349,
+        "uncovered_core_count": 7,
+        "uncovered_core_samples": [
+          {
+            "xy": [
+              16.557257,
+              68.522535
+            ],
+            "d": 0.3167,
+            "target_h": 0.285,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              16.708724,
+              68.893917
+            ],
+            "d": 0.3929,
+            "target_h": 0.285,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              16.588891,
+              68.83594
+            ],
+            "d": 0.4056,
+            "target_h": 0.285,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              16.686562,
+              68.588243
+            ],
+            "d": 0.3191,
+            "target_h": 0.285,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              16.763166,
+              68.764043
+            ],
+            "d": 0.3475,
+            "target_h": 0.285,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              16.637726,
+              68.712092
+            ],
+            "d": 0.3592,
+            "target_h": 0.285,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              16.888605,
+              68.815995
+            ],
+            "d": 0.332,
+            "target_h": 0.285,
+            "zone": "predictive_capsule_ring1"
+          }
+        ],
+        "all_d030_core_covered": false
+      },
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": null,
+        "h_guard_passed": null,
+        "core_incident_passed": null,
+        "no_d030_uncovered_core": false,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case3_lpc",
+      "label": "lpc_case3_final_c9",
+      "transition_id": "cycle08_att03_h1_r4->cycle09_att02_h0_r4",
+      "predicted_extension_mm": 0.7112565750188083,
+      "actual_extension_mm": 0.0,
+      "capsule_kind": "disc",
+      "capsule_count": 1,
+      "active_component_count": 1,
+      "inactive_component_count": 0,
+      "expired_capsules_ids": [],
+      "retry_region_active": true,
+      "rebuilt_elems": null,
+      "zone_elem_counts": {
+        "target_field_snapshot_mesh_only": true,
+        "core": 15791,
+        "wake": 11254,
+        "annulus": 3249,
+        "strict_core_incident": 4076,
+        "ring1": 4546,
+        "ring2": 3741,
+        "outside_target_coarse": 46304,
+        "total": 73631
+      },
+      "h_guard_passed": null,
+      "core_incident_passed": null,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 8681,
+        "covered_any_count": 8681,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 8681,
+        "covered_core_fraction": 1.0,
+        "uncovered_core_count": 0,
+        "uncovered_core_samples": [],
+        "all_d030_core_covered": true
+      },
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": null,
+        "h_guard_passed": null,
+        "core_incident_passed": null,
+        "no_d030_uncovered_core": true,
+        "old_capsules_expired": true
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "case": "case2_predictive",
+      "label": "predictive_case2_early_c2",
+      "transition_id": "cycle02_att02_h0->cycle02_att02_h0",
+      "donor_attempt_id": "cycle02_att02_h0",
+      "target_attempt_id": "cycle02_att02_h0",
+      "donor_snapshot_elems": 9678,
+      "target_snapshot_elems": 9678,
+      "cycle": 3,
+      "attempt_index": 1,
+      "proposed_advance_mm": 0.0006,
+      "predicted_extension_mm": 0.05404006760404577,
+      "actual_extension_mm": 0.055564743866952204,
+      "predicted_minus_actual_mm": -0.0015246762629064353,
+      "capsule_kind": "disc",
+      "capsule_count": 1,
+      "capsules": [
+        {
+          "id": "predictive_0",
+          "component_id": "primary",
+          "role": "primary",
+          "kind": "disc",
+          "origin_xy_mm": [
+            0.55348448082,
+            0.50772911496
+          ],
+          "direction_xy": [
+            0.9897189842892753,
+            0.14302563454641742
+          ],
+          "ahead_length_mm": 0.075,
+          "lateral_half_width_mm": 0.0225,
+          "behind_length_mm": 0.00375,
+          "core_h_mm": 0.00375,
+          "ring1_width_mm": 0.0075,
+          "ring2_width_mm": 0.0075,
+          "ring1_h_mm": 0.0075,
+          "ring2_h_mm": 0.015,
+          "predicted_extension_mm": 0.05404006760404577,
+          "direction_uncertain": true,
+          "active": true
+        }
+      ],
+      "active_component_count": 1,
+      "inactive_component_count": 0,
+      "expired_capsules_ids": [],
+      "expired_samples": [],
+      "retry_region_active": true,
+      "retry_expired": false,
+      "retry_bbox_mm": [
+        0.4690237169,
+        0.58348448082,
+        0.46330752901000005,
+        0.5463766816200001
+      ],
+      "adaptive": {
+        "enabled": true,
+        "nominal_advance_mm": 0.0006,
+        "advance_mm": 0.0004996292787387004,
+        "factor": 0.8327154645645009,
+        "bounds_mm": [
+          0.0003,
+          0.0006
+        ],
+        "low_growth_streak": 0,
+        "low_growth_streak_required": 2,
+        "target_extension_mm": 0.045,
+        "restore_multiplier": 1.25,
+        "predicted_extension_at_nominal_mm": 0.05404006760404577,
+        "predicted_extension_at_selected_advance_mm": 0.045000000000000005,
+        "policy": "predictive_adaptive_advance_v2",
+        "v2_enabled": true,
+        "normal_min_factor": 0.5,
+        "breach_rollback_may_go_below_normal_min_only_after_gate_breach": true,
+        "events": []
+      },
+      "rebuilt_elems": 9107,
+      "zone_elem_counts": {
+        "core": 3798,
+        "wake": 144,
+        "annulus": 406,
+        "strict_core_incident": 0,
+        "ring1": 1081,
+        "ring2": 722,
+        "transition": 1803,
+        "local_patch": 0,
+        "outside_target_coarse": 3100,
+        "total": 9107
+      },
+      "h_guard_passed": true,
+      "core_incident_passed": true,
+      "core_incident_audit": {
+        "passed": true,
+        "damage_threshold": 0.3,
+        "h_allowed_mm": 0.00375,
+        "audit_mode": "v2_spatial_pre_transfer_final_strict_in_prepare",
+        "core_node_count": null,
+        "coarse_incident_nodes": 0,
+        "boundary_coarse_incident_nodes": 0,
+        "coarse_incident_elems": 0,
+        "violations": []
+      },
+      "rebuild_executed": true,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 453,
+        "covered_any_count": 453,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 453,
+        "covered_core_fraction": 1.0,
+        "uncovered_core_count": 0,
+        "uncovered_core_samples": [],
+        "all_d030_core_covered": true,
+        "uncovered_any_count": 0
+      },
+      "coverage_mode": "causal_donor_model_to_target_snapshot",
+      "base_inp_note": "step0 base deck 2A311... 6371 elems",
+      "elapsed_sec": 15.429,
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": true,
+        "h_guard_passed": true,
+        "core_incident_passed": true,
+        "no_d030_uncovered_core": true,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case2_predictive",
+      "label": "predictive_case2_middle_c4",
+      "transition_id": "cycle04_att01_h0->cycle04_att01_h0",
+      "donor_attempt_id": "cycle04_att01_h0",
+      "target_attempt_id": "cycle04_att01_h0",
+      "donor_snapshot_elems": 9712,
+      "target_snapshot_elems": 9712,
+      "cycle": 5,
+      "attempt_index": 1,
+      "proposed_advance_mm": 0.0006,
+      "predicted_extension_mm": 0.09138021301920399,
+      "actual_extension_mm": 0.0,
+      "predicted_minus_actual_mm": 0.09138021301920399,
+      "capsule_kind": "capsule",
+      "capsule_count": 1,
+      "capsules": [
+        {
+          "id": "predictive_0",
+          "component_id": "primary",
+          "role": "primary",
+          "kind": "capsule",
+          "origin_xy_mm": [
+            0.61056442974,
+            0.55810421515
+          ],
+          "direction_xy": [
+            0.801361806436333,
+            0.5981799521758459
+          ],
+          "ahead_length_mm": 0.075,
+          "lateral_half_width_mm": 0.0225,
+          "behind_length_mm": 0.00375,
+          "core_h_mm": 0.00375,
+          "ring1_width_mm": 0.0075,
+          "ring2_width_mm": 0.0075,
+          "ring1_h_mm": 0.0075,
+          "ring2_h_mm": 0.015,
+          "predicted_extension_mm": 0.09138021301920399,
+          "direction_uncertain": false,
+          "active": true
+        }
+      ],
+      "active_component_count": 1,
+      "inactive_component_count": 0,
+      "expired_capsules_ids": [],
+      "expired_samples": [],
+      "retry_region_active": false,
+      "retry_expired": true,
+      "retry_bbox_mm": null,
+      "adaptive": {
+        "enabled": true,
+        "nominal_advance_mm": 0.0006,
+        "advance_mm": 0.0003,
+        "factor": 0.5,
+        "bounds_mm": [
+          0.0003,
+          0.0006
+        ],
+        "low_growth_streak": 0,
+        "low_growth_streak_required": 2,
+        "target_extension_mm": 0.045,
+        "restore_multiplier": 1.25,
+        "predicted_extension_at_nominal_mm": 0.09138021301920399,
+        "predicted_extension_at_selected_advance_mm": 0.045690106509601994,
+        "policy": "predictive_adaptive_advance_v2",
+        "v2_enabled": true,
+        "normal_min_factor": 0.5,
+        "breach_rollback_may_go_below_normal_min_only_after_gate_breach": true,
+        "events": [
+          {
+            "attempt_id": "cycle02_att02_h0",
+            "action": "reduce_factor",
+            "extension_mm": 0.05556486776998071,
+            "predicted_at_nominal_mm": 0.05556486776998063,
+            "factor_before": 1.0,
+            "factor_after": 0.8098642506679663
+          },
+          {
+            "attempt_id": "cycle03_att01_h0",
+            "action": "reduce_factor",
+            "extension_mm": 0.07400578851715266,
+            "predicted_at_nominal_mm": 0.09138021301920399,
+            "factor_before": 0.8098642506679663,
+            "factor_after": 0.5
+          }
+        ]
+      },
+      "rebuilt_elems": 7123,
+      "zone_elem_counts": {
+        "core": 1558,
+        "wake": 1187,
+        "annulus": 0,
+        "strict_core_incident": 356,
+        "ring1": 382,
+        "ring2": 345,
+        "transition": 727,
+        "local_patch": 0,
+        "outside_target_coarse": 4838,
+        "total": 7123
+      },
+      "h_guard_passed": true,
+      "core_incident_passed": true,
+      "core_incident_audit": {
+        "passed": true,
+        "damage_threshold": 0.3,
+        "h_allowed_mm": 0.00375,
+        "audit_mode": "v2_spatial_pre_transfer_final_strict_in_prepare",
+        "core_node_count": null,
+        "coarse_incident_nodes": 0,
+        "boundary_coarse_incident_nodes": 0,
+        "coarse_incident_elems": 0,
+        "violations": []
+      },
+      "rebuild_executed": true,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 750,
+        "covered_any_count": 750,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 750,
+        "covered_core_fraction": 1.0,
+        "uncovered_core_count": 0,
+        "uncovered_core_samples": [],
+        "all_d030_core_covered": true,
+        "uncovered_any_count": 0
+      },
+      "coverage_mode": "causal_donor_model_to_target_snapshot",
+      "base_inp_note": "step0 base deck 2A311... 6371 elems",
+      "elapsed_sec": 9.061,
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": true,
+        "h_guard_passed": true,
+        "core_incident_passed": true,
+        "no_d030_uncovered_core": true,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case2_predictive",
+      "label": "predictive_case2_final_c9",
+      "transition_id": "cycle08_att02_h0->cycle09_att03_h1",
+      "donor_attempt_id": "cycle08_att02_h0",
+      "target_attempt_id": "cycle09_att03_h1",
+      "donor_snapshot_elems": 26687,
+      "target_snapshot_elems": 26687,
+      "cycle": 9,
+      "attempt_index": 3,
+      "proposed_advance_mm": 7.5e-05,
+      "predicted_extension_mm": 0.04912431317503128,
+      "actual_extension_mm": 0.0,
+      "predicted_minus_actual_mm": 0.04912431317503128,
+      "capsule_kind": "capsule",
+      "capsule_count": 2,
+      "capsules": [
+        {
+          "id": "predictive_0",
+          "component_id": "primary",
+          "role": "primary",
+          "kind": "capsule",
+          "origin_xy_mm": [
+            1.0,
+            0.66750001908
+          ],
+          "direction_xy": [
+            0.9657747570926187,
+            0.2593821862863628
+          ],
+          "ahead_length_mm": 0.075,
+          "lateral_half_width_mm": 0.0225,
+          "behind_length_mm": 0.00375,
+          "core_h_mm": 0.00375,
+          "ring1_width_mm": 0.0075,
+          "ring2_width_mm": 0.0075,
+          "ring1_h_mm": 0.0075,
+          "ring2_h_mm": 0.015,
+          "predicted_extension_mm": 0.04912431317503128,
+          "direction_uncertain": false,
+          "active": true
+        },
+        {
+          "id": "predictive_1",
+          "component_id": "secondary_0",
+          "role": "secondary",
+          "kind": "capsule",
+          "origin_xy_mm": [
+            1.0,
+            0.63249999286
+          ],
+          "direction_xy": [
+            0.9978178636019336,
+            0.06602659370945273
+          ],
+          "ahead_length_mm": 0.075,
+          "lateral_half_width_mm": 0.0225,
+          "behind_length_mm": 0.00375,
+          "core_h_mm": 0.00375,
+          "ring1_width_mm": 0.0075,
+          "ring2_width_mm": 0.0075,
+          "ring1_h_mm": 0.0075,
+          "ring2_h_mm": 0.015,
+          "predicted_extension_mm": 0.046444751542298,
+          "direction_uncertain": false,
+          "active": true
+        }
+      ],
+      "active_component_count": 2,
+      "inactive_component_count": 1,
+      "expired_capsules_ids": [
+        "secondary_1"
+      ],
+      "expired_samples": [
+        {
+          "component_id": "secondary_1",
+          "xy": [
+            0.9101825073206908,
+            0.6157361772206502
+          ],
+          "target_h": 0.00375,
+          "zone": "wake_core",
+          "is_core": true
+        },
+        {
+          "component_id": "secondary_1",
+          "xy": [
+            1.0449352868076596,
+            0.6075698793730074
+          ],
+          "target_h": 0.0075,
+          "zone": "predictive_capsule_ring1",
+          "is_core": false
+        },
+        {
+          "component_id": "secondary_1",
+          "xy": [
+            1.0898528799699825,
+            0.6048477800904599
+          ],
+          "target_h": 0.015,
+          "zone": "predictive_capsule_ring2",
+          "is_core": false
+        },
+        {
+          "component_id": "secondary_1",
+          "xy": [
+            0.9101471200300177,
+            0.61515224850954
+          ],
+          "target_h": 0.00375,
+          "zone": "wake_core",
+          "is_core": true
+        }
+      ],
+      "retry_region_active": true,
+      "retry_expired": false,
+      "retry_bbox_mm": [
+        0.58056442974,
+        1.03,
+        0.52810421515,
+        0.69750001908
+      ],
+      "adaptive": {
+        "enabled": true,
+        "nominal_advance_mm": 0.0006,
+        "advance_mm": 0.0003,
+        "factor": 0.5,
+        "bounds_mm": [
+          0.0003,
+          0.0006
+        ],
+        "low_growth_streak": 0,
+        "low_growth_streak_required": 2,
+        "target_extension_mm": 0.045,
+        "restore_multiplier": 1.25,
+        "predicted_extension_at_nominal_mm": 0.3929945054002502,
+        "predicted_extension_at_selected_advance_mm": 0.1964972527001251,
+        "policy": "predictive_adaptive_advance_v2",
+        "v2_enabled": true,
+        "normal_min_factor": 0.5,
+        "breach_rollback_may_go_below_normal_min_only_after_gate_breach": true,
+        "events": [
+          {
+            "attempt_id": "cycle02_att02_h0",
+            "action": "reduce_factor",
+            "extension_mm": 0.05556486776998071,
+            "predicted_at_nominal_mm": 0.05556486776998063,
+            "factor_before": 1.0,
+            "factor_after": 0.8098642506679663
+          },
+          {
+            "attempt_id": "cycle03_att01_h0",
+            "action": "reduce_factor",
+            "extension_mm": 0.07400578851715266,
+            "predicted_at_nominal_mm": 0.09138021301920399,
+            "factor_before": 0.8098642506679663,
+            "factor_after": 0.5
+          },
+          {
+            "attempt_id": "cycle04_att01_h0",
+            "action": "low_growth_streak",
+            "extension_mm": 0.0,
+            "low_growth_streak": 1
+          },
+          {
+            "attempt_id": "cycle05_att01_h0",
+            "action": "restore_factor_1p25",
+            "extension_mm": 0.0,
+            "factor_before": 0.5,
+            "factor_after": 0.625
+          },
+          {
+            "attempt_id": "cycle06_att01_h0",
+            "action": "low_growth_streak",
+            "extension_mm": 0.0,
+            "low_growth_streak": 1
+          },
+          {
+            "attempt_id": "cycle07_att01_h0",
+            "action": "restore_factor_1p25",
+            "extension_mm": 0.0,
+            "factor_before": 0.625,
+            "factor_after": 0.78125
+          },
+          {
+            "attempt_id": "cycle08_att02_h0",
+            "action": "reduce_factor",
+            "extension_mm": 0.3064886684571787,
+            "predicted_at_nominal_mm": 0.39832174729635283,
+            "factor_before": 0.78125,
+            "factor_after": 0.5
+          }
+        ]
+      },
+      "rebuilt_elems": 12948,
+      "zone_elem_counts": {
+        "core": 5387,
+        "wake": 3273,
+        "annulus": 0,
+        "strict_core_incident": 1125,
+        "ring1": 1416,
+        "ring2": 1559,
+        "transition": 2975,
+        "local_patch": 0,
+        "outside_target_coarse": 4586,
+        "total": 12948
+      },
+      "h_guard_passed": true,
+      "core_incident_passed": true,
+      "core_incident_audit": {
+        "passed": true,
+        "damage_threshold": 0.3,
+        "h_allowed_mm": 0.00375,
+        "audit_mode": "v2_spatial_pre_transfer_final_strict_in_prepare",
+        "core_node_count": null,
+        "coarse_incident_nodes": 0,
+        "boundary_coarse_incident_nodes": 0,
+        "coarse_incident_elems": 0,
+        "violations": []
+      },
+      "rebuild_executed": true,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 2516,
+        "covered_any_count": 2516,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 2516,
+        "covered_core_fraction": 1.0,
+        "uncovered_core_count": 0,
+        "uncovered_core_samples": [],
+        "all_d030_core_covered": true,
+        "uncovered_any_count": 0
+      },
+      "coverage_mode": "self_final_state_not_independent",
+      "base_inp_note": "step0 base deck 2A311... 6371 elems",
+      "elapsed_sec": 17.433,
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": true,
+        "h_guard_passed": true,
+        "core_incident_passed": true,
+        "no_d030_uncovered_core": true,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case2_reduced",
+      "label": "reduced_case2_cycle06_att01_h0",
+      "transition_id": "cycle05_att01_h0->cycle06_att01_h0",
+      "donor_attempt_id": "cycle05_att01_h0",
+      "target_attempt_id": "cycle06_att01_h0",
+      "donor_snapshot_elems": 7186,
+      "target_snapshot_elems": 7613,
+      "cycle": 6,
+      "attempt_index": 1,
+      "proposed_advance_mm": 0.0006,
+      "predicted_extension_mm": 2.421031650107033e-07,
+      "actual_extension_mm": 0.27545883131241217,
+      "predicted_minus_actual_mm": -0.27545858920924715,
+      "capsule_kind": "disc",
+      "capsule_count": 1,
+      "capsules": [
+        {
+          "id": "predictive_0",
+          "component_id": "primary",
+          "role": "primary",
+          "kind": "disc",
+          "origin_xy_mm": [
+            0.609202,
+            0.554199
+          ],
+          "direction_xy": [
+            0.8987067049170218,
+            -0.438550177901217
+          ],
+          "ahead_length_mm": 0.045,
+          "lateral_half_width_mm": 0.01875,
+          "behind_length_mm": 0.00375,
+          "core_h_mm": 0.00375,
+          "ring1_width_mm": 0.0075,
+          "ring2_width_mm": 0.0075,
+          "ring1_h_mm": 0.0075,
+          "ring2_h_mm": 0.015,
+          "predicted_extension_mm": 2.421031650107033e-07,
+          "direction_uncertain": true,
+          "active": true
+        }
+      ],
+      "active_component_count": 1,
+      "inactive_component_count": 0,
+      "expired_capsules_ids": [],
+      "expired_samples": [],
+      "retry_region_active": false,
+      "retry_expired": true,
+      "retry_bbox_mm": null,
+      "adaptive": {
+        "enabled": true,
+        "nominal_advance_mm": 0.0006,
+        "advance_mm": 0.0004625135764333722,
+        "factor": 0.770855960722287,
+        "bounds_mm": [
+          0.0003,
+          0.0006
+        ],
+        "low_growth_streak": 0,
+        "low_growth_streak_required": 2,
+        "target_extension_mm": 0.045,
+        "restore_multiplier": 1.25,
+        "predicted_extension_at_nominal_mm": 2.421031650107033e-07,
+        "predicted_extension_at_selected_advance_mm": 1.8662666785823205e-07,
+        "policy": "predictive_adaptive_advance_v2",
+        "v2_enabled": true,
+        "normal_min_factor": 0.5,
+        "breach_rollback_may_go_below_normal_min_only_after_gate_breach": true,
+        "events": [
+          {
+            "attempt_id": "cycle02_att02_h0",
+            "action": "reduce_factor",
+            "extension_mm": 0.05556486776998071,
+            "predicted_at_nominal_mm": 0.05556486776998063,
+            "factor_before": 1.0,
+            "factor_after": 0.8098642506679663
+          },
+          {
+            "attempt_id": "cycle03_att02_h0",
+            "action": "reduce_factor",
+            "extension_mm": 0.07297083095432524,
+            "predicted_at_nominal_mm": 0.07297083095432526,
+            "factor_before": 0.8098642506679663,
+            "factor_after": 0.6166847685778296
+          },
+          {
+            "attempt_id": "cycle04_att01_h0",
+            "action": "low_growth_streak",
+            "extension_mm": 0.005024917219359984,
+            "low_growth_streak": 1
+          },
+          {
+            "attempt_id": "cycle05_att01_h0",
+            "action": "restore_factor_1p25",
+            "extension_mm": 2.4210316501070324e-07,
+            "factor_before": 0.6166847685778296,
+            "factor_after": 0.770855960722287
+          }
+        ]
+      },
+      "rebuilt_elems": 7485,
+      "zone_elem_counts": {
+        "core": 1953,
+        "wake": 1186,
+        "annulus": 0,
+        "strict_core_incident": 559,
+        "ring1": 492,
+        "ring2": 390,
+        "transition": 882,
+        "local_patch": 0,
+        "outside_target_coarse": 4650,
+        "total": 7485
+      },
+      "h_guard_passed": true,
+      "core_incident_passed": true,
+      "core_incident_audit": {
+        "passed": true,
+        "damage_threshold": 0.3,
+        "h_allowed_mm": 0.00375,
+        "audit_mode": "v2_spatial_pre_transfer_final_strict_in_prepare",
+        "core_node_count": null,
+        "coarse_incident_nodes": 0,
+        "boundary_coarse_incident_nodes": 0,
+        "coarse_incident_elems": 0,
+        "violations": []
+      },
+      "rebuild_executed": true,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 1012,
+        "covered_any_count": 947,
+        "covered_any_fraction": 0.9357707509881423,
+        "covered_core_count": 845,
+        "covered_core_fraction": 0.8349802371541502,
+        "uncovered_core_count": 167,
+        "uncovered_core_samples": [
+          {
+            "xy": [
+              0.80608,
+              0.636651
+            ],
+            "d": 0.9974,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.87384,
+              0.630647
+            ],
+            "d": 0.5496,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.789927,
+              0.650395
+            ],
+            "d": 0.6802,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.805388,
+              0.659873
+            ],
+            "d": 0.3698,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.887505,
+              0.63968
+            ],
+            "d": 0.3025,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.847885,
+              0.658149
+            ],
+            "d": 0.305,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.861549,
+              0.64394
+            ],
+            "d": 0.7649,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.83413,
+              0.641625
+            ],
+            "d": 1.0,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.848433,
+              0.62956
+            ],
+            "d": 0.9468,
+            "target_h": null,
+            "zone": null
+          },
+          {
+            "xy": [
+              0.862252,
+              0.61786
+            ],
+            "d": 0.3052,
+            "target_h": null,
+            "zone": null
+          }
+        ],
+        "all_d030_core_covered": false,
+        "uncovered_any_count": 65
+      },
+      "coverage_mode": "causal_donor_model_to_target_snapshot",
+      "base_inp_note": "step0 base deck 2A311... 6371 elems",
+      "elapsed_sec": 9.357,
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": true,
+        "h_guard_passed": true,
+        "core_incident_passed": true,
+        "no_d030_uncovered_core": false,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case2_reduced",
+      "label": "reduced_case2_cycle06_att02_h0",
+      "transition_id": "cycle05_att01_h0->cycle06_att02_h0",
+      "donor_attempt_id": "cycle05_att01_h0",
+      "target_attempt_id": "cycle06_att02_h0",
+      "donor_snapshot_elems": 7186,
+      "target_snapshot_elems": 9374,
+      "cycle": 6,
+      "attempt_index": 2,
+      "proposed_advance_mm": 0.0006,
+      "predicted_extension_mm": 0.2754588313124122,
+      "actual_extension_mm": 0.33964171558423145,
+      "predicted_minus_actual_mm": -0.06418288427181923,
+      "capsule_kind": "capsule",
+      "capsule_count": 1,
+      "capsules": [
+        {
+          "id": "predictive_0",
+          "component_id": "primary",
+          "role": "primary",
+          "kind": "capsule",
+          "origin_xy_mm": [
+            0.87384,
+            0.630647
+          ],
+          "direction_xy": [
+            0.9632021410342408,
+            0.26877804134090694
+          ],
+          "ahead_length_mm": 0.075,
+          "lateral_half_width_mm": 0.0225,
+          "behind_length_mm": 0.00375,
+          "core_h_mm": 0.00375,
+          "ring1_width_mm": 0.0075,
+          "ring2_width_mm": 0.0075,
+          "ring1_h_mm": 0.0075,
+          "ring2_h_mm": 0.015,
+          "predicted_extension_mm": 0.2754588313124122,
+          "direction_uncertain": false,
+          "active": true
+        }
+      ],
+      "active_component_count": 1,
+      "inactive_component_count": 1,
+      "expired_capsules_ids": [],
+      "expired_samples": [],
+      "retry_region_active": true,
+      "retry_expired": false,
+      "retry_bbox_mm": [
+        0.57920176919,
+        0.90384,
+        0.5241989269199999,
+        0.685369
+      ],
+      "adaptive": {
+        "enabled": true,
+        "nominal_advance_mm": 0.0006,
+        "advance_mm": 0.0003,
+        "factor": 0.5,
+        "bounds_mm": [
+          0.0003,
+          0.0006
+        ],
+        "low_growth_streak": 0,
+        "low_growth_streak_required": 2,
+        "target_extension_mm": 0.045,
+        "restore_multiplier": 1.25,
+        "predicted_extension_at_nominal_mm": 0.2754588313124122,
+        "predicted_extension_at_selected_advance_mm": 0.1377294156562061,
+        "policy": "predictive_adaptive_advance_v2",
+        "v2_enabled": true,
+        "normal_min_factor": 0.5,
+        "breach_rollback_may_go_below_normal_min_only_after_gate_breach": true,
+        "events": [
+          {
+            "attempt_id": "cycle02_att02_h0",
+            "action": "reduce_factor",
+            "extension_mm": 0.05556486776998071,
+            "predicted_at_nominal_mm": 0.05556486776998063,
+            "factor_before": 1.0,
+            "factor_after": 0.8098642506679663
+          },
+          {
+            "attempt_id": "cycle03_att02_h0",
+            "action": "reduce_factor",
+            "extension_mm": 0.07297083095432524,
+            "predicted_at_nominal_mm": 0.07297083095432526,
+            "factor_before": 0.8098642506679663,
+            "factor_after": 0.6166847685778296
+          },
+          {
+            "attempt_id": "cycle04_att01_h0",
+            "action": "low_growth_streak",
+            "extension_mm": 0.005024917219359984,
+            "low_growth_streak": 1
+          },
+          {
+            "attempt_id": "cycle05_att01_h0",
+            "action": "restore_factor_1p25",
+            "extension_mm": 2.4210316501070324e-07,
+            "factor_before": 0.6166847685778296,
+            "factor_after": 0.770855960722287
+          }
+        ]
+      },
+      "rebuilt_elems": 12109,
+      "zone_elem_counts": {
+        "core": 4397,
+        "wake": 1186,
+        "annulus": 0,
+        "strict_core_incident": 556,
+        "ring1": 1346,
+        "ring2": 1795,
+        "transition": 3141,
+        "local_patch": 0,
+        "outside_target_coarse": 4571,
+        "total": 12109
+      },
+      "h_guard_passed": true,
+      "core_incident_passed": true,
+      "core_incident_audit": {
+        "passed": true,
+        "damage_threshold": 0.3,
+        "h_allowed_mm": 0.00375,
+        "audit_mode": "v2_spatial_pre_transfer_final_strict_in_prepare",
+        "core_node_count": null,
+        "coarse_incident_nodes": 0,
+        "boundary_coarse_incident_nodes": 0,
+        "coarse_incident_elems": 0,
+        "violations": []
+      },
+      "rebuild_executed": true,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 1852,
+        "covered_any_count": 1852,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 1851,
+        "covered_core_fraction": 0.9994600431965442,
+        "uncovered_core_count": 1,
+        "uncovered_core_samples": [
+          {
+            "xy": [
+              0.955899,
+              0.641777
+            ],
+            "d": 0.3344,
+            "target_h": 0.0075,
+            "zone": "predictive_capsule_ring1"
+          }
+        ],
+        "all_d030_core_covered": false,
+        "uncovered_any_count": 0
+      },
+      "coverage_mode": "causal_donor_model_to_target_snapshot",
+      "base_inp_note": "step0 base deck 2A311... 6371 elems",
+      "elapsed_sec": 14.781,
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": true,
+        "h_guard_passed": true,
+        "core_incident_passed": true,
+        "no_d030_uncovered_core": false,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case2_reduced",
+      "label": "reduced_case2_cycle06_att03_h0",
+      "transition_id": "cycle05_att01_h0->cycle06_att03_h0",
+      "donor_attempt_id": "cycle05_att01_h0",
+      "target_attempt_id": "cycle06_att03_h0",
+      "donor_snapshot_elems": 7186,
+      "target_snapshot_elems": 10721,
+      "cycle": 6,
+      "attempt_index": 3,
+      "proposed_advance_mm": 0.0006,
+      "predicted_extension_mm": 0.3396417155842315,
+      "actual_extension_mm": 0.39629893818303374,
+      "predicted_minus_actual_mm": -0.05665722259880224,
+      "capsule_kind": "capsule",
+      "capsule_count": 1,
+      "capsules": [
+        {
+          "id": "predictive_0",
+          "component_id": "primary",
+          "role": "primary",
+          "kind": "capsule",
+          "origin_xy_mm": [
+            0.935785,
+            0.647473
+          ],
+          "direction_xy": [
+            0.9635515111019453,
+            0.26752286902834643
+          ],
+          "ahead_length_mm": 0.075,
+          "lateral_half_width_mm": 0.0225,
+          "behind_length_mm": 0.00375,
+          "core_h_mm": 0.00375,
+          "ring1_width_mm": 0.0075,
+          "ring2_width_mm": 0.0075,
+          "ring1_h_mm": 0.0075,
+          "ring2_h_mm": 0.015,
+          "predicted_extension_mm": 0.3396417155842315,
+          "direction_uncertain": false,
+          "active": true
+        }
+      ],
+      "active_component_count": 1,
+      "inactive_component_count": 1,
+      "expired_capsules_ids": [],
+      "expired_samples": [],
+      "retry_region_active": true,
+      "retry_expired": false,
+      "retry_bbox_mm": [
+        0.57920176919,
+        0.965785,
+        0.5241989269199999,
+        0.685369
+      ],
+      "adaptive": {
+        "enabled": true,
+        "nominal_advance_mm": 0.0006,
+        "advance_mm": 0.0003,
+        "factor": 0.5,
+        "bounds_mm": [
+          0.0003,
+          0.0006
+        ],
+        "low_growth_streak": 0,
+        "low_growth_streak_required": 2,
+        "target_extension_mm": 0.045,
+        "restore_multiplier": 1.25,
+        "predicted_extension_at_nominal_mm": 0.3396417155842315,
+        "predicted_extension_at_selected_advance_mm": 0.16982085779211575,
+        "policy": "predictive_adaptive_advance_v2",
+        "v2_enabled": true,
+        "normal_min_factor": 0.5,
+        "breach_rollback_may_go_below_normal_min_only_after_gate_breach": true,
+        "events": [
+          {
+            "attempt_id": "cycle02_att02_h0",
+            "action": "reduce_factor",
+            "extension_mm": 0.05556486776998071,
+            "predicted_at_nominal_mm": 0.05556486776998063,
+            "factor_before": 1.0,
+            "factor_after": 0.8098642506679663
+          },
+          {
+            "attempt_id": "cycle03_att02_h0",
+            "action": "reduce_factor",
+            "extension_mm": 0.07297083095432524,
+            "predicted_at_nominal_mm": 0.07297083095432526,
+            "factor_before": 0.8098642506679663,
+            "factor_after": 0.6166847685778296
+          },
+          {
+            "attempt_id": "cycle04_att01_h0",
+            "action": "low_growth_streak",
+            "extension_mm": 0.005024917219359984,
+            "low_growth_streak": 1
+          },
+          {
+            "attempt_id": "cycle05_att01_h0",
+            "action": "restore_factor_1p25",
+            "extension_mm": 2.4210316501070324e-07,
+            "factor_before": 0.6166847685778296,
+            "factor_after": 0.770855960722287
+          }
+        ]
+      },
+      "rebuilt_elems": 13349,
+      "zone_elem_counts": {
+        "core": 5361,
+        "wake": 1186,
+        "annulus": 0,
+        "strict_core_incident": 556,
+        "ring1": 1546,
+        "ring2": 1994,
+        "transition": 3540,
+        "local_patch": 0,
+        "outside_target_coarse": 4448,
+        "total": 13349
+      },
+      "h_guard_passed": true,
+      "core_incident_passed": true,
+      "core_incident_audit": {
+        "passed": true,
+        "damage_threshold": 0.3,
+        "h_allowed_mm": 0.00375,
+        "audit_mode": "v2_spatial_pre_transfer_final_strict_in_prepare",
+        "core_node_count": null,
+        "coarse_incident_nodes": 0,
+        "boundary_coarse_incident_nodes": 0,
+        "coarse_incident_elems": 0,
+        "violations": []
+      },
+      "rebuild_executed": true,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 2284,
+        "covered_any_count": 2284,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 2270,
+        "covered_core_fraction": 0.9938704028021016,
+        "uncovered_core_count": 14,
+        "uncovered_core_samples": [
+          {
+            "xy": [
+              1.0,
+              0.62
+            ],
+            "d": 0.8265,
+            "target_h": 0.015,
+            "zone": "predictive_retry_ring2"
+          },
+          {
+            "xy": [
+              1.0,
+              0.64
+            ],
+            "d": 1.0,
+            "target_h": 0.0075,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              0.971867,
+              0.619572
+            ],
+            "d": 0.5675,
+            "target_h": 0.0075,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              0.974598,
+              0.630128
+            ],
+            "d": 0.9922,
+            "target_h": 0.0075,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              0.966808,
+              0.630212
+            ],
+            "d": 0.8866,
+            "target_h": 0.0075,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              0.974964,
+              0.609192
+            ],
+            "d": 0.3204,
+            "target_h": 0.0075,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              0.967198,
+              0.6087
+            ],
+            "d": 0.3037,
+            "target_h": 0.0075,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              0.967338,
+              0.624857
+            ],
+            "d": 0.6775,
+            "target_h": 0.0075,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              0.967723,
+              0.614144
+            ],
+            "d": 0.408,
+            "target_h": 0.0075,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              0.968181,
+              0.632213
+            ],
+            "d": 0.9549,
+            "target_h": 0.0075,
+            "zone": "predictive_capsule_ring1"
+          }
+        ],
+        "all_d030_core_covered": false,
+        "uncovered_any_count": 0
+      },
+      "coverage_mode": "causal_donor_model_to_target_snapshot",
+      "base_inp_note": "step0 base deck 2A311... 6371 elems",
+      "elapsed_sec": 20.289,
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": true,
+        "h_guard_passed": true,
+        "core_incident_passed": true,
+        "no_d030_uncovered_core": false,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case3_reduced",
+      "label": "reduced_case3_c2_to_c3att2",
+      "transition_id": "cycle02_att03_h0->cycle03_att02_h0",
+      "donor_attempt_id": "cycle02_att03_h0",
+      "target_attempt_id": "cycle03_att02_h0",
+      "donor_snapshot_elems": 19069,
+      "target_snapshot_elems": 20029,
+      "cycle": 3,
+      "attempt_index": 2,
+      "proposed_advance_mm": 0.0125,
+      "predicted_extension_mm": 2.8787721099913375,
+      "actual_extension_mm": 4.166412537435293,
+      "predicted_minus_actual_mm": -1.2876404274439555,
+      "capsule_kind": "capsule",
+      "capsule_count": 1,
+      "capsules": [
+        {
+          "id": "predictive_0",
+          "component_id": "primary",
+          "role": "primary",
+          "kind": "capsule",
+          "origin_xy_mm": [
+            15.381025,
+            69.820221
+          ],
+          "direction_xy": [
+            0.9998866622822701,
+            -0.015055317665911531
+          ],
+          "ahead_length_mm": 2.8499999999999996,
+          "lateral_half_width_mm": 0.8549999999999999,
+          "behind_length_mm": 0.1425,
+          "core_h_mm": 0.1425,
+          "ring1_width_mm": 0.285,
+          "ring2_width_mm": 0.285,
+          "ring1_h_mm": 0.285,
+          "ring2_h_mm": 0.57,
+          "predicted_extension_mm": 2.8787721099913375,
+          "direction_uncertain": false,
+          "active": true
+        }
+      ],
+      "active_component_count": 1,
+      "inactive_component_count": 0,
+      "expired_capsules_ids": [],
+      "expired_samples": [],
+      "retry_region_active": true,
+      "retry_expired": false,
+      "retry_bbox_mm": [
+        11.363417,
+        16.521025299999998,
+        67.705433,
+        71.534526
+      ],
+      "adaptive": {
+        "enabled": true,
+        "nominal_advance_mm": 0.0125,
+        "advance_mm": 0.007425040671268807,
+        "factor": 0.5940032537015045,
+        "bounds_mm": [
+          0.00625,
+          0.0125
+        ],
+        "low_growth_streak": 0,
+        "low_growth_streak_required": 2,
+        "target_extension_mm": 1.71,
+        "restore_multiplier": 1.25,
+        "predicted_extension_at_nominal_mm": 2.8787721099913375,
+        "predicted_extension_at_selected_advance_mm": 1.71,
+        "policy": "predictive_adaptive_advance_v2",
+        "v2_enabled": true,
+        "normal_min_factor": 0.5,
+        "breach_rollback_may_go_below_normal_min_only_after_gate_breach": true,
+        "events": [
+          {
+            "attempt_id": "cycle02_att03_h0",
+            "action": "reduce_factor",
+            "extension_mm": 2.0660596152939372,
+            "predicted_at_nominal_mm": 2.0660596152939377,
+            "factor_before": 1.0,
+            "factor_after": 0.8276624678890104
+          }
+        ]
+      },
+      "rebuilt_elems": null,
+      "zone_elem_counts": {
+        "target_field_snapshot_mesh_only": true,
+        "core": 2882,
+        "wake": 1021,
+        "annulus": 5116,
+        "strict_core_incident": 447,
+        "ring1": 3699,
+        "ring2": 2313,
+        "outside_target_coarse": 6019,
+        "total": 20029
+      },
+      "h_guard_passed": null,
+      "core_incident_passed": null,
+      "core_incident_audit": {
+        "passed": null,
+        "mode": "target_field_evaluation_only"
+      },
+      "rebuild_executed": false,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 1441,
+        "covered_any_count": 1441,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 1434,
+        "covered_core_fraction": 0.9951422623178349,
+        "uncovered_core_count": 7,
+        "uncovered_core_samples": [
+          {
+            "xy": [
+              16.557257,
+              68.522535
+            ],
+            "d": 0.3167,
+            "target_h": 0.285,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              16.708724,
+              68.893917
+            ],
+            "d": 0.3929,
+            "target_h": 0.285,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              16.588891,
+              68.83594
+            ],
+            "d": 0.4056,
+            "target_h": 0.285,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              16.686562,
+              68.588243
+            ],
+            "d": 0.3191,
+            "target_h": 0.285,
+            "zone": "predictive_retry_ring1"
+          },
+          {
+            "xy": [
+              16.763166,
+              68.764043
+            ],
+            "d": 0.3475,
+            "target_h": 0.285,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              16.637726,
+              68.712092
+            ],
+            "d": 0.3592,
+            "target_h": 0.285,
+            "zone": "predictive_capsule_ring1"
+          },
+          {
+            "xy": [
+              16.888605,
+              68.815995
+            ],
+            "d": 0.332,
+            "target_h": 0.285,
+            "zone": "predictive_capsule_ring1"
+          }
+        ],
+        "all_d030_core_covered": false,
+        "uncovered_any_count": 0
+      },
+      "coverage_mode": "causal_donor_model_to_target_snapshot",
+      "base_inp_note": "c3 reduced step0 base deck",
+      "elapsed_sec": 1.297,
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": null,
+        "h_guard_passed": null,
+        "core_incident_passed": null,
+        "no_d030_uncovered_core": false,
+        "old_capsules_expired": true
+      }
+    },
+    {
+      "case": "case3_lpc",
+      "label": "lpc_case3_final_c9",
+      "transition_id": "cycle08_att03_h1_r4->cycle09_att02_h0_r4",
+      "donor_attempt_id": "cycle08_att03_h1_r4",
+      "target_attempt_id": "cycle09_att02_h0_r4",
+      "donor_snapshot_elems": 73631,
+      "target_snapshot_elems": 73631,
+      "cycle": 9,
+      "attempt_index": 2,
+      "proposed_advance_mm": 0.0125,
+      "predicted_extension_mm": 0.7112565750188083,
+      "actual_extension_mm": 0.0,
+      "predicted_minus_actual_mm": 0.7112565750188083,
+      "capsule_kind": "disc",
+      "capsule_count": 1,
+      "capsules": [
+        {
+          "id": "predictive_0",
+          "component_id": "primary",
+          "role": "primary",
+          "kind": "disc",
+          "origin_xy_mm": [
+            34.730541359,
+            62.73084226
+          ],
+          "direction_xy": [
+            0.8078862667587806,
+            -0.5893384256796432
+          ],
+          "ahead_length_mm": 1.8512565750188084,
+          "lateral_half_width_mm": 0.7124999999999999,
+          "behind_length_mm": 0.1425,
+          "core_h_mm": 0.1425,
+          "ring1_width_mm": 0.285,
+          "ring2_width_mm": 0.285,
+          "ring1_h_mm": 0.285,
+          "ring2_h_mm": 0.57,
+          "predicted_extension_mm": 0.7112565750188083,
+          "direction_uncertain": true,
+          "active": true
+        }
+      ],
+      "active_component_count": 1,
+      "inactive_component_count": 0,
+      "expired_capsules_ids": [],
+      "expired_samples": [],
+      "retry_region_active": true,
+      "retry_expired": false,
+      "retry_bbox_mm": [
+        33.590541359,
+        35.928962,
+        60.881989,
+        63.87084226
+      ],
+      "adaptive": {
+        "enabled": true,
+        "nominal_advance_mm": 0.0125,
+        "advance_mm": 0.00625,
+        "factor": 0.5,
+        "bounds_mm": [
+          0.00625,
+          0.0125
+        ],
+        "low_growth_streak": 0,
+        "low_growth_streak_required": 2,
+        "target_extension_mm": 1.71,
+        "restore_multiplier": 1.25,
+        "predicted_extension_at_nominal_mm": 0.7112565750188083,
+        "predicted_extension_at_selected_advance_mm": 0.3556282875094042,
+        "policy": "predictive_adaptive_advance_v2",
+        "v2_enabled": true,
+        "normal_min_factor": 0.5,
+        "breach_rollback_may_go_below_normal_min_only_after_gate_breach": true,
+        "events": [
+          {
+            "attempt_id": "cycle02_att03_h0",
+            "action": "reduce_factor",
+            "extension_mm": 2.066059119224934,
+            "predicted_at_nominal_mm": 2.0660591192249345,
+            "factor_before": 1.0,
+            "factor_after": 0.8276626666140574
+          },
+          {
+            "attempt_id": "cycle03_att05_h0",
+            "action": "reduce_factor",
+            "extension_mm": 4.1086391526066235,
+            "predicted_at_nominal_mm": 4.10863915260662,
+            "factor_before": 0.8276626666140574,
+            "factor_after": 0.5
+          },
+          {
+            "attempt_id": "cycle04_att07_h1",
+            "action": "reduce_factor",
+            "extension_mm": 3.6027131663559766,
+            "predicted_at_nominal_mm": 7.205426332711963,
+            "factor_before": 0.5,
+            "factor_after": 0.5
+          },
+          {
+            "attempt_id": "cycle05_att03_h1_r4",
+            "action": "reduce_factor",
+            "extension_mm": 3.766928389198619,
+            "predicted_at_nominal_mm": 7.533856778397233,
+            "factor_before": 0.5,
+            "factor_after": 0.5
+          },
+          {
+            "attempt_id": "cycle06_att03_h1_r4",
+            "action": "reduce_factor",
+            "extension_mm": 3.5009889569510477,
+            "predicted_at_nominal_mm": 7.001977913902106,
+            "factor_before": 0.5,
+            "factor_after": 0.5
+          },
+          {
+            "attempt_id": "cycle07_att04_h1_r4",
+            "action": "reduce_factor",
+            "extension_mm": 3.1471748848011445,
+            "predicted_at_nominal_mm": 6.294349769602284,
+            "factor_before": 0.5,
+            "factor_after": 0.5
+          },
+          {
+            "attempt_id": "cycle08_att03_h1_r4",
+            "action": "reduce_factor",
+            "extension_mm": 6.443952596714924,
+            "predicted_at_nominal_mm": 12.887905193429837,
+            "factor_before": 0.5,
+            "factor_after": 0.5
+          }
+        ]
+      },
+      "rebuilt_elems": null,
+      "zone_elem_counts": {
+        "target_field_snapshot_mesh_only": true,
+        "core": 15791,
+        "wake": 11254,
+        "annulus": 3249,
+        "strict_core_incident": 4076,
+        "ring1": 4546,
+        "ring2": 3741,
+        "outside_target_coarse": 46304,
+        "total": 73631
+      },
+      "h_guard_passed": null,
+      "core_incident_passed": null,
+      "core_incident_audit": {
+        "passed": null,
+        "mode": "target_field_evaluation_only"
+      },
+      "rebuild_executed": false,
+      "coverage_d030": {
+        "threshold": 0.3,
+        "n_target_nodes": 8681,
+        "covered_any_count": 8681,
+        "covered_any_fraction": 1.0,
+        "covered_core_count": 8681,
+        "covered_core_fraction": 1.0,
+        "uncovered_core_count": 0,
+        "uncovered_core_samples": [],
+        "all_d030_core_covered": true,
+        "uncovered_any_count": 0
+      },
+      "coverage_mode": "self_final_state_not_independent",
+      "base_inp_note": "c3 lpc step0 base deck",
+      "elapsed_sec": 6.127,
+      "criteria_checks": {
+        "rebuilt_elems_le_14000": null,
+        "h_guard_passed": null,
+        "core_incident_passed": null,
+        "no_d030_uncovered_core": true,
+        "old_capsules_expired": true
+      }
+    }
+  ],
+  "images": [
+    {
+      "label": "predictive_case2_early_c2",
+      "snapshot_path": "replay_snapshot_predictive_case2_early_c2.json",
+      "elems": 9107,
+      "zones": {
+        "core": 3798,
+        "wake": 144,
+        "annulus": 406,
+        "strict_core_incident": 0,
+        "ring1": 1081,
+        "ring2": 722,
+        "transition": 1803,
+        "local_patch": 0,
+        "outside_target_coarse": 3100,
+        "total": 9107
+      },
+      "transition_id": "cycle02_att02_h0->cycle02_att02_h0"
+    },
+    {
+      "label": "predictive_case2_middle_c4",
+      "snapshot_path": "replay_snapshot_predictive_case2_middle_c4.json",
+      "elems": 7123,
+      "zones": {
+        "core": 1558,
+        "wake": 1187,
+        "annulus": 0,
+        "strict_core_incident": 356,
+        "ring1": 382,
+        "ring2": 345,
+        "transition": 727,
+        "local_patch": 0,
+        "outside_target_coarse": 4838,
+        "total": 7123
+      },
+      "transition_id": "cycle04_att01_h0->cycle04_att01_h0"
+    },
+    {
+      "label": "predictive_case2_final_c9",
+      "snapshot_path": "replay_snapshot_predictive_case2_final_c9.json",
+      "elems": 12948,
+      "zones": {
+        "core": 5387,
+        "wake": 3273,
+        "annulus": 0,
+        "strict_core_incident": 1125,
+        "ring1": 1416,
+        "ring2": 1559,
+        "transition": 2975,
+        "local_patch": 0,
+        "outside_target_coarse": 4586,
+        "total": 12948
+      },
+      "transition_id": "cycle08_att02_h0->cycle09_att03_h1"
+    }
+  ],
+  "criteria": {
+    "predictive_case2_all_d030_core_covered": true,
+    "predictive_case2_all_d030_any_covered": true,
+    "all_case2_rebuilt_elems_le_14000": true,
+    "all_case2_h_guards_passed": true,
+    "all_case2_core_incident_passed": true,
+    "case2_rebuilt_elem_range": [
+      7123,
+      13349
+    ],
+    "core_nonaccumulation": {
+      "early_core": 3798,
+      "middle_core": 1558,
+      "final_core": 5387,
+      "final_total": 12948,
+      "v1_final_core": 18368,
+      "v1_final_total": 27607,
+      "final_core_reduction_pct": 70.67,
+      "final_total_reduction_pct": 53.1
+    },
+    "old_capsules_expired": {
+      "final_expired_ids": [
+        "secondary_1"
+      ],
+      "expired_samples_noncore": [
+        {
+          "component_id": "secondary_1",
+          "xy": [
+            0.9101825073206908,
+            0.6157361772206502
+          ],
+          "target_h": 0.00375,
+          "zone": "wake_core",
+          "is_core": true
+        },
+        {
+          "component_id": "secondary_1",
+          "xy": [
+            1.0449352868076596,
+            0.6075698793730074
+          ],
+          "target_h": 0.0075,
+          "zone": "predictive_capsule_ring1",
+          "is_core": false
+        },
+        {
+          "component_id": "secondary_1",
+          "xy": [
+            1.0898528799699825,
+            0.6048477800904599
+          ],
+          "target_h": 0.015,
+          "zone": "predictive_capsule_ring2",
+          "is_core": false
+        },
+        {
+          "component_id": "secondary_1",
+          "xy": [
+            0.9101471200300177,
+            0.61515224850954
+          ],
+          "target_h": 0.00375,
+          "zone": "wake_core",
+          "is_core": true
+        }
+      ],
+      "expired_sample_core_count": 2
+    },
+    "historical_reduced_case2_rejections": {
+      "c6att1_uncovered_any": 65,
+      "c6att1_uncovered_core": 167,
+      "c6att1_actual_ext_mm": 0.27545883131241217,
+      "c6att1_capsule_cap_mm": 0.075,
+      "note": "historical unpredicted first jump 0.2755mm=36.7*l0 exceeds max10*l0 V2 capsule cap; cannot be covered without hard-coded path or larger cap. Retry cycles c6att2/3 have zero uncovered-any; remaining core-uncovered nodes lie in graded ring1/ring2 (h=l0/2l0), inside refined target field.",
+      "c6att2_uncovered_core": 1,
+      "c6att2_uncovered_any": 0,
+      "c6att3_uncovered_core": 14,
+      "c6att3_uncovered_any": 0
+    },
+    "historical_case3_reduced": {
+      "uncovered_core": 7,
+      "uncovered_any": 0,
+      "coverage_mode": "causal_donor_model_to_target_snapshot",
+      "rebuild_executed": false,
+      "note": "target-field evaluation on saved snapshot; all d>=0.30 nodes covered by target field (any); 7 core-uncovered lie in graded ring1"
+    },
+    "case3_lpc_target_field": {
+      "uncovered_core": 0,
+      "uncovered_any": 0,
+      "rebuild_executed": false,
+      "note": "target-field evaluation on saved LPC final snapshot after enabling V2 reduced target field; no full rebuild executed (bounded replay)"
+    },
+    "acceptance_recommendation": "Predictive Case2 V2 offline replay: all 3 representative cycles coverage d>=0.30 core=100%, elements 7,123-12,948 <=14,000, h-guards and strict incident audit PASS, final core 5,387 vs V1 18,368, final total 12,948 vs27,607, old capsule expired. Historical reduced Case2 c6att1 unpredicted 36.7*l0 jump exceeds max10*l0 cap; subsequent retry any-coverage100%; disclosed; fresh predictive validation acceptable."
+  }
+}

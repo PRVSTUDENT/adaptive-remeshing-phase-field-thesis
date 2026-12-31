@@ -24,6 +24,7 @@ imported lazily by the CLI.
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
 import datetime as _dt
 import hashlib
@@ -1169,6 +1170,92 @@ def _predictive_cfg(cfg: Dict[str, Any]) -> Dict[str, Any]:
     return (cfg.get("cycle") or {}).get("predictive_refinement") or {}
 
 
+def _predictive_v2_cfg(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    pc = _predictive_cfg(cfg)
+    v2 = pc.get("v2")
+    return v2 if isinstance(v2, dict) else {}
+
+
+def _predictive_v2_enabled(cfg: Dict[str, Any]) -> bool:
+    pc = _predictive_cfg(cfg)
+    v2 = _predictive_v2_cfg(cfg)
+    return bool(pc.get("v2_enabled", False)
+                or str(pc.get("version") or "").strip().lower() == "v2"
+                or v2.get("enabled", False))
+
+
+def v2_element_budget_status(cfg: Dict[str, Any], elems: int) -> Dict[str, Any]:
+    v2 = _predictive_v2_cfg(cfg)
+    b = v2.get("element_budget") or {}
+    target_max = int(b.get("target_max", 14000))
+    review_max = int(b.get("review_max", 16000))
+    n = int(elems)
+    status = ("within_target" if n <= target_max else
+              ("above_target_within_review_cap" if n <= review_max else "review_required_above_cap"))
+    return {"target_max": target_max, "review_max": review_max, "elems": n,
+            "status": status, "target_exceeded": bool(n > target_max),
+            "review_cap_exceeded": bool(n > review_max),
+            "shrink_scales": [float(x) for x in (b.get("shrink_scales") or [1.0, 0.75, 0.5, 0.25, 0.1])]}
+
+
+def assert_v2_element_budget_solvable(cfg: Dict[str, Any], elems: int) -> Dict[str, Any]:
+    st = v2_element_budget_status(cfg, elems)
+    if st["review_cap_exceeded"]:
+        raise RuntimeError(
+            f"ELEMENT_BUDGET_EXCEEDED_REVIEW_REQUIRED: final_elems={st['elems']} > "
+            f"review_max={st['review_max']}; target_max={st['target_max']}; solver not run")
+    return st
+
+
+def _classify_v2_active_components(obs: List[Dict[str, Any]], cfg: Dict[str, Any]) -> Dict[str, Any]:
+    """Fresh per-cycle active-tip classification (no cumulative capsule memory)."""
+    if not obs:
+        return {"active": [], "inactive": [], "current": []}
+    l0 = float(cfg["l0_mm"])
+    v2 = _predictive_v2_cfg(cfg)
+    eps = float(v2.get("active_growth_l0_mult", 0.05)) * l0
+    prev_acc = [o for o in obs[:-1] if o.get("accepted")]
+    prev = prev_acc[-1] if prev_acc else (obs[-2] if len(obs) >= 2 else None)
+    cur = obs[-1]
+    enriched = []
+    if not cur.get("components"):
+        return {"active": [], "inactive": [], "current": []}
+    if prev is None:
+        for c in cur["components"]:
+            cc = copy.deepcopy(c); cc["growth_mm"] = None; cc["new_component"] = False
+            cc["active"] = True
+            enriched.append(cc)
+    else:
+        pcomps = prev.get("components") or []
+        for c in cur["components"]:
+            cc = copy.deepcopy(c)
+            tx, ty = cc["tip_xy_mm"]
+            if pcomps:
+                near = min(pcomps, key=lambda q: math.hypot(q["tip_xy_mm"][0] - tx, q["tip_xy_mm"][1] - ty))
+                growth = math.hypot(tx - near["tip_xy_mm"][0], ty - near["tip_xy_mm"][1])
+            else:
+                growth = None
+            cc["growth_mm"] = None if growth is None else float(growth)
+            cc["new_component"] = bool(not pcomps or (growth is not None and growth > max(eps, 2.0 * l0)))
+            cc["active"] = bool(growth is None or growth > eps or len(cur["components"]) == 1)
+            enriched.append(cc)
+    active = [c for c in enriched if c.get("active")]
+    if not active:
+        lead = max(enriched, key=lambda c: (float(c.get("node_count") or 0), c["tip_xy_mm"][0]))
+        lead["active"] = True
+        active = [lead]
+    active.sort(key=lambda c: (-(float(c.get("growth_mm") or 0.0)), -int(c.get("node_count") or 0)))
+    for i, c in enumerate(active):
+        c["component_id"] = "primary" if i == 0 else "secondary_%d" % (i - 1)
+        c["role"] = "primary" if i == 0 else "secondary"
+    inactive = []
+    for i, c in enumerate([c for c in enriched if not c.get("active")]):
+        c["component_id"] = "inactive_%d" % i
+        c["role"] = "inactive"
+        inactive.append(c)
+    return {"active": active, "inactive": inactive, "current": enriched}
+
+
 def _components_from_history_row(row: Dict[str, Any]) -> List[Dict[str, Any]]:
     comps = row.get("damage_components") or row.get("d_ge05_components") or []
     out = []
@@ -1228,6 +1315,7 @@ def predict_tip_extensions(observations: List[Dict[str, Any]], proposed_advance_
                            cfg: Dict[str, Any]) -> List[Dict[str, Any]]:
     """Predict primary+secondary tip extension/direction from prior accepted/rejected observations."""
     pc = _predictive_cfg(cfg); l0 = float(cfg["l0_mm"]); caps = pc.get("capsule") or {}
+    v2 = _predictive_v2_enabled(cfg)
     min_samples = int(caps.get("uncertain_direction_min_samples", 2))
     ang_lim = float(caps.get("uncertain_direction_angle_deg", 20.0))
     adv = max(0.0, float(proposed_advance_mm))
@@ -1268,11 +1356,11 @@ def predict_tip_extensions(observations: List[Dict[str, Any]], proposed_advance_
                 if math.degrees(math.acos(dot)) > ang_lim + 1e-9:
                     uncertain = True
                     break
-        ahead = min(float(caps.get("max_ahead_l0_mult", 12.0)) * l0,
+        ahead = min(float(caps.get("max_ahead_l0_mult", 10.0 if v2 else 12.0)) * l0,
                     max(float(caps.get("min_ahead_l0_mult", 6.0)) * l0,
                         pred_ext + float(caps.get("safety_ahead_l0_mult", 4.0)) * l0))
-        halfw = max(float(caps.get("min_lateral_half_l0_mult", 3.0)) * l0,
-                    float(caps.get("lateral_half_fraction", 0.35)) * ahead)
+        halfw = max(float(caps.get("min_lateral_half_l0_mult", 2.5 if v2 else 3.0)) * l0,
+                    float(caps.get("lateral_half_fraction", 0.30 if v2 else 0.35)) * ahead)
         results.append({
             "component_id": comp.get("component_id"), "role": comp.get("role"),
             "tip_xy_mm": tip, "bbox_mm": comp["bbox_mm"], "node_count": comp.get("node_count"),
@@ -1286,7 +1374,7 @@ def predict_tip_extensions(observations: List[Dict[str, Any]], proposed_advance_
 
 
 def build_predictive_capsules(tips: List[Dict[str, Any]], cfg: Dict[str, Any]) -> List[Dict[str, Any]]:
-    pc = _predictive_cfg(cfg); caps = pc.get("capsule") or {}; l0 = float(cfg["l0_mm"])
+    pc = _predictive_cfg(cfg); caps = pc.get("capsule") or {}; l0 = float(cfg["l0_mm"]); v2 = _predictive_v2_enabled(cfg)
     out = []
     for i, t in enumerate(tips):
         ox, oy = t["tip_xy_mm"]; ahead = float(t["ahead_length_mm"]); halfw = float(t["lateral_half_width_mm"])
@@ -1299,37 +1387,76 @@ def build_predictive_capsules(tips: List[Dict[str, Any]], cfg: Dict[str, Any]) -
             "ahead_length_mm": float(ahead), "lateral_half_width_mm": float(halfw),
             "behind_length_mm": float(caps.get("behind_l0_mult", 0.5)) * l0,
             "core_h_mm": float(caps.get("core_h_over_l0", 0.5)) * l0,
-            "ring1_width_mm": float(caps.get("ring1_width_l0_mult", 2.0)) * l0,
-            "ring2_width_mm": float(caps.get("ring2_width_l0_mult", 4.0)) * l0,
+            "ring1_width_mm": float(caps.get("ring1_width_l0_mult", 1.0 if v2 else 2.0)) * l0,
+            "ring2_width_mm": float(caps.get("ring2_width_l0_mult", 1.0 if v2 else 4.0)) * l0,
             "ring1_h_mm": float(caps.get("ring1_h_over_l0", 1.0)) * l0,
             "ring2_h_mm": float(caps.get("ring2_h_over_l0", 2.0)) * l0,
             "predicted_extension_mm": float(t.get("predicted_extension_mm", 0.0)),
             "direction_uncertain": bool(t.get("direction_uncertain", kind == "disc")),
+            "active": bool(t.get("active", True)),
         })
     return out
 
 
 def build_rejected_retry_region(cfg: Dict[str, Any], components: List[Dict[str, Any]],
-                                tip_xy_mm: Optional[List[float]] = None) -> Optional[Dict[str, Any]]:
+                                tip_xy_mm: Optional[List[float]] = None,
+                                prior_components: Optional[List[Dict[str, Any]]] = None) -> Optional[Dict[str, Any]]:
     pc = _predictive_cfg(cfg); rr = pc.get("rejected_retry") or {}
     if not bool(rr.get("enabled", True)) or not components:
         return None
-    l0 = float(cfg["l0_mm"]); margin = float(rr.get("safety_margin_l0_mult", 4.0)) * l0
-    xs = []; ys = []
-    for c in components:
-        b = c.get("bbox_mm") or []
-        t = c.get("tip_xy_mm") or []
-        if len(b) >= 4:
-            xs.extend([float(b[0]), float(b[1])]); ys.extend([float(b[2]), float(b[3])])
-        if len(t) >= 2:
-            xs.append(float(t[0])); ys.append(float(t[1]))
-    if tip_xy_mm and len(tip_xy_mm) >= 2:
-        xs.append(float(tip_xy_mm[0])); ys.append(float(tip_xy_mm[1]))
+    l0 = float(cfg["l0_mm"]); v2 = _predictive_v2_enabled(cfg)
+    margin = float(rr.get("safety_margin_l0_mult", 4.0)) * l0
+    xs = []; ys = []; regions = []
+    if v2 and prior_components:
+        def add_region(pxs, pys, newflag, cid=None):
+            if not pxs or not pys:
+                return
+            x0, x1, y0, y1 = min(pxs), max(pxs), min(pys), max(pys)
+            xs.extend([x0, x1]); ys.extend([y0, y1])
+            regions.append({"bbox_mm": [x0 - margin, x1 + margin, y0 - margin, y1 + margin],
+                            "rejected_extent_bbox_mm": [x0, x1, y0, y1],
+                            "component_id": cid, "new_component_or_extent": bool(newflag)})
+        for c in components:
+            b = [float(x) for x in (c.get("bbox_mm") or [])]
+            t = [float(x) for x in (c.get("tip_xy_mm") or [])]
+            if len(t) < 2:
+                continue
+            near = min(prior_components, key=lambda q: math.hypot(float(q["tip_xy_mm"][0]) - t[0], float(q["tip_xy_mm"][1]) - t[1]))
+            pbbox = [float(x) for x in (near.get("bbox_mm") or [])]
+            ptip = [float(x) for x in near["tip_xy_mm"]]
+            overlaps = bool(len(b) >= 4 and len(pbbox) >= 4 and b[0] <= pbbox[1] + 1e-9 and b[1] >= pbbox[0] - 1e-9 and b[2] <= pbbox[3] + 1e-9 and b[3] >= pbbox[2] - 1e-9)
+            if len(b) < 4 or (math.hypot(t[0] - ptip[0], t[1] - ptip[1]) > 2.0 * l0 and not overlaps):
+                add_region([b[0], b[1], t[0]] if len(b) >= 4 else [t[0]],
+                           [b[2], b[3], t[1]] if len(b) >= 4 else [t[1]], True, c.get("component_id"))
+                continue
+            pxs = [ptip[0], t[0]]; pys = [ptip[1], t[1]]; newext = False
+            if len(b) >= 4 and len(pbbox) >= 4:
+                if b[0] < pbbox[0] - 1e-9: pxs.append(b[0]); pys.append(t[1]); newext = True
+                if b[1] > pbbox[1] + 1e-9: pxs.append(b[1]); pys.append(t[1]); newext = True
+                if b[2] < pbbox[2] - 1e-9: pys.append(b[2]); pxs.append(t[0]); newext = True
+                if b[3] > pbbox[3] + 1e-9: pys.append(b[3]); pxs.append(t[0]); newext = True
+            # existing component: retry only newly rejected extent/tip beyond prior accepted component
+            add_region(pxs, pys, newext, c.get("component_id"))
+        if tip_xy_mm and len(tip_xy_mm) >= 2:
+            add_region([float(tip_xy_mm[0])], [float(tip_xy_mm[1])], False, "primary_tip")
+        # merge exact duplicates / keep localized separate regions
+    else:
+        for c in components:
+            b = c.get("bbox_mm") or []
+            t = c.get("tip_xy_mm") or []
+            if len(b) >= 4:
+                xs.extend([float(b[0]), float(b[1])]); ys.extend([float(b[2]), float(b[3])])
+            if len(t) >= 2:
+                xs.append(float(t[0])); ys.append(float(t[1]))
+        if tip_xy_mm and len(tip_xy_mm) >= 2:
+            xs.append(float(tip_xy_mm[0])); ys.append(float(tip_xy_mm[1]))
     if not xs or not ys:
         return None
     return {"enabled": True, "bbox_mm": [min(xs) - margin, max(xs) + margin, min(ys) - margin, max(ys) + margin],
             "rejected_extent_bbox_mm": [min(xs), max(xs), min(ys), max(ys)],
-            "safety_margin_mm": margin, "source": "rejected_damage_extent_plus_tip_plus_4l0"}
+            "regions": regions if (v2 and prior_components and regions) else None,
+            "safety_margin_mm": margin,
+            "source": ("rejected_new_damage_extent_plus_tip_plus_4l0_separate_regions" if (v2 and prior_components) else "rejected_damage_extent_plus_tip_plus_4l0")}
 
 
 def adaptive_advance_selection(cfg: Dict[str, Any], history_rows: List[Dict[str, Any]],
@@ -1339,7 +1466,10 @@ def adaptive_advance_selection(cfg: Dict[str, Any], history_rows: List[Dict[str,
     if nominal is None:
         nominal = _clean_float((cfg.get("cycle") or {}).get("u2_advance_mm")) or 0.0
     enabled = bool(pc.get("enabled", False) and ac.get("enabled", False))
-    min_factor = max(1e-9, float(ac.get("min_factor", 0.25)))
+    v2 = _predictive_v2_enabled(cfg)
+    min_factor = max(1e-9, float(ac.get("min_factor", 0.5 if v2 else 0.25)))
+    if v2:
+        min_factor = max(0.5, min(1.0, min_factor))
     max_factor = min(1.0, float(ac.get("max_factor", 1.0)))
     restore = max(1.0, min(1.25, float(ac.get("restore_multiplier", 1.25))))
     need_low = max(1, int(ac.get("low_growth_streak_required", 2)))
@@ -1395,7 +1525,10 @@ def adaptive_advance_selection(cfg: Dict[str, Any], history_rows: List[Dict[str,
         "target_extension_mm": float(target), "restore_multiplier": restore,
         "predicted_extension_at_nominal_mm": float(pred_at_nom),
         "predicted_extension_at_selected_advance_mm": float(rate * advance),
-        "policy": "predictive_adaptive_advance" if enabled else "nominal",
+        "policy": "predictive_adaptive_advance_v2" if (enabled and v2) else ("predictive_adaptive_advance" if enabled else "nominal"),
+        "v2_enabled": bool(v2),
+        "normal_min_factor": float(min_factor),
+        "breach_rollback_may_go_below_normal_min_only_after_gate_breach": bool(v2),
         "events": events,
     }
 
@@ -1405,25 +1538,74 @@ def build_predictive_context(cfg: Dict[str, Any], history_rows: List[Dict[str, A
     pc = _predictive_cfg(cfg)
     if not bool(pc.get("enabled", False)):
         return {"enabled": False}
+    v2 = _predictive_v2_enabled(cfg)
     obs = _predictive_observations(history_rows)
     if not obs and donor_summary:
         fake = dict(donor_summary); fake["kind"] = "COARSE_DONOR"; fake["accepted"] = True
         obs = _predictive_observations([fake])
-    tips = predict_tip_extensions(obs, proposed_advance_mm, cfg) if obs else []
+    inactive_components = []
+    active_class = None
+    if v2 and obs:
+        active_class = _classify_v2_active_components(obs, cfg)
+        active = copy.deepcopy(active_class["active"])
+        inactive_components = copy.deepcopy(active_class["inactive"])
+        if active:
+            obs_pred = copy.deepcopy(obs)
+            obs_pred[-1]["components"] = active
+            tips = predict_tip_extensions(obs_pred, proposed_advance_mm, cfg) if obs_pred else []
+        else:
+            tips = []
+    else:
+        tips = predict_tip_extensions(obs, proposed_advance_mm, cfg) if obs else []
+    for t in tips:
+        t["active"] = True
     capsules = build_predictive_capsules(tips, cfg)
     retry_region = None
     last_row = next((r for r in reversed(history_rows or []) if isinstance(r, dict) and r.get("kind") == "CYCLE_ATTEMPT"), None)
+    retry_expired = True
     if last_row is not None and not bool(last_row.get("accepted")):
         comps = _components_from_history_row(last_row)
         last_tip = None
         if last_row.get("primary_tip_x_mm") is not None and last_row.get("primary_tip_y_mm") is not None:
             last_tip = [float(last_row["primary_tip_x_mm"]), float(last_row["primary_tip_y_mm"])]
-        retry_region = build_rejected_retry_region(cfg, comps, last_tip)
+        prior_comps_for_retry = None
+        if v2:
+            for rrrow in reversed(history_rows or []):
+                if not isinstance(rrrow, dict):
+                    continue
+                if rrrow is last_row:
+                    continue
+                if rrrow.get("kind") == "COARSE_DONOR" or (rrrow.get("kind") == "CYCLE_ATTEMPT" and rrrow.get("accepted")):
+                    prior_comps_for_retry = _components_from_history_row(rrrow)
+                    break
+        retry_region = build_rejected_retry_region(cfg, comps, last_tip, prior_components=prior_comps_for_retry)
+        retry_expired = False
+        if isinstance(retry_region, dict):
+            retry_region["retry_cycle"] = last_row.get("cycle")
+            retry_region["expires_after_retry_cycle"] = True
+    previous_capsules = []
+    if v2 and history_rows:
+        for r in reversed(history_rows or []):
+            pctx = r.get("predictive_context") if isinstance(r, dict) else None
+            if isinstance(pctx, dict) and pctx.get("capsules"):
+                previous_capsules = [c.get("component_id") or c.get("id") for c in pctx.get("capsules") or []]
+                break
+    active_ids = {c.get("component_id") for c in capsules}
+    expired_capsules = [cid for cid in previous_capsules if cid not in active_ids] if v2 else []
     adaptive = adaptive_advance_selection(cfg, history_rows, proposed_advance_mm)
     return {
-        "enabled": True, "observations_count": len(obs),
+        "enabled": True, "version": "v2" if v2 else "v1",
+        "observations_count": len(obs),
         "latest_observation": obs[-1] if obs else None,
         "tips": tips, "capsules": capsules, "retry_region": retry_region,
+        "retry_region_active": bool(retry_region is not None and not retry_expired),
+        "retry_expired": bool(v2 and retry_region is None),
+        "inactive_components": inactive_components,
+        "active_component_count": len(tips),
+        "inactive_component_count": len(inactive_components),
+        "previous_capsules_ids": previous_capsules if v2 else [],
+        "expired_capsules_ids": expired_capsules,
+        "expired_capsules_count": len(expired_capsules),
         "adaptive_advance": adaptive,
         "predicted_extension_mm": float(next((t["predicted_extension_mm"] for t in tips if t.get("role") == "primary"), 0.0)),
         "direction_uncertain": bool(next((t["direction_uncertain"] for t in tips if t.get("role") == "primary"), True)),
@@ -1460,15 +1642,20 @@ def predictive_target_at_point(ctx: Dict[str, Any], l0: float, x: float, y: floa
                 apply(hr2, "predictive_capsule_ring2")
     rr = ctx.get("retry_region")
     if isinstance(rr, dict) and rr.get("enabled"):
-        x0, x1, y0, y1 = (float(v) for v in rr["bbox_mm"])
-        if x0 - 1e-12 <= x <= x1 + 1e-12 and y0 - 1e-12 <= y <= y1 + 1e-12:
-            apply(0.5 * l0, "predictive_retry_core")
-        else:
-            r1 = 2.0 * l0; r2 = 4.0 * l0
-            if x0 - r1 <= x <= x1 + r1 and y0 - r1 <= y <= y1 + r1:
-                apply(1.0 * l0, "predictive_retry_ring1")
-            elif x0 - r1 - r2 <= x <= x1 + r1 + r2 and y0 - r1 - r2 <= y <= y1 + r1 + r2:
-                apply(2.0 * l0, "predictive_retry_ring2")
+        retry_boxes = rr.get("regions") if isinstance(rr.get("regions"), list) and rr.get("regions") else [rr]
+        for rb in retry_boxes:
+            bb = rb.get("bbox_mm") if isinstance(rb, dict) else None
+            if not (isinstance(bb, (list, tuple)) and len(bb) >= 4):
+                continue
+            x0, x1, y0, y1 = (float(v) for v in bb[:4])
+            if x0 - 1e-12 <= x <= x1 + 1e-12 and y0 - 1e-12 <= y <= y1 + 1e-12:
+                apply(0.5 * l0, "predictive_retry_core")
+            else:
+                r1 = 2.0 * l0; r2 = 4.0 * l0
+                if x0 - r1 <= x <= x1 + r1 and y0 - r1 <= y <= y1 + r1:
+                    apply(1.0 * l0, "predictive_retry_ring1")
+                elif x0 - r1 - r2 <= x <= x1 + r1 + r2 and y0 - r1 - r2 <= y <= y1 + r1 + r2:
+                    apply(2.0 * l0, "predictive_retry_ring2")
     return {"target_h_mm": target, "zone": zone}
 
 
