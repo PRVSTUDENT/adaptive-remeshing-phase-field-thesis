@@ -1,0 +1,900 @@
+{
+  "schema": "HARVEST_3JOBS_STATUS_20261231_V1",
+  "date": "20261231",
+  "observed_utc": "2026-12-31T10:28:48Z",
+  "cases": {
+    "1432524": {
+      "schema": "CASE3_HARVEST_20261231_V1",
+      "job_id": "1432524",
+      "pbs": {
+        "state": "F",
+        "substate": "92",
+        "exit_status": 0,
+        "queue": "longq",
+        "walltime": "15:20:19",
+        "host": "mnode005/0",
+        "session_id": "803140",
+        "stime_utc": "2026-12-30T18:28:40Z",
+        "obittime_utc": "2026-12-31T09:49:05Z",
+        "run_dir_name": "mode1_autodrv_c3_v2d030_reduced_fresh_r1_lq64_entryq",
+        "scheduler_error_path": "/home/pr21vyci/PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1.e1432524",
+        "scheduler_log_tail": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_FINISHED"
+      },
+      "driver": {
+        "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+        "phase": "terminal",
+        "termination_reason": "GATE_BREACH_AFTER_4_ATTEMPTS_MAX_HALVINGS_3_PRESERVE_FOR_REVIEW",
+        "severed": false,
+        "checkpoint_path": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_r1_lq64_entryq/checkpoint.json",
+        "checkpoint_saved_utc": "2026-12-31T09:48:57Z",
+        "accepted_cycles": 9,
+        "current_cycle": 10,
+        "attempt_index": 4,
+        "halving_level": 3,
+        "rejected_streak_in_cycle": 4,
+        "history_seq": 42,
+        "resume_epoch": 0,
+        "peak_rf2_kN": 4.8254016,
+        "final_rf2_kN": 1.5713961,
+        "final_rf2_pct_peak": 32.5651,
+        "last_mtime_utc": "09:48:57Z"
+      },
+      "latest_accepted": {
+        "cycle": 9,
+        "attempt_id": "cycle09_att02_h0",
+        "status": "ACCEPTED_SNAP_EXCEPTION",
+        "elems": 30081,
+        "u2_end_mm": 0.12100387,
+        "rf2_end_kN": 1.5713961,
+        "rf2_pct_of_peak": 32.5651,
+        "tip_xy_mm": [
+          34.53703268,
+          62.66054599
+        ],
+        "tip_max_x_mm": 34.53703268,
+        "max_d_end": 1.0,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "snap_exception_applied": true,
+        "snap_exception_reasons": [
+          "RF2_HOLD_JUMP_-7.8561PCT_OUTSIDE_PM5PCT"
+        ],
+        "solver_wall_sec": 1058.747725,
+        "preprocessing_wall_sec": 473.157259
+      },
+      "final_attempt": {
+        "cycle": 10,
+        "attempt_id": "cycle10_att04_h3",
+        "status": "REJECTED_GATE_BREACH",
+        "elems": 30380,
+        "u2_end_mm": 0.12256637,
+        "rf2_end_kN": 1.3406208,
+        "rf2_pct_of_peak": 27.7826,
+        "tip_xy_mm": [
+          34.553199716,
+          61.905199242
+        ],
+        "max_d_end": 1.0,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-15.7392PCT_OUTSIDE_PM5PCT"
+        ],
+        "snap_exception_applied": false,
+        "solver_wall_sec": 650.678143,
+        "preprocessing_wall_sec": 499.077484
+      },
+      "stop_chain": {
+        "cycle10_attempts": [
+          {
+            "attempt_id": "cycle10_att01_h0",
+            "status": "REJECTED_GATE_BREACH",
+            "u2_end_mm": 0.13350387,
+            "rf2_end_kN": 1.4553254,
+            "rf2_pct_of_peak": 30.1597,
+            "elems": 30380,
+            "reasons": [
+              "RF2_HOLD_JUMP_-15.7392PCT_OUTSIDE_PM5PCT"
+            ]
+          },
+          {
+            "attempt_id": "cycle10_att02_h1",
+            "status": "REJECTED_GATE_BREACH",
+            "u2_end_mm": 0.12725387,
+            "rf2_end_kN": 1.3900145,
+            "rf2_pct_of_peak": 28.8062,
+            "elems": 30380,
+            "reasons": [
+              "RF2_HOLD_JUMP_-15.7392PCT_OUTSIDE_PM5PCT"
+            ]
+          },
+          {
+            "attempt_id": "cycle10_att03_h2",
+            "status": "REJECTED_GATE_BREACH",
+            "u2_end_mm": 0.12412887,
+            "rf2_end_kN": 1.3571288,
+            "rf2_pct_of_peak": 28.1247,
+            "elems": 30380,
+            "reasons": [
+              "RF2_HOLD_JUMP_-15.7392PCT_OUTSIDE_PM5PCT"
+            ]
+          },
+          {
+            "attempt_id": "cycle10_att04_h3",
+            "status": "REJECTED_GATE_BREACH",
+            "u2_end_mm": 0.12256637,
+            "rf2_end_kN": 1.3406208,
+            "rf2_pct_of_peak": 27.7826,
+            "elems": 30380,
+            "reasons": [
+              "RF2_HOLD_JUMP_-15.7392PCT_OUTSIDE_PM5PCT"
+            ]
+          }
+        ],
+        "halving_progression_mm": [
+          0.0125,
+          0.00625,
+          0.003125,
+          0.0015625
+        ],
+        "guard_reason": "RF2_HOLD_JUMP_OUTSIDE_PM5PCT",
+        "continuation_possible_unchanged_resume": false,
+        "continuation_note": "Checkpoint parseable and preserved, but unchanged resume is a terminal no-op: halving_level=3 equals max_halvings=3, restart_last_accepted_on_resume=false, resume_from_accepted_cycle=null; continuation requires explicit reviewed restart/config or accepted-cycle continuation and new submission. None requested/submitted."
+      },
+      "attempts_summary": {
+        "total_history_rows": 42,
+        "accepted_cycle_attempts": 9,
+        "rejected_cycle_attempts": 32,
+        "cycle_attempts": 41,
+        "max_attempt_elems": 30380,
+        "final_attempt_elems": 30380,
+        "accepted_snapshots_counted_as_rejected_in_cost_bucket": 6
+      },
+      "cost": {
+        "actual_rejected_attempts": 32,
+        "actual_rejected_solver_sec": 25982.371,
+        "actual_rejected_solver_share_pct": 74.31,
+        "actual_rejected_driver_cycles": 78.04878048780488,
+        "total_solver_wall_sec_incl_rejected": 34964.421,
+        "total_driver_wall_sec": 55207.435,
+        "cost_breakdown_rejected_attempts_count": 32,
+        "cost_breakdown_rejected_solve_sec": 30232.827,
+        "cost_breakdown_rejected_preprocessing_sec": 17340.273,
+        "cost_breakdown_rejected_share_pct": 88.64,
+        "cost_breakdown_total_cycle_sec": 55207.435,
+        "cost_breakdown_note": "cost breakdown bucket includes accepted documented-snap/snap-exception attempts because strict accepted count is 3; actual rejected attempt-row solver share disclosed separately",
+        "cost_accounting_accepted_cycle_attempts_count": 3
+      },
+      "last_solver_checkpoint_mtime_utc": "2026-12-31T09:48:57Z/09:39:36Z",
+      "stalled": false,
+      "harvest_conclusion": "Not severed; deliberate preserve-for-review terminal stop, not PBS failure or hang; no continuation submitted.",
+      "snapshot_checks": {
+        "accepted_snapshot_sha256": "2B334E3871C2D4A5BCEC1E066575E64DBE14EC4D3F9BF826EBF7DFC2940EBF17",
+        "final_attempt_snapshot_sha256": "2787BDB1F67FDA9BE892548347551CEB6BCDF6BA8551A0C5905A99A4930215AE",
+        "central_hole_clearance_mm": 0.0,
+        "central_hole_arrival": true,
+        "right_edge_exit": false,
+        "right_edge_exit_nodes": 0,
+        "severance": false,
+        "accepted_components_d_ge_0p5": 1,
+        "accepted_primary_bbox_mm": [
+          10.0,
+          34.537,
+          60.208,
+          70.395
+        ],
+        "secondary_small_hole_damage_max": {
+          "lower_pin_hole": 0.0,
+          "upper_pin_hole": 0.0
+        },
+        "central_hole_rim_damage_max_final": 1.0
+      }
+    },
+    "1432180": {
+      "schema": "CASE3_HARVEST_20261231_V1",
+      "job_id": "1432180",
+      "pbs": {
+        "state": "F",
+        "substate": "92",
+        "exit_status": 0,
+        "queue": "longq",
+        "walltime": "27:44:41",
+        "host": "mnode005/1",
+        "session_id": "760347",
+        "stime_utc": "2026-12-30T05:54:57Z",
+        "obittime_utc": "2026-12-31T09:39:46Z",
+        "run_dir_name": "mode1_autodrv_c3_v2d030_fresh_r1_lq64_entryq",
+        "scheduler_error_path": "/home/pr21vyci/PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPC_C4_R6.e1432180",
+        "scheduler_log_tail": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_LPC_C4_R6_FINISHED"
+      },
+      "driver": {
+        "status": "STOPPED_PHYSICAL_SNAP_EVENT",
+        "phase": "terminal",
+        "termination_reason": "GATE_BREACH_AFTER_4_ATTEMPTS_MAX_HALVINGS_3_PRESERVE_FOR_REVIEW",
+        "severed": false,
+        "checkpoint_path": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_fresh_r1_lq64_entryq/checkpoint.json",
+        "checkpoint_saved_utc": "2026-12-31T09:39:36Z",
+        "accepted_cycles": 9,
+        "current_cycle": 10,
+        "attempt_index": 4,
+        "halving_level": 3,
+        "rejected_streak_in_cycle": 4,
+        "history_seq": 36,
+        "resume_epoch": 4,
+        "peak_rf2_kN": 4.8243558,
+        "final_rf2_kN": 1.5060401,
+        "final_rf2_pct_peak": 31.2174,
+        "last_mtime_utc": "09:39:36Z"
+      },
+      "latest_accepted": {
+        "cycle": 9,
+        "attempt_id": "cycle09_att02_h0_r4",
+        "status": "ACCEPTED_SNAP_EXCEPTION",
+        "elems": 73631,
+        "u2_end_mm": 0.12412887,
+        "rf2_end_kN": 1.5060401,
+        "rf2_pct_of_peak": 31.2174,
+        "tip_xy_mm": [
+          34.788962015,
+          62.021989082
+        ],
+        "tip_max_x_mm": 34.788962015,
+        "max_d_end": 1.0,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "snap_exception_applied": true,
+        "snap_exception_reasons": [
+          "RF2_HOLD_JUMP_-8.0103PCT_OUTSIDE_PM5PCT"
+        ],
+        "solver_wall_sec": 3449.496239,
+        "preprocessing_wall_sec": 2774.274985
+      },
+      "final_attempt": {
+        "cycle": 10,
+        "attempt_id": "cycle10_att04_h3_r4",
+        "status": "REJECTED_GATE_BREACH",
+        "elems": 75393,
+        "u2_end_mm": 0.12569137,
+        "rf2_end_kN": 1.3695343,
+        "rf2_pct_of_peak": 28.3879,
+        "tip_xy_mm": [
+          34.788962015,
+          62.021989082
+        ],
+        "max_d_end": 1.0,
+        "d_healing_count": 0,
+        "h_healing_count": 0,
+        "rejection_reasons": [
+          "RF2_HOLD_JUMP_-10.1584PCT_OUTSIDE_PM5PCT"
+        ],
+        "snap_exception_applied": false,
+        "solver_wall_sec": 2279.912022,
+        "preprocessing_wall_sec": 2327.88631
+      },
+      "stop_chain": {
+        "cycle10_attempts": [
+          {
+            "attempt_id": "cycle10_att01_h0_r4",
+            "status": "REJECTED_GATE_BREACH",
+            "u2_end_mm": 0.13662887,
+            "rf2_end_kN": 1.4836385,
+            "rf2_pct_of_peak": 30.7531,
+            "elems": 75393,
+            "reasons": [
+              "RF2_HOLD_JUMP_-10.1584PCT_OUTSIDE_PM5PCT"
+            ]
+          },
+          {
+            "attempt_id": "cycle10_att02_h1_r4",
+            "status": "REJECTED_GATE_BREACH",
+            "u2_end_mm": 0.13037887,
+            "rf2_end_kN": 1.4186799,
+            "rf2_pct_of_peak": 29.4066,
+            "elems": 75393,
+            "reasons": [
+              "RF2_HOLD_JUMP_-10.1584PCT_OUTSIDE_PM5PCT"
+            ]
+          },
+          {
+            "attempt_id": "cycle10_att03_h2_r4",
+            "status": "REJECTED_GATE_BREACH",
+            "u2_end_mm": 0.12725387,
+            "rf2_end_kN": 1.3859662,
+            "rf2_pct_of_peak": 28.7285,
+            "elems": 75393,
+            "reasons": [
+              "RF2_HOLD_JUMP_-10.1584PCT_OUTSIDE_PM5PCT"
+            ]
+          },
+          {
+            "attempt_id": "cycle10_att04_h3_r4",
+            "status": "REJECTED_GATE_BREACH",
+            "u2_end_mm": 0.12569137,
+            "rf2_end_kN": 1.3695343,
+            "rf2_pct_of_peak": 28.3879,
+            "elems": 75393,
+            "reasons": [
+              "RF2_HOLD_JUMP_-10.1584PCT_OUTSIDE_PM5PCT"
+            ]
+          }
+        ],
+        "halving_progression_mm": [
+          0.0125,
+          0.00625,
+          0.003125,
+          0.0015625
+        ],
+        "guard_reason": "RF2_HOLD_JUMP_OUTSIDE_PM5PCT",
+        "continuation_possible_unchanged_resume": false,
+        "continuation_note": "Checkpoint parseable and preserved, but unchanged resume is a terminal no-op: halving_level=3 equals max_halvings=3, restart_last_accepted_on_resume=false, resume_from_accepted_cycle=null; continuation requires explicit reviewed restart/config or accepted-cycle continuation and new submission. None requested/submitted."
+      },
+      "attempts_summary": {
+        "total_history_rows": 36,
+        "accepted_cycle_attempts": 9,
+        "rejected_cycle_attempts": 26,
+        "cycle_attempts": 35,
+        "max_attempt_elems": 75393,
+        "final_attempt_elems": 75393,
+        "accepted_snapshots_counted_as_rejected_in_cost_bucket": 6
+      },
+      "cost": {
+        "actual_rejected_attempts": 26,
+        "actual_rejected_solver_sec": 60281.839,
+        "actual_rejected_solver_share_pct": 74.48,
+        "actual_rejected_driver_cycles": 74.28571428571429,
+        "total_solver_wall_sec_incl_rejected": 80938.949,
+        "total_driver_wall_sec": 131448.253,
+        "cost_breakdown_rejected_attempts_count": 26,
+        "cost_breakdown_rejected_solve_sec": 74918.761,
+        "cost_breakdown_rejected_preprocessing_sec": 46408.003,
+        "cost_breakdown_rejected_share_pct": 94.47,
+        "cost_breakdown_total_cycle_sec": 131448.253,
+        "cost_breakdown_note": "cost breakdown bucket includes accepted documented-snap/snap-exception attempts because strict accepted count is 3; actual rejected attempt-row solver share disclosed separately",
+        "cost_accounting_accepted_cycle_attempts_count": 3
+      },
+      "last_solver_checkpoint_mtime_utc": "2026-12-31T09:48:57Z/09:39:36Z",
+      "stalled": false,
+      "harvest_conclusion": "Not severed; deliberate preserve-for-review terminal stop, not PBS failure or hang; no continuation submitted.",
+      "snapshot_checks": {
+        "accepted_snapshot_sha256": "99BD2D66E0E100C9FB8FA00E785A432D46152090A034B79D3B7696917749B204",
+        "final_attempt_snapshot_sha256": "C950D6AF4137A7E24DBEA33610687AC877A7D7DB5BBE06BF0409210457E90B2B",
+        "central_hole_clearance_mm": 0.0,
+        "central_hole_arrival": true,
+        "right_edge_exit": false,
+        "right_edge_exit_nodes": 0,
+        "severance": false,
+        "accepted_components_d_ge_0p5": 1,
+        "accepted_primary_bbox_mm": [
+          10.0,
+          34.789,
+          60.239,
+          70.395
+        ],
+        "secondary_small_hole_damage_max": {
+          "lower_pin_hole": 0.0,
+          "upper_pin_hole": 0.0
+        },
+        "central_hole_rim_damage_max_final": 1.0
+      }
+    }
+  },
+  "predictive_v2_1432575": {
+    "schema": "C2_PREDICTIVE_V2_1432575_LIVE_STATUS_20261231",
+    "pbs": {
+      "state": "R",
+      "queue": "longq",
+      "elapsed": "03:19:01 at10:28:48Z",
+      "host": "mnode012/0",
+      "session_id": "662614",
+      "run_dir_name": "mode1_autodrv_c2_predictive_v2_r1_lq64_entryq"
+    },
+    "checkpoint": {
+      "status": "RUNNING",
+      "phase": "cycle_loop",
+      "accepted_cycles": 7,
+      "current_cycle": 8,
+      "attempt_index": 3,
+      "saved_at_utc": "2026-12-31T10:22:51Z",
+      "peak_rf2_kN": 0.52066708
+    },
+    "in_progress": {
+      "advance_mm": 0.00046875,
+      "attempt_id": "cycle08_att03_h0",
+      "attempt_index": 3,
+      "coverage_enlarge_level": 0,
+      "coverage_local_patch": {
+        "candidate_centers_count": 30,
+        "centers_count": 30,
+        "centers_mm": [
+          [
+            0.79899375884,
+            0.63913964482
+          ],
+          [
+            0.79824870689,
+            0.65930009441
+          ],
+          [
+            0.8341299295,
+            0.6416246891
+          ],
+          [
+            0.78562268117,
+            0.62610396626
+          ],
+          [
+            0.8192388415,
+            0.6524584889
+          ],
+          [
+            0.8072467835799999,
+            0.643725376698
+          ],
+          [
+            0.8013540708425,
+            0.65040512242
+          ],
+          [
+            0.7894346311208925,
+            0.649036640908359
+          ],
+          [
+            0.8330543637,
+            0.6565439403000001
+          ],
+          [
+            0.835232153525,
+            0.627671077875
+          ],
+          [
+            0.9115722179,
+            0.63782233
+          ],
+          [
+            0.8995198011,
+            0.6216346025
+          ],
+          [
+            0.89134603735,
+            0.6206965148
+          ],
+          [
+            0.87399113177,
+            0.618953377
+          ],
+          [
+            0.8935124576,
+            0.6306571066
+          ],
+          [
+            0.8860091865,
+            0.6279300153
+          ],
+          [
+            0.9055460095,
+            0.62972846625
+          ],
+          [
+            0.89979857205,
+            0.636979416
+          ],
+          [
+            0.90933048725,
+            0.6171696484
+          ],
+          [
+            0.9140653014,
+            0.6465139985
+          ],
+          [
+            0.9203673601,
+            0.63387322425
+          ],
+          [
+            0.91484892367,
+            0.62552143633
+          ],
+          [
+            0.92326955497,
+            0.64260622858
+          ],
+          [
+            0.9323577390909336,
+            0.646436975020037
+          ],
+          [
+            0.9126569293625001,
+            0.6093858182425
+          ],
+          [
+            0.9347203572833332,
+            0.6235294739333334
+          ],
+          [
+            0.9261116385500001,
+            0.6138124664666665
+          ],
+          [
+            0.9249337464566666,
+            0.6568630983333333
+          ],
+          [
+            0.9183435151225,
+            0.6629740819325
+          ],
+          [
+            0.9132240889625001,
+            0.65600184164
+          ]
+        ],
+        "enabled": true,
+        "metadata": {
+          "coarse_ahead_elems": 24,
+          "damage_outside_new_nodes": 30,
+          "secondary_hotspot_outside_count": 0,
+          "tip_to_coarse_boundary_mm": 0.0
+        },
+        "patch_level": 2,
+        "policy": "local_patch_retry",
+        "radius_l0_mult": 1.0,
+        "radius_mm": 0.0075,
+        "skipped_hole_clearance_exempt_centers": 0,
+        "sources": {
+          "coarse_ahead_element": 25,
+          "damage_outside_refined": 35,
+          "secondary_hotspot_outside": 1,
+          "tip_directional_ahead": 8,
+          "tip_within_2l0_coarse_boundary": 2
+        }
+      },
+      "coverage_local_patch_level": 2,
+      "cycle": 8,
+      "donor_attempt_id": "cycle07_att01_h0",
+      "halving_level": 0,
+      "kind": "CYCLE_ATTEMPT",
+      "resume_epoch": 0,
+      "retry_of_attempt_id": "cycle08_att02_h0",
+      "started_utc": "2026-12-31T10:22:51Z",
+      "target_u2_mm": 0.0077698114
+    },
+    "latest_accepted": {
+      "cycle": 7,
+      "attempt_id": "cycle07_att01_h0",
+      "status": "ACCEPTED",
+      "elems": 7350,
+      "u2_end_mm": 0.00730106,
+      "rf2_end_kN": 0.48444087,
+      "rf2_pct_of_peak": 93.0423,
+      "tip_xy_mm": [
+        0.61056442974,
+        0.55810421515
+      ],
+      "max_d_end": 1.0,
+      "d_healing_count": 0,
+      "h_healing_count": 0,
+      "snap_exception_applied": false,
+      "zone_elem_counts": {
+        "annulus": 0,
+        "core": 1844,
+        "local_patch": 0,
+        "outside_target_coarse": 4663,
+        "ring1": 463,
+        "ring2": 380,
+        "strict_core_incident": 463,
+        "total": 7350,
+        "transition": 843,
+        "wake": 1195
+      },
+      "element_budget": {
+        "attempts": [
+          {
+            "elems": 7350,
+            "width_scale": 1.0
+          }
+        ],
+        "elems": 7350,
+        "review_cap_exceeded": false,
+        "review_max": 16000,
+        "status": "within_target",
+        "target_exceeded": false,
+        "target_max": 14000,
+        "width_scale": 1.0
+      }
+    },
+    "current_attempt": {
+      "attempt_id": "cycle08_att03_h0",
+      "cycle": 8,
+      "attempt_index": 3,
+      "target_u2_mm": 0.0077698114,
+      "advance_mm": 0.00046875,
+      "local_patch_level": 2,
+      "local_patch_centers": 30,
+      "sources": {
+        "coarse_ahead_element": 25,
+        "damage_outside_refined": 35,
+        "secondary_hotspot_outside": 1,
+        "tip_directional_ahead": 8,
+        "tip_within_2l0_coarse_boundary": 2
+      }
+    },
+    "attempts": [
+      [
+        1,
+        "cycle01_att01_h0",
+        "ACCEPTED",
+        6371,
+        0.00486514,
+        0.52066708,
+        100.0,
+        []
+      ],
+      [
+        2,
+        "cycle02_att01_h0",
+        "REJECTED_COVERAGE_GUARD",
+        6371,
+        0.00546514,
+        0.49918391,
+        95.8739,
+        [
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_27_ELEMS_MAXH_0.009034MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.010765MM_1.435L0"
+        ]
+      ],
+      [
+        2,
+        "cycle02_att02_h0",
+        "ACCEPTED",
+        9105,
+        0.00546514,
+        0.49707388,
+        95.4687,
+        []
+      ],
+      [
+        3,
+        "cycle03_att01_h0",
+        "ACCEPTED",
+        8929,
+        0.00595106,
+        0.41090408,
+        78.9188,
+        []
+      ],
+      [
+        4,
+        "cycle04_att01_h0",
+        "ACCEPTED",
+        7129,
+        0.00625106,
+        0.42766791,
+        82.1385,
+        []
+      ],
+      [
+        5,
+        "cycle05_att01_h0",
+        "ACCEPTED",
+        7129,
+        0.00655106,
+        0.44479286,
+        85.4275,
+        []
+      ],
+      [
+        6,
+        "cycle06_att01_h0",
+        "ACCEPTED",
+        7129,
+        0.00692606,
+        0.46531518,
+        89.369,
+        []
+      ],
+      [
+        7,
+        "cycle07_att01_h0",
+        "ACCEPTED",
+        7350,
+        0.00730106,
+        0.48444087,
+        93.0423,
+        []
+      ],
+      [
+        8,
+        "cycle08_att01_h0",
+        "REJECTED_COVERAGE_GUARD",
+        7502,
+        0.00776981,
+        0.39846132,
+        76.529,
+        [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_5_NODES_MAXD_0.9395",
+          "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS",
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_2_ELEMS_MAXH_0.021724MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+        ]
+      ],
+      [
+        8,
+        "cycle08_att02_h0",
+        "REJECTED_COVERAGE_GUARD",
+        10084,
+        0.00776981,
+        0.23781195,
+        45.6745,
+        [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_30_NODES_MAXD_0.9838",
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_24_ELEMS_MAXH_0.011116MM",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+        ]
+      ]
+    ],
+    "adaptive": {
+      "nominal_advance_mm": 0.0006,
+      "bounds_mm": [
+        0.0003,
+        0.0006
+      ],
+      "current_advance_mm": 0.00046875,
+      "factor": 0.78125,
+      "predicted_extension_current_mm": 0.2290147,
+      "predicted_extension_cycle8att2_agent": 0.2931,
+      "capsule_disc_choice": "capsule (not disc) origin (0.819239,0.652458) dir (0.911183,0.412001) current; prior secondary capsule active",
+      "rejected_attempts": 3,
+      "accepted_cycles": 7,
+      "max_prepared_elems": 10084
+    },
+    "cost": {
+      "rejected_attempts_count": 3,
+      "rejected_solver_wall_sec": 3825.289,
+      "actual_rejected_row_solver_sec": 3825.289,
+      "total_solver_wall_sec_incl_rejected": 10546.789,
+      "actual_rejected_solver_share_pct": 36.27,
+      "total_driver_wall_sec": 11663.151141,
+      "cost_breakdown_rejected_share_pct": 35.77,
+      "cost_breakdown_total_cycle_sec": 11663.151
+    },
+    "healing": {
+      "attempt_healing_nonzero": 0,
+      "latest_d": 0,
+      "latest_h": 0
+    },
+    "snaps": {
+      "accepted_snap_attempts": 0,
+      "latest_snap": false
+    },
+    "solver_activity": {
+      "observed_utc": "2026-12-31T10:28:48Z",
+      "current_attempt": "cycle08_att03_h0",
+      "sta_msg_odb_update_utc": "2026-12-31T10:28:38-48Z",
+      "sta_step2_increment": "inc8/145, time .0552/1.0",
+      "actively_updating": true,
+      "stalled": false
+    },
+    "progress_since_previous": "accepted cycles5,6,7; c8 att1 and att2 coverage-guard rejected; c8 att3 local-patch level2 (30 centers) active; accepted7 max prepared 10084"
+  },
+  "c3_comparison": {
+    "fixed_case3_peak_kN": 4.820729,
+    "reduced_1432524_latest_peak_kN": 4.8254016,
+    "reduced_1432524_final_rf2_kN": 1.5713961,
+    "lpc_1432180_latest_peak_kN": 4.8243558,
+    "lpc_1432180_final_rf2_kN": 1.5060401,
+    "both_unsevered": true,
+    "severance": false,
+    "note": "Both Case3 jobs are stopped unsevered; severed-only peak-error/RF-u-overlay criteria are not applicable and no final severance overlay was fabricated."
+  },
+  "images": {
+    "case3_manifest": "results/validation/adaptive_increment_controller_v1/harvest_case3_20261231/CASE3_HARVEST_IMAGES_MANIFEST_20261231.json",
+    "case3_images": [
+      {
+        "job_id": "1432524",
+        "state": "ACCEPTED_LATEST",
+        "cycle": 9,
+        "attempt_id": "cycle09_att02_h0",
+        "solved_result": true,
+        "accepted": true,
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_case3_20261231/C3_1432524_CYCLE09_ATT02_ACCEPTED_LATEST_mesh_only.png",
+        "sha256": "F451D46712EAA4C920AE065A3BA7972F0A2FF808430B86B550BFD01274DF3F3B",
+        "caption": "Job 1432524 Reduced Case 3 \u2014 ACCEPTED LATEST Cycle 9 Attempt 2 (snap exception) \u2014 UNSEVERED FINAL STOP \u2014 MESH ONLY | u2 0.12100387 mm \u00b7 RF2 1.571396 kN = 32.5651% peak 4.8254016 kN \u00b7 30,081 elems \u00b7 healing 0/0 \u00b7 snap -7.8561% \u00b7 hole clearance central 0.0 | Latest accepted before terminal unsevered stop: STOPPED_PHYSICAL_SNAP_EVENT, cycle10 att4 rejected gate breach after max halvings 3; no right-edge exit/severance"
+      },
+      {
+        "job_id": "1432524",
+        "state": "ACCEPTED_LATEST",
+        "cycle": 9,
+        "attempt_id": "cycle09_att02_h0",
+        "solved_result": true,
+        "accepted": true,
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_case3_20261231/C3_1432524_CYCLE09_ATT02_ACCEPTED_LATEST_damage_only.png",
+        "sha256": "925CC6135DCE5F0F22F37C9B709FBF8EB87CB0EB8B8F2D20403A3B969F5F718A",
+        "caption": "Job 1432524 Reduced Case 3 \u2014 ACCEPTED LATEST Cycle 9 Attempt 2 (snap exception) \u2014 UNSEVERED FINAL STOP \u2014 DAMAGE ONLY | u2 0.12100387 mm \u00b7 RF2 1.571396 kN = 32.5651% peak 4.8254016 kN \u00b7 30,081 elems \u00b7 healing 0/0 \u00b7 snap -7.8561% \u00b7 hole clearance central 0.0 | Latest accepted before terminal unsevered stop: STOPPED_PHYSICAL_SNAP_EVENT, cycle10 att4 rejected gate breach after max halvings 3; no right-edge exit/severance"
+      },
+      {
+        "job_id": "1432524",
+        "state": "FINAL_REJECTED_STOPPED_UNSEVERED",
+        "cycle": 10,
+        "attempt_id": "cycle10_att04_h3",
+        "solved_result": true,
+        "accepted": false,
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_case3_20261231/C3_1432524_CYCLE10_ATT04_FINAL_REJECTED_STOPPED_UNSEVERED_mesh_only.png",
+        "sha256": "C44E2AC3C2E5EB05DD6216D146DAAA65D293608C2BB64012C21C72FEB55C677E",
+        "caption": "Job 1432524 Reduced Case 3 \u2014 FINAL ATTEMPT Cycle 10 Attempt 4 h3 \u2014 REJECTED GATE BREACH / STOPPED_UNSEVERED \u2014 NOT ACCEPTED \u2014 MESH ONLY | u2 0.12256637 mm \u00b7 RF2 1.340621 kN = 27.7826% peak \u00b7 30,380 elems \u00b7 healing 0/0 \u00b7 RF2_HOLD_JUMP -15.7392% | Final rejected gate breach after 4 cycle10 attempts; terminal preserve-for-review unsevered; checkpoint saved 09:48:57Z"
+      },
+      {
+        "job_id": "1432524",
+        "state": "FINAL_REJECTED_STOPPED_UNSEVERED",
+        "cycle": 10,
+        "attempt_id": "cycle10_att04_h3",
+        "solved_result": true,
+        "accepted": false,
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_case3_20261231/C3_1432524_CYCLE10_ATT04_FINAL_REJECTED_STOPPED_UNSEVERED_damage_only.png",
+        "sha256": "BC4DF0C47F9616306A1C5D1B4656F5B5B7CD5F8CB88EDA6D8BB61C07AA4C868F",
+        "caption": "Job 1432524 Reduced Case 3 \u2014 FINAL ATTEMPT Cycle 10 Attempt 4 h3 \u2014 REJECTED GATE BREACH / STOPPED_UNSEVERED \u2014 NOT ACCEPTED \u2014 DAMAGE ONLY | u2 0.12256637 mm \u00b7 RF2 1.340621 kN = 27.7826% peak \u00b7 30,380 elems \u00b7 healing 0/0 \u00b7 RF2_HOLD_JUMP -15.7392% | Final rejected gate breach after 4 cycle10 attempts; terminal preserve-for-review unsevered; checkpoint saved 09:48:57Z"
+      },
+      {
+        "job_id": "1432180",
+        "state": "ACCEPTED_LATEST",
+        "cycle": 9,
+        "attempt_id": "cycle09_att02_h0_r4",
+        "solved_result": true,
+        "accepted": true,
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_case3_20261231/C3_1432180_CYCLE09_ATT02_ACCEPTED_LATEST_mesh_only.png",
+        "sha256": "C4CFAA16F82FD0129BF9F930B7CEBA746AFE6168A281F1AD7E12EA75A6667940",
+        "caption": "Job 1432180 LPC Case 3 \u2014 ACCEPTED LATEST Cycle 9 Attempt 2 r4 (snap exception) \u2014 UNSEVERED FINAL STOP \u2014 MESH ONLY | u2 0.12412887 mm \u00b7 RF2 1.50604 kN = 31.2174% peak 4.8243558 kN \u00b7 73,631 elems \u00b7 healing 0/0 \u00b7 snap -8.0103% \u00b7 central-hole rim touched | Latest accepted before terminal unsevered stop: STOPPED_PHYSICAL_SNAP_EVENT, cycle10 att4 rejected gate breach after max halvings 3; no right-edge exit/severance"
+      },
+      {
+        "job_id": "1432180",
+        "state": "ACCEPTED_LATEST",
+        "cycle": 9,
+        "attempt_id": "cycle09_att02_h0_r4",
+        "solved_result": true,
+        "accepted": true,
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_case3_20261231/C3_1432180_CYCLE09_ATT02_ACCEPTED_LATEST_damage_only.png",
+        "sha256": "91F5263F839976F8CD82D5F2D89553851D992631A4B60FC885CA496640FC6D21",
+        "caption": "Job 1432180 LPC Case 3 \u2014 ACCEPTED LATEST Cycle 9 Attempt 2 r4 (snap exception) \u2014 UNSEVERED FINAL STOP \u2014 DAMAGE ONLY | u2 0.12412887 mm \u00b7 RF2 1.50604 kN = 31.2174% peak 4.8243558 kN \u00b7 73,631 elems \u00b7 healing 0/0 \u00b7 snap -8.0103% \u00b7 central-hole rim touched | Latest accepted before terminal unsevered stop: STOPPED_PHYSICAL_SNAP_EVENT, cycle10 att4 rejected gate breach after max halvings 3; no right-edge exit/severance"
+      },
+      {
+        "job_id": "1432180",
+        "state": "FINAL_REJECTED_STOPPED_UNSEVERED",
+        "cycle": 10,
+        "attempt_id": "cycle10_att04_h3_r4",
+        "solved_result": true,
+        "accepted": false,
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_case3_20261231/C3_1432180_CYCLE10_ATT04_FINAL_REJECTED_STOPPED_UNSEVERED_mesh_only.png",
+        "sha256": "24B0F304567B9035A6C3DD589EA63DD52DEBCA7C9C6F15B7E61DE68C81795AD7",
+        "caption": "Job 1432180 LPC Case 3 \u2014 FINAL ATTEMPT Cycle 10 Attempt 4 h3 r4 \u2014 REJECTED GATE BREACH / STOPPED_UNSEVERED \u2014 NOT ACCEPTED \u2014 MESH ONLY | u2 0.12569137 mm \u00b7 RF2 1.369534 kN = 28.3879% peak \u00b7 75,393 elems \u00b7 healing 0/0 \u00b7 RF2_HOLD_JUMP -10.1584% | Final rejected gate breach after 4 cycle10 attempts; terminal preserve-for-review unsevered; checkpoint saved 09:39:36Z"
+      },
+      {
+        "job_id": "1432180",
+        "state": "FINAL_REJECTED_STOPPED_UNSEVERED",
+        "cycle": 10,
+        "attempt_id": "cycle10_att04_h3_r4",
+        "solved_result": true,
+        "accepted": false,
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_case3_20261231/C3_1432180_CYCLE10_ATT04_FINAL_REJECTED_STOPPED_UNSEVERED_damage_only.png",
+        "sha256": "572923F09646CD34DF10C399999E1BB0D7C595728258C99BEF44DD4679038B38",
+        "caption": "Job 1432180 LPC Case 3 \u2014 FINAL ATTEMPT Cycle 10 Attempt 4 h3 r4 \u2014 REJECTED GATE BREACH / STOPPED_UNSEVERED \u2014 NOT ACCEPTED \u2014 DAMAGE ONLY | u2 0.12569137 mm \u00b7 RF2 1.369534 kN = 28.3879% peak \u00b7 75,393 elems \u00b7 healing 0/0 \u00b7 RF2_HOLD_JUMP -10.1584% | Final rejected gate breach after 4 cycle10 attempts; terminal preserve-for-review unsevered; checkpoint saved 09:39:36Z"
+      }
+    ],
+    "predictive_v2_cycle7_manifest": "results/validation/adaptive_increment_controller_v1/c2_predictive_v2_1432575_images_20261231/C2_PREDICTIVE_V2_1432575_CYCLE07_IMAGES_MANIFEST_20261231.json"
+  },
+  "model_used": {
+    "free_models": [
+      "stealth/crux-alpha:free (1432524 final checkpoint/history/log inspection)",
+      "stealth/glyph-cluster:free (1432180 final checkpoint/history/log inspection + image/hash verification)",
+      "reflection/beam-contributor:free (1432575 current checkpoint/log inspection)"
+    ],
+    "subagent_calls": 4,
+    "coordinator": "DeepSeek coordinator: guarded-SSH qstat -x/checkpoint/history/cost/snapshot verification, image rendering/commit/link verification, PAD publication"
+  },
+  "actions": "No qdel/restart/duplicate/submission performed. Case3 unsevered stops preserved; continuation not submitted pending diagnosis/review. 1432575 continues; monitor every10min."
+}
