@@ -1,0 +1,742 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C3C9CONT-C2V2HARVEST-V3-20261231-081]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C3C9CONT-C2V2HARVEST-V3-20261231-081",
+  "task_id": "AUTODRV_C3C9CONT_C2V2HARVEST_V3_20261231_081",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Case3 documented-snap diagnosis/fix/tests + continuations submitted: 1432613 reduced (R, accepted c13 live) and 1432614 LPC (R, c10 retry); prior lineage/cost preserved. Predictive V2 1432575 HARVEST: F 04:26:39 COMPLETED_SEVERANCE, accepted-solver peak 0.56245789 kN (+3.2570% vs fixed; <=3.2911%, within5%), all-attempts 0.56281775 (+3.3231%), retained endpoint 0.52066708 (-4.4128%), terminal RF2 0.000351111=0.0624%/0.0674%, healing0/0, right-edge exit, hole rim touched, 12982 elems max13240<=14000, 9 accepted/4 rejected, rejected solver 5830.458s=38.69% (>15% FAIL), total driver 16681.816s=4.6338h (>2.52h/9072s and >12600s FAIL; <18404 old baseline). Predictive V3 OFFLINE + SUBMITTED 1432622 (R coarse_donor active): config 35EE824E...0507F, Step0 6371 identical 2A311483...349D1, V3 tests 9/9 + combined35/35, replay predicts 6 cycles all 4 histories with presolve enlargement/estimated residual reject cost; early-abort sidecar feed hook active but external live ODB-to-feed producer not automatic (disclosed). No qdel/restart/duplicate; no Case1/3/4 V3. Continue 10-min monitoring 1432613/1432614/1432622.",
+  "branch": "exp/autonomous-driver-v1",
+  "commit_sha": "69630dd67781bc7764c24d44a801138e970d1cdd",
+  "model_used": {
+    "free_models": [
+      "stealth/crux-alpha:free (documented-snap diagnosis; harvest/live checks)",
+      "stealth/glyph-cluster:free (continuation pipeline; live three-job verification)",
+      "reflection/beam-contributor:free (V3 design inputs)"
+    ],
+    "free_subagent_calls": "multiple bounded read-only calls across this task; detailed logs in scratchpad",
+    "coordinator": "DeepSeek coordinator: code/tests/config/build/registration/VerifyOnly/submission/receipts/harvest/images/link verification/PAD"
+  },
+  "case3_documented_snap": {
+    "diagnosis": {
+      "1432524": {
+        "donor_rf2_kN": 1.5713961,
+        "hold_end_rf2_kN": 1.3240713,
+        "end_rf2_by_h": [
+          1.4553254,
+          1.3900145,
+          1.3571288,
+          1.3406208
+        ],
+        "hold_jump_pct_exact": -15.7391761377,
+        "hold_jump_history_rounded": -15.7392,
+        "transfer_inc1_jump_pct": -3.0799,
+        "e_el_hold_jump_pct": -13.7431823544,
+        "e_fr_hold_jump_pct": 2.5579520489,
+        "healing_d_h": [
+          0,
+          0
+        ],
+        "coverage_passed": true,
+        "enlarge_level": 0,
+        "prior_matches_by_h": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "h0_reasons": [
+          "RF2_NOT_FALLING",
+          "HOLD_JUMP_NOT_INVARIANT_ACROSS_HALVINGS"
+        ],
+        "h1_h3_failed_only": "RF2_NOT_FALLING"
+      },
+      "1432180": {
+        "donor_rf2_kN": 1.5060401,
+        "hold_end_rf2_kN": 1.3530507,
+        "end_rf2_by_h": [
+          1.4836385,
+          1.4186799,
+          1.3859662,
+          1.3695343
+        ],
+        "hold_jump_pct_exact": -10.1583882129,
+        "hold_jump_history_rounded": -10.1584,
+        "transfer_inc1_jump_pct": -3.6657,
+        "e_el_hold_jump_pct": -7.7040224073,
+        "e_fr_hold_jump_pct": 1.2083526674,
+        "healing_d_h": [
+          0,
+          0
+        ],
+        "coverage_passed": true,
+        "enlarge_level": 0,
+        "prior_matches_by_h": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "h0_reasons": [
+          "RF2_NOT_FALLING",
+          "HOLD_JUMP_NOT_INVARIANT_ACROSS_HALVINGS"
+        ],
+        "h1_h3_failed_only": "RF2_NOT_FALLING"
+      }
+    },
+    "physical_vs_transfer_assessment": "Not a genuine physical snap/severance: the Step-1 hold discontinuity is identical across all four halvings and independent of the varying Step-2 advance; transfer-inc1 jump is only -3.08%/-3.67%; fracture-energy hold jump is small positive (+2.56%/+1.21% <10% legacy limit); elastic energy drop tracks the force drop; healing is zero; Step-2 reload recovers monotonically toward the hold value as advance shrinks (end 1.455\u21921.341 vs hold1.324/donor1.571; 1.484\u21921.370 vs hold1.353/donor1.506), always below donor. This is a fixed-displacement Step-1 transfer/re-equilibration artifact, not fracture snap or right-edge severance.",
+    "generic_fix": {
+      "allow_step2_recovery_above_hold": true,
+      "phase_aware_net_falling": "hold_end < donor and end < donor and hold_jump < 0 (downward Step-1 discontinuity); Step-2 elastic recovery above hold is allowed while remaining below donor. Legacy strict monotonic behavior can be restored with allow_step2_recovery_above_hold=false.",
+      "unchanged": "5% hold gate for non-identical jumps, hold-only breach requirement, healing d/h=0 (step1+step2), coverage guard passed, invariant hold jump across prior halving within 0.0005 pct tolerance at same enlarge level, no first-attempt snap (h0 still needs prior match), documented disclosure."
+    },
+    "tests": {
+      "file": "tests/test_documented_snap_case3_stop_chains_v1.py",
+      "result": "12/12 documented-snap tests pass (both saved stop chains; strict-old rejection reproduction; non-identical jump reject; healing/coverage/nonhold reject; 5% gate fail-closed)"
+    },
+    "diagnosis_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/69630dd67781bc7764c24d44a801138e970d1cdd/results/validation/adaptive_increment_controller_v1/CASE3_DOCUMENTED_SNAP_DIAGNOSIS_FIX_20261231.json",
+    "tests_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/69630dd67781bc7764c24d44a801138e970d1cdd/results/validation/adaptive_increment_controller_v1/tests/test_documented_snap_case3_stop_chains_v1.py"
+  },
+  "case3_continuations": {
+    "schema": "CASE3_C9CONT_SUBMISSION_RECEIPT_20261231_V1",
+    "date": "2026-12-31",
+    "action": "Diagnosed documented-snap false-negative; phase-aware net-falling generic fix + regression tests; submitted exactly one continuation per Case3 from verified accepted cycle9 checkpoint (reduced first, then LPC), preserving prior lineage/cost in same run_dir.",
+    "diagnosis": {
+      "1432524": {
+        "donor_rf2_kN": 1.5713961,
+        "hold_end_rf2_kN": 1.3240713,
+        "end_rf2_by_h": [
+          1.4553254,
+          1.3900145,
+          1.3571288,
+          1.3406208
+        ],
+        "hold_jump_pct_exact": -15.7391761377,
+        "hold_jump_history_rounded": -15.7392,
+        "transfer_inc1_jump_pct": -3.0799,
+        "e_el_hold_jump_pct": -13.7431823544,
+        "e_fr_hold_jump_pct": 2.5579520489,
+        "healing_d_h": [
+          0,
+          0
+        ],
+        "coverage_passed": true,
+        "enlarge_level": 0,
+        "prior_matches_by_h": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "h0_reasons": [
+          "RF2_NOT_FALLING",
+          "HOLD_JUMP_NOT_INVARIANT_ACROSS_HALVINGS"
+        ],
+        "h1_h3_failed_only": "RF2_NOT_FALLING"
+      },
+      "1432180": {
+        "donor_rf2_kN": 1.5060401,
+        "hold_end_rf2_kN": 1.3530507,
+        "end_rf2_by_h": [
+          1.4836385,
+          1.4186799,
+          1.3859662,
+          1.3695343
+        ],
+        "hold_jump_pct_exact": -10.1583882129,
+        "hold_jump_history_rounded": -10.1584,
+        "transfer_inc1_jump_pct": -3.6657,
+        "e_el_hold_jump_pct": -7.7040224073,
+        "e_fr_hold_jump_pct": 1.2083526674,
+        "healing_d_h": [
+          0,
+          0
+        ],
+        "coverage_passed": true,
+        "enlarge_level": 0,
+        "prior_matches_by_h": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "h0_reasons": [
+          "RF2_NOT_FALLING",
+          "HOLD_JUMP_NOT_INVARIANT_ACROSS_HALVINGS"
+        ],
+        "h1_h3_failed_only": "RF2_NOT_FALLING"
+      }
+    },
+    "fix": {
+      "allow_step2_recovery_above_hold": true,
+      "phase_aware_net_falling": "hold_end < donor and end < donor and hold_jump < 0 (downward Step-1 discontinuity); Step-2 elastic recovery above hold is allowed while remaining below donor. Legacy strict monotonic behavior can be restored with allow_step2_recovery_above_hold=false.",
+      "unchanged": "5% hold gate for non-identical jumps, hold-only breach requirement, healing d/h=0 (step1+step2), coverage guard passed, invariant hold jump across prior halving within 0.0005 pct tolerance at same enlarge level, no first-attempt snap (h0 still needs prior match), documented disclosure."
+    },
+    "tests": {
+      "file": "tests/test_documented_snap_case3_stop_chains_v1.py",
+      "result": "12/12 documented-snap tests pass (both saved stop chains; strict-old rejection reproduction; non-identical jump reject; healing/coverage/nonhold reject; 5% gate fail-closed)"
+    },
+    "jobs": [
+      {
+        "job_id": "1432613.mmaster02",
+        "contract_id": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_REDUCED_FRESH_R1_C9CONT_C1",
+        "case": "case3_reduced",
+        "source_stopped_job": "1432524",
+        "accepted_cycle": 9,
+        "accepted_attempt": "cycle09_att02_h0",
+        "accepted_u2_mm": 0.12100387,
+        "accepted_rf2_kN": 1.5713961,
+        "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_r1_c9cont_c1.json",
+        "config_sha256": "16B20EAC88EB4B292D93BD2FD2B5D32BB1F9387BA79B751F91FB6E1F473B317A",
+        "manifest_sha256": "82AB75C16AAE68FE80B0377A4834868CA058DCA204D8B9F149CB575EEF7C768F",
+        "pbs_sha256": "383ACFBE8AA79E99AB5251A8E8662FFE5588D82504DD38A637404CE1BEB46A92",
+        "bundle_sha256": "7666CECFABB0650298ADBA40CD6ABD4B9379899DED0FD365B975D112B92895B3",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_r1_lq64_entryq",
+        "explicit_resume_from_accepted_cycle": 9,
+        "allow_config_change_on_resume": true,
+        "restart_last_accepted_on_resume": false,
+        "verifyonly": {
+          "passed": true,
+          "datachecks": "PASS_BOTH",
+          "active_jobs": 1
+        },
+        "live_startup": {
+          "pbs": "R longq",
+          "host": "mnode003",
+          "session": "1107569",
+          "resume_epoch": 1,
+          "current": "cycle10_att01_h0_r1",
+          "accepted_cycles": 9,
+          "history_prefix_preserved": true,
+          "pre_resume_backups_verified": "pre_resume_backups/cycle09_20261231T114137Z"
+        },
+        "submitted": true
+      },
+      {
+        "job_id": "1432614.mmaster02",
+        "contract_id": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_LPC_C4_R6_C9CONT_C1",
+        "case": "case3_lpc",
+        "source_stopped_job": "1432180",
+        "accepted_cycle": 9,
+        "accepted_attempt": "cycle09_att02_h0_r4",
+        "accepted_u2_mm": 0.12412887,
+        "accepted_rf2_kN": 1.5060401,
+        "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_lpc_c4_c9cont_c1.json",
+        "config_sha256": "EF3F0CC5CB5962DD6EC256AE822ECB0621A0C5A24E9A3028A2B3809AACA452E6",
+        "manifest_sha256": "72A4F8D547B8070C7E57A8CA9B8664429AA416AD2E4CAE7140B69A6D06397862",
+        "pbs_sha256": "2E61432FBEA518F9BEAE54719B9B7A73D64FB316965B36DF44080F047C10C5B4",
+        "bundle_sha256": "2C3268BA92255401D6B94AEE87B8F2478A79190AA6B7B944D43CC7799B0240B6",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_fresh_r1_lq64_entryq",
+        "explicit_resume_from_accepted_cycle": 9,
+        "allow_config_change_on_resume": true,
+        "restart_last_accepted_on_resume": false,
+        "verifyonly": {
+          "passed": true,
+          "datachecks": "PASS_BOTH",
+          "active_jobs": 1
+        },
+        "live_startup": {
+          "pbs": "R longq",
+          "host": "mnode005",
+          "session": "863188",
+          "resume_epoch": 5,
+          "current": "cycle10_att01_h0_r5",
+          "accepted_cycles": 9,
+          "history_prefix_preserved": true,
+          "pre_resume_backups_verified": "pre_resume_backups/cycle09_20261231T114152Z"
+        },
+        "submitted": true
+      }
+    ],
+    "cost_lineage": "Same run_dir per case; explicit resume backs up checkpoint/history/cost/summary/config/log to pre_resume_backups/cycle09_* and preserves history/cost prefix through accepted c9.",
+    "no_duplicates": true,
+    "model_used": {
+      "free_models": [
+        "stealth/crux-alpha:free (documented-snap diagnosis)",
+        "stealth/glyph-cluster:free (continuation pipeline + live verification)",
+        "reflection/beam-contributor:free (V3 inputs)"
+      ],
+      "coordinator": "DeepSeek coordinator: code fix/tests/config/build/registration/VerifyOnly/submission/receipts"
+    }
+  },
+  "harvest_1432575": {
+    "driver": {
+      "status": "COMPLETED_SEVERANCE",
+      "phase": "terminal",
+      "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+      "accepted_cycles": 9,
+      "accepted_cycle_attempts_count": 8,
+      "attempts_total_rows": 14,
+      "rejected_attempts_count": 4,
+      "cycle_attempts_used": 13,
+      "final_donor_attempt_id": "cycle09_att02_h0",
+      "final_u2_mm": 0.0080698114,
+      "final_rf2_kN": 0.00035111148,
+      "final_rf2_pct_of_peak_retained": 0.0674,
+      "severance_threshold_kN": 0.026033354,
+      "config_sha256_runtime": "2E403A85E89BE8ABAAEB79AC04CF375B3B3518B27AFB5C72C2909D2E08B29BDE",
+      "run_summary_anomaly": "run_summary last_accepted_cycle=8/last_accepted_label=cycle08_att03_h0 stale relative to accepted_cycles=9/donor_attempt_id=cycle09_att02_h0/full_history; final accepted verified cycle09_att02_h0"
+    },
+    "pbs": {
+      "state": "F",
+      "queue": "longq",
+      "walltime": "04:26:39",
+      "historical_qstat": "qstat -x F longq time use 04:26:39",
+      "finished_observation": "qstat: 1432575.mmaster02 Job has finished; use -x or -H to obtain historical job information"
+    },
+    "peaks": {
+      "fixed_case2_peak_kN": 0.54471624,
+      "complete_solver_peak_accepted_trajectory_kN": 0.56245789,
+      "complete_solver_peak_location": {
+        "u2_mm": 0.0053856638,
+        "rf2_kN": 0.56245789,
+        "cycle": 2,
+        "attempt_id": "cycle02_att02_h0",
+        "step": 2,
+        "increment": 72
+      },
+      "all_attempts_solver_peak_incl_rejected_kN": 0.56281775,
+      "all_attempts_peak_location": {
+        "attempt_id": "cycle02_att01_h0",
+        "cycle": 2,
+        "step": 2,
+        "increment": 73,
+        "status": "REJECTED_COVERAGE_GUARD"
+      },
+      "retained_endpoint_history_peak_kN": 0.52066708,
+      "retained_peak_cycle_attempt": "cycle01_att01_h0",
+      "peak_error_accepted_complete_solver_pct": 3.2570444384033888,
+      "peak_error_all_attempts_pct": 3.3231081929923816,
+      "peak_error_retained_pct": -4.4149886186613445,
+      "reduced_case2_baseline_peak_error_pct": 3.2911,
+      "peak_error_vs_reduced_baseline_delta_pp": -0.03405556159661138,
+      "note": "Complete accepted-solver peak 0.56245789 kN (+3.2570% vs fixed; <=3.2911 benchmark, within5%). All-attempts diagnostic 0.56281775 kN (+3.3231%; within5% but >3.2911). Endpoint/retained 0.52066708 kN (-4.4128%; within5% but >3.2911)."
+    },
+    "terminal": {
+      "u2_mm": 0.0080698114,
+      "rf2_kN": 0.00035111148,
+      "pct_of_complete_solver_peak": 0.06242449190285161,
+      "pct_of_retained_peak": 0.06743492982118249,
+      "healing": {
+        "d": 0,
+        "h": 0
+      },
+      "snaps": {
+        "applied_count": 1,
+        "accepted_snap_exception": true,
+        "reason": "RF2_HOLD_JUMP_-14.7120PCT_OUTSIDE_PM5PCT",
+        "cycle": 9,
+        "attempt_id": "cycle09_att02_h0",
+        "status": "ACCEPTED_SNAP_EXCEPTION"
+      }
+    },
+    "crack_path": {
+      "right_edge_exit": true,
+      "tip_xy_mm": [
+        1.0,
+        0.62
+      ],
+      "tip_max_x_mm": 1.0,
+      "central_hole": {
+        "center_xy_mm": [
+          0.65,
+          0.65
+        ],
+        "radius_mm": 0.1,
+        "min_damage_element_clearance_mm": 0.0009346903701843989,
+        "central_hole_rim_touched": true,
+        "d030_elem_count": 2913,
+        "d050_elem_count": 1786,
+        "near_rim_lt_003mm_elem_count": 283,
+        "secondary_damage_component_count_final": 2,
+        "note": "Damage path touches central-hole rim (min centroid clearance ~0.00093 mm); secondary damage component present; final damage reaches right boundary tip x=1.0."
+      }
+    },
+    "elements": {
+      "max_prepared_elems": 13240,
+      "final_accepted_elems": 12982,
+      "q4_final": 10111,
+      "t3_final": 2871,
+      "final_zone_elem_counts": {
+        "annulus": 0,
+        "core": 5385,
+        "local_patch": 108,
+        "outside_target_coarse": 4592,
+        "ring1": 1426,
+        "ring2": 1579,
+        "strict_core_incident": 950,
+        "total": 12982,
+        "transition": 3005,
+        "wake": 2668
+      },
+      "final_element_budget": {
+        "attempts": [
+          {
+            "elems": 12982,
+            "width_scale": 1.0
+          }
+        ],
+        "elems": 12982,
+        "review_cap_exceeded": false,
+        "review_max": 16000,
+        "status": "within_target",
+        "target_exceeded": false,
+        "target_max": 14000,
+        "width_scale": 1.0
+      }
+    },
+    "cost": {
+      "total_driver_wall_sec": 16681.815692,
+      "total_driver_wall_min": 278.03,
+      "total_driver_wall_h": 4.633837692222222,
+      "total_solver_wall_sec_incl_rejected": 15070.773,
+      "accepted_solver_wall_sec": 8328.787,
+      "coarse_donor_solver_wall_sec": 911.528,
+      "rejected_solver_wall_sec": 5830.458,
+      "rejected_share_pct_of_solver": 38.6871861184559,
+      "cycle_cost_breakdown_totals": {
+        "accepted_cycle_attempts_count": 9,
+        "accepted_preprocessing_sec": 219.22,
+        "accepted_solve_sec": 8328.787,
+        "attempt_rows": 14,
+        "coarse_donor_preprocessing_sec": 21.684,
+        "coarse_donor_solve_sec": 911.528,
+        "interrupted_preprocessing_sec": 0.0,
+        "interrupted_solve_sec": 0.0,
+        "preprocessing_share_pct": 2.39,
+        "rejected_attempts_count": 4,
+        "rejected_preprocessing_sec": 158.59,
+        "rejected_share_pct": 38.75,
+        "rejected_solve_sec": 5830.458,
+        "solve_share_pct": 90.34,
+        "total_cutbacks": 0,
+        "total_cycle_sec": 16681.816,
+        "total_increments": 2374,
+        "total_iterations": 13644,
+        "total_postprocess_sec": 1211.412,
+        "total_preprocessing_sec": 399.494,
+        "total_rejected_cycle_sec": 6463.84,
+        "total_solve_sec": 15070.773
+      },
+      "rejected_attempts": [
+        {
+          "attempt_id": "cycle02_att01_h0",
+          "cycle": 2,
+          "status": "REJECTED_COVERAGE_GUARD",
+          "reasons": [
+            "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_27_ELEMS_MAXH_0.009034MM",
+            "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.010765MM_1.435L0"
+          ]
+        },
+        {
+          "attempt_id": "cycle08_att01_h0",
+          "cycle": 8,
+          "status": "REJECTED_COVERAGE_GUARD",
+          "reasons": [
+            "COVERAGE_DAMAGE_OUTSIDE_REFINED_5_NODES_MAXD_0.9395",
+            "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS",
+            "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_2_ELEMS_MAXH_0.021724MM",
+            "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+          ]
+        },
+        {
+          "attempt_id": "cycle08_att02_h0",
+          "cycle": 8,
+          "status": "REJECTED_COVERAGE_GUARD",
+          "reasons": [
+            "COVERAGE_DAMAGE_OUTSIDE_REFINED_30_NODES_MAXD_0.9838",
+            "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_24_ELEMS_MAXH_0.011116MM",
+            "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+          ]
+        },
+        {
+          "attempt_id": "cycle09_att01_h0",
+          "cycle": 9,
+          "status": "REJECTED_COVERAGE_GUARD",
+          "reasons": [
+            "COVERAGE_DAMAGE_OUTSIDE_REFINED_1_NODES_MAXD_0.3208",
+            "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+          ]
+        }
+      ],
+      "comparisons": {
+        "target_v3_2p52h_sec": 9072.0,
+        "target_v3_12600s": 12600.0,
+        "old_reduced_baseline_18404p01s": 18404.01,
+        "total_driver_exceeds_9072_by_pct": 83.88244810405644,
+        "total_driver_exceeds_12600_by_pct": 32.39536263492064,
+        "total_driver_below_old_reduced_18404": true
+      }
+    },
+    "criteria_evaluation_v3_strict": {
+      "complete_severance": true,
+      "peak_error_accepted_complete_solver_pct": 3.2570444384033888,
+      "peak_error_all_attempts_incl_rejected_pct": 3.3231081929923816,
+      "peak_error_retained_endpoint_pct": -4.4149886186613445,
+      "peak_error_le_3p2911_benchmark_accepted": true,
+      "peak_error_within_5pct": true,
+      "peak_error_all_attempts_le_3p2911": false,
+      "terminal_rf_le_5pct_peak": true,
+      "healing_zero": true,
+      "right_edge_exit": true,
+      "max_prepared_elems_le_14000": true,
+      "max_prepared_elems_never_gt_16000": true,
+      "accepted_cycles_le_6": false,
+      "rejected_attempts_le_1": false,
+      "rejected_share_le_15pct": false,
+      "total_cost_lt_2p52h_9072s": false,
+      "total_cost_lt_12600s": false,
+      "total_cost_lt_18404p01s_old_reduced_baseline": true
+    },
+    "report_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/69630dd67781bc7764c24d44a801138e970d1cdd/results/validation/adaptive_increment_controller_v1/HARVEST_1432575_REPORT_20261231.json",
+    "note": "Harvested immediately on exit before V3 submission; complete accepted-solver and all-attempts peaks disclosed separately; criterion failures explicit."
+  },
+  "images_manifest": {
+    "schema": "C2_PREDICTIVE_V2_1432575_FINAL_IMAGES_FOR_HND081",
+    "case_id": "case2",
+    "job_id": "1432575.mmaster02",
+    "source_revision": "69630dd67781bc7764c24d44a801138e970d1cdd",
+    "images_manifest_path": "results/validation/adaptive_increment_controller_v1/final_1432575_harvest_20261231/C2_PREDICTIVE_V2_1432575_FINAL_HARVEST_IMAGES_MANIFEST_20261231.json",
+    "images_manifest_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/69630dd67781bc7764c24d44a801138e970d1cdd/results/validation/adaptive_increment_controller_v1/final_1432575_harvest_20261231/C2_PREDICTIVE_V2_1432575_FINAL_HARVEST_IMAGES_MANIFEST_20261231.json",
+    "images": [
+      {
+        "case_id": "case2",
+        "job_id": "1432575.mmaster02",
+        "state": "ACCEPTED_FINAL_SEVERED",
+        "cycle": 9,
+        "attempt_id": "cycle09_att02_h0",
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/final_1432575_harvest_20261231/C2_PREDICTIVE_V2_1432575_FINAL_CYCLE09_ATT02_ACCEPTED_mesh_only.png",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/69630dd67781bc7764c24d44a801138e970d1cdd/results/validation/adaptive_increment_controller_v1/final_1432575_harvest_20261231/C2_PREDICTIVE_V2_1432575_FINAL_CYCLE09_ATT02_ACCEPTED_mesh_only.png",
+        "sha256": "DEF334EC6A7A35B4680F92FC4EF0391B4C5C3252023F9506ABE08E56830FB995",
+        "source_revision": "69630dd67781bc7764c24d44a801138e970d1cdd",
+        "caption": "Job 1432575 Predictive V2 Case 2 \u2014 FINAL ACCEPTED / COMPLETE SEVERANCE Cycle 9 Attempt 2 h0 (snap exception) \u2014 MESH ONLY | u2 0.00806981 mm \u00b7 RF2 0.000351111 kN = 0.0624% complete-solver peak 0.56245789 kN (0.0674% retained 0.52066708 kN) \u00b7 12,982 elems \u00b7 healing 0/0 \u00b7 snap -14.7120% | Right-edge exit x=1.0 (tip (1.0, 0.62)); accepted 2026-12-31T11:46:30Z \u00b7 budget within_target (12,982/14,000) \u00b7 zones: core 5385 wake 2668 annulus 0 strict 950 ring1 1426 ring2 1579 transition 3005 local_patch 108 coarse 4592"
+      },
+      {
+        "case_id": "case2",
+        "job_id": "1432575.mmaster02",
+        "state": "ACCEPTED_FINAL_SEVERED",
+        "cycle": 9,
+        "attempt_id": "cycle09_att02_h0",
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/final_1432575_harvest_20261231/C2_PREDICTIVE_V2_1432575_FINAL_CYCLE09_ATT02_ACCEPTED_damage_only.png",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/69630dd67781bc7764c24d44a801138e970d1cdd/results/validation/adaptive_increment_controller_v1/final_1432575_harvest_20261231/C2_PREDICTIVE_V2_1432575_FINAL_CYCLE09_ATT02_ACCEPTED_damage_only.png",
+        "sha256": "B4D2E4C20D95D1F6347AC688CE5747E2C938252D342E9BE26AD7530C0262AFCB",
+        "source_revision": "69630dd67781bc7764c24d44a801138e970d1cdd",
+        "caption": "Job 1432575 Predictive V2 Case 2 \u2014 FINAL ACCEPTED / COMPLETE SEVERANCE Cycle 9 Attempt 2 h0 (snap exception) \u2014 DAMAGE ONLY | u2 0.00806981 mm \u00b7 RF2 0.000351111 kN = 0.0624% complete-solver peak 0.56245789 kN (0.0674% retained 0.52066708 kN) \u00b7 12,982 elems \u00b7 healing 0/0 \u00b7 snap -14.7120% | Right-edge exit x=1.0 (tip (1.0, 0.62)); accepted 2026-12-31T11:46:30Z \u00b7 budget within_target (12,982/14,000) \u00b7 zones: core 5385 wake 2668 annulus 0 strict 950 ring1 1426 ring2 1579 transition 3005 local_patch 108 coarse 4592"
+      },
+      {
+        "case_id": "case2",
+        "job_id": "1432575.mmaster02",
+        "state": "ACCEPTED_FINAL_SEVERED",
+        "cycle": 9,
+        "attempt_id": "cycle09_att02_h0",
+        "kind": "overlay_rf_u_vs_fixed",
+        "path": "results/validation/adaptive_increment_controller_v1/final_1432575_harvest_20261231/C2_PREDICTIVE_V2_1432575_FINAL_RF_u_VS_FIXED_OVERLAY_20261231.png",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/69630dd67781bc7764c24d44a801138e970d1cdd/results/validation/adaptive_increment_controller_v1/final_1432575_harvest_20261231/C2_PREDICTIVE_V2_1432575_FINAL_RF_u_VS_FIXED_OVERLAY_20261231.png",
+        "sha256": "1379F8C1B68236AC9E393C58370A9ECAF7565D5B8DB9A4FE6CAD906991C1279F",
+        "source_revision": "69630dd67781bc7764c24d44a801138e970d1cdd",
+        "caption": "Final complete raw solver RF2 vs u2 overlay from (0,0) vs fixed 1431472; unsmoothed snap/staircase preserved; rejected attempts excluded but rejected cost included"
+      },
+      {
+        "case_id": "case2",
+        "job_id": "1432575.mmaster02",
+        "state": "ACCEPTED_FINAL_SEVERED",
+        "cycle": 9,
+        "attempt_id": "cycle09_att02_h0",
+        "kind": "harvest_2x2_composite",
+        "path": "results/validation/adaptive_increment_controller_v1/final_1432575_harvest_20261231/C2_PREDICTIVE_V2_1432575_FINAL_HARVEST_2x2_COMPOSITE_20261231.png",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/69630dd67781bc7764c24d44a801138e970d1cdd/results/validation/adaptive_increment_controller_v1/final_1432575_harvest_20261231/C2_PREDICTIVE_V2_1432575_FINAL_HARVEST_2x2_COMPOSITE_20261231.png",
+        "sha256": "A0EB544621550C1E74AA6E8EF64BB8E6DBB99185F9B2635B0F276BC76FDE2666",
+        "source_revision": "69630dd67781bc7764c24d44a801138e970d1cdd",
+        "caption": "2x2 final harvest composite: mesh-only, damage-only, RF-u overlay vs fixed, numerical summary panel"
+      }
+    ],
+    "composite": {
+      "path": "results/validation/adaptive_increment_controller_v1/final_1432575_harvest_20261231/C2_PREDICTIVE_V2_1432575_FINAL_HARVEST_2x2_COMPOSITE_20261231.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/69630dd67781bc7764c24d44a801138e970d1cdd/results/validation/adaptive_increment_controller_v1/final_1432575_harvest_20261231/C2_PREDICTIVE_V2_1432575_FINAL_HARVEST_2x2_COMPOSITE_20261231.png",
+      "sha256": "A0EB544621550C1E74AA6E8EF64BB8E6DBB99185F9B2635B0F276BC76FDE2666"
+    },
+    "link_verification": {
+      "commit": "69630dd67781bc7764c24d44a801138e970d1cdd",
+      "all_http_200": true,
+      "count": 20
+    }
+  },
+  "predictive_v3": {
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v3_r1.json",
+    "config_sha256": "35EE824E4572A91430E89E5E3E785EFB531EC749FC428A51200434D40EB0507F",
+    "job_id": "1432622.mmaster02",
+    "job_name": "PK_AUTODRV_C2_PREDICTIVE_V3_R1",
+    "contract_id": "AUTODRV_V1_CASE2_PREDICTIVE_V3_R1",
+    "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v3_r1_lq64_entryq",
+    "submitted": true,
+    "verifyonly": {
+      "passed": true,
+      "datachecks": "PASS_BOTH",
+      "active_jobs": 2
+    },
+    "live_startup": {
+      "pbs": "R longq",
+      "host": "mnode005/1",
+      "session": "867713",
+      "walltime_at_check": "00:01:51",
+      "phase": "coarse_donor",
+      "active_solver_files": {
+        "sta": "step1 inc224/0.448 progressing",
+        "msg_bytes": 301000,
+        "odb_bytes": 414000000
+      },
+      "config_snapshot_verified": {
+        "predictive_refinement.version": "v3",
+        "v3_enabled": true,
+        "early_abort.enabled": true,
+        "presolve_audit.enabled": true,
+        "step2_num_increments": 40,
+        "adaptive.min_factor": 1.0,
+        "adaptive.max_factor": 1.25,
+        "adaptive.allow_subnominal_reduction": false
+      },
+      "remaining_monitoring": "Continue 10-min read-only monitoring of 1432613, 1432614, 1432622; early-abort external live metrics feed not yet observed and no ODB-to-feed producer is automatic (disclosed)."
+    },
+    "offline_validation": {
+      "report": "results/validation/adaptive_increment_controller_v1/C2_PREDICTIVE_V3_OFFLINE_20261231/PREDICTIVE_V3_OFFLINE_REPLAY_20261231.json",
+      "report_sha256": "C22FC3B2BB71C8AD04F35B9207F67DB008890E8BC40E4D3C4E15545728C33408",
+      "datasets": [
+        {
+          "key": "report_case2_lineage_proxy_1432181",
+          "actual_accepted": 8,
+          "predicted_cycles": 6,
+          "advance_seq_mm": [
+            0.0007499999999999999,
+            0.0007499999999999999,
+            0.0007499999999999999,
+            0.0007499999999999999,
+            0.0007499999999999999,
+            0.0007499999999999999,
+            0.0007499999999999999,
+            0.0007499999999999999
+          ],
+          "presolve_enlargements": 0,
+          "estimated_residual_rejected_cost_sec": 5813.654666666666
+        },
+        {
+          "key": "reduced_case2_1432481",
+          "actual_accepted": 6,
+          "predicted_cycles": 6,
+          "advance_seq_mm": [
+            0.0007499999999999999,
+            0.0006,
+            0.0006,
+            0.0006,
+            0.0007499999999999999,
+            0.0007499999999999999
+          ],
+          "presolve_enlargements": 3,
+          "estimated_residual_rejected_cost_sec": 0.0
+        },
+        {
+          "key": "predictive_v1_1432534",
+          "actual_accepted": 9,
+          "predicted_cycles": 6,
+          "advance_seq_mm": [
+            0.0007499999999999999,
+            0.0006,
+            0.0006,
+            0.0006,
+            0.0007499999999999999,
+            0.0007499999999999999,
+            0.0007499999999999999,
+            0.0007499999999999999,
+            0.0007499999999999999
+          ],
+          "presolve_enlargements": 7,
+          "estimated_residual_rejected_cost_sec": 2122.623
+        },
+        {
+          "key": "predictive_v2_1432575",
+          "actual_accepted": 9,
+          "predicted_cycles": 6,
+          "advance_seq_mm": [
+            0.0007499999999999999,
+            0.0006,
+            0.0006,
+            0.0006,
+            0.0007499999999999999,
+            0.0007499999999999999,
+            0.0007499999999999999,
+            0.0007499999999999999,
+            0.0007499999999999999
+          ],
+          "presolve_enlargements": 6,
+          "estimated_residual_rejected_cost_sec": 0.0
+        }
+      ],
+      "tests": {
+        "unit_file": "tests/test_predictive_v3_20261231.py",
+        "result": "9 V3 tests passed; 35/35 combined predictive+snap regression passed"
+      },
+      "step0": {
+        "old_sha256": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+        "new_sha256": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+        "expected": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+        "identical": true,
+        "matches_expected": true,
+        "audits": {
+          "v2": {
+            "nphys": 6371,
+            "base_nphys": 2906,
+            "disc_elems": 1489,
+            "annulus_elems": 441
+          },
+          "v3": {
+            "nphys": 6371,
+            "base_nphys": 2906,
+            "disc_elems": 1489,
+            "annulus_elems": 441
+          }
+        }
+      }
+    },
+    "design": {
+      "base": "report Case2 intended 2.52h/-0.5% peak; exact local artifact NOT found and disclosed; derived from Case2 reduced/V2 lineage retaining V2 keep-feature subset (rebuild target each cycle, old-capsule expiry/downgrade, hole-annulus downgrade, narrow1.5l0 wake, strict d>=0.30 incident audit, 14000-element target/16000 review)",
+      "removed": "proactive subnominal adaptive reduction below nominal; advance nominal0.0006 or up to1.25x when predicted extension small; halving only actual gate-breach rollback max3",
+      "presolve_audit": "audit previous extension rate x advance +4l0 margin before solve; enlarge active capsule before solve",
+      "early_abort": "backend polls early_abort_live_metrics.json sidecar during Abaqus wait; pure evaluator aborts on live d>=0.30 outside refined/coarse ahead/coarse incident and converts to local-patch coverage retry; external live ODB-to-feed producer not automatically populated (disclosed)",
+      "solver_increments": "Step2 num_increments 40, max increment 2e-5; offline every-2nd increment replay peak 0.56281103 vs fine 0.56281775 kN (-0.0012% rel)",
+      "gates_unchanged": true
+    },
+    "receipt_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/69630dd67781bc7764c24d44a801138e970d1cdd/results/validation/adaptive_increment_controller_v1/C2_PREDICTIVE_V3_R1_SUBMISSION_RECEIPT_20261231.json",
+    "replay_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/69630dd67781bc7764c24d44a801138e970d1cdd/results/validation/adaptive_increment_controller_v1/C2_PREDICTIVE_V3_OFFLINE_20261231/PREDICTIVE_V3_OFFLINE_REPLAY_20261231.json",
+    "step0_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/69630dd67781bc7764c24d44a801138e970d1cdd/results/validation/adaptive_increment_controller_v1/C2_PREDICTIVE_V3_OFFLINE_20261231/STEP0_HASH_VERIFY_20261231.json",
+    "disclosures": [
+      "No local artifact matches exact report Case2 2.52h/-0.5%; V3 config derives from reduced/V2 lineage retaining instructed V2 keep subset; report baseline not independently reverified.",
+      "Early-abort pure evaluator + backend sidecar feed polling wired and unit tested; external live ODB-to-feed producer is not automatic; absent feed leaves normal solve untouched. Live effect unproven.",
+      "Offline residual rejected-cost estimates are based on coverage-reject pre-emption; live validation needed."
+    ]
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_case3_c9_continuations_case2_v2_harvest_v3_submit",
+    "numerical_uncertainty": "Case3 c9 continuations are live; no new severance result yet. 1432575 harvest complete with strict criteria failures on cycle count/rejected share/cost; accepted-complete peak passes benchmark narrowly while all-attempts/endpoint peaks disclosed. V3 offline only + submitted; report baseline absent locally and early-abort live feed unproven.",
+    "expected_numerical_result": "Review diagnosis/fix/tests and both Case3 continuation receipts; review V2 complete harvest and V3 offline/submission; advise on V3 early-abort feed limitation and monitored paths; continue 10-min read-only monitoring of 1432613/1432614/1432622.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "APPROVE/CONTINUE review of documented-snap generic fix and Case3 continuations, V2 harvest failure/cost analysis, V3 offline validation/submission and disclosures; no qdel/restart/duplicate/new Case1/3/4 V3; continue 10-min monitoring."
+  },
+  "monitor": {
+    "active_sessions": [
+      "1432613 1107569 mnode003",
+      "1432614 863188 mnode005",
+      "1432622 867713 mnode005"
+    ],
+    "next_check_utc": "2026-12-31T13:20:00Z (10-min interval)",
+    "next_action": "Read-only qstat/checkpoint/log/solver freshness on all3 every10min; harvest immediately on exit/severance/stall; publish milestone/new accepted images and PAD handoffs; V3 early-abort feed note persists.",
+    "no_forbidden": "No qdel/restart/duplicate; no Case1/3/4 V3 jobs."
+  },
+  "monitoring_continuation": "Continue monitoring all running jobs every10min after publishing; do not stop after handoff."
+}
