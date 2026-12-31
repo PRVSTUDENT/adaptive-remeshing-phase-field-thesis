@@ -1,0 +1,59 @@
+{
+  "schema": "C2_PREDICTIVE_V2_R1_SUBMISSION_RECEIPT_20261231_V1",
+  "date": "2026-12-31",
+  "job_id": "1432575.mmaster02",
+  "job_name": "PK_AUTODRV_C2_PREDICTIVE_V2_R1",
+  "pbs": {
+    "state": "R",
+    "queue": "longq",
+    "sess_id": "662614",
+    "exec_host": "mnode012/0",
+    "started_local": "Thu Dec 31 08:08:18 2026",
+    "started_utc": "2026-12-31T07:08:18Z",
+    "walltime_limit": "168:00:00"
+  },
+  "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v2_r1_lq64_entryq",
+  "out_dir": "P1_case2_predictive_v2_r1_lq64_entryq",
+  "contract_id": "AUTODRV_V1_CASE2_PREDICTIVE_V2_R1",
+  "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v2_r1.json",
+  "config_sha256": "A45A28DACDA3D75008D71DD4B08F981D3DAFAD6B025A80F23CCB24025BE8D274",
+  "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v2_r1_lq64_entryq/M1_PK_AUTODRV_C2_PREDICTIVE_V2_R1_MANIFEST.json",
+  "manifest_sha256": "B7B90556321060992A811A9F5D3CFAD158BC4661DB4C3FE06FEF06AE3521DA0E",
+  "bundle_name": "AUTODRV_C2_PREDICTIVE_V2_R1_BUNDLE.tar.gz",
+  "bundle_sha256": "33ADB10346DA8E51C4CEF7C6942E85453BA9D8835BE8AD40DC3B350AE277E811",
+  "pbs_name": "submit_PK_AUTODRV_C2_PREDICTIVE_V2_R1.pbs",
+  "pbs_sha256": "ED07CE6738B5948A0B10441A72304CC3D80B039EA0BF53DEFF77DA79118F6F7F",
+  "verify_only": {
+    "passed": true,
+    "datacheck_verified": "PASS_BOTH",
+    "active_job_count": 2,
+    "report_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v2_r1_lq64_entryq/PREFLIGHT_VERIFY_C2_PREDICTIVE_V2_R1_20261231.json"
+  },
+  "step0": {
+    "sha256": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1",
+    "elems": 6371,
+    "identical_to_reduced_and_predictive_r1": true
+  },
+  "once_only_accounting": {
+    "reservation_id": "RES-M1C3-N2-B7B905563210-PK_AUTODRV_C2_PREDICTIVE_V2_R1",
+    "max_submissions": 1,
+    "pbs_id": "1432575.mmaster02",
+    "automatic_retry": false
+  },
+  "tests": {
+    "v2_unit": "8/8 PASS",
+    "predictive_reduced_relevant": "18/18 PASS",
+    "full_suite_note": "227 collected; 3 pre-existing unrelated failures disclosed (old adapter bundle hash, mock script exhaustion, missing historical UEL fixture); relevant predictive/V2/guard/receiver tests PASS"
+  },
+  "model_used": {
+    "free_models": [
+      "stealth/crux-alpha:free (code architecture inspection)",
+      "stealth/glyph-cluster:free (replay evidence inspection + replay image/hash verification)",
+      "reflection/beam-contributor:free (V2 test plan + Case2 submission pipeline inspection)"
+    ],
+    "free_subagent_calls": 5,
+    "coordinator": "DeepSeek/Command Code coordinator: V2 implementation, offline replay/report/images, gates, VerifyOnly, one-job submission, PAD publication"
+  },
+  "submission_controller": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "no_forbidden": "Case3 1432524/1432180 untouched; no qdel/restart/duplicate; no Case1/Case3/Case4 V2 jobs. Monitor 1432575/1432524/1432180 every 10 minutes; do not stop after handoff."
+}
