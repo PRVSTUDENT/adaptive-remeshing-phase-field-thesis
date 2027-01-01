@@ -101,20 +101,22 @@ def test_cost_accounting_counts_stop_and_accept_as_accepted():
         {"kind": "CYCLE_ATTEMPT", "status": "ACCEPTED_STOP_AND_ACCEPT", "accepted": True,
          "attempt_id": "c2", "cycle": 2, "solver_wall_sec": 20.0, "driver_wall_sec": 25.0,
          "monitoring_overhead_sec": 5.0},
+        {"kind": "CYCLE_ATTEMPT", "status": "ACCEPTED_DOCUMENTED_SNAP", "accepted": True,
+         "attempt_id": "c2s", "cycle": 2, "solver_wall_sec": 15.0, "driver_wall_sec": 18.0},
         {"kind": "CYCLE_ATTEMPT", "status": "REJECTED_COVERAGE_GUARD", "accepted": False,
          "attempt_id": "c3", "cycle": 3, "solver_wall_sec": 7.0, "driver_wall_sec": 8.0},
     ]
     dummy = SimpleNamespace(history=history, case_id="case2", mode="real")
     cost = core.AutonomousDriver._build_cost_accounting(dummy)
     t = cost["totals"]
-    assert t["accepted_cycle_attempts_count"] == 2
-    assert t["accepted_solver_wall_sec"] == 30.0
+    assert t["accepted_cycle_attempts_count"] == 3
+    assert t["accepted_solver_wall_sec"] == 45.0
     assert t["rejected_attempts_count"] == 1
     assert t["rejected_solver_wall_sec"] == 7.0
-    assert t["total_solver_wall_sec_incl_rejected"] == 137.0
+    assert t["total_solver_wall_sec_incl_rejected"] == 152.0
     assert t["monitoring_overhead_sec_total"] == 6.0
     bd = core.AutonomousDriver._build_cycle_cost_breakdown(dummy)
     bt = bd["totals"]
-    assert bt["accepted_cycle_attempts_count"] == 2
-    assert bt["accepted_solve_sec"] == 30.0
+    assert bt["accepted_cycle_attempts_count"] == 3
+    assert bt["accepted_solve_sec"] == 45.0
     assert bt["rejected_solve_sec"] == 7.0
