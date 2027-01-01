@@ -1,0 +1,56 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-1432720-SURROGATE-C3-SUBMIT-20270101-121]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-1432720-SURROGATE-C3-SUBMIT-20270101-121",
+  "task_id": "AUTODRV_1432720_SURROGATE_C3_SUBMIT_20270101_121",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "title": "NON-EQUIVALENT CASE3 SURROGATE built/tested8/8/VerifyOnly PASS_BOTH/submitted ONCE 1432720 R (label NON-EQUIVALENT ONLY — never full Case3): 6.5x12mm geometry/10, l0=0.057, h<=0.0285, Gc=0.000456 /5, displacement/advance/10, same V1.1 headroom version; Step0 4671->12225 elems h/l0 disc0.434 annulus0.448 holes untouched; live coarse donor Step1 inc42; R5 1432719 cycle19 solving d50 5.66l0; Case4 accepted6/current7",
+  "timestamp_local": "2027-01-01T21:45:00+01:00",
+  "commit_sha": "cefcdbdeec83001288ec69d205dc4e0ea152b13a",
+  "branch": "exp/autonomous-driver-v1",
+  "surrogate_case3_non_equivalent": {
+    "label": "NON-EQUIVALENT_CASE3_SURROGATE_NOT_THESIS_CASE3 — never thesis Case3",
+    "pbs": {"job_id": "1432720.mmaster02", "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_SURROGATE_NON_EQUIVALENT_HEADROOM_R1", "state": "R", "started": "21:42 local on mnode003", "elapsed_at_21_43": "00:00:26", "memory": "~0 GB startup at 21:43 snapshot"},
+    "contract_id": "AUTODRV_V1_CASE3_SURROGATE_NON_EQUIVALENT_HEADROOM_R1", "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_surrogate_non_equivalent_v1_1_headroom_r1_lq64_entryq", "out_dir": "P3_case3_surrogate_non_equivalent_6p5x12_v1_1_headroom_r1_lq64_entryq",
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_surrogate_non_equivalent_v1_1_headroom_r1.json", "config_sha256": "8FA8E4652E0A8B36C5C9B2F88BE6D272ECEDA49C72F86BD47CF87768BF9370D8",
+    "manifest_sha256": "604B4D242056E94C341F5829CCA4FE39DE67E1F4A6DD1A8A5C8CD8C25D21C4B0", "pbs_sha256": "DC52F8BA401727553A1451FD3AF3D447EBBADC19984A40A2CF8BC07465E63DB4", "bundle_sha256": "EC5FA7C056AC6EB2D86C9C064A6AF1BD8513F445D294B631FFA6B91974D63E04", "command_sha256": "710271173C59F673BC23C28D73E377FB109C57A52EC5A4137BE3225394B11AEE",
+    "verify_only": "PASS_BOTH (passed=True, active=2 at verify; ledger once-only SUBMITTED 1432720); qstat duplicate checked before/after",
+    "scaling_table_summary": {
+      "geometry_scale": "0.1 -> plate 6.5 x 12 mm; notch root x=1.0; slit y=7.0, a0=1.0, thickness0.04; central hole (3.65,5.1,r1.0); pin holes (2.0,2.0,r0.5) and (2.0,10.0,r0.5); RP (2.0,10.0); bc collar radius0.2",
+      "l0_mm": "original 0.285 -> 0.057 (l0/5; mixed non-equivalent scaling)",
+      "h_limit_mm": "l0/2 = 0.0285",
+      "Gc_kn_mm": "original 0.00228 -> 0.000456 (Gc/5)",
+      "E_gpa_nu_k_res": "210.0 / 0.30 / 1e-7 unchanged as declared",
+      "displacement_advance": "Step1 load target 0.048 -> 0.0048 mm (/10); u2_advance 0.0125 -> 0.00125 (/10); step2 max inc 0.0015625 -> 0.00015625 (/10)",
+      "V1_1_controls": "linear_hold; ahead6/lat2/beh1 h<=l0/2; graded_safety ON (reject d>=0.50 coarse h>l0/2 or d>=0.30 h>l0); stop-and-accept with same pre-solve headroom audit/bounded +2*l0 enlargement; rejection/rollback/healing0/force-hold/documented snap retained; adaptive advance disabled",
+      "corridor_physical": "bounds [0,6.5,0,12] geometry/10; l0-based offsets scaled l0-ratio0.2: hole_clearance0.1, tip_ahead0.684, wake_back0.1, half_height0.6; min_elem_area0.0006; path_ahead max_ahead2.052/tip_jump1.368/regression0.114",
+      "non_equivalent_label": "NEVER_THESIS_CASE3",
+      "full_table": "SURROGATE_CASE3_NON_EQUIVALENT_V1_1_HEADROOM_BUILD_20270101.json scaling_table"
+    },
+    "driver_validation": "Surrogate-only case3 l0=0.057/Gc=0.000456 allowed when surrogate_non_equivalent.enabled=true; non-surrogate case3 remains fail-closed (test asserts pinned 0.285 rejection).",
+    "step0_audit": {"base_coarse_elems": 4671, "base_nodes": 4812, "step0_refined_elems": 12225, "q4": 7104, "t3": 5121, "nodes": 10235, "disc_elems": 2612, "disc_max_h_sqrt_area_mm": 0.0247547, "disc_max_h_over_l0": 0.4343, "annulus_elems": 2549, "annulus_max_h_sqrt_area_mm": 0.0255207, "annulus_max_h_over_l0": 0.4477, "h_limit_mm": 0.0285, "disc_center_xy_mm": [1.0,7.0], "disc_radius_mm": 0.342, "hole_checks": "3/3 untouched (central/lower pin/upper pin)", "label": "NON-THESIS-SURROGATE"},
+    "live_21_45": {"checkpoint": "case3 RUNNING accepted0 current_cycle1 advance0.00125", "coarse_donor": "Step-1 inc42 u2=0.0008287606 mm RF2=0.06697999 kN max_d=0.00405282 no hotspots/damage", "monitoring_overhead": {"sec": 7.224905, "probes": 7}, "sta_lines": 45},
+    "tests": "tests/test_surrogate_case3_scaling_20270101.py 2 tests + R5/R3 V1.1 8 passed (8/8 total selected); includes scaled deck parse 4812/4542/129, geometry/l0/Gc/advance/headroom assertions, fail-closed non-surrogate check, Step0 h/holes audit.",
+    "evidence_links": {
+      "config": {"path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_surrogate_non_equivalent_v1_1_headroom_r1.json", "sha256": "8FA8E4652E0A8B36C5C9B2F88BE6D272ECEDA49C72F86BD47CF87768BF9370D8", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cefcdbdeec83001288ec69d205dc4e0ea152b13a/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_surrogate_non_equivalent_v1_1_headroom_r1.json"},
+      "build_scaling": {"path": "results/validation/adaptive_increment_controller_v1/SURROGATE_CASE3_NON_EQUIVALENT_V1_1_HEADROOM_BUILD_20270101.json", "sha256": "FC231F9FD0CA28926DDB95F404C0DFCD3C128AE9FF257D0887F2F4FBF7DC57D4", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cefcdbdeec83001288ec69d205dc4e0ea152b13a/results/validation/adaptive_increment_controller_v1/SURROGATE_CASE3_NON_EQUIVALENT_V1_1_HEADROOM_BUILD_20270101.json"},
+      "step0_audit": {"path": "results/validation/adaptive_increment_controller_v1/SURROGATE_CASE3_NON_EQUIVALENT_V1_1_STEP0_PREVIEW_20270101/SURROGATE_C3_STEP0_AUDIT.json", "sha256": "F5A56C9947A199ADDE500C1A579FABDB1952CC1D0E9CFF9C7F6DD2177D9EECD6", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cefcdbdeec83001288ec69d205dc4e0ea152b13a/results/validation/adaptive_increment_controller_v1/SURROGATE_CASE3_NON_EQUIVALENT_V1_1_STEP0_PREVIEW_20270101/SURROGATE_C3_STEP0_AUDIT.json"},
+      "step0_mesh_png": {"path": "results/validation/adaptive_increment_controller_v1/SURROGATE_CASE3_NON_EQUIVALENT_V1_1_STEP0_PREVIEW_20270101/SURROGATE_C3_STEP0_mesh_only.png", "sha256": "277E95B4C71501043377AEF22BF50D6DB3355A70702107E623E9028E34F4AA44", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cefcdbdeec83001288ec69d205dc4e0ea152b13a/results/validation/adaptive_increment_controller_v1/SURROGATE_CASE3_NON_EQUIVALENT_V1_1_STEP0_PREVIEW_20270101/SURROGATE_C3_STEP0_mesh_only.png"},
+      "step0_damage_png": {"path": "results/validation/adaptive_increment_controller_v1/SURROGATE_CASE3_NON_EQUIVALENT_V1_1_STEP0_PREVIEW_20270101/SURROGATE_C3_STEP0_damage_only.png", "sha256": "29A99738F1CFE4C761511E33B35FD78F39EA97DD8E2DDDB57F2D1D2028A04565", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cefcdbdeec83001288ec69d205dc4e0ea152b13a/results/validation/adaptive_increment_controller_v1/SURROGATE_CASE3_NON_EQUIVALENT_V1_1_STEP0_PREVIEW_20270101/SURROGATE_C3_STEP0_damage_only.png"},
+      "manifest": {"path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_surrogate_non_equivalent_6p5x12_v1_1_headroom_r1_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_SURROGATE_NON_EQUIVALENT_HEADROOM_R1_MANIFEST.json", "sha256": "604B4D242056E94C341F5829CCA4FE39DE67E1F4A6DD1A8A5C8CD8C25D21C4B0", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cefcdbdeec83001288ec69d205dc4e0ea152b13a/models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_surrogate_non_equivalent_6p5x12_v1_1_headroom_r1_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_SURROGATE_NON_EQUIVALENT_HEADROOM_R1_MANIFEST.json"},
+      "verify_report": {"path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_surrogate_non_equivalent_6p5x12_v1_1_headroom_r1_lq64_entryq/PREFLIGHT_VERIFY_SURROGATE_C3_NON_EQUIVALENT_R1_20270101.json", "sha256": "FFFCD83DF424E0A50D21EF715220BE94A6E7BCCEFC3DE2BBC1E48D96C817C1F2", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cefcdbdeec83001288ec69d205dc4e0ea152b13a/models/pandey_kumar_mode1/336_autonomous_driver_v1/P3_case3_surrogate_non_equivalent_6p5x12_v1_1_headroom_r1_lq64_entryq/PREFLIGHT_VERIFY_SURROGATE_C3_NON_EQUIVALENT_R1_20270101.json"},
+      "all_http_200": true
+    }
+  },
+  "live_other_2145": {
+    "1432719_case2_v1_1_r5": "R longq 00:36:32 at21:43, mem5.62GB; accepted18 (c18_att01_r3 full advance0.0003, u2=0.00635764 RF2=0.43349392=78.63% peak0.55132741, elems18923 q4 13105 t3 5818 nodes16287, healing0, snaps0); current cycle19 Step2 inc34 feed u2=0.00648514 RF2=0.44079432, d50=5.66l0 d30=5.34l0, rejected0/0%, triggers0; monitoring overhead current feed70.909s/30 probes; cost driver6893.0s=114.88min; 60min hard review due22:05",
+    "1432672_case4_reduced": "R longq 08:36 at21:43, mem37.91GB; accepted6 (c6_att01 u2=0.00647007 RF2=0.27020439=36.82% peak0.73384602 endpoint0.72710339, elems12280, healing0); rejected4 share26.09%; current cycle7 att01 Step2 inc54; driver29986.5s=499.78min"
+  },
+  "model_used": {"coordinator": "DeepSeek coordinator current Command Code session: surrogate build/verify/submit/handoff", "subagents": ["stealth/crux-alpha:free read-only trigger audit", "stealth/glyph-cluster:free read-only guard/package audit"], "note": "actual free subagents read-only"},
+  "research_contract": {"goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1", "method": "METHOD_C", "operation": "normal_baseline_diagnosis_and_rerun", "numerical_uncertainty": "Non-equivalent surrogate 1432720 built/verified/submitted once but live Step-0/coarse-donor logic, stop-and-accept/headroom on scaled geometry, severance and cost unproven; R5 cycle19 enlarged-mesh solve/cost pending; Case4 unsevered.", "expected_numerical_result": "Monitor 1432720 surrogate trial30/60 label non-equivalent, R5 cycle19/60m review22:05, Case4; harvest exits; full Case3 then Case4 V1.1 after Case2 complete and surrogate logic passes.", "indicator_type": "METHOD_C_COMBINED_DRIVER", "indicator_role": "METHOD_C_DRIVER", "causal_evidence_status": "MISSING"},
+  "review_request": {"requested_decision": "Please return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action field. 1) Confirm surrogate 1432720 submission once, VerifyOnly PASS_BOTH, Step0 4671->12225 elems/h checks/holes, scaling table/label non-equivalent never thesis Case3, tests8/8, links HTTP200, live coarse-donor Step1 inc42. 2) Confirm R5 cycle19 status and 60m hard review22:05. 3) Approve continued 10-min monitoring and harvest exits."},
+  "next_check_local": "2027-01-01T21:55:00+01:00"
+}
