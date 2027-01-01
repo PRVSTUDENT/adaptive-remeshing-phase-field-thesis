@@ -1,0 +1,126 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-1432671-C1-SEVERED-HARVEST-20270101-106]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-1432671-C1-SEVERED-HARVEST-20270101-106",
+  "task_id": "AUTODRV_1432671_C1_SEVERED_HARVEST_20270101_106",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "HARVEST 1432671 Case1 REDUCED FRESH R1 — COMPLETED_SEVERANCE (22 cycles, tip 1.0/0.5, RF2 0.1809% peak, peak -2.0333% vs fixed 1430160, 11,297 el, healing 0/0, 3.75 h drv) + STATUS 1432672 & 1432690 (no new submission)",
+  "timestamp_local": "2027-01-01T17:09:30+01:00",
+  "commit_sha": "4b486ab7816cf7fea527f01576704d44ab4dd089",
+  "branch": "exp/autonomous-driver-v1",
+  "harvest_1432671_case1_reduced_fresh_r1": {
+    "pbs": {
+      "job_id": "1432671.mmaster02",
+      "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+      "state": "F",
+      "exit_status": 0,
+      "walltime": "03:45:12",
+      "cput": "03:37:14",
+      "mem": "14074388kb (14.07 GB / 64 GB)",
+      "exec_host": "mnode005/0",
+      "obittime": "Fri Jan 1 16:51:57 2027"
+    },
+    "severance_and_termination": {
+      "severance_achieved": true,
+      "status": "COMPLETED_SEVERANCE",
+      "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+      "severance_threshold_kN": 0.038855185,
+      "exact_right_edge_exit_xy_mm": [1.0, 0.5],
+      "right_edge_exit": true
+    },
+    "peaks_and_terminal": {
+      "fixed_ref_1430160_peak_kN": 0.79323279,
+      "fixed_ref_1430160_peak_u2_mm": 0.0062445714,
+      "fixed_ref_1430160_term_kN": 0.0019597322,
+      "complete_peak_kN": 0.7771037,
+      "complete_peak_location": "cycle08_att01_h0 step 2 inc 11 u2=0.0060690843 mm",
+      "complete_peak_vs_fixed_pct": -2.0333,
+      "endpoint_peak_kN": 0.76680464,
+      "endpoint_peak_vs_fixed_pct": -3.3317,
+      "final_u2_mm": 0.0079125,
+      "final_rf2_kN": 0.0014054643,
+      "final_pct_of_complete_peak": 0.1809,
+      "report_stage14_1409953_ref": "14,483 el, 17,341 s (4.82 h), peak 0.743701 kN; 1432671 is -22.15% drv time / -29.16% sol time"
+    },
+    "mesh_zones_healing_snaps": {
+      "accepted_cycles": 22,
+      "step0_to_final_elems": "4,834 -> 11,297 (6,457 Q4 / 4,840 T3, 9,035 nodes; PASS_TARGET <= 14,000)",
+      "zones_c22": {"core": 4505, "wake": 4160, "ring1": 2129, "ring2": 1466, "transition": 3595, "outside_target_coarse": 3197, "annulus": 0, "local_patch": 0, "strict_core_incident": 0},
+      "d_healing_sum_all_44": 0,
+      "h_healing_sum_all_44": 0,
+      "min_dd": -1.4901161193847656e-08,
+      "min_dh": 0.0,
+      "snaps_6_accepted_disclosed": [
+        "c17_a5_h2: ACCEPTED_DOCUMENTED_SNAP -5.0062% (8,980 el, 214.97 s sol)",
+        "c18_a3_h1: ACCEPTED_DOCUMENTED_SNAP -5.7884% (9,441 el, 268.43 s sol)",
+        "c19_a3_h1: ACCEPTED_DOCUMENTED_SNAP -6.1045% (9,859 el, 236.74 s sol)",
+        "c20_a2_h0: ACCEPTED_SNAP_EXCEPTION -8.3672% (10,576 el, 346.27 s sol)",
+        "c21_a4_h0: ACCEPTED_SNAP_EXCEPTION -14.1208% (11,097 el, 401.95 s sol)",
+        "c22_a1_h0: ACCEPTED_SNAP_EXCEPTION -98.4565% (11,297 el, 360.05 s sol — final severance drop)"
+      ]
+    },
+    "cost_accounting_44_rows": {
+      "total_driver_wall_sec": 13500.125497,
+      "total_driver_wall_h": 3.75,
+      "total_solver_wall_sec": 12284.839,
+      "total_solver_wall_h": 3.4125,
+      "strict_rejected_21_rows": "17 REJECTED_COVERAGE_GUARD (4,610.51 s sol) + 4 REJECTED_GATE_BREACH (1,271.69 s sol) = 5,882.20 s sol (47.88%) / 6,481.13 s drv (48.01%); 0 nonconvergence, 0 cutbacks, 0 postproc failures, 0 interrupted",
+      "note_lumped_cost_accounting": "cost_accounting.json totals.rejected_solver_wall_sec=7,710.597 s (62.77%) lumps the 6 accepted snap rows (1,828.39 s sol) together with the 21 strictly rejected rows."
+    },
+    "visual_qa": "Overlay from (0,0) matches fixed 1430160 reloading stiffness cleanly, preserves raw staircase, clean vertical drop to 0.0014055 kN. Mesh-only & damage-only show textbook straight Mode-I crack from (0.5, 0.5) to exact right-edge exit (1.0, 0.5) mm at d=1.0 with zero secondary damage."
+  },
+  "remaining_live_jobs_untouched": {
+    "1432672.mmaster02_case4_reduced_fresh_r1": "R (mnode012), elap 03:53:17, mem 20.29 GB; accepted 1 (c1_a2_h0, 10,518 el, RF2 0.71055 kN = 99.9924% peak 0.71060 kN, tip 0.7462/0.5809); live c2_a1_h0 (target u2=0.00567007)",
+    "1432690.mmaster02_case2_reduced_fresh_final_r1": "R (mnode003), elap 01:14:37, mem 10.36 GB; accepted 3 (c3_a2_h0, 6,872 el, hold -0.8041%, u2=0.00606514, RF2 0.41787 kN = 74.27% peak 0.56264 kN, tip 0.6082/0.5591); live c4_a1_h0 (target u2=0.00666514)",
+    "freed_slot_action": "NONE — no new job submitted per HND-105 rule awaiting explicit owner/Muse instruction."
+  },
+  "evidence_manifest": {
+    "commit_sha": "4b486ab7816cf7fea527f01576704d44ab4dd089",
+    "harvest_report_json": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/HARVEST_1432671_REPORT_20270101.json",
+      "sha256": "225662E439E128D2FAF06B1F6906900404499804CC399A36CDDC280866226181",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4b486ab7816cf7fea527f01576704d44ab4dd089/results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/HARVEST_1432671_REPORT_20270101.json"
+    },
+    "raw_csv": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/C1_REDUCED_FRESH_R1_1432671_FINAL_RF_u_VS_FIXED_FROM_ZERO_20270101.csv",
+      "sha256": "61DB6339712507C1EE720D60A8B3788BE500272F0CE97A46D00949A25D4E1A9B",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4b486ab7816cf7fea527f01576704d44ab4dd089/results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/C1_REDUCED_FRESH_R1_1432671_FINAL_RF_u_VS_FIXED_FROM_ZERO_20270101.csv"
+    },
+    "overlay_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/C1_REDUCED_FRESH_R1_1432671_FINAL_RF_u_VS_FIXED_OVERLAY_20270101.png",
+      "sha256": "EDD252A8DFFF9215FBA803001BAA43575F705B01C287C490B506CF6D2CA6F403",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4b486ab7816cf7fea527f01576704d44ab4dd089/results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/C1_REDUCED_FRESH_R1_1432671_FINAL_RF_u_VS_FIXED_OVERLAY_20270101.png"
+    },
+    "mesh_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/C1_REDUCED_FRESH_R1_1432671_FINAL_CYCLE22_ATT01_ACCEPTED_mesh_only.png",
+      "sha256": "A4A6E1ACB21A30A2FD03BCCD4E84B0859E724E9DD7AE8219F4284C107EBD1D27",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4b486ab7816cf7fea527f01576704d44ab4dd089/results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/C1_REDUCED_FRESH_R1_1432671_FINAL_CYCLE22_ATT01_ACCEPTED_mesh_only.png"
+    },
+    "damage_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/C1_REDUCED_FRESH_R1_1432671_FINAL_CYCLE22_ATT01_ACCEPTED_damage_only.png",
+      "sha256": "D8F9DA307E65EAE8481C74224AD4352E6A7E27AF55BE2EFA3038EC04ED3E99F0",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4b486ab7816cf7fea527f01576704d44ab4dd089/results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/C1_REDUCED_FRESH_R1_1432671_FINAL_CYCLE22_ATT01_ACCEPTED_damage_only.png"
+    },
+    "all_links_http_200": true
+  },
+  "model_used": {
+    "coordinator": "Gemini Helium (High)",
+    "subagents": ["flash (Case 1 Fixed Ref Lookup, read-only)"]
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "Case1 1432671 is cleanly severed (0.1809% peak, -2.0333% peak vs fixed 1430160, 6 disclosed snaps c17..c22); Case2 final 1432690 (c3 accepted, peak currently +3.29% vs fixed 0.5447 kN!) and Case4 1432672 (c1 accepted) remain in progress.",
+    "expected_numerical_result": "Accept 1432671 Case1 reduced severance harvest for the single-framework reduced dataset; keep 1432672 and 1432690 monitored undisturbed every 10 min with immediate harvest on exit; do not occupy freed slot without explicit instruction.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Please return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action field. 1) Verify and confirm 1432671 Case1 reduced fresh R1 COMPLETED_SEVERANCE harvest (images inspected, 22 cycles, tip 1.0/0.5, RF2 0.1809% peak, complete peak -2.0333% vs fixed 1430160, healing 0/0, 6 disclosed snaps, 11,297 el, 3.75 h drv / 3.41 h sol, -22.15% vs Stage-14). 2) Confirm leaving freed slot empty while monitoring 1432672 (Case4) and 1432690 (Case2 final) every 10 min (next check ~17:11 CET)."
+  },
+  "next_check_local": "2027-01-01T17:11:00+01:00"
+}
