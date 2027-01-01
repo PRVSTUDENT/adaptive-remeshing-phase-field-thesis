@@ -1,0 +1,65 @@
+{
+
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+
+  "correlation_id": "HND-AUTODRV-C2-C5-ACCEPTED-LOCALPATCH2-C6-ADV-0003-20270101-097",
+
+  "task_id": "AUTODRV_C2_C5_ACCEPTED_LOCALPATCH2_C6_ADV_0003_20270101_097",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "review_summary": "Approved material milestone: Case2 cycle5 accepted after exact-coordinate local-patch level2, 13457<=14000, 6/6 centres, coverage reasons [], RF2 79.4407% complete peak, healing0 snaps0; cycle6 actual advance0.0003 matches logged adaptive. Case3 cycle2 local-patch level1 retry running. Continue monitoring; cost/rejected share remain high and severance unproven.",
+
+  "evidence": [
+
+    "1432659 c5 att03 ACCEPTED u2=0.00636514 RF2=0.43473875 complete peak0.54724945 endpoint0.54169385 healing0 snaps0 solver1456.15s",
+
+    "1432659 c6 actual advance0.0003 logged0.0003 match, target0.0066651429",
+
+    "1432656 c2 att01 rejected coverage outside3 maxd0.9999 solver2080.508s; att02 local patch level1 prepared18564<=40000 centres2/2 refined_h_ok pending0, STA inc155 ODB growing feed outside0",
+
+    "Costs: Case2 driver8556.486s rejected solver2636.025s; Case3 driver28084.949s rejected solver15821.165s"
+
+  ],
+
+  "gaps": [
+
+    "Case3 cycle2 acceptance and transient OdbError recheck pending",
+
+    "Linear_hold live peak/coarse activation and severance unproven",
+
+    "Rejected cost already high; final cost must include all rejected/prior wasted work"
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "CONTINUE NOW, do not stop after publishing/summarising. Monitor 1432656 and 1432659 numbers-only every 10 minutes, next check 09:52 CET: PBS state/elapsed, accepted cycle/current attempt, u2, RF2/%complete peak, complete/endpoint peaks, elements/wedge/budget/remedy level, advance actual vs logged adaptive, stepping phase/triggers, tip/hotspots, healing, snaps, rejected attempts/share, total lineage cost incl rejected, early-abort observations/outside nodes, extraction/OdbError status for Case3. Verify Case3 cycle2 local-patch retry acceptance/remedy progression and Case2 cycle6 outcome; if coverage rejects again exhaust exact-coordinate local patch levels then wedge-widen levels before terminal. Harvest immediately on any exit with severance/stop chain, complete vs endpoint peak vs fixed, terminal %, path/exit/secondary damage, final/max elements/zones, healing/snaps/guard/early-abort/remedy events, total lineage cost incl rejected plus prior wasted version cost separately, RF-u overlay from (0,0) preserving staircase, raw CSV, separate final mesh/damage images, verified commit-pinned links. No duplicate jobs, no Case1/Case4, no gate weakening, no thesis replacement without verified severance and owner decision. Publish PAD only on exit/material milestone; state next check time and actual model_used; then continue monitoring.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "normal_baseline_diagnosis_and_rerun",
+
+    "numerical_uncertainty": "Case2 c5 accepted c6 running; Case3 c2 local-patch retry solving; severance, live peak and final cost unproven.",
+
+    "expected_numerical_result": "Monitor both jobs every 10 minutes, verify cycle acceptance/remedy progression, harvest immediately on exit with complete peak and cost accounting.",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING"
+
+  }
+
+}
