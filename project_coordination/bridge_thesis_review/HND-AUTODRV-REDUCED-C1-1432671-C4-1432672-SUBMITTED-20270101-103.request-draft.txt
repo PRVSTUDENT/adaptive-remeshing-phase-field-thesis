@@ -1,0 +1,168 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-REDUCED-C1-1432671-C4-1432672-SUBMITTED-20270101-103]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-REDUCED-C1-1432671-C4-1432672-SUBMITTED-20270101-103",
+  "task_id": "AUTODRV_REDUCED_C1_1432671_C4_1432672_SUBMITTED_20270101_103",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "SUBMITTED fresh reduced-frozen Case1 1432671 + Case4 1432672 (both R longq, 00:02 elapsed); 1432656 untouched R 04:33; VerifyOnly PASS_BOTH; 12/12 snap, 8/8 reduced+boundary, 2/2 local-patch complete, 5/5 coverage/peak; all Step-0 links 200",
+  "timestamp_local": "2027-01-01T13:10:00+01:00",
+  "commit_sha": "328117e0f81e9f0aa2735be4e6650f7ca03cf57e",
+  "branch": "exp/autonomous-driver-v1",
+  "qstat_checked_local": "2027-01-01T13:09:48+01:00",
+  "submitted_reduced_case1_case4": {
+    "owner_directive": "Submit fresh reduced Case1 and fresh reduced Case4 immediately before further audit/V4.3 work; one single reduced frozen framework dataset for Cases1-4; no V4.2 wedge/budget-narrowing/early-abort/stepfix/predictive features.",
+    "submission_order": ["case1_first", "case4_second"],
+    "case1": {
+      "pbs_job_id": "1432671.mmaster02",
+      "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+      "state": "R",
+      "queue": "longq",
+      "elapsed_at_qstat": "00:02",
+      "resources": "1 node / 1 task / 64gb / 168:00:00",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c1_v2d030_reduced_fresh_r1_lq64_entryq",
+      "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_consolidated_v2_d030_reduced_fresh_r1.json",
+      "config_sha256": "0F6B4A5C3201DD95DCD293290581A06E1D81C690EEBFADF5CF456AA9A060A351",
+      "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P0_case1_singlejob_v2d030_reduced_fresh_r1_lq64_entryq/M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_MANIFEST.json",
+      "manifest_sha256": "4A54325C77D9DA5E81119D55657B02A78DB851830FAA43A5368988ABC9D6DD55",
+      "pbs_name": "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1.pbs",
+      "pbs_sha256": "3AD5E80BA0E6A7C75B28EE669260ED312C37973D7978BBD7C2A0E42FD88BC6C6",
+      "bundle_name": "AUTODRV_C1_REDUCED_FRESH_R1_BUNDLE.tar.gz",
+      "bundle_sha256": "7A34E703E4C11F315263A02325D3ABDB4730D88604BDB47D6B95DC75FFBCC0A0",
+      "command_sha256": "197193CC7FDD61B9B0D0535F9FE12A83142EFA4E719FA13BF1B7A28B8A0EA8D4",
+      "notif_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+      "step0": {
+        "initial_coarse_elems": 2906,
+        "refined_elems": 4834,
+        "refined_nodes": 4734,
+        "q4": 4346,
+        "t3": 488,
+        "zones": {"initial_coarse_elems": 2906, "disc_elems": 1154, "annulus_elems": 0, "refined_total_elems": 4834},
+        "disc_enabled": true,
+        "disc_center_xy_mm": [0.5, 0.5],
+        "disc_radius_mm": 0.045,
+        "disc_elems": 1154,
+        "disc_max_h_over_l0": 0.4090068918579476,
+        "annulus_holes": [],
+        "annulus_elems": 0,
+        "annulus_max_h_over_l0": null,
+        "h_limit_mm": 0.00375,
+        "h_limit_over_l0": 0.5,
+        "hole_checks": [],
+        "budget_reporting_only": {"target": 14000, "review_threshold": 20000, "step0_elems": 4834, "status": "PASS_TARGET"},
+        "audit_path": "results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_STEP0_PREVIEW_20270101/C1_REDUCED_FRESH_V2D030_STEP0_AUDIT.json"
+      }
+    },
+    "case4": {
+      "pbs_job_id": "1432672.mmaster02",
+      "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+      "state": "R",
+      "queue": "longq",
+      "elapsed_at_qstat": "00:02",
+      "resources": "1 node / 1 task / 64gb / 168:00:00",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c4_v2d030_reduced_fresh_r1_lq64_entryq",
+      "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case4_consolidated_v2_d030_reduced_fresh_r1.json",
+      "config_sha256": "A52AB18987D1B289E010002310BF4BEC59487CC3E01D8DE8402E7960B7B7751D",
+      "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P2_case4_singlejob_v2d030_reduced_fresh_r1_lq64_entryq/M1_PK_AUTODRV_C4_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_MANIFEST.json",
+      "manifest_sha256": "0F53C76F52DE28AF9A934B58F1DCAC089FDC0A85683D8C26C582EC28AE6B9443",
+      "pbs_name": "submit_PK_AUTODRV_C4_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1.pbs",
+      "pbs_sha256": "2E2E46701DBE1F69B58C1C11283701EA0376F87302AA7D8D6B1932C229107102",
+      "bundle_name": "AUTODRV_C4_REDUCED_FRESH_R1_BUNDLE.tar.gz",
+      "bundle_sha256": "B643B07620933A1B2E6CE84CFD4A344EC53A619197DBAC164F998126892B5477",
+      "command_sha256": "144AABE11AA620A4363C1E809821E84C33AA1506C677B54C2E3125B86231AB72",
+      "notif_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+      "step0": {
+        "initial_coarse_elems": 2566,
+        "refined_elems": 10228,
+        "refined_nodes": 8883,
+        "q4": 6092,
+        "t3": 4136,
+        "zones": {"initial_coarse_elems": 2566, "disc_elems": 0, "annulus_elems": 2558, "refined_total_elems": 10228},
+        "disc_enabled": false,
+        "disc_elems": 0,
+        "disc_max_h_over_l0": null,
+        "annulus_holes": [{"r": 0.05, "x": 0.65, "y": 0.35}, {"r": 0.1, "x": 0.15, "y": 0.4}, {"r": 0.1, "x": 0.5, "y": 0.55}, {"r": 0.1, "x": 0.85, "y": 0.5}, {"r": 0.05, "x": 0.3, "y": 0.6}, {"r": 0.05, "x": 0.7, "y": 0.6}, {"r": 0.05, "x": 0.4, "y": 0.35}],
+        "annulus_elems": 2558,
+        "annulus_max_h_over_l0": 0.4083789955421731,
+        "h_limit_mm": 0.004,
+        "h_limit_over_l0": 0.5,
+        "hole_checks_7_of_7_untouched": true,
+        "budget_reporting_only": {"target": 20000, "review_threshold": 28000, "step0_elems": 10228, "status": "PASS_TARGET"},
+        "audit_path": "results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_STEP0_PREVIEW_20270101/C4_REDUCED_FRESH_V2D030_STEP0_AUDIT.json"
+      }
+    },
+    "status_1432656_untouched": {"pbs_job_id": "1432656.mmaster02", "state": "R", "queue": "longq", "elapsed_at_qstat": "04:33", "action": "kept untouched; no qdel/qmove"},
+    "duplicates_check": "pre-submit qstat showed only 1432656; post-submit qstat shows exactly 1432656 + 1432671 + 1432672, no duplicates"
+  },
+  "reduced_frozen_template_and_config_diff": {
+    "base_template_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_D030_PB_LOCAL_PATCH_COMPLETE.json",
+    "base_template_sha256": "F96D259581975C6CBB33E4192D67AA0AE3D5D7C0B7F2C7022BDC4E7A83CC3884",
+    "reduced_frozen_template_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/REDUCED_FROZEN_FRAMEWORK_TEMPLATE_20270101.json",
+    "reduced_frozen_template_sha256": "DC5F8DFD13190010663A032B2489BDD77C08229753E653D41D649004942AC1C1",
+    "source_reduced_configs": {
+      "case2": "case2_consolidated_v2_d030_reduced_fresh_r1.json",
+      "case2_sha256": "ECD171A20EAAF6C1A299E8DA820843AFD05FAD648BD3AD602C95CAB8B611D039",
+      "case3": "case3_consolidated_v2_d030_reduced_fresh_r1.json",
+      "case3_sha256": "DD65A6121DB8C4AA7E39E9019C406A27A106D0FC86BB4973DC3BE6F60DE07439"
+    },
+    "identical_shared_reduced_objects_C1_C4": ["cycle.refinement.reduced_refinement", "coverage_guard", "cycle.refinement.final_stage_band", "cycle.refinement.multi_hotspot", "cycle.documented_snap_accept", "cycle.max_halvings", "cycle.adaptive_advance(disabled)", "cycle.rollback"],
+    "verified_reduced_controls": {"strict_incident_audit_enabled": true, "boundary_band_enabled": true, "tip_boundary_exemption_enabled": true, "local_patch_radius_l0_mult": 1.0, "local_patch_max": 4, "wake_coarsening_enabled": false, "adaptive_advance_enabled": false, "max_halvings": 3, "snap_healing_zero_coverage_invariant": true, "fresh_start_step0_enabled": true, "resume_from_accepted_cycle": null, "no_V4_2_features_asserted": true},
+    "disclosed_config_field_differences": [
+      "Case-specific geometry/material/loading/initial coarse deck/uel/solver job prefix and per-attempt timeout are retained from fresh Case1/Case4 sources.",
+      "Case-specific red_green corridor bounds, hole clearance, min_elem_area and path_ahead_guard l0-derived tolerances are retained; reduced refinement directors/criteria are identical.",
+      "Reduced Case2 config lacks boundary_band, strict_incident_audit, tip_boundary_exemption_enabled and adaptive_advance block and has final_stage_band enabled; reduced Case3 config has those full reduced keys with final_stage_band disabled. C1/C4 follow the full reduced Case3 specification per owner directive, so they differ from C2 only in those explicitly disclosed reduced-config keys plus case parameters; full recursive diff JSON is committed.",
+      "Both C1/C4 retain legacy upgrade_schema DRIVER_PATHAHEAD_UPGRADE_V1 and disabled legacy early_intervention/late_stage/rf_tail_extension keys; none of V4.2 wedge/budget-narrowing/early-abort/stepfix/predictive features exist in configs.",
+      "Element budgets are reporting/review only (C1 target<=14000 review>20000; C4 target<=20000 review>28000), never terminal-fail or core-coarsening conditions.",
+      "Full diff: https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/328117e0f81e9f0aa2735be4e6650f7ca03cf57e/results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_CONFIG_DIFF_20270101.json (HTTP 200)"
+    ]
+  },
+  "tests_and_preflight": {
+    "template_config_validation_both_all_pass": true,
+    "reduced_refinement_plus_boundary_pytest": "8 passed in 1.87s (test_reduced_refinement_v1.py 4 + test_reduced_case6_boundary_fixes_v1.py 4)",
+    "local_patch_completion_pytest": "2 passed in 1.66s (test_local_patch_completion_v1.py -k not test_02; heavy saved-snapshot test_02 not in fast subset)",
+    "snap_pytest": "12 passed in 0.50s (test_documented_snap_accept.py + test_documented_snap_case3_stop_chains_v1.py)",
+    "coverage_guard_and_peak_stop_pytest": "5 passed in 2.33s",
+    "complete_peak_check": "Direct check read_complete_rf_peak_from_rf_u_csv on raw increments CSV (harvest_1432613_final_20261231/rfu_cycle01_att01_h0.csv) returned solver_peak_rf2_kN=4.3202234 at step2 increment13, source=rf_u_increments.csv, 35 points; complete vs endpoint peak fields present in driver. No dedicated pytest name found for complete-peak; direct unit check passed.",
+    "pyflakes": "0 undefined names across driver/fresh_start/backend/builder; non-fatal unused-import/local warnings only",
+    "syntax_compile": "COMPILE_SYNTAX_CLEAN 4 files",
+    "disclosed_incomplete_fast_test": "test_guard_remedy_local_patch_invariants_v1.py::test_01_spatial_damage_never_halving_only_and_local_patch_changes_mesh exceeded 30s in heavy saved-snapshot build_red_green_receiver call and was not claimed as passed; required local-patch completion tests passed.",
+    "verifyonly": {
+      "case1": {"passed": true, "datachecks": "PASS_BOTH", "active_jobs_before_submit": 1, "report_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P0_case1_singlejob_v2d030_reduced_fresh_r1_lq64_entryq/PREFLIGHT_VERIFY_REDUCED_CASE1_FRESH_R1_20270101.json"},
+      "case4": {"passed": true, "datachecks": "PASS_BOTH", "active_jobs_before_submit": 1, "report_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P2_case4_singlejob_v2d030_reduced_fresh_r1_lq64_entryq/PREFLIGHT_VERIFY_REDUCED_CASE4_FRESH_R1_20270101.json"},
+      "login_notifications": "verified; compute-node delivery=UNRESOLVED per preflight"
+    }
+  },
+  "evidence_manifest": {
+    "commit_sha": "328117e0f81e9f0aa2735be4e6650f7ca03cf57e",
+    "build_report_json": {"path": "results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_STEP0_PREVIEW_BUILD_20270101.json", "sha256": "F69A6561F5315299BBE9CDAB1DB9A2481FE8972B178A964B762152A2E980ACB5", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/328117e0f81e9f0aa2735be4e6650f7ca03cf57e/results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_STEP0_PREVIEW_BUILD_20270101.json"},
+    "config_diff_json": {"path": "results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_CONFIG_DIFF_20270101.json", "sha256": "7431DE86765A7A97BEA94A1B30B6B3CFDEEB088444A7013818CA8CC0FF69568C", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/328117e0f81e9f0aa2735be4e6650f7ca03cf57e/results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_CONFIG_DIFF_20270101.json"},
+    "step0_images": {
+      "case1_mesh_only": {"path": "results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_STEP0_PREVIEW_20270101/C1_REDUCED_FRESH_V2D030_STEP0_mesh_only.png", "sha256": "01BCD7AB4936FD5382E1E6F9F613D6EF29ECB8014A41E8B22FFF3441BFCE0456", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/328117e0f81e9f0aa2735be4e6650f7ca03cf57e/results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_STEP0_PREVIEW_20270101/C1_REDUCED_FRESH_V2D030_STEP0_mesh_only.png"},
+      "case1_damage_only": {"path": "results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_STEP0_PREVIEW_20270101/C1_REDUCED_FRESH_V2D030_STEP0_damage_only.png", "sha256": "9ED2AF9DB6C2BFC4E295B4DD3234DB0DB96AA94F691AB5C42DACB8F195E3E6D5", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/328117e0f81e9f0aa2735be4e6650f7ca03cf57e/results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_STEP0_PREVIEW_20270101/C1_REDUCED_FRESH_V2D030_STEP0_damage_only.png"},
+      "case4_mesh_only": {"path": "results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_STEP0_PREVIEW_20270101/C4_REDUCED_FRESH_V2D030_STEP0_mesh_only.png", "sha256": "0D33CBB1CB285F9C5E54046B3B267F1ABB5D01462080D277FC5E2156304E50C7", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/328117e0f81e9f0aa2735be4e6650f7ca03cf57e/results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_STEP0_PREVIEW_20270101/C4_REDUCED_FRESH_V2D030_STEP0_mesh_only.png"},
+      "case4_damage_only": {"path": "results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_STEP0_PREVIEW_20270101/C4_REDUCED_FRESH_V2D030_STEP0_damage_only.png", "sha256": "D7D4473E771F919F74A161CE03D4D6DEB57DE0280C78A5D6FF2D9032B1BC4ED2", "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/328117e0f81e9f0aa2735be4e6650f7ca03cf57e/results/validation/adaptive_increment_controller_v1/C1_C4_REDUCED_FRESH_STEP0_PREVIEW_20270101/C4_REDUCED_FRESH_V2D030_STEP0_damage_only.png"}
+    },
+    "all_links_checked_http_200": true,
+    "link_check_note": "Verified with curl.exe -k -L against commit-pinned GitHub URLs; 6/6 HTTP 200 (Python urllib failed only due 2027 system TLS certificate-expiry chain)."
+  },
+  "model_used": {
+    "coordinator": "DeepSeek coordinator current Command Code session: decisions/gates/submissions/verification/handoff (build legwork completed directly after interrupt because prior background agent IDs were no longer retrievable)",
+    "subagents": ["stealth/crux-alpha:free read-only audit (earlier session legwork)", "stealth/glyph-cluster:free read-only tests/Step-0 audit (earlier session legwork)", "reflection/beam-contributor:free read-only recipe/Step-0 audit (earlier session legwork)"],
+    "note": "Actual models used in this session; no audit-first work after the interrupt"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "Fresh reduced-frozen Case1 1432671 and Case4 1432672 are running Step-0; no solver cycle accepted yet. Step-0 geometry passed h<=l0/2 and budget target; solver-coupled reduced framework acceptance/severance remains unmeasured. C1/C4 use C3 full reduced settings; C2 config differences are disclosed, not hidden.",
+    "expected_numerical_result": "Fresh reduced-frozen C1/C4 advance through accepted cycles under identical directional/graded/narrow-wake/thin-annulus/separate-hotspot/local-patch1l0/strict incident/boundary/snap/rollback settings with wake coarsening off and adaptive advance disabled; monitor numbers-only every 10 minutes and harvest immediately on exit.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Please return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action field. 1) Confirm fresh reduced Case1 1432671 and Case4 1432672 submitted in required order into free slots, VerifyOnly PASS_BOTH, template/config diff disclosures and Step-0 results. 2) Confirm 1432656 remains untouched and continued numbers-only 10-min monitoring for all three live jobs with immediate harvest on any exit. 3) Confirm no Case2 V4.3 continuation submission without later explicit owner/Muse instruction; offline V4.3 sector-flip fix preparation may proceed only after both submissions. 4) Note disclosed fast-test subset: 12/12 snap, 8/8 reduced+boundary, 2/2 local-patch completion, 5/5 coverage/peak, direct complete-peak check passed; heavy guard_remedy saved-snapshot test_01 exceeded 30s and was not claimed."
+  },
+  "next_check_local": "2027-01-01T13:20:00+01:00"
+}

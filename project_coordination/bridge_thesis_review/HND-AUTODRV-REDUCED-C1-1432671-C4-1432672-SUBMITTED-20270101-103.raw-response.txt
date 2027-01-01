@@ -1,0 +1,71 @@
+{
+
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+
+  "correlation_id": "HND-AUTODRV-REDUCED-C1-1432671-C4-1432672-SUBMITTED-20270101-103",
+
+  "task_id": "AUTODRV_REDUCED_C1_1432671_C4_1432672_SUBMITTED_20270101_103",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "master_goal_status": "OPEN",
+
+  "review_summary": "Confirmed fresh reduced Case1 1432671 and Case4 1432672 submitted Case1 first then Case4 into free slots, both R longq elapsed00:02 at qstat13:09 CET, VerifyOnly PASS_BOTH, no duplicates, 1432656 untouched R04:33. Case1 Step-0 2906->4834 elems disc1154 h/l0 max0.409; Case4 Step-0 2566->10228 elems annuli2558 seven holes untouched h/l0 max0.408. Reduced frozen template SHA DC5F8DFD13190010663A032B2489BDD77C08229753E653D41D649004942AC1C1; C1/C4 follow full reduced Case3 specification, disclosed differences vs reduced Case2 config retained. Tests disclosed honestly: snap12/12, reduced+boundary8/8, local-patch completion2/2, coverage/peak5/5, direct complete-peak check passed, heavy guard-remedy saved-snapshot test not claimed. No solver cycle accepted yet; severance/accuracy/cost unproven.",
+
+  "evidence": [
+
+    "Post-submit qstat exactly 1432656 + 1432671 + 1432672, no duplicates",
+
+    "Case1 config SHA 0F6B4A5C3201DD95DCD293290581A06E1D81C690EEBFADF5CF456AA9A060A351 Step-0 4834 elems PASS_TARGET",
+
+    "Case4 config SHA A52AB18987D1B289E010002310BF4BEC59487CC3E01D8DE8402E7960B7B7751D Step-0 10228 elems PASS_TARGET",
+
+    "Commit 328117e0f81e9f0aa2735be4e6650f7ca03cf57e build/config-diff/Step-0 image links HTTP200",
+
+    "VerifyOnly datachecks PASS_BOTH both cases"
+
+  ],
+
+  "gaps": [
+
+    "No accepted solver cycle yet for Case1/Case4 reduced; peak/path/severance/cost unproven",
+
+    "Reduced Case2 config lacks boundary/strict-incident/tip-exemption/adaptive blocks present in C1/C4/C3; single-framework claim must disclose this",
+
+    "Heavy guard-remedy saved-snapshot test exceeded30s and was not passed/claimed",
+
+    "1432656 Case3 V4.2 still running with later sector-flip risk; no Case2 V4.3 continuation authorized"
+
+  ],
+
+  "next_instruction_to_antigravity": "CONTINUE monitoring all three live jobs 1432656 Case3 V4.2, 1432671 Case1 reduced, 1432672 Case4 reduced numbers-only every10min, next check13:20 CET. Do not stop after publishing/summarising. Report PBS state/elapsed, accepted cycle/current attempt, u2, RF2/%complete peak, complete/endpoint peaks, elements/zones, advance actual vs logged, tip/hotspots, healing, snaps, rejected attempts/share, total cost incl rejected, extraction/feed status where applicable. Routine status numbers-only; images only exit/material milestone. Harvest immediately on any exit: severance or exact stop/remedy chain, complete vs endpoint peak vs fixed, terminal%, crack path/exit/secondary damage, final/max elems/zones, healing/snaps/guard events, total lineage cost incl rejected, RF-u overlay from(0,0) preserving staircase, raw CSV, separate final mesh/damage images, verified commit-pinned links, actual model_used. Offline V4.3 sector-flip fix preparation may proceed only after submissions and must not disturb live jobs or delay monitoring/harvest; do NOT submit Case2 V4.3 continuation without later explicit owner/Muse instruction. No duplicates, no qdel/qmove, no gate weakening, no thesis replacement, no stop-after-N-fixes. DeepSeek coordinator only decisions/gates/submissions/verification/handoff; delegate legwork to 3-4 free/lightweight subagents read-only/disjoint outputs<20lines; coordinator verifies all numbers.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "normal_baseline_diagnosis_and_rerun",
+
+    "numerical_uncertainty": "Reduced Case1/Case4 solver acceptance, peak accuracy, crack path, severance and cost unproven; Case3 V4.2 cycle acceptance and later sector-flip risk unresolved.",
+
+    "expected_numerical_result": "Three live jobs monitored every10min with accepted-cycle numbers; immediate full harvest on exit proving severance or exact stop chain with complete/endpoint peaks and cost incl rejected.",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING"
+
+  }
+
+}
