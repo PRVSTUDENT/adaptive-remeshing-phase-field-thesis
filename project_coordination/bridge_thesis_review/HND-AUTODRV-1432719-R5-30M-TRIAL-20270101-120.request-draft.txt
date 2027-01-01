@@ -1,0 +1,35 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-1432719-R5-30M-TRIAL-20270101-120]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-1432719-R5-30M-TRIAL-20270101-120",
+  "task_id": "AUTODRV_1432719_R5_30M_TRIAL_20270101_120",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "title": "R5 1432719 30M TRIAL: pre-solve enlargement 7408->7799->10305->18923 elems passed headroom; cycle18 FULL advance 0.0003 accepted (no tiny loop), 18 accepted total/0 rejected/0% share, complete peak0.55132741 endpoint0.54712721, 18,923 el q4 13105 t3 5818, healing0/snaps0, cycle18 solver1445s/total driver114.88min, cycle19 solving; Case4 accepted6; surrogate prep next",
+  "timestamp_local": "2027-01-01T21:35:30+01:00",
+  "commit_sha": "568b63faab01e595638fc2df64780e98e75cc88e",
+  "branch": "exp/autonomous-driver-v1",
+  "r5_1432719_30m_trial": {
+    "pbs": {"job_id": "1432719.mmaster02", "state": "R", "started": "21:05:26", "elapsed_at_30m": "00:29:40", "memory": "~2.3 GB"},
+    "accepted_cycles": 18, "new_cycles_r5": 1, "safety_rejections": 0, "rejected_share_pct": 0.0, "trigger_stops": 0,
+    "cycle18_result": {"attempt_id": "cycle18_att01_h0_r3", "status": "ACCEPTED", "u2_start_mm": 0.00605764, "u2_end_mm": 0.00635764, "advance_planned_mm": 0.0003, "advance_actual_mm": 0.0003, "full_advance_achieved_pct": 100.0, "rf2_end_kN": 0.43349392, "rf2_pct_peak": 78.6273, "solver_wall_sec": 1445.015477, "driver_wall_sec": 1661.569945, "elems": 18923, "q4": 13105, "t3": 5818, "nodes": 16287, "tip_xy_mm": [0.60824912202, 0.55913271415], "headroom_after_enlargement_l0": {"d50": 5.6302, "d30": 5.0156}, "healing": [0, 0], "snap": false},
+    "enlargement_chain": [
+      {"repeat": 0, "elems": 7408, "d50_l0": 1.3754, "d30_l0": 0.0, "d30_reaches": true, "insufficient": true, "mesh_hash": "EFAAA8871B79AED808B3FDA48A41B036462F24C6B77847C09E1FC5682D218DCA"},
+      {"repeat": 1, "elems": 7799, "d50_l0": 1.6932, "d30_l0": 0.6027, "mesh_hash": "CECD27C9AA2A178A541ED0BA1F9F18BFECD07B4D34959B937BFF327BE6B21576", "hash_changed": true, "ahead_l0": 8.0, "lateral_l0": 4.0, "patch_level": 1},
+      {"repeat": 2, "elems": 10305, "d50_l0": 1.9989, "d30_l0": 1.2261, "mesh_hash": "75343364233D88B85DA1B5AE6D815E9BA36AE8BE0717DD231C838AD6258C7C66", "hash_changed": true, "ahead_l0": 12.0, "lateral_l0": 8.0, "patch_level": 3},
+      {"repeat": 3, "elems": 18923, "d50_l0": 5.6302, "d30_l0": 5.0156, "mesh_hash": "16E5EAF489A4F2C1B9F97866FDDC47780EC9F6353DC65DDDE7E4B68144DA7F21", "hash_changed": true, "headroom_ok": true, "ahead_l0": 18.0, "lateral_l0": 14.0, "patch_level": 6}
+    ],
+    "peaks": {"complete_peak_kN": 0.55132741, "endpoint_peak_kN": 0.54712721, "last_accepted_u2_mm": 0.00635764, "last_accepted_rf2_kN": 0.43349392, "last_accepted_pct_peak": 78.6273},
+    "current_cycle": "cycle19_att01_h0_r3 solving; no new accepted cycle at30m snapshot",
+    "cost_corrected": {"accepted_cycles": 18, "accepted_solver_wall_sec": 5395.896, "coarse_donor_solver_wall_sec": 738.332, "rejected_attempts": 0, "rejected_solver_wall_sec": 0.0, "total_solver_wall_sec": 6134.228, "total_solver_wall_h": 1.7039, "total_driver_wall_sec": 6892.997425, "total_driver_wall_min": 114.88, "monitoring_overhead_sec_total_rows": 131.928, "note": "cycle18 on enlarged 18923 mesh took 1445s solver=24.1min; enlargement cost/efficiency disclosed; no rejects"},
+    "assessment": "Headroom fix eliminated identical-mesh tiny loop and achieved full nominal advance in cycle18; enlarged mesh 18,923 elems (>16k reporting cap disclosed) increases per-cycle cost substantially (cycle18 24min solver); no tiny cycles/rejections/no progress; continue close monitoring to 60min hard review at22:05."
+  },
+  "other_live_2135": {"1432672_case4_reduced": "R longq 08:24 at21:32, mem37.91GB; accepted6 (c6_att01 u2=0.00647007 RF2=0.27020439=36.82% peak0.73384602 endpoint0.72710339, elems12280, healing0); rejected4 share26.09%; cycle7_att01 solving Step2 inc54; driver29986.5s=499.78min", "1432698_case1_v11_r2": "F Exit0 COMPLETED_SEVERANCE already harvested HND119 commit376fcb592 links HTTP200"},
+  "surrogate_status": "HND119 OWNER SURROGATE NOW acknowledged; scaling design prepared (6.5x12mm geometry /10, l0=0.057, h<=0.0285, Gc=0.000456 (/5), displacement/advance/10, same V1.1 headroom version, label non-equivalent); deck/config/package/Step-0/tests/VerifyOnly in progress; no duplicate; will queue once.",
+  "model_used": {"coordinator": "DeepSeek coordinator current Command Code session", "subagents": ["stealth/crux-alpha:free read-only trigger audit", "stealth/glyph-cluster:free read-only guard/package audit"], "note": "actual free subagents read-only"},
+  "research_contract": {"goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1", "method": "METHOD_C", "operation": "normal_baseline_diagnosis_and_rerun", "numerical_uncertainty": "R5 cycle18 full advance but enlarged 18,923 mesh raises cost; cycle19 pending; 1432672 accepted6 unsevered; surrogate not yet built/submitted.", "expected_numerical_result": "Confirm R5 30m trial healthy without tiny loop and cost disclosure; continue to 60m hard review22:05; complete scaled non-equivalent Case3 surrogate package/Step-0/tests/VerifyOnly and submit once queued; monitor 1432672.", "indicator_type": "METHOD_C_COMBINED_DRIVER", "indicator_role": "METHOD_C_DRIVER", "causal_evidence_status": "MISSING"},
+  "review_request": {"requested_decision": "Please return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action field. 1) Confirm R5 30m trial: 18 accepted/0 rejected/0% share, cycle18 full 0.0003 advance after enlargement 7408->7799->10305->18923 elems, headroom5.63*l0, 18,923 el >16k disclosed, cycle18 solver1445s/total driver114.88min; no cancellation; continue to 60m22:05. 2) Confirm surrogate prep proceeding and next monitoring."},
+  "next_check_local": "2027-01-01T21:45:00+01:00"
+}
