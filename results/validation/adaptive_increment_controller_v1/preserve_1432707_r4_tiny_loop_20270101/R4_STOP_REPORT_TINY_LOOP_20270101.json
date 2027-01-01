@@ -1,0 +1,76 @@
+{
+  "schema": "R4_STOP_REPORT_TINY_LOOP_20270101_V1",
+  "job_id": "1432707.mmaster02",
+  "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R4",
+  "pbs": {
+    "state": "F",
+    "exit_status": 271,
+    "walltime": "00:20:33",
+    "cput": "00:19:53",
+    "mem": "2539580kb",
+    "started": "2027-01-01T20:19:26+01:00",
+    "obittime": "Fri Jan 1 20:40:07 2027",
+    "termination": "qdel issued by coordinator under HND-115 recurring-tiny-cycle rule; only 1432707 cancelled"
+  },
+  "lineage": {
+    "inherited_accepted_cycles": 9,
+    "inherited_from": "1432697.mmaster02 Case2 V1.1 R2 accepted cycle9",
+    "resume_from_accepted_cycle": 9,
+    "accepted_attempt": "cycle09_att01_h0",
+    "accepted_u2_mm": 0.00599014,
+    "accepted_rf2_kN": 0.42610492
+  },
+  "stop_chain": {
+    "accepted_cycles_total": 15,
+    "new_accepted_cycles_r4": 6,
+    "new_cycle_ids": ["cycle10_att01_h0_r2","cycle11_att01_h0_r2","cycle12_att01_h0_r2","cycle13_att01_h0_r2","cycle14_att01_h0_r2","cycle15_att01_h0_r2"],
+    "rejections": 0,
+    "rejected_share_pct": 0.0,
+    "tiny_stop_cycle_sequence": [
+      {"cycle": 10, "status": "ACCEPTED_STOP_AND_ACCEPT", "u2_start_mm": 0.00599014, "u2_end_mm": 0.00599389, "planned_advance_mm": 0.0003, "actual_advance_mm": 3.75e-06, "stop_step": 2, "stop_inc": 1, "elems": 7408, "reason": "STOP_AND_ACCEPT_HS0_D50_WITHIN_1.500L0_AT_1.375L0"},
+      {"cycle": 11, "status": "ACCEPTED_STOP_AND_ACCEPT", "u2_start_mm": 0.00599389, "u2_end_mm": 0.00600139, "planned_advance_mm": 0.0003, "actual_advance_mm": 7.5e-06, "stop_step": 2, "stop_inc": 2, "elems": 7408, "reason": "STOP_AND_ACCEPT_HS0_D50_WITHIN_1.500L0_AT_1.375L0"},
+      {"cycle": 12, "status": "ACCEPTED_STOP_AND_ACCEPT", "u2_start_mm": 0.00600139, "u2_end_mm": 0.00601264, "planned_advance_mm": 0.0003, "actual_advance_mm": 1.125e-05, "stop_step": 2, "stop_inc": 3, "elems": 7408, "reason": "STOP_AND_ACCEPT_HS0_D50_WITHIN_1.500L0_AT_1.375L0"},
+      {"cycle": 13, "status": "ACCEPTED_STOP_AND_ACCEPT", "u2_start_mm": 0.00601264, "u2_end_mm": 0.00602014, "planned_advance_mm": 0.0003, "actual_advance_mm": 7.5e-06, "stop_step": 2, "stop_inc": 2, "elems": 7408, "reason": "STOP_AND_ACCEPT_HS0_D50_WITHIN_1.500L0_AT_1.375L0"},
+      {"cycle": 14, "status": "ACCEPTED_STOP_AND_ACCEPT", "u2_start_mm": 0.00602014, "u2_end_mm": 0.00602764, "planned_advance_mm": 0.0003, "actual_advance_mm": 7.5e-06, "stop_step": 2, "stop_inc": 2, "elems": 7408, "reason": "STOP_AND_ACCEPT_HS0_D50_WITHIN_1.500L0_AT_1.375L0"},
+      {"cycle": 15, "status": "ACCEPTED_STOP_AND_ACCEPT", "u2_start_mm": 0.00602764, "u2_end_mm": 0.00603514, "planned_advance_mm": 0.0003, "actual_advance_mm": 7.5e-06, "stop_step": 2, "stop_inc": 2, "elems": 7408, "reason": "STOP_AND_ACCEPT_HS0_D50_WITHIN_1.500L0_AT_1.375L0"}
+    ],
+    "consecutive_tiny_stops": 6,
+    "total_actual_advance_over_six_cycles_mm": 0.000045,
+    "total_planned_advance_over_six_cycles_mm": 0.0018,
+    "identical_mesh_elems_each_cycle": 7408,
+    "constant_trigger_distance_l0": 1.375,
+    "cycle16_at_cancel": "cycle16_att01_h0_r2 started Step-1/2 with feed Step-1-Hold inc6; no new accepted cycle at cancel snapshot",
+    "tiny_loop_confirmed": true
+  },
+  "peaks_elements": {
+    "complete_peak_kN": 0.55132741,
+    "endpoint_peak_kN": 0.54712721,
+    "last_accepted_c15_u2_mm": 0.00603514,
+    "last_accepted_c15_rf2_kN": 0.41505792,
+    "last_accepted_c15_pct_of_peak": 75.2834,
+    "last_accepted_elems": 7408,
+    "q4": 5128,
+    "t3": 2280,
+    "nodes": 6541,
+    "healing": {"d_healing_count": 0, "h_healing_count": 0, "snaps": 0}
+  },
+  "cost_corrected": {
+    "accepted_cycle_attempts_count": 15,
+    "accepted_solver_wall_sec": 3692.486,
+    "coarse_donor_solver_wall_sec": 738.332,
+    "rejected_attempts_count": 0,
+    "rejected_solver_wall_sec": 0.0,
+    "total_solver_wall_sec": 4430.817,
+    "total_driver_wall_sec": 4939.509165,
+    "total_driver_wall_min": 82.33,
+    "monitoring_overhead_sec_total_rows": 121.082,
+    "monitoring_overhead_note": "full feed-derived overhead through inherited c9 was 188.082 s/198 probes; rows c10-c15 add 32.99 s; cost totals rows now report 121.082 s because c1-c4 rows lack field; separate accounting retained"
+  },
+  "proposed_generic_fix_pending_review": [
+    "Immediate-trigger minimum-advance safeguard: when stop-and-accept actual advance is <=25% of planned advance or <=1*l0 (here 3.75e-6..11.25e-6 mm on identical 7408 mesh), treat as immediate-trigger tiny cycle and generically enlarge the directional core/pre-patch ahead (e.g., progressively add +2*l0 ahead/perimeter patch extent or level bump for next cycle) or suppress another stop until a minimum u2 advance threshold is reached; never weaken graded safety/rejection/healing/force gates.",
+    "Apply to every hotspot/hole-rim re-nucleation; disclose enlargement amount and actual advance each cycle; if geometry limits continue, stop with exact diagnostic rather than accept infinite tiny cycles.",
+    "No R5/replacement submitted before this stop report is reviewed (HND-115 rule)."
+  ],
+  "evidence_commit": "pending",
+  "model_used": {"coordinator": "DeepSeek coordinator current Command Code session", "subagents": ["stealth/crux-alpha:free read-only trigger audit", "stealth/glyph-cluster:free read-only guard/package audit"]}
+}
