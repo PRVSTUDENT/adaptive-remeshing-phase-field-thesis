@@ -1,0 +1,271 @@
+{
+  "schema": "HARVEST_1432659_CASE2_GENV4_2_FAILED_PREP_C9_20270101_V1",
+  "date": "2027-01-01",
+  "job_id": "1432659.mmaster02",
+  "job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+  "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq",
+  "pbs": {
+    "state": "F",
+    "exit_status": "0",
+    "walltime": "02:38:12",
+    "cput": "02:44:24",
+    "mem": "11628444kb",
+    "vmem": "3944904kb",
+    "exec_host": "mnode005/0",
+    "obittime": "Fri Jan  1 11:16:28 2027",
+    "checkpoint_saved_at_utc": "2027-01-01T10:16:20Z"
+  },
+  "severance_and_termination": {
+    "severance_achieved": false,
+    "status": "FAILED_PREPROCESSING",
+    "termination_reason": "PREPROCESSING_FAILED_PRESERVE_FOR_REVIEW:PREPROCESSING_FAILED:RuntimeError:ELEMENT_BUDGET_EXCEEDED_REVIEW_REQUIRED: final_elems=21592 > review_max=16000; target_max=14000; solver not run",
+    "root_cause": "After cycle09_att01_h0_r2 observed far-side re-nucleation on the right rim of the hole (0.7578, 0.6448), primary tip hopped across the hole and build_hole_secondary_protection_sectors flipped hole_sector_0 backward to [-0.9988, +0.0482] toward x=0.0 (radius 0.650756 mm). Even after exhausting all 7 wedge/width narrowing levels (ring2 barely narrowed 75->72.5 deg), elems stayed 70,289 -> 21,592 > review_max=16,000; solver skipped.",
+    "c9_a2_budget_failure": {
+      "schema": "V2_ELEMENT_BUDGET_FAILURE_V1",
+      "attempt_id": "cycle09_att02_h0_r2",
+      "cycle": 9,
+      "target_max": 14000,
+      "review_max": 16000,
+      "final_elems": 21592,
+      "attempts": [
+        {
+          "narrowing_level": 0,
+          "core_half_angle_deg": 30.0,
+          "ring1_half_angle_deg": 60.0,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 1.0,
+          "elems": 70289
+        },
+        {
+          "narrowing_level": 1,
+          "core_half_angle_deg": 20.0,
+          "ring1_half_angle_deg": 50.0,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 0.5,
+          "elems": 52105
+        },
+        {
+          "narrowing_level": 2,
+          "core_half_angle_deg": 10.0,
+          "ring1_half_angle_deg": 40.0,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 0.25,
+          "elems": 38806
+        },
+        {
+          "narrowing_level": 3,
+          "core_half_angle_deg": 5.0,
+          "ring1_half_angle_deg": 35.0,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 0.1,
+          "elems": 34835
+        },
+        {
+          "narrowing_level": 4,
+          "core_half_angle_deg": 2.5,
+          "ring1_half_angle_deg": 32.5,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 0.05,
+          "elems": 31149
+        },
+        {
+          "narrowing_level": 5,
+          "core_half_angle_deg": 1.0,
+          "ring1_half_angle_deg": 30.0,
+          "ring2_half_angle_deg": 72.5,
+          "width_scale": 0.025,
+          "elems": 27321
+        },
+        {
+          "narrowing_level": 6,
+          "core_half_angle_deg": 0.5,
+          "ring1_half_angle_deg": 15.0,
+          "ring2_half_angle_deg": 72.5,
+          "width_scale": 0.0125,
+          "elems": 21592
+        }
+      ],
+      "narrowing_levels_exhausted": true,
+      "reason": "V2_ELEMENT_BUDGET_REVIEW_REQUIRED: all wedge/width narrowing levels exhausted without <=review_max; do not solve"
+    },
+    "c9_a2_hole_sector_0": {
+      "active": true,
+      "ahead_length_mm": 0.6507564685749678,
+      "behind_length_mm": 0.6507564685749678,
+      "component_id": "hole_secondary",
+      "core_h_mm": 0.00375,
+      "direction_uncertain": true,
+      "direction_xy": [
+        -0.9988375550432494,
+        0.0482030977762191
+      ],
+      "far_side_only": true,
+      "hole_center_xy_mm": [
+        0.65,
+        0.65
+      ],
+      "hole_radius_mm": 0.1,
+      "id": "hole_sector_0",
+      "kind": "disc",
+      "lateral_half_width_mm": 0.6507564685749678,
+      "origin_xy_mm": [
+        0.65,
+        0.65
+      ],
+      "predicted_extension_mm": 0.0,
+      "ring1_h_mm": 0.0075,
+      "ring1_width_mm": 0.0075,
+      "ring2_h_mm": 0.015,
+      "ring2_width_mm": 0.015,
+      "role": "secondary_hole_sector",
+      "wedge_axis_policy": "tip_through_obstacle_center_to_nearest_far_side_boundary_or_next_obstacle",
+      "wedge_core_cosine_min": 0.8660254037844387,
+      "wedge_core_half_angle_deg": 30.0,
+      "wedge_enabled": true,
+      "wedge_ring1_cosine_min": 0.5000000000000001,
+      "wedge_ring1_half_angle_deg": 60.0,
+      "wedge_ring2_cosine_min": 0.25881904510252074,
+      "wedge_ring2_half_angle_deg": 75.0
+    }
+  },
+  "peaks": {
+    "fixed_ref_1431472_kN": 0.54471624,
+    "complete_accepted_solver_peak_kN": 0.54724945,
+    "peak_cycle": 2,
+    "peak_attempt_id": "cycle02_att01_h0",
+    "peak_step": 2,
+    "peak_increment": 46,
+    "peak_u2_mm": 0.0051643953,
+    "peak_error_pct": 0.4650513081820479,
+    "endpoint_retained_peak_kN": 0.54169385,
+    "endpoint_retained_peak_error_pct": -0.5548558640366461,
+    "terminal_u2_mm": 0.00726514,
+    "terminal_rf2_kN": 0.48255676,
+    "terminal_pct_of_complete_peak": 88.17857377472009,
+    "terminal_pct_of_retained_peak": 89.08293125351153,
+    "terminal_pct_of_fixed_ref": 88.5886493855957
+  },
+  "elements_and_crack_path": {
+    "final_accepted_elems": 13621,
+    "q4": 10635,
+    "t3": 2986,
+    "nodes": 12454,
+    "max_c9_a2_prep_elems": 70289,
+    "final_c9_a2_prep_elems": 21592,
+    "accepted_c8_tip_xy_mm": [
+      0.610564,
+      0.558104
+    ],
+    "hole_arrival": true,
+    "far_side_renucleation_observed_c9_a1": true,
+    "hole_untouched": true,
+    "right_edge_exit": false,
+    "zone_elem_counts_c8": {
+      "annulus": 431,
+      "core": 1595,
+      "local_patch": 0,
+      "outside_target_coarse": 4527,
+      "ring1": 340,
+      "ring2": 231,
+      "strict_core_incident": 432,
+      "total": 13621,
+      "transition": 571,
+      "wake": 1163
+    }
+  },
+  "healing_and_snaps": {
+    "d_healing_count_all_15": 0,
+    "h_healing_count_all_15": 0,
+    "snaps_count": 0,
+    "rejected_active_count": 6,
+    "rejected_excl_prior_count": 2
+  },
+  "cost": {
+    "active_15_driver_wall_sec": 14218.75178,
+    "active_15_solver_wall_sec": 10419.451,
+    "active_15_rejected_solver_sec": 3576.486,
+    "active_15_rejected_solver_share_pct": 34.325090640572135,
+    "active_15_rejected_driver_sec": 5560.413762,
+    "active_15_rejected_driver_share_pct": 39.106201782221426,
+    "excluded_prior_1432641_c5_drv_sol": [
+      692.618008,
+      0.0
+    ],
+    "excluded_prior_1432649_c5r1_drv_sol": [
+      965.78,
+      637.191
+    ],
+    "full_lineage_driver_wall_sec": 15877.149788,
+    "full_lineage_driver_wall_h": 4.410319385555556,
+    "full_lineage_solver_wall_sec": 11056.642,
+    "full_lineage_solver_wall_h": 3.0712894444444445,
+    "full_lineage_rejected_solver_sec": 4213.677,
+    "full_lineage_rejected_solver_share_pct": 38.109916193361414,
+    "full_lineage_rejected_driver_sec": 7218.81177,
+    "full_lineage_rejected_driver_share_pct": 45.4666729632796,
+    "cycle_cost_breakdown_totals": {
+      "accepted_cycle_attempts_count": 8,
+      "accepted_preprocessing_sec": 1191.682,
+      "accepted_solve_sec": 6141.843,
+      "attempt_rows": 15,
+      "coarse_donor_preprocessing_sec": 16.527,
+      "coarse_donor_solve_sec": 701.123,
+      "interrupted_preprocessing_sec": 0.0,
+      "interrupted_solve_sec": 0.0,
+      "preprocessing_share_pct": 21.2,
+      "rejected_attempts_count": 6,
+      "rejected_preprocessing_sec": 1805.515,
+      "rejected_share_pct": 39.11,
+      "rejected_solve_sec": 3576.486,
+      "solve_share_pct": 73.28,
+      "total_cutbacks": 0,
+      "total_cycle_sec": 14218.752,
+      "total_increments": 1734,
+      "total_iterations": 9258,
+      "total_postprocess_sec": 785.359,
+      "total_preprocessing_sec": 3013.724,
+      "total_rejected_cycle_sec": 5560.414,
+      "total_solve_sec": 10419.451
+    }
+  },
+  "early_abort_feed": {
+    "working": true,
+    "c8_last_probe_error": null,
+    "c8_n_obs": 43,
+    "c8_last_obs": {
+      "producer": "automatic_odb_live_metrics_v4",
+      "tip_ahead_4l0_coarse_elems": 0,
+      "step": "Step-2-Advance",
+      "increment": 78,
+      "damage_threshold": 0.3,
+      "damage_outside_refined_new_nodes": 0,
+      "coarse_h_incident_elems": 0,
+      "damage_outside_refined_new_node_xy_mm": [],
+      "damage_outside_refined_new_max_d": 0.0,
+      "coarse_h_incident_node_xy_mm": [],
+      "damage_outside_refined_new_node_ids": [],
+      "damaged_elems": 1018,
+      "n_coarse_elems": 0
+    }
+  },
+  "artifacts": {
+    "combined_raw_csv": "results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/C2_GENV4_2_1432659_FINAL_RF_u_VS_FIXED_FROM_ZERO_20270101.csv",
+    "combined_raw_csv_sha256": "B068944D2248070748DC6325A4487D87412B1E0E20A15B6FD624BC42700BC52E",
+    "overlay_png": "results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/C2_GENV4_2_1432659_FINAL_RF_u_VS_FIXED_OVERLAY_20270101.png",
+    "overlay_png_sha256": "D09374F76D0839939029031D462F2A24C41CCCCF8DC7D22529114360595AAD37",
+    "images": [
+      {
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/C2_GENV4_2_1432659_FINAL_CYCLE08_ATT01_ACCEPTED_mesh_only.png",
+        "sha256": "B325DFC4E8F46FA964AFBDB07FA93484DA4E15CD980FFECFB0B4AB9FF2C38233",
+        "bytes": 232661
+      },
+      {
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/C2_GENV4_2_1432659_FINAL_CYCLE08_ATT01_ACCEPTED_damage_only.png",
+        "sha256": "3341AA706175722EFF5A9CF58BA847477318758D4725E73EE169025F4DFF3FB7",
+        "bytes": 147232
+      }
+    ]
+  }
+}
