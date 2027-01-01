@@ -1,0 +1,178 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-RESUME-FIX-VALID-1432659-LOCALPATCH-RETRY-20270101-095]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-RESUME-FIX-VALID-1432659-LOCALPATCH-RETRY-20270101-095",
+  "task_id": "AUTODRV_RESUME_FIX_VALID_1432659_LOCALPATCH_RETRY_20270101_095",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "Resume-start adaptive advance offline fix validated (57 tests; C3 0.00625, C2 0.0003); live 1432659 c5 coverage rejection invoked exact-coordinate local-patch level1 retry (old bundle retry used nominal0.0006 disclosed); 1432656 c2 solving",
+  "timestamp_local": "2027-01-01T08:56:00+01:00",
+  "commit_sha": "efa7adae377e49a14b4b38d8e08ad149673faa20",
+  "branch": "exp/autonomous-driver-v1",
+  "hnd094_followup": "HND094 bridge transport returned INVALID_TRANSPORT_JSON (response file request echo preserved); user-delivered review content APPROVE/CONTINUE instructed no cancel of live 1432656/1432659, offline resume-advance fix+tests, monitor/retry rules, harvest on exit. Followed safe actions; not treated as signed bridge approval.",
+  "resume_advance_fix": {
+    "implemented": "resolve_attempt_adaptive_advance applies phase-adaptive advance before request construction and in explicit checkpoint resume; halving_level>0 preserves gate rollback; accepted-cycle transition unchanged; no packages rebuilt/changed, no new submission while live jobs run",
+    "reproduced": {
+      "case3_nominal_0p0125_to_fine": 0.00625,
+      "case2_nominal_0p0006_to_fine": 0.0003
+    },
+    "tests": "57 passed including new test_generalised_v4_2_resume_advance_20270101.py",
+    "static": "pyflakes output 0 lines; compileall clean",
+    "report_sha256": "see linked report"
+  },
+  "live_jobs": {
+    "1432656_case3": {
+      "pbs": "R wall00:18:24 mem41,361,112kb at 08:54",
+      "accepted": 1,
+      "current_cycle": 2,
+      "attempt": "cycle02_att01_h0_r1 resume_epoch1",
+      "prep": {
+        "advance_actual_mm": 0.0125,
+        "advance_logged_adaptive_mm": 0.00625,
+        "stepping_phase": "fine",
+        "reasons": [
+          "PEAK_INITIATION_NOT_PASSED",
+          "RF_NEAR_LOCAL_PEAK",
+          "NEW_DISCONNECTED_HOTSPOT",
+          "TIP_WITHIN_INITIAL_DISC"
+        ],
+        "step2_num_increments": 1250,
+        "step2_max_u2_bound": 9.999999999999999e-06,
+        "step2_inc_limit": 1663,
+        "elems": 18453,
+        "wedge_level": 0,
+        "budget_status": "within_target",
+        "budget_target": 40000,
+        "remedy_level": 0,
+        "healing_pending": true,
+        "snaps_pending": true
+      },
+      "feed": {
+        "observations": 27,
+        "last_step": "Step-2-Advance",
+        "last_increment": 123,
+        "damaged_elems": 55,
+        "outside_nodes": 0,
+        "coarse_incident": 0,
+        "probe_error": null
+      },
+      "note": "first resumed cycle nominal-advance gap disclosed; solving with linear_hold max_du2 bound; no intervention"
+    },
+    "1432659_case2": {
+      "pbs": "R wall00:14:41 mem1,395,896kb at 08:54",
+      "accepted": 4,
+      "current_cycle": 5,
+      "attempt": "cycle05_att02_h0_r2 (retry after local patch level1)",
+      "attempt1_prep": {
+        "advance_actual_mm": 0.0006,
+        "advance_logged_adaptive_mm": 0.0003,
+        "stepping_phase": "fine",
+        "reasons": [
+          "RAPID_DAMAGE_GROWTH",
+          "RAPID_TIP_GROWTH",
+          "TIP_WITHIN_6L0_OF_OBSTACLE"
+        ],
+        "step2_num_increments": 80,
+        "step2_max_u2_bound": 7.5e-06,
+        "elems": 13389,
+        "wedge_level": 5,
+        "width_scale": 0.025,
+        "budget_attempts": [
+          26893,
+          22958,
+          17715,
+          15546,
+          14067,
+          13389
+        ],
+        "budget_status": "within_target",
+        "budget_target": 14000,
+        "remedy_level": 0
+      },
+      "attempt1_outcome": {
+        "feed_observations": 32,
+        "flag_increment": 24,
+        "outside_nodes": 3,
+        "exact_node_ids": [
+          3190,
+          3192,
+          3689
+        ],
+        "exact_node_xy_mm": [
+          [
+            0.5936076045036316,
+            0.5479309558868408
+          ],
+          [
+            0.5951970815658569,
+            0.5558510422706604
+          ],
+          [
+            0.598524808883667,
+            0.5509228706359863
+          ]
+        ],
+        "coarse_h_incident_elems": 1,
+        "max_d": 1.0,
+        "probe_error": null,
+        "early_abort_fired": true,
+        "solver_wall_sec": 607.4411270510172,
+        "rejected_status": "REJECTED_COVERAGE_GUARD",
+        "reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_3_NODES_MAXD_1.0000",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+        ]
+      },
+      "remedy_retry": {
+        "local_patch_level": 1,
+        "event": "coverage_guard_local_patch_retry",
+        "utc": "2027-01-01T07:54:08Z",
+        "new_attempt": "cycle05_att02_h0_r2",
+        "new_target_u2_mm": 0.0063651429,
+        "advance_used_mm": 0.0006,
+        "advance_logged_mm": 0.0003,
+        "note": "exact coordinates from producer feed became local-patch centres; old live bundle predates resume-advance fix so retry used nominal0.0006 not fine0.0003; disclosed, no cancel per review"
+      },
+      "note": "coverage remedy worked mechanically: exact-coordinate local patch invoked instead of terminal local-patch-unavailable; live retry advance mismatch remains from pre-fix bundle"
+    }
+  },
+  "honest_gaps": [
+    "Live 1432659 cycle5 retry used nominal 0.0006 mm instead of logged fine 0.0003 because live bundle predates offline resume advance fix; no live intervention/cancel per review; must be reported at harvest.",
+    "Live local-patch retry actual element count/coverage/acceptance pending.",
+    "1432656 first resumed cycle used nominal 0.0125 instead of fine 0.00625; linear_hold n_eff1250 and gates applied.",
+    "Linear_hold peak accuracy and coarse live activation still unproven.",
+    "HND094 transport invalid; preserved honestly."
+  ],
+  "next_check_local": "2027-01-01T09:06:00+01:00",
+  "monitor_policy": "numbers-only every10min; verify 1432659 local-patch retry element count/coverage/acceptance/advance and 1432656 c2 progress; harvest immediately on any exit; publish PAD on exit/material milestone; continue loop; do not stop after publishing",
+  "evidence_urls": {
+    "resume_fix_report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/efa7adae377e49a14b4b38d8e08ad149673faa20/results/validation/adaptive_increment_controller_v1/GENERALISED_V4_2_RESUME_ADVANCE_FIX_VALIDATION_20270101.json",
+    "resume_fix_test": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/efa7adae377e49a14b4b38d8e08ad149673faa20/results/validation/adaptive_increment_controller_v1/tests/test_generalised_v4_2_resume_advance_20270101.py",
+    "hnd094_request": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/efa7adae377e49a14b4b38d8e08ad149673faa20/project_coordination/bridge_thesis_review/HND-AUTODRV-1432640-STOP-1432656-1432659-STEPFIX-REMEDY-20270101-094.request-draft.txt",
+    "hnd094_transport_status": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/efa7adae377e49a14b4b38d8e08ad149673faa20/project_coordination/bridge_thesis_review/HND-AUTODRV-1432640-STOP-1432656-1432659-STEPFIX-REMEDY-20270101-094.transport-status.json"
+  },
+  "all_links_checked_http_200": true,
+  "model_used": {
+    "coordinator": "DeepSeek coordinator current Command Code session: decisions/gates/verification/submission/harvest/commit/handoff",
+    "subagents": [
+      "stealth/crux-alpha:free live audit",
+      "stealth/glyph-cluster:free stepping-cost audit",
+      "reflection/beam-contributor:free state audit"
+    ],
+    "note": "Actual models used in this session; offline resume fix/tests/report authored and verified by coordinator"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "1432656 live R c2 with nominal advance actual .0125 vs logged .00625, n_eff1250, feed inc123 outside0; 1432659 live R c5 after rejection/early-abort inc24 3 outside nodes maxd1.0 and exact-coordinate local-patch level1 retry, actual advance .0006 vs .0003; offline fix tests57 passed, no packages changed; live local patch result/pending.",
+    "expected_numerical_result": "Monitor both every10min; verify 1432659 local-patch retry element count/coverage/acceptance and 1432656 c2 acceptance; report actual advance at next accepted cycle; harvest immediately on exit; no duplicate jobs/submissions.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Confirm offline resume-advance fix and 57-test evidence; note live pre-fix bundle retry nominal-advance gap honestly; advise whether to keep monitoring old live jobs or intervene only on exit/next material event; confirm next check 09:06."
+  }
+}

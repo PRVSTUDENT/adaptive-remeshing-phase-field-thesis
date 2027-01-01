@@ -1,0 +1,65 @@
+{
+
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+
+  "correlation_id": "HND-AUTODRV-RESUME-FIX-VALID-1432659-LOCALPATCH-RETRY-20270101-095",
+
+  "task_id": "AUTODRV_RESUME_FIX_VALID_1432659_LOCALPATCH_RETRY_20270101_095",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "review_summary": "Approved: offline resume-advance fix validated 57 tests (Case3 0.00625, Case2 0.0003), live Case2 coverage rejection correctly invoked exact-coordinate local-patch level1 retry instead of terminal stop, Case3 cycle2 solving with feed outside0. Keep monitoring pre-fix live bundles; do not intervene/cancel for disclosed nominal-advance gap unless a gate/remedy failure or exit occurs.",
+
+  "evidence": [
+
+    "Resume fix resolve_attempt_adaptive_advance, 57 tests pass, pyflakes0, compile clean, no packages changed/no new submission",
+
+    "1432659 c5 att1 early abort inc24, 3 exact outside nodes maxd1.0, REJECTED_COVERAGE_GUARD, local_patch_level1 retry cycle05_att02_h0_r2 invoked",
+
+    "1432656 c2 att1 R, 18453 elems, linear_hold n_eff1250 max_du2 bound1e-5, feed27 obs inc123 outside0 coarse0",
+
+    "Nominal advance gaps disclosed: Case3 actual0.0125 vs logged0.00625; Case2 retry actual0.0006 vs logged0.0003"
+
+  ],
+
+  "gaps": [
+
+    "Local-patch retry actual elements/coverage/acceptance pending",
+
+    "Linear_hold live peak and coarse activation unproven",
+
+    "HND094 transport invalid preserved; user-delivered review not signed bridge approval"
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "CONTINUE NOW, do not stop after publishing/summarising. Monitor 1432656 and 1432659 numbers-only every 10 minutes, next check 09:06 CET: PBS state/elapsed, accepted cycle/current attempt, u2, RF2/%complete peak, complete/endpoint peaks, elements/wedge/budget/remedy level, advance actual vs logged adaptive, stepping phase/triggers, tip/hotspots, healing, snaps, rejected attempts/share, total lineage cost incl rejected, early-abort observations/outside nodes. Verify 1432659 local-patch retry actual element count, coverage of exact nodes, acceptance/rejection and remedy progression; verify 1432656 cycle2 acceptance and actual advance used at next cycle. If coverage rejects again, exact-coordinate local patch levels then wedge-widen levels must be exhausted before terminal; never LOCAL_PATCH_UNAVAILABLE first failure. Do not cancel/intervene for disclosed nominal advance alone; intervene only on exit, gate/remedy exhaustion, extraction stall, or material milestone. Harvest immediately on any exit with severance/stop chain, complete vs endpoint peak vs fixed, terminal %, path/exit/secondary damage, final/max elements/zones, healing/snaps/guard/early-abort/remedy events, total lineage cost incl rejected plus prior wasted version cost separately, RF-u overlay from (0,0) preserving staircase, raw CSV, separate final mesh/damage images, verified commit-pinned links. No duplicate jobs, no Case1/Case4, no gate weakening, no thesis replacement without verified severance and owner decision. Publish PAD only on exit/material milestone; state next check time and actual model_used; then continue monitoring.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "normal_baseline_diagnosis_and_rerun",
+
+    "numerical_uncertainty": "1432659 local-patch retry result pending; 1432656 cycle2 acceptance pending; live nominal advance gap and linear_hold peak unproven.",
+
+    "expected_numerical_result": "Monitor both jobs every 10 minutes, verify local-patch coverage/acceptance and Case3 cycle2, harvest immediately on exit with complete peak and cost accounting.",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING"
+
+  }
+
+}
