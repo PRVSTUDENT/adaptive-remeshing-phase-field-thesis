@@ -1,0 +1,1400 @@
+{
+  "schema": "C1_C4_REDUCED_FRESH_CONFIG_DIFF_V1",
+  "date": "2027-01-01",
+  "reduced_frozen_template_sha256": "DC5F8DFD13190010663A032B2489BDD77C08229753E653D41D649004942AC1C1",
+  "base_template_sha256": "F96D259581975C6CBB33E4192D67AA0AE3D5D7C0B7F2C7022BDC4E7A83CC3884",
+  "diffs": {
+    "case1_vs_reduced_case3": [
+      {
+        "path": "case_id",
+        "first": "case1",
+        "second": "case3"
+      },
+      {
+        "path": "coarse_donor.campaign_id",
+        "first": "AUTONOMOUS_DRIVER_V1_CASE1",
+        "second": "AUTONOMOUS_DRIVER_V1_CASE3"
+      },
+      {
+        "path": "coarse_donor.causal_cutoff.expected_from_recorded.note",
+        "first": "Fresh-start reduced validation: framework generates Step-0 from initial coarse mesh; causal max_d>=0.30 cutoff unchanged; no prior-solution donor or predefined crack path.",
+        "second": "Fresh-start V2 validation: framework generates Step-0 from initial coarse mesh; causal max_d>=0.30 cutoff unchanged; no prior-solution donor or predefined crack path."
+      },
+      {
+        "path": "coarse_donor.deck_rel",
+        "first": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/PK_C1_C00_EXP5R2_DONOR_V7.inp",
+        "second": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/solve/PK_C3_C00_EXP5R2_DONOR_V1.inp"
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.annulus_holes",
+        "first": [],
+        "second": [
+          {
+            "x": 36.5,
+            "y": 51.0,
+            "r": 10.0
+          },
+          {
+            "x": 20.0,
+            "y": 20.0,
+            "r": 5.0
+          },
+          {
+            "x": 20.0,
+            "y": 100.0,
+            "r": 5.0
+          }
+        ]
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.disc_center_xy_mm",
+        "first": [
+          0.5,
+          0.5
+        ],
+        "second": [
+          10.0,
+          70.0
+        ]
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.initial_coarse_deck_rel",
+        "first": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/PK_C1_C00_EXP5R2_DONOR_V7.inp",
+        "second": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/solve/PK_C3_C00_EXP5R2_DONOR_V1.inp"
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.policy",
+        "first": "Framework-generated Step-0 from initial coarse mesh only (R=6*l0 notch disc only (no holes)); h<=l0/2; reduced frozen framework; no hand-built donor; no predefined crack path; no broad-band pre-refinement.",
+        "second": "Framework-generated Step-0 only: R=6*l0 notch disc + thin r+0.5*l0 annulus around every hole (3 holes); h<=l0/2; no hand-built donor/predefined crack path/broad-band."
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.rp_coords_mm",
+        "first": [
+          0.5,
+          1.0
+        ],
+        "second": [
+          20.0,
+          100.0
+        ]
+      },
+      {
+        "path": "coarse_donor.job_base",
+        "first": "AUTOC1_REDUCED_FRESH_V2D030_STEP0",
+        "second": "AUTOC3_REDUCED_FRESH_V2D030_STEP0"
+      },
+      {
+        "path": "coarse_donor.uel_rel",
+        "first": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+        "second": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+      },
+      {
+        "path": "cycle.adaptive_advance.reason",
+        "first": "Disabled in reduced C3 frozen config; matched for reduced C1/C4 per owner directive; no adaptive advance active.",
+        "second": "Disabled initially per HND067/HND068 to isolate strict incident audit + boundary band + tip-boundary exemption during fresh reduced Case3 validation."
+      },
+      {
+        "path": "cycle.cosine_ramp_points",
+        "first": 25,
+        "second": 41
+      },
+      {
+        "path": "cycle.documented_snap_accept.notes",
+        "first": "Generic invariant-hold documented snap: hold_end<donor, end<donor, hold_jump<0 reproduced across prior advance-halving at same coverage level, d/h healing zero, coverage guard passed; exact hold percentage disclosed; no first-attempt snap.",
+        "second": "Generic invariant-hold documented snap from accepted cycle11 onward: hold-only breach, d/h healing zero, falling RF, coverage pass, identical hold jump reproduced on prior halving at same enlarge level; exact hold percentage recorded. No first-attempt snap."
+      },
+      {
+        "path": "cycle.late_stage.step2_num_increments",
+        "first": 100,
+        "second": 120
+      },
+      {
+        "path": "cycle.late_stage.step2_settle_frac",
+        "first": 0.45,
+        "second": 0.49
+      },
+      {
+        "path": "cycle.late_stage.u2_advance_mm",
+        "first": 3.75e-05,
+        "second": 0.003125
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.corridor_x_max_mm",
+        "first": 1.0,
+        "second": 65.0
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.corridor_y_max_mm",
+        "first": 1.0,
+        "second": 120.0
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.half_height_mm",
+        "first": 0.05,
+        "second": 3.0
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.hole_clearance_mm",
+        "first": 0.0,
+        "second": 0.5
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.tip_ahead_mm",
+        "first": 0.09,
+        "second": 3.42
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.wake_back_mm",
+        "first": 0.00225,
+        "second": 0.5
+      },
+      {
+        "path": "cycle.refinement.red_green.min_elem_area_mm2",
+        "first": 1e-05,
+        "second": 0.015
+      },
+      {
+        "path": "cycle.refinement.red_green.notes",
+        "first": "REDUCED frozen framework: conforming 1.25x red-green, full-plate corridor with geometry-specific bounds/clearance, h<=l0/2 active band, 0 hanging ties, 7/7 holes untouched; no hard-coded path.",
+        "second": "R5 fix: allowed_max_level 4->6 and max_refinement_iterations 5->6 after R4 1431324 cycle52 hit DONOR_H_GUARD_UNSATISFIED (h_max=0.2528 > 0.1425, cap=4) right of central hole in coarse background Q4 region; offline cycle51 test confirmed lvl=4/5 fail, lvl=6 passes h<=l0/2=0.1425 unchanged. R5: allowed_max_level/max_refinement_iterations 6->8 (with coverage enlarge level2 cap=10) after c13 receiver prepare failed DONOR_H_GUARD_UNSATISFIED at cap8 with worst late T3 h=0.145879>0.1425; late red-green-created T3 needs one more local refinement pass. Gate h<=l0/2 unchanged."
+      },
+      {
+        "path": "cycle.rf_tail_extension",
+        "first": {
+          "enabled": false,
+          "target_rf2_fraction_of_peak": 0.0005,
+          "u2_advance_mm": 0.00015,
+          "step2_num_increments": 8,
+          "step2_settle_frac": 0.4,
+          "notes": "Disabled for R2 continuation: stop at canonical RF2<=5% retained peak (0.038748118 kN) severance criterion."
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.step2_max_u2_increment_mm",
+        "first": 1.875e-05,
+        "second": 0.0015625
+      },
+      {
+        "path": "cycle.step2_settle_frac",
+        "first": 0.4,
+        "second": 0.49
+      },
+      {
+        "path": "cycle.u2_advance_mm",
+        "first": 0.00015,
+        "second": 0.0125
+      },
+      {
+        "path": "geometry.bc_collar.radius_mm",
+        "first": 0.0,
+        "second": 2.0
+      },
+      {
+        "path": "geometry.bc_mode",
+        "absent_in": "first",
+        "second": "pin_hole_pull"
+      },
+      {
+        "path": "geometry.expected_holes",
+        "first": 0,
+        "second": 3
+      },
+      {
+        "path": "geometry.fix_bottom_u1_all",
+        "absent_in": "first",
+        "second": true
+      },
+      {
+        "path": "geometry.notch_root_x_mm",
+        "first": 0.5,
+        "second": 10.0
+      },
+      {
+        "path": "geometry.plate_bounds",
+        "first": [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "second": [
+          0.0,
+          65.0,
+          0.0,
+          120.0
+        ]
+      },
+      {
+        "path": "geometry.rp_coords_mm",
+        "absent_in": "first",
+        "second": [
+          20.0,
+          100.0
+        ]
+      },
+      {
+        "path": "geometry.slit_a0",
+        "first": 0.5,
+        "second": 10.0
+      },
+      {
+        "path": "geometry.slit_thickness_mm",
+        "absent_in": "first",
+        "second": 0.4
+      },
+      {
+        "path": "geometry.slit_y",
+        "first": 0.5,
+        "second": 70.0
+      },
+      {
+        "path": "geometry.voids",
+        "absent_in": "first",
+        "second": [
+          {
+            "name": "central_hole",
+            "x": 36.5,
+            "y": 51.0,
+            "r": 10.0
+          },
+          {
+            "name": "lower_pin_hole",
+            "x": 20.0,
+            "y": 20.0,
+            "r": 5.0
+          },
+          {
+            "name": "upper_pin_hole",
+            "x": 20.0,
+            "y": 100.0,
+            "r": 5.0
+          }
+        ]
+      },
+      {
+        "path": "l0_mm",
+        "first": 0.0075,
+        "second": 0.285
+      },
+      {
+        "path": "material.gc_kn_mm",
+        "first": 0.0027,
+        "second": 0.00228
+      },
+      {
+        "path": "material.provenance",
+        "first": "Frozen benchmark constants (G0-03); unchanged by driver.",
+        "second": "Frozen benchmark constants from configs/remeshing/method_c_case3_notched_plate.json; unchanged by driver."
+      },
+      {
+        "path": "path_ahead_guard.max_ahead_mm",
+        "first": 0.27,
+        "second": 10.26
+      },
+      {
+        "path": "path_ahead_guard.max_tip_jump_mm",
+        "first": 0.18,
+        "second": 6.84
+      },
+      {
+        "path": "path_ahead_guard.max_tip_regression_mm",
+        "first": 0.015,
+        "second": 0.57
+      },
+      {
+        "path": "solver.job_prefix",
+        "first": "AUTOC1",
+        "second": "AUTOC3"
+      },
+      {
+        "path": "solver.memory_gb",
+        "first": 16,
+        "second": 64
+      },
+      {
+        "path": "solver.notes",
+        "first": "Reduced-frozen fresh-start Step-0 validation single rank serial in 64GB/168h longq; initial coarse deck models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/PK_C1_C00_EXP5R2_DONOR_V7.inp; framework generates R=6*l0 notch disc only (no holes) h<=l0/2; no hand-built donor.",
+        "second": "Fresh Case3 reduced refinement single rank serial 64GB/168h; initial coarse deck with framework-generated R=6*l0 notch disc + thin r+0.5*l0 annulus around all 3 holes; strict incident audit + boundary-aware narrow band + verified tip-boundary path-ahead exemption; adaptive advance disabled; no hand-built donor/path."
+      },
+      {
+        "path": "status",
+        "first": "CONFIGURED_V2_D030_REDUCED_FRESH_START_R1",
+        "second": "CONFIGURED_V2_D030_PB_LPC_REDUCED_FRESH_START_R1"
+      },
+      {
+        "path": "title",
+        "first": "CASE1 REDUCED-FROZEN FRESH-START Step-0 validation R1 (R=6*l0 notch disc only (no holes))",
+        "second": "CASE3 V2 d>=0.30 REDUCED-REFINEMENT fresh-start Step-0 validation R1 (strict incident audit + boundary band + tip-boundary exemption; adaptive advance disabled)"
+      },
+      {
+        "path": "variant",
+        "first": "CASE1_V2_D030_REDUCED_FRESH_R1",
+        "second": "CASE3_V2_D030_PB_LPC_REDUCED_FRESH_R1"
+      }
+    ],
+    "case1_vs_reduced_case2": [
+      {
+        "path": "case_id",
+        "first": "case1",
+        "second": "case2"
+      },
+      {
+        "path": "coarse_donor.campaign_id",
+        "first": "AUTONOMOUS_DRIVER_V1_CASE1",
+        "second": "AUTONOMOUS_DRIVER_V1_CASE2"
+      },
+      {
+        "path": "coarse_donor.causal_cutoff.expected_from_recorded.note",
+        "first": "Fresh-start reduced validation: framework generates Step-0 from initial coarse mesh; causal max_d>=0.30 cutoff unchanged; no prior-solution donor or predefined crack path.",
+        "second": "Fresh reduced refinement validation from initial coarse mesh; causal max_d>=0.30 cutoff unchanged; no prior donor/path."
+      },
+      {
+        "path": "coarse_donor.deck_rel",
+        "first": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/PK_C1_C00_EXP5R2_DONOR_V7.inp",
+        "second": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/PK_C2_C00_EXP5R2_DONOR_V4.inp"
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.annulus_holes",
+        "first": [],
+        "second": [
+          {
+            "x": 0.65,
+            "y": 0.65,
+            "r": 0.1
+          }
+        ]
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.initial_coarse_deck_rel",
+        "first": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/PK_C1_C00_EXP5R2_DONOR_V7.inp",
+        "second": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/PK_C2_C00_EXP5R2_DONOR_V4.inp"
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.load_target_u2_mm",
+        "first": null,
+        "second": 0.0048
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.policy",
+        "first": "Framework-generated Step-0 from initial coarse mesh only (R=6*l0 notch disc only (no holes)); h<=l0/2; reduced frozen framework; no hand-built donor; no predefined crack path; no broad-band pre-refinement.",
+        "second": "Framework-generated Step-0 only: R=6*l0 notch disc + thin hole annulus r+0.5*l0; h<=l0/2; no hand-built donor/predefined crack path/broad-band."
+      },
+      {
+        "path": "coarse_donor.job_base",
+        "first": "AUTOC1_REDUCED_FRESH_V2D030_STEP0",
+        "second": "AUTOC2_REDUCED_FRESH_V2D030_STEP0"
+      },
+      {
+        "path": "coarse_donor.uel_rel",
+        "first": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+        "second": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+      },
+      {
+        "path": "coverage_guard.notes",
+        "first": "V2 aligned d>=0.30 framework: coverage guard and receiver band use same d>=0.30 threshold; path-ahead 4*l0 guard and max enlargement 6 (4*l0 eval/refine base + 6*4*l0 => 28*l0 forward envelope) aligned with max_tip_jump 24*l0; full-plate corridor; explicit boundary/hole-clearance exclusions recorded; h<=l0/2 unchanged; checkpoint assertion unchanged. | REDUCED generic framework: exact local patch radius1*l0 merge/no truncation/pending0; strict incident audit at all d>=0.30 core/boundary nodes h<=l0/2; boundary-aware narrow final band within8*l0; verified tip-boundary path-ahead exemption only (damage strict); adaptive advance disabled initially per HND067/068.",
+        "second": "V2 aligned d>=0.30 framework: coverage guard and receiver band use same d>=0.30 threshold; path-ahead 4*l0 guard and max enlargement 6 (4*l0 eval/refine base + 6*4*l0 => 28*l0 forward envelope) aligned with max_tip_jump 24*l0; full-plate corridor; explicit boundary/hole-clearance exclusions recorded; h<=l0/2 unchanged; checkpoint assertion unchanged. | REDUCED generic framework: exact local patch margin 1*l0, coverage-preserving center packing/merge, no halving for spatial violation, patch pending h enforced 0."
+      },
+      {
+        "path": "coverage_guard.tip_boundary_exemption_enabled",
+        "first": true,
+        "absent_in": "second"
+      },
+      {
+        "path": "coverage_guard.tip_boundary_exemption_tol_mm",
+        "first": 1e-05,
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.adaptive_advance",
+        "first": {
+          "enabled": false,
+          "rapid_tip_growth_l0_mult": 4.0,
+          "rapid_hotspot_growth_nodes": 100,
+          "advance_factor": 0.5,
+          "min_advance_mm": 0.00625,
+          "reason": "Disabled in reduced C3 frozen config; matched for reduced C1/C4 per owner directive; no adaptive advance active."
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.cosine_ramp_points",
+        "first": 25,
+        "second": 41
+      },
+      {
+        "path": "cycle.damage_pin",
+        "absent_in": "first",
+        "second": {
+          "saturated_tol": 0.05
+        }
+      },
+      {
+        "path": "cycle.documented_snap_accept.notes",
+        "first": "Generic invariant-hold documented snap: hold_end<donor, end<donor, hold_jump<0 reproduced across prior advance-halving at same coverage level, d/h healing zero, coverage guard passed; exact hold percentage disclosed; no first-attempt snap.",
+        "second": "Generic invariant-hold documented snap from accepted c6 onward; exact hold percentage recorded; no first-attempt snap."
+      },
+      {
+        "path": "cycle.late_stage.step2_settle_frac",
+        "first": 0.45,
+        "second": 0.49
+      },
+      {
+        "path": "cycle.late_stage.u2_advance_mm",
+        "first": 3.75e-05,
+        "second": 0.00015
+      },
+      {
+        "path": "cycle.refinement.final_stage_band.enabled",
+        "first": false,
+        "second": true
+      },
+      {
+        "path": "cycle.refinement.final_stage_band.h_limit_over_l0",
+        "absent_in": "first",
+        "second": 0.5
+      },
+      {
+        "path": "cycle.refinement.final_stage_band.notes",
+        "first": "Replaced by generic boundary-aware narrow final band when hotspot/tip within8*l0 of any plate boundary; no hard-coded rectangle/path.",
+        "second": "Frozen v1: once authentic tip_x >= 0.85*plate_width, refine final rectangular band to right edge at same y extent as selected tip/rightmost hotspot bbox; no pre-seeded future path."
+      },
+      {
+        "path": "cycle.refinement.final_stage_band.tip_x_fraction_of_width",
+        "absent_in": "first",
+        "second": 0.85
+      },
+      {
+        "path": "cycle.refinement.final_stage_band.x_start_mode",
+        "absent_in": "first",
+        "second": "threshold"
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.hole_clearance_mm",
+        "first": 0.0,
+        "second": 0.03
+      },
+      {
+        "path": "cycle.refinement.red_green.notes",
+        "first": "REDUCED frozen framework: conforming 1.25x red-green, full-plate corridor with geometry-specific bounds/clearance, h<=l0/2 active band, 0 hanging ties, 7/7 holes untouched; no hard-coded path.",
+        "second": "C2 V21RFDB_R2: shared red_green_current strategy (as C1/C3/C4), slit/hole-safe conforming green closure with repair; h<=l0/2 band enforced. R4 adds mesh-connected multi-hotspot discs."
+      },
+      {
+        "path": "cycle.refinement.reduced_refinement.accuracy_safeguards.step0_r6_disc_thin_hole_annuli",
+        "first": true,
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.refinement.reduced_refinement.accuracy_safeguards.step0_r6_disc_thin_hole_annulus",
+        "absent_in": "first",
+        "second": true
+      },
+      {
+        "path": "cycle.refinement.reduced_refinement.boundary_band",
+        "first": {
+          "enabled": true,
+          "trigger_l0_mult": 8.0,
+          "core_width_l0_mult": 4.0,
+          "core_h_over_l0": 0.5,
+          "ring1_width_l0_mult": 2.0,
+          "ring2_width_l0_mult": 4.0,
+          "behind_l0_mult": 1.0
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.refinement.reduced_refinement.narrow_wake.wake_coarsening.reason",
+        "first": "Offline saved Case2 snapshot geometry test could not certify solver-coupled no-healing/force/path invariance; disabled per rule; narrow-wake fine retention and graded rings retained.",
+        "second": "Offline saved Case2 snapshot geometry test cannot certify solver-coupled no-healing/force-hold/path invariance for coarsening; disabled per rule; narrow-wake fine retention and graded rings retained."
+      },
+      {
+        "path": "cycle.refinement.reduced_refinement.strict_incident_audit",
+        "first": {
+          "enabled": true,
+          "damage_threshold": 0.3,
+          "require_all_incident_elems_h_over_l0": 0.5,
+          "boundary_nodes_included": true
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.rf_tail_extension.notes",
+        "first": "Disabled for R2 continuation: stop at canonical RF2<=5% retained peak (0.038748118 kN) severance criterion.",
+        "second": "Extend C2 R14 beyond canonical 5% severance (c23 RF2=0.0843% peak, u2=0.007865mm) in clean dedicated run_dir to RF2<=0.01% peak (0.000054 kN); preserves R14 and R15 untouched."
+      },
+      {
+        "path": "cycle.rf_tail_extension.step2_num_increments",
+        "first": 8,
+        "second": 100
+      },
+      {
+        "path": "cycle.rf_tail_extension.step2_settle_frac",
+        "first": 0.4,
+        "second": 0.49
+      },
+      {
+        "path": "cycle.rf_tail_extension.target_rf2_fraction_of_peak",
+        "first": 0.0005,
+        "second": 0.0001
+      },
+      {
+        "path": "cycle.step1_time_inc_controls",
+        "first": [
+          120,
+          120,
+          140,
+          200,
+          150,
+          4,
+          100,
+          10
+        ],
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.step2_max_u2_increment_mm",
+        "first": 1.875e-05,
+        "second": 1e-05
+      },
+      {
+        "path": "cycle.step2_num_increments",
+        "first": 8,
+        "second": 80
+      },
+      {
+        "path": "cycle.step2_settle_frac",
+        "first": 0.4,
+        "second": 0.49
+      },
+      {
+        "path": "cycle.stop_on_invariant_hold_breach",
+        "first": true,
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.u2_advance_mm",
+        "first": 0.00015,
+        "second": 0.0006
+      },
+      {
+        "path": "geometry.bc_collar",
+        "first": {
+          "enabled": true,
+          "radius_mm": 0.0,
+          "include_nodesets": [
+            "N_TOP",
+            "N_BOTTOM",
+            "N_PIN"
+          ]
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "geometry.expected_holes",
+        "first": 0,
+        "second": 1
+      },
+      {
+        "path": "geometry.hole_center",
+        "absent_in": "first",
+        "second": [
+          0.65,
+          0.65
+        ]
+      },
+      {
+        "path": "geometry.hole_radius",
+        "absent_in": "first",
+        "second": 0.1
+      },
+      {
+        "path": "geometry.tip_rule",
+        "first": "max_x_d_ge_threshold",
+        "second": "closest_hole_toward"
+      },
+      {
+        "path": "solver.job_prefix",
+        "first": "AUTOC1",
+        "second": "AUTOC2"
+      },
+      {
+        "path": "solver.notes",
+        "first": "Reduced-frozen fresh-start Step-0 validation single rank serial in 64GB/168h longq; initial coarse deck models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/PK_C1_C00_EXP5R2_DONOR_V7.inp; framework generates R=6*l0 notch disc only (no holes) h<=l0/2; no hand-built donor.",
+        "second": "Fresh Case2 reduced refinement single rank serial 64GB/168h; initial coarse deck with framework-generated R=6*l0 notch disc + thin r+0.5*l0 hole annulus; no hand-built donor/path."
+      },
+      {
+        "path": "status",
+        "first": "CONFIGURED_V2_D030_REDUCED_FRESH_START_R1",
+        "second": "CONFIGURED_V2_D030_PB_LPC_REDUCED_FRESH_START_R1"
+      },
+      {
+        "path": "title",
+        "first": "CASE1 REDUCED-FROZEN FRESH-START Step-0 validation R1 (R=6*l0 notch disc only (no holes))",
+        "second": "CASE2 V2 d>=0.30 REDUCED-REFINEMENT fresh-start Step-0 validation R1 (directional/graded/narrow-wake/thin-annulus/separate-hotspots)"
+      },
+      {
+        "path": "upgrade_schema",
+        "first": "DRIVER_PATHAHEAD_UPGRADE_V1",
+        "absent_in": "second"
+      },
+      {
+        "path": "variant",
+        "first": "CASE1_V2_D030_REDUCED_FRESH_R1",
+        "second": "CASE2_V2_D030_PB_LPC_REDUCED_FRESH_R1"
+      }
+    ],
+    "case4_vs_reduced_case3": [
+      {
+        "path": "case_id",
+        "first": "case4",
+        "second": "case3"
+      },
+      {
+        "path": "coarse_donor.campaign_id",
+        "first": "AUTONOMOUS_DRIVER_V1_CASE4",
+        "second": "AUTONOMOUS_DRIVER_V1_CASE3"
+      },
+      {
+        "path": "coarse_donor.causal_cutoff.expected_from_recorded.note",
+        "first": "Fresh-start reduced validation: framework generates Step-0 from initial coarse mesh; causal max_d>=0.30 cutoff unchanged; no prior-solution donor or predefined crack path.",
+        "second": "Fresh-start V2 validation: framework generates Step-0 from initial coarse mesh; causal max_d>=0.30 cutoff unchanged; no prior-solution donor or predefined crack path."
+      },
+      {
+        "path": "coarse_donor.deck_rel",
+        "first": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C.inp",
+        "second": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/solve/PK_C3_C00_EXP5R2_DONOR_V1.inp"
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.annulus_holes",
+        "first": [
+          {
+            "x": 0.65,
+            "y": 0.35,
+            "r": 0.05
+          },
+          {
+            "x": 0.15,
+            "y": 0.4,
+            "r": 0.1
+          },
+          {
+            "x": 0.5,
+            "y": 0.55,
+            "r": 0.1
+          },
+          {
+            "x": 0.85,
+            "y": 0.5,
+            "r": 0.1
+          },
+          {
+            "x": 0.3,
+            "y": 0.6,
+            "r": 0.05
+          },
+          {
+            "x": 0.7,
+            "y": 0.6,
+            "r": 0.05
+          },
+          {
+            "x": 0.4,
+            "y": 0.35,
+            "r": 0.05
+          }
+        ],
+        "second": [
+          {
+            "x": 36.5,
+            "y": 51.0,
+            "r": 10.0
+          },
+          {
+            "x": 20.0,
+            "y": 20.0,
+            "r": 5.0
+          },
+          {
+            "x": 20.0,
+            "y": 100.0,
+            "r": 5.0
+          }
+        ]
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.disc_center_xy_mm",
+        "first": [
+          0.5,
+          -1.0
+        ],
+        "second": [
+          10.0,
+          70.0
+        ]
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.disc_enabled",
+        "first": false,
+        "second": true
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.initial_coarse_deck_rel",
+        "first": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C.inp",
+        "second": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P3_case3_c00_exp5_r2_donor_v1_entryq/solve/PK_C3_C00_EXP5R2_DONOR_V1.inp"
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.policy",
+        "first": "Framework-generated Step-0 from initial coarse mesh only (annuli-only around all 7 holes; no notch disc); h<=l0/2; reduced frozen framework; no hand-built donor; no predefined crack path; no broad-band pre-refinement.",
+        "second": "Framework-generated Step-0 only: R=6*l0 notch disc + thin r+0.5*l0 annulus around every hole (3 holes); h<=l0/2; no hand-built donor/predefined crack path/broad-band."
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.rp_coords_mm",
+        "first": [
+          0.5,
+          1.0
+        ],
+        "second": [
+          20.0,
+          100.0
+        ]
+      },
+      {
+        "path": "coarse_donor.job_base",
+        "first": "AUTOC4_REDUCED_FRESH_V2D030_STEP0",
+        "second": "AUTOC3_REDUCED_FRESH_V2D030_STEP0"
+      },
+      {
+        "path": "coarse_donor.uel_rel",
+        "first": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+        "second": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+      },
+      {
+        "path": "cycle.adaptive_advance.reason",
+        "first": "Disabled in reduced C3 frozen config; matched for reduced C1/C4 per owner directive; no adaptive advance active.",
+        "second": "Disabled initially per HND067/HND068 to isolate strict incident audit + boundary band + tip-boundary exemption during fresh reduced Case3 validation."
+      },
+      {
+        "path": "cycle.documented_snap_accept.notes",
+        "first": "Generic invariant-hold documented snap: hold_end<donor, end<donor, hold_jump<0 reproduced across prior advance-halving at same coverage level, d/h healing zero, coverage guard passed; exact hold percentage disclosed; no first-attempt snap.",
+        "second": "Generic invariant-hold documented snap from accepted cycle11 onward: hold-only breach, d/h healing zero, falling RF, coverage pass, identical hold jump reproduced on prior halving at same enlarge level; exact hold percentage recorded. No first-attempt snap."
+      },
+      {
+        "path": "cycle.late_stage.step2_num_increments",
+        "first": 100,
+        "second": 120
+      },
+      {
+        "path": "cycle.late_stage.u2_advance_mm",
+        "first": 5e-05,
+        "second": 0.003125
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.corridor_x_max_mm",
+        "first": 1.0,
+        "second": 65.0
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.corridor_y_max_mm",
+        "first": 1.0,
+        "second": 120.0
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.half_height_mm",
+        "first": 0.05,
+        "second": 3.0
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.hole_clearance_mm",
+        "first": 0.01,
+        "second": 0.5
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.tip_ahead_mm",
+        "first": 0.1,
+        "second": 3.42
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.wake_back_mm",
+        "first": 0.0024,
+        "second": 0.5
+      },
+      {
+        "path": "cycle.refinement.red_green.min_elem_area_mm2",
+        "first": 1e-05,
+        "second": 0.015
+      },
+      {
+        "path": "cycle.refinement.red_green.notes",
+        "first": "REDUCED frozen framework: conforming 1.25x red-green, full-plate corridor with geometry-specific bounds/clearance, h<=l0/2 active band, 0 hanging ties, 7/7 holes untouched; no hard-coded path.",
+        "second": "R5 fix: allowed_max_level 4->6 and max_refinement_iterations 5->6 after R4 1431324 cycle52 hit DONOR_H_GUARD_UNSATISFIED (h_max=0.2528 > 0.1425, cap=4) right of central hole in coarse background Q4 region; offline cycle51 test confirmed lvl=4/5 fail, lvl=6 passes h<=l0/2=0.1425 unchanged. R5: allowed_max_level/max_refinement_iterations 6->8 (with coverage enlarge level2 cap=10) after c13 receiver prepare failed DONOR_H_GUARD_UNSATISFIED at cap8 with worst late T3 h=0.145879>0.1425; late red-green-created T3 needs one more local refinement pass. Gate h<=l0/2 unchanged."
+      },
+      {
+        "path": "cycle.rf_tail_extension",
+        "first": {
+          "enabled": false,
+          "target_rf2_fraction_of_peak": 0.0005,
+          "u2_advance_mm": 5e-05,
+          "step2_num_increments": 100,
+          "step2_settle_frac": 0.49,
+          "notes": "Extend C4 R4 beyond canonical 5% severance (c31 RF2=3.7069% peak, u2=0.007070mm) to RF2<=0.05% peak (0.000362 kN); canonical severance.rf2_fraction_of_peak=0.05 unchanged."
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.step2_max_u2_increment_mm",
+        "first": 3e-06,
+        "second": 0.0015625
+      },
+      {
+        "path": "cycle.step2_num_increments",
+        "first": 80,
+        "second": 8
+      },
+      {
+        "path": "cycle.u2_advance_mm",
+        "first": 0.0002,
+        "second": 0.0125
+      },
+      {
+        "path": "geometry.bc_collar.radius_mm",
+        "first": 0.0,
+        "second": 2.0
+      },
+      {
+        "path": "geometry.bc_mode",
+        "absent_in": "first",
+        "second": "pin_hole_pull"
+      },
+      {
+        "path": "geometry.expected_holes",
+        "first": 7,
+        "second": 3
+      },
+      {
+        "path": "geometry.fix_bottom_u1_all",
+        "absent_in": "first",
+        "second": true
+      },
+      {
+        "path": "geometry.notch_root_x_mm",
+        "first": 0.5,
+        "second": 10.0
+      },
+      {
+        "path": "geometry.plate_bounds",
+        "first": [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "second": [
+          0.0,
+          65.0,
+          0.0,
+          120.0
+        ]
+      },
+      {
+        "path": "geometry.rp_coords_mm",
+        "absent_in": "first",
+        "second": [
+          20.0,
+          100.0
+        ]
+      },
+      {
+        "path": "geometry.slit_a0",
+        "first": -1.0,
+        "second": 10.0
+      },
+      {
+        "path": "geometry.slit_thickness_mm",
+        "absent_in": "first",
+        "second": 0.4
+      },
+      {
+        "path": "geometry.slit_y",
+        "first": -1.0,
+        "second": 70.0
+      },
+      {
+        "path": "geometry.voids",
+        "absent_in": "first",
+        "second": [
+          {
+            "name": "central_hole",
+            "x": 36.5,
+            "y": 51.0,
+            "r": 10.0
+          },
+          {
+            "name": "lower_pin_hole",
+            "x": 20.0,
+            "y": 20.0,
+            "r": 5.0
+          },
+          {
+            "name": "upper_pin_hole",
+            "x": 20.0,
+            "y": 100.0,
+            "r": 5.0
+          }
+        ]
+      },
+      {
+        "path": "l0_mm",
+        "first": 0.008,
+        "second": 0.285
+      },
+      {
+        "path": "material.gc_kn_mm",
+        "first": 0.0027,
+        "second": 0.00228
+      },
+      {
+        "path": "material.provenance",
+        "first": "Seven-hole crossbench calibrated l0=0.0080 mm; E/nu/Gc/k frozen benchmark constants unchanged by driver.",
+        "second": "Frozen benchmark constants from configs/remeshing/method_c_case3_notched_plate.json; unchanged by driver."
+      },
+      {
+        "path": "path_ahead_guard.max_ahead_mm",
+        "first": 0.28800000000000003,
+        "second": 10.26
+      },
+      {
+        "path": "path_ahead_guard.max_tip_jump_mm",
+        "first": 0.192,
+        "second": 6.84
+      },
+      {
+        "path": "path_ahead_guard.max_tip_regression_mm",
+        "first": 0.016,
+        "second": 0.57
+      },
+      {
+        "path": "solver.job_prefix",
+        "first": "AUTOC4",
+        "second": "AUTOC3"
+      },
+      {
+        "path": "solver.memory_gb",
+        "first": 16,
+        "second": 64
+      },
+      {
+        "path": "solver.notes",
+        "first": "Reduced-frozen fresh-start Step-0 validation single rank serial in 64GB/168h longq; initial coarse deck models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C.inp; framework generates annuli-only around all 7 holes; no notch disc h<=l0/2; no hand-built donor.",
+        "second": "Fresh Case3 reduced refinement single rank serial 64GB/168h; initial coarse deck with framework-generated R=6*l0 notch disc + thin r+0.5*l0 annulus around all 3 holes; strict incident audit + boundary-aware narrow band + verified tip-boundary path-ahead exemption; adaptive advance disabled; no hand-built donor/path."
+      },
+      {
+        "path": "solver.per_attempt_timeout_sec",
+        "first": 28800.0,
+        "second": 14400.0
+      },
+      {
+        "path": "status",
+        "first": "CONFIGURED_V2_D030_REDUCED_FRESH_START_R1",
+        "second": "CONFIGURED_V2_D030_PB_LPC_REDUCED_FRESH_START_R1"
+      },
+      {
+        "path": "title",
+        "first": "CASE4 REDUCED-FROZEN FRESH-START Step-0 validation R1 (annuli-only around all 7 holes; no notch disc)",
+        "second": "CASE3 V2 d>=0.30 REDUCED-REFINEMENT fresh-start Step-0 validation R1 (strict incident audit + boundary band + tip-boundary exemption; adaptive advance disabled)"
+      },
+      {
+        "path": "variant",
+        "first": "CASE4_V2_D030_REDUCED_FRESH_R1",
+        "second": "CASE3_V2_D030_PB_LPC_REDUCED_FRESH_R1"
+      }
+    ],
+    "case4_vs_reduced_case2": [
+      {
+        "path": "case_id",
+        "first": "case4",
+        "second": "case2"
+      },
+      {
+        "path": "coarse_donor.campaign_id",
+        "first": "AUTONOMOUS_DRIVER_V1_CASE4",
+        "second": "AUTONOMOUS_DRIVER_V1_CASE2"
+      },
+      {
+        "path": "coarse_donor.causal_cutoff.expected_from_recorded.note",
+        "first": "Fresh-start reduced validation: framework generates Step-0 from initial coarse mesh; causal max_d>=0.30 cutoff unchanged; no prior-solution donor or predefined crack path.",
+        "second": "Fresh reduced refinement validation from initial coarse mesh; causal max_d>=0.30 cutoff unchanged; no prior donor/path."
+      },
+      {
+        "path": "coarse_donor.deck_rel",
+        "first": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C.inp",
+        "second": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/PK_C2_C00_EXP5R2_DONOR_V4.inp"
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.annulus_holes",
+        "first": [
+          {
+            "x": 0.65,
+            "y": 0.35,
+            "r": 0.05
+          },
+          {
+            "x": 0.15,
+            "y": 0.4,
+            "r": 0.1
+          },
+          {
+            "x": 0.5,
+            "y": 0.55,
+            "r": 0.1
+          },
+          {
+            "x": 0.85,
+            "y": 0.5,
+            "r": 0.1
+          },
+          {
+            "x": 0.3,
+            "y": 0.6,
+            "r": 0.05
+          },
+          {
+            "x": 0.7,
+            "y": 0.6,
+            "r": 0.05
+          },
+          {
+            "x": 0.4,
+            "y": 0.35,
+            "r": 0.05
+          }
+        ],
+        "second": [
+          {
+            "x": 0.65,
+            "y": 0.65,
+            "r": 0.1
+          }
+        ]
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.disc_center_xy_mm",
+        "first": [
+          0.5,
+          -1.0
+        ],
+        "second": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.disc_enabled",
+        "first": false,
+        "second": true
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.initial_coarse_deck_rel",
+        "first": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C.inp",
+        "second": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/PK_C2_C00_EXP5R2_DONOR_V4.inp"
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.load_target_u2_mm",
+        "first": null,
+        "second": 0.0048
+      },
+      {
+        "path": "coarse_donor.fresh_start_step0.policy",
+        "first": "Framework-generated Step-0 from initial coarse mesh only (annuli-only around all 7 holes; no notch disc); h<=l0/2; reduced frozen framework; no hand-built donor; no predefined crack path; no broad-band pre-refinement.",
+        "second": "Framework-generated Step-0 only: R=6*l0 notch disc + thin hole annulus r+0.5*l0; h<=l0/2; no hand-built donor/predefined crack path/broad-band."
+      },
+      {
+        "path": "coarse_donor.job_base",
+        "first": "AUTOC4_REDUCED_FRESH_V2D030_STEP0",
+        "second": "AUTOC2_REDUCED_FRESH_V2D030_STEP0"
+      },
+      {
+        "path": "coarse_donor.uel_rel",
+        "first": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+        "second": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+      },
+      {
+        "path": "coverage_guard.notes",
+        "first": "V2 aligned d>=0.30 framework: coverage guard and receiver band use same d>=0.30 threshold; path-ahead 4*l0 guard and max enlargement 6 (4*l0 eval/refine base + 6*4*l0 => 28*l0 forward envelope) aligned with max_tip_jump 24*l0; full-plate corridor; explicit boundary/hole-clearance exclusions recorded; h<=l0/2 unchanged; checkpoint assertion unchanged. | REDUCED generic framework: exact local patch radius1*l0 merge/no truncation/pending0; strict incident audit at all d>=0.30 core/boundary nodes h<=l0/2; boundary-aware narrow final band within8*l0; verified tip-boundary path-ahead exemption only (damage strict); adaptive advance disabled initially per HND067/068.",
+        "second": "V2 aligned d>=0.30 framework: coverage guard and receiver band use same d>=0.30 threshold; path-ahead 4*l0 guard and max enlargement 6 (4*l0 eval/refine base + 6*4*l0 => 28*l0 forward envelope) aligned with max_tip_jump 24*l0; full-plate corridor; explicit boundary/hole-clearance exclusions recorded; h<=l0/2 unchanged; checkpoint assertion unchanged. | REDUCED generic framework: exact local patch margin 1*l0, coverage-preserving center packing/merge, no halving for spatial violation, patch pending h enforced 0."
+      },
+      {
+        "path": "coverage_guard.tip_boundary_exemption_enabled",
+        "first": true,
+        "absent_in": "second"
+      },
+      {
+        "path": "coverage_guard.tip_boundary_exemption_tol_mm",
+        "first": 1e-05,
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.adaptive_advance",
+        "first": {
+          "enabled": false,
+          "rapid_tip_growth_l0_mult": 4.0,
+          "rapid_hotspot_growth_nodes": 100,
+          "advance_factor": 0.5,
+          "min_advance_mm": 0.00625,
+          "reason": "Disabled in reduced C3 frozen config; matched for reduced C1/C4 per owner directive; no adaptive advance active."
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.damage_pin",
+        "absent_in": "first",
+        "second": {
+          "saturated_tol": 0.05
+        }
+      },
+      {
+        "path": "cycle.documented_snap_accept.notes",
+        "first": "Generic invariant-hold documented snap: hold_end<donor, end<donor, hold_jump<0 reproduced across prior advance-halving at same coverage level, d/h healing zero, coverage guard passed; exact hold percentage disclosed; no first-attempt snap.",
+        "second": "Generic invariant-hold documented snap from accepted c6 onward; exact hold percentage recorded; no first-attempt snap."
+      },
+      {
+        "path": "cycle.late_stage.u2_advance_mm",
+        "first": 5e-05,
+        "second": 0.00015
+      },
+      {
+        "path": "cycle.refinement.final_stage_band.enabled",
+        "first": false,
+        "second": true
+      },
+      {
+        "path": "cycle.refinement.final_stage_band.h_limit_over_l0",
+        "absent_in": "first",
+        "second": 0.5
+      },
+      {
+        "path": "cycle.refinement.final_stage_band.notes",
+        "first": "Replaced by generic boundary-aware narrow final band when hotspot/tip within8*l0 of any plate boundary; no hard-coded rectangle/path.",
+        "second": "Frozen v1: once authentic tip_x >= 0.85*plate_width, refine final rectangular band to right edge at same y extent as selected tip/rightmost hotspot bbox; no pre-seeded future path."
+      },
+      {
+        "path": "cycle.refinement.final_stage_band.tip_x_fraction_of_width",
+        "absent_in": "first",
+        "second": 0.85
+      },
+      {
+        "path": "cycle.refinement.final_stage_band.x_start_mode",
+        "absent_in": "first",
+        "second": "threshold"
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.hole_clearance_mm",
+        "first": 0.01,
+        "second": 0.03
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.tip_ahead_mm",
+        "first": 0.1,
+        "second": 0.09
+      },
+      {
+        "path": "cycle.refinement.red_green.corridor.wake_back_mm",
+        "first": 0.0024,
+        "second": 0.00225
+      },
+      {
+        "path": "cycle.refinement.red_green.notes",
+        "first": "REDUCED frozen framework: conforming 1.25x red-green, full-plate corridor with geometry-specific bounds/clearance, h<=l0/2 active band, 0 hanging ties, 7/7 holes untouched; no hard-coded path.",
+        "second": "C2 V21RFDB_R2: shared red_green_current strategy (as C1/C3/C4), slit/hole-safe conforming green closure with repair; h<=l0/2 band enforced. R4 adds mesh-connected multi-hotspot discs."
+      },
+      {
+        "path": "cycle.refinement.reduced_refinement.accuracy_safeguards.step0_r6_disc_thin_hole_annuli",
+        "first": true,
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.refinement.reduced_refinement.accuracy_safeguards.step0_r6_disc_thin_hole_annulus",
+        "absent_in": "first",
+        "second": true
+      },
+      {
+        "path": "cycle.refinement.reduced_refinement.boundary_band",
+        "first": {
+          "enabled": true,
+          "trigger_l0_mult": 8.0,
+          "core_width_l0_mult": 4.0,
+          "core_h_over_l0": 0.5,
+          "ring1_width_l0_mult": 2.0,
+          "ring2_width_l0_mult": 4.0,
+          "behind_l0_mult": 1.0
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.refinement.reduced_refinement.narrow_wake.wake_coarsening.reason",
+        "first": "Offline saved Case2 snapshot geometry test could not certify solver-coupled no-healing/force/path invariance; disabled per rule; narrow-wake fine retention and graded rings retained.",
+        "second": "Offline saved Case2 snapshot geometry test cannot certify solver-coupled no-healing/force-hold/path invariance for coarsening; disabled per rule; narrow-wake fine retention and graded rings retained."
+      },
+      {
+        "path": "cycle.refinement.reduced_refinement.strict_incident_audit",
+        "first": {
+          "enabled": true,
+          "damage_threshold": 0.3,
+          "require_all_incident_elems_h_over_l0": 0.5,
+          "boundary_nodes_included": true
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.rf_tail_extension.notes",
+        "first": "Extend C4 R4 beyond canonical 5% severance (c31 RF2=3.7069% peak, u2=0.007070mm) to RF2<=0.05% peak (0.000362 kN); canonical severance.rf2_fraction_of_peak=0.05 unchanged.",
+        "second": "Extend C2 R14 beyond canonical 5% severance (c23 RF2=0.0843% peak, u2=0.007865mm) in clean dedicated run_dir to RF2<=0.01% peak (0.000054 kN); preserves R14 and R15 untouched."
+      },
+      {
+        "path": "cycle.rf_tail_extension.target_rf2_fraction_of_peak",
+        "first": 0.0005,
+        "second": 0.0001
+      },
+      {
+        "path": "cycle.rf_tail_extension.u2_advance_mm",
+        "first": 5e-05,
+        "second": 0.00015
+      },
+      {
+        "path": "cycle.step1_time_inc_controls",
+        "first": [
+          120,
+          120,
+          140,
+          200,
+          150,
+          4,
+          100,
+          10
+        ],
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.step2_max_u2_increment_mm",
+        "first": 3e-06,
+        "second": 1e-05
+      },
+      {
+        "path": "cycle.stop_on_invariant_hold_breach",
+        "first": true,
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.u2_advance_mm",
+        "first": 0.0002,
+        "second": 0.0006
+      },
+      {
+        "path": "geometry.bc_collar",
+        "first": {
+          "enabled": true,
+          "radius_mm": 0.0,
+          "include_nodesets": [
+            "N_TOP",
+            "N_BOTTOM",
+            "N_PIN"
+          ]
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "geometry.expected_holes",
+        "first": 7,
+        "second": 1
+      },
+      {
+        "path": "geometry.hole_center",
+        "absent_in": "first",
+        "second": [
+          0.65,
+          0.65
+        ]
+      },
+      {
+        "path": "geometry.hole_radius",
+        "absent_in": "first",
+        "second": 0.1
+      },
+      {
+        "path": "geometry.slit_a0",
+        "first": -1.0,
+        "second": 0.5
+      },
+      {
+        "path": "geometry.slit_y",
+        "first": -1.0,
+        "second": 0.5
+      },
+      {
+        "path": "geometry.tip_rule",
+        "first": "max_x_d_ge_threshold",
+        "second": "closest_hole_toward"
+      },
+      {
+        "path": "l0_mm",
+        "first": 0.008,
+        "second": 0.0075
+      },
+      {
+        "path": "material.provenance",
+        "first": "Seven-hole crossbench calibrated l0=0.0080 mm; E/nu/Gc/k frozen benchmark constants unchanged by driver.",
+        "second": "Frozen benchmark constants (G0-03); unchanged by driver."
+      },
+      {
+        "path": "path_ahead_guard.max_ahead_mm",
+        "first": 0.28800000000000003,
+        "second": 0.27
+      },
+      {
+        "path": "path_ahead_guard.max_tip_jump_mm",
+        "first": 0.192,
+        "second": 0.18
+      },
+      {
+        "path": "path_ahead_guard.max_tip_regression_mm",
+        "first": 0.016,
+        "second": 0.015
+      },
+      {
+        "path": "solver.job_prefix",
+        "first": "AUTOC4",
+        "second": "AUTOC2"
+      },
+      {
+        "path": "solver.notes",
+        "first": "Reduced-frozen fresh-start Step-0 validation single rank serial in 64GB/168h longq; initial coarse deck models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P2_case4_exp5_r2_seven_hole_v7c_entryq/solve/PK_C4_EXP5R2_SEVENHOLE_DONOR_V7C.inp; framework generates annuli-only around all 7 holes; no notch disc h<=l0/2; no hand-built donor.",
+        "second": "Fresh Case2 reduced refinement single rank serial 64GB/168h; initial coarse deck with framework-generated R=6*l0 notch disc + thin r+0.5*l0 hole annulus; no hand-built donor/path."
+      },
+      {
+        "path": "solver.per_attempt_timeout_sec",
+        "first": 28800.0,
+        "second": 14400.0
+      },
+      {
+        "path": "status",
+        "first": "CONFIGURED_V2_D030_REDUCED_FRESH_START_R1",
+        "second": "CONFIGURED_V2_D030_PB_LPC_REDUCED_FRESH_START_R1"
+      },
+      {
+        "path": "title",
+        "first": "CASE4 REDUCED-FROZEN FRESH-START Step-0 validation R1 (annuli-only around all 7 holes; no notch disc)",
+        "second": "CASE2 V2 d>=0.30 REDUCED-REFINEMENT fresh-start Step-0 validation R1 (directional/graded/narrow-wake/thin-annulus/separate-hotspots)"
+      },
+      {
+        "path": "upgrade_schema",
+        "first": "DRIVER_PATHAHEAD_UPGRADE_V1",
+        "absent_in": "second"
+      },
+      {
+        "path": "variant",
+        "first": "CASE4_V2_D030_REDUCED_FRESH_R1",
+        "second": "CASE2_V2_D030_PB_LPC_REDUCED_FRESH_R1"
+      }
+    ]
+  },
+  "non_geometry_disclosure": "C1/C4 configs carry identical reduced_refinement, coverage_guard, documented_snap_accept, max_halvings and adaptive_advance(disabled) objects from the canonical reduced template; they retain case-specific geometry, material, loading, solver/coarse-donor decks, red_green corridor geometry values and path_ahead_guard tolerances. Reduced C3 config includes boundary_band/strict_incident_audit/tip_boundary_exemption and disabled adaptive_advance block; reduced C2 config lacks those keys and has final_stage_band enabled; C1/C4 follow C3 full reduced specification per owner directive. No V4.2 features present."
+}

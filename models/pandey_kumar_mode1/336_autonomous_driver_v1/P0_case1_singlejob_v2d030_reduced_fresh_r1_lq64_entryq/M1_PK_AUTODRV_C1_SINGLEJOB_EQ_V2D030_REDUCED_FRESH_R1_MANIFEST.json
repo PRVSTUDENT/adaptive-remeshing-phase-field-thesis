@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE1"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+  "campaign_id": "AUTODRV_V1_CASE1_V2D030_REDUCED_FRESH_R1",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_consolidated_v2_d030_reduced_fresh_r1.json",
+  "config_u2_advance_mm": 0.00015,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P0_case1_singlejob_v2d030_reduced_fresh_r1_lq64_entryq/M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "449c2293093476de02490cd2c62e88880c434980fac44c8fb3f018a5e82b5d3d",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_consolidated_v2_d030_reduced_fresh_r1.json": "0f6b4a5c3201dd95dcd293290581a06e1d81c690eebfadf5cf456aa9a060a351",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "6e336eaba3fb8938651c1df2aa3db3b7b9b2b81492cd64fee28d5ef622b8d51f"
+  },
+  "files": {
+    "AUTODRV_C1_REDUCED_FRESH_R1_BUNDLE.tar.gz": "7a34e703e4c11f315263a02325d3abdb4730d88604bdb47d6b95dc75ffbcc0a0",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1.pbs": "3ad5e80ba0e6a7c75b28ee669260ed312c37973d7978bbd7c2a0e42fd88bc6c6"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V2D030_REDUCED_FRESH_R1",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c1_v2d030_reduced_fresh_r1_lq64_entryq/submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1.pbs\"",
+      "command_sha256": "197193cc7fdd61b9b0d0535f9fe12a83142efa4e719fa13bf1b7a28b8a0ea8d4",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C1_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+      "input": "AUTODRV_C1_REDUCED_FRESH_R1_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1.pbs",
+      "purpose": "Autonomous Method C case1 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE1_SINGLEJOB_RUN_V2D030_REDUCED_FRESH_R1",
+  "purpose": "CASE1 fresh REDUCED frozen framework R1 from initial coarse mesh: framework-generated Step-0 R=6*l0 notch disc only (no holes), h<=l0/2, no hand-built donor/path; reduced directional/graded/narrow-wake/thin-annulus/separate-hotspot/local-patch1l0 complete; strict incident audit d>=0.30; boundary-aware narrow band within8*l0; wake coarsening OFF; adaptive advance disabled per reduced C3 frozen config; no V4.2 wedge/budget/early-abort/stepfix/predictive features; element budget reporting only.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c1_v2d030_reduced_fresh_r1_lq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

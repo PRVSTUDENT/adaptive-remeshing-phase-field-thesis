@@ -1,0 +1,142 @@
+{
+  "base_framework_template": "CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_D030_PB_LOCAL_PATCH_COMPLETE.json",
+  "base_framework_template_sha256": "F96D259581975C6CBB33E4192D67AA0AE3D5D7C0B7F2C7022BDC4E7A83CC3884",
+  "coverage_guard": {
+    "ahead_h_guard_l0": 4.0,
+    "band_include_damage_threshold": 0.3,
+    "band_include_plate_boundary_nodes": false,
+    "coarse_ahead_enlarge_step_l0": 4.0,
+    "coarse_ahead_policy": "enlarge_path_ahead_retry",
+    "damage_threshold": 0.3,
+    "enabled": true,
+    "exclude_plate_boundary_low_damage": true,
+    "hotspot_damage_threshold": 0.3,
+    "hotspot_min_nodes": 1,
+    "local_patch": {
+      "directional_ahead_l0_mult": 4.0,
+      "enabled": true,
+      "max_local_patches": 4,
+      "radius_l0_mult": 1.0
+    },
+    "max_coarse_ahead_enlargements": 8,
+    "max_coverage_halvings": 10,
+    "notes": "V2 aligned d>=0.30 framework: coverage guard and receiver band use same d>=0.30 threshold; path-ahead 4*l0 guard and max enlargement 6 (4*l0 eval/refine base + 6*4*l0 => 28*l0 forward envelope) aligned with max_tip_jump 24*l0; full-plate corridor; explicit boundary/hole-clearance exclusions recorded; h<=l0/2 unchanged; checkpoint assertion unchanged. | REDUCED generic framework: exact local patch radius1*l0 merge/no truncation/pending0; strict incident audit at all d>=0.30 core/boundary nodes h<=l0/2; boundary-aware narrow final band within8*l0; verified tip-boundary path-ahead exemption only (damage strict); adaptive advance disabled initially per HND067/068.",
+    "plate_boundary_exclude_max_d": 0.3,
+    "refined_h_over_l0": 0.5,
+    "tip_boundary_exemption_enabled": true,
+    "tip_boundary_exemption_tol_mm": 1e-05,
+    "tip_margin_l0": 2.0
+  },
+  "cycle_guard": {
+    "adaptive_advance": {
+      "advance_factor": 0.5,
+      "enabled": false,
+      "min_advance_mm": 0.00625,
+      "rapid_hotspot_growth_nodes": 100,
+      "rapid_tip_growth_l0_mult": 4.0,
+      "reason": "Disabled initially per HND067/HND068 to isolate strict incident audit + boundary band + tip-boundary exemption during fresh reduced Case3 validation."
+    },
+    "max_halvings": 3,
+    "rollback": {
+      "allow_config_change_on_resume": true,
+      "allow_config_change_on_snap_resume": true,
+      "halve_on_step1_hold_breach": true,
+      "policy": "half_advance",
+      "restart_last_accepted_on_resume": false,
+      "resume_after_terminal_snap": true,
+      "resume_from_accepted_cycle": null
+    }
+  },
+  "date": "2027-01-01",
+  "documented_snap_accept": {
+    "disclose": true,
+    "enabled": true,
+    "invariant_abs_tol_pct": 0.0005,
+    "notes": "Generic invariant-hold documented snap: hold_end<donor, end<donor, hold_jump<0 reproduced across prior advance-halving at same coverage level, d/h healing zero, coverage guard passed; exact hold percentage disclosed; no first-attempt snap.",
+    "require_coverage_guard_passed": true,
+    "require_falling_rf2": true,
+    "require_healing_zero": true,
+    "require_invariant_hold_across_halvings": true
+  },
+  "final_stage_band": {
+    "enabled": false,
+    "notes": "Replaced by generic boundary-aware narrow final band when hotspot/tip within8*l0 of any plate boundary; no hard-coded rectangle/path."
+  },
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE_REDUCED",
+  "multi_hotspot": {
+    "enabled": false,
+    "notes": "Separate hotspots handled by reduced_refinement local zones; no connecting broad band."
+  },
+  "policy_summary": "Reduced frozen framework: fresh coarse mesh only; Step-0 disc/annuli only; directional core ahead4/lateral2/behind1 l0 h<=l0/2; graded ring1 h<=l0, ring2 h<=2*l0; narrow wake d>=0.50+1.5*l0; thin hole annulus r+0.5*l0; separate hotspots; strict incident audit d>=0.30 h<=l0/2; boundary-aware narrow band within8*l0 with path-ahead-only tip-boundary exemption; coverage/receiver aligned d>=0.30; exact local-patch complete/no truncation/pending0; force-hold rollback max3; documented snap healing0/coverage passed/invariant across halvings; wake coarsening OFF; adaptive advance matching reduced Case3 disabled block; no V4.2 wedge/budget-narrowing/early-abort/stepfix/predictive features.",
+  "reduced_refinement": {
+    "accuracy_safeguards": {
+      "d_coverage_core": 0.3,
+      "force_hold_documented_snap": true,
+      "h_core_l0_half": 0.5,
+      "no_hardcoded_path": true,
+      "no_healing": true,
+      "path_ahead_guard": true,
+      "severance_terminal_rf_fraction": 0.05,
+      "step0_r6_disc_thin_hole_annuli": true
+    },
+    "boundary_band": {
+      "behind_l0_mult": 1.0,
+      "core_h_over_l0": 0.5,
+      "core_width_l0_mult": 4.0,
+      "enabled": true,
+      "ring1_width_l0_mult": 2.0,
+      "ring2_width_l0_mult": 4.0,
+      "trigger_l0_mult": 8.0
+    },
+    "directional": {
+      "ahead_l0_mult": 4.0,
+      "behind_l0_mult": 1.0,
+      "core_damage_threshold": 0.3,
+      "core_h_over_l0": 0.5,
+      "lateral_l0_mult": 2.0
+    },
+    "enabled": true,
+    "graded": {
+      "ring1_h_over_l0": 1.0,
+      "ring1_width_l0_mult": 1.0,
+      "ring2_h_over_l0": 2.0,
+      "ring2_width_l0_mult": 2.0
+    },
+    "local_patch": {
+      "margin_l0_mult": 1.0,
+      "merge_overlapping": true
+    },
+    "narrow_wake": {
+      "fine_margin_l0_mult": 1.5,
+      "mature_damage_threshold": 0.5,
+      "wake_coarsening": {
+        "enabled": false,
+        "reason": "Offline saved Case2 snapshot geometry test could not certify solver-coupled no-healing/force/path invariance; disabled per rule; narrow-wake fine retention and graded rings retained."
+      }
+    },
+    "policy": "direction_graded_narrow_wake_thin_annulus_separate_hotspots",
+    "separate_hotspots": {
+      "connect_only_if_damage_bridges": true,
+      "enabled": true
+    },
+    "strict_incident_audit": {
+      "boundary_nodes_included": true,
+      "damage_threshold": 0.3,
+      "enabled": true,
+      "require_all_incident_elems_h_over_l0": 0.5
+    },
+    "thin_hole_annulus": {
+      "core_h_over_l0": 0.5,
+      "ring1_width_l0_mult": 0.5,
+      "ring2_width_l0_mult": 1.0,
+      "width_l0_mult": 0.5
+    }
+  },
+  "schema": "REDUCED_FROZEN_FRAMEWORK_TEMPLATE_20270101_V1",
+  "source_reduced_configs": {
+    "case2": "case2_consolidated_v2_d030_reduced_fresh_r1.json",
+    "case2_sha256": "ECD171A20EAAF6C1A299E8DA820843AFD05FAD648BD3AD602C95CAB8B611D039",
+    "case3": "case3_consolidated_v2_d030_reduced_fresh_r1.json",
+    "case3_sha256": "DD65A6121DB8C4AA7E39E9019C406A27A106D0FC86BB4973DC3BE6F60DE07439"
+  }
+}
