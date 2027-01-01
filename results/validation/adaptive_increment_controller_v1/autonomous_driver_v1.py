@@ -115,6 +115,7 @@ def is_deterministic_preprocessing_failure(metrics: Dict[str, Any]) -> bool:
     return (str(metrics.get("solver_status") or "").upper() == "SOLVER_FAILED"
             and str(metrics.get("failure_phase") or "").upper() == "PREPROCESSING")
 ACCEPTED_STATUS = "ACCEPTED"
+ACCEPTED_STOP_AND_ACCEPT = "ACCEPTED_STOP_AND_ACCEPT"
 REJECTED_GATE_BREACH = "REJECTED_GATE_BREACH"
 REJECTED_NONCONVERGENCE = "REJECTED_NONCONVERGENCE"
 REJECTED_POSTPROCESS_FAILED = "REJECTED_POSTPROCESS_FAILED"
@@ -127,7 +128,7 @@ COVERAGE_ROLLBACK_ENLARGE = "enlarge_path_ahead_retry"
 COVERAGE_ROLLBACK_LOCAL_PATCH = "local_patch_retry"
 COVERAGE_ROLLBACK_STOP = "coverage_guard_stop_unresolved"
 COVERAGE_ROLLBACK_POLICIES = (COVERAGE_ROLLBACK_HALVE, COVERAGE_ROLLBACK_ENLARGE)
-COVERAGE_DAMAGE_REASON_PREFIXES = ("COVERAGE_DAMAGE_OUTSIDE_REFINED", "COVERAGE_SECONDARY_HOTSPOT")
+COVERAGE_DAMAGE_REASON_PREFIXES = ("COVERAGE_DAMAGE_OUTSIDE_REFINED", "COVERAGE_SECONDARY_HOTSPOT", "GRADED_SAFETY_")
 COVERAGE_AHEAD_REASON_PREFIXES = ("COVERAGE_COARSE_ELEMENT_AHEAD",)
 COVERAGE_TIP_REASON_PREFIXES = ("COVERAGE_TIP_WITHIN_",)
 # Cases whose real-mode geometry/BC deck parameterization is not yet implemented (fail-closed).
@@ -2365,8 +2366,397 @@ def evaluate_early_abort_monitor(cfg: Dict[str, Any], observations: Sequence[Dic
     return out
 
 
+def _stop_and_accept_cfg(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    return (cfg.get("cycle") or {}).get("stop_and_accept") or {}
+
+
+def _stop_and_accept_enabled(cfg: Dict[str, Any]) -> bool:
+    return bool(_stop_and_accept_cfg(cfg).get("enabled", False))
+
+
+def _graded_safety_cfg(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    guard = cfg.get("coverage_guard") or (cfg.get("cycle") or {}).get("coverage_guard") or {}
+    return guard.get("graded_safety") or {}
+
+
+def _graded_safety_enabled(cfg: Dict[str, Any]) -> bool:
+    return bool(_graded_safety_cfg(cfg).get("enabled", False))
+
+
+def evaluate_stop_and_accept_monitor(cfg: Dict[str, Any],
+                                     observations: Sequence[Dict[str, Any]],
+                                     context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """REDUCED V1.1 pure stop-and-accept evaluator for live ODB observations.
+
+    Stops loading cleanly at a saved equilibrium frame and accepts variable
+    advance when, for ANY hotspot (including hole re-nucleation):
+      - d >= 0.50 front is within predictive_margin of h > l0/2 boundary, where
+        predictive_margin = max(1.5*l0, expected_tip_advance_before_next_check + 0.5*l0)
+      - OR d >= 0.30 front reaches the h > l0/2 boundary (distance <= 0).
+    Graded safety breaches inside observations are surfaced explicitly so the
+    caller never masks them.
+    """
+    sa = _stop_and_accept_cfg(cfg)
+    enabled = bool(sa.get("enabled", False))
+    out: Dict[str, Any] = {
+        "enabled": enabled,
+        "stop_and_accept": False,
+        "immediate_trigger": False,
+        "reasons": [],
+        "trigger_hotspots": [],
+        "outside_xy_mm": [],
+        "front_xy_mm": [],
+        "predictive_margin_mm": None,
+        "expected_tip_advance_before_next_check_mm": 0.0,
+        "safety_breach_in_obs": False,
+        "safety_breach_reasons": [],
+        "observation": None,
+        "observation_index": None,
+        "step": None,
+        "increment": None,
+        "frame_value": None,
+        "u2_mm": None,
+        "rf2_kN": None,
+        "tip_xy_mm": None,
+    }
+    if not enabled:
+        return out
+    l0 = _clean_float(cfg.get("l0_mm")) or 0.0
+    if l0 <= 0.0:
+        return out
+    d50_mult = float(sa.get("d50_trigger_l0_mult", 1.5))
+    extra_mult = float(sa.get("extra_margin_l0_mult", 0.5))
+    ctx_adv = _clean_float((context or {}).get("expected_tip_advance_before_next_check_mm")) or 0.0
+    for i, o in enumerate(observations or []):
+        if not isinstance(o, dict):
+            continue
+        obs_adv = _clean_float(o.get("expected_tip_advance_before_next_check_mm"))
+        exp_adv = max(0.0, obs_adv if obs_adv is not None else ctx_adv)
+        pred_margin = max(d50_mult * l0, exp_adv + extra_mult * l0)
+        hotspots = o.get("hotspots") or []
+        reasons: List[str] = []
+        trig_hs: List[Dict[str, Any]] = []
+        front_xy: List[List[float]] = []
+        outside_xy: List[List[float]] = []
+        safety_reasons: List[str] = []
+        if hotspots:
+            for hs in hotspots:
+                if not isinstance(hs, dict):
+                    continue
+                cid = hs.get("component_id", 0)
+                d50_dist = _clean_float(hs.get("d50_min_dist_to_gt_half_mm"))
+                d30_dist = _clean_float(hs.get("d30_min_dist_to_gt_half_mm"))
+                d30_reach = bool(hs.get("d30_reaches_gt_half_boundary", False))
+                hit = False
+                if d50_dist is not None and d50_dist <= pred_margin + 1e-12:
+                    reasons.append(
+                        f"STOP_AND_ACCEPT_HS{cid}_D50_WITHIN_{pred_margin/l0:.3f}L0_AT_{d50_dist/l0:.3f}L0"
+                    )
+                    hit = True
+                    if isinstance(hs.get("d50_closest_xy_mm"), (list, tuple)) and len(hs["d50_closest_xy_mm"]) >= 2:
+                        front_xy.append([float(hs["d50_closest_xy_mm"][0]), float(hs["d50_closest_xy_mm"][1])])
+                if d30_reach or (d30_dist is not None and d30_dist <= 1e-12):
+                    reasons.append(
+                        f"STOP_AND_ACCEPT_HS{cid}_D30_REACHES_GT_HALF_BOUNDARY"
+                    )
+                    hit = True
+                    if isinstance(hs.get("d30_closest_xy_mm"), (list, tuple)) and len(hs["d30_closest_xy_mm"]) >= 2:
+                        front_xy.append([float(hs["d30_closest_xy_mm"][0]), float(hs["d30_closest_xy_mm"][1])])
+                if hit:
+                    trig_hs.append(dict(hs))
+                    if isinstance(hs.get("tip_xy_mm"), (list, tuple)) and len(hs["tip_xy_mm"]) >= 2:
+                        front_xy.append([float(hs["tip_xy_mm"][0]), float(hs["tip_xy_mm"][1])])
+                for xy in (hs.get("d50_in_coarse_gt_half_xy_mm") or []):
+                    if isinstance(xy, (list, tuple)) and len(xy) >= 2:
+                        outside_xy.append([float(xy[0]), float(xy[1])])
+                for xy in (hs.get("d30_in_coarse_gt_ring1_xy_mm") or []):
+                    if isinstance(xy, (list, tuple)) and len(xy) >= 2:
+                        outside_xy.append([float(xy[0]), float(xy[1])])
+        else:
+            d50_dist = _clean_float(o.get("d50_min_dist_to_gt_half_mm"))
+            d30_dist = _clean_float(o.get("d30_min_dist_to_gt_half_mm"))
+            d30_reach = bool(o.get("d30_reaches_gt_half_boundary", False))
+            if d50_dist is not None and d50_dist <= pred_margin + 1e-12:
+                reasons.append(
+                    f"STOP_AND_ACCEPT_D50_WITHIN_{pred_margin/l0:.3f}L0_AT_{d50_dist/l0:.3f}L0"
+                )
+            if d30_reach or (d30_dist is not None and d30_dist <= 1e-12):
+                reasons.append("STOP_AND_ACCEPT_D30_REACHES_GT_HALF_BOUNDARY")
+            if isinstance(o.get("tip_xy_mm"), (list, tuple)) and len(o["tip_xy_mm"]) >= 2:
+                front_xy.append([float(o["tip_xy_mm"][0]), float(o["tip_xy_mm"][1])])
+        n_d50_out = int(o.get("d50_in_coarse_gt_half_count") or 0)
+        n_d30_out = int(o.get("d30_in_coarse_gt_ring1_count") or 0)
+        if n_d50_out > 0:
+            safety_reasons.append(
+                f"GRADED_SAFETY_D50_IN_COARSE_GT_HALF_{n_d50_out}_MAXD_{float(o.get('d50_in_coarse_gt_half_max_d') or 0.0):.4f}"
+            )
+            for xy in (o.get("d50_in_coarse_gt_half_xy_mm") or []):
+                if isinstance(xy, (list, tuple)) and len(xy) >= 2:
+                    outside_xy.append([float(xy[0]), float(xy[1])])
+        if n_d30_out > 0:
+            safety_reasons.append(
+                f"GRADED_SAFETY_D30_IN_COARSE_GT_RING1_{n_d30_out}_MAXD_{float(o.get('d30_in_coarse_gt_ring1_max_d') or 0.0):.4f}"
+            )
+            for xy in (o.get("d30_in_coarse_gt_ring1_xy_mm") or []):
+                if isinstance(xy, (list, tuple)) and len(xy) >= 2:
+                    outside_xy.append([float(xy[0]), float(xy[1])])
+        if reasons or safety_reasons:
+            imm = bool(i == 0 and (int(o.get("increment") or 0) <= 1 or bool(safety_reasons)
+                                   or any("REACHES" in r or "AT_0.000L0" in r for r in reasons)))
+            if not reasons and safety_reasons:
+                reasons = list(safety_reasons)
+            out.update({
+                "stop_and_accept": True,
+                "immediate_trigger": imm,
+                "reasons": reasons,
+                "trigger_hotspots": trig_hs,
+                "outside_xy_mm": outside_xy,
+                "front_xy_mm": front_xy,
+                "predictive_margin_mm": float(pred_margin),
+                "expected_tip_advance_before_next_check_mm": float(exp_adv),
+                "safety_breach_in_obs": bool(safety_reasons),
+                "safety_breach_reasons": safety_reasons,
+                "observation": dict(o),
+                "observation_index": i,
+                "step": o.get("step"),
+                "increment": o.get("increment"),
+                "frame_value": _clean_float(o.get("frame_value")),
+                "u2_mm": _clean_float(o.get("u2_mm")),
+                "rf2_kN": _clean_float(o.get("rf2_kN")),
+                "tip_xy_mm": o.get("tip_xy_mm"),
+            })
+            return out
+    return out
+
+
+def evaluate_graded_safety_guard(cfg: Dict[str, Any], metrics: Dict[str, Any]) -> Dict[str, Any]:
+    """REDUCED V1.1 graded safety guard (pure evaluator).
+
+    Rejects ONLY:
+      1) d >= 0.50 in coarse elements with h > l0/2 (fine_h_over_l0 * l0)
+      2) d >= 0.30 in coarse elements with h > l0   (ring1_h_over_l0 * l0)
+    Damage in [0.30, 0.50) inside ring1 (0.5*l0 < h <= l0) is explicitly allowed.
+    """
+    raw = metrics.get("coverage_guard")
+    out: Dict[str, Any] = {
+        "enabled": True,
+        "graded_safety": True,
+        "passed": True,
+        "reasons": [],
+        "metrics": None,
+        "violation_xy_mm": [],
+    }
+    if not isinstance(raw, dict) or not raw:
+        out["passed"] = False
+        out["reasons"] = ["COVERAGE_GUARD_METRICS_MISSING"]
+        return out
+    out["metrics"] = raw
+    if raw.get("compute_error"):
+        out["passed"] = False
+        out["reasons"] = [f"COVERAGE_GUARD_COMPUTE_ERROR:{raw.get('compute_error')}"]
+        return out
+    n_d50 = int(raw.get("d50_in_coarse_gt_half_count") or 0)
+    n_d30 = int(raw.get("d30_in_coarse_gt_ring1_count") or 0)
+    viol_xy: List[List[float]] = []
+    if n_d50 > 0:
+        mx50 = float(raw.get("d50_in_coarse_gt_half_max_d") or 0.0)
+        out["reasons"].append(f"GRADED_SAFETY_D50_IN_COARSE_GT_HALF_{n_d50}_ELEMS_MAXD_{mx50:.4f}")
+        for xy in (raw.get("d50_in_coarse_gt_half_xy_mm") or []):
+            if isinstance(xy, (list, tuple)) and len(xy) >= 2:
+                viol_xy.append([float(xy[0]), float(xy[1])])
+    if n_d30 > 0:
+        mx30 = float(raw.get("d30_in_coarse_gt_ring1_max_d") or 0.0)
+        out["reasons"].append(f"GRADED_SAFETY_D30_IN_COARSE_GT_RING1_{n_d30}_ELEMS_MAXD_{mx30:.4f}")
+        for xy in (raw.get("d30_in_coarse_gt_ring1_xy_mm") or []):
+            if isinstance(xy, (list, tuple)) and len(xy) >= 2:
+                viol_xy.append([float(xy[0]), float(xy[1])])
+    out["violation_xy_mm"] = viol_xy
+    out["passed"] = not out["reasons"]
+    return out
+
+
+def evaluate_v1_1_fine_stepping(cfg: Dict[str, Any],
+                                history: Sequence[Dict[str, Any]],
+                                donor_state: Optional[Dict[str, Any]],
+                                *,
+                                nominal_advance_mm: float,
+                                nominal_max_u2_inc_mm: Optional[float] = None) -> Dict[str, Any]:
+    """REDUCED V1.1 advance cap & fine-stepping evaluator.
+
+    Caps advance at nominal_advance_mm; applies 0.5x advance and max increment
+    when ANY trigger holds:
+      - near initiation (0.15 <= donor max_d < 0.50 or <=1 accepted cycles)
+      - near peak (rf2 >= 90% of running peak or just passed peak)
+      - new hotspot appeared vs prior accepted cycle
+      - tip (or any hotspot) within 6*l0 of any hole boundary (from geometry)
+      - re-entry on second RF rise (RF rising again after >=2% drop from prior peak)
+    """
+    sa = _stop_and_accept_cfg(cfg)
+    nom_adv = float(nominal_advance_mm)
+    nom_inc = _clean_float(nominal_max_u2_inc_mm)
+    if not bool(sa.get("enabled", False)):
+        return {
+            "enabled": False,
+            "fine_active": False,
+            "triggers": [],
+            "factor": 1.0,
+            "advance_mm": nom_adv,
+            "max_u2_increment_mm": nom_inc,
+        }
+    fs = sa.get("fine_stepping") or {}
+    factor = float(fs.get("factor", 0.5))
+    hole_l0_mult = float(fs.get("hole_proximity_l0_mult", 6.0))
+    peak_frac = float(fs.get("near_peak_rf2_fraction", 0.90))
+    rise_tol_frac = float(fs.get("second_rf_rise_drop_fraction", 0.02))
+    l0 = _clean_float(cfg.get("l0_mm")) or 0.0
+    ds = donor_state or {}
+    donor_d = _clean_float(ds.get("max_d")) or 0.0
+    donor_rf = _clean_float(ds.get("rf2_kN")) or 0.0
+    acc = [r for r in (history or []) if r.get("kind") == "CYCLE_ATTEMPT" and bool(r.get("accepted"))]
+    triggers: List[str] = []
+
+    # 1. Near initiation
+    if donor_d < 0.50 or len(acc) <= 1:
+        triggers.append("NEAR_INITIATION")
+
+    # 2. Near peak & 5. Re-entry on second RF rise
+    rf_series: List[float] = []
+    for r in (history or []):
+        if r.get("kind") == "COARSE_DONOR" or (r.get("kind") == "CYCLE_ATTEMPT" and bool(r.get("accepted"))):
+            v = _clean_float(r.get("rf2_end_kN"))
+            if v is not None:
+                rf_series.append(v)
+    if donor_rf > 0.0 and (not rf_series or abs(rf_series[-1] - donor_rf) > 1e-12):
+        rf_series.append(donor_rf)
+    running_peak = max(rf_series) if rf_series else 0.0
+    if running_peak > 0.0 and donor_rf >= peak_frac * running_peak - 1e-12:
+        triggers.append("NEAR_PEAK")
+    if len(rf_series) >= 3:
+        local_peak = rf_series[0]
+        saw_drop = False
+        min_after_peak = local_peak
+        for i in range(1, len(rf_series) - 1):
+            if rf_series[i] > local_peak:
+                local_peak = rf_series[i]
+                saw_drop = False
+                min_after_peak = local_peak
+            elif local_peak > 0.0 and (local_peak - rf_series[i]) / local_peak >= rise_tol_frac - 1e-12:
+                saw_drop = True
+                min_after_peak = min(min_after_peak, rf_series[i])
+        if saw_drop and rf_series[-1] > min_after_peak + 1e-9:
+            triggers.append("SECOND_RF_RISE")
+
+    # 3. New hotspot appeared
+    if len(acc) >= 2:
+        cur_hs = int(acc[-1].get("secondary_hotspot_component_count") or 0)
+        prev_hs = int(acc[-2].get("secondary_hotspot_component_count") or 0)
+        if cur_hs > prev_hs:
+            triggers.append("NEW_HOTSPOT")
+
+    # 4. Tip within 6*l0 of any hole boundary (geometry-driven, no hard-coding)
+    geom = cfg.get("geometry") or {}
+    holes: List[Tuple[float, float, float]] = []
+    for v in (geom.get("voids") or []):
+        holes.append((float(v["x"]), float(v["y"]), float(v["r"])))
+    if not holes and geom.get("hole_center") is not None:
+        holes.append((float(geom["hole_center"][0]), float(geom["hole_center"][1]),
+                      float(geom["hole_radius"])))
+    tip_xy = None
+    if ds.get("tip_x_mm") is not None and ds.get("tip_y_mm") is not None:
+        tip_xy = (float(ds["tip_x_mm"]), float(ds["tip_y_mm"]))
+    if tip_xy is not None and holes and l0 > 0.0:
+        for hx, hy, hr in holes:
+            if math.hypot(tip_xy[0] - hx, tip_xy[1] - hy) - hr <= hole_l0_mult * l0 + 1e-12:
+                triggers.append("NEAR_HOLE_BOUNDARY_6L0")
+                break
+
+    fine_active = bool(triggers)
+    eff_factor = factor if fine_active else 1.0
+    eff_adv = min(nom_adv, nom_adv * eff_factor)
+    eff_inc = (nom_inc * eff_factor) if nom_inc is not None else None
+    return {
+        "enabled": True,
+        "fine_active": fine_active,
+        "triggers": triggers,
+        "factor": float(eff_factor),
+        "advance_mm": float(eff_adv),
+        "nominal_advance_mm": float(nom_adv),
+        "max_u2_increment_mm": (float(eff_inc) if eff_inc is not None else None),
+    }
+
+
+def build_v1_1_shifted_prepatch_spec(cfg: Dict[str, Any],
+                                     coords_xy_mm: Sequence[Sequence[float]],
+                                     *,
+                                     tip_xy_mm: Optional[Sequence[float]] = None,
+                                     prev_tip_xy_mm: Optional[Sequence[float]] = None,
+                                     patch_level: int = 1,
+                                     shift_l0_mult: float = 1.0) -> Optional[Dict[str, Any]]:
+    """Build exact local pre-patch from previous front/outside coords shifted along tip direction."""
+    l0 = _clean_float(cfg.get("l0_mm")) or 0.0
+    if l0 <= 0.0 or not coords_xy_mm:
+        return None
+    guard = cfg.get("coverage_guard") or (cfg.get("cycle") or {}).get("coverage_guard") or {}
+    lp = guard.get("local_patch") or {}
+    radius_l0 = float(_clean_float(lp.get("radius_l0_mult")) or 1.0)
+    radius_mm = radius_l0 * l0
+    geom = cfg.get("geometry") or {}
+    pb = tuple(float(x) for x in (geom.get("plate_bounds") or [0.0, 1.0, 0.0, 1.0]))
+    ux, uy = 1.0, 0.0
+    if (tip_xy_mm is not None and prev_tip_xy_mm is not None
+            and len(tip_xy_mm) >= 2 and len(prev_tip_xy_mm) >= 2):
+        vx = float(tip_xy_mm[0]) - float(prev_tip_xy_mm[0])
+        vy = float(tip_xy_mm[1]) - float(prev_tip_xy_mm[1])
+        vn = math.hypot(vx, vy)
+        if vn > 1e-12:
+            ux, uy = vx / vn, vy / vn
+    shift = float(shift_l0_mult) * l0
+    centers: List[List[float]] = []
+    seen = set()
+
+    def _add(x: float, y: float) -> None:
+        if not (math.isfinite(x) and math.isfinite(y)):
+            return
+        if x < pb[0] - 1e-8 or x > pb[1] + 1e-8 or y < pb[2] - 1e-8 or y > pb[3] + 1e-8:
+            return
+        k = (round(x, 8), round(y, 8))
+        if k not in seen:
+            seen.add(k)
+            centers.append([float(x), float(y)])
+
+    for xy in coords_xy_mm:
+        if not isinstance(xy, (list, tuple)) or len(xy) < 2:
+            continue
+        cx, cy = _clean_float(xy[0]), _clean_float(xy[1])
+        if cx is None or cy is None:
+            continue
+        _add(cx, cy)
+        if shift > 0.0:
+            _add(cx + ux * shift, cy + uy * shift)
+    packed = _pack_local_patch_centers(centers, radius_mm)
+    if not packed:
+        return None
+    return {
+        "enabled": True,
+        "policy": COVERAGE_ROLLBACK_LOCAL_PATCH,
+        "patch_level": int(patch_level),
+        "radius_mm": radius_mm,
+        "radius_l0_mult": radius_l0,
+        "centers_mm": packed,
+        "candidate_centers_count": len(centers),
+        "centers_count": len(packed),
+        "sources": {"v1_1_shifted_prepatch": len(centers)},
+        "shift_direction_xy": [float(ux), float(uy)],
+        "shift_l0_mult": float(shift_l0_mult),
+        "skipped_hole_clearance_exempt_centers": 0,
+        "metadata": {"origin": "v1_1_stop_front_or_outside_shifted"},
+    }
+
+
 def evaluate_coverage_guard(cfg: Dict[str, Any], metrics: Dict[str, Any]) -> Dict[str, Any]:
     """Generic post-cycle coverage guard (pure evaluation of backend raw mesh metrics)."""
+    if _graded_safety_enabled(cfg):
+        return evaluate_graded_safety_guard(cfg, metrics)
     guard = cfg.get("coverage_guard") or (cfg.get("cycle") or {}).get("coverage_guard") or {}
     out: Dict[str, Any] = {"enabled": bool(guard.get("enabled", False)), "passed": True,
                            "reasons": [], "metrics": None}
@@ -3639,6 +4029,18 @@ class AutonomousDriver:
         if abs(float(adv_resolved) - adv) > 1e-15:
             adv = float(adv_resolved)
             self.current_advance_mm = adv
+        v1_1_step = None
+        if _stop_and_accept_enabled(self.cfg):
+            nom_adv = float(self.cfg["cycle"]["u2_advance_mm"])
+            nom_inc = _clean_float((self.cfg.get("cycle") or {}).get("step2_max_u2_increment_mm"))
+            v1_1_step = evaluate_v1_1_fine_stepping(
+                self.cfg, self.history, self.donor,
+                nominal_advance_mm=nom_adv, nominal_max_u2_inc_mm=nom_inc)
+            if int(h) == 0:
+                adv = float(v1_1_step["advance_mm"])
+                self.current_advance_mm = adv
+            else:
+                adv = min(adv, float(v1_1_step["advance_mm"]))
         target = float(self.donor["u2_mm"]) + adv
         predictive_context = (build_predictive_context(self.cfg, self.history, self.donor, adv)
                               if bool(predictive_cfg.get("enabled", False)) else {"enabled": False})
@@ -3661,6 +4063,10 @@ class AutonomousDriver:
             request["stepping_decision"] = st_dec
             request["step2_num_increments"] = int(st_dec.get("step2_num_increments"))
             request["step2_max_u2_increment_mm"] = float(st_dec.get("step2_max_u2_increment_mm"))
+        if v1_1_step is not None:
+            request["v1_1_fine_stepping"] = v1_1_step
+            if v1_1_step.get("max_u2_increment_mm") is not None:
+                request["step2_max_u2_increment_mm"] = float(v1_1_step["max_u2_increment_mm"])
         cg_req = self.cfg.get("coverage_guard") or (self.cfg.get("cycle") or {}).get("coverage_guard") or {}
         wr_req = cg_req.get("wedge_widen_remedy") or {}
         request["coverage_wedge_remedy"] = None
@@ -3843,6 +4249,34 @@ class AutonomousDriver:
             row["coverage_guard_passed"] = bool(cguard["passed"])
             row["coverage_guard_reasons"] = list(cguard["reasons"])
             row["coverage_guard"] = cguard.get("metrics")
+        stop_accept_applied = bool(
+            decision["accepted"]
+            and (result.get("stop_and_accept_triggered") or metrics.get("stop_and_accept_triggered"))
+            and not snap_applied
+            and not doc_snap_applied
+        )
+        if stop_accept_applied:
+            row["status"] = ACCEPTED_STOP_AND_ACCEPT
+            decision["status"] = ACCEPTED_STOP_AND_ACCEPT
+        if result.get("stop_and_accept_triggered") or metrics.get("stop_and_accept_triggered"):
+            row["stop_and_accept_triggered"] = True
+            row["stop_and_accept_reasons"] = list(
+                metrics.get("stop_and_accept_reasons")
+                or (result.get("stop_and_accept_eval") or {}).get("reasons") or []
+            )
+            row["stop_step"] = metrics.get("stop_step", metrics.get("terminal_step"))
+            row["stop_inc"] = metrics.get("stop_inc", metrics.get("terminal_inc"))
+            d_u2_base = _clean_float((self.donor or {}).get("u2_mm"))
+            e_u2_end = _clean_float(row.get("u2_end_mm"))
+            row["advance_actual_mm"] = (
+                round(e_u2_end - d_u2_base, 8)
+                if d_u2_base is not None and e_u2_end is not None else None
+            )
+            row["monitoring_overhead_sec"] = metrics.get(
+                "monitoring_overhead_sec", result.get("monitoring_overhead_sec"))
+        if v1_1_step is not None:
+            row["fine_stepping_active"] = bool(v1_1_step.get("fine_active", False))
+            row["fine_stepping_triggers"] = list(v1_1_step.get("triggers") or [])
         if snap_applied:
             row["status"] = "ACCEPTED_SNAP_EXCEPTION"
             row["snap_exception_applied"] = True
@@ -3858,6 +4292,11 @@ class AutonomousDriver:
             new_state = result.get("state")
             if not new_state:
                 raise RuntimeError("Backend accepted attempt but returned no next donor state")
+            prev_donor_tip_xy = (
+                [_clean_float(self.donor.get("tip_x_mm")), _clean_float(self.donor.get("tip_y_mm"))]
+                if self.donor and self.donor.get("tip_x_mm") is not None and self.donor.get("tip_y_mm") is not None
+                else None
+            )
             self._set_peak_fields(row, accepted=True)
             self.donor = dict(new_state)
             if pguard.get("attempt_primary_tip_x_mm") is not None:
@@ -3870,6 +4309,22 @@ class AutonomousDriver:
             self.coverage_local_patch_level = 0
             self.coverage_local_patch = None
             self.coverage_wedge_remedy_level = 0
+            sa_cfg = _stop_and_accept_cfg(self.cfg)
+            if stop_accept_applied and bool(sa_cfg.get("pre_patch_from_stop_front", True)):
+                ev_sa = result.get("stop_and_accept_eval") or {}
+                seed_coords = list(ev_sa.get("front_xy_mm") or []) + list(ev_sa.get("outside_xy_mm") or [])
+                cur_tip_xy = (
+                    [_clean_float(self.donor.get("tip_x_mm")), _clean_float(self.donor.get("tip_y_mm"))]
+                    if self.donor.get("tip_x_mm") is not None and self.donor.get("tip_y_mm") is not None
+                    else None
+                )
+                pre = build_v1_1_shifted_prepatch_spec(
+                    self.cfg, seed_coords, tip_xy_mm=cur_tip_xy, prev_tip_xy_mm=prev_donor_tip_xy,
+                    patch_level=1, shift_l0_mult=float(sa_cfg.get("pre_patch_shift_l0_mult", 1.0)))
+                if pre is not None:
+                    self.coverage_local_patch = pre
+                    self.coverage_local_patch_level = 1
+                    row["v1_1_next_prepatch_centers"] = int(pre.get("centers_count") or 0)
             self._append_history(row)
             self._save_checkpoint()
             self.logger.event(
@@ -3957,8 +4412,9 @@ class AutonomousDriver:
             self.attempt_index = 1
             self.halving_level = 0
             self.coverage_enlarge_level = 0
-            self.coverage_local_patch_level = 0
-            self.coverage_local_patch = None
+            if not (stop_accept_applied and self.coverage_local_patch is not None):
+                self.coverage_local_patch_level = 0
+                self.coverage_local_patch = None
             self.coverage_wedge_remedy_level = 0
             late_cfg = (self.cfg.get("cycle") or {}).get("late_stage") or {}
             late_active = False

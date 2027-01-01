@@ -123,8 +123,301 @@ def _lookup_repository_item(repo, name):
         return None
 
 
-def _extract_odb_frame(odb_path, l0, threshold):
+def _elem_area_and_h(nodes_xy, conn):
+    pts = [nodes_xy[int(n)] for n in conn if int(n) in nodes_xy]
+    if len(pts) < 3:
+        return 0.0, 0.0
+    area = 0.0
+    for i in range(len(pts)):
+        x1, y1 = pts[i]
+        x2, y2 = pts[(i + 1) % len(pts)]
+        area += x1 * y2 - x2 * y1
+    a = abs(area) * 0.5
+    return a, math.sqrt(max(0.0, a))
+
+
+def _point_to_seg_dist(px, py, x1, y1, x2, y2):
+    vx = x2 - x1
+    vy = y2 - y1
+    den = vx * vx + vy * vy
+    if den <= 1e-30:
+        return math.hypot(px - x1, py - y1)
+    t = ((px - x1) * vx + (py - y1) * vy) / den
+    if t < 0.0:
+        t = 0.0
+    elif t > 1.0:
+        t = 1.0
+    return math.hypot(px - (x1 + t * vx), py - (y1 + t * vy))
+
+
+def _min_dist_to_boundary_edges(px, py, edges):
+    if not edges:
+        return None
+    best = None
+    for x1, y1, x2, y2 in edges:
+        d = _point_to_seg_dist(px, py, x1, y1, x2, y2)
+        if best is None or d < best:
+            best = d
+    return best
+
+
+def compute_live_observation_v1_1(nodes_xy, elements, element_damage, l0,
+                                  fine_h_over_l0=0.5, ring1_h_over_l0=1.0,
+                                  early_threshold=0.30, mature_threshold=0.50,
+                                  increment=0, step="", frame_value=0.0,
+                                  u2_mm=None, rf2_kN=None,
+                                  prev_tip_xy=None, check_interval_sec=15.0,
+                                  prev_check_time=None, cur_time=None,
+                                  probe_wall_sec=0.0,
+                                  expected_tip_advance_mm=None):
+    """V1.1 lightweight live observation for stop-and-accept + graded safety.
+
+    Python 2.7 compatible. Computes per-hotspot (including hole re-nucleation)
+    front distances to the h > fine_h_over_l0 * l0 boundary and graded safety
+    violations:
+      - d >= mature_threshold (0.50) in coarse h > fine_h_over_l0 * l0
+      - d >= early_threshold  (0.30) in coarse h > ring1_h_over_l0 * l0
+    """
+    fine_lim = float(fine_h_over_l0) * float(l0)
+    ring1_lim = float(ring1_h_over_l0) * float(l0)
+    early_thr = float(early_threshold)
+    mature_thr = float(mature_threshold)
+
+    elem_h = {}
+    node_d = {}
+    node_in_fine = {}
+    node_in_gt_half = {}
+    node_in_gt_ring1 = {}
+    edge_owners = {}
+    d50_gt_half_elems = set()
+    d50_gt_half_nodes = set()
+    d30_gt_ring1_elems = set()
+    d30_gt_ring1_nodes = set()
+    max_d_all = 0.0
+    max_d_d50_gt_half = 0.0
+    max_d_d30_gt_ring1 = 0.0
+    n_damaged_early = 0
+    n_coarse_gt_half = 0
+
+    for eid, conn in elements.items():
+        eid_i = int(eid)
+        _a, h = _elem_area_and_h(nodes_xy, conn)
+        elem_h[eid_i] = h
+        is_fine = h <= fine_lim + 1e-12
+        is_gt_half = not is_fine
+        is_gt_ring1 = h > ring1_lim + 1e-12
+        if is_gt_half:
+            n_coarse_gt_half += 1
+        d = float(element_damage.get(eid_i, element_damage.get(eid, 0.0)))
+        if d > max_d_all:
+            max_d_all = d
+        if d >= early_thr - 1e-12:
+            n_damaged_early += 1
+        if d >= mature_thr - 1e-12 and is_gt_half:
+            d50_gt_half_elems.add(eid_i)
+            if d > max_d_d50_gt_half:
+                max_d_d50_gt_half = d
+            for n in conn:
+                d50_gt_half_nodes.add(int(n))
+        if d >= early_thr - 1e-12 and is_gt_ring1:
+            d30_gt_ring1_elems.add(eid_i)
+            if d > max_d_d30_gt_ring1:
+                max_d_d30_gt_ring1 = d
+            for n in conn:
+                d30_gt_ring1_nodes.add(int(n))
+        n_conn = len(conn)
+        for i in range(n_conn):
+            ni = int(conn[i])
+            if d > node_d.get(ni, -1e9):
+                node_d[ni] = d
+            if is_fine:
+                node_in_fine[ni] = True
+            else:
+                node_in_gt_half[ni] = True
+            if is_gt_ring1:
+                node_in_gt_ring1[ni] = True
+            nj = int(conn[(i + 1) % n_conn])
+            ek = (ni, nj) if ni < nj else (nj, ni)
+            info = edge_owners.get(ek)
+            if info is None:
+                edge_owners[ek] = [is_fine, is_gt_half]
+            else:
+                if is_fine:
+                    info[0] = True
+                if is_gt_half:
+                    info[1] = True
+
+    # Interface edges separating h <= l0/2 from h > l0/2 form the exact boundary.
+    boundary_edges = []
+    for (na, nb), flags in edge_owners.items():
+        if flags[0] and flags[1] and na in nodes_xy and nb in nodes_xy:
+            xa, ya = nodes_xy[na]
+            xb, yb = nodes_xy[nb]
+            boundary_edges.append((float(xa), float(ya), float(xb), float(yb)))
+
+    # Connected components of d >= early_threshold nodes (separate hotspots).
+    active_nodes = set(n for n, d in node_d.items() if d >= early_thr - 1e-12 and n in nodes_xy)
+    adj = {}
+    for n in active_nodes:
+        adj[n] = set()
+    for eid, conn in elements.items():
+        ids = [int(n) for n in conn if int(n) in active_nodes]
+        for a in ids:
+            for b in ids:
+                if a != b:
+                    adj[a].add(b)
+    seen = set()
+    comps = []
+    for n in sorted(active_nodes):
+        if n in seen:
+            continue
+        stack = [n]
+        seen.add(n)
+        comp = []
+        while stack:
+            u = stack.pop()
+            comp.append(u)
+            for v in adj[u]:
+                if v not in seen:
+                    seen.add(v)
+                    stack.append(v)
+        comps.append(sorted(comp))
+    comps.sort(key=lambda c: min(nodes_xy[n][0] for n in c))
+
+    hotspots = []
+    d50_min_global = None
+    d30_min_global = None
+    best_tip_xy = None
+    best_tip_key = None
+    for cid, comp in enumerate(comps):
+        d50_nodes = [n for n in comp if node_d.get(n, 0.0) >= mature_thr - 1e-12]
+        d30_nodes = comp
+        d50_min_dist = None
+        d50_closest_xy = None
+        d30_min_dist = None
+        d30_closest_xy = None
+        for n in d30_nodes:
+            nx, ny = nodes_xy[n]
+            if node_in_gt_half.get(n, False):
+                dist = 0.0
+            elif boundary_edges:
+                dist = _min_dist_to_boundary_edges(nx, ny, boundary_edges)
+            else:
+                dist = None
+            if dist is not None and (d30_min_dist is None or dist < d30_min_dist):
+                d30_min_dist = dist
+                d30_closest_xy = [float(nx), float(ny)]
+            if n in d50_nodes:
+                if dist is not None and (d50_min_dist is None or dist < d50_min_dist):
+                    d50_min_dist = dist
+                    d50_closest_xy = [float(nx), float(ny)]
+        if d50_nodes:
+            tn = max(d50_nodes, key=lambda n: (nodes_xy[n][0], node_d.get(n, 0.0)))
+        else:
+            tn = max(d30_nodes, key=lambda n: (node_d.get(n, 0.0), nodes_xy[n][0]))
+        tx, ty = nodes_xy[tn]
+        if d50_nodes:
+            tk = (float(tx), float(node_d.get(tn, 0.0)))
+            if best_tip_key is None or tk > best_tip_key:
+                best_tip_key = tk
+                best_tip_xy = [float(tx), float(ty)]
+        elif best_tip_xy is None:
+            best_tip_xy = [float(tx), float(ty)]
+        xs = [nodes_xy[n][0] for n in comp]
+        ys = [nodes_xy[n][1] for n in comp]
+        h_d50_out = [n for n in d50_nodes if n in d50_gt_half_nodes]
+        h_d30_out = [n for n in d30_nodes if n in d30_gt_ring1_nodes]
+        if d50_min_dist is not None and (d50_min_global is None or d50_min_dist < d50_min_global):
+            d50_min_global = d50_min_dist
+        if d30_min_dist is not None and (d30_min_global is None or d30_min_dist < d30_min_global):
+            d30_min_global = d30_min_dist
+        hotspots.append({
+            "component_id": int(cid),
+            "node_count": int(len(comp)),
+            "d50_node_count": int(len(d50_nodes)),
+            "max_d": float(max(node_d.get(n, 0.0) for n in comp)),
+            "tip_xy_mm": [float(tx), float(ty)],
+            "centroid_xy_mm": [float(sum(xs) / len(xs)), float(sum(ys) / len(ys))],
+            "d50_min_dist_to_gt_half_mm": (float(d50_min_dist) if d50_min_dist is not None else None),
+            "d50_closest_xy_mm": d50_closest_xy,
+            "d30_min_dist_to_gt_half_mm": (float(d30_min_dist) if d30_min_dist is not None else None),
+            "d30_closest_xy_mm": d30_closest_xy,
+            "d30_reaches_gt_half_boundary": bool(d30_min_dist is not None and d30_min_dist <= 1e-12),
+            "d50_in_coarse_gt_half_nodes": int(len(h_d50_out)),
+            "d50_in_coarse_gt_half_xy_mm": [[float(nodes_xy[n][0]), float(nodes_xy[n][1])] for n in sorted(h_d50_out)[:64]],
+            "d30_in_coarse_gt_ring1_nodes": int(len(h_d30_out)),
+            "d30_in_coarse_gt_ring1_xy_mm": [[float(nodes_xy[n][0]), float(nodes_xy[n][1])] for n in sorted(h_d30_out)[:64]],
+        })
+
+    if expected_tip_advance_mm is not None:
+        exp_adv = max(0.0, float(expected_tip_advance_mm))
+    else:
+        exp_adv = 0.0
+        if (best_tip_xy is not None and prev_tip_xy is not None
+                and len(prev_tip_xy) >= 2 and prev_check_time is not None and cur_time is not None):
+            dt = max(1e-6, float(cur_time) - float(prev_check_time))
+            step_dist = math.hypot(best_tip_xy[0] - float(prev_tip_xy[0]),
+                                   best_tip_xy[1] - float(prev_tip_xy[1]))
+            exp_adv = (step_dist / dt) * max(1.0, float(check_interval_sec))
+
+    d50_out_ids = sorted(int(n) for n in d50_gt_half_nodes if int(n) in nodes_xy)
+    d50_out_xy = [[float(nodes_xy[n][0]), float(nodes_xy[n][1])] for n in d50_out_ids[:256]]
+    d30_out_ids = sorted(int(n) for n in d30_gt_ring1_nodes if int(n) in nodes_xy)
+    d30_out_xy = [[float(nodes_xy[n][0]), float(nodes_xy[n][1])] for n in d30_out_ids[:256]]
+    viol_ids = sorted(set(d50_out_ids) | set(d30_out_ids))
+    viol_xy = [[float(nodes_xy[n][0]), float(nodes_xy[n][1])] for n in viol_ids[:256]]
+    viol_max_d = max(max_d_d50_gt_half if d50_out_ids else 0.0,
+                     max_d_d30_gt_ring1 if d30_out_ids else 0.0)
+
+    return {
+        "v1_1_mode": True,
+        "step": str(step),
+        "increment": int(increment),
+        "frame_value": float(frame_value),
+        "u2_mm": (float(u2_mm) if u2_mm is not None else None),
+        "rf2_kN": (float(rf2_kN) if rf2_kN is not None else None),
+        "damage_threshold": early_thr,
+        "mature_threshold": mature_thr,
+        "fine_h_over_l0": float(fine_h_over_l0),
+        "ring1_h_over_l0": float(ring1_h_over_l0),
+        "damaged_elems": int(n_damaged_early),
+        "max_d": float(max_d_all),
+        "n_coarse_elems": int(n_coarse_gt_half),
+        "n_boundary_edges": int(len(boundary_edges)),
+        "hotspot_count": int(len(hotspots)),
+        "hotspots": hotspots,
+        "tip_xy_mm": best_tip_xy,
+        "d50_min_dist_to_gt_half_mm": (float(d50_min_global) if d50_min_global is not None else None),
+        "d30_min_dist_to_gt_half_mm": (float(d30_min_global) if d30_min_global is not None else None),
+        "d30_reaches_gt_half_boundary": bool(d30_min_global is not None and d30_min_global <= 1e-12),
+        "d50_in_coarse_gt_half_count": int(len(d50_gt_half_elems)),
+        "d50_in_coarse_gt_half_max_d": float(max_d_d50_gt_half if d50_gt_half_elems else 0.0),
+        "d50_in_coarse_gt_half_node_ids": d50_out_ids[:256],
+        "d50_in_coarse_gt_half_xy_mm": d50_out_xy,
+        "d30_in_coarse_gt_ring1_count": int(len(d30_gt_ring1_elems)),
+        "d30_in_coarse_gt_ring1_max_d": float(max_d_d30_gt_ring1 if d30_gt_ring1_elems else 0.0),
+        "d30_in_coarse_gt_ring1_node_ids": d30_out_ids[:256],
+        "d30_in_coarse_gt_ring1_xy_mm": d30_out_xy,
+        "damage_outside_refined_new_nodes": int(len(viol_ids)),
+        "damage_outside_refined_new_max_d": float(viol_max_d if viol_ids else 0.0),
+        "damage_outside_refined_new_node_ids": viol_ids[:256],
+        "damage_outside_refined_new_node_xy_mm": viol_xy,
+        "coarse_h_incident_elems": int(len(d50_gt_half_elems) + len(d30_gt_ring1_elems)),
+        "coarse_h_incident_node_xy_mm": viol_xy,
+        "tip_ahead_4l0_coarse_elems": 0,
+        "expected_tip_advance_before_next_check_mm": float(exp_adv),
+        "probe_wall_sec": float(probe_wall_sec),
+        "producer": "automatic_odb_live_metrics_v1_1",
+    }
+
+
+def _extract_odb_frame(odb_path, l0, threshold, v1_1_mode=False,
+                       fine_h_over_l0=0.5, ring1_h_over_l0=1.0,
+                       mature_threshold=0.50, prev_tip_xy=None,
+                       check_interval_sec=15.0, prev_check_time=None,
+                       cur_time=None):
     import odbAccess
+    t_p0 = time.time()
     odb = odbAccess.openOdb(path=odb_path, readOnly=True)
     try:
         asm = odb.rootAssembly
@@ -163,9 +456,49 @@ def _extract_odb_frame(odb_path, l0, threshold):
             if val > ed.get(eid, -1e9):
                 ed[eid] = val
         inc = int(last_fr.incrementNumber)
-        obs = compute_live_observation(nodes_xy, elements, ed, l0, threshold, inc)
-        obs["step"] = last_step
-        return obs
+        if not v1_1_mode:
+            obs = compute_live_observation(nodes_xy, elements, ed, l0, threshold, inc)
+            obs["step"] = last_step
+            obs["probe_wall_sec"] = float(time.time() - t_p0)
+            return obs
+        u2_val = None
+        rf2_val = None
+        try:
+            n_rp = _lookup_repository_item(asm.nodeSets, "N_RP")
+            if n_rp is None:
+                n_rp = _lookup_repository_item(inst.nodeSets, "N_RP")
+            if n_rp is not None:
+                u_fo = _lookup_repository_item(last_fr.fieldOutputs, "U")
+                rf_fo = _lookup_repository_item(last_fr.fieldOutputs, "RF")
+                if u_fo is not None:
+                    u_vals = u_fo.getSubset(region=n_rp).values
+                    if u_vals:
+                        u2_val = float(u_vals[0].data[1])
+                if rf_fo is not None:
+                    rf_vals = rf_fo.getSubset(region=n_rp).values
+                    if rf_vals:
+                        rf2_val = float(rf_vals[0].data[1])
+        except Exception:
+            pass
+        fval = float(getattr(last_fr, "frameValue", 0.0))
+        probe_sec = float(time.time() - t_p0)
+        return compute_live_observation_v1_1(
+            nodes_xy, elements, ed, l0,
+            fine_h_over_l0=fine_h_over_l0,
+            ring1_h_over_l0=ring1_h_over_l0,
+            early_threshold=threshold,
+            mature_threshold=mature_threshold,
+            increment=inc,
+            step=last_step,
+            frame_value=fval,
+            u2_mm=u2_val,
+            rf2_kN=rf2_val,
+            prev_tip_xy=prev_tip_xy,
+            check_interval_sec=check_interval_sec,
+            prev_check_time=prev_check_time,
+            cur_time=cur_time,
+            probe_wall_sec=probe_sec,
+        )
     finally:
         try:
             odb.close()
@@ -182,31 +515,65 @@ def main():
     ap.add_argument("--interval", type=float, default=15.0)
     ap.add_argument("--max-seconds", type=float, default=14400.0)
     ap.add_argument("--stop-file", default="")
+    ap.add_argument("--v1-1-mode", action="store_true", default=False)
+    ap.add_argument("--fine-h-over-l0", type=float, default=0.5)
+    ap.add_argument("--ring1-h-over-l0", type=float, default=1.0)
+    ap.add_argument("--mature-threshold", type=float, default=0.50)
     a = ap.parse_args()
     out = a.out
     stop = a.stop_file if a.stop_file else None
     t0 = time.time()
     observations = []
-    last_inc = None
-    _atomic_write(out, {"schema": "V4_LIVE_METRICS_FEED_V1",
+    last_key = None
+    prev_tip = None
+    prev_check_t = None
+    total_probe_sec = 0.0
+    probe_count = 0
+    schema = "V1_1_STOP_AND_ACCEPT_LIVE_FEED_V1" if a.v1_1_mode else "V4_LIVE_METRICS_FEED_V1"
+    producer_name = "automatic_odb_live_metrics_v1_1" if a.v1_1_mode else "automatic_odb_live_metrics_v4"
+    _atomic_write(out, {"schema": schema,
                         "observations": observations,
-                        "producer": "automatic_odb_live_metrics_v4"})
+                        "monitoring_overhead_sec": 0.0,
+                        "probe_count": 0,
+                        "producer": producer_name})
     while time.time() - t0 < a.max_seconds:
         if stop and os.path.exists(stop):
             break
         try:
             if os.path.exists(a.odb) and os.path.getsize(a.odb) > 0:
-                o = _extract_odb_frame(a.odb, a.l0, a.damage_threshold)
-                if o and o.get("increment") != last_inc:
-                    last_inc = o.get("increment")
-                    observations.append(o)
-                    _atomic_write(out, {"schema": "V4_LIVE_METRICS_FEED_V1",
-                                        "observations": observations,
-                                        "producer": "automatic_odb_live_metrics_v4"})
+                now_t = time.time()
+                o = _extract_odb_frame(
+                    a.odb, a.l0, a.damage_threshold,
+                    v1_1_mode=bool(a.v1_1_mode),
+                    fine_h_over_l0=float(a.fine_h_over_l0),
+                    ring1_h_over_l0=float(a.ring1_h_over_l0),
+                    mature_threshold=float(a.mature_threshold),
+                    prev_tip_xy=prev_tip,
+                    check_interval_sec=float(a.interval),
+                    prev_check_time=prev_check_t,
+                    cur_time=now_t,
+                )
+                probe_count += 1
+                if o:
+                    total_probe_sec += float(o.get("probe_wall_sec") or 0.0)
+                    key = (o.get("step"), o.get("increment")) if a.v1_1_mode else o.get("increment")
+                    if key != last_key:
+                        last_key = key
+                        if o.get("tip_xy_mm") is not None:
+                            prev_tip = list(o.get("tip_xy_mm"))
+                        prev_check_t = now_t
+                        observations.append(o)
+                        _atomic_write(out, {"schema": schema,
+                                            "observations": observations,
+                                            "monitoring_overhead_sec": round(total_probe_sec, 6),
+                                            "probe_count": int(probe_count),
+                                            "producer": producer_name})
         except Exception as exc:
-            _atomic_write(out, {"schema": "V4_LIVE_METRICS_FEED_V1",
+            _atomic_write(out, {"schema": schema,
                                 "observations": observations,
-                                "producer": "automatic_odb_live_metrics_v4",
+                                "monitoring_overhead_sec": round(total_probe_sec, 6),
+                                "probe_count": int(probe_count),
+                                "producer": producer_name,
                                 "last_probe_error": "%s:%s" % (type(exc).__name__, exc)})
         time.sleep(max(1.0, float(a.interval)))
 

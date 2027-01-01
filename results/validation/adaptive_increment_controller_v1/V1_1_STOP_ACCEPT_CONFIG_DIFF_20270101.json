@@ -1,0 +1,173 @@
+{
+  "schema": "V1_1_STOP_ACCEPT_CONFIG_DIFF_V1",
+  "date": "2027-01-01",
+  "reduced_frozen_template_sha256": "DC5F8DFD13190010663A032B2489BDD77C08229753E653D41D649004942AC1C1",
+  "diffs_vs_reduced_v1": {
+    "case2": [
+      {
+        "path": "coarse_donor.job_base",
+        "first": "AUTOC2_V1_1_STOP_ACCEPT_STEP0",
+        "second": "AUTOC2_REDUCED_FRESH_FINAL_V2D030_STEP0"
+      },
+      {
+        "path": "coverage_guard.graded_safety",
+        "first": {
+          "enabled": true,
+          "fine_h_over_l0": 0.5,
+          "ring1_h_over_l0": 1.0,
+          "early_threshold": 0.3,
+          "mature_threshold": 0.5,
+          "notes": "REDUCED V1.1 graded safety: reject ONLY d>=0.50 in coarse h>l0/2 OR d>=0.30 in h>l0; d in [0.30,0.50) inside ring1 (0.5*l0<h<=l0) permitted. Healing=0, force gate, documented snap, rollback max 3 unchanged."
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.adaptive_advance.reason",
+        "first": "Superseded by REDUCED V1.1 stop_and_accept fine stepping & nominal cap per HND-106.",
+        "second": "Disabled in reduced C3/C1/C4 frozen template; matched for reduced final Case2 per HND-104."
+      },
+      {
+        "path": "cycle.refinement.reduced_refinement.directional.ahead_l0_mult",
+        "first": 6.0,
+        "second": 4.0
+      },
+      {
+        "path": "cycle.step2_ramp",
+        "first": "linear_hold",
+        "second": "cosine"
+      },
+      {
+        "path": "cycle.stop_and_accept",
+        "first": {
+          "enabled": true,
+          "feed_filename": "v1_1_stop_and_accept_live_metrics.json",
+          "producer_enabled": true,
+          "producer_interval_sec": 15.0,
+          "poll_interval_sec": 15.0,
+          "d50_trigger_l0_mult": 1.5,
+          "extra_margin_l0_mult": 0.5,
+          "early_threshold": 0.3,
+          "mature_threshold": 0.5,
+          "pre_patch_from_stop_front": true,
+          "pre_patch_shift_l0_mult": 1.5,
+          "fine_stepping": {
+            "factor": 0.5,
+            "hole_proximity_l0_mult": 6.0,
+            "near_peak_rf2_fraction": 0.9,
+            "second_rf_rise_drop_fraction": 0.02
+          },
+          "notes": "REDUCED V1.1 stop-and-accept (HND-106): clean equilibrium stop-frame accept when d>=0.50 front within max(1.5*l0, expected+0.5*l0) of h>l0/2 boundary OR d>=0.30 front reaches boundary (every hotspot incl. hole re-nucleation). Linear hold, nominal advance cap, fine stepping 0.5x near initiation/peak/new hotspot/6*l0 hole-boundary/2nd RF rise, exact shifted pre-patch."
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "framework_version",
+        "first": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE_REDUCED_V1_1_STOP_ACCEPT",
+        "second": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE_REDUCED"
+      },
+      {
+        "path": "solver.notes",
+        "first": "REDUCED V1.1 STOP-AND-ACCEPT single rank serial in 64GB/168h longq (HND-106); ahead6/lat2/beh1 h<=l0/2, ring1 h<=l0, ring2 h<=2*l0, narrow wake, thin annuli, separate hotspots, wake coarsening OFF, linear_hold, graded safety + rejection/rollback kept.",
+        "second": "Reduced-frozen final fresh-start Step-0 validation single rank serial in 64GB/168h longq; initial coarse deck models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/PK_C2_C00_EXP5R2_DONOR_V4.inp; framework generates R=6*l0 disc + thin annulus r+0.5*l0 h<=l0/2; no hand-built donor; no V4.2/V1.1 features."
+      },
+      {
+        "path": "status",
+        "first": "CONFIGURED_V1_1_STOP_ACCEPT_R1",
+        "second": "CONFIGURED_V2_D030_REDUCED_FRESH_FINAL_R1"
+      },
+      {
+        "path": "title",
+        "first": "Case 2 REDUCED V1.1 STOP-AND-ACCEPT R1 (ahead6/lat2/beh1, linear_hold, graded safety)",
+        "second": "CASE2 REDUCED-FROZEN FINAL FRESH-START Step-0 validation R1 (R=6*l0 notch disc + thin hole annulus r+0.5*l0)"
+      },
+      {
+        "path": "variant",
+        "first": "CASE2_REDUCED_V1_1_STOP_ACCEPT_R1",
+        "second": "CASE2_V2_D030_REDUCED_FRESH_FINAL_R1"
+      }
+    ],
+    "case1": [
+      {
+        "path": "coarse_donor.job_base",
+        "first": "AUTOC1_V1_1_STOP_ACCEPT_STEP0",
+        "second": "AUTOC1_REDUCED_FRESH_V2D030_STEP0"
+      },
+      {
+        "path": "coverage_guard.graded_safety",
+        "first": {
+          "enabled": true,
+          "fine_h_over_l0": 0.5,
+          "ring1_h_over_l0": 1.0,
+          "early_threshold": 0.3,
+          "mature_threshold": 0.5,
+          "notes": "REDUCED V1.1 graded safety: reject ONLY d>=0.50 in coarse h>l0/2 OR d>=0.30 in h>l0; d in [0.30,0.50) inside ring1 (0.5*l0<h<=l0) permitted. Healing=0, force gate, documented snap, rollback max 3 unchanged."
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "cycle.adaptive_advance.reason",
+        "first": "Superseded by REDUCED V1.1 stop_and_accept fine stepping & nominal cap per HND-106.",
+        "second": "Disabled in reduced C3 frozen config; matched for reduced C1/C4 per owner directive; no adaptive advance active."
+      },
+      {
+        "path": "cycle.refinement.reduced_refinement.directional.ahead_l0_mult",
+        "first": 6.0,
+        "second": 4.0
+      },
+      {
+        "path": "cycle.step2_ramp",
+        "first": "linear_hold",
+        "second": "cosine"
+      },
+      {
+        "path": "cycle.stop_and_accept",
+        "first": {
+          "enabled": true,
+          "feed_filename": "v1_1_stop_and_accept_live_metrics.json",
+          "producer_enabled": true,
+          "producer_interval_sec": 15.0,
+          "poll_interval_sec": 15.0,
+          "d50_trigger_l0_mult": 1.5,
+          "extra_margin_l0_mult": 0.5,
+          "early_threshold": 0.3,
+          "mature_threshold": 0.5,
+          "pre_patch_from_stop_front": true,
+          "pre_patch_shift_l0_mult": 1.5,
+          "fine_stepping": {
+            "factor": 0.5,
+            "hole_proximity_l0_mult": 6.0,
+            "near_peak_rf2_fraction": 0.9,
+            "second_rf_rise_drop_fraction": 0.02
+          },
+          "notes": "REDUCED V1.1 stop-and-accept (HND-106): clean equilibrium stop-frame accept when d>=0.50 front within max(1.5*l0, expected+0.5*l0) of h>l0/2 boundary OR d>=0.30 front reaches boundary (every hotspot incl. hole re-nucleation). Linear hold, nominal advance cap, fine stepping 0.5x near initiation/peak/new hotspot/6*l0 hole-boundary/2nd RF rise, exact shifted pre-patch."
+        },
+        "absent_in": "second"
+      },
+      {
+        "path": "framework_version",
+        "first": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE_REDUCED_V1_1_STOP_ACCEPT",
+        "second": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE_REDUCED"
+      },
+      {
+        "path": "solver.notes",
+        "first": "REDUCED V1.1 STOP-AND-ACCEPT single rank serial in 64GB/168h longq (HND-106); ahead6/lat2/beh1 h<=l0/2, ring1 h<=l0, ring2 h<=2*l0, narrow wake, thin annuli, separate hotspots, wake coarsening OFF, linear_hold, graded safety + rejection/rollback kept.",
+        "second": "Reduced-frozen fresh-start Step-0 validation single rank serial in 64GB/168h longq; initial coarse deck models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/PK_C1_C00_EXP5R2_DONOR_V7.inp; framework generates R=6*l0 notch disc only (no holes) h<=l0/2; no hand-built donor."
+      },
+      {
+        "path": "status",
+        "first": "CONFIGURED_V1_1_STOP_ACCEPT_R1",
+        "second": "CONFIGURED_V2_D030_REDUCED_FRESH_START_R1"
+      },
+      {
+        "path": "title",
+        "first": "Case 1 REDUCED V1.1 STOP-AND-ACCEPT R1 (ahead6/lat2/beh1, linear_hold, graded safety)",
+        "second": "CASE1 REDUCED-FROZEN FRESH-START Step-0 validation R1 (R=6*l0 notch disc only (no holes))"
+      },
+      {
+        "path": "variant",
+        "first": "CASE1_REDUCED_V1_1_STOP_ACCEPT_R1",
+        "second": "CASE1_V2_D030_REDUCED_FRESH_R1"
+      }
+    ]
+  }
+}

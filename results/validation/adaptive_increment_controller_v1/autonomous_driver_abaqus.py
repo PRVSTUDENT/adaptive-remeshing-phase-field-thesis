@@ -643,6 +643,44 @@ def find_odb_frame(odb: Dict[str, Any], step_1based: int, inc: int) -> Dict[str,
     raise ValueError(f"ODB frame not found for step={step_1based} inc={inc}")
 
 
+def select_latest_mutually_complete_frame(
+    dat_incs: Dict[Tuple[int, int], Dict[str, Any]],
+    odb: Dict[str, Any],
+    *,
+    min_step: int = 2,
+    expected_min_phys: int = 1,
+) -> Optional[Tuple[int, int, Dict[str, Any]]]:
+    """Return highest (step_1based, inc, odb_frame) mutually complete in ODB & DAT.
+
+    Handles clean stop-and-accept mid-run termination where trailing .dat lines
+    may be truncated or the latest .odb frame may not have finished flushing to .dat.
+    Requires valid SDV1 & SDV2 in the ODB frame and non-empty RP u2/rf2 + phys in DAT.
+    """
+    best: Optional[Tuple[int, int, Dict[str, Any]]] = None
+    for si, st in enumerate(odb.get("steps", []), start=1):
+        if si < int(min_step):
+            continue
+        for fr in st.get("frames", []):
+            inc = int(fr.get("increment", -1))
+            if inc <= 0:
+                continue
+            sdvs = fr.get("sdvs") or {}
+            if not sdvs.get("SDV1") or not sdvs.get("SDV2"):
+                continue
+            rec = dat_incs.get((si, inc))
+            if not isinstance(rec, dict):
+                continue
+            rp = rec.get("rp") or {}
+            if rp.get("u2") is None or rp.get("rf2") is None:
+                continue
+            phys = rec.get("phys") or {}
+            if len(phys) < int(expected_min_phys):
+                continue
+            if best is None or (si, inc) > (best[0], best[1]):
+                best = (int(si), int(inc), fr)
+    return best
+
+
 def select_causal_cutoff(dat_incs: Dict[Tuple[int, int], Dict[str, Any]], odb: Dict[str, Any],
                          cfg: Dict[str, Any]) -> Dict[str, Any]:
     """Pick a strictly causal donor cutoff frame from the chronological coarse run."""
@@ -1711,6 +1749,68 @@ def _point_to_polygon_distance(px: float, py: float, pts: Sequence[Tuple[float, 
     return 0.0 if inside else best
 
 
+def compute_graded_safety_metrics(mesh: aic.MeshModel, d_node: Dict[int, float],
+                                  elem_h: Dict[int, float], l0: float,
+                                  *,
+                                  fine_h_over_l0: float = 0.5,
+                                  ring1_h_over_l0: float = 1.0,
+                                  early_threshold: float = 0.30,
+                                  mature_threshold: float = 0.50) -> Dict[str, Any]:
+    """REDUCED V1.1 graded safety mesh metrics on a solved equilibrium state.
+
+    Checks element-level nodal max damage against element characteristic size h:
+      - d >= mature_threshold (0.50) inside coarse h > fine_h_over_l0 * l0
+      - d >= early_threshold  (0.30) inside coarse h > ring1_h_over_l0 * l0
+    Damage in [0.30, 0.50) inside ring1 (0.5*l0 < h <= l0) is explicitly allowed.
+    """
+    fine_lim = float(fine_h_over_l0) * float(l0)
+    ring1_lim = float(ring1_h_over_l0) * float(l0)
+    d50_elems: List[int] = []
+    d50_nodes: Set[int] = set()
+    d50_max_d = 0.0
+    d30_elems: List[int] = []
+    d30_nodes: Set[int] = set()
+    d30_max_d = 0.0
+    for eid, conn in list(mesh.quads.items()) + list(mesh.tris.items()):
+        hval = float(elem_h.get(eid, 0.0))
+        d_el_max = max((float(d_node.get(int(n), 0.0)) for n in conn), default=0.0)
+        if d_el_max >= float(mature_threshold) - 1e-12 and hval > fine_lim + 1e-12:
+            d50_elems.append(int(eid))
+            d50_max_d = max(d50_max_d, d_el_max)
+            for n in conn:
+                if float(d_node.get(int(n), 0.0)) >= float(mature_threshold) - 1e-12:
+                    d50_nodes.add(int(n))
+        if d_el_max >= float(early_threshold) - 1e-12 and hval > ring1_lim + 1e-12:
+            d30_elems.append(int(eid))
+            d30_max_d = max(d30_max_d, d_el_max)
+            for n in conn:
+                if float(d_node.get(int(n), 0.0)) >= float(early_threshold) - 1e-12:
+                    d30_nodes.add(int(n))
+    d50_ids = sorted(n for n in d50_nodes if n in mesh.nodes)
+    d30_ids = sorted(n for n in d30_nodes if n in mesh.nodes)
+    return {
+        "graded_safety_enabled": True,
+        "graded_fine_h_over_l0": float(fine_h_over_l0),
+        "graded_ring1_h_over_l0": float(ring1_h_over_l0),
+        "graded_early_threshold": float(early_threshold),
+        "graded_mature_threshold": float(mature_threshold),
+        "d50_in_coarse_gt_half_count": int(len(d50_elems)),
+        "d50_in_coarse_gt_half_eids": sorted(d50_elems)[:64],
+        "d50_in_coarse_gt_half_max_d": float(d50_max_d if d50_elems else 0.0),
+        "d50_in_coarse_gt_half_node_ids": d50_ids[:256],
+        "d50_in_coarse_gt_half_xy_mm": [
+            [float(mesh.nodes[n][0]), float(mesh.nodes[n][1])] for n in d50_ids[:256]
+        ],
+        "d30_in_coarse_gt_ring1_count": int(len(d30_elems)),
+        "d30_in_coarse_gt_ring1_eids": sorted(d30_elems)[:64],
+        "d30_in_coarse_gt_ring1_max_d": float(d30_max_d if d30_elems else 0.0),
+        "d30_in_coarse_gt_ring1_node_ids": d30_ids[:256],
+        "d30_in_coarse_gt_ring1_xy_mm": [
+            [float(mesh.nodes[n][0]), float(mesh.nodes[n][1])] for n in d30_ids[:256]
+        ],
+    }
+
+
 def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float],
                                     baseline_d_lb: Optional[Dict[int, float]],
                                     cfg: Dict[str, Any],
@@ -1909,7 +2009,7 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
                         ahead_hole_exempt.append((float(hval), int(eid), float(cx), float(cy)))
     ahead_coarse.sort(reverse=True)
     ahead_hole_exempt.sort(reverse=True)
-    return {
+    out_cov = {
         "enabled": True,
         "damage_threshold": dmg_thr,
         "refined_h_limit_mm": float(h_limit),
@@ -1975,6 +2075,24 @@ def compute_coverage_guard_metrics(mesh: aic.MeshModel, d_node: Dict[int, float]
         "tip_nearest_coarse_elem_centroid_xy_mm": tip_nearest_coarse_centroid_xy,
         "tip_nearest_coarse_elem_bbox_mm": tip_nearest_coarse_bbox,
     }
+    gs = guard.get("graded_safety") or {}
+    if bool(gs.get("enabled", False)):
+        g_metrics = compute_graded_safety_metrics(
+            mesh, d_node, elem_h, l0,
+            fine_h_over_l0=float(gs.get("fine_h_over_l0", 0.5)),
+            ring1_h_over_l0=float(gs.get("ring1_h_over_l0", 1.0)),
+            early_threshold=float(gs.get("early_threshold", 0.30)),
+            mature_threshold=float(gs.get("mature_threshold", 0.50)),
+        )
+        out_cov.update(g_metrics)
+        viol_ids = sorted(set(g_metrics["d50_in_coarse_gt_half_node_ids"])
+                          | set(g_metrics["d30_in_coarse_gt_ring1_node_ids"]))
+        viol_xy = [[float(mesh.nodes[n][0]), float(mesh.nodes[n][1])] for n in viol_ids if n in mesh.nodes]
+        out_cov["damage_outside_refined_new_nodes"] = len(viol_ids)
+        out_cov["damage_outside_refined_new_node_ids"] = viol_ids[:256]
+        out_cov["damage_outside_refined_new_node_xy_mm"] = viol_xy[:256]
+        out_cov["coarse_h_incident_node_xy_mm"] = viol_xy[:256]
+    return out_cov
 
 
 def bc_collar_nodes(mesh: aic.MeshModel, cfg: Dict[str, Any]) -> List[int]:
@@ -2988,7 +3106,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
 
 # ---- Measurement (same definitions as measure_c1/c4 and compute_c2_r125) ----------
 def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
-                    donor_state: Dict[str, Any]) -> Dict[str, Any]:
+                    donor_state: Dict[str, Any], *, stop_frame_mode: bool = False) -> Dict[str, Any]:
     adir = Path(inp_path).parent
     mesh_raw = _parse_mesh_for_cfg(inp_path, cfg)
     nodes = mesh_raw["nodes"]; quads = mesh_raw["quads"]; tris = mesh_raw["tris"]
@@ -3032,7 +3150,16 @@ def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
         return {"missing_outputs": True, "failure_reason": "NO_STEP1_ACCEPTED_FRAME"}
     s1_1 = _eval_frame(1, int(f1_first["increment"]), f1_first)
     s1_end = _eval_frame(1, int(frames1[-1]["increment"]), frames1[-1])
-    s2_end = _eval_frame(2, int(frames2[-1]["increment"]), frames2[-1])
+    stop_step = len(steps)
+    stop_inc = int(frames2[-1]["increment"])
+    if stop_frame_mode:
+        sel = select_latest_mutually_complete_frame(dat_incs, odb, min_step=2)
+        if sel is None:
+            return {"missing_outputs": True, "failure_reason": "NO_COMPLETE_STEP2_STOP_FRAME"}
+        stop_step, stop_inc, _stop_fr = sel
+        s2_end = _eval_frame(stop_step, stop_inc, _stop_fr)
+    else:
+        s2_end = _eval_frame(2, int(frames2[-1]["increment"]), frames2[-1])
 
     prev_d = prev_h = None
     min_dd = min_dh = 0.0
@@ -3048,6 +3175,8 @@ def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
         for fr in st.get("frames", []):
             inc_i = int(fr.get("increment", 0))
             if inc_i == 0:
+                continue
+            if stop_frame_mode and (step_i, inc_i) > (stop_step, stop_inc):
                 continue
             n_frames += 1
             cur_d = {(int(r[0]), int(r[1])): float(r[2]) for r in fr["sdvs"]["SDV1"]}
@@ -3216,7 +3345,7 @@ def measure_attempt(adir: Path, job: str, inp_path: Path, cfg: Dict[str, Any],
         "holes_untouched": holes_untouched,
         "holes_status_source": holes_source,
         "hole_checks": hole_checks,
-        "terminal_step": len(steps),
+        "terminal_step": int(stop_step),
         "terminal_inc": int(s2_end["inc"]),
         "step1_hold_end_rf2_kN": s1_end["rf2_kN"],
     }
@@ -3264,6 +3393,24 @@ class AbaqusBackend:
         ev = core.evaluate_early_abort_monitor(cfg, obs or [])
         return ev if ev.get("abort") else None
 
+    def _stop_and_accept_feed_check(self, adir: Path, cfg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        if not core._stop_and_accept_enabled(cfg):
+            return None
+        sa_cfg = core._stop_and_accept_cfg(cfg)
+        feed = Path(adir) / str(sa_cfg.get("feed_filename", "v1_1_stop_and_accept_live_metrics.json"))
+        if not feed.is_file():
+            return None
+        try:
+            data = json.loads(feed.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+        obs = data.get("observations") if isinstance(data, dict) else data
+        ev = core.evaluate_stop_and_accept_monitor(cfg, obs or [])
+        if isinstance(data, dict):
+            ev["monitoring_overhead_sec"] = float(data.get("monitoring_overhead_sec") or 0.0)
+            ev["probe_count"] = int(data.get("probe_count") or 0)
+        return ev if ev.get("stop_and_accept") else None
+
     def _default_run_abaqus(self, adir: Path, job: str, deck_name: str, uel_name: str,
                             cfg: Dict[str, Any], timeout: float) -> Dict[str, Any]:
         exe = str(cfg["solver"].get("abaqus_executable", "abaqus"))
@@ -3277,17 +3424,25 @@ class AbaqusBackend:
         t0 = time.monotonic()
         timed_out = False
         early_aborted = None
+        stop_and_accept_ev = None
         rc: Optional[int] = None
         pc = core._predictive_cfg(cfg); v3 = core._predictive_v3_cfg(cfg)
         ea_cfg = pc.get("early_abort") or v3.get("early_abort") or {}
         ea_active = bool((core._predictive_v3_enabled(cfg) or core._predictive_v4_enabled(cfg))
                          and ea_cfg.get("enabled", False))
-        poll_sec = max(1.0, float(ea_cfg.get("poll_interval_sec", 30.0)))
+        sa_cfg = core._stop_and_accept_cfg(cfg)
+        sa_active = bool(core._stop_and_accept_enabled(cfg))
+        poll_sec = max(1.0, float(
+            sa_cfg.get("poll_interval_sec", 15.0) if sa_active else ea_cfg.get("poll_interval_sec", 30.0)
+        ))
         deadline = (t0 + float(timeout)) if (timeout and float(timeout) > 0) else None
         producer = None
         producer_started = False
-        stop_file = adir / f"{job}_early_abort_producer.stop"
-        feed_file = adir / str(ea_cfg.get("feed_filename", "early_abort_live_metrics.json"))
+        stop_file = adir / f"{job}_live_producer.stop"
+        feed_file = adir / str(
+            sa_cfg.get("feed_filename", "v1_1_stop_and_accept_live_metrics.json")
+            if sa_active else ea_cfg.get("feed_filename", "early_abort_live_metrics.json")
+        )
         with log_path.open("w", encoding="utf-8", errors="replace") as lf:
             try:
                 if os.name == "posix":
@@ -3295,25 +3450,39 @@ class AbaqusBackend:
                                             start_new_session=True)
                 else:
                     proc = subprocess.Popen(cmd, cwd=str(adir), stdout=lf, stderr=subprocess.STDOUT)
-                if ea_active and bool(ea_cfg.get("producer_enabled", False)):
+                want_producer = bool(
+                    (sa_active and sa_cfg.get("producer_enabled", True))
+                    or (ea_active and ea_cfg.get("producer_enabled", False))
+                )
+                if want_producer:
                     pscript = Path(__file__).with_name("live_odb_metrics_producer.py")
                     if pscript.is_file():
                         try:
                             if stop_file.exists():
                                 stop_file.unlink()
-                            plog = (adir / f"{job}_early_abort_producer.log").open("w", encoding="utf-8", errors="replace")
-                            producer = subprocess.Popen([
+                            plog_name = f"{job}_v1_1_live_producer.log" if sa_active else f"{job}_early_abort_producer.log"
+                            plog = (adir / plog_name).open("w", encoding="utf-8", errors="replace")
+                            pcmd = [
                                 exe, "python", str(pscript),
                                 "--odb", str(adir / f"{job}.odb"), "--out", str(feed_file),
                                 "--l0", str(float(cfg["l0_mm"])),
-                                "--damage-threshold", str(float(ea_cfg.get("damage_threshold", 0.30))),
-                                "--interval", str(float(ea_cfg.get("producer_interval_sec", 15.0))),
+                                "--damage-threshold", str(float(sa_cfg.get("early_threshold", 0.30) if sa_active else ea_cfg.get("damage_threshold", 0.30))),
+                                "--interval", str(float(sa_cfg.get("producer_interval_sec", 15.0) if sa_active else ea_cfg.get("producer_interval_sec", 15.0))),
                                 "--max-seconds", str(max(60.0, float(timeout or 14400.0) + 30.0)),
                                 "--stop-file", str(stop_file),
-                            ], cwd=str(adir), stdout=plog, stderr=subprocess.STDOUT)
+                            ]
+                            if sa_active:
+                                gs_cfg = core._graded_safety_cfg(cfg)
+                                pcmd.extend([
+                                    "--v1-1-mode",
+                                    "--fine-h-over-l0", str(float(gs_cfg.get("fine_h_over_l0", 0.5))),
+                                    "--ring1-h-over-l0", str(float(gs_cfg.get("ring1_h_over_l0", 1.0))),
+                                    "--mature-threshold", str(float(sa_cfg.get("mature_threshold", 0.50))),
+                                ])
+                            producer = subprocess.Popen(pcmd, cwd=str(adir), stdout=plog, stderr=subprocess.STDOUT)
                             producer_started = True
                         except Exception as exc:
-                            lf.write(f"EARLY_ABORT_PRODUCER_START_FAILED: {type(exc).__name__}:{exc}\n")
+                            lf.write(f"LIVE_PRODUCER_START_FAILED: {type(exc).__name__}:{exc}\n")
 
                 def _terminate_proc() -> None:
                     try:
@@ -3331,7 +3500,8 @@ class AbaqusBackend:
                     except Exception:
                         pass
 
-                if not ea_active and deadline is None:
+                monitor_active = bool(ea_active or sa_active)
+                if not monitor_active and deadline is None:
                     rc = proc.wait()
                 else:
                     while True:
@@ -3341,14 +3511,21 @@ class AbaqusBackend:
                             _terminate_proc()
                             rc = -9
                             break
-                        wait_for = poll_sec if ea_active else remaining
+                        wait_for = poll_sec if monitor_active else remaining
                         if remaining is not None and wait_for is not None:
                             wait_for = min(wait_for, max(0.05, remaining))
                         try:
                             rc = proc.wait(timeout=wait_for)
                             break
                         except subprocess.TimeoutExpired:
-                            if ea_active:
+                            if sa_active:
+                                sev = self._stop_and_accept_feed_check(adir, cfg)
+                                if sev:
+                                    stop_and_accept_ev = sev
+                                    _terminate_proc()
+                                    rc = -9
+                                    break
+                            elif ea_active:
                                 ev = self._early_abort_feed_check(adir, cfg)
                                 if ev:
                                     early_aborted = ev
@@ -3376,9 +3553,20 @@ class AbaqusBackend:
                     except Exception:
                         try: producer.kill()
                         except Exception: pass
+        mon_sec = 0.0
+        if feed_file.is_file():
+            try:
+                fdata = json.loads(feed_file.read_text(encoding="utf-8"))
+                if isinstance(fdata, dict):
+                    mon_sec = float(fdata.get("monitoring_overhead_sec") or 0.0)
+            except Exception:
+                pass
         return {"returncode": int(rc if rc is not None else -1), "wall_sec": time.monotonic() - t0,
                 "timed_out": timed_out, "cmd": cmd,
                 "early_aborted": early_aborted,
+                "stop_and_accept_triggered": bool(stop_and_accept_ev is not None),
+                "stop_and_accept_eval": stop_and_accept_ev,
+                "monitoring_overhead_sec": mon_sec,
                 "early_abort_producer_started": bool(producer_started),
                 "early_abort_feed_present": bool(feed_file.is_file())}
 
@@ -4165,7 +4353,10 @@ class AbaqusBackend:
                     "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": post_wall,
                     "attempt_dir_rel": attempt_dir_rel}
 
-        if int(solver.get("returncode", -1)) != 0 or solver.get("timed_out") or not sta_ok:
+        sa_triggered = bool(solver.get("stop_and_accept_triggered", False))
+        sa_eval = solver.get("stop_and_accept_eval") or {}
+        mon_sec = float(solver.get("monitoring_overhead_sec") or sa_eval.get("monitoring_overhead_sec") or 0.0)
+        if not sa_triggered and (int(solver.get("returncode", -1)) != 0 or solver.get("timed_out") or not sta_ok):
             reason = "TIMED_OUT" if solver.get("timed_out") else (
                 "NONZERO_EXIT" if int(solver.get("returncode", -1)) != 0 else "STA_NOT_COMPLETED")
             return _fail(reason, "SOLVER")
@@ -4174,14 +4365,65 @@ class AbaqusBackend:
         except Exception as exc:  # noqa: BLE001
             return _fail(f"ODB_EXTRACTION_FAILED:{exc}", "ODB_EXTRACTION")
         try:
-            metrics = measure_attempt(adir, job, adir / deck_name, cfg, prep["effective_donor_state"])
+            metrics = measure_attempt(
+                adir, job, adir / deck_name, cfg, prep["effective_donor_state"],
+                stop_frame_mode=sa_triggered,
+            )
         except Exception as exc:  # noqa: BLE001
             return _fail(f"MEASUREMENT_FAILED:{exc}", "MEASUREMENT")
         if metrics.get("missing_outputs"):
+            if sa_triggered and metrics.get("failure_reason") == "NO_COMPLETE_STEP2_STOP_FRAME":
+                # Immediate trigger before any Step-2 equilibrium frame completed:
+                # reject via graded safety with exact stop/front coords so rollback patches!
+                donor = prep.get("effective_donor_state") or {}
+                d_u2 = donor.get("u2_mm"); d_rf2 = donor.get("rf2_kN")
+                viol_xy = list(sa_eval.get("outside_xy_mm") or sa_eval.get("front_xy_mm") or [])
+                cov_imm = {
+                    "enabled": True, "graded_safety_enabled": True, "immediate_trigger_no_step2_frame": True,
+                    "d50_in_coarse_gt_half_count": max(1, int((sa_eval.get("observation") or {}).get("d50_in_coarse_gt_half_count") or 0)),
+                    "d50_in_coarse_gt_half_max_d": float((sa_eval.get("observation") or {}).get("d50_in_coarse_gt_half_max_d") or 0.50),
+                    "d50_in_coarse_gt_half_xy_mm": viol_xy,
+                    "damage_outside_refined_new_nodes": len(viol_xy) or 1,
+                    "damage_outside_refined_new_node_xy_mm": viol_xy,
+                }
+                post_wall = round(time.monotonic() - t_post0, 6)
+                return {
+                    "attempt_id": attempt_id, "solver_status": "SOLVED",
+                    "metrics": {
+                        "solver_status": "SOLVED", "exit_status": 0,
+                        "sta_completed_successfully": True, "label": job,
+                        "pbs_walltime": _hms_string(solver_wall), "missing_outputs": False,
+                        "elems": recv_elems if recv_elems > 0 else None,
+                        "u2_start_mm": d_u2, "u2_end_mm": d_u2,
+                        "target_u2_mm": float(prep["u2_target_mm"]),
+                        "rf2_hold_end_jump_pct": 0.0, "rf2_hold_end_kN": d_rf2, "rf2_end_kN": d_rf2,
+                        "d_healing_count": 0, "h_healing_count": 0,
+                        "holes_detected": int(cfg["geometry"].get("expected_holes", 0)),
+                        "holes_untouched": True, "coverage_guard": cov_imm,
+                        "stop_and_accept_triggered": True,
+                        "stop_and_accept_reasons": list(sa_eval.get("reasons") or []),
+                        "monitoring_overhead_sec": mon_sec,
+                        "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": post_wall,
+                        "total_increments": sta_stats.get("total_increments"),
+                        "total_iterations": sta_stats.get("total_iterations"),
+                        "total_cutbacks": sta_stats.get("total_cutbacks"),
+                    },
+                    "state": None, "solver_wall_sec": solver_wall,
+                    "stop_and_accept_triggered": True, "stop_and_accept_eval": sa_eval,
+                    "monitoring_overhead_sec": mon_sec,
+                    "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": post_wall,
+                    "attempt_dir_rel": attempt_dir_rel,
+                }
             return _fail(str(metrics.get("failure_reason", "INCOMPLETE_OUTPUT")), "MEASUREMENT")
         metrics["u2_target_mm"] = float(prep["u2_target_mm"])
         metrics["cutoff_step"] = int(prep["donor_cutoff_step"])
         metrics["cutoff_inc"] = int(prep["donor_cutoff_inc"])
+        metrics["monitoring_overhead_sec"] = mon_sec
+        if sa_triggered:
+            metrics["stop_and_accept_triggered"] = True
+            metrics["stop_and_accept_reasons"] = list(sa_eval.get("reasons") or [])
+            metrics["stop_step"] = int(metrics["terminal_step"])
+            metrics["stop_inc"] = int(metrics["terminal_inc"])
         try:
             tstep = int(metrics["terminal_step"]); tinc = int(metrics["terminal_inc"])
             new_st, new_meta = load_state_from_outputs(
@@ -4195,10 +4437,10 @@ class AbaqusBackend:
         ev_rel = attempt_dir_rel
         state = _state_summary_from_committed(
             new_st, new_meta, attempt_id=attempt_id, label=job, inp_rel=inp_rel, ev_rel=ev_rel,
-            loader={"kind": "terminal", "inp_rel": inp_rel, "ev_rel": ev_rel,
+            loader={"kind": "stop_frame" if sa_triggered else "terminal", "inp_rel": inp_rel, "ev_rel": ev_rel,
                     "step": tstep, "inc": tinc, "source_job_id": job, "attempt_id": attempt_id})
-        metrics["exit_status"] = int(solver.get("returncode", 0))
-        metrics["sta_completed_successfully"] = bool(sta_ok)
+        metrics["exit_status"] = 0 if sa_triggered else int(solver.get("returncode", 0))
+        metrics["sta_completed_successfully"] = True if sa_triggered else bool(sta_ok)
         metrics["solver_status"] = "SOLVED"
         metrics["label"] = job
         metrics["pbs_walltime"] = _hms_string(solver_wall)
@@ -4233,6 +4475,9 @@ class AbaqusBackend:
         metrics["total_cutbacks"] = sta_stats.get("total_cutbacks")
         return {"attempt_id": attempt_id, "solver_status": "SOLVED", "metrics": metrics,
                 "state": state, "solver_wall_sec": solver_wall,
+                "stop_and_accept_triggered": sa_triggered,
+                "stop_and_accept_eval": sa_eval if sa_triggered else None,
+                "monitoring_overhead_sec": mon_sec,
                 "preprocessing_wall_sec": prep_wall, "postprocess_wall_sec": post_wall,
                 "attempt_dir_rel": attempt_dir_rel}
 
