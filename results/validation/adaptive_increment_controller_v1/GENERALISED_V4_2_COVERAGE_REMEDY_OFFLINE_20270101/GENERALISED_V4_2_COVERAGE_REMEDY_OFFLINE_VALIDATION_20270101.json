@@ -1,0 +1,193 @@
+{
+  "schema": "GENERALISED_V4_2_COVERAGE_REMEDY_OFFLINE_VALIDATION_20270101_V1",
+  "date": "2027-01-01",
+  "policy": "Exact early-abort/guard outside-node coordinates propagate to local-patch centres (radius l0) when disc does not intersect hole; persisted wedge-widen remedy levels widen one budget level while narrowing graded ring widths before terminal stop; strict d>=0.30 and core h<=l0/2 unchanged; terminal only after 4 local-patch levels and all wedge remedy levels exhausted.",
+  "config_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_stepfix_cont_c4.json": "090974B608AD1CDB19BB1231A9E02D2BE14AF107E81D4569AEEA2F342D53F488",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_2_stepfix_cont_c1.json": "E3CD9E2B2BB171CB8EE519BE50DEABF6C6A8CE8E34D41B89E16022E6506126E9"
+  },
+  "producer_coordinate_output": {
+    "verified_by_producer_unit_test": true,
+    "fields": [
+      "damage_outside_refined_new_node_ids",
+      "damage_outside_refined_new_node_xy_mm",
+      "coarse_h_incident_node_xy_mm"
+    ],
+    "backend_early_abort_metrics_preserve_coordinates": true
+  },
+  "exact_1432649_c5_replay": {
+    "exact_nodes_source": "exact_1432649_c5_outside_nodes_from_ODB_inc28.json",
+    "exact_nodes": [
+      [
+        0.5936076045036316,
+        0.5479309558868408
+      ],
+      [
+        0.5951970815658569,
+        0.5558510422706604
+      ],
+      [
+        0.5985247492790222,
+        0.5509226322174072
+      ]
+    ],
+    "node_count": 3,
+    "coarse_element_h_over_l0": 0.55127335810671,
+    "d_threshold": 0.3,
+    "local_patch_spec": {
+      "centers_mm": [
+        [
+          0.5936076045036316,
+          0.5479309558868408
+        ],
+        [
+          0.5951970815658569,
+          0.5558510422706604
+        ]
+      ],
+      "radius_mm": 0.0075,
+      "covered_outside_nodes": 3,
+      "covered_ratio": "3/3",
+      "sources": {
+        "damage_outside_refined": 3
+      },
+      "skipped_hole_clearance_exempt_centers": 0
+    },
+    "mesh_budget_replay": {
+      "prepared_c5_mesh_source": "harvest_1432649_final_20270101/snapshot_c5.json",
+      "prepared_elems": 13413,
+      "elems_touched_within_patch_radius": 61,
+      "conservative_added_bound_4_per_touched": 244,
+      "conservative_total": 13657,
+      "target_max": 14000,
+      "review_max": 16000,
+      "within_target": true,
+      "headroom_after_conservative_bound": 343,
+      "note": "Conservative bound splits each touched element into at most 4; actual green refinement expected smaller; next prepare records actual count."
+    },
+    "wedge_widen_one_level_alone_coverage": {
+      "budget_narrowing_level": 4,
+      "ring2_half_angle_deg": 75.0,
+      "covered_nodes": 0,
+      "covered_ratio": "0/3",
+      "honest_finding": "Nodes lie behind the hole center along incoming tip ligament; widening the far-side directional wedge alone does not cover them. Exact-coordinate local patch is therefore mandatory; wedge-widen levels remain recorded fallback for ahead-of-hole angular misses."
+    },
+    "terminal_rule": "local_patch max4 + wedge widen remedy levels 3; neither local-patch-unavailable nor terminal stop before all enabled remedy levels exhausted when coordinates/fallback available."
+  },
+  "remedy_config": {
+    "local_patch_max_levels": 4,
+    "wedge_widen_remedy_levels": [
+      {
+        "remedy_level": 1,
+        "budget_narrowing_level": 4,
+        "width_scale": 0.0125
+      },
+      {
+        "remedy_level": 2,
+        "budget_narrowing_level": 3,
+        "width_scale": 0.005
+      },
+      {
+        "remedy_level": 3,
+        "budget_narrowing_level": 2,
+        "width_scale": 0.0025
+      }
+    ],
+    "strict_d_threshold_unchanged": 0.3,
+    "core_h_unchanged": "l0/2",
+    "width_clamp_min": 0.0005
+  },
+  "regression": {
+    "tests": [
+      "tests/test_generalised_v4_2_coverage_remedy_20270101.py",
+      "tests/test_generalised_v4_2_stepping_cost_20270101.py",
+      "tests/test_generalised_v4_2_wedge_budget_20270101.py",
+      "tests/test_generalised_v4_2_regression_bridge_20270101.py",
+      "tests/test_generalised_v4_1_fixes_20261231.py",
+      "tests/test_generalised_v4_stepping_20261231.py",
+      "tests/test_predictive_v4_20261231.py",
+      "tests/test_documented_snap_case3_stop_chains_v1.py",
+      "tests/test_documented_snap_accept.py"
+    ],
+    "result": "53 passed",
+    "v3_jump_coverage": "3/3 and 56/56 retained",
+    "wedge_budget": "retained",
+    "stepfix": "retained",
+    "snap_12_of_12": true,
+    "producer": true,
+    "complete_peak": true,
+    "coverage_remedy_exact_nodes": true
+  },
+  "packages": {
+    "build_json": "results/validation/adaptive_increment_controller_v1/GENERALISED_V4_2_STEPFIX_PACKAGE_BUILD_20270101.json",
+    "build_sha256": "367F644E62C392E75587E4812BF2329DE30A4AD3662D4F50A6E896D879E39EF5",
+    "jobs": [
+      {
+        "case": "case3",
+        "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_2_stepfix_cont_c1.json",
+        "config_sha256": "E3CD9E2B2BB171CB8EE519BE50DEABF6C6A8CE8E34D41B89E16022E6506126E9",
+        "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1",
+        "out_dir": "P1_case3_singlejob_v2d030_reduced_fresh_v4_2_stepfix_cont_c1_lq64_entryq",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_v4_1_generalised_r1_lq64_entryq",
+        "contract_id": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1",
+        "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case3_singlejob_v2d030_reduced_fresh_v4_2_stepfix_cont_c1_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1_MANIFEST.json",
+        "manifest_name": "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1_MANIFEST.json",
+        "manifest_sha256": "135CB2BC3D02E0450EDE1A62293D09C5FADF7626830369000E9ABBF07836C81C",
+        "pbs_name": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1.pbs",
+        "pbs_sha256": "751F0B8132996479987EDFE25EE45DA90A04E1822129573148C548D7B4B62AF1",
+        "bundle_name": "AUTODRV_C3_REDUCED_V4_2_STEPFIX_CONT_C1_BUNDLE.tar.gz",
+        "bundle_sha256": "90825BBF63CE461615BA042A1C8BED7B97A28F3EDA424DA7F20157162D646972",
+        "command_sha256": "2869BA5FC7E4F30294556727B9C3FF26A23CFBB517EC8C30E5412BD27A672914",
+        "notif_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+        "budget": [
+          40000,
+          50000
+        ],
+        "resume_from_accepted_cycle": 1
+      },
+      {
+        "case": "case2",
+        "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_stepfix_cont_c4.json",
+        "config_sha256": "090974B608AD1CDB19BB1231A9E02D2BE14AF107E81D4569AEEA2F342D53F488",
+        "job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+        "out_dir": "P1_case2_predictive_v4_2_stepfix_cont_c4_lq64_entryq",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq",
+        "contract_id": "AUTODRV_V1_CASE2_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+        "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v4_2_stepfix_cont_c4_lq64_entryq/M1_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4_MANIFEST.json",
+        "manifest_name": "M1_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4_MANIFEST.json",
+        "manifest_sha256": "AAF8D98004A43C0FC6E419E2823314BAA5DB2BAEA1448E8FB2C3A7FD0130EF62",
+        "pbs_name": "submit_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4.pbs",
+        "pbs_sha256": "016D72DA0A108913D3ED4456844BBD636253F8BA72D7CA554E484C8C8433BF29",
+        "bundle_name": "AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4_BUNDLE.tar.gz",
+        "bundle_sha256": "AFBCC40DE894BE8E0C06D2B08CE89E4C16E7944B1D1FFEACA3BB6069B6036CF5",
+        "command_sha256": "E9C3BDDDF2A2411A9B71805C8980B5514AA61C2164C36A8A1D3CC0F3DCFDD062",
+        "notif_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+        "budget": [
+          14000,
+          16000
+        ],
+        "resume_from_accepted_cycle": 4
+      }
+    ]
+  },
+  "source_1432640_c1_verified": {
+    "job": "1432640.mmaster02",
+    "state": "F",
+    "exit_status": 271,
+    "walltime": "07:08:31",
+    "obittime": "2027-01-01T08:32:35+01:00",
+    "accepted_cycle": 1,
+    "accepted_attempt": "cycle01_att02_h1",
+    "complete_peak_kN": 3.8581715,
+    "endpoint_peak_kN": 3.8581535,
+    "rf2_end_kN": 3.8581535,
+    "u2_end_mm": 0.049128874,
+    "checkpoint_saved_at_utc": "2027-01-01T07:28:19Z"
+  },
+  "known_gaps": [
+    "Actual local-patch element count not yet solver-prepared offline; conservative 13,657<=14,000 bound uses snapshot c5 mesh and touched61 elements; live next prepare will record actual.",
+    "Wedge-widen-one-level alone covers 0/3 behind-hole nodes; local patch is required.",
+    "Stepfix linear_hold live peak accuracy and coarse activation still unproven live.",
+    "1432640 cycle2 was stopped mid-attempt by qdel; only accepted c1 checkpoint/cost/log evidence used for continuation."
+  ]
+}

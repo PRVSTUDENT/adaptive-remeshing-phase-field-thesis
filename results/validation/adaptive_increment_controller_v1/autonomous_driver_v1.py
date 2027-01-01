@@ -1093,7 +1093,7 @@ def build_coverage_local_patch_spec(cfg: Dict[str, Any], raw: Dict[str, Any],
     sources: Dict[str, int] = {}
     skipped_exempt = 0
 
-    def add_center(x: Any, y: Any, source: str) -> None:
+    def add_center(x: Any, y: Any, source: str, force_exact: bool = False) -> None:
         nonlocal skipped_exempt
         cx = _clean_float(x); cy = _clean_float(y)
         if cx is None or cy is None:
@@ -1104,8 +1104,10 @@ def build_coverage_local_patch_spec(cfg: Dict[str, Any], raw: Dict[str, Any],
             return
         if hole_clear > 0.0 and hole_pockets and any(
                 math.hypot(cx - hx, cy - hy) - hr < hole_clear - 1e-12 for hx, hy, hr in hole_pockets):
-            skipped_exempt += 1
-            return
+            disc_clear = all(math.hypot(cx - hx, cy - hy) - hr >= radius_mm - 1e-12 for hx, hy, hr in hole_pockets)
+            if not (force_exact and disc_clear):
+                skipped_exempt += 1
+                return
         key = (round(cx, 8), round(cy, 8))
         if key in seen:
             return
@@ -1114,7 +1116,10 @@ def build_coverage_local_patch_spec(cfg: Dict[str, Any], raw: Dict[str, Any],
 
     for xy in raw.get("damage_outside_refined_new_node_xy_mm") or []:
         if isinstance(xy, (list, tuple)) and len(xy) >= 2:
-            add_center(xy[0], xy[1], "damage_outside_refined")
+            add_center(xy[0], xy[1], "damage_outside_refined", force_exact=True)
+    for xy in raw.get("coarse_h_incident_node_xy_mm") or []:
+        if isinstance(xy, (list, tuple)) and len(xy) >= 2:
+            add_center(xy[0], xy[1], "coarse_h_incident", force_exact=True)
     sec_out = int(raw.get("secondary_hotspot_outside_refined_count") or 0)
     sec_base = int(raw.get("secondary_hotspot_outside_refined_baseline_count") or 0)
     if sec_out > max(0, sec_base):
@@ -2687,6 +2692,7 @@ class AutonomousDriver:
         self.coverage_enlarge_level = 0
         self.coverage_local_patch_level = 0
         self.coverage_local_patch = None
+        self.coverage_wedge_remedy_level = 0
         self.current_advance_mm = float(cfg["cycle"]["u2_advance_mm"])
         self.late_stage_active = False
         self.tail_extension_active = False
@@ -2759,6 +2765,7 @@ class AutonomousDriver:
             "coverage_enlarge_level": int(self.coverage_enlarge_level),
             "coverage_local_patch_level": int(self.coverage_local_patch_level),
             "coverage_local_patch": self.coverage_local_patch,
+            "coverage_wedge_remedy_level": int(self.coverage_wedge_remedy_level),
             "current_advance_mm": self.current_advance_mm,
             "late_stage_active": bool(self.late_stage_active),
             "tail_extension_active": bool(self.tail_extension_active),
@@ -2811,6 +2818,7 @@ class AutonomousDriver:
         self.coverage_enlarge_level = int(cp.get("coverage_enlarge_level", 0))
         self.coverage_local_patch_level = int(cp.get("coverage_local_patch_level", 0))
         self.coverage_local_patch = cp.get("coverage_local_patch")
+        self.coverage_wedge_remedy_level = int(cp.get("coverage_wedge_remedy_level", 0))
         self.current_advance_mm = float(cp["current_advance_mm"])
         self.late_stage_active = bool(cp.get("late_stage_active", False))
         self.tail_extension_active = bool(cp.get("tail_extension_active", False))
@@ -2917,6 +2925,7 @@ class AutonomousDriver:
         self.coverage_enlarge_level = 0
         self.coverage_local_patch_level = 0
         self.coverage_local_patch = None
+        self.coverage_wedge_remedy_level = 0
         self.current_advance_mm = new_adv
         self.late_stage_active = bool(late_active)
         self.tail_extension_active = bool(tail_active)
@@ -3552,6 +3561,15 @@ class AutonomousDriver:
             request["stepping_decision"] = st_dec
             request["step2_num_increments"] = int(st_dec.get("step2_num_increments"))
             request["step2_max_u2_increment_mm"] = float(st_dec.get("step2_max_u2_increment_mm"))
+        cg_req = self.cfg.get("coverage_guard") or (self.cfg.get("cycle") or {}).get("coverage_guard") or {}
+        wr_req = cg_req.get("wedge_widen_remedy") or {}
+        request["coverage_wedge_remedy"] = None
+        if bool(wr_req.get("enabled", False)) and int(self.coverage_wedge_remedy_level) > 0:
+            lv_match = next((dict(x) for x in (wr_req.get("levels") or [])
+                             if int(x.get("remedy_level", -1)) == int(self.coverage_wedge_remedy_level)), None)
+            if lv_match is not None:
+                lv_match.setdefault("policy", str(wr_req.get("policy", "")))
+                request["coverage_wedge_remedy"] = lv_match
         if self.late_stage_active and late_cfg.get("enabled", False):
             request["step2_settle_frac"] = float(late_cfg.get("step2_settle_frac",
                                                               (self.cfg.get("cycle") or {}).get("step2_settle_frac", 0.0)))
@@ -3751,6 +3769,7 @@ class AutonomousDriver:
             self.coverage_enlarge_level = 0
             self.coverage_local_patch_level = 0
             self.coverage_local_patch = None
+            self.coverage_wedge_remedy_level = 0
             self._append_history(row)
             self._save_checkpoint()
             self.logger.event(
@@ -3840,6 +3859,7 @@ class AutonomousDriver:
             self.coverage_enlarge_level = 0
             self.coverage_local_patch_level = 0
             self.coverage_local_patch = None
+            self.coverage_wedge_remedy_level = 0
             late_cfg = (self.cfg.get("cycle") or {}).get("late_stage") or {}
             late_active = False
             if late_cfg.get("enabled", False) and self.peak_rf2_kN > 0:
@@ -3933,12 +3953,33 @@ class AutonomousDriver:
             policy = coverage_rollback_policy_for_reasons(
                 self.cfg, decision["reasons"], coverage_enlarge_level=int(self.coverage_enlarge_level),
                 coverage_local_patch_level=int(self.coverage_local_patch_level))
+            wr_cfg = cg_cfg.get("wedge_widen_remedy") or {}
+            wr_levels = sorted((dict(x) for x in (wr_cfg.get("levels") or [])),
+                               key=lambda x: int(x.get("remedy_level", 0))) if bool(wr_cfg.get("enabled", False)) else []
+            cur_wr = int(self.coverage_wedge_remedy_level)
+            next_wr = next((lv for lv in wr_levels if int(lv.get("remedy_level", 0)) > cur_wr), None)
             if policy == COVERAGE_ROLLBACK_LOCAL_PATCH:
                 prior_patch = int(self.coverage_local_patch_level)
                 new_patch = prior_patch + 1
                 raw = cguard.get("metrics") or {}
                 spec = build_coverage_local_patch_spec(self.cfg, raw, patch_level=new_patch)
                 if spec is None:
+                    if next_wr is not None:
+                        self.coverage_wedge_remedy_level = int(next_wr["remedy_level"])
+                        self.attempt_index = a + 1
+                        self._save_checkpoint()
+                        self.logger.event(
+                            "coverage_guard_wedge_widen_remedy_retry", attempt_id=attempt_id, cycle=c,
+                            reasons=decision["reasons"], coverage_guard=raw,
+                            remedy_trigger="local_patch_unavailable",
+                            previous_local_patch_level=prior_patch,
+                            previous_wedge_remedy_level=cur_wr,
+                            new_wedge_remedy_level=int(self.coverage_wedge_remedy_level),
+                            remedy=next_wr, advance_mm_unchanged=adv, halving_level=self.halving_level,
+                            donor_attempt_id=self.donor.get("attempt_id"),
+                            new_target_u2_mm=float(self.donor["u2_mm"]) + adv,
+                        )
+                        return "rejected"
                     self.status = STATUS_STOPPED_COVERAGE_GUARD_LIMIT
                     self.termination_reason = "COVERAGE_GUARD_LOCAL_PATCH_UNAVAILABLE_PRESERVE_FOR_REVIEW"
                     self.phase = "terminal"
@@ -3946,6 +3987,8 @@ class AutonomousDriver:
                     self.logger.event(
                         "stop_coverage_guard_local_patch_unavailable", attempt_id=attempt_id, cycle=c,
                         reasons=decision["reasons"], coverage_guard=raw, local_patch_level=prior_patch,
+                        wedge_remedy_level=cur_wr, remedies_exhausted=True,
+                        local_patch_raw_has_coords=bool(raw.get("damage_outside_refined_new_node_xy_mm")),
                     )
                     return "stopped"
                 merged = merge_coverage_local_patch_specs(
@@ -3968,6 +4011,23 @@ class AutonomousDriver:
                 return "rejected"
             if policy == COVERAGE_ROLLBACK_STOP:
                 max_patch = max(0, int(lp_cfg.get("max_local_patches", 4)))
+                if next_wr is not None:
+                    self.coverage_wedge_remedy_level = int(next_wr["remedy_level"])
+                    self.attempt_index = a + 1
+                    self._save_checkpoint()
+                    self.logger.event(
+                        "coverage_guard_wedge_widen_remedy_retry", attempt_id=attempt_id, cycle=c,
+                        reasons=decision["reasons"], coverage_guard=cguard.get("metrics"),
+                        remedy_trigger="local_patch_levels_exhausted",
+                        previous_local_patch_level=int(self.coverage_local_patch_level),
+                        max_local_patches=max_patch,
+                        previous_wedge_remedy_level=cur_wr,
+                        new_wedge_remedy_level=int(self.coverage_wedge_remedy_level),
+                        remedy=next_wr, advance_mm_unchanged=adv, halving_level=self.halving_level,
+                        donor_attempt_id=self.donor.get("attempt_id"),
+                        new_target_u2_mm=float(self.donor["u2_mm"]) + adv,
+                    )
+                    return "rejected"
                 self.status = STATUS_STOPPED_COVERAGE_GUARD_LIMIT
                 self.termination_reason = f"COVERAGE_GUARD_MAX_LOCAL_PATCHES_{max_patch}_PRESERVE_FOR_REVIEW"
                 self.phase = "terminal"
@@ -3976,6 +4036,7 @@ class AutonomousDriver:
                     "stop_coverage_guard_local_patch_limit", attempt_id=attempt_id, cycle=c,
                     reasons=decision["reasons"], coverage_guard=cguard.get("metrics"),
                     local_patch_level=int(self.coverage_local_patch_level),
+                    wedge_remedy_level=cur_wr, remedies_exhausted=True,
                     max_local_patches=max_patch,
                 )
                 return "stopped"
@@ -4248,6 +4309,7 @@ class AutonomousDriver:
                 self.coverage_enlarge_level = 0
                 self.coverage_local_patch_level = 0
                 self.coverage_local_patch = None
+                self.coverage_wedge_remedy_level = 0
                 self.current_advance_mm = new_adv
                 self.late_stage_active = bool(late_active)
                 self.rejected_streak_in_cycle = sum(
@@ -4306,6 +4368,7 @@ class AutonomousDriver:
                     self.coverage_enlarge_level = 0
                     self.coverage_local_patch_level = 0
                     self.coverage_local_patch = None
+                    self.coverage_wedge_remedy_level = 0
                     self.current_advance_mm = new_adv
                     self.status = STATUS_RUNNING
                     self.phase = "cycle_loop"

@@ -2,7 +2,7 @@
   "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
   "upgrade_schema": "DRIVER_PATHAHEAD_UPGRADE_V1",
   "case_id": "case3",
-  "title": "CASE3 GENERALISED V4.2 STEPFIX continuation from 1432640 accepted cycle1; narrow wedge + budget narrowing + linear_hold adaptive stepping + Repository producer; mixed lineage disclosed",
+  "title": "CASE3 GENERALISED V4.2 STEPFIX continuation from 1432640 accepted cycle1; narrow wedge + budget narrowing + linear_hold adaptive stepping + Repository producer + exact-coordinate coverage remedy; mixed lineage disclosed",
   "status": "CONFIGURED_GENERALISED_V4_2_STEPFIX_CASE3_CONT_C1",
   "l0_mm": 0.285,
   "material": {
@@ -290,7 +290,7 @@
       "allow_step2_recovery_above_hold": true
     },
     "step2_max_u2_increment_mm": 0.0015625,
-    "retained_peak_rf2_kN": null,
+    "retained_peak_rf2_kN": 3.8581715,
     "u2_hold_compare_tol_mm": 1e-08,
     "adaptive_advance": {
       "enabled": true,
@@ -769,7 +769,30 @@
       "directional_ahead_l0_mult": 4.0
     },
     "tip_boundary_exemption_enabled": true,
-    "tip_boundary_exemption_tol_mm": 1e-05
+    "tip_boundary_exemption_tol_mm": 1e-05,
+    "wedge_widen_remedy": {
+      "enabled": true,
+      "policy": "widen_wedge_one_budget_level_while_narrowing_graded_ring_widths_before_terminal; exact local patch coordinates remain first remedy",
+      "levels": [
+        {
+          "remedy_level": 1,
+          "budget_narrowing_level": 4,
+          "width_scale": 0.0125
+        },
+        {
+          "remedy_level": 2,
+          "budget_narrowing_level": 3,
+          "width_scale": 0.005
+        },
+        {
+          "remedy_level": 3,
+          "budget_narrowing_level": 2,
+          "width_scale": 0.0025
+        }
+      ],
+      "min_width_scale": 0.0005,
+      "note": "Recorded coverage remedy levels after local patch retries are exhausted; strict d>=0.30, core h<=l0/2 unchanged; never terminal until local patches and all wedge remedy levels exhausted."
+    }
   },
   "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE_REDUCED",
   "framework_template": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_D030_PB_LOCAL_PATCH_COMPLETE.json",

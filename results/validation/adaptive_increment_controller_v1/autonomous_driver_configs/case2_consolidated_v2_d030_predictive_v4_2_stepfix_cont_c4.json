@@ -713,6 +713,29 @@
       "max_local_patches": 4,
       "radius_l0_mult": 1.0,
       "directional_ahead_l0_mult": 4.0
+    },
+    "wedge_widen_remedy": {
+      "enabled": true,
+      "policy": "widen_wedge_one_budget_level_while_narrowing_graded_ring_widths_before_terminal; exact local patch coordinates remain first remedy",
+      "levels": [
+        {
+          "remedy_level": 1,
+          "budget_narrowing_level": 4,
+          "width_scale": 0.0125
+        },
+        {
+          "remedy_level": 2,
+          "budget_narrowing_level": 3,
+          "width_scale": 0.005
+        },
+        {
+          "remedy_level": 3,
+          "budget_narrowing_level": 2,
+          "width_scale": 0.0025
+        }
+      ],
+      "min_width_scale": 0.0005,
+      "note": "Recorded coverage remedy levels after local patch retries are exhausted; strict d>=0.30, core h<=l0/2 unchanged; never terminal until local patches and all wedge remedy levels exhausted."
     }
   },
   "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE_REDUCED",

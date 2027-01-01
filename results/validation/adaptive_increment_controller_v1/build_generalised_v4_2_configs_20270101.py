@@ -27,7 +27,18 @@ def build(src,dst,status,variant,case):
  v4["known_limitation"]="V4.2 replaces the V4.1 far-side half-disc core with a bounded directional wedge and adds progressive wedge/width narrowing before terminal budget failure. Live V4.2 peak/cost and live early-abort ODB extraction remain unproven until observed; never credit absent observations."
  v4["version"]="V4.2"
  c["status"]=status; c["variant"]=variant; c["driver_version"]="2.3.2"
- c["title"]=case+" GENERALISED V4.2 continuation: V4.1 framework retained + narrow directional ligament wedge core30/ring1 60/ring2 75 + budget-aware wedge/width narrowing before ELEMENT_BUDGET_EXCEEDED + complete peak tracking + producer Repository-safe hotfix; mixed V4.1/V4.2 lineage disclosed"
+ stp=c["cycle"]["predictive_refinement"]["v4"]["stepping"]
+ stp["solver_increment_policy"]="damage_growth_adaptive_linear_hold_ramp"
+ stp["triggers"]["rf_slope_deadband_fraction_of_peak"]=0.005
+ stp["adaptive_cost_note"]="Linear hold-to-target Step-2 amplitude removes cosine+settle peak-slope inflation while preserving max_du2 bound; coarse activates when peak passed and all generic triggers clear; coarse weight scales with 1-growth_ratio; fine automatic re-entry on any trigger."
+ c["cycle"]["step2_ramp"]="linear_hold"
+ c["cycle"]["step2_settle_frac"]=0.0
+ wr={"enabled":True,"policy":"widen_wedge_one_budget_level_while_narrowing_graded_ring_widths_before_terminal; exact local patch coordinates remain first remedy","levels":[{"remedy_level":1,"budget_narrowing_level":4,"width_scale":0.0125},{"remedy_level":2,"budget_narrowing_level":3,"width_scale":0.005},{"remedy_level":3,"budget_narrowing_level":2,"width_scale":0.0025}],"min_width_scale":0.0005,"note":"Recorded coverage remedy levels after local patch retries are exhausted; strict d>=0.30, core h<=l0/2 unchanged; never terminal until local patches and all wedge remedy levels exhausted."}
+ for cg_key in ("coverage_guard",):
+  if isinstance(c.get(cg_key),dict): c[cg_key]["wedge_widen_remedy"]=copy.deepcopy(wr)
+ if isinstance((c.get("cycle") or {}).get("coverage_guard"),dict): c["cycle"]["coverage_guard"]["wedge_widen_remedy"]=copy.deepcopy(wr)
+ c["cycle"]["load_stepping"]=copy.deepcopy(stp)
+ c["title"]=case+" GENERALISED V4.2 STEPPING-COST FIX: narrow directional wedge + budget narrowing + damage-growth-adaptive fine/coarse stepping with linear_hold ramp, automatic coarse activation/re-entry, producer Repository hotfix, complete peak tracking; mixed lineage disclosed"
  out=CFG/dst; out.write_text(json.dumps(c,indent=2)+"\n",encoding="utf-8",newline="\n"); loaded=core.load_case_config(path=out); core.validate_case_config(loaded); return out,loaded
 c2,cfg2=build("case2_consolidated_v2_d030_predictive_v4_1_generalised_r1.json","case2_consolidated_v2_d030_predictive_v4_2_generalised_r1.json","CONFIGURED_GENERALISED_V4_2_CASE2_R1","CASE2_V2_D030_PREDICTIVE_V4_2_GENERALISED_R1","CASE2")
 c3,cfg3=build("case3_consolidated_v2_d030_reduced_fresh_v4_1_generalised_r1.json","case3_consolidated_v2_d030_reduced_fresh_v4_2_generalised_r1.json","CONFIGURED_GENERALISED_V4_2_CASE3_R1","CASE3_V2_D030_REDUCED_FRESH_V4_2_GENERALISED_R1","CASE3")

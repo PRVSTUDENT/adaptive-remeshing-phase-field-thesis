@@ -3666,12 +3666,25 @@ class AbaqusBackend:
                 hs_budget = (v4c_budget.get("secondary_hole_protection") or {})
                 bn = hs_budget.get("budget_narrowing") or {}
                 levels = list(bn.get("levels") or []) if bool(bn.get("enabled", False)) else []
+                remedy_req = request.get("coverage_wedge_remedy")
+                if levels and isinstance(remedy_req, dict):
+                    rem = dict(remedy_req)
+                    base_lv = next((dict(x) for x in levels if int(x.get("level", -1)) == int(rem.get("budget_narrowing_level", -1))), dict(levels[0]))
+                    rsc = max(0.0005, min(1.0, float(rem.get("width_scale", base_lv.get("width_scale", 1.0)))))
+                    levels = []
+                    for j, wf in enumerate((1.0, 0.5, 0.25)):
+                        lv = dict(base_lv)
+                        lv["width_scale"] = max(0.0005, min(1.0, rsc * wf))
+                        lv["remedy_level"] = int(rem.get("remedy_level") or 1)
+                        lv["remedy_width_step"] = int(j)
+                        lv["remedy_policy"] = str(rem.get("policy") or "widen_wedge_one_level_narrow_graded_widths_before_terminal")
+                        levels.append(lv)
                 budget_attempts = []
                 chosen = None
                 if levels:
                     for idx_lvl, raw_lvl in enumerate(levels):
                         lvl = dict(raw_lvl)
-                        sc = max(0.05, min(1.0, float(lvl.get("width_scale", 1.0))))
+                        sc = max(0.0005, min(1.0, float(lvl.get("width_scale", 1.0))))
                         ro, ri = build_red_green_receiver(
                             donor_st, cfg, cycle,
                             coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0),
@@ -3687,6 +3700,9 @@ class AbaqusBackend:
                             "ring2_half_angle_deg": float(lvl.get("ring2_half_angle_deg", 75.0)),
                             "width_scale": sc, "elems": int(ne),
                         }
+                        if lvl.get("remedy_level") is not None:
+                            att["remedy_level"] = int(lvl["remedy_level"])
+                            att["remedy_width_step"] = int(lvl.get("remedy_width_step", 0))
                         budget_attempts.append(att)
                         ri["element_budget"] = {
                             "target_max": target_max, "review_max": review_max,
@@ -3695,6 +3711,13 @@ class AbaqusBackend:
                             "narrowing_policy": str(bn.get("policy", "v4_2_progressive_wedge_and_width_narrowing_before_budget_failure")),
                             "attempts": [dict(x) for x in budget_attempts],
                         }
+                        if lvl.get("remedy_level") is not None:
+                            ri["element_budget"]["coverage_wedge_remedy"] = {
+                                "remedy_level": int(lvl["remedy_level"]),
+                                "budget_narrowing_level": att["narrowing_level"],
+                                "width_scale": sc,
+                                "policy": str(lvl.get("remedy_policy")),
+                            }
                         if chosen is None or ne < (len(chosen[0]["quads"]) + len(chosen[0]["tris"])):
                             chosen = (ro, ri)
                         if ne <= target_max:
@@ -4086,6 +4109,9 @@ class AbaqusBackend:
                 "early_abort_reasons": list(ev.get("reasons") or []),
                 "damage_outside_refined_new_nodes": n_out,
                 "damage_outside_refined_new_max_d": float(maxd),
+                "damage_outside_refined_new_node_ids": list(obs.get("damage_outside_refined_new_node_ids") or []),
+                "damage_outside_refined_new_node_xy_mm": list(obs.get("damage_outside_refined_new_node_xy_mm") or []),
+                "coarse_h_incident_node_xy_mm": list(obs.get("coarse_h_incident_node_xy_mm") or obs.get("damage_outside_refined_new_node_xy_mm") or []),
                 "tip_ahead_4l0_coarse_elems": int(obs.get("tip_ahead_4l0_coarse_elems") or 0),
                 "tip_ahead_4l0_coarse_max_h_mm": float(obs.get("tip_ahead_4l0_coarse_max_h_mm") or 0.0),
                 "n_coarse_elems": n_coarse_ea,

@@ -92,13 +92,19 @@ def compute_live_observation(nodes_xy, elements, element_damage, l0,
             coarse_incident.add(int(eid))
             for n in conn:
                 outside_nodes.add(int(n))
+    outside_ids = sorted(int(n) for n in outside_nodes)
+    outside_xy = [[float(nodes_xy[n][0]), float(nodes_xy[n][1])]
+                  for n in outside_ids if n in nodes_xy]
     return {
         "increment": int(increment),
         "damage_threshold": float(damage_threshold),
         "damaged_elems": int(n_damaged),
         "damage_outside_refined_new_nodes": int(len(outside_nodes)),
         "damage_outside_refined_new_max_d": float(max_d if outside_nodes else 0.0),
+        "damage_outside_refined_new_node_ids": outside_ids,
+        "damage_outside_refined_new_node_xy_mm": outside_xy,
         "coarse_h_incident_elems": int(len(coarse_incident)),
+        "coarse_h_incident_node_xy_mm": outside_xy,
         "tip_ahead_4l0_coarse_elems": 0,
         "n_coarse_elems": 0,
         "producer": "automatic_odb_live_metrics_v4",
