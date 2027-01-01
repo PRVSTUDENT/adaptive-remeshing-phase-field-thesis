@@ -2,7 +2,7 @@ import csv,gzip,hashlib,json,re,sys,textwrap
 from pathlib import Path
 BASE=Path(r"D:\Master thesis\autonomous-driver-v1\results\validation\adaptive_increment_controller_v1"); sys.path.insert(0,str(BASE))
 from build_harvest_1432613_1432636_20270101 import render_pair, load_curve_from_donor_and_attempts, load_fixed_csv, plot_overlay, sha256
-REPO=BASE.parents[1]; H=BASE/"harvest_1432656_final_20270101"
+REPO=BASE.parents[2]; H=BASE/"harvest_1432656_final_20270101"
 cp=json.loads((H/"checkpoint.json").read_text(encoding="utf-8")); hist=json.loads((H/"full_history.json").read_text(encoding="utf-8"))["rows"]; cost=json.loads((H/"cost_accounting.json").read_text(encoding="utf-8")); cb=json.loads((H/"cycle_cost_breakdown.json").read_text(encoding="utf-8")); cfg_raw=json.loads((H/"config_snapshot.json").read_text(encoding="utf-8")); cfg=cfg_raw.get("config",cfg_raw)
 snap=json.loads((H/"attempts/cycle01_att02_h1/mesh_damage_snapshot.json").read_text(encoding="utf-8")); pm=json.loads((H/"attempts/cycle01_att02_h1/prepare_meta.json").read_text(encoding="utf-8")); feed=json.loads((H/"attempts/cycle02_att08_h0_r1/early_abort_live_metrics.json").read_text(encoding="utf-8")); pm8=json.loads((H/"attempts/cycle02_att08_h0_r1/prepare_meta.json").read_text(encoding="utf-8")); snap8=json.loads((H/"attempts/cycle02_att08_h0_r1/mesh_damage_snapshot.json").read_text(encoding="utf-8"))
 pbs=(H/"pbs_qstat_x_f_1432656.txt").read_text(encoding="utf-8",errors="ignore")
